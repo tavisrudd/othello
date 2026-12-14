@@ -1,0 +1,382 @@
+#+title: From the two fixed-line sums at 71 to the initial rational class at 29
+#+date: 2026-12-13
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-5074a88a9f03
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+Directed audit of [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][sym5-fano-selmer §6a]] for [[file:reviews-2.org][the second review]].
+I find the implication valid on the reported arithmetic inputs.
+The nonzero quantity at 71 lives in a *residual* unramified
+quotient. The rational localization there vanishes. Global
+nonvanishing follows from an independent exclusion of global
+torsion at 5. No Selmer upper bound, automorphy or 29-adic
+reciprocity theorem enters.
+
+I inspected the proof, producer and verifier logic and committed
+records. No numerical replay was run here. The exact row remains
+a computer-assisted input. The GP identity takes the two logs
+literally as arguments in its formula. The enumerations supply
+them. Keep both parts of the evidence together.
+
+* Integral class, specialization and local conditions
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-5073870789d5
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+Use the displayed 176c2 model y² = x³ − x² − 77x + 289.
+Write T = Sym⁵ T₂₉(E)(−2), V = T ⊗ Q₂₉. The cycles and
+projectors are those of [[file:../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex][§2]], especially prop:sym5-projector,
+def:fano-cycle and def:cycles-AB. The sign in the permutation
+average cancels Koszul on the five H¹ factors. Each π₁ removes
+degrees zero and two. Since 120 is a unit, invariants and the
+symmetric quotient are canonically identified. Under
+H¹(Ē,Z₂₉(1)) = T₂₉ Pic⁰(E) = T₂₉(E), the surviving geometric
+row with twist three is T. The orientation here uses
+P ↦ [P]−[0]. Jannsen (3.23) supplies the continuous cycle
+class and (3.4) the single surviving term at total degree six,
+H¹(Q,T). Finite coefficient reduction uses the same projector
+and the geometric lattice is free.
+
+Form the half-corestriction from Q(√−11) before or after the
+isogeny. Both operations preserve the projected cohomology.
+On arithmetic classes one can reapply Π on the target. This
+also avoids needing an integral Chow identity for individual
+base-point projectors. The sign difference in Z_s doubles
+its class since inversion is −1 in degree five. The half-trace
+averages two markings, rather than taking half of a single
+marked value. The central idempotent c in the surface calculation
+and the second averaging over A₅ use 60, again a unit.
+
+At 71 use the two split smooth members and the common smooth
+elliptic model. The relative Fano surface is smooth projective
+by Altman–Kleiman (4.2) for lines on cubics. Its edge maps
+extend by the Néron property of the abelian scheme. The explicit
+relative formula on the transverse open meets the special fibre
+by the recorded chord checks. Equality on this open identifies
+the extension, and the A₅ identities specialize by separatedness.
+Proper pushforward of the relative surface, the origin, inversion,
+permutations and the prime-to-71 isogeny all commute with
+specialization. Thus at finite coefficients the projected class
+extends over the henselian base. Its edge at the closed point
+inflates to the generic local edge by smooth proper base change
+and naturality. Inflation from the unramified quotient is injective.
+The Frobenius graphs themselves need only exist on the special
+fibre. Pulling their cycle classes into the two pairs, cupping
+and pushing to factor five gives a degree-zero divisor, since
+the input has zero geometric degree-six class. Its edge is the
+Kummer class of the sum in Pic⁰, by the Kummer sequence. A
+nonzero result therefore proves that the original global integral
+class has nonzero reduction.
+
+At 29, use the good abelian model over Z₂₉. Nizioł Theorem 3.2
+on p. 395 displays CHⁱ(X) for X over the valuation ring. To make
+the application literal, close a cycle representative on the
+smooth projective fifth power, then apply the same relative Π
+with rational coefficients. This kills the geometric degree-six
+class and preserves the projected generic cycle class. The
+theorem with i=3 places the generic edge in H¹_f. Its diagram
+uses the Hochschild–Serre map, and the crystalline local
+condition respects that direct summand.
+
+At every other finite place pass to good or split multiplicative
+reduction over a finite extension. The good eigenvalues have
+absolute value the square root of the residue size on V. In
+the multiplicative case the Tate extension has nonzero
+monodromy and the invariant line is Q₂₉(5−2). Neither case
+allows invariants. The Weil pairing gives V ≅ Vᵛ(1), so local
+duality and the Euler characteristic imply H¹=0 rationally.
+This applies in particular at 2, 11 and 71. At real places
+two is invertible. Take inverse images for integral local
+conditions. In particular a torsion value at 71 is compatible
+with finiteness.
+
+At good 5, let α,β be the elliptic roots. Pair the terms
+α^{5−i}β^i/5² and α^iβ^{5−i}/5² for i=0,1,2. Their products
+are 5 and their sums are 5^{i−2}(α^{5−2i}+β^{5−2i}).
+This gives the three quadratics evaluated in the record.
+The check at 5 uses a₅=−3, independently tied to the minimal
+curve in selmer_37.py. The recorded determinant 10044/125
+reduces to 14. Hence (T/29)^G = 0 and (V/T)^G = 0 since any
+nonzero invariant of finite 29-power order gives one of order
+29. The exact sequence now injects H¹(Q,T) into H¹(Q,V).
+Restriction to the biquadratic field is injective over Q₂₉
+by corestriction and preserves H¹_f by functoriality. This
+proves the requested implication, even though the point at
+71 itself cannot be detected in rational local cohomology.
+
+* Normalization of the graph measurement
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-50725c2ea509
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+The formulas below refer to [[file:../../papers/sym5-fano-selmer/sections/03-independence.tex][§3]], eq:I0, eq:system and
+Steps 1–6 of subsec:graph-proof, now with residual coefficients
+at 29. The prime list of lem:smoothness does not contain 71.
+The extra checks for this prime are in the replay below.
+
+1. Use the labelled order (∞,0,1,4,2,3). The descent basis
+   satisfies row[g(i)] = row[i]^71. Thus the fixed operator is
+   gF and pullback on the star uses the inverse action. In the
+   quotient chart set v=L_y/L_w, u=tx/L_w and
+   r=(w+uy)/L_w. For f(v)=αv³+βv²+… and k=18(s²+3)/(s−1)
+   the ordered point is (k²(αv+β/3),k³αr). The code uses this
+   sign. The incidence polynomial is q²−vw in the unnormalized
+   linear coordinates. At w=0 in those coordinates the image
+   is the elliptic origin. Double roots count twice. A line
+   with deficient projection is skipped for that edge. The
+   other edges reconstruct the star by differences. All
+   six offsets must be reached and agree. These formulas
+   extend on the full-rank projection open by taking the
+   degree-two intersection divisor with the smooth conic,
+   then adding its images, including at tangencies. The triangle
+   constants have order dividing two and vanish in the reported
+   odd-order group.
+2. Take the Lang pushout with x(Q)=log_G(Q) evaluated at
+   arithmetic Frobenius. This sign matters for the exact point.
+   Normalize y by ∫xy=1. On cohomology F* acts by 1,71 on
+   x,y. On the covariant Tate eigenbasis of eigenvalues 1,q,
+   the dual isogeny instead acts by q,1. The contraction entries
+   are 1 and −q. The graph class in cohomological (1,1) is
+   −x_a y_b + q y_a x_b. There are two contractions so a common
+   reversal of the two pair signs has no effect. The star
+   translation changes only x by constants. Two constants
+   vanish by cohomological dimension and one leaves four
+   distinct indices whose two cross terms cancel in I₀.
+3. The polarization calculation gives cup γ² I₀. For the
+   printed exact value, the two calibrating classes give
+   16 = 4γ². The determinant (6γ⁵)² and the exterior-square
+   index two are units at 29. The characteristic-zero inputs
+   are the minimal class of the Albanese image and the integral
+   cup statement below. The weight-five calculation on the
+   arithmetic surface is valid because c kills degrees 0,1,3,4
+   geometrically. On c⊗c the geometric H³ ambiguity vanishes.
+   Moving c across the inverse tensor is legitimate by
+   self-adjointness and idempotence. Thus the two twisted
+   traces measure the arithmetic cup, with no choice of a
+   lift of the geometric diagonal.
+4. For the minor sign let Ω be the alternating Gram matrix
+   with off-diagonal block I+J. Then I₀ is a rank-one
+   contraction term minus the matrix of two-by-two minors
+   of Ω. The inverse differs from minus the exterior square
+   of Ω⁻¹ only in the invariant line, killed by c. After
+   acting on the second leg, the mixed two-form associated
+   with Ω⁻¹ has matrix −(q K A_hᵗ + A_h K). Expanding half its
+   square interchanges the two middle odd factors. Equivalently
+   the wedge image of the exterior-square tensor of Ω⁻¹ is
+   *minus* half the square of that two-form. With the preceding
+   inverse sign this gives the negative mixed minors in GP.
+   Conjugation averaging tests the raw pair of evaluations
+   jointly. No individual raw sum is being equated to its
+   c-projection.
+5. The recorded polynomial identity gives graph/measurement
+   −1 at 71. Hence the root log is −2γ² times the sum of the
+   two specified logs. With γ²=4 and the recorded 81,63 this
+   is the reported 8. The monomial with two second letters
+   has eigenvalue 1 after the twist. The contraction averaged
+   over ten placements is (1−q)²/10, a unit. This last
+   spanning assertion is unnecessary for nonvanishing.
+6. The projection to the primary part of the cyclic root group
+   is multiplication by 30, congruent to 1 modulo 29 and zero
+   modulo 3. For the normalized degree-three φ the pullback
+   of each target graph is given by imposing that the source
+   difference lies in ker φ. On projected cohomology each
+   pair therefore supplies a factor three, also seen by
+   duality φᵛφ=[3]. Equivalently each translated graph has
+   the same geometric H¹⊗H¹ component, sufficient on the
+   Hochschild–Serre edge. Apply 9φ on the remaining point.
+   Both recorded quotient points are (39,38). Their average
+   maps under ((x+192)/24²,y/24³) to (20,32). The reported
+   order 29 and group order 87 imply nonzero in the Kummer
+   quotient, since 29² does not divide 87.
+
+* Calibration and a shorter proof when only nonvanishing is needed
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-5071a37801a0
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+The degree calculation in lem:calibration uses two distinct
+facts. First the two norm maps from the genus-two Jacobian
+give a map of degree four. Their dual pullbacks compose with
+the norms to [2] on the product, of degree sixteen, and the
+two maps have the same degree by duality. Second the map
+from S to Sym²D has generic degree four. Two general points
+of the smooth discriminant conic span a general secant. Its
+inverse plane-system hyperplane through the base line cuts a
+smooth cubic surface. Indeed Bertini applies off that line and
+hyperplanes tangent along a point of the line form at most a
+curve in the dual plane. The two selected lines meet the base
+line in distinct points and live in distinct planes through it,
+so are skew. Among their five common transversals the base line
+is excluded. Each other transversal is disjoint from it and
+projects onto the secant. It cannot hit a residual node off the
+base line, since there the two incident lines span the tangent
+plane of the smooth cubic surface and its third line is the
+base line. This recovers the two selected lifts. The two
+degrees give degree sixteen for (f₄₅,f′).
+
+For the exact scalar the comparison of f′ with f₂₃ uses the
+non-CM member s=3 and the two rational line evaluations in
+fixed_lines.py, calibration(). The nonintegral denominator
+for the doubled point excludes torsion by Nagell–Lutz. The
+intertwining argument fixes the proportionality, and
+constancy of intersection in the connected smooth family
+transports the degree. In this witness chart the first three
+coordinates of unmark are (L_y,L_w,tx)/9 at t=3. The short
+model in the witness uses the corresponding rescaled r.
+A simultaneous negation of a quotient map is harmless to
+the degree. Keep the sign of the marked quotient itself
+fixed at 71. The s=3 non-CM assertion uses the classical
+rational CM j-list. The replay for §6a alone does not check
+that list or the entire degree proof.
+
+A shorter independent route avoids that last comparison.
+The degree-sixteen map to R×R′ gives a split injection of
+H¹ by pullback over F₂₉ since push-pull is multiplication by
+its degree. In particular f₄₅* on H¹ is injective. By the
+triangle relations the star gives an equivariant map
+W ⊗ H¹(R) → H¹(S). The augmentation representation W over
+F₂₉ is absolutely simple by double transitivity, Maschke and
+6 invertible. Any nonzero kernel would contain W tensored
+with a nonzero vector, contradicting the injection on the
+edge e₄−e₅. Dimensions agree. The principal polarization
+now forces γ² to be a unit, and the scalar is the same for
+the two conjugate markings by transport of the cup product.
+Thus the nonzero sum of logs detects a common nonzero class
+without evaluating γ² numerically. The degree-three isogeny,
+its two contraction factors, and the average of identical
+marked images preserve nonvanishing. This shortcut does not
+certify the exact point or its sign.
+
+* Existing evidence and exact replay
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-507046d93b27
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+The [[file:../../papers/sym5-fano-selmer/verification/README.md][verification README]] names SageMath 10.9 and PARI/GP 2.17.3.
+Use [[file:../../papers/sym5-fano-selmer/verification/SHA256SUMS][the tracked checksum manifest]] for scripts and outputs. No new
+kernel or numerical claim is introduced. From the repository
+root the following reproduces the named checks, with the first
+two Sage comparisons for the model and calibration dependencies.
+The explicit smoothness block repeats the documented check.
+
+#+begin_src sh
+cd papers/sym5-fano-selmer/verification
+nix shell nixpkgs#pari nixpkgs#sage -c bash <<'REPLAY'
+set -euo pipefail
+sha256sum --check --quiet SHA256SUMS
+sage -python reciprocal_pair.py | cmp - reciprocal_pair.json
+sage -python frobenius-intersection.py | cmp - frobenius-intersection.json
+gp -fq graph-two-traces-71.gp < /dev/null | cmp - graph-two-traces-71.out
+sage -python admissibility_29.py | cmp - admissibility_29.json
+sage -python - <<'PY'
+from runpy import run_path
+from sage.all import GF
+
+pencil = run_path("elliptic-factor.py")
+cubic, _ = pencil["cubic_identity"]()
+field = GF(71)
+for marking in (29, 42):
+    pencil["check_smooth"](cubic, field, field(6) / (field(marking) - 1))
+PY
+sage -python recount-two-traces-71.py | cmp - recount-two-traces-71.json
+sage -python selmer_29_incidence.py 29 | cmp - selmer_29_incidence_29.json
+sage -python selmer_29_incidence.py 42 | cmp - selmer_29_incidence_42.json
+sage -python selmer_29.py | cmp - selmer_29.json
+REPLAY
+#+end_src
+
+- [[file:../../papers/sym5-fano-selmer/verification/graph-two-traces-71.gp][graph-two-traces-71.gp]] checks the raw conjugation identity,
+  mixed minors, integral correction, signed graph tensor, and
+  transport from the literal inputs 4, 2, 81 and 63. Its
+  separate degree-75 map check is unnecessary for this class.
+- [[file:../../papers/sym5-fano-selmer/verification/recount-two-traces-71.py][recount-two-traces-71.py]] and k1_fixed_class.py use the
+  echelon-chart producer k1_lines.py. Besides enumeration,
+  the checks require the Lefschetz count, closed orbit lengths,
+  Frobenius transformation and a transverse chord check on
+  eligible orbits. The two contributing counts 6027,4116,
+  logs 81,63 and generator (1,13) are in the JSON. The
+  generator is selected by order and lexicographic coordinates.
+  Comparisons include the earlier incidence records. Those
+  are regenerated by selmer_29_incidence.py using batched
+  enumeration. Both use the same marked edge conventions
+  in twist_fixed_lines.py. Its quotient_chart enforces degree
+  three, separability and nonzero constant term. This matters
+  independently of the cubic Jacobian test.
+- selmer_29.py calls [[file:../../papers/sym5-fano-selmer/verification/selmer_37.py][selmer_37.py]] lines 14–84. This route
+  sums chords and uses detector_rows rather than taking the
+  GP inputs on trust. It shares the descent conventions and
+  uses batched enumeration. The archived minimal model and
+  the torsion check are tied together by line 81. In contrast
+  admissibility_29.py lines 56–67 insert −3 into the determinant
+  recurrence separately from their discriminant test.
+- The assertions depend on the producers and exact arithmetic
+  libraries. A byte comparison of the small summaries is a
+  replay of those producers. The records do not contain a
+  pointwise proof of every geometric edge or of completeness
+  independent of the enumeration code. No new replay is claimed.
+
+* External inputs and source depth
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-506fab84ec9f
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+Directed partial reads in the shared cache. Hashes are of PDFs.
+
+- [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł, On the image of p-adic regulators]], cache key
+  web:niziol-imagereg, opening assumptions and pp. 394–395,
+  especially Theorem 3.2 and its comparison diagram.
+  =f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846=
+- [[https://doi.org/10.1007/BF01456052][Jannsen, Continuous étale cohomology]], pp. 217, 221,
+  (3.4)–(3.5) and (3.23)–(3.25), inspected page images.
+  =1123432fd3fb8dff8296949ebcb86dcac884374bc4507c368a7a6074be84bad1=
+- [[https://www.numdam.org/item/CM_1977__34_1_3_0/][Altman–Kleiman]], numdam:CM_1977__34_1_3_0, Theorem
+  (4.2), extracted text 1129–1136. Relative smoothness.
+  =cf773415d1e2d3da0339e5b00d610b889a77a8630f889afd2638d0610fd06448=
+- [[https://doi.org/10.2307/1970801][Clemens–Griffiths]], Proposition 13.1 statement, text
+  5430–5436, with normalization also recalled in Beauville §3.
+  =6cfe96ecb81179ce2756cb114414d3db1eab46274665c96c582d7f42c7a60a60=
+- [[https://arxiv.org/abs/1304.5588v3][Beauville v3]], §3, Proposition 2 and the following
+  corollary proof, text 134–147, 197–200. The integral cup
+  index is two. Torsion-freeness is cited there from Collino,
+  whose original is not independently checked here. Even the
+  index-two conclusion alone rules out 29-torsion in H²,
+  since any such torsion must inject into the order-two
+  cokernel of the map from a free group. Duality then rules
+  out 29-torsion in H³.
+  =31c1f356136094f553783a5cc1c9ae2b2b7d1c24d1aab4a9c50f2e5dd70e384d=
+
+I use standard Néron mapping, smooth proper base change, the
+Kummer sequence, classical cubic-surface geometry, local duality
+and Euler characteristic as background. No independent proof
+or edition-by-edition audit of these background theorems is
+claimed. No literature priority verdict is intended.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2730e-5280-7583-9dad-506ef920f3e8
+:ADDED: [2026-12-13 Sun 22:37]
+:END:
+
+- Settled. A nonzero torsion localization and zero rational
+  localization are compatible. Injectivity is global and is
+  proved at 5. Restriction to F needs no second detector.
+- Settled. Nonvanishing only needs a common unit cup scale.
+  The two norm maps prove this without the special-member
+  calibration. Its numerical normalization is still needed
+  for the exact signed point.
+- Recommended clarifications. Close and reproject on the
+  model at 29 before invoking Nizioł. At 71 name both the
+  additional smoothness check and the source of the GP log
+  inputs. In the degree argument specify why a general secant
+  yields a smooth hyperplane section and four valid lifts.
+- Remaining gate. The independent numerical replay belongs
+  to the coordinator. No additional missing implication from
+  the reported row to the rational finite class was found.
