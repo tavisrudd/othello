@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1591
+:LANE:     priority
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests a contact card for upstream errors. C1590 found a small-order exception to Theorem 1.1 as printed. No external messages.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27652-716f-717c-aee3-d36ef148b08b
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+#+title: C1591 — Check the k=1 qualification in the Gopalan–Yehudayoff product theorem with the authors
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27652-716f-717c-aee3-d36d282105e5
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+From [[file:../C1590/index.org][C1590]]. See [[file:check.org][the real example and suggested note]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27652-716f-717c-aee3-d36c9856dc6f
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+Tavis owns any correspondence. Keep the evidence here.
+
+* TODO Check the k=1 qualification in the Gopalan–Yehudayoff product theorem with the authors
+:PROPERTIES:
+:ID: org:01a27652-716f-717c-aee3-d36b8eef737d
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+Verify the intended range and any existing clarification before deciding whether to send.

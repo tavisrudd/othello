@@ -1,0 +1,41 @@
+#+title: A possible missing lower cutoff in the introductory product estimate
+#+date: 2026-12-14
+
+* Private verification
+:PROPERTIES:
+:ID: org:01a27652-b759-76b2-ac73-ed33eaf475e6
+:ADDED: [2026-12-14 Mon 13:51]
+:END:
+Zero external works read in full. Gopalan and Yehudayoff,
+[[https://theoryofcomputing.org/articles/v016a017/][Concentration for Limited Independence via Inequalities for the Elementary Symmetric Polynomials]],
+read depth =partial=, published paper, p. 2 through Theorem 1.1
+and its discussion, §1.4 opening, §4 opening through Theorem 4.1.
+Cache =10.4086/toc.2020.v016a017=, SHA-256
+=2a57ae3cd3e6d02ecf94c0200e8102ea3fc0fa1964b009bdafaa13bc85d5839d=.
+Check for an overarching convention or a subsequent clarification before
+contact. This is about the literal quantifier in the introductory
+statement. The scaled independence budget in Theorem 4.1 is different.
+The counterexample does not touch that theorem or the applications.
+
+* Suggested note for Tavis
+:PROPERTIES:
+:ID: org:01a27652-b759-76b2-ac73-ed3278e4dfab
+:ADDED: [2026-12-14 Mon 13:51]
+:END:
+In Theorem 1.1, is the intended range \(k\ge2\)? At \(k=1\)
+take a fair bit B and put \(X_i=1-B/n\) for all n coordinates.
+The sum of the individual variances is \(1/(4n)\), but the difference
+between the expected product and the product of expectations tends to
+\((1+e^{-1})/2-e^{-1/2}>0\). This seems to require a small-order
+qualification if one-wise independence just fixes the marginals.
+I see no issue from this example with the scaled order in Theorem 4.1.
+Have I missed a convention?
+
+* Boundary
+:PROPERTIES:
+:ID: org:01a27652-b759-76b2-ac73-ed31bc3df06c
+:ADDED: [2026-12-14 Mon 13:51]
+:END:
+No message sent. Tavis owns contact. The analogous complex example in
+[[file:../C1590/uniform.org][C1590]] should not be used to allege an error in asymptotic
+big-Omega notation that can exclude small k.
