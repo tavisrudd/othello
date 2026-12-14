@@ -1,0 +1,336 @@
+#+title: C1554 · Does the nonzero period survive all the local choices?
+#+date: 2026-12-13
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eaf43f73e02
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+I checked all 487 lines of =papers/sym5-fano-selmer/sections/06b-period.tex=
+at =e7c922d86623d41f2c0209a6dd8889990112a0b8= on the private revision
+branch. File SHA-256
+=74a811663483fa1405fae4711184fdfeb982f9ab62754e3ccbbb606951fe4399=.
+This is a directed test of the conditional argument. I found no
+contradiction among the prescribed local types or the order of choices.
+
+The highest risk is the implication at lines 75–147. It requires
+equal-rank nonvanishing with the same local normalizations used
+to compare central orders. Peng 4.4.4 as printed would leave a gap.
+The explicit replacement by Li and the separate assumption about
+the unrestricted local zeta family suffice. The remaining primary
+reference limit is Yamana's underlying argument. The real sign also
+deserves an explicit convention. I recommend the following small
+changes before an independent reading.
+
+1. Lines 39–42 and 349–357. Specify the trace character with real
+   component \(e^{-2\pi i x}\) and order the skew compact factors
+   by \(+i,-i\) in Ichino's convention. Cite Ichino §§2.1, 4.1
+   and Lemma 7.10 for the vacuum calculation below.
+2. Lines 63–68. Cite Chen–Zou Proposition 7.3 with 2.6. It identifies
+   the cuspidal and discrete multiplicities on the split group
+   because Assumption 7.2 is vacuous for a generic parameter.
+3. Line 88. If spelling out the auxiliary dimension eight in GQT,
+   take a positive definite eight-space globally, Witt index zero.
+   This also disposes of the lower-lift hypothesis in §11.2.
+4. Lines 227–261. Before invoking the Bessel theorem, identify the
+   even local member by Gan–Ichino 4.1(iii,iv) applied to the
+   already nonzero equal-rank lift. At the reverse big lift cite
+   Ichino §2.2 for the precise switching identity. This removes
+   any need to compare possible extra splitting twists.
+5. Lines 456–465. Explicitly take opposite conductor-zero Whittaker
+   characters on the two general linear groups. The condition
+   on their conductors concerns the spherical formula, independent
+   of the multiplicity-one argument.
+
+* Equal rank and the real sign
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eae83202bfb
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+The elliptic input at lines 4–20 is exactly the first paragraph
+of Peng's proof of 5.1.9, with the Weil-pairing conversion.
+The cusp and strong coefficient-field assertions are imported
+there. No use is made of the next paragraph on fixed-prime
+cohomology. On the quasi-split group, fix the simple parameter,
+choose the indicated real members and spherical members where
+unramified. The common sign on the central component is trivial
+on the split form. Chen–Zou 2.6 permits this tuple and 7.3 puts it
+in the cuspidal spectrum. LTXZZ deformation 2.3.3(1) and local
+compatibility give temperedness.
+
+For the positive definite target of dimension m, take the empty
+partitions in Ichino 7.10 with p=q=3, r=m, s=0 and n₀=0. The
+target compact character is trivial and the source exponents are
+\[
+                 ((m+m₀)/2,(-m+m₀)/2).
+\]
+Here m₀ is the exponent of the argument character of the target
+splitting. The pairs (m,m₀)=(6,0),(7,1),(1,1) give respectively
+(3,−3),(4,−3),(1,0). The degree-zero vector is a joint harmonic.
+For compact target the isotypic quotient for its trivial type
+is the invariant part and is irreducible by compact-member Howe
+duality. The vacuum is killed by the lowering operators. The
+six-space and line vacua multiply to the seven-space vacuum,
+so the lowest vector in their tensor product generates precisely
+the holomorphic module needed at lines 349–357. Equivalently the
+unitary cyclic lowest-weight module with that one-dimensional
+bottom is irreducible. Subtracting the noncompact half sum and
+adding the compact half sum to (4,4,4,−3,−3,−3) gives the
+Harish-Chandra parameter with twice-entries 7,5,3,−1,−3,−5.
+After multiplication by μ inverse they become 6,4,2,−2,−4,−6.
+Adding the singleton supplies exactly the missing zero. This
+tests the sign of μ independently of the finite inert places
+where μ and its inverse agree.
+
+The choice of μ at lines 50–61 works. The only units of k are
+±1 and the two signs cancel. The Minkowski bound is below three
+and 2 is inert. Restriction on positive rational primes gives
+the quadratic character by reciprocity, with the required real
+sign. Norm pullback to F restricts on F⁺ to the base change of
+that quadratic character. Either global inverse has this same
+restriction. Choose the one whose local infinite character is
+arg, consistently at the two extensions of the fixed embedding.
+
+Li 2.4.1 uses the double of the rank-six source, his 2n=6 and
+m=6, hence s₀=0. In §2.5 the equal-rank discussion occasionally
+writes rank n for the local target. The opening m=2n and §2.4
+fix the intended dimension. The incoherent implication uses
+the doubling sign in that same convention. Only after coherence
+do the real choices imply global anisotropy and hence convergence.
+No transfer of a ramified epsilon factor from GL is needed.
+
+I tested the following possible failure of the order comparison.
+A pole of a bad local doubling factor could make the central
+order of the global product differ from the base-change order.
+GQT §11.6 explicitly gives regularity of the normalized integrals
+and a *standard* section with nonzero normalized value at zero.
+The statement concerns the family on the double with the same
+character in §11.5. The auxiliary dimension eight satisfies
+6 < 8 ≤ 12, and r=0 removes lower lifts. One uses the family
+at s=0, never the rank-eight global evaluation. The bound for
+standard sections in lines 92–116 has correct modulus. On the
+six-plane Levi, the modulus is the sixth power of the determinant
+absolute value upstairs. Cartan volume times the tempered bound
+costs at most a polynomial times \(Q^{5M/2}\), using the norm
+for the long roots even at ramified places and both factors of
+the split algebra for the wedge. The remaining power is
+\(Q^{-(1/2+\Re s)M}\). Thus no pole can be hidden in the
+unnormalized family. The compact open graph chart test gives
+one nonzero unnormalized value, excluding a zero of the factor.
+The unrestricted sections need not all be theta sections.
+Li–Liu 3.3–3.4 gives the real order with the same even
+infinitesimal character. The first global denominator is
+\(L(1,\eta)\), with η nontrivial. The other global arguments
+exceed one. The comparison uses equality outside finitely many
+places and continuation of meromorphic germs. Li's nonvanishing
+criterion supplies the required theta sections once this order
+is zero. See also [[file:period-sources.org][the detailed finite-place estimate]].
+
+* The local tests and the two seesaws
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eadb6b3a613
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+At 13, the printed trace and residual arithmetic pair are
+consistent with the displayed curve count. The unequal valuations
+of the two elliptic roots imply that the three unitary reciprocal
+pairs are disjoint with no self-dual member. For the local base
+change, conjugation on the unramified characters is trivial and
+duality exchanges each pair. Thus the multiplicity centralizer
+is connected and the even packet lives on the split form.
+Apply Gan–Ichino 4.1 to the global even lift locally. The
+splittings are both trivial, so \(\overline{\pi_0}\) has
+the local parameter of σ₀. This fixes the smaller Bessel member
+without appealing to the subsequent global identification.
+
+In the induced representation, right translation gives
+\(b(g,f)=b(f,R(s^2)g)\) by the change \(x\mapsto sxs^{-1}\)
+and \(\xi(s^2)=1\). The order-seven twist is inverted by
+conjugation and is trivial on the square of its lift. It
+therefore preserves this sign. The arithmetic lift can be
+chosen separately as in lines 208–223. Its correction uses a
+first-unit trace onto the fixed residue line. Choosing lift
+over \(c_0\) for the pairing instead would lose the sign check.
+The wild orbit and the pro-seven scalar survive reduction.
+The two places over 13 are prescribed once each. Under conjugate
+local identifications a common wild element works for the
+simultaneous split test. The power 13 is prime to 29 and does
+not divide 28. No large auxiliary residue characteristic
+bound arises from Stevens.
+
+Peng 4.2.1 uses the extra line of norm \((-1)^6=1\).
+At these places μ is the unramified quadratic character.
+The negative-sign input \(B\otimes\mu\) omits μ by irreducibility.
+Gan–Ichino 4.4(i) gives the desired member on a possibly varying
+skew space. The larger big lift need only surject onto its
+small quotient. The Hom identity at lines 244–251 uses the
+maximal isotypic quotients for the same oscillator and permits
+composition with that surjection. For the smaller reverse lift
+Ichino §2.2 explicitly gives the switched oscillator by scaling
+the two forms by reciprocal trace-zero scalars. Apply Gan–Ichino
+4.1(v) to the tempered smaller input. The singleton and 4.1(iii,iv)
+then identify both the skew space and member. The single Jordan
+block of size one leaves no alternate-sign condition or hole
+in Mœglin–Renard §3.5. Stevens 7.14 supplies the irreducible
+compact induction. Restriction of a nonzero surjection onto
+that induction, followed by compact semisimplicity, gives
+the type in the source of the surjection. The pairing side
+carries its dual.
+
+For the global seesaw the integrand before exchanging integrations
+is \(f_0(h)\phi_1(g)\theta_6(g,h)\theta_1(g)\).
+Thus conjugation in the definition of the lift requires the
+reverse input \(\overline{\pi_0}\) and the odd input
+\(\overline{\sigma_1}\). This agrees with Peng 5.1.4 and its
+proof. The equal-rank output before taking its conjugate is
+cuspidal on a definite group. The reversal imported from
+Peng 4.4.1 then gives the even cusp representation itself,
+so a finite sum suffices in the algebraic span of lifts.
+One could also take a dense span and use continuity of the
+period on smooth cusp forms. The odd lift is nonzero by this
+seesaw and square integrable by anisotropy.
+
+* Simultaneous global choices and recovery of the transfer
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eacb2007d07
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+The split type at t does not impose a central uniformizer.
+The relevant flag orbit has stabilizer \(\operatorname{diag}
+(B_5^-,1)\). In the recursive Whittaker construction, earlier
+column eigenspaces are preserved because conjugation by a new
+column changes later entries only above their simple roots.
+Invariance under the new column would give a forbidden
+parabolic-radical fixed vector. The last changed row of a
+nonidentity stabilizer element changes the corresponding simple
+root character after inversion of the leading block. This
+makes the average nonzero. Iwasawa and compact reciprocity then
+exclude every proper induced representation. The unramified
+line oscillator admits the row polarization at this split place,
+and determinant phases are trivial on the maximal compact.
+The unitary unramified principal series is irreducible, so its
+first congruence invariants really do give the full flag module.
+
+The exceptional finite tests act on different factors. At 29
+both quadratic fields are inert over the rationals, so the
+extension of the real completion splits. The oscillator
+indicator is fixed by the compatible maximal compact. Across
+S the chosen tensor can have several terms. The two separating
+families in lines 365–380 vary independently. For a cusp vector,
+outside translation gives full evaluation on the subgroup with
+identity S-components. Rational left translation makes its union
+dense by weak approximation in the Cayley chart. For the Weil
+factor, fixed finite supports bound the rational points in a
+translate of a fractional lattice and the archimedean Schwartz
+bound is summable. Shrinking at one outside place then picks the
+desired rational point. The nonzero product retains the indicated
+compact types and the lowest module. At an inert place its
+generated submodule is a sum of copies of the prescribed
+irreducible induction. Translates have zero proper constant
+terms by zero Jacquet modules. The cusp form times theta series
+is rapidly decreasing, so projection to a nonzero cuspidal
+summand preserves these types.
+
+At t one needs the full localized quasi-split classification.
+The proof of Chen–Zou 6.14 specifically uses a split supercuspidal
+to establish genericity before recognizing a prescribed irreducible
+local L-parameter. Only then do disjointness and irreducibility at
+the inert places give the global simple transfer. The split odd
+rule in Ichino 8.4 gives \(\mu^{-1}\) and the singleton 1 by
+first projection. For the equal-rank rule, the raw right action
+uses \(g^{-t}\). Passing to that variable replaces the original
+support ρ by \(\rho^\vee|\det|^{-3}\). Dualizing in the raw
+correspondence and applying the left modulus gives ρ. The
+positive modulus without a phase on the Siegel Levi suffices
+because its split determinant map is surjective. At the other
+projection take the conjugate-dual. All roots at the good
+split places have modulus one, excluding Arthur strings before
+the comparison of isobaric transfers. Ramakrishnan A applies
+since the quadratic extension is normal and its relative
+degree-one places are the split places up to finitely many.
+
+Finally at 29 the two local transfers are tempered unramified
+principal series, hence generic. Matringe (4) has exponent
+\(s-(7-6)/2\), zero at the center, and gives a finite nonzero
+value on the spherical pair. Local multiplicity one then
+allows replacing the vectors there. Choose the two neat levels
+after this replacement and use the smaller one on the diagonal.
+Definite counting and Haar period differ by a nonzero common
+factor because neatness removes stabilizers. Finite semisimple
+Hecke image over the rationals gives the number-field projections,
+so clearing denominators costs a fixed factor. Neither the moving
+prime nor the precision enters any of these choices.
+
+* Sources and limits
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eabc2ae2cf0
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+Directed partial primary reads in the shared cache. Locators are
+cached text lines, hashes are SHA-256 of the PDFs checked in this pass.
+I read the quoted formulations of the local and global inputs. This
+does not verify their upstream proofs. The classification status
+discussion at lines 29–35 is carried over from [[file:normalization.org][normalization]].
+Mok, Green, the original Yamana paper, Langlands and the proofs
+behind Peng's global reversal and local multiplicity one were not
+independently audited. I used no numerical search.
+
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 3510–3522, 3535–3578, 3671–3775, 3894–3990,
+  4138–4222, 4240–4320, 4330–4357, 4390–4407.
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=
+- [[https://arxiv.org/abs/2402.12159v2][Li v2]] 125–166, 203–240, 305–462.
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+- [[https://arxiv.org/abs/1207.4709v3][Gan–Qiu–Takeda v3]] 4393–4448, 4460–4511, 4521–4542,
+  4565–4646, especially §11.6 p.54.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]] 1103–1174, especially (3.2).
+  =b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289=
+- [[https://arxiv.org/abs/2008.06174v2][Ichino v2]] 162–197, 210–253, 634–660, 2447–2516, 3129–3150.
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=
+- [[https://arxiv.org/abs/1409.6824v2][Gan–Ichino v2]] 731–777, 833–865, 1090–1136.
+  =4aaf7bd6281dd8726cdfca2de32b6f515924a8277865684fc9e011770ec0be5e=
+- [[https://arxiv.org/abs/1803.07662v1][Mœglin–Renard v1]] 623–646.
+  =fd5423387c22d41f5434a31156df3de696e7ce4f65352f9cc61e3d7413fa1582=
+- [[https://arxiv.org/abs/math/0607622v2][Stevens v2]] 9–15 and 4740–4746.
+  =b5b409260344f0d86fbe98bee2c046971a5e9042ab8174f199343d10b5857109=
+- [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]] 330–395, 542–593, 2328–2356, 3245–3308, 3308–3328.
+  =e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5=
+- [[https://arxiv.org/abs/1409.3731v3][KMSW v3]] 5500–5510, disjointness cross-check only.
+  =a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc=
+- [[https://arxiv.org/abs/2312.12031v1][Moss–Trias v1]] 56–95, 333–402.
+  =1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e=
+- [[https://arxiv.org/abs/1806.08429v1][Ramakrishnan v1]] 32–49.
+  =0f060fb77aefe19622c07dad86e4bf73f17b1906b8463357e4b441caca50c9d1=
+- [[https://arxiv.org/abs/1201.5506v5][Matringe v5]] 536–581.
+  =b22aa2d427a89ebc233daa4a0c87a0740bdae92663d5edf6213f61c3f473f49a=
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 1728–1757 on the level inclusion.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+- [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]] 399–426 on the regular algebraic
+  archimedean criterion and temperedness, checked during the adjacent audit.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+
+* ej + tt and Mystery ledger
+:PROPERTIES:
+:ID: org:01a2732c-9fb3-753f-9b01-2eaa036db74c
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+- Settled. A simultaneous sign change at infinity could go undetected
+  by the two inert tests. The real vacuum calculation and missing-zero
+  check identify the compatible μ and compact ordering.
+- Settled. Discrete occurrence on the split source needs a cuspidality
+  argument. Chen–Zou 7.3 supplies it without hypotheses on the Witt index
+  in this generic case.
+- Settled conditionally. The rank-eight range concern disappears by
+  taking Witt index zero and using only the local family on the double.
+  No additional ramification or moving-prime dependence was found.
+- Open external check. For a claim removing the local gcd assumption,
+  verify Yamana's exact local normalization and good-section result
+  from the original. The role of GQT as an explicit recorded statement
+  and the classification dependencies must remain visible. No further
+  internal obstruction emerged in this directed pass.
