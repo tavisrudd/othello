@@ -1,0 +1,115 @@
+#+title: Specialize the class at the requested precision · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private replacement for the last step of §6.8.5. Under the
+[[file:odd-contraction.org][integral contraction]], [[file:raised-support.org][weight support]] and [[file:uniform-traces.org][uniform denominator]],
+the ordinary quotient by the target character at precision \(m\)
+already preserves the claimed exponent. The separating operator
+is a witness in the proof. The global quotient does not use it.
+
+* The quotient
+:PROPERTIES:
+:ID: org:01a27566-b739-76df-8d93-a62aeede730d
+:ADDED: [2026-12-14 Mon 09:33]
+:END:
+
+Use \(A=V\otimes_S U\) and the chosen tame basis from
+[[file:raised-support.org][the raised calculation]]. Recall that \(S\) is the integral
+split image on \(A\). For the abstract even split operators
+write
+\[
+      J=(T_S-\phi_0(T):T\text{ a split operator})\subset S,
+      \qquad P_m=U/(J,\varpi^m)U .
+\]
+The notation does not presume that the target character
+factors through \(S\). The common residual character puts
+\(J\) in the maximal ideal.
+
+Modulo \(J\) the untwisted representation has the target
+traces on all of \(G_F\), by split Chebotarev and closedness
+of the ideal in the finite \(\mathcal O\)-module. The
+[[file:coefficient-descent.org][trace pairing lemma]] identifies it with the target over
+\(S/J\). Thus \(x\in J\), since the target is unramified at
+\(w\) and the entry \(x\) of inertia vanishes on this quotient.
+This is also true in the conjugate orientation and twist.
+The target extends from \(\mathbf Q\). We obtain
+\[
+ A\longrightarrow V\otimes_S P_m
+       \simeq T_m^D\otimes_{A_m}P_m,\qquad
+      A_m=\mathcal O/\varpi^m .
+\]
+Here \(T_m^D\) denotes the target in the paper's dual
+convention. On the residual-one inertia summand
+\(C=U/xU\), this map is the projection \(C\to P_m\) in
+the indicated target line, up to a change of basis. Indeed
+inertia coinvariants are right exact, the \(q\)-line is a
+free direct summand before tensoring and the final inertia
+action is trivial. There is no flatness requirement on \(U\).
+
+* The one intersection to check
+:PROPERTIES:
+:ID: org:01a27566-b739-76df-8d93-a6292b3d1ee7
+:ADDED: [2026-12-14 Mon 09:33]
+:END:
+
+Write \(Z=\det(q-V(\Phi))\), \(q=p^2\). From weight support
+\(xZ=0\) in \(S\), and \(Zd=0\) for the detected class
+\(d\in C\). We need just
+\[
+                      C[Z]\cap ZC=0 .
+\]
+If \(Z\bar v\) is killed by \(Z\), lift to \(v\in U\).
+Then \(Z^2v\in xU\), so \(Z^3v=0\). The algebra
+\(S[1/\varpi]\) is a product of fields and \(U\) is
+\(\mathcal O\)-torsion-free. On each field factor \(Z\)
+acts by a scalar. Hence \(Zv=0\) already in \(U\).
+No reducedness of any quotient has been used.
+
+Take the integral split operator of [[file:uniform-traces.org][the uniform estimate]],
+with value \(s\in S\) and period value \(\varpi^{h_0}\).
+The simultaneous identity gives \(sJC=0\), since \(C\) is
+a module over \(S/(x)\). Also \(Z\) reduces to the fixed
+target determinant modulo \(J\), by the same trace comparison
+used for the global map. Its target valuation is \(L\).
+Thus \(\varpi^L sC=ZsC\).
+
+Suppose \(\varpi^k d\) projects to zero in \(P_m\), where
+\(m\le L\). In \(C\) this means membership in
+\(JC+\varpi^m C\). Multiply by \(\varpi^{L-m}s\). Then
+\[
+     \varpi^{k+L-m}sd \in C[Z]\cap ZsC=0 .
+\]
+The even vertex test on the extending class now gives
+\(k+L-m+h_0+a'\ge L\). The exponent at the requested
+precision is therefore at least \(m-a'-h_0\).
+Only the relation \(sJC=0\) uses the simultaneous algebra.
+In particular one does not need \(Z=0\) modulo \(x\).
+
+Choose a cyclic summand of \(P_m\) attaining the exponent
+of the image of \(d\). Embed that summand \(A_i\) in \(A_m\)
+by multiplication by \(\varpi^{m-i}\). This preserves the
+exponent on inertia since the target is unramified. The map
+on the multiplicity space is \(\mathcal O\)-linear and the
+Galois action on that factor is trivial. We obtain the
+global coefficient map to \(T_m^D\) and the same bound
+on the singular localization. The integral odd coordinate
+was taken first, as required for the local conditions at 29.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27566-b739-76df-8d93-a628d50a3911
+:ADDED: [2026-12-14 Mon 09:33]
+:END:
+
+- A smaller quotient \(S/(J,\varpi^m)\) can have length
+  below \(m\). The test itself proves a lower bound on the
+  surviving coordinate, without assuming that a full-length
+  raised eigencharacter exists.
+- The exponent \(L\) still measures the vertex congruence.
+  It is absent from the construction of the global quotient.
+  Specializing directly is justified by the intersection
+  identity. Reduction of an arbitrary element of a larger
+  module would not have this property.
+- The estimate leaves the cost \(h_0\). The optional
+  [[file:even-defect.org][geometric improvement]] uses stronger assumptions on the
+  branches. No improvement of that cost is claimed here.
