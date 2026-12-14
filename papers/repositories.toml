@@ -1165,3 +1165,11 @@ release_output_policy = "immutable-source"
 source = "papers/transversal-survival"
 paper_ids = ["transversal_survival"]
 disposition = "active"
+
+[[repository]]
+name = "limited-independence-leakage"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/limited-independence-leakage"
+paper_ids = ["limited_independence_leakage"]
+disposition = "active"

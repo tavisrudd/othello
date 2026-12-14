@@ -619,3 +619,9 @@ id = "transversal_survival"
 dir = "papers/transversal-survival"
 main = "transversal_survival.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "limited_independence_leakage"
+dir = "papers/limited-independence-leakage"
+main = "main.tex"
+lane = "ame-lu"
