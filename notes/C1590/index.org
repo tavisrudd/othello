@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1590
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -33,6 +33,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 14:58]
   Note: Prepare and export the focused first release.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 15:07]
+  Note: Reviewed and exported limited-independence-leakage locally. See release.org for checks and tag.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -104,10 +108,15 @@ See also [[file:boundary.org][the minimax interval and approximate-marginal coun
 The proofs of [[file:stability.org][stability]], [[file:uniform.org][uniform sharpness]] and [[file:threshold.org][the distance threshold]]
 share one argument. Keep the AME-specific refinement with =ame_lu=.
 
-* STARTED Prepare limited-independence-leakage for DOI
+* DONE Prepare limited-independence-leakage for DOI
 :PROPERTIES:
 :ID: org:01a27690-9177-73c0-9f3e-2f1105bfe442
 :ADDED: [2026-12-14 Mon 14:58]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-14 Mon 15:07] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 Tavis approved the [[file:brief.org][combined note and review scope]]. Include the paper, registration, portfolio entry and local export.
 [[file:release.org][Referee reports, revisions, checklist disposition and export evidence]].

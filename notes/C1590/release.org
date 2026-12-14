@@ -41,6 +41,8 @@ Release editor owns all resolutions below. Registration bb3de9232. Revised sourc
 :END:
 =make -C papers/limited-independence-leakage update= and =make -C papers/limited-independence-leakage check= passed including byte comparison. Nix warned about future deprecation of the pinned TeX scheme. Export plan and audit on the exact revision above gave 14 files, no excluded symlinks and zero findings. PDF SHA-256 =06335b1f63416f57fc5895b55a2a177346d71556a06b45fc65f0cc0d19ba8087=.
 
+Standalone =~/src/math-papers/limited-independence-leakage= on main, local tag =v0.1.0= at =12019dc99eb100956edd25c5ceb550a006915b0b=. Materialize and verify passed. All 14 payloads compared byte for byte with the pinned source. The standalone =make check= and second manifest verification passed across 17 files, content SHA-256 =75fcb694e005b2d048ec4b8cd3e36a5cafc0ca5c476de43f091410eb404dd355=. Clean tree. No push or DOI claim. After publication verify concept and first-version records by repository before adding badges.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a27697-ef6a-701b-8a22-703bfa958a1b

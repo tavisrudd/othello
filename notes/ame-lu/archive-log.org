@@ -26,6 +26,7 @@
 - [2026-12-14 Mon 14:42] [[file:../C1592/index.org][C1592]] — transversal-survival reviewed and exported locally. Source 677314951. See release.org.
 - [2026-12-14 Mon 14:44] [[file:../C1594/index.org][C1594]] — Case (iii) report + verification in notes/C1594/report.org & verify_lemmas.py: Lemma 2 controls coherent sums & proves bounded-action uniform exp leakage (Thm A); Lemma 3 + SO(3) rounding proves full n/path-independent exp leakage for No-Sub-Stabilizer Pauli-rigid codes incl. HGP(H,H) (Thm B); exact remaining gaps isolated.
 - [2026-12-14 Mon 14:56] [[file:../C1595/index.org][C1595]] — Private comparison, residual distance theorem, sharp finite-update formula and endpoint gap. See distance.org and arrays.org.
+- [2026-12-14 Mon 15:07] [[file:../C1590/index.org][C1590]] — Reviewed and exported limited-independence-leakage locally. See release.org for checks and tag.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
