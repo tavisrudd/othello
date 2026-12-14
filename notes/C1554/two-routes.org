@@ -1,0 +1,104 @@
+#+title: C1554 · Two conditional routes for 176c2 and the second fibre
+#+date: 2026-12-13
+
+* Fixed-prime route
+:PROPERTIES:
+:ID: org:01a27254-0d6c-70d1-a7c5-c22ac6d0be46
+:ADDED: [2026-12-13 Sun 19:14]
+:END:
+
+Take the implication of Peng Theorem B, 5.1.8, at r=3.
+Retain Hypothesis 3.2.3 in ranks six and seven as an explicit
+input. This includes the odd almost-cuspidal alternative and
+the companion at an inert square-integrable block. Do not count
+Proposition 3.2.4's reference to a future sequel as a proof.
+Retain the generic unitary classification and local packet
+inputs (Chen–Zou 2.1 and 2.6, Mok and the relevant KMSW
+local results), theta correspondence, and the remaining
+hypotheses and arguments of Peng. This is a conditional
+application of a preprint, not an independent proof of it.
+See especially the use of 3.9.2 at the end of 5.1.8.
+
+Use [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::514][sym5-fano-selmer §6b, admissibility table]] for
+$F=\mathbf Q(\sqrt3,\sqrt{-11})$, $F^+=\mathbf Q(\sqrt3)$,
+ℓ=29. The representation and twist are as in the
+[[file:../C1555/specialist.org][coefficient-89 question]], with E replaced by 176c2.
+The special block at 11 survives base change. The relevant
+cuspidal lift and strong coefficient field Q are as in the
+proof of 5.1.9. The two applications differ in these inputs.
+
+| Test | 176c2 at 29 | Second fibre at 89 |
+|------+-------------+--------------------|
+| Λ1–2 | Good unramified coefficient, bad set over 2,3,11 | Good unramified coefficient, bad set over 2,3,29 |
+| Λ3 | Transvection at 11, irreducible at 5 | Transvection at 29, irreducible at 7 |
+| Λ4 | −I and inert Frobenius at 13 | −I and inert diag(2,1) |
+| Λ5 | Residue sizes 4,3,11 of orders 14,28,28 | Orders at least 11 at 2,3 and 44 at 29 |
+| Λ6 | Split class of 23 | Split class of diag(2,3) |
+| Auxiliary q | 349 satisfies the stronger congruence | [[file:../C1555/field.org][Weaker local congruence needed]] |
+| Finite class | [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex::117][At 71, residue 8]] | [[file:../C1555/graph/report.org][At 257, residue 35]] |
+
+For 176c2 the square at 13 has roots 24,7,25,23,20,1.
+It has a unique fixed line and avoids −13. Use the
+[[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::18][local rigidity lemma]] alone from §6c. For the split
+class, use two different realizations by Chebotarev as in
+[[file:../C1555/generic.org][the genericity argument]]. The ratio powers in §6b
+avoid 1 and 23 and its inverse. Since 23 has order seven
+modulo 29, principal refinement in rank six has prime-to-29
+index at the second realization. The two systems have the
+SL₂ image even after cyclotomic restriction.
+
+Assume the indicated class is rationally nonzero and finite
+over Q. Restriction preserves finiteness and corestriction
+multiplies by four. The contrapositive now gives the central
+zero over F. For 176c2, insert this zero directly at
+[[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex::338][the Artin factorization]]. Import the three positive
+intervals there for twists by 3, −11, −33, sign +1 and
+the strict second derivative bound. This gives rational
+analytic order two. Those seed intervals are quoted, not
+independently replayed here. For the other fibre use
+[[file:../C1555/values/report.org][the companion intervals]] and the separate derivative.
+The algebraic upper bound at 7 on 176c2 is a different
+argument. No such bound is transferred to 89.
+
+This route uses neither the bespoke period functional
+nor its adjunction calculation. It retains 29. Moving
+to another prime would demand a new finite class and a new
+admissibility check without eliminating Hypothesis 3.2.3.
+
+* Localized reconstruction route
+:PROPERTIES:
+:ID: org:01a27254-0d6c-70d1-a7c5-c22980c3f793
+:ADDED: [2026-12-13 Sun 19:14]
+:END:
+
+Assume instead the comparison on precisely the contributing
+packets and levels in the proof, with integral specialization
+where used. Keep the same classification inputs. The proposed
+derivation starts with [[file:split-test.org][genericity and globalization]], then
+[[file:containment.org][Igusa spectral containment]], [[file:reconstruction.org][Hodge and packet counts]]
+and [[file:integral.org][matrix units]]. To replace the full hypothesis this
+must cover every use in 3.5–3.9, including varying levels and
+the paired odd spaces. A localized proof cannot simply be
+substituted into the statement of 5.1.8 without checking those
+uses. Alternatively retain the direct reciprocity proof,
+including [[file:adjunction.org][the separate adjunction check]]. Neither replacement
+is certified by this note.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27254-0d6c-70d1-a7c5-c22803425a35
+:ADDED: [2026-12-13 Sun 19:14]
+:END:
+
+The existing coefficient already separates the adjunction
+issue from the conditional analytic result on 176c2. The first
+external question is the second field's inert congruence and
+the fixed-place application, independent of the proposed
+reconstruction. The next internal question is the exact
+level and quotient dependence of Proposition 3.6.3.
+
+[[https://arxiv.org/abs/2509.18615v1][Peng v1]], partial, hash in [[file:split-test.org][split-test.org]].
+Additional extracts 149–187, 835–857, 1046–1091, 1154–1167,
+1809–1847, 2599–2641, 2859–2884, 4093–4109, 4353–4406,
+4901–4936. LTXZZ v3 Notation 2.6.2, 1205–1209, hash in
+[[file:integral.org][integral.org]]. No external review yet.

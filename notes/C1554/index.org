@@ -58,3 +58,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:integral.org][Small images, integral matrix action and remaining hypotheses]].
 
 [[file:split-test.org][Genericity before Galois realization and the auxiliary period]].
+
+[[file:two-routes.org][Fixed-prime deduction for both fibres and scope of the bypass]].
