@@ -1,0 +1,520 @@
+#+title: C1560 · Fixed-field Frobenius avoidance · first priority audit
+#+date: 2026-12-13
+
+* Decision boundary
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b5fc8f097a
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+Full-text reads: 0. The mathematical comparisons below rely on
+partial primary reads. This is a bounded priority screen for
+[[file:plan.org][the commission]] and [[file:../C1561/brief.org][the editorial brief]]. It changes no claim ledger,
+release decision or manuscript. The strongest overlap found in
+the passages checked is a deduction from Peng A.2.2. It reaches
+an entire branch of the ratio test, including the extra single
+ratio in some cases. Treat basic existence in rank six as a weak
+positioning argument. The sharper comparison to test in review
+is the necessity and matching realization for one specified list
+of simultaneous exclusions on an irreducible parameter.
+
+This pass leaves forward coverage open. Semantic Scholar gave
+two citing records, OpenAlex one and DataCite a count of zero.
+Crossref could not resolve the DOI. Both titles in the largest
+retrieved list were traced to texts. A further citing draft on
+the author's site illustrates the danger of relying on counts.
+No claim of absence across the literature follows.
+
+* Test used
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b4f3357676
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+I checked the statement in [[file:../C1554/local-avoidance.org][local-avoidance.org]] at
+=e183c226c9a905a1e4800864204715b04c1286b4=. Fix a finite
+extension K of Q_p with p odd, residue size q, unramified
+quadratic K₁/K, even n and ℓ different from p. Entries are
+the residual eigenvalues at F² for an arithmetic lift F over K.
+Ratios use distinct indices, counting repetitions. For a fixed
+finite nonzero ratio set C, require a solution for every finite
+entry set B in the algebraic closure of the residue field at ℓ.
+The lift and irreducible finite-image parameter can depend on
+the tests. The construction asks for positive conjugate Weil
+sign and absolutely irreducible reduction. The obstruction allows
+either conjugate sign, finite inertia and unit eigenvalues.
+
+Write n=p^a 2^k m with m odd prime to p. For f dividing m put
+\[
+ t=\max(0,k+1-v_2(q^2-1)),\qquad
+ H_f=\operatorname{lcm}(2^t f,\operatorname{ord}_{m/f}(q^2)).
+\]
+Order modulo one is one. R(h) consists of nonidentity h-th
+roots after reduction and includes 1 precisely if ℓ divides h.
+The question is whether C misses R(H_f) for some single f.
+The following are my comparisons and deductions. Source labels
+refer to the read records below.
+
+* The most serious direct implication
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b34637fd61
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+P and M both ask the question preceding A.1.3. Read the
+quantifiers separately.
+
+- A.1.1 supplies a conjugate-orthogonal supercuspidal with
+  irreducible reduction when ℓ is prime to 2pr and 2r divides
+  q²−1. There is no specified avoidance list in that statement.
+- A.1.2 permits distinct supercuspidal blocks. A.1.3 at ℓ
+  prime to 2pr permits an arbitrary B and excludes q² as an
+  entry and a ratio. Its construction uses r two-dimensional
+  summands. The text before A.1.3 asks about a supercuspidal.
+  The positive Weil pairing used in that proof is a separate
+  condition from the GL sign below. Keep any textual concerns
+  private under [[file:../C1554/avoidance-literature.org][the earlier source check]] and C1556.
+- The extra adjective in 3.8.2 concerns a particular application.
+  The place choices in 5.1.8 use an avoiding place and another
+  supercuspidal place. Neither passage states an optimal partition
+  or a fixed-field if-and-only-if criterion.
+
+** Ordinary orthogonality can already do more than entry avoidance
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b20755477e
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+This is my deduction extending [[file:../C1554/avoidance-literature.org][the earlier restriction observation]].
+A.2.2 uses the ordinary Weil group of K. Keep its field and
+prime hypotheses, take n=2r with r odd, and use its inducing
+construction. For U/K unramified of degree r and R/K ramified
+quadratic, E=UR and K₁ are disjoint over K. Restriction to
+W_{K₁} stays transitive on the inducing lines. Two distinct
+p-power characters remain distinct on W_{EK₁}, since a quotient
+trivial there has order dividing two. The same separation
+survives reduction. This verifies the extra irreducibility for
+the construction, which would not follow from an arbitrary
+orthogonal representation of that degree. The invariant
+symmetric pairing b gives conjugate pairing
+\(b(v,\sigma(F)^{-1}w)\), with the square-of-lift correction.
+
+Take as forbidden inputs all square roots of B. At the source's
+arithmetic lift the polynomial is
+\((X^r-a)(X^r-a^{-1})\). Squaring permutes each group of
+r-th roots of unity, since r is odd. Within each resulting
+packet the distinct-index ratios are exactly the nonidentity
+r-th roots because ℓ does not divide r. Across the packets the
+r-th powers of the ratios are \(a^{4}\) or \(a^{-4}\).
+For any C missing the internal ratios, enlarge the original
+forbidden entry set again by all x satisfying
+\[
+  x^{4r}\in\{1\}\cup\{c^r,c^{-r}:c\in C\}.
+\]
+The power with exponent 4r of each original root is \(a^4\) or \(a^{-4}\),
+so this excludes all cross-packet failures. This also handles
+1 in C. No further bound on the conductor is needed beyond
+the source construction for the enlarged finite list. Use
+the deep-unit conventions of the earlier check. The induction
+and the orbit polynomial are essential extra data from the
+proof beyond the bare existence statement of A.2.2.
+
+For the single q² test there is an even shorter implication.
+A.2.2 explicitly excludes both signs of q as ratios under
+\(\ell\nmid q^{2r}-1\). Squaring gives the desired ratio
+exclusion. Take square roots of the entry exclusions including
+q². For instance 13⁶ is 20 modulo 29. This covers those local
+spectral tests there without supplying the specific wild
+inertia witness needed elsewhere. When p does not divide r
+the larger deduction matches f=m=r exactly. With p dividing r
+it still incurs r-cycles. For even r the unramified quadratic
+is inside E, so this particular restriction splits.
+
+** Discriminating countertests for proposed implications
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b1ffc7a066
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+1. At q=3, n=10, ℓ=7 the two H values are 2 and 5. The
+   restriction gives the five-cycle option. A construction
+   solving each singleton separately would miss the impossibility
+   for C containing both −1 and a primitive fifth root. Neither
+   a gcd test nor an argument varying the field can decide
+   this simultaneous question.
+2. At q=3, n=8 there is only H=2. For ℓ=5 the ratio q²
+   is −1, and at ℓ=2 the ratio is 1 from a double root.
+   Entry avoidance still works. The latter example is outside
+   A.1.3's coefficient hypotheses. The former distinguishes
+   a sum in A.1.3 from an irreducible. An obstruction needs
+   only one B, for instance the stated union of 2j-th roots
+   for j from 1 to n.
+3. The all-lists condition \(2n_{p'}\mid q^2-1\) follows by
+   testing all R(H_f) together. A.1.1's divisibility by n
+   alone would be inadequate, even for p prime to n. At
+   q=3 and n=6 the p-part can be put in wild ramification.
+   The r=3 restriction instead retains third-root ratios.
+
+* How far structure theorems go
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4b0b5df81ae
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+- BH gives inducing data from a tame field, an irreducible
+  wild restriction and a tame factor. S proves odd residue
+  degree for the tame parameter field in the unramified
+  involution case and odd relative degree under its stated
+  hypotheses. AKMSS expresses torsion number by ramification
+  index and uses it in an Asai factor. These are substantial
+  precedents for the inertia count. Indeed an unramified
+  self-twist of order f already forces spectral stability
+  under multiplication by f-th roots at a Frobenius of K₁.
+  This last step is my inference by conjugacy, with multiplicities
+  retained upon reduction. The H_f divisibility by f should
+  not carry the paper's priority argument.
+- Neither that self-twist deduction nor the affine permutation
+  order formula in Bors alone gives an actual cycle divisible
+  by H_f. An operator order can be the least common multiple
+  of several shorter cycles. On the cyclic tame orbit the
+  missing steps are to identify conjugation followed by duality
+  with an affine action, rule out odd cycles using odd wild
+  dimension and bounded eigenvalue orders, and choose one
+  index attaining the necessary prime-power divisibilities
+  simultaneously. These are elementary once the action is
+  found. The obstruction in isolation is therefore exposed
+  to a short-derivation objection. BH2 bounds multiplicity
+  on a cyclic subgroup of the inertia image, a different
+  spectrum. KM characterizes a pole of a modular Asai factor.
+  A pole criterion does not specify an individual residual
+  Frobenius lift or a list of ratios.
+- For sufficiency one needs a parameter with the right
+  conjugate sign and an adjustable arithmetic lift after
+  fixing the underlying field. The induced classification
+  by itself supplies no simultaneous choice of tame affine
+  action, wild degree and diagonal variation preserving
+  residual irreducibility. The construction should isolate
+  exactly those choices. Treat the novelty risk as highest
+  for ingredients and much less settled for the joint statement.
+
+* Secondary claims and fallback
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4afbd737908
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+- Preparing inductions before the exclusions is a different
+  quantifier order. P already varies the lift after choosing
+  a sufficiently large conductor in A.2.2. For bounded lists
+  a counting argument on that branch should therefore be
+  expected. The sharper test is the exact minimum number
+  of complex inducing choices simultaneously for every ℓ
+  different from p and every embedding. Its lower bound
+  needs the invariant inertia count and incomparable minimal
+  H values. The example with 2 and 5 tests this directly.
+- P A.1.3 gives a common lift for many rank-two summands in
+  the indicated range. A partition theorem must also handle
+  arbitrary prescribed even degrees, cross ratios in both
+  directions and equality after reduction. The fixed lift
+  construction with adjusted radicands is the comparison to
+  emphasize. Once the partition result is available, the
+  two-block upper bound for one ratio is a short consequence
+  of H_m dividing n and the split 2+(n−2). The rank-eight
+  test gives sharpness. Count these as consequences rather
+  than independent headline discoveries.
+- For a quiet local paper I would lead with the simultaneous
+  criterion and its obstruction and construction together.
+  If a prior result covers that theorem, audit the optimal
+  catalog and the common-lift partition theorem independently
+  before deciding whether either warrants a separate claim.
+  If both reduce immediately, retain the argument as an
+  explicit construction or proof note. No pre-emption was
+  established by the checked passages. No extraction, separate
+  paper or DOI action is authorized by this record.
+
+* Sign and transfer boundary
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4ae939a8859
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+Use the smooth complex normalization in BH introductory §1,
+matching irreducible Weil representations to supercuspidals,
+with no cohomological Tate correction to F². Mi states dual
+compatibility and the implication from conjugate self-duality
+of the GL representation to that of the parameter. For the
+reverse implication the required general input is equivariance
+of the GL correspondence for field isomorphisms and duals.
+This pass has not checked an original proof of that full
+naturality statement. P uses the translation at the start
+of A.1.1 and A.1.3. Keep the local Weil statement independent.
+
+T Lemmas 1.8 and 4.3(i) use the square of the chosen conjugating
+element and give positive representation sign for the split
+matrix algebra over a quadratic field extension. Its field
+involution can be represented by the order-two linear map
+on the underlying vector space over the smaller field. Thus
+the GL test has no extra square acting there. On the Weil
+side the lift need not square to the identity and its action
+belongs in the form. Mi's newform argument gives another
+check on the GL side. Do not infer positive Weil sign from
+the GL sign. No local-to-global packet assertion follows.
+
+* Four calibration passages for the brief
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4adb1b12b74
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+These are reading suggestions for [[file:../C1561/brief.org][the brief]], paraphrased
+from the identified texts.
+
+1. P, end of Definition A.1.2 through A.1.3, extract
+   5059–5088. Put the gap in the requested quantifiers
+   immediately before the construction. Distinguish the
+   lift used to test the pairing from the one being varied.
+2. BH §1.4, 636–670. Define the inducing datum and give
+   the classification before reducing a tame factor to
+   an unramified induction in the proof.
+3. P A.2.2, 5428–5438 and 5478–5489. Pass from the
+   residual irreducibility check to a displayed orbit
+   polynomial, then list the finitely many prohibited values.
+4. S Lemma 5.15, 1185–1195 and Proposition 9.8, 2394–2404.
+   State the two different oddness assertions with their
+   respective extension and representation hypotheses.
+   This is a useful model for separating the odd inertia
+   count from the power of two in the cycle obstruction.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4acab542449
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+All locators refer to the cache's pdftotext line numbers unless
+a page or theorem is specified. Reads were selective within the
+listed sections. Cached arXiv keys link to the version checked.
+The additional PDF excerpts of P and M used layout-preserving
+extraction on pp. 50–55. This is a fresh check of pinpointed
+passages, with the longer comparison linked above. No version
+ordering is inferred for undated author files.
+
+- P · partial · Peng [[https://arxiv.org/abs/2509.18615v1][arXiv:2509.18615]] v1.
+  2654–2662 (3.8.2), 4139–4144 and 4161–4175 (5.1.8),
+  4908–4925 (A.1.1), 5047–5088 (A.1.2–3), 5286–5310,
+  5428–5438, 5458–5489 (A.2.2). SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- M · partial · Peng author file [[https://math.mit.edu/~hao_peng/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf][PENG:polarized-mit]].
+  2635–2649, 4145–4147, 4167–4183, 4923–4928, A.1.2–3
+  question and statement at 5056–5078, 5292–5298 and
+  polynomial at 5444. The [[https://hpeng3538.github.io/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf][GitHub author download]] matched
+  exactly, 543869 bytes. Shared key, SHA-256
+  =ec254afc37a7afdec05c164961aca7f9ef3849d3e7c5ad97cb8015c20399aa8f=.
+- PW · partial · Peng and Whitmore [[https://arxiv.org/abs/2602.04778v1][arXiv:2602.04778]] v1.
+  1–7, 96–97 and 3401–3406. The citation points to §1.2
+  in connection with a global application of rigidity.
+  SHA-256
+  =0358f19965821721570808233c155a08847f23f37d13df7cc44258adf1f61494=.
+- Sw · partial · Sweeting [[https://sites.mit.edu/sweeting/files/2026/12/level-raising-CDM.pdf][S2:296980803]], MIT author PDF,
+  no version number used. 1–6, 927–943 and bibliography
+  3764. The two references to [64] concern global rank zero
+  and an announced orthogonal application. SHA-256
+  =6bde936048d8dcc36306ed79c7725085a33ee5e1ff54eb96dc2d71e519835389=.
+- P2 · partial · Peng [[https://hpeng3538.github.io/BBK_orthogonal.pdf][PENG:BBK-orthogonal]], author draft.
+  The site labels it as the self-dual sequel. The PDF title is
+  /Higher Kolyvagin theorems in the arithmetic Gross–Prasad setting/.
+  Title, abstract opening and targeted hits 1–11, 136, 145–146,
+  11828, 12316 and bibliography 15790–15791. Search on the
+  extracted text for =Pen25b|supercuspidal|Frobenius lift|avoid=
+  found the sequel relationship, global uses and supercuspidal
+  hypotheses. These passages do not answer the local question.
+  No identification with a final thesis is assumed. SHA-256
+  =3f8edc4d35062dc2258e0e11f0bed446ded792109b9c2b1b9847c5396d1eddcc=.
+- BH · partial · Bushnell and Henniart [[https://arxiv.org/abs/1103.5316v2][arXiv:1103.5316]]
+  v2, 32–46 and §1.4 definition, theorem and proof opening
+  636–670. SHA-256
+  =ca3a59ca755bd584357a67d60e7e2fad3412c8ff57d85eec0c31178bf42d0e5e=.
+- BH2 · partial · Bushnell and Henniart [[https://arxiv.org/abs/1809.05666v3][arXiv:1809.05666]]
+  v3, 1–14 and introduction line 42 only. SHA-256
+  =6e99ef513c62fa15b2a794a53c45d374081cca41299042ff109e4dd4eedbd691=.
+- S · partial · Sécherre [[https://arxiv.org/abs/1807.07482v2][arXiv:1807.07482]] v2,
+  98–105, 1185–1195, 2393–2404, 2692–2699. SHA-256
+  =711da778f746f50260e067c11821d5f80c84aa0e4ff28c943a8f1536bfb7efc0=.
+- AKMSS · partial · Anandavardhanan et al. [[https://arxiv.org/abs/1807.07755v3][arXiv:1807.07755]]
+  v3, Corollary 7.6 opening 1433–1450 and Remark 7.7
+  1499–1505. The index identity is reported there by citation.
+  Their [14] §6.2.5 is secondary only through that remark.
+  SHA-256
+  =d5308e99319abf7909489561a6e176e19c85641afaaf3e429b2da40cab28b42d=.
+- KM · partial · Kurinczuk and Matringe [[https://arxiv.org/abs/1903.02427v3][arXiv:1903.02427]]
+  v3, introduction Theorem 1.2 and discussion 61–70. SHA-256
+  =0c359cfb36d3d1bfca065af671ca0fa379683991d88e4e9f0e60910e447ef87e=.
+- Bors · partial · [[https://arxiv.org/abs/1501.07172v2][arXiv:1501.07172]] v2, §2.1,
+  product cycle rule at 177, order and power-orbit formulas
+  253–262. SHA-256
+  =accc3c924b574c93dc1b9d90d4bb90873f703e8e166621316430aeb3c8b5cfbc=.
+- T · partial · Takanashi [[https://arxiv.org/abs/2204.08830v2][arXiv:2204.08830]] v2,
+  207–220, 225–236 and 704–716. SHA-256
+  =e9e781612e8ee3e9de935b9fcdc023288e010893a8276ffc70db8fade0000554=.
+- Mi · partial · Mieda [[https://arxiv.org/abs/1603.04691v1][arXiv:1603.04691]] v1,
+  16–23, 48–60 and 1365–1374. The newform theorem
+  [JPSS81, §5] is secondary only through 1365–1374.
+  SHA-256
+  =2e797c55550de323105c8e153ccf131f5899127b03a44c3f7df058d31a6fcdb1=.
+
+* Pinned seed and coverage
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4abbb27ae5c
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+Run 13 December 2026, Vancouver date (some endpoint dates
+14 December UTC). Service metadata and HTML link locators below
+are abstract/metadata only. They are not independent mathematical
+sources. The source PDFs above were checked by cache key before
+download. Counts are from this run only.
+
+- The arXiv submission history showed [v1] alone. DataCite
+  returned version 1, citationCount 0 and no related identifiers.
+  zbMATH Open returned one record, 902837577, with the same
+  arXiv identifier. This was a seed check, not a zbMATH subject
+  or citation search.
+- OpenAlex returned W4416258254, exact title match, cited_by_count
+  1. Its citing filter returned one record W7127917754 (PW).
+  Screened title, DOI and abstract terms for local spectral or
+  avoidance conditions. Followed the citation in the PDF.
+- Semantic Scholar's direct seed lookup with citations returned
+  HTTP 429. DOI alias lookup gave 404. The pinned arXiv citations
+  endpoint returned a complete page of length 2 with offset 0
+  and no next page. The first parser expected a mapping for
+  data. On retry I inspected the list itself. Expanded fields
+  confirmed PW and Sw. Screened both by title, authors and
+  identifiers, with no supplied abstract or open PDF for Sw,
+  then checked both PDFs. PW paper ID
+  =8328de1039df8cc3978b3e36a71f41d2702638e4=, Sw
+  =289804308db5bbd52a904476626f4429453232b7=. Direct requests
+  for Sw metadata and a narrower seed count were rate limited.
+- Crossref returned 404 on both forms. Its count is unknown.
+  I counted only successful, identifier-matched responses with
+  a count or enumerated results. A missing key, failed request
+  or search without a parsed result is never a zero.
+- The old Sweeting research URL failed DNS here. The MIT
+  profile led to the new site. Browser retrieval failed, but
+  a direct HTML request and its public WordPress media index
+  returned the PDF location. The author's first and second
+  Peng PDFs were found through the GitHub author page. The
+  direct MIT index extraction was inconclusive. MathSciNet
+  and Google Scholar both returned HTTP 403, NOT COVERED.
+  No general review, thesis-repository or paywalled publication
+  search. A final thesis, any later copies and nonindexed work
+  remain open. The graph check covers the first Peng preprint
+  only. A further pass should chase the structural references
+  and their citation trees before asserting priority.
+
+Service queries and link checks, verbatim.
+
+#+begin_example
+https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.18615
+https://api.crossref.org/works/10.48550/arXiv.2509.18615
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2509.18615?fields=title,citationCount,citations.title,citations.externalIds
+https://arxiv.org/abs/2509.18615
+https://api.datacite.org/dois/10.48550/arxiv.2509.18615
+https://api.zbmath.org/v1/document/_search?search_string=2509.18615
+https://scholar.google.com/scholar?q=%222509.18615%22
+https://mathscinet.ams.org/mathscinet/search/publications.html?pg1=ALLF&s1=2509.18615
+https://api.openalex.org/works?filter=cites:W4416258254&per_page=100&select=id,title,doi,abstract_inverted_index
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.48550/arXiv.2509.18615?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2509.18615/citations?fields=title,externalIds&limit=100
+https://api.crossref.org/works/10.48550/arxiv.2509.18615
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2509.18615?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/289804308db5bbd52a904476626f4429453232b7?fields=title,abstract,authors,year,externalIds,openAccessPdf,url
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2509.18615/citations?fields=title,externalIds,openAccessPdf,authors,abstract,year&limit=100
+https://math.mit.edu/~hao_peng/
+https://hpeng3538.github.io/index.html
+https://sweeting.scholar.princeton.edu/research
+https://sweeting.scholar.princeton.edu/
+https://math.mit.edu/directory/profile.html?pid=2795
+https://sites.mit.edu/sweeting/
+https://sites.mit.edu/sweeting/research/
+https://sites.mit.edu/sweeting/wp-json/wp/v2/media?search=level&_fields=source_url
+#+end_example
+
+* Search log
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4aa05a0a9ee
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+Web search on the same date. One query per call, short response,
+no time filter. Scope is the returned result segments, counted
+before deduplication, not a hit count for the underlying index.
+I split at newlines before lines containing “ (http” and retained
+segments whose first line contained that marker. Screened 419
+title/snippet/URL segments, including repeats, with the following
+case-insensitive expression. 171 passed. A zero means no parsed
+segment in this interface. I sampled matches by topic and
+identifier for the targeted primary checks above. I did not read
+171 texts or verify the relevance of every match. The pattern
+misses synonyms, and some strings matched only in references.
+For promotion I looked for variation of a Weil lift, an
+irreducible conjugate parameter, arithmetic constraints on
+forced ratios or inertia degrees, an exact sign convention,
+or a source-version or citing lead.
+
+#+begin_example
+avoid(ing|ance)|conjugate[ -](self|orthogonal)|galois self.dual|distinguished by a galois|torsion number|tame parameter|regular cycle|frobenius (lift|coset)|peng|level.raising method|asai .*factor|wild inertia|decomposed generic|eigenvalue ratios|prescrib.{0,15}frobenius|cycle lengths|local langlands correspondence
+#+end_example
+
+Each row gives returned/matched segments followed by the exact query.
+
+#+begin_example
+1. 13/13  "2509.18615" "Peng" Frobenius avoiding polarized motives
+2. 5/5  "avoiding good representation" "supercuspidal" Peng Frobenius conjecture
+3. 1/1  "On the Beilinson-Bloch-Kato conjecture for polarized motives" "Peng" site:arxiv.org
+4. 17/10  "decomposed generic" unitary supercuspidal Frobenius ratio "residual"
+5. 8/0  "residual Satake" "banal" unitary "Frobenius" level raising supercuspidal
+6. 16/1  "cyclotomic ratio" "Frobenius" unitary residual generic level raising
+7. 14/4  "adjoint Frobenius" spectrum "supercuspidal" "ratio" unitary
+8. 13/6  "conjugate self-dual" "admissible pairs" wild inertia supercuspidal distinguished
+9. 16/3  "conjugate-orthogonal" "monomial" Weil parameters Frobenius eigenvalues supercuspidal
+10. 17/10  "self-dual" "torsion number" "unramified" endo-class supercuspidal representation
+11. 15/12  "Frobenius coset" eigenvalues Weil group "wild inertia" irreducible representation
+12. 14/9  "Frobenius" "unramified self-twist" "Weil" representation wild inertia tame parameter
+13. 22/9  "cycle lengths" affine permutation cyclic group fixed point free spectrum
+14. 18/4  "regular semisimple" "Frobenius" prescribed eigenvalue ratios inertia coset residual representations
+15. 13/6  "supercuspidal" "avoiding" conjugate self-dual "Frobenius lift" simultaneous prescribed spectra
+16. 20/0  "Weil representations" prescribed Frobenius eigenvalues uniform in ℓ lift inertia monomial avoidance
+17. 18/14  "supercuspidal" "Asai" parity conjugate-orthogonal "local Langlands" signs
+18. 5/2  "B-avoiding" "Peng" "Frobenius" supercuspidal auxiliary primes ratios
+19. 16/2  "prescribed" "Frobenius" induced Weil parameters simultaneous lifts minimum number of summands unitary group
+20. 3/3  site:arxiv.org "Galois self-dual cuspidal types and Asai local factors" torsion
+21. 10/4  site:arxiv.org irreducible Weil representations tame parameter field restriction wild inertia Bushnell Henniart
+22. 10/3  site:arxiv.org selfdual local Galois parameters regular supercuspidal unramified Frobenius "order" conjugate
+23. 0/0  site:arxiv.org "prescribed" "Frobenius" "supercuspidal" conjugate selfdual "eigenvalues" unitary tame eigenvalue ratios
+24. 0/0  site:arxiv.org "Weil" "Frobenius" irreducible "torsion number" tame inertia field cuspidal
+25. 1/0  site:arxiv.org "Galois self-dual" "ramification index" distinguished supercuspidal
+26. 10/4  site:arxiv.org cycle lengths affine linear maps cyclic group order permutation finite group regular cycle
+27. 8/8  "2509.18615" 2026 "Peng" polarized arXiv:2602 -site:scirate.com
+28. 15/6  "Higher Kolyvagin theorems" "Peng" thesis arithmetic pdf
+29. 6/6  site:math.mit.edu/~hao_peng "supercuspidal" "avoiding" arithmetic GGP
+30. 6/6  site:arxiv.org "B-avoiding" good representation inert supercuspidal Kolyvagin Peng
+31. 0/0  "The Bloch-Kato conjecture on Shimura varieties" "level-raising method"
+32. 19/1  "Bloch–Kato conjecture on Shimura varieties" level raising PDF
+33. 1/1  "Bloch-Kato" "Shimura varieties" "level-raising method" thesis 2026
+34. 10/5  site:arxiv.org "Galois" "conjugate" "Langlands" Mieda parity supercuspidal Weil sign
+35. 15/12  Naomi Sweeting "level-raising method" Shimura PDF
+36. 23/0  Naomi Sweeting notes lectures 2026 Bloch Kato conjecture Shimura varieties pdf
+37. 3/1  "Naomi Sweeting" "lectures" "Shimura" notes level raising 2026 site:github.io
+38. 18/0  "Naomi Sweeting" homepage 2026 mathematics notes colloquium survey arxiv
+#+end_example
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27303-5744-73c0-88b7-b4a9ebd5e809
+:ADDED: [2026-12-13 Sun 22:25]
+:END:
+
+No existing verdict or novelty sentence changed. The audit
+is private. Any proposed priority wording belongs in a
+separately reviewed ledger decision. No card status, manuscript,
+ledger, snapshot, public summary or DOI was changed.
