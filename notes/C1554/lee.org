@@ -1,0 +1,123 @@
+#+TITLE: C1554 — Lee’s split congruence relation in sym5-fano-selmer
+#+DATE: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2722e-e92c-74f9-b096-f4ba1bd95490
+:ADDED: [2026-12-13 Sun 18:33]
+:END:
+The cited theorem states the required cohomological implication. Keep a
+source-proof hold on [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::338][spectral containment]] for independent verification.
+I found a projection-degree discrepancy in the cited version that enters
+the proof of the polynomial relation itself. This is a gap in my ability
+to certify that proof. I have no counterexample to the theorem.
+
+* What follows from the statement
+:PROPERTIES:
+:ID: org:01a2722e-e92c-74f9-b096-f4b929d8286e
+:ADDED: [2026-12-13 Sun 18:33]
+:END:
+Lee §2 uses a totally real field, here our F^+ of degree two. Take an odd
+rational prime split completely in our CM field F, away from 29, bad
+reduction and level, and a place over it. Both local groups are split
+GL_N with product hyperspecial level. The stated common-similitude PEL
+lift has the same adjoint datum and derived group, giving abelian type.
+Constant coefficients satisfy the central condition. The compact real
+factor excludes a rational split torus in the derived group, so at neat
+level the variety is smooth proper. Intersection cohomology here gives
+ordinary cohomology with the usual indexing shift.
+
+Theorem 2.0.1, p. 6, gives at fixed level all three assertions on
+intersection cohomology, namely commuting operators commuting also with
+Hecke at and away from p, product geometric Frobenius, and annihilation
+by the respective polynomials. The introductory correspondence statement
+alone would leave a comparison to check. No semisimplicity criterion,
+strong irreducibility or Hodge weight hypothesis enters this application.
+
+In (2.11.3), p. 22, the highest weight is the dominant conjugate of the
+inverse cocharacter. The compact entry is zero for U_N itself. Its
+representation is one-dimensional trivial with exponent zero, giving
+X−1, hence the identity operator. The scalar zI in the auxiliary PEL
+lift does not enter this calculation. At the distinguished embedding
+the cocharacter has entries (0,…,0,−1), giving the standard representation
+after inversion and Weyl conjugation, with exponent (N−1)/2. Interchanging
+the CM embeddings reverses the orientation. This calculation alone does
+not identify the paper’s D_π^c in its reciprocity conventions.
+
+Consequently only the full geometric Frobenius relation is needed. At
+each level restrict it to the π_f^K contribution and evaluate the
+spherical coefficients there. This gives containment of eigenvalues
+on the multiplicity space, without asserting equality of multiplicities.
+One can vary the level away from p after eliminating the compact operator.
+No compatibility of the auxiliary partial operators across levels is needed.
+
+* Where verification stops
+:PROPERTIES:
+:ID: org:01a2722e-e92c-74f9-b096-f4b8348d6749
+:ADDED: [2026-12-13 Sun 18:33]
+:END:
+1. Lee §2.7 defines the action on a geometric point by intersecting with
+   C × {x} over the second projection and pushing along the first. The
+   text explicitly identifies the intersection with the p₂-fibre. Thus
+   at a singleton étale fibre the multiplicity is one. Pushforward of a
+   geometric point contributes its residue degree, also one, even if the
+   first projection is purely inseparable.
+2. The definition preceding Prop. 2.9.1 takes the Zariski closure of pairs
+   (Θ_x(μ_i^{-1}(p)),x), with no extra scalar. Prop. 2.9.1 gives singleton
+   ordinary fibres. Lemma 2.10.2, p. 20, says p₂ is étale and p₁ purely
+   inseparable of degree p^{⟨2ρ,μ_i⟩}. The proof again assigns degree one
+   to p₂. For the active component the other degree is p^{N−1}.
+3. Yet the first point calculation in the proof of Prop. 2.10.3, p. 21,
+   multiplies the point by that other degree. Its sentence about p₂ says
+   both étale and totally inseparable. This discrepancy matters beyond
+   the product formula. In Prop. 2.12.1, pp. 23–24, the substitution
+   following (2.12.2) again uses the degree factor to reach the weighted
+   Levi relation of Prop. 2.11.4. Merely matching closed points in
+   Prop. 2.9.1 does not supply a length. The compact case has degree one
+   and cannot expose this issue.
+4. Independently, (2.10.4) describes a dual graph. With (Fr,id) and
+   §2.13.1's pull along p₂ and push along p₁, the operator on constant
+   coefficients is Fr_* = p^{N−1}(Fr^*)^{-1}. This interchanges standard
+   and dual normalized Satake roots. A uniform choice between these two
+   orientations is exactly what the manuscript’s determinant twists can
+   distinguish. Those twists cannot supply the missing point multiplicity
+   in the proof of the polynomial relation.
+
+* Narrow discharge test
+:PROPERTIES:
+:ID: org:01a2722e-e92c-74f9-b096-f4b75907449a
+:ADDED: [2026-12-13 Sun 18:33]
+:END:
+Obtain a separate full Frobenius congruence for this proper abelian-type
+datum at split primes, or check a corrected proof reconciling the fibre
+length with the twisted Satake calculation and the graph convention.
+An input restricted to the PEL lift would also require explicit descent
+to U_N. A result for the full Frobenius alone avoids all partial operators.
+No assertion here about absence of a correction or of another source.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a2722e-e92c-74f9-b096-f4b6a656eb01
+:ADDED: [2026-12-13 Sun 18:33]
+:END:
+- Si Ying Lee, [[https://siyinglee.github.io/files/semi.pdf][Semisimplicity of étale cohomology of certain Shimura varieties]],
+  undated author PDF, 30 pages, cache =web:siyinglee-semi=, SHA-256
+  =5f5a02dd1b512f32639a5b88e576f303e696db0ff15988d2ccfd95fe04956d7a=.
+  Read depth *partial* via cached extracted text, with the conflicting
+  projection statements rechecked by layout extraction of PDF pp. 20–21.
+  Passages consulted include abstract opening, Thm. 1.0.4, §2 setup and
+  Thm. 2.0.1, Remark 2.5.1, §2.7 opening through Lemma 2.7.1 statement,
+  Prop. 2.8.6, §2.9 definition and Prop. 2.9.1 opening, §2.10 ordinary
+  point test and Lemma 2.10.2 through Remark 2.10.6, §2.11 Satake
+  normalization and Prop. 2.11.4, Prop. 2.12.1 statement and point
+  substitution around (2.12.2), §2.13 correspondence conventions and
+  conclusion, and §3 opening. No complete proof audit of Lee.
+- [[https://arxiv.org/abs/2206.07283][arXiv:2206.07283]], *abstract/metadata only*, arXiv web listing dated
+  15 June 2022. No comparison with arXiv PDF. The [[file:../../papers/sym5-fano-selmer/refs.bib::193][bibliography]] specifies
+  the author copy. Web lookup used the author and title plus “partial
+  Frobenius Eichler Shimura corrections erratum arxiv 2206.07283”.
+  This was a targeted verification, with no priority verdict.
+- Internal target *partial*, sym5-fano-selmer §6b lines 317–396,
+  SHA-256 of section file at review
+  =befe7d35bd1266600efa90aa501995a52dde8a5991f28caffa69f136dc91cace=.
+  Cross-check of source identity only in [[file:../C1331/report--localized-cohomology-29.org::330][C1331 source table]] (*partial*).
