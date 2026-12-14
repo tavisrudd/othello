@@ -1,0 +1,207 @@
+#+title: C1590 · Uniform classical lower bound and odd independence
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27650-c17d-7684-900e-ce496b7b8312
+:ADDED: [2026-12-14 Mon 13:48]
+:END:
+
+For each integer k≥2 set h=floor(k/2), m=2h+1. For every real
+0<v≤k there are k-wise independent unit phases with total complex
+variance exactly v and
+\[
+ \left|E\prod Y_j-\prod EY_j\right|\ge(c v/k)^h
+\]
+for one absolute c>0. They can even be m-wise independent. Thus
+[[file:extensions.org][the disk upper bound]] has the right dependence on k and v up to
+absolute constants inside the power, using order 2h for its upper
+bound. Encoded flags transfer the uniform lower bound to operator
+compression, even for approximation by the best scalar. This is an internal proof,
+with no literature or priority assessment.
+
+* Move binomial mass without changing low moments
+:PROPERTIES:
+:ID: org:01a27650-c17d-7684-900e-ce483685d863
+:ADDED: [2026-12-14 Mon 13:48]
+:END:
+
+First take 0<v≤m/4096. Choose n the smallest even integer at least
+\(m^2/(256v)\), so n≥16m. Set
+\(\theta=\arcsin\sqrt{v/n}\). Then
+\[
+ 1/16\le \theta n/m\le 1/8,
+\]
+using \(n\le(1+2/(16m))m^2/(256v)\) and
+\(\arcsin x\le(\pi/2)x\). Write D=floor\(\sqrt{n/m}\).
+For each integer 0≤r<D take m equally spaced nodes
+\[
+ x_j=n/2+r+(j-h)D,\qquad 0\le j<m .
+\]
+These grids are disjoint by residues. Each node lies within
+\(\sqrt{mn}\le n/4\) of n/2. In a binomial B with parameters
+(n,1/2), each has probability at least \(e^{-8m}/(4\sqrt n)\).
+Indeed the central atom is maximal and Chebyshev puts at least
+3/4 of the law within \(\sqrt n\) of the center. At displacement
+t≤n/4 the ratio to that atom is at least
+\(((n/2-t)/(n/2+t))^t\ge e^{-8t^2/n}\).
+
+Let \(a_{rj}\) be the Lagrange weights for evaluation at n on this
+grid. Since \(j!(m-1-j)!\ge((m-1)/(2e))^{m-1}\),
+\[
+ |a_{rj}|\le \frac{(n/D)^{m-1}}{j!(m-1-j)!}
+ \le (1024n/m)^h .
+\]
+Add mass \(p=(e^{-32}m/(1024n))^h\) at n and subtract
+\(p a_{rj}/D\) at each grid node. This gives a probability law.
+Indeed \(p|a_{rj}|/D\le 2\sqrt{m/n}e^{-32h}\le
+e^{-8m}/(4\sqrt n)\) for h≥1, and interpolation preserves every
+moment through degree m−1, including mass.
+
+Average the law with its reflection about n/2. It now matches B
+through degree m since the mth centered moment vanishes. Draw W
+from it and conditionally choose a uniform string of W plus signs
+and n−W minus signs. Pattern probabilities on ℓ≤m sites are
+expectations of degree ℓ polynomials in W, by sampling without
+replacement. The signs are therefore m-wise independent. Their
+phases \(Y_j=e^{i\theta X_j}\) have total variance
+\(n\sin^2\theta=v\). The expectation difference from independence
+is real and equals p times the average over r of
+\[
+ f(n)-\sum_j a_{rj}f(x_j),\qquad f(x)=\cos(2\theta(x-n/2)).
+\]
+Reflection leaves this expression unchanged.
+
+* Control cancellation in the interpolation error
+:PROPERTIES:
+:ID: org:01a27650-c17d-7684-900e-ce4758cb21f4
+:ADDED: [2026-12-14 Mon 13:48]
+:END:
+
+The error on each grid is \(\prod_j(n-x_j)\) times the divided
+difference on the grid and n. The latter is \(1/m!\) times the
+expected mth derivative at a uniform convex combination of these
+m+1 points. To see the formula, integrate the mth derivative on the
+simplex with ordinary coordinate volume 1/m!. Holding all interior
+weights fixed, integrate along the split of remaining mass between
+the two extreme nodes. The fundamental theorem gives the difference
+of the two face integrals divided by the extreme gap, the recursion
+for divided differences.
+
+The weight s on n has density \(m(1-s)^{m-1}\). Conditional on s,
+the other normalized weights are uniform simplex spacings, hence
+the gaps cut by m−1 independent uniforms on [0,1] after sorting
+(the ordered sample has constant density). Their weighted average
+of the equally spaced nodes has law
+\[
+ n/2+r+D\sum_{j=1}^{m-1}(U_j-1/2).
+\]
+Indeed summation by parts gives the last node minus D times the
+sum of the sorted samples, and reflection preserves the uniform law.
+Consequently, apart from the common sign \((-1)^{h+1}\) and factor
+\((2\theta)^m/m!\), the divided difference is
+\[
+ \int_0^1 m(1-s)^{m-1}
+ \operatorname{sinc}(\theta D(1-s))^{m-1}
+ \sin(\theta ns+2\theta r(1-s))\,ds ,
+\]
+where sinc is sin(x)/x with value one at zero.
+
+Put \(a=\theta D\le1/32\) and \(R=\operatorname{sinc}(a)^{m-1}\).
+For 0≤x≤1/32, sinc is decreasing, ≥1/2 and its logarithmic
+derivative has magnitude ≤1, by integrating cos(tx) over 0≤t≤1.
+Thus the sinc power in the integrand lies between R and
+\(R e^{ms/32}\). The sine is nonnegative through s=16/m or
+the end of the interval, since its argument is at most 2+1/16.
+On \([1/(2m),1/m]\) it is at least 1/64 and the density is at
+least m/e. This contributes at least \(R/(128e)\). Any remaining
+negative contribution has magnitude at most
+\[
+ R\int_{16/m}^\infty m e^{-ms/2}\,ds=2R e^{-8},
+\]
+using m≥3. Hence the integral exceeds R/1000.
+
+All errors have the same sign and magnitude at least
+\[
+ (n/4)^m(2\theta)^m R/(1000m!)\ge 64^{-m}/1000 .
+\]
+Multiplying by p gives the stated lower bound for an absolute c,
+since \(m\le3h\) and \(m/n\ge v/k\). This argument requires
+only n≥16m at the indicated frequency, with no additional growth
+assumption on n relative to m.
+
+For m/4096<v≤k start at \(v_0=m/4096\). Add 2k independent
+phases, independent also of the old variables, each with variance
+\(u=(v-v_0)/(2k)\le1/2\) and mean \(\sqrt{1-u}\) (take
+conjugate values equally likely). The difference is multiplied
+by \((1-u)^k\ge2^{-k}\), absorbed by decreasing c since
+\(v_0/k\ge1/4096\) and k≤3h.
+
+* Quantum transfer by encoded flags
+:PROPERTIES:
+:ID: org:01a27651-273c-7481-981a-5bcdc3ba60ce
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Apply the flag construction of [[file:threshold.org][Terra's threshold argument]].
+Write N for the full number of physical sign sites, including any
+padding. Let \(p_0,p_1\) be the constructed sign law and the uniform
+independent law on N bits. Use N+1 copies of a pure two-dimensional
+qubit code of distance greater than m (take t large enough in
+[[file:review.org][the shortened Reed–Muller example]]). Their tensor product encodes the
+orthonormal flags \(F_{b,x}\) indexed by a bit and an N-bit string.
+For any flag subset T of size ≤m the reduction of
+\(|F_{b,x}\rangle\langle F_{b',x'}|\) is
+\(\delta_{bb'}\delta_{xx'}I_T/2^{|T|}\) by applying purity in
+each block separately, including blocks where T is empty.
+
+Use the two orthonormal states
+\[
+ \sum_x\sqrt{p_b(x)}\,|x\rangle|F_{b,x}\rangle,
+ \qquad b=0,1 .
+\]
+In a reduction to at most m total sites the flag identity kills
+all cross terms. Both diagonal reductions are maximally mixed
+by m-wise independence and uniform bit marginals. Thus the span
+is m-uniform. Act by the corresponding single-qubit diagonal
+phases on the N sign sites and the identity on all flags. The
+compression is diagonal with entries the two classical product
+expectations and P=v. Its distance to the best complex scalar
+is half their separation, absorbed by decreasing c.
+
+* Odd order for the two quantum cosets
+:PROPERTIES:
+:ID: org:01a27650-c17d-7684-900e-ce46e75581b1
+:ADDED: [2026-12-14 Mon 13:48]
+:END:
+
+For fixed h≥1 append a binary one to every column of the
+[[file:review.org][binary lower construction]]. No odd number of columns sums to
+zero. The previous even-subset proof gives independence through
+2h+1. The code now includes complements and has size at most
+\(2(n+1)^h\). The polynomial weight argument loses at most one
+on puncturing, still giving distance greater than 2h+1 for large b.
+The zero atom still has mass \(\Omega_h(n^{-h})\), and the
+fraction of near shifts is bounded by
+\(2(n+1)^h\sum_{j=0}^{2h+1}\binom nj/2^n=o(1)\).
+The same cosine and far-coset argument proves sharpness of the
+power h at order 2h+1 even for approximation by the best scalar.
+
+At k=1 alone take identical fair signs in all positions and phases
+\(e^{iX/n}\). Total variance tends to zero but the error tends
+to \(1-\cos 1\). Thus no positive variance power holds under
+one-wise independence alone.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27650-c17d-7684-900e-ce453efa75a8
+:ADDED: [2026-12-14 Mon 13:48]
+:END:
+
+The uniform classical lower bound comes from keeping the entire
+divided difference at finite frequency. Equally spaced nodes retain
+a positive sinc factor after conditioning on the outlying weight.
+The optimal base constant remains open. Encoded flags remove the
+need for a minimum-distance support in the classical construction.
+The direct cosets still show fixed-order sharpness without flag
+qubits. Neither construction determines the sharp path exponent.
