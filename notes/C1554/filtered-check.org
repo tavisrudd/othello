@@ -1,0 +1,205 @@
+#+title: Checking the cycle and the integral incidence maps · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed audit of [[file:truncated.org][the rank bypass]]. Sol checked the truncations
+and support issue. Terra checked the incidence maps. Keep the
+input conventions and the scalar extension at precision L there.
+
+* Only the ambient comparison is needed
+:PROPERTIES:
+:ID: org:01a2728c-d748-7060-9dd4-601adb2ccd88
+:ADDED: [2026-12-13 Sun 20:16]
+:END:
+
+One cannot justify the entire lower row of Liu (2.19) on a
+nonproper model just by citing LTXZZ 5.11.2. Here is a comparison
+of the two lifts that needs no comparison isomorphism for the
+open complement or the supported object.
+
+Work over the strict henselian trait with inertia acting upstairs.
+Use Liu's notation for the support of the closure. Write A for
+the generic supported complex with twist six, B for generic
+ambient cohomology, and $A',B'$ for cohomology of their nearby
+cycles. All squares below are natural squares of complexes with
+inertia action. The arrows $A\to A'$ and $B\to B'$ are the
+usual comparison morphisms. The second is an isomorphism on
+cohomology by 5.11.2. The first need only be a morphism.
+
+1. Generic semipurity gives $H^i(A)=0$ for $i<12$, already
+   at the sheaf level. Nearby cycles preserve this lower bound
+   since they are computed by right derived functors, so
+   $H^{11}(A')=0$ as well. Equivalently first work at each
+   finite coefficient level and then pass to the derived limit.
+   Thus in both cone sequences the ambient degree eleven injects
+   in the cone's degree eleven.
+2. The generic supported class and the restriction of its
+   closure to the special fibre have the same image in
+   $H^{12}(A')$. Indeed both come from the total-space
+   supported class by the natural restriction square for
+   nearby cycles. This is the class compatibility used in
+   Liu Step 4. Use the actual support complex of the closure
+   for the upper row there. Its restriction to the special
+   fibre still has lower bound twelve by semipurity on the
+   regular total space and exactness of inverse image.
+3. The special supported class maps to zero in $H^{12}(B')$
+   by the same square and generic homological triviality.
+   Choose its lift as in Step 4. In the cone of $A'\to B'$
+   this lift and the image of a generic complement lift differ
+   by an element of $H^{11}(B')$ by exactness. Applying
+   $X=t-1$ therefore gives the same element modulo
+   $XH^{11}(B')$. Injectivity in step 1 identifies these
+   differences unambiguously in the ambient group.
+   This proves the required comparison of the boundary.
+
+Use the natural map of support triangles, with the specialization
+from the total space. Equality of geometric classes alone would
+not specify a compatible cone map. Retain Liu's actual filtered
+map (2.20) on the special side. As in Liu Step 1, an auxiliary
+Hecke multiplier killing the generic class can be inverted after
+localization. One can instead localize the exact sequences, using
+the joint localized vanishing of degree twelve.
+
+* Two small exact sequences replace the page argument
+:PROPERTIES:
+:ID: org:01a2728c-d748-7060-9dd4-601964379e8f
+:ADDED: [2026-12-13 Sun 20:16]
+:END:
+
+Set $G_i=\mathrm{gr}_i^M R$, $P=R/M_{-1}$ and use the notation
+$R'=R/M_{-2}$ and $R''=R/M_0$ of the proposed proof. Here all
+cohomology is geometric and localized. The only positive grades
+are 1 and 2. From $G_1\to R''\to G_2$ we obtain
+\[
+ H^{10}(G_2)\to H^{11}(G_1)\to H^{11}(R'')\to0
+\]
+because $H^{11}(G_2)$ is triple degree nine and vanishes.
+Moreover $H^{10}(G_1)\to H^{10}(R'')$ is surjective by
+injectivity of the first displayed arrow (the split triple
+map). The composite
+\[
+ H^{10}(G_1)\to H^{10}(R'')\to H^{11}(G_0)
+\]
+is the split odd-row injection from [[file:strata.org][the strata argument]].
+Thus $H^{10}(R'')\to H^{11}(G_0)$ is injective. The triangle
+$G_0\to P\to R''$ now gives a surjection
+$H^{10}(G_0)\to H^{10}(P)$. Finally $G_{-1}\to R'\to P$
+identifies the image of $H^{11}(G_{-1})$ in $H^{11}(R')$
+with its quotient by $d_1 H^{10}(G_0)$, exactly U.
+
+There are two denominator checks. On the triple summand of
+$H^{10}(G_0)$ use $d_1\mu=\mu d_1$ from Liu (2.2).
+The triple summand is the image under μ of $H^{10}(G_2)$
+after the tame identification. Hence the next $d_1$ kills
+the ambiguity. For an element coming from $H^{11}(R')$
+the image in $H^{11}(R'')$ lifts to $H^{11}(P)$, so its
+connecting image in $H^{12}(G_0)$ vanishes. That connecting
+map on representatives in $H^{11}(G_1)$ is $d_1$. This
+kills the X denominator. For the actual cone lift, (2.20)
+and the last square of Liu Step 7 give the specialized cycle
+instead. No passage to invariant quotients occurs. A common
+choice of tame generator and alternating signs is understood.
+
+* Integral incidence with possible torsion
+:PROPERTIES:
+:ID: org:01a2728c-d748-7060-9dd4-6018ed7deb43
+:ADDED: [2026-12-13 Sun 20:16]
+:END:
+
+Take the map before λ and before reduction. The four terms
+of LTXZZ 5.11.7 see only the two vertices with odd index
+bullet. On each, push down by σ first. For pullbacks from
+the product, the diagonal exceptional edge contributes zero
+because its restriction comes from the base of the projective
+line bundle and integration of the pullback is zero. The
+remaining edges contribute the even restriction-Gysin
+composite times identity or identity times the odd composite,
+by proper pushforward and the projection formula.
+
+The output incidence sees only bidegree (6,6). The input
+(4,6) gives the even potential tensored with K in
+[[file:coordinate.org][the four-case calculation]]. Input (6,4) has its odd image
+killed by $K d_1^{-1,6}=0$ by 5.9.2(3). Other bidegrees
+cannot contribute. This proves the diagram on p. 125.
+In particular both sides are defined integrally. The odd
+factor is free so the projection onto (4,6) is integral.
+The target is a tensor of two free definite function modules.
+Even a rational verification of equality of these integral
+maps therefore suffices. Never argue this way after reducing
+modulo the raising relation. For (1b,c) the same odd
+cancellation applies and (1d) uses the signed edge relation
+before reduction.
+
+* A smaller even input for the tested functional
+:PROPERTIES:
+:ID: org:01a2728c-d748-7060-9dd4-60176a7e741d
+:ADDED: [2026-12-13 Sun 20:16]
+:END:
+
+Even 6.3.1(1) need not be imported in full. The following
+refinement separates the degree-four issue from the existence
+of a raised contributor. It retains characteristic-zero transfer
+and compatibility at p for contributors to the definite tower.
+Let D be the even circle definite module, V degree four of the
+even bullet with twist two. In the proof of 6.3.1(1) write
+\[
+ j=(inc_{\dagger!},inc_{\bullet!}T^{\bullet\circ}):D^2\to V,
+ \qquad L_0=(inc_\dagger^*,T^{\circ\bullet}inc_\bullet^*)\Theta_L.
+\]
+The determinant calculation on pp. 111–112 uses P2, P4 and
+P5 to make $L_0j$ invertible integrally before any upper
+bound on the rank of V. Thus $j(L_0j)^{-1}L_0$ splits off
+the image over O, equivariantly away from p.
+
+Only the rational away character $\phi_0$ of the period
+can be seen by the test. At that character the injection
+in 6.3.2 into intersection degree four gives one copy of D
+and the primitive term (6.4) as an upper bound. Every
+contributor to the primitive term there has the given GL
+transfer by strong multiplicity one. At p the given transfer
+is unramified tempered, excluding the exact pair $p,p^{-1}$.
+P5 excludes the pair $-1,-1$. Lemma C.2.2(1) forces a
+hyperspecial vector whenever the primitive type occurs.
+Its multiplicity is at most one by Case 1 of 6.3.2, using
+C.2.1(2). Counting the same away vectors with their
+multiplicities bounds this primitive term by one more copy
+of D in dimension. Semisimplicity here follows from the
+injection into the definite spaces in (6.4) and the
+nonprimitive part. Consequently the split complement of j
+has no rational $\phi_0$ part.
+
+For each fixed odd input, the original O-valued period
+test after the incidence maps is an away eigenfunctional.
+It vanishes exactly on this integral complement by extension
+of scalars. On the integral image of j and the even circle
+generator apply 5.9.3(8), 6.1.9 and B.3.6 as in the proof
+of 6.3.1(4). This gives divisibility by $\phi_0(g)$ before
+reduction. There is no need to project the input onto a
+rational eigenspace integrally. In particular Case 3 of
+6.3.2 need not furnish the degree-four bound for this test.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2728c-d748-7060-9dd4-6016f367829e
+:ADDED: [2026-12-13 Sun 20:16]
+:END:
+
+The proposed reduction survives these directed checks.
+The comparison of the generic and special lifts requires
+ambient comparison and semipurity, not a base-change
+isomorphism on complements. The two possible higher incoming
+arrows can be handled entirely by the two split injections.
+Degree-six torsion cannot impair the integral incidence
+identity into a free target. The smaller degree-four test
+still imports the indicated definite packet facts.
+
+The next independent issue is whether the common congruence
+action on the distinguished tame quotient in [[file:truncated.org][the scalar extension]]
+requires all of raised R=T and the actual packet comparison.
+Retain them for now. No change to the conditional status
+of the paper or to the fallback proof.
+
+Partial primary reads, hashes as in [[file:coinvariants.org][coinvariants.org]].
+[[https://arxiv.org/abs/1511.08268v2][Liu v2]] 327–361, 533–556, 1341–1457, 1496–1556,
+1691–1738. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 8445–8489, 8800–8829,
+10365–10448, 11934–12149, 12454–12494, 12972–13153,
+13390–13557, 14767–14875, 20493–20511 and 20674–20704.
