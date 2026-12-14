@@ -2,8 +2,8 @@
 #+date: 2026-12-13
 
 Partial directed audit. Sol checked the theta inputs and Terra
-the fixed levels. This records a candidate repair and the two
-outstanding source checks. No change to the public manuscript.
+the fixed levels. The follow-up below separates the local
+normalizations from the global packet assumptions. No change to the public manuscript.
 
 * What cannot be cited verbatim
 :PROPERTIES:
@@ -43,15 +43,7 @@ Li §§2.4–2.5 state the split-W equal-rank Rallis criterion,
 coherence by the sign and the local nonvanishing test.
 The prescribed local real lifts select a definite target V,
 so once coherent it is anisotropic and the convergence
-condition holds. The comparison of orders of the doubling
-and base-change functions at the center still uses the
-tempered local assertion cited in Peng's proof (Yamana 7.2).
-No independent reading of that assertion yet. For the odd
-base change retain an explicit check of the split-place
-normalization as well. Peng 4.3.3 alone is a field case.
-Chen–Zou (4.2) displays the unramified pattern in another
-range. Check the boundary rank and splitting twists before
-using it here. The odd avoiding GL parameter is a sum of
+condition holds. Use the local and global comparisons below. The odd avoiding GL parameter is a sum of
 three two-dimensional blocks. The unitary compact induction
 and the GL supercuspidal at q have different roles.
 
@@ -82,17 +74,146 @@ rational local H¹ vanishes by weight −1 and duality, so
 this costs a fixed scalar. Enlarge the support in the fixed
 deformation ring too.
 
+* Equal rank · only the order matters
+:PROPERTIES:
+:ID: org:01a272af-5145-771b-a6a8-69592f1ec5c9
+:ADDED: [2026-12-13 Sun 20:53]
+:END:
+
+Write K/k for the CM extension, η for its quadratic character
+and Π₀ for the unitary normalized GL₆ transfer. Assume a cuspidal
+σ₀ on split U(3,3) with the indicated real components, finite
+tempered components and unramified transfer Π₀ almost everywhere.
+Use the holomorphic member for the comparison, conjugating the
+whole calculation if necessary. The dual has conjugate central
+value and Π₀ is self-dual. The lowest type on the holomorphic
+side is det³ times det⁻³, exactly κ³ in Li–Liu (G6). In their
+notation r=3. Put all finite exceptions, including every ramified
+place, into R as in (H5). Use only the local assertion of Remark
+3.5, independent of their global arithmetic hypotheses.
+
+For a finite place v the ratio
+\[
+ L_{\rm dbl,v}(s+1/2,σ₀)/b_{6,v}(s),\qquad
+ b_{6,v}(s)=\prod_{i=1}^6 L_v(2s+i,η_v^{6-i})
+\]
+is finite and invertible at zero by that remark citing Yamana
+Lemma 7.2. Each local denominator factor is itself a unit there,
+including the i=1 factor at a split place. At infinity use
+Li–Liu Definition 3.3 and Remark 3.4(1). The exponents ±1, ±3,
+±5 give complex gamma arguments 1, 2, 3, each twice at center.
+An entire zero-free change of normalization preserves the order.
+
+Take S large enough to contain these exceptions and infinity.
+The standard local factors of Π₀ over S are units at 1/2 by
+temperedness. Outside S the unramified formula in Li §2.4
+identifies the partial products. Thus as meromorphic germs
+\[
+ \operatorname{ord}_{1/2} L_{\rm dbl}(σ₀)
+ =\operatorname{ord}_{1/2} L^S(Π₀)
+ =\operatorname{ord}_{1/2} L(Π₀).
+\]
+This uses analytic continuation, never convergence of the Euler
+product at the center. Also b₆(0) is finite and nonzero globally,
+since its first factor is L(1,η) for a nontrivial quadratic η.
+
+If the last order is zero, Li §2.5 excludes the incoherent case
+directly. In that case the doubling sign would force a central
+zero. This uses the dichotomy in its own normalization.
+The real choices make the global target definite, so Li 2.4.1
+and §2.5 give a nonzero lift. This uses the doubling sign itself.
+It requires no identification of ramified epsilon factors with
+those on GL. The local unit input has two attestations, Peng and
+Li–Liu, both resting on Yamana. They are one dependency.
+
+* The split calculation and the global comparison
+:PROPERTIES:
+:ID: org:01a272af-5145-771b-a6a8-69587989832c
+:ADDED: [2026-12-13 Sun 20:53]
+:END:
+
+At a good split finite place identify both groups by first
+projection. Use the local input ρ in the oscillator quotient.
+For the odd lift this is the conjugate of σ₁ in the seesaw.
+Do not dualize it again when reading off Satake parameters.
+Ichino §8.1.3 Lemma 8.4 with (n,m)=(6,7) directly gives
+\[
+  (\rho\otimes χ_V^{-1}χ_W)\boxplus χ_W
+  =(\rho\otimes μ^{-1})\boxplus 1
+\]
+on parameters for unitary inducing characters. The extra SL₂
+factor has dimension one. The global assumptions of his §8.2
+play no role.
+
+Here is a check avoiding any prior assertion that the inducing
+characters of the spherical auxiliary input are unitary. Let
+ν be normalized absolute value on determinants. In the split
+matrix polarization the first components tensor, so (g,h) acts
+on a 7 by 6 matrix by hX transpose(g). On functions we get
+\[
+ α(g)β(h)ν(g)^{-7/2}ν(h)^{-3}f(h^{-1}Xg^{-t}).
+\]
+The absolute values are half the inverse Jacobian. Splittings
+differ by characters, hence α and β are fixed determinant
+characters independent of the input. Use Moss–Trias §1 over
+the complex numbers with raw right variable g⁻ᵗ. Write the
+same letters for supercuspidal supports. The raw right input
+is δ=ρ^∨ α ν^{-7/2}. The raw left output has support
+δ^∨ ν^{-1/2} ⊞ ν³. Multiplying by βν^{-3} gives
+ρ α^{-1}β ⊞ β. Calibration on all unitary unramified tuples
+in Ichino forces β=1 by the unique constant entry, then α=μ
+by varying the six entries. Thus the formula holds for every
+spherical pair. Spherical representations are determined by
+their unramified support. This argument concerns the support,
+and makes no claim about monodromy at exceptional places.
+
+In equal rank the same raw formula gives δ^∨ with no added
+entry and both powers in the action are −3. For trivial
+splittings the determinant phases are trivial. Indeed in Li
+§2.1 the target acts by pure pullback and the source Siegel
+Levi acts with only a positive modulus. Changing to the matrix
+polarization exchanges complementary coordinates by partial
+Fourier transform. On the target and the block diagonal source
+Levi this change introduces only positive Jacobians by change
+of variables. The latter Levi already realizes every determinant
+in split GL₆. Thus the equal-rank output has support ρ.
+
+For isobaric transfers apply Ramakrishnan Theorem A to K/k.
+Outside finitely many primes the degree-one primes of K over k
+are exactly those above split places. The other projection gives
+the conjugate-dual identity since μᶜ=μ⁻¹. This gives the claimed
+global identity on the assumption that both sides are isobaric
+in the theorem's sense. Ordinary almost-everywhere multiplicity
+one over K alone would leave infinitely many inert places.
+The comparison does not construct transfers, prove cuspidality
+of the six-dimensional auxiliary block, or identify its local
+parameter at q.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a272a6-dceb-74cb-b181-f1abf95f5dd2
 :ADDED: [2026-12-13 Sun 20:44]
 :END:
 
-The split coefficient test and fixed refinements resolve the
-vector-selection issue under the stated local inputs. Check
-the doubling-factor comparison and split local theta character
-conventions independently before relying on this route.
-The alternative proof is still conditional.
+The vector selection, central order and singleton now have
+specific reductions. The unitary-tuple restriction disappears
+by calibration of two fixed characters. The global comparison
+needs the degree-one theorem or another density argument.
+The next test is whether the auxiliary packet at q forces a
+simple global parameter and the required transfer at q before
+using the odd theta identity. Retain the import of Yamana via
+Li–Liu and have the phase calculation checked in the assembled
+argument. No unconditional upgrade.
+
+Additional partial reads, cached pdftotext lines.
+- [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]] 744–747, 864–868, 1095–1131, 1143–1196.
+  SHA-256 b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289.
+- [[https://arxiv.org/abs/2008.06174v2][Ichino v2]] 1494–1520, 3129–3149, 3154–3187, 3201–3210.
+  SHA-256 73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e.
+- [[https://arxiv.org/abs/1806.08429v1][Ramakrishnan v1]] 32–48, theorem statement only.
+  SHA-256 0f060fb77aefe19622c07dad86e4bf73f17b1906b8463357e4b441caca50c9d1.
+- Li 136–162, 315–368 and Moss–Trias 55–86, 110–139,
+  338–402, hashes below. Peng 4264–4347.
 
 Partial reads. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 2732–2865, 3352–3369, 3513–3599,
 3671–3823, 3908–3946, 4139–4375, PDF pp. 36–39,43, hash in
@@ -103,5 +224,5 @@ SHA-256 b22aa2d427a89ebc233daa4a0c87a0740bdae92663d5edf6213f61c3f473f49a.
 LTXZZ v3 1729–1757 and Chen–Zou v3 660–704,1107–1130,1708–1724,
 hashes in [[file:reconstruction.org][reconstruction.org]]. [[https://arxiv.org/abs/2312.12031v1][Moss–Trias v1]]
 338–402, SHA-256 1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e,
-type-II locator only. Springer and ScienceDirect did not
+type-II support calculation. Springer and ScienceDirect did not
 supply the Yamana and Xue PDFs in this pass.
