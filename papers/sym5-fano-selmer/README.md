@@ -82,8 +82,10 @@ fixed-prime theorem, including its cohomological comparison. Route (D)
 assumes the specified unitary classification, theta and period results,
 local compatibility and geometric inputs. A nonzero central value would
 give a Shimura diagonal pairing nontrivially with this class at one prime
-and trivially everywhere else. Global reciprocity rules this out. On
-either route three nonzero twist values locate the zero on the rational
+and trivially everywhere else. Pulling an incidence class back along
+the diagonal reduces the local test to one intersection number on
+the rank-six variety. Global reciprocity rules out such a pairing.
+On either route three nonzero twist values locate the zero on the rational
 factor. Its sign and second derivative then give order two.
 The seven-adic Selmer basis is independent of both assumptions.
 
