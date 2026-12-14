@@ -1,0 +1,215 @@
+#+title: Isolating the period character without a split-support assumption · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed audit of [[file:trace-action.org][the adjoint alternative]]. This version
+uses an ordinary polarized deformation ring, a quotient defined
+by finite tests and Tong Liu's local limit theorem. It avoids
+the use of Newton–Thorne 2.21 with nonsplit support. The test
+ring is fixed before any choice of raising prime.
+
+* A fixed ring of polarized lifts
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c9b4de7811b
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+Use the untwisted six-dimensional system ρ over the CM field F
+with fixed polarization character χ over the real field. Fix
+a finite set Σ of real-field finite places including those above
+ℓ and all fixed ramification, including that of the CM extension.
+Do not include the moving place. Fix a common interval for the
+crystalline weights at coefficient places, enlarging it to be
+stable under multiplier duality. Use the universal unframed
+polarized deformation ring P with unrestricted local lifts at Σ
+and unramified outside Σ (LTXZZ deformation 3.1.6–7). Absolute
+irreducibility on $G_F$ gives representability. This uses no
+patching, minimal local conditions or freeness theorem.
+
+For every map from P to a finite local O-algebra keep the map
+if, at each coefficient place on F, the underlying finite
+representation is a subquotient of a lattice in a crystalline
+representation with the chosen weights. Put R equal to P modulo
+the intersection of these kernels. No representability theorem
+for the condition on finite coefficients is needed.
+
+Every finite continuous specialization of R still passes the
+test. Indeed R embeds topologically in the product of the
+finite test rings by compactness. Every open ideal contains
+the intersection of kernels of finitely many projections.
+The tautological module modulo that intersection embeds in
+the direct sum of the corresponding finite modules. Passing
+to the smaller quotient preserves the test, and a general
+finite scalar extension is a quotient of finitely many copies
+of this module. All these operations preserve the specified
+subquotient condition. The target map $\theta:R\to O$ exists
+by testing all finite reductions.
+
+* The moving quotient really maps out of R
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c9ae61fa538
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+Keep the full localized cohomology first. Only then take the
+image S of integral split spherical operators on it, with the
+normalization converting the two split Satake polynomials
+to the untwisted Galois polynomials. Include both choices of
+place over each split prime. Assume the rational identification
+and local compatibility specified in [[file:trace-action.org][trace-action.org]]. The
+split trace lattice gives $r_S$ there by Carayol descent.
+At the moving inert place the distinguished tame entry is x.
+The representation over $S/(x)$ is unramified there, since
+the tame action is trivial on the complementary block. Include
+any other primes above the same rational prime in this check.
+They were unramified already on the even side.
+
+Here is a check on the polarization. On $G_F$ the two
+representations $r_S^c$ and $\chi r_S^\vee$ have identical
+traces by checking all rational constituents in the reduced
+ring S. The trace-pairing argument of [[file:integral.org][integral.org]] gives
+a conjugating matrix B over S. Take c to be complex conjugation.
+Rescale B to reduce to the target residual pairing by Schur's
+lemma. Applying the symmetry twice makes $B B^{-t}$ scalar,
+hence $B=\pm B^t$ by transposition, since S is local and
+2 is a unit. The residual sign fixes which one. LTXZZ
+deformation 2.1.3 therefore gives the polarized lift with the
+prescribed multiplier. It descends modulo x. Finite reductions
+there pass the coefficient test since the free S-module is
+an O-lattice in a sum of the given crystalline systems and
+the reductions are quotients. Consequently $R\to S/(x)$
+exists. This argument imposes no characteristic-zero lifting
+requirement on the quotient itself.
+
+* Zero rational tangent
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c99a587fb2b
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+Write $K=\mathrm{Frac}(O)$ and $I=\ker\theta$. A functional
+on $I/I^2$ with values in K is a derivation at θ. After
+multiplication by a power of ϖ it is integral since $I/I^2$
+is finite over O. It gives a continuous map
+$R\to O[\epsilon]/\epsilon^2$. The corresponding polarized
+lift has a tangent cocycle with values in the adjoint for
+fixed similitude. It is unramified outside Σ.
+
+At each coefficient place over F the rank-twelve O-lattice
+underlying this lift passes the finite test modulo every
+$\ell^n$. Apply Tong Liu 2007, Conjecture 1.0.1 proved in that
+paper, after a common Tate shift of the interval and forgetting
+O to $\mathbf Z_\ell$. The lattice inverted at ℓ is crystalline.
+Thus the restricted adjoint cocycle is finite there by the
+crystalline extension criterion. Away from ℓ, genericity of
+the target Weil–Deligne parameter implies $H^1=H^1_f$ for
+End by Newton–Thorne §1.1. Here genericity uses the local
+compatibility with the cuspidal GL transfer. Restriction to
+F detects finiteness at real-field finite places. At ℓ use
+restriction and corestriction after tensoring with crystalline
+periods. Away from ℓ apply them on inertia. The index is
+at most two and we work in characteristic zero.
+
+Newton–Thorne 5.2 annihilates this polarized adjoint Selmer
+group. Their Example 2.35 supplies enormous image from the
+Steinberg place over 11 or 29 respectively. This uses the
+regular algebraic cuspidal polarized target and the full
+Steinberg block. Conjugation of the target or a scalar twist
+with matching multiplier does not change the adjoint argument.
+The rational cocycle is therefore a coboundary. In particular
+the derivative of every trace on $G_F$ is zero.
+
+* Why traces suffice twice
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c9855d46143
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+The split Frobenius traces generate R topologically over O.
+To prove this, test the relative tangent at the residual point
+by maps to $k[\epsilon]/\epsilon^2$. If their trace variations
+are zero at split primes then they are zero on $G_F$ by
+Chebotarev, even after excluding any finite set. One can use
+absolute degree-one primes of F, since higher-degree primes
+have density zero. The full matrix trace pairing identifies
+the underlying lift with the constant one by conjugation.
+Normalize the conjugating matrix to reduce to identity by
+Schur’s lemma over the residue field. The matrix for c now differs only by a scalar
+congruent to one. Conjugating by a scalar changes this matrix
+by a square, so the remaining difference disappears because
+2 is invertible. Thus the polarized tangent is zero whenever
+the trace variations vanish. The trace elements minus lifts
+of their residues span the relative cotangent space. Choose
+a finite spanning set and apply completeness and Nakayama
+to obtain topological generation.
+
+Consequently the rational derivation above vanishes on R,
+so $(I/I^2)\otimes K=0$. The adjugate in trace-action.org
+gives $uI=0$ and $\theta(u)=\varpi^{h_0}$ independent of p.
+The joint image in $S/(x)\times O$ is realized by an actual
+integral split operator because the abstract split image is
+an O-submodule of a finite O-module and hence closed.
+Only u needs such a representative. For the universal
+characteristic polynomial evaluated at the distinguished
+root, z, use $uz=\theta(z)u$ directly. Its moving image is
+zero, and its valuation at θ is L by the Satake relation
+at the chosen p. L can vary with p.
+
+* Descent and exact loss
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c97bf6b5e33
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+Terra's check highlights a necessary convention. Form J from
+the images of $t-\phi_0(t)$ for t in the abstract split
+algebra, together with $\varpi^m$. Never assume $\phi_0$
+is defined on S. Each generator has its trace or spherical
+polynomial lift to R with the indicated values at both
+points, using the normalized split Satake dictionary.
+Hence u annihilates those character differences on $D_1$.
+Its actual away representative preserves Y, acts on the
+tested scalar by $\varpi^{h_0}$ and has image killed by
+$\varpi^L$ on $D_1$. With the fixed odd operator, extend
+at precision L and then reduce as in [[file:truncated.org][truncated.org]].
+
+Even split operators suffice at every subsequent use.
+The primary projector is equivariant, the tame quotient is
+right exact, and the specialized even module is obtained
+by matrix units over $S/J=A_j$. Trace equality at split
+places identifies the rank-six factor modulo $\varpi^j$.
+The finite coefficient pushout of [[file:review-passages.org][Passage 2]] needs only
+Galois equivariance. The original full localization and the
+odd transport are unchanged. Thus [[file:coordinate.org][the coordinate]] preserves
+the detected exponent with the same condition
+$m>a+h_0+h_1+b+c$. A shorter raised quotient causes no
+extra loss.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27294-6596-71d4-b0d0-4c96bdd76793
+:ADDED: [2026-12-13 Sun 20:24]
+:END:
+
+The nonsplit-place concern is resolved by using actual polarized
+lifts and the local crystalline limit. Sol independently suggested
+a reserve route by totally real quadratic base change splitting
+the fixed support over the new real field. It would require a
+separate restriction and descent check and is unnecessary here.
+The two R=T conclusions are dispensable for this step under
+the inputs stated. The vanishing theorem itself has a patching
+proof. This reduction makes no claim to avoid such methods
+in imported literature.
+
+The main remaining comparison is the actual rational cohomology
+on contributing raised finite parts. Recheck the passage from
+spectral containment to those systems, including normalization
+and the fixed odd packet. This directed argument is private
+and has not had an outside referee check.
+
+Partial primary reads. [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]] 221–246,
+501–524, 578–650, hash in [[file:integral.org][integral.org]]. [[https://arxiv.org/abs/1912.11265v2][Newton–Thorne v2]]
+§1.1, 2.19–21, Example 2.35 and Theorem 5.2, hash and
+extracts in [[file:trace-action.org][trace-action.org]]. [[https://www.numdam.org/item/10.1016/j.ansens.2007.05.002.pdf][Tong Liu, 2007]], p. 633,
+extract 23–39, SHA-256
+ecc6310bf65dc53ee043878631a450403d8e78631dbf40d3f79ec1ad27f2218a.
+The limit theorem is imported from its statement.
