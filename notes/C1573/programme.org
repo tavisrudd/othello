@@ -1,0 +1,60 @@
+#+title: projective-nine-signs · after the genus-four test
+#+date: 2026-12-14
+
+* Proposed theorem
+:PROPERTIES:
+:ID: org:01a275c7-745e-7113-a8ea-c11727d875d9
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+On a common open space of ordered marks, let a finite collection of
+distinct supports of sizes d ≥ 3 select curves as in [[file:../C1572/probe.org][C1572]].
+Seek a polarized isogeny from each source Jacobian to its partner,
+of degree 2^{d−1}, with kernel prescribed by the marked pairs.
+Seek connected geometric monodromy equal to the product of Sp_{2d−2}
+over the distinct sources. Deduce geometric generic simplicity and
+nonisogeny across supports with the required endomorphism argument.
+Partners within a pair are isogenous by construction.
+
+* Work in order
+:PROPERTIES:
+:ID: org:01a275c7-745e-7113-a8ea-c1169fe81a7a
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+1. Check novelty before extending. Use [[file:../C1472/2026-12-12-audit.org::94][the earlier scope warning]],
+   [[file:../C1569/checks.org][the prior comparisons]] and [[file:../literature-audit-conventions.md][the audit rules]].
+   Compare the exact branch construction, polarization and simultaneous
+   degeneration pattern with trigonal constructions, Donagi–Livné,
+   Smith and Mestre. Test whether general independence theorems already
+   imply everything. If pre-empted, follow [[file:../novelty-extraction-conventions.md][the bounded extraction rule]].
+2. Prove the normalized construction uniformly. Check d = 3 separately,
+   the boundary at infinity for each residue of d modulo three, and
+   descent of the kernel as a subgroup. Separate consequences of
+   simplicity from assertions that the two curves are nonisomorphic.
+3. Prove product monodromy, including strictly nested supports, equal
+   sizes and disjoint supports. Specify precisely which factors each
+   collision acts on. Explain what the code contributes beyond selecting
+   a subcollection. If arbitrary supports work, lead with that theorem.
+4. Test the strongest cheap consequence on the common multiquadratic
+   cover. Identify rational character factors and dimensions, and give
+   an explicit family of codes if claiming exponentially many pairs.
+   Keep integral splitting at two, arithmetic monodromy and simultaneous
+   rational specialization outside the theorem without separate proofs.
+5. Seek independent review of normalized incidence and independence.
+   Return an editorial brief only if the joint result survives. A useful
+   visual would align branch collisions with the affected codewords.
+   Prepare a question for Smith or Donagi on recognizing the simultaneous
+   locus from the branch partitions and polarized kernels. Do not send it.
+
+* Decision after review
+:PROPERTIES:
+:ID: org:01a275c7-745e-7113-a8ea-c115cef06186
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+Recommend a general paper only for a distinct, verified joint theorem.
+If the remaining contribution is an application of known constructions,
+assess a short addition to =projective-nine-signs= or close the line.
+Rank any arithmetic specialization proposal separately by the evidence
+needed to pass from geometric generic independence to one common fibre.

@@ -1,0 +1,69 @@
+#+title: projective-nine-signs · two overlapping supports
+#+date: 2026-12-14
+
+* Fix the experiment
+:PROPERTIES:
+:ID: org:01a275c7-7452-74a7-9706-63ec245e5bf6
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+Work over the characteristic-zero space of six ordered nonzero marks
+with distinct cubes. Take S = {1,2,3,4,5} and T = {1,2,3,4,6}.
+They test equal-dimensional factors sharing eight of ten branch points.
+Their binary sum has weight two. Exclude it explicitly from this test.
+
+For R equal to S or T let
+\[
+ Y_R:\quad y^2=\prod_{i\in R}(x^2+a_ix+a_i^2),\qquad u=x^3.
+\]
+Over generic u choose one lift of each of the three x positions, with
+product of the three y values equal to \(\prod_{i\in R}(u-a_i^3)\).
+Normalize and complete this four-sheeted cover to obtain \(X_R\).
+Start from [[file:../../papers/projective-nine-signs/geometry.tex::552][the incidence in projective-nine-signs]] and [[file:../C1569/brainstorm.org::*B. A family of paired Jacobians hidden in a binary code][the proposed generalization]].
+
+* Test 1 · does the incidence give the claimed polarized partner?
+:PROPERTIES:
+:ID: org:01a275c7-7452-74a7-9706-63eb42f47a76
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+1. Check connectedness and all inertia, especially zero and infinity.
+   Expected cycle types are (2,2) at five marked cubes and (3,1)
+   at both ends. Check total deficit 14 and genus four.
+2. On the normalized incidence define A from JX to JY and its transpose
+   B. Verify BA = [2] on JX and adjointness. Account for extensions
+   from the open curve. Check the degree of each map is 16.
+3. For each mark compare the two ramification point images under B,
+   including multiplicities. Exhibit the four independent differences
+   in the kernel, the single relation among the five and isotropy.
+   Record the field of definition separately from the geometric check.
+
+* Test 2 · are the sources independent?
+:PROPERTIES:
+:ID: org:01a275c7-7452-74a7-9706-63eabe85331f
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+Work over the complex numbers. With ζ a primitive cube root, take a
+small loop around a₅ = ζa₁ away from other collisions. Require a
+nontrivial unipotent on S and identity on T. Check the reverse loop
+with index 6. For each support derive the individual Lie algebra from
+the collision vectors. The proposed graph is the complete bipartite
+graph on five plus and five minus labels with the matching deleted.
+Reduce primitive cycles modulo two, never the squared transvections.
+Prove spanning and propagation of brackets in characteristic zero.
+Use the asymmetric loop to exclude a diagonal subgroup. The target is
+connected geometric Zariski closure Sp₈ × Sp₈ on JY_S and JY_T.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a275c7-7452-74a7-9706-63e91392a2c6
+:ADDED: [2026-12-14 Mon 11:18]
+:END:
+
+Stop at the first unsupported implication in each test. A sampled
+example or matching dimensions alone cannot pass. Report the exact
+failed claim, any surviving statement and the cheapest distinguishing
+test. Partial success keeps [[file:../C1573/index.org][C1573]] on hold. If both pass, identify
+which steps used five marks and which used just the overlap pattern.
+Keep a possible single-factor result separate from the joint claim.

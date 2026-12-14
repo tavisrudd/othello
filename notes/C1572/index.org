@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1572
+:LANE:     cubic-threefolds
+:TODO_STATE: NEXT
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants the bounded Jacobian probe from C1569 carded before spending more of the weekly quota.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275c6-5f39-7516-ad72-dd08c5852105
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 11:17]
+  Note: One bounded genus-four test. No run until selected.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1572 — projective-nine-signs — test paired Jacobians on two overlapping genus-four supports
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275c6-5f39-7516-ad72-dd078c20a917
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+Can two curves sharing four branch pairs vary independently while each
+has a prescribed isogenous partner? See [[file:probe.org][the test and stop rules]],
+[[file:../C1569/brainstorm.org::*B. A family of paired Jacobians hidden in a binary code][C1569 B]] and [[file:../C1472/index.org][the original specialization problem]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275c6-5f39-7516-ad72-dd068820d926
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+One short proof session on two supports. Write only under =notes/C1572/=.
+No full code, rational specialization, manuscript or outreach.
+
+* TODO projective-nine-signs — test paired Jacobians on two overlapping genus-four supports
+:PROPERTIES:
+:ID: org:01a275c6-5f39-7516-ad72-dd05eb9624eb
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+Return a dated proof or first obstruction for each of the two tests.
+Link the report here. Advance [[file:../C1573/index.org][C1573]] only on two passes.

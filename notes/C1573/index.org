@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1573
+:LANE:     cubic-threefolds
+:TODO_STATE: WAITING
+:CARD_PRIORITY: B
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants the success path from the two-support probe scheduled separately. Require a positive mathematical result before proceeding.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275c6-5ff1-755d-b09f-2f7c4149be49
+:ADDED: [2026-12-14 Mon 11:17]
+:DEPENDS_ON: C1572
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1572 [2026-12-14 Mon 11:17]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state TODO → WAITING [2026-12-14 Mon 11:17]
+  Note: Start only on a positive C1572 verdict for the paired construction and joint monodromy. A negative or partial verdict requires reassessment.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1573 — projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275c6-5ff1-755d-b09f-2f7b74c1b610
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+Read [[file:../C1572/index.org][the two-support verdict]] and [[file:programme.org][the proposed theorem and work order]].
+This is a moving family over one parameter space. [[file:../C1472/index.org][C1472]] holds the
+marks fixed and varies the specialization parameter.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275c6-5ff1-755d-b09f-2f7aff6ad94f
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+Require both [[file:../C1572/probe.org][C1572 tests]] to pass. Completion of the card alone is
+insufficient. Work under =notes/C1573/= only. Keep any paper decision
+and external contact separate.
+
+* TODO projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
+:PROPERTIES:
+:ID: org:01a275c6-5ff1-755d-b09f-2f79314e18df
+:ADDED: [2026-12-14 Mon 11:17]
+:END:
+
+Compare the joint claim with prior work, prove or delimit the general
+result, obtain independent scrutiny and return a publication decision.
+Link the proof, comparison and review here.

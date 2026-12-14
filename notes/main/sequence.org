@@ -15,7 +15,8 @@ Prefer a proof that travels across curves to another numerical example.
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
-Next independent probe from [[file:../C1569/ev.org][C1569]] · check the =ame_lu= transition radius and character correction. For a joint project, start with =sunset-order= and =weighted-sphere-moments=.
+With limited quota, keep [[file:../C1571/index.org][C1571 · ame_lu]] bounded. Next from [[file:../C1569/ev.org][C1569]] is =projective-nine-signs= · [[file:../C1572/index.org][C1572 · genus-four probe]] → [[file:../C1573/index.org][C1573 · joint theorem on success]].
+For a joint project, start with =sunset-order= and =weighted-sphere-moments=.
 
 * Algorithms after flagship verification
 :PROPERTIES:
