@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1578
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   C1573 literature audit found an explicit open question in the correction. Tavis requested tt/ej2 and priority checks. Bound the probe to this question.
@@ -13,6 +13,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 11:46]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 12:21]
+  Note: Lupini Theorem 1.1 pre-empts the original question. Bounded extraction complete. C1583 and C1584 own the rank-one exception and exact classification.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@ Brendle–Margalit containment question — test the image of intersecting point
 
 Private proof and comparison in =notes/C1578/=. Test both parities and distinguish the image of an intersection from the intersection of images.
 
-* STARTED Brendle–Margalit containment question — test the image of intersecting point pushes modulo eight
+* DONE Brendle–Margalit containment question — test the image of intersecting point pushes modulo eight
 :PROPERTIES:
 :ID: org:01a275de-7096-72d7-bafc-4a22b129cb83
 :ADDED: [2026-12-14 Mon 11:44]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 11:49] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 12:21] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
