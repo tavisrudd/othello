@@ -1,0 +1,293 @@
+#+title: C1554 · sym5-fano-selmer · analytic inputs · 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-9873481aad46
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Directed proof and source audit of [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][06-analytic-order.tex]] (A, lines 19–369,
+excluding the included arithmetic files) and the four producers/checks below.
+No fatal analytic defect found. I checked the local data independently
+below and matched the bounds to the source. I did no numerical replay.
+Bounds quoted here are those of the archived producers. The parent owns
+replay. No claim here on the arithmetic vanishing input to A:338–340.
+
+Recommended small repairs in decreasing order of usefulness
+
+1. Insert the short local calculation below in place of the two Tate
+   algorithm outputs (A:79–85,135) and supply the companion local factors
+   at A:351–359. This leaves an independently specified coefficient recipe.
+2. In A:72–76 say positive real eigenvalues. In the normalized quotient
+   they are 11^(j−5/2) for j=1,…,5, and after the further root-number
+   twist they are 11^(j−3). Their latter product is one. The sign survives.
+   At A:86–90 use arithmetic Frobenius for squaring tame characters,
+   or say the unordered pair is stable under squaring. The inverse
+   convention gives the same unordered pair.
+3. At A:365 mention that the producer checks strict endpoints for
+   [z²]Φ. The printed closed interval alone gives weak endpoints.
+
+* Independent local calculation
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-9872c7893792
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Write Δ for the elliptic discriminant. For E and its −1 twist E′ as in
+A:77, Δ=−2⁸·11³ and c4=2⁷·29 by substitution. At 11 the node of E
+is (8,0) with tangent cone y²=(x−8)² mod 11. Thus E is split
+multiplicative and non-CM (nonintegral j). The unnormalized fifth
+Steinberg block has eigenvalues 11^j, j=0,…,5, invariant line j=0.
+The quotient gives exponent five and sign −1 as corrected above.
+
+For E′ take λ³=2 and substitute x=1+λ⁴X, y=2+λ⁶Y. The equation becomes
+
+  Y²+Y = X³+(4/λ⁴)X²−(72/λ⁸)X−368/λ¹².
+
+All coefficients are integral and the reduction Y²+Y=X³+1 is smooth,
+including at infinity. This extension is tame of degree three.
+Good reduction over Q₂ is impossible since v₂(Δ)=8 mod 12.
+By the good reduction criterion, inertia therefore acts nontrivially
+and factors through the tame cyclic quotient of order three. Determinant
+one on inertia gives both nontrivial characters and conductor two.
+The ramified character of Q₂(i) has conductor exponent two (quadratic
+discriminant −4), hence upper break one. Tensoring the tame pair with
+it gives two copies of break one and conductor four for E.
+
+In the unitary normalization Frobenius exchanges the tame eigenlines,
+so squares to −1 by determinant one. In the fifth power the two
+weight spaces of weights ±3 on the diagonal torus are inertia fixed
+and exchanged with square −1, giving unramified ν and its inverse,
+ν(Frob)=i. The other two pairs are each isomorphic to the normalized
+E′ representation by their inertia characters and Frobenius square.
+A quadratic twist relative to E′ leaves two identical self-dual
+determinant-one summands, with product of signs +1, and a dual pair
+with product the twisting character at −1. Relative squareclasses
+for δ=1,3,−11,−33 are −1,−3,11,33 respectively. The two
+unramified possibilities are −3 (5 mod 8) and
+33 (1 mod 8). The class 11 differs from −1 by the unramified −11.
+Thus for 3 and −33 the two surviving roots have squares −2⁵.
+For the other two twists no invariants survive.
+
+The following table uses triples (conductor exponent, root number,
+reciprocal Euler polynomial in arithmetic X=p^(−s)). G denotes the
+ordinary good factor (exponent zero and sign +1).
+
+| δ   | 2             | 3       | 11        | N         |
+|-----+---------------+---------+-----------+-----------|
+| 1   | 12,−,1        | G       | 5,−,1−X   | 659664896 |
+| 3   | 4,+,1+32X²    | 6,−,1   | 5,−,1−X   | 1878498864 |
+| −11 | 12,−,1        | G       | 6,−,1     | 7256313856 |
+| −33 | 4,+,1+32X²    | 6,−,1   | 6,−,1     | 20663487504 |
+
+At 11 the unit 3 is a square. At 3 or 11 where the twist ramifies
+it is tame quadratic and scalar on inertia. No invariants enter
+either the Euler polynomial or the monodromy determinant correction.
+All six characters of the normalized semisimplification over C
+are ramified and pair off into three dual pairs (at 11 pair j with
+5−j). Each pair contributes χδ(−1)=−1 since p≡3 mod 4. This argument
+also works for the nonunitary individual characters at 11 by applying
+Tate (3.4.7) to the half-twist and (3.4.4) at −1, or cancelling the
+opposite real shifts via (3.2.6.3). No unitarity of those individual
+characters is needed.
+
+At infinity the three induced parameters of angular weights 5,3,1
+are unchanged by tensoring with sign (trivial on the inducing group).
+Their signs multiply to i^(6+4+2)=1. Thus each global sign is +1,
+including the −11 twist whose elliptic sign is negative.
+
+* Completion and error audit
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-987144e279c7
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+A:139–210 uses strong local matching at every place. The second
+symmetric-power functoriality paper explicitly includes supercuspidal
+places and specifies every local parameter. This matters at 2.
+The GL(6) representation is unitary and self-dual, so the GL(6) by
+GL(1) strip theorem applies with trivial character. The input here
+retains the standard modularity, local compatibility and local
+Langlands factor identifications cited in A. I did not independently
+audit their proofs. In the arithmetic variable the unitary reflection
+of s−5/2 is (6−s)−5/2. The conductor term is N^(3−s) before completion
+and Γ_C(s)Γ_C(s−1)Γ_C(s−2) gives, after dividing by the constant
+independent of z=s−3, exactly the factor
+
+  G(z) = Q^z Γ(1+z)Γ(2+z)Γ(3+z),   Q=√N/(2π)³.
+
+Consequently Φ=G(z)L(3+z) is entire, bounded on finite vertical strips
+and even. The same holds separately for all twists. The quadrature
+does not use a numerically fitted functional equation.
+
+- A:232–242. For odd k, reflection doubles the right vertical integral.
+  The horizontal edges are O(T^(−k)), even at k=1. The coefficient
+  is 1/π times the integral in dt, with no extra factorial.
+- A:243–262. Each inverse local polynomial contributes at most six
+  roots of absolute value ≤p^(5/2), including the two at 2 above.
+  Thus |a_n|≤d₆(n)n^(5/2). On c=14 the omitted sum is bounded by
+  m^(1−c)ζ(3/2)^6 by extracting n^(1−c). Only its integral moves.
+  On 2≤c≤14 the tail converges absolutely and uniformly and rotating
+  all three gamma integrals by sign(t)θ gives exp(−3θ|t|) with
+  cosine power 3c+6. Hence both the line shift and factor
+  2/(3πθ) in the integrated error are valid.
+- A:263–276 and [[file:../../papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex][04-selmer-upper-bound.tex]]:1007–1029. Apply the
+  trapezoid lemma with H=2G(z)Σ_{n≤m}a_n n^(−3−z)/z^k to absorb
+  the 1/(2π) convention. Its boundary norms at 1,3 are at most
+  2D(c)/(3πθ). The residue proof follows by integrating the cotangent
+  kernel on rectangles ending at half steps and subtracting its
+  constant limits on each side. The residual kernels have magnitude
+  ≤2/(exp(2π/h)−1) and the original cotangent carries the half factor.
+  Uniform exponential decay kills the ends. Grid truncation starts
+  at 211, and the two tails form the stated geometric series.
+- A:279–298. G(0)=2, Φ′(0)=0 forces L′(3)=−βL(3), and elementary
+  differentiation gives L″(3)=[z²]Φ+(β²−β′)L(3) with the printed
+  β,β′. Before arithmetic vanishing the archived interval is
+  (40.146611,40.146971). The rounded table also suffices for
+  positivity. The bound |L(3)|<8·10^(−6) allows order zero.
+- A:328–369. The character decomposition for the biquadratic field
+  holds also on ramified factors by induction and Artin formalism.
+  Only once the independent arithmetic input makes the product zero
+  do the three strict positive intervals force L(3)=0. Evenness and
+  positive L″ then give exact order two. The strict bounds for [z²]Φ
+  now give 20.073395 < L″(3)/2 < 20.0733965.
+
+* Code and replay boundary
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-98708145a328
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Read both Python producers in full in [[file:../../papers/sym5-fano-selmer/verification/README.md][verification/]] and inspected
+their complete archived JSON. The GP bodies through the final result
+prints and the relevant archived output rows were inspected. Commands
+from that directory with the README toolchain (SageMath 10.9 including
+Arb, PARI 2.17.3), with Python assertions enabled and stderr visible
+
+#+begin_src bash
+set -eo pipefail
+unset PYTHONOPTIMIZE
+sage -python central_derivative.py | cmp - central_derivative.json
+sage -python cm_transfer.py | cmp - cm_transfer.json
+gp -q sym5_local_data.gp </dev/null | diff - sym5_local_data.out
+gp -q sym5_feq_scan.gp </dev/null | diff - sym5_feq_scan.out
+#+end_src
+
+- central_derivative.py:20–42 implements the three margins in order
+  discretization, omitted grid, omitted coefficients. The JSON lists
+  [1,1,14] and [1,1,1] in millionths for k=1,3. A:308–312 instead
+  starts with the coefficient tail. The integer ceilings are display
+  data. The actual ball uses the sum of the three positive ball bounds.
+- Lines 45–80 check gamma shifts, weight, conductor and sign and some
+  good-prime traces by direct point count. For d=3, each of the 211
+  polynomial coefficients is G(z)/z^k weighted by one at j=0 or two
+  otherwise, z=2+ij/7. Evaluation at exp(−i log(n)/7) and taking real
+  parts gives both signs of j. The real weight a_n/n^5, factor h/π
+  and 96-bit ball arithmetic agree with the proof.
+- Lines 83–113 run this for the base fifth (320000 terms), enclose
+  the derivative from the unrounded balls and check strict bounds
+  against outward rational endpoints. The additional symmetric cube
+  uses 18000 terms, d=2 and G(0)=1. It is a separate control with
+  its own analytic assumptions, irrelevant to fifth-power vanishing.
+- cm_transfer.py:10–30 twists the given curve over Q, minimizes it and
+  uses the same imported function for k=1, dividing by two. It asserts
+  strict containment inside the three A:344–349 intervals, at 400000,
+  800000 and 1400000 terms. The bounds in the output are prescribed,
+  and give no measurement of the ball widths. The recorded elliptic signs
+  are auxiliary.
+- sym5_local_data.gp:7–50 checks conductors through n=8 and signs
+  for odd n through 9 using local elliptic data. sym5_feq_scan.gp:11–39
+  constructs the base coefficients independently of lfunsympow using
+  ellap and the paired-root recurrence. It compares the first 20000,
+  then in the sense of the archived results the best functional
+  equation defect is 2^(−58) over twelve choices. The scan actually
+  runs before the comparison. A caught GP error can yield defect
+  exponent zero. Inspect diagnostics. Neither GP check certifies
+  analytic continuation, the twists or all coefficient vectors.
+
+** Trusted arithmetic and optional strengthening
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-986fb0be0d82
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+The conversion int(coefficient) requires exact integers. I checked the
+Nix source archive pari-2.17.3.tar.gz, SHA-256
+8d9c4fcd584c468d27e0f23c36836587284452094c4b1c404c20c4b810462dcb,
+selected code in src/basemath/lfunutils.c lines 1506–1563,1592–1596,
+1632–1663,1689–1714,1760–1772,1804–1816,1854–1862 and dispatch 3207.
+This is an integer trace, inverse polynomial and Euler product path.
+For good p put S₀=2, S₁=a_p, S_j=a_p S_{j−1}−pS_{j−2}. The local
+polynomial is the product for r=0,1,2 of
+1−p^r S_{5−2r}X+p⁵X². The short path computes its trace
+a_p⁵−4p a_p³+3p²a_p directly. The bad-prime branches distinguish
+multiplicative and ramified twists, and at 2 the nonabelian odd
+branch uses (1+p^m X²)^(bet/2) for invariant dimension bet.
+These match the local recipe. This review did not verify the linked
+binary or audit ellap, pardireuler, Sage coercions or Arb internally.
+
+A stronger replay could check the length and integrality before
+conversion and all prime powers by the polynomial recurrence above
+plus multiplicativity, using the table for bad places. The Python
+small-prime checks omit bad primes and do not establish that stronger
+claim. Byte comparison with a producer output verifies reproducibility
+only. No new calculation or code change is part of this audit.
+
+* External source depth
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-986e188c958c
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Shared cache queried by key and PDF hashes checked. Zero complete
+external texts read. Three targeted source reads, no fresh downloads,
+no priority inference.
+
+- Newton–Thorne, Symmetric power functoriality for holomorphic modular
+  forms II, arXiv:2009.07180v2, §1 pp. 1–2, local definition and
+  Theorem A plus Corollary B (text lines 26–57). Statement depth.
+  SHA-256 0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf.
+- Cogdell, Fields lectures, web:cogdell-fields-lectures, cached
+  fields-www.pdf, Theorem 9.1, text lines 5031–5040. Statement depth,
+  including m<n and both unitary inputs. SHA-256
+  2c5ec050a6db216dcd2104b7fe266ddc03e4db7c7d300239e60d6ee9c40618a7.
+- Tate, Number theoretic background (1979), web:tate-corvallis-ntb,
+  scanned printed pp. 13–15, 21–22. Direct page-image formula checks
+  for Γ_C, (3.2.4)–(3.2.6.1), (3.2.6.3), (3.3.1)–(3.3.2),
+  (3.4.4)–(3.4.8), the determinant and conductor formulas of
+  (4.1.6) and comparison in (4.2.4). SHA-256
+  a79bd2822b480cde931069ed3f4ada23067a800883dbb4cae2739a3372601f41.
+
+Inspected local source and output SHA-256 (relative to verification)
+
+#+begin_example
+3a9e1bf2e47090a3b664e620d09d5b3c114c68e76d48d6617e1ed913e9f6bee7  central_derivative.py
+e3249c60b76c8a819e22d175b542286eb1e5e739471f097e68a4987d8a222242  central_derivative.json
+bcdba1202abfc480e2fb3be57673a0ba89240e5b507a002297d2ba28c62bc54a  cm_transfer.py
+2b8607b9f2c53e7d6e856069b183a1ecb44bace8186c3ee29a95ceae2c7a1bcf  cm_transfer.json
+2f9f50df48b6f0b36d02b39c6417d4754ddc37fc683ec4d7640824ab262ca86b  sym5_local_data.gp
+d5fb5833bd8da3d278a7d8431ac28de0542933882baa6cac70c40565aa321233  sym5_local_data.out
+f82312e5b195d7fb92e0836ef04be81eb5af24184bd44fc940b1e53e344c43c4  sym5_feq_scan.gp
+c0529155135117b7c05a5a6fafcff3178ccf00489a87c5bc01ec2bddf3c06004  sym5_feq_scan.out
+4bf3798e517cef08e4f50f35138c16d62597bc7db7b7d6fe21900b8496d9f80c  ../sections/06-analytic-order.tex
+be255e5751539f47ca6c866692a549b6bea2d3f88ae9e288a9da13475f02a4f1  ../sections/04-selmer-upper-bound.tex
+#+end_example
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27313-bff2-7634-a7d4-986d8a2a3e2c
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+- Settled (ej). Why are the two odd ramified twists at 2 cheaper?
+  They cancel the wild quadratic character. The explicit tame cubic
+  model supplies the conductor proof and predicts the surviving pair.
+- Settled (tt). Could the half-twist, paired shifts, grid factor two
+  or strict last endpoints change the conclusion? The local determinant,
+  reflected contour, polynomial weights and strict producer assertions
+  account for them. Fix the wording at 11 above.
+- Open validation boundary. Independent full-vector verification would
+  reduce trust in the coefficient library. It is absent from these
+  scripts. Replay belongs to the parent. The exact central zero rests
+  on the separate C1554 arithmetic argument. No further unexplained
+  analytic feature identified in scope.
