@@ -56,6 +56,6 @@ Check imported facts against papers/ame_lu. Private review only.
 Check the Pauli projector argument, phase choices, two-state overlap at
 m=2, distance and leakage thresholds, and optimality in the C1571 proof.
 
-[[file:2026-12-14-review.org][Independent review and mystery ledger]]. C1571 passes for ε < 1/6, q ≥ 144
-for the sharp chart and ℓ < 1/72 for leakage. Separate candidate bounds
-ε ≤ 1/4, q ≥ 64 and ℓ ≤ 1/32 await independent checking.
+[[file:2026-12-14-review.org][Independent review of C1571]] and [[file:2026-12-14-endpoint.org][directed check of the stronger endpoint]].
+The latter supports ε ≤ 1/4, the exact chart radius for q ≥ 64 and
+average leakage ℓ ≤ 1/32. Private proof checks only.

@@ -1,0 +1,129 @@
+#+title: ame_lu · directed check of the quarter threshold
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a275d2-15c3-7789-8919-220bcb42dae8
+:ADDED: [2026-12-14 Mon 11:30]
+:END:
+
+I checked the extension in [[file:2026-12-14-review.org::*Bounded ej + tt pass · pending independent check][the C1574 report]] at =0339064ef=
+after the independent check of [[file:../C1571/2026-12-14-proof.org][C1571]]. The stronger constants pass
+this directed mathematical check. This is a second model derivation
+with access to the first argument. It is neither a cold referee read
+nor a priority assessment.
+
+For two stabilizer AME states on \(2m\) parties with \(m\ge2\),
+prime-power local dimension q and a product unitary U, set
+\(x=\varepsilon^2=2-2|\langle\phi,U\psi\rangle|\).
+For \(\varepsilon\le1/4\) there is a product Clifford K taking
+the source ray to the target ray. The phase-minimized normalized
+Hilbert–Schmidt distances obey
+\[
+ \max_i d(U_i,K_i)\le\varepsilon,\qquad
+ \sum_i d(U_i,K_i)^2\le4x/3.
+\]
+Thus inequivalent rays under product Cliffords have minimum
+product-unitary defect strictly above \(1/4\), by compactness for
+each fixed pair. No uniform gain above \(1/4\) is claimed.
+
+* Places where equality or phases could matter
+:PROPERTIES:
+:ID: org:01a275d2-15c3-7789-8919-220a315c29d0
+:ADDED: [2026-12-14 Mon 11:30]
+:END:
+
+1. The graph mass is at least \((1-2x)^2\ge49/64>3/4\).
+   Indeed the average projects onto a space containing the target,
+   and \(\|(P-I)\phi\|\le2\varepsilon\) for P fixing the rephased
+   transformed source. The two marginal modes must correspond, since
+   their joint probability exceeds \(9/16\) while the complement
+   of the graph has probability below \(1/4\). Each angular error is
+   strictly below \(\pi/6\). Three such errors cannot connect distinct
+   orthogonal Weyl rays. This proves additivity also at the endpoint.
+2. Write \(L_a(X)=W(Fa)^\dagger X W(a)\). Products \(L_a L_b\)
+   are scalar multiples of \(L_{a+b}\). The ray-projector average
+   has trace one and Rayleigh quotient at U's local factor greater
+   than \(3/4\), since each inner product squared is exactly the
+   mode probability. Its top eigenspace is one-dimensional and
+   invariant under each \(L_a\). The commutator on the entire
+   matrix space is the scalar ratio of the two Weyl commutator
+   characters. Its restriction to that line is trivial. This gives
+   preservation of the trace pairing even in characteristic two.
+3. For paired mode failure rates \(t_i,t_j\), the graph mass is at
+   most \((1-t_i)(1-t_j)+t_i t_j\). Hence \(t_i+t_j<1-1/\sqrt2\)
+   by the arithmetic-geometric mean inequality on \(1-2t_i,1-2t_j\).
+   The transition bijection preserves uniform averaging. Write
+   \(b_i=\mathbb E t_i\). After removing the dominant Weyl of the
+   Clifford residual, the nonzero label mass \(p_i\) satisfies
+   \(p_i\le b_i\) by Parseval and \(b_i\ge2p_i(1-p_i)\).
+   Every \(p_i<.147\). In any two sites at least one has
+   \(b_i<(1-1/\sqrt2)/2\), hence \(p_i<.08\).
+
+* Character and collective bound
+:PROPERTIES:
+:ID: org:01a275d2-15c3-7789-8919-2209a7bef82d
+:ADDED: [2026-12-14 Mon 11:30]
+:END:
+
+Use the balanced-cut bijection in the review. For a sum of independent
+row increments let M be the largest atom before adding an increment
+of nonzero mass p. When \(M>1/2\), at the old maximizer the new
+probability is at most \((1-p)M+p(1-M)\). At every other point it is
+at most \((1-p)(1-M)+pM\), which is smaller. When \(M\le1/2\), use
+contraction. Thus the positive part of \(2M-1\) contracts by \(1-2p\).
+Invertible blocks preserve p, so the final maximum is at most
+\((1+e^{-2s_B})/2\). A light row exists even for \(m=2\), and gives
+probability mass at the origin of at least
+\(1-(\sqrt{.08}+1/4)^2>.71\) for the translated row law.
+Hence \(s_B<.45\). The event with no B errors has mass above .55,
+whereas every row has nonzero probability below .41. This forces
+the offset to vanish. Swapping halves gives \(H=s_A+s_B<.9\).
+
+For \(m=2\) each nonidentity stabilizer has weights at least (2,1)
+or (1,2) on the halves. The sum of the absolute contributions is at
+most \((s_A\sqrt{s_B}+s_B\sqrt{s_A})/2\le H^{3/2}/\sqrt8\).
+Double counting weight (2,2) only enlarges the bound. For \(m\ge3\)
+the review's corresponding bound follows by separating full weight
+from weight at least two on both sides. Thus
+\(x\ge f(H)=H(1-H/4-\sqrt{H/2})\).
+The function is concave, with \(f(.085)>.065\) and \(f(.9)>.093\).
+This excludes the whole interval \([.085,.9]\). Below it
+\(x\ge.772H\), and \(2/(1+\sqrt{1-H})\le1.023\). The ratio
+\(1.023/.772<4/3\) gives the stated sum of squares.
+For the single-site inequality the loss coefficient
+\((1-H)^{3/2}/2\) exceeds \((1/\sqrt2+1/2)\sqrt H\)
+throughout this smaller interval. The zero-error case is immediate.
+
+* Chart, implementation and mystery ledger
+:PROPERTIES:
+:ID: org:01a275d2-15c3-7789-8919-220851c8eedf
+:ADDED: [2026-12-14 Mon 11:30]
+:END:
+
+The definition is [[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::843][the radius sandwich in ame_lu]]. The same-state chart
+has radius at least \(\min(1/4,2/\sqrt q)\). Below this minimum each
+site's squared chord is below four, excluding any two principal
+angles separated by at least π. The centered collective log norm is
+at most \(\pi\sqrt{q/3}\,\varepsilon\).
+
+For \(q\ge64\) the radius equals \(2/\sqrt q\). In the one-site
+perturbation of C1574, a nonscalar exact symmetry has at least two
+nonscalar Clifford factors, since a one-site symmetry would act as a
+scalar by full Schmidt rank. Their distance vector from the identity
+has norm at least \(\sqrt{2(2-\sqrt2)}\). Any chart allowed by the
+original definition bounds this norm by \((1+\pi)\varepsilon\).
+At \(q=64\) the limiting upper value \((1+\pi)/4\) is already
+strictly below that gap. This excludes such a symmetry for small
+positive perturbations. Scalar phases cannot change circular gaps.
+
+The extra-value check gives operator error at most
+\(\pi\varepsilon/\sqrt3\) for \(m\ge3\) and \(\pi\varepsilon\)
+for \(m=2\), using the improved collective norm in the physical
+compression. Average leakage \(\ell\le1/32\) suffices since
+\(x\le2\ell\). No angular spread bound is needed for this implication.
+
+The alternative concentration check above tracks only the excess
+of the largest atom over half. This resolves the endpoint and the
+smallest cut. Optimal two-state separation and the small-q chart
+remain open. Neither is needed for this result.
