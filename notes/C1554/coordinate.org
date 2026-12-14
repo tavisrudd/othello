@@ -1,0 +1,153 @@
+#+title: From the period to a global coordinate · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed follow-up to [[file:review-passages.org][both passages]]. Sol checked the last three
+geometric cancellations. Terra supplied the injection argument.
+The deductions here are conditional on the inputs specified below.
+
+* The join between the two passages
+:PROPERTIES:
+:ID: org:01a27280-44c1-7521-b467-d9b391bced9c
+:ADDED: [2026-12-13 Sun 20:02]
+:END:
+
+Put $T=T_m^D$. Use [[file:integral.org][the even matrix units]] and [[file:odd-minimum.org][fixed odd transport]]
+on generic cohomology before restricting to w. The required global
+specialization is
+\[
+ N=M/JM \simeq (T\otimes_{A_m} U_m)\otimes_O U.
+\]
+Here T is free over $A_m$ and unramified at w. The finite even
+multiplicity module $U_m$ has trivial global action. The fixed
+integral odd quotient U still carries Galois action. Uniformity
+requires integral level transport and control of the Hecke algebra
+away from the moving prime. An unrelated U for every m would
+invalidate the following bound.
+
+Let x be the specialized singular boundary. Passage 1 gives
+$\operatorname{exp}_\varpi(x)\ge m-a$, where exponent means
+the least j for which $\varpi^j x=0$. Three functorial steps suffice.
+
+1. Write $q:U\to L=U/U_{\rm tor}$ and fix b killing the torsion
+   by $\varpi^b$. The map $s:L\to U$ multiplying any lift by
+   $\varpi^b$ is well defined and equivariant. Since
+   $sq=\varpi^b$, the image after q has exponent at least
+   $m-a-b$, even after tensoring and taking singular cohomology.
+2. Use the global integral projector e on L from odd-minimum.org.
+   This step needs the actual rational splitting there. Its image
+   is free trivial. On $T(-1)\otimes U_m\otimes (1-e)L$ the
+   residual product exclusion makes $\Phi-1$ invertible. Indeed
+   the T(-1) roots are in the prime field and the other odd
+   roots are outside it. Both factors are unramified at w.
+   Thus the complement has zero singular cohomology. Taking a
+   basis of eL, one integral odd coordinate after eq retains the
+   entire remaining exponent by additivity on finite direct sums.
+3. Decompose $U_m=\bigoplus_i O/\varpi^{j_i}$ with $j_i\le m$.
+   Embed summand i into $A_m$ by $\varpi^{m-j_i}$. Tensoring
+   preserves the injection because T is free. The injection
+   is global since the multiplicity action is trivial. For these
+   unramified modules $H_s^1(F_w,V)=V(-1)^\Phi$ is left exact.
+   Hence one component into T retains the exponent. Its composite
+   with the preceding maps is the desired global $\pi_m$.
+
+The integral odd coordinate can therefore be applied before
+reduction in Passage 2. Only the finite even pushout is needed
+afterwards. A surjective coordinate or a lift of that last map
+is unnecessary. For the final pairing retain the paired rank-one
+splittings at w in §6c. If c is the fixed valuation of the
+unramified coordinate of z there, the pairing has exponent at
+least $m-a-b-c$. With exact vanishing elsewhere, $m>a+b+c$
+suffices. No step interchanges invariants and reduction or uses N3.
+
+* Stronger compatibility if the scalar itself is wanted
+:PROPERTIES:
+:ID: org:01a27280-44c1-7521-b467-d9b22f4f3ee7
+:ADDED: [2026-12-13 Sun 20:02]
+:END:
+
+Fable's proposed identification follows directly from
+$C(V)=D(V)_\Phi=V(-1)_{G_w}$ for finite V. Indeed the prime-to-ℓ
+kernel of the tame ℓ quotient of inertia has exact averaging,
+then one takes tame coinvariants with twist and Frobenius
+coinvariants. Thus $f:C(N)\to A_m$ is equivalent to a local
+$\psi:N\to A_m(1)$. Apply f after C of the map induced by s.
+On the L side only eL contributes. If $T(-1)$ has a split fixed
+line with invertible $\Phi-1$ on its complement at precision m,
+a local projection pr identifies $C(T)$ with $A_m$. The resulting
+functional on $U_m\otimes_O eL$ defines a global coordinate by
+tensoring with the identity of T and precomposing with eq. Then
+\[
+ {\rm pr}\circ\pi_m=\varpi^b\psi .
+\]
+This coordinate may combine several of the preceding components.
+The exponent argument avoids the extra fixed-line hypothesis.
+Exact descent of f through C(q) requires vanishing on its kernel.
+Even for trivial twisted action a functional on
+$A_m\oplus O/\varpi^b$ sending $(z,t)$ to
+$z+\varpi^{m-b}t$ fails this test for $0<b<m$.
+
+* Geometric descent in LTXZZ 7.2.8(1)
+:PROPERTIES:
+:ID: org:01a27280-44c1-7521-b467-d9b1b541dc07
+:ADDED: [2026-12-13 Sun 20:02]
+:END:
+
+Work before taking fixed vectors. The blow-up decomposition has
+four product sources of degree ten and two exceptional sources
+from degree eight. Keep the freeness input of 7.2.5(1) throughout.
+Write $K=I^\circ Inc_\dagger^*+(p+1)^2T^{\circ\bullet}Inc_\bullet^*$
+on the odd side, with the level and rank indices suppressed.
+
+- (1a) Both products with second index bullet. The diagram on
+  p. 125 projects to even degree four times odd degree six.
+  Its right arrow is the even potential calculation tensored
+  with K. This uses the incidence identities of 5.11.3(3) and
+  6.3.1(4). On the definite side test the even relation
+  $(p+1)R^\circ-I^\circ$ against the left eigenfunctional.
+  B.3.5(2) and PI4 kill its eigenvalue modulo $\varpi^m$
+  via the Satake pair $p,p^{-1}$ at that precision. A residual
+  congruence alone would only prove the first digit. No claim
+  that every other Künneth summand of degree ten vanishes.
+- (1b) Both products with second index circle. (1c) The circle
+  diagonal exceptional source. The incidence calculation puts
+  both images in even degree six times the image of
+  $K d_1^{-1,6}$ on degree four of the odd intersection.
+  Since $I^\circ=T^{\circ\bullet}T^{\bullet\circ}$, this is
+  $T^{\circ\bullet}$ times the zero composite in 5.9.2(3).
+  Degree four need not vanish.
+- (1d) The bullet diagonal exceptional source. The signed
+  difference of the two vertex Gysins on the same pulled-back
+  degree-eight class is the edge Gysin. Liu 2.4 makes the
+  potential map factor through its cokernel. Hence (1c) suffices.
+
+The identities are geometric. The parameter test in (1a) is even.
+An additional odd parameter test enters before (1b,c). Odd
+intersection degree five must vanish to remove the middle
+cross term. Peng 3.5.1 excludes the forbidden negative Satake
+pair using residual semisimplification, classification and local
+compatibility. Generic concentration and integral freeness are
+upstream inputs, see Peng 3.7.6(1) and [[file:defect.org][the rank audit]]. None
+of these four cancellations separately calls for odd irreducibility
+or multiplicity one. This transfers the calculation conditional
+on the strata inputs. It does not import the full isomorphism
+of 7.2.8(2) or dispense with the diagonal evaluation in (3).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27280-44c1-7521-b467-d9b0b40df66b
+:ADDED: [2026-12-13 Sun 20:02]
+:END:
+
+Settled conditionally here — a scalar witness need not itself be
+a global coordinate. Only the exponent must survive. No loss
+beyond fixed odd torsion is needed for that implication. The
+geometric cancellations isolate the precise odd middle degree.
+Still open — verify N1 and N2 on the localized product, including
+the integral strata hypotheses and support comparison. Retain
+the fixed-level and automorphic inputs in [[file:two-routes.org][the dependency map]].
+
+Partial source reads, hashes as in [[file:coinvariants.org][the scalar audit]].
+[[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] extracts 7467, 8448–8485, 12107–12148, 14701–14936
+and 14994–15024. [[https://arxiv.org/abs/1511.08268v2][Liu v2]] 611–637. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 1628–1653,
+2286–2307 and 2364–2374. This is a directed check of the
+reduction, with the cited geometric identities imported.

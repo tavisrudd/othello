@@ -48,10 +48,11 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
-For the direct proof check N1, N2 and geometric incidence on the reducible odd localization next.
+For the direct proof check N1, N2 and integral strata inputs on the reducible odd localization next.
 
 - [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
 - [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
 - [[file:levels.org][Levels]] · [[file:rescale.org][Rescaling]] · [[file:integral.org][Matrix units]] · [[file:defect.org][Torsion and ranks]]
 - [[file:odd-minimum.org][Minimal odd input and transport]] · [[file:adjunction.org][Dual period and regulator]]
 - [[file:coinvariants.org][Scalar boundary audit]] · [[file:review-passages.org][Two passages for directed review]]
+- [[file:coordinate.org][Global coordinate and geometric descent]]
