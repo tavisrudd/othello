@@ -613,3 +613,9 @@ id = "frobenius_avoidance"
 dir = "papers/frobenius-avoidance"
 main = "frobenius_avoidance.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "transversal_survival"
+dir = "papers/transversal-survival"
+main = "transversal_survival.tex"
+lane = "ame-lu"
