@@ -1,0 +1,346 @@
+#+title: C1596 — Literature and Imported-Statement Audit for skewness-k3 (v0.1.3)
+#+date: 2026-12-14
+
+* Opening summary
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449fdc847fb8
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- *Target paper:* =papers/skewness-k3/= (/A K3 Period for the Density of Sample Skewness at Zero/, Tavis Rudd, v0.1.3, Zenodo concept DOI =10.5281/zenodo.25111166=, first release =10.5281/zenodo.25111167=). The released manuscript currently makes no priority claim.
+- *Full-text read count:* *7 external sources read at =full text=* in this audit, out of 35 individually named external sources in the Complete Source Register (7 =full text=, 9 =partial=, 14 =secondary only=, 5 =abstract/metadata only=, 0 =review only=). Local repository files (=papers/skewness-k3/*= and prior =notes/C1445/*= audit notes) are working context and are excluded from the external source count.
+- *Separate priority verdicts:*
+  - *(a) Exact central ordinate $d = f_G(0) = P^{1/4}/\sqrt{640} = 0.68910079\ldots$ for $n=6$ iid normal sample skewness:* *No exact predecessor located* (disposition: *verified clean* for priority, subject to open coverage gaps below; keep "to our knowledge" on any future novelty statement). Closest numerical comparators are Geary (1947, §8 (8.1), numerical quadrature $0.6889$, imposing an erroneous zero-slope condition at $0$), Mulholland (1977, moment-fitted singular approximations), Skitmore & Thomas (1993, numerical splines), and Nakagawa, Hashiguchi & Ono (2021, Fourier cosine series).
+  - *(b) Equivalent projective / spherical link integral $d = \frac{\sqrt{5}}{16\pi^2}\int_{S(U)} Q(u)^{-1}\,d\sigma$ (equivalently the Segre cubic link coarea integral or $\int_U e^{-Q(u)}\,du$):* *No predecessor located* (disposition: *verified clean* for priority, subject to coverage gaps). While the quadric parametrization of the Segre cubic through 5 points is classical (Dolgachev 2015/2016, §2) and the spherical representation of normal sample skewness is classical (Fisher 1930; Mulholland 1970, 1977; Lawford 2026), no located source pairs the two to evaluate the zero-level coarea integral via the Hashimoto quartic $Q$.
+  - *(c) Exact K3 period normalization and discriminant / lattice identification:* *Split verdict — prior work on the surface and lattice; no predecessor located on the exact absolute real period and normalization.*
+    - *Overlap / prior work (already credited in part, with two uncited precedents found):* Identifying $S$ as a singular K3 surface of Picard number 20 with transcendental lattice $T(S) = \operatorname{diag}(6,20)$ (discriminant $120$, CM field $\mathbb{Q}(\sqrt{-30})$) is established prior work: Hashimoto (2009/2011, Prop. 3.1 & Thm. 4.15) for the 5-nodal fibre $t_4 = (20:-13)$, and Dolgachev (2017/2018, §3 Ex. 4) for the quadric section of the Segre cubic. Crucially, this audit identified two uncited primary precedents for the $\mathbb{P}^5$ complete-intersection model $S' = \{e_1 = e_2 = e_3 = 0\} \subset \mathbb{P}^5$: *Mukai (1988, Ex. (0.4), No. 2, p. 184)* introduced this exact degree-6 polarized K3 surface with symplectic $A_6$-action (extending to $S_6$), and *Brandhorst & Hashimoto (2021, §6.9, Case 79d, pp. 803–804)* explicitly tabulate Mukai's model (6.16) with $T_X = \operatorname{diag}(6,20)$ and $G = S_6 = A_6 \rtimes \mu_2$. (Terasoma's Appendix to Hashimoto 2009/2011 evaluates projective /ratios/ of genus-2 theta constants at the CM point $\tau_7$ of discriminant $-120$, not an absolute period or Gamma product.)
+    - *Verified clean (no predecessor located):* Identifying the real tube cycle $\operatorname{pr}_T \beta = \pm \frac{1}{2} e_6$ on $S$ and fixing the exact absolute period scale $d = (\sqrt{5}/(8\pi))|\int_{e_6}\omega| = P^{1/4}/\sqrt{640}$ (determining all odd-prime valuations and resolving the 2-adic factor by certified bounds).
+- *Imported-statement verification:* All 12 bibliography entries in =papers/skewness-k3/= (plus the two secondhand historical attributions Fisher 1930 and McKay 1933) were audited against primary sources. *Zero mathematical errors or sign/discriminant/lattice-convention mismatches were found.* One orientation subtlety in Shioda–Mitani ($E_3 \times E_1 \to E_1 \times E_3$) was checked and confirmed harmless because $\operatorname{diag}(6,20)$ has $b=0$ and admits an orientation-reversing isometry. Two primary monographs (Shioda–Mitani 1974; Shioda–Inose 1977) and one paywalled statistics article (Mulholland 1977) remain behind paywalls and were verified via =full text= secondary sources (=arXiv:math/0612396v2=, =arXiv:1109.5988v2=, =arXiv:2103.11712v2=); Selberg & Chowla (1967) was upgraded from slide facsimile to the original 1967 Crelle scan cached directly from GDZ.
+- *Disposition:* *Verified clean on mathematics and priority (subject to coverage gaps), with citation opportunities* (Mukai 1988 and Brandhorst–Hashimoto 2021 for $S'$, plus published journal DOIs for 5 arXiv-only references and full pagination/DOI for Selberg–Chowla 1967). No edits made to =papers/skewness-k3/= on this card; recommended upgrades are routed to the owning lane.
+
+* Separate priority verdicts
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449e57041962
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+** (a) Exact central ordinate at zero of uncorrected normal sample skewness ($n=6$)
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449d45b13440
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- *Claim audited:* Theorem =thm:central-density= (=papers/skewness-k3/main.tex=, lines 63–73): for six iid normal observations and $G = m_3/m_2^{3/2}$ (divisor 6 in both moments), $f_G(0) = P^{1/4}/\sqrt{640} = 0.68910079\ldots$ where $P = \prod_{a=1}^{119}\Gamma(a/120)^{\chi_{-120}(a)}$. (Adjacent result: Corollary =cor:corner=, $f_G(x) = d - \frac{5}{12}|x| + O(x^2)$.)
+- *Verdict:* *No competing exact formula located* (disposition: *verified clean* for priority; keep "to our knowledge" on any future novelty claim because MathSciNet, Google Scholar, and the paywalled body of Mulholland 1977 are not covered).
+- *Comparators checked:*
+  - *Geary (1947)* (=secondary only= here via =notes/C1445/audit-geary.md=, which read all 30 printed pages at =full text=): §8 (8.1) obtains $f_6(0) \approx 0.6889$ by one-degree graphical quadrature of the $n=5$ curve, and §§8 (8.8)–(8.10) fit three piecewise polynomial approximations giving central values $0.6889$, $0.659844$, and $0.669426$. Moreover, Geary §4 (4.1) and §8 (8.2)(ii) erroneously imposed $f_6'(0+)=0$, conflicting with the true corner slope $-5/12$.
+  - *Mulholland (1977)* (=abstract/metadata only= for the original; =secondary only= for the moment recurrence): Oxford Summary explicitly reports combining leading singular terms with moment-fitted corrections to approximate densities and tabulate CDFs for $n=4,\ldots,12$, without claiming an exact closed-form value for $f_6(0)$. Note that Mulholland (1977) *is* a likely precedent for the local singular leading term $-5|x|/12$ of Corollary =cor:corner= (its printed coefficients remain unchecked behind the Oxford paywall, so no priority claim should be made for the local corner term; =skewness-k3= makes none).
+  - *Skitmore & Thomas (1993)* (=secondary only= via =notes/C1445/audit-geary.md= and =sampling-literature.md=): 104-spline numerical quadrature for $n=6$; no exact closed form.
+  - *Nakagawa, Hashiguchi & Ono (2021)* (=full text=, =arXiv:2103.11712v2=): explicitly states in Abstract (p. 1) and §1 (p. 2) that the density of sample skewness for $n \ge 5$ has no known explicit expression; §4 (p. 8) gives a 12-term truncated Fourier cosine approximation $\widehat{f}_6^{(12,50)}(x)$ and compares CDFs against Mulholland (1977).
+  - *Lawford (2026)* (=full text=, =arXiv:2609.29976v1=): computes exact joint densities of $(S_n, K_n)$ for $n=3,4,5$ (recovering Fisher 1930 and McKay 1933), proves the innermost $p_n$-integral is a Lauricella $F_D$ period of a genus-$\lfloor (n-2)/2 \rfloor$ curve, and notes in Remark 1 (p. 6) and §6 (p. 12) that for $n=6$ the genus is two and entries in Table 1 for $n \ge 6$ are Monte Carlo simulated. Does not evaluate $f_6(0)$.
+  - *Nakagawa, Hashiguchi & Ono (2026)* (=secondary only= via =notes/C1445/audit-modern-statistics.md=, which read =arXiv:2611.33832v1= at =full text=): polynomial expectation ratios for Mardia skewness/kurtosis moments; does not evaluate $f_6(0)$.
+  - *Kastner, Schnetz & Schreiber (2008)* (=secondary only= via =notes/C1445/audit-geometric-antecedents.md=): general Morse saddle density-of-states singularity formula covering the local shape of Corollary =cor:corner=, not the skewness ordinate $f_6(0)$.
+
+** (b) Equivalent projective / spherical link integral
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449cb3875ec2
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- *Claim audited:* Proposition =prop:spherical-density= (=papers/skewness-k3/real.tex=, lines 10–158) and eq. =eq:real-complement-period= (lines 233–236):
+  \[
+    d = \frac{\sqrt{5}}{16\pi^2}\int_{S(U)} \frac{d\sigma}{Q(u)}, \qquad
+    Q(u) = -\frac{5}{2}\!\left(p_4 - \frac{13}{20}p_2^2\right), \quad U = \left\{u \in \mathbb{R}^5 : \sum_{i=1}^5 u_i = 0\right\},
+  \]
+  derived from the Segre cubic link coarea integral $\int_{L_{\mathrm{reg}}} |\nabla_{S(H)} f|^{-1}\,d\mathcal{H}^3$ via the quadratic parametrization $Y : \mathbb{P}(U) \dashrightarrow \mathcal{S}_3 \subset \mathbb{P}(H)$ and $\int_U e^{-Q(u)}\,du = \frac{4\pi^2}{\sqrt{5}} d$.
+- *Verdict:* *No predecessor located* (disposition: *verified clean* for priority, subject to coverage gaps).
+- *Evidence:*
+  - OpenAlex keyword searches ="sample skewness" "Segre cubic"= (0 hits) and ="sample skewness" "Chowla-Selberg"= (0 hits), arXiv API search =all:"Segre cubic" AND all:K3= (2 unrelated hits on desmic tetrahedra and $(3,6)$-K3 moduli), and zbMATH Open search =ti:Segre cubic & ti:skewness= (HTTP 404, confirmed zero hits) returned no work linking the Segre cubic or its quadric parametrization to a spherical or statistical density integral.
+  - Screening the largest citing sets of Dolgachev (2015/2016) (OpenAlex $n=39$, S2 $n=32$), Dolgachev (2017/2018) (S2 $n=16$, OpenAlex $n=11$), and Hashimoto (2009/2011) (S2 $n=13$, OpenAlex $n=13$) yielded zero papers evaluating a real integral of $Q^{-1}$ on $S(U)$ or $\mathbb{P}(U_\mathbb{R})$.
+  - Classical components used in the proof are properly distinct: spherical representation of normal sample skewness goes back to Fisher (1930) and Mulholland (1970, 1977), and the 5-point quadric parametrization of the Segre cubic is classical (Castelnuovo 1891, Richmond 1902, surveyed in Dolgachev 2015/2016 §2).
+
+** (c) Exact K3 period normalization and discriminant / lattice identification
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449bb5e7e70f
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- *Claim audited:* Propositions =prop:absolute-residue= (=real.tex=), =prop:real-cycle= (=cycle.tex=), =prop:cm-scale= (=cycle.tex=), =prop:cm-descent= (=cycle.tex=), =prop:odd-valuations= (=odd.tex=), and Lemma =lem:intervals= (=bounds.tex=).
+- *Verdict (split into two distinct parts):*
+  1. *Surface model, singularity structure, and transcendental lattice $T(S) = \operatorname{diag}(6,20)$ (discriminant $120$, CM field $\mathbb{Q}(\sqrt{-30})$):* *Established prior work (overlap / citation opportunity).*
+     - *Mukai (1988, Ex. (0.4), No. 2, p. 184)* (=partial=, original GDZ scan verified visually): introduces the exact smooth degree-6 complete intersection $\sum_{i=1}^6 X_i = \sum_{i=1}^6 X_i^2 = \sum_{i=1}^6 X_i^3 = 0 \subset \mathbb{P}^5$ as No. 2 in his classification of the 11 maximal finite symplectic automorphism groups of K3 surfaces ($G = A_6$, order 360).
+     - *Keum, Oguiso & Zhang (2003/2005, §1 p. 2)* (=partial=, =arXiv:math/0311462v1=): notes that Mukai's degree-6 example $(X_6, A_6)$ has maximal extension $S_6$ inside $\operatorname{Aut}(X_6)$.
+     - *Hashimoto (2009/2011, Prop. 3.1 & Thm. 4.15)* (=partial=, =arXiv:0904.0072v1=): establishes that the 5-nodal fibre $t_4 = (20:-13)$ of $s_1 = t_0 s_4 + t_1 s_2^2 = 0$ has minimal resolution $S$ with $T(S) = \operatorname{diag}(6,20)$ and $\det T(S) = 120$. *Terasoma's Appendix* (pp. 63–69) computes the $j$- and $\lambda$-invariants of $\mathbb{Q}(\sqrt{-30})$ ($a=1,2,3,5$) and projective ratios of genus-2 theta constants at the CM point $\tau_7$, solely to determine algebraic relations among theta constants; it does not evaluate any absolute K3 period or Gamma product.
+     - *Dolgachev (2017/2018, §3 Ex. 4 & Thm. 1)* (=full text=, =arXiv:1604.02567v3=): explicitly connects the quadric section $\sum_{i=1}^6 x_i^2 = 0$ of the Segre cubic $\sum_{i=1}^6 x_i = \sum_{i=1}^6 x_i^3 = 0$ to the 5-nodal Hashimoto fibre $t = 13/20$, quoting Hashimoto's $T(S) = \operatorname{diag}(6,20)$.
+     - *Brandhorst & Hashimoto (2021, §6.9, Case 79d, pp. 803–804)* (=partial=, =10.5802/ahl.88=): explicitly pairs Mukai's complete-intersection model (6.16) ($\sum_1^6 x_i = \sum_1^6 x_i^2 = \sum_1^6 x_i^3 = 0 \subset \mathbb{P}^5$) with $G = S_6 = A_6 \rtimes \mu_2$, invariant polarization $l^2 = 6$, and $T_X = \operatorname{diag}(6,20)$.
+     - *J. P. Smith (2007, §1.3.2 & Family XIII pp. 56–57)* (=partial=, =arXiv:0705.3658v1=): computes the Picard–Fuchs differential equation for the $A_5$-invariant quartic pencil; does not evaluate absolute periods at the 5-nodal fibre.
+  2. *Exact absolute real period $\int_\beta \omega$, cycle projection $\operatorname{pr}_T \beta = \pm \frac{1}{2} e_6$, and exact rational / odd-prime + 2-adic normalization $P^{1/4}/\sqrt{640}$:* *No predecessor located* (disposition: *verified clean*, subject to coverage gaps).
+     - Neither Hashimoto (2009/2011), Terasoma's Appendix, Dolgachev (2017/2018), Mukai (1988), Brandhorst–Hashimoto (2021), Smith (2007), Schütt (2007, 2012/2013), Shimada (2006/2007), Bloch–Kerr–Vanhove (2015), nor Zhou (2017) evaluates an absolute real period of $S$ (or any singular K3 surface of discriminant $-120$ / lattice $\operatorname{diag}(6,20)$) in exact Chowla–Selberg Gamma form.
+     - OpenAlex searches ="singular K3" "Chowla-Selberg"= (6 hits; closest are Samart 2016 on level-15 Feynman integrals and Li–Long–Tu 2018 on CM special $L$-values) and arXiv search =all:"Chowla-Selberg" AND all:"K3"= (0 hits) located no evaluation for discriminant $-120$ or $T(S) = \operatorname{diag}(6,20)$.
+
+* Imported-statement verification table
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449aa7522c2a
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+Every external mathematical statement imported by =papers/skewness-k3/= (v0.1.3) was checked against its original primary source (or highest reachable witness, with paywall status noted explicitly).
+
+| Cite key & manuscript locator | Statement imported in =skewness-k3= | Primary source passage checked | Convention / sign / discriminant check | Verdict |
+|---|---|---|---|---|
+| =Hashimoto= (=main.tex= L109–111; =real.tex= L205–207, L223–224; =cycle.tex= L6–10; =odd.tex= L26–27) | Pencil $\lambda p_4 + \mu p_2^2 = 0$ on $\{p_1=0\}$; fibre $t_4 = (20:-13)$ has exactly 5 $A_1$-nodes at orbit of $(1,1,1,1,-4)$ as its entire complex singular locus; minimal resolution $S$ has $T(S) = \operatorname{diag}(6,20)$. | =arXiv:0904.0072v1= (=partial=): (0.1) p. 1, (3.1) pp. 21–22, Prop. 3.1 p. 22 table (3.2), Thm. 4.15 pp. 33–35. | Power sums $s_k = \sum_{i=1}^5 x_i^k$ match $p_k$ identically. $t_4 = (20:-13)$ matches $20 p_4 - 13 p_2^2 = 0$. Positive-definite even signature convention on $T(S) \subset H^2(S,\mathbb{Z})$ matches. Independent recheck of Hashimoto's $p=3,5$ discriminant-form elimination confirms $T(S) = \operatorname{diag}(6,20)$ uniquely among the 4 even rank-2 lattices of det $120$. Also confirmed independently by Brandhorst–Hashimoto (2021, §6.9 Case 79d). | *Verified clean.* Citation upgrade: add published *Crelle* 652 (2011), 1–65, DOI =10.1515/CRELLE.2011.014=. |
+| =real-dolgachev-segre= (=real.tex= L47–48) | Quadrics through a 5-point frame in $\mathbb{P}^3$ parametrize the Segre cubic $\mathcal{S}_3 \subset \mathbb{P}^4$. | =arXiv:1501.06432v1= (=full text=): §2 pp. 3–4 (eq. (2.1), linear system $\lvert 2h - q_1 - \cdots - q_5\rvert$, 10 lines contracting to 10 nodes). | Exact match (and =real.tex= proves its own explicit $A_5$-pentagon map $Y$ self-containedly). | *Verified clean.* Citation upgrade: add published Birkhäuser/Springer (2016), pp. 429–450, DOI =10.1007/978-3-319-32994-9_11=. |
+| =odd-Dolgachev= (=odd.tex= L23–24) | In char. $0$, $S' = \{e_1=e_2=e_3=0\} \subset \mathbb{P}^5$ is the quadric section of the Segre cubic pulling back to Hashimoto's 5-nodal quartic. | =arXiv:1604.02567v3= (=full text=): §3 Ex. 4 p. 4 (eq. (3.4) plus $x_1^2+\cdots+x_6^2=0$, $S_6$-symmetry, pullback to 5-nodal quartic $S_{13/20}$), Thm. 1 p. 5. | Over char. $0$, $e_1=e_2=e_3=0 \iff p_1=p_2=p_3=0$ by Newton's identities (note: Dolgachev's eq. (3.2) has a harmless typo $x_6$ for $x_5$, while Ex. 4 uses 6 variables correctly). =odd.tex= explicitly restricts the comparison to char. $0$ before reducing mod $3,5$ using $e_j$. | *Verified clean.* Citation opportunities: add published *Adv. Geom.* 18 (2018), 119–132, DOI =10.1515/advgeom-2017-0040=, plus *Mukai (1988, Ex. 0.4 No. 2)* and *Brandhorst–Hashimoto (2021, §6.9 Case 79d)*. |
+| =cyc-CS= (=cycle.tex= L289–298) | Chowla–Selberg formula for $\Delta(\tau) = \eta_{\mathrm{Ded}}(\tau)^{24}$ gives $\prod_a (4\pi\sqrt{120}\,F(\tau_a)) = P$ after taking the positive sixth root with $y_a = \sqrt{120}/(2a)$ and $w = \lvert \mathcal{O}^*\rvert = 2$. | Original GDZ scan of Selberg & Chowla (1967) (=partial=, =10.1515/crll.1967.227.86=): §12 pp. 109–110, Lemma 1 and eq. (2). | Verified visually on printed p. 110: $\Delta(\tau) = q\prod(1-q^n)^{24} = \eta(\tau)^{24}$ (no $(2\pi)^{12}$ factor); eq. (2) states $\prod_{j=1}^h \Delta(\tau_j) = \frac{\prod a_j^6}{(2\pi\lvert d\rvert)^{6h}} \left\{\prod_{m=1}^{\lvert d\rvert}\Gamma(m/\lvert d\rvert)^{(d/m)}\right\}^{3w}$. Substituting $a_j = \sqrt{\lvert d\rvert}/(2y_j)$ gives $\frac{a_j^6}{(2\pi\lvert d\rvert)^6} = (4\pi\sqrt{\lvert d\rvert}y_j)^{-6}$, and taking the positive 6th root gives $\prod_j (4\pi\sqrt{\lvert d\rvert} F(\tau_j)) = P^{w/2} = P$ for $d=-120$, $w=2$. Every constant matches exactly. | *Verified clean.* Citation upgrade: add full page range 86–110 and DOI =10.1515/crll.1967.227.86=. |
+| =cyc-Roy= (=cycle.tex= L291–295) | Normalization of Chowla–Selberg in terms of $F(\tau) = \operatorname{Im}(\tau)\lvert\eta_{\mathrm{Ded}}(\tau)\rvert^4$. | =ChowlaSelberg:subham= (=full text=, plus PNG check of slide 8 overlay 2): slides 6–10, eq. (1) on slide 8. | Slide 8 (1) prints $\prod_{\tau \in \Gamma_1 \backslash \mathfrak{Z}_D}(4\pi\sqrt{\lvert D\rvert} F(\tau))^{2/w(D)} = \prod_{m=1}^{\lvert D\rvert-1}\Gamma(m/\lvert D\rvert)^{\chi_D(m)}$. Matches Selberg–Chowla p. 110 (2) algebraically (for $w(D)=2$, $2/w(D)=1$). | *Verified clean.* Editorial suggestion: student lecture slides are now redundant given direct verification of Selberg–Chowla (1967) p. 110 (2). |
+| =cyc-SM= (=cycle.tex= L219–223) | Oriented Gram matrix $\operatorname{diag}(6,20)$ corresponds to binary form $[3,0,10]$; Shioda–Mitani parameters $\tau_1 = \ii\sqrt{30}/3, \tau_2 = \ii\sqrt{30}$ give $A_{13} = E_1 \times E_3$ with this oriented $T(A)$. | Paywalled original (=secondary only= via Schütt =arXiv:math/0612396v2= [=full text=], §2 (1) p. 2, §3 (4) & Thm. 6 p. 3, §6 Prop. 18 p. 7). | Schütt (1) uses $Q = \begin{psmallmatrix}2a & b\\ b & 2c\end{psmallmatrix}$ with $d = b^2-4ac$. For $\operatorname{diag}(6,20)$: $(a,b,c)=(3,0,10)$, $d=-120$, so Schütt (4) gives $\tau_1 = \frac{-0+\sqrt{-120}}{6} = \ii\sqrt{30}/3$ and $\tau_2 = \frac{0+\sqrt{-120}}{2} = \ii\sqrt{30}$. *Orientation subtlety checked:* =cycle.tex= writes $A_{13} = E_1 \times E_3$ (swapping factors relative to $E_{\tau_1} \times E_{\tau_2} = E_3 \times E_1$), which reverses $\nu_3 \wedge \nu_1 \mapsto -\nu_1 \wedge \nu_3$; because $b=0$, $\operatorname{diag}(6,20)$ is 2-torsion in $\operatorname{Cl}(-120)$ and admits the orientation-reversing isometry $(x,y)\mapsto(x,-y)$, so the oriented transcendental lattice is invariant. | *Verified via =full text= secondary source* (original LNM 412 paywall gap carried in Coverage Statement). |
+| =cyc-SI= (=cycle.tex= L223–227) | Shioda–Inose construction and classification (Theorems 2 and 4) give a degree-2 rational map $f : S \dashrightarrow K = \operatorname{Km}(A_{13})$ with $T(K) = T(A_{13})(2)$. | Paywalled original (=secondary only= via Schütt =arXiv:math/0612396v2= [=full text=], §3 Thms. 5 & 7 pp. 3–4, Schütt =arXiv:1109.5988v2= [=full text=], §2 p. 2, and Shimada =singK3.pdf= [=partial=], Thm. 1.0.5). | Exact match: Shioda–Inose Thm. 4 is the bijection between singular K3 surfaces and oriented even positive-definite rank-2 lattices; Thm. 2 gives the Nikulin involution with quotient resolving to $\operatorname{Km}(A)$ and $T(\operatorname{Km}(A)) = T(A)(2)$. | *Verified via =full text= secondary sources* (original Iwanami Shoten monograph paywall gap carried in Coverage Statement). |
+| =cyc-fields= (=cycle.tex= L227–230) | Conventions for Shioda–Mitani parameters (4), Shioda–Inose Thms. 5–7, and $T(\operatorname{Km}(A)) = T(A)(2)$. | =arXiv:math/0612396v2= (=full text=): §3 pp. 3–4, eq. (4), Theorems 5, 6, 7, and displayed formula $T_{\mathrm{Km}(A)} = T_A(2)$ on p. 4. | Exact match on all equation, section, and theorem numbers. | *Verified clean.* Citation upgrade: add published *Commun. Number Theory Phys.* 1 (2007), no. 2, 307–321, DOI =10.4310/CNTP.2007.v1.n2.a2=. |
+| =cyc-sandwich= (=cycle.tex= L228–230) | Shioda–Inose structure conventions and $T(\operatorname{Km}(A)) = T(A)(2)$. | =arXiv:1109.5988v2= (=full text=): §2 pp. 2–3, displayed formula $T_{\mathrm{Km}(A)} = T_A(2)$ and diagram (1). | Exact match on section and convention. | *Verified clean.* Citation upgrade: add published *Izv. Math.* 77 (2013), no. 1, 211–222, DOI =10.1070/IM2013v077n01ABEH002633=. |
+| =Geary= (=main.tex= L45–47) | Geary's recurrence expresses the density for $n$ observations as an integral of the density for $n-1$. | =secondary only= here via =notes/C1445/audit-geary.md= (=full text= read of Archive.org microfilm scan, §2 pp. 69–71 eqs. (2.13)–(2.15)) and =arXiv:2103.11712v2= (=full text=, §4 p. 7 eq. (6)). | Same signed skewness normalization $m_3/m_2^{3/2}$ with divisor $n$. Setting $x=0$ in eq. (6) requires $f_5$ across its support (valid inference). | *Verified clean.* Citation opportunity: note Geary's §8 (8.1) numerical value $0.6889$ and erroneous zero-slope claim §4 (4.1) in a future revision. |
+| =Mulholland= (=main.tex= L87–89) | Mulholland [Summary] combined singular terms with moment corrections to approximate the density and tabulate CDFs for $n=4,\ldots,12$. | =abstract/metadata only= (Oxford Summary checked in =notes/C1445/audit-mulholland.md=) plus =arXiv:2103.11712v2= (=full text=, §1 p. 2 & §4 p. 7 (7)). | Matches the published Oxford Summary verbatim; =main.tex= prudently cites =[Summary]= specifically and claims no unverified formula from the paywalled body. | *Verified clean* for the scoped =[Summary]= citation (body paywall gap carried in Coverage Statement). |
+| =NHO= (=main.tex= L43–47, L82–84, L90–91) | Fisher (1930) and McKay (1933) for $n=3,4$ densities; Geary recurrence §4 (6); Fourier cosine series approximation in §4. | =arXiv:2103.11712v2= (=full text=): §1 p. 2, §4 pp. 5–10 including eq. (6), eq. (8), Table 5, Fig. 1. | Exact match on all sections and eq. (6). Note that NHO §4 p. 7 asserts "Obviously, $f_n(x)$ is smooth and even on $[-A_n, A_n]$", which is false at $x=0$ for $n=6$; =skewness-k3= does not import that smoothness claim and instead proves the exact corner. | *Verified clean.* |
+| Fisher (1930) & McKay (1933) (=main.tex= L43–45, prose via =\cite[\S1]{NHO}=) | Sampling densities of skewness for $n=3$ and $n=4$ normal observations. | =secondary only= via NHO =arXiv:2103.11712v2= (=full text=, §1 p. 2) and Lawford =arXiv:2609.29976v1= (=full text=, §1 p. 2, §4.1 p. 7, §4.2 Cor. 2 p. 8). | Both independent full-text secondary witnesses confirm Fisher (1930, §3) gave the $n=3$ arcsine density and McKay (1933, eq. (36)) gave the $n=4$ elliptic/hypergeometric density. | *Verified via =full text= secondary sources* (originals not read at full text; optional direct bibitems if verified before journal submission). |
+
+* Citation-graph and screened-sets table
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-44996c8aa3e1
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+All citing-works counts were obtained independently on 2026-12-14 from *OpenAlex*, *Crossref*, and *Semantic Scholar* using pinned identifiers (never title search at query time). For every seed, both the largest citing set and (where feasible) the union of OpenAlex and Semantic Scholar citing lists were retrieved and screened exhaustively.
+
+- *Empty-result vs. error verification:*
+  - *OpenAlex:* HTTP 200 JSON with explicit =meta.count= and =results= array; a zero count is HTTP 200 with =results: []=, distinct from HTTP 4xx/5xx errors.
+  - *Crossref:* HTTP 200 JSON with =message.is-referenced-by-count=; nonexistent arXiv-only DOIs (=10.48550/arxiv.*=) return HTTP 404 (=N/A= in table), distinct from HTTP 200 with count =0=.
+  - *Semantic Scholar:* HTTP 200 JSON from =/graph/v1/paper/batch= (=citationCount=) and =/graph/v1/paper/{id}/citations= (=data= array); HTTP 429 rate-limit responses were explicitly retried with exponential backoff until HTTP 200 was obtained for every seed.
+  - *zbMATH Open:* Verified via control query (=ti:skewness & py:2021= $\to$ HTTP 200, 22 hits) vs. zero-hit query (=ti:skewness & ti:K3= $\to$ HTTP 404 with JSON =internal_code: "successful access. No results found."=).
+
+- *Verbatim mechanical discriminators* (case-insensitive regex applied over concatenated =title + " " + abstract= of every retrieved citing record; in addition, all citing titles of the 6 primary seeds Hashimoto, Dolgachev quartics, Mulholland 1977, Geary 1947, NHO 2021, and Smith 2007 were manually inspected to guard against empty abstracts):
+  - *K3 / algebraic geometry discriminator (=DISC_K3=):*
+    #+begin_src text
+    (skewness|segre\s+cubic|chowla[\s\-–]+selberg|gamma\s+(?:value|function|product)|absolute\s+period|real\s+period|period\s+integral|link\s+integral|spherical\s+integral|diag\s*\(\s*6\s*,\s*20\s*\)|discriminant\s*(?:-?120|30)|feynman\s+integral|picard[\s\-–]+fuchs|special\s+value|central\s+ordinate|sample\s+size\s+six|20\s*p_4|13\s*/\s*20)
+    #+end_src
+  - *Statistics discriminator (=DISC_STAT=):*
+    #+begin_src text
+    (k3\s+surface|segre\s+cubic|chowla[\s\-–]+selberg|gamma\s+(?:value|function|product)|exact\s+(?:density|value|ordinate|central|distribution)|at\s+zero|f_6\s*\(\s*0\s*\)|0\.6891|n\s*=\s*6|six\s+observations|size\s+(?:6|six)|corner|cusp|5/12|picard[\s\-–]+fuchs|holonomic|differential\s+equation|period|hypergeometric|elliptic)
+    #+end_src
+
+| Seed (pinned identifiers) | OpenAlex count (retrieved) | Crossref count | S2 count (retrieved) | Disagreement note | Screened set(s) & fields | Mechanical hits | Promoted / outcome |
+|---|---|---|---|---|---|---|---|
+| *Hashimoto (2009/2011)* — DOI =10.1515/crelle.2011.014=, =arXiv:0904.0072=, OA =W2963876592=, S2 =b3105e07f6bc02b549f5ca86d5b24b7829fbf299=, =Zbl 1213.14070= | 13 (12) | 7 | 13 (13) | Crossref undercounts by 6 (misses preprints/proceedings); OA returned 12 active works for metadata count 13. | Both S2 (13) and OA (12); title + abstract + full title inspection (=DISC_K3=). | OA: 0; S2: 2 | Promoted: Yui (2012/2013), Karp et al. (2011/2013), plus manually promoted Brandhorst & Hashimoto (2021) (=10.5802/ahl.88=). Brandhorst–Hashimoto Case 79d led directly to Mukai (1988). Zero absolute period / skewness overlaps. |
+| *Dolgachev (2017/2018)* — DOI =10.1515/advgeom-2017-0040=, =arXiv:1604.02567=, OA =W2341351390=, S2 =14ad7694724ce900e3d255a69919e9b92807c2e2=, =Zbl 1429.14023= | 11 (10) | 4 | 16 (16) | S2 largest (16, includes arXiv preprints & duplicate preprint/published entries); Crossref 4. | Both S2 (16) and OA (10); title + abstract + full title inspection (=DISC_K3=). | OA: 1; S2: 0 | Promoted: Faina et al. (2016) (=arXiv:1605.08720=, smooth $S_5$-quartics only); the sole OA mechanical hit matched ="segre cubic"= only (a 4-dimensional Segre-cubic analogue, covered by the set record). Zero period / skewness overlaps. |
+| *Dolgachev (2015/2016)* — DOI =10.1007/978-3-319-32994-9_11=, =arXiv:1501.06432=, OA =W2262654427=, S2 =770b442cced8036d05a218c57ddefabc39a031e7=, =Zbl 1402.14043= | 39 (36) | 13 | 32 (32) | OA largest (39 metadata, 36 returned); Crossref 13. | Both OA (36) and S2 (32); title + abstract (=DISC_K3=). | OA: 4; S2: 7 | All hits matched ="segre cubic"= only (cubic threefolds, 6-vertex model, anomaly cancellation, moduli of curves); zero hits on skewness, K3 periods, or spherical integrals. |
+| *Mulholland (1977)* — DOI =10.1093/biomet/64.2.401=, JSTOR =10.2307/2335708=, OA =W2088811332=, S2 =6f87265c3e30f73d615aff4b1969e4166cb40056=, =Zbl 0368.62008= | 24 (21) | 0 (Oxford & JSTOR both 0) | 15 (15) | Severe Crossref indexing gap (0 vs. OA 24 / S2 15) on 1977 Biometrika. | Both OA (21) and S2 (15); title + abstract + full title inspection (=DISC_STAT=). | OA: 3; S2: 2 | Promoted: Lawford (2026) (=full text=), NHO (2021) (=full text=), Marumo–Oaku–Takemura (2015) (=secondary only=). Zero exact $f_6(0)$ or K3 overlaps. |
+| *Geary (1947)* — DOI =10.1093/biomet/34.1-2.68=, JSTOR =10.2307/2332513=, OA =W2083106092=, S2 =a77ac96e2ccbeea453d5c11aafe8667659559f37=, =Zbl 0029.37001= | 17 (17) | 0 (Oxford), 1 (JSTOR) | 16 (16) | Severe Crossref gap (0/1 vs. OA 17 / S2 16). Note zbMATH =0029.37001= links a wrong DOI (=34.3-4.209=). | Both OA (17) and S2 (16); title + abstract + full title inspection (=DISC_STAT=). | OA: 4; S2: 0 | Promoted: Lawford (2026), NHO (2021), Mulholland (1977), Skitmore & Thomas (1993), Marumo–Oaku–Takemura (2015). Remaining hits are Iowa freeze climatology (1958) and ratios of quadratic forms (2002). Zero exact $f_6(0)$ overlaps. |
+| *Nakagawa, Hashiguchi & Ono (2021)* — =arXiv:2103.11712=, OA =W3135973800=, S2 =9043fb8be2ee30533b8d17abe324911f6bde820a= | 1 (1) | N/A (HTTP 404, no published DOI) | 1 (1) | Exact agreement (1 = Lawford 2026). | Both OA (1) and S2 (1); title + abstract (=DISC_STAT=). | OA: 1; S2: 1 | Sole citer is Lawford (2026) (=full text=); no $f_6(0)$ evaluation. |
+| *J. P. Smith (2007)* — =arXiv:0705.3658=, OA =W2104838601=, S2 =1fc3c0ef90c7977714586aabd46bb1176de59fc8= | 13 (12) | N/A (HTTP 404, no published DOI) | 24 (24) | S2 largest (24 vs. OA 13; S2 includes duplicate preprint/published pairs and theses). | Both S2 (24) and OA (12); title + abstract + full title inspection (=DISC_K3=). | OA: 0; S2: 1 | Sole mechanical hit is Karp et al. (2011/2013); also cites Hashimoto (2011) and Brandhorst–Hashimoto (2021). Zero absolute period / skewness overlaps. |
+| *Schütt (2007)* — DOI =10.4310/CNTP.2007.v1.n2.a2=, =arXiv:math/0612396=, OA =W2123411014=, S2 =968c7b926e79f2af047834b01bd6b7278b7a30e8=, =Zbl 1157.14308= | 41 (37) | 19 | 51 (51) | S2 largest (51 vs. OA 41 vs. Crossref 19). | Both S2 (51) and OA (37); title + abstract (=DISC_K3=). | OA: 0; S2: 0 | Zero hits across all 51 S2 + 37 OA citing works. |
+
+*Additional pinned baseline counts (not exhaustively screened because broad foundational works):*
+- *Schütt (2012/2013)* (=10.1070/IM2013v077n01ABEH002633=, =arXiv:1109.5988=): OpenAlex =W2591878072= (10), Crossref (4), S2 =8b75c6358736996d8f972fa089d4a9e086f9666e= (11).
+- *Shioda & Mitani (1974)* (=10.1007/BFb0066163=): OpenAlex =W47191520= (109), Crossref (36), S2 =fa31031c96a6b5a1abd2ff71adab1835f3a367e7= (115).
+
+*Verbatim keyword queries executed across databases (2026-12-14):*
+- *OpenAlex =/works?search=...= (title/abstract/full-metadata index):*
+  - ="sample skewness" "K3"= $\to$ 46 hits (top 3 are Tavis Rudd's own 2026 Zenodo deposits =skewness-k3=, =skewness-distribution=, and five-observation K3 preprint; remaining hits are unrelated GNSS/COBE/general skewness articles).
+  - ="sample skewness" "Segre cubic"= $\to$ 0 hits.
+  - ="sample skewness" "Chowla-Selberg"= $\to$ 0 hits.
+  - ="singular K3" "Chowla-Selberg"= $\to$ 6 hits (promoted Samart 2016 and Li–Long–Tu 2018; none treat discriminant $-120$ or $\operatorname{diag}(6,20)$).
+  - ="Segre cubic" "K3" "transcendental"= $\to$ 25 hits (top hits inspected: moduli of $(3,6)$-K3 surfaces, rank-18 isogenies, cubic fourfolds, Igusa quartic; none evaluate a skewness or $\operatorname{diag}(6,20)$ period).
+  - ="exact distribution" "sample skewness" "normal"= $\to$ 74 hits (top hit is Lawford 2026 =arXiv:2609.29976=).
+  - ="K3" "Chowla-Selberg" "period"= $\to$ 49 hits (top hits inspected: SQCD, black-hole scattering, QFT periods; none treat Hashimoto's $t_4$ or skewness).
+- *arXiv API =/api/query?search_query=...= (metadata/title/abstract):*
+  - =all:"sample skewness" AND all:normal AND all:exact= $\to$ 2 hits (Nakagawa, Hashiguchi & Ono 2026 =arXiv:2611.33832v1=; plus 1 unrelated conditional-calibration goodness-of-fit preprint, covered by the set record).
+  - =all:"Segre cubic" AND all:K3= $\to$ 2 hits (desmic-tetrahedra degree-6 K3 surfaces and moduli of $(3,6)$-K3 surfaces, both unrelated to skewness or discriminant $-120$ periods, covered by the set record).
+  - =all:"Chowla-Selberg" AND all:"K3"= $\to$ 0 hits.
+  - =all:"diag(6,20)" OR all:"(6,20)" AND all:K3= $\to$ 0 hits.
+  - =all:skewness AND all:"K3"= $\to$ 9 hits (false positives on "skew" / "skew-holomorphic" / "K3", covered by the set record).
+- *zbMATH Open =/v1/document/_search?search_string=...=:*
+  - =ti:skewness & ti:K3= $\to$ HTTP 404 (confirmed 0 results).
+  - =ti:Segre cubic & ti:skewness= $\to$ HTTP 404 (confirmed 0 results).
+  - =ti:sample skewness & ti:exact= $\to$ HTTP 404 (confirmed 0 results).
+  - =ti:sample skewness & ti:density & py:1947-2026= $\to$ HTTP 404 (confirmed 0 results).
+  - Control query =ti:skewness & py:2021= $\to$ HTTP 200, 22 hits.
+- *Web search queries (Google grounding search, 2026-12-14):*
+  - ="0.6891" OR "0.68910" "skewness" normal OR sample OR Geary OR Mulholland=
+  - ="13/20" OR "20p_4" OR "13p_2" "Hashimoto" "period" OR "integral" OR "Chowla" OR "Gamma"=
+  - ="singular K3" "120" "Chowla-Selberg" OR "Gamma" "period" "30"=
+  - ="Segre cubic" "K3" "x_1^2" OR "quadric" "period" OR "discriminant" OR "transcendental"=
+  - ="6, 20" OR "diag(6, 20)" OR "6 0 0 20" "K3" "A_6" OR "S_6" "Keum" OR "Mukai" OR "Brandhorst"=
+  - Discovery queries for primary PDFs of Selberg–Chowla (1967), Shioda–Inose (1977), Shioda–Mitani (1974), Fisher (1930), Keum–Oguiso–Zhang (2005), and Mukai (1988).
+
+* Complete source register with read depths
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-4498c09bd200
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+Every external source named anywhere in this audit report appears below with its unconditional read depth from ={full text, partial, review only, secondary only, abstract/metadata only}=. Count check: *7 =full text=* (#1–#7), *9 =partial=* (#8–#16), *14 =secondary only=* (#17–#30), *5 =abstract/metadata only=* (#31–#35); total = 35.
+
+** Full-text reads (7)
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-4497c69458fe
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+1. *Schütt (2007)* — M. Schütt, /Fields of definition of singular K3 surfaces/, =arXiv:math/0612396v2= (12 Jan 2007, 11 pp.; published in *Commun. Number Theory Phys.* *1* (2007), no. 2, 307–321, DOI =10.4310/CNTP.2007.v1.n2.a2=, =Zbl 1157.14308=).
+   - *Read depth:* =full text= (preprint v2; published journal PDF not separately compared).
+   - *Access & cache:* Shared litcache key =arXiv:math/0612396=, SHA-256 =ed422971b56d28532c6e7de4ea8487b33d220e612498fb90a4045023a4047da1=; all 636 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–7 complete, especially §2 (1)–(3), §3 (4) and Theorems 5–7, §6 Proposition 18, and §7.1 Lemma 19.
+2. *Schütt (2012/2013)* — M. Schütt, /Sandwich theorems for Shioda–Inose structures/, =arXiv:1109.5988v2= (22 Feb 2012, 12 pp.; published in *Izv. Math.* *77* (2013), no. 1, 211–222, DOI =10.1070/IM2013v077n01ABEH002633=, =Zbl 1275.14035=).
+   - *Read depth:* =full text= (preprint v2; published journal PDF not separately compared).
+   - *Access & cache:* Shared litcache key =arXiv:1109.5988=, SHA-256 =9b910628506a0d5b593e7b00c5ae98a04344b17eec15e2be6fcd4a04a9bff114=; all 686 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–5 complete, especially §2 pp. 2–3 ($T_{\mathrm{Km}(A)} = T_A(2)$ and Shioda–Inose diagram (1)).
+3. *Nakagawa, Hashiguchi & Ono (2021)* — S. Nakagawa, H. Hashiguchi, and Y. Ono, /Approximation to probability density functions in sampling distributions based on Fourier cosine series/, =arXiv:2103.11712v2= (26 Apr 2021, 14 pp.).
+   - *Read depth:* =full text= (preprint v2; no published DOI located).
+   - *Access & cache:* Shared litcache key =arXiv:2103.11712=, SHA-256 =56e93baf83b952111c1752db9c8e06cc841c92e8a2c9731eedffcf6c447341f2=; all 2026 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–5, Tables 1–9, Figures 1–2, References; specifically §1 p. 2, §4 pp. 5–10 (eqs. (6)–(8), $\widehat{f}_6^{(12,50)}$, Table 5).
+4. *Roy (2020)* — S. Roy, /The Chowla–Selberg Formula/, MATH726 lecture slides, 18 Nov 2020 (=https://www.math.mcgill.ca/darmon/courses/20-21/cm/subham.pdf=, 18 slides / 40 PDF pages).
+   - *Read depth:* =full text= (lecture slides).
+   - *Access & cache:* Shared litcache key =ChowlaSelberg:subham=, SHA-256 =a05da97f680201b52b1a5987a5ce05453667a55e45364e2cb7e9df9931b613d7=; all 1076 lines of Poppler text extraction read, plus slide 8 overlay 2 (PDF p. 18) visually verified on rendered PNG.
+   - *Sections relied on:* Slides 1–18 complete, especially slides 6–10 and eq. (1) on slide 8.
+5. *Dolgachev (2017/2018)* — I. V. Dolgachev, /Quartic surfaces with icosahedral symmetry/, =arXiv:1604.02567v3= (24 Dec 2017, 16 pp.; published in *Adv. Geom.* *18* (2018), no. 1, 119–132, DOI =10.1515/advgeom-2017-0040=, =Zbl 1429.14023=).
+   - *Read depth:* =full text= (preprint v3; published journal PDF not separately compared).
+   - *Access & cache:* Shared litcache key =arXiv:1604.02567=, SHA-256 =0bc06f72c3b3f09be0911078b6c65d4350b5ea6e59ad59bb60a1145d5a85ffc9=; all 1215 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–7 and References complete, especially §3 eqs. (3.1)–(3.4), Proposition 3, Example 4, and Theorem 1.
+6. *Dolgachev (2015/2016)* — I. Dolgachev, /Corrado Segre and nodal cubic threefolds/, =arXiv:1501.06432v1= (26 Jan 2015, 18 pp.; published in *From Classical to Modern Algebraic Geometry*, Birkhäuser/Springer 2016, pp. 429–450, DOI =10.1007/978-3-319-32994-9_11=, =Zbl 1402.14043=).
+   - *Read depth:* =full text= (preprint v1; published book chapter not separately compared).
+   - *Access & cache:* Shared litcache key =arXiv:1501.06432=, SHA-256 =98a898303e06a395bad95888a826e677a955d4b8fc88914c6ede54e31406601e=; all 903 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–6 and References complete, especially §2 pp. 2–5 (eq. (2.1) and the 5-point quadric parametrization of $\mathcal{S}_3$).
+7. *Lawford (2026)* — S. Lawford, /Exact finite-sample geometry of the Jarque–Bera statistic: support, discriminants and elliptic integrals/, =arXiv:2609.29976v1= (24 Sep 2026, 14 pp.).
+   - *Read depth:* =full text= (preprint v1).
+   - *Access & cache:* Shared litcache key =arXiv:2609.29976=, SHA-256 =23469c802029574a20cd16b40a9853a3cdaf3278a8b26e94b9cb362aa75ec63a=; all 1274 lines of Poppler text extraction read.
+   - *Sections relied on:* §§1–6, Appendices A–B, Tables 1–2, References complete; specifically Remark 1 (p. 6), §4.1–4.3, and §6 (p. 12).
+
+** Partial reads (9)
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-449652da5caf
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+8. *Hashimoto (2009/2011)* — K. Hashimoto (with Appendix by T. Terasoma), /Period map of a certain K3 family with an $S_5$-action/, =arXiv:0904.0072v1= (1 Apr 2009, 70 pp.; published in *J. Reine Angew. Math.* *652* (2011), 1–65, DOI =10.1515/CRELLE.2011.014=, =Zbl 1213.14070=).
+   - *Read depth:* =partial= (preprint v1; published journal PDF not separately compared; zbMATH Open =1213.14070= metadata checked).
+   - *Access & cache:* Shared litcache key =arXiv:0904.0072=, SHA-256 =8c31ee0b1eb968f0c5a30d5baf69054164922638df8976d3c6f0ac0d4f807c90=.
+   - *Exact sections read:* §0 Introduction (pp. 1–5), §1 opening (pp. 5–6), §3–§4 (pp. 21–35, including eq. (3.1), Prop. 3.1, Prop. 3.3, Lemmas 4.7–4.16, Thm. 4.15 and full proof), §5.1.1 (pp. 35–36), §7.2–§7.3 (pp. 54–60), References (pp. 60–62), and Terasoma Appendix §§1.1–1.3 (pp. 63–70).
+9. *Selberg & Chowla (1967)* — A. Selberg and S. Chowla, /On Epstein's Zeta-function/, *J. Reine Angew. Math.* *227* (1967), 86–110, DOI =10.1515/crll.1967.227.86=.
+   - *Read depth:* =partial= (published journal version, GDZ scan =PPN243919689_0227/LOG_0008.pdf=).
+   - *Access & cache:* Newly fetched and cached in this audit; litcache key =10.1515/crll.1967.227.86=, SHA-256 =1dbb7d9872eec7b685f1e198ad821fb1b7adf732ca8e92093754b5a2b88917a9= (26 pp., scanned PDF).
+   - *Exact sections read:* Visually inspected rendered PNG page images of p. 86 (Title, Introduction, §1) and §12 pp. 109–110 (Lemmas 1–3, eqs. (1)–(4), especially eq. (2) on p. 110).
+10. *Mukai (1988)* — S. Mukai, /Finite groups of automorphisms of K3 surfaces and the Mathieu group/, *Invent. Math.* *94* (1988), 183–221, DOI =10.1007/BF01394352=.
+    - *Read depth:* =partial= (published journal version, GDZ scan =PPN356556735_0094/LOG_0017.pdf=).
+    - *Access & cache:* Newly fetched and cached in this audit; litcache key =10.1007/BF01394352=, SHA-256 =1155fa5c111210480dcd69ca23332446537eda73a3f26358fa4957be1cbb8cb0= (41 pp., scanned PDF).
+    - *Exact sections read:* Visually inspected rendered PNG page images of pp. 184–186 (Theorem (0.3), Example (0.4) table including No. 2 $G = \mathfrak{A}_6$, $\sum_1^6 X_i = \sum_1^6 X_i^2 = \sum_1^6 X_i^3 = 0 \subset \mathbb{P}^5$, Table of contents, and §1 Lemmas 1.1–1.3).
+11. *Brandhorst & Hashimoto (2021)* — S. Brandhorst and K. Hashimoto, /Extensions of maximal symplectic actions on K3 surfaces/, *Ann. Henri Lebesgue* *4* (2021), 785–809, DOI =10.5802/ahl.88=.
+    - *Read depth:* =partial= (published journal version, Centre Mersenne / Numdam OA PDF).
+    - *Access & cache:* Newly fetched and cached in this audit; litcache key =10.5802/ahl.88=, SHA-256 =412d6fa412d7cf1d44b3ca02b998e71216b71cfcafa13b8b51c804b69be6a890= (25 pp.).
+    - *Exact sections read:* §6.9 No. 79 pp. 803–804 (full table and model (6.16) for Case =79d=), plus targeted text searches over all 2310 extracted lines for =Has11=, =120=, =6,20=, =period=, =Chowla=, =skewness=.
+12. *Keum, Oguiso & Zhang (2003/2005)* — J. Keum, K. Oguiso, and D.-Q. Zhang, /The alternating group of degree 6 in the geometry of the Leech lattice and K3 surfaces/, =arXiv:math/0311462v1= (26 Nov 2003, 24 pp.; published in *Proc. London Math. Soc.* (3) *90* (2005), no. 2, 371–394).
+    - *Read depth:* =partial= (preprint v1; published journal PDF not separately compared).
+    - *Access & cache:* Newly fetched and cached in this audit; litcache key =arXiv:math/0311462=, SHA-256 =36ce533c71db885d9ead09d9305ea30816581aa9c64a293585cd1881b34ac9ce=.
+    - *Exact sections read:* §1 Introduction (pp. 1–2, noting Mukai's degree-6 example $(X_6, A_6)$ and its $S_6$ extension) and §2 opening (pp. 2–4), plus targeted searches across full extracted text.
+13. *J. P. Smith (2007)* — J. P. Smith, /Picard–Fuchs Differential Equations for Families of K3 Surfaces/, =arXiv:0705.3658v1= (130 pp.).
+    - *Read depth:* =partial= (preprint v1).
+    - *Access & cache:* Newly fetched and cached in this audit; litcache key =arXiv:0705.3658=, SHA-256 =e9bd7d982ebb2356a3ad9f74533ef8a6ccaac9406bb4387bb45bcff93a0fcc21=.
+    - *Exact sections read:* §1.3.2 pp. 19–20 ($S_5$ quartic setup) and Families XII–XIV pp. 55–57 (Picard–Fuchs operator for $A_5 \subset M_{20}$ and $A_5 \subset S_5$), plus targeted searches across all 7508 extracted lines.
+14. *Shimada (2006/2007)* — I. Shimada, /Transcendental lattices and supersingular reduction lattices of a singular K3 surface/, preprint (=https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf=, 40 pp.).
+    - *Read depth:* =partial= (preprint).
+    - *Access & cache:* Shared litcache key =url:home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf=, SHA-256 =ae2ba800e7e749dc22086683e5a95f4c60ad7ae09716d6ab9794326e47b76c93=.
+    - *Exact sections read:* Targeted full-text searches for =120=, =6=, =20=, =30=, =Hashimoto=, =Segre=, =skewness= and Shioda–Inose references (Theorem 1.0.5 and §4 double Kummer pencil).
+15. *Bloch, Kerr & Vanhove (2015)* — S. Bloch, M. Kerr, and P. Vanhove, /A Feynman integral via higher normal functions/, =arXiv:1406.2664v3= (71 pp.).
+    - *Read depth:* =partial= (preprint v3).
+    - *Access & cache:* Shared litcache key =arXiv:1406.2664=, SHA-256 =f731f239365f71e7d1c9fddfac9438f4ace3731d6d54959ff358c565c417246f=.
+    - *Exact sections read:* Targeted full-text search across extracted text for =120=, =640=, =Segre=, =Hashimoto=, =6, 20= (zero relevant matches; cross-referenced with =notes/C1445/editorial-evidence.md=).
+16. *Zhou (2017)* — Y. Zhou, /Wick rotations, Eichler integrals, and multi-loop Feynman diagrams/, =arXiv:1706.08308v4= (38 pp.).
+    - *Read depth:* =partial= (preprint v4).
+    - *Access & cache:* Shared litcache key =arXiv:1706.08308=, SHA-256 =733c57832a928a4ccfdc50f72c3c40b462678f5fa95e0429589f206f66ce3275=.
+    - *Exact sections read:* Targeted full-text search across extracted text for =120=, =640=, =Segre=, =Hashimoto=, =6, 20= (zero relevant matches; cross-referenced with =notes/C1445/editorial-evidence.md=).
+
+** Secondary-only sources (14)
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-44950d4d8aed
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+17. *Shioda & Mitani (1974)* — T. Shioda and N. Mitani, /Singular abelian surfaces and binary quadratic forms/, in *Classification of Algebraic Varieties and Compact Complex Manifolds*, Lecture Notes in Mathematics *412* (1974), 259–287, DOI =10.1007/BFb0066163=, =Zbl 0302.14011=.
+    - *Read depth:* =secondary only= (original behind Springer paywall; verified via Schütt =arXiv:math/0612396v2= [=full text=], §3 eq. (4) & Thm. 6, and §6 Prop. 18; bibliographic metadata confirmed via Crossref, OpenAlex =W47191520=, S2, and zbMATH Open =0302.14011=).
+18. *Shioda & Inose (1977)* — T. Shioda and H. Inose, /On singular K3 surfaces/, in *Complex Analysis and Algebraic Geometry*, W. L. Baily, Jr. and T. Shioda (eds.), Iwanami Shoten, Tokyo (1977), 119–136, =Zbl 0374.14006=.
+    - *Read depth:* =secondary only= (original behind monograph paywall; Theorems 2 and 4 verified via Schütt =arXiv:math/0612396v2= [=full text=], §3 Thms. 5 & 7, Schütt =arXiv:1109.5988v2= [=full text=], §2, and Shimada =singK3.pdf= [=partial=], Thm. 1.0.5; bibliographic metadata confirmed via zbMATH Open =0374.14006=).
+19. *Geary (1947)* — R. C. Geary, /The frequency distribution of $\sqrt{b_1}$ for samples of all sizes drawn at random from a normal population/, *Biometrika* *34* (1–2), Jan. 1947, 68–97, DOI =10.1093/biomet/34.1-2.68=, JSTOR =10.2307/2332513=, =Zbl 0029.37001=.
+    - *Read depth:* =secondary only= in this audit (via =notes/C1445/audit-geary.md=, which read all 30 original printed pages at =full text= on Archive.org microfilm scan =sim_biometrika_1947-01_34_part-i-ii=, plus recurrence (6) in NHO =arXiv:2103.11712v2= [=full text=], §4 p. 7; citation metadata independently retrieved here from OpenAlex =W2083106092=, Crossref, S2, and zbMATH Open =0029.37001=).
+20. *Mulholland (1977)* — H. P. Mulholland, /On the null distribution of $\sqrt{b_1}$ for samples of size at most 25, with tables/, *Biometrika* *64* (2), Aug. 1977, 401–409, DOI =10.1093/biomet/64.2.401=, JSTOR =10.2307/2335708=, =Zbl 0368.62008=.
+    - *Read depth:* =secondary only= for the moment recurrence (via NHO =arXiv:2103.11712v2= [=full text=], §4 p. 7 (7)) and =abstract/metadata only= for the original (Oxford paywall, Archive.org restricted; Oxford Summary recorded in =notes/C1445/audit-mulholland.md=; citation metadata retrieved here from OpenAlex =W2088811332=, Crossref, S2, and zbMATH Open =0368.62008=).
+21. *Mulholland (1965)* — H. P. Mulholland, /On the degree of smoothness and on singularities in distributions of statistical functions/, *Proc. Cambridge Philos. Soc.* *61* (3), 1965, 721–739, DOI =10.1017/S0305004100039074=.
+    - *Read depth:* =secondary only= (via =notes/C1445/audit-mulholland.md=, which read p. 721 at =partial=).
+22. *Mulholland (1970)* — H. P. Mulholland, /On singularities of sampling distributions, in particular for ratios of quadratic forms/, *Biometrika* *57* (1), 1970, 155–174, DOI =10.1093/biomet/57.1.155=.
+    - *Read depth:* =secondary only= (via Lawford =arXiv:2609.29976v1= [=full text=], §§1, 2, 4.2, 6, and =notes/C1445/audit-mulholland.md= [=abstract/metadata only=]).
+23. *Fisher (1930)* — R. A. Fisher, /The moments of the distribution for normal samples of measures of departure from normality/, *Proc. R. Soc. Lond. A* *130* (812), 1930, 16–28, DOI =10.1098/rspa.1930.0185=.
+    - *Read depth:* =secondary only= (Royal Society PDF returned HTTP 403; Adelaide bitstream URL returned HTML; verified via NHO =arXiv:2103.11712v2= [=full text=], §1 p. 2, and Lawford =arXiv:2609.29976v1= [=full text=], §1 p. 2 & §4.1 p. 7).
+24. *McKay (1933)* — A. T. McKay, /The distribution of $\sqrt{\beta_1}$ in samples of four from a normal universe/, *Biometrika* *25* (1–2), 1933, 204–210, DOI =10.1093/biomet/25.1-2.204=.
+    - *Read depth:* =secondary only= (verified via NHO =arXiv:2103.11712v2= [=full text=], §1 p. 2, and Lawford =arXiv:2609.29976v1= [=full text=], §1 p. 2 & §4.2 Cor. 2 p. 8).
+25. *Nakagawa, Hashiguchi & Ono (2026)* — S. Nakagawa, H. Hashiguchi, and Y. Ono, /Geary-type expectation identities for Mardia's sample skewness and kurtosis/, =arXiv:2611.33832v1= (25 Nov 2026, 14 pp.).
+    - *Read depth:* =secondary only= in this audit (cached at key =arXiv:2611.33832=, SHA-256 =4a05a4a1ca1feac5f09c1e82b83a92cf8f266f2aa08c9c481819e0d581670081=; verified via =notes/C1445/audit-modern-statistics.md=, which read all 14 pp. at =full text=; arXiv API metadata confirmed here).
+26. *Skitmore & Thomas (1993)* — M. Skitmore and R. Thomas, /Percentage points of $\sqrt{b_1}$ for small normal samples/, Salford, 1993.
+    - *Read depth:* =secondary only= (via =notes/C1445/audit-geary.md= [=partial=] and =notes/C1445/sampling-literature.md= [=partial=]; OpenAlex citing record in Geary 1947 set verified).
+27. *Marumo, Oaku & Takemura (2015)* — N. Marumo, T. Oaku, and A. Takemura, /Properties of powers of functions satisfying second-order linear differential equations with applications to distributions of sums of powers of normal random variables/, *Jpn. J. Ind. Appl. Math.* *32* (2015), DOI =10.1007/s13160-015-0179-3= (=arXiv:1405.4451=).
+    - *Read depth:* =secondary only= (via =notes/C1445/sampling-literature.md= [=partial=]; promoted from Geary 1947 and Mulholland 1977 citing sets and dismissed as treating unnormalized sums of normal cubes).
+28. *Kastner, Schnetz & Schreiber (2008)* — M. Kastner, O. Schnetz, and S. Schreiber, /Nonanalyticities of the entropy induced by saddle points of the potential energy landscape/, =arXiv:0803.1550v2=.
+    - *Read depth:* =secondary only= (via =notes/C1445/audit-geometric-antecedents.md= [=partial=]; cited for local Morse saddle antecedent of Corollary =cor:corner=, not the central ordinate value).
+29. *Castelnuovo (1891)* — G. Castelnuovo, /Ricerche di geometria della rette nello spazio a quattro dimensioni/, *Atti Ist. Veneto* *7* (1891), 855–901.
+    - *Read depth:* =secondary only= (via Dolgachev =arXiv:1501.06432v1= [=full text=], §2 p. 3 and References [6], cited for the classical 5-point quadric parametrization and symmetric equations of the Segre cubic).
+30. *Richmond (1902)* — H. W. Richmond, /Concerning the locus $\Sigma(t_r^3) = 0$; $\Sigma(t_r) = 0$ ($r = 1, 2, 3, 4, 5, 6$)/, *Quart. J. Math.* *34* (1902), 117–154.
+    - *Read depth:* =secondary only= (via Dolgachev =arXiv:1501.06432v1= [=full text=], §2 p. 3 and References [23], cited for the classical symmetric equations and quadric parametrization of the Segre cubic).
+
+** Abstract/metadata-only sources (5)
+:PROPERTIES:
+:ID: org:01a276b7-dc31-72a7-b5f2-4494c32d5816
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+31. *Samart (2016)* — D. Samart, /Feynman integrals and critical modular $L$-values/, *Commun. Number Theory Phys.* *10* (1), 2016, 133–156, DOI =10.4310/cntp.2016.v10.n1.a5=.
+    - *Read depth:* =abstract/metadata only= (OpenAlex metadata and reconstructed abstract retrieved; dismissed as treating weight-3 level-15 family, not discriminant $-120$).
+32. *Li, Long & Tu (2018)* — W.-C. W. Li, L. Long, and F.-T. Tu, /Computing Special $L$-Values of Certain Modular Forms with Complex Multiplication/, *SIGMA* *14* (2018), 090, DOI =10.3842/sigma.2018.090=.
+    - *Read depth:* =abstract/metadata only= (OpenAlex metadata and reconstructed abstract retrieved; dismissed as expository CM $L$-value methods without discriminant $-120$ / Segre cubic period).
+33. *Karp, Lewis, Moore, Skjorshammer & Whitcher (2011/2013)* — /On a family of K3 surfaces with $\mathcal{S}_4$ symmetry/, =arXiv:1103.1892=, DOI =10.1007/978-1-4614-6403-7_12=.
+    - *Read depth:* =abstract/metadata only= (arXiv API metadata & abstract plus S2 citing record retrieved; promoted from Hashimoto and Smith citing sets and dismissed as an $\mathcal{S}_4$ reflexive-polytope K3 family).
+34. *Yui (2012/2013)* — N. Yui, /Modularity of Calabi–Yau varieties: 2011 and beyond/, =arXiv:1212.4308=, DOI =10.1007/978-1-4614-6403-7_4=.
+    - *Read depth:* =abstract/metadata only= (arXiv API metadata & abstract plus S2 citing record retrieved; promoted from Hashimoto citing set and dismissed as a general modularity survey).
+35. *Faina, Marcugini, Pambianco & Kaneta (2016)* — /$S_5$-invariant Nonsingular Quartic Surfaces/, =arXiv:1605.08720=.
+    - *Read depth:* =abstract/metadata only= (arXiv API metadata & abstract plus S2 citing record retrieved; promoted from Dolgachev 2018 citing set and dismissed as classifying smooth $S_5$-invariant quartics without singular-fibre periods).
+
+*Note on newly cached PDFs:* All 5 newly downloaded primary PDFs (=10.1515/crll.1967.227.86=, =10.1007/BF01394352=, =10.5802/ahl.88=, =arXiv:0705.3658=, =arXiv:math/0311462=) were ingested via =litcache.py add= with verified =%PDF= headers and SHA-256 digests recorded in =/tmp/persistent/tavis/lit-search/manifest.json=.
+
+* Coverage statement
+:PROPERTIES:
+:ID: org:01a276b7-dc30-76b7-82f3-488d98735365
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+Keeping *searched and found nothing* strictly separate from *could not access*:
+
+- *Searched and found nothing (supports qualified negatives above):*
+  - OpenAlex, Crossref, and Semantic Scholar independent citation counts and exhaustive mechanical screening of the largest citing sets (plus union of OpenAlex and S2 lists) for Hashimoto (2009/2011), Dolgachev (2017/2018), Dolgachev (2015/2016), Mulholland (1977), Geary (1947), NHO (2021), J. P. Smith (2007), and Schütt (2007).
+  - OpenAlex keyword searches, arXiv API searches, zbMATH Open API searches (with verified HTTP 404 =no results= vs. HTTP 200 control), and web searches across axes (a), (b), and (c).
+- *NOT COVERED / could not access (carried forward as open gaps; mandate "to our knowledge" on any future novelty claim):*
+  - *MathSciNet:* NOT COVERED (requires institutional subscription authentication; unreachable from this session).
+  - *Google Scholar:* NOT COVERED (blocks automated access).
+  - *Paywalled original bodies:* Mulholland (1977, Biometrika 64:401–409; Oxford paywall, Archive.org restricted), Mulholland (1970, Biometrika 57:155–174), Shioda & Mitani (1974, Springer LNM 412:259–287), Shioda & Inose (1977, Iwanami Shoten / Cambridge UP monograph pp. 119–136), and Fisher (1930, Royal Society HTTP 403 / Adelaide HTML). In particular, Mulholland (1977)'s exact printed singular coefficients remain unchecked against Corollary =cor:corner= ($-5|x|/12$), and Shioda–Mitani (1974) / Shioda–Inose (1977) conventions rest on two independent =full text= Schütt papers rather than the 1974/1977 originals.
+  - *Published journal PDFs of arXiv preprints:* For Hashimoto (2011), Dolgachev (2016, 2018), Schütt (2007, 2013), and Keum–Oguiso–Zhang (2005), the arXiv preprints were read; published journal PDFs behind paywalls were not separately compared for pagination/numbering drift.
+  - *Non-English literature:* Not systematically searched (beyond non-English citing records encountered inside the OpenAlex/S2 screened sets above).
+
+* Affected surfaces checklist
+:PROPERTIES:
+:ID: org:01a276b7-dc30-76b7-82f3-488cbe2118c3
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+This audit changes *no* existing priority verdict (released =skewness-k3= v0.1.3 makes no priority claim, and all imported mathematical statements passed verification). Per =notes/literature-audit-conventions.md= § "Novelty text has one home", every surface referencing =skewness-k3= was checked rather than recalled; none were edited on C1596 (strictly outside allowed paths). Recommended follow-up actions are routed to the owning lane:
+
+| Surface | Path | Current state | Action needed? |
+|---|---|---|---|
+| Authoritative manuscript | =papers/skewness-k3/main.tex=, =real.tex=, =cycle.tex=, =odd.tex=, =bounds.tex=, =*-refs.tex= | v0.1.3; makes no priority claim; all 12 cited references mathematically verified. | *No urgent correction.* Optional v0.2.0 citation upgrades (routed to owning lane): cite *Mukai (1988, Ex. 0.4 No. 2)* and *Brandhorst & Hashimoto (2021, §6.9 Case 79d)* in =odd.tex=; add published journal DOIs for Hashimoto (2011), Dolgachev (2016, 2018), and Schütt (2007, 2013); add full pages/DOI for Selberg–Chowla (1967) and optionally drop =cyc-Roy=. |
+| Visual proof companion | =papers/skewness-k3/visual_proof/skewness_visual_proof.tex= | v0.1.3; no priority claim; consistent with verified imports. | None. |
+| Paper README | =papers/skewness-k3/README.md= | v0.1.3; matches abstract; no priority claim. | None (update only if manuscript bumps to v0.2.0). |
+| Standalone local mirror | =~/src/math-papers/skewness-k3= | Synced to v0.1.3. | None until/unless a v0.2.0 manuscript revision is approved and synced. |
+| Owning / historical cards | =notes/C1596/index.org=, =notes/C1445/index.org=, =notes/C1445/2026-12-11-first-preprint.md=, =notes/C1445/editorial-evidence.md= | C1445 records historical open audit item; C1596 tracks this audit. | Parent session updates C1596 status / closes card after verifying this report; no retroactive edits to frozen C1445 notes needed. |
+| Programme / priority coordination notes | =notes/main/2026-12-12-priority-coordination.md=, =notes/main/editorial-briefs/README.md=, =notes/main/visual-guide-sources/summary/research-programme/= | Reference =skewness-k3= without any conflicting priority claim. | None (if a future ledger/snapshot adds a novelty sentence for =skewness-k3=, write the ledger row first with explicit "to our knowledge" qualification per Coverage Statement, and quote it). |

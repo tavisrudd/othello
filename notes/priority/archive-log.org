@@ -10,6 +10,7 @@
 
 - [2026-12-14 Mon 15:13] [[file:../C1585/index.org][C1585]] — Completed literature audit (no pre-emption; citation opportunities across all three papers), added verified citations and wording updates to sunset-order, radial-moment-inversion, and weighted-sphere-moments, verified clean Nix builds and byte-reproducible checks, and recorded Zenodo revision notes in notes/C1585/revision-notes.org.
 - [2026-12-14 Mon 15:14] [[file:../C1441/index.org][C1441]] — Recorded triage disposition in notes/C1441/disposition.org: historical citation opportunity only (no overstated claim or proof error); defer two brief credit sentences at eq:simplex and eq:quartic plus claim-ledger clauses to the next conference-networks revision (C1395/C1412).
+- [2026-12-14 Mon 15:41] [[file:../C1596/index.org][C1596]] — Verified clean on priority (ordinate, link integral, exact absolute period normalization) and all 12 imported statements (zero math errors); found uncited Mukai 1988 and Brandhorst-Hashimoto 2021 precedents for S' plus 5 published DOIs for optional future v0.2.0 in cubic-threefolds. Report: notes/C1596/audit.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: priority
