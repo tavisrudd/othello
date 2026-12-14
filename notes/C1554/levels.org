@@ -1,0 +1,85 @@
+#+title: C1554 · Which module is free at the raised level?
+#+date: 2026-12-13
+
+* A distinction in the source
+:PROPERTIES:
+:ID: org:01a27257-a3ec-7078-bd4a-ed8750709e73
+:ADDED: [2026-12-13 Sun 19:17]
+:END:
+
+In [[https://arxiv.org/pdf/2509.18615v1#page=21][Peng v1, Theorem 3.6.2]], the second bullet defines
+the ramified Hecke image using nearby cycles but repeats the
+definite Shimura set in the freeness conclusion. The proof
+refers to nearby cycles via Lemma 5.2.7. For the intended
+argument use [[https://arxiv.org/abs/1912.11942v3][LTXZZ rank-zero v3 §6.4]], pp.116–117,
+and [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1, Theorem 3.6.3]] directly.
+A printed module mismatch does not establish failure of the
+argument. These are the two required applications for N=6.
+
+| Ring | Module after localization | Rank over the ring |
+|------+---------------------------+--------------------|
+| unramified | definite functions | $d_{unr}$ |
+| ramified | raised degree-five cohomology | $6d_{ram}$ |
+
+The rank in the second row is six times the rank of the
+multiplicity module by [[file:integral.org][matrix units]]. Only after passage to
+singular cohomology and the congruence ring does the factor
+six disappear. No identification of the two original modules
+is called for. Equality of the two multiplicity ranks is a
+separate assertion of Proposition 6.4.1.
+
+* Level checks for the conditional reconstruction
+:PROPERTIES:
+:ID: org:01a27257-a3ec-7078-bd4a-ed8692b2ff4a
+:ADDED: [2026-12-13 Sun 19:17]
+:END:
+
+- D0–2 follow in rank six from the unramified coefficient,
+  width five, ℓ at least 14 and SL₂ over the cyclotomic
+  extension. For D3 use [[file:two-routes.org][the separate rigidity checks]].
+  At the new inert raising place additionally require P4
+  with the distinguished pair occurring exactly once. This
+  is a condition on the chosen raising class, not on the
+  auxiliary q of the Fourier–Jacobi construction.
+- D4 ranges over all enlargements of the omitted set and
+  sublevels agreeing outside the enlargement. It is automatic
+  on the definite set. For the raised variety use Λ6 at
+  each sublevel separately. Include the coefficient places
+  and the raising place in the omitted set. The compatible
+  residual characters agree by restriction, and the split
+  testing primes can always be chosen outside the enlargement.
+  No new invocation of packet multiplicities is needed here.
+- Use a neat product level, special maximal at the new
+  nonsplit raising place on the raised space. Keep a self-dual
+  lattice stabilizer at every good even place off that place.
+  At places bad only for the odd system one can move translates
+  of the cyclic spherical vector across the invariant functional
+  to the odd factor as in [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::215][sym5-fano-selmer §6b]].
+  This argument requires a vector for that particular stabilizer.
+  At an unramified inert place one must check the selected
+  hyperspecial class. Mere existence of a vector for some
+  hyperspecial is insufficient. If transporting data to the
+  raised space changes the class, supply the local identification
+  or justify Peng's extension to arbitrary hyperspecial level.
+- The nonzero localized image is a hypothesis of the deformation
+  theorem. On the definite side use the period. On the raised
+  side use Proposition 6.3.1(4) and Lemma 5.9.3(6) as in
+  §6.4, checking their hypotheses separately. Do not use
+  freeness to infer its own nonzero input.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27257-a3ec-7078-bd4a-ed85b8e078bc
+:ADDED: [2026-12-13 Sun 19:17]
+:END:
+
+The module ambiguity and the factor of six are explained by
+the source comparison. The remaining test is the actual level
+transport and the nonzero raised specialization, then the
+singular quotient and equality of multiplicity ranks. Neither
+an R=T statement alone nor the printed 3.6.2 supplies these.
+
+Partial reads, PDF hashes in [[file:integral.org][integral.org]] and [[file:split-test.org][split-test.org]].
+Peng 1165–1266 and 1885–2010, including web PDF p.21.
+LTXZZ deformation 2690–2767, 2788–2833. LTXZZ rank-zero
+13737–13776, 13792–13844 and 13852–13896.
