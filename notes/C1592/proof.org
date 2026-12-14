@@ -1,0 +1,251 @@
+#+title: C1592 · Directed reconstruction of the supplied §3 proof
+#+date: 2026-12-14
+
+* Verdict and precise scope
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-793490994fdb
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+The argument closes under its stated family hypotheses with minor
+clarifications below. This is a directed internal review of the
+ChatGPT proof Tavis supplied on 14 December. No manuscript or novelty
+decision. See [[file:sources.org][the source check]] for the distinction between individual
+qubits and gates across multiple code blocks.
+
+Fix a nontrivial qubit stabilizer code with encoding V, code projector
+Π and commuting generating checks of weight ≤w and incidence ≤Δ.
+Allow redundancy, discard identities and write M≤Δn, \(Q_i=(1-g_i)/2\).
+Let d≥δn and every realizable syndrome s have at least αr(s) violations,
+where r is minimum Pauli correction weight. All four constants are
+uniform. Consider a continuous path of products over the qubits.
+Both endpoints preserve the code and their restrictions differ
+projectively. Then at a single time
+\[
+                   \|V^*T(t)V\|^2\le e^{-cn}
+\]
+for large n and c>0 depending only on these constants. The norm is
+the operator norm, so every input has this survival bound at that time.
+Keep the code fixed and allow no intervening recovery. Degeneracy and
+logical dimension impose no further restriction.
+
+Translate by the initial gate. This preserves the compressed norm
+because it left-multiplies the compression by a logical unitary.
+Write U for the translated path starting at I. The adjoint compression
+has the same norm. The contradiction hypothesis is that both U and
+its adjoint have low check expectation at all times. The proof does
+not assume that one of these expectations bounds the other.
+
+* Separated checks and concentration
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-7933d7abfb4a
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Colour the square of the overlap graph. It has at most
+\(C=1+[w(\Delta-1)]^2\) colours. Assume d>w. All blocks in one
+colour have independent measurement laws on every encoded state,
+even after any product gate. There is no restriction on their total
+size. Indeed consider an arbitrary tensor product of Paulis on those
+disjoint blocks. If a factor anticommutes with a generator, that
+generator misses every other block and the joint compression and
+the product of local expectations both vanish. Otherwise each
+factor is in the centralizer and by its own small size is a stabilizer
+up to phase. The joint compression is the product scalar. Expand
+arbitrary local operators in this basis. In particular this applies
+to the pulled-back check projectors for either direction of the gate.
+
+Write E for the sum of marginal failure probabilities. The code
+projector is dominated by passing all checks in any colour. Hence
+\[
+                         \|V^*UV\|^2\le e^{-E(U)/C}.
+\]
+Conversely, if \(E(U)\le\varepsilon n\), the probability of
+at least λn violations is at most
+\(C(e\varepsilon n/h)^h\), \(h=\lceil\lambda n/C\rceil\).
+A colour has h failures, and the expected hth binomial moment
+is at most \((\varepsilon n)^h/h!\). This holds for every input.
+Thus for any fixed A we can force the operator norm on that tail
+below \(\tau=e^{-An}\) by choosing a fixed small ε. The square
+root converting probability to norm is paid before fixing ε.
+
+* Local coordinates
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-7932bcda92ab
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Choose minimal Pauli corrections E_s with E_0=I. The syndrome
+sectors give a unitary identification
+\(D(|s\rangle\otimes x)=E_s Vx\), including with redundant checks.
+Indeed the independent stabilizer generators split the full space
+into equal-dimensional joint eigenspaces permuted transitively by
+Paulis. Write \(P_b\) for the sectors with \(r(s)\le b\) and
+\(\widehat B=D(I\otimes B)D^*\).
+
+A Pauli F on a sites sends a low sector s into t of radius at most
+b+a. The zero-syndrome product \(E_t^*FE_s\) has weight at most
+2(b+a). If this is less than d it acts by a scalar. Thus every
+operator on a sites changes only the syndrome coordinate on \(P_b\)
+and commutes there with every dressed logical operator. The stronger
+claim on the entire physical space would generally be false.
+
+* Factorization and continuity
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-79310213fe51
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Take \(W=UV,\ R=WW^*,\ Q'_i=UQ_iU^*\) and suppose
+\(\|(I-P_b)W\|\le\tau\), \(2(b+w)<d\).
+For each logical unitary B,
+\[
+ \|Q'_i\widehat BW\|=\|[Q'_i,\widehat B]W\|\le2\tau .
+\]
+The common ground space of the transformed checks is exactly R.
+Their simultaneous diagonalization gives \(I-R\le\sum_i Q'_i\).
+Thus \(\|(I-R)\widehat B R\|\le2\sqrt M\,\tau\).
+Apply the same argument to the adjoint to control both off-diagonal
+blocks. The logical Pauli average of R differs from R by at most
+\(a=4\sqrt M\,\tau\). It equals \(D(\rho\otimes I)D^*\), with
+ρ positive of trace one by normalized logical partial trace.
+Averaging over all logical unitaries is unnecessary.
+
+When a<1/4, perturbing the projection R by a preserves the rank
+above 1/2. Since the logical multiplicity equals rank R, ρ has
+exactly one eigenvalue above 1/2. Its top line tensored with the
+logical space has projection within 2a of R. The top vector's
+tail is at most \(\tau+2a\). Project it onto the allowed syndrome
+space and normalize to get η. The projection onto η tensored with
+the logical space differs by at most another \(\tau+2a\), by the
+angle formula for lines. For \(Jx=D(\eta\otimes x)\) we obtain
+\(\|(I-JJ^*)W\|\le4a+\tau\). Hence \(J^*W\) has singular values
+between \(\sqrt{1-(4a+\tau)^2}\) and 1. Its polar unitary G gives
+\[
+                 \|W-JG\|\le O(\sqrt M\,\tau)=:\xi .
+\]
+All estimates are dimension free apart from the explicit M.
+
+The isolated line of ρ varies continuously. On an interval, patch
+local eigenvectors by phases or project the preceding vector onto
+successive nearby lines. Choose the zero-syndrome vector initially.
+Projection and normalization above never divide by zero. The polar
+unitary is continuous. At exact endpoints the top syndrome line is
+exactly the zero line and G agrees with the restriction up to phase.
+No global phase convention on an entire space of gates is used.
+
+* Coherent words
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-7930d43bcaee
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Fix a length budget L≥2 counting occurrences of U and its adjoint.
+Use \(b=\lfloor\beta n\rfloor\) with \(2Lb<d,\ 2(b+w)<d\).
+Soundness supplies the required tail above b, using λ=αβ.
+Use the same frame throughout. For each \(r(s)\le a,\ 2(a+b)<d\),
+\[
+             UE_s V=(UE_sU^*)W .
+\]
+The parenthesized operator is supported on at most a sites, irrespective
+of the weight of U. Acting on the approximant JG, it produces a
+syndrome vector depending on s tensored with G, supported through
+a+b. Each column has operator error ≤ξ. On a coherent unit vector
+the sum of the norms of its logical coefficients is at most
+\(2^{n/2}\). The resulting approximating syndrome map has norm
+at most \(1+2^{n/2}\xi\) on its domain. Repeat separately for the
+adjoint, initially with its own logical factor.
+
+Physical logical Paulis act exactly by a syndrome diagonal of signs
+times their logical action. Use the logical Pauli frame induced by
+the physical normalizer under V. An arbitrarily chosen logical basis
+need not have its standard Paulis represented by physical Paulis.
+The induced frame is Hermitian after phase choices, spans the full
+matrix algebra and twirls to the scalar trace, by the stabilizer
+normal form. Equivalently choose that basis before the proof.
+
+Induct from the right, increasing the allowed radius by b only at a
+gate occurrence. Apply each new exact unitary to the prior residual.
+Only the current approximant needs the sector restriction. Thus the
+total error before normalization is at most
+\((1+2^{n/2}\xi)^L-1\). Normalizing costs at most the same again
+since the target is an isometry. Apply this provisional result to
+\(U^*U\) and project onto the zero sector. The product of logical
+factors times a scalar of modulus at most one is within the error of
+I. The scalar's modulus is therefore within that error of one.
+Replace the inverse factor by \(G^*\) up to phase in all words at
+cost \(O_L(2^{n/2}\xi)\). Require L≥2 for this step even if the
+word of eventual interest is shorter. Any fixed A>2 suffices here.
+
+* Descent with no endpoint gap theorem
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-792ffb5985f5
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Partition the qubits into constantly many sets \(A_1,\ldots,A_r\)
+of size below d. Alternatively colour the qubit graph joining
+sites on a common check. Each colour is correctable for d>1,
+since a centralizer Pauli on it splits into single-site centralizers.
+The latter partition uses at most \(1+\Delta(w-1)\) colours.
+
+For clarity, a correctable set A supports no nontrivial logical Pauli.
+In the binary symplectic space write S for stabilizers and H_A
+for Paulis on A. Then \(S^\perp\cap H_A\subset S\). Taking
+orthogonals gives \(S^\perp\subset S+H_{A^c}\), which supplies
+each cleaned representative. This proves the form of cleaning used.
+
+Form successive group commutators with arbitrary Hermitian logical
+Paulis, using representatives cleaned off the next colour. Products
+stay products, so the physical support shrinks by that colour each
+time. At depth r the physical word is scalar. Take \(L=2^r\).
+Its factorization, projected onto the zero sector as above, gives
+logical distance to a unit scalar at most
+\(\zeta=O_L(2^{n/2}\xi)\). The supplied small-support lemma is
+correct by linear combination of detected terms, but is unnecessary
+when all sites have been removed.
+
+For the previous continuous logical word F, every Pauli P satisfies
+\(\|FPF^*-zP\|\le\zeta\) for some phase z. Average this difference
+with its adjoint to replace z by its real part at no cost. Norms give
+\(1-|\Re z|\le\zeta\), so \(FPF^*\) lies within \(2\zeta\) of
+one of ±P. These closed balls are disjoint for small ζ. Starting at
+the identity picks + throughout. Twirl over P to put F within
+\(2\zeta\) of its normalized trace and within \(4\zeta\) of a
+unit scalar. Iterate r times. Constants remain uniform.
+
+At the terminal point the depth-r logical words are *exactly*
+scalar because the physical gates preserve the code there. Descend
+with this extra fact. Each previous conjugation of P is exactly
+±P, and the continuous estimate already selects +. The previous
+word therefore commutes with every Pauli and is exactly scalar.
+Induction makes the terminal logical action scalar, a contradiction.
+The proposed separate hierarchy gap is valid by induction for the
+induced Pauli frame, but the proof needs neither that bound nor
+classification of approximately hierarchical gates.
+
+* A weaker sufficient hypothesis
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-792e9fb97071
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Under a continuous low-energy path, a single shell
+\(b-w<r(s)\le b+w\) with at least λn violations suffices. Let P
+denote \(P_b\). The commutator \([Q'_i,P]\) vanishes on the
+complement of this shell, by weight bandwidth. Thus
+\(\|Q'_i PW\|\le2\tau\). For \(X=W^*PW\) the transformed gap gives
+\[
+ \|X-X^2\|=\|(I-R)PW\|^2\le4M\tau^2 .
+\]
+No eigenvalue can cross one half from X(0)=I. Hence
+\(\|I-X\|\le8M\tau^2\) and the full tail at b is at most
+\(\sqrt{8M}\tau\). The same applies to the adjoint path. The small
+additional factor is harmless in the coherent bound. This allows
+arbitrarily light far sectors. See [[file:barrier.org][the Pauli barrier argument]]
+for a different sufficient condition.
+
+* Directed review record
+:PROPERTIES:
+:ID: org:01a2765b-2b35-70b8-9d23-792d28b0f30f
+:ADDED: [2026-12-14 Mon 14:00]
+:END:
+Astra independently checked the projector, polar factor, continuity
+and extensions. Terra checked the coherent word argument and exact
+descent. Sol checked independence and concentration. The three
+clarifications are the induced logical frame, the budget of at least
+two in the intermediate lemma and taking real parts in descent.
+No fatal gap found. None of this is external review.

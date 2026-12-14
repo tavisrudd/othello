@@ -1,0 +1,248 @@
+#+title: From Pauli energy barriers to leakage along product paths
+#+date: 2026-12-14
+
+* Candidate theorem
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-935783a6ead1
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Take an n-qubit stabilizer code encoding at least one qubit. Its
+commuting Pauli generators have weight ≤w and incidence ≤Δ. Permit
+redundancy. Fix a partition into sites of at most q qubits, with
+q,w,Δ bounded. A step multiplies by any Pauli on one site. The
+ordinary Pauli barrier is the minimum over step paths from I to
+any nonscalar logical Pauli of the maximum number of violated
+checks. Call it B. If B is sufficiently large depending only on
+q,w,Δ, then every continuous path of products over these same
+sites between exact gates with projectively different logical
+actions has a time with
+\[
+                  \|V^*T(t)V\|^2\le \exp(-c B).
+\]
+Here c>0 depends only on q,w,Δ. A barrier defined with single-qubit
+steps loses at most qΔ when passing to grouped steps, by expanding
+one step between its endpoints. In particular a growing barrier
+suffices. No comparison of B with log n is required.
+
+We give an independent route to the result in [[file:proof.org][the supplied proof]].
+It avoids polar factors, propagation along long syndrome paths
+and sums over coherent errors. See [[file:barrier.org][the lifting proof]] for a
+second argument in the linear regime. This is a private candidate
+pending a fresh hostile proof check.
+
+* Local energy and its exact metric property
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-93560d3bdf4c
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Write \(A_i\) for the sites meeting generator i. At most w sites
+occur per check and each site meets at most \(D=q\Delta\) checks.
+Use syndrome coordinates for the full stabilizer group as in
+[[file:proof.org][the local calculation]]. A Pauli of weight d implementing a nontrivial
+logical can be built at cost at most Δd. Thus B large ensures
+distance greater than qw. For all encoded inputs the marginal
+on \(A_i\) is the normalized projector \(L_i/l_i\), where \(L_i\)
+projects onto the common +1 space of all stabilizers supported
+there, of rank \(l_i\le 2^{qw}=l\). This follows by expanding
+the normalized code projector in Paulis and tracing out the
+complement, then using detection.
+
+Put \(N_i=I-L_i\), \(H=\sum N_i\), and write f(s) for its value
+in sector s. Each \(N_i\) is a function of the commuting stabilizers,
+and dominates the corresponding original violation projector.
+The set of syndromes on which \(N_i=0\) is a subgroup. Consequently
+f is subadditive under syndrome addition. A one-site step changes
+f by at most D. Let \(\mathcal B\ge B\) be the barrier measured
+with f. We prove the assertion with \(\mathcal B\).
+
+For a product X let \(p_i(X)\) be the expectation of \(N_i\) on
+any transformed encoded input and \(e(X)=\sum p_i(X)\).
+Writing \(X_i\) for the restriction to the entire block \(A_i\),
+\[
+ p_i(X)=\frac{\|N_i X_i L_i\|_{\rm HS}^2}{l_i}
+       =\frac{\|X_iL_iX_i^*-L_i\|_{\rm HS}^2}{2l_i}.
+\]
+It follows that \(e(X^*)=e(X)\), exact products have zero energy,
+and \(\sqrt{e(XY)}\le\sqrt{e(X)}+\sqrt{e(Y)}\) by the triangle
+inequality. As in [[file:proof.org][separated independence]], use C colours of
+the squared overlap graph for these enlarged blocks. The full
+colour classes still factorize. This gives
+\[
+                  \|V^*XV\|^2\le e^{-e(X)/C}.
+\]
+
+* A tail bound for all low-energy inputs
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-9355bddd349f
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Let \(P_a=1_{H\le a}\), including all components. We will use
+fixed sufficiently small ratios \(a/b\) and \(e(X)/b\) to obtain
+\[
+              \|(I-P_b) X P_a\|\le \exp(-c_0 b).
+\]
+Indeed, splitting a vector by \(L_i,N_i\) and using the local
+Hilbert–Schmidt estimate gives the form bounds
+\[
+ X^*N_i X\le2N_i+2l p_i(X)I,\qquad X^*HX\le2H+2l e(X)I .
+\]
+Within one colour, all supports are disjoint, so the first
+inequalities tensorize. For m successes use the binomial moment
+of its failure count. On \(P_a\) the sum over all m-subsets of
+the upper products is at most \((2a+2l e(X))^m/m!\), by simultaneous
+diagonalization. For \(h=\lceil b/C\rceil,\ m=\lfloor h/2\rfloor\)
+the squared tail is therefore bounded by
+\[
+ C\left(\frac{2a+2l e(X)}{h-m+1}\right)^m .
+\]
+This applies to arbitrary coherent inputs in \(P_a\). For instance
+take \(a,e(X)\le\kappa b\) with
+\(\kappa=1/(32C(1+l))\). All constants below use only a bounded
+number of such reductions of scale. We never count syndrome sectors.
+
+* A single frame on all low-energy components
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-935499d8e23b
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Use \(R=\lfloor\mathcal B/3\rfloor\). Join syndromes by one-site
+Pauli steps and restrict the graph to f≤R. For each component choose
+a root u and any Pauli realizing u. From there choose paths in the
+component to define representatives \(E_s\). Choose I at syndrome
+zero in its component. Complete the frame arbitrarily elsewhere.
+Every closed walk in a component has scalar logical Pauli product.
+Indeed its step sequence starting from zero has syndromes translated
+by u, so energy at most \(2R<\mathcal B\). Its net syndrome is
+zero. By the definition of the barrier the product is a stabilizer
+up to phase. Conjugation by the root Pauli changes only a phase.
+
+Let \(\widehat Q\) act as logical Q in every sector in this frame,
+and \(D_Q=P_R\widehat Q\). For any operator F on at most w sites,
+\[
+ [F,D_Q]=S[F,D_Q]S,\qquad S=1_{\{|H-R|\le wD\}}.
+\]
+For a Pauli starting below the strip, use its ≤w one-site factors.
+Every intermediate vertex stays inside the component and the loop
+argument makes the transition scalar on the logical coordinate.
+Above the strip both truncated actions vanish. Apply the same
+argument to adjoints for the output support. Extend linearly.
+A physical logical Pauli P acts in sector s by its logical Pauli
+times a sign, so conjugation by P implements logical conjugation
+on dressed operators everywhere.
+
+* Removing off-diagonal sector blocks at cost independent of n
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-9353dca964af
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Let K be any product with \(e(K)\le\kappa R/2\). Take
+\(a\le\kappa R/2\). For logical Hermitian Pauli Q set
+\(Y=K^*\widehat Q K\), and let \(\mathcal E\) be the pinching
+onto syndrome blocks, equivalently the average of conjugation by
+all stabilizers. Then
+\[
+           \|(Y-\mathcal E Y)P_a\|\le \exp(-c_1 R).
+\]
+First use \(Y'=K^*D_Q K\). For a stabilizer that is a product of
+generators from a set J write it as \(\exp(i\pi H_J)\) with
+\(H_J=\sum_{j\in J}(I-g_j)/2\). This is the original list.
+The operator \(F=K H_J K^*\) is a sum of w-site terms, hence
+its commutator with \(D_Q\) is supported on S. Since
+\(0\le H_J\le H\), the form bound for the inverse yields
+\[
+ \|SFS\|\le 2(R+wD)+2l e(K).
+\]
+Here S commutes with \(D_Q\). Thus \(\|[F,D_Q]\|=O(R)\).
+Moreover \(\|SKP_a\|\le e^{-c_2R}\) by the tail bound at R/2
+for R large. Consequently \(\|[H_J,Y']P_a\|\le O(R)e^{-c_2R}\).
+Integrate conjugation from time zero to π, using that \(H_J\)
+preserves \(P_a\). Average over stabilizers. Replacing \(Y'\)
+by Y on this input costs at most twice the tail since stabilizers
+preserve \(P_a\). Absorb constants by reducing the exponent.
+This argument avoids a factor proportional to the number of checks.
+
+* Descending on the physical commutator tree
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-935256ab4407
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+Translate the path to start at I. Colour sites sharing a check
+differently, using a constant r colours. Every colour is correctable
+by the component argument in [[file:proof.org][the descent proof]]. At each level
+choose any logical Hermitian Pauli and a physical representative P
+cleaned off that level's colour. Pass from K to \(J=[K,P]\).
+These are product paths starting at I. Every path at depth r is
+scalar by the support intersection. At depth j its energy is at
+most \(4^j e(U)\) by the metric property.
+
+Suppose \(e(U)\le\epsilon\mathcal B\) throughout. Choose thresholds
+\(a_r=\kappa R/2,\ a_j=\kappa a_{j+1}\) for \(0\le j<r\).
+Choose fixed ε so small that \(4^r\epsilon\mathcal B\le a_0\)
+for large \(\mathcal B\). We claim at each depth j and for all Q
+\[
+                  \|[K,\widehat Q]P_{a_j}\|\le e^{-c_j R}.
+\]
+This holds at the leaves. Write \(a=a_j,\ b=a_{j+1}\). Since
+\(KP=JPK\), the inductive bound for J and the tail bound for K
+from a to b imply
+\[
+ \|(P^*K^*\widehat Q KP-K^*P^*\widehat Q PK)P_a\|
+                    \le e^{-c_{j+1}R}+2e^{-c_0 b}.
+\]
+Indeed \(PKP_a\) has the same high tail as \(KP_a\). No support
+of a superposition is counted.
+
+Fix any sector s of energy at most a. The s block \(A_s\) of
+\(K^*\widehat Q K\) is Hermitian. Writing \(\bar P\) for the
+logical Pauli and \(\chi_Q(P)=\pm1\) for its conjugation sign
+on Q, we have
+\[
+          \bar P^* A_s\bar P\simeq\chi_Q(P) A_s
+\]
+with the displayed error. Average with the character over the
+logical Pauli basis. Orthogonality of distinct characters leaves
+only \(z_s Q\), \(z_s=\operatorname{Tr}(Q A_s)/\dim\mathcal L\)
+real. This projection costs no dimension factor. Pinching bounds
+the norm of the discarded off-diagonal column by \(e^{-c_1R}\).
+Since Y is unitary, \(I-A_s^2\) is the square of that column in
+the sense of its Gram matrix. Thus \(||z_s|-1|\) is exponentially
+small. Each \(z_s(t)\) is continuous and starts at 1, so all signs
+stay positive. Taking the maximum of the diagonal block errors
+and adding the pinching bound proves the claim, possibly reducing
+\(c_j>0\). The number of levels is fixed and all estimates hold
+simultaneously, without a union bound.
+
+At the terminal time every node is an exact physical logical
+unitary. Descend again in the zero sector. At the leaves the
+logical action is scalar. If all children act scalarly then the
+parent conjugates each logical Pauli to itself up to a sign.
+The exponentially small commutator estimate excludes minus.
+Hence it commutes with the Pauli basis and is scalar. This
+contradicts the endpoint hypothesis at the root. Some time must
+have \(e(U)>\epsilon\mathcal B\), proving the assertion.
+
+* Further consequences and boundary
+:PROPERTIES:
+:ID: org:01a2765c-beed-715e-8955-93514c231dbd
+:ADDED: [2026-12-14 Mon 14:01]
+:END:
+For the completed local projectors the least possible maximum
+expectation along such paths is between \(c'\mathcal B\) and
+\(\mathcal B+D\) for large barrier. For the upper bound interpolate
+each Pauli step continuously on its site. Only incident tests
+can change. The lower bound is exactly the contradiction argument.
+The ordinary list need not measure the same local energy as the
+completed list. No converse for the survival probability is claimed.
+
+If distance is linear and soundness holds, a step path from I to a
+logical Pauli must cross a syndrome of correction radius at least
+\(\lfloor(d-1)/2\rfloor\) for single-qubit steps. Otherwise, with
+minimum representatives, every transition is scalar on the logical
+coordinate by the zero-syndrome weight test. Thus a shell of
+confinement well before half distance also suffices. For grouped
+steps use the single-qubit comparison at the start.
+
+This proof is internal. The frame, pinching, tail and continuous
+descent are the critical review points. It allows one fixed
+partition, not arbitrary changing matchings or a general circuit
+path. A nontrivial endpoint is a logical condition.
