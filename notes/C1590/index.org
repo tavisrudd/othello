@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1590
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → NEXT [2026-12-14 Mon 13:44]
   Note: Astra directed review and internal extension checks complete. Next audit both classical and quantum statements before scope approval.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 13:46]
+  Note: Tavis agreed to priority. Independent proof checks and comparative audit of the two claims.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -56,10 +60,15 @@ Private directed review under =notes/C1590/= only. Separate proof checks, priori
 
 Reconstruct the bound, check constants, endpoint assumptions and claimed extensions, then rank follow-ups. See [[file:review.org][Astra’s report]].
 
-* NEXT Check the sharp product estimate and the quantum barrier against prior work
+* STARTED Check the sharp product estimate and the quantum barrier against prior work
 :PROPERTIES:
 :ID: org:01a2764d-0ac6-7209-b633-9bdd44e89033
 :ADDED: [2026-12-14 Mon 13:44]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "NEXT" [2026-12-14 Mon 13:46] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:extensions.org][the disk theorem and stronger finite bound]] and [[file:review.org][the support proof and lower examples]].
 Verify both with a fresh reader. Audit exact independence order, variance

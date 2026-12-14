@@ -9,7 +9,7 @@
 :END:
 
 While quota is limited, verify the strongest extensions before drafting more.
-Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], decide on [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]].
+Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], integrate [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]] and repeat referee review.
 
 1. [[file:../C1590/index.org][C1590 · leakage beyond ame_lu]] — test the all-input bound and sharpness examples against prior work before choosing scope.
 2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.

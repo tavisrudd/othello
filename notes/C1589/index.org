@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1589
 :LANE:     cubic-threefolds
-:TODO_STATE: WAITING
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
 :CREATED_BY: gpt-6.3-astra-high
@@ -25,6 +25,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → WAITING [2026-12-14 Mon 13:41]
   Note: Scope decision for Tavis. Recommend integrating the mixed-family index and ordinary-word hardness in strand-deletion-images before fresh review. See placement.org.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-14 Mon 13:46]
+  Note: Combined scope approved. Integrate after C1590 priority check and obtain a new cold read.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -86,9 +90,21 @@ complexity of selecting a subset with the closest predecessors.
 Check the last family count independently. Recommend a compact
 addition to =strand-deletion-images= if the comparison holds.
 
-* WAITING Decide whether to expand strand-deletion-images before export
+* DONE Decide whether to expand strand-deletion-images before export
 :PROPERTIES:
 :ID: org:01a27649-e4fa-73be-8a7d-fd58c6c02885
 :ADDED: [2026-12-14 Mon 13:41]
 :END:
-Tavis to approve the [[file:placement.org][combined scope]] or retain the reviewed paper. Fresh review required for expansion.
+:LOGBOOK:
+- State "DONE"       from "WAITING" [2026-12-14 Mon 13:46] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+Tavis agreed on 14 December to the [[file:placement.org][combined scope]]. Fresh review required for expansion.
+
+* NEXT Integrate the family index and ordinary-word reduction
+:PROPERTIES:
+:ID: org:01a2764e-5e87-72e4-bed2-580c6480fb4e
+:ADDED: [2026-12-14 Mon 13:46]
+:END:
+Follow the [[file:placement.org][brief]] and arrange a fresh referee read before export.
