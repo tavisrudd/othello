@@ -1,0 +1,382 @@
+#+title: Extending inertia classes are an integral quotient of vertex cohomology
+#+date: 2026-12-14
+
+Private proof for =sym5-fano-selmer= v0.7.0, revision =b92da2b90=,
+§6.8.3–5. Proposed replacement for the proof of Lemma 6.13.
+The statement of Lemma 6.12 and its geometric inputs are retained.
+The argument concerns the direct conditional route (D).
+
+* What is forced
+:PROPERTIES:
+:ID: org:01a27509-8d26-701e-adf7-f23615704568
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+An arithmetic cycle that extends over the model is determined on the
+generic fibre by its restrictions to the components, modulo classes
+carried by those components. In this geometry the two assertions
+are integral Mayer–Vietoris calculations, one with supports and
+one without. Write \(V^i,E^i,T^i\) for the direct sums of degree
+\(i\) on the vertices, edges and triples of §6.8.3. Use exactly
+the two localized away systems there. With the twists restored,
+\[
+ Y_{\rm ext}\ \simeq\
+ \frac{\ker[\partial:V^{12}(6)\to E^{12}(6)]}
+      {\partial_!\partial V^{10}(5)}
+ \ \lhook\joinrel\longrightarrow\ D(M)=H^1(I_w,M).
+\]
+Here \(Y_{\rm ext}\) is the image of ordinary degree twelve of the
+proper model over the strict henselization in degree twelve of
+its arithmetic generic fibre. The diagonal gives \(y\) in this
+submodule. The map on this quotient is induced by
+\(\lambda\nabla\bmod\varpi^L\), so its value on \(y\) has
+valuation \(a\). No assertion of surjectivity onto \(D(M)\),
+saturation, or commutation of invariants with reduction is involved.
+
+Only the calculation with supports is necessary for detection.
+The calculation without supports identifies the domain exactly.
+
+* The arithmetic edge
+:PROPERTIES:
+:ID: org:01a27509-8d26-701e-adf7-f2359e327d6e
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Let \(\mathscr Q\) be the proper regular strictly semistable model,
+\(Q\) the closed fibre, and \(K^{\rm ur}\) the fraction field of
+the strict henselization of \(\mathcal O_{F_w}\). Its absolute
+Galois group is \(I_w\). Write \(Q_\eta\) for the arithmetic
+generic fibre here, and \(Q_{\bar\eta}\) for the geometric one.
+Use the scheme, level and torsor conventions of §6.8.3.
+Write cohomology with integral coefficients as the inverse limit
+at \(29^n\), then extend scalars to \(\mathcal O\).
+
+Define \(b\) by the localized Hochschild–Serre edge of the
+absolute étale class of the diagonal, as in the rational regulator
+step of §6.8.5. The integral geometric groups on the generic
+product are concentrated in degree eleven with free module \(M\)
+by the packet comparison and Künneth. Consequently at each finite
+level the localized geometric groups are concentrated there with
+module \(M/29^nM\), by the coefficient exact sequence. Localizing
+the finite-level spectral sequence is legitimate. On geometric
+groups in all degrees the away image is finite at that level, so
+the residual summand splits by an idempotent commuting with Galois.
+This splitting commutes with Galois cohomology even over the number
+field. In total degree twelve the only localized term is \((1,11)\).
+Taking compatible edges defines \(b\) in \(H^1(F,M)\). The inverse
+limit comparison in degree one uses finiteness of \(H^0\), with
+no finiteness requirement on global \(H^1\).
+
+Restriction gives the same edge over \(K^{\rm ur}\). Equivalently,
+there \(I_w\) has 29-cohomological dimension one and the two
+outer terms of the degree-twelve filtration are \(H^1\) of
+geometric degree eleven and invariants of geometric degree twelve.
+The latter vanishes on localization. Thus
+\[
+ H^{12}(Q_\eta,\mathcal O(6))_{\rm loc}=D(M).
+\]
+The closure class maps to \(y=\operatorname{res}_{I_w}b\)
+by functoriality. Defining both classes by this same edge avoids a
+choice of sign for a connecting homomorphism on a complement.
+The separate rational projector at the coefficient places is still
+required. The local integral multiplier on a union of translated
+supports in the published boundary proof can be omitted.
+
+* Exactness and geometric conventions
+:PROPERTIES:
+:ID: org:01a27509-8d26-701e-adf7-f234a405fddb
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Use finite coefficients first. All the local groups in the proof
+are finite. For the arithmetic generic fibre use the inertia
+sequence above, exact invariants for the kernel of the pro-29
+tame quotient and continuous cohomology of that procyclic quotient.
+For the model use proper base change on the strictly henselian
+trait. For closed supports use purity on the regular intersections
+and the exact sequences below. Thus taking limits preserves
+exactness, including for images and kernels. Make the strata
+arguments on the resulting integral groups. In particular the
+vertex congruence will only be tested on integral classes.
+
+All sequences are natural for pullback and trace between the
+prime-to-\(p\) levels used for the away operators. These finite
+étale maps pull back the ordered divisors and their intersections.
+The trace on a split cover adds the maps on its sheets. The
+auxiliary torsor over the strict trait gives induced families.
+Taking invariants is evaluation on one index with inverse given by
+translation, including for the exact sequences. Use the entire
+family for descent. Localize the integral diagrams at the same
+abstract away ideals as §6.8.3. On the generic terms this agrees
+with the finite-level procedure by the compatible residual
+splittings of the finite integral image. No idempotent on a
+fixed graph support is needed.
+
+Label the components \(Q_i\) by \(0,1,2,3\) in the paper's order,
+and intersections by their subscripts. We suppress twists in the
+next two calculations. Use the following consequences of the
+strata paragraph of Lemma 6.12 and LTXZZ v3, Lemmas 5.6.2 and
+5.11.3.
+
+- In odd degrees the only possibly nonzero edge is \(23\),
+  the even bullet times the odd intersection. The triples have
+  no odd cohomology. In fact the even circle and intersection
+  are even in cohomological parity, as are all three localized
+  odd strata. Edge \(02\) is a projective line bundle over the
+  product of the intersections. The odd groups used as Künneth
+  factors are free.
+- The maps \(3\to23\) and \(03\to023\) on cohomology by restriction
+  are split surjective. The reverse Gysins are split injective.
+  They use the odd circle and its intersection, also on the dual
+  localization for Gysin. Tensoring the splittings with the even
+  factor allows torsion there.
+- The two triples in \(02\) are sections. Restriction to either
+  splits by pullback from the base. The Gysin of either splits
+  by integration. No comparison between the two section classes
+  is required.
+
+* The vertical kernel
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d817fdc5a6
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+For any closed subset \(W\) of the model write
+\(S^j(W)=H^j_W(\mathscr Q,\mathcal O(6))_{\rm loc}\).
+A stratum of codimension \(c\) in the model has
+\(S^j(W)=H^{j-2c}(W,\mathcal O(6-c))_{\rm loc}\) by purity.
+The maps for inclusions of strata are Gysin by transitivity.
+The closed-support Mayer–Vietoris sequence has successive terms
+\[
+ S^j(A)\oplus S^j(B)\longrightarrow S^j(A\cup B)
+ \longrightarrow S^{j+1}(A\cap B)
+ \longrightarrow S^{j+1}(A)\oplus S^{j+1}(B).
+\]
+It follows by applying derived Hom into the coefficients to
+the exact constant-sheaf sequence for the closed union.
+
+1. Start with \(U=Q_1\sqcup Q_3\) and add \(Q_2\). The overlap
+   is \(Q_{12}\sqcup Q_{23}\). Its \(S^{13}\) is edge degree
+   nine, supported only on \(23\), mapping injectively to
+   \(S^{13}(Q_3)\) by the split Gysin. Vertex supports generate
+   \(S^{12}(U\cup Q_2)\).
+2. Adding \(Q_0\) has overlap
+   \(Z=Q_{02}\cup(Q_{01}\sqcup Q_{03})\). In this last
+   decomposition all three edges have zero \(S^{13}\).
+   The \(S^{14}\) of their overlap is degree eight on the two
+   triples. It injects into \(S^{14}\) of the edges. Project
+   first to \(03\), which sees only \(023\) by the split odd
+   Gysin, then to \(02\), which detects \(012\) by integration.
+   Hence \(S^{13}(Z)=0\).
+3. Therefore \(V^{10}(5)\twoheadrightarrow S^{12}(Q)\).
+   Localization for the open generic fibre identifies the image
+   of this support group in \(H^{12}(\mathscr Q,\mathcal O(6))\)
+   with the full kernel of restriction to \(D(M)\).
+
+Let \(i_j:Q_j\hookrightarrow\mathscr Q\). On restricting to every
+vertex, the forget-support map from the generators is the matrix
+\((i_j^*i_{k!})_{j,k}=-\partial_!\partial\). For \(j\ne k\) the
+square is transverse, giving restriction to the edge followed by
+Gysin. On the diagonal the pulled-back trace is a morphism
+\(\mathcal O(-1)[-2]\to\mathcal O\), hence acts by cup product
+with \(i_j^*i_{j!}1\). The sum of all \(i_{k!}1\) is zero, the
+class of the principal reduced divisor of a uniformizer. Thus
+the diagonal is minus the sum of restriction and Gysin through
+the adjacent edges on that vertex. This fixes the matrix sign
+for target minus source on each edge.
+
+Consequently the scalar on an extending arithmetic class is
+computed by taking any integral extension, restricting to the
+vertices and applying \(\lambda\nabla\) modulo \(\varpi^L\).
+The kernel calculation and Lemma 6.12 prove independence.
+The map is linear and transforms by the away characters.
+This already proves the descent needed in Lemma 6.13.
+
+* The domain, without supports
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d743d88457
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Proper base change identifies degree twelve of the model with
+that of \(Q\). Use the same order of unions. Ordinary
+Mayer–Vietoris for \(U\cup Q_2\) injects its degree twelve into
+vertex degree twelve, with image the equalizer at \(12,23\).
+Indeed degree eleven of the overlap is covered from \(Q_3\),
+since \(12\) vanishes there and restriction to \(23\) splits.
+
+For \(Z\), degree eleven of each constituent edge is zero.
+The degree-ten restriction from the edges onto the two triples
+is surjective. Pull back on \(02\) to prescribe \(012\), then
+correct \(023\) from \(03\). Hence \(H^{11}(Z)=0\).
+As triple degree eleven vanishes, \(H^{12}(Z)\) injects into
+the edge groups. Adding \(Q_0\) therefore imposes exactly the
+three remaining edge equations, with no kernel or further
+conditions. This proves the displayed quotient description.
+The same splittings in two different degrees explain both
+Mayer–Vietoris arguments.
+
+* The diagonal and the annihilator
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d6e54a95c4
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+In the coordinates \(xy=XY=\pi_w\) of the two models the
+graph of §6.8.4 has \(X=ax,\ Y=by\), hence \(ab=1\) since
+\(\pi_w\) is a nonzerodivisor on it. Its blowup ideal becomes
+the invertible ideal \((x)\). Thus it lifts isomorphically to
+the strict transform in the chart with \(X/x\) invertible.
+The only components met are \(0,2\), cutting out the two
+reduced component divisors on the regular graph. At smooth
+points use the corresponding unit equations. Each pullback of
+a vertex divisor is empty or an effective Cartier divisor.
+The squares of the graph with the vertex immersions are
+therefore Tor independent. Compatibility of the regular
+immersion class with transverse base change gives the two
+ordinary graph classes with multiplicity one. Apply finite
+étale pullbacks and traces at the chosen levels. The second
+assertion of Lemma 6.12 gives valuation \(a\).
+
+For applications one can state the whole test as
+\[
+ T y=0 \quad\Longrightarrow\quad
+             \phi(T)\in\varpi^{L-a}\mathcal O,
+ \qquad \phi=\phi_0\otimes\phi_1 .
+\]
+Take \(T\) in the abstract joint away algebra \(\mathcal H\).
+The translated extension is vertical if \(Ty=0\), hence
+\(\phi(T)\) times the diagonal value vanishes modulo \(\varpi^L\).
+Equivalently \(\mathcal H y\) surjects onto \(A_{L-a}\) sending
+\(y\) to \(1\). The period character need not factor through
+the characteristic-zero action on the raised cohomology.
+
+* Sources and scope
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d5368a18f7
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Directed checks, with the source hypotheses kept explicit.
+
+- [[https://doi.org/10.1017/fms.2021.74][Khan, Absolute Poincaré duality in étale cohomology]],
+  Theorem A(i)–(iii),(v), published text. Use functoriality,
+  transverse base change, purity and the closed-immersion
+  normalization with \(29^n\) invertible on the model. The strata
+  and strict graph are regular, so the regular-pair form suffices.
+  The fundamental classes are compatible with coefficient change.
+  For the strata compare [[https://www.ms.u-tokyo.ac.jp/~t-saito/pp/wmr2r.pdf][Saito, Lemmas 1.1.4(1) and 1.1.5]].
+- Stacks Project [[https://stacks.math.columbia.edu/tag/095T][095T]] and [[https://stacks.math.columbia.edu/tag/03QO][03QO]] on proper base change and strict
+  local schemes. The dual constant-sheaf sequence used above
+  follows from \(R\operatorname{Hom}(i_*\Lambda,-)=R\Gamma_W(-)\)
+  for the closed immersion of \(W\).
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], §§5.2, 5.6, 5.9 and 5.11, under the model inputs of
+  [[file:saito-audit.org][the model audit]]. The incidence calculation is the one proved in
+  §6.8.3 of the paper with the corrections recorded in
+  [[file:filtered-check.org][the integral incidence audit]]. No appeal to the whole of
+  LTXZZ Theorem 7.2.8 or to a potential-map isomorphism.
+- Directed checks by Sol and Terra on the arithmetic and support
+  sequences, the section splittings and the equalizer. No external
+  referee opinion is implied. This proof replaces a local step
+  under (D). It does not establish its automorphic inputs.
+
+* Passing to a global coordinate by taking an image
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d4578f695b
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+In §6.8.5 retain the proof through
+\(\varpi^L u_0=0\) on \(U/xU\). The following replaces the
+extension of a functional, the joint ideal and the trace
+specialization at a possibly shorter length. The key is that the
+map already available on multiplicities has the right image.
+
+Let \(D_*=D(A\otimes B_*)\) and \(d=D(1\otimes v)y\). The
+residual-one Frobenius summand
+\(C=(U/xU)\otimes_{\mathcal O}eB_*\) of \(D_*\) is an
+\(S\)-direct summand, in the bases of the two lines in §6.8.5.
+The tame twist cancels the eigenvalue \(p^2\) on the target
+line, so Frobenius acts as one on \(C\). On its complement
+\(\Phi-1\) is invertible. Thus \(d\in C\). The operator from
+the fixed annihilator lemma acts here by \(\psi(u_0)\).
+If \(\varpi^k u_0d=0\), applying \(D(1\otimes i)\) gives
+\(\varpi^k u_0u_1y=0\). The annihilator test gives
+\[
+                k+h_0+h_1\ \ge\ L-a .
+\]
+No injectivity of the odd inclusion on coinvariants is used.
+
+Define \(W=\psi(u_0)(U/xU)\subset U/xU\). Use the global map
+\[
+ A=V\otimes_S U\longrightarrow V\otimes_S W,\qquad
+ r\otimes t\longmapsto r\otimes\psi(u_0)\bar t.
+\]
+The module \(W\) is killed by \(\varpi^L\), and as an
+\(R\)-module via \(\psi\) it is killed by \(\ker\theta\).
+Choose the deformation comparison modulo \(x\) and the target
+lattice identification of §6.8.5. Then
+\[
+ V\otimes_S W
+   \simeq r_R^c(3)\otimes_R W
+   \simeq T_L^D\otimes_{A_L} W .
+\]
+Here the first isomorphism uses \(xW=0\) and the second uses
+the action through \(\theta\), including the same polarization
+and twist as in the paper. This is a global Galois comparison.
+The target is unramified at \(w\).
+
+Apply this even map and \(ev:B\to eB_*\) to \(b\). Its inertia
+image has exponent at least \(L-a-h_0-h_1\), where exponent
+means the least killing power index of \(\varpi\). Indeed its
+further image by \(W\hookrightarrow U/xU\) and odd inclusion is
+the reduction of \(u_0d\) in \(D_*/xD_*\), by right exactness
+of coinvariants. This reduction is injective on \(C\) because
+\(C\) is an \(S\)-direct summand killed by \(x\).
+
+First take a basis coordinate of the trivial free module
+\(eB_*\) retaining that exponent. It gives the integral odd
+coordinate into \(A\) required by the local-conditions argument.
+Then take a cyclic summand \(A_i\) of \(W\) retaining it and
+embed it in \(A_L\) by \(\varpi^{L-i}\). Both selections use
+the maximum exponent on a direct sum. Since inertia acts
+trivially at \(w\) on the target, the latter embedding preserves
+the exponent in \(D\). Reduce \(T_L^D\to T_m^D\) only at the
+end. The kernel on \(D\) is killed by \(\varpi^{L-m}\).
+The global coordinate therefore gives precisely the required
+lower bound
+\[
+        \operatorname{exponent}(\operatorname{loc}_w^s(c_m))
+            \ \ge\ m-a-h_0-h_1 .
+\]
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27509-8d25-74b8-81ea-e9d3b3358104
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+The extra-juice and Tao checks after descent asked which losses
+are intrinsic and what the vertical kernel forces.
+
+- Settled. There is no loss at triple intersections. The section
+  retraction and the odd splitting give the exact integral domain.
+  The [[file:absolute-boundary.org][independent comparison]] also explains the sign in the old
+  supported argument. The new test needs no signed comparison.
+- Settled. There is a stronger Hecke congruence even before the
+  even annihilator. If an abstract even split operator \(T\) is
+  zero in \(S/(x)\), then \(Td=0\), hence \(Tu_1y=0\).
+  Therefore \(\phi_0\) descends to \(S/(x)\) modulo
+  \(\varpi^{L-a-h_1}\). In particular the old quotient length
+  \(j\) is at least \(\min(m,L-a-h_1)\) since the split operators
+  generate \(S\). This statement assumes positive remaining
+  precision, as in the application.
+- Open distinction. This last congruence concerns a character.
+  It does not embed the cyclic module of \(d\) into its ambient
+  character quotient. Removing \(h_0\) from the detected
+  exponent would require additional control of that embedding.
+  The image construction proves the required bound without it.
+- Retained gates. The local argument uses the paper's localized
+  strata, vertex incidence, period and deformation inputs. Their
+  external validation and the remaining hypotheses of (D) are
+  separate. No change to the status of (P) or the released claims.

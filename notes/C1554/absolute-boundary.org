@@ -1,0 +1,202 @@
+#+title: The absolute cycle class determines the inertia test
+#+date: 2026-12-14
+
+Independent cross-check for =sym5-fano-selmer= Lemma 6.13.
+Prefer [[file:vertical-support.org][the direct proof with vertical supports]] for the paper. This
+note specifies what becomes of the original filtered comparison.
+It uses [[https://www.ms.u-tokyo.ac.jp/~t-saito/pp/wmr2r.pdf][Saito, Lemma 1.1.6(1) and Corollary 2.2.2]].
+
+* Setup and statement
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a153bdebcdde
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Over the strictly henselian trait let Q be the proper strictly
+semistable model of relative dimension 11, i its closed immersion
+of the special fibre Y, j the open immersion of its generic
+fibre over the maximal unramified field. All coefficients are
+$\Lambda=\mathbf Z/29^n$ at first, with the common twist six
+suppressed. The twist is trivial on inertia. Take geometric
+cohomology on Y, writing $H^i(C)$ for hypercohomology there.
+Write $R=R\Psi\Lambda$, $X=\tau-1$ for a lift of a generator
+of the 29-part of tame inertia, and suppress its tame basis.
+In Saito's shifted perverse category (with common shifts
+suppressed) factor \(X=ap\) into its image \(J\). Then
+\[
+ 0\to F=\Lambda_Y\to R\xrightarrow p J\to0,\qquad
+ 0\to J\xrightarrow a R\to C\to0.
+\]
+Indeed \(F=\ker X\) with its specialization inclusion by Saito
+2.2.1–2.2.2. Use ordinary unshifted hypercohomology throughout.
+Write \(\delta,\epsilon\) for the two cohomological boundaries.
+
+Take a class \(c\in H^{12}(Q,\Lambda(6))\) with zero geometric
+generic restriction. Write \(z=i^*c\) and let \(\bar y\) be its
+arithmetic inertia edge in the convention below. Exactness gives
+\(w\in H^{11}(J)\) with \(\delta w=z\). Every such lift satisfies
+\[
+             [a_* w]=-\bar y\quad\text{in }H^{11}(R)/X .
+\]
+
+* The arithmetic comparison
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a15200ee592f
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Proper base change over the strictly henselian trait identifies
+the cohomology of Q with that of Y for the constant sheaf, and
+the cohomology of the unramified generic fibre with that of
+$S=i^*Rj_*\Lambda$. In the second assertion apply proper base
+change to $Rj_*\Lambda$ on Q. For the degree in question ordinary
+truncations suffice. In both cases sections on the base evaluate
+at the closed point. The map between these cohomology groups
+is induced by the unit $\Lambda_Y\to S$. Thus the image of z
+in $H^{12}(S)$ is the restriction of the same absolute c.
+The geometric generic restriction is its further image in
+$H^{12}(R)$ by the proper nearby cycles comparison.
+
+Saito 1.1.6(1) identifies S with the mapping fibre of X on R.
+This identification comes from derived inertia invariants.
+Taking invariants under the kernel of $t_{29}$ is exact and
+its inclusion on nearby cycles is a quasi-isomorphism by
+Saito 1.1.1(1). On the remaining procyclic group the two-term
+resolution computes continuous invariants, with differential
+$X$. This identifies the projection $S\to R$ with forgetting
+the action. On global sections it gives the inertia
+Hochschild–Serre sequence
+\[
+ 0\longrightarrow H^{11}(R)/X
+   \xrightarrow{e_X} H^{12}(S)
+   \longrightarrow H^{12}(R)^{X=0}\longrightarrow0 .
+\]
+Indeed global sections commute with the two-column fibre and
+with the exact prime-to-29 invariants here. Equivalently take
+the two-term resolution after proper geometric comparison.
+The first arrow in the model $d(r,h)=(dr,Xr-dh)$ is
+$e_X([h])=[(0,h)]$. Define $\bar y$ by
+$e_X(\bar y)=\operatorname{res}(c)$. The surjection onto
+invariants here is the cohomology sequence of the fibre.
+It makes no assertion about lifting fixed vectors through
+coefficient reduction.
+
+* One comparison
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a151606ed174
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Map the fibre triangle of \(p\) to that of \(X\) by the identity
+on \(R\) and \(a:J\to R\). The resulting \(F\to S\) lifts the
+unit into \(R\). There is only one such lift, since
+\(\operatorname{Hom}(F,R[-1])=0\) by ordinary nonnegative
+degrees of nearby cycles. Thus it is the arithmetic unit.
+With the stated fibre differential the image of the ordinary
+cohomological boundary \(\delta w\) in the fibre of \(p\) is
+represented by \((0,-w)\). Indeed the differential of a lift
+is \((\delta w,w)\) in a termwise surjective complex model.
+Equivalently use Saito's sign for the last arrow of the triangle.
+Mapping into the other fibre gives \(e_X(\bar y)=-e_X([a_*w])\).
+No supported square of triangles is required.
+
+This identifies the exact ambiguity even before describing any
+strata. The two long exact sequences give the canonical isomorphism
+\[
+ \ker[H^{12}(F)\to H^{12}(R)]/\delta\epsilon H^{10}(C)
+ \simeq \ker[H^{11}(R)/X\to H^{11}(C)] .
+\]
+Use \(\delta w\mapsto-[a_*w]\). A different lift changes \(w\)
+by \(p_*t\). Conversely, if \(a_*w=Xt\), then \(w-p_*t\) is
+in the image of \(\epsilon\). The second exact sequence gives
+surjectivity onto the indicated kernel. In particular, the
+ambiguity has exactly the image computed geometrically by
+localization in [[file:vertical-support.org][the vertical calculation]], under its hypotheses.
+
+For the notation of §6.8.4 take the quotient
+\(J=R/F\to R/M_0\) and project \(R\to R/M_{-2}\) by \(u\).
+The two resulting arrows \(J\to R/M_{-2}\) agree since both
+give \(uX\) after precomposition by the epimorphism \(p\).
+Naturality of the first exact sequence therefore recovers the
+lift, boundary and projection used there.
+
+* Comparison with the generic cycle convention
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a1505b50f37b
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+For the graph combination one can check the sign without a
+supported specialization diagram. Work only on the geometric
+generic fibre for this check. Represent the support, ambient
+and complement complexes by a short exact sequence of inertia
+complexes, for instance by sections with support in a resolution.
+Restrict to the abstract cyclic group generated by $\tau$.
+On ambient degree eleven this evaluates the inertia class
+on $\tau$ in the same cokernel, since that action is tame
+pro-29. The support and complement need no tameness hypothesis.
+
+The absolute class with support, restricted to this group,
+is represented by $(a,h)$ with $da=0$ and $Xa=dh$ in the
+support complex. In the ambient complex choose b with $db=a$.
+Then $(a,h)-d(b,0)=(0,h-Xb)$ gives $\bar y$.
+In the complement the image of b is a lift of the supported
+class by the ordinary boundary. Its inertia coboundary lifts
+to $Xb-h$ in the ambient complex. Since degree eleven with
+support vanishes by generic semipurity, this is exactly
+Liu's class in (2.17)–(2.18). Thus $y=-\bar y$.
+Alternatively one may work throughout with the absolute
+edge convention, in which the eventual scalar changes sign.
+No exact identity of signed scalars is used in Lemma 6.13.
+
+* Integral and geometric inputs
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a14fc0853fbd
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Apply the integral away multiplier of the paper before
+reduction and take the closure classes on the fine graph,
+then the prescribed finite pullbacks and traces. This produces
+the absolute c by forgetting supports on the total space.
+The [[file:saito-audit.org][graph calculation]] identifies the restriction of z on
+each vertex. The input is the integral vanishing of the
+geometric generic image in degree twelve, hence also the
+vanishing of its reductions. No assumption on the entire
+cohomology in degree twelve at finite coefficients is needed.
+For the finite torsor use component evaluation and translation
+as in [[file:cone-compatibility.org][the original argument]]. Take finite free scalar extension
+for the multiplier at each precision.
+
+Use the canonical coefficient maps on the kernel and image
+filtrations, and the Kummer identifications in Saito, as in
+[[file:saito-audit.org][the coefficient check]]. Either pass to limits of the exact
+sequences or take the finite nonempty sets of possible w
+with the prescribed boundary. Reduction takes each such set
+into the preceding one. Finite intersection in their compact
+product gives a compatible family even if the reductions
+are not surjective. The congruence for $a_* w$ holds for
+every choice at every level. The cohomology groups, kernels
+and images are finite, so inverse limits preserve all these
+exact sequences and the cokernels of X. Localize afterwards.
+There is no inverse system of chosen triangle morphisms.
+
+* Sources and limits
+:PROPERTIES:
+:ID: org:01a27509-8d15-76b5-8526-a14e2d2c8227
+:ADDED: [2026-12-14 Mon 07:51]
+:END:
+
+Directed partial reads. No literature priority claim.
+- Saito author PDF above, pp. 4–6, 10–11 and §2.2, in particular
+  Lemma 1.1.6(1) and the preceding paragraph. SHA-256
+  =a4d564c3e632458e7856ac0133430412e40abc9d26a8cdc39e88747473aa3109=.
+- [[https://arxiv.org/abs/1511.08268v2][Liu v2]], §2.4 pp. 12–15, absolute class and generic coboundary
+  (2.15)–(2.18). SHA-256
+  =1fa785a5836280044133bc015982102503194d25219908ddab270c31eada2436=.
+  No use of the nice-coefficient conclusion of Theorem 2.18.
+- Stacks Project [[https://stacks.math.columbia.edu/tag/095T][095T]] and [[https://stacks.math.columbia.edu/tag/03QO][03QO]] for proper base change
+  and exact stalk evaluation on a strictly henselian local base.
+  The scheme and its properness are imported as specified in
+  [[file:saito-audit.org][the model audit]]. This argument does not replace the
+  proof of the incidence calculation or the packet comparisons.
