@@ -5,7 +5,7 @@ See [[file:brief.org][the brief]] and [[file:../editorial/checklist.md][the edit
 Supply the revision and locator for each completed check
 and give the reason for each inapplicable item. Record issues by
 stable ID with severity, evidence, owner, disposition and retest
-per [[file:../editorial/review-workflow.md][the review workflow]]. No assembled paper has been reviewed.
+per [[file:../editorial/review-workflow.md][the review workflow]]. See [[file:review.org][the six manuscript reports and disposition]] for the frozen revisions, issues, source audit, rendered checks and decision.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -39,26 +39,26 @@ previous PDF. Calibration and scope use the [[file:../C1560/audit.org][partial s
 :ADDED: [2026-12-13 Sun 22:15]
 :END:
 
-- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+- [X] Freeze the exact review revision. Follow =review-workflow.md= and use the
   context envelope and role prompts in =prompts/=. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+- [X] For a visual companion, use =notes/visual-proof-design.md= for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
 
@@ -68,9 +68,16 @@ previous PDF. Calibration and scope use the [[file:../C1560/audit.org][partial s
 :ADDED: [2026-12-13 Sun 22:15]
 :END:
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+
+All pre-export items above apply to =b14912952=. No visual
+companion or Lean claim is in scope. The visual item is discharged
+as inapplicable. The last item records the downstream verification
+once a local repository exists. The review record and
+[[file:brief.org][approval]] stay private.

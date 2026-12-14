@@ -1,0 +1,188 @@
+#+title: frobenius-avoidance · disposition of the manuscript reviews
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2732a-4836-723f-be70-8cb22e447cdc
+:ADDED: [2026-12-13 Sun 23:08]
+:END:
+
+Prepare the independent preprint for local export. Keep the
+[[file:brief.org][approved scope]]. All changes in the first round had one
+editorial budget, namely to make the opening as precise as
+the proofs and to give appropriate credit. Keep the main
+criterion, all its hypotheses, and the proof order. No new
+priority claim. The [[file:../C1559/disposition.org][technical read]] and [[file:../C1560/audit.org][bounded comparison]]
+are inputs, distinct from the six manuscript reads here.
+
+* Review population and evidence
+:PROPERTIES:
+:ID: org:01a2732a-4836-723f-be70-8cb17f1dbc9a
+:ADDED: [2026-12-13 Sun 23:08]
+:END:
+
+All six readers used independent isolated Astra xhigh CLI sessions.
+The first two read the assembled sources, output and evidence
+without the brief or other reports. Their calibrated successors
+saw the corresponding report, charter and examples. No referee
+dialogue or charter was shown to the blind readers. All six were
+model readers. They are not six independent human verifications.
+
+| Reader packet | Manifest SHA-256 | Prompt SHA-256 | Returned text SHA-256 |
+|---------------+------------------+----------------+-----------------------|
+| [[file:math-cold.md][math-cold]] | =db1bbea4058fbd83c81fe22a2806a467fc75c3163c620109877e4d1602715e36= | =a2009ec50af17da02d4ec51d7f0ce6af8d975d88d1d8b642c7f212a388cdf2e5= | =42c3752346396b49f7fb99beb094eea2580f960b582ab1fcbc02053e467b6c94= |
+| [[file:literary-cold.md][literary-cold]] | =07684e3642676918ec83626cb7ff61cac9ac6a2e5f938d12cd7dd86d5652687b= | =028e92ed8a089e71aad0f0dc2330ab70fe466f5beecf3ebc33367b4e16a48e0f= | =6de91af6e8f7bef2167270165602086f64e1737523a7cda414aabcdd85a95816= |
+| [[file:math-calibrated.md][math-calibrated]] | =726609b8253d6a486172fceb36f70b74d8f1fdf8dd046f40e0d727e4720d1cfb= | =4f305ee36d0f03f5559fbc3e400e5e614e31178329ada45843b2ad2f616daf19= | =edd50e29804a06ad54a44921a0a9574b4d41224480de8068b3195a7e56b6d460= |
+| [[file:literary-calibrated.md][literary-calibrated]] | =2ddf7f8326b0b178f27469b046ee27d478db782f32dce82ddddc064779087b5e= | =80cf241510f583f798105ad419c1eabd8de3b210da569ec8ae4dbe4145b9b8a9= | =45337a45b15f05625ba958c94e037cd9eace7d943e018c22ef5a17f70ad09adc= |
+| [[file:specialist-comparison.md][specialist-comparison]] | =0783d277c088af38afd4a1648d3152d616999777d71609130af7b7f68f69c2df= | =50dbbac09c99974dc1e670916fafe6ba3f030f63ed4505e2e099e9b0bde64b52= | =d367a3500337940c87d4314af90a2544f0467b5aa3731ee70f1059a41065b828= |
+| [[file:adjacent-comparison.md][adjacent-comparison]] | =d7299345427240f517ce87818ac51c8e9ae7317a7b008f06e7717db38c764154= | =f56556b3eb01bfb8bf1aeb06c70a98d7e16ac415a5a52b1a3111630b544ca9f4= | =708302e6618de51a53503fa77497b9754c63262d585987995f5f321d4a8b6e9d= |
+
+The linked private Markdown copies normalize trailing whitespace.
+The raw hashes identify the captured returns before normalization.
+The first four packets use the assembly at
+=a7410686b181cbf5a26902fcacd3b7d35401ea75=, PDF
+=a8b16fd567459ba4a5d3f38dff8c2bd540b4b83e833c952aae5f94d23f9edd5a=.
+The first revision is =ae9626ca3b548fc9b449dcb37ce156b0f6e31eb9=,
+PDF =02275fcea653a16301cbba38cbcba6f56c383a678326ffb1715628ea692b3f86=.
+The specialist saw old A, revised B. The adjacent reader saw
+revised A, old B. Both chose the revision and requested the
+same small relocation.
+
+Both cold reads inferred the specialist problem, the role of a
+single actual cycle, the paired normal-basis construction and the
+secondary supercuspidal application. Both advised minor revision.
+The calibrated reads agree on the audience. The specialist
+checks extend through the exceptional cases and the attribution,
+with the foundational correspondence and sign theorems imported.
+The adjacent reader could use the theorem more readily with
+the revised quantifiers and the two sign conventions explicit.
+The sampled computations described by the readers do not enter
+any proof.
+
+* Issue record
+:PROPERTIES:
+:ID: org:01a2732a-4836-723f-be70-8cb04a5c93cb
+:ADDED: [2026-12-13 Sun 23:08]
+:END:
+
+I took responsibility for every disposition and change below.
+Unless specified these apply to the first assembly. The mathematical
+and literary labels refer to the corresponding returns above.
+Retests refer to the independent comparisons and final inspection.
+
+1. Q1, substantive, literary 1 and calibrated 1, first sentence
+   and README. A pointwise claim for just one entry set would
+   be different. Accepted. Require every finite entry set for
+   each fixed ratio set. The two blind readers confirmed this
+   interpretation. The unrestricted threshold is visible in both.
+2. Q2, substantive, literary 3 and calibrated 1, =thm:sums=.
+   Same quantifier hazard inside the equivalence. For example
+   the partition 1+1 can work with both lists empty, but fails
+   the universal entry test. Accepted. Enumerate two clauses.
+   The specialist independently checked the vacuous-list
+   counterexample and the common lift. The statement hash changed
+   only for the enumerated statement. No new mathematical inference.
+3. P1, substantive, literary 2 and calibrated 2, text after
+   =thm:criterion=. The cycles forced even are those of A.
+   A² can have odd cycles. Accepted. Identify the affine
+   return of A and the square, use products of scalars.
+   Confirmed by both comparisons and =lem:permutation=.
+4. E1, minor, mathematical M1 and literary 3, following
+   =cor:arbitrary=. At ℓ=7 the five-cycle forces precisely the
+   four nonidentity fifth roots within that cycle. Identity may
+   still be excluded. Accepted. Fix B_* before the incompatibility,
+   state both constructions explicitly. Both blind readers
+   independently asked for the original position. Restored it in
+   the final text and named f=1 and f=5. The README now defines
+   the entry exclusions and uses the same example.
+5. L1, minor, calibrated mathematical M2 and mathematical P1,
+   relation to earlier work. Unramifiedness concerns two different
+   extensions and the second statement requires supercuspidality.
+   Accepted. Give both hypotheses and the extra Bushnell–Henniart
+   §6.3 pinpoint. Specialist checked both against primary texts.
+6. L2, substantive, calibrated literary 3, same paragraph.
+   The odd-r construction by restriction already gives the stated
+   case when the additional ratios avoid R_ℓ(r). Accepted. Give
+   the full domain and distinguish the parameter and group answers.
+   Specialist verified the deduction and the ratio exclusions
+   against Peng A.2.2. Keep the proof in the application.
+7. G1, minor, literary 5, application. Accepted the calibrated
+   alternative. Distinguish symmetry on GL from the sign in (1)
+   before the correspondence. Keep the transport and both proofs.
+   Both readers endorsed. In the final proof the paragraph now
+   fits p. 9 and the collision example recalls e_ℓ(1)=ℓ.
+8. R1, preference, literary 4 and 6. Follow the calibrated advice.
+   Keep f explained after the theorem and leave short proof endings
+   in place. The definitions, criterion and return then occur in
+   that order. No need for another roadmap. The fallback partition
+   already appears in =cor:two= and the application gives 2+6.
+9. R2, minor, both comparisons. Accepted. Say at most two also
+   in the abstract and README, and describe decomposition inside
+   each inertia constituent. This covers n=2 and equal wild types
+   in different constituents. Verified against =lem:permutation=
+   and =cor:two=.
+
+* Final reading and source checks
+:PROPERTIES:
+:ID: org:01a2732a-4836-723f-be70-8caf83dfa250
+:ADDED: [2026-12-13 Sun 23:08]
+:END:
+
+Final authority =b149129527ccb2567b67379ed7c145de45d16edc=,
+PDF =c47fac097ddb17e64438c88e51ccdbba2c3553b983635fa6fe33a7e6d950210c=,
+ten pages. Counting alphabetic tokens after removing equations,
+tables, figures, labels, citations, macros and the disclosure,
+the three bodies have 3845, 3872, 3867 words under the same
+estimator. No length exception. The abstract opens with the
+universal entry scope, then the criterion and construction,
+then the one-ratio corollary. The body separates obstruction,
+attainment, advance choices and summation before applying these
+to GL. Kept the cyclic polynomial, simultaneous index selection,
+reciprocal variation, and final collision example. The opening
+example follows the threshold, the proof of the obstruction
+starts on p. 3, the application on p. 9, the corollary and
+references finish on p. 10. No floating elements or visual
+companion. Render review used both readers' comparisons and
+the final ten-page sheet. No section or table stranded.
+
+Additional source for the correspondence, partial read only.
+Peter Scholze, [[https://arxiv.org/abs/1010.1540v1][arXiv:1010.1540v1]], SHA-256
+=06201ae7708dd7f1dcaef13301b213c74b257844ad0541e0d4e2626346cd1c3b=.
+Checked lines 103–148, 309–376, 397–438 and 2431–2477 in the
+cache extract, in particular Theorems 1.2, 2.7 and 14.1,
+and Definitions 2.1–2.2. The test uses the ordinary σ,
+with transport from the defining trace. The specialist checked
+the normalization independently. The other four primary texts
+and the limits of the comparison are recorded in the
+[[file:../C1560/audit.org][source register]]. No absence claim or verification of the
+foundational proofs follows from this audit.
+
+All twelve marked statements, references and dependencies checked by
+=python3 papers/frobenius-avoidance/verification/check-claims.py=.
+The declared imports belong to =cor:peng=. No Lean or computational
+proof claim. The release check rebuilt a byte-identical PDF from
+a clean temporary directory. Checked title, license, attribution,
+the opening links, public paths and repository name. Both disclosure
+blocks compare identically with sym5-griffiths-density. See
+[[file:checklist.org][export checks]] for the downstream result.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2732a-4835-715a-90ba-41424d28be24
+:ADDED: [2026-12-13 Sun 23:08]
+:END:
+
+The two readings that fail pointwise were the only genuine
+ambiguity. Settled. In degree eight with q=3, ℓ=5, the adjacent
+reader's observation can be checked directly. Take f=1, L=2
+in the tower, lift the unshifted φ and allow an empty entry set.
+Its square acts diagonally through characters of 3-power order,
+so no ratio is −1. Requiring B_* changes the answer. This
+explains why even a single forbidden ratio needs the universal
+entry quantifier. The manuscript already gives the sharp B_*
+example and the two summands. Keep this countercheck here.
+
+No other unresolved mathematical discrepancy arose on this scope.
+Priority beyond the bounded screen remains unassessed. Global
+vanishing and the period construction belong solely to
+[[file:../C1554/index.org][C1554]].
