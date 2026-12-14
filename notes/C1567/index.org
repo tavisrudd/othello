@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1567
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants an in-place revision after C1554 verification, preserving the distinction between the Selmer basis and conditional analytic order.
@@ -10,10 +10,16 @@
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27577-2a2a-70e2-8e64-b9f60fb9b7cf
 :ADDED: [2026-12-14 Mon 09:51]
-:DEPENDS_ON: C1554
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1554 [2026-12-14 Mon 09:51]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- DEPENDS_ON C1554 → (none) [2026-12-14 Mon 09:52]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state TODO → STARTED [2026-12-14 Mon 09:52]
+  Note: Tavis requested export preparation now. C1554 completed the conditional argument audit. Verification of external inputs continues independently.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -28,7 +34,7 @@
 :END:
 
 Use [[file:../C1554/reading-order.org][C1554’s proof order]], [[file:../C1554/hypotheses.org][the hypothesis audit]] and [[file:../C1565/assessment.org][the decision to keep reconstruction in the paper]].
-Start from [[file:../C1562/index.org][the conditional revision]] and its [[file:../C1562/brief.org][editorial brief]].
+Start from [[file:../C1562/index.org][the conditional revision]] and [[file:brief.org][the revision brief]].
 
 * Scope and gate
 :PROPERTIES:

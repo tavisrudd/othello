@@ -1,0 +1,64 @@
+#+title: In-place revision · sym5-fano-selmer · editorial charter
+#+date: 2026-12-14
+
+Tavis Rudd. Baseline =f48f929603f4ac8f3122e9f8b5c9fc88d370c526=
+and local v0.7.0, =sym5_fano_selmer.pdf= SHA-256
+=7de09a1541a722a838d09429cc4e69271e89051d012f7b234cc88073d751303b=.
+The [[file:../C1562/brief.org][approved charter]], title, readers, single curve, conditional
+division and calibration carry forward. Tavis agreed to the
+in-place plan and asked to continue and get ready for export.
+This covers the shorter proofs within that scope and preparation
+of local artifacts. No external publication authorized. The
+[[file:../C1554/edge-to-reciprocity.org][conditional verification]] permits revision while the separate
+[[file:../C1554/hypotheses.org][external applicability audit]] remains open.
+
+* Question and proof order
+:PROPERTIES:
+:ID: org:01a27578-9a26-7790-a35b-672e74dce77d
+:ADDED: [2026-12-14 Mon 09:52]
+:END:
+
+Can explicit cycles explain an even-sign central zero for
+176c2? Arithmetic geometers familiar with the Bloch–Kato
+conjecture should see the unconditional basis at seven and
+the two conditional analytic routes immediately. For an adjacent
+reader explain why the single integral functional suffices.
+Retain the conventions and supporting evidence in the prior
+brief. Do not claim a family, priority, or an unconditional
+analytic order. Keep the computational supplement, all
+mandatory text, the algebraic proof and the independent
+numerical enclosures intact.
+
+Use [[file:../C1554/reading-order.org][the private reading order]]. For the direct alternative to
+Peng, start from the class at 29. Under nonvanishing obtain a
+definite period. Reconstruct the actual cohomology using the
+correct split orientation. Pull the odd incidence test through
+the arithmetic graph. Show that the detected inertia class
+survives the target quotient and global pairing. Return to
+the three nonzero twists and the derivative. Keep the exact
+packet, geometric, crystalline and period inputs visible.
+
+The main revision is =prop:integral-reciprocity= after
+=thm:actual-packet-comparison=. Use the integrated graph proof,
+the open-complement comparison and the finite trace argument.
+Replace the product degeneration and the moving monodromy
+classification. Leave the alternative finite diagram in
+private notes. Integrate one reconstruction proof per
+[[file:../C1565/assessment.org][the scope decision]]. No new standalone article.
+
+* Calibration and gate
+:PROPERTIES:
+:ID: org:01a27578-9a26-7790-a35b-672d2e5be678
+:ADDED: [2026-12-14 Mon 09:52]
+:END:
+
+Carry forward the three passage checks in the earlier brief.
+LTXZZ §5.11.5 now guides the placement of the single
+intersection number. Newton–Thorne §1, Definition 2.27 and
+Theorem 5.2 motivate naming the exact adjoint and testing
+the residual orbit separately, as in [[file:../C1554/fixed-inputs.org][the fixed check]].
+Calibration is provisional at the cited passages. The local
+checks do not establish priority. Keep the checks and reviews
+private. Review the assembled text independently, reconcile
+the decision with the public abstracts, and verify the
+protected text, clean build and export gate.
