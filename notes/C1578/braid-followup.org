@@ -1,0 +1,254 @@
+#+title: C1578 — Strand-deletion, braid and point-pushing source follow-up
+#+date: 2026-12-14
+
+* Dispositive source
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861fd1923018
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+Zero complete texts read in this follow-up. Four partial paper or
+correction reads and two partial online answers. Version discovery
+relied on public metadata. All priority judgments belong to
+[[file:audit.org][audit.org, B1–B4]], especially B2–B3. This note supplies the
+evidence for those rows. It does not assign priority independently.
+
+On December 12, 2026 at 17:31:01 UTC Zenodo recorded the preprint
+[[https://doi.org/10.5281/zenodo.25124246][The level-four containment question for strand-deletion subgroups]]
+by Martino Lupini (L). All four OpenAlex searches below returned the
+concept record W7250731391, DOI 10.5281/zenodo.25124245. The deposited
+version DOI ends in 246. The author’s title page also says December 12.
+
+- L, Theorem 1.1, both parities n ≥ 5. For every 2 ≤ k ≤ n the same
+  element ρ(σ₂⁴) lies in Γ_n[4] outside ρ(K_{n,k}). Its intersection
+  statement is that ρ(K_{n,k}) ∩ Γ_n[4] has finite index in Γ_n[4].
+  This distinction matters for k=2, where the entire image need not lie
+  in Γ_n[4]. Section 2 writes the single-meridian conjugates modulo
+  eight. At level four the reduced increment must carry the kernel of
+  the first nilpotent into its image, which the second generator violates.
+- For k ≥ 3, L gives inclusion of the image in Γ_n[2^(k−1)] and
+  noninclusion in Γ_n[2^k]. This is the depth of a principal group
+  *containing* the image. B2's least level asks for a principal group
+  *contained in* the image. The author explicitly leaves the index
+  and actual subgroup uncomputed in the paragraph following Theorem
+  1.1. That paragraph also leaves the infinite-index prediction open
+  for n=4. These are statements about L’s scope. See B2–B4 for the
+  outcome of the comparison.
+- L’s introduction attributes the depth calculation to a Magnus
+  expansion with a variable for each deleted puncture, with attainment
+  by iterated commutators. Its finite-index route uses the normal
+  subgroup theorem in odd degree and the symplectic quotient followed
+  by a unipotent-kernel argument in even degree. This description
+  is from L’s roadmap, not an independent check of those two proofs.
+
+* Source and version register
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861e1c216e55
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+PDF access by shared litcache and Poppler text. Depth is local to this
+follow-up. In particular the main audit read the corrections separately.
+
+| Ref | Cache key | Version | Read depth | Passages relied on | SHA-256 |
+|-----+-----------+---------+------------+-------------------+---------|
+| L | 10.5281/zenodo.25124246 | deposited preprint 2026-12-12 | partial | abstract, §1 correction history, Thm 1.1, discussion and proof roadmap, §2 deletion and mod-eight argument | 7f043f4fc2e74dfb28ed55a7db211ca0af7f715628707c9b6899cf0e422a2b2e |
+| B | arXiv:1410.7416 | v3 2021-04-21 | partial | title page and appended erratum p. 1, proof scope and question | dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f |
+| M | 10.1515/crelle-2023-0093 | author-hosted corrigendum, source M of audit.org | partial | question and expectations for k ≥ 2, pp. 1–2 | ca5ca1bd65e1ede8f86ae843291639cf71a0644102ab6ebe0ac8c4912a20e185 |
+| Y | arXiv:1703.10917 | v5 2021-10-21 | partial | Thms 1.1–2 hypotheses and first conclusions, §3 Prop 3.1 | 2d0b44452dbcb7064dd1dc0e979454a146b5cd62e65fdf20b9e7a487812b988e |
+
+B and M ask the containment question. The correction distinguishes
+an image of an intersection from the intersection of images. Y’s
+transvection proposition concerns topologically generated groups
+over ℓ-adic integers with a prescribed set of classes. A closure
+calculation alone does not establish a discrete inclusion.
+
+- Journal correction DOI 10.1515/crelle-2023-0093. Read depth
+  =abstract/metadata only= for the published version. Crossref
+  GET https://api.crossref.org/works/10.1515/crelle-2023-0093
+  gives online publication 2024-01-02. The PDF, XML and HTML paths
+  https://www.degruyter.com/document/doi/10.1515/crelle-2023-0093/{pdf,xml,html}
+  redirected to degruyterbrill.com and returned HTTP 202 with empty
+  bodies. No comparison with the journal text was possible here.
+- MathOverflow answers to question 105048, read depth =partial= for
+  each. Margalit 105094 and Agol 105059, opening paragraphs via Stack
+  Exchange API, last activity 2012-08-20 on both. They discuss a single
+  point-pushing image. No manuscript PDF associated with the responses.
+
+* Version checks after the hit
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861d2059a770
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+All queries on 2026-12-14. Public record metadata, read depth
+=abstract/metadata only= except for the PDF register above.
+
+- GET https://zenodo.org/api/records/25124245 resolved to record
+  25124246. GET https://zenodo.org/api/records/25124246/versions
+  returned total 1 and that record alone. The file
+  https://zenodo.org/api/records/25124246/files/burau-strand-deletion.pdf/content
+  matched the record’s checksum md5:0c81f477754f919700e7c49e5b2f7bb4.
+- The linked https://github.com/eulogica/burau-strand-deletion and
+  https://api.github.com/repos/eulogica/burau-strand-deletion returned
+  404, also the latter with /contents/, /branches and /commits?per_page=12.
+  The raw main/README.md URL returned 404. Public access unavailable.
+  GET https://api.github.com/users/eulogica and
+  https://api.github.com/users/eulogica/repos?per_page=100&sort=updated
+  reported seven public repositories, all seven names inspected.
+  GET https://api.github.com/search/repositories?q=burau-strand-deletion
+  returned total_count 0. This cannot settle private or renamed revisions.
+- GET https://zenodo.org/api/records using size=20, pages 1–2,
+  q value below. The 33 distinct record IDs and titles gave one hit
+  (L) under case-insensitive title matching with the second line.
+#+begin_example
+creators.orcid:"0000-0003-1588-7057" AND created:[2026-12-12 TO 2026-12-15]
+braid|symplectic|congruence|brunnian|strand|monodromy
+#+end_example
+- A DataCite creator query returned zero despite L, hence excluded
+  as a coverage gap. GET https://api.datacite.org/dois with
+  page[size]=100 and query
+#+begin_example
+creators.nameIdentifiers.nameIdentifier:"https://orcid.org/0000-0003-1588-7057" AND created:[2026-12-12 TO 2026-12-15]
+#+end_example
+- GET https://api.crossref.org/works with rows=10, select=title,DOI,
+  query.bibliographic="The level-four containment question for strand-deletion subgroups".
+  Inspected the ten titles for a version of L. None was an exact
+  title match. This is a relevance-ranked sample only.
+
+* Topical screens
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861c301e0572
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+The discriminator for all screens was a statement about the Burau
+image at −1 of several strand-deletion kernels intersected, the
+Brunnian image, level or index of a pure-braid meridian subgroup,
+or a revised correction. I looked for n=4 and an explicit least
+contained level as well as the obstruction itself. No conclusion here
+uses enumeration of a citing set. The separate pinned citation checks
+are in =audit.org=.
+
+** arXiv, OpenAlex and zbMATH Open
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861b89147f1a
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+GET https://export.arxiv.org/api/query, literal search_query values
+prefixed with hit counts. max_results=100 for the first four, 25 for
+the last. An identifier lookup id_list=1410.7416,1703.10917 returned
+B v3 and Y v5 as the current arXiv records.
+
+#+begin_example
+27 (all:"braid groups" AND (all:"congruence subgroups" OR all:"symplectic representation" OR all:"symplectic image"))
+10 (all:"Brunnian braids" OR all:"Brunnian braid" OR (all:"point pushing" AND all:"hyperelliptic"))
+5 ((all:"Burau" OR all:"pure braid") AND (all:"level two" OR all:"level four" OR all:"modulo 8" OR all:"level sixteen" OR all:"deletion" OR all:"hyperelliptic monodromy"))
+6 ((all:"hyperelliptic curves" OR all:"hyperelliptic Jacobians") AND (all:"2-adic image" OR all:"division fields" OR all:"2-adic Galois"))
+0 ((au:"Martino Lupini" AND (all:"braid" OR all:"Burau")) OR all:"strand-deletion subgroups")
+#+end_example
+
+GET https://api.openalex.org/works with per_page=100 and
+select=id,title,doi,publication_date,abstract_inverted_index.
+Counts and literal search values follow.
+
+#+begin_example
+31 "level four braid group" AND ("push" OR "Brunnian" OR "Burau")
+27 "pure braid group" AND "point pushing" AND "symplectic"
+13 "Burau" AND "Brunnian" AND ("symplectic" OR "congruence")
+7 "Theorem 5.1" AND "point-pushing" AND "level four"
+#+end_example
+
+GET https://api.zbmath.org/v1/document/_search, page=0,
+results_per_page=100. Counts and literal search_string values follow.
+
+#+begin_example
+18 "Brunnian braids"
+8 "Burau representation" & "symplectic"
+32 "congruence subgroups" & "braid groups"
+#+end_example
+
+Within-service deduplication by ID. Both Python regular expressions
+below required, case insensitive, over title plus abstract or, for
+zbMATH, title plus keywords. All retained titles inspected.
+
+#+begin_example
+brunnian|strand.delet|point.push|level four braid|hyperelliptic|braid group
+burau|symplectic|congruence|level.four|meridian|2.adic|monodromy|modulo (8|16)
+#+end_example
+
+| Service | Distinct IDs | Missing second field | Retained |
+|---------+--------------+----------------------+----------|
+| arXiv | 45 | 0 | 33 |
+| OpenAlex | 59 | 7 | 22 |
+| zbMATH | 55 | 15 | 20 |
+
+** Additional repository and forum checks
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861a2539ab6a
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+GET https://zenodo.org/api/records with q, size=20. GET
+https://api.datacite.org/dois with query, page[size]=50. Exact strings
+below prefixed by Zenodo and DataCite totals respectively. Requests
+for 50 Zenodo records failed with HTTP 400, so only the successful
+20-record responses count. Deduplicating each service by ID gave
+3 and 15 records respectively. All titles inspected.
+
+#+begin_example
+1 3 "strand-deletion"
+1 2 "Brunnian" AND "Burau"
+1 5 "Burau" AND "level" AND "Brendle"
+2 8 "symplectic" AND "meridian" AND "congruence" AND "braid"
+1 4 "point-pushing" AND "Burau"
+1 2 "Lupini" AND "braid"
+#+end_example
+
+GET https://api.stackexchange.com/2.3/questions/105048/answers
+with site=mathoverflow and filter=withbody returned the two answers
+above. GET https://api.stackexchange.com/2.3/search/advanced with
+site=mathoverflow, q=Brunnian, filter=withbody and pagesize=100
+returned 14 questions. Neither response had more pages. Body screen
+with case-insensitive =burau|symplectic|congruence|point.push|brendle|lupini=
+gave zero hits on the 14 questions.
+
+** Web discovery
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-8619cdaeeba7
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+Counts of returned entries, including duplicates. Inspected displayed
+titles for the discriminator above and followed the author correction
+and journal leads. Numbers are scoped to these responses.
+
+#+begin_example
+3 "correct for k" "Brunnian" "containment" Brendle Margalit theorem
+0 "the level four braid group" "corrigendum" site:degruyterbrill.com 0093
+7 "The level four braid group" Brendle Margalit "erratum" site:maths.gla.ac.uk OR site:margalit.droppages.net
+3 "point-pushing subgroup" "Burau" "mod 4" braid hyperelliptic Torelli image congruence
+4 "Corrigendum to: The level four braid group" "10.1515" volume pages
+0 "Yelton" "transvections" "level" "Brunnian" hyperelliptic 2-adic braid inertia subgroup pure braid
+12 "symplectic images" "pure braid" normal generators meridians graph braid quotient forgetful map branch points
+12 "pure braid groups" "congruence subgroup" "forgetful map" symplectic representation normal closure half-twists hyperelliptic monodromy
+3 "strand-deletion subgroups" "Lupini" n = 4 Brunnian answer Burau symplectic
+2 "burau-strand-deletion" site:github.com OR site:lupini.org OR site:zenodo.org
+18 "Brunnian" "level-four" braid 4 strands Lupini finite index exact image symplectic transvection 16
+11 "rho" Brunnian subgroup "Burau" "four-strand" modulo 16 hyperelliptic pure braids
+#+end_example
+
+* Gaps and scope
+:PROPERTIES:
+:ID: org:01a275f8-ff52-703f-8bba-861867225127
+:ADDED: [2026-12-14 Mon 12:13]
+:END:
+
+MathSciNet NOT COVERED (institutional authentication). Google Scholar
+NOT COVERED (automated-access restrictions). The journal body and linked
+source repository remain unverified. Index lag and unread text can hide
+a result even when all titles are available. This targeted braid-side
+check does not assess the independent symplectic normal-closure
+literature. No public surface was changed. See [[file:audit.org][the B rows]]
+for the status of all conclusions.
