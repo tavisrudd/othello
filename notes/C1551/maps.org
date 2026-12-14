@@ -1,0 +1,196 @@
+#+title: C1551 · Certifying any number of simultaneous purchase losses
+#+date: 2026-12-13
+
+Private hand proof for [[file:index.org][C1551]]. Use [[file:../C1550/ledger.org][the literature comparison]]
+for context only. No novelty, hardware or runtime measurement claim.
+This replaces the single-loss limitation of the rank algorithm.
+The [[file:../C1514/frontier.org][smaller boundary sweep]] still has its own advantages.
+
+* Claim
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-5899edc89cf2
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+Given $m$ indexed purchases in a rank-$r$ space over a finite
+field of size $q$, return a cheapest spanning selection surviving
+every loss of at most $k$ vulnerable purchases. Safe purchases
+never fail. Prices are nonnegative integers. Let $b\ge1$ bound
+the dimension of a vulnerable purchase. Safe dimensions may
+reach $r$. After input reduction the deterministic operation
+bound for $r,k\ge1$ is
+\[
+            m\,2^{O(kr(\log(r+1)+b\log q))}.
+\]
+Count field and indexing operations, including polynomial
+overheads, with price arithmetic separate. Use standard field
+encodings with arithmetic polynomial in $\log q$. Cap $b$ at
+$r$, discard zero offers, and order bases once per offer.
+Rank zero is trivial. The no-failure case can use the ordinary
+rank sweep below. Neither safe purchases nor arbitrary block
+dimensions permit assuming that a cheapest basis pays per row.
+
+** Short optimum
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-5898e1c6e2dc
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+Peel at most $k+1$ disjoint batches from any feasible list.
+Each batch consists of at most $r$ whole purchases spanning
+the remainder at the start of that round. Stop on exhaustion.
+After any allowed deletion, either all purchases were retained
+or some whole batch is untouched. That batch spans every omitted
+purchase. Thus the retained survivors span the original survivors.
+Take $N=(k+1)r$ as a length cap. This is the block version of
+the sparsification used in the comparison. It does not assume
+the surviving basis was chosen in advance.
+
+* A relation test with finite labels
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-58979d824ee3
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+For every bought block use its fixed basis as columns of $W_i$
+and assign a matrix $G_i$ with $h$ columns and one row for each
+basis vector. Demand
+\[
+                 \sum_i W_iG_i=0
+\]
+and full row rank of the vertical stack of the $G_i$ on any
+at most $k$ vulnerable indices. Check ordinary full purchased
+rank separately. To recover after a loss, prescribe arbitrary
+coefficients on the lost coordinates. Surjectivity of the stack
+realizes them on a common input. The zero sum replaces the
+whole lost combination by the surviving purchases.
+
+Conversely take the full relation kernel of the concatenated
+bought bases. Its coordinate projection onto every such stack
+of coordinates is onto, by the same cancellation argument. It
+suffices to choose $h$ relations preserving all these surjections.
+It is enough to test subsets of size $\min(k,v)$ for $v$ vulnerable
+purchases, since every smaller stack is part of one of them.
+
+As a first proof take independent uniform relations. A nonzero
+form on the target of a stack vanishes on all $h$ images with
+probability $q^{-h}$. There are at most
+$\binom Nk q^{kb}$ tests. For fewer than $k$ vulnerable blocks
+there is just one subset. Thus logarithmically many columns in
+$r$ suffice at fixed $q,b,k$. Enumerating all the $G_i$ and
+keeping the vulnerable history would cost up to $q^{Nbh}$.
+The next step avoids that factor.
+
+* Sol's compression by one polynomial evaluation
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-58960fbc8652
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+Put $L=Nb$ and choose the least positive $h$ with
+\[
+                    q^h>L\binom Nk q^{kb}.
+\]
+This satisfies $h=O(k(b+\log_q(r+1)))$, since
+$\binom Nk\le(eN/k)^k\le(2er)^k$ and
+$\log_q((k+1)rb)=O(k+\log_q(r+1))$.
+Identify extension elements with $h$ coordinates in a fixed
+basis over the input field. A deterministic construction may
+try monic degree-$h$ polynomials and test divisibility by monic
+polynomials of degrees one through $\lfloor h/2\rfloor$.
+An irreducible exists and $q^{O(h)}$ operations suffice.
+
+Fix a short optimum in the existence proof. Take a basis of its
+safe span from safe columns, then extend to a basis of $V$ using
+vulnerable columns. Number all vulnerable basis columns of the
+purchases in purchase order, starting at zero, including pivot
+columns. Give each nonpivot vulnerable column $j$ the free
+coefficient $X^j$. Give free safe columns zero. Solve for the
+pivot coefficients over the base field, coefficient by coefficient,
+so the entire vector is a polynomial relation of degree below $L$.
+
+Every nonzero base-field linear form on a permitted lost stack
+gives a nonzero polynomial on this relation. Indeed, projecting
+the relation kernel onto the vulnerable coordinates gives
+precisely the kernel of addition modulo the bought safe span.
+It is parametrized freely by the nonpivot vulnerable coordinates,
+since the vulnerable pivots form a basis modulo that span.
+Safe nonpivot variables therefore need not occur. The form is
+nonzero on this parametrization by surjectivity. Distinct monomials
+on free coordinates prevent identity cancellation.
+
+The total number of extension-field roots to avoid is strictly
+less than $q^h$ by the choice above. At some common evaluation
+$x$ every test is nonzero. Expand each coefficient in the fixed
+field basis to obtain its row of $G_i$. A stack is now independent
+*over the base field*, precisely because no nonzero base-field
+linear form vanishes on it. One evaluation gives many relation
+columns. It is not a rank-one test over the extension.
+
+* Deterministic search
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-589549dac95f
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+Run one sweep for each $x\in\mathbb F_{q^h}$. The state contains
+
+- the number of purchases so far and the sequence of vulnerable
+  dimensions in purchase order,
+- at most $r$ exceptional vulnerable column ordinals and their
+  assigned $h$-tuples,
+- the running matrix sum $D=\sum W_iG_i$ and the current
+  independent row count for the ordinary rank test.
+
+All other vulnerable rows are regenerated from $x^j$. Record
+the zeroth power as one, including at zero. Safe matrices never
+enter the stack tests and need no stored history. A skip leaves
+the state unchanged. On buying a vulnerable block append its
+dimension and choose which of its columns get arbitrary exceptional
+values, respecting the budget. For a safe purchase try all its
+matrices, at most $q^{rh}$. Add the matrix contribution once and
+pay once. The exceptions need not be certified pivots. Soundness
+uses only the terminal tests. Pivots prove completeness.
+
+For the ordinary rank condition append any subset of the purchased
+basis preserving independence, including the empty subset. For
+each state keep a price-ordered independent family of their
+exterior products, exactly as in [[file:../../papers/surviving-block-loss/selection.tex][the reference sweep]]. Every
+future stack test depends only on the regenerable history and
+the future choices. Every future matrix sum depends only on $D$
+and the updates. Thus wedging with a successful suffix proves
+the usual no-more-expensive replacement, even when the earlier
+purchases have changed. No old row is read by the stack test.
+At the end require row count $r$, $D=0$ and the stack tests.
+Both directions now follow from the existence proof and the
+cancellation argument. A predecessor chain recovers purchases.
+Cost-filtered replay must cover every seed and every legal update.
+
+There are at most $(N+1)(b+1)^N$ count and dimension histories,
+$(1+Lq^h)^r$ descriptions of exceptions, $q^{rh}$ sums and
+$2^r$ exterior labels per fixed remaining state summed over row
+counts. The seed loop, the at most $2^b q^{bh}$ vulnerable
+choices or $q^{rh}$ safe choices, the independent subsets,
+naive dense elimination, sorting and the final $\binom Nk$
+stack checks times polynomial arithmetic all fit the claim.
+Sort layer keys without using the input index as a state variable.
+The cost of reading raw bases, binary prices and witness output
+is separate. The argument does not enumerate subsets of the
+input purchase indices as states.
+
+* Two distinctions for review
+:PROPERTIES:
+:ID: org:01a271ef-4e56-710e-b47e-5894ede7561f
+:ADDED: [2026-12-13 Sun 17:23]
+:END:
+
+- If $k=2$, two equal singleton purchases span and survive one
+  deletion, but fail after both. Nonzero coefficient rows alone
+  allow two opposite equal-length rows adding to zero. Their
+  joint test fails as required. The local pair test is a separate
+  way to implement this without the full history.
+- The field factor matters. The result gives a fixed-field
+  improvement in rank dependence even for arbitrary fixed budgets,
+  and is linear in $k$ in the displayed exponent. It is not
+  a field-independent operation bound. Compare like with like
+  before making any speed claim.
