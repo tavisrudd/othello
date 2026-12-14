@@ -55,3 +55,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 [[file:graph/report.org][Measured direct half-trace]] · [[file:geometry/report.org][Geometry and tensor checks]] · [[file:twists/report.org][Twist field ranking]].
 
 [[file:field.org][Admissibility over the selected CM field]] · [[file:values/report.org][Companion values and conditional order two]].
+
+[[file:wild.org][Local factors and signs]] · [[file:local-transfer.org][Automorphic normalization]] · [[file:null/report.org][176c2 zero and positive controls]].

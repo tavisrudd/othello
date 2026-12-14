@@ -1,0 +1,80 @@
+#+title: C1555 · From the four local calculations to the analytic data
+#+date: 2026-12-13
+
+* Match at every place
+:PROPERTIES:
+:ID: org:01a27251-bea7-72d4-9368-f1641dc49d1c
+:ADDED: [2026-12-13 Sun 19:11]
+:END:
+
+Take the four curves and notation of [[file:wild.org][the local calculation]].
+All have multiplicative reduction at 29, hence nonintegral j
+and no complex multiplication. Their weight-two modular
+representations are regular algebraic cuspidal with trivial
+central character. Apply Newton–Thorne II, Theorem A, to
+each individually. The introduction defines the lifting at
+every place. In particular the theorem includes supercuspidal
+places. No comparison of Euler products only outside 2 and 3
+would be sufficient here.
+
+Here are the imports and normalizations. Use modularity over
+Q, the identification of the weight-two Galois representation
+with elliptic first cohomology (geometric Frobenius convention)
+and GL₂ local–global compatibility as stated on p.4 of
+Newton–Thorne II. For each finite p take an auxiliary coefficient
+prime different from p. Write D for the Frobenius-semisimplified
+Weil–Deligne parameter of first cohomology. Then
+$D=\mathrm{rec}_2(\pi_p)\otimes|\cdot|^{-1/2}$.
+Consequently
+\[
+ \mathrm{rec}_6((\mathrm{Sym}^5\pi)_p)\otimes|\cdot|^{-5/2}
+ =\mathrm{Sym}^5D.
+\]
+The equality includes monodromy. At 29 in particular one
+takes the kernel of the induced nilpotent, not all six
+inertia-fixed vectors of the semisimplified Weil action.
+This yields $L_p(s-5/2,\mathrm{Sym}^5\pi)$ in arithmetic
+variable s. Positive unramified rescaling changes neither
+conductor nor epsilon phase. Use standard local Langlands
+compatibility of L- and epsilon factors, with the standard
+global additive character.
+
+At infinity the pairs of weights 5,3,1 give respectively
+$\Gamma_{\mathbf C}(s)$, $\Gamma_{\mathbf C}(s-1)$ and
+$\Gamma_{\mathbf C}(s-2)$, hence the real shifts
+−2,−1,−1,0,0,1. Thus the [[file:wild.org][four tables of local data]]
+give the completed automorphic functions with sign +1.
+Apply the standard cuspidal GL₆ functional equation,
+entireness and vertical strip bounds with Stirling decay
+for the contour shifts. In particular this supplies the
+local identification in [[file:../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::88][sym5-fano-second-fibre H3]]
+under the stated standard imports. It does not verify H2
+or any interval computation.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27251-bea7-72d4-9368-f163b83d5ea9
+:ADDED: [2026-12-13 Sun 19:11]
+:END:
+
+The two apparently unrelated conductor drops are explained
+by the same order-three inertia calculation. There is also
+a shorter Λ5 check. In the notation of wild.org, a rational
+residue Frobenius on U squares to a scalar and inverts the
+order-three inertia. After any residue degree, a lift is
+therefore, projectively, a rotation of order dividing three
+or a reflection of order two. Scalar twists disappear.
+This persists in the symmetric fifth and after reduction
+at 89. Over the local fields in [[file:field.org][the selected F]], the
+residue sizes have orders 11 at 2 and 88 or 44 at 3 modulo
+89. None can occur as an eigenvalue ratio. Inertia has
+order dividing six. Apply the [[file:rigidity.org][first nonzero layer argument]]
+after killing inertia without changing residue size.
+This avoids a supersingular trace classification on this fibre.
+
+Partial source check. [[https://arxiv.org/pdf/2009.07180v2][Newton–Thorne II v2]], SHA-256
+0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf,
+extract 17–58, 172–216, 1564–1581. The local calculation was
+independently checked against the two integral changes of
+variables, the inertia characters and the dual-pair signs.
+No independent proof of the imported automorphy theorems.
