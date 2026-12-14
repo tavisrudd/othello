@@ -2,6 +2,10 @@
 #+date: 2026-12-14
 
 * Decision
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-20261e054ab5
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 I read one of the three internal sources in full and two in part.
 Fold the proof into the next revision of =sym5-fano-selmer= if it
@@ -17,6 +21,10 @@ This is an internal comparison. It makes no literature or priority
 claim.
 
 * What follows from what
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-20254b815a23
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 - [A] is an algebraic group statement. There is a common cocharacter
   with matching, distinct weights. The target is irreducible, or
@@ -45,6 +53,10 @@ requires the extra argument below. The literal Galois statements
 in [B] and [C] do not subsume [A]'s algebraic scope.
 
 * A single element suffices
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-20247e52aa42
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Here and below the deductions and examples are my own. Work over
 an algebraically closed field of characteristic zero. Let an arbitrary
@@ -56,6 +68,10 @@ every \(g\). Suppose there is an element \(h\) on which \(W\) has
 of unity. If \(D\) is irreducible, then \(W\simeq D\).
 
 ** How [C] produces the element
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-20236e5102af
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Take the open subgroup on which a stable lattice in \(W\) is fixed
 modulo \(\ell^2\). If no element there has simple spectrum, the
@@ -71,6 +87,10 @@ group by the logarithm. This works also at two. The target needs
 no Hodge theory.
 
 ** Immediate deduction from [A]
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-20224e02f299
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Pass to semisimplifications. The eigenvalues \(\lambda_i\) of \(h\)
 are the same on both spaces by the dimension hypothesis. Replace
@@ -94,6 +114,10 @@ characteristic polynomials. Apply [A]. An irreducible
 semisimplification leaves no extension ambiguity.
 
 ** Direct proof without algebraic groups or interpolation
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-2021aca26178
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Continue with the same eigenbases and replace \(W\) provisionally
 by its semisimplification. Let \(J\) be the normal subgroup generated
@@ -153,6 +177,10 @@ line minimizing some separating degree map. The other orbits are
 where loss of multiplicity information can matter.
 
 * A boundary for one additional character
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-202060c8fd7e
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Let \(W\) be semisimple and \(D=R\oplus\chi\) with \(R\) irreducible
 of dimension \(r\ge2\). Keep the spectral and regular-element
@@ -185,6 +213,10 @@ test gives \(r\ge d+(a-1)\varphi(d)\). At \(k=1\) it needs all
 before powering, one for each primitive root of order \(d\).
 
 ** Exact test on a cyclic family
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-201fcb04ff08
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 Let a cyclic group of order \(r\) permute the \(r\) coordinates of
 the determinant-one diagonal torus in a single cycle. Form the
@@ -207,6 +239,10 @@ its character differs. The common cocharacter also verifies
 regularity directly.
 
 * Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-201e926def4b
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 - Settled. The regular-element argument removes the residual shape
   and interpolation from the abstract proof. For the old rank-six
@@ -222,6 +258,10 @@ regularity directly.
   standalone decision. No such inference follows from this comparison.
 
 * Access and read depth
+:PROPERTIES:
+:ID: org:01a27556-da16-7351-9278-201d80a17ad7
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
 
 All three requested items were accessible. The comparison used
 local files and tagged source blobs only. The hashes are SHA-256
@@ -243,6 +283,7 @@ ledger or publication surface was changed.
   SHA-256 =dcf84a95c4254c776c399db776470c1ca5c8b4844d9241e5476e955df41e2bea=.
 - [C] [[file:../C1554/discriminant.org][Recover multiplicities from the discriminant]].
   Read depth =full text=. Direct read of the entire internal
-  note dated 2026-12-14, lines 1–200, at repository commit
+  note dated 2026-12-14, lines 1–220 including the ledger
+  (closing lines checked in the synthesis), at repository commit
   =9dec69944cf8a322e58bbcc9eb6b38a1f3928364=.
   SHA-256 =9cbcfdab6e3d942abbcef99f37de8b277b5dded3b7157acdae6dd4b9cbf4b91a=.

@@ -1,0 +1,77 @@
+#+title: C1565 · Keep reconstruction in sym5-fano-selmer
+#+date: 2026-12-14
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a27556-d802-73b6-a634-76968f3c386a
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
+
+One of nine distinct source items was read in full, eight in part.
+The [[file:overlap.org][internal comparison]] records both tagged versions and the
+[[file:../C1554/discriminant.org][private proof]]. The [[file:literature.org][external comparison]] counts that same proof
+and six preprints. Use their registers for access, exact versions,
+read depths, hashes and limits. I checked the private proof through
+line 220 including the closing ledger. The reason for the decision
+is positive overlap within our own work. No external priority or
+absence claim follows.
+
+Keep one proof with the arithmetic application in the next revision
+of =sym5-fano-selmer=. No separate DOI. The independent question is
+attractive. Given only sets of eigenvalues, how do you recover
+multiplicity? But the new proof and the published lemma answer the
+same question in this application. A second publication would ask
+a reader to reconstruct the same comparison twice.
+
+* The implication that decides it
+:PROPERTIES:
+:ID: org:01a27556-d802-73b6-a634-76951a3c6448
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
+
+Use [A]–[C] of [[file:overlap.org][the comparison]]. This is our deduction.
+
+1. The virtual discriminant in [C] needs regular weights only on
+   the source. Apply it in a subgroup acting trivially modulo
+   \(\ell^2\) on a stable lattice. The resulting distinct roots
+   have torsion-free ratios. Equal dimension and containment give
+   the very same simple spectrum on the target.
+2. After semisimplifying, the powers of this element in the joint
+   closure supply a common cocharacter with distinct matching
+   weights, by the Vandermonde argument in the comparison. The
+   closure is reductive and containment is closed.
+3. Absolute irreducibility of the target now suffices by the
+   first case of [A], v0.6.0. It also removes any extension
+   ambiguity on the source. Both [B] and [C] give this
+   irreducibility. The variable rank in [C] therefore buys no
+   new arithmetic case over [A] with this short bridge.
+
+For an eventual edit, lead with the mismatch in the available data.
+Regular weights are on the cohomology side. Irreducibility is on
+the transfer side. Explain why one regular element links them.
+Keep the subsequent integral lattice argument separate. The
+[[file:overlap.org][exposed row proof]] is an alternative if it reads more cleanly.
+There is no reason to print both. Retain the external comparison
+for attribution if that proof is adopted.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27556-d802-73b6-a634-7694e27f501c
+:ADDED: [2026-12-14 Mon 09:15]
+:END:
+
+- Varying the rank and prime looked like an extension. The
+  preceding implication settles it. Nor does specializing the
+  residual shape strengthen the fixed-rank statement of v0.7.0.
+- A genuinely different test concerns a target with one extra
+  character. In the determinant-one torus with a cyclic shift
+  of its coordinates the comparison gives an exact obstruction.
+  At prime-power rank a quotient character of prime order hides
+  on every generating cycle. At other ranks two different prime
+  divisors of the scalar order prevent hiding. The arithmetic
+  block already has a separating scalar of order seven in rank
+  six. This example changes no conclusion there.
+- The higher prime-power bound is necessary only. Revisit separate
+  scope if a general classification or an independent application
+  needs the obstruction. No successor allocated. Both tests were
+  the requested scope comparison. No incidental discovery to log.
