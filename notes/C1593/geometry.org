@@ -1,0 +1,226 @@
+#+title: Exact survival by logical direction on cubical tori
+#+date: 2026-12-14
+
+* Independent check and scope
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab2796e8a139
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+The square-torus proof supplied by Tavis from ChatGPT passes the analytic
+checks below. The extension gives every logical direction in every dimension.
+This note addresses the mathematics only. Priority is a separate question.
+
+Let V encode a qubit stabilizer code, with projector Π. Translate each
+continuous path of products of one-qubit unitaries by the adjoint of its
+initial exact gate on the left. This preserves the operator norm of the
+compression, since the adjoint induces a logical unitary on the left.
+For a projective logical target P define
+\[
+ S(P)=\sup_{T}\min_t\|V^\dagger T(t)V\|_{\rm op}^2 .
+\]
+Paths start at the identity and end at any code-preserving product with
+logical action P up to phase. Thus we prescribe a logical difference and
+allow any physical representative. There are no permutations or recoveries.
+
+Put \(r(h)=2\lfloor(h-1)/2\rfloor+1\) and \(f(h)=2^{1-r(h)}\).
+The upper bound on S finds one time that works for every input. The
+matching path establishes optimality for the best surviving input at each
+time. Those quantifiers matter for even h.
+
+* A sufficient binary check-matrix criterion
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab261b7485ca
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+Let a CSS code have full logical Pauli basis \(Z_i,X_i\) in symplectic
+pairs, indexed by i. For each i suppose there is a rectangular array
+of distinct physical qubits with a rows and b columns, a,b at least 3,
+where the sizes can depend on i. Require the following.
+
+1. Each complete row of Z's implements \(Z_i\), with consistent signs.
+   Each complete column of X's implements \(X_i\), with consistent signs.
+2. Restrict the Z check matrix to the array's columns in the physical
+   qubit index. Its binary kernel consists exactly of masks constant down
+   each geometric column. The analogous kernel for the X check matrix
+   consists of masks constant along each geometric row.
+
+Only operators supported entirely in one array are tested in condition 2.
+The two kernel tests use masks of X and Z components respectively, so Y
+contributes to both. The condition allows many stabilizers in an array.
+
+Then every exact product acts logically as a Pauli up to phase. Assign
+weight b to \(Z_i\) and a to \(X_i\). Write a nonidentity target as a
+product of these generators with exponents in \(\{0,1\}\) up to phase.
+If h is the *largest* weight used, then
+\[
+                         S(P)=f(h).
+\]
+Consequently the unrestricted optimum for distinct logical endpoints is
+\(f(d)\), where d is the *smallest* assigned weight. This d is the code
+distance. A nontrivial logical Pauli anticommutes with some basis element
+and must meet every disjoint copy of that element. The number of copies
+is the assigned weight of the paired generator. A shortest generator
+attains the bound.
+
+** Compression and exact endpoints
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab25569bb658
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+Write \(R_j\) for row j's physical Z observable. For a product U set
+\[
+ a_j=\prod_{e\in R_j}\tfrac12\operatorname{Tr}
+           (Z U_e^\dagger Z U_e).
+\]
+These real numbers lie in [-1,1] and are continuous in the full product U.
+Equivalently each is the normalized full trace of \(R_j U^\dagger R_j U\).
+For every proper subset J of rows,
+\[
+ V^\dagger U^\dagger\Big(\prod_{j\in J}R_j\Big)UV
+     =\Big(\prod_{j\in J} a_j\Big) Z_i^{|J|}.
+\]
+Indeed all local factors on the selected rows are traceless. Every Pauli
+term therefore occupies every selected site. Anticommutation with any
+check kills the compression. A surviving X mask must be constant down
+each column, hence zero because one row is missing. Only the all-Z term
+remains. Exchanging X with Z and rows with columns gives the dual identity.
+
+For an exact U the singleton left side is unitary, so every coefficient
+has absolute value one. Thus U sends every logical basis generator to
+itself up to sign under conjugation. A Pauli realizes any prescribed
+pattern of signs by taking the corresponding paired generators.
+The residual operator commutes with the full logical matrix algebra,
+hence is scalar. On any site covered by an array, U even preserves both
+physical axes up to signs since each local absolute coefficient is at
+most one. There U is a one-qubit Pauli up to phase.
+
+** One common time
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab24eae799ce
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+Suppose the target uses a column X generator of maximal weight h.
+There are h rows and all their coefficients go from +1 to -1.
+For a maximal row Z generator use columns instead. Select r=r(h)
+representatives. The projector
+\[
+ R=\prod_{j=1}^r(I+R_j)/2+\prod_{j=1}^r(I-R_j)/2
+\]
+onto agreement contains the code, since all representatives restrict to
+the same observable and preserve the code. Its expansion has only even
+subsets. Since r is odd, every such subset omits at least one row of the
+array. Thus
+\[
+ V^\dagger U^\dagger\Pi UV\ \le\ V^\dagger U^\dagger R UV
+ =2^{-r}\left(\prod_j(1+a_j)+\prod_j(1-a_j)\right)I .
+\]
+At a zero of the sum of the selected coefficients, each product is at
+most one by arithmetic–geometric mean. This proves the upper bound.
+For even h one must justify the full-set term or omit a representative.
+The latter is already sharp.
+
+** An attaining path
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab23ea0ec012
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+For a generator of weight m, rotate simultaneously by
+\(\exp(i\theta A)\), with A the corresponding single-site Pauli, on
+its m sites from zero to \(\pi/2\). No nonempty proper submask commutes
+with every check by condition 2. Thus the compression is
+\[
+ \cos^m\theta\,I+i^m\sin^m\theta\,P_{\rm gen}.
+\]
+Its squared norm is \(x^m+(1-x)^m\) for m odd and
+\((x^{m/2}+(1-x)^{m/2})^2\) for m even, with \(x=\cos^2\theta\).
+Here each logical generator has both signs as eigenvalues. Convexity and
+symmetry give the minimum f(m) at x=1/2. Concatenate these paths one
+generator at a time, multiplying on the left by the accumulated exact
+product. Each segment keeps its original survival profile. Their minimum
+is f(h) since f is nonincreasing. In particular there is no extra cost
+for the number of logical components in the target.
+
+* Every cubical p-form toric code
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab220a9cfeac
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+Take the product of D periodic chains with side lengths \(L_j\ge3\),
+qubits on p-cells for \(1\le p<D\), X checks on coboundaries of
+(p−1)-cells and Z checks on boundaries of (p+1)-cells, over the binary
+field. For each p-element orientation I the p-cells of that orientation
+form one array. A cell has a base vertex, with an outgoing edge in each
+axis in I and a vertex in each remaining axis. Its row index is its
+coordinates outside I and its column index its coordinates in I. Hence
+\[
+                a_I=\prod_{j\notin I}L_j,\qquad
+                b_I=\prod_{j\in I}L_j.
+\]
+
+An X mask confined to this array commutes with every Z check exactly
+when constant down each column. Indeed a (p+1)-cell in directions
+\(I\cup\{j\}\) has exactly two facets of orientation I separated by
+one step in j. All other checks of Z type miss the array. The complementary
+coordinate grid is connected. Likewise a (p−1)-cell in directions
+\(I\setminus\{i\}\) has exactly two incident p-cells of orientation I
+one step apart in i. This gives precisely row constancy of Z masks.
+
+Complete Z rows agree logically. Two adjacent rows differ by the product
+of Z checks in the slab between them, with lateral faces cancelling in
+pairs by periodicity. For X columns differing by one step in i, multiply
+the X checks on the intervening (p−1)-cells in directions
+\(I\setminus\{i\}\), varying all complementary coordinates. Incidences
+of other orientations cancel in pairs. This gives consistent signs.
+A row and column meet once in a common orientation, and different
+orientations have disjoint qubits.
+
+For completeness these pairs exhaust the encoded qubits. The binary
+chain complex of one periodic chain splits into a zero-differential
+piece generated by one vertex and the sum of all edges, and contractible
+pairs. The edge boundary has image the even vertex masks by connectedness
+and kernel the constant edge masks. Choose preimages of an image basis
+to obtain the pairs. The cubical boundary is exactly the tensor-product
+differential. A summand containing a contractible pair contracts by
+mapping its lower basis element back to its upper one and the upper to
+zero on that factor. Cross terms in the homotopy equation cancel in
+characteristic two. Thus p-homology has dimension \(\binom Dp\).
+This is the number of logical qubits, since the check ranks are those
+of the two adjacent boundary maps. The exhibited pairs are independent
+by their intersection matrix, proving completeness.
+
+It follows that the exact unrestricted optimum is f(d) with
+\[
+ d=\min_{|I|=p}\min(a_I,b_I).
+\]
+For uniform side L this gives \(d=L^{\min(p,D-p)}\). The square p=1
+case recovers \(2^{1-L}\) for L odd and \(2^{2-L}\) for L even. Growing
+a single straight Pauli string there leaves just two defects before
+closure. A first nonidentity one-site Pauli always violates at least
+two checks, so the usual single-site Pauli energy barrier is two.
+
+* Mystery ledger, ej and tt
+:PROPERTIES:
+:ID: org:01a27669-1514-759b-bf2b-ab21d257ff7c
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+
+- Settled. Why parity survives the upper bound is visible in the same
+  phase that makes the two logical eigenamplitudes interfere for even m.
+  For even m the least surviving input on the matching segment can have
+  survival zero at the midpoint. The operator norm uses the other sign.
+- Settled. Distance controls the free-endpoint optimum while the largest
+  selected dual family controls a prescribed logical action. In three
+  dimensions with p=1 and equal sides, a logical Z string has survival
+  f(L), whereas any target containing an X membrane has survival
+  \(f(L^2)\). In four dimensions with p=2 every nonidentity target has
+  the latter survival.
+- Open outside this scope. Disjointness alone does not supply the
+  proper-subset calculation in this proof. A broader criterion would
+  need to control extra surviving Pauli terms. No necessity claim or
+  fixed physical endpoint optimization is used here.
