@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1560
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a quiet preprint plan. Compare each local claim with Peng and the representation theory literature before any priority language.
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -20,6 +20,10 @@
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-13 Sun 22:14]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 22:28]
+  Note: Compared the simultaneous criterion with Peng and related classifications. Partial reads and incomplete citation coverage. No priority claim.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -45,12 +49,19 @@ and the exact quantifiers of [[file:../C1554/local-avoidance.org][the general re
 Private research in notes/C1560. Follow [[file:../literature-audit-conventions.md][the audit conventions]].
 No public novelty language or correspondence.
 
-* TODO Frobenius avoidance — audit priority and position the exact ratio criterion
+* DONE Frobenius avoidance — audit priority and position the exact ratio criterion
 :PROPERTIES:
 :ID: org:01a272f5-4931-7075-82a0-24f952c66347
 :ADDED: [2026-12-13 Sun 22:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 22:28] \\
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Use [[file:plan.org][the questions and search plan]]. Compare the closest results
 claim by claim and report coverage limits to [[file:../C1561/index.org][C1561]].
 Run independently of [[file:../C1559/index.org][the proof review]].
+
+See [[file:audit.org][claim comparisons, coverage and decision]].

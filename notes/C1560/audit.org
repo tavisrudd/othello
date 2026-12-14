@@ -518,3 +518,27 @@ No existing verdict or novelty sentence changed. The audit
 is private. Any proposed priority wording belongs in a
 separately reviewed ledger decision. No card status, manuscript,
 ledger, snapshot, public summary or DOI was changed.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27306-3675-7756-a8e0-2afcc231e399
+:ADDED: [2026-12-13 Sun 22:28]
+:END:
+
+Scope decision for [[file:../C1561/index.org][C1561]], December 13. Use the simultaneous
+criterion with both directions and distinguish the two minima
+from [[file:../C1559/disposition.org][the proof disposition]]. No priority slogan. The special
+q² test and basic entry avoidance alone would understate what
+one can already extract from Peng's construction. In particular
+squaring a pair of r-cycles for r odd keeps the internal r-th
+roots. Enlarging the entry test excludes the cross ratios but
+cannot remove the internal ones. This settles what that
+restriction alone contributes. A necessary condition for all
+inducing data and its matching realization still require proof.
+
+The unresolved issue is coverage beyond the recorded sources.
+The inconsistent indexing above rules out a closure claim.
+Reopen on a new directly relevant work or before any priority
+language. C1561 must also check the exact correspondence
+compatibilities if it uses the GL translation. These were
+commissioned comparisons. No incidental discovery to log.
