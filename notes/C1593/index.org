@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1593
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis supplied the full toric argument from ChatGPT alongside C1592. Test proof, endpoints, parity, generality, priority and placement.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27666-f6db-74dc-b362-22ee343777f1
+:ADDED: [2026-12-14 Mon 14:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 14:13]
+  Note: Independent checks on the supplied toric code minimax theorem.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1593 — Verify the exact toric-code transversal minimax and its logical-representative criterion
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27666-f6db-74dc-b362-22ed43ef2fde
+:ADDED: [2026-12-14 Mon 14:13]
+:END:
+
+Tavis supplied the full toric minimax argument. Compare [[file:../C1592/index.org][C1592]] at constant energy barrier.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27666-f6da-7295-b2be-088a40af0de3
+:ADDED: [2026-12-14 Mon 14:13]
+:END:
+
+Private analytic reports under =notes/C1593/= only. Separate proof and attribution.
+
+* STARTED Verify the exact toric-code transversal minimax and its logical-representative criterion
+:PROPERTIES:
+:ID: org:01a27666-f6da-7295-b2be-0889b18e1ab7
+:ADDED: [2026-12-14 Mon 14:13]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 14:13] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Test the proper-subset argument in both orientations, endpoint classification, odd and even maxima, sharp extensions and prior art.
