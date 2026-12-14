@@ -1,0 +1,23 @@
+{
+  "title": "Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes",
+  "description": "Can a transversal gate be implemented continuously while some encoded input stays well protected at every instant? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed, and only the endpoints must preserve the code. The proof turns short identities among physical gates into approximate identities among their compressed actions by interpolating a product of code projectors. We show that the exponential scale is optimal and determine the exact optimum for each logical Pauli on cubical tori.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "quantum error correction",
+    "stabilizer codes",
+    "transversal gates",
+    "quantum LDPC codes",
+    "toric codes"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

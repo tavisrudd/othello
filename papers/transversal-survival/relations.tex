@@ -1,0 +1,254 @@
+\section{Local tests and rotated projections}\label{sec:tests}
+We take \(d>qw\). Recall that a Pauli anticommuting with a check
+has zero compression. By the definition of distance, one commuting
+with all checks and supported on fewer than \(d\) qubits is a
+stabilizer up to phase. By linearity every operator on fewer than
+\(d\) qubits has scalar compression.
+
+\subsection{Completing the tests}
+Discard identity checks. Enlarge each check support to the union
+\(B_i\) of the sites it meets. Each block has at most \(w\) sites,
+and each site belongs to at most \(D=q\Delta\) blocks.
+On \(B_i\) let \(L_i\) project onto the common \(+1\) space of
+\emph{all} stabilizers supported in that block. The reduced state
+of every encoded unit vector on the block is
+\(L_i/l_i\), where \(l_i=\tr L_i\le \ell=2^{qw}\).
+Indeed scalar compression makes the state independent of the input.
+Tracing the normalized code projector, written as a multiple of the
+sum of all stabilizers, retains exactly those supported on \(B_i\).
+
+Extend the failure projectors \(N_i=I-L_i\) by identities and put
+\[
+ H=\sum_i N_i,\qquad P_a=1_{\{H\le a\}}.
+\]
+The tests commute, since each is a function of stabilizers. The
+count \(H\) has nonnegative integer spectrum and \(P_0=\Pi\),
+since each test includes the original check.
+For a product \(X\) let \(X_i\) be its restriction to \(B_i\) and set
+\[
+ p_i(X)=\frac{\norm{N_iX_iL_i}_{\rm HS}^2}{l_i},
+ \qquad e(X)=\sum_i p_i(X).
+\]
+Here \(\rm HS\) denotes the Hilbert--Schmidt norm on the block.
+These are the failure probabilities and their sum on any
+transformed codeword.
+
+\begin{lemma}\label{lem:energy}
+For transversal \(X,Y\),
+\[
+ e(X^*)=e(X),\qquad
+ \sqrt{e(XY)}\le\sqrt{e(X)}+\sqrt{e(Y)},\qquad
+ s(X)\le e^{-e(X)/C},
+\]
+where \(C=1+[w(D-1)]^2\).
+\end{lemma}
+\begin{proof}
+Completion of the tests gives the identity
+\[
+ 2l_i p_i(X)=\norm{X_iL_iX_i^*-L_i}_{\rm HS}^2 .
+\]
+Unitary invariance and the triangle inequality in the weighted
+direct sum of the block spaces give the first two assertions.
+
+Colour the square of the block intersection graph in \(C\) colours.
+The original maximum degree is at most \(w(D-1)\), so greedy
+colouring suffices. In each colour the blocks are disjoint and
+no generator touches two. On a code input the expectation of
+a product of observables on these blocks factors. To see this,
+expand in Paulis. A Pauli product commutes with all generators
+exactly when each factor does. In that case every factor acts
+scalarly on the code by its weight. Otherwise the product and
+at least one factor have zero compression.
+
+The transformed tests \(X^*N_i X\) still lie on the same blocks.
+Acceptance by the code implies acceptance by every test of any
+one colour. Choose a colour \(J\) with total failure probability
+at least \(e(X)/C\). On every encoded input the probability of
+passing these tests after \(X\) is
+\(\prod_{i\in J}(1-p_i(X))\le\exp(-e(X)/C)\).
+\end{proof}
+
+\subsection{Interpolation on a low-energy input}
+For an integer \(k\ge1\) use the polynomial
+\[
+             b_k(h)=\sum_{u=0}^k(-1)^u\binom hu .
+\]
+On the integers from 0 to \(k\) it equals the indicator of zero.
+Beyond them Pascal's identity gives \(b_k(h)=(-1)^k\binom{h-1}k\).
+The price of exact interpolation at low counts is growth at high
+counts. An exponential moment controls this growth.
+
+\begin{lemma}\label{lem:interpolation}
+For a transversal \(X\) and \(a\ge0\), with \(K=2(8^C-1)\),
+\[
+ \norm{\big(X^*b_k(H)X-X^*\Pi X\big)P_a}^2
+ \le 2^{-k}\exp\big(K(a+\ell e(X))\big).
+\]
+\end{lemma}
+\begin{proof}
+The squared error at every nonnegative integer \(h\) is at most
+\(2^{-k}8^h\), since for \(h>k\) it is at most \(4^h\).
+It suffices to bound \(P_aX^*8^HXP_a\).
+
+Split a vector into its \(L_i\) and \(N_i\) components and use
+\(\norm{N_i X_i L_i}^2\le l_i p_i(X)\). This gives
+\[
+              X^*N_iX\le 2N_i+2\ell p_i(X)I .
+\]
+Let \(H_j\) be the sum of the tests in colour \(j\). By convexity
+in a simultaneous eigenbasis,
+\(8^H\le C^{-1}\sum_{j=1}^C 8^{C H_j}\).
+For a single colour, \(X^*8^{C H_j}X\) is a product of factors
+\(I+(8^C-1)X^*N_iX\) on disjoint blocks. Tensoring the positive
+upper bounds just obtained, then using \(1+x\le e^x\) on the
+commuting upper factors, bounds this product by
+\[
+                     \exp\big(K(H_j+\ell e(X)I)\big).
+\]
+Since \(H_j\le H\) and the two commute, compression to \(P_a\)
+gives the required bound. The estimate holds on the entire subspace,
+including coherent superpositions of different syndromes.
+\end{proof}
+
+\section{Short physical identities}\label{sec:words}
+A bounded number of products can act nontrivially on every qubit.
+An identity among them nevertheless imposes an approximate relation
+on their compressions.
+
+\begin{lemma}[Closed words]\label{lem:words}
+Fix an integer \(m\ge2\). There are \(\epsilon,\gamma>0\)
+depending only on \(m,q,w,\Delta\) such that for all sufficiently
+large \(d\) the following holds. Suppose \(G_1,\ldots,G_s\) are
+transversal, \(s\le m\), with \(e(G_j)\le\epsilon d\) and
+\(G_1\cdots G_s=\lambda I\). Then
+\[
+    \ds\big(A(G_1)\cdots A(G_s),\C I\big)\le \exp(-\gamma d).
+\]
+Distance here and below uses the operator norm.
+\end{lemma}
+\begin{proof}
+Write \(W_j=G_1\cdots G_j\) and \(\Pi_j=W_j\Pi W_j^*\).
+Inserting the intermediate projections and cancelling prefixes gives
+\begin{equation}\label{eq:prefix}
+       A(G_1)\cdots A(G_s)=\lambda V^*\Pi_1\cdots\Pi_{s-1}V .
+\end{equation}
+By Lemma~\ref{lem:energy}, \(e(W_j^*)\le m^2\epsilon d\).
+Replace \(\Pi_j\) by \(F_j=W_j b_{k_j}(H) W_j^*\) from right
+to left. Each \(F_j\) is a sum of terms on at most \(wk_j\)
+sites, since a monomial is a product of at most \(k_j\) tests
+and \(W_j\) is transversal.
+
+When we reach position \(j\), the range of
+\(F_{j+1}\cdots F_{s-1}V\) lies in the range of \(P_{a_j}\), where
+\[
+                        a_j=Dw\sum_{i=j+1}^{s-1}k_i .
+\]
+Indeed a term on any set of sites leaves every test disjoint
+from those sites satisfied. At most \(D\) tests touch each site.
+The sets may differ from term to term, but the same spectral
+subspace contains all their images. This is why the degrees grow
+toward the left. Each must dominate the sum already used to its right.
+
+Choose an integer \(R>1\) so that \(KDw/(R-1)\le(\log 2)/4\).
+With natural logarithms, put
+\[
+ b=\Big(2qw\sum_{i=0}^{m-2}R^i\Big)^{-1},\qquad
+ k_j=R^{s-1-j}\lfloor bd\rfloor,\qquad
+ K\ell m^2\epsilon\le b(\log 2)/8 .
+\]
+For large \(d\), \(k_j\ge bd/2\), and thus
+\(K(a_j+\ell e(W_j^*))\le k_j(\log 2)/2\).
+Lemma~\ref{lem:interpolation} gives
+\[
+             \norm{(F_j-\Pi_j)P_{a_j}}\le 2^{-bd/8}=:\rho .
+\]
+Each replacement increases the norm bound for the suffix by a
+factor at most \(1+\rho\). The exact projectors to the left are
+contractions. Summing the replacement errors in~\eqref{eq:prefix}
+therefore costs at most \((1+\rho)^{m-1}-1\), exponentially small
+in \(d\). Finally every term in the fully replaced product acts
+on at most \(qw\sum_j k_j\le d/2\) qubits. Its compression is
+scalar by detection.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:distance}}
+Translate the path on the left by \(T(0)^*\) to get \(U(t)\)
+starting at \(I\). This preserves survival since \(T(0)\) is exact.
+
+Colour the sites so that no check touches two of one colour, using
+\(r=1+D(w-1)\) colours. Any centralizing Pauli supported on a single
+colour is a stabilizer up to phase by the component argument of
+Lemma~\ref{lem:energy}. Hence every logical Pauli has a physical
+representative avoiding that colour. Indeed in binary symplectic
+coordinates, the orthogonal complement of the stabilizer space
+projected onto the colour consists of the restrictions of centralizers
+supported there. All such centralizers are stabilizers. The restriction
+of any logical Pauli is therefore orthogonal to this complement and
+belongs to the projected stabilizer space. Multiplication by the
+corresponding stabilizer removes it from the colour.
+
+Use Lemma~\ref{lem:words} with \(m=3\cdot 2^r-2\).
+Choose \(c>0\) with \(Cc\le\epsilon\) and \(mc/2<\gamma/2\).
+Suppose \(s(U)>e^{-cd}\) throughout the path, suppressing \(t\).
+Then \(e(U)=e(U^*)\le Ccd\) by Lemma~\ref{lem:energy}.
+Write \(A=A(U)\), \(\sigma=\norm A\), \(\eta=e^{-\gamma d}\).
+The word \(UU^*\) puts \(AA^*\) within \(\eta\) of a scalar.
+Its eigenvalues therefore lie between \(\sigma^2-2\eta\) and
+\(\sigma^2\), with \(\sigma^2>e^{-cd}\). For large \(d\)
+the unitary polar factor \(L\) of \(A\) exists, is continuous
+along the path and satisfies
+\[
+              \norm{A/\sigma-L}\le 2\eta/\sigma^2 .
+\]
+It starts at \(I\) and equals the logical action at the exact endpoint.
+
+Starting with \(U\), at level \(j=1,\ldots,r\) replace the current
+physical word \(Y\) by \(YPY^*P^*\), choosing any logical Pauli
+and a Hermitian physical representative \(P\) avoiding colour \(j\).
+The support of a commutator of products is contained in the intersection
+of their supports \cite[(22)]{jky}. Thus every depth-\(r\) word is
+scalar. Its expanded length is at most \(m\), since each step takes
+length \(h\) to \(2h+2\). This is the cleanable-region argument
+of~\cite[Lemma~5]{py}. We must justify its use on the logical
+space when the intermediate physical products leak.
+
+Apply Lemma~\ref{lem:words} to each expanded depth-\(r\) word.
+The Pauli letters are exact and have zero energy. Divide the
+compression of each \(U\) or \(U^*\) letter by \(\sigma\).
+The distance to scalars is now at most \(\eta e^{mcd/2}\).
+Replacing these normalized contractions by \(L,L^*\) costs at most
+\(2m\eta e^{cd}\) by telescoping. Thus every depth-\(r\) logical
+commutator of \(L\) is exponentially close to scalars, uniformly in
+time and in the Pauli choices.
+
+Descend one level. Let \(Y\) now denote a logical parent and \(P\)
+any Hermitian logical Pauli. The child \(YPY^*P\) has real normalized
+trace by cyclicity. If the child is within \(\delta<1/2\) of scalars,
+it is within \(2\delta\) of that trace times \(I\). The trace has
+modulus at least \(1-2\delta\) by unitarity, so continuity from \(I\)
+keeps it positive. Hence \(\norm{Y-PYP}\le4\delta\).
+Averaging \(PYP\) over the logical Pauli basis gives the normalized
+trace of \(Y\) times \(I\). This puts the parent within \(4\delta\)
+of scalars. There are only \(r\) levels, so every required sign
+stays positive for all sufficiently large \(d\).
+
+At the exact endpoint, compression respects multiplication of all
+letters. The depth-\(r\) logical words are exactly scalar. Their
+positive real traces force them to be \(I\). Each parent therefore
+commutes with every logical Pauli and is scalar. Repeating gives a
+scalar endpoint at the root, a contradiction. \hfill\(\square\)
+
+\begin{corollary}\label{cor:attempt}
+For a path starting at \(I\), with no terminal condition, either
+\(\min_t s(U(t))\le e^{-cd}\) or, for some \(c'>0\) depending
+only on the same local bounds,
+\[
+  \sup_t\ds\big(A(U(t))/\norm{A(U(t))},\C I\big)\le e^{-c'd}.
+\]
+\end{corollary}
+\begin{proof}
+The descent bounds \(L\) up to a scalar throughout the path. Apply
+the polar estimate before using endpoint exactness.
+\end{proof}
+Thus a transition amplitude larger than \(e^{-c'd}\) between even
+one pair of orthogonal codewords forces a common time of low survival.

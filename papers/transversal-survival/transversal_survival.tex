@@ -1,0 +1,144 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\id}{I}
+\title{Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a transversal gate be implemented continuously while some encoded input stays well protected at every instant? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed, and only the endpoints must preserve the code. The proof turns short identities among physical gates into approximate identities among their compressed actions by interpolating a product of code projectors. We show that the exponential scale is optimal and determine the exact optimum for each logical Pauli on cubical tori.
+\end{abstract}
+
+\section{How much of the code survives?}
+Let \(V\) be an isometry onto the full joint \(+1\) eigenspace of a
+set of commuting Pauli checks on \(n\) qubits, encoding at least one
+qubit. Write \(\Pi=VV^*\). For a physical unitary \(U\), put
+\[
+ A(U)=V^*UV,\qquad s(U)=\norm{A(U)}^2
+       =\max_{\norm{x}=1}\norm{\Pi UVx}^2 .
+\]
+We use the operator norm. Thus \(s(U)\) is the largest probability
+that a code test accepts after applying \(U\). The maximizing input
+may change along a path. Each test refers to the original encoded
+state evolved to that instant, with no intervening test or recovery.
+
+Fix a partition into sites of at most \(q\) qubits. A transversal
+unitary is a product over these sites. Call a unitary exact if it
+preserves the code. Two exact gates have distinct logical actions
+if their compressions differ by more than a scalar phase.
+
+\begin{theorem}[Distance bound]\label{thm:distance}
+Suppose each check has weight at most \(w\) and each qubit belongs to
+at most \(\Delta\) checks. There are \(c>0\) and \(d_0\), depending
+only on \(q,w,\Delta\), such that for code distance \(d\ge d_0\)
+every continuous path \(T:[0,1]\to U(2^n)\) of transversal unitaries
+with exact endpoints of distinct logical actions satisfies
+\[
+                       \min_t s(T(t))\le e^{-cd}.
+\]
+\end{theorem}
+
+The bound allows degenerate codes, redundant checks and arbitrarily
+many physical qubits relative to \(d\). It requires no soundness
+assumption on the checks. At the same instant every input loses at
+least \(1-e^{-cd}\) of its probability from the code.
+
+\paragraph{Why closed words help.}
+Even the identity \(UU^*=I\) need not survive compression.
+The product \(A(U)A(U)^*\) instead tests the overlap with the
+rotated code. We show that if survival is appreciable, this product
+is almost scalar. The same holds for any bounded number of factors
+whose physical product is scalar. Moving the intermediate projections
+to the left gives a product of rotated code projectors. Replacing
+them by polynomials of total support below the distance makes their
+compression exactly scalar.
+
+The difficulty is that the polynomials can be enormous far from the
+code. We work from the right. The factors already replaced produce
+only low-weight errors, and the exact factors still on the left
+contract the error of the next replacement. This estimate lets us
+apply the familiar nested Pauli commutators for exact transversal
+gates along a path that may leave the code. Continuity fixes the
+signs in these commutators.
+
+\subsection{The scale of the bound}
+For an integer \(h\ge1\) put
+\[
+ r(h)=2\lfloor(h-1)/2\rfloor+1,\qquad f(h)=2^{1-r(h)} .
+\]
+Thus \(r(h)\) is the largest odd integer at most \(h\).
+A simultaneous rotation along a logical string gives the following
+benchmark. The two surviving amplitudes occur in the projected
+rotation of Choi et al.~\cite[Sec.~II, (3)--(5)]{choi}
+and the syndrome analysis of Yoshioka et al.~\cite[Theorem~1]{yoshioka}.
+
+\begin{proposition}\label{prop:benchmark}
+Every qubit stabilizer code of distance \(d\) encoding a qubit admits
+a path from the identity to a nontrivial logical Pauli, using only
+single-qubit rotations, with minimum survival \(f(d)\).
+\end{proposition}
+\begin{proof}
+Take a minimum-weight logical Pauli \(P\) with single-qubit factors
+\(P_e\), suppressing a global phase. No nonempty proper subproduct
+commutes with all checks. Such a subproduct would act scalarly by
+distance and deleting it would shorten the representative.
+Consequently for \(0\le\theta\le\pi/2\),
+\begin{equation}\label{eq:string}
+ A\Big(\prod_e e^{i\theta P_e}\Big)
+   =\cos^d\theta\,I+i^d\sin^d\theta\,A(P).
+\end{equation}
+The logical involution has both signs as eigenvalues. For odd \(d\)
+the squared norm is \(\cos^{2d}\theta+\sin^{2d}\theta\). For even
+\(d\) it is \((\cos^d\theta+\sin^d\theta)^2\).
+Both are minimized at \(\pi/4\) by convexity in \(\cos^2\theta\).
+For even \(d\) one eigenspace is lost entirely there.
+\end{proof}
+
+On the square torus of side \(d\ge3\) no path of single-qubit
+products between distinct logical actions can do better. We prove
+this in Section~\ref{sec:arrays}, including the dependence on the
+logical direction in higher dimensions. A discrete Pauli string
+can grow around the square torus with only two violated checks
+at its ends. Small check count by itself says little about survival.
+
+\subsection{Related work}
+Cleaning and iterated commutators constrain exact logical gates
+\cite[Lemma~5]{py}. Jochym-O'Connor, Kubica and Yoder
+\cite[(22), Theorem~5]{jky} use disjoint logical representatives
+and the intersection of supports under transversal commutators.
+Recent bounds constrain check weights and rotation angles for exact
+transversal gates \cite[Theorems~1 and~3]{cedillo},
+\cite[Theorem~3]{ehara}. Here the constraint is on the intermediate
+overlap with the code, even for paths of unbounded length.
+
+Syndrome-resolved gate protocols study the individual branches of
+a transversal rotation, including the zero-syndrome branch
+\cite[(1)]{huang}, \cite{yoshioka}. Our survival refers to that
+branch alone and the bound ranges over all continuous transversal
+paths with the stated endpoints.
+Polynomial approximations of ground-space projectors appear in
+the area-law argument of Arad et al.~\cite[Sec.~4]{aklv}
+and in the circuit lower bounds of Anshu and Nirkhe
+\cite[Secs.~3.1 and~4]{an}. Here we exploit integer check counts
+to interpolate only the low part of the spectrum. The accuracy we
+need depends on the input subspace at each step.
+
+\input{relations}
+\input{arrays}
+\input{disclosure}
+\input{references}
+\end{document}
