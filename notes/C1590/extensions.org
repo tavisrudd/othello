@@ -1,0 +1,217 @@
+#+title: A sharper branch choice and the full complex disk
+#+date: 2026-12-14
+
+* Two upgrades to the directed review
+:PROPERTIES:
+:ID: org:01a2764c-12b9-72d8-83a2-615d3a5aae84
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+Use [[file:review.org][Astra's notation and support argument]], with \(k=2h\).
+The supplied ChatGPT Taylor proof survives review. The stronger
+proof charges only the steps that introduce or remove a site. Two
+further consequences follow. At distance 31 the simultaneous
+leakage bound exceeds 99 percent. For bounded independence the
+power \(k/2\) works with ordinary total variance on the entire
+complex unit disk, even when variables can vanish.
+
+These are internal deductions. No priority assessment. Zero external
+works read in full. The comparison is to Gopalan, Kane and Meka,
+[[https://arxiv.org/abs/1506.04350][Pseudorandomness via the discrete Fourier transform]], read depth
+=partial=, v2, Lemma 4.1 and the more concrete formulation immediately
+following it, shared cache =arXiv:1506.04350=, SHA-256
+=8f4d7b939ff28ddfb0a359472da7a3f84cc559a75b8ceb79d8286e4ac8582ae2=.
+Their displayed proportional power follows in the even case with an
+explicit exponent from the argument below. For odd independence use
+the preceding even order if at least two. No claim about improving
+their generator or about subsequent literature.
+
+* The choice of logarithm
+:PROPERTIES:
+:ID: org:01a2764c-12b9-72d8-83a2-615c9e0ab192
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+Align each local spectral phase so its mean is \(c\in[0,1]\).
+There is a choice of real arguments with variance at most
+\(\pi^2(1-c^2)/3\). For \(c\ge1/2\) the principal choice works
+by the submitted estimate \(\pi^2(1-c)/2\). Otherwise average
+the squared distance of the angle \(\theta\) from a centre \(\phi\),
+wrapped into \([-\pi,\pi]\), against
+\((1+\cos\phi)d\phi/(2\pi)\). The result at fixed \(\theta\) is
+\(\pi^2/3-2\cos\theta\), by integrating \(u^2\cos u\) twice by
+parts. Thus some fixed centre yields second moment about that
+centre at most
+\[
+ \pi^2/3-2c\le (\pi^2/3)(1-c^2).
+\]
+Use the arguments in the interval of length \(2\pi\) about that
+centre. Variance is no larger than the second moment about it.
+Uniform phases show the coefficient cannot improve for this
+variance step. Indeed, for any lift with finite variance the
+second moment around its mean dominates the wrapped second moment
+around the same mean. Uniform finite grids approach the same bound
+by uniform Riemann convergence in the centre.
+
+Consequently use
+\[
+ B_h(P)= e^{-P/2}+2(\pi^2 P/3)^h h!/(2h)!
+ \le e^{-P/2}+2(e\pi^2P/(6k))^h .
+\]
+The first expression is convex and equals one at zero. Whenever
+\(B_h(P_*)<1\) no exact relative endpoint can have defect in
+\((0,P_*]\). Thus every path in the review with positive endpoint
+defect has one time of survival at most \(B_h(P_*)^2\) for *every*
+input. Choosing the branches continuously is unnecessary.
+
+- \(k\ge4\). Take \(P_*=k/30\). At k=4 the first expression is
+  \(e^{-1/15}+2\pi^4/6075<e^{-1/32}\), using
+  \(e^{-x}\le1-x+x^2/2\) and \(e^{-x}\ge1-x\).
+  From k=6, \(2(.15)^{k/2}e^{k/60}<k(1/60-1/128)\) by checking
+  six and monotonicity. Since \(e\pi^2/180<.15\), survival is
+  below \(e^{-k/64}\) throughout.
+- \(k\ge30\). Take \(P_*=k/6\). Since \(e\pi^2/36<3/4\),
+  \(2(3/4)^{k/2}e^{k/12}<k/84\) by checking 30 and monotonicity.
+  This gives survival below \(e^{-k/7}\).
+- At k=30 use the exact factorial bound with \(P_*=5\).
+  The amplitude is less than
+  \(1/12.18+2(329/20)^{15}15!/30!<1/10\).
+  Here \(e^{5/2}>12.18\) by the series through degree ten and
+  \(\pi^2<9.87\). Hence simultaneous leakage exceeds 99 percent.
+  This also holds at larger distances by using just 30 matched sites.
+
+* Disk-valued variables, including atoms at zero
+:PROPERTIES:
+:ID: org:01a2764c-12b9-72d8-83a2-615bc786ab89
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+Suppose \(Y_1,\ldots,Y_n\) are k-wise independent, \(|Y_j|\le1\),
+and \(v=\sum_j E|Y_j-EY_j|^2\). Then
+\[
+ \left| E\prod_jY_j-\prod_j EY_j\right|
+ \le 2(196v)^h h!/(2h)!
+ \le 2(98e\,v/k)^{k/2}.
+\]
+The absolute constant is loose. The power cannot increase for any
+fixed even k by the two cosets in [[file:review.org][the lower example]]. At least one
+of their averages differs from the independent product by half the
+separation. Naively randomizing to unit phases replaces variance
+by \(1-|EY_j|^2\), which need not go to zero with v.
+
+** Contractive evolution
+:PROPERTIES:
+:ID: org:01a2764c-12b9-72d8-83a2-615aa7dc5e30
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+For bounded complex logarithms \(L_j\) with real parts nonpositive
+use multiplication by \(A=\sum_j L_j\) on the actual and independent
+probability spaces. The two constant vectors are the embeddings W.
+All marginal laws up to k sites coincide. The review's isometry on
+levels through h follows on finite sums of products and extends by
+density. Multiplication by A agrees from levels below h into levels
+through h. So does multiplication by its adjoint, using conjugated
+logs. The raising norm from level s−1 is bounded for either by
+\(\sqrt s\,\sigma\), \(\sigma^2=\sum_j E|L_j-EL_j|^2\).
+
+Every orthogonal compression of A or its adjoint generates a
+contraction for positive time, by differentiating squared norms.
+Use uncentered logarithms to keep this property. For the projection
+onto the complement of levels below s, the internal evolution is
+contractive and forcing comes only from level s−1. Integration
+gives the same tail bound \((t\sigma)^s/\sqrt{s!}\) as for unitary
+evolution, also for the adjoint. Write Q for levels below h.
+The difference of full and cut compressions at time one integrates
+\[
+ W^* e^{(1-t)A}(1-Q)AQ e^{tQAQ}W.
+\]
+The return estimate now uses \(e^{(1-t)A^*}W\). The two tails
+and the crossing factor integrate to \(\sigma^{2h}h!/(2h)!\).
+The common cut cancels. This proves the claim for \(Y_j=e^{L_j}\)
+with \(196v\) replaced by \(\sigma^2\).
+
+** Two choices away from zero
+:PROPERTIES:
+:ID: org:01a2764c-12b9-72d8-83a2-61595e8e777b
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+For each site rotate the law so \(\mu=EY\ge0\). Define a pair
+\(Z_\pm(y)\) with average y. Use independent fair signs across
+sites, fixed while applying the preceding estimate.
+
+- If \(|y-\mu|\le1/4\), use y for both when \(\mu\ge1/2\).
+  Otherwise use \(y\pm i/2\).
+- Outside this neighbourhood use y for both if \(|y|\ge1/4\),
+  and \(y\pm1/2\) otherwise.
+
+All moduli lie in \([1/4,1]\). In the near case with small mean,
+the base \(\mu\pm i/2\) has modulus between \(1/2\) and \(1/\sqrt2\).
+Use arguments within π of the corresponding base argument, breaking
+ties measurably. In the near case the straight segment from base
+stays outside radius 1/4. In the far case the log difference is
+at most \(\sqrt{(\log 4)^2+\pi^2}<7/2\). Thus for either sign
+\[
+ |\log Z_\pm(y)-\log Z_\pm(\mu)|\le14|y-\mu|.
+\]
+Variance is at most the mean squared distance from this fixed base
+log. For each fixed sign vector, independence up to k survives and
+\(\sigma^2\le196v\). Average both products over independent signs
+and use the triangle inequality. Undoing the rotations preserves
+the absolute error. This proves the bound.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2764c-12b8-7189-8e79-ae3253e7dad5
+:ADDED: [2026-12-14 Mon 13:43]
+:END:
+- The factorial comes from a return trip, not a Taylor bound for a
+  sum of arbitrarily many repeated site visits. I checked the
+  support isometry, both tail estimates, beta integral, far-coset
+  argument, minimum-weight path and untouched-site interpolation
+  in the directed review. Astra checked the branch averaging and
+  independently checked the disk lift including the 1/4 cutoff.
+  This is internal directed review only.
+- The disk variance issue is settled at the level of this proof.
+  The optimal absolute constant, uniform matching lower bounds
+  as k grows, and optimal distance exponent remain open. The new
+  variance constant for phase logarithms is sharp for that step
+  only. A sharp path rate would require further information.
+- Priority gate. Compare directly with subsequent sharp product
+  estimates, polynomial approximation under limited independence
+  and quantum error-detection path results. The proposed scope is
+  one compression theorem with classical and quantum implications.
+  No manuscript or release action here.
+
+* Second comparison and next check
+:PROPERTIES:
+:ID: org:01a2764d-098a-74c6-8a7b-23b0dc711b7a
+:ADDED: [2026-12-14 Mon 13:44]
+:END:
+One additional external source, read depth =partial=, zero full
+readings. Gopalan and Yehudayoff,
+[[https://theoryofcomputing.org/articles/v016a017/][Concentration for Limited Independence via Inequalities for the Elementary Symmetric Polynomials]],
+published version, Theorem 1.1 and following discussion on p. 2,
+opening of §1.4 and note 3. Cache =10.4086/toc.2020.v016a017=,
+SHA-256 =2a57ae3cd3e6d02ecf94c0200e8102ea3fc0fa1964b009bdafaa13bc85d5839d=.
+The real interval product estimate in Theorem 1.1 has a proportional
+power of the standard deviation. Section 1.4 identifies the complex
+extension by Gopalan, Kane and Meka. With even k our disk bound
+gives the former estimate on restricting to real variables and using
+the trivial bound two at large variance. The corner case k=1
+needs its own check if quoting all orders. Neither comparison
+recovers their symmetric polynomial inequalities, tail bounds or
+applications to almost independence. The classical question for
+review is the exact independence budget needed for a prescribed
+variance power, including whether subsequent work already attains it.
+
+Exploratory web lookups on 14 December 2026 located the positive
+source above. No negative verdict based on search results. Queries
+
+#+begin_example
+"bounded independence" "products" complex random variables small variance Gopalan Kane Meka optimal fooling products k-wise
+"k-wise independent" "product" bounded random variables optimal bound variance Gopalan Yehudayoff symmetric polynomials 2026
+"transversal" "leakage" pure quantum codes paths exponential suppression product gates distance
+"bounded independence" "Fourier shapes" sharp optimal variance sandwiching polynomials 2026
+#+end_example
+
+No citing sets inspected. A later audit must separately test the
+quantum assertion and the sharp product inequality. Treat the
+ChatGPT bibliography as leads except where the two reviews record
+a direct reading.

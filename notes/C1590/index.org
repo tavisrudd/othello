@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1590
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 13:36]
   Note: Astra directed review of the supplied argument and extensions. No manuscript edits.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → NEXT [2026-12-14 Mon 13:44]
+  Note: Astra directed review and internal extension checks complete. Next audit both classical and quantum statements before scope approval.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,7 +40,7 @@ Tavis supplied a ChatGPT follow-up on =ame_lu= §8. Test its extension from aver
 
 Private directed review under =notes/C1590/= only. Separate proof checks, priority gaps and editorial advice.
 
-* STARTED Review the simultaneous leakage barrier for pure quantum codes beyond ame_lu
+* DONE Review the simultaneous leakage barrier for pure quantum codes beyond ame_lu
 :PROPERTIES:
 :ID: org:01a27645-becf-742e-ad79-5996fd7f3b9b
 :ADDED: [2026-12-14 Mon 13:36]
@@ -45,6 +49,18 @@ Private directed review under =notes/C1590/= only. Separate proof checks, priori
 - State "STARTED"       from "TODO" [2026-12-14 Mon 13:37] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 13:44] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Reconstruct the bound, check constants, endpoint assumptions and claimed extensions, then rank follow-ups. See [[file:review.org][Astra’s report]].
+
+* NEXT Check the sharp product estimate and the quantum barrier against prior work
+:PROPERTIES:
+:ID: org:01a2764d-0ac6-7209-b633-9bdd44e89033
+:ADDED: [2026-12-14 Mon 13:44]
+:END:
+See [[file:extensions.org][the disk theorem and stronger finite bound]] and [[file:review.org][the support proof and lower examples]].
+Verify both with a fresh reader. Audit exact independence order, variance
+power and simultaneous path leakage before a paper decision.
