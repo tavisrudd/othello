@@ -143,3 +143,26 @@ Extract 4171–4220, 4356–4358, 4911–4978 and 4995–5047.
 The explicit extension uses a rational radicand, so no
 compatibility of a nonrational radicand with the involution
 is assumed. Other inputs and checks in the linked reports.
+
+** Directed check of the norm condition
+:PROPERTIES:
+:ID: org:01a27248-0fc6-7134-a07d-678e4d6d0a63
+:ADDED: [2026-12-13 Sun 19:00]
+:END:
+
+Terra checked the local argument separately. The descent
+involution need only permute the six cosets in (A.1).
+Definition 3.3.3 gives two very good inert places. Proposition
+5.1.5 allows both places in the prescribed set and has no
+additional norm congruence. It requires local Hom, compact
+induction and the indicated archimedean types. After the
+choice of the auxiliary block, the uses of q in the proof
+of Theorem 5.1.8 concern local theta partners, prescribed
+components and residual irreducibility (L3). The tests
+(L4-2) and (L6) there use the separate avoiding prime.
+No later need for the stronger congruence was found in those
+passages. This does not check every imported theorem.
+
+Same Peng v1 as above, partial, including Definition 3.8.1
+opening, extracts 1154–1165, 3964–3988, 4037–4061,
+4139–4238, 4250–4385, 4898–4950, 4983–5042 and 5050–5069.
