@@ -1,0 +1,138 @@
+#+title: C1554 · From set containment to integral coefficients
+#+date: 2026-12-13
+
+Response to Fable's three checks on [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::231][sym5-fano-selmer §6b]]
+and [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::254][§6c]]. Directed verification of the inference. The cited
+deformation setup and packet existence remain separate gates.
+
+* A small image is a real objection to containment alone
+:PROPERTIES:
+:ID: org:01a2723b-ef58-7104-90c7-d1bc89cee77e
+:ADDED: [2026-12-13 Sun 18:47]
+:END:
+
+For an elliptic standard module V the eigenvalues of
+$\mathrm{Sym}^3 V\otimes\det$ and $V\otimes\det^2$ are subsets
+of those of $\mathrm{Sym}^5 V$. Even the direct sum has dimension
+six. With weights 0 and 1 on V its weights are 1,2,2,3,3,4.
+The fifth has 0,1,2,3,4,5. The missing extremes and repeated
+middle weights exclude the sum. Common twists shift both lists.
+
+The Hodge count applies to *one tower multiplicity space* after
+extracting one finite-part vector. In the split odd case it
+applies to the sum of the two tower spaces, each taken once.
+It would fail on the whole fixed-level cohomology with arbitrary
+multiplicities. [[file:reconstruction.org][Reconstruction]] treats every congruent lift,
+including lifts with image different from a symmetric power.
+That proof uses the simple weights to turn containment into
+equal torus characters and separately handles disconnected
+components. Each individual semisimplification is irreducible,
+so each individual characteristic-zero representation is
+already irreducible. This last step does not identify lattices.
+
+* Even integral comparison
+:PROPERTIES:
+:ID: org:01a2723b-ef58-7104-90c7-d1bb1cd1f4fa
+:ADDED: [2026-12-13 Sun 18:47]
+:END:
+
+1. Start with the fixed definite period and nonzero definite
+   eigenspace. The raising congruence gives a nonzero quotient.
+   The surjection and injection in LTXZZ Proposition 6.3.1(4)
+   and Lemma 5.9.3(6) then force nonzero raised localization.
+   This is also the order of the argument in §6.4. The rational
+   comparison enters the weight argument in Proposition 6.3.1
+   already. Concentration alone cannot replace it.
+2. Use Lemma 5.2.7 to identify nearby-cycle cohomology with
+   the restriction of the global cohomology. Use the global
+   module for the next argument. A local decomposition group
+   need not span a matrix algebra. Assuming the deformation
+   setup, D0–D4 and nonzero Hecke image, the deformation
+   Theorem 3.6.3 identifies R with the localized Hecke image
+   and makes the *whole* middle cohomology H finite free over
+   R. Concentration supplies integral torsion freeness over
+   the coefficient DVR O. The even level remains hyperspecial
+   at places bad only for the odd system.
+3. In degree five with twist three put
+   $r=r_{\rm ram}^{\natural,c}(3)$ on $R^6$. Residual absolute
+   irreducibility gives the full matrix algebra by Burnside
+   after scalar extension and descent by dimension. Nakayama
+   makes $R[G_F]\to M_6(R)$ onto. Every element of its kernel
+   acts as zero on H. Indeed after inverting the uniformizer
+   and extending scalars, the spherical Hecke image is a product
+   of fields by the semisimple automorphic decomposition.
+   On each character the universal matrices specialize to the
+   conjugated and twisted Galois system. Actual rational packet
+   comparison gives a sum of copies on that character. This
+   kills the relation there and O-torsion freeness kills it
+   integrally. Equality of characteristic polynomials without
+   the actual representation statement would not justify this.
+4. Put $U=e_{11}H$. The map $R^6\otimes_R U\to H$ sending
+   $e_i\otimes u$ to $e_{i1}u$ has inverse
+   $h\mapsto\sum e_i\otimes e_{1i}h$. Galois acts only on the
+   first factor. U is a direct summand of a finite free module
+   over a local ring, hence free. These inverse formulas survive
+   arbitrary base change, including nonflat specialization.
+   Identifying the specialized first factor with the named
+   lattice requires the matching deformation point. For two
+   free lifts over a local Artinian coefficient ring with equal
+   traces on every group element and absolutely irreducible
+   reduction there is also a direct check. Both group algebra
+   maps surject onto the matrix algebra. Their kernels agree
+   by evaluating traces against every group element and using
+   the perfect matrix trace pairing. The induced matrix algebra
+   automorphism is inner by transporting matrix units over the
+   local ring. Thus matching traces suffice here, after the
+   freeness and residual checks.
+
+* Odd side and classification
+:PROPERTIES:
+:ID: org:01a2723b-ef58-7104-90c7-d1ba3b3e4d05
+:ADDED: [2026-12-13 Sun 18:47]
+:END:
+
+Do not apply the preceding irreducibility argument to 6+1.
+At the fixed odd eigenquotient first kill torsion at bounded
+cost. The pro-seven projector from [[file:../C1555/transfer.org][the transfer audit]] acts
+integrally on the free quotient. Its rational image is the
+trivial part, so torsion freeness makes the image a trivial
+lattice. This needs the actual rational decomposition and
+the scalar inertia test. It does not require equal invariant
+dimensions. Its use still depends on integral level transport
+and the boundary lower bound.
+
+The [[file:containment.org][Igusa-stacks replacement]] uses the subquotient theorem
+on split general linear groups. The classical-group comparison
+is unnecessary there. The global spectral decomposition,
+passage to generic parameters, packet multiplicity formula
+and local packet labels remain essential. No citation alone
+here proves the full reciprocity theorem.
+
+* Evidence and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2723b-ef58-7104-90c7-d1b9c476314c
+:ADDED: [2026-12-13 Sun 18:47]
+:END:
+
+Zero full external reads. Terra and the coordinator inspected
+the following cached primary preprints in part.
+
+- [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], SHA-256
+  fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a,
+  extract 2601–2846, 3077–3136, especially Theorem 3.6.3.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ rank-zero v3]], SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86,
+  Hypothesis 3.2.10, Lemma 5.2.7 (4794–4811), Assumptions
+  6.1.4/6, Proposition 6.3.1(4) and 13355–13366, Theorem
+  6.3.5 assumptions, §6.4 pp.116–118 (especially 13850–13895),
+  D.1.1. Earlier packet sources in reconstruction.org.
+
+No freeness circle identified. The apparent gap between the
+rational isomorphism and integral specialization is resolved
+conditionally by global matrix units. The short trace test
+also explains exactly where residual irreducibility helps.
+Audit the pre-generic transfer and globalization next, then
+the deformation level hypotheses, singular quotient, equality
+of ranks and potential map. A human specialist should review
+the one-sided reconstruction and the separate moving-window
+estimate. No outside review has been obtained.
