@@ -1,0 +1,78 @@
+#+title: The conditional integral basis for 176c2
+#+date: 2026-12-15
+
+* Result and comparison
+
+At bf0d7fe01 the module =Sym5FanoSelmer.SelmerBasis= proves
+=Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data=.
+The conclusion gives the two original elements as an ordered basis
+over ℤ₇, and dimension two over ℚ₇ after scalar extension.
+The arithmetic application in =sym5-fano-selmer= thm:selmer-basis
+has fragment coverage. No Selmer or cycle construction is formalized.
+
+- cor:independence. =Sym5FanoSelmer.SelmerBasis.independent_of_transport=
+  uses =Sym5FanoSelmer.DetectorRows.row23_eq= and
+  =Sym5FanoSelmer.DetectorRows.row97_eq= in module
+  =Sym5FanoSelmer.DetectorRows= and the theorem
+  =Sym5FanoSelmer.ResidualPair.independent_of_two_rows= in module
+  =Sym5FanoSelmer.ResidualPair=. The inputs are two evaluations on
+  the reduction of the same ordered integral pair. Composition with
+  the ambient cohomology map is absorbed in the linear forms.
+- cor:delta-zero. =Sym5FanoSelmer.SelmerBasis.defect_eq_zero= uses
+  =Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds= in
+  module =Sym5FanoSelmer.RationalSeparation= to identify n and d.
+  Here n represents N, d the index of G′ in C and m that of G in C.
+  The input d dividing m with m prime to seven transfers to n. The
+  valuation bound on the defect then forces the defect to vanish.
+- thm:upper-bound. =Sym5FanoSelmer.SelmerBasis.residual_bound=
+  specializes =Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add= and
+  =Sym5FanoSelmer.UnitKernel.finrank_le_two_add= in module
+  =Sym5FanoSelmer.UnitKernel= at zero. The inputs identify the
+  negative projected coordinates, the two forms on them, the
+  codimension bound and a linear injection of the residue tensor.
+- thm:selmer-basis. =Sym5FanoSelmer.SevenAdic.basis_of_reduction= in
+  module =Sym5FanoSelmer.SevenAdic= uses the residue isomorphism and
+  =Sym5FanoSelmer.IntegralPair.basis_of_residual_pair= in module
+  =Sym5FanoSelmer.IntegralPair=. The integral module is assumed finite
+  free. =Sym5FanoSelmer.SelmerBasis.rational_dimension= extends the
+  resulting basis. Identifying this scalar extension with rational
+  Selmer cohomology remains an arithmetic obligation.
+- cor:cycles-units. =Sym5FanoSelmer.SelmerBasis.unit_plane= and
+  =Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane= identify the
+  span of the image of the ordered pair under the given injection.
+  The two projected generators change sign together in the negative
+  coordinates. No particular cycle-to-unit assignment follows.
+
+* Validation
+
+Sol reviewed 0ab2a837b. Added the explicit finite-free and row
+restrictions to the prose and removed an unused hypothesis.
+Terra reviewed the expanded 04d90eee0 including the exact plane.
+No outstanding defect. Directed checks only. All seven mathematical
+modules, the import gate and the audit were inspected. No custom axiom,
+native evaluation, generated certificate or mathematical oracle.
+
+Guarded incremental replay from the checkout root at bf0d7fe01 sources
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+lean/scripts/guarded-lean --root "$PWD/papers/sym5-fano-selmer/lean" Sym5FanoSelmer/Verification/AxiomAudit.lean
+#+end_src
+
+Run 20261215-235218-b60239c9 passed both targets and exact aggregate.
+The guarded single-file capture is supplementary. Its SHA-256 is
+f3ce1e86674e828af62468d91e0f4e5ca70b6cff408609e08ed99c3451607e0a.
+Both outputs matched all 61 expected lists. Three are empty, 26 use
+propext and Quot.sound and 32 also use Classical.choice. This checks
+the logical closure, not a second clean checkout. The manuscript-side
+gate and source mapping belong to C1687.
+
+* Mystery ledger · ej + tt
+
+Settled. The unit plane follows without another prime or a new
+arithmetic assumption. Its dimension and independence also show that
+the reduction fills the joint kernel. Only an inequality comparing the
+codimension with the valuation is needed. The abstract proof gives no
+canonical coordinates for the individual cycle images, which would
+require comparing both maps on generators. The formalization gives
+no evidence of analytic vanishing. No incidental discovery to log.
