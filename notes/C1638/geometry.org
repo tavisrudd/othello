@@ -1,0 +1,320 @@
+#+title: C1638 · Recovering hidden geometry and the genus of a loss detector
+#+date: 2026-12-15
+
+Private proof record for [[file:index.org][C1638]]. No priority claim. The implications
+below use existing theorems at revision 572da3e16. They require no new
+computational classification. The finite and arithmetic inputs retain the
+trust boundaries of the source papers. File paths below start at papers/.
+
+* A hidden partition from one bit per pair
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4c1c67e8b8
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+** Setup and imported facts
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4bcbf16b64
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+Let D be the binary nullspace of the passant-by-internal incidence matrix
+of a nonsingular conic in PG(2,13). By q13-passant-code,
+passant_code_q13.tex, thm:main and the pair table at lines 578–642,
+
+- D is [78,36,12] with 364 minimum supports. Every coordinate occurs in
+  56 supports. Every pair occurs in 6, 7, 8, 9 or 12 supports.
+- For off-diagonal pair counts c, put zero on the diagonals of both
+  R=(c mod 2) and A=([c=8]). Then im R=D and ker A=D over the binary
+  field. Each row of R has weight 28. The rows of A are the incidence
+  rows under polarity.
+- The integer counts reconstruct the plane with its conic and polarity
+  up to isomorphism. The elliptic relations give the operator field
+  acting on D by prop:hidden-field. A named generator is determined only
+  up to Frobenius.
+
+Use inner code I=D^⊥ with any binary encoder from L=F_(2^42) and a
+nonempty list of blocks indexed by an L-linear outer code O. Write
+d=d(O^⊥), with infinity for the zero dual. Permute the physical coordinates
+arbitrarily and suppress their block names. For i≠j let M_ij count the
+inclusion-minimal helper sets of size at most 11 recovering coordinate i
+and containing j. Only linear recovery is counted. Ignore diagonal entries.
+
+** Claim G1. A binary observation recovers the planes
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4a08d8e268
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+For d≥13, either M mod 2 alone or [M=8] alone determines the block
+partition and every inner code and marked plane up to isomorphism.
+
+Indeed a binary word of the global dual maps blockwise under the inner
+functional map to a member of FD(O), which has the block weight of the
+corresponding outer dual word. This uses compositional-recovery,
+compositional_recovery.tex, definitions of Φ and FD and trace duality.
+Thus any nonzero global dual word of weight at most 12 belongs blockwise
+to D, so has weight 12 in exactly one block. Conversely every such word
+is present. A minimal recovery of i through 11 helpers is exactly one
+such support with i removed. This also follows from the minimal-support
+confinement theorem. Here the direct proof will handle equality below.
+
+Hence M is a permutation of the direct sum of the integer pair matrices.
+Taking the image of the parity matrix or the kernel of the equality-to-8
+matrix gives the same direct sum of copies of D, without knowing the
+partition. Its weight-12 words give all the original supports, since a
+word meeting two summands has weight at least 24. Recount pairs. The
+positive entries give disjoint complete graphs on the blocks. Apply
+q13-passant-code separately to each. This argument can enumerate all
+12-subsets of physical coordinates. It gives identifiability without
+asserting practical decoding time. Unary support counts are constant,
+so do not even recover a nontrivial partition.
+
+This determines the binary inner images. It cannot specify an encoder
+identification with L or recover O. For example, on 13 blocks both the
+full outer space and a single parity check have exactly the same data.
+
+** Claim G2. One finite survival setting suffices
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de49e248ba43
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+Let d≥12. The global binary dual still has minimum distance 12. Write
+b_i for the number of radius-11 minimal repairs at i. For independent
+availability with common probability p on the helpers other than j,
+let P_ij(p) be the probability that making j available changes failure
+to success for radius-11 recovery of i. Equivalently it is the change
+in reliability when forcing j from absent to present. Then for 0<p≤1,
+
+  0 ≤ M_ij − P_ij(p)/p^10 ≤ binom(b_i,2) p^6.
+
+Each repair containing j has ten other requirements. Two different
+repairs of i share at most five helpers because the sum of their two
+weight-12 dual words has weight at least 12. The event for two repairs
+containing j thus needs at least 16 available coordinates other than j.
+The same lower bound holds for one containing j and one avoiding it.
+The union bound gives the upper estimate on P. The first two terms of
+inclusion-exclusion for repairs using j, minus the union bound for pairs
+with a repair avoiding j, give the lower estimate. This also proves
+M_ij=[p^10]P_ij(p).
+
+For d≥13 one has b_i=56. At p=1/4 the normalized error is at most
+1540/4096 < 1/2. Rounding recovers every integer even with additional
+absolute error less than (1/2−1540/4096)·4^(-10) in each measured P.
+This is an observation accuracy condition. It gives no low sample
+complexity guarantee.
+
+** Claim G3. Identification with actual escaping minimum repairs
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4867323035
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+At d=12 a nonlocal weight-12 word must use one coordinate in each of
+12 blocks. For every pair in the same block the count is unchanged.
+For different blocks u,v the count is at most the number of distinct
+minimum outer dual supports containing u,v. For a fixed such support
+the outer words form one L-line, since eliminating one position would
+otherwise decrease their weight. Prescribing the coordinate at u fixes
+its nonzero functional and hence fixes the word on that line. At each
+remaining block at most one physical coordinate has the prescribed
+functional, since D has no word of weight two.
+
+Thus [M=8] still reconstructs the blocks and inner geometry whenever
+at most seven minimum outer supports pass through each pair of blocks.
+This works even with genuine nonlocal ties. Take one all-ones parity
+check on 12 blocks and identical encoders. Each coordinate has its
+11 copies in the other blocks as a minimal repair, beside its local
+repairs. The parity signature changes on every such cross pair.
+
+The bound seven cannot simply be replaced by eight in the assertion
+that the equality bit is unchanged. Take eight independent checks with
+common first two blocks and ten fresh blocks per check, all coefficients
+one. Any combination using two or more checks has at least twenty
+private positions. With identical encoders a matched coordinate pair
+in the first two blocks has count exactly eight. The equality graph
+acquires extra edges. This does not prove impossibility of identification
+from that graph.
+
+A separate sufficient condition works even for uneven loads. In the
+matrix [M≥6] set the diagonal to one. Suppose each row differs in at
+most 38 bits from the indicator of its true block, counting spurious
+contacts and subsequent noise together. Rows within a block then have
+Hamming distance at most 76. Across blocks their distance is at least
+156−76=80. This recovers the partition by row comparison. For instance
+at most 21 transversal repairs per coordinate yield at most
+floor(11·21/6)=38 spurious bits per row. Use the original within-block
+parity bits to reconstruct each geometry afterwards. The radius 38 is
+best possible for arbitrary indicator corruption. Split two blocks into
+halves of 39 and interchange one half of each. The union of the old and
+new equivalence relations adds exactly 39 bits to each row of either
+partition. This ambiguity concerns corrupted partition indicators only.
+
+* Correcting errors in the parity data
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de47dd2f4999
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+** Claim G4. A distance guarantee
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de460bda7016
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+Consider the family of parity signatures of G1 on a fixed labelled set
+with any hidden partition. Distinct signatures differ on at least 20
+unordered pairs. Consequently any e erroneous and s erased pair bits
+with 2e+s<20 admit unique correction under the promise. The guarantee
+also works within each recovered block in G3. Exhaustive comparison of
+permutations suffices for this statement. No optimality is claimed.
+
+Take two such signatures R and R' and put Δ=R+R' over F_2. Let S be the
+endpoints of the m changed edges, U its complement. All degrees on S
+are even and positive, since both matrices have row sums 28 over the
+integers. Also m is even, since the two graphs have equal edge counts.
+Thus for 0<m<20 we have |S|≤m≤18.
+
+Write V=im R and V'=im R'. Let h be the dimension of the subspace of V
+supported in S. The columns indexed by U are common to both matrices.
+By symmetry their rank equals the dimension of the projection of V to
+U, namely dim V−h. As dim V'=dim V this gives dim((V+V')/V)≤h.
+The image of Δ lies in V+V' and is supported on S. Mapping this image
+to the displayed quotient has kernel of dimension at most h. Hence
+
+  rank Δ ≤ 2h.
+
+If |S|<12 then h=0. If |S|<18 then h≤1 because two independent binary
+words and their sum have total weight at least 36 and at most 2|S|.
+In this latter case nonzero Δ has rank two, since it is alternating.
+Represent it as xyᵀ+yxᵀ by reducing the alternating form. The three
+possible nonzero pairs (x_i,y_i) partition S into at most three classes.
+Different classes are fully joined, each class independent. In the
+bipartite case both parts have size at least two by even degrees, so
+there are at least 2(|S|−2) edges. In the tripartite case the fewest
+edges for three nonempty classes occur at sizes 1,1,|S|−2, giving
+2|S|−3. Either bound contradicts m≤18 since |S|≥12.
+
+Finally if |S|=18 then h≤2. Three independent binary words have seven
+nonzero combinations of total weight at least 84 but at most 4·18.
+Here m=18 forces every changed row to have weight two. A row basis
+must cover all 18 positions, requiring at least nine rows, contrary
+to rank Δ≤4. This proves the claim.
+
+For erasure of entire directed rows with the other rows fully visible
+there is also a direct rank algorithm. Any 11 missing rows leave a
+spanning set for V by the same projection identity. Erasing the 12 rows
+of a minimum support lowers the rank, showing the limit of this algorithm
+without proving an identifiability obstruction for stronger algorithms.
+
+* Installing a helper gives a projective recognition test
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4520a0259b
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+** Claim G5. The graph of improvements determines a four-frame
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de44a82df019
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+Take four points A of PG(2,F), no three collinear. Choose representatives
+as columns. For a projective direction x let λ_A(x) be the least number
+of columns spanning x, the rank-one ordinary labelled cost. Its value is
+independent of scalings. Use only the abstract set X of directions with
+cost three, with one bit for each pair x≠y in X indicating whether
+installing x as one additional helper drops the cost of y to at most two.
+
+Since y has no old two-column expression and y≠x, the bit is one
+exactly when xy passes through a point of A. Equivalently, for fixed
+representatives some nonzero a gives λ_A(y−ax)=1. In particular the
+bit is symmetric. X is the legal fifth-point set, and this graph is
+precisely the uncoloured continuation graph. By continuation-graph-rigidity,
+continuation_graph_rigidity.tex, cor:reconstruction, for |F|≥9 any
+isomorphism to another frame graph determines a field isomorphism and
+extends uniquely to a projective semilinear equivalence. With a supplied
+finite field thm:recognition gives quadratic recognition in |X|. At
+orders 5 and 8 the graph admits additional automorphisms as recorded in
+that paper. The cost argument uses only spans and also works over infinite
+fields independently of any trace-dual formalism.
+
+This observation needs neither the colours of the responsible helpers
+nor coordinates on X. In a different observation model one knows the
+embedded set X itself. For six arc columns over F_11, λ=3 is again exactly
+the locus off all chords. If this embedded locus lies on a conic,
+clebsch-rigidity, clebsch_rigidity.tex, thm:rigidity forces it to fill a
+nonsingular conic and the six columns to be a Clebsch hexagon up to
+projective equivalence. This does not single out one labelled hexagon
+inside the fixed plane.
+
+* An arithmetic interpretation of a clipped recovery cost
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de43cb6c9b1c
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+** Claim G6. Minimum genus and explicit witnesses
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de42407351ec
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+Let G be a list of nonzero binary columns and t a nonzero target in
+their span. Write λ_G(t) for the smallest number of columns supplying
+t. Give the columns and the extra target position separate nonzero
+rational marks a_i with distinct finite J(a_i) outside {0,1728}, where
+
+  w=x³−27,    J(x)=(w+27)(w+3)³/w,    q_a(x)=x²+ax+a².
+
+Take the product space C=ker[G|t]. Each c in C specifies the product
+F_c of the q_(a_i) on its support. This is the input to
+projective-nine-signs, main.tex lines 89–131, which adjoins the square
+roots of the basis products at all twelve roots of J(x)=j over their
+splitting field. The degree in question is relative to this field.
+Exclude the marked values and 0,1728 as in that source.
+
+The minimum genus over the geometrically connected loss quotients of
+projective-nine-signs, geometry.tex, eq:loss-subgroups, is
+
+  min { d(ker G)−1, λ_G(t) }.
+
+Indeed C is nonzero by recoverability and its minimum distance δ is
+at least two by nonzero columns. Words with target bit zero are the
+old dependencies. Words with target bit one are precisely solutions
+to Gu=t augmented by one. Hence δ=min{d(ker G),1+λ_G(t)}, using
+infinity for the zero code. Apply thm:genus in geometry.tex. Each
+minimum word supplies the attaining curve y²=F_c(x), j=J(x).
+If λ_G(t)<d(ker G)−1 all minimum words arise from cheapest repairs.
+At equality both types supply curves. Above it, minimum words come
+only from old dependencies. These are assertions about the word
+witnesses and do not classify all attaining quotients.
+
+For positive admissible marks, thm:rational in main.tex now says
+that only finitely many rational j are deficient exactly when the
+helper columns are distinct and none equals the target. With signed
+marks a repeated column is allowed precisely when every pair in its
+multiplicity class has mark ratio in {−1,−3,−1/3}. Such a class has
+size at most two because three nonzero rationals cannot have all
+three pairwise ratios negative.
+
+For the concatenated binary code of G1 take the full generator matrix,
+designating any one coordinate as t and all others as G. Its dual C
+has minimum distance 12. Each block gives 364 minimum-word witnesses
+of genus 11 and every minimum word is local. For d=12 the additional
+transversal words of G3 also give genus 11. The supports labelling
+these witnesses give the pair counts used above. No reconstruction
+from abstract unmarked curves or count of their isomorphism classes
+is implied.
+
+* Checks and remaining limits
+:PROPERTIES:
+:ID: org:01a2790c-3aa1-71ab-807d-de4103d15bb6
+:ADDED: [2026-12-15 Tue 02:32]
+:END:
+
+The comparison began with the five Markdown files of papers/summary,
+including the abstract and verification boundaries. The proofs above
+cite the source theorems at the points of use. The general rank bound
+in G4 uses only symmetry, common rank and the distance of the image.
+The equality case in G3 separates a loss of confinement from a loss of
+identification. The exact permutation distance in G4 and reconstruction
+from more heavily contaminated equality graphs are open here. They are
+not needed for any of the stated conclusions.
