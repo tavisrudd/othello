@@ -66,3 +66,12 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms Sym5FanoSelmer.SevenAdic.residueScalars
 #print axioms Sym5FanoSelmer.SevenAdic.finrank_reduction
 #print axioms Sym5FanoSelmer.SevenAdic.basis_of_reduction
+
+#print axioms Sym5FanoSelmer.SelmerBasis.independent_of_transport
+#print axioms Sym5FanoSelmer.SelmerBasis.defect_eq_zero
+#print axioms Sym5FanoSelmer.SelmerBasis.residual_bound
+#print axioms Sym5FanoSelmer.SelmerBasis.unit_plane
+#print axioms Sym5FanoSelmer.SelmerBasis.reduced
+#print axioms Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane
+#print axioms Sym5FanoSelmer.SelmerBasis.rational_dimension
+#print axioms Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data
