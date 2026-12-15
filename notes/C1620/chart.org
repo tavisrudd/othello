@@ -1,0 +1,48 @@
+#+title: Integral coordinates for a redundant family
+#+date: 2026-12-14
+
+* Result
+:PROPERTIES:
+:ID: org:01a2779c-3cb5-74c5-9311-6fa4afc2b308
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+Use [[file:../C1573/tolls.org][the path costs]] for any finite list \(v_i\) in a unimodular symplectic \(\Z_p\)-lattice L, possibly dependent or nonprimitive. All exponents have positive valuation. Write V for the column map and \(V^\#x=(\langle x,v_i\rangle)_i\), \(\Omega=V^\# V\). Let \(\mathcal D\) denote the matrices with each ij entry divisible by \(p^{d_{ij}}\) (zero across components). Take B the strictly upper part of \(\Omega\), or any B with \(B-B^t=\Omega\) and \(v_p(B_{ij})\ge v_p(\Omega_{ij})\). Then the closed generated group consists exactly of
+\[
+ I+VZ(I-BZ)^{-1}V^\#,\qquad Z=Z^t\in\mathcal D .
+\]
+This is an integral parametrization at two. The image may have repeated parameters. Modulo any \(p^k\) the same formula works over the residue ring, since every allowed symmetric Z lifts. Equivalently for a proposed increment Y the linear constraint \(VCV^\#=Y\) and the quadratic constraint \(C-C^t=C^t\Omega C\) with \(C\in\mathcal D\) are necessary and sufficient.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a2779c-3cb5-74c5-9311-6fa3895934da
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+First suppose the v's are a basis of a direct summand of L. Extend to any lattice basis. Give the unused directions no generators. The walk necessity proof then gives zero coefficients involving them, while the correction proof on the used directions is identical. In particular the span itself need not be symplectic. Since V is split injective and \(V^\#\) split surjective, the equation for \(I+VCV^\#\) to be symplectic is precisely \(C-C^t=C^t\Omega C\). Multiplication through gives
+\[
+ (I+C^t B^t)(Z-Z^t)(I+BC)=C-C^t-C^t\Omega C
+\]
+for \(Z=C(I+BC)^{-1}\). This change of variables and its displayed inverse preserve the entry bounds by geometric series, since each contraction against B joins two walks at a cost at least the intervening toll. All inverses converge even at two.
+
+For a general list adjoin one hyperbolic plane per generator, replacing \(v_i\) by \(v_i+e_i\) for the first isotropic vector in the corresponding plane. These vectors span a direct summand and have the same Gram matrix. Their transvections preserve the perpendicular to the span E of the added \(e_i\), fixing E. The reduction \(E^\perp/E=L\) gives the original generators, hence exactly the original closed group by compactness and continuity. Reducing the entire parametrization gives the formula claimed. This does not assert that a redundant list has the basis index.
+
+* Odd primes
+:PROPERTIES:
+:ID: org:01a2779c-3cb4-7048-9a0c-5167e82c3643
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+For odd p take \(B=\Omega/2\). Then
+\[
+ 2(g-I)(g+I)^{-1}=VZV^\#.
+\]
+Indeed substitute \(g=I+VCV^\#\) and move the inverse through \(V^\#\). Thus the Cayley coordinate identifies the group with the additive lattice spanned by \(p^{d_{ii}} E_{ii}\) and \(p^{d_{ij}}(E_{ij}+E_{ji})\) for finite distances. This is a bijection of sets compatible with reduction, not an additive group isomorphism. In the ambient principal subgroup the same coordinate gives the entire Lie lattice multiplied by p, with inverse \(X\mapsto(I+X/2)(I-X/2)^{-1}\). Smith factors in this lattice therefore count every finite image. At two no division by two is needed for the first parametrization.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2779c-3cb4-7048-9a0c-51661cb95b6a
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+A tie between different routes never spoils the independent-coordinate proof, but coincident directions can erase a leading term after reduction. The lift avoids needing an independent residue basis in the original space. Whether at two one can count all images of arbitrary redundant lists by one additive lattice remains open here.

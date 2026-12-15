@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1620
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1573 J-F. Exact group in all residual characteristics extends the weighted bound. Test redundant directions by an integral chart and join the index and membership results for the local groups audience.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2779b-be6b-726e-b873-ab3a9d5e53be
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:50]
+  Note: Check the integral chart and separate the local group theorem from its motivating arithmetic question.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1620 — transvection-paths — exact congruence images for powers of symplectic transvections
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2779b-be6b-726e-b873-ab396d932036
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+[[file:../C1573/tolls.org][Basis theorem]] · [[file:../C1573/weighted-sources.org][source comparison]] · [[file:chart.org][redundant directions]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2779b-be6b-726e-b873-ab387223e1db
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+
+Private work here. Extend to papers/transvection-paths and release entries only after the editorial and evidence gate.
+
+* STARTED transvection-paths — exact congruence images for powers of symplectic transvections
+:PROPERTIES:
+:ID: org:01a2779b-be6b-726e-b873-ab37f36cbe4c
+:ADDED: [2026-12-14 Mon 19:50]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Verify both directions of the integral chart and settle scope against the precedents.
