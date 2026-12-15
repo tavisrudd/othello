@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1668
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested the same staged hook review from a fresh Fable reader.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 13:37]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+- Card state STARTED → DONE [2026-12-15 Tue 13:39]
+  Note: Independent Fable cover and payoff check complete. All findings within review scope.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
@@ -33,17 +37,17 @@ Independent Claude Fable hook review of paired cover
 :ADDED: [2026-12-15 Tue 13:37]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private notes/C1668 only. Fresh restricted Fable reader sees the tweet and cover before the follow-up plates.
 
-* TODO Independent Claude Fable hook review of paired cover
+* DONE Independent Claude Fable hook review of paired cover
 :PROPERTIES:
 :ID: org:01a27b6c-bf86-767c-9583-7786c98165e1
 :ADDED: [2026-12-15 Tue 13:37]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 13:39] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+See [[file:hook.org][cover review and follow-up]]. No guide edits.

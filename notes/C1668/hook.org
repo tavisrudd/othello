@@ -1,0 +1,28 @@
+#+title: Independent Fable cover review — 2026-12-15
+
+* Scope
+Fresh restricted claude-fable-5-2 session 02f18eb9-f491-4873-a05b-64bf1222531c.
+First read the Strogatz tweet and one-arithmetic-many-languages-paired.png.
+After recording the verdict, the same reader received printed plates 01–04 and 12 only.
+This tests the hook and its payoff. No proof or computation audit.
+Cover SHA-256 e23f403344e1a602ad3757cad19c947a6e6934e3d5cd740d95aeec2737b3de4a
+Guide SHA-256 51ae860801fd8cf3e52ea93100cca468b98aa4b4d819d1b88b7f4a0d395c29fc
+
+* First impression — minor revision
+Title, rank claim and plots registered first. The reader distinguished the
+proved rank from the conjectural double zero. Drift beside a wave would
+probably draw Strogatz in. A follower may stall at Selmer rank. The object
+appears late enough that a reader could attach the prediction to zeta.
+The horizontal scale matters because −√x bends the other way on a linear axis.
+The separate scaling and prime-power interpretation are easy to miss.
+
+* Follow-up — accept with two small fixes
+The table on 02 lets readers test independence for themselves. The upper
+bound is reported. Plates 03 and 04 separate the theorem, conditional results
+and numerical evidence. Naming the object in the headline now seems optional.
+Plate 12 explains the wave but leaves the upper plot unexplained.
+Fable recommends labelling log x on the cover and closing the loop on 12.
+After shifting the symmetric fifth centre from 3 to ½, a central zero
+has frequency zero. Its contribution is −2√x per copy, hence −4√x
+for the predicted double zero. Keep the title and concise exhibit.
+No guide edits. All observations were solicited review findings.
