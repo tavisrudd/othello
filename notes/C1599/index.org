@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1599
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1595 cold review led to a bound for arbitrary allowed sets, an exact patch optimum and a torus separation. Check before proposing an extension.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27757-17e0-73ac-99a9-b525b88d1fc6
+:ADDED: [2026-12-14 Mon 18:35]
+:END:
+#+title: C1599 — Check priority and referee the allowed-update theorem for transversal-survival
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27757-17e0-73ac-99a9-b524df8c0ce5
+:ADDED: [2026-12-14 Mon 18:35]
+:END:
+
+Read [[file:../C1595/geometry.org][the stronger theorem]] with [[file:../C1595/review.org][the scope of the earlier read]]. Depend on the precise site and check hypotheses in =transversal-survival=.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27757-17e0-73ac-99a9-b5230b6bb6de
+:ADDED: [2026-12-14 Mon 18:35]
+:END:
+
+Private reports under =notes/C1599/= only. No manuscript edits. Require a joint referee report and a scoped priority ledger before proposing a revision.
+
+* TODO Check priority and referee the allowed-update theorem for transversal-survival
+:PROPERTIES:
+:ID: org:01a27757-17e0-73ac-99a9-b5227ea32e78
+:ADDED: [2026-12-14 Mon 18:35]
+:END:
+
+Give a fresh Astra referee the statements and proofs without earlier reviews.
+Check the outside-site bound, exact target optimum, attainment and diagonal
+torus obstruction. Follow [[file:../literature-audit-conventions.md][the literature protocol]] for discrete transversal
+paths, correctable erasures and weighted logical distance. Separate the known
+distance invariant from its implications for coherent survival. Return a
+claim-by-claim disposition and proposed scope for =transversal-survival=.

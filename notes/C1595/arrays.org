@@ -11,7 +11,7 @@ Use thm:array of [[file:../../papers/transversal-survival/arrays.tex][transversa
      \max\{f(h),2^{-\max(h-s,0)}\},
  \qquad f(h)=2^{1-r(h)},\qquad r(h)=\text{largest odd integer at most }h.
 \]
-The supremum is attained except when h is even and s=1. The proof below addresses the finite model only. No change to the public note.
+The supremum is attained except when h is even and s=1. Here h≥3 by the array hypotheses. For s≥h one may apply the used generators successively in single jumps with survival one. Hence assume s<h. The proof below addresses the finite model only. No change to the public note.
 
 * Odd families and crossing
 :PROPERTIES:
@@ -33,7 +33,7 @@ The first inequality maximizes a linear form over the triangle cut by \(xC\le yD
 :ID: org:01a2768c-f277-71f6-b021-54d290aa45e6
 :ADDED: [2026-12-14 Mon 14:54]
 :END:
-Assume \(2\le s<h\). Use the signs of the two products on all h rows for locating a crossing only. No formula for full agreement is assumed. With x,y,C,D as above at the selected vertex, omit the reserved position of largest odds \(p_j/(1-p_j)\). If the common y or reserved C is zero, retain a reserved zero of p whenever needed by omitting a different position. In detail, if x=0 both common products vanish. For x>0 and y=0 the inequality forces C=0. If C=0 with y>0, keeping such a zero gives only the bound y, so in this case we use \(C'/D'=0\) when \(D'>0\) or both products zero, as below.
+Assume \(2\le s<h\). Use the signs of the two products on all h rows for locating a crossing only. No formula for full agreement is assumed. With x,y,C,D as above at the selected vertex, omit a reserved position of largest \(p_j\), hence largest odds. If x=0 both common products vanish. If C=0 the retained positions still include a zero, giving agreement at most \(y\le\sqrt{xy}\). Otherwise \(xC\le yD\) forces \(y,D>0\).
 
 Write \(C',D'\) for the reserved products after this omission. In the positive case \(C>0\) forces \(D>0\), and
 \[
@@ -45,7 +45,7 @@ The omitted odds were at least their geometric mean. At least one reserved posit
         xC'+yD'\le\frac{x\sqrt{y/x}+y}{1+\sqrt{y/x}}
                    =\sqrt{xy}\le2^{-(h-s)}.
 \]
-This also holds in the zero cases just described. For \(s\ge h\) the trivial bound one suffices.
+This also holds in the zero cases just described.
 
 * Even h and one change
 :PROPERTIES:

@@ -19,7 +19,7 @@ Take the hypotheses of thm:distance with d sufficiently large depending only on 
 \[
                \min_i\|A(U_i)\|^2\le e^{-c(d-s)}.
 \]
-There is no bound on the number of vertices. For single-qubit sites the optimal scale is exponential in d−s. If s≥d a minimum logical Pauli can be applied in one jump with survival one. For grouped sites a jump counts every qubit of each changed site.
+There is no bound on the number of vertices. For single-qubit sites, optimizing over the choice of distinct logical endpoints, the scale is exponential in d−s. In this single-qubit model, if s≥d a minimum logical Pauli can be applied in one jump with survival one. For grouped sites the one-jump threshold is the minimum total qubit size of all sites meeting a nontrivial logical Pauli, minimized over such Paulis. See [[file:geometry.org][the proof for arbitrary allowed updates]].
 
 ** Static separation of high-survival actions
 :PROPERTIES:
@@ -74,7 +74,7 @@ For any qubit stabilizer code with a partition into r≥2 cleanable colours and 
             \operatorname{diam}\operatorname{spec}(L)
                      \ge 2\sin(\pi/2^{r-1}).
 \]
-At every nonscalar logical parent choose a Pauli giving a nonidentity commutator and clean its representative off the next colour. Every depth-r word is physically I, since on each site some commutator has an identity Pauli factor. The first scalar in this chain is therefore −I at a depth \(j\le r-1\), by Hermiticity of the Paulis. For r=2 this says L anticommutes with some Pauli, so its spectrum contains an antipodal pair.
+At every nonscalar logical parent choose a Pauli giving a nonidentity commutator and clean its representative off the next colour. Every depth-r word is physically I, since on each site some commutator has an identity Pauli factor. A nonscalar parent at depth r−1 would admit one more nonidentity child, a contradiction. The first scalar in this chain is therefore −I at a depth \(j\le r-1\), by Hermiticity of the Paulis. For r=2 this says L anticommutes with some Pauli, so its spectrum contains an antipodal pair.
 
 For r≥3, a strictly smaller diameter would put the spectrum in an arc of length \(\theta<2\pi/2^{r-1}\le\pi/2\). Indeed choose one eigenvalue as origin. All angles have absolute value below this bound, and the two extremes are separated by less than π, so their separation also satisfies the bound. Rephase to center the arc. The largest absolute eigenangle equals the maximum real spherical angle between a unit vector and its image, by taking real parts of the inner product in an eigenbasis. This angle is subadditive under products and invariant under inverse and conjugation. Every commutator at depth j thus has largest absolute eigenangle at most \(2^j\theta/2<\pi\), impossible for −I.
 

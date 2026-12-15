@@ -1,0 +1,240 @@
+#+title: Which sites may change together? Survival and the distance left outside an update
+#+date: 2026-12-14
+
+* Result
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-106948c6435a
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+Two updates on the square torus can each change L horizontal edges,
+meeting every row. One can implement a logical Pauli immediately.
+For the other, even arbitrarily many updates interleaved with
+single-qubit changes force exponentially small survival.
+The distinction is how far the allowed set is from supporting a
+logical operator. This observation also corrects the grouped-site
+interpretation of the cardinality threshold in [[file:distance.org][the discrete bound]].
+
+Keep the qubit stabilizer code, partition into sites of at most q
+qubits, check weight w and qubit incidence Δ of
+[[file:../../papers/transversal-survival/relations.tex][transversal-survival]]. The code encodes at least one qubit.
+Let \(\mathcal J\) be any family of sets of whole sites covering the sites.
+An update may change any subset of one member. All vertices are
+products over the same sites. Only the vertices are tested on the
+original encoded input, with no intervening projection or recovery.
+
+For a physical Pauli P write S(P) for its set of nonidentity sites.
+Let \(\mathcal L_*\) consist of the centralizing Paulis acting
+nonscalarly on the code. Put
+\[
+ t=\min_{J\in\mathcal J,\ P\in\mathcal L_*}|S(P)\setminus J|.
+\]
+Equivalently, t is the fewest extra sites one can add to some allowed
+set to make its erasure uncorrectable. Indeed erasure correction on a
+set requires scalar compression for every operator supported there,
+and expanding in Paulis gives exactly the displayed test.
+
+Let B be the supremum, over all finite sequences with exact endpoints
+of projectively distinct logical actions, of their minimum best-input
+survival \(\|V^*UV\|^2\). Then for sufficiently large qubit distance d,
+\[
+                    2^{-t}\ \le B\ \le \exp(-ct).
+\]
+The constant c>0 and distance threshold depend only on q,w,Δ.
+The upper bound applies separately to every such sequence. The lower
+bound chooses its endpoint. The lower bound and the one-step criterion
+below hold at every distance.
+
+** Proof of the upper bound
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-1068d4a31866
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+The t=0 case is trivial. Coverage and a weight-d logical Pauli give
+\(t\le d-1\) by covering one occupied site. Suppose every vertex has
+survival greater than \(\exp(-ct)\). Take c at most the constant a
+in [[file:distance.org][static separation]]. Every vertex then belongs to that high-survival
+set. For neighbours \(U,U'=OU\), O is supported on an allowed J.
+Each term of \(U^*b_k(H)OU\) is supported on J and at most wk
+additional sites. Conjugation by U preserves this whole-site support
+and each completed test meets at most w sites. For \(wk<t\) its
+compression is scalar, including when J is much larger than d. This
+is the sole change to the detection argument.
+
+For \(t\ge w+1\) take \(k=\lfloor(t-1)/w\rfloor\).
+By one-sided interpolation, energy control and polar replacement,
+\[
+ {\rm dist}(L_U^*L_{U'},\mathbb C I)
+ \le 2^{-k/2}\exp((1+K\ell C/2)ct)+2\exp(-bd).
+\]
+Choose \(c(1+K\ell C/2)<(\log 2)/(4w)\). For all sufficiently
+large t the right side is less than half the static gap τ.
+For the remaining positive t use the small-t leakage estimate of
+[[file:distance.org][the same proof]], since \(U^*U'\) itself has scalar compression.
+Decrease c and increase the threshold on d once for this finite
+range. In both cases passing to a unit scalar costs at most a factor
+of two. Neighbours therefore lie in the same static class. Distinct
+exact logical actions cannot share a class.
+
+A shorter variant for the path theorem alone translates the starting
+gate to I and applies the dichotomy only against I. If the preceding
+polar factor is exponentially close to a phase and the step is within
+τ/2 of it, the next polar is within τ of a phase and the dichotomy
+resets the error to exponentially small. This uses only the original
+one-gate commutator length \(3\cdot 2^r-2\). Keep the two-gate proof
+when claiming a partition of the entire high-survival set.
+
+** Proof of the lower bound
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-106786bf9a5f
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+Choose P,J minimizing first t and then \(|S(P)|\). No nonempty
+proper subproduct of its nonidentity site factors centralizes the
+checks. If it did, either it or its complement would be a nontrivial
+logical Pauli, with no larger outside count and a smaller total
+support. Thus all proper nonempty subproducts compress to zero.
+At least one occupied site lies inside J, since otherwise coverage
+allows a better choice for this P.
+
+Choose Hermitian site factors. Rotate the t outside factors separately
+from I to \(\exp(i\pi P_j/4)\), jump on the occupied sites in J from
+I to \(iP_j\) simultaneously and finish the outside rotations one
+by one to \(iP_j\). Coverage permits each single-site change.
+Before the jump only the empty term survives, after it only the full
+term does. Their squared amplitudes have minimum \(2^{-t}\).
+This construction has at most \(2t+1\) changes.
+
+** One-step threshold and budgets
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-1066f8cc1338
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+A single jump can change an exact logical action to another iff t=0.
+For necessity take the relative gate and expand on its allowed set.
+For sufficiency apply the supported logical Pauli. With qubit costs
+equal to the sizes of the sites the least budget for one step is
+\[
+                \min_{P\in\mathcal L_*}\sum_{j\in S(P)}|j|,
+\]
+where \(|j|\) counts qubits in site j. This can exceed d. Pairing
+each data qubit with a new fixed ancilla gives threshold 2d, since
+the ancilla factors have only scalar centralizer action. If a budget
+fails to cover all sites the one-step criterion still holds. The
+general constructive lower bound assumed coverage.
+
+For single-qubit sites with every set of at most s available,
+\(t=(d-s)_+\). With grouped sites and s<d the old qubit-count proof
+still gives its stated bound, or use \(qt\ge d-s\) when covered.
+
+* Exact target formula for arrays
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-106513447455
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+Use [[file:../../papers/transversal-survival/arrays.tex][the array criterion]] on single-qubit sites. For each basis generator
+g used by the target, let m_g be its assigned weight. There are m_g
+disjoint parallel representatives of its partner. Let b_g be the
+maximum number of these representatives met by one allowed set.
+For a column generator the partners are the rows, and conversely.
+Define
+\[
+ F_g=\max\{f(m_g),2^{b_g-m_g}\},\qquad F=\min_{g\ {\rm used}} F_g.
+\]
+Every finite sequence from I to the target has minimum survival at
+most F. For equality of the supremum assume for each used generator
+that some allowed set contains b_g positions on a single straight
+representative of g. The set and representative may depend on g.
+
+Indeed a step changes at most b_g partner coefficients. Apply the
+upper proof in [[file:arrays.org][the finite array calculation]] separately for each g.
+For the construction choose those b_g positions as the reserved
+ones on the straight representative. The kernel condition kills all
+nonempty proper subproducts. The jump construction therefore gives
+\(2^{b_g-m_g}\). A staircase of single-site rotations approaches
+\(f(m_g)\). Earlier completed generators are exact and multiplication
+by them preserves both support of changes and singular values of the
+compression. Concatenating gives supremum F.
+
+Finite attainment fails precisely when some minimizing g has even
+m_g and b_g=1. Necessity of failure is the overlapping-omissions
+argument and positivity of full outcomes in [[file:arrays.org][the parity proof]].
+Otherwise every minimizing generator attains F by a jump, and a
+finite mesh suffices for each strictly larger supremum. Thus an even
+generator with only singleton changes need not prevent attainment
+if a different generator sets a strictly lower threshold.
+
+** Square patches
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-10649af4172e
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+On the square torus of side \(L\ge3\), allow all subsets of any
+translated \(R\times R\) box of base vertices, including both
+outgoing edge orientations, \(1\le R\le L\). Each partner family
+meets a box in R parallel representatives and a straight generator
+has R sites inside a suitable box. Every nonidentity target has
+exact optimum
+\[
+               \max\{f(L),\,2^{R-L}\}.
+\]
+It is attained unless L is even and R=1. Even a box containing more
+than L physical qubits leaves an exponential barrier when \(R\le L/2\).
+
+* Equal update sizes can give opposite outcomes
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-10634e24cfb7
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+Allow all singleton changes, plus arbitrary subsets of one specified
+set of L horizontal edges. A full straight column of horizontal edges
+supports a logical X. It gives t=0. Instead choose the edges based
+at \((i,i)\) modulo L. The diagonal still meets every row but has
+\(t=L-1\). Thus merely counting the partner representatives touched
+can miss the entire exponential cost without the alignment assumption.
+
+Proof. Singletons leave at least L−1 sites by distance. For the diagonal
+a straight horizontal row gives the matching upper bound. Every
+nontrivial logical Pauli contains in its Z mask a nontrivial primal
+cycle or in its X mask a nontrivial dual cycle. The masks are cycles
+by the checks. Trivial homology in both would make the Pauli a product
+of checks. Decompose the chosen mask into edge-disjoint simple cycles.
+At least one has nonzero binary winding. Count its edges outside
+the diagonal, which are a subset of the outside support of the Pauli.
+
+Lift the cycle to the plane. Let a increase along the chosen edges,
+b transversely. On the primal graph \((a,b)=(x,y)\). On the dual
+graph use lower-left plaquette labels and \((a,b)=(y,x)\).
+A chosen positive a-edge starts at \(a-b=c\bmod L\), with c=0
+primal and c=−1 dual, since the dual edge starts at \((i,i-1)\)
+in plaquette labels. Nonzero transverse winding costs at least L
+outside edges. Otherwise parallel winding is nonzero. The function
+\[
+       \phi(a,b)=a-\left\lceil (a-b-c)/L\right\rceil
+\]
+has increment zero along each chosen edge, absolute increment at
+most one on all edges and period increment L−1 for translation by
+L along a. Summing increments proves the lower bound.
+
+* Review and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27757-9c45-7003-a35d-1062d07d9b86
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+A fresh Astra referee read both original arguments together before
+these extensions. See [[file:review.org][review disposition]]. Sol checked the outside-site
+proof and diagonal potential. Terra checked the target formula,
+attainment criterion and box example. These directed model checks
+are distinct from cold review of the stronger results.
+
+- The grouped threshold is settled by the one-step support test.
+- The apparent dependence on total jump size is settled up to the
+  exponential constant by t for freely chosen endpoints. The aligned
+  array case resolves the exact target question, including the tie.
+- The diagonal example explains why a row count can be vacuous. The
+  exact optimum for arbitrary unaligned sets, or a prescribed target
+  outside the array setting, remains open here. The lower construction
+  picks a minimizing Pauli and cannot establish either claim.
+- The constants in the general upper bound inherit the large
+  distance threshold of the closed-word proof. No useful finite-size
+  numerical guarantee is asserted from those constants. These are
+  private analytic results. No external priority claim or paper edit.

@@ -56,3 +56,5 @@ Test finite sequences of arbitrary length, with each update confined to s qubits
 [[file:distance.org][Comparison, static separation, discrete upper bound and endpoint gap]].
 
 [[file:arrays.org][Exact jump formula, finite attainment and review]]. Both private results are independent of the published text.
+
+[[file:review.org][Joint referee read and corrections]]. [[file:geometry.org][Arbitrary allowed updates and exact square patches]]. [[file:../C1599/index.org][Next review]].

@@ -1,0 +1,66 @@
+#+title: Discrete updates · joint cold referee read and corrections
+#+date: 2026-12-14
+
+* Record
+:PROPERTIES:
+:ID: org:01a27757-9c53-7688-bd6c-5ed78080d384
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+One fresh Astra model received only the proposition onward in
+=distance.org= and the statement through constructions in =arrays.org=
+at 54a454f72, plus the TeX body and references of =transversal-survival=
+at 8041038a8. The private review, motivation and comparison were withheld.
+The first reading recovered the vertex-only model, unlimited sequence
+length, two distinct quantifiers for the general and target bounds, and
+the exceptional single-change parity case. No human or priority review.
+
+* Journal report and disposition
+:PROPERTIES:
+:ID: org:01a27757-9c53-7688-bd6c-5ed6bc9f470b
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+- Contribution and scope. The static separation of the polar logical
+  actions explains why a finite sequence of arbitrary length cannot
+  accumulate an error large enough to connect distinct exact actions.
+  For a prescribed Pauli in the array setting the exact optimum can
+  be a supremum without being a maximum. No evolution with intervening
+  projection or recovery is modelled.
+- Correctness. The referee checked the imported energy, interpolation and
+  closed-word estimates. Expanding both products before compression gives
+  length at most \(4\cdot 2^r-2\). The small branch fixes the signs of
+  real commutator traces and gives a transitive class relation. One-sided
+  interpolation handles large residual distances. Polar control converts
+  best-input to worst-input leakage for the remaining cases. The endpoint
+  angle and defective colouring proofs passed.
+- The proper moments in the array proof were checked against the stated
+  kernels. Largest-odds omission avoids using the unavailable even full
+  moment. At one change the omissions force all but at most one midpoint.
+  Positivity of the compressed joint measurement then forces the last
+  midpoint. Its predecessor would also have to be all midpoints. The
+  staircase and concatenation respect the input quantifiers.
+- Exposition. Retain the separation of the static lemma from the jump
+  estimate. Recommendation was minor revision. No failure of either
+  central bound was found.
+- Material correction. The corollary about s≥d was ambiguous for grouped
+  sites. A fixed ancilla paired with every data qubit doubles the necessary
+  whole-site budget. [[file:distance.org][The revised proposition]] explicitly restricts that
+  corollary and identifies the optimized endpoints. [[file:geometry.org][The general argument]]
+  proves the exact grouped one-step threshold.
+- Minor corrections. Made the final nonscalar-parent contradiction explicit.
+  Stated h≥3, dealt with s≥h before splitting by parity and reduced the
+  zero-product case to retaining a reserved zero in [[file:arrays.org][the array proof]].
+  Checked these changes against the definitions and the positivity argument.
+
+* Consequence for the programme
+:PROPERTIES:
+:ID: org:01a27757-9c53-7688-bd6c-5ed574d73293
+:ADDED: [2026-12-14 Mon 18:36]
+:END:
+The subsequent [[file:geometry.org][arbitrary-update result and mystery ledger]] go beyond the
+material sent to the referee. The corrections and the new argument are
+private. [[file:../C1599/index.org][C1599]] owns the fresh check and literature comparison.
+The natural publication is a substantial extension of =transversal-survival=.
+The code class, survival observable, closed-word proof and intended reader
+are shared. Use the general theorem as the headline and the two equal-size
+torus updates as the visual explanation. Avoid a separate paper solely
+for the discrete array calculation.
