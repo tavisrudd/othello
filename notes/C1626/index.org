@@ -49,3 +49,4 @@ Private work inside this card only. No manuscript edits. Resolve risky claims by
 
 Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
 [[file:arity.org][Sharp joint support size]].
+[[file:last-layer.org][Exact last rank]].
