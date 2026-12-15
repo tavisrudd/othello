@@ -1,0 +1,155 @@
+#+title: C1677 · Vary the square inside the prescribed affine fibre
+#+date: 2026-12-15
+
+* Compression
+:PROPERTIES:
+:ID: org:01a27c0d-1d62-763b-8f92-3b2892e46611
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+Keep the first descent and definite construction of [[file:assembly.org][the proof]].
+In [[file:split.org][the choice of t]] omit both congruences at 7 and 13.
+It suffices to take t>1000 split completely in F, with
+arithmetic Frobenius a scalar of order seven on E[29].
+These conditions are compatible by abelianization and
+ramification at 29. In particular the determinant t
+has order seven modulo 29 and 29 does not divide t⁶−1.
+Keep the two generating Green types. Neither the flag
+calculation nor the identification of the tame generator
+uses the omitted congruences.
+
+The new order of operations is to prescribe the *entire*
+elliptic and affine datum, then vary the odd square in
+its fibre. This replaces the Sylow normalizer argument,
+the two residual kernels and the need to take prime-to-29
+parts in a joint odd image. It works simultaneously for any
+finite list of cocycles once a compatible elliptic and
+affine prescription has been chosen. It does not assert
+compatibility of arbitrary cocycle values.
+
+* Three uses of the same generator
+:PROPERTIES:
+:ID: org:01a27c0d-1d62-763b-8f92-3b27175d8174
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+On R let D be the tame generator with entries
+\(\xi^{t^i}\), \(0\le i<6\), of order \(t^6-1\)
+given by [[file:split.org][the split calculation]]. Let r denote the reduction.
+
+1. The power with exponent \((t^6-1)/(t-1)\) is a
+   scalar of order t−1, greater than six. Use its
+   first seven powers (including identity) in the
+   [[file:../C1554/odd-by-parity.org][translate proof, lines 242–304]]. The element h
+   is central in the joint semisimple image since the
+   projection to R is faithful. Its eigenvalues on
+   cohomology are among 1 and this scalar. All three
+   uses of translation need only seven *distinct* values
+   against a polynomial of degree six. No equality of
+   the seventh power with one is needed.
+2. The generator itself has six distinct nontrivial
+   eigenvalues on reduction. The same is true after
+   each transport to a conjugate place over t, since a
+   generator of the procyclic tame quotient stays a
+   generator under transport and both types are primitive.
+   Choose a lift in inertia of a topological generator.
+   Its 29-cyclotomic character is one. This gives both
+   split concentration tests in odd rank at one Chebotarev
+   prime. The even concentration prime is separate.
+3. A full copy of the cyclic orbit persists inside
+   every affine kernel used below. Only the residue r
+   is needed for this third assertion.
+
+* The finite fibre
+:PROPERTIES:
+:ID: org:01a27c0d-1d62-763b-8f92-3b26ad1d1785
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+Use a sign as in [[file:exponent.org][the finite-class proof]]. For the actual
+integral Fano class use just the positive sign. Let
+\(\rho_n\) be the elliptic action modulo \(29^n\)
+on \(G_k\), and let z be the sign-twisted cocycle on
+\(G_k\) with coefficients T[n] twisted by that quadratic
+character. On \(G_F\) the character disappears. Define
+\[
+  K_n=\{g\in G_F:\rho_n(g)=1,\ z(g)=0\}.
+\]
+This is normal in \(G_k\), as seen by retaining the
+quadratic character in the finite affine representation.
+On \(G_F\) the kernel of the residual elliptic image
+in this affine quotient is a 29-group. Indeed both
+the higher congruence group and the translations are
+29-groups. The same holds with a finite tuple of
+such cocycles, even of different signs and levels,
+using the maximum level.
+
+At a chosen place over t the elliptic action is unramified.
+Inertia acts trivially on the coefficients and z vanishes
+on inertia by [[file:exponent.org][the local H¹ calculation]].
+Thus \(\Gamma=r(K_n)\) contains the reduction of D.
+For an arithmetic Frobenius lift f there, \(f^7\) is
+trivial on E[29]. Consequently \(f^{7\cdot29^b}\)
+lies in \(K_n\) for large b. The exponent is coprime
+to six, so its image is still a monomial six-cycle.
+This is why imposing even a large finite list costs
+nothing in the square step.
+
+Fix *any* lift s outside \(G_F\) with elliptic reduction
+\(\pm\operatorname{diag}(5,20)\). Then \(s^{14}\)
+is trivial on E[29], so \(s^{14\cdot29^b}\in K_n\)
+for large b. Polarization and Schur give
+\[
+  r(shs^{-1})=A r(h)^{-t}A^{-1}\ (h\in G_F),\qquad
+  r(s^2)=a AA^{-t}.
+\]
+Apply [[file:square.org][the six-line lemma]] with the following small
+extension. In its hypothesis replace 7 by any integer
+d coprime to 6!, here \(d=7\cdot29^b\). In the
+definition of H take the 2d iterates. The induction
+on tori, Lie algebra, block and dimension arguments
+are identical. In the permutation quotient π normalizes
+P and \((\pi^2)^d\in P\), so \(\pi^2\in P\)
+by coprimality. The rest of the proof uses only this
+inclusion. The number of factors never enters the
+degree bound, which is separate in each variable.
+This yields \(u\in K_n\) with
+\[
+                r((us)^2)=a(r(u)A)(r(u)A)^{-t}
+\]
+having six distinct roots outside the prime field.
+The affine action of us is exactly that of s, hence
+so is that of its square.
+
+* Prescribing the affine datum
+:PROPERTIES:
+:ID: org:01a27c0d-1d62-763b-8f92-3b258642956f
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+First choose an s with the required residual sign and
+take its prime-to-29 part in the finite elliptic and
+quadratic image only. The resulting element in that
+image has order 14 and a lift s to \(G_k\). On the
+twisted T[n] the unique line fixed by its square is
+fixed before squaring. Indeed this is true modulo 29
+and follows integrally by the order-14 averaging projector
+P. On \(\ker(\rho_n|_{G_F})\), z surjects onto T[n]
+if its reduction is nonzero in H¹ over F. The elliptic
+image contains the central −I by taking a prime-to-29
+lift, so inflation contributes zero to residual H¹.
+Use absolute irreducibility and Nakayama on the image
+of the kernel. Therefore for a suitable v in that kernel
+\[
+                 Pz((vs)^2)=2P(z(v)+z(s))
+\]
+is a generator. Apply the finite fibre result to vs.
+At no stage take a prime-to-29 part of the affine
+translation. Use Chebotarev as in [[file:exponent.org][the exponent proof]].
+The depth and pairing conclusions are unchanged.
+
+In particular the mechanism does not require a single
+odd Galois element centralizing the even Galois image.
+It uses two different powers of one local Frobenius
+and two different powers of tame inertia, each for
+a specified quotient.
