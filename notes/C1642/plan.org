@@ -189,3 +189,25 @@ settle the target, follow the bounded extraction convention. If only
 the controls survive, retain the examples and close without a manuscript.
 Do not infer commercial value from a state count. The private engineering
 comparison can proceed independently using controls 1–4.
+
+* Private coordination
+:PROPERTIES:
+:ID: org:01a27a98-9a64-70fd-9d4b-bf019404e6ed
+:ADDED: [2026-12-15 Tue 09:45]
+:END:
+Ergodis-private uses its own numbering. C1707 owns the observation and
+edit matrix. C1708 measures propagation on the existing allocation tree.
+C1709 checks the meaning of a verified update. C1710 compares weighted
+menus with fresh preparation. Neither branch is a publication source.
+Exchange the four controls above and explicit hypotheses only.
+
+The closest empirical control is Ergodis-private C1061 probe 19,
+section 1. A baseline and gain vector answered every tested current
+value but failed under some updates. Changing the edit alphabet from
+a named member to a named profile affected which summaries sufficed.
+Compare two languages on the same state family. Can a group count
+support profile edits while requiring a separate assignment of names
+to groups for individual edits? Charge that assignment in part D.
+A concrete separation or an exact sufficiency criterion here would
+guide the choice of what the implementation must retain below a
+numerically unchanged parent.
