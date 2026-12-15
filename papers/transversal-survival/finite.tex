@@ -1,9 +1,9 @@
 \section{Finite updates for a prescribed logical Pauli}\label{sec:finite}
 Keep the arrays and single-qubit sites of Theorem~\ref{thm:array}.
-For a nonidentity logical Pauli \(P\), let \(S_{\mathcal J}(P)\)
-be the supremum of minimum survival over finite sequences of
-allowed updates from \(I\) to any exact product acting as \(P\)
-up to phase. Assume \(\mathcal J\) covers the sites.
+Use \(S_{\mathcal J}(P)\) from Theorem~\ref{thm:target} for
+a nonidentity logical Pauli \(P\), with the physical representative
+free. Here we compute this supremum exactly under an additional
+condition on the updates.
 
 Consider a column generator \(g=\bar X_i\) used in \(P\).
 Its weight \(m_g=a_i\) counts the rows representing its partner
@@ -43,9 +43,10 @@ missing from~\eqref{eq:proper}. We can still use the sign of
 the full difference \(A_D-B_D\) to locate a step.
 
 \paragraph{A change of sign.}
-Take two lists of length \(m\) for which these differences have
-opposite weak signs. Reserve \(k\) positions covering their
-unequal entries and write \(x,y\) for the two products on
+The endpoint signs give consecutive lists of length \(m\) with
+opposite weak signs of the full difference. They differ in at most
+\(k\) positions. Reserve \(k\) positions covering all changes,
+padding with unchanged positions as necessary, and write \(x,y\) for the two products on
 the common \(m-k\) positions. Interchange outcomes if needed so
 \(x\ge y\). On the list favouring the second outcome, the reserved
 products \(C,E\) satisfy \(xC\le yE\).
@@ -73,7 +74,7 @@ Thus in either case
 The last inequality in~\eqref{eq:finite-crossing} uses
 \(p_j(1-p_j)\le1/4\) on the common positions. Equality there
 forces every common entry to be \(1/2\).
-The endpoint signs give such a pair of consecutive lists, proving
+This proves
 the bound except when \(m\) is even and \(k=1\).
 
 \paragraph{One change and an even number of rows.}
@@ -135,6 +136,28 @@ supremum \(F\). For \(F_g>F\) a finite mesh suffices whenever
 the jump falls short of \(F\). For \(F_g=F\) the jump attains
 \(F\) except in the even case with \(k=1\) ruled out above.
 \end{proof}
+
+\paragraph{How the two bounds fit together.}
+Under alignment,
+\[
+        t_P=\max_{g\text{ used}}(m_g-k_g),\qquad
+        2^{-t_P}\le S_{\mathcal J}(P)\le 2^{1-t_P}.
+\]
+Indeed in any factorization of \(P\) into logical Paulis at least
+one factor must reverse the partner of \(g\). Every representative
+of that factor must meet all \(m_g\) disjoint copies, leaving at
+least \(m_g-k_g\) sites outside any allowed set. Alignment gives
+the reverse inequality using the basis generators themselves.
+The survival bounds now follow from Theorem~\ref{thm:finite}
+since \(k_g\ge1\).
+
+Here the exponent can exceed \(d\). On a rectangular torus with
+sides \(a>b\ge 3\), singleton updates give \(t_P=a-1\) for a
+straight logical string of length \(a\). If \(b\) is even, the
+midpoint rotation on a short string has survival \(2^{2-b}\) but
+singular compression by~\eqref{eq:string}. Taking \(a/b\) large
+shows why the polar argument cannot infer invertibility from
+survival above \(e^{-ct_P}\) alone.
 
 \subsection{Patches and diagonals on the square torus}
 Take \(L\ge3\) and allow any subset of the outgoing edges of

@@ -176,9 +176,13 @@ A path can be arbitrarily long. We need an estimate that does not
 accumulate error along it. We first compare any two transversal gates
 whose compressions have appreciable norm.
 
-For unitaries write
-\(\rho(X,Y)=\min_{|z|=1}\norm{X-zY}\).
-If \(A(U)\) is invertible let \(L_U\) be its unitary polar factor.
+When \(A(U)\) is invertible let \(L_U\) be its unitary polar
+factor. For a Hermitian logical Pauli \(Q\) write
+\[
+                     Q_U=L_U Q L_U^* .
+\]
+We compare these observables in norm. In particular \(Q\) and
+\(-Q\) must remain distinguishable.
 
 \begin{lemma}\label{lem:classes}
 There are \(a,b,\tau>0\) depending only on \(q,w,\Delta\) such
@@ -187,10 +191,12 @@ that for sufficiently large \(d\), each transversal \(U\) with
 \[
        \norm{A(U)/\norm{A(U)}-L_U}\le e^{-bd}.
 \]
-For any two such gates \(U,W\), either
-\(\rho(L_U,L_W)\ge\tau\) or \(\rho(L_U,L_W)\le e^{-bd}\).
-In the second case, if both gates are exact their logical actions
-agree up to phase.
+For any two such gates \(U,W\) and any Hermitian logical Pauli \(Q\),
+\[
+ \norm{Q_U-Q_W}\ge\tau\qquad\text{or}\qquad
+ \norm{Q_U-Q_W}\le e^{-bd}.
+\]
+In the second case \(Q_U=Q_W\) if both gates are exact.
 \end{lemma}
 \begin{proof}
 Colour the sites so that no check touches two of one colour, using
@@ -217,31 +223,35 @@ this gives invertibility and
               \norm{A(U)/\sigma_U-L_U}\le 2\eta/\sigma_U^2.
 \]
 
-Start with the two-letter word \(UW^*\). At level \(j=1,\ldots,r\)
-replace the current word \(Y\) by \(YPY^*P^*\), choosing any
-logical Pauli and a Hermitian physical representative \(P\) avoiding
-colour \(j\). The support of a commutator of products lies in the
+Start with \(U^*W\). At levels \(j=1,\ldots,r\) replace the
+current physical word \(Y\) by \(YPY^*P^*\), choosing a Hermitian
+physical Pauli \(P\) avoiding colour \(j\). At the first step
+require \(P\) to represent \(Q\). At each later step it may
+represent any logical Pauli. The support of a commutator of products lies in the
 intersection of their supports \cite[(22)]{jky}. Thus every depth-\(r\)
 word is scalar. Its expanded length is at most \(m\), since each step
 takes length \(h\) to \(2h+2\). This is the cleanable-region argument
 of~\cite[Lemma~5]{py}.
 
 We apply Lemma~\ref{lem:words} to the expanded word. This avoids
-any assumption on the survival of \(UW^*\) itself. The Pauli letters
+any assumption on the survival of \(U^*W\) itself. The Pauli letters
 are exact and have zero energy. Divide each compressed \(U\) or
 \(U^*\) by \(\sigma_U\) and similarly for \(W\). The distance of the
 product to scalars is now at most \(\eta e^{mad/2}\).
 Replacing these normalized contractions by their polar factors
-costs at most \(2m\eta e^{ad}\) by telescoping. Consequently every
-depth-\(r\) logical commutator of \(L_U L_W^*\) is within
-\(\delta=\eta e^{mad/2}+2m\eta e^{ad}\) of scalars.
+costs at most \(2m\eta e^{ad}\) by telescoping. Thus starting with
+\[
+             Y_1=L_U^* L_W Q L_W^* L_U Q
+\]
+and taking \(r-1\) further logical Pauli commutators gives distance
+at most \(\delta=\eta e^{mad/2}+2m\eta e^{ad}\) to scalars.
 
-Suppose \(\rho(L_U,L_W)<\tau=2^{-r-2}\). Every descendant at depth
-\(1\le j\le r\) is within \(2^j\tau\le1/4\) of \(I\), since
-taking a commutator with a fixed Pauli at most doubles the error
-and removes the initial phase. In particular each such descendant
-has positive real normalized trace. Reality follows by cyclicity
-because it is a product of two Hermitian involutions.
+Suppose \(\norm{Q_U-Q_W}<\tau=2^{-r-2}\).
+Then \(\norm{Y_1-I}=\norm{Q_U-Q_W}<\tau\). At every level
+\(1\le j\le r\) the words are within \(2^{j-1}\tau\) of \(I\),
+since taking a commutator with a fixed Pauli at most doubles the
+error. Each has positive real normalized trace. Reality follows
+by cyclicity because each is a product of two Hermitian involutions.
 
 Descend one level. If every child \(YPY^*P\) of a logical parent
 \(Y\) is within \(\delta\) of scalars, it is within \(2\delta\)
@@ -249,23 +259,25 @@ of its normalized trace times \(I\). By unitarity that positive
 trace is at least \(1-2\delta\). Hence
 \(\norm{Y-PYP}\le4\delta\). Averaging \(PYP\) over the logical
 Pauli basis gives the normalized trace of \(Y\) times \(I\).
-The parent is thus within \(4\delta\) of scalars. Repeating and
-replacing the final scalar by its phase gives
-\(\rho(L_U,L_W)\le 2\cdot4^r\delta\), exponentially small in \(d\).
+The parent is thus within \(4\delta\) of scalars. Repeating
+gives scalar error at most \(4^{r-1}\delta\) at \(Y_1\).
+Its trace is also positive, so the same estimate that brought
+each child close to \(I\) gives \(\norm{Y_1-I}\le4^r\delta\).
 Take \(b>0\) small enough for both estimates. For exact gates all
 the letters preserve the code, so the descent starts with zero error.
 \end{proof}
 
-It follows that \(\rho(L_U,L_W)<\tau\) defines an equivalence
+For each \(Q\), it follows that \(\norm{Q_U-Q_W}<\tau\) defines an equivalence
 relation on the indicated set. Indeed two distances at most \(e^{-bd}\)
 add to less than \(\tau\) for large \(d\). Different classes therefore
 stay apart regardless of the number of gates considered.
 
 \begin{proof}[Proof of Theorem~\ref{thm:distance}]
 If survival exceeds \(e^{-ad}\) throughout, the polar factor is
-continuous along the path. All its values must lie in a single
-class. The exact endpoints then have the same logical action up to
-phase, a contradiction.
+continuous along the path. For each \(Q\) the observable \(Q_U\)
+therefore stays in one class. The exact endpoints act identically
+by conjugation on every logical Pauli. Their relative action is
+scalar since the Paulis span the logical matrix algebra.
 \end{proof}
 
 \begin{corollary}\label{cor:attempt}
@@ -280,64 +292,80 @@ only on the same local bounds,
 \]
 \end{corollary}
 \begin{proof}
-If survival exceeds \(e^{-ad}\) throughout, every polar factor
-lies in the class of \(I\). Apply both estimates of
-Lemma~\ref{lem:classes} and reduce the exponent if needed.
+If survival exceeds \(e^{-ad}\) throughout, then
+\(\norm{Q_U-Q}=\norm{L_U-QL_U Q}\le e^{-bd}\) for every \(Q\).
+Average over the Pauli basis and apply the polar estimate of
+Lemma~\ref{lem:classes}, reducing the exponent if necessary.
 \end{proof}
 Thus a transition amplitude larger than \(e^{-c'd}\) between even
 one pair of orthogonal codewords forces a common time of low survival.
 
 \subsection{Crossing in one update}\label{subsec:jump}
 
-\begin{proof}[Proof of Theorem~\ref{thm:updates}]
-First consider the upper bound for \(t>0\). We have \(t\le d-1\)
-by covering one site of a minimum-weight logical Pauli. Suppose
-\(s(U)>e^{-ct}\) at all vertices, with \(0<c\le a\) to be chosen.
+The following argument applies to both Theorems~\ref{thm:updates}
+and~\ref{thm:target}. Fix an integer \(1\le h\le d\) and a Hermitian
+logical Pauli \(Q\) commuting with \(\mathcal G_{h-1}\). Suppose
+\(s(U)>e^{-ch}\) at every vertex, with \(0<c\le a\) to be chosen.
+We show that the two exact endpoints conjugate \(Q\) identically.
 By Lemma~\ref{lem:classes} it suffices to show that adjacent gates
-\(U,W=OU\) have \(\rho(L_U,L_W)<\tau\).
+\(U,W=OU\) satisfy \(\norm{Q_U-Q_W}<\tau\).
 
+Write \(\mathcal D_Q\) for the linear space of logical operators
+commuting with \(Q\). We will use
+\[
+ \norm{Q_U-Q_W}=\norm{L_U^*L_W Q-Q L_U^*L_W}
+          \le 2\ds(L_U^*L_W,\mathcal D_Q).
+\]
 Suppose \(O\) is supported on \(J\in\mathcal J\). Each term of
 \(U^*b_k(H)OU\) is supported on \(J\) and at most \(wk\) additional
-sites. Thus for \(wk<t\) the compression of this operator is scalar,
-even when \(J\) contains more than \(d\) qubits. For \(t>w\)
-take \(k=\lfloor(t-1)/w\rfloor\). We get
+sites. Thus for \(wk<h\) its compression belongs to
+\(\mathcal D_Q\). Indeed each Pauli term either compresses to
+zero or gives a member of \(\mathcal G_{h-1}\) up to phase,
+even when \(J\) contains more than \(d\) qubits. For \(h>w\)
+take \(k=\lfloor(h-1)/w\rfloor\). We get
 \[
 \begin{aligned}
- \ds(A(U)^*A(W),\C I)
+ \ds(A(U)^*A(W),\mathcal D_Q)
  &\le \norm{V^*U^*(\Pi-b_k(H))WV}\\
  &\le \norm{(\Pi-b_k(H))UV}\\
- &\le 2^{-k/2}\exp(K\ell Cct/2).
+ &\le 2^{-k/2}\exp(K\ell Cch/2).
 \end{aligned}
 \]
 The second line takes the adjoint on the left of \(WV\).
 Only \(UV\) needs an estimate. Apply Lemma~\ref{lem:interpolation}
-at input count zero, using \(e(U)\le Cct\).
+at input count zero, using \(e(U)\le Cch\).
 
 Divide by both compression norms and use Lemma~\ref{lem:classes}.
-This bounds the distance of \(L_U^*L_W\) to scalars by
+This bounds the distance of \(L_U^*L_W\) to \(\mathcal D_Q\) by
 \[
-             2^{-k/2}\exp((1+K\ell C/2)ct)+2e^{-bd}.
+             2^{-k/2}\exp((1+K\ell C/2)ch)+2e^{-bd}.
 \]
 Choose \(c(1+K\ell C/2)<(\log 2)/(4w)\).
-For \(t\ge t_0\) sufficiently large the bound is less than
-\(\tau/2\). Replacing a scalar by its phase at most doubles the
-distance to a unitary.
+For \(h\ge h_0\) sufficiently large the bound is less than
+\(\tau/2\).
 
-For \(1\le t<t_0\), \(V^*U^*WV\) is already scalar. Its difference
+For \(1\le h<h_0\), \(V^*U^*WV\) already belongs to \(\mathcal D_Q\). Its difference
 from \(A(U)^*A(W)\) is \(V^*U^*(I-\Pi)WV\). Each of the two
 leakage amplitudes \(\norm{(I-\Pi)UV}\) and \(\norm{(I-\Pi)WV}\)
-has square at most \(1-e^{-ct_0}(1-e^{-bd})^2\) by the polar
-estimate. Dividing and replacing as above gives scalar distance
+has square at most \(1-e^{-ch_0}(1-e^{-bd})^2\) by the polar
+estimate. Dividing and replacing as above gives distance to \(\mathcal D_Q\)
 at most
 \[
-            e^{ct_0}-(1-e^{-bd})^2+2e^{-bd}.
+            e^{ch_0}-(1-e^{-bd})^2+2e^{-bd}.
 \]
 Decrease \(c\) and increase the threshold on \(d\) to make this
-less than \(\tau/2\) as well. Thus all vertices lie in one class,
-contradicting the endpoint condition.
+less than \(\tau/2\) as well. Thus \(Q_U\) stays in one class, proving
+the assertion about the endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{thm:updates}]
+When \(t>0\), take \(h=t\), which is at most \(d-1\) by covering
+one site of a minimum-weight logical Pauli. Since \(\mathcal G_{t-1}\)
+is trivial, the preceding argument applies to every \(Q\).
+The endpoints would have equal logical actions up to phase.
+This proves the upper bound. For \(t=0\) it is automatic.
 
 For the lower bound choose \(P,J\) attaining \(t\), minimizing
-\(|S(P)|\) among ties. At least one occupied site lies in \(J\),
+\(|\operatorname{supp}_{\rm sites}(P)|\) among ties. At least one occupied site lies in \(J\),
 since otherwise covering any occupied site improves the choice.
 No nonempty proper subproduct of the nonidentity site factors of
 \(P\) commutes with all checks. If one did, it or its complement
@@ -354,4 +382,34 @@ is \(2^{-t}\), achieved on both sides of the jump. This also gives
 a single update when \(t=0\). Conversely the relative gate of a
 single update between distinct exact actions has nonscalar
 compression on an allowed set, forcing \(t=0\).
+\end{proof}
+
+\paragraph{Counting sites.}
+For a budget of \(u\) whole sites the same formula uses the minimum
+site weight of a logical Pauli \cite[(8)--(9)]{jky} in place of \(d\).
+Charging the number of qubits in the chosen sites gives a different
+one-step threshold, \(\min_{P\in\mathcal L_*}\sum_{j\in \operatorname{supp}_{\rm sites}(P)}|j|\),
+where \(|j|\) is the size of site \(j\). Pairing each qubit with a
+fresh fixed ancilla doubles this threshold without changing \(d\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:target}]
+For the upper bound suppose \(h=\min\{t_P,d\}>0\). Since \(P\)
+is outside \(\mathcal G_{h-1}\), some Hermitian logical Pauli \(Q\)
+commutes with that subgroup and anticommutes with \(P\). Indeed
+the subgroup is a binary subspace modulo phase, and the double
+symplectic orthogonal of a subspace is itself. The endpoints send
+\(Q\) to opposite signs. The preceding argument therefore forces
+survival at most \(e^{-ch}\) at some vertex.
+
+For the lower bound express \(P\) as a product of the generators
+defining \(\mathcal G_{t_P}\). For each generator split its physical
+representative into disjoint site subproducts commuting with the
+checks until no further such split is possible. Discard factors
+acting scalarly. Each remaining subproduct has at most \(t_P\)
+sites outside the original allowed set. If it misses that set
+entirely, switch to one covering an occupied site. The preceding
+rotation and jump construction now gives survival at least
+\(2^{-t_P}\) for this subproduct. Concatenate at exact endpoints.
+Multiplying on the right by a completed exact product preserves
+survival and the sites changed by each update.
 \end{proof}

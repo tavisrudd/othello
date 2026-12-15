@@ -20,7 +20,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. The proof separates the logical actions of gates with appreciable survival by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
+How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. For a prescribed logical Pauli, we track which targets can be generated at each distance. The bounds match in exponential scale up to the code distance. The proof separates the actions on logical observables by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
 \end{abstract}
 
 \section{How much of the code survives?}
@@ -72,15 +72,15 @@ transversal \(O\) is supported on a subset of some \(J\in\mathcal J\).
 Only the vertices of the resulting finite sequence enter the minimum
 of \(s\). As before, no tests are actually performed along the sequence.
 
-For a physical Pauli \(P\), let \(S(P)\) be the set of sites it acts
+For a physical Pauli \(P\), let \(\operatorname{supp}_{\rm sites}(P)\) be the set of sites it acts
 on nontrivially. Range over Paulis \(\mathcal L_*\) commuting with
 the checks and acting nonscalarly on the code. Put
 \[
           t=\min_{J\in\mathcal J,\ P\in\mathcal L_*}
-                       |S(P)\setminus J|.
+                       |\operatorname{supp}_{\rm sites}(P)\setminus J|.
 \]
 Thus \(t\) counts the fewest sites one must add to an allowed set
-to make its erasure uncorrectable. Indeed erasure correction requires
+to make its erasure uncorrectable. Indeed erasure correction is equivalent to
 scalar compression of every operator on the erased set
 \cite[p.~4]{hp}. Expanding in Paulis, the only obstructions are
 members of \(\mathcal L_*\).
@@ -102,12 +102,6 @@ only if \(t=0\).
 The upper bound applies to every choice of distinct endpoints.
 The lower bound chooses a logical Pauli. For single-qubit sites
 and all updates of at most \(u\) qubits, \(t=\max\{d-u,0\}\).
-For a budget of \(u\) whole sites the same formula uses the minimum
-site weight of a logical Pauli \cite[(8)--(9)]{jky} in place of \(d\).
-Charging the number of qubits in the chosen sites gives a different
-one-step threshold, \(\min_{P\in\mathcal L_*}\sum_{j\in S(P)}|j|\),
-where \(|j|\) is the size of site \(j\). Pairing each qubit with a
-fresh fixed ancilla doubles this threshold without changing \(d\).
 
 Even with single-qubit sites, size alone can be misleading. On the
 square torus a straight column of horizontal edges supports a logical
@@ -115,6 +109,34 @@ Pauli. A diagonal of equally many horizontal edges leaves all but one
 unit of distance outside it. Section~\ref{sec:finite} proves this
 contrast and gives exact optima for prescribed targets when the
 allowed sets align with logical representatives.
+
+For a prescribed target, several cheap changes of logical action
+can do the work of one expensive change. For \(j\ge0\) let
+\(\mathcal G_j\) be the group generated, modulo phase, by the logical
+Paulis that have a representative on some allowed set plus at most
+\(j\) other sites. These groups increase with \(j\). The first
+nontrivial one occurs at \(j=t\).
+
+\begin{theorem}[Prescribed Pauli]\label{thm:target}
+For a nonidentity logical Pauli \(P\) put
+\[
+            t_P=\min\{j:P\in\mathcal G_j\}.
+\]
+Let \(S_{\mathcal J}(P)\) be the supremum of minimum survival
+over finite update sequences from \(I\) to any exact representative
+of \(P\) up to phase. Under the hypotheses of
+Theorem~\ref{thm:updates},
+\[
+          2^{-t_P}\le S_{\mathcal J}(P)\le e^{-c\min\{t_P,d\}} .
+\]
+The lower bound holds at every distance.
+\end{theorem}
+
+In particular, for large \(d\) the targets with supremum one
+are precisely \(\mathcal G_0\), and all of them attain it.
+For \(t_P>d\) the two exponents can differ. The exact results in
+Sections~\ref{sec:arrays} and~\ref{sec:finite} distinguish logical
+strings from much larger membranes even in that regime.
 
 \paragraph{Why closed words help.}
 Even the identity \(UU^*=I\) need not survive compression.
