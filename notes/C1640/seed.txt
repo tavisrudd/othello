@@ -1,0 +1,6 @@
+m=5 twice_s=6 cutoff=16000000 terms=16000000 small_primes=550 large_primes=1030580 omega_max=8
+arm 0 twice_s=6 scale=1.4420308414531854e-6 sum=[+/- 1.27e-16] rounding<=1.269e-16 tail<=7.031e-13
+t0=1 truncated=[+/- 9.77e-13] value=[+/- 5.41e-9]
+t0=1 truncated_lower=-9.76411880087299858e-13 truncated_upper=9.75749341080352911e-13 value_radius<=5.409e-9
+large_trace_sha256=d239d4f78376546189f8fc0416bf3e08dea22bf391a51c3f0c517e13a0f5af42
+certificate= bytes=440 sha256=35442b168ea7d06a102f26cc983fb9bfc02ecd9b0890fcfcf3a78ce979daafd1

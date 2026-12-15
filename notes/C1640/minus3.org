@@ -1,0 +1,86 @@
+#+title: C1640 · The conductor-three test on 176c2
+#+date: 2026-12-15
+
+* Certified test
+:PROPERTIES:
+:ID: org:01a27a69-2ea2-75b7-b73d-5388bef1da01
+:ADDED: [2026-12-15 Tue 08:54]
+:END:
+
+For \(E=176\mathrm c2\), on the analytic and local
+identifications in [[file:../C1554/analytic-inputs.org][C1554]], the uncompleted value satisfies
+\[
+    |L(3,\mathrm{Sym}^5 E\otimes\chi_{-3})|
+                      \le 5.41\cdot10^{-9}.
+\]
+The central sign is positive. This interval contains zero
+and gives **no decision of exact vanishing**. The input
+is distinct from the established nonzero −3 twist of
+the fibre at \(u=3/2\), and from the −33 twist of 176c2.
+The stop condition for this test is the fixed cutoff,
+with all terms through 16,000,000. It is a single
+discriminant, chosen because it has just two determinant
+labels in [[file:../C1639/sol-two.org][the component test]].
+
+* Identification
+:PROPERTIES:
+:ID: org:01a27a69-2ea2-75b7-b73d-5387751bfc18
+:ADDED: [2026-12-15 Tue 08:54]
+:END:
+
+Start with the −1 twist \(y^2=x^3+x^2-77x-289\) in
+=sym5-fano-selmer=, §6. Translate to short form and twist
+by 3, giving \(y^2=x^3-696x-7108\). The odd fifth power
+picks up the same quadratic character. The elliptic
+conductor is supported on 2, 3 and 11. Use the C1554
+calculation for the original curve. At two the character
+of −3 is unramified, so the old exponent twelve and
+trivial Euler polynomial remain. The sign stays negative
+by the even conductor exponent. At three twisting a good
+six-dimensional parameter by the ramified quadratic
+gives exponent six and trivial Euler polynomial. Its
+root number is the sixth power of the quadratic local
+root number since the unitary determinant is one, hence
+\((-1/3)^3=-1\). At eleven the quadratic character
+is unramified and nonsplit. The old fifth Steinberg block
+retains exponent five, the reciprocal polynomial becomes
+\(1+X\) in \(X=11^{-s}\), and the sign changes to positive.
+The real factor and sign remain unchanged under twisting
+the induced pairs by sign. Thus the conductor is
+\(2^{12}3^6 11^5=480895709184\), the sign is positive
+and reflection is around 3. [[file:check.gp][PARI's local check]] independently
+recovers these inputs in [[file:params][the local record]].
+
+* Replay and trust
+:PROPERTIES:
+:ID: org:01a27a69-2ea2-75b7-b73d-5386e31f3ec3
+:ADDED: [2026-12-15 Tue 08:54]
+:END:
+
+From the repository root run
+
+#+begin_src sh
+bash notes/C1640/run.sh --check
+#+end_src
+
+Use =--write= to regenerate the three output files.
+[[file:SHA256SUMS][Hashes]] in order cover check.gp, run.sh, minus3.local,
+params, seed.cert and seed.txt of respective sizes 263,
+1010, 158, 87, 440 and 532 bytes. Use the same native
+Ergodis binary as [[file:../C1555/values/manifest.txt][C1555]], 20955872 bytes, SHA-256
+=9f88ee9025baebee1a5285a005ede7abf4c4860658e8715c6e306e66f83148dd=,
+and PARI/GP 2.17.3 for the independent model and local
+factor calculation missing from the native evaluator.
+No stochastic input. See [[file:../C1555/values/method.org][the evaluator method]] for the
+analytic kernel and error conventions. All bad factors
+here are linear or constant and use the stock CLI.
+
+The runner checks the dense certificate with point-order
+trace verification and compares the regenerated data byte
+for byte. The original check reported identical replay,
+67 mesh samples within bounds and 1,031,127 proved traces.
+The [[file:seed.txt][printed ball]] includes the omitted tail. Use its outward
+radius rather than the truncated value alone. This trusts
+the native interval and truncation algorithms. The local
+calculation and trace checker do not constitute an
+independent global L-function implementation.
