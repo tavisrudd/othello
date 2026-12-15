@@ -1,0 +1,157 @@
+#+title: C1014 · What a single exchanged branch point controls
+#+date: 2026-12-15
+
+* Decision
+
+Reopen the local arithmetic for a bounded test. The August records already
+supply a pair of curves with the same geometric 2-torsion representation
+and visibly different reduction. Asking what exactly the changed branch
+point buys is more informative than collecting further marginal moments.
+
+The two starting points are
+[[file:../2026-08-30-c1014-chevalley-weil-multiplicities.md][Chevalley–Weil §5.2]] (the sign covariant and the two quotient equations)
+and [[file:../2026-08-30-c1014-hasse-census-sato-tate.md][Hasse census §2.6]] (models, odd conductors and the unexplained drops).
+The second report's moments are evidence about small samples. They do not
+establish simplicity, geometric endomorphism rings, independence, or a
+failure of modularity. Even a proof against GL₂-type would leave other
+notions of modularity open. The useful question survives all those caveats.
+
+* Priority judo and theorem shape
+
+Use the semistable Jacobian conductor formula as an input. The question
+specific to the family is how the *difference* between two local conductor
+exponents depends on moving a single branch point. A general conductor
+algorithm computes each separately. This comparison does not recover the
+general algorithm, nor is any precedence claim made here.
+
+Write h=27/4. The quotients are y²=R(x) and z²=4(x−h)R(x) for odd-degree
+R of degree 2a+1, a≥1, separable in characteristic zero, R(h)≠0.
+Geometrically they share the roots of R and exchange ∞ for h. Thus even
+subsets of the branch set modulo complement give isomorphic symplectic
+Galois modules on Jacobian 2-torsion. This statement concerns the two
+quotients, not the integral decomposition of the original Jacobian via
+the group algebra. In particular joint mod-2 independence is impossible.
+
+Here is a private deduction in the nodal case, subject to checking the
+imported semistable conductor formula. Work at an odd prime with R integral
+and leading coefficient a unit. Suppose the geometric reduction of R has
+d double roots and s simple roots, no higher multiplicities, and h avoids
+the double roots. Then s is odd. The two local conductor exponents are
+
+  f₊ = d,    f₋ = d + [R(h) ≡ 0 and s ≥ 3].
+
+Indeed, use the proper double covers of the projective line, with infinity
+respectively a simple branch point and an unbranched point. Each double
+root gives one ordinary node geometrically. Over the strict henselization
+the remaining local unit is a square and the quadratic factor can be
+completed to a square, giving uv equal to a nonzero constant of positive
+valuation. Resolving thickness subdivides an edge. The first cover has
+connected normalization because simple branch points survive. If h misses
+the roots, the second also has connected normalization and the same number
+of nodes. If h meets a simple root, the second gains one node and has s−1
+remaining simple roots. For s=1 the normalization splits into two rational
+curves, so that the extra edge is offset by the extra vertex. All graphs
+are connected. Now use the semistable conductor exponent equal to the first
+Betti number of the geometric dual graph. This counts nonsplit nodes too.
+
+** Sharp rejection test
+
+The tempting rule “every simple hit adds one” already fails at (m,p)=(6,11).
+Modulo 11 the tabulated R₆=(2x+3)(72x²+102x−1) has the simple root h=4
+and double root 8. Both exponents are one, as in 1584 and 2046. The same
+boundary occurs at (7,13), with simple root h=10 and double root 7. This
+explains why a harmonic prime can remain on both sides. Discard any rule
+ignoring the number of geometric components.
+
+* The entire odd comparison at m=8
+
+Remove the square 16. For R=x(x+4)B, B=16x³+68x²+16x+1, the elementary
+identities are
+
+  B(0)=B(−4)=1,  disc(B)=−2¹⁰·29,  B(h)=64·127,
+  disc(R)=−2¹⁴·29,  R(h)=4·3³·43·127.
+
+The second line follows by the discriminant product rule and h+4=43/4.
+At 29 the discriminant valuation one gives exactly one double root
+(the resultant matrix has corank at most one), and h misses it.
+At 3, 43 and 127 the five roots are distinct and h hits one. The new
+node has thickness twice the valuation of R(h), respectively 6, 2, 2,
+since the lifted pair is split after unramified extension. Other odd
+primes give good reduction on both sides. Thus the proposed argument
+recovers the two odd conductors 29 and 29·3·43·127 in §2.6 without the
+original genus-two reduction computation. There is no conclusion at 2.
+
+At 43 in particular the first Jacobian has good reduction, the second
+semistable toric rank one. They cannot become isogenous even over an
+algebraic closure of the rationals. Good reduction persists under finite
+extension, the node's thickness scales while the graph rank persists,
+and an isogeny over a finite extension identifies rational Tate modules.
+This excludes geometric isogeny of the whole pair. It does not exclude a
+common smaller factor without an additional argument.
+
+* Extra juice and Tao pass · mystery ledger
+
+- Settled in the nodal argument, conditional only on standard inputs.
+  The apparent exception 43 belongs to the upstream double-branch list
+  but the quotient R₈ has unit discriminant there. The relevant collision
+  is with h. The same argument explains the odd 3-drop despite the small
+  residue characteristic. No assumption about tame reduction upstairs is
+  needed.
+- Open. Can the conductor *difference* be read off even when other roots
+  have complicated clusters? First test the stronger comparison when h
+  misses every multiple root. If it hits a simple root, conjecturally the
+  increment is one unless the entire residual sign polynomial is a square
+  geometrically, when it is zero. Check this against the general odd-prime
+  conductor formula before doing a larger census. The obstruction to
+  inspect is the contribution from inertia invariants when the other
+  clusters are not semistable. A counterexample or immediate specialization
+  of a known formula ends this as a separate general theorem target.
+- The family-level payoff would be a test directly on m and p for which
+  primes disappear, including the first higher collision. Neither a scan
+  of more primes nor the nodal comparison alone supplies that test.
+  Leading-coefficient loss, collisions of h with multiple roots and p=2
+  are outside the stated comparison.
+
+This is a private retrospective using existing recorded models. No new
+numerical run, external priority audit, manuscript or formal proof.
+
+* Independent check and disposition · 2026-12-15
+
+The old negative result in the [[file:../clebsch-tasks/c1014-gram-shadow-consequences-uses.md][C1014 scope note]] is specific to
+recovering an odd determinant character from an even-weight construction.
+The [[file:../clebsch-tasks/c1013-gram-discriminant-classicality-audit.md][C1013 comparison]] concerns the Wronskian and its norm. Neither
+decision disposes of the local arithmetic. Keep both decisions intact.
+The snapshot's extrapolation from sampled moments at eight to higher m
+is unsupported. Terra checked the distinction against the Hasse census
+report lines 455–461, 484–490, 630–634 and 676.
+
+Source check against Dokchitser, Dokchitser, Maistret and Morgan,
+[[https://arxiv.org/pdf/1808.02936][Arithmetic of hyperelliptic curves over local fields]], Definition 1.7,
+Theorems 1.8 and 11.3, selected passages only, 2026-12-15.
+For the two genus-two models at eight and odd p, each single pair
+of colliding roots forms an inertia-stable twin. All remaining roots
+are separated and unramified, the splitting field has ramification
+index at most two, and the top cluster has depth and nu zero. Thus
+semistability holds. Each twin contributes one to potential toric
+rank. The top has odd children, so there is no subtraction. The
+semistable conductor equals this rank. At 43 the contrast also
+follows directly from 1.8(6), potential good reduction on exactly
+one side. This verifies the local input for the example independently
+of the old numerical table. The degree-three example at 11 uses the
+elementary nodal argument, without assuming a genus-two theorem applies.
+
+Rechecked the cubic discriminant by the cubic formula and the evaluations
+at 0, -4 and 27/4. In the boundary check at 11 the reduced quadratic is
+6(x-8)^2 and the remaining linear factor vanishes at 4. The two
+components and two nodes indeed give rank one. All this uses the August
+quotient equations as inputs. No new priority conclusion or proof of the
+upstairs identifications is implied.
+
+** Next decision
+
+The nodal rule is a specialization of known methods. A separate paper
+would need a uniform statement in the original parameters. Test the
+first multiple collision with the marked point, and compare the exact
+conductor difference with Theorem 11.3 before committing to that aim.
+Use the local comparison as the first test of a tower-specific rule.
+Keep C1014 open for the remaining threads and keep this result private.

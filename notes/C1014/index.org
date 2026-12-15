@@ -49,3 +49,7 @@ prerequisites, and acceptance gates before starting or closing this card.
 
 Continue work according to the Context and lane handoff above; refine this
 task outline as needed.
+
+2026-12-15 · [[file:sol-retrospective.org][Dickson tower review, local conductor comparison and mystery ledger]].
+Private. The nodal case explains the odd conductors at eight. The next
+test is a multiple collision with the marked point. No paper decision.
