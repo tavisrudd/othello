@@ -1,0 +1,237 @@
+#+title: C1639 · Three classes of even twists with the coefficient inert in the real field
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a28-5843-7170-9d17-e59791076675
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Assume the nonzero rational class, full image and good coefficient
+of C1555/2026-12-15-reduced-transfer.org. Use its 29 or large-prime
+row. As in C1555/linear-descent.org take an odd prime dividing the
+symmetric-fifth conductor M to odd order. Put in S all primes of
+M and all primes through 11 and the coefficient ℓ. Further fixed
+exclusions are harmless. For every field used below assume the
+direct implication at that datum. The two fixed fields alone do
+not supply these implications.
+
+Write L_D for the central value twisted by fundamental discriminant
+D, with 1 included. Work under L_1 nonzero. Then the rational sign
+is positive. On positive squarefree integers supported off S write
+m for the odd part of M and use the multiplicative label
+\[
+  \lambda(u)=(u\bmod8,(u/m),(u/\ell)),\qquad
+  G=(\mathbf Z/8)^\times\times\{\pm1\}^2 .
+\]
+Use Jacobi symbols. The odd exponent hypothesis and CRT give
+surjectivity on reduced residues modulo a fixed modulus. Put
+\(e=(-1/m), f=(-1/\ell)\). Use these three classes.
+
+| class | label | D | behaviour at ℓ |
+|-------+-------+---+----------------|
+| A | (1,+1,−1) | u | real inert |
+| B | (−1,−e,−f) | −u | imaginary inert |
+| C | (−1,−e,+f) | −u | imaginary split |
+
+Each discriminant is 1 modulo 8. The coprime twist formula gives
+positive sign in every row. Any individual zero has order at least
+two. The product of any two different labels is the third.
+
+* Why overlapping supports are usable
+:PROPERTIES:
+:ID: org:01a27a28-5843-7170-9d17-e596bdb94015
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Write \(u\oplus v=uv/(u,v)^2\). Every d in A and t in B give
+\[
+                 L_d L_{-t} L_{-(d\oplus t)}=0.
+\]
+Indeed apply restriction and the direct implication to
+\(F=\mathbf Q(\sqrt d,\sqrt{-t})\), then Artin factorization
+and L_1 nonzero. At ℓ the two inert generators give the same
+unramified quadratic completion. The third quadratic field splits.
+This keeps exactly the coefficient pattern of the reduced transfer.
+
+The Jacobi ideal character of C1555/linear-descent.org uses t alone.
+Its pullback along the norm has the required quadratic restriction
+by base change. Put every prime of dt among the old exceptions.
+For an auxiliary q ask for \((q/d)=1,(q/t)=-1\). The two incidence
+vectors on the prime support are nonzero and distinct by the
+residues modulo eight. Hence they are independent over the field
+of two elements. Prescribe local square classes solving both
+equations by CRT. Asking for q congruent to 1 modulo d could
+fail when t divides d. The symbol prescription works also then.
+It is compatible with q congruent to 13 modulo 924 and the
+elliptic endpoint class modulo ℓ by the determinant argument in
+C1555/endpoint.org. These checks do not discharge the global,
+integral or period inputs of the direct route at the new field.
+
+* Sharp finite thresholds
+:PROPERTIES:
+:ID: org:01a27a28-5843-7170-9d17-e5958ac1bc71
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Take any finite subgroup of squareclasses on the allowed primes
+whose image contains the three labels. Denote its kernel by H,
+of size n. Translate the three fibres to H with origins adding
+to zero. Their nonzero sets X,Y,Z obey \((X+Y)\cap Z=\varnothing\).
+
+1. At least n of the 3n values vanish. If one nonzero set is
+   empty this is immediate. Equality requires just one empty
+   set and two full ones.
+2. If all are nonempty, translating by an element of any one
+   gives the sum of the other two sizes at most n. Thus at
+   least 3n/2 vanish. Equality occurs exactly for three cosets
+   of one index-two subgroup with offsets adding to the
+   nonidentity element in the quotient.
+3. In fact *more than 5n/4 nonzeros* with all three sets
+   nonempty forces containment in such a pattern. The only
+   changes from an extremizer are the missing points. At
+   exactly 5n/4, pull back the sets {0}, {0}, and the three
+   nonzero elements from a quotient of order four. They
+   satisfy every constraint and the third lies in no
+   hyperplane coset.
+
+Here is an elementary proof of 3. Take Y largest. Minimize
+\(k=|U+Y|-|U|\) on nonempty U with U+Y proper. Take a smallest
+minimizer J and translate to contain zero. The complement of J+Y
+is also a minimizer since adding Y to it avoids J. Hence
+\(2|J|+k\le n\). For j in J intersect J with J+j and take
+their union. The intersection is eligible. Submodularity of
+\(|U+Y|-|U|\) gives expansion at most k on the union.
+If the union plus Y filled H its expansion would be at least
+\(n-2|J|+1>k\). Thus both are eligible minimizers. Minimality
+gives J=J+j, so J is a subgroup. Testing X gives
+\[
+   |Y|-|J|\le k\le n-|X|-|Z|,
+\]
+hence \(|J|>n/4\). It is proper, so it has index two and Y
+lies in one coset. If X met both cosets, then
+\(n\ge2|Y|+|Z|\ge|X|+|Y|+|Z|\), impossible. Thus X also lies
+in one coset. Since \(|X|+|Y|>n/2\), their sum fills its coset,
+forcing Z into the other one. This proves 2's equality claim too.
+
+For a prescribed finite family grid use independent primes
+generating H with trivial labels and one prime of each label A,B.
+Take all outside the fixed seed places with good reduction imposed
+there. Prescribe residues modulo eight and ℓ first. For varying M
+the sign ratios, rather than the unknown Jacobi coordinates, are
+then set simultaneously by C1555/finite-grid.org's argument with
+the two additional basis characters. Their prime supports give
+independence together with 5. This uses a different fixed list
+from the all-split grid and requires no split-real coefficient case.
+
+For *named* nonzero witnesses a complete triple is necessary and
+sufficient for a contradiction from these identities alone. If
+there is none, set every unknown companion to zero. Cardinality
+and stability tests are useful when the analytic input controls
+counts or distribution without identifying the individual values.
+
+* Logarithmic consequence and a prime alternative
+:PROPERTIES:
+:ID: org:01a27a28-5842-7183-81e1-2e02d0a0bced
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Let W(X) be the sum of 1/u over the three classes through X, and
+Z(X) the same sum restricted to zeros. Then
+\[
+    W(X)\sim c_S\log X,\qquad Z(X)\ge W(X)/3-O_S(1).
+\]
+If each class has nonzero prime twists with divergent reciprocal
+sum, then \(\liminf Z(X)/W(X)\ge1/2\). Thus below one half,
+one explicit class has only a convergent reciprocal sum of
+nonzero primes. The class is not identified in advance.
+Partial summation gives the same lower bounds on the *upper*
+ordinary density relative to these classes.
+
+Use the simple divisor averaging proposed in the main review.
+For each integer j through X take the group V_j of squarefree
+divisors prime to S. Each u occurs exactly floor(X/u) times.
+Every label has equal harmonic mass up to O_S(1), by the
+squarefree progression count in linear-descent.org and partial
+summation. Thus the total size of groups with incomplete image
+is O_S(X). Indeed the identity fibre has size \(|V_j|/|G|\)
+in a full group and at least twice that in a deficient one.
+Its summed excess is O_S(X) by the floor count. Sum the first
+finite bound over the full groups and divide by X. The total
+floor error after division is bounded.
+
+Weight j in proportion to \(|V_j|\). For fixed squarefree D
+outside S the probability D divides j tends to
+\(\prod_{p\mid D}2/(p+1)\). A uniform element of V_j is
+divisible by D with conditional probability
+\(2^{-\omega(D)}1_{D\mid j}\). Its marginal probability tends
+to \(\prod_{p\mid D}1/(p+1)\) by the same squarefree count.
+Thus divisibility events for any fixed list of primes become
+independent. With one nonzero witness in each class take D the
+radical of their product. The second finite bound gives
+\[
+   \liminf Z(X)/W(X)\ \ge        \tfrac13+\tfrac16\prod_{p\mid D}2/(p+1).
+\]
+With divergent prime witness sums use arbitrarily long fixed
+lists in each class. The probability of missing any class tends
+to zero in this iterated limit, giving one half. Pairwise coprime
+witnesses within each class with divergent sum of the displayed
+divisibility probabilities work equally well.
+
+These thresholds are sharp for the indicated identities. One
+empty nonzero class gives one third. For a fixed prime p outside
+S take nonzeros in A precisely on multiples of p and in B,C
+precisely away from p. No forbidden triple exists. The limiting
+zero fraction is \(1/3+1/(3(p+1))\), arbitrarily close to one
+third despite witnesses in every class. For one half choose an
+extra independent quadratic character and require its value
+on u to be minus one for every nonzero. Exclude its conductor
+prime in S. Half the weight in each class survives, including
+primes of divergent reciprocal sum by the prime progression
+theorem. In these models set all other nontrivial twists to zero.
+The models concern the three-class identities only.
+
+* Sharp obstruction for ordinary height, even with every overlap
+:PROPERTIES:
+:ID: org:01a27a28-5842-7183-81e1-2e011249062f
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+For every fixed C greater than one take successive X_j growing
+so fast that \(X_{j+1}/C>X_j^2\), starting with \(X_1>C\).
+Set the trivial twist nonzero. For each nontrivial twist write
+u for its positive absolute squarefree radicand. Allow a nonzero
+exactly for positive root number, \(X_j/C\le u\le X_j\) for
+some j, and *no* factorization u=ab into positive integers with
+\(1\le a/b\le C\).
+
+This satisfies every biquadratic product identity, even outside
+the three classes. If three nontrivial nonzeros formed such a
+triple, order their radicands \(u\le v\le w\). Then
+\(w=uv/(u,v)^2\le v^2\), so v and w must be in the same
+interval. The ratio \(w/v=u/(u,v)^2\) lies between 1 and C,
+contradicting the condition on u.
+
+The excluded balanced products among squarefree u through X
+are \(o_C(X)\). Put \(A(R)=\sum_{p\le R}1/p\). Its divergence
+follows from Euler's product. For a uniform integer through R
+the mean of the number of distinct prime factors is at least
+A(R)−1 and its second moment at most A(R)+A(R)² by counting
+multiples. Thus all but o(R) have count within ten percent of
+A(R). For \(R=\sqrt{CX}\), one has \(A(R)=A(X)+O_C(1)\)
+since an integer through X has at most one prime divisor above
+its square-root cutoff \(\sqrt X\), and the sum of rounding
+errors in the means is bounded by one. Both factors
+are at most R. The exceptional factor pairs number o_C(X).
+Otherwise their coprimality gives u at least 1.8 A(R) distinct
+prime factors, again exceptional through X.
+
+At height X_j every allowed-sign discriminant of absolute value
+between \(4X_j/C\) and X_j therefore survives except o_C(X_j)
+cases, since \(u\le |D|\le4u\). The lower density of zeros
+among even twists can be arbitrarily small across assignments,
+also relative to any fixed positive-density admissible classes.
+This preserves the nonuniform linear bound of linear-descent.org
+while ruling out a uniform ordinary lower density by these
+identities alone. The adversaries are formal zero sets, not
+claims about actual L-values.

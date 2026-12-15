@@ -1,0 +1,162 @@
+#+title: C1639 · The same auxiliary coefficient for every unramified biquadratic CM field
+#+date: 2026-12-15
+
+* Implication
+:PROPERTIES:
+:ID: org:01a27a28-584e-71d1-9fea-f08002e1ade8
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Fix a non-CM elliptic curve over the rationals and a good
+coefficient \(\ell\) with full residual image. Keep any row of
+the [[file:../C1555/endpoint.org][endpoint table]], including 29 and 89. Suppose
+\(H^1_f(\mathbf Q,\mathrm{Sym}^5 V_\ell(E)(-2))\ne0\).
+For any biquadratic CM field \(F\) unramified at \(\ell\),
+retain the global, local and integral comparison inputs of
+[[file:disposition.org][the reviewed implication]] at this datum. Then
+\[
+                         L(\mathrm{Sym}^5 E/F,3)=0 .
+\]
+The change here allows the coefficient place to be inert
+in the CM step. It also removes the use of the final split
+local Rankin integral for a spherical period in the old cases.
+The unramified doubling identity is still used. This is a new
+conditional extension beyond the two fields in the cold review.
+
+Use [[file:inert-check.org][Astra's subsequent directed check]] as part of the
+proof. Its original SHA-256 is
+=f5d53896eab2e828cd4298cfe70052b134b1c7970013dc55123714e8e0ac793b=.
+Here is the assembly and the role of the extra choices.
+
+* Before changing the coefficient test
+:PROPERTIES:
+:ID: org:01a27a28-584e-71d1-9fea-f07f07cdb880
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Write \(F=F^+k\) with \(k\) imaginary quadratic and \(F^+\)
+real quadratic. Choose the infinity orientations from \(k\).
+The character at the end of the directed check is an ideal
+character on principal ideals prime to the modulus, since
+multiplication of a generator by a unit has cancelling effects.
+For a fractional generator reduce at the modulus using its
+local unit residues. Positive integers prime to the modulus
+give the quadratic restriction away from it, fixing the
+restriction everywhere by uniqueness of Hecke characters.
+Pullback by norm restricts to the CM character on the real
+subfield by the norm compatibility of class field theory.
+There is no class-number or disjoint-ramification requirement.
+
+Use the residual image and cuspidality proof of
+[[file:../C1555/minimal-bypass.org][the family transfer]]. Any auxiliary
+\(q>\ell\) large enough of good reduction in the simultaneous
+Chebotarev class can be used. Take complex conjugation on
+the cyclotomic field of conductor
+\(\mathrm{lcm}(168,|\mathrm{disc}(F)|)\) and the endpoint
+diagonal on elliptic torsion. The two fields are disjoint
+by abelianization and total ramification of the determinant
+at \(\ell\). The first condition gives two real-field places
+of degree one, both inert in the CM extension. Moreover
+\(q\equiv-1\bmod 6\) and \(7\mid q+1\).
+Thus use [[file:../C1554/transfer-89.org][the second residue class of the wild test]]
+at **every** coefficient here. The avoiding square has
+exponents \(2,1,-1,-2,-1,1\) relative to order \(q\).
+They reduce outside the prime field since \(q>\ell\).
+At the separate odd split test the wild coordinate
+\(1+2(\zeta-\zeta^{-1})\) gives six distinct nonzero
+exponents \(2,-5,-7,-2,5,7\) for \(q>14\). The
+order-seven scalar is available. For even tests use the
+corresponding row of the endpoint table for raising and the
+primitive determinant-one diagonal for split concentration.
+Neither choice uses the splitting of \(\ell\). All fixed
+places, levels and costs are selected anew for this field.
+
+* Spherical at the target by construction
+:PROPERTIES:
+:ID: org:01a27a28-584e-71d1-9fea-f07ef6c3613a
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Take all \(v\mid\ell\) on the real side in the good spherical
+set of the **first** hyperbolic descent. Require conductor-zero
+additive character there. Keep them in the unramified product
+in [[file:../C1554/period-inputs.org][doubling]]. At zero the normalized spherical
+section comes from the lattice indicator on the self-dual
+six-space in the directed calculation. The doubled partial
+Fourier transform respects the tensor of the two indicators
+because two is invertible. Hold this choice fixed when
+expanding the exceptional sections elsewhere. If every
+coherent collection with these local data gave zero, the
+unfolded global value would vanish, contrary to the
+nonvanishing premise in the contradiction proof.
+
+Freeze the resulting \(K_6\)-invariant vectors and the
+six-space indicators at these places. In
+[[file:../C1554/direct-period.org][the finite prescription]] the equivariant quotient now uses
+only \(q_1,q_2,t\). The old nonzero pairing still witnesses
+this quotient with everything else fixed. Include the
+coefficient places again for **evaluation** of the line
+Schwartz vector in weak approximation. Their line factors
+remain the unit lattice indicators in the original input.
+Only the outside test changes. In the nonzero summand of
+the final pairing, each seven-space Schwartz vector here is
+the indicator of the orthogonal sum lattice. The definite
+action is pullback. Therefore the new form, and its
+equivariant projection, are fixed by \(K_7\). The old
+form was fixed by \(K_6=K_7\cap H_6\). This is the desired
+period on a compatible pair. There is no need to move the
+period to the spherical lines after projection.
+
+The second hyperbolic descent may omit these coefficient
+places from its good set. The Galois realization of its
+algebraic cuspidal transfer is used for the labelled weights
+in [[file:../C1554/odd-by-parity.org][the odd comparison]] and for compatibility at the
+specified places away from \(\ell\). Retain those imports.
+The crystalline lattice test for the even trace ring comes
+from [[file:../C1554/coefficient-geometry.org][smooth proper geometry]]. At a nonsplit coefficient
+place the product stabilizer splits over the finite étale
+splitting ring, so its reductivity and closed embedding
+descend. Both the raised pairing and the trace limit use
+unramified CM completions. To check the local condition on
+the polarized adjoint over the real completion, restriction
+to the CM completion kills the class with de Rham period
+coefficients. Corestriction multiplies by one or two. This
+is sufficient in characteristic zero. Keep the same integral
+torsion comparison at every CM completion.
+
+The rest of [[file:disposition.org][the proof]] now applies. Restriction of the
+initial rational class stays nonzero by corestriction. One
+positive unsquared sign suffices. The proof does not require
+any uniform control of the fixed precision costs with \(F\).
+
+* Apply to the twist test
+:PROPERTIES:
+:ID: org:01a27a28-584e-71d1-9fea-f07d19101934
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+Choose \(S\) as in [[file:half.org][the divisor argument]] with \(\ell\in S\).
+For distinct negative odd fundamental discriminants \(x,y\)
+there the field \(F=\mathbf Q(\sqrt x,\sqrt y)\) is unramified
+at the coefficient. Its real subfield has discriminant
+\(x*y\), even if both defining characters ramify at a common
+prime. Apply the implication to this field and use Artin
+factorization. Under \(L_1\ne0\) this gives exactly the three
+factor identity in that argument. All fields needed at a
+finite cutoff can be restricted to pairs in the same divisor
+group through that cutoff. No transfer on the compositum of
+all the fields is needed.
+
+If one retains only the original inert-real coefficient
+pattern, [[file:sol.org][Sol's three-class calculation]] instead gives a sharp
+third in that smaller population, with the stronger estimate
+under its extra witness assumptions. It also proves that
+ordinary lower density has no uniform positive bound from
+the product identities alone. The lacunary construction
+there applies to the full grid. Its literal statement for
+all quadratic characters should take care of radicand one.
+Set the twist by −1 (discriminant −4) to zero, as already
+forced by the first interval starting above one. The only
+exception to the interval rule is the trivial character.
+Original SHA-256 before stamps
+=44b7f5c32e0b47bd34da8202fd26d6e2f38c030c6cbfc2c0b1cde728da021f68=.

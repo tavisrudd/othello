@@ -1,0 +1,214 @@
+#+title: Directed check of an unramified coefficient place in the reduced direct argument
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27a28-5832-74c0-bf45-16b3d3fde694
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+The proposed change works at the level of the conditional argument
+with the qualifications below. I checked the interfaces in the
+private proof notes, taking the same external results in their
+stated scope. This is separate from the integrated referee report.
+I did not independently certify the imported literature.
+
+Keep good reduction, the residual and endpoint hypotheses, odd
+coefficient characteristic large enough for the integral comparisons,
+and unramifiedness of the biquadratic CM field F at the coefficient
+prime ell. Keep the additive character of conductor zero and the
+unitary splitting data unramified at *every* place v of the real
+field above ell. Maintain the hypotheses for each new fixed datum.
+The splitting of v in F can be dropped on this route. This does not
+supply the endpoint tests at arbitrary small ell or at every ell
+above 21. For example if 5 divides ell-1 then the order of d^10
+in the prime field is at most (ell-1)/10. At 31, 41 and 61 this
+does not exceed six. All sufficiently large ell work with primitive
+d for this order test and the endpoint exclusions.
+
+* Local lattice calculation and first nonvanishing
+:PROPERTIES:
+:ID: org:01a27a28-5832-74c0-bf45-16b2a97036fd
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+If the real quadratic field is inert at ell its completion already
+contains every unramified quadratic subfield completion. The new
+nonsplit case therefore has two v with real-field completion
+Q_ell and quadratic unramified CM completion. Treat them together.
+Write L/K for the local CM algebra, permitting a split algebra too.
+In the nonsplit case choose the hyperbolic rank-six Hermitian space
+and its unimodular lattice M. In the split case take the standard
+paired lattices. Use M plus the unit line as the rank-seven lattice.
+Their stabilizers are hyperspecial and K_7 intersect H_6 equals K_6.
+Choose integral hyperbolic coordinates on the source and its double.
+
+In C1554/period-inputs.org keep these places in the spherical product
+for the unfolded integral, including the spherical vectors of the
+first descent. The unramified local section at zero is realized
+on the chosen six-space. To see this, use the characteristic function
+of the doubled lattice. The integral Siegel Levi preserves it by
+unramifiedness and unit modulus. The integral radical has trivial
+phase by integrality, the conductor and invertibility of two.
+Fourier transformation with self-dual measure preserves the function,
+since trace duality is perfect over the unramified algebra. In the
+usual Schrödinger normalization the unramified Weil index is one.
+Equivalently diagonalize the unimodular quadratic lattice over the
+odd local ring. For a unit quadratic coefficient the integral of
+its phase on a large inverse-uniformizer ball equals one with
+unit volume on the integers. Each outer shell integrates to zero
+by translation on integral cosets, since the linear term has
+nontrivial character and the quadratic correction is integral.
+This also shows why conductor and unimodularity matter. The Siegel
+parabolic and its opposite generate the required compact action,
+by reduction to the split or finite unitary group and the big
+cell on the congruence kernel. The lattice vector has value one
+at zero, hence gives the normalized spherical section. Retain
+compatibility of splitting and local Weil normalization in this
+calculation. A claim valid only at almost every prime of an
+unspecified global model would not itself fix these places.
+
+In the partial transform of C1554/period-inputs.org the conditions
+t+u/2 and t-u/2 in the lattice are equivalent to t and u there.
+The transformed product is thus the indicator of the lattice
+in u and the dual lattice in the Fourier variable, with a nonzero
+measure scalar. Work in the compatible local coordinates for the
+rational polarization. Consequently the spherical sections can
+be left as these single tensors during the decomposition at the
+remaining places. A coherent summand contributing nontrivially
+has these prescribed local spaces. There is no need to assert
+that arbitrarily prescribed spaces can occur independently of
+central nonvanishing. Incoherent summands contribute zero.
+
+* Freeze before projecting
+:PROPERTIES:
+:ID: org:01a27a28-5832-74c0-bf45-16b1e708a524
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+In C1554/direct-period.org the rank-six output is fixed by K_6
+at all coefficient places because the target acts by pullback.
+Project to a copy A retaining the nonzero pairing and take a
+K_6-fixed test a there. At this point distinguish three sets.
+
+1. Use only q_i and t for the finite source surjection and the
+   type projectors. Keep the rank-six lattice factors and a's
+   coefficient vectors fixed. The resulting span of functions
+   is stable under this smaller product and the original nonzero
+   pairing witnesses surjectivity onto its irreducible target.
+2. Tensor the line lattice factors at all v above ell. Include
+   these v, the projection places and infinity in the evaluation
+   and weak approximation set. At a point g_0 witnessing a
+   nonzero tensor the transformed line vectors at v are nonzero
+   Schwartz functions since the oscillator operators are invertible.
+   Choose the rational point in their nonvanishing opens as well.
+   Evaluation leaves all original input vectors unchanged.
+3. Choose the shrinking outside coset at a finite place outside
+   this enlarged set. Inverting the outside action to obtain d
+   then never changes a coefficient-place vector.
+
+After projecting to a cuspidal copy of the product, choose a
+nonzero term in the pairing as in the original argument. The
+rank-seven output uses the indicator of the orthogonal sum at v.
+It is fixed by K_7, and remains so after projection. This produces
+the spherical definite period directly. It avoids using the split
+Rankin integral or any assertion that a nonzero invariant pairing
+on two nonsplit spherical representations must be nonzero on their
+spherical lines.
+
+One may also retain source sphericity by the same integral oscillator
+calculation, including for the unramified line. The reduced argument
+only needs the definite hyperspecial vectors at these places. To
+avoid depending on the source assertion, omit all v above ell in
+the second almost-everywhere transfer and Euler comparison. The
+auxiliary GL block needs its archimedean type, compatibility at
+the prescribed auxiliary places away from ell and the labelled
+de Rham weights of C1554/allen-adjoint.org. It does not need a
+crystalline Galois assertion at ell for this block. The split
+supercuspidal place t still forces simplicity. The first descent,
+by contrast, must keep all coefficient places spherical.
+
+* Downstream checks
+:PROPERTIES:
+:ID: org:01a27a28-5832-74c0-bf45-16b02786015a
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+- In C1554/pel-shift.org and coefficient-geometry.org use a
+  unimodular Hermitian lattice and an integral auxiliary line.
+  Arrange imaginary trace factors to be local units with the
+  required real signs by weak approximation. Over the étale
+  splitting ring the order idempotents, perfect pairings and
+  inverse division by the torus unit identify the product
+  stabilizer with the same reductive group. This identification
+  descends. The auxiliary imaginary torus need not be split.
+  The generic product and the torus constants still give the
+  rational subrepresentation. Use the actual residue degree f
+  and phi^f of absolute weight (ell^f)^(i/2) in degree i at
+  every CM completion. Hodge intervals and projectivity are
+  unchanged. Keep the stated integral model and smooth proper
+  comparison hypotheses.
+- The split coroot tests and split Hecke polynomial use other
+  rational primes. Neatness can be imposed elsewhere. The
+  C1555/minimal-bypass.org paired-level check uses LTXZZ §5
+  directly at the moving prime, with compatible away levels.
+  The full away equivariance of C1554/packet-forcing.org uses
+  prime-to-moving-prime translations, including the coefficient
+  places. This requires no split coefficient Hecke description.
+- In C1554/uniform-traces.org take the crystalline lattice input
+  from geometry on the detected even systems. Do not retain
+  the older hypothesis of an unramified automorphic transfer
+  of each raised contributor at ell in fixed-inputs.org.
+  The stabilized extension is crystalline over the unramified
+  CM completion using the same lattice limit theorem. For the
+  descended polarized adjoint class restrict its image with
+  de Rham period coefficients to that completion. It vanishes
+  there by the extension comparison. Corestriction multiplies
+  the original image by the local degree one or two, invertible
+  over the coefficient field. This gives exactly Allen's local
+  H_g condition without claiming crystalline descent for all
+  representations by this argument.
+- The graph comparison, torsion pushout and additive-character
+  duality in C1554/edge-to-reciprocity.org are over each CM
+  completion. The base is unramified and the same width bound
+  applies. Keep the finite local condition at all of them.
+  No rational splitting enters this calculation. The old Peng
+  route and stronger deformation or packet versions have not
+  been extended by this argument.
+
+* Field choices if the CM field is varied
+:PROPERTIES:
+:ID: org:01a27a28-5832-74c0-bf45-16afe2445b4b
+:ADDED: [2026-12-15 Tue 07:43]
+:END:
+
+For any such biquadratic CM field choose large auxiliary q
+congruent to -1 modulo lcm(168, |disc F|), with ell prime to
+this modulus. Its action on F is complex conjugation, so both
+real places above q are degree one and inert upstairs. Use the
+C1554/transfer-89.org wild construction for q congruent to -1
+modulo six, with q larger than ell. The repeated avoiding roots
+still lie outside the prime field. The separate wild coordinate
+gives distinct roots and seven divides q+1. Disjointness from
+the elliptic residual field follows by the determinant argument.
+The elliptic prescription itself must use the new endpoint test.
+
+For an imaginary quadratic subfield k, choose an integer modulus
+N divisible by |disc k| away from ell and large enough that no
+nonreal unit is congruent modulo N to a rational integer. On the
+subgroup of (O_k/N)^* generated by rational residue units and
+global units prescribe the rational quadratic character of k
+on the former and inverse angular character on the latter.
+These agree on the intersection at ±1. Extend into the circle,
+multiply the resulting character of a principal generator by
+its angular character, then extend from principal ideals to
+all ideals prime to N by divisibility. The rational restriction
+is the quadratic character by its values away from N and the
+infinity convention. Invert as needed and pull back by norm.
+This provides unramified splitting at ell and at sufficiently
+large auxiliary primes. The real orientations used for the
+angular exponents should be chosen consistently with k.
+
+These observations remove the local coefficient-splitting
+restriction from the conditional route. They do not establish
+the external comparison hypotheses uniformly over new fields.
