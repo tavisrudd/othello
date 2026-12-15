@@ -7,3 +7,31 @@ and the DOI targets with Pandoc GFM. Existing mathematics is unchanged.
 The disclosures match the standard with permitted tool sentences.
 Checked SHA256SUMS entries against tracked paths. No abstract or portfolio
 status change. The original signed-off scope and review records stand.
+
+The GFM renders with MathJax matched exactly after removing
+each notice from the rendered HTML. Verified all private brief links.
+The exporter refreshed the README, content hash in PROVENANCE.md and
+export-manifest.json. No other mirror files changed. All ten audit and
+verify checks passed, tracked root PDFs match the authority byte for byte,
+and tags point at clean local commits. No remote operations.
+
+Release commands run in the clean local repositories after sync.
+Use make release-check except for sym5-griffiths-certificates (make
+check), sym5-griffiths-all-depth (uv run --no-project --with numpy
+--with sympy make check after the initial Nix environment missed NumPy),
+and sym5-griffiths-level3 (make check with the verification guide’s
+Nix dependencies). These are the default gates, excluding optional
+extended runs. Each alias below links to its brief via the card.
+
+| Paper | Local commit | Local tag | Exported content SHA-256 |
+|-------+--------------+-----------+--------------------------|
+| sym5-griffiths-tower | c4cb9da29b01194921d0c6250080f76bc7ae70e7 | v0.4.2 | 299822b5bf1375521023e8057b4c71ccce026a211fb2f584b3aee7b3baf73315 |
+| sym5-griffiths-all-depth | 0b493565325cfaf73864be81ef0823d5117f198d | v0.1.7 | 8aee0efe467ff0b5ae09f6255e0e568f042bc51b0dc9ba30e36004bb81e99d44 |
+| sym5-griffiths-density | 68bf06a2a414b2ea57e7e1b8ddbbe6c625d1e035 | v0.8.5 | 35adf7225551cf8081f8723b889351f55359e9f27d204dbd7774adea54efbc1e |
+| sym5-griffiths-exceptional | 0a91c8eb7a06813f260589fc2334023f9d57e5ba | v0.3.1 | 2e6cb70f10e48b9e0d931fd66b956fe4504bf2aac11e00977c786093949db77a |
+| sym5-griffiths-certificates | d3d7c0716408e4911eeb053f9f15ca18017a9ce8 | v0.1.3 | cca00f0e979c8c03caad001f68d398abba71be0b4c1405407b04885eb9452600 |
+| sym5-griffiths-level3 | 1ca71386c1000b748572545c3c0cc873c59f6f49 | v0.2.2 | ddd4c3290b72eb745edd7a3bfd42a33ce6fb3d35b6eae9cee12102fb26993bd6 |
+| sym5-fano-heights | 5747f40c9acef6f38c5468df8d6376f6fca7eba3 | v0.21.2 | 924fa61f202b132e9c001dde843c406d30acce27f7ff0cbfa3218cce7fbbcde0 |
+| sym5-fano-second-fibre | 0c2949d0df0c291094d5ef0d4c4aceb930ce6f7a | v0.4.2 | b3cee5bdbadd8af881a90d2f2900d1ea5299eb78d948bf7c03d5d101d9777cbb |
+| sym5-fano-family | fc51858553da996b88c422eb6b10af9d83638407 | v0.10.1 | a31e4fc1ae1d1e41256b3a7b1f4d512cbf52a8870dec4e63a57fee05a98d760e |
+| sym5-fano-rigidity | 6417e535b803830642b717ade175396eadc87e8b | v0.1.2 | c3cf36820f69e47d3e63942b415f8adce170dbb196e8a4830008ca62caa685d1 |
