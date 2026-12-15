@@ -51,3 +51,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:fibres.org][Dyadic count and membership]].
 [[file:grid.org][Opposite counting errors on two lists with the same pairings]].
 [[file:depth.org][Sharp one-level bound, stopping rule and spanning examples]].
+[[file:independent.org][Proof check, variation bound and arbitrary error sequences]].

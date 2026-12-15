@@ -52,3 +52,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:last-layer.org][Exact last rank]].
 [[file:independent.org][Independent verification, minimal anchored top family and fixed-mark exceptions]].
 [[file:isolate.org][The infinite intersection with the compositum of all proper subfamilies]].
+[[file:joint.org][One finite level determines the full simultaneous image]].

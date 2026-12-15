@@ -1,0 +1,70 @@
+#+title: Joint division towers · one finite level determines the full image
+#+date: 2026-12-14
+
+* The joint theorem
+:PROPERTIES:
+:ID: org:01a277c3-af8a-74a2-9b65-15c62b187ca8
+:ADDED: [2026-12-14 Mon 20:34]
+:END:
+
+Let n≥3 and take every subset S of at least two of the marked pairs. Use the hypotheses and complex function field of =paired-division-fields=. The closed image H on the product of all the two-adic homologies satisfies
+\[
+               H\ \supseteq\ \prod_{S}\Gamma_S(2^{n+1}).
+\]
+Equivalently it is the full inverse image of its single reduction modulo \(2^{n+1}\). This holds uniformly over the ratio colours. Thus for disjoint collections of supports, the intersection of the corresponding two composita of infinite towers equals the intersection of the composita taken already at this finite level. Indeed an element of that intersection is fixed by both projection kernels, which together contain the displayed product. More explicitly one can remove the deep action on the first collection from any element trivial at level \(n+1\) there by multiplying by a deep element supported on that collection, which fixes the other field. The same applies to the second collection. The result also determines every finite joint order beyond that level by full symplectic layer growth, with increment in binary logarithm \(\sum_S (|S|-1)(2|S|-1)\) per step.
+
+We prove a filtered version of [[file:isolate.org][the isolation proof]]. Denote the first nonzero possible increment of \(I+2^jX\) by its layer j, allowing zero. For \(s=|S|\) we claim that every leading tensor at S can be made at level
+\[
+                         j_s=\max(4,s+1)
+\]
+by a word that is trivial on all sets not containing S, and of depth at least \(j_s\) simultaneously on all supersets. Powers then give the analogous statement at every larger depth. The depth bound on supersets is essential. Vanishing of a binary tensor modulo the boundary vector on S need not persist on larger sets.
+
+* Preserving cancellation before taking the compact quotient
+:PROPERTIES:
+:ID: org:01a277c3-af8a-74a2-9b65-15c50994ce61
+:ADDED: [2026-12-14 Mon 20:34]
+:END:
+
+For \(s\ge4\) write \(h=s-1\) and use the construction of path words from [[file:isolate.org][the three-level window]]. Every such word g is trivial off the upper set of S. Its depth-h tensor \(x\odot y\) on any superset is the same *raw* tensor, transported from the even binary space D on the \(2s\) points by extending by zero and passing to the compact quotient there. No map from the quotient on S to that on a larger set is presumed. Dot products agree on D, so the next commutator (1) has raw leading tensor \((Xz)\odot z\) where \(X=x\odot y\) acts by the dot product on D. Use all individual bipartite edges z in S. Let \(B'_j\) be the attainable S-layers with depth at least j on all supersets and exact triviality elsewhere in the specified sense. They are nested under squaring for \(j\ge2\). In particular \(B'_{h+1}\) still contains the contraction kernel P, for which no cancellations at a higher layer were used.
+
+* A uniform proof using raw dependencies
+:PROPERTIES:
+:ID: org:01a277c3-af8a-74a2-9b65-15c4e39374d8
+:ADDED: [2026-12-14 Mon 20:34]
+:END:
+
+Let F annihilate \(B'_{h+2}\). If F restricts to contraction on the alternating tensors, repeat the lift-f argument from the final proof in [[file:isolate.org][isolate.org]] but impose only binary dependencies on the RAW commutator tensors at \(h+1\). Every such dependency cancels on every superset, so after dividing, the S-layer indeed lies in \(B'_{h+2}\). More explicitly pull the S-functional f back along D modulo its radical in integral coordinates. Take the half value of f on each normalized commutator increment at S, where the leading term is a projection of a raw tensor. These half values are a linear functional L on the raw leading span and can be extended to the raw symmetric space. Subtract \(2L\) on raw tensors. Equivalently take
+\[
+ R(u,v)=R_0(\bar u,\bar v)+L(u\odot v),
+ \quad R_0(\bar u,\bar v)=
+ (f(\widetilde{\bar u}\odot\widetilde{\bar v})-
+ \langle\widetilde{\bar u},\widetilde{\bar v}\rangle)/2\bmod 2
+\]
+where bars project to the compact space. Now \(R+R^t\) is the dot product on D. Equation (2) of that proof holds on every bipartite edge, with \(\ell_X\) pulled back from the compact space. The same three-edge contradiction applies, since its coefficient argument uses only even vectors before taking the quotient. In particular this step holds at s=4.
+
+If F vanishes on alternating tensors, take \(F(Y)=\sum d_i Y_{ii}\) on the compact space in fixed coordinates. The preceding dependency argument with \(f(Y)=\sum\tilde d_i Y_{ii}\) gives a raw symmetric bilinear form
+\[
+ R(u,v)=\sum_i d_i\bar u_i\bar v_i+L(u\odot v)
+\]
+with \(R(v,v)=\sum d_i\bar v_i\) and
+\(R((x\odot y)z,z)=0\) for every bipartite z and every disjoint-mark pair x,y. Thus \(R(x,z)=0\) when z avoids x and touches y once. By the connected graph already used for P, R(x,−) vanishes on the whole even space supported away from x. For z meeting both x and y we have \(R(x,z)=R(y,z)\). For fixed x write \(a_x,b_x\) for the values when z meets just its positive or just its negative endpoint. These are well defined as differences of choices are supported off x. Symmetry implies \(a_{ij}=a_i\) and \(b_{ij}=b_j\) by considering any two cross edges sharing one point. Taking z from the positive endpoint of x to the negative endpoint of y gives \(a_i=b_l\) whenever \(i\ne l\), since we can choose the two other distinct marks. Hence all these values are equal. Decomposing x into two edges through a third point gives \(R(x,x)=a_i+b_j=0\). The x span D, hence d is zero. This proves the whole claim for s≥4, including the diagonal without using any square-word lift.
+
+* Two and three marks
+:PROPERTIES:
+:ID: org:01a277c3-af8a-74a2-9b65-15c3383650e3
+:ADDED: [2026-12-14 Mon 20:34]
+:END:
+
+For \(s=3\) choose any triangle of points with one point per mark and both signs occurring. The two opposite-sign edges meeting at the exceptional point produce a bracket of depth two, supported on the upper set of S. Its raw tensor X is the exterior product of the two edges. It acts as identity on their span and has contraction one on S. For any cross edge x on two different marks, and a bipartite edge z avoiding its points and touching the third mark, use a triangle containing x and the point of z on that third mark. The action of X on z gives x. Thus the depth-three commutators contain P as before by the connected graph on the remaining four points. Together with the square of one triangle word they give all alternating tensors. Finally in (1) take z itself a cross edge of the triangle. Then \(Xz=z\) modulo two in D. Thus the depth-three coefficient vanishes already before quotienting. The next diagonal is z, giving all diagonal directions at depth four. The calculation (1) also holds for \(h=2\).
+
+For \(s=2\) use an opposite-sign cross edge x and a within-mark edge y sharing one point. Their bracket has raw depth-two coefficient \(x\odot y\) of contraction one and is trivial unless both marks are present. The projected space has dimension two, so this gives the whole alternating line. Both x and y are fixed by this tensor and form a basis on S. Use (1) with each as z to obtain both diagonals at depth four, as above.
+
+* Assembly and remaining precision
+:PROPERTIES:
+:ID: org:01a277c3-af8a-74a2-9b65-15c2f8e4fd08
+:ADDED: [2026-12-14 Mon 20:34]
+:END:
+
+At any depth \(j\ge n+1\) prescribe arbitrary coordinates in increasing order of support size using the preceding words. The only other coordinates affected are strict supersets, which have not yet been treated. Every element used is simultaneously at depth j. This gives the whole product of layers. Correct successively in all deeper layers and use closedness. This finishes the proof.
+
+The lower bound from interpolation leaves a bounded gap between the necessary and sufficient uniform levels. No optimality of the sufficient level is assumed.
