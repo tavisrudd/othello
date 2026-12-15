@@ -1,0 +1,34 @@
+#+title: C1615 — Traversal Lemma wording check
+#+date: 2026-12-14
+
+* Summary
+:PROPERTIES:
+:ID: org:01a27770-8107-77c0-aa08-02b1eaba90be
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Read depth: 0 sources read in full; 3 source versions read partially at the exact locations below. In arXiv:2206.05243v1 §5.3, Lemma 5.9 omits the locality restriction on the individual unitaries, making its literal statement false. Its next paragraph's unqualified “tight” overstates what the cited construction establishes: it proves a dependence on length is necessary, but leaves a polynomial exponent gap. These are limited wording findings, not a challenge to the path-following theorem. The 2023 conference version is later than the sole arXiv version but does not include this comparison as a standalone section; it identifies the arXiv paper as its full version.
+
+* Evidence and deductions
+:PROPERTIES:
+:ID: org:01a27770-8107-77c0-aa08-02b01981e371
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+- Gharibian–Rudolph, arXiv:2206.05243v1, p. 34, §5.3, Lemma 5.9 and immediately following paragraph: =partial=, cached PDF key arXiv:2206.05243, SHA-256 =5f4c7ab0c51004368bfd460ce3a8a363e0d7698c10063a6d097230a43a604735=. The statement says merely “sequence of unitaries”; the definition of k-orthogonality just above uses k-local unitaries. The arXiv record https://arxiv.org/abs/2206.05243 lists only v1 (10 June 2022), checked 2026-12-14.
+- Counterexample to the literal statement (our deduction): n=3, k=2, S=span{|000⟩}, T=span{|111⟩}, m=1, ε=0. They are 2-orthogonal, but the global unitary X⊗X⊗X maps the first state to the second in one step, with ⟨v₁|P|v₁⟩=0, contradicting the claimed lower bound 1/4. Adding “k-local” to each Uᵢ fixes this objection and agrees with the cited original.
+- Gharibian–Sikora, arXiv:1409.3182v3, pp. 8–9, Lemma 4.2, and pp. 21–22, §8.1, Theorem 8.1: =partial=, cached PDF key arXiv:1409.3182, SHA-256 =034635972aff6ff8a4640bd6dcc7b1a30020fb4ba6c35957e3fd705031cebda6=. The lemma explicitly requires k-qudit unitaries; the theorem gives a three-qubit example with leakage ≤ Δ and m=O(Δ⁻²). The arXiv metadata https://arxiv.org/abs/1409.3182 describes v3 as the published journal version.
+- The bound of Lemma 5.9 for exact endpoints forces m≥1/(2√Δ) when all leakage is ≤Δ. Thus the cited example's O(Δ⁻²) upper bound shows no fixed positive lower bound independent of m, but does not establish matching Θ(m⁻²) leakage. Original §8.1 itself phrases the result as necessity of m-dependence; its introduction calls it tight up to a polynomial factor. A safer paraphrase is “shows that some dependence on m is necessary; the polynomial exponents do not match.” This is our comparison, not an assertion that a sharper construction cannot exist.
+- Gharibian–Rudolph, ITCS 2023 proceedings, DOI 10.4230/LIPIcs.ITCS.2023.53, pp. 53:1 and 53:6–7: =partial=, cached PDF key 10.4230/LIPIcs.ITCS.2023.53, SHA-256 =9999a1c77d1dc6df599b25db75dbea661e8d9e988026d05f556ff43485739a17=. Publisher https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2023.53 dates publication 1 February 2023; its p. 53:1 identifies the arXiv as full version. A search of its extracted text for “Traversal Lemma”, “tightness”, and “relation to the traversal” yielded no match; this is a bounded text search, not a claim about all possible paraphrases or later revisions.
+
+* Optional private note for Tavis
+:PROPERTIES:
+:ID: org:01a27770-8107-77c0-aa08-02aff382c72d
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Dear Sevag and Dorian, in the full arXiv version, §5.3 Lemma 5.9 appears to omit “k-local” before the unitaries Uᵢ; without it, the global X⊗X⊗X maps |000⟩ to |111⟩ in one step with zero intermediate leakage. Also, could “tight” in the next paragraph be qualified? The cited construction uses O(Δ⁻²) gates for leakage at most Δ, while the lemma gives only Ω(Δ⁻¹/²) as a necessary length. It seems to establish that length dependence is necessary, with a polynomial gap in exponents. Have I missed a sharper bound or a convention?
+
+* Mystery ledger — ej + tt
+:PROPERTIES:
+:ID: org:01a27770-8107-77c0-aa08-02ae69020af5
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Settled: locality is indispensable, by the explicit one-step counterexample; the cited construction does not by itself match the lemma's exponent. Open: no claim is made that the exponent gap is optimal or that no sharper construction exists; resolving that would require a separate literature and mathematical investigation. No external correspondence sent.
