@@ -1,0 +1,294 @@
+#+title: C1624 · Rational cusps, the first correction and all Farey orders
+#+date: 2026-12-14
+
+* Directed second check
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94f229b83065
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+[[file:rational.org][The rational cusp proof]] at 023ab77d2 passes. I checked the actual
+overline, prefactor, floor and range in Bachoc, Pêcher and Thiéry
+(BPT), [[https://arxiv.org/pdf/1103.0444][arXiv:1103.0444]], page 2, Theorem 1.2, equation (4), against
+the cached PDF, SHA-256
+=f5f2f765802cd67b12fd67e5a9f520a51ea506ad17d87cf3a5f0bec66308c61c=.
+This is a partial source read. The theorem applies to the complement
+of the circular complete graph, with reduced numerator at least twice
+the denominator and denominator at least two. For denominator one
+the graph is edgeless and the empty product gives its theta directly.
+I use the notation of [[file:rational.org][rational.org]] and [[file:theta.org][theta.org]] below.
+
+Put \(s=1+2\delta\), so \(\nu=s+1\), \(0<s<2\). There is a
+stronger fixed-base conclusion. For \(pc-ab=\sigma\), \(b\to\infty\),
+\(D=p/a=(b+\delta)/c\), and every fixed integer \(N\ge0\),
+\[
+ \Theta(p/b)-\Theta(a/c)
+ =aB D^{-s}\sum_{k=0}^N d_k(\delta)D^{-2k}
+                  +O_{a,c,N}(D^{-s-2N-2}).
+\]
+All coefficients after extracting \(aB\) depend only on \(\delta\).
+In particular
+\[
+ aB d_0=C_\delta,\qquad
+ \frac{d_1}{d_0}=
+ \frac{\pi^2\delta s(s+1)(2s+1)}{36(s+2)} .
+\]
+In particular \(d_1>0\) on both sides. For all positive rational x
+tending to zero this gives
+\[
+ \Theta(a/c+\sigma x)-\Theta(a/c)
+     = C_\delta(c^2x)^s + O_{a,c}(x^{s+1}).
+\]
+The expansion in even powers uses the Farey sequence and its D
+coordinate. The final bound alone is asserted for arbitrary approaches.
+
+* Endpoint checks
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94f13cecadba
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+For any reduced \(p/b>2\), the BPT product is a trigonometric polynomial
+of degree at most \(b-1\). Its b-grid average is the integral. Thus
+the normalization is exactly \(a\int_0^D L_D(X)dX\). At the base
+ratio, \(P\sin^2(\pi t)\) has degree at most \(c<a\). Pair the j
+and \(c-j\) roots for \(j<c/2\). The smaller-index floor and ceiling
+are consecutive integers in \([1,\lfloor a/2\rfloor]\), so the
+corresponding factor pair is nonnegative on the a-grid. The unpaired
+factor if present uses the largest sine squared on that grid. At grid
+index one all factors are strictly positive. Thus \(B>0\).
+
+For the perturbed frequencies the floor argument is
+\(ja/c+\sigma j/(bc)\). For \(1\le j<b\) only multiples of c can
+cross an integer. Reflection uses the ceiling, with the opposite
+crossing rule. This gives exactly the offsets u,v in rational.org.
+On a fixed progression the first and last retained points in
+unscaled coordinates are \(u_l,D-v_{l'}\) for a permutation \(l'\)
+of the reflected indices, since \(j\mapsto b-j\) permutes residues.
+The next point is \(D+1-v_{l'}\). One offset can exceed one, so a
+tail can begin below D. Its beginning remains above \(3D/4\) for D
+large, which suffices throughout. For \(c=1\) these same formulas
+use just the two exceptional offsets.
+
+The last averaging step in rational.org also passes independently.
+Gamma reflection gives \(\sin(\pi(X-\delta))\) with the stated
+positive sign. The sine-cosine cross term has zero mean against
+the even P. After scaling, the dominating weight is
+\(O(y^{2-\nu})\) at zero and \(O(y^{-\nu})\) at infinity, both
+integrable. In the final integration by parts the lower boundary
+after normalization is \(\epsilon^{-s}/s+O(\epsilon^{2-s})\),
+so its subtraction leaves no finite boundary term. Below I compute
+the constant by a different method that retains every order.
+
+* All endpoint corrections
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94f0c8265a6c
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Work on \(0\le y=X/D\le3/4\) to allow a smooth cutoff. The function
+\(H(t)=\log(\sin(\pi t)/(\pi t(1-t)))\) extends smoothly on
+\([-3/4,7/4]\). Use the centered second difference \(H_y\) with
+step y and \(F_y(t)=\log(1-y^2/t^2)\) on the tails. Factoring the
+two endpoint terms out of each sine factor gives the infinite product
+\(L=PW_\delta\) of rational.org times the exponential of
+\[
+ \sum_{1\le j<b}H_y(z_j/D)
+ -\sum_{j\ge b}\{F_y(z_j/D)+F_y(z'_j/D)\}.
+\]
+Indeed the paired infinite progressions \(u,1-u\) give
+\(1-\sin^2(\pi X)/\sin^2(\pi u)\), and the remaining two give
+the sinc and gamma factors. Only the smooth nonzero residual receives
+a logarithm. The identity thus includes repeated zeros. The integral
+terms cancel by periodicity of log absolute sine and
+\(\int_0^\infty\log|1-y^2/t^2|dt=0\), using the primitive in theta.org.
+
+Write \(\mathcal B_m\) for Bernoulli polynomials, with
+\(\mathcal B_1(t)=t-1/2\), and
+\(b_m=\sum_l(\mathcal B_m(u_l)+\mathcal B_m(v_l))\).
+The finite sum has Euler–Maclaurin correction at \(D^{1-m}/m!\)
+equal to \(-b_m H_y^{(m-1)}(0)\). Indeed the lower endpoint
+contributes \(-\mathcal B_m(u_l)\) times the derivative at zero,
+and the upper contributes \((-1)^m\mathcal B_m(v_{l'})\) times the
+derivative at one. Use symmetry of \(H_y\). For the two tails the
+correction before subtraction is
+\(-(-1)^m b_m F_y^{(m-1)}(1)\), by the next-point formula and
+\(\mathcal B_m(1-v)=(-1)^m\mathcal B_m(v)\).
+These rules also follow by ordinary Euler–Maclaurin between the
+actual endpoints and Taylor expansion over the bounded endpoint
+shifts. Through \(m=M\) the error is \(O_{a,c,M}(y^2D^{-M})\),
+using one further order. Each fixed derivative of \(H_y\) is
+\(O(y^2)\), and those of \(F_y\) of order r are
+\(O_r(y^2t^{-2-r})\) on \(t\ge7/8\), which contains all large-D tails.
+
+Near zero let \(S_y\) be the centered second difference of
+\(\log(\sin(\pi t)/(\pi t))\). Then
+\(H_y(t)=S_y(t)-F_y(1-t)\). Thus the combined coefficient is
+\(-b_m S_y^{(m-1)}(0)\). It vanishes for every even m by evenness.
+For odd m the paired offsets cancel, leaving only
+\(\mathcal B_m(1)+\mathcal B_m(1+\delta)\).
+In particular \(b_1=1+\delta\). Define \(E_j(y)\) by the formal series
+\[
+ \sum_{j\ge0}E_j(y)z^j
+ =\exp\!\left(-\sum_{r\ge1}
+ \frac{b_{2r+1} S_y^{(2r)}(0)}{(2r+1)!} z^r\right).
+\]
+Here \(E_0=1\), and every higher coefficient is smooth, even and
+\(O(y^2)\). Taking \(M=2N+2\) yields the uniform identity
+\[
+ L_D(X)=L(X)\left(\frac{\pi y}{\sin\pi y}\right)^\nu
+ \left(\sum_{j=0}^N E_j(y)D^{-2j}
+                     +O_{a,c,N}(y^2D^{-2N-2})\right).
+\]
+In particular the putative \(D^{-1}\) correction cancels exactly.
+
+* Local Fourier formula and the expansion
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94efe602a294
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Choose a smooth function \(\eta\) on the line equal to one below
+\(1/4\), zero above \(3/4\), with \(\eta(y)+\eta(1-y)=1\).
+Use even compactly supported tests
+\[
+ f_j(y)=\eta(|y|)\left(\frac{\pi y}{\sin\pi y}\right)^\nu E_j(y)
+\]
+extended by zero beyond the cutoff. The exact reflection
+\(L_D(X)=L_D(D-X)\) allows this partition in place of the sharp half
+interval. For \(X\ge1\) the gamma ratio in the reflected expression
+for W has the beta integral
+\[
+ \frac{\Gamma(X-\delta)}{\Gamma(X+1+\delta)}
+ =\frac1{\Gamma(s)}
+    \int_0^\infty e^{-Xu}(2\sinh(u/2))^{2\delta}du
+ =O_\delta(X^{-s}).
+\]
+This follows by setting \(t=e^{-u}\) in the beta integral. Thus
+\(|L(X)|\ll(1+|X|)^{-\nu}\). As \(\nu<3\), integrating the
+quadratically vanishing error gives
+\[
+ \Theta(p/b)=a\sum_{j=0}^N D^{-2j}
+      \int_{\mathbb R}L(X) f_j(X/D)dX+O(D^{-s-2N-2}).
+\]
+
+Use Fourier frequency \(e^{-2\pi i tX}\) and write \(P_j\) for
+Fourier coefficients of the periodic P. Set
+\[
+ M_\delta=\int_0^1\sin^{2\delta}(\pi u)du,\qquad
+ H_*(r)=M_\delta^{-1}\int_0^r\sin^{2\delta}(\pi u)du .
+\]
+The transform of W is the convolution of the unit interval indicator
+centered at zero with the normalized cosine power on that same
+interval. The recurrence in rational.org follows by differentiating
+\(\cos^{2\delta+2}\) twice, with vanishing endpoint terms even for
+negative \(\delta\). Its normalized products converge by concentration
+at zero. The convolution is continuous because the density is
+integrable, including at the two endpoints. In particular it equals
+\(1-H_*(|r|)\) on \([-1,1]\) and zero outside. Only two translates
+contribute between consecutive integers. By \(P_0-P_1=2B\) and
+symmetry this gives the exact formula
+\[
+ \widehat L(r)=P_0-2B H_*(|r|),\qquad |r|\le1 .
+\]
+This also verifies \(a\widehat L(0)=\Theta(a/c)\) independently of
+continuity of the graph parameter.
+
+For \(r\ge0\) near zero write \(H_*(r)=\sum_{\ell\ge0}h_\ell r^{s+2\ell}\).
+Fourier inversion evaluates each displayed test integral as
+\(\int\widehat L(t/D)\widehat f_j(t)dt\). The constant term is
+\(P_0 f_j(0)=P_0[j=0]\). Taylor expansion for \(|t|\le D/2\)
+and rapid decay outside give the claimed expansion with
+\[
+ d_k=-2\sum_{j+\ell=k}h_\ell
+        \int_{\mathbb R}|t|^{s+2\ell}\widehat f_j(t)dt .
+\]
+The remainder through \(\ell=N-j\) is bounded by a constant times
+\(D^{-s-2(N-j)-2}\) before the exterior factor \(D^{-2j}\),
+since every required absolute Fourier moment is finite. This formula
+is independent of the cutoff by uniqueness of asymptotic coefficients.
+
+* Evaluation of the first two coefficients
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94ee4bb40e21
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+For an even smooth compactly supported f define \(T_\lambda(f)\)
+by continuation of \(\int_{\mathbb R}|y|^{-\lambda}f(y)dy\).
+Subtracting the even Taylor terms on \(|y|<1\) and integrating those
+terms explicitly gives only simple poles at positive odd integers.
+At \(\lambda=\nu\) the value is the ordinary integral with f replaced
+by \(f-f(0)\) on the entire line. We have
+\[
+ T_\nu(f)=-K_s\int |t|^s\widehat f(t)dt,\qquad
+ K_s=\frac{\pi(2\pi)^s}{\Gamma(1+s)\sin(\pi s/2)} .
+\]
+Indeed Fourier inversion and scaling give the constant
+\(\int(1-\cos 2\pi y)|y|^{-1-s}dy\). Inserting the Laplace integral
+for the power reduces this to
+\(2(2\pi)^s\int_0^\infty u^{s-1}/(1+u^2)du\,/\,\Gamma(1+s)\).
+These interchanges are absolutely integrable with the cosine difference.
+
+Here \(h_0=\pi^{2\delta}/(s M_\delta)\). The beta integral and
+duplication give \(2h_0/K_s=\Gamma(1+\delta)^2\cos(\pi\delta)/\pi^2\).
+For complex \(\lambda\) put
+\(f_{0,\lambda}(y)=\eta(|y|)(\pi y/\sin\pi y)^\lambda\)
+with the same extension by zero. Symmetry of the cutoff gives
+\[
+ T_\lambda(f_{0,\lambda})=\pi^\lambda M_{-\lambda/2}
+\]
+first for \(\Re\lambda<1\) and then by continuation, using
+\(M_z=\Gamma(z+1/2)/(\sqrt\pi\,\Gamma(z+1))\).
+At \(\nu\) this is \(\pi^\nu(2\delta/s)M_{-\delta}\).
+Consequently \(d_0=(2h_0/K_s)T_\nu(f_0)\) gives exactly the
+constant in rational.org, including its sign.
+
+For the next coefficient put \(\kappa=\delta s(s+1)/12\).
+Since \(b_3=\delta s(s+1)/4\), expanding the sine power at zero
+and differentiating the log sinc twice gives
+\[
+ h_1/h_0=-\frac{\delta\pi^2s}{3(s+2)},\qquad
+ f_1=-\kappa\left(y^{-2}-\pi^2\csc^2(\pi y)+\pi^2/3\right)f_0 .
+\]
+The bracket is smooth at zero. Since
+\(\widehat{f_0''}=-4\pi^2 t^2\widehat f_0\),
+\[
+ d_1=\frac{2h_0}{K_s}
+ \left(T_\nu(f_1)+\frac{\delta s}{12(s+2)}T_\nu(f_0'')\right).
+\]
+Integration by parts from \(\Re\lambda<-1\) gives
+\(T_\lambda(f_0'')=\lambda(\lambda+1)T_{\lambda+2}(f_0)\).
+Its contribution cancels the \(y^{-2}\) term in \(f_1\).
+All separated terms are continued from \(\Re\lambda<-1\).
+In particular the term with \(\csc^2(\pi y)\) has value
+\(\pi^\nu M_{-(\nu+2)/2}\) by the same cutoff symmetry using
+\(f_{0,\lambda}\). There is no pole at \(\nu\), so evaluation
+there agrees with taking \(f_0\) fixed. It follows that
+\[
+ \frac{d_1}{d_0}=\kappa\pi^2
+ \left(\frac{\nu}{\nu+1}-\frac13\right)
+ =\frac{\pi^2\delta s(s+1)(2s+1)}{36(s+2)} .
+\]
+
+* Squeeze and mystery ledger
+:PROPERTIES:
+:ID: org:01a277dc-7ea3-7183-a918-94ed1d55be9d
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+The homomorphism in theta.org works on both directed separations,
+including across the cyclic cut by extending the floor map periodically
+with its integer translation. Thus theta is monotone in the ratio.
+The Farey distances \(x_b=1/(bc)\) have consecutive gaps
+\(O_c(x_b^2)\), since b runs in one class modulo c. Also
+\(D=(1+c\delta x_b)/(c^2x_b)\). Replacing \(x_b\) by a bracketed x
+therefore costs \(O_{a,c}(x^{s+1})\) in the leading term, proving
+the asserted bound for all rational approaches.
+
+The check settles the first missing correction and explains all odd
+cancellations in the D coordinate. The paired offsets disappear at
+every order, and the original polynomial contributes to the difference
+only through B. There is no uniform bound here for a varying base
+rational, and the squeeze does not determine the next coefficient
+away from the Farey sequences. No priority claim is made.
