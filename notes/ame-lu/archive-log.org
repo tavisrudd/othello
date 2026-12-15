@@ -45,6 +45,7 @@
 - [2026-12-14 Mon 21:25] [[file:../C1630/index.org][C1630]] — Reviewed and built transversal-survival. Clean local v0.3.0 verified. See release.org.
 - [2026-12-14 Mon 21:25] [[file:../C1632/index.org][C1632]] — Reviewed and built transversal-leakage-cost. Clean local v0.2.0 verified. See release.org.
 - [2026-12-14 Mon 21:30] [[file:../C1633/index.org][C1633]] — Reviewed and built local-circuit-traversal. Clean local v0.2.0 verified. See release.org.
+- [2026-12-14 Mon 21:42] [[file:../C1635/index.org][C1635]] — Visual guides, print and browser review, catalogue and local mirror checks complete. Public releases stay with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

@@ -13,4 +13,11 @@ Presentation review 2026-12-14. Carry forward the linked checklist for all unaff
 - [X] Proof route, title, claims and examples checked against the passages above. No new mathematical or computational results.
 - [X] Four plates plus cover. Inspected all final page renders in colour and grayscale at 1100 px, including alignment, type, contrast, labels, equations, page order, byline, footer fit and links. Distinct markers and direct labels survive grayscale.
 - [X] make visual-update visual-check check, visual_accordion.py and check_labels.py. Five A4 pages, eight panel labels, metadata and five repository annotations verified with PyMuPDF. Protected README tail unchanged.
-- [ ] Independent reader, responsive browser checks, export, mirror and tag disposition with C1636 coordinator.
+- [X] Independent reader, responsive browser checks, export, mirror and tag disposition with C1636 coordinator.
+
+Presentation sign-off · 2026-12-14
+
+The reader recovered the compulsory pair from the doubled edge and the reversal pairing on shortest terms. The length statement concerns lifts of the hard matrix. Canonical GitHub URL matches the mirror origin but still returned HTTP 404 at handoff. Public links depend on publication by Tavis.
+- [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
+- [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
+- [X] Authority 256cfcb1b803ba7957e99421b86161c643e01895, local v0.3.0 at e4f7800cab4bc48942aa6e2fb0222ff8b083d81c. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.

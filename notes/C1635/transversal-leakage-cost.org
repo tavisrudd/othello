@@ -28,4 +28,11 @@
 - [X] SHA-256 d9404e878268f20636fee9fa18d23d12387b35188aa75c54291e8f78c28682b2 for visual_proof/leakage.pdf. The author-approved preprint has its own cold review in C1632. The guide alone is a presentation addition, so the manuscript revision and growth diagnostics do not apply.
 - [X] Reread the proof route against the introduction and the labels above. Made the peak and limit superior explicit, separated diagram labels and corrected the rendering of both pairs of probabilities on plate 5. Rechecked the independent limits, triangle weights, fourth-order phase and coefficient sum.
 - [X] Checked every rendered page in colour and grayscale, all seven PDF links, English metadata, numbering, cover and twelve labelled panels (check_labels.py), relative README links and order (visual_accordion.py). Ran make guide-update guide-check check with the paper's pinned Nix tools. Both guide and paper replayed byte for byte. No changes to manuscript or mandatory blocks.
-- [ ] Independent reading, Firefox, disclosure comparison, catalogue and local mirror validation are recorded separately by C1635's coordinator.
+- [X] Independent reading, Firefox, disclosure comparison, catalogue and local mirror validation are recorded separately by C1635's coordinator.
+
+Presentation sign-off · 2026-12-14
+
+The reader recovered the extremal measures by saturation of the sine test and the positive average of cosine deficits. The two criteria differ even for exact endpoints.
+- [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
+- [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
+- [X] Authority b892e8eb267ef8ba4f75da2a8c2a19287cba8e6d, local v0.3.0 at 0be003f6b4fe224cf86ab050622f6ac185c9dae0. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1636
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested the missing guides in EV order
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 21:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 21:42]
+  Note: Visual guides, print and browser review, catalogue and local mirror checks complete. Public releases stay with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,13 +39,16 @@ Add visual proof guides to December preprints
 
 Tavis approved the missing visual guides. Keep manuscript scope fixed. Check print, navigation and reproducibility in each paper and its local mirror.
 
-* STARTED Add visual proof guides to December preprints
+* DONE Add visual proof guides to December preprints
 :PROPERTIES:
 :ID: org:01a277f9-dac4-757d-9b36-8acb7c4af36a
 :ADDED: [2026-12-14 Mon 21:33]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 21:34] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 21:42] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

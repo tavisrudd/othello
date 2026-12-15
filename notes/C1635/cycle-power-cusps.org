@@ -7,3 +7,10 @@ Tavis approved guides. Carry [[file:../C1627/brief.org][the charter and review]]
 - 3. Slide a unit interval over the cosine density. Read off the missing tail and integrate its exponent. Fourier transform near zero and Farey theorem supply the transfer and sign. What changes in theta?
 - 4. Compare normalized powers, divide by distance and squeeze using adjacent denominators. Cusp theorem. Which side governs finite samples?
 - 5. Count admissible numerators on a ruler, exclude rivals by the integer gap, apply sampling theorem with its eventual qualifier. Exact arithmetic and asymptotic estimate stay separate.
+
+Presentation sign-off · 2026-12-14
+
+Sol reproduced the tail integral, the signed exponents and the rival bound. The ruler stops at the next ring. The five-point closed sample is complete, handled outside the nontrivial fraction range.
+- [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
+- [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
+- [X] Authority b892e8eb267ef8ba4f75da2a8c2a19287cba8e6d, local v0.2.0 at b004bfac375e1823c77a44c3cddac6aaffc08d78. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.

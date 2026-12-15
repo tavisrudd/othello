@@ -6,3 +6,10 @@ Tavis approved guides. Carry [[file:../C1631/brief.org][the charter and review]]
 - 2. Force all vertices of a cheapest path into a word. Compare the shortcut with the two allowed orders. Section 2. How do dependent lists change this?
 - 3. Identify fibres in the chart, quotient the quadratic residual by invisible adjustments and cancel second differences. Chart and fibres theorems. What does the remaining bit change?
 - 4. Locate one modified direction and compare reversed counts at eight. Section on independent orders supplies the ranks. Separate that example from the equal-lattice construction. Reconstruct a gap from steps, with rank variable.
+
+Presentation sign-off · 2026-12-14
+
+Sol reproduced the compulsory-letter argument, the mixed difference in the alternating quotient and the reversed order gap. Made the vertex and edge charges explicit.
+- [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
+- [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
+- [X] Authority 256cfcb1b803ba7957e99421b86161c643e01895, local v0.3.0 at 22823c4ec9281fe2b37cc17ab3cbec9cc594c18f. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.
