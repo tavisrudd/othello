@@ -231,7 +231,8 @@ Any locally sufficient set spans \(L\) and costs at least three.
 If the labels vanish, escape needs an external dual word. Otherwise
 evaluate at a vector with nonzero label to get the lower bound
 \(\eta_S\). Conversely use such a word times a nonzero functional
-on \(T\), with any local basis absorbing the target residual.
+on \(T\), with any local basis absorbing the target residual. This
+gives an upper bound even if some local coefficients cancel.
 For the four-block tests \(\eta_S\ge2\) and \(d\ge1\), so truncation
 does not change three versus four. The zero dual separately reveals
 \(3+d\), even for infinite \(d\). Hence the exact equation invariant
@@ -392,7 +393,8 @@ Indeed a locally sufficient repair with nonzero labels can be
 evaluated at one argument with nonzero label vector \(w\). Its local
 columns already span \(T\) and the target residual, hence \(w_0\).
 Conversely a sufficient local set realizing \(a(w_0)\) absorbs the
-residual for \(w\) times any nonzero functional. Zero labels give the
+residual for \(w\) times any nonzero functional. The actual cost
+can be smaller if some local coefficients cancel. Zero labels give the
 remaining sufficient case. This also proves directly that a failure
 of line comparison for equations can only come from an operational
 optimum that cannot be realized in a dual line at the same price.

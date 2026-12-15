@@ -501,6 +501,48 @@ the size. Thus every such sum \(C'\) vanishes, again impossible on
 varying one point. This proves the classification for the stated
 monomial coset only.
 
+** The whole degree k+1 family
+:PROPERTIES:
+:ID: org:01a2792d-9a01-73b0-90db-2eba7891fcaf
+:ADDED: [2026-12-15 Tue 03:09]
+:END:
+The same proof settles any evaluation syndrome represented by a polynomial
+of degree \(k+1\). Scale to make it monic and write \(c\) for the
+negative of the coefficient of degree \(k\). Lower terms lie in the
+kernel. After erasing \(D\) the missing root is
+\(c-\sum_{x\in D}x\). Thus the required completions have common sum
+\(c\). For \(k=2\) in characteristic two the answer becomes
+\(X=c+(H\setminus\{0\})\). For \(k=2\) in characteristic three
+and \(k=3\) in characteristic two one additionally requires \(c=0\)
+and the same affine families as before. There are no other cases.
+
+Indeed the pair result uses \(C=c-\sum_{x\in D_0}x\). The
+characteristic-three obstruction for \(k\ge3\) still follows by
+varying one point. In characteristic two remove \(k-3\) points and
+apply the preceding intersection argument with their sum plus \(c\)
+in place of \(C'\). This forces that modified sum to vanish, including
+for the empty set when \(k=3\). For a representative of exact degree
+\(k\) no loss pattern of size \(k\) succeeds under the smaller cap,
+by the root bound. Multiplying each evaluation coordinate throughout
+by any prescribed nonzero multiplier preserves all these tests since
+each support is unchanged.
+
+** Multiple requested directions at the MDS boundary
+:PROPERTIES:
+:ID: org:01a2792d-9a01-73b0-90db-2eb90682519e
+:ADDED: [2026-12-15 Tue 03:09]
+:END:
+The partition argument also works for any target basis matrix \(Y\)
+in place of \(y\). Use solutions \(AW=Y\) and common zero rows of
+\(W\). Any \(k\) erasures give a unique matrix solution with those
+rows zero, by invertibility of the remaining basis. Therefore the
+same Steiner criterion, fractions and reliability polynomial apply
+when the smallest common row support is \(r-1\). Right multiplication
+by a change of target basis preserves the zero sets. This is a
+criterion for simultaneous recovery. Counting the cheapest solutions
+of the individual columns separately need not give their common
+zero sets.
+
 ** The smallest seven-column case, allowing arbitrary MDS columns
 :PROPERTIES:
 :ID: org:01a2790e-053b-70ad-9188-a3426488c390
@@ -543,6 +585,6 @@ the additional exponent to \(\min\{rt,(r-t)^2\}\). Retaining actual
 prefix witnesses for all possible suffixes requires this order of
 exponent for \(r-t\ge2\). A faster algorithm using an implicit
 representation remains open here.
-The extremal repair cap is settled for the monomial coset above.
+The extremal repair cap is settled through degree k+1 above.
 The absence of \(k\ge4\) examples there gives no exclusion for general
 cosets or general MDS columns. The count criterion remains exact.
