@@ -1,0 +1,390 @@
+#+title: C1624 — transversal-leakage-cost — finite costs and sharp peak leakage
+#+date: 2026-12-14
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a277b0-fdf9-727c-901d-1574ce25838d
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+Directed technical check of =papers/transversal-leakage-cost/{main,laws,cost}.tex=
+at e6c6686bd3fa16f2c1e7e89f35cd51913d1eb0ba. This is private proof work.
+I checked the mathematical arguments, without a priority search, external
+citation audit, manuscript revision, or cold referee read.
+
+Use the paper's notation N=floor(2L/π), r=d−1, h=2/N, w=rh and
+x_j=−1+jh. In the joint limit r→∞ and w→0 I obtain
+
+  inf P_max = (π/2 + o(1))w = (π²/2 + o(1))d/L.
+
+This answers the fixed-generator peak question at the end of =cost.tex=.
+There is a sharp distinction between optimizing mean and optimizing peak.
+Every sequence with P/w→1 has P_max/w→2. Every sequence with
+P_max/w→π/2 has P/w→π/2. The tradeoff theorem below gives all simultaneous
+upper budgets, including intermediate ones. It uses precisely the code
+model in =thm:laws=, including exact distance if desired. Varying the
+generator in time is outside the argument.
+
+At finite N, the exact mean optimum is a quadratic algebraic number
+(degree at most two), from a finite list of rational vertices and
+quadratic crossings on edges. The list also applies beyond d=3.
+
+* Audit of the existing claims
+:PROPERTIES:
+:ID: org:01a277b0-fdf9-727c-901d-1573b3aecdb4
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+- =thm:laws=. The two occupied spectral classes are disjoint and become
+  the two parities after subtracting the least occupied energy. Reversing
+  the logical labels only changes the common endpoint phase. The full
+  physical width bounds the occupied span in the necessary direction.
+  Products in H^k have support at most k. Distinct same-parity phases
+  integrate to zero on the specified unit interval, and the two
+  fixed-input means mix linearly.
+- The slice reduction preserves the weight law and all required
+  marginals. Carathéodory needs at most D strings since the constant
+  coordinate is fixed. Independent uniform parity flags have all
+  proper marginals uniform even jointly with a data subset. Auxiliary
+  detection kills all cross terms on fewer than d sites, including
+  mixed label and data errors. The idle parity product witnesses exact
+  distance even when further moments happen to match. The bound
+  2^(d−1)(N+1)D counts labels jointly over both sectors. The stabilizer
+  first moment is strictly below one since x log₂(3e/x) increases up to
+  x=1/8 on the range used, log₂(24e)<7, and a/s≤1/8.
+- The threshold law follows from the Vandermonde nullity and the
+  alternating binomial vector. The absolute difference of the parity
+  square sums is the even-d middle binomial coefficient before scaling,
+  zero for odd d. At the peak the two complex terms cancel in one sector
+  for even d and are orthogonal for odd d. The threshold check includes
+  N=d, and N only jumps at integer multiples of π/2 in L.
+- =prop:small= and =cor:shape=. For odd N at d=2 the common mean is
+  2−2/M, including N=3. At d=3 both reflected laws have mean (M−1)/2.
+  For W=M+1, D=2(i−a)+1−W is 2 modulo 4. The step-two differences have
+  the stated sign. The extra possible nodes −1 and W+1 give extrema
+  no worse than 3/(W−2) and (W+1)(W−3)/(W−2) respectively in the
+  potentially adverse signs. In the equality argument reflection can
+  be applied to the occupied core alone. The two outlying nodes have
+  strict slack, so asymmetric truncation causes no exception. At D=2
+  the residual mean 2 rules out a split between 0 and 2. Thus neither
+  a plateau endpoint nor the first M=4 case breaks the classification.
+- =eq:fixed=. The derivative norm attains its minimum by compactness.
+  The admissible left endpoints 0,2,...,≤N−1 come within 2h even
+  at +1. For the lower estimate, the linear test first ensures a
+  uniform O_r(h) separation before the Taylor error is used.
+- =eq:joint=. In the phase lower bound the chosen zero is within π/r
+  after contraction, so the affine map sends both endpoints inside
+  the interval for every interpolated slope. The upper LP is feasible
+  by a dominating scaled signed binomial. The mass correction splits
+  equally by the constant constraint. At a maximum of the damped
+  polynomial, h/(m/s)^2=O(w^(1/3)/m)=o(1), including m=1.
+  The sign-controlling parity therefore lies on a segment where the
+  angular distance estimate is valid. The vanishing first derivative
+  yields the squared sampling error as stated. Inverting the weight
+  at |x|≤3h costs O(mh²) in value and O(mh) in derivative.
+  The large-atom location corollary follows, since the tested segment
+  stays a fixed distance from zero whenever the dominant node does.
+  I found no correctness blocker in these arguments.
+
+* Finite exact mean by edges
+:PROPERTIES:
+:ID: org:01a277b0-fdf9-727c-901d-1572ef99b5c0
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+Let z_j be the probability at j of the appropriate law. Work in the
+polytope z≥0 with the d signed moment equations and Σz_j=2. The constant
+moment enforces equal sector masses. For b=0,1 let C_b be the sum of
+squares of z_j on parity b. The objective is to maximize min(C_0,C_1).
+
+At a point in the relative interior of a face of dimension at least
+two, choose a nonzero tangent vector annihilating the first derivative
+of C_0 and orient it to make the derivative of C_1 nonnegative. Both
+quadratics are nondecreasing along the forward ray. Boundedness lets
+us reach a smaller face. Iteration proves existence of an optimum on
+a vertex or edge, even if many points tie.
+
+On a feasible support S the signed Vandermonde has rank d, since
+|S|≥d+1. The total-mass row is independent by evaluation on the
+feasible vector. The face has dimension |S|−d−1. Thus enumerate supports
+of size d+1 and d+2. On the former, the signed masses are proportional
+to 1/∏_{j≠i in S}(i−j), by Lagrange interpolation. Positivity therefore
+requires alternating parities and suffices after orientation and
+normalization. On each latter support take the rational segment cut out
+by nonnegativity in the affine solution line, discarding empty sets.
+Between roots of C_0−C_1 the smaller quadratic is convex, with maximum
+at a boundary. Identical quadratics need only the two ends. This gives
+the exact minimum 1−max min(C_0,C_1) using only rational operations
+and real quadratic roots. The procedure is combinatorial in N and d.
+
+Edges genuinely matter. At d=2, N=3, the only alternating triples are
+012 and 123, both having cost 1/2. Their midpoint has cost 3/8.
+There is also a direct formula at N=d+1. The only alternating supports
+of size d+1 omit an endpoint. Hence the polytope is the segment joining
+the two translates of the threshold pair. Let A,B be the even and odd
+collision sums on the first pair and D_b its inner product on parity b
+with the second pair. The difference of the quadratic sums at mixing
+parameter t is
+  (A−B)(1−2t)+2t(1−t)(D_0−D_1).
+For even d, reflection about (d+1)/2 exchanges parity and the two pairs,
+so D_0=D_1. For odd d, A=B, and vertices suffice by constant sign.
+For even d take the better of the threshold and midpoint. The midpoint
+is exactly the order-(d+1) binomial pair by Pascal's recurrence.
+Comparing the two formulas, the midpoint wins strictly exactly when
+binom(2d,d) < 2(d+1) binom(d,d/2), which holds at d=2 and already
+fails at d=4. For even d≥4 the ratio of the left side to the right
+increases on stepping by two, by a factor (2d+1)(2d+3)/((d+3)(d+1))
+after cancellation. Hence at N=d+1 there is no mean gain for d≥3.
+
+* Local sampled bound and a stronger mean error
+:PROPERTIES:
+:ID: org:01a277b0-fdf9-727c-901d-15712167f05a
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+In =eq:dual= replace m by ceil(Crw) for a sufficiently large absolute
+C, keeping s=r+2m and q=(1−x²)^m p. The article's Taylor argument gives
+sin θ_* ≥ c m/s at an absolute maximum of B=||q||. Since
+hs²/m ≤ (s/r)²/C, a controlling node within 2h still has comparable
+sine throughout the segment for large C, including m=1. Thus
+
+  B ≤ (1−x_j²)^m + O((hs²/m)²)B.
+
+If |cos θ_*|≥1/2 then |x_j|≥1/3 eventually, so the first term is at
+most 8/9. Choose C so the second term is at most B/10. This gives B≤1.
+Otherwise the angular increment is O(h), and hence B≤1+O(w²).
+The middle estimate in the paper now gives
+
+  τ ≤ w(1+O(w+1/r)),   A_d(L)=w(1+O(w+1/r))
+
+by the existing lower bound. The gain over the w^(2/3) relative
+error comes from keeping the weight on the right at the sampled node.
+
+* Sharp joint mean and peak budgets
+:PROPERTIES:
+:ID: org:01a277b0-fdf9-727c-901d-15707e3b5c37
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+A pair of finite upper budgets (M,K) is attainable if one can achieve
+limsup P/w ≤ M and limsup P_max/w ≤ K in the joint limit. The following
+criterion works along any sequence in that limit.
+
+Take a finite nonnegative even measure ρ on the circle R/πZ. Write
+m_ρ for its mass and c_k=∫cos(2ky)dρ. Then attainability is equivalent
+to existence of such a measure satisfying
+
+  ∫|sin y| dρ = 1,     m_ρ ≤ M,     m_ρ−c_k ≤ K   (k=1,2,...).
+
+The phase variable y here is local frequency times displacement from
+a largest atom. There is one common circle even if the two atoms are
+off center. We give necessity and sufficiency separately.
+
+** Necessity by localizing the polynomial test
+:PROPERTIES:
+:ID: org:01a277b0-fdf8-76cb-b84e-f4a00f437e5a
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+Take the two dominant nodes u<v, relabeling sectors in order. Let e_b
+be the tail mass in each sector. The article's inequalities give
+e_b=O(w), and =eq:phase= gives v−u=O(h). For a tail measure μ'_b,
+with dominant location u_b, expansion of the collision and phase sums
+gives, uniformly in real λ,
+
+  P_b = 2e_b + O(w²),
+  1−|∫exp(iλx)dμ_b|² = 2∫(1−cos(λ(x−u_b)))dμ'_b + O(w²).
+
+All real λ are available for the peak, since differences within each
+sector are in 2hZ and λ=πt/h for t in [0,1].
+
+Fix 0<ε<1/4. Choose odd l∼r^(3/4), n=r−2(l−1), a=1−2ε, and a zero z
+of T_n within π/n of au. Write
+
+  D(x) = [sin(l arcsin((x−u)/2))/(l(x−u)/2)]²,
+  p(x) = ± D(x) T_n(z+a(x−u)),   λ = na/√(1−z²).
+
+The removable value is D(u)=1. Odd l makes D a polynomial of degree
+2(l−1). It lies between zero and min(1,4/(l²(x−u)²)). The affine argument
+lies in [−1+ε,1−ε] eventually. Choose the sign for positive derivative
+at u. Taylor expansion of arccos gives the uniform estimate
+
+  |p(x)| ≤ |sin(λ(x−u))| + O_ε(n/l²).
+
+Indeed the phase error is O_ε(n(x−u)²) before multiplication by D.
+At v the sharper local error O_ε(nh²) applies, D(v)=1+O(l²h²),
+and p(v)=(1+o(1))λ(v−u)≥(a−o(1))w. Since p(u)=0, the matched
+moments imply
+
+  Σ_b ∫|sin(λ(x−u_b))| dμ'_b ≥ (a−o(1))w.
+
+Changing u to v inside the second tail costs O_ε(w²).
+Push the two tail measures divided by w to the circle by
+x↦λ(x−u_b), sum, and symmetrize by reflection. The resulting mass is
+at most M+o(1) and each integral of 1−cos(2ky) is at most K+o(1),
+by the expansions above applied to the two sectors at frequency 2kλ.
+Weak compactness first along the sequence and then as ε↓0 gives a
+measure with sine integral at least one. Scale it down to equality.
+
+** Sufficiency by exact correction of a sampled density
+:PROPERTIES:
+:ID: org:01a277b0-fdf8-76cb-b84e-f49f36046f40
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+First smooth ρ by a positive even trigonometric approximate identity
+on the circle, for instance Fejér kernels. This preserves mass and
+multiplies each c_k by a number in [0,1]. We have K≥m_ρ if ρ has no
+atom at 0, by averaging c_1,...,c_n and passing to the limit. An atom
+at 0 can always be dropped first without changing the sine integral
+or the cosine deficits. Smoothing therefore preserves both upper
+budgets, and restoring the sine normalization costs a factor tending
+to one. It suffices to work with a smooth even π-periodic density
+R(y) relative to dy and then diagonalize.
+
+Lift the density to the line and put
+
+  H(y) = R(y)(sin y/y)²,      g(y)=sign(sin y)H(y).
+
+For the convention exp(iξy) the transform of (sin y/y)² is
+π(1−|ξ|/2)_+, by squaring the integral of exp(ity)/2 over [−1,1]
+and Fourier inversion. Expanding R in its Fourier series now gives
+
+  ∫H = m_ρ,     C(ξ)=∫cos(ξy)H(y)dy interpolates c_k at ξ=2k
+  linearly between consecutive knots, with c_0=m_ρ.
+
+The signed periodic multiplier sign(sin y)R(y) is odd and changes
+sign on translating by π. Its sine coefficient at frequency one
+is (2/π)∫_0^π sin(y)R(y)dy=2/π. At 0≤ξ≤1 all higher odd harmonics
+give zero after multiplication by sinc squared and sine testing.
+The first harmonic contributes
+  (2/π)(π/2)[(1−(1−ξ)/2)−(1−(1+ξ)/2)] = ξ.
+For rigor one can first use the Fejér sums of the signed multiplier,
+bounded by ||R||∞, and pass under the integral by domination. Thus
+
+  ∫ F(y)g(y)dy = F'(0)
+
+for every finite sum of exponentials of real frequencies in [−1,1].
+The two nonnegative parts g_+,g_- of g are reflections and have
+cosine transforms C/2. Their integrals are m_ρ/2.
+
+Choose central adjacent nodes x_i,x_{i+1} with i even as in =eq:dual=.
+Use m,s,q from the local sampled bound above and set Δ=sh∼w.
+Start with unit masses on these two nodes. Put y_j=s x_j and add
+preliminary masses
+
+  b_j=Δ(2Δ) g_+(y_j) on even j,
+  b_j=Δ(2Δ) g_-(y_j) on odd j,
+
+initially truncating to |y_j|≤T with fixed T>1. The two grids each
+have mesh 2Δ. We correct *all* residual moment errors simultaneously,
+without changing these masses. The same LP as =eq:dual= gives the
+minimum total additional nonnegative mass as the supremum of
+
+  p(x_{i+1})−p(x_i)−Σ_j (−1)^j b_j p(x_j)
+
+over the original dual feasible p. Feasibility follows by dominating
+the entire preliminary vector by a scaled order-N binomial pair.
+
+For each such p use F(y)=q(sin(y/s)), a finite exponential sum of
+frequencies at most one in modulus. The sampled bound gives
+||F||≤1+O(w²), so trigonometric Bernstein after rescaling gives the
+same bound on its first two derivatives. On |y|≤T,
+
+  p(y/s) = F(y)+O_T(m/s²+1/s²),
+
+uniformly, by inverting the weight and comparing s arcsin(y/s) with
+y. At the central pair |y|=O(Δ) the pointwise error is the sharper
+O(mh²+Δ³/s²)=o(Δ). Thus the difference term equals Δ F'(0)+o(Δ).
+The signed sum is Δ times ∫_{−T}^T gF + o_T(Δ) by uniform Riemann
+approximation (bounded F and F', and finitely many jumps of g on
+this interval). The identity for g gives a correction bounded by
+
+  Δ[ O_R(1/T) + o_{R,T}(1) ].
+
+This is the step that upgrades approximate local moments to exact
+finite-grid moment agreement without requiring any control of p
+near the endpoints. The constant moment makes the two total masses
+identical. Normalize by that common value, which is 1+O_R(Δ).
+
+It remains to bound every test time. On either parity the preliminary
+mass divided by Δ tends to m_ρ/2 up to O_R(1/T). Relative to that
+sector's unit atom, the corresponding cosine sum divided by Δ is
+C(ξ)/2 up to truncation and vanishing discretization error on any
+compact interval of ξ, the frequency in y. The center shift is O(Δ)
+and hence harmless there. For arbitrary ξ, reduce by periodicity
+and reflection to 0≤ξ≤π/(2Δ), since differences in y belong to
+2ΔZ. On this interval a geometric sum on a parity grid has modulus
+at most 1/|sin(Δξ)|. Partial summation against the bounded variation
+density on [−T,T] bounds the scaled sum by O_{R,T}(Δ/|sin(Δξ)|)
+and hence O_{R,T}(1/ξ) for ξ>0. Thus frequencies escaping every compact
+set have cosine sum tending to zero. The bound m_ρ≤K handles them.
+Since m_ρ−C(ξ)≤K by linear interpolation, the peak expansion used
+above gives P_max/Δ≤K+O_R(1/T)+o_{R,T}(1) in the limsup sense. The
+mean expansion gives P/Δ≤M+O_R(1/T)+o_{R,T}(1).
+Here additional mass contributes at most a constant times its total,
+uniformly in time. Send T to infinity and remove smoothing by diagonal
+choice. Realization by =thm:laws= finishes the proof.
+
+** Endpoints and equality checks
+:PROPERTIES:
+:ID: org:01a277b0-fdf8-76cb-b84e-f49eb59a254b
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+The absolutely convergent Fourier series, obtained by integrating the
+cosine coefficients on [0,π], is
+
+  |sin y|=(4/π) Σ_{k≥1} (1−cos(2ky))/(4k²−1).
+
+The weights 1/(4k²−1) sum to 1/2 by telescoping. Thus K≥π/2.
+Equality requires every deficit m_ρ−c_k to equal π/2. Averaging c_k
+as above implies m_ρ≥π/2, and after dropping any atom at zero equality
+forces the uniform density R=1/2 by uniqueness of Fourier coefficients.
+It realizes M=K=π/2. The signed density for the peak optimum is thus
+sign(sin y) sin²(y)/(2y²). On the other hand M≥1 by the sine integral.
+At M=1 the measure must be unit mass at π/2 modulo π, giving K≥2.
+The original P_max≤2P gives the reverse bound for any sequence with
+P/w→1. Applying necessity on subsequences proves the two sequence
+statements in the opening, since P≤P_max.
+
+Cauchy–Schwarz gives 1≤m_ρ(m_ρ−c_1)/2, hence MK≥2.
+Equality forces |sin y| constant on the support and the first cosine
+deficit maximal. This determines all equality pairs. Choose θ=π/2
+or θ=(q−1)π/(2q) with odd q≥3. The even measure equally supported
+at ±θ with total mass csc θ gives
+
+  M=csc θ,   K=2 sin θ.
+
+Indeed kθ modulo π never comes closer to π/2 than θ itself. Conversely
+an irrational θ/π has dense multiples. A reduced rational of even
+denominator attains π/2, and for odd denominator q the nearest
+residue has exactly the distance π/(2q). This proves exhaustion.
+For example the pair (2/√3,√3) is sharp between the two endpoints.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277b0-fdf8-76cb-b84e-f49d3aaf51b8
+:ADDED: [2026-12-14 Mon 20:13]
+:END:
+
+The explicit ej + tt pass after checking the manuscript asked why
+one should optimize the two tail costs separately and what pointwise
+simple bounds can miss.
+
+- Settled. A nonconvex mean objective needs at most one edge coordinate.
+  The first budget increment helps exactly at d=2. The general edge
+  algorithm still takes many supports, so it gives no cheap closed
+  expression at every d.
+- Settled. The loss w^(2/3) in the mean upper bound comes from discarding
+  slack at the sampled node. Keeping it gives O(w+1/r) relative error.
+- Settled here at the level of a directed proof. Peak minimization
+  has the larger constant π/2 on the w scale, and forces a different
+  mean. A common phase measure and its sinc-squared lift account for
+  the difference. The next gate is an independent check of the
+  localization, signed transform, uniform correction LP and time
+  supremum before any manuscript decision.
+- Open. The measure criterion gives the entire tradeoff as an infinite
+  linear program. A closed form between the explicit equality points
+  would require sharp trigonometric majorants under all cosine constraints.
+  The variable-generator question needs a different reduction.
