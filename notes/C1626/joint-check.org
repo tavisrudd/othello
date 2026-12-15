@@ -1,0 +1,496 @@
+#+title: C1626 · Sharp simultaneous level and the exceptional fourth layer
+#+date: 2026-12-14
+
+* Directed audit and sharper conclusion
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0afe5c1d54c3
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+I checked [[file:isolate.org][isolate.org]] and [[file:joint.org][joint.org]] at 31e40fb71 against
+=paired-division-fields=, especially the definitions, comparison and
+collision actions in =main.tex= and =isolation.tex=. Both arguments pass.
+The lower bound below even holds for all pure braids with deletion by
+pairs. For attainment the opposite-sign and within-mark meridians, plus
+the available sums of collisions in [[file:arity.org][arity.org]], suffice.
+
+Take \(n\ge3\), all supports, and the same ratio hypotheses. Let \(K_*\)
+be the projection to the full set of the kernel on every proper support,
+using closed images. Set \(V=D/\langle b\rangle\) over the binary field,
+with D the even space and b the all-ones vector. Use \(u_i\) for the pair
+at i and U for their span in V. For the full set write
+\[
+ B_j=\{(g-I)/2^j\bmod 2:g\in K_*\cap\Gamma(2^j)\}.
+\]
+Then \(B_{n+1}\) is full, and \(B_n\) has codimension
+\[
+                         n-1+[n=4].
+\]
+The first \(n-1\) conditions say
+\(\langle Xu_i,u_i\rangle=0\) for every i. The extra condition for
+four marks restricts to contraction on alternating tensors. The same
+upper bounds on the layer hold even if the other factors are only
+required to vanish modulo \(2^{n+1}\).
+
+Thus \(n+1\) is the *least* exponent giving the inverse-image assertion
+in joint.org. With F the full tower and E the compositum of all proper
+towers, the sharper field statement is
+\[
+ F\cap E\subseteq F[n+1],\qquad
+ [F\cap E:F[n]\cap E]=2^{n-1+[n=4]} .
+\]
+Indeed \(K_*\) fixes exactly \(F\cap E\). The index is that of
+\(K_*\cap\Gamma(2^n)\) in \(\Gamma(2^n)\), by the Galois correspondence
+and the individual congruence lemma. The deep subgroup is in \(K_*\)
+by joint.org. In particular the last step cannot be omitted.
+
+* Checks on the sufficient level
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0afd62b482dc
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+1. Order the two marks of the first edge to start with a plus. Alternate
+   the point signs along the path, ordering the last two marks to match
+   the required final parities. This leaves any order of the unused
+   interior marks. It works at four as well. A missing mark deletes a
+   leaf of the bracket, so the group word itself dies. A missing point
+   is never used as an independent deletion. Opposite-sign collisions
+   really are individual under the stated exclusions. The level-two
+   square of a triangle word preserves its tensor upon going to level
+   three. Here and below level j denotes depth j, modulo the next power.
+2. For \(g=1+2^h X\), \(h\ge2\), expand
+   \([g,1+2N_z]-1=2(N_{gz}-N_z)(1-2N_z)\). After division by
+   \(2^{h+1}\) the error terms modulo four are \(2^h N_{Xz}\) and a
+   multiple of \(2\langle z,Xz\rangle\), both zero when the binary X is
+   alternating. This includes the triangles at \(h=2\).
+3. Cancellation on the small compact quotient alone would not propagate.
+   The raw tensors in joint.org do propagate by extension by zero,
+   and a raw *binary* dependency kills the layer on every superset.
+   The normalized product on the small set is the sum modulo four.
+   Thus the half-values really define L on the raw leading span. The
+   displayed formula using \(R_0+L\) needs no compatible integral section
+   of the compact projection. In the contraction case the half-pairing
+   \(q_X\) has the stated polar form because X is infinitesimal modulo
+   four. For the coefficient comparison with x fixed, at four marks the
+   two possible outside positive points of y leave two lists of positive
+   coefficients having the positive point opposite the negative end of
+   x in common. The same applies to negative points. This suffices for
+   the three-edge contradiction. In the diagonal case, splitting x via
+   a third point may use a like-sign edge as a vector. This is valid
+   since the vanishing already extends to the entire even space away
+   from x. No extra meridian is needed.
+4. At three marks, off \(x_{ij}\) the graph used in joint.org contains
+   the path from \(j+\) to \(i-\) via both points of the third mark.
+   For the within-mark link either of its endpoints can complete the
+   triangle. At two marks the two chosen edge vectors have pairing one,
+   so are independent even after capping. The zero tensor \(z\odot z\)
+   at depth three is raw, and the next diagonal is z in both cases.
+5. The monic lift fixes the chosen point over infinity. The finite
+   comparison in =isolation.tex= applies simultaneously on the same
+   complement and passing to closed images preserves every finite test.
+   For disjoint collections the deep factors of either collection fix
+   the other. The product containment allows cancellation on either
+   projection separately. This clears the intersection statement even
+   when the two collections do not exhaust the factors.
+
+* Integral bookkeeping for the necessary level
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0afc6c514db6
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+We give details because cancellations confined to the compact quotient
+can change a sharp-level calculation. Use the fan of meridians and
+the lattice of arity.org with integral \(D_S\) the sum-zero vectors,
+\(u_i=e_{i+}-e_{i-}\), \(b_S=\sum_{i\in S}u_i\), and compact lattice
+\(D_S/\langle b_S\rangle\). Work before capping in this section.
+The pair cycles span a totally isotropic direct summand. Indeed the
+disjoint within-pair arcs lift to disjoint cycles. The pairing restricted
+to any smaller \(D_T\) is its intrinsic pairing, independent of the
+other marks. To see this, take a small disc neighbourhood of the fan
+restricted to T, containing precisely its marked points. The cycles
+from its lifted bouquet embed by extension by zero. Intersections can
+be measured inside this disc. The radical is the boundary line, and
+modulo two the pairing is dot product.
+
+Join points p,q along their arms of the fan, smoothing near the base.
+The lifted cycle is \(e_p-e_q\) up to sign, by lifting the product of
+the two meridians in the small two-arm disc. The pure twist on these
+two points gives \(1\pm2N_{e_p-e_q}\) whenever both survive and identity
+otherwise. These twists generate the pure braid group. Forget the last
+point, lift the remaining generators, and use the meridians of the
+forgotten point around the others for the kernel. Their paths can be
+taken down its arm and out the other arms of the same fan, a free
+meridian system in the punctured disc. Induct. This argument concerns
+all pure braids, so the upper constraints obtained with these generators
+apply to the ratio locus without requiring its image to contain them.
+
+For raw products use the associative tensor multiplication
+\[
+ (a\otimes b)(c\otimes d)=\langle c,b\rangle a\otimes d .
+\]
+Adjoin a unit. The adjoint is minus interchange on tensors. The units
+\(1\pm2N_x\) have inverse their adjoint and this persists for words.
+All divisibilities below are tensor divisibilities. On the compact
+quotient these tensors identify with operators. In particular a word
+congruent to identity modulo \(2^j\) there has raw increment modulo
+\(2^j\) in \(b_S\otimes D_S+D_S\otimes b_S\), by splitness.
+The raw leading coefficient of a depth-j word is symmetric modulo
+\(2^j\) by the adjoint identity.
+
+** Removing the first layer
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0afbe37327ca
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+Assume the compact actions vanish modulo \(2^n\) on every support.
+We may arrange even exponents of every fan twist without changing
+*any* compact action. Indeed by the pair and triple argument of
+[[file:last-layer.org][last-layer.org]] the exponent parities on point edges are a common
+constant plus a cut on marks, all four cross entries equal. For
+clarity, vanishing on each pair gives equality on opposite edges and
+a common within coefficient. Applying the binary first layer on a
+triple to \(u_i\) gives a sum of the two \(u_i+u_j\), weighted by the
+differences of the two cross coefficients per block. A boundary
+multiple forces both weights zero. After subtracting the common
+constant the compact tensor is a sum of \(u_i\odot u_j\) with the
+cross coefficients. On each triple their sum vanishes, exactly the
+cut test.
+
+A full twist about a disc containing a subfan of whole pairs acts
+by \(1\pm2N_{b_T}\) for T the retained pairs in that subfan, also
+when the vector is zero. The lifted annulus has two copies and the
+two cores represent opposite boundary cycles. Thus the full twist
+on all points is compact-trivial. So is a full twist omitting mark i
+times the inverse twist on i alone, since the complementary boundary
+vectors are negatives after capping. Winding numbers count the edges
+in each twist. The latter word times the inverse all-point twist gives
+the cut at i modulo two. This realizes the normalization in the ambient
+pure group.
+
+** Collection and support estimates
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0afaa1fa2157
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+Collect the normalized word modulo \(2^{n+1}\) into one factor per
+nonempty mark support T, each a product of iterated group commutators
+of signed generators with exact union T, allowing generators as leaves
+of weight one. A factor acts by identity if T is not retained. Otherwise
+its raw tensor is the fixed tensor on T extended by zero. Any prescribed
+order of supports works. To justify collection, interchange adjacent
+words using the commutator correction, whose weight is the sum of the
+two weights. Equivalently insert the weight-one letters in order first,
+then the weight-two corrections at their prescribed positions, and so
+on. Pushing a correction past any letter makes only higher corrections.
+Weight \(n+1\) vanishes, since every leaf has depth one. Even exponents
+ensure that factors on one or two marks have depth at least two.
+
+For \(t=|T|\ge3\) each factor has depth at least \(t-1\). Its leading
+tensor \(Y_T\) there is alternating, with all within-mark blocks zero
+in point coordinates, including the off-diagonal entries of those
+blocks. Here are the induction details for a bracket of children on
+A,B of sizes a,b. Their depth bounds before grouping are
+\(\alpha=\max(1,a-1),\ \beta=\max(1,b-1)\).
+The identity
+\[
+ [g,h]-1=((g-1)(h-1)-(h-1)(g-1))g^{-1}h^{-1}
+\]
+adds the depths and gains a further digit for disjoint A,B because
+the cross pairings are even. At equality with \(t-1\) both sizes are
+at least two and the sets are disjoint or meet once. The two leading
+products are transposes modulo two, using the divided cross pairing
+in the disjoint case. Their sum is alternating. In the disjoint case
+each product has only cross blocks. With one common mark only its
+own block could survive. By induction a child of size at least three
+has zero such block, and a depth-one cross leaf has a diagonal block.
+The two diagonal blocks commute over the binary dot pairing. This
+proves the assertion, also when one child already exceeds its bound.
+
+* The diagonal obstruction
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0af901e50631
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+For a full-support bracket on t marks put
+\(Q_i(g)=\langle(g-1)u_i,u_i\rangle\).
+For \(t\ge4\) it is zero modulo \(2^{t+1}\). At \(t=3\) it is zero
+modulo eight and its value divided by eight modulo two is the same
+for all three i. The assertion adds over the full-support factors
+because \(2(t-1)\ge t+1\).
+
+Here is a verification for a single bracket.
+
+- If the depth estimate above gives at least t, its level-t term
+  is alternating by the same transpose argument, or zero. This
+  includes any improvement by a child's greater depth.
+- At equality with \(t-1\) and disjoint children, take i in A. The
+  B-increment and its adjoint kill \(u_i\). Thus the bare difference
+  of products contributes zero to \(Q_i\). The inverse correction
+  can contribute only through an extra A-increment of depth one,
+  and that term pairs across the two supports twice, gaining two
+  digits in addition to the extra depth. Interchanging the children
+  inverts the commutator and changes the sign of \(Q_i\).
+- For a single shared mark and depths at least two, write G,H for
+  the normalized child increments. Modulo four they are skew adjoint.
+  After division by \(2^{t-1}\) the tested value is therefore
+  \(\pm2\langle Gu_i,Hu_i\rangle\bmod4\). It vanishes, since only
+  the shared i needs checking and both outputs avoid it modulo two
+  by the zero blocks.
+- With a single shared mark and one cross leaf z, the other child of
+  size at least three gives the normalized increment
+  \(\pm(Gz)\odot z\bmod4\) by the one-step calculation in isolate.org.
+  For a nonzero tested value i would need to be shared, and the
+  within-i block of G is zero modulo two.
+- Two cross leaves x,y sharing one mark give t=3. Write
+  \(p=\langle x,y\rangle,\ a_i=\langle x,u_i\rangle,\
+  b_i=\langle y,u_i\rangle\) modulo two. Expanding the displayed
+  commutator identity, the bare difference contributes
+  \(p a_i b_i\) after testing and division by eight. The two inverse
+  corrections contribute \(p(a_i+b_i)\). Their sum equals p for all
+  three i. The same calculation with arbitrary test v uses
+  \(a=\langle x,v\rangle,\ b=\langle y,v\rangle\) and gives
+  \(p(ab+a+b)\).
+
+We must exclude products of smaller supports imitating a new
+diagonal. Take the Boolean difference over all subsets containing i
+of \(Q_i\) for the collected word. Only products of increments whose
+union is the full set survive, by the fixed raw embeddings. Proper
+values vanish modulo \(2^{n+1}\) under the claimed necessary-level
+hypothesis. At n=3 any product of two factors already has depth four,
+and the same collection works for each i. The common resulting bit
+must be zero, since the compact level-three tensor is symmetric and
+its diagonal functional adds over \(\sum_i u_i=0\).
+
+At \(n\ge4\) order factors missing i to the right, where they fix
+\(u_i\). Write \(Y_T\) for the coefficient at depth \(t-1\) of a
+remaining factor, zero for pairs. We claim
+\[
+ Y_Tu_i\in\langle u_a:a\in T\setminus\{i\}\rangle
+                  \quad\text{in the raw binary space}.
+\]
+Indeed take the Boolean coefficient of support T in \((g-1)u_i\)
+on subsets of T containing i. At depth \(t-1\) only the single
+factor survives. For a product to have this cost its supports must
+be disjoint outside i, and the rightmost output avoids i modulo two,
+so the next factor kills it there. But on every subset S the action
+increment on \(u_i\) is a multiple of \(b_S\) modulo \(2^n\).
+Thus this coefficient lies in the saturated integral span of the
+pair vectors modulo \(2^n\). Dividing and using the zero within-i
+block proves the claim.
+
+For a product of at least two increments with union all marks, the
+sum of the costs \(t-1\) is \(n-1\) plus the number of duplicated
+marks outside i, counting multiplicity. A singleton costs two extra
+digits and a pair at least one extra.
+
+- With cost exactly \(n-1\), including these extra charges, all factors
+  have size at least three and supports meet only at i. For two factors
+  the tested value pairs the two normalized outputs, one adjointed.
+  Both reduce into the indicated pair spans away from i. Lift them
+  there integrally, where their pairing is zero. A single correction
+  by twice a vector on its own support pairs evenly with the other
+  lifted vector by disjointness modulo two. Thus the gain is two
+  digits. For three or more factors the two outer outputs each pair
+  evenly into their respective neighbours. This gives two digits
+  even with a single middle tensor, by expanding it into simple tensors.
+- With cost n and one duplicate, either two outputs pair to zero
+  modulo two by isotropy, or one end has no extra overlap with its
+  neighbour. With cost n due to one pair, the opposite end has size
+  at least three and no extra overlap. These products vanish as well.
+
+This proves the \(n-1\) independent diagonal constraints, since U is
+Lagrangian and the diagonal map from binary symmetric tensors onto V
+is surjective.
+
+* An extra scalar when n is four
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0af8ce41d340
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+Work integrally on the four-mark raw space. Choose a bilinear B with
+\[
+ B-B^t=\langle\ ,\ \rangle,\qquad B(D,u_i)=0 .
+\]
+On the remaining basis \(w_i=e_{i+}-e_{4+}\) for \(i=1,2,3\), take
+\(B(w_i,w_j)\) odd on the directed cycle \(1\to2\to3\to1\) and even
+on its reverse, adjusting integrally for the prescribed difference.
+This works since distinct connectors pair oddly. Diagonal values may
+be zero. On every subfan \(B(b_S,D_S)=B(D_S,b_S)=0\), so the linear
+functional \(f(a\otimes b)=B(a,b)\) descends on each compact tensor
+space. Its binary restriction to alternating tensors is contraction.
+For any point edges x,y on complementary pairs of marks,
+\[
+                           B(x,y)=1\bmod2 .
+\]
+Changing point signs adds pair vectors with zero pairing across the
+disjoint supports. For positive endpoints one edge is a connector and
+the other the difference of the two remaining connectors, giving the
+claim in either order.
+
+Take the Boolean difference of \(f(g-1)\) over all supports, with empty
+and singleton values zero. Once again only full unions remain. We
+show it vanishes modulo 32. For single full-support brackets there
+are just the following cases.
+
+1. Weight two uses disjoint edges x,y. With \(k=\langle x,y\rangle\)
+   even, the increment is \(\pm4k\, x\odot y\bmod32\), since the
+   inverse corrections contain \(8k^2\). Its value is
+   \(\pm4k(2B(x,y)-k)\), zero modulo 32.
+2. Weight three brackets a two-leaf word against a leaf z, up to
+   inversion. Write X for the first word's increment divided by four.
+   By the one-step formula it suffices to check
+   \(B(Xz,z)=\langle Xz,z\rangle/2\bmod2\).
+   For the two edges x,y in that word the right side is \(p(ab+a+b)\)
+   from the previous section with test z. If p vanishes so does the
+   binary X. Otherwise x and y form a triangle on three points.
+   If they use at most two marks then z is disjoint. If they use
+   three, z introduces the fourth. It can hit at most one triangle
+   point. No hit gives zero on both sides. One hit gives one on the
+   right, and Xz is the opposite edge, complementary to z on marks.
+3. Weight four has binary leading term a Lie bracket of two symmetric
+   tensors with at least one alternating. Its contraction is zero.
+   Indeed, for squares the contraction of the bracket is the binary
+   pairing of the two vectors, and extending bilinearly makes it
+   depend only on the two diagonals. Greater weights vanish outright.
+
+In these checks inversion causes no issue since full-support
+increments have depth at least three. The only remaining terms are
+products of two depth-two increments. Write \(X_T\) for the raw
+binary depth-two coefficient of the grouped factor on T, viewed also
+on the full raw space. Each preserves the raw pair span \(U_0\).
+Indeed, for every S the sum \(\sum_{T\subseteq S}X_T\) has image
+on the pair span inside the boundary line by compact triviality,
+and kills the boundary. On pair vectors outside S the sum vanishes.
+Boolean subtraction now gives preservation term by term.
+
+Write \(A_T\) for the restriction to \(U_0\). For two such tensors
+\[
+                f(X_T X_R)=\operatorname{tr}(A_T A_R)\pmod2 .
+\]
+To check this, use the pair vectors and the three connectors as
+basis. Preservation rules out a connector-by-connector block,
+because the pair vectors test every connector coordinate. Hence
+the product has no such block either. B kills terms with pair second
+entry, and on \(u\otimes w\) with u in the pair span it is
+\(\langle u,w\rangle\), exactly the trace on that span.
+
+For any S, the sum \(A=\sum_{T\subseteq S}A_T\) has rank at most one
+and square zero. The binary sum over unordered distinct pairs
+\(T,R\subseteq S\) of the displayed traces equals
+\[
+ e_2(A)+\sum_{T\subseteq S} e_2(A_T)
+     +\sum_{\{T,R\}\subseteq\mathcal P(S)}
+              \operatorname{tr}(A_T)\operatorname{tr}(A_R)
+\]
+where \(e_2\) is the sum of principal two-row minors, by expanding
+the minors. All individual traces vanish by Boolean subtraction
+of \(\operatorname{tr}(A)=0\), and \(e_2(A)=0\). Finally the sum of
+the individual \(e_2(A_T)\) has zero four-mark Boolean difference
+because \(X_T=0\) at size four. This proves cancellation of the
+two-factor terms and the extra scalar constraint. It is independent
+of all the diagonal conditions by its alternating restriction.
+
+* Attainment by actual ratio-family words
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0af74bb3a399
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+The diagonal of a binary symmetric tensor X is the vector d satisfying
+\(\langle Xv,v\rangle=\langle d,v\rangle\).
+We first realize every \(d\in U\) at depth n, vanishing exactly on
+proper supports. Use the words of the sharpness construction in
+arity.org with \(m=n\) on the full set. Their raw coefficient at
+depth \(n-1\) is \(u_a\odot b\) for any a. It remains to compute the
+next diagonal. In binary point coordinates before imposing evenness,
+put \(P_A(v)=\sum_{p<q} A_{pq}v_p v_q\) for an alternating point
+array A. For the words in question the normalized tested value
+\[
+        \langle(g-I)\widetilde v,\widetilde v\rangle/2^n\bmod2
+                       =P_{u_a\odot b}(v)
+                       =\langle u_a,v\rangle
+\]
+for every even v. The last equality uses \(\sum_p v_p=0\).
+All tests use integral lifts in the sum-zero lattice.
+
+Here are details of the first equality. A path of \(n-1\ge3\) leaves
+with fixed point choices on its consecutive edges has leading
+tensor \(x\odot y\) for first and last edges if the interior points
+match, and zero otherwise. The one-step formula on the last leaf
+shows that the tested half-value is
+\(\langle x,v\rangle\langle y,v\rangle\) or zero respectively,
+exactly \(P_A(v)\) because x and y have disjoint points. This uses
+only binary endpoint information. A first or last product of
+meridians can be distributed into separate leaves for this test.
+Indeed \([ab,c]=a[b,c]a^{-1}[a,c]\) and the analogous second-slot
+identity expand the bracket into the expected words plus terms
+of weight at least n. At weight n the leading Lie terms are
+alternating, so they contribute no diagonal. Higher terms vanish.
+Simultaneous leaf collisions can likewise be split into the two
+commuting transvections for a calculation on this one factor.
+
+For n=3 each triangle in arity.org contributes \(p(ab+a+b)\) in
+the previous notation, with p one. In its three point coordinates
+this is the sum of the three pair monomials plus the sum of the
+three point variables. In each four-triangle sum every point occurs
+evenly. The duplicated all-positive triangle cancels in the combined
+sum, so the actual available triangles give exactly the desired
+quadratic polynomial. In all sizes the products add for this test
+because \(2(n-1)\ge n+1\). Thus the diagonal image contains U.
+
+For the alternating part, isolate.org already gives the entire
+contraction kernel at depth n for \(n\ge4\). At n=3 joint.org
+supplies all alternating tensors at depth three including contraction
+one. At four the proven extra constraint therefore accounts for
+precisely one further bit.
+
+Suppose finally \(n\ge5\) and a functional F killing \(B_n\) restricts
+to contraction on alternating tensors. Apply the half-value argument
+of isolate.org one level earlier, to depth-\((n-1)\) full path
+words with individually available opposite-sign edges. Any dependency
+of their compact tensors gives a depth-n element of \(K_*\). Hence
+adjusting a lift f of F by twice a linear functional makes f vanish
+modulo four on every normalized path increment. Form R as in
+isolate.org, so \(R+R^t\) is the dot pairing. For disjoint-mark
+opposite-sign x,z put them at the two ends of a path, and write X
+for the preceding word's increment divided by \(2^{n-2}\).
+The one-step formula gives
+\[
+ R(x,z)=\langle X\widetilde z,\widetilde z\rangle/2\bmod2=0 .
+\]
+Indeed the preceding word itself has length at least three, and
+the preceding half-value formula has the factor
+\(\langle x,z\rangle=0\). This is where four marks differ.
+
+For fixed x the opposite-sign edges on distinct outside marks span
+all even vectors on the outside points, since there are at least
+three outside marks and the off-matching bipartite graph is connected.
+Thus \(R(x,-)\) vanishes there. Choose three x with one common
+positive point and distinct negative points on three other marks.
+For each x, its two values against the others agree, since their sum
+is supported outside x's marks. The three resulting bits would be
+pairwise different by the polar identity, impossible. This rules out
+every such F. Together with the diagonal calculation this gives
+exactly the stated codimension.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277cd-b4e1-75ef-b357-0af6f151847a
+:ADDED: [2026-12-14 Mon 20:44]
+:END:
+
+The directed audit found no missing sign, lift or field hypothesis.
+The extra check after the sufficient-level proof settles sharpness,
+the rank of the last incomplete layer, and the four-mark exception.
+The exceptional bit comes from complementary edges admitting the
+cyclic bilinear form on three connectors, while the corresponding
+constraint in larger size contradicts connectivity. The exact
+intermediate layers below depth n are a separate question. Computing
+the whole field \(F\cap E\) would also require those earlier layers.
+This is a private proof check and extension, without a priority claim.
