@@ -33,19 +33,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove simultaneous central nonvanishing for twists of a finite list
-of odd symmetric powers of non-CM elliptic curves over \(\Q\), allowing
-quadratic twists in the initial list. Assume that every initial central
-value is nonzero. We construct one totally real abelian extension for
-which every finite-order character preserves all these nonzeros.
-Every finite abelian group whose order has only sufficiently large prime
-divisors occurs as a quotient of its Galois group. The extension can have
-cyclic decomposition groups and the Northcott property. We also give a
-discriminant lower bound for the number of extensions with a prescribed
-finite abelian group and simultaneous nonvanishing.
-The proof uses integral evaluations of a fixed cohomology class.
-A local calculation relates these evaluations as primes enter the
-conductor, and finite Fourier inversion permits a change of order prime.
+We prove simultaneous nonvanishing for a finite list of odd symmetric
+powers of non-CM elliptic curves over \(\Q\), allowing quadratic twists.
+Assume that all initial central values are nonzero. We construct one
+totally real, tamely ramified abelian extension for which all these
+values remain nonzero after twisting by any finite-order character.
+Its Galois group has every finite abelian group of sufficiently
+large least prime divisor as a quotient. We can also impose cyclic
+decomposition groups and the Northcott property. For a nontrivial
+finite abelian group \(G\) with only sufficiently large prime divisors
+in its order, we bound below the number of \(G\)-extensions of
+absolute discriminant at most \(X\) with simultaneous nonvanishing.
+For each representation we evaluate a fixed complex cohomology class
+on integral cycles. The resulting pairings lie in a fixed finitely
+generated additive group at all levels. A finite Fourier argument
+then allows us to vary the primes dividing the character orders.
 \end{abstract}
 
 \section{Introduction}
@@ -75,9 +77,7 @@ For an abelian extension \(M/\Q\) the condition of interest is
  \quad\text{for every \(i\) and every finite-order character \(\chi\)
  of \(\Gal(M/\Q)\)}.
 \end{equation}
-All homomorphisms of profinite groups and all characters are continuous.
-Characters in \eqref{eq:all} thus factor through finite subextensions.
-Taking \(\chi=1\) shows why \eqref{eq:seed} is necessary.
+All characters and homomorphisms of profinite groups are continuous.
 
 \begin{theorem}\label{thm:one-extension}
 There is a bound \(B\) and a totally real, tamely ramified abelian
@@ -87,11 +87,12 @@ extension \(M/\Q\) satisfying \eqref{eq:all} with
  \prod_{\substack{\ell>B\\ \ell\ \mathrm{prime}}}
  \prod_{m\ge1}\prod_{k\ge1}\Z/\ell^m\Z.
 \]
-One can require a prescribed finite set of primes to split completely.
+\end{theorem}
+
+In Theorem~\ref{thm:one-extension} one can require a prescribed finite set of primes to split completely.
 One can also require that every ramified prime be unramified in a fixed
 finite Galois extension \(F/\Q\) and have a prescribed Frobenius
 conjugacy class \(C\) there. The bound may depend on the list and \(F\).
-\end{theorem}
 
 Thus a single extension realizes every finite abelian group supported
 on primes above \(B\). There is considerable freedom in the local
@@ -106,9 +107,14 @@ absolute multiplicative Weil height.
 \end{corollary}
 
 \subsection{One order prime and many conductor primes}
-The first step is stronger than existence of a field. Fix a large prime
-\(\ell\) dividing the orders of the characters under consideration.
-The conductor primes \(q\) will all differ from \(\ell\).
+Call \(\ell\) the order prime when the characters have
+\(\ell\)-power order. Their conductor primes \(q\) will differ
+from \(\ell\). All character values then reduce to one at a place
+above \(\ell\). We use this to propagate a unit period as the
+conductor grows. Changing the order prime creates a different
+problem. A period already known to be nonzero may no longer be
+a unit. We then adjust the character at finitely many auxiliary
+primes by Fourier inversion.
 For local conditions fix \(F,C\) as above and a finite set
 \(U\subset\Q_{>0}^{\times}\). We can enlarge \(F\) to contain the fields
 of the \(\kappa_i\), choosing one conjugacy class above \(C\). Keep this
@@ -121,7 +127,7 @@ complete splitting of those primes in the corresponding fields.
 For every sufficiently large prime \(\ell\) there is a positive-density
 set of primes \(q\equiv1\bmod\ell\) of Frobenius class \(C\) such that
 every Dirichlet character of \(\ell\)-power order supported there
-kills \(U\) and preserves all the nonzeros in \eqref{eq:seed}.
+kills \(U\) and preserves the nonvanishing in \eqref{eq:seed}.
 For each \(j\ge1\) a positive-density subset has
 \(v_\ell(q-1)=j\). Any fixed finite set of primes can be omitted.
 \end{theorem}
@@ -177,12 +183,8 @@ full-rank translate. Its reduction detects the same units as the
 local Euler polynomial. Section~\ref{sec:local} compares the exact
 formula with Graham and Shah \cite[\S7]{GS}.
 
-At a single large \(\ell\), every character value reduces to one.
-On changing \(\ell\), an old period can be nonzero yet fail to be
-a unit. This is where a finite correction is needed. We obtain it
-by restricting a measure to a cylinder of minimum valuation and
-applying Fourier inversion. The correction works for an entire
-primary factor of \(G\) at once. Descending order of the primes
+Restricting a measure to a cylinder of minimum valuation gives
+one correction for an entire primary factor of \(G\) at once. Descending order of the primes
 then permits the count, whereas splitting at old conductors permits
 an infinite sequence in any order. In the latter construction the
 bound on the order primes must stay fixed as the splitting conditions
@@ -206,6 +208,7 @@ and manuscript drafting and revision. The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
 
+\raggedright
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

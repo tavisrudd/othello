@@ -106,8 +106,10 @@ is divisible by \(q-1\) for \(h>0\). Substitution of \(X=-Z\) in
 \end{proof}
 
 \subsection{Comparison with the inverse Euler factor}
-The transition for one translate usually differs from the inverse
-Euler polynomial. The latter is obtained by combining all ranks.
+The subsequent proofs use only the full-rank transition and
+\eqref{eq:unit}. To compare with the exact local Euler relation,
+observe that the transition for one translate usually differs
+from the inverse Euler polynomial. The latter is obtained by combining all ranks.
 Indeed,
 \begin{equation}\label{eq:allranks}
  q^{n(n+1)/2}\prod_j(1-\beta_j Z)
@@ -139,8 +141,7 @@ gives
  =(-1)^k q^{\binom n2}\prod_{t=1}^{n-k}(q^t-1).
 \]
 Here the first equality uses \cite[(7.22)]{GS} and the second is
-again the finite \(q\)-binomial theorem. We will need only the
-full-rank term and its reduction \eqref{eq:unit}.
+again the finite \(q\)-binomial theorem.
 
 \subsection{The period at a squarefree level}
 For a finite set \(S\) of good primes with full spherical level,
@@ -150,7 +151,7 @@ must agree modulo \(q\), so the index relative to \(L_0\) gains
 \(|\GL_n(\F_q)|\). Write \(P_S(\chi)=P_{L_S}(x_S,\chi)\)
 for even characters supported on \(S\) of conductor dividing
 \(\prod_{q\in S}q\). The determinant ratio is \(1\) modulo \(q\)
-on the level, so the weights descend. For \(q\notin S\) good,
+on the level, so the weights descend. For a good \(q\notin S\) with \(K_q=\GL_{2n}(\Z_q)\),
 freeze the other places in the normalized period of
 Proposition~\ref{prop:indexed-period}. The multiplier law there
 and Proposition~\ref{prop:transition} give
