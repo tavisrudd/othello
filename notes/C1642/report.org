@@ -30,8 +30,8 @@ Lead with storage and order. Hardness is supporting material.
 3. *Support.* Theorem B, the minimum-test theorem, and Theorems D, E, E', G and H.
 
 The [[file:../C1656/prior-work.org][C1656 audit]] narrows both. The kept set is a k-skyband and its relevance to
-deletions is known. For item 1 claim at most the tight order on the grid, in cells and
-in bits. Clarkson-Shor sampling gives only a factor k + 1 where the truth is its
+deletions is known. For fixed k the storage order follows from classical counting (section A).
+For item 1 claim at most the tight order on the grid, in cells and in bits, uniformly as k grows. Clarkson-Shor sampling gives only a factor k + 1 where the truth is its
 d-th root. For item 2 show the contrast with s + 1 lists when every prefix must fit.
 Neither was located, within searches that had blocked queries. Those must be rerun
 before any novelty sentence. A manuscript needs a new card and the author's approval.
@@ -111,6 +111,21 @@ kept cell a: if a is in F, either it is in H_k(F) or more than k members of
 H_k(F) lie below it. If s(a) < t, every member of F below a has a larger score
 than a, so there are at most k of them. Finally store each kept score within
 its bucket, using O(N log(1 + S/q)) bits. ∎
+
+*Equivalent static form.* The same quotient is the table giving, at every b, the k + 1
+largest scores among cells a ≤ b, with multiplicity and padded by zeros. Rank equal scores
+with smaller cells first. A cell among the first k + 1 at b has at most k predecessors of
+at least its score, so it is kept and the kept cells determine the table. Conversely
+fix a threshold t. The table gives the number of cells below each b with score at
+least t, capped at k + 1. If neither maximal proper lower set of a is capped, inclusion
+and exclusion gives the exact count strictly below a, and otherwise that count exceeds
+k. When it is at most k the count at a is uncapped, so membership of a is known.
+
+This is a priority ceiling. The table consists of k + 1 monotone score tables, so
+MacMahon's formula already gives O((k+1) R^2 log(1 + S/R)) bits. For fixed k that has
+the order of Theorem A, whose lower bound at k = 0 is classical too. The content of
+Theorem A is uniformity: the cost of growing k is sqrt(k+1) inside the logarithm, not a
+factor k + 1 outside, jointly in k, S and, by Theorem F, for each fixed dimension.
 
 Checks at the ends: S = 1 gives order R sqrt(k+1). At k = 0 it gives the order
 R^2 log(1 + S/R) for monotone score tables. At k = N - 1 it gives R^2 log(1+S).
@@ -238,13 +253,16 @@ logarithmic inapproximability of set cover, when permitted tests are single menu
 
 *Free combination.* Theorem E remains true when every nonempty collection of the menus is also
 a permitted test and the number of tests is minimized. Use capacities (M,M)
-with M = 2n + 1. Each option load B - a_i has both coordinates at least M - n, so
-no two options fit together. A combined test therefore reads 1 + OR over the
-union of its cliques. Deleting at most k labels from that union leaves at least
-two labels of each clique, so the result is a union of edges and adds no
-distinction. A union of two different q-cliques has at least q + 1 = k + 3 labels, so it
-never yields a single edge. Each edge still needs a test that is one clique
-containing it, and the minimum is unchanged. ∎
+with M = n + 2. Each option load B - a_i has coordinate sum 2M - (n+1) = n + 3, more
+than half of 2M, so no two options fit together. A combined test therefore reads 1 + OR
+over the union of its cliques. For any regions W_i and any D,
+
+: (union of W_i) \ D = union of (W_i \ D),
+
+so a combined test adds no distinction to its members. A union of two
+different q-cliques has at least q + 1 = k + 3 labels, so it never yields a single
+edge. Each edge still needs a test that is one clique containing it, and the minimum
+is unchanged. ∎
 
 The empty collection is excluded because it reads V(B), so its region is every
 label, not the empty set. Admitting it changes the minimum by at most one and
@@ -255,25 +273,20 @@ at every nonzero grid cell.
 
 *Theorem E'.* Minimum test selection under nonempty free combination is NP-hard when
 k = |P| + 1, where P is the set of all nonzero cells strictly below the n
-antichain cells. This choice is forced when every cell carries an option. Then |P| = (n+1)(n+2)/2 - 1 and N = (2n+2)^2 - 1, so k is of order N.
+antichain cells. This choice is forced when every cell carries an option. Then |P| = (n+1)(n+2)/2 - 1 and N = (n+3)^2 - 1, so k/N tends to 1/2.
 
 Proof. Reduce from covering the edges of a graph by its triangles, after rejecting
-graphs with an edge in no triangle. Use capacities (M,M), M = 2n + 1, and
+graphs with an edge in no triangle. Use capacities (M,M), M = n + 2, and
 cells a_i = (i, n+1-i). For each triangle T take one menu with options of load B - x
-and reward 1, for x in P and for x = a_i with i in T. All these loads have both
-coordinates at least M - n, so no two fit together. The region of T is P ∪ T, and
+and reward 1, for x in P and for x = a_i with i in T. Each x has coordinate sum at most
+n + 1, so every load again exceeds half of 2M and no two fit. The region of T is P ∪ T, and
 a nonempty combination has region P ∪ (union of its triangles). Cells elsewhere in
 the box are never observed.
 
 A single triangle region has k + 2 labels, so k deletions expose exactly its
-subsets of size at least 2. These are unions of pairs. A combination with two
-different triangles has at least k + 3 labels and exposes only sets of size at least 3, each a
-subset of P ∪ T_1 ∪ T_2 ∪ .... Such a set is a union of exposed pairs unless all its
-pairs are unexposed. Every pair is exposed except two antichain labels that are not
-adjacent. A set exposed by the combination misses at most |P| + 1 labels. If it
-misses all of P it misses at most one antichain label, so each remaining
-label keeps a neighbour from its own triangle. If it contains a label of P, that
-label is paired with every other one. So combinations add no distinction.
+subsets of size at least 2. These are unions of pairs. By the identity above,
+combinations add no distinction. A combination with two different triangles has at
+least k + 3 labels, so it exposes no pair.
 
 No single label is exposed, hence every exposed pair is irreducible. A pair can
 come only from a single triangle test. Pairs inside P come from any of them, and

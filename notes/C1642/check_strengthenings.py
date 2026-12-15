@@ -154,7 +154,11 @@ def check_scores(r, S):
                          else 0 for i in range(n)) for x in states}
         assert len({(cls[x], kept[x]) for x in states}) == len(set(cls.values())) \
             == len(set(kept.values()))
-    print(f"C1642 Thm A quotient: r={r} S={S}, every k")
+        top = {x: tuple(tuple(sorted((x[j] for j in d), reverse=True)[:k + 1]) for d in down)
+               for x in states}
+        assert len({(cls[x], top[x]) for x in states}) == len(set(top.values())) \
+            == len(set(cls.values()))
+    print(f"C1642 Thm A quotient and top-(k+1) table: r={r} S={S}, every k")
 
 
 def check_cover(rng, trials):
@@ -334,7 +338,7 @@ def preserves(F, R, k):
 
 def check_growing_k(rng, trials, n, full_grid):
     """C1642 Theorem E': a common base P under triangle regions, k = |P| + 1."""
-    M = 2 * n + 1
+    M = n + 2
     B, anti = (M, M), [(i + 1, n - i) for i in range(n)]
     P = [x for x in box(B)[1:] if any(le(x, a) and x != a for a in anti)]
     if full_grid:
