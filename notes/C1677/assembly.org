@@ -49,22 +49,26 @@ In particular one never takes a limit of raised eigenforms.
    computation detecting the order-29 point (20,32) at 71.
    This gives a nonzero reduction in H¹ over the rationals.
    Restrict to F, where corestriction back multiplies by four.
-   The [[file:../C1554/discriminant.org][full GL₂ image]] persists over F by abelianization and
-   disjointness from the 29th cyclotomic field. Therefore T[1]
+   The [[file:start.org][two local tests]]
+   at 3 and 11 give the full elliptic image over F.
+   Therefore T[1]
    is absolutely irreducible with no invariants. Inclusion
    T[1]→T[n] is injective on H¹ by the exact sequence, so the
    reductions of z have order \(29^n\) for every n. This bypasses
    the auxiliary check at 5. Rational localization at 71 is zero.
    Good reduction gives unramifiedness away from 2,11,29 and
    [[file:good-reduction.org][the good-model argument]] gives the finite condition at 29.
-2. Use modularity, symmetric power automorphy and solvable base
-   change as in [[file:../C1554/automorphic-inputs.org][input 1 only]]. The fixed unitary normalization
-   \(\Pi_0\) on GL₆/F is conjugate self-dual and cohomological.
-   The Steinberg block at 11 stays indecomposable on restriction,
-   excluding a proper sum. Temperedness of the elliptic parameters
-   gives regular nonzero omitted GL factors at the center. Assume
-   from now through reciprocity that \(L(1/2,\Pi_0)\ne0\).
-   This is the only nonvanishing hypothesis.
+2. Use [[file:start.org][Newton–Thorne and two cyclic lifts]].
+   At each quadratic step a good Frobenius in the other
+   coset acting trivially on E[29] has unnormalized fifth
+   trace 6 modulo 29, excluding a quadratic self-twist.
+   Thus the fixed unitary normalization \(\Pi_0\) on GL₆/F
+   is a single conjugate self-dual cohomological cusp.
+   Strong lifting gives all good parameters. Temperedness
+   gives regular nonzero omitted GL factors at the center.
+   Assume from now through reciprocity that
+   \(L(1/2,\Pi_0)\ne0\). This is the only nonvanishing
+   hypothesis.
 
 * Use the hyperbolic six-space twice
 :PROPERTIES:
@@ -104,20 +108,22 @@ with ramification is made.
 
 A proper residual exponent would give a whole split GL sublist
 of determinant of nonunit absolute value. Thus the contributor
-is cuspidal. Use the real trace and cohomology argument of
-[[file:../C1555/descent-disposition.org][the descent check]]. A nonzero pseudocoefficient trace
-forces cohomology by Dalal's proof of 2.2.1. A nondiscrete
-factor would lower its bottom degree below nine and the total
-below eighteen. Cuspidal cohomology injects into ordinary
+is cuspidal. Use the [[file:holomorphic.org][holomorphic index]] with trivial
+coefficient. At each real place \(j_i\le9\) occurs with
+a nonzero holomorphic cochain, harmonic by the Casimir
+identity. The tensor gives cohomology in degree
+\(j_1+j_2\). This step needs a global bound, since even
+the trivial representation has local index −1.
+Cuspidal cohomology injects into ordinary
 cohomology by [[file:../C1554/hyperbolic-descent.org][rapid decay and duality]]. In the literal
 [[file:../C1554/pel-shift.org][PEL product]] take a completely split prime P with P≡1
 modulo 29 and elliptic diagonal \((a,a^{-1})\) modulo 29,
 a of order 28. The six exponents ±1,±3,±5 are distinct
 on both factors. Hamann–Lee v6 Theorem 5.2, Table 1, 1.8,
 1.15 and Remark 1.16 give the ordinary lower bound after
-localization, contradicting that degree. Both factors are
-discrete series. The pseudocoefficients now isolate the
-holomorphic pair of lowest types \((3^3;-3^3)\).
+localization as in [[file:../C1555/descent-disposition.org][the descent check]]. Hence
+\(18\le j_1+j_2\le18\). Each top cochain supplies a
+lowest vector, identifying precisely the holomorphic pair of lowest types \((3^3;-3^3)\).
 Call the cusp copy \(\sigma_0\).
 
 ** One kernel identity
@@ -161,10 +167,13 @@ one definite projection \(\pi_1\) retaining nonzero pairing.
 :ADDED: [2026-12-15 Tue 16:29]
 :END:
 
-The minimum cross gap is now two. The roots pairing to one
-are compact and generate only compact roots. Use the same
-Dalal argument, now giving trace isolation directly for
-Labesse 5.3. It includes *ramified split* components. The two
+Use [[file:holomorphic.org][the same index]] with the third exterior power
+as coefficient. The layer with two positive and one
+negative entry supplies all one-forms in the closedness
+test. Therefore every contributing cochain has top degree.
+The real product trace is zero or one on the unitary dual,
+giving the sign condition of Labesse 5.3. That result
+includes *ramified split* components. The two
 Green types give depth-zero supercuspidals, so the transfer
 \(\Xi\) of τ is a single cusp. The doubled real coordinates
 \(7,5,3,-1,-3,-5\) give regular algebraicity. The transfer is conjugate
@@ -490,7 +499,7 @@ Tate dual of T[n] *globally* as in [[file:exponent.org][the exponent argument]].
 - F has no real places. Global reciprocity contradicts
   the sole nonzero invariant.
 
-Hence \(L(1/2,\Pi_0)=0\). The biquadratic factorization
+Hence \(L(1/2,\Pi_0)=0\). The [[file:start.org][good-place Euler identity]] in the biquadratic extension
 has three nontrivial companions. Use [[file:../C1554/replay.org][the existing replay]]
 with [[file:../C1554/analytic-inputs.org][the local and error checks]]. The twists by 3, −11,
 −33 at 3 have strict lower bounds 0.945, 5.389, 0.383
@@ -504,4 +513,7 @@ The proof of the contradiction used only the positive sign
 and one integral class. With the two signs of [[file:dual.org][the finite dual argument]]
 it proves the stronger implication from central nonvanishing
 over F to an exponent bound at all levels and rational
-Selmer vanishing over F. That extra generality is optional.
+Selmer vanishing over F. Each functional on one sign
+gets its own infinite set of primes, simultaneously
+evaluating every class of that sign and killing the other
+sign. This extra generality is optional.

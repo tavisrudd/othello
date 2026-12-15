@@ -200,6 +200,10 @@ estimate for the torsion of bullet cohomology.
 :ADDED: [2026-12-15 Tue 16:38]
 :END:
 
+Write \(\delta_{\rm graph}\) for the optimum on the graph
+span and \(\delta_{\rm model}\) for the full extending image.
+Then \(\delta_{\rm graph}\le\delta_{\rm model}\le h_0\).
+In this section only take \(\delta=\delta_{\rm model}\).
 For the full extending image and a saturated M of rank r,
 the evaluation Q is onto by the second column of
 [[file:../C1675/quotient.org][the exact model calculation]]. Indeed any integral dual
