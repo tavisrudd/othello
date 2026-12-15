@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1655
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests tt2 ej2 after C1654
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27b1e-8b85-75fc-9a34-c9ab222f9abf
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 12:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1655 — Second-order stress test and extensions of odd-symmetric-nonvanishing
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b1e-8b84-741a-a4cb-b041022f2307
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+
+Second-order stress test and extensions of odd-symmetric-nonvanishing
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b1e-8b84-741a-a4cb-b0402994b4c3
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+
+Private notes under notes/C1655 and card metadata. Test C1654 upgrades against stronger conclusions with proofs and explicit limitations. No manuscript changes.
+
+* TODO Second-order stress test and extensions of odd-symmetric-nonvanishing
+:PROPERTIES:
+:ID: org:01a27b1e-8b84-741a-a4cb-b03f9a791779
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+
+Record second-order deductions, proof checks and limits in 2026-12-15-report.org.
