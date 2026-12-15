@@ -1,0 +1,145 @@
+#+title: Compact types at 13 from an open orbit · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Target
+:PROPERTIES:
+:ID: org:01a2784d-9c84-7319-a6f3-0603421155b0
+:ADDED: [2026-12-14 Mon 23:04]
+:END:
+
+In [[file:direct-period.org][the definite projection]] we only have to exhibit \(D_J\) in
+\(\sigma_{0,q_i}\otimes\omega\). This can be done independently
+of the local Bessel and Fourier–Jacobi existence theorems.
+This matters because the proof of the enhanced theta
+correspondence in [[https://arxiv.org/pdf/1409.6824v2][Gan–Ichino]] appeals to global classification
+for inner forms. Keep the quasi-split tempered packet, its
+generic member, the cuspidal criterion and compact induction.
+
+Write \(E/D\) for the unramified quadratic extension at
+either place and \(G=U(W)\) for the hyperbolic rank-six
+group. Write \(P=MU\) for the Siegel parabolic with
+\(M=\mathrm{GL}_3(E)\). Use left covariance and right translation
+with unnormalized induction. By the elliptic root test of
+§6.6 the parameter is three distinct non-self-dual conjugate
+pairs. Thus \(\sigma_{0,q_i}=\operatorname{Ind}_P^G
+(\delta_P^{1/2}\rho)\) with \(\rho\) a full unitary principal
+series of \(M\). Indeed taking one root per pair gives a
+regular torus character. The unitary principal series is
+irreducible by regularity (or use tempered induction and
+the trivial packet component group).
+
+* The nonzero orbit
+:PROPERTIES:
+:ID: org:01a2784d-9c84-7319-a6f3-0602d3efdcdf
+:ADDED: [2026-12-14 Mon 23:04]
+:END:
+
+In the line model on rows \(x\in E^3\) of
+[[https://arxiv.org/pdf/2402.12159v2][Li §2.1]] the Levi acts by \(x\mapsto xa\) times a determinant
+character. For the Hermitian matrix \(b\) in \(U\), the
+multiplier is \(\psi(dxb\,{}^t\!\bar x)\) for \(d\in D^\times\)
+fixed by the line and conventions. The functions compactly
+supported off zero form a \(P\)-submodule. Evaluation at the
+last coordinate row realizes it as
+\(\mathrm{c\!-\!Ind}_{Q}^{P}\lambda\), where
+\(Q=R_3 U\), \(R_m\) fixes the last row covector in
+\(\mathrm{GL}_m(E)\), and
+\(\lambda|_U=\psi(db_{33})\). Its restriction to \(R_3\)
+is a determinant character. Compare the orbit argument in
+[[https://arxiv.org/pdf/0909.2999v1][Gan–Gross–Prasad §16, pp. 65–67]] with this unitary action.
+
+The tensor identity sends \(f\otimes v\) to
+\(g\mapsto f(g)\otimes\omega(g)v\). In a compact picture
+the inverse untwists by \(\omega(g)^{-1}\) and takes finitely
+many coordinates by local constancy. Inducing the submodule
+and using stages now embeds
+\[
+   \mathrm{c\!-\!Ind}_{Q}^{G}
+         (\rho|_{R_3}\otimes\delta_P^{1/2}\lambda)
+           \ \hookrightarrow\ \sigma_{0,q_i}\otimes\omega .
+\]
+The first factor is inflated across \(U\). The off-zero
+condition is imposed before induction.
+
+* Mirabolic calculation
+:PROPERTIES:
+:ID: org:01a2784d-9c84-7319-a6f3-06019a8d2a7b
+:ADDED: [2026-12-14 Mon 23:04]
+:END:
+
+Let \(N_m\) be upper unitriangular. A full principal
+series of \(\mathrm{GL}_m(E)\) restricted to \(R_m\)
+contains compact induction from \(N_m\) of a generic
+character. In the flag model the orbit where the first line
+lies outside the coordinate hyperplane is open. Choose
+the ordered basis \(e_m,e_1,\ldots,e_{m-1}\). The stabilizer
+in \(R_m\) is \(B_{m-1}\) inside the upper-left block.
+Sections supported compactly in this orbit give by stages
+compact induction from \(\mathrm{GL}_{m-1}(E)\) to \(R_m\)
+of another full principal series, incorporating any Borel
+modulus into its character.
+
+Write \(R_m=\mathrm{GL}_{m-1}(E)\ltimes E^{m-1}\).
+Fourier transform on the vector radical and take functions
+supported compactly on the nonzero dual orbit. At the last
+covector the stabilizer in the Levi is \(R_{m-1}\). The
+coefficient there is the preceding principal series restricted
+to \(R_{m-1}\), times a determinant modulus and the radical
+character \(\psi_E(x_{m-1})\) for a nontrivial additive
+character of \(E\). Induction in stages proves the assertion
+down to \(R_1=1\). Each new coordinate is a simple root.
+Rescaling the chosen covectors prescribes these characters.
+
+Apply this for \(m=3\). The determinant twists disappear
+on \(N_3\), and \(N_3\) preserves the character of \(U\).
+Hence the tensor contains
+\[
+   \mathrm{c\!-\!Ind}_{N}^{G}\Psi,\qquad
+   N=N_3 U,\qquad
+   \Psi(nu(b))=\psi_E(c_1n_{12}+c_2n_{23})\psi(db_{33})
+\]
+for nonzero \(c_1,c_2\). This is nondegenerate on the
+three simple root groups.
+
+* Extract the compact representation
+:PROPERTIES:
+:ID: org:01a2784d-9c84-7319-a6f3-0600d7479bf2
+:ADDED: [2026-12-14 Mon 23:04]
+:END:
+
+Take \(\tau_1\) on this group for the irreducible bounded
+parameter \(B\otimes\mu\) of §6.6. Its centralizer is
+\(\{\pm1\}\), hence trivial after dividing by the invariant
+center. By [[https://arxiv.org/pdf/1206.0882v5][Mok Corollary 9.2.4(a)]] the unique quasi-split
+member is generic. Choose the base additive character
+to match the long root, then match \(c_1,c_2\) to that
+pinning. Unitarity gives a \(\Psi^{-1}\)-Whittaker functional
+\(\Lambda\) on its smooth dual. The [[file:period-sources.org][single-block and compact-induction tests]]
+give \(\tau_1=\mathrm{c\!-\!Ind}_{J}^{G}D_J\). In particular
+we retain the quasi-split Jacquet-module criterion of
+Mœglin–Renard §§3.4–5 and Stevens 7.14.
+
+Pair the displayed submodule with \(\tau_1^\vee\) by
+\[
+    (f,v)\longmapsto
+    \int_{N\backslash G} f(g)\Lambda(\tau_1^\vee(g)v)\,dg .
+\]
+Both groups are unimodular. The integrand descends and
+has compact support there. Choose \(v\) with \(\Lambda(v)\ne0\)
+and a compact open \(J'\) fixing it, small enough that
+\(\Psi|_{N\cap J'}=1\). The right \(J'\)-invariant function
+supported on \(NJ'\) with value one at the identity has
+nonzero pairing. Smoothness in \(f\) gives a surjection
+from the submodule to \(\tau_1\). Exact compact averaging
+lifts \(D_J\) to the submodule and hence to the tensor.
+We never extend a map out of this submodule. In the global
+pairing \(\sigma_{1,q_i}\) is consequently \(\tau_1^\vee\),
+by compact Frobenius reciprocity. The calculation applies
+at each of the two places.
+
+Terra supplied the open-orbit argument and flag descent.
+Sol independently checked covariance, stabilizer and compact
+restriction. The cached PDFs of Li and Gan–Gross–Prasad
+have SHA-256 respectively
+=7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+and =97c28b21ece4cec640a43dc8c7136ec925001d46e9555e413df1b3f9865daae7=.
