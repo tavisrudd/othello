@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1669
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Split from C1663, approved by Tavis 2026-12-15. Mathematics in C1645 Theorems 4 and 5 and the fitting-prefix comparison.
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :ID: org:01a27b84-5a41-743d-949a-cfd90e7429e8
 :ADDED: [2026-12-15 Tue 14:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 16:01]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 #+title: C1669 — Ordered test lists for two shared resources: editorial brief for a separate note
 #+date: 2026-12-15

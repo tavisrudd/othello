@@ -1,0 +1,140 @@
+#+title: C1669 • scope checks for the editorial decision • 2026-12-15
+
+* What changes if a list can respond to answers?
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbd424444490
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+Private proof check supplementing [[file:../C1645/report.org][C1645, Theorems 4–6]]. No priority assessment.
+Cost is the number of separate lists ever opened. A deterministic strategy
+can start a fresh list or append a fresh family to any existing list, choosing
+its menu in light of all earlier readings. Families once appended remain
+available unchanged in that list. Each prefix gets its own fresh optimization.
+No deletions, edits, branching from saved prefixes or free resets. Require
+finite exact identification on every input. Empty prefixes have the same value.
+
+Use the integer box B=(s,r), 1 ≤ s ≤ r. Every option has a nonzero
+nonnegative integer load and positive integer reward. Take at most one
+option per family and allow free skips. At outside prefix T write g_T(b)
+for its best reward within b. For any nondecreasing binary table V with
+V(0)=0, read max_x {V(x)+g_T(B−x)}. Above g_T(B) the increment is one
+exactly when some outside optimum leaves room for a positive cell.
+Every such V is realized by a single optional menu on its minimal positive cells.
+
+** One input that forces every separation
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbd30a2b4979
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+Put M=⌊(s+1)/2⌋. Use loads l_t=(t,M−t), 0 ≤ t ≤ M, and cells a_t=B−l_t.
+Use ONE table A(x)=[x_1+x_2 ≥ s+r−M]. Each a_t is minimal positive
+and nonzero. Changing only its value to zero gives another allowed input A_t.
+
+Run a strategy on A. For each t, some reading on this run differs from
+the reading at that same prefix on A_t. Otherwise the answers, hence
+choices and stopping decision, would coincide by induction. At the first
+difference the lost unit must come from a_t alone. Thus for that prefix T
+
+: g_T(l_t) = g_T(B) > g_T(l_u)   for all u different from t.
+
+This step uses integrality. Pair-specific examples with different base tables
+would not force these requirements on a common run.
+
+** Why two of these readings cannot share a list
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbd238a81134
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+Take two loads l,m in the displayed family. The sum in each coordinate is
+at most 2M−1 ≤ s because the indices differ. Suppose T serves l and a
+later prefix U of its list serves m. Let P,Q be optimal selections within
+l at T and m at U respectively. Any option of P whose family is absent
+from Q can be added to Q within B, contradicting global optimality at U.
+For a shared family, replacing its option in Q by the one from P also
+fits, so the Q option pays at least as much. The restriction of Q to
+P's families was available at T, fits within m and earns at least g_T(l).
+This contradicts the strict inequality at T. There must be M+1 lists.
+C1645 Theorem 5 attains this number with fixed single-option lists.
+
+For fitting single-option lists take M=s instead. The first-difference
+argument is unchanged. At a separating prefix the unique selected load
+must be exactly l_t, since any strict subload leaves another positive
+cell of A besides a_t. The selected loads form a chain, so a list hits
+at most one of the s+1 targets. A list per column suffices. The same
+argument works with jobs of reward H for integer table scores in [0,H]
+by the scaling check below. For the fitting lower bound on such tables
+use the binary subclass and arbitrary positive integer rewards.
+
+* Checks of optional claims
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbd1009b7c01
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+** Number of readings for fixed lists
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbd054360012
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+Let N=(s+1)(r+1)−1. For each nonzero a compare the table positive at
+all nonzero cells except strict predecessors of a with the table also
+zero at a. Let Z={x : g_T(B−x)=g_T(B)}. Separation requires Z to
+contain a and no cell outside the principal ideal of a. Downward closure
+gives equality to that ideal. This forces N readings on fixed lists.
+This argument makes no claim about the adaptive minimum number of readings.
+
+In the paired-column construction omit load B. For s≥2 this removes
+the last large-column job in the pair (s,1), before the switch. The
+switch still wins. For s=1 drop the last vertical unit of column one.
+Every other load is visited once, counting the common empty reading
+once. Thus exactly N−1 appended jobs and N distinct prefix queries
+suffice simultaneously with the optimal list count. In the fitting case
+a column i>0 can start with one job of load (i,0).
+
+** Score range and reward precision
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbcf9f4dfb27
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+For every known integer H≥1, multiply the rewards in the fixed construction
+by H. A unique outside-optimal load l now gives the reading g_T(B)+V(B−l)
+for every monotone integer V valued in [0,H], since any loss is at least
+H. Ties in the combined optimum do not change its value. The binary
+subclass proves the lower bounds for this larger class. The algorithm
+may depend on H. No fixed reward catalogue is assumed.
+
+With unrestricted positive rational rewards even a single fixed list
+identifies every binary table in any finite dimension with a nonzero
+capacity vector. Read V(B) first. Enumerate the n cells a other than
+0,B. Append a job of load B−a_j and reward 2^(j−1)/2^n for j=1,...,n.
+The earlier rewards together are less than this reward and the total
+is less than one. At prefix j a reading of at least 1+2^(j−1)/2^n
+is equivalent to V(a_j)=1. Indeed, attaining that threshold needs
+both the new job and a positive cell, which must lie below or at a_j.
+This uses precision growing with n. It strengthens the three-component
+example of Theorem 4 only in the freely designed rational model.
+
+** Why the integral qualification matters to this proof
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbce7e6ed947
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+At B=(3,3), A(x)=[x_1+x_2≥4], offer one menu with alternatives
+((2,0),3/2) and ((0,1),1). Removing (1,3) from A changes the
+reading from 5/2 to 2. Append a separate ((0,1),2) job. Removing
+(3,1) from A now changes the reading from 4 to 7/2. Both tests
+occur on one list despite every reward being at least one. This
+invalidates the common-input inference for arbitrary such rewards.
+It does not determine the exact list count in that model.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27bf1-dc41-73b6-8e0f-fbcdeccfa72e
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+The extra-value and alternative-proof pass settled the adaptive list
+count, fixed query count and the role of unrestricted precision by the
+arguments above. The ratio comes from packing two columns into one
+list while a short diagonal remains incompatible. For intermediate
+reward alphabets the unit-gap inference can fail. Leave their exact
+classification and higher-dimensional sharp counts outside this brief.
+No performance inference or numerical proof is needed.
