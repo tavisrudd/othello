@@ -1,0 +1,211 @@
+#+title: C1639 · Directed check of arithmetic division and specialization
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27a3f-362d-7100-b99b-ca76f3be6cd2
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+The division works for every fixed prime \(\ell\ge7\), including
+a prime dividing the unknown Betti content. Write
+\(\eta=m\eta_0\) in the free Betti module over \(\mathbf Z[1/30]\),
+choosing \(m>0\) integral prime to 30. Put \(s=v_\ell(m)\).
+For all but finitely many rational parameters on the common
+smooth open, the two original integral Abel–Jacobi classes have
+elementary divisors \(\ell^s,\ell^s\) inside their saturation.
+Their quotients by \(\ell^s\) are independent modulo \(\ell\)
+and span a saturated free rank-two module in the inverse image
+of the rational finite Selmer group. Equivalently divide by
+the same \(m\) for every prime, since the other factor is a unit.
+The rational classes have rank two in their span, giving a
+Selmer lower bound. This does not imply a Selmer upper bound.
+
+The exceptional set of parameters can depend on \(\ell\).
+A finite list of primes can be treated simultaneously. This
+does not compute \(m\), prove primitivity of the original classes
+at its prime factors, or produce an integral division in Chow.
+
+* Arithmetic lifts and comparison
+:PROPERTIES:
+:ID: org:01a27a3f-362d-7100-b99b-ca7587f54f0f
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Use the root-parameter open of sym5-griffiths-exceptional,
+with the relative lattice \(T=\mathrm{Sym}^5T_\ell(R)(-2)\).
+The published lemma lem:relative-class in torsor.tex is stated
+modulo \(\ell\). Repeat its construction for each
+\(\Lambda_n=\mathbf Z/\ell^n\), rather than deducing an integral
+lift from a single residual class. Here is what this requires.
+
+- The smooth relative traces, proper Gysin maps and graph
+  correspondences work with these finite rings and commute with
+  reduction and base change. The proper pushes count multiplicity.
+  The coefficients of the marking half-trace and the signed
+  projector are integral since \(2\) and \(5!\) are units.
+- On every geometric stalk the five degree-one projections kill
+  degrees other than five. The signed permutation average there
+  selects the ordinary symmetric fifth by the Koszul sign. The
+  individual cohomology groups are free over \(\Lambda_n\),
+  so the same Künneth and projector calculations hold. The
+  filtration argument defining eq:family-class uses no field
+  property of the coefficient ring. Its output is a compatible
+  family \(c_n\in H^1(U,T/\ell^n)\). On an admissible fibre it
+  is the reduction of the integral projected Abel–Jacobi class
+  by the same continuous-to-finite edge comparison. The field
+  level identification can also be read directly on the edge,
+  since \(h_2=[-1]h_1\) makes the original difference geometrically
+  trivial in degree six.
+- On the geometric root open the difference already lies in
+  filtration one for the same reason. The correspondence on its
+  first edge acts as the stalk projector. Applying the last
+  projection again leaves the same edge. The pullback polynomial
+  projector in integral.tex has precisely that action. Thus the
+  proof of lem:betti-class applies at every n. Use parts (1)
+  and (2) of prop:comparison, which already cover all n. Under
+  étale-to-Betti comparison the geometric restriction of \(c_n\)
+  is \(u_\ell\eta\bmod\ell^n\), with one unit
+  \(u_\ell\in\mathbf Z_\ell^\times\). The source and target of
+  the two proper pushes are the same connected varieties, hence
+  the trace ratio is common to both. It is not necessary to
+  identify the unit numerically.
+
+The geometric Betti group is free of finite rank by
+thm:almost-all-primes and \(\eta\ne0\) by the seven-adic witness.
+The geometric open is homotopy equivalent to a finite graph, so
+its first cohomology with the reduced lattice is the reduction
+of the integral group. Equivalently use the coefficient sequence
+and vanishing in degree two. In the inverse limit the geometric
+class has exact divisibility \(s\).
+
+At every n the geometric invariants of \(T/\ell^n\) vanish.
+Indeed the geometric monodromy element acting as minus identity
+does so on the odd symmetric power. The low-degree sequence
+therefore identifies
+\[
+ H^1(U,T/\ell^n)\simeq
+ H^1(U_{\overline{\mathbf Q}},T/\ell^n)^{G_{\mathbf Q}} .
+\]
+Both outside terms involving geometric degree zero vanish. Taking
+the limit introduces no derived-limit correction in degree one,
+since these degree-zero groups vanish. Fixed vectors commute with
+inverse limits. For specialization to a field the finite groups
+of degree-zero invariants also satisfy the Mittag–Leffler condition.
+The continuous arithmetic class thus restricts to the invariant
+geometric class just computed. Its unique geometric quotient by
+\(\ell^s\) is invariant by torsion-freeness. It lifts uniquely to
+an arithmetic integral class whose product by \(\ell^s\) is the
+original one. This does not require the comparison isomorphism
+itself to carry an arithmetic Galois action. Use invariance in the
+étale lattice and Betti comparison only to measure divisibility.
+
+* The two transports and the fibre index
+:PROPERTIES:
+:ID: org:01a27a3f-362d-7100-b99b-ca74b07940a2
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Restrict to a common deck-stable open of the parameter line
+where both marking constructions and transports apply. Restriction
+to a smaller geometric open is injective in degree one by the
+surjection of fundamental groups. Pull back the divided class
+along \(z\) and \(w=729/z\) separately. On an étale locus each
+map has degree two, so corestriction proves injectivity modulo
+\(\ell\). The direct pushforward along \(\phi_z\) of degree
+three is an isomorphism of the projected lattices since its
+pullback composite on the fivefold multiplies by \(3^5\).
+The reciprocal pushforward along \(\tau_c\) is an isomorphism.
+These are exactly the marking half-traces and transports in
+sym5-fano-family, the cycle definitions and prop:fricke-exchange.
+There is no additional trace factor to insert when a marking
+splits.
+
+The target equation descends through z. The deck involution
+therefore fixes the direct transport and negates the reciprocal
+one by \(c=3u/z\) changing sign. This is a sheaf calculation on
+the common open, independent of any division on fibres. The
+two divided geometric reductions are nonzero in opposite
+eigenspaces, hence independent.
+
+Apply C1555/cofinite.org to these new arithmetic reductions.
+The linear monodromy and its four transvections are unchanged.
+Each nonzero scalar direction has nontrivial geometric cocycle,
+and its translation kernel is full by irreducibility and the
+central minus identity. Thus the Faltings argument uses connected
+degree \(\ell^6\) covers with the same inertia estimate, including
+at seven. It gives simultaneous residual independence and full
+elliptic image off a finite set for this fixed coefficient.
+No nonzero raw reduction at a prime dividing \(m\) is used.
+
+On such a fibre residual invariants vanish, so integral first
+cohomology has no \(\ell\)-torsion. Write \(A',B'\) for the
+divided specializations. A combination of \(A',B'\) divisible
+by \(\ell\) in integral cohomology must have both coefficients
+divisible by \(\ell\), by reducing the relation. Cancellation
+and iteration give saturation and the exact formula
+\[
+ \operatorname{div}_\ell(a\,\mathrm{AJ}(A_u)+b\,\mathrm{AJ}(B_u))
+   =s+\min(v_\ell(a),v_\ell(b))
+\]
+for integral coefficients not both zero. Saturation holds also
+inside the inverse image of the rational finite condition.
+The index of the original span in its saturation is \(\ell^{2s}\).
+
+* Finite conditions including bad coefficient reduction
+:PROPERTIES:
+:ID: org:01a27a3f-362d-7100-b99b-ca7361106963
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Away from \(\ell\) the potential good or Tate computation and
+local duality of sym5-fano-family, lem:away extend with the
+coefficient changed. At the coefficient place first use the
+actual rational projected algebraic cycle on \(X=E_u^5\).
+Its geometric degree-six class vanishes. For a closed support
+Z of codimension at least three, semipurity gives
+\(H_Z^5(\bar X)=0\). Pull back the localization extension in
+degree five for \(X\setminus Z\) by the invariant supported class,
+with twist three. The boundary gives the Abel–Jacobi extension
+up to sign as in C1554/open-complement.org. Smooth-open de Rham
+comparison and closure under subobjects and quotients put its
+symmetric projection in \(H_g^1\). No smooth integral model
+is required for this step.
+
+Write \(V=\mathrm{Sym}^5 V_\ell(E_u)(-2)\). The Weil pairing
+identifies \(V^\vee(1)\) with V. To exclude a fixed crystalline
+period it suffices to restrict to a finite extension L giving
+good or split Tate reduction. The map on crystalline periods
+is injective. Write \(q=\ell^f\) for its residue size. In the
+good case the eigenvalues of \(\varphi^f\) have complex modulus
+\(q^{-1/2}\) in cohomological degree five and twist three.
+In the Tate case use the ordinary semistable description of
+the Tate module extension of the trivial representation by
+\(\mathbf Q_\ell(1)\). Its monodromy is nonzero by the positive
+valuation of the Tate parameter. Equivalently its Kummer class
+is outside the crystalline unit subgroup. On the fifth symmetric
+power monodromy has one Jordan block in characteristic zero.
+Its kernel after twisting is the line from \(\mathbf Q_\ell(3)\),
+with \(\varphi^f\) eigenvalue \(q^{-3}\). Thus no fixed vector
+occurs in either case. The Bloch–Kato dimension formula for
+\(H_g^1/H_f^1\) gives the rational finite condition. Division
+does not affect it. This uses the standard Tate semistable
+comparison, the smooth-open comparison and the dimension
+formula, without a new primary-source audit here.
+
+At bad reduction keep the integral condition defined by inverse
+image from rational cohomology. The conclusion does not imply
+that V or its extension is crystalline. The crystalline-lattice
+conclusion at the end of C1554/coefficient-geometry.org is for
+good reduction only. This distinction matters if the result is
+fed to a later argument requiring good reduction.
+
+At 17 both 3 and 5 are nonsquares. For any primitive pair
+\((a,b)\), vanishing of \(a^2-5b^2\), \(5a^2-729b^2\) or
+\(a^2-27b^2\) modulo 17 would make 5 or 3 a square or force
+both entries to vanish. Since 17 also avoids 2, 3 and 11,
+the scaled model in sym5-fano-family, lem:local has unit
+discriminant at 17. This includes denominators divisible by 17.
+Hence this fixed coefficient supplies good reduction for every
+rational fibre and the normalized nonzero classes and full
+image outside a finite ineffective set.

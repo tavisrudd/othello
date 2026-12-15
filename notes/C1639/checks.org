@@ -1,0 +1,42 @@
+#+title: C1639 · Arithmetic division and odd periods, review decisions
+#+date: 2026-12-15
+
+* Arithmetic content
+:PROPERTIES:
+:ID: org:01a27a3f-3645-7464-a277-f594a312abb4
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Accept [[file:divide-check.org][the directed check]] of [[file:division.org][division before specialization]].
+Normalize m to be positive and coprime to 30. Multiplication by
+\(m/\ell^{v_\ell(m)}\) is an automorphism of the lattice.
+Thus a single common denominator m works for all primes in the
+statement. For each prescribed finite list there is a single
+cofinite set of rational fibres where the conclusions hold at
+every prime on the list. The finite set deleted can depend on
+the list. Use the inverse image of the rational local condition
+throughout, with crystallinity only in the good case.
+
+* Quadratic periods
+:PROPERTIES:
+:ID: org:01a27a3f-3645-7464-a277-f593835aa513
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Keep [[file:sol-two.org][Sol's dyadic test]] as a sufficient test and obstruction.
+In the inverse-transpose map the determinant ratio of w away
+from q contributes \(M^{-1}\) to the label. At q the two
+blocks of m contribute \(-q^6\), whose unit is minus one.
+The central real direction has been quotiented out before
+taking the dimension \(6+6-1\). Level intersection must precede
+the evaluation of the base period too. These checks support
+the inversion and orientation rules.
+
+Only the parity formula in the box and the calculation modulo
+four are needed for the decision. The appendix on higher
+valuations is exploratory and unused. No integral period or
+nonzero fixed mass has been computed. In particular this
+cannot supply the missing imaginary twist from the base
+period alone. In the abstract example with t and its reflection
+one may order the two fixed masses with the square first,
+so their signed difference is \(2b\).

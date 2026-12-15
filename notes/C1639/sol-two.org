@@ -1,0 +1,272 @@
+#+title: C1639 · The first dyadic obstruction and a finite odd-twist test
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27a3f-3639-756c-8cd3-fce92bab8a3d
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+For q an odd good prime the scalar C₃ of C1639/sol-local.org is
+always even. For q congruent to 3 modulo 4, its valuation is
+exactly one if and only if the elliptic trace is odd. Thus the
+large-prime unit argument of C1639/tame.org cannot be applied at 2.
+There is a test one digit deeper. Under the stated period inputs,
+a nonzero mod-two evaluation against *one determinant fibre and
+the old total cycle* suffices to certify a nonzero odd quadratic
+twist. A mixed real class can be essential. The Hecke scalar,
+reflection, Fricke action and integrality by themselves do not
+force this test to pass. No new numerical nonvanishing is claimed.
+
+* The scalar and the auxiliary prime
+:PROPERTIES:
+:ID: org:01a27a3f-3639-756c-8cd3-fce8e3d291d0
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Write a for the elliptic trace and q for the residue size. With
+unitary roots and unnormalized minuscule operators, substitution
+of the six degree-five monomials gives
+\[
+\begin{aligned}
+ \lambda_1&=a(a^2-q)(a^2-3q),\\
+ \lambda_2&=a^8-7qa^6+16q^2a^4-13q^3a^2+3q^4,\\
+ \lambda_3&=a(a^2-3q)(a^2-2q)(a^4-3qa^2+q^2),\\
+ C_3&=\lambda_3-2\lambda_2+2\lambda_1-2
+       -(q-1)^2(\lambda_1-2(q^2+q+1)).
+\end{aligned}
+\]
+For example the second and third exterior powers of the fifth
+power on determinant-one parameters have symmetric degrees
+8,4,0 and 9,5,3 respectively, by listing weights. For odd a the
+first two eigenvalues are zero modulo eight, the third is
+\(a(5+q)\) modulo eight. Hence \(C_3\equiv2\bmod4\) for
+q congruent to 3 modulo 4 and is divisible by four otherwise.
+For even a one has \(8\mid C_3\), and \(16\mid C_3\) for
+q congruent to 3 modulo 4. The appendix resolves higher ties.
+
+Let M be the symmetric-fifth conductor and assume the rational
+sign positive. For q congruent to 3 modulo 4 away from 2M the
+quadratic character χ modulo q has discriminant −q and the
+twisted sign is \((-M/q)\) by C1555/signs.org. Require this
+symbol to be positive and exclude the Selmer coefficient.
+A valuation-one choice exists off any finite set exactly when
+
+- the mod-two elliptic image contains a three-cycle,
+- M is nonsquare, and
+- the elliptic discriminant squareclass is neither −1 nor M.
+
+Indeed an odd trace is a three-cycle on the nonzero two-torsion,
+hence acts trivially on the discriminant square root. We need
+the action negative on both i and √M. A cyclic cubic division
+field has trivial quadratic intersection. For image S₃ the only
+possible intersection with the biquadratic field is the
+discriminant subfield. The two prescribed actions agree there
+exactly under the displayed conditions. Chebotarev then gives
+positive prime density.
+
+In the reciprocal seed neighborhoods at 2,3,5,11, the parity
+of conductor and discriminant valuations agree at these primes
+by C1554/analytic-inputs.org, lines 35–81 and local stability.
+Outside them their parities agree by the D,N,P calculation in
+C1555/sign-progressions.org. Thus with negative discriminant
+the squareclass of M is minus the discriminant class. With
+positive discriminant the valuation-one choice fails.
+
+* Finite cycles and two involutions
+:PROPERTIES:
+:ID: org:01a27a3f-3639-756c-8cd3-fce704bcb869
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Use exactly the period hypotheses of C1639/tame.org and its
+shalika.org, including the proper integral cycles, the FJ identity
+and archimedean test at j=0, here allowing both real signs.
+See [[https://arxiv.org/pdf/1802.10064][DJR]] (57)–(58), 4.3 and (75)–(76).
+Only use classes whose nonzero χ-period implies nonzero central
+value, for example linear combinations of the two cohomological
+tests for Π with spherical vector at q. No integral projector
+onto the Π-part is assumed.
+
+Put \(x_q=u(I_3/q)\), trivial elsewhere. Write P₀ for the base
+total and a_t for the total at x over the determinant-ratio label
+\[
+ t=\operatorname{sgn}(\xi_\infty)\,\xi_q
+                     \prod_p p^{-v_p(\xi_p)}\bmod q,
+ \qquad \xi=\det h_1/\det h_2 .
+\]
+This is invariant under rational scalings and under the full
+intersection level at x, whose blocks coincide modulo q there.
+Use the integral oriented cycles themselves, without dividing by
+any component count. By the local formula and Haar comparison,
+\[
+        \sum_t a_t=C_3P_0,\qquad P_\chi=\sum_t\chi(t)a_t .
+\]
+The first identity is linear even when P₀ vanishes. Right
+reflection R by diag(−I₃,I₃) at the real place preserves the
+orientation on the block symmetric space and negates t.
+Consequently the positive eigenclass has identically zero
+odd period and the negative eigenclass has zero base period.
+
+One implementation of inversion uses \(\iota(g)={}^tg^{-1}\).
+Put \(w_p=\operatorname{diag}(p^{v_p(M)}I_5,1)\) at finite p
+and let w be trivial at infinity. Use the map
+\(J(g)=\iota(g)w\). It squares to the identity. Intersect the
+fixed level C with \(w^{-1}\iota(C)w\) first, preserving its
+q-component. Use the new integral cycles for both sides. At q
+put \(m_q=\operatorname{diag}(qI_3,-q^{-1}I_3)\). Then
+\[
+ (x_q^\iota)^{-1}m_qx_q=
+       \begin{pmatrix}qI_3&I_3\\ I_3&0\end{pmatrix}\in K_q.
+\]
+With m equal to w elsewhere, J on the translated cycles is
+induced by \(h\mapsto\iota(h)m\). The label becomes c/t with
+\(c=-M^{-1}\bmod q\). Inversion on the real symmetric tangent
+acts by minus identity in dimension eleven. Thus
+\[
+   a_t(J^*\Omega)=-a_{c/t}(\Omega),\qquad
+   P_0(J^*\Omega)=-P_0(\Omega).
+\]
+In particular one can include J-pullbacks of the original tests
+in the period-valid space. When χ(c)=1 the J-negative part
+retains the odd period over characteristic zero. Dividing by two
+in this projection cannot be assumed integral.
+
+* Certificate and its precise limit
+:PROPERTIES:
+:ID: org:01a27a3f-3639-756c-8cd3-fce67c569610
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Take values in a common integral period lattice, or pair actual
+integral classes with integral cycles. Explicitly one may apply a
+single additive functional on the period span taking the finitely
+many evaluations to 2-adic integers. Certifying that normalization
+is part of the test. The following identities also hold in the
+abelian group generated by the evaluations, modulo twice that
+group. For a J-negative class, \(a_t=a_{c/t}\). If χ(c)=−1 the
+two χ-classes are exchanged and Pχ vanishes. Suppose χ(c)=1.
+Since q is 3 modulo 4, the two roots of c have opposite χ.
+Write τ₋ for the unique nonsquare one. Then
+\[
+ \boxed{\quad P_\chi/2
+     =(C_3/2)P_0-\sum_{\chi(t)=-1}a_t
+     \equiv (C_3/2)P_0-a_{\tau_-}\pmod2.\quad}
+\]
+Only the congruence uses inversion. For it, even invariance of
+the class modulo two under J suffices, provided the component
+pairings are integral on the lattice in question. A nonzero
+right side certifies the quadratic nonzero. This is a finite
+Hecke-subspace and integral homology test once a valid class
+is supplied. One can pair a mod-two reduction with the two
+specified cycles. One must establish characteristic-zero
+membership in the period-valid space before reducing.
+
+For 176c2 take q=3. In the model of C1554/analytic-inputs.org
+the −1 twist has cubic \(x^3+x^2-77x-289\), with residues
+2,2,1 at 0,1,2. It has three points, so the original trace
+is −1. Thus \((\lambda_1,\lambda_2,\lambda_3)=(-16,16,-40)\)
+and C₃=62. Here c=1 and the test is simply \(P_0-a_2\) modulo
+two, with a₂ the nonsquare component. There are no other terms
+even in the exact formula \(P_\chi/2=31P_0-a_2\).
+At this prime no J symmetry is required. More generally, every
+fibre retaining the same reduction at 3 uses this same test.
+The two summands are the old total and the new nonsquare total
+for that fibre. Their actual values are not inherited from the
+seed. In particular the elliptic reduction data alone do not
+certify the test.
+
+On an integral J-negative lattice L stable under R the certificate
+factors through
+\[
+ L/(2L+L^{R=+})\simeq (1-R)L/2(1-R)L .
+\]
+Indeed Pχ is even on L and annihilates the positive eigenspace.
+If R exchanges a basis of a rank-two lattice, both pure eigenlines
+die in this quotient. A mixed generator can detect variation
+invisible on either pure line. Over the 2-adic integers a nonzero
+test on Ω then gives valuation two on \((1-R)\Omega\).
+Likewise, if integral positive and negative classes differ by
+twice an integral class, the positive base period is already
+even. Halving the translated positive total cannot by itself
+give a unit in that situation.
+
+There is no automatic parity for the fixed coordinate from these
+identities. In an abstract rank-two lattice take a mixed generator
+and its reflection. Set the two fixed masses of the generator
+to \((C_3/2)P_0\pm b\), the others to zero, and exchange the
+two masses on its reflection. Take J to act by minus identity.
+This satisfies the total, orientation and inversion equations
+for every integral b, with Pχ=2b on the generator. In particular
+both a primitive variation and complete cancellation are possible
+for these equations. This is no assertion about the actual
+automorphic component evaluations.
+
+* Appendix · exact valuations including ties
+:PROPERTIES:
+:ID: org:01a27a3f-3639-756c-8cd3-fce5e39a344b
+:ADDED: [2026-12-15 Tue 08:08]
+:END:
+
+Let v denote v₂, with v(0)=∞, and F(a,q)=C₃. These formulas
+reduce tied cases to distances to *simple* dyadic roots. For an
+actual integral pair one can always evaluate F directly.
+
+For a odd,
+\[
+  F(a,1)=(a-2)^3(a+1)^2(a^2+a-1)^2,\qquad
+  \partial_qF(a,1)\equiv1\pmod2.
+\]
+There is a unique odd dyadic root Q_a of F(a,−), and
+\(v(F(a,q))=v(q-Q_a)\). This is the smaller of v(q−1) and
+2v(a+1) unless tied, since v(Q_a−1)=2v(a+1).
+
+For a even put A=a−2, U=q−1 and t=v(U). Expanding the displayed
+scalar gives
+\[
+ F=B_0 A^3+B_1 A^2U+B_2 AU^2+B_3U^3+B_4U^4,
+\]
+where \(B_i\) are integral polynomials in a. Indeed the coefficients
+of U and U² are respectively
+\[
+\begin{aligned}
+ &-8a^7+14a^6+44a^5-64a^4-77a^3+78a^2+36a-24,\\
+ &21a^5-32a^4-65a^3+78a^2+39a-30.
+\end{aligned}
+\]
+They are divisible by A² and A respectively. The last two B's
+are \(-19a^3+26a^2+18a-18\) and \(3a-4\). Thus B₀,B₂ are odd,
+B₁,B₄ even and v(B₃)=1.
+
+- If v(A)<t the valuation is 3v(A).
+- Otherwise put z=A/U and R(z)=F(2+Uz,q)/U³. This polynomial
+  reduces to \(z(z+1)^2\). For even z the valuation of F is
+  \(3t+v(z-z_0)\) at the unique even root z₀ of R, with v(z₀)=1.
+- For odd z and q congruent to 1 modulo 4 the valuation is 3t+1.
+  Indeed R is constant modulo four on odd inputs by its derivative
+  there, and \(R(1)=q^3(q+1)(q^2+q+1)\).
+
+In the remaining case q is 3 modulo 4 and a=4x. Write
+\[
+ T(x)=F(4x,q)/32=c+bx+13q^3x^2+2x^3V(x),
+ \quad c=-q(q+1)(2q^2-q+1)/16,\quad b=3q^2(q+1)^2/8
+\]
+with V integral, by direct expansion. Put l=v(q+1). For odd x
+the valuation of F is five. For even x add five to v(T) below.
+
+- If l=2 then v(b)=1 and \(T(x)\equiv c\pmod8\) on even x,
+  since the linear and quadratic terms sum to a multiple of eight.
+  If v(c)<3 use v(c). Otherwise take j=0 or 2 congruent to x
+  modulo four. The polynomial \(T(j+4y)/8\) reduces to a linear
+  polynomial of odd slope, from v(T′(j))=1. With its unique
+  dyadic root y₀ one has \(v(T)=3+v((x-j)/4-y_0)\).
+- If l≥3 put k=l−2. Then v(c)=k and v(b)=2k+1. Use
+  \(v(T)=\min(k,2v(x))\) unless tied. In the tie put d=v(x)
+  and \(G(y)=T(2^d y)/2^{2d}\). This is constant modulo eight
+  on odd y and its derivative has valuation one there. Indeed
+  its quadratic coefficient is odd, the linear coefficient is
+  divisible by sixteen and all higher coefficients by four.
+  If v(G(1))<3 use \(v(T)=2d+v(G(1))\). Otherwise take j=1
+  or 3 congruent to \(x/2^d\) modulo four. The polynomial
+  \(G(j+4w)/8\) again has odd linear reduction. At its unique
+  dyadic root w₀ the answer is
+  \(v(T)=2d+3+v((x/2^d-j)/4-w_0)\).
