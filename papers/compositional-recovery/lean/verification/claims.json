@@ -165,6 +165,18 @@
       "statement_digest": "a3ede3aadea800322403bce64709955973bfb273f5a4de9cdb14082eb3d6cb3e"
     },
     {
+      "id": "plane-test",
+      "manuscript_label": "prop:plane-test",
+      "status": "absent",
+      "statement": "For every q two problems agree on both thresholds on all dual lines and through length three, but have equation costs min(6,m) and min(6,m+1) and operational costs m and m+1 on dimension-two duals of length m+1 for every 3 <= m <= q+1. The first cost at m=q+1 meets the rank reduction bound with no rank-one optimum.",
+      "terminals": [],
+      "objects": "Two projective column sets each missing one point, a common target plane, and outer dual tests.",
+      "hypotheses": "Extension degree three, target dimension two, helper bases outside the target plane, fixed leaf boundary and nonzero outer projection.",
+      "conclusion": "For every q two problems agree on both thresholds on all dual lines and through length three, but have equation costs min(6,m) and min(6,m+1) and operational costs m and m+1 on dimension-two duals of length m+1 for every 3 <= m <= q+1. The first cost at m=q+1 meets the rank reduction bound with no rank-one optimum.",
+      "cautions": "Human proof only. Sharp for the cost bound in the rank reduction argument. No assertion of optimal general test length.",
+      "statement_digest": "1a174ebb4eb9f727aef27a82bd36e9cef1d55d8ca2342f6288e005d98646e9d3"
+    },
+    {
       "id": "all-rank-bottleneck",
       "manuscript_label": "cor:all-rank-bottleneck",
       "status": "absent",

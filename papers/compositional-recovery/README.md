@@ -65,7 +65,9 @@ are detected at length at most max(2,r+1) and dual dimension at most min(t,r).
 Exact comparisons also need only finitely many contexts, even for the first
 external minimal repair, whose cost can grow without bound. The proof
 reduces large optimal repairs to one outer label direction, then repeats
-each available column direction to test its cost. The original leaf
+each available column direction to test its cost. Two problems with the
+same target plane agree on both thresholds on every dual line yet differ
+on both in a four-block test of dual dimension two. The original leaf
 boundary and target normalization stay fixed throughout.
 
 ## Visual companion
