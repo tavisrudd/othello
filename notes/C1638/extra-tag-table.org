@@ -563,3 +563,20 @@ For \(t>1\), \(q^t-1>t(q-1)\), so even on this chart there is a
 strict gap between containment and rank readings. This does not
 settle the optimum for general rank readings. See [[file:audit-decisions.org][the decision audit]]
 and the parallel [[file:audit-subspace.org][subspace audit]].
+
+** A separate convention for an empty request
+:PROPERTIES:
+:ID: org:01a27a39-428a-75b1-a0a3-b6925f10898b
+:ADDED: [2026-12-15 Tue 08:01]
+:END:
+Suppose the possibilities are the admissible \(t\)-spaces above and
+one additional symbol for no request. A reply means that a request
+exists and is contained in \(U\). The symbol always gives a negative.
+The exact depth becomes \(D_j+1\). Follow the same path among
+\(t\)-spaces alone. The negatives must still number at least \(D_j\),
+and some affirmative is needed to exclude the additional symbol.
+Conversely run the original tree, then if every reply was negative
+test containment in the candidate itself. If the transcript ever
+becomes impossible, return the symbol immediately. For \(t=1,j=0\)
+this is Huang's zero-or-line result at permitted widths up to \(R-1\).
+For larger \(t\) it concerns only this binary convention.

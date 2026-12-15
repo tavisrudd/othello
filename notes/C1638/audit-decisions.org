@@ -1,0 +1,113 @@
+#+title: C1638 · Literature boundary for the two extensions
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a39-f5da-7658-a77d-1b47ffeaaaa1
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+Zero of five external works at full text. Three partial primary
+readings and two historical references through secondary sources.
+Two PDFs for the first paper. The [[file:audit-subspace.org][parallel audit]] has its own
+counts and overlaps this one. Use its rows for the other chart and
+endpoint comparisons. The earlier [[file:audit-inverse.org][inverse audit]] supplies O and K
+for scalar orbits and reconstruction, L for the port comparison,
+and the source rows for the lift specializations. No graph closure,
+priority clearance or conclusion about intervening versions.
+
+* Sources and passages
+:PROPERTIES:
+:ID: org:01a27a39-f5da-7658-a77d-1b461a146356
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+- HPT · partial · Tamás Héger, Balázs Patkós and Marcella Takáts,
+  Search Problems in Vector Spaces, [[https://arxiv.org/abs/1309.6731v2][arXiv:1309.6731]] v2, PDF
+  76baa0cadd512619acfb28109ae8a75204779b9b4060698fc1f4c50806b7766c.
+  Abstract, Theorems 1.1 and 1.3 statements and part of the
+  constructive proof (cache text lines 12–24, 116–137, 308–338).
+  Also the [[https://users.renyi.hu/~patkos/qsearchrevisedpublic.pdf][author copy]] dated 30 January 2014 under key
+  10.1007/s10623-014-9941-9, PDF
+  84011519fa05c603f25d369c1dde800e52cdeaf6faff54fc9e017e1741da0cb6,
+  Theorem 1.3 and first algorithm, text lines 112–119, 276–294.
+  Crossref title lookup for Search problems in vector spaces returned
+  two metadata rows as requested. Exact title used for DOI only.
+  No verification of the publisher's typeset version.
+- BBDM · partial · Anurag Bishnoi, Simona Boyadzhiyska, Shagnik
+  Das and Tamás Mészáros, Subspace coverings with multiplicities,
+  [[https://arxiv.org/abs/2101.11947][arXiv:2101.11947]], PDF dated 29 January 2021,
+  634c8dad1bb603f942dfebb5162ce2a8d9f40872d361682d4246768ed7cb5b36.
+  Opening historical account of the finite-field covering bound,
+  layout text lines 68–81 and references 7 and 14.
+- J · secondary only · R. E. Jamison, Covering finite fields with
+  cosets of subspaces, via BBDM (partial, introduction and [14]).
+  The case of hyperplanes covering all points except zero suffices.
+- BS · secondary only · A. E. Brouwer and A. Schrijver, The blocking
+  number of an affine space, via BBDM (partial, introduction and [7])
+  and H (partial, §4 and [3]). We reproduce the elementary degree
+  argument. No assertion about the form of either original proof.
+- H · partial · Wanhong Huang, Boundary Probes and the Reconstruction
+  of Microscopic Relations, [[https://huang-wanhong.com/2026/12/14/boundary-probes-and-the-reconstruction-of-microscopic-relations/][author page]] dated 14 December 2026
+  (indexed excerpt, direct web open failed), cached PDF under
+  10.17613/4T16X-DAS53,
+  e18e8e9070c9a5a3ae79afd6ccdc59350e6b5d140d77ca209dc2bb972398af74.
+  Abstract, §3 opening, §4 Theorem 4, covering and information
+  bounds, line argument and conclusion, §4.3 algorithm, §5 opening,
+  references 2–3. Cache text 1–16, 143–171, 189–235, 260–312,
+  751–754. No reliance on the reported enumeration.
+
+* Claim and proof ledger
+:PROPERTIES:
+:ID: org:01a27a39-f5da-7658-a77d-1b45f8922aff
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+- A. The field of multipliers is imported (O). The local deductions
+  in [[file:extra-dichotomy.org][the price criterion]] use the MDS condition twice, once to build
+  an experiment and once as a necessity for beating the one-direction
+  cost. Taking a transversal in codimension two attains the orbit
+  upper bound with common helpers. This is a claim about the stated
+  repair model. Q37 has too little relevant coverage for a general
+  absence claim. No claim of a new MDS bound or orbit theorem.
+- B. HPT gives the upper bound and the Desarguesian plane value.
+  H already gives exactness in all dimensions for one line, including
+  the additional decision for the empty symbol. The negative path
+  and affine blocking step already occur there. Give H direct credit.
+  The extension proved [[file:extra-tag-table.org][here]] uses one affine blocking problem per
+  quotient direction. Prescribing a partial information set changes
+  exactly the directions in its image. This gives a theorem for
+  arbitrary target dimension, with both of H's line counts as
+  special cases. The chart alone is a covering argument of the
+  classical type in BBDM. See also the parallel audit for the
+  direct decision-tree precedent. The exact count applies to
+  containment. H's arbitrary intersection dimensions can be cheaper.
+- Bounded extraction on the line overlap. H cites HPT and BS and
+  explicitly distinguishes higher dimensions at the end of §4.2.
+  Q31–33 screen the HPT trail, without a complete citing set for H.
+  Two checks suffice. Splitting by quotient direction gives the
+  exact higher-dimensional containment theorem. Replacing a basis
+  coordinate as in H §4.3 gives a strict separation on a supplied
+  chart for \(t>1\), ruling out the same formula for unrestricted
+  rank measurements. Retire the standalone line claim. No new card.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27a39-f5da-7658-a77d-1b44506abb70
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+15 December 2026, web search, medium responses. Counts are returned
+blocks followed by first lines inspected, including duplicates and
+snippet headings. Inspect the first ten or all if fewer. Promote a
+direct match to subspace containment, affine blocking or the repair
+price question, and follow explicit historical sources from those
+matches. Q33's second result was promoted on its indexed prose and
+parallel PDF check. Uninspected tails support no inference.
+- Q28 (19/10) adaptive query complexity finding unknown vector affine subspace queries finite field covering hyperplanes Jamison Brouwer Schrijver equality search
+- Q29 (24/10) Alon Furedi hyperplane coverings all but one finite grid proof arxiv finite field sharp polynomial
+- Q30 (25/10) finite field search points adaptive yes no subspace queries projective space q analog search problem point hyperplanes
+- Q31 (17/10) "Search problems in vector spaces" adaptive lower bound Jamison "Patkós" exact queries 2025 projective
+- Q32 (15/10) projective space "adaptive" search subspaces A(n,q) Patkos sharp Jamison cover q−1 hyperplanes 2026 Bishnoi
+- Q33 (4/4) "adaptive search" finite projective spaces number queries "Héger" sharp finding point vector space lower bound subspace
+- Q34 (3/3) Jamison Brouwer Schrijver affine hyperplane blocking set size n(q-1)+1 polynomial proof site:arxiv.org
+- Q35 (22/10) finite projective "blocking sets" unique free flat tangent subspace partial blocking set exceptional t-space affine bound q Jamison
+- Q36 (22/10) learning linear subspaces membership queries finite field deterministic query complexity hidden subgroup rank k optimal additive groups
+- Q37 (11/10) reconstruction "orbit codes" "repair" scalar stabilizer MDS "concatenated" finite subspaces price linear codes
+- Q38 (3/3) site:arxiv.org projective Grassmannian "blocking" all but one subspace one exceptional subspace affine blocking number Jamison partial blocking
