@@ -3,3 +3,4 @@ import Sym5FanoSelmer.DetectorRows
 import Sym5FanoSelmer.IntegralPair
 import Sym5FanoSelmer.UnitKernel
 import Sym5FanoSelmer.RationalSeparation
+import Sym5FanoSelmer.SevenAdic

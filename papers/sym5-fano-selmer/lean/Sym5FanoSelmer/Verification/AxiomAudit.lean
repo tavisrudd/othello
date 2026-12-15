@@ -60,3 +60,9 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms Sym5FanoSelmer.RationalSeparation.boundary_example
 #print axioms Sym5FanoSelmer.RationalSeparation.endpoint_bounds
 #print axioms Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure
+#print axioms Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds
+
+#print axioms Sym5FanoSelmer.SevenAdic.Reduction
+#print axioms Sym5FanoSelmer.SevenAdic.residueScalars
+#print axioms Sym5FanoSelmer.SevenAdic.finrank_reduction
+#print axioms Sym5FanoSelmer.SevenAdic.basis_of_reduction

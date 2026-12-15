@@ -8,8 +8,8 @@ import Mathlib.Algebra.Field.ZMod
 The residue tensor of a module over the seven-adic integers carries
 scalars from the field of seven elements via the inverse of the residue
 field isomorphism. This identifies the scalar convention for the detector
-rows with the one in the local basis criterion. The module and the two
-elements are arbitrary.
+rows with the one in the local basis criterion. Scalar transport applies to any
+module. The basis criterion assumes that the module is finite free.
 -/
 
 namespace Sym5FanoSelmer.SevenAdic
@@ -31,7 +31,7 @@ noncomputable abbrev residueScalars : Module (ZMod 7) (Reduction S) :=
 
 attribute [local instance] residueScalars
 
-/-- The dimension of the residue tensor is independent of which of the
+/-- The finrank of the residue tensor is independent of which of the
 two isomorphic fields is used for scalars. -/
 theorem finrank_reduction :
     Module.finrank κ (Reduction S) = Module.finrank (ZMod 7) (Reduction S) := by
@@ -45,7 +45,8 @@ theorem finrank_reduction :
 
 variable {S} [Module.Finite ℤ_[7] S] [Module.Free ℤ_[7] S]
 
-/-- If the reductions of the specified elements are independent over
+/-- In a finite free seven-adic module, if the reductions of the two
+specified elements are independent over
 the field of seven elements and their ambient dimension is at most
 two, the elements form an ordered basis over the seven-adic integers. -/
 theorem basis_of_reduction (v : Fin 2 → S)
