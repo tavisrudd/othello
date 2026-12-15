@@ -132,3 +132,30 @@ make update-pdf and make check passed, warning free. Inspected pp. 43–46
 and compared the two protected tails bytewise with 02515a3c9, already
 checked against the standard. Export plan and audit have 67 files and
 zero findings. No change to the visual companion.
+
+The intermediate local sync of c5b2f6ec0 gave cdd38c5, v0.8.0, clean
+make check and exporter verification, 67 bytewise matches, 70 tracked.
+Content dc20a2e6f1a9ee863341aba93e67506337e6cd79ebed121e1d30b7fe3f130afd,
+PDF a198ed43b4d2590737c94576fc1491de9ab5748abaad5c4b8dc84a9afa301844.
+
+* Exact rank requirement d05f4a72d
+:PROPERTIES:
+:ID: org:01a2792c-fd33-758f-acfc-34b8d8b860db
+:ADDED: [2026-12-15 Tue 03:08]
+:END:
+Same sharpness question, same reader. Generalized the plane example
+in place to every target dimension at least two. The proof deletes
+p−1 active blocks and uses independence over the extension field in the
+equality case. Retained the plane family including its longer tests.
+Sol checked the argument and Astra checked the final statement,
+claims row and proof in directed review. Clarified that the construction
+for the last equation term costs at most that term, since local
+coefficients can cancel. Also explained spanning after a point deletion.
+
+Human proof. Only the relevant row and the A.4 dependency changed.
+Both candidate and final make update-pdf and make check passed, still
+46 pages warning free, 33 claim rows and four existing Lean terminals.
+Inspected the appendix and references. Protected tails match 02515a3c9.
+The two summary descriptions still hold. No change to the abstract,
+visual guide or verification boundary. No claim about minimum length
+in general beyond the separating family.
