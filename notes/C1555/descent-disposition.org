@@ -1,0 +1,170 @@
+#+title: C1555 · Two transfers on the hyperbolic group
+#+date: 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27a19-692d-74c4-934a-85074432e458
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+Use [[file:../C1554/hyperbolic-descent.org][the hyperbolic descent]] with the following specifications
+in the reduced direct argument. The outputs are asymmetric.
+
+1. From \(\Pi_0^\vee\) we obtain one cuspidal \(\sigma_0\)
+   with the prescribed pair of holomorphic discrete series
+   and the full unramified system outside one fixed finite set.
+   There is no prescription on the exceptional unitary members.
+2. For the constructed cusp form \(\tau=\overline{\sigma_1}\)
+   we obtain a single cuspidal GL transfer \(\Xi\), with the
+   indicated infinity types and both prescribed inert local
+   parameters. Keep the local tempered character identities.
+
+This replaces the *applications* of global unitary packet
+classification to these two representations. It retains
+Labesse's trace comparison, local LLC and twisted transfer,
+GL classification and compatibility, and the vanishing
+and archimedean results used below. It does not prove a
+statement about every transitive dependency of those results.
+
+* Identify the entire spherical system
+:PROPERTIES:
+:ID: org:01a27a19-692d-74c4-934a-8506c35a9108
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+Adopt [[file:descent-transfer.org][Sol's finite-place argument]]. In
+[[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse 5.1, proof on pp. 41–42]], keep the chosen principal
+twisted functions at the bad places, using 4.1, 4.9 and
+4.12. Take an involution-stable compact open with nonzero
+fixed vectors, using the intersection with its transform.
+On this finite-dimensional space realize the inverse
+intertwiner by a Hecke operator. Its twisted trace is the
+positive dimension. Match separately for proper data.
+At infinity normalize the chosen pseudocoefficients to
+trace one. The principal real Lefschetz trace is nonzero.
+
+Fix all exceptional places including ramification of the
+transfer twists. For 176c2 include 2 and 11, keeping 13
+and 29 among the good variables. For the second fibre
+include 2, 3 and the multiplicative 29 and all other bad
+places, keeping 89 and the new \(q_*\) of [[file:endpoint.org][the endpoint test]]
+among the good variables. In each case retain the completely
+split generic prime \(P\). In the family take the same
+precautions per fibre. Good-place separation is in
+characteristic zero.
+
+Interpolate in the spherical *GL* algebra against the
+cuspidal list, then transfer. At a split place either
+factor can vary. At an inert place write the reciprocal
+pairs as \((x_i,x_i^{-1})\), \(y_i=x_i+x_i^{-1}\).
+The first three elementary symmetric functions on all
+six roots are
+\[
+ e_1(y),\qquad e_2(y)+3,\qquad e_3(y)+2e_1(y).
+\]
+They recover the unordered triple of reciprocal pairs.
+This proves that agreement determines the relative spherical
+character even with collisions. Define agreement at all
+places outside the chosen set. For a finite list of
+competitors only finitely many separating variables are
+needed. A hyperspecial unit alone at an excluded place
+would give no such prescribed eigenvalue.
+
+Use the proof of 5.3 and the first separation on p. 45
+with the fixed lifts just described. The proper lists
+are twisted sums or strings and cannot agree with the
+cuspidal list. The nonzero twisted trace forces at least
+one actual discrete contributor. The sign condition is
+unnecessary in this direction. As in the source argument,
+tempered split support excludes a residual real exponent.
+Do not apply the extra hypotheses or finite uniqueness
+argument of 5.4–5.
+
+* Ordinary cohomology on the source
+:PROPERTIES:
+:ID: org:01a27a19-692d-74c4-934a-850578425f0a
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+Adopt [[file:descent-real.org][Terra's real and level check]]. For the hyperbolic
+PEL product the auxiliary imaginary quadratic line has
+field \(D\) and the product has reflex field \(D\).
+The two balanced signatures contribute no further reflex
+condition. This is distinct from the later asymmetric
+models over \(F\). Only geometric cohomology enters here.
+
+For [[https://arxiv.org/pdf/2309.08705v6][Hamann–Lee 1.8, Table (1)]], \(P>2\) splits completely.
+The common-similitude presentation has three split blocks
+of sizes \(6,6,1\), field degrees one and \(s(G)=0\).
+Use maximal orders and self-dual lattices at \(P\).
+A diagonal element of determinant one with first entry
+of order \(\ell-1\) gives \(P\equiv1\bmod\ell\) by
+Chebotarev over the normal closure. Both rank-six factors
+have distinct exponents \(\pm1,\pm3,\pm5\bmod(\ell-1)\).
+This tests every coroot, and the extra torus adds none.
+The adjoint is simple over \(\mathbf Q\) and dimension
+18 gives Assumption 1.15 by Remark 1.16. Use ordinary
+cohomology in 5.2, hence vanishing *below* degree 18.
+Reduce at the residual spherical character at \(P\) and
+use Nakayama as in the linked check.
+
+By the proof of [[https://arxiv.org/pdf/2106.09313#page=7][Dalal 2.2.1]] a contributing unitary
+representation is cohomological. The bottom cuspidal
+degree is at most \(9+9\) and strictly smaller unless
+both factors are discrete series. Its injection into
+ordinary cohomology rules out the smaller degrees.
+The tempered traces now isolate the desired real pair.
+
+* The transfer in the opposite direction
+:PROPERTIES:
+:ID: org:01a27a19-692d-74c4-934a-850469fa439b
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+For \(\tau\) the cross gap is two. In Dalal's proof
+it is the set of roots pairing to one that must contain
+no noncompact root. Brackets within the two compact
+blocks remain there. Thus the auxiliary pseudocoefficients
+already isolate the real tuple and give Labesse's sign
+condition. Use 5.3 and supercuspidality at the split
+place \(t\) to get one cuspidal GL block.
+
+Prefer the second separated identity with the two compact
+type idempotents to the support terminology of 5.9.
+Finite projector traces are nonnegative and positive
+on the chosen representation. Hence both prescribed
+twisted traces are nonzero. Use the coefficient prime
+\(\ell\ne q_*\), with \(\varepsilon(h)=|h|\) on local
+Weil elements in the geometric reciprocity convention.
+In particular take 29 at 13. Use the pairing and
+semisimplification of the *extended* Frobenius in
+[[file:../C1554/hyperbolic-descent.org][the local sign calculation]], then the principal
+tempered identity in Mok 3.2.1 and the compact
+induction in [[file:../C1554/whittaker-type.org][the type argument]]. These yield the
+specified \(B\otimes\mu\) at both auxiliary places.
+
+* Review record
+:PROPERTIES:
+:ID: org:01a27a19-692d-74c4-934a-850345603704
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+[[file:descent-referee.org][Fresh Astra's cold journal report]] recommends acceptance
+after minor revision under the inputs. The specifications
+above incorporate both major and all minor comments.
+The input was the proof in =hyperbolic-descent.org= at
+=3c51178b7= without the review framing or last discussion.
+The referee received the fields, seed GL and residual
+assumptions and the prescribed auxiliary types. The
+referee was asked for scope, significance, correctness,
+organization, major and minor comments and a reasoned
+recommendation. The separate directed checks covered
+the two fibres. No report reviewed the whole family
+assembly or the later endpoint repair.
+
+SHA-256 before Org stamping
+
+- Input =a08a0122c3203a01eb84d5ee4503d5a2650c85366536c4345eb463ad7554c72f=
+- Cold report =84e381ab437853ccabdc94fdfa4601355977dad1e7b88d588d4924cbdaefb0c9=
+- Finite check =8bbcc6d363c30af737d22e44cc9588ca650d56e615c1f328e1f3e45f0c1249ed=
+- Real check =792cf4208bed04e175c90a49262662100b221ccec285102d1e783b496c42cf33=

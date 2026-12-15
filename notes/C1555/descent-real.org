@@ -1,0 +1,82 @@
+#+title: C1555 · Hyperbolic real isolation and the noncompact lower bound
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27a19-6921-76ec-b948-bfd468b398fd
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+Pass at theorem-application level for both fibres, conditional on the finite
+trace separation in hyperbolic-descent.org. Two real arguments are needed.
+Ordinary vanishing applies to the first one. The auxiliary representation
+has a different infinitesimal character and needs no residual test.
+
+* Noncompact PEL and the second fibre
+:PROPERTIES:
+:ID: org:01a27a19-6921-76ec-b948-bfd3b0e1958d
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+For the second fibre take k = Q(√6), F = k(√−3), D = Q(√−2) inside F.
+In pel-shift.org replace the two signatures by (3,3) and (3,3). With
+B = F × D acting on W ⊕ D the trace forms give a genuine PEL group
+U × Res_D G_m by (u,t) ↦ (tu,t). The inverse divides by t. The real
+complex structures act by z on three coordinates and by conjugate z on
+three at each place, and by z on the line. The imaginary scalars can be
+chosen for positivity. The Lie multiplicities are (3,3),(3,3),(1,0).
+Here the product reflex field is D (the line distinguishes its two embeddings), so
+do not copy the reflex field F from the asymmetric case. Geometric
+cohomology suffices. Product levels give the finite torus set and its
+constant functions without division by the number of components.
+
+Use [[https://arxiv.org/pdf/2309.08705v6][Hamann–Lee v6]] §2.1.1 pp. 13–14 (semisimple algebra allowed),
+Assumption 1.8 Table 1 (split factors 6,6,1 with common multiplier,
+P > 2 completely split, maximal orders and self-dual lattice there),
+Remark 1.16 (Q-simple adjoint by restriction of scalars, dimension 18)
+and Theorem 5.2. The conclusion needed is ordinary vanishing below 18.
+Take an element over F with residual elliptic image diag(a,a⁻¹),
+ord(a)=88, as in transfer-89.org. Chebotarev over Q gives P split in F,
+P ≡ 1 mod 89, outside all exceptions. Both GL₆ components see powers
+±1,±3,±5 of a by rational descent of the curve. Taking duals, changing
+CM projection or scaling a whole block leaves the ratio test unchanged.
+All coroot ratios avoid 1 and P^{±1} modulo 89. The extra torus adds
+no coroot. The same proof uses order 28 at 29 for the first fibre.
+Use only the P-spherical algebra. Its integral image on finite-level
+cohomology is finite over the coefficient DVR. Localize there at the
+residual character, use the coefficient sequence and Nakayama, then
+invert the uniformizer. Shrinking to neat level is away from P.
+
+* Isolation and signs
+:PROPERTIES:
+:ID: org:01a27a19-6921-76ec-b948-bfd21cb23576
+:ADDED: [2026-12-15 Tue 07:26]
+:END:
+
+For the first descent, the proof of [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse 5.3]] p. 43 explicitly removes
+the other discrete trace terms by pseudocoefficients. With the nonzero
+separated GL term, choose any U summand having nonzero trace. Its good
+split eigenvalues exclude residual spectrum by the real exponent test.
+For each real factor use the first paragraph of the proof of
+[[https://arxiv.org/pdf/2106.09313v3#page=7][Dalal 2.2.1]] (unitary, elliptic torus), through the Euler–Poincaré
+test. The sign argument behind this step is in the proof of
+[[https://arxiv.org/pdf/1910.10800v2#page=44][Dalal 6.3.1]]. Do not invoke the regular-coefficient conclusion of that
+lemma. Nonzero trace forces cohomology with trivial coefficient.
+Vogan–Zuckerman gives bottom degree R_v = dim(u_v ∩ p_v) ≤ 9,
+strict if a mixed Levi remains. The cuspidal product class in degree
+R₁+R₂ injects into ordinary cohomology by pairing with its closed
+rapidly decaying conjugate Hodge dual on the Borel–Serre compactification.
+Thus both factors are discrete series. Tempered trace now forces exactly
+the prescribed real pair. No sign assumption for this initial descent.
+
+For τ use ξ=(7,5,3;−1,−3,−5)/2 at each place. Read Dalal 2.2.1 by its
+proof, as the printed statement drops the subject S_ξ. A contributing
+nondiscrete A_q would require a simple system in its Levi with all
+pairings one against ξ (Adams–Johnson 8.2 as used there). A mixed Levi
+block has an adjacent cross pair in any ordering, impossible since the
+smallest cross gap is two. Thus only τ∞ contributes, also after dualizing
+the entire prescription. Finite level or type projectors have nonnegative
+trace and are nonzero on the chosen τ. Multiplicities add, proving
+Labesse (*) and permitting 5.3 without assuming finite multiplicity one.
+For the second fibre use its two auxiliary q-places, not the literal
+13 of the first fibre. This check does not certify the finite twisted
+transfer identities or the upstream proofs of the imported results.
