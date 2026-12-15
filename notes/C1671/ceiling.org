@@ -1,0 +1,219 @@
+#+title: What deletion alone can certify
+#+date: 2026-12-15
+
+* Even all the reduced terms cannot improve the rank fraction
+:PROPERTIES:
+:ID: org:01a27bb9-6636-7472-b5e4-c7f429d30947
+:ADDED: [2026-12-15 Tue 15:01]
+:END:
+
+Use §6 and [[file:two-windows.org][the full-range bound]]. Fix the assignment at the failed
+primes and the reserved prime. On V=k[z_r:r∈R]/(z_r^{p−1}) the
+entire reduced multiplier equals a unit times
+
+  ∏_{q∈S} ([q]−1)^{d(q)}.
+
+Indeed all the prescribed character values reduce to one, deletion
+commutes with reduction and the untouched level has nonzero augmentation.
+A polynomial with precisely d roots counted with multiplicity at 1
+gives that many factors times a unit, since [q]−1 is nilpotent. This
+also applies to the product over seeds. The reserved prime costs a unit.
+
+Each U_q=[q]−1 satisfies U_q^p=0. On the image after any preceding
+multiplications it still acts, since all operators commute. On a
+Jordan block of length t≤p its d-th power has rank max(0,t−d)
+≤t(1−d/p). Consequently even the full reduced rank is at most
+
+  dim(V) ∏_{q∈S} (1−d(q)/p).
+
+The lower rank bound on the supports above is within a factor two.
+This is a ceiling on that rank certificate only. Rank may rise on
+lifting, and a zero projected period need not imply central vanishing.
+
+* An integral characteristic-zero model for the elliptic seed
+:PROPERTIES:
+:ID: org:01a27bb9-6636-7472-b5e4-c7f3e2fdf9c9
+:ADDED: [2026-12-15 Tue 15:01]
+:END:
+
+Fix one elliptic curve as in the paper, using the seed (E,1,1).
+Work with fresh good primes outside the fixed exceptional set.
+The §3 transition for that seed is exactly
+T_q(X)=−(X−1)²+(a_q−2)X, where a_q is the usual Frobenius trace.
+The following family is artificial. It has the same transition,
+integrality, simultaneous deletion, normalized empty value and
+compatibility with group quotients. It is not asserted to arise from
+automorphic test vectors, to give L-values, or to satisfy every
+relation on modular symbols.
+
+Take the full product of residue groups at U. At each q take a
+generator Y_q of its factor and let X_q be the class of q in all
+other factors, trivial at q. Put M_q equal to the product of odd
+primes dividing both q−1 and a_q−2 (an empty product is 1).
+For each p|M_q select two distinct slopes c,d modulo p. Lift the
+choices by CRT to even integers c_q,d_q, using zero for both if
+M_q=1. Suppress subscripts in the next formula. Set
+
+  F_q(X,Y) = −Y^{−(c+d)/2}(X−Y^c)(X−Y^d)
+              + ((a_q−2)/M) X ∑_{|j|≤(M−1)/2}Y^j,
+  A_U = ∏_{q∈U} F_q(X_q,Y_q).
+
+All coefficients are integers, even as the level varies. The empty
+product is 1. Inversion gives F_q(X^{-1},Y^{-1})=X^{-2} F_q(X,Y).
+On forgetting q, its factor is T_q(X_q), and every other factor
+becomes exactly the smaller-level factor, since its residue label
+just loses a coordinate. Thus every deletion holds simultaneously,
+including after pushing to any cyclic quotients. Freezing a finite
+old character η on disjoint coordinates changes the new multiplier
+to T_q(η(q)X). A nonzero old evaluation can be normalized with a
+fixed denominator. We use only the seed at the empty level.
+
+For degree p characters at their exact tame support, a failed q has
+p|M_q. Its centered sum vanishes and its two roots exclude precisely
+two possible exponents of X_q relative to the primitive value of Y_q.
+All other q in the support have unit augmentation mod p. Choose the
+ordered pair independently uniformly without replacement for each
+(q,p). For each fixed primitive character the probability of surviving
+at all its primes equals
+
+  τ^{# failed primes in its conductor},   τ=1−2/p.
+
+The slopes supply the independence. No independence of the residue
+symbols of its conductor primes is assumed. Its nonzero powers prime
+to p give conjugate evaluations, and the trivial power at empty level
+survives. For the fresh prime case, testing a trivial component at a
+larger level merely inserts T_q on a root of unity. This cannot give
+an extra nonzero when the minimal evaluation is zero.
+
+* A first obstruction for every fixed m
+:PROPERTIES:
+:ID: org:01a27bb9-6636-7472-b5e4-c7f2217c6bbf
+:ADDED: [2026-12-15 Tue 15:01]
+:END:
+
+Fix sufficiently large p and m. Count primitive p-power characters
+of order dividing p^m with conductor prime to p. We use the degree
+p^m cost for all of them, an upper bound procedure for counting
+survivors of exact order p^m. Decompose by the fixed assignment η at
+all inertia primes of order e>p. Its cost in Y units is
+
+  B_η=∏ q^{(1−1/e)/(1−1/p)}.
+
+Each exponent is at least 1+1/p. The sum of 1/B_η converges since
+each prime has at most p^m choices. The remaining assignments use
+order-p primes of product ≤T=Y/B_η. At least the failed primes
+splitting completely in the fixed field cut out by η retain the
+two-slope test, because X_q then evaluates in μ_p. This subset has
+positive Chebotarev density γ_η by the identity class in the compositum
+with the p-division field. Ignore all other tests for this upper bound.
+
+Give primes 1 mod p weight w, reduced to wτ on this subset, and give
+other primes weight zero. Extend multiplicatively on squarefree
+integers, zero elsewhere, calling the weight f. The expected surviving
+count is at most
+
+  ∑_{b≤T} f(b) ≪_{η,p} T (log(2T))^{−2wγ_η/p}.
+
+Indeed ∑ f(b)/b ≪ (log(2T))^{1−2wγ_η/p} up to T by Chebotarev
+Mertens. Write log b as a sum over q|b, sum first over that q and
+use ∑_{q≤x} w log q ≪_p x. Divide by half log T above √T and use
+the harmonic bound below. Without thinning this gives O_p(T)
+independently of η. Dominated convergence already gives expectation
+o(Y) for each m. For m=1 the exponent is κ=2/(p²−1).
+
+* Uniform sharpness for all large cutoffs, not just a subsequence
+:PROPERTIES:
+:ID: org:01a27bb9-6636-7472-b5e4-c7f1103397a2
+:ADDED: [2026-12-15 Tue 15:01]
+:END:
+
+There is a single choice of slopes giving O_p(Y/(log Y)^κ) in
+degree p and o_{p,m}(Y) in every fixed degree p^m. The next proof
+prevents a choice of countermodel depending on the discriminant bound.
+
+Fix p. Put T=2^j and H=j^4. Condition on every slope pair at q≤H.
+First take m=1. We claim the conditional expectation is still
+O_p(T j^{−κ}), uniformly in the frozen choices. Here κ<1/2.
+Write f for the fully thinned multiplicative weight above with η=1.
+We give the details because simply dropping the small tests loses a
+factor growing with j.
+
+1. Assignments of conductor ≤√T cost O_p(√T). For larger conductors
+   weight by log conductor and divide by (log T)/2. Mark one prime r
+   with weight log r. The part r≤exp(√j) costs O_p(T/√j) after
+   division, by the unrestricted O_p(T/r) bound and
+   ∑_{r≤x}(log r)/r ≪ log x. This step makes no use of randomness.
+
+2. Write b for the product of the other primes, x=T/b≥exp(√j).
+   Let s be the number of failed q|b with q≤H. We can discard
+   s>log j/(100 log p) even at unrestricted weight. Indeed the
+   harmonic sum of w^{ω(b)} on the allowed squarefree b is O_p(j).
+   Inserting t^s for any fixed t>1 costs at most
+   exp(O_{p,t}(∑_{q≤H}1/q)) ≪_{p,t} (log j)^{O_{p,t}(1)}.
+   Choose t=p^{300}. The tail costs an extra j^{-3} by Markov.
+   The marked prime costs O_p(x) with its log weight, so after
+   division this tail is negligible.
+
+3. For every remaining b and every fixed primitive assignment on b,
+   keep all its s frozen tests. As the marked r varies each test
+   forbids two values of the order-p character at r evaluated on q.
+   The other contributions to X_q and the value of Y_q are fixed.
+   Count primes and local characters together in
+
+      K = Q(μ_p, q^{1/p} for these s primes).
+
+   Its group over Q(μ_p) is F_p^s by valuations and Kummer theory.
+   Its degree n=w p^s is O_p(j^{1/100}). The product basis of the
+   cyclotomic order and the s radical orders gives
+   log |disc K| ≪_p n(1+s log H) by the tensor discriminant formula.
+   A prime r≡1 mod p outside pb gives a vector v in F_p^s by taking
+   the p-th residue symbols of the q at a prime above r. These are
+   the values of one generator of the order-p characters mod r,
+   since Frobenius acts on q^{1/p} by q^{(r−1)/p} modulo that prime.
+   The w choices give all nonzero scalar multiples of v, counted
+   with repetition even for v=0. Thus the number g(v) of admissible
+   choices is invariant under conjugation (scalar multiplication).
+   Its sum over v is w(p−2)^s by counting each scalar separately.
+   Extend g by zero off the subgroup over Q(μ_p).
+
+   Apply effective Chebotarev (Thorner–Zaman (1.2), absolute constants per the opening of §2, as in
+   [[file:two-windows.org][two-windows.org]]) to each conjugacy class. Here even
+   n(log |disc K|)^2+n(log n)^2=o(√j). The exponential error is
+   negligible uniformly, with the same class-size factor as the main
+   term. Allow a factor two for an exceptional zero. Weighting by
+   g and bounding log r by log x gives O_p(x τ^s) for the marked
+   prime with all s frozen tests. Positive weights allow dropping
+   the lower cutoff and omitting any excluded primes from the count.
+   No independence between the different small tests was postulated.
+
+4. Ignore the test at r. The remaining failed primes of b above H
+   independently contribute τ each in expectation, even after r and
+   its local character are specified. Summing over assignments on b
+   and dividing by log T gives O_p((T/j)∑_{b≤T} f(b)/b),
+   proving the conditional bound.
+
+Changing one unfrozen pair at q>H affects at most O_p(T/q) assignments
+since only conductors containing q can change. The conditional variance
+is O_p(T²/H) by the independent bounded differences variance inequality
+(or reveal the pairs in order and sum squared martingale differences).
+Chebyshev at deviation T/j gives summable O_p(j^{-2}) failure.
+Borel–Cantelli and monotonicity between successive dyadic cutoffs
+prove the stated degree-p upper bound almost surely.
+
+For higher orders fix η as above. We only need o(T). Ignore the tests
+at all q≤H. The same harmonic argument as for f, restoring the weights
+at the omitted primes, gives a conditional bound
+O_{η,p}(T j^{−2wγ_η/p}(log j)^{O_p(1)})=o(T).
+Here the random count uses only the mandatory subset of tests at the
+order-p primes splitting in η. Its bounded differences are unchanged.
+The same dyadic proof works for every fixed η. Intersect these
+probability-one events over the countably many p,m,η and use the
+summable higher-inertia costs and uniform O_p(T) domination once more.
+
+Thus, in degree p, the lower bound from the deletion and rank proof
+applied to this family at the empty seed and the matching upper bound
+have the same order. This refers to nonzero evaluations at minimal
+support, using the unit argument when a power becomes trivial. The
+formal family shows why exact characteristic-zero deletion, even with
+integrality and inversion, cannot force positive proportion. It says
+nothing negative about the true nonvanishing count.
