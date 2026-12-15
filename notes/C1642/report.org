@@ -254,8 +254,8 @@ exposes no edge once the label set has at least k + 3 members. Hardness is unaff
 at every nonzero grid cell.
 
 *Theorem E'.* Minimum test selection under nonempty free combination is NP-hard when
-k = |P| + 1, where P may be the set of all nonzero cells strictly below the n
-antichain cells. Then |P| = (n+1)(n+2)/2 - 1 and N = (2n+2)^2 - 1, so k is of order N.
+k = |P| + 1, where P is the set of all nonzero cells strictly below the n
+antichain cells. This choice is forced when every cell carries an option. Then |P| = (n+1)(n+2)/2 - 1 and N = (2n+2)^2 - 1, so k is of order N.
 
 Proof. Reduce from covering the edges of a graph by its triangles, after rejecting
 graphs with an edge in no triangle. Use capacities (M,M), M = 2n + 1, and
@@ -286,7 +286,7 @@ region, so k can be any polynomially bounded number at least 1.
 
 This does not carry over to Theorem D. With the same incompatible loads and k ≥ N - 1,
 the one test combining all menus preserves every distinction. Hardness under
-free combination holds at k = 1 and at k of order N, and disappears once k ≥ N - 1.
+free combination holds for every fixed k ≥ 1 and at some k of order N, and disappears once k ≥ N - 1.
 
 * F. More resources
 :PROPERTIES:
@@ -419,5 +419,4 @@ exhaustive run that is not kept.
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
-- An independent read of Theorem E'.
 - The search gaps listed in [[file:../C1656/prior-work.org][C1656]]. The three later additions passed a [[file:../C1656/cold-read.org][third cold read]].

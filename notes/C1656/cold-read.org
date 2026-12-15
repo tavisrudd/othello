@@ -194,3 +194,135 @@ not verify.
 3. Theorem H: correct, including the operation count.
 4. Corrected statements: all three correct.
 5. Earlier clarifications: all six applied correctly.
+
+* Third read: Theorem E', the empty collection, and the fitting-prefix comparison
+
+** Versions judged
+
+| File                   | Commit    | SHA-256 (first 16 hex) |
+|------------------------+-----------+------------------------|
+| notes/C1642/report.org | 193cb3d00 | 0cace5544178feb4       |
+| notes/C1645/report.org | 193cb3d00 | d9bf0103776e17c7       |
+
+Only the three passages named below were judged in this read. The prior-work
+files were not opened.
+
+** Verdicts
+
+| Statement                                         | Verdict | Note                                                                         |
+|---------------------------------------------------+---------+------------------------------------------------------------------------------|
+| Theorem E', regions of menus and combinations     | correct | P ∪ T is closed downward, so the reading is 1 + OR over it.                  |
+| Theorem E', combinations add no distinction       | correct | Both cases of the proof hold.                                                |
+| Theorem E', pairs irreducible, single tests only  | correct |                                                                              |
+| Theorem E', minimum = triangle edge cover         | correct |                                                                              |
+| Theorem E', counts of P and N                     | correct | The ratio k/N tends to 1/8.                                                  |
+| Closing remark, any polynomially bounded k ≥ 1    | correct | Place the base on further antichain cells and enlarge the box to match.      |
+| Empty collection, at most one more test           | correct | The change is 0 or 1, never negative.                                        |
+| Empty collection, hardness unaffected             | correct | For fixed k and for E'.                                                      |
+| C1645 comparison, exactly s + 1 lists             | correct | Including the remarks on the empty and full-load prefixes.                   |
+
+Nothing was found wrong.
+
+** Theorem E', re-derived
+
+- *Counts.* The nonzero cells below some a_i = (i, n+1−i) are the (u,v) with
+  u + v ≤ n + 1, u ≤ n, v ≤ n. Removing the origin and the n antichain cells
+  leaves n(n+3)/2 = (n+1)(n+2)/2 − 1 cells. The box has (2n+2)² − 1 labels.
+- *Regions.* Every option cell has both coordinates at most n, so every load
+  has both coordinates at least n + 1 and no two options fit, also across
+  menus. A menu covers exactly the nonzero cells below its option cells.
+  Cells strictly below an antichain cell are in P, so this set is P ∪ T. An
+  available label below an option cell is itself in the region, so with
+  every cell labelled the reading is still 1 + OR over the region.
+- *Single triangle.* The region has k + 2 labels, and k deletions expose all
+  its subsets of size at least 2.
+- *Combinations.* A region with two distinct triangles has at least k + 3
+  labels, so exposed sets have at least 3. If such a set contains a label of
+  P, that label forms an exposed pair with each other member, since each
+  antichain member lies in one of the triangles of the combination. If it
+  contains no label of P, the deletions spent |P| there and at most one
+  antichain label is missing, so every remaining vertex keeps a neighbour
+  from a triangle containing it. Either way the set is a union of exposed
+  pairs.
+- *Four-vertex unions.* Two triangles sharing an edge give a region of
+  exactly k + 3 labels. Removing P and one vertex leaves three vertices,
+  which is a union of two exposed edges and never a single pair. The bound
+  "at least k + 3" is tight here and still sufficient.
+- *Irreducibility.* No single label is exposed, so pairs are irreducible,
+  and a pair arises only from a region of at most k + 2 labels, which is a
+  single triangle.
+- *Uncovered vertices.* A vertex in no triangle is in no region and is never
+  observed. Its cell is not in P. Graphs with an edge in no triangle are
+  rejected, so every observed pair of antichain labels is a covered edge.
+  Pairs inside P and pairs of P with a vertex are covered by any edge cover
+  once the graph has an edge.
+
+** The empty collection
+
+Its region is every label. With at least k + 3 labels its exposed sets have
+at least 3 members, so pairs stay irreducible and still need single-clique
+tests. The minimum cannot fall. Any new irreducible set comes only from the
+empty test, so the minimum rises by at most one.
+
+- Fixed k, labels on the antichain: the rise is 0 when every label lies in a
+  clique, because each remaining vertex keeps one of its k + 1 clique
+  neighbours. It is 1 when some label lies in no clique. Which case holds
+  is decided in polynomial time, so hardness is unaffected. Removing
+  isolated vertices first makes the rise 0.
+- Theorem E': the empty test observes cells that no menu reaches, so it is
+  always required and the minimum is the cover number plus one. Hardness is
+  unaffected.
+
+** The C1645 comparison
+
+When a whole prefix fits, the full selection earns its total reward plus
+V(B − l), and dropping jobs loses at least one unit that a binary component
+can at most recover. So a prefix reads V(B − l) and nothing else. Prefix
+loads along a list increase, so they form a chain. The pair A_a and A_a
+minus a is separated only by a prefix with l = B − a, so every load other
+than B must occur. The loads (t, s − t) are an antichain of size s + 1 inside
+the box and none equals B when both capacities are positive. The unit-job
+lists use only fitting prefixes and cover every load. So the number is
+exactly s + 1.
+
+** Minor comments
+
+1. Theorem E' statement. "P may be the set of all nonzero cells strictly
+   below the n antichain cells" is in fact forced when every cell carries an
+   option, since the region must be closed downward. "May be" fits only the
+   chosen-cell remark.
+2. Closing sentence of section E. Hardness under free combination holds for
+   every fixed k ≥ 1, not only at k = 1.
+3. Empty collection. The sentence could say that the rise is exactly the
+   indicator of a label in no clique, and exactly one in the setting of E'.
+
+** Independent computation
+
+Script: /tmp/claude-1000/s/446225080078/scratchpad/coldread/eprime.py. All
+assertions passed.
+
+- *Raw menu readings, every cell labelled.* For n = 4 on the complete graph
+  and n = 5 on a random graph, every tested nonempty combination has g(B) = 1
+  and region exactly P ∪ (its triangles), and its reading on random sources
+  over the whole box equals 1 + OR over that region. The counts of P and N
+  match.
+- *Full base, n = 4, k = 15.* On the complete graph and on the complete
+  graph minus an edge, with all nonempty combinations as tests: no single
+  label is exposed, the single-triangle tests alone preserve everything, no
+  family smaller than the triangle cover preserves, and the preserving
+  families of cover size are exactly the triangle covers. This used the
+  Theorem B criterion on every exposed set, not raw edit refinement, because
+  the state space is too large.
+- *Small base, raw refinement.* Labels on chosen cells with a base of 0 to 3
+  labels and k one more, random graphs on four to six vertices including
+  vertices in no triangle and triangles sharing an edge. The minimum over
+  all nonempty combinations equals the triangle cover number.
+- *Empty collection.* Same setting with the empty test added: the minimum
+  rose by 0 or 1 in every case.
+
+The comparison paragraph of C1645 was checked by hand only. Its upper bound
+uses the unit-job lists verified in the first read.
+
+** Recommendation
+
+Accept the three passages as written. The minor comments are wording only.
