@@ -1,0 +1,201 @@
+#+title: A common geometric finite-place argument at 29 · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a2782c-d259-72c0-95dc-bcd12b108bc0
+:ADDED: [2026-12-14 Mon 22:28]
+:END:
+
+For both the Fano class in §6a and the class before the
+finite coordinate in §6c, one can use the same argument at
+the coefficient prime. In addition the uniform trace argument
+can obtain its crystalline lattices from geometry. This
+gives a way around two uses of local–global compatibility
+at 29 *after* the even packet comparison. It makes no claim
+to supply transfer, existence of Galois representations,
+or the identification of cohomology by itself.
+
+* Good reduction on a product suffices
+:PROPERTIES:
+:ID: org:01a2782c-d259-72c0-95dc-bcd0014e7bb2
+:ADDED: [2026-12-14 Mon 22:28]
+:END:
+
+Take either raised group \(U\) of [[file:pel-shift.org][the PEL product]], at its
+actual level. Keep the level hyperspecial at 29. Here
+\(k=\mathbf Q(\sqrt3)\) is inert at 29,
+\(F=k(\sqrt{-11})\) splits over \(k\) at this place, and
+\(D=\mathbf Q(\sqrt{-33})\) splits over \(\mathbf Q\).
+Indeed \(3\) and \(-11\) are nonsquares modulo 29,
+and \(-33\equiv-4\). Hence
+\[
+ (U\times T)_{\mathbf Q_{29}}
+ \simeq \operatorname{Res}_{k_{29}/\mathbf Q_{29}}\mathrm{GL}_n
+          \times\mathbf G_m^2,\qquad n=6,7.
+\]
+Use the compatible lattices of the spherical test. One may
+take any lattice in the first split summand and its Hermitian
+dual in the other. For the auxiliary \(D\)-line take the two
+standard lattices. In the alternating pairings arrange the
+pure imaginary multipliers to be units at 29 while retaining
+the real signs, by weak approximation on the totally real
+scalars. The field orders are étale at 29, so trace duality
+makes these alternating lattices self-dual.
+
+This gives the 29-integral embedding required in §4.3.2 of
+Madapusi Pera. In detail, over \(\mathbf Z_{(29)}\) take
+lattices inducing the indicated local lattices, by rational
+approximation of bases. The group in the ambient linear group
+centralizes the two orders and preserves the alternating
+pairing up to a common unit. These are closed conditions in
+the symplectic similitude group, itself closed in the linear
+group. After completion the two idempotent pairs identify
+this model with the product above over \(\mathbf Z_{29}\),
+using division by the invertible torus coordinate.
+Reductivity follows by descent. A global principally polarized
+lattice inducing the prescribed one is obtained by choosing
+a symplectic basis over \(\mathbf Z_{(29)}\) and taking its
+\(\mathbf Z\)-span. Shrinking away from 29 for an embedding
+of levels is harmless here. Pullback followed by trace on
+the generic fibre is multiplication by the finite index,
+invertible over \(\mathbf Q_{29}\). No such division will be
+used for integral incidence.
+
+There can be no nontrivial rational unipotent in the adjoint
+group. Its projection to the other real place is unipotent
+in a compact projective unitary group, hence trivial, and
+the map from the \(k\)-points of the projective group to
+that completion is injective. Corollary 4.1.7 and Theorem
+4.3.3 (Kisin) of [[https://arxiv.org/pdf/1211.1731v6][Madapusi Pera v6]] now give projectivity and
+smoothness over the local integer ring at either place of
+the reflex field \(F\) above 29. The product decomposition
+is needed only on the generic fibre. The torus contributes
+a finite set and its constants are Galois invariant.
+
+By [[https://arxiv.org/pdf/1602.03148v3][Bhatt–Morrow–Scholze v3]], Theorem 14.6(i) applied to the
+completion, and proper algebraic–analytic comparison, every
+rational degree \(i\) on this product is crystalline. The
+weights in the convention \( \mathrm{HT}(\mathbf Q_{29}(1))=-1\)
+lie in \([0,i]\) by the Hodge filtration. For residue size
+\(Q=29^2\) the eigenvalues of \(\varphi^2\) on the
+crystalline module have complex absolute value \(Q^{i/2}\)
+by crystalline comparison, Katz–Messing and the Weil
+conjectures for the smooth projective special fibre.
+This holds also for disconnected fibres, by taking a power
+fixing the components. These conclusions pass to subquotients,
+in particular to the \(U\)-cohomology, its localized summands
+and their scalar extensions. In the purity assertion the
+operator is linearized crystalline Frobenius, with the
+geometric convention. No assumption on torsion in integral
+crystalline cohomology enters.
+
+For the even space at \(i=5\) this shows directly that
+\(A_K=H^5_{\rm loc}(3)\) has weights in \([-3,2]\) and
+crystalline absolute value \(Q^{-1/2}\). Its dual twist has
+the same bound, so has no \(\varphi=1\) vector. Moreover,
+after [[file:discriminant.org][reconstruction]] each field factor of the untwisted
+\(r_S\), possibly conjugated, occurs in degree five, since
+each factor of the Hecke image acts nontrivially. A finite
+extension of scalars to see a summand suffices by descent of
+crystallinity. Both completions are covered, so conjugation
+is immaterial. The lattice \(S^6\) inside this sum gives
+exactly property 2 in [[file:uniform-traces.org][the fixed denominator argument]].
+We never infer that the quotient \(S/(x)\) is flat.
+
+* Both cycles at the coefficient prime
+:PROPERTIES:
+:ID: org:01a2782c-d259-72c0-95dc-bccfc4b346a6
+:ADDED: [2026-12-14 Mon 22:28]
+:END:
+
+Use the [[file:open-complement.org][open-complement lemma]] with the following two inputs.
+
+1. On \(X=E^5\) take the projected algebraic cycle defining
+   \(z\), with rational coefficients, after the indicated
+   isogeny and half-corestriction. The projector on the five
+   degree-one factors kills geometric degree six. One can
+   take as support the union of the components of a
+   codimension-three cycle representing the projection.
+   The lemma in degrees five and six, twist three, gives a
+   de Rham extension by \(H^5(\bar X)(3)\). Push to the
+   symmetric summand. Good reduction of \(E\) and the same
+   comparison in degree one give crystallinity of the
+   target and purity of its dual twist of weight \(-1\).
+   Here use the residue degree of the actual base field,
+   one over \(\mathbf Q_{29}\). Thus the Bloch–Kato formula
+   \( \dim H_g^1/H_f^1=\dim D_{\rm cris}(V^\vee(1))^{\varphi=1} \)
+   gives the rational finite condition already over
+   \(\mathbf Q_{29}\). This avoids any need to extend the
+   chosen cycle or its rational Chow projector to the
+   integral model *at 29*. The [[file:class29-audit.org][specialization at 71]] is
+   still required independently.
+2. On the actual product of the two generic Shimura
+   varieties the graph has codimension six. Use the
+   algebraic operator killing geometric degree twelve as
+   in the lemma, and the global odd quotient on the
+   arithmetic edge. This gives \(b_0\) in \(H_g^1(F_v,A_K)\).
+   The bound for the dual twist proved above gives the
+   identical dimension argument at both places \(v\mid29\).
+   The odd target used before contraction is a summand of
+   smooth projective cohomology and hence de Rham.
+
+In both cases start with the integral class already constructed.
+Apply LTXZZ v3, Lemma 2.2.6, to its lattice and the rational
+finite condition, with unramified base and \(5\le29-2\).
+Reduction and the finite coordinate work on extensions of
+\(\mathbf Z_{29}\). Explicitly if \(E_b\) is the middle
+lattice and \(M\to N\) is the map on kernels, take the quotient
+of \(E_b\oplus N\) by the graph of the negative map out of
+\(M\). Modulo \(29^r\) this remains a quotient of the two
+reduced summands by right exactness. Each is a quotient
+between stable lattices of weights in \([-3,2]\), hence so
+is their sum and each further quotient, by inverse image.
+For \(N=T_m^D\) use the perfect pairing on the fixed lattice,
+and for the ordinary Pontryagin dual twist use the dual of
+the finite lattice presentation. Dualizing and twisting sends
+\([a,b]\) to \([-1-b,-1-a]\), the same interval here.
+No lift of the coordinate is required.
+
+Apply this a second time to each additive functional
+\(u:A_m\to\mathbf Q_{29}/\mathbf Z_{29}\) on the evaluation
+map. These are automatically \(\mathbf Z_{29}\)-linear.
+LTXZZ Definitions 2.2.4–5 and Lemma 2.2.7 apply over
+\(\mathbf Z_{29}\) with \(5\le(29-2)/2\) and trivial
+different. Naturality gives zero after every \(u\), hence
+zero in \(A_m\). This avoids a different ideal even if the
+splitting coefficient ring is highly ramified.
+
+* Sources and boundary
+:PROPERTIES:
+:ID: org:01a2782c-d259-72c0-95dc-bcce8e40467c
+:ADDED: [2026-12-14 Mon 22:28]
+:END:
+
+The two new directed checks use the following cached PDFs.
+- Madapusi Pera v6, §§4.1 and 4.3,
+  =837b3cf0f903126f08057ada808e031d101f2fab49d7837619a14ad05d00d155=.
+- Bhatt–Morrow–Scholze v3, §14,
+  =285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a=.
+
+Use the classical crystalline purity result of Katz–Messing,
+“Some consequences of the Riemann hypothesis for varieties
+over finite fields”, and the usual Bloch–Kato dimension
+identities as theorem inputs. The local finite condition
+retains the torsion duality input. Nothing here identifies
+an integral model of the open complement, proves the packet
+theorem or removes the classification dependencies.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2782c-d259-72c0-95dc-bccd88cbd3ce
+:ADDED: [2026-12-14 Mon 22:28]
+:END:
+
+The potentially awkward prime 29 is split for the auxiliary
+imaginary quadratic field precisely because both defining
+quadratic characters are inert there. This explains why the
+same product works at 29 and at the unrelated completely
+split test primes. The change of coefficient field introduces
+no loss at the final pairing. There is no remaining local
+precision mystery in this reduction.

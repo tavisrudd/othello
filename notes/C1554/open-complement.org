@@ -25,7 +25,7 @@ of degree twelve. Such an operator exists by concentration
 and the Artin product decomposition. Take a representative
 as a finite \(K\)-linear combination of algebraic Hecke
 correspondences over the ground field. Applying it to the
-diagonal gives a class with support on a finite union \(Z\)
+graph of the paired morphism gives a class with support on a finite union \(Z\)
 of images of graphs at common refinements. Each has codimension
 at least six since the level projections are finite. The
 geometric supported class \(\zeta\) is Galois fixed and its
