@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1651
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Continue C1649 after deferring journal consolidation in C1650.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27ae2-4440-7298-97b4-63fb42993427
+:ADDED: [2026-12-15 Tue 11:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 11:06]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1651 — Check priority and stress-test the mixed odd symmetric power theorem with prescribed Frobenius
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ae2-4440-7298-97b4-63fab662bddc
+:ADDED: [2026-12-15 Tue 11:06]
+:END:
+
+Check priority and stress-test the mixed odd symmetric power theorem with prescribed Frobenius
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ae2-4440-7298-97b4-63f99d7a340c
+:ADDED: [2026-12-15 Tue 11:06]
+:END:
+
+Own notes/C1651 and card metadata. Compare C1649 with prior results, test hypotheses, record surviving scope and the strongest cheap corollary. Private only.
+
+* TODO Check priority and stress-test the mixed odd symmetric power theorem with prescribed Frobenius
+:PROPERTIES:
+:ID: org:01a27ae2-4440-7298-97b4-63f875b7f1cc
+:ADDED: [2026-12-15 Tue 11:06]
+:END:
+
+Stop at a bounded comparison and proof disposition. No new submission or priority claim.
