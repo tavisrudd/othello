@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1602
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1601 packet 01. Private verification and scope check.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:01]
   Note: Check both directions and sharp static limits before publication decisions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:16]
+  Note: Directed checks pass and literature comparison recorded. Sharp law consolidated into C1618.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,7 +40,7 @@
 
 Private work in =notes/C1602/=. Preserve the original packet. No manuscript edits.
 
-* STARTED Check sharp static leakage costs and the two-lattice realization
+* DONE Check sharp static leakage costs and the two-lattice realization
 :PROPERTIES:
 :ID: org:01a27767-59e7-77d3-9645-5deea7b7fe4e
 :ADDED: [2026-12-14 Mon 18:53]
@@ -45,6 +49,11 @@ Private work in =notes/C1602/=. Preserve the original packet. No manuscript edit
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:01] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Verify the exact spectral converse, parity laws, distance witness and uniform Markov-polynomial asymptotic. Keep peak and time mean separate. Use 04 cubature only after the converse passes. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.
+
+[[file:sol-check.org][Realization]] · [[file:asymptotic.org][Asymptotic and rigidity]] · [[file:literature.org][Source register]] · [[file:../C1618/brief.org][Integrated paper]].

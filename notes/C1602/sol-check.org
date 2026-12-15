@@ -1,6 +1,10 @@
 #+title: C1602 independent proof audit of the static two-lattice result
 
 * Disposition
+:PROPERTIES:
+:ID: org:01a2777c-c08b-73a9-aa73-43a61fa29a58
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 I checked the two-lattice reduction, its peak construction, and both parts
 of the sharp mean theorem in [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][packet 01]].
@@ -12,6 +16,10 @@ uniformly up to the endpoints. This was a directed proof check. Prior-work
 attribution and the separate transport theorem were outside this check.
 
 * Exact reduction and realization
+:PROPERTIES:
+:ID: org:01a2777c-c08b-73a9-aa73-43a5a08b58c5
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 The statement ranges over all finite block lengths, arbitrary
 finite-dimensional physical sites, a two-dimensional code detecting every
@@ -76,6 +84,10 @@ through weight \(N\). Total length is \(17N\), and the auxiliary qubits
 are idle for the entire path.
 
 * Uniform peak construction
+:PROPERTIES:
+:ID: org:01a2777c-c08b-73a9-aa73-43a402f66403
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 Take \(d\ge3\), \(M\ge7\) with \(M\equiv3\pmod4\),
 \(m=\lfloor d/2\rfloor\), \(a_j=2j-1\), and \(N=a_mM\). The full
@@ -119,6 +131,10 @@ claimed continuous logical phase up to a common phase and choice of
 sector orientation.
 
 * Both sharp static mean limits
+:PROPERTIES:
+:ID: org:01a2777c-c08a-75aa-901f-d1b89361daf7
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 Let \(r=d-1\), \(h=2/N\), and let \(A_d(L)\) denote the infimum of
 worst fixed-input mean leakage over the static class. Then \(Lh\to\pi\).
@@ -128,6 +144,10 @@ In the joint regime \(A_d(L)=(1+o(1))rh\), which is equivalent to the
 claimed \((\pi+o(1))d/L\).
 
 ** Lower bound
+:PROPERTIES:
+:ID: org:01a2777c-c08a-75aa-901f-d1b709be29c9
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 Take the largest atom in each law at \(u,v\), and let \(e\) be the
 larger of their tail masses. Each collision deficit is at least its
@@ -166,6 +186,10 @@ The separate scale \(r^{-1/2}\) in \(\beta\) keeps the zero selection
 valid even if \(rh\) decays extremely fast.
 
 ** Linear program and fixed-degree upper bound
+:PROPERTIES:
+:ID: org:01a2777c-c08a-75aa-901f-d1b62a255e0e
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 With \(x_j=-1+jh\), start with unit atoms at \(x_i=v\) and \(x_{i+1}=v+h\)
 for even \(i\). Add nonnegative masses \(c_j\) and match moments via the
@@ -191,6 +215,10 @@ fixed-degree second-derivative bound on the whole interval
 \([v,v+h]\) proves \(\tau\le h\kappa_r+O_r(h^2)\).
 
 ** Growing-degree upper bound
+:PROPERTIES:
+:ID: org:01a2777c-c08a-75aa-901f-d1b5621e6fac
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 Put \(m=\lceil r\sqrt{rh}\rceil\), \(s=r+2m\) and
 \(q=(1-x^2)^m p\). The new polynomial satisfies the one-sided
@@ -226,6 +254,10 @@ Together with \(s/r\to1\) this uniformly bounds \(|p'|\) there by
 \(r\to\infty\) and \(rh\to0\).
 
 * Red-team closeout and Mystery ledger
+:PROPERTIES:
+:ID: org:01a2777c-c08a-75aa-901f-d1b423cd0947
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
 
 - Exact-distance approximation is available at every feasible finite
   budget. Mix both laws with the parity restrictions of the order-\(d\)

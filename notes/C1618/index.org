@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1618
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1602 and C1607 passed directed proof checks. Tavis authorized a focused publication, consolidating by reader.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2777b-e765-710d-bb84-c2cb58d3dc6b
+:ADDED: [2026-12-14 Mon 19:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:15]
+  Note: Prepare one paper on the sharp cost law and physical realization.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1618 — Sharp mean leakage for a fixed transversal generator — integrated preprint
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2777b-e765-710d-bb84-c2ca405bc68b
+:ADDED: [2026-12-14 Mon 19:15]
+:END:
+
+[[file:brief.org][Scope and editorial brief]] · [[file:../C1602/index.org][C1602]] · [[file:../C1607/index.org][C1607]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2777b-e765-710d-bb84-c2c928934aa6
+:ADDED: [2026-12-14 Mon 19:15]
+:END:
+
+Create papers/transversal-leakage-cost, register and index it, obtain cold reports and verify a first local export.
+
+* STARTED Sharp mean leakage for a fixed transversal generator — integrated preprint
+:PROPERTIES:
+:ID: org:01a2777b-e765-710d-bb84-c2c84193e93a
+:ADDED: [2026-12-14 Mon 19:15]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Establish sharp mean costs, physical realization and the threshold within one paper. Keep time-dependent controls separate.

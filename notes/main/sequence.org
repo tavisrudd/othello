@@ -11,7 +11,7 @@
 Weight the next check by the value of dating a distinct result, its readiness and the work left to verify it. An earlier deposit covers only the claims it contains. See the [[file:../C1601/ev.org][DOI-weighted decisions]] and [[file:../C1601/map.org][packet map]].
 
 1. [[file:../C1617/index.org][C1617 · transversal-survival]] — combine the discrete distance law and sharp examples. Include schedule costs only if they clarify the same question.
-2. [[file:../C1602/index.org][C1602 · leakage costs]] — first standalone priority. Check exact spectral realization, then the sharp asymptotic. Include [[file:../C1607/index.org][C1607 · shorter codes]] if verified.
+2. [[file:../C1618/index.org][C1618 · transversal-leakage-cost]] — first standalone deposit. Combine sharp mean leakage and short spectral realizations.
 3. [[file:../C1589/placement.org][C1589 · strand-deletion-images]] — settle scope for the [[file:../C1584/manuscript.org][draft]], then integrate family indices and ordinary-word hardness and repeat referee review.
 4. [[file:../C1573/decision.org][C1573 · joint images]] — clear the weighted path and division-field priority questions beyond projective-nine-signs. Check [[file:../C1610/index.org][C1610 · Hamming example]] separately.
 5. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — compare the logical-angle bound with prior work before deciding scope.

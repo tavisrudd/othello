@@ -1,0 +1,78 @@
+#+title: transversal-leakage-cost · first preprint
+#+date: 2026-12-14
+
+* Authority and reader
+:PROPERTIES:
+:ID: org:01a2777c-c07e-768b-8708-4a324b025c77
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
+Tavis Rudd. Tavis authorized publication preparation with strong editorial guidance, combining results for the same audience. This is an editor-selected scope under that delegation. First version, no public baseline. Preserve the supplied [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][packet 01]] and [[file:../C1601/research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][04]] at 97ce89c9a. Freeze the first independently written assembled paper for review. No external publication here.
+
+Quantum error correction theory, specialist quantum information journal. Assume error detection, spectral calculus and elementary linear programming. A designer of a fixed transversal rotation needs to know how much strength buys a small probability of leaving the code between exact endpoints. An approximation theorist needs the physical converse and the distinction between the maximum of the means and a mean of maxima. Use a logical half-turn (logical Z), unit time and half spectral width. No stabilizer, purity or LDPC restriction on the class being optimized. Idle auxiliary qubits count toward length.
+
+* Argument and scope
+:PROPERTIES:
+:ID: org:01a2777c-c07e-768b-8708-4a31511e27d0
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
+- Open with thm:mean, the optimal mean in the joint regime, valid even below the quadratic sampling scale. Give the fixed-distance constant as a minimum pointwise derivative norm. Name the optimizing code class and the changing budget in the abstract. Cost at a fixed logical input averaged over time, then maximized over inputs. Distinguish peak, fixed code and time-dependent control. Keep the threshold and short realization in this paper.
+- Detection forces equal moments on alternating charges. Orthogonal encoded labels and slice cubature give every law with near-minimal leading length at large budget. Integration turns survival into a collision probability. Near-optimal laws concentrate on neighbouring charges. Polynomial tests bound their separation from below in cost. A linear program fills the tails. Damping controls its one-sided dual despite possible endpoint growth. Preserve the stationarity improvement and rigidity of the large atoms.
+- [[file:../C1602/sol-check.org][Realization and fixed degree]], [[file:../C1607/check.org][shorter labels]], [[file:../C1602/asymptotic.org][threshold and quantitative sharp estimate]]. Show parity at first feasibility and distance three as checks. State the factor-two peak comparison directly from cosine expansion. Cut the longer peak-only grid construction, classification, variable controls and numerics. No optimality assertion on peak or label overhead, no computational, formal or priority claim. No separate visual companion. Keep the proof map in the README.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a2777c-c07e-768b-8708-4a307f9dff09
+:ADDED: [2026-12-14 Mon 19:16]
+:END:
+See [[file:../C1602/literature.org][partial primary-source readings]]. Ehara–Haruna Thm 3 and (S31)–(S35) place the known threshold before the converse. He et al. (22)–(25) distinguish matching moments from full error detection on a fixed register. Rudd, limited-independence-leakage Lemma 3.1, motivates idle flags before the register-length argument. Liu–Zhou (28)–(29) supply a check of the constant at distance three, our calculation from their example. Shadrin Problem 1.1 fixes the pointwise polynomial convention. These are calibration and attribution, not a forward-citation screen.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

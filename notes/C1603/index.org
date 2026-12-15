@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1603
 :LANE:     ame-lu
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1601 packet 02. Private verification and scope check.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27767-5cb3-729e-8e48-29b45659807d
 :ADDED: [2026-12-14 Mon 18:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:15]
+  Note: Check threshold distinction for C1617, then separate formal facts from classification.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1603 — Test the normal filtration against discrete updates and the MDS–CSS group
 #+date: 2026-12-14
@@ -30,10 +36,15 @@
 
 Private work in =notes/C1603/=. Preserve the original packet. No manuscript edits.
 
-* TODO Test the normal filtration against discrete updates and the MDS–CSS group
+* STARTED Test the normal filtration against discrete updates and the MDS–CSS group
 :PROPERTIES:
 :ID: org:01a27767-5cb3-729e-8e48-29b1e9adf1b3
 :ADDED: [2026-12-14 Mon 18:53]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check continuous attainment, pseudometric degeneracy and all group imports. For finite updates keep supremum and threshold attainment separate. Compare with C1599 and css-local-equivalence. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

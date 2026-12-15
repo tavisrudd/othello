@@ -34,6 +34,8 @@
 - [2026-12-14 Mon 19:11] [[file:../C1600/index.org][C1600]] — Proof and comparisons recorded. General traversal to C1616, schedule cost to C1599.
 - [2026-12-14 Mon 19:11] [[file:../C1616/index.org][C1616]] — Reviewed, exported and verified locally at v0.1.0. Publication stays with Tavis.
 - [2026-12-14 Mon 19:12] [[file:../C1599/index.org][C1599]] — Joint proof review passes with alignment caveat. Scoped comparison only. Revision on C1617.
+- [2026-12-14 Mon 19:16] [[file:../C1602/index.org][C1602]] — Directed checks pass and literature comparison recorded. Sharp law consolidated into C1618.
+- [2026-12-14 Mon 19:16] [[file:../C1607/index.org][C1607]] — Short realization passed with a smaller label count. Include in C1618.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
