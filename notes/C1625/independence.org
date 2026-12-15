@@ -1,0 +1,67 @@
+#+title: transvection-paths · arbitrary order gaps with the same costs and the same Smith data
+#+date: 2026-12-14
+
+* The stronger separation
+:PROPERTIES:
+:ID: org:01a277c5-9e8b-74ad-8955-33d263a9a048
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+For a list write \(g(k)=\log_2 |H_k|\) and \(l(k)=\log_2|\Lambda\bmod2^k|\). As ambient rank varies, the possible pairs
+\[
+                    (g_1-g_2,\ l_1-l_2)
+\]
+between two spanning lists of primitive distinct directions modulo two with *identical path matrices* and open groups are exactly all pairs of eventually constant integer sequences vanishing at k=1,2, provided the directions at corresponding positions also agree modulo two and the exponents agree. Necessity under this last proviso follows from the first layer and eventual full growth. The constructions below satisfy the proviso. They can also have the same least full congruence level.
+
+In particular even the entire path matrix, the full Smith data of the additive lattice and the reduction of every direction together fail to determine the order tower at two. One may prescribe any eventually constant signed gap in binary logarithms beginning with two zeros. Conversely the actual orders can be held fixed while the linear orders vary in exactly the same way. These statements concern differences. Neither absolute order tower is arbitrary.
+
+* Verification of the shift in the independent report
+:PROPERTIES:
+:ID: org:01a277c5-9e8b-74ad-8955-33d1b0f52915
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Use [[file:independent.org][the delayed grids and compression proof]] and [[file:grid.org][the original q calculation]]. The shift by D works because the elementary divisor on the v-axis is two and the elementary divisor on its square is four. At precision \(2r+1\), the first possible hidden layer \(2r-1\) would have to contain \(vv^t\). Its \(e_{11},t\) entry is one, whereas the saturated span of the retained squares has zero there. At the next precision, that square is allowed in both leading spaces because q kills it. All corrections from then on are free. This argument counts kernels of maps on sets of increments that are homomorphisms for the appropriate product. It does not presume a linear parametrization of the dyadic group. I also checked the common terminal extension. A new direction has at most one dual component, so two distinct dual indices cannot interact before twice its depth. The two mixed directions at that doubled depth have pairing one, giving every missing off-diagonal. Thus the signed error-sequence result survives this check.
+
+* A second relation changes just one count
+:PROPERTIES:
+:ID: org:01a277c5-9e8b-74ad-8955-33d0e087dad9
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Use a rank-sixteen ambient lattice, adding two hyperbolic pairs with first vectors t and s to the original rank-twelve grid. In the active summand
+\(P=U\oplus W\oplus\langle t,s\rangle\)
+the last six coordinates lie in the radical. Start with either sign of the delayed grid at exponent \(2^r\) throughout, r≥1. That is, the pure \(e_{11}\) may already be replaced by \(e_{11}+2^r e_{22}\). Add the following directions at that same exponent.
+- \(t+a,\ s+a\) for the three pure A vectors.
+- \(s,\ s+e_{21},\ s+e_{22},\ s+e_{21}+e_{22}\).
+
+There are two settings. In the second replace only \(s+e_{22}\) by \(s+e_{22}+2^r e_{11}\). This changes no pairing in P. In particular every cost agrees between settings. All directions remain distinct and nonzero modulo two.
+
+The extra squares enlarge the initial span by eight. For each of t,s the three sums with A give its square and its two cross terms with A in the integral span of those sums and pure A squares, by reduction modulo two in that block. The last four directions then add two independent mixed coordinates between s and \(e_{21},e_{22}\) modulo two. To check the integral relations, without the switch the pure square of s is redundant integrally, and the seven nonzero binary vectors on \(\langle s,e_{21},e_{22}\rangle\) have the signed relation
+\[
+ \sum_{|I|=1} v_Iv_I^t-\sum_{|I|=2} v_Iv_I^t+
+                  v_{123}v_{123}^t=0
+\]
+where \(v_I\) is the sum of the indicated basis vectors. With the switch the last relation acquires a term divisible by \(2^r\) whose quotient has q one. Here q is the original two-entry functional on the W block. Crucially the old signed relation and this one use different switched columns. Neither relation depends on the other switch. The s-only redundancy has no W terms. Removing the old pure \(e_{11}\), the pure s and the triple sum leaves 31 columns independent modulo two. Each removed column can be eliminated with unit pivot by the three relations, first eliminating s in the triple relation if necessary. This controls *all* dependencies modulo \(2^r\).
+
+Thus through precision \(2r\) the two settings have equal counts in both models. At depth \(2r\) the common elementary space is again the codimension-one kernel of q on the symmetric arrays on P. Indeed the brackets of \(s+a'\) or \(t+a'\) with \(w_{ab}\) for \(a'\ne a\) supply the mixed tensors of s or t with P's old grid after subtracting known terms. The brackets between the two new triples for unequal plane directions supply \(s\odot t\). All pure radical directions pair to zero. No new odd bracket escapes the kernel.
+
+The old relation supplies the one missing direction in exactly one of the two counts as before. The seven-term relation supplies it in *both* counts precisely in the second setting, since the seven vectors lie in the radical and the corresponding transvections commute. The remaining relation involving s and A has no W projection and contributes nothing to q. To see that these suffice, collect words modulo \(2^{2r+1}\) as in the delayed grid proof. Subtract powers of these three relation words to leave exponents divisible by \(2^r\) and central commutators. At \(2r+1\) the old bracket between \(w_{11},w_{22}\) fills the space in every case. Thus the two settings differ in precisely one of the two order functions, by a step of size one at precision \(2r+1\). Use the unmodified old grid to change l alone, and the old grid with its modified pure vector to change g alone.
+
+For a step at \(2r+2\) apply the same D as in the independent report, doubling \(v=e_{11}+t\) and fixing the other coordinates in the basis replacing \(e_{11}\) by v. The new directions are distinct modulo two even after this operation, since the binary substitution sends \(e_{11}\) to t and the extra seven-point relation involves only \(s,e_{21},e_{22}\) modulo two. The \(e_{11},t\) entry of every individual square is still zero *before* applying D. The kernel check above applies verbatim. The codimension-one difference is invisible at \(2r+1\) and visible forever starting at \(2r+2\). This time compare group to group, or additive lattice to additive lattice, under the two settings.
+
+* Assembly
+:PROPERTIES:
+:ID: org:01a277c5-9e8a-7051-90d6-e4f5c956700c
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+For each desired unit difference of successive values in either function use the appropriate block. Exchange settings to choose its sign. Take orthogonal sums and complete as in the last section of [[file:independent.org][the independent report]] with \(d=\max(2r+3)\). In each block the only direction varying between settings is now the switched \(s+e_{22}\). Choose the added dual basis in that block with all its vectors evaluating oddly on this common binary vector. This ensures equality of every new cost. The added layers through \(2d-1\) have the same ranks and still miss cross terms between distinct dual coordinates, and at \(2d\) are full thereafter. Thus every pair constructed this way has common least full level \(2d\). If both sequences vanish take two identical copies of any example. Equality of the l functions is equivalent to equality of the Smith divisors by finite differences.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c5-9e8a-7051-90d6-e4f42e08d9c9
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+The two counts can vary independently because the first relation has a quadratic contribution and the second lives entirely in a commuting radical. The precision shift hides exactly one bit for one additional step. This leaves the fixed-rank economy problem open. The construction uses rank sixteen per unit jump, with no optimality claimed. It also leaves open what stronger invariant recovers actual orders more economically than the binary kernel in [[file:fibres.org][the membership and counting proof]].
