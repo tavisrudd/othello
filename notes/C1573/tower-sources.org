@@ -1,0 +1,266 @@
+#+title: C1573 · Sources for the division-tower comparison
+#+date: 2026-12-14
+
+* Scope and reading
+:PROPERTIES:
+:ID: org:01a27799-0079-7333-9a86-5b3cefdfddaf
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+Evidence for [[file:audit.org][J-D]] only. Zero sources read at full text, nineteen
+partial reads of research preprints. Four corresponding journal records
+checked at abstract/metadata only. Screened sets below are discovery
+leads. The comparisons and relevance judgments are mine. The private
+specification is [[file:overlap.org][the support theorem]] (statement, layer proof and parity
+argument) and [[file:decision.org][the proposed brief]], both read locally.
+
+I checked the overlap of full dyadic towers over a complex function
+field, including nested supports, truncation at four, and comparison
+with the division field of the shared marks. I also tested the variant
+with pairs (a_i, λ_c a_i), independent moving a_i, fixed nonzero
+ratios distinct up to inversion and different from ±1, where projecting
+parity vectors can give incomparable fields. No passage checked below
+supplies that joint statement or the color variant. This is bounded
+evidence for the owning ledger. It does not certify priority or exclude
+unexamined theorems. The sharp comparison is about joint images and
+restricted characters. Neither the generic radical formula nor the idea
+of comparing division fields at different levels should be claimed.
+
+* What the precedents give
+:PROPERTIES:
+:ID: org:01a27799-0079-7333-9a86-5b3b95a932b3
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+References S refer to [[file:audit.org][the existing source pins]], with identical
+litcache keys and SHA-256 rechecked here. All primary passages below
+were accessed via shared litcache PDF and Poppler. Version numbers
+refer to the preprints. Published statements were not checked.
+
+- S6 Yelton, arXiv:1410.2668v1. Read depth: partial. §1 setup and
+  Theorem 1.1. Full Γ(2) for independent odd-degree roots over the
+  splitting field. Here the roots already come in linked pairs.
+- S7 Yelton, arXiv:1802.10504v2. Read depth: partial. Theorem 1.1
+  definition of γ, Corollary 1.2(a), Theorem 2.4. Cite Theorem 2.4
+  for the generic four-division equality. Corollary 1.2(a) itself
+  gives an inclusion at eight in genus at least two. The specialization
+  argument of J-C also works with colors. Changing ratios changes which
+  linear factors of differences coincide. The individual formula gives
+  no exclusion of extra common elements higher in two towers.
+- S8 Yelton, arXiv:1703.10917v5. Read depth: partial. Proposition
+  3.1. A complete pairing pattern of 2g transvections with exponents
+  of valuation one suffices for Γ(4). In the ratio variant an exclusive
+  mark of unique color within its support has individual collision
+  meridians to every other endpoint. This permits the usual full star
+  after discarding one edge, using the complete-pattern identification
+  in J-F. Same-color marks can merge the like-sign collisions, so this
+  shortcut does not give the uniform argument.
+- S10 Garnek, arXiv:2207.01951v2. Read depth: partial. Theorem 1.2,
+  Question 1.5 and following paragraph, Theorem 1.6 including (1.2)
+  on PDF p. 3, references [7,8,14,19]. Direct precedent for asking
+  about intersections and allowing different levels. Formula (1.2)
+  reduces them to intersections of cyclotomic fields enlarged by
+  discriminant radicals for disjoint blocks of factors over Q. It
+  requires maximal images and separate odd primes dividing exactly
+  one discriminant to order one. Our labelled roots give trivial
+  residual action. Disjoint blocks of factors there need not mean
+  disjoint branch labels. The hypotheses are the key distinction.
+- S11 Lombardo, arXiv:2108.04270v1. Read depth: partial. Theorem
+  1.1 and next sentence. Strongly iso-Kummerian examples in dimension
+  at least four over number fields caution against deducing disjointness
+  from nonisogeny. This strengthens the earlier abstract check.
+- S14 Zarhin, arXiv:1310.6532v3. Read depth: partial. Theorem 1.1.
+  Even degree at least twelve with two rational roots and symmetric
+  or alternating group on remaining roots gives absolute simplicity.
+  That hypothesis fails for split roots.
+
+* Additional passage checks
+:PROPERTIES:
+:ID: org:01a27799-0079-7333-9a86-5b3a51a19ab5
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+Each arXiv identifier without version suffix is the litcache key.
+The following hashes are SHA-256 of the PDFs.
+
+- Yelton arXiv:1410.8110v1. Read depth: partial. Theorem 1.4(a,b)
+  on a single genus-two tower via a decorated tree and the action
+  of the scalar −1 on a radical. A quadratic step inside one tower.
+  7576111440099e7f8aed9ed0c6eff4c3099935e722b2fff7f1034a584c07bd34
+- Yelton arXiv:1903.06148v5. Read depth: partial. Theorem 1.1(a,b)
+  starts with a symmetric group in the residual image, unavailable here.
+  2e6b5320974506a9ecffa4d7fb15e9deb38fdaa6313e8c26a1f9862fe92642be
+- Hasson–Yelton arXiv:1707.00649v4. Read depth: partial. Theorem
+  1.2(a,b) through the outer action identification. The intersection
+  data relate punctures for local comparison of fundamental groups.
+  088f0c263607eccf0a4d2762f9a2556644d4f1de03ad219b0a81c522c7a586a0
+- Yelton arXiv:2504.00205v2. Read depth: partial. Theorem 1.3
+  opening through (6). Cluster data for one split degenerate curve
+  give a product describing an inertia element on its Tate module.
+  b64bb00446f04288c76bfc2e58fe7732a0510129df476250ed033b79d17ad4b8
+- Koymans–Morgan arXiv:2509.24937v1. Read depth: partial. Lemma
+  2.6 with proof. Multiplicative places forming a star yield geometric
+  endomorphism ring Z via S8. Relevant single-factor precedent.
+  ffa0bbece5e02834b4b6dffb253d92bad9327fc5e252e47408f712249d4a7d3d
+- Bartel–Morgan arXiv:2508.14026v2. Read depth: partial. Proposition
+  2.15 and proof opening (1–2). The binary rank-one maps of a basis
+  with all distinct pairings one generate the Lie algebra. The authors
+  credit S8 Lemma 3.2. This targets a complete pattern on one module.
+  8de22f7b4ab83912173abcb9d805696468f7dd2dee8f2a59f796f5465dcd96af
+- Garnek arXiv:2401.02377v3. Read depth: partial. Setup 1.2 opening
+  and Theorem 1.3. Odd prime, one unitary image, equality under
+  2-transitivity and a simple discriminant prime.
+  dab9c780a923897c6b294576eceaf73217a18d241b52fa5ce4e03c1cbdf6265b
+- Achter–Duan–Wang arXiv:2305.19134v3. Read depth: partial. Theorem
+  1.3 through (1.2) tests potential infinite torsion by Mumford–Tate
+  dimensions for absolutely simple factors over a number field.
+  fa687b7f18b0d8bc63523a1e36ad3f5972652eb8890ab66e64de867a184826a6
+- Gajda–Petersen arXiv:2401.05805v2. Read depth: partial. Theorem
+  1.1(a–d). Part (b) can apply to a product here but only yields
+  topological finite generation of the torsion Galois group.
+  3830cbac50ec2282d437014fd7e3d90d0a7a173a0f2fdaeddd7c40d2d1240e96
+- Daniels–Hatley–Ricci arXiv:1507.07423v1. Read depth: partial.
+  Definition 1.4 and Theorem 1.6. Index four for certain pairs
+  of elliptic curves over Q in the determinant-constrained group.
+  46ca73cce9c15492e31ac3162cead3a946ab6022e4e19800ff4ef730d4746a83
+- Daniels–Lozano-Robledo arXiv:1912.05618v2. Read depth: partial.
+  Theorem 1.7 opening and (1) through the first equation. Equality
+  at powers of two distinct primes on one elliptic curve over Q.
+  62a9dbbb5a3c9c976f8764c5d0d7d4c086d3bd4f18117e8bd974624387a14b27
+- Daniels–Morrow arXiv:2008.09886v3. Read depth: partial. Theorem A.
+  Distinct-prime entanglements on a single elliptic curve over Q.
+  ba9b5e07f4ee892c6e3230227d161b35a6424de36c9e2f0faf762127377bfee0
+- Yvon arXiv:2407.14370v3. Read depth: partial. §5 opening through
+  Proposition 5.1. Assumes equality of two elliptic division fields
+  and constrains prime powers by roots of unity.
+  4ab4f6858aad43c3b4e580f7655fe1f69fae129514a86ea32d6356f6cc52de64
+
+* Forward citations checked 2026-12-14
+:PROPERTIES:
+:ID: org:01a27799-0079-7333-9a86-5b3900aebfae
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+Each journal seed below has read depth: abstract/metadata only
+(title and counts from the three services, identifiers by DOI).
+Checked seed titles against the preprint pins. The graph sizes differ
+for every Yelton seed. Counts are records with duplicates retained.
+OA = OpenAlex, CR = Crossref, SS = Semantic Scholar.
+
+| pin | DOI | arXiv | OA id | OA | CR | SS |
+| S6 | 10.1016/j.jnt.2014.10.020 | 1410.2668 | W2090914201 | 13 | 9 | 15 |
+| S7 | 10.1515/ms-2017-0228 | 1802.10504 | W2964117996 | 4 | 2 | 3 |
+| S8 | 10.1002/mana.201800244 | 1703.10917 | W2604582342 | 5 | 1 | 4 |
+| S10 | 10.1090/proc/16628 | 2207.01951 | W4391247939 | 1 | 1 | 1 |
+
+GET templates below substitute the above columns verbatim (A for
+arXiv, D for DOI, W for OA id). Required HTTP 200 and valid JSON.
+Checked OA cited_by_count against meta.count and results length and
+SS citationCount against citations length. CR counts use message
+is-referenced-by-count. No zero on a journal seed. CR does not
+supply the list here. OA arXiv aliases resolved to the same work IDs
+and counts. CR arXiv aliases gave 404 and SS arXiv aliases 429,
+both uncounted gaps. No inference from missing alias records.
+
+#+begin_example
+https://api.openalex.org/works/https://doi.org/{D}
+https://api.openalex.org/works?filter=cites:{W}&per_page=100
+https://api.crossref.org/works/{D}
+https://api.semanticscholar.org/graph/v1/paper/DOI:{D}?fields=title,citationCount,citations.title,citations.externalIds
+https://api.openalex.org/works/https://doi.org/10.48550/arXiv.{A}
+https://api.crossref.org/works/10.48550/arXiv.{A}
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:{A}?fields=title,citationCount,citations.title,citations.externalIds
+#+end_example
+
+Inspected all 23 OA and 23 SS titles for related division fields,
+Galois images, transvections or product monodromy, prioritizing recent
+citing works and dyadic towers. OA abstracts available for 10, 3,
+4, 0 in table order. Also screened these reconstructed abstracts with
+the following case-insensitive expression and checked hits by context.
+
+#+begin_example
+.{0,30}(?:intersect|entangl|disjoint|product of|two Jacob|simultaneous|families of|division field).{0,40}
+#+end_example
+
+Hits on four records, one S7 citer and three S8 citers. The latter
+led to the local comparison, cluster and Lie algebra checks above.
+An abstract hit on a tensor product alone was insufficient for
+promotion. This covers the largest returned count for each seed,
+without assuming the graphs or title screens are complete.
+
+* Search log 2026-12-14
+:PROPERTIES:
+:ID: org:01a27799-0079-7333-9a86-5b3836537321
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+zbMATH Open GET https://api.zbmath.org/v1/document/_search with
+results_per_page=100 and these search_string values. Screened titles
+for division intersections involving multiple varieties or torsion
+fields over function fields. Positive counts from HTTP 200 JSON
+result length. Every zero was HTTP 404 with JSON internal_code
+“successful access. No results found.” No generic 404 counted as zero.
+
+- (0) ti:"division fields" & ti:"intersection"
+- (1) ti:"entanglement" & ti:"division fields"
+- (1) ti:"Jacobians" & ti:"products" & ti:"Galois"
+- (4) ti:"torsion fields" & ti:"abelian varieties"
+- (0) ti:"hyperelliptic" & ti:"torsion fields"
+- (0) ti:"hyperelliptic" & ti:"paired"
+
+Preliminary identifier lookups for the four seed A values used
+https://arxiv.org/abs/{A} (citation_doi or DOI link) and for S7
+https://api.zbmath.org/v1/document/_search?search_string=arxiv%3A1802.10504
+(first record only). Journal pins checked independently as above.
+
+Web search except L (arXiv literature search via web, rewritten
+snippets for discovery only), long response, one query at a time
+per result set. Counts include duplicates, with R1 and E4 explicit
+empty results. D and F were identifier lookups, limited to matching
+titles, URLs and identifier strings. D counts for the final usable
+runs only after initial parsing probes. L counts include repeated
+snippets, screened by title for multiple abelian varieties, matching
+division fields and large hyperelliptic images. For T, R and E the
+second count gives hits on title, URL or returned snippet combined,
+case insensitive. Reviewed hit titles for joint action on related
+Jacobians, shared branch loci or two-variety comparisons. The date
+operator did return older results. No date exclusion after retrieval.
+
+#+begin_example
+T,R  hyperelliptic|superelliptic|jacobians|abelian varieties
+E    entangle|disjoint|intersection of division|common roots|sharing the same division
+#+end_example
+
+- D0 (14) Yelton "dyadic division field" DOI abelian subextension
+- D1 (20) Yelton "Images of 2-adic representations" DOI Jacobian
+- D2 (19) Yelton "boundedness results" DOI hyperelliptic
+- D3 (19) Garnek "Products of hyperelliptic Jacobians" DOI
+- T0 (18, 13) "division fields" intersections "Jacobians" common torsion fields shared roots entanglement after:2024-01-01
+- T1 (14, 10) "2-adic" "hyperelliptic" "entanglement" products torsion after:2024-01-01
+- T2 (12, 12) "dyadic division" hyperelliptic Jacobians "Yelton" after:2024-01-01
+- T3 (10, 1) "division fields" abelian varieties containment torsion fields intersection 2026 site:arxiv.org
+- T4 (19, 18) "Galois images" products "Jacobians" Garnek independent after:2024-01-01
+- L0 (12) Intersections of division fields of two distinct abelian varieties joint Galois representations common torsion
+- L1 (12) dyadic torsion fields of hyperelliptic Jacobians monodromy common branch points families
+- L2 (12) adelic Galois images products of Jacobians entanglements 2-adic intersection
+- R0 (18, 8) hyperelliptic Jacobians "paired branch points" ratios division fields monodromy torsion roots
+- R1 (0, 0) "common branch points" hyperelliptic Jacobians "division fields" intersection Kummer square roots
+- R2 (21, 3) hyperelliptic Jacobian paired roots "colored" hyperplane arrangements monodromy torsion braid
+- R3 (12, 9) "hyperelliptic" "fixed ratio" branch points Jacobians monodromy torsion pairwise differences
+- R4 (19, 13) hyperelliptic Jacobian intersections division fields "pairs" branch points equal ratios Galois Kummer classes "4-torsion"
+- R5 (6, 2) "hyperelliptic" "gain graph" arrangement pure braid group monodromy torsion Jacobian
+- R6 (22, 22) "multiplicative" translates pairs Weierstrass points "hyperelliptic" monodromy product Jacobians division fields
+- E0 (4, 4) "entanglements" "division fields" "two abelian varieties" intersect torsion products arithmetic Goursat
+- E1 (18, 15) "division fields" "two elliptic curves" 2-adic intersection entanglement nontrivial common Q torsion
+- E2 (16, 5) "intersection of division fields" Jacobians Garnek abelian varieties 2026 torsion points
+- E3 (13, 4) "adic" "hyperelliptic" "common roots" Jacobian division field linear disjointness ramification Galois group products
+- E4 (0, 0) "intersections" "2-power division fields" Galois "two elliptic curves" entanglements quadratic
+- F0 (1) site:arxiv.org "Elliptic curves with maximally disjoint division fields"
+- F1 (2) site:arxiv.org "A group theoretic perspective on entanglements of division fields"
+- F2 (10) site:arxiv.org Yvon "division fields" two elliptic curves coincidence
+
+The ratio searches R were especially noisy. A paper using only
+arrangement terminology could escape the filter. I did not pursue
+every elliptic example or every indexed mention. MathSciNet NOT
+COVERED (authentication), Google Scholar NOT COVERED (automated
+access restrictions). No independent public wording change.
