@@ -195,7 +195,7 @@ remaining middle column by its horizontal job followed by vertical units.
 This gives the stated number of lists. In one dimension use successive
 unit jobs.
 
-Lower bound: for a nonzero cellLower bound: for a nonzero cell a, let A_a be the component worth 1 on the
+Lower bound: for a nonzero cell a, let A_a be the component worth 1 on the
 nonzero cells not strictly below a. Compare it with A_a minus a. Writing
 a = B - l, separation requires g(l) = g(B), and g(m) < g(l) for every other
 l-incomparable load m. Let l and m be incomparable with l + m ≤ B. Suppose T

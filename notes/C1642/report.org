@@ -1,0 +1,169 @@
+#+title: C1642: synthesis of the allocation summary results
+#+date: 2026-12-15
+
+* Status
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92b2afc28349
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+Draft. The theorem matrix waits for the cold proof read and the prior-work check.
+Read with the corrected [[file:../C1645/report.org][C1645]], [[file:../C1646/report.org][C1646]] and [[file:../C1647/report.org][C1647]]. The four statements below were
+proposed in an Astra review pass on 2026-12-15. The proofs here were written
+independently from its short summary. No priority is claimed.
+
+Proposed spine: how the permitted future edits change both the information an
+exact summary must keep and the difficulty of choosing tests that identify it.
+
+* A. Variable scores
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92b1babc60a0
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+Use the r by r box of C1647, R = r + 1 and N = R^2 - 1. Each nonzero cell a holds
+one score s(a) in 0..S, S ≥ 1, with 0 meaning absent. An edit assigns one score.
+Every V(b) = max of s(a) over a ≤ b may be read. Call a present cell a kept if at
+most k cells strictly below it have score at least s(a).
+
+*Theorem A.* For 0 ≤ k ≤ N - 1 two sources agree through k further edits exactly
+when they have the same kept cells with the same scores. The space needed is
+
+: Θ( R^2 log(1 + S sqrt(k+1) / R) ) bits.
+
+Proof of the quotient. After at most k edits let an unedited cell attain V(b)
+= v > 0, and choose a minimal such cell a. Every other cell strictly below a
+with original score at least v was edited, so a is kept. Edited scores are
+known, so V(b) is the maximum over edited cells and unedited kept cells. Conversely, a
+is kept exactly when s(a) is the largest t for which a lies in H_k of the level
+set {s ≥ t}. If the kept data differ, some level gives different H_k sets.
+Theorem 5 of C1647 then separates those two level sets within k withdrawals,
+which here assign score 0.
+
+Lower bound. Put h = floor(sqrt(k+1)) and cut the levels i + j = 1..2r into
+L = ceil(2r/h) bands. A cell has at most h^2 - 1 ≤ k strict predecessors in its
+band. If S ≥ 2L, give the bands disjoint score intervals of floor(S/L) values,
+increasing with the level. Earlier bands have lower scores, so every cell is
+kept, and the cells have independent choices. This gives N log2 floor(S/L) bits.
+If S < 2L, choose the min(S,L) largest bands, number them 1, 2, ... by level, and
+let a cell of band q have score 0 or q. All other cells are 0. Present cells
+are again kept. This gives at least N min(S,L)/L bits. Both have the stated
+order, since L is of order R/sqrt(k+1).
+
+Upper bound. If S ≤ R/sqrt(k+1), store H_k of every level set. C1647 gives
+O(S R sqrt(k+1)) bits. Otherwise use q = ceil(R/sqrt(k+1)) buckets of consecutive
+scores. Store one bit per cell saying whether it is kept, in N bits. For each
+bucket floor t let F be the kept cells of score at least t, and store H_k(F).
+These q sets cost O(q R sqrt(k+1)) = O(R^2) bits. They determine the bucket of a
+kept cell a: if a is in F, either it is in H_k(F) or more than k members of
+H_k(F) lie below it. If s(a) < t, every member of F below a has a larger score
+than a, so there are at most k of them. Finally store each kept score within
+its bucket, using O(N log(1 + S/q)) bits. ∎
+
+Checks at the ends: S = 1 gives order R sqrt(k+1). At k = 0 it gives the order
+R^2 log(1 + S/R) for monotone score tables. At k = N - 1 it gives R^2 log(1+S).
+
+*Corollary A'.* Suppose instead that a withdrawn option privately keeps its
+score in 0..S and may be restored. Already for k = 1 the space is
+Θ(R^2 log(S+1)) bits. Withdraw everything. One restoration of a followed by V(a)
+reads its hidden score, so all (S+1)^N choices are distinguishable. Full storage
+attains the order.
+
+Thus a restoration that brings back an old value is far more expensive than an
+edit that supplies a new one. If hidden scores have only one possible value the
+corollary says nothing and the binary theorem applies.
+
+* B. Bounded edits under a restricted family of tests
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92b057e94fb4
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+Let X be a finite label set and x ⊆ X the available labels. Each permitted test
+asks whether x meets a region W. The regions form any family. An edit
+assigns the availability of one label.
+
+*Theorem B.* The number of classes through k further edits is the number of
+distinct unions of sets W \ D, with W a region, D ⊆ W and |D| ≤ k, including the
+empty union. All subsets of the union of the regions are distinguishable exactly
+from
+
+: k = max over observed labels a of ( min over regions W containing a of |W| - 1 ).
+
+Proof. A read after edits is already known to be 1 if an available edited label
+lies in W. Otherwise it asks whether x meets W \ D, where D is the set of edited
+labels in W. Every such question with |D| ≤ k arises by withdrawing D. The
+answer is no exactly when W \ D lies in the complement of x. So the answers are
+equivalent to the union of all such sets contained in that complement, and
+every union occurs. All subsets are distinguished exactly when every singleton
+{a} is one of the sets, since a singleton is a union only of itself. ∎
+
+With scores, use pairs (a,t) and threshold regions as in C1645, Theorem 7, and
+delete at most k whole label columns. The same proof applies. For k = 0 and the
+tests there, this is the class count of C1645. For reads at every grid cell the
+region of b is everything below it, and the horizon is the N - 1 of C1647.
+
+* C. Several families
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92af4ea953e1
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+The exact separating length for named edits with free skips has a finite
+formulation: choose which source wins, a budget, a winning allocation P and its
+final scores, pay for the edits inside P, then withdraw a minimum set of options
+outside P that meets every allocation of the other source reaching the same total.
+Allocations inside P must fall short by themselves.
+
+Minimizing over final scores is necessary. It is not enough to expose P and
+withdraw. Take budget 2 and S = 3. Family one has an option l of load 1, with
+score 1 in x and 0 in y. Family two has options m_1..m_q of load 1 and score 1.
+Family three has options d_1..d_q of load 2 and score 2. For q = 3, checked
+exhaustively, withdrawals need 3 edits. Raising m_1 to score 2 needs one: the
+totals at budget 2 are then 3 and 2.
+
+This statement defines the minimum. No efficient algorithm or closed formula is
+given, and no general hardness claim is made here.
+
+* D. Choosing tests becomes set cover
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92ae1b27f245
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+*Theorem D.* For a given explicit family of permitted tests with two resources,
+each a single outside menu with rewards 1, finding a smallest subfamily that
+preserves every distinction through k edits is NP-hard when k ≥ N - 1.
+
+Proof. Let a set cover instance have elements 1..n and sets A_1..A_m covering
+them. Let B = (n,n) and place element i at the cell a_i = (i, n+1-i). These cells
+are pairwise incomparable. For A_j use one family with options of load B - a_i
+and reward 1, for i in A_j. Then g(B) = 1, and g(B - x) = 1 exactly when x ≤ a_i for
+some i in A_j. The region of test j is the set of nonzero cells below its
+elements. For k ≥ N - 1, Theorem B says that a family distinguishes exactly the subsets
+of the union of its regions. A subfamily preserves all distinctions exactly
+when its union is unchanged, which is when its sets cover 1..n. The box has
+polynomial size. ∎
+
+For k = 0, C1645 Theorem 7 gives the minimum from irreducible sets, in polynomial
+time for an explicit family with readable regions and bounded H. The proof uses
+a nonhereditary test family: each permitted test is one named menu. It says
+nothing about intermediate k or about catalogues with free deletion, where
+smaller tests are also available.
+
+* Added control
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92adc2bff0d0
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+: nix shell nixpkgs#python3 --command python3 notes/C1642/check_strengthenings.py
+
+It brute-forces C1645 Theorems 5 and 7, the quotient in C1647 Theorem 5, the
+quotient in Theorem A, Theorem B at every k, and the gadget in Theorem D.
+Domains are in its output. It does not test lower bounds on lists, space orders
+or the C1645 menu reduction. The example in C was checked by a separate
+exhaustive run that is not kept.
+
+* Open
+:PROPERTIES:
+:ID: org:01a27b01-0484-7767-9d17-92ac943b5984
+:ADDED: [2026-12-15 Tue 11:39]
+:END:
+- Intermediate k in Theorem D, and free deletion of menus or options.
+- A useful special case of C, for example one shared capacity and unit loads.
+- Prior work for A to D. Not searched.
