@@ -1,0 +1,271 @@
+#+title: C1677 · The period over abelian tails with either imaginary quadratic field
+#+date: 2026-12-15
+
+* Scope and output
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26fc22252cd5
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Take \(A=176c2\) and use \(A'=A^{(3)}\) in both cases.
+Let \(k/\mathbf Q\) be finite abelian totally real of odd
+degree \(d>1\), unramified at 29. Put
+\[
+ M=\mathbf Q(\sqrt{-11})\ \text{or}\ \mathbf Q(\sqrt{-33}),
+ \qquad F=kM.
+\]
+Assume the three companion nonzeros of [[file:../C1554/replay.org][the existing check]]
+persist for twists by every character of \(k/\mathbf Q\).
+Keep the automorphy, separation and local representation inputs
+of [[file:assembly.org][the assembly]]. Then its period construction gives, for
+each \(F\), a definite pair on \(V_6\subset V_7=V_6\perp1\),
+a nonzero diagonal period at paired neat levels hyperspecial
+at *all* places over 29, and the split Green prescriptions
+below. The standard systems are the base change of the
+unitary symmetric fifth of \(A'\) and the corrected cuspidal
+six-block plus 1, with the same dual conventions as before.
+
+All finite defects and integral costs may depend on the field.
+The argument does not require \(29\nmid d\). This is the period
+step only. It does not verify the subsequent integral models,
+reciprocity or rational descent.
+
+* Supplying the central value and full residual image
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26fba14e546a
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Write \(\chi_b\) for the primitive quadratic character of
+\(\mathbf Q(\sqrt b)\). Use the single-curve family \(A\)
+and seeds \((A,5,\chi_b)\) for \(b=3,-11,-33\) in
+[[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.tex][odd-symmetric-nonvanishing, Theorem on the common tail]]
+and [[file:../../papers/odd-symmetric-nonvanishing/sections/tower.tex][its construction]]. Pass beyond the three seed indices
+and the splitting indices for \(2,3,11,29\). Every finite
+subextension of this tail satisfies the hypotheses above,
+including those of degree divisible by 29.
+
+The full residual image from [[file:start.org][the elliptic check]] persists over
+\(F(\sqrt3)\). Indeed its intersection with the rational
+29-division field of \(A\) is abelian over \(\mathbf Q\),
+hence lies in the determinant field \(\mathbf Q(\zeta_{29})\)
+since the derived group of \(\mathrm{GL}_2(\mathbf F_{29})\)
+is \(\mathrm{SL}_2\). The former field is unramified at 29
+and the determinant field totally ramified. The twist is
+trivial on this subgroup, giving full image for \(A'\) too.
+
+Start with the rational cuspidal symmetric fifth twisted by
+\(\chi_3\), since the power is odd. Use successive cyclic
+prime-degree base changes along a composition series for
+\(F/\mathbf Q\), as in [[file:start.org][the starting argument]]. At each step
+choose Frobenius outside the step subgroup but acting trivially
+on \(A'[29]\), by full image over the final field and Chebotarev.
+Avoid all exceptions to the preceding weak lifts. The unnormalized
+symmetric trace is 6 modulo 29, so the unitary trace is nonzero
+in characteristic zero. Every nontrivial character of this step
+changes that trace, even for a step of degree 29. This excludes
+a self-twist and preserves cuspidality. Denote the resulting
+unitary self-dual cusp by \(\Pi_0\). At infinity the quadratic
+sign disappears over the complex field.
+
+It suffices to use the partial standard value. Omit all primes
+ramified in the fields or data and any further fixed exceptions,
+using a rational set and all its prolongations. The unramified
+factorization gives
+\[
+ L^S(1/2,\Pi_0)=
+ \prod_{\chi\in\widehat{\mathrm{Gal}(k/\mathbf Q)}}
+ L^S(1/2,\mathrm{Sym}^5 A\otimes\chi_3\chi)\,
+ L^S(1/2,\mathrm{Sym}^5 A\otimes\chi_3\chi_M\chi).
+\]
+Here \(\chi_M\) is the quadratic character of \(M\). The products
+\(\chi_3\chi_{-11}\) and \(\chi_3\chi_{-33}\) give respectively
+\(\chi_{-33}\) and \(\chi_{-11}\), taking primitive representatives.
+All terms are nonzero since the omitted rational local factors
+are regular and nonzero by temperedness. This argument requires
+no local monodromy comparison at a ramified prime.
+
+* A splitting character without principality
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26facc29f53e
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Fix one complex embedding of \(M\). Write \(\eta_0\) for the
+idele class character of \(M/\mathbf Q\). At each ramified
+rational prime \(l\) extend
+\(\eta_{0,l}|_{\mathbf Z_l^\times}\) to the units of
+\(M\otimes\mathbf Q_l\). Indeed choose an open congruence
+subgroup meeting the rational units inside the kernel, then
+extend the induced character of a subgroup of a finite abelian
+group to that group. This works also at two. Use the trivial
+unit character elsewhere, giving \(\epsilon\) on the finite
+integral units. On
+\(M^\times\widehat{\mathcal O}_M^\times\mathbf C^\times\)
+put
+\[
+    \mu_M(buz)=\epsilon(u)\,z/|z| .
+\]
+The ambiguity is a global unit. Both fields have units
+\(\{\pm1\}\), and \(\epsilon(-1)=-1\) because
+\(\eta_{0,\infty}=\operatorname{sgn}\). Thus this is a character.
+Extend it to the full idele group with values in the circle
+by adjoining roots on the finite class quotient. Continuity
+follows from openness of the initial subgroup. Its restriction
+to the rational ideles equals \(\eta_0\) by the unit and real
+restrictions and principality over \(\mathbf Q\).
+
+Put \(\mu=\mu_M\circ N_{F/M}\). On the ideles of \(k\) this is
+\(\eta_0\circ N_{k/\mathbf Q}=\eta_{F/k}\), hence
+\(\mu^c=\mu^{-1}\). Its infinite component is \(z/|z|\) at
+each of the \(d\) embeddings extending the chosen one. It
+is unramified at every place above 29 and away from primes
+dividing the discriminant of \(M\). In particular the norm
+pullback introduces no extra exponent \(d\) at an individual
+embedding. The corrections \(\mu^{\pm1}|\cdot|^{-1/2}\)
+have algebraic infinity type as before.
+
+* First descent at all required places
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26f90e1256d9
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Choose a fixed finite set \(B\) of places of \(k\) including
+those over \(2,3,11\), all ramification of \(k\), and enough
+places to make the integers of \(F\) principal after inverting
+their prolongations. Representatives of every ideal class
+can be taken coprime to 29 by approximation, so no place over
+29 need enter \(B\). At 29 the rational input is good and
+both fields unramified. Strong unramified base change gives
+the prescribed factors there through every cyclic step.
+The same applies everywhere outside \(B\), enlarging \(B\)
+away from 29 for any fixed defects if needed.
+
+The proof of [[file:../C1674/labesse.org][Labesse separation]] uses \([k:\mathbf Q]\ge2\).
+Use an individual holomorphic pseudocoefficient at every
+real place. The product of the principal Lefschetz traces
+is nonzero in any degree. Put all proper transfer twist
+defects outside \(B\) among the designated spherical variables
+together with all places over 29 and the split genericity test.
+Separate the cuspidal GL list elsewhere and then vary those
+variables. This forces the complete unramified system of
+\(\Pi_0^\vee\) outside \(B\), including inert places, with
+no sign assumption. The split tempered support argument
+excludes proper residual exponents.
+
+For this cusp contributor apply [[file:holomorphic.org][the first holomorphic index]]
+at every embedding. The ordinary cohomology class has degree
+\(\sum j_i\le9d\), each \(j_i\le9\). For its lower bound use
+the hyperbolic adaptation of [[file:../C1554/pel-shift.org][the PEL product]] with endomorphisms
+\(F\times M\), balanced signatures at all \(d\) embeddings
+and the CM line of \(M\). The product map is still
+\((g,z)\mapsto(zg,z)\); its inverse is literal division by
+the line scalar. The reflex field is \(M\). Use a fresh
+rational \(P>2\) split completely in \(F(\sqrt3)\), with
+elliptic image \(\mathrm{diag}(a,a^{-1})\) for \(a\) of order
+28 modulo 29. Then \(P\equiv1\bmod29\). Both the torus and
+all \(d\) rank-six factors are split. Each block sees distinct
+exponents \(\pm1,\pm3,\pm5\), up to common scalar. There
+are no coroots between blocks. In Hamann–Lee v6, Assumption
+1.8, the local field degrees are all one, sizes \(6,\ldots,6,1\)
+and \(s(G)=0\). The adjoint is simple over \(\mathbf Q\)
+by transitivity on the absolute simple factors. Dimension
+\(9d>1\) gives 1.15 by Remark 1.16. Theorem 5.2 gives the
+ordinary lower bound \(9d\) after the same reduction and
+cuspidal injection as in [[file:../C1555/descent-disposition.org][the descent check]]. The constant
+torus functions require no division. Thus every factor has
+\(j_i=9\), yielding the required holomorphic \(\sigma_0\).
+
+* Both theta steps, levels and return transfer
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26f8aa773afb
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Apply [[file:doubling.org][the raw doubling proof]] to the partial value above.
+All real coefficient arguments are local, the number of
+vacua is \(d\), and a coherent term fixes a positive definite
+\(V_6\) at every embedding. Keep its self-dual indicators at
+every good finite place. For \(M=\mathbf Q(\sqrt{-11})\) the
+prime 29 is inert, since \(29\bmod11=7\) is nonsquare. For
+\(M=\mathbf Q(\sqrt{-33})\) it splits since 3 is also nonsquare
+modulo 29. The local degrees of \(k\) are odd, preserving
+these alternatives. In either case the additive character
+has unit conductor there. The integral Levi and both radicals
+fix the lattice indicators, also for the line with unramified
+\(\mu\). The paired self-dual hyperspecials satisfy
+\(K_7\cap H_6=K_6\). No identification with split GL at 29
+is used.
+
+Take \(t>1000\) fresh, split completely in \(F(\sqrt3)\),
+with elliptic Frobenius a scalar of order seven modulo 29.
+Choose \(S_t\) to contain every one of the \(d\) places over
+\(t\). At each impose the [[file:split.org][Green type]]. The proof in
+[[file:local.org][the finite-type construction]] takes a tensor over any such
+finite set. Indeed the cyclic span under \(G_{S_t}\) of
+the one reverse function, with the first definite vector
+fixed, surjects onto \(\sigma_{0,S_t}\) by its nonzero pairing
+and irreducibility. Compact projection after tensoring with
+the line lifts the product type. At infinity append the
+\(d\) line vacua.
+
+For clarity on levels, left translate a detecting point
+rationally into the good compacts outside \(B\cup S_t\).
+The finite norm-one determinant is \(x/\bar x\) by Hilbert 90.
+Make \(x\) a unit outside that set by a principal correction,
+using the choice of \(B\). Rational determinant corrections
+and local unit determinants lift via the split hyperbolic
+Levi, then strong approximation for the special unitary group
+does the rest. The rational point for the nonzero line sum
+can be chosen integral outside \(B\cup S_t\) by additive
+approximation away from a place above two. Shrink one coset
+there as in the local proof. Inverting the oscillator at
+the detecting point leaves every good indicator unchanged,
+including all places above 29.
+
+One Green factor suffices for cuspidality of the nonzero sum.
+The product real characters are \((4^3;-3^3)\) everywhere.
+Its projection onto a nonzero cusp copy \(\tau\) retains
+all the types. The single-kernel identity gives the definite
+period as the squared norm of that projection before choosing
+one retaining definite summand. The common first vector is
+unchanged. Use the exact-intersection construction of
+[[file:local.org][the level check]] at the exceptional places and keep all
+other paired hyperspecials. Deep level at one fixed bad
+place ensures neatness. Clear denominators only after
+choosing the integral test. No uniform valuation is asserted.
+
+Finally [[file:holomorphic.org][the second index]] gives Labesse's sign condition
+independently at all \(d\) real places. Corollary 5.3
+identifies the ramified split transfers. A single split
+supercuspidal forces a single cuspidal \(\Xi\), with the
+same regular real tuple at every embedding. The six characters
+in each Green orbit have order \(t^6-1\), prime to 29 since \(t\) has order seven
+modulo 29. The correction \(\Pi^\natural=\Xi\mu^{-1}\)
+does not change these inertia characters. The [[file:../C1554/fixed-theta-transfer.org][split and
+inert local comparisons]] apply verbatim at almost all places
+to give \(\Pi_0,\Pi^\natural\boxplus1\) on the definite
+side up to the stated duals.
+
+* Mystery ledger and reading boundary
+:PROPERTIES:
+:ID: org:01a27c1f-73b4-77ba-802c-26f7a939ef4e
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+The nonprincipal class group of the second quadratic field
+does not obstruct the splitting character. Finite class
+choices only affect fixed data. At 29 the oscillator already
+supplies simultaneous spherical vectors even for an inert
+extension. Degree divisible by 29 causes no loss in this
+period construction. Any later transfer of an integral
+nonvanishing bound across a varying degree is separate.
+
+This is a directed extension of the linked arguments. For
+the tail use =odd_symmetric_nonvanishing.tex= lines 61–96
+and =sections/tower.tex= in =odd-symmetric-nonvanishing=.
+The descent and analytic source checks are recorded in
+=start.org=, =holomorphic.org=, =doubling.org= and =local.org=.
+The companion computations and the tail theorem are imported,
+without a new numerical replay or priority claim.
