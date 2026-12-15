@@ -6,15 +6,19 @@ hidden prompt when authentication is required.
 import argparse
 import collections
 import json
+import os
 import re
 import sys
+import tempfile
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
 
-from paper_repos import api_open, auth, git, guard, owner, select
+from paper_repos import api_open, auth, git, guard, owner, root, select
+
+CACHE_SECONDS = 24 * 60 * 60
 
 
 def versions(tags):
@@ -23,6 +27,55 @@ def versions(tags):
         for t in tags
         if re.fullmatch(r"v(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)", t)
     }
+
+
+def cached_current(name):
+    """A cache hit can skip work, never authorize publication."""
+    directory = root / name / ".git"
+    try:
+        record = json.loads((directory / "paper-releases.json").read_text())
+        if (
+            record["repository"] != f"{owner}/{name}"
+            or not 0 <= time.time() - record["checked"] < CACHE_SECONDS
+        ):
+            return None
+        snapshot = (directory / "push-all-remote-tags").read_text().splitlines()
+        local = git(
+            name, "for-each-ref", "--format=%(objectname) %(refname)", "refs/tags"
+        )
+        if sorted(local.splitlines()) != sorted(snapshot):
+            return None
+        stable = versions(line.split(" refs/tags/", 1)[1] for line in snapshot)
+        if not stable:
+            return None
+        tag = stable[max(stable)]
+        if record["latest"] != tag or not isinstance(record["releases"][tag], int):
+            return None
+        if (
+            git(name, "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}")
+            == record["commit"]
+        ):
+            return tag
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        pass
+    return None
+
+
+def remember(name, tag, sha, releases):
+    directory = root / name / ".git"
+    record = {
+        "repository": f"{owner}/{name}",
+        "checked": time.time(),
+        "latest": tag,
+        "commit": sha,
+        "releases": releases,
+    }
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as tmp:
+            json.dump(record, tmp, sort_keys=True)
+        os.replace(tmp.name, directory / "paper-releases.json")
+    except OSError as exc:
+        print(f"{name}: release cache unavailable ({exc})", file=sys.stderr)
 
 
 class RequestGate:
@@ -151,6 +204,7 @@ def plan(name):
     if published:
         last = api(name + "/releases/latest")["tag_name"]
         if last == tag:
+            remember(name, tag, sha, {r["tag_name"]: r["id"] for r in published})
             return "current", tag
         if not versions([last]) or max(versions([last])) >= max(remote):
             return "skip", f"review latest release {last} vs tag {tag}"
@@ -170,6 +224,11 @@ def run():
         "--apply", action="store_true", help="publish matching releases on GitHub"
     )
     parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="ignore the 24-hour cache and query GitHub for every selected repository",
+    )
+    parser.add_argument(
         "--jobs",
         type=int,
         choices=range(1, 5),
@@ -181,12 +240,23 @@ def run():
     )
     args = parser.parse_args()
     names = select(args.repos)
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "paper-releases"}
-    headers.update(auth("releases", required=args.apply or len(names) > 5))
     counts = collections.Counter()
+    unchecked = []
+    for name in names:
+        tag = None if args.refresh else cached_current(name)
+        if tag:
+            print("cached", name, tag, flush=True)
+            counts["cached"] += 1
+        else:
+            unchecked.append(name)
+    if not unchecked:
+        print(dict(counts))
+        return
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "paper-releases"}
+    headers.update(auth("releases", required=args.apply or len(unchecked) > 5))
     pending = {}
     gate = RequestGate()
-    for name, (status, detail) in preview(names, args.jobs):
+    for name, (status, detail) in preview(unchecked, args.jobs):
         counts[status] += 1
         if status == "ready":
             pending[name] = detail
@@ -215,6 +285,7 @@ def run():
             print("published", result["html_url"], flush=True)
             if result["tag_name"] != tag or result["body"] != tag:
                 raise SystemExit(f"{name}: check published content")
+            remember(name, tag, sha, {tag: result["id"]})
             time.sleep(2)
     if counts["skip"]:
         raise SystemExit(1)

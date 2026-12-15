@@ -2,6 +2,7 @@
 
 import importlib.util
 import io
+import tempfile
 import threading
 import unittest
 from pathlib import Path
@@ -23,6 +24,14 @@ def failure(status, headers):
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
+        sandbox = tempfile.TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        self.root = Path(sandbox.name)
+        repo_root = patch.object(r, "root", self.root)
+        repo_root.start()
+        self.addCleanup(repo_root.stop)
+        for name in ("a", "b"):
+            (self.root / name / ".git").mkdir(parents=True)
         r.headers = {}
         r.gate = r.RequestGate()
 
@@ -87,7 +96,7 @@ class ReleaseTests(unittest.TestCase):
         def publish(path, body):
             self.assertIs(threading.current_thread(), main)
             self.assertEqual(body["body"], "v0.2.0")
-            return dict(body, html_url=path)
+            return dict(body, html_url=path, id=123)
 
         with (
             patch.multiple(
@@ -107,3 +116,52 @@ class ReleaseTests(unittest.TestCase):
                 [c.args[0] for c in r.api.call_args_list], ["a/releases", "b/releases"]
             )
             sleep.assert_called_with(2)
+
+    def test_cached_release_skips_network_and_auth(self):
+        snapshot = self.root / "a/.git/push-all-remote-tags"
+        snapshot.write_text("obj refs/tags/v1.10.0\nold refs/tags/v1.9.0\n")
+        r.remember("a", "v1.10.0", "abc", {"v1.10.0": 123})
+        with (
+            patch.object(r, "select", return_value=["a"]),
+            patch.object(r, "git", side_effect=[snapshot.read_text().strip(), "abc"]),
+            patch.object(r, "auth") as auth,
+            patch.object(r, "api") as api,
+            patch.object(r.sys, "argv", ["release", "--apply"]),
+        ):
+            r.run()
+            auth.assert_not_called()
+            api.assert_not_called()
+
+    def test_stale_moved_missing_or_corrupt_cache_is_a_miss(self):
+        snapshot = self.root / "a/.git/push-all-remote-tags"
+        tag = "obj refs/tags/v1.0.0"
+        r.remember("a", "v1.0.0", "abc", {"v1.0.0": 123})
+        self.assertIsNone(r.cached_current("a"))
+        snapshot.write_text(tag)
+        with patch.object(r, "git", return_value=tag + "\nnew refs/tags/v2.0.0"):
+            self.assertIsNone(r.cached_current("a"))
+        with patch.object(r, "git", side_effect=[tag, "changed"]):
+            self.assertIsNone(r.cached_current("a"))
+        with patch.object(r, "CACHE_SECONDS", 0):
+            self.assertIsNone(r.cached_current("a"))
+        snapshot.with_name("paper-releases.json").write_text("{")
+        self.assertIsNone(r.cached_current("a"))
+
+    def test_forced_refresh_and_publish_recheck(self):
+        with (
+            patch.object(r, "select", return_value=["a"]),
+            patch.object(r, "cached_current") as cached,
+            patch.object(
+                r,
+                "plan",
+                side_effect=[("ready", ("v1", "v2", "abc", 1)), ("current", "v2")],
+            ),
+            patch.object(r, "auth", return_value={}),
+            patch.object(r, "guard"),
+            patch.object(r, "api") as api,
+            patch.object(r.sys, "argv", ["release", "--refresh", "--apply"]),
+            self.assertRaisesRegex(SystemExit, "changed during preview"),
+        ):
+            r.run()
+        cached.assert_not_called()
+        api.assert_not_called()
