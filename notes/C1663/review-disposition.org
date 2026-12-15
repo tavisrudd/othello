@@ -2,6 +2,7 @@
 #+date: 2026-12-15
 
 Report: [[file:referee-1.org][referee-1.org]], judged at 823f3eae4. Recommendation: accept after minor revision. No error found.
+Second reading at 2fe6e7307: accept, subject to one related-work correction and three copy edits, all applied.
 
 | Point                                      | Action                                                                        |
 |--------------------------------------------+-------------------------------------------------------------------------------|

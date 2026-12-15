@@ -424,3 +424,113 @@ support the related-work account of what is already known for S = 1, d = 2 and s
 (major 4); reduce symbol clashes (major 5). Major 6 is a suggestion that would improve the
 hardest page. None of these changes a theorem. A second reading would only need to confirm the
 rewritten paragraphs.
+
+* Second reading, 2026-12-15: revision at 2fe6e7307
+
+- Commit judged: 2fe6e730799f1f8ba7c462993cb7e8f03dbca735, compared with 823f3eae4 by diff on
+  papers/edit-robust-summaries (main.tex, main.pdf, README.md, verification/transfer.py changed;
+  disclosure, license and check_enumeration.py unchanged). PDF now ten pages.
+- Line numbers below refer to main.tex at the new commit.
+- By instruction, the absence of a statement of what is new (part of major comment 4) is left
+  open and is not counted.
+
+** Disposition of the first report
+
+| Point                                   | Status                                              |
+|-----------------------------------------+-----------------------------------------------------|
+| Major 1, uniform lower bound            | Resolved: Lemma 4.2 and Lemma 7.1                   |
+| Major 2, automaton paragraph and table  | Resolved; one ambiguous phrase and one symbol clash |
+| Major 3, home for Theorem 1.4           | Resolved: Section 7                                 |
+| Major 4, related-work support           | Resolved except one inaccurate sentence (new 1)     |
+| Major 5, symbol reuse                   | Resolved (kappa, beta, theta, Lambda, z_k, delta)   |
+| Major 6, counting lemma                 | Resolved: Lemma 3.1                                 |
+| Proposition 2.1 wording                 | Resolved                                            |
+| Explicit constant in Proposition 4.1    | Resolved                                            |
+| Minor comments                          | Mostly adopted; leftovers listed below              |
+
+** Checks of the new material
+
+- Proposition 2.1 (lines 203-214, 227, 230, 234) :: Correct. The new caution, that M_t can be
+  smaller than {v >= t}, is right and the reason given is the right one. The closing "Together, v
+  determines every M_t" completes the cycle.
+- Two regimes (lines 118-119) :: Correct. For x = S(k+1)^{1/d}/n <= 1, x <= log_2(1+x) <= x/ln 2;
+  for x >= 2, log_2 x <= log_2(1+x) <= 2 log_2 x. The window 1 < x < 2, where the order is n^d, is
+  left unstated; acceptable.
+- Lemma 3.1 :: Correct in both parts, with the ranges as stated.
+  Part 1 needs p >= theta only for q <= 2p/theta. Part 2 covers p < theta: then q = 1, the single
+  truncated block has p^d <= theta^d cubes, and l >= 1 with l <= 2p/theta gives p/theta >= 1/2 and
+  q <= p/theta + 1 <= 3p/theta. Line count d q^{d-1} l + q^d and the bound 2 theta^d per line give
+  kappa p^d. "Consecutive classes" is exactly what makes a higher class carry larger scores.
+  Case 1 applies part 1 with l = S for theta <= p <= N; Case 2 applies part 2 with
+  l = p Lambda / N, and N/theta <= Lambda < 2N/theta gives p/theta <= l < 2p/theta. The counting
+  principle at lines 325-326 removes the earlier rounding question. No gap.
+- Proposition 4.1 :: Constant correct: the second term is at most
+  (1/2) sum r e^{-alpha r} = e^{-alpha}/(2(1-e^{-alpha})^2) <= 1/(2 alpha^2) = 24K/pi^2 at
+  alpha = pi/sqrt(48K), valid for every alpha > 0.
+- Lemma 4.2 :: Correct. The reduction covers lambda sqrt k <= R < B directly and R >= B through
+  parts in [B, 2B], which lie in the stated range once B >= lambda sqrt k. With
+  Z = floor((M sqrt k)^{1/2}), both Z/M and sqrt k / Z are about (sqrt k / M)^{1/2} <= lambda^{-1/2},
+  so Z <= M - 1, mu Z -> infinity, and every error term is controlled by k_0 and lambda alone;
+  the o(1) convention at lines 470-471 says this. delta M^2 <= 16 k^3 exp(-c k^{1/3}).
+- Lemma 7.1 and Theorem 1.4 :: Correct. For k > k_1 the ratio of pi sqrt(k/3) to
+  pi sqrt((k+1)/3) + (9/4) ln 2 tends to 1; for the finitely many k <= k_1 one enlarges lambda,
+  which is legitimate because sqrt(k+1) >= 1. The proof of Theorem 1.4 now cites the lemma and the
+  asymptotic value of c_k at line 595-596, which follows from Proposition 4.1 and Lemma 4.2 via
+  c_k R >= log_2 N_k(R,R).
+- Theorem 6.1, finite-state argument :: Correct. The admissibility rule is stated, the state is
+  the composition (a_1, ..., a_r) of an integer at most k+1, the count 1 + sum_{j=1}^{k+1} 2^{j-1}
+  = 2^{k+1} is right, uniqueness and "every state may be final" are right.
+- verification/transfer.py :: Implements exactly the automaton of the proof: state = tuple of
+  counts among the lowest min(k+1, placed) points; a new row in a gap when (points below) +
+  (new points lower in the column) <= k; a point in an old row when (points in that row and below)
+  + (new lower points) <= k; truncation to k+1 points; every state final; weight u v^(rows
+  inserted). It asserts 2^{k+1} states, the stated denominators for k <= 2, agreement with
+  exhaustive counts on all grids of side at most four, and coprimality of numerator and
+  denominator on the diagonal. Ran clean in about two seconds: c_k = 2, 3.011057, 3.803905,
+  4.479368; gaps 0.4275, 0.4780, 0.5049, 0.5227. It is the same automaton I wrote independently
+  for the first report.
+- Size bound (lines 161-165) :: Correct. A pair (p, q) charged to a column is determined by p,
+  and p lies at or below the column's highest member, so the column is charged at most k+1 times;
+  sum b_i(b_i+1)/2 <= (k+1)R, then Cauchy-Schwarz. Brute force on all subsets of R x R grids,
+  R <= 4, all k, confirms |A| <= R sqrt(2(k+1)).
+- README :: Lede matches the abstract; verification paragraph now describes both programs
+  accurately. No process words in paper or README.
+- Rendered pages :: All ten pages checked in the text layer; pages 4, 6, 9 as images. No
+  undefined references. Figure 2 floats to the top of page 6 directly after its first citation;
+  Table 1 and Lemma 3.1 sit well. Theorem 1.2 still breaks across pages 1-2.
+
+** New points
+
+1. *Lines 160-162: the sentence misdescribes the paper's own proof.* "In the simplest case S = 1,
+   d = 2, it combines the merging with the bound |A| <= R sqrt(2(k+1))" says the upper bound of
+   Theorem 1.3 uses this size bound. It does not: Lemma 3.1 counts along diagonal lines of blocks.
+   Nor does the size bound apply as it stands to the set of occupied cubes, which is what the
+   merging needs: two occupied cubes in the same row of cubes need not contain comparable cells,
+   so the set of occupied cubes is not k-thin and "a column is charged at most k+1 times" fails
+   for it. (It can be repaired, for instance by setting aside the highest occupied cube of each
+   column of cubes, which gives at most 2p + p sqrt(2k) occupied cubes; but that step is absent.)
+   Exact fix: replace "In the simplest case ... it combines the merging with the bound ..., which
+   holds for all k:" by "For S = 1 and d = 2 the corresponding bound on size is elementary and
+   holds for all k: a k-thin A in [R]^2 has |A| <= R sqrt(2(k+1)). Indeed, ..." and end the
+   computation with "so sum b_i^2 <= 2(k+1)R, and the Cauchy-Schwarz inequality gives the bound.
+   The merging needs the same bound for occupied cubes, which is Lemma 3.1(1)." The sentence
+   "What remains in Theorem 1.3 ..." can then stay.
+2. Line 576, "In every other case": read literally this means "when fewer than k+1 points are
+   listed", but the a_i also decide admissibility below the top listed row when k+1 are listed.
+   Write "Everywhere else".
+3. Lines 574 and 581: r is the number of parts of the state and, seven lines later, the number of
+   inserted rows. Rename one.
+4. Line 333: "As S theta / n <= 2" still lacks its reason (S <= N/theta and N < 2n).
+
+Leftover minor points from the first report, none blocking: the normalisation of the denominators
+in Table 1 (constant term 1); Question 1 could say that no upper bound better than o(sqrt k) is
+proved; the Computation section does not name the programs or versions (the README does);
+check_enumeration.py still carries the "origin" remarks in its docstring and output.
+
+** Updated recommendation
+
+*Accept, subject to the one-sentence correction in new point 1.* All mathematical statements,
+including the new Lemmas 3.1, 4.2 and 7.1 and the rewritten proof of Theorem 6.1, are correct as
+far as I can determine, and the program now matches the proof. New points 2-4 are copy-editing.
+No further reading is needed once the related-work sentence is corrected. The open item on
+stating what is new stands as agreed.
