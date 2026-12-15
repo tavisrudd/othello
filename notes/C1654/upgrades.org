@@ -1,0 +1,166 @@
+#+title: Stronger forms of odd-symmetric-nonvanishing, private proof addendum
+#+date: 2026-12-15
+
+Use the conventions and theorem labels of 9d69f9c21. Retain all initial
+nonzeros, non-CM hypotheses, finite lists and fixed good-level exclusions.
+F here is the original finite Galois field before adjoining any signs.
+An admissible ℓ is at least five, unramified in F, with full mod ℓ
+image for every distinct E. There is no bound involving [F:Q].
+
+* Common supply for every odd power
+:PROPERTIES:
+:ID: org:01a27b1a-da25-7316-942c-57561ccfa7bb
+:ADDED: [2026-12-15 Tue 12:08]
+:END:
+
+Let N be squarefree supported on primes unramified in F. The intersection
+lemma of sections/fields.tex holds for every admissible ℓ. Indeed inertia
+at ℓ in F(μ_N) is central, including when ℓ divides N. In K_m(V)
+choose an inertia lift of inversion on the cyclotomic field, possible
+by total ramification. It inverts the abelian radical kernel by the
+Kummer action. Its commutators with that kernel run through the entire
+kernel since ℓ is odd. In the common quotient inertia is central, so
+the kernel dies. Now compare cyclotomic inertia as in the draft.
+This works for arbitrary V, including ℓ. With N=1 it gives disjointness
+also for K_j(V)(μ_{ℓ^{j+1}}) by containment in K_{j+1}(V).
+The degree increment is ℓ by the same commutator calculation.
+
+For each E the image over F is normal in GL₂ and has all determinants
+by cyclotomic disjointness. It contains SL₂. Indeed a nonsquare
+determinant supplies a nonscalar. Some commutator with SL₂ is noncentral
+since the centralizer of PSL₂ in PGL₂ is trivial (commuting with each
+unipotent projectively implies commuting with its trace-two lift).
+Simplicity of PSL₂ and perfectness of SL₂ finish the argument. Thus
+over any of the above auxiliary composita containing μ_ℓ, solvable
+over F, each image is SL₂.
+
+Let D be the joint image over the auxiliary compositum in S^r with
+S=PSL₂(F_ℓ), r the number of curves. It is a product of d diagonals,
+possibly twisted by automorphisms. Indeed on deleting the last factor
+the kernel there is normal in S. A full kernel gives a new block,
+a trivial one gives the graph of a surjection from the preceding
+product. Exactly one factor maps onto S since the images are commuting
+normal subgroups. This proves the assertion inductively. The normalizer
+inside S^r is D itself. On any block, conjugation in one coordinate
+determines all other conjugations and S has trivial centre. Hence for
+ANY compatible fixed auxiliary action trivial on μ_ℓ, the lifts have
+uniform projective image on D, since they normalize D and form a coset.
+Even d is independent of the auxiliary choices. The full determinant-one
+image normalizes D and contains D, so equals D projectively.
+
+Require even projective order in each coordinate. For elliptic roots
+z,z^{-1} this says 4 divides ord(z). Repeated roots give odd projective
+order, and otherwise the projective order is ord(z²). Equivalently
+z^a avoids BOTH signs for EVERY positive odd a. Conversely odd
+projective order gives a failing odd exponent for one sign. This
+optimality is for the uniform spectral test only. A given list can
+do better. No simultaneous nonzero seeds over an infinite list follow.
+
+Write s for the one of ℓ−1,ℓ+1 divisible by four, v=v₂(s). The
+conditional fraction passing is exactly
+  γ_ℓ^d,     γ_ℓ = (1−2^{1−v})/2 ≥ 1/4.
+Indeed in the cyclic torus of size s (split or norm one) precisely
+s−s/2^{v−1} elements qualify. Each inverse pair gives one regular
+SL₂ class with centralizer of size s. GL₂ conjugacies can be adjusted
+to determinant one by the split determinant or the surjective norm.
+Both lifts qualify together. Automorphisms preserve order, leaving
+one independent test per block. Chebotarev now applies to the union
+over allowed auxiliary actions. For depth one with V empty this gives
+absolute density |C|γ_ℓ^d/([F:Q](ℓ−1)). One can keep every prime
+passing the actual signed tests instead, taking the union over all
+lifts of C to the compositum with the quadratic fields.
+
+Thus the finite count and infinite extension permit any admissible
+order primes, retaining the descending induction or old splitting
+respectively. This includes repeated order primes in the tower.
+The unrestricted-products theorem still needs the initial period
+projection to be a unit. The argument only removes its supply threshold.
+
+* Splitting costs no logarithmic exponent
+:PROPERTIES:
+:ID: org:01a27b1a-da25-7316-942c-57554edb2bdc
+:ADDED: [2026-12-15 Tue 12:08]
+:END:
+
+For the finite theorem take δ₀ to be the absolute density for class
+C, q≡1 mod p and all actual signed unit tests, with NO residue
+conditions on U. Exclude the support of U as usual. In particular
+δ₀ dominates the draft δ and the explicit lower bound above.
+Carry out all earlier steps as before. At the last step keep an
+infinite set of depth m primes killing U with quotients of order p^m,
+where p^m is the exponent of the last factor. At every remaining
+eligible prime use an order p quotient, even if U survives there.
+The augmentation argument is unchanged.
+
+In Q the image L of the group generated by U is now a finite vector
+space over F_p, supported on the latter coordinates. Choose finitely
+many of those coordinates A giving an isomorphism L → F_p^A by
+extracting a basis of its dual from the separating projections.
+Subtract the unique element of L matching these coordinates, then
+delete A. This continuous quotient Q → Q/L identifies the target
+with the remaining product, identically on inputs zero on A.
+Push each measure through it BEFORE applying the primary-step
+convolution. Masses are unchanged. Evaluation is evaluation at the
+pulled-back character on Q, hence detects nonvanishing at its actual
+support, including possible pivots. The cylinder proof now applies
+verbatim. Every resulting map kills U, generator primes are still
+available, and ramification changes only at boundedly many reserved
+primes. This proves the draft bound with δ₀. It does not make every
+individual local character kill U.
+
+* Matching upper bound for the restricted family
+:PROPERTIES:
+:ID: org:01a27b1a-da25-7316-942c-5754c9aed148
+:ADDED: [2026-12-15 Tue 12:08]
+:END:
+
+Among tame G-fields away from |G| for which every inertia group of
+order p outside a fixed finite set occurs in this δ₀ set, the good
+fields form a positive lower proportion. In particular we can also
+require the same class and splitting conditions of the draft in the
+denominator. This says nothing about a positive fraction among ALL
+G-fields. The construction above qualifies, including the earlier
+larger-prime stages.
+
+Indeed count labelled maps by Kronecker–Weber. At a tame prime a
+cyclic inertia image is specified by the image of one generator,
+with ≤ w choices for order p and ≤ |G| for any other nontrivial
+order e. Tame discriminant exponents b_e=|G|(1−1/e) strictly
+increase. For f(d)=μ²(d)w^ω(d) restricted to the δ₀ support
+(enlarged by the finite exceptions), sum f(d) log d up to Y.
+Removing one prime bounds this by
+ w ∑_{b≤Y} f(b) ∑_{q≤Y/b} log q ≪ Y ∑_{b≤Y} f(b)/b
+ ≪ Y(log Y)^{wδ₀}.
+Split at √Y, using the same harmonic bound below √Y. This gives
+∑ f(d) ≪ Y(log(2Y))^{wδ₀−1} for Y≥1. The weights for the remaining
+discriminant part n have a convergent Dirichlet series at some
+σ<1/b_p, since b_e>b_p for e>p. Sum the last bound with
+Y=(X/n)^{1/b_p} for n≤√X. Beyond √X use convergence at σ to
+save X^{−(1/b_p−σ)/2} against any lost logarithm. This also covers
+wδ₀<1.
+
+* Residue degree one at every ramified prime
+:PROPERTIES:
+:ID: org:01a27b1a-da25-7316-942c-5753ef159cad
+:ADDED: [2026-12-15 Tue 12:08]
+:END:
+
+Within each cyclic stage choose an infinite sequence of candidates
+before constructing the measures. At each choice include every
+previous candidate of this stage in N and in V, in addition to the
+draft requirements. Only finite sets occur at any choice. The supply
+proof above applies. This sequence need have no density. All its
+distinct primes split mutually in their assigned cyclic quotients.
+Consequently at a used prime every other local component in this
+stage contributes trivially to decomposition there. Earlier and later
+stages split there too. Hence D_q=I_q, even for a correction prime
+whose image has smaller order. This does not assert total ramification
+in the whole extension. The height and h conditions persist.
+
+In addition, before each stage retain a fresh finite block of primes
+split in the old field with sum of reciprocals at least one, using
+Chebotarev and partial summation. Add them permanently to V, excluding
+them from all later conductors. The completely split primes therefore
+have divergent reciprocal sum, despite density zero (bound above by
+the reciprocal degree at each finite stage). The two refinements
+are compatible. See fields.org for the prior splitting construction.
