@@ -1,0 +1,132 @@
+#+title: Near the unrestricted exponent by a multiplication rank estimate
+#+date: 2026-12-15
+
+Same hypotheses as uniform.org, p sufficiently large. Replace b by
+
+  b' = (1−ρ) ∑_d β_d w(1−d/p),      ρ=100 wβ/a < 1.
+
+Then for all sufficiently large X and each fixed m≥1,
+
+  N_m(X) ≫ Y (log Y)^{a+b'−1},
+  0 ≤ |C|/[F:Q]−(a+b') ≤ wβ(ρ+D/p) = O(1/p²).
+
+The deficit is relative to the exponent for all allowed class-C
+ramification, with the same normalization of Y. This is an
+alternative to the grid estimate. Use whichever exponent is larger.
+The constant 100 leaves slack and is not optimized.
+
+* A linear algebra lemma
+:PROPERTIES:
+:ID: org:01a27b2e-9f97-762b-93f2-bd95f1368791
+:ADDED: [2026-12-15 Tue 12:29]
+:END:
+
+Over a field k of characteristic p take l variables and n≤l/8
+linear forms L_i, still linearly independent on deleting any
+h=⌊l/3⌋ columns of their coefficient matrix. In
+M=k[z_1,…,z_l]/(z_j^{p−1}) the rank of multiplication by
+H=∏ L_i^{d_i}, 1≤d_i≤D<p−1, is at least
+
+  (1/2) w^l ∏ (1−d_i/p)
+
+for p sufficiently large and all sufficiently large l. The empty
+product is immediate. The loss of 1/2 is once for the entire product.
+
+Let A=k[u_1,…,u_n]/(u_i^p) act by u_i=L_i. This action makes
+sense by Frobenius. Tensor over k the l exact sequences
+  0 → (z_j) → k[z_j]/z_j^p → k → 0.
+More explicitly tensor the two-term complexes given by their
+augmentation maps in degrees 0 and 1. Only degree zero has cohomology,
+the tensor of the ideals, isomorphic as A-module to M by multiplying
+by ∏z_j. All maps commute with A since deleting a coordinate sets
+it to zero in the target action. This gives an exact sequence
+
+  0 → M → F₀ → F₁ → … → F_l → 0,
+
+where F_i sums the p-truncated rings on complements of i-element
+sets. For i≤h all summands are free over A. Complete the restricted
+forms to a linear basis and use invariance of pth powers under this
+change. Let B be the cokernel at F_h of the map from F_{h−1}.
+Thus dim B ≤ binom(l,h) p^{l−h}. Dimension shifting gives
+
+  dim Tor₁^A(k,M) = dim Tor_{h+2}^A(k,B)
+    ≤ dim B · binom(n+h+1,h+2).
+
+Indeed a composition series of B has only residue-field factors.
+Resolve k by tensoring the one-variable free resolutions alternating
+multiplication by u and u^{p−1}. They are exact by inspecting the
+monomial bases. Their tensor has rank binom(n+i−1,i) in degree i,
+and the long exact Tor sequence gives the inequality.
+
+For a minimal free cover A^r → M the kernel K therefore has dimension
+at most p^n times this bound. In fact K modulo the maximal ideal
+times K is Tor₁^A(k,M), by minimality, so lift a basis to generators.
+Consequently
+
+  dim K / w^l ≤ 2^{l+n+h+1} (p/w)^l p^{n−h}.
+
+Since n≤l/8 and h≥l/3−1 this ratio is at most 2^{−l−1}
+for p sufficiently large and then l large. On A^r the multiplier
+∏u_i^{d_i} has rank fraction ∏(1−d_i/p)≥2^{−n} for p>2D.
+Passing to M loses at most dim K in absolute rank, proving the lemma.
+
+* Transferring rank to primitive evaluations
+:PROPERTIES:
+:ID: org:01a27b2e-9f97-762b-93f2-bd94c5826bf2
+:ADDED: [2026-12-15 Tue 12:29]
+:END:
+
+Take the same B_x as in uniform.org in the quotient by the good
+coordinate norms. The number of nonzero evaluations on the active
+grid is the characteristic-zero rank of multiplication by B_x.
+Indeed after adjoining roots this algebra is the product over that
+grid. The norm quotient is free over the coefficient DVR
+by monicity, so the rank is at least that of its reduction by minors.
+In the reduction the first possible homogeneous term is a unit
+scalar times H. Multiplication rank is at least that of this term
+by the degree filtration. Explicitly take homogeneous inputs whose
+leading products form a basis of the homogeneous image. Independence
+persists by inspecting the lowest degree in any putative relation.
+
+Only l early good variables are needed for the lemma. If more good
+variables are present, filter H by degree in those additional
+variables. Its degree-zero part is the old H acting independently on
+each monomial in the added variables. The same argument thus multiplies
+the lower rank bound by w for each extra variable. For every fixed x
+this applies uniformly, including after appending a large prime.
+All active assignments at S together give the weight
+
+  (1/2) w^{|R|} ∏_{q∈S} w(1−d(q)/p).
+
+* Two separated ranges of primes
+:PROPERTIES:
+:ID: org:01a27b2e-9f97-762b-93f2-bd93b0d61bbe
+:ADDED: [2026-12-15 Tue 12:29]
+:END:
+
+Write L=log log Y. Use the independent odds from uniform.org up to
+Y^c with all good primes, but only bad primes with log log q≥ρL,
+and use w(1−d/p) in place of λ_d. Take as early variables the selected
+good primes with log log r≤ρL/2. Their mean count is aρL/2+O(1).
+With probability tending to one their number l is between aρL/3
+and aρL and the number n of bad primes is at most 2wβL. This follows
+from the means and Bernoulli variance bounds, since p is fixed.
+In particular n≤l/8. Chebotarev Mertens gives normalizing product
+≍ (log Y)^{a+b'}. Choose c small as in uniform.org to retain the
+product cutoff with at most 1/5 loss.
+
+Condition on the good choices and expose bad selections in increasing
+order. For each deletion of h columns and each prefix of fewer than
+l/8 rows, a new row lies in their span on the remaining columns with
+uniform residue fraction ≤p^{l/8−(l−h)}. By the union bound over
+deletions the exceptional fraction is ≤2^l p^{−l/2}. As in uniform.org
+the modulus is the product of the fixed pivots and early good primes.
+Its log is O(1)+l exp(ρL/2), negligible against the least log q,
+which is ≥exp(ρL). Brun–Titchmarsh and partial summation bound
+exceptional reciprocal mass over the entire range by
+O(L 2^l p^{−l/2}). With the current prefix fixed, the next selected
+row is exceptional with probability at most w times this bound.
+There are O(L) trials before the count cutoff, so the total loss
+tends to zero. This proves the deletion condition simultaneously.
+Finish with the large good prime and field multiplicity argument
+of uniform.org. All cutoffs are uniform in Y after fixing the data.
