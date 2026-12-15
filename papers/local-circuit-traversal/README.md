@@ -1,5 +1,7 @@
 # Sharp Traversal Bounds for Local Quantum Circuits
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222050-blue.svg)](https://doi.org/10.5281/zenodo.25222050) · Originally published 2026-12-15 ([10.5281/zenodo.25222051](https://doi.org/10.5281/zenodo.25222051))
+
 Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/guide.pdf) · [TeX source](main.tex)
