@@ -1,0 +1,199 @@
+#+title: C1639 · Two generic classes and the cost of avoiding a rational central zero
+#+date: 2026-12-15
+
+* Decisions
+:PROPERTIES:
+:ID: org:01a27a56-95f4-7028-ab64-03b646197ca9
+:ADDED: [2026-12-15 Tue 08:33]
+:END:
+
+The two questions have different answers.
+
+1. **Exact generic rank.** For every number field L and
+   every \(\ell\ge7\), the arithmetic degree-one cohomology
+   of the reciprocal function field \(L(u)\) with the
+   twisted symmetric fifth Tate lattice is free of rank two.
+   Its basis is the two divided classes. There is no extra
+   direction after changing constants. This is an arithmetic
+   cohomology calculation on the generic family. The
+   specialized Selmer assertion is a lower bound.
+2. **Rational descent.** Subject to the listed automorphic
+   and geometric inputs, a single nonzero imaginary quadratic
+   companion suffices. Without such a companion the product
+   identities still allow the rational central value to be
+   nonzero. On that branch the first nonzero imaginary twist
+   would have to be extremely far away on almost all fibres.
+   The new quantitative bound is below.
+
+All work is private. No manuscript, mirror or release changes.
+No priority verdict. The numerical inputs for the two named
+fibres and the original geometric nonvanishing are inherited
+with their existing comparison conditions.
+
+* Short route through the proof
+:PROPERTIES:
+:ID: org:01a27a56-95f4-7028-ab64-03b5ed230be6
+:ADDED: [2026-12-15 Tue 08:33]
+:END:
+
+- [[file:division.org][Divide before specializing]] and [[file:checks.org][review decisions]].
+  The common Betti content m governs the two elementary
+  divisors. The normalized classes are defined arithmetically,
+  without any division in a Chow group.
+- [[file:five/report.org][One place at five]] gives the shortest upper bound.
+  Use the Kummer purity and braid proof in [[file:upper.org][the local calculation]],
+  then specialize the cup product. The special rank-five
+  polynomial has one normalized root of unity. The primitive
+  line has norm ideal \((19)\) over \(\mathbf Z[1/30]\)
+  by [[file:norm.org][the adjugate argument]]. Independently the
+  [[file:rank/report.org][three good-prime certificates]] and the quadratic
+  character argument of upper.org give the same findings.
+- The [[file:rank-cold.org][count review]], [[file:norm-cold.org][lattice review]] and [[file:five-cold.org][one-place review]]
+  all recommended minor clarifications. Incorporated the
+  boundary comparison, duality, conductor, local signs and
+  coefficient caveats. The last review replayed the small
+  bundle. Exact commands, input hashes, counts, conventions
+  and verification limits are in the two certificate reports.
+- [[file:joint.org][Simultaneous specialization]] works for every fixed L and
+  finite list of coefficients outside one finite ineffective
+  subset of \(U(L)\). It retains all integral classes, every
+  finite level on the chosen open, and full translations
+  jointly. Determinants over L are constrained exactly by
+  the joint cyclotomic image. See [[file:degree.org][sharp divisibility degrees]]
+  for the sixth-power degree law and persistence over
+  solvable extensions. [[file:small-fields.org][The uniform small-degree argument]]
+  handles the residual source for \([L:\mathbf Q]<(\ell-1)/3\)
+  at sufficiently large coefficients.
+- [[file:power.org][The power window]] allows all primes of size
+  \(cH^{1/8}\) in the specified three reduced residue
+  classes modulo five, with \(O(H^{15/8})\) exceptional
+  parameters of height at most H. The quotient of the
+  affine torsor by one hyperplane has either zero or
+  \(\ell\) lifts above a twisted vector. This division in
+  the point count is what gives the exponent. Sol and
+  Terra checked this step and the sieve separately.
+
+* Analytic implications and review scope
+:PROPERTIES:
+:ID: org:01a27a56-95f4-7028-ab64-03b423a8ecbe
+:ADDED: [2026-12-15 Tue 08:33]
+:END:
+
+[[file:integrated.org][The requested integrated cold referee report]] and
+[[file:disposition.org][its disposition]] address the earlier C1554–C1555
+conditional implication. They do not certify all the new
+arguments. Keep the packet comparison, fixed local data,
+theta and trace identities, integral comparison and
+specialization hypotheses in that disposition.
+
+The independent [[file:half.org][logarithmic half bound]] uses only the
+biquadratic product inputs. The stronger route uses
+[[file:tame.org][simultaneous even twists]], [[file:cycles.org][fixed integral cycles]]
+and the period inputs there. The [[file:tame-cold.org][tame referee's]]
+level concern is addressed by the common compactly
+supported class and intersection volume. The auxiliary
+odd-degree field converts two nonzeros into one nonzero
+base-changed value over a proper CM setting. Use
+[[file:one-companion.org][the one-companion proof]], [[file:unramified.org][unramified coefficient variant]]
+and [[file:coefficients.org][the cutoffs through thirteen]]. These require the
+reduced implication **over the new fields**. The previous
+fixed-field cases do not imply this. The alternative
+[[file:odd-powers.org][general odd-power reduction]], [[file:peng-degree.org][source audit]]
+and [[file:tower.org][tower preserving admissibility]] use the stated Peng
+implications with the unresolved higher-rank comparison
+retained. Almost-all-coefficient vanishing alone says
+nothing about one prescribed coefficient.
+
+With those inputs on the symmetric fifth route, for some
+\(c'>0\), apart from \(O(H^{13/8}\log H)\) parameters,
+\[
+ L(\mathrm{Sym}^5 E_u,3)\ne0
+ \ \Rightarrow\
+ L(\mathrm{Sym}^5 E_u\otimes\chi_D,3)=0
+ \quad\text{for all negative fundamental }D
+       \text{ with }|D|<\exp(c'H^{1/8}).
+\]
+Apply the last section of power.org. The relevant constants
+and the exceptional set do not depend on D. In particular
+this is simultaneous, not a separate density assertion
+for each fixed twist. The exceptional count concerns
+parameters, with no assertion of a first nonzero companion.
+
+* ej + tt closeout
+:PROPERTIES:
+:ID: org:01a27a56-95f4-7028-ab64-03b3f25d2dda
+:ADDED: [2026-12-15 Tue 08:33]
+:END:
+
+After the integrated review and the one-companion gate,
+test the simplest possible obstruction to losing a class
+and the smallest geometric input needed for the rank.
+This yielded the exact local [[file:ideal.org][comparison ideal]], the
+rank-five pairing argument in place of three Frobenius
+tests, and the average over the coefficient progression
+instead of requiring every direction everywhere.
+
+Two further consequences cost no new input.
+
+1. The same discriminant-product argument requires at
+   least \(\gg H^{1/8}/\log H\) **distinct** rational
+   prime divisors for any surviving imaginary twist
+   simultaneously nonzero with the rational value, on
+   the smaller exceptional bound. This excludes every
+   prime-discriminant companion there irrespective of
+   size. Even without the height sieve, for any fixed k
+   one can choose \(k+1\) primes congruent to 17 modulo
+   120, delete a finite union by joint.org, and exclude
+   *all* simultaneous nonzeros with at most k prime
+   divisors outside that finite ineffective set.
+2. Over a number field with a place of residue degree
+   one and odd ramification index over five, the
+   finite-level parabolic source is already fixed by
+   the local computation for every coefficient from
+   seven. The split cusp boundary can contribute only
+   at primes dividing \(125-1\), hence only at 31 in
+   this range. The other cusp has quadratic inertia at
+   five, still nontrivial by odd ramification. Thus the
+   two-generator description on the maximal elliptic
+   open holds at all powers away from 31 over all these
+   fields, without a bound on their degrees. At 31 the
+   same holds if the cube of the cyclotomic character
+   is nontrivial modulo 31 over the field. No assertion
+   that the exceptional boundary lifts is needed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27a56-95f4-7028-ab64-03b2e2e2e461
+:ADDED: [2026-12-15 Tue 08:33]
+:END:
+
+- **Why 19? Settled for the lattice.** The exterior
+  derivative at five is \(7200\cdot19/125^2\). Its
+  single factor of 19 forces the norm defect, with no
+  extra fixed direction. The good-prime computation
+  reproduces it. The actual cycle content m is still
+  unknown. Its square is the original norm ideal divided
+  by \((19)\). An independent geometric self-intersection
+  computation would settle the remaining primes.
+- **Why two? Settled generically.** One line survives
+  at five and the two transports have opposite deck
+  signs. Extra Selmer classes on a fibre need a separate
+  upper bound. No uniform finite exceptional set for
+  all coefficients is claimed.
+- **Why does changing fields stop at two factors?**
+  [[file:terra.org][The conjugation trace obstruction]] and the even
+  nature of tame odd-order characters explain the
+  limitation. [[file:orbits.org][Every good tame spherical translate]]
+  has the dyadic obstruction. [[file:sol-two.org][The higher digit]]
+  requires an actual component evaluation. The analytic
+  gates of [[file:odd-attack.org][the odd-twist analysis]] remain unproved.
+- **Highest-value unallocated next move.** Test the
+  fixed-component criterion on a known nonzero odd
+  companion, with a certified common integral period
+  lattice. In parallel the analytic target can be
+  narrowed to one odd companion of bounded prime-factor
+  count. A universal result for prime discriminants
+  alone would suffice on a cofinite family. Neither
+  this criterion nor the comparison imports are closed
+  by a positive sign. The incidental seventh-power
+  consequence is recorded only in the lane discovery log.
