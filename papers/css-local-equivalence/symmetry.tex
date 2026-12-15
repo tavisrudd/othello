@@ -1,0 +1,261 @@
+\section{The symmetry detected by a tie}
+\label{sec:symmetry}
+
+A tie identifies the two check spaces by a diagonal change of coordinates.
+Once we make this identification, every determinant-one change of the
+two axes preserves the checks. Without a tie, even the two directions
+of shear must have disjoint supports.
+
+Let \(G\) be the group of fixed-site symplectic label maps preserving
+\(D\times E\). It is the direct product of the groups on the common
+blocks, since the checks split over those blocks and each map acts
+site by site. For now restrict \(D,E\) to one block. Write
+\[
+ B=\{b:bE\subseteq D\},\qquad C=\{c:cD\subseteq E\},
+\]
+where the multipliers are diagonal matrices. Thus the upper and lower
+shears preserving the checks are precisely
+\[
+ U(b)=\begin{pmatrix}1&b\\0&1\end{pmatrix}\quad(b\in B),
+ \qquad
+ L(c)=\begin{pmatrix}1&0\\c&1\end{pmatrix}\quad(c\in C).
+\]
+We identify scalars with constant diagonal matrices.
+
+\begin{theorem}\label{thm:symmetry}
+On a tied block, choose an invertible diagonal \(\ell\) with \(E=\ell D\).
+The block group is
+\[
+ \left\{\begin{pmatrix}u&v\ell^{-1}\\w\ell&z\end{pmatrix}
+       :u,v,w,z\in\F,\quad uz-vw=1\right\}
+ \simeq \mathrm{SL}_2(\F).
+\]
+On an untied block, the supports of \(B\) and \(C\) are disjoint and
+the block group is
+\[
+ \left\{\begin{pmatrix}u&b\\c&u^{-1}\end{pmatrix}
+       :u\in\F^\times,\quad b\in B,\quad c\in C\right\}.
+\]
+The respective orders are \(p(p^2-1)\) and
+\((p-1)p^{\dim B+\dim C}\).
+\end{theorem}
+
+\begin{proof}
+Write \(g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\).
+Preservation of the checks requires \(aD\subseteq D\),
+\(dE\subseteq E\), \(b\in B\) and \(c\in C\). Together with
+\(ad-bc=1\) these conditions suffice.
+
+If \(E=\ell D\), each of \(a,b\ell,c\ell^{-1},d\) preserves \(D\).
+Every diagonal endomorphism of \(D\) then preserves \(E\) as well,
+so Lemma~\ref{lem:blocks} makes all four scalar. Thus conjugating
+the same copy of \(\mathrm{SL}_2(\F)\) acting at every site by
+\(\diag(1,\ell)\) gives the first group. There are \(p^2-1\) choices of the first column
+of a matrix in \(\mathrm{SL}_2(\F)\) and \(p\) choices of the second.
+
+For arbitrary \(b\in B\) and \(c\in C\), the product \(bc\) preserves
+both spaces, so it too is scalar. A nonzero product gives
+\(E=cbE\subseteq cD\subseteq E\) with \(c\) invertible.
+On an untied block every product therefore vanishes. No site can
+occur in the support of an element of each space. Now \(ad=1\),
+so \(a=d^{-1}\) preserves \(E\) as well as \(D\). A final application
+of Lemma~\ref{lem:blocks} makes \(a\) scalar. The parameters in the
+second group can be chosen independently.
+\end{proof}
+
+On a tied block exactly \((p-1)^2(p-2)\) elements have all four
+entries nonzero at every site. Choose \(u,v\ne0\) and
+\(s\notin\{0,1\}\), then set \(z=s/u\) and \(w=(s-1)/v\). On an untied block
+there are none. Composing with any one Fourier and scaling conversion
+preserves this nonvanishing condition, so the count holds between
+equivalent endpoints as well.
+
+More generally, composition with one conversion identifies all
+symplectic conversions with \(G\) as a set. For \(r\) blocks of which
+\(t\) are tied, the conversions using only scalings and Fourier
+transforms number \((p-1)^r2^t\). Indeed, each block permits \(p-1\)
+scalings in the automorphism group, and a tie permits as many exchanges.
+Each symplectic conversion has \(p^{2n-\dim D-\dim E}\) Clifford lifts
+with the required characters, up to global phase. The lifts of a given
+label map differ by Paulis, and pairing with the target checks maps
+the Pauli label space onto their dual. The stated number is the size
+of the kernel.
+
+\subsection{One logical qudit}
+
+For codes encoding at least two qudits, Zhan, Ye and Deng
+\cite[Theorem~1]{ZYD} rule out full logical Clifford control even
+for Clifford products on fixed blocks smaller than the number of
+encoded qudits. For a single encoded qudit the tie test gives an
+exact answer for CSS codes and single-site Clifford products.
+
+\begin{corollary}\label{cor:logical-clifford}
+Suppose the code encodes one qudit. Products of single-site Cliffords
+preserving the code induce the full logical Clifford group up to phase
+if and only if the unique block encoding a qudit is tied.
+\end{corollary}
+
+\begin{proof}
+The logical \(X\) and \(Z\) label spaces are
+\[
+ V_X=E^\perp/D,\qquad V_Z=D^\perp/E.
+\]
+They split over the common blocks, with equal dimensions on each
+block. Restrict to the unique block on which these dimensions are one.
+On a tie, multiplication by \(\ell\) identifies \(V_X\) with \(V_Z\),
+since \(\ell E^\perp=D^\perp\). In the coordinates
+\(([x],[\ell^{-1}z])\) the first group of
+Theorem~\ref{thm:symmetry} acts by every determinant-one matrix.
+This gives the full logical symplectic group. Physical Paulis
+commuting with the checks realize every logical Pauli.
+
+On an untied block, \(B\) induces maps from \(V_Z\) to \(V_X\)
+and \(C\) induces maps in the reverse direction. For instance,
+\(bE\subseteq D\) and \(bD^\perp\subseteq E^\perp\), the latter by
+transposing the inclusion \(bE\subseteq D\). Every composition
+between the two families vanishes. Since a nonzero map between lines
+is invertible, one entire family acts by zero. The logical image
+therefore preserves a line.
+\end{proof}
+
+The tie test includes an unconstrained singleton. For a distance-two
+example at every odd prime, take
+\[
+ D=\langle(1,1,1)\rangle,\qquad
+ E=\ell D,\qquad \ell=\diag(1,1,-2).
+\]
+The generators are orthogonal and both have full support. Every
+nonidentity one-site Pauli has nonzero syndrome, while
+\((1,-1,0)\) represents a nonzero logical \(X\) label.
+This gives a pure \([[3,1,2]]_p\) code. Its group contains
+\(\left(\begin{smallmatrix}1&\ell^{-1}\\\ell&2\end{smallmatrix}\right)\),
+which mixes both axes at every site.
+
+This mixing persists in the vectorized projector after removing the
+one-site and maximally entangled two-site factors. Indeed its support
+after character removal consists of the words
+\((y+u\mathbf 1,y)\) with \(y=(s-t,s+t,s)\) and \(s,t,u\in\F\).
+For \(u\ne0\) each coordinate pair contributes at least one to the
+weight. For \(u=0\) a nonzero word has weight at least four.
+The six generator columns \((1,j,k)^{\mathsf T}\), with
+\(j=-1,0,1\) and \(k=0,1\), are pairwise nonproportional, so the
+dual also has minimum weight at least three. There are no factors
+of either kind to remove.
+
+\section{Factorization by shears}
+\label{sec:shears}
+
+Theorem~\ref{thm:classification} supplies one label conversion using only
+scalings and Fourier transforms. To recover a prescribed symplectic
+conversion, two shear layers on the source suffice in addition.
+A layer here means one global \(U\) or one global \(L\) preserving
+the checks. We count layers on labels, with Pauli corrections understood.
+
+\begin{proposition}\label{prop:shear-factorization}
+Every fixed-site symplectic conversion \(g\) between CSS label spaces
+has a unique factorization \(g=M L(x)U(y)\) under the normalizations
+below. Both shears preserve the source. On each block \(M\) converts
+the source to the target, either preserving or exchanging the axes.
+With entries of \(g\) as above, the formulas are coordinatewise.
+\[
+\begin{array}{c|c|cc|c}
+ & M & x & y & \text{normalization}\\ \hline
+ ad\ne0 & \diag(a,a^{-1}) & ac & b/a & 1+xy\ne0\\[2pt]
+ ad=0 & \left(\begin{smallmatrix}0&b\\-b^{-1}&0\end{smallmatrix}\right)
+      & a/b & -bd & xy=0
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:blocks} makes \(ad\) scalar on each block and gives
+the indicated conversion \(M\). When \(ad\ne0\), the diagonal
+entries of \(M^{-1}g\) are \(1,ad\). When \(ad=0\), we have
+\(bc=-1\), so both diagonal entries are \(1\). In both cases
+\[
+ M^{-1}g=\begin{pmatrix}1&y\\x&1+xy\end{pmatrix}=L(x)U(y)
+\]
+with the displayed parameters. This matrix preserves the source,
+so \(y\in B\) and \(x\in C\). Conversely the normalizations make
+\(ad=1+xy\ne0\) in the first case and \(ad=-xy=0\) in the second.
+Thus \(g\) determines the case, then \(a\) or \(b\) determines \(M\),
+and the off-diagonal entries of \(M^{-1}g\) determine the shears.
+\end{proof}
+
+Over \(\mathbb F_2\) this recovers Albert's disjoint shear
+factorization \cite[Theorem~F.1 and Lemma~F.2]{Albert}.
+Indeed \(xy=0\) in both cases, so the shears commute and \(M\)
+exchanges the axes on the mask \(bc\). Move the shears to the
+target by conjugating them by \(M\), which interchanges their
+types on the mask. Transpose for Albert's row action, writing
+\((A,B,C,D)=(a,c,b,d)\) in his notation. The mask becomes \(BC\),
+and the upper and lower parameters become \(BD\) and \(AC\),
+respectively. Off the mask these are \(B,C\) since \(A=D=1\).
+On the mask they are \(D,A\) since \(B=C=1\). A prescribed
+permutation can be absorbed by relabelling the source first.
+
+At odd primes a matrix mixing both axes at every site rules out
+disjoint shear parameters, which would leave a zero entry at each
+site. Even over \(\mathbb F_2\) two layers can be necessary.
+For the connected block
+\[
+ D=\langle(1,1,1,0)\rangle,\qquad E=\langle(0,1,-1,1)\rangle,
+\]
+an upper shear at site \(1\) and a lower shear at site \(4\)
+both preserve the checks. The supports of the spaces differ,
+so the block admits no exchange. Their product needs both shear
+directions even allowing scalings.
+
+\subsection{Generation and sharp layer counts}
+
+\begin{theorem}\label{thm:shear-generation}
+Let \(H\) be the subgroup of \(G\) generated by all allowed shears.
+For \(r\) blocks with \(t\) ties,
+\[
+ G/H\simeq(\F^\times)^{r-t}.
+\]
+If \(t>0\), the maximum over \(H\) of the minimum number of layers
+is four for odd \(p\) and three for \(p=2\). If \(t=0\), it equals
+the number of nonzero spaces among the global \(B,C\).
+\end{theorem}
+
+For fixed sites the binary case recovers Albert's generation
+and three-layer bound
+\cite[Corollary~E.1 and Theorem~E.2]{Albert}.
+
+\begin{proof}
+On an untied block the top-left entry is a surjective homomorphism
+to \(\F^\times\) because all products \(bc\) vanish. The kernel
+consists of products of two commuting shears. This proves the count
+when there are no ties, since a product with both off-diagonals
+nonzero needs two layers.
+
+On a tie, conjugate as in Theorem~\ref{thm:symmetry} to work in
+\(\mathrm{SL}_2(\F)\). All elementary shears are available.
+For \(c\ne0\) we have
+\[
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}
+ =U((a-1)/c)\,L(c)\,U((d-1)/c),
+\]
+since the determinant fixes \(b\). For \(c=0\) this order works
+exactly when \(a=d=1\), which always holds in the binary case.
+Otherwise right multiplication by \(L(-1)\) makes the lower left
+entry \(-d\ne0\). Apply the formula and append \(L(1)\).
+
+Thus shears generate the entire group on every tie, giving the
+quotient by independence of the blocks. The order \(ULUL\) works
+simultaneously on all blocks by using zero parameters where needed,
+and \(ULU\) suffices over \(\mathbb F_2\). For odd \(p\) a nonidentity
+diagonal on a tie has neither an \(ULU\) nor an \(LUL\) expression,
+by the zero-entry test above and its transpose. Over \(\mathbb F_2\)
+an exchange on a tie has neither an \(UL\) nor an \(LU\) expression,
+since one diagonal entry of either product is \(1\).
+\end{proof}
+
+In particular \(H\) is characteristic. Each nonidentity shear has
+order \(p\), and the quotient has order prime to \(p\), so \(H\)
+is generated by all elements of order \(p\). For \(p>3\) it is
+also the derived subgroup. Conjugation by \(\diag(u,u^{-1})\)
+with \(u^2\ne1\) multiplies upper and lower parameters by \(u^2\)
+and \(u^{-2}\), respectively. Hence every shear is a commutator,
+and the quotient is abelian.

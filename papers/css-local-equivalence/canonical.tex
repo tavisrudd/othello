@@ -1,0 +1,152 @@
+\section{A canonical representative on labelled sites}\label{sec:canonical}
+
+It remains to decide which Fourier choices can occur together.
+We first recover the common blocks from the two check matrices. The
+same calculation then determines all the scales up to one scalar per
+block.
+
+\subsection{The common blocks}
+Put the two check matrices separately in reduced row echelon form
+in the given site order. In each matrix draw an edge from a pivot
+\(i\) to every nonpivot \(j\) where the row with pivot \(i\) has
+a nonzero entry. Keep both sets of edges, including parallel edges.
+We use the undirected graph for connectivity.
+
+\begin{lemma}\label{lem:blocks}
+The components of this graph are the common blocks. A diagonal matrix
+preserves both spaces exactly when it is scalar on each block.
+
+Let a product of single-site symplectic maps
+\(g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\),
+with diagonal \(a,b,c,d\) and \(ad-bc=1\), take \(D\times E\)
+onto \(D'\times E'\). The partitions then agree and \(ad\) is
+scalar on each block. On that block we have
+\[
+ (D',E')=
+ \begin{cases}
+ (aD,a^{-1}E)&\text{if }ad\ne0,\\
+ (bE,b^{-1}D)&\text{if }ad=0.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+For a diagonal multiplier \(h\), the pivot entries of the transformed
+row with pivot \(i\) force it to be \(h_i\) times that row if it
+belongs to the space. This holds precisely when \(h_j=h_i\) on every
+edge from \(i\). Applying this test to both matrices proves the first
+claim, including the case of a zero multiplier. Taking \(h\) to be a
+coordinate projection gives the component statement.
+
+Projection to any set of whole sites commutes with \(g\), so the
+common summands are the same on both sides. Now project the target
+onto its \(X\)-part and transport that projection back to the source.
+The resulting operator
+\[
+ g^{-1}\begin{pmatrix}1&0\\0&0\end{pmatrix}g
+   =\begin{pmatrix}ad&bd\\-ac&-bc\end{pmatrix}
+\]
+preserves \(D\times E\). Thus \(ad\) preserves \(D\) and
+\(-bc=1-ad\) preserves \(E\), so \(ad\) preserves both.
+
+Where this scalar is nonzero, \(a,d\) are invertible. The inclusions
+\(aD\subseteq D'\) and \(dE\subseteq E'\) are equalities by the sum
+of the dimensions on the block. As \(d\) is a scalar multiple of
+\(a^{-1}\), this gives the first case. In the other case \(bc=-1\),
+so the same argument applies to \(bE\) and \(cD\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}, equivalence]
+Theorem~\ref{thm:replacement} gives a Clifford conversion. Applying
+Lemma~\ref{lem:blocks} to its label action gives the block criterion.
+Conversely remove the characters and apply the Fourier transform on
+every site of each exchanged block. The minus sign in the transformed
+shift label leaves the space unchanged. Apply the indicated scalings
+and restore the target characters. These Clifford gates implement the
+desired local unitary.
+\end{proof}
+
+\subsection{Removing the scale freedom}
+For one block take the ordered pair \((D,E)\) and denote its two
+reduced matrices by \(A,B\). Put the following weights on the directed
+edges, inverting a weight when traversing an edge backwards.
+\[
+ w_{ij}=
+ \begin{cases}
+ A_{ij} & \text{on a first-matrix edge},\\
+ B_{ij}^{-1} & \text{on a second-matrix edge}.
+ \end{cases}
+\]
+Rows are indexed by their pivot sites. Reciprocal scaling by
+\(\Lambda=\diag(\lambda_i)\) preserves both pivot sets, since it
+preserves the rank of every prefix of columns. Restoring each pivot
+to one multiplies \(A_{ij}\) by \(\lambda_j/\lambda_i\) and
+\(B_{ij}\) by its inverse. Thus both kinds of weights transform by
+\[
+                   w'_{ij}=w_{ij}\lambda_j/\lambda_i.
+\]
+Inverting the second set lets a single tree normalize both matrices.
+For the classical spanning-forest normalization of a matrix under
+row and column scaling see, for example, Brandt and Wiebe
+\cite[Lemma 5.11]{BW}.
+
+Choose the root \(o\) of least label. Build a breadth-first tree,
+visiting neighbours in label order and breaking parallel ties by
+matrix index. The tree depends only on the ordered supports. With
+\(t_o=1\), propagate \(t_j=t_i/w_{ij}\) from parent to child.
+Apply the reciprocal scaling with entries \(t_i\), restore pivots
+and retain both complete matrices. Every tree edge now has weight
+one. Chords and unused parallel edges retain the information that a
+tree alone would lose.
+
+\begin{proposition}\label{prop:canonical}
+For each block normalize both \((D,E)\) and \((E,D)\) by this rule.
+Keep the lexicographically smaller pair, comparing ranks first and
+then row entries as residues from \(0\) to \(p-1\). The resulting
+zero-character code on the original sites is a canonical representative
+of the labelled local-unitary class among CSS codes. The two choices
+on a block tie exactly when \(E=\ell D\) for some invertible diagonal
+\(\ell\).
+\end{proposition}
+
+\begin{proof}
+On a reciprocally scaled input the tree is unchanged. Induction gives
+\(t'_i=\lambda_o t_i/\lambda_i\). Hence the normalized matrices
+coincide in every entry. Conversely equality gives a reciprocal scaling
+by composing one normalization with the inverse of the other. This
+proves the ordered assertion. Exchange interchanges the two candidates
+because it reverses the scalings. Taking the lesser removes this last
+choice independently on each block. The block criterion now gives both
+directions. Finally, a tie means precisely that a reciprocal scaling
+takes \((D,E)\) to \((E,D)\), as claimed.
+\end{proof}
+
+\paragraph{Construction and cost.}
+Record the site list of each block in increasing order and order the
+blocks by least site. An empty space contributes no rows. In particular
+a free singleton has two empty matrices and remains distinct from a
+singleton fixed in one basis. Either choice at a tie gives a conversion.
+Keep the selected Fourier transforms and tree multipliers. Together
+with the Pauli from Section~\ref{sec:conventions} these give the map
+to the representative. For two equal representatives, composing one
+map with the inverse of the other converts the original codes.
+
+Row reduction of the two independent check matrices, carrying the
+character exponents as extra columns, costs \(O(n^3)\) field operations
+including inversions. Setting the nonpivot variables to zero solves
+the character equations in these bases. Each reduced row lies on one
+component, and exchange just reverses the order of the two matrices.
+Thus all remaining graph, normalization and comparison work takes
+\(O(n^2)\) field operations and index or residue comparisons. Gates
+are output by their parameters. This proves the algorithmic assertion
+of Theorem~\ref{thm:classification}.
+
+\paragraph{Allowing permutations on small blocks.}
+If sites may be permuted, minimize the representative of each block
+of size \(m\) over its \(m!\) labellings by \(1,\ldots,m\), and take
+the multiset of these representatives with their sizes. Indeed a
+permutation must transport the finest partition. Conversely a matching
+of equal representatives supplies the permutations and local maps
+block by block. After the initial decomposition the extra field cost
+is \(O(\sum_K |K|!\,|K|^3)\), apart from indexing and multiset sorting.
+The cubic bound in the theorem concerns fixed labels.

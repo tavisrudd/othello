@@ -1,0 +1,39 @@
+\section{Where the prime hypothesis enters}\label{sec:boundary}
+
+Over an extension field, two different steps in the proof of
+Theorem~\ref{thm:replacement} can fail. Both failures already occur
+in dimension four.
+
+First, an additive permutation need only be linear over the prime
+field. Let \(\eta\in\mathbb F_4\setminus\mathbb F_2\) and consider
+\[
+ S_\eta=\{(u,v,u+v,u+\eta v):u,v\in\mathbb F_4\}.
+\]
+Squaring each coordinate takes \(S_\eta\) onto \(S_{\eta^2}\).
+A diagonal scaling doing the same would have its first three entries
+equal by the sum coordinate. Comparing the coefficient of \(u\) in
+the last coordinate forces the fourth entry to agree as well. The
+coefficient of \(v\) would then give \(\eta=\eta^2\).
+Squaring is itself an additive Clifford operation. It permutes shifts
+and, by duality, additive characters.
+
+Second, a Clifford may mix both axes while all four blocks of its
+label action are singular. Identify one four-dimensional site with two
+qubits using binary coordinates for shifts and dual coordinates for
+phases. Apply a Hadamard to the first qubit alone. The two diagonal
+blocks project onto the second coordinate and the two other blocks
+onto the first. This can occur even after one-site and two-site factors
+have been removed. Take the binary space of affine functions on
+\(\mathbb F_2^3\), evaluated on its eight points, and extend scalars
+to \(\mathbb F_4\). The binary space is self-dual by its dimension
+four and the even intersection counts of the constant and coordinate
+functions. It has minimum weight four. Self-duality persists under
+extension, and a nonzero word contains the support of a nonzero binary
+component. Thus the uniform state has no stabilizer supported on one
+or two sites. In binary coordinates it is a product of two copies of
+the binary uniform state. Applying the indicated Hadamard at every
+site Fourier transforms one copy to itself.
+
+These examples leave open whether every local-unitary equivalence of
+CSS codes linear over an extension field can be realized by some product
+of local Cliffords for the additive Pauli system.

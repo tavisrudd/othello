@@ -1,0 +1,276 @@
+\section{Replacing a local unitary}\label{sec:conversion}
+
+\begin{theorem}\label{thm:replacement}
+Let \(p\) be prime. If a product of one-site unitaries carries one CSS
+code to another on the same labelled \(p\)-dimensional sites, then a
+product of one-site Fourier transforms, nonzero field scalings and
+Pauli operators carries the first code to the second.
+\end{theorem}
+
+The key restriction on a local basis permutation comes from the
+other sites. We will vary one set of coordinates at a time so that
+each conditional state changes by a pure shift or a pure clock.
+A Clifford mixing both axes cannot carry such a change to another
+of the same two types unless the conditional ray stays fixed.
+
+\subsection{Uniform superpositions}
+
+For a linear space \(C\) over \(\F\) write
+\(\ket{C}=|C|^{-1/2}\sum_{x\in C}\ket{x}\). We use Wang's projector
+reduction for qubits \cite[Sec.~III]{Wang} in prime dimension.
+Remove the stabilizer characters on each side by Paulis. The projector
+\(P\) of the source code averages shifts in \(D\) on the span of
+the words in \(E^\perp\). Thus its entries are \(1/|D|\) on
+\[
+ W=\{(x,y)\in E^\perp\times E^\perp\mid x-y\in D\}
+\]
+and zero elsewhere. For \(r=\tr P\), its normalized vectorization is
+\[
+ r^{-1/2}\sum_{x,y} P_{xy}\ket{x}\otimes\ket{y}=\ket{W},
+ \qquad
+ \tr_2\bigl(\ket{W}\bra{W}\bigr)=PP^\dagger/r=P/r.
+\]
+Use primes for the target. If \(UPU^\dagger=P'\), then
+\(U\otimes\overline U\) takes \(\ket{W}\) to \(\ket{W'}\).
+Conversely, for any product \(V_1\otimes V_2\) on these two registers
+taking one state to the other up to phase, the partial trace gives
+\(V_1PV_1^\dagger=P'\). We can therefore replace the gates independently
+on all doubled sites and keep just the first register.
+
+We now consider any product \(U=\bigotimes_i U_i\) carrying
+\(\ket{C}\) to \(\ket{C'}\) up to phase. The stabilizer labels of
+\(\ket{C}\) form \(C\times C^\perp\). A \emph{minimal support} is an
+inclusion-minimal nonempty support of such a label, where the support
+of \((x,z)\) is the union of the supports of \(x\) and \(z\).
+
+\subsection{Choosing local bases}
+
+\begin{lemma}\label{lem:css-coverage}
+Every site lies in a minimal support of \(\ket{C}\).
+\end{lemma}
+
+\begin{proof}
+Take a generator matrix of \(C\) with independent rows. A set \(I\)
+contains no nonempty stabilizer support precisely when its columns
+are independent and the complementary columns span. Indeed, a
+dependence gives a word of \(C^\perp\) supported in \(I\), and failure
+to span gives a word of \(C\) there.
+
+The maximum size of such an \(I\) is
+\(\max |B_2\setminus B_1|\) over pairs of column bases. Every such
+difference works, and we can extend \(I\) to \(B_2\) while taking
+\(B_1\) in its complement. For any site \(i\) we can arrange that a
+maximizing difference omits \(i\). If \(i\) belongs to the difference,
+interchange the two bases, which have equal size. Adding \(i\) to
+this maximum set now creates a nonempty support. Any minimal one
+inside the enlarged set must contain \(i\).
+\end{proof}
+
+For a set \(L\) of sites let \(G_L\) be the stabilizer labels supported
+in \(L\). The marginal on \(L\) is \(p^{-|L|}\) times the sum of the
+corresponding stabilizers restricted to \(L\). Pauli orthogonality gives
+purity \(p^{-|L|}|G_L|\). Thus \(U\) preserves \(\dim G_L\) for every
+\(L\), and in particular preserves the minimal supports.
+
+On a minimal support \(L\), projection of \(G_L\) to any one site is
+injective, since a nonzero kernel element would have smaller support.
+Hence \(\dim G_L\) is one or two. A singleton gives a pure factor
+\(\ket{0}\) or \(\ket{\F}\). A pair with \(\dim G_L=2\) gives a pure
+factor with maximally mixed one-site marginals. Its support in the
+computational basis is a line \(\{(t,ct)\mid t\in\F\}\) with \(c\ne0\).
+Indeed the \(X\) and \(Z\) parts of \(G_L\) each have dimension one,
+and the \(X\) part gives this line. Fourier transforms and scalings
+suffice on these factors. Remove them on both sides. The remaining
+states are again uniform superpositions on linear spaces, since a
+tensor product has Cartesian support and the original amplitudes are
+constant there.
+
+Consider a remaining minimal support. At each site of \(L\) the
+local Pauli factors in the marginal are linearly independent by
+injectivity. Contracting all other slots against arbitrary linear
+functionals therefore recovers their span. Conjugation by \(U_i\)
+carries this span onto the corresponding target span.
+
+If \(\dim G_L=1\), its generator is pure \(X\) or pure \(Z\), since
+the two parts separately belong to \(G_L\). The span at \(i\) is the
+algebra of matrices diagonal in the corresponding eigenbasis. Its
+minimal projections are the rank-one basis projectors. Hence \(U_i\)
+maps this basis to an \(X\) or \(Z\) eigenbasis up to phases and
+permutation.
+
+If \(\dim G_L=2\), we have \(|L|\ge3\) and each local span contains
+the full Pauli basis. Here we use the classical uniqueness argument
+for diagonal tensors in its application to Weyl marginals
+\cite[Lemma~3.1 and Proposition~3.2]{Rudd}. Contract just slot \(i\)
+against a functional and flatten one remaining slot against all the
+others. The matrix rank equals the number of local Pauli basis
+elements on which the functional is nonzero, by independence on both
+sides of the flattening. Rank one thus singles out the dual basis
+lines. Each primal line is the common kernel of all but one of these
+dual lines. Local conjugation preserves the ranks, so \(U_i\) permutes
+Pauli lines and is Clifford.
+
+By Lemma~\ref{lem:css-coverage}, each remaining site admits a choice
+of source and target bases as above unless \(U_i\) is Clifford and
+sends each coordinate axis to a line with both coordinates nonzero
+away from the origin. Write \(M\)
+for the sites of this last kind and \(R\) for the rest. On \(M\)
+the label action is
+\begin{equation}\label{eq:mixed-action}
+ (x,z)\longmapsto(\alpha x+\beta z,\gamma x+\delta z),
+\end{equation}
+where all four diagonal matrices are invertible. For \(p=2\) there
+is only one line besides the two axes, so \(M\) is empty.
+
+\subsection{Conditional states on the mixed sites}
+
+On \(R\) let \(A,B\) be the sites where we chose the \(Z,X\) eigenbases,
+respectively, and let \(A',B'\) record the target choices. Apply Fourier
+transforms on \(B\) to the source and on \(B'\) to the target. In these
+coordinates the map on \(R\) takes each computational word \(w\) to
+\(\sigma(w)\) up to a product of local phases, where
+\(\sigma(w)_i=\sigma_i(w_i)\) for permutations \(\sigma_i\) of \(\F\).
+
+Write \(\pi_J\) for projection to coordinates in \(J\). The words on
+\(R\) with nonzero conditional vector on \(M\) form the space
+\begin{equation}\label{eq:conditional-support}
+ S=\pi_A C\times\pi_B C^\perp.
+\end{equation}
+For \(w=(a,b)\in S\), take \(c\in C\) with \(c_A=a\) and
+\(z\in C^\perp\) with \(z_B=b\). The conditional vector is proportional to
+\begin{equation}\label{eq:conditional-state}
+ Z(-z_M)X(c_M)\ket{H},
+ \qquad H=\pi_M\{x\in C\mid x_A=0\}.
+\end{equation}
+Indeed, fix \(a\) and a word \(f\) on \(M\). The possible \(B\)-entries
+of \(x\in C\) with \(x_A=a,\ x_M=f\), when nonempty, form a coset of
+the subspace of words of \(C\) supported in \(B\). Summing
+\(\omega^{b\cdot x_B}\) over the coset gives zero unless \(b\)
+annihilates this subspace. Its annihilator is \(\pi_B C^\perp\), as
+one sees by taking orthogonal complements in \(\F^B\). For such \(b\)
+every summand equals \(\omega^{-z_A\cdot a-z_M\cdot f}\), and \(f\)
+ranges over \(c_M+H\). This proves both formulas.
+
+The map \(\sigma\) carries \(S\) bijectively onto \(S'\). We may arrange
+\(\sigma(0)=0\). Indeed, every word of \(S'\) occurs as the shift on
+\(R\) of a target stabilizer in these coordinates. The \(X\) label
+supplies the \(A'\)-entries and the negative of the \(Z\) label supplies
+the \(B'\)-entries independently. Compose with a target stabilizer
+whose shift is \(-\sigma(0)\). This changes the map on \(M\) by a Pauli
+and leaves \eqref{eq:mixed-action} unchanged. The resulting Clifford
+on \(M\) carries \(\ket{H}\) to \(\ket{H'}\) up to phase by the
+conditional vector at zero.
+
+The two partitions of \(R\) now give a common decomposition of both
+supports. A coordinate mask keeps the entries in a set and zeros the
+others. By \eqref{eq:conditional-support}, \(S\) is closed under the
+masks for \(A,B\), and \(S'\) under those for \(A',B'\).
+Since each \(\sigma_i\) fixes zero, \(\sigma\) and its inverse commute
+with every mask. Thus both spaces are closed under all four masks.
+Composing them gives direct sums
+\begin{equation}\label{eq:four-intersections}
+ S=\bigoplus_J S_J,\qquad S'=\bigoplus_J S'_J,
+ \qquad J\in\{A\cap A',A\cap B',B\cap A',B\cap B'\},
+\end{equation}
+where \(S_J\) consists of the words supported in \(J\), and
+\(\sigma(S_J)=S'_J\).
+
+\begin{lemma}\label{lem:mixed-factor}
+The original states split across \(M\) and \(R\). Their factors on
+\(M\) are \(\ket{H}\) and \(\ket{H'}\), related by the scaling \(\alpha\).
+\end{lemma}
+
+\begin{proof}
+Two Pauli displacements of \(\ket{H}\) give the same ray precisely
+when their labels differ by an element of \(H\times H^\perp\).
+The Clifford on \(M\) takes this stabilizer space onto
+\(H'\times H'^\perp\). Applying \eqref{eq:mixed-action} to the two
+parts separately gives
+\[
+ \alpha H,\ \beta H^\perp\ \subseteq H',\qquad
+ \gamma H,\ \delta H^\perp\ \subseteq H'^\perp.
+\]
+Both target dimensions dominate both source dimensions by invertibility.
+Each pair sums to \(|M|\), so all four dimensions equal \(|M|/2\)
+and every inclusion is equality.
+
+Consequently any pure \(X\) displacement \(u\notin H\) has
+\(\alpha u\notin H'\) and \(\gamma u\notin H'^\perp\). Its image has
+two nonzero components modulo the target stabilizer. The same holds
+for a pure \(Z\) displacement outside \(H^\perp\).
+
+Now take \(w\in S_J\) for one intersection in \eqref{eq:four-intersections}.
+Choose the lifts \(c(a),z(b)\) linearly. In \eqref{eq:conditional-state}
+one displacement component vanishes because \(a=0\) or \(b=0\).
+The target word \(\sigma(w)\) lies in the same intersection, so its
+conditional displacement also has at most one component. The preceding
+calculation forces the source displacement to vanish modulo the
+stabilizer. Its class depends linearly on \(w\), hence vanishes on all
+of \(S\). Every conditional vector on \(M\) therefore lies on the ray
+of \(\ket{H}\), and surjectivity gives the corresponding assertion on
+the target. Undoing the Fourier transforms on \(R\) preserves this
+factorization. Finally \(\alpha H=H'\).
+\end{proof}
+
+\subsection{Cancelling phases and replacing permutations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:replacement}]
+It remains to replace the map on \(R\). By Lemma~\ref{lem:mixed-factor}
+the factors on \(R\) in the original bases are uniform superpositions
+on linear spaces. In the chosen Fourier coordinates the character sum
+above, now with \(M\) empty, gives constant amplitude magnitude on \(S\)
+and phase \(\omega^{Q(a,b)}\), where \(Q(a,b)=-z_A(b)\cdot a\) for a
+linear lift of \(b\) to the dual of the space on \(R\). The target
+has the analogous form \(Q'\). Both forms vanish on each individual
+intersection summand of their respective supports.
+
+Divide each local phase by its value at zero to obtain \(d_i\) with
+\(d_i(0)=1\). Comparing amplitudes relative to the word zero gives
+\[
+ \prod_{i\in R} d_i(w_i)=\omega^{Q'(\sigma(w))-Q(w)}
+ \qquad (w\in S).
+\]
+On \(S_J\) the right side is one. The left side factors over the
+disjoint intersections, so it is one on all of \(S\). We have proved
+\(Q'(\sigma(w))=Q(w)\) even though the permutations may be nonlinear.
+
+Choose an information set \(I\) of \(S\) by taking one in each
+summand, so projection to \(I\) is a bijection onto \(\F^I\).
+The same holds for \(S'\) by the coordinate bijections. Let \(v_i,v'_i\)
+be the respective words projecting to the \(i\)th unit vector.
+Then \(\sigma(v_i)=\lambda_i v'_i\) with \(\lambda_i=\sigma_i(1)\ne0\).
+We construct an invertible diagonal \(\Lambda\) agreeing with
+\(\sigma\) on these basis words.
+
+Fix a coordinate \(j\) and put \(a_i=(v_i)_j,\ a'_i=(v'_i)_j\).
+Reading the \(j\)th coordinate of the image of \(\sum_i t_i v_i\) gives
+\[
+ \sigma_j\Bigl(\sum_{i\in I}a_i t_i\Bigr)
+   =\sum_{i\in I} a'_i\sigma_i(t_i).
+\]
+Varying one \(t_i\) at a time shows that \(a_i\) and \(a'_i\) vanish
+together. If all vanish, take \(\Lambda_{jj}=1\). If exactly one
+\(a_i\) is nonzero, take \(\Lambda_{jj}=a'_i\lambda_i/a_i\).
+Otherwise vary two contributing entries. Their two terms on the left
+can take arbitrary values \(u,v\), and the one-variable identities
+give \(\sigma_j(u+v)=\sigma_j(u)+\sigma_j(v)\). Over the prime field
+this makes \(\sigma_j\) multiplication by \(\sigma_j(1)\), which we
+take for \(\Lambda_{jj}\). Thus \(\Lambda v_i=\lambda_i v'_i\) for
+every \(i\), and \(\Lambda S=S'\).
+
+For \(v_i,v_k\) in different summands the supports are disjoint, so
+\(\sigma(v_i+v_k)=\Lambda(v_i+v_k)\). Hence \(Q'(\Lambda w)\) and
+\(Q(w)\) agree on every such sum. In information coordinates both
+forms are sums of terms \(t_i t_k\) from distinct summands, by
+bilinearity between the two parts of each partition. Each coefficient
+is the value at the corresponding basis sum. This proves equality
+everywhere, including in characteristic two.
+
+The scalings \(\Lambda\) therefore carry the transformed state on
+\(R\) to its target. Undo the basis choices, use \(\alpha\) on \(M\)
+and restore the separated one-site and two-site factors. Inverse
+Fourier transforms are allowed since the square of the Fourier
+transform is scaling by \(-1\). Taking the first register of the
+resulting product and restoring the stabilizer characters proves
+the theorem.
+\end{proof}

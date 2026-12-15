@@ -1,0 +1,164 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\title{Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When do two quantum codes differ only by a change of basis at each site? We prove that for CSS codes on labelled sites of prime dimension, every local-unitary equivalence can be replaced by a local Clifford equivalence. On each common indecomposable block, the two check spaces may be exchanged and their coordinates rescaled by reciprocal factors. The proof separates the sites where both Pauli axes are mixed and removes the remaining phases by comparing conditional states. We construct a canonical representative and a conversion in a cubic number of field operations. The ambiguity in choosing the order of the two check spaces determines which codes encoding one qudit admit every logical Clifford by a product of single-site Clifford gates.
+\end{abstract}
+
+\section{Which changes of basis matter?}
+A Calderbank--Shor--Steane (CSS) code specifies two systems of checks,
+one for shifts and one for phases. A change of basis at a site can mix
+the two systems, or even take the checks outside the Pauli group.
+If the resulting code is again CSS, how much freedom did the change
+of basis actually require?
+
+Fix a prime \(p\) and \(n\) labelled sites of dimension \(p\).
+Write \(D,E\leq\F^n\) for the spaces of \(X\)- and \(Z\)-checks,
+respectively, with \(D\perp E\). The code is a joint eigenspace of
+these checks, with arbitrary consistent eigenvalues. A set of sites
+is a \emph{common summand} if zeroing all coordinates outside it
+preserves both spaces. The minimal nonempty common summands are the
+\emph{blocks}. They partition the sites since common summands are
+closed under complements and intersections.
+
+\begin{theorem}[Local equivalence of CSS codes]\label{thm:classification}
+For two CSS codes on the same labelled sites, the following are equivalent.
+\begin{enumerate}
+\item A product of single-site unitaries maps the first code onto the second.
+\item A product of single-site Clifford gates does so.
+\item The block partitions agree and on each block the target check
+spaces satisfy, for an invertible diagonal matrix \(\Lambda\),
+\[
+ (D',E')=(\Lambda D,\Lambda^{-1}E)
+ \quad\text{or}\quad
+ (D',E')=(\Lambda E,\Lambda^{-1}D).
+\]
+Here all four spaces are restricted to the block.
+\end{enumerate}
+From independent check rows with eigenvalue exponents one can compute
+a canonical representative and a conversion to it in \(O(n^3)\)
+operations in \(\F\). The conversion uses only Fourier transforms,
+field scalings and Paulis.
+\end{theorem}
+
+The given unitary can be far from unique. For example, applying
+\(\diag(1,e^{i\pi/4})\) and its inverse to the first two sites of
+\((\ket{000}+\ket{111})/\sqrt2\) fixes the state, although each gate
+sends \(X\) off the Pauli axes. The theorem allows us to replace the
+gates. It prescribes no map between logical bases.
+
+\paragraph{Why reciprocal scales?}
+For a pair of lines spanned by full-support vectors \(d,e\), the
+entrywise products \(d_i e_i\), up to one common scalar, survive both
+choices in the theorem. Conversely they determine the pair up to
+reciprocal scaling, since we can scale \(d\) to the all-ones vector.
+Over \(\mathbb F_5\), take \(d=(1,1,1)\) and choose \(e=(1,1,3)\)
+or \(e=(1,2,2)\). Both choices give orthogonal checks. Each check
+space separately can be matched by scaling, yet the two product
+vectors are not proportional. Even arbitrary local unitaries cannot
+convert one code to the other.
+
+\paragraph{From a unitary to check rows.}
+The hard step is to get back to Pauli labels. Vectorizing the projector
+reduces the problem to uniform superpositions on linear spaces. Minimal
+supports then reveal at least one usable eigenbasis at each remaining
+site, with one exception. A Clifford can send both coordinate axes to
+mixed directions. Conditioning on the other sites shows that the
+exceptional sites form a tensor factor. On the remaining sites the
+possible phases cancel on four coordinate sets, leaving a permutation
+problem over the prime field. Once we have a Clifford witness, pulling
+back the projection onto the \(X\)-checks forces a single choice of
+orientation on each block.
+
+\subsection{Relation to earlier results}
+Wang proved the qubit implication in Theorem~\ref{thm:classification}
+and gave an algorithm for arbitrary labelled qubit stabilizer codes
+\cite[Theorems II.1 and II.2]{Wang}. We use his projector reduction.
+The prime-field proof below treats the mixed directions directly and
+constructs a representative of the entire CSS part of the orbit.
+For the recovery of axes from minimal supports, the antecedents include
+Rains \cite[Theorem 13]{Rains} and Van den Nest, Dehaene and De Moor
+\cite[Theorem 1]{VdN}. We use the contraction argument of
+\emph{Robust Local-Unitary Rigidity of Stabilizer AME States}
+\cite[Section 3]{Rudd} on the spans visible in each marginal.
+For the classical problem of alphabet permutations of linear codes see
+Ball and Dixon \cite[Theorem 1]{BD}. Here the diagonal map must also
+respect the phases of two partially Fourier-transformed states.
+
+The Clifford part has close binary precedents. Guyot and Jaques
+\cite[Proposition 7]{GJ} give splitting constraints on single-site
+Clifford products. Albert's width-one lemma \cite[Lemma F.2]{Albert}
+already reduces conversions of binary CSS label spaces to partial
+exchanges. His Theorems E.2 and F.1 describe transversal and permutation
+symmetries. Section~\ref{sec:shears} recovers the binary factorization
+and identifies the obstruction to generation by shears at odd primes.
+The projector method of Wang and Krastanov \cite[Proposition 3]{WK}
+addresses conversion of a qubit stabilizer code to CSS form.
+
+A canonical presentation of a code, as in the ZX calculus of Khesin
+and Li \cite[Theorem 3.2]{KL}, still distinguishes different subspaces.
+Bichmann, Schmid and Wille \cite[Fig.~6 and accompanying discussion]{BSW}
+separate this representation problem from the search over physical
+operations. Here the canonical object identifies all CSS subspaces in
+a single labelled local-unitary orbit.
+
+\subsection{Conventions}\label{sec:conventions}
+Put \(\omega=e^{2\pi i/p}\). On the basis indexed by \(t\in\F^n\)
+write
+\[
+ X(x)\ket{t}=\ket{t+x},\qquad Z(z)\ket{t}=\omega^{z\cdot t}\ket{t}.
+\]
+A Pauli is \(X(x)Z(z)\) up to scalar phase. A Clifford permutes the
+Pauli rays by conjugation. Multiplication and commutation of Paulis
+give addition of the label columns \((x,z)\) and their alternating
+pairing. On one site a Clifford therefore acts by a matrix in
+\(\mathrm{SL}_2(\F)\). Our Fourier transform has entries
+\(p^{-1/2}\omega^{bt}\) in row \(b\), column \(t\). It sends
+\((x,z)\) to \((-z,x)\). The scaling
+\(\ket{t}\mapsto\ket{\lambda t}\) sends it to
+\((\lambda x,\lambda^{-1}z)\).
+
+Every such determinant-one matrix lifts to a Clifford. Indeed, besides
+the two operations above, the phase \(\omega^{rt^2/2}\) for odd \(p\)
+induces the shear \((x,z)\mapsto(x,z+rx)\). For \(p=2\) use
+\(\diag(1,i)\) for the nontrivial shear. Fourier conjugation gives
+the opposite shears, and row elimination gives the assertion.
+Two lifts differ by a Pauli up to phase. An operator fixing all rays
+acts on them by a character, which can be cancelled by a Pauli by
+nondegeneracy of the pairing. What remains commutes with a matrix basis.
+
+For the CSS code, write the eigenvalues of \(X(d),Z(e)\) as
+\(\omega^{\chi_X(d)},\omega^{\chi_Z(e)}\) for linear functionals
+on \(D,E\). Choose \(b\cdot d=\chi_X(d)\) and
+\(a\cdot e=-\chi_Z(e)\) by extending the functionals.
+Then \(Z(b)X(a)\) sends the code to the common \(+1\) eigenspace.
+We call this choice of eigenvalues zero characters. It encodes
+\(k=n-\dim D-\dim E\) qudits, as seen by counting the cosets
+of \(D\) in \(E^\perp\). We include \(k=0\) and empty check spaces.
+
+\input{conversion}
+\input{canonical}
+\input{symmetry}
+\input{boundary}
+\input{disclosure}
+\input{references}
+\end{document}
