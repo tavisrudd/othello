@@ -26,3 +26,22 @@ Prose estimate 7855 to 8815 words from baseline to 4f94e231e. Same scope, abstra
 :END:
 
 ej and tt after the construction. The potential dependence of the lower bound on the order of the vertices disappears in the exterior minor on the wire vertices. The central quadratic error in the shortcut is killed by the next commutator. The old auxiliary nonadjacent-chain bound can be retained and sharpened. At 4f94e231e, rem:chain-cost, use the nearest three spare strands on the longer side after closing the gap. The two available lengths sum to n−4, so even an operation at the first or last chain index is covered. The (i,j+1) entry forces every intervening cut and bounds the operator norm from below. Thus distance and coefficient bit length contribute additively up to constants. The dense independent-weight count and antipodal matching settle both worst-case growth questions. Determining the exact minimum word for a given matrix is a separate question. No unrelated discoveries.
+
+* Calibrated pass and issue dispositions
+:PROPERTIES:
+:ID: org:01a277f4-059b-7425-bafa-bd6a90764999
+:ADDED: [2026-12-14 Mon 21:26]
+:END:
+
+The [[file:cold.org][cold referee]] on 2fb461447 recommended minor revision. Compared against the charter after receipt, both the dual headline (sharp levels and exact recognition) and the supporting role of the new selection argument came through to the intended specialist audience. The distinctions at small deletion counts and four strands remain clear. No substantive or blocking issue emerged. Model read without external source verification. The comparison register covers the new citations. The coordinator additionally checked the post-freeze remark at 4f94e231e for the boundary window and matrix entry.
+
+All seven findings accepted by the revising agent at f25230d26.
+- M1. The relevant endpoints belong to expansion monomials. Corrected the paper, README and metadata. The actual meridian word can be squared without changing its first and last letters.
+- M2. The class-two test now uses ordinary lowercase matrix units. The uppercase symbol continues to mean a symmetric mixed tensor.
+- M3. The label-permuting conjugator preserves the full level-two subgroup by normality and its kernel on the quotient of the orthogonal complement by the fixed line. This justifies transport of the horizontal lattice.
+- L1. The abstract now gives recognition and its mechanism first. The family index remains in the opening discussion of varying requests. A preliminary congruence test is stated alongside the vertex cover condition. Section 7.1 explicitly distinguishes a pure word giving the matrix from a witness to deletions.
+- L2. The reference to thm:entry-test immediately follows thm:deletion-image. Retained the historical comparison.
+- L3. Kept thm:labels together on p. 11, verified on the rendered page, with no new page overall.
+- L4. Moved the trivial two-strand case to the start of the small-rank section. The integral four-strand determination retains the last word.
+
+Final =make update check= passed on 23 pages. Source and layout extraction agree, with a final prose estimate of 8842 by the same method.
