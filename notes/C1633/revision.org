@@ -1,0 +1,25 @@
+#+title: local-circuit-traversal · revision and calibrated disposition
+#+date: 2026-12-14
+
+* Review record
+:PROPERTIES:
+:ID: org:01a277f6-ea7a-7634-8eba-2b2123bd8eb8
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+Baseline d69cd079d, assembled review freeze 6ce1a9b73, final revision 9c7290990. [[file:cold.org][Astra cold report]] recommends minor revision. The inferred reader, problem, projection inequality, unchanged-bit construction and second principal result match [[file:brief.org][the approved charter]]. The report checked the full arguments and distinguished original from extended layer commutation. Source comparison is separate in the charter. No release or broad novelty judgment.
+
+- M1 accepted, minor. The optimum in a restricted gate family may exceed traversal equality. The opening now conditions the full conversion of outside probability on attaining the lower bound exactly, as required by the strict superposition example.
+- M2 accepted, minor. =cor:distance= explicitly requires a circuit from the family defining the reachability spaces. This is precisely the hypothesis for the one-step inclusion.
+- L1–2 accepted. Replaced introductory inventory with the two different transition widths and the shift for commuting inputs. Moved the equation determining Q to where that parameter first appears. The three branch cases still use the same definitions.
+- L3 accepted. Kept =prop:sharp= as a compact two-plane example. It reuses the displayed state sequence and spells out each rotation and its support. For m=2 only the first and last rotations are used.
+- Render and evidence. =make update && make check= in papers/local-circuit-traversal gave a reproducible 11-page PDF. Inspected extracted reading route on all pages and the rendered Gram and energy tables. Increased clearance of both rules, then rechecked their new images. Confirmed the final text on equality, gate families and balance. TeXcount words in text across all mathematical files, excluding references and disclosure, rose from 1302 to 3505. Exact gate compatibility, strict endpoints and quantitative gap, defects with bidirectional sharpness, signed probability lower bounds, matching eight-qubit examples and short-circuit optimality require the growth. Deleted the weaker four-gate-round proof, retained the elementary basis-string construction in shorter form. No essential numerical or formal step. Process wording occurs only in unchanged mandatory disclosure. No outstanding substantive finding from this read.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277f6-ea7a-7634-8eba-2b20a3baf6ab
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+- Settled. The final Gram constraint disappears precisely at full transfer because one branch vanishes. It imposes the stated strict threshold otherwise. The two-sided defect construction needs a fourth line in general. The signed probability yields different widths on the two sides of one.
+- Open. =prop:short= proves equality through six gates. A separate [[file:seven.org][seven-gate argument]] from the ej + tt pass remains private pending independent checks. The first strict improvement on the scalar choice remains undetermined. For fixed β above one, matching orders alone do not prove any strict improvement.

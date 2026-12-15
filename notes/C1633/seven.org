@@ -1,0 +1,87 @@
+#+title: local-circuit-traversal · the seven-gate obstruction
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-909ac30bbdad
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+At the review freeze 6ce1a9b73, Proposition =prop:short= stops at six gates. The following proof also gives \(F(7,\beta)=F_{\rm c}(7,\beta)=\beta/12\) for exact product endpoints by controlling a three-gate half with an untouched bit. It uses exactly the assumptions of that proposition. This supplement is separate from the frozen referee version. It awaits independent verification, specifically the cut argument with a single nonordinary middle cut and the Schmidt minor estimate for a connected tree. No manuscript claim.
+
+* Two middle cuts
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-909967cb727a
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+Suppose \(E<\beta/12\), and let \(R_i\) be the probability of intermediate X at cut i. Say a cut is ordinary if \(R_i\le2E/\beta<1/6\). As in =prop:short= the cuts 1,2,5,6 are ordinary. Only cuts 3 and 4 remain, each prepared by three gates from its nearest product endpoint. Use the inverse suffix for cut 4. A bit of X left alone by gate 4 gives \(R_3+R_4\ge1\) provided the first half leaves some X zero and the last leaves some X one. This condition follows if both three-gate graphs connect all Y bits, since such a half touches at most two X bits.
+
+This proviso matters. If just one middle cut has Y split, it is ordinary, yet the untouched X needed above may be absent on its side. Instead use the following stronger observation where needed. A nonordinary cut 3 has connected Y in its prefix, so each of the outputs at 1,2,3 has zero X-target probability. Traversal on X then gives
+\[
+                 1\le R_3+R_4+R_5+R_6.
+\]
+If R_4 is ordinary this only forces \(R_3>1/2\). We therefore need either an individual bound of one half or extra structure of the four-gate suffix. The three-gate bounds and the fixed-zero argument below exclude this case.
+
+* A three-gate estimate
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-9098d10c26a7
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+Write \(b=\min(\beta,2-\beta)\). A nonordinary cut prepared in three gates from its endpoint must have Y connected and some X touched. Either Y is independent of all other qubits (two Y gates and a separate third gate), or there is a tree on the three Y bits and one X bit, using all three gates. In the former case \(q\le E\) for the probability of Y=111 by two-step traversal in the chosen direction. Independence of Y and the bound on the data forms conditional on intermediate X give
+\[
+           E\ge R_i(\beta/2-b\sqrt E),
+\]
+since the sum of the two flag overlaps is \(1-g\), their difference is at most \(2\sqrt E\), and the G penalty absorbs the missing \(g\). Thus \(R_i<1/(6(1-2/\sqrt{12}))<1/2\).
+
+In the tree case the data are untouched. Write \(a_0,a_1\) for the two data expectations and minimize their nonnegative combination at total \(\beta\), as in =prop:short=. Let \(C\) denote the Y=000,111 coherence after projecting onto intermediate X (unnormalized). With \(g\) the full G probability,
+\[
+             E\ge \beta R_i/2-b|C|+(1-\beta/2)g.
+\]
+The same bound on coherence below applies also when retaining all X.
+
+If deleting the first edge splits the Y bits, the two sides of that edge subsequently undergo separate unitaries. Immediately after the first gate the all-zero Y component is a product across the split with squared norm at least \(1-E\), since Y=111 is not yet reachable and the only possible non-Y participant is the one X bit. Thus the largest squared Schmidt coefficient is at least \(1-E\), and there are at most two coefficients. At the final cut label the side containing X as the row side and flatten the state across the split. Let \(a,b'\) be the vectors indexed by X for the two all-equal Y patterns, and \(c,d\) the vectors for the two mixed patterns (all zero on one side, all one on the other). The minors comparing an all-zero and an all-one Y row against all-zero and all-one columns form the matrix \(a(b')^T-cd^T\). Its Frobenius norm is at most \(\sqrt E\), since the sum of squared moduli of all order-two minors equals the product of the two squared Schmidt coefficients. Therefore
+\[
+               |C|\le \|a\|\|b'\|\le\sqrt E+g/2 .
+\]
+
+If deleting the first edge does not split Y, that edge attaches an X leaf to a Y bit. The other gates act solely on Y. If gate two shares this first Y bit, then Y=111 is impossible until gate three, so \(q\le E\). Otherwise the first Y bit has probability at most E of being one after gate two and is independent of the other pair. Either member of that pair has probability at most \(E/(1-E)\) of being one since the joint event with first Y bit zero costs G. At least one member is untouched by the last gate. Thus \(q\le E/(1-E)\), giving \(|C|\le\sqrt{E/(1-E)}\).
+
+Consequently in the tree case
+\[
+       R_i\le 2E/\beta+(2b/\beta)\sqrt{E/(1-E)}
+                  <1/6+2/\sqrt{11}<5/6 .
+\]
+The middle inequality follows from \(E<\beta/12\) and maximizing over \(\beta\) at one.
+
+* If only one cut is nonordinary
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-9097f171ebe6
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+If all cuts are ordinary the traversal sum falls short. Suppose only cut 3 is nonordinary. By the previous estimates \(R_3>1/2\), so the first half is a tree and has two untouched X bits fixed to zero. Positive target probability after gate 4 is necessary because the remaining probability gains are bounded by \(R_4+R_5+R_6<1/2\). Gate 4 must therefore act on exactly those two zeros. Their new joint state is independent of the rest. The remaining X bit is one with probability \(R_3\), so the probability of X being 000 or 111 is at most \(\max(R_3,1-R_3)\). This forces \(R_4\ge\min(R_3,1-R_3)>1/6\), contradicting ordinariness. This last inequality is the coordinator's simplification. Reverse the path for cut 4, exchanging the X labels 000 and 111. The operator \(\Pi_X\) and both product data endpoints are unchanged under that exchange.
+
+* If both cuts are nonordinary
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-90962a970dc0
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+Both Y graphs are connected, and the middle cuts have a fixed zero and fixed one respectively. Every X bit untouched by gate 4 must be touched on BOTH three-gate sides, or the opposite cut would have both a fixed zero and a fixed one, forcing its intermediate probability to equal one. Each isolated-Y side has \(R_i<1/2\), so both cannot be isolated since \(R_3+R_4\ge1\). A tree side touches just one X bit. Therefore gate 4 acts solely on the other two X bits. If the opposite side has independent Y, this independence persists across gate 4. Its bound \(q\le E\) holds on both sides, forcing both intermediate probabilities below one half, again impossible.
+
+If both sides are trees, they must touch the same X bit. Gate 4 sends 00 to 11 on the other two bits. The intermediate X events on the two sides are complementary on the untouched bit. The two Hamiltonian expectations therefore sum to the expectation of the full two-flag data term (without the intermediate restriction), plus twice the G penalty. Applying the total coherence bound above gives
+\[
+                  2E\ge\beta/2-b\sqrt{E/(1-E)}
+                       >\beta(1/2-1/\sqrt{11})>\beta/6 .
+\]
+This contradicts \(E<\beta/12\).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277f6-ea8a-724a-8bfa-9095b5faf12a
+:ADDED: [2026-12-14 Mon 21:30]
+:END:
+
+The middle gate in a seven-gate implementation must either pay for a nearly full intermediate X or act on two fresh X bits and preserve the Y correlations. The above proof appears to extend equality by one gate. It is private pending a directed replay of the tree and one-cut steps on the stated product endpoints. For eight gates the central cut can be four gates away from both endpoints, so this argument does not classify its Y graph.

@@ -38,9 +38,9 @@ Reconstruct the selected claims from the linked evidence. Compare the new scope 
 - [X] Assume local unitaries and Hamiltonian expectation. For circuit readers explain the difference between data-layer commutation and commutation after extension by flags. Place the unrestricted operator version of imperfect traversal separately from circuit realizability.
 - [X] =prop:three= gives exact two-qubit attainment via unchanged-bit Gram matrices. Use it to prepare the small branch in =thm:transition=. Follow a signed probability through a preserved slice, bound interference by the two input forms, then match the scales by alternating coherent transfers. The bottleneck is to telescope the fixed target, since the unchanged bit varies. All proofs in text. No computation or formal layer.
 - [X] Calibration below. The comparisons in the body refer to stated results, with no broad novelty claim.
-- [ ] Freeze assembled revision and request cold journal report.
-- [ ] Compare inferred audience, claims, proof and limits to charter, log dispositions.
-- [ ] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
+- [X] Freeze assembled revision and request cold journal report.
+- [X] Compare inferred audience, claims, proof and limits to charter, log dispositions.
+- [X] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
 - [ ] Resolve blockers and check export and mirror separately.
 
 * Comparison and calibration
