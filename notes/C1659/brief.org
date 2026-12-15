@@ -1,0 +1,103 @@
+#+title: odd-symmetric-nonvanishing • Editorial brief for the next revision
+#+date: 2026-12-15
+
+*Proposed, awaiting Tavis Rudd’s decision.* One article, same audience.
+Working title — Universal Continuation of Nonvanishing for Odd Symmetric
+Power L-Functions. No journal selected.
+
+The [[file:../C1652/brief.org][approved charter]] at 2249c0e59 governs the [[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][14-page draft]] at
+9d69f9c21. Its [[file:../C1653/2026-12-15-report.org][two cold reads and revisions]] addressed that scope.
+Proposed proofs at 1bc9e88df and [[file:2026-12-15-report.org][selection rationale]] at de064acc7.
+[[file:checklist.md][Revision checklist]] · [[file:../C1654/audit.org][Earlier comparison ledger]]
+
+* What the reader should remember
+:PROPERTIES:
+:ID: org:01a27b45-030e-71c4-807b-7e07758e2fe0
+:ADDED: [2026-12-15 Tue 12:54]
+:END:
+
+Open with a nonzero L(Sym⁵ E,3). The symmetric fifth has only one
+critical point. Can we choose the fields today and use them again
+when we learn of another nonzero twist, even of a different odd power?
+
+Lead with =thm:common-tail=, [[file:all-powers.org][all-powers.org §1]]. Fix finitely many
+non-CM elliptic curves over Q. Choose one sequence of totally real
+tame cyclic fields with disjoint conductors, repeating every admissible
+prime-power degree infinitely often. Here ℓ≥5 must have full residual
+image on each curve. For every positive odd power and every Dirichlet
+twist with nonzero central value, all finite characters of a sufficiently
+late tail preserve that value. Define a tail as the compositum after
+discarding finitely many initial fields. Display the quantifiers.
+The sequence comes first. The index may depend on the nonzero value.
+One maximum works for any finite list. The trivial character explains
+why a first nonzero is still needed.
+
+Next ask how many cyclic fields can precede this same sequence.
+In =thm:cyclic-count=, [[file:all-powers.org][§3]], fix a finite selection of nonzeros,
+a sufficiently large p depending on it, and m≥1. Count degree p^m
+fields of discriminant ≤X that work for all their characters together
+with all characters of a suitable tail, with mutual splitting at
+ramified primes. For Y=X^{1/(p^{m−1}(p−1))} the lower bound is
+Y/(log Y)^{Δ_p} up to a constant, Δ_p=O(1/p²), at every large cutoff.
+The exponent gap remains for fixed p. Do not claim a positive proportion.
+Close the introduction with =prop:fixed-tail=, [[file:all-powers.org][§4]]. Under local
+cyclicity one fixed index cannot give that count. Leave the purely
+analytic fixed-index question open.
+
+* Readers and proof
+:PROPERTIES:
+:ID: org:01a27b45-030e-71c4-807b-7e06809075d8
+:ADDED: [2026-12-15 Tue 12:54]
+:END:
+
+Write for researchers in automorphic L-values and character twists
+at a specialist number theory journal. Assume Hecke operators, local
+representations and class field theory. Use unitary centre 1/2, giving
+the classical centre n once for Sym^{2n−1}. Distinguish order primes
+from conductor primes and use arithmetic Frobenius. For arithmetic
+geometers explain why retaining the level index gives a fixed integral
+span and why a nonzero projected period suffices. Retain the three
+[[file:../C1652/evidence.org][partial calibration reads]] for quantifiers, the finite correction
+problem and period normalization. Venue fit remains provisional.
+
+1. Reset the old local tests at each nonzero twist. Explain the odd
+   quadratic parity adjustment and why no untwisted seed is needed.
+   Keep the indexed comparison of =prop:indexed-period=.
+2. Give the GL₂ example before the general full-rank transition.
+   Show how forgetting one conductor prime multiplies an element of
+   a finite group ring. This identity drives both proofs.
+3. For unit multipliers, minimize coefficient valuation across finite
+   levels. Fourier inversion corrects finitely many coordinates for
+   every power at once. See [[file:bridge.org][bridge.org §2]].
+4. Explain why projective involutions pass every odd exponent.
+   Advance the first t families together at stage t. Expand how the
+   old character lists grow and why they need no common starting unit.
+5. For the count, keep every selected prime active. Give the first
+   homogeneous term from [[file:../C1657/uniform.org][C1657/uniform.org §1]], then the
+   [[file:../C1657/rank.org][rank proof]] only. Spend space on why rank survives reduction
+   and why the two ranges of primes give a uniform cutoff.
+6. Apply the tail theorem to the finitely many new twists. Prove the
+   fixed-index obstruction by splitting in independent degree-p fields.
+
+* Scope and gates
+:PROPERTIES:
+:ID: org:01a27b45-030e-71c4-807b-7e059a3c582d
+:ADDED: [2026-12-15 Tue 12:54]
+:END:
+
+Keep one local calculation and its attribution. Move the detailed
+comparison of all ranks to an appendix if needed. Fold unrestricted
+products into the unit proof. Cut the general abelian count, arbitrary
+Frobenius prescriptions, height and local-degree bounds, rational-point
+applications, measure machinery and intersection calculation.
+Leave the alternative estimates, Ramsey blocks, class groups and
+identical completions in the research notes. No companion proposed.
+
+Protect the author, disclosure, citation and license blocks verbatim.
+The proposed labels above are private. Directed checks cover the proof
+notes. The earlier audit predates the stronger quantifiers and count.
+Update the comparison ledger and check the imports before making any
+priority statement. Obtain author approval for the title, new claims
+and cuts before revising. Then freeze the assembled article for fresh
+mathematical and literary cold reads. Ask whether readers recover the
+order of choices and the local hypothesis behind the obstruction.

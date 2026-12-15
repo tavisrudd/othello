@@ -52,10 +52,9 @@ Own notes/C1652 and lane metadata only. Use the C1649 and C1651 proof package at
 
 Stop at an explicit recommendation for Tavis. Record the approval boundary and the review that must follow a draft.
 
-- [[file:brief.org][Proposed one-paper charter]] · no draft authorized yet.
+- [[file:brief.org][Original one-paper charter]] · approved for C1653.
 - [[file:evidence.org][Claim map, reader calibration and prior review disposition]]
 - [[file:checklist.md][Preparation checklist]] · reviewed proof baseline 0f8a2cc3d.
 
-The decision requested is approval to draft one paper on simultaneous
-nonvanishing, leading with the infinite abelian extension and retaining
-the independent discriminant bound. No change to C1650.
+The [[file:../C1653/index.org][draft and review disposition]] closes this decision.
+The [[file:../C1659/brief.org][next proposed brief]] records the later scope change separately.
