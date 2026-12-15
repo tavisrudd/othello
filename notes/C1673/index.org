@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1673
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved beginning both arithmetic backfills
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:ID: org:01a27bdb-abaa-72e6-a363-8c83e9626b40
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 15:39]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
+#+title: C1673 — Visual guides for sym5-griffiths-exceptional and sym5-fano-heights
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27bdb-abaa-72e6-a363-8c826f253fcf
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+Visual guides for sym5-griffiths-exceptional and sym5-fano-heights
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27bdb-abaa-72e6-a363-8c813a019f84
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+The two paper directories (visual_proof, README, Makefile, flake), their
+summary entries, this card and the matching local mirrors. No changes to
+the manuscripts or mathematical claims. Rebuild from pinned tools, compare
+rendered pages and links, audit the export and repeat checks downstream.
+
+* TODO Visual guides for sym5-griffiths-exceptional and sym5-fano-heights
+:PROPERTIES:
+:ID: org:01a27bdb-abaa-72e6-a363-8c8012ea497b
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+Tavis approved the two proposed backfills with “begin” on 2026-12-15.
+Base source 4e06a72b18606d00c35b9dfcec0c371c9288da45. Continue the density
+guide to the finite exceptional set and the Selmer guide to the independent
+interval calculation. Keep the mathematical scope of the published papers.
+
+- [[file:exceptional.org][sym5-griffiths-exceptional plan and review]]
+- [[file:heights.org][sym5-fano-heights plan and review]]

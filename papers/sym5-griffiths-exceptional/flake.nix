@@ -9,6 +9,7 @@
       devShells = forAllSystems (system:
         let pkgs = import nixpkgs { inherit system; };
         in {
+          visual = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull poppler-utils ]; };
           manuscript = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils diffutils pari gap singular ]; };
           default = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils diffutils pari gap singular ]; };
         });

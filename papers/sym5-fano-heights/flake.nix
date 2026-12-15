@@ -13,6 +13,7 @@
           pkgs = import nixpkgs { inherit system; };
           basePackages = with pkgs; [ python3 texliveFull git coreutils ];
         in {
+          visual = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull poppler-utils ]; };
           manuscript = pkgs.mkShell { packages = basePackages; };
           family = pkgs.mkShell { packages = with pkgs; [ python3 pari singular coreutils diffutils ]; };
           default = pkgs.mkShell { packages = basePackages; };

@@ -30,3 +30,9 @@ release-check: check
 	python3 verification/analytic/replay.py
 	nix develop "path:$(CURDIR)/verification/arithmetic" -c bash verification/arithmetic/replay.sh
 	nix develop "path:$(CURDIR)#family" -c bash verification/cm-anchor/replay.sh
+
+.PHONY: visual visual-update
+visual visual-update:
+	nix develop "path:$(CURDIR)#visual" -c \
+		env SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C \
+		python3 visual_proof/build.py $(if $(filter visual-update,$@),--update)
