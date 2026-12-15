@@ -1,0 +1,40 @@
+#+title: Independence by two evaluation rows
+#+date: 2026-12-15
+
+The module =Sym5FanoSelmer.ResidualPair= gives a criterion for the
+ordered pair in =sym5-fano-selmer= cor:independence.
+=Sym5FanoSelmer.ResidualPair.independent_of_minor= works over any
+field with no ambient dimension hypothesis. The specialization
+=Sym5FanoSelmer.ResidualPair.independent_of_two_rows= assumes the
+evaluations at 23 and 97. No geometric map is constructed. The
+=Sym5FanoSelmer.ResidualPair.three_minors= and
+=Sym5FanoSelmer.ResidualPair.family_minors= checks include the
+additional examples from =sym5-fano-family=, with arbitrary last entry
+at 419. The input data are in the two papers. No numerical oracle.
+
+* Mystery ledger · ej + tt
+
+=Sym5FanoSelmer.ResidualPair.rescale_minor_iff= and
+=Sym5FanoSelmer.ResidualPair.change_columns_iff= explain the precise
+normalization freedoms. =Sym5FanoSelmer.ResidualPair.proportional_minor=
+gives the singular control. Over all 49 replacements of the two zeros,
+=Sym5FanoSelmer.ResidualPair.simultaneous_vanishing= isolates (6,4)
+as the only joint failure. The structural reason for the original
+two zeros is outside the algebra here. See rem:zeros in the paper.
+
+* Validation and review
+
+The combined =Sym5FanoSelmer.PaperInterface= import gate and
+=Sym5FanoSelmer.Verification.AxiomAudit= passed at e4e35a33e.
+Run 20261215-234655-540d06ff includes exact aggregate trace confirmation.
+The 53 declarations matched their audit names. Three require no axioms,
+26 use propext and Quot.sound, and 24 also use Classical.choice.
+The manuscript mapping and permanent expected lists belong to C1687.
+From the repository root the guarded replay is
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+#+end_src
+
+Sol reviewed c5866a4cf and verified the kernel disclosure at c5af27f81.
+Directed review only. No outstanding blocker or incidental discovery.

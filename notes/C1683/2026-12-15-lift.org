@@ -1,0 +1,37 @@
+#+title: From two residual images to the same ordered integral pair
+#+date: 2026-12-15
+
+Module =Sym5FanoSelmer.IntegralPair= proves
+=Sym5FanoSelmer.IntegralPair.spans_of_independent_image= and
+=Sym5FanoSelmer.IntegralPair.basis_of_residual_pair=. Pull independence
+back along any linear map, compare dimension, then use
+=Mathlib.RingTheory.LocalRing.Module=, =Module.exists_basis_of_basis_baseChange=.
+Freeness gives flatness and, with finiteness, finite presentation.
+The conclusion pins both elements rather than just the rank.
+
+* Mystery ledger · ej + tt
+
+No comparison axiom is necessary. Module =Sym5FanoSelmer.SevenAdic=
+uses =Mathlib.NumberTheory.Padics.RingHoms=, =PadicInt.residueField=.
+=Sym5FanoSelmer.SevenAdic.finrank_reduction= and
+=Sym5FanoSelmer.SevenAdic.basis_of_reduction= transport finrank and
+independence through the actual residue isomorphism. The reduction map
+need not be assumed injective for the lower bound. The Selmer module's
+freeness and arithmetic comparisons remain outside these theorems.
+
+* Validation and review
+
+The combined =Sym5FanoSelmer.PaperInterface= import gate and
+=Sym5FanoSelmer.Verification.AxiomAudit= passed at e4e35a33e.
+Run 20261215-234655-540d06ff includes exact aggregate trace confirmation.
+The 53 declarations matched their audit names. Three require no axioms,
+26 use propext and Quot.sound, and 24 also use Classical.choice.
+The manuscript mapping and permanent expected lists belong to C1687.
+From the repository root the guarded replay is
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+#+end_src
+
+Sol reviewed c5866a4cf and c5af27f81. The finite-free restriction was added to the header and lifting docstring and checked again at e4e35a33e.
+Directed review only. No outstanding blocker or incidental discovery.

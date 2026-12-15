@@ -73,3 +73,20 @@ C1686 must compare actual evaluations before using rank. The reason for
 the zeros in the geometric data remains outside the finite calculation.
 An explanation would require the geometry of the marked line sums.
 No unexplained discrepancy in the tables remains.
+
+* Validation and review
+
+The combined =Sym5FanoSelmer.PaperInterface= import gate and
+=Sym5FanoSelmer.Verification.AxiomAudit= passed at e4e35a33e.
+Run 20261215-234655-540d06ff includes exact aggregate trace confirmation.
+The 53 declarations matched their audit names. Three require no axioms,
+26 use propext and Quot.sound, and 24 also use Classical.choice.
+The manuscript mapping and permanent expected lists belong to C1687.
+From the repository root the guarded replay is
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+#+end_src
+
+Terra verified all 60 entries, detectors, half-sums and transports at c061e9b2e.
+Directed review only. No outstanding blocker or incidental discovery.

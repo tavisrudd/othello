@@ -166,6 +166,11 @@
 - [2026-12-15 Tue 15:54] [[file:../C1674/index.org][C1674]] — Precise reduction in 2026-12-15-report.org and regular.org. Inert packet calls removed. Central zero remains conditional. Next verify integral specialization on raised even space.
 - [2026-12-15 Tue 16:03] [[file:../C1675/index.org][C1675]] — 2026-12-15-report.org, edge.org, row.org and quotient.org. Zero extra loss in specialization. Exact even congruence under detected trace inputs. Next assemble the analytic period.
 - [2026-12-15 Tue 16:24] [[file:../C1679/index.org][C1679]] — Mapped residual tests, basis, shared cocycle and orbit arguments, conditional imports and analytic dependencies. C1680 queued for the detector calculation.
+- [2026-12-15 Tue 16:48] [[file:../C1680/index.org][C1680]] — Independence, all minors, singular and normalization tests passed directed review and the guarded aggregate at e4e35a33e.
+- [2026-12-15 Tue 16:48] [[file:../C1682/index.org][C1682]] — Detector reconstruction on all twelve marked inputs passed directed review and the guarded aggregate at e4e35a33e.
+- [2026-12-15 Tue 16:48] [[file:../C1683/index.org][C1683]] — Local basis lift and seven-adic residue comparison passed directed review and the guarded aggregate at e4e35a33e.
+- [2026-12-15 Tue 16:48] [[file:../C1684/index.org][C1684]] — Four-unit kernel and two-plus-delta bound passed directed review and the guarded aggregate at e4e35a33e.
+- [2026-12-15 Tue 16:48] [[file:../C1685/index.org][C1685]] — Real enclosure to exact rational index equality passed directed review and the guarded aggregate at e4e35a33e.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

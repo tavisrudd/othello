@@ -1,0 +1,38 @@
+#+title: Exact separation in the relative class-number comparison
+#+date: 2026-12-15
+
+In module =Sym5FanoSelmer.RationalSeparation=,
+=Sym5FanoSelmer.RationalSeparation.eq_of_gap= clears a positive
+denominator and uses integrality of the difference.
+=Sym5FanoSelmer.RationalSeparation.endpoint_bounds= and
+=Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure= prove the
+rational step of =sym5-fano-selmer= cor:delta-zero. The sufficient
+8.4 times 10⁻⁹ bound is used directly. The narrower intermediate
+estimate is unnecessary.
+
+* Mystery ledger · ej + tt
+
+=Sym5FanoSelmer.RationalSeparation.boundary_example= shows strictness
+matters. =Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds=
+closes the conversion from the original strict and closed real
+enclosures, in opposite endpoint order, to the rational calculation.
+No remaining arithmetic ambiguity in this inference. The analytic
+inputs, packing bound, index identity and class-group comparison
+still require separate evidence.
+
+* Validation and review
+
+The combined =Sym5FanoSelmer.PaperInterface= import gate and
+=Sym5FanoSelmer.Verification.AxiomAudit= passed at e4e35a33e.
+Run 20261215-234655-540d06ff includes exact aggregate trace confirmation.
+The 53 declarations matched their audit names. Three require no axioms,
+26 use propext and Quot.sound, and 24 also use Classical.choice.
+The manuscript mapping and permanent expected lists belong to C1687.
+From the repository root the guarded replay is
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+#+end_src
+
+Sol checked the gap at c5866a4cf. Terra checked the expanded real endpoints and revised arithmetic disclosure at c061e9b2e.
+Directed review only. No outstanding blocker or incidental discovery.

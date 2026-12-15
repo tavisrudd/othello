@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1682
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1681 Lean epic following the C1679 dependency review
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-15 Tue 16:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 16:48]
+  Note: Detector reconstruction on all twelve marked inputs passed directed review and the guarded aggregate at e4e35a33e.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -41,42 +45,49 @@ See [[file:../C1681/index.org][the epic]] and [[file:../C1679/2026-12-15-depende
 Private notes/C1682 and the owned part of =papers/sym5-fano-selmer/lean/=.
 No TeX, paper README, public coverage, mirror or foreign build changes.
 
-* TODO Reconstruct the three detector rows from the twelve marked logarithms
+* DONE Reconstruct the three detector rows from the twelve marked logarithms
 :PROPERTIES:
 :ID: org:01a27c09-8094-70a0-bcce-62236a0a42c9
 :ADDED: [2026-12-15 Tue 16:28]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 16:48] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-- [ ] Encode all 12 five-vectors, both detector rows and six μ values.
-- [ ] Check the p ≡ 2 relation, detector ambiguity, both markings,
+- [X] Encode all 12 five-vectors, both detector rows and six μ values.
+- [X] Check the p ≡ 2 relation, detector ambiguity, both markings,
   half-sums and transport by 9μ for z and μ for w in F₇.
-- [ ] Compare every intermediate result to the printed tables by a
+- [X] Compare every intermediate result to the printed tables by a
   separate read. Show changing μ at 97 on z can change a row while
   preserving independence. Pass computed values to C1686.
-- [ ] State that the enumerations, discrete logs and geometric meaning
+- [X] State that the enumerations, discrete logs and geometric meaning
   of the transport are inputs. No generator or native oracle required.
 
 Standards and review
 
-- [ ] Read =AGENTS.md=, =lean/AGENTS.md= and =papers/style-guide.md=
+- [X] Read =AGENTS.md=, =lean/AGENTS.md= and =papers/style-guide.md=
   completely. Check the applicable named-expert routing entry in
   =notes/2026-07-07-named-expert-personas-context.md= before proof work.
   Load only matching dossiers. Follow the paper-specific scope.
-- [ ] State conventions, exact hypotheses, trust and conclusions in
+- [X] State conventions, exact hypotheses, trust and conclusions in
   scholarly module headers and public docstrings. No private references.
   Prefer explicit inputs. A missing classical result may be isolated
   with pinpoint source, dependency audit and replacement plan.
-- [ ] Use the guarded queue with explicit package root, serial profile,
+- [X] Use the guarded queue with explicit package root, serial profile,
   leaf before import-only gate, exact trace confirmation and per-terminal
   =#print axioms=. Reject unexpected axioms, sorry and hidden evaluation.
-- [ ] Freeze the revision. Record named directed reviewer, evidence,
+- [X] Freeze the revision. Record named directed reviewer, evidence,
   issue dispositions and recheck. For a cold read use fresh Astra or
   Fable without prior discussion, brief or reviews. Follow
   =notes/editorial/review-workflow.md= and request a journal report
   covering contribution, significance and scope, correctness, exposition
   and organization, major and minor comments and reasoned recommendation.
   A directed check cannot replace a cold read.
-- [ ] Review the whole owned closure before claiming coverage. Apply
+- [X] Review the whole owned closure before claiming coverage. Apply
   =notes/formal-annotation-conventions.md= before annotation changes.
   Record exact modules, declarations, replay and remaining gaps in a
   dated report, run ej + tt, review incidental findings, check and commit.
+
+[[file:2026-12-15-detector-rows.org][Result, directed review and validation]]. The paper-level inventory is owned by C1687.

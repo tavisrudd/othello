@@ -50,3 +50,20 @@ in =Sym5FanoSelmer.UnitKernel.rows_surjective= uses only two coordinates.
 No mathematical mystery remains in this linear algebra. Equality for the
 injected space requires an additional lower bound or a surjectivity proof.
 There was no incidental discovery to record.
+
+* Validation and review
+
+The combined =Sym5FanoSelmer.PaperInterface= import gate and
+=Sym5FanoSelmer.Verification.AxiomAudit= passed at e4e35a33e.
+Run 20261215-234655-540d06ff includes exact aggregate trace confirmation.
+The 53 declarations matched their audit names. Three require no axioms,
+26 use propext and Quot.sound, and 24 also use Classical.choice.
+The manuscript mapping and permanent expected lists belong to C1687.
+From the repository root the guarded replay is
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
+#+end_src
+
+Sol checked the negative sign convention, quotient and restriction assumptions at c5866a4cf.
+Directed review only. No outstanding blocker or incidental discovery.
