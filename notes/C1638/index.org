@@ -62,6 +62,16 @@
   Note: Unified repair-prices v0.2.0 verified locally. Await author checks, publication and concept and first version DOIs.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state WAITING → NEXT [2026-12-15 Tue 09:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state NEXT → STARTED [2026-12-15 Tue 09:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-15 Tue 09:09]
+  Note: Verified concept 10.5281/zenodo.25245966 and first deposit v0.1.0. Await author release of expanded repair-prices v0.2.0 under the same concept.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 #+title: C1638 — Extensions and cross-paper consequences of compositional-recovery for a working note
 #+date: 2026-12-15

@@ -451,7 +451,9 @@ matches the local v0.1.0 PDF byte for byte by SHA-256
 This establishes the deposit of the original working note only.
 
 Authority 3247c9bdc adds the concept badge and first deposit links.
-Mirror 1fe0e59 tagged v0.2.1 has the same expanded PDF as v0.2.0.
+At author request the local v0.2.0 tag moved from accd9f6 to 1fe0e59
+with identical PDF and the DOI badge. Removed the temporary local
+v0.2.1 tag. The published v0.1.0 remains at 3a087b0.
 Portfolio 44eceea matches the authority. Summary, disclosure and
 export checks passed. Mandatory citation text preserved. No push.
 Await author release of the expanded manuscript under the same concept.
