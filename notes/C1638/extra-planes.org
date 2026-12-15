@@ -1,0 +1,245 @@
+#+title: C1638 · Locating a reference plane from price decisions
+#+date: 2026-12-15
+
+* What is counted
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-6372702f3100
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+There is no adversary. The storage operator knows the public construction,
+including the code and block structure. Reading the target and any one
+nonzero column directly would give a reference without a request. The
+question here concerns the price table alone. How many of its bits
+suffice to specify a plane that the operator can use in the next
+experiment? The algorithm may select its next entry from earlier answers.
+The cost counts entries, without charging for computing them. No priority
+or security claim is intended.
+
+Use [[file:probes.org][P4]] and [[file:reductions.org][R2]]. Write F=F_q, L=F_(q^k), k≥3 and
+Q=(q^k−1)/(q−1). The two-dimensional F-space T is contained in the
+span of the local helpers J. No nonzero member of J lies in T. The
+projective column set S spans L. A reference means any F-plane
+U=s⁻¹T for a point [s] in S. A request in the principal model asks
+whether the operational price equals three. We may also use the
+equation price for the same decisions below. All dual spaces project
+injectively to the external coordinates. The lower bounds with a
+length cap refer to the explicit class described below.
+
+* Exact cost with no length cap
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-6371aba5c208
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+Let N be the total number of planes, so
+
+  N=(q^k−1)(q^k−q)/((q²−1)(q²−q)).
+
+Put δ=1 for even k and zero otherwise. The exact minimum worst-case
+number of adaptive one-bit requests to return a reference is
+
+  ceil(log₂ τ),   τ=((N−δ Q/(q+1))/Q)(q^{k−1}−q) + δ(q^{k−2}−1).
+
+The lower bound even permits arbitrary Boolean functions of the
+instance, given only the stated promises. The upper bound uses price
+decisions alone. It may use long contexts.
+
+** The smallest universal list of references
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-637060dfb17d
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+Consider a single scalar orbit with representative H. Its stabilizing
+field E has degree d=1 or 2 by P4. Set e=q^d, n=k/d, a=2/d.
+The members of the orbit have the form s⁻¹H, indexed without repetition
+by the E-lines Es of L. We claim that the fewest entries one needs
+from this orbit in a list guaranteed to include a reference for every
+instance is
+
+  τ_H=e^{n−1}−e^{a−1}.
+
+For the upper bound choose an E-hyperplane V not containing H. List
+the E-lines outside both V and H. Their number is τ_H by subtraction,
+since V meets H in E-dimension a−1. If T=gH, the nonzero helpers
+transported by g⁻¹ lie outside H and span a space containing H. Some
+transported helper s therefore lies outside V too. Its E-line supplies
+the reference s⁻¹H.
+
+Conversely consider the E-lines outside H omitted by any proposed
+list. If they span L over E, the union of their vectors contains an
+F-basis of L. Take these basis vectors for J and duplicate them among
+the protected columns to span H, taking T=H. Every reference is then
+omitted. The omitted lines must therefore lie in an E-hyperplane.
+The maximum number outside H in any such hyperplane is attained when
+it does not contain H. This proves the claimed lower bound. In
+particular the lower bound already works for |S|=k. Additional copies
+may fix the physical length.
+
+For even k precisely one orbit consists of multiples of the quadratic
+subfield, with Q/(q+1) planes. Each other orbit has Q planes.
+Different orbits require disjoint lists. Summing τ_H gives τ above.
+The distinct outputs at the leaves of any correct decision tree
+constitute a universal list. This proves the bit lower bound.
+
+** Pooling decisions
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-636f83daa95d
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+For each of B trial planes take a basis u_i,v_i. Use the dual whose
+target coordinate is the sum of u_i X_i+v_i Y_i and whose disjoint
+external triples are (X_i,Y_i,X_i+Y_i), with the variables ranging
+freely over L. The price equals three exactly if some trial succeeds.
+Indeed any nonzero triple requires at least two active external blocks,
+so a price-three repair can use only one nonzero triple. P4 gives
+the criterion for that triple and the reverse construction. A zero
+label escape would require at least three locals and one external
+helper. A locally sufficient nonzero system needs at least three locals
+and two external helpers. Thus either price gives this bit.
+
+Bisect the universal list by testing one half. A negative answer
+retains the other half. The last remaining entry needs no request.
+This attains the bound with length at most 1+3 ceil(τ/2). With the
+resulting reference, the free-action procedure of R2 takes at most Q
+additional bits to determine the pair up to common multiplication.
+The count concerns the pair alone.
+
+* Shorter contexts
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-636e0a5a24c4
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+Put p=maximum number of external blocks, p≥3. Define
+
+  C_B(0)=1,     C_B(j+1)=C_B(j)+min(B,C_B(j)).
+
+With disjoint triple pools only, the exact cost is the least j with
+C_B(j)≥τ, where B=floor(p/3). Indeed at a positive branch one can
+cover all those inputs by the B or fewer named references in the test,
+or by a covering list from the subtree. At a negative branch use the
+subtree. Induction bounds the required covering list by C_B(j).
+Conversely given a list of that size, test up to min(B,C_B(j−1))
+members, keeping both branch lists within C_B(j−1). Use fewer when
+the current list is shorter. This gives the upper bound.
+
+** General lower bound for decisions at the minimum price
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-636d6452a240
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+Allow any dual whose projection to external coordinates has minimum
+block distance at least two, with the zero space admitted. Keep the
+single bit asking for price three. The preceding lower bound applies
+with B=binom(p,3). In particular p=3 costs exactly τ−1 bits. This
+includes the weighted plane tests of R2. It is not a bound for
+unrestricted integer replies, arbitrary thresholds or contexts
+permitting a word with just one external coordinate.
+
+To verify the claim, let h be the joint F-rank of the external label
+maps of a locally insufficient repair. Deleting any one external
+coordinate preserves that rank. Thus external cost is at least h+1,
+and equality requires every active block to cost one by deleting a
+most expensive block. One local helper still misses both dimensions
+modulo its span, so cannot be used at price three. Two local helpers
+leave too little budget. Hence h=2 and exactly three external blocks
+are used, each with a rank-one map. Locally sufficient alternatives
+for the equation price are excluded as for the disjoint pools.
+
+Let C be the projected dual and take a parity-check matrix over L
+for C. It has no zero column. The subspace of C supported on the three
+active indices must have L-dimension at least two. Otherwise all
+active maps would be multiples of a single rank-one map. Therefore
+the three parity-check columns are proportional. After known nonzero
+coordinate scalings, the supported space has equation X+Y+Z=0.
+The target is an L-linear functional on that space by injectivity
+off the target, say uX+vY. The three rank-one maps have a common
+image Fs after scaling, since X,Y have independent scalar functionals
+and X+Y has rank one. Thus T=s span_F(u,v). If the first physical
+external map is αX then [αs] belongs to S and the plane
+α⁻¹ span_F(u,v) is a reference. This names one candidate from the
+triple using only the chosen dual. Dependent u,v cannot contribute.
+Every positive answer is covered by at most binom(p,3) candidates,
+as required for the tree argument.
+
+** Matching order at fixed field size
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-636cd1032343
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+For this class the worst-case cost is
+
+  Θ_q( log₂ τ + τ/p³ ).
+
+Indeed C_B(j)≤min(2^j,1+jB) gives the lower bound. For the upper
+bound decompose L as an additive direct sum of three F-spaces with
+dimensions as equal as possible. Take P to be the union of the three
+coordinate kernels, so |P|≤3q^{ceil(2k/3)}. For any basis a,b of any
+plane, the three points
+
+  x=(0,−a₁,−b₂),   y=x+a,   z=x+b
+
+belong to P, indexing coordinates from zero. Their two differences
+span that plane.
+
+On any set of at most p points use the P4 circuit with those points
+as coefficients. Subtracting one chosen coefficient from all of them
+does not change the target, since the external variables sum to zero.
+The price-three decision is precisely the existence of a triple whose
+differences span a reference. Split P into chunks of size at most
+floor(p/3), taking full chunks except possibly the last. Test unions
+of up to three chunks until a positive answer. There are
+O(1+|P|³/p³) such trials. In a positive set of size at least four,
+split into four nearly equal parts. Some part misses a successful
+triple, so deleting it preserves success. At most three decisions
+identify such a deletion. Iteration leaves three points after
+O(log |P|) decisions. Their differences give the requested reference.
+For fixed q the displayed orbit count gives τ of order q^{2k−4},
+so |P|³=O_q(τ). This proves the assertion. The constants here
+depend on q. The exact universal list formula does not.
+
+* When P2 already supplies a translate of S
+:PROPERTIES:
+:ID: org:01a27a2c-b69d-713f-b4e1-636b68099ea4
+:ADDED: [2026-12-15 Tue 07:48]
+:END:
+
+Suppose only the scalar orbit of S is supplied, for example by the
+greedy phase of P2. This changes the state of information. The τ
+lower bound does not automatically apply after the P2 answers.
+Choose one representative S and allow all target planes in this frame.
+A plane T is feasible precisely when the points of S outside T span
+a space containing T. Necessity uses J. For sufficiency take those
+points as J and duplicate S among the protected columns.
+
+For an orbit H let G=L^×/E^× and let A be the image of S in G.
+The feasible translations form the subset D of G given by the
+preceding span test on T=gH. An output U=xH serves exactly the g
+in xA, since s⁻¹gH=xH means gE^×=xsE^×. Thus the exact contribution
+to the minimum list is the fewest translates xA covering D. Sum these
+numbers over orbits, then take the ceiling of the base-two logarithm
+for the exact unrestricted-length bit cost. The proof is the same
+leaf count and pooling construction. This is a description in terms
+of finite sets, with no efficiency assumption on minimizing the cover.
+
+Writing n=|G|, a=|A| and f=|D|, a nonempty D needs at least ceil(f/a)
+and at most min(f,1+floor((n/a) log f)) translates, with natural log.
+Indeed averaging over translates leaves at most a fraction 1−a/n
+uncovered at each greedy step. If every plane is feasible then f=n.
+For example this holds when |S|>Q_{k−1}+q+1, where Q_j counts
+projective points in F-dimension j. For a small example, let S be a
+basis. Exactly the planes avoiding its points are feasible, since
+a missing basis vector lies outside the span of the others. This
+explains why counting all planes as feasible for every S would
+overstate the conditional lower bound.
+
+Even where prior information narrows the list, the operational cost
+of learning it belongs to the account. If only a reference is needed,
+the direct pooled construction requires no P2 queries. The short
+context lower bound above cannot charge for a P2 line experiment
+without checking its decision predicate and distance assumption.
