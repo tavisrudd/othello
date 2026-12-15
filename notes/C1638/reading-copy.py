@@ -107,9 +107,10 @@ calculation of an entry.
 
 \bigskip\hrule\medskip
 \textbf{How much ambiguity can a price leave?} Part 1 gives a criterion
-in terms of a subfield. Read its last section for the sharp count.
+in terms of a subfield. Read its last two sections for the sharp count.
 Already in dimension three over the binary field, nine different
-answers can fit one table in degree six. P1--P5 refer to Part 1 of
+answers can fit one table in degree six. Eight still agree when the
+full lift table is added. P1--P5 refer to Part 1 of
 \texttt{records.pdf}. The weighted experiment R2 is in Part 4 here.
 
 \textbf{What does one extra coordinate record?} Part 2 starts with

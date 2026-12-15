@@ -394,3 +394,49 @@ scalar lies in this span by evaluating on 1. If its highest exponent
 is \(i>0\), multiplication by \(x^{t/e-i}\) gives highest exponent
 \(t/e<[L:E]\), a contradiction. Thus the field is exactly \(E\).
 If there is no such divisor the maximum is one.
+
+* What if the operator keeps both tables?
+:PROPERTIES:
+:ID: org:01a27a3b-f1b8-7782-b885-205f99df3a9a
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+Apply Part 2's lift construction to the entire column list \(S\)
+as available in an external block. Keep the local and protected index
+classes marked. In the preceding family, even the full labelled
+lift table of Part 3 splits the price ambiguity into just two classes
+if we choose the labelling consistently. Their sizes are
+\[
+                \frac{q^k-q^t}{q^e-1},\qquad
+                \frac{q^t-1}{q^e-1}.
+\]
+Here the first counts omissions outside \(T\). In particular at
+\(q=2,t=3,k=6\), eight inequivalent pairs have identical price
+and lift tables. These are counts in the explicit family, without
+a claim of maximality for the joint data.
+
+Indeed every omitted point lies in \(A\). The group of invertible
+\(F\)-linear maps preserving \(A\) and \(T\) is transitive both on
+the points of \(A\) outside \(T\) and on the points of \(A\cap T\).
+To see this, extend a basis of the intersection independently in
+the two spaces. In the outside case one can fix \(T\) pointwise
+and take a representative of the omitted point as the first new
+basis vector of \(A\). In the inside case begin the intersection
+basis with that representative. The combined basis spans \(L\)
+since \(A+T=L\). Map one adapted basis to another.
+
+Within each class transport actual column representatives and labels
+from a common model by these maps. They preserve the division into
+local and protected columns. Extending by the identity on the tag
+coordinates carries every lifted span to its counterpart and fixes
+the target subspace \(T\times0\). Thus the same labels and the
+same assignments give identical answers. Changing representatives
+and labels this way leaves the unweighted prices unchanged.
+
+Conversely even the first summary in Part 2 separates the classes.
+It determines which independent \(t\)-subsets span the target.
+Their union consists of exactly the available points in \(T\),
+since those points span \(T\) and any one extends to such a basis.
+The two union sizes differ by one. Hence allowing the full lift
+table in place of this summary buys no further separation here.
+The reason is that the outer tests use fixed field multiplication,
+whereas all the lifted span tests respect ambient linear isomorphisms.
