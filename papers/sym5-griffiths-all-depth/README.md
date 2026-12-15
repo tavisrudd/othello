@@ -10,6 +10,8 @@ Tavis Rudd · December 2026
 
 The 17-adic Abel–Jacobi map embeds every $`U_n`$ into the direct limit of Bloch–Kato Selmer groups for $`\mathrm{Sym}^5 V_{17}(E)(-2)`$. A one-step Frobenius return at $`p = 43`$ (mod 17), together with finite-state Kummer certificates at 17, 43, and 107, removes the earlier restriction to depths divisible by 3.
 
+**Journal plans.** For journal submission, I intend to consolidate the preprints on the Galois representations arising from the 3-isogeny tower. See also [the tower construction](https://doi.org/10.5281/zenodo.24886193).
+
 ## Verification
 
 | Claim | Status | How to check |

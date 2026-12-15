@@ -10,6 +10,8 @@ Two Fano surface cycles are known to give independent Selmer classes on all but 
 
 We also prove simultaneous specialization for a growing set of coefficient primes. For any fixed 0 < α < 1/7 and height bound H, we can omit a bounded number of primes from $`[H^\alpha,2H^\alpha]`$, all congruent to one modulo five, independently of the parameter. For a proportion tending to one of rational parameters of height at most H, the joint affine image at the remaining primes is full.
 
+**Journal plans.** For journal submission, I intend to consolidate the preprints on the Fano cycles over the function field and their specializations. See also [specialization in the family](https://doi.org/10.5281/zenodo.24882643).
+
 ## What the basis controls
 
 Theorem 1.1 computes the whole group over the function field. Extending the field of constants never supplies a third direction. On an individual fibre the argument gives a lower bound for Selmer rank. Theorem 1.2 explains why the primitive vector becomes isotropic modulo nineteen while still spanning the fixed space at five.

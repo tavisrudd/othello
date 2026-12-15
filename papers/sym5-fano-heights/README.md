@@ -22,6 +22,8 @@ The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; th
 
 The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://github.com/tavisrudd/sym5-griffiths-density) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.7.0](https://github.com/tavisrudd/sym5-fano-selmer). Its Theorem 1.2 gives central vanishing under either (P) or (D) of Section 6.5. The basis at seven holds independently of these assumptions.
 
+**Journal plans.** For journal submission, I intend to consolidate the preprints on the height comparisons for two fibres of the Fano family. See also [the second fibre](https://doi.org/10.5281/zenodo.24886283).
+
 ## What is proved, assumed and open
 
 - **Proved.** The split between finite and real heights depends on the rational frames. In the target frames, the finite matrix is zero except for the second diagonal entry, $`(496/45)\log 11`$. This coefficient cancels from $`R`$: the scalar converting the diagonal family frame to the target frame contains the same wall mean, so the numerical comparison does not test it. The comparison does test the frame corrections $`144\log 11`$, $`576\log 3`$ and $`(82080/243)\log 11`$ and the vanishing of the mixed wall mean. Adding the finite and real matrices gives the global determinant $`R=128422088.586074980635\ldots`$. The local Tamagawa factor $`c_{11}=1620/1331`$ accounts for the $`11^3`$ in the candidate denominator. The factor $`2^{13}`$ remains unexplained.

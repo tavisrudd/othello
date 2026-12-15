@@ -10,6 +10,8 @@ Tavis Rudd · December 2026
 
 This holds with natural density one both among elliptic curves ordered by naive height and among rational j-invariants ordered by height. Explicitly, it holds for every curve with good reduction at 23 and a₂₃(E) = ±3. The result extends to thin families: if a rational function f has a simple preimage of 12 modulo 23 at a point of 𝔽₂₃ where its reduction is regular, the conclusion holds for j = f(v) for a density-one set of rational parameters v, ordered by height. The proof amplifies a single computer-assisted local nonvanishing of an integral 7-adic Abel–Jacobi class along towers of 3-isogenies. Chebotarev's density theorem and a sieve then yield the density results.
 
+**Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the finite exceptional set](https://doi.org/10.5281/zenodo.24942644), [the field criterion](https://doi.org/10.5281/zenodo.25144270), and [the level-three descents](https://doi.org/10.5281/zenodo.24955034).
+
 ## Visual companion
 
 From a local Abel–Jacobi class at 23 to density-one results for elliptic curves. Read the [print guide](visual_proof/guide.pdf).
