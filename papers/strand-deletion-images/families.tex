@@ -23,6 +23,11 @@ isolated vertices among the \(c(X)\) components, and put
 \(\eta(X)=[X\text{ has an odd cycle}]\). Both numbers vanish
 on the graph with no vertices.
 
+The two contributions to the index come from successive depths.
+At depth \(k-1\) \(a\) counts the free bits for graphs on \(W\). In the kernel
+of this first reduction \(m\) counts the free bits for graphs on all the
+labels, now with marks on some vertices.
+
 \begin{theorem}\label{thm:families}
 For \(3\le k\le n\), the index is given by
 \[
@@ -55,11 +60,6 @@ the edge \(45\) from \(\mathcal L\), lowering its cycle rank by
 one and leaving a triangle.
 
 \subsection{A quadratic form on the strand covectors}
-The two contributions to the index come from successive depths.
-At depth \(k-1\) we will count graphs on \(W\). In the kernel
-of this first reduction we must still count graphs on all the
-labels, now with marks on some vertices.
-
 For \(j\ge1\) put
 \[
  T_j=\{g\in G_{j+1}:(g-I)/2^{j+1}
@@ -164,8 +164,9 @@ both must vanish separately. This gives precisely the stated
 \noindent\emph{Which first reductions lift?}
 For \(k\ge4\) the size-\((k-1)\) test uses \(2B\). Its outside
 block requires each edge of \(E\) to meet that set. This suffices.
-The diagonals of \(2B\) vanish modulo eight, the inside equations
-for \(k-1=3\) hold by evenness of \(2B\), and for \(k-1=4\) the
+The diagonals of \(2B\) vanish modulo eight. For \(k-1=3\)
+both sides of the inside equations therefore vanish modulo four,
+since \(2B\) is even. For \(k-1=4\) the
 sum equation holds by the even edge count of \(E\). At all smaller
 sizes at least two extra factors of two occur, so the tests hold
 even for pairs.
