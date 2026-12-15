@@ -1,0 +1,180 @@
+#+title: C1677 · Referee report on the projected period for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-8491894d71d4
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+Under central nonvanishing the argument constructs a definite
+six-space, a cusp form with two prescribed split types on the
+hyperbolic group and a definite pair with nonzero period. It first
+uses doubling to select the six-space. It then imposes the types on
+the source by multiplication with a line theta series, keeping the
+same even form in the reverse pairing. This order of quantifiers is
+essential. The two types can be chosen after obtaining the pairing.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-8490e7b70167
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+This gives a useful route around prescribing an entire theta lift at
+exceptional places. In particular the prescribed good levels survive
+and the fixed Euler factors follow directly from projected local maps.
+I assume the stated first descent, including spherical vectors and
+parameters everywhere off B, and the stated return transfer, including
+its real choice, split local comparison and tempered input for the
+good-place calculation. I also use the GL analytic hypotheses stated
+in doubling.org. I have not reviewed the arithmetic selection of t,
+the transfer proofs or the subsequent Selmer implication.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-848f74859a1b
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+I find no blocking error within this scope.
+
+1. On the open doubling orbit the conjugate of the coefficient of
+   the input occurs. The relative position is g when the two arguments
+   are xg and x. Hence the dual of the descended parameter occurs in
+   the numerator. The rational flag alignment suffices for the growth
+   estimate. The product flag need only refine the two original flags
+   in some fixed order. The uniform growth space of Bernstein–Lapid
+   supports the pairing by rapid decrease. Holomorphy at zero for
+   each evaluation removes every principal coefficient in that space.
+   This justifies taking the actual central pairing. The finite graph
+   tests give positive volumes without any local temperedness assumption
+   at B.
+2. I checked the unramified recurrences. At an inert place the
+   relation in the last coordinate from the two middle lattices
+   alone uses their intersection, the dual of their sum. Adding the
+   integral e generator gives the denominator ideal even when d is zero.
+   The central shell then contributes q^(2d) times the ordinary central
+   integral. This gives the two stated numerator factors at each step.
+   In the split convolution each elementary divisor contributes its
+   absolute value to the exponent. The inverse half modulus cancels
+   the column dependence, leaving the shift 1/2. In particular the
+   first denominator at zero is the quadratic L-value at one.
+3. In the first-linear convention the vector (1,-i) has form value
+   2i and rotation weight +1. The lowering operator is H+iS_0.
+   The differential equation gives logarithmic derivative
+   −6 tanh(t), as does the Gaussian. Thus the restriction of the
+   doubled vacuum multiplies the conjugated coefficient by its
+   unconjugated partner. The same rotation computation gives weight
+   one per column for the line. Its diagonal U(3) character is det
+   by the specified splitting. Together these give (1,0) on the two
+   determinants, hence (4,−3) after multiplication. The radial
+   Gaussian is lowest, also directly by applying H+iS_0 in each
+   column and taking the compact span of the lowering directions.
+4. The first pairing genuinely admits all the good levels. Off B the
+   integral frame change and the self-dual partial Fourier transform
+   send the product of indicators to the doubled indicator. The
+   normalized spherical line is already represented by that choice
+   at each place. Decompose only at B. GQT 5.1–5.2, 6.1 and 6.3
+   give the required span, regularity and vanishing of incoherent
+   values. The surviving coherent term keeps both positive signatures,
+   so its Witt index is zero and GQT 7.1 applies. Poisson summation
+   gives a sum of inner products, yielding a nonzero first lift with
+   all these indicators. An orthogonal projection commuting with the
+   definite group retains their invariance. No replacement of a
+   test vector by an independently chosen spherical vector occurs.
+5. The flag and row stabilizer is the stated lower triangular block.
+   For its last changed row i the column i+1 subgroup is normalized,
+   with the character altered by row i of the inverse block. This
+   proves the orthogonality needed for the average. The cyclic span
+   surjects by smooth duality, so compact projection gives the two
+   types together. In the line test one must evaluate the entire
+   tensor sum before isolating one rational point. The proof does so.
+   Shrinking at one unrestricted place isolates the point since two
+   rational tuples agreeing there coincide. At the other finite
+   places bounded support and the fixed real Schwartz bound give
+   domination. The stronger level assertion is consistent with the
+   Minkowski bound and the determinant correction by strong
+   approximation. Cuspidality follows already at either split test.
+6. The common a makes the projection identity an actual squared norm.
+   The local quotient pairs are (σ₀,A) and (τ,π₁), with π₀ the dual
+   of A. At split places the raw right variable has support dual to
+   the input twisted by the inverse third determinant power. Raw
+   duality and the left factor cancel both changes, so A retains
+   the input support. Ichino 8.4 gives the odd twist by μ inverse
+   and the singleton one. At inert places the rank k<3 exponents
+   (m−3−k)/2 are positive, excluding maps to the unitary block
+   characters. On rank three the determinant powers cancel after
+   right coinvariants. Inverting the three roots permutes the
+   reciprocal pairs. This gives the required fixed factors, including
+   the split comparison at the place above 29.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-848e9e31a18d
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+There is one hypothesis to keep explicit when assembling the paper.
+An almost-everywhere descent alone gives an unspecified enlargement
+of B. The exact level claim uses the stronger descent off the stated
+B, including the places designated for spherical separation. Under
+the assigned inputs this requirement is met. I have no further
+major request.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-848d759397f8
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+The separate spherical derivation is well placed after the global
+argument. For a combined account I suggest three small clarifications.
+
+- Give the rotation and diagonal characters of the line explicitly
+  at the first occurrence of the odd lowest type.
+- When importing the inert Jacquet calculation, replace a by its
+  conjugate on the source Levi to pass from the first-linear
+  pullback in doubling.org to Li's matrix convention. This preserves
+  the modulus and the unramified characters at inert places. Keep
+  the explicit inverse transpose at split places.
+- In local.org write rank six for the dimension of W only if the
+  convention is stated. Its relative split rank is three. Distinguish
+  the finite set D of designated places from the cuspidal type D.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-848ca0e0078f
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+Accept the period argument with minor exposition revisions, subject
+to the specified transfer inputs. The proof supplies simultaneous
+levels, types and a nonzero pairing on the same data. I see no need
+for an additional nonvanishing theorem for a prescribed local lift.
+
+* Reading boundary
+:PROPERTIES:
+:ID: org:01a27c04-4354-77c7-8906-848b95ac9a6c
+:ADDED: [2026-12-15 Tue 16:23]
+:END:
+
+Private review at b3713bc8d of doubling.org and local.org, plus
+C1554/fixed-theta-transfer.org lines 59–181. I checked the quoted
+splittings and split calculation in sym5-fano-selmer section
+06b-period.tex lines 34–85 and 480–502, and the B,D convention
+in C1674/labesse.org lines 66–80. Partial primary-source checks in
+the shared cache follow. The digests are PDF SHA-256 values.
+
+- Bernstein–Lapid arXiv:1911.02342 §7.1 and corollary p. 43
+  ce6f72bbc5f63c37aa7d2b025ba0449e227e2d107026f8bd6f11264a20940837
+- Gan–Qiu–Takeda arXiv:1207.4709 §§5.1–5.5 excerpts, Proposition
+  6.1, Lemma 6.3 and Theorem 7.1
+  cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5
+- Ichino arXiv:2008.06174 §§4.1, 5.5, Lemmas 7.10 and 8.4
+  73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e
+- Li arXiv:2402.12159 §2.1 Schrödinger formulas
+  7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2
+- Moss–Trias arXiv:2312.12031 introduction, raw matrix action and
+  support map
+  1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e
