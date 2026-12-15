@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1654
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests ej and tt on the reviewed paper.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 12:02]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 12:10]
+  Note: Private stronger proofs, limits and extra literature audit in notes/C1654/2026-12-15-report.org and audit.org. Revision awaits author selection.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Extract low-cost consequences and stress-test odd-symmetric-nonvanishing
 
 Own notes/C1654 and card metadata. Work privately against 9d69f9c21, stress-test the consequences and their limits. No change to the article.
 
-* TODO Extract low-cost consequences and stress-test odd-symmetric-nonvanishing
+* DONE Extract low-cost consequences and stress-test odd-symmetric-nonvanishing
 :PROPERTIES:
 :ID: org:01a27b15-ac25-7100-b1a2-422a2ed424e3
 :ADDED: [2026-12-15 Tue 12:02]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 12:10] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Record checked upgrades, counterexamples and next gate.

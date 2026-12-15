@@ -1,0 +1,89 @@
+#+title: C1654 • What can be strengthened in odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+Private closeout against 9d69f9c21. Keep the one paper. See upgrades.org
+for proofs, audit.org for the comparison ledger and search limits, and
+count.org and fields.org for the delegated source records. Zero full
+text reads in this supplementary audit. The open priority assessment
+in audit.org governs. No change to the reviewed draft or mirrors.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27b1d-34f3-7470-b1db-7d62973e2de1
+:ADDED: [2026-12-15 Tue 12:10]
+:END:
+
+1. Include the stronger count. With all actual signed unit tests and
+   the original Frobenius class, finite prescribed splitting costs no
+   logarithmic power. A positive lower proportion works inside the
+   order-p inertia restriction. Keep the denominator explicit.
+2. Use the inertia argument and uniform projective test to give a
+   checkable set of order primes even for long lists and high powers.
+   Retain the better list-specific density when counting. Keep the
+   separate initial-unit caveat for unrestricted products.
+3. Put the mutually split construction and point argument below
+   into the infinite theorem proof. The divergent reciprocal sum
+   fits in a remark. Add the comparisons recommended by audit.org.
+   These are substantive changes requiring author approval and fresh
+   checking. No separate paper or release on this pass.
+
+* Post-gate ej and tt
+:PROPERTIES:
+:ID: org:01a27b1d-34f3-7470-b1db-7d6115e32e17
+:ADDED: [2026-12-15 Tue 12:10]
+:END:
+
+After the proof and literature checks, ask which dependence on a large
+prime is intrinsic. Even the torsion-size cutoff in cor:points can go.
+Force two distinct common good primes to split. For each weight-two
+twist A let B_A be the product of its two reduction group sizes as
+in sections/fields.tex. The analytic argument there gives finiteness
+on each finite stage L, and reduction gives |A(L)| ≤ B_A.
+Before constructing anything form the finite Galois extension T
+generated over Q by all A[B_A!] for these finitely many A. Choose
+one unramified prime for each conjugacy class in Gal(T/Q) by
+Chebotarev, outside the fixed exceptions. Adjoin these primes to
+the required splitting set, excluding them from all conductors.
+They need not have class C, which concerns ramification only.
+Then T ∩ L is Galois and every class restricts trivially there,
+so T ∩ L = Q. Each point of A(L) belongs to A(T) by the order
+bound. This proves equality on the entire union for every admissible
+order prime, using exactly the same analytic inputs as cor:points.
+It also works for the finite count, even with the same δ₀, since
+the extra splitting set is fixed. In that count the quotient argument
+ensures splitting in the field actually constructed.
+
+Stress test the correction. On R=∏ C_p let δ be point mass at the
+identity and λ_j the uniform measure on the jth factor. The integral
+measure pδ − ∑_j p(δ−λ_j) is defined levelwise since omitted terms
+project to zero. Its mass is p and its transform at a character with
+k nontrivial coordinates is p(1−k). Every single-coordinate twist
+therefore vanishes. Thus one cannot infer arbitrary single-prime
+success from nonzero mass alone. This is a counterexample for the
+abstract tool, with no assertion about vanishing of actual periods.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27b1d-34f3-7470-b1db-7d6064d78631
+:ADDED: [2026-12-15 Tue 12:10]
+:END:
+
+- Settled. The old bound involving [F:Q] came from the index argument.
+  Inertia and normality suffice. Correlations between curves count
+  once per projective diagonal block. At ℓ=5 the fraction per block
+  is 1/4, consistent with one inverse pair in the torus of order four.
+- Settled. The apparent loss for requiring U split came from imposing
+  it locally at every prime. Deleting pivots after quotienting removes
+  the loss, including when the image of U has dimension zero.
+- Settled. Corrections need not have full inertia order. Pairwise
+  splitting enforces residue degree one regardless. Auxiliary splitting
+  removes the independent torsion cutoff.
+- Open. Unrestricted products for nonunit periods need structure beyond
+  measures of nonzero mass, as the example shows. A positive fraction
+  among all fields would need control at primes failing the local test.
+  Neither improvement is asserted. Full literature priority remains
+  subject to the access and comparison gaps in audit.org.
+
+All of these were directed checks. Reviewed the lane discovery track,
+with no incidental lead to append. No computational or formal claims.
+Next gate is author selection of the revisions before allocation.
