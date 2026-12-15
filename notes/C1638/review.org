@@ -108,3 +108,27 @@ argument and strengthened the averaging step.
   PDF 5cb449a8e510427450661a4c456e8487e470c3d0c2d79014d1b475fb46660589.
   Summary e5da138a6, check_summary.py passed, mirror c9bcfe4 matched.
   No publication.
+
+* Sharpness addition c5b2f6ec0
+:PROPERTIES:
+:ID: org:01a27923-3c1e-70fb-ab22-bd6941240c87
+:ADDED: [2026-12-15 Tue 02:58]
+:END:
+Sol checked the construction independently, including base field size
+two. Astra directed re-read of the new proposition, README and row
+accepted the argument. Incorporated the full equation costs and the
+zero-coefficient distinction suggested there. This is a targeted check,
+not another cold review. No priority verdict. The same article question
+and audience apply. Appendix A.5 answers the sharpness question without
+changing the abstract or the summary claims.
+
+The extra proposition has human proof only. Added its absent row,
+refreshed that digest only and regenerated dependencies. The fixed
+inventory counts moved from 32 claims and 44 pages to 33 and 46
+after measuring the new document. Exact count checks remain enforced.
+No Lean terminal, replay, attestation or validation criterion changed.
+The old pins rejected the candidate as expected before refresh.
+make update-pdf and make check passed, warning free. Inspected pp. 43–46
+and compared the two protected tails bytewise with 02515a3c9, already
+checked against the standard. Export plan and audit have 67 files and
+zero findings. No change to the visual companion.
