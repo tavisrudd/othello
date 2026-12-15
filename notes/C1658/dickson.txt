@@ -1,0 +1,7 @@
+p=5 plus=x^4 + x^3 + 5*x + 25 minus=x^4 + 3*x^3 + 8*x^2 + 15*x + 25
+std=x^8 - 2*x^7 + 5*x^6 - 8*x^5 + 20*x^4 - 40*x^3 + 125*x^2 - 250*x + 625 irreducible=1 trace=2
+q=5 #D=5 #plus=7 stdPowerSum=2
+q=25 #D=31 #plus=25 stdPowerSum=-6
+q=125 #D=140 #plus=142 stdPowerSum=2
+q=625 #D=735 #plus=705 stdPowerSum=-30
+direct reconstruction agrees

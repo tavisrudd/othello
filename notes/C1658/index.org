@@ -48,3 +48,9 @@ Astra high leads the independent revisit. Separate imported results, checked
 deductions, numerical hints and speculative bridges. Try to explain the
 closest precedent as a corollary, or find an independent question if the
 headline is taken. Stop after a bounded assessment and concrete test.
+
+[[file:2026-12-15-dickson.org][Private result, 2026-12-15]] · [[file:dickson.gp][Replay]] · [[file:dickson.txt][Certificate]] · [[file:SHA256SUMS][Checksums]]
+
+At eight, a common Frobenius witness and two nodal reductions give
+geometric End = Z for each of the three simple factors. The December
+period application is conditional. No external priority verdict.
