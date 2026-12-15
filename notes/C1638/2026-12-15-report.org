@@ -436,3 +436,22 @@ See [[file:ports-review.org][review and scope]] and [[file:audit-ports.org][incr
 - Personal attestation, license confirmation and publication remain
   with Tavis. No priority verdict. No external action. After release
   verify the concept and first version DOI and update citation records.
+
+* Verified first deposit · 15 December 2026
+:PROPERTIES:
+:ID: org:01a27a76-d218-7564-b75d-0a9c35f877fe
+:ADDED: [2026-12-15 Tue 09:08]
+:END:
+The earlier assumption that v0.1.0 was unpublished is superseded.
+Zenodo concept [[https://doi.org/10.5281/zenodo.25245966][10.5281/zenodo.25245966]] resolved to [[https://doi.org/10.5281/zenodo.25245967][10.5281/zenodo.25245967]].
+The record's versions endpoint with size=25 returned one hit, v0.1.0,
+dated 2026-12-15. The deposited ZIP names commit 3a087b0. Its PDF
+matches the local v0.1.0 PDF byte for byte by SHA-256
+14f28133c261d28b16a742de7e6b95ed931e77622ed05ae17edaa137659b747e.
+This establishes the deposit of the original working note only.
+
+Authority 3247c9bdc adds the concept badge and first deposit links.
+Mirror 1fe0e59 tagged v0.2.1 has the same expanded PDF as v0.2.0.
+Portfolio 44eceea matches the authority. Summary, disclosure and
+export checks passed. Mandatory citation text preserved. No push.
+Await author release of the expanded manuscript under the same concept.
