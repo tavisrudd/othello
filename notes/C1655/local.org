@@ -1,0 +1,106 @@
+#+title: Identical completions, disjoint fields and class groups inside one analytic tower
+#+date: 2026-12-15
+
+Use Ω from odd-symmetric-nonvanishing at 9d69f9c21 with local bounds.
+The following deductions already work there. C1654 allows all admissible
+primes and the additional local conditions. Write
+  G = Gal(Ω/Q) = ∏_{ℓ,m,k} C_{ℓ^m}
+with m,k≥1 and ℓ ranging over the chosen order primes.
+For each rational prime q the decomposition group D_q has finite
+support in the indicated coordinates by sections/fields.tex lines
+146–156. At a ramified q it lies in just one factor. All fields
+below inherit simultaneous nonvanishing by inflation, Northcott by
+inclusion, and point equality for the listed weight-two twists when
+required on Ω. All archimedean completions are real.
+
+* Countably many independent fields with identical completions
+:PROPERTIES:
+:ID: org:01a27b20-438d-7431-8d9f-acd317b9b206
+:ADDED: [2026-12-15 Tue 12:14]
+:END:
+
+There are mutually linearly disjoint Galois extensions M_c/Q, c≥1,
+each with group isomorphic to G, with compositum Ω. At every place
+of Ω the completions of ALL the M_c equal the completion of Ω.
+
+Work separately in each string of copies of C_d for d=ℓ^m. Enumerate
+triples (n,c,r) of positive integers in order of increasing sum with
+any tie rule. Give triple number i the child j=i+1. Then j>n since
+the triples (a,1,1) for 1≤a<n precede it. Set
+  y₁=x₁,    y_j=x_j−x_n.
+This is a continuous automorphism with continuous inverse by forward
+substitution. Give y_j colour c and y₁ colour one. Every colour gets
+infinitely many coordinates of each order. Project to the coordinates
+of colour c and let M_c be the corresponding subfield. The product
+description proves joint linear disjointness and generation.
+
+For any nonzero finite-support x choose a nonzero x_n in one string.
+For every c there is a child of n of colour c outside the support,
+so its y_j is nonzero. Thus each projection is injective on every D_q.
+The relative decomposition group is trivial. Equivalently, in the
+finite local extension Ω_w/Q_q the subfield obtained by completing
+M_c has the same degree as Ω_w (restriction of decomposition groups).
+This proves actual equality for compatible embeddings. Unramified q
+are included. In particular even ramification sets agree. This result
+is for infinite fields. A countable independent family is maximal
+in cardinality here, since each member contains a distinct nontrivial
+finite subfield and there are only countably many number fields.
+
+* A completely split extension with arbitrary abelian quotients
+:PROPERTIES:
+:ID: org:01a27b20-438d-7431-8d9f-acd2b7a248d8
+:ADDED: [2026-12-15 Tue 12:14]
+:END:
+
+There is also K inside Ω with Gal(K/Q) isomorphic to G and
+  Gal(Ω/K) ≅ ∏_{ℓ,k} Z_ℓ.
+For each fixed ℓ,k send x to the sequence y_m=x_m−x_{m+1} mod ℓ^m.
+This is onto by successive lifting, with kernel the compatible
+sequences. Take K fixed by the product of these kernels. Every
+decomposition group meets this torsion-free kernel trivially since
+D_q is finite. Hence every place of K splits completely in every
+finite subextension of Ω/K, and the completions agree. This argument
+only needs finite local degrees. For simultaneous examples, apply
+the construction inside each M_c as well.
+
+Every countably based abelian profinite group supported on these
+order primes is a quotient of Gal(Ω/K). Indeed decompose into
+pro-ℓ parts by taking inverse limits of the finite primary decompositions.
+For each part choose a descending countable open subgroup basis
+starting with the whole group. Lift generators of successive finite
+quotients from within each preceding subgroup. The resulting sequence
+tends to zero and generates densely by successive approximation.
+Sums with arbitrary Z_ℓ coefficients converge and give a continuous
+surjection by compactness. Finite sequences can be padded with zeros.
+
+Thus for the trivial action and discrete coefficients A=C_{ℓ^m}
+or Q_ℓ/Z_ℓ the kernel of
+ H¹(K,A) → ∏_v H¹(K_v,A)
+contains ⊕_{k≥1} A by inflation of finite-coordinate characters.
+Likewise any finite cyclic quotient of allowed order gives an
+irreducible polynomial over K splitting completely in every K_v,
+by a primitive element. There is no claim of a Z_ℓ quotient over Q.
+The dense direct sum of finite factors precludes one. The distinction
+between a subgroup and a quotient of G is essential.
+
+* Large class groups at finite levels
+:PROPERTIES:
+:ID: org:01a27b20-438d-7431-8d9f-acd107d6f4a0
+:ADDED: [2026-12-15 Tue 12:14]
+:END:
+
+Take r+1 original coordinates of a single order d=ℓ^m. Let L be
+their compositum and E the cyclic d-field given by summing coordinates.
+At a ramified prime of L, decomposition lies on a single axis, so
+summation is injective there. Hence L/E is everywhere unramified and
+all primes ramified over Q split completely in L/E. The real places
+split too. Global class field theory gives a quotient (C_d)^r of
+the ordinary ideal class group of E, even after killing the classes
+of the primes above ramification and above the fixed split primes.
+Indeed the Artin map is onto and sends all those primes to identity.
+Repeat on disjoint finite blocks to obtain infinitely many mutually
+linearly disjoint examples for every d,r inside the same Ω. Taking
+several blocks for distinct ℓ and composing the E's gives an abelian
+class group quotient surjecting onto any given allowed finite abelian
+group. One can take the resulting base cyclic of degree the exponent
+of that group, since the different block orders are coprime.
