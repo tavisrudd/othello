@@ -1,0 +1,249 @@
+#+title: Two ways to pass to a PEL datum at the split tests · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Claim
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9878b0b588d5
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+For the rank six and seven proper varieties in C1554 the
+concentration input of [[file:hypotheses.org][item 6]] also follows from either
+Hamann–Lee v6 Theorem 5.2 or Koshikawa v1 Theorem 1.4.
+The first route gives a product over the reflex field, useful
+also for Frobenius. The second needs only complex components.
+These are alternative theorem imports, without any assertion
+that their proofs are independent or that they are refereed.
+
+Use \(k=\mathbf Q(\sqrt3)\), \(F=k(\sqrt{-11})\),
+\(D=\mathbf Q(\sqrt{-33})\subset F\), \(T=\operatorname{Res}_{D/\mathbf Q}\mathbf G_m\).
+Let \(U=\operatorname{Res}_{k/\mathbf Q}U(V)\) with \(V\) of rank
+\(n=6,7\), signature \((n-1,1)\) at the distinguished real place
+and definite at the other. Write \(d=n-1\).
+The split test prime \(P\) here is distinct from the raising
+prime, primes of ramification, the varying finite level and 29.
+Work with the fixed Hermitian form of the particular variety
+under consideration. No comparison between inner forms occurs.
+
+* A literal product
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9877c695a34f
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+Write \(J\) for the similitudes of \(V\) with common rational
+multiplier \(\nu\). Use \(F\times D\) on \(V\oplus D\) with
+involution conjugation on each factor. Use the sum of the two
+trace alternating forms obtained by multiplying the Hermitian
+forms by pure imaginary scalars. Take the CM type consisting of
+the embeddings extending the restriction to \(D\) of the chosen
+embedding \(\tau\) of \(F\). Choose the signs for positivity
+of \(\langle x,h(i)x\rangle\). Indeed the last negative line
+uses the opposite complex structure to the positive lines.
+A totally real scaling can prescribe the signs at the two real
+places. The second summand uses the positive line. At good
+split places take the self-dual lattices for these pairings.
+
+The idempotents separate the summands. The trace pairing tested
+against all scalar multiples recovers the Hermitian condition.
+Hence the group and an isomorphism are
+\[
+ \widetilde G=J\times_{\nu,\mathbf G_m,N_{D/\mathbf Q}}T,
+ \qquad U\times T\longrightarrow\widetilde G,\quad
+ (g,t)\longmapsto(tg,t).
+\]
+The inverse divides the first component by the second. In
+particular there is no isogeny degree to invert. Take
+\(h_T(z)=z\) at the selected embedding. By LTXZZ §3.2 the
+Deligne map of \(U\) acts as \(\bar z/z\) on the negative
+line and trivially elsewhere. The product acts at \(\tau\)
+as \(z\) on \(n-1\) lines and \(\bar z\) on the last. At the
+other selected embedding it acts as \(z\) throughout, and as
+\(z\) on the auxiliary \(D\)-line. This extends to the required
+real algebra action and gives a type A PEL embedding. The
+determinant on the Lie space has multiplicities
+\((n-1,1),(n,0),(1,0)\) on the three ordered pairs. Their sum
+is \(2n+1\). The reflex field is \(FD=F\).
+
+Use the image of \(K\times L\) for sufficiently small compact
+opens with hyperspecial factors at \(P\). This is also a product
+on canonical models over \(F\). Indeed the projections are
+morphisms of data and give the product isomorphism on complex
+points with their analytic structures. The second factor is
+base changed from \(D\). Consequently cohomology over an
+algebraic closure is a direct sum of copies indexed by the
+finite torus set. The constant functions embed one copy
+equivariantly for Galois and the \(U\)-operators. In positive
+coefficient characteristic this requires no averaging over
+the torus points. Possible other adelic forms in a PEL moduli
+problem do not enter the product. The canonical model is a
+union of components in the moduli description of Hamann–Lee
+§2.1.1.
+
+This argument concerns the generic varieties. It does not
+replace the moduli problem at the raising prime or the descent
+of the Fermat frames. The choice of \(D\) also splits at 29,
+since both \(\sqrt3\) and \(\sqrt{-11}\) give the unramified
+quadratic extension there. No genericity test is made at 29.
+
+* Two split factors at once
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9876576f9392
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+Choose \(P\equiv1\bmod29\) separately for each rank with both
+split factors regular modulo 29. This strengthens the one-place
+input of [[file:split-test.org][the Arthur string test]] in the way required here.
+- For the even target take an element of \(G_F\) acting on
+  the elliptic representation by \(\operatorname{diag}(a,a^{-1})\)
+  with \(a\) a generator modulo 29. Use the residual image
+  check of [[file:discriminant.org][the reconstruction]]. The six symmetric exponents
+  \(\pm1,\pm3,\pm5\) are distinct modulo 28. The representation
+  comes from \(\mathbf Q\), so conjugation preserves this test.
+- For the odd target use [[file:combined-place.org][the paired local prescriptions]] at both
+  places over 13. Fix a decomposition group over the rational
+  prime and transport it to the other place by a lift of the
+  real-field interchange. Use the same local identification
+  for the second prescription. A wild element with first-unit
+  coordinate 1 gives the six distinct nonzero exponents
+  \(2,8,6,11,5,7\) modulo 13 and the seventh exponent zero.
+  A different extension of the interchange to the CM field
+  may invert the characters, which preserves distinctness.
+  Conjugating the chosen lift by a change over \(F\) only
+  conjugates the resulting matrices. Wild inertia has trivial
+  cyclotomic value here. Reduction preserves the order 13.
+  This uses the constructed target and its local compatibility.
+- In each case take the finite normal closure over \(\mathbf Q\)
+  including \(F\), the residual kernels and the cyclotomic
+  character. Apply Chebotarev to the image of this element
+  and choose a prime realizing it. The two restrictions on
+  the conjugates give both factors. The test survives any
+  finite set of exclusions. Duality, inversion and common
+  scalings preserve it.
+
+Thus every ratio for different indices within a factor avoids
+\(1,P,P^{-1}\) modulo 29. No comparison of roots across factors
+is needed. The unramified coroot characters have zero Weil
+cohomology since neither the invariants nor the tame inertia
+degree-one term has Frobenius eigenvalue one.
+
+* Concentration
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9875f254862c
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+** Hamann–Lee on the product
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9874ba104e7f
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+In Assumption 1.8 Table (1) the three factors are the split
+first row over \(\mathbf Q_P\), of sizes \(n,n,1\) with common
+similitude. The residue degree is one, \(P>2\), \(s(G)=0\).
+The boundary is empty by compactness and Remark 1.16, verifying
+Assumption 1.15. Compactness follows because the definite real
+place excludes rational isotropic subspaces. Apply Theorem 5.2
+to the character on \(U\) extended by constants on \(T\).
+The torus contributes no coroot. In the split coordinates
+the change of variables multiplies an entire block by a
+scalar and does not alter ratios. The Künneth inclusion
+therefore gives vanishing away from \(d\) on the original
+variety. Alternatively Corollary 1.12 applies with \(J\)
+as covering group, the identity on the special unitary group
+and the same adjoint datum. The product proof does not require
+the transfer in Proposition 5.10.
+
+** Koshikawa on one simple algebra
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9873ccacd094
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+For this theorem use only \(F\) acting on \(V\), with the
+similitude group \(J\), which is anisotropic modulo centre.
+This is a different reduction. The inclusion of the groups
+\(U\subset J\) does not carry the Deligne map to the weight
+one map. Work over \(\mathbf C\) for vanishing only. The
+domains agree since the adjustment by \(h_T\) is central.
+The group \(J(\mathbf R)\) has positive multiplier by the
+definite place and after scaling has the same orbit as \(U\).
+
+Take \(K'=K L\) in \(J(\mathbf A_f)\) with central \(L\subset
+T(\mathbf A_f)\) small enough that \(L\cap U\subset K\).
+Such \(L\) exists by the subspace topology and compact open
+subgroups of the torus. Its norm is open by the local norm
+maps and surjectivity on units at unramified primes. Hence
+\(K'\) is open, \(K'\cap U=K\), and one takes the full torus
+units at \(P\). The map of complex double quotients by
+inclusion identifies the source with a union of components.
+Indeed any rational identification in \(J\) between two such
+representatives has multiplier in
+\(\mathbf Q_{>0}\cap\widehat{\mathbf Z}^{\times}=\{1\}\),
+so is in \(U\) and the level identification is in \(K\).
+The map is locally an isomorphism and the source compact.
+
+The split Hecke operators of multiplier one restrict to the
+same operators, including multiplicities. At \(P\) the
+similitude factor splits off centrally using one component
+of \(D\), with full units at level. The image and complement
+are stable for these operators and their transposes. Any
+nonzero localization on the image gives a nonzero localization
+on the larger cohomology for the subalgebra. Over the algebraic
+closure choose a simultaneous character of the full commutative
+spherical algebra there by finite dimensionality. It is generic
+regardless of the extra scalar. Koshikawa 1.4 now implies the
+required concentration by comparison with complex cohomology.
+There is no assertion about Galois equivariance of this inclusion.
+
+** Levels and integral conclusion
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-98721fa2fc2d
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+If extra smallness is needed, first take a normal smaller level
+away from \(P\), still hyperspecial there. For a finite étale
+Galois cover of neat levels the Cartan–Leray spectral sequence
+localized at the split character gives the lower bound downstairs
+since total degree is at least the cohomology degree upstairs.
+Use the same bound at the adjoint character and proper duality
+for the upper bound. This works even at index divisible by 29.
+The local action commutes with deck transformations because the
+level change is away from the test prime.
+
+Further localization at the full residual maximal ideal is exact.
+Apply the coefficient sequence over the finite coefficient DVR
+and Nakayama in every degree off \(d\). In degree \(d\) the
+kernel of multiplication by the uniformizer is zero from
+vanishing in degree \(d-1\) modulo it. Thus the whole localized
+middle cohomology is finite free, including at raised levels.
+This yields no splitting among congruent eigencharacters.
+
+* Source checks and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27818-de01-72e0-af2d-9871482173b5
+:ADDED: [2026-12-14 Mon 22:07]
+:END:
+
+Partial reads of the following versions, with PDF SHA-256.
+- [[https://arxiv.org/pdf/1912.11942v3][LTXZZ v3]] §3.2, datum, and 5.2.8 for properness.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://arxiv.org/pdf/2309.08705v6][Hamann–Lee v6]] 1.1, 1.8–12, 1.15–16, §2.1.1,
+  5.2, 5.11. =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=.
+- [[https://arxiv.org/pdf/2106.10602v1][Koshikawa v1]] §§1.1–2, Theorem 1.4.
+  =622ba722641718431ac6c6750df44e1682506140733f61995551209d276be99d=.
+- [[https://arxiv.org/pdf/1511.02418][Caraiani–Scholze]] case split in the global application.
+  =aa93df3947e57ab78b070a82d638e70c25ae2ae15aeb60346575e74fdf85b349=.
+  Their Case 2 restricts the bad primes and the level. We have
+  not used that statement to justify the arbitrary raised levels.
+
+The degree of the torus set and the possible 29-part of a
+level index impose no division. The two-factor wild test
+uses a single inertia element with the two local prescriptions
+transported together. Sol checked the product datum and Terra
+checked the type A hypotheses. The remaining reliance on a
+generic vanishing theorem is explicit. Neither reduction proves
+the global packet count or the central vanishing.
