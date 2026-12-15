@@ -206,3 +206,17 @@ classification theorem to either fixed definite output.
 It makes no assertion about every dependency in proofs of
 the imported results. Gan–Ichino v2 PDF SHA-256
 =4aaf7bd6281dd8726cdfca2de32b6f515924a8277865684fc9e011770ec0be5e=.
+
+* Directed check
+:PROPERTIES:
+:ID: org:01a27856-fa70-7590-8177-9161a1af6017
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+[[file:fixed-directed.org][Astra's check at b459dfff0]] accepts the Whittaker submodule
+and Jacquet comparison under the retained imports.
+Use the path in the opening of that report, in particular
+the rank filtration here and the compact-type calculation
+at 13 in place of the two optional Gan–Ichino arguments.
+The unstamped report SHA-256 is
+=af929d86311306b7801aa0abb0934f7fa28ce7e358cab5726c3784e443c62332=.

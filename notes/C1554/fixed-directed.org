@@ -1,0 +1,345 @@
+#+title: Directed check of the two fixed theta outputs in sym5-fano-selmer
+#+date: 2026-12-14
+
+* Decision and dependency boundary
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecdb1172f338
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+I find no blocking defect in =whittaker-type.org= or
+=fixed-theta-transfer.org= at
+=b459dfff0690d36db691c6e2972e01b1f98621fb=. I would use the
+open orbit at 13 and the Jacquet module at the good inert places.
+Together with the retained inputs these give a path to the needed
+definite local factors without applying global pure-inner
+classification. The Whittaker argument obtains the compact type
+inside the tensor, which is exactly what the global construction
+uses. The Jacquet calculation applies after projection to the
+actual definite pair with nonzero period.
+
+The qualification concerns the route through the existing notes.
+Some of their older links still lead to a different proof. I would
+make the following choices explicit when incorporating the argument.
+
+- Retain the doubling and extraction in =period-inputs.org= through
+  line 184. The uniqueness observation at 186–194 is optional.
+  Use =whittaker-type.org= in place of lines 196–263 and the
+  alternatives in the opening of =direct-period.org=. For the
+  compact induction use the single-block criterion and Stevens
+  from =period-sources.org= lines 58–105. No earlier selection
+  of a definite Bessel member from that file is needed.
+- Keep the projected pair and its variance in =direct-period.org=
+  lines 34–61 and 190–233. For the outstanding local support and
+  transfer there, use =fixed-theta-transfer.org= lines 65–89 and
+  108–180. In particular one can omit the alternative invocation
+  of Gan–Ichino in lines 91–100. Keep =period-inputs.org= lines
+  270–298 for the simultaneous spherical test at 29.
+- Supply =marked-vertex-row.org= lines 32–43 directly from these
+  fixed local comparisons. Its reference to Chen–Zou 2.1 and
+  (2.4) is superseded. Supply =odd-by-parity.org= lines 17–31
+  from the odd comparison and the full away equivariance in
+  =packet-forcing.org= lines 120–172. Only that equivariance and
+  the choice of a fixed isotype are needed from the latter file.
+  Its comparison of other packet members is unnecessary.
+
+I retain Mok on the hyperbolic rank-six group, the local
+supercuspidality criterion and compact induction, the split
+matrix correspondence and general linear compatibility. The
+doubling argument, split auxiliary type, real oscillator
+calculations and nonzero projected period are used at the
+specified interfaces. I have not audited all upstream proofs of
+these imports. The conclusion concerns direct uses of global
+classification in the steps under review.
+
+* The compact types
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecda810fb13f
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+References here are to =whittaker-type.org=.
+
+** The Siegel orbit, lines 18–62
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd9c954b076
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+The roots in =06b-period.tex= lines 205–217 form three distinct
+reciprocal pairs with no self-dual root, since the elliptic roots
+have different 13-adic valuations. The unramified inducing
+characters are complex unitary and have trivial stabilizer in
+the relative signed permutation group. Thus the normalized
+principal series is irreducible. Inducing in stages gives the
+stated \(\delta_P^{1/2}\rho\) with the remaining induction
+unnormalized. Only the quasi-split input group is involved.
+
+With Li arXiv:2402.12159v2 §2.1 and the stated splittings, the
+Levi acts by right multiplication on the row with a determinant
+factor and the Siegel radical by its moment character.
+The last covector has stabilizer \(R_3\). The character on
+the radical is \(\psi(db_{33})\), with \(d\ne0\) from the
+line. It is invariant under \(R_3\), since the last row is
+fixed. Evaluation of translates at this covector identifies
+Schwartz functions supported compactly off zero with the stated
+compact induction from \(R_3U\). This is the entire nonzero
+orbit. The determinant factor includes the modulus of the
+Schrödinger action.
+
+The tensor identity has the right covariance for right
+translation. Untwisting a section at \(g\) by \(\omega(g)^{-1}\)
+gives finitely many tensor coordinates on a compact picture by
+local constancy. This uses compactness of \(P\backslash G\)
+and requires no admissibility of the oscillator on the source
+alone. Taking the off-zero submodule before induction and using
+stages gives the claimed injection. The same tensor identity
+for compact induction applies to its inducing coefficients.
+
+** Descent through the mirabolics, lines 70–102
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd8f894b44a
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+Write \(R_m\) as the block matrices with upper-left block
+\(a\in\mathrm{GL}_{m-1}(E)\), last column \((x,1)^t\) and
+last row \((0,\ldots,0,1)\). In the flag model its open orbit
+has first line outside the coordinate hyperplane. The first
+basis vector \(e_m\) forces \(x=0\) in the stabilizer, and
+the remaining flag gives \(B_{m-1}\). Conversely the vector
+radical moves the first line and the Levi moves the remaining
+flag. Compact sections on this orbit extend by zero. Induction
+in stages through the Levi gives the stated full principal
+series on that Levi, with any normalization absorbed into
+the Borel character.
+
+In the resulting vector-valued model a vector-radical element
+acts by translation in \(x\), and the Levi acts by its
+coefficient action and \(x\mapsto a^{-1}x\). Fourier transform
+gives right multiplication on dual rows, with an extra determinant
+modulus and the additive character of the vector radical. The
+nonzero dual orbit has stabilizer \(R_{m-1}\) at the last row.
+Consequently the recursive compact induction gives a character
+on each successive simple-root coordinate. The Fourier sign can
+be absorbed in the covector. The base \(R_1=1\) is immediate.
+
+All determinant factors restrict to one on \(N_3\). The long
+root is the last diagonal coordinate of the Hermitian radical. Together
+the three characters give a nondegenerate \(\Psi\) on \(N_3U\).
+This proves the inclusion of the compact Whittaker induction.
+
+** From a quotient to a compact type, lines 110–138
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd7bfea7ff7
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+The fixed parameter \(B\otimes\mu\) is irreducible, bounded,
+of the required negative sign and with trivial Deligne
+\(\mathrm{SL}_2\). Its component quotient for the quasi-split
+packet is trivial. Mok arXiv:1206.0882v5, Theorem 2.5.1(b)
+and Corollary 9.2.4(a), give a generic member for the chosen
+Whittaker datum. One should read the choice of base additive
+character here as a choice for Mok's local datum. The global
+oscillator character stays fixed. The standard pinning on the
+long root is a nonzero scalar coordinate on the base field.
+One can match its character there and then choose the two
+nonzero short-root coefficients accordingly.
+
+The single Jordan block has size one, so the Jacquet test of
+Mœglin–Renard §§3.4–5 has no possible nonzero term with
+positive exponent. This is the retained quasi-split cuspidal
+criterion. The residue characteristic is odd, and Stevens
+7.14 gives actual compact induction. The center is compact.
+Unitarity identifies the smooth dual with the conjugate and
+reverses the Whittaker character. Hence the pairing on
+\(N\backslash G\) is well defined and invariant, and the
+test on \(NJ'\) has value a positive volume times
+\(\Lambda(v)\ne0\). The map lands in the smooth bidual
+by right compact invariance of each \(f\). Irreducibility
+gives a surjection from the submodule. Exactness of the
+\(D_J\)-isotypic functor for compact \(J\) lifts a copy of
+\(D_J\) into this submodule.
+
+This direction is sufficient. In =direct-period.org= the
+surjection from the reverse functions is tensored with the
+line oscillator and the preimage is projected under the
+compact groups. The nonzero multiplication construction
+preserves these types. Every occurrence of \(D_J\) in an
+irreducible local constituent gives a nonzero map from
+\(\mathrm{c\!-\!Ind}_J^G D_J\), hence that constituent is
+\(\tau_1\). Thus \(\tau=\overline{\sigma_1}\) has local factor
+\(\tau_1\), while \(\sigma_1\) has the dual. No extension
+of the Whittaker quotient map to the whole tensor and no
+local identification of the definite output at 13 is needed.
+
+* Quasi-split source and projected outputs
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd6f22aa5ee
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+References here are to =fixed-theta-transfer.org=.
+
+** Sign, cuspidality and the two transfers, lines 10–57
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd5d79ce09b
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+Mok 2.4.2 gives the seed sign and 2.4.10 allows its test
+at a real nonsplit place. Each of the distinct argument
+characters of \(\Pi_0^\vee\) is conjugate self-dual of parity
+minus, by evaluation at \(-1\). Distinctness precludes pairing
+different blocks to change this parity. Lemma 2.2.1 gives
+\((-1)^5\kappa=-1\), so \(\kappa=+\) with the untwisted
+choice. The simple global component quotient is trivial.
+Mok 2.5.2 permits the two chosen holomorphic members and the
+good spherical choices simultaneously. Temperedness of the
+general linear parameter comes from deformation 2.3.3(1).
+
+A nonzero proper cuspidal constant term in a discrete
+representation would have a nonzero real exponent by the
+square-integrability criterion. The smaller unitary center
+has split rank zero, so some general linear factor has a
+nonzero real twist. At a good split place the entire twisted
+block occurs in the multiset of spherical support, also for
+a spherical subquotient. Its determinant has absolute value
+different from one because the untwisted cuspidal central
+character is unitary. This contradicts temperedness of each
+root. Thus \(\sigma_0\) is cuspidal without a residual-spectrum
+theorem on a definite group.
+
+The auxiliary split supercuspidal factor of \(\tau\) excludes
+a proper sum and every nontrivial Arthur string by Mok's
+split localization. Either would give proper inducing support
+or a reducible Weil parameter there. The simple generic
+transfer \(\Xi\) therefore follows before reading the two
+bad inert places. Their supercuspidality forces the bounded
+local packets and disjointness reads \(B\otimes\mu\). At the
+real places subtracting \(\rho_n\) and adding \(\rho_c\) to
+\((4^3;-3^3)\) gives the doubled entries in line 54.
+They are distinct odd numbers. Removing the argument character
+of \(\mu\) gives the claimed six even exponents. The regular
+algebraic conjugate self-dual transfer \(\Xi\) is the system
+to which deformation 2.3.3 applies.
+
+** Variance and split places, lines 65–89
+:PROPERTIES:
+:ID: org:01a27856-fa82-7621-bb92-ecd46e5a058a
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+Nonzero Petersson coefficients of the projected outputs on
+pure tensors give the two local maps with the written duals.
+The compact stabilizer of a Schwartz vector places its
+functional in the smooth dual of the conjugate test space.
+Thus the even local output in the map is \(A_v=\pi_{0,v}^\vee\)
+and the odd one is \(\pi_{1,v}\). This works even if a particular
+spherical Schwartz vector was lost under projection.
+
+In the equal split matrix action in =06b-period.tex= lines
+480–502 replace \(g\) by the raw right variable \(g^{-t}\).
+If the source support is \(\rho_0\), the raw right support
+is \(\rho_0^\vee|\det|^{-3}\). Equal-size matrix correspondence
+dualizes it to \(\rho_0|\det|^3\) on the left, as in Moss–Trias
+arXiv:2312.12031v1 §1.3. The left oscillator modulus restores
+\(\rho_0\). Dualizing the projected even output gives the
+desired \(\Pi_0\). For the odd output use Ichino
+arXiv:2008.06174v2 §8.1.3, Lemma 8.4, with \(m-n=1\).
+The source characters are unitary and repetitions are allowed.
+Using first projection on both groups gives the twist
+\(\chi_V^{-1}\chi_W=\mu^{-1}\) and the singleton \(\chi_W=1\).
+
+This includes the split place at 29. The resulting unitary
+unramified character lists give irreducible normalized general
+linear principal series since no ratio is a nontrivial modulus
+of exponent \(1\) or \(-1\). The local pair is therefore
+spherical tempered generic. Local multiplicity one and the
+nonzero normalized spherical Rankin integral at \(1/2\) in
+=period-inputs.org= apply to the projected period. The argument
+does not presume the projected global vector was spherical.
+
+* Independent inert calculation, lines 108–180
+:PROPERTIES:
+:ID: org:01a27856-fa81-7197-b212-50b49601f246
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+At good inert places all relevant levels and characters are
+unramified and both target spaces have Witt index three.
+The local projection is already nonzero. The tempered spherical
+source embeds in the unitary normalized principal series, by
+splitting on smooth vectors in its admissible unitary model.
+Inducing in stages through \(P_X\) and using normalized
+Frobenius reciprocity gives the claimed map out of
+\(r_{P_X}\omega_m\).
+
+In the ordinary coinvariants the moment characters cut out
+\(T^*T=0\). Compact open partitions kill a function vanishing
+on the closed locus by a finite sum of differences, and
+compact locally constant functions there extend. Li §2.1
+gives the exponent \(m/2\) on the source determinant.
+The Siegel modulus has exponent 3 over \(E\), hence the
+normalized action has \(c=(m-3)/2\). The target is untwisted
+because \(\chi_W=1\).
+
+For rank \(k<3\), put the kernel first in a block basis.
+Its \(\mathrm{GL}_{3-k}\) block acts trivially on the
+residual map, and the half modulus of the kernel parabolic
+has exponent \(k/2\) there. The normalized inducing
+character on this block is therefore \(\chi|\cdot|_E^{c-k/2}\)
+on the determinant. The smallest possible exponent is
+\(1/2\), reached for \(m=6,\ k=2\). Second adjointness and
+the geometric lemma exclude every map to \(\rho\), because
+the opposite Jacquet constituents of that unitary principal
+series have unitary block central characters. At rank zero
+one can use just the center. Thus the nonzero map cannot
+factor through the lower-rank quotient. This uses a filtration
+by support with the top stratum as a submodule.
+
+At rank three, fixing the image gives the isomorphism fibre
+\(\mathrm{GL}_3(E)\). The target parabolic has modulus
+\(|\det l|_E^{m-3}\), so the normalized fibre action contains
+\(|\det l|_E^{-c}\). In the contraction integral substitute
+\(y=lza^{-1}\). The source determinant factors cancel, the
+source vector transforms by \(\rho^\vee(a)\), and the remaining
+action is \(\chi(\det l)\rho^\vee(l)\). Multiplying vector
+functions by \(\chi(\det y)|\det y|^c\rho^\vee(y)\) turns
+source coinvariants into right-regular coinvariants. Haar
+integration identifies those with the coefficient space,
+as one sees by writing functions as finite sums on cosets
+of a common compact open. Passage through target induction
+is justified by the compact picture and exactness. Contracting
+the original map stays nonzero since smooth functionals
+separate vectors of \(\rho\).
+
+The spherical target thus has the Satake list from the three
+dual characters twisted by \(\chi\), their conjugate inverses
+and the trivial residual unitary factor. At an unramified
+inert place the characters are unchanged by field conjugation
+and \(\chi=\chi^{-1}\) is trivial or unramified quadratic.
+Dualizing permutes the six-root list. Rank seven adds precisely
+one root 1. This agrees with the split calculation, including
+the direction of the odd twist.
+
+* Consequence for the moving prime
+:PROPERTIES:
+:ID: org:01a27856-fa81-7197-b212-50b3dfcc7c76
+:ADDED: [2026-12-14 Mon 23:14]
+:END:
+
+The exceptional set is fixed after choosing the projected
+pair. It can be omitted when choosing the raising prime.
+The marked even calculation uses the resulting tempered
+spherical character for this one test. The odd pole argument
+needs the good inert factors in addition to the split data.
+Both are now available. The scalar of order seven on the
+odd Galois block comes from the local prescription on the
+quasi-split source followed by general linear compatibility.
+Irreducibility kills monodromy and Frobenius semisimplification
+leaves inertia intact. The weight calculation for the parity
+argument can equally use the two opposite twists of the
+six-block. There is no remaining step here requiring the
+parameter of a definite representation at a bad place.
