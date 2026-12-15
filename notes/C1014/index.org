@@ -2,12 +2,17 @@
 :PROPERTIES:
 :CARD_ID: C1014
 :LANE: clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3acd-718e-b671-0633d8d30a2d
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 12:04]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
 #+title: C1014 — shake the downstream tree opened by \(G_{d,r}=\Delta\Phi_{d,r}\): finite-field double…
 #+date: 2026-11-26
