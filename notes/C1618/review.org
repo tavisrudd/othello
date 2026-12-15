@@ -89,3 +89,5 @@ Standalone make check passed, clean HEAD at v0.1.0,
 568b1b10fd2bc165f086bad1dc57f66edaa0c5b8. Summary 6242f9c includes
 the transversal-survival refresh, preserving the two existing atlas
 differences at README lines 170 and 172. No public action.
+
+Zenodo record and versions API confirmed concept 10.5281/zenodo.25219786, sole first record 10.5281/zenodo.25219787 dated 2026-12-15, corresponding to v0.1.0. Badge-only verified forward sync 15afafe v0.1.1, summary eb615e0. Catalogue checker passed after registered transvection-paths entered the catalogue.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1620
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1573 J-F. Exact group in all residual characteristics extends the weighted bound. Test redundant directions by an integral chart and join the index and membership results for the local groups audience.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:50]
   Note: Check the integral chart and separate the local group theorem from its motivating arithmetic question.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:58]
+  Note: Proof and review recorded on the linked reports. No further task-owned checks pending.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@
 
 Private work here. Extend to papers/transvection-paths and release entries only after the editorial and evidence gate.
 
-* STARTED transvection-paths — exact congruence images for powers of symplectic transvections
+* DONE transvection-paths — exact congruence images for powers of symplectic transvections
 :PROPERTIES:
 :ID: org:01a2779b-be6b-726e-b873-ab37f36cbe4c
 :ADDED: [2026-12-14 Mon 19:50]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:58] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

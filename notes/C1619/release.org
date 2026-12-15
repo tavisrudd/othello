@@ -25,3 +25,5 @@ ej and tt. Colouring showed that two equal ranks can hide incomparable fields. E
 :ADDED: [2026-12-14 Mon 19:52]
 :END:
 Source 3a2a869b80f9e277aaa1b5001c865dba60ff0e9d. PDF 1504467b022d904ebb6421fe1e6446e16bb8595842fa4877dbf928ae8c725298. Pinned make update and check passed. Inspected seven rendered pages, headers and breaks. Verified protected template and disclosure in both places, license, metadata, labels, citations, inputs and links. No computational dependency. Portfolio check passed. Plan and audit 12 source files and zero findings. Absent mirror and clean applicable summary patch.
+
+Local v0.1.0 8398da24fd7beee3c968f28e49ef86502070d2cd. All 12 files matched, standalone pinned check and export verification passed. Summary 90d7f75. Zenodo concept 10.5281/zenodo.25219847 and only version 10.5281/zenodo.25219848, v0.1.0 dated 2026-12-15, verified via the record and versions API. Badge-only followup ce9f407 v0.1.1, verified, summary ac9c62c.

@@ -133,6 +133,10 @@
 - [2026-12-14 Mon 13:23] [[file:../C1584/index.org][C1584]] — Drafted and reviewed strand-deletion-images with all sharp levels, entry tests and successive quotients. Local draft 34cc9572f. Publication undecided.
 - [2026-12-14 Mon 15:26] [[file:../C1445/index.org][C1445]] — Closed per Tavis (2026-12-14): skewness-k3 (v0.1.3, d5dd269), skewness-distribution (v0.8.4, 968ab21), and skewness-peaks (v0.1.1, e7679ac) are all published and pushed; open item 1 (skewness-k3 priority & import audit) split to C1596.
 - [2026-12-14 Mon 19:41] [[file:../C1589/index.org][C1589]] — Combined strand-deletion-images ready locally, see release.org. Tavis handles public release.
+- [2026-12-14 Mon 19:58] [[file:../C1573/index.org][C1573]] — Proof and review recorded on the linked reports. No further task-owned checks pending.
+- [2026-12-14 Mon 19:58] [[file:../C1610/index.org][C1610]] — Proof and review recorded on the linked reports. No further task-owned checks pending.
+- [2026-12-14 Mon 19:58] [[file:../C1619/index.org][C1619]] — Proof and review recorded on the linked reports. No further task-owned checks pending.
+- [2026-12-14 Mon 19:58] [[file:../C1620/index.org][C1620]] — Proof and review recorded on the linked reports. No further task-owned checks pending.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

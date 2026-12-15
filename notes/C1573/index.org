@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1573
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants the success path from the two-support probe scheduled separately. Require a positive mathematical result before proceeding.
@@ -28,6 +28,10 @@
   Note: Run the comparison phase and bounded tt/ej2 only. Audit both the two-support proof and common field.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:58]
+  Note: Proof and review recorded on the linked reports. No further task-owned checks pending.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1573 — projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
 #+date: 2026-12-14
@@ -52,7 +56,7 @@ marks fixed and varies the specialization parameter.
 Both [[file:../C1572/probe.org][C1572 tests]] passed. Work under =notes/C1573/= only. Keep any paper decision
 and external contact separate.
 
-* STARTED projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
+* DONE projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
 :PROPERTIES:
 :ID: org:01a275c6-5ff1-755d-b09f-2f79314e18df
 :ADDED: [2026-12-14 Mon 11:17]
@@ -61,6 +65,9 @@ and external contact separate.
 - State "STARTED"       from "TODO" [2026-12-14 Mon 11:39] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:58] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Compare the joint claim with prior work, prove or delimit the general
@@ -68,6 +75,6 @@ result, obtain independent scrutiny and return a publication decision.
 Link the proof, comparison and review here.
 
 [[file:audit.org][Comparison and ledger]] · [[file:incidence.org][incidence]] · [[file:overlap.org][division fields]] · [[file:decision.org][review and proposed brief]].
-Check J-D before drafting. [[file:../C1578/index.org][Braid application]] · [[file:../C1580/index.org][Mestre follow-up]].
+[[file:tower-sources.org][J-D comparison]] · [[file:weighted-sources.org][J-F precedents]] · [[file:../C1620/index.org][local group theorem]]. [[file:../C1578/index.org][Braid application]] · [[file:../C1580/index.org][Mestre follow-up]].
 
 [[file:tolls.org][Full group and valuation tolls]] · [[file:../C1619/index.org][Paired division fields]] · [[file:paths.org][Weighted paths and the transvection criterion]] · [[file:../C1582/index.org][notation question]].

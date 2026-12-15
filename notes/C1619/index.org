@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1619
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1573 J-D. Tavis authorized focused publication preparation. Separate arithmetic readership from projective-nine-signs. Test varying ratios, audit precedents, then assemble one integrated paper if gates pass.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:44]
   Note: Test parity projections before drafting. Include the common-ratio theorem as a corollary.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:58]
+  Note: Proof and review recorded on the linked reports. No further task-owned checks pending.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@
 
 Private proof and review here. After the charter and comparison, papers/paired-division-fields and its release and catalogue entries. Cold reviews and verified local mirror before handoff.
 
-* STARTED paired-division-fields — classify full tower intersections for paired branch points, including incomparable fields
+* DONE paired-division-fields — classify full tower intersections for paired branch points, including incomparable fields
 :PROPERTIES:
 :ID: org:01a27795-cb1b-7609-96b4-5b385294ef35
 :ADDED: [2026-12-14 Mon 19:43]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:58] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

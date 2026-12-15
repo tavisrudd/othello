@@ -13,11 +13,3 @@ Keep the local classification independent of the global vanishing proof.
 
 Keep author questions separate · [[file:../C1556/index.org][C1556]] · [[file:../C1557/index.org][C1557]] · [[file:../C1558/index.org][C1558]] · [[file:../C1563/index.org][C1563]].
 See [[file:../main/sequence.org][the programme order]] for the independent stabilization reviews.
-
-* Independent geometry
-:PROPERTIES:
-:ID: org:01a275c7-746a-71e9-87fa-44302f8b4dbf
-:ADDED: [2026-12-14 Mon 11:18]
-:END:
-
-[[file:../C1573/index.org][C1573 · projective-nine-signs]] · test the weighted path bound and decide the [[file:../C1573/decision.org][division-field brief]].

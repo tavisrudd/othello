@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1621
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Follow the forward plan from C1577 Q1. Test whether nonzero leakage gives an independent contribution beyond transversal-leakage-cost and the exact Ehara–Haruna threshold.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277a3-c3d5-7466-947e-f1d93e80db17
+:ADDED: [2026-12-14 Mon 19:59]
+:END:
+#+title: C1621 — Audit the logical angle inequality at nonzero leakage against exact and approximate gate bounds
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277a3-c3d5-7466-947e-f1d8af96d15e
+:ADDED: [2026-12-14 Mon 19:59]
+:END:
+
+[[file:../C1577/angle-bridge.org][Proof A]] · [[file:../C1577/decision.org][Q1 attribution]] · [[file:../C1618/index.org][mean leakage]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277a3-c3d5-7466-947e-f1d711888eb2
+:ADDED: [2026-12-14 Mon 19:59]
+:END:
+
+Private proof and literature audit under notes/C1621/. No paper until the claim is separated from prior bounds.
+
+* TODO Audit the logical angle inequality at nonzero leakage against exact and approximate gate bounds
+:PROPERTIES:
+:ID: org:01a277a3-c3d5-7466-947e-f1d6c1637c37
+:ADDED: [2026-12-14 Mon 19:59]
+:END:
+
+Check the polar-factor and odd-distance cases against the source and related approximate Eastin–Knill results. Test sharpness near equality. Return a graded scope decision, preferring an integrated revision when readers coincide.

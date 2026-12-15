@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1610
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1601 packet 05.1. Private verification and scope check.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:58]
+  Note: Proof and review recorded on the linked reports. No further task-owned checks pending.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,13 +39,16 @@
 
 Private work in =notes/C1610/=. Preserve the original packet. No manuscript edits.
 
-* STARTED Check Hamming support design against projective-nine-signs
+* DONE Check Hamming support design against projective-nine-signs
 :PROPERTIES:
 :ID: org:01a27767-627c-71ad-8939-f8879da13e18
 :ADDED: [2026-12-14 Mon 18:53]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:58] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
