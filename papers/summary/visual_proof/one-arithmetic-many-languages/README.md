@@ -12,28 +12,29 @@ Could the apparent randomness of the primes be the visible consequence of a much
 
 <p>
 <a id="arithmetic-thumbnails" name="arithmetic-thumbnails"></a><a name="user-content-arithmetic-thumbnails"></a>
-<a href="#user-content-arithmetic-plate-1"><img src="pages/page-2.png" width="42" alt="Go to arithmetic plate 1"></a>
-<a href="#user-content-arithmetic-plate-2"><img src="pages/page-3.png" width="42" alt="Go to arithmetic plate 2"></a>
-<a href="#user-content-arithmetic-plate-3"><img src="pages/page-4.png" width="42" alt="Go to arithmetic plate 3"></a>
-<a href="#user-content-arithmetic-plate-4"><img src="pages/page-5.png" width="42" alt="Go to arithmetic plate 4"></a>
-<a href="#user-content-arithmetic-plate-5"><img src="pages/page-6.png" width="42" alt="Go to arithmetic plate 5"></a>
-<a href="#user-content-arithmetic-plate-6"><img src="pages/page-7.png" width="42" alt="Go to arithmetic plate 6"></a>
-<a href="#user-content-arithmetic-plate-7"><img src="pages/page-8.png" width="42" alt="Go to arithmetic plate 7"></a>
-<a href="#user-content-arithmetic-plate-8"><img src="pages/page-9.png" width="42" alt="Go to arithmetic plate 8"></a>
-<a href="#user-content-arithmetic-plate-9"><img src="pages/page-10.png" width="42" alt="Go to arithmetic plate 9"></a>
-<a href="#user-content-arithmetic-plate-10"><img src="pages/page-11.png" width="42" alt="Go to arithmetic plate 10"></a>
-<a href="#user-content-arithmetic-plate-11"><img src="pages/page-12.png" width="42" alt="Go to arithmetic plate 11"></a>
-<a href="#user-content-arithmetic-plate-12"><img src="pages/page-13.png" width="42" alt="Go to arithmetic plate 12"></a>
-<a href="#user-content-arithmetic-plate-13"><img src="pages/page-14.png" width="42" alt="Go to arithmetic plate 13"></a>
-<a href="#user-content-arithmetic-plate-14"><img src="pages/page-15.png" width="42" alt="Go to arithmetic plate 14"></a>
-<a href="#user-content-arithmetic-plate-15"><img src="pages/page-16.png" width="42" alt="Go to arithmetic plate 15"></a>
-<a href="#user-content-arithmetic-plate-16"><img src="pages/page-17.png" width="42" alt="Go to arithmetic plate 16"></a>
-<a href="#user-content-arithmetic-plate-17"><img src="pages/page-18.png" width="42" alt="Go to arithmetic plate 17"></a>
-<a href="#user-content-arithmetic-plate-18"><img src="pages/page-19.png" width="42" alt="Go to arithmetic plate 18"></a>
+<a href="#user-content-arithmetic-plate-1"><img src="pages/page-2.png" width="40" alt="Go to arithmetic plate 1"></a>
+<a href="#user-content-arithmetic-plate-2"><img src="pages/page-3.png" width="40" alt="Go to arithmetic plate 2"></a>
+<a href="#user-content-arithmetic-plate-3"><img src="pages/page-4.png" width="40" alt="Go to arithmetic plate 3"></a>
+<a href="#user-content-arithmetic-plate-4"><img src="pages/page-5.png" width="40" alt="Go to arithmetic plate 4"></a>
+<a href="#user-content-arithmetic-plate-5"><img src="pages/page-6.png" width="40" alt="Go to arithmetic plate 5"></a>
+<a href="#user-content-arithmetic-plate-6"><img src="pages/page-7.png" width="40" alt="Go to arithmetic plate 6"></a>
+<a href="#user-content-arithmetic-plate-7"><img src="pages/page-8.png" width="40" alt="Go to arithmetic plate 7"></a>
+<a href="#user-content-arithmetic-plate-8"><img src="pages/page-9.png" width="40" alt="Go to arithmetic plate 8"></a>
+<a href="#user-content-arithmetic-plate-9"><img src="pages/page-10.png" width="40" alt="Go to arithmetic plate 9"></a>
+<a href="#user-content-arithmetic-plate-10"><img src="pages/page-11.png" width="40" alt="Go to arithmetic plate 10"></a>
+<a href="#user-content-arithmetic-plate-11"><img src="pages/page-12.png" width="40" alt="Go to arithmetic plate 11"></a>
+<a href="#user-content-arithmetic-plate-12"><img src="pages/page-13.png" width="40" alt="Go to arithmetic plate 12"></a>
+<a href="#user-content-arithmetic-plate-13"><img src="pages/page-14.png" width="40" alt="Go to arithmetic plate 13"></a>
+<a href="#user-content-arithmetic-plate-14"><img src="pages/page-15.png" width="40" alt="Go to arithmetic plate 14"></a>
+<a href="#user-content-arithmetic-plate-15"><img src="pages/page-16.png" width="40" alt="Go to arithmetic plate 15"></a>
+<a href="#user-content-arithmetic-plate-16"><img src="pages/page-17.png" width="40" alt="Go to arithmetic plate 16"></a>
+<a href="#user-content-arithmetic-plate-17"><img src="pages/page-18.png" width="40" alt="Go to arithmetic plate 17"></a>
+<a href="#user-content-arithmetic-plate-18"><img src="pages/page-19.png" width="40" alt="Go to arithmetic plate 18"></a>
+<a href="#user-content-arithmetic-plate-19"><img src="pages/page-20.png" width="40" alt="Go to arithmetic plate 19"></a>
 </p>
 
 <details>
-<summary><strong>Show or hide all 18 plates</strong></summary>
+<summary><strong>Show or hide all 19 plates</strong></summary>
 
 <a id="arithmetic-plate-1" name="arithmetic-plate-1"></a><a name="user-content-arithmetic-plate-1"></a>[↑ Thumbnails](#user-content-arithmetic-thumbnails)
 
@@ -106,5 +107,9 @@ Could the apparent randomness of the primes be the visible consequence of a much
 <a id="arithmetic-plate-18" name="arithmetic-plate-18"></a><a name="user-content-arithmetic-plate-18"></a>[↑ Thumbnails](#user-content-arithmetic-thumbnails)
 
 [![Plate 18. Two spectra show how avoiding one ratio forces another.](pages/page-19.png)](guide.pdf)
+
+<a id="arithmetic-plate-19" name="arithmetic-plate-19"></a><a name="user-content-arithmetic-plate-19"></a>[↑ Thumbnails](#user-content-arithmetic-thumbnails)
+
+[![Plate 19. How this research was done. These projects were developed with extensive assistance from OpenAI Codex and Anthropic Claude. Under the author's direction, the systems assisted with proof exploration, literature research, exact computation, verification, and manuscript drafting and revision. The author checked the resulting arguments, computations, code, and cited sources, reviewed and edited all AI-assisted material, and assumes responsibility for all content.](pages/page-20.png)](guide.pdf)
 
 </details>
