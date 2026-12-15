@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1613
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 05.4. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-6502-7293-8463-57331f10edc3
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1613 — Separate promised reconstruction from quantum verification
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-6502-7293-8463-57327c68a8cc
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/05-local-global/RESEARCH-LEADS.md][Source 05.4]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-6502-7293-8463-573163f5fe42
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1613/=. Preserve the original packet. No manuscript edits.
+
+* TODO Separate promised reconstruction from quantum verification
+:PROPERTIES:
+:ID: org:01a27767-6502-7293-8463-5730b620d689
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Specify the oracle and promise for a leakage certificate. Test whether the projective-block-recovery separation transfers with a reduction or requires a new adversary. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

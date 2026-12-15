@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1603
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 02. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-5cb3-729e-8e48-29b45659807d
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1603 — Test the normal filtration against discrete updates and the MDS–CSS group
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-5cb3-729e-8e48-29b37c85dfc8
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/02-classification/classification.tex][Source 02]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-5cb3-729e-8e48-29b29f4ba077
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1603/=. Preserve the original packet. No manuscript edits.
+
+* TODO Test the normal filtration against discrete updates and the MDS–CSS group
+:PROPERTIES:
+:ID: org:01a27767-5cb3-729e-8e48-29b1e9adf1b3
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Check continuous attainment, pseudometric degeneracy and all group imports. For finite updates keep supremum and threshold attainment separate. Compare with C1599 and css-local-equivalence. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

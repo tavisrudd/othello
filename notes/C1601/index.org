@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1601
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested full import, map and cards before further proof work.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27766-80de-76d3-8044-2362a4e2c67b
+:ADDED: [2026-12-14 Mon 18:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 18:52]
+  Note: Archive byte-faithfully and route all sections before EV assessment.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1601 — Import and route the research-session packet across the portfolio
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27766-80de-76d3-8044-23613486eb23
+:ADDED: [2026-12-14 Mon 18:52]
+:END:
+
+[[file:map.org][Full import, reading map and claim owners]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27766-80de-76d3-8044-2360349d7c6e
+:ADDED: [2026-12-14 Mon 18:52]
+:END:
+
+Preserve the complete supplied ZIP and every member under =notes/C1601/=. Private archive only.
+
+* STARTED Import and route the research-session packet across the portfolio
+:PROPERTIES:
+:ID: org:01a27766-80de-76d3-8044-235f6ecd778a
+:ADDED: [2026-12-14 Mon 18:52]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 18:54] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Check all hashes, route every section, then assess the value of the next probes.

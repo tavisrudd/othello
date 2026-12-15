@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1606
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 04a. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-5f33-7271-8a0b-2582052f43a2
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1606 — Test whether conference moments change an optimized logical barrier
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-5f33-7271-8a0b-25811f4571fd
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][Source 04a]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-5f33-7271-8a0b-2580d369ae8f
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1606/=. Preserve the original packet. No manuscript edits.
+
+* TODO Test whether conference moments change an optimized logical barrier
+:PROPERTIES:
+:ID: org:01a27767-5f33-7271-8a0b-257f05518b63
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Audit the quartic and sixth-order identities, SOS extrema, A5 versus S6, and 120-site CSS existence. Seek a constrained endpoint detecting the cubic away from its zero set. No claim from formal symmetry alone. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

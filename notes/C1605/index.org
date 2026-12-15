@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1605
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 03b. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-5e3f-7193-9c43-a7f41529b12d
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1605 — Check biased marginal and diagonal winding certificates
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-5e3f-7193-9c43-a7f314031116
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/03-quantitative-certificates/certificates.tex][Source 03b]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-5e3f-7193-9c43-a7f216efb635
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1605/=. Preserve the original packet. No manuscript edits.
+
+* TODO Check biased marginal and diagonal winding certificates
+:PROPERTIES:
+:ID: org:01a27767-5e3f-7193-9c43-a7f13fd5821b
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Check the filtered examples, path and endpoint conditions, projector graph and resistance estimate. Separate average, worst-input and simultaneous statements. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

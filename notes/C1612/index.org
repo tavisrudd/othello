@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1612
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 05.3. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-6429-76cb-b924-cb252e11927d
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1612 — Separate membership from congruence closure in the portfolio
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-6429-76cb-b924-cb24449924c1
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/05-local-global/RESEARCH-LEADS.md][Source 05.3]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-6429-76cb-b924-cb234a53f292
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1612/=. Preserve the original packet. No manuscript edits.
+
+* TODO Separate membership from congruence closure in the portfolio
+:PROPERTIES:
+:ID: org:01a27767-6429-76cb-b924-cb2225d33c02
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Map the two monodromy examples to the actual observations and their closure. Require a new criterion beyond the existing counterexample before expanding. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

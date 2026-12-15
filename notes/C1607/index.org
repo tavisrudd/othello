@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1607
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 04b. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-6006-706a-b549-b06a4603b782
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1607 — Verify positive cubature for shorter exact spectral realizations
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-6006-706a-b549-b069b3a545e4
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][Source 04b]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-6006-706a-b549-b06836d41ced
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1607/=. Preserve the original packet. No manuscript edits.
+
+* TODO Verify positive cubature for shorter exact spectral realizations
+:PROPERTIES:
+:ID: org:01a27767-6006-706a-b549-b0679ffda7f6
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Check slice-wise support reduction, label code parameters and distance at N+O(d log(eN/d)). Prove full characteristic-function preservation. Separate existence from efficient preparation. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

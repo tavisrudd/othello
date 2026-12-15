@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1608
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 04c. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-60df-7680-a978-87890f7671c0
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1608 — Check collision ambiguity and composition of compressed moments
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-60df-7680-a978-8788e873d33b
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][Source 04c]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-60df-7680-a978-8787c4333edc
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1608/=. Preserve the original packet. No manuscript edits.
+
+* TODO Check collision ambiguity and composition of compressed moments
+:PROPERTIES:
+:ID: org:01a27767-60df-7680-a978-8786f6c17685
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Verify the homometric examples, collision ensembles, Bell counterexample and tensor-series rule. Identify precisely which matrix data suffice beyond scalar survival. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

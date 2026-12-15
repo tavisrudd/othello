@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1614
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 05.5. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-65cd-7698-a374-79c16167faf8
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1614 — Test the zero-budget private simulation and reconstruction identity
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-65cd-7698-a374-79c0aa5bd93d
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/05-local-global/RESEARCH-LEADS.md][Source 05.5]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-65cd-7698-a374-79bf44db4ac4
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1614/=. Preserve the original packet. No manuscript edits.
+
+* TODO Test the zero-budget private simulation and reconstruction identity
+:PROPERTIES:
+:ID: org:01a27767-65cd-7698-a374-79be85e44b5b
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Check privacy adjacency and allowed simulators against private-multisampling. Check the count symmetrization and ordered-reconstruction constants. Isolate the first positive-budget crossover regime. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1604
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 03. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-5d79-738f-bdf4-8b9b5ddab0a1
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1604 — Audit fourth and sixth moments for correlated and concatenated codes
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-5d79-738f-bdf4-8b9ac166d6ef
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/03-quantitative-certificates/certificates.tex][Source 03]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-5d79-738f-bdf4-8b99367795b2
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1604/=. Preserve the original packet. No manuscript edits.
+
+* TODO Audit fourth and sixth moments for correlated and concatenated codes
+:PROPERTIES:
+:ID: org:01a27767-5d79-738f-bdf4-8b98f596bd63
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Check the logarithm assumptions, center, ranks, constants and concatenation distances. Identify families beyond limited-independence-leakage and transversal-survival. Include 04 sixth-moment bound. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

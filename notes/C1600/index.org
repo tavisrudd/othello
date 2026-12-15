@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1600
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested triage of research-session-packet.zip. The transport layers suggest a discrete theorem alongside C1599.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27765-1e44-744e-b79d-f87c5dc5f8d1
+:ADDED: [2026-12-14 Mon 18:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 18:51]
+  Note: Check discharge via Choi-basis couplings.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1600 — Check the packet transport argument and exact cumulative leakage for discrete gates
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27765-1e44-744e-b79d-f87b3951ca14
+:ADDED: [2026-12-14 Mon 18:50]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][Source 01a]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27765-1e44-744e-b79d-f87ac505bfaa
+:ADDED: [2026-12-14 Mon 18:50]
+:END:
+
+Private work in =notes/C1600/=. Preserve the original packet. No manuscript edits.
+
+* STARTED Check the packet transport argument and exact cumulative leakage for discrete gates
+:PROPERTIES:
+:ID: org:01a27765-1e44-744e-b79d-f879230f311d
+:ADDED: [2026-12-14 Mon 18:50]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 18:54] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Check the local-current theorem for a transported input. Compare the discrete layer and Pauli coupling argument with C1599, including arbitrary schedules and the traversal literature. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

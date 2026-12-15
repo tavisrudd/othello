@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1611
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1601 packet 05.2. Private verification and scope check.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27767-6356-7101-af95-e62a94c82963
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+#+title: C1611 — Select a concrete overlap complex for quantitative gluing
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27767-6356-7101-af95-e629b6f06fc8
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+[[file:../C1601/map.org][Packet map]] · [[file:../C1601/research-session-packet/05-local-global/RESEARCH-LEADS.md][Source 05.2]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27767-6356-7101-af95-e628a2d6a90f
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Private work in =notes/C1611/=. Preserve the original packet. No manuscript edits.
+
+* TODO Select a concrete overlap complex for quantitative gluing
+:PROPERTIES:
+:ID: org:01a27767-6356-7101-af95-e627744b62fd
+:ADDED: [2026-12-14 Mon 18:53]
+:END:
+
+Compare the five proposed sources. Identify an explicit transition group, holonomy obstruction and defect inequality that would transfer. Record the first falsifier. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.

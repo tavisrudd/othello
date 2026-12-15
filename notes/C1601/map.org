@@ -1,0 +1,89 @@
+#+title: Research session packet · entry points and claim owners
+#+date: 2026-12-14
+
+* Source and limits
+:PROPERTIES:
+:ID: org:01a27768-2627-7249-841c-4683aca095aa
+:ADDED: [2026-12-14 Mon 18:54]
+:END:
+The [[file:research-session-packet.zip][original ZIP]] and [[file:research-session-packet/START-HERE.md][readable tree]] are frozen at
+=97ce89c9a97c986257e319e629ff8a652bf0b60c=. ZIP SHA-256
+=1c2c79b3dacdd80c5d6e6f1e755a7c2ae4231f342e6da4dd061e3bfcfa1d49b2=.
+85 entries, 2,637,250 expanded bytes. All CRCs pass. All 84 listed
+members match the [[file:research-session-packet/MANIFEST.json][manifest]] in length and SHA-256. The 85th is
+the manifest itself. All 85 Git blobs were compared with the committed ZIP.
+No archive code executed. These checks establish byte integrity only.
+
+Read the [[file:research-session-packet/SESSION-SYNTHESIS.md][session synthesis]] and [[file:research-session-packet/SOURCES.md][source boundary]].
+These are supplied working arguments and internal reviews. No new author
+assignment, public release, verification result or priority claim follows
+from importing them. Work in the receiving card, leaving the archive fixed.
+Use the source and review in the same top-level numbered directory.
+The 10 companion files under 02 duplicate 01 byte for byte. All 18 files
+under 03/prior-classification duplicate 02, including its companion.
+They are retained for reproducibility and are not extra results.
+
+* Reading map
+:PROPERTIES:
+:ID: org:01a27768-2627-7249-841c-46822addd5aa
+:ADDED: [2026-12-14 Mon 18:54]
+:END:
+- 01 · transport, action and realization  [[file:research-session-packet/01-leakage-costs/manuscript.pdf][PDF]] · [[file:research-session-packet/01-leakage-costs/README.md][instructions]] · [[file:research-session-packet/01-leakage-costs/REVIEW.md][review]] · [[file:research-session-packet/01-leakage-costs/verify.py][checks]] · [[file:research-session-packet/01-leakage-costs/verification-results.txt][recorded output]]
+- 02 · gate profiles and classification  [[file:research-session-packet/02-classification/classification.pdf][PDF]] · [[file:research-session-packet/02-classification/README.md][instructions]] · [[file:research-session-packet/02-classification/REVIEW.md][review]] · [[file:research-session-packet/02-classification/verify.py][checks]] · [[file:research-session-packet/02-classification/verification-results.txt][recorded output]]
+- 03 · correlated codes and diagonal paths  [[file:research-session-packet/03-quantitative-certificates/certificates.pdf][PDF]] · [[file:research-session-packet/03-quantitative-certificates/README.md][instructions]] · [[file:research-session-packet/03-quantitative-certificates/REVIEW.md][review]] · [[file:research-session-packet/03-quantitative-certificates/verify.py][checks]] · [[file:research-session-packet/03-quantitative-certificates/verification-results.txt][recorded output]]
+- 04 · constructions and obstructions  [[file:research-session-packet/04-cross-field-bridges/cross-field-bridges.pdf][PDF]] · [[file:research-session-packet/04-cross-field-bridges/README.md][instructions]] · [[file:research-session-packet/04-cross-field-bridges/REVIEW.md][review]] · [[file:research-session-packet/04-cross-field-bridges/verify.py][checks]] · [[file:research-session-packet/04-cross-field-bridges/results.json][recorded output]]
+- 01 also has [[file:research-session-packet/01-leakage-costs/verify_transport.py][transport checks]] and [[file:research-session-packet/01-leakage-costs/transport-results.txt][recorded results]].
+- 05 · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][five proposals]], with no standalone verification package.
+- [[file:research-session-packet/source-snapshots/][19 input snapshots]] cover portfolio abstracts and threads, AME,
+  arrays, limited independence, MDS–CSS, attention, phasors, recovery
+  and noise. Treat these as context. Compare to pinned authoritative
+  sources before relying on a statement. [[file:research-session-packet/verify_packet.py][Supplied archive checker]].
+
+* Assignment by claim
+:PROPERTIES:
+:ID: org:01a27768-2627-7249-841c-4681a1803bbb
+:ADDED: [2026-12-14 Mon 18:54]
+:END:
+- [[file:../C1600/index.org][C1600]] · [[file:research-session-packet/01-leakage-costs/manuscript.tex][01a]] · Check the packet transport argument and exact cumulative leakage for discrete gates
+  Check the local-current theorem for a transported input. Compare the discrete layer and Pauli coupling argument with C1599, including arbitrary schedules and the traversal literature.
+- [[file:../C1602/index.org][C1602]] · [[file:research-session-packet/01-leakage-costs/manuscript.tex][01]] · Check sharp static leakage costs and the two-lattice realization
+  Verify the exact spectral converse, parity laws, distance witness and uniform Markov-polynomial asymptotic. Keep peak and time mean separate. Use 04 cubature only after the converse passes.
+- [[file:../C1603/index.org][C1603]] · [[file:research-session-packet/02-classification/classification.tex][02]] · Test the normal filtration against discrete updates and the MDS–CSS group
+  Check continuous attainment, pseudometric degeneracy and all group imports. For finite updates keep supremum and threshold attainment separate. Compare with C1599 and css-local-equivalence.
+- [[file:../C1604/index.org][C1604]] · [[file:research-session-packet/03-quantitative-certificates/certificates.tex][03]] · Audit fourth and sixth moments for correlated and concatenated codes
+  Check the logarithm assumptions, center, ranks, constants and concatenation distances. Identify families beyond limited-independence-leakage and transversal-survival. Include 04 sixth-moment bound.
+- [[file:../C1605/index.org][C1605]] · [[file:research-session-packet/03-quantitative-certificates/certificates.tex][03b]] · Check biased marginal and diagonal winding certificates
+  Check the filtered examples, path and endpoint conditions, projector graph and resistance estimate. Separate average, worst-input and simultaneous statements.
+- [[file:../C1606/index.org][C1606]] · [[file:research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][04a]] · Test whether conference moments change an optimized logical barrier
+  Audit the quartic and sixth-order identities, SOS extrema, A5 versus S6, and 120-site CSS existence. Seek a constrained endpoint detecting the cubic away from its zero set. No claim from formal symmetry alone.
+- [[file:../C1607/index.org][C1607]] · [[file:research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][04b]] · Verify positive cubature for shorter exact spectral realizations
+  Check slice-wise support reduction, label code parameters and distance at N+O(d log(eN/d)). Prove full characteristic-function preservation. Separate existence from efficient preparation.
+- [[file:../C1608/index.org][C1608]] · [[file:research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][04c]] · Check collision ambiguity and composition of compressed moments
+  Verify the homometric examples, collision ensembles, Bell counterexample and tensor-series rule. Identify precisely which matrix data suffice beyond scalar survival.
+- [[file:../C1609/index.org][C1609]] · [[file:research-session-packet/04-cross-field-bridges/cross-field-bridges.tex][04d]] · Assess stochastic leakage landscapes and the symmetry obstruction
+  Check the Morse–Bott Hessian, fiber weights and possible hidden components. Distinguish a conditional five-dimensional junction from dynamics of actual codes.
+- [[file:../C1610/index.org][C1610]] · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][05.1]] · Check Hamming support design against projective-nine-signs
+  Compare the four-product construction with every admissible mark and independence condition. Derive the proposed degree and genus or isolate the first failure. Coordinate with C1573.
+- [[file:../C1611/index.org][C1611]] · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][05.2]] · Select a concrete overlap complex for quantitative gluing
+  Compare the five proposed sources. Identify an explicit transition group, holonomy obstruction and defect inequality that would transfer. Record the first falsifier.
+- [[file:../C1612/index.org][C1612]] · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][05.3]] · Separate membership from congruence closure in the portfolio
+  Map the two monodromy examples to the actual observations and their closure. Require a new criterion beyond the existing counterexample before expanding.
+- [[file:../C1613/index.org][C1613]] · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][05.4]] · Separate promised reconstruction from quantum verification
+  Specify the oracle and promise for a leakage certificate. Test whether the projective-block-recovery separation transfers with a reduction or requires a new adversary.
+- [[file:../C1614/index.org][C1614]] · [[file:research-session-packet/05-local-global/RESEARCH-LEADS.md][05.5]] · Test the zero-budget private simulation and reconstruction identity
+  Check privacy adjacency and allowed simulators against private-multisampling. Check the count symmetrization and ordered-reconstruction constants. Isolate the first positive-budget crossover regime.
+
+* Interfaces
+:PROPERTIES:
+:ID: org:01a27768-2627-7249-841c-4680a027f969
+:ADDED: [2026-12-14 Mon 18:54]
+:END:
+- [[file:../C1599/index.org][C1599]] concerns the minimum over test times of best-input survival.
+  C1600 concerns a sum of leakage probabilities. C1603 imports the
+  packet's continuous profiles. Finite attainment is a separate question.
+- C1602 needs C1607 only for the shorter construction. C1604 owns the
+  general sixth-moment inequality in 04. C1606 owns its concrete modes.
+  C1608 covers both the phasor and compositional-recovery sections.
+- C1610 checks the specialization corollary. [[file:../C1573/index.org][C1573]] treats moving
+  families and monodromy. C1613 should compare with [[file:../C1587/proof.org][C1587]] before
+  transferring a classical oracle model.
