@@ -1,0 +1,156 @@
+#+title: Portfolio Commercial and Patent/IP Review
+#+date: 2026-12-14
+
+* Scope and disclaimer
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e20ae51c3d72
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+Owning card: [[file:C1637/index.org][C1637]] (retroactive `main` card).
+Portfolio baseline: [[file:work-summary-results-snapshot.md][work-summary-results-snapshot.md]] (75 preprints including companions as of 2026-12-14), [[file:../papers/summary/README.md][papers/summary/README.md]], and [[file:../papers/summary/ABSTRACTS.md][papers/summary/ABSTRACTS.md]].
+
+/Not legal advice./ This is a technical and commercial IP triage by a non-attorney. It is not a patentability, freedom-to-operate (FTO), or legal opinion; confirm grace-period eligibility, prior art, and claim strategy with patent counsel before filing or relying on any date below.
+
+* Prior commercial and IP notes (cross-links)
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e2094fb98608
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+Earlier commercial, patent, and licensing work focused primarily on Ergodis and the August–September 2026 vertical landscape. This report extends that assessment across the full 75-preprint portfolio as of December 2026.
+
+| Note | Date | Scope & key takeaway |
+|---|---|---|
+| [[file:2026-08-29-ergodis-commercialization-analysis-memo.md][2026-08-29-ergodis-commercialization-analysis-memo.md]] | 2026-08-29 | Licensing model (AGPL-3.0 + commercial dual license, CLA, word-mark, no BSL/SSPL), 5-tier partition, and release sequencing for Ergodis. |
+| [[file:2026-08-29-c998-patent-landscape.md][2026-08-29-c998-patent-landscape.md]] | 2026-08-29 | Per-vertical patent survey (52 patent docs): quantum vertical patent-empty (closest: US 2025/0190837 A1); storage medium FTO risk (US 10,187,088 helper-set selection). |
+| [[file:2026-08-29-c998-native-backend-patent-rescope.md][2026-08-29-c998-native-backend-patent-rescope.md]] | 2026-08-29 | Native CSS-distance backend re-scope against Dumer–Kovalev–Pryadko / `dist_m4ri`; narrows candidate residue to syndrome-driven branching + projected completion filter (requires reading `src/dist_m4ri.c` first). |
+| [[file:2026-08-29-c998-ergodis-partition-design.md][2026-08-29-c998-ergodis-partition-design.md]] | 2026-08-29 | Five-tier public/private module boundary (`ergodis` public core vs. private `symmetry`, `qec`, `storage`, `bench`) with zero public-to-private edges. |
+| [[file:2026-08-29-ergodis-certificate-prior-art-veripb.md][2026-08-29-ergodis-certificate-prior-art-veripb.md]] | 2026-08-29 | Prior-art check on separating certificates and orbit-cover dominance (Smetsers–Moerman–Jansen, Kupferman–Lavee–Sickert, VeriPB, PAPILO): do not file on certified compiler alone. |
+| [[file:2026-08-28-ergodis-ldpc-quantum-angle.md][2026-08-28-ergodis-ldpc-quantum-angle.md]] | 2026-08-28 | Quantum LDPC exact distance verification positioning and market framing for Ergodis. |
+| [[file:2026-08-29-c985-ergodis-portfolio-theorem-import-workplan.md][2026-08-29-c985-ergodis-portfolio-theorem-import-workplan.md]] | 2026-08-29 | Execution order for importing portfolio theorems into Ergodis engines. |
+| [[file:2026-09-04-ergodis-commercial-evolve-brainstorm.md][2026-09-04-ergodis-commercial-evolve-brainstorm.md]] | 2026-09-04 | Archived brainstorm on Ergodis as a compiler/control-plane for repeated structured optimization (AI infrastructure recovery & orchestration); superseded where noted by C1091. |
+| [[file:2026-09-07-c1091-core-semantic-contracts.md][2026-09-07-c1091-core-semantic-contracts.md]] | 2026-09-07 | Companion review and semantic-contract grounding for the Sept 4 commercial brainstorm. |
+| [[file:2026-09-08-c1130-private-module-legal-notice.md][2026-09-08-c1130-private-module-legal-notice.md]] | 2026-09-08 | Proprietary legal notice embedded in private Ergodis execution providers and draft recipient-license terms for counsel review. |
+| [[file:C1569/ev.org][C1569/ev.org]] | 2026-12-14 | Portfolio-wide EV ranking across mathematical bridges, open questions, and collaborator targets. |
+
+* Disclosure and patentability reality check
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e20873ea1308
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+1. *Public-disclosure bar (already triggered for most preprints):*
+   - *EPO, China, and other absolute-novelty jurisdictions:* Public GitHub repositories and Zenodo deposits (July–December 2026) already bar patenting the disclosed theorems/methods as published. Worldwide patentability remains open only for *undisclosed* engineering embodiments, hardware/compiler architectures, finite-sample extensions, or private software (`ergodis-private` / `ergodis-evolve`).
+   - *US (35 U.S.C. § 102(b)(1)), Canada, Japan, Australia:* 1-year inventor grace period from first public disclosure. Key US provisional filing cliffs (arithmetic from first Zenodo deposit dates):
+     | Earliest deposit | US 1-year cliff | Preprints |
+     |---|---|---|
+     | 2026-07-29 | 2027-07-29 | `ame_lu`, `high_weight_grs_cosets` |
+     | 2026-08-03 | 2027-08-03 | `mds_css_transversal_groups` |
+     | 2026-08-22 | 2027-08-22 | `compositional-recovery` |
+     | 2026-09-08 | 2027-09-08 | `clebsch-cubic-phase` |
+     | 2026-12-13 | 2027-12-13 | `attention-subset-cost`, `private-multisampling`, `ordered-reconstruction`, `phasor-moments`, `phasor-recurrences`, `radial-moment-inversion`, `weighted-sphere-moments`, `balanced-trace-decoding` |
+     | 2026-12-14 / 15 | 2027-12-14 / 15 | `surviving-block-loss`, `surviving-multiple-losses`, `projective-block-recovery`, `transversal-survival`, `limited-independence-leakage`, `css-local-equivalence`, `transversal-leakage-cost` |
+2. *Subject-matter eligibility (35 U.S.C. § 101 / Alice):* Pure mathematical theorems, bounds, and formulas are not patentable. Claims must be anchored to a concrete technological improvement (compiler pass, pulse/Hamiltonian controller, KV-cache eviction kernel, DP sampler, coded-storage/network optimizer, DSP receiver, or exact solver engine).
+3. *Detectability:* Backend algorithms are hard to police; patents have the highest leverage when observable in hardware, QEC circuits, shipped weights/inference kernels, network/storage protocols, or public standards.
+
+* Tier 1 — Highest commercial and patentable-embodiment potential
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e207b94a4241
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+** 1. QEC compiler, gate verification, and leakage-optimal pulse control
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e2069043f83f
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Portfolio cluster:* `ame_lu`, `css-local-equivalence`, `mds_css_transversal_groups`, `clebsch-cubic-phase`, `transversal-leakage-cost`, `transversal-survival`, `limited-independence-leakage`, `local-circuit-traversal`.
+- *Patentable / commercial embodiments:*
+  1. *QEC equivalence & transversal-gate compiler pass:* Cubic-time `O(m³ + log q)` canonicalizer and single-site Clifford synthesizer (`css-local-equivalence`, `ame_lu`, `mds_css_transversal_groups`) to verify local-unitary equivalence and enumerate exact transversal logical gates automatically.
+  2. *Leakage-optimal transversal pulse/Hamiltonian scheduler:* Control-stack optimizer hitting the sharp mean/peak leakage Pareto frontier (`transversal-leakage-cost`) and selecting discrete LDPC update schedules that avoid exponential survival collapse (`transversal-survival`, `limited-independence-leakage`).
+  3. *Qudit magic-state factory:* Direct preparation of `[[14,6,2]]₇` and `[[22,10,2]]₁₁` cubic-phase magic states (`clebsch-cubic-phase`) beating independent distillation overhead (`< 16.1` vs `36–54` raw inputs) for trapped-ion, neutral-atom, or photonic qudit processors.
+- *Strategic context:* Aligns with [[file:2026-08-29-c998-patent-landscape.md][C998's finding]] that the quantum code-distance/verification patent landscape is comparatively open.
+- *Target buyers / partners:* Quantinuum, IBM Quantum, Google Quantum AI, QuEra, PsiQuantum, Riverlane, IonQ, Photonic, Alice & Bob.
+- *Filing priority:* Highest. Review with counsel before June 2027 (ahead of the `ame_lu` Jul 29, 2027 US cliff) to decide whether to bundle 1–2 focused US provisionals around concrete compiler/controller/circuit embodiments.
+
+** 2. LLM inference — streaming softmax attention and KV-cache eviction
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e20574a0050a
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Portfolio cluster:* `attention-subset-cost`.
+- *Patentable / commercial embodiment:* Long-context LLM serving KV-cache compression/eviction kernel maintaining moment-matched key–value subsets with uniform query-ball error guarantees, and using *key–value tying* (or value-from-key coupling) to eliminate the streaming-vs-offline support gap.
+- *Target buyers / partners:* NVIDIA, hyperscalers, frontier AI labs, inference chipmakers (Cerebras, Groq), serving stacks (vLLM, SGLang, TensorRT-LLM).
+- *IP risk:* Very crowded prior art (StreamingLLM, H2O, SnapKV, MLA). Patentability depends on narrow, benchmarked kernel/architecture claims rather than the abstract bound. US cliff: 2027-12-13.
+
+** 3. Differentially private synthetic-data and telemetry engine
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e204c46172ae
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Portfolio cluster:* `private-multisampling`, `ordered-reconstruction`.
+- *Patentable / commercial embodiment:* Adaptive DP synthetic-data sampler dynamically selecting ball (`ratio = 1`) vs. multi-shell (`ratio > 1`) local perturbation kernels from the sample-to-release ratio to minimize joint total-variation error under whole-input privacy, paired with TV-minimax count-partition reconstruction for unimodal/binomial telemetry.
+- *Target buyers / partners:* Data clean rooms and DP platforms (Snowflake, Databricks, Tumult Analytics, NVIDIA/Gretel, Apple/Google telemetry, healthcare/finance analytics).
+- *IP note:* Clean § 101 technical improvement; lower infringement detectability if deployed server-side only. US cliff: 2027-12-13.
+
+* Tier 2 — Solid niche infrastructure, sensing, and solver assets
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e2032bc855da
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+** 4. Fault-tolerant cloud storage and resilient network provisioning
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e2029f3c8250
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Portfolio cluster:* `surviving-block-loss`, `surviving-multiple-losses`, `compositional-recovery`, `projective-block-recovery`, `high_weight_grs_cosets`.
+- *Commercial embodiments:*
+  - Exact FPT minimum-cost placement/procurement optimizer for multi-rack/multi-AZ erasure-coded storage surviving up to `k` simultaneous block/zone failures (`surviving-block-loss`, `surviving-multiple-losses`).
+  - Hierarchical repair-locality verifier (`compositional-recovery`) and two-batch adaptive coded-read protocol cutting probes from `O(U²)` to `O(U)` (`projective-block-recovery`).
+- *FTO caution:* [[file:2026-08-29-c998-patent-landscape.md][C998]] flagged storage helper-set selection as *medium FTO risk* (US 10,187,088, UC Regents, granted 2019) — the one vertical requiring paid FTO review before commercial productization.
+
+** 5. Non-coherent RF / radar / optical signal recovery (phase-less moments)
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e201b25e98c3
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Portfolio cluster:* `radial-moment-inversion`, `phasor-moments`, `weighted-sphere-moments`, `balanced-trace-decoding`.
+- *Commercial embodiment:* Phase-less receiver/DSP pipeline separating multipath scatterer amplitudes from unknown anisotropic Gaussian noise via exact `n + 3` radial moments (`2 ≤ n ≤ 7`), backed by fast `Õ((n+M)M log(2B))` exact moment/gradient evaluation.
+- *Worldwide IP upside:* Because `radial-moment-inversion` assumes exact moments, developing a *finite-sample noise-robust estimator* creates undisclosed IP eligible worldwide (including EPO/CN) and clears § 101 cleanly as a DSP/receiver pipeline.
+
+** 6. Ergodis (`ergodis-private` / `ergodis-evolve`)
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e200be7c953d
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- *Commercial posture:* Best protected via *trade secret + AGPL-3.0 / commercial dual licensing* (as already structured in [[file:2026-08-29-ergodis-commercialization-analysis-memo.md][2026-08-29-ergodis-commercialization-analysis-memo.md]] and [[file:2026-09-08-c1130-private-module-legal-notice.md][C1130]]). Because `ergodis-private` and `ergodis-evolve` remain unpublished, full global IP optionality is preserved.
+
+* Tier 3 — Pure math (prestige and credibility, not patentable IP)
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e1ffea585eb9
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+- Algebraic geometry and Hodge theory (`cubic-*`, `blown-up-theta-lattice`, `discrepancy-one-flips`, `cm-divisor-threshold`, `elliptic-integral-hodge`, `hodge-atom-marker-ledger`).
+- Arithmetic geometry and Griffiths/Selmer (`sym5-*`, `sym3-*`, `optimal-selmer-fields`, `projective-nine-signs`, `paired-division-fields`, `frobenius-avoidance`).
+- Feynman integrals, monodromy, skewness K3 periods, Kuramoto metastability, and finite-geometry arcs/caps/rigidity (`sunset-*`, `strand-deletion-images`, `transvection-paths`, `skewness-*`, `conference-noise-metastability`, `arcs_*`, `secant_*`, `continuation-*`, `m0n-*`, `clebsch-rigidity/factorization/passages`, `q13-passant-code`, `symplectic-graph-reconstruction`, `punctured-conic-reconstruction`, `cycle-power-cusps`).
+- *Role:* Academic authority, consulting/advisory leverage, grants, and recruiting — do not spend patent budget here.
+
+* Recommended next moves
+:PROPERTIES:
+:ID: org:01a277fd-c19d-73ab-818b-e1fe01d90178
+:ADDED: [2026-12-14 Mon 21:37]
+:END:
+
+1. *Avoid filing raw math-paper provisionals:* Weak under § 101 and poor ROI without a concrete product or licensing buyer.
+2. *Build 1–2 concrete undisclosed embodiments if pursuing commercialization:* Highest EV candidates are (a) a QEC compiler/leakage-scheduler module and (b) a benchmarked streaming KV-cache eviction kernel or finite-sample phase-less RF/radial-moment estimator. Undisclosed implementations restore EPO/CN novelty and give buyers something testable.
+3. *Keep `ergodis-private` and `ergodis-evolve` closed* until the commercial licensing vs. open-source strategy is finalized; complete the `src/dist_m4ri.c` read noted in [[file:2026-08-29-c998-native-backend-patent-rescope.md][C998]] before any CSS-distance patent filing.
+4. *Calendar a patent-counsel review before June 2027* if preserving US offensive/defensive optionality on the QEC cluster ahead of the July 29, 2027 `ame_lu` 1-year grace-period cliff.

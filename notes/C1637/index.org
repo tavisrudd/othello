@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1637
+:LANE:     main
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Retro card for 2026-12-14 snapshot refresh and portfolio-wide patent/IP commercial review in notes/commercial-ip.org
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a277fc-f46e-7526-8d87-6d051c7eefdc
+:ADDED: [2026-12-14 Mon 21:36]
+:END:
+:LOGBOOK:
+- Card state TODO → DONE [2026-12-14 Mon 21:37]
+  Note: Refreshed work-summary-results-snapshot.md to 75 preprints (28c950b88) and wrote portfolio commercial/IP review in notes/commercial-ip.org with cross-links to Aug-Sep 2026 commercial/patent notes.
+  User: tavis
+:END:
+#+title: C1637 — Portfolio commercial and patent/IP review
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277fc-f46e-7526-8d87-6d04a93b8025
+:ADDED: [2026-12-14 Mon 21:36]
+:END:
+
+Portfolio-wide commercial and patent/IP review across the 75-preprint portfolio as of 2026-12-14.
+
+Deliverables:
+- [[file:../work-summary-results-snapshot.md][notes/work-summary-results-snapshot.md]] — refreshed to 75 preprints including companions and updated `ame_lu` bounds (commit `28c950b88`).
+- [[file:../commercial-ip.org][notes/commercial-ip.org]] — tiered commercial/IP review, US 1-year grace-period calendar, § 101 / detectability triage, and cross-links to 10 earlier August–September 2026 commercial/patent notes and [[file:../C1569/ev.org][C1569/ev.org]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277fc-f46e-7526-8d87-6d0340d7386d
+:ADDED: [2026-12-14 Mon 21:36]
+:END:
+
+Allowed paths: `notes/work-summary-results-snapshot.md`, `notes/commercial-ip.org`, `notes/C1637/index.org`.
+No filings, product commitments, or legal opinions.
+
+* DONE Portfolio commercial and patent/IP review
+:PROPERTIES:
+:ID: org:01a277fc-f46e-7526-8d87-6d02cab730df
+:ADDED: [2026-12-14 Mon 21:36]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 21:37] \\
+  User: tavis
+:END:
+
+1. Refreshed [[file:../work-summary-results-snapshot.md][notes/work-summary-results-snapshot.md]] to 75 preprints (74 main catalogue entries + nested `clebsch-rigidity` companion) and updated `ame_lu` uniform-gap / path-leakage bounds (`28c950b88`).
+2. Wrote [[file:../commercial-ip.org][notes/commercial-ip.org]] triaging commercial and patentable-embodiment potential across all 75 preprints plus Ergodis, with cross-links to earlier August–September 2026 commercial, licensing, and C998 patent-landscape notes.
