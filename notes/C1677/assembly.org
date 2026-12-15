@@ -1,0 +1,464 @@
+#+title: C1677 · Direct rank calculation for the fifth symmetric power of 176c2
+#+date: 2026-12-15
+
+* Claim under review
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0b1deb05602
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+This is a private proof map for =sym5-fano-selmer=. The linked
+arguments are part of the proof, with their scope specified below.
+It supersedes the choice of routes in C1554 and C1674. In particular
+do not include unused hypotheses of older conditional reductions.
+
+Let \(E:y^2=x^3-x^2-77x+289\), \(k=\mathbf Q(\sqrt3)\),
+\(F=k(\sqrt{-11})\), \(T_\ell=\mathrm{Sym}^5T_\ell(E)(-2)\),
+\(V_\ell=T_\ell[1/\ell]\). Write T for T₂₉ and T[n] for
+T modulo \(29^n\). This is the arithmetic Tate module convention.
+The proposed conclusion is
+\[
+  \operatorname{ord}_{s=3}L(\mathrm{Sym}^5 E,s)
+        =2=\dim_{\mathbf Q_7}H^1_f(\mathbf Q,V_7).
+\]
+The new arrow is the first equality, specifically the central
+zero. The second equality uses the existing computer-assisted
+basis. At 29 we use a lower bound of one only. No leading
+coefficient formula or cycle-generation assertion is inferred.
+
+Here is the obstruction to nonvanishing over F. A fixed definite
+period costs a′ and a fixed adjoint group costs h₀. If the central
+value over F is nonzero, a primitive class modulo \(29^n\) forces
+\[
+                        en\le a'+h_0,
+\]
+where \(e=v_\varpi(29)\) for a fixed coefficient DVR O. This
+is impossible for the reductions of one Fano class. The proof
+uses one raising place per n. The entire moving calculation is
+an inequality on a single element of an inertia quotient.
+In particular one never takes a limit of raised eigenforms.
+
+* Two fixed inputs on E
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0b01276300a
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+1. Use the integral class z of [[file:../C1554/class29-audit.org][the two fixed-line sums]], with the
+   indicated projector on the fifth power and the existing
+   computation detecting the order-29 point (20,32) at 71.
+   This gives a nonzero reduction in H¹ over the rationals.
+   Restrict to F, where corestriction back multiplies by four.
+   The [[file:../C1554/discriminant.org][full GL₂ image]] persists over F by abelianization and
+   disjointness from the 29th cyclotomic field. Therefore T[1]
+   is absolutely irreducible with no invariants. Inclusion
+   T[1]→T[n] is injective on H¹ by the exact sequence, so the
+   reductions of z have order \(29^n\) for every n. This bypasses
+   the auxiliary check at 5. Rational localization at 71 is zero.
+   Good reduction gives unramifiedness away from 2,11,29 and
+   [[file:good-reduction.org][the good-model argument]] gives the finite condition at 29.
+2. Use modularity, symmetric power automorphy and solvable base
+   change as in [[file:../C1554/automorphic-inputs.org][input 1 only]]. The fixed unitary normalization
+   \(\Pi_0\) on GL₆/F is conjugate self-dual and cohomological.
+   The Steinberg block at 11 stays indecomposable on restriction,
+   excluding a proper sum. Temperedness of the elliptic parameters
+   gives regular nonzero omitted GL factors at the center. Assume
+   from now through reciprocity that \(L(1/2,\Pi_0)\ne0\).
+   This is the only nonvanishing hypothesis.
+
+* Use the hyperbolic six-space twice
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0afdec29114
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Let G be the unitary group of the split skew-Hermitian space
+of dimension six over F. Its relative rank over k is three.
+Use the additive character and splittings of [[file:local.org][the simultaneous
+local construction]]. Write B₀ for the places above 2,3,11.
+
+** First descent
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0ae0670e367
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Use [[file:../C1674/labesse.org][the matching-family proof]] with the degree-two real base.
+In Labesse 5.1 use the proof with the principal lifts fixed
+at B₀ by the inverse intertwiner on finite Hecke modules.
+Use 4.1, 4.3, 4.9(i), 4.12 and the real Lefschetz tests.
+All defects of proper transfer twists outside B₀ belong
+to the finite list of designated *spherical* variables, as do
+the place above 29 and the regular test below. Match their
+proper terms first. Separate the desired cuspidal list by
+varying good primes elsewhere, using 4.9(ii) and GL rigidity.
+Proper endoscopy and residual strings cannot contribute this
+list. Then vary the designated spherical variables. This gives
+the standard system of \(\Pi_0^\vee\) at every finite place
+outside B₀, including the inert places. No application of 5.4
+with ramification is made.
+
+A proper residual exponent would give a whole split GL sublist
+of determinant of nonunit absolute value. Thus the contributor
+is cuspidal. Use the real trace and cohomology argument of
+[[file:../C1555/descent-disposition.org][the descent check]]. A nonzero pseudocoefficient trace
+forces cohomology by Dalal's proof of 2.2.1. A nondiscrete
+factor would lower its bottom degree below nine and the total
+below eighteen. Cuspidal cohomology injects into ordinary
+cohomology by [[file:../C1554/hyperbolic-descent.org][rapid decay and duality]]. In the literal
+[[file:../C1554/pel-shift.org][PEL product]] take a completely split prime P with P≡1
+modulo 29 and elliptic diagonal \((a,a^{-1})\) modulo 29,
+a of order 28. The six exponents ±1,±3,±5 are distinct
+on both factors. Hamann–Lee v6 Theorem 5.2, Table 1, 1.8,
+1.15 and Remark 1.16 give the ordinary lower bound after
+localization, contradicting that degree. Both factors are
+discrete series. The pseudocoefficients now isolate the
+holomorphic pair of lowest types \((3^3;-3^3)\).
+Call the cusp copy \(\sigma_0\).
+
+** One kernel identity
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0ad00714900
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Use [[file:doubling.org][the equal-rank doubling calculation]] including continuation
+against the cusp, normalized local ratios, exceptional chart
+sections, the real vacuum and the coherent Siegel–Weil value
+at zero. Nonzero pairing selects a global positive definite
+six-space at both infinite places. Keep the doubled self-dual
+indicators *everywhere* outside B₀ as in [[file:local.org][the local proof]].
+Project the first lift to one definite copy A₀, take a vector
+a there and write \(\pi_0=\bar A_0\). The reverse integral
+against \(\bar a\) pairs nontrivially with the original input.
+
+Now choose [[file:split.org][one split t]] with scalar elliptic image of order
+seven modulo 29, t≡1 modulo 7 and t≡4 modulo 13. At *both*
+places over t, the cyclic span of the reverse function admits
+the unramified source as quotient. Its complete-flag module
+tensored with the line oscillator's row module contains the
+Green cuspidal for a generating character of the degree-six
+residue extension. Lift the compact types and multiply by
+the line theta, with the original a unchanged. Weak approximation
+and shrinking an outside test give a nonzero sum. The types
+kill proper constant terms. The real vacuum adds one positive
+column, giving lowest type \((4^3;-3^3)\). Keep a spherical
+pair at 29. Project this product F′ to one nonzero cusp component
+\(w=P_\tau F'\). The sum uses a single rank-seven kernel on
+the orthogonal sum with the line, with Schwartz input the sum
+of tensors. Hence the definite diagonal period with \(\bar a\)
+and the lift against \(\bar w\) equals \(\|w\|^2\). Choose
+one definite projection \(\pi_1\) retaining nonzero pairing.
+
+** Return transfer and normalization
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0ac65501434
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+The minimum cross gap is now two. The roots pairing to one
+are compact and generate only compact roots. Use the same
+Dalal argument, now giving trace isolation directly for
+Labesse 5.3. It includes *ramified split* components. The two
+Green types give depth-zero supercuspidals, so the transfer
+\(\Xi\) of τ is a single cusp. The doubled real coordinates
+\(7,5,3,-1,-3,-5\) give regular algebraicity. Put
+\(\Pi^\natural=\Xi\mu^{-1}\), μ the line splitting character.
+
+Use only the local maps and the split matrix and inert Jacquet
+calculations in [[file:../C1554/fixed-theta-transfer.org][the fixed transfer]], from “Project first”
+onwards. The outputs of the two local maps are
+\(\sigma_0\boxtimes\pi_0^\vee,\tau\boxtimes\pi_1\).
+Keep inverse transpose at split places and conjugate the
+source Levi between the two Schrödinger conventions at inert
+places, preserving unramified characters and modulus there.
+Thus the definite systems have standard data
+\(\Pi_0,\Pi^\natural\boxplus1\) at all good places up to
+finitely many omissions. Keep duals throughout if required
+by the counting adjoint. The good inert information will
+be used for a pole, independently of split density.
+
+Fix the paired neat levels of [[file:local.org][the local proof]], with even
+level hyperspecial outside B₀, odd level hyperspecial outside
+B₀ and t, and exact intersection. At full finite isotypes
+the counting algebras split over a number field. Choose
+primitive integral tests \(g_0,f_1\) after scalar extension
+with diagonal period of valuation a′. All cost from this
+choice is fixed now. Common multiplicities are harmless.
+
+* A single tame orbit controls all moving choices
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0abb966cb78
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Take the six-block R in the rank-seven weight-zero normalization.
+Use Allen 2.1.2 on the algebraic Ξ first, then the character
+\(\mu^{-1}|\cdot|^{-1/2}\) and twist three. The corrected
+weights are ±1,±2,±3. Equivalently use the two intervals in
+[[file:../C1554/odd-directed.org][the two-twist calculation]], whose intersection is [−3,3].
+Regularity and determinant weight zero force precisely this list.
+Use Mieda 5.1, 5.3 as in [[file:split.org][the split prescription]]. At t a generator
+of tame image has eigenvalues \(\xi^{t^i},0\le i<6\), ξ of
+order \(t^6-1\), with cyclic Frobenius. Since 29 does not
+divide this order, the residual block r is absolutely irreducible.
+There are four uses of this same orbit.
+
+1. The order-seven element acts as a primitive scalar on R.
+2. The order-thirteen element and the singleton give seven
+   distinct residual roots for both conjugate split factors.
+   Its cyclotomic character is one. This supplies the odd
+   completely split concentration test independently of w.
+3. On the full elliptic lattice kernel over F, z modulo \(29^n\)
+   surjects onto T[n] by the central involution, irreducibility
+   and Nakayama. This conclusion survives intersection with
+   the two conjugate odd residual kernels by the Sylow argument
+   in [[file:../C1554/finite-odd.org][the integral image proof]], now at t. Indeed pro-13
+   inertia is in the kernel of the reduced cocycle there.
+   A 13-Sylow containing its image is diagonal on the seven
+   distinct lines in each factor. Its normalizer has order
+   prime to 29, so Frattini's argument rules out a nonzero
+   elementary abelian 29 quotient arising from this restriction.
+4. On the larger kernel K of E[29] over F, Γ=r(K) contains
+   both the full tame generator and a monomial six-cycle from
+   the seventh power of Frobenius. Choose \(s_0\in G_k-G_F\)
+   with residual elliptic matrix diag(5,20). Conjugate duality
+   on r gives \(r(s_0 h s_0^{-1})=A r(h)^{-t} A^{-1}\)
+   for \(h\in G_F\), hence \(r(s_0^2)=a AA^{-t}\) by Schur.
+   Since \(s_0^{14}\in K\), the [[file:square.org][six-line lemma]] gives
+   \(k_0\in K\) making \(r((k_0s_0)^2)\) have simple spectrum
+   disjoint from the prime field. This is the step replacing
+   control of a prescribed nonsplit packet. It allows arbitrary
+   dependence between the odd and elliptic residual systems.
+
+Pass to the prime-to-29 part of this element in the joint
+elliptic, quadratic and odd image. Its residual elliptic action
+and squared odd action are unchanged. On T the line reducing
+to the unique squared root 1 has unsquared eigenvalue +1,
+hence is integrally fixed. Translate on the kernel in step 3.
+Projection of the cocycle of the square onto that line changes
+by twice the projected translation. Make it a generator modulo
+\(29^n\). Apply Chebotarev on the finite data, including the
+affine action. Use a degree-one place of k inert in F over
+a sufficiently large p with \(p\equiv13\bmod29\).
+Write w for the place over it in F and \(q=p^2\).
+On T the arithmetic roots at w reduce to
+\[
+                        24,7,25,23,20,1.
+\]
+The first is q modulo 29. By duality the two simple roots
+at 1 and q have equal depth
+\(L=v_\varpi\det(1-\Phi_w\mid T)=v_\varpi\det(q-\Phi_w\mid T)
+\ge m=en\), finite by purity. The odd off-center roots avoid
+all prime-field values. This gives the central tensor test.
+No ratios among the six off-center odd roots enter. The real
+reflex subfield in LTXZZ 3.3.4 splits at p since F is Galois
+and p splits in k. The full reflex completion is unramified
+quadratic. The other place on the real side keeps good level.
+
+* Two geometric maps
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0aa92c1ad6a
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Use LTXZZ §5 for the actual proper models, their auxiliary
+torsors, strata, incidence maps and paired morphism. Use the
+[[file:../C1554/fermat-lift.org][relative Hom frame]] and [[file:../C1554/raised-support.org][its even version]] over the
+residue field. Simultaneous isogeny fixes the frame and its
+reduced Hermitian Gram matrix. Use a full invariant family for
+descent, taking traces at one auxiliary index, without dividing
+by the torsor order.
+
+On the generic factors write \(A=H^5(3), B=H^6(3)\)
+with integral localization. Apply the [[file:../C1554/pel-shift.org][PEL product test]]
+and Hamann–Lee 5.2, with the even and odd split tests above,
+for concentration and freeness. These test primes may be
+chosen afresh away from w. Apply the [[file:../C1554/ordinary-frobenius.org][ordinary split relation]]
+at almost all completely split P, with no congruence now.
+Before twisting the geometric Frobenius satisfies
+\(\sum_i(-1)^i P^{\binom i2}U_i\Phi^{N-i}=0\) in rank N.
+One needs the polynomial on actual rational cohomology.
+The [[file:../C1554/coefficient-geometry.org][good model comparison]] gives crystallinity above 29.
+
+** A global odd functional
+:PROPERTIES:
+:ID: org:01a27c0a-4d02-736e-96af-e0a9a59ed1fa
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Lift the definite f₁ to the integral fixed class on the model
+and restrict to the generic fibre. Use [[file:../C1554/packet-forcing.org][full away equivariance]]
+on the separate odd tower. Project rationally to a full finite
+isotype with nonzero component. All its automorphic contributions
+have the stated good standard factors, including inert ones,
+so the singleton gives a pole at one. The cuspidal block is
+regular and nonzero there.
+
+Use [[file:odd-occurrence.org][the coherent residue argument]] on this compact quotient.
+For each occurrence it gives one global six-form, by taking
+a nonzero rational Fourier coefficient of rank six in a
+residue constituent. At nonsplit finite places the forms
+for the same finite representation agree by Sun–Zhu
+conservation, since \(6+6<16\). At infinity use the
+[[file:../C1554/primitive-parity.org][primitive compact-type test]]. Degree-four vanishing forces
+primitivity. At the compact place the positive index of
+the six-form is three. At the other place its parity is
+odd precisely for bidegree (3,3). The product formula for
+the relative determinant therefore forces all weights zero
+or all weights nonzero in the projected cohomology.
+
+Apply the [[file:../C1554/odd-by-parity.org][seven translates argument, lines 209–304]].
+The split relation extends to every Galois element by
+density. In the joint semisimple image the kernel on R
+is unipotent and thus trivial, so the order-seven scalar
+is central. Its two eigenspaces are trivial or supported
+on R respectively, by translating seven times against six
+roots. The second has no weight zero by the exterior-power
+identity there. The lift has a nonzero fixed component for
+\(\Phi_w\), invisible on R by construction. Hence the first
+space occurs and parity excludes the second. Simple roots
+of the polynomial on the translates exclude extensions.
+Thus the integral restriction itself is globally fixed
+by torsion-freeness. Pair to get \(\ell:B\to O\).
+
+** A detected inertia class
+:PROPERTIES:
+:ID: org:01a27c0a-4d01-7756-b2e3-3167f1a70295
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Take the arithmetic edge of the projected graph, contract
+by ℓ and write \(b\in H^1(F,A)\) and \(d=b|_{I_w}\).
+Use [[file:../C1675/edge.org][the integral edge comparison]]. On the strict trait
+pull back the model lift before applying independent even
+operators. For an integral split operator H with Hd=0,
+the extending class after translation is vertical. Apply
+[[file:../C1675/row.org][the full marked row]] using [[file:../C1554/marked-vertex-row.org][the marked-flag bound]] and
+[[file:../C1554/rank-six-intersections.org][the corrected rank-six products]] (second factor \(p^3+1\),
+Lie index \(3-j-1\) for one Lie class). Its first two
+coordinates have unit minor \(u^2ID\) for u=p+1. The
+vertical values lie in (G), \(G=uR_{\rm row}-I\), of
+valuation L. On the graph the value is the period times
+a unit, including the odd simple-root factor. Consequently
+\[
+         Hd=0\quad\Longrightarrow\quad
+                  v_\varpi(\phi_0(H))\ge L-a'.
+\]
+Here φ₀ is the even target character. For \(m>a'+h_0\)
+this already implies \(d\ne0\). The stronger local
+[[file:../C1675/quotient.org][exact congruence]] is optional. Its unit generator is
+local and need not globalize.
+
+* Specialize only what d detects
+:PROPERTIES:
+:ID: org:01a27c0a-4d01-7756-b2e3-31663d1c5029
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Use [[file:../C1554/even-without-transfer.org][the detected reconstruction]] and
+[[file:../C1554/extreme-projector.org][the extreme-root lemmas]]. The split polynomial bounds
+the minimal-polynomial degree by six on each rational
+eigenspace and gives the residual root constraints.
+The component group cannot admit the nontrivial
+\(C_{29}\rtimes C_7\) section required to absorb residual
+SL₂. On a summand detecting either extreme 1 or q, the
+two unipotents then force all six weights. They have
+multiplicity one on a single connected simple constituent.
+The polynomial kills the unipotent radical and varying
+the residual elliptic ratio in each component excludes
+a multiplicity action there. Recover the rank-six systems
+with common absolutely irreducible reduction T[1].
+Retain only split primes simultaneously simple on those
+systems and their conjugates, dense up to conjugacy.
+The polynomial now recovers traces and polarization.
+
+Over the integral retained image S, use the Hensel
+projector at 1 and its two-sided translates, with
+[[file:../C1554/coefficient-descent.org][matrix units]], to get the integral detected summand
+\(V\otimes_S U\) of A. The complement misses the
+q-root and hence has no fixed inertia cohomology. Thus
+d is entirely detected. Use the idempotent on the
+generic lattice only. The [[file:../C1554/raised-support.org][first-page weight calculation]]
+gives arithmetic roots 1, roots of absolute value p
+and q. The only possible inertia entry is \(x:1\to q\)
+in the Hensel decomposition. The residual-one part of
+inertia cohomology is \(C=U/xU\). Put
+\(Z=\det(q-V(\Phi_w))\). Then \(xZ=0\) and \(Zd=0\).
+
+Let J be the ideal of differences from φ₀ for retained
+split operators. Use the [[file:../C1554/uniform-traces.org][joint trace algebra]] after
+killing x, adjoining the target branch. All representations
+are now unramified outside 2,3,11,29, including at the
+other place over p. Use the untwisted orientation of
+\(\mathrm{Sym}^5H^1(E)\) and [0,5] at 29. The
+[[file:adjoint.org][finite cotangent injection]] bounds the augmentation
+cotangent length by \(h_0=e\,\mathrm{length}_{\mathbf Z_{29}}
+D_\infty\), where the fixed group is defined there.
+It is finite by LTXZZ 2.2.6 and [[file:../C1554/allen-adjoint.org][Allen A(1)]] for
+the fixed polarized adjoint, independently of the
+period, moving data and z. The determinant trick gives
+a split representative s of target value \(\varpi^{h_0}\)
+with \(sJC=0\).
+
+Use [[file:../C1554/direct-coordinate.org][the direct quotient]]. Trace comparison identifies
+the system modulo J with the target, so \(x\in J\)
+and \(ZsC=\varpi^L sC\). Also
+\(C[Z]\cap ZC=0\), since \(Z^2v\in xU\) implies
+\(Z^3v=0\) and then \(Zv=0\) on the torsion-free
+O-lattice by generic reducedness. If \(\varpi^i d\)
+vanishes in \(U/(J,\varpi^m)U\), multiplication by
+\(\varpi^{L-m}s\) puts it in this intersection. Thus
+the vertex implication for that actual split representative gives
+\[
+            i+L-m+h_0+a'\ge L.
+\]
+One cyclic coordinate preserves the surviving exponent.
+Compose with the detected projector. This gives a single
+global map on A to the dual Tate target modulo \(\varpi^m\)
+whose value on b has singular exponent at least
+\(m-a'-h_0\) in uniformizer units.
+
+* Reciprocity and the rank
+:PROPERTIES:
+:ID: org:01a27c0a-4d01-7756-b2e3-31653d59b9a7
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Take \(m=en>a'+h_0\). At w evaluation against the
+generator furnished by z detects this positive exponent
+by the perfect unramified and singular line pairing.
+Postcompose evaluation with one additive character of
+O modulo \(\varpi^m\) nonzero on that invariant. Use
+the corresponding coefficient map to the ordinary
+Tate dual of T[n] *globally* as in [[file:exponent.org][the exponent argument]].
+
+- At 2,3,11,t the entire H¹ of T[n] vanishes by the
+  local computations there. Elsewhere away from w
+  and 29 both classes are unramified by smoothness
+  and [[file:../C1554/edge-to-reciprocity.org][the even purity argument]].
+- At 29 apply [[file:good-reduction.org][the good-model argument]] to the projected
+  graph before taking a finite coordinate. Its localized
+  geometric class vanishes by concentration. The contracted
+  extension on the actual lattice has weights in [−3,2].
+  Finite pushout preserves the torsion crystalline condition.
+  LTXZZ 2.2.7 over the unramified local field now gives
+  zero with z, of the same interval, over \(\mathbf Z_{29}\).
+- F has no real places. Global reciprocity contradicts
+  the sole nonzero invariant.
+
+Hence \(L(1/2,\Pi_0)=0\). The biquadratic factorization
+has three nontrivial companions. Use [[file:../C1554/replay.org][the existing replay]]
+with [[file:../C1554/analytic-inputs.org][the local and error checks]]. The twists by 3, −11,
+−33 at 3 have strict lower bounds 0.945, 5.389, 0.383
+respectively. Thus the rational central value vanishes.
+The sign is positive and \(40.146611<L''(3)<40.146971\).
+This proves exact order two under the stated inputs.
+The [[file:../C1308/report--176c2-basis-reader.org][independent 7-adic basis result]] is for the same
+rational curve and twist, giving the claimed equality.
+
+The proof of the contradiction used only the positive sign
+and one integral class. With the two signs of [[file:exponent.org][the finite argument]]
+it proves the stronger implication from central nonvanishing
+over F to an exponent bound at all levels and rational
+Selmer vanishing over F. That extra generality is optional.
