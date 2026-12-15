@@ -1,0 +1,359 @@
+#+title: The fixed odd line from lowest occurrence and a Hodge-weight separation
+#+date: 2026-12-14
+
+* Target and imports
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e204c8fea67
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+This replaces the odd use of the global packet multiplicity
+formula in the direct argument of =sym5-fano-selmer=. We
+will never need to specify a local member at the exceptional
+place on the indefinite form. We need no multiplicity-one
+statement for its automorphic spectrum. We use the
+following data.
+
+1. The fixed definite test has almost everywhere standard
+   parameter \(\Pi^\natural\boxplus1\), allowing the dual,
+   with \(\Pi^\natural\) the fixed unitary cuspidal
+   six-block in §6.6. Keep the Galois realization \(R\)
+   of this block in rank-seven normalization with twist
+   three. It has the scalar of order seven and the
+   avoiding Frobenius specified below.
+2. Use the [[file:fermat-lift.org][fixed lift]] and the full away equivariance
+   proved in [[file:packet-forcing.org][the definite comparison]]. Its input is the
+   actual dual finite test. Every nonzero full finite
+   projection of the lift therefore agrees off the
+   moving rational prime with that same finite type.
+   In particular it agrees at almost all inert as well
+   as split places. This last property matters to the
+   pole argument.
+3. Use middle concentration, Matsushima, Hodge comparison,
+   and the [[file:ordinary-frobenius.org][split polynomial]]. We indicate also how
+   set containment can suffice in place of the polynomial.
+   Import the pole-to-lowest-occurrence theorem and local
+   theta theorems specified below.
+
+Work one full finite part at a time on the raised odd
+space. We need only those with nonzero projection of the
+fixed lift. The question is whether its generic restriction,
+already fixed by the local Frobenius, is globally fixed.
+This does not require identifying the automorphic
+multiplicity of the test on either form.
+
+* Which real representations can occur?
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1f68f73533
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+The real signatures are \((6,1),(7,0)\). The compact
+factor is trivial in cohomology. A cohomological
+representation at the distinguished factor must be
+discrete series here. Indeed, for the same full finite
+part no other degree can occur by concentration and
+Betti comparison. Use Vogan–Zuckerman as recalled in
+[[https://arxiv.org/pdf/1306.1515v2][Bergeron–Millson–Mœglin §3.2]], especially (3.2.1–2).
+For \(A_{\mathfrak q}\) let
+\(a=\dim(\mathfrak u\cap\mathfrak p)\). Its distinguished
+compact type occurs in the representation and in
+\(\bigwedge^a\mathfrak p\), so contributes cohomology
+in degree \(a\). Equivalently the relative cochain
+Laplacian is zero by the Casimir formula with unitary
+trivial-infinitesimal-character coefficients. Hence
+\(a=6\). All six opposite pairs of noncompact roots
+have one member in \(\mathfrak u\). Refining any ties
+among the compact roots to a Borel leaves this intersection
+unchanged. The discrete series of parameter \(\rho\)
+for that positive system has the required lowest type
+\(2\rho_n\) and trivial central character. Uniqueness
+in (3.2.1–2) gives the assertion.
+
+In decreasing order write the infinitesimal entries as
+\(3,2,1,0,-1,-2,-3\). Let \(j\) be the position of the
+negative coordinate. As in [[file:labels-audit.org][the cochain calculation]]
+the Hodge type is \((j-1,7-j)\) up to reversal. In
+particular the Hodge–Tate weight in twist three vanishes
+precisely for \(j=4\). This assertion is unchanged on
+duals. We will exclude the simultaneous occurrence of
+\(j=4\) and any \(j\ne4\) at the very same full finite
+part.
+
+* A pole produces a single coherent smaller space
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1eb31f64c5
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+Let \(\tau\) be any of these automorphic representations.
+The group is anisotropic over \(F^+\) by the compact
+real place, so \(\tau\) is cuspidal. Write \(X\) for
+its seven-space in skew-Hermitian convention, obtained
+if necessary by multiplying the Hermitian form by one
+fixed nonzero trace-zero scalar. This changes no group.
+Use a common nontrivial additive character in every
+comparison, splitting character 1 on the source and
+\(\mu\) on the other group.
+
+Outside a sufficiently large finite set the standard
+Euler product of \(\tau\) is
+\[
+              L^S(s,\Pi^\natural)\,\zeta_F^S(s).
+\]
+This is an equality on the convergence half-plane,
+continued meromorphically. The first factor is finite
+and nonzero at 1 by nonvanishing on the 1-line for
+unitary cuspidal GL representations. Omitting finitely
+many factors does not change this, by temperedness of
+the fixed transfer, or the strict local exponent bound.
+Thus the partial standard function has a pole at 1.
+No base change at a bad place of \(\tau\) is required.
+
+Apply [[https://arxiv.org/pdf/2104.11954v2][Chenyan Wu v2, Theorem 2.3(1)]], with the definitions
+in §1.2 and the corrected normalization immediately
+before 2.3. We have \(\chi=1,\epsilon_\chi=0\),
+\(\dim X=7\) and \(1=(7+1)/2-3\). It gives
+\(\mathrm{LO}_{\psi,1}(\tau)\le6\). The minimum is
+over *global* even-dimensional Hermitian Witt towers.
+Choose one realizing it. By the global tower property,
+or just local persistence below, there is a single
+global Hermitian space \(Y\) of dimension six such that
+at every place
+\[
+            \operatorname{Hom}_{U(X_v)}
+                    (\omega_{X_v,Y_v},\tau_v)\ne0 .      \tag{1}
+\]
+
+Here are the details needed for (1). Start at the actual
+occurrence. In Wu's convention the integral uses the
+conjugate test form. Translate on the other group to
+evaluate a nonzero integral at the identity. Freezing
+the other factors of a nonzero pure term gives the local
+pairing with the conjugate representation. Smooth duality
+gives (1), with the smooth or compact-finite interpretation
+at infinity. Compactness of the source quotient gives
+continuity and allows passage from finite tensors by
+density. The target splitting can be fixed by Wu (1.1).
+If the smaller space has dimension below six add global
+hyperbolic planes. Locally the added hyperbolic part in
+the mixed model contributes Schwartz functions on copies
+of \(X_v\) with the pullback action, using trivial
+splitting on the source for this summand. Evaluation at
+zero is an equivariant surjection onto the trivial
+representation. Tensoring gives the required implication
+for (1). This argument makes no assumption of temperedness
+at a ramified finite place.
+
+* The sign comparison uses a product of determinants
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1d80a55b34
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+Take two occurrences with identical full finite part.
+At every nonsplit finite place their two six-spaces in
+(1) must be in the same Witt tower. Otherwise the same
+irreducible local representation would have both first
+occurrences at most six, contrary to the sum
+\(2\cdot7+2=16\) in the unitary conservation relation
+of [[https://arxiv.org/pdf/1204.2969v3][Sun–Zhu, Theorem 1.10]], in the notation of
+[[https://arxiv.org/pdf/1610.07794v1][Atobe §1.3 and the comparison on p. 10]]. This applies
+to arbitrary irreducible smooth representations and the
+same splitting on the two towers. At split finite places
+there is no distinction.
+
+At a real place use Paul's almost equal rank calculation
+in Atobe, Theorem 3.14(2) and Theorem 2.1(4), or the
+\(m=n-1\) case of [[https://arxiv.org/pdf/2008.06174v2][Ichino, Theorem 4.1(ii)]] explicitly
+attributed to Paul in §9. We do not use Ichino's general
+global argument. Convert skew and Hermitian conventions
+by inverse imaginary scalings if necessary, using the
+same choices throughout. The splitting on the source
+has exponent zero. The trivial parameter character occurs
+exactly once. In the signature formula discard that zero.
+Count positive entries on positive coordinates together
+with negative entries on negative coordinates for the
+first signature index, and the remaining six entries for
+the second. This gives the following table up to interchanging
+the two indices.
+
+| source | placement | smaller signature | parity of the negative index |
+|--------+-----------+-------------------+------------------------------|
+| compact | trivial | (3,3) | odd |
+| (6,1) | j = 4 | (3,3) | odd |
+| (6,1) | j < 4 | (2,4) | even |
+| (6,1) | j > 4 | (4,2) | even |
+
+Reversal of signs of the forms or of the additive character,
+and contragredience, do not change this parity. The
+calculation uses the source Hom for the big lift. There is
+no requirement that the downward target representation be
+a specified global automorphic copy.
+
+For the two global spaces \(Y,Y'\) of rank six take the
+ratio of the determinants of their Hermitian forms. This
+lies in \((F^+)^\times\) modulo norms. It has local
+quadratic character \(+1\) at every finite place by the
+previous comparison, and also at the compact real place
+by the table. The product formula for the character of
+\(F/F^+\) forces \(+1\) at the distinguished real place.
+Consequently the two occurrences cannot mix the middle
+slot with any other slot. No product formula for packet
+labels has been invoked.
+
+* The detected part is trivial as a Galois representation
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1c2fdfc1f7
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+Let \(W\) be the rational cohomology of the full finite
+part in degree six and twist three, after a splitting
+extension. The full finite Hecke projection is legitimate
+in characteristic zero by the adjoint decomposition and
+acts by correspondences over \(F\). Its Galois action
+commutes with the projection. By the preceding argument
+and Hodge comparison, at the distinguished embedding
+the weights of \(W\) either all equal zero or all avoid
+zero, regardless of multiplicities.
+
+For \(R\) use the system of §6.7 in the orientation of
+the split congruence formula, with dual finite part when
+appropriate. Explicitly the six-block has argument
+exponents \(6,4,2,-2,-4,-6\), after removing the
+\(\mu\) in §6.6. In the rank-six algebraic realization
+first twist that block by \(\mu\), then tensor the
+resulting system by the character for
+\(\mu^{-1}|\cdot|_F^{-1/2}\) and twist by three.
+The Hodge–Tate multiset is
+\(\{3,2,1,-1,-2,-3\}\), independent of reversing
+orientation. Indeed the rank-six centering adds \(5/2\)
+to the half argument exponents of the algebraic block,
+the correcting character supplies \(1/2\) and cancels
+the argument shift, and the final twist subtracts 3.
+The singleton gives the trivial system. Keep the
+Galois realization, its labelled weights and the inert
+prescription on the fixed six-block as imports. In
+particular there exists \(h\in G_F\) acting on \(R\)
+by a primitive seventh root \(\zeta\). The joint prime
+choice gives \(1\notin\operatorname{Spec}R(\Phi_w)\)
+already after reduction. Both assertions hold also with
+the dual or conjugate convention.
+
+The split relation now gives
+\[
+       (W(g)-1)\det(X-R(g))\big|_{X=W(g)}=0
+                   \qquad (g\in G_F).                    \tag{8}
+\]
+Here the polynomial evaluated at \(W(g)\) is multiplied
+by \(W(g)-1\). The fixed transfer determines the
+coefficients at almost every absolute degree-one prime.
+Conjugation and continuity extend the identity.
+In particular every eigenvalue is among those of
+\(1\oplus R(g)\).
+
+Take the joint algebraic image on \(W^{\rm ss}\oplus R\),
+using semisimple \(R\). It is reductive by complete
+reducibility and faithfulness. Its kernel on \(R\) is
+unipotent by spectral containment, which is Zariski
+closed by monic polynomial division. A normal unipotent
+subgroup is trivial here. Thus \(h\) is central in this
+image. It has order seven and
+\[
+           W^{\rm ss}=W_1\oplus W_\zeta
+\]
+by its eigenvalues. Test \(h^i g\) for \(0\le i<7\).
+An eigenvalue \(\lambda\ne1\) of \(g\) on \(W_1\) would
+put seven distinct \(\zeta^{-i}\lambda\) among six roots
+of \(R(g)\). Hence \(W_1\) is trivial by semisimplicity.
+For an eigenvalue on \(W_\zeta\), choose \(i\) with
+\(\zeta^i\lambda\ne1\). This shows
+\(\operatorname{Spec}W_\zeta(g)\subseteq\operatorname{Spec}R(g)\).
+
+This containment also holds on the Hodge–Tate multisets
+as sets. In the representation ring divide
+\(\chi_R(X)^{\dim W_\zeta}\) by the monic
+\(\chi_{W_\zeta}(X)\), with coefficients given by signed
+exterior powers. Each remainder coefficient has zero
+character on every group element, hence vanishes by
+Brauer–Nesbitt. Restrict at the labelled coefficient
+place and apply the Hodge–Tate character homomorphism
+to \(\mathbf Z[t,t^{-1}]\). Exactness and tensor
+compatibility on de Rham representations preserve the
+polynomial identity. The roots are now the monomials
+of the weights. In particular \(W_\zeta\) has no
+weight zero.
+
+The nonzero projection of the fixed lift is \(\Phi_w\)-fixed
+by the local construction and is therefore visible as a
+root 1 on \(W^{\rm ss}\). It cannot come from \(W_\zeta\)
+by the avoiding choice. Thus \(W_1\ne0\). The parity
+argument forces *all* Hodge–Tate weights to be zero.
+It follows that \(W_\zeta=0\).
+
+Finally \(W\) itself is trivial. All its eigenvalues are
+one. At \(h\) the root 1 of (8) is simple, so \(W(h)=1\).
+For any \(g\) choose \(i\) such that
+\(1\notin\operatorname{Spec}(\zeta^iR(g))\), possible
+since there are only six roots. At \(h^ig\) the root
+1 is again simple, forcing \(W(g)=1\).
+
+Alternatively, if only split set containment is available,
+a nontrivial successive extension of trivial modules would
+give a nonsplit extension of a trivial line by a trivial
+line by taking a shortest nonsplit interval of a composition
+series. It is de Rham. The associated additive character
+is unramified away from 29 by local class field theory,
+and at 29 by \(H_g^1(F_v,K)=H_f^1(F_v,K)=H^1_{\rm unr}(F_v,K)\)
+for the trivial module. Indeed the dual twist has no
+crystalline fixed vector and the finite dimension is one,
+accounted for by unramified extensions. Global class
+field theory and finiteness of the ideal class group
+exclude this character. This gives the same last step.
+
+Pairing against the integral lift therefore gives a
+globally equivariant functional on the lattice, since
+equality after inverting the uniformizer descends to a
+torsion-free target. The [[file:odd-contraction.org][odd contraction]] proceeds
+without any integral isotypic projector.
+
+* Evidence and limits
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1b71de9434
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+Directed reads, with SHA-256 of the cached editions.
+- Wu v2, §§1.2–2, =f220cd1f5be346e0c9c8a150daec39ad7b72f04825db8de03926cc28c4843cef=.
+- Sun–Zhu v3, Theorem 1.10, =dbd11f450840ecf3b33cec57b22b9bc37ff80d11da000c55743429a43c402676=.
+- Atobe v1, Theorems 2.1(4), 3.14(2), §1 and Proposition 3.5,
+  =09bb653c235e1cb3824ec6cea116e716b1e91c7227bcf21d03156dd8667d09a9=.
+- Ichino v2, §4.1, Theorem 4.1(ii) and opening of §9,
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=.
+- Bergeron–Millson–Mœglin v2, §3.2,
+  =203729ed63b120a1a53d484e48d077da7066455b278a5561e1d448e7cb8c6288=.
+
+Sol checked the real calculation and Galois separation.
+Terra checked lowest occurrence, the coherent enlargement
+and parity. The almost equal rank result of Paul was
+checked in the explicit restatements. The original AMS
+PDF was inaccessible to Sol. The pole theorem is used as
+stated by Wu, without a full audit of Jiang–Wu.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27846-4a48-7462-af6b-8e1a4b6519a1
+:ADDED: [2026-12-14 Mon 22:56]
+:END:
+
+The apparent need to match an odd finite label across
+two pure inner forms disappears. Comparing two putative
+archimedean choices on the same global form is enough.
+The local fixed vector then selects the middle choice.
+The seventh root acts as a scalar on the other six
+dimensions, so the elementary exclusion also removes the
+need to assume semisimplicity of the cohomology. Remaining
+inputs are the actual fixed standard factors, pole theorem,
+local theta facts, comparison and the geometric lift.
+No claim to the general global packet formula follows.
