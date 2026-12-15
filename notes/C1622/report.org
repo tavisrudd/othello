@@ -21,11 +21,16 @@ release review, literature priority claim or computational assumptions.
    two-dimensional subspace carrying the target qubit has survival
    at least \(2^{-2d}\) throughout a singleton sequence and throughout
    a continuous path realizing that Pauli. Thus the paper's upper
-   exponent is sharp in order on these
-   examples, even for an unbounded ratio \(L/d\).
+   exponent is sharp in order on these examples, even for an unbounded
+   ratio \(L/d\). An uncoupled pair of cylinders has the same complete
+   subgroup filtration \((\mathcal G_j)_j\) and survival \(f(L)\).
 3. For exactly one logical qubit the paper's best-input survival obeys
    \(2^{-t_P}\le S_{\mathcal J}(P)\le \exp(-c t_P)\) for all \(d>qw\),
    and also at arbitrary distance once \(t_P\ge h_0\).
+   For \(d>qw\) one may also allow any number of additional logical
+   qubits whose entire Pauli algebra is supported on a common region
+   of at most \(\rho t_P\) sites for a sufficiently small constant
+   \(\rho>0\) depending only on the local bounds.
 4. Requiring all inputs to survive gives the same two-sided estimate
    for every number of logical qubits and every code distance, with no
    condition on \(t_P\). The direction of the quantifier change matters.
@@ -259,6 +264,51 @@ have orthogonal compressed images. Fixing the control in logical
 \(+\) puts half the squared norm in each, giving at least \(2^{-2d}\)
 uniformly on the entire target qubit. Taking the target initially
 in logical zero gives orthogonal initial and final codewords.
+
+** The entire Pauli filtration does not fix the exponential order
+:PROPERTIES:
+:ID: org:01a277bc-026e-7236-89fa-95a5f158a4b7
+:ADDED: [2026-12-14 Mon 20:25]
+:END:
+
+For the coupled cylinder in the original logical basis (before the
+physical Hadamards and parity encoding), assign
+\[
+       (Z_1,X_1,Z_2,X_2)\quad\text{weights}\quad(d,2L,2d,L).
+\]
+For each \(j\), \(\mathcal G_j\) is exactly the span of generators
+of weight at most \(j+1\). The displayed weights are attained by
+encoding the horizontal rows and dual columns. For the converse,
+an \(X_1\) component forces the first copy's \(X\) mask to touch
+all \(L\) rows. After the inner decoding that mask reads the
+\(X\) part on qubit \(a\). The triple \(ZZZ\) requires even \(X\)
+parity, counting \(Y\) as well, so each such occupied edge costs
+at least two physical qubits. Likewise a \(Z_2\) component forces
+an \(X\) part on \(b\) on at least \(d\) edges after Hadamard,
+at cost at least \(2d\). For \(Z_1,X_2\) the respective projected
+masks require at least \(d,L\) edges already. Each lower bound
+continues to hold in the presence of the other components. Thus
+no low-weight factorization can introduce a heavier generator.
+
+Now use two uncoupled cylinders of respective (circumference, row
+count) equal to \((d,2L)\) and \((2d,L)\). Horizontal-edge arrays
+on each cylinder satisfy =thm:array=. A plaquette forces the
+horizontal \(X\) mask constant down its column, and a vertex star
+forces the horizontal \(Z\) mask constant along its row. The two
+logical pairs exhaust the code. Disjoint representatives give the
+same component lower bounds as above, so the full filtered logical
+Pauli spaces agree under the displayed identification. This pair has
+\(8dL-3d\) qubits. Pad the coupled code with \(2dL\) individually
+\(Z\)-fixed ancillas to match that number. They leave all distances
+and the construction unchanged. Both families meet the same stated
+local bounds.
+
+The uncoupled code has \(S_{\rm singleton}(X_2)=S(X_2)=f(L)\) by
+=thm:array= and =thm:finite=. The coupled code has both quantities
+at least \(2^{-2d}\). Thus even knowing the whole filtration, \(n\),
+the number of logical qubits, distance and singleton update family
+does not determine the exponential order. Taking \(L/d\) unbounded
+separates them.
 
 * A uniform bound for the least surviving input
 :PROPERTIES:
@@ -506,6 +556,114 @@ upper bounds for one encoded qubit or for least-input survival. More
 generally one can approximate products on fixed bounded sites by
 whole-site changes by the same compactness argument.
 
+* Additional logical qubits supported on a small region
+:PROPERTIES:
+:ID: org:01a277bc-026e-7236-89fa-95a47bfa254a
+:ADDED: [2026-12-14 Mon 20:25]
+:END:
+
+Take \(d>qw\). Let the code encode \(k\) qubits and \(h=t_P>0\).
+Suppose a nondegenerate symplectic subspace of logical Paulis of
+dimension \(2k-2\) has representatives on a common region \(E\) of
+at most \(\rho h\) sites. Then the full best-input upper bound
+\(S_{\mathcal J}(P)\le e^{-ch}\) holds, with \(\rho,c>0\) depending
+only on the local bounds. There is no dependence on \(k\).
+
+Call the corresponding \(k-1\) qubits the spectator subsystem.
+Its Pauli space is contained in \(\mathcal G_{h-1}\) if
+\(\rho<1\). Thus our witness \(Q\) acts on the remaining logical
+qubit. Identify logical space with that qubit tensored with the
+spectator space, choosing \(Q=Z\otimes I\). Every norm-one spectator
+operator has a norm-one physical lift supported on \(E\) commuting
+with \(\Pi\). Indeed choose Hermitian Pauli lifts there of a symplectic
+basis with the specified logical signs. They obey the same squares
+and pairwise commutation signs as the standard tensor Paulis.
+Their products therefore define a unital representation of the
+spectator matrix algebra, preserving the adjoint. Its compression
+is the given logical action. It preserves norms by the spectral
+bound for a unital representation and the reverse bound from
+compression.
+
+For unit spectator vectors \(u,v\) form the two-by-two matrix
+\[
+    A_{uv}=(I\otimes\langle u|)A(U)(I\otimes |v\rangle).
+\]
+Two estimates in the one-qubit proof extend to these matrices.
+
+1. For adjacent \(U,W\), or \(W=U\), the products
+   \(A_{uv}^* B_{u'v'}\) and \(A_{uv} B_{u'v'}^*\) commute with
+   \(Z\) up to \(e^{-\gamma h}\), uniformly in all four vectors.
+   For the first estimate compress
+   \(A(U)^*(I\otimes |u\rangle\langle u'|)A(W)\) between \(v,v'\).
+   Before that compression it equals \(V^*U^*\Pi R W V\), where
+   \(R\) is the physical lift of the spectator factor. Replace
+   \(\Pi\) on the left input \(UV\) at degree
+   \(\lfloor(h-1-|E|)/w\rfloor\). The supports are now contained
+   in \(J\cup E\) plus the polynomial sites, since \(U,W\) are
+   transversal and agree off \(J\). The second estimate is the
+   adjoint-letter version. Here \(e(U)\le Cch\) for a vertex above
+   threshold by the paper's =lem:energy=.
+2. The leaves of the inverse descent for a single matrix \(A_{uv}\)
+   commute with \(Z\) up to \(e^{-\gamma h}\). Take a fixed spectator
+   unit vector \(f\) and lift the root to
+   \[
+      (I\otimes |f\rangle\langle u|)A(U)
+       (I\otimes |v\rangle\langle f|)
+        =A_{uv}\otimes |f\rangle\langle f|.
+   \]
+   Commute successively with \(R_j\otimes I\) as in the descent,
+   using all one-qubit Paulis \(R_j\). The spectator projection
+   persists. The physical representatives of the logical Paulis
+   can avoid the indicated site colors by \(d>qw\). Ignoring all
+   spectator insertions, the physical product of the remaining
+   transversal letters is scalar at each leaf.
+
+For detail on the second estimate, in a compressed word with
+spectator factors between transversal letters, let \(W_j\) be the
+physical prefix of transversal letters alone. The prefix identity
+of =lem:words= has the same rotated projectors, interleaved with
+the lifts of the spectator factors conjugated by \(W_j\) at their
+positions. This follows by cancellation, since each lift commutes
+with \(\Pi\). These are contractions supported on \(E\), even
+when the lift is not transversal. In the right-to-left replacement
+the suffix is now contained in count at most
+\[
+            D|E|+Dw\sum_{i>j} k_i .
+\]
+Use the paper's geometric degree schedule at scale \(h\), with
+its constants \(b,K,\ell,m\). Choose \(\rho<1/4\) and the energy
+allowance \(\epsilon\) so that
+\(K(D\rho+\ell m^2\epsilon)\le b(\log2)/8\), and take \(Cc\le
+\epsilon\). The exponential error proof goes through. The final
+terms occupy fewer than \(h\) sites including \(E\). Restricting to
+the \(f\) matrix element proves the desired leaf estimate. All
+inversions in the descent are on the two-dimensional matrices only.
+
+Now assume the full \(A(U)\) has small commutator with \(Q\) as
+in the one-qubit restart. Choose its larger diagonal block in norm
+and take \(u,v\) to be left and right singular vectors attaining that
+norm. In \(A_{uv}\) the selected diagonal entry has modulus at least
+\(\alpha-T_0/2\), the other has no larger modulus, and its commutator
+with \(Z\) is at most \(T_0\). The two estimates just proved give
+exactly the same restart by the singular or invertible case. The
+adjacent estimate then controls both off-diagonal entries of every
+\(B_{u'v'}\), using this one dominant \(A_{uv}\). Taking suprema over
+\(u',v'\) controls the full off-diagonal blocks of \(A(W)\) in
+operator norm, with no dimension loss. This propagates from the
+identity. Bounded \(h\) uses the same union bound as before.
+
+For singleton updates, a convenient sufficient condition is that
+the restricted symplectic form on \(\mathcal G_j\) have rank
+\(2k-2\) for some \(j\) with \((2k-1)(j+1)\le\rho h\).
+Choose a basis of the subgroup from its defining generators, of
+which at most \(2k-1\) are needed because \(P\notin\mathcal G_j\).
+The union of their supports realizes the whole subgroup and hence
+a nondegenerate subspace of the required dimension. In particular,
+for fixed \(k\ge2\), failure of the full exponent along a family
+requires rank at most \(2k-4\) at this smaller scale on the failing
+subsequence. The two cylinder families show why this necessary
+condition is insufficient by itself.
+
 * Checks on the existing proofs
 :PROPERTIES:
 :ID: org:01a277b6-955f-76d4-8871-8b39a45681a6
@@ -571,13 +729,17 @@ the discrete obstruction survives interpolation.
 3. Settled. Small distance in the all-input theorem is handled by
    operator factorization and restricted Pauli averaging. Full
    cleaning of every logical operator is unnecessary.
-4. Open beyond this gate. For general best-input codes with at least
-   two logical qubits, \(t_P\) alone cannot classify the optimum.
-   A useful next question is which other logical eigenspaces can
-   support an independent sweep. A test would be to prove a bound
-   depending on the available controls, matching both the cylinder
-   and the unencoded array examples. These arguments also do not
-   settle exact optima for unaligned updates in =finite.tex=.
+4. Settled. A common small support for the other logical qubits
+   allows the one-qubit argument to pass through matrix elements,
+   with no cost in their number. Conversely the two cylinder
+   families show that even the full subgroup filtration cannot
+   classify the optimum.
+5. Open beyond this gate. Which physical arrangements allow the
+   independent control sweep when several logical pairs lack
+   small representatives? Any proposed invariant must distinguish
+   the two cylinder families despite their identical filtration.
+   These arguments also do not settle exact optima for unaligned
+   updates in =finite.tex=.
 
 The counterexample, the uniform-input proof and the one-qubit proof
 are directed answers to this card. No incidental discovery entry.
