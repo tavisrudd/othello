@@ -92,6 +92,16 @@ leaves residual budget B-d. Compare three regimes in order.
   the interface alone. Allow repeated attachment only up to the announced
   catalogue limits. Track remaining permissions under nesting.
 
+First test the following restricted case. Admit any subcatalogue of
+optional families with fixed menus, no shared state and positive integral
+total load for each nonskip choice. Given different values, try retaining
+only families used by the better solution. Check both inequality
+directions and ties. Compare the resulting budget bound with the
+least separating subcatalogue, and try to attain it with unit jobs.
+Then ask which smaller tests suffice when families must occur in
+groups or only as prefixes. Removing individual jobs can now leave
+the permitted class. Record the cost of restoring admissibility.
+
 First target a necessary and sufficient test for the third regime that
 avoids enumerating every outside instance. Test one boundary state first,
 then two with restricted compatibility. Measure the smallest number of
@@ -139,6 +149,15 @@ costs from preprocessing. Stop if only a change of encoding remains.
 :ID: org:01a27a95-e325-7465-bbf6-acd3ff2c5c97
 :ADDED: [2026-12-15 Tue 09:42]
 :END:
+- Begin with [[file:../2026-08-27-c980-higher-rank-contextual-minimality.md][C980]], lines 906–995 and 1000–1154, and the
+  [[file:../2026-08-27-c980-structural-compression-hostile-proof-literature-audit.md][comparison audit]]. It already distinguishes a family response from
+  independent coordinate tests. It gives a saturated Pareto multiplicity
+  bound and, with helper budget h, a separating context of length at
+  most max(2,h+1) and rank at most min(t,h) for the specified linear
+  model. Compare the restriction step to deletion of unused jobs.
+  Target a sharp realizable test family or a dynamic separation beyond
+  that argument. Check fixed shared capacities before treating a
+  batch of requests as independent.
 - [[file:../2026-07-17-c246-contextual-minimality.md][C246]] already identifies interchangeable components by effective
   responses on realizable inputs. Its masked one-dimensional example
   is the control for B. [[file:../2026-07-16-c233-terminal-closure-transfer.md][C233]] treats weighted terminal composition.
