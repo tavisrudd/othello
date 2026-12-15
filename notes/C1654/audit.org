@@ -1,0 +1,155 @@
+#+title: Additional literature audit for odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+Zero full text reads in this supplement. Four external partial reads
+here, eight in count.org and ten in fields.org (nonexclusive, including
+the same preprint in all three). One additional individual metadata
+record here. Those two delegated files are integral parts of the audit.
+Checked their opening counts against their individual markers. Use
+alongside C1648/higher.org, C1651/search.org and C1653/sources.org,
+without upgrading any depth from those earlier passes.
+
+* Owning claim–proof–novelty ledger supplement to C1652/evidence.org
+:PROPERTIES:
+:ID: org:01a27b1c-92af-746a-b582-892abdb04612
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+These are private positioning decisions. No priority claim is approved.
+
+1. thm:one-extension and prop:transition. The case to emphasize is
+   horizontal propagation at a single central critical point for
+   *higher* odd symmetric powers, with simultaneous control of all
+   finite characters in one prescribed abelian product. Evidence in
+   9d69f9c21, sections/period.tex, local.tex, measure.tex, fields.tex.
+   Compare FN below and fields.org [FN], [MR], [CF], [KK]. The
+   weight-two iteration follows closely from FN once the old field
+   splits at the new conductor primes. The group realization, local
+   finiteness and Northcott property alone are covered by [CF].
+   Cite that construction if revising. Within these targeted reads
+   I did not locate the full higher-power conjunction. Priority remains
+   open, including the exact extent of the general axiomatic route.
+2. thm:field-count. FN §5 is direct precedent for newforms.
+   Compare count.org, especially the elementary abelian conductor
+   weight there. The proposed distinction in upgrades.org §§2–3 is
+   achieving the full order of the restricted count under simultaneous
+   higher-power nonvanishing even with finite splitting conditions.
+   No independent novelty claim for the exponent, sieve or pivot trick.
+3. lem:supply and lem:intersection. See upgrades.org §1 and FN §2
+   below. Record a quantitative sufficient criterion under full image.
+   No priority claim for the simple-group decomposition or torus count.
+   For the additional field properties in §4 compare fields.org [CF]
+   and [KK]. Retain all analytic hypotheses.
+
+* Direct records
+:PROPERTIES:
+:ID: org:01a27b1c-92af-746a-b582-89296569335c
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+Partial means the following indicated passages of shared litcache
+pdftotext, cache keys arXiv:ID without version, from
+https://arxiv.org/pdf/ID. Digests are PDF SHA-256. Comparisons
+are my inferences about these preprints only.
+
+- Fischer–Nordentoft (FN), arXiv:2606.31646v1, partial, opening 1–10,
+  §1 lines 338–357, proof of Theorem 1.4 lines 607–625, Proposition
+  2.24 opening 1273–1291, Theorem 3.2 lines 1396–1410, in addition
+  to the reads in count.org and fields.org.
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  Joint marginal counting is already present. Large symplectic image
+  in Proposition 2.24 is not a hypothesis one can simply assume
+  for a symmetric power. The finite correction for all powers is
+  explicit. Keep the draft's attribution.
+- Gehrmann arXiv:1511.01771v2, partial, lines 1–9 and Corollary 4.12
+  lines 3347–3358. Weak ordinarity in the measure assertion.
+  133b8f7df1eeb3a12d20f4520790bfb0b589278f6eb5af78d10a919b3f80f652.
+- Dimitrov–Jorza arXiv:2508.08176v1, partial, lines 1–18, Theorem 19
+  opening 2605–2613. Refined local vectors are relevant background.
+  The displayed interpolation there varies conductor over p.
+  c004fec3c7ef6ef75459faa3b1bfa53da09773f6ed7c46e0e03891cd8bdb8e84.
+- Diaconu arXiv:2612.09182v1, partial, abstract 1–17 and introduction
+  lines 128–130, 140, 145–148. The simultaneous twists there are
+  quadratic. No reliance on the density inputs discussed there.
+  ce4fd928cc7461ad939a6d43942a9ffa1006cce1e2fb0f76050742f440258ead.
+- DOI 10.5281/zenodo.24720912, abstract/metadata only. OpenAlex
+  W7241943122 title and DOI, https://zenodo.org/api/records/24720912
+  title and links to record 25073540 v4 files. Cyclic extensions and
+  invariant parts of Sha in title. No theorem assessment or PDF read.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27b1c-92af-746a-b582-89288c71bc0b
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+2026-12-15. web.run search_query, medium, one q per line. Returned
+URL-bearing blocks / headings inspected, duplicates retained, split
+on /-{25,}/, trim, retain literal https://, take first eight, first
+line before ' (http', up to 95 characters. Additional first 440
+characters of zero-based blocks 0 and 2 in 41, 0 and 5 in 43.
+Promote leads on tame horizontal nonvanishing, joint residual tests,
+or Shalika interpolation. Only a heading screen, noisy particularly
+47–48. The empty return in 49 gives no useful coverage.
+#+begin_example
+40. [10/8] "horizontal p-adic" "Shalika" higher rank GL2n twists nonvanishing zeta integrals distribution L-function 2026
+41. [18/8] "nonvanishing" "odd symmetric powers" twists central L-values abelian extensions Shalika Dirichlet nonvanishing infinite
+42. [19/8] "horizontal" "simultaneous" nonvanishing higher-rank motives "Nordentoft" abelian L-values 2026 modular symbols arXiv
+43. [18/8] "Mazur-Tate" "Shalika" GL(2n) theta elements tame norm relations Dirichlet twists conductor primes nonvanishing
+44. [24/8] simultaneous Frobenius multiple elliptic curves Goursat projective mod ell independent traces Serre product
+45. [19/8] "horizontal" nonvanishing twists "Fischer" Nordentoft elliptic curves simultaneous 2026 Kato
+46. [17/8] "Birch lemma" Shalika GL(2n) simultaneous twists p-adic horizontal Sun Januszewski
+47. [6/6] "Shalika" "orderly primes" symmetric powers "Fischer" arXiv non-vanishing GL2n
+48. [9/8] "even order" "projective image" elliptic curves simultaneous primes "Goursat" PSL2 Lang Trotter
+49. [0/0] "odd symmetric powers" "non-vanishing" Dirichlet twists central values Shalika simultaneous nonvanishing horizontal site:arxiv.org
+#+end_example
+
+zbMATH Open GET https://api.zbmath.org/v1/document/_search with
+search_string below and results_per_page indicated. Read all returned
+identifier and title pairs for successful requests, targeting direct
+simultaneous twist results or Shalika analytic constructions, with
+earlier audit coverage reused for overlapping leads.
+#+begin_example
+10  ti:"horizontal" & ti:"non-vanishing"       1/1
+5   ti:"simultaneous non-vanishing" & ti:"twists"   4/4
+10  ti:"orderly primes"                       HTTP 404, unassessed
+10  ti:"Shalika" & ti:"p-adic"                7/7
+#+end_example
+The first query repeated. Initial last two requests at page size 5
+gave no usable counts. Only numeric totals with actual rows accepted.
+
+* Forward leads and limits
+:PROPERTIES:
+:ID: org:01a27b1c-92af-746a-b582-8927c452044e
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+Pinned FN. Exact GETs on 2026-12-15.
+#+begin_example
+https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2606.31646
+https://api.openalex.org/works?filter=cites:W7166854631&select=id,doi,title
+https://api.crossref.org/works/10.48550/arXiv.2606.31646
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2606.31646?fields=title,citationCount
+#+end_example
+OpenAlex HTTP 200 cited_by_count=2, meta.count=2, inspected both
+titles, identifiers and DOIs, promoting the simultaneous nonvanishing
+title to text above (W7248758349) and checking the other metadata.
+Crossref 404 resource not found. Semantic Scholar 429 rate limited.
+Neither error is zero. A zero would require a resolved matching work
+and numeric zero in is-referenced-by-count or citationCount respectively.
+No forward closure or graph-based negative. MathSciNet NOT COVERED
+(institutional authentication), Google Scholar NOT COVERED (automated
+access constraints). Uninspected hits and journal versions remain open.
+
+* Surface check
+:PROPERTIES:
+:ID: org:01a27b1c-92af-746a-b582-892683f2a8e9
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+No reversal of the open verdict in C1652/evidence.org. Checked that
+inventory, the C1653 report snapshot, the comparison in the manuscript
+and README for odd-symmetric-nonvanishing, and the lane index,
+sequence and findings for the alias. No new public priority statement.
+This supplement alone records the added comparison. No change to
+those surfaces or the bibliography. Author review precedes revision.
