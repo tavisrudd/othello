@@ -75,7 +75,11 @@ In particular one never takes a limit of raised eigenforms.
 Let G be the unitary group of the split skew-Hermitian space
 of dimension six over F. Its relative rank over k is three.
 Use the additive character and splittings of [[file:local.org][the simultaneous
-local construction]]. Write B₀ for the places above 2,3,11.
+local construction]]. The line splitting μ is the norm pullback
+of the character in =sym5-fano-selmer= §6.6, unramified away
+from 11, with real conventions extending a fixed embedding
+of \(\mathbf Q(\sqrt{-11})\). The PEL line used later
+involves \(\mathbf Q(\sqrt{-33})\) independently. Write B₀ for the places above 2,3,11.
 
 ** First descent
 :PROPERTIES:
@@ -133,7 +137,8 @@ a there and write \(\pi_0=\bar A_0\). The reverse integral
 against \(\bar a\) pairs nontrivially with the original input.
 
 Now choose [[file:split.org][one split t]] with scalar elliptic image of order
-seven modulo 29, t≡1 modulo 7 and t≡4 modulo 13. At *both*
+seven modulo 29. Omit both extra congruences in that
+construction by [[file:affine.org][the affine argument]]. At *both*
 places over t, the cyclic span of the reverse function admits
 the unramified source as quotient. Its complete-flag module
 tensored with the line oscillator's row module contains the
@@ -162,8 +167,12 @@ Dalal argument, now giving trace isolation directly for
 Labesse 5.3. It includes *ramified split* components. The two
 Green types give depth-zero supercuspidals, so the transfer
 \(\Xi\) of τ is a single cusp. The doubled real coordinates
-\(7,5,3,-1,-3,-5\) give regular algebraicity. Put
-\(\Pi^\natural=\Xi\mu^{-1}\), μ the line splitting character.
+\(7,5,3,-1,-3,-5\) give regular algebraicity. The transfer is conjugate
+self-dual, hence tempered everywhere by
+[[https://arxiv.org/pdf/2108.06998v1][LTXZZ on deformation, Proposition 2.3.3(1)]].
+Thus the good spherical inducing characters of τ are
+unitary by the split and inert base-change formulae. Put
+\(\Pi^\natural=\Xi\mu^{-1}\), μ the line splitting character. The twist is unitary.
 
 Use only the local maps and the split matrix and inert Jacquet
 calculations in [[file:../C1554/fixed-theta-transfer.org][the fixed transfer]], from “Project first”
@@ -193,7 +202,7 @@ choice is fixed now. Common multiplicities are harmless.
 :END:
 
 Take the six-block R in the rank-seven weight-zero normalization.
-Use Allen 2.1.2 on the algebraic Ξ first, then the character
+Use the same Proposition 2.3.3(2) on Ξ, then the character
 \(\mu^{-1}|\cdot|^{-1/2}\) and twist three. The corrected
 weights are ±1,±2,±3. Equivalently use the two intervals in
 [[file:../C1554/odd-directed.org][the two-twist calculation]], whose intersection is [−3,3].
@@ -202,43 +211,36 @@ Use Mieda 5.1, 5.3 as in [[file:split.org][the split prescription]]. At t a gene
 of tame image has eigenvalues \(\xi^{t^i},0\le i<6\), ξ of
 order \(t^6-1\), with cyclic Frobenius. Since 29 does not
 divide this order, the residual block r is absolutely irreducible.
-There are four uses of this same orbit.
+Use [[file:affine.org][the finite fibre proof]] in this order.
 
-1. The order-seven element acts as a primitive scalar on R.
-2. The order-thirteen element and the singleton give seven
-   distinct residual roots for both conjugate split factors.
-   Its cyclotomic character is one. This supplies the odd
-   completely split concentration test independently of w.
-3. On the full elliptic lattice kernel over F, z modulo \(29^n\)
-   surjects onto T[n] by the central involution, irreducibility
-   and Nakayama. This conclusion survives intersection with
-   the two conjugate odd residual kernels by the Sylow argument
-   in [[file:../C1554/finite-odd.org][the integral image proof]], now at t. Indeed pro-13
-   inertia is in the kernel of the reduced cocycle there.
-   A 13-Sylow containing its image is diagonal on the seven
-   distinct lines in each factor. Its normalizer has order
-   prime to 29, so Frattini's argument rules out a nonzero
-   elementary abelian 29 quotient arising from this restriction.
-4. On the larger kernel K of E[29] over F, Γ=r(K) contains
-   both the full tame generator and a monomial six-cycle from
-   the seventh power of Frobenius. Choose \(s_0\in G_k-G_F\)
-   with residual elliptic matrix diag(5,20). Conjugate duality
-   on r gives \(r(s_0 h s_0^{-1})=A r(h)^{-t} A^{-1}\)
-   for \(h\in G_F\), hence \(r(s_0^2)=a AA^{-t}\) by Schur.
-   Since \(s_0^{14}\in K\), the [[file:square.org][six-line lemma]] gives
-   \(k_0\in K\) making \(r((k_0s_0)^2)\) have simple spectrum
-   disjoint from the prime field. This is the step replacing
-   control of a prescribed nonsplit packet. It allows arbitrary
-   dependence between the odd and elliptic residual systems.
+1. The power \((t^6-1)/(t-1)\) of the generator acts as
+   a scalar of order t−1 on R. Its first seven powers
+   including identity are distinct. The generator itself
+   and the singleton give seven distinct residual roots
+   on both conjugate split factors. Its cyclotomic
+   character is one. This supplies the odd completely
+   split concentration test independently of w.
+2. Choose a lift s outside \(G_F\) over k with elliptic
+   image of order 14 modulo \(29^n\) reducing to diag(5,20).
+   The unique line fixed by its square in T[n] is fixed
+   before squaring. On the elliptic kernel at that level
+   z surjects onto T[n] by the central involution,
+   irreducibility and Nakayama. Translate s there to make
+   the projection of \(z(s^2)\) onto that line a generator.
+3. Freeze the resulting affine action. On its kernel K
+   over F, keeping the entire elliptic action at depth n,
+   Γ=r(K) contains both the tame generator and a monomial
+   six-cycle from Frobenius raised to \(d=7\cdot29^b\)
+   for b sufficiently large. Also \(s^{2d}\in K\).
+   Conjugate duality on r gives
+   \(r(shs^{-1})=A r(h)^{-t} A^{-1}\) for \(h\in G_F\),
+   hence \(r(s^2)=a AA^{-t}\) by Schur. Apply the
+   [[file:square.org][six-line lemma]] with the coprime exponent d as in
+   [[file:affine.org][the extension]]. Varying s in this fibre makes
+   \(r(s^2)\) have simple spectrum disjoint from the
+   prime field. No joint image assumption enters.
 
-Pass to the prime-to-29 part of this element in the joint
-elliptic, quadratic and odd image. Its residual elliptic action
-and squared odd action are unchanged. On T the line reducing
-to the unique squared root 1 has unsquared eigenvalue +1,
-hence is integrally fixed. Translate on the kernel in step 3.
-Projection of the cocycle of the square onto that line changes
-by twice the projected translation. Make it a generator modulo
-\(29^n\). Apply Chebotarev on the finite data, including the
+Apply Chebotarev on the finite data, including the
 affine action. Use a degree-one place of k inert in F over
 a sufficiently large p with \(p\equiv13\bmod29\).
 Write w for the place over it in F and \(q=p^2\).
@@ -289,8 +291,8 @@ The [[file:../C1554/coefficient-geometry.org][good model comparison]] gives crys
 
 Lift the definite f₁ to the integral fixed class on the model
 and restrict to the generic fibre. Use [[file:../C1554/packet-forcing.org][full away equivariance]]
-on the separate odd tower. Project rationally to a full finite
-isotype with nonzero component. All its automorphic contributions
+on the separate odd tower. Consider in turn every full finite
+isotype with nonzero rational projection of this restriction. All its automorphic contributions
 have the stated good standard factors, including inert ones,
 so the singleton gives a pole at one. The cuspidal block is
 regular and nonzero there.
@@ -319,7 +321,7 @@ identity there. The lift has a nonzero fixed component for
 \(\Phi_w\), invisible on R by construction. Hence the first
 space occurs and parity excludes the second. Simple roots
 of the polynomial on the translates exclude extensions.
-Thus the integral restriction itself is globally fixed
+Sum over all such isotypes. The integral restriction is globally fixed
 by torsion-freeness. Pair to get \(\ell:B\to O\).
 
 ** A detected inertia class
