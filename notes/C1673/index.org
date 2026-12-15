@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1673
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved beginning both arithmetic backfills
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 15:39]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+- Card state STARTED → DONE [2026-12-15 Tue 15:56]
+  Note: Two reviewed guides complete, local mirrors verified and tagged.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
@@ -38,10 +42,15 @@ summary entries, this card and the matching local mirrors. No changes to
 the manuscripts or mathematical claims. Rebuild from pinned tools, compare
 rendered pages and links, audit the export and repeat checks downstream.
 
-* TODO Visual guides for sym5-griffiths-exceptional and sym5-fano-heights
+* DONE Visual guides for sym5-griffiths-exceptional and sym5-fano-heights
 :PROPERTIES:
 :ID: org:01a27bdb-abaa-72e6-a363-8c8012ea497b
 :ADDED: [2026-12-15 Tue 15:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 15:56] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
 
 Tavis approved the two proposed backfills with “begin” on 2026-12-15.
@@ -86,3 +95,16 @@ interval calculation. Keep the mathematical scope of the published papers.
   Both merit minor revision. Confirmed the signed determinant correction,
   the two missing implications and the shared cycle B against the sources.
   Editorial disposition pending. No push or live deployment test.
+
+- Final disposition, 7e496fff8. Tavis said “when ready”. Included the
+  shared cycle on plate 1 of each guide and cross-linked the two READMEs.
+  Corrected the determinant and expanded the trace factor. Added the
+  restriction and eigenvalue steps and used the two prime factors of the
+  common quotient. Kept the genus bound for the cases that occur.
+  Inspected all five changed sheets in colour and grayscale. The other
+  PNGs are unchanged. Both byte checks, Firefox checks at both widths,
+  label, accordion, disclosure, summary and export checks passed.
+  Clean standalone make visual release-check passed separately for
+  sym5-fano-heights a5a3ebe v0.22.1 and sym5-griffiths-exceptional b27032d
+  v0.4.1. These supersede the reviewed copies. No incidental research
+  observations. Publication and live checks remain with Tavis.
