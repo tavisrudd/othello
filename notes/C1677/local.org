@@ -1,0 +1,321 @@
+#+title: C1677 · Two split tests and one definite period for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Scope and order
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0cca8dd1db6
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Assume the separated first descent with its holomorphic real pair,
+the equal-rank doubling calculation under central nonvanishing,
+and the real trace sign for the return transfer. This checks the
+interface from that calculation to a fixed nonzero integral test.
+Use \(G=U(W)\) hyperbolic of rank six over \(k=\mathbf Q(\sqrt3)\),
+\(F=k(\sqrt{-11})\), \(H_m=U(V_m)\) definite and
+\(V_7=V_6\perp\langle1\rangle\). Keep the same additive character,
+rational polarization, splittings \(1,1,\mu\) for \(W,V_6,V_7\),
+and splitting \(\mu\) for the line as in §6.6. Let
+\(\sigma_0\) be the descended cusp representation of G.
+
+Take the exceptional set B exactly above 2, 3 and 11 in the first
+descent. In the notation of C1674/labesse put *all* other transfer
+twist defects into D, along with \(v\mid29\) and the genericity
+test. The discriminants and conductor of the elliptic input have
+no further prime divisors. The two split Green tests can be
+chosen *after* the first pairing. No inert auxiliary type,
+independent split cuspidal place, or second search for spherical
+vectors in the definite period is needed.
+
+* Freeze every good place in the first pairing
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0cb0d81ff5b
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+At each place outside B the trace character has conductor the
+integers and \(\mu\) is unramified. Use the hyperbolic lattice
+from the polarization, the standard self-dual target lattice
+\(N_6\), and \(N_7=N_6\oplus\mathcal O_F\) locally. Write
+\(K_G,K_6,K_7\) for their stabilizers. Then \(K_7\cap H_6=K_6\).
+This includes v where the local algebra is split since 3 and
+−11 are both nonsquares modulo 29.
+
+In the Schrödinger model the target acts by pullback. The
+integral Siegel Levi and upper radical fix the lattice indicator
+by the unramified formula. Fourier transform preserves its line
+by self-duality, so the opposite radical fixes it as well.
+These generate the compact at both split and inert places.
+Reduce first to the finite Siegel double cosets, represented
+by partial Witt swaps. Each swap is a product of alternating
+upper and lower root elements on that pair. The remaining first
+congruence subgroup admits block elimination since the first
+diagonal block is invertible. This works for the line, six,
+seven and the double.
+
+At every such place take the normalized spherical section
+in the doubling integral with spherical cusp input. Its
+preimage at zero can be taken to be the indicator of
+\(N_6^3\) tensored with its conjugate.
+The diagonal and anti-diagonal change is integral with integral
+inverse, the partial Fourier transform preserves the self-dual
+indicator and its value at zero is one with self-dual measures.
+Thus this is the spherical section by Iwasawa. The unramified
+local factor at zero is finite and nonzero, by temperedness and
+the local denominator at the positive integers. In decomposing
+the section into coherent summands and simple tensors elsewhere
+retain *all* these factors throughout. Even at inert good places
+the desired self-dual preimage already supplies the whole
+spherical vector. Only the components at B have to vary in
+the coherent-summand argument. The nonzero global value selects
+the coherent target, so no global form was prescribed in advance.
+
+Consequently the nonzero first pairing can be taken in the form
+\[
+ r(g)=\int_{[H_6]}\Theta_6(g,h;\varphi)\overline{a(h)}\,dh,
+ \qquad \langle r,u\rangle_{[G]}\ne0,
+\]
+with the real vacua, pure \(u\in\sigma_0\) spherical outside B and \(a\) fixed
+by \(K_6\) there. Indeed the first definite lift is already
+fixed, and projecting to one irreducible copy A commutes with
+the compact action. Take \(a\in A\) and \(\pi_0=\bar A\).
+Fix this product level for both a and \(\varphi\), shrinking
+only at B. One deep
+congruence condition above 11 suffices for neatness, since
+the eigenvalues and all products of their powers then lie
+in a torsion-free ball about one.
+
+* Prescribe both split types
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0ca1eef95a1
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Take \(t>1000\) split completely in F with the stipulated scalar
+elliptic class of order seven, \(t\equiv1\bmod7,\ t\equiv4\bmod13\).
+Avoid all fixed defects. At each of \(t_1,t_2\) over t choose a
+first projection and write \(C=\mathrm{GL}_6(\mathbf Z_t)\).
+Here \(\sigma_0\) is unramified tempered, so its full unramified
+principal series is irreducible. Its first congruence invariants
+are the finite complete flag module. The split line oscillator
+contains the nonzero row module by indicators of residue classes
+in the matrix polarization. Indeed the group acts by change of
+variables up to a determinant character and modulus. The
+partial Fourier transform on the second split summand changes
+Levi actions only by Jacobians, trivial on units. The integral
+Siegel Levi realizes every unit determinant, proving the claim
+about the character.
+
+Take D the cuspidal of \(\mathrm{GL}_6(\mathbf F_t)\) attached
+to a generator of the character group of \(\mathbf F_{t^6}^\times\).
+Its Frobenius orbit has size six. Use the same prescription
+at both places. In the tensor of the two permutation modules
+the last coordinate row and the opposite flag have stabilizer
+\(H=\operatorname{diag}(B_5^-,1)\). Every finite cuspidal D has
+an H-fixed vector. Indeed, choose a nondegenerate upper
+unitriangular eigenvector b by descending through columns
+6 to 2. At column j the preceding characters are preserved by
+the mirabolic in the first j coordinates. A zero character on
+the new column would fix a vector under the entire radical of
+block sizes \((j-1,7-j)\), impossible by cuspidality. Arrange
+each nonzero character on entry \((j-1,j)\) by the upper-left
+general linear group. For \(1\ne h\in H\) take the last changed
+row i. Conjugation changes the character in column \(i+1\),
+since the last row of the inverse i-block is changed. Thus
+\(hb\perp b\) and \(\sum_{h\in H}hb\ne0\). Finite reciprocity
+gives D in the tensor. This works for either dual choice.
+
+* A cyclic span suffices
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0c9ef52f4bf
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Put \(S=\{t_1,t_2\}\). Use only the \(G_S\)-translates of the
+one function r and their linear span. Pairing with
+\(\overline{w_S\otimes u^S}\) maps this span onto
+\(\sigma_{0,S}\). The integral converges by cuspidal decay,
+is equivariant, and defines a smooth dual vector by the compact
+stabilizer. Admissibility and unitarity identify the target.
+The map is nonzero and that target irreducible. All translates
+keep the same a and the same data at v and infinity.
+
+Tensor with the line Schwartz space at S and lift a nonzero
+vector of type \(D_1\boxtimes D_2\) by exact compact averaging
+over \(\mathbf C\). Append the line vacua at infinity and the
+line indicator at v. Write the lifted tensor as \(\sum_i r_i
+\otimes y_i\). There exists \(g_0\) with \(\sum_i r_i(g_0)y_i
+\ne0\), by linear independence after grouping the second factors.
+With \(S'=S\cup\{v\}\cup S_\infty\) apply the oscillator at
+\(g_{0,S'}\) to this nonzero value. Choose a rational point
+where it is nonzero by weak approximation. Outside \(S'\) take
+compact open cosets through the point, shrinking one above 2.
+Bounded denominators and real Schwartz decay give a summable
+lattice majorant. Only the chosen point survives in the limit.
+Pull a successful outside test back by the inverse oscillator
+at \(g_0^{S'}\). Thus multiplication by the line theta gives
+a nonzero function \(F_b\). Evaluation did not alter the input at v.
+
+Even the odd level defects can be confined to B and S. To see
+this, take \(g_0\) integral outside B by left rational translation.
+Indeed \(|d_F|=12\cdot11\cdot132\), giving Minkowski bound
+\(198/\pi^2<21\). Above 5, 7, 13, 17, 19 no prime has norm
+below 21. Only 13 splits in k on this list, and −11 reduces
+to the nonsquare 2 there. Thus the class group after inverting
+66 is trivial. Write a finite norm-one determinant as
+\(x/\bar x\) by local Hilbert 90 with x an idele. Make x a unit
+outside B by a principal multiplier. Such rational determinant
+corrections and local unit determinants lift through the
+hyperbolic Levi. Strong approximation on the simply connected
+special unitary group, noncompact at infinity, now gives the
+stated translation. Use additive strong approximation away from
+one place over 2 to take the rational point integral outside
+\(S'\cup B\). Use lattice indicators at every place outside
+that union. The inverse oscillator there preserves them.
+
+The multiplication is equivariant, so \(F_b\) retains both compact
+types. For any proper parabolic and evaluation point the
+constant term functional is invariant by the corresponding
+conjugated unipotent radical. Its intersection with C surjects
+onto a conjugate finite radical by Iwasawa. Cuspidality of D
+kills the functional. Thus \(F_b\) is cuspidal, and any irreducible
+projection with nonzero image retains both types. At infinity
+the product vacuum gives lowest character \((4^3;-3^3)\)
+and is killed by the lowering operators. At v it is spherical.
+
+Take \(w=P_\tau F_b\ne0\) in a cuspidal copy. The types above
+belong to \(\tau\), with duals on \(\sigma_1=\bar\tau\).
+All \(r_i\) used the same a. Consequently \(F_b\) is a *single*
+reverse integral against \(\bar a\) of the rank-seven kernel with
+Schwartz input \(\Phi\) the corresponding sum of orthogonal
+products. This follows from the product of rational sums,
+the multiplying splittings and the tensor Fourier transform.
+For \(a_7(h')=\int_{[G]}\Theta_7(g,h';\Phi)\overline{w(g)}\,dg\),
+compactness and cuspidal decay give
+\[
+ \int_{[H_6]}\overline{a(h)}a_7(h\oplus1)\,dh
+       =\langle F_b,w\rangle=\|w\|^2>0 .
+\]
+The product indicator is exactly that of \(N_7^3\) at v.
+Thus \(a_7\) is \(K_7\)-fixed there. Select one irreducible
+definite projection \(\pi_1\) retaining nonzero period by the
+finite-level decomposition. No individual summand of \(\Phi\)
+needs a nonzero projection, nor must a reverse lift be cuspidal.
+
+* Consequences and costs
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0c844cbd282
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+At each split test the inflated D extends to the product of C
+with the center via the local central character of \(\tau\).
+Its compact induction is the irreducible depth-zero supercuspidal
+up to unramified twist, hence equals the local factor by compact
+reciprocity. Under the real sign input, Labesse 5.3 gives
+local base change at *both* split places, even though ramified.
+One such factor excludes every proper parabolic induction or
+noncuspidal discrete string. The resulting cuspidal transfer
+has tame inertia characters \(\theta^{t^j}\), \(0\le j<6\),
+for the chosen generator \(\theta\), up to inversion. The
+opposite projection gives duals. Unramified normalizations and
+the correction by \(\mu\) preserve inertia. As t has order seven
+modulo 29, \(29\nmid t^6-1\). Hence all six stay distinct on
+reduction. No value of the inducing character on a uniformizer
+has been imposed.
+
+Keep the previously fixed \(K_6\). It fixes every translate of
+\(\varphi\) used above since the two actions commute. It acts
+trivially on the line. Thus it fixes \(\Phi\), \(a_7\) and
+the projected vector even at the two test places. Alternatively
+average the odd vector over \(K_6\). Translation of a in the
+integral preserves the period. At each exceptional
+place take a lattice stabilizer containing \(K_6\) and a deep
+normal congruence subgroup J therein fixing the average and
+satisfying \(J\cap H_6\subset K_6\). Put \(K_7=K_6 J\) locally.
+This gives exact intersection. Take both groups deep at the
+chosen neatness place, and the paired hyperspecials everywhere
+outside \(B\cup S\), in particular at v. All these averages precede the integral
+test. No assertion that their denominators are 29-units is used.
+
+At neat levels the period is a nonzero fixed volume times the
+counting sum. The full finite Hecke images are finite-dimensional
+rational matrix algebras closed under transpose, hence semisimple
+and split over a number field after extension. Use the isotypic
+spaces there, allowing all multiplicities. The rational counting
+sum is nonzero on some algebraic pure tensor. Conjugate both
+factors if using inverse-double-coset adjoints. Clear each
+denominator once and take a primitive vector in each lattice.
+The resulting finite valuation cost \(a'\) (possibly zero)
+is fixed before raising. No uniform bound across auxiliary
+primes is required. All exceptional levels enter the fixed
+omissions before choosing the moving depth.
+
+* What this settles for local costs
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0c72cfbd34e
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+The even level is hyperspecial outside B, including at both
+split tests. With the uniform good reduction input this meets
+the fixed-support hypothesis in C1677/exponent. In fact at
+any good place of residue characteristic different from 29 and
+the moving prime, the free unramified even module M of weight
+−1 has \(H^1(I,M)^{\mathrm{Fr}}=M(-1)^{\mathrm{Fr}}=0\) by
+purity. This applies to the class *after* integral contraction,
+irrespective of the odd level. At t one even has zero local
+\(H^1\) of the finite elliptic targets. Indeed a scalar Frobenius
+a of order seven gives a on \(\mathrm{Sym}^5(-2)\) and
+\(a^2/a=a\) on its Tate dual modulo 29. Thus both invariant
+groups vanish at every depth. Apply local duality and the
+local Euler characteristic at \(t\ne29\).
+
+Consequently no cost c is forced here. This does not bound
+\(a'\) or the trace-ideal cost. The optional stronger support
+statement for the odd level can be dropped without changing
+this conclusion.
+
+* Directed evidence and limits
+:PROPERTIES:
+:ID: org:01a27c02-7da1-7288-af12-c0c6e155b986
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+No external work read in full. Partial reads on 2026-12-15 in
+the shared cache, with PDF SHA-256.
+
+- Li, arXiv:2402.12159 v2, §2.1 formulas and §2.4 unramified
+  integral, extraction 123–166 and 315–368.
+  7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2
+- Gan–Qiu–Takeda, arXiv:1207.4709 v3, §§11.2–3, 4418–4454
+  and 4493–4554, splitting and doubling conventions only.
+  cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5
+- Labesse-CBCM-2011, author PDF, Corollaire 5.3 pp. 43–44,
+  2274–2342.
+  5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865
+- Ye–Zelingher, arXiv:1903.10413 v2, 247–268, Theorems 2.3,
+  2.4(1), 3.1, §4.1 opening, construction before 4.3 and
+  diagram in proof of 4.4 p. 11. Secondary for Green's finite
+  parametrization and the depth-zero correspondence.
+  6e169565a66d556ecf82a023f6c64bab478a9835e7fe96f1009695352fe90f0d
+- LTXZZ, arXiv:1912.11942 v3, 1724–1765 and 9024–9058,
+  Definition 3.1.11(3) and (5.21). Inclusion suffices there.
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+
+Local full texts read under notes/ for this comparison include
+C1554/direct-period.org and period-inputs.org e55697b00,
+C1554/auxiliary.org b914ad6f2, C1674/regular.org 8665b3c33.
+Partial local reads C1674/labesse.org 18b80bc37 lines 60–133,
+C1555/descent-disposition.org 7a339cccd 104–143,
+C1554/fixed-theta-transfer.org 317c00626 40–93,
+C1554/odd-contraction.org bae681dd3 28–86,
+C1554/even-without-transfer.org ac1153353 416–449,
+C1677/exponent.org 07c92272b 15–42 and 217–end, and
+papers/sym5-fano-selmer/sections/06b-period.tex b92da2b90
+34–74. Partial check against C1677/doubling.org, working text
+2026-12-15, 182–218 and 253–304, on the unramified preimage.
+The inert matching in regular.org is retired for
+this prescription. Keep its arithmetic replacement separate.
+The global analytic continuation, real isolation and the
+subsequent Galois comparison remain inputs to this check.
