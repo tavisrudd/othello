@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-26 Thu 20:07] [[file:../C1237/index.org][C1237]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
+- [2026-12-15 Tue 10:28] [[file:../C1646/index.org][C1646]] — Named edits: exact separating-length formula, labelled source is the quotient. Profile edits: counts are exact once refusals are total. Jointly legal comparison need not be transitive. See notes/C1646/report.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1646
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state TODO → STARTED [2026-12-15 Tue 10:23]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+- Card state STARTED → DONE [2026-12-15 Tue 10:28]
+  Note: Named edits: exact separating-length formula, labelled source is the quotient. Profile edits: counts are exact once refusals are total. Jointly legal comparison need not be transitive. See notes/C1646/report.org.
   Agent: opus-5.5-medium
   Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
@@ -46,10 +50,15 @@ conditions for reconstructing the answer. The first useful output
 is a pencil-and-paper example with expected answers at each read.
 No implementation, shared builds or public edits.
 
-* TODO Characterize when an allocation summary survives edits and replay
+* DONE Characterize when an allocation summary survives edits and replay
 :PROPERTIES:
 :ID: org:01a27ab1-55f5-741e-9df8-c89d8e719687
 :ADDED: [2026-12-15 Tue 10:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 10:28] \\
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 
 Start from the two unit-load choices. Work out score, used load and
