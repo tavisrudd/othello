@@ -154,6 +154,26 @@ The second bound in \eqref{eq:matching} gives at least
 the upper bound matches.
 \end{proof}
 
+\begin{remark}\label{rem:chain-cost}
+For any two nonadjacent chain indices \(i,j\), \(j\ge i+2\),
+even when they are not both odd, we get
+\[
+       \ell(I+2M E(a_i,a_j))=\Theta(j-i+\log|2M|),\qquad M\ne0.
+\]
+Move \(a_i\) to \(a_{j-2}\) as in the one-edge construction.
+The two vectors now occupy four consecutive strands. Of the
+\(j-3\) preceding strands and \(n-j-1\) following strands,
+one side has at least three since \(n\ge12\). Take the nearest
+three on that side. Their two chain vectors in order give \(u,v\)
+with \(\pair u v=1\), perpendicular to both active vectors.
+All unscaled mixed terms in the scaling argument now have bounded
+cost by the one-edge construction. Undoing the move gives a pure
+word within the stated bound. Conversely the entry in row \(i\),
+column \(j+1\) is \(-2M\). This forces a letter at every cut
+from \(i\) through \(j\) and gives the logarithmic lower bound
+by the operator norm estimate.
+\end{remark}
+
 \begin{corollary}\label{cor:weights}
 For maximum degree at most \(\Delta\), \(\Delta\ge1\),
 \[
