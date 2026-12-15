@@ -170,3 +170,23 @@ with content SHA-256 =86b89e1be8c341fba1839e69222dc3da0893133a59b7d89805eec9eea8
 The mirror is clean. No push, public release, deposit or DOI assignment.
 Tavis owns publication. After release retrieve the concept and version
 records for the exact repository before adding DOI links.
+
+* Public deposit and badge update
+:PROPERTIES:
+:ID: org:01a27751-0a5d-71c9-852c-59c8587b39b7
+:ADDED: [2026-12-14 Mon 18:28]
+:END:
+[[https://zenodo.org/records/25218212][Zenodo]] gives 2026-12-15 for the first public deposit of =v0.1.0=.
+The GitHub tag matches =50ab025a2e6faeba2f6c0806f066ac0f6e863a7c=.
+The version record gives [[https://doi.org/10.5281/zenodo.25218211][10.5281/zenodo.25218211]] as concept and its
+versions endpoint (size 25) lists one release, [[https://doi.org/10.5281/zenodo.25218212][10.5281/zenodo.25218212]].
+Both resolve and both DataCite records are findable.
+
+Scope and review carry forward for authority =e79ba70d40e73a9a19a0acd2861d88be5b3c5891=.
+Only the paper README and two portfolio links changed. Checked Shields SVG,
+protected text, summary, exporter plan, audit, sync and verification. All 14
+payloads match. Local =v0.1.1= points to =25b92d3df7c6caa63db5c5174d0c2bc7938cba04=.
+The standalone build passed. PDF bytes match the original deposit tag.
+Export digest =155cfeb9dca7b4a2421fd4fad8f7ab1ad419be90ec08b5c9c5d82ec40575e871=.
+Summary mirror =4fb21839b4c9b38efdfa5d107622464be65e93e0= carries both
+links with the pre-existing atlas differences untouched. No remote write.
