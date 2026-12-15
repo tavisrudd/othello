@@ -1,0 +1,261 @@
+#+title: C1677 · Referee report on the direct rank calculation for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d38778226707
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+I reviewed the complete private proof map =assembly.org= at
+=772f6a5a79=, reading its mathematical dependencies at the interfaces
+described below. I take the stated external theorems and the existing
+computer-assisted results as inputs. This report concerns the new
+deduction of a central zero.
+
+Suppose the base-changed central value is nonzero. The argument
+constructs a single nonzero definite period. For each depth it finds
+an inert prime where a primitive 29-adic Fano class tests the
+singular part of an arithmetic graph. An integral incidence bound
+survives specialization with a loss bounded by the valuation of
+the period plus a fixed adjoint length. Local orthogonality everywhere
+else then contradicts reciprocity at any sufficiently large depth.
+Three nonzero companion values descend the zero to the rational
+curve. Evenness and the certified nonzero second derivative give
+order two. The comparison with the seven-adic dimension uses a
+separate basis theorem.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d38681b1ab0b
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+This is a substantial arithmetic application. Even a very tight
+interval around zero would leave the main question undecided.
+The useful contribution here is the uniformity of the contradiction
+despite the moving cohomology. The proof needs one class at 29 and
+one nonzero period, with no estimate on its divisibility. The
+trace argument recovers just the part visible on inertia. Neither
+a classification of every moving eigenspace nor a second independent
+class at 29 is needed. I assess the claim only for this curve and
+twist. The proof supplies no leading coefficient formula. The
+all-exponents variant is separable from the main conclusion.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d385cb61ac54
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+I found no fatal obstruction or circular appeal to the central
+zero, subject to the explicit imports and the clarifications below.
+
+1. The class detected at 71 is residual. Restriction to F costs a
+   factor four and the injection on H¹ uses vanishing of invariants
+   of T[n−1]. Thus multiplication by 29 to the power n−1 detects
+   every reduction. The rational localization at 71 can vanish.
+   The basis statement in C1308 uses the same model and twist.
+2. The first descent must separate the GL list with the designated
+   variables held fixed. The fixed principal transfer at exceptional
+   places and interpolation elsewhere in C1674/labesse.org leave
+   a nonzero principal coefficient. Varying the designated variables
+   afterwards is essential. An omitted spherical unit alone would
+   give no Satake identification. Temperedness at split places
+   excludes residual real exponents. The ordinary lower bound in
+   degree 18 suffices because the cuspidal classes pair against
+   rapidly decreasing dual forms. For the return transfer the
+   compact roots pairing to one generate a compact subsystem.
+   Labesse 5.3 includes ramified split places. One of the two
+   supercuspidals already excludes every proper isobaric sum.
+3. In doubling.org the denominator at zero starts with the
+   quadratic L-value at one. The exceptional graph charts and
+   the real squared coefficient avoid possible local zeros.
+   The coherent term can retain the good indicators because
+   these have the required spherical image before decomposing.
+   In local.org the choice of a single a throughout the two
+   type lifts matters. Only with this choice does the sum of
+   tensors give the same diagonal functional on the final
+   projection. Weak approximation, shrinking outside the
+   prescribed places, and the two finite radical tests permit
+   projection of a nonzero cusp form. The period is a squared
+   norm before algebraic choices. Clearing denominators then
+   precedes variation of the raising prime.
+4. The tame construction handles dependence of the two residual
+   images. The order-13 subgroup lies in the reduced cocycle
+   kernel on the full elliptic kernel. The Sylow normalizer
+   argument uses its distinct lines in both factors. In contrast
+   the square lemma uses the larger residual elliptic kernel,
+   containing the seventh power of Frobenius. The Laurent bound
+   38 counts ten from the discriminant and 28 evaluations. For
+   six singleton blocks the troublesome derangement of cycle type
+   (3,3) has odd order and cannot lie in a coset of order two.
+   The lemma supplies precisely the avoidance used in the
+   argument. Neither generic ratios at w nor exact depth L=m
+   are necessary. Translation on the smaller kernel changes
+   the projected square by twice the prescribed value.
+5. The odd pole uses good inert as well as split factors. In
+   odd-occurrence.org the rank-six Fourier coefficient comes
+   from forcing an invertible minor at one inert place, then
+   taking a nonzero coefficient of a vector nonzero at identity.
+   The support argument forces representation of this *same*
+   rational matrix at all nonsplit places. This is the step
+   that allows the product formula. Finite conservation and
+   the compact type at the definite real place fix the remaining
+   parity. The seven translations then separate the trivial
+   eigenspace from the six-block. On the latter the exterior
+   identity excludes Hodge weight zero. Once only the former
+   survives, translating a second time makes the root one
+   simple even on the actual representation.
+6. The split relation uses geometric lengths. A pure étale
+   i-plane has P^i lifts and its mixed partner has one, exactly
+   the ratio required by the consecutive exponents. The
+   one-dimensional formal factor ensures finiteness outside
+   the ordinary locus as well. In the raised geometry the
+   relative Hom frame controls return under the auxiliary
+   torsor. The odd ambiguity has arithmetic eigenvalue −p
+   after twisting, so its correction is integral. The graph
+   edge uses a single torsor index and the arithmetic lift
+   before taking translated values. This prevents a factor
+   of the torsor order or an assumption of independent Hecke
+   equivariance of the graph.
+7. For the even row the point of the shared surface is to
+   determine the projected b-values. The line-count ratio
+   and the modulus ratio differ by p. Thus the three scalar
+   outputs have dimension at most two even without a bound
+   on bullet cohomology. The unit minor then suffices. The
+   Lie insertion has excess rank 3−j−1, including rank zero
+   at j=2. The simple vanishing factor measures L once.
+8. The component argument in C1554/even-without-transfer.org
+   uses the six-root bound even when W is large. The 21
+   possible pair collisions cannot cover a 29-group when
+   each costs at most 1/29. The two unipotents force all six
+   weights on an extreme constituent. Simple spectrum in
+   each component then rules out a hidden multiplicity
+   action after reducing its eigenvalue ratios. Dense simple
+   Frobenius classes suffice for trace recovery. The projector
+   made from the translates of the residual-one projector
+   acts only on the generic lattice. Its complement misses q,
+   which is the relevant root after the tame twist.
+9. The finite cotangent injection uses *joint* traces after
+   killing x. The image condition for dual numbers follows
+   from subquotients of the two finite projections of the
+   joint ring, also for nonflat specialization. The fixed
+   adjoint argument uses the self-extension interval [0,5]
+   and then [−5,5]. The scalar line is included. In C=U/xU
+   the intersection C[Z] with ZC is zero by lifting to U
+   and using generic reducedness before passage to the
+   quotient. Multiplying by the separating operator and
+   the power L−m therefore costs exactly h₀+L−m in the
+   vertex test. This explains cancellation of the excess
+   depth. A single cyclic quotient detects the surviving
+   exponent.
+10. At 29 the rational geometric projection precedes any
+    integral finite coordinate. The crystalline lattice
+    pushout and the ordinary additive dual over Z₂₉ put
+    both classes in the local orthogonality theorem with
+    interval [−3,2]. A single additive character chosen
+    at w is used globally. The four exceptional local tests
+    and purity elsewhere leave exactly one nonzero invariant.
+    The sign and derivative are used only after rational
+    central vanishing has followed from the companion bounds.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d38477a78889
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+1. The strongest apparent gap is the passage from a projection
+   to the integral invariant in assembly.org, lines 289–322.
+   Prime-to-p equivariance by itself cannot identify a full
+   finite representation at p. Nor does invariance of one
+   projection imply invariance of the original vector. State
+   explicitly that the argument runs over *every* full finite
+   isotype with nonzero projection of the fixed lift. Each
+   inherits the good Euler factors from the prime-to-p map.
+   Compare two occurrences only within that one full isotype,
+   including the p-components, for conservation. Every such
+   projection is Frobenius fixed because its Hecke idempotent
+   commutes with Galois. Sum the resulting invariant vectors
+   over the splitting field and descend by torsion-freeness.
+   This resolves the issue without identifying the definite
+   and raised representations at w. The nonzero test can
+   also be anchored explicitly by the unit formula for J*J
+   in C1554/packet-forcing.org, lines 173–245.
+2. After the return transfer, supply the temperedness input
+   before using C1554/fixed-theta-transfer.org from “Project
+   first”. Both local calculations use unitary inducing data.
+   Regular algebraicity alone does not give that inference.
+   Labesse 5.3 and the split supercuspidal give a single
+   conjugate self-dual cusp Ξ with the stated real parameters.
+   LTXZZ deformation, arXiv:2108.06998v1, Proposition 2.3.3(1)
+   gives temperedness everywhere. At good places the split
+   and inert base change formulas then give unitary spherical
+   parameters for τ. Twisting by the unitary μ preserves
+   temperedness, also giving regular nonzero omitted factors
+   at one. This import is already available alongside the
+   two-twist proof. No moving transfer theorem is required.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d3832a007ca9
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+The separation into a fixed period, a moving prime and a
+single finite quotient is effective. The main obstacle for
+a journal reader would be recovering exactly which hypotheses
+survive from the linked alternatives. Give a theorem statement
+for each reused implication. In particular distinguish the
+actual polynomial on geometric cohomology from spectral
+containment on a semisimplification. The latter would leave
+the radical and extension arguments unjustified. Place the
+odd fixed lift and its adjoint identity before the quantifier
+in major comment 1. Keep the finite two-sign strengthening
+as a corollary.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d3827f0009bf
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+- Give μ explicitly by the norm from F to Q(√−11) as in
+  sym5-fano-selmer §6.6. Its two chosen embeddings differ
+  in purpose from the CM type of the auxiliary Q(√−33)
+  line in the PEL product. Name v over 29 in local.org.
+- Write out the even and odd residual localization characters,
+  including the counting adjoint on the tests. Distinguish
+  the row scalar I from inertia and the augmentation ideal.
+- Label the geometric split relation and the arithmetic
+  raising eigenvalues at their first joint use. Explain that
+  the good genericity prime for concentration can change
+  with the level whereas the two Green types stay fixed.
+
+* Editorial recommendation and evidence boundary
+:PROPERTIES:
+:ID: org:01a27c0e-32a8-76d3-aa40-d381a86e9136
+:ADDED: [2026-12-15 Tue 16:33]
+:END:
+
+Minor mathematical revision of this private argument. Both major
+comments concern necessary inferences and have short resolutions
+using existing inputs. I would retain the direct implication.
+A journal submission needs a unified presentation and a separate
+read of that actual manuscript. This assessment does not certify
+the public text.
+
+I checked the proof map and the linked mathematical arguments,
+with selective checks of primary statements in the shared cache.
+These included Labesse-CBCM-2011 pp. 29–30 and 41–44,
+Dalal arXiv:2106.09313 p. 7, Hamann–Lee arXiv:2309.08705
+Assumptions 1.8 and 1.15, Remark 1.16 and Theorem 1.10,
+LTXZZ arXiv:1912.11942 Lemmas 2.2.6–7, Definition 3.3.4
+and Remark 5.2.8, LTXZZ deformation 2.3.2–3, and
+web:niziol-imagereg Theorem 3.2. I did not independently
+rederive all imported results, including the local oscillator
+classification, the LTXZZ integral models and their marked
+tangent maps. I used the C1554 replay and analytic bounds
+and the C1308 seven-adic theorem as recorded. I did not
+repeat those computations or audit priority.
