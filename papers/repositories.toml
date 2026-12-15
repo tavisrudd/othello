@@ -1205,3 +1205,11 @@ release_output_policy = "immutable-source"
 source = "papers/strand-deletion-images"
 paper_ids = ["strand_deletion_images"]
 disposition = "active"
+
+[[repository]]
+name = "paired-division-fields"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/paired-division-fields"
+paper_ids = ["paired_division_fields"]
+disposition = "active"

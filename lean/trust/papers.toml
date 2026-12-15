@@ -649,3 +649,9 @@ id = "strand_deletion_images"
 dir = "papers/strand-deletion-images"
 main = "strand_deletion_images.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "paired_division_fields"
+dir = "papers/paired-division-fields"
+main = "main.tex"
+lane = "cubic-threefolds"
