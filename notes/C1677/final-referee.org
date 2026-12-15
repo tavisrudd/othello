@@ -1,0 +1,263 @@
+#+title: C1677 · Independent referee report on the direct rank calculation
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a7b9cc0d24
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+I reviewed [[file:assembly.org][assembly.org]] at =4409c8599= and the arguments it invokes for
+=sym5-fano-selmer=. The claim is exact order two at 3 of the rational
+fifth symmetric power of 176c2 and equality with the rational
+seven-adic Selmer dimension. The decisive step proves a zero over
+the biquadratic field. Under nonvanishing, a single definite period
+and a single polarized adjoint group would bound the orders of
+reductions of a global class which is primitive at 29. The prime
+used to test the class can change with the exponent. Both costs
+are fixed before that change.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a6f5d817c9
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+The argument would supply the missing exact analytic lower bound
+in an example with two independently certified cycle classes. Its
+most useful feature is the separation of the one inertia coordinate
+seen by the graph from the rest of raised cohomology. That separation
+substantially reduces the required automorphic comparison. The proof
+uses the existing basis theorem at seven and just one class at 29.
+It establishes neither a leading coefficient formula nor generation
+of a rational Chow group. I give no priority verdict.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a55ec60209
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+I find the private implication valid on the cited theorem inputs
+and the archived arithmetic results. I found no further conjectural
+hypothesis needed for either equality. Here are my main checks.
+
+1. The two local tests on E supply opposite integral root groups
+   over F and the determinant is unrestricted. In particular a
+   residual unramified detector at 71 suffices. Restriction followed
+   by trace multiplies by four and the lack of residual invariants
+   prevents order loss at greater depth. Vanishing of the rational
+   localization at 71 poses no problem. For either quadratic lift
+   an outside-coset good Frobenius trivial on E[29] has nonzero
+   fifth trace. This rules out the self-twist obstruction.
+
+2. The first descent needs the matching-family argument of
+   C1674/labesse.org. Varying the spherical test at designated
+   places after separating the cuspidal list retains the principal
+   coefficient because the exceptional twisted traces were fixed
+   to be nonzero. Ordinary cohomology has the required lower
+   degree bound in Hamann–Lee 5.2. The auxiliary torus contributes
+   no coroot and the adjoint group is rationally simple. Both
+   split factors pass the genericity test even for P congruent
+   to one. The two holomorphic cochain degrees are each at most
+   nine, forcing both to be nine. For the return direction the
+   exterior-cube layer supplies all the one-forms, excluding lower
+   degrees by closedness. This verifies the sign used in Labesse
+   5.3, whose local conclusion includes ramified split places.
+
+3. In equal-rank doubling the denominator begins with the quadratic
+   character at one. The unramified line-parabolic integration
+   uses the overfield length and the base-field center. The two
+   shell factors give the claimed alternating denominator. Keeping
+   the self-dual indicators fixes the required levels. At zero
+   incoherent summands have negative intertwining sign and the
+   positive real vacua force the coherent target to be anisotropic.
+   The reverse span need only surject onto the two local inputs.
+   Taking a common definite vector through the tensor sum makes
+   the final period a norm square before one last projection.
+   The split types imply cuspidality and give the cyclic inertia
+   orbit. The inert Jacquet calculation removes lower ranks by
+   a nonzero real exponent and leaves the extra singleton in
+   rank seven. Agreement at inert places is important for the pole.
+
+4. I checked the finite fibre and square arguments in particular
+   against an imprimitive image. The exponent killing Frobenius
+   in the affine quotient is prime to six. The Laurent bound
+   10+28 suffices and the block permutation argument rules out the
+   two odd triples in the exceptional coset. A four-cycle can
+   produce a ratio of minus one, but the selected tests use only
+   simplicity and avoidance of prime-field values. The extra
+   elliptic digit gives the same exact valuation en at both ends.
+   The primitive ratio leaves just the ordered pair from 1 to q.
+
+5. The split polynomial is needed on actual cohomology. The
+   one-dimensional connected factor makes the horizontal subgroup
+   closure finite over the source. The lengths on the ordinary
+   locus are the numbers of lifts across a line, giving the
+   factor P^i which cancels the adjacent coefficient. Projecting
+   to torus constants leaves geometric Frobenius with pullback
+   operators. This is consistent with P^{-3} U_1 after twisting.
+   LTXZZ 5.2.8 explicitly covers the other place over the moving
+   rational prime. Elsewhere the good product comparison in
+   C1554/even-without-transfer.org, lines 417–443, keeps the
+   support fixed despite the changing level.
+
+6. In rank seven, descent in the relative Hom frame removes the
+   auxiliary line scalar. The middle group of the Fermat fivefold
+   has arithmetic eigenvalue −p after twisting, so the ambiguity
+   in the fixed lift is invertible under Frobenius minus one.
+   The identity for J*J detects the chosen isotype. In the
+   residue argument the denominator now starts at zeta of two at
+   the pole. The nonsplit socle in Jiang–Wu 3.4 and a spanning
+   tuple at one inert place force rank six of a rational Fourier
+   coefficient. The same coefficient determines all nonsplit
+   forms by its quotient by the radical. Comparing two occurrences
+   requires equality of the whole finite representation. Conservation
+   then forces the same finite Witt classes. Primitivity in degree
+   six and the compact-type inequalities distinguish exactly
+   (3,3) by determinant parity at the noncompact real place.
+
+   This is enough for global invariance. On the semisimplification
+   the normal kernel over the six-block is unipotent and trivial.
+   Seven distinct scalar translates separate the trivial part
+   from the part spectrally contained in the six-block. Exterior
+   powers transport containment to labelled Hodge–Tate weights.
+   The fixed projection at w forces the former part, and parity
+   excludes the latter. On the original space, translating each
+   group element away from collisions at 1 eliminates unipotent
+   extensions. Using only characteristic-zero eigenvalue sets in
+   this last step would be insufficient.
+
+7. The graph is first contracted on the arithmetic generic fibre.
+   Filtration two vanishes over the strict trait, so this really
+   gives the restriction of the global contraction. The next
+   support term H³ of the fourfold intersection is zero. For
+   the vertical image, the marked shared surface and the reflection
+   give conflicting powers p^{6−2j} and p^{7−2j} whenever a
+   projected line value survives in the kernel. This gives the
+   needed dimension bound on the three outputs. The corrected
+   excess ranks and the isotropic count agree at the endpoint
+   d=1, with Lie contribution −p and divisor contribution p+1.
+   The two columns have determinant u²ID. At the new prime D is
+   a unit by the simple derivative and G is the product of
+   q−root over the six roots, with valuation en. The relative
+   coefficient u² in LTXZZ 5.11.5(3) and the outer u in the
+   even evaluation give exactly the period times uI times the
+   odd spherical value. Trace at one torsor index introduces
+   no index denominator.
+
+8. The rational extraction uses a degree bound on minimal
+   polynomials. The normalizer argument excludes the order-seven
+   action on a cyclic 29-section. The extreme forces all six
+   connected weights, and varying the elliptic ratio in each
+   component removes projective multiplicity. The simple dense
+   set now suffices to recover traces. The six-translate Gram
+   determinant is a unit, so the lattice idempotent is available
+   on the generic side. The missing q-root on the complement
+   excludes fixed tame cohomology there. Nakayama kills the
+   unwanted inertia entries and polarization gives b₀b₅=q,
+   hence xZ=0. Generic reducedness is used on U before quotienting
+   by x. Consequently C[Z] meets ZC trivially even if C has torsion.
+
+9. The adjoint argument tests dual numbers at finite level,
+   including the scalar direction. The width-ten limit meets
+   LTXZZ 2.2.6 and the polarized sign is Allen's. Adequacy follows
+   from residual irreducibility on the cyclotomic kernel and the
+   stated numerical bound. The determinant trick kills JC after
+   inertia is removed. If d dies in the specialization, sd belongs
+   to the zero intersection above, contradicting the vertical
+   bound for en>a′+h₀. Detection by a coordinate uses a quotient
+   of the multiplicity lattice and requires no flatness. Composing
+   globally with an additive character before using 2.2.7 over
+   the rational coefficient ring removes the different issue.
+   The self-dual interval [−3,2] has width five. Smooth proper
+   comparison, the graph projector and Nizioł give the finite
+   condition before reduction. The four exceptional local groups
+   vanish and purity handles the remaining good places.
+
+10. Thus reciprocity forces the zero over F. The three positive
+    companion intervals isolate the rational zero since every
+    omitted Euler factor is a unit at the center. The positive
+    sign forces even order and the certified second derivative
+    excludes order four or higher. The theorem recorded in
+    C1308/report--176c2-basis-reader.org uses exactly the curve
+    and Tate twist of the claim. Tensoring the inverse-image
+    lattice with the fraction field gives dimension two.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a4eacb9eb1
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+The contradiction and its quantifiers are well presented. The
+largest obstacle to verification is that following a link often
+introduces older hypotheses, labels or auxiliary primes. The
+assembly is usable privately if its explicit replacements govern
+those links. A public proof would benefit from a linear account
+of the chosen route with a single table of Frobenius, dual and
+Hecke conventions.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a334be4f54
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+I found no blocking mathematical defect on the stated inputs.
+For journal presentation I would require two organizational changes.
+
+1. Put the fixed-period construction and all-good-place transfer
+   into a single proposition. Separate the first use of 5.1 from
+   the later use of 5.3. Isolate the nonsplit residue proof from
+   the optional global image assertions with disputed wording.
+2. Give the integral geometric implication in one place, including
+   the fixed-lift formula, the two corrected incidence insertions,
+   and the precise appeal to 5.11.5(3). This would prevent a
+   reader from using an older incidence formula or presuming an
+   integral automorphic projector on the model.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a261a10d8b
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+- In assembly.org distinguish the quadratic eigensign of the class
+  from the functional equation sign in the last paragraph.
+- Explicitly point from the odd fixed-lift paragraph to
+  C1554/odd-contraction.org, lines 214–280, for the arithmetic
+  pullback and graph normalization. Label C1675/row.org's
+  order-seven numerical specialization as superseded at the link.
+- In compression.org update the example with 13 if extracted.
+  In exponent.org the older prescription for the unsquared
+  action should be replaced by dual.org's when read independently.
+  The assembly already makes these substitutions.
+
+* Reading boundary and editorial recommendation
+:PROPERTIES:
+:ID: org:01a27c20-069d-773b-884a-79a1c8d577d9
+:ADDED: [2026-12-15 Tue 16:53]
+:END:
+
+I read the complete assembly and followed the linked arguments
+with particular attention to the nonvanishing contradiction.
+I used the archived computations and existing seven-adic basis
+theorem as inputs. I did not replay code, independently reconstruct
+the earlier basis proof, or check every intermediate reference in
+the literature. Partial primary checks in the shared cache covered
+Labesse pp. 41–44, Hamann–Lee 1.8, 1.15–16 and 5.2, GQT 5.2,
+6.1, 6.3 and 7.1, Jiang–Wu 3.4 and 4.2, LTXZZ deformation
+2.3.3, LTXZZ v3 2.2.4–7, 3.1.11, 3.2.1, 3.3.4, excerpts of
+§5 including 5.2.8, 5.7.7, 5.8.6, 5.10 and 5.11.5, A.2.4
+and B.4.3–4, Allen Theorem A and Nizioł Theorem 3.2. Other
+named results were taken in the forms invoked. No assessment
+of novelty, publication status or the optional optimality claims
+in law.org is implied.
+
+I recommend accepting the two equalities as a private proof on
+these inputs. For a journal I would request substantial expository
+revision before publication because the replacement arguments
+are distributed across multiple versions, especially at the two
+most sensitive points above. I see no mathematical reason to
+retain an additional conditional vanishing hypothesis.
