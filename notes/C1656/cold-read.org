@@ -751,3 +751,158 @@ own scripts obtain those rows by fitting. Both ran clean.
 
 Accept the note. Its separation of proved and computed rows is accurate as
 written, and the computed rows are confirmed exactly.
+
+* Seventh read: Theorem 5, the sharp constant as k grows (C1663)
+
+** Versions judged
+
+| File                          | Commit    | SHA-256 (first 16 hex) |
+|-------------------------------+-----------+------------------------|
+| notes/C1663/enumeration.org   | b0e5c5892 | cd51e777b5fcca40       |
+| notes/C1663/check_limit.py    | b0e5c5892 | fb86ca292d0ff82d       |
+
+Only Theorem 5 and the lines that depend on it were judged in this read.
+
+** Verdicts
+
+| Statement                                            | Verdict | Note                                                              |
+|------------------------------------------------------+---------+-------------------------------------------------------------------|
+| Boundary path, cells as step pairs, hook identity    | correct | Including paths that run along the axes.                          |
+| At most k + 1 members below every interior vertex    | correct |                                                                   |
+| Exponential weighting inequality                     | correct |                                                                   |
+| Split into three sums                                | correct | An identity.                                                      |
+| First sum at most π² R/(24 α)                        | correct |                                                                   |
+| Linear term O(1/α²), independent of R                | correct | The stated bound (1/2) Σ d f(αd) is attained in the limit.        |
+| Positive definiteness and the third sum              | correct |                                                                   |
+| Choice of α and the explicit bound with (9/4) ln 2   | correct |                                                                   |
+| Uniformity when k/R² → 0                             | correct | The O(K) term is o(R sqrt(k)) exactly under that condition.       |
+| Lower bound: blocks                                  | correct |                                                                   |
+| Lower bound: ω, Z and the expected count             | correct |                                                                   |
+| Lower bound: Bernstein and the union bound           | correct |                                                                   |
+| Lower bound: entropy and the conditional step        | correct |                                                                   |
+| Consequence for c_k                                  | correct |                                                                   |
+| Same with the origin removed                         | correct | Not stated in the theorem. See minor comment 1.                   |
+| Constant π/(sqrt(3) ln 2) = 2.6168                   | correct | 2.61676.                                                          |
+
+I tried to break each step and found nothing wrong.
+
+** Upper bound, re-derived
+
+- *Path and pairs.* Let λ_x be the height of column x of D. The path
+  descends at horizontal position x from λ_(x−1) to λ_x. A cell (x,y) lies in
+  D exactly when the across step of its column comes before the down step
+  from y+1 to y. So cells of D are the pairs i < j with step i across and
+  step j down.
+- *Hook length.* The steps strictly between i and j are the arm (across) and
+  the leg (down), so j − i is the hook length. The j − i path vertices
+  between the two steps are exactly the vertices (v_x, v_y) with v_x > x and
+  v_y > y. All of them are interior.
+- *Axes.* A vertex on an axis has an empty rectangle and imposes nothing.
+  Across steps taken along the bottom after all down steps form no pair. So
+  degenerate paths, including the empty D, need no separate treatment.
+- *K members below a vertex.* For an interior vertex off the axes, λ at the
+  column to its left is at least v_y, so the corner cell (v_x−1, v_y−1) is in
+  D and lies at or below some member m. Every member in the rectangle is at
+  or below m, so there are at most k + 1.
+- *Weighting.* Summing over the n − 1 interior vertices gives
+  Σ over b in S of h(b) ≤ K(n−1). The number of subsets of D with that
+  property is at most exp(αK(n−1)) Π (1 + exp(−α h(b))). Subsets whose
+  closure is smaller than D are overcounted, which is harmless.
+- *Three sums.* a_i(1−a_j) = 1/4 + (w_i − w_j)/2 − w_i w_j.
+  1. Each i has at most Σ over d ≥ 1 of f(αd) ≤ π²/(12α), since f decreases.
+  2. The coefficient of w_i is half of tail(i−1) − tail(n−i), where tail(m)
+     is the sum of f(αd) over d > m. With |w_i| = 1/2 the term is at most
+     (1/2) Σ over m ≥ 0 of tail(m) = (1/2) Σ d f(αd), which is at most a
+     constant over α² and does not involve R.
+  3. −Σ over i<j equals minus half the full quadratic form plus
+     (1/2) f(0) Σ w_i². The form is nonnegative because a convex sequence
+     decreasing to zero has a nonnegative cosine series.
+- *Arithmetic.* With α = π/sqrt(48K), both αKn and π²R/(24α) equal
+  πR sqrt(K/12). The number of words contributes 2R ln 2 and the third sum
+  (R/4) ln 2, which is the (9/4) R ln 2. The linear term is at most about
+  2.2 K.
+
+** Lower bound, re-derived
+
+- *Blocks.* R ≥ B splits into parts in [B, 2B). Diagonal blocks placed from
+  northwest to southeast are mutually incomparable. A block side M has
+  M/sqrt(k) at least about k^(1/4), or R/sqrt(k) when R < B, and both tend to
+  infinity. The error terms depend only on k and on a lower bound for
+  M/sqrt(k), so they are uniform over the blocks.
+- *Expected count.* A cell at depth z_0 has z − z_0 + 1 ≤ z + 1 cells at
+  depth z at or below it, counting itself at its own depth, which only
+  overestimates. Σ (z+1) ρ_z = π²/(12μ²) + O(1/μ), from the integral of
+  t/(1+e^t), which is π²/12.
+- *Concentration.* The count is a sum of independent indicators with
+  variance at most its mean, at most k. A deviation of k^(2/3) has
+  probability at most exp(−c k^(1/3)). There are at most 4 k^(3/2) cells.
+- *Entropy.* Depth z has M − z cells. μZ tends to infinity with ω, and the
+  integral of the entropy of 1/(1+e^t) over t ≥ 0 is π²/6. So the entropy is
+  (1 + o(1)) M π²/(6μ) = (1 + o(1)) π M sqrt(k/3).
+- *Conditional step.* The entropy is at most ln 2 for the indicator of being
+  permitted, plus ln T_k(M,M), plus ε times M² ln 2.
+
+The condition ω ≤ ln k is never used. It does no harm.
+
+** The constant c_k and the origin
+
+Fekete gives c_k ≥ log2 T_k(M,M)/M for every M, so the block bound gives the
+lower limit and the explicit inequality the upper. T_k ≤ 2 T°_k, so every
+statement of Theorem 5 holds with the origin removed, with ln T changed by at
+most ln 2.
+
+** Minor comments
+
+1. State in the theorem that it holds with the origin removed. The storage
+   problem is the origin-free count.
+2. Third bullet. Name the discrete form of the criterion: a convex sequence
+   decreasing to zero has f(0) + 2 Σ f(αd) cos(dθ) ≥ 0. Pólya's criterion
+   is usually stated for functions on the line.
+3. Second bullet. Give the constant: the linear term is at most
+   (1/2) Σ d f(αd), about 0.45/α² for small α, so about 2.2 K.
+4. Drop "ω ≤ ln k" or say what it is for.
+5. The statement uses sqrt(k) and the bound sqrt(k+1). Both are right. One
+   convention would read better.
+6. The exact gaps π sqrt((k+1)/3) − c_k ln 2 are positive and near 1/2 for
+   k ≤ 3, far below (9/4) ln 2. The explicit bound is far from tight in its
+   constant term, as the note's open list implies.
+
+** Where the author's script tests less than the statement
+
+notes/C1663/check_limit.py ran clean. By its own description it tests the
+hook identity, the hook-sum inequality on random and periodic words, and
+the explicit bound against exact counts. It does not test the lower-bound
+construction or the limit.
+
+** Independent computation
+
+Script: /tmp/claude-1000/s/446225080078/scratchpad/coldread/limit.py. All
+assertions passed.
+
+- *Exhaustive, R = 2, 3, 4.* Every subset of the grid, with the least k for
+  which it is permitted and its boundary word. Each word's D is a down-set,
+  the hook length equals the number of interior vertices above and right of
+  the cell, every permitted set has at most K members below every interior
+  vertex and hook sum at most K(n−1), and for every word and every k the
+  number of permitted sets with that word is within the weighted bound at
+  the theorem's α. The totals reproduce T_k(R,R) from the exact transfer.
+- *Three sums.* On every word with R ≤ 7 and on 300 longer random, sorted,
+  alternating and periodic words, at several α: the identity holds and each
+  of the three bounds holds. The second bound is reached to three digits.
+- *Positive definiteness.* The cosine series of f(α|d|) is nonnegative on a
+  grid of angles for four values of α.
+- *Explicit bound.* It holds for the exact T_k(R,R) with k ≤ 3 and R ≤ 6,
+  even without the O(K) term, and for the exact c_k.
+- *Lower-bound quantities.* For k from 10² to 10⁸, with μ chosen so the mean
+  is at most k − k^(2/3): μ is within 18 to 0.1 percent of π/sqrt(12k), the
+  Bernstein tail falls from 2·10⁻² to below 10⁻⁶⁰, and the band entropy per
+  column is 0.84 to 0.995 of π sqrt(k/3). Convergence is slow but in the
+  stated direction.
+
+The limit itself cannot be confirmed numerically at these sizes. The verdict
+rests on the proof.
+
+** Recommendation
+
+Accept Theorem 5 as stated. Add the origin-free statement and the small
+clarifications above.
