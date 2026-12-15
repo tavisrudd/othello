@@ -1,0 +1,181 @@
+#+title: C1675 · Exact even congruence before contracting the odd period
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27bf1-422a-73dd-88b6-09b5f5f0a80d
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+
+Use the raised even model and fixed spherical test of
+[[file:../C1554/2026-12-14-direct-reduction.org][the direct reduction]] for =sym5-fano-selmer=. Normalize g₀
+to be primitive in the counting lattice. Its eigenrelations
+survive division by its content. Assume the model and incidence
+identifications, corrected marked row, definite spherical character
+and integral concentration there. Write O for the coefficient DVR.
+Use arithmetic Frobenius Φ at the moving place w, q=p², u=p+1,
+A the localized H⁵(3) and G=uR−I of valuation L as in [[file:row.org][the row]].
+
+Let E be the image of degree six, twist three of the strict
+trait model in the arithmetic generic fibre after localization.
+Then there is a split-Hecke equivariant surjection
+\[
+ E^{\Phi=1}\ \longrightarrow\ \mathcal O/(G),
+\]
+with the fixed even character on the right. The same holds
+if we use just the image of fixed model classes. No odd
+cohomology of the rank-seven variety enters this statement.
+
+With the additional detected-system inputs below, write S
+for the restricted integral split image on the detected
+summand, J for the ideal of differences from the target
+character and Z for the determinant at q. Then
+\[
+                     S/(J,Z)\simeq\mathcal O/(G).
+\]
+Thus the congruence with this extra determinant relation
+has *exactly* depth L. This is about a quotient of an integral
+algebra. It gives no individual characteristic-zero eigenform
+congruent to that depth.
+
+* The integral model quotient
+:PROPERTIES:
+:ID: org:01a27bf1-422a-73dd-88b6-09b4ef7c7c49
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+
+Work over the strictly henselian trait and use the auxiliary
+family as in [[file:edge.org][the edge check]]. Denote the circle, bullet and
+their intersection by C, B and Y. Use localization at the
+even away ideal. The smooth proper strata have dimensions
+5,5,4. For the two degree-six vertex groups include twist
+three. By proper base change and ordinary Mayer–Vietoris,
+restriction to B identifies model degree six with H⁶(B).
+Indeed H⁵(Y)=0 and H⁶(C)→H⁶(Y) is an isomorphism by
+[[https://arxiv.org/abs/1912.11942v3][LTXZZ 5.6.2(1)]] for N=6 and u a unit.
+These statements hold integrally by taking inverse limits
+of the finite sequences. The vertex over z on B is uniquely
+determined on C by equal restrictions. This is compatible
+with descent, hence a fixed z has a fixed lift.
+
+The arithmetic generic restriction maps into H¹(I_w,A)
+by concentration. Its kernel on the model is the image
+of support cohomology. Purity and the supports sequence
+for C ∪ B give a surjection onto degree-six support from
+H⁴(C)(2) plus H⁴(B)(2), since the next term is H³(Y)(1)=0.
+The restriction of a Gysin class to the opposite vertex
+is Gysin from Y by transversality. Its restriction to
+its own vertex is minus that same boundary construction,
+since C+B is principal. Thus the kernel on the vertex
+pair is exactly the signed restriction followed by Gysin.
+All maps use inverse limits of finite groups before
+localization, or their compatible residual splittings.
+There is no lifting assertion for torsion classes modulo
+a power of the uniformizer.
+
+By [[file:row.org][the full marked-row calculation]] the evaluation J_g
+of this kernel is exactly G O. For equality use the second
+incidence column on an integral circle function f with
+λ(f)=1, giving IG up to sign. Such f exists by primitivity
+and the counting pairing. One may project all inputs to the
+residual summand since the dual eigenvector already belongs
+to the adjoint summand. Consequently J_g modulo G descends
+to E. This argument uses only pullback and trace away from
+the moving place on the single even model.
+
+* A fixed element mapping to a unit
+:PROPERTIES:
+:ID: org:01a27bf1-422a-73dd-88b6-09b36e5c636c
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+
+In the notation of [[file:../C1554/marked-vertex-row.org][the marked calculation]] take any
+degree-four bullet input v and put z=Θ_ℒ v on B. Here Θ
+is cup product with the line class used on p. 111 of LTXZZ.
+If the corresponding circle value is c ξ³ per circle
+component with ξ the hyperplane class, the two incidence
+evaluations are
+\[
+ \operatorname{inc}_\circ^*(c\xi^3)=c,\qquad
+ \operatorname{inc}_\dagger^*(z)
+    =\int_Y \xi\,z|_Y=c\int_Y\xi^4=u c .
+\]
+The last integral is the degree of the Fermat fourfold.
+These exponents are N−r−1 and N−r−2 in Construction 5.8.3.
+In particular the equalizer has a plus sign here. It follows
+that on this lifted pair
+\[
+        J_g=\frac Iu\lambda L_1(v)+u\lambda L_2(v).
+\]
+Take v to be just the second column
+\(\operatorname{inc}_{\bullet!}T^{\bullet\circ}f\).
+The two entries are −uI and I(2R+uT), so the value is
+\[
+                 -I^2+uI(2R+uT)=ID\in\mathcal O^\times.
+\]
+For comparison the first column gives zero. This calculation
+explains the same linear combination in the vertical row
+without using a rational splitting of any Hecke algebra.
+
+The test f is on the constant definite labels. Construction
+5.3.6 and the relative Hom frame of [[file:../C1554/raised-support.org][the even descent check]]
+give these labels over the actual residue field after torsor
+return. The correspondence to bullet labels and the Gysin
+of the marked family commute with that return (5.4.6 and
+5.8.3). The line class is twice the boundary class plus
+u times the specified Lie class. The boundary is defined over
+the residue field and the chosen Lie summand is preserved
+over the reflex completion, with prime-to-p isogenies inducing
+isomorphisms on Lie. Thus z with its twist is fixed. This
+argument does not require individual geometric flags to be
+rational. The unique model lift gives a fixed element e of
+E mapping to one after scaling by (ID) inverse.
+
+* Exact algebra length and its boundary
+:PROPERTIES:
+:ID: org:01a27bf1-422a-73dd-88b6-09b2385d3c22
+:ADDED: [2026-12-15 Tue 16:02]
+:END:
+
+Now import the detected summand and matrix-unit construction
+in [[file:../C1554/even-without-transfer.org][the even reconstruction]] and
+[[file:../C1554/2026-12-14-direct-reduction.org][the direct map]], including the split polynomial and dense
+simple-spectrum traces. The complement misses the residual
+q-root on H⁵, hence contributes no fixed inertia cohomology
+(the tame cohomology twist divides Frobenius by q). This
+applies to every fixed element just constructed. On the
+detected summand write A_* = V ⊗_S U as there. In the
+residual-one part of inertia cohomology we have U/xU with
+Φ acting by b/q for b the Hensel q-root of V(Φ).
+Therefore b−q and also Z=det(q−V(Φ)) annihilate e.
+Indeed Z differs from b−q by a unit.
+
+For every abstract integral split operator H with image zero
+in S, He=0. Evaluation gives φ₀(H)=0 modulo G. Thus φ₀
+modulo G factors through S, even though the characteristic-zero
+character need not do so. Apply the same argument to a
+representative of Z to get a surjection S/(J,Z)→O/(G).
+All operators in S are represented by finite linear combinations
+of products, since their O-span is a submodule of a finite
+O-module and is closed. No idempotent acting on the model
+has been assumed for the detected summand.
+
+Conversely O→S/J is surjective by the definition of J.
+The split trace comparison of [[file:../C1554/direct-coordinate.org][the direct coordinate]]
+identifies V modulo J with the target over S/J by absolute
+residual irreducibility. Hence Z modulo J is the image of
+the target determinant of valuation L. It follows that
+G vanishes in S/(J,Z). Both maps are O-algebra maps and
+the composite from O/(G) back to itself is the identity.
+This proves the claimed isomorphism. The same proof gives
+the isomorphism with the image algebra on E fixed by Φ
+modulo the differences alone, since Z already acts by zero
+there. The inertia coefficient x vanishes modulo J by the
+unramified target.
+
+The fixed element e is local. It need not come from a class
+over the number field. The global graph restriction d has
+image the period times a unit, possibly of positive valuation.
+Moreover E need not be saturated in U/xU. The exact ring
+length alone cannot replace the adjoint estimate for the
+image of d in the multiplicity quotient.
