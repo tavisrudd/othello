@@ -1,0 +1,466 @@
+#+title: C1623 · local-circuit-traversal · directed audit and optimal commuting soundness
+#+date: 2026-12-14
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f4a36214f0b7
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+The open exponent in the last sentence of =commuting.tex= is sharp
+for every fixed 0 < β < 1. There is a transition at β = 1. The
+following bounds hold up to absolute factors, uniformly in β and
+in sufficiently large m. They concern exactly H in =thm:soundness=.
+
+Let F(m,β) be the infimum of the peak energy over positive data
+contractions A,B with A+B ≥ βI, and m two-qubit gates with exact
+transfer from |0…0,000,000⟩ to |0…0,111,000⟩. Each data layer can
+be required to be a sum of commuting local terms. Write F_c for the
+same problem with the additional restriction [A,B]=0 on the data.
+The estimates are
+
+\[
+\begin{array}{c|c|c}
+ & F & F_c \\ \hline
+0<\beta\le 1 &
+\displaystyle\frac{\beta}{m(\sqrt m+(1-\beta)m)} &
+\displaystyle\frac1m\min\{\beta,\sqrt{\beta/m}\} \\
+1\le\beta\le 2 &
+\displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m &
+\displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m
+\end{array}
+\]
+
+More precisely, each entry times a positive absolute constant times
+t_m is a lower bound for every instance with arbitrary starting data.
+Here t_m is the probability of the final register pattern, as in the
+paper. The upper examples use just two data qubits and satisfy exact
+transfer. Thus all rates survive endpoint error ≤1/2 in vector norm.
+These are worst-case soundness guarantees over the class. Individual
+Hamiltonians may have larger barriers. No hardness reduction is changed.
+
+For fixed β below 1 the noncommutation of the input layers is essential
+to the inverse-square example, although every extended Hamiltonian
+in the table is commuting. The two transition widths around β=1 for
+general inputs are m^{-1/2} on the left and m^{-1} on the right.
+
+* Lower bounds by tracking a signed probability
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f4a24d6a701e
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Call the penultimate register X and the final register Y. Let U,V
+specify Y=000,111 respectively and let G be their complementary
+projection. Put E equal to the peak energy, g_i to the probability
+of G, and Q_i to the probability of V. The paper gives g_i ≤ E and
+Q_i ≤ (i−1)E for i ≥ 1. Initially both vanish.
+
+For any set Z of strings of X write D_i(Z) for its probability
+jointly with U minus its probability jointly with V. Gate i fixes at
+least one bit of X. Choose such a bit and let L be the set on which
+that bit equals 1. In this slice, mass in U increases by at most
+g_{i−1}, since the slice is preserved and V cannot map to U. Mass
+in V decreases by at most g_i by the same argument backwards. Thus
+\[
+ D_i(L)-D_{i-1}(L)\le g_i+g_{i-1}.
+\]
+The set W=L minus {111} consists solely of intermediate X strings.
+If M bounds |D_j(W)| for every such W and every j, subtraction,
+summation and Q_m ≤ (m−1)E give
+\[
+ t_m\le 3mE+2m M. \tag{1}
+\]
+The chosen bit can change at every step. Only the target singleton
+telescopes.
+
+In one intermediate slice W suppress the Y label and write u,v for
+the two amplitude vectors on data and X with Y in U,V respectively.
+Write p=‖u‖², q=‖v‖², w=p+q, x=u+v, y=u−v. Tensor identities on X
+are implicit. Since H respects the X slice,
+\[
+ a=\langle x,Ax\rangle,\quad c=\langle y,By\rangle,\quad
+ a+c\le2E,\qquad D=p-q=\Re\langle x,y\rangle .
+\]
+With b=min(β,1), δ=1−b, C=A+B−bI ≥ 0, we have
+\[
+ b|D|\le 2\sqrt{Ew}+E+\delta w. \tag{2}
+\]
+Indeed expand bI=A+B−C. The first two terms cost at most
+√a‖y‖+√c‖x‖ ≤ 2√(Ew) by contraction and Cauchy–Schwarz. The C
+term costs at most half its two diagonal forms, at most
+(a+c)/2 + δw since A,B ≤ I.
+
+For β ≥ 1/2 the paper's compression argument gives
+√(βp/2) ≤ √E+√q, so w ≤ 17mE. Combining (1) and (2) gives
+\[
+ t_m \le 34m(\sqrt m+\delta m)E/b.
+\]
+For β < 1/2 the original =thm:soundness= gives the first entry
+directly up to constants since δ ≥ 1/2. If β > 1, both A and B
+dominate (β−1)I, so w ≤ E/(β−1) as well. Equations (1) and (2)
+then give t_m ≤ 9mE/√(β−1). Taking the stronger bound proves
+the last row.
+
+If A and B commute, put A'=A(A+B)^{-1}, B'=B(A+B)^{-1}. These
+are positive contractions summing to I and satisfy A' ≤ A/β,
+B' ≤ B/β. Expanding the inner product with A'+B' gives
+|D| ≤ 2√(Ew/β). Since w ≤ |D|+2mE, the inequality
+2√(E|D|/β) ≤ |D|/2+2E/β gives
+\[
+ |D|\le 4E/\beta+4E\sqrt{2m/\beta}.
+\]
+Substitute in (1) to finish the lower bounds.
+
+* An eight-qubit circuit
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f4a16677c75b
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Use data qubits d,h initially zero. Only d occurs in A,B. Choose
+n ≥ 4 and a parameter z in [1/√n,1). Set
+\[
+ r=\frac{1-z}{1+z},\qquad
+ Q=\frac{1}{1+n/r-(n-1)r},\qquad
+ \phi=\tfrac12\arccos z .
+\]
+Thus tan φ = √r and Q ≤ r/[n(1−r²)] ≤ 1/(4nz) ≤ 1/2.
+We give a circuit of at most 64n gates. All listed amplitudes are
+nonnegative.
+
+** Preparation and removal
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f4a0164ea837
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+With X=000, create √(1−Q)|000⟩+√Q|111⟩ on Y. Run just n forward
+rounds of =prop:three= with the real parameter N=n/Q. Its formulas
+need only N−j ≥ N/2, true here. Each of the 4n outputs has G
+probability at most 1/N=Q/n, and K vanishes. Mark d by a CNOT
+from one Y bit. At the end of the main transfer, X=111 and the same
+Y superposition and d mark are present. Unmark and run the exact
+inverse. This returns the data and Y to zero.
+
+** Forward and return transfers
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49f282f33d8
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Throughout these transfers Y is supported on 000 and 111 only.
+The d labels in U,V are 0,1 on forward transfers and 1,0 on
+returns. Flip d by X (the single-qubit Pauli operator) between
+successive transfers, when the register X is on its two endpoints.
+Start with h=0. Repeat n forward transfers, alternating with n−1
+returns. The pair of probabilities moved from one endpoint to
+the other is
+
+- forward from 000 to 111, (Q/r,Q) in (U,V),
+- return from 111 to 000, (rQ,Q) in (U,V).
+
+At every departure all V mass is available. The initial U mass is
+nQ/r−(n−1)rQ. Each forward and return together move (1/r−r)Q
+net U mass. This leaves exactly Q/r for the final forward transfer,
+and every return can draw on the preceding forward transfer.
+
+For one transfer rotate h separately on the departing endpoint in
+each of U,V to mark exactly the indicated probabilities by h=1.
+This uses one X bit and one Y bit as controls. Apply a CNOT from
+h to each of the three X bits in turn. At arrival use another
+controlled rotation to merge the marked and any old unmarked
+amplitude into h=0 with positive sign. The d label is the same for
+old and new amplitudes in each Y branch. Only the states after the
+first two CNOTs can have nonzero energy.
+
+Each table of four real rotation angles on h is implemented by at
+most 12 two-qubit or smaller gates. Expand the angle function in
+1, (−1)^i, (−1)^j, (−1)^{i+j} for the control bits i,j. For each
+term sandwich its constant rotation between the CNOTs toggling h
+by the specified parity and their inverses. Conjugation by a bit
+flip negates the angle. The four terms cost 1+3+3+5 gates, and
+controls remain unchanged even at intermediate outputs. Hence
+8n+2+(2n−1)·27+(2n−2) ≤ 64n gates suffice. For arbitrary m ≥ 256
+use n=floor(m/64) and pad by identities.
+
+** Cost and parameter choices
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49e0d90f4fc
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Write P_θ^± for the projector on d orthogonal to
+cos θ|0⟩ ± sin θ|1⟩. A forward transfer on the intermediate X
+string has u=√(Q/r)|0⟩, v=√Q|1⟩, with the common mark suppressed.
+A return has u=√(rQ)|1⟩, v=√Q|0⟩. Thus in either direction
+u±v, up to sign and normalization, point along
+cos φ|0⟩ ± sin φ|1⟩. For A=P_θ^+, B=P_θ^− the energy is exactly
+w sin²(θ−φ), where the larger w is
+\[
+ Q(1+1/r)\le \frac{1}{n(1-r)}\le \frac{1}{nz}.
+\]
+
+1. General inputs, 0 < β ≤ 1. Put θ=arccos(1−β)/2 and use the
+   preceding projectors. The eigenvalues of A+B are β and 2−β.
+   Choose z=max(1−β,1/√n). For z=1−β the intermediate energy
+   vanishes. Otherwise |θ−φ| ≤ z by the derivative on [0,1/2],
+   and β ≥ 1/2. The cost is then at most z/n = n^{-3/2}.
+   Preparation costs Q/n ≤ β/(2n²z) since 1−z ≤ β. Together
+   these give the first entry.
+
+2. General or commuting inputs, 1 ≤ β ≤ 2. Use θ=π/4 and replace
+   both projectors P by P+(β−1)(I−P). The two operators commute
+   and sum to βI. Put z=min(1/2,max(1/√n,√(β−1))). The intermediate
+   energy is at most (β−1+z²)/(nz), bounded by 5z/n. Preparation
+   costs at most 1/(4n²z). These give the last row.
+
+3. Commuting inputs, 0 < β ≤ 1. Use β times the projectors at
+   θ=π/4. For βn ≥ 4 use z=1/√(βn). The two costs are bounded by
+   βz/n and 1/(4n²z). For βn < 4 keep Y at zero and run
+   =prop:three= with N=n on X. Energy is at most β/(2n).
+   This gives the remaining entry.
+
+* Exact two-qubit constant on three qubits
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49d729311ec
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+This resolves the other question in [[file:../C1616/review.org][C1616 review]]. It sharpens
+=prop:three= by up to a factor four, attaining the sharp constant
+in =thm:traversal= with two-qubit gates for every m ≥ 2.
+
+Set s=000, t=111. Let gate i leave bit b_i alone, alternating bits
+1 and 2. At intermediate i let z_i have bit b_i zero, the other
+bit among 1,2 one, and third qubit
+√l_i |0⟩ + √(1−l_i)|1⟩. Use the same prescribed probabilities as
+=prop:sharp=, with p=1/(m−1), l_i=i/m and intermediate state
+\[
+ \sqrt{1-ip}\,s+\sqrt p\,z_i+\sqrt{(i-1)p}\,t.
+\]
+The first and last gates have just one occupied branch of their
+untouched bit. Each can perform the required unit-vector map.
+For 2 ≤ i < m, write a=(i−1)p and let e_j denote the spare qubit
+state just specified at j. On the two acted-on bits, ordered with
+the spare bit last, the two normalized inputs and outputs are
+\[
+ \begin{array}{c|c|c}
+ b_i&\text{input}&\text{output}\\ \hline
+ 0 & |00\rangle &
+ (\sqrt{1-ip}|00\rangle+\sqrt p|1\rangle e_i)/\sqrt{1-a}\\
+ 1 &(\sqrt p|0\rangle e_{i-1}+\sqrt{(i-2)p}|11\rangle)/\sqrt a &
+ |11\rangle .
+ \end{array}
+\]
+The branch masses 1−a and a are unchanged. The two input vectors
+and the two output vectors have the same inner product, since
+\[
+ p l_{i-1}/a = p(1-l_i)/(1-a)=1/m.
+\]
+All amplitudes are real nonnegative. Equality of Gram matrices gives
+a single isometry on the input span, extending to a two-qubit unitary.
+So the minimum gate count for peak ≤ Δ in (0,1) is exactly
+1+ceil(1/Δ). The two allowed pairs even form a path.
+
+** Prescribing the final superposition
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49cd34b8aa9
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+For 0 < τ < 1 require the last output to be
+√(1−τ)s+√τ t. The lower bound p=τ/(m−1) is attained precisely if
+\[
+                         2(m-2)\tau\le m-1. \tag{3}
+\]
+For sufficiency use the same states and set l_{m−1}=0. Solve
+\[
+ l_{i-1}=\frac{(i-1)p}{1-(i-1)p}(1-l_i)
+ \qquad (i=m-1,\ldots,2).
+\]
+All values lie in [0,1] by (3). The displayed Gram argument applies
+with common squared inner product p l_{i−1}/a. At gate m map 00 to
+00 and the normalized other input to 11. They are orthogonal since
+l_{m−1}=0. This includes m=2 with empty recursion. In particular
+the preparation and removal in the eight-qubit example can each
+use n+1 gates, taking τ=Q and m=n+1.
+
+Conversely equality of the peak forces r_i=p for 1 ≤ i < m and
+equality of every traversal increment. At any gate the entire input
+orthogonal to s therefore maps into the line t, and the input on s
+accounts for all nontarget output. Here "input" refers to the
+components of the actual state. Choose any untouched bit b_i at
+each gate. The intermediate outside vector must have bit b_i
+zero from the outgoing source and bit b_{i+1} one from the next
+incoming target branch. In particular successive untouched bits
+are distinct. Write l_i for the fraction of the outside vector's
+squared norm on weight-one strings. In the acted-on pair at gate i,
+the incoming outside vector overlaps 00 with squared magnitude
+l_{i−1} after normalization. The outgoing outside vector overlaps
+11 with squared magnitude 1−l_i. This uses only the two fixed bits
+just identified and holds even if b_{i−1} differs from b_{i+1}.
+The squared Gram condition gives the same recursion independently
+of phases. The nonzero residual source forces l_{m−1}=0. For m≥3,
+l_{m−2}≤1 gives (3). For m=2 condition (3) always holds.
+
+If only t_m=τ is prescribed, the lower bound is always attainable.
+Use l_i=ip/(1+p) for 1 ≤ i < m. Both squared overlaps are then
+p/(1+p). At the last gate send the normalized bit-one branch to
+11 and the bit-zero branch to a unit vector whose squared overlap
+with 11 is p/(1+p), choosing positive amplitudes. Its total
+probability is 1−τ and its untouched bit is zero, as required.
+
+* Imperfect separation with arbitrary prescribed defects
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49b4be92abf
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Let the endpoint spaces stay orthogonal and permit
+‖P_T U_i P_S‖ ≤ sin δ_i with δ_i in [0,π/2]. The following are
+exact under these per-gate assumptions alone. Constructions act on
+three orthogonal lines and also obey the reverse defect bound. They
+do not assert attainability for a prescribed local tensor geometry.
+
+** Peak cap ρ
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f49a73de60b3
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Put f_d(x)=sin²(min(π/2,arcsin √x+d)). Then the largest possible
+target probability is y_m, where
+\[
+ y_1=f_{\delta_1}(0),\qquad
+ y_i=f_{\delta_i}(\min(1,y_{i-1}+\rho)),\quad i\ge2.
+\]
+Indeed the pullback of a unit target direction has source component
+at most sin δ_i. Its overlap with a unit state of nonsource mass x
+is at most the maximum of sin d √(1−x)+cos d √x over 0 ≤ d ≤ δ_i.
+This proves the upper bound by monotonicity. To attain it, before
+each gate's source-target rotation align all nonsource amplitude
+with the target in its plane with the outside line. Rotate towards
+the target by the allowed angle, stopping there if reached. Then
+split off as much residual source probability as possible up to ρ
+to the outside line except at the last gate. These three rotations
+form one unitary. Its forward and reverse defects are at most the
+sine of the middle angle.
+
+** Cumulative cost
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f4999c952fa2
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+For m ≥ 2 and desired t_m ≥ τ let α=arcsin √τ. Zero cost suffices
+when the sum of angles is at least α. Otherwise put a=δ_1,
+b=α−δ_m, d=sum of δ_i over 2 ≤ i < m. The minimum cumulative
+outside probability is
+\[
+ \sin^2 b-\sin^2 a-
+ \max_{a\le u\le b-d}\{\sin^2(u+d)-\sin^2 u\}. \tag{4}
+\]
+The maximizing u is π/4−d/2 clipped to the indicated interval.
+
+To see this, replay any feasible outside probabilities as successive
+caps in the peak recursion. Start at angle a. Before each interior
+gate jump upward by adding at most the corresponding cap in
+probability, then advance by its angle budget. Stop each operation
+at b if necessary. The last available jump before gate m reaches
+b by monotonicity of the recursion and the endpoint requirement.
+The angle increments from gates inside [a,b] are disjoint with
+total length at most d. Their probability gain is the integral
+of sin(2θ) over their union. Since this integrand increases to π/4
+and then decreases symmetrically, a length-d interval centered as
+close to π/4 as allowed collects at least as much. All remaining
+probability had to be paid in jumps, proving (4).
+
+Conversely jump from a to u, concatenate the interior angles with
+no intervening jumps, then jump from u+d to b. Realize each jump
+by the preceding gate's final split, exactly as for the peak cap.
+For m=2 combine the jumps. Thus only the first and penultimate
+intermediate states need carry outside probability. At zero defect
+(4) returns the paper's sharp τ.
+
+* Directed audit of f84c49a1f7c184c363126b462fa188ba485cc347
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f498343bc1d2
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Read =papers/local-circuit-traversal/main.tex=, =commuting.tex=,
+=references.tex= and the README statement. Compared [[file:../C1600/comparison.org][C1600]],
+[[file:../C1616/brief.org][C1616 brief]] and [[file:../C1616/review.org][C1616 review]]. This is a directed technical check.
+It makes no claim of publication priority or change to public scope.
+
+- =thm:traversal= needs only forward zero blocks. The range of the
+  pullback projector is orthogonal to S, and summation starts at
+  r_0=t_0=0. The endpoint real-part estimate has the stated square.
+- =cor:distance= follows by nesting. For the code example detection
+  applies separately to every product of weight ≤ jk < d and hence
+  gives orthogonality to the entire image span.
+- =prop:sharp= uses four distinct triples, so both rotations coexist.
+  =prop:three= has the correct CZ sign and the identity on the
+  last-bit-one branch up to Z. Its fourth gate only needs a real
+  unit-vector map. The half-angle peak estimate covers odd and even
+  N and the empty second circuit at N=1.
+- =eq:extra= uses inverse closure of the k-local family to reverse
+  the U,V orthogonality. The factor β/2 on compression and K ≤ I
+  hold even when A and B do not commute. The bound on p_i uses
+  (1+√(i−1))² ≤ 2i. The last algebraic step uses β≤2. Projection
+  onto the endpoint complement gives the stated 3/4.
+- No correction to an existing theorem identified. Both advertised
+  quantitative gaps have direct improvements above. The new result
+  uses only analytical inequalities and explicit unitary maps.
+
+** Imported statements checked in cached primary texts
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f497007d6d0d
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Partial reads on 2026-12-14. Locators are extracted text line
+numbers in the shared literature cache. Each SHA-256 is the PDF
+digest recorded by the cache. No search for absence of prior work.
+
+- arXiv:1610.03582v2, SHA-256 28b07d3a994b26b8b7c9a3f350a7aa5fe656b3fdcd18511cfdb7a42bf1dcf168.
+  Lemma 9 lines 224–239 and Theorem 10 lines 316–374, 416–443.
+  Same nested subspaces, data contractions, two registers, positive
+  layers, two-qubit gates, endpoint tolerance and Ω(β²/m⁶) estimate.
+- arXiv:1409.3182v3, SHA-256 034635972aff6ff8a4640bd6dcc7b1a30020fb4ba6c35957e3fd705031cebda6.
+  Lemma 4.2 lines 511–526 and Theorem 8.1 lines 1230–1237.
+  Outside probability convention agrees. The latter bound O(Δ^{-2})
+  is stated for 0 < Δ < 1/2, sufficient for the asymptotic comparison.
+- arXiv:2411.04874v2, SHA-256 eb02dc34feddaff07694a6b48f65d72919302b3f230c9d6867e9c670a7e075da.
+  Lemma 4 lines 669–686 gives the cited squared bound.
+- arXiv:2206.05243v1, SHA-256 5f4c7ab0c51004368bfd460ce3a8a363e0d7698c10063a6d097230a43a604735.
+  Theorem 1.8 opening lines 288–292 and §5.3 opening 2149–2158
+  distinguish the general traversal setting. No proof above uses it.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277b2-e3c9-7235-84de-f496bca4e427
+:ADDED: [2026-12-14 Mon 20:15]
+:END:
+
+Explicit ej + tt closeout after the directed audit.
+
+- Settled the factor-four gap. Two overlapping branches must preserve
+  their Gram matrix. A spare qubit with a linearly varying weight
+  makes this exact at every step. The last nonzero source amplitude
+  explains the discontinuity at τ=1 in (3).
+- Settled the inverse-square question at the level of uniform orders.
+  A small V branch can be reused, with unequal forward and reverse
+  probability ratios allowed by nonorthogonal kernels. Tracking signed
+  mass on a fixed bit of each gate exposes the transition as the
+  kernels approach orthogonality. The restricted commuting data case
+  separates those two mechanisms.
+- Settled the effect of arbitrary forward defects under the stated
+  abstract constraints. Peak and cumulative optimization differ
+  because the derivative of sin² is largest at the middle angle.
+- Open refinements beyond this gate include the exact minimum peak
+  for strict superpositions violating (3) and the leading constants
+  in the soundness table. An independent adversarial proof read of
+  the table and source comparison are the next gate before any
+  manuscript decision. No incidentals need promotion.

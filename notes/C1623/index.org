@@ -48,3 +48,5 @@ Private work inside this card only. No manuscript edits. Resolve risky claims by
 :END:
 
 Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
+
+[[file:report.org][Directed audit, exact two-qubit traversal and optimal commuting soundness]]
