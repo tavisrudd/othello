@@ -1,0 +1,317 @@
+#+title: Cold read of C1645, C1646 and C1647: exact summaries of allocation components
+#+date: 2026-12-15
+
+* Versions judged
+
+The reports changed during the read. Every verdict below is against these
+versions, re-read after the changes. Findings against earlier text were dropped.
+
+| File                               | Commit    | SHA-256 (first 16 hex) |
+|------------------------------------+-----------+------------------------|
+| notes/C1645/report.org             | 7a644a092 | 67089413cf5a4788       |
+| notes/C1645/check_contexts.py      | 419535ce9 | 8e122f808ae6e82f       |
+| notes/C1646/report.org             | 56171afe7 | e3116b9e93685100       |
+| notes/C1646/check_edit_quotients.py | 56171afe7 | cc3afd46cc7802a6       |
+| notes/C1647/report.org             | c9028ee3e | 3c60f830e25e723f       |
+
+Reading order was C1646, C1645, C1647. Nothing under notes/C1642 or
+notes/C1644 was read. No existing file was edited.
+
+* Summary and contribution
+
+The three notes study one object from three sides: a finite allocation
+component summarized by its table of best scores.
+
+- C1646 asks what a summary must keep when the source is later edited. Named
+  edits force the full labelled source, with an exact shortest separating
+  length. Profile edits need only profile counts, with exact delays under
+  three refusal conventions. Comparing only jointly legal futures gives a
+  relation that is not transitive.
+- C1645 asks which outside tests separate two tables when only the reading at
+  full capacity is seen. It bounds test size under several legality rules,
+  gives an exact inequality test for single-option jobs, determines the number
+  of ordered lists needed with two resources, and counts classes and minimum
+  tests for arbitrary menu catalogues through unions of threshold sets.
+- C1647 turns these into bit counts on a grid model: about 2r bits for present
+  answers, Θ((r+1) sqrt(k+1)) bits for answers through k further named edits,
+  and all N bits for unlimited edits. The bounded-edit summary H_k is shown to
+  be the exact quotient.
+
+* Significance and scope
+
+The results are elementary and finite, and the proofs are short. Their value
+is that they are exact: quotients, shortest separating lengths and minimum
+test counts are determined, not just bounded. The strongest items are
+C1645 Theorems 5 and 7 and C1647 Theorem 5. C1647 Theorem 5 is a statement
+about k-skybands of a grid, and the notes say that prior work has not been
+searched there. C1645 Theorem 7 is a join-irreducible count in a union-closed
+family of downsets, a standard structure whose application here looks sound.
+All space bounds are for the stated grid catalogue with one family and binary
+scores. Nothing in the three notes supports a claim about machine performance,
+and the notes say so.
+
+* Correctness verdicts
+
+Every proof was re-derived by hand before any script was consulted.
+
+** C1646
+
+| Statement            | Verdict                      | Note                                                                                                                                  |
+|----------------------+------------------------------+---------------------------------------------------------------------------------------------------------------------------------------|
+| Proposition 1        | correct                      | Necessity remark and the least-load remark also hold.                                                                                 |
+| Theorem 2            | correct                      | Formula, bound n and sharpness re-derived. More than one edit on the witness label equalizes it, as the proof says.                   |
+| Corollary 3          | correct                      | The in-place lowering formula follows from Theorem 2 with only the edited label eligible.                                             |
+| Several-family bound | correct                      | Upper bound n only, as stated. Brute force agrees on small domains.                                                                   |
+| Mandatory example    | correct                      |                                                                                                                                       |
+| Proposition 4        | correct                      |                                                                                                                                       |
+| Theorem 5 part 1     | correct                      |                                                                                                                                       |
+| Theorem 5 part 2     | correct                      | Both rows of the pair table, both maxima and the common extremal pair re-derived.                                                     |
+| Theorem 5 part 3     | correct after a stated repair | P_on is never defined. The statement holds exactly when P_on means available profiles of positive score. Say so.                      |
+| Assignment count M   | correct                      |                                                                                                                                       |
+| Proposition 6        | correct                      | The four tables and the three sources were recomputed.                                                                                |
+| Observation times    | correct                      | The count of answer sequences was recomputed.                                                                                         |
+
+Points checked in Theorem 5 part 2. In the case where counts agree on U, the
+first attempt with unequal success at load at most b has a source outside U,
+so it is additional to the departures from U. The unit-move bound n uses
+min + 1 ≤ max at a profile outside U. The sharpness pair differs only at two
+withdrawn profiles of the heaviest load, so every eligible test contains all
+other members and the minimum over H is zero.
+
+** C1645
+
+| Statement                  | Verdict                      | Note                                                                                                                 |
+|----------------------------+------------------------------+----------------------------------------------------------------------------------------------------------------------|
+| Controls paragraph         | correct                      |                                                                                                                      |
+| Theorem 1                  | correct                      | Sharpness is relative to the unit-job catalogue. One job of load B − e_1 separates the same pair.                    |
+| Row: any subcollection     | correct                      | Exactly K − 1 unit jobs are needed for the stated pair.                                                              |
+| Row: disjoint groups       | correct                      | Sharpness holds because fillers only affect g(B), which stays at K − 1.                                              |
+| Row: prerequisites         | correct                      | With "closure size at most q" the bound and its sharpness hold.                                                      |
+| Row: mandatory service     | correct                      | An optional separating test can be cut to the used families and made mandatory.                                      |
+| Row: prefixes              | correct                      |                                                                                                                      |
+| Mandatory component, K     | wrong as stated              | See major comment 1. The bound K holds. The example attains only r_1.                                                |
+| Theorem 2                  | correct                      | Top-reward reduction, unit-job form, masked example and tunable-reward remark all hold.                              |
+| Proposition 3              | correct                      | Including the empty prefix. The MK change bound and its sharpness hold.                                              |
+| Theorem 4                  | correct                      | Both the obstruction and the two-job converse.                                                                       |
+| Theorem 5                  | correct                      | Lower bound and the new paired-column construction both hold. See minor comments for wording.                        |
+| Theorem 6                  | correct                      | The upper bound needs no appeal to Theorem 2: the jobs filling B − a read V(a) plus a constant.                      |
+| Component count, adaptive  | correct                      |                                                                                                                      |
+| Theorem 7                  | correct                      | One implicit step, verified: see minor comment 5.                                                                    |
+| Menu reduction             | correct                      |                                                                                                                      |
+| Binary single-option case  | correct                      | Irreducibles are exactly the principal downsets of residual cells.                                                   |
+
+Theorem 4, re-derived. Separating "either" from "e_1 only" at T needs
+h + g(e_1) > g(B) and g(e_1) > g(e_2). With T ⊆ T' the chain
+g'(e_2) > g'(e_1) ≥ g(e_1) ≥ h holds because g(e_1) is positive and every
+reward is at least h. Distinct attaining families give g'(B) ≥ g'(e_2) + h.
+A single shared family lies in T and gives g(e_2) ≥ g'(e_2) > g(e_1). Both
+contradict. Repeated menus in a list are distinct families, so they do not
+escape the argument.
+
+Theorem 5 lower bound, re-derived. The pair A_a, A_a minus a is separated
+exactly when g(l) = g(B) and g(m) < g(l) for every m not above l, with
+l = B − a. For incomparable l, m with l + m ≤ B and T ⊆ T', the merged
+selection has load at most l + m and positive rewards, so both contradictions
+follow. The antichain (t, M − t) has pairwise sums with both coordinates at
+most 2M − 1 ≤ s.
+
+Theorem 5 upper bound, re-derived. In each prefix of each list the loads
+attaining g(B) form the up-set of one load l, so the prefix reads
+g(B) + V(B − l). In a paired list the x-jobs are mutually exclusive because
+2x > s, and the job (i,0) worth r+2 excludes them because i + x = s + 1 and
+beats them because an x-job with all units earns at most r + 1. The lists
+cover every column, and their number is floor((s+1)/2) + 1 for both parities.
+
+Theorem 7, re-derived. D_V ranges over all downsets, R_T(V) < g_T(B) + j
+holds exactly when Z(T,j) ⊆ D_V, and the readings lie in g_T(B)..g_T(B)+H.
+Classes therefore correspond to unions of Z sets. A retained subfamily
+preserves the classes exactly when its thresholds include every irreducible.
+A test's thresholds are one set and its shifts, so it holds at most one
+irreducible that is not a positive shift of another.
+
+** C1647
+
+| Statement               | Verdict                      | Note                                                                                                     |
+|-------------------------+------------------------------+----------------------------------------------------------------------------------------------------------|
+| Proposition 1           | correct                      | Read rule checked against brute force.                                                                   |
+| Proposition 2           | correct                      | m ≥ 2 is needed only because a one-point frontier cannot be the origin.                                  |
+| Theorem 3               | correct                      |                                                                                                          |
+| Proposition 4           | correct                      | Assumes a constant-time lowest-set-bit operation, as stated.                                             |
+| Theorem 5, exactness    | correct                      | H_k equality is exactly indistinguishability through k edits, with withdrawals alone.                    |
+| Theorem 5, poset delay  | correct                      |                                                                                                          |
+| Theorem 5, lower bound  | correct                      | Valid on the whole range 0 ≤ k ≤ N − 1. The constant is about 1/6 before the square-root rounding.       |
+| Theorem 5, upper bound  | correct                      | The quadtree count is O(Pt) with no logarithm.                                                           |
+| Class count, k ≥ N − 1  | correct                      |                                                                                                          |
+| Corollary 6             | correct                      | For k ≥ 1.                                                                                               |
+| Deferred pruning        | correct                      | The edited set answers correctly at every prefix of at most k edits.                                     |
+| Readable-source section | correct                      | Probe bounds are for deterministic scanning. The overlay count now states its assumption.                |
+| Names and labels table  | correct after a stated repair | See minor comment 8: the profile set must be the full product of availability and scores.               |
+| Labels cost as names    | correct                      | Consistent with C1646 Proposition 4, since a reported label is not a symmetric observation.              |
+| Work, log, output       | correct                      |                                                                                                          |
+
+Theorem 5 exactness, re-derived independently before reading the new proof.
+Take a minimal cell a where the two kept sets differ. The side keeping a has
+all of its available strict predecessors kept, at most k of them. On the
+other side the kept predecessors are the same set. If that side had more
+available predecessors, the first k + 1 in a linear extension would all be
+kept, which is impossible. So both sides have the same available predecessors,
+and a is unavailable on the second side. Withdrawing the common predecessors
+and reading V(a) separates.
+
+Quadtree bound, re-derived. At a resolution of n by n squares, the occupied
+squares strictly smaller in both indices than an occupied square each contain
+a kept cell strictly below one kept cell, so there are at most k. On a
+diagonal of t by t blocks this gives fewer than 2t² occupied squares. With at
+most 2 ceil(n/t) − 1 diagonals the level has O(nt) occupied squares for
+n ≥ t and n² ≤ nt otherwise. The dyadic sum is O(Pt) with P < 2R.
+
+* Major comments
+
+1. *C1645, mandatory component: the example does not attain K.* The text
+   compares a component of constant value 0 with one that must take load e_1
+   at value 0, against unit jobs worth 1. The readings are g(B) and
+   g(B − e_1). A test of r_1 unit jobs on the first resource already gives
+   r_1 and r_1 − 1. So the example needs r_1 jobs, which is below K whenever
+   r_2 ≥ 1, and the model now requires positive capacities. Brute force over
+   all multisets of unit jobs confirms minimum r_1 on five boxes.
+   *Repair:* let the second component be required to take one unit of either
+   resource at value 0 (options e_1 and e_2). Then the reading is
+   max(g(B − e_1), g(B − e_2)), separation needs r_1 jobs on the first
+   resource and r_2 on the second, and K is attained. Brute force confirms K
+   on the same boxes. The bound K itself is unaffected.
+
+No other statement in the three reports was found wrong.
+
+* Minor comments
+
+1. C1645 Theorem 1. Say that sharpness of K − 1 is for the pair together with
+   the catalogue of unit jobs worth 1. A richer catalogue separates the same
+   pair with one job of load B − e_1.
+2. C1645 Theorem 4. The converse also needs a second reward M > ρ in the
+   catalogue. It holds for every h ≥ 2.
+3. C1645 Theorem 5, upper bound. "A unique outside-optimal load" should read
+   "a least load attaining g(B)": the loads attaining g(B) are all loads above
+   l. The construction satisfies this stronger property at every prefix.
+4. C1645 Theorem 5, lower bound. The condition is g(m) < g(l) for every m not
+   above l, not only for incomparable m. Only the incomparable case is used.
+5. C1645 Theorem 7. The step "the realizing test includes all these nonempty
+   shifts" needs j + m ≤ H when the m-fold shift of Z(T,j) is nonempty. It
+   holds: a point (x,a) of Z(T,j) has a ≥ j, and it survives m shifts only if
+   a + m ≤ H. Worth one clause. State also that the minimum is over
+   subfamilies of the given collection.
+6. C1645 Theorem 6. The proof cites Theorem 2 for the upper bound. The direct
+   computation g(B − x) = |B − a| − (x_1 − a_1)^+ − (x_2 − a_2)^+ is shorter and
+   shows the reading is |B − a| + V(a).
+7. C1645 model. "Positive capacities" sits beside "also holds for one
+   resource" and Theorem 5's one-resource sentence. Fix the convention.
+8. C1647 names table. "q possible profiles of availability and score" must be
+   the full product, q = 2(S+1), or at least a set closed under the named
+   edits on which they still separate. With all options withdrawn and only
+   score edits no state is ever separated.
+9. C1647 Theorem 5. The exact minimum is the binary logarithm of the number
+   of subsets in which every member has at most k strict predecessors. The
+   note says this after the proof. It deserves to be in the statement, since
+   Θ hides the constants. On the boxes I enumerated, the exact bit count
+   divided by R sqrt(k+1) stayed between 0.6 and 1.5.
+10. C1647 Corollary 6 holds for k ≥ 1 only. The statement is silent on k = 0.
+11. C1646 Theorem 5 part 1. "Legality can be read" has two readings: the
+    outcome of an attempt, or a preview before attempting. The report uses
+    the first and the script the second. Distances differ by one attempt.
+12. C1646 Theorem 5 part 2 uses S ≥ 1 through "two withdrawn profiles per
+    load". The model has it. Worth a pointer at that line.
+
+* Where the scripts test less than the statements
+
+Both scripts ran clean at the versions above.
+
+** notes/C1645/check_contexts.py
+
+- Theorem 2 is compared with brute force on three fixed catalogues of
+  single-option jobs. The top-reward reduction and the unit-job form are not
+  tested separately.
+- Theorem 4 is searched over lists of at most three menus with rewards from
+  three small sets, one option per load. The theorem covers lists of any
+  length and any menus.
+- Theorem 6: the "no test separates two cell pairs" check covers tests of at
+  most three single-option jobs with rewards 1 and 2, plus unit-job tests.
+  The theorem covers arbitrary menu tests.
+- Theorems 5 and 7, the menu reduction, the binary single-option case, every
+  legality row and the mandatory-component example are not scripted. The
+  wrong example in major comment 1 sits in this untested part.
+- The longest-shortest-test assertion checks only the upper bound K − 1.
+
+** notes/C1646/check_edit_quotients.py
+
+- Named edits: one family, at most four options, tiny score and budget
+  ranges. The several-family bound, Corollary 3's stale-source statement and
+  the mandatory example are not scripted.
+- Profile edits: at most four members at one load, three members at two or
+  three loads. The maxima are asserted only for the load multisets occurring
+  on those domains.
+- Readable legality is modelled as a preview of every event's legality.
+- Proposition 1 and the history statements are not scripted.
+
+** C1647 has no script
+
+See the next section.
+
+* Independent computation
+
+Throwaway scripts are in
+/tmp/claude-1000/s/446225080078/scratchpad/coldread/ (c1647.py, c1645.py,
+misc.py). All assertions passed.
+
+- *C1647 Theorem 5 and Corollary 6.* Boxes (1,1), (1,2), (2,2), (1,3), (2,3),
+  every source, every k from 0 to N. Partition refinement on the raw edit
+  semantics equals the partition by H_k at every k, with all edits and with
+  withdrawals alone. The class count equals the number of fixed points. At
+  k = N − 1 all sources are separate and at k = N − 2 exactly one pair merges.
+  Corollary 6: H_(k−1) of the new source was computed from H_k and the edit
+  alone, for every source, edit and k ≥ 1. The poset delay formula was checked
+  on every pair for the first four boxes. Deferred pruning was checked over
+  all edit sequences of length at most 3 on (1,1), (1,2) and at most 2 on
+  (2,2), (1,3).
+- *C1647 Theorem 3 and Proposition 2* on the same boxes. Full-capacity reads
+  alone separate all sources. Both counts of Proposition 2 match enumeration.
+- *C1647 Proposition 1.* The read rule against subset-sum brute force for up
+  to six families.
+- *C1645 sharpness.* Minimum number of unit jobs for the K − 1 pair, for the
+  group rule with q = 2, 3, and for the mandatory-component example and its
+  repair, on boxes (1,1), (2,1), (1,2), (2,2), (3,2).
+- *C1645 Theorem 5 upper bound.* The constructed lists identify every 0/1
+  component on (1,1), (1,3), (2,2), (2,3), (3,3), (3,4), (4,4).
+- *C1645 Theorem 5 lower bound.* Exhaustive on (1,1) over all single lists of
+  at most three menus with rewards up to 3 and up to two options. Random
+  search only on (2,2) with one list and (3,3) with two lists. This is weak
+  evidence. The verdict rests on the proof.
+- *C1645 Theorem 7.* Random menu catalogues of five or six tests on (1,1),
+  (2,1), (2,2) and the one-resource box of capacity 3, with H up to 3. The
+  class count equals the number of unions, and the brute-force minimum
+  subfamily equals the count of irreducibles that are not shifts.
+- *C1646.* Several families with skip and named edits: every labelled state
+  is separated within n rounds on four small domains. The history count
+  2^(T−1) for T up to 7.
+
+* Recommendation
+
+Accept the three notes as a basis for the synthesis after one correction:
+replace the mandatory-component example in C1645 (major comment 1). The
+remaining comments are clarifications of statements that are true as intended.
+
+The five groups, in the order given in the request:
+
+1. C1645 Theorems 4 and 5: correct, including the new matching construction.
+2. C1647 Theorem 5 and Corollary 6: correct, and confirmed exhaustively on
+   five small boxes.
+3. C1645 Theorems 1, 2 and 6 and the legality table: correct. The adjacent
+   mandatory-component sharpness claim is wrong and has a simple repair.
+4. C1647 Propositions 1, 2, 4, Theorem 3, readable source, names and labels:
+   correct, with the profile-set clarification.
+5. C1646 Theorems 2 and 5 and Proposition 6: correct, with P_on to be defined.
+
+Two cautions for the synthesis. First, the lower bound of C1645 Theorem 5
+beyond s = 1 rests on a hand proof, with only random search behind it. I
+found no gap in it. Second, C1645 Theorem 7 and C1647 Theorem 5 are the items
+most likely to have close prior work (union-closed families and
+join-irreducibles; k-skybands and dominance counting), and neither note has
+searched.

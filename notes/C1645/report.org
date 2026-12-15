@@ -94,7 +94,8 @@ that cannot be omitted from the test still counts towards its size.
 
 If the component itself is mandatory, i may be 0 and the bound becomes K.
 This is attained: compare a component of constant value 0 with one that must
-take load e_1, value 0, against unit jobs worth 1 that fill B.
+take one unit of either resource, at value 0. Offer unit jobs worth 1. The
+readings differ only when the jobs fill B, which takes K of them.
 
 * An exact test for fixed rewards
 :PROPERTIES:

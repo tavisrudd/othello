@@ -177,7 +177,7 @@ this property and every such subset is a fixed point. If k < N−1, the
 full set fails the property, though rounding can still cost N bits.
 
 *Corollary 6.* The summary updates itself while its edit allowance decreases.
-From H_k(x) and one edit one can compute H_(k-1) of the new source. For a new allowance, H_0 alone generally needs a refresh.
+For k ≥ 1, from H_k(x) and one edit one can compute H_(k-1) of the new source. For a new allowance, H_0 alone generally needs a refresh.
 
 Proof. An initially available cell outside H_k(x) has more than k initially
 available cells below it, so after one edit it has more than k - 1. For any cell
@@ -225,8 +225,8 @@ space-matched baseline without computing predecessor counts.
 :ID: org:01a27af5-3186-70cb-a4fb-5bd8cd1b65bf
 :ADDED: [2026-12-15 Tue 11:26]
 :END:
-Now use one family of n unit-load options with q possible profiles of
-availability and score. These statements follow from [[file:../C1646/report.org][C1646]].
+Now use one family of n unit-load options. Its q possible profiles are all
+pairs of an availability bit and a score in 0..S, with S ≥ 1. These statements follow from [[file:../C1646/report.org][C1646]].
 
 | Later use                            | Bits needed                |
 |--------------------------------------+----------------------------|

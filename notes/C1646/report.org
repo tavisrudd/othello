@@ -175,7 +175,8 @@ Multiplicities are arbitrary positive integers unless restricted to one.
    D plus one if the heaviest load repeats, and D otherwise. For unit moves
    the maximum is n. The pair formulas below prove both claims.
 3. If only jointly legal sequences are compared and legality is unobserved,
-   x and y agree forever exactly when their counts agree on P_on. Withdrawn
+   x and y agree forever exactly when their counts agree on P_on, the set of
+   available profiles with positive score. Withdrawn
    scores are never exposed, nor is an available member of score 0
    distinguished from a withdrawn one. The separating length is the least number of
    profiles p in U with u_p > 0, over both orders (u,v) and all
