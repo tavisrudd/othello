@@ -1,0 +1,352 @@
+#+title: C1626 · Independent proof check and fixed-mark generation
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a277bc-ffc5-70ea-89b1-53e0fd89f518
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Directed reconstruction of [[file:arity.org][the cutoff]] and [[file:last-layer.org][the last layer]] at 038b86d9f, against
+=paired-division-fields=, especially =isolation.tex= and =relations.tex=.
+Both statements pass, including the even-size correction. The additional
+results below concern the same labelled complex families. No claim of
+literature priority is made.
+
+** Integral coordinates and sharpness
+:PROPERTIES:
+:ID: org:01a277bc-ffc5-70ea-89b1-53df2166671c
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+After deleting letters, the bouquet still has one base vertex downstairs.
+Upstairs the boundary of every first lift is the second vertex minus the
+first. Killing each branch disc boundary identifies the other lift with the
+negative of the first. The remaining boundary conditions are exactly the
+sum map on the right and the primitive alternating vector on the left as
+in the cutoff proof. This calculation is integral. For comparison with the
+dot product used for the leading tensor, shrink each meridian after filling.
+Its lift runs from the first base point to the ramification point and back
+on the second sheet. A difference of two lifts is the doubled joining arc
+through the base point, up to orientation. Thus it reduces to exactly the
+pair of endpoints used in =isolation.tex=. The point over infinity fixes
+the lift and the ordered pairs make the signs of the boundary independent
+of all other deletions.
+
+With distinct anchors in one mark, three fixed marks allow no diagonal
+entry. With two or fewer, the worst diagonal degree is \(m-1\). The
+Boolean bounds therefore hold over the entire residue ring. For sharpness,
+in a simple path the first bracket pairs two successive edges and each
+further bracket replaces the last edge by its successor. A wrong interior
+endpoint at either end kills the term. Four surviving endpoint choices add
+to the claimed mixed tensor. This argument needs distinct interior marks.
+At \(m=3\) the two four-triangle sums instead cancel the inaccessible
+constant-sign triangle exactly. At \(m=2\) each point occurs twice among
+the four edges, so the diagonal cancels. Products over endpoints and
+nested commutators have the asserted leading terms even when an individual
+tensor vanishes after capping.
+
+** Count
+:PROPERTIES:
+:ID: org:01a277bc-ffc5-70ea-89b1-53de3b7b2560
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+In the mod-four calculation the two-mark kernel consists of three free
+opposite-edge values. After imposing this on every pair, the common
+within-mark value and the two cross values per pair all occur even with
+one ratio. In a full-support potential the within-mark equation makes
+the sum of the two vertex potentials constant across marks. That extra
+bit is legal exactly for even support size and is detected on a triple.
+The kernel dimensions on these arrays are therefore \(n+[2\mid n]\)
+on the full support and \(n\) jointly.
+
+For \(m\ge3\) pair and triple vanishing force even sums of linkings
+from a point to each other mark. This removes the diagonal term's dependence
+on the free indicators before division. Signed row lifts annihilating the
+integral boundary make the leading tests unambiguous. The two-mark tests
+annihilate the pair Lagrangian and the diagonal, giving the exterior square.
+For clarity, if \(A_R=b_R\wedge\widetilde Q_R\), the Boolean inversion
+is performed on the pre-division tests modulo \(2^m\). Once all lower
+coefficients vanish, each top coefficient equals the value on its own
+support. Only then divide by \(2^{m-1}\).
+
+The exact sequence of complexes has kernel in degree j equal to
+\(C_{r+1}^{j-1}\), with degree zero kernel zero. Contracting \(D_r\)
+for \(r<n\) hence preserves cohomological degree when passing from
+\(C_r\) to \(C_{r+1}\). At \(r=n\) the one-dimensional degree-zero term
+is all that remains. Consequently the rank of the first differential
+out of degree one is
+\[
+ (m-1)\binom nm-\binom n{m-1}+1.
+\]
+For \(n=m+1\) this reduces to \(\binom m2\), the whole exterior square.
+For general n, differences of the projected stars span the even edge
+subspace. A star itself gives odd parity exactly for m even, and cuts
+contain an odd vector exactly for n even. This verifies the second count.
+
+* A smaller generating family
+:PROPERTIES:
+:ID: org:01a277bc-ffc5-70ea-89b1-53ddbfa4ac0a
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Write p for a fixed mark. Over \(E_m\) the fields on the \(m+1\) marks
+containing p generate the full compositum. This family is irredundant
+among its own subsets.
+
+Indeed for \(m\ge3\), take a braid fixing these fields and \(E_m\).
+On any \(m+1\) marks T excluding p apply the last-layer compatibility
+to \(T+p\). In \(U_{T+p}\simeq W_T\) only one term remains,
+\(b_T\wedge\widetilde Q_T=0\). This forces \(Q_T=0\). For \(m=2\),
+triangles through p force constant cross blocks and give the potential
+on the mark graph by taking p as base vertex. The sharpness word for
+each m-set T excluding p acts nontrivially on \(T+p\) alone among these
+anchored tests and fixes \(E_m\). This proves irredundancy in both cases.
+
+* When the smaller supports may also be required to contain p
+:PROPERTIES:
+:ID: org:01a277bc-ffc5-70ea-89b1-53dceaf25497
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Let \(F_p[m]\) be the compositum over supports containing p of size at
+most \(m+1\). For \(n\ge3\) the following is exact in the ratio family.
+\[
+ F_p[m]=E_n
+ \quad\Longleftrightarrow\quad
+ m=2\quad\text{or}\quad(m=3\text{ and all marks have one colour}).
+\]
+At \(m=2\), vanishing on pairs through p fixes the common within-mark
+coefficient. Vanishing on triples through p now makes each cross block
+constant by the odd-support potential equation. It gives all the
+pair tests and the preceding result applies.
+
+** Obstructions
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad7ab2c26d2f
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Let \(X_{ab}=(e_a+e_b)^{\otimes2}\) be an edge square and
+\(t_{abc}=X_{ab}+X_{ac}+X_{bc}\). The latter is the bracket of any two
+incident edge squares of this triangle. Depth d means the increment
+divided by \(2^d\) modulo two for an element trivial modulo \(2^d\).
+Squaring increases depth by one with the same tensor for \(d\ge2\).
+For an individual meridian this holds already from depth one since the
+edge square has zero operator square.
+
+If i has a different colour from p, the three edges on \(i+,i-,p+\)
+are individually available. Multiply the squares of their meridians by
+a commutator of two, including a cross edge. At depth two the terms
+cancel whenever p is present. On \(i,j\) with j distinct from i,p,
+only \(X_{i+,i-}\) survives. Further squaring covers all \(m\ge3\).
+
+For any colours and \(m\ge4\), set \(a=i+, b=j-, c=p+, d=i-\).
+The triangle \(t_{abc}\) occurs at depth two via the two opposite-sign
+edges at b. Bracket that word with the available edge cd. The depth-three
+tensor is
+\[
+ (e_c+e_d)\odot(e_a+e_b)=t_{abc}+t_{abd}.
+\]
+Multiply by the square of the original triangle word. The resulting
+\(t_{abd}\) requires all three marks. Multiply by the square of the
+triangle commutator for abd using edges ab and ad. This cancels on
+every support through p and acts on \(i,j\) by a nonzero tensor, the
+identity on the binary plane. Further squaring gives all stated levels.
+
+** The one-colour exception at level eight
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad7971a3617a
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Suppose the action vanishes modulo eight on all supports through p of
+size at most four. It vanishes modulo four everywhere by the m=2 case.
+We will show it vanishes modulo eight on all pairs and triples. The
+fixed-mark generation result above then finishes the proof.
+
+*** Normalization and the triangle coefficients
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad78366c89bb
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+The braid has identical positive- and negative-strand projections under
+dilation by the common ratio. Its linking numbers modulo two are the
+global potential above, a sum of a constant array and mark cuts. We can
+subtract these parities inside the ambient pure braid group while
+preserving both the compact actions and equality of the two projections.
+
+Here are the details ensuring the same identification of base points.
+Choose a simple path of nonzero scalars from 1 to the ratio. Choose
+the initial marks with sufficiently separated radii that the traces
+of the n marks under this path lie in disjoint annuli. Base point change
+along these traces identifies the two projected braids by the dilation
+homotopy. A full twist on all strands supplies the constant array. For
+the cut at i, use a full twist on all pairs except i times the inverse
+full twist on i. Its linking array modulo two is the constant plus
+that cut. Take the two twisting discs disjoint, each containing the
+traces of all its assigned marks. For instance thicken the i-th trace
+and connect the others by a tree avoiding that disc. Changing base
+point along the traces identifies the two projections of each twist.
+On compact homology the full twist on all points acts trivially, since
+its two lifted twists bound discs over infinity. The two disjoint
+twisting circles become isotopic on the sphere with retained branch
+points. Each encloses an even number of points and its twist lifts
+to the two twists on its preimages. The inverse product therefore
+acts trivially after every deletion. This also covers empty sides.
+
+After the correction all point linkings are even. For each unordered
+point pair x,y put \(h_{xy}\) equal to half its linking number modulo
+two. At depth two a single set of binary coefficients c works on
+every support. The tensor is represented before capping by
+\[
+ M_S=\sum_{x,y} h_{xy}X_{xy}+
+          \sum_{x,y,z}c_{xyz}t_{xyz}
+\]
+with each unordered pair or triple of retained points taken once.
+Indeed subtract powers of the squares of pair meridians matching the
+integer linkings. The remaining pure braid lies in the commutator
+subgroup because conjugate pair meridians normally generate and the
+linkings give the independent integer coordinates in the abelianization.
+Expanding commutators at depth two gives brackets of edge squares,
+hence triangles on shared endpoints and zero otherwise. These
+expressions commute with deletion at the word level.
+
+The projection equality gives \(h_{i+,j+}=h_{i-,j-}\), and also
+\[
+ c_{i+,j+,k+}=c_{i-,j-,k-}
+ \qquad\text{for all distinct } i,j,k .
+\]
+For the latter, keep just those three points in each projection and
+add a fourth stationary point outside a disc containing the two
+braids and the identifying homotopy. In the resulting binary plane
+the h contributions agree, and the unique remaining triangle acts
+by the identity. This proves the equality independently of the
+chosen commutator expansion.
+
+*** Reading off the pair tests
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad77b4f2e62a
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Write \(w_{xy}(S)\) for the off-diagonal entries of \(M_S\). This
+symmetric matrix has row sums zero. The potential test for vanishing
+is \(w_{xy}=v_x+v_y+z\) with \(\sum v_x=0\), in which case every
+diagonal entry is z. Triangles have zero diagonal.
+
+Apply diagonal equality on \(p,i\). Since the two like-sign h values
+coincide, the opposite-sign h values must coincide too, and the
+within-mark values are equal. Write h for the resulting common
+within-mark value. Comparing \(p,i,j\) with \(p,i\), the new h sums
+from every old point to j coincide. Comparing with \(p,j\) gives
+the same assertion for i. Thus on every pair the sum of a like and
+an opposite h value is a single constant \(\alpha\) independent of
+the pair, and both types are constant in their blocks. The diagonal
+on S is now \(z_S=h+(|S|-1)\alpha\).
+
+Define
+\[
+ d_{ij}^i=c_{i+,i-,j+}+c_{i+,i-,j-}.
+\]
+The within-i entry on S equals \(h+\sum_{j\ne i}d_{ij}^i\) with j
+in S. For a vanishing support, summing these within entries gives
+\(|S|z_S\), since the sum of all potentials is zero. Consequently
+\(\sum_{\{i,j\}\subset S}(d_{ij}^i+d_{ij}^j)=0\). Apply this first
+to pairs through p and then to triples through p. We obtain
+\(d_{ij}^i=d_{ij}^j=d_{ij}\) for every pair. On two marks put
+\(r_{ij}=w_{i+,j+}(\{i,j\})\). With sign bits \(x,y=0,1\) for
+plus and minus, the cross block there is
+\[
+ r_{ij}+(\alpha+d_{ij})(x+y).
+\]
+Indeed the h block has slopes \(\alpha\) and the repeated-mark
+triangles add the stated slopes. Opposite edges agree, so every
+two-mark test passes.
+
+*** Reading off the triple tests
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad7656ef3a3d
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Fix three distinct marks i,j,k and write \(c(x,y,t)\) for their
+triangle coefficients as a multilinear polynomial in sign bits.
+The difference in t equals the change in the i,j block when k
+is introduced. If p lies among the three, compare the triple with
+the pair \(i,j\). Otherwise compare the four-set including p with
+\(p,i,j\). Both tested sets vanish. For a vanishing set S the slope
+in x of the i,j block equals
+\[
+ v_{i+}+v_{i-}=h+\sum_{\ell\in S-i}d_{i\ell}+z_S .
+\]
+Thus the change of slope is \(d_{ik}+\alpha\), and no xy term occurs
+in the change. Permuting the roles gives
+\[
+ c(x,y,t)=a+b_i x+b_j y+b_k t+
+ (d_{ij}+\alpha)xy+(d_{ik}+\alpha)xt+(d_{jk}+\alpha)yt .
+\]
+Equality at 000 and 111 gives
+\(b_i+b_j+b_k=d_{ij}+d_{ik}+d_{jk}+\alpha\).
+
+On the triple alone the i,j block now has constant \(r_{ij}+b_k\)
+and slopes \(d_{ij}+d_{ik}\) and \(d_{ij}+d_{jk}\). The potential
+test prescribes exactly these slopes, with \(z=h\), and their three
+vertex values sum to zero. Thus vanishing is equivalent to
+\[
+ (r_{ij}+d_{ij})+(r_{ik}+d_{ik})+(r_{jk}+d_{jk})=h+\alpha .
+\]
+In fact the three plus potentials exist precisely when the constants
+sum to h, and the slopes then prescribe the minus potentials. The
+displayed equation holds on all triples through p. Summing the
+three corresponding equations through p proves it on every other
+triple, as required.
+
+** Omitting the two-mark supports when there are at least four marks
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad75f4b52c7a
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+At one colour and \(n\ge4\), triples through p alone suffice at level
+four. Indeed on every such triple the two like-sign coefficients agree
+in each cross block. In a potential representation this forces the
+two-point sums of the potentials to agree at all three marks. Their
+sum is zero, hence each is zero. The pair tests follow.
+
+At one colour and \(n\ge4\), triples and quadruples through p alone
+suffice at level eight. Apply the previous paragraph to normalize as
+before. To obtain the common diagonal data, compare \(p,i,j,k\) with
+\(p,i,j\). The new h sums from each of the six old points to k agree.
+Varying the old triple gives the same value for every old point outside
+k because p is common. In each block the two like-sign values agree,
+so the opposite values now agree too and the reverse sums are the
+same. Thus the common \(\alpha\) follows by varying k outside p, and
+diagonal equality on the triples gives h.
+
+For distinct non-pivot marks i,j,k, take the difference of the i,j
+blocks on \(p,i,j,k\) and \(p,i,j\). The computation of the xt
+coefficient above uses only these two vanishing tests and gives
+\(d_{ik}^i+\alpha\), without yet assuming equality with \(d_{ik}^k\).
+Interchanging i,k gives \(d_{ik}^k+\alpha\) for the same coefficient.
+Hence these d values agree off p. In the sum of the within entries on
+every triple through p, the remaining discrepancies
+\(d_{pi}^p+d_{pi}^i\) must agree for all i. Their sum on a quadruple
+through p forces this common value to be zero. All pair tests now
+follow, so the preceding proof applies unchanged.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277bc-ffc4-702b-84ad-ad741070eb39
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+The cutoff, the two different even-size corrections and the role of
+the anchor all have explicit explanations. At level eight the extra
+equation comes from the actual equality of the two projected braids
+under one dilation. Two colours already break it, and one further
+bracket removes its effect for every colouring. The irredundancy
+claim fixes the chosen family of supports. A minimum over arbitrary
+families would require a separate lower bound.
