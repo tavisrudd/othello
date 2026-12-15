@@ -111,7 +111,12 @@ contrast and gives exact optima for prescribed targets when the
 allowed sets align with logical representatives.
 
 For a prescribed target, several cheap changes of logical action
-can do the work of one expensive change. For \(j\ge0\) let
+can do the work of one expensive change. For example, take two
+disjoint copies of a code with single-qubit sites. A minimum logical
+Pauli on each copy uses \(d\) sites. Their product needs \(2d\) sites
+but can be applied in two updates of \(d\) sites each.
+
+For \(j\ge0\) let
 \(\mathcal G_j\) be the group generated, modulo phase, by the logical
 Paulis that have a representative on some allowed set plus at most
 \(j\) other sites. These groups increase with \(j\). The first
