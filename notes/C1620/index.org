@@ -49,3 +49,4 @@ Private work here. Extend to papers/transvection-paths and release entries only 
 
 Verify both directions of the integral chart and settle scope against the precedents.
 [[file:brief.org][Editorial brief and gate]].
+[[file:release.org][Referee disposition and release checks]].

@@ -1,0 +1,26 @@
+#+title: transvection-paths · review and local release
+#+date: 2026-12-14
+
+* Referee disposition
+:PROPERTIES:
+:ID: org:01a277a2-37de-705a-8658-75e2d1a49702
+:ADDED: [2026-12-14 Mon 19:57]
+:END:
+Separate independent fresh Astra journal reads of 8b8651d91. Both read the whole manuscript, five-page PDF and README. Both inferred local group and monodromy readers, exact generation rather than sufficient depth, forced paths and projection to dependent lists. Minor revision from each. Revealed [[file:brief.org][brief]] and [[file:comparison.org][comparison]] afterwards. Both found the fixes sufficient. These are model reports and neither certified priority.
+
+- Mathematics. No major issue. Checked chord inequality, forward multiplicity and reverse symmetry, depth one and deeper lifting at two, subtraction of layers, signs, compact reduction, Cayley map and counting. M1 rightly warned that even linearly independent lists can have collisions. I generalized the warning and included the single nonprimitive direction with increment divisible by eight. The mathematical referee checked the revised text.
+- Literary. Structure 8, spine 9, clarity 9, elegance 9, precision 8, delight 9, rhythm 8, economy 9. Preserve the two ranks of behaviour at the same index, the tied chord and the hyperbolic lift. I qualified the existence of a level by openness, named the finite question modulo that level and reflowed the choice of B. Kept the opening order. Blind Terra comparison chose revised X over baseline Y on scope and the direction of the level question. Estimated TeX prose stripping commands and math, 1502 to 1520.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277a2-37de-705a-8658-75e1f0df58c1
+:ADDED: [2026-12-14 Mon 19:57]
+:END:
+ej and tt. Ties are harmless when all vertices must occur. The lift distinguishes exact depth in the independent coordinates from loss after projection. At two the count with arbitrary dependent vectors is not supplied by the odd-prime Smith rule. The open problem is how to count distinct chart images without enumerating them. No further issue with the claims made here or incidental lead outside the task.
+
+* Gate
+:PROPERTIES:
+:ID: org:01a277a2-37de-705a-8658-75e050956b3e
+:ADDED: [2026-12-14 Mon 19:57]
+:END:
+Source f5f315d8ad76a7ba8fbe26cb2614f231c0389fea. PDF SHA256 1e51257fc491292bfc143cf80df65bbace6f25ce6520244e3be4c6e021b346ff. Checked five rendered pages, pinned make update and check, inputs, citations, protected blocks and license, disclosure, local links, metadata and portfolio. No computational claims. Plan and audit 11 files and no findings, absent destination, summary patch applies. [[file:../C1573/weighted-sources.org][Prior group results]] and [[file:comparison.org][chart antecedents]] limit the novelty framing.
