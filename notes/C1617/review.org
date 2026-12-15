@@ -1,0 +1,82 @@
+#+title: transversal-survival · v0.2.0 review and release record
+#+date: 2026-12-14
+
+* Review rounds
+:PROPERTIES:
+:ID: org:01a27785-f47f-7423-99d1-477a53619039
+:ADDED: [2026-12-14 Mon 19:26]
+:END:
+[[file:brief.org][Brief]] · [[file:sources.org][new source checks]] · [[file:../C1599/screen.org][earlier comparison]].
+Both rounds used fresh isolated Astra mathematical and literary journal
+readers, with no earlier dialogue, reports or charter before initial
+inference. They read all TeX, README and PDF text or page sequence.
+Literary readers assessed all 14 pages in round one and selected
+renderings in round two. The mathematical readers used PDF extraction.
+After calibration both pairs confirmed the audience, question, proof
+and limits. No referee checked external novelty. No formal or numerical
+dependency. Partial primary-source checks remain partial.
+
+1. 80e1b82b4. Mathematical accept, optional precision on the erasure
+   equivalence and S(P) ambiguity. Literary minor revision, scores
+   9/9/8/9/8/9/8/9 for structure, spine, clarity, elegance, precision,
+   delight, rhythm and economy. Adopt both mathematical suggestions,
+   use explicit site support, move budgets, introduce crossing before
+   the odds calculation and specify the continuous README example.
+   Protect changing inputs, right-to-left replacement, parity and
+   diagonal potential. Keep the open question as the close.
+2. [[file:../C1603/check.org][The classification comparison]] prompted a prescribed-target extension.
+   First referee checked the six-letter conjugate comparison as a
+   directed question and found a shorter route. Use the first cleaned
+   commutator of U*W with the required Q. This supersedes the longer
+   root in the initial brief. A positive real trace fixes the sign at
+   the first child itself. The argument costs no additional word length.
+3. 344885522. Independent cold mathematical read verified every theorem
+   including the new subgroup test. Minor M1, explicitly use whole-site
+   supports for commutator intersections. A within-site CNOT illustrates
+   why qubit support would be wrong. Literary scores 8/8/8/9/8/9/7/8,
+   minor revision. Specify the target cutoff in the abstract, remind
+   readers why every later Pauli remains available and move the budget
+   paragraph below both proofs. Retain the opening order after calibration.
+   All required changes in 85a06be8c.
+4. Blind comparisons on PDFs A=80e1b82b4 and B=85a06be8c. Sol specialist
+   B first, Terra adjacent A first. Both preferred B for the separation
+   of prescribed from free targets. Both asked for an example where
+   generation beats direct support. Added two disjoint copies, each
+   requiring its own d sites by the product stabilizer. Restated the
+   budget formula locally. Final 242cde2a4ebb7d29e080cd9f087c12d60e537c21.
+
+* Acceptance checks
+:PROPERTIES:
+:ID: org:01a27785-f47f-7423-99d1-47790edf25f0
+:ADDED: [2026-12-14 Mon 19:26]
+:END:
+TeX prose diagnostic (English word runs, body excluding references,
+disclosure, tables, citation keys and displayed or inline math) on
+transversal_survival, relations, arrays and finite. 3134 at 8041038a8,
+5121 first assembly, 5660 second, 5721 final. The new discrete theorem
+and attainment proof require finite.tex. The second round replaces the
+old separation proof, avoiding duplicate arguments, and adds the
+prescribed-target theorem and bridge to alignment. arrays.tex is
+unchanged. No separate visual guide. Inspected all 15 pages and rechecked
+the only two pages affected by the last change, 2 and 9. Pinned update
+and byte-for-byte check passed. Checked abstract, metadata, links,
+citations and labels. Standard disclosure, license and README footer
+match. Existing DOI and date retained. Plan 13 sources, audit zero.
+The clean prior mirror e3475f4 at v0.1.1 matched all 12 old source files.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27785-f47f-7423-99d1-47782d84eb3f
+:ADDED: [2026-12-14 Mon 19:26]
+:END:
+- The target distance is the smallest extra support making the target
+  generable. Equivalently maximize, over logical Paulis anticommuting
+  with the target, the smallest outside cost of a Pauli reversing that
+  observable. This is exactly the double orthogonal argument in thm:target.
+- Under alignment this becomes the largest deficit among the generators
+  used. The exact answer differs from the jump bound by at most two,
+  including beyond d. A short even string on a long rectangle disproves
+  the needed polar invertibility at the larger scale, leaving the
+  uncapped inequality and arbitrary unaligned optimum open.
+- No further blocker. Interior nonattainment is genuine. Keep the
+  worst-input comparison and abstract classification at C1603.

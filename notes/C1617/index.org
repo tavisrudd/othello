@@ -48,3 +48,5 @@ Revise papers/transversal-survival and the portfolio entries. Independent refere
 :END:
 
 Prove both bounds and the aligned attainment criterion. Keep the same partition and audience throughout.
+
+[[file:review.org][Review and release]] · [[file:sources.org][Source checks]].

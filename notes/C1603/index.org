@@ -48,3 +48,5 @@ Private work in =notes/C1603/=. Preserve the original packet. No manuscript edit
 :END:
 
 Check continuous attainment, pseudometric degeneracy and all group imports. For finite updates keep supremum and threshold attainment separate. Compare with C1599 and css-local-equivalence. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.
+
+[[file:check.org][Directed proof check]] · [[file:../C1617/review.org][Prescribed target result]].
