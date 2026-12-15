@@ -1,0 +1,120 @@
+#+title: C1624 · Directed check of the rational power laws
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a277d8-e6f3-7632-ab4b-da15d70ac9f9
+:ADDED: [2026-12-14 Mon 20:57]
+:END:
+
+The proof in [[file:rational.org][the rational note]] at 023ab77d2 checks out.
+The ratio scale is \(c^2 x\) and the signed constant is correct on
+both sides. The same estimates give the quantitative version
+\[
+ \Theta(a/c+\sigma x)=\Theta(a/c)
+   +C_\delta(c^2x)^{\nu-1}+O_{a,c}(x^2+x^\nu),
+ \qquad \delta=\sigma/a,\quad \nu=2+2\delta.
+\]
+Here \(a/c>2\) is fixed and reduced. I use the BPT theorem with the
+conventions checked in [[file:theta-check.org][the integer audit]].
+
+* Endpoint and normalization checks
+:PROPERTIES:
+:ID: org:01a277d8-e6f3-7632-ab4b-da14b04fe8d8
+:ADDED: [2026-12-14 Mon 20:57]
+:END:
+
+In BPT (4) each factor is linear in the cosine. The product has
+trigonometric degree at most \(b-1\), so its b-point mean equals its
+integral. The Jacobian gives \(p/D=a\) on changing variables and
+symmetry supplies the factor two. The base formula at \(c=1\) follows
+directly from the empty graph. For B, multiplication by sine squared
+raises the degree to at most \(c<a\), so averaging over a points is
+exact. A paired root and its reflection correspond to consecutive
+integers \(\lfloor ja/c\rfloor,\lceil ja/c\rceil\) below or at the
+midpoint for \(j<c/2\). Thus the factors have like signs or one is
+zero at every grid point. The possible unpaired factor for even c
+is nonnegative. In particular \(P(1/a)>0\).
+
+For \(j<b\), the perturbation \(j\sigma/(bc)\) in the floor has
+absolute value below \(1/c\). This gives the stated left offsets,
+and reflection replaces the floor by a ceiling. More explicitly, let
+\(w_l\) be the distance to D of the last retained point of left
+progression l. The indices \(b-j\) for these last points run once
+through \(1,\ldots,c\) for large b, so \(\{w_l\}\) is the reflected
+offset list with multiplicity. Its pairing with the first offsets
+can depend on b. In a trapezoid sum the lower and upper corrections
+for this progression are \(1/2-u_l\) and \(1/2-w_l\). The omitted
+tail starts at \(D+1-w_l\), giving correction \(w_l-1/2\), also
+when the first omitted point lies below D. The reflected tails give
+the reversed formula. Hence the combined logarithmic correction is
+\[
+  -(1+\delta)\big(H_y(0)+F_y(1)\big).
+\]
+The central second difference defining \(H_y\), including its first
+two t derivatives, is uniformly \(O(y^2)\) by bounded fourth
+derivatives of H. The tails start at \(t=1+O_{a,c}(1/D)\), safely
+above \(y\le1/2\), and the same quadratic factor holds in the
+integrated second derivative bound. This validates the error in (1)
+even for \(X=O(1)\). At a shared zero the product identity follows by
+continuity without taking a logarithm of a signed factor.
+
+* Limit and constant checks
+:PROPERTIES:
+:ID: org:01a277d8-e6f3-7632-ab4b-da1303288988
+:ADDED: [2026-12-14 Mon 20:57]
+:END:
+
+The second derivative of \((\cos t)^{2+2\delta}\) is integrable for
+both signs and its first derivative vanishes at the ends. The two
+integrations by parts thus give the stated recursion. The resulting
+convolution has value 1 at zero and vanishes at every nonzero integer.
+Since \(W_\delta(X)=O((1+|X|)^{-\nu})\), ordinary Fourier inversion
+against each mode of P suffices. This identifies the constant term
+without a continuity assumption.
+
+The reflected sine factor is \(\sin(\pi(X-\delta))\), with positive
+sign. The term proportional to \(\sin(\pi X)\cos(\pi X)\) averages
+to zero against P by reflection. For the kernel integral one obtains
+on truncation
+\[
+ \frac{-\pi^{\nu-2}g'(\epsilon)}{2\delta(1+2\delta)}
+   -\frac{\epsilon^{1-\nu}}{\nu-1}
+   +\frac{2\delta\pi^\nu}{1+2\delta}
+      \int_\epsilon^{1/2}g(y)\,dy .
+\]
+The first two terms cancel up to \(O(\epsilon^{3-\nu})\). Symmetry
+halves the integral on the full interval. Multiplication by
+\(2a\bar A\) now gives \(C_\delta\). At \(c=1\), \(2B=1\) and
+\(C_\delta=\sigma A_\delta\) in the integer notation.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d8-e6f3-7632-ab4b-da1242f53e6c
+:ADDED: [2026-12-14 Mon 20:57]
+:END:
+
+The ej + tt check settles the rate for fixed base. Write
+\(h(y)=y^{-\nu}(J(y)-1)\), and subtract the limiting constant from
+the scaled integral as in the rational note. Its product approximation
+error is \(O_{a,c}(1/D)\). On \(0<y<1/D\) both \(A(Dy)\) and
+\((Dy)^\nu L(Dy)\) are bounded, so that interval costs
+\(O_{a,c}(D^{\nu-3})\). On the rest, replacing the latter function
+by the former costs at most a constant times
+\[
+ D^{-1}\int_{1/D}^\infty |h(y)|\,dy/y
+   =O_{a,c}(D^{-1}+D^{\nu-3}).
+\]
+Indeed \(h=O(y^{2-\nu})\) at zero and \(\nu\ne2\). For averaging
+\(A(Dy)-\bar A\), use its bounded periodic primitive divided by D.
+Integration by parts separately below and above \(1/2\) gives the
+same bound, since \(h'=O(y^{1-\nu})\) at zero and h has a bounded
+jump at \(1/2\). Multiplication by \(D^{1-\nu}\) gives
+\(O_{a,c}(D^{-\nu}+D^{-2})\). Finally
+\(D=(c^2x)^{-1}+\delta/c\) on the determinant-one sequences. The
+constant shift and the squeeze between consecutive allowed b both
+cost \(O_{a,c}(x^\nu)\).
+
+No fixed-ratio issue remains. The constants here depend on the base,
+in particular through the factor \(1/|\nu-2|\) from integration.
+This check does not yield uniformity as the numerator grows.
