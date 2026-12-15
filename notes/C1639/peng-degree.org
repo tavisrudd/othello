@@ -1,0 +1,154 @@
+#+title: C1639 · Raising the real degree before Peng Theorem A
+
+* Verdict and quantifiers
+:PROPERTIES:
+:ID: org:01a27a43-01a5-71e2-96f0-3a4206194329
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+Yes as a theorem application, with the external status below.
+For a fixed geometrically non-CM E over the rationals, imaginary
+quadratic K, and fixed r≥1, assume
+\[
+                    L(r,\mathrm{Sym}^{2r-1} E/K)\ne0.
+\]
+Under the tame-period inputs for block size r and Peng's implication
+on the one auxiliary field chosen below, for all but finitely many
+rational primes ℓ one obtains
+\[
+     H^1_f(K,\mathrm{Sym}^{2r-1} V_\ell(E)(1-r))=0 .
+\]
+Here V is the covariant rational Tate module. This treats every
+fixed odd symmetric power. It gives neither a uniform exceptional
+set in r nor any particular small coefficient. It does not produce
+the first nonzero imaginary companion from a rational nonzero.
+
+* Extending the tame lemma
+:PROPERTIES:
+:ID: org:01a27a43-01a5-71e2-96f0-3a4195e63101
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+Let Π be the unitary automorphic symmetric power of degree 2r.
+By Artin factorization the two central values for Π and Πχ_K are
+both nonzero. Use the two representations separately at infinity.
+The exterior square of the normalized parameter has summands of
+symmetric degrees 4r−4,4r−8,…,0 by the two-dimensional tensor
+identity. Twisting by χ_K does not change it. Non-CM symmetric-power
+automorphy and standard nonvanishing at one on the positive-degree
+factors give the required simple pole for the Shalika model.
+The real angular exponents are ±1,±3,…,±(2r−1), so the coefficient
+is trivial. The highest cohomology degree is r²+r−1.
+
+One change to C1639/tame.org is essential when r is even. On the
+quotient by the connected compact at infinity use the left-invariant
+orientation of the two real blocks modulo the common positive center.
+A right orthogonal block element acts on the tangent volume by
+\((\det k_1\det k_2)^{r+1}\), since the tangent of each block
+is the symmetric square and the removed line is trivial. Hence
+the required real cohomological sign for the untwisted integral is
+\(\operatorname{sgn}^{r+1}\). In particular use the negative
+line for even r. See [[https://arxiv.org/pdf/1802.10064][DJR]], (57)–(58), (75)–(76)
+and Proposition 4.3. Incorporating χ_K in the initial representation
+keeps the further b-power weights even. The connected quotients,
+full intersection indices |GL_r| and finite period lattice argument
+otherwise apply unchanged.
+
+The unitriangular calculation in tame.org already has arbitrary
+block size. Choose a sufficiently large odd b, in particular
+b−1>2r−1, outside the finite denominators for both initial tests.
+At a tame prime split in K, congruent to one modulo b, with residual
+elliptic roots a and its inverse for a primitive modulo b, the
+local scalar reduces to
+\[
+              (-1)^r\prod_{i=0}^{2r-1}(1-a^{2r-1-2i})\ne0.
+\]
+The same solvable-disjointness argument supplies such primes.
+
+* Fix the field once
+:PROPERTIES:
+:ID: org:01a27a43-01a5-71e2-96f0-3a402236f82b
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+Choose a single such prime and a character θ there of order b.
+Its cyclic field B is totally real of degree b. Put F=BK, so
+F is CM with real field B distinct from the rationals. The odd
+degree b and F are fixed *before* varying ℓ. Cyclic base change
+makes E/B modular and geometric non-CM persists. Cuspidality
+at the cyclic steps also follows by excluding self-twists via
+the irreducible restricted symmetric powers, using the open
+elliptic image. Artin factorization with compatible local factors
+gives
+\[
+ L(r,\mathrm{Sym}^{2r-1} E/F)=
+ \prod_{i=0}^{b-1}\prod_{\kappa=1,\chi_K}
+ L(1/2,\Pi\kappa\theta^i)\ne0 .
+\]
+Apply [[https://arxiv.org/pdf/2509.18615v1][Peng v1]] Theorem A, p. 2, Corollary 5.1.9,
+pp. 43–44. There is no restriction on the parity of rb. The
+evenness condition in §1.2, p. 5, introduces a different
+nonvanishing problem. We start with the nonzero CM value.
+Definition 3.2.1(2) specifies the real signatures of the definite
+space, without imposing finite splitting everywhere. When rb
+is odd the finite determinant signs relative to the hyperbolic
+space must have product −1. Do not add a finite split-everywhere
+condition.
+
+Use \(H^1_{\rm et}=V_\ell(E)^\vee=V_\ell(E)(-1)\).
+Restriction preserves the finite conditions and corestriction
+after restriction multiplies by b. This is injective on rational
+cohomology even for ℓ=b. Over the rationals both the original and
+the χ_K twist consequently have zero finite Selmer group at the
+same coefficients. For r=1 Theorem A itself permits the real field
+to be the rationals, so the auxiliary degree is unnecessary.
+No effectivity for the choice of b or F follows from this argument.
+
+* Source boundary
+:PROPERTIES:
+:ID: org:01a27a43-01a5-71e2-96f0-3a3f7386fc3f
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+- The application is conditional. In v1, Proposition 3.2.4,
+  p. 16, describes the necessary higher-rank comparison as future
+  work. Retain Hypothesis 3.2.3 for ranks 2r and 2r+1, including
+  the almost-cuspidal alternative and companion at an inert
+  square-integrable block. Theorem 3.9.2 and the end of 5.1.8
+  use this input. Retain the classification and other inputs of
+  Peng's implication. This directed check is no proof of the
+  preprint. No supercuspidal and Steinberg pair as in Theorem C
+  is required for Theorem A.
+- If unpacking Lemma 5.1.7(1), pp. 40–41, the printed c swaps
+  the basis vectors and g is diagonal with entries 2,1.
+  Thus (gc)² is scalar and cannot give the required simple
+  fixed line in Lemma 2.3.4. Use the same surjectivity to
+  prescribe *gc itself* to act by diag(2,1) on the covariant
+  elliptic module. On the twisted symmetric power the
+  eigenvalues of the squared action are then
+  \(2^{2j}\), 1−r≤j≤r. They give a simple one and exclude −2
+  for sufficiently large ℓ. See LTXZZ v3, arXiv:1912.11942,
+  Notation 2.6.2.
+- The extra prime q on p. 41 requires 2rℓ dividing N(q)²−1.
+  Complex conjugation on F and the cyclotomic field gives a
+  degree-one inert choice with norm −1 modulo 2rℓ. For A.1.1,
+  p. 50, omit the unnecessary normal-basis unit γ in the Kummer
+  radicand. For a large degree-one prime adjoin a 2r-th root u
+  of the ground uniformizer to the unramified quadratic field.
+  The conjugation lift taking u to −u has order two. A nonzero
+  additive character on the first principal unit layer via
+  residue trace is inverted by this lift and has full 2r orbit
+  under tame rotation. Kill the uniformizer and residue units.
+  Induction and the pairing on pp. 50–51 then work, using the
+  normal core for the finite image with prime-to-ℓ order.
+  For A.1.3 use C1554/source-repairs.org with i from 1 to r
+  and the degree-one prime larger than ℓ and 2r. The pairing
+  lift inverting the character cannot vary its value at the
+  square. Use the separate Frobenius lift fixing the ramified
+  quadratic generator. The forbidden elliptic residues for
+  the diagonal test above belong to the prime field.
+
+Sources checked in part. Peng v1 cached SHA-256
+=795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+The cached MIT copy also retains the sequel wording. DJR is the
+30-page version used in tame.org.

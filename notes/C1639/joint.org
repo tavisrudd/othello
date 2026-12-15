@@ -1,0 +1,316 @@
+#+title: C1639 · Universal specialization and joint affine image
+#+date: 2026-12-15
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa1be9704cb4
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+Fix a number field L, the common smooth affine reciprocal open U
+over L used in division.org, and a finite set S of primes at
+least seven. Write T for the rank-six lattice at a chosen prime,
+V for its rationalization, and \(M_n=T/\ell^n\). The elliptic
+linear group always refers to the two-dimensional Tate module,
+with action on T by the fifth symmetric power times determinant
+to power minus two.
+
+There is one finite ineffective exceptional subset of U(L)
+depending on L, U and S. Outside it the following hold.
+
+1. Specialization from arithmetic first cohomology of U is
+   injective at every finite level, integrally and rationally,
+   simultaneously for all classes. The integral image is
+   saturated in first cohomology of L. These claims use the
+   *fixed open* for the finite-level classes.
+2. For integral and rational coefficients the source is also
+   the full first cohomology of the function field L(u). With
+   the geometric de Rham and local comparison inputs the
+   rational image lies in the finite Selmer group. This last
+   assertion needs the relative comparison argument below
+   for arbitrary classes.
+3. The joint linear image is the inverse image under determinant
+   of the joint cyclotomic image of \(G_L\) in
+   \(\prod_{\ell\in S}\mathbf Z_\ell^\times\). For integral
+   bases of the arithmetic first cohomologies, of ranks
+   \(r_\ell\), the joint affine image is the semidirect product
+   of \(\prod_{\ell\in S}T_t^{r_\ell}\) by this linear image.
+   The same conclusion with exponent two applies to the divided
+   pair of division.org. Over the rationals the factors at
+   distinct primes are unrestricted products. Over a general
+   number field even the determinants at distinct primes can
+   be related.
+4. There is also an exact simultaneous evaluation statement
+   for finite-level classes, without assuming that every such
+   class lifts integrally. It is given below.
+
+No common exceptional set over all coefficient primes or all
+number fields follows. An arbitrary arithmetic class is not
+claimed to be represented by an algebraic cycle.
+
+* One finite list of covers
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa1aa8bf53ec
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+The geometric residual elliptic image over U is the special
+linear group as in C1555/cofinite.org. The central minus identity
+kills the invariants of \(M_1\), hence of every \(M_n\).
+Inflation–restriction embeds the arithmetic first cohomology
+\(H_n=H^1(U,M_n)\) in geometric first cohomology. In particular
+\(H_1\) is finite, since the geometric curve has finitely
+generated fundamental group. Every nonzero arithmetic residual
+direction is geometrically nonzero.
+
+Apply the affine argument of cofinite.org to *each* of these
+directions. Its geometric translation subgroup is either zero
+or all of \(M_1\). Zero would make the geometric cocycle factor
+through the special linear group, whose first cohomology on
+this module vanishes by the central minus identity. Thus the
+torsor is geometrically connected. At the four punctures the
+elliptic transvections are unchanged over \(\bar L\). Regardless
+of the translation component, the augmented matrix has size
+seven, is unipotent of order ell and fixes at most ell points
+on the affine six-space. This includes ell equal to seven.
+For degree \(d=\ell^6\) the lower bound
+\[
+  2g-2\ge -2d+4(d-\ell)(1-1/\ell)>0
+\]
+gives finitely many L-points by Faltings. A zero specialization
+would give such a point. This proves simultaneous residual
+injectivity by a finite union.
+
+For the linear assertion use the symplectic frame cover over
+\(L(\mu_\ell)\), which is still geometrically connected with
+the same special linear group. The same line quotient and
+prime-to-ell subgroup quotient genus estimates there give
+the full special linear image over this extension at every
+remaining parameter. Take the union of the two exceptional
+sets over S.
+
+* Higher coefficients, generic classes and the lattice
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa1961373cd4
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+At every remaining t the specialized modules also have zero
+invariants at every level. In both source and target the
+inclusions \(M_i\to M_n\) by multiplication by \(\ell^{n-i}\)
+for \(i\le n\) induce injections on first cohomology. Their
+images are exactly the subgroups killed by \(\ell^i\). Indeed
+reduce first to \(M_{n-i}\), then embed it back in \(M_n\).
+The exact sequences and vanishing of invariants give the
+assertion. Hence any nonzero kernel of specialization at
+level n has a nonzero element from level one, impossible.
+
+Continuous integral cohomology is the inverse limit with the
+reduction maps, since the degree-zero groups vanish. Reduction
+modulo \(\ell^n\) has kernel exactly the multiples of \(\ell^n\)
+by the coefficient sequence. Specialization thus preserves every
+divisibility. Source and target are torsion-free by residual
+invariant vanishing. The source is finite free by restriction
+to the geometric integral group, computed on a finite graph.
+These facts give saturated image and rational injectivity.
+The divided pair extends to an integral basis since its
+geometric reductions are independent.
+
+For the generic version take a continuous cocycle over L(u)
+with values in T or V. At a closed point x of U the lattice
+is unramified, so restriction to inertia is a homomorphism
+invariant under the residue Galois action. The residue field
+has characteristic zero. The ell-primary tame quotient gives
+the possible values \(H^0(k(x),T_x(-1))\), or the rational
+analogue. This is zero since at any good finite place of the
+number field \(k(x)\) away from ell, geometric Frobenius on
+the latter twist has absolute value the square root of the
+residue size. Thus the cocycle kills all these inertia groups.
+Their closed normal span is the kernel of the map to the
+fundamental group of U, by finite normalization of the regular
+curve and the unramified criterion. The action already factors
+through that group, so the cocycle does too. This gives precisely
+the arithmetic first cohomology used above. Integral or rational
+cocycles on the compact fundamental group can be related by
+clearing denominators. There is no analogous purity argument
+for arbitrary torsion classes on unrestricted smaller opens.
+
+* Linear image at all powers and several primes
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa1825f03c52
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+At a good t let H be the simultaneous elliptic linear image,
+and D the closure of its commutator subgroup. Each projection
+of D lies in \(\mathrm{SL}_2(\mathbf Z_\ell)\) and surjects
+modulo ell by residual perfectness. For clarity, a lift
+\(1+N+\ell A\) of an elementary unipotent with \(N=e_{12}\)
+has ell-th power \(1+\ell N\) modulo \(\ell^2\). The first
+order correction vanishes by summing the polynomials of
+degree at most two in the conjugate positions, as in
+C1555/minimal-bypass.org. Conjugates span the three traceless
+directions. Successive ell-th powers give every higher
+congruence layer. Approximation and closedness give the full
+special linear group in each projection.
+
+Each such group is perfect. Elementary matrices generate by
+row reduction over the local ring, and are commutators with
+the diagonal of entries 2 and its inverse, since the two
+scaling differences are units. Its only finite simple quotient
+is \(\mathrm{PSL}_2(\mathbf F_\ell)\), by the pro-ell kernel
+and residual simplicity modulo the center. These quotients
+are nonisomorphic at different primes by their orders. A
+proper closed subdirect product would give a common nontrivial
+profinite quotient by Goursat, hence a common finite simple
+quotient. Induct on the finite list, since a simple quotient
+of the product factors through one factor. Thus D is the
+entire product of special linear groups. The determinant
+formula for H follows. For example over \(\mathbf Q(\sqrt{77})\)
+the mod-7 and mod-11 determinant characters have the constraint
+that the product of their quadratic characters is one.
+
+* Integral and torsion affine images
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa17fe8308ad
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+Let C be the kernel of the joint linear homomorphism from
+\(G_L\). On C every specialized cocycle under consideration
+is an additive homomorphism, independent of the representative.
+For each ell, H contains a central element equal to minus
+identity at ell and identity elsewhere. It acts by minus one
+on \(M_1\). The cocycle identity at this central element
+gives \(H^1(H,M_1)=0\). Thus restriction to C detects every
+nonzero specialized residual cohomology class. In particular,
+for any linearly independent list of such classes its image
+in the corresponding copies of \(M_1\) is full. A proper
+submodule would be killed by a nonzero scalar combination
+by absolute simplicity and semisimplicity of the sum of
+copies. This contradicts detection.
+
+For an integral basis, the image of C in the corresponding
+lattice product at one prime is compact and hence a closed
+\(\mathbf Z_\ell\)-submodule. It surjects modulo ell by the
+previous paragraph, hence equals the whole lattice by
+Nakayama. Across S the closed additive image is stable under
+the product of the integer rings by density of the ordinary
+integers. The coordinate idempotents separate the primes,
+so the joint translation image is full. Together with the
+linear image this gives the claimed semidirect product for
+any choices of cocycle representatives.
+
+For the original undivided pair the translation subgroup on
+C is exactly \(\ell^s T_t^2\) at that prime. The affine image
+for compatible representatives is its semidirect product
+with the linear image. Other representatives give a translate
+by affine conjugation. A raw full translation claim requires
+\(s=0\).
+
+For all finite classes simultaneously, canonical evaluation
+on C surjects onto
+\[
+ \prod_{\ell\in S}\operatorname{Hom}_{\mathbf Z_\ell}
+       (H_n,T_t/\ell^n)
+\]
+with independent levels allowed at each prime. To see this,
+write \(H_n\) as a sum of cyclic groups of orders
+\(\ell^{e_i}\), choosing a generator for each. Each generator
+comes uniquely from \(H_{e_i}\). The reductions of those
+preimages in \(H_1\) are independent, because their inclusions
+into \(H_n\) are the independent socle multiples of the
+chosen generators. Apply the preceding detection argument
+and Nakayama to the product of the modules \(T_t/\ell^{e_i}\).
+These are precisely the possible evaluations on the generators.
+This avoids an assumption of integral liftability.
+
+Let \(H_\infty=H^1(U,V/T)\), the direct limit under the
+inclusions above. Evaluation on C is onto the product of
+\(\operatorname{Hom}(H_\infty,V_t/T_t)\) with the finite-level
+inverse limit topology. Indeed the image is compact and
+surjects at every finite stage. To turn this into a single
+affine representation on the entire Galois group, fix one
+element of \(G_L\) mapping to simultaneous minus identity.
+Normalize every specialized cocycle to vanish on this element.
+This is possible and unique since minus two is invertible.
+The normalization is additive and compatible with all
+coefficient inclusions. Hence evaluation on each group element
+is linear in the class and gives the asserted simultaneous
+semidirect product also in these coordinates.
+
+* Why arbitrary arithmetic classes specialize into the rational Selmer group
+:PROPERTIES:
+:ID: org:01a27a43-0199-7034-916d-aa161809af47
+:ADDED: [2026-12-15 Tue 08:12]
+:END:
+
+The cycle argument alone would apply only to cycle classes.
+For an arbitrary arithmetic class use the relative geometric
+extension
+\[
+ 0\longrightarrow V_t\longrightarrow
+ H^1(U_{\bar L},\{t\},V)\longrightarrow
+ H^1(U_{\bar L},V)\longrightarrow0 .
+\]
+Here \(V\) denotes the rational sheaf and the geometric
+invariants vanish. Pull back along the invariant geometric
+class. The resulting extension of the trivial representation
+is the specialization up to sign. Explicitly let the point t
+split the arithmetic fundamental group, with section s and
+geometric subgroup N. Degree-one relative cohomology identifies
+with geometric cocycles on N before quotienting by coboundaries,
+by trivializing a torsor at the chosen point. Work first at
+finite levels and then take limits. For an arithmetic cocycle z,
+the difference between g acting on its restriction and the
+restriction itself, at \(h\in N\), is
+\((h-1)z(s(g))\). This is precisely the boundary formula.
+
+Let \(X=E_U^5\) and \(Y=X_t\). Relative Leray identifies
+this middle term with a projected summand of
+\(H^6(X_{\bar L},Y_{\bar L},\mathbf Q_\ell(3))\).
+Indeed each geometric lisse higher direct image has relative
+cohomology only in degree one on the affine curve with one
+marked point. Evaluation is injective in degree zero, the
+affine curve has geometric cohomological dimension one and
+the geometric point has no higher cohomology. Proper base
+change and the signed degree-one projector now give the claim.
+
+Here is a smooth-only justification of the required de Rham
+property. Work locally above ell. Put
+\[
+ D=\mathrm{Bl}_{Y\times0}(X\times\mathbf A^1)
+          \setminus\widetilde{X\times0}.
+\]
+It is smooth, with open \(X\times\mathbf G_m\) and closed
+smooth divisor the normal bundle of Y in X. In the Gysin
+triangle the residue to the cohomology of this bundle
+twisted by minus one and shifted by minus one is restriction
+to Y on the Kummer-coordinate summand and zero on the
+constant summand. Indeed pull the Gysin triangle back along
+\(D\to X\times\mathbf A^1\). The inverse image of the zero
+divisor is the indicated divisor with multiplicity one and
+the map of normal lines is an isomorphism. Purity is compatible
+with this transverse square. Homotopy invariance for the
+bundle and the Kummer splitting of the punctured-line factor
+give the claimed formula. Taking the fibre in complexes with
+Galois action gives
+\[
+ R\Gamma(D)\simeq R\Gamma(X)\oplus
+             R\Gamma(X,Y)(-1)[-1]
+\]
+over the geometric base. Thus the relative representation is
+a twist of a summand in the cohomology of a smooth variety.
+The smooth-open de Rham comparison used in C1554/open-complement.org
+suffices. This argument avoids using closure under arbitrary
+extensions of de Rham representations.
+
+The pulled-back extension is a subrepresentation of the direct
+sum of this relative representation and a trivial representation.
+It is therefore de Rham. At each coefficient completion apply
+the potential good or Tate calculation in division.org over
+that local field. Away from ell the same local duality argument
+works over L. The rational image lies in the finite Selmer
+space, of dimension at least \(r_\ell\), with \(r_\ell\ge2\)
+from the divided pair. This makes no crystalline-lattice
+claim at bad reduction and gives no upper bound.
