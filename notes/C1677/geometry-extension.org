@@ -1,0 +1,253 @@
+#+title: C1677 · Geometry over a larger real field, including inert coefficient places
+#+date: 2026-12-15
+
+* Scope and hypotheses
+:PROPERTIES:
+:ID: org:01a27c1e-d0fe-7458-8669-19e2a86ea717
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Let k be a finite totally real abelian extension of the rationals
+of odd degree d>1, unramified at 29. Allow 29 to divide d.
+Take \(M=\mathbf Q(\sqrt{-11})\) or \(\mathbf Q(\sqrt{-33})\)
+and F=kM. The intended fields have 2,3,11,29 split completely
+in k. Use \(E'=176\mathrm{c}2^{(3)}\), meaning the quadratic
+twist by 3 of the original elliptic curve, in *both* cases.
+The conjugation of F/k is denoted by c.
+
+The following verifies the geometric part of [[file:assembly.org][the direct argument]]
+field by field. Assume the fixed definite period data for these
+fields, spherical at 29 with compatible self-dual lattices
+and neat paired levels, and the fixed standard Euler factors
+and Galois system R in [[file:affine.org][the affine prescription]]. Require the
+generating Green type at every one of the d real-field places
+over t. Use [[file:one-arrow.org][the primitive ratio]] at the moving prime.
+This check does not construct that period or prove central
+nonvanishing. The omitted finite set may depend on k and
+must include primes of ramification of F and the fixed levels.
+No boundedness as k varies is needed.
+
+There is no residual degree restriction here. Indeed the
+elliptic residual kernel over the rationals cuts out a GL₂
+extension also after the twist. To see this directly, the
+quadratic character of 3 is independent of the original
+GL₂ image by abelianization and ramification, so the twist
+still has full image. Its determinant is cyclotomic.
+Intersection of the new residual field with the abelian F
+lies in the 29th cyclotomic field, hence is trivial by
+ramification. In particular restriction of a class modulo
+29 from the rationals to F is injective by inflation–restriction
+for the twisted fifth-power module, whose invariants over F
+are zero. This observation supplies no class on the twist.
+
+* PEL product and concentration
+:PROPERTIES:
+:ID: org:01a27c1e-d0fe-7458-8669-19e130ff1f89
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+In [[file:../C1554/pel-shift.org][the literal product]] use M itself for the auxiliary
+CM line. Select the d embeddings extending the prescribed
+embedding of M. The other d−1 real places on the raised
+group are definite. With V of dimension N=6 or 7 over F
+and J the common rational similitude group, the type A
+PEL datum on V⊕M with action of F×M has group
+\[
+ J\times_{\mathbf G_m}\operatorname{Res}_{M/\mathbf Q}\mathbf G_m
+  \simeq U\times\operatorname{Res}_{M/\mathbf Q}\mathbf G_m,
+ \qquad (g,t)\longmapsto(tg,t)
+\]
+where the displayed arrow runs from the product to the
+fibre product, U the restriction of scalars of the isometry
+group. The scalar t has common multiplier its norm. The
+adjusted Hodge multiplicities are (N−1,1) at the distinguished
+pair, (N,0) at each remaining selected pair and (1,0) on
+the M-line. Their sum is dN+1. The exceptional embedding
+singles out F as reflex field. Weak approximation on k
+gives all the sign choices in the alternating forms.
+Over F the product decomposition of canonical models at
+product levels induces the injection by constant torus
+function on geometric cohomology, also with torsion
+coefficients. This requires neither an idempotent dividing
+by the torus cardinality nor a transfer dividing by d.
+
+Take a rational auxiliary prime P split completely in F
+with \(P\equiv1\bmod29\). At P the common-similitude
+presentation has d split GL factors of size N and one
+of size one. For even rank take a residual elliptic
+diagonal \((a,a^{-1})\) of order 28. Conjugation does not
+change its spectrum. For odd rank take a generator of
+tame inertia at a place over t. Its order on R is
+\(t^6-1\), prime to 29, the six roots are distinct and
+nontrivial, and its cyclotomic value is one. Transport
+to every conjugate decomposition group preserves the
+generator condition. The required local tame character
+is primitive at every component, also after inversion.
+Chebotarev in the joint finite normal closure therefore
+gives the test simultaneously on all d factors in that
+rank. The two ranks may use separate P outside any finite
+omissions. There is no comparison across factors.
+
+Apply [[https://arxiv.org/abs/2309.08705v6][Hamann–Lee 5.2]] as in the linked proof.
+In 1.8 the split Table 1 conditions are factorwise and
+29 is odd. Assumption 1.15 holds by compactness and
+Remark 1.16. A single definite place excludes rational
+isotropic subspaces. The dimension of this variety is
+still N−1. The same mod-29 vanishing and integral middle
+freeness argument applies. For the hyperbolic source use
+the same M-line with multiplicities (3,3) at all d real
+places, over a field containing the reflex fields. The
+adjoint is Q-simple by transitivity on the d absolutely
+simple factors, so 1.15 follows from Remark 1.16 in
+dimension 9d. The ordinary lower bound is 9d. This last
+statement concerns cohomological concentration only.
+
+* The two kinds of good reduction
+:PROPERTIES:
+:ID: org:01a27c1e-d0fe-7458-8669-19e0e0957e9f
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+At 29 every field order in the product datum is étale.
+At split local pairs take dual lattices and at nonsplit
+pairs take the Hermitian self-dual lattice supplied by
+the fixed spherical data. Take the unit lattice on M.
+Choose the pure imaginary multipliers to be units there
+with the desired signs at infinity. The unramified
+quadratic algebra has an anti-invariant unit, and the
+signs and valuations can also be prescribed by weak
+approximation on the real scalars. Trace duality thus
+makes the direct sum self-dual for the alternating form.
+
+Over a finite unramified splitting ring of \(\mathbf Z_{29}\)
+the closed group of similitudes commuting with these orders
+is the common-similitude product of split pairs, by the
+idempotent calculation above. In particular it is smooth
+reductive there, so is smooth reductive by étale descent.
+This replaces the split integral identification in
+[[file:../C1554/coefficient-geometry.org][the crystalline proof]]. It applies when M is inert,
+including \(M=\mathbf Q(\sqrt{-11})\) with all 29-adic
+places of k split over the rationals. No identification
+of the local unitary group with a split GL group over the
+original coefficient place is used.
+
+Use the same symplectic lattice argument over \(\mathbf Z_{(29)}\)
+and shrink away from 29 to get the good projective cover
+of [[file:good-reduction.org][the good reduction argument]] by Madapusi Pera 4.1.7
+and 4.3.2–3. One compact factor again excludes nontrivial
+rational unipotents. Generic pullback and trace are used
+rationally only. The base completion at every prime above
+29 is unramified over \(\mathbf Q_{29}\). The geometric
+degrees and Hodge intervals are unchanged, so the same
+crystalline comparisons, Nizioł graph argument and finite
+local tests apply. In a purity calculation replace the
+residue size by \(29^f\) and use \(\varphi^f\) for residue
+degree f.
+
+At a completely split P away from 29 use
+[[file:../C1554/ordinary-frobenius.org][the ordinary split polynomial]]. The fine family has
+2d+2 idempotent factors at P. Their heights are d pairs
+(N,N) and one pair (1,1), with dimensions as above.
+The CM diagonal construction with endomorphisms containing
+\(F^N\times M\) again supplies ordinary points on every
+component. The only variable subgroup is still on the
+one-dimensional height-N factor opposite the distinguished
+embedding. In the correspondence \((U_i,(P^{-1},1))\)
+each extra selected positive factor has full P-kernel
+and its partner has zero kernel. Frobenius and the central
+correspondence have the same kernels there. These factors
+introduce no choices or multiplicities into either paired
+path. The horizontal finiteness argument and the two
+lengths \(P^i,1\) are unchanged. This proves the same
+polynomial with coefficients \((-1)^iP^{\binom i2}U_i\)
+on geometric Frobenius in the untwisted convention.
+Degree-one primes realize dense conjugacy data since F
+is Galois. Retain all 2d conjugates when taking the
+finite simultaneous simple locus of the rational
+reconstruction.
+
+* One raised place and d−1 compact real factors
+:PROPERTIES:
+:ID: org:01a27c1e-d0fe-7458-8669-19dfb33450e0
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+The moving prime of k has degree one and is inert in F.
+Its underlying rational p can avoid every fixed exception,
+so it splits completely in k and is inert in M. By
+[[https://arxiv.org/abs/1912.11942v3][LTXZZ 3.3.3–4]] the reflex closure is F and the real
+reflex subfield k. Thus this is very special inert, with
+full reflex completion unramified quadratic. The change
+of Hermitian form at one real and one finite place still
+preserves the determinant product condition. Use §5.2
+with the remaining d−1 places over p hyperspecial.
+Theorem 5.2.5 gives the same strictly semistable geometry
+of relative dimension N−1 and Remark 5.2.8 explicitly
+gives good proper reduction at *every* other place over
+p. This also supplies the even local purity test there.
+
+In the [[file:../C1554/fermat-lift.org][relative frame proof]] choose the lattice at all
+places over p. The order localized at p remains semilocal,
+the projective lattice of constant rank remains free and
+the simultaneous isogeny on the CM object and its tensor
+still fixes the relative Hom frame. Evaluate at one
+torsor index and return by translation. The Hermitian
+residue calculation uses the same quadratic local field.
+The number of other CM embeddings does not change the
+Frobenius on the returned Fermat strata. The same holds
+for the even frame. Neither the descent of the invariant
+family nor the counting trace at a single index divides
+by the degree of an auxiliary cover. The local incidence
+flag varieties and point counts in [[file:../C1675/row.org][the marked row]] are
+unchanged. At neat levels the counting pairing is perfect
+regardless of the class number. The coefficient tests at
+p use the simple residual conditions of the primitive ratio.
+
+For the odd functional retain full away identification
+and take one full finite isotype at a time. In
+[[file:odd-occurrence.org][the coherent residue proof]] there is one noncompact
+archimedean factor and d−1 compact ones. The local nonzero
+integrals at the latter multiply, and the global
+rank-six Fourier coefficient argument still uses one
+inert finite place. Compare two contributing global forms.
+Their finite local classes coincide by the same conservation
+argument. At each compact real place the trivial source
+type forces signature (3,3) on the smaller space, by
+[[file:../C1554/primitive-parity.org][the compact-type calculation]]. Hence every compact
+factor contributes +1 to the *ratio* of determinant
+characters. The product formula forces the same parity
+at the remaining place. The calculation there is still
+on U(6,1), with primitive forms by degree-four vanishing.
+Therefore either every weight is zero or every weight
+avoids zero in the projected cohomology at the chosen
+embedding. This comparison uses no specified absolute
+parity of d. The scalar of order t−1 from the affine
+prescription and seven distinct translates give exactly
+the same Galois fixedness proof. The fixed graph restriction,
+marked row and integral comparison then use the same
+dimensions and coefficient modules as before.
+
+The geometric argument allows any finite degree as above.
+It gives no degree-independent estimate for the adjoint
+group, fixed period or local clearing factors. In particular
+the elementary zero-cost checks for the original field
+and original curve must not simply be transferred to the
+twist. A fixed finite loss at additional places away from
+29 is harmless for rational vanishing.
+
+* Reading boundary
+:PROPERTIES:
+:ID: org:01a27c1e-d0fe-7458-8669-19de40ac3f9e
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+The inputs and proofs cited in the linked notes are retained
+except for the field-specific replacements above. Partial
+primary checks on the common extensions of the hypotheses
+use the cached PDFs, with SHA-256 below.
+
+- Hamann–Lee v6, 1.8 and 1.15–16, common-similitude factors
+  and boundary. 54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450
+- LTXZZ v3, 3.3.3–4, 5.2.5(1) and 5.2.8, special inert,
+  semistability and reduction at other places.
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
