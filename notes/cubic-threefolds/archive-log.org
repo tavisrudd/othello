@@ -161,6 +161,7 @@
 - [2026-12-15 Tue 13:06] [[file:../C1661/index.org][C1661]] — Revised and checked article 53df34b61. See C1661/2026-12-15-report.org. Awaiting author review, no export.
 - [2026-12-15 Tue 13:15] [[file:../C1664/index.org][C1664]] — Reviewed revisions and verified local v0.1.0 at 09239be. Summary a24f2ce. Publication remains with Tavis.
 - [2026-12-15 Tue 13:41] [[file:../C1666/index.org][C1666]] — Seven-plate visual guide verified and exported locally at v0.2.0. See review.org.
+- [2026-12-15 Tue 15:03] [[file:../C1671/index.org][C1671]] — Full-range exponent proved. Higher terms alone insufficient even in characteristic zero. Actual positive proportion open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

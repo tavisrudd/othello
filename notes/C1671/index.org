@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1671
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved pursuing the logarithmic loss in the existing paper
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 14:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 15:03]
+  Note: Full-range exponent proved. Higher terms alone insufficient even in characteristic zero. Actual positive proportion open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,17 @@ Test positive proportion for fixed p in odd-symmetric-nonvanishing
 
 Private work in notes/C1671 only. Seek a fixed-p lower bound of order Y or prove and delimit an obstruction in the proposed method.
 
-* TODO Test positive proportion for fixed p in odd-symmetric-nonvanishing
+* DONE Test positive proportion for fixed p in odd-symmetric-nonvanishing
 :PROPERTIES:
 :ID: org:01a27bb5-96ca-76f8-9e9d-771c30618e5b
 :ADDED: [2026-12-15 Tue 14:57]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 15:03] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Compare the information in the multiplication estimate with the full system of deletion identities. Record hypotheses and failure cases in a dated report.
+
+See [[file:2026-12-15-report.org][results, proof links, limitations and next target]].

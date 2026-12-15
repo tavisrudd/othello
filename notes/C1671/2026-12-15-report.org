@@ -1,0 +1,92 @@
+#+title: C1671 • Full conductor range and the limit of deletion
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27bba-fff9-7606-80b2-9e89b31b2027
+:ADDED: [2026-12-15 Tue 15:03]
+:END:
+
+The fixed-p positive-proportion question for actual L-values remains
+open. The proposed higher-term attack has an obstruction even if every
+characteristic-zero deletion identity is available. The genuine positive
+result is the sharper full-range field count with an explicit exponent.
+The report and proofs are private. No change to the published paper,
+no priority verdict and no proposal to split off a second article.
+
+- [[file:two-windows.org][Full range]] at 33f5263a6. Use small columns to test combinations with
+  a large row and large columns to test the remaining combinations.
+  Terra independently checked the two conditioning arguments, constants
+  and uniform Chebotarev input. The proof preserves arbitrary finite
+  exclusions, every fixed m, all listed seeds and the moving common tail.
+- [[file:exponent.org][Exact exponent]] at b6077e5b7. Only the odd powers and twist orders
+  are required. For one untwisted elliptic seed the loss is 2/(p²−1).
+- [[file:ceiling.org][Two obstructions]] at 513b48c9e. Terra identified the Jordan bound
+  and Sol supplied the two-slope construction. The marked-prime argument
+  upgrades a probabilistic obstruction to matching order for all large
+  cutoffs in prime degree, with a single integral family. Terra checked
+  the growing-degree estimate, conditioning and summability. Higher
+  degrees have a zero-density obstruction without a matching-order claim.
+
+* A test that would escape the obstruction
+:PROPERTIES:
+:ID: org:01a27bba-fff9-7606-80b2-9e88646e2deb
+:ADDED: [2026-12-15 Tue 15:03]
+:END:
+
+Take one nonzero untwisted elliptic seed, p large and fixed, m=1.
+For squarefree b supported on allowed fresh primes 1 mod p let ψ run
+over primitive order-p characters there, allowing the empty character.
+Take b≤Y^{1/3}. Append a prime r≡1 mod p in (Y/(2b),Y/b], avoiding
+the fixed exclusions. Write G(ψ,r) for the fraction of the p−1
+nontrivial local characters θ at r such that all nontrivial powers
+of ψθ give central nonzeros. The initial seed covers the trivial power.
+
+A sufficient target is a lower bound independent of Y for the mean
+of G, sampling (b,ψ) with weight 1/b and r uniformly in its interval
+among those primes. Indeed the normalization is ≍_p log Y. For the
+lower estimate on this normalization, use the independent odds w/q
+up to Y^c from §6 with no thinning. Its normalizer is ≍_p log Y
+and the product cutoff retains a positive fraction by the same
+first-moment estimate. The upper estimate follows from the Euler
+product. Each interval contains ≍_p Y/(b log Y) primes by the fixed
+progression prime number theorem, uniformly here. The marked prime is
+uniquely largest. Thus a positive mean gives ≫_p Y fields by dividing
+by the bounded generator multiplicity. The same calculation shows
+equivalence for this restricted family of fields.
+
+The artificial family has mean tending to zero by the matching upper
+bound. A new input must distinguish actual periods. In particular the
+local test should allow a nonzero at ψθ even when the old value at ψ
+vanishes. Forcing good old prefixes simply recycles the same loss.
+This is an analytic research target, not an assumed estimate.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27bba-fff9-7606-80b2-9e8771a61e07
+:ADDED: [2026-12-15 Tue 15:03]
+:END:
+
+The ej and tt closeout asked which losses were caused by the ordering
+of the sieve, and whether a perfect lift could still fail.
+
+- Settled. The lower prime cutoff is removable. Small rows carry a
+  Kummer splitting test in the opposite direction.
+- Settled. Even the entire reduced multiplier loses the product of
+  the rank fractions. Full deletion in characteristic zero admits an
+  integral reciprocal example with the same prime-degree exponent.
+- Settled. The joint division fields disappear from the exponent by
+  taking expectations with multiplicity. The coefficient for Sym⁵
+  oscillates because fifth roots lie on one of the two tori only in
+  certain congruence classes.
+- Open. Actual central values may survive where projected periods or
+  reductions vanish. A uniform averaged lower bound as above would
+  suffice in prime degree. No such estimate was proved. No claim of
+  optimality for the true exponent, nor of sharpness of the abstract
+  exponent for m>1. The fixed-tail question without local cyclicity
+  remains separate.
+
+These were directed checks. No incidental discovery entry. Recommend
+integrating the full-range argument and explicit formula in
+odd-symmetric-nonvanishing after targeted review and a literature check.
+Keep the countermodel private unless the scope is expanded.
