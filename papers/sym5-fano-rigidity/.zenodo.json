@@ -1,0 +1,9 @@
+{
+  "title": "Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology",
+  "creators": [{"name": "Rudd, Tavis"}],
+  "description": "Two normalized Fano classes form an integral basis over every number field of constants. A local calculation at five determines the primitive norm, and a sieve controls specialization as the coefficient prime grows.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": ["Selmer groups", "symmetric powers", "elliptic curves", "Fano surfaces"]
+}
