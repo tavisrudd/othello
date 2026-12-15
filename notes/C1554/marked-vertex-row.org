@@ -444,9 +444,8 @@ and supplies the tensor frames. Its unstamped SHA-256 was
 I corrected the torsion subscript in the rank calculation above.
 At the other place the full rational torsion would contribute
 another factor \(p^{12}\). In the local maps replacing \(\varpi\)
-by \(p\) multiplies by a unit. The step to rank two in the proof
-of 5.7.5 uses evenness as well as strict increase. Here (5.14)
-bounds that rank by two, the indicated line forces positive rank
-and the alternating pairing for the principal polarization has
-zero radical on the full space. The nondegenerate subspace has
-even rank.
+by \(p\) multiplies by a local unit. Use (5.14) directly in
+5.7.5, as in the directed check. The even bullet polarization
+is principal, so there is no one-dimensional radical to add.
+The needed inequality is \(j\le\operatorname{rank}H_2=2\).
+In particular \(j=2\) remains possible.
