@@ -1,0 +1,246 @@
+#+title: C1624 · Polygon contacts, the continuous lower bound and the fourth-order gap
+#+date: 2026-12-14
+
+* Directed audit
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47dd808c0da4
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+I checked the joint-budget argument in [[file:report.org][the report]] and the
+supporting polynomials, endpoint laws and finite programs in
+[[file:frontier.org][the frontier note]]. I take the finite code realization in
+=papers/transversal-leakage-cost= as input. The second-order mean law is
+independent and outside this check. The results below are analytic. I make
+no priority claim.
+
+1. In necessity each sector contributes twice its own tail in the
+   linearized mean. Averaging over the two sectors therefore gives exactly
+   the mass used in the circle criterion. The same averaging works at
+   every common frequency for the peak. The localization error after
+   division by w is \(O_\epsilon(n/l^2)+O_\epsilon(w)\), because it applies
+   only to tails of total mass \(O(w)\). At the other dominant node the
+   phase is \(O_\epsilon(w)\) and its argument error is
+   \(O_\epsilon(nh^2)=o(w)\). The two weak limits preserve all the
+   frequency inequalities. A single circle suffices.
+2. In sufficiency the tent transform of squared sinc gives the claimed
+   interpolation, including the vanishing of the third harmonic at
+   frequency one. The alternating correction LP has precisely the stated
+   sign, since the central even mass starts to the left of the odd one.
+   For the sampled estimate the angular polynomial has a zero of order
+   \(2m\) at either endpoint. Taylor with Bernstein bounds gives distance
+   at least \(((2m)!)^{1/(2m)}/s\) from either endpoint at a maximum of
+   positive modulus. This validates the controlling-node estimate also
+   for \(m=1\). On compact y intervals the resulting scaled polynomials
+   and first derivatives are uniformly bounded. The truncation error
+   costs \(O_R(1/T)\) in scaled mass and at every frequency. On the
+   folded interval partial summation costs \(O_{R,T}(1/\xi)\) for the
+   preliminary cosine sums at large frequency. Thus exact correction,
+   normalization and the high-frequency estimate are compatible.
+3. The polygon interpolation error has the asserted positive sign, and
+   the \(T_{q-1}\) term of D alone makes all nonconstant coefficients of
+   the interpolant strictly negative. The projected derivative at
+   frequency one has no alias because the degree is \(q-2\). The cases
+   \(q=2,3\) include respectively a constant and a linear interpolant.
+   The two endpoint estimates follow, including the odd-denominator
+   interpolation by the product bound near \(M=1\).
+4. Averaging deficits always gives \(K\ge m-\rho(\{0\})\). In the
+   frontier range \(K\ge\pi/2\ge M\ge m\) directly. Alternatively remove
+   the invisible atom first, as in the report. This justifies positivity
+   and rounding even when the input has mass at zero.
+5. Grid rounding preserves the deficits since every nonzero residue
+   receives a nonnegative combination of coefficients bounded below by
+   \(m-K\le0\), with sum of multipliers at most one. The missing alias
+   at frequency one gives the claimed sine estimate. For \(\sigma M\ge1\)
+   convex interpolation from 1 to M and the product bound give
+   \[
+   K_*(\sigma M)-K_*(M)
+   \le (1-\sigma)M\frac{2-K_*(M)}{M-1}\le 2(1-\sigma).
+   \]
+   For \(\sigma M<1\) one has \(K_*(M)\ge 2/M>2\sigma\).
+   Hence the lower certificate \(\sigma K^{[q]}(M)-2(1-\sigma)\)
+   has width at most \(\pi^2/q^2\). The order is sharp. On the grid,
+   pooling the absolutely convergent sine series by residues modulo q
+   bounds the sine integral by K times the sum of weights in nonzero
+   residues. The uniform grid with the origin deleted attains equality,
+   so \(K^{[q]}(M)=q\tan(\pi/(2q))\) for \(M\ge M_q\), including \(\pi/2\).
+
+* A lower bound indexed by all real q
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47dc0e963407
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Write \(a=\pi/2,\ \alpha=a/q,\ K_0(q)=q\tan\alpha,\ M_q=(1-1/q)K_0(q)\).
+For every *real* \(q\ge2\),
+\[
+   K_*(M_q)\ge K_0(q),
+\]
+with equality exactly at integers. The continuous parameter covers
+\([1,a)\) since \(M_q\) increases strictly to a. The proof supplies a
+nonnegative remainder useful for measuring the gap.
+
+Use the coordinate \(t=y/\pi\bmod 1\) and normalize
+\(\mu=(\rho+(K-m)\delta_0)/K\) to a probability. Its coefficients
+\(u_k=\int e^{2\pi i kt}d\mu\) are real and nonnegative, \(u_0=1\),
+and \(\lambda=\mu(\{0\})\ge1-M/K\). Define \(C=(\alpha/\sin\alpha)^2\)
+and the even function on the line
+\[
+ g(t)=q C\left[1-q|t|-\frac q\pi\sin\big(\pi(1/q-|t|)\big)\right]
+ \quad (|t|\le1/q),
+\]
+extended by zero. It is positive inside its support. Its value and
+derivative vanish at the boundary and the derivative jump at zero is
+\(-\pi^2\). Hence \(g''+\pi^2 g=\pi^2 q C(1-q|t|)_+-\pi^2\delta_0\).
+With Fourier phase \(-2\pi i xt\) this gives
+\[
+ G(x)=\widehat g(x)=\frac{1-C\,\mathrm{sinc}^2(\pi x/q)}{4x^2-1},
+ \qquad \mathrm{sinc}(z)=\sin(z)/z ,
+\]
+by continuity at removable points. Periodize g with period one. Its
+Fourier series converges absolutely. Subtracting it from the deficit
+series for the sine integral gives the exact identity
+\[
+ \frac{C K-a-g(0)(K-M)}{K}
+ =\sum_{k\ne0}\frac{C\,\mathrm{sinc}^2(\pi k/q)}{4k^2-1}u_k
+   +\int_{t\ne0}g(t)\,d\mu
+   +g(0)(\lambda-1+M/K).
+ \tag{1}
+\]
+Indeed \(G(0)=C-1\) and \(a/K=1-\sum_{k\ne0}u_k/(4k^2-1)\).
+All terms on the right are nonnegative. Since
+\(g(0)=q C(1-\sin(2\alpha)/(2\alpha))\), the left numerator at
+\(M=M_q\) equals \((C-g(0))(K-K_0(q))\). The factor is positive since
+\(1-\sin(2\alpha)/(2\alpha)<1/q\).
+
+Equality forces \(u_k=0\) unless \(k\in q\mathbf Z\). For irrational q
+this contradicts the positive atom at zero by Fourier uniqueness. For
+reduced \(q=p/b\) the measure is invariant by translation by \(1/p\).
+If \(b>1\), this puts a positive atom strictly inside \(0<t<1/q\),
+contradicting (1). For integral q the same invariance and the empty
+open arc force the uniform grid. It achieves equality.
+
+* The first oscillating order
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47db6920eeee
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Let \(q\to\infty\) with fractional part tending to \(\theta\in[0,1]\).
+Put \(V(t)=\{t\}(1-\{t\})\) and \(E(q)=K_*(M_q)-K_0(q)\). Then
+\[
+ \frac{\pi}{4}\sum_{j\ge1}\frac{V(j\theta)}{j^4}
+ \le\liminf q^4 E(q)\le\limsup q^4 E(q)
+ \le\frac{\pi^3}{24}V(\theta).
+ \tag{2}
+\]
+For the upper bound use convexity between consecutive integer contacts.
+As a function of \(s=a-M_q\), \(K_0\) is analytic at zero by inversion
+in \(1/q\), with expansion
+\[
+ K_0=a+\frac a3s^2+\frac{2a^2}{9}s^3+O(s^4).
+\]
+The s mesh is \(a/q^2+O(q^{-3})\) and the relative position tends to
+\(\theta\) up to reversal. The linear interpolation error gives (2).
+Thus \(K_*(a-s)\) has this same expansion through cubic order. It
+admits no fourth Taylor coefficient, since \(E(q)=0\) at integers
+and (2) is strictly positive at half-integers.
+
+** Concentration of the Fourier coefficients
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47da9c5b1929
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Take an optimizer at \(M=M_q\). By (1) and the upper bound, every
+nonnegative remainder is \(O(q^{-4})\). Divide the integers k into
+intervals \(I_j\) centered at \(jq\) of length q, splitting ties equally.
+Write \(m_j=\sum_{I_j}u_k,\ b_j=\sum_{I_j}(k-jq)u_k\). Then
+\[
+ m_0=1+O(q^{-2}),\qquad
+ \sum_{I_j}(k-jq)^2 u_k=O((1+|j|)^4).
+ \tag{3}
+\]
+For \(j=0\) use the lower bound by a constant times \(1/k^2\) in the
+sum of (1). For \(j\ne0\) use \(|\sin(\pi k/q)|\ge2|k-jq|/q\).
+
+All \(m_j\) are uniformly bounded. In fact the triangular sum
+\(S_n(l)=\sum_k (1-|k-l|/n)_+u_k\) is bounded by \(S_n(0)\) for
+integer l and positive integer n, since its kernel on the circle is
+nonnegative by the geometric sum identity. For \(n=\lfloor q/2\rfloor\)
+this upper bound is \(1+O(q^{-2})\), and boundedly many central halves
+of such windows cover any \(I_j\). Therefore \(|b_j|=O((1+|j|)^2)\).
+For \(n=\lfloor q\rfloor\) instead, \(S_n(0)=1+O(1/q)\) by (3)
+and the first absolute moments on \(I_{\pm1}\). Its kernel has value n
+at zero, and \(n\lambda\ge n/q\), so \(S_n(l)=1+O(1/q)\) uniformly.
+At l nearest \(jq\), the same first moment bounds on the central
+and adjacent intervals give \(S_n(l)=m_j+O_j(1/q)\). In particular
+\(m_j\to1\) for every fixed j.
+
+** Centering to subunit accuracy
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47d9eb2439c3
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+For each fixed integer \(J\ge2\) choose a real odd sequence d supported
+at \(\pm1,\pm J\) with
+\(\sum j d_j=-1,\ \sum j^3d_j=0\).
+Use the function
+\[
+ f(x)=\mathrm{sinc}^2(\pi x)
+       +\sum_j d_j(x-j)\mathrm{sinc}^2(\pi(x-j)).
+\]
+Then \(f(j)=\mathbf1_{j=0},\ f'(j)=d_j\). Its transform is
+\[
+ \phi(t)=(1-|t|)_+ +
+ \frac{\operatorname{sign}(t)}{2\pi i}\mathbf1_{|t|<1}
+ \sum_j d_j e^{-2\pi i jt}.
+\]
+This follows by differentiating the tent transform. The moment choices
+give \(\phi(0)=1\) and \(\phi(t)=O_J((1-|t|)^3)\) inside the support.
+Also \(f''(x)=O_J((1+|x|)^{-6})\) by expanding
+\(\pi^2 f(x)/\sin^2(\pi x)=x^{-2}+\sum d_j/(x-j)\) at infinity.
+Now \(g(t)\gg q^{-1}(1-q|t|)^3\) on its central support by Taylor's
+formula. Periodizing \(q\phi(qt)\) and using (1) yields
+\[
+ \sum_k u_k f(k/q)=q\lambda+O_J(q^{-2})=1+O_J(q^{-2}).
+\]
+Here \(g(0)\asymp q^{-1}\), so \(\lambda=1/q+O(q^{-3})\).
+On the other hand Taylor expansion on \(I_j\) and (3) give the same
+sum as \(m_0+q^{-1}\sum_j d_j b_j+O_J(q^{-2})\). The remainders
+are summable by the sixth-power decay. Thus
+\(b_J-J^3 b_1=o_J(1)\) by oddness and the moment choices.
+Since \(|b_J|=O(J^2)\) uniformly, letting J grow after taking the
+limit superior gives \(b_1\to0\), and then \(b_j\to0\) for every fixed j.
+
+** Discreteness forces the gap
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47d848aeec57
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+Write \(v=\{jq\}\). Each displacement \(D=k-jq\) satisfies
+\(D^2\ge (1-2v)D+V(jq)\), since \((D+v)(D+v-1)\ge0\).
+Restrict to \(|D|\le R\) for fixed j. The omitted mass and absolute
+first moment are \(O_j(R^{-2})\) and \(O_j(R^{-1})\) by (3).
+Thus the restricted second moment has limit inferior at least
+\(V(j\theta)-O_j(R^{-1})\). On that bounded window the multiplier of
+\(u_k\) in (1), times \(q^4\), is \(D^2/(4j^4)+o_{j,R}(1)\)
+for \(j\ne0\). Sum over finitely many positive and negative j, send R
+and the number of intervals to infinity, and use \(K/(C-g(0))\to a\).
+This proves the lower bound in (2).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c5-e5ee-7677-b03d-47d79881f48b
+:ADDED: [2026-12-14 Mon 20:36]
+:END:
+
+The exact remainder resolves the integer contact condition and (2)
+settles the first order at which a smooth expansion fails. The gap in
+(2) remains genuine as a gap between bounds. The argument controls the
+centers of the Fourier coefficients but does not prove whether all
+the integer variance bounds can be approached together while keeping
+the integral term in (1) negligible. An exact fourth-order profile
+would require a compatible construction or a stronger lower bound.
