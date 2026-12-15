@@ -1,0 +1,256 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/local-circuit-traversal}{\mono{github.com/tavisrudd/local-circuit-traversal}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\finish}[1]{\end{panel}\takeaway{#1}}
+\newcommand{\coverend}{\end{minipage}\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}}
+\hypersetup{pdftitle={The bit a gate leaves alone},pdfauthor={Tavis Rudd},pdflang=en,
+ pdfsubject={A visual guide to Sharp Traversal Bounds for Local Quantum Circuits}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\steps}{%
+\foreach \i/\t/\s in {0/0/4,1/0/3,2/1/2,3/2/1,4/3/0,5/4/0}{
+ \begin{scope}[shift={({1.6+1.82*\i},.82)}]
+ \ifnum\t>0 \fill[blue] (-.57,0) rectangle (.57,\t);\fi
+ \ifnum\s>0 \fill[secondary!16] (-.57,4) rectangle (.57,4-\s);\fi
+ \ifnum\i>0\ifnum\i<5\filldraw[fill=red,draw=white,line width=1pt] (-.57,\t) rectangle (.57,\t+1);
+ \node[white] at (0,\t+.5) {$\frac14$};\fi\fi
+ \draw[secondary] (-.57,0) rectangle (.57,4);
+ \node[below] at (0,0) {$\i$};
+ \end{scope}}
+\node[rotate=90] at (1.6,2.8) {source};
+\node[rotate=90,white] at (10.7,2.8) {target};
+\node at (6.1,.18) {gates applied};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / LOCAL QUANTUM CIRCUITS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}The bit a gate\\leaves alone\par}
+\vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}{\sizeat{13}{16}Sharp Traversal Bounds for Local Quantum Circuits\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1.08cm,y=1.4cm]
+\steps
+\end{tikzpicture}\gap
+\captionline{\argumentlabel{exact example} Take $000$ to $111$ in five two-qubit gates. Follow the four steps of the staircase. Can we spend less than a quarter of the probability on the other six strings at every intermediate step?}
+\coverend
+
+\plate{1}{ONE GATE}{How much can the target gain?}
+{Start with a unit state in a source space $S$ orthogonal to the target $T$. Record probabilities after gates without measuring the circuit.}
+\begin{panel}
+\sub{Pull the target back}{visual proof}
+Each two-qubit gate leaves a bit of $000$ unchanged. For the source and target lines $000,111$ it satisfies $P_T U P_S=0$. Assume this relation alone for orthogonal $S,T$ and unitary $U$.
+\begin{fig}
+\foreach \x/\y/\a/\t in {1/3/4/S,5/3/3/T,8/3/3/R}{
+ \draw[secondary] (\x,\y) rectangle ++(\a,1.4);
+ \node at (\x+\a/2,\y+.7) {$\t$};}
+\fill[blue!10] (5,1.4) rectangle (11,2.55);
+\draw[solidline] (5,2.55)--(5,1.4)--(11,1.4)--(11,2.55);
+\node[blue] at (8,1.99) {$U^*T\subseteq T\oplus\operatorname{ran}R$};
+\node at (8,.65) {$t_{i-1}+r_{i-1}$};
+\end{fig}
+\captionline{\argumentlabel{illustration} The bracket shows containment, with no dimension scale. $R=I-P_S-P_T$ projects outside. Write $t_i,r_i$ for target and outside probabilities after gate $i$.}
+\gap
+The pulled-back target is orthogonal to $S$. Its projection is bounded by $P_T+R$. Applying this to the incoming state gives
+\[t_i\le t_{i-1}+r_{i-1}.\]
+\nextpanel
+\sub{Count every increase once}{visual proof}
+Sum the inequalities. All interior target terms cancel, and $t_0=r_0=0$. Thus $\sum_{i=1}^{m-1}r_i\ge t_m$ for $m$ gates.
+\begin{fig}
+\steps
+\end{fig}
+\captionline{\argumentlabel{exact example} In five gates the dark base grows by precisely the marked quarter from the preceding column. The first gate cannot increase the target.}
+\gap
+There are $m-1$ places to supply the final target probability. For $m\ge2$, at least one has $r_i\ge t_m/(m-1)$. At equality every intermediate column must supply the full amount. Can one gate perform the two jobs of filling the target and replenishing the outside?
+\finish{Interference cannot increase the target by more than the incoming outside probability.}
+
+\plate{2}{ATTAINMENT}{One gate has to work on both branches}
+{Aim for exact transfer in $m\ge2$ gates. Put $p=1/(m-1)$. Alternate the untouched bit $b_i$ between the first and second bits.}
+\begin{panel}
+\sub{Place the outside component}{local argument}
+Give state $\psi_i$, for $1\le i<m$, nonnegative amplitudes with probabilities $1-ip,p,(i-1)p$ on $000,z_i,111$ respectively. Put $z_i$ on bit $b_i=0$ and bit $b_{i+1}=1$.
+\begin{fig}
+\foreach \x/\a/\b in {2/0/1,6/1/0,10/0/1}{
+ \node[blue] at (\x,4.6) {\ifnum\a=0 odd\else even\fi};
+ \node at (\x,3.5) {\Large$\a\,\b\,e_i$};}
+\draw[highlight,->] (2.5,2.9) to[bend right=35] node[below] {bit 2} (5.8,2.9);
+\draw[highlight,->] (6.2,2.9) to[bend right=35] node[below] {bit 1} (9.5,2.9);
+\node at (6,.76) {$e_i=\sqrt{\ell_i}\ket0+\sqrt{1-\ell_i}\ket1$};
+\end{fig}
+\captionline{The arrows name the bit held fixed between successive states. Every outside component comes from a zero branch and enters the next gate on a one branch.}
+\gap
+At interior gate $i$ the bit-one probability is $a=(i-1)p$ both before and after. Its incoming outside part must join the target. The bit-zero branch supplies the new outside part. The same unitary acts on the two remaining qubits in both branches.
+\nextpanel
+\sub{Match a single inner product}{local argument}
+Normalize the two branch vectors on the acted-on pair. Their Gram matrices agree exactly when their inner products agree. Here the overlaps are nonnegative.
+\begin{fig}
+\foreach \x/\t in {2.8/input,9.1/output}{
+ \node at (\x,4.92) {\t};
+ \draw[solidline,->] (\x-1,2)--++(2.5,0);
+ \draw[highlight,->] (\x-1,2)--++(1.118034,2.236068);
+ \draw[secondary,dashed] (\x+.118034,4.236068)--++(0,-2.236068);
+ \draw[secondary] (\x-1,1.75)--++(1.118034,0);}
+\node at (2.8,.8) {$p\ell_{i-1}/a=1/5$};
+\node at (9.1,.8) {$p(1-\ell_i)/(1-a)=1/5$};
+\end{fig}
+\captionline{\argumentlabel{exact example} Five gates. The two Gram diagrams show normalized branches in separate coordinates. The squared overlap is $1/5$ on each side.}
+\gap
+Choose $\ell_i=ip/(1+p)$. Both formulas give $p/(1+p)$ for any $m$, so the isometry extends to a unitary. The first gate has only a zero branch to prepare and the last only a one branch to send to $111$.\gap For a prescribed strict superposition $\sqrt{1-\tau}\ket{000}+\sqrt\tau\ket{111}$ with $0<\tau<1$, the peak $\tau/(m-1)$ is attainable precisely when $2(m-2)\tau\le m-1$ (Three-qubit transfer).
+\finish{Two-qubit gates on a three-qubit path attain the peak $1/(m-1)$ at every length $m\ge2$.}
+
+\plate{3}{TWO CHANGES OF SETTING}{What else can reach the target?}
+{First allow direct transitions in an abstract space. Then restore the two-qubit restriction and add a second register.}
+\begin{panel}
+\sub{Give a gate a small angle}{from the paper}
+Suppose $\|P_T U_i P_S\|\le\sin\delta_i$ with $0\le\delta_i\le\pi/2$. Cap the preceding outside probability at $\rho$. With no prescribed tensor geometry the peak and cumulative cost theorem gives an exact recursion.
+\begin{fig}
+\draw[axis] (2,.65)--(10,.65) node[right] {angle};
+\draw[axis] (2,.65)--(2,5.1);
+\draw[solidline,samples=60,domain=0:90] plot ({2+\x/12},{.65+4*sin(\x)^2});
+\foreach \x/\y/\t in {4.5/1.65/{1/4},7/3.65/{3/4}}{
+ \draw[secondary,dashed] (2,\y) node[left] {$\t$}--(\x,\y)--(\x,.65);
+ \fill[red] (\x,\y) circle(3pt);}
+\draw[highlight,<->] (4.5,1.16)--(7,1.16) node[midway,above] {$\delta_i$};
+\foreach \x/\t in {2/0,4.5/{\pi/6},7/{\pi/3},9.5/{\pi/2}}\node[below] at (\x,.65) {$\t$};
+\node at (4.3,4.3) {$y=\sin^2\theta$};
+\end{fig}
+\captionline{\argumentlabel{exact example} Start with available probability $1/4$. A direct transition angle of $\pi/6$ raises the best possible target probability to $3/4$.}
+\gap
+Start at $y_0=0$ and use $\rho=0$ for the first gate. At each step put $x=\min(1,y_{i-1}+\rho)$, then add $\delta_i$ to $\arcsin\sqrt{x}$, stopping at $\pi/2$. The sine squared gives the next optimum $y_i$.
+\nextpanel
+\sub{Test the transfer with two flags}{from the paper}
+In the Gosset--Mehta--Vidick construction transfer $X$ from $000$ to $111$ while $Y$ starts and ends at $000$. Use gates on at most two qubits. Data layers $0\le A,B\le I$ satisfy $A+B\ge\beta I$, $0<\beta\le2$.
+\begin{fig}
+\foreach \x/\t in {5/{P_+},7.6/{P_-},10.2/\Pi}\node at (\x,4.67) {$Y:\ \t$};
+\foreach \y/\t/\a/\b in {3.5/{000}/0/0,2.25/{\text{outside}}/A/B,1/{111}/0/0}{
+ \node[right] at (.32,\y) {$X:\ \t$};
+ \node[blue] at (5,\y) {$\a$};
+ \node[blue] at (7.6,\y) {$\b$};
+ \node[red] at (10.2,\y) {$I$};}
+\draw[secondary] (3.6,.45)--(3.6,5.1) (0,4.11)--(11.6,4.11);
+\end{fig}
+\captionline{The Hamiltonian on each block. $P_\pm$ project onto $(\ket{000}\pm\ket{111})/\sqrt2$ and $\Pi$ onto the other six strings. Orthogonal flags make the extended layers commute even when $AB\ne BA$.}
+\gap
+Peak energy $E$ is the largest expectation after any gate. The last column charges one for leaving the two distinguished strings of $Y$. Within their span, interference chooses how much of each data layer is tested.
+\finish{A low-energy transfer must control both the occupation of the other six strings and the interference of the flags.}
+
+\plate{4}{SIGNED PROBABILITY}{How can we add bounds for different untouched bits?}
+{For a set of $X$ strings, let $D$ be its probability with $Y=000$ minus its probability with $Y=111$. Let $g$ be the probability of $Y$ outside both.}
+\begin{panel}
+\sub{Subtract three strings}{local argument}
+At each two-qubit gate choose an untouched bit of $X$. The slice $L$ where that bit is one is invariant. Mark the target in every slice.
+\begin{fig}
+\foreach \y/\b/\a/\c/\d in {4.4/1/100/101/110,2.77/2/010/011/110,1.14/3/001/011/101}{
+ \node at (1.3,\y) {bit \b};
+ \node at (3.6,\y) {\a};
+ \node at (5.6,\y) {\c};
+ \node at (7.6,\y) {\d};
+ \draw[secondary,dashed] (2.65,\y-.5) rectangle (8.55,\y+.5);
+ \node[red] at (10.3,\y) {111};}
+\draw[highlight] (9.35,.53) rectangle (11.25,5.01);
+\end{fig}
+\captionline{Each row is one possible $L$. Removing the dashed set $W$ leaves the same target. Write $M$ for the largest $|D(W)|$ over all choices and times.}
+\gap
+Within $L$, traversal bounds the gain of $Y=000$ by $g_{i-1}$. The inverse gate bounds the loss of $Y=111$ by $g_i$. Subtracting $W$ adds at most $2M$ per gate. Now the increments telescope. Since $g\le E$, each increment is at most $2E+2M$. Exact transfer takes the target difference from zero to one.
+\nextpanel
+\sub{Control the subtracted part}{from the paper}
+Restrict to $W$. Write $u,v$ for the data and $X$ amplitudes with $Y=000,111$ respectively. Set $w=\|u\|^2+\|v\|^2$.
+\begin{fig}
+\foreach \y/\t/\s/\a in {4.3/x/+/A,2.95/y/-/B}{
+ \node at (2.55,\y) {$\t=u\s v$};
+ \draw[solidline,->] (4.35,\y)--(6.35,\y);
+ \node at (8.3,\y) {$\langle\t,\a\t\rangle$};}
+\draw[secondary] (10,4.68)--(10.3,4.68)--(10.3,2.55)--(10,2.55);
+\node[right] at (10.35,3.62) {$\le2E$};
+\node at (6,1.33) {$\Re\langle x,y\rangle=\|u\|^2-\|v\|^2=D(W)$};
+\end{fig}
+\captionline{The two quadratic forms sum to at most $2E$ because the flags carry a normalization factor $1/\sqrt2$. The mixed terms in the real inner product cancel.}
+\gap
+At $\beta=1$, expand $I=A+B-(A+B-I)$. Cauchy--Schwarz bounds the first two cross terms by $2\sqrt{Ew}$ together. Positivity and contraction bound the last by $E$. The signed probability section gives $w\le9mE$, hence $M\le(6\sqrt m+1)E$.
+\finish{For exact transfer $1\le2m(E+M)$. At $\beta=1$ this forces peak energy at least a constant times $m^{-3/2}$.}
+
+\plate{5}{THE TRANSITION}{Why does the power change at one?}
+{Minimize peak energy over exact transfers and allowed data layers, with data initially and finally all zero. Call the infimum $F$, or $F_{\rm c}$ if $AB=BA$.}
+\begin{panel}
+\sub{Move more on the outward trip}{from the paper}
+The eight-qubit construction uses two data qubits, one for workspace. For $m\ge256$ set $n=\lfloor m/64\rfloor$. A small branch of mass $Q$ goes forward $n$ times and returns $n-1$ times.
+\begin{fig}
+\node at (2.6,4.94) {$X=000$};
+\node at (10.6,4.94) {$X=111$};
+\foreach \y/\a/\b/\t/\col in {4/2.6/10.6/{Q/r}/blue,3/2.6/10.6/Q/red,1.65/10.6/2.6/{rQ}/blue,.65/10.6/2.6/Q/red}{
+ \draw[->,\col,thick] (\a,\y)--(\b,\y) node[midway,fill=white] {$\t$};
+ }
+\foreach \y/\t in {4/000,3/111,1.65/000,.65/111}\node[fill=white] at (1.15,\y) {$\t$};
+\end{fig}
+\captionline{\argumentlabel{illustration} Rows label the two $Y$ strings. Arrows show complete trips, with probabilities written on them. Intermediate gates are omitted.}
+\gap
+For $0<r<1$ the larger branch advances by $Q/r-rQ$ per round trip. Choose $Q$ by $nQ/r-(n-1)rQ=1-Q$. The paper tunes $r$ and the layers so the moving sum and difference have small energy. For short circuits $A=B=\beta I/2$ suffices up to absolute factors.
+\nextpanel
+\sub{Compare the two sides}{from the paper}
+Below one the bound on $\beta |D(W)|$ gains an extra $(1-\beta)w$. Above one both layers dominate $(\beta-1)I$, so $w\le E/(\beta-1)$.
+\begin{fig}
+\foreach \x/\t in {2/{0<\beta<1},6/{\beta=1},10/{1<\beta\le2}}\node at (\x,4.95) {$\t$};
+\draw[secondary] (0,4.5)--(12,4.5);
+\foreach \x/\a/\b in {2/{-2}/{-3/2},6/{-3/2}/{-3/2},10/{-1}/{-1}}{
+ \node[blue] at (\x,3.75) {$F\asymp m^{\a}$};
+ \node[red] at (\x,2.86) {$F_{\rm c}\asymp m^{\b}$};}
+\draw[axis] (1,.9)--(11,.9) node[right] {$\beta$};
+\draw[solidline] (3,.9)--(6,.9) node[midway,above] {$m^{-1/2}$};
+\draw[highlight] (6,.9)--(6.75,.9) node[midway,above right] {$m^{-1}$};
+\foreach \x/\a in {3/{3/4},6/1,6.75/{17/16}}\node[below] at (\x,.9) {$\a$};
+\end{fig}
+\captionline{Fixed $\beta$ orders above. Below, the competing terms for unrestricted data balance at different distances from one, drawn for $m=16$.}
+\gap
+Uniformly up to absolute factors, the transition theorem gives
+\[
+ F\asymp\begin{cases}
+ \beta/[m(\sqrt m+(1-\beta)m)]&\beta\le1,\\
+ (m^{-1/2}+\sqrt{\beta-1})/m&\beta\ge1.
+ \end{cases}
+\]
+For commuting data below one, $F_{\rm c}\asymp\min\{\beta,\sqrt{\beta/m}\}/m$. Above one the two orders agree.
+\finish{For fixed $0<\beta<1$, attaining the inverse-square scale requires noncommuting data layers.}
+\end{document}
