@@ -8,7 +8,7 @@ Tavis Rudd · December 2026
 
 We prove a simultaneous nonvanishing theorem for all odd symmetric powers of a fixed finite family of non-CM elliptic curves over ℚ. We construct one sequence of cyclic fields. Given any Dirichlet twist with nonzero central value, we can discard finitely many initial fields so that every finite-order character of the remaining compositum preserves nonvanishing. Each prime-power degree with sufficiently large underlying prime occurs infinitely often.
 
-For a finite list of such twists we count cyclic fields of degree $p^m$ that can precede a tail common to the list but depending on the field. The logarithmic exponent in our discriminant lower bound lies within $O(p^{-2})$ of the unrestricted exponent as $p$ grows. Adding a conductor prime multiplies an indexed linear period by a local factor, and the rank of multiplication in a finite group algebra bounds the number of nonzero character evaluations.
+For a finite list of such twists we count cyclic fields of degree $p^m$ that can precede a tail common to the list but depending on the field. The loss in the logarithmic exponent of our discriminant lower bound is $O(p^{-2})$. We compute it from the symmetric powers and the orders of the twists. For a fixed character, adding a fresh prime to the level multiplies an indexed linear period by a local factor. The rank of multiplication in a finite group algebra then bounds the number of nonzero character evaluations.
 
 ## Visual companion
 
@@ -65,6 +65,8 @@ Can we choose the fields before we know which central value to preserve? The [se
 The sequence is chosen before the powers and twists. The number of fields to discard can depend on the starting value. For a finite list, take the largest of the required indices. The trivial character explains why the argument needs each starting value to be nonzero.
 
 For each sufficiently large prime $p$ depending on the list and each $m\ge 1$, put $Y=X^{1/(p^{m-1}(p-1))}$. Among cyclic fields of degree $p^m$ unramified at $p$ with absolute discriminant at most $X$, at least a constant times $Y/(\log Y)^{\Delta_p}$ work with a suitable tail, where $0\le\Delta_p=O(p^{-2})$. Every product of a character of the field and a character of that tail preserves the listed nonzeros. Each prime ramifying on one side splits completely on the other.
+
+For a single elliptic curve with nonzero central value, taking the first power and the trivial starting twist gives $\Delta_p=2/(p^2-1)$. Whether a positive proportion works for fixed $p$ remains open.
 
 Fixing the tail in advance gives a smaller upper bound even if one asks only that the compositum have cyclic decomposition groups. The obstruction comes from local splitting.
 

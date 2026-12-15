@@ -394,10 +394,13 @@ Section 6 retains at least half the free fraction $\prod_q(1-d(q)/p)$.
 \captionline{\argumentlabel{illustration}\quad Both strips exaggerate the loss. The lower strip magnifies only the failed part of the upper one.}
 \medskip
 
-The sieve supplies enough such matrices. The rank loss and a restriction on prime sizes together cost
-$O(1/p)$ in the failed weight. The factor $\tfrac12$ enters just once. Section 6 recovers powers prime to $p$ by conjugation over the unramified coefficient field. For multiples of $p$ only the reserved component can remain.
+Small columns test combinations involving a late row by a sieve.
+Large columns test combinations of early rows by splitting in radical
+extensions. This covers the full range. The factor $\tfrac12$ enters
+only once. Conjugation over the unramified coefficient field gives
+powers prime to $p$. For multiples of $p$ only the reserved component can remain.
 \end{panel}
-\takeaway{For trace two the failed share is $p/(p^2-1)$. Discarding it all would lose a full order of magnitude in the exponent.}
+\takeaway{For $(E,1,1)$ the exponent loss in the bound is the failed share times the rank loss, $[p/(p^2-1)]\cdot(2/p)=2/(p^2-1)$.}
 
 \plate{7}{THE STARTING INDEX}{How many fields can go first?}
 {Fix a finite nonempty list of seeds. Count cyclic $M/\Q$ of degree $p^m$, unramified at $p$, with absolute discriminant at most $X$.}
