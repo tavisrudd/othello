@@ -1,0 +1,94 @@
+\section{A commuting Hamiltonian}\label{sec:commuting}
+
+Gosset, Mehta and Vidick use two additional registers to turn two
+layers of local constraints into commuting terms \cite[Theorem~10]{GMV}.
+A transfer in the first of these registers tests the input energy.
+The other register can interfere with this test. We bound the
+probability available for such interference by applying traversal
+a second time.
+
+\subsection{Traversal with an extra subspace}
+In the setting of \cite[Lemma~9]{GMV}, let \(S,T\) be \(k\)-orthogonal
+subspaces inside \(U\), and let \(U,V\) be \(k\)-orthogonal.
+Put \(P=P_U-P_S-P_T\) and \(G=I-P_U-P_V\).
+Since \(S\oplus V\) and \(T\) are \(k\)-orthogonal, a \(k\)-local
+circuit starting in \(S\) satisfies
+\begin{equation}\label{eq:extra}
+ \norm{P_T\psi_m}^2\le
+       \sum_{i=1}^{m-1}\big(\norm{P\psi_i}^2+\norm{G\psi_i}^2\big).
+\end{equation}
+In particular, if \(\norm{G\psi_i}\le\delta\) throughout, then
+\(\max_{1\le i<m}\norm{P\psi_i}^2\ge t_m/(m-1)-\delta^2\)
+for \(m\ge2\). Including \(V\) in the source eliminates the need
+to bound its occupation in this step.
+
+\subsection{Soundness for the two-layer construction}
+Let \(A,B\) be positive contractions on the data register with
+\(A+B\ge\beta I\), \(0<\beta\le2\). On a three-qubit register write
+\(P_0,P_1\) for the projections onto \(\ket{000},\ket{111}\),
+and \(P_\pm\) for the projections onto
+\((\ket{000}\pm\ket{111})/\sqrt2\). Put \(\Pi=I-P_0-P_1\).
+With two such registers after the data, the Hamiltonian is
+\[
+ H=K+G,\qquad
+ K=A\otimes\Pi\otimes P_+ + B\otimes\Pi\otimes P_-,
+ \qquad G=I\otimes I\otimes\Pi .
+\]
+In the reduction each of \(A,B\) is a sum of commuting local terms.
+The two layers need not commute with each other on the data. The
+orthogonal flags \(P_\pm\) make their extended terms commute.
+
+\begin{theorem}\label{thm:soundness}
+Consider a circuit of \(m\ge2\) gates on at most two qubits each,
+starting with the last two registers in \(\ket{000}\ket{000}\).
+If the final probability of \(\ket{111}\ket{000}\) on those registers
+is \(t_m\), then
+\[
+       E:=\max_{1\le i\le m}\langle\psi_i,H\psi_i\rangle
+           \ \ge\ \frac{\beta\,t_m}{2(m^2-1)} .
+\]
+In particular, at endpoint error at most \(1/2\) in vector norm
+from a unit vector with those final registers, the lower bound is
+\(3\beta/[8(m^2-1)]\).
+\end{theorem}
+
+\begin{proof}
+Use \(S,T\) given by the indicated initial and final register
+conditions with arbitrary data. Let \(U,V\) specify only the last
+register, in \(\ket{000}\) and \(\ket{111}\), respectively.
+Both pairs are two-orthogonal. Write
+\[
+ p_i=\norm{(I\otimes\Pi\otimes P_0)\psi_i}^2,\qquad
+ q_i=\norm{(I\otimes I\otimes P_1)\psi_i}^2,\qquad
+ g_i=\norm{G\psi_i}^2 .
+\]
+Equation~\eqref{eq:extra} and Theorem~\ref{thm:traversal} for
+\(U,V\), applied to each prefix, give
+\[
+        t_m\le\sum_{i=1}^{m-1}(p_i+g_i),\qquad
+        q_i\le\sum_{j=1}^{i-1}g_j\le(i-1)E .
+\]
+Here \(g_i\le E\) by positivity.
+
+Decompose \(\psi_i=u_i+v_i+G\psi_i\) according to \(U,V\) and
+their complement. The compression of \(K\) to \(U\) acts on
+the first two registers as \((A+B)\otimes\Pi/2\). Therefore
+\[
+ \sqrt{\beta p_i/2}\le \norm{\sqrt K\,u_i}
+ \le \norm{\sqrt K\,\psi_i}+\norm{\sqrt K\,v_i}
+ \le \sqrt E+\sqrt{q_i}.
+\]
+The middle inequality uses \(KG=0\) and the last uses \(0\le K\le I\).
+Squaring gives \(\beta p_i/2\le2iE\). Consequently
+\[
+ t_m\le E\left(m-1+\frac{2m(m-1)}{\beta}\right)
+       \le \frac{2(m^2-1)}{\beta}E .
+\]
+The endpoint condition implies \(t_m\ge 1-(1/2)^2\).
+\end{proof}
+
+For this Hamiltonian and endpoint tolerance, the soundness estimate
+in \cite[Theorem~10]{GMV} is \(\Omega(\beta^2/m^6)\).
+Theorem~\ref{thm:soundness} changes only the estimate on the same
+construction. Whether the inverse-square dependence on the circuit
+length is necessary here remains open.
