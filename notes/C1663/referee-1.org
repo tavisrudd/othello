@@ -534,3 +534,106 @@ including the new Lemmas 3.1, 4.2 and 7.1 and the rewritten proof of Theorem 6.1
 far as I can determine, and the program now matches the proof. New points 2-4 are copy-editing.
 No further reading is needed once the related-work sentence is corrected. The open item on
 stating what is new stands as agreed.
+
+* Third reading, 2026-12-15: changed passages at d8b89b9f9
+
+- Commit judged: d8b89b9f91d1b2a95f7b6a2baab7ec4abe0e004d (paper directory clean), compared with
+  2fe6e7307 by diff on papers/edit-robust-summaries (main.tex, main.pdf, README.md changed).
+  PDF ten pages, no undefined references; the changed passages are present in the built PDF.
+- Line numbers refer to main.tex at this commit.
+
+** Note on my earlier readings
+
+Both repaired steps were wrong as worded and I accepted them. In the lower bound I checked the
+count "at most z+1 cells of depth z at or below a given cell" only for cells of the band and did
+not notice that the text claimed it, and the Bernstein bound, for every cell of the block; for a
+cell above the band (the top-right corner, say) the expected number of included predecessors is
+of order M sqrt k, far above k. In Lemma 3.1 I read "each other occupied pair on the line" as
+"each pair in a lower block", which is what the count needs but not what the sentence said: other
+pairs in the highest block supply no predecessor. Neither affects a statement.
+
+** The two repaired steps
+
+1. Lemma 4.2 (lines 470-483) — correct as now written. For a band cell of depth z_0 the cells of
+   depth z at or below it number z - z_0 + 1 <= z + 1 when z >= z_0 and none otherwise, so the
+   expected number of included predecessors is at most sum (z+1) rho_z <= k - k^{2/3}. The
+   count of included predecessors is a sum of independent indicators with variance at most its
+   mean, so Bernstein gives exp(-k^{4/3} / (2(k + k^{2/3}/3))) <= exp(-c k^{1/3}). A set is
+   k-thin when each of its members has at most k predecessors in it, members lie in the band, and
+   the band has at most M^2 <= 4 k^{3/2} cells; the union bound is over exactly the cells for
+   which the estimate was proved. The entropy step uses only band cells (level M-1-z has M-z
+   cells for 0 <= z <= Z <= M-1) and the conditioning bound uses at most M^2 cells. No estimate
+   is now claimed outside the band.
+2. Lemma 3.1 (lines 300-311) — correct as now written, in both parts. On a line, the highest
+   block with an occupied pair contributes at most theta^d pairs (one score, or one class, per
+   block on the line; a truncated block has fewer cubes). Every occupied pair in a strictly lower
+   block lies in a different cube whose cells all precede the chosen cell, with equal score in
+   (1) and a higher class, hence larger score, in (2); so at most k of them. Total theta^d + k <=
+   2 theta^d per line, and the line counts are unchanged.
+
+** Other changed passages
+
+- Proposition 2.1 :: Correct, and shorter. The logic is now: equal visible parts imply equal top
+  tables (by (2.1), since M_t below b is contained in {v >= t} below b, which is contained in
+  A_t below b) and imply equivalence; if the visible parts differ then M_t differs from M'_t for
+  some t (the M_t determine v), and at a minimal cell a of the symmetric difference P' = P,
+  a is not in A'_t, so C_t(a) is |P|+1 <= k+1 for s and |P| for s': both values are uncapped, the
+  top tables differ, and zeroing P separates the two functions by a query. That closes the
+  three-way equivalence without the inclusion-exclusion step. Nothing later uses the removed
+  step: the proof of Theorem 1.4 uses only that M_1, ..., M_S determine s (the direction still
+  proved at line 209-210) and that each M_t is k-thin; the remark after the proposition uses only
+  that classes correspond to top tables. C_t(b) is defined before its use.
+- Tent coefficients in Proposition 4.1 :: Correct. With g_q = f_{q-1} - f_q,
+  sum_{q>r} (q-r)(g_q - g_{q+1}) telescopes to sum_{q>r} g_q = f_r, the boundary term
+  vanishing because f decays exponentially; coefficients are nonnegative by convexity from
+  q = 1, which uses f_0. Checked numerically for alpha = 0.05, 0.3, 1 and r = 0, 1, 5, 20 to
+  ten digits.
+- Abstract mechanism sentence :: Accurate for both bounds, one sentence, no proof detail. README
+  lede carries the same sentence. Small point: the next sentence begins "These sets", whose
+  antecedent is now two sentences back, after "a random band"; write "The k-thin sets are the
+  states ...".
+- Related work :: Internally accurate. The size bound is presented as a fact with a complete
+  proof (charging, then Cauchy-Schwarz), no longer as a step of the paper's proof; "The merging
+  needs a bound of the same order for occupied cubes, which is Lemma 3.1(1). In the case S = 1,
+  d = 2 nothing more is needed" is right, because S = 1 always falls in Case 1 (theta <= N), which
+  uses only part 1. The count k!(k+1)^{l-k} agrees with the product of min(i, k+1) over
+  positions. I did not check the cited theorem numbers or the attributions ("a variant of the
+  proof in [GNPV]", "after the values are complemented"). Small point: in "Our upper bound in
+  Theorem 1.3 is an argument of this kind", "this kind" now follows a sentence about bounding
+  size; "passes from size to number in this way" would remove the ambiguity.
+- Second-reading points 2-4 :: all adopted (line 572 "Everywhere else", the index j for the parts
+  of the state, the reason at line 328).
+
+** Scope pass over every proof
+
+Read each proof again asking only whether an estimate is asserted for more cells, blocks or
+parameters than it holds for. Findings: none remaining. What I checked, by statement:
+
+- Proposition 2.1: (2.1) is asserted for the first min(k+1, |X|) elements only; the minimal
+  uncovered cell exists because the answer x is attained by a cell that was not updated; "at most
+  k updated cells" bounds exactly the predecessors with original score at least x.
+- Theorem 1.3, lower bound: the bound beta^d - 1 <= k is claimed for predecessors within one band
+  only; predecessors in lower bands are handled by scores; no predecessor lies in a higher band.
+  L <= kappa n/(k+1)^{1/d} holds on the whole range k < n^d.
+- Lemma 3.1 and its uses: part 1 is applied only for theta <= p <= N/2 (and the first stage is
+  bounded trivially); part 2 only for l = p Lambda/N, where its hypothesis holds; the truncated
+  single block for p < theta is covered; the final count uses n^d, not N^d, positive cells.
+- Proposition 4.1: the bound K on members below v is claimed for interior vertices only; the
+  vertices counted by the hook length, v_i, ..., v_{j-1}, are all interior; the three sums are
+  bounded for every path; the constant term holds for every alpha > 0, every k >= 0 and R >= 1.
+- Lemma 4.2: as above; also mu <= 1 holds for k >= 1, and the reduction covers both
+  lambda sqrt k <= R < B and R >= B.
+- Theorem 1.2: the asymptotic for the central binomial coefficient is used only for j <= 2R/3,
+  where R - j >= R/3; the excluded choice is only for p = 1.
+- Theorem 6.1: the prohibition "in the row of the highest listed point or above" is claimed only
+  when k+1 points are listed; the bound N_k(m,n) <= 2^{c_k(m+n)/2} holds for all m, n >= 0.
+- Lemma 7.1 and Theorem 1.4: the lemma is claimed for all k >= 0 with the finitely many small k
+  absorbed into lambda; the upper bound holds for all k, S, R; in the lower bound the inequality
+  S(q-S) log_2 N_k(m,m) is vacuous when q < S and the level count "at least q - S" holds for each
+  of the S levels used.
+
+** Recommendation
+
+*Accept.* Nothing mathematically wrong or incomplete remains that I can find. The two wording
+points above (antecedent of "These sets" in the abstract and README; "of this kind" in the
+related work) are optional copy-edits. The item on stating what is new remains open by agreement.

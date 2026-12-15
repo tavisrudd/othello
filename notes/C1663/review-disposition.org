@@ -28,3 +28,5 @@ Astra review at 591faea97, with a separate independent referee read: minor revis
 3. Proposition 2.1 shortened. The minimal difference shows that the capped counts differ.
 4. Mechanism sentence added to the abstract and the README.
 5. Tent coefficients written out in the positivity argument.
+
+Third reading at d8b89b9f9: accept, nothing wrong. Both copy edits applied.
