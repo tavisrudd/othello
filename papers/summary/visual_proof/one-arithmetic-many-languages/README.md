@@ -8,7 +8,7 @@ Steven Strogatz asked whether different descriptions of arithmetic might share a
 
 Could the apparent randomness of the primes be the visible consequence of a much more rigid underlying geometry? We explore what randomness can reveal, what spectra can hide and what the Riemann hypothesis asks us to explain. The main story ends on plate 12. Five optional excursions follow. Each plate links to the relevant repository. The double zero in the opening example remains conditional.
 
-[![Cover. A response to Steven Strogatz. The first zeta wave oscillates. A predicted double zero in a different L-function would contribute twice the shift of a simple zero.](pages/page-1.png)](guide.pdf)
+[![Cover. A response to Steven Strogatz. We proved the Selmer rank is two for the symmetric fifth of 176c2. The predicted double zero would contribute a nonoscillating term of −4√x. The first pair of zeta zeros contributes a wave.](pages/page-1.png)](guide.pdf)
 
 <p>
 <a id="arithmetic-thumbnails" name="arithmetic-thumbnails"></a><a name="user-content-arithmetic-thumbnails"></a>
