@@ -1,0 +1,48 @@
+#+title: repair-prices · Port comparisons · 15 December 2026
+#+date: 2026-12-15
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a27a71-3b5c-7584-a759-22873828aaea
+:ADDED: [2026-12-15 Tue 09:02]
+:END:
+Increment to [[file:audit-inverse.org][the inverse audit]] and [[file:audit-subspace.org][the containment audit]]. Two additional
+works, zero read in full, one partial and one known through attribution.
+Searches test the comparison language. No priority verdict, citation
+graph closure, claim for every fixed dimension, or stronger connectivity
+hypothesis. No search hit by itself supports a theorem.
+
+- L · repeated check of audit-inverse.org L, same hash, cache text
+  lines 82–110. The connected pointed matroid recipe in Theorem 2
+  agrees with the full support reconstruction. Credit Lehman via L.
+  Passing to an extension point for the whole target and recovering
+  the visible kernel from maps are proved directly in repair-prices.
+- OX · partial · James G. Oxley, A Characterization of the Ternary
+  Matroids with No M(K4)-Minor, JCTB 42 (1987), 212–249.
+  [[https://www.math.lsu.edu/~oxley/o_87.pdf][Author scan]], [[https://doi.org/10.1016/0095-8956(87)90041-4][Crossref title and DOI checked]], cache SHA-256
+  7789de2b682136999b23bf2287fdaab3684b5de773b6eaafd6456694a62aab7a.
+  Checked scan pages 1 and 4, title and p. 215 Theorem 1.5,
+  and reference [8] in extracted lines 2628–31.
+- BL · secondary only · Brylawski and Lucas, Uniquely representable
+  combinatorial geometries, Corollary 3.3 via OX Theorem 1.5 [8].
+  Ternary uniqueness is classical. The paper gives the argument and
+  separately handles target incidence and the scope of visibility.
+
+* Search trail
+:PROPERTIES:
+:ID: org:01a27a71-3b5c-7584-a759-22863a9f700a
+:ADDED: [2026-12-15 Tue 09:02]
+:END:
+15 December 2026, web search, medium responses. Counts give leading
+result snippets inspected / returned blocks, including repeats.
+Q39 and Q42 explored stronger stabilizer questions left outside the
+theorem. Q40–41 checked pointed recovery and rooted circuits. Q43–44
+checked ternary attribution, promoting Q44 result 2 to OX. Q45 checked
+bounded recovery. No other results used for historical claims.
+- Q39 (10/23) matroid stabilizer "PG(1,q)" stabilizes GF(q) representations 3-connected Whittle projective geometry line
+- Q40 (10/14) Lehman matroid port "multiple" target subspace extension field generic point multi-secret linear span reconstruction connected
+- Q41 (10/28) matroid port weighted coefficients representations circuits containing fixed element span cycle space connected matroid circuit basis root
+- Q42 (10/13) "stabilizer" "U2,q+1" matroid GF(q) representations long line Whittle strong stabilizer Kahn
+- Q43 (2/2) site:arxiv.org ternary matroid uniqueness representation Brylawski Lucas theorem binary ternary projectively equivalent
+- Q44 (10/14) ternary matroid "uniquely representable" GF(3) Brylawski Lucas theorem projective equivalence Whittle pdf
+- Q45 (10/21) matroid ports reconstruction bounded size minimal recovery sets local repair coefficients determine extension supports truncation linear code

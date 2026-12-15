@@ -140,3 +140,12 @@ Tavis selected one working note for DOI. See [[file:brief.org][approved scope]],
 [[file:doi-review.org][editorial checks and deposit handoff]], [[file:../../papers/repair-prices/repair_prices.pdf][repair-prices]]
 and [[file:2026-12-15-report.org][closeout]]. Local mirror v0.1.0 at 3a087b0 and local
 portfolio 6d98e16 verified. Publication and DOI remain with Tavis.
+
+* One expanded DOI candidate
+:PROPERTIES:
+:ID: org:01a27a72-68f2-71e9-8e6d-27703369cb36
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+The [[file:brief.org][charter]] now incorporates the repair ports question in repair-prices.
+See [[file:ports-review.org][review decisions]], [[file:audit-ports.org][comparison record]] and [[file:2026-12-15-report.org][results and release state]].
+This supersedes the original local candidate.

@@ -1,0 +1,58 @@
+#+title: repair-prices · Unified port manuscript review
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a72-6907-7631-8eda-a185cdf26a27
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+- [X] [[file:brief.org][Author direction and audience]]. Evolve the unpublished v0.1.0
+  in place. Retain citation title and feature the organizing question
+  as subtitle. Reuse the calibration and mandatory text checks in
+  [[file:doi-review.org][the original review]]. See [[file:audit-ports.org][incremental comparison record]].
+- [X] Growth from 12 to 22 pages covers the new joint theorem, circuit
+  proof, attached systems and the families needed for completeness.
+  Prices supply a necessary separation. Adaptive recovery has its
+  own hypotheses and can be read independently.
+- [X] Compare the earlier programme with the actual results. C217 on
+  gauge, C241 on bounded closure, C246 on contexts and C256 on radius
+  motivate the questions. The result concerns linear observations,
+  with no general realization or algorithmic classification.
+
+* Independent reports and decisions
+:PROPERTIES:
+:ID: org:01a27a72-6907-7631-8eda-a184abda4cef
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+- [X] Cold Astra and Fable on 1da0ae62d. Both read all eight sources,
+  README and sampled layout. Both inferred coding and representation
+  readers, joint recovery at fixed field and radius with variable
+  dimensions, and separate quantitative questions. Both recommended
+  minor revision. Subsequent calibration confirmed the brief.
+- [X] Astra checked the pivot, kernel, small fields, dormant labels,
+  maximal inputs, price, profile and adaptive arguments. Clarified
+  column ranks and the varying target. Revisit checked the sharp
+  construction including quotient dimension one.
+- [X] Fable valued the pivot, kernel, affine neighbours and final split.
+  Addressed the narrow title with a subtitle, moved the four-axis
+  example to page two, stated dependencies, distinguished radius and
+  rank, specified both records and budget, and reordered examples.
+- [X] Fresh Astra read assembled 6b26a18bd including all sources.
+  Accept with one clarification. Checked the closure table, field
+  cases, omission, cutoff even at k=t+1, price and adaptive proofs.
+  No priority assessment. Clarified integer radius at 4ea2ba007.
+- [X] Blind frozen comparison X 4ea2ba007 vs Y 1da0ae62d. Specialist
+  Astra chose X for confidence in attribution, proof and sharpness.
+  Adjacent Fable chose X for accessibility of the opening example,
+  symbols and independent reading paths. Both sampled arguments.
+  Retained the example after the theorem so the reader has definitions
+  for the two ranks and pricing convention before the calculation.
+  Restored the reason pairwise tests fall short, specified the span of
+  images and separated t+1 visibility from visibility below k.
+- [X] Final 3520f4e3a. Reviewed rendered pages and tables, quantifiers,
+  field exceptions, visible restriction and dependencies. Last edits
+  keep all page openings. Bibliography fits on the closing page.
+  No new computation, machine proof or visual companion. Clean
+  manuscript build and byte replay, portfolio checker, disclosure and
+  abstract comparisons pass. Process language confined to disclosure.
+  Personal checks and release remain with Tavis.
