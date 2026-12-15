@@ -1,0 +1,369 @@
+#+title: The split Frobenius polynomial by cancellation of two types of subgroup · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Target
+:PROPERTIES:
+:ID: org:01a2781b-fb2f-71d1-a1b9-0421c1700f11
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+Here is a direct argument for the split containment in
+[[file:hypotheses.org][item 7]]. It is specific to signature \((n-1,1)\) with the other
+real place definite. It works for \(n=6,7\). It gives the full
+polynomial relation at almost all completely split rational primes
+at any fixed level. It makes no assertion about multiplicities
+of individual roots, nor about ramified local compatibility.
+
+Use [[file:pel-shift.org][the product datum]] and the pullback convention of
+[[file:split-orientation.org][the split test]]. At the distinguished split place over \(P\)
+use the projection indexed by \(\tau\), the embedding defining
+the chosen place \(w\) of the reflex field \(F\). Let \(U_i\)
+be the unnormalized sum over right translates represented by the
+double coset of \(\operatorname{diag}(P\,1_i,1_{n-i})\) in this
+factor and identity in the other. Write \(U_0=1\). With
+\(\Phi_w\) geometric Frobenius, the claim on rational 29-adic
+cohomology of the unitary variety is
+\[
+ \sum_{i=0}^n (-1)^i P^{\binom i2} U_i\Phi_w^{\,n-i}=0. \tag{1}
+\]
+All maps below take a correspondence from source to target
+to pullback from the target and pushforward to the source.
+
+* Model and scope of specialization
+:PROPERTIES:
+:ID: org:01a2781b-fb2f-71d1-a1b9-042010ec938d
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+Fix the level first. One can shrink to a principal level of a
+fixed lattice for the product, of modulus \(M\ge4\), then use
+pullback and trace in characteristic zero. At primes outside the
+level change the Hecke operators commute with this injection.
+Take \(\Lambda=\Lambda_V\oplus O_D\) with \(\Lambda_V\)
+stable under \(O_F\). The principal kernel on \(\Lambda/M\Lambda\)
+is a product. Indeed the \(D\)-line forces \(t\) to preserve
+\(\widehat O_D\) and be one modulo \(M\), so it also preserves
+the first lattice and acts trivially on its reduction. Thus
+the condition on \(tg\) is exactly that on \(g\).
+Clear denominators once in the alternating
+pairing. Omit all bad primes of this integral datum, primes
+dividing \(M\), and 2 and 29.
+
+Use the usual PEL interpretation of the canonical model
+(Kottwitz §8, in the setting of Hamann–Lee §2.1.1). We spell
+out which features are needed. Work in the fine description
+with a polarized abelian scheme, integral action and full
+level \(M\). Record a marked basis, with varying pairing
+multiplier. The ambient fine space can use an arbitrary basis
+even when \(M\) meets the polarization degree. One passes from
+the prime-to-\(P\) isogeny description by taking the lattices
+specified by the integral level at all primes away from \(P\)
+and retaining the \(P\)-lattice. A system of commensurable
+lattices equal almost everywhere to the original ones selects
+an actual abelian variety in the isogeny class by finite
+subgroup quotient after clearing denominators. In the
+polarization ray choose the normalization with the prescribed
+local elementary divisors, so the rational rescaling is unique.
+Equivalently in the complex description use the lattice
+\(V_{\rm tot}(\mathbf Q)\cap x\widehat\Lambda\) at finite
+representative \(x\), with \(V_{\rm tot}=V\oplus D\). Scale the
+alternating form by the positive rational with valuations
+\(-v_l(\nu(x_l))\) at every finite \(l\). This also shows that
+the multiplier for the lattice enlargements below is \(P\).
+
+Only a model outside finitely many primes is needed. The
+canonical variety is proper by the definite place. Spread the
+fine polarized family, action and level on it over the integers
+of \(F\) after inverting finitely many primes, with smooth
+proper base \(\mathcal X\). Over the complex numbers two
+identifications of the same fine data give adelic markings
+differing by an integral lattice stabilizer acting trivially
+modulo \(M\), hence by the principal subgroup. Thus the data
+separate geometric generic points. In the fibre product of
+\(\mathcal X\) with itself over the data space, the complement
+of the diagonal has empty generic fibre. Its constructible
+image misses an open of the arithmetic base.
+One may record the action by the graphs of a finite set of
+order generators with fixed Hilbert polynomials in the
+polarized family. This uses finite type separated parameter
+spaces. It is harmless to take the finite union of the types
+on the generic components. In particular two geometric
+special points with isomorphic full data are equal. This
+spreading step is independent of the subsequent \(P\)-isogenies.
+It avoids needing a model comparison at every small prime.
+
+Take \(P\) split completely in \(F\) outside these omissions.
+The residue field at \(w\) is \(\mathbf F_P\). The six split
+idempotents on the \(P\)-divisible group have heights
+\((n,n),(n,n),(1,1)\) and dimensions
+\((n-1,1),(n,0),(1,0)\) by the determinant condition.
+Polarization pairs the entries of each pair. Denote the
+one-dimensional height \(n\) factor at \(\bar\tau\) by \(G\).
+
+Each geometric component of the special fibre has an ordinary
+dense open. To see this, diagonalize the Hermitian space over
+\(F\), taking the negative line at the distinguished embedding
+as the last coordinate of this orthogonal basis. In each
+complex component use the corresponding diagonal CM point
+with the finite representative for that component. The
+domain is connected and all these points have rational
+endomorphism algebra containing \(F^n\times D\). They are
+defined over number fields by the CM datum. After finite
+extension the points specialize by properness and the
+endomorphisms specialize up to isogeny by extension for
+abelian schemes. At split \(P\) the associated rational
+\(P\)-divisible groups split into height-one pieces. Indeed
+the rational idempotents act with rank one on the generic
+Tate module, and clearing denominators, or replacing the
+point by an isogenous product of the CM factors, preserves
+the heights under good reduction. All slopes are zero or
+one. Smooth proper specialization identifies geometric
+components, which are disjoint unions of irreducible
+components and individually irreducible here by smoothness.
+Ordinariness is open. This proves the density required below.
+
+* Hecke correspondences and their lengths
+:PROPERTIES:
+:ID: org:01a2781b-fb2e-7027-aa59-553caea0fdea
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+Let \(t\in T(\mathbf Q_P)\) be \((P^{-1},1)\) at the selected
+embedding of \(D\) and its conjugate. Write \(C_i\) for the
+correspondence \((U_i,t)\) on the product, including \(C_0\).
+On homology the right translation changes \(x\widehat\Lambda\)
+to \(xg\widehat\Lambda\). The exponents on the two distinguished
+lattices are
+\[
+ (0^i,(-1)^{n-i}),\qquad ((-1)^i,0^{n-i}).
+\]
+At each remaining pair the selected lattice expands fully and
+the other stays fixed. This follows by multiplying the two
+unitary matrices by the scalar \(t\) on their respective
+embeddings. Thus a characteristic zero branch is specified
+exactly once by an \(i\)-space in \(G[P]\). The dual kernel
+is its annihilator at level \(P\). The other pairs have the
+full and zero kernels respectively. The quotient has the
+transported prime-to-\(P\) level and the polarization whose
+pullback is \(P\) times the source polarization. This description
+can also be read from the cosets of the stabilizer of an
+\(i\)-space in \({\rm GL}_n(\mathbf F_P)\).
+
+For clarity, take the horizontal schematic closure of this
+parameter over the source in the projective scheme of finite
+locally free subgroups of \(G[P]\) of order \(P^i\). The scheme
+is obtained by imposing the subgroup equations on the finite
+Hilbert scheme of the given length. All geometric fibres are
+finite as sets. In characteristic \(P\) over an algebraically
+closed field a finite commutative group is the product of its
+connected part and reduced part, functorially. The connected
+part here lies in a smooth one-dimensional formal group. Its
+coordinate ring is a truncated one-variable power series ring,
+with at most one ideal per colength. The reduced part is
+finite. This proves finiteness of the proper parameter even
+outside the ordinary locus.
+
+One can retain the target in this closure. The quotient by
+the indicated kernel exists in families. The annihilator
+condition descends \(P\) times the polarization and the
+prime-to-\(P\) level transports through the isogeny. Alternatively
+close the generic graph also in the product with the proper
+target. Over a geometric special point its target is forced
+by these data. Indeed over a trait through a branch the generic
+quotient identification extends by the extension property for
+abelian schemes, and the action, polarization and level then
+agree by separatedness. The geometric injectivity above gives uniqueness
+of the target point. Hence this graph closure too is finite
+over the source. Take its fundamental cycle with the generic
+branches counted once. Using the parameter retains distinct
+branches even when their targets coincide. Since the closure
+is horizontal and finite over the smooth source, the special
+cycle has no top-dimensional part over the nonordinary locus.
+Push to source times target to obtain the specialization of
+\(C_i\).
+
+Here is the multiplicity calculation at a geometric generic
+point of an ordinary source component. Write \(G[P]=
+\mu_P\oplus(\mathbf Z/P)^{n-1}\) there. The possibilities and
+their lengths over the geometric source are
+\[
+ \begin{array}{c|c}
+  \text{kernel on }G&\text{length}\\ \hline
+  W,\ \dim W=i\ \text{in the étale part}&P^i\\
+  \mu_P\oplus W,\ \dim W=i-1&1 .
+ \end{array}
+\]
+To justify lengths, pass to the strict henselization at the
+generic point of the special source, a DVR. A finite horizontal
+closure there is torsion free and hence free. Each local special
+factor lifts as a summand by henselianity. Its residue extension
+is purely inseparable, so there is still one geometric point
+after passage to the algebraic closure. The rank of the
+summand is its geometric special length and also its number
+of geometric generic branches. Apply the same argument to
+the finite flat \(G[P]\) itself. Reduction on geometric points
+is surjective with a line as kernel. For a given \(i\)-space
+\(W\) the complements of that line in its preimage number
+\(P^i\). For a mixed kernel the only lift is the full preimage
+of its \((i-1)\)-space. The specialization of the subgroup
+has exactly the image as its reduced points, by finite
+flatness of that subgroup over a trait. These counts include
+the inseparable degree. They are not counts of reduced
+points of the special correspondence.
+
+* Pairing the paths
+:PROPERTIES:
+:ID: org:01a2781b-fb2e-7027-aa59-553bf00b4776
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+Let \(f\) be the \(P\)-power Frobenius morphism of the
+\(\mathbf F_P\)-model, base changed to the algebraic closure.
+Its geometric target is the Frobenius quotient with transported
+level, since the family and all the moduli data are defined
+over the residue field. On an ordinary fibre its kernel on
+\(G\) is \(\mu_P\), and on the two other selected factors it
+is the full \(P\)-torsion. The transpose factors are determined
+by polarization. The correspondence \(C_0\) is the graph of a
+map \(c\) even integrally. Its finite horizontal graph is
+birational over the normal source on each component. In
+particular postcomposition by \(c\) or \(f\) just pushes
+the cycle along the target map.
+
+Use the following effective correspondences on the special
+fibre. Write paths in chronological order.
+- For \(i=0\) take \(f^n\).
+- For \(1\le i\le n\) take \(C_i\), then \(c^{i-1}\),
+  then \(f^{n-i}\).
+
+The maps \(c,f\) commute since \(c\) is defined over
+\(\mathbf F_P\). Pair the pure étale branch at \(i\) on
+\(W\) with the mixed branch at \(i+1\) on the same \(W\).
+For \(i=0\) the first Frobenius already has the mixed
+kernel in \(C_1\). For \(1\le i<n\) compare
+\[
+   C_i(W)\ \text{then }f,\qquad
+   C_{i+1}(\mu_P\oplus W)\ \text{then }c .
+\]
+On the first path the étale quotient is an isomorphism on
+the connected part, and Frobenius kills exactly the first
+multiplicative layer. On the second path \(c\) has zero
+kernel on \(G\). Thus both kernels on \(G[P^2]\) are
+\(W\oplus\mu_P\). The dual kernels are identical because
+they must be the exact annihilator at level \(P^2\) for
+the common multiplier \(P^2\). On the other pairs both
+paths take the full selected kernel twice. Consequently
+the two targets agree, including polarization and level.
+The remaining maps on the two paths are identical.
+
+Write \(Z_i\) for the resulting cycles of the full paths.
+All branches have now been paired, since no mixed branch
+exists at zero and no pure étale branch at \(n\). Their
+contributions cancel in
+\[
+ \sum_{i=0}^n(-1)^i P^{\binom i2} Z_i=0
+\]
+by \(P^{\binom i2}P^i=P^{\binom{i+1}2}\). This is an
+equality of cycles. After restriction to a geometric
+generic source point it is an equality of zero cycles by
+the length calculation. Field extension on zero cycles is
+injective, since distinct points have disjoint inverse
+images with positive lengths. All top-dimensional components
+dominate source components by finiteness. Pushforward on
+the target of a geometric source fibre adds the lengths,
+even if a target map is inseparable.
+
+* Passage to cohomology
+:PROPERTIES:
+:ID: org:01a2781b-fb2e-7027-aa59-553aab6af13e
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+Use compatibility of cycle class with specialization and
+proper pushforward, and smooth proper base change on the
+source times target. Thus the specialized \(C_i\) act as
+the original Hecke operators. For a graph postcomposed on
+the target, the projection formula inserts pullback by the
+map. The pullback by \(f\) is geometric Frobenius under
+smooth proper base change. In particular no pushforward by
+Frobenius and no extra degree of the Frobenius graph enter
+the specified convention.
+
+In the Künneth copy with constant torus function the operators
+\(C_i\) act by \(U_i\) and \(c\) acts by one. The relation
+therefore restricts to (1). For normalized spherical roots
+\(\alpha_1,\ldots,\alpha_n\) the minuscule transform of
+\(U_i\) is \(P^{i(n-i)/2}e_i(\alpha)\). Adding the exponent
+\(\binom i2\) gives \(i(n-1)/2\). Thus every geometric
+eigenvalue on the finite-part multiplicity space belongs to
+\(P^{(n-1)/2}\{\alpha_j\}\). This uses the roots for pullback
+by right translation. At rank one (1) reads
+\(\Phi_w=U_1\), in agreement with the determinant calculation
+in [[file:split-orientation.org][the sign audit]]. Changing square root in the normalized
+Satake convention cancels the change in this scaling.
+
+At any fixed level the discarded set is finite. For a given
+finite part it suffices to choose a single nonzero invariant
+vector and work at that level, or to use an injection from
+that level into one fixed finer principal level. The relation
+does not need to hold uniformly at a prime where the level
+varies. Degree-one places over completely split primes outside
+the finite set are dense for the required Chebotarev test
+over \(F\), by passing to the normal closure over \(\mathbf Q\).
+Use [[file:discriminant.org][the reconstruction]] in rank six and only the indicated
+[[file:packet-forcing.org][odd line test]] in rank seven. The proof gives no
+semisimplicity by itself.
+
+* Sources, checks and limits
+:PROPERTIES:
+:ID: org:01a2781b-fb2e-7027-aa59-55390aa30713
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+- The datum, determinant condition and PEL component input
+  are as in [[file:pel-shift.org][the product check]], with the same PDF hashes.
+  The specialization argument above counts source lengths
+  directly. It does not use the point substitution in
+  [[file:lee.org][the earlier partial Frobenius audit]].
+- Independent statement check. [[https://arxiv.org/pdf/2006.11745v2][Si Ying Lee, Hodge type v2]]
+  Conjecture 1.1, Theorem 1.2(2), explanation immediately
+  following it and §2.1, SHA-256
+  =2d16a0f033f76302faca82a36b3d741338200c392f1038c81c39efb4451a6edf=.
+  The product is Hodge type with split group and hyperspecial
+  level. On constant torus functions the dominant conjugate
+  of the inverse unitary cocharacter gives the standard
+  representation, and the exponent is \((n-1)/2\). This is
+  a separate statement from the paper reviewed in =lee.org=.
+- [[https://doi.org/10.1017/fms.2026.10271][Wu, Forum of Mathematics Sigma 14 (2026), e147]],
+  Theorem 7.12 and Corollary 7.13, PDF SHA-256
+  =7408e980d95e0fa9c6d9a00b2412ea5ad4d3bc60173ab911a87070e6478f39c9=,
+  concerns the integral model's special fibre. We do not
+  use this as a black box for a generic fibre identification.
+  [[https://arxiv.org/pdf/1403.3962][Bültel]], Definition 4.6 and Theorem 4.7, SHA-256
+  =0376c701b2f28e04bb1732b8b6475a337474438f44928dfd25cca511dca6aa84=,
+  assumes a global inner form of a split group and a rational
+  canonical model. The finite projection argument here is local
+  at a completely split prime. All external reads are partial.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2781b-fb2e-7027-aa59-55389d9a4467
+:ADDED: [2026-12-14 Mon 22:10]
+:END:
+
+- Settled in this argument. The binomial exponent is the
+  accumulated difference in the numbers of lifts. The extra
+  central powers in the effective paths are essential before
+  restricting to the constant torus function. They ensure
+  that the kernels are compared at the same polarization
+  multiplier. The number of special reduced subgroups alone
+  would miss the recursion.
+- Sol checked orientations and the CM point argument. Terra
+  checked geometric lengths and specialization in the proposed
+  mechanism. A separate review of the assembled argument should
+  test the fixed-level fine model, specialization and the
+  two composite kernels. The split theorem of Lee on the product
+  supplies an alternative theorem input. Neither route uses
+  an integral classification of every raised lattice.
+- This proof is private. No priority claim, edition correction
+  or unconditional central zero is inferred.
