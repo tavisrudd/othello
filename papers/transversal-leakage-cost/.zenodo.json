@@ -1,0 +1,23 @@
+{
+  "title": "Sharp Mean Leakage Costs for Transversal Logical Gates",
+  "description": "A sum of fixed one-site Hamiltonians implements a logical Pauli Z in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least d and generators of half spectral width at most L. The minimum is (π+o(1))d/L as both d and L/d tend to infinity. At fixed distance the leading constant is the minimum norm of polynomial derivative evaluation on an interval, after rescaling. We realize every compatible pair of even and odd energy distributions by a qubit code and reduce the leakage to a collision probability. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "quantum error correction",
+    "transversal gates",
+    "leakage",
+    "polynomial inequalities",
+    "moment problems"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

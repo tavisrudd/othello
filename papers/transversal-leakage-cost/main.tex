@@ -1,0 +1,122 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\C}{\mathbb C}
+\title{Sharp Mean Leakage Costs for Transversal Logical Gates}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sum of fixed one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least \(d\) and generators of half spectral width at most \(L\). The minimum is \((\pi+o(1))d/L\) as both \(d\) and \(L/d\) tend to infinity. At fixed distance the leading constant is the minimum norm of polynomial derivative evaluation on an interval, after rescaling. We realize every compatible pair of even and odd energy distributions by a qubit code and reduce the leakage to a collision probability. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+\end{abstract}
+
+\section{The cost of an exact endpoint}
+
+A transversal rotation can return a state to its code at the end of
+a gate even if the state spends most of the intervening time outside.
+We ask how little time-averaged probability must be lost when the
+strength of a fixed generator is limited. The code itself is a design
+variable. In particular we allow extra sites on which the generator
+vanishes.
+
+Let \(V\) encode one qubit isometrically in a finite tensor product
+of finite-dimensional sites. Distance at least \(d\ge2\) means that
+\(V^*EV\) is scalar for every operator \(E\) on fewer than \(d\)
+sites. For a time-independent sum \(H=\sum_i H_i\) of Hermitian
+one-site operators, require
+\[
+   e^{-iH}V=e^{i\phi}VZ,\qquad
+   \tfrac12(\lambda_{\max}(H)-\lambda_{\min}(H))\le L .
+\]
+The width is that of the full physical spectrum. For a unit vector
+\(x\) in the logical qubit the leakage at time \(t\) is
+\[
+       p_x(t)=1-\norm{V^*e^{-itH}Vx}^2 .
+\]
+We evaluate the probability of failing a code test without making
+any earlier measurement. Write
+\[
+    P=\max_{\norm{x}=1}\int_0^1 p_x(t)\,dt,\qquad
+    A_d(L)=\inf_{V,H} P .
+\]
+The input stays fixed throughout the integral.
+
+\begin{theorem}[Mean leakage]\label{thm:mean}
+For \(d\to\infty\) and \(L/d\to\infty\),
+\[
+                    A_d(L)=(\pi+o(1))\,\frac dL .
+\]
+For fixed \(d\) and \(L\to\infty\),
+\[
+  A_d(L)=\frac{\pi\kappa_{d-1}}{L}+O_d(L^{-2}),\qquad
+  \kappa_r=\min_{u\in[-1,1]}\ \max_{\substack{\deg p\le r\\
+                          \norm{p}_\infty\le1}}|p'(u)| ,
+\]
+where the polynomials are real and the norm is on \([-1,1]\).
+Both formulas also hold with distance required to be exactly \(d\).
+\end{theorem}
+
+The problem is feasible precisely for \(L\ge\pi d/2\).
+At this threshold the energy distributions of the logical basis
+states are forced. At large budgets they have a different shape.
+Each can concentrate almost all its mass at one energy. These two
+energies must differ by at least \(\pi\) to give the opposite signs
+at the endpoint. Yet error detection forces all energy moments below
+order \(d\) to agree. The small remaining masses must compensate for
+the separation of the large atoms.
+
+This explains the derivative in Theorem~\ref{thm:mean}. A polynomial
+bounded by one measures how much compensation the remaining masses
+can supply. Its difference between neighbouring energies is, to first
+order, the grid spacing times its derivative. For the converse we
+choose the neighbouring energies and minimize the mass needed to
+balance them. The dual polynomial has only an upper bound on the
+even grid and a lower bound on the odd grid. When \(L\) is small
+compared with \(d^2\), even two-sided sampling at this spacing need
+not control the polynomial near the ends. We damp both ends and
+estimate a difference near the centre.
+
+\subsection{Comparison with prior work}
+Ehara and Haruna \cite[Theorem~3 and (S31)--(S35)]{eh}
+derive spectral residue and support constraints. Their angle bound
+already implies the threshold lower bound here. In local eigenbases
+the diagonal distance is at least the full distance, and the sum
+of the local arc widths is at most the spectral width of \(H\).
+Their Dicke-state construction \cite[Supplement, Sec.~III.B]{eh}
+uses alternating residues and interpolation weights. Separation
+of the occupied weights suffices there to control off-diagonal errors.
+Movassagh and Ouyang \cite[Sec.~3]{mo} use separated classical
+words and a null vector for diagonal constraints.
+
+Zhang et al.~\cite[Sec.~6.1]{zhang} and He et al.~\cite[Sec.~II.C]{he}
+formulate moment tests for diagonal gates on a fixed register.
+To realize \emph{every} compatible pair of charge laws, including
+adjacent charges, we enlarge the register. Encoded labels as in
+\cite[Lemma~3.1]{flags} remove off-diagonal terms. A small support
+for each conditional law keeps the number of extra qubits sublinear
+in the number of active qubits when \(L/d\to\infty\).
+Section~\ref{sec:laws} gives the construction and an example from
+Liu and Zhou \cite{lz} at distance three.
+
+The derivative norm in the fixed-distance formula is the pointwise
+Markov problem \cite[Problem~1.1]{shadrin}, minimized over the
+point of evaluation. For the role of the interior in polynomial
+bounds from equally spaced samples see Rakhmanov \cite[Theorem~1]{rakh}.
+Section~\ref{sec:cost} needs the leading constant for a derivative
+under alternating one-sided constraints.
+
+\input{laws}
+\input{cost}
+\input{disclosure}
+\input{references}
+\end{document}

@@ -1,0 +1,155 @@
+\section{Which energy distributions can a code realize?}\label{sec:laws}
+
+Put \(N=\lfloor 2L/\pi\rfloor\) and \(r=d-1\). Consider probability
+laws \(\mu_0,\mu_1\) on \(0,\ldots,N\), the first on even integers
+and the second on odd integers, satisfying
+\begin{equation}\label{eq:match}
+       \sum_j\mu_0(j)p(j)=\sum_j\mu_1(j)p(j)
+                       \qquad(\deg p\le r).
+\end{equation}
+We call these laws compatible. Write
+\(f_b(t)=\sum_j\mu_b(j)e^{-i\pi jt}\).
+
+\begin{theorem}[Realization]\label{thm:laws}
+Up to a common energy shift and exchange of logical basis vectors,
+the possible compressed evolutions \(V^*e^{-itH}V\) are exactly
+\(\operatorname{diag}(f_0(t),f_1(t))\) for compatible laws. In
+particular
+\begin{equation}\label{eq:collision}
+            P=\max_{b=0,1}\Big(1-\sum_j\mu_b(j)^2\Big).
+\end{equation}
+Every compatible pair can be realized on
+\(N+O(d\log(\mathrm e N/d))\) qubits with only \(N\) active.
+If the moments of order \(d\) differ, the realization has distance
+exactly \(d\).
+\end{theorem}
+
+\begin{proof}
+The two logical basis states have opposite endpoint phases. The
+spectral theorem puts their occupied energies in two disjoint
+residue classes modulo \(2\pi\), separated by \(\pi\).
+Subtract the smallest occupied energy and label its sector zero.
+In units of \(\pi\) we now have precisely the parity restrictions,
+and no charge exceeds \(N\). Disjoint spectra give zero off-diagonal
+entries for every function of \(H\). Each power of the shifted
+generator of degree at most \(r\) is a sum of terms on at most
+\(r\) sites. Detection gives~\eqref{eq:match}.
+
+For any input the leakage is a convex combination of the two sector
+leakages \(1-|f_b(t)|^2\) with weights independent of time.
+Within a sector any two different frequencies differ by a nonzero
+multiple of \(2\pi\). Integration therefore gives~\eqref{eq:collision}.
+
+\paragraph{From charge moments to local marginals.}
+Conversely, assume~\eqref{eq:match}. Necessarily \(N\ge d\),
+since otherwise polynomials of degree at most \(r\) could isolate
+each node. We realize charge \(j\) as Hamming weight on \(N\) bits.
+Under the uniform distribution on weight-\(j\) strings, the expected
+product of any \(k\le r\) distinct bits is
+\[
+            \frac{\binom jk}{\binom Nk}.
+\]
+As a function of \(j\) this has degree \(k\). Hence mixing the
+slices with either law gives the same marginals on every set of
+at most \(r\) bits, by inclusion and exclusion.
+
+We need few strings in each slice. Map a string to the list of its
+squarefree monomials of degrees \(0,\ldots,r\). There are
+\(D=\sum_{k=0}^r\binom Nk\) coordinates and the first is one.
+By Carathéodory's theorem the uniform average on each slice is
+a convex combination of at most \(D\) such vectors from that
+slice. Use the corresponding distribution on each slice instead.
+The resulting string laws \(q_0,q_1\) keep every charge probability
+and all the required marginals.
+
+\paragraph{Removing off-diagonal errors.}
+For each selected string \(z\), take a different orthonormal
+label \(\ket{F_z}\) in a common auxiliary code of distance at
+least \(d\). Parity determines the sector from \(z\). Set
+\[
+        V\ket b=\sum_{z:q_b(z)>0}\sqrt{q_b(z)}\,
+                          \ket z\ket{F_z},
+      \qquad H=\pi\sum_{i=1}^N(\ket1\!\langle1\rvert)_i .
+\]
+Here \((\ket1\!\langle1\rvert)_i\) denotes the one-bit projector on data
+qubit \(i\). The labels are idle. The physical half width is
+\(\pi N/2\), and the compressed evolution has the desired entries.
+For an error of total weight below \(d\), expand it into products
+of a data operator and a label operator on the given support.
+Auxiliary detection makes the label matrix elements scalar times
+\(\delta_{z,z'}\). Thus the logical off-diagonal entries vanish.
+The two diagonal entries agree because the diagonal of the data
+operator depends only on the bits in its support. This proves full
+detection. If the \(d\)th moments differ, \(H^d\) has nonscalar
+compression, so one of its terms on at most \(d\) qubits witnesses
+exact distance.
+
+\paragraph{Space for the labels.}
+There are at most \((N+1)D\) labels. Take
+\(a=\lceil\log_2((N+1)D)\rceil\) and \(s=8(a+d)\).
+A uniformly random isotropic subspace of dimension \(s-a\) in
+the binary symplectic space of dimension \(2s\) defines a stabilizer
+code encoding \(a\) qubits, by choosing commuting lifts of a basis.
+By symplectic transitivity a fixed nonzero Pauli vector belongs to
+its orthogonal complement with probability
+\[
+            \frac{2^{s+a}-1}{2^{2s}-1}<2^{a-s}.
+\]
+There are at most \((3\mathrm e s/d)^d\) nonzero Pauli vectors of
+weight below \(d\), by the binomial sum bound. Their expected count
+in the complement is below one. Indeed \(a/s\le1/8\), and for
+\(0<x=d/s\le1/8\) we have
+\(x\log_2(3\mathrm e/x)\le\log_2(24\mathrm e)/8<7/8\).
+This proves existence. Finally \(D\le(\mathrm e N/r)^r\) gives
+the claimed length.
+\end{proof}
+
+\subsection{First feasibility and the peak}
+The signed masses
+\[
+               2^{1-d}(-1)^j\binom dj,\qquad 0\le j\le d,
+\]
+annihilate degrees below \(d\) by finite differences and have
+nonzero \(d\)th moment. Their two parts give compatible laws for
+every \(N\ge d\), proving the threshold. For \(N=d\) the moment
+matrix has nullity one, so normalization forces this pair.
+Consequently in the first feasible interval
+\[
+ P=1-\frac{\binom{2d}d-D_d}{2^{2d-1}},\qquad
+ D_d=\begin{cases}\binom d{d/2}&d\text{ even},\\0&d\text{ odd}.\end{cases}
+\]
+Indeed the sum and difference of the parity sums of squared
+binomial coefficients are the middle coefficients of
+\((1+x)^{2d}\) and \((1-x^2)^d\), and the smaller parity sum
+controls \(P\).
+
+For any feasible budget the compatible pairs form a compact set,
+so the minimum in~\eqref{eq:collision} exists. Mixing any pair
+whose \(d\)th moments agree with an arbitrarily small fraction of
+the finite-difference pair makes those moments differ. By continuity
+the infimum is unchanged if we require exact distance. This also
+holds for peak leakage \(P_{\max}=\max_{x,t}p_x(t)\), with unit
+inputs and \(0\le t\le1\), since the evolution depends uniformly
+continuously on the laws. For each pair
+\[
+                         P\le P_{\max}\le 2P .
+\]
+For the upper bound expand \(1-|f_b(t)|^2\) as the sum of
+\(\mu_b(i)\mu_b(j)(1-\cos(\pi(i-j)t))\) over \(i\ne j\).
+At \(N=d\) the two functions, up to a common phase, are
+\(\cos^d y\pm i^d\sin^d y\), where \(y=\pi t/2\).
+At \(y=\pi/4\) one vanishes for even \(d\). For odd \(d\)
+both squared moduli have minimum \(2^{1-d}\) there.
+
+\subsection{A distance-three check}
+For \(r=2\) the polynomial \(p(x)=x\) gives \(\kappa_2\ge1\).
+At zero the derivative of any quadratic is half the difference
+of its endpoint values, so \(\kappa_2=1\).
+The Reed--Muller example in Liu and Zhou \cite[(28)--(29)]{lz}
+already gives this leading constant along a subsequence. Indeed
+for \(n=2^k-1\), \(k\ge3\), their logical zero has weight zero
+with probability \(1/(n+1)\) and weight \((n+1)/2\) otherwise.
+The other word complements these weights. Taking \(\pi\) times
+the weight operator gives opposite endpoint signs. For the leakage
+defined here this yields \(P=2n/(n+1)^2\), so \(LP\to\pi\)
+at \(L=\pi n/2\).

@@ -1,0 +1,161 @@
+\section{The cost of balancing two atoms}\label{sec:cost}
+
+Rescale the grid to \(x_j=-1+jh\), where \(h=2/N\).
+Moment agreement is invariant under this affine change. Put
+\(w=rh\). We will prove
+\begin{align}
+ A_d(L)&=h\kappa_r+O_r(h^2) &&(r\text{ fixed},\ h\to0),
+                 \label{eq:fixed}\\
+ A_d(L)&=w\big(1+O(w^{2/3}+1/r)\big)
+                     &&(r\to\infty,\ w\to0).
+                 \label{eq:joint}
+\end{align}
+Since \(Lh=\pi+O(1/L)\), these imply Theorem~\ref{thm:mean}.
+
+\subsection{A lower bound from the two largest atoms}
+Choose a largest atom of each law, at \(u,v\) respectively, and
+let \(e\) be the larger of the two masses left after deleting these
+atoms. Then
+\[
+     |u-v|\ge h,\qquad e\le P,\qquad 2e(1-e)\le P.
+\]
+The first inequality uses parity. For the law with tail mass \(e\),
+its collision probability is at most its largest mass and also at
+most \((1-e)^2+e^2\). Remove mass \(1-e\) at each chosen point.
+The two remaining measures have mass \(e\). Testing their difference
+by any real polynomial \(p\) of degree at most \(r\) and norm at
+most one gives \((1-e)|p(u)-p(v)|\le 2e\), hence
+\begin{equation}\label{eq:test}
+       P\ge(1-e)^2|p(u)-p(v)|.
+\end{equation}
+
+For fixed \(r\) it suffices to consider \(P\le 2\kappa_r h\).
+Using \(p(x)=x\) gives \(|u-v|=O_r(h)\).
+Choose a polynomial maximizing \(|p'(u)|\) in the unit ball.
+Compactness gives existence and a uniform second derivative bound
+at fixed degree. Taylor's theorem in~\eqref{eq:test} yields
+\(P\ge h\kappa_r-O_r(h^2)\).
+
+\paragraph{A test that works near either endpoint.}
+For growing \(r\), we want a derivative of order \(r\) wherever
+the largest atoms lie. Write \(T_r(\cos\theta)=\cos(r\theta)\)
+and let \(\alpha=1-\pi/r>0\). Choose a zero \(z\) of \(T_r\)
+within \(\pi/r\) of \(\alpha u\), possible by the angular spacing
+of the zeros. For every \(0\le a\le\alpha\) the map
+\(x\mapsto z+a(x-u)\) sends the interval into itself. This holds
+at \(a=0\) and \(a=\alpha\) and hence in between.
+The phase difference
+\[
+   r\,|\arccos(z+a(v-u))-\arccos z|
+\]
+starts at zero and reaches at least \(r\alpha|u-v|\) since
+cosine is 1-Lipschitz. Choose \(a\) by continuity so the phase
+difference is \(\min\{r\alpha|u-v|,\pi/2\}\).
+Taking \(p(x)=T_r(z+a(x-u))\) in~\eqref{eq:test} gives
+\begin{equation}\label{eq:phase}
+   P\ge(1-P)^2\sin\big(\min\{r\alpha|u-v|,\pi/2\}\big).
+\end{equation}
+For \(P\le2w\) this gives \(P\ge w(1-O(w+1/r))\).
+Larger costs already satisfy this bound.
+
+\subsection{The dual problem}
+Choose adjacent nodes \(x_i,x_{i+1}\) with \(i\) even. Start with
+unit masses on them and add nonnegative masses \(a_j\) to their
+respective parity classes. Minimize \(\tau=\sum_j a_j\) subject to
+\[
+       \sum_{j=0}^N(-1)^j a_j p(x_j)=p(x_{i+1})-p(x_i)
+                        \qquad (\deg p\le r).
+\]
+The signed binomial vector of order \(N\) annihilates these
+polynomials. Scale it until its absolute weights dominate the two
+unit masses and subtract those masses to obtain a feasible choice.
+The constant constraint gives added mass \(\tau/2\) on each side.
+After normalization each law has an atom of size at least
+\((1+\tau/2)^{-1}\), so
+\[
+              A_d(L)\le1-(1+\tau/2)^{-2}\le\tau .
+\]
+This program minimizes the added mass. The collision objective
+itself is quadratic.
+
+By finite linear programming duality, assigning a multiplier to
+each monomial constraint gives
+\begin{equation}\label{eq:dual}
+  \tau=\max\{p(x_{i+1})-p(x_i):
+     \deg p\le r,\quad (-1)^jp(x_j)\le1\quad(0\le j\le N)\}.
+\end{equation}
+For fixed \(r\), set \(B=\norm p_\infty\). At a point where
+\(|p|=B\) choose a node within \(2h\) whose parity controls that
+sign. Markov's inequality gives \(B\le1+2hr^2B\), hence
+\(B\le1+O_r(h)\). Choose an even left endpoint within \(2h\)
+of a minimizer defining \(\kappa_r\). The pointwise derivative
+norm is continuous by compactness. Taylor expansion about that
+minimizer gives \(\tau\le h\kappa_r+O_r(h^2)\),
+proving~\eqref{eq:fixed}.
+
+\subsection{Controlling the middle without controlling the ends}
+For growing degree the term \(hr^2\) need not be small. Instead
+choose the even left endpoint within \(2h\) of zero. For any
+polynomial feasible in~\eqref{eq:dual} put
+\[
+ m=\lceil r w^{2/3}\rceil,\qquad s=r+2m,\qquad
+ q(x)=(1-x^2)^m p(x),\qquad F(\theta)=q(\cos\theta).
+\]
+The weight preserves the one-sided bounds. It costs \(2m=o(r)\)
+degrees and forces any absolute maximum of \(F\) away from the
+ends of \([0,\pi]\).
+
+Indeed take \(B=\norm F_\infty>0\) and an absolute maximizer
+\(\theta_*\) on that interval. Write \(\delta\) for its distance
+to the nearer endpoint. Both endpoints are zeros of order at
+least \(2m\). The trigonometric Bernstein inequality, iterated
+on a polynomial of degree at most \(s\), gives
+\(\norm{F^{(j)}}_\infty\le s^j B\).
+Taylor expansion from the nearer end gives
+\[
+         B\le\frac{(s\delta)^{2m}}{(2m)!} B,\qquad
+         \delta\ge\frac{2m}{\mathrm e s}.
+\]
+In particular \(1-\cos^2\theta_*\) is at least a constant times
+\((m/s)^2\). The same lower bound, with a smaller constant,
+holds along the segment from \(\cos\theta_*\) to a node \(x_j\)
+of the controlling parity within \(2h\). Indeed
+\(hs^2/m=O(w^{1/3})\) and \(m\ge1\), so \(h=o((m/s)^2)\).
+The derivative of arccosine now gives
+\[
+                |\arccos x_j-\theta_*|=O(hs/m).
+\]
+At the maximum \(F'(\theta_*)=0\). Using the bound on \(F''\)
+and the controlling inequality at \(x_j\) yields
+\[
+         B\le 1+O((hs^2/m)^2) B,\qquad B\le1+O(w^{2/3}).
+\]
+
+On the interval between the chosen adjacent nodes, \(|x|\le3h\).
+There \((1-x^2)^{-m}=1+O(mh^2)\) and its derivative is \(O(mh)\).
+Since \(|q'(x)|\le sB/\sqrt{1-x^2}\) by Bernstein's inequality,
+differentiating \(p(x)=(1-x^2)^{-m}q(x)\) gives
+\[
+   p(x_{i+1})-p(x_i)\le hr\big(1+O(w^{2/3}+1/r)\big).
+\]
+Here \(m/r\le w^{2/3}+1/r\). Taking the maximum proves
+\eqref{eq:joint}, completing the proof of Theorem~\ref{thm:mean}.
+
+\begin{corollary}[Location of the large atoms]
+In the joint limit, if \(P/w\to1\), the two largest atoms, one
+in each law, eventually occupy adjacent charges. Both locations
+on the rescaled grid converge to zero.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:phase} forces \(|u-v|/h\to1\), and this ratio
+is an integer. If \(|u|\ge c>0\) along a subsequence, the entire
+segment from \(z\) to \(z+\alpha(v-u)\) stays at absolute value
+at least \(c/2\) eventually, since \(|z-u|\le2\pi/r\).
+On that segment the absolute derivative of arccosine is at least
+\(1/\sqrt{1-c^2/4}\). Thus the phase argument improves the lower
+bound on \(P/w\) in the limit by this fixed factor, a contradiction.
+\end{proof}
+
+The estimate for the mean locates the two principal energies.
+It leaves open the sharp leading constant for peak leakage and
+the possible gain from varying the generator in time.
