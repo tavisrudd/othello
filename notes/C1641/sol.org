@@ -1,0 +1,230 @@
+#+title: C1641 · Directed check of specialization and extension degrees
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27a7f-b2e3-74e1-acdb-6609de1ee66e
+:ADDED: [2026-12-15 Tue 09:18]
+:END:
+
+For each fixed prime \(\ell\ge7\) the argument gives a finite
+ineffective exceptional set in \(U(\mathbf Q)\). Outside it the
+two divided classes generate a saturated rank-two lattice in
+integral first cohomology and lie in the inverse image of the
+rational finite Selmer space. The exact extension degrees apply
+to this lattice. The original cycles have the same rational span.
+The only normalization needed is a common Betti content. It is
+prime to seven and could have other prime divisors.
+
+This directed check used C1639/{division,joint,degree}.org and
+C1555/cofinite.org in full. The shorter proof below uses
+papers/sym5-fano-family/sym5_fano_family.tex at 7d307ab87,
+especially lines 43–58, 309–326, 479–497, 691–709, 733–777,
+846–901. It requires neither a generic rank upper bound nor
+a calculation at a second coefficient prime.
+
+* A direct argument on the reciprocal open
+:PROPERTIES:
+:ID: org:01a27a7f-b2e2-7325-ae57-ec074c6ec3c4
+:ADDED: [2026-12-15 Tue 09:18]
+:END:
+
+1. The model over z has multiplicative fibres at zero and
+   infinity of widths three and one. At infinity rescale x,y
+   by dividing by \(z^2,z^3\). The new \(c_4\) is a unit and
+   the discriminant has order one since the polynomial degree
+   is eleven. At zero \(c_4\) is a unit and the discriminant
+   has order three. The four unramified preimages therefore
+   give transvections. Over the geometric z-line a preserved
+   elliptic line would lift the j-map to \(X_0(\ell)\), impossible
+   since its degree four is below \(\ell+1\). Indeed a cyclic
+   subgroup defines the lift on the smooth open and properness
+   extends it to the projective line. A transvection and a
+   conjugate fixing a different line generate the two elementary
+   groups. Geometric image is special linear, unchanged by
+   restriction to the étale double cover by perfectness. This
+   argument also works by citing linear monodromy for the root
+   curve and transporting under the degree-three isogeny.
+
+2. Apply the family-class lemma at every \(\ell^n\). On the
+   fifth power over U take the geometric Betti first Leray
+   edge of the direct cycle A in the symmetric summand over
+   \(R=\mathbf Z[1/30]\). Write this class as \(\eta_A\).
+   The fibre degree-six class vanishes by inversion. No
+   differential enters \((1,5)\), so projection on this edge
+   suffices. On fibre cohomology use \((1-[-1]^*)/2\) per
+   factor and the signed permutation average. These operators
+   are defined by pullbacks and the five odd signs give ordinary
+   symmetric tensors. The relative arithmetic edge specializes
+   to the finite reduction of AJ as in the lemma. Continuous
+   passage follows since geometric invariants vanish at every
+   power by central minus identity on the residual module
+   and induction. For cohomology over a field, degree-zero
+   groups at each finite level are finite, which also kills
+   the inverse-limit correction.
+
+3. Compare over the complex numbers at every finite power.
+   Artin comparison respects Leray by truncation, and the
+   proper star pushforwards by duality. Explicitly use the
+   half-difference of two maps from the same smooth marked
+   Fano family, followed on the edge by the projector.
+   This source is connected since \(s^2=z(u)\) is nonsplit
+   even over the geometric function field (simple zeros),
+   and the smooth Fano fibres are connected. Pair against
+   compact supports on the target. Pullback and cup product
+   commute with comparison, so the only possible scalar is
+   the ratio of top compactly supported trace units on source
+   and target, common to both maps and compatible under
+   reduction. This is precisely the argument in
+   papers/sym5-griffiths-exceptional/integral.tex,
+   Proposition prop:comparison (read whole file). Thus
+   geometric restriction of the arithmetic class equals the
+   Betti class up to a unit at every power. Alternatively
+   use the comparison there on the root line before pullback.
+
+4. At seven the determinant \(-3\) on the seed makes the
+   arithmetic reduction of A nonzero. Restriction to geometric
+   cohomology is injective by inflation–restriction at every
+   power since geometric invariants vanish. Hence the Betti
+   class is nonzero mod seven. Its group is finite free over R
+   by the finite graph model and vanishing of residual invariants
+   for every prime of R. The graph also gives scalar extension
+   to \(\mathbf Z_\ell\). Write \(\eta_A=m\eta_0\) with
+   \(\eta_0\) primitive. The relative identity
+   \(\psi_*B=(27/u)^*A\) uses the very same marked family
+   over U, so applies on Leray edges. Since \(\psi_*\) is
+   invertible over R, B has identical content. To identify m
+   with the root-line content, restriction to a smaller open
+   is injective at every finite level, pullback through the
+   double cover splits by half corestriction and the degree
+   three transport is invertible.
+
+5. For \(s=v_\ell(m)>0\) arithmetic reductions modulo
+   \(\ell^s\) vanish by geometric injectivity. The coefficient
+   sequence gives unique integral divides, since there is no
+   residual invariant. Their reductions are geometrically
+   nonzero by exact content. They have opposite deck signs
+   under \(u\mapsto-u\) by the relative cycle identity and
+   uniqueness. Thus they are independent. For \(s=0\) this
+   applies directly. The mod-seven observation alone cannot
+   prove primitivity at another prime.
+
+* The two finite lists of covers
+:PROPERTIES:
+:ID: org:01a27a7f-b2e2-7325-ae57-ec06000f10b3
+:ADDED: [2026-12-15 Tue 09:18]
+:END:
+
+Over the cyclotomic field take symplectic frames. Proper
+specialization yields a rational point there on a proper
+subgroup quotient. A proper subgroup containing an element
+of order \(\ell\) must preserve its fixed line by the elementary
+group argument. The line cover has \(2g-2\ge2\ell-6\).
+All other proper subgroups have order prime to \(\ell\),
+so each inertia acts freely on cosets and gives total bound
+\(2g-2\ge d(2-4/\ell)\) for degree d.
+
+Over the rationals use the \(\ell+1\) directions of the divided
+pair. Each torsor has full geometric translations by absolute
+simplicity and central minus identity killing first cohomology
+of the linear group. On the fifth power the transvection has
+one Jordan block by finite differences of degrees zero through
+five. Augmentation has size seven, so even at seven its order
+is \(\ell\), with at most \(\ell\) fixed affine points. Thus
+\(2g-2\ge-2d+4(d-\ell)(1-1/\ell)>0\) for \(d=\ell^6\).
+Faltings gives cofinite full residual linear image and
+independence. The integral target has no torsion by invariant
+vanishing. Residual independence gives saturation by cancelling
+one prime factor at a time. No simultaneous assertion over
+infinitely many primes follows.
+
+* Finite local condition
+:PROPERTIES:
+:ID: org:01a27a7f-b2e2-7325-ae57-ec05ddff11d6
+:ADDED: [2026-12-15 Tue 09:18]
+:END:
+
+At the coefficient prime use the actual rational projected
+cycle on the smooth generic fifth power X. For support Z of
+codimension at least three, semipurity gives \(H^5_Z=0\).
+With twist three, pull the localization sequence back by the
+fixed supported class in \(\ker(H_Z^6\to H^6)\). Its middle
+representation consists of pairs \((w,t)\) in
+\(H^5(\overline{X\setminus Z})\oplus\mathbf Q_\ell\) with
+boundary \(t[Z]_{\rm supp}\), using the weighted cycle there.
+The boundary agrees with AJ up to sign by compatibility of
+localization with Hochschild–Serre (C1554/open-complement.org,
+degrees shifted to five and six). The smooth-open de Rham
+comparison cited there, then subrepresentations and the
+symmetric quotient, give the de Rham condition. No closure
+under general extensions is needed.
+
+By the Bloch–Kato dimension formula in
+C1554/coefficient-geometry.org lines 117–134 the remaining
+obstruction is crystalline fixed vectors of the dual twist,
+isomorphic to the representation itself. Check after a finite
+extension giving good or split Tate reduction, since period
+invariants inject on restriction. Purity excludes them in the
+first case. In the second, nonzero monodromy on the elliptic
+semistable module sends a quotient lift to a nonzero multiple
+of the Tate generator. As a derivation on the fifth power its
+kernel is the fifth power of that generator. With the twist
+the resulting crystalline line is that of \(\mathbf Q_\ell(3)\)
+and \(\varphi^f=\ell^{-3f}\). This argument uses semistable
+comparison for the Tate curve. Away from \(\ell\) the analogous
+inertia and purity calculation kills invariants and dual-twist
+invariants, hence first cohomology by local duality and Euler
+characteristic. Rational division and restriction preserve
+the finite condition. No integral crystalline assertion is
+needed at bad reduction.
+
+* Sharp degrees without universal torsion specialization
+:PROPERTIES:
+:ID: org:01a27a7f-b2e2-7325-ae57-ec048dda55fe
+:ADDED: [2026-12-15 Tue 09:18]
+:END:
+
+Let \(T=T_{u,\ell}\), \(V=T[1/\ell]\), and \(\Lambda\) be the
+divided lattice. The elliptic image is \(H=\mathrm{GL}_2(\mathbf
+Z_\ell)\) by the congruence lifting argument of joint.org
+lines 145–157 and the cyclotomic determinant. On its infinite
+kernel C the two integral cocycles map onto \(T^2\). Indeed a
+proper residual image is killed by a scalar combination by
+absolute simplicity. That combination would inflate from H,
+impossible by central minus identity. Use compactness and
+Nakayama. This step uses C for the full Tate module.
+
+For any prescribed overlattice choose a basis \(x_1,x_2\)
+of \(\Lambda\) with larger generators \(x_i/\ell^{a_i}\)
+by elementary divisors. Use integral cocycles representing
+these basis classes before division. Their reductions give
+the full affine quotient with translations
+\(W=\bigoplus_i T/\ell^{a_i}\) and linear part H reduced
+modulo \(\ell^{\max a_i}\). If the prescribed classes become
+integral in the rational image over M, their images in
+\(H^1(M,V/T)\) vanish by exactness. On \(C\cap G_M\) all
+coboundaries vanish even if the witnessing points have
+larger order. Hence
+\[
+ \ell^{6(a_1+a_2)}=|W|\mid[C:C\cap G_M]\mid[M:\mathbf Q].
+\]
+The second divisibility uses normality of C. Conversely the
+preimage of the linear complement gives exactly this degree
+and vanishing of both reduced cocycles, hence actual integral
+divisibility. Any strictly larger lattice would violate the
+bound. The full set of integral directions over M is a lattice
+by restriction and corestriction, which bound denominators
+by \([M:\mathbf Q]\) using original saturation. This avoids
+a separate finiteness argument. Over general M distinguish
+divisibility modulo torsion from actual divisibility. Both
+have the same minimum since the exhibited field achieves both.
+
+If retaining the Galois refinement, the proof in degree.org
+works. Use lifts of central minus identity with zero translation
+and of all translations in C. Normality forces translations
+first to vanish and then the action on W to be trivial. The
+action is faithful on the highest level by testing fifth powers
+and the differential stated there. The degree-one case has
+trivial quotient. Hence no enlargement over a subfield of
+a finite solvable Galois extension. These are cohomological
+degrees and give no Chow divisibility statement.
