@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1645
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ab1-55b2-7046-a45b-24db70a14814
+:ADDED: [2026-12-15 Tue 10:12]
+:GROUPS: C1642
+:CARD_PRIORITY: C
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1642 [2026-12-15 Tue 10:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- CARD_PRIORITY (none) → C [2026-12-15 Tue 10:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1645 — Bound the smallest distinguishing allocation context
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ab1-55b2-7046-a45b-24dafe92f04f
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Static branch of [[file:../C1642/plan.org][C1642]], parts A and B. Use the common controls
+immediately. Consult [[file:../C1644/index.org][C1644]] when its comparisons become available.
+No dependency on Ergodis or a running experiment.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ab1-55b2-7046-a45b-24d914e10036
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Own notes/C1645/ and card lifecycle paths only. Deliver a proof or
+an explicit obstruction for two resources, a single boundary state
+and a fixed finite menu catalogue. Record any failure with the legal
+attachments and budgets. No new software or manuscript.
+
+* TODO Bound the smallest distinguishing allocation context
+:PROPERTIES:
+:ID: org:01a27ab1-55b2-7046-a45b-24d8660e548e
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+First verify the all-budget convolution control and the example where
+pooling forgets a resource. Fix the observed output, skip convention,
+tie order and the set of legal extensions. State what a partial
+catalogue still permits. Compare the C980 budget argument directly.
+
+For freely selectable subcatalogues of optional jobs with positive
+integral loads, test deletion of unused families from a distinguishing
+attachment. Seek a tight bound in total budget units. Then require
+prefixes of a fixed list. Can the first useful job be delayed without
+changing the interface? Separate length of a single test from the
+size of a collection of tests identifying all classes.
+
+Spend one pass on a sharper criterion for fixed rewards. Stop before
+adding boundary states if this case is unresolved. Supply C1647 with
+the realizable examples, exact size parameters and one candidate
+lower bound. Give C1642 the proved scope and any lost hypotheses.

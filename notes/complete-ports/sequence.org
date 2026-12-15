@@ -1,0 +1,31 @@
+#+title: Private allocation research · December 15–20
+
+* Use spare capacity around the cubic-threefolds push
+:PROPERTIES:
+:ID: org:01a27ab2-82ec-701d-8c30-a8c3e9b2cc67
+:ADDED: [2026-12-15 Tue 10:14]
+:END:
+Keep [[file:../main/sequence.org][programme priorities]] and the [[file:../cubic-threefolds/sequence.org][cubic-threefolds verification order]]
+intact. Leave their readers, compute windows and author decisions free.
+This is a private, interruptible sequence. Dates are targets. Save
+a precise example or unresolved claim on the owning card before
+returning to cubic work. No public manuscript or release this week.
+
+1. December 15–16. Start [[file:../C1646/index.org][C1646]] with a short event trace.
+   First payoff is identifying a local change invisible to the current
+   optimum but visible at the next withdrawal. If another reader is
+   free, run [[file:../C1644/index.org][C1644]] alongside for the closest prior results.
+2. December 17–18. [[file:../C1645/index.org][C1645]] tests the shortest distinguishing
+   attachment with and without free deletion of jobs. The static
+   and dynamic branches share the [[file:../C1642/plan.org][four controls]] and can proceed
+   independently. With one slot, finish C1646, C1644, then C1645.
+3. December 19. [[file:../C1647/index.org][C1647]] compares what must be retained on
+   the resulting examples. Charge any saved source and log access.
+4. December 20. [[file:../C1642/index.org][C1642]] reconciles the proof and literature
+   branches. Ask an available independent reader to challenge the
+   strongest surviving implication. If work remains, preserve the
+   exact open question and resume there when capacity returns.
+
+For a short week, prioritize the checked event trace and closest
+comparison. Ergodis-private can use its existing controls without
+waiting. Its installation and experimental work have their own order.

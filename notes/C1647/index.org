@@ -1,0 +1,75 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1647
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ab1-563a-7087-8794-5b71c08d513c
+:ADDED: [2026-12-15 Tue 10:12]
+:GROUPS: C1642
+:DEPENDS_ON: C1645 C1646
+:CARD_PRIORITY: C
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1642 [2026-12-15 Tue 10:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- DEPENDS_ON (none) → C1645 C1646 [2026-12-15 Tue 10:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- CARD_PRIORITY (none) → C [2026-12-15 Tue 10:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1647 — Bound the space and update work of exact allocation summaries
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ab1-563a-7087-8794-5b700d99fe31
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Use the completed cases or documented obstructions in [[file:../C1645/index.org][C1645]]
+and [[file:../C1646/index.org][C1646]]. Read part D of [[file:../C1642/plan.org][the plan]]. Distinguish the
+number of observable states from the bits and work to represent one.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ab1-563a-7087-8794-5b6f36bdec8a
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Own notes/C1647/ and card lifecycle paths. Deliver one matched
+upper and lower comparison or an explicit reason they concern
+different models. A negative stops the branch. No code, timing runs,
+new mathematical domains or manuscript.
+
+* TODO Bound the space and update work of exact allocation summaries
+:PROPERTIES:
+:ID: org:01a27ab1-563a-7087-8794-5b6efe74a5aa
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Fix input length in bits, resource counts, score bounds, maximum
+budget, tie conventions and allowed edits. Compare dense tables,
+explicit frontiers and one factored alternative on the same family.
+Start with the powers-of-two example. Explain why having many Pareto
+points alone gives no lower bound on the space of a resumable plan.
+
+Charge read-only source access, retained label assignments, indexes,
+log positions and witness output. Try counting distinguishable label
+assignments that share a profile histogram. Check that the proposed
+distinguishing queries are actually legal. State the comparison again
+when the source remains available. Distinguish storage from the work
+to consult that source. Bound the cost of updates separately from
+returning a full assignment.
+
+Return one conditional decision to C1642. Specify which edits or
+read schedules would make the result useful, where it fails, and
+what a timing experiment still has to measure. Do not derive machine
+performance from the number of classes.

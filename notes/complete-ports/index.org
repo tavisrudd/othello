@@ -24,6 +24,7 @@ completion line from each =c set ID done --note RESULT=.
 
 Use =c --lane complete-ports next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
+- [[file:sequence.org][Private allocation research order and capacity guidance]]
 - Legacy lane handoff and context: [[file:../handoffs/2026-07-17-complete-ports-paper.md][2026-07-17-complete-ports-paper.md]]
 - Frozen legacy queue and archive: [[file:../2026-07-07-codex-task-queue.md][2026-07-07-codex-task-queue.md]], [[file:../2026-07-07-codex-task-queue-archive.md][2026-07-07-codex-task-queue-archive.md]]
 

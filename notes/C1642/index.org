@@ -2,13 +2,22 @@
 :PROPERTIES:
 :CARD_ID:  C1642
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Private research plan requested by Tavis after C1638. Generalize the two recovery papers to composition under shared resource limits.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :ID: org:01a27a94-0c59-7283-97ef-232d17e4eaea
 :ADDED: [2026-12-15 Tue 09:40]
+:DEPENDS_ON: C1644 C1647
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1644 C1647 [2026-12-15 Tue 10:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state TODO → NEXT [2026-12-15 Tue 10:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 #+title: C1642 — Determine the smallest reusable summaries for finite resource allocation
 #+date: 2026-12-15
@@ -22,8 +31,8 @@
 
 Private follow-up to [[file:../C1638/index.org][C1638]]. Which distinctions can a downstream allocation
 actually observe, and which ones can a later edit expose? Read
-[[file:plan.org][the plan and four controls]]. No prerequisite on the independent private
-Ergodis allocation study.
+[[file:plan.org][the plan and four controls]]. This card owns the final synthesis. See
+[[file:../complete-ports/sequence.org][the private work order]]. Ergodis-private proceeds independently.
 
 * Scope and gate
 :PROPERTIES:
@@ -42,7 +51,10 @@ No manuscript, implementation, release or external correspondence.
 :ADDED: [2026-12-15 Tue 09:40]
 :END:
 
-Start with the pooled-budget counterexample and the equal-witness
-withdrawal example. Fix the permitted catalogue in part B before
-searching for a smaller invariant. Record the exact stopping decision
-from the plan and the implications for local updates.
+Collect the comparison from [[file:../C1644/index.org][C1644]], the static and dynamic results
+from [[file:../C1645/index.org][C1645]] and [[file:../C1646/index.org][C1646]], and the space and work comparison
+from [[file:../C1647/index.org][C1647]]. Use the theorem matrix in the plan. Recheck the
+strongest statement against its examples and the nearest earlier
+theorem. Record a proof, precise obstruction or unresolved hypothesis
+for each branch. Recommend further work only where a specific claim
+survives. Keep the private handoff independent of any package release.

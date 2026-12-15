@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1646
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ab1-55f5-741e-9df8-c8a0133bb9bf
+:ADDED: [2026-12-15 Tue 10:12]
+:GROUPS: C1642
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1642 [2026-12-15 Tue 10:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1646 — Characterize when an allocation summary survives edits and replay
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ab1-55f5-741e-9df8-c89f772cc040
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Dynamic branch of [[file:../C1642/plan.org][C1642]], part C and the three observation
+times. This is the first mathematical task when only one slot is free.
+Read [[file:../C1644/index.org][C1644]] for overlap as it becomes available. Keep
+the work independent of the engineering schedule.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ab1-55f5-741e-9df8-c89eed3475b5
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Own notes/C1646/ and card lifecycle paths only. Deliver a finite
+theorem or obstruction, a distinguishing sequence and explicit
+conditions for reconstructing the answer. The first useful output
+is a pencil-and-paper example with expected answers at each read.
+No implementation, shared builds or public edits.
+
+* TODO Characterize when an allocation summary survives edits and replay
+:PROPERTIES:
+:ID: org:01a27ab1-55f5-741e-9df8-c89d8e719687
+:ADDED: [2026-12-15 Tue 10:12]
+:END:
+
+Start from the two unit-load choices. Work out score, used load and
+chosen label before and after swapping scores, lowering the losing
+score, withdrawal and restoration. Include a no-op and a refused edit.
+Identify exactly where stopping numerical propagation is compatible
+with retaining local source changes. Put the small trace in this card
+as soon as it is checked. It can inform Ergodis-private C1707 and
+C1709 without making them wait.
+
+Fix the same initial state family under two edit alphabets. One selects
+a named member, the other a profile with explicit multiplicity. Ask
+which observations factor through counts. Compare equal present answers,
+equal continuations after every jointly legal edit and equal answers at
+specified historical reads. State separately if legality itself is
+observable. Account for the availability of the original log.
+
+Use finite partition refinement as a control. Seek either a direct
+characterization on a structured family or a sharp bound on the first
+distinguishing continuation. Stop after these two alphabets. Give
+C1647 a pair of indistinguishable current states and the information
+a later edit requires. Leave priority to C1644 and synthesis to C1642.
