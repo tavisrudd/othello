@@ -1,0 +1,51 @@
+"""Shared scope for the Pages and release commands. Python 3.11+."""
+import getpass, os, re, subprocess, sys, tomllib
+from pathlib import Path
+from urllib.request import HTTPRedirectHandler, build_opener
+
+papers = Path(__file__).resolve().parents[1]
+root = Path.home() / "src/math-papers"
+owner = "tavisrudd"
+registry = tomllib.loads((papers/"repositories.toml").read_text())
+if registry["destinations"]["github_owner"] != owner or root.is_symlink():
+    raise SystemExit("Unexpected registry owner or checkout root")
+active = {r["name"] for r in registry["repository"] if r["disposition"] == "active"}
+
+def git(name, *args):
+    env = {k:v for k,v in os.environ.items() if not k.startswith(("GIT_", "PAPER_"))}
+    return subprocess.check_output(["git","-C",root/name,*args],env=env,text=True).strip()
+
+def guard(name):
+    p = root/name
+    if (name not in active or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name)
+            or p.is_symlink() or not (p/".git").is_dir() or (p/".git").is_symlink()
+            or Path(git(name,"rev-parse","--show-toplevel")).resolve() != p.resolve()
+            or git(name,"remote","get-url","--all","origin") != f"git@github.com:{owner}/{name}.git"):
+        raise SystemExit(f"Refusing non-paper, missing checkout or wrong origin: {name}")
+
+def select(requested):
+    names = sorted(set(requested) or active)
+    if not names:
+        raise SystemExit("No active papers")
+    for name in names:
+        guard(name)
+    return names
+
+def auth(action, required=True):
+    key = "PAPER_"+action.upper()+"_TOKEN"
+    token = os.environ.get(key)
+    if not token and required:
+        if not sys.stdin.isatty():
+            raise SystemExit("Set "+key+" or run interactively")
+        token = getpass.getpass(f"Fine-grained GitHub token for {action} (hidden): ")
+    if not token and not required:
+        return {}
+    if not token or not re.fullmatch(r"github_pat_[A-Za-z0-9_]+", token):
+        raise SystemExit("Expected a fine-grained personal access token for "+key)
+    return {"Authorization":"Bearer "+token}
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        return None
+
+api_open = build_opener(NoRedirect).open
