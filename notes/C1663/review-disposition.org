@@ -21,3 +21,10 @@ Second reading at 2fe6e7307: accept, subject to one related-work correction and 
 
 The earlier exact solver with 2, 6, 18 and 54 states stays in this directory as an independent check.
 The new solver in the paper has 2, 4, 8 and 16 states and gives the same fractions.
+
+Astra review at 591faea97, with a separate independent referee read: minor revision. All five points applied.
+1. Lower bound restricted to cells of the sampled band. The old wording was false at the top-right corner.
+2. Occupied boxes charged only in strictly lower blocks. The old wording covered incomparable cubes.
+3. Proposition 2.1 shortened. The minimal difference shows that the capped counts differ.
+4. Mechanism sentence added to the abstract and the README.
+5. Tent coefficients written out in the positivity argument.

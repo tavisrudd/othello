@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build and verification](#build-and-verification)
 
-Call a subset of a grid *k*-thin if each member lies above at most *k* others in the componentwise order. We prove that the number of *k*-thin subsets of an R × R grid is exp((1 + o(1)) πR√(k/3)) as k → ∞ with k = o(R²), and give an explicit formula for k = 1. These sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after *k* changes to the data. For scores 0, …, S on a grid of side *n* in fixed dimension d ≥ 2, such a summary needs Θ(nᵈ log(1 + S(k+1)^(1/d)/n)) bits, uniformly in *n*, *S* and k < nᵈ. In the plane the space is asymptotic to (π/(√3 ln 2)) SR√k bits when k → ∞ and S√k/R → 0.
+Call a subset of a grid *k*-thin if each member lies above at most *k* others in the componentwise order. We prove that the number of *k*-thin subsets of an R × R grid is exp((1 + o(1)) πR√(k/3)) as k → ∞ with k = o(R²), and give an explicit formula for k = 1. The constant comes from a weighting of the vertices on the boundary path of the set, matched by a random band whose density decays with depth. These sets are the states that a summary of the grid must distinguish if it is to answer every dominance query after *k* changes to the data. For scores 0, …, S on a grid of side *n* in fixed dimension d ≥ 2, such a summary needs Θ(nᵈ log(1 + S(k+1)^(1/d)/n)) bits, uniformly in *n*, *S* and k < nᵈ. In the plane the space is asymptotic to (π/(√3 ln 2)) SR√k bits when k → ∞ and S√k/R → 0.
 
 ## Build and verification
 

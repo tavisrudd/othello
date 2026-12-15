@@ -32,7 +32,9 @@ Call a subset of a grid \(k\)-thin if each member lies above at most \(k\)
 others in the componentwise order. We prove that the number of \(k\)-thin
 subsets of an \(R\times R\) grid is
 \(\exp\bigl((1+o(1))\,\pi R\sqrt{k/3}\,\bigr)\) as \(k\to\infty\) with
-\(k=o(R^2)\), and give an explicit formula for \(k=1\). These sets are the
+\(k=o(R^2)\), and give an explicit formula for \(k=1\). The constant comes from a weighting of
+the vertices on the boundary path of the set, matched by a random band whose density decays with
+depth. These sets are the
 states that a summary of the grid must distinguish if it is to answer every
 dominance query after \(k\) changes to the data. For scores \(0,\dots,S\) on a
 grid of side \(n\) in fixed dimension \(d\ge2\), such a summary needs
@@ -203,10 +205,7 @@ For \(t\ge1\) let \(A_t=\{a:s(a)\ge t\}\), and let \(M_t\) be the set of members
 of \(A_t\) with at most \(k\) predecessors in \(A_t\). If \(a\in M_t\), then
 \(t\le s(a)\) and \(a\) also belongs to \(M_{s(a)}\), so it is visible. Hence
 \(v(a)\) is the largest \(t\) with \(a\in M_t\), or \(0\) if there is none. So the
-sets \(M_t\) determine \(v\). The converse is proved below through the top table. It is
-not immediate, since \(M_t\) can be smaller than \(\{v\ge t\}\): a visible cell may
-have many predecessors with scores between \(t\) and its own. We use one observation
-throughout:
+sets \(M_t\) determine \(v\). We use one observation throughout:
 \begin{equation}\label{eq:first}
 \text{the first \(\min(k+1,|X|)\) elements of \(X=\{c\in A_t:c\le b\}\), in a
 linear extension, lie in \(M_t\).}
@@ -214,18 +213,10 @@ linear extension, lie in \(M_t\).}
 The same holds with \(c<b\) in place of \(c\le b\), by the same argument: each of these
 elements has at most \(k\) predecessors in \(A_t\).
 
-\emph{Visible part and top table.} By~\eqref{eq:first}, the number of cells
-\(c\le b\) with \(v(c)\ge t\) agrees with the number with \(s(c)\ge t\) after
-both are capped at \(k+1\). So \(v\) determines the capped counts
-\(C_t(b)=\min(k+1,|\{c\le b:s(c)\ge t\}|)\) for all \(b\) and \(t\), which is
-the same information as the top table. Conversely, fix \(a\) and \(t\). Let
-\(e_1,\dots,e_d\) be the coordinate vectors, and put \(C_t=0\) outside the grid.
-If some \(C_t(a-e_i)=k+1\), then \(a\) has more than \(k\) predecessors in
-\(A_t\). Otherwise none of the counts at \(a-\sum_{i\in I}e_i\),
-\(I\ne\varnothing\), is capped, and inclusion and exclusion gives the exact
-number \(p\) of predecessors of \(a\) in \(A_t\). If \(p\le k\), then \(C_t(a)\)
-is exact and equals \(p\) or \(p+1\), the latter when \(a\in A_t\). So the top
-table determines every \(M_t\), and hence \(v\). Together, \(v\) determines every \(M_t\).
+\emph{Equal visible parts imply equal top tables.} The top table of \(s\) is the same
+information as the capped counts \(C_t(b)=\min(k+1,|\{c\le b:s(c)\ge t\}|)\) for all \(b\)
+and \(t\). By~\eqref{eq:first}, the number of cells \(c\le b\) with \(v(c)\ge t\) gives the same
+value after capping at \(k+1\). So \(v\) determines the top table.
 
 \emph{Equal visible parts imply equivalence.} After at most \(k\) updates let
 \(x\ge1\) be the answer at \(b\) for \(s\). If an updated cell at or below \(b\)
@@ -237,7 +228,7 @@ cells, so \(a\) is visible in \(s\),
 and the other function also has score \(x\) at \(a\). By symmetry the answers
 agree.
 
-\emph{Equivalence implies equal visible parts.} If the visible parts of \(s\)
+\emph{Different visible parts are detected.} If the visible parts of \(s\)
 and \(s'\) differ, then \(M_t\ne M'_t\) for some \(t\). Let \(a\) be a minimal
 cell of the symmetric difference, say \(a\in M_t\). Let \(P\) and \(P'\) be the
 sets of predecessors of \(a\) in \(A_t\) and \(A'_t\). Then \(|P|\le k\) and
@@ -245,9 +236,10 @@ sets of predecessors of \(a\) in \(A_t\) and \(A'_t\). Then \(|P|\le k\) and
 below \(a\) are likewise those of \(M_t\), which are the elements of \(P\).
 By~\eqref{eq:first} for \(s'\), at least \(\min(k+1,|P'|)\) elements of \(P'\)
 lie in \(M'_t\), so \(|P'|\le|P|\) and \(P'=P\). Since \(a\notin M'_t\) and
-\(|P'|\le k\), we get \(a\notin A'_t\). Set the scores on \(P\) to \(0\), which
-takes at most \(k\) updates. The query at \(a\) now returns at least \(t\) for
-\(s\) and less than \(t\) for \(s'\).
+\(|P'|\le k\), we get \(a\notin A'_t\). Thus the count \(C_t(a)\) is \(|P|+1\) for \(s\) and
+\(|P|\) for \(s'\), and the top tables differ. The functions are also not \(k\)-equivalent. Set
+the scores on \(P\) to \(0\), which takes at most \(k\) updates. The query at \(a\) now
+returns at least \(t\) for \(s\) and less than \(t\) for \(s'\).
 
 Finally, passing from \(s\) to \(v\) removes scores, so every positive cell of
 \(v\) is visible in \(v\). Conversely a function whose positive cells are all
@@ -306,14 +298,14 @@ cell of the higher one.
 
 For (1) fix a score and a line of blocks in the direction \((1,\dots,1)\). The highest
 block with an occupied cube has at most \(\theta^d\) of them. Choose a cell of the given
-score in it. Each occupied cube in the other blocks of the line supplies a different
+score in it. Each occupied cube in a lower block on the line supplies a different
 predecessor with the same score, so there are at most \(k\) of these cubes. There are at
 most \(dq^{d-1}\) lines, \(q\le2p/\theta\), and \(\theta^d+k\le2\theta^d\).
 
 For (2) follow lines on which the block moves by \((1,\dots,1)\) while the class moves to the
 next lower one. On one line the highest block with an occupied pair has at most
-\(\theta^d\) of them. Choose a cell that realizes one. Each other occupied pair on the line supplies a
-different predecessor with a larger score, so there are at most \(k\). Each line starts
+\(\theta^d\) of them. Choose a cell that realizes one. Each occupied pair in a lower block on the line supplies a
+different predecessor with a larger score, so there are at most \(k\) of these pairs. Each line starts
 at a block with a zero coordinate or at the highest class. So there are at most
 \(dq^{d-1}\ell+q^d\) lines. Since \(\ell\ge1\) we have \(p/\theta\ge\frac12\) and
 \(q\le3p/\theta\), and the number of lines is at most \(\kappa(p/\theta)^d\).
@@ -431,11 +423,14 @@ is at most
  \le\frac1{2\alpha^2}.
 \]
 
-Third, the matrix \((f_{|i-j|})\) is positive semidefinite. Indeed \((f_r)_{r\ge0}\) is convex and decreases to \(0\), and such a
-sequence is a nonnegative combination of the sequences
-\(\max(0,1-r/q)\), \(q\ge1\), and \(q\max(0,1-|i-j|/q)\) is the number of common
-elements of the intervals \(\{i+1,\dots,i+q\}\) and \(\{j+1,\dots,j+q\}\), an inner
-product. So the third term satisfies
+Third, the matrix \((f_{|i-j|})\) is positive semidefinite. Indeed \((f_r)_{r\ge0}\) is convex and tends to \(0\) exponentially, and summation by parts
+gives
+\[
+ f_r=\sum_{q\ge1}q\,(f_{q-1}-2f_q+f_{q+1})\,\max\Bigl(0,1-\frac rq\Bigr)
+\]
+with nonnegative coefficients. The number \(q\max(0,1-|i-j|/q)\) counts the common elements of the
+intervals \(\{i+1,\dots,i+q\}\) and \(\{j+1,\dots,j+q\}\), so it is an inner product of their
+indicator functions. So the third term satisfies
 \[
  -\sum_{i<j}f_{j-i}w_iw_j
  =\frac12f_0\sum_iw_i^2-\frac12\sum_{i,j}f_{|i-j|}w_iw_j
@@ -473,17 +468,17 @@ uniformly in such \(M\), when \(k\) and \(\lambda\) are large.
 
 Put \(Z=\lfloor(M\sqrt k)^{1/2}\rfloor\), so that \(Z/M=o(1)\) and \(\sqrt k/Z=o(1)\).
 Include each cell \((x,y)\) with \(x+y=M-1-z\) and \(0\le z\le Z\) independently with
-probability \(\rho_z=1/(1+\ee^{\mu z})\), and no other cell. At most \(z+1\) cells at
-depth \(z\) lie at or below a given cell, so the expected number of included predecessors is
-at most
+probability \(\rho_z=1/(1+\ee^{\mu z})\), and no other cell. We call these cells the band and
+\(z\) the depth. At most \(z+1\) cells of depth \(z\) lie at or below a given cell of the band, so
+the expected number of included predecessors of that cell is at most
 \[
  \sum_{z\ge0}(z+1)\rho_z=\frac{\pi^2}{12\mu^2}+O\Bigl(\frac1\mu\Bigr)
  \qquad(0<\mu\le1).
 \]
 Choose \(\mu=\pi(12k)^{-1/2}(1+O(k^{-1/3}))\) so that this is at most
-\(k-k^{2/3}\). By Bernstein's inequality, a given cell has more than \(k\)
-included predecessors with probability at most \(\exp(-ck^{1/3})\) for an absolute \(c>0\). There are at
-most \(4k^{3/2}\) cells, so the random set is \(k\)-thin with probability
+\(k-k^{2/3}\). By Bernstein's inequality, a given cell of the band has more than \(k\)
+included predecessors with probability at most \(\exp(-ck^{1/3})\) for an absolute \(c>0\). Only cells of
+the band can be included, and there are at most \(4k^{3/2}\) of them, so the random set is \(k\)-thin with probability
 \(1-\delta\), where \(\delta M^2=o(1)\).
 
 Let \(H(\rho)=-\rho\ln\rho-(1-\rho)\ln(1-\rho)\). Level \(M-1-z\) has \(M-z\)
