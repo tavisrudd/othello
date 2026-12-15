@@ -20,7 +20,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a continuous transversal implementation keep some encoded input close to the code at each instant, even if the input may change? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed. We approximate products of rotated code projectors to show that short physical identities still give nearly scalar products after compression. The exponential scale is optimal. For products of single-qubit gates we determine the exact optimum for each logical Pauli on cubical tori.
+How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. The proof separates the logical actions of gates with appreciable survival by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
 \end{abstract}
 
 \section{How much of the code survives?}
@@ -61,6 +61,61 @@ many physical qubits relative to \(d\). It requires no soundness
 assumption on the checks. At the same instant every input loses at
 least \(1-e^{-cd}\) of its probability from the code.
 
+\subsection{Which changes can a test miss?}
+A continuous path records every intermediate rotation. Suppose instead
+that between two observations we may change all the factors on a set
+of sites at once. How much does the choice of sets matter?
+
+Let \(\mathcal J\) be a family of sets of sites covering all sites.
+An \emph{update} replaces a transversal \(U\) by \(OU\), where the
+transversal \(O\) is supported on a subset of some \(J\in\mathcal J\).
+Only the vertices of the resulting finite sequence enter the minimum
+of \(s\). As before, no tests are actually performed along the sequence.
+
+For a physical Pauli \(P\), let \(S(P)\) be the set of sites it acts
+on nontrivially. Range over Paulis \(\mathcal L_*\) commuting with
+the checks and acting nonscalarly on the code. Put
+\[
+          t=\min_{J\in\mathcal J,\ P\in\mathcal L_*}
+                       |S(P)\setminus J|.
+\]
+Thus \(t\) counts the fewest sites one must add to an allowed set
+to make its erasure uncorrectable. Indeed erasure correction requires
+scalar compression of every operator on the erased set
+\cite[p.~4]{hp}. Expanding in Paulis, the only obstructions are
+members of \(\mathcal L_*\).
+
+\begin{theorem}[Distance outside an update]\label{thm:updates}
+Under the local bounds of Theorem~\ref{thm:distance}, let \(B\) be
+the supremum of minimum survival over finite update sequences with
+exact endpoints of distinct logical actions. For sufficiently large
+\(d\),
+\[
+                         2^{-t}\le B\le e^{-ct},
+\]
+where \(c>0\) and the distance threshold depend only on \(q,w,\Delta\).
+The lower bound holds at every distance with at most \(2t+1\)
+updates. A single update can change the exact logical action if and
+only if \(t=0\).
+\end{theorem}
+
+The upper bound applies to every choice of distinct endpoints.
+The lower bound chooses a logical Pauli. For single-qubit sites
+and all updates of at most \(u\) qubits, \(t=\max\{d-u,0\}\).
+For a budget of \(u\) whole sites the same formula uses the minimum
+site weight of a logical Pauli \cite[(8)--(9)]{jky} in place of \(d\).
+Charging the number of qubits in the chosen sites gives a different
+one-step threshold, \(\min_{P\in\mathcal L_*}\sum_{j\in S(P)}|j|\),
+where \(|j|\) is the size of site \(j\). Pairing each qubit with a
+fresh fixed ancilla doubles this threshold without changing \(d\).
+
+Even with single-qubit sites, size alone can be misleading. On the
+square torus a straight column of horizontal edges supports a logical
+Pauli. A diagonal of equally many horizontal edges leaves all but one
+unit of distance outside it. Section~\ref{sec:finite} proves this
+contrast and gives exact optima for prescribed targets when the
+allowed sets align with logical representatives.
+
 \paragraph{Why closed words help.}
 Even the identity \(UU^*=I\) need not survive compression.
 The product \(A(U)A(U)^*\) instead tests the overlap with the
@@ -76,8 +131,10 @@ code. We work from the right. The factors already replaced produce
 only low-weight errors, and the exact factors still on the left
 contract the error of the next replacement. This estimate lets us
 apply the familiar nested Pauli commutators for exact transversal
-gates along a path that may leave the code. Continuity fixes the
-signs in these commutators.
+gates along a path that may leave the code. The resulting logical actions fall into separated classes.
+Continuity keeps the path in one class. For discrete changes we show
+that even a large update cannot cross the gap if enough sites are
+still needed to support a logical operator.
 
 \subsection{The scale of the bound}
 For an integer \(h\ge1\) put
@@ -133,7 +190,7 @@ Syndrome-resolved gate protocols study the individual branches of
 a transversal rotation, including the zero-syndrome branch
 \cite[(1)]{huang}, \cite{yoshioka}. Our survival refers to that
 branch alone and the bound ranges over all continuous transversal
-paths with the stated endpoints.
+paths and update sequences with the stated endpoints.
 Polynomial approximations of ground-space projectors appear in
 the area-law argument of Arad et al.~\cite[Sec.~4]{aklv}
 and in the circuit lower bounds of Anshu and Nirkhe
@@ -143,6 +200,7 @@ need depends on the input subspace at each step.
 
 \input{relations}
 \input{arrays}
+\input{finite}
 \input{disclosure}
 \input{references}
 \end{document}
