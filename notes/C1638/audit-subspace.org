@@ -277,6 +277,6 @@ DOI only: "Yun" "Generic Hardness of the Multiple Discrete Logarithm Problem" DO
 
 Q24 and Q37 returned explicit empty result messages. Those messages
 differ from the failed direct opens listed in H and Y. Unread portions,
-passages. Unread portions, unindexed versions and different terminology
+unindexed versions and different terminology
 remain open. MathSciNet, zbMATH Open, Google Scholar and citation-graph
 enumeration were NOT COVERED. No negative from a citing set is used.
