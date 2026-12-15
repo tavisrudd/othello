@@ -1,0 +1,80 @@
+#+title: Discrete updates in transversal-survival · directed source check
+#+date: 2026-12-14
+
+* Where the citations belong
+:PROPERTIES:
+:ID: org:01a27779-ad0d-7326-be85-47e94b046e7f
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+At the definition of the distance left outside an update, cite
+Haah and Preskill and the existing =jky= entry together. Keep the
+support calculation in the text. The references establish the two
+underlying conventions. The following deductions explain their use
+in [[file:../C1595/geometry.org][the discrete proof]].
+
+- J. Haah and J. Preskill, /Logical operator tradeoff for local quantum
+  codes/, [[https://arxiv.org/abs/1011.3529v3][arXiv:1011.3529v3]] (2012), p. 4, paragraphs before Lemmas 3
+  and 4. They give the two directions of the erasure criterion for
+  dressed logical operators. Specialize to stabilizer codes. The
+  cleaning and expansion conclusions of those lemmas are unnecessary.
+  For erasure of a union of sites, products \(E_i^* E_j\) of the erasure Kraus
+  operators in the error correction criterion span the matrix algebra
+  on that union. A Pauli there compresses to zero if it anticommutes
+  with a check and to a scalar if it belongs to the stabilizer up to
+  phase. The remaining Paulis witness failure. For each fixed J one
+  therefore needs exactly the minimum outside support to enlarge J to
+  an uncorrectable erasure. Minimize over J only after this step.
+- T. Jochym-O'Connor, A. Kubica and T. J. Yoder,
+  [[https://arxiv.org/abs/1710.07256v1][arXiv:1710.07256v1]], p. 3, (8)–(9). Their partition distance
+  first minimizes occupied parts for one logical Pauli class and
+  then minimizes over nontrivial classes to obtain d↓. For fixed J
+  the same minimizations with site costs zero inside J and one
+  elsewhere give the outside count. The weighting is our observation.
+  For all updates of at most s whole sites one gets (d↓−s)₊ by
+  reserving up to s occupied sites of a minimizing representative.
+  Keep the existing citation of (22) and Theorem 5 for the separate
+  discussion of exact transversal gates.
+
+In the budget corollary distinguish a limit on sites from a limit on
+the sum of their qubit counts. With every subset within the latter
+budget available, the threshold for a single exact logical change is
+the minimum sum of sizes of occupied sites over nontrivial logical
+Paulis. Necessity follows by expanding the exact relative product
+on the updated sites. Sufficiency uses that Pauli as the jump.
+This statement needs no coverage hypothesis. For the constructive
+path bound, coverage permits the individual outside rotations.
+
+After the continuous argument in =relations.tex=, identify the dynamic
+step explicitly. Each term of a degree k test times the relative
+update adds at most wk sites to its allowed set. Scalar compression
+for wk < t allows the interpolation estimate to compare neighbours.
+This yields a restriction on survival at vertices for paths of
+arbitrary finite length. The lower bound chooses a logical endpoint.
+In =sec:arrays= give the fixed nonidentity projective Pauli question
+separately, keeping the physical representative free. State alignment
+for both equality of the supremum and the finite attainment criterion.
+The column and diagonal exhibit the limitation of counting partners.
+
+* Nearby meanings and evidence boundary
+:PROPERTIES:
+:ID: org:01a27779-ad0d-7326-be85-47e8389837d4
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+No additional comparison paragraph is needed. If discussing physical
+loss, Stace, Barrett and Doherty, [[https://arxiv.org/abs/0904.3556v1][arXiv:0904.3556v1]], p. 2, describe
+aggregating checks after loss. Here every vertex is tested on the
+original code and erasure serves only as a support criterion. Avoid
+an unqualified “effective distance”. Chang et al.,
+[[https://arxiv.org/abs/2408.00842v1][arXiv:2408.00842v1]], p. 5, “Noise and the effective distance”,
+define an exponent of the physical error rate in a subthreshold
+logical error law. The outside count has no noise distribution.
+
+Directed partial reads of the four shared-cache PDFs via their text
+extractions. SHA-256 values verified against the four corresponding
+entries in [[file:../C1599/screen.org][the passage register]]. Lines checked include 358–364 and
+390–397 for Haah and Preskill, 304–329, 477–483 and 549–556 for
+=jky=, 224–233 for Stace et al. and 516–527 for Chang et al.
+Placement follows the source structure at 677314951. No priority
+assessment or broader literature search.
