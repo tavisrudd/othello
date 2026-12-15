@@ -45,7 +45,7 @@ def check_pdf(url):
 
 catalogue = '\n'.join((papers/'summary'/f).read_text() for f in ('ABSTRACTS.md','GUIDES.md'))
 pdfs = collections.defaultdict(set)
-for repo, path in re.findall(r'https://github.com/'+re.escape(owner)+r'/([^/]+)/blob/main/([^) ]+\.pdf)\)', catalogue):
+for repo, path in re.findall(r'https://'+re.escape(owner)+r'\.github\.io/([^/]+)/([^) ]+\.pdf)\)', catalogue):
     pdfs[repo].add(path)
 
 # Use the public list for discovery. A missing or private repo cannot be selected.

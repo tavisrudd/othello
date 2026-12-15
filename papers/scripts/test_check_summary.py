@@ -13,14 +13,15 @@ class PortfolioTest(unittest.TestCase):
         root = Path(tmp.name)
         self.sources = {"two-papers": root}
         repo = "https://github.com/tavisrudd/two-papers"
+        site = "https://tavisrudd.github.io/two-papers"
         doi = "[DOI](https://doi.org/10.5281/zenodo.11) [first release 2026-01-01](https://doi.org/10.5281/zenodo.12)"
         (root / "README.md").write_text(doi)
         for name in ("one", "two"):
             (root / (name + ".pdf")).touch()
         nav = "[Area](#area)\n\n## Area\n"
-        self.readme = f"""2 preprints including companions · 1 areas
+        self.readme = f"""2 preprints including companions · 1 exact Rust solver
 {nav}
-| **One** | [PDF]({repo}/blob/main/one.pdf) [companion]({repo}/blob/main/two.pdf) [repo]({repo}) {doi} [abstract](ABSTRACTS.md#one) |
+| **One** | [PDF]({site}/one.pdf) [companion]({site}/two.pdf) [repo]({repo}) {doi} [abstract](ABSTRACTS.md#one) |
 ```mermaid
 flowchart LR
   subgraph A["Area"]
@@ -32,7 +33,7 @@ flowchart LR
 ```
 """
         self.abstracts = nav + "".join(
-            f"{prefix} {name}\n[PDF]({repo}/blob/main/{name.lower()}.pdf) [repo]({repo}) {doi}\n> **Abstract.** Text\n"
+            f"{prefix} {name}\n[PDF]({site}/{name.lower()}.pdf) [repo]({repo}) {doi}\n> **Abstract.** Text\n"
             for prefix, name in [("###", "One"), ("####", "Two")]
         )
 
@@ -55,7 +56,7 @@ flowchart LR
         folder.mkdir()
         (folder / "guide.pdf").touch()
         summary = root / "summary"
-        repo = "https://github.com/tavisrudd/two-papers/blob/main/"
+        repo = "https://tavisrudd.github.io/two-papers/"
         row = f"[Guide]({repo}visual_proof/guide.pdf) · [Paper]({repo}one.pdf)\n"
         self.assertEqual(list(guide_errors(row, summary, self.sources)), [])
         for bad in ("", row * 2, row.replace("one.pdf", "missing.pdf")):

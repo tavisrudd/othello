@@ -20,7 +20,7 @@ import sys
 import tomllib
 
 PAPERS = Path(__file__).resolve().parents[1]
-PDF = re.compile(r"\[(?:PDF|companion)\]\(https://github.com/tavisrudd/([^/]+)/blob/main/([^)]+\.pdf)\)")
+PDF = re.compile(r"\[(?:PDF|companion)\]\(https://tavisrudd\.github\.io/([^/]+)/([^)]+\.pdf)\)")
 DOI = re.compile(r"https://doi\.org/(10\.5281/zenodo\.\d+)")
 DATE = re.compile(r"(?:Originally published |First public deposit |first release )(\d{4}-\d\d-\d\d)")
 
@@ -78,7 +78,7 @@ def guide_header(index, total):
 
 def guide_errors(index, summary, sources):
     """Check coverage against the actual guide PDFs and their paired manuscripts."""
-    roots = {f"https://github.com/tavisrudd/{repo}/blob/main/": root
+    roots = {f"https://tavisrudd.github.io/{repo}/": root
              for repo, root in sources.items()}
     expected = {prefix + path.relative_to(root).as_posix(): prefix
                 for prefix, root in roots.items() for path in root.glob("visual_proof/**/*.pdf")}
