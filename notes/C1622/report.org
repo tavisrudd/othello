@@ -17,10 +17,11 @@ release review, literature priority claim or computational assumptions.
    for a uniform bound of the proposed kind.
 2. For every \(L\ge d\ge3\) there is a CSS code with exactly two logical
    qubits, single-qubit sites, \(w\le8,\Delta\le5\), distance \(d\) and a
-   logical Pauli with singleton-update cost \(t_P=L-1\). One fixed
-   encoded input has survival at least \(2^{-2d-1}\) throughout a
-   singleton sequence and throughout a continuous path realizing that
-   Pauli. Thus the paper's upper exponent is sharp in order on these
+   logical Pauli with singleton-update cost \(t_P=L-1\). A fixed
+   two-dimensional subspace carrying the target qubit has survival
+   at least \(2^{-2d}\) throughout a singleton sequence and throughout
+   a continuous path realizing that Pauli. Thus the paper's upper
+   exponent is sharp in order on these
    examples, even for an unbounded ratio \(L/d\).
 3. For exactly one logical qubit the paper's best-input survival obeys
    \(2^{-t_P}\le S_{\mathcal J}(P)\le \exp(-c t_P)\) for all \(d>qw\),
@@ -185,6 +186,79 @@ phase. Hence changing factors one at a time stays uniformly close
 in projective norm for a sufficiently fine mesh at fixed blocklength.
 For a fixed input the two suprema coincide, by the same proof without
 mixing. No attainment statement follows from the mesh limit.
+
+** Stronger fixed-input result, including orthogonal endpoints
+:PROPERTIES:
+:ID: org:01a277b9-079f-76df-b436-549841ed2001
+:ADDED: [2026-12-14 Mon 20:22]
+:END:
+
+One can keep an arbitrary logical state on the target, fixing only
+the control in its logical \(+\) state. The same paths work for all
+these inputs, including with an external reference. This rules out
+an explanation based on choosing an eigenvector of the target. We
+give the stronger estimate with a specified continuous interpolation.
+
+Use the logical basis indexed by the control row \(Z\) bit \(z\)
+and the target column \(X\) eigenvalue \(x=\pm1\) in the original
+code. The encoded physical observables are products of \(Z_a\) and
+\(Z_b\) respectively. All first-sweep phases commute with them.
+Every compression is therefore diagonal in this basis. Write
+\(K_0=\operatorname{rowspan}H_X\), exactly the subspace of \(K\)
+with even horizontal parity on one, hence every, row. In the \(z=0\)
+branch the control state is \(|K_0\rangle\).
+
+For each completed prefix \(B\), if \(u\in K_0\) and \(D_Bu\in K\),
+then \(D_Bu\in K_0\). Indeed either \(B\) misses the last row or
+it contains the whole bottom row. In both cases one row of \(D_Bu\)
+has even parity. Therefore the diagonal amplitude on either \(x\)
+branch at \(z=0\) is
+\[
+    p_B=\Pr_{u\in K_0}[D_Bu\in K]\ge 2^{1-d}.
+\]
+For the inequality, when fewer than \(d\) plaquettes are split the
+rank is at most \(d-1\). If exactly \(d\) are split, the bottom row
+has been completed and no top horizontal edge has been visited.
+The sum of all syndrome bits is the sum of the two boundary row
+parities, hence zero on \(D_B K_0\). This gives one dependence
+among the \(d\) possible nonzero rows.
+
+Implement each \(S\) by \(S(t)=\operatorname{diag}(1,e^{it})\)
+for \(0\le t\le\pi/2\), reversing the sign for the adjoint. On the
+first gate, or backwards from the next completed prefix on the last
+gate, the amplitude has modulus at least the corresponding \(p_B\)
+times \(\cos(t/2)\). The diagonal prefix acts by real signs, so the
+other term after removing a common phase is imaginary.
+
+For the middle gate let \(D,D'\) denote the completed physical prefixes
+before and after the current triple, corresponding to \(B,B'=B\cup\{e\}\).
+Take expectations on either encoded basis vector with \(z=0\).
+Write \(R_j=\langle D\,1_{b=j}\rangle\),
+\(T_j=\langle D'\,1_{b=j}\rangle\) for the target bit at the triple.
+Then \(R_0=T_0\) since the two signs agree at \(b=0\).
+Also \(R_1,T_1\ge0\). To see this, \(|\langle D Z_b\rangle|\le p_B\).
+Undoing the encoding changes \(Z_b\) to the target \(X_e\). Nonzero
+contributions require \(D_Bu+e\in K\), writing \(e\) also for its
+unit vector. This affine condition on \(K_0\) has either no solutions
+or the same number as the homogeneous condition defining \(p_B\).
+Each contribution has modulus at most one. The same proof applies
+to \(D'\). Now \(1_{b=1}=(I-Z_b)/2\) gives the claimed signs.
+
+Using \(D'=(-1)^{ab}D\) on the triple code,
+\[
+ \sqrt 2\,\Re\big(e^{-i\pi/4}\langle S_a S_b(t) D\rangle\big)
+    = R_0+R_1\cos t+T_1\sin t
+    \ge \min(p_B,p_{B'}).
+\]
+The inequality uses \(\cos t+\sin t\ge1\). Thus the \(z=0\)
+subspace has survival at least \(2^{1-2d}\) at every instant of
+the first sweep. On the second sweep the exact full CNOT preserves
+both \(z\) subspaces and \(F\) exchanges them, so the same lower
+bound holds on \(z=1\). At each time the two control sectors still
+have orthogonal compressed images. Fixing the control in logical
+\(+\) puts half the squared norm in each, giving at least \(2^{-2d}\)
+uniformly on the entire target qubit. Taking the target initially
+in logical zero gives orthogonal initial and final codewords.
 
 * A uniform bound for the least surviving input
 :PROPERTIES:
@@ -483,7 +557,9 @@ the discrete obstruction survives interpolation.
 
 1. Settled. A CSS pair uses one logical direction as the control for
    a sweep. Two sweeps give an unconditional long Pauli while a
-   common codeword survives on both. The singular vertex identified
+   common two-dimensional subspace survives on both. The explicit
+   interpolation protects arbitrary target inputs, including one
+   sent to an orthogonal codeword. The singular vertex identified
    above explains why even the fixed-input condition loses the long
    exponent. The cylinder and the one-qubit proof give the exact
    minimum number of logical qubits for this asymptotic failure.
