@@ -52,7 +52,9 @@ we will recover most of the missing \(w\beta\).
 The primes failing the test account for a fraction \(O(1/p)\)
 of the candidates. At such primes the rank estimate below will
 cost a fraction at most \(D/p\) per prime, apart from a restriction
-on the range of primes used.
+on the range of primes used. In the trace-two example both roots
+are one, so \(d(q)=2\) and the rank estimate retains the factor
+\(1-2/p\).
 
 \subsection{Counting nonzero evaluations by rank}
 
@@ -67,6 +69,8 @@ At \(r\in R\) vary the exponent \(y_r\in\F_p^\times\).
 Write \(\theta\) for the product of all these local characters,
 including the reserved one.
 
+For the evaluations enlarge \(\calO\) to contain \(\mu_{p^m}\),
+keeping the original unramified coefficient field for conjugation.
 For the moment allow \(y_r=0\) as well. At level
 \(U=R\cup S\cup\{r_0\}\) form \(\prod_i A_{i,U}\) and evaluate
 at the prescribed characters outside \(R\). The result is an
