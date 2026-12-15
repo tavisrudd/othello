@@ -1,0 +1,52 @@
+#+title: C1554 · Disposition of the cold read of the combined implication
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27835-f6d1-7333-89d9-4a5fe26d20fd
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+Fresh Astra, independent of the drafting discussion and earlier
+reports. [[file:2026-12-14-astra-combined.org][Journal-style mathematical report]] on the ten =06a=
+through =06c= TeX files in =sym5-fano-selmer= and five
+supplements at =c08a696d3188fb2e27bf4568aba6ec9c18ce5674=.
+The packet used the mathematical referee role and required
+the inferred reader, question, result, mechanism and scope,
+then contribution, significance, correctness, exposition,
+major and minor comments, locators and a reasoned recommendation.
+The PDF and references supplied context. No calibration.
+The extract of each supplement omitted review history and
+closing commentary. The role treated the supplements as
+alternatives at their use sites under (D), independently of (P).
+
+- Manifest SHA-256 =f7b59eed61643b2d5c59cd08e8f2ba4ad708cfa61bd14806240a4498dab932f1=.
+- Report before repository heading IDs
+  =edea1e3cec4b1437be4f4cca468aa87cdfbb50947f6e796fe51764f1e7f30923=.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27835-f6d1-7333-89d9-4a5e024cb665
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+The reader found no required change under (D).
+I accept the two optional preferences as private review guidance.
+
+1. [[file:classification-chain.org][The split-place argument]] already uses Mok to force
+   simplicity immediately. Keep the inert places for their
+   prescribed local data.
+2. [[file:rank-six-intersections.org][The intersection calculation]] identifies arXiv:1912.11942v3
+   and the clean intersections. Use those locators for the
+   calculation. The errors observed there carry no inference
+   about other editions.
+
+The three other supplements were [[file:weighted-transfer.org][the weighted identity]],
+[[file:pel-shift.org][the PEL product]] and [[file:ordinary-frobenius.org][the split polynomial]]. Neither the
+[[file:coefficient-geometry.org][coefficient-place alternative]] nor the
+[[file:extreme-projector.org][extreme projector]] was in the packet. This review does
+not cover later changes, the independent numerical inputs,
+the whole manuscript or an unconditional claim. It does not
+authorize any change to the frozen release. The source
+checks are partial and the mathematical imports in the
+report remain imports.

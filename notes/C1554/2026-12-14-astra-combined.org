@@ -1,0 +1,468 @@
+#+TITLE: Mathematical referee report on direct central vanishing in sym5-fano-selmer
+#+DATE: 2026-12-14
+
+* Scope and first reading
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-77975f48c36c
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+Private cold reading of the argument in §§6.4–6.8 at
+=c08a696d3188fb2e27bf4568aba6ec9c18ce5674= with the five mathematical
+supplements. The question concerns the combined argument under (D).
+There was no charter or calibration.
+
+1. I infer from the title and abstract a primary reader in arithmetic
+   geometry interested in algebraic cycles and Bloch–Kato, with specialists
+   in unitary automorphic forms and integral cohomology needed to evaluate
+   the second half of the argument.
+2. The abstract identifies the main algebraic result, a basis of the
+   seven-adic Selmer lattice for the symmetric fifth power of 176c2,
+   and the analytic question. Can one force the predicted double zero
+   from geometry once a positive second derivative is known?
+3. Theorem 1.2 states the conditional equality at the rational centre.
+   Its next paragraph identifies the contribution under review. Over
+   \(F=\mathbf Q(\sqrt3,\sqrt{-11})\), a nonzero 29-adic cycle class
+   should contradict a nonzero central value. The latter supplies a
+   definite period. A class pulled back along the diagonal should detect
+   a nonzero local pairing at precisely one place, violating reciprocity.
+4. The abstract separates the specialization at 71, the two conditional
+   arguments, and the three twists needed for descent. Theorem 1.2 and
+   Table 1 separate analytic estimates from the vanishing argument.
+   I assess the route through the period and its mathematical supplements.
+   The seven-adic descent, numerical certificates, twist isolation, and
+   Peng's alternative proof lie outside this assessment.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-77968fdab569
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+Under the inputs stated in (D), the proposed deduction of
+\(L(\operatorname{Sym}^5 E/F,3)=0\) is convincing. I found no
+missing mathematical implication in the combined argument. In
+particular I did not need Peng's Hypothesis 3.2.3, its almost-cuspidal
+extension, or a fixed-prime integral level-raising isomorphism.
+
+The argument has two unusually effective restrictions of scope.
+The comparison in even rank needs the multiplicity space of a single
+finite part at a time. A containment of *sets* of roots then suffices
+because one can use Hodge numbers, the discriminant and the residual
+image. In odd rank one only needs an invariant functional obtained
+from a specific definite type. This makes it possible to test the
+singular class on the even variety alone. A bound on the loss under
+specialization then suffices because the auxiliary place can vary
+with the desired precision.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-779533c875e9
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+The most interesting contribution for specialists is the passage
+from a period to one integral coordinate of a global class. An
+argument at a density-one set of coefficient primes would leave
+the prime detecting the cycle undecided. Here the coefficient prime
+stays at 29 and the three losses are fixed before the moving-prime
+choice. The reconstruction lemma and the split ordinary correspondence
+argument also deserve attention separately. The former has explicit
+image and weight hypotheses. The latter uses a one-dimensional
+divisible group and a definite second real place. Neither gives a
+general comparison theorem for unitary Shimura varieties.
+
+The text credits Peng for the seesaw and LTXZZ for the geometric
+reciprocity calculation. The new use of these inputs is distinguished
+from their theorem statements. I did not perform a priority search.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-7794d3af4261
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+** Starting class and the period
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-77932901b197
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+- §6.4, especially lines 60–67 and 119–149. The contraction leaves
+  just the monomial with two copies of the \(q\)-line. The four
+  nonzero placements contributing to the remaining fixed coordinate
+  sum to \((1-q)^2\) before division by ten. This gives 26 modulo
+  29. The two stated logs give 8 after the stated signed multiplier.
+  As a separate check on the elliptic group law, for \(P=(20,32)\)
+  I obtain \(2P=(56,20),4P=(51,23),8P=(65,12),16P=(40,18)\),
+  then \(24P=(5,2),28P=(20,-32)\) modulo 71. The point has order 29.
+  The determinant at 5 is a unit at 29, so the passage from global
+  integral to rational cohomology is valid despite zero rational
+  localization at 71. Restriction to \(F\) costs a factor four.
+  The unramified model at 29 and the relative projector put the
+  projected cycle in the domain of Nizioł 3.2. I took the earlier
+  cycle construction, the tensor identity and the enumerated
+  fixed-line data as inputs. This packet does not permit an
+  independent replay of those computations.
+- §6.6, lines 29–203. The trivial even splittings and sign of the
+  real additive character give the stated vacuum types. The exponent
+  \(s+3\) uses the absolute value over the CM field. At zero the
+  potentially troublesome denominator with argument one is the
+  quadratic \(L\)-value. Li §2.4 has precisely this parity.
+  The finite open-chart choice makes the exceptional integrals
+  volumes. At the real places the compact-invariant wedge estimate
+  gives a bound towards the axis and the discrete-series square
+  supplies domination. The auxiliary dimension eight meets the
+  unfolding range with Witt index zero. The decomposition, the
+  vanishing on incoherent summands and the anisotropic equal-rank
+  formula are separate uses of GQT 5.1–2, 6.1, 6.3 and 7.1.
+  Thus nonvanishing precedes the choice of a coherent target.
+- §6.6, lines 205–376. The \(13\)-power characters separate the
+  six wild lines after reduction. The square of the lift inverting
+  the character has value one by odd order. The order-seven twist
+  preserves the conjugate sign and supplies the scalar needed
+  later. Changing the Frobenius lift adds the trace of the first-unit
+  coordinate, so the second lift can have coordinate one. The
+  six resulting roots avoid the base residue field, since
+  \(13\nmid28\). The equal-rank singleton at these places, the
+  omission of \(\mu\) from \(B\otimes\mu\), and temperedness are
+  precisely the features used in Gan–Ichino 4.1 and 4.4(i).
+  The reverse oscillator is consistent with Ichino §2.2.
+  A single Jordan block of size one imposes no gap or alternation
+  condition in Mœglin–Renard §3.5. At the split place the last
+  changed row of an element of the stabilizer really does move the
+  indicated column character. The orbit average therefore supplies
+  the finite cuspidal type.
+- Lemma =lem:spherical-globalization-29=. The two evaluation
+  arguments work on the finite spans of the coordinates of a tensor.
+  Weak approximation uses both real places. The outside Schwartz
+  choices restrict the sum to a fixed lattice before taking a
+  limit. The compact induction at either inert place kills every
+  proper constant term. The split supercuspidal place forces a
+  simple generic global parameter under the specified-place
+  classification, as explained especially well in
+  =classification-chain.org=, lines 19–59. Weak transfer alone
+  would lack that implication. The conjugations in the seesaw
+  put the six-block on the intended side. The split unramified
+  comparison and the isobaric degree-one theorem are applicable
+  for the quadratic extension. At the place over 29 the spherical
+  Rankin integral has zero determinant exponent and nonzero value
+  by temperedness. This gives the fixed test before raising.
+
+** Classification and the weighted identity
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-77924057b670
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+The pure-inner argument in =classification-chain.org=, lines 61–120,
+uses a genuine distinction. Global conjugate self-duality does not
+force every local summand to be self-dual. The reduction in Chen–Zou
+§6.2, equation (6.3), and Lemma 6.8 explicitly treats paired summands.
+For a pair of multiplicity \(m\) the relevant centralizer is
+\({\rm GL}_m\). Its sign is invisible in the component group.
+The rank-six comparison at the moving place is made on the original
+definite form with Witt index three. The argument never needs a
+spherical member on the other even form.
+
+I checked the change of characteristic in =weighted-transfer.org=
+as an argument conditional on HD 17.9 in equal characteristic.
+
+1. The recursion in HD 16.5 requires the trivial datum on the Levi.
+   In the regular fibre the existential condition on \(X\) is
+   important. If two presentations give the same \(X\), geometric
+   conjugacy in \(M\) followed by the centralizer argument forces
+   the rational conjugator into \(M(K)\). Thus each rational orbit
+   is integrated once. All the Iwasawa vectors translate together.
+2. With the stated measure on the centralizer the orbit determinant
+   is \(|D_H|\) and the transverse determinant is \(|\det dj_b|\).
+   The Jacobian quotient on a split Cartan gives
+   \(|\det dj_b|^2=|D_H/D_M|\). This leaves the same multiplier
+   \(|D_M|^{1/2}\) in the recursion and across the paired groups.
+   I find the placement of \(V_H\) correct for ambient hyperspecial
+   volume one and the compatible centralizer measures of HD 17.7.
+3. Changing the cyclic generator precomposes both pinned actions.
+   The weight polynomial in the differences of the Iwasawa vectors,
+   the minor charts with bounded fibres and the lists with
+   repetitions suffice to integrate without a definable rational
+   conjugator. CGH 4.3.1 applies to ordinary integrable specializations.
+   Clearing volumes and applying CHL 2.7.2 to the resulting function
+   gives the claimed equal-residue-field transfer. In the last
+   calculation the transported real measure scales by
+   \(|k|_\infty^{-e}\). The index in HD 17.9 scales by
+   \(|k|_\infty^e\) under its relative-index convention.
+   The rank bound in that paragraph is restricted to the specified
+   semisimple simply connected setting.
+
+This supports a route to the required large-residue-characteristic
+identity. The global stabilization step and the upstream classification
+theorems remain imports. I checked the reduction as described by
+Atobe et al. §0.4 and did not independently verify the full text of
+Waldspurger's weighted Theorem 3.8 or the proofs of HD 16.6 and 17.9.
+
+** Concentration and comparison
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-7791fa0846cc
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+- §6.7, lines 186–245, and =pel-shift.org=. The product using
+  \(D=\mathbf Q(\sqrt{-33})\) is literal. Division by the second
+  coordinate inverts \((g,t)\mapsto(tg,t)\), and the weight-one
+  map on the first factor has the stated block dimensions. Constants
+  on the torus give an injection even when its cardinality is
+  divisible by 29. Compactness, split groups of sizes \(n,n,1\),
+  and distinct roots in each block at \(P\equiv1\pmod {29}\) fit
+  Hamann–Lee 1.8, 1.15 and 5.2. For the alternative via Koshikawa
+  1.4 the rational multiplier of a proposed identification is a
+  positive rational finite unit, hence one. This proves the
+  component assertion over the complex numbers, all that is
+  required there. The lower bound descends by Cartan–Leray,
+  with the upper bound by duality at the adjoint character.
+  The original Yang–Zhu argument has \(P>2\) and Coxeter numbers
+  at most seven. A test element at only one of the two factors
+  would be insufficient. The stipulated paired inert prescriptions
+  provide both in odd rank.
+- §6.7, lines 247–433. The split residual test excludes Arthur
+  strings before using the generic formula. The auxiliary
+  \(\mu^{N-b}\) corrects parity for a block of degree \(b\),
+  and its removal contributes exactly the missing norm power.
+  The odd singleton after twisting is trivial. The half twist
+  in DvHKZ II 5.5.7–10 is essential. Shrinking away from the
+  split prime, connected centre, semisimple characteristic-zero
+  Hecke action and a common choice of square root cover the
+  relevant restrictions. Twisting by finite torus characters of
+  growing order resolves the orientation because the unwanted
+  choice forces \(b^2\) into a fixed finite set of ratios.
+- =ordinary-frobenius.org= gives a convincing alternative proof
+  of precisely the required containment. In the product model the
+  extra torus translation exchanges the two complementary kernel
+  dimensions in the polarization pair. The connected part of a
+  subgroup lies in a one-dimensional formal group, with at most
+  one ideal of each colength. This bounds the fibres even off the
+  ordinary locus. Spreading the separated marked data precedes
+  varying the prime. At a generic ordinary source the counts
+  \(P^i\) and \(1\) follow from reduction with a one-dimensional
+  kernel and the ranks of the henselian summands. Counting reduced
+  points would give the wrong coefficients. The proposed adjacent
+  paths have the same composite kernel, including its annihilator
+  at level \(P^2\), and the same multiplier and away level. Finiteness
+  precludes further top-dimensional cycles over the complement.
+  Postcomposition inserts pullback, giving geometric Frobenius.
+  On the constant torus factor the minuscule exponent becomes
+  \(i(n-1)/2\), as required. Only one fixed level per finite
+  part is necessary.
+- =lem:spectral-reconstruction= is valid without assuming
+  semisimplicity of the cohomology. The virtual discriminant is
+  nonzero after Hodge grading on every open subgroup. This
+  eliminates repeated constituents of the restriction of the
+  irreducible transfer. Its permutation kernel has index prime
+  to \(\ell\), so restriction remains irreducible. The trace
+  pairing on one coset now gives a full matrix algebra
+  isomorphism. The possible character has prime-to-\(\ell\)
+  order, and the two determinant tests eliminate it. In
+  particular the nonsquare case uses a proper interval in a
+  cyclic group of order \(\ell+1\).
+- §6.7, lines 435–575. Changing the negative coordinate flips two
+  labels in even rank. For the odd comparison only the middle
+  slot leaves the six-block label unchanged relative to the
+  compact member. Atobe A.4 gives these signs. At the moving
+  prime the six-block involution is connected and the scale
+  ambiguity is harmless in even block dimension. The extreme
+  exterior weight occurs once, giving the required Hodge
+  multiplicities. The order-seven scalar together with a
+  commutator without eigenvalue one rules out the scalar choice
+  for the odd character. The seven translates of any remaining
+  nontrivial value cannot fit in dimension six. This identifies
+  the exact rational type used by the functional.
+
+** Integral reciprocity
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-77903c0086da
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+1. In =lem:trace-lattice= the residual trace Gram matrix is
+   invertible. Lifting one idempotent gives a split matrix
+   algebra over the local base. The factorization of \(A\)
+   uses its torsion-freeness over the coefficient DVR, with
+   no flatness requirement on \(U\) over the Hecke ring.
+   In =lem:fixed-annihilator= the conjugated alternating
+   polarization gives the symmetric form needed for adjoint
+   descent, including the sign on scalars. The 36 projectors
+   span by two Vandermonde tests, meeting Newton–Thorne 2.27
+   and 5.2. Killing the moving inertia before taking a limit
+   fixes the ramification set. This makes the finite cocycle
+   sets genuinely finite. The trace variation detects a
+   non-coboundary. Breuil Proposition 6 applies over the
+   unramified completion with width five. Away from 29,
+   the single Jordan block at split multiplicative reduction
+   gives precisely the centralizer powers in the argument.
+   The length estimate and adjugate identity then produce a
+   uniform cost even if the period character fails to factor
+   through the raised Hecke image.
+2. §6.8, common-place argument. The joint semisimple image has
+   reductive Lie algebra, and the determinant on the irreducible
+   elliptic summand gives a central direction with nonzero
+   scalar action. Inflation–restriction therefore forces the
+   cocycle on the kernel to span. The unsquared sign on the
+   fixed line really is positive. For instance the two elliptic
+   roots are \(5,20\) modulo 29 and the six
+   roots of the twisted symmetric fifth at the rational prime
+   are \(13\cdot4^j\), \(0\le j\le5\).
+   The last is one and none is minus one. Projection after
+   squaring doubles the translated value. The valuation \(c\)
+   is fixed before Chebotarev is used at growing precision.
+3. =lem:vertex-scalar= and =rank-six-intersections.org=. The two
+   corrections to LTXZZ v3 are necessary. The count of maximal
+   isotropic planes in dimension \(2d\) has second factor
+   \(1+p^3\). The Lie insertion uses the rank \(d-1\) excess
+   class because the intersection has dimension \(d=3-j\)
+   and a line class is inserted. At \(j=2\) the result is
+   \(-p\), whereas using \(c_2\) would give zero. I checked
+   the dimensions and the surjectivity of the differential
+   on the flag locus, the Chern roots and the interpolation
+   sign. For \(d=3\) the complementary Schur coefficients of
+   \(P_3/q^3\) are \(v-1,v^2-v,v^3-2v^2+1\), as stated.
+   The spherical polynomial gives \(uR-I=-H(-p)\) and
+   the derivative factor \(p^8-p^{10}\). The cross-colour
+   similitude sends \(B\) to \(\pi^{-1}C\), so reversal
+   intertwines each required summand.
+4. The row after multiplication is \((0,IG\lambda)\) on
+   \(j\), with determinant \(u^2 I D\) for the comparison
+   matrix. Since exactly one \(x_i\) vanishes residually and
+   no parameter is \(-1\), both \(I\) and \(D\) are units.
+   Concentration permits restriction of the bullet into
+   the degree-four cohomology of the intersection. The circle Gysin
+   is injective there since \(u\) is a unit. LTXZZ (5.13)
+   and C.2.1(2) bound the additional primitive multiplicity
+   by one using the definite spherical member. Thus the
+   rational span argument suffices. The displayed row has
+   integral values with only the unit denominator \(uD\).
+5. =lem:test-boundary=. At one auxiliary index LTXZZ 3.5.4
+   gives an honest torsor. Evaluation is exact on the permuted
+   family and the trace is taken once. The relative Hom frame
+   cancels the auxiliary line in the return under Frobenius.
+   The resulting Hermitian hypersurface has primitive geometric
+   trace equal to its dimension times \((-p)^{N-2}\), so purity
+   yields the stated arithmetic spectra after twisting. The
+   odd ambiguity has \(\Phi-1\) invertible even on stable
+   subquotients, giving a unique fixed lift. Its full away
+   equivariance, including the old exceptions, is what allows
+   the global packet argument. Inertia has cohomological
+   dimension one for these coefficients. The contracted graph
+   consequently has precisely the edge used in the proof.
+   Closed-support Mayer–Vietoris has zero next group in
+   intersection degree three. Self-intersection gives the
+   minus sign in \(-\partial_!\partial\). The two terms in
+   LTXZZ 5.11.5(3) give the asserted period with unit factors.
+6. §6.8.5. The order of \(p^2\bmod29\) is seven, excluding any
+   nontrivial tame eigenvalue orbit in dimension six. Purity
+   and the two outer spectra leave only \(1\to p^2\) for
+   monodromy. Smooth proper reduction at the second place above
+   \(p\) is covered by LTXZZ 5.2.8. Thus reduction modulo \(x\)
+   really removes the new inertia. For \(C=U/xU\), if \(Z^2v\)
+   lies in \(xU\), then \(Z^3v=0\) by \(xZ=0\). Reducedness
+   and torsion-freeness give \(Zv=0\). This proves the requisite
+   disjointness even when \(C\) has torsion. Multiplication by
+   \(\varpi^{L-m}s\) gives the lower bound \(m-a-h_0\) also
+   when \(L>m\). The cyclic projection is global because it
+   acts on the multiplicity module.
+7. §6.8, final local conditions. A stratification of the support
+   has codimension at least six, giving the injection in degree
+   eleven. Pulling back the open-cohomology sequence realizes
+   the edge up to sign. The de Rham comparison of Nekovář–Nizioł
+   4.3 and purity at 29 give the finite condition on the
+   rational extension. Pushout after reduction preserves the
+   crystalline subquotient condition. Applying LTXZZ 2.2.7
+   over the underlying 29-adic integers removes any loss to a
+   coefficient different. Both intervals are \([-3,2]\) of
+   width five. At the remaining place the tame twist cancels,
+   so the perfect line pairing loses only \(c\). For
+   \(m>a+h_0+c\) exactly one local invariant is nonzero,
+   contradicting global reciprocity.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-778f8dc6877d
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+The opening of §6.7 explains the missing information in a
+containment of spectra. The accounting of costs in §6.8 gives a
+reader a useful way of testing each integral step. The two best
+short explanations are the lift of the odd class by uniqueness
+and the intersection \(C[Z]\cap ZC=0\). They reveal why integral
+projectors and exact equality of the two precisions can be
+avoided. I would keep these arguments visible even in a shorter
+presentation.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-778eaa85adcf
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+- *Blocking or substantive findings.* None in the combined
+  implication under (D). I do not identify any necessary
+  repair to that implication.
+- *P1, preference.* §6.6, lines 454–462, and
+  =classification-chain.org=, lines 29–51. If incorporating the
+  supplement, use the split-place argument through simplicity
+  in one step. It makes the precise use of Mok apparent and
+  leaves the two inert prescriptions free to do their later
+  arithmetic work. The existing two-step inference also works
+  under the stated local identifications.
+- *P2, preference.* §6.8.3, lines 70–91 and 138–152. Where
+  the corrected entries are invoked, identify the edition as
+  LTXZZ arXiv:1912.11942v3 and point directly to the two clean
+  intersections. The printed errors were checked in that edition.
+  The theorem attribution in another edition is a separate
+  bibliographical question. The combined proof already contains
+  the necessary calculation.
+
+* Source coverage and evidentiary limits
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-778dd111f965
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+I read the ten =06a= through =06c= TeX extracts in PDF order
+and all of =classification-chain.org=, =weighted-transfer.org=,
+=pel-shift.org=, =ordinary-frobenius.org= and
+=rank-six-intersections.org=. I used the PDF for framing, order
+and bibliography and consulted =refs.bib=. The PDF supplied
+references absent from this extract of the bibliography.
+
+I checked selected passages in the original sources, including
+Nizioł 3.2, Nekovář–Nizioł 4.3, Breuil Proposition 6,
+Newton–Thorne 2.27 and 5.2, the deformation paper 2.3.2–3,
+LTXZZ v3 §§2.2, 3.1–2, 3.5, 4.4, 5.2–4, 5.6–11, B.2, B.4
+and C.2, Peng 4.4.1 and 5.1.4, GQT, Chao Li §2.4,
+Gan–Ichino §§4–5, Ichino §§2.2, 4.1, 7 and 8, Mœglin–Renard
+§3.5, Moss–Trias §1.3, Matringe (4), Ramakrishnan A, Chen–Zou
+§§2 and 6, Atobe A.4, Atobe et al. §0.4, HD §§16–17, CHL
+2.7.2 and §6, CGH 4.3.1, Yang–Zhu 1.5, Hamann–Lee §§1, 2.1.1
+and 5, Koshikawa 1.4 and DvHKZ II §§5.5 and 6.1.
+These were theorem and convention checks at the indicated uses.
+I did not audit all the cited originals or reprove the classification,
+local Langlands and theta theorems, the integral-model theorems,
+the PEL moduli interpretation, or the imported comparison results.
+The scope of this report does not include independent verification
+of the seven-adic theorem, the certificates, or the analytic estimates.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27835-f6c4-77d9-a8f7-778c1023c747
+:ADDED: [2026-12-14 Mon 22:38]
+:END:
+
+*No further required changes to the combined mathematical argument
+under (D).* It provides a coherent direct proof with controlled
+integral loss. The supplementary calculations resolve the two
+numerical issues in the incidence matrix and supply usable
+alternatives to the split cohomological inputs. I would preserve
+the explicit dependency statement when presenting the argument.
+This recommendation concerns the implication over \(F\) and
+does not certify an unconditional analytic order or constitute
+a referee decision on the entire manuscript.
