@@ -208,3 +208,124 @@ used direction into its column set. Transport the solution as above.
 Apply in both directions. The two conditions need not select the same
 scalar. The examples show exactly why requiring a common one would
 be too strong.
+
+* Exact reference cost beyond planes
+:PROPERTIES:
+:ID: org:01a27a2f-92bd-7779-b076-578ab1cff6bc
+:ADDED: [2026-12-15 Tue 07:51]
+:END:
+The pooling argument of [[file:extra-planes.org][the plane calculation]] extends to every
+\(2\le t<k\), even when the whole pair cannot be recovered.
+A reference is any \(s^{-1}T\) with \([s]\in S\). In this section
+a decision is one bit, lengths are unrestricted unless specified,
+and no local list or additional public parameters beyond \(q,k,t\)
+and the setup promises are used to choose the output.
+
+Choose one representative \(H\) for each orbit of \(t\)-spaces
+under scalar multiplication. Let \(e_H\) be the degree over \(F\)
+of the field of scalars preserving \(H\), including zero. Put
+\[
+             \tau=\sum_H\big(q^{k-e_H}-q^{t-e_H}\big).
+\]
+The exact worst-case number of adaptive bits required to return
+a reference is \(\lceil\log_2\tau\rceil\). The upper bound uses
+only the decisions \(\varepsilon=t+1\).
+
+Indeed the possible reference spaces in this orbit correspond to
+lines over that field, say \(E\), via \(Es\mapsto s^{-1}H\).
+Choose an \(E\)-hyperplane not containing \(H\). Listing all lines
+outside both gives \(q^{k-e_H}-q^{t-e_H}\) entries. The transported
+local helpers have to hit this list because they lie outside \(H\)
+and span a space containing \(H\). Conversely the omitted lines
+outside \(H\) cannot span \(L\) over \(E\), since otherwise their
+vectors would contain an \(F\)-basis usable both as the local helpers
+and as their protected copies. That instance would have no listed
+reference. The omitted lines therefore lie in a hyperplane. One not
+containing \(H\) omits as many exterior lines as possible. This gives
+the exact contribution, and disjoint orbits add. Any binary tree's
+leaf outputs form a universal list.
+
+To ask whether a sublist contains a reference, take a disjoint
+group of \(t+1\) external coordinates summing to zero per entry,
+with the target contributions from P4 added together. If \(j\)
+groups are nonzero, deleting one active coordinate from each preserves
+the joint base-field rank \(h\). The external cost is at least \(h+j\),
+and the local cost is at least \(t-h\). Thus at price \(t+1\) only
+one group can be active. P4 gives exactly the stated disjunction.
+Bisecting the list proves the upper bound.
+
+** Consequences for total cost
+:PROPERTIES:
+:ID: org:01a27a2f-92bd-7779-b076-578952dac513
+:ADDED: [2026-12-15 Tue 07:51]
+:END:
+When the criterion holds, the price table determines the pair with
+at most \(Q+\lceil\log_2\tau\rceil\) binary decisions by R2, where
+\(Q=(q^k-1)/(q-1)\). The two costs concern different stages. In
+particular for fixed \(q,t\) the upper bound is \(Q+O_{q,t}(k)\)
+as \(k\) grows through the positive cases.
+
+Here is a lower bound that does not assume a supplied reference.
+Let \(N={k\brack t}_q\) be the number of possible target spaces.
+For each target choose a helper basis outside it. Such a basis exists
+because the complement of any proper subspace spans the ambient space.
+Duplicate this basis among the protected columns. Any subset of
+the other \(Q-k\) points can be included independently. Padding by
+repetitions can make physical lengths identical. An orbit has size
+at most \(Q\), so an algorithm returning the pair needs at least
+\[
+                 Q-k+\log_2 N-\log_2 Q
+\]
+bits in the worst case. Thus the upper and lower bounds differ by
+at most \(k+\log_2 Q+1\), since \(\tau\le N\).
+This concerns answers of one bit, not the time to evaluate a price.
+
+** A bounded-length consequence
+:PROPERTIES:
+:ID: org:01a27a2f-92bd-7779-b076-5788755966ff
+:ADDED: [2026-12-15 Tue 07:51]
+:END:
+For one-bit decisions at price \(t+1\) with at most \(p\ge t+1\)
+external blocks and minimum external word weight at least two,
+the exact reference cost has order
+\[
+             \Theta_{q,t}\big(\log_2\tau+\tau/p^{t+1}\big).
+\]
+For the lower bound deletion of any active block preserves joint
+rank. At this price an insufficient positive local part is impossible
+since its span has at least one dimension outside the target. All
+\(t+1\) active blocks therefore have cost one, their joint rank is
+\(t\), and some \(t\) coefficient functionals are independent.
+Thus the outer space on these positions has dimension at least \(t\)
+over \(L\). The distance condition gives equality, and the one check
+has all coefficients nonzero. Scale to the sum relation. With the
+last coordinate eliminated, the first \(t\) maps are independent
+in their scalar functionals. Their sum has rank one, giving a
+common direction after scaling as in R2. If the first physical
+coordinate is \(\alpha X_1\) and the target coefficients after
+elimination span \(U\), the space \(\alpha^{-1}U\) is a reference.
+There are at most \(\binom p{t+1}\) named possibilities per positive
+answer. Along a negative path each positive branch adds at most
+that many possibilities to the universal list, and the last leaf
+adds one. This gives the claimed lower bound along with the bit
+bound above.
+
+For the upper bound split \(L\) into \(t+1\) additive coordinate
+spaces with dimensions differing by at most one. Let \(P\) be the
+union of the coordinate kernels, of size at most
+\((t+1)q^{\lceil kt/(t+1)\rceil}\).
+For any basis \(a_1,\ldots,a_t\) choose \(x\) with coordinate
+zero at index 0 and coordinate \(-(a_i)_i\) at each index \(i>0\).
+Then \(x,x+a_1,\ldots,x+a_t\) all belong to \(P\).
+P4 tests for such a successful tuple in any selected subset by one
+sum relation. Partition \(P\) into chunks of size at most
+\(\lfloor p/(t+1)\rfloor\), filling all but possibly the last.
+Test unions of up to \(t+1\) chunks. In a successful union split
+into \(t+2\) nearly equal parts and discard one that can be omitted
+without losing success. Repeat until a tuple remains. This takes
+\(O_{q,t}(1+|P|^{t+1}/p^{t+1}+\log |P|)\) decisions.
+For each orbit the listed fraction of its spaces is
+\((1-q^{-e_H})(1-q^{t-k})/(1-q^{-k})\), bounded below by a positive
+constant. Since \(N\ge q^{t(k-t)}\) by counting graphs of linear
+maps on a fixed \(t\)-space, this is the asserted order. The
+constants may depend on both \(q\) and \(t\).
