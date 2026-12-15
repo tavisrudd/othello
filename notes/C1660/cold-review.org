@@ -1,0 +1,115 @@
+#+title: One arithmetic, many languages? — independent reader review, 2026-12-15
+
+* Scope and disposition
+Fresh Astra reader, no conversation or research files. The only inputs were
+the original Strogatz screenshot followed by the 17-page guide. Numbers
+below refer to printed plates. This review leaves the guide unchanged.
+SHA-256 of screenshot edc0b97f633d8e5e44001b1e3b5c7e0ef0e44b0aa2a6c3d1aaeaf1c75e508d4f
+SHA-256 of PDF eb9dd2e6e4fd0df37d13d96ad4cb0b56401ef962420c7cfabfa2715fcf381801
+
+* Reader's report, condensed
+** Overall recommendation and scope
+Major revision before sharing as a response to Strogatz. The reader saw
+a catalogue until plate 15 revealed that a family of cubics led from
+sample skewness and a quantum gate back to the opening cycles. This
+return journey is the strongest evidence of synthesis. Signal it early.
+
+The cover raises expectations of quantum chaos. The guide offers an
+example of geometry predicting analytic behaviour and a warning about
+how little a spectrum may determine. Select that part of the tweet.
+Quantum codes do not establish a connection to chaotic dynamics. There
+is no need to cover AI, shtukas or random matrices to make this case.
+
+** Mathematical assessment
+The independence minors are -3, -5 and 6, all units modulo 7. The
+306-fold comparison checks out. The parity argument on 03 works given
+the symmetry and nonzero second derivative. Keep the warning on 04
+that knowing the quadratic coefficient cannot decide central vanishing.
+
+- 02. Why do line counts test linear independence? Explain linearity
+  and the passage from a unit minor to the rank bound.
+- 03–04. Distinguish the completed function with symmetry from the
+  ordinary function whose derivative is certified. Identify the sketches.
+  Use quadratic coefficient for L''(3)/2. Disclose how the candidate
+  fraction arose.
+- 11. Ten singular points requires a projective identification. Twenty
+  directions on the sphere become ten after pairing opposites.
+- 12. The unsigned drawings show three copies of the same bipartite
+  graph. Mark signs and label vertices. Failure to recover a labelled
+  partition alone does not prove inequivalence of geometric objects.
+- 16. Pair conjugates for real waves. An individual envelope gives no
+  uniform square-root bound for the sum. Mention cancellation.
+
+** Story, organization and figures
+The reader recommends opening with 16, drawing waves against log x,
+and using 15 as a map to revisit at the end. Define h, illustrate a signed
+triangle and explain how six readings give six coordinates. Keep 06 and
+11 adjacent. Trace one oscillator into its row of signs and show the
+junctions where noise concentrates. Offer 07–09 and 13 as excursions
+unless their role in the main argument becomes clear. Too many changes
+of sample size compete with the main story.
+
+09 shows the scale calculation. Supply the actual density or retitle.
+13 needs a forbidden list or example. Label axes in 14 and explain
+gate actions. Enlarge small grey hypotheses. End by asking what
+geometry would have to supply beyond frequencies to force exponent 1/2.
+
+* Independent editorial checks after the cold read
+These are source comparisons, not a proof audit or a rerun of certificates.
+
+** Highest priority
+1. The word “predict” on 01 overstates 04. In
+   papers/sym5-fano-heights/README.md the authors explicitly recognize
+   1/(2^13 · 11^3) from the computed ratio. The two calculations are
+   independent. The candidate was selected afterward. Relative error
+   below 5.08 × 10^-45 is certified. Neither rationality nor equality
+   follows. Suggested line — “We computed the heights and the derivative
+   independently. Their normalized ratio matches a fraction we recognized
+   in the result to 44 digits.” The geometric prediction of rank and
+   vanishing order remains a separate claim.
+2. The count in 11 is recoverable from “up to swapping the groups”,
+   but make the identification explicit. See papers/summary/THREADS.md,
+   Why the Skewness Density Has a Corner. “Twenty signed directions
+   come in opposite pairs. Those ten pairs give the ten singular points
+   of the projective cubic.” The oscillators share the indexing. Their
+   equations of motion do not follow from the skewness calculation.
+3. On 03, the nonvanishing completion factor at the centre preserves
+   vanishing order. The symmetric curves are schematics for the order
+   alternatives. An ordinary L-function need not have that symmetry.
+   See papers/sym5-fano-selmer/README.md and sections/03-independence.tex
+   and 05-integral-basis.tex. The tests give linear functions of the
+   classes. A unit minor means the two columns remain independent modulo
+   seven, giving the lower bound. The separate descent supplies the upper.
+4. On 16, use “Each conjugate pair contributes a real wave. RH fixes
+   the exponent of its envelope. The size of their sum also depends on
+   cancellation.” Classical formula at https://mathworld.wolfram.com/ExplicitFormula.html
+
+** Supporting checks and a stronger example
+- 07–08. papers/sunset-monodromy/README.md supports minimal level 48
+  for integral symplectic candidates. papers/skewness-distribution/main.tex
+  and adelic.tex, Theorem 16.1, support the distinct closure test at 30.
+  A better prime hook is already in that theorem. At 3 and 5 two
+  permutations of three objects must agree. Separate local tests miss
+  this condition. This concerns reductions of a group, not prime spacing.
+- 13. papers/frobenius-avoidance/README.md gives the forbidden set,
+  roots of X^(2j)=1 for 1 ≤ j ≤ 10. Keep the quantifiers local to the
+  specified family at 3 with reduction at 7.
+- 14. papers/mds_css_transversal_groups/README.md and
+  sections/04-pencil-classification.tex distinguish label actions from
+  full projective gates. The common translation factor is omitted.
+  At q=17 the two linear groups have orders 16 and 17(17²−1)=4896.
+  The conic polynomial takes values 5 and 85 at 2 and -2 respectively.
+  The two entropy plots each have seven points for group sizes 0 to 6.
+- 15. papers/summary/THREADS.md confirms the family. Keep distinct
+  the real statistic, the restricted gate modulo eleven, and the
+  rational threefolds. The arrows are a shared construction across
+  settings. They give no theorem on zeta zeros.
+
+* Editorial synthesis
+Keep the three-prime opening. Borrow one sentence from 16 up front,
+and preview the return via the same cubic family. Put 06 beside 11,
+then 15. Use 12 and 14 to test what spectra hide. Close with the
+question about the common exponent. The strongest short version can
+place the clock tests and local ratio example after the main ending.
+This preserves the reader's insight without displacing the author's
+chosen opening. No new priority, publication or mathematical claim.
