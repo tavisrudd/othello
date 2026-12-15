@@ -1,0 +1,195 @@
+\section{From charge laws to a circle and back}\label{sec:circle}
+
+We prove Theorem~\ref{thm:budgets}. Write \(u_0=u<u_1=v\) for
+largest atoms of the two laws in left-to-right order, relabelling
+if necessary. Remove each atom entirely and call the tails
+\(\mu'_b\), of masses \(e_b\). We need only \(P=O(w)\), so
+\(e_b=O(w)\) and \(v-u=O(h)\) by~\eqref{eq:phase}. Uniformly in
+real \(\lambda\), expansion about the large atom gives
+\begin{align}
+ 1-\sum_j\mu_b(j)^2 &= 2e_b+O(w^2),\label{eq:meanlin}\\
+ 1-\left|\int e^{i\lambda x}\,d\mu_b\right|^2
+ &=2\int(1-\cos(\lambda(x-u_b)))\,d\mu'_b+O(w^2).
+ \label{eq:peaklin}
+\end{align}
+All these frequencies count towards the peak. Differences of
+locations in a sector lie in \(2h\mathbb Z\), and the gate sweeps
+a full period with \(\lambda=\pi t/h\).
+
+\subsection{Forcing a sine moment}
+
+Fix \(0<\epsilon<1/4\) and put \(a=1-2\epsilon\). We need a
+polynomial which oscillates like a sine near \(u\), with negligible
+effect farther away. Choose odd \(l\sim r^{3/4}\), put
+\(n=r-2(l-1)\), and take a zero \(z\) of \(T_n\) within \(\pi/n\)
+of \(au\). Set
+\[
+ D(x)=\left(\frac{\sin(l\arcsin((x-u)/2))}{l(x-u)/2}\right)^2,\quad
+ p(x)=\pm D(x)T_n(z+a(x-u)),\quad
+ \lambda=\frac{na}{\sqrt{1-z^2}} .
+\]
+Take \(D(u)=1\) and orient \(p\) for positive derivative at \(u\).
+Oddness of \(l\) makes \(D\) a polynomial of degree \(2(l-1)\),
+bounded by \(\min(1,4/(l(x-u))^2)\). The Chebyshev argument stays
+in \([-1+\epsilon,1-\epsilon]\) eventually. Taylor expansion of
+arccosine incurs phase error \(O_\epsilon(n(x-u)^2)\). Hence
+\[
+ |p(x)|\le|\sin(\lambda(x-u))|+O_\epsilon(n/l^2),\qquad
+ p(v)=(1+o(1))\lambda(v-u)\ge(a-o(1))w ,
+\]
+using \(D(v)=1+O(l^2h^2)\). Since \(p(u)=0\), moment agreement
+and the tail mass bound imply
+\[
+ \sum_b\int |\sin(\lambda(x-u_b))|\,d\mu'_b\ge(a-o(1))w .
+\]
+Changing the centre in the second tail costs \(O_\epsilon(w^2)\).
+
+Push each \(\mu'_b/w\) to the circle by \(y=\lambda(x-u_b)\),
+sum and symmetrize by reflection. Averaging~\eqref{eq:meanlin}
+over the two sectors bounds the resulting mass by \(M+o(1)\).
+Averaging~\eqref{eq:peaklin} at frequency \(2k\lambda\) bounds
+every cosine deficit by \(K+o(1)\). Take weak limits first along
+a subsequence and then as \(\epsilon\downarrow0\). The sine integral
+is at least one. Scaling down to equality gives~\eqref{eq:circle}.
+
+\subsection{Interpolating all test times}
+
+Conversely, remove any atom of \(\rho\) at zero. This preserves the
+sine integral and all deficits. Now \(K\ge m\), since the averages
+of \(c_1,\ldots,c_n\) tend to zero by bounded convergence.
+Convolution with normalized Fej\'er kernels preserves mass and
+multiplies each coefficient by a number in \([0,1]\), so every
+deficit stays below \(K\) or equals it. Restoring the sine integral
+costs a factor tending to one. We may therefore start with a smooth
+even density \(R(y)\,dy\) and take a diagonal sequence at the end.
+
+Write \(\mathrm{sinc}(y)=\sin(y)/y\), with value one at zero.
+Extend \(R\) periodically to the line and put
+\[
+ H_0(y)=R(y)\mathrm{sinc}^2(y),\qquad
+ g(y)=\operatorname{sgn}(\sin y)H_0(y).
+\]
+The transform of \(\mathrm{sinc}^2(y)\) with phase \(i\xi y\)
+is \(\pi(1-|\xi|/2)_+\), by convolving the two interval densities
+in \(\mathrm{sinc}(y)=\tfrac12\int_{-1}^1 e^{ity}\,dt\).
+The Fourier series of \(R\) therefore shows that
+\(C(\xi)=\int\cos(\xi y)H_0(y)\,dy\) interpolates \(c_k\) linearly
+at the knots \(\xi=2k\), including \(c_0=m\).
+The positive and negative parts \(g_+,g_-\) are reflections of
+one another, of mass \(m/2\) and cosine transform \(C/2\).
+
+The sign in \(g\) serves a different purpose. For any finite sum
+\(F\) of exponentials of frequencies in \([-1,1]\),
+\begin{equation}\label{eq:reproduce}
+                    \int F(y)g(y)\,dy=F'(0).
+\end{equation}
+Indeed the odd multiplier \(\operatorname{sgn}(\sin y)R(y)\)
+changes sign under translation by \(\pi\). Its first sine
+coefficient is \(2/\pi\) by normalization. Against
+\(\mathrm{sinc}^2(y)\sin(\xi y)\), \(0\le\xi\le1\), all higher
+odd harmonics give zero. The first contributes
+\((2/\pi)(\pi/2)[(1-(1-\xi)/2)-(1-(1+\xi)/2)]=\xi\).
+One may use Fej\'er sums of the multiplier and dominated convergence,
+since the sums are uniformly bounded by \(\norm R_\infty\).
+Oddness handles cosine tests and negative frequencies.
+
+\subsection{Exact moment correction on the physical grid}
+
+Use the central adjacent nodes of~\eqref{eq:dual}, in even, odd
+order. Here \(s=r+2m_0\) with \(m_0=\lceil C_0rw\rceil\) the
+damping exponent from Section~\ref{sec:cost}. Write
+\(\Delta=sh\sim w,\ y_j=s x_j\). Start with the two unit atoms
+and add the following preliminary masses for fixed \(T>1\),
+zero outside \(|y_j|\le T\):
+\[
+ b_j=2\Delta^2
+ \begin{cases}g_+(y_j)& j\ \text{even},\\ g_-(y_j)& j\ \text{odd}.\end{cases}
+\]
+Each parity has mesh \(2\Delta\). The minimum total mass needed
+to correct all moment errors by further nonnegative additions is
+the maximum over the same feasible \(p\) as in~\eqref{eq:dual} of
+\[
+ p(x_{i+1})-p(x_i)-\sum_j(-1)^jb_jp(x_j).
+\]
+Indeed a scaled binomial pair can dominate all preliminary masses,
+so the primal problem is feasible.
+
+Write \(q(x)=(1-x^2)^{m_0}p(x)\), \(F(y)=q(\sin(y/s))\).
+The frequencies of \(F\) have modulus at most one. The sampled
+estimate in Section~\ref{sec:cost} and Bernstein give a bound
+\(1+O(w^2)\) on \(F\) and its first two derivatives. On
+\(|y|\le T\), writing \(q(y/s)=F(s\arcsin(y/s))\) gives
+\[
+ p(y/s)=F(y)+O_T((m_0+1)/s^2).
+\]
+At the central nodes the error is \(O(m_0h^2+\Delta^3/s^2)=o(\Delta)\).
+Thus the difference term is \(\Delta F'(0)+o(\Delta)\).
+The signed sum is
+\(\Delta\int_{-T}^T gF+o_{R,T}(\Delta)\) uniformly in \(p\) by
+the derivative bound and piecewise smoothness of \(g\).
+By~\eqref{eq:reproduce} the correction costs at most
+\(\Delta[O_R(1/T)+o_{R,T}(1)]\). The constant moment now makes
+the two total masses equal. Normalize by their common value
+\(1+O_R(\Delta)\).
+
+For either parity the preliminary tail divided by \(\Delta\) has
+mass \(m/2+O_R(1/T)+o_{R,T}(1)\). Its cosine sum relative to
+the unit atom differs from \(C(\xi)/2\) by the same order on
+each fixed compact interval of frequencies in the \(y\) coordinate.
+The centre shift there is \(O(\Delta)\). For unbounded frequencies,
+periodicity and reflection reduce the problem to
+\(0\le\xi\le\pi/(2\Delta)\). A geometric sum on either grid
+has modulus at most \(1/|\sin(\Delta\xi)|\) for \(\xi>0\).
+Partial summation against the bounded variation densities on
+\([-T,T]\) bounds the scaled cosine sum by
+\(O_{R,T}(\Delta/|\sin(\Delta\xi)|)=O_{R,T}(1/\xi)\).
+Thus \(K\ge m\) controls escaping frequencies, and
+\(m-C(\xi)\le K\) by interpolation controls bounded ones.
+The correction affects each cost by at most a constant times its mass.
+Equations~\eqref{eq:meanlin}--\eqref{eq:peaklin} now give the
+budgets up to \(O_R(1/T)+o_{R,T}(1)\) after division by \(\Delta\).
+Take the joint limit, then let \(T\) grow and remove smoothing
+by diagonal choice. Theorem~\ref{thm:laws} realizes the resulting
+laws, completing the converse.
+
+\subsection{Why the optima differ}
+
+Termwise integration for the Fourier coefficients gives the
+absolutely convergent series
+\begin{equation}\label{eq:sine}
+ |\sin y|=\frac4\pi\sum_{k\ge1}\frac{1-\cos(2ky)}{4k^2-1}.
+\end{equation}
+The weights \(1/(4k^2-1)\) sum to \(1/2\) by telescoping.
+Thus \(K\ge\pi/2\), with equality only when every deficit equals
+\(\pi/2\). After removing any atom at zero, averaging the coefficients
+gives \(m=\pi/2\). Fourier uniqueness then forces \(d\rho=dy/2\),
+which attains the bound. At \(M=1\) the sine integral instead
+forces \(\rho=\delta_{\pi/2}\), with largest deficit two.
+The sequence statements follow by applying necessity to subsequences,
+using \(P\le P_{\max}\le2P\). This proves Theorem~\ref{thm:budgets}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.49cm,y=1.25cm]
+\foreach \x/\titletext in {0/Minimum mean,13/Minimum peak}{
+\begin{scope}[shift={(\x,0)}]
+\node at (5,2.55) {\titletext};
+\draw[->] (0,0)--(10.8,0) node[right] {\(k\)};
+\draw[->] (0,0)--(0,2.25);
+\foreach \k in {1,...,10}{
+ \pgfmathsetmacro{\d}{ifthenelse(\x==0,1-(-1)^\k,pi/2)}
+ \draw[thick] (\k,0)--(\k,\d);
+ \fill (\k,\d) circle(1.6pt);
+ \node[below] at (\k,0) {\scriptsize \k};}
+\node[left] at (0,2) {\(2\)};
+\draw[densely dashed] (0,pi/2)--(10.4,pi/2);
+\node[left] at (0,pi/2) {\(\frac{\pi}{2}\)};
+\end{scope}}
+\end{tikzpicture}
+\caption{The first ten cosine deficits \(m-c_k\) for the two
+optimal measures. The weighted averages over \emph{all}
+frequencies in~\eqref{eq:sine} coincide. After deleting mass at
+zero, only the uniform measure keeps every deficit at that
+average, shown dashed.}
+\label{fig:deficits}
+\end{figure}

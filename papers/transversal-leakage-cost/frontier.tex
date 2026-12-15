@@ -1,0 +1,132 @@
+\section{The boundary of the attainable budgets}\label{sec:frontier}
+
+Put \(a=\pi/2\). Let \(K_*(M)\) be the least peak budget for
+\(1\le M\le a\). It exists by weak compactness and is convex and
+nonincreasing by~\eqref{eq:circle}. For \(M\ge a\) the least peak
+budget is always \(a\).
+
+\begin{proposition}\label{prop:product}
+We have \(MK_*(M)\ge2\), with equality precisely at \(M=1\) and at
+\(M=\sec(\pi/(2q))\) for odd integers \(q\ge3\). In particular
+\[
+ K_*(1+s)=2/(1+s)+O(s^3)\qquad(s\downarrow0).
+\]
+\end{proposition}
+\begin{proof}
+Cauchy--Schwarz gives \(1\le m(m-c_1)/2\). Equality throughout
+forces constant \(|\sin y|\) on the support and first deficit
+maximal. The measure then has mass \(\csc\theta\) divided equally
+between \(\pm\theta\) for \(0<\theta\le\pi/2\). The multiples of
+\(\theta\) modulo \(\pi\) must never come closer to \(\pi/2\)
+than \(\theta\) itself. Irrational multiples of \(\pi\) have
+dense orbits. For a reduced rational multiple, an even denominator
+reaches \(\pi/2\), and an odd denominator \(q\) gives nearest
+distance \(\pi/(2q)\). Each allowed pair attains equality.
+For instance \(M=2/\sqrt3\) gives \(K_*(M)=\sqrt3\).
+The gaps between consecutive odd-denominator mean budgets near
+\(1+s\) are \(O(s^{3/2})\), so convex interpolation of \(2/M\)
+costs \(O(s^3)\).
+\end{proof}
+
+\subsection{Regular polygons and the real parameter between them}
+
+For real \(q\ge2\) put
+\[
+ \alpha=a/q,\qquad K_0(q)=q\tan\alpha,\qquad M_q=(1-1/q)K_0(q).
+\]
+The map \(q\mapsto M_q\) increases from one to \(a\), by
+differentiation and \(\sin x\ge x-x^3/6>x(1-x/\pi)\) for
+\(0<x\le\pi/2\).
+
+\begin{theorem}\label{thm:polygon}
+We have \(K_*(M_q)\ge K_0(q)\), with equality exactly at integers.
+At integer \(q\) the unique optimizer places mass \(\tan\alpha\)
+at each nonzero point \(j\pi/q\) of the regular grid.
+\end{theorem}
+\begin{proof}
+The same test will locate all the contacts and measure how far
+an optimizer falls short between them. Take any attainable pair in the frontier range \(1\le M\le a\).
+Use the coordinate \(t=y/\pi\bmod 1\) and normalize
+\(\mu=(\rho+(K-m)\delta_0)/K\) to a probability. Its coefficients
+\(u_k=\int e^{2\pi i kt}d\mu\) are real and nonnegative, \(u_0=1\),
+and \(\lambda=\mu(\{0\})\ge1-M/K\). Define \(C=(\alpha/\sin\alpha)^2\)
+and the even function on the line
+\[
+ g(t)=q C\left[1-q|t|-\frac q\pi\sin\big(\pi(1/q-|t|)\big)\right]
+ \quad (|t|\le1/q),
+\]
+extended by zero. It is positive inside its support. Its value and
+derivative vanish at the boundary and the derivative jump at zero is
+\(-\pi^2\). Hence \(g''+\pi^2 g=\pi^2 q C(1-q|t|)_+-\pi^2\delta_0\).
+With Fourier phase \(-2\pi i xt\) this gives
+\[
+ G(x)=\widehat g(x)=\frac{1-C\,\mathrm{sinc}^2(\pi x/q)}{4x^2-1},
+ \qquad \mathrm{sinc}(z)=\sin(z)/z ,
+\]
+by continuity at removable points. Periodize \(g\) with period one. Its
+Fourier series converges absolutely. Combining it with~\eqref{eq:sine} gives the exact identity
+\begin{equation}
+ \frac{C K-a-g(0)(K-M)}{K}
+ =\sum_{k\ne0}\frac{C\,\mathrm{sinc}^2(\pi k/q)}{4k^2-1}u_k
+   +\int_{t\ne0}g(t)\,d\mu
+   +g(0)(\lambda-1+M/K).
+ \label{eq:remainder}
+\end{equation}
+Indeed \(G(0)=C-1\) and \(a/K=1-\sum_{k\ne0}u_k/(4k^2-1)\).
+All terms on the right are nonnegative. Since
+\(g(0)=q C(1-\sin(2\alpha)/(2\alpha))\), the left numerator at
+\(M=M_q\) equals \((C-g(0))(K-K_0(q))\). The factor is positive since
+\(1-\sin(2\alpha)/(2\alpha)<1/q\).
+
+Equality at \(M=M_q\) forces \(u_k=0\) unless \(k\in q\mathbf Z\). For irrational \(q\)
+this contradicts the positive atom at zero by Fourier uniqueness. For
+reduced \(q=p/b\) the measure is invariant by translation by \(1/p\).
+If \(b>1\), this puts a positive atom strictly inside \(0<t<1/q\),
+contradicting~\eqref{eq:remainder}. For integral \(q\) the same invariance and the empty
+open arc force the uniform grid. It achieves equality.
+Indeed its unnormalized nonzero weights \(\tan\alpha\) give
+sine integral one by the geometric sum
+\(\sum_{j=1}^{q-1}\sin(\pi j/q)=\cot\alpha\), and its deficits
+are \(K_0(q)\) except at multiples of \(q\), where they vanish.
+The last remainder forces \(m=M\) and no original atom at zero.
+\end{proof}
+
+\subsection{Certified bounds between contacts}
+
+\begin{proposition}\label{prop:cert}
+For even \(q\ge4\) let \(K^{[q]}(M)\) minimize \(K\) in the same measure problem restricted to the \(q\)-point grid \(j\pi/q\). This is an ordinary linear program with algebraic grid data, \(q\) nonnegative weights, the two integral constraints and just \(q-1\) Fourier inequalities. Let \(\sigma_q=(1+\cos(\pi/q))/2\). Then uniformly for \(1\le M\le\pi/2\),
+\[
+ \sigma_q K^{[q]}(M)-2(1-\sigma_q)
+ \ \le\ K_*(M)\ \le\ K^{[q]}(M).
+\]
+The width is at most \(\pi^2/q^2\). Doubling \(q\) gives nested upper bounds. In particular no guessed truncation of the higher frequencies is required.
+
+\end{proposition}
+\begin{proof}
+First round a unit mass at \(y\) to grid points \(z\) with probabilities
+\[
+ p_z(y)=q^{-1}\left|\sum_{j=1}^{q-1}b_j e^{2ij(z-y)}\right|^2,
+ \qquad b_j=\sqrt{2/q}\sin(\pi j/q).
+\]
+By discrete orthogonality the probabilities sum to one. The Fourier expansion of the squared modulus has nonnegative coefficients \(d_\ell=\sum b_j b_{j+\ell}\) (zero extension), supported on \(|\ell|\le q-2\), with \(d_0=1,\ d_1=\cos(\pi/q)\) by the sine recurrence. Consequently
+\[
+ \mathbb E(e^{2ikz}\mid y)=\sum_{\ell\equiv k\bmod q}d_\ell e^{2i\ell y}.
+\]
+The coefficient sum for any residue is at most one by evaluating at \(y=0\). For a nonzero residue this need \emph{not} be one. This is harmless because \(K\ge m\) since Theorem~\ref{thm:budgets} gives \(K\ge\pi/2\ge M\ge m\). The new cosine integral is at least \(m-K\), preserving every deficit bound. Rounding preserves evenness. At frequency one there is no alias, so the triangle inequality gives
+\[
+ \mathbb E(|\sin z|\mid y)\ge |1-d_1e^{2iy}|/2\ge \sigma_q|\sin y|.
+\]
+The second inequality follows by squaring, leaving \((1-d_1)^2\cos^2 y\) before division by four.
+
+Round an optimizer with budget \(\sigma_q M\) when this is at least one. After dividing by the new sine integral, its budgets are at most \(M,K_*(\sigma_q M)/\sigma_q\). For \(M>1\) convex interpolation with the point \((1,2)\) gives
+\[
+ K_*(\sigma_q M)-K_*(M)
+ \le (1-\sigma_q)M(2-K_*(M))/(M-1)\le 2(1-\sigma_q)
+\]
+by Proposition~\ref{prop:product}. If \(\sigma_q M<1\), use \(K^{[q]}(M)\le2\) from the grid point \(\pi/2\) and \(K_*(M)\ge2/M>2\sigma_q\), giving the same estimate. The width follows from \(1-\sigma_q\le\pi^2/(4q^2)\).
+The order of the uniform error cannot improve on these grids.
+Pooling~\eqref{eq:sine} by residues, the deficits at multiples of
+\(q\) vanish. The regular polygon saturates every remaining
+constraint. Hence \(K^{[q]}(M)=K_0(q)\) for \(M\ge M_q\), giving
+an error asymptotic to \(\pi^3/(24q^2)\) at \(M=a\).
+\end{proof}

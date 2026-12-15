@@ -1,0 +1,203 @@
+\section{The second term of the minimum mean}\label{sec:second}
+
+Return to the charge grid of Section~\ref{sec:cost}, with
+\(r=d-1,\ h=2/N,\ w=rh\) in the joint limit. The circle reduction
+discards the squares of the tail masses. To recover them we
+locate the small atoms on the line before folding. We then need
+to attain the limiting masses without splitting any one of them
+between neighbouring nodes.
+
+\subsection{The shape of a nearly optimal law}
+
+\begin{lemma}\label{lem:tails}
+Suppose \(P/w\to1\). In left-to-right order of the largest atoms
+\(u,v\), rescale both tails by \(y=r(x-u)\) and divide their
+masses by \(w\). They converge weakly on the line to the positive
+and negative parts, respectively, of
+\[
+ \sum_{j\in\mathbb Z}\frac{(-1)^j}{y_j^2}\delta_{y_j},
+ \qquad y_j=\pi(j+1/2).
+\]
+In each sector the sum of squared original tail probabilities is
+at most \((1/6+o(1))w^2\).
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:large}, \(v=u+h\) eventually and \(u\to0\).
+Each rescaled mass is at most \(1/2+o(1)\) by~\eqref{eq:meanlin}.
+In the localized sine test of Section~\ref{sec:circle} choose
+\(l\) odd nearest \(r/\sqrt T\) for fixed large \(T\). On
+\(|y|>T\) the cutoff is \(O(1/T)\), while
+\(p(v)/w\to(1-2\epsilon)(1-2/\sqrt T)\) since \(z\to0\).
+Moment agreement bounds the limsup of the combined mass outside
+\([-T,T]\) by \(O(\epsilon+1/\sqrt T)\). Letting \(\epsilon\)
+decrease to zero and then \(T\) grow proves tightness and forces
+each mass to tend to \(1/2\).
+
+Write \(\nu\) for the difference of any two simultaneous
+subsequential limits. For \(0<t\le1\), choose \(n\le r\) with
+\(n/r\to t\) and \(a=1-\pi/n\). The test
+\(\pm T_n(z+a(x-u))\), with a zero \(z\) nearest \(au\)
+and positive derivative at \(u\), tends on compact \(y\) intervals
+to \(\sin(ty)\). Its increment from \(u\) to \(v\) divided by
+\(w\) tends to \(t\) by the phase expansion. Using the nearest
+extremum instead and orienting for value one gives \(\cos(ty)\)
+and limit increment zero. Both choices satisfy \(|z-au|\le\pi/n\).
+The difference of the large masses is \(o(w)\), so tightness
+and moment agreement give
+\[
+                  \int e^{ity}d\nu(y)=it\qquad(|t|\le1)
+\]
+by conjugation and continuity. At \(t=1\) the imaginary part
+saturates the mass bound. The two limits therefore live where
+\(\sin y=1\) and \(\sin y=-1\), respectively. Orthogonality gives
+\(\nu(\{y_j\})=\tfrac12\int_{-1}^1 it e^{-ity_j}dt=(-1)^j/y_j^2\).
+This determines both limits. Parseval for the shifted Fourier basis
+gives total squared mass \(1/3\), split equally by reflection.
+Group the discrete probabilities in disjoint small intervals
+around finitely many limiting atoms and square the group totals.
+Exhaustion and tightness give the bound.
+\end{proof}
+
+The squared sum reaches this bound asymptotically if and only if
+in each sufficiently small fixed interval about each limiting atom
+one node carries all but \(o(w)\) of the original mass there.
+Indeed the sum of squares is bounded above by the largest mass
+times the total in the interval. A fixed fractional split at one
+atom incurs a positive deficit after division by \(w^2\), which
+the other intervals cannot offset.
+
+\paragraph{A lower bound and its equality conditions.}
+Take a mean optimizer. Write \(e=\max(e_0,e_1)\). Let \(p\) have
+norm one and maximize the derivative at the midpoint of \(u,v\).
+On a fixed interior interval its first three derivatives are
+\(O(r^j)\) at order \(j\), by trigonometric Bernstein and the
+chain rule. By symmetry and the moment equations,
+\[
+ h\kappa_r-O(w^3)\le D=p(v)-p(u)
+ \le e_0(1-p(u))+e_1(1+p(v))\le e(2+D).
+\]
+The contracted test of Section~\ref{sec:cost} and Bernstein at
+zero give \(r-\pi\le\kappa_r\le r\). Thus
+\(e\ge h\kappa_r/2-w^2/4+o(w^2)\). The cost of this sector is
+\(2e-e^2\) less its tail collision sum. Lemma~\ref{lem:tails}
+therefore gives
+\begin{equation}\label{eq:lowersecond}
+ P\ge h\kappa_r-(1/2+1/4+1/6)w^2+o(w^2).
+\end{equation}
+
+In fact any design attaining this expansion must have
+\(e_b=h\kappa_r/2-w^2/4+o(w^2)\) in \emph{both} sectors.
+The bound forces this for the larger tail, whence
+\(e(2+D)-D=o(w^2)\). Both factors \(1-p(u),1+p(v)\) are bounded
+below by a positive constant. Indeed \(p'\ge r/2\) throughout a
+small fixed multiple of \(1/r\) about the midpoint by the second
+derivative bound. Integrate to both sides and use \(|p|\le1\).
+Thus the tail masses differ by \(o(w^2)\), and both collision
+sums must saturate the bound. Conversely these mass estimates
+and concentration at single nodes as above suffice.
+
+\subsection{The construction on coarser grids}
+
+
+Suppose \(rw\to\infty\). Here \(h\kappa_r=w+o(w^2)\).
+We sharpen the central dual estimate to
+\(\tau\le w+O(w^3)\) by replacing the polynomial weight with a
+rational one. Its poles keep the maximum away from the endpoints
+while adding little to the phase derivative at the centre.
+
+Fix a sufficiently large absolute \(A\), put
+\(\sigma=Aw,\ m=\lceil r\sigma\rceil\), and set
+\[
+ W(x)=\left[\frac{(1+\sigma^2)(1-x^2)}{1+\sigma^2-x^2}\right]^m,\quad
+ Q(\theta)=W(\cos\theta)p(\cos\theta),\quad B=\norm Q_\infty
+\]
+for a polynomial feasible in~\eqref{eq:dual}.
+We have \(0\le W\le1,\ W(0)=1\). In \(z=e^{i\theta}\), \(Q\)
+has possible poles of orders \(r\) at zero and infinity and of
+orders \(m\) at \(\pm b,\pm1/b\), where
+\(b=\sqrt{1+\sigma^2}-\sigma\). Put
+\[
+ J(z)=z^r\left[\frac{(z-b)(z+b)}{(1-bz)(1+bz)}\right]^m .
+\]
+It has modulus one on the circle. The product \(QJ\) is regular
+on the closed disk and bounded there by \(B\). Reflection using
+the reality of \(Q\) bounds \(|Q|\) by
+\(B\max(|J|,1/|J|)\) away from poles and zeros of \(J\).
+
+\paragraph{Location and size of the maximum.}
+On a disk of radius \(c/r\) about any point of the unit circle,
+\(|\log|J||=O(1+m/(r\sigma))=O(1)\), for small absolute \(c\),
+since the nontrivial factors have zeros and poles at distance
+comparable to \(\sigma\) from the circle. Cauchy estimates give
+\(\norm{Q''}_\infty=O(r^2 B)\) in the angular variable.
+On disks of radius \(c\sigma\) about \(\pm1\), the same estimate
+on the logarithm is \(O(r\sigma+m)=O(m)\). Dividing by the
+endpoint zeros of order at least \(2m\) and applying the maximum
+principle bounds \(|Q|\) by
+\(B e^{O(m)}(|z\mp1|/(c\sigma))^{2m}\). Thus at an absolute
+maximum with \(B>0\), \(\delta=|\sin\theta_*|\ge c'\sigma\)
+for absolute \(c'>0\). All these constants are independent of \(A\).
+
+A controlling node \(x_j\) within \(2h\) has comparable sine and
+angular displacement \(O(h/\delta)\) since \(h/\sigma^2=o(1)\).
+Taylor expansion gives \(B\le W(x_j)+O((w/\delta)^2)B\).
+If \(|\cos\theta_*|\le1/2\) this gives \(B\le1+O(w^2)\).
+Otherwise \(|x_j|\ge1/3\) eventually and
+\[
+ 1-W(x_j)\ge\frac{\sigma^2 x_j^2}{1+\sigma^2-x_j^2}
+ \ge c''\sigma^2/\delta^2.
+\]
+Taking \(A\) large therefore gives \(B\le1\) in this case.
+
+\paragraph{The sharp derivative estimate.}
+Write \(J(e^{i\theta})=e^{i\Phi(\theta)}\) with continuous argument.
+Then
+\[
+ |Q'|\le B\Phi',\qquad
+ \Phi'=r+m\sum_{a=\pm b}\frac{1-b^2}{|e^{i\theta}-a|^2}.
+\]
+The formula follows by differentiation. If the inequality failed,
+take a cosine of phase \(\Phi\) plus a constant shift, with amplitude
+slightly above \(B\), matching \(Q\) at the point of failure with
+the same derivative sign and smaller derivative magnitude.
+Its \(2(r+2m)\) successive extrema force at least one crossing
+in each interval around the circle. In the matched interval the
+derivative difference forces two further crossings, one on each
+side. This is impossible since the difference is rational in \(z\),
+the cosine being a linear combination of \(J,J^{-1}\). Its poles
+have total order at most \(2r+4m\) including infinity, and the
+amplitude excludes identity.
+
+On \(|x|\le3h\), \(\Phi'=r+O(m\sigma)=r(1+O(w^2))\),
+\(W^{-1}=1+O(m\sigma^2h^2)\) and
+\((W^{-1})'=O(m\sigma^2h)\). The chain rule gives
+\(|p'|\le r(1+O(w^2))\), proving the dual estimate.
+On every fixed window \(|x|\le T/r\) the same calculation gives
+\(|p'|\le2r\) eventually.
+
+\paragraph{Keeping each limiting atom intact.}
+Reduce \(N\) to the largest integer at most \(N\) congruent to
+one modulo four and increase \(d\) to the least odd integer at
+least \(d\). These changes cost \(O(w/r+w/N)=o(w^2)\) in \(w\).
+The resulting laws still satisfy the original constraints, so
+Theorem~\ref{thm:laws} still realizes them at the original exact
+distance. Use the adjusted parameters for the construction.
+
+The central pair \(-h/2,h/2\) is in even, odd order. Reflection
+and sector exchange preserve the correction problem, so averaging
+gives a symmetric optimum. With \(r=2k\), only the \(k\) odd moment
+equations remain on the reflection orbits of added masses.
+Choose a basic optimum with at most \(k\) such orbits. The final
+support has at most \(2+2k=d+1\) nodes, hence exactly that many by
+the Vandermonde rank. No orbit adds mass at the two principal
+nodes, and occupied parities alternate.
+
+Complementary slackness gives dual values \(+1,-1\) at even and
+odd added nodes. The derivative bound separates consecutive added
+nodes on each side of the central pair by at least \(1/r\) in
+each fixed window. After normalization each tail mass is
+\(\tau/(2+\tau)\le w/2-w^2/4+o(w^2)\). Thus the construction
+is optimal at first order by~\eqref{eq:joint}. The separation
+ensures that the squared masses in Lemma~\ref{lem:tails} attain
+their upper bound. This proves attainment in~\eqref{eq:lowersecond}
+when \(rw\to\infty\).

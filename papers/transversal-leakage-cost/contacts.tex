@@ -1,0 +1,230 @@
+\section{When the grid resolves the derivative constant}\label{sec:contacts}
+
+Suppose \(rw=r^2h\) is bounded by a fixed constant \(C\).
+We need the exact derivative norm in the first term of
+Theorem~\ref{thm:mean}. We will round a continuous interpolation
+formula onto the charge grid. Ordinary rounding leaves a mass
+imbalance of the same order as the desired correction. Moving
+one contact far enough from the principal pair removes it.
+
+\subsection{Contacts of a minimizing derivative test}
+
+Let \(u\) minimize the pointwise derivative norm and take
+\(\norm p_\infty=1,\ p'(u)=\kappa_r\). The contracted test of
+Section~\ref{sec:cost} has derivative magnitude
+\((r-\pi)/\sqrt{1-z^2}\) at \(u\) for a Chebyshev zero \(z\)
+within \(2\pi/r\) of \(u\). Since \(\kappa_r\le r\), we have
+\(u\to0\). In what follows \(r\) is sufficiently large.
+
+By finite-dimensional separation the dual unit ball is the
+convex hull of point evaluations and their negatives. On the face
+exposed by \(p\), Carath\'eodory's theorem represents derivative
+evaluation at \(u\) as a signed combination of at most \(r+1\)
+evaluations with total variation \(\kappa_r\), supported where
+\(p=\pm1\) with matching signs. At least \(r\) nodes are necessary.
+Otherwise their monic nodal polynomial \(Q\) and \((x-u)Q\)
+would give \(Q'(u)=Q(u)=0\), impossible for simple roots.
+Every other maximizer agrees at these nodes and has zero derivative
+at the interior ones. The difference thus has more than \(r\)
+zeros with multiplicity, proving uniqueness. Consequently the
+pointwise norm has derivative \(p''(u)\) there. Indeed its
+increment is bounded below by the increment for \(p\) and above
+by the increment for the new point's maximizing polynomial, which
+tends to \(p\) by compactness. In particular \(p''(u)=0\).
+
+If all \(r+1\) coefficients were nonzero, the contacts would be
+both endpoints and \(r-1\) interior critical points. Factoring
+gives \(p^2-1=(x^2-1)(p'/r)^2\), hence \(p=\pm T_r\) by the
+Chebyshev equation. The Lagrange derivative coefficients retain
+their signs near \(u\), so \(p\) would remain maximizing there.
+Differentiating the equation gives
+\((1-u^2)p'''(u)=-(r^2-1)p'(u)<0\), contradicting minimality.
+
+There are therefore exactly \(r\) nodes \(t_1<\cdots<t_r\).
+For \(Q(x)=\prod_j(x-t_j)\), we have \(Q'(u)=0,\ Q(u)\ne0\).
+Differentiation of the Lagrange basis gives coefficients
+\[
+                  \lambda_j=-\frac{Q(u)}{(u-t_j)^2 Q'(t_j)} .
+\]
+Their signs alternate. With no endpoints, \(p'\) would have
+\(r\) roots. With only one endpoint \(b\), \(Q\) would be
+proportional to \((x-b)p'\), contradicting \(Q'(u)=p''(u)=0\)
+and \(p'(u)>0\). Thus both endpoints occur.
+
+\paragraph{Spacing.}
+If \(p\) has degree \(r-1\), the same factorization gives
+\(p=\pm T_{r-1}\), and \(Q\) proportional to \((x^2-1)p'\)
+gives \(u=0\). Otherwise
+\[
+ p'(x)=c(x-\alpha)Q(x)/(x^2-1),\qquad
+ \alpha=(1+u^2)/(2u),
+\]
+by logarithmic differentiation at \(u\). This also excludes \(u=0\)
+in degree \(r\). Reflect and reverse the sign if needed so that
+\(\alpha>1\), with \(\alpha\to\infty\). Beyond 1 the polynomial
+moves outwards from its endpoint value, reverses at \(\alpha\)
+and crosses both levels \(\pm1\) at \(\beta,\gamma>\alpha\).
+Counting roots of \(p^2-1\) and comparing leading coefficients
+gives the angular speed
+\[
+ D(x)=\frac{\sqrt{1-x^2}|p'(x)|}{\sqrt{1-p(x)^2}}
+     =\frac{r(\alpha-x)}{\sqrt{(\beta-x)(\gamma-x)}} .
+\]
+Use continuous extension at contacts and set \(D=r-1\) in the
+lower-degree case. Each successive contact interval contributes
+\(\pi\) to the integral of \(D(\cos\theta)\) on \([0,\pi]\).
+The ratio of extreme speeds tends to one, so \(D/r\to1\)
+uniformly. In particular \(p(u)\to0\) since \(p'(u)/r\to1\).
+
+Consecutive contact angles have gaps comparable to \(1/r\).
+Hence \(|t_i-t_j|\ge c_0(i-j)^2/r^2\) by the cosine difference
+formula, with consecutive gaps comparable to \(1/r\) in the
+middle. The nearest contact to \(u\) is at distance comparable
+to \(1/r\) by the speed bound and \(p(u)\to0\).
+Also all \(|Q'(t_j)|\) are comparable and
+\[
+                  |Q(u)|/|Q'(t_j)|\asymp 1/r .
+\]
+Indeed at interior contacts \((1-t_j^2)|p''(t_j)|=D(t_j)^2\)
+by Taylor expansion, and at the endpoints
+\(|p'(\pm1)|=D(\pm1)^2\). Substitute into the factorization
+of \(p'\), using \(p'(u)\sim r\) and comparability of
+\(\alpha-x\) throughout. Omit that factor in lower degree.
+
+\subsection{Balancing after rounding}
+
+Choose adjacent nodes \(a,a+h\), even index first, with midpoint
+\(m\) within \(2h\) of \(u\). Round the \(t_j\) in strict order
+to nodes \(b_j\) of the parity prescribed by \(\lambda_j\)
+(positive means even), with errors \(O_C(h)\). Indeed starting
+at each end, round to the nearest allowed parity, forcing each
+new index past its predecessor if necessary. Only boundedly many
+consecutive gaps at either end are below \(2h\), by angular
+spacing and \(r^2h\le C\). Thus ordinary rounding plus accumulated
+positive deficits of gaps below \(2h\) costs \(O_C(h)\). The two
+runs meet across a gap comparable to \(1/r\). The adjacent contacts
+straddling \(u\) have signs \(-,+\) by the coefficient formula.
+Inserting the pair \(+,-\) there preserves alternation.
+
+Put \(B(x)=\prod_j(x-b_j)\). Initially
+\[
+ \left|\frac{B'(m)}{B(m)}\right|
+ =\left|\sum_j\frac1{m-b_j}\right|=O_C(r^2h),
+\]
+by comparison with \(Q'(u)/Q(u)=0\) and
+\(\sum_j|u-t_j|^{-2}=O(r^2)\).
+Take \(k=\lfloor r^{1/8}\rfloor\) and the \(k\)th contact to
+the right of \(u\), at distance comparable to \(k/r\) from \(m\).
+Move its rounded node by steps of \(2h\), by at most a sufficiently
+large fixed multiple of \(k^2h=o(1/r)\), preserving order.
+Each step changes the sum monotonically by an amount comparable
+to \(hr^2/k^2\). The available span in either direction exceeds
+the initial discrepancy. Thus the adjusted polynomial satisfies
+\[
+              |B'(m)/B(m)|=O_C(r^2h/k^2)=o(r^2h).
+\]
+
+The signed barycentric weights on the \(r+2\) nodes \(b_j,a,a+h\)
+annihilate degrees through \(r\) by interpolation. Normalize the
+principal weights to \(+1,-R\) in order. The others have the
+prescribed signs. Taylor expansion of \(\log|B|\) at \(m\) gives
+\[
+ |\log R|=\big|\log|B(a)|-\log|B(a+h)|\big|
+ \le h|B'(m)/B(m)|+O(h^3r^3)=o(w^2)
+\]
+since the sum of inverse cubed distances is \(O(r^3)\).
+The absolute tail weights satisfy
+\begin{equation}\label{eq:roundmass}
+ v_j=\frac{h|B(a)|}{|b_j-a|\,|b_j-a-h|\,|B'(b_j)|}
+      \le\frac{C' h}{r|t_j-u|^2}.
+\end{equation}
+To check this, the absolute log ratio for \(B(a)\) against
+\(Q(u)\) is \(O_C(hr\log r+khr)=o(1)\) by summing relative
+displacements. For the derivative products, ordinary rounding
+costs \(O_C(1)\) in absolute log ratios at each node. For gaps above
+a large enough multiple of \(h\), use
+\(\sum_{i\ne j}h/|t_i-t_j|=O_C(1)\) from quadratic spacing.
+Only boundedly many closer pairs occur at each node and their
+old and new distances are comparable to \(h\), by spacing and
+distinctness. The adjustable node costs at most
+\(O_C(k^2hr\log r)=o(1)\) extra since it lies in the middle
+where gaps are comparable to \(1/r\). This proves~\eqref{eq:roundmass}
+and gives \(\sum v_j=O(w)\).
+
+\paragraph{Loss at the contacts.}
+Testing with \(p\) gives
+\[
+ \sum_j v_j\operatorname{sgn}(\lambda_j)p(b_j)
+   =R p(a+h)-p(a)=h\kappa_r+o(w^2)
+\]
+by \(p''(u)=0\), \(|m-u|\le2h\) and the interior third derivative
+bound. Replacing the signed test values by one costs \(o(w^2)\).
+Indeed on \(|t_j|\le1/2\) ordinary contacts lose \(O_C(w^2)\)
+in value by stationarity. The adjusted contact loses \(O_C(k^4w^2)\)
+with mass \(O_C(w/k^2)\), costing \(O_C(k^2w^3)=o(w^2)\).
+On \(|t_j|>1/2\) each mass is \(O_C(h/r)\). An interior contact
+\(l\) angular gaps from the nearer endpoint moves in angle by
+\(O_C(hr/l)\) by the cosine difference formula. Its loss is
+\(O_C((r^2h/l)^2)\) by angular Bernstein. Summing with the masses
+costs \(O_C(w^3)\). Markov's bound at the endpoints costs
+\(O_C((h/r)r^2h)=O_C(w^2/r)\).
+
+Thus the total added mass is \(h\kappa_r+o(w^2)\), equally split
+up to \(o(w^2)\) since \(R=1+o(w^2)\) and total signed mass vanishes.
+Normalize by the common mass. Each tail now has mass
+\(h\kappa_r/2-w^2/4+o(w^2)\), and spacing in the middle again
+gives full collision mass by Lemma~\ref{lem:tails}. This attains
+\eqref{eq:lowersecond} for bounded \(rw\). Every sequence has a
+subsequence with \(rw\) bounded or tending to infinity, so the two
+constructions exclude any subsequence with normalized error bounded
+away from zero. This completes the proof of Theorem~\ref{thm:mean}.
+
+\subsection{The parity of the derivative constant}
+
+\begin{proposition}\label{prop:parity}
+With \(k=r-1\), for sufficiently large even \(r\) we have
+\(\kappa_r=k\). For odd \(r\),
+\(\kappa_r=k+\pi^2/(8k)+O(k^{-2})\).
+\end{proposition}
+\begin{proof}
+In the degree-\(r\) case set \(f=1-D/r\). Each factor
+\((\alpha-x)/(\beta-x)\) or \((\alpha-x)/(\gamma-x)\) lies in
+\((0,1)\) and differs from one by at most \(2f\). Logarithmic
+differentiation gives \(|f'|\le 2f/(\alpha-1)\), so
+\(f=O(1/r)\) uniformly by its angular average \(1/r\).
+Differentiating again gives
+\(D'=O(1/\alpha),\ D''=O(1/\alpha^2)\), using that the squares
+of the factors differ from one by at most \(4f\).
+Since the angular average of \(x\) is zero,
+\(D(0)=k+O(1/\alpha^2)\) and \(D(u)=k+O(u^2)\).
+At \(u\) logarithmic differentiation of the speed identity gives
+\[
+ \frac{p(u)p'(u)}{1-p(u)^2}=\frac{D'(u)}{D(u)}+\frac{u}{1-u^2}.
+\]
+Thus \(p(u)=O(|u|/r)\), so
+\(\kappa_r=k+ku^2/2+O(u^2+r u^4)>k\) eventually in this case.
+For even \(r\) the derivative norm at zero is \(k\) by taking
+the odd part, applying Bernstein and using \(T_k\). This forces
+the lower-degree case and gives equality.
+
+For odd \(r\), lower degree is impossible as \(T'_k(0)=0\).
+Take a critical point \(a\) of \(\cos(a)\sin(ka)\) in
+\((0,\pi/(2k))\). Then the nodal polynomial
+\((x^2-1)T'_k(x)\) has zero derivative at \(v=\sin a\).
+Derivative interpolation there on the \(k+1\) extrema of \(T_k\)
+is therefore exact through degree \(k+1\), and its coefficients
+alternate by the formula above. The norm is
+\(|T'_k(v)|\le k/\cos a\le k+\pi^2/(8k)+O(k^{-3})\).
+Hence \(|u|=O(1/k)\), and \(D(x)=k+O(1/k)\) uniformly.
+The phase at \(u\) differs by \(O(1/k^2)\) from an odd multiple
+of \(\pi/2\) since \(p(u)=O(1/k^2)\). Integrating the speed from
+the endpoint gives \(k\arccos u+O(1/k)\) up to a multiple of
+\(\pi\). Since \(k\) is even, \(|u|\ge\pi/(2k)-O(k^{-2})\),
+giving the matching lower bound.
+\end{proof}
+
+The exact derivative norm thus retains information about the
+charge grid even when the limiting tradeoff has lost it.
+Allowing a time-dependent generator would remove the common
+energy laws used in both arguments. How much can that freedom
+reduce the two costs?

@@ -250,3 +250,46 @@ As a check, \(\kappa_2=1\). The linear test gives the lower bound,
 and the derivative of a quadratic at zero is half the difference
 of its endpoint values. Thus the finite formula at distance three
 agrees with the leading term in Theorem~\ref{thm:mean}.
+
+\subsection{A finite algorithm for the mean}
+
+\begin{proposition}\label{prop:edges}
+At every feasible budget there is a mean optimizer on at most \(d+2\)
+charges. The minimum is algebraic of degree at most two.
+\end{proposition}
+\begin{proof}
+Let \(z_j\) denote the probability on charge \(j\) in its own sector.
+The constraints are nonnegativity, the \(d\) signed moment equations
+and \(\sum z_j=2\). Maximize the smaller of the two collision sums
+\(C_b=\sum_{j\equiv b\ (2)}z_j^2\). In the relative interior of a
+face of dimension at least two, choose a nonzero tangent direction
+annihilating the derivative of \(C_0\). Orient it so the derivative
+of \(C_1\) is nonnegative. By convexity both sums are nondecreasing
+along this ray until a smaller face is reached. Iterate.
+
+On a feasible support the signed Vandermonde has rank \(d\), since
+at least \(d+1\) nodes are needed. The total-mass row is independent
+by evaluation on the feasible vector. Thus vertices have \(d+1\)
+nodes and edges \(d+2\). Enumerate these supports. On a vertex
+support \(S\) the signed masses are proportional to
+\(1/\prod_{j\in S\setminus\{i\}}(i-j)\) at \(i\in S\) by Lagrange
+interpolation, so the occupied parities alternate. On each edge
+the constraints give a rational segment. Between successive zeros
+of \(C_0-C_1\) the smaller quadratic is convex. Test the ends of
+the segment and the quadratic roots in it, omitting the root test
+when the quadratics coincide.
+\end{proof}
+
+Edges matter already at \(d=2,N=3\). Both vertices have cost
+\(1/2\) and their midpoint has cost \(3/8\). In fact the first
+extra charge improves the mean only at \(d=2\). When \(N=d+1\)
+alternation permits only the two translates of the threshold
+pair. For odd \(d\) the collision sums coincide at both ends, so
+their difference has constant sign inside the segment. For even
+\(d\) reflection exchanges the sectors and the vertices, so only
+the midpoint can improve on the ends. Pascal's identity gives
+the order-\((d+1)\) binomial pair there. The threshold formula
+shows that improvement requires
+\(\binom{2d}d<2(d+1)\binom d{d/2}\). This fails at four and the
+ratio of left to right increases by the factor
+\((2d+1)(2d+3)/((d+3)(d+1))\) on stepping by two.

@@ -1,6 +1,7 @@
 \pdftrailerid{}
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage{tikz}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
@@ -17,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A sum of fixed one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least \(d\) and generators of half spectral width at most \(L\). The minimum is \((\pi+o(1))d/L\) as both \(d\) and \(L/d\) tend to infinity. At fixed distance the leading constant is \(\pi\) times the smallest pointwise norm of first derivative evaluation for polynomials of degree below \(d\) on \([-1,1]\). We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+A fixed sum of one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How small can the mean leakage be under a bound on its peak? We optimize over codes of distance at least \(d\) and generators of half spectral width at most \(L\). As \(d\) and \(L/d\) tend to infinity, the minimum worst-input mean is asymptotic to \(\pi d/L\). Achieving it forces a peak twice as large. Minimizing the peak instead makes both costs asymptotic to \(\pi^2d/(2L)\). We prove that the full limiting tradeoff is a linear optimization problem for measures on a circle. Its boundary touches a smooth lower bound at every regular polygon and has a periodic fourth-order correction near the minimum peak. We also determine the second term of the minimum mean uniformly over the relative growth rates.
 \end{abstract}
 
 \section{The cost of an exact endpoint}
@@ -50,25 +51,63 @@ any earlier measurement. Write
     P=\max_{\norm{x}=1}\int_0^1 p_x(t)\,dt,\qquad
     A_d(L)=\inf_{V,H} P .
 \]
-The input stays fixed throughout the integral.
+The input stays fixed throughout the integral. If the test time can
+also be chosen adversely, the cost becomes the peak
+\(P_{\max}=\max_{x,t}p_x(t)\) over the same inputs and times.
+
+Put \(N=\lfloor 2L/\pi\rfloor,\ r=d-1,\ h=2/N,\ w=rh\), taking
+\(N\ge d\), the precise condition for feasibility. In the
+\emph{joint limit} \(d,L/d\to\infty\) we have \(w\sim\pi d/L\).
+Along any sequence in this limit, call finite upper budgets
+\((M,K)\) attainable if there are designs with
+\(\limsup P/w\le M\) and \(\limsup P_{\max}/w\le K\).
+
+\begin{theorem}[Joint budgets]\label{thm:budgets}
+The attainable pairs are exactly those for which an even positive
+measure \(\rho\) on \(\mathbb R/\pi\mathbb Z\) satisfies
+\begin{equation}\label{eq:circle}
+ \int |\sin y|\,d\rho=1,\qquad m=\int d\rho\le M,\qquad
+ m-c_k\le K\quad(k\ge1),\qquad c_k=\int\cos(2ky)\,d\rho .
+\end{equation}
+The least mean budget is \(1\) and the least peak budget is
+\(\pi/2\). For every sequence of designs in the joint limit,
+\[
+ P/w\to1\ \Longrightarrow\ P_{\max}/w\to2,\qquad
+ P_{\max}/w\to\pi/2\ \Longrightarrow\ P/w\to\pi/2.
+\]
+These assertions also hold at distance exactly \(d\).
+\end{theorem}
+
+At the minimum mean the measure must put its entire mass where
+\(|\sin y|=1\). At the minimum peak it must spread uniformly
+around the circle, apart from irrelevant mass at zero. Between
+these extremes we give finite linear programs with a uniform
+error bound and determine where regular polygons attain the
+optimum. The spacing of the polygons remains visible in the
+fourth-order term of the boundary near the minimum peak.
 
 \begin{theorem}[Mean leakage]\label{thm:mean}
-For \(d\to\infty\) and \(L/d\to\infty\),
+In the joint limit,
 \[
-                    A_d(L)=(\pi+o(1))\,\frac dL .
-\]
-For fixed \(d\) and \(L\to\infty\),
-\[
-  A_d(L)=\frac{\pi\kappa_{d-1}}{L}+O_d(L^{-2}),\qquad
-  \kappa_r=\min_{u\in[-1,1]}\ \max_{\substack{\deg p\le r\\
+ A_d(L)=h\kappa_r-\frac{11}{12}w^2+o(w^2),\qquad
+ \kappa_r=\min_{u\in[-1,1]}\ \max_{\substack{\deg p\le r\\
                           \norm{p}_\infty\le1}}|p'(u)| ,
 \]
 where the polynomials are real and the norm is on \([-1,1]\).
-Both formulas also hold with distance required to be exactly \(d\).
+For fixed \(d\) and \(L\to\infty\),
+\(A_d(L)=\pi\kappa_r/L+O_d(L^{-2})\).
+Both formulas hold also at distance exactly \(d\).
 \end{theorem}
 
-The problem is feasible precisely for \(L\ge\pi d/2\).
-At this threshold the energy distributions of the logical basis
+The difference between \(\kappa_r\) and \(r\) matters when the
+grid is very fine. Even an error of order one in the derivative
+constant can overwhelm the entire second term. At finite \(N\)
+we give exact costs for distances two and three and a finite
+algorithm using only rational operations and quadratic roots
+at all distances.
+
+\subsection{Why a circle appears}
+At the feasibility threshold the energy distributions of the logical basis
 states are forced. At large budgets they have a different shape.
 Each can concentrate almost all its mass at one energy. These two
 energies must differ by at least \(\pi\) to give the opposite signs
@@ -86,6 +125,17 @@ even grid and a lower bound on the odd grid. When \(L\) is small
 compared with \(d^2\), even two-sided sampling at this spacing need
 not control the polynomial near the ends. We damp both ends and
 estimate a difference near the centre.
+
+For the peak we must control all frequencies of the tails.
+A local polynomial test forces a sine moment on their combined
+mass. Folding its argument modulo \(\pi\) retains the even
+frequencies, each tested by a possible gate time. The difficulty
+is reversing this operation. A squared sinc factor lifts a
+circle density to two tails on the line and interpolates the
+missing frequencies. Sampling the tails on the physical grid
+then leaves small errors in many moments. The same polynomial
+bound controls the total positive mass needed to correct them
+all at once.
 
 \subsection{Comparison with prior work}
 Ehara and Haruna \cite[Theorem~3 and (S31)--(S35)]{eh}
@@ -116,8 +166,22 @@ bounds from equally spaced samples see Rakhmanov \cite[Theorem~1]{rakh}.
 Section~\ref{sec:cost} needs the leading constant for a derivative
 under alternating one-sided constraints.
 
+A rational grid used in Section~\ref{sec:osc} is the extremal
+polynomial of the periodic Tur\'an problem in Ivanov and Ivanov
+\cite[Secs.~7--8, Lemma~1]{ivanov}, after a permutation of its
+samples. The same nodes enter the theta formula for powers of cycles
+of Bachoc, P\^echer and Thi\'ery \cite[Theorem~1.2 and Sec.~3]{bpt}.
+We use the grid to attain simultaneous variance bounds on Fourier
+frequencies. The oscillation concerns the limiting budget curve,
+after the joint limit has been taken.
+
 \input{laws}
 \input{cost}
+\input{circle}
+\input{frontier}
+\input{oscillation}
+\input{second}
+\input{contacts}
 \input{disclosure}
 \input{references}
 \end{document}

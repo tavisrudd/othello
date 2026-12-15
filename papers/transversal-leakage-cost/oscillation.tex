@@ -1,0 +1,252 @@
+\section{The first oscillation near the minimum peak}\label{sec:osc}
+
+Write \(B(M_q)=K_0(q)\). As a function of \(s=a-M_q\), this lower
+bound is analytic at zero by inversion in \(1/q\), with
+\[
+ B(a-s)=a+\frac a3 s^2+\frac{2a^2}{9}s^3+O(s^4).
+\]
+The mean gap between consecutive integer contacts is
+\(a/q^2+O(q^{-3})\). By convex interpolation the excess
+\(E(q)=K_*(M_q)-K_0(q)\) is \(O(q^{-4})\).
+The next term records how far each multiple of \(q\) lies from
+an integer.
+
+\begin{theorem}\label{thm:osc}
+Put \(V_0(t)=\{t\}(1-\{t\})\), where braces denote fractional part.
+Uniformly as real \(q\to\infty\),
+\[
+ K_*(M_q)=K_0(q)+q^{-4}H_1(q)+o(q^{-4}),\qquad
+ H_1(x)=\frac{\pi}{4}\sum_{j=1}^\infty\frac{V_0(jx)}{j^4}.
+\]
+In particular \(K_*(a-s)\) has the expansion above through order
+three and no fourth Taylor coefficient.
+\end{theorem}
+
+The nonnegative remainders in~\eqref{eq:remainder} force Fourier
+mass near multiples of \(q\). We first show that each cluster has
+mass tending to one and mean displacement tending to zero. Its
+variance then costs at least the variance of rounding to the two
+neighbouring integers. The difficulty is to attain all those
+bounds at once while keeping the measure positive.
+
+\subsection{Mass near the multiples}
+Take an optimizer at \(M=M_q\). By~\eqref{eq:remainder} and the bound on \(E(q)\), every
+nonnegative remainder is \(O(q^{-4})\). Divide the integers \(k\) into
+intervals \(I_j\) centered at \(jq\) of length \(q\), splitting ties equally.
+Write \(m_j=\sum_{I_j}u_k,\ b_j=\sum_{I_j}(k-jq)u_k\). Then
+\begin{equation}
+ m_0=1+O(q^{-2}),\qquad
+ \sum_{I_j}(k-jq)^2 u_k=O((1+|j|)^4).
+ \label{eq:windows}
+\end{equation}
+For \(j=0\) use the lower bound by a constant times \(1/k^2\) in the
+sum of~\eqref{eq:remainder}. For \(j\ne0\) use \(|\sin(\pi k/q)|\ge2|k-jq|/q\).
+
+All \(m_j\) are uniformly bounded. In fact the triangular sum
+\(S_n(l)=\sum_k (1-|k-l|/n)_+u_k\) is bounded by \(S_n(0)\) for
+integer \(l\) and positive integer \(n\), since it is the integral
+against \(\mu\) of the nonnegative Fej\'er kernel
+\(n^{-1}|\sum_{v=0}^{n-1}e^{2\pi i vt}|^2\) multiplied by
+\(e^{2\pi i lt}\). For \(n=\lfloor q/2\rfloor\)
+this upper bound is \(1+O(q^{-2})\), and boundedly many central halves
+of such windows cover any \(I_j\). Therefore \(|b_j|=O((1+|j|)^2)\).
+For \(n=\lfloor q\rfloor\) instead, \(S_n(0)=1+O(1/q)\) by~\eqref{eq:windows}
+and the first absolute moments on \(I_{\pm1}\). Its kernel has value \(n\)
+at zero, and \(n\lambda\ge n/q\), so \(S_n(l)=1+O(1/q)\) uniformly.
+Indeed the atom contributes \(n\lambda\) to every modulated
+kernel integral and the remaining integral has modulus at most
+\(S_n(0)-n\lambda=O(1/q)\).
+At \(l\) nearest \(jq\), the same first moment bounds on the central
+and adjacent intervals give \(S_n(l)=m_j+O_j(1/q)\). In particular
+\(m_j\to1\) for every fixed \(j\).
+
+\subsection{Locating the centres to within a vanishing error}
+For each fixed integer \(J\ge2\) choose a real odd sequence \(d\) supported
+at \(\pm1,\pm J\) with
+\(\sum j d_j=-1,\ \sum j^3d_j=0\).
+Use the function
+\[
+ f(x)=\mathrm{sinc}^2(\pi x)
+       +\sum_j d_j(x-j)\mathrm{sinc}^2(\pi(x-j)).
+\]
+Then \(f(j)=\mathbf1_{j=0},\ f'(j)=d_j\). Its transform is
+\[
+ \phi(t)=(1-|t|)_+ +
+ \frac{\operatorname{sign}(t)}{2\pi i}\mathbf1_{|t|<1}
+ \sum_j d_j e^{-2\pi i jt}.
+\]
+Indeed inverse transformation gives \(f\), by integration by
+parts on the two linear pieces of the tent. The moment choices
+give \(\phi(0)=1\) and \(\phi(t)=O_J((1-|t|)^3)\) inside the support.
+Also \(f''(x)=O_J((1+|x|)^{-6})\) by expanding
+\(\pi^2 f(x)/\sin^2(\pi x)=x^{-2}+\sum d_j/(x-j)\) at infinity.
+Now \(g(t)\gg q^{-1}(1-q|t|)^3\) on its central support by Taylor's
+formula. On this support \(q|\phi(qt)|\ll_J q^2g(t)\).
+Periodizing \(q\phi(qt)\) and using~\eqref{eq:remainder} yields
+\[
+ \sum_k u_k f(k/q)=q\lambda+O_J(q^{-2})=1+O_J(q^{-2}).
+\]
+Here \(g(0)\asymp q^{-1}\), so \(\lambda=1/q+O(q^{-3})\).
+On the other hand Taylor expansion on \(I_j\) and~\eqref{eq:windows} give the same
+sum as \(m_0+q^{-1}\sum_j d_j b_j+O_J(q^{-2})\). The remainders
+are summable by the sixth-power decay. Thus
+\(b_J-J^3 b_1=o_J(1)\) by oddness and the moment choices.
+Since \(|b_J|=O(J^2)\) uniformly, letting \(J\) grow after taking the
+limit superior gives \(b_1\to0\), and then \(b_j\to0\) for every fixed \(j\).
+
+\subsection{The variance cost}
+Consider any sequence with \(\{q\}\to\theta\).
+Write \(v=\{jq\}\). Each displacement \(D=k-jq\) satisfies
+\(D^2\ge (1-2v)D+V_0(jq)\), since \((D+v)(D+v-1)\ge0\).
+Restrict to \(|D|\le R\) for fixed \(j\). The omitted mass and absolute
+first moment are \(O_j(R^{-2})\) and \(O_j(R^{-1})\) by~\eqref{eq:windows}.
+Thus the restricted second moment has limit inferior at least
+\(V_0(j\theta)-O_j(R^{-1})\). On that bounded window the multiplier of
+\(u_k\) in~\eqref{eq:remainder}, times \(q^4\), is \(D^2/(4j^4)+o_{j,R}(1)\)
+for \(j\ne0\). Sum over finitely many positive and negative \(j\), send \(R\)
+and the number of intervals to infinity, and use \(K/(C-g(0))\to a\).
+This gives \(\liminf q^4E(q)\ge H_1(\theta)\).
+
+\subsection{Attaining the variance bounds at rational phases}
+
+All parameters in this construction refer to the circle problem,
+after passage to the joint limit. In particular \(N\) below is
+the integer part of the polygon parameter, independent of any
+physical charge grid. Fix coprime \(1\le r<b\), and let \(p=bN+r,\ q=p/b\) with \(N\to\infty\).
+Put \(v_j=\{jr/b\},\ k_j=\lfloor jq\rfloor\) for \(1\le j<b\).
+We seek a probability on the \(p\)-grid with weights
+\[
+ \mu_l=\frac1p\left(1+2\sum_{j=1}^{b-1}U_j\cos(2\pi k_j l/p)\right).
+\]
+For large \(N\) the frequencies \(\pm k_j\) are distinct and nonzero
+modulo \(p\), since \(p-k_{b-j}=k_j+1\) and the adjacent centers are \(q\)
+apart. The weights sum to one. Prescribe \(\mu_l=0\) for \(1\le l<b\).
+
+These are the samples from the periodic Tur\'an problem mentioned
+in the introduction. In the notation of \cite[Sec.~8, Lemma~1
+and the identity before Lemma~2]{ivanov}, let \(R\) invert \(b\)
+modulo \(p\). The samples of \(f_{b,p}(Rl)\) normalized to sum
+one have the required frequencies and zeros, since
+\(b k_j\equiv-(jr\bmod b)\pmod p\). We give the argument at
+fixed \(b\) to obtain the coefficient estimates and to see
+positivity directly.
+
+\paragraph{The limiting equations.}
+Write \(z=1/p\). The equations read
+\[
+ 1+2\sum_j U_j\cos(2\pi(jl/b-v_j lz))=0.
+\]
+Keep one row for \(1\le l\le b/2\), and for \(1\le l<b/2\)
+take the difference of rows \(l\) and \(b-l\), divided by \(z\). This system
+is analytic at zero. Up to a nonzero constant the limiting difference
+rows are \(\sum_j v_j U_j\sin(2\pi jl/b)=0\).
+By finite Fourier inversion on the odd subspace these say
+\(v_jU_j=v_{b-j}U_{b-j}\). In the retained rows the cosine transform
+of the even vector with entries \(1\) at zero and \(U_j+U_{b-j}\)
+elsewhere vanishes off zero. Thus \(U_j+U_{b-j}=1\), also at
+\(j=b/2\) when present. The unique solution is \(U_j=1-v_j\).
+
+Consequently the system is invertible for sufficiently small \(z\) and
+its solution is positive with \(U_j=1-v_j+O_b(z)\). In each retained
+row the term linear in \(z\) from expanding the cosine has zero coefficient
+at the limiting solution by the sine equations. Fourier inversion again
+gives \(U_j+U_{b-j}=1+O_b(z^2)\). In particular,
+\[
+ \lambda=\mu_0=b/p+O_b(p^{-3})=1/q+O_b(q^{-3}).
+\]
+
+\paragraph{Positivity on the grid.}
+For \(l\equiv h\bmod b\) write \(x=l/p\). Then \(p\mu_l\) is the
+value at \(x\) of
+\[
+ P_h(x)=1+2\sum_j U_j\cos(2\pi(jh/b-v_j x)).
+\]
+Let \(d\equiv r^{-1}h\bmod b,\ 0\le d<b\). Permuting by \(j\mapsto bv_j\)
+shows that \(P_h\) converges in \(C^2\) on compact sets to
+\[
+ F_b((d-x)/b),\qquad
+ F_b(t)=b^{-1}\left|\sum_{m=0}^{b-1}e^{2\pi i mt}\right|^2.
+\]
+By evenness of the grid weights it suffices to use \(0\le x\le1/2\).
+The limit is strictly positive there except at \(x=0\) when \(h\ne0\).
+In that case the zero is quadratic. Thus for some fixed neighborhood
+of zero \(P_h\) is strictly convex for large \(p\). Its roots include
+\(h/p\) and \((h-b)/p\) by the prescribed zeros and evenness, taking
+\(1\le h<b\). These are adjacent points of this residue class. Every
+sample in that neighborhood is therefore nonnegative. On the remaining
+compact interval positivity follows from uniform convergence. This
+proves positivity on the whole grid.
+
+\subsection{Restoring the prescribed mean}
+The Fourier coefficients of this probability are one on \(p\mathbf Z\),
+\(U_j\) on \(\pm k_j+p\mathbf Z\), and zero elsewhere. For each
+positive integer \(j\) the only frequencies near \(jq\) are its floor
+and ceiling, with coefficients tending to \(1-\{jq\},\{jq\}\)
+respectively, or a single coefficient one for integral \(jq\).
+The sine expectation tends to \(1/a\) by the absolutely convergent
+series and the absence of frequencies \(0<k<\lfloor q\rfloor\).
+Set \(K\) equal to its reciprocal, and let \(M=K(1-\lambda)\).
+Deleting the atom from \(K\mu\) gives a feasible pair \((M,K)\).
+There is no mass at \(0<|t|<1/q\).
+
+For this pair~\eqref{eq:remainder} has only the Fourier sum on the right. At each
+frequency \(k=jq+D,\ |D|\le1\), its multiplier times \(q^4\)
+is bounded by \(O(j^{-4})\) and tends to \(D^2/(4j^4)\) for each
+fixed \(j\) and displacement along this progression. The weighted second
+moment tends to \(V_0(jr/b)\). Dominated convergence, with \(K\to a\),
+gives
+\[
+ C(K-K_0)-g(0)(K\lambda-K_0/q)=q^{-4}H_1(r/b)+o_b(q^{-4}).
+\]
+Since \(g(0)=O(1/q)\), the atom estimate implies
+\(K-K_0=O_b(q^{-4})\) and \(M-M_q=O_b(q^{-3})\).
+
+Differentiation gives
+\(B'(M_q)=-g(0)/(C-g(0))\). Thus the last display measures the
+vertical excess above the tangent at \(M_q\), multiplied by
+\(C-g(0)\to1\). Mix the constructed pair with the integer contact at
+\(N\) or \(N+1\) on the opposite side of \(M_q\), as needed. The weight
+of that contact is \(O_b(q^{-1})\) since its horizontal distance is
+of order \(q^{-2}\) at fixed nonzero phase. Its excess above the
+tangent is \(O(q^{-4})\) by bounded curvature of \(B\) near \(a\). Affinity
+therefore gives the required upper bound at exactly \(M_q\).
+
+\paragraph{Arbitrary phases.}
+For \(q=N+\theta_N\) with \(\theta_N\to\theta\in(0,1)\), bracket
+the limiting phase by fixed rationals \(u<\theta<v\) in \([0,1]\).
+Use convexity between \(M_{N+u}\) and \(M_{N+v}\). The scaled chord
+error for \(B\) is \(O((v-u)^2)\) since \(M'_q\sim a/q^2\). Thus the
+limsup of \(q^4(K_*(M_q)-B(M_q))\) is at most
+\(\max(H_1(u),H_1(v))+O((v-u)^2)\). Continuity of \(H_1\) and the lower bound give the
+limit. The phases 0 and 1 follow by interpolation between integer contacts, since the scaled chord error there is \(O(V_0(q))\). Compactness now
+gives the stated uniform remainder.
+Since \(s\sim a/q\) and \(H_1\) is zero at integers and positive
+at half-integers, the fourth coefficient cannot exist. This
+proves Theorem~\ref{thm:osc}.
+
+\begin{corollary}\label{cor:curvature}
+For integers \(N\to\infty\) put \(M=M_N+ax/N^2\). Locally uniformly
+in real \(x\),
+\[
+ N^4(K_*(M)-B(M_N)-B'(M_N)(M-M_N))
+ \longrightarrow \frac{\pi^3}{24}x^2+H_1(x).
+\]
+The distributional second derivative of the limit is
+\[
+ \frac{\pi}{2}\zeta(3)
+ \sum_{\substack{r\in\mathbf Z,\ b\ge1\\(r,b)=1}} b^{-3}\delta_{r/b}.
+\]
+\end{corollary}
+\begin{proof}
+The real parameter at \(M\) is \(N+x+o(1)\) locally uniformly,
+and \(B''(a)=2a/3\). Apply Theorem~\ref{thm:osc} and continuity
+of \(H_1\). The second derivative of \(V_0(jx)\) is
+\(-2j^2+2j\sum_{\ell\in\mathbb Z}\delta_{\ell/j}\).
+Summing cancels the smooth curvature by
+\(\sum_{j\ge1}j^{-2}=\pi^2/6\), and grouping by reduced denominator
+gives the stated weights. They define a locally finite measure
+by comparison with \(\sum b^{-2}\).
+\end{proof}
+The atoms describe the rescaled limit. Whether the original
+boundary has corners at specific finite budgets is a separate
+question.

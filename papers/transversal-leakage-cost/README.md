@@ -6,16 +6,19 @@ Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
 
-A sum of fixed one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least $d$ and generators of half spectral width at most $L$. The minimum is $(\pi+o(1))d/L$ as both $d$ and $L/d$ tend to infinity. At fixed distance the leading constant is $\pi$ times the smallest pointwise norm of first derivative evaluation for polynomials of degree below $d$ on $[-1,1]$. We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+A fixed sum of one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How small can the mean leakage be under a bound on its peak? We optimize over codes of distance at least $d$ and generators of half spectral width at most $L$. As $d$ and $L/d$ tend to infinity, the minimum worst-input mean is asymptotic to $\pi d/L$. Achieving it forces a peak twice as large. Minimizing the peak instead makes both costs asymptotic to $\pi^2d/(2L)$. We prove that the full limiting tradeoff is a linear optimization problem for measures on a circle. Its boundary touches a smooth lower bound at every regular polygon and has a periodic fourth-order correction near the minimum peak. We also determine the second term of the minimum mean uniformly over the relative growth rates.
 
-## Why the mean matters
+## What the test time costs
 
-A gate can act exactly on the code at the end while leaving the code almost entirely halfway through. If a test time is chosen uniformly and the input is fixed in advance, the mean is the chance that the test fails. We optimize that chance over the code design too. The result gives a limit on what any design with the same distance and generator budget can achieve.
+A gate can act exactly on the code at the end while leaving the code almost entirely halfway through. If a test time is chosen uniformly and the input is fixed in advance, the mean is the chance that the test fails. We optimize that chance over the code design too. Optimizing this test doubles the leading leakage at the worst instant. A designer who must tolerate either test can use the budget curve to decide which pairs of bounds are possible.
 
 ## Reading the proof
 
 - [The spectral reduction](laws.tex) turns the two logical signs into even and odd charges. Encoded labels let a physical code realize both distributions even when their largest atoms occupy adjacent charges.
 - [The sharp cost](cost.tex) comes from balancing those two atoms with small tails. A polynomial separates the atoms. A linear program shows how cheaply the tails can compensate.
+- [The circle criterion](circle.tex) lifts a measure back to a code, correcting all the required moments and controlling every test time.
+- [Finite bounds](frontier.tex) certify the limiting cost at intermediate budgets. [The fourth-order term](oscillation.tex) describes the gap between regular polygons.
+- [The second term of the mean](second.tex) comes from the distribution of the small atoms. [Rounding the contacts](contacts.tex) treats grids fine enough to resolve the pointwise derivative constant.
 - At the minimum feasible budget, the distributions are forced by finite differences. As both $d$ and $L/d$ tend to infinity, near-optimal laws concentrate at neighbouring charges near the middle of the rescaled grid.
 
 ## Related work
