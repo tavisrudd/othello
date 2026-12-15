@@ -88,10 +88,40 @@ At the other endpoint the product bound \(MK\ge2\) and the exact odd-denominator
 \]
 Indeed consecutive odd q give \(M=\sec(\pi/(2q))\) with gap \(O(q^{-3})=O(s^{3/2})\). The error in linear interpolation of \(2/M\) between them is quadratic in the gap. Convexity supplies the upper bound.
 
+* All intermediate budgets with certified absolute error
+:PROPERTIES:
+:ID: org:01a277bb-5ca6-70f5-b575-4dafe0e912f6
+:ADDED: [2026-12-14 Mon 20:24]
+:END:
+
+For even \(q\ge4\) let \(K^{[q]}(M)\) minimize K in the same measure problem restricted to the q-point grid \(j\pi/q\). This is an ordinary linear program with algebraic coefficients, q nonnegative weights, the two integral constraints and just q−1 Fourier inequalities. Let \(\sigma_q=(1+\cos(\pi/q))/2\). Then uniformly for \(1\le M\le\pi/2\),
+\[
+ \sigma_q K^{[q]}(M)-2(1-\sigma_q)M
+ \ \le\ K_*(M)\ \le\ K^{[q]}(M).
+\]
+The width is at most \((2+\pi)\pi^2/(4q^2)\). Doubling q gives nested upper bounds. In particular no guessed truncation of the higher frequencies is required.
+
+To prove the lower certificate, first round a unit mass at y to grid points z with probabilities
+\[
+ p_z(y)=q^{-1}\left|\sum_{j=1}^{q-1}b_j e^{2ij(z-y)}\right|^2,
+ \qquad b_j=\sqrt{2/q}\sin(\pi j/q).
+\]
+By discrete orthogonality the probabilities sum to one. The Fourier expansion of the squared modulus has nonnegative coefficients \(d_\ell=\sum b_j b_{j+\ell}\) (zero extension), supported on \(|\ell|\le q-2\), with \(d_0=1,\ d_1=\cos(\pi/q)\) by the sine recurrence. Consequently
+\[
+ \mathbb E(e^{2ikz}\mid y)=\sum_{\ell\equiv k\bmod q}d_\ell e^{2i\ell y}.
+\]
+The coefficient sum for any residue is at most one by evaluating at y=0. For a nonzero residue this need *not* be one. This is harmless because \(K\ge m\) by averaging the Fourier deficits. The new cosine integral is at least \(m-K\), preserving every deficit bound. Rounding preserves evenness. At frequency one there is no alias, so the triangle inequality gives
+\[
+ \mathbb E(|\sin z|\mid y)\ge |1-d_1e^{2iy}|/2\ge \sigma_q|\sin y|.
+\]
+The second inequality follows by squaring, leaving \((1-d_1)^2\cos^2 y\) before division by four.
+
+Round an optimizer with budget \(\sigma_q M\) when this is at least one. After dividing by the new sine integral, its budgets are at most \(M,K_*(\sigma_q M)/\sigma_q\). Convexity and \(K_*(M)\ge2/M\) with equality at one bound every descending slope in magnitude by two. This proves the claimed estimate. If \(\sigma_q M<1\), use \(K^{[q]}(M)\le2\) from the grid point \(\pi/2\) and \(K_*(M)\ge2-2(M-1)\), giving the same estimate. The width follows from \(1-\sigma_q\le\pi^2/(4q^2)\).
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a277b8-9779-75b7-89f0-a4ea8e0828d1
 :ADDED: [2026-12-14 Mon 20:21]
 :END:
 
-Why the two endpoints differ: single frequencies can saturate the product bound, but equality of every cosine deficit forces the uniform measure after removing invisible mass at zero. The regular grids mediate this change. A formula for every intermediate point has not been established.
+Why the two endpoints differ: single frequencies can saturate the product bound, but equality of every cosine deficit forces the uniform measure after removing invisible mass at zero. The regular grids mediate this change. The finite programs certify every intermediate value to arbitrary precision. A closed expression between contacts remains open.
