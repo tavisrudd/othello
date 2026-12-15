@@ -1,0 +1,326 @@
+#+title: C1638 · Fault-tolerant recovery, Steiner systems and additive completion
+#+date: 2026-12-15
+
+Full text count 0. The decisive comparison uses the actual statement
+of Theorem 3 in the Russian original at depth partial. This audit of
+[[file:robust.org][robust.org]] (7c72d6dfd) uses eleven external works, counting the two
+versions of E as one work, plus the local algorithm source. The ledger
+below is private. No forward-citation closure or overall priority claim.
+
+* Claim and provenance ledger
+:PROPERTIES:
+:ID: org:01a27a1b-9a24-7462-97d7-3f0fac173a0b
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+- R1. The exact degree k+1 classification in robust.org is pre-empted as
+  an additive classification by N, Theorem 3, parts 1–3. Credit that
+  theorem for the classification. The coding reduction by interpolation
+  and the defect bound below are separate claims. The constant sum,
+  multipliers and arbitrary abelian groups do not circumvent the
+  precedent. P already gives the abstract triple case. Q led directly
+  to N for the quadruple case. B and E concern strength two and their
+  displayed larger block sizes have different quantifiers.
+- R2. The count test for a single MDS coset at distance d−2 is an
+  elementary design equality case. Avoid claiming a first general
+  design theorem. D Theorem 4.5 already recovers the weight distribution
+  from precisely that count. K Proposition 1 is about extending by a
+  deep hole, one weight higher at finite evaluation sets. W Theorem 1.1
+  assumes a design in a related almost MDS code. The direct matrix
+  argument for multiple targets and the per-loss success fractions are
+  useful operational statements. Y Theorem 3 instead derives attainable
+  concurrent service from design hypotheses. No priority clearance.
+- R3. Under the explicit screening limits below the quantitative
+  link bound and its sharp odd-characteristic example are candidates
+  for further checking. They concern positive defect where N classifies
+  zero defect. The search does not establish priority for a lower bound
+  on ordinary lines, a subset-sum inequality or the character proof.
+- R4. For the prescribed-target algorithm, retain attribution to L
+  for full span and its methods. F Theorem 1 and M Theorem 1 situate
+  different margins of the parameter space. In this screen I did not
+  locate the same bounded-block, arbitrary-target guarantee. No claim
+  about all matroids, later weighted variants or general time lower
+  bounds follows. This row is a preliminary check only.
+
+These are initial rows for a private extension. They replace no earlier
+public verdict. No manuscript, snapshot, summary or public ledger was
+changed. The exact classification alone is retired as a priority target.
+
+* R1. Reduction and an alternative proof
+:PROPERTIES:
+:ID: org:01a27a1b-9a24-7462-97d7-3f0ed7e488ab
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+Put m=k+1. For a degree-m representative over the evaluation set X
+divide by its leading coefficient and write the next coefficient as
+−C. Specifying k distinct zeros forces the last root to be C minus
+their sum. The desired extra zero must lie in X outside those k points.
+This is exactly the constant-sum completion problem. For an arbitrary
+abelian group G and C in G, embed G by the first factor in
+
+  (G ⊕ Z) / ⟨(C,−m)⟩.
+
+The embedding is injective by the second coordinate. Subtract the
+class of (0,1) from every point. This converts the problem to N's
+zero-sum problem. Translation leaves point differences in the original
+group, so the resulting subgroup models descend. The marked constant
+is fixed by adding m times the translation back. This also explains
+why changing the coefficient of degree k gives no new abstract case.
+
+Here is a direct character proof, useful for locating the obstruction.
+Let |X|>m. Size m+1 is impossible, because fixing m−2 points would
+require the other three points to be paired without fixed points.
+Size m merely requires total sum C.
+
+** Triples
+:PROPERTIES:
+:ID: org:01a27a1b-9a24-7462-97d7-3f0db03965d4
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+Let Y have size s≥5 and suppose each pair completes to a distinct third
+point of sum C. Translate one point to zero, adjusting C accordingly.
+For each x the map y↦C−x−y permutes Y minus x. Summing gives
+2ΣY=(s−1)C+(3−s)x. Consequently (s−3)Y=0 and the subgroup generated
+by Y is finite. It contains the adjusted C. For any complex character χ
+put P=Σ_{y∈Y}χ(y), c=χ(C). Applying the same permutation identity to
+the character gives, for every z=χ(x),
+
+  z³−P z²+c conjugate(P) z−c=0.
+
+There are at most three phases. If there are three, their product is c.
+Two different phases complete to the remaining phase. Fixing a point
+pairs the two other fibres bijectively. Thus the three sizes agree and
+are at least two. A pair within one fibre must complete within it,
+since a second phase as completion would contradict distinctness of
+the three roots and their product. Hence each phase cubes to c.
+
+If there are two phases a,b, relabel so that c=a²b by completing a
+mixed pair. The b fibre cannot be a singleton since then every pair in
+the a fibre would have the same completion. Fixing the first member
+and varying the second contradicts cancellation. A pair in the b
+fibre cannot complete in the a fibre. Therefore b³=c and b²=a².
+
+Since Y contains zero, one phase is 1. Every character on the generated
+group thus has order 1, 2 or 3. Orders 2 and 3 cannot coexist because
+their product would have order 6. By finite abelian duality the group
+is elementary abelian of exponent 2 or 3. In exponent 3 the three-phase
+case gives χ(C)=1 for all characters, hence C=0. Completing pairs
+gives negation and addition, with doubling equal to negation. In
+exponent 2 the point C is forbidden since a pair containing it would
+repeat its partner. Translating by C and adjoining zero gives an
+additively closed set. Undoing the translations, the possibilities
+are h+H with H elementary ternary, or h+(H minus zero) with H elementary
+binary. In both models C=3h in the original group. Both work by addition.
+
+** Higher strengths
+:PROPERTIES:
+:ID: org:01a27a1b-9a24-7462-97d7-3f0c56408a8e
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+For m=4, deleting x gives a triple system on all other points with
+constant C−x. The models for two different deletions have the same
+exponent since their intersection contains two distinct points. The
+ternary option would give C−x=3y for every y different from x, impossible
+when varying x. Thus all pair differences are killed by two, using a
+third point for deletion. Translate one point to zero. Now C also belongs
+to this binary group. For every x the triple model completes X minus x to
+an affine binary subspace by adjoining C+x. If C≠0 the completions from
+two different deletions are distinct subspaces of size |X| sharing at
+least |X|−2 points. A proper affine intersection has at most half that
+size. Thus C=0 in this frame, and X is affine binary. Undoing translation
+gives X=h+H and C=4h. Conversely the fourth point is distinct by cancellation.
+
+For m≥5 delete any m−4 points. The rest must be affine binary by the
+preceding case. Swapping one deleted point gives two different affine
+subspaces sharing all but one of their points, again impossible. These
+arguments recover all nontrivial cases in N, including the two alternatives
+under part 1, by setting C=0. No claim that the proof is historically first.
+
+* R3. Counting failure when exact completion is impossible
+:PROPERTIES:
+:ID: org:01a27a1b-9a23-767f-b8ac-35498ccc4a37
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+Work in a finite field of characteristic p>3 with n=r+k, r≥3, k≥2.
+Let F be the number of k-subsets failing the radius r−1 test for a
+degree k+1 representative as above. Set s=r+2 and put
+
+  B(s) = s/2       for s even,
+         s−1       for s odd and s not congruent to 3 modulo p,
+         s−3       for s odd and s congruent to 3 modulo p.
+
+Then F/binom(n,k) ≥ B(s)/binom(s,2). This bound holds for every
+coefficient C and every evaluation set of the specified cardinality.
+
+Indeed fix k−2 erased points. The remaining s points have a triple
+completion problem with a modified constant. Translate to make this
+constant zero by dividing by three. Draw the graph of failed pairs.
+At each vertex x the successful partners are paired by y↦−x−y, so
+the failure degree has the parity of s−1. This proves the even case.
+For odd s every nonisolated vertex has degree at least two. At an
+isolated x the first-moment equation from the triple proof still holds.
+If s differs from 3 in the field, it allows at most one isolated vertex.
+Otherwise for each isolated x the same pairing negates y+x/2, giving
+
+  Σ_{y∈Y}(y+x/2)³ − (3x/2)³ = 0.
+
+The leading coefficient as a cubic in x is (s−27)/8=−3 in this field.
+There are at most three isolated vertices. This proves the stated bounds
+on failed pairs by the degree sum. Each failed k-set contributes to
+binom(k,2) links, giving the fraction asserted.
+
+For k=2 and X an additive subgroup of size s in this characteristic,
+choose C in X. The only perfect vertex is C/3. Every other x has just
+the two failed partners C−2x and (C−x)/2 because the third root always
+lies in X and can fail only by repetition. Thus precisely s−1 pairs
+fail. This attains the lower bound for every admissible p-power size,
+even when the ambient field is larger. The operational optimum at
+that size has success probability 1−2/s over uniform two-loss patterns.
+
+* Bounded extraction and scope
+:PROPERTIES:
+:ID: org:01a27a1b-9a23-767f-b8ac-3548cbabf4c4
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+N §2, Remark 1 points to noncommutative groups. That changes the
+recovery problem, so it was not pursued. Its §2.1 and references
+[9–13] were inspected for design connections. Q is a concrete later
+use of N, and E checks the recent additive-design terminology. This
+was a targeted inspection, not enumeration of citations. Two nearby
+possibilities were tested. Translating the sum in an overgroup fails
+to evade R1. Retaining incomplete links gives R3 with a sharp family.
+A coding check for R2 is to append one row w representing the coset to
+a generator of ker A. At minimum support r−1 the resulting row code
+has dimension k+1 and distance r−1. Every k columns are independent.
+Its dependent (k+1)-sets are exactly the zero sets of minimum solutions,
+since a dependence of those rows restricted to these positions must
+involve the appended row. Consequently the dual is [n,r−1,k+1] and
+W Theorem 1.1 applies in the Steiner case with λ=1. Its design input
+must still be proved, not inferred just from these code parameters.
+
+For R4, L is obtained at T=V with exactly its stated operation count
+after basis reduction. The two vulnerable purchases spanning respectively
+⟨e₁,e₂⟩ and ⟨e₁⟩ pass the one-loss test for T=⟨e₁⟩ while failing the
+full-span test. F's budget parameter and regularity assumption do not
+give the prescribed-rank bound. M's oracle model does not follow from
+finite-field subspace algorithms. No allocation or cross-lane edit.
+
+* Sources and read depth
+:PROPERTIES:
+:ID: org:01a27a1b-9a23-767f-b8ac-3547b8a28d3d
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+The labels are the only individual sources promoted from screening.
+For every cached PDF the key below is also the DOI or arXiv identifier.
+Access was through the shared lit-search PDF cache and its pdftotext
+extraction. Hashes are SHA-256 of the PDFs. Line numbers refer to
+these extractions unless specified. Statements above outside the cited
+source results are the auditor's deductions.
+
+- N. F. K. Nilov and A. A. Polyanskii, Russian original, 2021, DOI
+  10.4213/mzm12761, https://www.mathnet.ru/rus/mzm12761 .
+  Depth partial. MathNet PDF via web search, pp. 100–103, §2 definition,
+  Example 2, Theorem 3 parts 1–3 on p. 102, Remark 1 and start of §2.1,
+  §4 opening on p. 106 and bibliography [6–13]. The three parts classify
+  triples, quadruples and larger m respectively. No reliance on the
+  English translation. Direct downloads of both MathNet PDF links
+  ending in mzm12761.pdf returned HTTP 403. No local key or SHA.
+- P. M. Pavone, Additive Steiner triple systems, 2014. Depth
+  abstract/metadata only. Palermo repository abstract and publication
+  record https://iris.unipa.it/handle/10447/104606 . Article PDF limited
+  to archive managers, no PDF key or SHA. The abstract gives the two
+  abstract incidence types under a zero-sum embedding.
+- Q. M. Pavone, A quasidouble of the affine plane of order 4 and the
+  solution of a problem on additive designs. Depth partial. Published
+  2023, 10.1016/j.ffa.2023.102277, d0ee0604644f66948055ccfba5bcf1eabd7578235237f4825d1a0a499d39ad85.
+  Proposition 3 and following paragraph (155–167), references [15–22].
+  The identification of the additive quadruple result as N Theorem 3(2)
+  was checked in N itself.
+- B. Additive combinatorial designs. Depth partial. Published article
+  PDF, 10.1007/s10623-025-01594-z, 3e79b809cf0283d6e334891ed82e201e450f727896fe4a6e0a5ee9bb3635310a.
+  Abstract lines 10–24 and reference [28]. The block condition here
+  concerns additive 2-designs, including block size four.
+- E. EA(q)-additive Steiner 2-designs. Depth partial in both versions.
+  arXiv:2511.01073v1 (key arXiv:2511.01073), 7e7a098604d63b7eb7bf6e18e734a6598465e58f2e500f08751bbe45a2fae00c,
+  title and abstract lines 1–26 and definitions 49–65. Published 9 May 2026,
+  10.1007/s10801-026-01535-6, 309944345a86511185d0db668763a35aa8dde28eb49384c7884393dfecae19d4,
+  title and abstract lines 1–21 and Theorem 1.1(i)–(v), 100–118. Both display examples of strength two
+  with four points per block. No general exclusion inferred from abstracts.
+- D. On the weight distribution of the cosets of MDS codes. Depth partial.
+  arXiv:2101.12722v2 (key arXiv:2101.12722), 7d025799078793d01db22f845dec8c46e851f63e6f0c9343462545b7d46944e9.
+  §4.3 Theorem 4.5 opening and weight formula, 1081–1113, and discussion
+  at 164–172. The distribution is parameterized by the count at d−2.
+- K. Deep holes and MDS extensions of Reed-Solomon codes. Depth partial.
+  arXiv:1612.05447v1 (key arXiv:1612.05447), 1fe8de83c0b8cd3938e1a450fd49f376de795d7a317f099a730c63ab968178a4.
+  Introduction after Theorem 1 and Proposition 1, 55–61 and 184–196.
+  The one-digit MDS extension test uses covering radius n−k.
+- W. On Almost MDS codes holding (n−k−1)-designs and an open problem
+  on Witt design. Depth partial. arXiv:2610.29744v1 (key arXiv:2610.29744),
+  7db3ea3769fb40449a5fc8985b0167673e489d08cb838ae30906a03a60419ad4.
+  Abstract opening and Theorem 1.1, 75–94, including its design
+  hypothesis, dual parameters and opening subset enumerator statement.
+- Y. Bounds on the Service Rates of Linear Codes and their Connections
+  to Combinatorial Designs. Depth partial. arXiv:2610.26683v1
+  (key arXiv:2610.26683), 843c41140c844b3e9e0f758c86edb43471588a076720ae5a490a28a3027c9cfb.
+  Abstract opening and Theorem 3, 523–536. Its conclusion concerns
+  demand for a subset of objects of a systematic encoder.
+- F. Covering Vectors by Spaces: Regular Matroids. Depth partial.
+  ICALP 2017, 10.4230/LIPIcs.ICALP.2017.56, b14bd2cc343d5fd43c294909e6eea3582acc76d470844433face45abeac61a9c.
+  Space Cover statement 101–104 and Theorem 1 at 184. Weighted terminal
+  span with budget parameter, without simultaneous deletions.
+- M. Fault-Tolerant Matroid Bases. Depth partial. ESA 2025,
+  10.4230/LIPIcs.ESA.2025.83, 271424dffce38b615bb40f376d5881cb0e05559b808c5c472f23b01df79bb5f3.
+  Abstract, Theorem 1 at 124–125 and questions 749–756. Unweighted
+  full-rank problem with an independence oracle.
+- L. surviving-multiple-losses, local main.tex at 74daae051. Depth
+  partial. Theorem thm:selection and operation conventions, lines 46–62,
+  SHA-256 fadf6b6825f2bba66f14587e1747538429a47ac3ebc2d95b9e2a2440f5091ec2.
+  Local source used directly, no external cache entry.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27a1b-9a23-767f-b8ac-3546270c6b3c
+:ADDED: [2026-12-15 Tue 07:29]
+:END:
+
+15 December 2026. Web search title and URL screen with snippets on
+promising hits. Each line gives a separate query and number of returned
+entries including duplicates, mirrors and multiple pages. Medium response
+budget for A–C, short for the others. Screened all listed title prefixes
+(up to 158 characters for A–C, 133 thereafter). Promoted statements
+matching individual MDS coset counts, Steiner support equivalence,
+point-labelled additive designs or prescribed versus whole-span
+selection. Excluded block-labelled flows, unrelated uses of Steiner,
+unmatched title-only portals and duplicate records. N was then checked
+using the Russian original via Q's reference [22] and the queries M–O.
+These queries are retrieval records and carry no individual attribution.
+
+- A (28) Steiner systems MDS codes cosets deep holes near MDS minimum weight designs Reed Solomon
+- B (29) zero sum Steiner systems subsets finite abelian groups triples affine classification no ordinary lines
+- C (18) "additive" "Steiner systems" classification zero sum Steiner t-designs Jungnickel Caggegi affine
+- D (18) "additive Steiner triple systems" affine projective classification Caggegi solvable
+- E (18) "Steiner systems" "near-MDS" support code zero sum k+1 subsets Reed Solomon Ding Tang
+- F (18) "zero-sum" "Steiner quadruple" finite additive systems characterization
+- G (19) "On Almost MDS codes holding" n-k-1 designs Witt arxiv
+- H (14) "additive Steiner systems" sum points any abelian group classification constant sum Steiner 3-designs abelian
+- I (13) "additive" "Steiner systems" "abelian" quadruple 2026 Caggegi Pavone additive Steiner t-designs k-1 point sets
+- J (14) Steiner t-designs zero-sum additive designs elementary abelian t ≥ 3 designs point group arxiv Buratti
+- L (18) "additive" "Steiner quadruple systems" additive block designs finite commutative groups
+- M (16) "A Sylvester-Gallai type theorem for abelian groups" Nilov Polyanskii arxiv 4 sets classification
+- N (18) site:mathnet.ru Nilov abelian Sylvester Gallai Polyanskii three elements group
+- O (8) site:arxiv.org "abelian" Sylvester Gallai group zero sum every three elements Nilov
+- P (11) "Sylvester–Gallai" "abelian groups" few ordinary lines lower bound zero sum orchard problem triple group finite defects
+- Q (18) fault tolerant subspace cover minimum price surviving losses prescribed target spanning rank subspace vector matroid algorithm
+
+MathSciNet, Google Scholar, zbMATH Open and citation-graph enumeration
+NOT COVERED. No absence conclusion from any of these services. The two
+PDF access limitations are recorded at N and P. This bounded search did
+not resolve later work on weighted matroids or the best quantitative
+completion bounds. A broader audit is required before any claim of
+priority.
