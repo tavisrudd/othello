@@ -512,3 +512,54 @@ pointwise. In an optimal tree the selected path uses only negatives,
 all selected points are distinct, and each direction reaches its
 individual lower bound. This last assertion concerns the selected
 path alone.
+
+** If the dimension is only bounded
+:PROPERTIES:
+:ID: org:01a27a38-cdaf-76a4-a691-01fcba9bec3c
+:ADDED: [2026-12-15 Tue 08:01]
+:END:
+The same \(D_j\) holds with the weaker promise
+\(j\le\dim T\le t<R\), still requiring injectivity on \(J\).
+Run all trials while fewer than \(t\) independent restrictions
+are present. If the final dimension is \(s\), the independent
+steps cost \(N_s-N_j\). Of the \(R-s\) dependent steps, charge
+\(R-t\) at \(q^t-1\) each. If \(s<t\), charge the others at
+\(q^s\) each. Their total is at most \(N_t-N_s\). The recorded
+relations still determine the answer, including \(T=0\) for \(j=0\)
+with the convention that zero is always contained. The lower bound
+uses the original dimension-\(t\) subclass. This differs from a
+test that registers a hit only for a nonzero intersection.
+
+** Comparison with intersection dimensions
+:PROPERTIES:
+:ID: org:01a27a38-cdaf-76a4-a691-01fbb9cebe1c
+:ADDED: [2026-12-15 Tue 08:01]
+:END:
+In Huang's model one reads \(\dim(U\cap T)\). At known \(t\)
+and width exactly \(R-1\) the two possible replies are \(t,t-1\).
+Hence the same formula is exact when only hyperplanes are allowed.
+At \(t=1\) it gives Huang's guaranteed-line result. With smaller
+widths also allowed, intersection dimensions can convey more.
+
+Here is one quantitative comparison. For known \(t\) and permitted
+widths 1 through \(R-1\), one can use at most
+\[
+                        R-1+t(R-t)(q-1)
+\]
+rank entries. Indeed the rank of the restrictions of a proper
+nonzero subspace \(D\) of the dual to \(T\) is
+\(t-\dim(T\cap D^\perp)\). Read ranks while greedily building
+a basis of restrictions from ambient coordinates. The last inclusion
+is forced if still needed after \(R-1\) steps. For each remaining
+coordinate \(v\), test its coefficient on basis element \(u_i\)
+by replacing \(u_i\) with \(v-a u_i\) and testing whether the rank
+drops. The ambient list remains independent. A drop means that the
+coefficient is \(a\). At most \(q-1\) tests suffice per coefficient.
+These coefficient comparisons all use width \(R-t\). They are the
+basis version of the coefficient tests in Huang §4.3.
+
+With a full information set furnished, only the product term remains.
+For \(t>1\), \(q^t-1>t(q-1)\), so even on this chart there is a
+strict gap between containment and rank readings. This does not
+settle the optimum for general rank readings. See [[file:audit-decisions.org][the decision audit]]
+and the parallel [[file:audit-subspace.org][subspace audit]].
