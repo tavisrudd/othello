@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1648
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests priority audit after sym5-fano-rigidity deposit.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 10:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 10:32]
+  Note: Bounded priority screen and extraction complete. Joint tame statement remains a candidate pending proof review. No public claims.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,8 +39,18 @@ Priority audit of tame simultaneous nonvanishing and its higher-rank scope
 
 Private comparison only under notes/C1648 and lane card metadata. Pin primary text and versions, record search boundaries and separate the local identity, general horizontal machinery, cuspidal construction and twist applications. No manuscript changes.
 
-* TODO Priority audit of tame simultaneous nonvanishing and its higher-rank scope
+* DONE Priority audit of tame simultaneous nonvanishing and its higher-rank scope
 :PROPERTIES:
 :ID: org:01a27abb-05fc-7039-8443-cb6d3f6b60f0
 :ADDED: [2026-12-15 Tue 10:23]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 10:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+
+- [[file:2026-12-15-report.org][Assessment, extraction, relative density and open gate]]
+- [[file:sources.org][Primary passages]] and [[file:search.org][query record]]
+- [[file:method.org][Terra on period and local comparisons]]
+- [[file:higher.org][Sol on higher-rank theorems and coverage gaps]]

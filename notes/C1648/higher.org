@@ -1,0 +1,325 @@
+#+title: C1648 · Higher-rank comparison for tame central twists
+#+date: 2026-12-15
+
+* Scope and judgment
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b315278136ec
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+Two sources read at full text, both local. No external paper read
+in full. The 26 cached preprints below have partial reads. Other
+direct lookups, the secondary comparison and access gaps are
+identified separately. This is an input to the private audit,
+with no change to a claim ledger or public surface.
+
+My reading of notes/C1639/tame.org with notes/C1639/cycles.org
+concerns the following combination. Start with finitely many
+nonzero quadratic twists of the unitary symmetric fifth of a
+non-CM elliptic curve over the rationals. For each sufficiently
+large b choose tame primes outside the bad set, with positive
+density for each prescribed b-power order bound, splitting and
+power-residue conditions. Every product on finitely many of the
+chosen primes preserves all the central nonzeros, mixing order
+bounds at fixed b. The argument requires the stated period and
+image inputs. Its unrestricted product assertion only concerns
+the selected sets. It does not produce a missing initial value.
+
+I found no match for this combination in the screened statements.
+I would avoid claiming precedence for simultaneous central
+nonvanishing in higher rank, propagation from one central
+nonzero without a second critical point, the local inverse
+Euler factor, or horizontal nonvanishing generally. The
+distinction worth testing further is the passage from one fixed
+cohomological period to *all finite products of tame characters*
+on chosen prime sets in this high-rank setting, without an
+ordinary refinement. This is a bounded finding, not a general
+negative. A general local block computation alone gives no
+theorem for every symplectic cusp form. One must also produce
+the global integral comparison, signs, nonzero test, and common
+residual Euler units on primes satisfying the imposed splitting.
+
+* Closest direct results
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b3140b7462b3
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+- 1802.10064 Corollary 4.10 states simultaneous central
+  nonvanishing for arbitrary finite lists, even of different
+  even ranks, for all but finitely many Dirichlet characters of
+  p-power conductor. Theorem 4.8 uses a strict middle weight gap
+  and sphericity and parabolic ordinarity at the primes above p.
+  Corollary 4.9 also incorporates fixed initial characters on
+  the p-ray class group. The example following 4.10 obtains
+  simultaneous nonzeros for a modular form and its symmetric
+  cube, then a rationality application to the fifth power. The
+  example's fifth-power numerator still needs its own nonzero.
+- 2305.07809 §1.2 extends this cyclotomic argument over number
+  fields. Especially important is the paragraph immediately
+  after the proof of Theorem B, extraction lines 238–239.
+  Removing the strict weight gap, the author explicitly infers
+  infinitely many nonzeros from one nonzero in the specified
+  cyclotomic family. The spherical ordinary hypotheses remain.
+  The same disc argument, given nonzero interpolations on a
+  common disc, leaves at most a finite union of finite zero sets
+  for a finite list. The latter sentence is my inference.
+  A trivial starting character should only be used for such an
+  inference after checking its interpolation and Euler factors.
+- 1912.09375 Theorem 3.15 treats bounded signed distributions,
+  even purity weight and more than the central critical point.
+  Thus avoiding ordinary refinements by itself is too broad a
+  distinction. 1708.02616 Theorem B gives balanced adjacent-rank
+  Rankin–Selberg nonvanishing, including degree six for ranks
+  three and two, with near ordinarity and a second critical value.
+  1708.04026 Theorem 1.1 gives a cyclotomic and anticyclotomic
+  unitary analogue under its Condition 3.2 and an auxiliary
+  critical point. These are fixed-p directions.
+- 1511.01771 treats distributions on the extension unramified
+  outside p and infinity. 2103.10907 Theorem A interpolates
+  p-power conductors for finite-slope Shalika refinements.
+  2211.08126 describes weight variation at tame level one.
+  2110.05426 and 2403.05960 concern p-adic interpolation of
+  unitary periods. None of the inspected statements supplies
+  integral evaluations at arbitrary new tame conductors.
+
+For the elliptic symmetric fifth in the target, the coefficient
+weight is trivial and the strict gap fails. More fundamentally,
+a b-power *order* character at a distinct prime r has conductor
+r and is outside the fixed b-power *conductor* family. Applying
+an ordinary theorem at r would give a finite exceptional set
+that could include every conductor-r character. Varying r or
+applying it anew after each twist does not resolve this.
+
+* Other overlaps and limits
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b3138caabe0e
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+- 2001.07825 Theorem 7.1 and §7.5–7.6 are a genuine local
+  precursor. With trivial auxiliary character multiply by r−1.
+  Proposition 7.23 and Lemma 7.24 absorb all lower ranks into
+  integral multiples of r−1 after the cycle indices are included.
+  The maximal rank coefficient after that index is minus the
+  last inclusion-exclusion coefficient, congruent to \((-1)^n\)
+  by Corollary 7.16. This recovers the reduction needed for
+  global periods under the local hypotheses and integral
+  comparison. It is not a verification of a squared-modulus
+  identity. 2410.18392 Theorem 1.3 gives a tame Euler system
+  with this split local pair. Distinguish the complex central
+  value application from these norm relations.
+- 2304.09171 Theorem 1 obtains infinitely many twists of each
+  parity for GL4 with conductor prime to a prescribed integer.
+  2610.10661 Theorem 1.1 uses an average of products for GL3
+  and GL1 over a family of squarefree moduli. Both operate at
+  the center without the proposed order and product control.
+  1103.5937 varies the GL2 form in a GL3 by GL2 product.
+  2604.23900 Theorem 2 treats fixed cubic order, with real part
+  greater than 5/6 in degree six. 1104.1067 Theorem 1 is an
+  off-center Rankin–Selberg family.
+- 0811.4435, 2112.12978, 1106.4249 and 2509.00434 describe
+  algebraicity or periods, including odd symmetric powers and
+  symplectic standard values. 1503.01283 introduces the
+  symmetric cube p-adic problem, and 2005.04786 discusses
+  rank zero and Iwasawa theory for the cube. I make no
+  exclusion about unexamined sections from these opening reads.
+- 2310.20678 explicitly includes horizontal simultaneous
+  nonvanishing for elliptic curves. 2507.01836 considers
+  order-p moments for modular forms. 2606.31646 treats modular
+  abelian varieties and even-weight newforms. These are relevant
+  lower-rank comparisons. The GL2 analysis is separate.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b3129367a7d9
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+Local access by repository checkout at 671a1ceeb. No PDF cache
+for these files. Full text means all lines read.
+
+- notes/C1639/tame.org · full text · lines 1–232 · SHA-256
+  ffdf6e8093d381f67af642b38053d78adf62cf26f1a77be80c0a0aa7d9ca3fb7
+- notes/C1639/cycles.org · full text · lines 1–150 · SHA-256
+  1c8c0c912496b8b1078cdd2c02ddcba593da57a9ded2504f8e85597d10e51c66
+
+All numbered preprints below were accessed via the shared
+/tmp/persistent/tavis/lit-search cache, PDF extraction under
+text/arXiv_ID.txt. Numbers after locators denote extraction
+lines. Each key identifies one preprint. The v suffix in
+the separate version field is from the PDF. Hashes are SHA-256
+of the cached PDFs. Published versions have not been compared.
+
+- arXiv:1802.10064 · v4 · Dimitrov–Januszewski–Raghuram · partial · Theorems A and 4.8, proof, Corollaries 4.9–10 and example, 42–54, 3352–3385, 3410–3506
+  d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5
+- arXiv:2305.07809 · v3 · Williams · partial · title, §1.2 Theorem B, proof and following remark, 1–9, 202–241
+  4c848018b102720714aa88556cf2dfbe3683546ecde65aad3cd471aa349217b1
+- arXiv:1912.09375 · v5 · Rockwood · partial · opening and §3, Proposition 3.13, Remark 3.14, Theorem 3.15, 1–7, 758–799, 808–839
+  b5b0c00b71bde2f750e18fda7c5d97acfcc2c42dff39990046b9c23fcbe7e965
+- arXiv:1708.02616 · v6 · Januszewski · partial · abstract opening and Theorem B, 1–13, 218–253
+  543c223befb9366b7af9165912cfab4b3e937a495f624ba37de492ff4ce452ee
+- arXiv:1708.04026 · v4 · Eischen · partial · abstract and Theorem 1.1, 6–20, 105–119
+  7dde02bd7984be1666fd9be34a85166393a431993d74105b246f67914c612c7d
+- arXiv:1511.01771 · v2 · Gehrmann · partial · opening and introductory interpolation description, 1–17, 118–132
+  133b8f7df1eeb3a12d20f4520790bfb0b589278f6eb5af78d10a919b3f80f652
+- arXiv:2103.10907 · v6 · Barrera Salazar–Dimitrov–Williams · partial · abstract and opening of Theorem A, 1–24, 428–444
+  029d2338e197cd777806b2aff0cde172d82e1cf0893a14d6174643893d4bf69a
+- arXiv:2211.08126 · v3 · Barrera Salazar–Dimitrov–Graham–Jorza–Williams · partial · abstract, 6–24
+  8bd2ffc42e03a2a8a85c785fc311acc1dd348862cf896dc4502f78f9ee3a71a3
+- arXiv:2001.07825 · v4 · Graham–Shah · partial · abstract, §7 Theorem 7.1, Corollary 7.16 opening, Proposition 7.23 and Lemma 7.24 with start of §7.6 construction, 1–11, 2602–2642, 2957–3007, 3432–3618
+  28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1
+- arXiv:2410.18392 · v2 · Cai–Fan–Lai · partial · abstract, §1.2 Theorem 1.3 and split cases, 1–10, 163–181
+  e42154d7da064f21f2909c97fc00cee27539c1a1abbdc79c1031615b0af08102
+- arXiv:2403.05960 · v2 · Graham · partial · opening of abstract, 1–14
+  3e431a304d50b0f94526723e41f9b3e0ca9ca33193549a1b9c2b48d5b573bdd5
+- arXiv:2110.05426 · v3 · Graham · partial · abstract, 1–14
+  ce63a127c0160e9123fedcaea9eeee88edb90f93ad423c07ee8c066bc82d4b47
+- arXiv:2304.09171 · v1 · Radziwiłł–Yang · partial · abstract and Theorem 1, 4–23
+  2d06023600839d4107c1cfba97cffe6aedd94116db31e704ffe535760f7f1ce8
+- arXiv:2604.23900 · v1 · Ghosh–Mitra · partial · abstract, introduction and Theorems 1–2, 5–12, 28–43, 63–82, 147–166
+  48f83e0bb8d7c4ea6763b602bc64baf18d64f3d8b062548e44826bce67349358
+- arXiv:2610.10661 · v1 · Li–Li–Lin · partial · abstract, Theorem 1.1 and later remarks, 5–13, 57–81, 91–108
+  6b98cd40bfecc274e99ff609f66cf3748dc9b64d7107989e7546b4d11b45cf3a
+- arXiv:1103.5937 · v2 · Khan · partial · abstract, 1–13
+  acc74585159ed3dee8815ed401043ad332a0f5ad8cca1eea3fee9cfce24fcf50
+- arXiv:2112.12978 · v1 · Chen · partial · abstract, 1–13
+  891a2396f021434278cb1dccafd9432b3115dace76b882fde15093ba3c42e326
+- arXiv:0811.4435 · v1 · Raghuram · partial · abstract, 1–16
+  391e6da848eb7f712d19d6b34b20b847e29e2b89fb77ad695112c4f15fa2fb99
+- arXiv:1106.4249 · v5 · Grobner–Raghuram · partial · abstract opening, 1–16
+  de146d4ca9da36efb7c930a7313b3c39eee5976e3eadb8d80292f17a80ae558d
+- arXiv:2509.00434 · v2 · Jiang–Liu–Sun–Tian · partial · abstract opening, 1–13
+  62161891bbce1bb07dfdf1fc2305b7036b89defdc852296da158a7c2e3677282
+- arXiv:2005.04786 · v2 · Loeffler–Zerbes · partial · abstract and opening of introduction, 1–13
+  8378bb3f0532e11ace72dd4b5be7ae641a3218dfcf85017a40321651f1b1244e
+- arXiv:1503.01283 · v1 · Banerjee–Raghuram · partial · abstract opening, 1–13
+  2af584b2f7b21cd370ed27672a0a96d29b2140689bdd5e8e9ae6d2c3d510f91f
+- arXiv:2507.01836 · v1 · Kriz–Nordentoft · partial · abstract, 1–13
+  edf7bec6d19b286637656533240426709d33140348a6413aabd8744fe7188901
+- arXiv:2310.20678 · v3 · Kriz–Nordentoft · partial · abstract, 1–16
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf
+- arXiv:2606.31646 · v1 · Fischer–Nordentoft · partial · abstract opening and introduction 1–9, 19–32
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339
+- arXiv:1104.1067 · v1 · Blomer–Brumley · partial · abstract and Theorem 1, 1–12, 876–892
+  68470556867dde33bb6d6ea5945fb043317f47d93b836da192114086744dc834
+
+** Additional direct lookups and gaps
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b3111b4b6717
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+- Barthel–Ramakrishnan, DOI 10.1215/S0012-7094-94-07425-5 ·
+  abstract/metadata only for the article identification via
+  https://authors.library.caltech.edu/records/nev59-rf164
+  lines 8–20 and DOI field. No abstract there. The published
+  PDF link at the DOI destination with .pdf in place of .full
+  returned HTML, so no cacheable PDF. For the mathematical
+  characterization, secondary only via 2604.23900 v1 introduction
+  lines 28–35 (partial above). That summary places the rational
+  degree-six case outside the strip [1/6,5/6]. Unchecked against
+  the article itself.
+- Van Order, arXiv:1903.06722v3 · abstract/metadata only ·
+  https://arxiv.org/abs/1903.06722 lines 8–18. Withdrawn v3,
+  PDF unavailable (404). No reliance on earlier versions.
+- Nastasescu, thesis DOI 10.7907/Z9QN64R2 · abstract/metadata
+  only · https://thesis.caltech.edu/9855/ lines 27–32.
+  This landing page worked after the legacy thesis.library
+  domain failed. It describes GL3 determination and a genus-two
+  average with fixed character. Thesis body unexamined.
+- Simultaneous Nonvanishing of Twists of Automorphic L-Functions
+  · abstract/metadata only · Cambridge article record
+  8285CF59D66D287B238F9EE413FFD51E and Q42 Cambridge PDF
+  search snippet at page 1, file S0010437X02000696a.pdf.
+  The abstract snippet varies weight-two forms and fixes three
+  characters. No PDF downloaded for this metadata screen.
+- DOI 10.1007/s40993-026-00752-z · abstract/metadata only ·
+  Springer online article abstract at
+  https://link.springer.com/article/10.1007/s40993-026-00752-z
+  lines 39–41. Specific elliptic modular forms and imaginary
+  quadratic twists. No PDF downloaded for this metadata screen.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27ac3-2170-7787-90a1-b310cf5c47df
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+2026-12-15. Each Q is one web.run search_query, each L one
+web.run literature_search_query. All used short response length.
+Counts are hit rows returned including repeats, with the literal
+row selector =line.includes('(http')= on newline-separated
+responses. The 45 Q queries returned 471 rows and the five L
+queries 60. Q18 and Q25 explicitly returned the service message
+“Empty search results / No results were found for the provided
+queries”. Errors on direct lookups are recorded above, never
+counted as negative searches.
+
+Screened the title or heading as returned, often truncated to
+roughly 65–135 characters, with URLs and snippets for selected
+leads. L headings can come from rewritten summaries. I used
+these for discovery only. Manual discriminator was potential
+higher-rank central twist nonvanishing, fixed-order or
+simultaneous twists, symplectic period interpolation at changing
+conductor, and closely related local tame norm constructions.
+For L results repeated headings were collapsed within a query.
+No claim of a full-abstract sweep or coverage of all hits on
+the underlying sites. No forward citation conclusion.
+MathSciNet, zbMATH, Google Scholar, unpublished material and
+versions beyond those recorded above are not covered by
+dedicated searches. No novelty ledger or public wording was
+changed.
+
+#+begin_example
+Q0 [17] "nonvanishing" "GL(2n)" Dirichlet twists Shalika p-adic L-functions
+Q1 [12] "nonvanishing" "symmetric fifth" twists L-functions special values automorphic
+Q2 [14] "simultaneous nonvanishing" higher rank GL(n) automorphic twists Dirichlet characters prime conductor
+Q3 [17] "horizontal" p-adic L-functions twists GL(2n) tame Shalika symbols
+Q4 [16] "nonvanishing" Dirichlet twists higher GL(n) central values p-power order tame conductor automorphic 2026
+Q5 [20] GL(2n) p-adic L-functions Shalika tame norm relations Euler systems twisted values horizontal
+Q6 [8] site:arxiv.org "non-vanishing" "twists" GL(2n) Shalika nonordinary symplectic
+Q7 [10] site:arxiv.org "non-vanishing" twists GL(n) cubic twists symmetric fifth central values 2026
+Q8 [8] site:arxiv.org "horizontal" "non-vanishing" L functions higher rank Nordentoft GLn congruences prime power order
+Q9 [6] site:arxiv.org "Schmidt" Friedberg-Jacquet tame norm relations GL(2n) Euler systems
+Q10 [18] "non-vanishing" "GL6" twists central L-values symplectic 2026 higher rank characters
+Q11 [14] "horizontal p-adic L-functions" "GL" abelian nonvanishing twists Kato Euler systems generalization 2026
+Q12 [2] "p-adic L-functions for symplectic representations" non-vanishing twists central site:arxiv.org
+Q13 [18] "On p-adic L-functions for GL2n in finite slope" arxiv nonvanishing
+Q14 [15] "Non-vanishing" "twists" GL(n) Dirichlet 2026 2025 Radziwill Yang GL5 GL6 beyond degree four
+Q15 [8] site:arxiv.org "Stickelberger" GL(2n) Shalika modular symbols Gehrmann
+Q16 [2] site:arxiv.org "finite slope Shalika families" nonvanishing
+Q17 [10] site:arxiv.org "plus/minus" p-adic L-functions GL2n nonvanishing twists
+Q18 [0] site:arxiv.org "Euler systems" "Friedberg" "tame" GL(2n) unitary horizontal norm relations
+Q19 [15] "horizontal norm relations" Friedberg Jacquet GL(2n) unitary groups Euler systems anticyclotomic
+Q20 [18] "tame norm relations" spherical varieties Friedberg Jacquet unitary group GL2n cyclic characters
+Q21 [17] "non-vanishing" "simultaneous" "twists" Shalika GL2n congruences order p tame GLn Rohrlich
+Q22 [18] "nonvanishing" "symmetric powers" L-functions modular forms twists Dirichlet characters root numbers GLn odd symmetric power
+Q23 [1] site:arxiv.org "Euler systems and relative Satake isomorphism"
+Q24 [7] site:arxiv.org "Anticyclotomic Euler systems for unitary groups" GL(2n)
+Q25 [0] site:arxiv.org "General Horizontal Norm Compatible Systems"
+Q26 [3] site:arxiv.org "Non-abelian" "Rankin-Selberg" "non-vanishing" p-adic GLn
+Q27 [5] site:arxiv.org "non-vanishing" "GL(2) × GL(3)" simultaneous central values
+Q28 [1] site:arxiv.org "non-vanishing" "GL(2n)" Shalika Dirichlet twists 2026 "p-power"
+Q29 [4] site:arxiv.org "nonvanishing" "symmetric power" Dirichlet twists order p cyclic fields odd symmetric L-values GL6 elliptic
+Q30 [10] site:arxiv.org horizontal L-functions "non-vanishing" tame Dirichlet twists order 2026 congruences Nordentoft 2025
+Q31 [10] site:arxiv.org nonvanishing central L functions "GL(n)" twists 2026 fixed order characters p-adic automorphic Sen
+Q32 [10] site:arxiv.org "GL(2n)" Shalika integrality twisted special L-values varying conductor nonvanishing 2026
+Q33 [17] "non-vanishing" "GL4" Dirichlet order twists L-functions 2026 prime order symmetric cube horizontal
+Q34 [12] "Non-vanishing" "GL(2n)" "p-power order" central twisted values 2026 Shalika characters order prime to conductor
+Q35 [13] "GL(2n)" "horizontal" Friedberg–Jacquet twisted L-function order nonvanishing 2026 Shimura symbols "tame"
+Q36 [7] site:arxiv.org "nonvanishing" "GL_n" prime twists L-functions higher degree Dirichlet characters modular forms 2026
+Q37 [9] site:arxiv.org "Unitary Friedberg" anticyclotomic p-adic L-functions Graham twists
+Q38 [6] site:arxiv.org "Shalika" p-adic special L-values conductor congruence horizontal GL(2n) modular symbols integrality "nonvanishing"
+Q39 [8] site:arxiv.org "fixed order" "non-vanishing" Dirichlet GL(n) twists primitive order p nonvanishing central values 2025 2026
+Q40 [8] site:arxiv.org "symplectic" "non-vanishing" central L-functions p-adic congruence varying tame conductor GL6 GL2n
+Q41 [18] "Nonvanishing of L-functions for GL(n)" Nastasescu twists critical thesis Caltech non-vanishing GLn p-power
+Q42 [18] "Simultaneous Nonvanishing of Twists of Automorphic" GL2 GL3 Hoffstein quadratic Chinta Cambridge abstract
+Q43 [18] "A nonvanishing result for twists of L-functions of GL(n)" Luo Dirichlet twisted range non-vanishing
+Q44 [3] site:arxiv.org "Ramanujan conjecture" "families of Hecke characters" nonvanishing result GLn rankin selberg
+L0 [12] nonvanishing twists automorphic L-functions central values GL(2n) symplectic Shalika Dirichlet characters
+L1 [12] horizontal p-adic L-functions simultaneous non-vanishing twists by characters of fixed prime power order higher rank
+L2 [12] nonvanishing central values L-functions symmetric power GL6 twists GL(2n) conductor 2025 2026
+L3 [12] GLn nonvanishing Dirichlet central twists beyond GL4 degree five degree six finite order p-power characters
+L4 [12] nonvanishing tame twists of Shalika standard L-functions GL(2n) characters of prime order congruences modular symbols
+#+end_example

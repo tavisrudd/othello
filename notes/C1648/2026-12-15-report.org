@@ -7,6 +7,11 @@
 :ADDED: [2026-12-15 Tue 10:31]
 :END:
 
+Across the team, 2 full reads (both local), 0/27 distinct cached
+external preprints read in full. All 27 had partial reads ranging
+from abstracts to extended proof sections. Additional metadata and
+secondary checks and inaccessible texts in higher.org. No exact match
+for the stated joint quantifiers in the statements checked.
 Main primary pass 0/7 external papers read at full text. See sources.org
 for versions, passages and hashes, search.org for searches and exclusions.
 Worker records carry separate counts with overlaps. This is private
@@ -142,3 +147,60 @@ two-sign interpolation theorem. Before release write the finite-level
 diagram with the precise determinant orientation, common lattice,
 bad-prime tests, and central sign, then have it independently reviewed.
 The joint quantifiers above are the priority target.
+
+* Mystery ledger and closeout
+:PROPERTIES:
+:ID: org:01a27ac3-215f-725c-9ee1-e6fabdd1715f
+:ADDED: [2026-12-15 Tue 10:32]
+:END:
+
+ej + tt. How restrictive is the residual test? Settled for the
+symmetric fifth under the same large-image input. One can drop
+solvability of the fixed splitting field and compute the exact
+conditional density of the test. This is a deduction here, with
+no priority claim.
+
+Let D now be the normal closure of any fixed finite extension.
+Take b>[D:Q] beyond the old threshold. The image of G_D has index
+at most [D:Q] in GL2(F_b). In the coset action every elementary
+unipotent of order b acts trivially since there are fewer than b
+letters. They generate SL2, hence the image contains SL2.
+Adjoin the seed fields, roots of unity and radicals as before,
+giving M_j/D solvable Galois. Perfectness retains SL2 and the
+cyclotomic determinant forces equality over M_j. This works at
+all depths. The splitting condition here includes all seed fields.
+
+Conditional on splitting completely in M_j, Chebotarev gives the
+uniform count on SL2 for conjugacy-stable tests. With eigenvalues
+z,z^{-1} over the algebraic closure, failure means z^m=1 for
+m=1,3 or 5, including the repeated-root case. The bad traces B in
+F_b come from 1 and the inverse pairs of primitive third and fifth
+roots. Thus |B|≤4. For trace t write the diagonal entries as x,t-x.
+The off-diagonal product is x(t-x)-1, with b-1 choices when nonzero
+and 2b-1 otherwise. There are 1+χ(t²-4) exceptional x, where χ is
+the quadratic character extended by zero. Each trace therefore
+accounts for b(b+χ(t²-4)) matrices. The passing fraction is exactly
+
+  1 − ∑_{t∈B} (b+χ(t²-4))/(b²-1) ≥ 1 − 4/(b−1).
+
+This is relative to primes split in M_j, not an absolute density
+uniform in j. It measures the sufficient Euler test, not all twists
+with nonzero central value. The absolute density of this selected
+set is that fraction divided by [M_j:Q].
+
+The role of the squared modulus is settled for this application.
+It is extra information with no need for it in the unit proof. Its
+independent priority is untested. The actual gap is whether the exact
+cuspidal synthesis has already circulated. The indexed screens do not
+resolve that. Recheck close authors' current work and finish the
+finite-level proof review before making a ledger claim. No surprise
+outside the requested audit and its direct refinements to log.
+
+Surface check. C1639's dated report reserves priority, and tame.org
+states the target privately. No matching assertion in the checked
+sym5-fano-rigidity manuscript or README (horizontal inertia there is
+unrelated), lane index or sequence. No dedicated target ledger or
+snapshot found among C1639, C1641, C1643 and that paper's files.
+No previous public verdict changed. No release, ledger, snapshot,
+handoff or public summary edits. Any proposed novelty language needs
+an owning ledger row and approval first.
