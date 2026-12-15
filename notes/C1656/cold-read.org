@@ -326,3 +326,131 @@ uses the unit-job lists verified in the first read.
 ** Recommendation
 
 Accept the three passages as written. The minor comments are wording only.
+
+* Fourth read: the static form of Theorem A and the shortened proofs in section E
+
+** Version judged
+
+| File                   | Commit    | SHA-256 (first 16 hex) |
+|------------------------+-----------+------------------------|
+| notes/C1642/report.org | 42ad84161 | c6b265c650b2c7cb       |
+
+Only the passages named below were judged. notes/C1663 and the prior-work
+files were not opened.
+
+** Verdicts
+
+| Statement                                             | Verdict | Note                                                                     |
+|-------------------------------------------------------+---------+--------------------------------------------------------------------------|
+| Static form: kept cells determine the table           | correct | Holds on any finite partial order.                                       |
+| Static form: the table determines the kept cells      | correct | Including ties, zero padding and boundary cells.                         |
+| Capped threshold counts determine membership          | correct | See minor comment 1 on the word "uncapped".                              |
+| O((k+1) R² log(1 + S/R)) bits from k + 1 tables       | correct | Over the whole range of S.                                               |
+| Same order as Theorem A for fixed k                   | correct |                                                                          |
+| Free combination with capacities (n+2, n+2)           | correct | The union identity replaces the earlier case analysis.                   |
+| Theorem E' with capacities (n+2, n+2)                 | correct |                                                                          |
+| P of size (n+1)(n+2)/2 − 1, N = (n+3)² − 1, k/N → 1/2 | correct |                                                                          |
+| Extension of the static form to d ≥ 2                 | correct | True for every d, and on every finite partial order.                     |
+
+Nothing was found wrong.
+
+** Static form, re-derived
+
+- *Kept cells give the table.* Rank the cells at or below b by score, larger
+  first, breaking ties along a linear extension. Every cell strictly below a
+  with score at least s(a) is ranked before a: a larger score wins outright
+  and an equal score belongs to a smaller cell. So a cell of positive score
+  in the first k + 1 places has at most k such predecessors and is kept. The
+  first k + 1 scores at b are therefore the first k + 1 kept scores at b,
+  with zeros when fewer exist. Zero-score cells and padding are the same
+  thing.
+- *The table gives the kept cells.* For a threshold t the table gives, at
+  every b, the number of cells at or below b with score at least t, capped at
+  k + 1. The cells strictly below a are the union of the lower sets of
+  a − e_1 and a − e_2, whose intersection is the lower set of a − e_1 − e_2.
+  If one of the two is capped, more than k cells lie strictly below a at
+  level t. Otherwise all three values are exact and their alternating sum is
+  the exact count. When that count is at most k, the true count at a is at
+  most k + 1, so the capped value at a equals it, and the difference says
+  whether s(a) ≥ t. This decides membership of a in H_k of every level set,
+  and the kept score is the largest level containing a.
+- *Boundary cells.* A cell with one zero coordinate has a single maximal
+  proper lower set and no correction term. The cells (1,0) and (0,1) have
+  nothing below them. The same rule covers them with the origin counted as
+  empty.
+- *Ties.* Two cells of equal score at comparable positions count against the
+  upper one and not against the lower one, in the definition of kept and in
+  the ranking alike.
+
+** Space
+
+The j-th largest score at or below b is monotone in b with values in 0..S,
+so the table is k + 1 monotone tables. The logarithm of MacMahon's product
+is the sum over i, j ≤ R of log(1 + S/(i+j−1)). For S ≤ R this is of order
+RS, and for S ≥ R of order R² log(S/R), so it is Θ(R² log(1 + S/R))
+throughout. For fixed k, Theorem A's order R² log(1 + S sqrt(k+1)/R) is
+within a constant factor of this, since log(1 + cu) ≤ c log(1 + u) for
+c ≥ 1. The same inequality shows Theorem A never exceeds the static bound.
+
+** Section E with capacities (n+2, n+2)
+
+- Every option cell x has coordinate sum at most n + 1, so every load has
+  coordinate sum at least n + 3. Two loads sum to at least 2n + 6, above the
+  total capacity 2n + 4, so no two options fit. All loads are nonnegative
+  since x ≤ (n,n).
+- The identity (union of W_i) \ D = union of (W_i \ D) is immediate, and
+  each W_i \ D removes at most k labels of W_i. So every set exposed by a
+  combined test is a union of sets exposed by its members.
+- A region with two distinct cliques or triangles has at least k + 3 labels
+  and exposes no pair, so pairs still come only from single tests.
+- P is unchanged by the smaller box, and the box has (n+3)² − 1 labels.
+
+** Extension to d dimensions
+
+Both directions hold for every d. The first uses only the order. For the
+second, a cell has up to d maximal proper lower sets, any intersection of
+them is the lower set of the cell with those coordinates reduced, and
+inclusion and exclusion over the nonempty subsets gives the strict count
+when none of the d is capped.
+
+A shorter argument avoids inclusion and exclusion and works on any finite
+partial order. Go through the cells along a linear extension. The kept cells
+strictly below a at level t are already known, and by the argument of C1647
+Corollary 6 their number is the exact strict count or already exceeds k. In
+the first case the capped value at a is exact and gives membership.
+
+** Minor comments
+
+1. "The count at a is uncapped" should read "the capped value at a equals
+   the true count". The true count can be exactly k + 1.
+2. The brief's assumption for d dimensions is true but the text proves only
+   d = 2. One sentence with either argument above would cover it.
+3. The static bound counts the entry at the origin as free. It is always
+   zero. This does not affect the order.
+
+** Independent computation
+
+Script: /tmp/claude-1000/s/446225080078/scratchpad/coldread/static.py. All
+assertions passed.
+
+- *Static form.* For every k, on every source of the boxes (1,1), (2,1),
+  (1,2), (2,2), (3,1) with S up to 3, the three-resource boxes (1,1,1) with
+  S up to 3 and (2,1,1) with S = 1, and the four-resource box (1,1,1,1) with
+  S = 1: the table and the kept data determine each other, the table
+  computed from kept cells alone equals the table, and the decoding of the
+  text, with inclusion and exclusion over all maximal proper lower sets,
+  returns the kept data. The same on sampled sources of (3,3), (2,2,1),
+  (2,2,2) and (1,1,1,1) with S up to 3.
+- *MacMahon order.* The logarithm of the product formula divided by
+  R² log2(1 + S/R) stayed between 1.0 and 1.4 for R up to 128 and S up to
+  10^6.
+- *Capacities.* For n from 3 to 39 the size of P and the least load sum
+  n + 3 were confirmed, and for n up to 9 no two option loads fit together.
+  The ratio k/N is 0.39, 0.49 and 0.50 at n = 10, 100 and 1000.
+
+The class computations for section E were not repeated. The earlier checks
+used abstract regions and do not depend on the box size.
+
+** Recommendation
+
+Accept both passages as written, with the wording change in minor comment 1.

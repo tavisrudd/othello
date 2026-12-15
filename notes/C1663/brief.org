@@ -125,8 +125,9 @@ the linear rewrite. The list theorem is for two resources and scores 0 and 1.
 :ID: org:01a27b4f-248e-7287-b40a-aa0c42cf85ea
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
-All proofs are by hand and were re-derived by one fresh-context reader. The equivalent top-score
-table and the latest simplification of the hardness proof came afterwards and are unread.
+All proofs are by hand and were re-derived by one fresh-context reader. This
+includes the equivalent top-score table in every dimension d ≥ 2 and the shortened
+hardness proof.
 Finite controls cover small cases only and never the asymptotic orders. There is no Lean
 development. A paper that cites the controls must follow the reproducibility rules.
 

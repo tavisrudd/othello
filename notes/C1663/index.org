@@ -46,7 +46,7 @@ audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] a
 1. Proposed [[file:brief.org][editorial brief]]: written, awaiting Tavis.
 2. Primary-source audit and calibration reads: audit.org.
 3. Independent check of the top-score table form in C1642 section A and the shortened
-   proof of Theorem E'.
+   proof of Theorem E': passed, [[file:../C1656/cold-read.org][fourth reading]].
 4. Drafting, only after approval.
 
 Checklist record: charter proposed, community and spine recorded, placement recorded,
