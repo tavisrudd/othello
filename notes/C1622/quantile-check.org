@@ -1,0 +1,287 @@
+#+title: C1622 · Quantile proof check and the exact threshold for energy control
+#+date: 2026-12-14
+
+* Verdict and hypotheses
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df8efd705f71
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+The argument of [[file:quantile.org][quantile.org]] at 29ca209df passes. Here is a strengthening.
+Use the setting and notation of [[file:report.org][report.org]], in particular its prescribed
+cost h, witness Q and bounded check weight, incidence and site dimension.
+Take a partition into \(r\ge2\) correctable colours \(T_1,\ldots,T_r\).
+Correctable means that every centralizing Pauli supported in a colour
+acts as a scalar on the code. Assume the last colour is robust in the
+following sense. Every centralizing Pauli supported in \(T_r\) and
+fewer than \(\lambda h\) additional sites commutes logically with Q,
+for a fixed \(\lambda>0\).
+
+1. For every fixed \(0<\beta<2^{1-r}\), the quantile theorem holds.
+   There is no additional local rank restriction. The constant in the
+   exponent may depend on r, \(\lambda\), \(\beta\) and the local bounds.
+2. The energy step itself holds even at \(2^{1-r}\), without
+   robustness, and can use a separate local partition on every test.
+   In general the energy criterion from r colours alone is sharp
+   for each \(r\ge3\).
+
+With the report's ordinary colouring and site detection these hypotheses
+hold automatically. A centralizing Pauli on a colour and s extra sites
+splits off single-site centralizers at all colour sites away from checks
+meeting those s sites. This leaves at most \((1+D)s\) sites at incidence
+bound D. Take \(\lambda=1/(1+D)\), using the definition of Q. Individual
+colour correctability is the same argument with \(s=0\).
+
+* The energy estimate
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df8d696ceb6c
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Let every original test block \(B_i\), except possibly K of them, have
+its own partition into at most s correctable sets. These sets may vary
+freely from block to block. They can always be padded by empty sets.
+Put \(p=2^{s-1}\). For \(b>0\), if fewer than \(N/p\) squared singular
+values of A are at most \(e^{-b}\), then
+\[
+                       e(U)\le C_* b + K .
+\]
+Here \(C_*\) depends only on s and local bounds. In particular use
+\(s=r,K=0\) by intersecting global colours with each test. A bounded
+K is harmless at sufficiently large h, where the word estimate needs
+only \(e(U)\le\epsilon h\). We prove the estimate for the ordinary
+blocks and charge one per exception.
+
+** Enlarged local tests
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df8c7972c434
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Write \(B_i\) for an original test block and \(B=B(i)\) for its union
+with all generators' supports meeting it. For a region E, let \(L_E\)
+project onto the joint stabilizer space of the subgroup supported on E.
+Use \(\mathcal L_E\) for the range. Its normalized projector equals the
+normalized code marginal. The enlarged blocks have bounded size,
+bounded overlap and a bounded colouring with no generator touching two
+blocks of any one test colour. These test colours are separate from
+the local partitions.
+
+For a fixed test colour the logical failures
+\[
+             F_i'=V^*U^*(I-L_{B(i)})UV
+\]
+commute and \(\prod_i(I-F_i')\ge A^*A\) by the disjoint-block argument
+in report.org. Thus a joint spectral subspace G of normalized dimension
+strictly greater than \(1-1/p\) satisfies
+\(\sum_i F_i'|_G\le b I_G\). Take all eigendirections where the product
+exceeds \(e^{-b}\). Below G also denotes the projection onto this space.
+
+For each i let \(t_i\) be the largest eigenvalue threshold with
+\(E_i=1_{[t_i,1]}(F_i')\) of normalized trace at least \(1/p\). Zero
+is allowed. Then \(\sum_i t_i\le C b\), even at the endpoint. Here is
+the counting detail. Use normalized logical trace \(\tau\), and let M
+bound the number of qubits of any enlarged block. For \(i\ne j\),
+a nonzero symmetric difference of \(E_i,E_j\) has trace at least
+\(2^{-2M}\). Indeed these commuting projections are polynomials in
+logical restrictions of physical centralizers supported in their
+respective blocks. Expand the local tests in Paulis and drop all
+noncentralizing terms. Products and spectral polynomials therefore lift
+to the union of the two blocks. On the local stabilizer space of the
+union the lift has the same normalized trace moments as its logical
+restriction, by the marginal identity and code preservation. In
+particular the spectral distribution of a Hermitian lift of the
+symmetric difference is that of the logical projection, with rank
+granularity at least \(2^{-2M}\).
+
+Choose \(\kappa>0\) with \(2\kappa<2^{-2M}\). Indices satisfying
+\(\tau(GE_i)\ge\kappa\) contribute at most \(b/\kappa\) in total by
+tracing the good-space bound. For any remaining index, \(E_i\) differs
+from \(I-G\) on normalized dimension less than \(2\kappa\), since
+\(\tau(E_i)\ge1/p>\tau(I-G)\). In fact, for two remaining indices,
+\[
+ \tau(E_i\setminus E_j)
+ \le \tau(GE_i)+\tau((I-G)(I-E_j))<2\kappa .
+\]
+The one-sided difference also has the above rank granularity, so all
+remaining \(E_i\) coincide. A unit vector in their common intersection
+with G exists by the strict dimension inequality. Applying the sum
+bound to this one vector charges all remaining indices at cost at
+most b. This proves the claim. The notation \(E_i\setminus E_j\)
+means \(E_i(I-E_j)\).
+
+** From the logical threshold to a local input subspace
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df8b170016f0
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+On \(\mathcal L_B\) let
+\[
+       F=L_B U_B^*(I-L_B)U_B L_B .
+\]
+Its spectrum need not equal that of \(F_i'\) because of checks crossing
+the boundary. Average F under conjugation by restrictions to B of all
+stabilizers. They preserve \(\mathcal L_B\). Up to phase the averaging
+group has order at most \(4^M\), hence \(\bar F\ge4^{-M}F\). The
+average, extended by zero outside \(\mathcal L_B\), contains only
+centralizing Pauli terms, and its logical restriction is \(F_i'\).
+The same trace-moment argument gives the spectral distribution of
+\(F_i'\) on \(\mathcal L_B\) for \(\bar F\). Consequently there is a
+space of relative codimension strictly less than \(1/p\) in
+\(\mathcal L_B\) where the leakage norm of \(U_B\) out of
+\(\mathcal L_B\) is at most \(u=2^M\sqrt{t_i}\). Use the spectral
+space where \(\bar F\le t_i\).
+
+** Local descent and recovery
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df8a65cac6f3
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Carry out the descent on B only. Write \(D_1,\ldots,D_s\) for the
+partition of \(B_i\). Use every restriction R of a physical
+Pauli centralizer, corrected off \(D_j\) at step j. Such
+corrections can be made by stabilizers supported on B. Indeed
+correctability permits cleaning the set by a stabilizer, and one
+retains only generators meeting the set in a generator expression for
+that stabilizer. All retained supports lie in B. The corrected operator
+has the same action on \(\mathcal L_B\) up to phase. The average of
+conjugation by these corrected Paulis on \(\mathcal L_B\) is exactly
+depolarizing. In binary coordinates restriction of the full centralizer
+to B has orthogonal equal to the stabilizer subgroup supported on B.
+It therefore supplies the entire Pauli centralizer of that subgroup,
+hence every Pauli of its local code.
+
+From a physical product unitary Y form all children \(YRY^*R^*\).
+At depth j the compression to \(\mathcal L_B\) has leakage at most
+\(2^j u\) on a subspace of relative codimension less than \(2^j/p\).
+For the adjoint the same claim follows by the identical singular values
+of a square matrix and its adjoint. For a product, impose the first
+factor's good input condition after projecting the intermediate state
+back into \(\mathcal L_B\). Codimensions add by taking inverse images,
+and the leakage errors add by unitarity. Each R is exact. In particular
+every node through depth \(s-1\) has at least one such good vector.
+
+At the leaves Y acts inside \(B_i\) only on \(D_s\), up to
+phase. Its squared leakage through the original test \(I-L_{B_i}\)
+is scalar as a quadratic form on \(\mathcal L_B\). To see this,
+expand the active part of Y in Paulis on \(D_s\).
+In \(Y^*(I-L_{B_i})Y\) all stabilizer factors from \(L_{B_i}\) can
+be moved to the right up to signs and dropped on \(\mathcal L_B\).
+A remaining Pauli on \(D_s\) either anticommutes with a
+generator contained in B or acts as a scalar there by correctability.
+The latter uses that a stabilizer supported on B fixes
+\(\mathcal L_B\). Thus the original leakage is at most \(p u\)
+on the entire local code, since \(L_B\le L_{B_i}\).
+
+Ascend one level. Suppose every child has original leakage at most v
+on the entire local code. Choose a unit \(\psi\in\mathcal L_B\) with
+\(\|(I-L_B)Y^*\psi\|\le p u\) and put \(\xi=L_B Y^*\psi\).
+Applying the child bound to \(R\psi\) gives
+\[
+             \|(I-L_{B_i})YR\xi\|\le v+p u
+\]
+for every corrected R. When \(p u<1/2\), \(\|\xi\|>1/2\).
+Square and twirl. The normalized mean squared original leakage of Y
+on \(\mathcal L_B\) is at most \(4(v+p u)^2\), hence its worst leakage
+norm is at most \(2^{1+M/2}(v+p u)\). Iterating through a bounded
+number of levels proves \(p_i(U)\le C t_i\) by the marginal identity.
+For \(p u\ge1/2\) the same follows trivially by increasing C.
+Summing over enlarged test colours proves the energy estimate.
+
+* Checks on the quantile argument and robust last colour
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df89ca2d487f
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+The old energy proof's min–max step uses the positive operator
+inequality, so no identification of good input spaces is needed.
+For the new fraction apply the preceding lemma with \(s=r,K=0\),
+\(b=ch\). The bounded-h leakage estimate of quantile.org still uses
+the original local rank bound as a constant multiplier of energy.
+There is no rank condition on the fraction.
+
+Stop global descent after \(r-1\) steps. At a leaf the physical product
+is supported in \(T_r\) up to phase. In the large-h interpolation of
+report.org each term is this product times an operator on at most
+\(qw\sum k_j\) extra sites. Conjugating local factors by the product
+letters keeps their supports fixed. Limit this budget also by
+\(\lambda h/2\), decreasing the fixed interpolation orders by a common
+constant factor and then decreasing the allowed energy slope. Every
+surviving Pauli in a leaf now commutes with Q. At bounded h the
+uninterpolated physical word suffices. The adjacent two-letter
+estimate is unchanged. Thus the rest of quantile.org applies with
+\(z=2^{r-1}\) and \(r-1\) levels.
+
+In more detail, the potential losses in that proof are as follows.
+
+- For each R, the odd output gives the sum of the two cross terms.
+  Replacing R by QR gives the difference after left multiplication
+  by Q and removal of a scalar phase. Correctability realizes all such
+  Pauli choices. Averaging \(\|Y_+ RY_-^*v\|^2\) for one maximizing
+  unit v twirls a rank-one matrix to its trace times \(I/N\).
+  This is exactly the normalized Frobenius factor used in (1).
+- For a word with n occurrences of A or \(A^*\), the lower bound on
+  singular values costs at most \(n\beta N\) dimensions, by pulling
+  back good spaces through suffixes. The bound on the odd part costs
+  at most another \(n\beta N\). The two-term parity recursion with
+  projected suffixes has precisely one wrong letter per summand and
+  introduces no factor two. At nonleaves \(2n\le z\), giving the
+  uniform margin \(1-z\beta>0\).
+- At the next vertex, projecting the /output/ of \(B_-\) as stated
+  works because the good and bad right singular spaces of \(A_+^*\)
+  have orthogonal images. For \(a=e^{-ch/2}\), the propagated ratio
+  divided by \(\eta\) is \(O(\delta a^{-2z})\). Thus \(cz<\gamma\)
+  suffices at large h. This argument transports only a rank condition,
+  then resets the operator norm bound at each vertex. No factor
+  depends on the number of updates. Compactness supplies a positive
+  margin in the relevant singular value for the continuous reduction.
+
+* Sharpness of the energy threshold alone
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df88d17cee03
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Use the first model in [[file:two.org][two.org]] with \(m=r-1\), \(r\ge3\).
+Alternate L regular rows with L extra rows. Each extra row independently
+shares each of the r message bits by evaluations of a uniform degree
+at most one polynomial with that bit as constant term at the r nonzero
+field points. Repeat the SAME message through all rows using adjacent
+equality checks, exactly as for regular rows. Each extra row detects one
+share even without repetition, since all remaining shares determine the
+message and masks while one share is uniformly distributed. The global
+colour consisting of one fixed share per row is correctable. The regular
+rows also have message-independent one-share marginals, and one extra
+row suffices to kill cross terms between distinct messages. All colours
+are robust for the target Z witness with fewer than L extras, because
+some extra row has only that one share available. The target X has cost
+of order L, by recovery on every row and bounded row size.
+
+Apply one fixed-pattern transposition on every regular row and leave
+the extra rows alone. As in two.org this is a product after the local
+Fourier and parity encoding. Exactly two messages fail with certainty,
+all other singular values are one. Each of the adjacent target-bit
+equality checks fails with probability \(2/N\) on the normalized code
+input, hence \(e(U)\ge(2L-1)2/N\). The checks testing b may be taken
+as the binary functional sending the field element one to one in its
+linear recovery. Their physical Pauli versions after the encoding are
+still supported on the adjacent pair and still have bounded weight.
+Consequently no fixed fraction above \(2/N=2^{1-r}\) suffices for the
+general energy lemma with those global colours. This argument concerns
+a single vertex. It gives no obstruction to a stronger path theorem.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d1-412e-708c-83c0-df87961f3937
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+The dimension loss from local rank is settled by local descent and
+the threshold count. The extra factor in the global restart concerns
+the overlap of the good and nearly even spaces. The mixed-word approach
+can address it when stronger energy control is available. The sharp
+energy example leaves open how to force a larger fraction along a path
+in the presence of high energy concentrated on rare inputs.
