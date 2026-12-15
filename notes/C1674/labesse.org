@@ -1,0 +1,146 @@
+#+title: C1674 · Separating the cuspidal system before identifying infinity
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27be4-24c3-7774-9e17-8bfff2433d47
+:ADDED: [2026-12-15 Tue 15:47]
+:END:
+
+The first transfer in [[file:../C1554/hyperbolic-descent.org][hyperbolic-descent.org]] works as a consequence
+of Labesse's trace identities and the spectral separation used in
+their proofs. The extra hypothesis in §5.2 would preclude citing
+Theorem 5.4 directly. One can retain every desired spherical character
+even if a proper transfer twist ramifies there. The argument below
+also dispenses with independence of the principal trace from its lift.
+
+Use the real quadratic base, the CM extension and the quasi-split
+rank-six group in that note. Assume as there that the specified
+GL block Π is cuspidal, conjugate self-dual and generic cohomological
+at both infinite places. Fix the indicated discrete-series
+pseudocoefficients. The conclusion is the existence of a discrete
+unitary-group representation with nonzero real traces and the full
+prescribed good spherical system. This step alone gives neither
+holomorphicity, cuspidality on the unitary group, uniqueness at bad
+places nor a prescribed packet member at an inert place.
+
+* Fixing the matching family
+:PROPERTIES:
+:ID: org:01a27be4-24c3-7774-9e17-8bfe38784851
+:ADDED: [2026-12-15 Tue 15:47]
+:END:
+
+Labesse Theorem 5.1, pp. 41–42, applies over a totally real field
+of degree at least two with a discrete-series pseudocoefficient at
+each real place. The initial regular test at an extra finite split
+place in the proof is removed there. The proof passes first to an
+arbitrary spherical test there and then varies the auxiliary place.
+Neither the sign condition preceding 5.3 nor everywhere finite
+unramifiedness from p. 45 is used.
+
+The statement is existential about the matching functions. Use the
+proof to retain the following particular choices. At infinity use
+its stable Euler–Poincaré transfer and principal Lefschetz function
+up to the nonzero normalizing constants of 4.4, 4.6. Lemma 4.7
+gives nonzero twisted trace for the generic GL type. At each
+exceptional finite place start with a twisted GL function with
+nonzero trace on Π. Indeed, take a compact open stable under the
+involution by intersection, small enough for nonzero invariants.
+On this finite-dimensional irreducible Hecke module the algebra
+acts by all matrices over the complex numbers. Realize the inverse
+intertwiner there, so the twisted trace is its dimension. Transfer
+to the quasi-split group by 4.1, which states both directions for
+every finite place. This includes 2 and both ramified places over 11.
+For proper data transfer the resulting test separately by 4.3 and
+4.9(i). Keep the original principal GL function. The elliptic
+identity 4.12 holds for associated functions with the required
+Lefschetz test, which is precisely the principal input to 5.1
+alongside 4.10. The principal coefficient is one by 4.11.
+
+* Separation and the distinguished primes
+:PROPERTIES:
+:ID: org:01a27be4-24c3-7774-9e17-8bfddf40a6e6
+:ADDED: [2026-12-15 Tue 15:47]
+:END:
+
+Use disjoint finite sets B of exceptional places and D of designated
+places where the groups and Π are unramified. Put the primes over
+13 and 29 and the chosen completely split generic prime in D for
+176c2. Enlarge B∪D to include ramification of all transfer twists.
+At D allow arbitrary spherical functions h on GL, with b(h) on U
+by 4.2, and choose any proper matches. For now fix h. Outside B∪D
+vary the restricted tensor of spherical GL functions and use its
+stable transfer on U. On proper data take normalized constant
+terms with fixed determinant twists as in 4.8–9(ii). Keep the
+principal embedding untwisted, as distinguished on p. 39.
+
+With the finite levels and archimedean tests fixed, one has finitely
+many contributing Hecke systems, as in pp. 42–45. The hyperspecial
+levels stay fixed when varying the spherical algebra. On U the
+pseudocoefficient leaves genuine discrete spectrum (proof of 5.3,
+p. 43). On the twisted side retain also the induced terms until
+separation. Interpolate in the GL algebra outside B∪D against the
+target list, using one distinguishing variable per different list.
+The GL rigidity and discrete-spectrum argument on pp. 44–45
+excludes every proper sum and every nontrivial string from that
+list, since agreement gives almost-everywhere equivalence over the
+CM field and the target is cuspidal. Only the principal cuspidal
+term remains. This uses the first separation on p. 45 and stops
+before its assertion about uniqueness of the finite part.
+
+For each h the resulting identity has the form
+
+  ∑_σ c_σ χ_{σ,D}(b(h)) = C χ_{Π,D}(h),    C ≠ 0.
+
+The sum is over the fixed discrete U list matching outside B∪D,
+spherical at D. Its coefficients include multiplicities, infinity
+traces and traces at B. The principal constant incorporates the
+nonzero exceptional and real twisted traces with spherical
+intertwiners normalized on fixed lines. Neither side depends on
+the auxiliary proper matches. Even if the interpolator changes with
+h, it acts as one on the same matching systems and zero on others.
+In particular no unramifiedness of the proper transfer twists at D
+is needed. Independence of spherical algebra characters now forces
+a contributor matching at all of D as well. This avoids inferring
+an eigenvalue from the action of a spherical unit.
+
+At split places either GL factor detects the unitary character.
+At inert unramified places normalized stable base change gives
+the unordered pairs (x_i,x_i^{-1}) from squaring twisted Frobenius.
+Writing y_i=x_i+x_i^{-1}, expand ∏(1+y_i T+T²).
+The first three coefficients are e₁(y), e₂(y)+3, e₃(y)+2e₁(y).
+Thus the transferred character determines the relative Satake
+parameter modulo permutations and inversions even at collisions.
+All interpolation here is in characteristic zero.
+
+For the other direction in hyperbolic-descent.org keep the sign
+condition when using 5.3. Labesse 5.9 with a cuspidal transfer gives
+membership in the support defined on p. 49. Identifying that
+support with a specified modern local parameter requires the separate
+local input. No such identification enters the separation above.
+
+* Reading record
+:PROPERTIES:
+:ID: org:01a27be4-24c3-7774-9e17-8bfca2ce4863
+:ADDED: [2026-12-15 Tue 15:47]
+:END:
+
+Zero external works read in full. Directed source check, no priority
+assessment. The separation with D treated separately is my deduction.
+
+- Partial. J.-P. Labesse, [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Changement de base CM et séries discrètes]],
+  53-page author version, shared cache Labesse-CBCM-2011,
+  PDF SHA-256 5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865.
+  Cached pdftotext lines 1–72, 554–582, 1108–1214, 1554–1607,
+  1661–1728, 1737–1781, 1803–1868, 1907–1963, 2040–2125,
+  2136–2412, 2479–2509, 2570–2653. In particular 4.1–4.3,
+  4.4, 4.6–4.9, 4.10–4.12 and 5.1, 5.3, opening of 5.4,
+  local support definition and 5.9. The earlier trace and
+  classification results used on pp. 41–45 are taken through
+  these passages, without an independent transitive audit.
+- Partial. notes/C1554/hyperbolic-descent.org, lines 1–109 and
+  164–214, SHA-256 d68125b0b26db7a84c2685a91281573c8183c26551b8700b08b3fe7014b15dd0.
+- Full text. notes/C1555/descent-transfer.org, lines 1–107,
+  SHA-256 e53394a7a8b2d731432c369dfb285188fe0f1233118bfc99a81f094b7b0f1dc9.
+- Partial. notes/C1555/descent-disposition.org, lines 29–70,
+  SHA-256 c2cee9b9d71c1183117e3f021c8739624b591e724b42dd24f8856608d562fbe8.
