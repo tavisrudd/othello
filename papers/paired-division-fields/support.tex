@@ -1,0 +1,252 @@
+\section{The number of retained pairs}\label{sec:support}
+
+We use the same disc model in both proofs. Order the points
+in consecutive pairs \(i+,i-\) and use a fan of arcs from a
+boundary base point, giving free positive meridians \(m_p\) whose
+product in order goes round the boundary. Restricting to
+a set \(S\) of marks erases the other letters.
+
+\subsection{The boundary and the compact quotient}\label{sec:fan}
+
+Write \(e_p\) for a coordinate vector and put
+\[
+ D_S=\{v\in\Z_2^{2|S|}:\textstyle\sum_p v_p=0\},\qquad
+ u_i=e_{i+}-e_{i-},\qquad b_S=\sum_{i\in S}u_i .
+\]
+The homology before capping has lattice \(D_S\) and the compact
+lattice is \(H_S=D_S/\langle b_S\rangle\). Indeed the bouquet of
+meridians lifts to two vertices and two edges per meridian. Filling
+in each ramification point sets the two corresponding lifts equal
+with opposite signs. The lifts leaving the first vertex now form
+a free chain basis and cycles have coordinate sum zero. The two
+boundary components give the alternating sum \(b_S\) and its negative.
+Both the cycle condition and the boundary quotient split over
+\(\Z_2\), so these coordinates also work modulo \(2^m\).
+
+For \(T\subseteq S\) take a small disc neighbourhood of the subfan
+on \(T\) avoiding the other points. Its cycles embed by extension
+by zero and intersections can be measured there. Thus the pairing
+restricts to the intrinsic pairing on \(D_T\), with radical the
+boundary line. The \(u_i\) span an isotropic direct summand.
+In fact \(u_i\) is orthogonal to \(D_T\) whenever \(i\notin T\),
+by subtracting the radical vectors for \(T\cup\{i\}\) and \(T\).
+Modulo two the pairing is the dot product. Use \(V_S=H_S/2H_S\)
+and let \(U_S\) be the span of the pair vectors there.
+It is Lagrangian of dimension \(|S|-1\).
+
+\subsection{Interpolation}
+
+Consider any pure braid of the labelled points. Choose the lift
+fixing the first point above infinity, as for our monic equations.
+The braid sends \(m_p\) to \(w_p m_p w_p^{-1}\).
+Set \(t_p=-1\) on retained points and \(+1\) elsewhere. Extend
+multiplicatively to a sign \(t(w)\). Define a column \(D(w)\) by
+\[
+ D(m_p)=e_p,\qquad D(wv)=D(w)+t(w)D(v).
+\]
+On the retained coordinates this records the lifted chain starting
+on the first sheet, since erased letters have sign one.
+Consequently the action minus identity on \(H_S\) is induced by
+the retained rows and columns of
+\[
+ M_{\cdot p}=(t(w_p)-1)e_p+(1-t_p)D(w_p).
+\]
+The entries are integral polynomials in the signs, also for
+negative letters since \(t_p^{-1}=t_p\).
+
+Fix the two distinct points \(o,p\) of one retained mark as
+anchors. The compact action is trivial precisely when, for all
+retained \(i,j\),
+\[
+    (e_i^t-b_i b_o e_o^t)M(e_j-e_p)=0,
+       \qquad b_i=(b_S)_i .
+\]
+The columns tested generate the cycles and the rows detect the
+boundary line. Fix the marks of \(o,i,j\) and vary all others by
+indicators \(X_a\) of retention. The signs are \(1-2X_a\), and
+\(b_i,b_o\) are fixed because we delete whole pairs.
+After multilinearization a degree \(l\) coefficient is divisible
+by \(2^l\). Off the diagonal we gain another factor two from the
+retained column. Thus modulo \(2^m\) the test has degree at most
+\(m-1\), or \(m-2\) when the three fixed marks are distinct, since
+then all four entries are off the diagonal. In either case the
+degree plus the number of fixed marks is at most \(m+1\).
+Each coefficient is the alternating sum of the values on subsets
+of its variables with all other variables zero. Vanishing on sets
+of size at most \(m+1\) therefore suffices. Applying this to the
+finite monodromy kernels proves the first assertion of
+Theorem~\ref{thm:cutoff}.
+
+\subsection{Detecting the boundary}\label{sec:paths}
+
+A word has depth at least \(j\) if it is the identity modulo \(2^j\).
+Its layer \(j\) is the increment divided by \(2^j\), reduced modulo
+two. We use \([g,h]=ghg^{-1}h^{-1}\). At the sum of the depths the
+layer of a commutator is the Lie bracket of the layers.
+A path through \(t\) distinct marks with one chosen point per
+mark gives \(t-1\) successive edge vectors. When point signs
+alternate, each edge has its own meridian. Their left-nested
+commutator dies whenever a mark is missing. For \(t\ge3\)
+its layer \(t-1\) on any set containing the path is
+\(x\odot y\) for the first and last edges \(x,y\).
+Indeed consecutive edges pair to one and nonconsecutive ones to
+zero. These calculations hold in the even binary space before
+capping, then project to every compact quotient.
+
+\begin{lemma}\label{lem:cut}
+For each set \(T\) of \(m\) marks and \(a\in T\) there is a word
+trivial when a mark of \(T\) is missing and of depth at least
+\(m-1\) otherwise, with layer
+\[
+                     u_a\odot b_T
+\]
+on every set containing \(T\), computed before capping.
+\end{lemma}
+\begin{proof}
+For \(m=2\) multiply the collision meridians accounting for all
+four edges between the marks. Each square occurs once in the sum,
+giving \(u_a\odot u_b\) for the other mark \(b\).
+
+For \(m\ge4\) put \(a,b\) at the ends of a path through \(T\)
+and choose alternating signs on the interior. On the first and
+last edges use the products accounting for all four point edges.
+Only terms meeting the adjacent interior edge at its chosen point
+survive. Summing over the two choices at each end gives
+\(u_a\odot u_b\). Multiply over \(b\ne a\) in \(T\).
+
+For \(m=3\), write \(T=\{a,b,c\}\). For a choice of three points
+the mixed tensor of two adjacent edges equals the sum of the three
+off-diagonal pairs on those points. For nonconstant point signs
+we can realize this triangle by bracketing the two edges at the
+exceptional sign. Sum the four triangles varying the signs at
+\(a,b\) with \(c\) positive, and the four varying \(a,c\) with
+\(b\) positive. The unavailable all-positive triangle cancels,
+and the sum is \(u_a\odot u_b+u_a\odot u_c\).
+\end{proof}
+
+This tensor dies on \(T\) and survives on every proper enlargement,
+where its two vectors are independent. Taking \(T\subsetneq R\)
+proves sharpness in Theorem~\ref{thm:cutoff}.
+
+\subsection{The degree at the cutoff}
+
+For fixed \(m\) let \(E_j(m)\) be the compositum over \(|S|\le j\)
+of \(L_S[m]\). We calculate the contribution from the last support
+size jointly and on one specified factor.
+
+\begin{theorem}\label{thm:rank}
+For \(n\ge m+1\), the extension \(E_n(m)/E_m(m)\) is elementary
+abelian of rank
+\[
+ \begin{cases}
+ (n-1)^2 & m=2,\\
+ (m-1)\binom nm-\binom n{m-1}+1 & m\ge3.
+ \end{cases}
+\]
+The rank after projection to \(L_N[m]\), equivalently the binary
+logarithm of \([L_N[m]E_m(m):E_m(m)]\), is
+\[
+ \begin{cases}
+ (n-1)^2-\mathbf 1_{2\mid n} &m=2,\\
+ \binom{n-1}2-\mathbf 1_{m,n\ \mathrm{odd}} &m\ge3.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+For an arbitrary pure braid the first layer is the sum of edge
+squares weighted by binary linking numbers. This follows by normal
+generation by pair meridians, testing each coordinate by winding
+the corresponding difference. Apply Lemma~\ref{lem:potentials}
+without any colour identifications. Vanishing on a two-mark set
+says opposite edges on the four points have equal coefficients,
+by the potential formula or its three-dimensional image there.
+Thus vanishing on all such sets leaves a common within-mark
+coefficient and one like-sign and one opposite-sign coefficient
+per pair of marks. All \(1+2\binom n2\) bits are available in our
+family by taking products of meridians.
+
+On any larger set a potential representing such an array must
+have \(u_{i+}+u_{i-}\) constant in the notation of
+\eqref{eq:labels}. On an odd set the constant is zero by the sum
+condition. Hence on passing all triple tests the four coefficients
+between any two marks coincide. After adding the common within-mark
+coefficient, these cross coefficients sum to zero on each triangle,
+so are \(w_i+w_j\) by choosing a base mark. The resulting \(n\)
+parameters, a common constant and a cut on marks, vanish on every
+set. Testing just the full set after the pair tests allows one
+further bit for even \(n\), the common value of the within-mark
+potential differences. This proves both ranks for \(m=2\).
+
+Now take \(m\ge3\) and a braid fixing all \(L_S[m]\) with
+\(|S|\le m\). By interpolation at exponent \(m-1\) its layer
+\(m-1\) is defined everywhere. These symmetric tensors \(Q_S\)
+add under multiplication. In the interpolation formula
+\(t(w_p)\) is now independent of the variable marks. Indeed the
+exponent of \(m_q\) in \(w_p\) for \(q\ne p\) gives the linking
+number up to sign, as one sees by erasing all but these two
+points. The two exponents for each other mark sum to zero
+modulo two by the triple tests. Consequently every matrix entry
+in a test has degree at most \(m-2\). This applies with any
+difference of points on the right and any signed difference
+annihilating \(b_S\) on the left.
+
+Tests involving at most two marks vanish by interpolation.
+After division by \(2^{m-1}\) these tests use the binary dot
+pairing, since both lattice quotients split. Testing the same
+difference on both sides gives zero diagonal on a spanning set.
+Testing \(u_i\) against differences based at \(i+\) shows
+\(Q_S u_i=0\). Thus \(Q_S\) is an alternating tensor in
+\(\bigwedge^2 U_S\), with \(x\wedge y\) represented by \(x\odot y\).
+
+Let \(W_S=\F_2^S\) have basis \(z_i\), and write
+\(b=\sum_{i\in S}z_i\), so \(U_S=W_S/\langle b\rangle\).
+The injection \(Q_S\mapsto A_S=b\wedge\widetilde Q_S\)
+into \(\bigwedge^3 W_S\) uses any lift. Its coefficient on
+\(i,j,k\) is the test on differences \(i+,j+\) and \(i+,k+\),
+the sum of the three edge coefficients. Before division each
+such test has degree at most \(m-2\) and vanishes on fewer
+than \(m-2\) further marks. Boolean inversion therefore gives
+\[
+ A_S=\sum_{\substack{R\subseteq S\\ |R|=m+1}} A_R
+\]
+by extension by zero. In particular when \(|S|=m+2\),
+\(0=b\wedge A_S=\sum_{i\in S}z_i\wedge A_{S-\{i\}}\).
+
+To count the independent constraints put \(r=m-1\) and form
+the complex
+\[
+ C_r^j=\bigoplus_{|S|=r+j}\bigwedge^j U_S,\qquad
+ (\partial x)_S=\sum_{i\in S}z_i\wedge\widetilde x_{S-\{i\}}
+                 \quad\text{in }\bigwedge^{j+1}U_S .
+\]
+Lifts are immaterial since the smaller boundary is \(b+z_i\).
+The two orders of adding two indices cancel. The preceding
+constraint says \(\partial Q=0\) in degree two by the same
+boundary injection one degree higher.
+
+Replace \(U\) by \(W\) to obtain a complex \(D_r^\bullet\).
+For \(r<n\) it is contractible. Group a basis wedge indexed by
+\(J\subseteq S\) according to \(S\setminus J\). Each group gives
+the exterior algebra on the complement of this fixed \(r\)-set
+with differential wedging by the sum of its basis. Contraction
+by any coordinate there is a homotopy. The kernel of
+\(D_r^j\to C_r^j\) is \(C_{r+1}^{j-1}\) by wedging with \(b\),
+compatibly with the differentials. The long exact sequence gives
+\(H^j(C_r)=H^j(C_{r+1})\). At \(r=n\) only one copy of \(\F_2\)
+in degree zero remains.
+
+All degree-two coboundaries occur. On \(S=T\cup\{i\}\) the
+word of Lemma~\ref{lem:cut} gives \(u_a\wedge u_i\), exactly
+the differential of the degree-one element supported on \(T\)
+with value \(u_a\). These generate. Thus the joint rank is
+\(\dim C_r^1-\dim C_r^0+1\).
+
+On the full set these words give sums of \(m-1\) edges of a star
+modulo \(b\wedge W_N\). Changing one leaf gives every pair of
+incident edges, since \(m-1<n-1\). The line graph of the complete
+graph is connected, so the sums span all even edge sets.
+An odd star size gives the full space. For even star size the
+quotient removes the parity condition exactly when some cut has
+odd size, that is, when \(n\) is even.
+\end{proof}

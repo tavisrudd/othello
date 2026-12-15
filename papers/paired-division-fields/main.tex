@@ -22,22 +22,29 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Consider hyperelliptic curves whose branch points come in pairs with independently varying scales and fixed nonzero ratios different from \(1\) and \(-1\). Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary abelian extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension. Every choice indexed by a binary vector on the shared ratios occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+For \(n\ge3\) pairs of branch points we consider the hyperelliptic
+Jacobians obtained by retaining any two or more pairs. The scales
+vary independently over \(\C\) and the ratios within pairs are
+fixed and different from \(0,1,-1\). We prove that the simultaneous
+two-adic image over the function field of the scales is determined
+by its reduction modulo \(2^{n+1}\), and that this exponent is least.
+The last step contributes \(n-1\) independent quadratic characters
+to the intersection of the full tower with the compositum of all
+proper towers, and one more when \(n=4\). The common
+field of any two or more distinct towers is already attained at
+four-torsion. We describe it by radicals. At fixed torsion level
+\(2^m\), the compositum requires at most \(m+1\) pairs at a time,
+and this bound too is sharp for \(m\ge2\).
 \end{abstract}
 
-\section{The common field}
+\section{How far do the towers overlap?}
 
-What do the two-power division towers of several hyperelliptic
-Jacobians have in common? When their curves share at least two
-pairs of branch points, how does the answer compare with the
-division tower defined by the shared pairs alone?
-
-Even for two curves of genus two the answer can depend on which
-square root one asks for. In the example below the common part of
-their two-power towers has degree eight. The four shared points
-define a curve of genus one whose four-division field also has
-degree eight. The two fields meet in degree four. The missing
-square root on either side stays missing at every higher level.
+Suppose several double covers share branch points. One can compare
+their division fields two at a time or ask what each tower has in
+common with the compositum of all the others. For the families below
+the first question stops at four-torsion. The second can require
+arbitrarily deep torsion even when the ratio within every pair of
+branch points is the same.
 
 \subsection{Paired points}
 
@@ -61,6 +68,76 @@ Its genus is \(|R|-1\). In a fixed algebraic closure of \(K\) put
 \[
  F_R=K(J_R[4]),\qquad L_R=\bigcup_{m\ge2} K(J_R[2^m]).
 \]
+
+Write \(L_R[m]=K(J_R[2^m])\), taking \(L_R[m]=K\) for \(|R|<2\).
+Let \(H_R\) be the two-adic Tate module with its symplectic pairing,
+using a fixed identification of the Tate twist with \(\Z_2\).
+Write \(\Gamma_R(2^j)\) for the kernel of reduction modulo \(2^j\)
+in \(\Sp(H_R)\). Put \(N=\{1,\ldots,n\}\). The joint Galois image
+\(G\) acts on all \(H_R\) with \(R\subseteq N\), \(|R|\ge2\).
+Let \(E\) be the compositum of the \(L_R\) for proper \(R\).
+
+\begin{theorem}\label{thm:joint}
+For \(n\ge3\) the least \(j\) for which
+\[
+             G\supseteq\prod_R\Gamma_R(2^j)
+\]
+is \(n+1\). In particular \(G\) is the full inverse image of its
+reduction modulo \(2^{n+1}\). Moreover
+\[
+ L_N\cap E\subseteq L_N[n+1],\qquad
+ [L_N\cap E:L_N[n]\cap E]=2^{n-1+\mathbf 1_{n=4}}.
+\]
+This last extension is elementary abelian.
+\end{theorem}
+
+For example, with four pairs every intersection of two distinct
+towers is visible modulo four, yet the other ten towers together
+detect four independent bits between levels sixteen and thirty-two
+of the genus-three tower.
+
+A meridian around a collision of two branch points acts by a
+squared transvection. Bracketing such loops along a path through
+the marks gives an operation that vanishes if any mark is missing.
+To prescribe independent actions we must also control what happens
+when more marks are present. The homology of the double cover of a
+disc has a boundary class which dies on the compact curve and can
+reappear when we enlarge the disc. We carry out the cancellations
+before killing that class. For necessity we have the reverse
+problem. Even if every proper curve sees the identity, these
+boundary terms can still interact. We show that certain diagonal
+entries always vanish, and at four marks a further linear relation
+survives.
+
+The number of marks and the torsion exponent also play opposite
+roles. At fixed precision we can restrict the size of the sets
+needed to generate all division fields.
+
+\begin{theorem}\label{thm:cutoff}
+For \(m\ge2\), \(L_R[m]\) is contained in the compositum of
+\(L_S[m]\) for \(S\subseteq R\), \(|S|\le m+1\).
+If \(|R|\ge m+1\), it is not contained in the compositum over
+all \(S\subseteq N\) with \(|S|\le m\).
+\end{theorem}
+
+We prove the common-field formula below first. The remaining
+arguments can be read independently of the radical calculation
+after Section~\ref{sec:meridians}, using the first-layer relations
+in Lemma~\ref{lem:potentials}. Section~\ref{sec:support} proves
+Theorem~\ref{thm:cutoff} and computes the relative degree at
+its last support size. Sections~\ref{sec:sufficient}--\ref{sec:attain}
+prove Theorem~\ref{thm:joint}.
+
+\subsection{The common field}
+
+Even for two curves of genus two the answer can depend on which
+square root one asks for. In the example below the common part of
+their two-power towers has degree eight. The four shared points
+define a curve of genus one whose four-division field also has
+degree eight. The two fields meet in degree four. The missing
+square root on either side stays missing at every higher level.
+
+
 Take a family \(\supp\) of at least two distinct such sets and put
 \[
  D=\bigcap_{R\in\supp}R,\qquad h=|D|,\qquad
@@ -148,7 +225,7 @@ three marks, \(F_D\) is quadratic over \(C\).
 The rule includes pairs cut out by a cubic map. With \(\lambda=\zeta\) a primitive cube root of unity and
 \(a_i=\zeta A_i\), the paired factors are \(x^2+A_i x+A_i^2\).
 
-\subsection{What must be shown}
+\subsection{From collisions to common radicals}
 
 Yelton gives radicals for the four-division field of a generic
 hyperelliptic Jacobian \cite[Theorem~2.4]{Yrad}. The issue here is
@@ -159,7 +236,9 @@ separating the discriminants \cite[Theorems~1.2 and~1.6]{G}.
 Here all branch points are rational over \(K\), and collisions of
 shared marks occur in several factors at once.
 
-We first isolate an entire level-four subgroup in one factor of
+The comparison of joint images therefore requires elements with
+prescribed vanishing on many factors. For the common field
+we first isolate an entire level-four subgroup in one factor of
 each pair. An exclusive mark supplies enough commutators even when
 most of the collisions are shared. This reduces the infinite towers
 to one binary calculation. Equation~\eqref{eq:labels} describes the
@@ -169,6 +248,11 @@ the answer.
 
 \input{isolation}
 \input{relations}
+\input{support}
+\input{deep}
+\input{obstruction}
+\input{attain}
+\clearpage
 \input{disclosure}
 \input{references}
 \end{document}

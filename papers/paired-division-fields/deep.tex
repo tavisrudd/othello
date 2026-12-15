@@ -1,0 +1,162 @@
+\section{Independent congruence subgroups}\label{sec:sufficient}
+
+Fix a support \(S\) with \(s=|S|\ge2\). Write \(V=V_S\) and
+\(D=D_S/2D_S\) in this section. Let \(\operatorname{Sym}(V)\)
+denote the symmetric tensors, spanned by \(N_v=v\otimes v\).
+Their diagonal is the vector \(d(X)\) defined by
+\(\langle Xv,v\rangle=\langle d(X),v\rangle\).
+Its kernel consists of the alternating tensors \(x\odot y\)
+and their sums. On this kernel write
+\(\kappa(x\odot y)=\langle x,y\rangle\) for contraction.
+
+A word supported on \(S\) will mean one acting trivially unless
+all of \(S\) is retained. Let \(B'_j(S)\) consist of layers at
+\(S\) of such words of depth at least \(j\) on \emph{every}
+superset. This is a binary space, increasing for \(j\ge2\) by
+squaring. We prove
+\begin{equation}\label{eq:deep}
+        B'_{\max(4,s+1)}(S)=\operatorname{Sym}(V).
+\end{equation}
+We will need both digits of a bracket. For \(g=1+2^h X\),
+\(h\ge2\), with alternating binary layer, and an individual
+meridian oriented as \(1+2N_z\), we have
+\begin{equation}\label{eq:next}
+ \frac{[g,1+2N_z]-1}{2^{h+1}}\equiv (Xz)\odot z\pmod4 .
+\end{equation}
+Indeed \(gN_zg^{-1}=N_{gz}\). The quadratic term \(2^h N_{Xz}\)
+vanishes modulo four and right multiplication by \(1-2N_z\)
+has no effect since \(\langle z,Xz\rangle\) is even.
+The symplectic equation makes \(X\) skew adjoint modulo four.
+
+\subsection{The alternating tensors of contraction zero}\label{sec:kernel}
+
+Suppose \(s\ge4\) and put \(h=s-1\). Write \(x_{ij}\) for the
+binary edge from \(i+\) to \(j-\), allowing \(i=j\).
+For \(x=x_{ij}, y=x_{kl}\) on four distinct marks choose a
+path through all marks of \(S\) starting and ending with these
+edges. Order the two ends of the final edge to continue the
+alternating signs. The path word has layer \(h\) given by
+\(x\odot y\) in \(D\), projecting on every superset. On bracketing
+with any bipartite edge \(z\) on \(S\), its next layer is likewise
+the projection of
+\[
+                  ((x\odot y)z)\odot z\quad\text{in }D\otimes D.
+\]
+
+Fix \(x\). On the points off \(x\), join \(j+\) to each outside
+negative point, each outside positive point to \(i-\), and the
+two points of every outside mark to each other. Here outside
+means outside \(i,j\). For each such edge \(z\), choose \(y\)
+on two outside marks touching \(z\) once. We get \(x\odot z\).
+The graph is connected, so the \(z\)'s span all even vectors
+off \(x\), projecting onto \(x^\perp\) since adding the boundary
+can remove both points of \(x\). Thus
+\[
+              \ker\kappa\subseteq B'_{h+1}(S).
+\]
+Indeed an alternating bilinear form annihilating these tensors
+is a scalar multiple of the pairing along each \(x\). The
+scalars coincide on incident edges. The edges \(x_{ij}\)
+with \(i\ne j\) form a connected graph on the points and
+span \(V\), proving the assertion by duality.
+
+\subsection{Lifting relations before capping}
+
+Suppose a functional \(F\) on symmetric tensors vanishes on
+\(B'_{h+2}(S)\). On alternating tensors it is \(\epsilon\kappa\)
+for a bit \(\epsilon\). Lift it coefficientwise modulo four to
+\(f\) on symmetric tensors of \(H_S\). For every chosen path
+and final bracket in \eqref{eq:next} the value
+\(f((Xz)\odot z)\) is even. Its half modulo two is a linear
+function of the \emph{uncapped} binary bracket tensor in
+\(D\otimes D\). To see this, multiply the brackets in any
+binary relation on these tensors. The relation survives on
+every superset, so the product qualifies at depth \(h+2\).
+The normalized increments at depth \(h+1\) add modulo four.
+Thus their half-values sum to zero by the hypothesis on \(F\).
+Extend this linear function to a functional \(L\) on the
+symmetric tensors of \(D\).
+
+For \(u,v\in D\) choose integral compact lifts of their images,
+denoted by tildes, and put
+\[
+ R(u,v)=\frac{f(\widetilde u\odot\widetilde v)
+             -\epsilon\langle\widetilde u,\widetilde v\rangle}{2}
+               +L(u\odot v)\pmod2 .
+\]
+The numerator is always even, so this defines a bilinear form
+independent of the lifts. We have \(R+R^t=\epsilon\langle\ ,\
+\rangle\). For \(X\) from the path with ends \(x,y\),
+\[
+ q_X(v)=\langle X\widetilde v,\widetilde v\rangle/2\bmod2
+       =\langle x,v\rangle\langle y,v\rangle+\ell_X(v)
+\]
+for a linear form \(\ell_X\), since the pairing with \(X\) is
+symmetric modulo four and alternating modulo two, with polar
+form after halving given by \(x\odot y\). For every bipartite
+\(z\), the defining half-values give
+\begin{equation}\label{eq:half}
+ \langle y,z\rangle R(x,z)+\langle x,z\rangle R(y,z)
+                 =\epsilon q_X(z).
+\end{equation}
+
+Suppose \(\epsilon=1\). Then \(\ell_X\) vanishes on \(x,y\)
+and all edges avoiding their four points. These span
+\(x^\perp\cap y^\perp\) in \(D\), by connectivity on the
+remaining points. Thus \(\ell_X\) is a combination of pairing
+with \(x\) and \(y\). For fixed \(x,y\), equation~\eqref{eq:half}
+makes \(R(x,z)\) constant when \(z\) avoids \(x\) and touches
+\(y\) once. Represent \(R(x,-)\) by coefficients on the points.
+Keeping the positive end of \(y\) as one end of \(z\), vary the
+negative end of \(z\) off \(x,y\). All those negative coefficients
+are equal. Vary \(y\) to obtain equality of all negative
+coefficients off \(x\), since these lists overlap at \(i-\)
+and cover all negative points except \(j-\).
+Take three edges \(x\) with the same positive point and distinct
+negative points on the other marks. For each \(x\) the two values
+of \(R(x,-)\) on the others coincide. The resulting three bits
+would have to differ pairwise by \(R+R^t=\langle\ ,\ \rangle\).
+
+Thus \(\epsilon=0\) and \(R\) is symmetric. Equation~\eqref{eq:half}
+and the graph in Section~\ref{sec:kernel} give \(R(x,z)=0\)
+for every even vector off \(x\). Hence on edges touching just
+one point of \(x\), the value depends only on that point.
+By symmetry the values at the positive and negative ends of
+\(x_{ij}\) depend only on \(i\) and \(j\), respectively. Call
+them \(a_i,b_j\). For disjoint-mark \(x_{ij},x_{kl}\) take
+\(z=x_{il}\) in \eqref{eq:half}. This gives \(a_i=b_l\)
+for every \(i\ne l\), so all values agree. Splitting \(x\)
+into two edges through a third point gives \(R(x,x)=0\).
+But \(R(x,x)=F(N_{\bar x})\) with \(\bar x\) the compact
+image. These \(x\) span \(D\), and \(F\) kills alternating
+tensors. Hence \(F=0\), proving \eqref{eq:deep} for \(s\ge4\).
+
+\subsection{Two and three marks}\label{sec:small}
+
+For \(s=3\) a triangle with both signs has layer two
+\(X=x\odot y\) of contraction one. For \(x=x_{ij}\),
+\(i\ne j\), use the graph off \(x\) of Section~\ref{sec:kernel}.
+Each edge \(z\) touches the third mark. Take the triangle with
+\(x\) and one point of \(z\) on that mark. It gives \(Xz=x\),
+so all of \(\ker\kappa\) occurs at depth three. Squaring one
+triangle gives contraction one. For \(s=2\) an opposite-sign
+cross edge and a within-mark edge meeting once give a bracket
+of depth two spanning the alternating line.
+
+In either size, take \(z\) itself one of the generating edges
+of the bracket. Then \(Xz=z\) modulo two before capping.
+Thus \eqref{eq:next} gives zero at depth three on every superset
+and diagonal \(z\) at depth four on \(S\), because the diagonal
+entries of the mixed tensor are \(2(Xz)_i z_i\).
+These choices span \(V\), proving \eqref{eq:deep}.
+
+\begin{proposition}\label{prop:deep}
+The product of the \(\Gamma_R(2^{n+1})\) lies in \(G\).
+\end{proposition}
+\begin{proof}
+At each depth \(j\ge n+1\) prescribe the layers in order of
+increasing support size by \eqref{eq:deep} and squaring. A correction
+affects only the chosen set and its strict supersets, and is at
+depth \(j\) everywhere. Correct successively in deeper layers
+and use closedness.
+\end{proof}

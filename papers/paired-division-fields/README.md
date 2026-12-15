@@ -6,7 +6,11 @@ Tavis Rudd · December 2026
 
 [Read the paper](main.pdf) · [Source](main.tex)
 
-Consider hyperelliptic curves whose branch points come in pairs with independently varying scales and fixed nonzero ratios different from 1 and −1. Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary abelian extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension. Every choice indexed by a binary vector on the shared ratios occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+For n ≥ 3 pairs of branch points we consider the hyperelliptic Jacobians obtained by retaining any two or more pairs. The scales vary independently over ℂ and the ratios within pairs are fixed and different from 0, 1, −1. We prove that the simultaneous two-adic image over the function field of the scales is determined by its reduction modulo $2^{n+1}$, and that this exponent is least. The last step contributes n − 1 independent quadratic characters to the intersection of the full tower with the compositum of all proper towers, and one more when n = 4. The common field of any two or more distinct towers is already attained at four-torsion. We describe it by radicals. At fixed torsion level $2^m$, the compositum requires at most m + 1 pairs at a time, and this bound too is sharp for m ≥ 2.
+
+## Why simultaneous information matters
+
+Start with four pairs and form the eleven curves on two or more pairs. Comparing any two of their towers only requires division by four. Combine all ten proper towers, however, and they detect four independent quadratic characters in the genus-three tower between levels sixteen and thirty-two.
 
 ## Why compare the fields themselves?
 
@@ -20,15 +24,17 @@ supply the missing square root on either side.
 
 ## Reading the result
 
-1. **Section 1** gives the parity rule. Group the pairs by the ratio of
+1. **Section 1** states the joint theorem and the parity rule. Group the pairs by the ratio of
    their two points. Check the multiplicity of each ratio in each curve.
 2. **Section 2** explains why passing to higher torsion cannot change
-   the answer. Moving a single private pair isolates a full congruence
+   the common field. Moving a single private pair isolates a full congruence
    subgroup on one curve.
 3. **Section 3** identifies the square roots that survive. A ratio
    occurring only outside the shared points can still affect the answer.
 4. **Section 4** separates rational product monodromy from simultaneous
    independence modulo eight.
+5. **Section 5** explains why deleting whole pairs makes it possible to interpolate the compact action. It computes the degree contributed by the largest necessary sets.
+6. **Sections 6–8** determine the least simultaneous level. The decisive distinction is between a relation that holds before capping a boundary circle and one that holds only afterwards.
 
 The scales vary independently over the complex numbers. The paper
 makes no assertion about specialization to number fields.

@@ -1,0 +1,133 @@
+\section{Attaining the last layer}\label{sec:attain}
+
+Let \(K_*\) be the projection on \(N\) of the kernel of \(G\)
+on all proper supports. Write \(B_n\) for the layer at depth
+\(n\) of \(K_*\cap\Gamma_N(2^n)\). The finite tests in
+Section~\ref{sec:necessary} apply also to closed images.
+
+\begin{theorem}\label{thm:last}
+In the binary symmetric tensors on \(V_N\),
+\[
+ B_n=\operatorname{Sym}(U_N)+
+ \begin{cases}
+ \ker\kappa & n=4,\\
+ \bigwedge^2 V_N & n=3\text{ or }n\ge5.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The inclusion from left to right is \eqref{eq:obstruction}.
+For the converse we first produce all the allowed diagonals.
+Use Lemma~\ref{lem:cut} with \(T=N\) and \(m=n\).
+Its layer \(n-1\) before capping is \(u_a\odot b_N\), which
+dies on capping. For an alternating binary point array \(A\)
+write \(P_A(v)=\sum_{p<q}A_{pq}v_p v_q\). We claim that
+the word \(g\) constructed there satisfies, for any even binary
+\(v\) and lift to \(D_N\),
+\[
+ \frac{\langle(g-1)\widetilde v,\widetilde v\rangle}{2^n}
+  =P_{u_a\odot b_N}(v)=\langle u_a,v\rangle\pmod2 .
+\]
+The second equality uses \(\sum v_p=0\).
+
+For a path of at least three leaves with single transvections,
+the layer at \(n-1\) is \(x\odot y\) on the two end edges
+when interior points match and zero otherwise.
+By \eqref{eq:next} on the final leaf the tested half-value
+is \(\langle x,v\rangle\langle y,v\rangle\) or zero
+respectively. These are the desired polynomials since the
+end edges are disjoint. To distribute a product at either
+end use \([ab,c]=a[b,c]a^{-1}[a,c]\) and the corresponding
+identity in the other slot. The extra terms are brackets of
+weight at least \(n\), by iterating these identities modulo
+the next lower central subgroup. Those of weight \(n\) have
+alternating binary layer and hence zero diagonal. At a
+simultaneous collision split the two commuting transvections
+for this calculation on \(N\).
+For \(n=3\) each triangle gives \eqref{eq:triangle}, the
+three pair monomials plus the three point variables. Each
+point occurs evenly in each four-triangle sum, and the
+duplicated unavailable triangle cancels. In all cases
+\(2(n-1)\ge n+1\) makes the tests additive. This proves
+the claim and realizes every diagonal in \(U_N\).
+
+Section~\ref{sec:kernel} gives the contraction kernel at depth
+\(n\) for \(n\ge4\), and Section~\ref{sec:small} gives all
+alternating tensors for \(n=3\). For \(n\ge5\) we need only
+one more alternating tensor. Choose five distinct marks
+\(p,h,1,2,3\) and the binary point edges
+\[
+ x_i=e_{p+}+e_{i-},\qquad z_j=e_{h+}+e_{j-}.
+\]
+For every ordered \(i\ne j\) in \(\{1,2,3\}\) take a path
+through all marks with ends \(x_i,z_j\) and alternating signs.
+Use the positive meridian at the final edge. The six path
+words have product of depth at least \(n\), since
+\[
+ \sum_{i\ne j}x_i\odot z_j=\sum_{i\ne j}x_i\odot x_j=0
+\]
+as \(z_j+x_j\) is constant.
+
+In compact coordinates write \(Y_{ij}\) for the penultimate
+word's increment divided by \(2^{n-2}\), and put
+\(w_{ij}=Y_{ij}\widetilde z_j\) with the actual last
+vanishing cycle. By \eqref{eq:next} each path contributes
+\(w_{ij}\odot\widetilde z_j\bmod4\) after normalization
+at depth \(n-1\), with \(w_{ij}=x_i\bmod2\).
+Also \(\langle w_{ij},\widetilde z_j\rangle=0\bmod4\).
+Indeed the penultimate path already has at least three leaves,
+so its half-value just calculated has the zero factor
+\(\langle x_i,z_j\rangle\bmod2\).
+The diagonal after adding and dividing by two is zero since
+\(\sum_{i\ne j}(x_i)_a(z_j)_a=0\) in every coordinate.
+Choose any integral bilinear form \(C_0\) with
+\(C_0-C_0^t=\langle\ ,\ \rangle\).
+Its value on a mixed tensor \(w\odot z\) is
+\(2C_0(w,z)-\langle w,z\rangle\).
+Thus on the resulting alternating layer contraction equals
+\[
+ \sum_{i\ne j} C_0(x_i,z_j)
+    =\sum_{i<j}\langle x_i,x_j\rangle=1\pmod2.
+\]
+Here the final sum has three terms. This supplies precisely
+the direction excluded at four marks. Together with the
+diagonal image it proves equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+Proposition~\ref{prop:deep} gives the product containment
+and \(K_*\supseteq\Gamma_N(2^{n+1})\).
+By Lemma~\ref{lem:star} the individual image contains
+\(\Gamma_N(4)\), with all symmetric tensors available at
+depth \(n\). Theorem~\ref{thm:last} gives codimension
+\(n-1+\mathbf 1_{n=4}\) in that layer, since the diagonal
+maps onto \(V_N\), \(U_N\) is Lagrangian, and contraction
+is nonzero on alternating tensors. Thus the product at depth
+\(n\) is impossible.
+
+The fixed field of \(K_*\) in \(L_N\) is \(L_N\cap E\).
+It lies in \(L_N[n+1]\), and its group over \(L_N[n]\cap E\)
+is the quotient of \(\Gamma_N(2^n)\) by its intersection with
+\(K_*\), as \(K_*\) is normal in the individual image.
+This gives the asserted degree and group.
+\end{proof}
+
+Two further consequences separate the remaining finite question
+from the infinite towers. For two disjoint collections of supports,
+the intersection of their composita is attained by taking each
+tower only through \(2^{n+1}\). Indeed any action trivial to this
+precision on the first collection can be matched there exactly
+by an element acting trivially elsewhere, by
+Proposition~\ref{prop:deep}. The same argument applies to the
+second collection. And beyond this precision each further
+doubling of the torsion order increases the binary logarithm
+of the joint degree by
+\[
+                   \sum_R (|R|-1)(2|R|-1),
+\]
+the sum of the symmetric tensor dimensions.
+For \(n\ge4\), Theorem~\ref{thm:cutoff} also puts \(L_N[n-2]\)
+inside \(L_N\cap E\). Computing the intermediate fields between
+this lower bound and the last quadratic characters still requires
+the earlier congruence layers.
