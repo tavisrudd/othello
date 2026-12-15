@@ -1,0 +1,482 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rational Cusps of Lovász Theta for Powers of Cycles},pdfauthor={Tavis Rudd},pdflang={en}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Rational Cusps of Lov\'asz Theta\\for Powers of Cycles}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Join two distinct vertices of a cycle of length \(p\) when their cyclic
+distance is less than \(b\). We prove that the Lov\'asz number, as a
+function of \(p/b\), has a vertical left tangent and a horizontal right
+tangent at every reduced rational \(a/c>2\). The changes from the left
+and right have respective powers \(1-2/a\) and \(1+2/a\), with explicit
+positive magnitudes. The two powers come from the displacement of one
+progression of zeros in the exact formula for theta. On the circle with
+closed adjacency radius \(c/a\), we determine the optimal finite sampling
+error. The best value eventually stays constant for exactly \(a\)
+consecutive sample sizes at a time.
+\end{abstract}
+
+\section{Two slopes at one ratio}
+For \(p\ge 2b\), let \(E_{p/b}=C_p^{b-1}\) have vertices in
+\(\mathbb Z/p\mathbb Z\) and edges at positive cyclic distances less
+than \(b\). Thus \(E_{p/b}\) is the complement of the circular complete
+graph \(K_{p/b}\). Write \(T(p/b)=\vartheta(E_{p/b})\).
+The pentagon has ratio \(5/2\). If the ratio changes by a small amount
+\(x\), decreasing it costs order \(x^{3/5}\) in theta, whereas increasing
+it gains only order \(x^{7/5}\). The degree and the number of vertices
+can both tend to infinity in either approximation.
+
+\begin{theorem}\label{thm:cusp}
+Let \(a,c\) be coprime positive integers with \(a>2c\).
+For \(\sigma=\pm1\), put \(\delta=\sigma/a\) and \(s=1+2\delta\).
+As \(x\downarrow0\), the continuous extension of \(T\) satisfies
+\[
+ T(a/c+\sigma x)-T(a/c)=C_\delta(c^2x)^s+O_{a,c}(x^{s+1}),
+ \qquad \sigma C_\delta>0 .
+\]
+Here, with the base ratio understood,
+\begin{align*}
+ P(t)&=\prod_{j=1}^{c-1}\left(1-
+ \frac{\sin^2(\pi t)}{\sin^2(\pi\lfloor ja/c\rfloor/a)}\right),
+ & B&=\int_0^1 P(t)\sin^2(\pi t)\,dt,\\
+ M_z&=\int_0^1(\sin\pi t)^{2z}\,dt \quad (z>-1/2),
+ & C_\delta&=2aB\Gamma(1+\delta)^2\pi^{2\delta}
+       \cos(\pi\delta)\frac{\delta}{s}M_{-\delta}.
+\end{align*}
+\end{theorem}
+
+The same numerator controls a sampling problem. On the circle of
+circumference one join distinct points at distance \emph{at most} \(c/a\).
+Write \(\Delta_m\) for \(T(a/c)\) minus the largest theta of a graph
+induced by at most \(m\) points.
+\begin{theorem}\label{thm:sample}
+For all sufficiently large \(m\), an optimal sample consists of \(p\)
+equally spaced points, where \(p\le m\) is largest with \(cp\equiv-1\pmod a\).
+With \(s=1-2/a\),
+\[
+ \Delta_m=|C_{-1/a}|(a/p)^s(1+O_{a,c}(p^{-2})).
+\]
+Successive strict improvements eventually occur exactly \(a\) points apart.
+\end{theorem}
+
+The obstacle in taking limits is that the number of factors in \(P\)
+changes with the denominator. We approach \(a/c\) along its neighbours
+\(pc-ab=\pm1\). Seen from either end of the product, the zeros lie
+on arithmetic progressions. All but two progressions pair up to recover
+\(P\). Of the remaining two, one starts at 1 and one at \(1+\delta\).
+Their Fourier transform gives the exponent. To see the individual
+steps in the sampling theorem we need an error smaller than the spacing
+between successive approximations. A symmetry of the endpoint sums
+cancels the first correction.
+
+\subsection*{Known formulas and continuity}
+A cohomomorphism sends nonadjacent distinct vertices to nonadjacent
+distinct vertices. Theta is monotone under these maps. Indeed in the
+orthonormal representation definition one pulls back the unit vectors
+orthogonal on nonedges, keeping the same handle. If \(p/b\le p'/b'\),
+the map \(i\mapsto\lfloor ip'/p\rfloor\bmod p'\) works in both
+directions around the circle. Each oriented gap of at least \(b\)
+maps to a gap of at least \(\lfloor bp'/p\rfloor\ge b'\), by lifting
+periodically to the line. In particular reduction of fractions preserves
+theta.
+
+Theorem 1.2 of Bachoc, P\^echer and Thi\'ery \cite{BPT} gives
+\begin{equation}\label{eq:grid}
+ T(a/c)=\frac ac\sum_{j=0}^{c-1}P(j/c)=a\int_0^1 P(t)\,dt .
+\end{equation}
+The second equality uses degree at most \(c-1\). At \(c=1\) the graph
+is edgeless and the empty product gives the same formula.
+Also \(B>0\). Its integrand has degree at most \(c<a\), so we can
+average on the \(a\)-grid. Pairing indices \(j,c-j\) for \(j<c/2\)
+gives roots at consecutive grid positions after reflection into
+\([0,1/2]\). Each pair has nonnegative product on the grid. When
+\(c\) is even the remaining root uses the largest sampled sine squared.
+At \(t=1/a\) every factor is positive since \(a>2c\).
+
+The same polynomial occurs in the periodic Tur\'an problem
+\cite[Sections 6--8]{II}. Indeed if \(R\) is inverse to \(c\) modulo
+\(a\), the roots on the grid have indices \(\pm Rj\), \(1\le j<c\),
+since \(c\lfloor ja/c\rfloor\equiv-(ja\bmod c)\pmod a\).
+Let \(A(h)\) be the maximum integral of an even continuous positive
+definite function of period one, equal to one at zero and vanishing
+for \(h\le |t|\le 1/2\). Then
+\begin{equation}\label{eq:reciprocal}
+ A(c/a)=\vartheta(\overline{E_{a/c}})/a=1/T(a/c).
+\end{equation}
+Indeed Theorem 2 of Gorbachev and Manoshina \cite{GM} maximizes
+the mass at zero of a probability vector on the \(a\)-grid with
+cosine transform zero at offsets \(c,\ldots,a-c\). Symmetrize the
+vector. These are exactly the eigenvalues of a real circulant positive
+semidefinite matrix of trace one vanishing on edges of the complement,
+by discrete Fourier inversion. Its entry sum is \(a\) times that mass.
+Cyclic averaging in the theta program preserves feasibility and objective.
+The last equality uses vertex transitivity \cite[(2)]{BPT}.
+
+Ivanov's continuity theorem \cite[Theorem 1]{I}, also
+\cite[Theorem 2]{II}, therefore gives the continuous extension
+\(T(r)=1/A(1/r)\) for \(r\ge2\). This answers the theta instance
+of the left-limit question in de Boer, Buys and Zuiddam
+\cite[Remark 3.11]{DBBZ}. Our estimates concern this one parameter.
+They do not give continuity for all spectral points or for Shannon capacity.
+
+\section{The two progressions}
+\begin{theorem}\label{thm:farey}
+Fix the data of Theorem~\ref{thm:cusp}. Along \(pc-ab=\sigma\)
+with \(b\to\infty\), put \(D=p/a=(b+\delta)/c\).
+For every integer \(N\ge0\),
+\[
+ T(p/b)-T(a/c)=aB D^{-s}\sum_{k=0}^N d_k(\delta)D^{-2k}
+                  +O_{a,c,N}(D^{-s-2N-2}),
+\]
+where \(aB d_0=C_\delta\) and
+\(\displaystyle d_1/d_0=\pi^2\delta s(s+1)(2s+1)/(36(s+2))\).
+\end{theorem}
+\begin{proof}[Deduction of Theorem~\ref{thm:cusp}]
+Here \(x_b=1/(bc)\) and \(D=(1+c\delta x_b)/(c^2x_b)\).
+The possible \(b\)'s form a progression of step \(c\), so consecutive
+distances differ by \(O_c(x_b^2)\). The leading powers at the two
+ends of such a gap differ by \(O_{a,c}(x_b^{s+1})\).
+Monotonicity now gives the result from \(N=0\).
+\end{proof}
+
+Apply \eqref{eq:grid} at \(p/b\) and change variables to get
+\[
+ T(p/b)=a\int_0^D L_D(X)\,dX,\qquad
+ L_D(X)=\prod_{j=1}^{b-1}
+ \left(1-\frac{\sin^2(\pi X/D)}{\sin^2(\pi z_j/D)}\right),
+ \quad z_j=\lfloor jp/b\rfloor/a .
+\]
+For \(1\le j<b\) also put \(z'_j=D-z_{b-j}\).
+The numbers \(z_j\) are initial terms of a fixed list, consisting of \(c\) arithmetic progressions of step one with first terms
+\[
+ u_j=\lfloor ja/c\rfloor/a,\ 1\le j<c,\qquad
+ u_c=1+\min(\delta,0).
+\]
+Explicitly \(z_{jc+l}=j+u_l\), with \(j\ge0,\ 1\le l\le c\) while the index is below \(b\). This holds because the perturbation in the floor is less than \(1/c\) in modulus, with a jump only on multiples of \(c\) for the negative sign. The reflected list \(D-z_{b-j}\) is likewise an initial segment with offsets
+\[
+ v_j=\lceil ja/c\rceil/a=1-u_{c-j},\ 1\le j<c,\qquad
+ v_c=1+\max(\delta,0)
+\]
+by the ceiling identity. Indices past the last retained point are defined by these progressions, not by the moving floor formula.
+
+Extend each list indefinitely by these progressions. Take the product over both lists of \(1-X^2/z^2\). By the two-sided sine product for the paired offsets \(u,1-u\) and Euler's products at the remaining two, it is
+\[
+ L(X)=P(X)\,W_\delta(X),\quad
+ W_\delta(X)=\frac{\sin\pi X}{\pi X}
+     \frac{\Gamma(1+\delta)^2}{\Gamma(1+\delta-X)\Gamma(1+\delta+X)} .
+\]
+
+\subsection{Cancellation of endpoint corrections}
+Put \(\nu=s+1\) and write \(H_y(t)=H(t+y)+H(t-y)-2H(t)\).
+Work on \(0\le y=X/D\le3/4\) to allow a smooth cutoff. The function
+\(H(t)=\log(\sin(\pi t)/(\pi t(1-t)))\) extends smoothly on
+\([-3/4,7/4]\). Use the centered second difference \(H_y\) with
+step \(y\) and \(F_y(t)=\log(1-y^2/t^2)\) on the tails. Factoring the
+two endpoint terms out of each sine factor gives the infinite product
+\(L=PW_\delta\) above times the exponential of
+\[
+ \sum_{1\le j<b}H_y(z_j/D)
+ -\sum_{j\ge b}\{F_y(z_j/D)+F_y(z'_j/D)\}.
+\]
+Indeed the paired infinite progressions \(u,1-u\) give
+\(1-\sin^2(\pi X)/\sin^2(\pi u)\), and the remaining two give
+the sinc and gamma factors. In fact each finite factor splits as \((1-X^2/z_j^2)(1-X^2/(D-z_j)^2)\exp H_y(z_j/D)\). Only the smooth nonzero residual receives
+a logarithm. The identity thus includes repeated zeros. The integral terms in Euler--Maclaurin
+cancel because \(\int_0^1 H_y(t)\,dt=2\int_1^\infty F_y(t)\,dt\).
+To see this, split \(H\) into its log sine and the two endpoint
+logarithms, taking absolute values before splitting. The identity holds by periodicity of log absolute sine and
+\(\int_0^\infty\log|1-y^2/t^2|dt=0\), using the primitive \((t+y)\log|t+y|+(t-y)\log|t-y|-2t\log t\).
+
+Write \(\mathcal B_m\) for Bernoulli polynomials, with
+\(\mathcal B_1(t)=t-1/2\), and
+\(b_m=\sum_l(\mathcal B_m(u_l)+\mathcal B_m(v_l))\).
+The finite sum has Euler--Maclaurin correction at \(D^{1-m}/m!\)
+equal to \(-b_m H_y^{(m-1)}(0)\). Indeed the lower endpoint
+contributes \(-\mathcal B_m(u_l)\) times the derivative at zero,
+and the upper contributes \((-1)^m\mathcal B_m(v_{l'})\) times the
+derivative at one. Here reflection \(j\mapsto b-j\) permutes the residue classes modulo \(c\), pairing each starting point with a last point. Use symmetry of \(H_y\). For the two tails the
+correction before subtraction is
+\(-(-1)^m b_m F_y^{(m-1)}(1)\), since each progression ending at \(D-v_{l'}\) resumes at \(D+1-v_{l'}\), and likewise with \(u,v\) exchanged. Here we used
+\(\mathcal B_m(1-v)=(-1)^m\mathcal B_m(v)\).
+These rules also follow by ordinary Euler--Maclaurin between the
+actual endpoints and Taylor expansion over the bounded endpoint
+shifts. Through \(m=M\) the error is \(O_{a,c,M}(y^2D^{-M})\),
+using one further order. Each fixed derivative of \(H_y\) is
+\(O(y^2)\), and those of \(F_y\) of order r are
+\(O_r(y^2t^{-2-r})\) on \(t\ge7/8\), which contains all large-D tails.
+
+Near zero let \(S_y\) be the centered second difference of
+\(\log(\sin(\pi t)/(\pi t))\). Then
+\(H_y(t)=S_y(t)-F_y(1-t)\). Thus the combined coefficient is
+\(-b_m S_y^{(m-1)}(0)\). It vanishes for every even m by evenness.
+For odd m the paired offsets cancel, leaving only
+\(\mathcal B_m(1)+\mathcal B_m(1+\delta)\).
+In particular \(b_1=1+\delta\). Define \(E_j(y)\) by the formal series
+\[
+ \sum_{j\ge0}E_j(y)z^j
+ =\exp\!\left(-\sum_{r\ge1}
+ \frac{b_{2r+1} S_y^{(2r)}(0)}{(2r+1)!} z^r\right).
+\]
+Here \(E_0=1\), and every higher coefficient is smooth, even and
+\(O(y^2)\). Taking \(M=2N+2\) yields the uniform identity
+\[
+ L_D(X)=L(X)\left(\frac{\pi y}{\sin\pi y}\right)^\nu
+ \left(\sum_{j=0}^N E_j(y)D^{-2j}
+                     +O_{a,c,N}(y^2D^{-2N-2})\right).
+\]
+In particular the putative \(D^{-1}\) correction cancels exactly.
+
+\subsection{The Fourier transform near zero}
+Choose a smooth function \(\eta\) on the line equal to one below
+\(1/4\), zero above \(3/4\), with \(\eta(y)+\eta(1-y)=1\).
+Use even compactly supported tests
+\[
+ f_j(y)=\eta(|y|)\left(\frac{\pi y}{\sin\pi y}\right)^\nu E_j(y)
+\]
+extended by zero beyond the cutoff. The exact reflection
+\(L_D(X)=L_D(D-X)\) allows this partition in place of the sharp half
+interval. For \(X\ge1\) the gamma ratio in the reflection formula
+for \(W_\delta\) has the beta integral
+\[
+ \frac{\Gamma(X-\delta)}{\Gamma(X+1+\delta)}
+ =\frac1{\Gamma(s)}
+    \int_0^\infty e^{-Xu}(2\sinh(u/2))^{2\delta}du
+ =O_\delta(X^{-s}).
+\]
+This follows by setting \(t=e^{-u}\) in the beta integral. Thus
+\(|L(X)|\ll(1+|X|)^{-\nu}\). As \(\nu<3\), integrating the
+quadratically vanishing error gives
+\[
+ T(p/b)=a\sum_{j=0}^N D^{-2j}
+      \int_{\mathbb R}L(X) f_j(X/D)dX+O(D^{-s-2N-2}).
+\]
+
+Use the Fourier kernel \(e^{-2\pi i tX}\) and write \(P_j\) for
+Fourier coefficients of the periodic polynomial \(P\). Set
+\[
+ M_\delta=\int_0^1\sin^{2\delta}(\pi u)du,\qquad
+ H_*(r)=M_\delta^{-1}\int_0^r\sin^{2\delta}(\pi u)du .
+\]
+The transform of \(W_\delta\) is the convolution of the unit interval indicator
+centered at zero with the normalized cosine power on that same
+interval. Indeed write \(I_z(X)\) for the Fourier transform of the normalized
+density proportional to \(\cos^{2z}(\pi t)\) on \([-1/2,1/2]\).
+The identity
+\[
+ I_\delta(X)=(1-X^2/(1+\delta)^2)I_{\delta+1}(X)
+\]
+follows by differentiating
+\(\cos^{2\delta+2}\) twice, with vanishing endpoint terms even for
+negative \(\delta\). Iterating and using \(I_{\delta+m}(X)\to1\) by concentration
+at zero gives the gamma quotient in \(W_\delta\) by Euler's product.
+The other factor is the transform of the interval indicator.
+Fourier inversion applies by the decay just proved. The convolution is continuous because the density is
+integrable, including at the two endpoints. In particular it equals
+\(1-H_*(|r|)\) on \([-1,1]\) and zero outside. Only two translates
+contribute between consecutive integers. By \(P_0-P_1=2B\) and
+symmetry this gives the exact formula
+\[
+ \widehat L(r)=P_0-2B H_*(|r|),\qquad |r|\le1 .
+\]
+This also verifies \(a\widehat L(0)=T(a/c)\) independently of
+continuity of the graph parameter.
+
+For \(r\ge0\) near zero write \(H_*(r)=\sum_{\ell\ge0}h_\ell r^{s+2\ell}\).
+Fourier inversion evaluates each displayed test integral as
+\(\int\widehat L(t/D)\widehat f_j(t)dt\). The constant term is
+\(P_0 f_j(0)=P_0[j=0]\). Taylor expansion for \(|t|\le D/2\)
+and rapid decay outside give the claimed expansion with
+\[
+ d_k=-2\sum_{j+\ell=k}h_\ell
+        \int_{\mathbb R}|t|^{s+2\ell}\widehat f_j(t)dt .
+\]
+The remainder through \(\ell=N-j\) is bounded by a constant times
+\(D^{-s-2(N-j)-2}\) before the exterior factor \(D^{-2j}\),
+since every required absolute Fourier moment is finite. This formula
+is independent of the cutoff by uniqueness of asymptotic coefficients.
+
+\subsection{The constants}
+For an even smooth compactly supported \(f\) define \(T_\lambda(f)\)
+by continuation of \(\int_{\mathbb R}|y|^{-\lambda}f(y)dy\).
+Subtracting the even Taylor terms on \(|y|<1\) and integrating those
+terms explicitly gives only simple poles at positive odd integers.
+At \(\lambda=\nu\) the value is the ordinary integral with f replaced
+by \(f-f(0)\) on the entire line. We have
+\[
+ T_\nu(f)=-K_s\int |t|^s\widehat f(t)dt,\qquad
+ K_s=\frac{\pi(2\pi)^s}{\Gamma(1+s)\sin(\pi s/2)} .
+\]
+Indeed Fourier inversion and scaling give the constant
+\(\int(1-\cos 2\pi y)|y|^{-1-s}dy\). Inserting the Laplace integral
+for the power reduces this to
+\(2(2\pi)^s\int_0^\infty u^{s-1}/(1+u^2)du\,/\,\Gamma(1+s)\).
+These interchanges are absolutely integrable with the cosine difference.
+
+Here \(h_0=\pi^{2\delta}/(s M_\delta)\). The beta integral and
+duplication give \(2h_0/K_s=\Gamma(1+\delta)^2\cos(\pi\delta)/\pi^2\).
+For complex \(\lambda\) put
+\(f_{0,\lambda}(y)=\eta(|y|)(\pi y/\sin\pi y)^\lambda\)
+with the same extension by zero. Symmetry of the cutoff gives
+\[
+ T_\lambda(f_{0,\lambda})=\pi^\lambda M_{-\lambda/2}
+\]
+first for \(\Re\lambda<1\) and then by continuation, using
+\(M_z=\Gamma(z+1/2)/(\sqrt\pi\,\Gamma(z+1))\).
+At \(\nu\) this is \(\pi^\nu(2\delta/s)M_{-\delta}\).
+Consequently \(d_0=(2h_0/K_s)T_\nu(f_0)\) gives exactly the
+constant in Theorem~\ref{thm:cusp}, including its sign.
+
+For the next coefficient put \(\kappa=\delta s(s+1)/12\).
+Since \(b_3=\delta s(s+1)/4\), expanding the sine power at zero
+and differentiating the log sinc twice gives
+\[
+ h_1/h_0=-\frac{\delta\pi^2s}{3(s+2)},\qquad
+ f_1=-\kappa\left(y^{-2}-\pi^2\csc^2(\pi y)+\pi^2/3\right)f_0 .
+\]
+The bracket is smooth at zero. Since
+\(\widehat{f_0''}=-4\pi^2 t^2\widehat f_0\),
+\[
+ d_1=\frac{2h_0}{K_s}
+ \left(T_\nu(f_1)+\frac{\delta s}{12(s+2)}T_\nu(f_0'')\right).
+\]
+Integration by parts from \(\Re\lambda<-1\) gives
+\(T_\lambda(f_0'')=\lambda(\lambda+1)T_{\lambda+2}(f_0)\).
+Its contribution cancels the \(y^{-2}\) term in \(f_1\).
+All separated terms are continued from \(\Re\lambda<-1\).
+In particular the term with \(\csc^2(\pi y)\) has value
+\(\pi^\nu M_{-(\nu+2)/2}\) by the same cutoff symmetry using
+\(f_{0,\lambda}\). There is no pole at \(\nu\), so evaluation
+there agrees with taking \(f_0\) fixed. It follows that
+\[
+ \frac{d_1}{d_0}=\kappa\pi^2
+ \left(\frac{\nu}{\nu+1}-\frac13\right)
+ =\frac{\pi^2\delta s(s+1)(2s+1)}{36(s+2)} .
+\]
+This proves Theorem~\ref{thm:farey}.
+
+\section{Sampling the closed circle}
+The finite ordering argument works for any monotone parameter.
+We use the open and closed circle conventions of \cite[Section 4]{DBBZ}.
+\begin{lemma}\label{lem:sample}
+Let \(r>2\) and let the closed circle graph join distinct points of the unit-circumference circle when their circular distance is at most \(1/r\). For \(m\ge2\) define
+\[
+ u_m(r)=\max\{p/b:2\le p/b<r,\quad p,b\in\mathbb N,\ p\le m\}.
+\]
+For the family of its induced graphs on at most \(m\) points, the fraction graph \(E_{u_m(r)}\) is a greatest element in the cohomomorphism preorder. Consequently for \emph{every} graph parameter monotone in this preorder the maximum over these induced graphs equals its value at \(E_{u_m(r)}\). \end{lemma}
+\begin{proof}
+
+Order the sample points once around the circle. If there are no nonedges the result is immediate. Write inequalities for variables \(x_i\), with an edge \(i\to j\) of weight \(w\) encoding \(x_j\ge x_i+w\). Put edges to each cyclic successor of weight zero, except weight \(-1\) on the wrap. For each nonedge include both oriented edges of weight \(t-\epsilon_{ij}\), where \(\epsilon_{ij}=1\) when the step wraps past the origin and zero otherwise. Feasibility means every nonedge has both oriented gaps at least \(t\). The given sample is feasible for some \(t>1/r\) by strictness and finiteness.
+
+Feasibility is equivalent to absence of positive cycles. Necessity follows by summation. Conversely take maximal weights of paths from a new source with a zero edge to each vertex, attained on simple paths after erasing nonpositive cycles. The greatest feasible \(t\) is the minimum of the ratios of the number of wraps to the number of nonedge steps on simple cycles with at least one such step. These cycles exist by a nonedge and its reverse. Thus the greatest \(t\) has form \(b/p>1/r\), with \(p\le m\) and \(b/p\le1/2\). Taking the maximal paths at that \(t\) gives coordinates in \(p^{-1}\mathbb Z\). Reducing modulo one preserves nonedges at separation at least \(b/p\). This gives a cohomomorphism to \(E_{p/b}\), then to \(E_{u_m(r)}\) by rounding. The reverse assertion follows by sampling equally spaced points in number equal to the reduced numerator of \(u_m(r)\). For this numerator \(p\) the denominator is the smallest integer strictly greater than \(p/r\), exactly the closed graph convention. A reduction of the fraction, if necessary, preserves this minimality.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:sample}]
+At a fixed reduced \(r=a/c>2\), take \(p\) maximal with \(p\le m,\ cp=-1\bmod a\), and \(b=(cp+1)/a\). For large \(m\), \(p=m+O_a(1)\), and \(p/b=u_m(r)\). Indeed put \(l=ab'-cp'\ge1\) for any rival \(p'/b'\). Its gap from \(r\) is \(al/[c(cp'+l)]\). For \(l\ge2\), \(lp\ge p'\) for large \(m\), so it is no better. For \(l=1\) maximality of \(p\) suffices.
+ Apply Theorem~\ref{thm:farey} with \(D=p/a\).
+When the optimal numerator increases from \(p-a\) to \(p\), the deficit
+falls by
+\[
+ |C_{-1/a}|s a^{s+1}p^{-s-1}(1+O_{a,c}(p^{-1})).
+\]
+This is eventually positive. Between such increases the same fraction
+remains optimal.
+\end{proof}
+Thus error at most \(\epsilon\) requires a minimum of
+\(a(|C_{-1/a}|/\epsilon)^{1/s}+O_{a,c}(1)\) points. For strict adjacency
+the regular \(a\)-grid already attains the limit. Indeed the entire
+open circle maps to this grid by rounding down after multiplication
+by \(a\), preserving both oriented gaps of every nonedge.
+
+\section{Consequences for the periodic problem}
+By \eqref{eq:reciprocal}, for \(h_0=c/a\), \(\tau=\pm1\) and
+\(\delta=-\tau/a\), we have as \(u\downarrow0\)
+\[
+ A(h_0+\tau u)-A(h_0)
+ =-A(h_0)^2 C_\delta(a^2u)^{1+2\delta}+o(u^{1+2\delta}).
+\]
+Taking the reciprocal reverses the sides since
+\(c^2|1/(h_0+\tau u)-1/h_0|\sim a^2u\).
+
+All four one-sided Dini derivatives have their extreme monotone values on a dense \(G_\delta\) of irrational arguments for either \(T\) or \(A\) on its open interval. More precisely on this set both lower derivatives are zero and both upper derivatives are infinite. For any fixed positive integer \(j\), the set of points admitting a right step of length less than \(1/j\) and slope greater than \(j\) is open by continuity. It is dense by taking a rational in a given open interval and using a sufficiently short steep secant on its steep side, starting at its left endpoint. The same construction with the right endpoint gives density for the left step, and flat secants give both slopes below \(1/j\). Intersect the four families over \(j\) and delete the countable rationals. This is consistent with almost everywhere differentiability of a monotone function. It does not identify the derivative on a set of full measure.
+
+\subsection{Small support}
+The estimate \(A(h)=h+O(h^3)\) is recorded in
+\cite[Theorem 1]{GM} and \cite[Section 6]{II}, where it is
+attributed to Gorbachev. One can retain the dependence on the
+fractional part of the reciprocal radius.
+\begin{theorem}\label{thm:profile}
+Put \(V(t)=\{t\}(1-\{t\})\), where braces denote fractional part,
+and \(D_0(t)=2\sum_{n\ge1}V(nt)/n^2\). Uniformly as \(q\to\infty\),
+\[
+ T(q)=q-D_0(q)/q+O(q^{-2}),\qquad
+ A(1/q)=q^{-1}+D_0(q)q^{-3}+O(q^{-4}).
+\]
+\end{theorem}
+\begin{proof}
+The series converges uniformly to a continuous periodic function.
+By continuity and inversion it suffices to prove the first formula
+for reduced \(q=p/b\). We periodize a product with shifted integer
+zeros, related to the irrational extremal transform of
+\cite[Theorem 3]{II}.
+Write \(\xi_j=\{jq\}\) for all signed integers \(j\). For \(n\ge1\) put
+\[
+ R_n=\prod_{j\in\mathbb Z\setminus\{0\}}
+             \left(1-\frac{n^2}{(j-\xi_j/q)^2}\right).
+\]
+The product converges absolutely for fixed \(n\) and vanishes if \(b\) divides \(n\). Split the \(j\) indices into residue classes modulo \(b\). The class zero contributes \((\sin(\pi n/b)/(\pi n/b))^2\). For representative \(1\le j<b\), the corresponding product equals
+\[
+  1-\frac{\sin^2(\pi n/b)}
+          {\sin^2(\pi(j-\xi_j/q)/b)}
+\]
+by Euler's sine product applied on the two-sided progression. The denominator is precisely \(\sin^2(\pi\lfloor jq\rfloor/p)\). Hence \(R_n\) is the \(n\)-th product in \eqref{eq:grid} times the squared sinc, with the product in \eqref{eq:grid} viewed as periodic. Sum over all signed \(n\), assigning \(R_0=1\). The sum of these squared sinc factors on each residue class equals one by \(\sum_{j\in\mathbb Z}(x+j)^{-2}=\pi^2/\sin^2(\pi x)\), also at zero by continuity. As \(R_{-n}=R_n\) this yields
+\[
+                      T(q)/q=1+2\sum_{n\ge1}R_n .
+\]
+This works also for \(b=1\), with empty products.
+
+\medskip
+
+If \(\xi_n\ne0\), the two factors at \(j=\pm n\) multiply to
+\[
+ -\frac{4\xi_n(1-\xi_n)}{n^2 q^2}(1+O(1/(nq))).
+\]
+With the shifts removed, the product excluding those two terms is \(1/4\) by removing the simple zero from each of the two sine products. The absolute logarithmic change on inserting the shifts is at most
+\[
+             \frac{C}q
+              \sum_{j\ge1,\ j\ne n}\frac{n^2}{j|j-n|(j+n)}
+             \le \frac{C'}q\log(2n).
+\]
+Indeed along shifts of size at most \(1/2\) each derivative of the logarithm in the shifted coordinate is bounded by an absolute constant times the displayed summand. Sum over \(j<n/2\), \(n/2\le j\le 2n\) excluding \(n\), and the remaining cubic tail. Signs outside the extracted pair are unchanged in product. Consequently the error after factoring out the two small factors and \(1/4\) is bounded in absolute value by \(C''q^{-1}\log(2n)(2n)^{C'/q}\). For sufficiently large \(q\) this is summable against \(n^{-2}\) with total \(O(q^{-1})\), proving the assertion.
+\end{proof}
+The accumulation values of \((A(h)-h)/h^3\) as \(h\downarrow0\)
+therefore fill \([0,\max D_0]\). Each phase can be held fixed while
+\(1/h\) tends to infinity. This absolute estimate leaves open how
+the local cusp estimates behave when the base rational varies.
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{BPT} C. Bachoc, A. P\^echer and A. Thi\'ery,
+\emph{On the theta number of powers of cycle graphs},
+\href{https://arxiv.org/abs/1103.0444v1}{arXiv:1103.0444v1}.
+\bibitem{DBBZ} D. de Boer, P. Buys and J. Zuiddam,
+\emph{The asymptotic spectrum distance, graph limits, and the Shannon capacity},
+\href{https://arxiv.org/abs/2404.16763v2}{arXiv:2404.16763v2}.
+\bibitem{GM} D. V. Gorbachev and A. S. Manoshina,
+\emph{Turan extremum problem for periodic function with small support},
+\href{https://arxiv.org/abs/math/0211291v1}{arXiv:math/0211291v1}.
+\bibitem{I} V. I. Ivanov,
+\emph{On the Tur\'an and Delsarte problems for periodic positive definite functions},
+\href{https://doi.org/10.4213/mzm3369}{Mat. Zametki 80 (2006), 934--939}.
+\bibitem{II} V. I. Ivanov and A. V. Ivanov,
+\emph{Tur\'an problems for periodic positive definite functions},
+\href{https://ac.inf.elte.hu/Vol_033_2010/doi/219_33.pdf}{Annales Univ. Sci. Budapest., Sect. Comp. 33 (2010), 219--237}.
+\end{thebibliography}
+\end{document}
