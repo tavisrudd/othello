@@ -1,5 +1,7 @@
 # Repair Prices and Subspace Containment in Linear Codes
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25245966-blue.svg)](https://doi.org/10.5281/zenodo.25245966) · Originally published 2026-12-15 ([10.5281/zenodo.25245967](https://doi.org/10.5281/zenodo.25245967))
+
 *What Determines a Linear Repair Port?*
 
 [Read the working note (PDF)](repair_prices.pdf) · Tavis Rudd · December 2026
