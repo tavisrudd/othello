@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1639
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Continue C1554 and C1555 for an hour with independent checks. Private research only.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 07:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 08:33]
+  Note: Integrated referee review resolved. Generic rank two and norm ideal (19). Conditional one-companion reduction with quantitative obstruction. First odd nonzero and comparison inputs remain open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,12 +39,23 @@ Start with [[file:../C1555/2026-12-15-reduced-transfer.org][C1555]] and [[file:.
 
 Private reports under notes/C1639 only. No manuscript or release edits.
 
-* TODO Review reduced symmetric fifth vanishing and attack rational descent
+* DONE Review reduced symmetric fifth vanishing and attack rational descent
 :PROPERTIES:
 :ID: org:01a27a20-ad35-71af-abb2-e8ef2483c522
 :ADDED: [2026-12-15 Tue 07:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 08:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Obtain a fresh integrated referee report and dispose of its findings.
 Test whether the family product singles out the rational factor under
 weaker inputs. Record a proof or a precise obstruction and its scope.
+
+[[file:2026-12-15-report.org][Dated results, proof routes, review decisions and mystery ledger]]
+including the [[file:integrated.org][integrated referee report]] and [[file:disposition.org][disposition]].
+The two independently replayable Frobenius routes are
+[[file:five/report.org][one place at five]] and [[file:rank/report.org][three good places]].
+See [[file:power.org][the height sieve]] for the quantitative conditional consequence.
