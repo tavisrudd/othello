@@ -213,7 +213,7 @@ Passing to \(V\) loses at most
 \(\dim_k K\) in rank, proving the lemma.
 \end{proof}
 
-\subsection{Two ranges of conductor primes}
+\subsection{Two ranges of column primes}
 Suppose the matrix of \eqref{eq:leading} on \(l\) chosen variables
 satisfies Lemma~\ref{lem:rank}. The estimate applies separately
 to every \(x\). Thus the number of successful assignments is at least
@@ -230,6 +230,8 @@ remain, so the unit argument of Section~\ref{sec:correction} applies
 at that level. This proves the required nonvanishing by \eqref{eq:eval}.
 
 We must still find enough supports satisfying the rank hypothesis.
+In the matrix \((a_{qr})\) the primes failing the unit test index
+the rows and the unit primes index the columns.
 For a large row prime \(q\), we can vary its residues modulo many
 small column primes \(r\). For a combination of small rows we reverse
 the question. At which large primes \(r\) is a given product of
@@ -280,9 +282,10 @@ a proposed dependence. After deleting at most \(\lfloor0.14L\rfloor\)
 small columns, this row must belong to the span of its predecessors
 on the remaining small columns.
 
-Let \(P\) be the product of the small column primes. On invertible
-classes modulo \(P\) the row is uniform by the Chinese remainder
-theorem. Until the row count exceeds \(2w\beta L\), the fraction of
+Let \(P\) be the product of the small column primes. By the Chinese
+remainder theorem, each row vector comes from the same number of
+invertible classes modulo \(P\). Until the row count exceeds
+\(2w\beta L\), the fraction of
 classes giving such a dependence for some deletion is at most
 \[
              \epsilon_L=2^{0.21L}p^{2w\beta L-0.04L}.
@@ -292,9 +295,11 @@ Since \(\log P\le0.21L\exp(L/5)\), we have \(P\le\sqrt{x}\)
 throughout \(x\ge\exp(\exp(L/4))\) for large \(Y\).
 Brun--Titchmarsh and partial summation bound the reciprocal sum of
 all primes in the exceptional classes in the row range by
-\(O(\epsilon_L L)\). Given the history, the span stays fixed until
-the next selection, whose probability of being exceptional is thus
-\(O(w\epsilon_L L)\). Summing over \(O(L)\) trials costs \(o(1)\).
+\(O(\epsilon_L L)\). Given the history, the span stays fixed until the next
+selection. Summing the independent selection probabilities over all
+remaining exceptional primes bounds the probability of an exceptional
+next selection by \(O(w\epsilon_L L)\). This costs \(o(1)\) over
+\(O(L)\) trials.
 
 \emph{A combination of rows with \(\log\log q\le L/4\).}
 Now fix just these rows, at most \(2w\beta L\) in number. For a
