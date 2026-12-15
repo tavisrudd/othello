@@ -1,0 +1,277 @@
+#+title: What to formalize first in the cubic-threefolds papers
+#+date: 2026-12-15
+
+* Decision
+
+Start [[file:../C1680/index.org][C1680]] with the linear algebra behind =sym5-fano-selmer=
+cor:independence. Work backwards through the raw data, then forwards
+to the integral basis. This order gives a theorem used by two papers
+before we need a model of a Selmer group. In parallel with the upper
+bound, the highest reuse across papers comes from the central scalar
+argument for cocycles. The most consequential unresolved application,
+central vanishing, has different inputs. Keep checking it independently.
+
+Directed dependency review at 92d5429ce, prioritizing the December
+Sym⁵ papers per the lane sequence, with neighboring branches below.
+Sources are relative to papers/ unless marked otherwise. This is a
+plan, with no Lean elaboration, certificate replay, new coverage claim
+or literature verdict. The private arguments are moving independently.
+No change to the lane's research order.
+
+* First two milestones
+
+1. Over any field K, take x,y in a K-vector space V and linear forms
+   f,g on V. From f(x)g(y) − f(y)g(x) ≠ 0 deduce linear independence
+   of the ordered pair x,y. No finite-dimensionality needed. First
+   specialize to K = ZMod 7 and rows (0,1),(3,0). This proves a
+   reusable implication even while the maps are abstract. A common
+   change of basis on the source pair preserves the test, as does
+   independent nonzero scaling of each row. Include proportional rows
+   as a negative control. A singular test says nothing about dependence
+   in V.
+2. Close the finite calculation from =sym5-fano-selmer/sections/03-independence.tex=
+   lem:detector, tab:raw, tab:transport and prop:independence. For each
+   of 23,97,653 and each source z,w take both marked five-vectors.
+   Apply 8 times the dot product with (5,5,2,0,1) for residue 2 or
+   (0,2,2,5,3) for residue 6 mod 7. Check equality of the two results
+   and take their half-sum. For residue 2 check the relation with
+   (1,3,3,3,0) so adding any multiple to the detector is harmless.
+   Multiply by 9μ for z and μ for w. Compare intermediate values,
+   final rows and minors separately. A nonzero minor alone would
+   miss normalization errors.
+
+| p | root logs z,w | μ z,w | A,B |
+|---+---------------+-------+-----|
+| 23 | 0,4 | 4,2 | 0,1 |
+| 97 | 5,0 | 1,2 | 3,0 |
+| 653 | 1,2 | 6,1 | 5,2 |
+
+In increasing pair order the printed minors are 4,2,6. The table
+above gives acceptance values, never premises for the raw calculation.
+Compare against the manuscript separately from the input transcription.
+Mutating μ at 97 on z must fail the exact-row check even when rank stays
+two. Keep the field computation in kernel reduction or proved arithmetic.
+
+The arithmetic application needs actual linear maps on the residual
+cohomology, with evaluations equal to the computed expressions.
+thm:graph-functional, lem:calibration, lem:fano-cohomology,
+lem:arithmetic-diagonal, smoothness, detector derivation, exhaustive
+fixed-line sums, discrete logs and transport semantics remain upstream.
+The first theorem about inputs does not verify these steps. Next replace
+the six μ inputs by point calculations with the specified generators,
+then check the line enumeration including completeness.
+
+* Where the lower bound travels
+
+Use =sym5-fano-family/sym5_fano_family.tex=.
+
+- thm:graph and lem:persistence carry the first two rows to the
+  residue disks at 23 and 97. Respect the common target and marking.
+  thm:family-selmer also requires the disk at 5. Include membership
+  and lem:integral with vanishing residual invariants for the lift.
+  This gives dimension at least two. The height-density estimate has
+  its own specialization argument.
+- prop:second-fibre at u = 3/2 uses (4,3),(0,5) at 167,223 with
+  determinant 6 mod 7. prop:third-fibre at 9/5 uses (0,5),(1,x) at
+  149,419 with determinant 2 for every x. Keep x universally quantified.
+  Both use an additional invariant test at 11. Transport to 15 needs
+  the separate isogeny argument.
+- thm:cofinite for each fixed ℓ ≥ 7 needs generic independence,
+  normalization by the Betti content m, translation image and
+  specialization outside a finite set depending on ℓ. Saturation is
+  in the rational plane. thm:division-degree then needs the action
+  on division data for the index-sixth-power bound and attainment.
+  The disk example alone gives neither conclusion.
+- =sym5-fano-rigidity= thm:rank concerns all continuous H¹ over L(u).
+  Deck signs and the three-isogeny reduce the upper bound to one sign,
+  with the local cup and trace arguments (prop:cup, lem:traces) and
+  integral lifting (lem:lift). Do not transfer that upper bound to
+  number-field fibres.
+
+* Two independent inputs to the integral basis
+
+In =sym5-fano-selmer/sections/= read 05-integral-basis.tex backwards.
+
+1. cor:cycles-in-selmer and lem:torsion-free put the pair in a finite
+   free module S over ℤ₇ with the given map from its reduction to
+   ambient residual cohomology. Independence of the images pulls
+   back along any linear map. Injectivity on the whole reduction is
+   used separately to transport the upper bound. If dim(S/7S) ≤ 2,
+   independence gives a residue basis. Lift the specified vectors
+   by Nakayama and freeness to obtain thm:selmer-basis conditionally.
+   Prove this implication before implementing the arithmetic bound.
+2. 04-selmer-upper-bound.tex prop:induced → Shapiro and Kummer →
+   prop:kummer-space, lem:ordinary and cor:kummer place the reduction
+   in the kernel of two forms. First isolate prop:unit-kernel's
+   algebra. On negative projected units the rows are (0,2,4,4) and
+   (4,4,1,4) for loc₇ and mom₂. Prove the common kernel consists
+   exactly of (a,b,6a+3b,a) over F₇, and joint surjectivity. For
+   the larger space use the exact sequence with class group quotient
+   of dimension δ. Surjectivity already on the units lets one adjust
+   every lift to kill both forms. This gives 2+δ (cor:two-plus-delta).
+   Unit coordinates, basis, valuations and form evaluations are still
+   obligations.
+3. Independently formalize the gap in cor:delta-zero. For n integral
+   and 0 < d ≤ D, |n/d − 1| < 1/D forces n=d. Use D = 22,776,299
+   and the exact decimal endpoints in that proof. eq:R, lem:packing,
+   prop:class-number and prop:hecke-value supply arithmetic and
+   enclosure inputs. Index divisibility, lem:index-prime and
+   lem:integrality are still needed to kill δ. Only then combine
+   thm:upper-bound with step 1. Proximity to a floating-point value
+   supplies no index theorem.
+
+** Local library shortcuts
+
+Source inspection only, lean/.lake/packages/mathlib at 571b8a8e54,
+Lean v4.32.0-rc1. Under Mathlib use the following candidates.
+
+- LinearAlgebra.LinearIndependent.Lemmas, =linearIndependent_fin2=.
+- LinearAlgebra.FiniteDimensional.Lemmas,
+  =LinearIndependent.span_eq_top_of_card_eq_finrank'=.
+- RingTheory.LocalRing.Module, =Module.exists_basis_of_basis_baseChange=
+  takes finite presentation, residue independence and span, and
+  injectivity of the tensor of the maximal ideal inclusion. For a
+  finite free module use flatness as in that file via
+  =Module.Flat.rTensor_preserves_injective_linearMap=. Use residue
+  tensor from the outset and prove its identification with the
+  paper's mod-seven convention. No classical import for Nakayama.
+- RepresentationTheory.Homological.GroupCohomology.LowDegree,
+  =groupCohomology.mem_cocycles₁_iff= is a candidate for the discrete
+  cocycle calculation. Keep continuity and integral comparison explicit.
+
+* Second reusable path across the papers
+
+1. Central scalar. For a cocycle t and central z acting by a,
+   compare t(zg) with t(gz). When a−1 is invertible this gives a
+   coboundary. Apply on the linear image. For a nonzero class the
+   restriction to the action kernel must then be nonzero. Over a prime
+   field irreducibility forces the full translation image. For two
+   copies require independent classes and scalar endomorphisms.
+   Treat integral lifting separately. Direct uses include
+   =sym5-fano-family= lines 1076 and 1190, =sym5-fano-rigidity= line
+   534, =sym5-griffiths-exceptional/torsor.tex= lem:sym5 (H¹ part)
+   and =sym5-griffiths-certificates/main.tex= around line 711.
+2. Character separation. Start with =sym5-griffiths-tower/independence.tex=
+   lem:amplification. A cyclic group of order p^m with m positive has
+   a unique order-p subgroup. Its generator moving the character
+   forces the full orbit. Distinct character vectors give independence.
+   Then prove absolute irreducibility and the induction conclusion
+   with its additional stabilizer data. Specialize to p=3 for
+   =sym5-griffiths-density/machinery.tex=. Its integral amplification
+   also needs the rank-six torsion bound and more than six separated
+   sign vectors in odd characteristic.
+3. =sym5-griffiths-density/certificates.tex= thm:certificate combines
+   these deductions with return, local transport, regularity, signs,
+   separation, Abel–Jacobi and base change. The density estimate is
+   downstream. =sym5-griffiths-exceptional/setting.tex= imports the
+   certificate. Its criterion.tex thm:frobenius-conditions and
+   thm:galois-image add sheet and image tests. Cofiniteness still
+   needs the exceptional-curve argument. =sym5-griffiths-level3=
+   refines eight curves to three. =sym5-griffiths-certificates=
+   uses the certificate and sheet geometry for algebraic j.
+4. =sym5-griffiths-all-depth= requires separate Kummer checks at
+   17,43,107 and the one-step return at 43, retaining its construction,
+   trace and transport assumptions. Its Artin-twist transfer is a
+   separate assertion. =sym3-griffiths-cofinite= §§2–4 has a related
+   separation argument but uses sibling cycles, a 2-tower and uniform
+   17-primary torsion control. Share only proved common statements.
+
+* Keep the global analysis independent
+
+- =sym5-fano-selmer= thm:analytic-order uses symmetry and a nonzero
+  second derivative to get order zero or two. The remaining input is
+  central vanishing. The mod-29 test at 71 (thm:fano-class-29) detects
+  one class. It does not follow from the two mod-seven rows. In the
+  direct approach, a hypothetical nonzero base-changed value produces
+  a period. The comparison and reciprocity steps must produce a class
+  pairing nontrivially at exactly one place, contradicting global
+  reciprocity. Formalize the sum obstruction and the restriction
+  argument first. Retain the released alternatives (P) or (D).
+- See notes/C1554/2026-12-14-direct-reduction.org and the ongoing
+  C1677 assembly. Separate the two hyperbolic transfers, period
+  nonvanishing, level and lattice comparisons and local pairing.
+  For =sym5-fano-family= use notes/C1555/2026-12-15-reduced-transfer.org,
+  including the corrected endpoint test and both conjugation signs.
+  A zero of the base-changed product still requires a way to select
+  the rational factor. Keep Peng's comparison separate.
+- =sym5-fano-heights= thm:finite-matrix and =sym5-fano-second-fibre=
+  thm:comparison have a common interval-arithmetic task after positive
+  period and regulator bounds. Enclosures of the normalized quadratic
+  Taylor coefficient do not prove a central zero or exact equality to
+  a nearby rational. The denominator bound above belongs to a
+  different quantity.
+
+* Independent geometry and standards
+
+=elliptic-integral-hodge= has a separate useful starting point in
+primitive determinant normalization and row balancing, before the
+four-, six- and eight-slot lattice arguments and small primes. Its
+appendix computation is off the main path.
+=cubic-stabilization-irrationality/REVIEWER_GUIDE.md= separates the
+surface upper bound from exactness via =cubic-stabilization-m1= and
+from Hodge separation. A useful finite start there is the seed rank
+calculation in §5. Neither branch blocks residual independence.
+
+Use =cubic-stabilization-m1/lean/README.md= and verification/claims.json
+inside that companion as the initial reporting model. The primary
+README records 20 absent statements, eight fragments and eight
+conditional deductions. Its deep imports are hypotheses. For example
+the companion separates the manuscript interfaces and checks a list
+per terminal in verification/expected_axioms.txt. For the longer term
+follow =clebsch-rigidity/README.md= and FORMAL_COMPANION.json for
+pinned artifacts, independent replay, a proved bridge from certificates
+to mathematical statements and the distinction between the structural
+proof and redundant finite checks. The import-only gate
+RelativeConicArcs.Gates.ClebschRigidityTrust illustrates the separation.
+
+Recommend a Mathlib-only companion shared by the arithmetic papers
+with separate paper interfaces. Confirm placement and gate with Tavis
+before creating it. No package or gate was selected here.
+
+- Keep the core theorems parametrized. For a missing classical result
+  first search the pinned library and record the gap. Tavis permits
+  a short-term axiom in a separate import module. State the actual
+  quantified theorem, cite author, title, year, version and pinpoint,
+  and check its hypotheses at the application. Record which terminals
+  use it and what proof or library replacement will remove it. Audit
+  the conditional and axiom-using versions independently. Remove the
+  declaration and rerun the audits when the replacement lands.
+- Keep unproved project-specific bridges, conjectures, (P), (D),
+  numeric enclosures and unchecked evaluations visible as hypotheses
+  or external evidence. A proof of an implication does not establish
+  its premises. The first two milestones need no project axioms.
+- Use lean/scripts/lean-build-queue.py build on approved exact targets
+  under the owning guard, single profile, leaves before aggregate.
+  Confirm terminal success and exact trace-only check, inspect actual
+  #print axioms for each terminal and reject unexpected changes.
+  A guarded single-file check alone is insufficient. Review prose,
+  names, citations and the whole project-owned verification closure.
+  Before paper adoption apply notes/formal-annotation-conventions.md
+  with semantic labels, rejecting inventory, explicit correspondence
+  and separate evidence for reconstruction, semantics and completeness.
+  Keep generated data and native execution separately auditable.
+
+* Mystery ledger · ej + tt
+
+- Settled for planning. How much evidence does independence consume?
+  Two rows suffice. With all three, rem:zeros says substituting a,b
+  for the first two zeros destroys all minors only at (6,4).
+  This and the arbitrary x on the third family fibre give stronger
+  tests than checking one hard-coded determinant. Keep the raw
+  calculation and the weaker sufficient assumptions separately.
+- Open in the papers. The zeros and the unsigned relation at 653
+  have no explanation here. The remark after prop:fricke-orbit in
+  =sym5-fano-family= explains why changing the sign of u changes the
+  labelled sign and why Fricke transport moves the question. A
+  structural explanation would need a constraint on the actual graph
+  images. No such explanation is needed to check independence.
+- Settled for planning. What can be removed from the first dependency
+  path? Neither arithmetic geometry nor a new axiom is needed for the
+  finite calculations or the abstract lift. The missing link to an
+  unconditional basis is the realization of maps and arithmetic
+  premises on the same module. C1680 stops before that link. C1554,
+  C1555 and C1677 own separate analytic questions.
+
+Checked the paper directories and presence of the cited semantic
+labels in the reviewed source set. Directed review of the dependency
+paths supplied the examples above. No incidental lead to log.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1679
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests M1 and Clebsch standards and approves temporary classical imports where Lean lacks them
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 16:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 16:24]
+  Note: Mapped residual tests, basis, shared cocycle and orbit arguments, conditional imports and analytic dependencies. C1680 queued for the detector calculation.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -33,17 +37,22 @@ Map recent paper dependencies and prioritize the Lean bootstrap
 :ADDED: [2026-12-15 Tue 16:18]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private notes/C1679, proposed successor notes/C1680 and CLI-managed state only. Check source anchors, concrete first theorem and trust boundaries. No manuscript, Lean, package or gate edits.
 
-* TODO Map recent paper dependencies and prioritize the Lean bootstrap
+* DONE Map recent paper dependencies and prioritize the Lean bootstrap
 :PROPERTIES:
 :ID: org:01a27c00-5e85-755e-b733-6439d9bd0a78
 :ADDED: [2026-12-15 Tue 16:18]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 16:24] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+[[file:2026-12-15-dependencies.org][Dependency review and first implementation gates]] · [[file:../C1680/index.org][C1680]]
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Directed source review covers both sides of the integral basis, family
+reuse, Griffiths dependencies and the independent analytic argument.
+Classical imports approved only as short-term measures for missing
+library results. No implementation or architecture decision here.
