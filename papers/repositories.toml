@@ -1189,3 +1189,11 @@ release_output_policy = "immutable-source"
 source = "papers/local-circuit-traversal"
 paper_ids = ["local_circuit_traversal"]
 disposition = "active"
+
+[[repository]]
+name = "transversal-leakage-cost"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/transversal-leakage-cost"
+paper_ids = ["transversal_leakage_cost"]
+disposition = "active"

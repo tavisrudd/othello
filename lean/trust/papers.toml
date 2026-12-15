@@ -637,3 +637,9 @@ id = "local_circuit_traversal"
 dir = "papers/local-circuit-traversal"
 main = "main.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "transversal_leakage_cost"
+dir = "papers/transversal-leakage-cost"
+main = "main.tex"
+lane = "ame-lu"
