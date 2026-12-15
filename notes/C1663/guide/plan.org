@@ -61,10 +61,11 @@ through d7115901b leave these arguments and theorem references intact.
 :ADDED: [2026-12-15 Tue 15:03]
 :END:
 2026-12-15. The authoritative version is now in papers/edit-robust-summaries
-at 230153566. The earlier files here are a review snapshot. Per Tavis, use
-GitHub Pages even before the first push. All nine footers target
-https://tavisrudd.github.io/edit-robust-summaries/ and the README uses the
-Pages PDF and page fragments. Do not restore the temporary cover link.
+under visual_proof/. The earlier files here are a review snapshot.
+Per Tavis, link to the repository root at
+https://github.com/tavisrudd/edit-robust-summaries in all nine footers.
+Use GitHub Pages for direct PDF links and page fragments even before the
+first push.
 After publication check HTTP responses and the PDF viewer's page jumps.
 
 The combined make check reproduced both PDFs and all nine images. Relative to
