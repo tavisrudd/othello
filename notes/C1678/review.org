@@ -1,0 +1,110 @@
+#+title: C1678 • ordered-allocation-tests • editorial disposition • 2026-12-15
+
+* Review record
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad229fbc7fd0
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+Approved [[file:../C1669/brief.org][charter]] carried forward by [[file:index.org][C1678]]. Cold snapshot 5ef267b1f,
+main.tex SHA-256 822623519000ed8e30a8e315e2203eb5a93f64d0453eaf8ceb73a7f6f0a08948,
+main.pdf SHA-256 41af335e6998cff4eecdc70fbf72070461b2903d98ee166075d95c6bcba999ce.
+Below are the editor's summaries of two independent Astra journal reports,
+each followed by a separate calibrated pass. Both received the paper,
+README, PDF and role prompts. No venue supplied. Both later saw the
+charter, calibration, style guide and [[file:audit.org][evidence ledger]]. No external
+source checks by these readers. The earlier directed proof check had
+access to the proof notes and was separate from these reads.
+
+** Mathematics
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad2146276cad
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+Cold inference. Combinatorial search and resource allocation readers
+learn a monotone table from exact prefix optima. The principal contribution
+is the menu and precision separation even when later choices depend on
+the transcript. One common threshold input forces conflicting requests.
+The integer fixed reading count is secondary.
+
+Read the source and extracted PDF. The paired columns cover the odd and
+unit cases. The strict gaps survive ties. Shared jobs can be exchanged
+within the sum of the two loads. The row formula survives losing a
+vertical unit in a tie. The deletion comparison includes the top cell.
+The scaling argument works for integral H. No computational or imported
+premise. Attractive short result, with no major finding. Minor revision
+for the summary and the interpretation of selected jobs. Calibration
+confirmed scope, added the date issue below and retained the recommendation.
+
+** Literary
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad20eac8fd82
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+Cold inference. Discrete optimization and search readers with elementary
+order theory. The rational single-option comparison isolates alternatives.
+The skip cell accounts for the last change in list count. Counting starts
+separately from measurements is the key distinction. The source and
+six-page overview are easy to follow. Correctness assumed provisionally.
+Minor revision. The abstract needs a substantive scope correction.
+Preserve the opening reversal, paired-column example, common-run induction,
+option exchange, numerical row and final question.
+
+Scores out of ten. Structure 9, spine 9, clarity 8, elegance 9,
+precision 7, surprise 9, rhythm 8, economy 9. Related work briefly
+interrupts the example but the three comparisons earn their space.
+Calibration confirmed the target audience, requested a short time-cost
+qualification and concurred on the reference date. No structural change.
+
+* Editorial decisions
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad1f9671e833
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+Revision d77304b6b. The editor applied the following replacements after
+merging duplicate reports. All are closed against the source and PDF.
+No statement of a theorem changed.
+- M1/L1, substantive summary. The omission of monotonicity and V(0)=0
+  overstated the input class. Synchronized the abstract and README.
+  Explicitly separate the single-option case, avoid implying a strict
+  decrease at s≤2 and tie full-row decoding to the lower reward floor.
+- M2/L2, local ambiguity, prop:columns. An outside selection can tie a
+  different combined selection. Qualify both uses of optimum, preserving
+  eq:probe. At B=(1,1) a unit job can tie skipping if only B is positive.
+- L3, minor, lem:row and closing question. Call the quantities added to
+  the score rewards. Reserve prices for subtracted opportunity costs.
+- L4, preference, prop:queries. Accepted the equivalent comparison of
+  the two zero sets. The pair at a=B still forces the empty observation.
+- M3/L5, minor, prices citation. The URL supplies no reliable manuscript
+  date. Retain the verified title and host. See audit.org.
+- L6, adjacent audience, model. Exclude recomputation time in a sentence.
+  Retain the separate final section on query count. Both readers found
+  the distinction clear there. Avoid repeating it near the column proof.
+
+* Checks and evidence
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad1ece1a5f65
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+Final PDF SHA-256 227c4d9506e2be44cfde6b8f33f412638bcf2ede97d832b3b067307a6e36bece.
+make update and make check in papers/ordered-allocation-tests passed.
+Inspected all six pages and the reading order. The abstract matches the
+README after math normalization. Both protected copies and the license
+come from edit-robust-summaries. Prose count 1998 to 1996 by the same
+word-token scan between the abstract and disclosure, excluding inline
+and displayed mathematics, table and single-argument TeX control words.
+A fresh source-only comparison of both revisions confirmed the five cases,
+the distinction between optima and the zero-set argument. No material regression.
+Public navigation anticipates the Pages destination. No export.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27bff-8d4c-777c-92b1-ad1df0600da3
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+The alternative-proof and extra-value pass confirms one common input
+works under interleaving. The zero-set argument separates fixed reading
+count from list count. The reward grid gives a concrete remaining question.
+For step 1/q and floor one, q=1 and q≥s follow directly. The latter uses
+rewards 1+(i−1)/q, with spread strictly below one. Intermediate q needs
+matching upper and lower bounds. No sharp claim about this range.
+The evidence does not settle priority or the cost of computation.
