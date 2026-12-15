@@ -1,0 +1,67 @@
+#+title: C1677 · Independent rerun of both computational inputs
+#+date: 2026-12-15
+
+* Scope and replay
+:PROPERTIES:
+:ID: org:01a27c22-f977-74fb-b9f9-479553f4271a
+:ADDED: [2026-12-15 Tue 16:56]
+:END:
+
+Both passed from the Othello root. Use Nix with SageMath 10.9
+and PARI 2.17.3, GCC, GMP development files and ten worker
+slots for the Hecke calculation. Use a checkout containing
+commit a7410686b181cbf5a26902fcacd3b7d35401ea75. Both runners
+extract its papers/sym5-fano-selmer/verification tree
+ccd31ce93faff2ead8b4a5fa0207692ea014efe6 afresh. This also
+matches the tree at the review. Native Ergodis and Evolve
+cannot replay the archived Sage, Arb, PARI and C/C++ producers
+byte for byte. This reuses the original programs unchanged.
+
+#+begin_src sh
+set -euo pipefail
+env -u PYTHONOPTIMIZE bash notes/C1554/replay.sh | cmp - notes/C1554/replay.json
+bash notes/C1677/basis.sh | cmp - notes/C1677/basis.json
+#+end_src
+
+All 112 manifest checks passed before and after. The new
+[[file:basis.json][certificate]] gives every input byte count and SHA-256
+including the manifest. Bundle hashes in that order of replays
+are given below.
+
+#+begin_example
+1d61dfabfa94109800bce395981b0758f8600b5ffa2ee748fb30ce1295c23853  notes/C1554/replay.sh
+a0b3f84dd42332dab15296f18bf25401c26f53b2b9f01b0adba07f6824db43aa  notes/C1554/replay.json
+40cd3d4a1fa771337f23d4644cee2d2226b1e11157d1d4a124f339304e0515bb  notes/C1677/basis.sh
+d6550dc1209b97a069025e8c72fa5bda60d56704106f5e5c14316c238daa23ca  notes/C1677/basis.json
+8348af02b3d532f61b4fbf84b14228b65eb32aab10f0f205c988d9630f7e4f2f  papers/sym5-fano-selmer/verification/SHA256SUMS
+#+end_example
+
+* Evidence and limits
+:PROPERTIES:
+:ID: org:01a27c22-f977-74fb-b9f9-4794e7af23ed
+:ADDED: [2026-12-15 Tue 16:56]
+:END:
+
+The [[file:../C1554/replay.org][first replay]] gave the same ten files and two smoothness
+checks including the detector at 71, the sign, the three
+nonzero twist intervals and the interval excluding zero for
+the second derivative. These computations alone cannot
+certify an exact central zero.
+
+The [[file:basis.sh][second replay]] compared 25 outputs, including the upper
+descent, regulator, ray character, separation and integral,
+and the eight marked sums at 23 and 97. The chord assertions
+and cross-checks also passed. The rows (0,1) and (3,0)
+already have determinant −3 modulo 7. The additional markings
+at 653 were read from the archive only. The row consumer
+uses the checked archive. Each regenerated producer output
+was compared separately. See the verification README and
+sections 3, 4 and 7 of =sym5-fano-selmer= for the algorithms
+and independent controls.
+
+This is a fresh execution against committed certificates.
+It shares the mathematical derivations, code and numerical
+libraries with the original work. The internal cross-checks
+do not provide an independent implementation of the entire
+upper bound. The replay covers exactly the outputs enumerated
+in the two certificates.

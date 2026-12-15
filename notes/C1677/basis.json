@@ -1,0 +1,488 @@
+{
+  "bytes_and_sha256": {
+    "README.md": [
+      27402,
+      "69edbea0223ed5951ae47b293813a99f30b472ce31be8d5150c48e0d1b5bdfc7"
+    ],
+    "SHA256SUMS": [
+      9838,
+      "8348af02b3d532f61b4fbf84b14228b65eb32aab10f0f205c988d9630f7e4f2f"
+    ],
+    "admissibility_29.json": [
+      623,
+      "7d8869d05edf40c7dc01225e0fbe686ac50383e31439bc48bf637a6c52fd095b"
+    ],
+    "admissibility_29.py": [
+      3250,
+      "3aa07e23025492ef9cde511dc8e1cb427c543b03064a32f6067f6544e4cc9286"
+    ],
+    "central_derivative.json": [
+      723,
+      "e3249c60b76c8a819e22d175b542286eb1e5e739471f097e68a4987d8a222242"
+    ],
+    "central_derivative.py": [
+      4959,
+      "3a9e1bf2e47090a3b664e620d09d5b3c114c68e76d48d6617e1ed913e9f6bee7"
+    ],
+    "cm_transfer.json": [
+      812,
+      "2b8607b9f2c53e7d6e856069b183a1ecb44bace8186c3ee29a95ceae2c7a1bcf"
+    ],
+    "cm_transfer.py": [
+      1114,
+      "bcdba1202abfc480e2fb3be57673a0ba89240e5b507a002297d2ba28c62bc54a"
+    ],
+    "conjugate_pair.py": [
+      6985,
+      "9a119b7433f1579b1c9229abab78f1148106b65aa8a16e0c30657d1c7ce9c179"
+    ],
+    "degree_check.py": [
+      2526,
+      "edba6b9ee2ad94ede43112febcf6a0f645c1282efd0c7b5d722383ea577af4f4"
+    ],
+    "descent_models.json": [
+      119162,
+      "bb77c40465583e8c26b2dbed5d33ec8408547be6c62833f7bcc587322b05e2c4"
+    ],
+    "descent_models.py": [
+      2393,
+      "03a33a6eac24e0dfc536fa46abbf37dbfbc5f6adee8a4516c825161759e699bf"
+    ],
+    "detector_rows.json": [
+      748,
+      "c504f86462617de408abd9d2deedb2ece3b06e9c0d0b99d02670db3baceb8aba"
+    ],
+    "detector_rows.py": [
+      4492,
+      "647f4a2e56c55bbaef467cc986cea9c61e9d68b54860bf71a11f34af0f6687b8"
+    ],
+    "elliptic-factor.py": [
+      7434,
+      "1385e3f281b1916f24c93cac17878481a409f9986dfbced39c2fa5e8a9badac5"
+    ],
+    "fano-shadow.py": [
+      9197,
+      "4cea412b6b9ada262a633696d5737ccbd9a9a956e566f97fc6d92018de33c298"
+    ],
+    "fastnf.py": [
+      1120,
+      "f826bc9a38487ae0a85915dcb0e0dc7f716c682940c6729369e636740c38946d"
+    ],
+    "fixed_lines.py": [
+      8255,
+      "b85f05096c5e40bf90a3883d99e14e2006d59179d74a0cbb22395edfece77913"
+    ],
+    "frobenius-intersection.json": [
+      2137,
+      "cb2dfbc70b65756ee8f3b5f15f82b1d095ae229431c4b1a37240f17e837ed29f"
+    ],
+    "frobenius-intersection.py": [
+      6569,
+      "bfab1515c3de8bd0a6705aa7fd11bafe8901082401e9124b3e456ae12fd26471"
+    ],
+    "graph-two-traces-71.gp": [
+      5107,
+      "9d2609eec319a3f6348b6d662f2bd49684d47a910e6cff4470fc3b32e462c073"
+    ],
+    "graph-two-traces-71.out": [
+      271,
+      "516e074b03786eac7f69605c40d6c38f25ef4022c39584a5e2a5cb1714a6a19d"
+    ],
+    "hecke_prime_moments.cpp": [
+      3017,
+      "982dbeb3b0cbc12f1a73c75be405b4325a7dd16b5a0c0d49c23f875393625209"
+    ],
+    "hecke_prime_stream.c": [
+      1519,
+      "46e5a753de55dbc3aeedc9b624e01ee73877139d785f1cd94fdb5e7e4e865f66"
+    ],
+    "hecke_ray_character.json": [
+      1371,
+      "648fe3e280022d500ffdb3a0d100bda36d33a3afbddd43efc034ad6430f59734"
+    ],
+    "hecke_ray_character.py": [
+      10245,
+      "0566a882f64a32d22b61823f2fe5be2e9223dd5c06e45c2749ebbcf5d915d029"
+    ],
+    "hecke_unit_overgroup.json": [
+      5469,
+      "96ac7c7b64ae27b1b60196a9fd96d29b17df2e9af03ca3d9e9b16ad8f4bde909"
+    ],
+    "hecke_unit_separation.json": [
+      975,
+      "7b153b85eeef3bfe49094244f6bf490f54bf287b02039b9f87b96d19377e32a8"
+    ],
+    "hecke_unit_separation.py": [
+      8452,
+      "962d0cdda11137de549c857baf47c4c302f8d238946649ffe37d9d03a7d2af96"
+    ],
+    "hecke_unit_shell.c": [
+      2613,
+      "a7381a7402565a78c030dba17cd0b57184245b3e928186cf91c3e7b582e03f2c"
+    ],
+    "hecke_value_estimate.json": [
+      2398,
+      "db5ccb43cbc41af9a44009d514ba266f426dec46281943dca64e4ff98cb07a58"
+    ],
+    "hecke_value_estimate.py": [
+      7837,
+      "ffc9f69858de1ec82dc6bce07299d513310a2e897f5693da9c77c75dd079efbc"
+    ],
+    "hecke_value_integral.json": [
+      2431,
+      "193e713ffaf6e32b07b01179f6374063e867b481e82eed2caa218ca1dc84061f"
+    ],
+    "hecke_value_integral.py": [
+      12491,
+      "61e41f589d470f4ba34fc5154ad34c00d2204662c9011b4ac5e047379a1f81c9"
+    ],
+    "k1_fixed_class.py": [
+      4655,
+      "2093018797b020dc10050b89fdcee64d7c049b654dfd1d7b7ca401c9f10a170a"
+    ],
+    "k1_independence_row.json": [
+      10221,
+      "fe98bbf6f511d2d10fcae2a288e1195154eacb0b934ccbbbbaa1d3d08e332cb7"
+    ],
+    "k1_independence_row.py": [
+      8094,
+      "b21d2e02a7de866e1071bc992eba9614fa675c57c98c4c9eca35503ea7679eac"
+    ],
+    "k1_lines.py": [
+      7924,
+      "1bf3b84d797d0694cc90cc5f8e0cefb44114d28309519b46e713dc411480d3c0"
+    ],
+    "k1_marked_sums.py": [
+      6357,
+      "97d10e5e7fa8749148d99c3fe0faeb276a16da45a4e0763edd5324d306006ff7"
+    ],
+    "k2_compare.json": [
+      1256,
+      "fb359fdb1d6cfc63801275eff02b6a6f81b4acc4909425dfb9fb5bb8c13afbdd"
+    ],
+    "k2_compare.py": [
+      3845,
+      "e4b5b18acd2c76033a099ea96eb5c53dc83312fdb37a7b3fb7ae2b002b22274b"
+    ],
+    "k2_descent_rows.json": [
+      11779,
+      "fed1b778e5fd5c9aaa6bd751dd558863991932edde4da59e07f2550c5a0ece7b"
+    ],
+    "k2_descent_rows.py": [
+      12521,
+      "0246dc2af833c4bd71745c620184cae880002a0aeeceafc837a5c7de912f58d6"
+    ],
+    "k2_graph_rows.json": [
+      4499,
+      "94af9bb7e97c1fc38777e9fff9cd43d1267a804184d0f3752a7ef771b0652840"
+    ],
+    "k2_graph_rows.py": [
+      6015,
+      "e5f22154aa7103103d10f1b50ceb91518a6538cff21fff9a411971070d5a97a9"
+    ],
+    "k2_marked_sums.py": [
+      2650,
+      "22f774ae8eae05d5873d2a784fcb46db4bec2ae01a48839b51726908279473e8"
+    ],
+    "k3_octic_hecke_value.gp": [
+      7794,
+      "c10aeb81a464027183eb30fd6e509e60510ed61b7ca7f77048f30f5a0117f276"
+    ],
+    "k3_octic_hecke_value.json": [
+      4359,
+      "3a6f377c5b27968e8b1ea3b07956db28e9e594143cea05e8c6cc36a97654545a"
+    ],
+    "k4_close.json": [
+      39653,
+      "62d190ba0760e6a46caf00fc56ad0af4c774d4295cbfc2f5f7acf319a4dcdae6"
+    ],
+    "k4_close.py": [
+      13287,
+      "0c90419566be4e64c3bf12a66cac2965fe060529d3e26358b6f5fe7cfdedb651"
+    ],
+    "k4_direct.json": [
+      30458,
+      "17b706cf0b37a6324a6a19e48b445dae529e89dc842c90bc49d38f4436101262"
+    ],
+    "k4_direct.py": [
+      33869,
+      "5ac172f2c52f990b069fb3a8de1ae86e7862c603bc57298ab20cfce57b416fb3"
+    ],
+    "lint_tex_spacing.py": [
+      1499,
+      "511eb6837ec3b59769f4a2e3d76a9658403907f270246e9d739bec1afcc345e0"
+    ],
+    "localmult.py": [
+      13148,
+      "b9423452a240d685755d1c39477d79f21f544835be14869051afc003163b16b2"
+    ],
+    "marked-sums-k1/23-w--3.json": [
+      1403,
+      "868d36997f428f764cc85958c2fbb10e3f3cc29aeb7f9b4e5f6f23be40ed156f"
+    ],
+    "marked-sums-k1/23-w-3.json": [
+      1404,
+      "faac2c0c7fc1ad29896ef2e50c07e460a456e7c36244b9c901d80efa99cffb2e"
+    ],
+    "marked-sums-k1/23-z--9.json": [
+      1394,
+      "e2cff4afe45d265bbf23c1dcca6529260ebff884f69a133008c5fe74b942fafd"
+    ],
+    "marked-sums-k1/23-z-9.json": [
+      1390,
+      "c62edb0cd757ccba24ad88c041c3462c507ddb91b5f701d258d4338423120baf"
+    ],
+    "marked-sums-k1/653-w--231.json": [
+      1426,
+      "8078d5b131bf0968995eecbef9ea845eec19dcab5dc27f06584b0634208b3bde"
+    ],
+    "marked-sums-k1/653-w-231.json": [
+      1458,
+      "792208e51db0126b27ed7525880cfebd2e9b158579472b64e12a035ec876bfaa"
+    ],
+    "marked-sums-k1/653-z--51.json": [
+      1425,
+      "6b117fb1f0d7c0d33d72f4f36377d76d23ae4b56e8515a2612c61df468bad471"
+    ],
+    "marked-sums-k1/653-z-51.json": [
+      1458,
+      "85397e4f13cd24514930095cf70b1d25cf26f97467f355638f27346ec2d4daa7"
+    ],
+    "marked-sums-k1/97-w--39.json": [
+      1433,
+      "ab163c6821deecc8813804b13704bf0bd2a4cf9043ddeb5561509059df0d15c1"
+    ],
+    "marked-sums-k1/97-w-39.json": [
+      1432,
+      "8c9496c84e1d2a09592e73abe59744c9638720bbcb491bbb8e6e00ccd9aef7b4"
+    ],
+    "marked-sums-k1/97-z--38.json": [
+      1415,
+      "9d722f13827519d12a5a6755d7c1a74d2791df18c5aa00b5605fbd771c45bc16"
+    ],
+    "marked-sums-k1/97-z-38.json": [
+      1416,
+      "9ffb63e573c3416d040354a3ac1a1c6837cfb802af39fb6d63eae8a417cfc91f"
+    ],
+    "marked-sums-k2/23-w--3.json": [
+      1027,
+      "c3471c331430b597bb85b8e7306e43874c50dde144bed63072d07a493aaea535"
+    ],
+    "marked-sums-k2/23-w-3.json": [
+      1026,
+      "c5a88ae7b213f8fffb6fee908be34e0940a7ccc68989d854af97b5b325e70712"
+    ],
+    "marked-sums-k2/23-z--9.json": [
+      1016,
+      "c745da14103844ccb718aa9a22cc81383e892a740c6270c196a8a8cabd1e0bb2"
+    ],
+    "marked-sums-k2/23-z-9.json": [
+      1015,
+      "361ea5ff8385f463ccd6105baf6d390ed6bb28ef2f06c7eb99ef8642b168e420"
+    ],
+    "marked-sums-k2/97-w--39.json": [
+      1046,
+      "18a0216a5b7b8af7f87de6ef35042969bcb5c371d5b2819948dd1f8764cef7c2"
+    ],
+    "marked-sums-k2/97-w-39.json": [
+      1045,
+      "61479e44845cc833831b7dbec249795b37571b0aa1e06522ab682bafbe7e1537"
+    ],
+    "marked-sums-k2/97-z--38.json": [
+      1034,
+      "efbf5f10d1f580ddb30f3f4915ea1fcb134a4324631e4d904c2152143938ae2d"
+    ],
+    "marked-sums-k2/97-z-38.json": [
+      1033,
+      "56aeca55695cffd3f59e4c71dd2a396ba8c661a4e74bb11172e9b8ab1481d8ce"
+    ],
+    "moment-check.json": [
+      309,
+      "3d2634a22c73f11526ffe1224244621960660b30520e57853c57bc12a6809fde"
+    ],
+    "moment-check.py": [
+      3561,
+      "358b93cca5c854db84fe50a0f77036bebd9f9352eec070410d8af860ab02e63a"
+    ],
+    "producer-audit.md": [
+      8438,
+      "472c637c513c153c7f638c3dd70eef8002ee421757c449224a17ac7077fbb82d"
+    ],
+    "rational_pair_97.json": [
+      4483,
+      "db5077876b404d861fa2da6e80c063dbd20d159957a4a2db8ede389f1bf15930"
+    ],
+    "rational_pair_97.py": [
+      5687,
+      "417db5fad58d963424a1d65e01899daab690b22fa9039fbb51061cc85bba417d"
+    ],
+    "rational_pair_chords.py": [
+      3765,
+      "9f7c57cb81319993393b6a271bb7f20f9273d748eef58032283392db02c66810"
+    ],
+    "reciprocal_pair.json": [
+      2255,
+      "5e0f53def1e15bdb329bc78e6e292e1dbc1e6bf3327e77de69092936dcf37b97"
+    ],
+    "reciprocal_pair.py": [
+      3875,
+      "e7062fd62e11a01fc1f7aa1c2081279d9395a9c9529c559934f54ec9dd1f4758"
+    ],
+    "recount-two-traces-71.json": [
+      2372,
+      "ef4c9e99f7f8c1a5b631b83cfa2d281deb4ce59c0bba732b0f8b7a396564bd84"
+    ],
+    "recount-two-traces-71.py": [
+      2607,
+      "9739df0cad244a92e5c9d649e3278aab01c1576b90a56c10de46e9ba78c2aa4e"
+    ],
+    "residue_markings.json": [
+      12178,
+      "ea1c1ca40d88d040c3eae864f2abce07eb3be6baac69dfeb91c9f57a43b71d33"
+    ],
+    "residue_markings.py": [
+      3973,
+      "9a855a0f62474fa73b6028b95bcfeba3d928ba15c629fe4927b73d0a36e4a923"
+    ],
+    "selmer_29.json": [
+      2442,
+      "c2fade46219c069a2f2c6333e651103c4c12a291eba491549ca6ec72c34db523"
+    ],
+    "selmer_29.py": [
+      368,
+      "37dffc97aea43058a26ef2c657fe27f2a52a479f1b509698838a6927c2dbfd26"
+    ],
+    "selmer_29_incidence.py": [
+      1388,
+      "74e8496122121efdfbb0db017904f6ba37b545eb961580eea12644e2ddf3d48a"
+    ],
+    "selmer_29_incidence_29.json": [
+      214,
+      "e42f18277c1084d911ca9c40194c25a6446145f474bf877c3901b50a0e4088f3"
+    ],
+    "selmer_29_incidence_42.json": [
+      214,
+      "b4261380b70632ff3f10b4bd29ada93ddc56ad017eca2dd203da6e34db70d812"
+    ],
+    "selmer_37.py": [
+      4277,
+      "680122d5d5a373bad72b564143e09404115dd90955b058632a171e6b3d638a18"
+    ],
+    "selmer_descent_fields.json": [
+      2040,
+      "896c75dd21567e07c198df2e65632ddc6a6fa47b1752e50e94aaf52b52397ce7"
+    ],
+    "selmer_descent_fields.py": [
+      5627,
+      "559828f33c06ba03311c72684ac9fbdc8861f51a91828460a3d6f6fba932ffe4"
+    ],
+    "selmer_descent_rows.json": [
+      7939,
+      "085d4450bcff6d09e90bb932c5e205a86bfd92a6872d3e16cae21e77486be7e2"
+    ],
+    "selmer_descent_rows.py": [
+      12074,
+      "ab43014d7126c970da7a545450c49c4a457096c3e9c511b9a8e793bee9250821"
+    ],
+    "selmer_relative_regulator.json": [
+      803,
+      "df37d4595b3eb34ba07f3fe74c765234f787ee177f72d441056e834038a80297"
+    ],
+    "selmer_relative_regulator.py": [
+      7135,
+      "3056ed7e2f274be3c355c51f356e715caa7a312028bcec0f733d1e2d0d273657"
+    ],
+    "selmer_unit_basis.json": [
+      1631,
+      "b6f8047fe009eb460d9aff8b73a6313050007c558f8aecffba7ece183a7e11c6"
+    ],
+    "selmer_unit_basis.py": [
+      2912,
+      "ce121cb5886ec69eb888eed2c537eb2ae2fadd4679980f186fabee1eaa45cec2"
+    ],
+    "selmer_unit_coordinates.json": [
+      8650,
+      "73a8e80a75f0e5383788dd417801d0c896466d6d04065bd2983320280c3eda92"
+    ],
+    "source_orbits.json": [
+      2822,
+      "9f2ca75e797bc7b73b64bf7033d15b0fe79be1aceba0636d6bc7b58f8aa88011"
+    ],
+    "source_orbits.py": [
+      5893,
+      "b7dfc2624e9036d83e998d8e9a3ec3448b4fe00f3855284c736ca19ec948cfd0"
+    ],
+    "sym5_feq_scan.gp": [
+      2146,
+      "f82312e5b195d7fb92e0836ef04be81eb5af24184bd44fc940b1e53e344c43c4"
+    ],
+    "sym5_feq_scan.out": [
+      547,
+      "c0529155135117b7c05a5a6fafcff3178ccf00489a87c5bc01ec2bddf3c06004"
+    ],
+    "sym5_local_data.gp": [
+      2515,
+      "2f9f50df48b6f0b36d02b39c6417d4754ddc37fc683ec4d7640824ab262ca86b"
+    ],
+    "sym5_local_data.out": [
+      1142,
+      "d5fb5833bd8da3d278a7d8431ac28de0542933882baa6cac70c40565aa321233"
+    ],
+    "transport_table.json": [
+      1096,
+      "633db292107b0ea2d216b30c446207fe1362930720285c4330140507c430f7c4"
+    ],
+    "transport_table.py": [
+      3554,
+      "ceb17b20dd0ef14633a172ee7a103e50a5c9085aabbac545aa744b9300cf9b75"
+    ],
+    "twist_fixed_lines.json": [
+      16064,
+      "2ab33b0d2f1236c65669a006ac459e83f715cbb58ac72e524c57608b44b970e0"
+    ],
+    "twist_fixed_lines.py": [
+      12171,
+      "b9003303a965e1a5ddd66bf45746dfb508eb4298fa0493723357f6c7b05d4d46"
+    ],
+    "twist_target.json": [
+      561,
+      "b0661d4e7703aa4907506bd0cfbe91823a7e03dfa4536524b650dde6b7acb154"
+    ],
+    "twist_target.py": [
+      2293,
+      "6f0bd06939fb3410eacad9f9227f4ee607996aa2e641ca0824339d7d59e7c5de"
+    ]
+  },
+  "independent_chord_assertions": true,
+  "markings_653": "read from archive only",
+  "matches": [
+    "descent_models.json",
+    "detector_rows.json",
+    "hecke_ray_character.json",
+    "hecke_unit_separation.json",
+    "hecke_value_estimate.json",
+    "hecke_value_integral.json",
+    "k1_independence_row.json",
+    "marked-sums-k1/23-w--3.json",
+    "marked-sums-k1/23-w-3.json",
+    "marked-sums-k1/23-z--9.json",
+    "marked-sums-k1/23-z-9.json",
+    "marked-sums-k1/97-w--39.json",
+    "marked-sums-k1/97-w-39.json",
+    "marked-sums-k1/97-z--38.json",
+    "marked-sums-k1/97-z-38.json",
+    "rational_pair_97.json",
+    "residue_markings.json",
+    "selmer_descent_fields.json",
+    "selmer_descent_rows.json",
+    "selmer_relative_regulator.json",
+    "selmer_unit_basis.json",
+    "source_orbits.json",
+    "transport_table.json",
+    "twist_fixed_lines.json",
+    "twist_target.json"
+  ],
+  "pari": "2.17.3",
+  "sage": "10.9",
+  "tree": "ccd31ce93faff2ead8b4a5fa0207692ea014efe6"
+}
