@@ -1,0 +1,219 @@
+#+TITLE: C1673 • Cold referee reports on two visual guides
+#+DATE: 2026-12-15
+
+* Stand-alone reading, recorded before consulting the papers
+
+I read each PDF as a cover and six numbered plates, in order. References
+below use the printed plate numbers (add one for PDF page numbers).
+The SHA-256 prefixes of the copies read were 4df903db37899881 for
+sym5-fano-heights and 694f0e2ddadffe13 for sym5-griffiths-exceptional.
+
+** sym5-fano-heights
+
+I infer an arithmetic geometer who knows the meaning of a height and
+a completed L-function and wants to assess a striking numerical claim.
+For E labelled 176c2, how close is the central quadratic coefficient,
+after period normalization, to a simple rational times the regulator
+of two projected Fano cycles? The relative interval isolates
+1/(2^13 · 11^3) among denominators through 10^44. It gives no denominator
+bound for the true ratio and does not show a central zero.
+
+I could reconstruct two independent calculations. The finite pairing has
+one surviving entry at 11, but a change of functions moves the same
+quantity with opposite sign into the real term. Only the assembled
+determinant gets compared. On the analytic side, retaining the constant
+coefficient when dividing by the completing factor makes the comparison
+unconditional on central vanishing. I found the cancellation on plate 03
+more surprising than the precision on the cover. Plate 05 is the strongest
+stand-alone inference. I could prove uniqueness at sight from the outer
+ticks. The least transparent transition was from a crossing to the full
+normalization on plate 02. The arithmetic interpretation on plate 06
+belongs to a conditional argument, with the dyadic factor unresolved.
+
+** sym5-griffiths-exceptional
+
+I infer a reader familiar with elliptic curves and Galois representations
+who wants to understand the improvement from density one to finitely many
+possible rational j exceptions. I understood the output to be infinite
+dimension of the projected codimension-three Griffiths group over the
+algebraic closure and over C, with rational coefficients. This gives
+neither a list of exceptions nor a proof that any must occur.
+
+A marked subgroup costs at most four degrees. Vanishing would give a
+point of that degree on a cover of gonality at least ten, impossible in
+infinite supply. The remaining obstruction at seven includes whole
+rational families. One loop gives the sign that rules out invariant
+sections, hence torsion, so one integral class can carry nonvanishing
+to a large fixed coefficient prime. The modular curves then have large
+enough genus. The comparison of eight and ten on plate 03 was the
+clearest step. I wanted more help on plate 04 with why a translation
+can destroy fixed points once the linear action is constrained. I also
+had to supply a missing implication on plate 02, from arithmetic
+nonvanishing at one point to geometric nonvanishing on the base.
+
+* Referee report on sym5-fano-heights
+
+** Summary and contribution
+
+The guide makes a computer-assisted comparison intelligible by isolating
+three calculations a reader can check directly. One wall contributes
+1024 to the weighted sum. Division of power series restores a term
+involving the central value. The arithmetic spacing of rationals then
+makes the measured interval decisive for one bounded question. The
+cover and README ask what the precision establishes, and plate 05
+answers that question.
+
+** Significance and scope
+
+This is a useful companion for readers who want to distinguish a test of
+a leading-term prediction from a proof of its hypotheses. The warning
+on plate 03 is especially valuable. Even much better agreement could
+not independently confirm this local coefficient. Plate 06 places the
+rank-two hypothesis and the remaining arithmetic conditions where the
+reader needs them.
+
+** Correctness
+
+I checked the finite matrix against thm:finite-matrix and the crossing
+and totals against sections/crossing-example.tex and sections/finite.tex.
+The unsigned magnitude 32 · 3 · 4/3 is 128. The sign issue below concerns
+its explanation. The five weighted rows sum to 329121792 and both minus
+signs in the conversion to (496/45) log 11 are warranted. Plates 03–05
+agree with prop:cm-anchor, prop:green-heights and
+sections/analytic-enclosure.tex, including the radius attached to the
+full centre, the term (b²−b′)A₁/4, and the stronger conditional bound.
+The open endpoints distinguish the outer bound from a measured error.
+Plate 06 correctly specializes the general index 5^(r−1) in
+thm:five-dual-index and preserves the hypotheses of
+prop:leading-term-criterion. The final exponent follows from
+180² = 2³ · 810 · 5.
+
+** Exposition and organization
+
+The repeated interval on the cover and plate 05 gives the reader an
+excellent way to test the cover claim. Plate 04's solid and broken
+diagonals still explain the convolution in grayscale. No visible clipping
+or obstructed labels. Plate 02's small underbrace and sign above the
+arrow are the hardest details to read when viewing the whole page.
+
+** Major comments
+
+No blocking mathematical error. The one needed correction is local.
+
+** Minor comments
+
+1. Correct the label on plate 02 (PDF p. 3). The text calls χ(g) the
+   “permutation sign”. The permutation (4,2,0,1,3) in the worked example
+   has six inversions and sign +1. Mask 28 reverses three coordinates.
+   Their product gives the determinant −1, as defined on plate 01 and
+   in sections/finite.tex, lines 62–63. Calling this the determinant
+   removes a genuine ambiguity for a reader checking the example.
+   Keep the displayed values −128, +128 and +1024.
+2. Optional on plate 02. Write the imported factor −1/4 as −4·2/32 to
+   exhibit the trace multiplicity, divisor factor and norm degree.
+   This would help a reader retrace the least transparent step without
+   expanding the enumeration.
+
+** Editorial recommendation
+
+Accept after the minor label correction. The independent computations,
+the exact deduction from the interval and the conditional arithmetic
+consequences are well separated. No new plate or change of scope is
+needed.
+
+* Referee report on sym5-griffiths-exceptional
+
+** Summary and contribution
+
+The guide explains how a local computation in characteristic 23 with
+coefficients modulo seven leads to a theorem for all but finitely many
+rational j. It connects three finite-set arguments on different curves.
+The first bounds vanishing specializations. The second controls a
+level-three condition. The third controls small linear images after a
+change of coefficient prime. Plate 06 gives the same conclusion and
+quantifiers as the README and cofinite.tex.
+
+** Significance and scope
+
+The guide earns its title by explaining why the prime can be changed
+for the family before selecting a fibre. The cover loop becomes a
+calculation on plate 05. The comparison with the three genus-zero
+curves on plate 06 explains why the freedom matters. The example
+m = 11 is clearly hypothetical. The finite union is an ineffective
+set of possible failures of the method.
+
+** Correctness
+
+Plate 01 separates reduction of w from localization of the class.
+Indeed −729 and 9 · 11 are both 7 modulo 23. The nonzero localization
+is an identified imported input in prop:c7. The six-dimensional
+translation space and the seven-point orbit on plate 02 agree with
+torsor.tex. The bounds on plate 03 match cor:gonality-torsor and
+cor:bounded-degree. The shorter bar exceeds 81 and the right-hand
+argument uses degrees at most four. Plate 04's eight genera agree with
+levelthree.tex. Plate 05 uses the no-invariants argument of
+lem:torsion-free and the comparison in thm:almost-all-primes.
+The final choice of prime and four exclusions match cofinite.tex,
+largeprimes.tex and seven.tex.
+
+** Exposition and organization
+
+The strongest visual argument is the pair of inequalities on plate 03.
+A reader can see why the same uniform estimate would stop working at
+degree five. Plate 05 also works well on its own. The separate vector
+arrows and the puncture diagram distinguish the fibre from the base.
+The six monomials on plate 02 are readable without colour. Plate 04 is
+the densest page. Its seven-point picture explains the common quotient,
+but the decisive property of the linear map is missing from the text.
+I saw no visible clipping or collisions in colour or grayscale.
+
+** Major comments
+
+No false conclusion found. Two small additions would substantially
+improve the explanation of the main mechanism.
+
+1. Plate 02 (PDF p. 3) attributes geometric nonvanishing at seven to
+   plate 01. That calculation proves arithmetic nonvanishing at one
+   point. Give the intervening implication from thm:affine-monodromy
+   in torsor.tex, lines 417–432. The specialization forces c₇ ≠ 0.
+   Restriction to the geometric base is injective because there are
+   no invariant vectors. Thus b₇ ≠ 0. The loop on plate 05 already
+   illustrates why the invariants vanish.
+2. Plate 04 (PDF p. 5) needs the reason that a vector outside (g−1)V
+   exists. The determinant constraint is solved with g having eigenvalue
+   one on V, making the image proper. This is Step 4 of thm:galois-image
+   in criterion.tex, lines 287–292. Free choice of translations alone
+   would fail for invertible g−1.
+
+** Minor comments
+
+1. Optional on plate 04. The order 2^11 · 3^4 is that of the projective
+   sheet group Γ of §7. Section 6 uses an image on full 9-torsion and
+   square roots. For the quotient argument it suffices to say that
+   only 2 and 3 can divide the order. That applies to both versions
+   and avoids an implicit change of group.
+2. Optional on plate 06. Qualify the exceptional row at the chosen
+   prime with “if present”. Section 9 rules the case out altogether
+   at 23 and 31. The genus bound for cases that occur is correct.
+
+** Editorial recommendation
+
+Minor revision for exposition. The two missing implications can be
+supplied in place on plates 02 and 04. The proof strategy, trust placed
+in the imported computation and limits of the theorem otherwise come
+through clearly.
+
+* Joint assessment
+
+The two guides work independently. Read together they offer a concrete
+connection in torsor.tex, prop:c7. The class at w = −729/11 comes from
+the cycle B on 176c2 under the stated isomorphism. Its localization
+supplies a nonvanishing input to sym5-griffiths-exceptional. The
+44-digit comparison plays no role in that inference. An optional short
+identification of B on plate 01 of sym5-griffiths-exceptional would
+help a reader of both. Neither guide needs to require the other.
+
+This was a reading of the two rendered guides in colour and grayscale,
+followed by checks of the relevant manuscript passages and README
+claims. I did not rerun computational certificates, review the full
+papers as submissions, or test external links.

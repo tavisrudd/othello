@@ -79,3 +79,10 @@ interval calculation. Keep the mathematical scope of the published papers.
   compare byte for byte with math-papers-summary at 8f5c64e.
 - Tavis asked for an independent cold read of both guides. Review the
   proposed changes with him before a further editorial pass.
+- Verified clean standalone builds with make visual and make release-check.
+  sym5-fano-heights at 0310652 (v0.22.0), sym5-griffiths-exceptional at
+  10c294b (v0.4.0). Tags identify the reviewed copies, local only.
+- [[file:cold-review.org][Cold reports]] on the two PDFs pinned in the briefs.
+  Both merit minor revision. Confirmed the signed determinant correction,
+  the two missing implications and the shared cycle B against the sources.
+  Editorial disposition pending. No push or live deployment test.
