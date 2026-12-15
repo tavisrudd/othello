@@ -22,14 +22,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Consider hyperelliptic curves whose branch points come in pairs with fixed ratios and independently varying scales. Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension, and every quadratic choice occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+Consider hyperelliptic curves whose branch points come in pairs with independently varying scales and fixed nonzero ratios different from \(1\) and \(-1\). Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary abelian extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension. Every choice indexed by a binary vector on the shared ratios occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
 \end{abstract}
 
 \section{The common field}
 
-Two hyperelliptic curves share some branch points. Those points
-define a third curve. How much of its torsion can one recover
-from the torsion of either of the original Jacobians?
+What do the two-power division towers of several hyperelliptic
+Jacobians have in common? When their curves share at least two
+pairs of branch points, how does the answer compare with the
+division tower defined by the shared pairs alone?
 
 Even for two curves of genus two the answer can depend on which
 square root one asks for. In the example below the common part of
@@ -49,6 +50,8 @@ colour \(c(i)\) to each mark \(i\) and write
 \]
 Thus colour records a ratio. Interchanging the names of the two
 points allows one to use either orientation of a ratio.
+The exclusion of \(-1\) matters. For two marks with this ratio,
+even the two opposite-sign collisions occur together.
 For each set \(R\) of at least two marks, let \(J_R\) be the Jacobian
 of the smooth projective curve
 \[
@@ -90,11 +93,12 @@ Indeed, the two differences between like signs for distinct marks
 of one colour are proportional. All other coincidences are excluded
 by the conditions on the ratios.
 
-Label a form joining \(p\) and \(q\) by the linear function
-\[
+To encode relations among collision loops, label a form joining
+\(p\) and \(q\) by the linear function
+\begin{equation}
  u_p+u_q+z,\qquad u_{i+}=w_i,\qquad u_{i-}=w_i+\nu_{c(i)}
- \label{eq:labels}\tag{1}
-\]
+ \label{eq:labels}
+\end{equation}
 in independent binary variables \(z,w_i,\nu_c\).
 Proportional forms receive the same label. Define \(B_D\) by adjoining
 to \(K\) the square roots of all products of distinct collision forms
@@ -141,7 +145,7 @@ binary rank \(3\binom h2\) if all the sets have odd size, and one
 less otherwise. For two sets of size five sharing four marks,
 \(C\) is quadratic over \(F_D\). For two sets of size four sharing
 three marks, \(F_D\) is quadratic over \(C\).
-With \(\lambda=\zeta\) a primitive cube root of unity and
+The rule includes pairs cut out by a cubic map. With \(\lambda=\zeta\) a primitive cube root of unity and
 \(a_i=\zeta A_i\), the paired factors are \(x^2+A_i x+A_i^2\).
 
 \subsection{What must be shown}
