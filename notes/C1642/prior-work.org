@@ -409,3 +409,235 @@ Key hashes:
 3. Cite Dinur and Steurer for the logarithmic inapproximability in Theorem D.
 4. Credit the reduced basis in C1645 Theorem 7 and state the shift count separately.
 5. Credit the extra-items and skyband arguments in C1647 Theorem 5.
+
+* Second pass: Theorems E and F, and counting classes
+Compared with C1642/report.org at SHA-256
+252d6618af6229214b302f7db7abe95d1807fb02b74cf47995a559ebfd717451. No priority
+statement is made. No new source was read in full.
+
+| Statement                                  | Verdict                                                            | Nearest source                                |
+|--------------------------------------------+--------------------------------------------------------------------+-----------------------------------------------|
+| E, hardness of the gadget at k = 1         | settled; minimum triangle cover of edges                           | Goldschmidt et al. 1996, pp. 492 and 495      |
+| E, hardness of the gadget at each k ≥ 2    | immediate from the K_q edge-partition theorem                      | Holyer 1981, section 2, Theorem               |
+| E, as a statement about tests and edits    | partly covered; the link to withdrawals was not located            | same                                          |
+| E, easy at zero edits and hard at one      | not located for edits; same jump known for clique size two to three | Goldschmidt et al. 1996, section 3.1, p. 495  |
+| F, binary scores, k = 0                    | settled for fixed d                                                | Falgas-Ravry, Räty and Tomon, p. 3, Theorem 2.1 |
+| F, scores 0..S, k = 0                      | upper and lower orders follow by short arguments                   | same, with one added step                     |
+| F, k > 0                                   | not located                                                        | Shen et al.; Pohoata and Zakharov             |
+| Counting classes of B at k = 0             | #P-complete by a direct reduction                                  | Kuznetsov 2001, Theorem 1                     |
+
+** Theorem E
+*** The combinatorial problem is known
+With q = k + 2, the gadget asks for the fewest listed q-cliques that cover every
+edge. Goldschmidt, Hochbaum, Hurkens and Yu study k-clique covering, with their
+k equal to our q. Page 492 says: "finding the minimum number of triangles to
+cover the edges of a graph is NP-hard." Section 3.1, p. 495, gives the argument:
+at least |E|/3 triangles are needed, with equality only for an edge partition.
+They cite Holyer. This is Theorem E's counting step at q = 3.
+
+Holyer's main theorem, section 2, reads: "The edge-partition problem EP_n is
+NP-complete for each n ≥ 3." EP_n, defined in section 1, asks whether the edge set of a
+given graph can be partitioned into subsets, each generating a subgraph
+isomorphic to K_n. This confirms the citation in the report for every q ≥ 3.
+If some edge lies in no q-clique the instance is a trivial no, so the report's
+assumption can be checked first. For fixed q all q-cliques can be listed in
+polynomial time.
+
+There is one model difference. In the 1996 paper a covering clique is any set
+of at most k vertices, and some of its pairs may be non-edges. In Theorem E the
+listed tests are actual q-cliques. Holyer's theorem gives hardness for both. The 1.4
+ratio for triangles in the 1996 paper therefore does not transfer without a check.
+
+So E should be credited as: Holyer's theorem, the known covering argument, and
+one new-to-the-search identification. The identification is that k withdrawals
+turn a region of size k + 2 into exactly its subsets of size at least two.
+
+*** The jump from zero to one
+Section 3.1 of the 1996 paper says 2-clique covering is trivially solvable and
+the problem is NP-hard from size three. Under q = k + 2 this is the gadget at
+k = 0 and k = 1. Thus the jump is present in the known covering problem, in the
+clique-size parameter. No source located states it as a function of allowed
+deletions or edits. The general polynomial case k = 0 is the unique reduced basis
+(Kim, through Priss, Lemma 3), and is not special to graphs.
+
+*** Other robust testing problems
+- Jean and Seo, redundant identifying codes: one detector may be removed.
+  Theorem 3 proves NP-completeness. Section 2 says the ordinary minimum
+  identifying-code problem is already NP-complete. There is no zero-to-one jump.
+  Detectors are removed there, while Theorem E withdraws labels and keeps tests.
+- Minimum test collection is already NP-hard without faults, as recorded above.
+- Dau, Milenkovic and Puleo, Proposition 1: covering all t-cliques by cliques
+  of arbitrary size is NP-complete for every fixed t ≥ 1. Hardness starts at
+  t = 1. Theorem E fixes the size of the covering cliques, so it is different.
+- Keeping all covered t-sets while discarding tests is ordinary set cover, with
+  the t-sets as elements. At t = 2 and test size q this is the core of E. No
+  paper on reduction of interaction test suites was opened.
+- Searches on reducts, robust reducts, robust set cover and robust group testing gave
+  no matching title. Absolute reducts in rough sets preserve object pairs, and
+  so resemble minimum test collection more than the reduced basis at k = 0.
+
+** Theorem F
+*** k = 0
+Present answers are downsets or upsets of [R]^d, equivalently antichains.
+Falgas-Ravry, Räty and Tomon, p. 3, record the slice argument they attribute to
+Moshkovitz and Shapira. It gives log2 A(R,d) ≤ 2 R^(d-1), where A is the number of
+antichains. Their Theorem 2.1 sharpens this to O(α(R,d)), with α the width.
+For fixed d, all subsets of a largest level give the matching lower order.
+The corner convention changes one state only. So the k = 0 binary case is known.
+
+For scores 0..S the auditor's short derivation is:
+- If S ≤ R, store the S threshold upsets. This costs O(S R^(d-1)).
+- If S > R, code each of the R^(d-1) monotone lines by a choice among
+  C(R+S,R). This costs O(R^d log(1 + S/R)).
+Together these are the claimed order at k = 0. The report's lower construction
+gives the other direction. MacMahon's product is available only at d = 2.
+
+*** k > 0
+No source located gives R^(d-1) (k+1)^(1/d), either as a worst-case size on a grid
+or as a number of bits. The nearest statements do not imply it:
+- Every H_k is a union of at most k + 1 antichains. This gives only
+  (k+1) R^(d-1) cells. At d = 2, k + 1 full middle levels already contain cells
+  with order k^2 predecessors, so the layer condition is strictly weaker.
+- Shen et al. bound the expected skyband size for random scores. A worst-case
+  grid bound is a different question.
+- Pohoata and Zakharov, Theorem 2.1, give many comparable pairs in a large
+  subset of [n]^D. Their hypothesis has the factor 1 + 3n/D and their target is
+  D large. With D fixed and n growing the factor grows with n, so the theorem
+  does not give the linear-in-R^(D-1) bound needed here.
+- Shallow cuttings and k-levels were again found by title only. Arbitrary point
+  sets and grid sets differ: an antichain has all its points at level zero.
+
+The geometric proof in F is a direct extension of the two-dimensional proof.
+The search supports the description "not located", with shallow cuttings open.
+
+** Counting the classes of Theorem B at k = 0
+*** The imported theorem
+Kuznetsov, p. 314, Theorem 1: "The following problem 'Number of all concepts' is
+#P-complete." Input: a context K = (G, M, I). Output: "The number of all concepts of
+the context K, i.e., |B(K)|." Definition 1 makes a concept a pair (A, B) with A' = B and
+B' = A. Here A' is the set of attributes shared by all objects in A. The proof
+reduces from counting satisfying vectors of a monotone 2-CNF, citing Valiant.
+
+*** Proposition
+Given an explicit finite list of regions, counting the response classes of
+Theorem B at k = 0 is #P-complete. Hardness remains with two resources, one outside
+menu per test, reward 1 for every option, and labels at incomparable cells.
+
+Proof of hardness. Let K = (G, M, I) with M = {1..n}. For n ≤ 1 the count is
+computed at once, so take n ≥ 2. For each object g put
+
+: W_g = M \ {g}'.
+
+For any A ⊆ G, the union of the W_g over g in A is M \ A'. For empty A, A' = M and
+the union is empty. Hence the distinct unions, including the empty one, are in
+bijection with the distinct sets A'. These are exactly the intents: A' = A''' shows
+that (A'', A') is a concept, and every concept has this form. An intent
+determines its concept. So the number of unions is |B(K)|. By Theorem B at k = 0 it
+is also the number of response classes. This reduction preserves the count.
+
+For the two-resource form use B = (n,n) and place label i at a_i = (i, n+1-i), as in
+Theorem D. Omit any g with W_g empty, since it adds nothing to a union. For each
+other g use one menu with options of load B - a_i and reward 1, for i in W_g.
+These loads are nonzero for n ≥ 2. The test has outside value 1 at B, and label
+a_i raises its reading to 2 exactly when i is in W_g. The construction has
+polynomial size. If every cell may hold a label, the regions are the downsets
+generated by the W_g. Their unions are determined by the antichain elements, so
+the count is unchanged.
+
+Membership. Encode a class by the union C of the regions not met by x. Given a
+set C, form the union of all listed regions contained in C and compare it with
+C. This takes polynomial time, and accepted sets are exactly the unions. Thus
+the count is in #P. ∎
+
+A scratch run compared the concept count with response classes computed from the
+menus, for n = 2, 3, 4 and at most four objects. All 300 comparisons agreed.
+They used antichain labels, and for n ≤ 3 also labels at every nonzero cell.
+
+This verifies the earlier inference given Theorem B and Kuznetsov's theorem. At
+k ≥ N - 1 the count is 2 to the number of observed labels. No claim is made for
+fixed k ≥ 1.
+
+** Sources added
+All readings are partial unless marked. Keys are in the shared cache.
+
+| Source                                          | Read                                                        | Key                        | SHA-256, first 16 |
+|-------------------------------------------------+-------------------------------------------------------------+----------------------------+-------------------|
+| Holyer 1981, retypeset copy on a course site    | sections 1 and 3; Theorem and proof text in section 2       | 10.1137/0210054            | c36cd9aaa973166f  |
+| Goldschmidt et al. 1996, publisher's PDF        | pp. 492-493; p. 495, opening of section 3.1                 | 10.1137/s089548019325232x  | e14b703d75c396e5  |
+| Kuznetsov 2001                                  | Definition 1; Theorem 1 with full proof; corollary          | KUZNETSOV:2001-lattice-size | 893d8d6fac2380a9 |
+| Falgas-Ravry, Räty and Tomon, arXiv v1          | abstract; pp. 3-4 in part; Theorem 2.1 statement            | arXiv:2310.12946           | 61a1966deacd0145  |
+| Pohoata and Zakharov, arXiv                     | abstract; section 1; Theorem 2.1 statement                  | arXiv:2112.02436           | d01759686090ae5e  |
+| Dau, Milenkovic and Puleo, arXiv v2             | abstract; Definition 1; Proposition 1 and start of proof    | arXiv:1709.01590           | fa1b0d7ed6cc21f1  |
+| Jean and Seo, arXiv v1                          | abstract; Theorems 1 to 3 and start of section 2            | arXiv:2112.01685           | b2ba09fd5f4be768  |
+| Moshkovitz and Shapira                          | secondary only, through Falgas-Ravry et al., p. 3           | not obtained               |                   |
+| Valiant 1979                                    | secondary only, through Kuznetsov                           | not obtained               |                   |
+
+Holyer's Theorem was checked against a page image of that copy, including n ≥ 3.
+The copy is not the journal's typesetting, so its page numbers are not used.
+
+** Forward check for E
+Seed: Goldschmidt et al., 10.1137/s089548019325232x, OpenAlex W2008469033. Counts:
+OpenAlex 19 with 17 retrieved, Crossref 12, Semantic Scholar 22 with 22 retrieved.
+All titles in the union were screened for test selection, deletion, robustness and
+distinguishing. One title concerns tests: "Design of test inputs and their
+sequences in multi-function system testing", 10.1007/s10489-006-8869-9. It was not
+opened. "Covering arrays avoiding forbidden edges", 10.1016/j.tcs.2009.07.057, was also
+left unopened. No title states a deletion jump. Holyer's citing set, 250 in
+OpenAlex, was not enumerated.
+
+** Queries added
+OpenAlex, first seven titles each:
+- robust test suite minimization fault tolerant hardness
+- identifying codes robust edge vertex deletions complexity
+- error-correcting discriminating codes complexity minimum
+- robust set cover element deletion NP-hard
+- robust test cover problem k errors approximation
+- attribute reduction concept lattice NP-hard minimal reduct deletion objects
+- edge clique cover fixed clique size NP-complete
+- covering edges by triangles NP-hard approximation
+- covering edges by k-cliques given collection covering design graph
+- minimum generating set union-closed family hardness
+- set basis problem NP-complete
+- separating systems robust deletion elements minimum size
+- minimum subset of tests pairwise coverage preserving test suite reduction t-way NP-hard
+- resilient group testing removal of items defective hardness phase transition
+- number of points dominated by at most k points grid d dimensions
+- k-skyband size worst case d-dimensional grid
+- shallow levels dominance d-dimensional grid size
+- maximum family in product of chains each element few comparable below
+- supersaturation comparable pairs product of chains [n]^d
+- antichains in grid [n]^d number bound entropy
+- number of antichains in multidimensional grid k-chain-free
+- encoding d-dimensional dominance emptiness monotone functions grid bits
+- k-clique covering problem approximation edges of graph cliques of size k
+- minimum number of triangles covering all edges NP-hard
+- rough set minimal reduct NP-hard absolute reduct deletion of attributes robust
+- robust reduct attribute reduction tolerance one missing attribute complexity
+- fault-tolerant test set minimum detect pairs after removal polynomial NP-hard dichotomy
+- redundant identifying code NP-complete
+- set cover by pairs
+- irreducible elements basis perturbation deletion generating family minimum cover complexity
+- combinatorial interaction testing test suite reduction preserving t-way coverage set cover
+- robust Boolean matrix row basis deletion columns
+
+arXiv API, at most ten results:
+- all:"antichains" AND all:"grid" AND ti:"number of" (no titles printed, total not kept)
+- ti:supersaturation AND all:"product of chains" (no titles printed, total not kept)
+- ti:"test cover" (six titles)
+- all:"robust" AND all:"identifying codes" (ten titles)
+- all:"clique partition" AND all:"edge" AND all:"fixed size" (no titles printed, total not kept)
+
+Web search, first result page:
+- Holyer "The NP-completeness of some edge-partition problems" pdf theorem "edge-partition" K_n NP-complete for each n >= 3 full text
+- test cover OR "identifying code" OR "separating family" polynomial without deletions but NP-hard when robust to one deletion "k-robust" minimum subfamily preserving distinctions complexity
+- number of antichains in d-dimensional grid [n]^d upper bound 2^{O(n^{d-1})} monotone functions, supersaturation comparable pairs, Moshkovitz Shapira Pohoata Zakharov
+- "k-clique covering" problem minimum number of cliques of size k covering all edges of a graph NP-hard Goldschmidt Hochbaum Hurkens Yu
+- expected size k-skyband d dimensions OR "k-dominant" "shallow cutting" dominance d-dimensional grid number of points with at most k dominated points bound n^{d-1} k^{1/d}
+
+** Gaps in this pass
+- The journal copy of Holyer and the 2010 skyband space paper were not reached.
+- The latter's abstract, read through OpenAlex, assumes independent dimensions.
+- Interaction-test reduction, rough-set reduct hardness, covering designs and
+  robust set cover were searched by title only.
+- Shallow cuttings were not opened. MathSciNet was not covered.
+- No forward check was made for Theorem F or for Kuznetsov's theorem.

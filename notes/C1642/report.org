@@ -216,6 +216,19 @@ that search and supports no priority claim.
 | C1645 Theorems 4 and 5, ordered lists     | not located                                                                           |
 | C1645 Theorem 6                           | follows from the reduced basis                                                        |
 | C1647 Theorem 5, quotient and space order | refresh argument known on a chain, grid statement not located                         |
+| E                                         | graph covering problem and its jump known, translation from withdrawals not located   |
+| F, k = 0                                  | settled for binary scores, short added argument for 0..S                              |
+| F, k > 0                                  | not located                                                                           |
+
+Theorem E should not be the headline. Goldschmidt, Hochbaum, Hurkens and Yu
+(1996) prove hardness of covering edges by triangles by the same counting
+argument, and note that covering by 2-cliques is trivial. Our contribution, if
+any, is the translation: k withdrawals turn test selection into that covering problem.
+
+Counting the classes of Theorem B is #P-complete already at k = 0, by a
+count-preserving translation from Kuznetsov's theorem on concept lattices. The
+proof is in [[file:prior-work.org][prior-work.org]]. Hence no efficient class count is to be expected
+for arbitrary test families, in contrast to the grid.
 
 * Added control
 :PROPERTIES:
@@ -241,6 +254,4 @@ exhaustive run that is not kept.
   every k edits uses M = O(R sqrt(k+1)) bits and O(R^2/(wk)) amortized source probes,
   so M^2 times probes is O(R^4/w) for 1 ≤ k ≤ N/w. A matching lower bound is unknown.
 - A useful special case of C, for example one shared capacity and unit loads.
-- Prior work for E and F. Not searched yet.
-- Counting the classes of Theorem B may be #P-hard already at k = 0, by a known
-  result on counting unions. This is an inference in [[file:prior-work.org][prior-work.org]], not yet proved here.
+- Shallow cuttings and k-level bounds were not opened for Theorem F.
