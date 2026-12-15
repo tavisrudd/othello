@@ -149,3 +149,32 @@ release to escape, matching 04-reliability-exit.tex. Not a change to
 the article, which is settled at d05f4a72d, and not a reason to reopen
 it. Raised by Tavis on 15 December after a classifier flagged the
 working material.
+
+* Combined working note · 15 December 2026
+:PROPERTIES:
+:ID: org:01a27a41-a350-73d2-a08d-e484df390ae0
+:ADDED: [2026-12-15 Tue 08:10]
+:END:
+Owner Tavis Rudd. On 15 December Tavis chose option 1, one working
+note for DOI covering both results, preserving the possibility of two
+subsequent articles. Approval covers preparing this local manuscript.
+Publication and author signoff remain his. Alias =repair-prices=.
+Base 4a1e1732a, extras.pdf and records.pdf. See [[file:extra-options.org][the two outlines]]
+and [[file:2026-12-15-report.org][the evidence and comparisons]]. Working title /Repair Prices and
+Subspace Containment in Linear Codes/. Coding theorists first, finite
+geometers second. Use the calibration above, especially the two
+equivalence conventions, and the operator paragraph in the charter.
+Use the HPT Theorem 1.3 question and Huang §4.2 line transition as
+additional calibration per audit-decisions.org. State what a rank
+answer contains before transferring bounds.
+
+Lead with thm:ambiguity. Separate scalar orbits, force independent
+columns, bound the ambiguity and attain it. Then change to a fixed
+helper list. Prove thm:depth by counting quotient directions and
+recover the represented pair with tagged helpers. Close with the
+eight-of-nine comparison. Retain equations, sharp tag thresholds and
+the profile inversion. Defer the bounded-length tradeoff, grouped
+enumerators and peripheral examples. Human proofs, no computation,
+no formal claims or priority assertion. Use the standard protected
+blocks from sym5-griffiths-density and CC BY 4.0 as the proposed
+license. Fresh assembled review and final checks go in doi-review.org.
