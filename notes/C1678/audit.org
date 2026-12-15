@@ -1,0 +1,152 @@
+#+title: C1678 • preliminary comparison • 2026-12-15
+* Decision
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-645c3cddb044
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+Zero sources read end to end in this pass. Proceed within the approved
+[[file:../C1669/brief.org][brief]]. No priority claim. Extend the [[file:../C1656/prior-work.org][ordered-list comparison]] and
+[[file:../C1663/audit.org][second pass]]. The five counts concern the minimum number of lists
+generating a sequence of constrained measurements. Neither chain covers,
+scalar maximization, encoding by perturbations, nor adaptive extremum
+queries should be presented as inventions here. No theorem in the passages
+checked gives the joint list and reward comparison.
+
+* Claim ledger and evidence
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-645be4a1753d
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+- fit and displace. The former is an elementary grid chain cover. Give a
+  direct proof and credit index selection. For the latter, the chosen loads
+  need not form a chain. See C1645 Theorems 4–6 and [[file:../C1669/arguments.org][common input]].
+- menu, precision and skip. The normalized reading is an indirect utility
+  at a generally nonlinear price. Negate to get a min-plus measurement.
+  The observer cannot request its coefficients independently. A new
+  option changes a whole outside value function. See [[file:../C1669/rewards.org][reward arguments]].
+- The distinguishing feature to investigate further is exact recovery
+  under irrevocable extensions when the number of fresh starts is the
+  cost. All five historical assessments remain open. No formalization,
+  computational premise, or runtime comparison. The directed pre-draft
+  proof check passed. Include the empty observation once and restrict the
+  fixed query minimum and score scaling to the integer comparison.
+
+* Sources checked
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-645a93c6a4e4
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+All six cached sources below are partial. Identifiers are cache keys.
+Hashes are SHA-256 of the respective PDFs. Only the specified versions
+and passages support comparisons.
+- 10.14778/3282495.3282500, published, Subotić et al. (2018), title
+  and reference block, Lemma 3 and proof, Corollary 2 and following
+  chain-cover discussion. Index orders cover chains of search sets.
+  e7115c79431b381d33d8568bf2b6cfb3b73ec587eb8b57cc7d10fc6855d17931
+- arXiv:1709.03685 v1, Jordan et al., minimum chain cover discussion,
+  example around Fig. 5 and Algorithm 2. Earlier C1656 covers theorems.
+  6f8167b0864f5046648d8080e283cabbc35bb4d1a48e65c8d49f9949ea12892a
+- arXiv:1307.2806 v1, Disser et al., Theorem 2 and permutation rule
+  immediately preceding. Universal packing addresses a robustness ratio.
+  363a33d096a4fb67de2bb1dd648c34a18bfee149dca41231e5ee8a53cdb3b8c2
+- arXiv:1705.10253 v3, Bernstein et al., Theorem 2 through start
+  of Corollary 3. Competitive ratio with increasing cardinalities.
+  4988b8664fca8b5f88e4843e7f3e31d371842ac85ef203d64fdf165be831e799
+- Blumrosen-Nisan-demand-2005, [[https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/demand.pdf][Microsoft-hosted manuscript]], title and
+  abstract opening, query 4, Lemma 4 and its appendix proof. Price
+  perturbations can be rolled back. Here menus persist. The two related
+  Crossref title hits 10.1145/1064009.1064013 and 10.1137/050641181
+  were metadata only. No transfer of numbering to a journal version.
+  e60e630ba0c08856376c18e2177c337a281d9aeb0882140c6febf57a46ccf64a
+- arXiv:2201.05440 v2, Wang, Gabrys and Vardy, min-plus notation,
+  Definitions 2–3 and Theorem 8 with opening of proof. Distinct offsets
+  code a location. Their sparse input and row count differ from our
+  monotone tables and number of lists.
+  feec0e747c7c78fc46e132ab7a70f067825bbf8aca02ac61c5c529bc8783ee75
+
+** Other leads
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-6459e21136e8
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+Abstract/metadata only for each link here, from indexed web excerpts.
+No inference about text outside those excerpts.
+- [[https://www.iaorifors.com/paper/41414][Learning monotone Boolean functions]] measures average membership cost.
+- [[https://www.math.tugraz.at/fosp/pdfs/tugraz_0106.pdf#page=2][Oracle-guided search in sorted matrices]] looks for a target.
+- [[https://www.sciencedirect.com/science/article/pii/S1572528613000066][Inverse knapsack]], also [[https://www.researchgate.net/publication/257658046_The_inverse_01-knapsack_problem_Theory_algorithms_and_computational_experiments][indexed copy]], changes profits for a given packing.
+- [[https://www.cs.cmu.edu/~ninamf/papers/revealed-pref-optimal.pdf#page=4][Revealed preferences]] observes a bundle. [[https://sigecom.org/proceedings25.html][Learning Optimal Posted Prices]]
+  targets revenue. [[https://research.tue.nl/en/publications/learning-consumer-tastes-through-dynamic-assortments/][Dynamic assortments]] concern Bayesian learning.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-6458f4dcc2a9
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+Web search. Counts include duplicates. No graph closure, MathSciNet,
+Scholar or new zbMATH coverage. The earlier C1656/C1663 gaps remain.
+No absence inference from an empty search. In particular the first
+screen is a sample of returned headings and is weak evidence about
+choice rules. A full comparison would follow price perturbation and
+restricted adaptive query models forward, including finite alphabets.
+
+** Main pass
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-645740512270
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+Five displayed title or excerpt leads per medium response, 30 total,
+first 96 characters. Selected prefix covers and extremum measurements
+for source checks. Crossref title lookup for the auction manuscript
+returned two metadata records as above.
+: "index selection" "chain cover" prefix permutations automatic indexes Datalog minimum indexes Subotic 2018
+: "knapsack" "prefixes" reoptimization nested lists unknown capacity identification optimal values query incremental
+: "identifying" monotone functions "chains" "membership queries" learning monotone function chain selection optimal
+: "max-plus" binary vector identification measurements tropical group testing integer precision
+: "tropical group testing" adaptive nonadaptive weights exact decoding maximum queries min plus
+: "prefix" nested group testing chains tests identifying subsets nonadaptive nested designs
+
+** Price and inverse problems
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-6456a362496d
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+First six snippets per nonempty short response, 48 with repeats.
+Criterion was recovering an unknown valuation or profit, feedback,
+prefix constraints and cost. Query seven returned no hits.
+: learning combinatorial valuations demand queries value queries exact learning ascending prices hidden valuation
+: inverse knapsack learning unknown profits from optimal values queries knapsack inverse optimization
+: revealed preferences learning utility functions posted prices demand queries value purchases utility
+: learning preferences dynamic assortment choice nested assortments optimal value function menu identification
+: "indirect utility" "queries" learning valuation demand queries profit oracle combinatorial auctions
+: "profit queries" "demand queries" learning valuations query complexity prices
+: site:microsoft.com "demand.pdf" "On the Computational Power" indirect-utility Nisan Segal
+: "indirect utility queries" learning "valuation" combinatorial auctions query complexity
+: site:microsoft.com/en-us/research/wp-content/uploads/2005/01/demand.pdf Nisan queries
+
+** Adaptive reconstruction and precision
+:PROPERTIES:
+:ID: org:01a27bfa-66d7-76c7-9e57-64556f4f7906
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+Short responses. Displayed URL headings and excerpt leads (54 characters),
+selected excerpts expanded. Manual filter for exact reconstruction of
+ordered predicates, extremum measurements, precision and price simulation.
+Counts precede queries. Zero means an explicit empty response.
+: 15 "monotone Boolean functions" "product of chains" identification queries adaptive learning poset grid
+: 18 "monotone" "sorted matrix" learning boundary adaptive queries binary monotone matrix search staircase identifying all entries
+: 15 "learning" "monotone Boolean functions" "group testing" adaptive generalized membership queries lattice identification ideals
+: 18 "quantitative group testing" "max" semi quantitative tropical tests delay design precision measurements
+: 11 "weighted" group testing identifying defective items exact real measurements arbitrary weights precision coin weighing binary
+: 16 valuations "profit queries" learning unknown valuation prices menu demand queries utility exact optimization indirect utility
+: 19 "inverse knapsack" unknown values learning optimal profit queries multiple choice knapsack budget identification optimal value only
+: 18 "revealed preference" learning valuations set prices precision "tie" queries utility maximizing bundles exact learning
+: 20 "learning monotone" "membership queries" partially ordered sets poset exact learning many valued functions Hansel
+: 19 "learning" "monotone" "membership queries" product of chains identification monotone discrete functions posets adaptive reconstruction Hansel
+: 18 "max" "tropical group testing" exact integer delays number of tests semiquantitative Wang Gabrys Roth
+: 7 "max-plus" "group testing" measurement adaptive maxima pooled quantitative measurements max-sensing
+: 4 "indirect utility queries" "learning" valuation demand utility oracle active learning valuations auctions menu
+: 8 "indirect-utility query" "demand query" simulate prices perturbation one utility query ties Nisan Blumrosen
+: 18 "Tropical Group Testing" "delay" number of tests adaptive unbounded shift delays Wang
+: 5 "learning monotone" "multivalued" "Hansel" chains queries monotone functions multivalued domain
+: 0 "one indirect utility query" simulate demand query "perturb" prices valuations "one query" demand
+: 7 "indirect utility queries" "bits" "demand query" price perturbation tie-breaking exact utility single query choosing prices bundle
