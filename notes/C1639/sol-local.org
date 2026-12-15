@@ -1,0 +1,149 @@
+#+title: C1639 · A denominator-free spherical identity at the tame auxiliary prime
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27a2d-e63d-77e5-ac7a-7735c4cdae67
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Yes. The central period is H-invariant. Three minuscule Hecke
+operators compute the requested sum *exactly*. No assertion about
+the integrality of every Shalika value or continuation of an
+infinite sum modulo a prime is needed.
+
+Write q=r, π=r, K=GL₆(Z_r), K₃=GL₃(Z_r), H=GL₃×GL₃.
+Use right translation R(g)W(x)=W(xg), and u(X) upper block
+unipotent. Let α be the six Satake roots in
+\(L(s)=\prod_i(1-\alpha_i q^{-s})^{-1}\). The unramified
+Shalika multiplier is 1 and the additive character has conductor
+zero. Normalize the spherical vector by W(1)=1. Put
+\[
+  \Lambda(W')=\left.\frac{1}{L(s)}
+  \int_{\mathrm{GL}_3(\mathbf Q_r)}
+     W'(\mathrm{diag}(h,I))|\det h|^{s-1/2}\,dh
+     \right|_{s=1/2},
+\]
+with K₃ of volume one, using continuation. See
+[[https://arxiv.org/pdf/1802.10064#page=16][arXiv:1802.10064, (48) and Prop. 3.3, pp. 16–17]]
+for holomorphy of the quotient and Λ(W)=1. Under R(diag(a,d))
+the integral is multiplied by
+\(|\det d/\det a|^{s-1/2}\), by pulling diag(d,d) out on the
+left and using the variable \(d^{-1}ha\). Thus Λ is H-invariant.
+The rest of the calculation applies to *any* such normalized
+H-functional. Neither a refinement nor regularity of the roots
+enters.
+
+* The exact local calculation
+:PROPERTIES:
+:ID: org:01a27a2d-e63d-77e5-ac7a-77341a099e5b
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+For k from 0 to 3 let
+\[
+ C_k=|\mathrm{GL}_k(\mathbf F_q)|\,
+       \Lambda(R(u(A_k/\pi))W),
+\]
+where the reduction of the integral matrix A_k has rank k.
+This is independent of lifts by K-invariance and depends only on
+rank by conjugating with diag(K₃,K₃). Use |GL₀|=1. Then C₀=1
+and C₃ is precisely the functional of the entire requested sum.
+
+Let T_i be the characteristic function of the K-double coset
+with i diagonal π's and 6−i ones, with vol(K)=1. Its eigenvalue is
+\(\lambda_i=q^{i(6-i)/2}e_i(\alpha)\), where e_i denotes an
+elementary symmetric polynomial. Indeed in normalized upper
+triangular induction the pivot set J of the π's has
+\(q^{\#\{a<b:a\in J,b\notin J\}}\) representatives, from
+the free upper entries. Multiplication by the square root of the
+Borel modulus leaves exactly the stated common power of q.
+
+The right cosets gK correspond to lattices between π times the
+standard lattice and that lattice, of codimension i on reduction.
+Write the reduced ambient space as V⊕U, both of dimension three.
+For a subspace let its intersection with V have codimension j
+in V and its projection to U have codimension e in U. Thus j+e=i.
+After H-integral changes of basis a lattice representative has
+the form
+\[
+  \begin{pmatrix}a&X\\0&d\end{pmatrix}
+  =\mathrm{diag}(a,d)\,u(X/\pi),\qquad
+  a=\mathrm{diag}(\pi I_j,I_{3-j}),\quad
+  d=\mathrm{diag}(I_{3-e},\pi I_e),
+\]
+with X supported in the first j rows and first 3−e columns.
+Its reduction is the arbitrary graph map from the projection
+to V modulo the intersection. The left diagonal drops out of Λ.
+
+Write [m,k] for a Gaussian binomial over the residue field.
+The choices of intersection and projection number [3,j][3,e].
+The maps of rank k number [j,k][3−e,k]|GL_k| by choosing the
+image, kernel and induced isomorphism. Applying Λ to T_i W gives
+\[
+  \lambda_i=\sum_{j+e=i}[3,j][3,e]
+       \sum_{k=0}^{\min(j,3-e)}[j,k][3-e,k]C_k.
+\]
+In particular with g=q²+q+1 and h=q+1,
+\[
+\begin{aligned}
+ \lambda_1 &= 2g+g^2 C_1,\\
+ \lambda_2 &= 2g+g^2+2g^2h C_1+g^2 C_2,\\
+ \lambda_3 &= 2+2g^2+g^2(2+h^2)C_1+2g^2 C_2+C_3 .
+\end{aligned}
+\]
+Eliminate g²C₁ and g²C₂ without dividing to obtain
+\[
+ \boxed{C_3=\lambda_3-2\lambda_2+2\lambda_1-2
+                   -(q-1)^2(\lambda_1-2g).}
+\]
+
+* Reduction
+:PROPERTIES:
+:ID: org:01a27a2d-e63d-77e5-ac7a-773309d36e65
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Fix a place over b away from r with integral α_i and q≡1.
+Write δ for the reduction of the chosen square root of q.
+Then δ²=1, without needing δ=1. By symplectic reciprocity
+\(e_{6-i}(\alpha)=e_i(\alpha)\). Consequently
+\[
+ C_3\equiv \delta e_3-2e_2+2\delta e_1-2
+      =-\prod_i(1-\delta\alpha_i)
+      \equiv -q^3 L(1/2)^{-1}.
+\]
+This proves integrality and the desired unit assertion when
+the inverse Euler factor is a unit. The identity even works for
+reduction modulo an ideal containing q−1 with integral roots.
+In particular no division by |GL₃| in the coefficient ring is
+legitimate or needed.
+
+* Independent check for a conductor-one twist
+:PROPERTIES:
+:ID: org:01a27a2d-e63d-77e5-ac7a-773250ec65f2
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+For a nontrivial residue character χ in the integrand of (48)
+weight the translates by χ(det A). The integral for one translate
+is supported on integral h, since W(diag(h,I)) is unchanged by
+right translation by u(Y) for all integral Y, which on the left
+introduces the factor ψ(tr(hY)). The translate itself contributes
+ψ(tr(hA)/π). A singular reduction of h contributes zero after
+averaging on the left by K₃. Indeed its image in the residue
+space has a pointwise stabilizer with arbitrary determinant.
+This averaging is valid in absolute convergence, then by
+continuation. On K₃ the spherical value is 1. Summing with the
+stated weights cancels the Haar denominator |GL₃|, yielding
+\[
+ \sum_{D\in\mathrm{GL}_3(\mathbf F_q)}
+       \chi(\det D)\bar\psi(\mathrm{tr}D)
+     =q^3\left(\sum_{x\ne0}\chi(x)\bar\psi(x)\right)^3,
+ \qquad \bar\psi(x)=\psi(\widetilde x/\pi).
+\]
+Average over left upper unitriangular matrices. Only upper
+triangular D survive, giving the formula immediately. For χ of
+b-power order this reduces to −q³. The normalized *untwisted*
+answer has the extra inverse Euler factor computed above.
+This local calculation alone gives no integral global period
+comparison between the twists.

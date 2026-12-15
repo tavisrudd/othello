@@ -1,0 +1,424 @@
+#+title: C1639 · A tame congruence to remove the totally real companions
+
+* Output and limits
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a647bc2133bb
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+This is a proof candidate for independent checking. It uses the
+Friedberg–Jacquet integral, compactly supported cohomological periods
+and Sun's archimedean nonvanishing, together with the explicit local
+argument below. It requires only the central critical point. It does
+not apply a p-adic nonvanishing theorem or assume a nonzero p-adic
+measure. Neither a claim of priority nor an external referee review
+is intended.
+
+Fix a non-CM rational elliptic curve E and a finite list of quadratic
+Dirichlet characters κ, possibly including 1. Let Π be the unitary
+symmetric fifth and write Πκ for its twist. Assume the usual cuspidal
+symmetric-power automorphy, local compatibility and Serre open image.
+Suppose all values L(1/2,Πκ) on this list are nonzero. Fix a rational
+coefficient prime ℓ.
+
+For every sufficiently large prime b there are infinitely many primes
+r ≡ 1 mod b such that ℓ is a bth power mod r and
+\[
+                 L(1/2,\Pi_\kappa\otimes\theta)\ne0
+\]
+for every κ on the list and every character θ of order b modulo r.
+The prime r may also split completely in any prescribed finite
+solvable Galois extension. One may omit any fixed finite set. Here b
+and r are auxiliary primes, distinct from ℓ and the unitary raising
+prime. The threshold for b depends on the original list.
+
+Consequently if the reduced implication can be used on the fields
+described at the end, a nonzero rational Selmer class forces
+\[
+ L(1/2,\Pi)L(1/2,\Pi\chi_K)=0
+\]
+for each allowed imaginary quadratic K separately. Only proper raised
+Shimura varieties with real degree >1 are used. This does not isolate
+the rational factor unconditionally. It reduces the nonvanishing
+input to a single imaginary quadratic companion.
+
+* Fixed period and integral cycles
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a646671b91ac
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Use [[https://arxiv.org/pdf/1802.10064v4][Dimitrov–Januszewski–Raghuram]] (DJR, cached text of 30 pages,
+SHA-256 d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5).
+The input locators are §§2.1–2.2, Proposition 3.3, Theorem 4.1,
+Proposition 4.3, (57)–(58), the proof of Proposition 4.6 and (76).
+I read the corresponding statements and the period comparison. The
+Friedberg–Jacquet, Jacquet–Shalika and Sun theorems used there are
+imports. DJR's Theorem A has additional hypotheses and is not used.
+
+Work first with one Πκ. It has trivial central character and trivial
+cohomological coefficient (archimedean exponents ±1,±3,±5 in angular
+notation). It has an untwisted Shalika model. Indeed on the good
+Euler factors the exterior square is 1 ⊕ Sym⁴ ⊕ Sym⁸ in unitary
+normalization by the SL₂ identity, unchanged by κ. The two nontrivial
+cuspidal factors are finite nonzero at 1 by standard GL nonvanishing,
+so the partial exterior square has a pole. Apply DJR 4.1 with η=1.
+Fix the standard additive character of conductor zero at finite primes.
+
+Put G=GL₆, H=GL₃×GL₃ block diagonal, Z the scalar center of G. Fix
+a finite pure vector, spherical normalized at every good place,
+and with local unramified-twist zetas equal to the L-factor at bad
+places for trivial twist, using DJR 3.3 over Q. Choose a neat product
+level C fixing the vector. Take the top-degree cuspidal class Ω in
+degree 11 with real component sign +, using DJR (57)–(58). The
+normalized contraction of its real factor with the oriented H-volume
+has nonzero archimedean integral at s=1/2 by DJR (76). The real factor
+is a finite linear combination as in the calculation leading to (72).
+Thus the H-period at trivial character is nonzero by DJR 4.3.
+
+Here are the level and volume details needed beyond a complex
+period identity. Put
+\[
+ X_C=G(\mathbf Q)\backslash G(\mathbf A)/
+                   (C\,\mathrm{SO}(6)\mathbf R_{>0}).
+\]
+For finite x define L_x=H(A_f)∩xCx⁻¹ and
+\[
+ Y_x=H(\mathbf Q)\backslash H(\mathbf A)/
+ (L_x\,(\mathrm{SO}(3)^2\mathbf R_{>0})).
+\]
+The positive center is common. The map j_x sends h to hx and is
+proper, by the closed reductive block embedding as in DJR §2.2.1,
+or by passage to finite levels from x=1 and the Hecke translation.
+Orient each component by the invariant real volume. For even finite
+order θ trivial on det₁/det₂ of L_x, weight each component by
+θ(det h₁/det h₂) and integrate j_x^*Ω. Denote this sum P(x,θ).
+It is the pairing of the same class in H_c^11(X_C,C) with integral
+Borel–Moore fundamental classes pushed to X_C, weighted by roots of
+unity. This is the compact-support evaluation of DJR (58) and the
+proof of 4.6. Equivalently rapid decay of a cuspidal form and its
+derivatives gives its relative class by extension by zero at the
+Borel–Serre boundary. The translated block maps respect this
+evaluation. No averaging of the fundamental classes occurs.
+
+With fixed Haar measures the value is a nonzero fixed multiple of
+the adelic integral Ψ in DJR 4.3 at s=1/2 for the right translate
+by x, divided by vol(L_x). Indeed integrating over h before quotienting
+by L_x inserts exactly vol(L_x). Passing from Z(Q)R_{>0} to Z(A)
+has fixed volume since the integrand is invariant and the remaining
+idele class quotient is compact. The connected real compact groups
+also have fixed volume. No central index varies in this calculation.
+The parallel derivation in DJR before 4.7 normalizes particular
+parahoric levels. We use the literal stabilizer L_x throughout.
+
+For r outside the finite exceptions take x=x_r supported at r with
+upper right block r⁻¹I₃ and identity diagonal blocks. At r, conjugating
+diag(h₁,h₂) by x gives upper right block ±(h₁−h₂)/r. Thus L_x asks
+that h₁,h₂ be integral invertible and equal modulo r. The index in
+L_1 is |GL₃(F_r)|. Every θ modulo r of order b is even and defines
+the required weight. At trivial character we have exactly
+\[
+ P(x_r,1)=C_rP(1,1),\qquad
+ C_r=|\mathrm{GL}_3(\mathbf F_r)|
+ \frac{Z_r(1/2,\pi_r(x_r)W,1)}{L_r(1/2,\Pi_\kappa)} ,
+\]
+where W is spherical Shalika with W(1)=1, Z is (48), and vol(GL₃(O))=1.
+Further, P(x_r,θ)≠0 implies the desired twisted nonvanishing. All
+finite local zetas are multiples of the corresponding L-factors by
+functions holomorphic at the center (DJR 3.3), the infinite test is
+unchanged, and the product identity continues from the convergence
+region. Only finitely many local corrections occur for each θ.
+
+* A finite period lattice
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a64532d8cdb9
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+By finite generation of compactly supported integral cohomology
+write Ω as a finite complex combination of integral classes at C.
+All unweighted component evaluations at all x_r are therefore
+integer combinations of finitely many fixed complex numbers.
+On their Qbar-span choose a Qbar-linear map to Qbar carrying
+P(1,1) to 1. Call it f. The images of the fixed generators are
+integral at all places over all sufficiently large b. Use one
+extension of the b-adic valuation to Qbar. As θ has b-power order,
+\[
+              f(P(x_r,\theta))\equiv f(P(x_r,1))
+                 = C_r\pmod{\mathfrak m_b},
+\]
+once C_r is known algebraic. This uses reduction modulo the maximal
+ideal, not divisibility by b itself. There is no varying rational
+normalization of eigenclasses. A different map f for each original
+κ is harmless.
+
+* The local unit
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a6446ae303d6
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Write O=Z_r and w(g)=W(diag(g,I₃)) for g in GL₃(Q_r).
+It is bi-GL₃(O)-invariant by sphericality and the untwisted
+Shalika law. Right invariance under integral upper block unipotents
+forces g integral wherever w(g)≠0. Write X=r^(1/2−s), so the local
+integrand for trivial twist is w(g)X^{v_r(det g)}. We show that
+for each j=0,1,2,3 the part Z_j supported on matrices of rank j
+modulo r has Z_j/L_r polynomial in X with algebraic b-integral
+coefficients, for b>3 and r≡1 mod b.
+
+** Integral Cartan values
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a643b8a0b64d
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+For λ₁≥λ₂≥λ₃≥0 set a=diag(r^{λ_i}), m=Σλ_i. Evaluate
+the GL₆ spherical double coset of diag(a,I₃) on W at 1.
+The eigenvalue is algebraic b-integral by integral Satake after
+inverting r and adjoining its square root, since the elliptic
+Satake roots are b-units at a good prime r≠b. Right cosets are
+sublattices in O⁶ of quotient elementary divisors λ, represented by
+\[
+             \begin{pmatrix}A&C'\\0&D\end{pmatrix}
+\]
+using the intersection with the first summand and projection to
+the second. Their values are ψ(tr D⁻¹C')w(D⁻¹A). For D nonunit
+the determinant valuation in w drops to m−2v_r(det D), so induction
+applies, or the value is zero. For unimodular D take D=I₃.
+Then A has type λ and each of the three columns of C' is arbitrary
+modulo AO³. These terms sum to
+\[
+               r^{3m} N_\lambda w(a).
+\]
+Here N_λ is the number of sublattices of type λ in O³. The
+stabilizer in GL₃(O) imposes divisibility by
+r^{max(0,λ_i−λ_j)} on entry ij, giving index a power of r times
+the partial flag count with blocks of equal exponents. Modulo b
+this is the ordinary multinomial coefficient of 3 since r≡1,
+a unit. Thus w(a) is algebraic b-integral by induction from W(1)=1.
+The same N_λ is the volume of the Cartan shell for g.
+
+** Rationality and continuation
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a642e8d5799f
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Each Z_j has b-integral power-series coefficients by the preceding
+calculation. A rank indicator on M₃(F_r) is a finite linear
+combination of additive characters. Thus Z_j is a combination of
+zetas of upper block translates of W, so Z_j/L_r is holomorphic in
+s by DJR 3.3. That statement alone does not supply polynomiality.
+Here is a direct rationality check.
+
+Write a′=diag(a,I₃)=∏t_i^{d_i} with t_i=diag(rI_i,I_{6−i}),
+d_i=λ_i−λ_{i+1} and λ₄=0. Let v be the spherical vector and Λ
+the Shalika functional. In the unnormalized Jacquet module for
+the (i,6−i) standard parabolic, the central Levi element t_i
+satisfies a monic polynomial on the image of v, by admissibility
+of the Jacquet module and invariance under the maximal compact
+of the Levi. Lift this relation to
+\[
+ P_i(\pi(t_i))v=\sum_h(\pi(n_h)-1)v_h
+\]
+with finitely many n_h in that unipotent radical. Apply Λπ(a′).
+When d_i is sufficiently large, uniformly in all other d_j,
+a′n_h(a′)⁻¹ is arbitrarily close to 1. Its upper right block
+can be removed by the Shalika law with trivial additive character.
+Its diagonal blocks are (u,I₃), with u close to 1. Remove
+diag(u,u) on the left. The remaining diag(I₃,u⁻¹) commutes
+with a′ and fixes v_h. Thus the resulting right side vanishes.
+This proves eventual constant-coefficient recurrences separately
+in each d_i with a uniform threshold.
+
+For each pattern of zero and positive d_i the shell volume N_λ
+is constant times an exponential of a linear function of the d_i,
+by the divisibility formula above. Rank modulo r is fixed on the
+pattern. Multiplying the multivariate generating series by the
+reversed recurrence polynomials leaves bounded degree in every
+variable. Specializing the variables to the corresponding
+r-powers times X^i proves rationality. Since L_r⁻¹ is b-integral
+polynomial with constant coefficient one, Z_j/L_r is rational,
+regular at X=0 and holomorphic at all nonzero complex X. It is a
+polynomial whose coefficients are those of the b-integral series.
+
+** Finite Fourier sum
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a641b81388c6
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Right translation by x_r inserts ψ(tr(g)/r). Average by right
+GL₃(O) in the integral in its convergence half-plane. The index
+in C_r cancels the averaging denominator. At rank j the resulting
+multiplier is
+\[
+            S_j=\sum_{A\in\mathrm{GL}_3(\mathbf F_r)}
+                       \psi(\mathrm{tr}(gA)/r).
+\]
+For j<3 the subgroup scaling one complementary line to im(g mod r)
+and fixing the image pointwise acts freely by right multiplication
+on A. Indeed tr(gAB)=tr(BgA)=tr(gA) mod r as Bg=g mod r.
+Thus r−1 divides S_j in algebraic integers. For j=3 the sum is −r³. Indeed expand the invertibility
+indicator by Möbius inversion on ker A. Only the full subspace
+contributes against the nondegenerate trace character, with
+Möbius value (−1)³r^{3 choose 2}. Finally Z₃=1. Evaluation at
+X=1 now gives
+\[
+            C_r\equiv -r^3 L_r(1/2,\Pi_\kappa)^{-1}
+                 \pmod{\mathfrak m_b}.
+\]
+In particular C_r is algebraic. This calculation uses the actual
+cycle index even though b divides that index.
+
+* Prime choice and simultaneous conclusion
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a640e4a714ee
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Choose b>13 large enough for the finite period exclusions and
+surjectivity of E[b]. Adjoin μ_b and the bth root of ℓ to the
+prescribed solvable Galois field and the quadratic fields of the
+κ. The resulting Galois group is solvable. On its absolute Galois
+subgroup the elliptic image still contains SL₂(F_b) by perfectness.
+Choose an element there acting by diag(a,a⁻¹) for a generator a of
+F_b^×. Chebotarev gives infinitely many r, split in the prescribed
+field, with this residual class, outside the fixed exceptions.
+At such r the normalized L_r⁻¹ at 1/2 reduces to
+\[
+                   \prod_{i=0}^{5}(1-a^{5-2i})\ne0.
+\]
+Indeed divide each fifth-power elliptic root by r³ and use
+r≡1 mod b and κ(r)=1. Every θ of order b modulo r has θ(ℓ)=1.
+The finite period lattice now gives the assertion for the whole
+list. No density, conductor or uniformity estimate is required.
+
+* Conditional use for C1639
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a63fac826f68
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Let K be imaginary quadratic, split at ℓ, admitting the auxiliary
+characters and congruences below. For example take K=Q(√−t) with
+t>11 squarefree, t≡7 mod 8, prime to 3·7·11·ℓ and χ_K(ℓ)=1.
+Assume the fibre hypotheses of C1555, including the rational finite
+class, and the same imported statements on the new fields. Argue by
+contradiction from nonvanishing of the two rational central values
+for 1 and χ_K. Choose b and r as proved above, r split in K. For
+any θ of order b modulo r, let k be its fixed field in Q(μ_r)
+and F=kK. Then k is cyclic totally real of degree b, F/Q abelian,
+and ℓ splits completely in F. Solvable base change gives
+\[
+       L(1/2,\Pi_F)=\prod_{i=0}^{b-1}
+          L(1/2,\Pi\theta^i)L(1/2,\Pi\chi_K\theta^i)\ne0.
+\]
+Residual restriction to these abelian fields preserves SL₂ and
+absolute irreducibility. This also rules out an inducing self-twist
+in the cyclic base change steps by Clifford theory and compatibility.
+The rational class remains nonzero over F by corestriction.
+The reduced implication there contradicts this nonvanishing.
+
+This use requires a new application over F, not an inference from
+the proved biquadratic case alone. Here are the interfaces for review.
+
+- Hyperbolic descent. Labesse 5.1 allows every totally real degree
+  at least two. Use b archimedean pseudocoefficients, trivial
+  coefficient on the first group and the same gap two on the second.
+  Ordinary vanishing for the first group starts at 9b. Any
+  nondiscrete real constituent lowers the Vogan–Zuckerman bottom
+  degree below 9b. The auxiliary trace signs agree place by place.
+- Equal rank. Use positive definite targets at all b real places.
+  The global doubling argument supplies a coherent target under
+  nonvanishing. Do not impose split rank-six targets at every
+  finite place. For odd b the real determinant signs relative to
+  the hyperbolic form multiply to −1 and require finite product −1.
+  Leave the exceptional finite tests free as in period-inputs.org.
+  The raised change flips one finite and one real sign together.
+  For odd invariance the other b−1 real signatures are compact and
+  equal for both summands compared. Their contributions cancel
+  in the determinant ratio. No argument uses b even here.
+- Choose the splitting character on K by the Jacobi construction
+  of linear-descent.org and pull back along F/K. Restriction to
+  k is the quadratic character for F/k by norm compatibility.
+  Select q_* inert in K, 1 mod r to split in k, 1 mod 6, −1 mod 7,
+  with the endpoint elliptic matrix at ℓ. The first condition uses
+  a negative Jacobi symbol modulo t. The prime-to-ℓ conditions are
+  compatible by CRT, taking r outside the fixed bad set. The elliptic
+  determinant disjointness is the same as in endpoint.org.
+- Prescribe the local type at all b places over q_* using the same
+  transport from Q_{q_*}; one is selected for the affine test.
+  The common wild coordinate gives the simultaneous odd split test
+  by conjugation at those b places. The elliptic test is rational
+  and hence simultaneous. Neatness and residual regularity involve
+  each fixed-rank factor separately. The split auxiliary prime for
+  simplicity, and all spherical pairs at ℓ, can be prescribed as
+  finite lists. The additional ramified rational prime r goes into
+  the fixed exceptional set before choosing a moving prime.
+- Use the auxiliary CM line K, the scalar product group U×Res_K G_m,
+  and the CM type induced from K. At ℓ all completions are Q_ℓ,
+  so every rank pair is split hyperspecial. The generic split
+  tests have b blocks and the line, with the same ratios in each.
+  F is Galois, and a degree-one inert raising place over k has
+  the quadratic reflex completion. Choose the remaining b−1 local
+  levels hyperspecial there. The other compact real places guarantee
+  properness. The absolute dimension of the raised unitary domain
+  remains 5 or 6.
+- Keep the crystalline, integral model, concentration, comparison,
+  adjoint and reciprocity inputs of the C1555 dependency map for
+  this new datum. In particular this note does not verify them
+  in arbitrary degree. The open costs are per field, and all
+  choices preceding the moving prime are fixed when it is chosen.
+
+* A single existing companion
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a63eed64b99e
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+For the original ℓ and fields the cleanest K is already present.
+Take K=Q(√−33) for 176c2 and for the progression 607 mod 660.
+Take K=Q(√−2) for the second fibre at 89. Each splits at the
+stated coefficient. For K with discriminant D and units ±1,
+extend the Dirichlet character of K on (Z/|D|)× to a character
+on (O_K/|D|)×, possible by finite abelian character extension.
+On principal fractional ideals prime to D combine this character
+with the angular character of the generator. The minus signs
+cancel on −1. Extend over the ideal class group by taking roots
+in the circle, as in C1555 linear-descent.org. Restriction to
+rational ideles is χ_K by reciprocity on positive integers,
+the infinite sign and uniqueness. In particular conjugation
+inverts the character. Invert globally for the desired infinity
+type. No unramified test is needed at a prime of D.
+
+At the two fields respectively choose q_* ≡ 13 mod 924 or −1
+mod 168, hence inert in K, and add q_* ≡ 1 mod r. Prescribe
+the original endpoint class at ℓ. The second case retains
+the distinct wild generator of transfer-89.org. For 176c2
+one may also keep q_*=13 itself by forcing 13 a bth power
+mod r via a further solvable splitting condition. The reduced
+nonvanishing test now involves only the −33 or −2 squareclass
+respectively (fundamental discriminant −132 or −8).
+
+* Limits and independent review targets
+:PROPERTIES:
+:ID: org:01a27a2d-e631-727d-846a-a63d1eec68b6
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+The analytic lemma concerns tame order-b twists of fixed nonzero
+values. It does not supply an initial odd quadratic nonzero value.
+With L(1/2,Π) nonzero, the conditional conclusion is vanishing of
+every allowed imaginary quadratic twist, including every such twist
+in any further even-sign progression. Proving one exception would
+suffice. The nonzero trivial period, even finite characters and the
+fixed coefficient system are essential to the congruence proof.
+
+The highest-value checks are the exact index normalization of the
+translated cycle, including the compact-support realization of its
+period, the recurrence for local rank strata, and the freedom of
+finite Hermitian signs in odd degree. The auxiliary r never plays
+the role of a regulator coefficient or a moving prime. No new
+computational certificate is involved.

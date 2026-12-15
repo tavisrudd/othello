@@ -1,0 +1,228 @@
+#+title: C1639 · Simultaneous tame twists from one nonzero period
+#+date: 2026-12-15
+
+* Result with analytic inputs specified
+:PROPERTIES:
+:ID: org:01a27a2d-e48c-75be-9fe6-93ffece51397
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Let \(E/\mathbf Q\) be non-CM, \(\Pi\) the unitary symmetric
+fifth, and \(\mathcal K\) a finite list of quadratic characters,
+allowing the trivial one. Suppose
+\(L(1/2,\Pi\kappa)\ne0\) for every member. Grant symmetric
+power automorphy and compatibility, the Friedberg–Jacquet and
+cohomological period inputs below, and full image at sufficiently
+large primes. Fix a finite solvable Galois extension \(D/\mathbf Q\)
+and a finite list \(U\) of positive rational numbers.
+
+For every sufficiently large prime \(b\) and every \(j\ge1\)
+one can take infinitely many good primes \(r\) such that
+
+- \(r\) splits in \(D,\ r\equiv1\bmod b^j\), and each member
+  of \(U\) is a \(b^j\)-th power modulo \(r\).
+- For **any finite product** \(\theta\) of characters of
+  \(b\)-power order at distinct selected primes, each of order
+  dividing its assigned \(b^j\), one has
+  \[
+           L(1/2,\Pi\kappa\theta)\ne0
+                 \qquad(\kappa\in\mathcal K).
+  \]
+  One can mix different \(j\)'s for the same \(b\). The twists
+  are tame with squarefree conductor. No uniformity over the
+  original list of central values is asserted.
+
+For fixed \(b,j\) the usable set contains a Chebotarev set of
+positive prime density. The threshold on \(b\) is independent
+of \(j\), the number of new primes and their sizes. The
+congruence alone treats characters of odd prime-power order.
+It does not give the first imaginary quadratic nonzero value.
+
+* Short proof of the local identity
+:PROPERTIES:
+:ID: org:01a27a2d-e48c-75be-9fe6-93fee30fc096
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Use [[file:sol-local.org][Sol's lattice count]] in block size \(n\) instead of
+three. Let \(v\) be the spherical vector, and let \(\Lambda\)
+be **any** \(\mathrm{GL}_n\times\mathrm{GL}_n\)-invariant
+functional with \(\Lambda(v)=1\). One can take the global
+untwisted period divided by its value on the initial vector,
+freezing all places but \(r\). Thus the local step needs no
+choice of local zeta normalization. For the upper block
+unipotent \(u\) set
+\[
+ C_k=|\mathrm{GL}_k(\mathbf F_r)|\,
+        \Lambda(\pi(u(A_k/r))v)
+\]
+for any integral \(A_k\) of residue rank \(k\). Put
+\(C_0=1\). Integral block changes of basis preserve the
+functional and the vector, and changing the lift alters the
+right translate only by the spherical compact.
+
+Let \([a,i]_r\) denote the Gaussian binomial, zero off its
+range, and set \(J_m(X)=\sum_i[m,i]_r X^i\).
+The unnormalized minuscule eigenvalues \(\lambda_i\) satisfy
+the polynomial identity
+\[
+ \boxed{\displaystyle
+ \sum_{i=0}^{2n}\lambda_i X^i=
+ \sum_{k=0}^n D_k X^k J_{n-k}(X)^2,\qquad
+ D_k=[n,k]_r^2 C_k .}
+\]
+Indeed a codimension \(i\) subspace on reduction has
+intersection of codimension \(a\) in the first block and
+projection of codimension \(e\) in the second, \(a+e=i\).
+The graph map between the projection and the quotient of
+the first block has rank \(k\). For fixed flags there are
+\([a,k]_r[n-e,k]_r|\mathrm{GL}_k(\mathbf F_r)|\) such maps.
+The lattice representatives in the linked calculation send
+each to the same functional value. Multiplying by the two
+flag counts gives
+\([n,k]_r^2[n-k,a-k]_r[n-k,e]_r\) times \(C_k\),
+as required.
+
+The first \(n+1\) coefficients determine the \(D_k\) by a
+unitriangular system. They are integral wherever the
+\(\lambda_i\) are, even if a Gaussian binomial has bad
+reduction. At \(X=-1\), \(J_m(-1)\) is divisible by \(r-1\)
+for \(m>0\), by evaluating its integral polynomial in \(r\)
+at 1. Hence
+\[
+ C_n\equiv(-1)^n\sum_i(-1)^i\lambda_i
+                           \pmod{(r-1)^2}.
+\]
+Here \(D_n=C_n\). In particular modulo a place over \(b\)
+with \(r\equiv1\bmod b\), the spherical formula
+\(\lambda_i=r^{i(2n-i)/2}e_i(\alpha)\) gives
+\[
+ C_n\equiv(-1)^n\prod_i(1-\delta\alpha_i),\qquad
+ \delta=\overline{\sqrt r}=\overline{1/\sqrt r}.
+\]
+The equality uses \(i(2n-i)\equiv i\bmod2\).
+This proof never divides by a group order in the residue
+field. It specializes to the exact \(C_3\) polynomial in
+the linked calculation.
+
+* Global use of the identity
+:PROPERTIES:
+:ID: org:01a27a2d-e48c-75be-9fe6-93fda8c86744
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+Use [[file:shalika.org][Terra's fixed period and integral cycles]] through the
+finite period lattice. In the proof here replace the sections
+on Cartan values, rationality and finite Fourier sums by the
+preceding identity. The original alternative is retained for
+comparison. Original report hashes before Org stamps
+
+- Terra =30ab9cbda42458d9f4a648f152029ce91b3fa0e5e1a2b7936a186fda05b917f1=
+- Sol =ca0e2a4105ce7831714aa7d8505ca9cc322173deb5c33198465286fbc84dbda2=
+
+More explicitly use the following analytic inputs as in
+[[https://arxiv.org/pdf/1802.10064][Dimitrov–Januszewski–Raghuram]] (cached 30-page version,
+SHA-256 =d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5=).
+The locators here refer to that version. This is an application
+of selected statements, with the underlying theorems imported.
+
+1. For the untwisted Shalika model use 4.1 and the exterior
+   square decomposition in Terra's note. For every quadratic
+   twist the unitary determinant is trivial and the exterior
+   square is unchanged. Take the degree-eleven class in (57)–(58)
+   for trivial coefficients, with matching positive real sign.
+   The symmetric tangent space of each rank-three block
+   transforms by determinant to the fourth power under its
+   orthogonal group, so a reflection preserves orientation.
+   The common positive scalar line removed from the tangent
+   is trivial. Use (76) at \(j=0\) for nonvanishing on the
+   contracted top exterior component. By 3.3 one can take
+   the good finite vector spherical and choose nonzero local
+   tests at the other finite places. By 4.3 the initial
+   untwisted period is nonzero. For twists used here the
+   archimedean test does not change. Nonzero period implies
+   nonzero twisted value by 3.3 and 4.3, using holomorphy
+   of every finite correction at the center.
+2. Use the proper restriction and integral fundamental
+   classes of §§2.2.1 and 2.2.5, with the differential-form
+   evaluation in the proof of 4.6. Here the coefficient and
+   determinant powers are trivial. The proper block map
+   remains proper after finite level change and translation.
+   In detail first replace the ambient compact by the
+   intersection with its conjugate. Passage from a smaller
+   level is finite on both spaces. A lift of a proper map
+   along the finite target cover is proper by closedness
+   inside the preimage of a compact set. Then use the
+   translation isomorphism and finite projection. Retain
+   the cuspidal compact-support comparison with integration
+   of the rapidly decreasing representative, as in (58)
+   and the derivation of (72).
+3. Work on the connected-real-compact quotients with only
+   the common positive center removed at infinity. Use the
+   full intersection level at finite places. The volume
+   comparison is made before dividing by the center of
+   the adelic group. The remaining compact central quotient
+   has constant measure. Consequently the **index** multiplies
+   the translated Haar period on passing to the integral
+   cycle. At \(r\) the index is exactly
+   \(|\mathrm{GL}_3(\mathbf F_r)|\), since the two integral
+   blocks must coincide modulo \(r\). No further projection
+   by this index is made. At multiple primes take the product
+   of these indices.
+
+For a squarefree product \(R\) of selected primes let \(x_R\)
+have the indicated unipotent translate at each. Then
+\[
+           P(x_R,1)=P(1,1)\prod_{r\mid R} C_{3,r}.
+\]
+Indeed fix the translated data at all but the next place.
+The resulting untwisted adelic period remains invariant under
+the block group there by change of variables. Its starting
+value stays nonzero by induction, since each local scalar
+will be a unit. Applying the identity at that place proves
+the recursion. No factorization of global integral lattices
+is used.
+
+Write the fixed class as a finite complex combination of
+integral classes and apply the single \(\overline{\mathbf Q}\)-linear
+functional of Terra's proof sending \(P(1,1)\) to one.
+At almost every \(b\) the images of those finitely many
+coefficients are integral. Component weights of \(\theta\)
+reduce to one at every place over \(b\), since they have
+\(b\)-power order. This gives
+\[
+       f(P(x_R,\theta))\equiv\prod_{r\mid R} C_{3,r}
+                                   \pmod{\mathfrak m_b}.
+\]
+No algebraicity of a ratio of two unknown periods is required.
+
+* Supply of primes
+:PROPERTIES:
+:ID: org:01a27a2d-e48c-75be-9fe6-93fcbaf9a8d5
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+
+For large \(b>13\), adjoin to \(D\) the fields cut out by
+the original characters, the \(b^j\)-th roots of unity and
+\(b^j\)-th roots of \(U\). This finite extension is solvable
+and Galois. The elliptic residual image on its absolute
+subgroup contains \(\mathrm{SL}_2(\mathbf F_b)\), by
+perfectness and full image. Choose a lift there of
+\(\operatorname{diag}(a,a^{-1})\) for \(a\) primitive.
+Apply Chebotarev to the compositum with the division field.
+Avoid all fixed exceptions. The elliptic roots have product
+\(r\), and the normalized inverse Euler factor at the center
+uses degree-five monomials divided by \(r^3\). Thus the
+reduced product in the local formula is
+\(\prod_{i=0}^5(1-a^{5-2i})\ne0\) for every original twist.
+All selected scalars are units. The period congruence proves
+the assertion.
+
+One may choose disjoint sets of the new primes successively
+and take the compositum of the degree \(b^j\) subfields of
+their cyclotomic fields. Every finite subextension is totally
+real abelian, split at the prescribed unit primes, and has
+nonzero base-changed central value for every initial member
+by Artin factorization. Here include the unit primes among
+the finite exclusions. This construction does not use a
+second critical point or an ordinary refinement.
