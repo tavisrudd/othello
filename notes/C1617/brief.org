@@ -76,3 +76,17 @@ The workflow, template and five role files come from Tavis's
 `62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
 Their editorial stages complement `papers/style-guide.md`. Existing mandatory
 blocks and mathematical, evidence and release requirements remain in force.
+
+* Extension within the same question
+:PROPERTIES:
+:ID: org:01a2777e-d63a-73a0-a314-a3b45685b3f0
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+The first referee pass accepts 80e1b82b4. A C1603 comparison suggests
+tracking the conjugate of a single Pauli. Include a fixed Pauli target
+bound even without alignment, with the upper exponent capped at d.
+The theorem on freely chosen endpoints is its first scale. Replace
+the two-letter comparison by a six-letter comparison rather than add
+a second proof. Keep the exact aligned computation, including the
+distinction between a supremum and a maximum. This is the same
+stabilizer reader and approved update scope. Get new cold reports.
