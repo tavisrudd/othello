@@ -1,0 +1,212 @@
+#+title: strand-deletion-images · word bounds and comparison
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a277ca-d995-7058-b372-c1b0572722dd
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Checked [[file:words.org][words.org]] at e2bcf4376 against the coordinate and
+chain conventions of =papers/strand-deletion-images/integral.tex= and
+the graph and word construction in =selection.tex=. The length proof
+works. For the ordinary circuit model below, *every* reduced instance
+requires quadratic length, for arbitrary vertex order. The same
+method determines the order of the length for individually weighted
+bounded-degree graphs. The focused comparison has 0 sources read at
+full text, 3 partial reads and 1 metadata lead. It gives positive
+comparisons only. No novelty verdict or change to a ledger row.
+
+* Independent checks
+:PROPERTIES:
+:ID: org:01a277ca-d995-7058-b372-c1afdad06d74
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Use full unreduced matrices with n=2m and m≥6. On successive pairs
+the four-letter swap sends 1100 through 1210, 1221, 0121 to 0011.
+On 0011 the intermediate vectors are (0,-1,0,1), (0,-1,-1,0),
+(1,0,-1,0) and the output is 1100. All other pair vectors are fixed.
+Routing uses only this action. In reverse chronological order the
+middle factors of successive conjugates are P_{j+1} P_j^{-1}, so
+even a long run of skipped neighbours is charged only once.
+
+In basis (u,v) the plane matrix is ((2,-1),(-1,1)). Its two positive
+reciprocal eigenvalues give the claimed trace growth, with first
+digit bound coming from 1,3. Conjugating the mixed tensor by a
+plane power acts on u and fixes x. Products of two such mixed
+tensors land in Z N_x. All longer terms vanish. N_x annihilates
+E(y,v) on either side, and [E(y,v),E(x,u)] in the matrix algebra
+is +E(x,y). Thus the central error disappears in the group
+commutator with the claimed sign. Spares are needed for u to avoid
+both the centre and every summand of y. The three-group partition
+provides them, including at m=6. Purity is preserved by conjugation
+and products. The argument concerns equality of images.
+
+The unary counts fix word length and the interleavings have known
+lengths once the counts are decoded. The partial order on occurrences
+therefore certifies the entropy bound. The signed generator blocks
+have singular values 1+√2 and √2−1. Consequently *every* exterior
+power has operator norm ≤1+√2 per letter, uniformly in n and degree.
+
+* Every circuit output has a quadratic lower bound
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd2d4f54e247
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+In the ordinary acyclic Boolean circuit used by the reduction, give
+each gate and each constant a distinct output wire. A wire variable
+denotes one signal, with arbitrary fan-out. Let W count the signals.
+There are at most W gate and constant tests combined. A deterministic
+fan-in-two test has at most four satisfying local assignments. Hence
+2W ≤ m ≤ 2W+4W+1. The W wire tests contribute W to t=m−b and all
+other tests contribute nonnegatively. Thus k=2t≥2W.
+
+Among the 2W wire vertices, the only edges of J are the W within-test
+edges. Values at different wires have disjoint domains. Restrict the
+odd rows and even columns of the image to these 2W vertices. For
+any pair index j, pairing e_{2j} with z_i gives −δ_{ij}. The minor
+is therefore −2^k times the matching permutation matrix. Its absolute
+determinant is 2^{2Wk}, even though gate and output vertices can have
+edges to these wire vertices. Every lift has length at least
+2Wk/log₂(1+√2). Together with the upper bound this proves Θ(n²)
+for each circuit in this model, including unsatisfiable circuits
+and any padding by negations. No claim of optimality across other
+reductions or other alphabets is needed.
+
+* Locality and arbitrary even weights
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd2c97d418e3
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Give each edge e={i,j} its own nonzero even weight w_e in place of
+2^h. Let ℓ be minimum signed Artin length for the resulting matrix.
+For a cut after pair s, the block in the first 2s rows and last
+n−2s columns starts at zero. Under left multiplication only a letter
+of index 2s can change its rank, and that changes one row. The
+odd-row, even-column submatrix across the cut is the negative
+weighted crossing adjacency matrix C_s. Over Q this gives
+
+  ℓ ≥ ∑_{s=1}^{m−1} rank C_s.
+
+For any induced matching F, its crossing edges exhibit a permutation
+minor after restricting to their left and right endpoints. Summing
+over cuts gives ℓ ≥ ∑_{e in F}|i−j|. Taking all endpoints of F in the
+exterior argument gives ℓ ≥ 2∑_{e in F}log₂|w_e| / log₂(1+√2).
+The two estimates apply simultaneously to the same graph. For
+d=⌊m/2⌋ the matching i↔i+d (1≤i≤d) thus attains the worst-case
+order Θ(n²+nh) for *every* h≥1 with common weight 2^h. A spare
+unmatched vertex for odd m causes no problem.
+
+In fact for maximum degree Δ≥1 one has
+
+  ℓ = Θ_Δ( ∑_{e={i,j}} ( |i−j| + log₂|w_e| ) ).
+
+For the lower bound greedily colour edges so each class is an induced
+matching. A forbidden edge for ij has an endpoint in N(i) ∪ N(j),
+which includes i,j and meets at most 2Δ² edges including ij itself.
+Use ≤2Δ² colours and take the largest class by total displayed cost.
+For the upper bound move j beside i along the pair list, choose a
+consecutive four-pair window containing the two and route within it
+to place the two on its first and fourth pairs. The second and third
+are local spares. The single-edge multiplication proof now costs
+O(log₂|w_e|) inside this window, since the chain gap and pair
+distances there are bounded absolutely. Undo the routing, then
+multiply these pure words. No assumption on other edges at the
+spares is needed since the image of each finished word adds just
+one summand. This upper bound has an absolute constant.
+
+* Independent coefficients change the worst case
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd2bf7a35632
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+For all pairs independently choose w in {0,2,...,2(2^h−1)}, h≥1.
+The worst length is Θ(n²h). There are 2^{h binom(m,2)} distinct
+images. The commutation encoding in words.org gives the lower bound
+asymptotically. For h≤n use the h binary digits of w/2 as separate
+graphs and sum their costs O(n²h+nh²). For h>n the single-edge
+construction costs O(n³+n²h). Both are O(n²h) in their ranges.
+This explains where sharing a multiplier saves length.
+
+* Focused comparison and provenance
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd2abf02422e
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Web search on 2026-12-14 Pacific time. The following positives
+separate arithmetic compression, adjacent-letter constraints and
+the choice of representation. Inferences about transfer are mine.
+
+- T. Riley, [[https://arxiv.org/abs/math/0504091][Navigating in the Cayley graphs of SL_N(Z) and SL_N(F_p)]],
+  partial, arXiv:math/0504091 v1, introduction on Fibonacci expansion
+  and §2 Proposition 2.1 with start of proof. Cached PDF SHA-256
+  bc7a2340c956d441e693cfd36c596dd5bec11e62c13385f43e75f5eb48161be2.
+  Logarithmic length for elementary powers already has an explicit
+  construction with all elementary generators in SL_N(Z).
+- D. B. Cohen, [[https://arxiv.org/abs/1404.7412][The Dehn function of Sp(2n;Z)]], partial,
+  arXiv:1404.7412 v2, §4 opening through roadmap for §4.1.
+  Cached PDF SHA-256
+  35b2e122b4b23ba4b06cf628d45c92bcaa4c6ebb333977d32fc9b9263103bcd8.
+  The symplectic root shortcut objective O(log |x|) is explicit.
+  Passing from arbitrary symplectic generators to pure lifts by
+  signed adjacent letters requires controlling both the subgroup and
+  the dependence on n. Here the plane acts in a constant window
+  and the row is gathered just once per commutator input.
+- S. Kutin, D. P. Moulton and L. M. Smithline,
+  [[https://arxiv.org/abs/quant-ph/0701194][Computation at a distance]], partial, arXiv:quant-ph/0701194 v1,
+  Lemma 5.2 statement and rank step, Lemma 7.7 statement and proof
+  opening. Cached PDF SHA-256
+  9102909b41fff37e39f97bc3b395ba23fdeec663f724d4d43e76ad5653d04954.
+  The cut-rank method has a direct antecedent for binary adjacent
+  addition gates. A Burau letter mixes both directions at once.
+  Only the one-block bound above is transferred. Weighted induced
+  matchings also require the separate exterior-volume estimate.
+- A. G. Kalka, [[https://webdoc.sub.gwdg.de/ebook/dissts/Bochum/Kalka2007.pdf#page=59][Linear representations of braid groups and braid-based cryptography]],
+  abstract/metadata only, 2007 dissertation. Web search excerpts
+  of title page and start of chapter 3 identify a preimage problem
+  for the Laurent-polynomial representation. No PDF retrieved or
+  cached for this lead. Its bearing on specialization to −1 and
+  optimal lengths remains unchecked.
+
+** Scope of search
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd294c3b2013
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Verbatim web queries below, with result-block counts before
+deduplication. The comparison used the first three title/URL or
+excerpt leads in each of the first four lists, the chapter 3
+excerpt in the fifth and the title-page hit in the sixth. The last
+query screened all 13 result headings for a direct integral Burau
+word-length theorem. Selection criterion throughout was a constructive
+elementary-power bound, adjacent-gate rank obstruction, or Burau
+preimage algorithm. No citation graphs or negative priority claims.
+MathSciNet, zbMATH and Google Scholar NOT COVERED. Other versions
+and full treatment of the dissertation remain open.
+
+- 18 · Riley navigating Cayley graphs SLN integer short words Fibonacci
+- 10 · site:arxiv.org Cohen Dehn function symplectic group Sp
+- 19 · "Kutin" "Moulton" "Smithline" Linear operations nearest-neighbor arxiv
+- 20 · Burau representation at -1 algorithm lift integral symplectic matrix to braid word length
+- 18 · "Burau" "preimage braids" algorithm Kalka cryptographic group representation
+- 18 · Kalka "Linear representations of braid groups" Bochum doi thesis 2007 urn
+- 13 · "integral Burau" "word length" braid matrix diameter unipotent
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277ca-d994-7336-a73d-fd28b39b4caf
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+The wire minor settles whether incompressibility survives the
+reduction. The antipodal matching settles simultaneous attainment
+of both scales. Independent coefficients account for the extra
+factor in dense graphs. Exact minimum length and a sharp
+degree-dependent constant are outside the proof. Priority for the
+combined result remains open pending a broader review.
