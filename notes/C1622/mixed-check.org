@@ -1,0 +1,169 @@
+#+title: C1622 · Independent check of mixed words and a uniform estimate near the endpoint
+#+date: 2026-12-14
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a277d5-e2ad-7766-8380-3e5ba62d0326
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+I checked [[file:mixed.org][mixed.org]], [[file:quantile-check.org][the energy estimate]] and
+[[file:two.org][the examples]] at 7af6f9b47 against the interpolation in
+=papers/transversal-survival/relations.tex=. The joint theorem and the
+matched sharpness example pass. Use site supports throughout. In
+particular enlarge each block by taking the union of the completed
+site blocks meeting it, so that restriction of a site product is
+defined. The last-colour hypothesis must hold for *each* allowed J
+used on an edge. The case \(r=2\) is vacuous for positive cost,
+since cleaning P off the first class would put it on the last.
+
+* A uniform count and the endpoint
+:PROPERTIES:
+:ID: org:01a277d5-e2ad-7766-8380-3e5a1870235d
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Let \(p_*=2^{r-2}\), \(p_{\rm loc}=2^{s-1}\). Under the joint
+hypotheses there are fixed \(c,\kappa>0\) such that one vertex has
+at least
+\[
+ \left\lceil N\min\left\{p_{\rm loc}^{-1},
+                      (1-e^{-\kappa h})p_*^{-1}\right\}\right\rceil
+\]
+squared singular values at most \(e^{-ch}\). This works also for
+continuous product paths with singleton cost. At large h this gives
+the exact limiting count for arbitrary N if \(s\ge r\). For
+\(s\le r-1\) it gives the exact \(\lceil N/p_*\rceil\) whenever
+\(N<p_*e^{\kappa h}\), in particular eventually if \(\log N=o(h)\).
+Indeed N and \(p_*\) are powers of two. For \(N<p_*\) both ceilings
+are one. Otherwise \(N/p_*\) is integral.
+
+Suppose the count fails at every vertex and write \(\beta_h\) for
+the minimum above. There are strictly fewer than \(\beta_h N\) bad
+directions at each vertex. The energy estimate includes the endpoint
+\(1/p_{\rm loc}\), giving \(e(U)\le C_*ch\). Fix the interpolation
+constants \(\epsilon,\gamma>0\) for mixed leaves and take
+\(C_*c\le\epsilon\). Put \(a=e^{-ch/2}\). For a reference root with
+\(\|A(U)_-\|\le a^{p_*}/(2p_*)\), a reference word Y of length p
+in non-Pauli letters has
+\[
+             \|Y_+\|_f\ge \tfrac12 a^p\sqrt{1-p\beta_h}.
+\]
+Indeed each good letter condition pulled back through its suffix has
+codimension at most \(\beta_h N\), even for a singular suffix.
+Replacing all p letters by their even parts changes the word by at
+most \(p a^{p_*}/(2p_*)\). The replacement is even, so this bounds
+\(\|Y_-\|\) by contractivity of the odd projection.
+
+For \(p<p_*\) the square root is at least \(1/\sqrt2\). The only
+smaller factor can occur at \(p=p_*\), exactly once per branch,
+and is at least \(e^{-\kappa h/2}\). Thus the descending estimate
+for the changing root is
+\[
+ \|A(W)_-\|\le 2(2\sqrt2)^{r-2}
+   e^{\kappa h/2} a^{-(2p_*-1)}e^{-\gamma h}.
+\]
+Choose \(0<\kappa<2\gamma\) and decrease c until
+\((3p_*-1)c+\kappa<2\gamma\). At large h this is strictly below the
+reference hypothesis. Propagation starts at the identity and fails
+at P. The proof needs no bound on the number of edges.
+
+One can include all positive h for which the hypotheses hold. Keep
+the large-h cutoff fixed and decrease c further. At bounded h every
+letter and adjoint leaks in norm by at most
+\(\sqrt{\ell C_*ch}\) on code inputs, by the union bound on the
+completed tests and the block trace bound. Telescope the bounded
+word against the compression of its physical product, whose odd part
+vanishes by the last-colour hypothesis. This gives a leaf error
+tending uniformly to zero, while the factors in the descent stay
+bounded. For continuous paths the singular value at the asserted
+index, counted from the bottom, has a positive margin above a on a
+putative counterexample by compactness. A sufficiently fine singleton
+subdivision preserves that margin up to a factor two.
+
+* Checks on the local and global arguments
+:PROPERTIES:
+:ID: org:01a277d5-e2ad-7766-8380-3e59000bdaaf
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+1. For one enlarged test colour, different blocks are disjoint and
+   no generator meets two. Hence centralization of one Pauli per
+   block in a product forces individual centralization. This proves
+   the acceptance product identity. The product dominates \(A^*A\).
+   Min–max gives the required strict dimension bound on its high
+   spectral space G without identifying G with an input space of A.
+2. A Hermitian polynomial in the commuting logical tests on two
+   blocks lifts using only centralizing physical Pauli terms on their
+   union. Its normalized trace moments agree on the code and on the
+   local stabilizer space by the marginal formula and preservation.
+   For a lifted projection the squared defect of idempotence thus
+   has zero trace locally. This gives rank granularity \(2^{-2M}\)
+   even for the one-sided differences. A threshold projection E
+   satisfies \(\tau((I-G)(I-E))<\tau(GE)\). Two low-overlap
+   projections therefore coincide by granularity. Their common
+   intersection with G is nonzero even at the energy endpoint.
+3. Stabilizer averaging of local failure retains a positive
+   \(4^{-M}\) multiple of the original failure by the identity term.
+   The same moment argument transfers the logical threshold. For
+   cleaning, restriction of the global centralizer to B has
+   symplectic orthogonal exactly the stabilizers supported on B.
+   Retaining the generators meeting the piece being cleaned preserves
+   the correction there and acts trivially on the local code. Thus
+   every local logical Pauli remains available for the twirl.
+4. At depth \(s-1\) the strict codimension inequality still supplies
+   a good vector. In the original failure test the exterior factors
+   of the leaf cancel. After moving local stabilizers to the right,
+   each remaining Pauli on the last piece either anticommutes with
+   a generator inside the enlargement or is a global stabilizer up
+   to phase. This makes the original failure scalar locally.
+   On ascent, the same good adjoint vector works for *all* R because
+   the child estimate holds on the whole local code. Twirling then
+   bounds the normalized trace, and the local dimension bounds the
+   largest eigenvalue. This last factor is independent of N.
+5. Globally \(Z_{\rm phys}Y_{\rm phys}^*=WU^*\) at every depth.
+   Replace prefix projectors from the left, bounding the adjoint
+   of the approximated prefix on V. Degrees increasing to the right
+   give the low-count estimate \(Dw\sum_{i<j}k_i\). Each replacement
+   multiplies the prefix bound by at most one plus its interpolation
+   error. The untouched right suffix, including the physical product,
+   is contractive. The support charge is \(w\sum k_i\) extra sites.
+6. Right multiplication by \(R^*\) removes the trailing Pauli
+   in the odd child. Using R and QR up to phase separates
+   \(Z_- RY_+^*\) from \(Z_+ RY_-^*\). Taking adjoints and twirling
+   on a maximizing vector for \(Z_-^*\) gives precisely
+   \(\|Z_-\|\,\|Y_+\|_f\). No dimension or rank cost occurs at W.
+
+* Sharpness checks and mystery ledger
+:PROPERTIES:
+:ID: org:01a277d5-e2ad-7766-8380-3e58cfafc167
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Two large entries in different columns of one row, or different rows
+of one column, have product at most \(2^{-(L-1)}\) across one update.
+Strict thresholding and unique completion are essential. Truncation
+costs at most \(N2^{-(L-1)/2}\) in norm. On the constructed path the
+zero mask alone contributes \(Q^{-m}\) to the real part for every
+inactive message, after removal of a common phase. One other row
+separates that message from all others. The parity extension retains
+the original coordinates and adds linear checks, so it preserves the
+CSS description after the target Hadamards. A single parity Z per
+row realizes the target flip. Any factor reversing the witness must
+touch each row, giving \(h=L-1\).
+
+In the first model an uninterrupted share column carries the flip.
+The omitted colour per row in mixed.org avoids precisely this problem.
+Each colour misses at least \(\lfloor L/r\rfloor\) rows, more than
+\(1+\lfloor h/(3r)\rfloor\) eventually. Local pieces use at most
+one share per row on at most two rows, hence miss another row.
+With \(m=r-2\) the surviving path leaves exactly two losses possible,
+matching \(N/p_*=2\). This proves optimality of the fraction in the
+matched regime and makes no claim of an optimal decay exponent.
+
+The ej + tt check settles uniformity up to an exponentially small
+deficit and removes that deficit in the dimension ranges above.
+For \(s\le r-1\) and unrestricted N, the deepest reference word can
+have only a vanishing *guaranteed* fraction of good directions at
+the exact endpoint. The present twirl gives no uniform lower bound
+there. Neither a counterexample nor a general endpoint proof follows.
