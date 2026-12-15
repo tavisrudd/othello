@@ -203,3 +203,39 @@ claims need proofs. No priority claim. Calibration as above plus
 Martí-Farré, Padró and Vázquez Theorem 2 per audit-inverse.org L
 for connectedness and the support-to-matroid question. Keep unrelated
 realization and reliability programmes outside this note.
+
+* Visual guide to repair-prices
+:PROPERTIES:
+:ID: org:01a27a79-65da-769e-bda8-f8ece1b3eeea
+:ADDED: [2026-12-15 Tue 09:11]
+:END:
+15 December 2026. Tavis asked to add a visual proof or guide. This
+supersedes the earlier visual exclusion. Pin 3247c9bdc, expanded working
+note, local mirror 1fe0e59, GitHub repair-prices landing page HTTP 200.
+One guide for coding theorists deciding which observations suffice to
+recover dependencies and which can still miss field placement. Remember
+that a difference of two repair maps exposes a circuit. The universal
+table allows dimensions to vary. No inference of fixed-dimension
+completeness or general joint maximum. Use the manuscript for imported
+results. Use the template and calibration in visual-proof-design.md.
+
+** Plate plan
+:PROPERTIES:
+:ID: org:01a27a79-65da-769e-bda8-f8eb87dbd884
+:ADDED: [2026-12-15 Tue 09:11]
+:END:
+- Cover. Match two copies of four axes. Which information survives?
+- 1. Example 1.2. Swap two axes, keeping pairs. Read the intersection
+  drop. What can the coefficients restore?
+- 2. Lemma 2.1 and Proposition 2.3. Pivot twice along a binary path.
+  Subtract to expose a circuit. How far can the recovery go?
+- 3. Theorem 1.1 and Proposition 10.1. Close a set of observations
+  under arrows and compare two binary lists truncated at two.
+  Can prices fix what supports miss?
+- 4. Sections 4–6. Group the 63 points by subfield lines. Exclude
+  multipliers one at a time using the short repair lemma. What can
+  be learned when the list is known?
+- 5. Section 8. Count trials when adding a dual coordinate and apply
+  the optimal depth theorem. What changes if the list can move?
+- 6. Section 11. Transport bases and count the available target points.
+  The nine omissions split into eight and one even with every tag.
