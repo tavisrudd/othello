@@ -1,140 +1,106 @@
-"""Independent symbolic transfer for T_k(m,n): subsets of an m x n grid (origin included) in which
-every member has at most k strict predecessors. Built column by column, rows compressed."""
-import sys, time
-from itertools import product
+#!/usr/bin/env python3
+"""Exact generating functions for k-thin subsets of a grid. Needs SymPy.
+
+Solves the transfer system in the proof that G_k is rational. A state is the
+tuple of numbers of points, row by row from the bottom, among the lowest
+min(k+1, placed) points. Usage: transfer.py [largest k, default 3]
+"""
+import sys
+
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
-u, v, x, y, t = sp.symbols("u v x y t")
+u, v, x, y, z = sp.symbols("u v x y z")
 
 
 def steps(state, k):
-    """state = (counts of usable rows bottom-up, marks of the gaps g_0..g_r). Yields (new_rows, next_state)."""
-    c, g = state
-    r = len(c)
-    cum = [0]
-    for ci in c:
-        cum.append(cum[-1] + ci)
+    """All ways to add one nonempty column: pairs (rows inserted, next state)."""
     out = []
 
-    # walk positions bottom-up: gap 0, row 1, gap 1, ..., row r, gap r
-    def rec(pos, placed, rows, gaps, new):
-        # rows: list of counts built so far; gaps: list of marks built so far (len(gaps) == len(rows) + 1 after a gap)
-        if pos == 2 * r + 1:
+    def walk(i, below, placed, rows, new):
+        # i: next old row; below: old points in rows passed; placed: new points so far.
+        if below + placed <= k:                             # a new row in this gap
+            walk(i, below, placed + 1, rows + (1,), new + 1)
+        if i == len(state):
             if placed:
-                out.append((new, list(rows), list(gaps)))
+                out.append((new, trim(rows)))
             return
-        if pos % 2 == 0:                                   # gap i
-            i = pos // 2
-            if not g[i]:
-                rec(pos + 1, placed, rows, gaps + [0], new)
-                return
-            rec(pos + 1, placed, rows, gaps + [1], new)    # still to be used later
-            a = 1
-            while cum[i] + placed + a - 1 <= k:            # a new rows here, each holding one cell of this column
-                for marks in product((0, 1), repeat=a + 1):
-                    rws, gps = list(rows), list(gaps)
-                    for j in range(a):
-                        gps.append(marks[j])
-                        rws.append(1)
-                    gps.append(marks[a])
-                    rec(pos + 1, placed + a, rws, gps, new + a)
-                a += 1
-        else:                                              # row i
-            i = (pos + 1) // 2
-            rec(pos + 1, placed, rows + [c[i - 1]], gaps, new)
-            if cum[i] + placed <= k:
-                rec(pos + 1, placed + 1, rows + [c[i - 1] + 1], gaps, new)
+        c = state[i]
+        walk(i + 1, below + c, placed, rows + (c,), new)
+        if below + c + placed <= k:                         # a point in this old row
+            walk(i + 1, below + c, placed + 1, rows + (c + 1,), new)
 
-    rec(0, 0, [], [], 0)
-    res = []
-    for new, rows, gaps in out:
-        tot, keep = 0, 0
-        for ci in rows:
-            if tot + ci <= k:
-                tot += ci
-                keep += 1
-            else:
+    def trim(rows):
+        kept, left = [], k + 1
+        for c in rows:
+            if not left:
                 break
-        if any(gaps[keep + 1:]):
-            continue                                       # a promised row could never be inserted
-        res.append((new, (tuple(rows[:keep]), tuple(gaps[:keep + 1]))))
-    return res
+            kept.append(min(c, left))
+            left -= kept[-1]
+        return tuple(kept)
+
+    walk(0, 0, 0, (), 0)
+    return out
 
 
 def solve(k):
-    start = ((), (1,))
-    idx, todo, trans = {start: 0}, [start], {}
+    index, todo, trans = {(): 0}, [()], {}
     while todo:
         s = todo.pop()
         trans[s] = steps(s, k)
-        for _, nxt in trans[s]:
-            if nxt not in idx:
-                idx[nxt] = len(idx)
-                todo.append(nxt)
-    n = len(idx)
+        for _, t in trans[s]:
+            if t not in index:
+                index[t] = len(index)
+                todo.append(t)
+    n = len(index)
     K = sp.QQ.frac_field(u, v)
-    A = [[K.zero] * n for _ in range(n)]
-    b = [[K.zero] for _ in range(n)]
-    for s, i in idx.items():
-        A[i][i] = K.one
-        if not any(s[1]):
-            b[i][0] = K.one
-        for new, nxt in trans[s]:
-            A[i][idx[nxt]] -= K.convert(u * v ** new)
-    sol = DomainMatrix(A, (n, n), K).lu_solve(DomainMatrix(b, (n, 1), K))
-    F = 1 + sol.to_Matrix()[0, 0]                          # empty set + nonempty compressed sets
-    G = sp.cancel(sp.together(F.subs({u: x / (1 - x), v: y / (1 - y)}, simultaneous=True) / ((1 - x) * (1 - y))))
-    return n, sp.factor(F), G
+    A = [[K.one if i == j else K.zero for j in range(n)] for i in range(n)]
+    for s, ts in trans.items():
+        for new, t in ts:
+            A[index[s]][index[t]] -= K.convert(u * v**new)
+    ones = DomainMatrix([[K.one]] * n, (n, 1), K)
+    F = DomainMatrix(A, (n, n), K).lu_solve(ones).to_Matrix()[0, 0]
+    G = F.subs({u: x / (1 - x), v: y / (1 - y)}, simultaneous=True) / ((1 - x) * (1 - y))
+    num, den = sp.fraction(sp.cancel(sp.together(G)))
+    c = sp.Poly(den, x, y).coeff_monomial((0, 0))
+    return n, sp.expand(num / c), sp.expand(den / c)
+
+
+def series(num, den, size):
+    nm = dict(sp.Poly(num, x, y).terms())
+    dn = {m: c for m, c in sp.Poly(den, x, y).terms() if m != (0, 0)}
+    T = {}
+    for a in range(size + 1):
+        for b in range(size + 1):
+            T[a, b] = nm.get((a, b), 0) - sum(
+                c * T[a - i, b - j] for (i, j), c in dn.items() if i <= a and j <= b)
+    return T
 
 
 def brute(k, m, n):
     cells = [(i, j) for i in range(m) for j in range(n)]
-    below = [sum(1 << b for b, e in enumerate(cells) if e != c and e[0] <= c[0] and e[1] <= c[1]) for c in cells]
-    return sum(1 for M in range(1 << len(cells))
-               if all(bin(M & below[i]).count("1") <= k for i in range(len(cells)) if M >> i & 1))
+    low = [sum(1 << b for b, e in enumerate(cells) if e != c and e[0] <= c[0] and e[1] <= c[1])
+           for c in cells]
+    return sum(all(not A >> i & 1 or (A & low[i]).bit_count() <= k for i in range(m * n))
+               for A in range(1 << m * n))
 
 
-def series_coeffs(G, deg):
-    num, den = sp.fraction(G)
-    num, den = sp.Poly(num, x, y), sp.Poly(den, x, y)
-    c0 = den.coeff_monomial((0, 0))
-    co = {}
-    dn = {mon: cf for mon, cf in den.terms()}
-    nm = {mon: cf for mon, cf in num.terms()}
-    for a in range(deg + 1):
-        for b in range(deg + 1):
-            val = nm.get((a, b), 0) - sum(cf * co.get((a - i, b - j), 0) for (i, j), cf in dn.items()
-                                          if (i, j) != (0, 0) and i <= a and j <= b)
-            co[(a, b)] = sp.Rational(val, c0)
-    return co
-
-
-s_, p_ = 1 - x - y, x * y
-claimed = {0: (sp.Integer(1), s_), 1: (s_, s_ ** 2 + p_ * s_ - p_),
-           2: (s_ * (s_ ** 2 + p_ * s_ - 2 * p_), s_ ** 4 + p_ * s_ ** 3 - p_ * s_ ** 2 - p_ * s_ - p_ ** 2)}
-for k in range(int(sys.argv[1]) + 1):
-    t0 = time.time()
-    n, F, G = solve(k)
-    num, den = sp.fraction(G)
-    den = sp.expand(den)
-    lead = sp.Poly(den, x, y).coeff_monomial((0, 0))
-    num, den = sp.expand(num / lead), sp.expand(den / lead)
-    co = series_coeffs(num / den, 7)
-    lim = 4
-    ok = all(co[(a, b)] == brute(k, a, b) for a in range(lim + 1) for b in range(lim + 1) if a * b <= 16)
-    print(f"k={k}: {n} states, {time.time() - t0:.1f}s, series = exhaustive counts: {ok}; total degree of denominator",
-          sp.Poly(den, x, y).total_degree())
-    if k in claimed:
-        cn, cd = claimed[k]
-        print("   equals the stated rational function:", sp.simplify(num * cd - den * cn) == 0,
-              "; denominator identical:", sp.expand(den - cd) == 0 or sp.expand(den + cd) == 0)
-    else:
-        print("   denominator:", sp.factor(den))
-        print("   numerator:", sp.factor(num))
-    d1 = sp.Poly(sp.expand(den.subs({x: t, y: t})), t)
-    roots = sorted(r for r in (sp.N(z, 12) for z in d1.nroots(n=15)) if abs(sp.im(r)) < 1e-9 and sp.re(r) > 0)
-    allr = sorted((abs(sp.N(z, 12)) for z in d1.nroots(n=15)))
-    tk = sp.re(roots[0])
-    print(f"   least positive pole t_k = {tk}, least modulus of any root = {allr[0]}, c_k = {-2 * sp.log(tk, 2).evalf(10)}",
-          "; diagonal T_k(R,R), R=1..6:", [co[(a, a)] for a in range(1, 7)])
+if __name__ == "__main__":
+    s, t = 1 - x - y, x * y
+    stated = {0: s, 1: s**2 + s * t - t, 2: s**4 + s**3 * t - s**2 * t - s * t - t**2}
+    for k in range((int(sys.argv[1]) if len(sys.argv) > 1 else 3) + 1):
+        n, num, den = solve(k)
+        assert n == 2 ** (k + 1)
+        if k in stated:
+            assert sp.expand(den - stated[k]) == 0
+        T = series(num, den, 4)
+        assert all(T[a, b] == brute(k, a, b) for a in range(5) for b in range(5))
+        diag = sp.Poly(den.subs({x: z, y: z}, simultaneous=True), z)
+        numd = sp.Poly(num.subs({x: z, y: z}, simultaneous=True), z)
+        assert diag.gcd(numd).degree() == 0
+        root = min(sp.re(w) for w in diag.nroots(n=20) if abs(sp.im(w)) < 1e-12 and sp.re(w) > 0)
+        ck = -2 * sp.log(root, 2).evalf(12)
+        gap = (sp.pi * sp.sqrt(sp.Rational(k + 1, 3)) - ck * sp.log(2)).evalf(4)
+        print(f"k={k} states={n} denominator degree={sp.Poly(den, x, y).total_degree()} "
+              f"c_k={ck} gap={gap}")
+        print("  denominator:", den)

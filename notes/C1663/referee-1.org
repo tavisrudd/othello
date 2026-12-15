@@ -1,0 +1,426 @@
+#+TITLE: Referee report 1: Counting Grid Sets with Few Predecessors
+#+DATE: 2026-12-15
+
+- Manuscript: papers/edit-robust-summaries/main.tex (PDF main.pdf, nine pages), README.md, verification/
+- Commit judged: 823f3eae4d0715389c3b77f7c46b4f818491ce95 (paper directory clean at that commit)
+- Reader: cold, independent; nothing under notes/, no earlier review and no history was consulted
+- Line numbers refer to main.tex at that commit. Statement numbers are the rendered ones:
+  Theorem 1.1 =thm:sharp=, Theorem 1.2 =thm:one=, Theorem 1.3 =thm:scores=,
+  Theorem 1.4 =thm:sharpscores=, Proposition 2.1 =prop:states=, Proposition 4.1 =prop:upper=,
+  Theorem 6.1 =thm:fixed=.
+
+* First-impression notes (title, abstract, Sections 1 and 2 only)
+
+- Inferred reader :: An extremal/enumerative combinatorialist (forbidden subposets in the grid,
+  0-1 matrix pattern counts, plane partitions). A second reader from data-structure lower bounds
+  is addressed by the opening example and by Section 2, which converts the space question into a
+  count.
+- Question :: How many subsets of a grid have every member above at most k others (k-thin
+  sets), and, with scores, how many states must a static summary distinguish to answer all
+  dominance-maximum queries after k updates.
+- Main result :: (i) ln N_k(R,R) = (1+o(1)) pi R sqrt(k/3) for k -> infinity, k = o(R^2);
+  (ii) an explicit single-sum formula and growth rate for k = 1; (iii) for scores 0..S in
+  dimension d, log of the number of classes is Theta_d(n^d log(1 + S (k+1)^{1/d} / n)) uniformly;
+  (iv) in the plane, (1+o(1)) c_k S R when S sqrt(k+1) = o(R).
+- Mechanism :: A band of depth about k^{1/d} under an antichain; in the plane the optimal density
+  at depth z is the Fermi-type profile 1/(1+e^{mu z}), as for partitions into distinct parts, and
+  the upper bound shows a crooked boundary path does not beat a straight one through positive
+  semidefiniteness of a quadratic form. Proposition 2.1 identifies classes with k-thin functions
+  (visible parts) and with top tables.
+- Boundaries :: Sharp constant only for d = 2, only for k -> infinity with k = o(R^2), and with
+  scores only when S sqrt(k+1) = o(R). Order of growth, not constants, for d >= 3. Space bounds
+  are counts of states (information-theoretic), with no claim about query or update time. No
+  explicit novelty sentence; the related-work paragraph says the S = 1, d = 2 upper bound of
+  Theorem 1.3 is close to known ideas.
+- What I expected the body to deliver :: a short direct proof of Theorem 1.3, a weighted-count or
+  entropy upper bound matching a random construction for Theorem 1.1, and a transfer-matrix
+  section. The body does deliver these. After two sections I did not know where Theorem 1.4 would
+  be proved, and the body does not make that easy to find (see major comment 3).
+
+* Summary and contribution
+
+The paper studies k-thin subsets of [n]^d: sets in which every member has at most k predecessors
+in the componentwise order. Proposition 2.1 shows that these (and their scored versions) are
+exactly the states that a summary must distinguish to answer every dominance query after any k
+updates. Four results follow.
+
+1. Theorem 1.3: the logarithm of the number of states is Theta_d(n^d log(1 + S(k+1)^{1/d}/n)),
+   uniformly in n, S and 0 <= k < n^d. Lower bound by diagonal bands of width about (k+1)^{1/d};
+   upper bound by a multi-scale encoding in which, along a diagonal line of blocks, at most k
+   occupied cubes lie below the top occupied block.
+2. Theorem 1.1 and Proposition 4.1: in the plane ln N_k(R,R) <= pi R sqrt((k+1)/3) + (9/4) R ln 2
+   + C(k+1) for all k, R, and this is asymptotically sharp for k -> infinity, k = o(R^2). The
+   upper bound weights each set by exp(-alpha * (number of members below each boundary vertex)),
+   reducing to a sum over hook lengths, and controls the dependence on the boundary path by the
+   positive semidefiniteness of the Toeplitz matrix (f(alpha |i-j|)). The lower bound is a random
+   set with density 1/(1+e^{mu z}) at depth z, checked by Bernstein's inequality on blocks of side
+   about k^{3/4}.
+3. Theorem 1.2: N_1(m,n) as a single sum of products of two binomials, via a decomposition into
+   stars, with growth rate rho^{-2R} R^{-1/2}.
+4. Theorem 6.1 and Theorem 1.4: rationality of the bivariate series for fixed k, existence of
+   c_k, and log_2 C_{k,S}(R) = (1+o(1)) c_k S R when S sqrt(k+1) = o(R).
+
+The argument I found most worth reading is Proposition 4.1: the hook-length reformulation and the
+positive-semidefinite step are short, exact, and give a clean non-asymptotic bound.
+
+* Significance and scope
+
+The results are a coherent and complete treatment of a natural counting problem at the
+intersection of forbidden-subposet problems in the grid and pattern-avoiding 0-1 matrices, and
+the data-structure reading gives them a second audience. The uniform Theta in Theorem 1.3 and the
+constant pi/sqrt(3) in Theorem 1.1 are the substantive contributions; Theorem 1.2 and Theorem 6.1
+are pleasant but more routine. The scope is stated accurately: no constant for d >= 3, and no
+answer when S sqrt(k+1) is comparable to R. The length is right for the content. I did not check
+whether the results are known, as instructed; the account of the literature needs support in two
+places (major comment 4).
+
+* Correctness
+
+I re-derived every proof. I found no mathematical error and no false statement. The gaps listed
+below are of exposition or of unstated uniformity; each has a short fix.
+
+** Proposition 2.1 (states) — correct
+
+Checked: the observation (2.1), both directions between visible part and top table (including
+the inclusion-exclusion over a - sum_{i in I} e_i in dimension d), equal visible parts imply
+equivalence (including answer 0, by symmetry), and the distinguishing update sequence. Verified
+by brute force straight from the definition of k-equivalence (see Computation checks).
+
+Wording gaps, with fixes:
+- Lines 193-196. "the visible part determines and is determined by the sets M_t once we show that
+  v determines them" reads as circular. What is proved at this point is only that the M_t
+  determine v. Fix: "Hence v(a) is the largest t with a in M_t, or 0 if there is none, so the sets
+  M_t determine v. The converse is proved below, through the top table." A reader will otherwise
+  assume M_t = {v >= t}, which is false: on a chain of k+2 cells with score 1 on the lowest k+1
+  and score 2 on the top one, the top cell lies in M_2 but not in M_1. One clause saying so would
+  prevent the misreading (it matters again at line 553).
+- Line 217. "If an updated cell attains it" should read "If an updated cell at or below b attains
+  it".
+- Lines 219-221. The count is left implicit. Add: "At most k cells were updated, so a has at most
+  k predecessors with score at least x."
+- Lines 100-104. The model is implicit: the summary is a function of the initial score function
+  alone, the updates are then shown to the query procedure, and only the number of states is
+  counted. One sentence would settle this for the data-structure reader, who will otherwise ask
+  whether the summary is maintained under updates and whether "space" includes the update log.
+
+** Theorem 1.3 (order of growth) — correct, uniformly as claimed
+
+Lower bound checked: m = floor((k+1)^{1/d}) lies in [1, n]; a cell has at most m^d - 1 <= k
+predecessors in its band; L <= (d+1) n / m; both score regimes; the comparison with
+log_2(1 + S/L). Edge cases n = 1 (then k = 0, L = 1), S = 1, k = 0 and k = n^d - 1 all hold.
+
+Upper bound checked: t = ceil((k+1)^{1/d}) <= n, so the least power of two >= t is at most N;
+k < t^d gives at most 2 t^d occupied cubes per diagonal line of blocks.
+- Case 1: q = ceil(p/t) <= 2p/t because p >= t; S p^{d-1} t is geometric in p because d >= 2;
+  S t / n <= 2.
+- Case 2: M <= N because N is a power of two that is at least N/t; p/t <= m < 2p/t; q <= 3p/t;
+  the line count d q^{d-1} m + q^d = O((p/t)^d); for m = 1 one has p <= t; the final
+  n^d log_2 ceil(S/M) uses that only cells of [n]^d are positive. Empty intervals and
+  non-powers of two cause no trouble.
+
+Points to make explicit (no change to the argument):
+- Line 279. "a cell of that score" should say "a cell of that positive score".
+- Lines 282-284 and 309-312. The step the bound rests on is that every cell of a lower block on
+  the line precedes every cell of the highest occupied block, because the blocks differ by a
+  positive multiple of (1,...,1), and that distinct occupied cubes supply distinct predecessors of
+  one chosen cell. Say this in one sentence; at present "contains a cell ... that precedes a
+  chosen cell" asserts it without the reason.
+- Line 264. "the min(S,L) largest bands": largest in number of cells.
+- Line 261. The intervals are subsets of {1,...,S}.
+
+** Proposition 4.1 (upper bound in the plane) — correct
+
+Checked: the bijection between cells of D and pairs (east step i, south step j, i < j); the hook
+length j - i against Figure 2 (steps 4 and 9, five marked vertices); that the cell (x-1, y-1)
+under an interior vertex lies in D; the product formula (4.1); the three-way split; the bound
+sum_r f_r <= pi^2/(12 alpha); the coefficient (1/2)(F_{2R-i} - F_{i-1}); the decomposition of a
+convex sequence decreasing to 0 into tent sequences and the Gram interpretation; the choice
+alpha = pi / sqrt(48K) and the arithmetic pi R sqrt(K/12) twice; and (1/4 + 2) R ln 2.
+
+Remarks:
+- Line 399. "when alpha is bounded" is not needed: f(z) <= e^{-z} gives
+  sum_r r f_r <= e^{-alpha}/(1-e^{-alpha})^2 <= alpha^{-2} for every alpha > 0, so the second term
+  is at most 1/(2 alpha^2) = 24K/pi^2 and the proposition holds with C = 24/pi^2. Stating the
+  constant costs nothing.
+- The convexity used is that of the sequence (f_r)_{r >= 0} including r = 0, which holds because f
+  is convex on z >= 0; worth the three words "including at r = 0".
+
+** Theorem 1.1 (sharp constant) — correct; one uniformity statement should be written out
+
+Upper bound: immediate from Proposition 4.1, since C(k+1) = o(R sqrt k) exactly when
+k = o(R^2).
+
+Lower bound checked: superadditivity (4.2); the split of R into parts in [B, 2B]; at most z+1
+cells of depth z at or below a cell; sum (z+1) rho_z = pi^2/(12 mu^2) + O(1/mu); the choice of mu;
+Bernstein with deviation k^{2/3} and variance at most k; the union bound over at most 4 k^{3/2}
+cells; M - Z = (1+o(1)) M and mu Z -> infinity; the identity H(1/(1+e^u)) = f(u) + u/(1+e^u); and
+the conditioning inequality.
+
+Gap in the write-up (lines 431-436): the reduction and the later uses need the bound in a
+uniform form, and "uniformly in such M" leaves the reader to reconstruct what is uniform in
+what. The proof does give it, because every o(1) depends only on k and on M/sqrt k. Fix: state
+and prove the lower bound as
+
+  for every epsilon > 0 there are k_0 and lambda such that
+  ln N_k(M,M) >= (1 - epsilon) pi M sqrt(k/3) whenever k >= k_0 and lambda sqrt k <= M <= 2 k^{3/4},
+
+then derive the same inequality for all R >= lambda sqrt k from (4.2) (pieces in [B, 2B] have
+M >= k^{3/4} - 1 >= lambda sqrt k once k is large). Choose omega as an explicit function, say
+omega = (M/sqrt k)^{1/2}. This form is also what line 548-549 and the proof of Theorem 1.4 use.
+
+** Theorem 1.2 (k = 1) — correct
+
+Checked: the star structure; that two stars are separated (all of one to the upper left of all
+of the other), hence occupy disjoint consecutive runs of columns and of rows; the weight
+(1+u)(1+v) with the p = 1 exclusion; W; the substitution; the three forms of (5.1); the
+coefficient extraction; the cubic 1 - 4 rho + 4 rho^2 - 2 rho^3; the discriminant; the product of
+roots; and the R^{-1/2} factor. Values 2, 12, 82, 580 confirmed.
+
+Minor: the sum should carry its range, 0 <= j <= min(m,n) (or a stated convention that a binomial
+coefficient vanishes outside 0 <= b <= a). At line 505-506 the comparison that matters is that
+the other two roots exceed rho in modulus; "> 1" implies it, but say "> rho".
+
+** Theorem 6.1 (rationality and c_k) — correct; the automaton paragraph needs rewriting
+
+The second paragraph (Fekete, N_k(m,n)^2 <= N_k(m+n,m+n), radius of convergence, pole) is
+complete and correct.
+
+The first paragraph (lines 523-536) establishes rationality, and the statement is true, but as
+written it is a sketch that a referee must rebuild:
+
+1. The gap marks are not needed. A new row always receives a point strictly below the (k+1)-st
+   lowest placed point, so it is immediately one of the remembered rows; the multiset of counts in
+   the rows holding the lowest min(k+1, placed) points (top row truncated) is already a sufficient
+   state, every set meeting all rows and columns arises from exactly one path, and every state is
+   accepting. I implemented this unmarked automaton independently: it has 2^{k+1} states and
+   reproduces the exhaustive counts for k <= 3. The marks triple the state space (2 * 3^k in
+   Table 1) and add the "forbidden step" and termination rules, none of which the proof needs.
+   Fix: delete the marks from the proof, or say in one sentence what they are for.
+2. If the marks stay: "remember ... whether a new row will later be inserted" is a guess about the
+   future, not memory; say that the marks are guessed and that the rules make the guess unique.
+   "the process ends when no gap is marked" should be "may end".
+3. The admissibility rule is never stated. Add: "a new point may be placed in a row when the
+   number of placed points in that row or below, plus the number of new points below it in the
+   same column, is at most k; the state determines this."
+4. "gap between consecutive remembered rows" must include the gap below the lowest remembered row
+   and, while fewer than k+1 points are placed, the gap above the highest.
+5. The description does not match the accompanying program, which remembers only the rows whose
+   cumulative count is at most k. Either is fine, but the "states" column of Table 1 counts the
+   program's reachable states, not the states of the proof as written.
+
+** Theorem 1.4 (scores in the plane) — correct
+
+Upper bound: s is determined by M_1, ..., M_S (the direction proved at lines 191-195), each M_t
+is k-thin, and N_k(R,R) <= 2^{c_k R} by Fekete. Valid for all k, S, R as claimed.
+
+Lower bound checked: existence of m (for instance m = ceil(sqrt(k+1) (R/(S sqrt(k+1)))^{1/2}));
+q >= S eventually; level q - S - 1 + r has q - S + r blocks; a predecessor lies in a block that
+is componentwise at most the block of the cell, so in the same block or a block of strictly
+lower level; (q - S) m = (1+o(1)) R.
+
+The case division at lines 569-572 is valid: every sequence of values of k has a subsequence
+that is constant or tends to infinity, so a failure of the claim along some sequence would
+survive on such a subsequence. It is terse, and the k -> infinity case uses both Theorem 1.1 in
+its uniform form and c_k ln 2 = (1+o(1)) pi sqrt(k/3) (line 548). Fix: replace the two-case
+sentence by a lemma stated once,
+
+  for every epsilon > 0 there is lambda such that log_2 N_k(m,m) >= (1 - epsilon) c_k m for all
+  k >= 0 and all m >= lambda sqrt(k+1),
+
+proved from the uniform lower bound above for k >= k_0, from Proposition 4.1 for the comparison
+with c_k, and from the definition of c_k for the finitely many k < k_0.
+
+** Abstract, introduction and README against the proofs
+
+All claims match what is proved. Details:
+- Abstract and README: "S sqrt k / R -> 0" with k -> infinity agrees with Theorem 1.4.
+  pi/(sqrt 3 ln 2) = 2.61676, matching "2.6167...".
+- "closed formula for k = 1": the formula is a single sum. "Explicit formula" is the accurate
+  word, in the abstract, the README and wherever it recurs.
+- Line 116-118, lines 242-245 (MacMahon gives the order for fixed k and d = 2): correct; I
+  checked both regimes S <= n and S > n.
+- README: the description of check_enumeration.py omits that it also fits denominators and
+  prints growth ratios; harmless.
+
+* Exposition and organization
+
+Strong passages: the opening example and Figure 1; the paragraph "The root has a simple source"
+(lines 137-146); the proof of Proposition 4.1 with Figure 2 and the two-sentence remark after it;
+the proof of Theorem 1.2. The paper is calm, states its results early and at their natural
+strength, and has no process narrative. The abstract answers object, theorem, and boundary; the
+mechanism is given in the introduction.
+
+Friction:
+- The proof of Theorem 1.3 is the densest part and has no named intermediate statement.
+- The proof of Theorem 1.4 and the table sit inside a section whose title and opening do not
+  announce them.
+- Symbols are reused heavily (see major comment 5).
+- Uniformity is used but not stated (above).
+
+Figures and table were inspected in the rendered PDF. Both figures are correct, legible in
+grayscale and placed next to their text. Table 1 is placed well. Theorem 1.2 breaks across pages
+1 and 2 between its display and "In particular"; the last page holds Question 3, Computation,
+the disclosure and the references without awkward breaks.
+
+* Major comments
+
+1. *State the uniform lower bound.* (Lines 431-436, 548-549, 569-572.) Theorem 1.1 is used three
+   times in a form stronger than its sequence statement: in the block reduction, for c_k, and in
+   Theorem 1.4. The proof supports the uniform form; write it as a lemma (text given under
+   Theorem 1.1 and Theorem 1.4 above) and cite it at each use.
+
+2. *Rewrite the automaton paragraph of Theorem 6.1.* (Lines 523-536.) Drop the gap marks or
+   justify them, state the admissibility rule, define the end gaps, and make the "states" column
+   of Table 1 refer to something the text defines (or remove the column; it has no mathematical
+   role). Details under Theorem 6.1 above.
+
+3. *Give Theorem 1.4 a visible home.* Its proof begins at line 551 in the middle of "A fixed
+   number of predecessors", followed by a "Small values" paragraph whose phrase "the finite
+   linear system of the proof" then points, by position, at the wrong proof. Move the proof of
+   Theorem 1.4 to its own short section ("Several scores in the plane") after the table, and
+   write "the transfer system in the proof of Theorem 6.1". The paper has no roadmap; with this
+   change the section titles supply one.
+
+4. *Support two sentences of the related-work paragraph.* (Lines 151-157.)
+   - "its case S = 1, d = 2 is a short consequence of these ideas": say which statement of which
+     paper gives log N_k(n,n) = O(n sqrt(k+1)) and whether uniformly in k. The cited extremal
+     result is described as holding for fixed k, and Theorem 1.3 claims uniformity in k, so the
+     reader cannot tell how much of the planar case is being conceded. State exactly what is
+     known and what is added.
+   - The descriptions of what the cited papers prove (the extremal theorem "to leading order in
+     R", merging 2 x 2 blocks, the same merging in dimension d, the count k!(k+1)^{l-k}, the
+     insertion-encoding results) are given at theorem level for some and not for others; give a
+     theorem or section number for each one a proof or a priority boundary leans on. I did not
+     verify any of them.
+   The paper makes no explicit statement of what is new. A single neutral sentence after the
+   theorems, proportionate to the search actually done, would help the reader place Theorems 1.1
+   and 1.2.
+
+5. *Reduce symbol reuse where two meanings meet.* The clashes that slowed me down:
+   - C is the number of classes in Theorem 1.3 and a generic constant in its proof (line 250),
+     with C_t(b) the capped counts (line 206) and C_{k,S}(R) later. Rename the class count in
+     Theorem 1.3 (for instance to C_{k,S}(n), matching Theorem 1.4).
+   - In Section 3, m is the band width in the lower bound (line 254) and the number of classes in
+     Case 2 (line 297); M is a power of two there, a set M_t in Section 2 and a grid side in
+     Section 4.
+   - t is a score level (Section 2), ceil((k+1)^{1/d}) (Section 3) and the diagonal variable
+     (Section 6); p is a grid resolution, a predecessor count and a star size.
+   - The side of the grid is R in the plane and n in dimension d, including within the abstract.
+     One sentence fixing this convention would do.
+
+6. *Isolate the counting step of Theorem 1.3 as a lemma.* Both cases rest on one fact: in a
+   partition of [N]^d into p^d cubes with p >= t, at most C p^{d-1} t cubes contain a cell of a
+   given score (and its class-shifted variant with at most C p^d pairs). Stating it as a lemma
+   with the diagonal-line argument, then giving the two encodings, would let the reader see the
+   mechanism the introduction promises ("paid for by the d-th root of k+1") in the upper bound as
+   clearly as in the lower bound. Also say once that the "bits" are a count of functions, so no
+   rounding of log_2 ceil(S/M) per cell is involved.
+
+* Minor comments
+
+- Abstract; line 35: "closed formula" -> "explicit formula" (single sum).
+- Line 81: the hypothesis implies R -> infinity; fine, but "as k -> infinity with k = o(R^2)"
+  reads more naturally.
+- Lines 90, 496: give the range of j or the binomial convention.
+- Lines 110-111: a sentence reading the bound in its two regimes would help both audiences:
+  Theta(S n^{d-1} (k+1)^{1/d}) when S (k+1)^{1/d} <= n, and
+  Theta(n^d log(S (k+1)^{1/d} / n)) otherwise.
+- Lines 119-120: forward reference to Theorem 6.1 for c_k is fine; consider "(Theorem 6.1)" after
+  the definition so the sentence leads with the object.
+- Lines 137-139: "The members of a k-thin set that share an upper boundary can fill a band below
+  it" is hard to parse. Suggested: "A k-thin set can fill a band below an antichain."
+  "about h^d predecessors" is h^d/d!; "of order h^d".
+- Lines 141-143: the partition sentence is a good pointer; "a part of a random partition into
+  distinct parts" might add "(the generating function is prod (1 + q^z) with q = e^{-mu})" for
+  the reader who wants to see why pi^2/12 appears.
+- Line 150: "no (k+1)-fork, one element below k+1 others": add "as a subposet, not necessarily
+  induced".
+- Lines 176-178: "list the k+1 largest scores at or below b" - say "scores of cells at or below
+  b".
+- Line 201: "The same holds with c < b in place of c <= b" is used at line 231; a forward pointer
+  is unnecessary, but "(used below)" would tell the reader why it is there.
+- Line 273: "Extend ... by zero to [N]^d. It remains k-thin." Fine.
+- Line 291: "As St/n <= 2" - add "because S <= N/t and N < 2n".
+- Line 323: \qed in running text without a proof environment; consider a proof environment
+  "Proof of Theorem 1.3" as for the other theorems.
+- Line 336: give C = 24/pi^2.
+- Line 345: "There are at most 4^R paths" (binom(2R,R)); fine.
+- Lines 370-374: "the highest one" -> "the largest one in the componentwise order".
+- Line 374: K = k+1 is introduced mid-proof and used in the statement's (k+1); fine, but the
+  displayed bound at line 379 could remind the reader.
+- Lines 418-419: good remark; "The path entered only through the last two sums" - "the second and
+  third sums".
+- Line 440: "the expected number of included predecessors is at most" - of a given cell.
+- Line 446: name the form of Bernstein's inequality used (independent indicators, variance at
+  most the mean, at most k) in a clause.
+- Line 449: "epsilon M^2 -> 0" - say that epsilon denotes the failure probability.
+- Lines 470-474: the step from "a and b lie on the same side of c" to "the stars form a sequence"
+  uses the same fact twice (once per star); one more clause.
+- Line 485: "with no empty row or column of the grid" - also say that the generating function
+  counts by number of columns and rows.
+- Line 506: "> 1" -> "> rho".
+- Line 509: place this sentence before the proof or with the theorem; after the proof it floats.
+- Lines 533-534: see major comment 2.
+- Line 543-545: name the theorem (Pringsheim) in a word.
+- Lines 584-589, Table 1: "states" undefined; "denominator of G_k" needs its normalisation
+  (constant term 1). The k = 3 denominator is not printed, so c_3 cannot be recomputed from the
+  paper alone; printing the diagonal polynomial G-denominator at x = y = t (degree ten) would fix
+  that in one line.
+- Lines 600-601: "Proposition 4.1 bounds it below" - by -(9/4) ln 2. Add that no upper bound
+  better than o(sqrt k) is proved, so the reader sees which side is open.
+- Section 7: a natural fourth question is the rectangle. Proposition 4.1 extends to
+  ln N_k(m,n) with (m+n)/2 in place of R, but for m much smaller than n this is presumably not
+  sharp. Optional.
+- Lines 610-617: the Computation section does not name the two programs, their entry points or
+  the Python/SymPy versions; the README names the programs. A sentence here would complete the
+  trust statement. Being unnumbered and after the Questions, it does not disturb the mathematical
+  ending.
+- verification/check_enumeration.py: the docstring and a printed line speak of the grid
+  "including the origin" and "with and without the origin", which correspond to nothing in the
+  paper; the assertion at the R-loop tests a rearrangement of the same formula. Tidy or explain.
+- verification/transfer.py: the docstring calls the counts T_k where the paper has N_k.
+- Page 1-2: Theorem 1.2 is split by the page break.
+
+I make no comment on the AI assistance disclosure or the license.
+
+* Computation checks performed
+
+All scratch files are in /tmp/claude-1000/s/446225080078/scratchpad/ref1/.
+
+1. verification/check_enumeration.py (plain python3): ran to completion in about 30 s. Row
+   transfer agrees with exhaustive search for k <= 3 and m, n <= 4; the k = 1 formula holds for
+   all m, n <= 18; its independent denominator fits have total degree 3, 5, 10 for k = 1, 2, 3.
+2. verification/transfer.py 3 (SymPy via nix): ran to completion in about 107 s. States 2, 6, 18,
+   54; series equal exhaustive counts; stated rational functions for k = 0, 1, 2 confirmed; c_k =
+   2, 3.011057, 3.803905, 4.479368; in each case the least positive pole is the root of least
+   modulus.
+3. Referee's own script indep.py:
+   - Proposition 2.1 from the definition: the number of k-equivalence classes, computed by
+     applying every update sequence of length at most k and comparing all answers, equals the
+     number of k-thin functions in all 24 cases tried (grids 2x2, 2x3, 3x3, 2x2x2, 1x1, 1x4;
+     S in {1,2,3}; k up to 3).
+   - An unmarked column automaton with 2^{k+1} states (no gap marks), written from the first two
+     sentences of the proof of Theorem 6.1 only, reproduces brute-force N_k(m,n) for k <= 3 on
+     all grids with at most 20 cells, and the diagonals N_k(R,R), R <= 6, printed by transfer.py.
+   - c_k recomputed by bisection from the denominators in Table 1 (k <= 2) and from the
+     denominator fitted by check_enumeration.py (k = 3): 2.00000, 3.01106, 3.80390, 4.47937; last
+     column 0.4275, 0.4780, 0.5049, 0.5227. All entries of Table 1 agree.
+   - rho = 0.3522011...; N_1(R,R) = 2, 12, 82, 580, 4214, 31170; the O(1) term of Theorem 1.2
+     converges numerically (about -1.810 for R up to 3200).
+4. PDF rendered with pdftoppm; pages 1, 5, 8, 9 inspected as images, all page boundaries checked
+   in the text layer.
+5. Not checked by computation: Theorem 1.1 and Theorem 1.4 are asymptotic and were checked by
+   hand only; Theorem 1.3 by hand only.
+
+* Recommendation
+
+*Accept after minor revision.*
+
+Every numbered statement is correct as far as I can determine after re-deriving each proof and
+testing the finite ones by machine. The revision needed is expository and local: write out the
+uniform lower bound that three later steps rely on (major 1); rewrite one paragraph of the
+rationality proof and align Table 1 with it (major 2); move the proof of Theorem 1.4 (major 3);
+support the related-work account of what is already known for S = 1, d = 2 and state what is new
+(major 4); reduce symbol clashes (major 5). Major 6 is a suggestion that would improve the
+hardest page. None of these changes a theorem. A second reading would only need to confirm the
+rewritten paragraphs.

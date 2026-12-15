@@ -46,7 +46,8 @@ audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] a
 2. [[file:audit.org][Primary-source audit and calibration reads]]: done, gaps listed there.
 3. Independent check of the top-score table form in C1642 section A and the shortened
    proof of Theorem E': passed, [[file:../C1656/cold-read.org][fourth reading]].
-4. First draft: papers/edit-robust-summaries/main.tex. Next: assembled cold read.
+4. First draft: papers/edit-robust-summaries/main.tex. [[file:referee-1.org][First cold read]]: minor revision,
+   [[file:review-disposition.org][applied]].
 
 Checklist record: charter proposed, community and spine recorded, placement recorded,
 calibration recorded, charter approved 2026-12-15. Review and export stages not started.

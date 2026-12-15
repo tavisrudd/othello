@@ -1,0 +1,22 @@
+#+title: C1663: disposition of the first referee report
+#+date: 2026-12-15
+
+Report: [[file:referee-1.org][referee-1.org]], judged at 823f3eae4. Recommendation: accept after minor revision. No error found.
+
+| Point                                      | Action                                                                        |
+|--------------------------------------------+-------------------------------------------------------------------------------|
+| Uniform lower bound for Theorem 1.1        | done: new lemma lem:lower, used in Theorem 1.1 and in lem:ck                  |
+| Automaton paragraph, gap marks             | done: marks removed, rule stated, 2^(k+1) states, new transfer.py matches     |
+| States column of the table                 | removed                                                                       |
+| Home for Theorem 1.4                       | done: own section, with lem:ck replacing the subsequence argument             |
+| Planar S = 1 case in related work          | done: size bound proved in three lines, merging cited, remainder stated       |
+| Statement of what is new                   | not added: barred by the brief until the owed sources are closed              |
+| Symbol reuse                               | done in Sections 1, 3, 6 and 7; constants are kappa, class counts C^d_{k,S}(n) |
+| Counting step of Theorem 1.3 as a lemma    | done: lem:boxes                                                               |
+| Circular wording in Proposition 2.1        | done, with the remark that M_t can be smaller than {v >= t}                   |
+| Explicit constant in Proposition 4.1       | done: 24/pi^2                                                                 |
+| Model of the summary and its updates       | done: one sentence in the introduction                                        |
+| Explicit formula, ranges, regimes, wording | done                                                                          |
+
+The earlier exact solver with 2, 6, 18 and 54 states stays in this directory as an independent check.
+The new solver in the paper has 2, 4, 8 and 16 states and gives the same fractions.
