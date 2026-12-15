@@ -97,6 +97,15 @@ Q(μ_l,U^{1/l}), has prescribed class in F and passes every original
 Euler test. Exclude all previous ramification, bad primes, divisors
 of |G|, support of U and the original exclusions. This Chebotarev set
 has positive absolute density independent of these finite deletions.
+More explicitly, for seed i let ε_i=κ_i(C). For each curve exclude
+traces z+z^{-1} for which z^a=ε_i for at least one seed on that curve
+and some positive odd a≤2n_i−1. These are precisely the failed tests,
+since q≡1 mod l. Both signs together cost at most twice the unsigned
+bound of C1649/proof.org per curve. Each marginal over the prescribed
+coset is uniform on SL2 by determinant one and the surjective kernel
+over F and the radical field. Chebotarev and the union bound give
+positivity independent of depth. Use the actual signs in defining δ.
+
 For any m there is a positive-density subset with the same properties
 at depth m, replacing l by l^m in the splitting condition.
 
@@ -204,3 +213,33 @@ At least half the mass remains below the cutoff by Markov. This
 gives the claimed bound. Ordinary density alone replaces wδ by
 wδ−ε for any ε>0. The final exponent uses all order-p labels, even
 when B has several factors of higher exponent.
+
+* Exact comparison of the two transitions
+:PROPERTIES:
+:ID: org:01a27ae8-df3b-768d-ad13-3fb8cac630b6
+:ADDED: [2026-12-15 Tue 11:13]
+:END:
+
+Apply the linear functional on polynomials in X over Laurent polynomials
+in Z defined by
+
+  T_Z(X^i)=(−Z)^i q^{(n−i)(n−i+1)/2}.
+
+It sends A to q^{n(n+1)/2} ∏_j(1−β_j Z) by Satake. On the kth
+flag term put h=n−k and fix exponent s of ZX in the second J.
+After extracting D_k(Z)(−Z)^k (−Z²)^s [h,s]_q the sum over the
+exponent of X/Z is
+
+  q^{(h−s)(h−s+1)/2} ∏_{t=0}^{h−1}(1−q^{t−(h−s)}).
+
+This is the finite q-binomial theorem. For s>0 the factor t=h−s
+kills it. For s=0 it equals ∏_{t=1}^h(q^t−1). Therefore
+
+  q^{n(n+1)/2} ∏_j(1−β_j Z)
+     = ∑_k (−1)^k Z^k D_k(Z) ∏_{t=1}^{n−k}(q^t−1).
+
+The coefficients multiply the actual indexed translates. Multiplication
+by q^{n(n−1)/2} recovers the full twisted unramified local relation
+of Graham–Shah 7.1 with the index conventions of C1648/method.org,
+including the Z variable. This gives a second check on the factor
+Z^k. The full-rank transition by itself suffices for the argument.

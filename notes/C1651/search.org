@@ -1,7 +1,7 @@
 #+title: C1651 · Supplement to the C1648 priority screen
 #+date: 2026-12-15
 
-Main pass 0/2 external sources full text. Separate counts in sol.org
+Main pass 0/3 external sources full text. Separate counts in sol.org
 and terra.org. Additional comparison of primary preprints by cached
 pdftotext line number (all attribution confined to these versions).
 
@@ -31,7 +31,7 @@ Read leading line of first five, truncated at 110 characters for
 queries 1–8 and 125 for 9–11. Screened for simultaneous central values,
 higher-rank tame characters and infinite abelian stability with
 prescribed group. Short or repeated headings have little sensitivity.
-Only the two above used here, together with the separate worker
+Only the two above promoted from this screen, together with the separate worker
 records and the C1648 comparison. This targeted pass uses no citation
 graph inference. MathSciNet NOT COVERED (institutional), Google Scholar
 NOT COVERED (automation restrictions). No new zbMATH screen in this
@@ -48,3 +48,20 @@ pass. No claim about unpublished work or absence from the literature.
 9. [19/5] "abelian extensions" "Diophantine stability" Galois group elliptic curves infinitely many uncountably many Mazur Rubin rank stability abelian field 2026
 10. [17/5] "finite local degrees" "elliptic curves" torsion rank zero infinite abelian extensions stability nonvanishing Hilbert tenth
 11. [18/5] "rank stability" "Fischer" "Nordentoft" count nonvanishing finite abelian extensions horizontal preprints Abelian varieties 2026
+
+Additional comparison in mixed.org uses Graham and Shah,
+arXiv:2001.07825v4, partial as in C1648/sources.org (same PDF and
+read), §§7.1 and 7.6, SHA-256
+28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1.
+The normalization calculation is ours. C1649/transition.org and
+C1648/method.org give the intervening details. Other local files used
+in this pass, partial at 2bca2eb55, C1649/proof.org opening and
+108–154, C1649/2026-12-15-report.org 31–55, C1649/transition.org
+23–44 and 88–111, C1648/2026-12-15-report.org 98–122. See terra.org
+for full local reads. The local-degree and bounded-height consequences
+are deductions. No targeted priority conclusion for either. One extra
+web lookup for a polynomial height estimate was not used (first 420
+characters of the combined short snippet only, no source promoted,
+query “Mahler discriminant bound polynomial n^n Mahler measure 2n-2
+absolute height minimal polynomial inequality”). The proof uses only
+ordinary bounded-degree Northcott.
