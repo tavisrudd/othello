@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1647
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -23,6 +23,13 @@
 - CARD_PRIORITY (none) → C [2026-12-15 Tue 10:14]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state TODO → STARTED [2026-12-15 Tue 11:24]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+- Card state STARTED → DONE [2026-12-15 Tue 11:26]
+  Note: Matched on one two-capacity family: present answers 2r+O(log r) bits, unlimited named edits r^2+2r bits, k edits order r sqrt(k) within log k. Hand proofs only. See notes/C1647/report.org.
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 #+title: C1647 — Bound the space and update work of exact allocation summaries
 #+date: 2026-12-15
@@ -49,10 +56,15 @@ upper and lower comparison or an explicit reason they concern
 different models. A negative stops the branch. No code, timing runs,
 new mathematical domains or manuscript.
 
-* TODO Bound the space and update work of exact allocation summaries
+* DONE Bound the space and update work of exact allocation summaries
 :PROPERTIES:
 :ID: org:01a27ab1-563a-7087-8794-5b6efe74a5aa
 :ADDED: [2026-12-15 Tue 10:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 11:26] \\
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 
 Fix input length in bits, resource counts, score bounds, maximum
@@ -73,3 +85,22 @@ Return one conditional decision to C1642. Specify which edits or
 read schedules would make the result useful, where it fails, and
 what a timing experiment still has to measure. Do not derive machine
 performance from the number of classes.
+
+* Result
+:PROPERTIES:
+:ID: org:01a27af5-3179-70a5-920e-5bfb52892060
+:ADDED: [2026-12-15 Tue 11:26]
+:END:
+Full statements and proofs: [[file:report.org][report.org]].
+
+Matched comparison, one score-1 option at each nonzero cell of an r by r
+capacity box: present answers need 2r + O(log r) bits, and unlimited named
+edits need exactly r^2 + 2r. With k edits before a refresh, the need is order
+r sqrt(k), up to a factor log k. A bitmap with a lower-order index supports
+logarithmic updates and reads.
+
+Decision for C1642: keep only the present-answer table when edits use profiles
+without labels, when the number of named edits before refresh is bounded, or
+when the current source is retained and its access is charged. Otherwise keep
+the labelled source with an index. Timing must measure source access, index
+maintenance, batch size and assignment output.
