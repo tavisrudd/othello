@@ -1,0 +1,111 @@
+#+title: C1624 · Directed check of the two integer limits for powers of cycles
+#+date: 2026-12-14
+
+* Verdict and input
+:PROPERTIES:
+:ID: org:01a277d6-aead-76f8-94a5-05ee914f9c4a
+:ADDED: [2026-12-14 Mon 20:54]
+:END:
+
+Both signs and the constants in [[file:theta.org][the theta note]] check out.
+I used the cached Bachoc, Pêcher and Thiéry paper, arXiv:1103.0444,
+SHA-256 =f5f2f765802cd67b12fd67e5a9f520a51ea506ad17d87cf3a5f0bec66308c61c=.
+I checked the complement bars and the product on PDF page 2, equations
+(1), (2) and (4), and the folded weights in Proposition 3.1, Definition
+3.2 and Lemmas 3.3–3.4. Their LP objective is \(p f_0\), consistent
+with \((1+2\sum U_j)/p=1/(p f_0)\). This is a directed check of
+the derivation, with their exact theorem as input.
+
+* Product and signs
+:PROPERTIES:
+:ID: org:01a277d6-aead-76f8-94a5-05eddb9d2cc2
+:ADDED: [2026-12-14 Mon 20:54]
+:END:
+
+For \(p=mb+\sigma\), the positive sign gives the node indices \(mj\).
+For the negative sign, \(p-(m(b-j)-1)=mj\), giving the same form.
+The reduced fractions have \(p\ge2b\). In the product the two endpoint
+factors at \(t=j/D\) give \(1-X^2/j^2\) and
+\(1-X^2/(b-j+\delta)^2\). Since \(X=n+\delta y\) and
+\(X-\delta=n-\delta(1-y)\) straddle n, their sine product after
+reflection is strictly negative. Neither gamma factor is at a pole.
+
+For the smooth factors the integral of the second difference of
+\(\log|\sin\pi t|\) vanishes by periodicity. Each of the two endpoint
+logarithms subtracts \(\int_0^1\log|1-y^2/t^2|\,dt\). This recovers
+the claimed tail integral with positive sign. In units of one mesh
+spacing the omitted distances in the finite sum are 1 and
+\(1+\delta\), so the trapezoid correction is
+\((-1/2-1/2-\delta)H_y(0)\). The two infinite sums start at distances
+\(-\delta,0\) from 1, giving total correction
+\((1+\delta)F_y(1)\) before subtraction. The tail arguments are
+bounded away from \(y\le1/2\) for large b and the second derivatives
+decay as \(O(t^{-4})\). The relative \(O_m(1/b)\) in (2) is uniform
+down to \(n=1\).
+
+For \(a=2\delta\), subtracting consecutive values of
+\(\Gamma(n-\delta)/\Gamma(n+\delta)\) gives exactly \(aR_n\).
+The first term in the expansion of the sum of \(-P_n\) is
+\(\delta/b\) by \(\Gamma(1+\delta)\Gamma(1-\delta)=
+\pi\delta/\sin(\pi\delta)\). For negative \(\delta\) this term is
+smaller than the positive fractional power term. At the lower endpoint
+the boundary expression \(fg'-f'g\) has leading term
+\(-(1+a)\pi\delta\sin(\pi\delta)(\pi y)^{-a}\).
+The upper endpoint contributes with reversed sign, so their difference
+after scaling cancels the prescribed finite-part subtraction. The
+constant term from \(f''+a^2\pi^2 f\) yields exactly (1).
+
+* A quantitative remainder
+:PROPERTIES:
+:ID: org:01a277d6-aead-76f8-94a5-05ec5c834077
+:ADDED: [2026-12-14 Mon 20:54]
+:END:
+
+With the same conventions and \(m\ge3\), the derivation gives
+\[
+ \Theta(m+\sigma x)=m+\sigma A_\delta x^{1+a}
+                    +O_m(x^2(1+x^a)).
+\]
+Indeed the replacement of \(R_n\) by \(n^{-1-a}\) in the sum weighted
+by \(W(n/b)-1\), including the outside factor, costs at most
+\[
+ O_m\left(b^{-2}\sum_{n\le b/2}n^{-1-a}\right)
+ =O_m(b^{-2}(1+b^{-a})).
+\]
+The integrand \(h(y)=(W(y)-1)y^{-1-a}\) satisfies
+\(|h(y)|\ll_m y^{-a}\) and \(|h'(y)|\ll_m y^{-1-a}\) since W
+extends smoothly to zero. Bound the first cell directly and the
+rest by integrating the derivative. The Riemann error is at most
+\[
+ O_m\left(b^{a-1}+b^{-1}
+        +b^{-1}\int_{1/b}^{1/2} y^{-1-a}\,dy\right)
+ =O_m(b^{-1}(1+b^a)).
+\]
+Multiplication by \(b^{-1-a}\) gives the stated rate. The truncated
+gamma quotient, duplicated midpoint, uniform product error and
+multiplication by \(m+\sigma/b\) all fit the same bound.
+For \(1/(b+1)\le x\le1/b\) the two endpoint powers differ by
+\(O_m(x^{2+a})\). The floor map in the theta note preserves both
+directed distances required for a complementary edge, so monotonicity
+preserves this estimate even for a monotone extension.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d6-aead-76f8-94a5-05eb182b9b0d
+:ADDED: [2026-12-14 Mon 20:54]
+:END:
+
+The ej + tt check resolves the apparent singularity of the right
+constant at \(m=2\). Beta integration and reflection give
+\[
+ A_\delta=\frac{\sqrt{\pi}\,\Gamma(1+\delta)^2\pi^{2\delta}}
+ {(1+2\delta)\Gamma(1/2+\delta)\Gamma(1-\delta)},\qquad
+ A_{1/m}A_{-1/m}=\frac{(\pi/m)\cot(\pi/m)}{1-4/m^2}
+ \quad(m\ge3).
+\]
+The first formula extends to \(A_{1/2}=\pi^2/8\).
+Independently, at \(p=2b+1\) the complementary graph has steps
+\(\pm b\), so it is an odd cycle. The theta value of the power is
+\(1+\sec(\pi/p)\), giving \(2+\pi^2x^2/8+O(x^3)\) by the reciprocal
+squeeze. This verifies the endpoint without extrapolating the error
+estimate past \(a<1\). No unresolved issue remains in this check.
