@@ -14,6 +14,7 @@
 - [2026-12-15 Tue 11:26] [[file:../C1647/index.org][C1647]] — Matched on one two-capacity family: present answers 2r+O(log r) bits, unlimited named edits r^2+2r bits, k edits order r sqrt(k) within log k. Hand proofs only. See notes/C1647/report.org.
 - [2026-12-15 Tue 11:57] [[file:../C1642/index.org][C1642]] — Synthesis complete: exact k-edit summary with tight size, exact ordered-list count, restricted-test quotient. Two cold reads passed after repairs. Static cases and hardness core known. No priority claim. See notes/C1642/report.org.
 - [2026-12-15 Tue 12:28] [[file:../C1656/index.org][C1656]] — Grid storage order and ordered-list count not located within recorded searches; kept set is a known k-skyband. Three later additions passed a proof read. Blocked queries must be rerun before any novelty sentence.
+- [2026-12-15 Tue 16:05] [[file:../C1669/index.org][C1669]] — Proposed editorial brief in notes/C1669/brief.org with adaptive and precision bounds. Await author approval before drafting.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

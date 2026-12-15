@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1669
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Split from C1663, approved by Tavis 2026-12-15. Mathematics in C1645 Theorems 4 and 5 and the fitting-prefix comparison.
 :CREATED_BY: opus-5.5-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 16:01]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 16:05]
+  Note: Proposed editorial brief in notes/C1669/brief.org with adaptive and precision bounds. Await author approval before drafting.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -36,10 +40,15 @@ Ordered test lists for two shared resources: editorial brief for a separate note
 Own notes/C1669/ and card lifecycle paths. Deliver a proposed editorial brief under
 [[file:../editorial/checklist.md][the paper checklist]] for Tavis. No drafting and no novelty claim before approval.
 
-* TODO Ordered test lists for two shared resources: editorial brief for a separate note
+* DONE Ordered test lists for two shared resources: editorial brief for a separate note
 :PROPERTIES:
 :ID: org:01a27b84-5a40-75fe-b677-7a31fb11b54b
 :ADDED: [2026-12-15 Tue 14:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 16:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Start from [[file:../C1645/report.org][C1645]] Theorems 4 and 5 and the comparison with s + 1 fitting lists, and from the
@@ -47,3 +56,6 @@ list sections of [[file:../C1656/prior-work.org][C1656]] and [[file:../C1663/aud
 jobs identify every binary two-resource component? Readers: incremental optimization and index
 selection. Decide whether scores above 1 or more resources are needed for a full note. Hardness
 may appear as one remark. Follows C1663 in priority.
+
+Proposed [[file:brief.org][editorial brief]] with [[file:arguments.org][adaptive and fixed-design checks]] and
+[[file:rewards.org][reward precision comparison and review disposition]]. Approval pending.

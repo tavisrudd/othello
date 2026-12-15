@@ -1,0 +1,126 @@
+#+title: C1669 • proposed editorial brief • 2026-12-15
+* Decision requested
+:PROPERTIES:
+:ID: org:01a27bf3-a6dc-722f-90e1-95ba558e3bab
+:ADDED: [2026-12-15 Tue 16:04]
+:END:
+Tavis Rudd. Proposed alias =ordered-allocation-tests=. No draft or baseline
+PDF. Separate note approved in principle when splitting C1663. This scope
+awaits approval. Sources 193cb3d00 for [[file:../C1645/report.org][C1645]] and 21c281c74 for the
+[[file:arguments.org][adaptive proof]] and [[file:rewards.org][reward comparison]].
+
+Recommended title: /How Many Lists Identify a Two-Resource Allocation Table?/
+Alternative: /Identifying Allocation Tables by Reoptimizing Prefixes/.
+
+Primary readers study combinatorial optimization and the design of
+sequential tests. Aim for a short discrete optimization note, about
+six to eight pages, with moderate confidence of fit. An index designer
+knows that one ordering covers a chain of search sets. Explain once why
+the available jobs here are nested while the selected jobs can change.
+A reader of incremental algorithms needs the distinction between the cost
+of opening a list and the time to update an optimum. Only the first is
+measured. No implementation is assumed.
+
+* Principal result and proposed scope
+:PROPERTIES:
+:ID: org:01a27bf3-a6dc-722f-90e1-95b995870598
+:ADDED: [2026-12-15 Tue 16:04]
+:END:
+Use a binary nondecreasing table V on the integer box from zero to
+B=(s,r), 1≤s≤r, V(0)=0. Read only the exact optimum at B after each
+append. Each outside family permits a free skip or one option of positive
+reward and nonzero nonnegative integral load. The unknown table contributes
+its value on the residual capacity. The observer may design the jobs.
+No reset within a list. Each new list starts empty.
+
+Lead with the exact minimum number of lists in the worst case. The
+same values hold for lists fixed in advance and for deterministic
+strategies that can interleave lists and choose each next menu from all
+previous answers. Let M=⌊(s+1)/2⌋.
+
+| Label | Allowed tests | Lists | Support |
+|-------+---------------+-------+---------|
+| fit | Single options, every prefix fits, positive integer rewards | s+1 | C1645 comparison, arguments.org |
+| displace | Arbitrary menus, positive integer rewards | M+1 | C1645 Thm 5, arguments.org |
+| precision | Single options, rational rewards ≥1 | M+1 | rewards.org |
+| menu | Menus, rational rewards ≥1 | 2 | rewards.org |
+| skip | Menus, rational rewards ≥ρ for any fixed 0<ρ<1 | 1 | rewards.org |
+
+The last three rows assume freely chosen prices and exact readings.
+In particular, the menu can use s distinct prices. Bounded precision
+independent of grid size remains open. The table separates the effects of
+displacement, alternatives and the ability to encode a row in a scalar.
+At s=5 the four distinct answers are 6, 4, 2 and 1.
+
+* Opening and proof order
+:PROPERTIES:
+:ID: org:01a27bf3-a6dc-722f-90e1-95b8d6081b2c
+:ADDED: [2026-12-15 Tue 16:04]
+:END:
+1. Start at B=(2,2). Three fitting lists suffice by columns. With
+   displacement one list reads loads (0,0),(0,1),(0,2). The other
+   reads (2,0),(2,1),(1,0),(1,1),(1,2), using successive jobs
+   of loads (2,0),(2,1),(1,0),(0,1),(0,1) and rewards 1,2,4,1,1.
+   The switch recovers a column. Load B would only read V(0).
+2. State the list counts with the integral pair first. Derive the
+   fitting benchmark from chains. Pair columns i and s+1−i to make
+   the two horizontal jobs incompatible. A higher reward forces a switch.
+3. Prove necessity on one threshold table with a diagonal of individually
+   removable cells. Expand the common-transcript step. Pairwise witnesses
+   chosen on different runs would leave a gap under adaptive choices.
+4. At two prefixes serving different targets, the earlier selection and
+   the later one fit together in load. Treat a shared family by swapping
+   its option. This is the bottleneck in the integer proof. Explain
+   which part survives for fractional rewards on single-option jobs.
+5. Decode the last successful option in each row from the fractional
+   part of the answer. When all paid options fail, prices just above
+   one hide the skip cell. Prices just below one expose it. Use the
+   unit-axis obstruction to prove that the second list is necessary.
+
+The abstract should name the cost, exact observation model, integral
+count and two-list versus one-list boundary. Place the fixed-design
+minimum of (s+1)(r+1)−1 distinct queries including the empty query
+beside the construction. Add the bounded integer score scaling in one
+remark. Cut hardness, higher dimensions, catalogue minimization, storage
+asymptotics, runtime speculation and the unrestricted delay example.
+No dependency on edit-robust-summaries. No computational premise.
+
+* Calibration and evidence
+:PROPERTIES:
+:ID: org:01a27bf3-a6dc-722f-90e1-95b7a8218626
+:ADDED: [2026-12-15 Tue 16:04]
+:END:
+Provisional calibration from specific passages in the cached preprints.
+- Jordan, Scholz and Subotić (2017), [[https://arxiv.org/abs/1709.03685][Optimal On The Fly Index Selection in
+  Polynomial Time]], Definition 5, Theorems 2–3 and Fig. 5. Their four
+  searches give two chains and two indices. Show the obstruction and
+  construction on the same box. Credit the chain-cover method. The
+  fitting grid specialization is our elementary corollary.
+- Disser, Klimm, Megow and Stiller (2013), [[https://arxiv.org/abs/1307.2806][Packing a Knapsack of Unknown
+  Capacity]], Theorem 2 and preceding permutation rule. State what the
+  observer knows before defining the order. Here capacity is known
+  and each prefix is optimized anew.
+- Bernstein, Disser and Groß (2018 version), [[https://arxiv.org/abs/1705.10253][General Bounds for Incremental
+  Maximization]], Theorem 2 and the paragraph before Corollary 3. Separate
+  the objective from computational efficiency immediately at the theorem.
+
+[[file:../C1656/prior-work.org][C1656]] and [[file:../C1663/audit.org][C1663]] cover the fixed-order comparison in part. Before a
+priority judgment, check adaptive identification, exact value queries,
+choice menus and reward precision directly. No novelty claim. Sol and
+Terra checked the adaptive and price arguments during development.
+Obtain a fresh check of the combined theorem before drafting.
+No manuscript cold read yet. After approval, protect mandatory blocks
+verbatim and obtain separate fresh mathematical and literary reads with
+second-pass calibration. No public change or manuscript authorized here.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27bf3-a6dc-722f-90e1-95b6263fc849
+:ADDED: [2026-12-15 Tue 16:04]
+:END:
+The adaptive gap closes by forcing every distinction on one input.
+The power of small price differences comes from alternatives, and the
+unit threshold comes from the unpaid skip. A fixed number of price
+levels interpolating between these models is the strongest open follow-up.
+It needs matching bounds as a function of that number. Keep it out of
+the present note unless the exact-reading model proves unsuitable.
