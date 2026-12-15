@@ -13,25 +13,28 @@ pdftitle={Repair Prices and Subspace Containment in Linear Codes}]{hyperref}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
-\title{Repair Prices and Subspace Containment\\in Linear Codes}
+\title{Repair Prices and Subspace Containment\\in Linear Codes\\[5pt]
+\large\itshape What Determines a Linear Repair Port?}
 \author{Tavis Rudd}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We classify which observations of a linear repair system determine which
-others, even when several observations are combined. We compare bounded
-and full families of minimal repairs, rank and intersection data,
-labelled representations, field coordinates and repair prices. The full
-family recovers every rank on the labels it uses. Differences of the
-repair equations recover the entire space of dependencies on those
-labels. We characterize the additional implications over the binary and
-ternary fields. For a proper target of dimension at least two, spanned
-by local helpers whose nonzero columns lie outside it, we determine the
-largest ambiguity left by all operational prices up to a common field
-multiplier. We also give the exact adaptive cost of identifying a target
-by tagged spanning tests on a known list. Eight inequivalent binary
-designs in degree six agree on both tables.
+A linear repair port lists the minimal sets of columns that span a
+target subspace. We classify the implications among nine observations of
+a repair system, including implications from combined data and the
+additional rules over the binary and ternary fields. The full port
+recovers the column rank of every subset of the labels it uses.
+Differences of repair equations recover all dependencies on those
+labels. Even with coefficients and prices, a cutoff one below the
+ambient dimension can lose a minimal repair. For a proper target of
+dimension at least two, spanned by local helpers whose nonzero columns
+lie outside it, we determine the largest ambiguity left by operational
+prices up to a common field multiplier. We also give the exact adaptive
+cost of identifying a target by tagged spanning tests on a known list.
+Eight binary designs in degree six are inequivalent under field
+multiplication yet agree on all operational prices and all labelled tag
+assignments.
 \end{abstract}
 
 \input{order}
@@ -73,15 +76,15 @@ which every $t$ columns are independent supplies such a test. For the
 deletion example the same independence condition bounds the length
 of any repair that improves on a single direction.
 
-In Section~\ref{sec:depth} we turn to the second table. For a fixed
-spanning list of rank $R$, a $t$-space with $1\le t<R$ takes exactly
+In Section~\ref{sec:depth} we turn to tagged spanning tests. On a fixed
+spanning list of rank $R$, identifying a varying $t$-space with $1\le t<R$ takes exactly
 \[
               (R-t)(q^t-1)+(q^t-1)/(q-1)
 \]
 adaptive yes-or-no entries in the worst case. Each projective direction
 in a quotient contributes a separate affine blocking problem.
 Section~\ref{sec:joint} returns to the nine positions and explains
-which ones the second table separates.
+which ones the labelled tag assignments separate.
 
 \input{prices}
 \input{depth}
@@ -95,6 +98,7 @@ arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem{AGM} S. Arunachalam, A. S. Gilani and N. S. Mande,
 \emph{Optimal Quantum-Classical Separations for Exact Learning},
 \href{https://arxiv.org/abs/2609.38073v1}{arXiv:2609.38073v1}.

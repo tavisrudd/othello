@@ -89,7 +89,15 @@ For a union $U=A\cup A'$ of two minimal repairs put
 These are the positions one can individually dispense with in $U$.
 The following is the circuit reconstruction of Lehman for a
 matroid port, as described in \cite[Theorem~2]{ports}. We give
-the argument for a target of arbitrary dimension.
+a direct argument for a target of arbitrary dimension because
+it also handles supplied coefficients. For the support statement
+alone one can already apply the single-point theorem. Over
+$\mathbb F_{q^t}$ adjoin the column $\sum_{j=1}^t\alpha_j x_j$
+for an $F$-basis $(x_j)$ of $T$ and an $F$-basis $(\alpha_j)$ of
+the extension. A sublist spans this column over the extension
+exactly when it spans every $x_j$ over $F$, by expanding coefficients
+in the second basis. Its port on $I_0$ is connected since the
+minimal repairs cover $I_0$, and scalar extension preserves ranks.
 
 \begin{proposition}\label{prop:visible-circuits}
 The inclusion-minimal nonempty sets $N(U)$ are exactly the circuits

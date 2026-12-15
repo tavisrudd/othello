@@ -26,7 +26,7 @@ with equation \(x_1+x_2+x_3=0\) in this basis. Put one representative
 of every projective point in \(P\). Two distinct points in \(T\)
 give a minimal support. Exchange one of their protected columns with
 an exterior one. The same two labels now fail to span \(T\), so
-every bound \(r\ge2\) sees the exchange.
+every bound \(\rho\ge2\) sees the exchange.
 
 Every exterior column \(v\), including each local column, occurs in
 a minimal triple. For a basis \(x,y\) of \(T\), take \(v\) and the
@@ -34,32 +34,54 @@ protected points of \(v+x,v+y\). These three columns span the ambient
 space and every pair includes a column outside \(T\). The protected
 points in \(T\) already occur in pairs.
 
-\paragraph{The full port \(\mathsf P\) can change with
-\(\mathsf B,\mathsf O,\mathsf S\) fixed.}
-Choose \(k>\max\{r,3\}\) and use a copy of the coordinate basis in
-each part. Partition the coordinates into two sets of size at least
-two and span \(T\) by their indicator vectors. No axis lies in \(T\).
-Every coordinate occurs in some vector of \(T\), so a support must
-supply all \(k\) axes. The minimal supports choose one copy of each
-and the bounded port is empty. Interchange the first two protected
-columns. A support using the first protected label and all local
-labels except the first now misses the first axis.
-
-\paragraph{The rank pair \(\mathsf M\) can change with
-\(\mathsf P,\mathsf O,\mathsf S\) fixed.}
-Use the same construction in dimension four with
+\begin{proposition}[Sharp radius]\label{prop:radius}
+For every $2\le t<k$ the radius $k$ suffices to recover $\mathsf P$.
+At radius $k-1$, even the minimal supports together with their exact
+coefficient maps, $\mathsf O$ and $\mathsf S$ can fail to determine
+$\mathsf P$. Every label in the examples occurs in a repair of size
+at most $t+1$.
+\end{proposition}
+\begin{proof}
+Every minimal support is independent, giving sufficiency. Fix a
+basis $x_1,\ldots,x_t$ of $T$ and put $m=k-t+1$. Choose
+$z_1,\ldots,z_{m-1}$ lifting a basis modulo $T$, and put
 \[
-           T=\langle e_1+e_2,e_3+e_4\rangle .
+                 z_m=x_1-\sum_{i<m}z_i .
 \]
-Interchange the second and third columns in both copies.
-The rule for choosing one label per axis is unchanged, since the
-two copies still pair the same labels. But the span of the first
-two local columns originally meets \(T\) in a line and now meets it
-in zero. Its sum with \(T\) has changed dimension from three to four.
+In each part include a group of labelled columns $z_i+u$,
+$u\in T$, for every $i$. Also include the target basis in $P$.
+Each exterior column $v$ belongs to a minimal repair comprising
+$v$ and $v+x_j$ for $1\le j\le t$ from its group. Indeed these
+columns are independent and their differences use every position.
+The protected basis is itself a minimal repair.
+
+Translate all columns of the first group in both parts by $-x_1$.
+This is a permutation within each part. If a selection misses a
+group, the represented groups have independent images modulo $T$.
+In any expression for a target vector the coefficients in each
+represented group therefore sum to zero. Translation changes none
+of these expressions, in either direction. If a selection meets
+every group it has rank $k-t$ modulo $T$, so at size at most $k-1$
+its span meets $T$ in dimension at most $t-1$.
+
+Finally take the $k$ positions originally carrying
+\[
+               z_1,\ldots,z_m,\quad z_2+x_j\quad(2\le j\le t).
+\]
+Their sum over the first $m$ positions gives $x_1$ and differences
+give the other basis vectors. They span $L$ and every position is
+used, so the repair is minimal. After translation the sum is zero
+and the only target space supplied is $\langle x_2,\ldots,x_t\rangle$.
+\end{proof}
+
+Taking $k=\rho+1$ and $t=2$ separates $\mathsf P$ from
+$\mathsf B,\mathsf O,\mathsf S$ for every radius under consideration.
+Example~\ref{ex:axes} already separates $\mathsf M$ from
+$\mathsf P,\mathsf O,\mathsf S$.
 
 \paragraph{Without visibility even \(\mathsf H,\mathsf O,\mathsf S\)
 can miss \(\mathsf M\).}
-Embed the four-dimensional example in dimension six and append
+Embed Example~\ref{ex:axes} in dimension six and append
 \(e_5,e_5,e_6\) to \(P\). Interchange the last two appended columns.
 For every \(A\), the added directions contribute a direct summand
 outside the original space. Thus \(T\cap V_A\) is unchanged, even
@@ -134,7 +156,7 @@ so it cannot exchange \([z]\) and \([z+x]\).
 
 \paragraph{For \(q>2\), \(\mathsf L\) can change with \(\mathsf D\)
 fixed.}
-Return to the four-dimensional example with two copies of each axis.
+Return to Example~\ref{ex:axes}.
 Multiply one protected column by a scalar in \(F^\times\setminus\{1\}\).
 All labelled directions and the target stay fixed. The local basis
 forces a linear equivalence on actual columns to be the identity,

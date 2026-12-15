@@ -1,4 +1,4 @@
-\section{What determines a linear repair port?}\label{sec:question}
+\section{Information in a repair system}\label{sec:question}
 A storage operator knows the public inner and outer codes, the block
 boundaries, the target and the unit price of each helper. There is
 no adversary. The operator can keep a table of the sets that work,
@@ -24,7 +24,8 @@ block under repair. The whole list is available in an external copy.
 The port below concerns the whole list, so either kind of label
 can occur in it.
 
-Write $r(A)=\dim V_A$ and $b(A)=\dim(V_A+T)$. Fix a radius $r\ge2$. The following table specifies the data retained.
+Write $r(A)=\dim V_A$ and $b(A)=\dim(V_A+T)$. Fix a radius
+$\rho\ge2$. The following table specifies the data retained.
 A linear isomorphism acts simultaneously on all the indicated objects.
 Labels are fixed unless explicitly forgotten. Write $[g]=Fg$ for a
 direction, recording zero separately, and let $S$ be the set of
@@ -34,7 +35,7 @@ nonzero directions, without multiplicities.
 \begin{tabular}{@{}cl@{}}
 \hline
  & Observation\\ \hline
-$\mathsf B$ & Minimal sets spanning $T$ of size at most $r$.\\
+$\mathsf B$ & Minimal sets spanning $T$ of size at most $\rho$.\\
 $\mathsf P$ & The full port, all inclusion-minimal $A$ with $T\subseteq V_A$.\\
 $\mathsf M$ & The two ranks $\dim V_A,\dim(V_A+T)$ for all $A$.\\
 $\mathsf H$ & The subspaces $T\cap V_A$ for all $A$, up to isomorphism of $T$.\\
@@ -72,14 +73,14 @@ within a single installed code.
 \subsection{The implication theorem}
 An arrow means that two designs agreeing on its input agree on its
 output. In a comparison $q,k,t,I,J,P$ and the radius are common.
-A rule is universal at fixed $q,r$ if it works for all remaining
+A rule is universal at fixed $q,\rho$ if it works for all remaining
 parameters. In particular the rules below need not be complete at
 an individually prescribed dimension. Call a label \emph{visible}
 if it belongs to some member of $\mathsf P$.
 
 \begin{theorem}[Joint determination]\label{thm:order}
 Start with any collection of the nine observations. For each prime
-power $q$ and each finite $r\ge2$, the observations it universally
+power $q$ and each finite $\rho\ge2$, the observations it universally
 determines are exactly those obtained by repeatedly applying
 \[
 \begin{gathered}
@@ -103,7 +104,19 @@ On the class where every label is visible, add just the rule
 $\mathsf H\longrightarrow\mathsf M$.
 \end{theorem}
 
-Thus, on visible lists over fields with at least four elements,
+\begin{example}[Four axes]\label{ex:axes}
+In dimension four use the coordinate basis once in each part and
+put $T=\langle e_1+e_2,e_3+e_4\rangle$. A minimal repair chooses
+one copy of each axis. Exchange the second and third columns in
+both copies. This keeps the same pairs of interchangeable labels,
+hence the entire port. It also preserves the direction set and every
+price since the columns have merely been permuted within each part.
+The first two local labels still have rank two, but their span met
+$T$ in a line and now meets it in zero. Its rank after adjoining
+$T$ has changed from three to four.
+\end{example}
+
+On visible lists over fields with at least four elements,
 even \emph{all} the rank, intersection, support, price and unlabelled
 field data together can miss a coefficient ratio. Over the ternary
 field intersections suffice for the labelled directions. Over the
@@ -114,8 +127,8 @@ Here is how to read the theorem operationally. On visible lists
 the coefficients of the full port, modulo changes of units at the
 columns, give $\mathsf K$. The response to every attached linear
 system acting through the target gives $\mathsf H$ in the model
-of Section~\ref{sec:contexts}. Allowing one specified helper per
-external block gives $\mathsf D$. With tags on the helpers we can
+of Section~\ref{sec:contexts} at any budget $s\ge k$. Allowing one specified helper per
+external block gives $\mathsf D$ by Proposition~\ref{prop:specified}. With tags on the helpers we can
 read $\mathsf L$ or, by keeping only counts, $\mathsf M$.
 Each description has its own equivalence convention.
 
@@ -125,8 +138,11 @@ uses it. This gives a represented version of the connected port
 reconstruction theorem of Lehman as stated in
 Mart\'i-Farr\'e, Padr\'o and V\'azquez~\cite[Theorem~2]{ports},
 and recovers coefficient information at the same time.
-For completeness of the rules we need a stronger kind of example
-than a separation of two observations. For each missing output we
-keep a maximal collection of other observations fixed. The two
-quantitative questions along the way are how many scalar placements
-one price table permits and how many tag decisions specify a target.
+To prove completeness, Section~\ref{sec:separations} holds a
+maximal collection of inputs fixed for each missing output.
+The last separation uses the omission family of
+Section~\ref{sec:omission} and the tag interpretation in
+Section~\ref{sec:lifts}. The adaptive bounds in
+Sections~\ref{sec:reference} and~\ref{sec:depth} can be read independently
+of the classification. In the latter, the list is supplied and the
+target varies.

@@ -1,12 +1,14 @@
 # Repair Prices and Subspace Containment in Linear Codes
 
+*What Determines a Linear Repair Port?*
+
 [Read the working note (PDF)](repair_prices.pdf) · Tavis Rudd · December 2026
 
-We classify which observations of a linear repair system determine which others, even when several observations are combined. We compare bounded and full families of minimal repairs, rank and intersection data, labelled representations, field coordinates and repair prices. The full family recovers every rank on the labels it uses. Differences of the repair equations recover the entire space of dependencies on those labels. We characterize the additional implications over the binary and ternary fields. For a proper target of dimension at least two, spanned by local helpers whose nonzero columns lie outside it, we determine the largest ambiguity left by all operational prices up to a common field multiplier. We also give the exact adaptive cost of identifying a target by tagged spanning tests on a known list. Eight inequivalent binary designs in degree six agree on both tables.
+A linear repair port lists the minimal sets of columns that span a target subspace. We classify the implications among nine observations of a repair system, including implications from combined data and the additional rules over the binary and ternary fields. The full port recovers the column rank of every subset of the labels it uses. Differences of repair equations recover all dependencies on those labels. Even with coefficients and prices, a cutoff one below the ambient dimension can lose a minimal repair. For a proper target of dimension at least two, spanned by local helpers whose nonzero columns lie outside it, we determine the largest ambiguity left by operational prices up to a common field multiplier. We also give the exact adaptive cost of identifying a target by tagged spanning tests on a known list. Eight binary designs in degree six are inequivalent under field multiplication yet agree on all operational prices and all labelled tag assignments.
 
-## What determines a linear repair port?
+## Reading guide
 
-Start with the nine observations in the first section. The implication theorem answers questions about combinations of tables. The final proof lists the largest collections that can still miss each output.
+Start with the nine observations in the first section. The implication theorem answers questions about combinations of tables. The final proof lists the maximal collections that can still miss each output.
 
 * The visible labels are exactly those used by some minimal repair. Differences of coefficient maps on minimal repairs recover the dependencies there.
 * Attaching other linear systems through the target gives an operational meaning to the subspaces supplied by each selection.
