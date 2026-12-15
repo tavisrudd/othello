@@ -1,0 +1,175 @@
+#+title: C1677 · Astra referee report on the finite and arithmetic argument
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c16-3637-708e-b3d1-5e27440741cf
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+I read the private direct argument for =sym5-fano-selmer= at
+=bf58a0dfc=, starting with =assembly.org=. The proposed central zero
+over F comes from a contradiction between one integral period of
+fixed cost and localizations of arbitrarily large order. Two stronger
+claims merit separate attention. For a given sign, one can prescribe
+the full linear functional on a finite Selmer module at a single
+inert place of exact depth. At this place a single global coefficient
+map realizes the period matrix of all tests after a fixed scalar loss.
+I find both deductions correct subject to the stated inputs.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c16-3637-708e-b3d1-5e26e12d9b1e
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+The arithmetic gain is uniformity as the raised level varies. Only
+the fixed adjoint has to be controlled across all levels. Even within
+one level the argument separates the availability of coefficient
+maps from the question of which classes global geometry supplies.
+This distinction is essential to the strength of the result.
+
+I checked =affine.org=, =one-arrow.org=, =square.org=, =compression.org=,
+=law.org=, =dual.org=, =adjoint.org= and =exponent.org=, following their
+arithmetic dependencies and the interfaces in C1675 and C1554.
+I assume the two primitive tame types with the specified polarized
+system, the definite period, free concentration, actual split
+annihilator, good models, global odd functionals, marked evaluations
+and the external theorems as stated. This report assesses the deduction
+from them. It does not independently certify automorphic descent,
+geometry, the analytic replay, the computer-assisted basis or priority.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27c16-3637-708e-b3d1-5e258456b78e
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+1. *Finite prescription.* The possible failure for nonfree Selmer
+   modules is that detecting every nonzero class separately might
+   give too few simultaneous evaluations. Here the evaluation image
+   on the elliptic kernel at depth n+1 is additive, hence linear over
+   the prime-power residue ring. Conjugation on the kernel acts on
+   the output coefficients alone. The residual full matrix span
+   lifts by Nakayama. Matrix units therefore give six copies of one
+   submodule of the finite dual. Its perpendicular vanishes by
+   restriction injectivity, since the central minus identity kills
+   inflation. Finite character duality identifies the size of the
+   perpendicular with the index of that submodule. This proves
+   surjectivity even for mixed orders. The signed last coordinate
+   at the chosen lift is independent of coboundaries. Squaring
+   doubles it on the selected sign and cancels it on the other.
+   The common scalar perturbation gives factors u² on the two
+   extreme roots and u⁴ on q, so both valuations are exactly n
+   already for n=1. No lift of a finite Selmer class to level n+1
+   is required.
+
+2. *Keeping the square in the fibre.* Inertia at t lies in the
+   affine kernel. Taking the 7 times 29-power of local Frobenius
+   preserves the six-cycle. The fixed affine data can include
+   generators for both signs. In the torus interpolation the two
+   exterior factors contribute opposite exponents, so 10+28=38
+   bounds each variable independently of word length. The full
+   diagonal torus separates the off-diagonal Lie weights. The
+   six-cycle and brackets give precisely the coset blocks, and
+   smoothness of the reduced group gives the full block product.
+   The only problematic derangement on six letters has order
+   three. Its image cannot generate a nontrivial coset of order
+   dividing four. This verifies the amendment for the primitive
+   ratio. No disjointness between the odd and affine images or
+   exclusion of all odd root ratios has entered.
+
+3. *Integral reconstruction.* The needed split relation annihilates
+   actual rational cohomology and bounds minimal polynomial degree.
+   The component argument in C1554 uses the faithful action after
+   passage to the reductive quotient and the strict inequality
+   21<29 in separating seven characters. The primitive diagonal
+   still separates the six exponents used by the two unipotents.
+   On the resulting detected systems the simultaneous simple locus
+   suffices for trace recovery. In =compression.org= the Gram matrix
+   is the product of a Vandermonde matrix, the binomial diagonal
+   and its transpose, with determinant (5!)⁶. Thus the integral
+   idempotent needs no division by a multiplicity index. The
+   complement contributes no fixed inertia cohomology since Φ−q
+   has a polynomial inverse there, also on tame coinvariants.
+   With y of order 14 only the entry from 1 to q survives the
+   Nakayama argument. Polarization applies at Φ because its chosen
+   square root normalizes the group and fixes Φ. Pairing the roots
+   gives xZ=0 over S itself, before the possibly nonreduced quotient.
+
+4. *Simultaneous law and converse.* The marked evaluation must hold
+   on the fixed test lattices, including sums of translated classes,
+   with a common unit. The C1675 edge is linear and the vertical
+   calculation applies to the difference of two such extensions.
+   The changed D is a unit by the single zero among the three pair
+   factors. The point at which an extension argument could fail is
+   descent from E. If Z²v lies in xU, then Z³v vanishes, whence
+   Zv vanishes on the original torsion-free lattice by generic
+   reducedness. Thus multiplication by the isolating operator sends
+   the kernel on E into a zero intersection. Only after descent
+   does self-injectivity over the truncated DVR apply, coordinate
+   by coordinate. The resulting tensor map works even when S/J has
+   smaller length than L, because the multiplicity quotient is
+   annihilated by J. Conversely any equivariant map intertwines the
+   compressed coefficients. They recover all traces through the
+   invertible Gram matrix, forcing the map on U to kill JU. The six
+   rows separate its outputs. This proves the exact loss and torsor
+   assertions. The optional rank bound uses the additional fixed
+   second column and saturation of M in the counting lattice. The
+   graph span alone need not supply that column.
+
+5. *Uniform bound and reciprocity.* The cotangent dual injects by
+   trace derivatives, and the polarization cocycle has the required
+   minus-transpose action. The finite specialization uses a
+   subquotient of the joint lattice reductions before any change
+   to dual numbers. Tensoring the resulting self-extension with
+   the dual lattice and pulling back along the identity gives
+   weights in [−5,5]. Scalar invariants lift, so unbounded exponent
+   would produce a nonzero compatible lattice class by finite
+   branching. The unramified coefficient fields, width ten and
+   split place over 29 give the stated LTXZZ and Allen interfaces.
+   The adjugate thus gives an actual operator with the stated cost.
+   I checked absence of local invariants at 2,3,11,t and the use
+   of purity at the other good places. At 29 the graph comparison
+   precedes the finite pushout and [−3,2] is self-dual under the
+   Tate shift. Testing every additive character after passing to
+   the ordinary Tate dual avoids a coefficient different. An image
+   of order 29^j pairs through the ideal generated by 29^(n−j).
+   Consequently every functional kills the graph span multiplied
+   by ϖ^(L−ej), giving precisely the claimed exponent bound. No
+   estimate for the cardinality of the Selmer module follows.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27c16-3637-708e-b3d1-5e248d01ee76
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+- Give one definitive prescription before the auxiliary lemmas.
+  Use =dual.org= for the extra elliptic digit, =one-arrow.org= for
+  the ratio and block coset, and =affine.org= for the kernel.
+  The order-14 lift in the older prescription and the order-28
+  averaging lift do not themselves prescribe exact depth. The
+  replacement reduces to the required signed action at level n.
+- State explicitly that each functional gets its own infinite
+  set of primes. At a single prime the assertion covers every
+  class of one sign at once and annihilates the other sign.
+  Likewise the simultaneous period map uses one fixed pair of
+  lattices at a fixed place, with compatible reductions.
+- Keep the optional optimal loss for the full extending module
+  separately labelled from the optimal loss on the graph span.
+  The latter suffices for the contradiction. The former can
+  involve additional local classes.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27c16-3637-708e-b3d1-5e2350b26cc2
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+Minor revision of this part. I found no mathematical obstruction
+to the finite prescription or simultaneous integral law under
+the specified hypotheses. Consolidating the superseded prime
+choices would make the proof much easier to check. The central
+zero still depends on the other inputs identified above, so this
+recommendation is confined to the arithmetic implication.
