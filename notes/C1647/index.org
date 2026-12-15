@@ -95,12 +95,11 @@ Full statements and proofs: [[file:report.org][report.org]].
 
 Matched comparison, one score-1 option at each nonzero cell of an r by r
 capacity box: present answers need 2r + O(log r) bits, and unlimited named
-edits need exactly r^2 + 2r. With k edits before a refresh, the need is order
-r sqrt(k), up to a factor log k. A bitmap with a lower-order index supports
-logarithmic updates and reads.
+edits need exactly r^2 + 2r. Through k further edits the exact
+quotient is H_k, with Θ((r+1) sqrt(k+1)) bits for 0 ≤ k ≤ N−1. A bitmap
+with a lower-order index supports logarithmic updates and reads.
 
-Decision for C1642: keep only the present-answer table when edits use profiles
-without labels, when the number of named edits before refresh is bounded, or
-when the current source is retained and its access is charged. Otherwise keep
-the labelled source with an index. Timing must measure source access, index
-maintenance, batch size and assignment output.
+For C1642 keep counts for symmetric profile edits, H_k for bounded named
+edits, and the labelled source for unlimited named edits. A present-answer
+cache can rely on access to the current source if that cost is charged.
+Measure source access, index maintenance, batch size and assignment output.

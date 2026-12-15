@@ -14,11 +14,11 @@ On one family with two capacities equal to r, the matched comparison is:
 | What must remain exact             | Bits needed                     | Representation that attains it |
 |------------------------------------+---------------------------------+--------------------------------|
 | present answers under outside jobs | 2r + O(log r)                   | boundary path                  |
-| answers through k more named edits | order r sqrt(k), within a log k | lightly covered cells          |
+| answers through k more named edits | Θ((r+1) sqrt(k+1))              | quadtree of H_k          |
 | answers through any named edits    | exactly r^2 + 2r                | one availability bit per cell  |
 
-The middle row is for 1 ≤ k ≤ r(r+3)/2. The bitmap is wasteful for present
-answers and optimal for edits. If the current source remains readable, no
+The middle row is for 0 ≤ k ≤ N−1. The bitmap is wasteful for present
+answers and optimal for unlimited edits. If the current source remains readable, no
 extra bits are needed, and the question becomes one of work.
 
 * Model
@@ -34,7 +34,7 @@ are total and idempotent, so every separating sequence below is legal. Write
 V(b) = 1 if an available a satisfies a ≤ b, and 0 otherwise.
 
 A summary is exact if it alone, together with the later edits, determines the
-later readings. Bits are worst case. Work is counted in probes or operations on
+later readings. Bits are worst-case fixed-length logical bits, excluding final word padding. Work is counted in probes or operations on
 words of w bits, where w ≥ r_2 + 1 and a cell address fits in a word. The reading
 is the best score. Labels are treated separately.
 
@@ -103,14 +103,17 @@ Proof. If two sources differ at a, withdraw every other option and read V at
 full capacity. The readings are 1 and 0. All 2^N sources are therefore
 distinguishable. The availability vector attains N bits. ∎
 
-*Proposition 4.* N + O(r_1 log r_2) bits support an edit and a read V(b) in
-O(log r_1) operations.
+*Proposition 4.* N + O((r_1+1) log(r_2+2)) bits support an edit and a read
+V(b) in O(log(r_1+1)) word operations including bit scans.
 
-Proof. Store each column as a word and keep its lowest available second
-coordinate in a minimum tree over columns. An edit changes one column and one
-tree path. V(b) = 1 exactly when the minimum over columns 0..b_1 is at most b_2. ∎
+Proof. Pack columns in contiguous fields of r_2+1 bits, including a dummy
+zero at the origin. A field spans at most two words. Keep the lowest
+available second coordinate in a minimum tree over columns, packing each
+minimum in ceil(log2(r_2+2)) bits with r_2+1 for empty. An edit changes
+one column and one tree path. V(b) = 1 exactly when the minimum over
+columns 0..b_1 is at most b_2. ∎
 
-So extra space of lower order suffices for fast updates. An eagerly stored path
+The index costs lower-order space as r_2 grows. An eagerly stored path
 can change by order r after one edit: let (1,1) and (r,r) be the only available
 cells and withdraw (1,1).
 
@@ -122,43 +125,59 @@ cells and withdraw (1,1).
 Let r_1 = r_2 = r and R = r + 1. Every V(b) may be read. For a source x let
 H_k(x) be the available cells with at most k available cells strictly below them.
 
-*Theorem 5.* H_k(x) determines every reading through the next k named edits.
-The minimum number of bits is at least order R sqrt(k+1) and at most order
-R sqrt(k+1) log(k+2), for 0 ≤ k ≤ r(r+3)/2.
+*Theorem 5.* Two sources have the same answers through k further named
+edits exactly when their H_k sets agree. For every 0 ≤ k ≤ N−1 the minimum
+space is Θ(R sqrt(k+1)) bits. From N−1 edits onward it is exactly N bits.
 
-Proof of sufficiency. After at most k edits suppose an unedited, initially
-available cell lies below b. Choose a minimal such a. Every initially available
-cell strictly below a was edited, so there are at most k of them and a is in
-H_k(x). Edited cells have known final availability. Thus H_k(x) and the edits
-determine V(b).
+Proof. For sufficiency, suppose an unedited initially available cell lies
+below or at b after at most k edits. Choose a minimal such a. Every initially
+available cell strictly below a was edited, so a belongs to H_k. Edited
+cells have known final availability.
 
-Lower bound. Let h be the largest integer with h(h+1)/2 ≤ k + 1. Then h ≤ R.
-Consider all subsets of the band r ≤ i + j < r + h. A cell in the band has at
-most h(h+1)/2 - 1 ≤ k band cells strictly below it. If two subsets differ at a,
-withdraw the available cells strictly below a and read V(a). The answers are 1
-and 0. The band has hR - h(h-1)/2 ≥ hR/2 cells, each giving one independent bit.
+Conversely choose a minimal a in the symmetric difference of the kept sets.
+The kept cells strictly below a agree and number at most k, by the side
+keeping a. They are all the available predecessors on either side. Indeed,
+the first k+1 available predecessors in any linear extension are kept, or
+all are kept if fewer exist. Thus a itself is available on just one side.
+Withdraw the common predecessors and read V(a). This also proves exactness
+using withdrawals alone. At k ≥ N−1 every available cell is kept.
 
-Upper bound. Put t = ceil(sqrt(k+1)) and divide the box into t by t blocks. On
-each diagonal of blocks, every cell of a lower block is strictly below every
-cell of a higher one. The highest occupied block contributes at most t^2 cells
-of H_k(x). All kept cells in lower blocks lie below a kept cell, so there are at
-most k. There are at most 2 ceil(R/t) - 1 diagonals. Hence H_k(x) has
-M = O(Rt) cells.
+Equivalently, on any finite poset with reads of all principal lower sets,
+the shortest delay is the minimum number of common strict predecessors
+over minimal cells of the original symmetric difference (infinity if empty).
+Withdrawal proves the upper bound. A separating read needs an unedited
+differing cell under its budget. Choose a minimal original difference at
+or below that cell. All its common predecessors must have been turned off.
 
-Split H_k(x) into successive minimal layers. A cell in layer j, counted from 0,
-has at least j kept cells strictly below it, so there are L ≤ k + 1 layers. A
-layer with m cells has at most C(R,m)^2 ≤ (eR/m)^(2m) possibilities. Concavity
-bounds the total by 2M log2(eRL/M), plus O(M) bits for the layer sizes. This
-expression increases with M up to RL. Substituting the bound on M and L ≤ t^2
-gives O(Rt log(t+1)). ∎
+Lower bound. Put h = floor(sqrt(k+1)). Partition levels 1..2r of i+j into
+consecutive bands of h levels, allowing a short last band. The largest has
+at least N/ceil(2r/h) = Ω(Rh) cells. Within a band each predecessor has
+both coordinate deficits less than h. Thus there are at most h²−1 ≤ k
+strict predecessors. Every subset of the band equals its own H_k, giving
+one independent bit per cell.
 
-For k = 0 this is the boundary path up to a constant factor. At the upper end it
-reaches order N, where the plain N-bit vector is also sufficient, so the
-logarithm can be dropped there.
+Upper bound. Pad the square to side P, the next power of two at least R.
+Encode H_k by one root occupancy bit and four child occupancy bits for
+each occupied internal quadtree node in a fixed traversal. At a resolution
+of n by n squares, each occupied square has at most k occupied squares
+strictly smaller in BOTH indices. Pick one kept cell in each such square.
+All are strictly below any kept cell of the original square.
+
+Put t = ceil(sqrt(k+1)). Group these squares into blocks of t by t,
+truncating at the edges. On each diagonal of blocks (fixed difference
+of block indices), the highest occupied block contributes at most t²
+occupied squares. All earlier blocks together contribute at most k,
+by comparison with one occupied square in that highest block. For n ≥ t
+the 2 ceil(n/t)−1 diagonals give O(nt) occupied squares. For n < t use
+n² ≤ nt. Summing over n = 1,2,4,...,P costs O(Pt) bits. ∎
+
+The exact number of classes is the number of subsets whose members each
+have at most k strict predecessors in that subset. Every output H_k has
+this property and every such subset is a fixed point. If k < N−1, the
+full set fails the property, though rounding can still cost N bits.
 
 *Corollary 6.* The summary updates itself while its edit allowance decreases.
-From H_k(x) and one edit one can compute H_(k-1) of the new source. After the
-allowance is spent, the source must be consulted again.
+From H_k(x) and one edit one can compute H_(k-1) of the new source. For a new allowance, H_0 alone generally needs a refresh.
 
 Proof. An initially available cell outside H_k(x) has more than k initially
 available cells below it, so after one edit it has more than k - 1. For any cell
@@ -166,6 +185,16 @@ c, list the available cells below it in an order extending ≤. The first k + 1
 of them are in H_k(x). Thus a count of kept cells below c is either exact or
 already exceeds k. This decides membership for a newly available c as well as
 for the old cells. ∎
+
+For an implementation one can defer pruning. Start with H_k and apply
+the assignments directly to this set. The sufficiency proof remains valid
+at every prefix. At most k new leaves are added. At resolution n they add
+at most min(n²,k) occupied squares. Summing over dyadic n gives
+O(k(1+log(P/sqrt(k)))) = O(P sqrt(k)) additional bits for k ≥ 1.
+A sequential traversal can rewrite the packed tree with one leaf changed
+or answer a rectangle query in O(R sqrt(k+1)) word operations on the encoding
+with word-sized coordinates, using two buffers for a rewrite. This gives a
+space-matched baseline without computing predecessor counts.
 
 * When the source is still readable
 :PROPERTIES:
@@ -179,15 +208,16 @@ for the old cells. ∎
   be available and all (0,j) unavailable. Every choice of cells above (1,0)
   has the same path. After withdrawing (1,0), full-capacity feasibility is the
   OR of r_1(r_2+1) - 1 unseen bits. In the worst case this needs a probe to every
-  word containing one of them, of order N/w when packed. Proposition 4 avoids
+  word containing one of them, of order ceil(N/w) when packed. Proposition 4 avoids
   this scan using lower-order extra space.
 - *Initial source readable, edits not applied to it.* After at most j
   availability edits the needed overlay has exactly
   ceil(log2(sum over i ≤ j of C(N,i))) bits in the worst case. All such
-  differences are reachable and separable by Theorem 3. A list of changed
+  differences are reachable and separable by Theorem 3. This assumes
+  unlimited future edits after the overlay is saved. A list of changed
   addresses uses about j log2 N bits.
 - *Refresh every k edits.* Corollary 6 gives correct answers between scans.
-  Amortized source access is O(N/(wk)) words per edit. This counts only source
+  Amortized source access is O(ceil(N/w)/k) words per edit. This counts only source
   probes. Maintaining H_k has its own local cost, not bounded here.
 
 * Names, counts, labels and histories
@@ -234,12 +264,17 @@ and many reported choices, so eager assignments need their own bound.
 :ID: org:01a27af5-3186-70cb-a4fb-5bd78690703a
 :ADDED: [2026-12-15 Tue 11:26]
 :END:
-Retain the small present-answer table only when at least one condition holds:
-1. later edits come from the profile language and labels are not reported;
-2. a bound k on named edits before refresh is known;
-3. the current source is kept, and its access cost is charged.
+Match storage to the permitted future.
+1. For profile edits with symmetric answers keep profile counts.
+2. For k named edits in the grid model keep H_k until refresh.
+3. With a readable current source a present-answer table can be a cache.
+   Charge for source access.
+4. For unlimited named edits without that access keep the labelled source.
 
-Otherwise keep the labelled source with a small index. The result is useful for
+Even one withdrawal can expose a hidden option. The present table alone
+does not implement the first two policies.
+
+The result is useful for
 families with many dominated options, where the path is much smaller than the
 source. It does not help when most options are already on the frontier.
 It also does not show that a factored plan beats a table for general scores.
@@ -257,9 +292,12 @@ output. No machine performance follows from the state counts.
   options are invisible now and individually visible after withdrawals.
 - *Settled:* the intermediate exponent is 1/2. A cell covered by few others can
   still belong to a band whose depth is the square root of the allowance.
-- *Open:* the log k factor in Theorem 5.
+- *Settled in review:* the diagonal bound applies at every resolution.
+  Quadtree coding removes the logarithm. Minimal differing cells establish
+  necessity and the band argument covers the full range of k.
 - *Open:* the same comparison with scores 0..S and with several families. Not
   needed for the gate.
-- *Open:* local update time for H_k without rebuilding it.
+- *Open:* fast local updates in the same bit bound. Deferred pruning
+  gives a linear rewrite baseline.
 - *Open:* prior work. The nearest topics to check are k-skybands, top-k view
   maintenance and dominance counting. C1644 recorded only the top-k source.
