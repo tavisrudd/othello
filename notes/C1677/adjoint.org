@@ -1,0 +1,265 @@
+#+title: C1677 · A fixed arithmetic bound for the denominator
+#+date: 2026-12-15
+
+* Statement and notation
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f750d54000
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+The fixed trace loss h₀ in [[file:exponent.org][the exponent estimate]] can
+be taken to be e times the length of a single finite
+29-primary group intrinsic to E and F, independent even
+of the split prime t and the coefficient extension. The
+group below uses the torsion crystalline local condition.
+No equality with a conjectural Tamagawa factor is asserted.
+
+Let p=29 in this note only, k=Q(√3), F=k(√−11),
+\(W=\mathrm{Sym}^5 H^1(E_{\overline{\mathbf Q}},\mathbf Z_p)\)
+and \(M=\operatorname{End}(W)\). Use untwisted cohomology
+and the convention that the cyclotomic character has weight −1.
+On the absolute group of F take the conjugation action on M.
+Extend to k as in [[file:../C1554/allen-adjoint.org][the fixed adjoint calculation]] by
+\[
+  c X=-B X^{\rm t}B^{-1},\qquad B=CJ^{-1},
+\]
+for complex conjugation c, its matrix C on W and the
+alternating pairing J on W. This includes the scalar line.
+Let Σ consist of all places over 2,3,11,p. Put
+\[
+ D_j=H^1(G_{F,\Sigma},M/p^j)^{c=1}_{\mathrm{ns},p},
+       \quad D_\infty=\varinjlim_j D_j.
+\]
+Here c acts on cohomology using this extension, and ns means
+that at each place above p the extension of the trivial
+Z_p module by M/p^j has all its reductions torsion crystalline
+in [−5,5], as in [[https://arxiv.org/abs/1912.11942v3][LTXZZ 2.2.4–5]].
+There is no further condition in this definition.
+
+With the inputs for the even trace ring of
+[[file:../C1554/uniform-traces.org][C1554]], its augmentation cotangent length over O is at most
+\[
+                       e\,\mathrm{length}_{\mathbf Z_p}D_\infty,
+        \qquad e=v_\varpi(p).
+\]
+In particular this bounds the cost by the same determinant
+argument. Only the even level matters for Σ. Keep it
+hyperspecial outside 2,3,11 before raising as in
+[[file:local.org][the local construction]], and kill the one moving inertia
+entry before taking the joint trace algebra.
+
+* Finite coefficient facts
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f646e463ac
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+The transitions multiply by p. They are injective on H¹:
+the invariants of M/p^j on the absolute group of F are
+the scalars and they lift. Indeed the residual image spans
+the full matrix algebra by absolute irreducibility, hence
+also integrally by Nakayama. The same observation proves
+that H¹ at j is precisely the subgroup killed by p^j at
+any later stage. Use the two coefficient sequences as in
+[[file:exponent.org][the order reduction]]. This remains true after imposing
+c-invariance and the crystalline condition. For the latter
+use the pullback to a splitting in the quotient, exactly as
+for T in that note. Conversely a pushout along an inclusion
+preserves the finite test, since both the old middle term
+and the new coefficients pass it. M is a lattice in a
+crystalline representation of the indicated weights by
+good reduction.
+
+Each D_j is finite by bounded-degree ramification finiteness,
+using the semidirect product of the fixed action and the
+additive coefficient module. If the union had unbounded
+exponent, there would be classes of exact order p^j in D_j
+for arbitrarily large j. Reducing to smaller levels gives
+classes of full order there by the preceding identifications.
+Finite branching gives a compatible system with nonzero
+first reduction. Continuous H¹ of the lattice is the inverse
+limit since the invariant groups are finite. This system
+yields a nonzero rational class as well: the lattice group
+has no p-torsion by lifting residual invariant scalars.
+
+At places above p, the middle lattice in the resulting
+extension of Z_p by M has all reductions torsion crystalline
+in [−5,5]. Indeed each is a pushout followed by quotient of
+the tested local extension at that exponent. Apply LTXZZ
+2.2.6 (unramified base, width 10) directly to M. This gives
+a rational crystalline class. Restriction from k identifies
+the invariant class with a unique adjoint class over k by
+index two. The coefficient place of k splits in F. Thus
+the class is geometric there. [[https://arxiv.org/abs/1411.7661v2][Allen Theorem A(1)]]
+annihilates it by the fixed checks in [[file:../C1554/allen-adjoint.org][C1554]].
+This contradiction bounds the exponent. The union is then
+one of its finite terms. No effective stabilization index
+is inferred.
+
+* Injection of every augmentation cotangent dual
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f58269edfd
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+Let R be the joint trace algebra D of C1554 after killing
+the moving inertia, θ its augmentation to O, I the augmentation
+ideal and \(L=I/I^2\). Use the free rank-six representation
+over R and align its specialization with W. For any j each
+linear functional L→O/p^j gives the dual-number lift
+\[
+   b\longmapsto\theta(b)+\epsilon\lambda(b-\theta(b))
+                      \pmod{p^j,\epsilon^2}.
+\]
+Its cocycle on W has trace derivative on each group element
+equal to the corresponding value of λ on the trace difference.
+These differences generate L, so the induced O-linear map
+to H¹ is injective. Coboundaries have zero trace derivative.
+Polarization puts the image in the c-fixed part *already at
+finite level*. Indeed the conjugate-dual lift via B with
+the fixed multiplier has identical traces. The unit trace
+pairing on 36 basis elements identifies the lifts up to
+conjugacy over the dual numbers. Explicitly the same trace
+Gram matrix determines multiplication from triple traces.
+The resulting matrix-algebra automorphism is inner by
+choosing a generator of the first matrix-unit line and
+transporting it to the other lines. Its reduction modulo
+ε centralizes W, hence is scalar, so the conjugator can
+be chosen to reduce to the identity. The two cocycles
+are therefore cohomologous.
+
+At p the dual-number lift is a torsion crystalline
+self-extension in [0,5] by the finite specialization
+argument of C1554. To see the precise implication for M,
+forget the nilpotent scalar and then project onto a Z_p
+basis coordinate of O in the submodule, pulling back the
+quotient along W/p^j→W/p^j ⊗ O by the unit. The result is
+a self-extension of W/p^j in the same interval. Pullbacks
+and pushouts here are subquotients of sums. Tensor with
+the free dual lattice W* to put this extension in [−5,5].
+Tensoring a lattice-subquotient presentation with that
+lattice is exact and proves the asserted weight bound.
+Pull back along the invariant identity Z_p→M/p^j in
+the quotient. This gives precisely the corresponding
+cocycle extension by M/p^j. Every reduction passes the
+torsion test, since it embeds or is a quotient of a
+submodule of the sum of the tested finite extension and
+a trivial cyclic module of sufficient order. Thus
+\[
+   \operatorname{Hom}_{\mathcal O}(L,\mathcal O/p^j)
+                   \hookrightarrow D_j\otimes_{\mathbf Z_p}\mathcal O .
+\]
+The right side has length at most e times the length
+of D∞. Taking j large rules out a free summand and
+gives the proposed bound for L. The adjugate determinant
+on generators of I then supplies the required actual split
+operator with that exact target valuation after scaling.
+
+* Why the scalar direction costs nothing
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f4ee0ab39f
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+In fact every class in D_j is unramified in the cohomological
+sense at the places over 2,3,11. It suffices that
+\(H^0(F_v,M/p(1))=0\), where M is trace self-dual.
+Indeed local duality kills H² for all j. The inertia
+cohomology in degree one is finite (tame pro-p quotient
+after prime-to-p invariants). Its Frobenius coinvariants
+are H² by Hochschild–Serre, so its invariants also vanish.
+
+- At 2 the inertia centralizer is fixed by residue Frobenius:
+  on W the latter is scalar times inertia by the tame
+  calculation in [[file:exponent.org][the four-prime check]]. The extra twist
+  gives 4.
+- At 3 the elliptic discriminant is −11 modulo 29, a
+  nonsquare. The ratios on W lie in the norm-one group
+  of order 30, and 3 is not in this group since 3²≠1.
+- At 11 the residual unipotent has one Jordan block by
+  the Tate calculation. Its centralizer consists of
+  powers zero through five of its logarithm in linear
+  combination. Conjugation sends that logarithm to 11
+  times itself, so the twisted eigenvalues are 11^i,
+  1≤i≤6. None is one modulo 29.
+
+This argument also covers t if admitted as an exception.
+Frobenius on W modulo p is scalar and the twist contributes
+nontrivial t. The resulting unramified classes already factor
+through the smaller Galois group since M itself is unramified
+there. Thus adjoining t does not change any D_j.
+
+Trace divided by six projects onto scalars. At p a scalar
+class passing the [−5,5] condition pairs trivially with
+all Kummer classes of units modulo p^j by LTXZZ 2.2.6–7
+over Z_p. The latter are reductions of crystalline classes
+on Z_p(1), with the dual interval [−6,4]. Here 10≤27/2.
+Local reciprocity makes the scalar character unramified.
+It is thus an everywhere unramified additive character of
+F. The ideal class group has trivial 29-part. Indeed
+the discriminant is 132², giving Minkowski bound
+\(198/\pi^2<21\). Every prime outside 2,3,11 of norm
+at most 20 would have to split completely, since the
+next possible residue characteristic is 5. Among
+5,7,13,17,19 only 13 splits in Q(√3), and −11 is
+nonsquare there. Each prime over 2 or 3 is ramified over
+Q(√−11) of class number one, and each over 11 is ramified
+over Q(√3) of class number one. Thus their squares are
+principal. This also explains the support reduction
+for the determinant of the hyperbolic group.
+
+* What remains in the bound
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f3cea88617
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+Put \(U=H^1(E_{\overline{\mathbf Q}},\mathbf Z_{29})\).
+As a module over k's absolute Galois group the fixed
+adjoint splits as
+\[
+   \bigoplus_{r=0}^5 \mathrm{Sym}^{2r} U
+       \otimes(\det U)^{-r}\otimes\eta_{F/k}^{\,r+1}.
+\]
+Indeed identify End W with \(W\otimes W\otimes(\det U)^{-5}\)
+by the alternating pairing. Minus adjoint-transpose is
+the flip of the two factors. The summand of contraction
+index i=5−r has exchange sign \((-1)^i\), since each
+inserted determinant is antisymmetric. The usual
+Clebsch–Gordan splitting is integral here. To check it,
+multiply symmetric tensors in the two variables by i
+copies of the determinant after polarizing degree 10−2i
+into two equal parts. All factorials up to ten are units.
+Modulo 29 these are nonzero maps from distinct simple
+SL₂ modules (degrees 0,2,…,10), as seen on the highest
+monomial. Their dimensions add to 36. Nakayama gives
+the splitting on lattices. The dualizing determinant
+accounts for the indicated power. The r=0 term has
+just been excluded.
+
+Equivalently the five remaining even powers over k give
+two characters each over Q by restriction of scalars
+and the commuting involutions. On restriction to F the
+local tests can simply be retained. For r odd the two
+rational twists have square classes 1,3, for r even they
+have −11,−33. This follows by extending the prescribed
+character of Gal(F/k) to the Klein four group. Taking
+cohomology and local conditions commutes with these
+direct sums and idempotents since 2 is a unit. The cost
+is thereby isolated in even-power groups, separate from
+the fifth-power class under test. Their individual lengths
+have not been computed.
+
+* Source boundary
+:PROPERTIES:
+:ID: org:01a27c04-0f12-77ac-ba48-e3f2f982a460
+:ADDED: [2026-12-15 Tue 16:22]
+:END:
+
+Use the hypotheses and primary citations in the linked
+C1554 checks. Direct consultation of LTXZZ v3 2.2.4–7,
+cache arXiv:1912.11942, SHA-256
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+The new argument bounds the simultaneous cotangent lengths
+by a fixed finite arithmetic group. It does not give the
+reverse inequality.
