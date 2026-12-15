@@ -1,0 +1,108 @@
+#+title: Simultaneous Nonvanishing of Odd Symmetric Power L-Functions in Abelian Extensions
+#+date: 2026-12-15
+
+Proposed charter for Tavis Rudd · proposed alias odd-symmetric-nonvanishing.
+Private proof baseline 0f8a2cc3d. No manuscript, PDF or journal choice yet.
+[[file:evidence.org][Claim map, calibration and review decisions]] · [[file:checklist.md][Checklist]]
+
+* The question and the lead theorem
+:PROPERTIES:
+:ID: org:01a27b07-381f-771a-9291-8b1927558d3c
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+Start with a non-CM elliptic curve over Q whose symmetric fifth has a
+nonzero central value. It has just one critical point. How large an
+abelian extension can we choose while keeping that value nonzero after
+twisting by every finite-order character of the extension?
+
+Lead with =thm:one-extension= in [[file:../C1651/infinite.org][C1651, opening statement]].
+Take any finite list of odd symmetric powers of non-CM elliptic curves
+over Q, allowing different curves and quadratic twists. Assume every
+initial central value is nonzero. One totally real, tamely ramified
+abelian extension works for every member of the list and every continuous
+finite-order character. Its Galois group contains countably many direct
+product factors of each cyclic prime-power order above a common threshold
+on the prime. Display the full product. Every finite abelian group with
+prime divisors above the threshold occurs as a quotient.
+
+State the prescribed Frobenius and splitting conditions alongside the
+theorem. Give local degree bounds, cyclic decomposition groups and
+Northcott finiteness in a refinement immediately following it. The
+memorable point is that the same field works at all these orders, even
+with arbitrarily slow growth of the allowed local degrees.
+
+* Intended readers
+:PROPERTIES:
+:ID: org:01a27b07-381f-771a-9291-8b18140d1f92
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+Primary readers study critical values of automorphic L-functions,
+modular symbols and nonvanishing in character families. Aim for a
+specialist number theory journal with room for both automorphic and
+arithmetic arguments. Moderate confidence until the proof length and
+overlap review are settled. Assume local representations, Hecke operators
+and class field theory. Use unitary center 1/2 throughout. Give the
+classical center n for Sym^{2n−1} once. Distinguish the order prime ℓ
+from conductor primes q and use arithmetic Frobenius consistently.
+
+For arithmetic geometers, explain once why the indexed cycle evaluation
+is integral and why nonzero evaluation detects a central value. Describe
+the resulting characters as characters of finite subextensions. Neither
+a general introduction to Shalika models nor a Selmer conjecture is needed.
+
+* One proof
+:PROPERTIES:
+:ID: org:01a27b07-381f-771a-9291-8b1769d10823
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+1. Fix one cohomology class per initial representation. Component sums
+   at every translated level lie in a fixed finite integral span.
+2. Compute the twisted full-rank transition by counting graphs in two
+   blocks. Show the two rank-zero cosets in GL₂. Then use reciprocity
+   to finish the calculation in every rank.
+3. For one large ℓ, a unit at the starting level survives every finite
+   product on the selected support. Make this a separate theorem.
+4. When changing ℓ, an old period may cease to be a unit. Keep its
+   exact conductor support. A minimum-valuation cylinder and Fourier
+   inversion supply a common finite correction for all the old twists.
+5. Apply this step in two ways. Descending prime order yields a field
+   count. Splitting at previous conductors allows repeated primes
+   indefinitely and proves the lead theorem.
+
+Expand step 4. The same initial nonzero can be used for arbitrarily
+many conductor primes, but the list of periods changes at a new order
+prime. Explain that change before introducing the product measure.
+
+* Placement and limits
+:PROPERTIES:
+:ID: org:01a27b07-381f-771a-9291-8b1623cf7e4c
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+Open with the question, the extension theorem and a short explanation
+of the period argument. State the unrestricted single-ℓ result and
+the separate finite-group count before the detailed proofs. The
+count concerns all qualifying fields, not just subfields of the one
+extension. No claim of optimality for the logarithmic exponent.
+
+Use one local proof. Keep the exact comparison with prior Euler relations
+near it. Place the height exclusion and the weight-two rational-point
+consequence at the end. Cut the separate general Shalika theorem, the
+duplicate untwisted derivation, extended density tables and cubic
+threefold motivation. Keep explicit all sign, level and seed conditions.
+The trivial character shows at once why this cannot produce a first
+central nonzero. No higher-power Selmer vanishing is asserted.
+
+* Approval
+:PROPERTIES:
+:ID: org:01a27b07-381f-771a-9291-8b15947bc682
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+The one-paper recommendation follows Tavis’s preference for consolidation.
+The lead theorem, title, scope and audience await approval. No existing
+paper is to be merged or revised here. After approval, draft against
+the claim map, then obtain a fresh blind read of the assembled article.

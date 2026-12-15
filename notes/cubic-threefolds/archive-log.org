@@ -152,6 +152,7 @@
 - [2026-12-15 Tue 10:32] [[file:../C1648/index.org][C1648]] — Bounded priority screen and extraction complete. Joint tame statement remains a candidate pending proof review. No public claims.
 - [2026-12-15 Tue 10:37] [[file:../C1649/index.org][C1649]] — Directed finite-level proof check complete. Added mixed odd powers and prescribed Frobenius. Imports and release boundaries recorded.
 - [2026-12-15 Tue 11:14] [[file:../C1651/index.org][C1651]] — Mixed abelian extension count and locally cyclic Northcott tower checked under imports. Referee clarifications applied. No public novelty claim.
+- [2026-12-15 Tue 11:46] [[file:../C1652/index.org][C1652]] — Proposed charter and evidence map ready for author decision. Drafting remains unapproved.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

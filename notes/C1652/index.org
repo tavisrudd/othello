@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1652
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Continue C1651 with a private editorial brief for one analytic paper, following the author’s consolidation preference.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 11:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 11:46]
+  Note: Proposed charter and evidence map ready for author decision. Drafting remains unapproved.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,23 @@ Prepare one editorial charter for simultaneous tame nonvanishing of odd symmetri
 
 Own notes/C1652 and lane metadata only. Use the C1649 and C1651 proof package at 0f8a2cc3d. One proposed charter, evidence map, calibration and checklist. No manuscript or export.
 
-* TODO Prepare one editorial charter for simultaneous tame nonvanishing of odd symmetric powers
+* DONE Prepare one editorial charter for simultaneous tame nonvanishing of odd symmetric powers
 :PROPERTIES:
 :ID: org:01a27b05-96cf-721f-aeb4-00da21d7f8f9
 :ADDED: [2026-12-15 Tue 11:44]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 11:46] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Stop at an explicit recommendation for Tavis. Record the approval boundary and the review that must follow a draft.
+
+- [[file:brief.org][Proposed one-paper charter]] · no draft authorized yet.
+- [[file:evidence.org][Claim map, reader calibration and prior review disposition]]
+- [[file:checklist.md][Preparation checklist]] · reviewed proof baseline 0f8a2cc3d.
+
+The decision requested is approval to draft one paper on simultaneous
+nonvanishing, leading with the infinite abelian extension and retaining
+the independent discriminant bound. No change to C1650.

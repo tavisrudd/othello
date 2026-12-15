@@ -1,0 +1,114 @@
+#+title: Editorial evidence for odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+* Claim map
+:PROPERTIES:
+:ID: org:01a27b07-3828-7327-a322-386ca97d998f
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+Locations refer to the private proof set at 0f8a2cc3d. Labels are
+proposed. The local proofs below are arguments under cited imports.
+There are no numerical, formal or certificate-dependent claims.
+
+- =thm:one-extension= · principal · C1651/infinite.org §§1–2.
+  Use the product over ℓ>B, m≥1 and countably many copies of Z/ℓ^m.
+  State the order of quantifiers over the list, finite Galois field,
+  chosen class, fixed splitting constraints, threshold and cyclic stages.
+  Recheck the joint intersection even when ℓ ramified in a prior stage.
+- =thm:tame-products= · enabling theorem · C1649/proof.org §§1,4–6,
+  C1649/2026-12-15-report.org prescribed-class argument and C1651/terra.org.
+  At fixed large ℓ all ℓ-primary characters on the chosen support work.
+  If all must kill the listed units use the exact-depth refinement,
+  or explicitly bound orders by the assigned depths.
+- =prop:indexed-period= · imported comparison and deduction ·
+  C1649/period.org and proof.org §2, C1651/terra.org. Verify the
+  exterior-square pole, trivial coefficients, fixed bad tests and
+  nonzero real symbol. Block reflection acts by (−1)^{n+1}. Dividing
+  by the level index recovers Haar normalization. Use the numerator
+  for the lattice. Projection detects nonzeros only in one direction.
+- =prop:transition= · enabling · C1651/mixed.org §§2,6 and
+  C1649/transition.org. Keep E_q(Z)=Z^n D_n(Z) with the ray
+  convention fixed. In GL₂ this is Zλ_1−Z²−1. Retain the distinction
+  between that transition and the weighted inverse Euler polynomial.
+- =lem:primary-step= · bottleneck · C1651/mixed.org §§3–4.
+  Old exact-support periods are nonzero. Clear common denominators
+  at each finite stage. Choose correction coordinates before generator
+  primes. The correction set is fixed for that step, its character
+  may depend on the prescribed tail. No assertion about an arbitrary
+  uncorrected mixture of order primes.
+- =thm:field-count= · second theorem · C1651/mixed.org §§1,3,5.
+  For p the least prime divisor of |G|, w=|G[p]|−1 and δ the absolute
+  eligible density, the lower bound is X^{p/(|G|(p−1))}(log X)^{wδ−1}
+  up to a positive constant. State the fixed-field Chebotarev input
+  behind the exact exponent. No constants uniform in G.
+- =cor:local-degrees= and =cor:points= · C1651/infinite.org §§2–3.
+  Cyclic decomposition does not imply total ramification. Northcott
+  uses a finite exclusion at each stage. Point stability only for the
+  weight-two inputs with initial central nonzero, using the rank
+  implication and two common split good primes.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a27b07-3828-7327-a322-386b8e6ce86a
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+0/3 external calibration papers read in full. Partial readings of the
+shared cached arXiv PDF extractions. File hashes and further locators
+in [[file:../C1651/sol.org][Sol’s source record]], [[file:../C1651/terra.org][Terra’s source record]] and [[file:../C1651/search.org][the comparison record]].
+These are editorial choices. There is no journal-specific requirement.
+
+1. Jack Fearnley, Hershy Kisilevsky and Masato Kuwata,
+   [[https://arxiv.org/abs/0711.1771v3][Vanishing and Non-Vanishing Dirichlet Twists of L-Functions of Elliptic Curves]]
+   (2012 version). Partial, abstract and §3 opening, Theorems 3.7,
+   3.9 and intervening remark, lines 1–9, 177–190, 570–583, 588–592.
+   The fixed-prime congruence hypothesis precedes the all-large-prime
+   statement. Follow that separation in the proof. Put the reader-facing
+   order/support quantifiers in one sentence before the density estimate.
+2. Marius Fischer and Asbjørn Christian Nordentoft,
+   [[https://arxiv.org/abs/2606.31646v1][Diophantine Rank Stability and Non-Vanishing of L-Functions]]
+   (2026 version). Partial, Theorem 1.3 and strategy lines 175–192,
+   235–249, 326–345, Remark 4.1 lines 2405–2427 and Theorem 5.3 with
+   the passage from measure to character correction, lines 2574–2596,
+   2688–2703. Their introduction uses the primary decomposition to
+   motivate measures. Introduce the finite character problem before
+   the algebra. Credit the proposed higher-rank direction and distinguish
+   the finite correction from unrestricted products at one prime.
+3. Dihua Jiang, Binyong Sun and Fangyang Tian,
+   [[https://arxiv.org/abs/1909.03476v3][Period Relations for Standard L-Functions of Symplectic Type]]
+   (2024 version). Partial, introduction lines 185–201 and 258–275,
+   §§2–4, especially Proposition 2.10, Theorem 3.11, (4.7) and
+   Proposition 4.3, as pinned in C1649/period.org. The introduction
+   separates rationality, archimedean comparison and nonvanishing.
+   Give each local input its precise job here. Display the index in
+   the first comparison and keep the measure convention fixed.
+
+* Review and decisions
+:PROPERTIES:
+:ID: org:01a27b07-3828-7327-a322-386a3d30a759
+:ADDED: [2026-12-15 Tue 11:46]
+:END:
+
+The [[file:../C1651/referee.org][private referee]] read the theorem package before this charter,
+preferring the infinite extension and a separate counting statement.
+The minor clarifications are resolved in [[file:../C1651/2026-12-15-report.org][C1651]]. Sol preferred the
+one-prime twist theorem for automorphic readers. Terra checked that
+one twisted calculation serves both proofs. The proposal takes the
+single-critical-point example as the question and the one extension
+as the answer. A field-count opening would hide the first mechanism.
+
+The private comparisons in C1648 and C1651 inform the question but
+supply no approved novelty wording. Before drafting, reconcile the
+imports with the proposed labels and start the owning claim ledger.
+Keep priority for the higher-rank synthesis open pending author review.
+No protected manuscript text exists yet. Preserve the author’s
+mandatory blocks verbatim when preparing the paper.
+
+Next review after author approval and drafting. Freeze the exact text.
+Ask a fresh referee for the readership, central result, mechanism and
+limits before showing this charter. Test specifically whether the
+reader distinguishes the two product quantifiers and the two uses of
+the prime supply. Request a separate source check of the analytic
+imports and the fixed-field prime estimate. Preserve the referee’s
+distinction between a proof under imports and a source verification.
