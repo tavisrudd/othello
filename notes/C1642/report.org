@@ -10,7 +10,9 @@ Final synthesis, private. Read with [[file:../C1645/report.org][C1645]], [[file:
 Independent cold reads: [[file:cold-read.org][C1645 to C1647]] and [[file:cold-read-synthesis.org][this report]]. Every proof stands after
 the stated repairs, which are applied. [[file:prior-work.org][Prior work]] was searched within recorded
 limits. No priority is claimed. Statements A to D were proposed in an Astra
-review pass on 2026-12-15, with proofs written here from its short summary.
+review pass on 2026-12-15, with proofs written here from its short summary. A second
+pass corrected three statements and proposed free combination in E and Theorems G and H.
+Those additions came after the cold reads.
 
 * Recommendation
 :PROPERTIES:
@@ -25,12 +27,17 @@ Lead with storage and order. Hardness is supporting material.
 2. *Second result.* With two resources a fixed order of tests can lose
    information, and floor((s+1)/2) + 1 lists are exactly enough for binary
    components (C1645 Theorems 4 and 5).
-3. *Support.* Theorem B, the minimum-test theorem, and Theorems D and E.
+3. *Support.* Theorem B, the minimum-test theorem, and Theorems D, E, G and H.
 
 Before any manuscript decision, open the shallow-cutting and k-level literature
 for item 1 and complete the forward-citation search for item 2. A manuscript needs a
-new card and the author's approval. The most useful new theorem would be a lower
-bound relating memory to source access between refreshes.
+new card and the author's approval.
+
+An earlier version proposed proving that memory squared times source probes per edit
+is of order R^4/w. That is false when the current source can be read. With w = R
+the index of C1647 Proposition 4 uses O(R log R) bits and reads one column per edit,
+while the bound would demand order R/log^2 R probes. The target is dropped. A
+different access model would need its own statement.
 
 For an implementation: keep profile counts for profile edits without labels;
 keep the k-edit summary when refresh is guaranteed within k named edits;
@@ -42,17 +49,17 @@ of this predicts machine time.
 :ID: org:01a27b10-f14f-71ca-a817-6f0dc693b7ec
 :ADDED: [2026-12-15 Tue 11:57]
 :END:
-| Observer and tests               | Edits              | Exact invariant                | Size                      | Update                       | Where               |
-|----------------------------------+--------------------+--------------------------------+---------------------------+------------------------------+---------------------|
-| all budgets, freely chosen jobs  | none               | score table                    | 2r + O(log r), binary     | not resumable                | C1647 Prop. 2       |
-| same, fixed rewards              | none               | union of threshold sets        | log2 of the class count   | not resumable                | C1645 Thms 2, 7     |
-| prefixes of fixed lists          | none               | same, if enough lists          | lists: floor((s+1)/2) + 1 | not applicable               | C1645 Thm 5         |
-| all budgets, one option per cell | k named            | kept cells and scores          | R^2 log(1+S sqrt(k+1)/R)  | self-updating, allowance k-1 | Thm A, C1647 Cor. 6 |
-| any OR tests                     | k named            | union of sets W \ D            | log2 of the class count   | not studied                  | Thm B               |
-| full capacity only               | unlimited named    | labelled source                | r^2 + 2r, binary          | O(log r) with an index       | C1647 Thm 3         |
-| best score, one family           | profile moves      | profile counts                 | log2 C(n+q-1, q-1)        | O(1) for few scores          | C1646 Thm 5         |
-| best score, jointly legal only   | profile menu moves | none: not transitive           | not applicable            | not applicable               | C1646 Prop. 6       |
-| scheduled past reads             | any                | past answers and current class | up to T - 1 extra bits    | append                       | C1646               |
+| Observer and tests               | Edits              | Exact invariant                | Size                                        | Update                       | Where               |
+|----------------------------------+--------------------+--------------------------------+---------------------------------------------+------------------------------+---------------------|
+| all budgets, freely chosen jobs  | none               | score table                    | 2r + O(log r), binary                       | not resumable                | C1647 Prop. 2       |
+| same, fixed rewards              | none               | union of threshold sets        | log2 of the class count                     | not resumable                | C1645 Thms 2, 7     |
+| prefixes of fixed lists          | none               | same, if enough lists          | lists: floor((s+1)/2) + 1                   | not applicable               | C1645 Thm 5         |
+| all budgets, one option per cell | k named            | kept cells and scores          | R^2 log(1+S sqrt(k+1)/R)                    | self-updating, allowance k-1 | Thm A, C1647 Cor. 6 |
+| any OR tests                     | k named            | union of sets W \ D            | log2 of the class count                     | not studied                  | Thm B               |
+| full capacity only               | unlimited named    | labelled source                | r^2 + 2r, binary                            | O(log r) with an index       | C1647 Thm 3         |
+| best score, one family           | profile moves      | profile counts                 | log2 C(n+q-1, q-1)                          | O(1) for few scores          | C1646 Thm 5         |
+| best score, jointly legal only   | profile menu moves | none: not transitive           | not applicable                              | not applicable               | C1646 Prop. 6       |
+| scheduled past reads             | any                | past answers and current class | at least T - 1 extra bits in the worst case | append                       | C1646               |
 
 Separating examples: scores (2,1) against (1,2) and then withdraw the first, for names
 against counts; scores (2,1) against (2,0), for an invisible local change; either
@@ -111,8 +118,10 @@ score in 0..S and may be restored. Already for k = 1 the space is
 reads its hidden score, so all (S+1)^N choices are distinguishable. Full storage
 attains the order.
 
-Thus a restoration that brings back an old value is far more expensive than an
-edit that supplies a new one. If hidden scores have only one possible value the
+Compare Theorem A at k = 1, which gives order R^2 log(1 + S/R). For fixed S the
+jump is from order R to order R^2. It narrows as S grows, and once S ≥ R^(1+c) for
+a fixed c > 0 the two orders agree. So restoring an old value costs much more
+than supplying a new one only when scores are small compared with capacity. If hidden scores have only one possible value the
 corollary says nothing and the binary theorem applies.
 
 * B. Bounded edits under a restricted family of tests
@@ -222,8 +231,21 @@ problem is to cover the irreducible sets W \ D by the tests producing them. For 
 polynomially many, so greedy selection is within a logarithmic factor. This remark is
 for OR tests. With several score units each test yields a chain of shifted sets. The
 reduction in Theorem D preserves the optimum, so large k inherits the known
-logarithmic inapproximability of set cover. Permitted tests are single menus
-here. Free combination of menus remains open.
+logarithmic inapproximability of set cover, when permitted tests are single menus.
+
+*Free combination.* Theorem E remains true when every collection of the menus is also
+a permitted test and the number of tests is minimized. Use capacities (M,M)
+with M = 2n + 1. Each option load B - a_i has both coordinates at least M - n, so
+no two options fit together. A combined test therefore reads 1 + OR over the
+union of its cliques. Deleting at most k labels from that union leaves at least
+two labels of each clique, so the result is a union of edges and adds no
+distinction. A union of two different q-cliques has at least q + 1 = k + 3 labels, so it
+never yields a single edge. Each edge still needs a test that is one clique
+containing it, and the minimum is unchanged. ∎
+
+This does not carry over to Theorem D. With the same incompatible loads and k ≥ N - 1,
+the one test combining all menus preserves every distinction. Hardness under
+free combination is proved for each fixed k and can disappear for large k.
 
 * F. More resources
 :PROPERTIES:
@@ -246,6 +268,49 @@ the bucket argument uses R/(k+1)^(1/d) buckets. ∎
 
 So each extra unit of protection costs less as resources are added, relative
 to a present-answer summary of order R^(d-1), while that base cost grows.
+
+* G. Counting classes stays hard after edits
+:PROPERTIES:
+:ID: org:01a27b1e-a2d0-74df-9c40-e5d758b05fa0
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+*Theorem G.* For every fixed k ≥ 0, counting the classes of Theorem B for an
+explicit family of regions is #P-complete under polynomial-time Turing reductions. The
+two-resource menus of Theorem D suffice.
+
+Proof. For fixed k there are polynomially many sets W \ D, and a set is a union of
+them exactly when it equals the union of those it contains. So the count is in
+#P. The case k = 0 is hard by [[file:prior-work.org][prior-work.org]]. Let N_j be the count with j edits for
+regions W_1..W_s. For 0 ≤ m ≤ k add m new labels to every region, and add each new
+label as a region of its own. Let C_m be the new count at k edits. Fix the set Q
+of new labels in a union and let d be the number missing. Every W_i part used must
+have spent at least d deletions on the new labels, so the old labels form a union
+available with k - d edits. All such unions occur, since the singletons supply Q. Hence
+
+: C_m = sum over d = 0..m of C(m,d) N_(k-d).
+
+The system is triangular with ones on the diagonal, so C_0..C_k determine N_0. The
+new labels are further incomparable cells, each with a one-option menu. ∎
+
+* H. Several families with unit loads
+:PROPERTIES:
+:ID: org:01a27b1e-a2d0-74df-9c40-e5d6441fa2a4
+:ADDED: [2026-12-15 Tue 12:12]
+:END:
+*Theorem H.* Take m families with n options in all, unit loads, free skips, scores
+0..S and reads at budgets 1..B. The shortest separating sequence of named edits
+can be found in O(S(n + mB^2)) operations.
+
+Proof. V(b) is the sum of the b largest family maxima. Two sources agree at every
+b ≤ B exactly when, for every t in 1..S, their numbers of families with maximum at
+least t agree after capping at B. Fix t. Each option has four joint outcomes:
+whether it is available with score at least t in each source. At most two edits
+reach any possible outcome, and only the scores 0, S and unchanged matter. Within a
+family combine options by OR, keeping the cheapest cost of each of the four joint
+outcomes. Across families keep the cheapest cost for each pair of capped
+counts. Take the least cost of an unequal pair over all t. ∎
+
+This settles one useful case of section C. Different loads remain open.
 
 * Prior work so far
 :PROPERTIES:
@@ -290,7 +355,8 @@ for arbitrary test families, in contrast to the grid.
 
 It brute-forces C1645 Theorems 5 and 7, the quotient in C1647 Theorem 5, the
 quotient in Theorem A, Theorem B at every k, and the gadget in Theorem D.
-It also checks the edge-cover equivalence of Theorem E for q = 3 and 4.
+It also checks the edge-cover equivalence of Theorem E for q = 3 and 4, with and without
+free combination, the recovery in Theorem G, and Theorem H against raw distances.
 Domains are in its output. It does not test lower bounds on lists, space orders
 or the C1645 menu reduction. The example in C was checked by a separate
 exhaustive run that is not kept.
@@ -313,9 +379,7 @@ exhaustive run that is not kept.
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
-- Free combination of menus in Theorems D and E.
-- Whether source access must grow as space shrinks. Keeping H_k and rescanning
-  every k edits uses M = O(R sqrt(k+1)) bits and O(R^2/(wk)) amortized source probes,
-  so M^2 times probes is O(R^4/w) for 1 ≤ k ≤ N/w. A matching lower bound is unknown.
-- A useful special case of C, for example one shared capacity and unit loads.
+- Free combination of menus in Theorem D at intermediate, growing k.
+- Prior work for Theorems G and H and for free combination. Not searched.
+- An independent read of those three additions.
 - Shallow cuttings and k-level bounds were not opened for Theorem F.

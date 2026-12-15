@@ -5,6 +5,7 @@ Standard library only. Each reference side is computed from raw readings.
 """
 import random
 import sys
+from math import comb
 from itertools import combinations, combinations_with_replacement, product
 from pathlib import Path
 
@@ -196,6 +197,121 @@ def check_one_edit(rng, trials, q, n):
     print(f"C1642 Thm E: {trials} random families, q={q} k={k} n={n}; {hard} allow dropping a test")
 
 
+def unions(regions, k):
+    """Distinct unions of regions with at most k labels removed (Theorem B)."""
+    U = {0}
+    for w in regions:
+        labs = [i for i in range(w.bit_length()) if w >> i & 1]
+        for m in range(min(k, len(labs)) + 1):
+            for D in combinations(labs, m):
+                z = w & ~sum(1 << i for i in D)
+                if z not in U:
+                    U |= {u | z for u in U}
+    return U
+
+
+def check_free_combination(rng, trials, q, n):
+    """C1642 Theorem E with every union of clique menus also permitted as a test."""
+    k = q - 2
+    M = 2 * n + 1
+    B, cell = (M, M), lambda i: (i + 1, n - i)
+    for _ in range(trials):
+        cl = rng.sample(list(combinations(range(n), q)), rng.randint(2, 4))
+        # Raw menu readings: the combined test is 1 + OR over the union.
+        g = outside([tuple((sub(B, cell(i)), 1) for i in c) for c in cl], B)
+        assert g[B] == 1
+        assert {i for i in range(n) if g[sub(B, cell(i))] == 1} == set().union(*cl)
+        base = [sum(1 << i for i in c) for c in cl]
+        tests = set()
+        for m in range(1, len(base) + 1):
+            for F in combinations(base, m):
+                w = 0
+                for f in F:
+                    w |= f
+                tests.add(w)
+        full = len(unions(tests, k))
+        pairs = lambda F: {e for w in F for e in combinations(range(n), 2)
+                           if w >> e[0] & 1 and w >> e[1] & 1}
+        cover = next(m for m in range(1, 9) for F in combinations(base, m)
+                     if pairs(F) == pairs(base))
+        best = next(m for m in range(1, 9) for F in combinations(tests, m)
+                    if len(unions(F, k)) == full)
+        assert full == len(unions(base, k)) and best == cover
+    print(f"C1642 Thm E, free combination: {trials} families, q={q} k={k} n={n}")
+
+
+def check_padding(rng, trials, n, k):
+    """C1642 Theorem G: padded k-edit counts recover the static count."""
+    for _ in range(trials):
+        W = [rng.randrange(1, 1 << n) for _ in range(rng.randint(1, 5))]
+        N = [len(unions(W, j)) for j in range(k + 1)]
+        C = []
+        for m in range(k + 1):
+            pad = ((1 << m) - 1) << n
+            C.append(len(unions([w | pad for w in W] + [1 << n + i for i in range(m)], k)))
+            assert C[m] == sum(comb(m, d) * N[k - d] for d in range(m + 1))
+        for m in range(k + 1):
+            C[m] -= sum(comb(m, d) * C[d] for d in range(m))
+        assert C[k] == N[0]
+    print(f"C1642 Thm G: {trials} random families, n={n} k={k}, static count recovered")
+
+
+def unit_distance(fam, x, y, S, B):
+    """C1642 Theorem H. x, y map options to (availability, score)."""
+    best = float("inf")
+    for t in range(1, S + 1):
+        table = {(0, 0): 0}
+        for F in fam:
+            state = {(0, 0): 0}
+            for l in F:
+                cost = {}
+                for a in (None, 0, 1):
+                    for v in [None] + list(range(S + 1)):
+                        o = tuple(int((u[l][0] if a is None else a)
+                                      and (u[l][1] if v is None else v) >= t) for u in (x, y))
+                        c = (a is not None) + (v is not None)
+                        cost[o] = min(cost.get(o, 9), c)
+                new = {}
+                for (p, r_), c in state.items():
+                    for (u, v), d in cost.items():
+                        o = (p | u, r_ | v)
+                        new[o] = min(new.get(o, 10 ** 9), c + d)
+                state = new
+            new = {}
+            for (p, r_), c in table.items():
+                for (u, v), d in state.items():
+                    o = (min(B, p + u), min(B, r_ + v))
+                    new[o] = min(new.get(o, 10 ** 9), c + d)
+            table = new
+        best = min([best] + [c for (p, r_), c in table.items() if p != r_])
+    return best
+
+
+def check_unit(fam, S, B):
+    n = sum(map(len, fam))
+    states = list(product(product((0, 1), range(S + 1)), repeat=n))
+    edits = [(l, j, v) for l in range(n) for j, vs in ((0, (0, 1)), (1, range(S + 1))) for v in vs]
+
+    def step(x, e):
+        l, j, v = e
+        return x[:l] + ((v, x[l][1]) if j == 0 else (x[l][0], v),) + x[l + 1:]
+
+    def obs(x):
+        top = sorted((max([0] + [x[l][1] for l in F if x[l][0]]) for F in fam), reverse=True)
+        return tuple(sum(top[:b]) for b in range(1, B + 1))
+
+    first = {}
+    todo = list(combinations(states, 2))
+    for k, cls in enumerate(refine(states, obs, edits, step)):
+        rest = [p for p in todo if cls[p[0]] == cls[p[1]]]
+        first.update((p, k) for p in todo if cls[p[0]] != cls[p[1]])
+        todo = rest
+        if not todo:
+            break
+    assert all(unit_distance(fam, x, y, S, B) == k for (x, y), k in first.items())
+    print(f"C1642 Thm H: families {fam}, S={S} B={B}, {len(first)} pairs, longest {max(first.values())}")
+
+
 if __name__ == "__main__":
     for s, r in ((1, 1), (1, 3), (2, 2), (2, 4), (3, 3), (3, 5), (4, 4), (5, 5)):
         check_lists(s, r)
@@ -211,3 +327,11 @@ if __name__ == "__main__":
     check_cover(rng, 200)
     check_one_edit(rng, 60, 3, 5)
     check_one_edit(rng, 25, 4, 6)
+    check_free_combination(rng, 40, 3, 6)
+    check_free_combination(rng, 25, 4, 7)
+    for k in (1, 2, 3):
+        check_padding(rng, 30, 5, k)
+    check_unit([[0, 1], [2]], 2, 1)
+    check_unit([[0, 1], [2]], 2, 2)
+    check_unit([[0], [1], [2]], 2, 2)
+    check_unit([[0, 1], [2, 3]], 1, 1)
