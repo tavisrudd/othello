@@ -26,7 +26,7 @@ This project was developed with extensive assistance from OpenAI Codex and Anthr
 
 ## Citation
 
-Tavis Rudd, *Simultaneous Nonvanishing of Odd Symmetric Power L-Functions in Abelian Extensions*, December 2026.
+Tavis Rudd, *Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions*, December 2026.
 
 ## License
 
