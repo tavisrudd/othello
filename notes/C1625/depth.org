@@ -1,0 +1,68 @@
+#+title: transvection-paths · sharp one-level theorem and the entire tower at two
+#+date: 2026-12-14
+
+* A Cayley subgroup at twice the lattice
+:PROPERTIES:
+:ID: org:01a277bd-1ada-7307-bf3f-04ff9339634f
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Use the notation of [[file:fibres.org][the exact count]], now with \(p=2\) and integral modules. Write \(\Lambda=V S V^\#\), \(S=\mathcal D\cap\mathrm{Sym}\), and \(H\) for the group. If all directions vanish the group is trivial. Otherwise let \(2^a\) be the largest nonzero Smith divisor of \(\Lambda\) inside the symplectic Lie algebra. Let \(W\) be its rational span, \(W_0=W\cap\mathfrak{sp}(L)\), and \(s=\dim W\).
+
+With \(Cay(X)=(I+X/2)(I-X/2)^{-1}\) we have
+\[
+  Cay(2\Lambda)\ \subseteq H,\qquad
+  g-g^{-1}\in\Lambda\quad(g\in H).
+\]
+For the first assertion apply the paper's integral chart with the SAME directions and path lattice, using symmetric parameters \(2Z\), \(Z\in S\), but move the half pairing inside the inverse. Explicitly put
+\(C=2Z(I-\Omega Z)^{-1}\). This lies in \(2\mathcal D\) by the walk product rule and convergence since all costs are positive. Direct multiplication gives \(C-C^t=C^t\Omega C\), so \(I+VCV^\#=Cay(2VZV^\#)\) belongs to H. Conversely a chart point with \(C\in 2\mathcal D\) gives the symmetric parameter \(Z=(C/2)(I+\Omega C/2)^{-1}\in S\) by the same identity. The chart points with such a lift form a normal subgroup by reduction of the free chart group modulo \(2\mathcal D\), a two-sided ideal for the product \(C\Omega C'\). For the second assertion the inverse is the symplectic adjoint, so the difference is \(V(C+C^t)V^\#\).
+
+* A finite stopping rule without a spanning hypothesis
+:PROPERTIES:
+:ID: org:01a277bd-1ada-7307-bf3f-04febe480228
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+At every \(h\ge a+1\),
+\[
+ H\cap\Gamma_h=Cay(2^h W_0),\qquad
+ \log_2|H_{h+j}|=\log_2|H_h|+js\quad(j\ge0).
+\]
+The inclusion from right to left follows from \(2^a W_0\subseteq\Lambda\). For the reverse, the inverse Cayley transform at depth \(h\ge2\) preserves depth and belongs to \(\mathfrak{sp}(L)\). It lies in W since \(g-I\) is in \(V\mathcal D_{\mathbf Q_2}V^\#\), an algebra, so the convergent inverse series is there too. The skew-adjoint part of this algebra is exactly W by taking half the difference with the adjoint over the field. Both transforms preserve congruences at every depth ≥h by the inverse difference identity, or by expanding the difference of each power. This gives the order formula. Thus the binary correction in the count stabilizes by \(a+1\). A single finite pass determines every order, also for groups of infinite index. Equivalently the ordinary generating series of orders has a tail \( |H_{a+1}|z^{a+1}/(1-2^sz)\).
+
+H is open exactly when W is the full Lie algebra, equivalently the directions span rationally and their nonorthogonality graph after dropping zero vectors is connected. Indeed that graph gives a full symmetric block for each component over the field. If the directions span, the nonzero component spans are mutually orthogonal nondegenerate summands, and any two summands leave missing mixed tensors. Failure of spanning leaves every increment in a proper subspace. When H is open its least positive full level b satisfies
+\[
+  \max(1,a-1)\le b\le a+1.
+\]
+Indeed \(\Gamma_b\subseteq H\) puts \(I+2^b vv^\#\) in H for every v. Subtraction of the inverse puts \(2^{b+1}vv^\#\) in the lattice. Squares span the integral symmetric arrays by polarization with sums of basis vectors. This proves the lower bound. One can determine b by the order test at \(a+1\) and at most two preceding levels, since \(\Gamma_{a+1}\) is already contained. Equality of orders with the full relative kernel suffices.
+
+* Both extremes for spanning lists with identical shortest-path matrices
+:PROPERTIES:
+:ID: org:01a277bd-1ada-7307-bf3f-04fd1c961feb
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+Start with the two 24-element lists of [[file:grid.org][the grid proof]]. Append to EACH the 45 directions
+\[
+ y+u,\qquad y\in W^*\setminus\{0\}\text{ binary in the dual basis},
+ \qquad u\in\{(1,0),(0,1),(1,1)\}\subset A,
+\]
+all at exponent two. Here W denotes the four-dimensional tensor summand of that proof. These lists span the full rank-twelve lattice integrally by the pure A vectors and the dual basis. They have identical cost matrices. Only pairings of the modified pure vector with appended directions could change and these keep their parity. With even pairing there is always a walk of cost three through \(y'+u'\) with \(y'(e_{11})=1\) and \(u'\ne u\). No cost two is possible for that pair. Hence every changed edge can be replaced at no greater cost in either graph. Actual integral pairings between the lists need no longer agree.
+
+At layer one the appended squares add exactly eighteen dimensions, the ten symmetric coordinates on the dual and eight cross coordinates between A and the dual. Indeed summing the three squares at fixed y modulo the pure A squares gives the square of y modulo two. Subtracting that and the pure squares then gives the mixed tensors. The first rank is \(23+18=41\). Projecting any binary relation to the \(A\times W\) and \(B\times W\) blocks still forces the nine mixed coefficients constant, and then the W squares force all nine pure W coefficients to have the same constant. Consequently every relation is the old relation plus one supported on vectors with zero W projection, or is itself supported there.
+
+At layer two the shared elementary span has dimension 77. It still lies in the kernel of q, as appended vectors have zero W projection. It contains the old 35 directions and all ten dual squares in span. For each \(w_{ab}\), use appended \(y+a\) with \(y(a\otimes b)=1\) modulo two. They pair oddly with \(w_{ab}\), and the old mixed tensors with A are already available. This gives \(y\odot w_{ab}\) for these y, hence for every y since a nonzero affine hyperplane of this form spans the dual. The nine mixed vectors span P as before. This adds the full 32-dimensional cross block.
+
+No extra relation affects q beyond the old one. In both the divided square sum and the ordered product formula only pairs with W projections contribute, and their coefficients are fixed by the old relation. Thus, in list order, the second ranks of H are 78 and 77, while those of \(\Lambda\) are 77 and 78. At depth three all ranks are 78 by the same old bracket and doubling argument. Full layers thereafter give full containment by successive approximation and closedness. The least levels are therefore
+\[
+ (a,b)=(3,2),\qquad (a,b)=(2,3).
+\]
+In particular even with primitive distinct directions spanning the whole lattice, b cannot be recovered from the costs. The log orders at precision three are respectively 119 and 118. The shift persists forever.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277bd-1ada-7307-bf3f-04fc1a1adb71
+:ADDED: [2026-12-14 Mon 20:26]
+:END:
+
+The nonlinear defect at two can move the full level in either direction but only once, in the sense of a displacement of one level. Doubling inside the inverse gives the upper bound and subtracting the inverse gives the lower. These do not force monotonicity of the binary correction below the final level. Orthogonal sums with rescaled data could test that separate issue. The examples here do not assert that identical integral Gram matrices on spanning lists can give different orders. In fact the isometry between spanning presentations with equal Gram matrix is integral if both generate the lattice.

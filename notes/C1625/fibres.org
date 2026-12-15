@@ -74,4 +74,4 @@ The first factor on the right of (2) is computed by the ordinary Smith count in 
 :ID: org:01a277ae-1314-75d1-b898-d43bac8275ff
 :ADDED: [2026-12-14 Mon 20:10]
 :END:
-The quadratic condition survives reduction but its second difference is a removable skew part. This uses a simultaneous left and right kernel, which is lost if one merely counts linear images of symmetric arrays. The rank formula is exact even if the two ranks always agree. It remains to find an example of unequal ranks or prove that this is impossible. A nonzero target T alone does not settle the issue.
+The quadratic condition survives reduction but its second difference is a removable skew part. This uses a simultaneous left and right kernel, which is lost if one merely counts linear images of symmetric arrays. A nonzero target T alone does not settle inequality of ranks. See [[file:grid.org][the grid]] and [[file:depth.org][the spanning extension]] for both signs.
