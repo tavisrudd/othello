@@ -10,7 +10,7 @@
 In the reciprocal family, let H be the height bound for
 rational parameters. There is a fixed small \(c>0\) such
 that, putting \(L=cH^{1/8}\), outside
-\(O(H^{15/8}\log H)\) parameters of height at most H,
+\(O(H^{15/8})\) parameters of height at most H,
 every prime \(\ell\in[L,2L]\) with
 \(\ell\not\equiv1\bmod5\) has full specialized joint
 residual affine image for the two original classes.
@@ -130,8 +130,8 @@ taking the value one at zero. Poisson summation leaves
 only diagonal terms by Fourier support and spacing, each
 of size \(O(H^2)\). Duality gives the claimed inequality.
 Thus \(|S|\ll H^2\ell\log X/X\). Summing over the
-\(\ell+1\) projective combinations and \(O(L)\) primes
-gives \(O(H^2 L^3\log H/X)\), as asserted. Reduction to
+\(\ell+1\) projective combinations and \(O(L/\log L)\) primes
+gives \(O(H^2 L^3\log H/(X\log L))\), as asserted. Reduction to
 primitive pairs only decreases the count.
 
 * Linear image and descent
@@ -142,7 +142,7 @@ primitive pairs only decreases the count.
 
 Outside finitely many parameters there is a multiplicative
 prime away from \(2,3,11\) by [[file:half.org][the quartic argument]].
-To ensure one away from a possibly bad coefficient too,
+Even when this prime equals the coefficient,
 we only need a transvection at that multiplicative prime.
 Its minimal discriminant valuation is positive and
 \(O(\log H)<\ell\) by [[file:../C1358/report.org][the integral model]]. If the
@@ -173,3 +173,37 @@ the two factors by the one-companion theorem, with its
 field-specific assumptions. Thus the discriminant of
 any simultaneous nonzero must contain their whole
 product. Take for example \(c'=c/(2\varphi(120))\).
+
+* A smaller analytic exceptional set
+:PROPERTIES:
+:ID: org:01a27a55-634b-7258-a224-7284866f5d72
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+Sol and Terra checked the coordinate and the box estimates
+independently. The prime count above incorporates Sol's
+logarithmic saving. The full conclusion uses every
+projective direction at every coefficient. For just the
+exponential threshold there is a sharper bound
+\[
+                    O(H^{13/8}\log H).
+\]
+Indeed use only the direct class. For each prime in the
+progression at most \(O(H^2 L\log H/X)\) pairs miss its
+test. Average over those primes. At most twice this bound
+can miss at least half the primes. For every remaining
+parameter the discriminant of a surviving twist must
+contain the product of at least half the primes, which
+suffices with \(c'=c/(4\varphi(120))\). This time the
+surviving prime set may depend on the fibre. The fixed
+finite exceptions in the multiplicative argument do not
+affect the estimate.
+
+In particular on the same imports an upper bound by
+\(\exp(o(H^{1/8}))\) for a first nonzero imaginary twist
+whenever the rational center is nonzero would confine
+rational nonvanishing to that smaller exceptional set.
+An estimate for the first twist in terms of a fixed
+power of the conductor would be more than sufficient,
+since the model has polynomial height and conductor.
+This last analytic input remains open.
