@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1646
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -15,6 +15,9 @@
 - GROUPS (none) → C1642 [2026-12-15 Tue 10:13]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state TODO → STARTED [2026-12-15 Tue 10:23]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 #+title: C1646 — Characterize when an allocation summary survives edits and replay
 #+date: 2026-12-15
@@ -69,3 +72,27 @@ characterization on a structured family or a sharp bound on the first
 distinguishing continuation. Stop after these two alphabets. Give
 C1647 a pair of indistinguishable current states and the information
 a later edit requires. Leave priority to C1644 and synthesis to C1642.
+
+* Result
+:PROPERTIES:
+:ID: org:01a27abf-42d8-73cd-8fb2-283b2009d7a0
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Full statements and proofs: [[file:report.org][report.org]]. Control: [[file:check_edit_quotients.py][check_edit_quotients.py]].
+
+Small trace, unit loads, budget one, starting from a:2, b:1.
+
+| Event             | Source     | Score | Label |
+|-------------------+------------+-------+-------|
+| start             | a:2, b:1   |     2 | a     |
+| swap scores       | a:1, b:2   |     2 | b     |
+| swap back         | a:2, b:1   |     2 | a     |
+| set b to 0        | a:2, b:0   |     2 | a     |
+| withdraw c        | refused    |     2 | a     |
+| withdraw a        | a off, b:0 |     0 | skip  |
+| restore a, b to 1 | a:2, b:1   |     2 | a     |
+| withdraw a        | a off, b:1 |     1 | b     |
+
+Numerical propagation may stop when the table is unchanged at every budget.
+The source change and the event must still be stored. For C1647 use the pair
+(a:2, b:1) and (a:1, b:2). Withdrawing a needs the assignment of names.

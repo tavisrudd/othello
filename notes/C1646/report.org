@@ -1,0 +1,308 @@
+#+title: C1646: when an allocation summary survives edits and replay
+#+date: 2026-12-15
+
+* Answer
+:PROPERTIES:
+:ID: org:01a27abf-42e5-7568-a265-1ab0b79dbed4
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Private working result. Priority is not assessed here (C1644).
+
+1. An unchanged table of best scores over all budgets lets numerical
+   propagation stop. The local source change must still be stored.
+2. If edits name members, every component of the labelled source matters.
+   The shortest separating edit sequence has an exact formula and never
+   exceeds the number of options.
+3. If edits name a profile and a multiplicity, counts suffice for every
+   symmetric observation. They are minimal when refusals are reported or act
+   as silent no-ops.
+4. Comparing only jointly legal edits, with legality unobserved, can fail to
+   be transitive. It then defines no summary at all.
+5. Past reads need their recorded answers, or the log, in addition to any
+   summary of the current state.
+
+* Model
+:PROPERTIES:
+:ID: org:01a27abf-42e5-7568-a265-1aaf0b13ff5b
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+One family has a finite set L of n named options. Option l has a fixed load
+w(l) with 1 ≤ w(l) ≤ B, a score s(l) in 0..S with S ≥ 1, and an availability
+bit. A withdrawn option keeps its score. At most one option is chosen and
+skip is allowed, with load and score 0. V(b) is the best score at load at
+most b, for 0 ≤ b ≤ B. A source with several families has the max-plus
+convolution of the family tables, truncated at B.
+
+- *Named edits.* Assign the availability of l, or assign its score. Both are
+  idempotent and total. An unknown name or a score out of range is refused
+  and changes nothing.
+- *Profile edits.* A profile records load, score and availability. The edit
+  (p → q, m) moves m members from p to q, with equal loads. It is refused
+  when fewer than m members have profile p.
+
+The state family is the same in both cases. Only the edits differ.
+
+* Checked trace
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d7fde11018
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Two unit-load options in the order a, b. Ties prefer smaller load, then skip,
+then the earlier option. Budget 0 always reads score 0, load 0, skip.
+
+| Step | Event                | Source a | Source b | Score at 1 | Load | Label |
+|------+----------------------+----------+----------+------------+------+-------|
+|    0 | start                | 2        | 1        |          2 |    1 | a     |
+|    1 | set a to 2 (no-op)   | 2        | 1        |          2 |    1 | a     |
+|    2 | swap scores          | 1        | 2        |          2 |    1 | b     |
+|    3 | swap back            | 2        | 1        |          2 |    1 | a     |
+|    4 | set b to 0           | 2        | 0        |          2 |    1 | a     |
+|    5 | withdraw c (refused) | 2        | 0        |          2 |    1 | a     |
+|    6 | withdraw a           | off (2)  | 0        |          0 |    0 | skip  |
+|    7 | restore a            | 2        | 0        |          2 |    1 | a     |
+|    8 | set b to 1           | 2        | 1        |          2 |    1 | a     |
+|    9 | withdraw a           | off (2)  | 1        |          1 |    1 | b     |
+
+- Step 2 changes the label and no number. Step 4 changes no reading at all.
+- Steps 6 and 9 are the same edit with different answers. They differ only by
+  the change made at step 4.
+- Raising b from 1 to 2 at step 0 would keep the score and the label a, yet
+  change the set of optimal supports from {a} to {a, b}.
+
+* Stopping propagation
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d6ae42a6f7
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+*Proposition 1.* Suppose a local edit leaves the component's table V equal at
+every budget 0..B. Then every ancestor table is unchanged, now and for every
+later attachment with the same cap. Stopping numerical propagation and
+storing the new source gives the same values as full recomputation after
+every later edit sequence.
+
+Proof. The truncated convolution reads its arguments only at budgets 0..B,
+so ancestors are functions of V. Keep the invariant that each stored table is
+the table of the source currently below it. It holds after the stop, and each
+later edit is evaluated against the stored source. ∎
+
+Equality at every budget is also necessary if an ancestor may be read at any
+budget, since the empty attachment reads V directly. A fixed outside context
+may mask a difference. That is the question in C1645.
+
+The least load attaining V(b) is the smallest b' with V(b') = V(b), so it
+needs no extra storage when the whole table is kept. The chosen label and the
+set of optimal supports do not factor through V. A parent may stop only if it
+obtains them by descending into the current source, not from a cached copy.
+
+* Named edits
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d5e4e00b90
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+For a state x put A_{b,t}(x) = {l available in x : w(l) ≤ b, s(l) ≥ t}, with
+1 ≤ b ≤ B and 1 ≤ t ≤ S. Then V(b) ≥ t exactly when A_{b,t}(x) is nonempty.
+
+*Theorem 2.* Distinct labelled states are separated by some sequence of named
+edits followed by a read of V. The least number of edits is
+
+: d(x,y) = min [ c(l) + |A_{b,t}(u) \ {l}| ]
+
+over (u,v) = (x,y) or (y,x), all b and t, and all l with w(l) ≤ b. Here
+c(l) = 0 if l lies in A_{b,t}(v) but not in A_{b,t}(u). Otherwise c(l) = 1 if
+s_v(l) ≥ t > s_u(l), or if l is available in v and not in u. Other l are
+excluded. Always d(x,y) ≤ n, and n is attained.
+
+Proof. Two final tables differ exactly when, for some (b,t), one final set is
+empty and the other contains some l. Every other member of A_{b,t}(u) must
+have left, which costs at least one edit for each label. If l does not
+already separate the states, it needs an edit. One edit can separate it only
+by assigning availability, which exposes a score difference, or by assigning
+a score, which exposes an availability difference. More edits on l cannot
+help when neither difference exists. This proves the lower bound, and
+performing those edits attains it. If x and y differ at l, take b = w(l). A
+score difference admits a t between the scores, and an availability
+difference admits t = 1, so some l qualifies. At most n-1 others must leave.
+For sharpness use unit loads, withdraw l with scores 1 and 0 in the two
+states, and make all others available at score 1. ∎
+
+The quotient is the full labelled state, with (2(S+1))^n classes for fixed
+loads. The separating length is linear in n, whereas the general bound from
+refining that many states is exponential.
+
+*Corollary 3.* Replacing the source y by a stale source x gives correct
+scores through the next k named edits exactly when d(x,y) > k. No nontrivial
+change can be discarded for an unlimited future. Lowering an available score
+in place from s to s' leaves at least
+
+: min over s' < t ≤ s of |A_{w(l),t} \ {l}|
+
+edits before any discrepancy. This is a count of current competitors, so it
+can be checked locally.
+
+The bound n also holds for several families with skips: withdraw everything
+except l. Skip matters. Take two mandatory families with one unit-load option
+each, scored (1,2) in one source and (2,1) in the other. Under withdrawal and
+restoration alone, every reading agrees forever: total 3 when both are
+present and infeasible otherwise. One score assignment separates them.
+
+* Profile edits
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d42323e268
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Let x_p count the members with profile p, and d = x - y for two states with
+equal n. An edit legal in both states leaves d unchanged.
+
+*Proposition 4.* An observation of the labelled state factors through counts
+exactly when it is invariant under permuting names. Feasibility, best score,
+least used load, the profile of an optimum and the number of optimal members
+factor. A prescribed label and the labelled set of optimal supports do not.
+Counts and legality update from counts alone.
+
+*Theorem 5.* Take one family with every same-load profile move allowed.
+1. If legality can be read, counts are the exact quotient. With arbitrary m,
+   one attempt separates any two count vectors. With m = 1, the least number
+   of accepted edits before legality differs is the minimum of min(x_p, y_p)
+   over the p with x_p ≠ y_p. The next attempt is then refused in exactly one.
+2. If refusal is a silent no-op, counts are still the exact quotient. At most
+   |P_on| + 1 edits separate two states, where P_on is the set of available
+   profiles. This bound is not claimed to be sharp.
+3. If only jointly legal sequences are compared and legality is unobserved,
+   x and y agree forever exactly when their counts agree on P_on. Withdrawn
+   scores are never exposed. The separating length is the least number of
+   profiles p in U with u_p > 0, over both orders (u,v) and all
+   U = {p in P_on : load ≤ b, score ≥ t} with v - u nonnegative and nonzero
+   on U.
+
+Proof. (3) Since d is fixed, a pair separates exactly when one state empties
+some U and the other does not. This forces the sign condition, and each
+occupied profile needs an outgoing edit. Withdrawing the u_p members of each
+such p is legal in both and suffices. If d is nonzero on P_on, choose a
+differing p that no other differing profile dominates (load no larger, score
+no smaller). On the U determined by p, only p differs, so the condition
+holds. (1) Until the first refusal d is fixed. An accepted unit edit lowers
+x_p by at most one, and legality first differs when one count reaches zero at
+a differing p. No value difference comes earlier: in (3), a differing p in U
+has u_p = min(x_p, y_p), and all u_p members must leave. (2) If d is nonzero
+on P_on use (3). Otherwise some withdrawn p has x_p > y_p = k, say. Attempt
+to restore k+1 members. Only x changes, and then (3) applies. ∎
+
+The two edit languages differ on x = (a:2, b:1) and y = (a:1, b:2). Counts,
+values and every profile future agree. Withdrawing a gives 1 and 2. Named
+edits need the assignment of names to profiles: log2(n! / product of x_p!)
+bits beyond the counts. Here that is one bit.
+
+* Jointly legal comparison is not a state summary
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d3c97d6f12
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Now let members be independent menus combined by convolution. Include a null
+menu and allow every profile move. Write v(z) for the table of a count vector
+z, and d+ and d- for the positive and negative parts of d.
+
+*Proposition 6.* Two states agree after every jointly legal sequence exactly
+when v(d+) = v(d-). This relation need not be transitive.
+
+Proof. Every jointly reachable pair has the form d+ + z, d- + z. Equality of
+v(d+) and v(d-) persists after convolution with v(z). Conversely, move the
+common part to null. For the failure take B = 2 and the tables at budgets
+0, 1, 2
+
+| Menu | Options as load:score | Table   |
+|------+-----------------------+---------|
+| a    | 1:1                   | 0, 1, 1 |
+| b    | 1:1, 2:2              | 0, 1, 2 |
+| c    | 1:2                   | 0, 2, 2 |
+| e    | 1:2, 2:3              | 0, 2, 3 |
+
+The sources {a,c}, {e,null} and {b,c} all have table 0, 2, 3. The first and
+second have no common menu, nor do the second and third, so each of those
+pairs agrees forever. The first and third both permit withdrawing c, leaving
+the different tables of a and b. ∎
+
+The cause is failure of cancellation: a+c and b+c agree while a and b do not.
+No function of the state can have this relation as its equality. A
+specification must therefore make refused edits total, either reported or a
+no-op. Both choices give an ordinary quotient.
+
+* Three observation times
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d23cb2ac61
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Fix the initial source and the read schedule.
+
+- *Final answer only.* Keep V of the final source.
+- *Continue.* Keep the continuation class: the labelled source for named
+  edits, or counts for profile edits with total refusal semantics.
+- *Past reads.* Two histories are interchangeable exactly when their answers
+  at the scheduled past reads agree and their current classes agree. Recording
+  answers as they occur is enough and, up to encoding, necessary.
+
+From a:2, b:1, the histories (withdraw a, restore a) and (a on, a on) have the
+same length and final source. A read after the first step gives 1 and 2. More
+generally, T such assignments ending with a on give 2^(T-1) different answer
+sequences and one final state. An observer who may later query every prefix
+needs at least T-1 bits in the worst case beyond that state, unless the log
+is retained.
+
+With the initial source and the original log, all past answers are
+recoverable by replaying up to T events. A checkpoint of the continuation
+class shortens the replay. Three conditions apply.
+
+1. Log the event even when no number changes. Replacing step 4 by "unchanged"
+   makes the replay of step 6 wrong.
+2. A count checkpoint can replay a profile log. It cannot replay a named log.
+3. Refused attempts may be dropped from the log only if read positions count
+   accepted events or the attempted positions are kept.
+
+* For C1647 and the engineering cards
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d11dc875e5
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+- Indistinguishable now: (a:2, b:1) and (a:1, b:2). "Withdraw a" needs one bit
+  saying which name has which score.
+- Equal in value, load and label now: (a:2, b:1) and (a:2, b:0). "Withdraw a"
+  needs the current score of b.
+- Safe stop: V is unchanged at all budgets, the source is committed, the event
+  is logged, and labels are read from the current source.
+- Corollary 3 gives a local lower bound on how long a stale source stays
+  harmless when its score was lowered in place.
+
+* Finite control
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15d071b5d408
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+Run from the repository root:
+
+: nix shell nixpkgs#python3 --command python3 notes/C1646/check_edit_quotients.py
+
+The script iterates the raw edit semantics and asserts the distance formulas
+of Theorem 2 and Theorem 5 parts 1 and 3, the quotient and length bound in
+part 2, and the criterion and example of Proposition 6. The domains are
+listed in its output. These checks support the proofs and do not replace
+them. The stopping, mandatory-service and history statements are proved by
+hand only. The script is plain Python because it needs shortest separating
+lengths and a partial, non-transitive pair relation. The Ergodis interfaces
+inspected return quotient classes. No independent second implementation
+exists.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a27abf-42e4-757c-8ef5-15cf43ace7b4
+:ADDED: [2026-12-15 Tue 10:28]
+:END:
+- *Settled:* why equal present values fail. Competitors mask a difference, and
+  the number of them is the exact separating length.
+- *Settled:* why legality matters so much. Jointly legal edits preserve the
+  count difference, so only a refusal can expose withdrawn profiles.
+- *Open:* the exact worst case for silent refusal. The bound is |P_on| + 1,
+  and the control stays below it on some domains. Cheap, but no current
+  consumer needs it.
+- *Open:* an exact separating length for named edits across several families
+  with all-budget reads. Only the upper bound n is proved. Convolution may
+  expose a difference sooner. This bears on C1647 if it charges delayed work.
+- *Open:* prior work for every statement. Owner C1644.
