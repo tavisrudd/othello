@@ -1,0 +1,22 @@
+#+title: clebsch-factorization verification appendix correction
+#+date: 2026-12-15
+
+* Scope and review
+Tavis requested removal of the digest printed in the manuscript. The scope
+and audience of the C1418 series review carry forward. This metadata change
+leaves the mathematical exposition, abstract, all 31 statements, citation,
+author and disclosure intact. No new claims or cold review were needed.
+The baseline is d8eb4f365. The revised source is 49a8efbcc.
+
+* Checks
+- The v3 fingerprint hashes the entire TeX and statement record. The refresh
+  left both files byte-identical. A simulated README edit changed only its
+  own digest in the fingerprint.
+- The metadata and negative tests passed for 31 statements and 14 evidence
+  bundles. The statement record differs only in the TeX source hash.
+- The manuscript rebuilt twice without warnings. Both PDFs have 47 pages
+  and 123 links. Extracted text changes start on page 45. The revised
+  appendix was inspected there. Text outside this paragraph is unchanged.
+- Export audit and verification passed. Local mirror 43436af passed the
+  full standalone release command including the finite replays and PDF check.
+  External Lean proofs were not rebuilt. The previous tag v0.9.3 is unchanged.
