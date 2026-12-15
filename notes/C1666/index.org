@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1666
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a visual proof or guide for the released paper
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 13:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 13:41]
+  Note: Seven-plate visual guide verified and exported locally at v0.2.0. See review.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -33,26 +37,33 @@ Visual guide to odd-symmetric-nonvanishing
 :ADDED: [2026-12-15 Tue 13:33]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Own the guide and build support in papers/odd-symmetric-nonvanishing, its README, summary entries, this card and local mirrors. Require the reader check, print and navigation review and byte-identical release replay.
 
-* TODO Visual guide to odd-symmetric-nonvanishing
+* DONE Visual guide to odd-symmetric-nonvanishing
 :PROPERTIES:
 :ID: org:01a27b69-53c8-768c-a331-2141d7808b13
 :ADDED: [2026-12-15 Tue 13:33]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 13:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Complete the seven-plate guide and synchronize both local mirrors.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
-
-* TODO Build and verify the visual guide
+* DONE Build and verify the visual guide
 :PROPERTIES:
 :ID: org:01a27b69-abba-71d5-a93a-b94a3bd75163
 :ADDED: [2026-12-15 Tue 13:34]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 13:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 Tavis requests the visual companion to the approved and published
 odd-symmetric-nonvanishing. Own this card, the paper guide, build
 support, README, summary guide entry and local mirrors.
+
+[[file:plan.org][Plate plan]] · [[file:review.org][Reader test and release checks]] · [[file:../C1659/brief.org][Editorial brief]]

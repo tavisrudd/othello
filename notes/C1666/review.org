@@ -1,0 +1,41 @@
+#+title: odd-symmetric-nonvanishing • Visual guide review
+#+date: 2026-12-15
+
+* Reading and print
+:PROPERTIES:
+:ID: org:01a27b70-2140-712c-8fe6-6df155ce8744
+:ADDED: [2026-12-15 Tue 13:41]
+:END:
+
+The [[file:plan.org][plan]] follows the [[file:../C1659/brief.org][approved brief]] and the published proof.
+The two mixed twists lead to the finite induction. The separate
+count ends by comparing moving and fixed starting indices. The rank
+lemma and prime supply are explicitly imported. Sol's directed reading
+identified the need to specify roots of unity before reduction on
+plate 3 and distinguish fixed seed twists from new weights on plate 5.
+Both changes are incorporated. The rank counts certified tuples only.
+Plate 6 distinguishes the free model and the actual truncation.
+
+Inspected every rendered page in colour and grayscale. Removed a diagonal
+through labels, shortened the order-four arcs, and checked the revised
+headings, equations, captions and page order. The label checker found 14
+panels. All eight A4 landscape pages have correct numbering or cover count,
+metadata and working repository targets. GitHub landing page returned 200.
+Local Firefox GFM rendering at 1280 × 900 and 390 × 844 passed all seven
+jumps from closed and open states, 14 returns, eight PDF links and collapse
+at each width. Live GitHub rendering awaits publication. The accordion and
+portfolio checkers passed. No change to the disclosure or citation.
+
+* Release
+:PROPERTIES:
+:ID: org:01a27b70-213f-70d0-aca2-bb77e1746c2b
+:ADDED: [2026-12-15 Tue 13:41]
+:END:
+
+Authority 71c8555ff. Export audit clean. Mirror 6ae47a9, unsigned
+lightweight v0.2.0. Summary 331e46a. Both paper roots passed make
+release-check with identical PDFs and all eight PNGs. Manifest verified
+for all 29 tracked files. Manuscript unchanged from v0.1.0.
+Guide SHA-256 bf39d6c01b25df9a5d090a165c7d3b315c327fc2f7611172fdaf752d5a41c860.
+Export SHA-256 aed41a74cacd61b1739f3bc3fddc38b7deca2f0ba8825b4b068ab59209f38b79.
+Tavis controls pushes and publication. No new research claims or incidental leads.
