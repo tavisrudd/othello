@@ -1,0 +1,514 @@
+#+title: C1677 · From the central value to a definite six-space
+#+date: 2026-12-15
+
+* Verdict and minimum input
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1fd8604078
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Directed check for =sym5-fano-selmer=. The equal-rank step of
+[[file:../C1554/period-inputs.org][the direct argument]] passes. Take \(k=F^+\), \(E=F\), \(G=U(W)\)
+for the split skew-Hermitian six-space. Use the [[file:../C1555/descent-disposition.org][first descent]]
+as an input. It gives an actual cusp copy \(\sigma_0\) with
+holomorphic lowest characters \(\det_1^3\det_2^{-3}\) at both real
+places and unramified standard parameters of \(\Pi_0^\vee\)
+outside a finite set. No exceptional finite member of this copy
+needs to be specified or proved tempered. Assume the omitted
+*GL* factors of \(\Pi_0\) are regular and nonzero at \(1/2\),
+as follows from the tempered GL input. Keep its standard
+continuation and assume \(L(1/2,\Pi_0)\ne0\).
+
+Then for any pure tensor \(u\) in this copy with unit local vectors,
+the prescribed lowest ones at infinity and normalized spherical
+ones almost everywhere, there is a global Hermitian six-space
+\(V\) positive at both real places and a Schwartz tensor \(\varphi\)
+with the two prescribed real vacua such that
+\[
+ h\longmapsto\int_{[G]}\Theta_V(g,h;\varphi)\overline{u(g)}\,dg
+\]
+is nonzero. It is trivial at infinity on the compact target.
+This suffices for [[file:../C1554/direct-period.org][the projected argument]]. The finite Schwartz
+vectors and the finite forms of \(V\) are outputs. Nothing here
+proves the descent, chooses a unique automorphic copy, or
+establishes a nonzero projection at arbitrary prescribed levels.
+
+* Unfolding and specialization
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1ec4dabcab
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Use the diagonal Siegel parabolic \(P\) on \(D=U(W\oplus -W)\)
+and flat compact-picture sections with exponent \(s+3\) on the
+absolute determinant over \(E\). Both splitting characters are
+trivial. Pair the raw Eisenstein series with
+\(\overline{u(g_1)}u(g_2)\) on \([G]^2\), with brackets denoting
+rational quotients. The real compact is specified below.
+
+For large real part the absolute series is bounded by a constant
+times the positive spherical series at \(\Re s\), by boundedness
+on the compact and normalization almost everywhere. Both its
+integrability against the cusp product and the continuity needed
+at zero follow from the same estimate. Bernstein–Lapid §7.1,
+p. 27 bounds a growth-space function on *every* representative
+by its growth seminorm times \(C_R\exp(R\|H_0\|)\), where \(H_0\)
+is the minimal Iwasawa height. A rational left translate carries
+the flag formed by concatenating the two source complete isotropic
+flags to the chosen doubled flag, by Witt extension. Thus on
+source Iwasawa factorizations the translated height equals a fixed
+linear function of the two source heights plus a bounded error.
+Indeed the two minimal parabolics now map inside the doubled
+minimal parabolic, and the remaining translated compact set has
+bounded height. This estimate on the two Siegel domains suffices
+by rapid decay and the anisotropic center. In particular integrating
+the sum is absolutely justified on the initial half-plane.
+
+A rational maximal isotropic plane meets the two copies in isotropic
+spaces \(E_i\) of the same dimension, since projection to copy \(i\)
+has image \(E_i^\perp\). Modulo both intersections the plane is
+the graph of an isometry of their reductions. Witt extension thus
+gives four orbits. If \(\dim E_1>0\), the unipotent radical of
+the first stabilizer of \(E_1\) is normal in the orbit stabilizer, preserves
+the plane and acts there with determinant one. Integrate first
+over its rational quotient. The constant term is zero. The open
+orbit has diagonal stabilizer with trivial inducing character.
+Putting \(g_1=xg,\ g_2=x\), the inner integral is the conjugate
+of the matrix coefficient for \(u\), with pairing linear first.
+
+Factor this invariant pairing on the chosen irreducible copy.
+Exhaustion by products of local groups with hyperspecial subgroups
+outside finite sets is justified by absolute convergence. For \(S\)
+containing all exceptions, the result up to one fixed nonzero
+measure and pairing constant is
+\[
+ Z(s)=
+ \frac{L^S(s+1/2,\Pi_0)}
+      {\prod_{i=1}^{6}L^S(2s+i,\eta^{6-i})}
+ \prod_{v\in S}\int_{G(k_v)}
+ \overline{\langle\sigma_{0,v}(g)u_v,u_v\rangle}
+                  \Phi_{v,s}((g,1))\,dg .
+\]
+The conjugate input accounts for the dual. The spherical calculation
+below checks the raw ratio directly. At zero its denominator starts
+with \(L^S(1,\eta)\), nonzero by the ratio of the two zeta residues,
+and the other factors converge absolutely.
+
+Bernstein–Lapid §2.3 and the corollary on p. 43 apply to the
+fixed compact-finite inducing datum times the spectral character.
+On bounded parameter neighborhoods the Laurent expansions converge
+in one uniform moderate-growth space. GQT Proposition 6.1 removes
+the principal part at zero, since continuous evaluations detect
+all coefficients. Hence the continued pairing is the actual
+integral there. This also makes evaluation independent of the flat
+extension at fixed levels and compact types by expanding in a
+finite basis. On the Euler side continue the identity through
+\(\Re s>0\) and take the right limit. This avoids using convergence
+of the Euler product at the center.
+
+* Exceptional places and the real signs
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1d0c438183
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+At a finite exception prescribe the indicator of a small compact
+open subgroup fixing \(u_v\) in the graph chart \(g\mapsto P(g,1)\),
+trivializing by those representatives. Its support is closed in the
+full flag variety, so extension by zero is smooth. Take the subgroup
+small enough that the representatives lie in the induction compact.
+The flat extension has these chart values for all \(s\), giving
+exactly the subgroup volume.
+
+** Coordinates
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1ca8168090
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Use first-variable linear forms as in Ichino §§2.1–2.2, with
+\(J=\left(\begin{smallmatrix}0&I_3\\-I_3&0\end{smallmatrix}\right)\)
+for \(W\). Use the trace symplectic form and the global additive
+character with real components \(e^{-2\pi i x}\). On the lower
+Schrödinger tuple \(y\), the Levi pullback is \(y\mapsto y\bar a\)
+times \(|\det a|_E^3\). The upper Hermitian unipotent acts by
+\[
+ \psi\left(\tfrac12\operatorname{Tr}_{E/k}
+                \sum_{ij}b_{ij}\langle y_j,y_i\rangle_V\right).
+\]
+Indeed its shear adds \(by\) to the upper variable and the quadratic
+phase is half the symplectic pairing of this increment with \(y\).
+The same conventions work with six columns for the double.
+For Yamana §§1.1–1.3 use the conjugate vector space with
+\(x_i=\bar y_i\), \(h\mapsto\bar h\), and second-variable linear
+form \(\phi(x_i,x_j)=2\langle y_i,y_j\rangle_V\).
+Then the pullback becomes \(x\mapsto xa\) and his moment matrix
+\(\phi/2\) gives the displayed phase. This rational change on the
+underlying spaces preserves sums and signatures. The procedure
+is reversible for each space in the decomposition. It leaves
+the later choice of extension line untouched.
+
+A compatible standard compact can be arranged over the rationals.
+Put \(J_D=\operatorname{diag}(J,-J)\) and take \(A\) block diagonal
+with three blocks \(\tfrac12\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\).
+The columns \(X=\binom{A}{A}\) and
+\(Y=-J_D X\) give a hyperbolic frame since \(2A^t A=1\) and
+\(X^tJ_DY=1\). They are orthonormal in the standard real metric.
+Thus the product compact preserves the doubled standard metric,
+with the second oscillator structure reversed. The frame is
+integral and invertible away from two.
+
+** Matrix coefficient without a real classification theorem
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1b72a0c87f
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Identify the positive real target with \(\mathbf C^6\) with its
+usual metric. In the \(j\)-th real hyperbolic plane take
+\[
+ K=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ H=\operatorname{diag}(1,-1),\quad
+ S_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Rotation has eigencharacters \(e^{it},e^{-it}\) on the \(+i,-i\)
+form directions, respectively. Fourier conjugation of the upper
+unipotent with trace scale two gives the rotation generator
+\(2\pi i\|y_j\|^2-i\Delta_j/(8\pi)\).
+It acts by \(6i\) on the vacuum proportional to
+\(\exp(-2\pi\sum_j\|y_j\|^2)\), since a column has twelve real
+coordinates. The diagonal \(U(3)\) fixes the vacuum. Together
+with these rotations it generates the compact, by unitary
+diagonalization, giving precisely \(\det_1^3\det_2^{-3}\).
+The compact target acts by pullback and fixes the vacuum.
+
+For the prescribed lowest vector \(u_v\), we have \(K u_v=6i u_v\)
+and \((H+iS_0)u_v=0\) since the latter operator lowers weight
+by two. On the split Cartan let \(C\) be its normalized coefficient.
+Move a left rotation to the right using
+\(\operatorname{Ad}(e^{-tH})K=\cosh(2t)K+\sinh(2t)S_0\).
+Then \(6iC=6i\cosh(2t)C+i\sinh(2t)\partial_t C\).
+Thus \(C=\prod_j\cosh(t_j)^{-6}\) by continuity and \(C(1)=1\).
+This is also the unit Gaussian coefficient by Levi dilation,
+with each factor \(e^{6t}(2/(1+e^{2t}))^6\).
+Compact characters and Cartan decomposition give equality everywhere.
+
+Use the doubled vacuum of GQT §11.3. Evaluation at zero after
+\((g,1)\) is the preceding oscillator coefficient up to a fixed
+nonzero scalar. The local integrand at zero is therefore a scalar
+times \(|C(g)|^2\), integrable by discrete series and compact
+center. In a compact-invariant exterior norm the top real wedge
+of the diagonal plane under \((g,1)^{-1}\) has norm proportional
+to \(|\det a|_{\mathbf C}^{-1}\), with \(a\) the doubled Levi
+component. Projection to the second copy has a fixed nonzero
+wedge. Hence \(|\det a|_{\mathbf C}\) is bounded above.
+The factor \(|\det a|_{\mathbf C}^s\) gives domination on compact
+subsets of the closed right half-plane. This proves holomorphy
+in the interior and a nonzero limiting integral. Thus \(Z(0)\ne0\).
+
+* From the value to one global target
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1ad6e8f548
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Decompose at zero, with both real sections kept fixed. In GQT
+notation \(m=n=d(n)=6\), \(\epsilon_0=0\), \(\chi=1\).
+At nonsplit finite places Propositions 5.1 and 5.2(ii) give the
+two Siegel–Weil images spanning the induction, including at bad
+places. In the split case \(m=n\) is excluded from the reducibility
+table. Evaluation at the identity makes the single map nonzero,
+hence onto. At almost all places choose a self-dual unramified
+lattice in the standard space. Its indicator on six columns has
+value one at zero and is spherical. Integral Levi elements and
+upper unipotents fix it, and Fourier transform preserves its
+line, so opposite unipotents fix it as well. These generate the
+compact together with the Levi, by reduction and Bruhat
+decomposition followed by block elimination in the first
+congruence subgroup. The elementary Weyl swaps are products
+of upper and lower unipotents.
+
+We now have a finite sum of restricted tensors as in GQT §6.3.
+By Lemma 6.3(i)–(ii) and the functional equation, each incoherent
+tensor has zero value. The sign here is a property of the
+*Siegel* intertwiner. As a check independent of the general image
+statement in Proposition 6.2, the normalized local eigenvalues at
+an inert finite place differ by a minus sign by Lemma 5.4(ii).
+Flipping that one space changes an incoherent collection to a
+coherent one by the Hermitian determinant product criterion.
+For the given positive signatures the coherent collection is
+anisotropic. Its Siegel–Weil image has nonzero Eisenstein value
+on some data by the convergent formula, using a positive Gaussian
+and lattice indicators at the identity. Thus its intertwining sign
+is positive by the functional equation and multiplicity freeness.
+Factorization gives the opposite sign before the flip.
+
+A coherent term retains nonzero pairing. Use Yamana, Case 2,
+Proposition 5.8(i), or GQT Theorem 7.1. The Witt index over \(k\)
+is zero by definiteness. Yamana's totally real base condition for
+the cited unitary argument holds here. At \(m=\rho=6\) his constant
+is two with target volume one. The real data lie in his polynomial
+Fock space as can be seen directly below. Only a nonzero constant
+is needed.
+
+In the first and second source polarizations write a product
+kernel as \(K(x,y)=\varphi_1(x)\overline{\varphi_2(y)}\).
+Passing to diagonal polarization amounts up to fixed scalar and
+rational coordinate choices to
+\[
+ \delta K(b,\nu)=
+ \int K(t+b/2,t-b/2)\psi(B(t,\nu))\,dt ,
+\]
+where \(B\) is the trace pairing between the lower and upper
+variables. Indeed the upper difference is dual to the lower
+average, and the upper average to the lower difference, for the
+difference symplectic form. This is the partial Fourier change
+of Schrödinger model. With the direct polarization, restriction
+to each source Siegel parabolic gives the ordinary and conjugate
+actions by the shear and Levi formulas. Any discrepancy between
+implementations of the Heisenberg action is a character, trivial
+on these parabolics and hence on their opposites, which together
+generate. The extra determinant twist in GQT §11.3 is trivial.
+The diagonal target acts by simultaneous pullback throughout.
+
+At zero this transform pairs the inputs. For the two real vacua
+the transform is proportional to
+\(\exp(-\pi(\|b\|^2+\|\nu\|^2))\), the standard vacuum in the
+frame above since the differences are the coordinates of
+\(-2JA\) applied to the lower doubled tuple. At good places
+the coordinate changes are integral and the lattices self-dual.
+At the remaining finite places the inverse transform is a finite
+sum of tensors by compact support and local constancy. Poisson
+summation over rational \(\nu\) gives the sum over rational
+\(t,b\), equivalently over all rational \(x,y\). Thus the doubled
+theta kernel on the two sources is a finite sum of products of
+ordinary kernels with the second conjugated. No global power of
+two occurs. Theta has moderate growth, uniformly for target
+representatives in a compact set, so cuspidal decay permits Fubini.
+The nonzero pairing is a sum of inner products on the compact
+quotient. Some first lift is nonzero with exactly the stated
+real data.
+
+* Independent spherical calculation
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1996b9f7d5
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+This verifies the raw ratio of Li §2.4 without a local doubling
+factor comparison. In this section only let the original space
+have dimension \(2n\), so the doubled exponent is \(a=s+n\).
+Here \(k,E\) denote the local algebras.
+Use odd unramified places, residue cardinality \(q\) downstairs,
+and hyperspecial volume one. Let \(L\) be the standard lattice.
+For the normalized flat spherical section put
+\[
+ z_{n,s}(g)=\Phi_s((g,1))=[L:L\cap gL]^{-a}.
+\]
+Indeed intersect the image of \(L\oplus L\) with the diagonal
+plane. By Iwasawa this is the image of the diagonal lattice
+under the inducing Levi element, giving exactly that determinant.
+For the normalized spherical transform use constant term
+\(\delta_P(m)^{-1/2}\int_N z(n'm)\,dn'\) along \(P=MN\),
+then the transform on \(M\). This follows by Iwasawa integration
+of the normalized inducing vector, averaging on the left compact.
+All computations take place for large real part. The same
+integrals with absolute values of powers and inducing characters
+converge there by the formulas below.
+
+** Inert places
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c18222b2daf
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Write \(Q=q^2\), \(X=q^{-2s-1}\), \(t=q^{-2}\), \(u'=q^{-1}\).
+Here \(g\) preserves volume and
+\(z_{n,s}(g)=Q^{-a\ell(g)}\), with
+\(\ell(g)=\operatorname{length}((L+gL)/L)\) upstairs.
+Take the line parabolic for
+\(W=Ee\oplus W_0\oplus Ef\), \(\langle e,f\rangle=1\),
+and \(m=(\pi^r,g_0,\pi^{-r})\), with uniformizer downstairs.
+Write \(L_0=L\cap W_0\). We claim its constant term is
+\[
+ z_{n-1,s}(g_0) X^{|r|}
+ \frac{(1+t^{n-1}X)(1-u't^{n-1}X)}{1-X^2}.
+\]
+
+For \(r\ge0\) the radical fixes \(e\), sends
+\(w\mapsto w-\langle w,v\rangle e\) on \(W_0\), and
+\(f\mapsto f+v+z e\), where \(z-\bar z=-\langle v,v\rangle\).
+Haar measure is the product on \(v\) and the real part
+\((z+\bar z)/2\), with both integral lattices of volume one.
+Put \(M=L_0+g_0L_0\), \(\ell_0=\ell(g_0)\), and let \(d\)
+be the least nonnegative integer with \(\pi^d v\in M\).
+Write \(\pi^d v=x+y\) in the two lattices of \(M\), using a
+fixed integral splitting of their sum map.
+
+Compute the length for \(L+n'mL\) by projecting first to \(f\),
+then on the kernel to \(W_0\), then taking the remaining \(e\)
+coordinate. The first contribution is \(r\). The kernel is
+generated by the integral \(e,L_0\), the sheared \(g_0L_0\)
+and \(v+z e\). Thus the middle contribution is \(\ell_0+d\).
+In the last coordinate the relations without \(v+ze\) give
+\(\pi^{-d}\mathcal O_E\), since \(L_0\cap g_0L_0=M^\vee\).
+The remaining relation adds \(b=\pi^d z+\langle y,v\rangle\).
+Indeed the ideal of integral coefficients taking \(v\) into \(M\) is
+\(\pi^d\mathcal O_E\). Now
+\[
+ b-\bar b=\pi^{-d}(\langle y,y\rangle-\langle x,x\rangle),
+ \qquad c=(b+\bar b)/(2\pi^d).
+\]
+The skew part is absorbed by the existing ideal and \(c\) is a
+translate of the central coordinate. Thus
+\[
+ \ell(n'm)=r+\ell_0+2d+\max(0,-\operatorname{ord}c-2d).
+\]
+Integration of the last factor in \(Q^{-a\ell}\) over \(c\)
+gives \(q^{2d}(1-Q^{-a})/(1-qQ^{-a})\) by shells.
+The volume with denominator at most \(d\) is
+\(Q^{\ell_0+(2n-2)d}\). Consequently summing the exact shells
+against \(q^{2d}Q^{-2ad}\) gives
+\[
+ Q^{\ell_0}\frac{1-Q^{-(2n-2)}X^2}{1-X^2}.
+\]
+This includes \(n=1\) when only \(d=0\) occurs.
+Conjugation scales \(v\) by \(\pi^r g_0\) and the center by
+\(\pi^{2r}\), giving \(\delta_P(m)=Q^{-(2n-1)r}\).
+Together with \(qQ^{-a}=t^{n-1}X\) this proves the claim.
+For negative \(r\), inversion preserves
+\(z\) and carries its normalized constant term at \(m\) to that
+at \(m^{-1}\) by conjugating the radical variable.
+
+Summing \(X^{|r|}\alpha^r\) for the inducing character gives
+\((1-X^2)/((1-X\alpha)(1-X/\alpha))\).
+Iterating from \(z_{0,s}=1\) gives one pair of standard factors
+per hyperbolic plane, with upstairs Satake roots
+\(\alpha,\alpha^{-1}\) by squaring twisted Frobenius.
+The numerator at step \(j\) is
+\((1+q^{-2s-2j+1})(1-q^{-2s-2j})\), as required.
+
+** Split places
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c17b03a9658
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Write \(d=2n\), \(G=\mathrm{GL}_d\). For elementary divisors
+\(\lambda_i\) the two lattice indices together give
+\(z_{n,s}=q^{-a\sum_i|\lambda_i|}\), since the second component
+is inverse transpose up to integral basis changes.
+Put \(f(x)=1_{\operatorname{Mat}_d(\mathcal O_k)}(x)|\det x|^a\)
+on the group and \(\check f(x)=f(x^{-1})\). Then
+\[
+ (f*\check f)(g)=
+ z_{n,s}(g)\prod_{i=1}^d(1-q^{-2s-i})^{-1}.
+\]
+The columns of \(x\) must be in
+\(\mathcal O_k^d\cap g\mathcal O_k^d\). Changing to a basis of
+this lattice gives the displayed \(z\) from the determinant
+powers and leaves the integral at the identity.
+For clarity, at diagonal exponents \(r_j\ge0\) the upper radical
+volume is \(q^{\sum(j-1)r_j}\), and is zero if any exponent is
+negative. Including the full inverse modulus for \(f^2\) gives
+the product in the display. Including the inverse half modulus
+for \(f\) leaves \(q^{-(s+1/2)\sum r_j}\). Its transform is
+therefore the GL standard factor, and the reflected function
+gives the dual one. Multiplication on the spherical line and
+division by the displayed product give the claimed two-place
+ratio.
+
+* Fixed good levels for the first lift
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1655b101c5
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+If the first descent is spherical with the prescribed parameters
+everywhere away from \(B\), the places above \(2,3,11\), one can
+take precisely \(S=B\cup S_\infty\) above. The trace character has
+unit conductor away from \(2,3\), the extension is unramified
+away from \(11\) and the rational frame is integral away from two.
+At every good place fix the standard self-dual lattice \(\Lambda_v\)
+in a unit Hermitian six-space. The doubled image of the two
+indicators of \(\Lambda_v^3\) is the indicator of \(\Lambda_v^6\)
+by the integral partial Fourier calculation. Decompose only at
+\(B\). In the resulting coherent space use local isometries with
+these models, integral almost everywhere by unimodular lattice
+equivalence at odd unramified places. Every term retains these
+first-lift inputs. Projection on the compact target thus provides
+one \(a\in A\) spherical simultaneously off \(B\). In particular
+the reverse function may start with *this* \(a\) and its span
+under source translations at just the newly prescribed places.
+
+Independent check for the separate outside-level argument.
+The three quadratic discriminants of \(E\) are \(12,-11,-132\),
+so the Minkowski bound is
+\((4/\pi)^2(4!/4^4)132<21\).
+Outside \(B\), the primes \(5,7,17,19\) are inert downstairs
+in \(\mathbf Q(\sqrt3)\), and \(13\) splits downstairs but
+\(-11\equiv2\) is nonsquare there. Thus no prime ideal outside
+\(B\) has norm below 21, and \(\mathcal O_{E,B}\) is principal.
+This clears arbitrary split determinant valuations by \(b/\bar b\).
+The continuation of the level argument is separate.
+
+* Evidence and reading boundary
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c1521b313ed
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+Directed proof check on 2026-12-15. Local reading at =f49d5158f=
+included all three C1554 notes =period-inputs.org=, =yamana.org=
+and =direct-period.org=, the working =sym5-fano-selmer= section
+=06b-period.tex= lines 1–193 and the relevant descent outputs of
+=C1555/descent-disposition.org= lines 9–19 and =C1674/2026-12-15-report.org=
+lines 1–73. No priority claim. All six external full-text accesses
+below were partial readings in the shared cache. Hashes are of
+the PDFs.
+
+- [[https://arxiv.org/abs/1911.02342v3][Bernstein–Lapid v3]], =arXiv:1911.02342=, §§2.2–3.1, 7.1 and
+  end of §8 pp. 5–7, 26–27, 43. Meromorphy, growth and power series.
+  =ce6f72bbc5f63c37aa7d2b025ba0449e227e2d107026f8bd6f11264a20940837=
+- [[https://arxiv.org/abs/1207.4709v3][Gan–Qiu–Takeda v3]], =arXiv:1207.4709=, §§5.1–6.5 pp. 24–30,
+  Theorem 7.1 p. 33 and §§11.1–11.4 pp. 51–53 through the range
+  condition. Local span, holomorphy, sign, anisotropic value and
+  doubling. Their later second-term inner product formula is
+  outside this application.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- [[https://doi.org/10.1112/S0010437X11005379][Yamana, Compositio Math. 147 (2011)]], =10.1112/S0010437X11005379=,
+  Case 2 §§1.1–1.3, start of §2 and Proposition 5.8(i) with its
+  unitary proof reference, pp. 1005–08, 1015. The cited 2004
+  proof was not reread.
+  =59d5496453f28ebb6b4239bea445bd92b11cf02ec71c7b7afe624b0f49e017d4=
+- [[https://arxiv.org/abs/2402.12159v2][Li v2]], =arXiv:2402.12159=, §§2.1–2.3 excerpts pp. 3–4 and
+  §2.4 p. 6 through the raw spherical formula. The anti-diagonal
+  differs by \((1,-1)\) in the good compact. No normalized
+  follow-up formula is used.
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+- [[https://arxiv.org/abs/2008.06174v2][Ichino v2]], =arXiv:2008.06174=, opening dependency warning,
+  §§2.1–2.2, 4.1 and Lemma 7.10. Real signs and first-variable
+  convention only. The conditional global theorem is unnecessary.
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]], =arXiv:2509.18615=, Proposition 4.3.1 and the
+  lowest-type paragraph pp. 42–43 for comparison only.
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=
+- [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]], =arXiv:2006.06139=, metadata and introductory
+  search hits only, no argument used.
+  =b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289=
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27c01-6e29-74e8-bef6-7c149ce699e8
+:ADDED: [2026-12-15 Tue 16:19]
+:END:
+
+The apparent need to identify bad doubling factors disappears by
+using compact graph sections. The possible phase in the real
+pairing cannot cancel the squared matrix coefficient. The raw
+good ratio follows by recurrence along a line parabolic and a split
+lattice convolution. Coherence can be imposed after all good
+lattice factors have been fixed. No additional conjectural
+dependency surfaced in this implication. The existence of the
+prescribed source cusp copy and the downstream local-type and
+arithmetic arguments remain distinct gates.
