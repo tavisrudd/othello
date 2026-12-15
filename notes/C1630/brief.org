@@ -1,7 +1,7 @@
-#+title: transversal-survival · proposed revision
+#+title: transversal-survival · approved revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1622/index.org][C1622]]. The released version and the private extensions have different evidence dates.
+Approved editorial scope from [[file:../C1622/index.org][C1622]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
@@ -28,3 +28,31 @@ A guide should juxtapose equal filtration staircases and different singular-valu
 :END:
 
 Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.
+
+* Revision decision and checklist
+:PROPERTIES:
+:ID: org:01a277e8-0b81-742c-a458-7b30f440418f
+:ADDED: [2026-12-14 Mon 21:13]
+:END:
+- [X] Tavis Rudd authorized these extensions on 2026-12-14 (“now do and review all the upgrades and new papers if any from this hour”). Baseline d69cd079d, papers/transversal-survival/transversal_survival.pdf. One revised working note for a quantum information journal. Retain title, distance theorem =thm:distance=, exact torus results, mandatory text.
+- [X] Primary readers know stabilizer Paulis and cleaning. For adjacent quantum complexity readers relate singular values to survival of all superpositions in a subspace by the variational principle.
+- [X] Put =thm:uniform-target= and the quantifiers after =thm:target=. Reuse completed tests, estimate concentrations on a spectral fraction, remove colours by changing only one letter, descend by averaging, then force a crossing. The hard part is to bound total test energy from a fraction of inputs. State the global and local hypotheses separately in =thm:fraction=. Give the cylinder example after the array theorem. Keep protocol costs and recovery outside scope. Proofs in text, no computation or formal layer.
+- [X] Comparison and calibration below. The proofs give direct comparisons only. No novelty or citation graph inference.
+- [ ] Freeze assembled revision and request cold journal report.
+- [ ] Compare inferred audience, claims, proof and limits to charter, log dispositions.
+- [ ] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
+- [ ] Resolve blockers and check export and mirror separately.
+
+* Comparison and calibration
+:PROPERTIES:
+:ID: org:01a277e8-0b81-742c-a458-7b2fea10d9df
+:ADDED: [2026-12-14 Mon 21:13]
+:END:
+Zero sources read at full text in this supplement. The four partial readings below use shared cache preprints with the arXiv keys and SHA-256 shown. Source titles and authors except Liu and Zhou are in the baseline bibliography. No claim about later versions. The last sentence of each item is an editorial inference.
+
+- arXiv:1710.07256 v1, partial, Theorem 5, a4adba8c4e92f8369bbb67a3134add9ff3418d7f3bd0839d2ed2fbdf73002933. The constraint using disjointness and the two distances is on the hierarchy level. Keep the distinction between the cost to generate an endpoint and its own support.
+- arXiv:2510.01319 v2, partial, abstract and (1), 179e0303553d46dd87eac22adbe1129dadab9e0945c5d51a1d6a19e013db87aa. The syndrome-dependent rotations admit a branch factorization. Explain the zero-syndrome convention before discussing survival.
+- arXiv:2510.08290 v2, partial, Theorem 1 and proof opening, 8d5b551ba17b19fcf630f5a35f8f14cb13c13c877f574096f4d32ef55f4fb4a2. Input independence for the odd CSS rotation motivates separating the largest and smallest singular values here.
+- Liu and Zhou, Approximate symmetries and quantum error correction, arXiv:2111.06355 v4 (2023), partial, (2) and surrounding discussion, b035939c69cfa0d874191f7465487f6339b74a154f112e7be8e5e8b274280d6b. Global covariance violation compares two channels over the group. Here only the logical endpoints are specified.
+
+Search supplement on 2026-12-14. Web search returned 19 records combined for “quantum error correcting codes approximate transversal gates logical subspaces postselection survival probability rotations” and “stabilizer code transversal logical gates low leakage subspace transversal gate Eastin Knill subspace code switching”. Used title and snippet leads for approximate symmetries and exact hierarchies only, no search negative. No systematic forward coverage, MathSciNet or Scholar check.

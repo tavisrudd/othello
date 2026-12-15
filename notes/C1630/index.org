@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1630
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Review the C1622 private extension for a cohesive revision of transversal-survival, with literature and editorial checks before drafting.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → NEXT [2026-12-14 Mon 21:02]
   Note: Private extension checked under C1622. Compare to primary sources and prepare the revision decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 21:12]
+  Note: Tavis authorized the hour’s revisions and review on 2026-12-14.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@ transversal-survival — Settle prescribed targets and the fraction of lost logi
 
 Private comparison and editorial planning in this card. After approval revise papers/transversal-survival under the paper and release rules.
 
-* TODO transversal-survival — Settle prescribed targets and the fraction of lost logical directions
+* STARTED transversal-survival — Settle prescribed targets and the fraction of lost logical directions
 :PROPERTIES:
 :ID: org:01a277dc-f5cd-7651-9d1d-2c5b07235e28
 :ADDED: [2026-12-14 Mon 21:01]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 21:13] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
-Follow [[file:brief.org][the proposed editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1622/index.org][C1622]].
+Follow [[file:brief.org][the approved editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1622/index.org][C1622]].
