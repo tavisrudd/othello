@@ -52,10 +52,9 @@ def refresh(readme, abstracts, sources):
         label = "First public deposit" if line.startswith("[PDF](") else "first release"
         return DATE.sub(f"{label} {dates[0]}", line, count=1)
 
-    areas = abstracts.count("\n## ")
     total = abstracts.count("\n> **Abstract.**")
-    readme = re.sub(r"\d+ preprints including companions · \d+ areas",
-                    f"{total} preprints including companions · {areas} areas", readme, count=1)
+    readme = re.sub(r"\d+ preprints including companions",
+                    f"{total} preprints including companions", readme, count=1)
     return tuple("".join(map(update, body.splitlines(keepends=True))) for body in (readme, abstracts))
 
 
@@ -178,7 +177,7 @@ def audit(readme, abstracts, sources):
         for file, body in [("README", readme), ("ABSTRACTS", abstracts)]:
             front = body.split("\n## " + areas[0] + "\n", 1)[0]
             check(f"](#{anchor(name)})" in front, f"{file} navigation {name}")
-    header = f"{len(papers)} preprints including companions · {len(areas)} areas"
+    header = f"{len(papers)} preprints including companions · 1 exact Rust solver"
     check(header in readme.split("\n## ", 1)[0], f"header should say {header}")
     check(len(areas) > 0 and len(papers) > 0, "empty portfolio")
 
