@@ -1,0 +1,480 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How much can a grid hide?},pdfauthor={Tavis Rudd},pdflang={en},
+pdfsubject={A visual guide to Counting Grid Sets with Few Predecessors}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\hyperlink{atlas}{\mono{PRIVATE / EDIT-ROBUST-SUMMARIES}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.65);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+
+\tikzset{mesh/.style={draw=secondary!47,line width=.4pt},pathline/.style={draw=blue,line width=1.6pt},guide/.style={secondary,densely dashed,line width=.65pt}}
+\newcommand{\squaregrid}[1]{\draw[mesh,step=1] (0,0) grid (#1,#1);}
+\newcommand{\dotat}[2]{\fill[blue] (#1+.5,#2+.5) circle[radius=.175];}
+\newcommand{\pick}[2]{\fill[red] (#1+.5,#2+.5) ++(0,.235)--++(.235,-.235)--++(-.235,-.235)--++(-.235,.235)--cycle;}
+\newcommand{\hookgrid}[1][1]{
+ \fill[blue!8] (0,0)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0)--cycle;
+ \fill[red!23] (1,1) rectangle (2,2);
+ \squaregrid{6}
+ \draw[pathline] (0,6)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0);
+ \draw[red,line width=1pt,dashed] (1,4)--(1,1)--(4,1);
+ \pick{1}{1}
+ \ifnum#1=1 \foreach \x/\y in {2/4,3/4,3/3,3/2,4/2}{\filldraw[fill=red,draw=white,line width=.6pt] (\x,\y) circle[radius=.105];}\fi}
+\newcommand{\gap}{\end{panel}\hfill\begin{panel}}
+\newcommand{\explain}[1]{\captionline{#1}\vspace{9pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\hypertarget{atlas}{\mono{VISUAL GUIDE / GRID SETS}}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How much can\\a grid hide?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{30pt}
+{\sizeat{13}{16}Counting Grid Sets with Few Predecessors\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}\par
+\vspace{24pt}
+{\sizeat{13}{16}Erase the point that answers a query today.\\Which point answers it tomorrow?\par}
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}
+\centering
+\begin{tikzpicture}[x=1.44cm,y=1.44cm,line cap=round,line join=round]
+\hookgrid
+\foreach \x/\y/\i/\dir in {2/4/1/above,3/4/2/above,3/3/3/right,3/2/4/below,4/2/5/right}
+\node[\dir=6pt,red,fill=white,inner sep=1pt] at (\x,\y) {\large$\i$};
+\end{tikzpicture}\par\vspace{14pt}
+\begin{minipage}{.81\linewidth}
+\captionline{\argumentlabel{exact example}\quad Start at the lower left corner of the diamond's cell. Exactly five vertices of the staircase lie strictly above it and to its right. Plate 4 shows why they matter.}
+\end{minipage}
+\end{minipage}\par\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE QUERY}{Which hidden points can answer tomorrow?}
+{A query looks left and down, including its own row and column. It asks whether the resulting rectangle contains a point.}
+\begin{panel}
+\sub{Erase one point in each grid}{exact example}
+Each diagram shows a different source. Try every query in turn. The shaded
+cells are exactly the places where the answer is yes.
+\begin{fig}
+\foreach \a/\h/\l in {0.55/1/first,6.75/0/second}{
+\begin{scope}[shift={(\a,.83)},x=1.12cm,y=1.12cm]
+\fill[blue!11] (1,1) rectangle (4,4);
+\squaregrid{4}\dotat{1}{1}
+\ifnum\h=1 \pick{2}{3}\fi
+\draw[red,thick] (2.1,3.1) rectangle (2.9,3.9);
+\node[below=5pt] at (2,0) {\l\ source};
+\end{scope}}
+\end{fig}
+\explain{Erase the blue disk in each source. Now ask at the outlined square. The diamond answers yes on the left. The right grid is empty.}
+Call a different cell at or below a point a \emph{predecessor}. One edit sets one named cell to occupied or empty. A point
+with more than $k$ occupied predecessors cannot be the only surviving
+answer in $k$ edits. At least one predecessor must remain.
+\gap
+\sub{Count only up to two}{local argument}
+Give the query one more piece of information. Record the number of points it sees, stopping at two. Compare the same two sources.
+\begin{fig}
+\foreach \a/\h in {0.55/1,6.75/0}{
+\begin{scope}[shift={(\a,.83)},x=1.12cm,y=1.12cm]
+\fill[blue!11] (1,1) rectangle (4,4);
+\ifnum\h=1 \fill[red!15] (2,3) rectangle (4,4);\fi
+\squaregrid{4}
+\foreach \x in {0,...,3}\foreach \y in {0,...,3}{
+\pgfmathtruncatemacro{\val}{(\x>=1)*(\y>=1)+\h*(\x>=2)*(\y>=3)}
+\node at (\x+.5,\y+.5) {\large$\val$};}
+\end{scope}}
+\end{fig}
+\explain{The two 2s record precisely the queries for which the extra point can take over. The other fourteen counts coincide.}
+For general $k$, keep each occupied cell with at most $k$ occupied
+predecessors. In any query rectangle the first $k+1$ points in an order
+respecting precedence are all kept, or all points if fewer exist. After
+$k$ edits an original survivor, if needed, can still be found among them.
+The edits supply the new values.
+
+\smallskip
+Conversely, compare two different retained sets at a minimal point of
+disagreement. All its occupied predecessors are retained and common.
+Erase them to distinguish the sets (Proposition 2.1).
+\end{panel}
+\takeaway{The possible retained sets are exactly the $k$-thin sets. Each point has at most $k$ predecessors in the set.}
+
+\plate{2}{ONE EDIT}{How many ways can a single point hide others?}
+{Join comparable points. With one predecessor allowed, follow a join down. Can you go down once more?}
+\begin{panel}
+\sub{Every component is a star}{visual proof}
+A second step would give the starting point two predecessors.
+So each upper point has one lower centre, and all the upper points of
+a star are mutually incomparable.
+\begin{fig}
+\begin{scope}[shift={(.55,.23)},x=.65cm,y=.65cm]
+\foreach \a/\b/\c/\d in {0/5/3/8,3/2/6/5,7/0/8/1}\fill[blue!8] (\a,\b) rectangle (\c,\d);
+\squaregrid{8}
+\foreach \x/\y/\a/\b in {0/5/0/7,0/5/1/6,0/5/2/5,3/2/4/4,3/2/5/3}
+\draw[gold,line width=1pt] (\x+.5,\y+.5)--(\a+.5,\b+.5);
+\foreach \x/\y in {0/5,3/2,7/0}{\pick{\x}{\y}}
+\foreach \x/\y in {0/7,1/6,2/5,4/4,5/3}{\dotat{\x}{\y}}
+\end{scope}
+\node[anchor=west,text width=4.8cm,align=left] at (6.55,3.85)
+{Three centres, including the isolated point.};
+\node[anchor=west,text width=4.8cm,align=left] at (6.55,1.85)
+{Read the shaded rectangles from upper left to lower right.};
+\end{fig}
+\explain{A point outside a star must lie northwest or southeast of its centre. To stay incomparable it must also clear every leaf on that side.}
+The two sides are incomparable with each other, so another connected
+component stays on one side. Different stars use disjoint rows and
+columns. Their order is forced.
+\gap
+\sub{Count the centre choices}{local argument}
+Delete empty rows and columns. The two leaves of a star form a descending
+pair. Put the centre in their first column or one earlier, in their last
+row or one lower.
+\begin{fig}
+\foreach \i/\a/\b in {0/0/0,1/1/0,2/0/1,3/1/1}{
+\begin{scope}[shift={({.07+3*\i},1.75)},x=.88cm,y=.88cm]
+\draw[mesh] (0,0) grid[step=1] (2+\a,2+\b);
+\dotat{\a}{1+\b}\dotat{1+\a}{\b}\pick{0}{0}
+\node at ({(2+\a)/2},-.65) {$(\the\numexpr2+\a\relax,\the\numexpr2+\b\relax)$};
+\end{scope}}
+\node[secondary] at (6,.35) {$(\text{columns},\,\text{rows})$};
+\end{fig}
+\explain{With just one upper point, sharing both coordinates is forbidden. Its missing weight $uv$ is exactly the weight of a solitary centre.}
+Let $u,v$ mark occupied columns and rows. Summing over positive leaf
+counts gives the star series $W=uv(1+u)(1+v)/(1-uv)$. An ordered
+sequence has series $1/(1-W)$. Inserting empty lines gives the square
+count below (paper, Theorem 1.2). For fixed $k$, Section 6 replaces
+stars by a finite list of row counts.
+\end{panel}
+\takeaway{On an $R$ by $R$ grid the one-edit count is $\displaystyle\sum_{j=0}^{\lfloor 2R/3\rfloor}\binom{2R-j}{2j}\binom{2R-2j}{R-j}$.}
+
+\plate{3}{THE SCALE}{A whole band of cells can be chosen freely}
+{Order points by their coordinate sum. How far can you move southwest before you leave three consecutive levels?}
+\begin{panel}
+\sub{Six cells under one corner}{exact example}
+Work on the $9$ by $9$ grid, starting at $(0,0)$. Shade the cells
+with coordinate sum $8$, $9$ or $10$. Test the point $(5,5)$.
+\begin{fig}
+\begin{scope}[shift={(.2,.12)},x=.6cm,y=.6cm]
+\foreach \i in {0,...,8}\foreach \j in {0,...,8}{
+\ifnum\numexpr\i+\j\relax>7 \ifnum\numexpr\i+\j\relax<11
+\fill[blue!15] (\i,\j) rectangle ++(1,1);\fi\fi}
+\squaregrid{9}
+\draw[red,dashed,thick] (0,6)--(6,6)--(6,0);
+\foreach \x/\y in {3/5,4/4,5/3,5/4,4/5}{\dotat{\x}{\y}}
+\pick{5}{5}
+\end{scope}
+\begin{scope}[shift={(7.2,1.55)},x=.92cm,y=.92cm]
+\foreach \x/\y in {0/2,1/1,2/0,2/1,1/2,2/2}{\draw[mesh] (\x,\y) rectangle ++(1,1);}
+\foreach \x/\y in {0/2,1/1,2/0,2/1,1/2}{\dotat{\x}{\y}}
+\pick{2}{2}
+\node at (1.5,-.65) {$3+2+1=6$};
+\end{scope}
+\end{fig}
+\explain{Count the three rows in the enlargement, including the diamond itself. Each step left or down uses one of the two available steps.}
+Even the highest level has only five possible predecessors per cell.
+At $k=5$ every subset of the $9+8+7=24$ shaded cells is allowed.
+Those choices alone give $2^{24}$ different retained sets.
+\gap
+\sub{Read the blocks diagonally}{local argument}
+Now start with any allowed set. Divide the same grid into blocks of
+side three. On the marked diagonal choose a point in the highest
+occupied block.
+\begin{fig}
+\begin{scope}[shift={(.2,.12)},x=.6cm,y=.6cm]
+\foreach \i in {0,3,6}\fill[blue!12] (\i,\i) rectangle ++(3,3);
+\squaregrid{9}
+\draw[blue,line width=.9pt,step=3] (0,0) grid (9,9);
+\draw[red,dashed,line width=1pt] (0,7)--(7,7)--(7,0);
+\foreach \x/\y in {0/2,1/1,2/0,3/5,5/3}{\dotat{\x}{\y}}
+\pick{6}{6}
+\end{scope}
+\node[align=left,text width=5.25cm,anchor=west] at (6.35,3.9) {Every point in the two earlier blocks is a predecessor of the diamond.};
+\node[align=left,text width=5.25cm,anchor=west] at (6.35,1.85) {The last block can hold at most nine points. The earlier blocks together can hold at most five.};
+\end{fig}
+\explain{The dashed corner encloses all earlier blocks. We need no comparison between points within the highest block.}
+For a general bound take blocks of side $t=\lceil\sqrt{k+1}\rceil$. Each diagonal holds
+at most $t^2+k$ points, and there are at most $2\lceil R/t\rceil-1$
+diagonals. This bounds the size of a set. To count sets sharply we
+must also account for where their points can go.
+\end{panel}
+\takeaway{The natural depth is of order $\sqrt{k+1}$. How much freedom is there at each depth?}
+
+\plate{4}{THE STAIRCASE}{Five rectangles count the same cell}
+{Shade every cell at or below a chosen point. Along the boundary, each vertex looks into a rectangle to its southwest.}
+\begin{panel}
+\sub{Look down from a vertex}{local argument}
+Draw each cell as a unit square. A vertex $(x,y)$ sees the cells whose
+lower left corners have both coordinates strictly smaller than its own.
+\begin{fig}
+\begin{scope}[shift={(.55,.15)},x=.88cm,y=.88cm]
+\hookgrid[0]
+\fill[gold!24] (0,0) rectangle (3,3);
+\draw[mesh] (0,0) grid (3,3);
+\draw[gold,very thick] (0,0) rectangle (3,3);
+\foreach \x/\y in {0/4,2/3,3/1,5/0}{\dotat{\x}{\y}}
+\pick{1}{1}
+\draw[red,line width=1pt] (3,3) circle[radius=.22];
+\end{scope}
+\node[anchor=west,text width=5.2cm] at (6.5,3.95) {The ring marks $(3,3)$. Its rectangle has nine cells but contains only one chosen point.};
+\node[anchor=west,text width=5.2cm] at (6.5,1.9) {The top cell $(2,2)$ of the rectangle is below the disk at $(2,3)$.};
+\end{fig}
+\explain{Here the four disks and the diamond generate the shaded region. The diamond is a predecessor of the two middle disks.}
+Every nonempty vertex rectangle has a highest cell below or equal to
+a chosen point. The rectangle can therefore contain at most $K=k+1$
+chosen points, allowing for that point itself.
+\gap
+\sub{Look back from the cell}{exact example}
+Which vertices see the diamond? Start at the east step crossing its
+column. Stop just before the south step passing its row.
+\begin{fig}
+\begin{scope}[shift={(.55,.15)},x=.88cm,y=.88cm]
+\hookgrid
+\node[above] at (1.5,4.04) {$i$};
+\node[right] at (4.03,1.5) {$j$};
+\end{scope}
+\foreach \i in {0,...,4}{
+ \fill[red] ({6.74+\i*1.08},3.45) circle (2.6pt);
+ \node at ({6.74+\i*1.08},2.9) {$\the\numexpr4+\i\relax$};}
+\node at (8.9,4.23) {vertex after step};
+\node at (8.9,1.6) {$h=j-i=9-4=5$};
+\end{fig}
+\explain{Read the path from the upper left. The five marked vertices are the only ones strictly northeast of the cell's lower left corner.}
+Each chosen cell $c$ appears in exactly $h(c)$ rectangles. Sum the
+rectangle bounds over all $2R-1$ interior vertices. The same sum
+counts the hook length of every chosen cell once.
+\end{panel}
+\takeaway{For any such path its generating set $A$ satisfies $\sum_{c\in A}h(c)\le (2R-1)(k+1)$.}
+
+\plate{5}{THE UPPER BOUND}{Can a crooked path buy more choices?}
+{Hold the path fixed. Charge a cell according to how many times the staircase sees it. Then compare all possible staircases at once.}
+\begin{panel}
+\sub{Give every subset a weight}{local argument}
+Let $N_k$ count the $k$-thin subsets of the square. Put $L=(2R-1)(k+1)$ and choose $\alpha>0$. An allowed set with this boundary
+has weight $\exp(\alpha L-\alpha\sum_{c\in A} h(c))$ at least one.
+\begin{fig}
+\foreach \i/\h in {0/1,1/3,2/5}{
+\begin{scope}[shift={({.5+4*\i},.42)}]
+\node at (1.45,4.65) {$h=\h$};
+\draw[blue,line width=.9pt] (.34,3) rectangle (1.22,3.88);
+\draw[blue,line width=.9pt] (1.7,3) rectangle (2.58,3.88);
+\fill[red] (2.14,3.44) circle(3pt);
+\ifnum\h=1\def\coef{}\else\def\coef{\h}\fi\node at (.78,2.47) {$1$};
+\node at (2.14,2.47) {$e^{-\coef\alpha}$};
+\draw[secondary] (.78,2.05)--(1.45,1.5)--(2.14,2.05);
+\node at (1.45,.94) {$1+e^{-\coef\alpha}$};
+\end{scope}}
+\end{fig}
+\explain{Three example factors. At every cell add the weights for leaving it empty and for choosing it. Multiply over the whole shaded shape $D$.}
+First sum over the allowed sets with that boundary. Now enlarge the sum
+to \emph{every} subset of $D$ since the extra weights are positive. Keep
+the same hooks, even for subsets with a different boundary. The count
+is at most
+\[
+ e^{\alpha L}\prod_{c\in D}(1+e^{-\alpha h(c)}).
+\]
+\gap
+\sub{An overlap is a square in disguise}{local argument}
+Write $w_i=+\tfrac12$ for an east step and $-\tfrac12$ for a south step.
+Each hook starts east and ends south. Its indicator for steps $i<j$
+is $(\tfrac12+w_i)(\tfrac12-w_j)$.
+\begin{fig}
+\foreach \i in {1,...,7}{\node[secondary] at ({1.2+\i*1.2},5) {$\i$};}
+\foreach \j/\x/\l in {0/1/i,1/3/j}{
+ \foreach \q in {0,...,3}{
+  \pgfmathsetmacro{\xx}{.6+1.2*(\x+\q)}
+  \draw[blue,fill=blue!8] (\xx,{3.62-\j}) rectangle ++(1.2,.72);}
+ \node at (.95,{3.98-\j}) {$I_{\l}$};}
+\foreach \q in {3,4}{\fill[red] ({1.2+\q*1.2},3.98) circle(2.6pt);
+\fill[red] ({1.2+\q*1.2},2.98) circle(2.6pt);}
+\node at (6,1.68) {$|I_i\cap I_j|=(4-|i-j|)_+=2$};
+\node at (6,.66) {$\displaystyle\sum_{i,j} w_iw_j|I_i\cap I_j|=\sum_a\Big(\sum_{i:\,a\in I_i}w_i\Big)^2\ge0$};
+\end{fig}
+\explain{Slide intervals of length four. Their overlap counts a pair of steps once per shared slot. Regroup by slot to get squares.}
+Taking logs pairs the indicator above with $f_{j-i}$. For $f_r=\ln(1+e^{-\alpha r})$, convexity writes $f_r$ as a sum of
+$(q-r)_+$ with weights $f_{q-1}-2f_q+f_{q+1}\ge0$. Thus the quadratic
+term $-\sum_{i<j} f_{j-i} w_i w_j$ costs at most the missing diagonal,
+$R\ln(2)/4$.
+\end{panel}
+\takeaway{Proposition 4.1 balances $2\alpha RK$ against $\pi^2R/(24\alpha)$ to give $\ln N_k\le\pi R\sqrt{K/3}+O(R+K)$.}
+
+\plate{6}{THE LOWER BOUND}{A band with a thinning edge meets the bound}
+{Start at the antidiagonal. As you step southwest, a chosen point can be seen from more cells. Make it less likely to appear.}
+\begin{panel}
+\sub{Move down one level at a time}{local argument}
+In a square of side $M$, the level $x+y=M-1-z$ has depth $z$.
+Count the cells on that level at or below a candidate on the leading diagonal.
+\begin{fig}
+\begin{scope}[shift={(.15,.12)},x=.54cm,y=.54cm]
+\foreach \z/\tint in {0/35,1/26,2/19,3/13,4/7}{
+ \pgfmathtruncatemacro{\last}{9-\z}
+ \foreach \i in {0,...,\last}{\fill[blue!\tint] (\i,{\last-\i}) rectangle ++(1,1);}}
+\squaregrid{10}
+\draw[red,thick,dashed] (0,5)--(6,5)--(6,0);
+\foreach \z in {1,...,4}\foreach \i in {0,...,\z}{\dotat{5-\i}{4-\z+\i}}
+\pick{5}{4}
+\end{scope}
+\node at (7.45,4.84) {depth $z$};
+\node at (10.2,4.84) {possible cells};
+\foreach \z in {0,...,4}{
+ \node at (7.45,{4.08-.77*\z}) {$\z$};
+ \foreach \i in {0,...,\z}{\fill[blue] ({10.2+.45*(\i-.5*\z)},{4.08-.77*\z}) circle(2.4pt);}}
+\end{fig}
+\explain{Dots here mark candidate positions. Their coordinate deficits sum to $z$. The first row counts the diamond itself, so $z+1$ is a safe upper bound.}
+For a candidate already at depth $t$, there are at most
+$\max(0,z-t+1)$ such cells. With independent probabilities $p_z$,
+the expected number of chosen predecessors is therefore at most
+$\sum_{z\ge0}(z+1)p_z$.
+\gap
+\sub{Spend the allowance gradually}{from the paper}
+Use $p_z=1/(1+e^{\mu z})$. At the leading diagonal each cell gets a
+fair coin. Deeper cells are less likely to be chosen.
+\begin{fig}
+\draw[axis] (1,1)--(11.5,1) node[below] {$\mu z$};
+\draw[axis] (1,1)--(1,5.35) node[left] {$p_z$};
+\foreach \x in {0,...,5}{\draw[secondary] ({1+1.9*\x},1)--++(0,-.09) node[below] {$\x$};}
+\foreach \y in {0.25,0.5}{\draw[secondary!40,dashed] (1,{1+7.6*\y})--(10.6,{1+7.6*\y});\node[left] at (1,{1+7.6*\y}) {$\y$};}
+\draw[pathline,domain=0:5,samples=80,variable=\t] plot ({1+1.9*\t},{1+7.6/(1+exp(\t))});
+\foreach \x in {0,...,5}\fill[red] ({1+1.9*\x},{1+7.6/(1+exp(\x))}) circle(2.55pt);
+\node[blue] at (7.32,3.52) {$p_z=1/(1+e^{\mu z})$};
+\end{fig}
+\explain{The curve uses scaled depth. Dots give values at integer multiples of the horizontal unit. Lemma 4.2 chooses $\mu$ just above $\pi/\sqrt{12k}$.}
+On suitable blocks this leaves enough slack that exceeding $k$
+predecessors anywhere in the band is unlikely. The lemma converts the
+entropy of these independent choices into a log count of at least
+$(1-o(1))\pi R\sqrt{k/3}$, using incomparable blocks for large $R$.
+\end{panel}
+\takeaway{As $k\to\infty$ with $k=o(R^2)$, the natural logarithm of the count is asymptotic to $\pi R\sqrt{k/3}$.}
+
+\plate{7}{SCORES}{A higher score can bring a point back into view}
+{Give each cell a score from $0$ to $S$. Zero means empty. A query now returns the largest score in its rectangle.}
+\begin{panel}
+\sub{Raise the threshold}{exact example}
+Allow one edit. The cell of score 5 has three occupied predecessors.
+How many of them can hide it in a maximum query?
+\begin{fig}
+\foreach \a/\t in {.36/1,6.62/5}{
+\begin{scope}[shift={(\a,.89)},x=.89cm,y=.89cm]
+\fill[blue!7] (0,0) rectangle (4,4);\squaregrid{5}
+\foreach \x/\y/\s in {0/1/2,1/2/6,2/0/4,3/3/5,4/2/7}{
+\ifnum\s<\t\node[secondary!55] at (\x+.5,\y+.5) {$\times$};
+\else
+\ifnum\s=5 \draw[red,line width=1pt] (\x+.5,\y+.5) circle[radius=.4];\fi
+\node[blue] at (\x+.5,\y+.5) {\large$\s$};\fi}
+\node at (2.5,-.54) {score at least $\t$};
+\end{scope}}
+\end{fig}
+\explain{Crosses drop below threshold. Only 6 can hide the circled 5. The 7 lies outside the shaded query. Set 6 to zero and the answer becomes 5.}
+Keep a positive cell when at most $k$ predecessors equal or exceed
+its own score. Proposition 2.1 proves that this information is equivalent
+to recording the top $k+1$ scores of every rectangle, with multiplicities
+and zero padding.
+\gap
+\sub{Follow a descending score class}{local argument}
+Partition positions into blocks and scores into ordered classes.
+Move up one block in every coordinate while moving down one score
+class. Trace the three marked blocks.
+\begin{fig}
+\foreach \i/\a/\lab in {0/.1/high,1/4.23/middle,2/8.36/low}{
+ \begin{scope}[shift={(\a,1.17)},x=.59cm,y=.59cm]
+ \fill[blue!14] (2*\i,2*\i) rectangle ++(2,2);
+ \squaregrid{6}
+ \draw[blue,step=2,line width=.85pt] (0,0) grid (6,6);
+ \ifnum\i=0\dotat{1}{1}\dotat{0}{1}\fi
+ \ifnum\i=1\dotat{2}{3}\dotat{3}{2}\fi
+ \ifnum\i=2\pick{4}{4}\fi
+ \node at (3,-.83) {\lab};
+ \end{scope}}
+\end{fig}
+\explain{Side two illustrates the comparison only. Every marked disk is southwest of the diamond and worth more. This arrangement needs $k\ge4$.}
+In $d$ dimensions use blocks of side $\lceil(k+1)^{1/d}\rceil$.
+The highest occupied block contributes at most its volume.
+Earlier blocks together contribute at most $k$ occupied positions.
+Section 3 repeats this count as both space and scores are subdivided.
+\end{panel}
+\takeaway{For fixed $d\ge2$, a grid of side $n$ needs $\Theta_d\!\left(n^d\log_2(1+S(k+1)^{1/d}/n)\right)$ bits for $0\le k<n^d$.}
+
+\plate{8}{THE PAYOFF}{When does each score cost a whole binary grid?}
+{At each positive threshold keep the points with at most $k$ predecessors meeting that threshold. Can their costs add?}
+\begin{panel}
+\sub{Give each score its own diagonal}{exact example}
+Arrange square blocks in six rows and six columns. Fill each numbered block with
+any binary set having at most $k$ predecessors per point. Give its
+points the printed score.
+\begin{fig}
+\begin{scope}[shift={(.38,.14)},x=.87cm,y=.87cm]
+\foreach \r/\tone in {1/blue,2/gold,3/red}{
+ \pgfmathtruncatemacro{\last}{2+\r}
+ \foreach \i in {0,...,\last}{
+ \fill[\tone!13] (\i,{\last-\i}) rectangle ++(1,1);
+ \node[\tone] at (\i+.5,{\last-\i+.5}) {\large$\r$};}}
+\squaregrid{6}
+\draw[red,thick,dashed] (0,3)--(4,3)--(4,0);
+\draw[red,line width=1pt] (3.05,2.05) rectangle (3.95,2.95);
+\end{scope}
+\node[align=left,text width=5.1cm,anchor=west] at (6.45,4.22) {The outlined 3 has no other 3 in the dashed rectangle.};
+\node[align=left,text width=5.1cm,anchor=west] at (6.45,2.52) {All earlier numbered blocks there have smaller scores.};
+\node at (8.86,1.05) {$4+5+6=15$ independent blocks};
+\end{fig}
+\explain{The 15 blocks can be filled independently. Points within an individual block still have to obey its binary predecessor bound.}
+Two distinct blocks of one level are incomparable. Any comparable
+predecessor from another level has smaller score. Hence no block can
+hide a chosen point in a different block.
+\gap
+\sub{Make the shortfall negligible}{from the paper}
+Use blocks of side $m$ and let $q=\lfloor R/m\rfloor$. On the last $S$
+levels up to the middle diagonal the numbers of blocks are
+$q-S+1,\ldots,q$.
+\begin{fig}
+\foreach \i in {0,1,2}{
+ \pgfmathtruncatemacro{\lim}{9+\i}
+ \foreach \j in {0,...,11}{
+  \ifnum\j<\numexpr\lim+1\relax
+   \fill[blue!18] ({1.75+.75*\j},{3.95-1.36*\i}) rectangle ++(.67,.75);
+  \else
+   \draw[red,dashed] ({1.75+.75*\j},{3.95-1.36*\i}) rectangle ++(.67,.75);
+  \fi}
+ \node[left] at (1.55,{4.325-1.36*\i}) {$\the\numexpr1+\i\relax$};}
+\node at (6,.49) {$q=12,\quad S=3,\quad 10+11+12=33$};
+\end{fig}
+\explain{The missing slots form a triangle. Doubling $q$ from 6 to 12 leaves the same three missing slots out of twice as many.}
+When $S\sqrt{k+1}/R\to0$, choose $\sqrt{k+1}\ll m\ll R/S$
+with $m/\sqrt{k+1}$ diverging and $Sm/R$ vanishing. Lemma 7.1 gives $(1+o(1))c_km$ bits per
+block, where $c_k$ is the binary rate per unit side. The $S$ levels
+together cost $(1+o(1))c_kSR$ bits, meeting the threshold upper bound.
+\end{panel}
+\takeaway{If also $k\to\infty$, the required storage is asymptotic to $\dfrac{\pi}{\sqrt3\,\ln 2}\,SR\sqrt k$ bits.}
+\end{document}

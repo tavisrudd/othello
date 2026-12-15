@@ -1,0 +1,56 @@
+#+title: How much can a grid hide? • White Atlas • December 2026
+* Charter
+:PROPERTIES:
+:ID: org:01a27baf-2e9c-7679-b303-4b082d0f3b93
+:ADDED: [2026-12-15 Tue 14:50]
+:END:
+Private visual guide for the approved edit-robust-summaries scope. Authority
+f33ab1aef8f98694c2e893b69c29c82b2f1f5bb7, Counting Grid Sets with Few Predecessors,
+Tavis Rudd, December 2026. Read [[file:../brief.org][the brief]] and [[file:../review-f33ab1aef/disposition.org][the two-pass review]].
+Primary reader is a discrete mathematician. Given the number of future
+writes, can we discard a hidden point? A boundary visit counts one use of
+the predecessor allowance. The maximum information is attained to first
+order by a band of varying density. No statement on typical shapes or time.
+The proposed GitHub landing page for tavisrudd/edit-robust-summaries returned
+404 on 2026-12-15. Keep private, use an internal cover link until publication.
+The README is staged here for integration after a destination is available.
+* Plate sequence
+:PROPERTIES:
+:ID: org:01a27baf-2e9c-7679-b303-4b076c117df2
+:ADDED: [2026-12-15 Tue 14:50]
+:END:
+Each row gives the object, move, deduction, next question and license.
+- Cover. Count the five boundary vertices over one cell. Why five? fig:hook.
+- 01. Remove a shared lower point, then read capped threshold counts. Which sources agree? prop:states.
+- 02. Split a one-thin grid into stars and insert empty lines. How many choices? thm:one and thm:fixed.
+- 03. Fill consecutive diagonals, count coordinate deficits, then compare blocks. Why a root? thm:scores and lem:boxes.
+- 04. Fix a path and count rectangle visits twice. Can a bent path win? prop:upper and eq:weighted.
+- 05. Encode steps by signs and compare moving windows. Why the minus sign? prop:upper, positive semidefinite term.
+- 06. Thin successive levels and sum their uncertainty. Is the upper rate attained? lem:lower, Bernstein and entropy estimates imported.
+- 07. Separate position and score, merge their scales together. When does each level pay separately? thm:scores, lem:boxes.
+- 08. Tile levels by independent square blocks. Read the sharp bit cost for sparse score levels. thm:sharpscores, lem:ck.
+No computer-dependent constants are needed. The one-edit generating function
+and sharp laws are cited from the paper at the points where proofs are abbreviated.
+
+* Review and verification, 2026-12-15
+:PROPERTIES:
+:ID: org:01a27bb6-cf34-7409-8214-ef0dcf443da4
+:ADDED: [2026-12-15 Tue 14:58]
+:END:
+Sol and Terra read the draft independently. The final guide keeps the cover
+question together, separates the vertex from the disk on plate 4 and explains
+why the positive weights permit a larger sum on plate 5. The manuscript edits
+through d7115901b leave these arguments and theorem references intact.
+
+- Both the guide and papers/edit-robust-summaries passed make check.
+  Inspected all nine A4 landscape pages in colour and grayscale.
+  check_labels.py passed all 16 panels. Checked PDF author, title, language
+  and nine footer links to the cover.
+- Applied papers/scripts/visual_accordion.py in an isolated paper layout.
+  On the Pandoc GFM preview Firefox at widths 1200 and 390 loaded all 17
+  images. Both sets of eight links target GitHub Pages PDF pages 2 through 9.
+  All eight return links worked inside the expanded guide.
+- https://tavisrudd.github.io/edit-robust-summaries/ and its visual_proof/grid-guide.pdf
+  both returned 404. At publication verify the live PDF and page jumps, set the
+  footer to the verified landing page, rebuild, and integrate the accordion
+  without the private preview notice. Retain the paper's own navigation.
