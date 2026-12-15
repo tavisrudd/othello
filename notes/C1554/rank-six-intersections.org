@@ -1,0 +1,297 @@
+#+title: Rank-six incidence from the two clean intersections · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Result and boundary
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fdeb3e0ca47
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+The bottom right entries used in [[file:translated-row.org][the translated row]] follow from
+the two tangent cokernels, with no appeal to the disputed formulas
+in LTXZZ 5.8.8, (5.20), B.3.5–6 or to the evaluation in A.2.4.
+This resolves the numerical part of Wall 2 in the [[file:2026-12-14-independent-math-audit.org][independent audit]]
+for the direct route. It does not verify a different edition or
+settle classification, global comparison or the central zero.
+
+Use [[https://arxiv.org/pdf/1912.11942v3][LTXZZ v3]], cache arXiv:1912.11942, PDF SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+Take the geometric descriptions in 5.7.4, 5.7.7 and 5.7.8
+(pp. 75, 78 for the two tangent cokernels), the Lie line in
+5.4.4(5), and the incidence convention of 5.8.7. The ambient
+cycles and their clean intersections are those of these results.
+In particular we use the scheme structures and tangent maps,
+not just a point count. The other three entries in each matrix
+use the restrictions in 5.3.5, 5.5.3, 5.5.5 and (5.19).
+For the spherical calculation below retain B.1.3(1) and B.2.6.
+All calculations here are identities of polynomials or intersection
+degrees. No sampled primes or numerical interpolation enter.
+
+Write \(q=p\), \(u=q+1\), \(j=0,1,2\), \(d=3-j\). Work per point
+of the relative position \(j\) correspondence, before summing it.
+The divisor and Lie insertions give respectively
+\[
+ R_d=A_d b_d,\quad A_d=\prod_{i=1}^d(1+q^{2i-1}),\quad
+ b_d=\sum_{k=0}^{d-1}(-q)^k,\qquad T_d=\int c_{d-1}(E)c_1(L).
+\]
+The two occurrences of \(d-1\) have different explanations.
+
+* Divisor insertion
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fdd0ba7e4c2
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+Over a geometric point pass to the residual space of dimension
+\(2d\) in 5.7.4, quotienting by the prescribed image in the kernel
+as in the proof of 5.7.8. A dagger lift gives a totally isotropic
+\(d\)-plane. Use the admissible form over the quadratic residue
+field, rescale the skew form and take an orthonormal basis.
+The equation is \(F(H)=H^{\perp_{\rm dot}}\) for the \(q\)-power
+map. Thus \(F^2(H)=H\) even on test schemes. The standard affine
+Grassmann charts of that fixed locus have equations
+\(x^{q^2}=x\), so all the points are reduced. This geometric
+argument makes no assertion about arithmetic descent of labels.
+
+The number \(Z_n\) of vectors of norm zero including zero satisfies
+\(Z_0=1,\ Z_n=Z_{n-1}+(q+1)(q^{2n-2}-Z_{n-1})\) by counting the
+last coordinate. Hence \(Z_{2d}-1=(q^{2d}-1)(q^{2d-1}+1)\).
+Count pairs of an isotropic line and a maximal isotropic plane
+containing it. Each plane gives \((q^{2d}-1)/(q^2-1)\) lines,
+each line gives \(A_{d-1}\) planes by the orthogonal quotient.
+This proves the displayed product starting at \(A_0=1\).
+
+Each lift has fibre \(\mathbf P^{d-1}\). By 5.7.8 the excess
+is \(F^*H\otimes O(1)\) with \(H\) the hyperplane kernel.
+For \(h=c_1(O(1))\) its untwisted pullback has total Chern
+class \(1/(1+qh)\). Twisting gives top class \(b_d h^{d-1}\).
+The coefficient is therefore \(A_db_d\). In particular the second
+factor for both \(d=2,3\) is \(q^3+1\). The index on p. 83 in
+the proof of 5.8.8 is already correct.
+
+* Lie insertion by integration on a flag variety
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fdc7bfe3a73
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+Here the intersection itself has dimension \(d\). Use A.2.1
+and 5.7.7. On \(\operatorname{Fl}(d-1,d;2d)\) write
+\(B\subset A\subset V\) for the two subbundles. Put \(Y=A/B\).
+The equations are vanishing of the pairing on \(F^*A\otimes B\)
+and \(F^*B\otimes A\). Equivalently the restricted pairing is
+zero in the bundle
+\[
+ Q=((F^*A)^\vee\otimes A^\vee)/
+          ((F^*Y)^\vee\otimes Y^\vee).
+\]
+Its rank is \(d^2-1\) and the flag dimension is \(d^2+d-1\).
+At a zero the variation of \(B\) in \(V/B\) can prescribe every
+pairing with \(F^*A\), by perfection. Lift this variation to the
+flag. The remaining variation of a lift of the last basis vector
+of \(A\) in \(V/A\) prescribes its pairings with \(F^*B\).
+The Frobenius arguments have zero differential. This proves
+regularity, so the class is \(c_{d^2-1}(Q)\).
+
+On this locus \(L=A^a/B\) is the Lie line, \(A^a\) the right
+orthogonal, and \(E=F^*B\otimes L\) the tangent cokernel.
+It has rank \(d-1\). This gives the index in (5.20) by excess
+intersection with the one additional Lie class. In particular
+when \(j=2\) we integrate \(c_0(E)c_1(L)\) on a projective line.
+Here \(A^a=\ker(O^2\to O(q))\), so the answer is \(-q\).
+The printed \(c_2\) would give zero.
+
+Let \(x_i\) be the roots of \(A^\vee\), with \(y=x_d=c_1(Y^\vee)\),
+and \(e_i=e_i(x)\). Set \(w=1-q\). From the quotient
+\(V/A^a=(F^*A)^\vee\) we get \(\ell=c_1(L)=w e_1-y\).
+Define
+\[
+ P_d=\prod_{i<k}(qx_i+x_k)(qx_k+x_i).
+\]
+Multiplying by the zero locus class, the whole flag integrand is
+\[
+ u^{d-1}P_d\left(\prod_{i<d}x_i\right)
+       \ell\prod_{i<d}(\ell-qx_i).
+\]
+This also specifies the sign of the quotient convention.
+
+Push to the Grassmannian. The projective bundle formula for
+lines \(Y^\vee\subset A^\vee\) divides the summand at \(y=x_k\)
+by \(\prod_{i\ne k}(x_i-x_k)\). After including the product of
+the other roots these are the Lagrange weights at zero.
+For clarity, use the polynomial
+\[
+ f(y)=\sum_{h=0}^{d-1}(-q)^h(w e_1-y)^{d-h}
+                   \sum_{a=0}^h(-y)^a e_{h-a}.
+\]
+At each root this is the required Lie factor. Its leading
+coefficient is \((-1)^d b_d\). Interpolating its remainder
+modulo \(\prod(y-x_i)\) at zero leaves
+\[
+ S_d=f(0)-b_de_d,\qquad
+ T_d=u^{d-1}\int_{\operatorname{Gr}(d,2d)}P_d S_d.
+\]
+Repeated or formal roots pose no restriction since this is a
+symmetric polynomial identity.
+
+** Explicit evaluation
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fdb590e4a9d
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+Use the Schur basis and complementary partitions in the
+\(d\times d\) square. The following are the entire dot products.
+Put \(v=q+q^{-1}\), \(a=w(w-q)\), \(b=w^2(w-q)\).
+- \(T_1=-q\).
+- In order \(2,11\), the coefficients of \(S_2\) are
+  \((a,a-w)\). Both shapes are self-complementary. Thus
+  \(T_2=u(q a+(q^2-q+1)(a-w))\).
+- In order \(3,21,111\), the coefficients of \(S_3\) are
+  \((b,2b+q^2w,b+q^2w-b_3)\). Hence
+  \[
+  T_3=u^2q^3\big((v-1)b+(v^2-v)(2b+q^2w)
+               +(v^3-2v^2+1)(b+q^2w-b_3)\big).
+  \]
+  To check the last weights, divide \(P_3\) by \(q^3\).
+  The monomial coefficients at \(420,411,330,321,222\)
+  are \(1,v,v,v^2+v,v^3+2\) by choosing terms in
+  \(\prod_{i<k}(x_i^2+vx_ix_k+x_k^2)\). Multiplication by
+  the Vandermonde and extraction at \(540,531,432\) gives
+  the stated weights for \(330,321,222\).
+
+* Cross-check in the spherical algebra
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fdae2001055
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+** Intertwining without a product formula
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fd90fb8f9e0
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+Use the unramified Hermitian lattice model of B.2.1–4.
+Let \(C=C^\vee\), \(B^\vee=\pi B\), with \(\pi\) a uniformizer
+of the base. Incidence means \(C\subset B\subset\pi^{-1}C\).
+The same-colour relation \(U_j\) has elementary divisors
+\((1^j,0^{6-2j},(-1)^j)\) in exponent notation. It is symmetric.
+The circle round trip has coefficient \(A_{3-j}\) at \(U_j\).
+Indeed the intervening \(B/C\) is a maximal isotropic subspace
+of \(\pi^{-1}C/C\) containing \((C+C')/C\), an isotropic
+\(j\)-space for a second circle neighbour \(C'\). The other
+containment follows by duality. Apply the line count above in
+the orthogonal quotient. No other positions can occur.
+
+Each cross pair admits a similitude exchanging its two vertices
+up to common homothety in the following precise sense. Choose a
+simultaneous hyperbolic basis in which the two lattices are
+standard and of exponents \((-m_i,m_i-1)\), respectively.
+To see existence, take the least \(m\) with \(B\subset\pi^{-m}C\).
+Then \(m\ge1\), \(\pi^{m-1}C\subset B\) by duality, and some
+primitive \(e\in C\) has \(\pi^{-m}e\in B\). Its norm belongs
+to \(\pi^{2m-1}O\). Choose \(f\in C\) pairing to one with it.
+Adding a multiple of \(e\) makes \(f\) isotropic by Hensel
+(the linear coefficient is 2 and \(p\) is odd). Rescale to
+restore the pairing. Subtracting half the norm of \(e\) times
+\(f\) makes \(e\) isotropic without changing its membership.
+The resulting plane splits off both lattices by unimodularity
+for the form and its \(\pi\)-multiple respectively. Induct.
+
+On each plane set \(g e_i=\pi^{m_i-1} f_i\),
+\(g f_i=\pi^{-m_i}e_i\). Then \(gC=B,\ gB=\pi^{-1}C\).
+Send circle vertices to \(gC'\) and bullet vertices to
+\(\pi gB'\). This involution preserves adjacency and the
+relative positions within either colour. Reversing a path and
+applying it bijects the paths joining the fixed endpoints
+with steps \(U_j\), incidence and those with steps incidence,
+\(U_j\). This proves the required intertwining for each \(j\)
+before taking any linear combinations.
+
+** One polynomial for all three tests
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fd849b47bfa
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+Write \(S_j=\operatorname{Sat}(U_j^\circ)\), \(S_0=1\).
+For \(\mu_i=\alpha_i+\alpha_i^{-1}\), B.1.3(1) and B.2.6 give
+\[
+ H(X)=q^9\prod_{i=1}^3(\mu_i+X+X^{-1})
+      =\sum_{d=0}^3 C_d(X)S_{3-d},\qquad
+ C_d(X)=\sum_{k=-d}^d q^{k^2}{2d\brack d-k}_{-q} X^k.
+\]
+Indeed the exterior index \(3-|k|\) contributes the power
+\(q^{9-(3-|k|)(3+|k|)}\). The coefficient identities are
+\[
+ C_d(1)=A_d,\quad C_d(-q)=(-q)^d A_d,\quad
+ (X\partial_X C_d)(-q)=R_d+u T_d
+\]
+with \(R_0=T_0=0\). Here are explicit expansion details to
+check the Lie comparison. Put \(g_i={2d\brack i}_{-q}\) and
+\(h_k=(-1)^k k(q^{k^2+k}-q^{k^2-k})\). In order \(d=1,2,3\)
+the three derivative expressions are
+\[
+ h_1,\qquad g_1h_1+h_2,\qquad g_2h_1+g_1h_2+h_3.
+\]
+Subtract \(b_d A_d\) and divide by \(u\). Using
+\(g_1=(1-q^{2d})/u,\ g_2=g_1(1+q^{2d-1})/(1-q^2)\)
+gives respectively
+\[
+ -q,\quad u\,2q(q-1)(q^2-q+1)+u\,q(q-1)(2q-1)
+\]
+where in the second expression the first summand uses
+\(a-w=2q(q-1)\), and
+\[
+ u^2\big[
+ q^2(q^2-q+1)b
+ +q(q^2+1)(q^2-q+1)(2b+q^2w)
+ +((q^2+1)^3-2q(q^2+1)^2+q^3)(b+q^2w-b_3)
+ \big].
+\]
+These are the flag degrees above. For the first two evaluations
+add the constant \(g_d\) to the sum over \(1\le k\le d\)
+of \(g_{d-k} q^{k^2}\) times \(2\) or
+\((-1)^k(q^k+q^{-k})\) respectively. The same substitutions,
+with \(g_3=g_2(1-q^{2d-2})/(1+q^3)\) for \(d=3\), give the two
+products. These divisions are polynomial identities in an
+indeterminate before specialization.
+
+Consequently \(I=H(1),\ uR-I=-H(-q)\) and
+\(R+uT=(X\partial_X H)(-q)\) on the circle. This last sign
+gives \(q^8-q^{10}\) times the derivative sum. Since only the
+bottom right entries were in question, twice the divisor plus
+\(u\) times the Lie insertion gives exactly the matrix of
+[[file:translated-row.org][the even row]], including \(I(2R+uT)\) after intertwining.
+This proves the input to the two unit tests there without using
+the stated incidence products or a derivative identity inferred
+from the desired nonvanishing.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27812-c16a-73f0-b27f-4fd7a5b57238
+:ADDED: [2026-12-14 Mon 22:00]
+:END:
+
+- Settled. The cubic exponent counts isotropic extensions. The
+  apparent missing degree in (5.20) comes from using the global
+  rank parameter on a smaller intersection. The two insertions
+  are distinct even for \(d=1\), where they give \(q+1,-q\).
+- Independent check. Terra checked the flag integral and Sol
+  checked the lattice argument and spherical expansion by hand.
+  In increasing powers of \(q\), both calculations of \(T_3/u^2\)
+  give \((0,-1,2,-4,6,-7,8,-8,6,-3)\).
+- The flag calculation also avoids having to interpret the left
+  orthogonal on arbitrary test schemes on p. 146. For example
+  at parameter one, projection of the smooth Fermat curve in dual
+  coordinates to the first two coordinates is generically separable
+  of degree \(p+1\). It cannot factor as a morphism followed by
+  right orthogonal on lines, which has zero differential. This
+  cautions against using \(H_1^a=H\cap V\) on arbitrary schemes
+  without a Frobenius adjustment. No such factorization enters here.
+- No unexplained numerical parameter remains for these two entries.
+  [[file:../C1557/index.org][C1557]] still owns edition and author questions. This proof uses
+  the indicated geometric structure theorems and the basic Satake
+  transform. It neither checks every lemma behind them nor uses
+  an author response as evidence.

@@ -124,7 +124,8 @@ These equalities hold in the residue field. Over the DVR
 \(G\ne0\) and \(v_\varpi(G)=L\).
 The calculation tests the consequences of the corrected
 matrix and Satake identities. It does not independently prove
-the geometric excess-intersection formula.
+the geometric excess-intersection formula. For an independent
+calculation of both entries see [[file:rank-six-intersections.org][the rank-six flag integral]].
 
 * Return to the period
 :PROPERTIES:
