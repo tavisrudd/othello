@@ -1229,3 +1229,11 @@ release_output_policy = "immutable-source"
 source = "papers/cycle-power-cusps"
 paper_ids = ["cycle_power_cusps"]
 disposition = "active"
+
+[[repository]]
+name = "repair-prices"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/repair-prices"
+paper_ids = ["repair_prices"]
+disposition = "active"

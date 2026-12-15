@@ -667,3 +667,9 @@ id = "cycle_power_cusps"
 dir = "papers/cycle-power-cusps"
 main = "main.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "repair_prices"
+dir = "papers/repair-prices"
+main = "repair_prices.tex"
+lane = "complete-ports"
