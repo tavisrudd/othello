@@ -65,8 +65,8 @@ and from the outside space can add in \(T\), but their combined
 squared norm before projection is exactly \(t_{i-1}+r_{i-1}\).
 This is why no square root of \(r_{i-1}\) is needed.
 
-The bound requires each step to use the whole available outside
-probability if the peak is to be minimal. We enforce that condition
+Attaining the peak \(t_m/(m-1)\) requires each step to convert the
+whole available outside probability into a gain in the target. We enforce that condition
 by prescribing all intermediate states. The two branches of the
 untouched qubit must undergo the same gate on the other pair.
 Matching their inner products is enough.
@@ -98,9 +98,11 @@ a prescribed state path by local gates is different
 \cite[Theorem~1.8 and Section~5.3]{GR}.
 Section~\ref{sec:defects} allows a prescribed direct transition
 amplitude at each gate, without a fixed tensor geometry.
-Section~\ref{sec:commuting} applies the one-step estimate to the
-two pairs of subspaces in the commuting construction of Gosset,
-Mehta and Vidick \cite[Lemma~9 and Theorem~10]{GMV}.
+For the construction of Gosset, Mehta and Vidick
+\cite[Lemma~9 and Theorem~10]{GMV}, the transition at one has
+width \(m^{-1/2}\) below and \(m^{-1}\) above. Requiring the
+original data layers to commute changes the scale at each fixed
+positive threshold below one from \(m^{-2}\) to \(m^{-3/2}\).
 
 \subsection{Several intervening layers}
 For an allowed family of gates let \(F_0=S\) and let \(F_j\) be the
@@ -108,7 +110,7 @@ span of all images of \(S\) under at most \(j\) allowed gates. Write
 \(P_j\) for the projection onto \(F_j\).
 
 \begin{corollary}\label{cor:distance}
-If \(T\perp F_{D-1}\) for an integer \(D\ge2\), then
+For a circuit of allowed gates, if \(T\perp F_{D-1}\) for an integer \(D\ge2\), then
 \[
                   \sum_{i=1}^{m-1}r_i\ \ge\ (D-1)t_m .
 \]
@@ -145,33 +147,16 @@ from \(\ket{0000}\) to \(\ket{1111}\) with outside probability
 \(1/(m-1)\) at every intermediate state.
 \end{proposition}
 \begin{proof}
-Put \(s=\ket{0000}\), \(t=\ket{1111}\),
-\(a=\ket{1100}\), \(b=\ket{0011}\), and \(p=1/(m-1)\).
-Let \(z_i=a\) for odd \(i\) and \(z_i=b\) for even \(i\).
-We prescribe the state after gate \(i\), for \(1\le i<m\), as
-\[
-       \sqrt{1-ip}\,s+\sqrt p\,z_i+\sqrt{(i-1)p}\,t .
-\]
-The first gate rotates \(s\) towards \(a\) on the first two qubits.
-
-To replace \(a\) by \(b\), rotate independently in the planes
-\((s,b)\) and \((a,t)\), leaving the first qubit untouched.
-The last three bits of the four strings are
-\[
-\begin{array}{c|cc|cc}
-                &s&b&a&t\\ \hline
-  \text{first bit}&0&0&1&1\\
-  \text{last three bits}&000&011&100&111
-\end{array}
-\]
-These four triples are distinct, so both rotations fit in one gate. In the first plane move probability \(p\) from \(s\)
-to \(b\). In the second move the entire probability \(p\) of \(a\)
-to \(t\). The displayed amplitudes have precisely the required
-norm in each plane. Interchanging the two pairs of qubits gives
-the reverse step from \(b\) to \(a\). After step \(m-1\) the source
-amplitude is zero. The last gate transfers the remaining intermediate
-amplitude to \(t\), using only the second plane in the appropriate
-order. The endpoint lines are three-orthogonal.
+Use~\eqref{eq:three-states} with \(p=1/(m-1)\), endpoints
+\(\ket{0000},\ket{1111}\) and \(z_i\) alternating between
+\(\ket{1100},\ket{0011}\). First rotate the first pair.
+To replace \(\ket{1100}\) by \(\ket{0011}\), leave bit one
+unchanged. On the last three bits rotate in the plane
+\((\ket{000},\ket{011})\) to split probability \(p\) from the
+source, and in \((\ket{100},\ket{111})\) to transfer the old
+outside amplitude entirely into the target. These planes are
+orthogonal. Exchange the pairs for the reverse step. The final
+gate uses only the transfer rotation.
 \end{proof}
 
 \input{defects}

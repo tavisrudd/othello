@@ -16,10 +16,10 @@ For \(m\ge2\) the following entries give \(F\) and \(F_{\rm c}\)
 up to positive absolute factors, uniformly in \(m,\beta\).
 \[
 \begin{array}{c|cc}
- &F(m,\beta)&F_{\rm c}(m,\beta)\\ \hline
+ &F(m,\beta)&F_{\rm c}(m,\beta)\\ \hline\noalign{\vskip 4pt}
 0<\beta\le1 &
  \displaystyle\frac{\beta}{m(\sqrt m+(1-\beta)m)}&
- \displaystyle\frac1m\min\{\beta,\sqrt{\beta/m}\}\\[7pt]
+ \displaystyle\frac1m\min\{\beta,\sqrt{\beta/m}\}\\[10pt]
 1\le\beta\le2 &
  \displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m&
  \displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m
@@ -118,7 +118,10 @@ apply Proposition~\ref{prop:three} on \(X\). Thus
 \end{equation}
 This suffices up to absolute factors for \(m<256\).
 For \(m\ge256\) put \(n=\lfloor m/64\rfloor\). Choose
-\(1/\sqrt n\le z<1\) and set
+\(1/\sqrt n\le z<1\). The small branch of probability \(Q\)
+makes \(n\) forward trips and \(n-1\) returns. The other branch
+must move \(Q/r\) forward and \(rQ\) back on the respective trips.
+The balance \(1-Q=nQ/r-(n-1)rQ\) determines \(Q\). Take
 \[
  r=\frac{1-z}{1+z},\qquad Q=\frac{1}{1+n/r-(n-1)r},
  \qquad \phi=\tfrac12\arccos z .
@@ -148,8 +151,8 @@ returns. The transferred probabilities are
 \end{array}
 \]
 Flip \(d\) between trips. Each trip moves all of \(V\).
-The initial \(U\) probability is \(1-Q=nQ/r-(n-1)rQ\), so each
-return can draw on the preceding forward trip, and the final
+Each return draws on the preceding forward trip, and by the
+balance equation the final
 forward trip uses exactly the remainder.
 
 To make a trip, rotate \(h\) on the departing endpoint to mark
