@@ -1,0 +1,52 @@
+#+title: Four negative projected units and the residual dimension bound
+#+date: 2026-12-15
+
+* Correspondence and scope
+
+In =papers/sym5-fano-selmer/sections/04-selmer-upper-bound.tex=,
+=prop:unit-kernel= evaluates localization and the second moment coordinate
+on the negatives of the projected units. In module
+=Sym5FanoSelmer.UnitKernel=, the two rows of
+=Sym5FanoSelmer.UnitKernel.rows= act on four coefficients over =ZMod 7=.
+
+- =Sym5FanoSelmer.UnitKernel.rows_surjective= realizes any output
+  =(u,v)= on =(2v−4u,4u,0,0)=.
+- =Sym5FanoSelmer.UnitKernel.mem_ker_rows_iff= identifies the joint kernel
+  exactly as =(a,b,6a+3b,a)=. Negating both generators preserves this
+  subspace, accounting for the positive classes in the proposition.
+- =Sym5FanoSelmer.UnitKernel.finrank_ker_rows= gives dimension two.
+- For =cor:two-plus-delta=,
+  =Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add= requires an injective
+  linear map of the four coordinates into the finite-dimensional ambient
+  space, agreement with the rows after restriction and quotient dimension δ.
+  The ambient kernel has dimension 2+δ.
+- =Sym5FanoSelmer.UnitKernel.finrank_le_two_add= bounds the dimension of any
+  space injecting linearly into this kernel by 2+δ.
+
+The arithmetic units, their basis and evaluations, identification of the
+quotient with the class group component, residual Selmer injection and
+passage from residual dimension to integral rank are external obligations.
+
+* Replay
+
+From the monorepo root use
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 --cache-mode off Sym5FanoSelmer.UnitKernel
+#+end_src
+
+Guarded leaf build 20261215-233738-fe0430d8 passed including its aggregate
+trace check. The module imports only Mathlib. Primality of seven and
+characteristic seven use kernel reduction. The remaining equalities use
+symbolic arithmetic and rank-nullity. Whole-module review found no private
+references or claims of arithmetic verification. The group review owns
+the independent directed review, import-only gate and terminal axiom audit.
+
+* Mystery ledger
+
+The ej + tt check asked whether the bound loses a dimension on passing to
+the quotient. Surjectivity already on the units forces exactly two
+conditions for every extension, independent of splitting. The construction
+in =Sym5FanoSelmer.UnitKernel.rows_surjective= uses only two coordinates.
+No mathematical mystery remains in this linear algebra. Equality for the
+injected space requires an additional lower bound or a surjectivity proof.
+There was no incidental discovery to record.
