@@ -6,7 +6,7 @@ The [[file:../C1653/index.org][approval and review record]] covers the charter a
 [[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][14-page draft]] at 9d69f9c21. Private proof baseline 0f8a2cc3d.
 [[file:evidence.org][Original claim map and calibration]] · [[file:../C1653/checklist.md][Draft checklist]]
 
-*For the next revision read the [[file:../C1659/brief.org][proposed all-powers brief]] first.*
+*For the next revision read the [[file:../C1659/brief.org][approved all-powers brief]] first.*
 The sections below preserve the earlier scope for the reviewed draft.
 
 * The question and the lead theorem
@@ -108,4 +108,4 @@ central nonzero. No higher-power Selmer vanishing is asserted.
 
 Tavis approved this scope for the original draft on 2026-12-15.
 Both cold reads and their disposition are linked from C1653.
-The proposed changes in C1659 await a separate decision.
+The C1659 revision was approved separately for C1661.

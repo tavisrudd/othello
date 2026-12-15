@@ -21,12 +21,12 @@ Locators below refer to these files and brief.org in this card.
   Keep priority evidence in the owning ledger.
 - [x] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [x] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 Checks 1–5 use the brief opening, Readers and proof, What the reader
 should remember, C1652/evidence.org calibration at 2249c0e59 (partial),
-and Scope and gates respectively. Approval is pending.
+and Scope and gates respectively. Approval recorded in C1661/index.org for 85b4fc444.
 
 ## Review and revision
 

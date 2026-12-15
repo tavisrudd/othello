@@ -1,8 +1,8 @@
 #+title: odd-symmetric-nonvanishing • Editorial brief for the next revision
 #+date: 2026-12-15
 
-*Proposed, awaiting Tavis Rudd’s decision.* One article, same audience.
-Working title — Universal Continuation of Nonvanishing for Odd Symmetric
+*Approved by Tavis Rudd for [[file:../C1661/index.org][C1661]].* One article, same audience.
+Title — Universal Continuation of Nonvanishing for Odd Symmetric
 Power L-Functions. No journal selected.
 
 The [[file:../C1652/brief.org][approved charter]] at 2249c0e59 governs the [[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][14-page draft]] at
@@ -97,7 +97,7 @@ Protect the author, disclosure, citation and license blocks verbatim.
 The proposed labels above are private. Directed checks cover the proof
 notes. The earlier audit predates the stronger quantifiers and count.
 Update the comparison ledger and check the imports before making any
-priority statement. Obtain author approval for the title, new claims
-and cuts before revising. Then freeze the assembled article for fresh
+priority statement. Approval covers the title, new claims
+and cuts. Freeze the assembled article for fresh
 mathematical and literary cold reads. Ask whether readers recover the
 order of choices and the local hypothesis behind the obstruction.

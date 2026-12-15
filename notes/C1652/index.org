@@ -57,4 +57,4 @@ Stop at an explicit recommendation for Tavis. Record the approval boundary and t
 - [[file:checklist.md][Preparation checklist]] · reviewed proof baseline 0f8a2cc3d.
 
 The [[file:../C1653/index.org][draft and review disposition]] closes this decision.
-The [[file:../C1659/brief.org][next proposed brief]] records the later scope change separately.
+The [[file:../C1659/brief.org][next approved brief]] records the later scope change separately.
