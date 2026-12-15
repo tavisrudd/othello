@@ -1,0 +1,168 @@
+#+title: C1638 · Thirteen wrong pair bits
+#+date: 2026-12-15
+
+* Result and inputs
+:PROPERTIES:
+:ID: org:01a2791e-d554-7301-8e2f-59ba2ebb1613
+:ADDED: [2026-12-15 Tue 02:53]
+:END:
+This strengthens [[file:geometry.org][G4]] from 20 to 28 changed unordered pairs. In
+particular \(2e+s<28\) permits unique correction of \(e\) erroneous
+bits and \(s\) known erasures in the parity observation of G1. The
+block partition need not be given. Exhaustive nearest-signature
+comparison suffices. There is no claim of efficient decoding or
+optimal distance. The proof below is analytic, with finite input from
+=q13-passant-code=, =passant_code_q13.tex=, at 02515a3c9, read in part,
+specifically the pair table, integral intersection rows,
+=eq:scheme= and =prop:hidden-field=. These retain the finite verification
+dependencies of that paper. No further search over permutations is used.
+
+* A pair in the operator field
+:PROPERTIES:
+:ID: org:01a2791e-d554-7301-8e2f-59b99b630857
+:ADDED: [2026-12-15 Tue 02:53]
+:END:
+Over the binary field let \(R=A_{10}+A_{12}\) be the parity matrix
+on each block, and use the same letter for a direct sum after any
+permutation. Its image \(V\) has minimum distance 12. All rows have
+weight 28. The equations
+\[
+ R^2=A_{12}+A_9,\quad R^4=A_9+A_{10},\quad R^4+R^2+R=0
+\]
+follow from the binary scheme. Here and below each relation denotes
+the same direct sum. Write \(E=A_9+A_{10}+A_{12}\). The seven nonempty
+sums of these three relations annihilate \(V^\perp\) by symmetry and
+their images in \(V\). They act on \(V\) by the seven nonzero scalars
+of \(\mathbb F_8\), with \(E\) acting as identity. Indeed their
+individual actions are \(\alpha ,\alpha ^2,\alpha ^4\) where
+\(\alpha ^3=\alpha ^2+1\) and \(\alpha ^4=1+\alpha +\alpha ^2\).
+In particular \(R\) has irreducible cubic minimal polynomial on \(V\)
+and \(R^7=E\).
+
+For a vector \(y\) of weight two, every nonempty sum just described
+takes \(y\) to weight at least 20. To see this, compare the two
+corresponding rows. Rows in different blocks are disjoint. For one
+relation each row has size 14 and intersections have size at most four
+by the integral square rows. For any two different relations among the
+three, mixed intersections also have size at most four. Fix distinct
+internal points \(P,Q\). Normalize a prospective common neighbor \(Z\)
+to a fixed nonsquare value of its quadratic form, possible up to sign.
+The prescribed nonzero squared pairings with \(P,Q\) allow at most two
+sign patterns after common sign is removed. For each, the two independent
+linear equations cut out an affine line. The norm equation has at most
+two solutions on it. Indeed a line of constant norm would have nonzero
+isotropic direction orthogonal to \(Z\), placing this internal point
+on a conic tangent.
+
+For a sum of two relations this bounds overlap by 16, giving distance
+at least \(2(28-16)=24\). For all three the sum of the three same-relation
+overlaps is at most eight by the integral square rows (in order
+\(4,8,8,7,7,7\)). There are six ordered mixed terms, hence overlap at
+most 32 and distance at least \(2(42-32)=20\).
+
+* The size of the change
+:PROPERTIES:
+:ID: org:01a2791e-d554-7301-8e2f-59b839553429
+:ADDED: [2026-12-15 Tue 02:53]
+:END:
+Let \(R'\) be another signature on the same coordinates and
+\(\Delta =R+R'\ne0\). The graph of changed entries has \(m\) edges on its
+\(n\) active vertices \(S\). Since both graphs have the same degree at
+each vertex, every active degree is even and \(m\) is even. Suppose
+\(m\le 26\), so \(n\le m\). Put \(U=S^c\) and
+\(h=\dim (V\cap \mathbb F_2^S)\). The unchanged columns indexed by \(U\)
+have rank \(\dim V-h\) by symmetry. Since \(R'\) has the same rank,
+the image of \(\Delta\) modulo \(V\) has dimension at most \(h\).
+Its intersection with \(V\) is supported on \(S\), so
+\(\operatorname {rank}\Delta \le 2h\). In particular \(h\ge 1\) and
+\(n\ge 12\).
+
+We will use the elementary binary length bound
+\(n\ge \sum _{j=0}^{h-1}\lceil d/2^j\rceil\)
+for dimension \(h\) and minimum weight at least \(d\). Puncture off a
+minimum word of weight \(d'\). The kernel consists of its multiples.
+Outside that support a nonzero projected word has weight at least
+\(\lceil d'/2\rceil\), by comparing a lift with its sum with the
+minimum word. Induct on dimension. At distance 12 the successive
+length bounds are \(12,18,21,23,24,25,26\), then increase by one.
+
+** At most seventeen active vertices
+:PROPERTIES:
+:ID: org:01a2791e-d554-7301-8e2f-59b7a469c780
+:ADDED: [2026-12-15 Tue 02:53]
+:END:
+Here \(h=1\) and the nonzero alternating matrix \(\Delta\) has rank
+two. Its graph is complete bipartite or tripartite on \(S\), by writing
+the matrix as \(ab^T+ba^T\) and grouping the three possible nonzero
+coordinate pairs. All parts are even in the bipartite case. In the
+tripartite case all are of the same parity, and three odd parts give
+an odd number of edges. Three even parts require at least \(4n-12\)
+edges. Two even parts each of size at least four require at least
+\(4(n-4)\). Both exceed 26. Thus one part has size two.
+
+Let \(y\) indicate that part. The image of \(\Delta\) is spanned by
+the two part indicators, so contains \(y\) and, by the quotient bound,
+a nonzero \(x\in V\). They are independent by distance. Consequently
+\(\Delta =xy^T+yx^T\) and \(\Delta ^2=0\) since the parts are even.
+Write bars for restriction to \(U\). The two vectors
+\(a=\overline {Rx}, b=\overline {R^2x}\) are independent. Otherwise some
+nontrivial combination is in the shortened space \(\langle x\rangle\),
+contradicting the cubic minimal polynomial on every nonzero vector of
+\(V\).
+
+Subtract the quartic equations for \(R'\) and \(R\) and take the
+\(U\times U\) submatrix. Terms starting or ending in \(\Delta\)
+vanish there, and \(\Delta ^2=0\) removes the other quadratic term.
+Writing \(v\wedge w=vw^T+wv^T\) gives
+\[
+ a\wedge \overline {R^2y}+b\wedge \overline {Ry}=0.
+\]
+Apply this identity to vectors orthogonal to \(a,b\). Independence
+forces \(\overline {Ry}\in \langle a,b\rangle\). The shortening has
+dimension one, so \(Ry\in \langle x,Rx,R^2x\rangle =\mathbb F_8 x\).
+It is nonzero by the pair bound. Multiplying by its inverse scalar on
+this line makes \(x\) one of the seven nonempty sums applied to \(y\).
+Its weight would be at least 20, impossible.
+
+** At least eighteen active vertices
+:PROPERTIES:
+:ID: org:01a2791e-d554-7301-8e2f-59b639198a2c
+:ADDED: [2026-12-15 Tue 02:53]
+:END:
+Let \(L\) be the span of the degree-two rows of \(\Delta\), of dimension
+\(l\). Their union of positions \(K\) has size at most \(2l\) by taking
+a row basis. A vertex outside \(K\) can only have neighbors whose rows
+lie outside \(L\). Each such row has degree at least four. The sum of
+all excess degrees above two is \(2(m-n)\), so
+\[
+ 2(n-2l)\le 4(m-n).
+\]
+Indeed the sum of degrees of rows outside \(L\) dominates the left side
+and is at most twice their total excess.
+
+For \(18\le n\le 23\) we have \(h\le 4\) and \(l\le h\). Otherwise
+\(h+1\) independent degree-two rows have a nonzero combination in
+\(V\), of weight at most \(2(h+1)\le 10\).
+
+In detail, on the coefficients of a degree-two row basis the combinations
+lying in \(V\) form a binary code of length \(l\), dimension at least
+\(l-h\), and distance at least six. For \(n=24,25,26\) respectively,
+\(h\le 5,6,7\) while \(2(n-2l)\le 4(26-n)\) forces
+\(l\ge 10,12,13\). At distance six and dimension at least three the
+binary length bound above requires redundancy at least
+\((6-1)+(3-1)+(2-1)=8\), a contradiction.
+
+For \(19\le n\le 23\), the respective bounds \(h\le 2,2,3,3,4\)
+and \(l\le h\) contradict \(n-2l\le 2(26-n)\).
+For \(n=18\), \(h\le 2\) and \(1\le l\le h\).
+If \(l=1\) equality is necessary throughout the degree estimate,
+so all rows outside \(L\) have weight four. Rank two would require
+at least \(2(n-2)=32\) edges by the part argument above. Otherwise
+one degree-two row and two further independent rows have total weight
+ten, yet a nonzero combination belongs to \(V\), impossible.
+If \(l=2\), the two basis rows are independent even modulo \(V\).
+Every row outside \(L\) therefore differs from a member of \(L\) by
+a nonzero word of \(V\), so has degree at least eight. Its degree
+is at most \(4/3\) times its excess. The degrees outside \(L\) sum
+to at most \(16\cdot 4/3<2(18-4)\), again impossible. This proves
+the distance guarantee.
