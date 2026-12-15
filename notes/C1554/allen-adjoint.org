@@ -1,0 +1,131 @@
+#+title: The full adjoint needs only the geometric local test · sym5-fano-selmer
+#+date: 2026-12-14
+
+* A second denominator proof with the same integral algebra
+:PROPERTIES:
+:ID: org:01a27848-1966-769a-b73b-0e34e842aa5e
+:ADDED: [2026-12-14 Mon 22:58]
+:END:
+
+Use the [[file:uniform-traces.org][joint finite trace algebras]] through the stabilized
+dual-number limit. Keep the [[file:fixed-inputs.org][alternating pairing]] \(J\),
+complex conjugation matrix \(C\), \(P=JC\), \(B=P^{-1}\),
+and \(\chi=\varepsilon_{29}^{-5}\). In particular
+\[
+  \rho(g)^tP\rho(g^c)=\chi(g)P,\qquad
+  c\cdot X=-BX^tB^{-1}.
+\]
+Here \(\rho=\operatorname{Sym}^5 H^1(E)\) over \(F\) before
+the twist by three, \(M_K=\operatorname{End}_K(\rho)\).
+The scalar line is included and has sign minus.
+
+Apply [[https://arxiv.org/pdf/1411.7661v2][Patrick Allen v2, Theorem A(1)]], pp. 2–3,
+with the following dictionary.
+
+- \(L=F\) is the CM field of the argument, with real field
+  \(F^+=\mathbf Q(\sqrt3)\). Take the same fixed finite
+  set \(S=\Sigma\) over \(F^+\), containing all places
+  above 29. Use the already required regular algebraic
+  polarizable cuspidal \(\Pi_0\) in degree six. The
+  normalization in Theorem 2.1.2 is
+  \(\operatorname{rec}(\Pi|\det|^{(1-6)/2})\), the one for
+  \(\rho\). The automorphic polarizing character is 1.
+- Allen's symmetric matrix is \(B\), since his pairing uses
+  its inverse. His totally odd multiplier is \(\chi\).
+  At every complex conjugation this has value \(-1\).
+- \(F\) cannot contain \(\zeta_{29}\) by degree. The
+  residual restriction to \(G_{F(\zeta_{29})}\) remains
+  absolutely irreducible since this field is abelian over
+  \(\mathbf Q\), the residual elliptic image contains the
+  perfect \(\mathrm{SL}_2(\mathbf F_{29})\), and the fifth
+  symmetric power is irreducible. The bound quoted just
+  after Theorem A gives adequacy since \(29>2(6+1)\).
+  This also verifies characteristic-zero absolute
+  irreducibility by stable lattice intersection.
+
+The conclusion is
+\[
+ H^1_g(\operatorname{Gal}(F(\Sigma)/F^+), M_K)=0,
+\]
+where \(F(\Sigma)\) is maximal unramified outside the places
+of \(F\) above \(\Sigma\). The kernel defining this group
+tests de Rham splitting only at 29. There is no condition
+at the other members of \(\Sigma\).
+
+Descend the polarized limit class by inflation–restriction
+directly from \(\operatorname{Gal}(F(\Sigma)/F)\) in that
+same index-two extension, using the trace symmetry as in
+[[file:uniform-traces.org][the limit argument]]. This keeps its support fixed. The
+unique place above 29 of \(F^+\) splits in \(F\). Thus the
+crystalline self-extension already checked at the coefficient
+places gives the required de Rham splitting. More explicitly
+the comparison of the crystalline extension becomes split
+over the de Rham period ring by a linear splitting of its
+de Rham modules over the base field with coefficients.
+This proves vanishing and hence contradicts the nonzero
+trace variation exactly as before.
+
+This alternative drops the projector proof of enormousness,
+the local good/Tate calculation away from 29 and the need
+to check a finite rather than geometric Bloch–Kato condition
+for the adjoint. It keeps the inverse limit crystallinity
+theorem of Breuil. It does not dispense with the finite
+condition for the *two classes paired* in reciprocity.
+
+* Why finite level in characteristic zero does not suffice
+:PROPERTIES:
+:ID: org:01a27848-1966-769a-b73b-0e335a960f36
+:ADDED: [2026-12-14 Mon 22:58]
+:END:
+
+Let \(S_j=\mathcal O[T]/(T(T-\varpi^j))\), \(x=\varpi^jT\).
+This is finite flat reduced local. Set
+\(Q_j=S_j/(x)=\mathcal O[T]/(T^2,\varpi^jT)\).
+The joint algebra of \(Q_j\) and the augmentation \(T\mapsto0\)
+can simply be its graph. After inverting 29 every \(Q_j\)
+has only the same scalar factor. Yet its augmentation
+ideal equals its cotangent module \(\mathcal O/\varpi^j\).
+An element annihilating the ideal has augmentation in
+\(\varpi^j\mathcal O\). Thus the desired uniform bound is
+genuinely infinitesimal. This example is an algebra example,
+with no proposed realization in automorphic cohomology.
+
+* The labelled weights on the odd block
+:PROPERTIES:
+:ID: org:01a27848-1966-769a-b73b-0e32333ecda6
+:ADDED: [2026-12-14 Mon 22:58]
+:END:
+
+Theorem 2.1.2(2) of the same source also supplies the precise
+labelled formula needed for [[file:odd-by-parity.org][the parity test]]. For the
+regular algebraic conjugate self-dual six-dimensional
+\(\Xi=\operatorname{BC}(\overline{\sigma_1})\), use its
+trivial automorphic polarization. If the argument exponents
+at a chosen embedding are \(b_i\), the infinitesimal
+entries are \(b_i/2\). Allen uses the *dual* algebraic
+highest weight. Therefore \(\lambda_j+6-j\) gives the
+multiset \(\{5/2-b_i/2\}\). Write \(b_i=a_i+\delta\)
+where \(a_i\) are the exponents of \(\Pi^\natural\)
+and \(\delta=\pm1\) is the exponent of \(\mu\).
+The correcting character for
+\(\mu^{-1}|\cdot|^{-1/2}\) adds \((1+\delta)/2\),
+then twist three subtracts 3. Thus the weights are
+\(-a_i/2\), namely \(\{\pm1,\pm2,\pm3\}\).
+The contragredient convention gives the same set.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27848-1966-769a-b73b-0e31b9f497cd
+:ADDED: [2026-12-14 Mon 22:58]
+:END:
+
+The different extension of the adjoint to the real field
+would change the theorem. Here the symmetric inverse matrix
+and scalar sign match exactly. The obstruction example
+explains why characteristic-zero finiteness cannot replace
+tangent control. Sol found both the alternative and the
+example. I checked Allen v2, pp. 2–3, the conventions and
+Theorem 2.1.2, SHA-256
+=3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879=.
+This is an application of the stated theorem. The patching
+proof and its references were not independently audited.
