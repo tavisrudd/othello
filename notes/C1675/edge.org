@@ -1,0 +1,94 @@
+#+title: C1675 · The integral graph edge on the strict trait
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27bf0-1c02-74e4-afe0-e74a1e300d46
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+Pass for =sym5-fano-selmer=, conditional on the free concentrated
+generic localizations, the adjoint model lift, global invariance
+of its geometric functional and the paired model morphism. This
+checks the implication through the arithmetic restriction of
+\(\xi\), independently of how those inputs are obtained.
+
+* Global construction without an arithmetic finiteness assumption
+:PROPERTIES:
+:ID: org:01a27bf0-1c02-74e4-afe0-e7499edd6094
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+Work first with \(\Lambda=\mathcal O/\varpi^n\). The coefficient
+sequence gives localized cohomology \(A_n,B_n\) free over
+\(\Lambda\) in degrees five and six only. On the relative product
+use the descended family. Geometrically, evaluation at one torsor
+index and translation back identify the diagonal invariant family
+with the product at that index, retaining all its components.
+Künneth is natural under translation and Galois transport.
+There is no Tor term on the selected summands and the trace is
+taken once at that index. Tensoring the two full indexed families
+would introduce spurious pairs of distinct indices.
+
+Localize the arithmetic Hochschild–Serre spectral sequence at the
+joint abstract away ideal. This is exact. On its second page
+localization selects Galois cohomology of the selected geometric
+summand, by the finite geometric Hecke image and its equivariant
+idempotents. The only row left is eleven, so the localized graph
+in degree twelve gives \(b_n\) canonically. This avoids assuming
+global arithmetic groups finite or lifting a geometric projector
+to chains. Restriction and reduction commute with this construction.
+The compatible classes give \(b\) in continuous degree one since
+the degree-zero invariant groups are finite. The same applies to
+\(b_0\) by the global map \(\ell\), whose integral equivariance
+follows from rational equivariance because its target is torsion-free.
+
+* Local computation
+:PROPERTIES:
+:ID: org:01a27bf0-1c02-74e4-afe0-e7489f93e895
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+On the strict trait the auxiliary torsor splits. At each finite
+coefficient level inertia has cohomological dimension one and finite
+cohomology on finite modules, by exact invariants under the kernel
+of its pro-29 tame quotient and the procyclic complex. Thus local
+arithmetic groups are finite. The simultaneous commutative away
+image on these groups and the restriction diagrams, with the odd
+adjoint action on the lift, realizes the same localizations.
+For \(C_k(z)=\operatorname{pr}_{0!}(z\cup\operatorname{pr}_1^*k)\)
+the finite étale projection formula gives
+\(C_k(e_0e_1z)=e_0 C_{e_1^*k}(z)\).
+Here \(e_1^*\kappa_\eta=\kappa_\eta\) on arithmetic cohomology.
+Applying the ordinary smooth generic graph formula gives
+\(e_0 m_\eta^*\kappa_\eta\). On the model use ordinary pullback of
+the constant-coefficient class first, then the even projector.
+Derived pullback of the constant sheaf is constant and restriction
+composes with this pullback on each vertex and on the generic fibre.
+No Cartesian Gysin identity at the singular fibre, extension of
+graph supports, or Hecke equivariance of \(m\) is needed.
+
+The projected graph is in filtration one. Cup with the arithmetic
+lift and relative trace shift geometric degree by \(6-12\) and
+twist by \(3-6\), preserving the base filtration. On its first
+graded piece only the geometric lift acts, by \(1\otimes\ell_n\).
+Filtration two is zero here. Even geometric degree six vanishes,
+so the whole output equals the restriction of \(b_{0,n}\) up to
+the common edge sign. Taking limits is exact on these finite local
+systems, including kernels and images. This retains torsion in
+\(H^1(I_w,A)\) and never substitutes reduction of lattice invariants
+for invariants after reduction.
+
+* Reading boundary
+:PROPERTIES:
+:ID: org:01a27bf0-1c02-74e4-afe0-e747dc877ed2
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+Directed local check at the working tree of 2026-12-15. Read
+=C1554/edge-to-reciprocity.org= in full, =C1554/odd-contraction.org=
+through the arithmetic contraction, and relevant excerpts of
+=C1554/vertical-support.org= (94–124), =C1554/one-factor-review.org=
+(141–157) and =papers/sym5-fano-selmer/sections/=, files
+=06c-incidence.tex= (34–52), =06c-boundary.tex= (126–198) and
+=06c-coordinate.tex= (124–148). No external source audit.
