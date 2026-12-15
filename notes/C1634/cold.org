@@ -1,0 +1,208 @@
+#+title: Independent cold referee report · 2fb4614478
+#+date: 2026-12-14
+
+Astra — Independent cold referee report
+========================================
+
+Manuscript: /Symplectic Images of Strand-Deletion Subgroups of Braid Groups/
+Author: Tavis Rudd
+Revision: =2fb46144780a3ccd83da4489b08c95113c5954b5=
+Recommendation: Minor revision
+
+1. Source and coverage
+----------------------
+
+I read =README.md=, the complete main TeX file, all nine mathematical input files, the disclosure and bibliography in =papers/strand-deletion-images/=. I inspected the 23-page PDF through =pdftotext=, including the opening, theorem sequence, selected transitions and ending.
+
+This is a cold assessment under prompts 00–02. No venue, charter, calibrated audience, protected passages, separate evidence map or prior assessments were supplied or consulted. I used only local material. The cited external papers were unavailable for independent verification. I made no edits and used no subagents.
+
+2. Cold mathematical identity
+-----------------------------
+
+The question is whether prescribed strand deletions can be witnessed simultaneously by a single pure braid representing a given integral Burau matrix at \(-1\). The distinction between simultaneous and individual witnesses appears clearly in the second paragraph of §1.
+
+The principal contribution is an exact description of the resulting images for \(n\ge5\). Theorem 1.1 gives the sharp outer depth, least contained principal level and index. Theorem 4.1 supplies the actual membership criterion. I regard these as the two halves of the main theorem.
+
+The decisive mechanism first becomes visible in §1, immediately after the historical comparison. Every surviving monomial in the meridian expansion contains every required letter. Its endpoints restrict its tensor support. Reversal and a further parity calculation delay particular directions. The proof must then construct every permitted direction and establish integral containment to terminate successive correction.
+
+The natural readership comprises specialists in braid groups, mapping class groups, arithmetic representations and congruence subgroups. The graph and complexity results offer a substantial second readership in geometric and computational group theory.
+
+The indispensable scope qualifications are the full lattice in even degree (§1 and §2), the exceptional small deletion counts (§§3–4), the threshold \(k\ge5\) for the uniform label test (§5), and the genuinely different rank-one problem (§8).
+
+The most memorable consequence is already on page 1. On five strands the last deletion costs a factor of 32 while leaving the least contained principal level unchanged.
+
+3. Significance and contribution
+--------------------------------
+
+The paper addresses a concrete distinction between the image of an intersection and an intersection of images. Its most valuable achievement is the passage from depth information to exact integral recognition. The exceptional congruences relating different binary digits explain why knowledge of the associated layers alone would have been insufficient.
+
+Several consequences have independent interest.
+
+- The successive quotients record precisely the cost of one additional deletion.
+- The family theorem reduces an intersection problem to two graph calculations, including the exceptional small sizes.
+- The selection theorem exhibits computational difficulty inside a commuting family of square-zero increments.
+- The word-length theorem controls every circuit instance, including instances without accepting inputs.
+- The four-strand calculation identifies a residue of the horizontal lift determined by a cubic free-group coefficient.
+
+The historical discussion distinguishes the claims attributed to Brendle–Margalit and Lupini from the stronger conclusions established here. I can assess that distinction internally. I cannot verify the cited antecedents, their exact normalization or priority from the supplied material. I give no novelty verdict.
+
+4. Correctness and evidence
+---------------------------
+
+I found no blocking mathematical defect. I checked the following arguments in detail, with particular attention to places where an apparently adequate leading-layer calculation could conceal a lifting obstruction.
+
+4.1. Integral foundation and layers
+
+- §2, pp. 3–4. The alternating form, fan pairing, transvection convention and primitive tensor lattice agree. In even degree the full lattice is essential. The explicit stabilizer factorization accounts for the horizontal and central terms at the stated level.
+- Lemma 2.1. The perpendicular hyperbolic pair exists even at the minimum relevant rank. The two mixed nilpotents have opposite products proportional to \(Q_w\), producing the factor \(2ab\). The commutator induction gives \(3k-1\). This establishes a discrete starting level conditional on the cited generation and one-deletion theorems.
+- Proposition 3.1, =layers.tex:32–78=. The two-deletion calculation survives the nonlinear product correction. The outside block and mixed entries have exactly the divisibilities needed to preserve the coupled diagonal condition. The direction corrections through modulus 16 suffice for the final calculation modulo 32.
+- Lemma 3.2, lines 96–127. Reversal pairs the shortest monomials without fixed points when there are at least two interior letters. The inverse-series argument correctly excludes products repeating the required interior letters. The separate \(iji\) calculation handles the exceptional two-letter case.
+- Lines 129–164. The commuting deletion projections justify collection by required support without assuming a stronger description of the free-group intersection. The two independent multilinear classes at \(s=3\) explain persistence of parity for one extra layer.
+- Lines 166–251. I checked the triangle calculation, including its fourth auxiliary vertex. The two odd upper entries each contribute twice an odd number to the quadratic evaluation, giving zero modulo four together. The ordered correction counts three triangle edges. The cancellation by inverse squares in the diagonal construction works at the stated precisions, including \(s=2,3\).
+- Lines 253–277. Summing the codimensions gives the stated index. The Bézout argument excludes arbitrary smaller or incomparable principal levels, including levels with odd factors.
+
+4.2. Recognition and successive quotients
+
+Theorem 4.1 correctly recovers the missing extension data. In particular the three-letter bracket gives
+\[
+ \Lambda(B)/2\equiv1+\#\{p\in\{i,j\}:p>t\}\pmod2,
+\]
+which selects exactly the two possibilities containing \(E_{13}\). The sufficiency argument compares actual normalized tensors before reducing their difference. This avoids an unjustified assumption of independent successive bits.
+
+I checked the square calculation in Corollary 1.2 and the early quotient decompositions in =steps.tex:23–88=. The two square-image calculations and the group orders determine the advertised invariant factors. For \(n=5\), the index exponents are indeed 34 and 39. The five explicit characters have the claimed common kernel.
+
+4.3. Labels and families
+
+The lift-independence proof in Theorem 5.1 correctly uses the zero-row condition before taking outside diagonals modulo eight or mixed entries modulo four. The omitted pivot diagonal recovers the parity equation. This also explains why arbitrary integral permutation matrices would be an unsafe shortcut.
+
+In Theorem 6.1 I checked the marked quadratic-form quotient, its realization by transvections, the two parity functionals and the exceptional \(k=4\) dimension loss. The potentially problematic \(k=3\) and \(k=2\) arguments work separately. For pairs, half-degrees prescribe compatible forced marks and the degree-sum identity gives the required global parity.
+
+The construction of first reductions addresses simultaneous lifting across the largest requests. This is necessary for the intersection formula and is supplied in =families.tex:174–199=. The single-request specialization and the extremal families in Corollary 6.2 agree with the earlier calculations.
+
+4.4. Selection and length
+
+The reduction preserves counts. Wire cliques retain unused inputs, deterministic gate assignments introduce no multiplicity, and doubling forces a minimum cover to select whole pairs. The nonisolated-vertex condition is used correctly to exclude larger feasible sets. The input conventions suffice for polynomial verification.
+
+In =words.tex:30–114= I checked the adjacent operation, exact pair interchange, telescoping routing, spare-pair plane, trace expansion and final commutator. The unwanted \(Q_x\) term disappears for the stated algebraic reason. The construction remains valid for negative weights.
+
+The cut-rank argument and exterior-power determinant bound provide complementary length obstructions. The wire cliques form an induced matching regardless of vertex order, and \(W=\Theta(n)\), \(k=\Omega(W)\) give the uniform quadratic lower bound. The interleaving argument in Corollary 7.3 correctly avoids a spurious logarithmic alphabet factor.
+
+4.5. Three and four strands
+
+The free-section argument, the explicit projective commutators and the sign restriction in Theorem 8.1 check out. The proof establishes infinite index already in the appropriate level-four comparison.
+
+For Theorem 8.2 I checked the semidirect product law, the coupled second kernel, the commutator description of the third image and the cubic comparison for the fourth. In particular, the final central correction in =rank-one.tex:317–331= withstands scrutiny. Since \(Bj-j\in32W\) and \(h\equiv8u\bmod16W\), the central coordinate is 32 modulo 64. Cancelling the horizontal by an inverse square preserves that residue. This supplies the missing central generator. The four displayed indices include the linear-sign factor correctly.
+
+4.6. Evidence boundary
+
+The manuscript contains ordinary mathematical proofs throughout. No finite enumeration, computational certificate or software trust assumption is necessary for the stated results.
+
+The essential external dependencies remaining unverified are the pure-image and one-point containment results attributed to Brendle–Margalit, the principal congruence generation result attributed to Mennicke and Brendle–Margalit, and the cited topological identification of the fan. The manuscript provides meaningful internal arguments for the relevant lattice conventions and the even-degree extension. I found no internal evidence contradicting those imports.
+
+Comparative and historical citations, the claimed correspondence with Sato's notation and the attribution of the four-strand question require external source checking beyond this review.
+
+5. Prioritized mathematical findings
+-------------------------------------
+
+Major comments
+
+No blocking or substantive finding. In particular, I do not see a missing integral-closure argument, an unsupported passage from associated layers to membership, or a counting multiplicity defect.
+
+Minor comments
+
+M1 — Object of the endpoint assertion. Abstract, =strand_deletion_images.tex:30=, and README opening.
+
+The statement that the first and last letters of meridian words control which classes lift is imprecise. The proof uses the endpoints of individual monomials in the expansion. The original word can have identical endpoints after taking a square while its first nonzero depth changes. For example, \([x_1,x_2]\) and its square have the same initial and terminal letters and different leading depths.
+
+Replace “first and last letters of meridian words” with “endpoints of monomials in the meridian expansion.” The introduction already makes the correct distinction.
+
+M2 — Conflicting matrix notation. §8, =rank-one.tex:90–92=.
+
+The unitriangular argument uses \(E_{12},E_{23}\) for ordinary matrix units, although §2 defines \(E_{ij}\) as symmetric mixed tensors. Under the established definition these are unsuitable for the asserted unitriangular example. The intended argument is immediate. Write \(e_{12},e_{23}\) and identify them as matrix units.
+
+M3 — Domain of horizontal correction. §8, =rank-one.tex:307–315=.
+
+The assertion about permuting the three-deletion kernels is correct, but \(U\) was defined inside \(H\), whereas the conjugator can be nonpure. The preservation of the horizontal lattice follows from the induced integral action on \(e^\perp/\mathbf Ze\) and normality of level two. The existing sentence gives most of this argument. Specify that conjugation preserves \(U\) as the kernel of the level-two action on that quotient. This removes a small ambiguity about the ambient group.
+
+6. Mathematical recommendation
+-------------------------------
+
+Minor revision. The argument is unusually complete across several different mathematical settings. The two precision corrections above are worth making, and the clarification of the four-strand conjugation is inexpensive. None requires altering a theorem or reconstructing a proof. My recommendation remains conditional on the stated external dependencies.
+
+Separate literary assessment
+=============================
+
+7. Cold reading and audience
+-----------------------------
+
+I assessed the complete source, including routine proofs, the triangle and central-coordinate arguments, the complexity sections and the final small-rank discussion. PDF inspection was textual, so visual typography and fine display spacing remain unassessed.
+
+The title accurately identifies the mathematical object and its community. The opening question has genuine force because the quantifier over representatives is immediately intelligible. The five-strand example gives a reader a reason to continue before encountering the index formula.
+
+The conceptual spine runs from a common representative through endpoint restrictions and congruence layers to an entry test. From there the paper branches into varying labels, computational consequences and the exceptional rank-one case.
+
+The strongest moment of surprise is the triangle supplying the parity direction that ordinary leading brackets cannot produce. A second is the conversion of the omitted fan diagonal into a vertex-cover criterion. In the final section, cubic free-group data reappearing as a horizontal translation residue provides a satisfying return to the original word-expansion idea.
+
+The text assumes an appropriate specialist familiarity with symplectic lattices, commutators and lower central quotients. The explanations of graph counting and parsimonious reduction are useful to that readership. I would retain them.
+
+8. Dimension scores
+-------------------
+
+| Dimension              | Score | Evidence                                           |
+|------------------------+-------+----------------------------------------------------|
+| Structure              |   8/10 | Strong central sequence, two substantial branches   |
+| Conceptual spine       |   9/10 | Endpoint support leads naturally to recognition     |
+| Clarity                |   8/10 | Explicit coordinates and well-chosen local examples |
+| Elegance               |   9/10 | Reversal, triangle and omitted-pivot arguments      |
+| Precision of expression|   8/10 | Generally exact, with the endpoint wording exception |
+| Surprise and delight   |   9/10 | Equal levels, unequal images, cubic lift residue    |
+| Rhythm                 |   7/10 | Effective short proofs, crowded opening inventory   |
+| Economy                |   8/10 | Little defensive prose, some repeated orientation  |
+| Visual typography      |    N/A | Text extraction only                               |
+
+9. Passages deserving protection
+---------------------------------
+
+- §1, p. 1. The five-strand comparison turns an abstract containment problem into a discrepancy the reader wants explained.
+- §3.4, pp. 6–7. The fourth vertex and the final count of three give the triangle argument a particularly effective resolution.
+- §4.1, p. 9. The five characters repay the opening example with an explicit answer.
+- §5, pp. 10–11. The omitted diagonal formula makes the change from distinguished meridians to symmetric strand labels feel inevitable.
+- §7.1, pp. 16–17. The progression from one edge to one row to scaling a row organizes a technically demanding construction exceptionally well.
+- §8, pp. 21–22. The comparison table and the recovery of the missing residue 32 give the final proof a clear destination.
+
+10. Editorial findings
+-----------------------
+
+L1 — Minor. Abstract and README opening.
+
+After the opening question the abstract becomes a nearly uniform inventory of results. The central theorem competes for attention with intersection indices, computational complexity, word length and rank one.
+
+Give the exact recognition result and endpoint mechanism the first half of the abstract. Combine the graph and complexity consequences into a shorter second movement. Retain the final four-strand distinction. The risk of cutting too far is concealing the genuine breadth of the paper.
+
+L2 — Minor. §1, pp. 2–3.
+
+The main displayed theorem determines levels and indices, while the exact image criterion appears later as a prose reference. A reader seeking the answer to the opening question may initially regard recognition as secondary.
+
+Move the existing sentence identifying Theorem 4.1 immediately after Theorem 1.1. Keep the historical comparison intact. There is no need to duplicate the entry test.
+
+L3 — Preference. §5, PDF pp. 10–11.
+
+Theorem 5.1 breaks between construction of the compulsory set and construction of the graph. This separates two very short instructions whose joint simplicity is the point of the theorem.
+
+If the layout permits, keep the statement and equivalence together. Avoid creating conspicuous unused space merely to achieve this.
+
+L4 — Preference. §8 ending, p. 22.
+
+The paper ends with the two-strand boundary case immediately after its most intricate integral calculation. That is mathematically orderly but gives the weakest observation the final emphasis.
+
+Consider moving the two-strand sentence to the opening of §8 or the small-rank discussion in §2. Let the final substantive four-strand conclusion retain the emphasis. A general concluding survey would add little.
+
+11. Suggested opening architecture
+------------------------------------
+
+Open with the common-representative question and the distinction between individual and simultaneous deletion. Give the five-strand discrepancy immediately. State that the paper determines the image by a bounded number of binary digits after normalization, together with its sharp levels and index. Introduce the endpoint mechanism and the exceptional parity obstruction. Close by indicating that freeing the strand labels produces a graph problem, while four strands require a free-group description with integral lift data.
+
+12. Literary recommendation
+----------------------------
+
+Minor editorial revision. Preserve the mathematical voice, the short constructive proofs and the recurring use of concrete examples. The principal opportunity is to sharpen the hierarchy of the opening. The body already has a recognizable argument, considerable economy and several genuinely memorable mathematical passages.

@@ -52,3 +52,5 @@ Revise papers/strand-deletion-images under the paper and release rules.
 :END:
 
 Follow [[file:brief.org][the approved editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1626/index.org][C1626]].
+
+[[file:cold.org][Cold referee report]] · [[file:release.org][Decisions and validation]].

@@ -9,3 +9,5 @@
 Mystery ledger after the proof check and EJ/TT pass. The plateau spacing comes from the congruence on the numerator, whereas the fractional powers come from a shifted zero. The Fourier proof gives all even relative orders only on the two determinant-one sequences. The appendix-sized material fits within the one argument. Uniformity with a moving base and almost-everywhere behavior remain open. No incidental cross-lane item.
 
 - [X] Guarded audit clean. Source tree c7be3e846, same paper files as 9f12c4901. All files compared, manifest 92ea876dd88a8e109454dada99ff1801812f27ccbeb9fac9e73a1bc19fa083ab verified, clean mirror make check, c5ee00151e50347d619bedc8a9ee94f78bbd7685 v0.1.0. No remote action.
+
+Zenodo API check on 2026-12-14 local time. Concept 10.5281/zenodo.25221680 resolved to 10.5281/zenodo.25221681. The versions endpoint returned one record with related URL https://github.com/tavisrudd/cycle-power-cusps/tree/v0.1.0 and publication date 2026-12-15. Badge and catalogue at 387633939. Guarded resync, clean local mirror ae3ab44db1b855e0ec4318736d1fa35b9a0cb0c2, v0.1.1, unchanged manuscript, make check passed.
