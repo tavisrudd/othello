@@ -382,8 +382,8 @@ since x_{m−1} ≥ τ−ρ. Comparison proves (5).
 
 Let the endpoint spaces stay orthogonal and permit
 ‖P_T U_i P_S‖ ≤ sin δ_i with δ_i in [0,π/2]. The following are
-exact under these per-gate assumptions alone. Constructions act on
-three orthogonal lines and also obey the reverse defect bound. They
+exact under these per-gate assumptions alone. Three lines suffice for the forward bound.
+Four suffice if the reverse defect bound is required too. They
 do not assert attainability for a prescribed local tensor geometry.
 
 ** Peak cap ρ
@@ -407,8 +407,18 @@ with the target in its plane with the outside line. Rotate towards
 the target by the allowed angle, stopping there if reached. Then
 split off as much residual source probability as possible up to ρ
 to the outside line except at the last gate. These three rotations
-form one unitary. Its forward and reverse defects are at most the
-sine of the middle angle.
+form one unitary. Its forward defect is the sine of the middle
+angle. The reverse defect can be larger: with zero middle angle
+and quarter turns on either side the target goes to the source
+up to sign. If both bounds are desired, give the outside space two
+orthogonal lines. Alternate them on successive intermediate states.
+Each gate first combines the incoming outside line with the target,
+then rotates source and target, then splits the source into the
+distinct outgoing line. The reverse defect is now the sine of the
+middle angle times the absolute product of the outer cosines,
+since incoming outside amplitude cannot reach the source at the
+last rotation. At the first and last gates take the unused outer
+rotation to be trivial. This preserves every forward trajectory.
 
 ** Cumulative cost
 :PROPERTIES:
