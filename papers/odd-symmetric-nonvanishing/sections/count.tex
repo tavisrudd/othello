@@ -42,16 +42,17 @@ entries \(x,t-x\) there are \(p-1\) off-diagonal pairs unless
 \(x(t-x)=1\), when there are \(2p-1\). This gives the upper
 estimate, and the identity class gives positivity.
 
-For one elliptic curve with trivial initial twist, only trace two
-fails. It occurs \(p^2\) times, so \(w\beta=p/(p^2-1)\).
+For the single seed \((E,1,\unit)\), only trace two fails. It occurs \(p^2\) times, so \(w\beta=p/(p^2-1)\).
 For prime order, the exponent parameter \(\alpha\) in the conductor
 bound of Kriz and Nordentoft \cite[Theorem 5.9, (5.25)]{KN}
 is \(w\delta\) in this case. For tame degree \(p\), \(Y\) is the
 conductor cutoff and each field gives \(p-1\) characters of order
 \(p\). Their estimate also controls valuations. For nonvanishing
-we will recover most of the missing
-\(w\beta\) by allowing ramification also at primes where the unit
-test fails.
+we will recover most of the missing \(w\beta\).
+The primes failing the test account for a fraction \(O(1/p)\)
+of the candidates. At such primes the rank estimate below will
+cost a fraction at most \(D/p\) per prime, apart from a restriction
+on the range of primes used.
 
 \subsection{Counting nonzero evaluations by rank}
 
@@ -131,7 +132,11 @@ large in terms of \(p\).
 \begin{proof}
 Assume \(n>0\).
 Let \(A=k[u_1,\ldots,u_n]/(u_1^p,\ldots,u_n^p)\) act by \(u_i=L_i\).
-We will bound the kernel of a minimal free cover of \(V\) over \(A\).
+On a free \(A\)-module the image of multiplication by
+\(\prod_i u_i^{d_i}\) occupies exactly the fraction
+\(\prod_i(1-d_i/p)\) of the dimension, by the monomial basis.
+We show that the kernel of a minimal free cover of \(V\) is small
+enough to retain at least half this fraction.
 
 Tensor over \(k\) the two-term complexes
 \(k[z_j]/(z_j^p)\to k\) given by augmentation in degrees zero
@@ -173,9 +178,8 @@ most \(p^n\) times the displayed bound. In particular
        \le 2^{-l-1}
 \]
 for large \(p\) and then large \(l\), since \(n-h\le1-5l/24\).
-On the free module the fraction of the dimension in the image is
-exactly \(\prod_i(1-d_i/p)\), by the monomial basis. This is at
-least \(2^{-n}\) for \(p>2D\). Passing to \(V\) loses at most
+The free image fraction is at least \(2^{-n}\) for \(p>2D\).
+Passing to \(V\) loses at most
 \(\dim_k K\) in rank, proving the lemma.
 \end{proof}
 

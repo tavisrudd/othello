@@ -4,9 +4,9 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](odd_symmetric_nonvanishing.pdf) · [TeX source](odd_symmetric_nonvanishing.tex) · [References](refs.bib)
 
-We prove that one sequence of cyclic fields over ℚ preserves nonvanishing for all odd symmetric powers of any fixed finite family of non-CM elliptic curves. Given a nonzero central Dirichlet twist, discard finitely many initial fields. Twisting further by any finite-order character of the remaining compositum preserves the nonzero value. The sequence contains infinitely many factors of each prime-power degree with sufficiently large underlying prime.
+We prove a simultaneous nonvanishing theorem for all odd symmetric powers of a fixed finite family of non-CM elliptic curves over ℚ. We construct one sequence of cyclic fields. Given any Dirichlet twist with nonzero central value, we can discard finitely many initial fields so that every finite-order character of the remaining compositum preserves nonvanishing. Each prime-power degree with sufficiently large underlying prime occurs infinitely often.
 
-For a finite list of nonzero values we count cyclic fields of degree $p^m$ that can precede a common tail. The logarithmic exponent in our discriminant lower bound lies within $O(p^{-2})$ of the unrestricted exponent as $p$ grows. We use the effect of adding one conductor prime on an indexed linear period, first to correct characters and then to count them by a multiplication rank.
+For a finite list of such twists we count cyclic fields of degree $p^m$ that can precede a tail common to the list but depending on the field. The logarithmic exponent in our discriminant lower bound lies within $O(p^{-2})$ of the unrestricted exponent as $p$ grows. Adding a conductor prime multiplies an indexed linear period by a local factor, and the rank of multiplication in a finite group algebra bounds the number of nonzero character evaluations.
 
 ## Which fields can be used together?
 
