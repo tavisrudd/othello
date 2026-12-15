@@ -178,3 +178,28 @@ enumerators and peripheral examples. Human proofs, no computation,
 no formal claims or priority assertion. Use the standard protected
 blocks from sym5-griffiths-density and CC BY 4.0 as the proposed
 license. Fresh assembled review and final checks go in doi-review.org.
+
+* Unified repair port revision · 15 December 2026
+:PROPERTIES:
+:ID: org:01a27a66-59c5-77e3-a18f-1c7791d3a3be
+:ADDED: [2026-12-15 Tue 08:50]
+:END:
+Tavis explicitly asked to evolve the same DOI preparation into the
+proposed /What Determines a Linear Repair Port?/ on the six observation
+models and their implications. Same alias =repair-prices=, audience,
+operator charter, mandatory blocks and release owner. Preserve local
+v0.1.0, 46b015f51 PDF. No separate DOI. Use /What Determines a Linear
+Repair Port?/ as the question and include all earlier results.
+
+State the exact implication order for combined observations first,
+including the binary and ternary exceptions. Give a labelled
+experiment attaining the field description. Reconstruct the visible
+component by basis changes, characterize structural contexts by
+intersections, then separate the levels by examples. Use the two
+earlier sharp theorems to quantify the losses. Revisit the nine
+positions at the end. Work at arbitrary list lengths with labelled
+parts. Treat the visible and general cases separately. All new
+claims need proofs. No priority claim. Calibration as above plus
+Martí-Farré, Padró and Vázquez Theorem 2 per audit-inverse.org L
+for connectedness and the support-to-matroid question. Keep unrelated
+realization and reliability programmes outside this note.
