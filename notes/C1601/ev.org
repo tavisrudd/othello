@@ -18,6 +18,43 @@ probe weighs the chance of changing the publication choice, effort,
 independence from uncertain imports, and reusable consequences. Ceiling
 assumes correctness and sufficient priority. No experiment was replayed.
 
+* DOI weighting across the programme
+:PROPERTIES:
+:ID: org:01a2776b-83e8-7632-8de9-08abeabe3555
+:ADDED: [2026-12-14 Mon 18:57]
+:END:
+The table below ranks information gained per probe. The [[file:../main/sequence.org][main sequence]]
+also values how soon a correct, independently useful statement can
+receive a public timestamp. These are judgments about marginal value,
+without evidence of an imminent competing deposit.
+
+1. Run C1600 once before C1599 because it could change the scope of
+   the same release. An unresolved traversal precedent or coupling proof
+   should not delay the independently reviewed update theorem. C1599 is
+   closest to a credible versioned release once its priority screen and
+   referee clarifications close. The existing transversal-survival deposit
+   treats continuous paths. It does not date the discrete extensions.
+2. C1602 has the highest standalone deposit value. The static cost theorem
+   and two-lattice converse are distinct from limited-independence-leakage.
+   Move it first if C1599 stalls. Do not wait for the shorter realization,
+   classification or cross-field applications to establish the main result.
+3. C1589 moves into the release queue because strand-deletion-images has
+   a reviewed draft and no first deposit. Scope and a fresh integrated
+   review remain material costs. If scope is settled while the static
+   proof is still open, advance the ready draft.
+4. C1573 moves ahead of C1577 because it has a distinct proposed paper
+   with a specific unresolved comparison. The projective-nine-signs
+   deposit covers the earlier application. The C1610 specialization
+   alone and the formal subgroup observation of C1603 have lower marginal
+   value as deposits. Keep them with the relevant general result.
+
+The reference points are the local release records and public-facing
+READMEs of transversal-survival, limited-independence-leakage and
+projective-nine-signs, the C1584 review, C1589 placement and C1573
+decision. Earlier timestamps are evidence of what was made available,
+not a verdict on priority. Scope approval, proof and review gates stand.
+No release has been authorized by this ordering.
+
 * Probe order across the packet
 :PROPERTIES:
 :ID: org:01a27769-a374-71e2-918e-41e2048380ef
