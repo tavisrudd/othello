@@ -1,0 +1,232 @@
+#+TITLE: odd-symmetric-nonvanishing — cold mathematical referee report, 2026-12-15
+
+* Identity inferred before proof reading
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1c045122eca
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+The opening question takes a nonzero symmetric fifth central value and asks how
+large a field can preserve it for every finite character. I read this as a
+specialist automorphic number theory paper, also addressed to arithmetic
+geometers interested in simultaneous twists. The abstract and the first
+theorem (thm:one-extension) promise a single real tame abelian field with
+countably many independent factors of each large prime-power order. The
+introduction specifies continuity and the necessary nonzero seed for every
+member of a finite list of odd powers of non-CM curves, with optional quadratic
+twists. The local restrictions and the count over all qualifying fields are
+additional conclusions. The abstract signals integral evaluations and Fourier
+inversion. The last introductory subsection identifies the two difficult steps,
+retaining the level index and changing the prime of reduction when an old
+period ceases to be a unit. I expect an argument in prose using imported
+period theory, with no effective bound or numerical verification of seeds.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1bff245a578
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+I read the main TeX including the abstract, all five sections and refs.bib
+under papers/odd-symmetric-nonvanishing at 0e585889e. I checked page
+boundaries and cross-reference rendering via text extraction from the matching
+14-page odd_symmetric_nonvanishing.pdf. This was not a visual typesetting
+review. There was no README. The charter, calibration, earlier reports and
+claim map were withheld. I checked the proofs against the imports as stated,
+without a separate source audit, priority search, or check of the author's
+attestations. No certificate, code execution or formal proof is invoked.
+
+* Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1bee5a3901c
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+The paper obtains a common nonvanishing field from the single critical
+value of each representation. It also proves an unrestricted product
+theorem at one order prime and a discriminant lower bound with the tame
+minimal inertia exponent. The distinction matters. A set of admissible
+characters of positive density would provide much less control over their
+products. Here even the values at finitely many auxiliary conductor primes
+can be chosen to work simultaneously for an entire primary group. Repeating
+this indefinitely works with one fixed lower bound on the order primes.
+
+For a specialist journal I find this significant on the account of prior
+work given. The paper credits Fischer and Nordentoft for the finite correction
+and the Shalika suggestion. The calculation implementing that suggestion
+for odd symmetric powers and the uniformity with growing splitting conditions
+are the strongest reasons to publish. The exact all-rank relation is expressly
+compared with Graham and Shah. I have no independent priority verdict.
+The density exponent in the count depends on a particular eligible set.
+The result leaves open optimal logarithmic growth and does not address
+vanishing seeds, small order primes or all characters of unrestricted conductor.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1bdca144e9f
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+1. In prop:indexed-period the real dimension is twice n(n+1)/2 less one.
+   Reflection reverses n-1 off-diagonal directions in one block, giving
+   the claimed parity. The exterior-square decomposition includes the
+   trivial representation once. In the trace argument a zero for even b
+   contributes its own order to the subtraction in the second moment,
+   leaving at most bounded mass against a first moment of logarithmic
+   size. The contradiction works also when other orders are positive.
+   The nonzero archimedean symbol, factorization, local regularity and
+   existence of test vectors enter by the stated JST and Sun imports.
+   With those inputs the index changes by the covering degree. Neatness
+   and proper pullback justify integral evaluation, and the fixed finite
+   cell pair gives a uniform additive span. Algebraic-linear projection
+   is applied only in the direction that detects nonzeros. No algebraicity
+   of the individual complex periods is needed.
+
+2. In prop:transition the lattice representative gives the graph of a
+   map to the b-dimensional quotient. Choosing its image, kernel and
+   isomorphism gives both Gaussian factors after flag counting. The power
+   z^{e-b} supplies z^{-k} before triangular comparison, consistent with
+   the rank-one test. At full rank the only remaining count is the block
+   index. Substitution X=-Z leaves (-Z)^n D_n modulo the order prime.
+   The exponent a(2n+1-a)/2 is integral and the symmetric polynomials
+   in the elliptic roots are rational with only q denominators. I checked
+   both finite binomial simplifications in the comparison subsection
+   assuming the quoted Graham–Shah coefficients. The comparison is
+   independent of the proof of the unit criterion.
+
+3. For lem:supply the coset estimate uses at most two exceptional diagonal
+   choices. It gives the stated bound even for curves linked by isogenies
+   or twists. The perfect subgroup survives solvable restriction and the
+   determinant is fixed. Inversion kills the odd radical kernel in abelian
+   quotients, permitting exact cyclotomic depth. The tail bound passes to
+   natural density, and the finite seed projections give a common finite
+   set of excluded order primes.
+
+4. The label in lem:measure incorporates the inverse unit component of the
+   idele. This yields the arithmetic residue in eq:transition. All lifts
+   except the deleted coordinate project compatibly. The order-prime
+   denominators are cleared once per old character and representation,
+   which suffices since this family is finite at each step. The minimum
+   in lem:cylinder exists by discreteness in a fixed coefficient field.
+   Fourier inversion takes place in characteristic zero, avoiding division
+   in the residue field. In lem:primary-step the pushed measures have
+   unchanged nonzero mass. Evaluating their convolution forces all the
+   individual tests at once. Prescribed generators survive correction
+   because their coordinates are disjoint.
+
+5. In thm:field-count larger old order primes cannot divide either
+   factor of ell squared minus one for odd ell. The free maps are distinct
+   on a common domain even when their corrections use different supports.
+   A fixed kernel gives at most the stated automorphism multiplicity.
+   Tame inertia gives exactly the displayed discriminant exponent.
+   The mean log bound leaves half the weighted mass by Markov's inequality,
+   and the unique large prime prevents overcounting. The Chebotarev and
+   Mertens estimates are used for one fixed field as Y grows.
+
+6. In lem:intersection the central Sylow argument kills the radical image
+   even when the order prime already divides N. The inertia bound and
+   cyclotomic inclusion then give equality. Splitting at the old primes
+   and in the old field handles both directions of the decomposition
+   condition. Full inertia at a generator prime moves any element first
+   appearing at that stage, so the height exclusion works even for a
+   proper intermediate field. In cor:points the rank-zero input is imported
+   via Fischer and Nordentoft. The two reductions bound complementary
+   torsion parts, after which the permutation action must be trivial.
+
+I found no internal gap under these imports. In particular I have not
+independently checked the original versions of JST's compactly supported
+realization and Haar convention, Sun's sign line, Newton–Thorne functoriality,
+or Fischer and Nordentoft's rank implication. Those remain source checks
+outside the scope of this report.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1bca17b4acb
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+The symmetric fifth makes the single-value constraint concrete. The rank-one
+calculation exposes the index and Frobenius convention before the general
+flag count. Keep both. The last paragraph of sec:measure correctly separates
+fixing the auxiliary set from fixing the correction values. That distinction
+makes the counting argument transparent. The separation between the finite
+count and infinite construction is particularly effective since their
+solutions to the old-character problem genuinely differ.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1bb1ce70ba7
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+No blocking or substantive finding under the stated imports.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27b13-4fa8-7675-b070-b1ba0150b160
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+- M1 (minor), sec:local immediately before eq:delete. The text specifies
+  full spherical level for S and then asks only that the additional q be
+  good. Good reduction of the elliptic curve alone need not make the chosen
+  neat level maximal there. The index computation and the very definition
+  of the enlarged support here use full level. Specify “good with full
+  spherical level” for q as well. The exclusions at the start of sec:primes
+  already ensure this in all applications.
+- M2 (minor), first paragraph of sec:measure. “Its characters are even,
+  with squarefree conductors supported at good primes” can momentarily
+  read as a consequence of the field being abelian. For example the
+  quadratic field of conductor four fails both conditions. Introduce
+  the sentence with “Assume” to mark the induction domain. The fields
+  constructed later do satisfy the conditions.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27b13-4fa7-7050-80df-de0e5c37fc75
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Minor revision. The two local clarifications would remove ambiguity without
+altering any proof or conclusion. On the stated imported results the paper
+provides a coherent solution to the simultaneous extension problem and
+a useful quantitative consequence. I would support publication in a
+specialist number theory journal on that basis.
+
+* Calibrated comparison after the cold pass
+:PROPERTIES:
+:ID: org:01a27b13-4fa7-7050-80df-de0da3879ec4
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+I then read notes/C1652/brief.org, notes/C1652/evidence.org and the
+working-tree README.md for odd-symmetric-nonvanishing. The brief labels
+itself proposed. I make no inference about subsequent approval.
+
+The intended audience, leading theorem, motivating example, distinction
+between the unconditional character choices at one sufficiently large
+order prime given the seeds and the auxiliary corrections for mixed orders,
+and division between the counting and infinite proofs all came through
+on the cold read. In particular, the fixed finite group count uses a
+fixed Chebotarev set up to finite changes, while the infinite proof needs
+a threshold independent of the auxiliary splitting data. The source
+implements the exact-depth restriction for unrestricted products and
+the order-bounded quotients for the other applications. The indexed
+comparison, arithmetic residue convention and correction quantifiers
+match the claim map. M1 and M2 are still minor. No charter conflict.
+
+The README accurately distinguishes the two character assertions and
+preserves the seed hypothesis. I did not run the README build recipe.
+One optional precision improvement follows.
+
+- M3 (minor), final counting sentence of the abstract and corresponding
+  README sentence. The preceding large-prime condition grammatically
+  applies to the quotients. A reader extracting just the count could
+  infer it covers arbitrary finite abelian groups. Theorem thm:field-count
+  requires a nontrivial group with sufficiently large least prime divisor.
+  Say “a prescribed nontrivial finite abelian group with sufficiently
+  large prime divisors” in both places. The theorem itself needs no change.
+
+The partial calibration excerpts recorded in the evidence note agree
+with the manuscript's division of the argument. Independent source
+verification remains separate. Recommendation unchanged.

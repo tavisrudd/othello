@@ -1,0 +1,102 @@
+#+title: odd-symmetric-nonvanishing · draft and review, 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27b13-4fca-7177-b7c8-4eb1b61eea30
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Approved charter in C1652, decision recorded in fe2955d04. First assembled
+manuscript 0e585889e, 14 pages. Both fresh reports recommend minor
+revision, with the proposed readership and lead theorem recovered blind.
+The calibrated passes include the README. The mathematical referee found
+no internal gap under the imports. The evidence is a proof and selected
+source checks. Neither report certifies priority. No substantive split
+or new scope decision was taken.
+
+The revised article at 9d69f9c21 retains one local proof, the finite
+correction and both applications. It is ready for author review. No
+export, repository creation, tag, archival submission or DOI. The
+standard attestation has been copied verbatim. Only Tavis can confirm
+that its account of his checks is true before release.
+
+* Issue ledger
+:PROPERTIES:
+:ID: org:01a27b13-4fca-7177-b7c8-4eb0eb2529db
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Baseline 0e585889e, editor and reviser Codex. Accepted the following
+local repairs. Verified at 9d69f9c21 in source and rendered PDF. No
+claim or hypothesis was strengthened. All listed issues closed.
+
+- M1, math, minor, §3 before eq:delete. A good prime can still have
+  smaller chosen level. Require full spherical level explicitly to
+  justify the index. Checked the exclusions at the opening of §4.
+- M2, math, minor, §5. Mark evenness and squarefree good conductors
+  as assumptions. Checked these hold at initialization and under
+  disjoint odd-order extension, including repeated primes of order.
+- M3 and literary minor 1, summaries. State the nontrivial group and
+  large-prime restriction at the count itself. Name the number of
+  fields below a discriminant cutoff. Checked thm:field-count.
+- Literary major 1, substantive, summaries. State integral cycles,
+  complex class per representation and fixed additive span to prevent
+  a false integral-period reading. Checked prop:indexed-period and
+  the clearing scalar in lem:measure.
+- Literary major 2 and minor 2, opening. Introduce the order prime
+  and obstruction to changing it before the two subsidiary results.
+  Removed duplication in §1.3. Preserve finite correction versus
+  unrestricted support. The first page still displays the full group.
+- Literary minor 3, navigation, §3.1. Put the use of the full-rank
+  reduction before the exact comparison. The rank-two example, index
+  conversion, cylinder proof, correction quantifiers and two-prime
+  proof are unchanged. No substantial reorganization needing another
+  blind comparison.
+
+* Checks and evidence
+:PROPERTIES:
+:ID: org:01a27b13-4fca-7177-b7c8-4eaf56395c1a
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+- The cited passages and limitations are recorded in sources.org,
+  with the broader set of consulted keys in consulted.bib. The two
+  unused entries were dropped from the paper bibliography. In particular
+  the original JS article was inaccessible through the attempted route.
+  The article proves the needed even-power nonvanishing directly by
+  the trace square and Cauchy–Schwarz, using standard holomorphy. The
+  actual field estimate cites the Chebotarev Mertens theorem directly.
+- C1652/evidence.org remains the claim inventory. All its proposed
+  principal labels are present. All 32 source labels match the baseline.
+  There are 32 citations to 15 distinct bibliography entries, no unused
+  public keys. No claim of literature absence. No computations or formal
+  proof artifacts supporting mathematical assertions.
+- Compared all TeX sources by whitespace token count, excluding the
+  bibliography and README, 6235 to 6259 (+0.38%). The title, summary,
+  visible conditions, single-prime example, section openings, proofs and
+  conclusion conform to the charter. No programme banners or figures.
+  Checked the protected authorship and disclosure against
+  sym5-fano-rigidity, and its license byte for byte. Process-term scan
+  matches only the mandatory disclosure. README GFM render and local
+  links passed. No DOI or public destination claimed.
+- Ran make manuscript and make release-check at the paper root. Clean
+  comparison passed for both revisions. Reviewed all pages as rendered
+  contact sheets and checked extracted opening text. The final PDF is
+  14 pages, SHA-256
+  d9ce238142809f33315aaeb34f7f5c2af5be7813453a28dfb60ef4c2f2a08b9d.
+  The build checks reproducibility and final LaTeX diagnostics only.
+
+* Closeout
+:PROPERTIES:
+:ID: org:01a27b13-4fca-7177-b7c8-4eaec6a29062
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+The editorial question was whether the extension, field count and
+single-prime conclusions fit one argument. Both readers found that
+structure coherent. The rank-two test makes the factor of Z visible
+and separates the full-rank multiplier from the Euler polynomial.
+No new research mystery arose. The unknown optimality of the counting
+exponent and the need for nonzero initial values stand as in C1651.
+No incidental discovery to log. Next decision is Tavis's assessment
+of the paper and its release, after his own checks.

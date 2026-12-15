@@ -1,0 +1,220 @@
+#+title: C1653 • Cold literary referee report • odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+* First reading and contribution
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-05368b44c9ff
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+A specialist in twists of automorphic L-functions wants to know how much
+freedom remains if *every* character must preserve a central nonzero.
+The symmetric fifth makes me want to read on. There is no second critical
+value to draw on. Yet =thm:one-extension= constructs one totally real
+tamely ramified abelian extension with infinitely many cyclic factors of
+each prime-power order above a fixed prime threshold. The same field
+works for a finite list of odd symmetric powers of non-CM elliptic curves
+over Q with optional initial quadratic twists. Every initial central
+value must be nonzero. Characters are continuous and of finite order.
+
+I would remember the coexistence of those quotients with cyclic local
+groups of size bounded by *any* prescribed function tending to infinity
+and bounded below by one. One can also impose Northcott's property.
+The count by discriminant concerns a separate family of fields.
+
+The proof I took away has five steps.
+
+1. Move the cycle and keep the level index. Each representation needs
+   only one cohomology class, and the component values have a fixed
+   finitely generated additive span.
+2. At a fresh conductor prime a single full-rank translate sees the
+   inverse Euler polynomial modulo the order prime. The finite-field
+   trace test gives a supply of units simultaneously for the list.
+3. At one order prime all character values reduce to one. This gives
+   unrestricted products on suitable supports.
+4. On changing primes an old nonzero can cease to be a unit. Restrict a
+   measure to a cylinder of minimum valuation and use Fourier inversion.
+   Convolution makes one choice work simultaneously for all tests.
+5. Descending order suffices for counting. To return to each order prime
+   indefinitely, impose splitting at each step and keep the threshold
+   uniform as the constraints grow.
+
+* Coverage and audience
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-05357cb69cf9
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Astra, cold literary pass on 0e585889e. I read the main TeX file
+=odd_symmetric_nonvanishing.tex=, all five section sources and =refs.bib=
+in =papers/odd-symmetric-nonvanishing/=. I checked the matching 14-page
+PDF through layout-preserving text extraction, including the first
+two pages in full and page transitions throughout. This does not assess
+glyph quality or link targets. No README was supplied. The charter,
+calibration, evidence map and previous reports were withheld. Comparison
+with author intent remains for a second pass.
+
+I infer a specialist number theory journal. Readers familiar with modular
+symbols and horizontal twisting will move quickly. An arithmetic geometer
+interested in field towers can follow the second half with the indexed
+period implication and deletion law in hand. For that reader the hard
+transition is from complex component pairings to integral measures.
+The title describes the main result well.
+
+* Significance, scope and correctness
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-05344eac31b5
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+As presented, the gain over the cited horizontal constructions is clearest
+in the route from the cuspidal odd symmetric powers to the unit test and
+in the uniform supply needed to build one infinite extension. The paper
+credits Fischer and Nordentoft for the finite correction and their
+Shalika suggestion. It explicitly relates the all-ranks identity to
+Graham and Shah. This is an assessment of attribution as written. I did
+no priority search or independent verification of imports.
+
+I assume mathematical correctness provisionally. I found no apparent
+contradiction in the route through the paper. In particular the implication
+from a nonzero projected period is in the needed direction, and the fixed
+correction set is distinguished from its variable assignments. The
+abstract's account of integrality merits clarification below.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-0533d8964278
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Scores use 7 for good specialist writing and 9 for exceptional writing.
+
+| Dimension | /10 | Evidence |
+|-----------+-----+----------|
+| Structure |   8 | The main product is visible on page 1. Two subsidiary theorems precede the explanation. |
+| Proof spine | 9 | The two uses of normalization at the end of §2 predict exactly the next difficulties. |
+| Clarity | 8 | The rank-one calculation illuminates the general transition. The abstract blurs the coefficient issue. |
+| Elegance | 9 | Minimum valuation turns an uncontrolled mass into a unit on a cylinder. |
+| Precision of expression | 8 | The correction quantifiers are excellent. The abstract is less precise about the count. |
+| Surprise and delight | 9 | Substituting X = −Z removes every lower rank modulo ℓ. The brief return to the fifth gives at most four forbidden traces. |
+| Rhythm | 7 | The opening stalls at the counting parameters. The two field arguments then read briskly. |
+| Economy | 8 | The last corollary earns its place with a short two-prime argument. The exact comparison in §3.1 could signal its optional role earlier. |
+
+Protect the opening question and normalization change, the two coordinate
+lines in §3, the bound on the forbidden traces in §4, all of
+=lem:cylinder= and the paragraph following =lem:primary-step=. That
+paragraph resolves the natural objection about fixing a correction before
+knowing the free assignments. Keep the mathematical ending. The
+two reductions at split primes convert the analytic conclusion to
+point stability only for the curve members, with the scope explicit.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-0532c0825641
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+1. *Precision, necessary local revision.* In the abstract, “integral
+   evaluations of a fixed cohomology class” can suggest integer-valued
+   periods, or one class shared by all representations. In
+   =prop:indexed-period= the cycle classes are integral, Ω is complex,
+   and the unweighted pairings belong to a fixed finitely generated
+   additive group. This distinction explains why a clearing scalar can
+   later be a nonunit. Use that fixed-span fact per representation in
+   the abstract's mechanism sentence. Keep the projection and choice of
+   scalar in the body. Avoid claiming an integral structure on Ω.
+2. *Hierarchy, recommended.* On pages 2–3 I had to retain U, w, a and
+   a density defined on page 8 before learning what fails when ℓ changes.
+   Move the short observation about reduction to one and the old nonunit
+   from §1.3 to just after the principal result and local corollary,
+   identifying ℓ there as the prime governing character orders.
+   Reserve the details of the correction and its antecedents for §1.3.
+   Avoid duplicating the argument or implying arbitrary products across
+   distinct order primes.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-05316afeb2a1
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+1. *Abstract, low risk.* “A discriminant lower bound” momentarily sounds
+   like a lower bound on discriminants themselves. Name the number of
+   fields of absolute discriminant at most X as the quantity bounded
+   below and carry over the large-prime restriction on the group.
+2. *§1.1, optional terminology.* “Order prime” becomes transparent from
+   the contrast with conductor primes. In the abstract use the prime
+   dividing the character order, or omit that term until §1.1. Preserve
+   the allowance for powers of that prime.
+3. *§3.1, optional navigation.* Move the closing statement of what the
+   sequel needs to the start of the comparison. This lets a reader go
+   directly to the squarefree-level formula without losing the distinction
+   between exact equality and congruence. Retain the attribution and
+   conversion calculation.
+
+* Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-0530d274a205
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Keep the fifth-power question, the change of normalization, the seed and
+the product theorem with its local corollary. Give the one-prime
+reduction and the obstruction to changing primes there. Then state the
+unrestricted products and counting results, and let the literature
+discussion locate the indexed period and finite correction precisely.
+
+I recommend *minor revision* on literary grounds. The manuscript has
+a memorable central question, a traceable proof and a genuine mathematical
+ending. The coefficient issue and the count deserve a more exact abstract.
+The remaining improvements require at most local moves. No expansion of
+the technical proofs or restructuring of the paper is needed.
+
+* Second pass after recording the cold reading
+:PROPERTIES:
+:ID: org:01a27b13-4fb9-757a-ae2a-052f3bf908c3
+:ADDED: [2026-12-15 Tue 11:59]
+:END:
+
+Compared the frozen article to =notes/C1652/brief.org= and
+=notes/C1652/evidence.org= and read the subsequent README at blob
+=ecbc4a7303ab2c2eb4c9b350b618a458d8d9e9ab=. I used the supplied partial
+exemplar readings only. No venue rule or priority finding is inferred.
+
+The primary and adjacent readers, central question, product theorem,
+memorable local refinement and five steps agree with the brief. I read
+the title as addressed to the intended audience. The single-prime result
+permits independent local choices throughout the eligible set. The mixed
+result permits arbitrary assignments off a finite correction set at each
+step and a dependent choice on that set. The count uses a fixed last
+prime supply. The infinite construction requires a uniform threshold as
+the splitting constraints grow. Those distinctions survived the cold
+reading. The proposed one-paper scope works.
+
+- Correctness-essential explanation is already present in the body. Keep
+  the index in the first period comparison, the exact-support condition,
+  arithmetic Frobenius, and the separate fixed and growing field arguments.
+  The account of Jiang, Sun and Tian in the calibration supports this
+  division of labor. Apply the abstract precision remedy to the README's
+  “Integral evaluations” too. The fixed span concerns *unweighted*
+  component pairings before insertion of varying character values.
+- Audience-essential explanation is the early motivation for correction.
+  The order/support quantifiers are as clear as the Fearnley, Kisilevsky
+  and Kuwata calibration requests. The Fischer and Nordentoft comparison
+  strengthens the case for moving the obstruction ahead of the count.
+  The README's “Which characters work?” already gives this distinction.
+  The README makes the direction of discriminant ordering clearer, though
+  both summaries should explicitly restrict the prescribed groups to the
+  large-prime range.
+- Adjacent readers benefit from the GL₂ example and the two uses of
+  normalization. Unitary and classical centers are translated in both
+  the introduction and §2. The latter repetition is expendable if space
+  is needed. No additional introduction to Shalika theory is warranted.
+- I found no recurring anticipatory defense. The precise relative scope
+  of the Euler identity and the exact conductor condition warrant the
+  space they receive.
+
+The cold recommendation stands. Verify the revised summaries against
+=prop:indexed-period= and =thm:field-count=, then check the opening
+page transition if prose moves. The README build instructions and external
+citations were outside this literary review.

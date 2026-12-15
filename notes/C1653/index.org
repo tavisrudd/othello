@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1653
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1652 and the combined scope after explicit discussion of consolidation.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 11:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 11:59]
+  Note: One 14-page paper at 9d69f9c21 with both cold reviews and local revisions complete. Author review pending before export.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Draft and review odd-symmetric-nonvanishing as one analytic paper
 
 Own notes/C1653, lane state and papers/odd-symmetric-nonvanishing. Assemble one article, build and check PDF and obtain independent cold review and disposition. Local only. No external release.
 
-* TODO Draft and review odd-symmetric-nonvanishing as one analytic paper
+* DONE Draft and review odd-symmetric-nonvanishing as one analytic paper
 :PROPERTIES:
 :ID: org:01a27b09-e06e-74c7-b844-c67a024e87ad
 :ADDED: [2026-12-15 Tue 11:49]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 11:59] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Tavis approved the [[file:../C1652/brief.org][single-paper charter]] on 2026-12-15 after asking whether
@@ -47,3 +56,8 @@ authorizes drafting with this scope, audience and title. Retain the
 [[file:../C1652/evidence.org][claim map]] and [[file:../C1652/checklist.md][checklist]] at 2249c0e59 as the baseline.
 The proof package is at 0f8a2cc3d. Preserve one paper, including both
 finite and infinite applications. No merge with existing articles.
+
+[[file:2026-12-15-report.org][Draft disposition, decisions and validation]] · [[file:checklist.md][checklist]]
+[[file:math.org][Cold mathematical referee]] · [[file:literary.org][cold literary referee]] · [[file:sources.org][source checks]]
+[[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][Revised article]] · 9d69f9c21. Both minor revisions addressed.
+Drafting and review checks complete. Export and author attestation pending.
