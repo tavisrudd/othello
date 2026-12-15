@@ -263,6 +263,42 @@ so the ordinary full projection test would reject the selection. Here
 \(U=\langle e_2^*\rangle\) and the first loss requires rank one on its
 two columns, exactly as supplied by the relation between the copies.
 
+* Adversarial errors with known erasures
+:PROPERTIES:
+:ID: org:01a2790e-d909-7404-add2-4c47286b83bd
+:ADDED: [2026-12-15 Tue 02:35]
+:END:
+
+Each purchase reports the values of the message on a basis of its
+functionals. Keep safe reports intact. Allow up to \(s\) known erasures
+and \(e\) arbitrary errors on disjoint vulnerable purchases, each whole
+report counting once. Exact recovery of the requested values for every
+message and every such corruption is equivalent to surviving
+\(k=2e+s\) vulnerable losses, without a per-repair radius cap.
+Consequently the prescribed-target algorithm gives the same purchase
+bound at this \(k\) when \(2e+s\ge1\).
+
+Indeed failure of the span test means that some difference of messages
+annihilates the surviving columns but is nonzero on \(T\), by linear
+separation. Equivalently two messages with different requested values
+agree on the safe purchases and differ on at most \(2e+s\) vulnerable
+reports. Erase up to \(s\) of their disagreements and split the rest
+into two groups of size at most \(e\). On one group use the first
+message's reports and on the other the second's. Both messages now fit
+the same observation. Conversely any ambiguous observation gives such
+a pair, as all disagreements lie in the erasures and the union of the
+two error sets. A decoder can try every candidate error set and solve
+the remaining equations. The target values of all consistent solutions
+agree under the span test.
+
+This is the classical errors-and-erasures argument applied only to
+message pairs separated by the request. The decoder need not be linear.
+For \(e\ge1\) a single fixed linear decoder correct on every error
+would have to annihilate every vulnerable report separately. Purchase
+optimization here assumes a fixed set of reports and worst-case
+correctness. The randomized two-batch probe bound of
+=projective-block-recovery= has a different quantifier over probes.
+
 * The MDS boundary and Steiner systems
 :PROPERTIES:
 :ID: org:01a2790e-053b-70ad-9188-a34625d867b3
