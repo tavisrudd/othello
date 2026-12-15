@@ -1,0 +1,282 @@
+#+title: C1638 · Adaptive subspace identification, targeted literature comparison
+#+date: 2026-12-15
+
+* Scope and depth
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f3384e8436e7
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Full text reads 0 of 5 works. All five partial, including one by
+indexed passages only. This targeted search complements the separate
+checks of the original projective search and affine blocking inputs.
+The decisive overlap is recorded in row H below. These are private
+comparison rows, with no change to a published claim or verdict.
+
+The target in [[file:extra-tag-table.org][extra-tag-table.org]] is the deterministic,
+error-free search for a t-space \(T\le\mathbb F_q^R\), \(1\le t<R\),
+from adaptive containment tests \(T\le U\). Write \(c=R-t\),
+\(N_i=(q^i-1)/(q-1)\). With a known \(j\)-space of functionals
+restricting injectively to \(T\), the proposed depth is
+\(D_j=c(q^t-1)+N_t-N_j\). The unpromised case is \(j=0\).
+Comparison target read in part, lines 389–488 of the working copy
+SHA-256 028d7924e2681aafcff073998237bf25cb8ae04a8342780bf165fa5a6d39caf7.
+All translations and consequences below are the auditor's inferences.
+
+* Source-by-source ledger
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f3371d2b1c1a
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+PDF hashes identify files in the shared litcache under
+=/tmp/persistent/tavis/lit-search/=. Line references use its extracted
+text. Query numbers below refer to the search record at the end.
+
+** H · exact overlap for the guaranteed line, including the lower bound
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f33633b4cbe1
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Wanhong Huang, Boundary Probes and the Reconstruction of Microscopic
+Relations. Author posting dated 14 December 2026. Partial. Author PDF
+https://huang-wanhong.com/pdfs/huang2026_4t16x_das53.pdf
+cache key 10.17613/4T16X-DAS53, SHA-256
+e18e8e9070c9a5a3ae79afd6ccdc59350e6b5d140d77ca209dc2bb972398af74.
+The title and DOI were matched through the indexed Academia record
+https://www.academia.edu/183964396/Boundary_Probes_and_the_Reconstruction_of_Microscopic_Relations
+(Q36, metadata only). Q33 led to the author page
+https://huang-wanhong.com/2026/12/14/boundary-probes-and-the-reconstruction-of-microscopic-relations/
+whose direct web open failed. Direct HTTP succeeded, including the
+embedded PDF. Used page transcript lines 296–316 and 364–388 for
+navigation and PDF text lines 1–7, 80–99 and 215–276 for comparison.
+
+Definition 1 and Lemma 2, eqs. (1)–(2), specify a deterministic rank
+measurement revealing \(\dim(U\cap H)\) for the relation space
+\(H=C^\perp\). Sections 4.1–4.2 pp. 5–6, eqs. (7)–(9), give the
+forced-miss strategy, the surviving-line hyperplane cover, the affine
+blocking reduction and a polynomial proof. The paragraph immediately
+after (9) explicitly drops the final confirmation for a guaranteed line
+and obtains \(1+(m-1)(q-1)\) at widths at least \(m-1\).
+Allowing zero as well costs one more test in that rank model.
+Taking \(m=R,H=T\), a line gives exactly a containment answer.
+Thus the entire \(j=0,t=1\) result is already there, including the
+matching lower bound. For larger dimensions the paragraph points out
+that an intermediate intersection is possible and leaves general
+recovery open in that analysis. The rank-model distinction is
+substantive, as the bounded extraction below shows.
+
+** Y · exact affine antecedent and proof method
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f335fcd9714f
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Aaram Yun, Generic Hardness of the Multiple Discrete Logarithm Problem.
+EUROCRYPT 2015 version, DOI 10.1007/978-3-662-46803-6_27.
+Partial, directly indexed PDF excerpts from Q20 and Q28, pp. 4, 7,
+10–11, specifically the SHQ problem and worst-case definitions, end of
+the useful-query discussion, §5.2 Theorem 2 opening and conclusion,
+Theorem 3 statement and §5.3 opening.
+https://www.iacr.org/archive/eurocrypt2015/90560113/90560113.pdf
+Also partial, preprint 2014/637, Q25 abstract and Q28 §5.2 p. 9
+opening through elimination of useless queries, indexed at
+https://eprint.iacr.org/2014/637.pdf
+No cached bytes or hash. Cache misses. Direct PDF requests on both
+archive hostnames and the preprint host returned HTTP 403, and direct
+web open failed. The snippets leave a gap in the middle of the proof.
+The theorem statement and concluding product calculation were visible.
+
+A hidden affine point over the prime field is sought using arbitrary
+affine-hyperplane membership tests. Section 5.2 gives the sharp
+worst-case \(n(p-1)\), eliminating forced affirmative questions,
+following negative answers and using a product of translated linear
+factors supported at zero. This includes the affine case \(j=t=1\)
+for prime q when \(n=c\) and the queries test a single linear equation.
+For general \(j=t\), identify a column of t entries with a field element
+of \(\mathbb F_{q^t}\). The predicate \(Az=y\) then tests an affine
+hyperplane with normal over \(\mathbb F_q\) in the larger field.
+The same polynomial mechanism applies. The prime-field statement alone
+does not state the extension-field version or the additional projective
+term \(N_t-N_j\). Arbitrary simultaneous equations can be handled
+on a negative path by retaining one equation violated by the survivor.
+
+** AGM · exact same binary graph family, different bound
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f3344e35d4ce
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Srinivasan Arunachalam, Amin Shiraz Gilani and Nikhil S. Mande,
+Optimal Quantum-Classical Separations for Exact Learning.
+Partial, arXiv:2609.38073v1, PDF stamp 29 September 2026.
+https://arxiv.org/pdf/2609.38073
+Cache key arXiv:2609.38073, SHA-256
+839415bc451ef07b0ffe2792b3a4523bbdc51c1614d1b2bdc9c79b24a1ff7fef.
+Q9 and Q17. Read lines 1–10, 819–847, 888–947 and 2921–2926,
+especially §2.1 definition of \(C_{\ell,m}\) and eqs. (6)–(8).
+
+The question is \(Az=y\) for an unknown binary \(m\times\ell\)
+matrix. In the dual chart \(j=t\), the annihilator is the graph
+of just such a map with \(m=t,\ell=c\), and a point test on the graph
+is a hyperplane test on \(T\). The paper obtains a randomized lower
+bound of order \(\ell 2^m\) by showing that each unforced yes
+increases the dimension of the determined input space. It explicitly
+relates this to Y. Our chart comparison gives the deterministic exact
+depth \(\ell(2^m-1)\) for that class even with subspace containment
+questions on the graph. This is a different performance criterion.
+
+** FHV · exact terminal case via a hidden line in the dual
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f333fcf0f035
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Pierre Fromonot, Mercedes Haiech and Tristan Vaccon, On the Complexity
+of Computing with p-adic Lattices. Partial, arXiv:2610.38535v1,
+28 October 2026. https://arxiv.org/pdf/2610.38535
+Cache key arXiv:2610.38535, SHA-256
+16a766c0dfb7b925588271c899a755dc2eb3a94c82bf694e9363a548c871dc3d.
+Q17. Read lines 1–9, 495–543 and 1058–1065. The proof of Theorem 4.1
+in the case of full commensurability multiplicity counts
+\(K=(p^n-1)/(p-1)\) candidate lines and requires \(K-1\)
+deterministic tests. Each query tests equality with one direction.
+This is the same decision problem as \(j=0,c=1,q=p,R=n\):
+the dual unknown is a line, and a subspace of dimension above one
+cannot be contained in it. The argument there is embedded in a
+norm-oracle lower bound. It gives no intermediate-dimensional
+containment formula in the inspected passage.
+
+** DIKQS · hidden subspace with different responses
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f3328a890951
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Thomas Decker, Gábor Ivanyos, Raghav Kulkarni, Youming Qiao and
+Miklos Santha, An efficient quantum algorithm for finding hidden
+parabolic subgroups in the general linear group. Partial,
+arXiv:1406.6511v2, stamp 3 November 2014, title-page date 11 July
+2021. https://arxiv.org/pdf/1406.6511
+Cache key arXiv:1406.6511, SHA-256
+c2f58f0332f6c749a17ac7aab157f014d5acb6f0f7223f36033106a09ba5439f.
+Q2 and Q15. Read lines 1–31 and 1036–1050, Proposition 12 statement
+and proof opening. The deterministic lower bound concerns subgroup
+coset labels for a subspace stabilizer. Quotients of pairs of
+queried group elements enter the proof. This does not supply a
+containment decision bound by direct substitution.
+
+** Synthesis · scope of the comparison
+:PROPERTIES:
+:ID: org:01a27a39-cf55-753d-a886-4b448f14139e
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+No complete prior derivation of the general \(D_j\) was identified
+in these five partial readings. H gives the guaranteed line, Y the
+prime-field affine comparison and FHV a dual endpoint. The search
+limitations below preclude an unrestricted priority conclusion.
+
+* Bounded extraction from H
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f331c93c806d
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+The surviving question here is the cost at higher dimension and
+with partial coordinate information. The two immediate tests below
+use the end of H §4.2 and the cited projective search problem
+indicated there. Q36–Q41 check nearby terminology and author material.
+No citation graph closure is asserted.
+
+1. Suppose the relation dimension t is known. For hyperplane probes
+   the possible intersection dimensions are exactly t and \(t-1\).
+   Thus the containment theorem transfers with precisely \(D_j\)
+   queries, because its upper strategy uses only hyperplanes. This
+   recovers H's guaranteed line and extends the hyperplane experiment.
+2. Extending this equality to unrestricted rank probes fails. For
+   \(j=0\) the rank model can run the hyperplane strategy on either
+   \(T\) or \(T^\perp\), using widths \(R-1\) or 1 respectively.
+   Indeed
+   \[
+      \dim(U\cap T^\perp)=\dim U-t+\dim(U^\perp\cap T).
+   \]
+   Its cost is therefore at most
+   \[
+     \min\{c(q^t-1)+N_t,\ t(q^c-1)+N_c\}.
+   \]
+   For \(t=R-1\) the responses are equivalent to containment of a
+   hidden line in the orthogonal query space. Row H gives exact cost
+   \(1+(R-1)(q-1)\), strictly below \(N_R-1\) for \(R\ge3\).
+   This leaves the intermediate-dimensional unrestricted rank problem
+   unresolved. No new task or public claim is allocated here.
+
+* Search record and limits
+:PROPERTIES:
+:ID: org:01a27a39-9382-772e-9de3-f3301921b461
+:ADDED: [2026-12-15 Tue 08:02]
+:END:
+
+Web search, 15 December 2026, web.run short results, first ten returned
+cards per query or all if fewer. 368 screened positions in 41 queries
+including repeats. Displayed titles or truncated headers and links,
+with snippets for ambiguous matches. Promoted direct overlaps with
+deterministic finite-subspace identification, exact linear-map
+membership, the geometric oracle or the closest alternative oracle.
+Repeated versions grouped. Remaining keyword hits have no individual
+verdict. The first query had repeated retrievals while setting up
+the display. Counted only the final screen. Additional DOI lookup
+for Y used the exact query below the numbered list, solely to match
+the identifier. The two DOI handles were also checked for resolution.
+
+#+begin_example
+1 [10] "Search Problems in Vector Spaces" Heger subspaces "search" adaptive geometric Patkos Takats vector space q follow-up
+2 [10] "hidden subspace" membership queries query complexity learn hidden vector subspace F_q exact adaptive
+3 [10] "subspace" "membership queries" query complexity linear subspaces over finite field learning vector spaces quantum hidden subgroup search optimal
+4 [10] "Search problems in vector spaces" "adaptive" -site:renyi.hu -site:arxiv.org -site:symmetricfunctions.com search algorithm projective space follows Héger
+5 [10] "hidden subgroup" "membership oracle" classical query complexity subspace over finite field generalized Simon
+6 [10] "subspace" "membership oracle" finite field learning basis black box lower bounds adaptive identifying hidden vector space
+7 [10] "hidden subspace" "membership queries" basis oracle binary linear subspace exact learning subspaces queries membership -quantum -cryptography
+8 [10] "Search problems in vector spaces" q analogue search vector space subspace -Heger -Patkos component separation search combinatorial
+9 [10] "Optimal Quantum-Classical Separations for Exact Learning" "hidden subspace"
+10 [10] "hidden subspace" "deterministic" "exact learning" membership query Boolean concept class subspace problem query complexity
+11 [10] "find" unknown "subspace" questions hyperplane adaptive search finite field mathematical stackexchange hidden subspace linear
+12 [10] "combinatorial search" q-analogue subspaces projective geometries marked subspace Héger separating adaptive search
+13 [10] query complexity subspace identification containment query "hidden subspace" finite fields group testing queries adaptive deterministic
+14 [10] "vector space" "search problems" "Patkós" marked "adaptive" search separating subspaces conjecture q 2024 2025 2026
+15 [10] "An efficient quantum algorithm for finding hidden" subgroup GL subspace arxiv
+16 [10] "hidden subspace" query complexity generalized Simon deterministic "membership" lower bound subspace identification 2026
+17 [10] "hidden subgroup" "membership queries" finite group exact learning classical query complexity find subgroup
+18 [10] "search" finite projective space hyperplane queries determining point search adaptive "subspaces" q analogue -Heger -Takats
+19 [10] "linear codes" learning "membership queries" codewords identify subspace query complexity unknown code
+20 [10] "search-by-hyperplane-queries" query complexity lower bound affine hyperplanes Yun finite fields exact deterministic
+21 [10] "hyperplane queries" "Yun" finding secret vector search finite field problem linear hyperplane queries deterministic exact
+22 [10] "learning" "linear map" queries "Az = y" hidden subspaces deterministic equality Fq query complexity binary
+23 [10] "search problem" "hyperplane queries" finite field affine deterministic computational complexity optimal number q queries hidden vector
+24 [0] "Search-by-Hyperplane-Queries" "Theorem" Yun minimum number "SHP" success probability p
+25 [10] "Yun" "Generic Hardness of the Multiple Discrete Logarithm Problem" eprint filetype:pdf homepage Korea
+26 [10] "searching" "lattice of subspaces" search query complexity finite vector space ordered sets finding marked element containment queries poset
+27 [10] "Héger" "Search Problems in Vector Spaces" subspace lattice separating systems finite geometry 2025 projective geometry code covering cutting blocking set
+28 [6] site:iacr.org "worst-case" "SHQ" "Theorem" "n(p" Yun polynomial proof
+29 [3] site:iacr.org "any worst-case SHQ solver" Yun hyperplanes "proof" lower bound polynomial
+30 [7] "worst-case" "SHQ" hyperplane queries "Yun" lower bound finite fields theorem blocking
+31 [10] "n(p − 1)" "hyperplane queries" Yun worst case hyperplanes grid polynomial proof
+32 [10] "membership" "subspace" "query complexity" identifying t-dimensional subspace finite projective space oracle adaptive exact F_q
+33 [10] "projective space" "hyperplane queries" finite geometry unknown point worst case q linear search blocking sets
+34 [10] "containment queries" hidden subspace finite field combinatorial search unknown subspace queries t-dimensional algorithm adaptive projective space
+35 [10] "hidden subspace" "membership" black box search hidden subspaces learning vector space deterministic lower bound classical oracle F_q unknown linear subspace -quantum
+36 [9] "Boundary Probes and the Reconstruction of Microscopic Relations" Huang doi 4t16x DAS53
+37 [0] site:huang-wanhong.com "affine blocking" "Héger" projective search exact dimension bounds
+38 [10] "reconstruction" "affine blocking" "Patkós" adaptive search projective point relation query 2026
+39 [3] site:huang-wanhong.com "compositional recovery" "repair" helpers linear code extension
+40 [10] "Wanhong Huang" "reconstruction" "subspace" line recovery containment "rank" linear code projective hidden subspaces
+41 [10] "hidden projective point" affine blocking search vector space hyperplanes exact Huang "line" problem
+DOI only: "Yun" "Generic Hardness of the Multiple Discrete Logarithm Problem" DOI Springer 2015 9056
+#+end_example
+
+Q24 and Q37 returned explicit empty result messages. Those messages
+differ from the failed direct opens listed in H and Y. Unread portions,
+passages. Unread portions, unindexed versions and different terminology
+remain open. MathSciNet, zbMATH Open, Google Scholar and citation-graph
+enumeration were NOT COVERED. No negative from a citing set is used.
