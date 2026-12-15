@@ -9,6 +9,8 @@ Two scalar-valued linear forms on a vector space over a field give a
 two-row matrix on an ordered pair of vectors. A nonzero determinant
 certifies independence even when the ambient space has infinite dimension.
 The evaluations of the linear forms are hypotheses.
+Kernel reduction checks the stated minors and the simultaneous vanishing
+test on all 49 replacements of the two distinguished entries modulo seven.
 -/
 
 namespace Sym5FanoSelmer.ResidualPair

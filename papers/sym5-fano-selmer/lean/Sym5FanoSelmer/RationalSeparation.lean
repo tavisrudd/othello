@@ -1,3 +1,4 @@
+import Mathlib.Data.Real.Basic
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
@@ -10,6 +11,9 @@ For a ratio of integers with positive denominator at most D, an open
 interval of radius 1/D about one contains only the value one. The
 application uses rational endpoints of enclosures as exact fractions.
 The existence of these enclosures and the index bound are hypotheses.
+The endpoint calculations use kernel-checked rational arithmetic. The
+real inequalities below propagate the supplied enclosures without
+recomputing the analytic quantities.
 -/
 
 namespace Sym5FanoSelmer.RationalSeparation
@@ -52,5 +56,28 @@ theorem index_eq_of_enclosure (n d : ℤ) (hd : 0 < d) (hb : d ≤ 22_776_299)
   rw [abs_lt]
   norm_num at h₁ h₂ h₃ ⊢
   constructor <;> linarith
+
+/-- Let H be the squared absolute value of the Hecke value and let B be
+the positive reference quantity. If H and B are in the given real
+intervals and H/B equals the ratio of integers n and d, the denominator
+bound forces n = d. The decimal endpoints are written with common
+denominator 10^15. -/
+theorem index_eq_of_real_bounds (n d : ℤ) (hd : 0 < d) (hb : d ≤ 22_776_299)
+    (H B : ℝ) (heq : H / B = (n : ℝ) / d)
+    (hl : 859331516026000 / 10^15 < H) (hu : H < 859331530319000 / 10^15)
+    (bl : 859331523172514 / 10^15 ≤ B) (bu : B ≤ 859331523172515 / 10^15) :
+    n = d := by
+  have hB : 0 < B := by linarith
+  apply index_eq_of_enclosure n d hd hb
+  · have low : ((859331516026000 / 859331523172515 : ℚ) : ℝ) < (((n : ℚ) / d : ℚ) : ℝ) := by
+      push_cast
+      rw [← heq, lt_div_iff₀ hB]
+      linarith
+    exact_mod_cast low
+  · have high : (((n : ℚ) / d : ℚ) : ℝ) < ((859331530319000 / 859331523172514 : ℚ) : ℝ) := by
+      push_cast
+      rw [← heq, div_lt_iff₀ hB]
+      linarith
+    exact_mod_cast high
 
 end Sym5FanoSelmer.RationalSeparation
