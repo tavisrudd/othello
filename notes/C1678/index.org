@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1678
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved C1669 and requested a preliminary literature audit before proceeding.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27bf7-bd32-7700-b04d-05321a4f2aa1
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 16:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1678 — Audit and draft ordered-allocation-tests on identifying allocation tables by prefixes
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27bf7-bd32-7700-b04d-05317a874493
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Audit and draft ordered-allocation-tests on identifying allocation tables by prefixes
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27bf7-bd32-7700-b04d-0530ea201efe
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Own notes/C1678/, papers/ordered-allocation-tests/ and card lifecycle paths.
+Tavis approved the [[file:../C1669/brief.org][C1669 brief]] on 2026-12-15 and requested a preliminary
+literature check before drafting. Preserve the approved binary two-resource
+scope and exact observation model. No release, export or priority claim.
+
+* TODO Audit and draft ordered-allocation-tests on identifying allocation tables by prefixes
+:PROPERTIES:
+:ID: org:01a27bf7-bd32-7700-b04d-052f657fc767
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Check prior results, verify the combined theorem, then draft a standalone
+note if the comparison holds. Retain a literature record, reproducible
+PDF, two independent cold reads and disposition. Stop before publication.
