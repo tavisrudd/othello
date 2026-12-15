@@ -1,0 +1,36 @@
+#+title: paired-division-fields · editorial and mathematical disposition
+#+date: 2026-12-14
+
+* Calibrated pass
+:PROPERTIES:
+:ID: org:01a277f0-c6b6-76cb-8547-185f851fa53d
+:ADDED: [2026-12-14 Mon 21:23]
+:END:
+
+The [[file:cold.org][cold report]] at f69191e02 recommends minor revision. Compared after the read against the [[file:brief.org][approved charter]], the inferred audience, function field, exact simultaneous level, support cutoff, and purpose of the colour calculation match. The reviewer identified the boundary class, the four-mark obstruction and six-path attainment without being told to look for them. This is model review, no human or source-verification claim. The directed checks cited in the brief cover the earlier arguments independently.
+
+* Issue disposition
+:PROPERTIES:
+:ID: org:01a277f0-c6b6-76cb-8547-185e9c78675d
+:ADDED: [2026-12-14 Mon 21:23]
+:END:
+
+All six items accepted and checked at eec922557 by the revising agent.
+- M1. The uncapped tensor-to-action map need not be injective. Section 5.3 now identifies word representatives and points to the multiplication rule in Section 7.1. Every cancellation used in Section 6 starts with a tensor identity. Compact lifts enter only in the chosen small factor.
+- M2. The final characters are relative to the preceding intersection. Added “relative” to the abstract, README, metadata and closing discussion. Theorem thm:joint specifies the base. The first-layer maximality in prop:pair is unchanged.
+- M3. The integer functional on the left of the test must annihilate the signed boundary. Section 5.4 now specifies the signed lift before using equal binary differences. Verified on rendered p. 10 as well as source.
+- L1. Section 7.2 now distinguishes full-support extraction from control of the remaining products, retaining both valuation cases and the proof of eq:outputs.
+- L2. The colour rule sits under the common-field example. Removed repeated joint navigation before the two-star argument. The example of incomparable fields and the comparison paragraphs remain.
+- L3. Section 6.2 explains the role of the second digit before introducing the correcting functional.
+
+Approximate prose count 2494 to 7600 from d69cd079d to eec922557, abstract through last proof or conclusion, expanding TeX inputs, stripping delimited math, equation environments and commands with one argument, counting alphabetic words. The increase is for four new sections proving the two independent cutoffs, the exact support rank, the depth obstruction, and attainment. The pairwise theorem cannot imply the joint result. Retained it with its proof and example. No separate visual companion or computational evidence. The short numerical example on p. 2 applies thm:joint to the 11 subsets of size at least two, ten proper and one full, with final rank four.
+
+* Verification and mystery ledger
+:PROPERTIES:
+:ID: org:01a277f0-c6b6-76cb-8547-185d134a73a8
+:ADDED: [2026-12-14 Mon 21:23]
+:END:
+
+Clean =make update check= passed with byte-identical 19-page PDF at eec922557, no TeX warnings, unresolved references or bad boxes. Nix warned about a future package rename. Checked layout-preserving extraction across all pages and rendered the signed test on p. 10. Existing title, author, AI blocks, citation and license preserved. Process-word scan matched only the protected disclosure. Release and mirror checks belong to the coordinator.
+
+ej and tt after the review. The same boundary tensor accounts both for the one-extra-mark test and for every permitted last diagonal. The exceptional scalar is intrinsic on the subspace where the diagonal belongs to the pair span, by isotropy. Thus the directed connector cycle proves a constraint independent of the chosen numbering. At five marks there are enough points for the two ends of each of six paths to be disjoint, so their contraction supplies exactly the missing direction. The section uses this directly. The remaining mathematical question is the intervening division fields between the two bounds in Section 8, outside the approved scope. No incidental cross-lane result.
