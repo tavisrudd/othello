@@ -159,6 +159,7 @@
 - [2026-12-15 Tue 12:31] [[file:../C1657/index.org][C1657]] — Uniform cyclic log-power gain and rank refinement verified. See notes/C1657/2026-12-15-report.org. No manuscript edits.
 - [2026-12-15 Tue 12:41] [[file:../C1659/index.org][C1659]] — Proposed all-powers common continuation and uniform count with scope cuts in notes/C1659/2026-12-15-report.org. No manuscript changes.
 - [2026-12-15 Tue 13:06] [[file:../C1661/index.org][C1661]] — Revised and checked article 53df34b61. See C1661/2026-12-15-report.org. Awaiting author review, no export.
+- [2026-12-15 Tue 13:15] [[file:../C1664/index.org][C1664]] — Reviewed revisions and verified local v0.1.0 at 09239be. Summary a24f2ce. Publication remains with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

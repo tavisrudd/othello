@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1664
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks for DOI prep and revisions
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 13:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 13:15]
+  Note: Reviewed revisions and verified local v0.1.0 at 09239be. Summary a24f2ce. Publication remains with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,17 @@ Prepare odd-symmetric-nonvanishing for first DOI and verify review revisions
 
 Own notes/C1664, C1659 checklist, papers/odd-symmetric-nonvanishing, its paper identity and export records, index and summary entries, and the corresponding downstream paper and summary changes. Verify revisions, release gate and local tag. No push or deposit.
 
-* TODO Prepare odd-symmetric-nonvanishing for first DOI and verify review revisions
+* DONE Prepare odd-symmetric-nonvanishing for first DOI and verify review revisions
 :PROPERTIES:
 :ID: org:01a27b52-73bf-7563-baed-32f8e8840bed
 :ADDED: [2026-12-15 Tue 13:08]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 13:15] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Use C1661, the approved C1659 brief and the C1661 review dispositions. Record release evidence and local identifiers.
+
+See [[file:2026-12-15-report.org][release record]], [[file:../C1659/brief.org][brief]] and [[file:../C1661/2026-12-15-report.org][review dispositions]].

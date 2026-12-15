@@ -1,0 +1,61 @@
+#+title: odd-symmetric-nonvanishing • First release
+#+date: 2026-12-15
+
+* Release copy
+:PROPERTIES:
+:ID: org:01a27b58-8015-7428-91b5-b0547677c016
+:ADDED: [2026-12-15 Tue 13:15]
+:END:
+
+Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
+
+For any fixed finite family of non-CM elliptic curves over ℚ, one sequence
+of cyclic fields works for all odd symmetric powers. Each Dirichlet twist
+with nonzero central value determines how far along the sequence to start.
+Every finite-order character of the remaining compositum then preserves
+nonvanishing. A discriminant lower bound counts possible first fields for
+finite lists of twists, with a common tail that can depend on the field.
+
+* Editorial record
+:PROPERTIES:
+:ID: org:01a27b58-8015-7428-91b5-b053fa22c468
+:ADDED: [2026-12-15 Tue 13:15]
+:END:
+
+The [[file:../C1659/brief.org][approved scope]] and [[file:../C1661/2026-12-15-report.org][review dispositions]] carry forward.
+Terra checked the revisions at 53df34b61 against both reports, including
+the optional changes. No unresolved referee request. The independent
+source audit is recorded in C1653 and C1659. The manuscript and README
+disclosures match sym5-fano-rigidity. The original protected text is
+unchanged except for the approved citation title. All 14 citation keys
+match the bibliography. No new mathematical or computational claims.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a27b58-8015-7428-91b5-b0524d02f240
+:ADDED: [2026-12-15 Tue 13:15]
+:END:
+
+- Authority 9db644081b100f4821bc967d9d052484798b0158. Export plan and audit
+  found no private references. The 18 tracked files verify against the manifest.
+- Local odd-symmetric-nonvanishing main and lightweight v0.1.0 both point to
+  09239bed8ebb642d750f068be56b8208a6a69f9f.
+- Export content SHA-256 f266b94158eaf908e615f7158c7bff9c5797aed27a5efc0123e1f23f9eeab874.
+- make release-check passed in both roots using an isolated XDG cache
+  after a Nix cache fsync error. The 15-page PDFs compare byte for byte.
+  SHA-256 1beb26b65ea1b39bd3a4a616aab4d0b5d962d66708dc8b49727b4d739a63d8c8.
+- math-papers-summary a24f2ce0b39390d433dc1932aa3eda3cd2473749 matches the
+  three catalogue files. check_summary.py passed with 78 preprints across 9 areas.
+  The rendered Mermaid map has 79 nodes including the solver. Chromium
+  rendered the two-line arithmetic geometry label in a 259 × 78 box.
+
+* Publication
+:PROPERTIES:
+:ID: org:01a27b58-8015-7428-91b5-b051aca36f7a
+:ADDED: [2026-12-15 Tue 13:15]
+:END:
+
+Tavis retains the author attestation, push, release and deposit. Confirm
+the GitHub–Zenodo connection before publishing v0.1.0. Publish the paper
+before the summary so the new links resolve. Once deposited, verify the
+concept DOI, original version DOI and date before adding permanent links.
