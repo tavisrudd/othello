@@ -1,0 +1,134 @@
+#+title: C1677 · Two local tests for the elliptic image and two quadratic lifts
+#+date: 2026-12-15
+
+* The elliptic input without the auxiliary prime 5
+:PROPERTIES:
+:ID: org:01a27c17-8029-7119-a03f-f04cec8462f8
+:ADDED: [2026-12-15 Tue 16:44]
+:END:
+
+Use E, k and F of [[file:assembly.org][the direct proof]].
+Over F, Frobenius at 3 moves every residual elliptic
+line. Indeed 3 ramifies in k and splits in the quadratic
+field of discriminant −11. The residue degree is one.
+The three right hand sides of the given model are 1,2,1
+modulo 3, so \(a_3=-1\). The discriminant of
+\(X^2+X+3\) is −11, a nonsquare modulo 29 by quadratic
+reciprocity since 7 is a nonsquare modulo 11.
+
+At 11 use the split multiplicative calculation in
+[[file:../C1554/analytic-inputs.org][the local audit]]. The Tate parameter has valuation
+three over the rationals and six over F. Thus the
+29-adic inertia image in a Tate basis contains the
+whole upper elementary group over \(\mathbf Z_{29}\),
+since valuation six is a unit. Conjugate by the Frobenius
+at 3 just chosen. The two primitive fixed lines reduce to
+distinct lines, so form a basis. In that basis the
+conjugated group is the whole opposite elementary group.
+These generate SL₂ over the DVR by elementary operations.
+The cyclotomic determinant has full image since the
+29-power cyclotomic extension is totally ramified at 29
+and F unramified. This proves the full elliptic image
+over F, hence over each smaller field. In particular the
+residual fifth symmetric power is absolutely irreducible,
+as also seen by separating the six diagonal weights
+and applying upper and lower translations of degree five.
+No CM is possible, also by multiplicative reduction.
+
+* Cuspidality before any local assertion at 11 after lifting
+:PROPERTIES:
+:ID: org:01a27c17-8029-7119-a03f-f04b559aaf35
+:ADDED: [2026-12-15 Tue 16:44]
+:END:
+
+Use modularity, local compatibility and
+[[https://arxiv.org/abs/2009.07180][Newton–Thorne II, Theorem A]] with the definition in §1.
+The unitary symmetric fifth Π over the rationals is
+cuspidal, including for the supercuspidal input at 2.
+At every place its parameter is the symmetric fifth
+of the elliptic one in unitary normalization. We use
+the rational analytic inputs of =sym5-fano-selmer= §6
+and the linked local audit. Π is self-dual with trivial
+central character.
+
+Apply [[https://www.claymath.org/library/cw/arthur/pdf/30.pdf#page=218][Arthur–Clozel, Chapter III Theorems 4.2(a) and 5.1]]
+successively to \(\mathbf Q\subset k\subset F\).
+At each stage exclude invariance by the nontrivial
+quadratic twist as follows. Choose an element of the
+absolute group of the source field in the nontrivial
+coset of this extension, acting trivially on E[29].
+This is possible by the full residual image over F.
+Use Chebotarev to obtain a good place with these data,
+outside all omissions from weak lifting. The unnormalized
+fifth symmetric trace is 6 modulo 29. At the second
+stage the first weak lift already has these same roots,
+with the residue degree power, by III (1.1). The unitary
+trace is a nonzero scalar times that trace and is nonzero.
+The quadratic twist reverses its sign, a contradiction
+to twist invariance. Thus 4.2(a) gives a single cusp
+at both stages. This argument uses no comparison of
+monodromy at a bad prime in the base change step.
+
+Strong lifting gives the desired factors *everywhere*
+outside 2,3,11. At split places use the diagonal lift.
+At other unramified places use Chapter I Theorem 6.2
+and its tempered induction argument on pp. 52–53.
+The source is an unramified unitary principal series,
+so pullback of its inducing characters by norm gives
+the unramified lift. At infinity use Chapter I §7,
+restriction on Weil parameters. Thus the doubled
+arguments at each complex place are \(5,3,1,-1,-3,-5\).
+Conjugate self-duality follows already at the good
+places by uniqueness. In particular \(\Pi_0\), the
+result over F, is regular algebraic conjugate self-dual
+cuspidal. For temperedness at *all* places use
+[[https://arxiv.org/pdf/2108.06998v1][LTXZZ on deformation, Proposition 2.3.3(1)]].
+Its 29-adic representation normalized by
+\(|\det|^{-5/2}\) is \(\mathrm{Sym}^5 H^1(E)\)
+by comparison at almost all places, Chebotarev,
+semisimplicity and the preceding image proof.
+
+* Only the good Euler identity is needed
+:PROPERTIES:
+:ID: org:01a27c17-8029-7119-a03f-f04a4f406bf1
+:ADDED: [2026-12-15 Tue 16:44]
+:END:
+
+Outside 2,3,11 at a rational prime P every unitary root
+β contributes the local factors on the left of
+\[
+   \prod_{w\mid P}(1-\beta^{f_w}X^{f_w})
+       =\prod_{\chi\in\widehat{\operatorname{Gal}(F/\mathbf Q)}}
+                           (1-\chi(P)\beta X).
+\]
+This is the characteristic polynomial identity for the
+regular permutation action of Frobenius, with orbit lengths
+the residue degrees. Take \(X=P^{-s}\), multiply and
+continue. Every omitted local factor is regular and
+nonzero at \(1/2\) by temperedness, both over F and on
+the rational side including the twists. Therefore the
+order at \(1/2\) over F is the sum of the four rational
+orders at 3 in motivic normalization. This suffices even
+if one avoids any assertion about equality of the bad
+Euler factors under lifting.
+
+* Source checks
+:PROPERTIES:
+:ID: org:01a27c17-8029-7119-a03f-f049ae60b562
+:ADDED: [2026-12-15 Tue 16:44]
+:END:
+
+Partial statement and normalization reads in the shared cache.
+No new numerical evidence.
+
+- Newton–Thorne II, arXiv:2009.07180, opening of §1,
+  Theorem A and Corollary B, extracted lines 22–57.
+  SHA-256 0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf.
+- Arthur–Clozel, Simple algebras, base change, and the advanced
+  theory of the trace formula, Clay scan, cache
+  web:arthur-clozel-base-change, I 6.1–2, 6.8, §7, III
+  Definitions 1.1–2, Theorem 4.2(a), Theorem 5.1.
+  SHA-256 3033d863634f5a1e8c26e48ba5b5ec9d8f95fb411b2a6d21c1580db80bc01737.
+- LTXZZ on deformation, arXiv:2108.06998 v1, Proposition
+  2.3.3(1)–(2), extracted lines 410–428.
+  SHA-256 fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
