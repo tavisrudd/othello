@@ -535,3 +535,12 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Was I looking for this?** No. The question concerned monodromy on overlapping sets of marks.
 **Observed.** The authors identify the gap between intersections of images and images of intersections. Deleting two strands suggests testing a single meridian's normal closure at the next layer.
 **Evidence.** Reasoned. **Status.** Graduated -> C1578, notes/C1578/2026-12-14-graph.org.
+
+### 2026-12-15 — The exterior block at a collision can be identified by its pairing
+
+**Provenance.** C1639, notes/C1639/five/report.org, “Recovering the unramified summand by cup product”, and notes/C1639/upper.org, “Collision at five”. Compare notes/C1416/intake/followup/FOLLOWUP.md §4 and notes/C1416/bundle/README.md, reconstruction at 5.
+**Was I looking for this?** No. I was determining the symmetric fifth constant-field rank and primitive norm.
+**Observed.** In the original symmetric seventh family the same purity transfer and specialization pairing should identify the seven-dimensional unramified summand with the limiting twist by t, including Frobenius. The other block has length seven and negative inertia eigenvalue. Its endpoint after finite extension has nonzero weight after normalization.
+**Why it may matter.** This supplies a candidate for the arithmetic comparison left open in the earlier packet. Combined with that packet's limiting polynomial it bounds the actual finite-orbit subspace by one. It does not produce a cycle or change the earlier decision on a seed campaign.
+**Evidence.** Reasoned from the odd-exponent proof. The private cold review focused on the fifth.
+**Status.** Open lead.
