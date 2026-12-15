@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1642
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Private research plan requested by Tavis after C1638. Generalize the two recovery papers to composition under shared resource limits.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27a94-0c59-7283-97ef-232d17e4eaea
+:ADDED: [2026-12-15 Tue 09:40]
+:END:
+#+title: C1642 — Determine the smallest reusable summaries for finite resource allocation
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27a94-0c59-7283-97ef-232cc5c21497
+:ADDED: [2026-12-15 Tue 09:40]
+:END:
+
+Private follow-up to [[file:../C1638/index.org][C1638]]. Which distinctions can a downstream allocation
+actually observe, and which ones can a later edit expose? Read
+[[file:plan.org][the plan and four controls]]. No prerequisite on the independent private
+Ergodis allocation study.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27a94-0c59-7283-97ef-232bab3475ba
+:ADDED: [2026-12-15 Tue 09:40]
+:END:
+
+Own notes/C1642/ and card lifecycle paths only. Deliver an explicit
+invariant, separating tests and size bounds for a specified class or a
+documented obstruction. Audit priority before any novelty verdict.
+No manuscript, implementation, release or external correspondence.
+
+* TODO Determine the smallest reusable summaries for finite resource allocation
+:PROPERTIES:
+:ID: org:01a27a94-0c59-7283-97ef-232a3109997d
+:ADDED: [2026-12-15 Tue 09:40]
+:END:
+
+Start with the pooled-budget counterexample and the equal-witness
+withdrawal example. Fix the permitted catalogue in part B before
+searching for a smaller invariant. Record the exact stopping decision
+from the plan and the implications for local updates.

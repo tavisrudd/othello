@@ -1,0 +1,172 @@
+#+title: What must an allocation component remember?
+#+date: 2026-12-15
+
+* First decision
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acdaa23baf92
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Find the weakest observable that permits an exact local update.
+Start with one service choosing between fulfilment routes under shared
+capacities. Can it replace its internal options with a smaller table while
+preserving every downstream decision? Can that table also process the next
+edit? Keep a static answer, an update rule and a bound on their sizes
+as three separate objectives. All claims below are planned tests or
+elementary controls. No claim of priority.
+
+* Controls to settle before generalizing
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd9374bba68
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Use finite families, at most one option per family, an explicit skip,
+nonnegative integer loads and additive integer scores compared
+lexicographically. Specify when skip is disallowed. An empty feasible
+set has a separate status. Preserve the original order of families and
+options. Define the treatment of ties in load and witness before testing.
+
+1. A single shared resource, no further coupling. Write V(b) for the best
+   score at load at most b. For two disjoint components maximize
+   V(i) + W(b-i) over 0 through b. Empty attachment and arbitrary budget
+   read the whole table. Thus identical all-budget values cannot be
+   separated by any such additive attachment. Feasibility alone can be
+   constant when skip is free. Check mandatory service separately.
+2. A forgotten resource. One job has a route of load (1,0) worth 1.
+   Give its twin the additional alternative (0,1) worth 1. Both have
+   the same value for every pooled budget. At capacity (1,1) attach
+   a job worth 2 needing (1,0). With skips the totals are 2 and 3.
+   This tests pooling. Full vector budgets already expose the difference.
+3. A forgotten choice. One family offers two load-one routes worth 2
+   and 1. Lower the second score to 0. All current values and selected
+   optima agree, including the ordered witness. Remove the first route
+   from both. The values at budget one now differ. A static equality
+   test can stop propagation only if local source state is kept current.
+4. A changed choice. Interchange the two scores instead. Values agree
+   everywhere and the revealed option changes. Require separate outputs
+   for feasibility, best score, score with used load, one prescribed
+   optimum and the set of all optimal supports. Distinguish the ability
+   to reconstruct some optimum from equality of visible option identifiers.
+
+* Mathematical programme
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd8031bfdfe
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+** A. Specify the contexts before minimizing
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd72eea7b2f
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Begin with disjoint private choices and a finite set of shared boundary
+states. A table records feasible loads and scores by boundary state.
+Combine by matching shared states, adding loads and scores and maximizing
+over internal choices. Only charge a shared resource once, with ownership
+declared. Fix the legal attachment grammar, typed interfaces, permitted
+budgets and observations. Check closure under nesting, identity, renaming
+and composition. Include nonempty mandatory requests. Set a finite horizon
+for loads and bound score ranges when counting states.
+
+For each observation, define agreement in every legal surrounding expression.
+Seek an explicit computable invariant and a separating attachment from any
+failed equality. The definition as a quotient is only the starting point.
+Prove that substituting either representative into either slot is sound.
+A successful table has both a composition operation and an effective
+realizability criterion for the outside tests it uses.
+
+** B. Highest priority case
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd67ece0c0e
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Start with two resources, a fixed total vector B and a specified catalogue
+of outside jobs with bounded multiplicities. An outside choice of load d
+leaves residual budget B-d. Compare three regimes in order.
+
+- Forced outside jobs can read individual attainable residuals directly.
+- Optional jobs with tunable reward may simulate a forced choice when a
+  finite score bound and feasibility permit it. Count the required reward
+  range and number of jobs. Include ties and infeasible choices.
+- With fixed rewards and limited multiplicities some residuals may never
+  affect any observable maximum. Characterize this masking and determine
+  whether the smallest separating attachment can be bounded in terms of
+  the interface alone. Allow repeated attachment only up to the announced
+  catalogue limits. Track remaining permissions under nesting.
+
+First target a necessary and sufficient test for the third regime that
+avoids enumerating every outside instance. Test one boundary state first,
+then two with restricted compatibility. Measure the smallest number of
+jobs separating two components against the smallest *family* of tests that
+distinguishes all components. Give lower examples for both or explain
+why only one problem admits a sharp bound.
+
+** C. Which edits preserve the quotient?
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd513f7e994
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Start with single-family price changes, withdrawal and reinstatement by
+stable label. Compare equality after every common legal sequence with
+equality under static attachments. Include edit availability and refused
+edits among the observations. For bounded input alphabets use finite
+partition refinement as a reference. Seek a characterization avoiding
+history enumeration. Separate retaining the actual source below an
+unchanged interface from updating the interface alone. Test whether
+arbitrary withdrawals expose every individually selectable option,
+then restrict edits to group changes or common shifts. Report which
+coarsenings survive, with exact counterexamples to the others.
+
+** D. Charge for the representation
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd4bad0cca3
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Do not equate fewer equivalence classes with fewer bytes. Fix input bits,
+boundary width, number of independent families, load range, permitted
+queries, update work and witness output size. Compare a dense table, an
+explicit Pareto frontier, and a factored representation with shared
+subexpressions. Charge indices, source state and witness reconstruction.
+As a calibration use binary independent choices of weight and value
+1, 2, 4, ..., 2^(n-1). All subset totals are distinct tradeoffs.
+The source is short and V(b) is just the capped budget for integer b.
+This easy example cannot establish efficient updates for arbitrary edits.
+Seek a class closed under stated edits with a size and work bound.
+For a limitation, count distinguishable staircases realizable with
+specified input size and allowed probes. Distinguish output-sensitive
+costs from preprocessing. Stop if only a change of encoding remains.
+
+* Prior work and comparison gate
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd3ff2c5c97
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+- [[file:../2026-07-17-c246-contextual-minimality.md][C246]] already identifies interchangeable components by effective
+  responses on realizable inputs. Its masked one-dimensional example
+  is the control for B. [[file:../2026-07-16-c233-terminal-closure-transfer.md][C233]] treats weighted terminal composition.
+- [[file:../../papers/compositional-recovery/README.md][compositional-recovery]] supplies labelled costs, witness reconstruction,
+  bounded tests and the distinction between using and needing a helper.
+  [[file:../../papers/repair-prices/contexts.tex][repair-prices]] fixes one boundary identification across experiments.
+  Compare its full intersection data, prices and labelled choices.
+  Spell out the reduction and hypotheses before calling either result
+  a corollary. A linear span condition need not be a single capacity.
+- Follow [[file:../priority-judo.org][priority judo]] and [[file:../literature-audit-conventions.md][the audit conventions]] before judging novelty.
+  Compare weighted automata and residual equivalence, finite-state
+  dynamic programming on boundaries, semiring valuation and elimination,
+  exact Pareto representations, multiple-choice knapsack, preference
+  and provenance queries, incremental view maintenance and dynamic
+  sufficient statistics. Map hypotheses and recover the nearest theorem
+  as a specialization if possible. Use primary sources. No novelty
+  judgment is requested during planning.
+
+* Decision and handoff
+:PROPERTIES:
+:ID: org:01a27a95-e325-7465-bbf6-acd2200ca828
+:ADDED: [2026-12-15 Tue 09:42]
+:END:
+Deliver a private theorem matrix with observer, attachment grammar,
+edit alphabet, invariant, separating example, size measure, update cost
+and prior result. The first checkpoint is a proof or minimal obstruction
+for B with an explicit statement of what C adds. If existing results
+settle the target, follow the bounded extraction convention. If only
+the controls survive, retain the examples and close without a manuscript.
+Do not infer commercial value from a state count. The private engineering
+comparison can proceed independently using controls 1–4.
