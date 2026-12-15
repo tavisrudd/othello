@@ -34,7 +34,7 @@ Cycle powers and periodic Turán constants — prove, compare and prepare the tw
 :ADDED: [2026-12-14 Mon 20:57]
 :END:
 
-Private work in notes/C1627. Verify both exponents, constants, prior attribution and finite sampling before preparing a graph-theory manuscript. Keep quantum material in [[file:../C1624/index.org][C1624]].
+Prepare papers/cycle-power-cusps and review under this card. Verify both exponents, constants, prior attribution and finite sampling before preparing a graph-theory manuscript. Keep quantum material in [[file:../C1624/index.org][C1624]].
 
 * STARTED Cycle powers and periodic Turán constants — prove, compare and prepare the two-sided rational cusp theorem
 :PROPERTIES:

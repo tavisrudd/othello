@@ -1,13 +1,14 @@
-#+title: Proposed editorial charter · Rational cusps of Lovász theta for powers of cycles
+#+title: Editorial charter · Rational cusps of Lovász theta for powers of cycles
 #+date: 2026-12-14
 
+Tavis authorized implementation and review of the hour’s upgrades on 2026-12-14, including the separate graph paper. Author Tavis Rudd. Baseline d69cd079d. Publication remains with Tavis.
 * Decision and audience
 :PROPERTIES:
 :ID: org:01a277d9-f81a-73d6-bb83-68610d56570b
 :ADDED: [2026-12-14 Mon 20:58]
 :END:
 
-Proposed for Tavis, based on 023ab77d2. Proposed alias =cycle-power-cusps=. The primary audience is graph theorists studying theta, graph homomorphisms and the asymptotic spectrum. The equivalent periodic Turán question gives harmonic analysts a second entry. Aim at a strong combinatorics journal with room for the analytic proof, pending outside judgment about significance. This has a separate central question, proof and audience from =transversal-leakage-cost=. Keep the shared grid attribution in both. Use one paper for the graph and Turán conclusions.
+Approved for drafting and review, based on 023ab77d2. Manuscript alias =cycle-power-cusps=. The primary audience is graph theorists studying theta, graph homomorphisms and the asymptotic spectrum. The equivalent periodic Turán question gives harmonic analysts a second entry. Aim at a strong combinatorics journal with room for the analytic proof, pending outside judgment about significance. This has a separate central question, proof and audience from =transversal-leakage-cost=. Keep the shared grid attribution in both. Use one paper for the graph and Turán conclusions.
 
 * Editorial promise
 :PROPERTIES:
@@ -59,3 +60,5 @@ The main identity was reconstructed in [[file:../C1624/rational-check.org][one d
 :END:
 
 The denominator governs the period of the base polynomial. The numerator governs the one unpaired shift. That explains the asymmetric local exponents. Two genuine open directions remain here, uniformity as the base rational varies and the regularity of the limiting function at irrational arguments. A change of the argument to other spectral points would require a substitute for the exact product formula.
+
+No previous PDF. Principal label thm:cusp. Calibration and read depths in [[file:../C1624/theta-lit.org][source register]] and [[file:../C1624/rational-second.org][formula check]]. Follow BPT Theorem 1.2 in spelling out the complement before the formula, DBBZ Remark 3.11 for the left-limit question and the distinction from capacity, and II10 Theorems 1–2 for support and normalization. Example 5/2. Keep the uniform arithmetic law separate from the local proof.

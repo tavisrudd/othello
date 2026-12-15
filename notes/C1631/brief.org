@@ -1,7 +1,8 @@
-#+title: transvection-paths · proposed revision
+#+title: transvection-paths · revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1625/index.org][C1625]]. The released version and the private extensions have different evidence dates.
+Tavis authorized implementation and review of the hour’s upgrades on 2026-12-14, including the separate graph paper. Author Tavis Rudd. Baseline d69cd079d. Publication remains with Tavis.
+Approved editorial scope from [[file:../C1625/index.org][C1625]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
