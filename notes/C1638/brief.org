@@ -86,3 +86,27 @@ external directions. Varying their number reaches the bound in the
 rank reduction argument. Keep the inverse classification and decoding
 questions with the private extensions. No new calculation or change of
 audience, evidence standard or publication authority.
+
+* Updated companion proposal after the inverse results
+:PROPERTIES:
+:ID: org:01a27930-2ef6-7570-b388-7592c89f142f
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+Provisional title, What can repair prices reconstruct? Owner Tavis Rudd.
+Private C1638, no new paper alias or release authority assumed.
+Coding theorists first, finite geometers second. Open with the two
+experiments on the same cubic target plane in compositional-recovery
+A.5 and ask what information a whole table of answers contains.
+Lead with probes.org P3 and P4. Choose external coordinates summing
+to zero. Deleting one loses no joint rank. Equality in the helper
+count forces a common line. Reading out its multiplier recovers the
+relative location of target and column set. The hard point is eliminating
+a partial local repair at equality. State the stabilizer limit and the
+observable local incidence before the more general comparison costs.
+Next change the observation explicitly to pivotal probabilities for
+individual coordinate failures. G1–G3 and distance.org show what survives
+this change and how much noise is allowed. Retain the finite verification
+boundary of q13-passant-code. G5 is an optional short recognition example.
+Keep G6, robust.org and literature priority questions outside the central
+argument unless Tavis chooses otherwise. No effective arithmetic claim.
+This proposed split and the companion charter remain pending.

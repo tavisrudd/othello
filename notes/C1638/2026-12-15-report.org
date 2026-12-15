@@ -1,0 +1,164 @@
+#+title: C1638 · Extensions of compositional-recovery · 15 December 2026
+
+* Decision for the person extending the paper
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f7c942e994
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+Use d05f4a72d, local mirror v0.9.0. The two thresholds, exact finite
+comparison and sharp dual dimension now belong to compositional-recovery.
+The most coherent separate question is what an observer can infer from
+numerical answers. Begin with [[file:records.pdf][the collected proof records]], P3 on page 5
+and P4 immediately afterwards. The full sources are [[file:probes.org][probes]], [[file:geometry.org][geometry]],
+[[file:distance.org][distance]] and [[file:robust.org][purchases]]. These are private working materials.
+The independent extension was mentioned by Tavis. Its scope and author
+were not identified here. No assumption of nonoverlap or external priority.
+
+* Results that now live in the paper
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f62d04d64c
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+- Sections on confinement and minimal supports. Reuse the existing
+  labelled optimizer on local columns annihilated by a functional
+  detecting a target vector. The minimum is exactly the first external
+  minimal repair. It decides transfer for arbitrary laws and all capacity
+  vectors. This distinction can persist even with the full outer space.
+- Free target normalization reduces to a single helper residual. The
+  MDS ceiling uses the actual target rank. The simplex count reduces
+  to one Gaussian sum. These results retain the hypotheses in the paper.
+- Appendix A. One recoverable target coordinate needs only two-block
+  comparisons. A.4 gives finite exact tests even when operational costs
+  have no uniform bound. A.5 shows for each t≥2 that a comparison may
+  require dual dimension t, even if shorter ranks can be tested at every
+  length. At radius t+1 the same family requires length t+2. Thus both
+  bounded-test limits are attained together. At t=2 the extended family
+  meets the rank reduction cost bound. That last claim is about cost,
+  not the minimum distinguishing length.
+
+See [[file:review.org][review and checks]] for local hashes and review scope and [[file:brief.org][the brief]]
+for decisions. The last revision changed the existing example in place.
+The calculation is by proof. No new numerical experiment, Lean build,
+publication, deposit, remote synchronization or attestation change.
+
+* Cross-paper map and precise inputs
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f514fcd1ba
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+- =compositional-recovery= → P1–P5. Rank-one comparisons see projective
+  directions and minima of residual costs on multiplier orbits. Long
+  probes reconstruct those data adaptively. At degree three the presence
+  of a local point in the target plane decides whether this is complete.
+  Without one, four-block tests recover the orientation that line tests
+  can lose. In general a single external relation gives the first-price
+  criterion for any t. These are experiments on a fixed leaf boundary.
+- =q13-passant-code= → G1–G4 and distance.org. Radius-11 pivotal
+  probabilities at 1/4 with the stated accuracy recover pair counts.
+  Even their parity identifies a hidden union of blocks when outer
+  dual distance is at least 13. At distance 12 the equality-to-eight
+  bit tolerates up to seven transversal supports per block pair. This
+  is distinct from correcting arbitrary errors on the clean parity
+  signature. Shortenings of the binary image and the field action give
+  distance at least 32 there. An explicit transposition costs 56.
+- =continuation-graph-rigidity= and =clebsch-rigidity= → G5.
+  Installing a cost-three direction and asking which other directions
+  now cost two reads the continuation graph. Abstract recognition and
+  the embedded conic condition have different input requirements.
+- =projective-nine-signs= → G6. Append a binary target to a column
+  list. The least detector genus is the cheaper of the scalar repair
+  cost and the old dependency distance minus one. In particular each
+  clean conic block gives 364 marked genus-eleven witnesses. Section
+  2.9.4 of =notes/recent-advances-in-math.org= suggests a separate
+  conditional effective argument. No circulating proof claim is assumed,
+  no exceptional set computed and no assertion of distinct unmarked curves.
+- =surviving-multiple-losses= → robust.org. Buying vulnerable individual
+  helpers before losses delays operational escape by at least one per
+  additional tolerated loss, sharply. For a prescribed target, survivor
+  ranks need not be fixed. The algorithm uses a quotient and costs the
+  additional exponent min{rt,(r−t)²} in its stated model. The matching
+  obstruction is for keeping actual prefix witnesses only.
+- =high_weight_grs_cosets=, =arcs_complete_outside_conic= and
+  =clebsch-rigidity= → robust.org. At exactly r+k MDS purchases the
+  smaller cap gives a Steiner test under the minimum-support hypothesis.
+  It extends to simultaneous targets via common zero rows. The degree
+  k+1 evaluation family is classified, including the next coefficient.
+  The plane-arc version counts disjoint secants through the target.
+
+* Reading and overlap check
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f460fe5d85
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+Read the full compositional-recovery source and sections, the requested
+five-file papers/summary collection (Sol), the complete results snapshot
+(Terra) and the recent advances note. In the snapshot distinguish the
+historical examples at 2780–84 and the gauge warning at 3290–97 from
+claims in the current paper. A scalar cost is a syndrome weight. Raw
+coefficient values do not establish a bandwidth result.
+
+Direct prior card mentions were C1223, C1237, C1248, C1401, C1535 and
+C1539. C1223/report--compositional-recovery.org, mathematical upgrades
+from line 68, already proposes the separating functional and several
+rank and counting improvements. C1237 applied a narrower correction.
+C1248 and C1401 concern summaries and tools. C1535 and C1539 address
+interventions and a fixed outage. Here a price test varies the outer dual,
+and a pivotal test averages over the other helpers. Neither observes an
+actual failed-helper cause in a single given outage.
+
+Also checked the relevant supporting files under C1249, C1414, C1415,
+C1429, C1469, C1473, C1474 and C1601, and the C1608 boundary. In
+particular unrestricted port reliability already has classical
+antecedents. Keep the size cap and the damaged-pair observation explicit.
+No claim of transfer to quantum operator recovery or of novelty by absence.
+
+* Rebuilding the private reading copy
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f33a764aaa
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+The four Org sources are authoritative. From the repository root with
+Pandoc 3.7.0.2 and Python 3 available, run the following. The second
+directory replay produced identical TeX and PDF. The 27-page PDF was
+checked for warnings, overflow and missing glyphs, with rendered sheets
+inspected. SHA-256 0bf3a1ac06729828976d2e44476306c45267f63eedca96ba729292c8be4718ed.
+
+#+begin_src sh
+export OUT="$HOME/.cache/othello/C1638/rebuild"
+python3 notes/C1638/reading-copy.py "$OUT"
+(cd papers/compositional-recovery && nix develop .#manuscript --command bash -c '
+  export SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1
+  cd "$OUT" && latexmk -xelatex -interaction=nonstopmode -halt-on-error records.tex')
+cmp notes/C1638/records.pdf "$OUT/records.pdf"
+#+end_src
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27930-2f12-74b6-82cf-02f28bbf0372
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+After the paper and proof-record gates the ej + tt pass asked which
+ambiguities are real, and what happens if the observer controls the
+external coefficients. This led to the last P4 test.
+
+- Settled. The all-rank dimension requirement is real. At equality a
+  deletion leaves independent coefficient functionals, forcing the
+  same rank over the extension. A.5 is the obstruction.
+- Settled in part. Subfield symmetry initially hides directions.
+  Varying the multipliers reveals containment patterns. Groups of
+  size at most t+1 and orbits with a single available point are resolved.
+  For larger groups a single omission can evade every such first-price
+  pattern. P2 still sees cardinality. To resolve the general case compare
+  equal-size sets with identical orbit data under unrestricted prices.
+- Open. Between 32 and 56 changed parity pairs. A better permutation
+  must move at least 26 labels even after composing with automorphisms.
+  A proof ruling those out or an explicit closer pair would advance
+  the bound. The current guarantee is 2e+s<32, without an efficient
+  decoder. The eight-support collision disproves a clean-bit shortcut
+  only. Recoverability from the contaminated graph is separate.
+- Open. Robust purchase compression by implicit states could bypass
+  the explicit-prefix obstruction. General MDS cosets beyond the
+  degree k+1 family need an independent argument.
+- Reviewed the lane discovery track. All these deductions answer the
+  requested search directly. No incidental entry or new allocation.
+  The next gate is Tavis's companion charter and split decision.

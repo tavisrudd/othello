@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1638
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 02:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-15 Tue 03:12]
+  Note: Article verified at d05f4a72d, 27-page private proof records ready. Waiting for Tavis on companion manuscript scope and split.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -47,3 +51,18 @@ record cross-paper provenance and prepare an editorial decision for Tavis.
 :END:
 
 Deliver proofs and scope limits for a separate working note. DOI reserved to Tavis.
+
+* Research handoff
+:PROPERTIES:
+:ID: org:01a27930-2eea-7732-998d-ed794e63949a
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+[[file:2026-12-15-report.org][Dated report and mystery ledger]] · [[file:records.pdf][27-page private reading copy]]
+· [[file:probes.org][numerical tests]] · [[file:geometry.org][pair and geometric observations]]
+· [[file:distance.org][error correction]] · [[file:robust.org][purchase before failure]].
+
+The same-audience article revision is complete at d05f4a72d with local
+mirror v0.9.0. See [[file:brief.org][charter decisions]] and [[file:review.org][review and provenance]].
+The separate manuscript awaits Tavis's scope decision. The proposed
+focus is reconstruction by outer tests and pivotal probabilities.
+Keep robust purchase proofs available separately. No public release.

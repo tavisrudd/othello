@@ -159,3 +159,29 @@ Inspected the appendix and references. Protected tails match 02515a3c9.
 The two summary descriptions still hold. No change to the abstract,
 visual guide or verification boundary. No claim about minimum length
 in general beyond the separating family.
+
+Plan and audit at d05f4a72d had no findings. Clean local mirror
+0879393 tagged v0.9.0, make check passed, 70 tracked files verified.
+All 67 distribution files agree byte for byte with the authority and
+their manifest hashes. Content SHA-256
+b15322a581606ae8664a75c2aefd90ba38ea2cd6c613fb692b3d16f8db7a1c06.
+PDF SHA-256
+cf7df706b6c4e63dcfee3a3f77f80c4a2ae500332ad5df9aa62928440e071743.
+This is the final local paper version for this session. No push or deposit.
+
+* Private research records
+:PROPERTIES:
+:ID: org:01a27930-2f05-73eb-a0b9-e68ec7519e70
+:ADDED: [2026-12-15 Tue 03:12]
+:END:
+Sol reviewed P1–P4 including the path argument and arbitrary ranks up to
+the unscaled circuit test. The final unequal-multiplier refinement is a
+direct deduction by the primary session. Terra checked the geometric
+arguments and the original shortening proof, then strengthened the bounds.
+The primary session checked the operator rows, punctured conic argument,
+shortening inequalities and change-of-signature cases. Sol checked the
+prescribed-target algorithm and the purchase and design arguments.
+The final common-zero-row and degree k+1 deductions are by the primary
+session. The directed checks are not a cold review of a separate paper.
+The reading copy combines internal proof records. Before first release
+obtain the separate charter decision and a fresh journal-style cold read.
