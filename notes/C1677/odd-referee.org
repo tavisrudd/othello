@@ -1,0 +1,200 @@
+#+title: C1677 · Astra · Cold referee report on odd occurrence and invariance
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02fe1518f0e1
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+The argument under review at =1cf6d1b21= detects a residual
+representation of the doubled unitary group, obtains a coherent
+Hermitian six-space, and uses its determinant to separate the middle
+Hodge type from the other types throughout one finite isotype. The
+Galois argument then promotes one locally fixed vector to invariance
+of the entire projected space, including any extensions.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02fd0942c20a
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+The useful feature is the limited local information required of the
+residue. One full-rank Fourier coefficient supplies coherence, leaving
+the split-place model out of the proof. This gives a credible route
+around a genuine ambiguity in the cited descriptions.
+
+I take as inputs the specified automorphic occurrences and good
+factors with the analytic properties in =odd-occurrence.org=, exact
+finite matching, degree-four vanishing, the rational Hecke projection
+and comparison, the split polynomial relation, the semisimple de Rham
+six-block of labelled weights ±1, ±2, ±3, scalar of order seven,
+and the avoiding Frobenius. Invariance of a nonzero space uses a
+nonzero projected vector fixed by that Frobenius. I have not verified
+the construction of this vector or these inputs. This report judges
+the implication only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02fcb0cfe0f9
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+** Pole and local images
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02fb82fbe17d
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+The inert step in =doubling.org= depends on the middle dimension
+through the volume exponent N−2. In odd dimension the two numerator
+terms correspond to i=N−1,N, with signs plus and minus respectively.
+At N=1 the standard root one cancels the local denominator. The
+split convolution imposes no parity restriction. At the real place
+the radial integrand at the proposed pole is bounded at infinity
+by a constant times exp((12−16)t), uniformly with a small loss in
+a neighborhood. The compact peak separates the identity from the
+complement of a neighborhood even at infinity in the graph chart,
+since the identity plane is interior to that chart. The compact
+quotient permits taking residues against the test pair.
+
+Jiang–Wu's parameters give s=1/2 and 2j=6. The prefix sum check
+correctly leaves only the identity and last reflection as possible
+exceptions to strict decay, both regular. The residue lies in the
+discrete spectrum. Taking one constituent with a nonzero period is
+legitimate at fixed level, compact types and infinitesimal character.
+Duality and unitarity place each local representation in the socle
+at −1/2. The nonsplit clauses of Proposition 3.4 suffice.
+
+** Rank and coherence
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02facc9f00a0
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+At the chosen inert place the Weyl transform at zero detects the
+positive volume of the indicated support. A rational Cayley chart
+has dense local image after taking rational points, since the chart
+is dense and its parameter space is linear. Thus one can retain the
+chosen factor while obtaining a nonzero value at identity. Fourier
+uniqueness now yields one rational matrix for the entire tensor.
+The chosen support forces rank at least six and the Gram realization
+bounds it above by six. At another nonsplit place the functional on
+that local factor is nonzero because it has a nonzero value on the
+original vector. Its pullback along the oscillator map remains
+nonzero by surjectivity or smooth density. The character separation
+argument localizes its support to the exact fiber, even if the
+distribution involves derivatives. The quotient by the radical
+therefore identifies all the local forms. The determinant used for
+reciprocity is that of the quotient.
+
+At infinity the fixed finite level and compact integration domain
+allow local Sobolev evaluation using derivatives in both real groups.
+On a tensor with other components fixed these are controlled by
+smooth seminorms in the varying factor. Uniqueness of smooth
+globalization identifies the closed smooth image with the smooth
+representation in the constituent. Compact projections of the
+Schwartz image lie in the indicated Harish-Chandra module by Fock
+density and finite multiplicity in the induction. This justifies
+the passage from algebraic compact types to the smooth support test.
+
+** Comparison
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f923943cc7
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+A nonzero pairing after freezing other places has zero radical on
+the irreducible conjugate first test factor. At finite places one
+can choose a pure oscillator tensor on which it is nonzero. Fixing
+its second factor then maps the first into the smooth dual of the
+conjugate, hence onto the common representation. Sun–Zhu (39)
+removes exactly the modulus power three on the doubled space.
+The two enhancements therefore have the same Kudla character.
+Different underlying forms give distinct Witt classes by cancellation,
+so their difference must be the unique nonidentity kernel element.
+Restriction preserves this difference by Lemma 3.14(ii) and the
+definition of the anti-split tower. Theorem 1.10 would require
+16 in place of a sum at most 12. This checks the enhancement even
+at exceptional nonsplit finite places.
+
+The primitive kernel survives contraction exactly in the top Pieri
+summand. The two signs of the creation variables match the sign of
+the vacuum shift. Counting strict signs after the shift forces r=3
+at the compact place and r=2,3,4 respectively for A<3, A=3, A>3
+at the other. Reciprocity on the determinant ratio gives the claimed
+uniform separation.
+
+** Invariance
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f872e2382d
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+The kernel of the joint reductive image on the six-block acts
+unipotently on the faithful joint module, hence is trivial in
+characteristic zero. The scalar thus lifts centrally. Its seven
+translates force the 1-eigenspace to be trivial as a representation
+and give spectral containment in the six-block on the other space.
+Monic division after raising the characteristic polynomial to the
+indicated power handles multiplicities. The remainder vanishes in
+the representation ring by characters, so applying labelled
+Hodge–Tate comparison is valid. The avoiding Frobenius and fixed
+vector force a trivial summand. Uniform separation then excludes the
+other space. The simple-root argument first at h and then at a suitable
+translate of each g kills all possible unipotent extensions.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f7ffb14b82
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Lead with the nonsplit proof and retain the two global image
+statements as checks. A direct appeal to a split evaluation at the
+origin in a polarization preserved by the full linear group would
+need clarification. The present proof avoids this dependency.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f66c5c894e
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+No blocking defect within the stated scope. Keep the nonzero fixed
+projection as a separate input wherever the invariance argument is
+applied. Avoidance alone cannot force a trivial summand.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f5ab7fa017
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+1. Mention at the translation step that the translated real factors
+   are smooth and may cease to be compact-finite. The later Sobolev
+   argument already accommodates this.
+2. For Zariski closure one can simply retain the matrix polynomial
+   identity on the semisimplification. If using set containment
+   instead, specify the power in the divisibility test there as well.
+
+* Recommendation and reading boundary
+:PROPERTIES:
+:ID: org:01a27c0a-6645-76b1-85a2-02f4b892187f
+:ADDED: [2026-12-15 Tue 16:29]
+:END:
+
+Accept the conditional implication with minor editorial clarifications.
+The local rank argument and the final simple-root test resolve the
+two points most vulnerable to losing information, namely coherence
+across places and extensions after semisimplification.
+
+Read =odd-occurrence.org=, =../C1554/primitive-parity.org=,
+=../C1554/odd-by-parity.org= lines 209–304 and =doubling.org=
+lines 36–208 and 292–420. Partial source checks used the shared
+cache with PDF hashes matching the entries in =odd-occurrence.org=.
+I checked arXiv:1409.0767 §§3.3–4 and Proposition 2.7 selectively,
+arXiv:1207.4709 Propositions 5.2 and 6.2 and §6.3, and
+arXiv:1204.2969 Proposition 1.6, Theorem 1.10, restriction in
+§3, Lemma 3.14, and the definition and kernel in §4 selectively.
