@@ -237,3 +237,120 @@ ledgers. No earlier public verdict was changed.
   note. D and E need the comparisons specified in their ledger rows.
   No separate cards or public aliases allocated. All observations
   arose directly in the requested pass, with no incidental entry.
+
+* Second pass on A and B
+:PROPERTIES:
+:ID: org:01a27a3e-4bd5-7299-aad9-d8bc69c92f2b
+:ADDED: [2026-12-15 Tue 08:07]
+:END:
+Read [[file:extra-options.org][the updated plans]] with [[file:extras.pdf][the 24-page supplement]]. The opening
+recommendation above is superseded for the companion. Keep the
+same-audience revision of =compositional-recovery= at d05f4a72d.
+No public change. The extension by another person remains uncompared.
+These are private arguments and planning proposals, pending scope
+approval and independent review.
+
+** What to read first
+:PROPERTIES:
+:ID: org:01a27a3e-4bd5-7299-aad9-d8bb19d2cc1e
+:ADDED: [2026-12-15 Tue 08:07]
+:END:
+- A. Pages 3–8, especially §§1.7–1.8, [[file:extra-dichotomy.org][full source]].
+  The [[file:extra-planes.org][plane argument]] gave the initial reference calculation.
+  The general proof now covers every proper target dimension at least
+  two under the no-local-point condition. The field of multipliers
+  controls the exact largest ambiguity. Every relative scalar position
+  is attained together in the negative range. Supplying both prices
+  does not remove it.
+- B. Pages 9–11, [[file:extra-lifts.org][profiles]], then 12–19, [[file:extra-tag-table.org][tables and decisions]].
+  Separate three inputs. Keeping only occupied index sets already
+  recovers ranks and containment. Counting by tag support gives both
+  ranks before and after adjoining the target. Keeping assignments
+  gives the represented pair. A fixed known list gives the exact
+  decision theorem in §3.7. The uniform tag bound for a varying list
+  is in §3.5.
+- [[file:audit-decisions.org][Decision audit]] and [[file:audit-subspace.org][parallel comparison]]. Across these two additions
+  there are seven distinct partial readings, two historical sources
+  used secondarily, zero full readings. H is shared. The line theorem
+  is already proved by H, including the extra confirmation under
+  the empty-symbol convention. The affine method also has a direct
+  predecessor. Do not promote either special case as original.
+  The extension for general subspaces has no cleared priority claim.
+
+** Checks and reproduction
+:PROPERTIES:
+:ID: org:01a27a3e-4bd5-7299-aad9-d8bafc2749ec
+:ADDED: [2026-12-15 Tue 08:07]
+:END:
+Sol checked the independence argument and both bounds for the decision
+count without partial coordinates. Terra checked the tag threshold
+and compared the closest subspace precedents. The exact maximum family,
+joint example, partial-coordinate version and corollaries were added
+during the pass. None of these directed checks is a cold referee read.
+I checked the rank-one comparison, the role of individual helpers in
+the independence bound, the transverse hyperplane calculation and
+the small tag examples against the source arguments. No numerical
+experiment or new formalization is being used as evidence.
+
+Run the following from the repository root using the same Pandoc and
+Python setup as for records.pdf. A second output directory gave
+identical TeX and PDF. I inspected the rendered sheets and rechecked
+the final family comparison on pages 7–8. The log has no warnings,
+missing glyphs or box diagnostics. PDF SHA-256
+ff9703eb50e8ef42536fe1c772897d05b0bc4281528abc2b971328c327d85c40.
+
+#+begin_src sh
+export OUT="$HOME/.cache/othello/C1638/extras"
+python3 notes/C1638/reading-copy.py "$OUT" --extras
+(cd papers/compositional-recovery && nix develop .#manuscript --command bash -c '
+  export SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1
+  cd "$OUT" && latexmk -xelatex -interaction=nonstopmode -halt-on-error extras.tex')
+cmp notes/C1638/extras.pdf "$OUT/extras.pdf"
+#+end_src
+
+** Mystery ledger · ej + tt after the second pass
+:PROPERTIES:
+:ID: org:01a27a3e-4bd5-7299-aad9-d8b991d03348
+:ADDED: [2026-12-15 Tue 08:07]
+:END:
+- Settled. Could the failure of uniqueness leave only a binary
+  choice? The codimension-two transversal attains the entire orbit
+  bound. With both summaries, eight of the nine binary classes in
+  the first example still agree. This is a family count. A global
+  maximum for joint tables would require controlling the linear
+  symmetries of other supports after their field coordinates are fixed.
+- Settled. The cost of finding a reference, previously open in this
+  report, is exactly the ceiling of the binary logarithm of the
+  transversal number in §1.6. The exact total depth for returning
+  the pair remains open within the displayed additive gap. The missing
+  step is a lower bound accounting for answers that help both stages.
+- Settled. One independent coordinate saves exactly a power of the
+  field size. In the dual argument the corresponding directions
+  no longer require meeting hyperplanes through a designated
+  point. All other hyperplanes remain mandatory. Each direction saves one point in the minimum.
+  The negative path also proves exactness for meeting neighbours.
+- Further check. What is the least tag weight for attaining the
+  optimal decision depth with the helper list supplied? Uniformly
+  over known spanning lists, for \(R>t\) and a supplied coordinate
+  subset of any size \(0\le j\le t\), the answer is \(t+1\) for
+  \(q>2\), \(t\) for binary \(t\ge2\), and zero for binary \(t=1\).
+  Use the §3.7 algorithm. For necessity use the §3.5 hyperplanes on
+  the first \(t+1\) helper basis coordinates, extended by zeros.
+  Choose both normals nonzero at position \(t+1\), so even the first
+  \(t\) coordinates are independent. In the binary example put the
+  two different zero positions among those first \(t\). Extra basis
+  columns cannot change the equations on this target. In the binary
+  line exception omit one basis column at a time, with all tags zero.
+  Success reads a zero coordinate of the unique nonzero vector.
+  This costs at most \(R\) entries, or \(R-1\) with one coordinate
+  known nonzero, exactly the two depths. This exception explains why
+  the lower bound with a varying helper list needs a different example.
+- Open. A threshold on a particular installation may depend on the
+  actual list. Rank measurements of varying widths are a different
+  question. The chart separation rules out transferring the general
+  containment formula to those measurements. No claim on their optimum.
+- All findings arose in the requested two options. No incidental
+  discovery or new task allocation. The next editorial decision is
+  the audience and scope of A. The highest-value independent math
+  check for B is the prior incidence literature on the exact minimum
+  with prescribed directions.

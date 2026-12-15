@@ -28,7 +28,7 @@ yet supports S. These are editorial judgments, without venue forecasts.
 :ID: org:01a27a3d-5652-76d5-8838-f9709e16e908
 :ADDED: [2026-12-15 Tue 08:06]
 :END:
-More precise title, preferred for submission: /When Repair Prices
+I prefer the more precise title /When Repair Prices
 Determine the Target and the Column Directions/. The object counted
 is a pair up to a common scalar. Do not count generator matrices,
 repeated columns or all linear codes. Readers work on concatenation,
@@ -99,7 +99,7 @@ possible relative scalar position with the local helpers fixed.
 :ID: org:01a27a3d-5652-76d5-8838-f96c32e7bb36
 :ADDED: [2026-12-15 Tue 08:06]
 :END:
-Alternative for a coding audience: /What One Extra Coordinate Reveals
+For a coding audience use /What One Extra Coordinate Reveals
 About Linear Repairs/. Prefer the first for a finite geometry or
 combinatorial search audience. The earlier counting proposal remains
 available if the author prefers a matroid article. Keep the lift

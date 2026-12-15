@@ -1,6 +1,9 @@
 #+title: C1638 · Article choices after the literature audit
 #+date: 2026-12-15
 
+The [[file:extra-options.org][second pass on A and B]] supersedes the first two plans below.
+Read it with [[file:extras.pdf][the proof supplement]]. The remaining options stand.
+
 * Proposed opening for the companion
 :PROPERTIES:
 :ID: org:01a27a21-4bd4-7259-bcf4-4a0d55eee1ae

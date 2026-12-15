@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1638
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
 :CREATED_BY: gpt-6.3-astra-medium
@@ -34,6 +34,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state NEXT → STARTED [2026-12-15 Tue 07:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-15 Tue 08:07]
+  Note: Sharp ambiguity and containment proofs, revised article plans, two literature ledgers and 24-page supplement ready. Await Tavis on companion scope.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -96,3 +100,15 @@ See [[file:audit-inverse.org][inverse and lift audit]], [[file:audit-conic.org][
 [[file:reductions.org][proof supplements]] and the final section of [[file:2026-12-15-report.org][the report]].
 These extend the 27-page reading copy. Choose the companion scope
 before drafting. Keep the existing article unchanged.
+
+* Second pass on the two leading options
+:PROPERTIES:
+:ID: org:01a27a3e-4be2-70d2-914f-f9600352b443
+:ADDED: [2026-12-15 Tue 08:07]
+:END:
+Begin with [[file:extra-options.org][the revised choices]], [[file:extras.pdf][the supplement]] and the
+[[file:2026-12-15-report.org][latest mystery ledger]]. For A see [[file:extra-dichotomy.org][exact ambiguity]] and
+[[file:extra-planes.org][the plane calculation]]. For B see [[file:extra-lifts.org][profile inversion]] and
+[[file:extra-tag-table.org][the exact decision theorem]]. See [[file:audit-decisions.org][attribution and comparisons]]
+and [[file:audit-subspace.org][the subspace search]]. The [[file:brief.org][charter]] stands. Directed checks
+are recorded in the report. No new manuscript approved or released.
