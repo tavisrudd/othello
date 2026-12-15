@@ -1,0 +1,470 @@
+#+title: C1639 · A finite-orbit bound and the collision at five
+#+date: 2026-12-15
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f125e274b0a
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Use the root elliptic surface R_t of sym5-griffiths-exceptional
+and the reciprocal parameter family of sym5-fano-family. Fix
+any coefficient prime \(\ell\ge7\). All ranks in this note are in
+characteristic zero. The bound on arithmetic first cohomology
+below concerns the relative lattice or its rationalization, not
+the full Selmer group of an individual fibre.
+
+Assume the supplied direct parabolic Frobenius polynomial at
+7 after twist three has simple roots 1 and -1 and no other
+roots of unity. I take the polynomial test as a separate
+input. I did not run a count or verify a numerical certificate.
+Then the direct arithmetic rank over the rationals is exactly
+one and the reciprocal rank is exactly two. Over all number
+fields the only possible extra direct direction is a single
+quadratic character from the squareclasses
+\[
+                          -1,\ -2,\ 3,\ 6 .
+\]
+It would add two reciprocal directions over a field containing
+its quadratic field. If the normalized root 1 is also simple at
+both 17 and 23, no extra direction exists over any number field.
+For the latter conclusion the only tests at 17 and 23 are
+simplicity of 1, with good base change. The proof includes the
+case where the coefficient prime equals a test prime.
+
+The geometric inputs used below are the usual comparison of
+finite étale and Betti cohomology over the complex numbers,
+smooth and proper base change, purity of the branch locus on a
+regular local scheme, the tame Kummer description of inertia,
+Poincaré duality and the trace formula on curves. The braid
+calculation and its transfer to the trait at 5 are given
+explicitly. No local calculation on a conjectural limiting
+motive and no Hodge or Tate conjecture is needed.
+
+* Direct arithmetic classes are parabolic
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f11847cbfe5
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Put \(U=\mathbf P^1_{\mathbf Q}\setminus\{0,\infty,-27,5\}\),
+\(j:U\to\mathbf P^1\), and write
+\[
+ W=\mathrm{Sym}^5 R^1 f_*\mathbf Q_\ell(3),\qquad
+ M_\ell=H^1(\mathbf P^1_{\bar{\mathbf Q}},j_*W).
+\]
+Here \(f\) is the root elliptic scheme and the twist three is on
+the symmetric power. By the Weil pairing this is the sheaf
+\(\mathrm{Sym}^5 V_\ell(R)(-2)\) of division.org. Equivalently
+\(M_\ell\) is the image of compactly supported in ordinary
+first cohomology on the geometric open. The alternating
+polarization on the odd fifth power has target \(\mathbf Q_\ell(1)\)
+after twisting. Cup product and trace therefore give a symmetric
+Galois-invariant perfect pairing on the image. Indeed the
+compact-to-ordinary map is self-adjoint up to the cup convention
+under the perfect duality, so quotienting by its kernel gives
+the nondegenerate form.
+
+The geometric invariants vanish. Inflation–restriction therefore
+identifies arithmetic first cohomology over a number field L
+with the invariants of geometric first cohomology there. For
+continuous integral coefficients this also follows from the
+finite-level sequences of division.org and passage to limits.
+Rationalize by clearing denominators in continuous cocycles.
+The residue map out of ordinary geometric first cohomology
+has kernel \(M_\ell\) by the edge sequence for j. No contribution
+at the punctures can be fixed over a number field. At 5 and
+-27 the local monodromies have orders two and six with no
+eigenvalue one on the fifth symmetric power. At the two
+multiplicative cusps the inertia cohomology is a finite
+quadratic twist of \(\mathbf Q_\ell(-3)\). Indeed on the
+covariant Tate module the coinvariant line of the unipotent
+action is the trivial quotient after the splitting extension.
+Take the fifth symmetric power, twist by -2 and apply the
+further twist -1 for tame inertia cohomology. At any additional
+smooth puncture the possible residue is \(W_x(-1)\), of
+weight one, hence has no invariants by purity at a good prime
+of the residue number field. A finite orbit of punctures is
+handled by its stabilizer. Thus shrinking the smooth open does
+not affect these arithmetic ranks and
+\[
+           H^1(U_L,W)=M_\ell^{G_L}.
+\]
+The generic-field version also follows from the inertia argument
+in joint.org. The class in division.org gives a nonzero rational
+fixed vector for every ell.
+
+* Deck decomposition over the field of definition
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f10174972eb
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Use a common smaller open where z is a finite étale double cover,
+stable under \(u\mapsto-u\) and \(u\mapsto27/u\). This can be
+achieved by removing finitely many orbits. Write \(W_E\) for the
+corresponding sheaf of \(E_u\). The direct degree-three isogeny
+identifies \(z^*W\) with \(W_E\) over the rationals, with its
+natural deck linearization because the equation and the isogeny
+depend only on z. Transfer for the double cover identifies the
+positive eigenspace of arithmetic first cohomology with the full
+direct arithmetic group on the smaller z-open.
+
+Put \(r(u)=27/u\) and \(\iota(u)=-u\). The isogeny
+\(\psi_u=\phi_w\circ\tau_c^{-1}:E_u\to E_{r(u)}\) of
+sym5-fano-family, prop:fricke-exchange, gives an invertible
+coefficient map on the fifth powers. It is defined over the
+rationals. Under the deck identifications
+\(\psi_{\iota(u)}=-\psi_u\) since \(c=3u/z\) changes sign.
+The base maps r and \(\iota\) commute. Thus pulling cohomology
+along r and using this coefficient isomorphism interchanges
+the two deck eigenspaces, since the power is odd. This is an
+identity of sheaf maps, not just a relation on the two cycle
+classes. It holds over every L. The reciprocal rank is therefore
+exactly twice the direct rank. All isogeny and double-cover
+degrees are units here.
+
+* The good integral variation and its Frobenius polynomials
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0f0260ed31
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Work with a variable twist branch a over
+\[
+ A=\operatorname{Spec}\mathbf Z[1/(6\ell)]
+                        [a,1/(a(a+27))].
+\]
+Replace \(t-5\) by \(t-a\) in the Weierstrass equation of
+the root. Explicitly the two short coefficients are
+\[
+ -27(t-a)^2(t+3)(t+27),\qquad
+ 54(t-a)^3(t+27)(t^2+18t-27).
+\]
+The elliptic discriminant is \(2^{12}3^{12}(t-a)^6t(t+27)^2\).
+On the relative projective t-line remove the four disjoint
+sections \(0,\infty,-27,a\). Denote this open by D, the
+inclusion by j and the proper projection by h. The resulting
+elliptic scheme gives lisse finite sheaves \(W_n\) with
+coefficients \(\mathbf Z/\ell^n\) on D. We need the image of
+compactly supported cohomology in ordinary cohomology to vary
+lissely over A, including arithmetic specializations at good
+primes. Here are details to ensure that this is not just a
+statement in characteristic zero.
+
+** Relative tame local calculation
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0eac805020
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+At each removed section use a parameter x cutting it out
+(\(1/t\) at infinity). In characteristic zero the elliptic
+local monodromies are the two multiplicative transvections,
+order six at -27 and minus identity at a. This follows by
+the same discriminant and minimal rescaling as in
+sym5-griffiths-exceptional, lem:kodaira. Equivalently the
+variable family is the quadratic twist by \(t-a\) of the
+family without that factor. At the generic point of each
+section inertia on the finite sheaf is killed by adjoining
+a \(6\ell^n\)-th root of x. For a transvection this follows
+already on the two-dimensional torsion. This exponent is
+invertible on A.
+
+At any point of a section take the strict henselian local
+ring of the relative line. It is regular. Adjoining a root
+\(y^{6\ell^n}=x\) gives another regular strictly henselian
+local ring since x is a relative parameter, and the cover
+is finite and totally ramified along the section. On this
+ring the pulled back trivializing cover for \(W_n\) is
+unramified in codimension one. At the horizontal divisor
+this is the preceding tame assertion, and elsewhere it is
+already étale. Purity of the branch locus for the finite
+normalization extends it to an étale cover of the whole
+local ring. The rings are excellent. The pullback is
+therefore constant there. In particular this calculation
+controls wild inertia at vertical specializations. It uses
+no assumption that the entire finite monodromy group has
+order prime to the residue characteristic.
+
+For the resulting local Kummer sheaf, \(j_!W_n\) is locally
+acyclic over A. To check at the section, filter by powers
+of ell and extend the residue coefficient field to split
+the cyclic group. Every simple constituent has order dividing
+six, since the ell-part acts trivially on a simple module.
+Each such constituent extended by zero is a summand of
+the finite pushforward from \(y^6=x\) of the constant
+sheaf off the zero section extended by zero. This last
+extension is locally acyclic by the exact sequence of the
+constant sheaf on the smooth relative chart and the
+constant sheaf on the smooth section. Smooth base change
+and proper base change for the finite map give local
+acyclicity of the pushforward. Local acyclicity is stable
+under summands and extensions. The strict local Kummer
+description can equally be used on étale neighborhoods
+by finite presentation. This argument avoids averaging
+over an ell-group. On D the assertion is smooth base
+change. Proper base change and local acyclicity now give
+locally constant compactly supported cohomology with the
+stated geometric fibres. Apply the same reasoning to the
+dual twist, using fibrewise Poincaré duality for ordinary
+cohomology. Equivalently form the compactly supported cup
+pairing and its adjoint to obtain the comparison map. Its
+image is lisse and commutes with geometric fibres.
+
+For passage to rational coefficients, \(H_c^0\) vanishes
+and \(H_c^2\) vanishes by duality and minus identity at a.
+The latter action persists in the relative Kummer chart
+by its order-two twist of a good elliptic sheaf. Thus
+compact first cohomology is free at the finite levels
+with surjective reductions, by the coefficient sequences
+or the free curve complex. The same holds for the dual.
+Use the induced rational map of their ell-adic limits
+and take its image. This gives a lisse rational system
+with an invariant integral lattice, and the fibrewise
+rational parabolic groups. There is no need to identify
+the reduction of this lattice with the integral image
+at every level.
+
+** Good primes of the specialization a=5
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0de05b1229
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+At \(a=5\) the only excluded rational primes apart from
+ell are 2, 3 and 5, since \(5+27=32\). In particular the
+four marked sections are disjoint at 7. The preceding
+construction gives unramifiedness and the geometric
+special-fibre parabolic Frobenius there for \(\ell\ne7\).
+The rank is ten by Euler characteristic, since rank six
+on the four-punctured sphere gives compact first dimension
+twelve, and the two multiplicative invariant lines remove
+two dimensions.
+
+The normalized characteristic polynomials at every such
+good prime p are rational and independent of the auxiliary
+coefficient away from p. Indeed use the trace formula on
+the curve with the middle-extension sheaf \(j_*W\) in
+ordinary sheaf degree zero. There is no degree-zero or
+degree-two cohomology. For \(q=p^d\) the trace is minus
+the sum of the fifth symmetric traces at the good fibres
+and the two cusp signs, all multiplied by \(q^{-3}\).
+The signs come from the split or nonsplit multiplicative
+invariant lines in the untwisted cohomological convention.
+At 0 and infinity the displayed coefficients have unit
+\(c_4\) after minimal rescaling and discriminant orders
+one and three. At a there is only the quadratic twist of
+a smooth fibre. At -27 the sixth-root cover and the usual
+rescaling give good reduction with the order-six action
+(the leading coefficient of the linear term in B is a
+unit away from 2 and 3 and the collision). Thus both
+additive invariant stalks are zero. These descriptions
+give the same rational trace recipe for every d. Newton
+identities in characteristic zero give the compatibility
+needed below.
+
+* Collision at five
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0cbab38505
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+For this step every coefficient under consideration differs
+from five. Use the *same* integral parabolic variation over A.
+We will show that inertia at five on \(M_\ell\) has a tame
+generator of type
+\[
+                     J_5(-1)\ \oplus\ 1^5 .
+\]
+Here \(J_5(-1)\) means one block of size five. In particular
+its actual minus eigenspace is one-dimensional and isotropic.
+A proof merely counting eigenvalues with multiplicity would
+not suffice.
+
+** Pure braid in characteristic zero
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0b3e4cec18
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Take a small complex disk containing only the punctures 0
+and a, with basepoint outside. Move a once around 0 inside
+the disk. The sheaf is the odd symmetric power of the fixed
+untwisted elliptic system tensored by the quadratic character
+of \(t-a\), with a fixed Tate twist. At the outside basepoint
+that quadratic factor has no monodromy along this motion.
+There is therefore no additional scalar in the coefficient
+identification. Write T for the transvection on the fifth
+symmetric power at 0 and S for minus identity at a. The
+matrix T is one unipotent block of size six over characteristic
+zero, by taking the fifth symmetric power of a nonidentity
+two-dimensional unipotent. The boundary action TS equals
+\(-T\), so the boundary circle has zero cohomology with
+these coefficients.
+
+Cut along the circle. Mayer–Vietoris for ordinary cohomology
+and the kernel of the local restriction maps give a direct
+sum of the interior and exterior parabolic groups. There is
+no boundary contribution. Equivalently use cocycles on the
+two free generators of either twice-punctured disk, imposing
+the local coboundary conditions and then dividing by global
+coboundaries. The exterior is fixed by the motion. On the
+inside a cocycle has values \(v\in(T-1)W\) and arbitrary w
+at the two generators. There is a unique representative
+with \(w=0\) since \(S-1\) is invertible. This identifies
+the inside group with \((T-1)W\), of dimension five.
+
+The pure braid of the two marked points is the full twist,
+acting on the two generators by simultaneous conjugation by
+their product H, up to the common inverse from orientation.
+For example the half-twist on free generators maps
+\((x,y)\) to \((xyx^{-1},x)\), whose square conjugates by
+\(xy\). For a cocycle z the value on \(H g H^{-1}\) is
+\[
+        \rho(H)z(g)+(1-\rho(g))z(H),
+\]
+because \(\rho(H)=-T\) commutes with T and S. The second
+term is a coboundary. Hence the inside action is \(-T\)
+or its inverse on \((T-1)W\), a single block of length five.
+The exterior has the other five dimensions. Finite-coefficient
+comparison for the family on the complex open identifies
+this with geometric inertia around the horizontal divisor
+\(a=0\) in characteristic zero, up to the choice of a
+profinite generator. Taking a generator power preserves
+the sign and block length.
+
+** Transfer of this inertia to a=5 over the 5-adic trait
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0a3e2522a9
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Take the strict henselization R of the regular parameter
+surface over \(\mathbf Z_{(5)}\) at \((5,a)\). Here \(a+27\)
+is a unit. The lisse variation is defined on \(R[1/a]\),
+including the generic point of the vertical divisor at 5.
+Fix a stable lattice. On reduction modulo \(\ell^n\) the
+horizontal monodromy is killed by \(m_n=2\ell^n\). Indeed
+its square is unipotent with nilpotence index at most five,
+and all binomial coefficients of \(\ell^n\) in degrees one
+through four are divisible by \(\ell^n\). This bound works
+on any invariant lattice. In particular \(m_n\) is prime to
+five.
+
+Form \(R[x]/(x^{m_n}-a)\). This is regular strictly henselian
+local with parameters 5 and x. The pullback of the finite
+monodromy cover is unramified at the generic point of x by
+the tame Kummer calculation. Away from x it was étale already.
+Purity of the branch locus extends its finite normalization
+over the origin, so it is trivial there and on this whole
+strict local ring. Consequently on the punctured base the
+representation factors through the cyclic Kummer quotient
+for \(a^{1/m_n}\). All \(m_n\)-th roots of unity are present
+by strict henselianity. The horizontal geometric inertia
+surjects onto this quotient, since a is a uniformizer on
+its transverse trait.
+
+Now evaluate along \(a=5\) from a strictly henselian 5-adic
+trait, choosing compatible geometric points. The trait map
+to the parameter surface factors through the strict local
+ring. On its fraction field \(x^{m_n}=5\) is Eisenstein,
+totally and tamely ramified of degree \(m_n\). Thus this
+vertical inertia also surjects onto the identical Kummer
+quotient. This uses valuation exactly one. For clarity at
+the inverse limit, choose a single geometric generic basepoint
+on the punctured surface and paths to both traits. The
+transition maps of the Kummer tower are the ordinary power
+maps. Each inertia group maps onto the inverse limit by
+compactness, and the lattice representation factors through
+that limit because every finite reduction does. One can
+therefore match the horizontal generator's image at all
+levels by a single vertical inertia element. Equivalently
+any compatible tame generator gives a power prime to two
+and an ell-adic unit. Hence the indicated block type holds
+for the actual specialization, without a separate assertion
+about the Weil–Deligne decomposition of the limiting surface.
+
+* Finite-orbit argument, including a coefficient equal to a test prime
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f0979d2dbd3
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+Take the sum of any finite-image submodules of \(M_\ell\)
+over the algebraic closure of the coefficient field. Their
+total sum is finite-dimensional and a finite subsum already
+spans it. It is exactly the locus of vectors with finite
+Galois orbit. It contains the direct trivial line. To
+control multiplicities also consider all finite-image
+composition factors of the ambient module, counted in its
+semisimplification. Their direct sum W' has finite image.
+For every Galois element its characteristic polynomial divides
+that on the ambient module by a composition series.
+
+Any such divisibility transfers to each auxiliary coefficient
+\(\ell'\ge7\). Choose compatible embeddings of the roots of
+unity into the two algebraic closures. The finite-image
+characteristic polynomial only involves these algebraic
+numbers. On good primes outside both coefficient primes the
+ambient polynomial is rational and common by the trace argument
+above. Polynomial divisibility therefore transfers at those
+Frobenius elements. It extends to all Galois elements by
+Chebotarev and continuity, since the remainder on division
+by a monic polynomial depends polynomially on the coefficients.
+This argument transfers an eigenvalue test, not a submodule.
+
+At any prime outside 2, 3 and 5 take an auxiliary coefficient
+different from it. On inertia its ambient matrix is identity.
+All eigenvalues of W' there must be one. Finite image in
+characteristic zero implies trivial inertia. This covers even
+the original coefficient prime. At 7 the polynomial test forces
+dimension at most two for W', since all of its Frobenius roots
+are roots of unity. The known trivial line uses the unique +1.
+Any additional finite factor is one-dimensional with value -1
+at 7. As the ambient representation is self-dual, its dual
+must occur with the same multiplicity. Thus that character
+satisfies \(\chi^2=1\). Both multiplicities are one.
+
+If the additional character occurs in a finite-orbit submodule
+it is an actual line by semisimplicity of finite image. It is
+nonisotropic. Otherwise its orthogonal complement would contain
+it and the quotient by that complement would give a second
+copy of the same quadratic character, contradicting multiplicity
+one. This argument imposes no semisimplicity assumption on
+the ambient cohomology.
+
+If this character ramified at 5, the inertia generator above
+would act on its line as minus one. It must be the eigenline
+in the single negative block. That eigenline is isotropic.
+Indeed an eigenvector v belongs to the image of \(g+1\)
+in a block of length greater than one, and
+\[
+       \langle (g+1)x,v\rangle
+                  =\langle x,(g^{-1}+1)v\rangle=0 .
+\]
+This contradiction proves unramifiedness at 5 for an actual
+additional line. The argument does not assert this last
+step for an isolated subquotient without a submodule.
+
+* Quadratic alternatives
+:PROPERTIES:
+:ID: org:01a27a4b-7e14-7426-a0a2-3f08ddb9ff76
+:ADDED: [2026-12-15 Tue 08:21]
+:END:
+
+A quadratic character unramified outside 2 and 3 comes from
+a squareclass among \(\pm1,\pm2,\pm3,\pm6\), hence has
+conductor dividing 24. The condition \(\chi(7)=-1\) leaves
+\(-1,-2,3,6\). Simplicity of +1 at 17 would leave only 3
+and 6. Simplicity of +1 at 23 would leave only -1 and -2.
+Equivalently \(7\cdot17\cdot23\equiv1\bmod24\), incompatible
+with value -1 at all three primes. For a test prime equal
+to the coefficient use the transferred divisibility as above.
+Thus with those three verified polynomial inputs there is
+exactly one direct arithmetic direction over every number
+field, hence exactly the two divided directions on the
+reciprocal family. The integral conclusion on the family
+lattice follows from their independent geometric reductions
+in division.org. No conclusion about a full individual
+Selmer group follows from this upper bound on the source.
