@@ -40,3 +40,37 @@ Own notes/C1643, lane metadata and papers/sym5-fano-rigidity. Review assembled p
 :ID: org:01a27a97-0cc2-763e-b5b4-1154cd4e2ea9
 :ADDED: [2026-12-15 Tue 09:44]
 :END:
+
+Tavis confirmed publication of sym5-fano-family. Local origin/main
+matches its v0.10.0 tag. Continue with one new paper for the generic
+group, its norm and specialization. No separate local or sieve paper.
+See [[file:brief.org]], [[file:claims.org]] and [[file:release.org]].
+Cold and calibrated reports in [[file:math.org]], [[file:sieve.org]]
+and [[file:lit.org]]. Directed checks in [[file:sol.org]], [[file:terra.org]]
+and [[file:window.org]]. Minor revisions accepted and verified.
+
+First release style check against papers/style-guide.md at 4e5b573f3.
+- Editorial brief and stylistic model. Approved question, calibration,
+  technical audience, independent cold inference and calibrated comparison.
+- Principles. One article on the generic basis. The construction and
+  exact division degrees stay in sym5-fano-family.
+- Layering. The fibre problem opens page 1. The local theorem and
+  explicit consequence at 19 introduce the proof before the sieve.
+- Introduction and abstract. Fixed field and prime quantifiers, full
+  group, scope, mechanism and limits explicit. README agrees. No DOI yet.
+- Theorem architecture. Stable labels on every statement. Positive
+  descent, collision, trace calculation and specialization separated.
+- Computational and formal evidence. Imported graph dependence stated
+  before thm:rank. All new traces derived by hand. No Lean claims or
+  computational certificate dependency here. Standard disclosure matched.
+- Literature and tone. Companion identified and version pinned, Cadoret
+  contextualized, no claim of priority.
+- Terminology. Covariant twist, direct model, primitive generator and
+  parameter height defined. Integral generic conclusions kept off fibres.
+- Tables and exact data. The sole residue array has both congruences,
+  parity check and arithmetic derivation, no figures or visual companion.
+- Sentences. Corrected the finite-orbit phrase and distinguished the
+  base and pair counts. Final proof keeps losses visible.
+- Conclusion. Ends at the joint estimate. No conjectural analytic claim.
+- Review. Three cold reads, two blind comparisons, red-team check of
+  new statements, page comparison, clean build and exporter audit passed.

@@ -1,0 +1,71 @@
+#+title: C1643 • sym5-fano-rigidity • 15 December 2026
+* Scope and review
+:PROPERTIES:
+:ID: org:01a27aa3-7f4b-7276-ab6c-1b7afb5e1e2f
+:ADDED: [2026-12-15 Tue 09:57]
+:END:
+Tavis requested continuity and avoidance of fragmentation. Keep the full
+generic calculation, local norm and growing-prime specialization together.
+The predecessor answers independence and division questions on fibres.
+The new upper bound uses a degeneration and controls every change of
+constants. Both cold calibrated audience assessments support this one
+standalone article. The exact degree proof is not repeated.
+
+Review snapshot b6a67d955. Mathematical, sieve and literary readers saw
+the assembled PDF and TeX before receiving the charter. All recommended
+minor revision. I assigned and implemented the following local changes.
+- M1, S1 and literary 1. Accepted together. A projective line can be
+  stable with no nonzero finite-orbit vector. Specify vectors and direct
+  local space in abstract and README. Checked against prop:cup.
+- S2, S3 and literary 2. Accepted. Only informative tests constrain a
+  relation. Say when A_p refers to the base again and explain the
+  quotient eigenvalue before the character sieve. Checked the lift
+  count, both densities and the loss of one factor ℓ.
+- Literary 3 and 4. Accepted. Identify direct and reciprocal cycles and
+  credit the earlier result with precise quantifiers and computational
+  dependency. No new check of the imported raw graph enumeration.
+- Blind comparison fd3549dd4 against b6a67d955. Specialist Astra chose B
+  and identified the revision at 95% confidence. Fable as adjacent
+  reader chose A with no remaining accessibility blocker. Both prefer
+  the revision in opposite orders. Accepted both useful suggestions
+  after comparison. Added the decomposition group explanation below
+  thm:local and uniform denominators plus a specialization locator in
+  §6.2. Left the three final references together on page 12.
+  No outstanding substantive issue. Approximate prose words 4187 to
+  4312 excluding math, references, commands, keys and disclosure.
+
+* Acceptance
+:PROPERTIES:
+:ID: org:01a27aa3-7f4b-7276-ab6c-1b79e1ee35ad
+:ADDED: [2026-12-15 Tue 09:57]
+:END:
+4e5b573f3 authority. Theorem 1.1 on page one. Reviewed all 11 initial
+and 12 revised and final pages in rendered sheets. All 43 final links
+checked for internal page range, no unresolved markers or clipped text.
+Deterministic make release-check passed. No new relied-on executable
+arithmetic. No verification SHA256SUMS. Metadata, title, citations,
+license, disclosure and README checked against standard. Portfolio
+checker passed and map connects only the predecessor. Ten public source
+files, zero exporter findings. All notes private.
+The SGA 1 specialization locator was checked against the translated
+Exposé XIII §§2.8–2.12 at jcreinhold.github.io/sga/i/13-cohomological-properness.html,
+especially the proof of 2.12, lines 1062–67. Partial reading only.
+The standard imports are not a fresh independent literature audit.
+No external priority conclusion.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27aa3-7f4b-7276-ab6c-1b78376091b3
+:ADDED: [2026-12-15 Tue 09:57]
+:END:
+ej and tt. Combining the relations inside one variance gives H^(7/4)
+at H^(1/8). Taking the test scale max(sqrt H,BY^4) reaches every
+fixed exponent below 1/7. Selberg weights reduce the excluded primes
+to boundedly many, all 1 mod 5. No separate article needed.
+Two hand counts suffice because the global class fixes the sign.
+The denominator m remains unknown. Its determination needs the raw
+self-pairing or explicit Betti coordinates. At the endpoint Y=H^(1/7)
+the Y^14 error reaches H². Removing the final coefficient exceptions
+requires more fifth-power test primes individually or another local
+test. None is required by the stated theorem. No separate incidental
+discovery outside the intended rank and specialization questions.
