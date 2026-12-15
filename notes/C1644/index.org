@@ -109,7 +109,7 @@ Written from the dynamic comparison. Evidence and locators are in
    smallest contingency set, as in database responsibility. The additional
    edit that exposes a hidden difference, and the minimum over both sources,
    budgets and thresholds, are not in that definition.
-3. Correct the jointly legal criterion. Counts must agree on available
+3. C1646 corrected the jointly legal criterion. Counts must agree on available
    profiles of *positive* score. An available member of score 0 and a
    withdrawn one are never separated by jointly legal edits.
 4. State the cancellation explanation for whole-menu moves only. There,
@@ -132,8 +132,8 @@ Written from the dynamic comparison. Evidence and locators are in
    a difference read at total budget r needs at most r-1 outside families.
    Unit jobs attain this for one fixed read budget. If every budget may be
    read, the empty attachment already separates unequal tables.
-3. The deletion step is the one in C980, so call the bound a corollary of
-   that argument. The open content is what happens when deletion is illegal:
+3. Give the short deletion proof and credit the same argument in C980.
+   The open cases restrict deletion through
    required groups, prefixes of a fixed list, or mandatory families.
 4. Keep the size of one separating test apart from the size of a family of
    tests. Representative sets bound the number of retained partial

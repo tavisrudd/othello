@@ -18,13 +18,13 @@ Target statements (a) to (e) come from the brief and were compared with
 |---------------------------------------------+------------------------------------------------------------+-------------------------------------------------------------------|
 | (a) named edits, exact separating length    | Meliou et al., Definition 2.3; Moore, Theorem 6            | partly covered; the two-state formula was not located             |
 | (b) profile edits, counts                   | Counter abstraction, as described by Appold                | mechanism covered; exactness under refusal rules is ours to prove |
-| (b) jointly legal edits                     | van den Bos and Vaandrager, Definition 8                   | same relation; C1646 criterion needs a correction at score 0      |
+| (b) jointly legal edits                     | van den Bos and Vaandrager, Definition 8                   | same relation; C1646 corrected the criterion at score 0      |
 | (c) relation not transitive, so no quotient | Larrauri and Bloem, section on covering; same Definition 8 | settled in general; the allocation witness is a worked instance   |
 | (c) cause is failed cancellation            | none located                                               | true for whole-menu moves only, and only as a necessary condition |
 | (d) scheduled past reads                    | Demaine, Iacono and Langerman, Theorems 4 to 6             | cost question partly covered; information statement elementary    |
 | (e) stop when the whole table is unchanged  | Mokhov, Mitchell and Peyton Jones, sections 2.3, 3.6, 5    | settled                                                           |
 | Track 1, unrestricted attachments           | Jansen and Wulms, Proposition 6 and Theorem 7              | pattern covered                                                   |
-| Track 1, fixed catalogue                    | C980 deletion argument                                     | basic bound is a corollary; non-hereditary catalogues unresolved  |
+| Track 1, fixed catalogue                    | C980 deletion argument                                     | same deletion proof gives the bound; non-hereditary catalogues unresolved  |
 
 "Not located" describes the bounded search recorded below and nothing more.
 
@@ -40,7 +40,7 @@ Target statements (a) to (e) come from the brief and were compared with
 :ADDED: [2026-12-15 Tue 10:36]
 :END:
 
-C1646 allows scores 0..S. Theorem 5, part 3 says that two count vectors agree
+C1646 allows scores 0..S. The original Theorem 5, part 3 said that two count vectors agree
 forever exactly when they agree on all available profiles. That fails at
 score 0. Take one member. In x it is available with load 1 and score 0. In y
 it is withdrawn with load 1 and score 0. Every table is zero. No profile is
@@ -49,14 +49,13 @@ Their available counts differ.
 
 Repair: compare counts on available profiles of /positive/ score. The stated
 proof then works, because the chosen threshold t can be taken to be the score
-of the differing profile, which is at least 1. The C1646 control ranges over
-positive scores only, so it could not see this. Control 1 of
-[[file:check_comparisons.py][check_comparisons.py]] confirms the failure and the repair on its domain.
-Parts 1 and 2 survive. If x and y differ only at zero-score available
-profiles, a reported refusal, or a silent one followed by a move to positive
-score, still separates them. The zero-score profiles must stay in the bound
-of part 2. The named-edit theorem is unaffected, since assigning a positive
-score exposes availability.
+of the differing profile, which is at least 1. The original C1646 control omitted zero.
+Control 1 of [[file:check_comparisons.py][check_comparisons.py]] confirms the failure and the repair on its domain.
+C1646 has since corrected the theorem and expanded the control. Available
+zero-score profiles remain in the state for refusal semantics. Only positive
+scores enter the threshold sets. The revised Theorem 5 gives sharp distances
+for both unit and batch moves with silent refusal. These additions have
+not had a separate priority search.
 
 ** What cancellation does and does not explain
 :PROPERTIES:
@@ -74,8 +73,28 @@ Write v for the map from a multiset of menus to its table.
 2. It is not sufficient. Use cap 2 and the catalogue {null, u}, where u has a
    single option of load 2 and score 1. Then u+u = null+u after capping, while
    u and null differ. With two menus the relation is equality, hence
-   transitive. A third state that shares no menu with either of the other two
-   is also needed.
+   transitive. A disjoint third state can help witness nontransitivity,
+   but disjointness is unnecessary. At cap 3 take null, a = {1:3} and
+   b = {1:3, 3:4}, writing load:score. With three slots, aaa, bbb and aab
+   all read (0,3,6,9). The first two agree under joint edits. Cancelling
+   b from the last two leaves bb and aa, both (0,3,6,6). Cancelling aa
+   from the endpoints leaves a and b, which differ at budget 3.
+   No disjoint bridge works anywhere in this catalogue. Budget 3 reveals
+   the number of non-null menus (0, 3 or 4, 6, 9 for counts 0 to 3).
+   Below three all share null. At three any distinct endpoints together
+   use both a and b.
+
+   More precisely let R(d) mean v(d+) = v(d−) for a signed integer vector
+   of sum zero. On all multisets of size n, transitivity holds exactly when
+
+   : R(d) and R(e) imply R(d+e) whenever sum_i max(0,−d_i,e_i) ≤ n.
+
+   Indeed x−y = d and y−z = e require y_i ≥ max(0,−d_i,e_i). This is
+   sufficient since spare slots can be filled arbitrarily in y, then
+   x = y+d and z = y−e. Apply C1646 Proposition 6 to the three pairs.
+   Across all n the condition reduces to closure under addition. Symmetry
+   and the zero vector then make the allowed differences a subgroup.
+
 3. /Edits to options inside a menu./ Here cancellation is not the cause.
    Withdraw options from these three labelled menus:
 
@@ -226,6 +245,25 @@ uncapped tables as a domain to test. They do not settle integer tables with a
 cap. Truncation alone can destroy cancellation: a unit-load option u worth 1
 at cap 1 has the concave table (0,1), and u+u = null+u after capping.
 
+/Restricted cancellation, derived in review./ For nondecreasing discrete
+concave tables A, A′, C starting at zero, let N_A(t) count the successive
+gains A(i)−A(i−1) at least t, for t > 0 and 1 ≤ i ≤ B. Then
+
+: N_{A*C}(t) = min(B, N_A(t) + N_C(t)).
+
+Indeed the best split at b takes the b largest gains in the merged lists.
+Each list is decreasing weakly, so breaking ties in prefix order realizes
+that split. Threshold counts recover the sorted gains including the zero
+tail. Consequently A*C = A′*C through B exactly when
+
+: min(N_A(t), B−N_C(t)) = min(N_{A′}(t), B−N_C(t)) for every t > 0.
+
+Every differing threshold must already saturate on the smaller side after
+adding C. In particular, any C with a positive first gain g loses information
+on the full class. Compare B copies of g with B−1 copies and a final zero.
+This test uses the entire output table. Equality at the single budget of
+C1645 alone does not imply the threshold identities.
+
 ** (d) Reads of past prefixes
 :PROPERTIES:
 :ID: org:01a27ac7-4a18-7238-9025-aec7457f3c28
@@ -246,18 +284,25 @@ about the past (sections 2.1 and 2.2).
   at most a logarithmic factor in time and space.
 
 Reduction: for one family, "best score at load at most b" is decomposable,
-since the maximum over a union is the larger of the two maxima. Named edits
-are insertions and deletions of load-score items. Theorem 6 therefore applies
-to one family, including changes to the past. It does not apply directly to
-several menus. Combining their tables is not a constant-time operator on the
-two answers at the same budget.
+since the maximum over a union is the larger of the two maxima. For an explicit history
+of insertions and deletions of immutable labelled load-score items, Theorem 6
+applies to this query. Its proof in §4.2 represents each lifetime by a
+segment. A current named update can end one such interval and start another,
+with hidden scores stored separately. A retroactive named assignment needs
+a further argument. Set one score, then withdraw and restore the member k
+times without resetting its score. Changing that first assignment changes
+the item on k+1 active intervals. Thus the direct translation gives no
+constant bound on interval changes per past assignment. This is a limitation
+of the reduction, with no lower bound implied for other representations.
+For several menus, combining tables also requires more than the two
+answers at the same budget.
 
 The statement that recorded answers and the current class are together exact
 is elementary. A past read is a fixed coordinate of the history, and the
 current class is by definition what later reads can see. Retaining the log
 replaces recorded answers by replay cost. The source makes a stronger demand,
-since it permits edits to the past. It is the right citation for costs and
-should not be cited for the information statement.
+since it permits edits to the past. Its costs apply under the interval
+assumptions above. The information statement follows directly.
 
 ** (e) Stopping numerical propagation
 :PROPERTIES:
@@ -367,7 +412,7 @@ tables and nonzero nonnegative loads.
 
 This is the restriction step of C980, lines 1122 to 1154, specialized to unused
 jobs: keep the witness for one state and remove options that can only help the
-other. It should be presented as a corollary. If every budget may be read, the
+other. The argument above stands on its own. If every budget may be read, the
 empty attachment suffices. The argument stops working when a family cannot be
 deleted alone: prefixes, required groups and mandatory families.
 
@@ -543,10 +588,11 @@ There is no second independent implementation.
 :END:
 
 - /Settled:/ a cancellative observation does not guarantee transitivity once
-  edits reach inside a menu. The third state only needs to avoid common edits.
+  edits reach inside a menu. For whole menus the exact test is closure of differences
+  over realizable triples. Even a disjoint middle state is optional.
 - /Settled:/ the zero-score exception came from a finite control that omitted
   that score.
 - /Open, C1645:/ the smallest separating test when families must be taken as a
   prefix or in groups.
-- /Open, C1642:/ whether concave tables with a cap satisfy a usable restricted
-  cancellation law. The saturated example shows that some restriction is needed.
+- /Settled in review:/ for discrete concave tables the residual threshold
+  capacities B−N_C(t) give an exact cancellation test.
