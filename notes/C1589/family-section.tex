@@ -1,0 +1,241 @@
+\section{Intersections of deletion images}\label{sec:families}
+
+Let \(n\ge5\) and let \(\mathcal S\) be a nonempty family of nonempty
+sets of strand labels. We compute the index of
+\[
+ \mathcal H=\bigcap_{S\in\mathcal S}N_S.
+\]
+A representative may depend on \(S\). For each \(S\) it must pass
+all the deletions in \(S\). Only the two largest possible sizes
+\(k\) and \(k-1\) matter, where \(k=\max_{S\in\mathcal S}|S|\).
+
+Let \(W\) be the intersection of the members of size \(k\), and put
+\(w=|W|\). Form two simple graphs.
+\begin{itemize}
+\item On all \(n\) labels, \(P\) consists of the pairs meeting every
+member of size \(k\).
+\item On \(W\), \(\mathcal L\) consists of the pairs meeting every
+member of size \(k-1\). If there are none of that size,
+\(\mathcal L\) is complete on \(W\).
+\end{itemize}
+For a graph \(X\) write \(b(X)=|E(X)|-|V(X)|+c(X)\), counting
+isolated vertices among the \(c(X)\) components, and put
+\(\eta(X)=[X\text{ has an odd cycle}]\). Both numbers vanish
+on the graph with no vertices.
+
+\begin{theorem}\label{thm:families}
+For \(3\le k\le n\), the index is given by
+\[
+ \log_2[G_1:\mathcal H]=kD+r-m-a,
+ \qquad a=b(\mathcal L)-[k\ge4]\eta(\mathcal L),
+\]
+where
+\[
+ m=b(P)+w-
+ \begin{cases}
+  [w>0]+\eta(P)& k=4,\\
+  [w>0\text{ or }\eta(P)=1]& k\ne4 .
+ \end{cases}
+\]
+For \(k=2\) the same index formula holds with
+\[
+ \begin{aligned}
+ m&=b(P)+\max(w-1,0)+[w=2],\\
+ a&=[w=2\text{ and every singleton in }\mathcal S
+                     \text{ lies in }W].
+ \end{aligned}
+\]
+For \(k=1\) the logarithm is \(D-|E(P)|\).
+\end{theorem}
+
+For example, on six strands take \(S=\{1,2,3,4,5\}\).
+Adding \(\{1,2,6\}\) leaves the index unchanged. Adding
+\(\{1,2,3,6\}\) instead doubles it. The latter set removes
+the edge \(45\) from \(\mathcal L\), lowering its cycle rank by
+one and leaving a triangle.
+
+\subsection{A quadratic form on the strand covectors}
+The two contributions to the index come from successive depths.
+At depth \(k-1\) we will count graphs on \(W\). In the kernel
+of this first reduction we must still count graphs on all the
+labels, now with marks on some vertices.
+
+For \(j\ge1\) put
+\[
+ T_j=\{g\in G_{j+1}:(g-I)/2^{j+1}
+                      \text{ is alternating modulo two}\}.
+\]
+Thus \(\log_2[G_1:T_j]=jD+r\) by the ambient layer calculation.
+For \(d=2^{j+1}\) and \(2h=\operatorname{rank} L\), this is
+\(\Gamma_h[d,2d]\) in the notation of \cite[\S2, p.~4]{Sato},
+intersected with the stabilizer of \(e\) in even degree.
+Indeed in a symplectic basis the tensor convention exchanges the
+two block columns of the normalized operator up to sign. Its two
+off-diagonal blocks therefore supply the diagonals tested for
+alternation. Primitivity of \(R\) lets us test on the full lattice.
+
+Suppose \(k\ge2\). Write \(g=I+2^k A\) in \(T_{k-1}\).
+By \eqref{eq:symmetry}, \(A\) is symmetric modulo four. Hence
+\[
+ x\longmapsto A(x,x)/2\bmod 2
+ \qquad (x\in (R/2R)^\vee)
+\]
+is a quadratic form. Changing a lift by twice a covector preserves
+the numerator modulo four. Write \(d_i'\) for its value at \(f_i\)
+and draw the graph \(J\) of its polar form, with
+\(J_{ij}=A(f_i,f_j)\bmod2\) for \(i\ne j\).
+Since \(\sum_i f_i=0\), pairing with each \(f_i\) and evaluating
+the quadratic form on the sum give
+\begin{equation}\label{eq:mark-parity}
+ \deg_J(i)\equiv0\pmod2,\qquad
+ \sum_i d_i'\equiv |E(J)|\pmod2 .
+\end{equation}
+
+These data identify \(T_{k-1}/T_k\) with all marked graphs
+satisfying \eqref{eq:mark-parity}, under symmetric difference.
+Indeed normalized increments at depth \(u\) add modulo \(2^u\),
+so the map is additive. Zero data mean \(A\) is even and \(A/2\)
+alternating modulo two. For surjectivity choose a pivot \(p\) and
+index its fan by the remaining labels. Prescribe
+\[
+ A\equiv\sum_{\substack{ij\in E(J)\\ i,j\ne p}} E_{ij}
+       +2\sum_{i\ne p}d_i'Q_i\pmod4 .
+\]
+In general any symmetric prescription modulo \(2^u\) at depth
+\(u\) lifts integrally. Use \(T_z^{c2^u}\) for \(cQ_z\) and
+\(Q_{v_i+v_j}-Q_i-Q_j\) for \(E_{ij}\). Their product realizes
+the sum at this precision and belongs to \(G_u\).
+Here the nonpivot data determine the missing edges and mark
+by \eqref{eq:mark-parity}.
+
+\subsection{The two graph counts}
+\begin{proof}[Proof of Theorem~\ref{thm:families}]
+First, in \(R/2R\) take the squares \(Q_{e_i+e_j}\), one per unordered
+pair. They form a basis of \(G_1/G_2\). In a fan the pivot pairs give
+the squares of basis vectors and each other pair supplies a distinct
+mixed term. By Section~\ref{sec:integral}, a singleton image is
+the inverse image of the span of its incident pairs. Intersecting
+these coordinate spaces proves the case \(k=1\).
+
+For \(k\ge2\) we have \(T_k\subseteq\mathcal H\). Indeed in the
+size-\(k\) test of Theorem~\ref{thm:entry-test} its tensor is
+divisible by four with diagonals divisible by eight. Smaller sizes
+only increase the divisibility, and singletons contain \(G_2\).
+We count \(\mathcal H/T_k\).
+
+\smallskip
+\noindent\emph{The first reduction for \(k\ge3\).}
+Write \(g=I+2^{k-1}B\) in \(\mathcal H\). In a fan for any
+size-\(k\) member, the diagonal of \(B\) is even, also for \(k=3\)
+by the equation on the two inside diagonals. Thus \(B\bmod2\)
+defines a graph \(E\) on the strand covectors with even degrees.
+The outside rows vanish modulo two, so all its edges lie in \(W\).
+For \(k\ge4\) the sum test gives even edge count, since removing
+the pivot removes an even number of edges. All strand diagonals
+then vanish modulo four, including the pivot by the sum formula
+of Section~\ref{sec:labels}. For \(k=3\) the same divisibility
+holds when \(E=0\), by the two inside equations and the pivot
+formula. That formula modulo four uses only symmetry modulo four.
+Thus the kernel of \(g\mapsto E\) is \(\mathcal H\cap T_{k-1}\).
+
+\smallskip
+\noindent\emph{Counting the kernel.}
+Inside \(T_{k-1}\) all smaller sets work by the containment just
+proved. At size \(k\) the normalized tensor is \(2A\). Its outside
+block must vanish modulo four and its outside diagonals modulo
+eight. Thus every edge of \(J\) must meet the set and every marked
+vertex must belong to it. The inside equations at \(k=3\) are
+automatic. At \(k=4\) the equation
+\(\Lambda(2A)\equiv4A_{13}\bmod4\) requires an even number of
+edges away from the pivot, equivalently an even total. For \(k>4\)
+the sum test is automatic.
+
+Consequently \(J\) belongs to the binary cycle space of \(P\),
+the space of edge subsets with even degrees, and marks lie in \(W\).
+For any graph \(X\) this space has dimension \(b(X)\), since the
+edges off a spanning forest are free and determine the forest
+edges from the leaves inwards. Edge parity has rank \(\eta(X)\)
+on it, since cycles span. Equating edge and mark parity costs
+one dimension when either functional is nonzero. At \(k=4\)
+both must vanish separately. This gives precisely the stated
+\(m=\log_2[\mathcal H\cap T_{k-1}:T_k]\).
+
+\smallskip
+\noindent\emph{Which first reductions lift?}
+For \(k\ge4\) the size-\((k-1)\) test uses \(2B\). Its outside
+block requires each edge of \(E\) to meet that set. This suffices.
+The diagonals of \(2B\) vanish modulo eight, the inside equations
+for \(k-1=3\) hold by evenness of \(2B\), and for \(k-1=4\) the
+sum equation holds by the even edge count of \(E\). At all smaller
+sizes at least two extra factors of two occur, so the tests hold
+even for pairs.
+
+For \(k\ge5\) take any even-degree graph \(E\) of even size
+in \(\mathcal L\). The empty graph lifts by the identity.
+Otherwise choose \(p\in W\) and prescribe
+\[
+ B\equiv\sum_{\substack{ij\in E\\ i,j\ne p}} E_{ij}\pmod8
+\]
+at depth \(k-1\) by the integral construction above, writing \(E\)
+also for its edge set. The pivot edges are recovered by degree
+parity and the pivot diagonal vanishes modulo four because the
+nonpivot edge count is even. Every label outside \(W\) has zero
+row modulo eight in this fan. Theorem~\ref{thm:labels} therefore
+gives every size-\(k\) test at once. For \(k=4\) a nonempty graph
+with these parities requires at least four vertices. Then \(W\)
+is the unique largest member. Its nonpivot edges form an even
+subset of the inside pairs, so Proposition~\ref{prop:layers}
+supplies the lift.
+
+For \(k=3\) a nonzero \(E\) must be the triangle on the unique
+largest member. The outside block test on \(2B\) again forces
+each requested pair to meet every edge. Such a pair lies in the
+triangle, so its test already holds for any lift in the triangle
+image. The inside pair in Proposition~\ref{prop:layers} supplies
+such a lift. All singletons contain \(G_2\).
+Thus the possible \(E\) form the cycle space of \(\mathcal L\)
+with edge parity imposed exactly for \(k\ge4\). This gives
+dimension \(a\), proving the formula for \(k\ge3\).
+
+\smallskip
+\noindent\emph{Pairs.}
+For \(k=2\) the first layer of each pair image is the line on
+that pair. By the singleton calculation a nonzero common class
+is possible only for one distinct pair containing every requested
+singleton. Its pure meridian realizes the class. This gives \(a\).
+
+For \(g=I+4A\) in \(\mathcal H\cap G_2\), the diagonal of \(A\)
+modulo two is linear on the strand covectors. Its values sum to
+zero and are supported on \(W\) by the outside block test on
+\(2A\). Hence they give one further dimension exactly for \(w=2\),
+realized by the square of the pure meridian, now regardless of
+the singletons. The remaining kernel is \(\mathcal H\cap T_1\).
+
+In that kernel the outside block again requires \(J\) to lie
+in the cycle space of \(P\). For a pair \(\{p,i\}\) and an
+outside vertex \(j\), the outside diagonal equation on \(2A\)
+in the fan at \(p\) reads
+\[
+ d_j'=J_{ij}=\tfrac12\deg_J(j)\bmod2 .
+\]
+Indeed \(j\) has even degree and its only possible neighbours are
+\(p,i\). Thus all pairs agree on each forced mark. Assigning
+half-degrees modulo two everywhere meets \eqref{eq:mark-parity}
+by the degree sum formula. We can still change any even subset
+of marks in \(W\), giving \(\max(w-1,0)\) dimensions in addition
+to \(b(P)\). This proves the formula for \(m\) and completes
+the count.
+\end{proof}
+
+\begin{corollary}\label{cor:all-sets}
+Let \(I_j=\bigcap_{|S|=j}N_S\). Then \(I_j=T_j\) for
+\(2\le j\le n-2\), whereas
+\[
+ \log_2[I_{n-1}:T_{n-1}]=\binom{n-1}{2}-1 .
+\]
+\end{corollary}
+\begin{proof}
+In both cases \(W\) is empty. Through size \(n-2\) every pair can
+be omitted, so \(P\) has no edges. At size \(n-1\) it is complete
+and the edge count must be even by \eqref{eq:mark-parity}.
+\end{proof}
