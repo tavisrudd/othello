@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1641
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author approved the proposed first priority revision after C1639 and C1640. Local only.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 09:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 09:24]
+  Note: sym5-fano-family cofinite specialization and exact degree law. Reviewed, replayed, local v0.10.0 at 7856cf2.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,14 +39,19 @@ Revise sym5-fano-family for cofinite specialization and sharp extension degrees
 
 Own notes/C1641, lane card metadata and papers/sym5-fano-family plus its local forward mirror. See brief.org for approved scope. Require independent review, evidence check, PDF inspection and release replay.
 
-* TODO Revise sym5-fano-family for cofinite specialization and sharp extension degrees
+* DONE Revise sym5-fano-family for cofinite specialization and sharp extension degrees
 :PROPERTIES:
 :ID: org:01a27a79-5ffb-756b-b8ee-e97440c4bb71
 :ADDED: [2026-12-15 Tue 09:11]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 09:24] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Approved brief and checklist in [[file:brief.org]]. Reviews in [[file:math.org]]
 and [[file:lit.org]]. Decisions and checks in [[file:release.org]]. Directed
 proof review in [[file:sol.org]], prior results in [[file:screen.org]].
 Authority 23b577401. Accepted with local corrections. No outstanding
-mathematical blocker. No visual companion. Ready for local export.
+mathematical blocker. No visual companion. Local export verified at 7856cf2, tag v0.10.0. Checklist complete.

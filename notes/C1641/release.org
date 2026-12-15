@@ -69,3 +69,11 @@ unknown. Determining them needs integral coordinates or independent
 primitive tests. Faltings supplies no explicit list of exceptions or
 uniformity as the prime varies. These are outside this revision. No
 incidental discovery separate from the intended release checks.
+
+Local mirror sym5-fano-family 7856cf2d0c98f64aee3ffa4e35d22029ee07e85d,
+lightweight v0.10.0 verified at HEAD. Export verification hash
+e49596ce815432b4d9d6e231563ca896243110f41e51534efa3648606abd7185.
+Clean mirror before and after make release-check. Identical replay
+results and byte-identical PDF SHA-256
+c8037f13402ec921a51c3bfe9588b973eb1074dcfb97939ce8ca67244b6e7d8e.
+Portfolio mirror 56f1bf9 matches both authority files. Nothing pushed.
