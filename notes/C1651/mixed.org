@@ -75,7 +75,11 @@ the inverse Euler factor of C1649/transition.org. For q≡1 mod l,
 
 by substitution X=−Z since J_h(−1)≡0 for h>0. Here β_j are the
 normalized elliptic monomials of C1649. All coefficients are l-integral
-by triangularity. In rank two, E_q(Z)=λ_1−Z−Z^{-1}, a sign check.
+by triangularity. In rank two, D_1(Z)=λ_1−Z−Z^{-1} and the actual
+indexed multiplier is E_q(Z)=Z λ_1−Z²−1. Indeed the two rank-zero
+cosets contribute z+z^{-1} and the q−1 nonzero graphs contribute
+z^{-1} times the indexed translate. In general D_k has Laurent
+exponents between −k and k by induction, so E_q is a polynomial.
 
 * One primary step
 :PROPERTIES:

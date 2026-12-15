@@ -1,0 +1,50 @@
+#+title: C1651 · Supplement to the C1648 priority screen
+#+date: 2026-12-15
+
+Main pass 0/2 external sources full text. Separate counts in sol.org
+and terra.org. Additional comparison of primary preprints by cached
+pdftotext line number (all attribution confined to these versions).
+
+- Marius Fischer and Asbjørn Christian Nordentoft, Diophantine rank
+  stability and non-vanishing of L-functions, arXiv:2606.31646v1.
+  Partial. Cached SHA-256
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  Introduction lines 326–345, §3 lines 1314–1472 (horizontal
+  groups and Theorems 3.1–2 through orbit argument), 1482–1506
+  Cor 3.3, §5 lines 2450–77 Lemma 5.1, 2574–96, 2600–25,
+  2632–2756 Theorem 5.3 and its induction and count, §6 lines
+  2933–53 Cor 6.3 and application. Compare sol.org and C1648/sources.org
+  for §4. The corollary is used directly as stated. No independent
+  check of the original Euler system proof.
+- Barry Mazur and Karl Rubin with appendix by Michael Larsen,
+  Diophantine stability, arXiv:1503.04642v3. Partial. Cached SHA-256
+  3f84ac2a0f92592c68b15b1c35a51d15ee8ccb7b28094f8b2e4e20f8612363ce.
+  Opening lines 1–9 and §4 lines 453–473, Theorem 4.1 and construction.
+  They iterate cyclic extensions over growing bases with increasing
+  order primes, obtaining uncountably many stable fields with prescribed
+  finite splitting. The displayed theorem does not prescribe the
+  abelian product over Q in infinite.org.
+
+Web search_query medium on 15 Dec 2026. Split on ≥25 hyphens, trim,
+retain blocks with https://, duplicates kept. [returned/inspected].
+Read leading line of first five, truncated at 110 characters for
+queries 1–8 and 125 for 9–11. Screened for simultaneous central values,
+higher-rank tame characters and infinite abelian stability with
+prescribed group. Short or repeated headings have little sensitivity.
+Only the two above used here, together with the separate worker
+records and the C1648 comparison. This targeted pass uses no citation
+graph inference. MathSciNet NOT COVERED (institutional), Google Scholar
+NOT COVERED (automation restrictions). No new zbMATH screen in this
+pass. No claim about unpublished work or absence from the literature.
+
+1. [19/5] "symmetric powers" "non-vanishing" abelian extensions twists simultaneous GL2n Dirichlet characters Shalika central values Fischer Nordentoft
+2. [19/5] "Diophantine rank stability" Shalika horizontal GL2n nonvanishing odd symmetric powers automorphic twists abelian extensions
+3. [18/5] "nonvanishing" "abelian extensions" central L-values symmetric cube symmetric fifth finite abelian group twists higher rank GL(n)
+4. [18/5] "horizontal" "Shalika" modular symbol nonvanishing anticyclotomic tame twists GL(2n) 2026
+5. [14/5] "infinite abelian extension" "rank stability" elliptic curves infinite product cyclic primes rank zero nonvanishing Q abelian fields
+6. [18/5] "infinite abelian" elliptic curves "non-vanishing" all characters Dirichlet twists products primes rank stability Fearnley Kuwata
+7. [22/5] "Diophantine stability" "infinite" abelian extensions every finite abelian group elliptic curve cyclic Mazur Rubin Larsen rank Q
+8. [23/5] "non-vanishing" twists abelian extensions counting discriminant simultaneous automorphic higher rank Shalika symmetric powers horizontal December 2026
+9. [19/5] "abelian extensions" "Diophantine stability" Galois group elliptic curves infinitely many uncountably many Mazur Rubin rank stability abelian field 2026
+10. [17/5] "finite local degrees" "elliptic curves" torsion rank zero infinite abelian extensions stability nonvanishing Hilbert tenth
+11. [18/5] "rank stability" "Fischer" "Nordentoft" count nonvanishing finite abelian extensions horizontal preprints Abelian varieties 2026

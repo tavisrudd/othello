@@ -1,0 +1,116 @@
+#+title: One abelian extension for all sufficiently large order primes
+#+date: 2026-12-15
+
+* Consequence of the mixed construction
+:PROPERTIES:
+:ID: org:01a27ae8-24c3-73b0-85f5-85c73a7a7223
+:ADDED: [2026-12-15 Tue 11:12]
+:END:
+
+Keep the fixed list, F, C, U and exclusions of mixed.org. There is
+a totally real abelian extension M/Q with group
+
+  ∏_{l prime, l>B} ∏_{m≥1} ∏_{k≥1} Z/l^m
+
+for a single B such that every continuous finite-order character gives
+simultaneous central nonvanishing. For any prescribed real function
+h(q)≥1 tending to infinity on primes one can arrange that all finite
+local degrees are ≤h(q), all decomposition groups are cyclic and M
+has the Northcott property (finitely many elements of bounded absolute
+Weil height). Ramification is tame and supported on
+primes of the prescribed class outside the exclusions. Every finite
+quotient character kills U. Thus every finite abelian group supported
+on primes >B occurs as a quotient in one such extension. This last
+statement concerns existence inside M. The field count in mixed.org
+does not require all counted fields to lie inside M.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27ae8-24c3-73b0-85f5-85c613ef9ef2
+:ADDED: [2026-12-15 Tue 11:12]
+:END:
+
+Enumerate the indicated cyclic factors. At a finite stage let R be
+the finite set of previously ramified primes. Throughout, exclude
+ramification at primes ramified in F and avoid reusing any prime in R.
+For the next factor l^m we may no longer assume that l is smaller than
+the order primes of previous factors. Instead require the new auxiliary
+primes to split in Q(μ_N) for N the product of R. All old characters
+are trivial there, so the unit test is just the original one. Require
+also that all primes in R and all primes r with h(r)<D_t split in the
+new cyclic factor by adjoining them to U and excluding them as
+conductors at this stage. Here D_t is the product of orders through
+stage t. These additional constraints are finite at every stage.
+Also exclude from the new ramification every prime ramified in any
+field Q(α) with [Q(α):Q]≤D_t and absolute multiplicative height
+H(α)≤t. This list too is finite by the usual bounded-degree
+Northcott theorem. Use solely depth m and quotient order l^m for the
+entire correction step. We need positive density at each stage with
+no uniform lower bound.
+
+Here is the compatibility check even when l belongs to R or the growing
+power constraints meet R. Take l>[F:Q] unramified in F and K the field
+obtained by adjoining μ_{l^m} and the l^m-th roots of the enlarged U.
+The group over the cyclotomic part is an abelian l-group. Complex
+conjugation inverts it, so the maximal abelian subfield is exactly
+Q(μ_{l^m}) by oddness. This uses no independence of the radicals.
+
+The fields F and Q(μ_N) are disjoint by ramification. In the group of
+their compositum every l-subgroup is central since l>[F:Q], and the
+same holds in each quotient (use the image of a Sylow subgroup).
+In the common quotient with Gal(K/Q) the radical group must therefore
+be central, hence trivial by inversion. The intersection lies in
+Q(μ_{l^m}). Since F is unramified at l, inertia at l in F(μ_N)
+is contained in the cyclotomic factor of order at most l−1 coming
+from l itself. The intersection is Q when l does not divide N and
+Q(μ_l) otherwise, by total ramification. The prescribed class on F
+and the identities on Q(μ_N) and K are consequently compatible.
+
+The extension F(μ_N)K/F is solvable. Each elliptic residual projection
+over the joint field is SL2 by C1649, so the same union bound produces
+the primes needed for every stage with a threshold independent of t.
+The finite correction in mixed.org yields a cyclic factor with fresh
+conductor and preserves all nonzero indexed periods. Disjoint supports
+give the direct product at every finite step. Taking the union gives
+the claimed profinite group, and each continuous finite-order character
+factors through a finite step. At a fixed prime r only the initial factors with
+D_t≤h(r) can contribute. Their product order is at most h(r), including
+the empty case. At unramified primes the resulting finite decomposition
+group is cyclic. At a prime ramified at stage t all earlier factors
+split by the condition on μ_N and all later factors split by the
+condition on R. The decomposition group is therefore a subgroup of
+the single cyclic factor at t. No equality with inertia is needed.
+
+Finally an element first appearing at stage t has degree at most D_t.
+The inertia groups of the fresh primes generate the new cyclic factor
+inside the product, since the full-order generator prime maps onto it
+and is unramified in the old field. Thus Q(α) for such an element
+ramifies at a fresh prime. Indeed Q(α)/Q is abelian and killing the
+new factor would put α in the preceding field. By the exclusion
+above H(α)>t. Bounded height therefore restricts α to a finite initial
+stage, where ordinary Northcott applies.
+
+* Elliptic consequence
+:PROPERTIES:
+:ID: org:01a27ae8-24c2-751a-9b2d-6296655fa0ff
+:ADDED: [2026-12-15 Tue 11:12]
+:END:
+
+For each weight-two input (n_i=1) write A for the corresponding
+quadratic twist of the elliptic curve. Then M can be chosen with
+A(M)=A(Q) simultaneously for those inputs. Include two distinct
+common good primes r,s in the fixed splitting constraints. For every
+finite subextension L the nonvanishing gives finiteness of A(L)
+by Fischer–Nordentoft Corollary 6.3 and isogeny invariance of rank.
+The prime-to-r torsion injects by reduction at r and the r-primary
+torsion at s. Hence |A(L)|≤|A(F_r)| |A(F_s)|. Choose B larger than
+all these fixed bounds. The action of Gal(L/Q) on this finite set
+is trivial since no prime divisor of its order divides the factorial
+of the bound. Pass to the union. No higher symmetric-power Selmer
+vanishing is inferred.
+
+In fact two choices at each node with disjoint new conductor support
+give continuum many pairwise nonisomorphic such extensions. Reserve
+a ramified prime on each side and permanently exclude the other
+side's prime down that branch. Only finitely many exclusions have
+been made at each node. The ramification sets separate branches.
