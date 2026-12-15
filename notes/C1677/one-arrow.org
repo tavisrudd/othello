@@ -7,8 +7,7 @@
 :ADDED: [2026-12-15 Tue 16:36]
 :END:
 
-Replace the residual choice 5,20 and determinant 13 of
-[[file:affine.org][the affine argument]]. Let a generate the multiplicative
+Let a generate the multiplicative
 group of the field with 29 elements. In the positive case
 prescribe residual elliptic Frobenius
 \[
@@ -44,38 +43,8 @@ order 14 is the unique choice giving six distinct
 values with this single arrow. Nothing about an actual
 elliptic Frobenius at a small prime is needed.
 
-* The square lemma still applies
-:PROPERTIES:
-:ID: org:01a27c10-680d-7758-92f0-73fd1fbbc099
-:ADDED: [2026-12-15 Tue 16:36]
-:END:
-
-Take the prime-to-29 lift in the finite elliptic and quadratic
-image as in [[file:affine.org][the affine fibre proof]], now of order 28,
-and average there on the twisted T[n]. The unsquared fixed
-line is again the only fixed line of the square. Translation
-changes the projected value by twice the requested element.
-In the kernel K after translation, the same generator and
-six-cycle survive from t, with exponent \(7\cdot29^b\)
-on the local Frobenius. The prescribed s satisfies
-\(s^{28\cdot29^b}\in K\) for large b.
-
-In [[file:square.org][the six-line lemma]] let H be generated using all
-integer iterates of the inverse-transpose automorphism σ.
-The finite cyclic subgroup on each torus still lies in Γ
-and products use independent variables. H is connected and
-normalized by Γ and σ. The Lie and block arguments are
-unchanged. The permutation π in the normalizer of P now
-has order modulo P dividing both \(28\cdot29^b\) and 6!,
-hence dividing four. Indeed σ raised to \(28\cdot29^b\)
-is conjugation by an element of Γ up to scalar, and
-\((AA^{-t})^{14\cdot29^b}\in\overline{\mathbf F}_{29}^\times
-\Gamma\). On blocks the permutation of \(A^{-t}\) is also π.
-The only use of order two in that lemma is to exclude the
-odd-order derangement (3,3) in a nonidentity coset. Order
-four works equally well. For the identity coset use the
-block cycle as before when the block size is odd. This
-proves the same avoidance in the new fibre.
+Use [[file:dual.org][the extra elliptic digit]] and [[file:affine.org][the finite fibre]]
+to impose exact depth and odd avoidance.
 
 * Check the interfaces before dropping weights
 :PROPERTIES:

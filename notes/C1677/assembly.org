@@ -49,10 +49,9 @@ In particular one never takes a limit of raised eigenforms.
    computation detecting the order-29 point (20,32) at 71.
    This gives a nonzero reduction in H¹ over the rationals.
    Restrict to F, where corestriction back multiplies by four.
-   The [[file:start.org][two local tests]]
-   at 3 and 11 give the full elliptic image over F.
-   Therefore T[1]
-   is absolutely irreducible with no invariants. Inclusion
+   The [[file:start.org][two local tests]] at 3 and 11 give the full elliptic
+   image over F. Thus T[1] is absolutely irreducible with
+   no invariants. Inclusion
    T[1]→T[n] is injective on H¹ by the exact sequence, so the
    reductions of z have order \(29^n\) for every n. This bypasses
    the auxiliary check at 5. Rational localization at 71 is zero.
@@ -143,8 +142,7 @@ a there and write \(\pi_0=\bar A_0\). The reverse integral
 against \(\bar a\) pairs nontrivially with the original input.
 
 Now choose [[file:split.org][one split t]] with scalar elliptic image of order
-seven modulo 29. Omit both extra congruences in that
-construction by [[file:affine.org][the affine argument]]. At *both*
+seven modulo 29. At *both*
 places over t, the cyclic span of the reverse function admits
 the unramified source as quotient. Its complete-flag module
 tensored with the line oscillator's row module contains the
@@ -243,7 +241,7 @@ Use [[file:affine.org][the finite fibre proof]] in this order.
    over F, keeping the elliptic action at depth n+1,
    Γ=r(K) contains both the tame generator and a monomial
    six-cycle from Frobenius raised to \(7\cdot29^b\)
-   for b sufficiently large. Also \(s^{28\cdot29^b}\in K\).
+   for b sufficiently large.
    Conjugate duality gives
    \(r(shs^{-1})=A r(h)^{-t} A^{-1}\) for \(h\in G_F\),
    hence \(r(s^2)=c AA^{-t}\) by Schur for a scalar c.

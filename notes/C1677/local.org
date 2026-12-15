@@ -92,7 +92,7 @@ in a torsion-free ball about one.
 :END:
 
 Take \(t>1000\) split completely in F with the stipulated scalar
-elliptic class of order seven, \(t\equiv1\bmod7,\ t\equiv4\bmod13\).
+elliptic class of order seven modulo 29.
 Avoid all fixed defects. At each of \(t_1,t_2\) over t choose a
 first projection and write \(C=\mathrm{GL}_6(\mathbf Z_t)\).
 Here \(\sigma_0\) is unramified tempered, so its full unramified

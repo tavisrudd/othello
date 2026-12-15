@@ -7,17 +7,9 @@
 :ADDED: [2026-12-15 Tue 16:32]
 :END:
 
-Keep the first descent and definite construction of [[file:assembly.org][the proof]].
-In [[file:split.org][the choice of t]] omit both congruences at 7 and 13.
-It suffices to take t>1000 split completely in F, with
-arithmetic Frobenius a scalar of order seven on E[29].
-These conditions are compatible by abelianization and
-ramification at 29. In particular the determinant t
-has order seven modulo 29 and 29 does not divide t⁶−1.
-Keep the two generating Green types. Neither the flag
-calculation nor the identification of the tame generator
-uses the omitted congruences.
-
+Use [[file:split.org][the two fixed Green types at t]]. Choose the raising
+prime by [[file:dual.org][the exact-depth prescription]], with
+[[file:one-arrow.org][the primitive elliptic ratio]].
 The new order of operations is to prescribe the *entire*
 elliptic and affine datum, then vary the odd square in
 its fibre. This replaces the Sylow normalizer argument,
@@ -95,61 +87,26 @@ to six, so its image is still a monomial six-cycle.
 This is why imposing even a large finite list costs
 nothing in the square step.
 
-Fix *any* lift s outside \(G_F\) with elliptic reduction
-\(\pm\operatorname{diag}(5,20)\). Then \(s^{14}\)
-is trivial on E[29], so \(s^{14\cdot29^b}\in K_n\)
-for large b. Polarization and Schur give
+Fix *any* s outside \(G_F\) in \(G_k\). Since the
+corrected six-block is conjugate self-dual and remains
+absolutely irreducible after reduction, polarization
+and Schur give
 \[
   r(shs^{-1})=A r(h)^{-t}A^{-1}\ (h\in G_F),\qquad
-  r(s^2)=a AA^{-t}.
+  r(s^2)=c AA^{-t}.
 \]
-Apply [[file:square.org][the six-line lemma]] with the following small
-extension. In its hypothesis replace 7 by any integer
-d coprime to 6!, here \(d=7\cdot29^b\). In the
-definition of H take the 2d iterates. The induction
-on tori, Lie algebra, block and dimension arguments
-are identical. In the permutation quotient π normalizes
-P and \((\pi^2)^d\in P\), so \(\pi^2\in P\)
-by coprimality. The rest of the proof uses only this
-inclusion. The number of factors never enters the
-degree bound, which is separate in each variable.
-This yields \(u\in K_n\) with
+Here c is a scalar. Indeed applying the first relation
+twice gives the same conjugation as \(r(s^2)\). The
+indicated inverse-transpose action normalizes Γ by
+normality of \(K_n\). Apply [[file:square.org][the six-line lemma]].
+It gives \(u\in K_n\) with
 \[
-                r((us)^2)=a(r(u)A)(r(u)A)^{-t}
+                r((us)^2)=c(r(u)A)(r(u)A)^{-t}
 \]
 having six distinct roots outside the prime field.
-The affine action of us is exactly that of s, hence
-so is that of its square.
-
-* Prescribing the affine datum
-:PROPERTIES:
-:ID: org:01a27c0d-1d62-763b-8f92-3b258642956f
-:ADDED: [2026-12-15 Tue 16:32]
-:END:
-
-First choose an s with the required residual sign and
-take its prime-to-29 part in the finite elliptic and
-quadratic image only. The resulting element in that
-image has order 14 and a lift s to \(G_k\). On the
-twisted T[n] the unique line fixed by its square is
-fixed before squaring. Indeed this is true modulo 29
-and follows integrally by the order-14 averaging projector
-P. On \(\ker(\rho_n|_{G_F})\), z surjects onto T[n]
-if its reduction is nonzero in H¹ over F. The elliptic
-image contains the central −I by taking a prime-to-29
-lift, so inflation contributes zero to residual H¹.
-Use absolute irreducibility and Nakayama on the image
-of the kernel. Therefore for a suitable v in that kernel
-\[
-                 Pz((vs)^2)=2P(z(v)+z(s))
-\]
-is a generator. Apply the finite fibre result to vs.
-At no stage take a prime-to-29 part of the affine
-translation. Use Chebotarev as in [[file:exponent.org][the exponent proof]].
-The depth and pairing conclusions are unchanged.
-
-In particular the mechanism does not require a single
-odd Galois element centralizing the even Galois image.
-It uses two different powers of one local Frobenius
-and two different powers of tame inertia, each for
-a specified quotient.
+The prescribed affine action of us is exactly that
+of s, hence so is that of its square. This assertion
+has no order constraint on the prescribed s. In
+particular the elliptic Teichmüller lift, scalar
+perturbation and cocycle translations can all precede
+this step.

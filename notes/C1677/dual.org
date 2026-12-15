@@ -116,8 +116,7 @@ simultaneous evaluation so the right hand side on the
 chosen summand equals λ. No choices of representatives
 need to respect addition at the cochain level.
 
-Now apply [[file:affine.org][the finite fibre result]] with the exponent
-modification in [[file:one-arrow.org][the primitive ratio calculation]].
+Now apply [[file:affine.org][the finite fibre result]].
 Use level n+1 on the elliptic action and keep a finite
 list of cocycles representing generators for both signs.
 They are unramified on inertia at t. The kernel over the

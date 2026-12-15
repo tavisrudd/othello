@@ -24,20 +24,11 @@ There is no change to the moving inert prime of level raising.
 
 Take F⁺=Q(√3), F=F⁺(√−11) and E=176c2. Before varying
 the raising depth, choose one rational prime t>1000 outside
-all finite exceptions with
-
-- complete splitting in F,
-- scalar action of order seven on E[29] by arithmetic Frobenius,
-- t ≡ 1 modulo 7 and t ≡ 4 modulo 13.
-
-Indeed [[file:../C1554/discriminant.org][the residual image]] is GL₂ over the field of 29
-elements. Its abelianization is the determinant, so any
-intersection with F(μ₇,μ₁₃) lies in Q(μ₂₉), totally ramified
-at 29. The abelian field is unramified there. The other
-three prescriptions are independent by ramification at 7
-and 13. Apply Chebotarev. In particular t modulo 29 has
-order seven by the determinant. Hence 29 does not divide
-t⁶−1. The congruence modulo 13 has order six.
+all finite exceptions split completely in F, with arithmetic
+Frobenius acting as a scalar of order seven on E[29].
+Use [[file:start.org][the full elliptic image over F]] and Chebotarev.
+Then t has order seven modulo 29 by the determinant.
+In particular 29 does not divide t⁶−1.
 
 At both places of F⁺ over t prescribe on the projected
 cuspidal τ the inflated cuspidal representation of GL₆
@@ -79,87 +70,9 @@ extension. The reduction is already irreducible by this
 cyclic permutation. In particular the residual global
 six-block is absolutely irreducible as well.
 
-* Three uses of the same cyclic inertia
-:PROPERTIES:
-:ID: org:01a27bfa-74ff-74da-97a4-2776fe05010d
-:ADDED: [2026-12-15 Tue 16:12]
-:END:
-
-1. The element of order seven acts as one primitive scalar
-   on R in characteristic zero since t ≡ 1 modulo 7. It
-   supplies the translates in [[file:../C1554/odd-by-parity.org][the odd invariance test]].
-2. An element of order 13 in the tame image has six
-   distinct nontrivial eigenvalues, including after reduction.
-   The singleton gives the seventh line. The same inertia
-   element works simultaneously at all conjugate places by
-   transport, since the 13-primary tame quotient is procyclic
-   and each character used is primitive on the indicated
-   quotient. Its 29-cyclotomic value is one. This gives
-   [[file:../C1554/pel-shift.org][the two split generic factors]] by Chebotarev.
-3. Use a pro-13 Sylow of inertia in [[file:../C1554/finite-odd.org][the integral image proof]],
-   including the conjugate system. It fixes the entire
-   elliptic lattice and maps trivially under the residual
-   cocycle on its kernel. The residual seven lines on each
-   factor are distinct. Any containing finite 13-Sylow of
-   the residual image of that cocycle kernel is diagonal
-   in these lines since 13 exceeds seven. Its normalizer
-   acts by permutations with diagonal kernel, hence has
-   order prime to 29. The same Sylow argument gives the
-   full lattice after intersecting both odd kernels. We
-   do not need a characteristic-zero realization of the
-   residual cocycle quotient.
-
-* A fourth use by varying the square
-:PROPERTIES:
-:ID: org:01a27bfa-74ff-74da-97a4-2775e9ee44ec
-:ADDED: [2026-12-15 Tue 16:12]
-:END:
-
-Choose s₀ in the absolute Galois group of F⁺ lifting
-arithmetic Frobenius at a place over 13. As in
-[[file:../C1554/combined-place.org][the elliptic calculation]], this is in the nontrivial
-coset for F/F⁺ and has residual elliptic roots 5,20 of
-orders 14 and 7. We make no local assumption on R at 13.
-Write K for the kernel of E[29] on the absolute Galois
-group of F and Γ for its image under the residual six-block
-r. This kernel is larger than the full lattice kernel used
-in step 3. It contains the inertia at t and the seventh
-power of its local Frobenius. Thus Γ contains both the
-diagonal generator and a monomial six-cycle.
-
-The corrected block is conjugate self-dual. This also
-follows from its unitary normalization at almost all
-unramified split places, density and semisimplicity.
-Hence \(r(s_0 h s_0^{-1})=A r(h)^{-{\rm t}} A^{-1}\)
-for some invertible A over the algebraic closure, by
-absolute residual irreducibility. The automorphism
-normalizes Γ. Applying it twice and using Schur's lemma
-gives \(r(s_0^2)=a A A^{-{\rm t}}\) for a scalar a.
-Since \(s_0^{14}\in K\), the seventh power condition
-of [[file:square.org][the lemma]] holds. For k in K,
-\[
- r((k s_0)^2)=a(r(k)A)(r(k)A)^{-{\rm t}}.
-\]
-Choose k by the lemma. This preserves both residual elliptic
-roots and puts all six odd roots outside the prime field.
-Use the prime-to-29 part in the compact image of the full
-elliptic lattice, the quadratic quotient and the residual
-odd data with their conjugates. The elliptic reduction
-is unchanged. The square on r has order prime to 29 by
-the distinct roots, so it too is unchanged. Equivalently
-take compatible powers congruent to one on the finite
-prime-to-29 image and tending to zero on the pro-29 part.
-
-The fixed sign on the simple elliptic line is still positive.
-Continue with [[file:../C1554/exact-depth.org][the affine translation and scalar adjustment]].
-The odd test at the moving prime requires a simple central
-root one and avoidance of the prime field, as checked in
-[[file:../C1554/finite-odd.org][the precision audit]]. Ratios with the singleton and products
-with even roots are controlled because all even residual
-roots lie in the prime field. The two-factor regularity
-test for concentration uses step 2 separately. No ratio
-condition on distinct off-center roots of this square
-is used.
+Use [[file:affine.org][the finite fibre]] for concentration, scalar
+translation and the odd square condition. Use
+[[file:dual.org][the exact-depth prescription]] at the raising prime.
 
 * Read depth
 :PROPERTIES:
@@ -182,8 +95,7 @@ attributes this to transfer. Hence both t-components are
 covered including their ramification. Partial primary check
 of pp. 43–44, cache Labesse-CBCM-2011, PDF SHA-256
 5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865.
-Use Dalal's proof for the gap condition as in the referee
-report. For the first transfer keep all proper matches fixed
+Use [[file:holomorphic.org][the holomorphic index]] for the gap condition. For the first transfer keep all proper matches fixed
 before interpolation and use Hamann–Lee Assumption 1.8,
 Table (1) and Theorem 5.2. No second comparison at inert
 prescribed types remains.
