@@ -1,5 +1,7 @@
 # Sharp Mean Leakage Costs for Transversal Logical Gates
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219786-blue.svg)](https://doi.org/10.5281/zenodo.25219786) · Originally published 2026-12-15 ([10.5281/zenodo.25219787](https://doi.org/10.5281/zenodo.25219787))
+
 Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
