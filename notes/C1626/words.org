@@ -1,0 +1,69 @@
+#+title: strand-deletion-images · optimal word length for commuting hard instances
+#+date: 2026-12-14
+
+* Statement and relation to the current paper
+:PROPERTIES:
+:ID: org:01a277c7-3cad-740a-9c14-173380b13e2f
+:ADDED: [2026-12-14 Mon 20:37]
+:END:
+
+The circuit-to-cover reduction in [[file:../../papers/strand-deletion-images/selection.tex][the selection section]] survives the directed check. Wire cliques preserve unused inputs, isolated assignments have conflicts with wire values, a size-tight cover in the doubled graph has no partially selected pair, and a nonzero row occurs at every label. The chain recurrence uses disjoint pairs of indices in each subword. The bound of \(O(n^3 k^2)\) letters can be replaced by \(O(n^2)\) for the reduction. The following worst-case length theorem explains the scale. It concerns shortest representatives of matrices, allowing different braids with the same image.
+
+Use \(n=2m\ge12\) strands, \(z_i=a_{2i-1}\) and an integer h≥1. As J varies over simple labelled graphs on m vertices, the worst minimum number of signed Artin letters representing
+\[
+             g_J=I+2^h\sum_{\{i,j\}\in E(J)}E(z_i,z_j)
+\]
+is \(\Theta(n^2+nh)\). The upper construction is pure. The lower bound applies even without a purity requirement. It holds for the whole graph family, without claiming that every reduced instance has that length. In fact at \(h\asymp n\) it is attained on explicit perfect or near-perfect matchings. A common even integer multiplier \(2M\ne0\) has the same result with \(h=1+\lfloor\log_2|M|\rfloor\). Constants are absolute.
+
+* Routing and gathering a row
+:PROPERTIES:
+:ID: org:01a277c7-3cad-740a-9c14-1732c0b30c40
+:ADDED: [2026-12-14 Mon 20:37]
+:END:
+
+A swap of consecutive pairs is
+\(\sigma_{2i}\sigma_{2i-1}\sigma_{2i+1}\sigma_{2i}\).
+Applying the two-coordinate block in [[file:../../papers/strand-deletion-images/integral.tex][the integral conventions]] to the vectors \(1100,0011\) gives respectively \(0011,1100\), and all other pair vectors are fixed. Thus a conjugate can move any constant number of prescribed pairs to any fixed consecutive locations in \(O(n)\) letters. On adjacent pair vectors x,y there is the constant-length pure word \(I+2E(x,y)\) of the selection proof.
+
+For fixed i and \(y=\sum_{j\in J_i} z_j\), \(i\notin J_i\), one can form \(I+2E(z_i,y)\) in \(O(n)\) letters. Walk pair i across the list using swaps, conjugating the adjacent word for each selected neighbour by the permutation prefix that made them adjacent. The prefix products telescope by nesting: if \(P_j\) moves the original pairs to their j-th positions and \(P_{j+1}=S_jP_j\), multiply the conjugates \(P_j^{-1}W_jP_j\) in reverse time order. Between successive words only \(S_j\) remains. Walking to an end first and then sweeping uses linearly many swaps. Each conjugate is pure. Their increments add because all the pair vectors are mutually orthogonal. This includes empty rows.
+
+* Multiplying a row by a large integer
+:PROPERTIES:
+:ID: org:01a277c7-3cad-740a-9c14-1731c6ace0ba
+:ADDED: [2026-12-14 Mon 20:37]
+:END:
+
+Partition the m pairs into three groups of at least two. Assign every edge to one of the three possible unions of two groups containing it, and to just one of its endpoints. Each resulting row has a centre x, a sum y of other pair vectors and at least two unused pairs. Conjugate by \(O(n)\) letters to put the centre and two spare pairs first. Then \(x=a_1\). Use \(v=a_3,\ u=-a_4\) so \(\langle u,v\rangle=1\). These are orthogonal to x and y. The row construction gives \(B=I+2E(y,v)\) in linear length. Here v is an ordinary spare pair vector. We use its neighbouring chain vector u only in a constant-size block.
+
+On the plane spanned by u and v take \(A=T_uT_v^{-1}\) of determinant one and trace three. It has constant word length and fixes x. Put \(b_j=\mathrm{tr}(A^j)\), so \(b_0=2,b_1=3\) and \(b_{j+1}=3b_j-b_{j-1}\). The sequence \(1,b_1,b_2,\ldots\) grows geometrically with successive ratios at most three. Greedy expansion writes any nonnegative integer L as
+\(L=c_0+\sum_{j=1}^d c_j b_j\)
+with \(0\le c_j\le2\) and \(d=O(\log(2+L))\). By Cayley–Hamilton,
+\(A^j+A^{-j}=b_jI\) on that plane. Take the product of conjugates of \(I+2E(x,u)\) by \(A^j\) for \(-d\le j\le d\), with multiplicity \(c_{|j|}\). The middle factor at j=0 occurs only \(c_0\) times. The base is a constant-length pure word by the nonadjacent chain construction, inverted for the sign of u. Neighbouring powers telescope, costing \(O(1+d)\) letters in total. The image has the form
+\[
+                    D=I+2L E(x,u)+c N_x
+\]
+for some integer c. Indeed products of two mixed terms are multiples of \(N_x\) and triple products vanish.
+
+Now \(N_x\) kills both mixed terms on either side. The commutator calculation of the selection proof gives
+\[
+                  [B,D]=I+4L E(x,y).
+\]
+For \(2M>0\) use \(L=\lfloor M/2\rfloor\) and multiply by the unscaled row word if M is odd. For negative M invert. Undo the outer routing. At most \(3m\) rows suffice, giving the desired \(O(n^2+n\log(2+|M|))\). Writing the letters and choosing the digits costs polynomial time in n and the bit length. All nonpure routing or plane words occur only in conjugations.
+
+* Two lower bounds
+:PROPERTIES:
+:ID: org:01a277c7-3cad-740a-9c14-1730ac2560e4
+:ADDED: [2026-12-14 Mon 20:37]
+:END:
+
+Distinct graphs give distinct matrices, by looking at one coordinate in each pair of blocks. The number of length at most l words *up to commutations of distant generators* is at most \(2^{O(n+l)}\). For each index record the count in unary with one delimiter, the signs in order, and for each two consecutive indices the binary interleaving of their occurrences. All interleavings together cost at most \(2l\) bits. These data determine a word up to the indicated commutations. In fact they determine the precedence constraints on all equal or neighbouring indices. Any two linear extensions are connected by swaps of adjacent incomparable letters, by successively moving the desired first letter to the front. This proves a worst-case lower bound of order \(n^2\) without a logarithmic loss.
+
+For a matching on \(r=2\lfloor m/2\rfloor\) covered vertices, take the minor on their odd rows and even columns. It is minus the multiplier times a permutation matrix, since \(\langle e_{2i},z_i\rangle=-1\). Its absolute determinant is \(|2M|^r\). Each signed Artin generator acts on the r-th exterior power with Euclidean operator norm bounded by an absolute constant, since it differs from identity on only a two-dimensional coordinate plane. Submultiplicativity gives length \(\Omega(n\log|2M|)\). Taking the larger lower bound proves the theorem.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c7-3cad-740a-9c14-172fe513dcf3
+:ADDED: [2026-12-14 Mon 20:37]
+:END:
+
+The exponential coefficient needs only linear length in its bit size because the unwanted central term disappears in a commutator. The quadratic graph cost is forced by locality of the alphabet, even though an individual letter can be specified by a logarithmic number of bits. This is an explicit synthesis and length result for an image family. It does not solve exact minimum word length, nor does the information bound assert incompressibility for every graph. Check overlap with unipotent distortion and word metrics in arithmetic groups, and with prior explicit braid synthesis before using a priority formulation.

@@ -52,3 +52,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 See [[file:report.org][finite mean costs and the sharp joint mean and peak budgets]].
 [[file:frontier.org][Supporting lines and both endpoint laws]].
 [[file:asymptotic-check.org][Second-order verification, stability and odd-degree expansion]].
+[[file:polygon-check.org][Independent polygon and budget check, continuous envelope and fourth-order oscillation]].
