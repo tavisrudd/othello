@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1653
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved C1652 and the combined scope after explicit discussion of consolidation.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27b09-e06e-74c7-b844-c67ddc34d781
+:ADDED: [2026-12-15 Tue 11:49]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 11:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1653 — Draft and review odd-symmetric-nonvanishing as one analytic paper
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b09-e06e-74c7-b844-c67c6fa57c10
+:ADDED: [2026-12-15 Tue 11:49]
+:END:
+
+Draft and review odd-symmetric-nonvanishing as one analytic paper
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b09-e06e-74c7-b844-c67be90f697b
+:ADDED: [2026-12-15 Tue 11:49]
+:END:
+
+Own notes/C1653, lane state and papers/odd-symmetric-nonvanishing. Assemble one article, build and check PDF and obtain independent cold review and disposition. Local only. No external release.
+
+* TODO Draft and review odd-symmetric-nonvanishing as one analytic paper
+:PROPERTIES:
+:ID: org:01a27b09-e06e-74c7-b844-c67a024e87ad
+:ADDED: [2026-12-15 Tue 11:49]
+:END:
+
+Tavis approved the [[file:../C1652/brief.org][single-paper charter]] on 2026-12-15 after asking whether
+the subject warrants a separate paper. The instruction “ok, do it”
+authorizes drafting with this scope, audience and title. Retain the
+[[file:../C1652/evidence.org][claim map]] and [[file:../C1652/checklist.md][checklist]] at 2249c0e59 as the baseline.
+The proof package is at 0f8a2cc3d. Preserve one paper, including both
+finite and infinite applications. No merge with existing articles.
