@@ -1,0 +1,94 @@
+#+title: repair-prices · Combined working note · 15 December 2026
+#+date: 2026-12-15
+
+* Charter and evidence
+:PROPERTIES:
+:ID: org:01a27a48-845f-7426-9e0a-697d4b95bafb
+:ADDED: [2026-12-15 Tue 08:18]
+:END:
+- [X] Alias, owner, baseline, evidence and approved choice. See the
+  last section of [[file:brief.org][the brief]]. One combined working note selected
+  by Tavis after considering the two alternatives in [[file:extra-options.org][the plans]].
+  No decision on later journal submissions or division of the material.
+- [X] Reader, purpose and terminology. Coding theory first. Fixed field
+  multiplication versus linear isomorphism is the transition for
+  finite geometers. The first paragraph identifies the public operator.
+- [X] Theorems, mechanism, necessary conditions and boundaries.
+  =thm:ambiguity=, =lem:common-direction=, =lem:short-repair=,
+  =sec:omission= and =cor:gcd= use the two price comparisons and
+  the actual field of multipliers. =prop:reference= counts threshold
+  decisions, with unrestricted lengths. =thm:depth=, =cor:depth-incidence=
+  and =cor:depth-bounded= use quotient directions. =thm:summaries=,
+  =prop:weight= and =prop:joint= give the lift comparison. The joint
+  maximum over arbitrary supports remains open.
+- [X] Calibration. Reuse the three local comparisons in the brief
+  and the HPT and H passages from [[file:audit-decisions.org][the decision audit]].
+  The latter separate a guaranteed line from general rank observations.
+  No venue-specific prediction. Attribution also uses [[file:audit-inverse.org][the inverse ledger]]
+  and [[file:audit-subspace.org][the parallel ledger]]. These are partial checks. In particular
+  Y rests on indexed passages with a gap in the proof. J and BS are
+  historical attributions through BB. All necessary estimates are
+  proved here. No priority or formal coverage assertion. Citation
+  transfer points to the manuscript, not a claim about a deposited version.
+- [X] Placement. The abstract identifies both data sets. Page two
+  gives the sharp ambiguity and example. Preserve the rank reversal,
+  affine normalization and opening of the joint example. Keep the
+  bounded-length question, complete enumeration by nullity, conics,
+  reliability and purchases in the private notes.
+- [X] Author choice recorded in the brief. Title and alias are editorial
+  implementations. CC BY 4.0 follows sym5-griffiths-density as the
+  working-note precedent. Confirm author checks and licensing before
+  publication. No agent certifies personal author review.
+
+* Independent readings and dispositions
+:PROPERTIES:
+:ID: org:01a27a48-845f-7426-9e0a-697c38ff1d0e
+:ADDED: [2026-12-15 Tue 08:18]
+:END:
+- [X] Frozen 81033fce5, 12 pages, SHA-256
+  93159c7fb7f6250f1f920645beeb97326b95ce7120713afeb76b961b6bcc57d3.
+  Independent Astra and Fable, fresh contexts, manuscript and public
+  files only. Full journal reports requested from the outset.
+- [X] Cold identity. Both inferred the coding/geometry audience,
+  separate scalar orbits, common independence test and converse,
+  fibre blocking in the quotient and the difference between the
+  two equivalences. Both saw that the closing count concerns a family.
+  Astra read the four sources and README plus PDF text and checked
+  all proofs. No required mathematical change. No independent source
+  verification. Fable read those files and inspected pages 1, 2, 6,
+  7, 10 and 12. Correctness provisionally assumed. Accept with
+  minor editorial revisions. Strongest passages were the reversal
+  in §3, normalization in §5 and conclusion of §7.
+- [X] Calibrated comparison. Both found agreement. Fable retained
+  the opening charter sentence after calibration. Both supported
+  a short bridge between the two decision problems, distinguishing
+  a reference from the weaker orbit output. Astra checked both this
+  addition and the two-tag proof against the proof records.
+- [X] Editor dispositions, implemented in 27436c0c3.
+  - M1 and L1, README, minor and duplicate. The support varies
+    with the omission. Say family of one-direction omissions.
+  - L2, abstract, substantive. Replace ambiguous column pair by
+    target and set of directions, state dimension and nonzero target
+    conditions, synchronize README, metadata and portfolio.
+  - L3, opening and profile proof, minor. Distinguish known inputs
+    from what the summary retains and name the inversion objective.
+    Preserve the public operator statement.
+  - M2, reference proof and two-tag inversion. Include threshold-only
+    model and the assigned-tag construction. These results explain
+    the transition to costs and distinguish the two sparsity questions.
+    They account for growth from 12 to 13 pages. The inversion
+    replaces an existence argument and does not claim equivalence for
+    restricted profiles. No change to either principal theorem.
+- [X] Style review. The first theorem and mechanism precede extended
+  proofs. Section openings identify the change in data. Stable labels,
+  numbered displays, finite fields, rank conventions and equivalences
+  checked. No computational support, figures, programme banners,
+  visual companion or verification appendix. The paper ends on the
+  joint question. Abstract and README use plain text. Date, title,
+  licence, attribution and disclosure checked. No process narration.
+  The only process-word hits are in the protected disclosure. The
+  standard text matches sym5-griffiths-density in both files.
+- [X] Compared rendered sheets of both versions, with fresh clean builds
+  in isolated directories. No final warnings, missing glyphs or overfull
+  boxes. No reorganization requiring a blind choice between alternative
+  layouts. No visual proof requested.
