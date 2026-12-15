@@ -1,0 +1,245 @@
+#+title: C1677 · Detecting both signs and every finite exponent
+#+date: 2026-12-15
+
+* One fixed period
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d4538127ce23
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+Keep E=176c2, k=Q(√3), F=k(√−11) and
+\(T=\mathrm{Sym}^5 T_{29}E(-2)\), with arithmetic convention.
+Set \(T_n=T/29^n\), \(V=T[1/29]\). Use
+[[file:split.org][the split prescription]], the definite integral period of
+valuation a′, the fixed trace cost h₀ and the geometry of
+[[file:../C1675/2026-12-15-report.org][C1675]]. Assume these inputs as consequences of central
+nonvanishing over F. All valuations of the two costs use
+the same coefficient DVR O, uniformizer ϖ and e=vϖ(29).
+The actual vanishing argument below can also be used with
+any fixed finite costs. No estimate of their sizes is needed.
+
+Suppose that away from 29 and the selected raising place,
+the even cohomology used to push out the graph has good
+reduction outside places above 2,3,11,t. At the latter
+places the local H¹ of T_n vanishes, as proved below.
+Let Sel_n consist of classes in H¹(F,T_n) unramified away
+from 29 and those four rational primes and satisfying the
+torsion crystalline extension condition of LTXZZ 2.2.4–5
+in [−3,2] at all places above 29. With the hypotheses above,
+\[
+              29^{\lfloor(a'+h_0)/e\rfloor}\mathrm{Sel}_n=0
+                         \quad\text{for every } n\ge1 .
+\]
+In particular \(H^1_f(F,V)=0\). With arbitrary additional
+fixed exceptional places away from 29 one can allow arbitrary
+local conditions there and add the single fixed cost in
+the last section. This bounds the exponent only.
+It is a conditional implication. The known nonzero class
+will contradict its antecedent.
+
+* No costs at the four primes
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d452d2ac3653
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+Since 5! is a unit, the Weil pairing identifies T with
+its integral dual twisted by one. It suffices to exclude
+invariants on T₁. Indeed the local duality and Euler
+characteristic formulas give H¹=0 at residue characteristic
+different from 29, and dévissage handles every n.
+
+- At t the scalar on E[29] is of order seven, and on T₁
+  it is the same scalar since \(5-2\cdot2=1\). The local
+  degree is one.
+- At 11 the split Tate parameter has valuation three over
+  the rationals, multiplied by two on F. The inertia
+  contains the full residual upper unipotent subgroup.
+  Its invariant line on the fifth power is the fifth power
+  of the cyclotomic line, by translation of polynomials of
+  degree less than 29. After twisting, arithmetic Frobenius
+  on this line is 11³ ≡ −3 modulo 29 since 11 splits in k
+  and ramifies in F/k.
+- At 3 the residue degree is one. On the reduced cubic
+  \(y^2=x^3-x^2-77x+289\), the right side is 1,2,1
+  at 0,1,2, so the trace is −1. The three pairs of roots
+  on T₁ have product 3 and sums −1, 8/3, −31/9 by
+  the quadratic recurrence. None equals 4 modulo 29.
+- At 2 the field contains the unramified quadratic extension
+  from √−11 and has ramification index two from √3.
+  It contains i since −3 and −11 have the same 2-adic
+  square class. Use [[file:../C1554/analytic-inputs.org][the tame cubic good-reduction computation]]
+  on the −1 twist, now isomorphic to E. Tame inertia of
+  order three persists. A lift of Frobenius at 2 over
+  the rationals swaps its two eigenlines and squares to
+  −2 by determinant. On restriction to F a residue
+  Frobenius differs from this square by inertia on the
+  twist. The two inertia-fixed monomials have exponents
+  ±3. On them the scalar after twisting is
+  \((-2)^5/4^2=-2\), distinct from one modulo 29.
+
+* Work with an arbitrary primitive finite class
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d45195b1baec
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+The residual elliptic image over F is GL₂ by abelianization
+and disjointness from Q(μ₂₉). In particular \(H^0(F,T_1)=0\).
+If a class in Sel_n has exact order \(29^j\), it comes
+uniquely from H¹(F,T_j) under multiplication by \(29^{n-j}\).
+Indeed multiplication by \(29^j\) on T_n factors through
+T_{n−j}, and inclusion of T_{n−j} in T_n is injective on H¹
+by the same H⁰ vanishing. The pulled-back class has nonzero
+reduction in H¹(F,T₁), since otherwise multiplication by
+\(29^{j-1}\) would kill it. Unramifiedness persists at the
+good places by the injectivity on inertia homomorphisms.
+
+For the condition at 29 pull back the extension in the
+following concrete way. Its quotient by T_j splits as an
+extension of Z₂₉ by T_{n−j}. Take the inverse image of a
+section. Its middle module is a submodule with quotient
+T_{n−j}. To see it remains crystalline in the finite
+sense, write the old module as a Z₂₉-module Z₂₉ ⊕ T_n
+using a lift of 1 in the new middle module, so the new
+one is Z₂₉ ⊕ T_j. Its reduction modulo \(29^d\) is a
+quotient of its image in the old reduction modulo
+\(29^{d+n}\). The latter is a subobject of a crystalline
+torsion module in [−3,2]. The lattice-subquotient definition
+is stable under subobjects and quotients. Thus this class
+belongs to Sel_j. For j=n take the original class.
+
+Project at exponent j by \((1\pm c)/2\), c the involution
+of F/k. The conditions are invariant and some sign η
+preserves the nonzero reduction. By inflation–restriction
+this class comes from a cocycle z on the absolute Galois
+group of k with values in \(T_j\otimes\chi_\eta\), where
+χ is trivial on F and has value η on the other coset.
+This statement needs only that two is a unit. The twist
+is used in selecting a square, and disappears over F.
+
+* Choosing the sign after fixing everything else
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d4504596589b
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+In [[file:split.org][the square argument]] choose s₀ outside the subgroup
+for F with residual elliptic matrix η diag(5,20). This
+is possible by disjointness. Both choices have determinant
+13 and fourteenth power one modulo 29. Apply the same
+lemma to this choice. It changes neither t nor R nor
+the period nor the trace estimate. In particular this
+step never assumes that the elliptic and auxiliary
+residual images are independent. Retain the prime-to-29
+part g as there. On the twisted lattice the simple line
+fixed by the square has unsquared eigenvalue +1. Indeed
+on T modulo 29 the roots for η=+1 are
+\(5^{5-i}20^i/13^2\) for \(0\le i\le5\). The last is
+one and no other root squares to one. The two sign
+changes cancel on the twisted lattice. The integral
+claim follows by prime-to-29 order. Let P be its
+averaging projector.
+
+On the full elliptic kernel over F the image of z
+is all of T_j. The central involution in the elliptic
+image kills H¹ on T₁, so restriction of the nonzero
+reduction is nonzero and surjects by absolute
+irreducibility. Then apply Nakayama. This holds also
+after imposing both residual odd kernels by step 3 of
+[[file:split.org][the split argument]], which uses only z modulo 29.
+Choose k₀ in this intersection making
+\[
+              Pz((k_0g)^2)=2P(z(k_0)+z(g))
+\]
+a generator on the fixed line. Use Chebotarev on the
+finite joint data including this affine action and
+elliptic reduction modulo \(29^j\), taking the normal
+core for the odd restriction. This gives arbitrarily
+large degree-one places of the real field inert in F,
+outside the fixed and class-dependent omissions. Degree
+greater than one has density zero. Choose primes realizing
+the representative. The class is unramified there and
+over F its evaluation at the square is a generator of
+the unramified line. The even depth satisfies L≥m=ej.
+We need no exact-depth perturbation or extension of the
+class to higher precision.
+
+* Reciprocity and the torsion bound
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d44fe2d4cabf
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+If m>a′+h₀ take the single global coordinate of
+[[file:../C1554/direct-coordinate.org][the even quotient]] at m. Its image of the contracted
+graph has singular exponent at least m−a′−h₀ in ϖ units.
+At w the unramified line of T_j extends to that of
+\(T_j\otimes\mathcal O\) since the complementary
+Frobenius difference is a unit. Evaluation on z, a
+generator, detects the same exponent by tame duality.
+Choose an additive character of O/ϖ^m nonzero on this
+invariant. The coordinate composed with it takes values
+in \(\operatorname{Hom}(T_j,\mathbf Q_{29}/\mathbf Z_{29})(1)\),
+by restricting evaluation to T_j. This is an ordinary
+global coefficient map over Z₂₉.
+
+At 29 the graph pushout is finite by the geometric
+comparison and the lattice pushout of
+[[file:../C1554/edge-to-reciprocity.org][the local check]]. More explicitly the target of
+this additive coordinate is itself isomorphic to T_j,
+and is torsion crystalline in [−3,2]. A pushout middle
+module is a quotient of the direct sum of the original
+extension and that target. Reduction at any power of
+29 preserves the surjection. Apply LTXZZ 2.2.7 over
+Z₂₉ (width 5, unramified coefficient-place field)
+to the two finite classes. All such invariants vanish.
+At every other place outside the four primes and w
+both classes are unramified. Indeed the contracted
+integral graph is unramified by the even purity argument
+in the same local check, regardless of any bad odd
+level. There are no real places of F. Reciprocity is
+contradicted, so ej≤a′+h₀ as claimed.
+
+For the rational conclusion, a nonzero class gives a
+primitive lattice class in the inverse image of the
+finite conditions by clearing denominators and dividing
+off 29-powers. One justification for primitivity is
+that the lattice H¹ is separated in its 29-adic filtration
+by the inverse-limit sequence and finiteness of H⁰.
+Its reductions then have order exactly \(29^n\) for
+all n. The crystalline criterion 2.2.6 and its pushout
+give the required conditions at 29. At a good place
+away from 29 the integral restriction to inertia vanishes
+since it vanishes rationally and Hom from inertia to
+the trivial-on-inertia lattice is torsion-free. This
+contradicts the uniform exponent bound.
+
+* Fixed exceptions and source scope
+:PROPERTIES:
+:ID: org:01a27c00-29fe-777f-8fa3-d44ef5498a24
+:ADDED: [2026-12-15 Tue 16:18]
+:END:
+
+To allow any extra fixed finite set away from 29 let
+29^d kill H¹ of every T_j there, independently of j.
+Such a d exists. Rational H⁰ and H² vanish by potential
+good or multiplicative reduction and self-duality.
+Thus rational H¹ vanishes by local Euler characteristic.
+The integral H¹ and H² are finite, and H¹ of T_j is
+an extension of a subgroup of H² by a quotient of H¹.
+Take the maximum of the sums of their exponent valuations.
+Use the same unmultiplied primitive translate to choose
+w and pair against \(29^d z\). This gives
+\(ej\le a'+h_0+ed\). For the principal choice d=0
+use the even hyperspecial levels outside 2,3,11, the
+uniform good-reduction calculation of
+[[file:../C1554/even-without-transfer.org][the even reconstruction]], and LTXZZ 5.2.8 at the
+other place above the moving rational prime. Auxiliary
+omissions from trace generation by themselves cost nothing.
+
+Partial primary check of [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], 2.2.4–7,
+SHA-256 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+The sign variant develops [[file:../C1555/both-signs.org][the two-sign construction]].
+Here the choice of both signs is made after constructing
+the auxiliary system, with no extra inert prescriptions.
