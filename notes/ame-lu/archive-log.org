@@ -31,6 +31,8 @@
 - [2026-12-14 Mon 18:13] [[file:../C1581/index.org][C1581]] — Canonical form and symmetry proof checked. See canonical.org, priority.org and revised brief. No manuscript changes.
 - [2026-12-14 Mon 18:25] [[file:../C1598/index.org][C1598]] — Reviewed and verified css-local-equivalence v0.1.0 locally. Tavis owns publication. See release.org.
 - [2026-12-14 Mon 18:40] [[file:../C1587/index.org][C1587]] — Private proof check complete. Universal gap and two equality families verified. General minimum and priority remain open. See proof.org and sources.org.
+- [2026-12-14 Mon 19:11] [[file:../C1600/index.org][C1600]] — Proof and comparisons recorded. General traversal to C1616, schedule cost to C1599.
+- [2026-12-14 Mon 19:11] [[file:../C1616/index.org][C1616]] — Reviewed, exported and verified locally at v0.1.0. Publication stays with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

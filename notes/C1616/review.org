@@ -70,3 +70,16 @@ and the outside space orthogonally. Four strings attain every increment.
 Running the two-qubit circuit backwards from the other end removes the
 angle singularity. Sharp two-qubit constant and optimal commuting
 soundness remain open. Neither is needed for the headline.
+
+* Local export
+:PROPERTIES:
+:ID: org:01a27777-eb37-7744-9280-d4510d26525f
+:ADDED: [2026-12-14 Mon 19:11]
+:END:
+Source f84c49a1f7c184c363126b462fa188ba485cc347. Standalone
+5661225dcc9ca71442e7ccce98c0b343ab7d3a64, v0.1.0 at clean HEAD.
+All 11 files compared bytewise. Verified manifest before and after
+standalone make check. SSH origin configured locally. Summary 6b25a6a,
+70 preprints, 66 repositories, nine areas. Abstracts and guides match.
+The existing atlas download and alt text differences in the summary
+mirror are outside the release delta. No push or DOI.

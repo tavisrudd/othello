@@ -1,0 +1,191 @@
+#+title: Transport and optimal cumulative costs under a fixed schedule
+#+date: 2026-12-14
+
+* Three different questions
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d6ed6ee381
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+- [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][Packet 01, Theorem Transport]] charges action times leakage along
+  a continuous control. This concerns even one input.
+- [[file:../C1616/brief.org][local-circuit-traversal]] counts outside probability after
+  successive local gates for one input. The theorem addresses general
+  subspaces. The lower bound is sharp without a stabilizer hypothesis.
+- Here the cost is the sum over listed times of code leakage averaged
+  over input, or any linear cost on one-time Pauli-label distributions.
+  For an exact prescribed logical Pauli, even allowing entangling gates
+  within each update does not improve that minimum over Pauli walks.
+  The minimum of best-input survival in [[file:../C1599/index.org][C1599]] is different.
+
+* Continuous input check
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d592513c26
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Let x be a unit codeword, d the distance and k the term locality.
+Put \(D=\lceil d/k\rceil\ge3\). Define \(F_j\) as the span of
+errors on at most jk sites applied to x through j=D−1. Include the
+initial line at j=0 and complete the flag with the whole space at D.
+Its layer projections \(Q_j\) sum to I. Detection puts all code vectors
+orthogonal to x in the last layer. The interior sum R is below I−P
+where P is the code projector.
+
+The proposed diagonal observable B has successive differences 0 on the
+first and last edges and 1 on every interior edge. A k-local Hamiltonian
+is block tridiagonal by locality and Hermiticity. After subtracting
+the spectral midpoint let its norm be h. Subtract conjugation by the
+alternating layer signs and divide by two. The result has norm at most h
+and consists of the neighboring blocks alone. Compress to R and conjugate
+by the phases \((-i)^j\). This gives \(i[H,B]\) with norm at most h.
+In particular its expectation is bounded in absolute value by h times
+the probability off the code.
+
+Integrating for the transported x gives the packet's first inequality,
+since \(B\ge(D-2)(P-|x\rangle\langle x|)\).
+For an exact endpoint with logical action W, compress the integrated
+operator to the initial code. The difference is D−2 times the difference
+of the projections onto x and \(W^*x\), of norm
+\((D-2)\sqrt{1-|\langle x,Wx\rangle|^2}\).
+Maximize after integrating the worst-input instantaneous bound. An
+integrable Hamiltonian gives an absolutely continuous propagator and
+derivatives almost everywhere. Additional drift commuting with all
+layers costs nothing in this proof. Stabilizer terms preserve the flag
+by conjugating each support into itself and fixing x. Terra independently
+checked the same steps. This audit concerns the first theorem only.
+
+* Exact fixed-schedule statement
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d42b3d7621
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Fix an \([[n,k]]\) qubit stabilizer code, encoding isometry V, and a
+schedule \(J_1,\ldots,J_m\) of allowed qubit sets. Each step is any
+unitary supported in its specified set, possibly identity. Different
+sets may overlap. No intermediate measurement, recovery or postselection.
+The endpoint constraint is an exact logical Pauli L up to phase, with
+the physical representative free. Let \(A_i\) be the physical prefix.
+
+Use the normalized encoded maximally entangled vector
+\(\Phi=(V\otimes I)\Phi_k\). Modulo scalar phases, let G be the
+physical Pauli group divided by the stabilizer. Choose representatives
+\(E_g\). The \(2^{n+k}\) vectors \(\Phi_g=(E_g\otimes I)\Phi\)
+are an orthonormal basis for the physical and reference registers.
+In fact the inner product is the normalized trace of the code
+compression of \(E_g^*E_h\). Tracing against the stabilizer sum
+gives zero for distinct cosets. Write
+\[
+ p_i(g)=|\langle\Phi_g,(A_i\otimes I)\Phi\rangle|^2 .
+\]
+These are one-time distributions. The nonzero syndrome mass is
+\(1-2^{-k}\|V^*A_iV\|_{\rm HS}^2\) since the zero-syndrome vectors
+span the code tensored with the reference. The initial distribution
+is concentrated at identity. The final distribution is concentrated
+at the unique zero-syndrome label inducing L.
+
+** Coupling theorem
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d3e10a106b
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Every such sequence of one-time distributions lies in the convex
+hull of the corresponding sequences from schedule-compatible Pauli
+walks with the same logical endpoint. With external randomization of
+the entire circuit, the feasible region is exactly this convex hull.
+In particular every linear objective in the distributions has the
+same optimum over coherent circuits as over deterministic Pauli walks.
+The same remains true on restricting the coherent class to product
+prefixes, since every Pauli walk has that property.
+
+Proof. Write \(H_i\) for the image in G of Paulis supported on \(J_i\).
+Pauli expansion makes step i block diagonal on cosets of \(H_i\).
+It preserves the total probability w in each such coset B. Couple
+\(g\in B\) to \(g'\in B\) by mass \(p_{i-1}(g)p_i(g')/w\)
+when w>0. Use zero mass otherwise. The two marginals are exact.
+Sample from the successive conditional distributions, defining
+conditionals on null events arbitrarily within their cosets. This
+produces a classical walk with the prescribed one-time laws.
+Each increment can be implemented by a supported Pauli. Every sampled
+walk of positive mass starts and ends at the required labels. Conversely
+sampling the entire walk before running it is an allowed randomized
+choice of circuit. Compactness is unnecessary, since there are only
+finitely many walks. The same argument excludes coherent feasibility
+when no compatible Pauli walk exists.
+
+The block coupling itself is classical. See the Dieks construction
+as described by Aaronson in [[file:comparison.org][the passage register]]. The point is
+that every pair in one coarse coset block is an admissible physical
+Pauli step, regardless of the numerical sparsity of the coherent gate.
+The argument does not simulate joint outcomes of actual measurements.
+
+** A shortest-path formula
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d250dc51b5
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Charge one on departure from a nonzero syndrome and zero otherwise.
+For a fixed schedule, minimizing the sum of mean leakage over the
+intermediate vertices is shortest path in the layered graph with
+these costs. Terminal cost vanishes. In fact every input to a Pauli
+walk has the same leakage, either 0 or 1. Consequently this optimum
+also holds for the sum of worst-input leakages and the maximum over
+fixed inputs of summed leakage. Each dominates the mean and a
+minimizing Pauli walk attains the mean for every input. It need not
+hold for the sum of best-input leakages.
+
+Now allow arbitrary finite schedules drawn from a family covering the
+qubits. For a nonidentity logical Pauli M let d(M) be the smallest
+number of sets covering the support of a physical Pauli representative.
+The exact minimum cumulative mean leakage to L is
+\[
+  \min_{M_1\cdots M_r=L}\sum_{j=1}^r(d(M_j)-1),
+\]
+with projective multiplication, no identity factors and the empty
+product for identity. Take a shortest walk with the fewest steps and
+split at all zero syndromes. A piece of length a has cost a−1.
+Its product is a physical logical Pauli and cannot act trivially,
+since that would repeat a label. Hence its cover number is at most a.
+Conversely, assign each occupied site of a minimizing representative
+to one covering set and perform its Pauli factors in those groups.
+This costs at most d(M)−1. Concatenate at exact gates.
+
+Thus the cost is a translation-invariant pseudometric on the projective
+logical Pauli group. It may vanish on products of supported logical
+gates even when the product cannot be performed in one step. Minimizing
+over all nonidentity logical Paulis gives D−1, where D is the fewest
+sets covering any nontrivial logical support. For a singleton budget
+this is the ordinary distance minus one.
+
+** Limits and controls
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d1bfa1d865
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+For a non-Pauli logical endpoint W the forward construction gives
+terminal weights \(4^{-k}|\operatorname{Tr}(M^*W)|^2\).
+This bounds attainable linear costs but replacing the circuit by
+the mixture can destroy the logical unitary. On the two-qubit
+repetition code, the schedule first qubit then second can mix I
+and XX to obtain the weights of \(\exp(i\theta\bar X)\), but the
+coherent endpoint would have to entangle 00 for \(0<\theta<\pi/2\).
+Even the same sequence of marginals gives no measured-history law.
+Two Hadamards on an ancillary zero qubit have unmeasured final leakage
+zero. An intervening basis measurement changes that leakage to 1/2.
+No polynomial running time follows from a graph with exponentially
+many vertices.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27777-6b9d-729d-a4c2-e4d0dbd70c1b
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Sol independently checked the coupling, endpoints, formula and
+non-Pauli counterexample. Passing from a linear mean cost to worst
+input costs works because an extremal Pauli witness has input-independent
+leakage. Peak minimization remains different even classically. On the
+repetition code alternate first and second qubit twice. Two walks
+perform XX in the first pair or in the last pair. Their equal mixture
+has peak mean leakage 1/2 while every deterministic Pauli walk to XX
+has peak one. The attainable peak for an unrandomized coherent walk
+is not determined by the convex hull. The gap between this transport
+cost and the static code geometry is the question for C1599.
+No formal, numerical or priority conclusion.

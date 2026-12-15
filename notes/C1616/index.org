@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1616
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis authorized publishing with strong editorial focus. C1600 yields a separate quantum complexity paper on traversal and the commuting construction.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:02]
   Note: Prepare the general traversal theorem, sharp constructions, and commuting-constraint application.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:11]
+  Note: Reviewed, exported and verified locally at v0.1.0. Publication stays with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@ Sharp traversal bounds for local quantum circuits — first preprint and DOI pre
 
 [[file:brief.org][Editorial brief and scope]]. [[file:review.org][Review and release]]. Source =papers/local-circuit-traversal=. No remote publication.
 
-* STARTED Sharp traversal bounds for local quantum circuits — first preprint and DOI preparation
+* DONE Sharp traversal bounds for local quantum circuits — first preprint and DOI preparation
 :PROPERTIES:
 :ID: org:01a2776f-c17f-75eb-b3b6-ea6cb920e441
 :ADDED: [2026-12-14 Mon 19:02]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:03] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:11] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

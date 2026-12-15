@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1600
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested triage of research-session-packet.zip. The transport layers suggest a discrete theorem alongside C1599.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 18:51]
   Note: Check discharge via Choi-basis couplings.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:11]
+  Note: Proof and comparisons recorded. General traversal to C1616, schedule cost to C1599.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,7 +40,7 @@
 
 Private work in =notes/C1600/=. Preserve the original packet. No manuscript edits.
 
-* STARTED Check the packet transport argument and exact cumulative leakage for discrete gates
+* DONE Check the packet transport argument and exact cumulative leakage for discrete gates
 :PROPERTIES:
 :ID: org:01a27765-1e44-744e-b79d-f879230f311d
 :ADDED: [2026-12-14 Mon 18:50]
@@ -45,8 +49,13 @@ Private work in =notes/C1600/=. Preserve the original packet. No manuscript edit
 - State "STARTED"       from "TODO" [2026-12-14 Mon 18:54] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:11] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the local-current theorem for a transported input. Compare the discrete layer and Pauli coupling argument with C1599, including arbitrary schedules and the traversal literature. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.
 
 [[file:seed.org][Triage deductions and proof checks]] · [[file:../C1599/screen.org][Prior traversal leads]].
+
+[[file:proof.org][Cost proof]] · [[file:comparison.org][Source comparison]] · [[file:../C1616/review.org][local-circuit-traversal]] · [[file:../C1599/index.org][transversal-survival]].
