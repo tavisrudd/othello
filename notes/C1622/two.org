@@ -1,0 +1,92 @@
+#+title: Exactly two directions must fail · repeated shares and reversible computation
+#+date: 2026-12-14
+
+* Sharp count growing with the number of colours
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0add81b18a8
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+For every fixed \(m\ge1\) there is a family of binary CSS stabilizer codes with \(m+1\) logical qubits, logical dimension \(N=2^{m+1}\), single physical qubit sites, bounded check weight and incidence (depending on m), and a Pauli target with singleton cost \(h=L-1\) as the number L of rows grows. Its optimal number of exponentially suppressed singular directions is **exactly two** in the following sense.
+
+- Every continuous product path or finite singleton sequence to that target has a time with at least two squared singular values of the logical compression bounded above by \(N^2 2^{-(L-1)}\).
+- There is such a continuous path on which at every time at least \(N-2\) squared singular values exceed a positive constant depending only on m. The same holds for singleton sequences after a fixed factor loss in the constant.
+
+The poorly surviving space can move. There is no absolute dimension fraction in [[file:quantile.org][the quantile theorem]] independent of local parameters. A variant below admits \(r=m+2\) cleanable regions, each still harmless to the target witness when fewer than L additional sites are included. Its lost fraction is \(2^{2-r}\). This is an upper limit on any theorem using just such a partition. The general energy argument also has a local rank restriction when small check neighbourhoods are not detected. No claim of a matching dimension-only theorem in that regime.
+
+* A general obstruction from unique completion
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0acc4dade41
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+Consider any orthonormal alphabet \(v_1,\ldots,v_N\) encoded by \(v_i^{\otimes L}\). Allow arbitrary unitaries within a row, in product across the rows. For the resulting logical compression
+\[
+             A_{ij}=\prod_{\lambda=1}^L
+                       \langle v_i,U_\lambda v_j\rangle .
+\]
+The entries strictly exceeding \(2^{-(L-1)/2}\) in modulus form a partial permutation. For two entries in the same row or column, the product of their moduli is at most \(2^{-L}\) by the sum of squares bound on each factor. Even if the two entries are taken at neighbouring vertices differing in one row unitary, the product is at most \(2^{-(L-1)}\). Consequently neighbouring partial permutations are compatible.
+
+If every vertex has at least \(N-1\) large entries, each partial permutation has a unique completion and adjacent completions agree. The continuous case follows too since every current large entry persists in a neighbourhood. Thus different permutation endpoints force a time with at most \(N-2\) large entries. Retaining just those entries leaves rank at most \(N-2\) and error in operator norm at most \(N 2^{-(L-1)/2}\). This proves the upper statement by singular value comparison. The argument applies also to different monomial actions with phases, provided their permutations differ.
+
+* A row with a controlled addition using m+1 shares
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0abef90260d
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+Take a field of characteristic two of size \(Q\ge m+2\), represented in a fixed binary basis, and \(r=m+1\) distinct nonzero evaluation points \(t_j\). Let \(\lambda_j\) be the interpolation coefficients for evaluation at zero on polynomials of degree at most m. Every \(\lambda_j\) is nonzero. The alphabet labels are m control bits \(x=(x_i)\) and a target bit b, viewed inside the field. The row state \(v_{x,b}\) is the normalized uniform superposition of
+\[
+      (\, (x_i+t_j a_i)_{i=1}^m,\; y_j\,)_{j=1}^r ,
+      \qquad a\in\mathbf F_Q^m,\quad \sum_j y_j=b .
+\]
+Two distinct evaluations recover each control and the sum recovers b. All constraints are binary linear. The repetition over L rows uses independent masks and target shares in each row with the SAME message. This gives a CSS code. Explicitly use X translations by a basis of the within-row kernel at zero message and Z parity checks for membership in the row message space, together with adjacent-row equality of the m+1 linear message coordinates. Each row has bounded size for fixed m. These checks give exactly the stated span, by transitivity within a message and orthogonality of distinct messages. Their weight and incidence are bounded independently of L.
+
+Each share is maximally mixed on a given row message. The classical marginal is uniform and there are no off-diagonals since any other share determines a at fixed x, and the remaining target shares determine the missing one at fixed b. For L≥2 different repeated messages have zero cross reduction on one share. Within one row, different target messages can have nonzero cross reductions. Thus detection here uses repetition.
+
+For a chosen control pattern p apply on each share the reversible addition
+\[
+   y_j\longmapsto y_j+\lambda_j
+                  \prod_i (x_i+t_j a_i+1+p_i).
+\]
+This is local on the share, with the displayed expression using just its stored values and constants. Interpolation shows the sum of target shares changes by one exactly for \(x=p\). The map is a bijection of the uniform fibres, hence exactly transposes those two row messages. Applying the operation on every row makes the same exact transposition on the logical code. Concatenate this sweep over all p to obtain the logical Pauli flipping b.
+
+* Removing single-share logical operators
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0aa629f1a4c
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+For the row model above, an X translation of the target on one share in every row already gives the logical target. Thus an entire colour consisting of one fixed share per row does carry an X. The repeated code detects individual shares, but the unmodified colours are NOT cleanable. To retain cleanable colours one can instead share b by a random polynomial of degree m with value b at zero, observed at more than m+1 points. Use \(r=m+2\) points, \(Q\ge m+3\), and define
+\[
+ y_j=b+\sum_{l=1}^m c_l t_j^l
+\]
+with independent uniform coefficients in each row. Omit \(\lambda_j\) in the addition. The other \(m+1\) shares now determine the polynomial, so erasing one colour leaves the message recoverable and the reduced states are scalar even on cross terms. Each row separately detects one share. The controlled addition remains exact. For this variant each pattern on a partially processed row with all control masks zero and \(x\ne p\) again acts trivially. It requires at least two target-share translations per row to flip b, realized by a degree-m polynomial vanishing on m selected points. The original construction suffices for the exact two-direction assertion, and the extra share is needed for this particular stronger erasure condition.
+
+* Single-qubit realization and the cost
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0a9c8ea4852
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+For either row model, apply the binary Fourier transform (Hadamards) to each target field register inside the encoding. Every addition above becomes a real diagonal sign. Expand each share locally by the isometry
+\[
+       |u\rangle\longmapsto |(b'\cdot u)_{b'\ne0}\rangle
+\]
+over nonzero binary linear forms on its bits, retaining the original coordinates. These are CSS parity checks, and every real phase function is a constant plus a real linear combination of parity bits by Fourier expansion on the binary cube. Thus any diagonal interpolation of a sign gate by the phases 0 and \(\pi s\) is a continuous path of single-qubit diagonal unitaries on the extended registers, up to a harmless scalar. This is part of the code definition and requires no encoding gates on the path. The Hadamards are on target registers only, on which the untransformed checks split from the controls. Hence CSS is preserved, with the local bounds still independent of L.
+
+On a row undergoing a sweep, fix \(x\ne p\). For each mask a, a completed partial subset translates the target shares. The inner product with the initial target superposition is either zero or one, since a translate of a linear coset is equal or disjoint. While the next share advances the unitary on that mask is
+\[
+  \tfrac{1+e^{i\pi s}}2 I+\tfrac{1-e^{i\pi s}}2\,T
+\]
+for the corresponding involutive translation T. Both coefficients have nonnegative real part. The zero mask contributes one throughout, as every added value is zero. The real part of the row overlap is therefore at least \(Q^{-m}\). All other rows of that sweep fix the inactive messages. An untouched or completed row distinguishes each inactive message from every other row message, so the compression on their span has smallest singular value at least \(Q^{-m}\). Earlier complete sweeps permute the basis and do not affect singular values. This gives the claimed path bound and, by fine subdivision, a singleton bound at least \(Q^{-2m}/4\) on squared singular values. Each finite path may use its own mesh.
+
+Every logical Pauli reversing the target Z must touch each row by the rowwise recovery of b. A singleton-budget factorization of the target therefore needs a factor of weight at least L. In the first model a target translation by field element one on one share per row is represented after the Fourier transform by one parity Z per row. Thus \(h=L-1\). The second model has \(L-1\le h\le2L-1\), sufficient for linear growth. In the second model a whole colour plus fewer than L extra physical sites still leaves one row with at most a single share touched. Since a single share of that row detects errors for the row message space, its compression cannot reverse b. This gives robustness of the last colour for that variant.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277cd-ca0c-749c-a7ac-d0a88fce5a94
+:ADDED: [2026-12-14 Mon 20:45]
+:END:
+
+The exact count comes from unique completion of a partial permutation. A degree-m polynomial needs one extra share for the remaining shares to determine it upon erasure. Individual physical sites are detected in both examples. The current bounds do not force a half-space of lost inputs. What remains open is a sharp theorem uniform in the cleaning and local-rank parameters.

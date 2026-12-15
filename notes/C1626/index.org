@@ -54,3 +54,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:isolate.org][The infinite intersection with the compositum of all proper subfamilies]].
 [[file:joint.org][One finite level determines the full simultaneous image]].
 [[file:words.org][Optimal commuting word lengths and quadratic hardness witnesses for strand-deletion-images]].
+[[file:words-check.org][Word audit, rank lower bounds and independently weighted graphs]].
