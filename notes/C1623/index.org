@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1623
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a one-hour risk and ceiling pass on the six releases. Private proof and comparison first, repair public claims only if needed.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277ab-7f2d-71c0-bc24-85427cc755df
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 20:07]
+  Note: Check the current proof and attempt the strongest adjacent result.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1623 — local-circuit-traversal — audit sharp bounds and push the local transfer theorem
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277ab-7f2d-71c0-bc24-854157042cfe
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+
+local-circuit-traversal — audit sharp bounds and push the local transfer theorem
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277ab-7f2d-71c0-bc24-8540e56875ba
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+
+Private work inside this card only. No manuscript edits. Resolve risky claims by proof or concrete obstruction. Compare any upgrade to the existing claim.
+
+* STARTED local-circuit-traversal — audit sharp bounds and push the local transfer theorem
+:PROPERTIES:
+:ID: org:01a277ab-7f2d-71c0-bc24-853fbb65becb
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 20:07] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.

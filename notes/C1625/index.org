@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1625
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a one-hour risk and ceiling pass on the six releases. Private proof and comparison first, repair public claims only if needed.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277ab-8110-70cd-937f-624aa50e94e6
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 20:07]
+  Note: Check the current proof and attempt the strongest adjacent result.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1625 — transvection-paths — count dyadic images and audit the chart and reach
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277ab-8110-70cd-937f-62490d108388
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+
+transvection-paths — count dyadic images and audit the chart and reach
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277ab-8110-70cd-937f-62486471c70f
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+
+Private work inside this card only. No manuscript edits. Resolve risky claims by proof or concrete obstruction. Compare any upgrade to the existing claim.
+
+* STARTED transvection-paths — count dyadic images and audit the chart and reach
+:PROPERTIES:
+:ID: org:01a277ab-8110-70cd-937f-62474a6f13af
+:ADDED: [2026-12-14 Mon 20:07]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 20:07] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
