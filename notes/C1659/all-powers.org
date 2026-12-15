@@ -1,0 +1,164 @@
+#+title: Proposed headline • Continuing every nonzero odd symmetric twist
+#+date: 2026-12-15
+
+* One sequence, all powers, all twists
+:PROPERTIES:
+:ID: org:01a27b38-e86b-7344-abc2-6895412536be
+:ADDED: [2026-12-15 Tue 12:40]
+:END:
+
+Fix finitely many non-CM elliptic curves over Q. There is one sequence
+of pairwise conductor-disjoint totally real tame cyclic fields K_t,
+with all prime-power degrees ℓ^m for ℓ≥5 of full residual image on
+the curves, each infinitely often. Omit any desired fixed finite set
+of ramification primes. Write Ω_j for the compositum from j onward.
+
+For EVERY curve on the list, EVERY positive odd a and EVERY Dirichlet
+character ξ with L(1/2,Sym^a E ⊗ ξ) ≠ 0 in unitary normalization,
+there exists j such that
+  L(1/2,Sym^a E ⊗ ξχ) ≠ 0    for EVERY finite character χ of Ω_j.
+The sequence precedes the powers, twists and nonzero assumptions.
+The index follows them. Every finite list of these nonzeros shares
+an index. No L-value conjecture or common nonzero hypothesis is used
+to construct the sequence. This does not produce nonzero seeds.
+
+In fact for any positive integer N, sufficiently late factors split
+all primes dividing N, and their ramified primes split in Q(μ_N).
+We can have each Ω_j locally cyclic. These two conclusions also apply
+to starting conductors whether or not a central value is known.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a27b38-e86b-7344-abc2-6894321b90f8
+:ADDED: [2026-12-15 Tue 12:40]
+:END:
+
+Use bridge.org with F=Q. Enumerate all triples (curve, a, ξ), using
+the primitive character representing ξ. At step t attend to the first
+t triples whose values are nonzero, regardless of whether the set of
+such triples is finite or empty. This is an existence proof. For
+triple number i include every twist by characters of K_i⋯K_{t−1}.
+Induct on t. There is no product across different triples.
+
+For odd ξ put κ equal to the odd quadratic character modulo four,
+otherwise put κ=1. Write ξ=κη with η even. The representation
+Sym^a E⊗κ is precisely of the type treated by the draft. For every
+active old character η times an earlier twist choose the tests of
+bridge.org. The nonzero hypothesis is needed at that character only.
+In particular the seed-free part of sections/period.tex supplies
+the Shalika model, the even archimedean component and the fixed
+lattice before evaluating the nonzero. No nonzero for the untwisted
+representation is used to choose these data. The facts used about
+the normalized local tests and their checked source are in bridge.org.
+If the active list is empty, take one permitted conductor prime
+and its cyclic quotient directly.
+
+At step t let N be divisible by t!, 4, all active conductors and all
+old cyclic conductors. For the next order ℓ^m take fresh primes split
+in Q(μ_N, μ_{ℓ^m}, s^{1/ℓ^m} for primes s dividing N), omitting the
+support of N and all current level exceptions. This field is solvable
+over Q, so on restriction each residual image is SL₂ by perfectness
+and the determinant. The joint projective image is a product of
+twisted diagonals of PSL₂(F_ℓ). To see this, delete the final factor.
+The kernel there is normal in the simple group, hence full or trivial.
+In the latter case the projection is the graph of a surjection from
+a product of simple factors. Exactly one maps onto the last factor
+as the images commute. This proves the assertion by induction.
+Choose one involution in each independent factor, for instance the
+class of the matrix with rows (0,−1),(1,0). Chebotarev supplies
+infinitely many such primes. Every determinant-one lift in every
+curve has square −I and elliptic roots of order four. Their odd
+powers avoid both signs simultaneously. The old characters evaluate
+to one at those primes, so every transition augmentation is a unit,
+independently of the size of the active list. Apply the finite
+lemma to construct K_t. All ramified primes have full spherical
+level for the active tests. Old primes split by the radical condition.
+The extra t! gives the stated eventual behavior for every N. At
+any ramified prime decomposition is confined to one cyclic factor.
+Every other prime splits from some point on and has finite cyclic
+decomposition. Each finite character appears at a finite step.
+This proves the claim and avoids general intersection bookkeeping.
+
+* Quantitative completion inside the same commensurability class
+:PROPERTIES:
+:ID: org:01a27b38-e86b-7344-abc2-6893f62d4304
+:ADDED: [2026-12-15 Tue 12:40]
+:END:
+
+Fix any finite nonempty selection of these nonzero triples. Let p be
+sufficiently large for this selection, m≥1 fixed, Y=X^{1/(p^{m−1}(p−1))}.
+There are ≫ Y (log Y)^{−Δ_p} cyclic degree p^m fields L of discriminant
+≤X, with Δ_p=O(1/p²), for which there exists j=j(L) such that
+
+  L(1/2,Sym^a E ⊗ ξ ψ χ) ≠ 0
+
+for the entire selection and every ψ of L and χ of Ω_j.
+Here L in the formula denotes the L-function. The field L and the
+tail have disjoint conductors and split at each other's ramified
+primes. Their compositum is locally cyclic with the same universal
+product group as Ω_1. All the fields LΩ_j are pairwise commensurable,
+meaning their intersection has finite index in both. One can omit
+any fixed finite set of ramification primes. The constants need not
+be uniform in the chosen twists, powers or m.
+
+Proof of the count. First count just L with the assertion for χ=1.
+Use C1657/uniform.org and rank.org with F=Q and U empty, as follows.
+
+- For each of the finitely many seeds keep the test for η fixed
+  throughout this count. Use the projected indexed sum weighted by
+  η at the old level and the varying character at fresh primes.
+  Normalize its empty projection to one. Exclude all p ramified in
+  the fixed coefficient fields, dividing the old character orders,
+  or dividing any projected lattice denominator. In the deletion
+  formula the polynomial becomes T_q(η(q)Z). Its coefficients are
+  integral at p since the transition is rational p-integral and
+  η(q) is a root of unity. Group-ring reduction leaves η unchanged
+  as a coefficient, and removes the fixed p-power choices.
+- Classify fresh q≡1 mod p by total multiplicity d of the root 1
+  of these reduced polynomials. This is a fixed Frobenius condition
+  for each p. Conditional on a class of the fixed cyclotomic field
+  containing the original character conductors and q≡1 mod p,
+  each curve has uniform SL₂ marginal. The image over this abelian
+  compositum contains SL₂ by perfectness and is determinant one.
+  Failure requires z^b=ξ(q)^{±1} for some positive odd b≤a for
+  one of the listed inputs. The number of excluded traces is bounded
+  independently of p. Thus wβ=O(1/p), w=p−1. Failure has positive
+  density by taking the identity also in the division fields.
+- The good-level augmentation, degree term, norm quotient and two
+  separated ranges of C1657 now apply without any pivots. The
+  coefficient field containing the old weights is unramified at p,
+  so conjugating the new character by any unit power fixes all the
+  old coefficients. Powers divisible by p leave at most the fixed
+  good forcing component. This proves the claimed lower bound with
+  Δ_p=wβ−(1−100wβ/(wδ))∑_d β_d w(1−d/p) in C1657 notation.
+  Only this quantitative part needs the coefficient-field exclusions.
+
+Now apply the first assertion simultaneously to the finite list
+enlarged by all ψ, increasing j for mutual splitting. Conversely
+the tail assertion implies the finite one by χ=1. Thus the count
+is exactly a count of extendible fields under those exclusions.
+No uniform bound on j(L) has been used.
+
+* Why the index must vary with the field
+:PROPERTIES:
+:ID: org:01a27b38-e86b-7344-abc2-68925fe53b17
+:ADDED: [2026-12-15 Tue 12:40]
+:END:
+
+For fixed j, even just requiring LΩ_j locally cyclic forces at most
+  O_{j,p,m,ε}(Y (log Y)^{−1+ε})
+such L for every ε>0. Choose r independent factors of degree p^m
+in Ω_j. Outside their finitely many ramified primes, if q ramifies
+in L, decomposition in the finite compositum with these factors
+is cyclic of exponent dividing p^m and has nontrivial inertia.
+Quotienting by inertia therefore leaves order at most p^{m−1}.
+Hence q splits in the degree-p subfields of all r factors. Their
+joint splitting density is p^{−r}. In the upper estimate of
+C1654/upgrades.org §3 allow order-p inertia only there outside
+finitely many exceptions, and higher orders everywhere. The support
+need not be restricted to q≡1 mod p for that upper bound. This gives
+log exponent at most wp^{−r}−1. Take r large. For p sufficiently
+large this is strictly below the lower bound above. In particular
+any bounded range of j accounts for a vanishing proportion.
+This is a local obstruction. It does not rule out a fixed index
+for an assertion about L-values alone.
