@@ -53,3 +53,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:depth.org][Sharp one-level bound, stopping rule and spanning examples]].
 [[file:independent.org][Proof check, variation bound and arbitrary error sequences]].
 [[file:independence.org][Independent order differences with identical costs, including identical Smith data]].
+[[file:switch-check.org][Switch verification and exact equality of lattices or groups]].

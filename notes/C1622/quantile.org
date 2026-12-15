@@ -1,0 +1,86 @@
+#+title: Prescribed Pauli survival · a common subspace of exponential loss
+#+date: 2026-12-14
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a277ca-6897-74c5-8079-507a6017a226
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+In the notation of [[file:report.org][the prescribed-target proof]], suppose every site is detected, meaning that no single site supports a nontrivial logical Pauli. This includes \(d>q\). Let N be the logical dimension. For constants \(c,\beta>0\) depending only on the local bounds, every finite implementation of an exact prescribed logical Pauli P has a vertex U and a logical subspace of dimension at least \(\lceil\beta N\rceil\) on which every unit vector has survival at most
+\[
+                            \exp(-c t_P).
+\]
+The same holds on continuous paths with the singleton-update cost. This concerns a subspace at one time, with all superpositions in it. It need not work for a preassigned subspace. The cost exponent is sharp in order by the uniform lower construction. No assumption bounds the number of logical qubits. When \(d>qw\) one can take any fixed \(\beta<2^{-r}\), where r is the number of site colours in the cleaning argument, allowing c to depend also on that choice.
+
+Hereafter take \(h=t_P>0\), the other case being immediate. Choose Q as in the report. Let \(A(U)=V^*UV\), and decompose any logical matrix Y into its parts \(Y_\pm=(Y\pm QYQ)/2\). Write \(\|\cdot\|_f\) for the normalized Frobenius norm. Use \(z=2^r\). Unless \(d>qw\), choose \(0<\beta<\min(1/z,1/(2\ell))\), with \(\ell=2^{qw}\). We may increase r to at least one. Set \(a=e^{-ch/2}\).
+
+* Energy from a quantile
+:PROPERTIES:
+:ID: org:01a277ca-6897-74c5-8079-5079e9a51b88
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Suppose every vertex has fewer than \(\beta N\) singular values at most a. On the good right singular subspace G, \(A^*A\) has quadratic form at least \(a^2 I_G\). If \(d>qw\) the paper's energy bound gives \(e(U)\le Cch\). In general use the commuting compressed acceptances \(B_i'\) for one colour in [[file:report.org][the least-input proof]]. Their product dominates \(A^*A\), so by min–max it has fewer than \(\beta N\) eigenvalues below \(a^2\). On good joint eigendirections the sum of failure eigenvalues is at most ch. On the other directions each failure is at most \(\ell p_i(U)\), since its norm is bounded by the trace of \(L_i U^* N_i U L_i\) on the block, and the normalized code projector has reduced state \(L_i/l_i\). Here \(N_i=I-L_i\) on the block and \(l_i\le\ell\). Taking normalized traces and summing over colours gives
+\[
+                 e(U)\le Cch+\beta\ell e(U)\le Cch+e(U)/2.
+\]
+Thus \(e(U)\le2Cch\), uniformly in the dimension. The argument uses eigenvalue counting, not an implication about the good subspaces being identical.
+
+As in the report, for large h and sufficiently small c the off-diagonal parts of all scalar physical words of length at most \(3z-2\) in the descent, and of adjacent \(A(U)^*A(W)\), have norm at most \(\delta=e^{-\gamma h}\), with fixed \(\gamma>0\). For bounded h one can use a common bound tending to zero as c decreases. Indeed every input has total failure at most \(\ell e(U)\) by the same norm estimate. Hence \(\|UV-VA(U)\|\le\sqrt{2\ell Cch}\) and the same holds for the adjoint. Telescope the bounded words. Their actual physical products are scalar or supported on one allowed set, and their compressions commute with Q.
+
+* A dimension-free replacement for inversion
+:PROPERTIES:
+:ID: org:01a277ca-6897-74c5-8079-50782bbdfc80
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+At a site colour T every logical Pauli has a representative off T. Indeed the cleaning argument in the report identifies the orthogonal of that subgroup with logical operators supported on T, which split into site centralizers and are therefore trivial here. Take all children \(Y RY^* R\) for Hermitian logical Paulis R at each colour. The products of physical letters at depth r are scalar, since each commutator removes a colour from the support. All nodes are contractions.
+
+If all children's minus parts have norm at most b, then
+\[
+                 \|Y_+ RY_-^*\|\le b\qquad\text{for all R}.
+\]
+To see this, multiply the child's odd part on the right by R and expand. As R commutes or anticommutes with Q this bounds \(Y_+ RY_-^*+Y_-RY_+^*\). Repeat with QR up to phase, then remove the left Q. This bounds the difference too. The triangle inequality proves the assertion. Choose a unit vector maximizing \(\|Y_-^*v\|\) and average squared norms over R. Pauli twirling gives
+\[
+                \|Y_+\|_f\,\|Y_-\|\le b.                    \tag{1}
+\]
+There is no factor in N. We need a lower bound on the first factor only at nonleaves.
+
+* The restart at each vertex
+:PROPERTIES:
+:ID: org:01a277ca-6897-74c5-8079-5077407bbe80
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+Put \(\eta=a^z/(4z)\). Suppose at some vertex A the minus part has at most \(\beta N\) singular values greater than \(\eta\). At depth j each node Y is a word containing \(p=2^j\) letters A or its adjoint and exact logical Paulis. On a subspace of codimension at most \(p\beta N\) its norm from below is at least \(a^p\). Intersect the inverse images of the good subspaces of the p letters under their suffixes. This dimension count does not require invertible suffixes.
+
+Replace the p letters by their plus parts. The resulting word commutes with Q, since inserted Paulis occur with cancelling total sign. Telescope the error by replacing one letter at a time. Each difference is a contraction times a rank-at-most-\(\beta N\) matrix plus a norm-at-most-\(\eta\) error, times a contraction. Thus the difference from the commuting word has rank at most \(p\beta N\) up to norm \(p\eta\). Taking the minus part naively doubles the rank. To avoid that loss, expand the odd part directly by the parity of the prefix, as follows.
+
+For a product \(BC\) of contractions with either prescribed parity define its wrong part relative to that parity. In the recursion for the wrong part one can telescope by the first wrong letter, retaining the suffix of the required parity. Explicitly
+\[
+ (BC)_{\rm wrong}=B_{\rm wrong} C_{\rm right}
+                          +B_{\rm right} C_{\rm wrong}.
+\]
+Every part is a contraction. Iterating on the last factor C viewed as the remaining word gives one summand per possible wrong letter, with earlier letters right and the whole suffix projected to its right part. Use parity plus for A and its adjoint and the actual parity for each Pauli. Thus \(Y_-\) itself has at most \(p\beta N\) singular values greater than \(p\eta\). Intersecting with the preceding good subspace gives at all nonleaves
+\[
+ \|Y_+\|_f\ge\sqrt{1-2p\beta}\,(a^p-p\eta)
+          \ge \tfrac12\sqrt{1-z\beta}\ a^p .
+\]
+Apply (1) backwards. Since \(1+2+\cdots+2^{r-1}=z-1\), the root satisfies
+\[
+                 \|A_-\|\le D\,a^{-(z-1)}\delta=:\epsilon,
+              \qquad D=(2/\sqrt{1-z\beta})^r.               \tag{2}
+\]
+
+For the next vertex B we have \(\|A_+^* B_-\|\le\delta+\epsilon\) from the adjacent estimate. The smallest singular value of \(A_+^*\) outside at most \(\beta N\) exceptional directions is at least \(a-\epsilon\), by (2) and the hypothesis on A. Project \(B_-\) to the good right singular space of \(A_+^*\). Its norm there, meaning the norm after projecting the output, is at most \((\delta+\epsilon)/(a-\epsilon)\). The discarded output has rank at most \(\beta N\). Choose c so that this ratio is below \(\eta\) and \(\epsilon<a/2\). For large h it suffices that \(cz<\gamma\), and for bounded h decrease c again. Hence the hypothesis for (2) restarts at B.
+
+The initial hypothesis holds at identity. At P the minus part has norm one, contradicting (2). This proves the discrete result by the singular subspace variational principle. For the continuous result, a path uniformly above the threshold in the relevant singular value has a positive margin by compactness. Local product charts and sufficiently fine subdivision give a singleton sequence above the same threshold, as in the paper. Singular values are norm continuous.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277ca-6897-74c5-8079-507674c905e5
+:ADDED: [2026-12-14 Mon 20:41]
+:END:
+
+The argument pays a factor of two in dimension at each cleaning colour. The control-cylinder example rules out forcing loss on more than half of the logical space at the full target exponent in general. Whether the gap between \(2^{-r}\) and one half is real is open. Full Pauli averaging used site detection. Without it the allowed cleanable subgroup can have a commutant larger than scalars. The all-input proof in the main report still needs no distance restriction.
