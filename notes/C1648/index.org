@@ -1,0 +1,42 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1648
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests priority audit after sym5-fano-rigidity deposit.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27abb-05fc-7039-8443-cb70e54231f4
+:ADDED: [2026-12-15 Tue 10:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 10:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1648 — Priority audit of tame simultaneous nonvanishing and its higher-rank scope
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27abb-05fc-7039-8443-cb6f6e97cab1
+:ADDED: [2026-12-15 Tue 10:23]
+:END:
+
+Priority audit of tame simultaneous nonvanishing and its higher-rank scope
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27abb-05fc-7039-8443-cb6eea1da50a
+:ADDED: [2026-12-15 Tue 10:23]
+:END:
+
+Private comparison only under notes/C1648 and lane card metadata. Pin primary text and versions, record search boundaries and separate the local identity, general horizontal machinery, cuspidal construction and twist applications. No manuscript changes.
+
+* TODO Priority audit of tame simultaneous nonvanishing and its higher-rank scope
+:PROPERTIES:
+:ID: org:01a27abb-05fc-7039-8443-cb6d3f6b60f0
+:ADDED: [2026-12-15 Tue 10:23]
+:END:
