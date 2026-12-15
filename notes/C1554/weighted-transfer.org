@@ -235,8 +235,17 @@ an assertion stated on all regular elements.
 
 For the semisimple simply connected groups in the nonstandard
 statement as given by Li §5.3, one can take a bound depending
-only on a rank bound. Indeed there are finitely many based
-root systems, pinned cyclic actions, standard Levi types and
+only on a rank bound. First transport a Galois-stable chamber
+by the root hyperplane identification. It is a Galois-stable
+target chamber, so use the corresponding target Borel and
+pinning in HD 17.1. This makes the pairing based. Equivalently
+the unique Weyl element carrying this chamber to the original
+one is Galois fixed. It lifts in the integral normalizer since
+the obstruction is a torsor under the unramified torus over
+the integers, trivial by Lang and smooth lifting. Conjugate
+the Levi and parameter as well if making this change.
+There are finitely many based
+root systems, pinned cyclic actions, semistandard Levi subsets and
 permutations of root and coroot lines in bounded rank. For
 each realizable choice fix one rational pairing \(\psi_0\).
 Any other such pairing differs on the target by scalars
@@ -262,8 +271,16 @@ same exponent in the weight. Meanwhile the index quotient
 in HD 17.9 changes by \(|k|_\infty^e\). The exponent is
 the rank of the ambient invariant coroot lattice minus
 that of the Levi invariant coroot lattice, exactly \(e\)
-by taking invariants over the rationals. The same calculation
-works in coinvariants since the ranks agree. The factors
+by taking invariants over the rationals. In fact the relative
+indices themselves agree whether one takes invariants or
+coinvariants in the coroot lattices. Take corresponding
+Galois-stable simple systems for the ambient pair, and separately
+for the Levi pair by intersecting with the chosen positives.
+The simple coroot bases are permuted. On corresponding orbits
+the map is diagonal up to permutation with one scalar per
+orbit. The same scalar occurs on the orbit sum and on the
+orbit class. This also covers the notation for the Levi
+index in Li (5). The factors
 cancel. This proves uniformity in these rescalings and
 does not assert a bound for arbitrary varying central tori.
 
