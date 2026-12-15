@@ -1,0 +1,158 @@
+#+title: css-local-equivalence · review and first preprint
+#+date: 2026-12-14
+
+* Decision and evidence
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-911b12973ed3
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+The [[file:brief.org][approved brief]] governs this release. One self-contained argument, first
+assembled at 310ac03492fc83eafbbbb94d540ed205ad13eea8. Registration
+e53839dec. Revised source b754d616922a409d1657a7cce045848a9a7f337f.
+Tavis controls publication. No independent human refereeing, exhaustive priority
+determination, numerically supported claim or formal verification is asserted.
+
+Theorem 1.1 concerns CSS subspaces on fixed labelled sites of prime dimension,
+including check characters. Theorem 2.1 supplies a replacement witness. It
+need not induce a specified logical action. Lemma 3.1 and Proposition 3.2
+supply the matrix criterion and construction in cubic field operations on
+independent rows. Theorem 4.1 gives the full fixed-site symplectic groups.
+Corollary 4.2 restricts the implementing gates to single-site Cliffords.
+Proposition 5.1 and Theorem 5.2 concern label maps and shear layers.
+See [[file:../C1577/css-bridge.org][conditional states]] and [[file:../C1581/canonical.org][block proof and symmetry]] for the research trail.
+No private tests are used as evidence in the release.
+
+** Source coverage
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-911a51911e13
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+The comparison is by theorem and hypotheses. All twelve references use
+partial reads. Zero additional complete texts. Use the passage locators,
+versions, hashes and search limits in [[file:../C1581/priority.org][CSS-C/S/Q]] (W, WK, A, K, B, G, Z),
+[[file:../C1577/css-search.org][CSS-P/L/R]] (BD and BW) and [[file:../C1577/css-bridge.org][ame_lu v0.11.1 §3]]. In particular
+Wang supplies the binary implication and projector reduction. Albert F.1–2
+supplies the binary factorization. Zhan, Ye and Deng include a positive
+one-qudit family. No firstness claim rests on a failed search.
+Two further primary PDF checks for the minimal-support context follow.
+
+- Rains, [[https://arxiv.org/abs/quant-ph/9704043v1][quant-ph/9704043 v1]], partial, Theorem 13 and proof opening through
+  the diagonal tensor. SHA-256 =ad906a12c2a5ac65e6efa575d72b94b7dd65bcb7d435145284ea8eb26dad3a4c=.
+- Van den Nest, Dehaene and De Moor, [[https://arxiv.org/abs/quant-ph/0411115v2][quant-ph/0411115 v2]], partial,
+  Theorem 1 and opening proof through the minimal-support cases.
+  SHA-256 =c0f8e192552369d5af9304ebf08995f59b6917e243a570f37ff1b29f3b4cb735=.
+
+* Two independent journal reports
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-911902abd4b0
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+Fresh Astra readers received the frozen TeX, README and 13-page PDF
+without the brief, author intent or prior dialogue. Each recorded an
+opening impression before close reading. Both inferred the coding audience,
+fixed-site LU question, replacement versus rigidity, reciprocal scales,
+conditional states, cubic construction and one-qudit consequence. Separate
+second passes against the brief and calibration records confirmed the fit.
+These are model reviews. Neither referee independently audited priority.
+
+- Mathematics. Substantial specialist contribution. Checked all inputs and PDF
+  text, especially conditional rays after recentering, repeated use of the
+  masks, reduction of possibly nonlinear permutations at every prime,
+  the transported projection, normalization, logical quotients, sharp layer
+  counts and extension-field examples. No major issue. Minor revision for
+  a missing unitary qualifier. Make Pauli support and binary attribution explicit.
+- Exposition. The classification leads naturally to a canonical choice and
+  then the symmetry left by an ambiguity. Protect both opening examples,
+  the maximizing-basis swap, four intersections and the normalization tree.
+  Accept after minor revision to the abstract. Structure 8, spine 9,
+  clarity 8, elegance 9, precision 8, surprise 9, rhythm 7 and economy 8
+  out of 10. Calibration resolved the optional relocation of counts and
+  binary translation in favour of retaining their order.
+
+* Resolution ledger
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-9118c271ad5f
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+The release editor owns these changes and checks. No substantive issue remains.
+
+1. §2.1 now requires a product of unitaries. Arbitrary factors could rescale
+   inversely. Partial trace preserves the normalized projector up to the
+   first unitary, so ranks agree and the normalization divides out.
+2. §3 now derives the entire label support from the two group averages.
+   Each ordered pair of labels contributes once with nonzero coefficient.
+   A Clifford permutes this support, justifying Lemma 3.1. The shorter
+   section opening asks which exchanges suffice and allows both choices
+   in a tie.
+3. The abstract separates conditional-state splitting from phase cancellation.
+   After (4) both purposes are explicit. The proof retains the normalized
+   product identity on each summand before multiplying across the four.
+   No assertion that every individual phase disappears. The abstract also
+   states the one-qudit criterion. README, Zenodo and portfolio match.
+4. §1.1 names Wang's precise binary implication. §4.1 credits the
+   Reed–Solomon family and returns to the introductory examples. Both
+   pairs of full-support lines admit an invertible diagonal identification.
+   Their entrywise products are nonproportional even after a common scale.
+   Keep the lift count before applying the logical criterion and keep
+   the binary transpose and mask beside the factorization. README points
+   to §5. The proposition and its table now fit together on p. 11.
+5. Independent blind comparisons of the fixed PDFs X (revision) and Y
+   (assembly), with no referee dialogue. Sol, coding specialist, chose X
+   with high confidence for the explicit criterion, partial trace and
+   label support. Terra, adjacent finite geometer, chose X 8/10 versus
+   Y 7/10 for the same bridges and pagination. Both missed the singleton
+   reminder. The zero pair is immediately tied by the definition, so keep
+   the more informative example in its place. Leave the normalized product
+   detail in §2 where the phases have been defined.
+
+* Style and build checks
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-9117d084c1c4
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+Brief and stylistic model as above. The first page states the general
+question and Theorem 1.1. Examples delimit its scope before the proof map.
+Section openings lead from support to labels to canonical form to symmetry.
+Proofs distinguish characters from labels, local from logical gates and
+arithmetic from bit cost. No experimental or formal evidence section needed.
+Attribution and terminology checked against the source registers. The only
+case table separates the two values of the diagonal product by vanishing,
+and states the normalization on each branch. No visual companion in scope.
+The final examples isolate failed proof steps over extension fields and
+leave the general question open. Checked paragraph roles, theorem sequence,
+claim and citation diff, abstract, navigation, authorship and process language.
+Approximate prose count 5092 to 5156 (+1.3%) with identical extraction
+from abstract through boundary, excluding math, commands and back matter.
+
+Compared both 13-page renderings page by page at overview scale and checked
+the extracted transitions. The revised version keeps the end of the §3
+introduction on p. 6, the table with Proposition 5.1, and the disclosure
+together on p. 13. No overflow, broken references or float conflicts seen.
+Pinned =make update= and =make check= pass with byte equality. The Nix
+evaluation warning is independent of TeX. PDF SHA-256 follows.
+
+- Assembly =d64fa1ecbc263403ef8d258299fa52cbdd9da581518d998ec6df5112e2851346=.
+- Revised =2319a7935dd45a0e34f8cbb0e5ca6f22559da9fc1a9663b0de1b2f17a0a4f068=.
+
+Compared TeX and README disclosures and license to surviving-multiple-losses.
+Checked metadata, title, labels, all cited keys, relative links and abstract.
+Exporter plan and audit report 14 files and zero findings. Private records
+stay outside the allowlist. Portfolio checker passes at 69 preprints,
+65 repositories, 9 areas. Summary mirror 5821af5c5c2e3fc3a149b6b92eb0310f301a994c
+contains only the three portfolio deltas. Two existing C1597 atlas wording
+differences remain with their owner.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2774d-3363-729a-8626-91167eec2f39
+:ADDED: [2026-12-14 Mon 18:24]
+:END:
+The ej and tt pass tested whether full control might itself characterize
+a single orbit. The two three-site examples settle this negatively and
+now do double duty in §4.1. A tie identifies each code's two check lines
+internally. Conversion compares two codes by reciprocal scalings, which
+also preserve the projective product vector. The surviving open question
+is extension-field replacement. §6 obstructs two proof steps only. A
+replacement proof for additive local Cliffords or a pair excluding every
+such conversion would decide it. This is a stated scope boundary. No
+incidental discovery to promote.

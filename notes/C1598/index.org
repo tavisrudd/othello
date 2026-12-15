@@ -34,6 +34,7 @@ Local-unitary equivalence and canonical forms for CSS codes in prime dimension â
 :END:
 
 Scope covers =papers/css-local-equivalence=, registration, portfolio and local mirrors per [[file:brief.org][approved brief]]. See [[file:../C1581/canonical.org][proof]] and [[file:../C1581/priority.org][priority evidence]].
+See [[file:release.org][referee dispositions, checklist verification and export record]].
 
 * STARTED Local-unitary equivalence and canonical forms for CSS codes in prime dimension â€” paper and first deposit
 :PROPERTIES:
