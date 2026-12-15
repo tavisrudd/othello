@@ -1,0 +1,111 @@
+#+title: odd-symmetric-nonvanishing • Full conductor range
+#+date: 2026-12-15
+
+* Scope and review baseline
+:PROPERTIES:
+:ID: org:01a27bdb-cf17-71ce-9437-e6c06a54a548
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+[[file:brief.org][Approved scope]] and [[file:audit.org][literature comparison]]. The text at 21b951686
+retains the common-tail theorem and all fixed-tail qualifications.
+Theorem 1.2 gives the loss directly, with the trace-two example just
+below it. Equation (13) and the two torus counts justify the formula
+[[file:../C1671/exponent.org][derived here]]. The rank lemma is unchanged. Section 6.4 uses
+[[file:../C1671/two-windows.org][the full range]] in place of the earlier lower cutoff. No addition
+to the novelty ledger, no formal or computational claim and no
+countermodel in public files.
+
+Sol checked both underlying arguments and then the actual revision.
+Clarified the conductor exclusion, prescribed p-power weights, dependence
+on the finite exclusions and the fixed-character multiplier. The
+relative discriminant is stated as ideal divisibility before taking
+norms. Confirmed the uniform estimate visually against the PDF at
+(1.2) and rechecked the valuation distinction in the comparison.
+The earlier [[file:../C1661/2026-12-15-report.org][review record]] covers the unchanged proof sections.
+
+Prose from abstract through the mathematical conclusion at 71c8555ff
+and 21b951686, expanding section inputs and excluding inline and display
+math, citations, references, labels, control words and environment
+names, counting alphabetic words with internal apostrophes or hyphens,
+grew from 5529 to 5890 (+6.5%). The extra page pays for the trace
+average including repeated roots and the second test of row dependence.
+The earlier size cutoff argument was replaced. The main headline
+and the seven-plate structure are preserved.
+
+* Visual and build review
+:PROPERTIES:
+:ID: org:01a27bdb-cf17-71ce-9437-e6bff5b1dbaa
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+Only page-7.png changed against the previously inspected set. Checked
+the revised plate in colour and grayscale, its formula, graphic,
+caption and spacing. All eight A4 landscape pages passed the link,
+number and metadata checks, with all 14 panel labels. Verified the
+absolute Pages targets, fragments, closed strip, open plates and return
+links in local Firefox at 1280 by 900 and 390 by 844. The guide PDF
+and PNGs rebuild byte for byte. The revised manuscript is 16 pages.
+Checked the abstract, theorem, Section 6 and references in the rendered
+output. The disclosure matches both standard copies, and all protected
+blocks match the approved text. All 15 bibliography keys are used.
+The catalogue and visual accordion validators passed.
+
+* Independent reports on 21b951686 and disposition
+:PROPERTIES:
+:ID: org:01a27bdb-cf17-71ce-9437-e6be5e81bdc1
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+Both Astra readers first inferred an arithmetic or analytic specialist
+asking whether the fields can precede the choice of seed. Both identified
+the common tail, the varying index for prefixes and the role of rank
+at failed primes. Neither identified a major issue. Both confirmed
+agreement after the brief was revealed.
+
+- Mathematical referee. Accept with minor revisions. Checked repeated
+  roots, the Tor shift, discriminant margin, separate conditioning
+  and recovery of the largest prime. External theorems taken as inputs.
+  Accepted both clarifications in §6.4. Uniformity counts invertible
+  classes and the next-row estimate sums over all remaining exceptional
+  primes. No assertion of uniformity after the arithmetic filter.
+- Literary referee. Accept, prefer the revision to 71c8555ff. Retain
+  the fifth-power example, trace-two calibration and reversal of the
+  residue test. Added the mean interpretation after Theorem 1.2 and
+  identified rows and columns explicitly. The heading now specifies
+  column primes. The mathematical statement was unchanged.
+
+* Release and closeout
+:PROPERTIES:
+:ID: org:01a27bdb-cf17-71ce-9437-e6bd87e4e176
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+Final 2ac99101d (5943 prose words, +7.5% from 71c8555ff, the last
+53 words clarify the mean, rows and sieve). Inspected the affected
+pages again. Both release checks passed and both PDF hashes agree.
+
+- odd-symmetric-nonvanishing v0.3.0 at 018bedac8980df0abd341a5fc435f8427431bf8c.
+- Export b424c2dba7444fa9e547fd5c7a501f94d0a916a0b9906cd3a848ff18a6b0f0e7.
+- Manuscript 1969657018d2e48a85ae93bf62f987779e8f5df28ddf279b9bae13c0e240d351.
+- Guide 280a3899707b197c471469cf2b4117f7af38bc3a250efa0c3fe642fb316d0318.
+- math-papers-summary 434f7cd. Only the committed abstract was
+  forwarded. A transient unrelated catalogue finding cleared on
+  recheck during concurrent work. Final portfolio check passed.
+- No push, release or deposit. Live Pages byte and fragment checks
+  for the updated files await Tavis's deployment.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27bdb-cf17-71ce-9437-e6bc26790f05
+:ADDED: [2026-12-15 Tue 15:38]
+:END:
+
+The ej and tt check after validation asked whether the exponent
+suggests an optimality statement or requires joint independence.
+The torus computation uses only marginals and gives a lower-bound
+exponent. The model in C1671 does not imply an obstruction for
+central values. The fixed-p positive-proportion problem remains
+open. The next useful test is the average over one large new prime
+in [[file:../C1671/2026-12-15-report.org][C1671]], allowing even vanishing old twists. The separate fixed-tail
+problem is unchanged. No incidental research lead.

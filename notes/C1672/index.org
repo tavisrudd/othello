@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1672
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved continuing C1671 in the existing paper
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 15:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 15:38]
+  Note: Full-range count and explicit exponent integrated, reviewed, verified and locally tagged v0.3.0. Fixed-p proportion open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,17 @@ Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
 
 Own notes/C1672, papers/odd-symmetric-nonvanishing, matching summary files and local mirrors. Require a targeted comparison, proof review and both release checks.
 
-* TODO Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
+* DONE Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
 :PROPERTIES:
 :ID: org:01a27bd4-f044-7464-bc2a-b97e808cd8c3
 :ADDED: [2026-12-15 Tue 15:31]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 15:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Integrate the two-window count and explicit formula. Keep the countermodel private. See [[file:brief.org][brief]].
+
+[[file:audit.org][Directed comparison]] · [[file:2026-12-15-report.org][Review and release disposition]]
