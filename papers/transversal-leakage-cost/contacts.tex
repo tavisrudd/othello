@@ -113,7 +113,9 @@ Put \(B(x)=\prod_j(x-b_j)\). Initially
 \]
 by comparison with \(Q'(u)/Q(u)=0\) and
 \(\sum_j|u-t_j|^{-2}=O(r^2)\).
-Take \(k=\lfloor r^{1/8}\rfloor\) and the \(k\)th contact to
+Moving a more distant contact gives finer steps in this sum.
+Its smaller mass keeps the adjustment inexpensive, provided the
+move stays well within one gap. Take \(k=\lfloor r^{1/8}\rfloor\) and the \(k\)th contact to
 the right of \(u\), at distance comparable to \(k/r\) from \(m\).
 Move its rounded node by steps of \(2h\), by at most a sufficiently
 large fixed multiple of \(k^2h=o(1/r)\), preserving order.
@@ -223,8 +225,9 @@ the endpoint gives \(k\arccos u+O(1/k)\) up to a multiple of
 giving the matching lower bound.
 \end{proof}
 
-The exact derivative norm thus retains information about the
-charge grid even when the limiting tradeoff has lost it.
-Allowing a time-dependent generator would remove the common
-energy laws used in both arguments. How much can that freedom
-reduce the two costs?
+The derivative norm retains finite-degree information that becomes
+visible on sufficiently fine charge grids. A time-dependent sum of
+one-site generators need no longer give common energy laws throughout
+the gate. With the same exact endpoint and half spectral width at
+most \(L\) at every instant, how much can this freedom reduce
+the two costs?

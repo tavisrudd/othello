@@ -10,7 +10,7 @@ A fixed sum of one-site Hamiltonians implements a logical Pauli $Z$ in unit time
 
 ## What the test time costs
 
-A gate can act exactly on the code at the end while leaving the code almost entirely halfway through. If a test time is chosen uniformly and the input is fixed in advance, the mean is the chance that the test fails. We optimize that chance over the code design too. Optimizing this test doubles the leading leakage at the worst instant. A designer who must tolerate either test can use the budget curve to decide which pairs of bounds are possible.
+A gate can act exactly on the code at the end while leaving the code almost entirely halfway through. If a test time is chosen uniformly and the input is fixed in advance, the mean is the chance that the test fails. We optimize that chance over the code design too. In the joint limit, a mean-optimal design has peak leakage asymptotic to twice its mean. Its peak is therefore $4/\pi$ times the smallest achievable peak to leading order. A designer who must tolerate either test can use the budget curve to decide which pairs of bounds are possible.
 
 ## Reading the proof
 
@@ -19,7 +19,7 @@ A gate can act exactly on the code at the end while leaving the code almost enti
 - [The circle criterion](circle.tex) lifts a measure back to a code, correcting all the required moments and controlling every test time.
 - [Finite bounds](frontier.tex) certify the limiting cost at intermediate budgets. [The fourth-order term](oscillation.tex) describes the gap between regular polygons.
 - [The second term of the mean](second.tex) comes from the distribution of the small atoms. [Rounding the contacts](contacts.tex) treats grids fine enough to resolve the pointwise derivative constant.
-- At the minimum feasible budget, the distributions are forced by finite differences. As both $d$ and $L/d$ tend to infinity, near-optimal laws concentrate at neighbouring charges near the middle of the rescaled grid.
+- At the minimum feasible budget, the distributions are forced by finite differences. As both $d$ and $L/d$ tend to infinity, asymptotically mean-optimal laws concentrate at neighbouring charges near the middle of the rescaled grid.
 
 ## Related work
 
