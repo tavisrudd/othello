@@ -1,0 +1,158 @@
+#+title: C1677 · Choose the raising prime to leave just one inertia entry
+#+date: 2026-12-15
+
+* Choose the ratio first
+:PROPERTIES:
+:ID: org:01a27c10-680d-7758-92f0-73fe12b394ab
+:ADDED: [2026-12-15 Tue 16:36]
+:END:
+
+Replace the residual choice 5,20 and determinant 13 of
+[[file:affine.org][the affine argument]]. Let a generate the multiplicative
+group of the field with 29 elements. In the positive case
+prescribe residual elliptic Frobenius
+\[
+                   \operatorname{diag}(a^3,a^2).
+\]
+For a class with sign η over k multiply this by \(\eta=\pm1\).
+Use the same sign on the coefficient twist. This choice is
+available outside \(G_F\) by the same disjointness. It has
+order 28 for either sign and determinant \(a^5\), also
+of order 28. Thus the rational prime p below the chosen
+degree-one place of k has residue \(a^5\). As usual
+\(q=p^2\) at w over F.
+
+The design is forced once one requires the last monomial
+to be fixed with positive sign. For elliptic roots b,c,
+the roots of the twisted fifth power before squaring
+and before the sign twist are \(b^{3-i}c^{i-2}\)
+for \(0\le i\le5\). Fixing the last requires \(c^3=b^2\),
+so writing a=b/c gives \(b=a^3,c=a^2\). The roots after
+the sign twist are
+\[
+   a^5,a^4,a^3,a^2,a,1,\qquad
+   \text{and after squaring}\quad
+   y^5,y^4,y^3,y^2,y,1,\qquad y=a^2.
+\]
+Here \(y^5=q\) residually. The square has order 14
+on the first line. A ratio equals q just when the
+exponent difference equals five modulo 14, hence
+only from the last line to the first. In the original
+choice the order of y was seven, admitting difference
+−2 as well. Among the possible orders dividing 14,
+order 14 is the unique choice giving six distinct
+values with this single arrow. Nothing about an actual
+elliptic Frobenius at a small prime is needed.
+
+* The square lemma still applies
+:PROPERTIES:
+:ID: org:01a27c10-680d-7758-92f0-73fd1fbbc099
+:ADDED: [2026-12-15 Tue 16:36]
+:END:
+
+Take the prime-to-29 lift in the finite elliptic and quadratic
+image as in [[file:affine.org][the affine fibre proof]], now of order 28,
+and average there on the twisted T[n]. The unsquared fixed
+line is again the only fixed line of the square. Translation
+changes the projected value by twice the requested element.
+In the kernel K after translation, the same generator and
+six-cycle survive from t, with exponent \(7\cdot29^b\)
+on the local Frobenius. The prescribed s satisfies
+\(s^{28\cdot29^b}\in K\) for large b.
+
+In [[file:square.org][the six-line lemma]] let H be generated using all
+integer iterates of the inverse-transpose automorphism σ.
+The finite cyclic subgroup on each torus still lies in Γ
+and products use independent variables. H is connected and
+normalized by Γ and σ. The Lie and block arguments are
+unchanged. The permutation π in the normalizer of P now
+has order modulo P dividing both \(28\cdot29^b\) and 6!,
+hence dividing four. Indeed σ raised to \(28\cdot29^b\)
+is conjugation by an element of Γ up to scalar, and
+\((AA^{-t})^{14\cdot29^b}\in\overline{\mathbf F}_{29}^\times
+\Gamma\). On blocks the permutation of \(A^{-t}\) is also π.
+The only use of order two in that lemma is to exclude the
+odd-order derangement (3,3) in a nonidentity coset. Order
+four works equally well. For the identity coset use the
+block cycle as before when the block size is odd. This
+proves the same avoidance in the new fibre.
+
+* Check the interfaces before dropping weights
+:PROPERTIES:
+:ID: org:01a27c10-680d-7758-92f0-73fc018da3ad
+:ADDED: [2026-12-15 Tue 16:36]
+:END:
+
+- In the [[file:../C1554/even-without-transfer.org][even reconstruction]], the scalar times
+  determinant-one diagonal at the square is now
+  \(a^5\operatorname{diag}(a,a^{-1})\) on E[29].
+  The diagonal already uses a primitive generator, so the
+  power step in [[file:../C1554/extreme-projector.org][the extreme test]] is unnecessary.
+  On the twisted fifth power this scalar acts by \(a^5\).
+  The two extreme roots at Φ are q and 1. The six exponents
+  ±5,±3,±1 are distinct and nonzero on the diagonal. The
+  arguments for other components prescribe matrices depending
+  only on determinant square class, independently of Φ.
+  The first pure fifth power is still the q-line for
+  [[file:compression.org][the six translates]].
+- The normalized even roots are \(a^{\pm5},a^{\pm3},a^{\pm1}\),
+  up to inversion. They are distinct and avoid both signs
+  of one. They include p and its inverse exactly once.
+  The odd off-center roots avoid the prime field, leaving
+  the required simple singleton, excluding the negative
+  pair and giving a unique tensor match. Both p−1 and p+1
+  are units. The odd Fermat correction therefore works,
+  and all \(q^j-1\) for \(1\le j\le7\) are units.
+  The reflex-field and level choices are unchanged.
+- In [[file:../C1675/row.org][the marked row]] discard the numerical evaluation
+  special to 13. Use [[file:../C1554/target-incidence.org][the Satake products]] already used
+  there. For the three normalized pairs let
+  \(\mu_j=\alpha_j+\alpha_j^{-1}\),
+  \(x_j=\mu_j-p-p^{-1}\) and u=p+1. Then
+  \[
+  I=p^9\prod_j(\mu_j+2),\quad G=-p^9\prod_j x_j,\quad
+  D=G-u(p^{10}-p^8)\sum_j\prod_{i\ne j}x_i .
+  \]
+  I is a unit since −1 is absent, G is zero on reduction,
+  and D is a unit since exactly one \(x_j\) vanishes there.
+  This is just the simple root condition. In characteristic
+  zero G is exactly the determinant at q on T, by multiplying
+  the three factors \(q^2-pq\mu_j+p^2\). Its finite
+  valuation L is at least en by the prescribed fixed line
+  and self-duality. The odd value is a unit by the same
+  singleton argument. The flag argument uses unitarity in
+  characteristic zero, not the order of −p on reduction.
+
+* Inertia over the actual local ring
+:PROPERTIES:
+:ID: org:01a27c10-680c-77e9-8da1-af8a585acfe8
+:ADDED: [2026-12-15 Tue 16:36]
+:END:
+
+Use [[file:compression.org][the integral V over S]]. The residual Frobenius
+roots are simple. Hensel split the six free lines with
+eigenvalues \(b_i\equiv y^i\), \(0\le i\le5\).
+Inertia is trivial residually on V, hence pro-29 on V.
+Let \(1+X\) represent a tame generator, so X has entries
+in the maximal ideal m. The tame relation gives
+\[
+     (b_i/b_j-q)X_{ij}
+                    =\sum_{d=2}^{q}\binom qd(X^d)_{ij}.
+\]
+Every coefficient on the left is a unit except at (5,0).
+Let B be the ideal generated by the other entries.
+Every product in \(X^2\) has a factor in B, so the
+right side belongs to mB. Thus \(B\subseteq\mathfrak m B\)
+and Nakayama gives B=0. Write \(X=xE_{50}\). Killing
+x kills the entire inertia action. In tame coinvariants
+the q-primary part on the detected lattice is
+\(C=U/xU\), and the Tate shift makes this the residual-one
+part of inertia cohomology. As in the compression proof,
+the complement has no fixed class.
+
+We have not proved either \(b_0=1\) or \(b_5=q\) on
+ramified branches by this argument. Only
+\((b_5-qb_0)x=0\) follows. Neither stronger identity is
+needed with the extension of functionals in the direct
+reciprocity calculation. In particular there is no use
+of the first-page weight bound on the even tower.
