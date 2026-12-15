@@ -6,6 +6,10 @@ Private theorem candidates for [[file:index.org][C1555]]. Start here. The
 No assertion below removes the external hypotheses of (D).
 No new manuscript or priority assertion.
 
+Use [[file:2026-12-15-reduced-transfer.org][the final transfer test]] for the corrected auxiliary primes,
+the reviewed descent and the precise coefficient progression
+in the reduced version of (D).
+
 * What to prove first
 :PROPERTIES:
 :ID: org:01a27357-6b2b-71c9-a028-4257e2be0e21

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1555
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants sustained progress toward Bloch–Kato. Conditional follow-up to independent verification of the seed.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-13 Sun 18:12]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-15 Tue 07:33]
+  Note: Conditional family transfer and two rational tests complete. See 2026-12-15-reduced-transfer.org for the endpoint correction, both CM signs, review limits and remaining family descent gap.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1555 — Rank-two Bloch–Kato beyond 176c2 — test a transferable vanishing criterion
 #+date: 2026-12-13
@@ -25,7 +29,8 @@
 :ADDED: [2026-12-13 Sun 18:03]
 :END:
 
-Start with [[file:current.org][the theorem statements, six checks and remaining conditions]].
+Start with [[file:2026-12-15-reduced-transfer.org][the final transfer test and mystery ledger]].
+See [[file:current.org][the theorem statements, six checks and remaining conditions]].
 See [[file:../C1554/index.org][C1554]], [[file:../C1359/report.org][the original fixed-prime obstruction]] and [[file:programme.org][the initial plan]].
 
 * Scope and gate
@@ -36,10 +41,15 @@ See [[file:../C1554/index.org][C1554]], [[file:../C1359/report.org][the original
 
 Private reports in notes/C1555. No manuscript changes or heavy computation.
 
-* TODO Rank-two Bloch–Kato beyond 176c2 — test a transferable vanishing criterion
+* DONE Rank-two Bloch–Kato beyond 176c2 — test a transferable vanishing criterion
 :PROPERTIES:
 :ID: org:01a27213-61c6-7759-b4eb-99ad54938550
 :ADDED: [2026-12-13 Sun 18:03]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 07:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Seek base-changed vanishing first. Test rational descent separately on
