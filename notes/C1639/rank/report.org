@@ -1,0 +1,140 @@
+#+title: C1639 · Three Frobenius certificates for the symmetric fifth
+#+date: 2026-12-15
+
+* Input and output
+:PROPERTIES:
+:ID: org:01a27a49-b158-764d-ae3c-d9daa8f79226
+:ADDED: [2026-12-15 Tue 08:19]
+:END:
+
+Take the direct root family \(R_t=S_t^{(t-5)}\) as in
+[[file:../../../papers/sym5-fano-family/sym5_fano_family.tex::274][sym5-fano-family]] and the parabolic system
+\[
+   M=H^1(\mathbf P^1_{\overline{\mathbf Q}},
+               j_*\mathrm{Sym}^5 R^1 f_*\mathbf Q_\ell)
+\]
+on the complement of \(0,-27,5,\infty\), with j the open
+embedding and f the elliptic family. Use geometric Frobenius
+and good tame base change at \(p\ne\ell\) outside \(2,3,5\).
+The cusp monodromies are one Jordan block on the six-
+dimensional space, and the two additive fibres have no
+invariants by their sixth-root and minus-identity actions.
+Thus the conductor formula gives rank \(12-2=10\), with
+no global invariants. Parabolic duality gives an orthogonal
+form on \(M(3)\). The local signs at the two cusps are
+\((5/p)\) and 1 as in [[file:../../C1416/bundle/traces_p7.gp][the earlier trace method]],
+by the tangent squareclasses \(81\cdot5\) and 9.
+
+Write \(P_p(X)=\det(X-F_p\mid M)\), \(h=p^3\).
+For **each** \(p=7,17,23\) the only roots of unity on
+\(M(3)\) are simple \(+1,-1\). In addition
+
+| p | first four traces on M | prime divisors of \(P'_p(h)\) | derivative mod 361 |
+|---+------------------------+--------------------------------+--------------------|
+| 7 | 522, 225118, −24507198, 37621991242 | 2 3 5 7 19 | 152 |
+| 17 | 3726, 52362550, 144378495198, 566514576782794 | 2 3 5 17 19 61 | 171 |
+| 23 | 20250, 424940302, 744791342850, 53777475731401354 | 2 3 5 19 23 37 | 209 |
+
+In particular the common prime above five is 19 and each
+valuation there is one.
+
+* Determinant without a fifth count
+:PROPERTIES:
+:ID: org:01a27a49-b158-764d-ae3c-d9d9fdf0b44c
+:ADDED: [2026-12-15 Tue 08:19]
+:END:
+
+The normalized determinant at every good p is \((5/p)\).
+Here is a calculation avoiding a choice of sign based on
+a presumed Tate class. Over the untwisted family the point
+\((3(t+27),108\sqrt{t+27})\) has order three, since its
+tangent slope is \(3\sqrt{t+27}\) and doubling preserves
+the abscissa. For the twist the kernel character becomes
+the quadratic character \(\lambda\) of \((t-5)(t+27)\).
+Thus modulo three the two weight-one geometric Frobenius
+roots at degree d are \(\lambda,\lambda p^d\), writing
+\(\lambda\) also for its value there. Their fifth
+monomials give three copies of each root since \(p^2=1\)
+modulo three.
+
+Use the Euler product of the compactly supported L-function
+on the four-punctured line. For the quadratic system alone
+it is \((1-X)(1-eX)\) where \(e=(-135/p)\).
+Indeed the double cover branched at \(5,-27\) has genus
+zero. The two omitted unramified points are infinity and
+zero, with signs 1 and e. The local congruence thus gives
+\[
+ \det(1-X F_p\mid M)\equiv
+ \frac{[(1-X)(1-eX)(1-pX)(1-epX)]^3}
+ {(1-X)(1-(5/p)X)}\pmod3 .
+\]
+The denominator removes the two cusp invariant lines from
+compactly supported degree one. The identity holds on
+coefficients of formal Euler products, without reduction of
+any logarithmic denominator. Comparing leading coefficients
+gives the claimed sign since \(p^{30}=1\bmod3\) and
+orthogonality leaves only the two signs. This proof uses
+compatibility of traces, so it also applies when the
+coefficient being studied is the counting prime by passing
+to a different coefficient for the polynomial.
+
+* Reconstruction and checks
+:PROPERTIES:
+:ID: org:01a27a49-b158-764d-ae3c-d9d8096e5729
+:ADDED: [2026-12-15 Tue 08:19]
+:END:
+
+At the three chosen primes the sign is negative. Thus if
+\(P_p=\sum_{k=0}^{10} c_k X^{10-k}\), then \(c_5=0\)
+and \(c_{10-k}=-h^{10-2k}c_k\) for \(0\le k<5\).
+For \(q=p^d\) count every finite parameter except \(0,5,-27\).
+Take the negative sum of \(h_5(a_t,q)\), with
+\(h_0=1,h_1=a_t,h_j=a_t h_{j-1}-q h_{j-2}\) and
+\(a_t=q+1-\#R_t(\mathbf F_q)\), and subtract \(1+(-1)^d\).
+This is the trace formula for M. Newton identities recover
+the first four coefficients. At seven two extra traces test
+the zero and the reflected fourth coefficient.
+
+Divide out \(X^2-h^2\) to obtain R. The tests are
+\(R(\pm h)\ne0\) and \(\gcd(R,X^{5040}-h^{5040})=1\).
+Every root of unity of degree at most eight has order
+dividing 5040. Indeed the possible prime powers are at most
+16 at two, 9 at three, 5 at five and 7 at seven, with no
+larger prime. This proves the root assertion.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a27a49-b158-764d-ae3c-d9d70051dd2b
+:ADDED: [2026-12-15 Tue 08:19]
+:END:
+
+At repository root run
+
+#+begin_src sh
+bash notes/C1639/rank/run.sh --check
+#+end_src
+
+Use =--write= in place of =--check= to regenerate the JSON.
+PARI/GP 2.17.3 from nixpkgs, Python 3.13.18, four pinned
+workers. The native Ergodis and Evolve stack lacks the
+elliptic finite-field point counter required here. Reuse
+the existing [[file:../../C1416/bundle/common.gp][C1416 PARI kernel]] unchanged, with its
+[[file:../../C1416/bundle/README.md][tooling rationale]]. No new counting kernel.
+All field elements are covered by Frobenius orbits in
+the GP finite field, with no random sampling. The input
+and output hashes are in [[file:SHA256SUMS][the manifest]]. In its order,
+byte counts are 7480, 731, 1721, 880, 2308, 554.
+
+[[file:fifth.json][The certificate]] stores by prime the rows
+\([d,q,\#\mathrm{good},\#\mathrm{orbits},m,\mathrm{trace}]\),
+then descending coefficients, derivative and distinct prime
+divisors. [[file:check.py][The integer checks]] verify the Newton relations,
+reciprocity, both simple roots, factor support, weight-one
+control and agreement in weight seven at seven with
+[[file:../../C1416/bundle/traces_p7.json][the previously independently checked counts]]. The kernel
+also checks small fields by character sums. Trust GP for
+the general elliptic counts and the exact polynomial gcd.
+There is no second full point counter here. These checks
+certify Frobenius constraints, without certifying that a
+fixed vector is algebraic or that all local invariants
+are global.
