@@ -1,0 +1,250 @@
+#+title: Concentrate before isolating the holomorphic descent · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Scope of the alternative
+:PROPERTIES:
+:ID: org:01a2785c-e4cb-75d9-93f6-18ed3aaf5442
+:ADDED: [2026-12-14 Mon 23:21]
+:END:
+
+A candidate reduction of the two *global* classification
+applications in [[file:fixed-theta-transfer.org][the fixed-period proof]]. The new point is
+to use generic cohomology vanishing on the hyperbolic
+source itself, where the Shimura variety is noncompact.
+The ordinary lower bound suffices. This last reduction
+has not had a combined independent review. Keep the
+Mok route for the audited implication pending such a check.
+Retain the local quasi-split tempered correspondence,
+including twisted character identities, and the stated
+trace and concentration results. There is no claim that
+all transitive dependencies on stabilization disappear.
+
+Write \(U=\operatorname{Res}_{F^+/\mathbf Q}U(W)\) with
+\(W\) hyperbolic of rank six. In
+[[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse, Changement de base CM et séries discrètes]]
+use **5.1**, with 4.1–2, 4.4, 4.7 and 4.9, pp. 29–44.
+The real field has degree two. The test has discrete-series
+pseudocoefficients at both infinite places. Section 5.2
+imposes everywhere finite unramified extension for 5.4–5.
+Here 11 splits in \(F^+\) and ramifies in \(F/F^+\)
+at both primes. Moreover the archimedean coefficient of
+\(\Pi_0\) is trivial. Its infinitesimal character is shared
+with the trivial representation. Neither the unramified
+hypothesis nor automatic isolation by very regular weight
+is available.
+
+* Isolate the finite eigenvalues first
+:PROPERTIES:
+:ID: org:01a2785c-e4cb-75d9-93f6-18ec7b0637b4
+:ADDED: [2026-12-14 Mon 23:21]
+:END:
+
+Use the pseudocoefficient of the desired holomorphic
+member at each real place. On the principal twisted side
+it matches a nonzero scalar times the Lefschetz function
+by the proof of 5.1 and 4.4. The twisted trace for the
+cohomological generic infinity type of the fixed cuspidal
+\(\Pi_0^\vee\) is nonzero by 4.7. At exceptional finite
+places choose twisted functions with nonzero twisted trace
+on that representation. This is possible by irreducibility,
+using a finite-dimensional compact-open fixed space and
+its full matrix algebra, with the subgroup stable under
+the involution. Transfer them to \(U\) by 4.1. If one
+changes the matching functions, local tempered stable
+character transfer preserves this principal twisted trace.
+Here the local parameters have the required parity by
+the alternating elliptic form on the normalized fifth
+power restricted to the quadratic extension. At a nonsplit
+place conjugation is implemented by the action of a lift
+in the original Weil group. At split places the assertion
+is ordinary duality. Use spherical units at good places,
+including 13 and 29.
+
+Separate hyperspecial Hecke eigenvalues as in the proof
+of 5.3. More explicitly, with exceptional tests and
+infinity fixed only finitely many contributing spectral
+systems occur by the fixed compact levels and infinitesimal
+characters. The spherical transfer and 4.9(ii) give on
+the twisted side the isobaric lists of the proof of 5.3,
+including prescribed character twists for proper endoscopy.
+Separate the list of \(\Pi_0^\vee\) by a polynomial
+in the good Hecke algebras. Equality of lists implies
+agreement on GL at almost every place over the CM field.
+By GL rigidity and the discrete GL classification, a
+proper sum or a string cannot have that list. Only the
+single cuspidal term remains, with nonzero trace as above.
+This is the first separation on p. 45. It uses the
+general 5.1 and the finite matching just supplied. Stop
+before the assertion of uniqueness of the entire finite
+part in the proof on that page.
+
+There must be a discrete \(U\)-contributor with that
+spherical system and nonzero archimedean traces. Keep
+13 and 29 among the spherical variables in the separation
+to prescribe their unramified characters too. At inert
+places the intertwining of the spherical algebras is
+ordinary stable base change. Its parameter determines
+the spherical unitary character by the reciprocal pairs.
+No local information on the exceptional \(U\)-components
+is needed in the first doubling calculation. The omitted
+Euler factors are those of \(\Pi_0\). The local test
+sections there are compactly supported on the graph chart.
+The contributor is cuspidal by the real exponent argument
+of [[file:fixed-theta-transfer.org][the fixed calculation]], since all good split roots
+are tempered.
+
+* Remove archimedean cancellation by ordinary vanishing
+:PROPERTIES:
+:ID: org:01a2785c-e4cb-75d9-93f6-18ebded6246b
+:ADDED: [2026-12-14 Mon 23:21]
+:END:
+
+Nonzero trace of the pseudocoefficient on a unitary
+representation implies nonzero cohomology for the indicated
+coefficient. Use the argument at the beginning of the
+proof of [[https://arxiv.org/pdf/2106.09313#page=7][Dalal Proposition 2.2.1]], through the
+Euler–Poincaré test. This direction does not require the
+trace-distinguishability conclusion. In our first case
+the coefficient is trivial. By Vogan–Zuckerman, for each
+factor there is cohomology in degree
+\(R_v=\dim(\mathfrak u_v\cap\mathfrak p_v)\le9\).
+If equality holds, each opposite noncompact pair has
+one root in the nilradical, the Levi is compact, and
+refining the compact ties gives discrete series. Thus
+a nondiscrete factor would give nonzero cuspidal
+cohomology in degree \(R_1+R_2<18\).
+
+Here is why the relevant ordinary cohomology vanishes.
+Use the [[file:pel-shift.org][literal PEL product]] with the same CM line,
+now putting the negative complex structure on three
+coordinates at *each* real place. The Hermitian scaling
+and product inverse are unchanged. The Lie multiplicities
+are \((3,3),(3,3),(1,0)\). The symmetric domain has
+complex dimension 18. The adjoint group is simple over
+\(\mathbf Q\), by restriction from an absolutely simple
+adjoint group over the real quadratic field. Thus
+[[https://arxiv.org/pdf/2309.08705v6][Hamann–Lee Remark 1.16]] supplies Assumption 1.15.
+Use a good rational \(P\) split completely, congruent
+to one modulo 29 and regular on both rank-six factors,
+by the residual diagonal test in the linked calculation.
+The extra torus introduces no coroot. The fixed finite
+eigenvalues of the contributor at \(P\) are precisely
+those used in this test. Shrink levels away from \(P\)
+as necessary.
+
+Theorem 5.2 places localized *ordinary* mod-29
+cohomology in degrees at least 18. The constant functions
+on the torus set give the product inclusion. Finite
+generation and reduction give the same lower bound
+on the characteristic-zero eigenspace, by the long
+exact coefficient sequence and Nakayama at the residual
+maximal ideal. Comparison transports the bound to Betti
+cohomology. Cuspidal cohomology injects into this group.
+For the latter fact take the closed rapidly decreasing
+harmonic forms of the cuspidal summand. Their conjugate
+Hodge duals are also rapidly decreasing closed forms and
+represent compactly supported cohomology via the relative
+de Rham complex on the Borel–Serre compactification.
+Indeed rapid decay of all derivatives against polynomial
+height makes extension by zero smooth in the boundary
+coordinates given by inverse simple roots. The pairing
+is the nonzero squared norm. Hence an ordinary exact form
+cannot represent such a nonzero class.
+
+Consequently both real components are discrete series.
+The defining tempered trace of a pseudocoefficient now
+isolates exactly the two prescribed holomorphic members.
+The gap-one noncompact root would prevent using a
+trace-distinguishability assertion on the entire unitary
+dual. It does not affect this argument on the selected
+finite system.
+
+* The auxiliary transfer
+:PROPERTIES:
+:ID: org:01a2785c-e4cb-75d9-93f6-18ea0b83e894
+:ADDED: [2026-12-14 Mon 23:21]
+:END:
+
+For \(\tau=\overline{\sigma_1}\) the Harish-Chandra
+coordinates are \((7,5,3;-1,-3,-5)/2\). A root pairing
+to one is always compact, since the smallest cross gap
+is two. Use the criterion in the *proof* of Dalal
+2.2.1 (the relevant set is \(S_\xi\)). Now the prescribed
+discrete series really is distinguished among unitary
+representations. Thus Labesse's sign condition before
+5.3 holds at the two real places. Apply Corollary 5.3.
+At the split supercuspidal place \(t\) the local
+compatibility excludes every proper sum and every
+nontrivial discrete GL string. The transfer \(\Xi\)
+is a single cuspidal block with the required infinity
+type, hence regular algebraic and tempered by deformation
+2.3.3.
+
+At the two places over 13 use Labesse 5.9 in its sense
+of membership in the support of the local twisted
+character distribution on p. 49. We explain the
+interface with local tempered LLC since the definition
+there alone gives no identification of the label.
+Equivalently repeat the separated identity for this
+cuspidal GL block. On \(U\) use the two compact idempotents
+from [[file:whittaker-type.org][the prescribed types]], and level projectors at
+the remaining exceptional places. The real signs agree,
+the finite traces are nonnegative and \(\tau\) contributes.
+The resulting twisted trace on the GL block is nonzero.
+In particular neither twisted local factor can vanish.
+
+To check local parity independently, use the polarized
+system \(r\) of \(\Xi\) in [[https://arxiv.org/pdf/1411.7661v2][Allen 2.1.2]], with symmetric
+pairing \(B\) satisfying
+\(B(r(h)x,r(chc)y)=\varepsilon(h)^{-5}B(x,y)\)
+for a complex conjugation \(c\). If \(s=gc\) lifts
+local Frobenius outside the index-two subgroup, use
+\(A(x,y)=B(x,r(g)^{-1}y)\). For the normalized action
+\(\rho=r|\cdot|^{5/2}\) on the local Weil subgroup,
+\[
+ A(\rho(h)x,\rho(shs^{-1})y)=A(x,y),\qquad
+ A(y,\rho(s^2)x)=-A(x,y).
+\]
+Indeed \(g^{-1}s^2=cgc\), and
+\(\varepsilon(g)=-\varepsilon(s)\). The normalization
+on \(s^2\) cancels the fifth power of the norm and
+leaves this minus sign. Equivalently these equations
+give an extension to the unitary L-group by the
+matrix recipe of Mok 2.2.1. Passage to Weil–Deligne
+and Frobenius semisimplification preserves the relation
+(the monodromy relation follows by differentiation
+on open inertia, and semisimple parts commute with
+duality and conjugation). Thus the bounded parameter
+is of the required parity.
+
+With principal untwisted transfer use
+[[https://arxiv.org/pdf/1206.0882v5][Mok 3.2.1(a,b)]] at the identity centralizer element.
+The twisted character on matching tests is the stable
+tempered packet sum up to nonzero normalization. See
+also [[https://numdam.org/item/10.1007/s10240-021-00127-3.pdf#page=13][Newton–Thorne §1.5]] for the transfer convention.
+Nonvanishing implies a member with the prescribed
+compact type. Compact induction already determines that
+member and disjointness gives \(B_{\rm loc}\otimes\mu\)
+in the notation of §6.6. No enhancement of the definite
+outputs is required.
+
+* What to check before relying on this replacement
+:PROPERTIES:
+:ID: org:01a2785c-e4cb-75d9-93f6-18e9b17b732b
+:ADDED: [2026-12-14 Mon 23:21]
+:END:
+
+Terra identified the bad hypotheses in using 5.4–5.
+Sol supplied the separate auxiliary transfer and local
+parity argument. The hyperbolic ordinary cohomology
+test above addresses the first descent, which those
+two observations alone leave open. The highest-value
+independent check is the separated 5.1 distribution
+with arbitrary matching tests at 2 and 11 and spherical
+variables at 13 and 29, together with the Hecke
+normalization on the noncompact PEL product. Also
+check the finite twisted-character normalization for
+5.9. This is a proposed replacement at theorem-application
+level. It does not reprove Labesse's stabilization or
+the local LLC, and it has not been folded into the
+reviewed route.
