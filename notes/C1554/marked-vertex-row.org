@@ -196,7 +196,7 @@ To check the maps, use the Hom lattice of Construction
 4.4.2 as in 5.4.6. In a common rational frame the change
 from \(L\) to \(L'\) has elementary divisors
 \((-1,0,0,0,0,1)\). This is \(j=1\) of 5.7.1,
-with \(\ker(p\phi)[p]\) of rank \(p^{10}\). The image
+with \(\ker(p\phi)[\mathfrak p]\) of rank \(p^{10}\). The image
 of \(p\phi^{-1}\) in (5.14) is
 \((pL'+pL)/pL=pM^\#/pL=l\), with the usual one-dimensional
 tensor frame. The kernel on the other side is its
@@ -431,3 +431,22 @@ the required split translates with the original cost.
   retains the clean intersection inputs, the fixed period
   and its spherical identification. No conclusion about
   other members of the definite spectrum is required.
+
+* Directed check at 294f1f76b
+:PROPERTIES:
+:ID: org:01a2784a-6525-7070-940b-284a2ed14720
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+[[file:marked-directed.org][Astra's check]] accepts the two-dimensional image argument
+and supplies the tensor frames. Its unstamped SHA-256 was
+=7ca6499dc581ff12ad68c7e2535a32dea274932be990b72222c841173970b61d=.
+I corrected the torsion subscript in the rank calculation above.
+At the other place the full rational torsion would contribute
+another factor \(p^{12}\). In the local maps replacing \(\varpi\)
+by \(p\) multiplies by a unit. The step to rank two in the proof
+of 5.7.5 uses evenness as well as strict increase. Here (5.14)
+bounds that rank by two, the indicated line forces positive rank
+and the alternating pairing for the principal polarization has
+zero radical on the full space. The nondegenerate subspace has
+even rank.

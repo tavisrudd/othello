@@ -1,0 +1,260 @@
+#+title: Directed check of the marked even vertex row in sym5-fano-selmer
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a968627ddc
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+I would use this replacement for the vertex row. At
+=294f1f76b754accd3cb0d417580d5431326a02ab= I find one local
+notation error in =marked-vertex-row.org= line 199 and no
+blocking mathematical defect. The tests on the full bullet space
+really do have joint rank two after pairing with the one fixed
+spherical vector. This avoids classifying the other definite
+contributors, computing their primitive multiplicities or using
+spectral sequence degeneration to bound the bullet space.
+
+I retained the corrected incidence columns and their Satake and
+intertwining identities from =rank-six-intersections.org=, the fixed
+period vector with its weak transfer, the stated good levels and
+the geometric models. I checked the use of those inputs here.
+The independent calculation of all excess degrees and the
+construction of the fixed period are separate tasks. I consulted
+the relevant passages of LTXZZ arXiv:1912.11942v3 and Chen–Zou
+arXiv:2103.07956v3. The references below to lines are in
+=marked-vertex-row.org=.
+
+* Lattices, markings and the cited source
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a8413d142a
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+** Correct line 199 and keep the distinguished place visible
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a7b4a752ce
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+Write \(\mathfrak p=w^+\). Definition 5.7.1(a) on p. 73 of LTXZZ
+says \(\ker(p\phi)[\mathfrak p]\), with rational \(p\) multiplying
+the quasi-isogeny and a fraktur prime inside the brackets. The PDF
+distinguishes these even though plain text extraction can lose the
+distinction. In this problem full \([p]\) also sees the other prime
+over \(p\), where \(\phi\) is an isomorphism. That extra height
+twelve would multiply the rank by \(p^{12}\). The displayed
+\(p^{10}\) is correct at \(\mathfrak p\). There is no change to
+the index \(j=1\) or to the geometry.
+
+** The local dictionary, lines 56–64, 148–176 and 185–212
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a6cf4306e0
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+Use the unscaled circle form \(h\) in Construction 5.3.6.
+For the bullet, Definitions 5.4.1, 5.5.1 and Construction 5.4.6
+use the scaling \(\varpi h\) at the chosen prime. Here \(\varpi\)
+is the totally positive element of LTXZZ, a uniformizer at
+\(\mathfrak p\) and a unit at the other place over \(p\).
+Thus \(ph\) differs locally by a unit. Its dual operation is
+\(p^{-1}\) times \(h\)-duality. This proves the stated dictionary.
+The two residues \(C/pL\) in the bullet and \(pL/pC\) in the
+circle are both rational maximal isotropics, of dimension three
+by the duality and length conditions. Taking inverse images gives
+the converse. The map \(C/pC\to C/pL\) is surjective with kernel
+\(pL/pC\). The plane of quotient lines is linear with multiplicity
+one by Theorem 5.5.3, its proof on p. 70 and Remark 5.5.4(1).
+
+The distinction in lines 162–164 matters. Remark 5.5.4(2), read
+literally for a single marked plane, is insufficient. The condition
+\(A=A^a\) gives their union. The proof fixes \(A\) to be the
+image of the marked isogeny, which is precisely \(C/pL\).
+For (4) one can stay in the space of hyperplanes throughout.
+For a rational isotropic two-space \(R_0\) take the linear
+section in the projectivized annihilator of \(R_0\). The restricted
+dual Hermitian equation factors through a nondegenerate binary
+quotient and is a product of \(u\) distinct linear factors. The
+planes are the annihilators of the rational maxima containing
+\(R_0\). This gives the required sum of integrals by a codimension
+two linear section. No inseparable map identifying hyperplanes
+pointwise with lines enters the degree.
+
+For the common mark,
+\(M^\#=L+p^{-1}\widetilde l\) follows by testing pairings modulo
+\(p\). The quotient \(M^\#/M\) is killed by \(p\), has dimension
+two and carries the nondegenerate form induced by \(p\psi\).
+The line \(L/M\) is isotropic. The \(p+1\) isotropic lines give
+exactly its self-dual intermediate lattices. Two different ones
+have intersection \(M\), sum \(M^\#\), and additive index \(p^2\)
+over \(M\). This is a length-one quotient over the unramified
+quadratic integers.
+
+To make the frame argument explicit, fix the away representative,
+auxiliary \(A_0\) and rational Hom space in Construction 4.4.2.
+Use the tensor representatives \(A_0\otimes L\) and
+\(A_0\otimes L'\) in the prime-to-\(p\) isogeny category, taking
+lattices differing only at \(\mathfrak p\) and bases over the
+semilocal order at \(p\). The common scaled Hermitian pairing
+induces their polarizations. The rational identity identifies the
+away levels, the polarizations and the other local lattice. At
+\(\mathfrak p\) its elementary exponents are
+\((-1,0,0,0,0,1)\). Multiplication by \(p\) adds one, leaving
+five of six factors zero on \(\mathfrak p\)-torsion. Each factor
+has height two. The even bullet polarization is principal at
+\(p\), so the quasi-\(p\)-isogeny condition including its inverse
+polarization is satisfied.
+
+The image of \(p\phi^{-1}\) in the first reduction is
+\(pM^\#/pL=l\). The kernel on the conjugate space is the
+perpendicular, transported through Verschiebung in the tensor
+frame. Theorem 5.7.7(1) gives the flag scheme in \(l^\perp/l\)
+on this marked component. Inverse images recover exactly the
+flags with \(l\subset B\). Swapping the two factors and inverting
+the marking gives the same description on the other side. Both
+pullbacks of \(v\) coincide there and both parameterizations
+are isomorphisms, so \(b\) descends to \(M\) without a degree.
+Definition 5.7.6 separates these components even if endpoints
+coincide. One does not need injectivity of the unmarked endpoint
+map in Remark 5.7.2.
+
+Two further source cautions concern the proof of Lemma 5.7.5.
+
+- At the end of p. 74, \(\gamma_2\breve\gamma_1=\varpi\phi\).
+  To write \(p\phi\) requires the factor \(p/\varpi\), a unit at
+  the distinguished prime and integral at the other place over
+  \(p\). The indicated kernels and images at \(\mathfrak p\)
+  are unchanged.
+- On p. 75 the stated lower bound
+  \(\operatorname{rank}H_2\ge j+1\) uses a radical of dimension
+  one. In rank six that radical is zero by Definition 5.4.1.
+  Directly from (5.14) one gets \(j\le\operatorname{rank}H_2=2\),
+  exactly the bound required. This matters when retaining the
+  \(j=2\) column contributions.
+
+* Divisors and their multiplicities, lines 64–139
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a506dc2fdb
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+The two cross vanishings of A.2.1 leave a pairing on the line
+\(Y=A/B\), a section of \((Y^\vee)^{p+1}\). Its zero set is
+the union of the distinct planes \(D_U\), since double orthogonal
+gives \(p^2\)-Frobenius. A binary curve over any rational
+\(B\subset U\) has \(p+1\) simple zeros in different planes.
+This proves multiplicity one. The planes are disjoint, and on one
+of them \(Y\) is the tautological quotient, so the normal class
+is \(-uH\). The locus \(l\subset B\) descends and lifts on
+subbundles through \(l^\perp/l\), giving the smooth irreducible
+surface of A.2.2 with reduced linear intersection on each
+incident plane. The orthogonal sequence gives
+\(c_1(A^a)=-pe\) and \(c_1(B)=-e+y\), as required by (2).
+
+Off the planes any vector of \(S=A\cap U_0\) is isotropic and
+hence maps to zero in \(Y\). The two cross vanishings then put
+both \(S\) and \(S^{(p^2)}\) in \(U_0\cap A^a\), which has
+dimension \(\dim S\) by duality. This proves rationality on
+geometric points and exhausts the divisorial support. Restricting
+the determinant divisor to \(D_U\) gives the proposed linear
+relation on coefficients. The auxiliary binary curve with
+\(B_0\) opposite the last two Witt vectors avoids the line
+surfaces in that relation. Among the maxima on the curve only
+\(B_0+l\) intersects \(U_0\) nontrivially. Its coefficient is
+one by the determinant degree and transversality. Therefore
+\(m_l=u\) and \(a_U=n(U,U_0)\), proving (3) and hence (5) for
+arbitrary \(v\).
+
+* Projection and the two finite calculations, lines 229–354
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a4e82dd55b
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+The data at the various marks are functions at the corresponding
+compact stabilizers in the same definite tower. For example, at
+adelic argument \(g\) the value for a reference mark \(M_+\) uses
+the lattice \(g_{\mathfrak p}M_+\) and the away argument of \(g\).
+The descent just proved gives invariance under the full stabilizer,
+including elements moving the bullet endpoint. For each incidence
+relation, translating the whole reference configuration by \(g\)
+gives an identity of functions assembled by right translations.
+Neatness removes stabilizer weights. Equal endpoint labels still
+count once per mark. The invariant Hilbert norm is proportional to
+the counting norm at each given level. No such volume occurs in
+the right-translate identities.
+
+At circle level the complex conjugate of the vector of the bilinear
+counting functional represents it in the Hermitian pairing. Its
+spherical line in a fixed local type generates one copy, including
+when several multiplicity coordinates occur. The orthogonal
+projection to its closed span commutes with right translations and
+preserves smooth vectors. For clarity, averaging the dense smooth
+submodule over a compact open gives its fixed vectors, a closed
+space because the ambient fixed space is finite dimensional.
+Thus the smooth part of the closure recovers the original
+submodule. The same argument splits a spherical subquotient in
+the normalized unitary induction. Chen–Zou 2.1 and (2.4) give
+the required almost-everywhere statement for the fixed definite
+system once its transfer is known. The finite exceptions can be
+removed before choosing \(p\). Temperedness follows from the
+elliptic parameters. No simultaneous exceptional set for any
+other representation is needed.
+
+At a circle, Iwasawa reduces the projected incidence function to
+the eight finite Borel orbits on maxima. The two fixed signed
+axes in each edge leave a binary Hermitian plane with one fixed
+line and \(p\) further lines transitive under trace-zero
+translations. Thus \(a_++p a_-=d\) on every edge. Connectivity
+bounds the projected pair by two parameters. The orthogonal
+projection is made only in characteristic zero.
+
+At a bullet, set the projected pair to zero. Equation (5) then
+makes the line sum independent of the maximum. In the order
+specified in the note, the reflection preserving \(M_+\) is
+\(\lambda_1(p^{-1})w_1\) with \(w_1\) the plain interchange.
+Moving the diagonal to the left after a Witt permutation gives
+(6) with the indicated sign of the exponent. In the modulus
+square root each later pair contributes \(p^2\), each earlier
+pair cancels, and \(2e_j\) contributes \(p\). The modulus ratio
+is therefore \(p^5,p^3,p\) in order \(j=1,2,3\).
+
+On a coordinate maximum the counts by last nonzero position are
+\(1,p^2,p^4\), because its scalars are in \(\mathbf F_{p^2}\).
+Flipping axes in order \(3,2,1\), with previously eliminated
+terms removed, forces the ratios \(1,p^2,p^4\), respectively,
+if the entries are nonzero. Each differs from the required
+modulus by a factor \(p\). A unitary character cannot compensate,
+so all entries vanish. Equation (5) and spherical invariance give
+zero projected \(g\). This proves the asserted rank bound without
+any action of the moving Hecke algebra on \(v\).
+
+* Output, lines 362–410
+:PROPERTIES:
+:ID: org:01a2784a-6515-76ac-a183-57a329e1c4fb
+:ADDED: [2026-12-14 Mon 23:01]
+:END:
+
+The bundle on p. 111 has class \(-u\xi\) on the intersection
+by 5.3.5 and (5.19), and \(uy+u(1-p)e\) on the marked threefold
+by (2). Construction 5.8.3 then gives \(-ud\) and
+\(T^{\circ\bullet}(s+u(1-p)g)\). The Cartesian square and the
+reduced boundary give exactly \(s\) on the bullet. With bullet
+minus circle the last test is
+\(\lambda(-I^\circ d+uT^{\circ\bullet}s)\). A circle input
+cancels by the round trip. As a sign check a dagger column
+has \(d=-u^2 f\), \(s=-uT^{\bullet\circ}f\), so its last test
+also vanishes.
+
+These three evaluations factor through the projected data just
+bounded. With the two retained columns the upper minor is
+\(u^2I(2uR+u^2T-I)=u^2ID\), nonzero. The columns span the
+joint image, which suffices even if the domain is much larger.
+The row \((I,u^2)\) gives \((0,uID)\) on the upper square and
+the last row is \((0,IG)\). This proves (1). Passing back to the
+integral lattice uses \(uD\) a unit and torsion-free scalar values.
+The geometric class and the incidence sums have undergone no
+rational projection integrally. The same identity thus applies to
+every required split translate with the original loss.
