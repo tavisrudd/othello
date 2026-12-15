@@ -226,9 +226,8 @@ this gives invertibility and
 Start with \(U^*W\). At levels \(j=1,\ldots,r\) replace the
 current physical word \(Y\) by \(YPY^*P^*\), choosing a Hermitian
 physical Pauli \(P\) avoiding colour \(j\). At the first step
-require \(P\) to represent \(Q\). At each later step it may
-represent any logical Pauli. The support of a commutator of products lies in the
-intersection of their supports \cite[(22)]{jky}. Thus every depth-\(r\)
+require \(P\) to represent \(Q\). At later steps the logical Pauli is arbitrary. The site support of a commutator
+of products lies in the intersection of their site supports \cite[(22)]{jky}. Thus every depth-\(r\)
 word is scalar. Its expanded length is at most \(m\), since each step
 takes length \(h\) to \(2h+2\). This is the cleanable-region argument
 of~\cite[Lemma~5]{py}.
@@ -239,7 +238,9 @@ are exact and have zero energy. Divide each compressed \(U\) or
 \(U^*\) by \(\sigma_U\) and similarly for \(W\). The distance of the
 product to scalars is now at most \(\eta e^{mad/2}\).
 Replacing these normalized contractions by their polar factors
-costs at most \(2m\eta e^{ad}\) by telescoping. Thus starting with
+costs at most \(2m\eta e^{ad}\) by telescoping. Each later logical Pauli can be
+chosen freely because cleaning supplies a representative avoiding
+the required colour. Thus starting with
 \[
              Y_1=L_U^* L_W Q L_W^* L_U Q
 \]
@@ -384,14 +385,6 @@ single update between distinct exact actions has nonscalar
 compression on an allowed set, forcing \(t=0\).
 \end{proof}
 
-\paragraph{Counting sites.}
-For a budget of \(u\) whole sites the same formula uses the minimum
-site weight of a logical Pauli \cite[(8)--(9)]{jky} in place of \(d\).
-Charging the number of qubits in the chosen sites gives a different
-one-step threshold, \(\min_{P\in\mathcal L_*}\sum_{j\in \operatorname{supp}_{\rm sites}(P)}|j|\),
-where \(|j|\) is the size of site \(j\). Pairing each qubit with a
-fresh fixed ancilla doubles this threshold without changing \(d\).
-
 \begin{proof}[Proof of Theorem~\ref{thm:target}]
 For the upper bound suppose \(h=\min\{t_P,d\}>0\). Since \(P\)
 is outside \(\mathcal G_{h-1}\), some Hermitian logical Pauli \(Q\)
@@ -413,3 +406,11 @@ rotation and jump construction now gives survival at least
 Multiplying on the right by a completed exact product preserves
 survival and the sites changed by each update.
 \end{proof}
+
+\paragraph{Counting sites.}
+For a budget of \(u\) whole sites the same formula uses the minimum
+site weight of a logical Pauli \cite[(8)--(9)]{jky} in place of \(d\).
+Charging the number of qubits in the chosen sites gives a different
+one-step threshold, \(\min_{P\in\mathcal L_*}\sum_{j\in \operatorname{supp}_{\rm sites}(P)}|j|\),
+where \(|j|\) is the size of site \(j\). Pairing each qubit with a
+fresh fixed ancilla doubles this threshold without changing \(d\).
