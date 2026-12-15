@@ -1,0 +1,28 @@
+#+title: C1607 · directed check of cubature realization
+#+date: 2026-12-14
+
+* Scope and verdict
+Checked [[file:../C1601/research-session-packet/04-cross-field-bridges/cross-field-bridges.tex::thm:cubature][04, Theorem cubature]] against [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex::thm:lattice][01, Theorem two lattices]]. The construction and stated bounds are valid. This is a directed mathematical check, not a literature review, a cold referee report, or a proof of efficient encoding. It assumes the laws stipulated in the theorem, including exact equality of moments through degree d−1.
+
+* Proof and comparison
+Let k=d−1 and D=∑_{r=0}^k binom(N,r). For each occupied j, map every weight-j bit string to its D squarefree monomials of degree at most k. The constant coordinate is 1, so the uniform slice feature vector is a convex combination of at most D such vectors. Select a positive distribution ν_j realizing it; it has at most D atoms, all of weight j. Define q_b(z)=μ_b(|z|)ν_|z|(z). For any S of size r≤k, its monomial expectation is ∑_j μ_b(j)(j)_r/(N)_r. This is the expectation of a polynomial of degree r in j, hence agrees between b=0,1. Inclusion–exclusion gives equality of every joint marginal on fewer than d data coordinates. This replaces the uniform slice laws in 01 and retains every weight-j mass individually, rather than merely the first k charge moments.
+
+Let F_{b,z} be distinct orthonormal states in a distance-at-least-d auxiliary code, and use the encoded states and H in 04, equation (9). For a product operator A⊗B of total support below d, auxiliary detection gives P_aux B P_aux=c_B P_aux. Label inner products eliminate all distinct pairs, including pairs belonging to different logical states. The diagonal matrix element is c_B times ∑_z q_b(z)⟨z|A|z⟩, depending only on the marginal on A's support. Thus all such matrix elements give a scalar on the logical code. Expand arbitrary low-weight operators in product operators to obtain detection. For all real t, diagonality of H and label orthogonality give V* exp(−itH) V=diag(∑_j μ_0(j)e^(−iπjt),∑_j μ_1(j)e^(−iπjt)). In particular the endpoint is logical Z and all survival values from 01 are preserved, not just low derivatives. H^d is a sum of operators supported on at most d data qubits; a difference in dth charge moments makes its compression nonscalar, so at least one summand witnesses distance at most d. Together with detection this proves exact distance d in that case.
+
+* Label-count improvement and existence
+Parity supports are disjoint: across both logical states there is at most one occupied law at each j. Consequently the total number M of labels satisfies
+
+  M ≤ ∑_{j: μ_0(j)+μ_1(j)>0} min(D, binom(N,j)) ≤ (N+1)D.
+
+Choose a=ceil(log₂ M), or use the a priori bound ceil(log₂((N+1)D)); 04's extra factor 2 is unnecessary. The min bound follows from using the full slice when it has fewer than D strings. These improvements retain the same full spectral law and distance conclusions.
+
+For a sharper non-asymptotic existence bound, any integers s≥a satisfying
+
+  ((2^(s+a)−1)/(2^(2s)−1)) ∑_{r=1}^{d−1} 3^r binom(s,r) < 1
+
+suffice for an [[s,a,≥d]] stabilizer label code, with the binomial sum ending at min(d−1,s). Indeed a uniformly random isotropic stabilizer of dimension s−a has a normalizer of dimension s+a; symplectic transitivity makes the displayed fraction the exact probability that a fixed nonidentity Pauli lies in that normalizer. The union bound excludes every Pauli of weight below d, including stabilizer elements. In the limiting case a=s this condition cannot hold for d≥2, consistently with the argument. The original convenient bound s=8(a+d) follows from the entropy estimate in 04. Since log D≤k log₂(eN/k), the claimed N+O(d log(eN/d)) and relative overhead o(N) for N/d→∞ follow. This is a probabilistic existence argument and supplies no efficient construction or preparation algorithm.
+
+* Mystery ledger · explicit ej + tt closeout
+- Settled: the apparent doubled count of slices is avoidable because the parity supports partition the charge set; the factor 2 disappears without assuming symmetry or changing the code.
+- Open: the minimum possible auxiliary overhead, and whether one can exploit data-string distances to reuse labels, are not determined by this sufficient construction. Resolving either needs a separate lower bound or a construction controlling combined data-label errors; no optimality claim is justified here.
+- Open: comparison with published cubature and quantum-code constructions is outside this directed check; no novelty or priority conclusion is made.
