@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1599
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1595 cold review led to a bound for arbitrary allowed sets, an exact patch optimum and a torus separation. Check before proposing an extension.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 18:48]
   Note: Independent referee read and scoped comparison of allowed-update geometry.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:12]
+  Note: Joint proof review passes with alignment caveat. Scoped comparison only. Revision on C1617.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@ Read [[file:../C1595/geometry.org][the stronger theorem]] with [[file:../C1595/r
 
 Private reports under =notes/C1599/= only. No manuscript edits. Require a joint referee report and a scoped priority ledger before proposing a revision.
 
-* TODO Check priority and referee the allowed-update theorem for transversal-survival
+* DONE Check priority and referee the allowed-update theorem for transversal-survival
 :PROPERTIES:
 :ID: org:01a27757-17e0-73ac-99a9-b5227ea32e78
 :ADDED: [2026-12-14 Mon 18:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 19:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Give a fresh Astra referee the statements and proofs without earlier reviews.
@@ -50,3 +59,5 @@ distance invariant from its implications for coherent survival. Return a
 claim-by-claim disposition and proposed scope for =transversal-survival=.
 
 [[file:screen.org][Joint referee report and partial source screen]] · [[file:../C1600/seed.org][Related discrete transport]].
+
+[[file:../C1617/brief.org][C1617 · revision scope, including the alignment restriction]].

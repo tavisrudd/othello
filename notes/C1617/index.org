@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1617
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1599 referee and source screen. Tavis authorized publication preparation and consolidation by audience.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27778-3129-752e-afff-6e3aa9818127
+:ADDED: [2026-12-14 Mon 19:11]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:11]
+  Note: Combine the continuous and discrete results for the stabilizer audience.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1617 — Integrate the distance left outside an update into transversal-survival
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27778-3129-752e-afff-6e3959dfd8a9
+:ADDED: [2026-12-14 Mon 19:11]
+:END:
+
+[[file:brief.org][Approved scope and editorial brief]] · [[file:../C1599/screen.org][C1599 review]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27778-3129-752e-afff-6e382d935817
+:ADDED: [2026-12-14 Mon 19:11]
+:END:
+
+Revise papers/transversal-survival and the portfolio entries. Independent referee and prose review, checks, local forward sync only.
+
+* STARTED Integrate the distance left outside an update into transversal-survival
+:PROPERTIES:
+:ID: org:01a27778-3129-752e-afff-6e37831f917d
+:ADDED: [2026-12-14 Mon 19:11]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Prove both bounds and the aligned attainment criterion. Keep the same partition and audience throughout.

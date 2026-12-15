@@ -33,6 +33,7 @@
 - [2026-12-14 Mon 18:40] [[file:../C1587/index.org][C1587]] — Private proof check complete. Universal gap and two equality families verified. General minimum and priority remain open. See proof.org and sources.org.
 - [2026-12-14 Mon 19:11] [[file:../C1600/index.org][C1600]] — Proof and comparisons recorded. General traversal to C1616, schedule cost to C1599.
 - [2026-12-14 Mon 19:11] [[file:../C1616/index.org][C1616]] — Reviewed, exported and verified locally at v0.1.0. Publication stays with Tavis.
+- [2026-12-14 Mon 19:12] [[file:../C1599/index.org][C1599]] — Joint proof review passes with alignment caveat. Scoped comparison only. Revision on C1617.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

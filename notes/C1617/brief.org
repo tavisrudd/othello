@@ -1,0 +1,78 @@
+#+title: transversal-survival · continuous and discrete paths
+#+date: 2026-12-14
+
+* Approval and edition
+:PROPERTIES:
+:ID: org:01a27779-126a-76b3-ae2a-047c199ba54f
+:ADDED: [2026-12-14 Mon 19:12]
+:END:
+Tavis authorized publishing with a strong editorial focus and consolidation by audience. Reuse [[file:../C1592/brief.org][C1592's approved audience and comparisons]] for the same title, author and repository. Editor-selected scope within that delegation. Baseline 8041038a8, papers/transversal-survival/transversal_survival.pdf, v0.1.1. Target local v0.2.0. Publication remains with Tavis.
+
+* Identity and proof
+:PROPERTIES:
+:ID: org:01a27779-126a-76b3-ae2a-047b3af04b80
+:ADDED: [2026-12-14 Mon 19:12]
+:END:
+Quantum error correction theory, specialist quantum information journal. A reader who knows stabilizer checks and logical Paulis wants to know when testing only at the ends of chosen updates misses an unavoidable excursion. An adjacent fault-tolerance reader needs the fixed partition, cumulative products and the changing best input distinguished from a recovery process.
+- Keep thm:distance and the string benchmark. Introduce thm:updates alongside them. For freely chosen endpoints the controlling exponent is the fewest extra sites needed to complete any allowed update to an uncorrectable erasure. A whole column and a diagonal with the same size can have opposite effects.
+- Retain the prefix and suffix proof. High survival controls completed tests. Interpolation and detection preserve short relations. Cleaned commutators separate polar actions statically. A single interpolated projector shows adjacent actions are close even if the jump is large. Thus neither continuity nor long discrete schedules accumulate errors. A partial rotation and one jump match the scale.
+- Keep thm:array. Add exact fixed-target suprema under alignment and finite nonattainment in the even singleton case. Explain the missing full moment. End with patches and the diagonal obstruction. Evidence [[file:../C1595/geometry.org][geometry]], [[file:../C1595/distance.org][separation]], [[file:../C1595/arrays.org][crossing]], [[file:../C1599/screen.org][referee and comparison]]. No numerical or formal claims. No priority assertion.
+- Preserve the comparisons from the earlier brief. Pastawski–Yoshida Lemma 5 motivates introducing cleanability before descent. Jochym-O'Connor et al. (22) separates physical from logical support. Yoshioka et al. Theorem 1 motivates keeping the explicit interference calculation. All partial. Protect the unmeasured-input convention and energy caution. No separate visual companion this round.
+- Exclude C1600's additive cost with a prescribed schedule. Its objective sums losses on an average input, its proof couples Pauli paths, and it cannot settle peak survival. Keep the private result for the cost work. No new standalone for that lemma. Unaligned exact optimization stays open.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
