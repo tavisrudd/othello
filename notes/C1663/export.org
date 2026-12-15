@@ -1,0 +1,29 @@
+#+title: edit-robust-summaries • first local export • 2026-12-15
+* Release record
+:PROPERTIES:
+:ID: org:01a27bdc-8ce0-766e-81d1-d082e1583e4d
+:ADDED: [2026-12-15 Tue 15:39]
+:END:
+[[file:brief.org][Approved scope]], [[file:review-f33ab1aef/disposition.org][independent reviews]], [[file:guide/plan.org][guide verification]],
+[[file:audit.org][source audit]] and [[file:review-f33ab1aef/literature.org][supplement]]. No priority claim.
+The [[file:index.org][author and literature checks]] remain for the author before publication.
+Both disclosure copies match repair-prices. The manuscript and guide PDFs
+are unchanged by registration, Zenodo preprint metadata and the README
+correction to invoke the verification scripts with Python.
+
+- Source 09dad131bc0ce0dbe54a3470cada64c17f2a4647. Guarded plan and audit
+  found zero private references. Materialization and verification gave
+  26 tracked files including the empty .nojekyll and .zenodo.json.
+- Content SHA-256 eec35277a2e3505a1f53d0b82966a96775fec64c27d2da8024eae780e54b6254.
+  Local main and lightweight v0.1.0 both point at
+  28bb1b821bc0e34d465c50ecb68c600a66a2bc98.
+- make check passed in both roots and again on clean standalone main.
+  Compared tracked PDFs byte for byte. Outputs of python3 verification/check_enumeration.py
+  and uv run --with sympy python verification/transfer.py 3 each matched
+  between source and standalone. The accordion check passed.
+- Portfolio 030160461 and local math-papers-summary e91cbfd agree on all
+  three updated files. check_summary.py passed. Pages preview found two
+  PDFs and returned would-enable. After main is public, enable Pages on
+  main at the root, run paper-pages.py --check edit-robust-summaries and
+  compare the live PDFs and page fragments. Push, release and DOI remain
+  with Tavis. No DOI recorded for this paper at export.
