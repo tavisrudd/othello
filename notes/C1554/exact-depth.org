@@ -1,0 +1,116 @@
+#+title: Prescribing the exact depth of the raising prime · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Claim
+:PROPERTIES:
+:ID: org:01a27858-9b49-7436-adb2-1b5aacbf1dd6
+:ADDED: [2026-12-14 Mon 23:16]
+:END:
+
+The direct proof only needs \(L\ge m\). In fact, write
+\(e=v_\varpi(29)\). For every sufficiently large \(n\) we
+can require \(L=m=en\) and keep the class cost exactly
+\(c=v_\varpi(b)\), where \(b\ne0\) clears the bad localizations
+of the original primitive class. At fixed \(n\) there are
+infinitely many such primes. This assertion gives no bound
+on the least one.
+
+Start with the integral elliptic action on \(T_{29}(E)\)
+and the two *residual* odd actions in [[file:finite-odd.org][the wild test]].
+Choose the prime-to-29 lift \(g\) over the nonsplit coset
+at 13 as there. Its elliptic image is of finite order
+prime to 29 and has the given residual Frobenius.
+Write \(\omega\) for its cyclotomic value, the Teichmüller
+lift of 13. On \(T=\mathrm{Sym}^5 T_{29}(E)(-2)\)
+the square has one simple fixed line, already fixed by
+\(g\) since the corresponding unsquared residual root
+is \(+1\). All other squared roots differ from one by
+units. Use the averaging projector \(P\) for that line.
+
+By the wild test choose \(k\in G_F\) trivial on the
+elliptic module and both residual odd systems with
+\(Pz((kg)^2)=2P(z(k)+z(g))\) primitive. This is before
+multiplication by \(b\). Denote \(kg\) by \(g_0\) locally
+in this note.
+
+* A scalar perturbation
+:PROPERTIES:
+:ID: org:01a27858-9b49-7436-adb2-1b595f4bd296
+:ADDED: [2026-12-14 Mon 23:16]
+:END:
+
+The image of \(G_F\) on the elliptic lattice is open.
+Here is a check for this curve. The split Tate parameter
+at 11 has valuation three over \(\mathbf Q_{11}\).
+The tame 29-adic inertia image supplies a full root
+subgroup over \(\mathbf Z_{29}\), since even after the
+ramification of degree two the valuation is a unit at
+29. Conjugate by a rational Galois element moving its
+residual fixed line, possible by the residual image.
+Normality of \(G_F\) retains this conjugate. The two
+primitive fixed lines form a basis by reduction. In this
+basis the two subgroups are the full upper and lower
+elementary matrices. They generate \(\mathrm{SL}_2\)
+over the DVR. The determinant is open by cyclotomy.
+
+Inside \(G_F\) impose trivial action on the residual
+elliptic and both residual odd systems and \(z=0\bmod29\).
+This is an open subgroup by the affine cocycle law.
+Its elliptic image has finite index, hence is open
+by compactness. It therefore contains \(tI\) for
+\(t=1+29^n\) for every sufficiently large \(n\).
+Choose a preimage \(\delta\) there and set \(g_n=\delta g_0\).
+The two odd kernels ensure the odd action on \(g_n^2\)
+is unchanged on reduction. The mod-29 affine action of
+\(g_n\) is also unchanged, so the primitive projection
+survives.
+
+* The three valuations
+:PROPERTIES:
+:ID: org:01a27858-9b49-7436-adb2-1b586ca06244
+:ADDED: [2026-12-14 Mon 23:16]
+:END:
+
+The elliptic scalar \(tI\) acts on \(T\) by \(t^{5-4}=t\)
+and on the cyclotomic character by \(t^2\).
+Write \(p_n=\varepsilon_{29}(g_n)=\omega t^2\).
+On \(T\) the squared action is multiplied by \(t^2\),
+so the roots near 1 and \(p_n^2\) are respectively
+\(t^2\) and \(\omega^2 t^2\). Indeed for \(g_0^2\)
+the second root reduces to \(13^2\) and has order prime
+to 29. Thus
+\[
+ v_{29}(t^2-1)=v_{29}(p_n^2-\omega^2t^2)=n .
+\]
+The unitary parameter at the first root is
+\(p_n/t^2=\omega\). Its factor in the incidence product is
+\[
+ \omega+\omega^{-1}-p_n-p_n^{-1}
+   =(\omega-p_n)(1-(\omega p_n)^{-1}).
+\]
+The second factor is a unit since \(13^2\ne1\bmod29\).
+All other pair factors are units by the six distinct
+residual roots. This proves valuation \(n\) also for
+the product before extending coefficients.
+
+Apply Chebotarev over \(F^+\) to the finite joint
+quotient retaining the quadratic coset, the elliptic
+action modulo \(29^{n+1}\), the residual affine action
+and the residual odd data with normal core. Use a
+degree-one prime and a representative of the class of
+\(g_n\), avoiding every fixed exclusion. All simple roots
+and the cyclotomic value are then prescribed to one
+digit beyond the desired valuation by Hensel. In
+particular \(p\equiv13\bmod29\). The target determinant
+at \(q=p^2\), the simple-root difference at one and
+the incidence product all have valuation \(m=en\)
+over \(\mathcal O\). The target on the dual twist
+has the same spectrum by the Weil pairing. The residual
+affine value is a unit along the fixed line before
+clearing, so \(c=v_\varpi(b)\) for \(m>c\).
+
+In [[file:direct-coordinate.org][the direct quotient]] the witness can therefore
+be taken to be \(\varpi^k s\) itself. No factor
+\(\varpi^{L-m}\) is needed. The uniform bound on the
+fixed trace cost and the integral period test are still
+necessary in this argument.
