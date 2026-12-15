@@ -1,0 +1,141 @@
+#+title: C1602 directed check of the static threshold and mean law
+#+date: 2026-12-14
+
+* Verdict and interface
+:PROPERTIES:
+:ID: org:01a27779-b11e-706c-a711-0c3d2be2d1bf
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+I checked [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][packet 01]] lines 284–439 at 97ce89c9a against
+[[file:sol-check.org][the realization audit]]. Both sharp mean limits pass. The only inputs from
+the realization are the parity laws, moment agreement, collision formula
+and sufficiency for exact distance when the next moments differ. The
+objective maximizes a fixed input's time mean over the logical qubit.
+Throughout, the generator is static, one-site additive with half spectral
+width at most \(L\), and implements logical \(Z\) up to phase. Put
+\(N=\lfloor 2L/\pi\rfloor\), \(r=d-1\ge1\), \(h=2/N\) for \(N>0\).
+
+* Threshold and the costs at first feasibility
+:PROPERTIES:
+:ID: org:01a27779-b11e-706c-a711-0c3c7926cc94
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+The signed law on \(0,\ldots,N\) annihilates all polynomials of degree
+at most \(r\). For \(N<d\), interpolation isolates every node, impossible
+for disjoint probability laws. For \(N\ge d\), the weights
+\((-1)^j\binom dj/2^{d-1}\) on \(0,\ldots,d\) work by finite differences
+and have nonzero degree-\(d\) moment. Thus \(L\ge\pi d/2\) is necessary
+and sufficient even at exact distance. For \(N=d\) the kernel has
+dimension one, so the two normalized parity parts are forced.
+
+In this first interval the unique mean and peak are
+\[
+ \bar p=1-\frac{\binom{2d}d-D_d}{2^{2d-1}},\qquad
+ D_d=\begin{cases}\binom d{d/2}&d\text{ even},\\0&d\text{ odd},\end{cases}
+ \qquad
+ p_{\rm peak}=\begin{cases}1&d\text{ even},\\1-2^{1-d}&d\text{ odd}.\end{cases}
+\]
+Indeed the sum and difference of the two parity sums of squared binomial
+coefficients are the middle coefficients of \((1+x)^{2d}\) and
+\((1-x^2)^d\). The smaller sum controls the mean. Up to phase the two
+characteristic functions are \(\cos^d y\pm i^d\sin^d y\), \(y=\pi t/2\).
+At \(y=\pi/4\) one vanishes for even \(d\). For odd \(d\) both squared
+moduli are \(\cos^{2d} y+\sin^{2d} y\), minimized there by convexity.
+
+* Lower bound with a shorter phase argument
+:PROPERTIES:
+:ID: org:01a27779-b11e-706c-a711-0c3b92a8f0b4
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+Write \(P=\bar p\), let \(u,v\) be the largest atoms' locations on
+the rescaled grid, and put \(\Delta=|u-v|\ge h\). With \(e\) the larger
+tail mass, \(e\le P\) and \(2e(1-e)\le P\) by the collision formula.
+Removing \(1-e\) from both atoms gives
+\(P\ge(1-e)^2|p(u)-p(v)|\) for every unit-ball test of degree at most
+\(r\). At fixed degree restrict to \(P=O_r(h)\) by the upper bound.
+The linear test gives \(\Delta=O_r(h)\), hence Taylor at \(u\) for a
+derivative extremizer gives \(P\ge h\kappa_r-O_r(h^2)\).
+
+For \(r>\pi\) put \(a_0=1-\pi/r\). Take a zero \(z\) of \(T_r\)
+within \(\pi/r\) of \(a_0u\) by angular spacing. For every
+\(a\in[0,a_0]\) the map \(x\mapsto z+a(x-u)\) stays in the interval
+by checking both extreme slopes and interpolating. The continuous phase
+change
+\[
+ D(a)=r|\arccos(z+a(v-u))-\arccos z|
+\]
+starts at zero and ends at least at \(ra_0\Delta\), since cosine is
+1-Lipschitz. Choose the slope where it reaches
+\(\min(ra_0\Delta,\pi/2)\). The affine Chebyshev test gives
+\[
+ P\ \ge\ (1-P)^2\sin(\min(ra_0\Delta,\pi/2)).
+\]
+This avoids differentiating near either endpoint. With \(w=rh\to0\)
+we may take \(P\le2w\), as larger costs already suffice. Hence
+\(P\ge w(1-O(w+1/r))\).
+
+* Dual check and quantitative upper bound
+:PROPERTIES:
+:ID: org:01a27779-b11e-706c-a711-0c3ac3c672c7
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+The primal adds nonnegative masses to adjacent unit atoms, even first.
+The constant moment splits total added mass \(\tau\) equally. Scaling
+the order-\(N\) binomial vector proves feasibility, and the objective
+bounds each variable. Normalization gives \(P\le1-(1+\tau/2)^{-2}\le\tau\).
+The dual maximizes \(p(x_{i+1})-p(x_i)\) under \((-1)^jp(x_j)\le1\).
+For fixed \(r\), at an absolute maximum use the node of the controlling
+parity within \(2h\). Markov gives norm at most \((1-2hr^2)^{-1}\)
+for small \(h\). Choose an even left endpoint within \(2h\) of the
+derivative-majorant minimizer, possible even if the latter is 1.
+Uniform second derivative control on the normalized ball then gives
+\(A_d(L)=h\kappa_r+O_r(h^2)\).
+
+For growing \(r\), packet 01's choice \(m=\lceil r\sqrt w\rceil\)
+works, including \(m=1\). The following refinement exploits stationarity
+at the maximum. Take \(m=\lceil r w^{2/3}\rceil\), \(s=r+2m\),
+\(q=(1-x^2)^m p\), \(F(\theta)=q(\cos\theta)\), \(B=\|F\|_\infty>0\).
+The one-sided constraints persist because the weight lies in \([0,1]\).
+At an absolute maximum on \([0,\pi]\), angular distance \(\delta\)
+from the nearer endpoint satisfies
+\(1\le(s\delta)^{2m}/(2m)!\) by the order-\(2m\) zeros and iterated
+trigonometric Bernstein. Thus \(\delta\ge2m/(\mathrm e s)\).
+Here \(hs^2/m=O(w^{1/3})\), so also \(hs^2/m^2=o(1)\).
+Along the segment from the Cartesian maximizer to a controlling node
+within \(2h\), \(1-x^2\gtrsim(m/s)^2\). The angular gap is \(O(hs/m)\).
+
+At the maximum \(F'=0\), so \(\|F''\|_\infty\le s^2B\) yields
+\(B\le1+O((hs^2/m)^2)B\), whence \(B\le1+O(w^{2/3})\).
+For an even left endpoint within \(2h\) of zero, throughout the pair
+interval \(|x|\le3h\). The inverse weight is \(1+O(mh^2)\) with
+derivative \(O(mh)\). Using \(|q'|\le sB/\sqrt{1-x^2}\) and
+\(m/r\le w^{2/3}+1/r\) bounds the dual increment by
+\(w(1+O(w^{2/3}+1/r))\). Thus in the joint limit
+\[
+ A_d(L)=w(1+O(w^{2/3}+1/r)).
+\]
+Since \(Lh=\pi+O(1/L)\), both packet constants follow. The audit's
+arbitrarily small binomial mixing transfers the infima to exact distance.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27779-b11e-706c-a711-0c39ffa1a946
+:ADDED: [2026-12-14 Mon 19:13]
+:END:
+
+The ej + tt pass asked whether near equality forces the distinguished
+pair chosen for the upper bound. For \(P/w\to1\), the phase bound
+forces \(\Delta/h\to1\), hence eventual adjacency by integrality.
+Also \(u,v\to0\). Otherwise along a subsequence \(|u|\ge c>0\).
+The whole segment from \(z\) to \(z+a_0(v-u)\) then has modulus
+at least \(c/2\) since \(|z-u|\le2\pi/r\) and \(\Delta=h\).
+This improves the phase lower bound by the fixed factor
+\(1/\sqrt{1-c^2/4}\), contradicting near equality. The choice of
+adjacent central atoms is therefore forced in this limiting sense.
+No outstanding gap remains in the threshold or either mean limit.
+The error exponent is an upper estimate only. The optimal general
+peak constant remains outside this check.
