@@ -101,5 +101,10 @@ argument and strengthened the averaging step.
   continuation-graph-rigidity/README.md. Checked mandatory tails bytewise
   against the baseline. Process-word hits are disclosure and verification
   terminology. Export plan at 02515a3c9 has 67 source files matching the
-  distribution, four private exclusions, zero findings. Local sync, tag
-  and identity checks to be recorded after replay. No publication.
+  distribution, four private exclusions, zero findings.
+- [X] Local mirror 0673158, v0.7.0. Clean make check and export verify
+  (70 files), all 67 distribution files identical. Content digest
+  05babbc86477974247e1b3a0b9811e03fad2b883b747103778971f06b3bf4525,
+  PDF 5cb449a8e510427450661a4c456e8487e470c3d0c2d79014d1b475fb46660589.
+  Summary e5da138a6, check_summary.py passed, mirror c9bcfe4 matched.
+  No publication.

@@ -73,3 +73,16 @@ release identities and local mirrors. No visual revision planned.
 :ADDED: [2026-12-15 Tue 02:30]
 :END:
 See [[file:review.org][the frozen reviews and disposition]] for the same-audience revision.
+
+* Decision within the approved comparison question
+:PROPERTIES:
+:ID: org:01a2791f-ff1f-73af-b585-e15fa432a167
+:ADDED: [2026-12-15 Tue 02:54]
+:END:
+The finite test leaves a direct reader question. Can one discard the
+higher-dimensional tests altogether? Include the sharp obstruction in
+the same appendix. A plane over the base field is tested by three
+external directions. Varying their number reaches the bound in the
+rank reduction argument. Keep the inverse classification and decoding
+questions with the private extensions. No new calculation or change of
+audience, evidence standard or publication authority.
