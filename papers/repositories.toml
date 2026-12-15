@@ -1253,3 +1253,11 @@ release_output_policy = "immutable-source"
 source = "papers/repair-prices"
 paper_ids = ["repair_prices"]
 disposition = "active"
+
+[[repository]]
+name = "edit-robust-summaries"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/edit-robust-summaries"
+paper_ids = ["edit_robust_summaries"]
+disposition = "active"

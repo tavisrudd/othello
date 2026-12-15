@@ -65,7 +65,7 @@ Which points can you afford to forget if the data might change tomorrow? This gu
 
 `make update` builds the manuscript, the [visual guide](visual_proof/grid-guide.tex) and its nine page images. `make check` rebuilds them and compares the bytes.
 
-Only the table of growth constants depends on computation. `verification/transfer.py 3` solves the transfer system of the rationality theorem exactly for k = 0, 1, 2, 3 and compares the series with exhaustive counts on small grids. It needs Python 3 and SymPy. `verification/check_enumeration.py` needs only Python 3. It counts *k*-thin sets by a row recursion and compares the counts for k = 1 with the explicit formula. It also fits the denominators of the generating functions to the counts, as a second route to the table.
+Only the table of growth constants depends on computation. `python3 verification/transfer.py 3` solves the transfer system of the rationality theorem exactly for k = 0, 1, 2, 3 and compares the series with exhaustive counts on small grids. It needs Python 3 and SymPy. `python3 verification/check_enumeration.py` needs only Python 3. It counts *k*-thin sets by a row recursion and compares the counts for k = 1 with the explicit formula. It also fits the denominators of the generating functions to the counts, as a second route to the table.
 
 ## AI assistance
 

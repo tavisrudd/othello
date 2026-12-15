@@ -1,0 +1,23 @@
+{
+  "title": "Counting Grid Sets with Few Predecessors",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "A grid set is k-thin if each member has at most k strict predecessors in the set under the componentwise order. We give an exact formula for the number of such sets when k = 1 and a sharp asymptotic for the logarithm of the count on a square grid when k grows but is small compared with the area. The upper bound weights vertices along a staircase boundary. A random band with decreasing density gives a matching lower bound. These counts determine the storage needed to answer dominance queries after changes to the data. We also treat several score levels and higher dimensions. The paper includes a visual guide and verification scripts.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "enumerative combinatorics",
+    "partially ordered sets",
+    "grid posets",
+    "dominance queries",
+    "generating functions",
+    "information theory"
+  ]
+}

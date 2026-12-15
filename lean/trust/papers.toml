@@ -685,3 +685,9 @@ id = "repair_prices"
 dir = "papers/repair-prices"
 main = "repair_prices.tex"
 lane = "complete-ports"
+
+[[paper]]
+id = "edit_robust_summaries"
+dir = "papers/edit-robust-summaries"
+main = "main.tex"
+lane = "complete-ports"
