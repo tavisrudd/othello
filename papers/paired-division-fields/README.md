@@ -1,5 +1,7 @@
 # Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25219847-blue.svg)](https://doi.org/10.5281/zenodo.25219847) · Originally published 2026-12-15 ([10.5281/zenodo.25219848](https://doi.org/10.5281/zenodo.25219848))
+
 Tavis Rudd · December 2026
 
 [Read the paper](main.pdf) · [Source](main.tex)
