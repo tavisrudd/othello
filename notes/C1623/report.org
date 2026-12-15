@@ -311,6 +311,69 @@ p/(1+p). At the last gate send the normalized bit-one branch to
 with 11 is p/(1+p), choosing positive amplitudes. Its total
 probability is 1−τ and its untouched bit is zero, as required.
 
+** Size of the gap beyond (3)
+:PROPERTIES:
+:ID: org:01a277b4-4deb-70c9-a910-85d3d03ae4f7
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+Let 1/2 < τ < 1, m ≥ 4 and ε=1−τ. Write ρ for the optimal peak,
+which is attained by compactness of the unitary choices and finiteness
+of the support patterns. Then
+\[
+ \rho\le\frac{\tau}{m-1-\tau},\qquad
+ (m-1)\rho-\tau\ge
+ \frac{\epsilon\rho}{49}
+ \left(\sqrt{\tau-\rho}-\sqrt{\epsilon+\rho}\right)_+^2 . \tag{5}
+\]
+Thus at every fixed τ strictly between 1/2 and 1 the excess over
+τ/(m−1) is Θ_τ(m^{-2}). In particular there is no uniform order
+improvement in the additive gap for such a fixed endpoint.
+
+For the upper bound put p=τ/(m−1−τ). Use the uniform states above
+through i=m−2 with l_i=ip/(1+p). At step m−1 transfer the previous
+outside probability to t and put a smaller
+q=p(1−(m−2)p)/(1+p) on z_{m−1}, with l_{m−1}=0. Here q>0 since
+τ<1. The squared overlap on the output side is
+q/(1−(m−2)p)=p/(1+p), as required. The last step works as for
+(3), with final target probability (m−2)p+q=τ.
+
+For the lower bound, let x_i be the probability that the bit left
+alone by gate i is one, evaluated on either side of that gate. Thus
+x_1=0 and x_m=τ. In the intermediate state at i the increment
+x_{i+1}−x_i is the mass on 01 minus that on 10 in bits
+(b_i,b_{i+1}), at most ρ. The nonnegative deficits from ρ sum to
+D=(m−1)ρ−τ. We can assume D < ερ/2, since otherwise (5) follows.
+Every increment is positive, so consecutive untouched bits differ.
+
+In any such pair write v_{00}, f=v_{01}, g=v_{10}, v_{11} for the
+amplitude vectors on the remaining bit. We have
+‖f‖² ≥ ρ−D, ‖g‖² ≤ D, ‖f‖² ≤ ρ. Also in
+v_{00}=(A,a), v_{11}=(b,B) one has |a|²+|b|² ≤ D. These follow
+by subtracting the increment from the outside mass.
+
+Apply this notation to the final pair (b_{m−1},b_m). Bit b_m has
+diagonal reduced state by the prescribed endpoint, because its
+density matrix is unchanged by the last gate. Hence
+\[
+ |A|\,|f_0|\le |a|\,|f_1|+\|g\|\,\|v_{11}\|\le 2\sqrt D.
+\]
+Since |A|² ≥ ε−D ≥ ε/2, we have |f_0| ≤ 3√(D/ε), whence
+|f_1| ≥ √ρ−√D−3√(D/ε). Also |B|² ≥ τ−ρ by the outside cap.
+Let H be the absolute off-diagonal entry of the reduced state
+of b_{m−1}. By grouping with respect to that bit,
+\[
+ H\ge |B|\,|f_1|-|b|\,|f_0|-\|v_{00}\|\,\|g\|
+ \ge\sqrt{\tau-\rho}\sqrt\rho-6\sqrt{D/\epsilon}.
+\]
+The same H is obtained before gate m−1. In that preceding pair
+(b_{m−2},b_{m−1}), using its own vectors, it is at most
+\[
+ \|v_{00}\|\,\|f\|+\|g\|\,\|v_{11}\|
+ \le\sqrt{\epsilon+\rho}\sqrt\rho+\sqrt D,
+\]
+since x_{m−1} ≥ τ−ρ. Comparison proves (5).
+
 * Imperfect separation with arbitrary prescribed defects
 :PROPERTIES:
 :ID: org:01a277b2-e3c9-7235-84de-f49b4be92abf
@@ -460,7 +523,8 @@ Explicit ej + tt closeout after the directed audit.
   abstract constraints. Peak and cumulative optimization differ
   because the derivative of sin² is largest at the middle angle.
 - Open refinements beyond this gate include the exact minimum peak
-  for strict superpositions violating (3) and the leading constants
+  beyond the order-sharp gap (5) for strict superpositions violating
+  (3), and the leading constants
   in the soundness table. An independent adversarial proof read of
   the table and source comparison are the next gate before any
   manuscript decision. No incidentals need promotion.
