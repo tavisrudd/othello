@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,needspace}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\E}{\mathbb E}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cross-field bridges for transversal leakage}\\[6pt]
+{\large Icosahedral invariants, positive cubature, collision laws,\\
+compositional moments and stochastic landscapes}\\[7pt]
+{\small Research note developed in this conversation; internally red-teamed.}
+\end{center}
+\begin{abstract}
+Reading the portfolio through its common threads produces five concrete
+connections. On the six-point icosahedral representation, fourth moments
+have an exact two-coefficient optimization whose extremizers are the six
+carrier axes and the ten Segre nodes. An explicit Hermitian family built
+from the golden projectors recovers the conference cubic from its sixth
+moment, while its second and fourth moments are fully symmetric. A new
+sixth-moment leakage bound makes higher moments usable for control.
+Positive moment compression reduces the auxiliary
+length in the earlier spectral realization from $16N$ to
+$O(d\log(eN/d))$ while preserving the entire compressed evolution.
+Collision calculus gives exact examples of different charge laws with
+identical survival. Operator-valued moment series compose through
+concatenation. Finally, the average-leakage landscape is Morse--Bott at
+its zero set, excluding a direct transfer of quartic-junction noise
+selection. The proved statements, conditional applications and remaining
+construction problems are distinguished throughout.
+\end{abstract}
+
+\section{Scope and the bridge map}
+Let $V:\C^K\to\bigotimes_j\C^{q_j}$ be an encoding isometry,
+$P=VV^*$ and $\rho=P/K$. A product path $U(t)=\bigotimes_jU_j(t)$
+starts at identity and ends at an exact gate with nonscalar logical action.
+Its input-dependent leakage is
+$\ell_x(U)=\norm{(I-P)UVx}^2$ for $\norm{x}=1$.
+Detection through $r$ sites means $V^*EV$ is scalar for every operator
+supported on at most $r$ sites. Distance at least $d$ means detection
+through $d-1$ sites.
+
+The preceding notes in this conversation establish an exact spectral-law
+realization, a normal-subgroup organization of survival barriers, and a
+fourth-moment certificate. The present note extends those results using
+the portfolio sources~\cite{threads,abstracts}; it does not claim an
+exhaustive literature or priority determination.
+
+\begin{center}\small
+\begin{tabular}{p{0.22\linewidth}p{0.43\linewidth}p{0.24\linewidth}}
+\toprule
+Other research & Transfer to leakage & Status here\\
+\midrule
+Icosahedral cubics and skewness & Exact quartic extrema; sixth-moment reconstruction of the conference cubic & Explicit family and leakage bound proved\\
+Attention subsets & Positive cubature preserving exact charge laws & Improved realization proved\\
+Random phasors & Additive collisions and survival non-identifiability & Exact examples proved\\
+Linear recovery composition & Retain operator labels when composing moments & Exact composition identity\\
+Kuramoto noise & Compare zero-set geometry and logical transition symmetry & Obstruction and symmetry proved; dynamics open\\
+\bottomrule
+\end{tabular}\end{center}
+
+\section{The icosahedral bridge: fourth-order blindness, sixth-order information}
+The portfolio's six-point carrier is $\Omega=\mathbb P^1(\mathbb F_5)$,
+with $A_5\simeq\mathrm{PSL}_2(5)$ acting by permutations. Work over
+$\R$ on
+\[
+ A=\{x\in\R^6:p_1(x)=0\},\qquad p_r(x)=\sum_{i=1}^6x_i^r.
+\]
+The cubic pencil is spanned by $s=p_3$ and the conference cubic $c$;
+this is the geometric input from~\cite{conference}.
+
+\begin{theorem}[Exact quartic reduction]\label{thm:quartic}
+Every homogeneous $A_5$-invariant quartic on $A$ is
+\[
+ F_4=\alpha p_2^2+\gamma p_4.
+\]
+On $p_2=1$, its maximum is
+\[
+ \max F_4=\alpha+\max\{\gamma/6,7\gamma/10\}.
+ \tag{1}
+\]
+If $\gamma<0$, the maximizers are the twenty balanced-sign vectors,
+or ten projective axes. If $\gamma>0$, they are the twelve
+one-versus-five vectors, or six projective axes. For $\gamma=0$ the
+whole sphere maximizes $F_4$.
+\end{theorem}
+\begin{proof}
+The cycle types of the six-point action have multiplicities
+$1,15,20,24$ for $1^6,1^22^2,3^2,1\cdot5$, respectively. Removing
+the constant coordinate gives the Molien series
+\[
+ \begin{aligned}
+ M_A(t)&=\frac{1-t}{60}\left[
+ \frac1{(1-t)^6}+\frac{15}{(1-t)^2(1-t^2)^2}
+ +\frac{20}{(1-t^3)^2}+\frac{24}{(1-t)(1-t^5)}\right]\\
+ &=1+t^2+2t^3+2t^4+4t^5+7t^6+O(t^7).
+ \end{aligned}
+ \tag{2}
+\]
+The two independent symmetric quartics $p_2^2,p_4$ exhaust degree four.
+Cauchy--Schwarz gives $p_4\ge p_2^2/6$, with equality exactly when
+all $|x_i|$ agree. Centering forces three of each sign.
+
+For the upper bound, put
+\[
+ \Pi=I-\tfrac16J,\quad D=\operatorname{diag}(x_i^2-p_2/6),\quad
+ R=xx^T-\tfrac{p_2}{5}\Pi-\tfrac32\Pi D\Pi.
+\]
+Direct expansion on $p_1=0$ yields the exact sum of squares
+\[
+ \norm{R}_F^2=\tfrac32\left(\tfrac7{10}p_2^2-p_4\right).
+ \tag{3}
+\]
+Here $R_{ii}=0$ and
+$4R_{ij}=x_i^2+4x_ix_j+x_j^2-p_2/5$ for $i\ne j$.
+If $R=0$ and $x_j\ne x_k$, subtracting their equations against each
+other coordinate makes the remaining four coordinates equal to $a$.
+Their pair equation gives $p_2=30a^2$; the remaining coordinates
+belong to $\{a,-5a\}$, with exactly one equal to $-5a$ by centering.
+Thus equality is precisely the one-versus-five pattern.
+\end{proof}
+
+Both branches of (1) have explicit certificates. With $B=\max_{p_2=1}F_4$,
+\[
+ Bp_2^2-F_4=
+ \begin{cases}
+ (2\gamma/3)\norm{R}_F^2,&\gamma\ge0,\\
+ (-\gamma/6)\sum_{i<j}(x_i^2-x_j^2)^2,&\gamma\le0.
+ \end{cases} \tag{4}
+\]
+The balanced-sign projective points are exactly the ten nodes of
+$p_3=0$ on $A$. In the skewness interpretation they are the zero-skewness
+critical samples described in~\cite{threads}. Thus the same points become
+extremal directions for one branch of a quantum moment optimization.
+
+\textbf{Quantum application and its boundary.}
+Suppose a five-dimensional space of local Hamiltonians $H(x)$ carries this
+$A_5$ action. Require both the positive quadratic form
+$Q(H)=\sum_j\tr(\rho_jH_j^2)$ and the quartic
+$\tr(\rho H(x)^4)$ to be invariant. Equation (2) makes
+$Q=q p_2$; normalize coordinates so $Q=p_2$. Then (1) is the exact
+fourth-moment ratio on this mode space, and (4) is an explicit SOS proof.
+This is not a bound on the full physical control space unless
+complementary modes and mixed terms are also controlled.
+
+\begin{proposition}[First even symmetry distinction]\label{prop:six}
+Degree six is the first even degree in which the $A_5$-invariants on $A$
+exceed the $S_6$-invariants. The dimensions are seven and four,
+respectively. In particular $c^2$ is $A_5$-invariant and not
+$S_6$-invariant.
+\end{proposition}
+\begin{proof}
+The symmetric invariant ring on $A$ has generators of degrees
+$2,3,4,5,6$. Its degree-six basis is $p_2^3,p_3^2,p_2p_4,p_6$.
+Compare with (2). If $c^2$ were symmetric, the integral-domain property
+would force $gc=\pm c$ for every $g\in S_6$. These signs define a
+one-dimensional character. The trivial character contradicts the
+nonsymmetry of $c$; the sign character is impossible for a cubic,
+since an alternating polynomial on $A$ is divisible by the fifteen
+distinct factors $x_i-x_j$.
+\end{proof}
+
+This gives a precise limitation: no fourth-moment form on this carrier
+can encode its conference structure through symmetry breaking. A sixth
+moment can. The following family realizes that possibility explicitly.
+
+\subsection{Golden projectors give moment reconstruction}
+Use the Paley conference matrix indexed by
+$\mathbb F_5\cup\{\infty\}$:
+$S_{ii}=0$, $S_{i\infty}=S_{\infty i}=1$ and
+$S_{ij}=\chi(i-j)$ for distinct finite indices, where $\chi$ is the
+quadratic character of $\mathbb F_5$. Then $S^2=5I$. Fix the normalization
+\[
+ c(x)=\sum_{i<j<k}S_{ij}S_{jk}S_{ki}x_ix_jx_k.
+\]
+This is the triangle cubic used in the conference construction.
+
+\begin{theorem}[Sixth-moment reconstruction]\label{thm:golden}
+For $x\in A$ put
+\[
+ \begin{aligned}
+ D_x&=\operatorname{diag}(x),\qquad P_\pm=\tfrac12(I\pm S/\sqrt5),\\
+ \widehat H(x)&=\sqrt{10}(P_+D_xP_-+P_-D_xP_+)\\
+ &=\frac{\sqrt{10}}2(D_x-SD_xS/5).
+ \end{aligned}\tag{G1}
+\]
+For the maximally mixed six-level state define
+$m_r(x)=\tr(\widehat H(x)^r)/6$. Then
+\[
+ \begin{aligned}
+ m_2&=p_2,\\
+ m_4&=\tfrac23p_2^2+\tfrac{10}3p_4,\\
+ m_6&=-\tfrac32p_2^3+15p_2p_4+2c^2.
+ \end{aligned} \tag{G2}
+\]
+In particular the moment forms determine
+\[
+ \boxed{c^2=\tfrac12m_6-\tfrac94m_2m_4+\tfrac94m_2^3.}
+ \tag{G3}
+\]
+They recover $c$ up to global sign, and therefore its projective cubic.
+The optimal normalized moment ratios are $\max m_4/p_2^2=3$ and
+$\max m_6/p_2^3=9$.
+\end{theorem}
+\begin{proof}
+Set $H=\widehat H/\sqrt{10}$. Direct multiplication using $p_1=0$
+gives $\tr(H^2)=3p_2/5$ and
+$\tr(H^4)=p_2^2/25+p_4/5$.
+Since $SH=-HS$, the golden eigenspace decomposition writes $H$ as
+$\left(\begin{smallmatrix}0&M\\M^T&0\end{smallmatrix}\right)$.
+The cross-frame determinant identity of~\cite{conference} is
+$\det M=\pm c/(10\sqrt5)$ in orthonormal bases.
+For $B=MM^T$, these identities give
+\[
+ \tr B=3p_2/10,\qquad
+ \tr B^2=p_2^2/50+p_4/10,\qquad
+ \det B=c^2/500. \tag{G4}
+\]
+The three-variable Newton identity
+\[
+ \tr B^3=\tfrac32(\tr B)(\tr B^2)-\tfrac12(\tr B)^3+3\det B
+\]
+proves the sixth-moment formula. Rescaling proves (G2), and elimination
+of $p_2,p_4$ gives (G3). Polynomial square roots are unique up to sign.
+
+For the normalized off-diagonal block, its squared singular values
+$a_1,a_2,a_3$ are nonnegative and sum to $3p_2$.
+Thus $m_4=\sum a_i^2/3\le3p_2^2$ and
+$m_6=\sum a_i^3/3\le9p_2^3$. A one-versus-five vector makes the
+off-diagonal block rank one and attains both bounds.
+\end{proof}
+
+Switching $S$ by a diagonal sign matrix conjugates $H$; replacing
+$S$ by $-S$ leaves $H$ unchanged and negates $c$. Relabelling permutes
+the variables. Thus the identities respect the natural residual
+ambiguities. The reconstruction theorem of~\cite{conference} can now
+recover the six-node carrier and its associated group from the recovered
+projective cubic. Odd moments of this Hamiltonian vanish, second and
+fourth moments discard the conference data, and sixth moments recover it.
+
+This is an explicit six-level Hamiltonian family. Any code with a
+one-site marginal $I_6/6$ realizes these moment forms on that site's
+five-dimensional control space. The one-site family alone supplies no
+nontrivial exact logical endpoint for a code detecting one-site errors.
+Its moment-reconstruction content is proved. Below we couple repeated
+copies of this family to a nontrivial logical path on a larger code.
+
+\subsection{A sixth-moment barrier}
+For centered local Hermitians, $\tr(\rho_jH_j)=0$, write
+\[
+ H=\sum_jH_j,\quad Q=\sum_j\tr(\rho_jH_j^2),\quad
+ \lambda=\inf_{Q>0}\frac{\tr(\rho H^2)}Q,
+ \qquad \eta=\sup_{Q>0}\frac{\tr(\rho H^6)}{Q^3}.
+ \tag{5}
+\]
+Here the infimum and supremum range over the full centered local
+Hamiltonian space.
+
+\begin{theorem}[Sixth-moment leakage]\label{thm:sixth}
+Assume detection through six sites, full-rank one-site marginals and
+$\lambda>0$. Every continuous product path from identity to a
+nonscalar exact logical gate contains a time $t_*$ at which every input
+has leakage at least
+\[
+ \ell_x(U(t_*))\ \ge\
+ \frac{8\sqrt3}{3\pi^3}\frac{\lambda^{3/2}}{\sqrt\eta}.
+ \tag{6}
+\]
+\end{theorem}
+\begin{proof}
+Put $m_r=\tr(\rho H^r)$ and $\psi=Vx$. Detection gives
+$PH^rP=m_rP$ for $r\le6$, with $m_1=0$.
+The second-order Taylor polynomial, after projection perpendicular
+to the code, is
+\[
+ iH\psi-\tfrac12(H^2-m_2)\psi.
+\]
+Its squared norm is $m_2+(m_4-m_2^2)/4$: the mixed inner product is
+real and the relative coefficient is imaginary. The functional-calculus
+remainder has norm at most $\sqrt{m_6}/6$. Consequently
+\[
+ \norm{(I-P)e^{iH}\psi}
+ \ge\left(\sqrt{m_2+\tfrac14(m_4-m_2^2)}-\tfrac16\sqrt{m_6}\right)_+
+ \ge\left(\sqrt{m_2}-\tfrac16\sqrt{m_6}\right)_+.
+ \tag{7}
+\]
+
+For a product unitary define
+$v(U)=\sum_j(1-|\tr(\rho_jU_j)|^2)$.
+The phase-variance logarithm lemma of~\cite{limited} supplies centered
+local logarithms, separately at each gate and reconstructing it up to
+irrelevant scalar phases, with
+\[
+ v\le Q\le c_0v,\qquad c_0=\pi^2/3.
+\]
+Thus (7) is bounded below by
+$\bigl(\sqrt{\lambda v}-c_0^{3/2}\sqrt\eta\,v^{3/2}/6\bigr)_+$.
+Its maximum is at
+\[
+ v_* =\frac{2\sqrt\lambda}{c_0^{3/2}\sqrt\eta}.
+\]
+The bound is positive on $0<v\le v_*$. An exact nontrivial endpoint
+cannot lie there. Defect zero makes each local unitary scalar on its
+local support and hence makes the logical action scalar. The endpoint
+therefore has $v>v_*$. Continuity forces a crossing, and squaring the
+bound there gives $8\lambda^{3/2}/(9c_0^{3/2}\sqrt\eta)$, which is (6).
+Full rank ensures finite $\eta$ by compactness of the $Q$-unit sphere.
+\end{proof}
+
+The sixth-moment ratio and the fourth-moment ratio need not rank codes
+in the same way; (6) is an additional certificate, not an asserted
+uniform improvement. An exact SOS identity
+$B Q^3-\tr(\rho H^6)=\sum_a r_a(H)^2$, with cubic $r_a$, certifies
+$\eta\le B$.
+
+\begin{corollary}[A continuous mode-space logarithm]
+Assume detection through six sites, positive-definite $Q$ on the mode
+space, $\lambda_{\rm mode}>0$ and finite $\eta_{\rm mode}$.
+If a path from identity to a nonscalar exact logical gate admits
+$U(t)=e^{i\phi(t)}e^{iH(x(t))}$ with continuous centered
+$x(t)$ in a fixed mode space and $x(0)=0$, the constants in (5)
+are restricted to that space. The resulting leakage lower bound is
+$8\lambda_{\rm mode}^{3/2}/(9\sqrt{\eta_{\rm mode}})$.
+\end{corollary}
+\begin{proof}
+Use continuity of $Q(t)$ directly and cross
+$Q_*=2\sqrt{\lambda_{\rm mode}}/\sqrt{\eta_{\rm mode}}$ in (7).
+\end{proof}
+Instantaneous generators in a mode space do not imply this logarithm
+hypothesis: noncommuting time ordering can leave its exponential image.
+
+\subsection{A code with a nontrivial conference-mode endpoint}
+\begin{theorem}[Encoded realization of the moment family]
+There exists a code on $n=120$ six-level sites with dimension $6^{40}$,
+distance at least seven, and maximally mixed reductions on every set
+of at most six sites, such that
+\[
+ H_n(x)=\sum_{j=1}^n\widehat H(x)_j
+\]
+has a straight exponential path ending at a nonscalar exact logical
+gate. Its restricted moment forms are
+\[
+ \begin{aligned}
+ M_2&=np_2,\\
+ M_4&=n m_4+3n(n-1)p_2^2,\\
+ M_6&=n m_6+15n(n-1)m_4p_2+15n(n-1)(n-2)p_2^3.
+ \end{aligned}\tag{G5}
+\]
+In particular $M_6$ contains the term $2n c^2$. On this mode space,
+with $Q=np_2$, the exact constants are
+\[
+ \lambda_{\rm mode}=1,\qquad \beta_{\rm mode}=3,\qquad
+ \eta_{\rm mode}=15-6/n^2.\tag{G6}
+\]
+\end{theorem}
+\begin{proof}
+For $q=2$ and $q=3$, independently choose uniformly a pair of
+$r=40$ dimensional subspaces $C_X,C_Z\subset\mathbb F_q^{120}$ with
+$C_X\subset C_Z^\perp$. Each marginal is a uniform subspace:
+the action $(C_X,C_Z)\mapsto(AC_X,A^{-T}C_Z)$ preserves the constraint
+and is transitive on each marginal. For a fixed nonzero vector $v$,
+the probability of membership in either dual is
+$(q^{n-r}-1)/(q^n-1)<q^{1-r}$. The probability that one dual has a
+nonzero vector of weight at most six is therefore at most
+\[
+ 2q^{1-r}\sum_{w=1}^6\binom nw(q-1)^w <1.
+\]
+For $n=120,r=40$, the bounds are below $0.0141$ and
+$1.19\cdot10^{-7}$, respectively. Choose pairs for which neither
+dual has such a vector. Their CSS codes encode $n-2r=40$ coordinates;
+no nonidentity normalizer Pauli has weight at most six. They are pure
+through that weight and all corresponding code marginals are maximally
+mixed. Pair a binary and ternary site at each position. The tensor-product
+code has the asserted dimension, reductions and paired-site distance.
+
+Ternary parity $R|a\rangle=|-a\rangle$ preserves every CSS code.
+On the coset basis indexed by $C_Z^\perp/C_X$ it sends $[v]$ to $[-v]$,
+which is nonscalar in positive dimension. Thus $(I_2\otimes R)^{\otimes n}$
+is an exact nontrivial logical gate.
+
+Let $x_0=(5,-1,-1,-1,-1,-1)$ and $x_*=\pi x_0/\sqrt{90}$.
+The nonzero eigenvalues of $\widehat H(x_0)$ are $\pm\sqrt{90}$,
+so $e^{i\widehat H(x_*)}$ has eigenvalues $-1$ twice and $+1$ four
+times. It is unitarily conjugate to $I_2\otimes R$. Apply that same
+conjugation to each encoded site. Distance and maximally mixed
+reductions are unchanged, and $e^{itH_n(x_*)}$ ends at the desired
+logical gate when $t=1$.
+
+Six-site uniformity makes moments through degree six equal those of
+independent maximally mixed sites. Odd local moments vanish, giving
+(G5) by the partitions $4+2$ and $2+2+2$ of six. The bounds
+$m_4\le3p_2^2$ and $m_6\le9p_2^3$, attained together on a
+one-versus-five direction, then give (G6).
+\end{proof}
+
+The continuous-log certificate on this mode space is consequently
+$8/(9\sqrt{15-6/n^2})$. This construction establishes existence;
+no specific parity-check matrices are supplied. Its moment forms are
+$A_5$-invariant, which does not assert that $A_5$ is a subgroup of its
+exact logical automorphisms.
+
+\textbf{Remaining operational question.}
+The conference term now occurs in a physical mode family that reaches a
+nontrivial logical gate. Nevertheless the sharp moment maxima and the
+chosen endpoint occur at $c=0$. We have not shown that the conference
+term changes the optimal leakage barrier, even within this mode space.
+A target-dependent separation or an optimization including complementary
+physical modes is still needed for that stronger conclusion.
+
+\section{Positive attention coresets reduce the realization overhead}
+The attention paper's exact positive moment compression~\cite{attention}
+suggests preserving the few observables used by error detection while
+keeping the Hamiltonian's entire charge distribution unchanged.
+
+Let $\mu_0,\mu_1$ be probability laws on $\{0,\ldots,N\}$ supported
+on even and odd integers, respectively, matching moments through
+degree $d-1$. Define
+$f_b(t)=\sum_j\mu_b(j)e^{-i\pi jt}$.
+The earlier realization used $N$ data qubits and $16N$ label qubits.
+
+\begin{theorem}[Cubature-compressed realization]\label{thm:cubature}
+For $2\le d\le N/2$, the same laws have a qubit-code realization with
+distance at least $d$, compressed evolution
+$\operatorname{diag}(f_0(t),f_1(t))$ for every real $t$, and
+\[
+ n\le N+8(a+d),\qquad
+ a=\left\lceil\log_2\left(2(N+1)\sum_{r=0}^{d-1}\binom Nr\right)\right\rceil.
+ \tag{8}
+\]
+If the degree-$d$ moments differ, the distance is exactly $d$.
+In particular $n=N+O(d\log(eN/d))$, and $n/N\to1$ when $N/d\to\infty$.
+\end{theorem}
+\begin{proof}
+Let $D=\sum_{r=0}^{d-1}\binom Nr$. On each Hamming-weight slice
+$\{z\in\{0,1\}^N:|z|=j\}$, apply positive Carath\'eodory compression
+to the vector of all squarefree monomials of degree at most $d-1$.
+The constant coordinate makes the affine dimension at most $D-1$;
+there is a distribution $\nu_j$ on at most $D$ points with the same
+moments as the uniform slice law. Mix it with $\mu_b(j)$ to obtain
+$q_b$.
+
+For $|S|=r<d$, the uniform-slice expectation of $\prod_{i\in S}z_i$
+is $(j)_r/(N)_r$. Matching charge moments therefore gives matching
+monomial moments of $q_0,q_1$, and inclusion--exclusion gives matching
+all marginals on fewer than $d$ coordinates. Each $q_b$ uses at most
+$(N+1)D$ atoms and has exactly the specified weight law.
+
+Choose distinct orthonormal labels $|F_{b,z}\rangle$ in an auxiliary
+$[[s,a,\ge d]]$ stabilizer code, where $s=8(a+d)$.
+Such a code exists: a random stabilizer has probability at most
+$2^{a-s+1}$ of containing a given nonidentity Pauli in its normalizer.
+A union bound over weights below $d$ is strictly less than one, since
+\[
+ a/s\le1/8,\quad d/s\le1/8,\quad
+ 1/8-1+H_2(1/8)+(\log_2 3)/8<-0.13
+\]
+and $s\ge24$. This even excludes low-weight stabilizers.
+
+Set
+\[
+ |b_L\rangle=\sum_z\sqrt{q_b(z)}\,|z\rangle|F_{b,z}\rangle,
+ \qquad H=\pi\sum_{i=1}^N|1\rangle\langle1|_i.
+ \tag{9}
+\]
+For an error of total weight below $d$, auxiliary error detection kills
+cross-label matrix elements. The remaining diagonal terms depend on a
+data marginal of order below $d$, so their expectations agree for the
+two logical states. This proves distance at least $d$.
+The label orthogonality also makes compression of $e^{-itH}$ exactly
+$\operatorname{diag}(f_0,f_1)$. At $t=1$ this is logical $Z$.
+If degree-$d$ moments differ, $V^*H^dV$ is nonscalar; expansion of
+$H^d$ supplies a nonscalar operator of weight at most $d$, proving
+equality of distance.
+
+Finally,
+$\log_2D\le(d-1)\log_2(eN/(d-1))$ in the stated range. This gives
+the asymptotic bound and its vanishing relative overhead.
+\end{proof}
+
+The spectral law, local data Hamiltonian, endpoint and all survival
+values are unchanged. This transfers a finite positive cubature
+mechanism; it does not transfer the attention-specific sharp support
+asymptotics or claim an efficient quantum encoding algorithm.
+
+\section{Phasor collisions expose a non-identifiability barrier}
+For a parity-supported law $\mu$, let
+$f(t)=\sum_j\mu(j)e^{-i\pi jt}$. Fourier orthogonality gives
+\[
+ \int_0^1|f(t)|^{2r}\,dt
+ =\Pr(J_1+\cdots+J_r=J'_1+\cdots+J'_r),
+ \tag{10}
+\]
+where all draws are independent with law $\mu$. Parity ensures that
+each frequency difference is an even integer. At $r=1$ this is
+$\sum_j\mu(j)^2$; higher orders measure additive collisions.
+
+The random-phasor paper~\cite{phasors} instead uses an independent
+uniform phase for every atom. That integral enforces equality of
+category-count vectors. Count equality implies sum equality, so its
+collision probability is at most (10). Strict inequality occurs in the
+presence of nontrivial additive relations. The two ensembles and their
+algorithms cannot be identified without an additional argument.
+
+\begin{proposition}[Identical survival, different charge laws]
+For every $d\ge2$ there are two pairs of parity laws with matching
+moments below $d$ and differing degree-$d$ moments such that their
+realizations have identical survival for every encoded input at every
+time, but different charge laws. Both use the same charge interval and
+the same data Hamiltonian resource bound.
+\end{proposition}
+\begin{proof}
+Take the homometric sets
+\[
+ A_0=\{0,1,4,10,12,17\},\qquad
+ B_0=\{0,1,8,11,13,17\}.
+\]
+Their positive pair differences are, in each case, precisely
+$1,2,\ldots,13,16,17$, each once. They are neither translates nor
+reflections. Uniform laws $\alpha,\beta$ on $2A_0,2B_0$ therefore
+have characteristic functions of equal modulus for all time.
+
+For a base pair take the binomial law on $\{0,\ldots,d\}$ conditioned
+on even and odd parity:
+$\nu_b(j)=2^{1-d}\binom dj$ for $j\equiv b\pmod2$.
+The finite-difference identity makes its moments match below $d$ and
+differ at $d$. Compare $(\nu_0*\alpha,\nu_1*\alpha)$ with
+$(\nu_0*\beta,\nu_1*\beta)$.
+Convolution preserves parity, all the required equalities, and the
+degree-$d$ difference. Its common scalar Fourier factor has the same
+modulus for the two constructions, and equals one at $t=1$.
+Thus both diagonal compressed matrices give exactly the same squared
+norm on every input. The charge laws differ: convolution by the
+nonzero polynomial of $\nu_b$ is injective. Both supports lie in
+$[0,d+34]$. Apply Theorem~\ref{thm:cubature} with
+$N=\max\{d+34,2d\}$, padding unused charges, to obtain
+exact-distance-$d$ codes.
+\end{proof}
+
+This prevents reconstruction of the charge law from even complete
+survival data. It does not prove inequivalence of the physical codes or
+their logical groups. The convolution may lower survival, so it is not
+asserted to preserve asymptotic flexibility.
+
+\section{Compositional recovery suggests operator-valued moment data}
+The recovery paper~\cite{recovery} retains the supplied functional as
+well as its cost. Its quantum counterpart is to retain the compressed
+operator moment, rather than just a scalar moment bound.
+
+\begin{proposition}[Associative moment composition]
+Suppose $V=(\bigotimes_iV_i)W$ and $H=\sum_iH_i$, with the $H_i$
+acting on disjoint physical blocks. As a formal power series,
+\[
+ V^*e^{tH}V
+ =W^*\left(\bigotimes_i[V_i^*e^{tH_i}V_i]\right)W.
+ \tag{11}
+\]
+Keeping the matrix coefficients
+$M_{i,r}=V_i^*H_i^rV_i/r!$ through degree $r\le m$ is sufficient to
+compute all global compressed moments through degree $m$ exactly.
+The construction is associative through a concatenation tree with the
+same disjoint-block Hamiltonian structure at each node.
+\end{proposition}
+\begin{proof}
+Disjoint-block Hamiltonians commute, so their exponentials tensorize.
+Insert the isometry factorization. Reduction modulo $t^{m+1}$ commutes
+with multiplication, tensor products and constant matrix compression;
+hence truncating at each internal node gives the same result as
+truncating only at the root.
+\end{proof}
+
+Scalar summaries lose relevant orientation. In the Bell state
+$|\Phi^+\rangle$, the Hamiltonians $Z_1+Z_2$ and $Z_1+X_2$ have
+identical local scalar moment lists for the maximally mixed one-qubit
+marginals. Their second moments are nevertheless $4$ and $2$.
+Thus even retaining every scalar local moment does not suffice for
+arbitrary outer correlations.
+
+Equation (11) supplies a route to recursive fourth- or sixth-moment
+certificates. It is an exact algebraic rule, not an implemented
+general-purpose compiler or an efficiency theorem. It assumes static
+disjoint-block Hamiltonians, without interblock interactions or time
+ordering.
+
+\section{Noise landscapes: a useful obstruction and a conditional program}
+The Kuramoto paper~\cite{noise} proves noise selection at quartic
+junctions of a connected zero-energy graph. The tempting direct
+analogy with transversal leakage fails at the local geometry.
+
+Let $\mathcal U=\prod_jU(q_j)$, with its tensor representation $T$.
+Define the average leakage potential
+\[
+ F(u)=1-\frac{\tr(P T(u)^*P T(u))}{K}
+     =\frac{\norm{[P,T(u)]}_F^2}{2K}.
+ \tag{12}
+\]
+Its zero set $E$ is the exact physical gate subgroup.
+
+\begin{theorem}[Morse--Bott zero set and equal logical weights]
+The function $F$ is Morse--Bott along $E$: its Hessian is positive
+definite normal to $E$ and its nullspace is exactly the tangent space
+of $E$. Suppose single-site detection holds, so the projective logical
+image $G$ of $E$ is finite. For any bi-invariant metric, equal-radius
+neighborhoods of the fibers $E_g$ have exactly equal Gibbs mass for
+the density $e^{-F/\varepsilon}$ relative to Haar measure. For
+sufficiently small fixed disjoint neighborhoods their individual
+normalized Gibbs masses tend to $1/|G|$ as $\varepsilon\downarrow0$.
+\end{theorem}
+\begin{proof}
+At identity, for a Hermitian local sum $H$,
+\[
+ F(e^{-itH})=\frac{t^2}{K}\norm{(I-P)HP}_F^2+O(t^4).
+ \tag{13}
+\]
+Odd powers vanish because $F(u^{-1})=F(u)$.
+The quadratic coefficient vanishes exactly when $[H,P]=0$,
+which is precisely the Lie algebra of $E$. Exact left and right
+multiplication preserve $F$, extending the conclusion to all of $E$.
+
+Writing $E_1$ for the kernel of the projective logical action gives
+$E_g=e_gE_1$. Left translation by $e_g$ preserves $F$, Haar measure
+and the metric, and maps the neighborhood of $E_1$ to that of $E_g$.
+The masses are therefore equal for every $\varepsilon>0$.
+Compactness and positivity of $F$ off $E$ make the mass outside all
+these neighborhoods vanish in the low-noise limit.
+\end{proof}
+
+There are no quartically confined normal directions at these minima.
+Consequently the oscillator paper's junction-selection mechanism cannot
+be imported into the unrestricted average-leakage landscape. This says
+nothing about nonzero saddles or a nonlinear restricted control family.
+
+The logical communication height
+\[
+ c(g)=\inf_{\gamma:I\leadsto E_g}\max_tF(\gamma(t))
+\]
+obeys $c(1)=0$, $c(g)>0$ for $g\ne1$,
+$c(g^{-1})=c(g)$, $c(hgh^{-1})=c(g)$, and
+$c(gh)\le\max\{c(g),c(h)\}$. Concatenation and exact translations
+give these identities; compact separation of the logical fibers gives
+positivity. Thus $c(g^{-1}h)$ is a bi-invariant ultrametric, and its
+sublevel sets are normal subgroups. This extends the preceding survival
+classification to average leakage.
+
+If a logical Markov limit is established and inherits left and right
+logical translation symmetry, its generator must have the form
+\[
+ Q(g,h)=\kappa(g^{-1}h),\qquad
+ \kappa(aha^{-1})=\kappa(h).
+ \tag{14}
+\]
+Neither a Markov limit nor transition rates are proved here. A fiber
+can contain several physical components; these may carry hidden slow
+states and obstruct a Markov description on $G$ alone.
+
+\subsection{A separate geometric experiment}
+The oscillator paper's four-dimensional soft space is the sum-zero
+space in five coordinates, with quartic proportional to
+$13p_2^2-20p_4$. Our six-coordinate calculation supplies the analogous
+nonnegative quartic $7p_2^2-10p_4$, now on a five-dimensional space,
+vanishing on six lines. This is a concrete candidate local junction
+model, not the same representation or the same dynamical system.
+
+If a global straight-arc model with this five-dimensional junction
+satisfies the hypotheses of the noise theorem, its predicted switching
+scale is $\varepsilon^{-7/4}$, by the theorem's
+$\varepsilon^{-(d+2)/4}$ formula. Constructing that global model and
+verifying its uniform local estimates remain open. The Morse--Bott
+theorem above rules out using unrestricted exact-code average leakage
+at zero as that model.
+
+\section{Research priorities and verification boundary}
+The most immediate manuscript improvement is (8): it reduces the
+physical overhead without changing the realized path. The most
+distinctive cross-field target is the combination of (2), (6) and the
+conference cubic: find an actual code where the degree-six information
+matters after all complementary control modes are included.
+
+The other connections constrain a broader classification. Survival
+alone loses spectral information; scalar local summaries lose
+composition information; energy barriers alone do not establish a
+stochastic limit. Each limitation points to the extra data a complete
+theory must retain.
+
+The accompanying script uses exact symbolic or rational arithmetic for
+the group enumeration, Molien coefficients, quartic SOS identity,
+golden moment identities, CSS existence bounds, positive cubature,
+homometric laws and moment-composition examples.
+It additionally checks 50 numerical commutator/translation identities
+and 100 scalar sixth-moment Taylor inequalities. The cubature fixture
+compresses a 70-point weight-four slice in eight bits to 32 points while
+preserving all degree-two monomials exactly. These checks support the
+proofs; they are not formal verification or an exhaustive priority
+review. The internal review and the outstanding hypotheses are recorded
+in \texttt{REVIEW.md}.
+
+\begin{thebibliography}{9}
+\bibitem{threads} Tavis Rudd, \emph{Common Threads}, portfolio companion.
+\url{https://github.com/tavisrudd/math-papers-summary/blob/main/THREADS.md}.
+\bibitem{abstracts} Tavis Rudd, \emph{Abstracts and Reading Guides}.
+\url{https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md}.
+\bibitem{conference} Tavis Rudd, \emph{Chordal and Conference Cubics:
+Golden Frame Determinants of the Icosahedral Pencil}.
+\url{https://github.com/tavisrudd/chordal-conference-reconstruction}.
+\bibitem{limited} Tavis Rudd, \emph{Limited-Independence Leakage},
+especially the phase-variance logarithm lemma.
+\url{https://github.com/tavisrudd/limited-independence-leakage}.
+\bibitem{attention} Tavis Rudd, \emph{Sharp Support Bounds for Offline
+and Streaming Softmax Attention}, especially \texttt{construction.tex}.
+\url{https://github.com/tavisrudd/attention-subset-cost}.
+\bibitem{phasors} Tavis Rudd, \emph{Fast Exact Moments and Gradients for Random Phasors}.
+\url{https://github.com/tavisrudd/phasor-moments}.
+\bibitem{recovery} Tavis Rudd, \emph{Exact Compositional Transfer of Bounded Linear Recovery}.
+\url{https://github.com/tavisrudd/compositional-recovery}.
+\bibitem{noise} Tavis Rudd, \emph{Noise Chooses Six States:
+Barrierless Switching of Ten Kuramoto Oscillators}, especially the local
+quartic expansion and general straight-arc theorem.
+\url{https://github.com/tavisrudd/conference-noise-metastability}.
+\end{thebibliography}
+\end{document}

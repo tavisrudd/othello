@@ -1,0 +1,94 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=26mm,headheight=15pt,headsep=9mm,footskip=14mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{ink}{HTML}{152B41}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Tavis Rudd},pdftitle={Sharp Support Bounds for Offline and Streaming Softmax Attention}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}ATTENTION SUBSETS}
+\fancyhead[R]{\sffamily\small\color{sea}SOFTMAX ATTENTION}
+\fancyfoot[L]{\sffamily\small December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries\large}{}{0pt}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{27}{31}\selectfont
+Sharp Support Bounds for Offline and Streaming Softmax Attention\par}
+\smallskip
+{\sffamily Tavis Rudd\quad December 2026\par}
+\medskip
+\textbf{Abstract.}
+How many original key--value pairs must remain available to approximate
+softmax attention uniformly over a ball of queries? We prove sharp
+asymptotic bounds for two costs. Offline we count the pairs in the
+final reweighted subset. In a stream we count the peak number still
+eligible for that subset when deletion is irreversible. Both models
+use one set of nonnegative weights for all queries.
+
+Fix the key dimension $h$, value dimension $d$ and positive query radius.
+For $N$ unit-ball keys, positive masses and values of diameter at most
+one, put $L=\log(1/\varepsilon)$ and $R=(L/\log L)^h/h!$.
+As the uniform error $\varepsilon$ tends to zero, the worst-case
+offline and deterministic streaming costs are asymptotic to $\min(N,dR)$ and
+$\min(N,(d+1)R)$ respectively, uniformly in $N$.
+Offline one can preserve the ratio directly. In a stream a heavy
+final arrival can expose the normalizing sum, even when the algorithm
+remembers the entire history and chooses the weights at the end.
+When values equal keys and diameter two is allowed, both costs
+are asymptotic to $\min(N,R)$.
+
+\subsection*{What does a slot buy?}
+
+The distinction arises whenever a streaming summary has to return a
+subset of its input. In retrieval, for example, each token might point
+to a source passage. A cache can
+remember what the passage said and still lose permission to cite it
+once the record is evicted. If a later query can fetch it again,
+our irreversible model does not apply. If only a number is needed,
+Section~\ref{sec:cost} gives a direct alternative that stores no
+passages at all.
+
+The distinction between an original key and an original pair matters.
+Two equal keys with scalar values zero and one and equal masses give
+answer $1/2$ everywhere. A single original pair cannot do that.
+A decoder allowed to attach the average value to the key can.
+Selected-key methods with additional coefficients, such as
+\emph{WildCat} \cite{wild}, have a different output contract.
+
+Finite positive selection is classical \cite{bt}. He and Yu
+\cite[Theorem~21 and Corollary~22]{heyu} already retain original
+weighted atoms by matching mass and value features, including repeated
+compression. We use that construction for the streaming upper bound.
+A finished answer is a ratio. Matching that ratio directly can
+cost less than preserving both sums separately. Does the possibility
+of one more arrival force us to pay for both, even if we can choose
+different weights for every ending?
+
+\clearpage\input{game}
+\clearpage\input{finished}
+\clearpage\input{stream}
+\clearpage\input{construction}
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{bt} Christian Bayer and Josef Teichmann.
+\href{https://arxiv.org/abs/math/0502473v2}{The proof of Tchakaloff's theorem}.
+Corollary 2.
+\bibitem{heyu} Jun He and Deying Yu.
+\href{https://arxiv.org/abs/2611.38381v2}{Append-Observational Geometry and Nonlinear Widths of Softmax Attention States}.
+Version 2, Section V.
+\bibitem{wild} Tobias Schr\"oder and Lester Mackey.
+\href{https://arxiv.org/abs/2602.10056v2}{WildCat}.
+Version 2, Algorithms 2 and 3.
+\end{thebibliography}
+\end{document}

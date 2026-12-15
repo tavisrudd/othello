@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{rad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{myheadings}
+\markright{RESEARCH NOTE\quad /\quad Local control and quantum codes}
+\begin{document}
+\begin{center}
+{\Large\bfseries Sharp leakage costs for local logical gates}\\[6pt]
+{\large Distance, control action and exact quantum error correction}\\[5pt]
+{\small Technical manuscript $\cdot$ December 2026 $\cdot$ Internally red-teamed}
+\end{center}
+\begin{abstract}
+An exact quantum code of distance $d$ forces a local Hamiltonian implementing
+a logical flip to spend at least $d-2$ units of control action outside the
+code, weighted by the instantaneous leakage probability. The bound holds for
+a single transported input, including for time-dependent controls.
+For arbitrary codes the scaling is attainable. We construct exact distance-$d$
+qubit codes with $O(dM)$ qubits on which a parallel product rotation implements
+logical $Z$ with leakage at most $8/M$ throughout, for every input.
+For a constant generator and one encoded qubit we reduce the optimization
+exactly to two interlaced lattices. At action budget $L$ the optimum worst-input
+mean leakage is asymptotic to $\pi\kappa_{d-1}/L$ at fixed $d$, where
+$\kappa_r$ is the minimum norm of derivative evaluation on degree-$r$
+polynomials on $[-1,1]$. In the joint limit $d\to\infty$ and $L/d\to\infty$ the sharp law is $(\pi+o(1))d/L$.
+
+\end{abstract}
+
+\section{A current bound for local controls}
+Use $\hbar=1$. Work in a finite-dimensional tensor product of sites. Let $P$ project onto a code $C$ detecting every operator
+on fewer than $d$ sites, so $PEP$ is a scalar multiple of $P$ for each such
+operator. No purity, check presentation or dimension bound is assumed.
+Let $i\dot U=H(t)U$, $U(0)=I$, with integrable Hermitian $H(t)$ a sum
+of terms on at most $k$ sites each. Define
+\[
+ h(t)=\osc H(t)=\min_{a\in\R}\norm{H(t)-aI}
+ =\tfrac12(\lambda_{\max}-\lambda_{\min}),\qquad L=\int_0^T h(t)\,dt .
+\]
+For unit $x\in C$ put $p_x(t)=\norm{(I-P)U(t)x}^2$ and
+$p_*(t)=\sup_x p_x(t)$. These test the original code without recovery.
+Write $D=\lceil d/k\rceil$ and assume $D\ge3$.
+\begin{theorem}[Transport]\label{thm:flow}
+For every unit $x\in C$,
+\[
+ (D-2)\norm{(P-|x\rangle\langle x|)U(T)x}^2
+ \le \int_0^T h(t)p_x(t)\,dt .
+\]
+If $U(T)$ preserves $C$ with logical unitary $W$, then also
+\[
+ (D-2)\max_{x\in C,\,\norm{x}=1}
+ \sqrt{1-|\langle x,Wx\rangle|^2}
+ \le \int_0^T h(t)p_*(t)\,dt .
+\]
+\end{theorem}
+For logical $Z$, choose $x=|+\rangle_L$. Then even that one input must
+reach leakage at least $(D-2)/L$. For single-site controls whose combined term on each site has spectral
+radius at most $J$ on $n$ sites, $L\le nJT$. For a product of phase
+rotations through $\pi$, $L\le \pi n/2$ if each angle moves monotonically.
+
+\begin{proof}[Proof of Theorem~\ref{thm:flow}]
+Fix $x$. Let $F_j$ be the span of $Ex$ for operators supported on at most
+$jk$ sites, with $F_0=\C x$. Use the layers
+$F_j\ominus F_{j-1}$ for $1\le j<D$, together with $F_0$ and
+$F_{D-1}^\perp$ as the first and last layers. Denote the projections by
+$Q_0,\ldots,Q_D$. Detection places $C\ominus\C x$ in the last layer.
+In particular the entire interior $R=\sum_{j=1}^{D-1}Q_j$ lies in $C^\perp$.
+
+The inclusion $HF_j\subseteq F_{j+1}$ and Hermiticity give a block
+tridiagonal matrix. Define the observable
+\[
+ B=\sum_{j=0}^D \min\{D-2,\max\{0,j-1\}\}\,Q_j .
+\]
+Its increments vanish on the two boundary edges and equal one on every
+interior edge. Consequently $i[H,B]=R i[H,B]R$ and
+$\norm{i[H,B]}\le h(t)$. To see the constant, center $H$ by its
+spectral midpoint. Subtract its conjugate by $\sum_j(-1)^j Q_j$
+and divide by two. This keeps only adjacent blocks and has norm at most
+$h(t)$. Compress to $R$ and conjugate by $\sum_j(-i)^jQ_j$ to obtain
+$i[H,B]$.
+
+For $y(t)=U(t)x$, the derivative of $\langle y,By\rangle$ is therefore
+bounded in absolute value by $h(t)\norm{Ry}^2\le h(t)p_x(t)$.
+Initially the expectation vanishes, and at the end it dominates the left
+side of the first inequality. For the second, integrate the operator
+derivative of $PU(t)^*BU(t)P$. Its norm is bounded by $h(t)p_*(t)$.
+Since $PBP=(D-2)(P-|x\rangle\langle x|)$, the endpoint difference on the code is
+$(D-2)(|x\rangle\langle x|-W^*|x\rangle\langle x|W)$.
+Use the norm of a difference of rank-one projections and maximize over $x$.
+\end{proof}
+
+\textbf{Which controls count?}
+The same proof allows an arbitrarily strong additional drift commuting with
+every $Q_j$, without including it in $h$. For a stabilizer code any real
+linear combination of stabilizers has this property. Each stabilizer fixes
+$x$ and conjugates a local error to an error on the same support. This
+observation does not cover a moving code or active recovery.
+
+\textbf{Why the factor is probability.}
+Bounding the rate of change of the code component directly costs the
+square root of leakage. Flattening $B$ at both ends forces both arguments
+of the current to lie outside the code. It also explains the loss of two
+layers. In particular the square in the leakage probability is essential
+to the statement. At $D=2$ this proof gives no positive bound.
+
+\begin{corollary}[Approximate endpoints under bounded control]\label{cor:resources}
+Let $d\ge3$ and let $V$ encode one qubit. Suppose the single-site control
+on each of $n$ sites has spectral radius at most $J$. If
+$\norm{U(T)V-VZ}\le\eta<1$ and $p_*(t)\le\epsilon$ throughout, then
+\[
+ nJT\epsilon\ge(d-2)(1-\eta)^2.
+\]
+For stabilizer codes the same conclusion holds in the presence of any
+additional time-dependent real linear combination of stabilizers, with
+$J$ bounding the single-site controls alone.
+\end{corollary}
+\begin{proof}
+Take $x=V|+\rangle$. The projection of $U(T)x$ onto the part of the code
+orthogonal to $x$ has norm at least $1-\eta$. Apply
+Theorem~\ref{thm:flow} and the preceding drift observation.
+\end{proof}
+This is a resource bound for remaining near a fixed code during coherent
+control. It does not bound decoding failure in a protocol with recovery.
+
+\section{An exact reduction for a fixed generator}
+Rescale time to $[0,1]$. Suppose that $H$ is a sum of one-site terms,
+$\osc H\le L$, the code encodes one qubit, and $e^{-iH}$ acts as logical
+$Z$ up to phase. We optimize over all finite block lengths and all codes
+of distance at least $d$. Define
+\[
+ \bar p=\max_{x\in C,\,\norm x=1}\int_0^1 p_x(t)\,dt,\qquad
+ p_{\rm peak}=\max_{t\in[0,1]}p_*(t).
+\]
+The maximizing input for $\bar p$ is fixed throughout.
+\begin{theorem}[Two lattices]\label{thm:lattice}
+The achievable pairs $(\bar p,p_{\rm peak})$ are exactly those obtained
+from probability laws $\mu_0,\mu_1$ on even and odd integers respectively
+in $[0,N]$, with $N=\lfloor 2L/\pi\rfloor$, matching moments through
+degree $d-1$. With $f_b(t)=\sum_j\mu_b(j)e^{-i\pi jt}$,
+\[
+ \bar p=\max_b\left(1-\sum_j\mu_b(j)^2\right),\qquad
+ p_{\rm peak}=\max_{b,t}(1-|f_b(t)|^2).
+\]
+The entire diagonal compression is realized up to a common phase.
+The realizing code uses $O(N)$ qubits. If the degree-$d$ moments differ
+its distance is exactly $d$.
+\end{theorem}
+\begin{proof}
+The necessity argument uses the spectral and moment constraints of
+Ehara and Haruna~\cite[Theorem 3]{eh}. The two logical eigenvectors have spectral support on distinct residue
+classes modulo $2\pi$ separated by $\pi$. Subtract the smallest occupied
+energy and interchange labels if necessary. The compression is diagonal
+at every time. Powers $H^s$ for $s<d$ are sums of detectable operators,
+giving moment agreement. Orthogonality of frequencies in each class
+gives the integral formula. Leakage for a superposition is the corresponding
+convex combination.
+
+Conversely take a uniform $N$-bit string conditional on weight $j$ sampled
+from $\mu_b$, giving a law $q_b$ on strings. Every specified pattern
+on $s$ bits with $a$ ones has conditional probability
+$(j)_a(N-j)_{s-a}/(N)_s$, using falling factorials. Thus the two marginal
+laws agree on fewer than $d$ bits. Feasibility forces $N\ge d$ by
+polynomial interpolation on $0,\ldots,N$.
+
+Encode orthogonal labels $|F_{b,z}\rangle$ for a bit and an $N$-bit string
+into an auxiliary qubit code of distance at least $d$. Put
+\[
+ |b_L\rangle=\sum_z\sqrt{q_b(z)}\,|z\rangle|F_{b,z}\rangle .
+\]
+Any operator on fewer than $d$ sites expands in products on data and
+auxiliary qubits. Each auxiliary factor compresses to a scalar on the
+label code, killing unequal labels. The remaining expectations agree
+by the marginal identities. The generator $H=\pi\sum_{i=1}^N |1\rangle
+\langle1|_i$ acts on data alone and has radius $\pi N/2$. Its $d$th power
+witnesses exact distance if the moments differ.
+\end{proof}
+
+\textbf{Linear overhead for labels.}
+Take $s=16N$ auxiliary qubits and $a=N+1$ logical qubits. For a uniformly
+random isotropic subspace of dimension $s-a$ in the binary symplectic
+space of dimension $2s$, the chance that a given nonzero Pauli vector
+lies in its orthogonal complement is $(2^{s+a}-1)/(2^{2s}-1)<2^{a-s}$
+by symplectic transitivity. There are at most
+$2^{sH_2(1/16)}3^{s/16}$ nonzero vectors of weight at most $N$,
+where $H_2$ is binary entropy. The union bound is below one.
+Commuting Pauli lifts of a basis therefore define a label code as required.
+This is an existence argument. The angle cost excludes the idle labels.
+
+\section{Uniform achievability for growing distance}
+\begin{theorem}[A parallel rotation]\label{thm:grid}
+For every $d\ge3$ and $M\ge7$ congruent to $3$ modulo four, put
+$m=\lfloor d/2\rfloor$ and $N=(2m-1)M$. There is an exact distance-$d$
+code on $17N$ qubits encoding one qubit with $L=\pi N/2$ and
+$p_{\rm peak}\le 8/M$. Moreover the data rotations approximate a
+continuous logical phase rotation uniformly in time, in isometry norm
+at most $2\sqrt{2/M}$ up to an overall phase.
+\end{theorem}
+\begin{proof}
+Begin with the ordered set of nodes
+\[
+ X=\{\pm1\}\cup\{\pm a_j M:1\le j\le m\},\qquad a_j=2j-1.
+\]
+For even $d$ delete the largest positive node $N$. The resulting $d+1$
+nodes have alternating residues $1,-1$ modulo four. The weights
+$w_x=1/\prod_{y\ne x}(x-y)$ alternate in sign. Comparing top
+coefficients in Lagrange interpolation gives
+$\sum_x w_x x^s=0$ for $0\le s<d$ and $1$ for $s=d$.
+Normalize the positive and negative parts separately. The map
+$j=(x+N)/2$ sends the two classes to opposite parities of $[0,N]$.
+
+We bound the mass off the central pair. First use the full symmetric set.
+Let $A$ be the absolute weight at $1$, also that at $-1$. For $x=a_j M$
+the ratio to $A$ is
+\[
+ \frac{1}{Ma_j}\prod_{l\ne j}
+ \frac{a_l^2-M^{-2}}{|a_l^2-a_j^2|}
+ \le \frac{1}{Ma_j}\,
+ \frac{((2m-1)!!)^2}{4^{m-1}a_j(m-j)!(m+j-1)!}
+ \le \frac{4}{\pi M a_j^2}.
+\]
+Indeed $a_l^2-a_j^2=4(l-j)(l+j-1)$, the factorial product
+is smallest at $j=1$, and
+$\prod_{l=2}^{m}(1-a_l^{-2})^{-1}\le4/\pi$ by the cosine product.
+Each sign has one node per symmetric pair. Thus its tail relative to
+$A$ is at most $\pi/(2M)$ by the sum of reciprocal odd squares.
+For even $d$, deleting $N$ multiplies absolute weights by $N-x$
+and reverses all retained signs. Pairing opposite nodes shows that
+the new total absolute mass is $N$ times the old total. Each sign
+therefore has total mass at most $NA(1+\pi/(2M))$ and central mass
+at least $(N-1)A$. Its tail fraction is at most
+$\pi/(2M)+1/N\le 2/M$ since $m\ge2$ in the even case.
+
+Apply Theorem~\ref{thm:lattice}. Each law has a central atom of mass at least $1-2/M$,
+so $|f_b(t)|\ge1-4/M$ for all times. The two central integer charges
+are consecutive. Replacing every phase in a sector by its central phase
+changes the encoded vector by at most twice the square root of the tail
+mass. The errors for the two sectors are orthogonal, giving the isometry
+bound on all superpositions.
+\end{proof}
+
+\begin{corollary}[Optimal order]\label{cor:order}
+For $d\ge3$ and $L\ge 10\pi d$, the infimum of peak leakage over
+all exact distance-$d$ codes and time-dependent single-site controls of
+action at most $L$ implementing logical $Z$ lies between
+$(d-2)/L$ and $8\pi d/L$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:flow} and choose the largest admissible $M\le
+2L/(\pi(2m-1))$ in Theorem~\ref{thm:grid}. This is at least half the upper cutoff.
+\end{proof}
+
+\textbf{Implications.}
+At fixed duration and a fixed per-qubit strength bound allowing a
+$\pi$ phase sweep, the optimal order is $d/n$ when $n/d$ is large.
+Unused qubits may be padded in a fixed state. Taking $M$ to grow
+arbitrarily slowly gives vanishing leakage even for distance approaching
+linear in block length up to a slowly increasing factor. No claim about
+simultaneously encoding a positive rate of independently controllable
+logical qubits is needed.
+
+For example, $d=32$, $M=127$ gives $N=3937$. Direct summation gives
+worst-input mean leakage about $0.02253$ and a phase sweep gives peak
+about $0.0450$. The certified uniform bound $8/127$ is about $0.0630$.
+
+\textbf{Comparison with rigidity.}
+The pure-code result~\cite{rudd} and the stabilizer LDPC result~\cite{ldpc} force a
+common time of exponentially small best-input survival under their
+respective hypotheses. Here every input has survival tending to one at
+every time. Distance alone therefore cannot yield even a constant
+leakage barrier independent of block length and control action.
+Our estimates concern a fixed original subspace and say nothing by
+themselves about decoding failure under a moving recovery.
+
+\section{The sharp mean leakage law}
+Let $A_d(L)$ be the infimum of $\bar p$ in Theorem~\ref{thm:lattice}. On the real
+polynomials of degree at most $r$ on $[-1,1]$, define
+\[
+ K_r(u)=\max_{\norm{p}_\infty\le1}|p'(u)|,\qquad
+ \kappa_r=\min_{-1\le u\le1}K_r(u).
+\]
+This is the first-derivative majorant in the classical pointwise Markov
+problem~\cite{shadrin}. Compactness gives the extrema and continuity of $K_r$.
+\begin{theorem}[Sharp constant]\label{thm:sharp}
+For fixed $d\ge2$ one has $L A_d(L)\to\pi\kappa_{d-1}$ as $L\to\infty$.
+In the joint limit $d\to\infty$, $L/d\to\infty$,
+\[
+ \boxed{\displaystyle A_d(L)=(\pi+o(1))\frac{d}{L}.}
+\]
+Both assertions hold also with exact distance $d$ required.
+\end{theorem}
+The fixed-distance constant cannot simply be replaced by $d-1$. For
+example $\kappa_1=\kappa_2=1$. The lower bound follows from $p(x)=x$,
+and at zero the derivative of a quadratic equals half its difference
+between $1$ and $-1$, proving the matching upper bound.
+
+\textbf{Proof strategy.}
+Write $r=d-1$, $h=2/N$, $x_j=-1+jh$. Then $Lh\to\pi$.
+The lower bound compares the two largest atoms. For the upper bound
+we prescribe adjacent atoms, then pay the smallest possible mass to
+repair their moments. The dual polynomial has only a one-sided bound
+at each grid point. This distinction matters when $r$ grows.
+
+\subsection{Lower bound}
+Let $e$ be the larger of the two masses outside the largest atom
+of each law, and $u,v$ the respective locations of those atoms.
+The collision deficits give
+\[
+ e\le\bar p,\qquad 2e(1-e)\le\bar p .
+\]
+Indeed the sum of squared masses is at most the largest mass, and
+for the law with larger tail it is at most $(1-e)^2+e^2$.
+Remove mass $1-e$ from each chosen atom. Both residuals have mass
+$e$, so for every $p$ of degree at most $r$ with $\norm p_\infty\le1$,
+\[
+ (1-e)|p(u)-p(v)|\le 2e,\qquad
+ \bar p\ge (1-e)^2 |p(u)-p(v)|.
+ \tag{1}
+\]
+It suffices to consider $\bar p=O(rh)$, since a sequence with a
+smaller limiting ratio would obey this bound. Parity gives
+$\Delta=|u-v|\ge h$. For fixed $r$, using $p(x)=x$ yields
+$\Delta=O_r(h)$. Choose a polynomial attaining $K_r(u)$. Taylor's
+formula and uniform boundedness of second derivatives for fixed $r$
+give $\bar p\ge h\kappa_r-O_r(h^2)$.
+
+\textbf{Growing degree.}
+Take $\beta=\sqrt{rh}+r^{-1/2}$, so $\beta\to0$, $1/r=o(\beta)$
+and $rh=o(\beta)$. Choose a zero $z$ of the Chebyshev polynomial
+$T_r$ within $\pi/r$ of $(1-\beta)u$, possible by the angular spacing
+of its zeros. For large $r$ put
+\[
+ a=\min\{1-2\beta,\,\beta/(r\Delta)\},\qquad
+ p(x)=T_r(z+a(x-u)).
+\]
+The affine map sends $[-1,1]$ into itself. At slope $1-2\beta$
+its intercept has magnitude at most $\beta+\pi/r$, and smaller
+slopes interpolate with the constant $z$. On the segment between
+$z$ and $z+a(v-u)$ the absolute coordinate is at most $1-\beta/2$.
+The change in $r\arccos$ therefore has magnitude between
+$ra\Delta$ and $O(\sqrt\beta)$, by differentiation.
+Since $T_r(z)=0$, the sine of this change gives
+\[
+ |p(u)-p(v)|\ge(1-o(1))\min\{(1-2\beta)r\Delta,\beta\}
+ \ge(1-o(1))rh .
+\]
+Equation (1) proves the joint lower bound.
+
+\subsection{A finite linear program for the upper bound}
+Choose an even index $i$ with $i+1\le N$, and put $v=x_i$.
+Start with unit mass at each of $v$ and $v+h$ in its respective law.
+Minimize $\tau=\sum_{j=0}^N c_j$ over $c_j\ge0$ satisfying
+\[
+ \sum_{j=0}^N (-1)^j c_j p(x_j)=p(v+h)-p(v)
+ \qquad (\deg p\le r).
+ \tag{2}
+\]
+This is feasible. The alternating binomial weights of order $N$
+annihilate these polynomials since $N>r$. Scale the unsigned weights
+until each chosen atom has mass at least one and subtract those two
+unit masses. The constant constraint gives total added mass $\tau/2$
+on each side. Normalize the completed laws by $1+\tau/2$ to obtain
+\[
+ \bar p\le 1-(1+\tau/2)^{-2}\le\tau .
+\]
+Finite linear programming duality applied to the monomial basis gives
+\[
+ \tau=\sup_{\deg p\le r}\{p(v+h)-p(v):\ (-1)^j p(x_j)\le1
+ \text{ for all }j\}.
+ \tag{3}
+\]
+If necessary mix the laws with fraction $h^2$ of the corresponding
+normalized parity parts of binomial weights of order $d$ on $0,\ldots,d$.
+Their degree-$d$ difference is nonzero by finite differences. This
+enforces exact distance when the original difference vanished. Each
+collision deficit changes by at most $4h^2$, since the $\ell^1$ change
+of a law is at most $2h^2$.
+
+\subsection{Controlling the dual polynomial}
+For fixed $r$ choose $v$ within $2h$ of a minimizer of $K_r$. Every point
+of $[-1,1]$ is within $2h$ of a grid point of either prescribed parity.
+At a maximum of $|p|$ choose the parity controlling its sign.
+Markov's inequality gives
+$\norm p_\infty\le1+2hr^2\norm p_\infty$.
+Consequently (3) is at most $h\kappa_r+O_r(h^2)$ by Taylor's formula.
+Together with (1) this proves the fixed-distance claim.
+
+\textbf{Growing degree.}
+Choose $|v|\le 2h$ with the required parity. The preceding Markov
+estimate would require $r^2h$ small. Instead let
+\[
+ m=\lceil r\sqrt{rh}\rceil,\quad s=r+2m,\quad
+ q(x)=(1-x^2)^m p(x),\quad F(\theta)=q(\cos\theta).
+\]
+The quantitative estimates
+\[
+ m^2\ge r^3h,\qquad m/r\le\sqrt{rh}+1/r,\qquad
+ hs^2/m=O(\sqrt{rh})
+\]
+show that $m=o(r)$, $s\sim r$, and $s^2 h/m=o(1)$. The dual constraints
+still hold for $q$ since its multiplier is in $[0,1]$.
+Write $B=\norm F_\infty=\norm q_\infty$ and assume $B>0$.
+At a maximizer $\theta_0\in[0,\pi]$ of $|F|$ let
+$\delta=\min(\theta_0,\pi-\theta_0)$. The trigonometric polynomial
+$F$ vanishes to order at least $2m$ at both ends.
+Iterating the trigonometric Bernstein inequality gives
+$\norm{F^{(2m)}}_\infty\le s^{2m} B$. Taylor's formula yields
+\[
+ B\le B(s\delta)^{2m}/(2m)!,\qquad
+ \delta\ge 2m/(\mathrm e s).
+\]
+Thus $x_0=\cos\theta_0$ has $1-x_0^2\gtrsim (m/s)^2$.
+Moreover $hs^2/m^2=O(1/r)$, so $h=o((m/s)^2)$. Hence a grid point of the sign-controlling parity
+within $2h$ of $x_0$ is at angular distance $O(hs/m)$.
+Applying $\norm{F'}_\infty\le sB$ gives
+\[
+ B\le1+O(hs^2/m)B,\qquad B\le1+o(1).
+\]
+On $[v,v+h]$ we have $|x|\le3h$. Here
+$|q'(x)|\le sB/\sqrt{1-x^2}$, $(1-x^2)^{-m}=1+o(1)$, and
+the derivative of this last multiplier is $O(mh)$.
+Differentiating $p(x)=q(x)(1-x^2)^{-m}$ gives
+$|p'(x)|\le(1+o(1))r$ uniformly. Therefore $\tau\le(1+o(1))rh$
+by (3). This proves the joint upper bound and completes the proof.
+\hfill$\square$
+
+\textbf{Remaining questions.}
+The constant $\pi$ concerns a static generator and a fixed input chosen
+to maximize mean leakage. The optimal peak constant and the possible
+advantage of time-dependent controls remain open in this analysis.
+\section{Scope, prior work and verification}
+The three estimates concern different observables. The universal bound
+uses the integrated leakage of one input that is transported to an
+orthogonal codeword. The uniform construction controls the maximum over
+all times and inputs. The sharp constant optimizes the maximum over
+fixed inputs of the time average for a static generator. In general the
+maximum and the integral cannot be interchanged.
+
+\textbf{A direct computational test.}
+For $d=3,\ldots,64$ and $M\in\{7,11,31,127,1023\}$ the accompanying
+script checks the interpolation identities, the two residue classes
+and the bound $2/M$ on the tail, using exact rationals. The numerical
+phase grid is illustrative. No continuum estimate depends on sampling.
+The script also solves (2) and (3) in a Chebyshev basis for 12 pairs
+$(d,N)$, checking moment residuals and primal--dual gaps below $10^{-7}$.
+At $N=128d$, the constructed $L\bar p/d$ for $d=8,16,32,64$
+is respectively $2.7171,2.9073,3.0023,3.0495$ with $L=\pi N/2$.
+These are feasible mean costs. The linear program optimizes added mass.
+The separate transport script verifies the five-qubit code, tests 13
+physical paths including stabilizer drift, compares quadrature with
+spectral integration, and checks the commutator norm on 144 random block
+matrices. These tests supplement the proofs.
+
+\subsection{Prior work and the scope of the contribution}
+Gharibian and Sikora's Traversal Lemma~\cite[Lemma 4.2]{gs} gives a peak
+escape probability of at least $((1-2\eta)/(2m))^2$ for a sequence of
+$m$ local unitaries between locally separated subspaces. The bound in
+Theorem~\ref{thm:flow} instead uses a continuous control-action integral
+and scales linearly with detection distance. Its proof uses a nested
+sequence of reachable subspaces and an observable constant on the two
+boundary layers.
+
+Ehara and Haruna~\cite[Theorem 3]{eh} derive spectral residue classes,
+necessary moment constraints and a support-size inequality using
+interpolation. Their angle bound specializes to $L\ge\pi d/2$ for
+logical $Z$, agreeing with $N\ge d$ here. Their constructions also use
+interpolation weights. The additional statement of
+Theorem~\ref{thm:lattice} is realization of every compatible pair with
+linear qubit overhead and the same compressed path at every time.
+The encoded-label construction adapts the technique in~\cite{rudd}.
+
+Liu and Zhou~\cite[Section 0.5]{lz} already exhibit exact distance-three
+Reed--Muller codes with global covariance violation asymptotic to
+$2/\sqrt n$. Thus compatibility of exact error correction with approximate
+continuous symmetry is established prior work. Theorem~\ref{thm:grid}
+allows arbitrary and growing distance. Corollary~\ref{cor:order} gives
+optimal $d/L$ order, while Theorem~\ref{thm:sharp} determines the static
+mean-leakage constant. These quantities concern the original code
+subspace and differ from covariance discrepancy.
+
+Interior bounds for polynomials controlled on equally spaced grids have
+an extensive literature, including Rakhmanov~\cite{rakh}. The proof in
+Section 4 is self-contained for alternating one-sided constraints. The
+classical derivative majorant is used as the fixed-distance constant,
+without a novelty claim for that approximation-theoretic object.
+
+The general obstruction to exact continuous transversal logical gates
+is due to Eastin and Knill~\cite{ek}. The stronger common-time survival
+barriers for pure codes~\cite{rudd} and stabilizer LDPC codes~\cite{ldpc}
+use structural hypotheses absent here. A criterion classifying those
+barriers remains open in this analysis. The cycle-ratio obstruction
+in~\cite{frobenius} concerns a separate representation-theoretic problem.
+No arithmetic lemma from it is used in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{gs} S. Gharibian and J. Sikora.
+\href{https://arxiv.org/abs/1409.3182}{Ground state connectivity of local Hamiltonians}.
+ACM Transactions on Computation Theory 10(2), Article 8 (2018).
+\bibitem{rudd} T. Rudd.
+\href{https://github.com/tavisrudd/limited-independence-leakage}{Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes} (2026).
+\bibitem{ldpc} T. Rudd.
+\href{https://github.com/tavisrudd/transversal-survival}{Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes} (2026).
+\bibitem{eh} K. Ehara and J. Haruna.
+\href{https://arxiv.org/abs/2612.16341}{Structure theorem and angle bound for transversal gates of quantum codes} (2026).
+\bibitem{lz} Z.-W. Liu and S. Zhou.
+\href{https://doi.org/10.1038/s41534-023-00788-4}{Approximate symmetries and quantum error correction}.
+npj Quantum Information 9, 119 (2023).
+\bibitem{ek} B. Eastin and E. Knill.
+\href{https://arxiv.org/abs/0811.4262}{Restrictions on transversal encoded quantum gate sets} (2009).
+\bibitem{rakh} E. A. Rakhmanov.
+\href{https://doi.org/10.4007/annals.2007.165.55}{Bounds for polynomials with a unit discrete norm}.
+Annals of Mathematics 165, 55--88 (2007).
+\bibitem{shadrin} A. Shadrin.
+\href{https://www.damtp.cam.ac.uk/user/na/people/Alexei/papers/markov.pdf}{Twelve proofs of the Markov inequality}.
+In Approximation Theory, a volume dedicated to Borislav Bojanov,
+Sofia, pp. 233--298 (2004).
+\bibitem{frobenius} T. Rudd.
+\href{https://github.com/tavisrudd/frobenius-avoidance}{Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations} (2026).
+\end{thebibliography}
+
+\paragraph{Preparation and review.}
+This manuscript was developed with AI assistance and underwent separate
+AI reviews of the transport argument, the asymptotic argument and related
+literature. The reviews found no substantive mathematical flaw and led
+to more precise attribution and scope. This is an internal review record,
+not external peer review or a formal proof certificate. Exhaustive priority
+has not been established. Authorship is left unassigned.
+\end{document}

@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cl}{\operatorname{cl}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Normal-subgroup filtrations of transversal leakage}\\[5pt]
+{\large Exact structural constraints and algebraic decidability}\\[4pt]
+{\small Research manuscript, December 2026. Internally red-teamed.}
+\end{center}
+\begin{abstract}
+The optimal survival bottlenecks of exact transversal logical gates form
+normal-subgroup filtrations of the projective logical group. This holds
+both for the best and the worst encoded input. The latter gives a genuine
+bi-invariant ultrametric for a code detecting single-site errors, while
+the former can give only a pseudoultrametric. Tensor products take the
+minimum of bottlenecks, allowing rigid and flexible logical sectors in the
+same code. For an odd prime $q\ge5$, the exact MDS--CSS group classification
+therefore restricts the full $\F_q^2\rtimes\mathrm{SL}_2(q)$ branch to
+three nonidentity values. The split-torus branch admits independent axis
+values and a cyclic quotient hierarchy. Every optimum is attained. With
+algebraic encoding data, all bottlenecks are algebraic and can be computed
+by semialgebraic connectivity methods. This gives a structural classification
+and a finite decision procedure. It does not supply a scalable invariant
+predicting the numerical asymptotic barriers of arbitrary code families.
+\end{abstract}
+
+\section{The object being classified}
+Let $V:\C^K\to\mathcal H=\bigotimes_{j=1}^n\C^{q_j}$ be an isometry,
+$P=VV^*$, and assume the code detects every single-site operator. Fix the
+physical sites throughout. Put $\mathcal U=\prod_jU(q_j)$ and let $T(u)$
+be the tensor product of the factors of $u\in\mathcal U$. Working with
+tuples avoids phase ambiguities in the factors. Paths of physical product
+unitaries lift to these tuples.
+
+The exact gates form the compact subgroup
+$E=\{u:[T(u),P]=0\}$. Their induced logical actions modulo scalar phases
+form a finite group $G$ by Eastin--Knill~\cite{ek}. For completeness, the
+Lie algebra of $\mathcal U$ consists of sums of single-site generators.
+A generator preserving the code acts scalarly there by detection. Thus
+$E^0$ acts projectively trivially. A compact Lie group has finitely many
+components, so the projective image is finite.
+Let $E_g$ denote the full exact physical fiber of $g\in G$. Each is compact.
+
+Set $A(u)=V^*T(u)V$ and
+\[
+ s_+(u)=\norm{A(u)}^2,\qquad
+ s_-(u)=\lambda_{\min}(A(u)^*A(u)).
+\]
+These are the best- and worst-input probabilities of passing a test of the
+original code. In particular $s_-=1$ exactly on $E$. Define
+\[
+ b_\pm(g)=\sup_{\gamma(0)=1,\ \gamma(1)\in E_g}\ \min_{0\le t\le1}
+ s_\pm(\gamma(t)). \tag{1}
+\]
+Paths are continuous in $\mathcal U$. The allowed duration, length and
+control action are unrestricted. No intermediate recovery is performed.
+This differs from the fixed-action optimization in~\cite{costs}.
+
+An upper bound $b_+(g)\le a$ means every implementation encounters a
+common time when every input has survival at most $a$. A lower bound
+$b_-(g)\ge a$ means one implementation keeps every input's survival at
+least $a$ at every time. Always $b_-\le b_+$.
+
+\Needspace{8\baselineskip}
+\section{Attainment and the normal filtration}
+\begin{lemma}[Attainment]\label{lem:attain}
+For every $g$, each supremum in (1) is attained by a semialgebraic path.
+The coefficients defining the code may be arbitrary real and imaginary
+numbers for this existence statement.
+\end{lemma}
+\begin{proof}
+The closed superlevel $K_a=\{u:s_\pm(u)\ge a\}$ is compact and
+semialgebraic. Let $b=b_\pm(g)>0$ and take $a_i\uparrow b$ with $a_i<b$.
+The component $C_i$ of $K_{a_i}$ containing identity meets $E_g$ by
+definition of the supremum. These are nested compact connected sets.
+Their intersection is connected, contains identity, meets $E_g$, and lies
+in $K_b$. It therefore lies in one connected component of $K_b$.
+Components of a semialgebraic set are semialgebraically path connected,
+which gives the path. The intersection itself need not be semialgebraic.
+If $b=0$, the same conclusion follows from connectedness of the compact
+semialgebraic group $\mathcal U$ and its semialgebraic path connectivity.
+\end{proof}
+
+\begin{theorem}[Normal filtration]\label{thm:normal}
+For either sign,
+\[
+ b(1)=1,\qquad b(g^{-1})=b(g),\qquad
+ b(hgh^{-1})=b(g),\qquad b(gh)\ge\min\{b(g),b(h)\}. \tag{2}
+\]
+Consequently $H_a=\{g:b(g)\ge a\}$ is a normal subgroup of $G$ for every
+$a\in[0,1]$. Elements with the same normal closure have the same value.
+There are at most $\lfloor\log_2|G|\rfloor$ distinct values on
+$G\setminus\{1\}$. If $G$ is simple, all its nonidentity elements have
+the same bottleneck, separately for each sign.
+\end{theorem}
+\begin{proof}
+Multiplying a physical gate on either side by an exact gate multiplies its
+compression by a logical unitary, preserving all singular values. Apply
+adjoints to a path to obtain inverse invariance. Conjugate a path by an
+exact representative of $h$ to obtain conjugation invariance. Concatenate
+a path for $g$ with the left translate of a path for $h$ by the first exact
+endpoint. The two pieces retain their singular values, proving the product
+inequality. The constant path gives $b(1)=1$.
+
+The inequalities imply the subgroup and normality statements. Every element
+in the normal closure of $g$ is a finite product of conjugates of $g$ and
+$g^{-1}$, hence has value at least $b(g)$. Equality follows when two normal
+closures agree. Distinct nonidentity values give a strict chain of normal
+subgroups, with an artificial initial subgroup $\{1\}$ if necessary.
+Every strict inclusion multiplies order by at least two. Simplicity leaves
+only one nonidentity level.
+\end{proof}
+
+Thus one small-leakage gate propagates to its entire normal closure at the
+same leakage ceiling. The number of concatenated pieces does not degrade
+the ceiling. With a fixed action budget the pieces instead add their
+costs, and (2) need not hold at the same budget.
+
+\begin{theorem}[Ultrametric and a fixed-code gap]\label{thm:metric}
+The quantity $\delta_-(g,h)=1-b_-(g^{-1}h)$ is a bi-invariant ultrametric
+on $G$. The analogous $\delta_+$ is a bi-invariant pseudoultrametric.
+In particular, for a fixed code every nontrivial logical operation has a
+strictly positive unavoidable worst-input leakage barrier.
+\end{theorem}
+\begin{proof}
+Symmetry, conjugation invariance and the strong triangle inequality follow
+from (2). If $b_-(g)=1$, attainment gives a path entirely in $E$. Its
+projective logical image is a continuous path in the finite group $G$,
+so $g=1$. No corresponding implication follows from $s_+=1$.
+\end{proof}
+
+\textbf{An explicit distinction.}
+Consider the distance-two four-qubit code
+\[
+ |0_L\rangle=\frac{|0011\rangle+|1100\rangle}{\sqrt2},\qquad
+ |1_L\rangle=\frac{|0000\rangle+|1111\rangle}{\sqrt2}.
+\]
+Every one-site reduced state is maximally mixed and every one-site cross
+matrix element vanishes. The operator $Z_1Z_3$ distinguishes the two
+codewords, proving exact distance two. For
+$H=(\pi/4)\sum_{j=1}^4Z_j$,
+\[
+ V^*e^{-itH}V=\operatorname{diag}(1,\cos\pi t).
+\]
+The endpoint acts as logical $Z$, while $s_+(t)=1$ throughout. Hence
+$b_+(Z)=1$. This exhibits a nontrivial zero-distance class for $\delta_+$.
+
+\section{Logical sectors, spectators and equivalent codes}
+\begin{theorem}[Tensor composition]\label{thm:tensor}
+For two codes with a physical-site partition respecting their separate
+blocks, $G_{C_1\otimes C_2}=G_{C_1}\times G_{C_2}$ and
+\[
+ b^{C_1\otimes C_2}_\pm(g,h)=\min\{b^{C_1}_\pm(g),b^{C_2}_\pm(h)\}.
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Every permitted physical unitary factors as $U_1\otimes U_2$ and the
+compression factors as $A_1\otimes A_2$. If the tensor compression is
+unitary, all its singular values are one. Since both factors are
+contractions, each factor must be unitary. This proves the group claim.
+Along any path $s_\pm=s_{1,\pm}s_{2,\pm}\le s_{i,\pm}$, proving the
+upper bound. Run optimal paths sequentially while the other factor is
+exact to attain the lower bound.
+\end{proof}
+
+For $d=2^{a+1}-1$, $a\ge2$, take the one-logical-qubit pure Reed--Muller
+code of length $(d+1)^2/2-1$ from~\cite{limited}. The pure-code theorem
+gives $b_+(Z_R)\le e^{-(d-1)/64}$.
+The flexible construction in~\cite{costs}, with its parameter $M=d$,
+gives a one-logical-qubit code of exact distance $d$ on $17d(d-2)$ qubits
+with $b_-(Z_F)\ge(1-4/d)^2\ge1-8/d$.
+This choice is admissible since $d\equiv3\pmod4$.
+Their tensor product therefore encodes two qubits, has exact distance $d$
+and length $n=(35d^2-66d-1)/2=O(d^2)$, and satisfies
+\[
+ b_+(Z_R\otimes I)\le e^{-(d-1)/64},\qquad
+ b_-(I\otimes Z_F)\ge(1-4/d)^2.
+\]
+The targets have the same spectrum and order in the same code. Thus neither
+distance nor logical spectrum is sufficient to classify individual gates.
+
+Appending a fixed pure spectator state is the rank-one case of (3). It
+preserves all logical bottlenecks and the logical group. A nontrivial
+single-site pure spectator destroys purity in the original sense.
+A criterion based on marginal nonuniformity
+must therefore account for spectators.
+
+If two codes are related by a fixed product unitary $R$, conjugation
+$U(t)\mapsto RU(t)R^*$ preserves both profiles and identifies their logical
+groups. These filtrations are invariants of the local-unitary orbit with
+the physical partition fixed. Enlarging the permitted sites can raise
+$b_\pm$, so the partition is part of the classification data.
+
+\section{The conductor determines possible MDS--CSS strata}
+Rudd's exact-group theorem~\cite{mds} concerns a linear
+$[2m,m,m+1]_q$ MDS code over an odd prime field, with $m\ge2$, and its
+$[[2m-1,1,m]]_q$ encoder. For fixed-coordinate transversality, the nullity
+\[
+ \dim\operatorname{Cond}(C,C^\perp)=\dim(C^{\star2})^\perp\in\{0,1\}
+\]
+selects respectively the groups
+$G_0=\F_q^2\rtimes T$ and $G_1=\F_q^2\rtimes\mathrm{SL}_2(q)$, where
+$T=\{\operatorname{diag}(a,a^{-1}):a\in\F_q^\times\}$.
+We apply this imported group identification; the following deductions
+hold for any code with the indicated exact projective group. Assume $q\ge5$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}[Full symplectic branch]\label{thm:full}
+Write $W=\F_q^2$. The only normal subgroups of $G_1$ are
+\[
+ \{1\},\quad W,\quad W\rtimes\{\pm I\},\quad G_1.
+\]
+For either survival convention there are numbers
+$\beta_W\ge\beta_{-I}\ge\beta_{\rm rest}$ such that every nonidentity
+logical gate has the value in this table.
+\begin{center}
+\begin{tabular}{ll}
+Logical gate $(v,A)$ & Optimal bottleneck\\\hline
+$A=I$, $v\ne0$ & $\beta_W$\\
+$A=-I$ & $\beta_{-I}$\\
+$A\notin\{I,-I\}$ & $\beta_{\rm rest}$
+\end{tabular}
+\end{center}
+Values may coincide. In particular all nonzero logical Paulis have exactly
+the same bottleneck, even across different conjugacy classes of other gates.
+\end{theorem}
+\begin{proof}
+Let $N\lhd G_1$. The natural $W$-module is irreducible, so $N\cap W$
+is zero or $W$. If it is zero, $[N,W]=1$ and faithfulness gives
+$N\subseteq C_{G_1}(W)=W$, whence $N=1$. Otherwise $N$ is the preimage
+of a normal subgroup of $\mathrm{SL}_2(q)$. For $q>3$ this group is perfect,
+its center is $\{\pm I\}$, and its quotient by the center is simple.
+These facts leave only $1,\{\pm I\},\mathrm{SL}_2(q)$~\cite{sl2}.
+The normal closures of the three displayed strata are precisely the last
+three groups in the chain. Apply Theorem~\ref{thm:normal}.
+\end{proof}
+
+\begin{theorem}[Split-torus branch]\label{thm:torus}
+Let $X=\F_q(1,0)$ and $Y=\F_q(0,1)$. The normal subgroups of $G_0$ are
+$1,X,Y,W$ and $W\rtimes D$ for subgroups $D\le T$.
+For either sign, all nonzero translations on $X$ have one value $\beta_X$,
+all on $Y$ have one value $\beta_Y$, and a translation with both
+coordinates nonzero has value $\min(\beta_X,\beta_Y)$.
+
+For an element $(v,a)$ with $a\ne1$, its value depends only on the order
+$r$ of $a$ in the cyclic group $\F_q^\times$. Write
+$q-1=\prod_p p^{e_p}$. There are nonincreasing lists
+\[
+ \beta_{p,1}\ge\cdots\ge\beta_{p,e_p},\qquad
+ \beta_{p,j}\le\min(\beta_X,\beta_Y),
+\]
+with value $\min_{p\mid r}\beta_{p,v_p(r)}$ for $(v,a)$.
+There are at most $2+\sum_p e_p$ nonidentity levels.
+\end{theorem}
+\begin{proof}
+Since $q$ is prime, additive subgroups of $W$ are $\F_q$-subspaces.
+Choose $a$ with $a^2\ne1$. Its two distinct eigenvalues show that the
+$T$-invariant subspaces are $0,X,Y,W$. If a normal subgroup has an
+element projecting to $a\ne1$, its commutators with $W$ contain
+$(\operatorname{diag}(a,a^{-1})-I)W=W$. It is therefore the full preimage
+of a subgroup of $T$. This proves the normal-subgroup list.
+
+A nonzero axis vector normally generates its axis. A vector with two
+nonzero coordinates normally generates $W$. The product inequality and
+normal-closure monotonicity give the translation values. A gate $(v,a)$
+with $a\ne1$ normally generates $W\rtimes\langle a\rangle$. In a cyclic
+group, the subgroup generated by elements of orders $r_1,r_2$ has order
+$\operatorname{lcm}(r_1,r_2)$. The value on that subgroup's generators is
+the minimum of the two values. Decompose into prime-power subgroups to
+obtain the formula and the bound on the number of levels.
+\end{proof}
+
+The conductor-one branch forces equality of the two Pauli-axis costs. The
+conductor-zero branch permits anisotropy. This is a classification of the
+possible hierarchy, conditional on the imported exact-group theorem.
+It neither proves that every abstract assignment of levels is realized
+by a quantum code nor calculates the values of the $\beta$'s.
+
+\section{An exact algebraic decision procedure}
+The filtration is defined through paths. For algebraic input data it can
+also be obtained from explicit polynomial equations and inequalities,
+without an oracle for those paths. The methods in this section are
+standard tools of real algebraic geometry~\cite{bpr}; the resulting
+algorithm is not claimed to be efficient.
+
+\begin{theorem}[Effective finite classification]\label{thm:algorithm}
+Suppose the entries of $V$ are algebraic complex numbers. There is an exact
+algorithm computing the finite group $G$, the numbers $b_\pm(g)$ as real
+algebraic numbers, and the two normal filtrations. An optimal semialgebraic
+path can be obtained for any specified $g$.
+\end{theorem}
+\begin{proof}
+Write each local matrix in real and imaginary coordinates. Its unitarity
+conditions are real polynomial equations. Entries of $A=V^*T(u)V$ and
+$B=A^*A$ are polynomials on this compact algebraic set. The two superlevel
+conditions admit explicit polynomial descriptions:
+\[
+ s_-\ge a\ \Longleftrightarrow\ B-aI\succeq0,
+ \qquad
+ s_+\ge a\ \Longleftrightarrow\ aI-B\text{ is not positive definite}.
+\]
+The first condition uses all nonnegative principal minors of $B-aI$.
+By Sylvester's criterion the second is the disjunction that at least one
+leading principal minor of $aI-B$ is nonpositive.
+
+For an algebraic unitary representative $W_g$, introduce a complex scalar
+$z$ and impose $A=zW_g$, $|z|^2=1$. A unitary compression implies
+$(I-P)T(u)V=0$, so these equations describe exactly $E_g$ after eliminating
+$z$. Thus the family $K_a$ with its marked identity point and endpoint
+fiber is semialgebraic over the real algebraic numbers.
+
+Effective semialgebraic trivialization, compatible with those marked
+subsets, divides $[0,1]$ into finitely many points and intervals on which
+the connectivity answer is constant. Roadmap algorithms decide whether
+the component containing identity meets $E_g$ in each case. The feasible
+parameters form $[0,b_\pm(g)]$ by monotonicity and Lemma~\ref{lem:attain}.
+Its endpoint is algebraic and computable. A roadmap at that endpoint
+supplies the optimizing path.
+
+To compute $G$ initially, find the connected components of $E$ and sample
+an algebraic point in each. The logical action is projectively constant
+on each component. Merge samples with the same projective compression;
+distinct physical components can have the same logical action. Multiply
+representatives and compare compressions to obtain the finite group table.
+This supplies algebraic representatives $W_g$ for the preceding procedure.
+\end{proof}
+
+The algorithm is finite even when the code has no purity or sparse-check
+hypothesis. Its ambient description may be exponentially large in the
+number of physical sites. This decides individual algebraic instances;
+it does not explain which families have exponentially small bottlenecks.
+Normal closures can reduce the number of required connectivity problems.
+For example, Theorem~\ref{thm:full} reduces the full MDS branch to at most
+three such problems for each survival convention.
+
+\section{Which quantitative information the group omits}
+For diagonal product controls, an exact expression exhibits the weights
+needed beyond the endpoint group. In a product basis write
+$D(\theta)|x\rangle=e^{i\phi_x(\theta)}|x\rangle$, where $\phi_x$ is a sum
+of local phases. The average survival and leakage are
+\[
+ s_{\rm av}(D)=\frac1K\tr(PD^*PD),\qquad
+ 1-s_{\rm av}(D)=\frac1{2K}\sum_{x,y}|P_{xy}|^2
+ |e^{i\phi_x}-e^{i\phi_y}|^2. \tag{4}
+\]
+This follows by expanding the trace and using
+$\sum_{x,y}|P_{xy}|^2=\tr(P^2)=K$.
+Consequently $D$ is exact precisely when its phases agree on every pair
+with $P_{xy}\ne0$. It acts as a scalar on the code precisely when the
+phases agree on all basis positions with $P_{xx}>0$.
+
+Thus the exact diagonal group uses the support relations of the projector,
+while the average leakage along a path uses their squared magnitudes.
+This is consistent with the lattice description of exact diagonal actions
+in Ehara--Haruna~\cite{eh}. The support information by itself does not
+specify the expression in (4).
+
+Average survival must not be silently substituted for either extreme.
+For logical dimension $K$,
+\[
+ s_-\le s_{\rm av}\le s_+,\qquad
+ s_+\le\min\{1,Ks_{\rm av}\},\qquad
+ s_-\ge\max\{0,Ks_{\rm av}-(K-1)\}.
+\]
+These follow from the $K$ eigenvalues of $A^*A$ in $[0,1]$.
+An average bound transfers to best-input survival with a factor $K$,
+which may be significant in an asymptotic family.
+
+\section{What the classification resolves}
+The normal filtration and tensor rule explain how rigidity propagates
+between logical gates, how a single code can have several regimes, and
+why a criterion must respect the physical partition and inert spectators.
+The MDS--CSS specialization turns the conductor into a restriction on
+possible leakage strata, in addition to its established role in classifying
+exact groups. Algebraic connectivity gives a complete finite decision
+procedure once all code data are specified.
+
+A family-level replacement for the path optimization remains open here.
+In particular, this paper does not derive the numerical levels from
+check expansion, low-order marginals, or conductor dimension. The pure-code
+and LDPC theorems~\cite{limited,ldpc} supply strong quantitative bounds
+under different hypotheses. The normal filtration organizes those bounds
+and propagates them, while (3) prevents their collapse into one universal
+code-only rigidity parameter.
+
+Recent work on approximate Eastin--Knill bounds~\cite{alexander} treats
+approximate correction with continuous exact symmetry, a different
+relaxation from exact correction with paths leaving the code. Wang's
+local-unitary equivalence algorithms~\cite{wang} can identify stabilizer
+code orbits, on which these profiles agree; they do not themselves compute
+survival thresholds. Neither result supplies the missing uniform
+quantitative criterion. The relevant portfolio connections examined here
+are the AME rigidity~\cite{ame}, MDS--CSS group~\cite{mds}, pure-code~\cite{limited}
+and LDPC~\cite{ldpc} results. No claim is made to have surveyed every
+manuscript in the portfolio or every recent mathematical development.
+
+\paragraph{Verification and provenance.}
+Separate AI red-team reviews checked attainment, the polynomial description,
+the group identities, the two MDS branches and the distinction between the
+two input quantifiers. They found the need for a pseudoultrametric in the
+best-input case and for unrestricted control action. The included script
+checks finite-group normal closures and the four-qubit example. It does
+not implement general semialgebraic connectivity. The preceding
+leakage-cost construction~\cite{costs} is an internally reviewed manuscript,
+not an externally verified input. No external peer review, exhaustive
+priority claim or formal proof certification is implied. Authorship is
+left unassigned.
+
+\begin{thebibliography}{12}
+\bibitem{ek} B. Eastin and E. Knill.
+\href{https://arxiv.org/abs/0811.4262}{Restrictions on transversal encoded quantum gate sets} (2009).
+\bibitem{limited} T. Rudd.
+\href{https://github.com/tavisrudd/limited-independence-leakage}{Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes} (2026).
+\bibitem{ldpc} T. Rudd.
+\href{https://github.com/tavisrudd/transversal-survival}{Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes} (2026).
+\bibitem{costs} \emph{Sharp leakage costs for local logical gates}.
+Companion research manuscript developed in this conversation (December 2026).
+Authorship unassigned. Included in the accompanying archive.
+\bibitem{mds} T. Rudd.
+\href{https://github.com/tavisrudd/mds-css-transversal-groups}{Exact Transversal Logical Groups of Quantum MDS--CSS Codes} (2026).
+\bibitem{sl2} H. Behravesh.
+\href{https://doi.org/10.1017/S0017089599000567}{Quasi-permutation representations of SL(2,q) and PSL(2,q)}.
+Glasgow Mathematical Journal 41, 393--408 (1999), Lemma 3.2.
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy.
+\href{https://doi.org/10.1007/3-540-33099-2}{Algorithms in Real Algebraic Geometry}.
+Second edition, Springer (2006).
+\bibitem{eh} K. Ehara and J. Haruna.
+\href{https://arxiv.org/abs/2612.16341}{Structure theorem and angle bound for transversal gates of quantum codes} (2026).
+\bibitem{alexander} R. Alexander.
+\href{https://doi.org/10.1038/s41534-025-01156-0}{A new approximate Eastin--Knill theorem}.
+npj Quantum Information 12, 15 (2026).
+\bibitem{wang} M. Wang.
+\href{https://arxiv.org/abs/2612.11944}{Local-unitary equivalence and CSS representatives of stabilizer codes} (2026).
+\bibitem{ame} T. Rudd.
+\href{https://github.com/tavisrudd/ame-lu}{Robust Local-Unitary Rigidity of Stabilizer AME States} (2026).
+\end{thebibliography}
+\end{document}

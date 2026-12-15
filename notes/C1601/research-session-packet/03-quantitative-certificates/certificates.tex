@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Quantitative leakage certificates from low-order correlations}\\[6pt]
+{\large Fourth moments, biased marginals and phase winding}\\[5pt]
+{\small Research manuscript developed in this conversation. Internally red-teamed.}
+\end{center}
+\begin{abstract}
+We give three quantitative tools beyond the normal-subgroup organization
+of transversal survival barriers. Covariance and fourth-moment bounds
+force simultaneous leakage for every encoded input, with spectral and
+sum-of-squares certificates depending only on reduced states on at most
+four sites. This gives uniform barriers for repeated concatenation and
+for codes with bounded four-site correlation incidence. The
+limited-independence barrier also extends to arbitrary product reference
+marginals. Local filtering produces non-stabilizer codes of exact reduced
+distance with exponential barriers. Finally, diagonal paths admit a
+static winding certificate from a weighted projector matrix, sharp for
+average leakage in a four-qubit example. These are sufficient criteria,
+not a necessary-and-sufficient asymptotic classification.
+\end{abstract}
+
+\section{A fourth-moment invariant}
+Let $V:\C^K\to\bigotimes_{j=1}^n\C^{q_j}$ be an isometry, $P=VV^*$,
+and $\rho=P/K$, with one-site marginals $\rho_j$. A product path is a
+continuous family $U(t)=\bigotimes_jU_j(t)$, starting at identity and
+ending at an exact gate with nonscalar logical action. There is no
+intermediate recovery and no restriction on length or control action.
+For a unit logical vector $x$, put
+\[
+ \ell_x(U)=\norm{(I-P)UVx}^2,\qquad
+ s_+(U)=\norm{V^*UV}^2=1-\min_x\ell_x(U).
+\]
+A bound on $s_+$ concerns every input at the same instant.
+
+Assume the code detects every operator on at most four sites and every
+$\rho_j$ has full rank. For local Hermitian operators centered by
+$\tr(\rho_jH_j)=0$, define
+\[
+ H=\sum_jH_j,\quad Q(H)=\sum_j\tr(\rho_jH_j^2),\quad
+ \lambda=\inf_{Q>0}\frac{\tr(\rho H^2)}{Q},\quad
+ \beta=\sup_{Q>0}\frac{\tr(\rho H^4)}{Q^2}. \tag{1}
+\]
+Full rank makes $Q$ positive definite on this finite-dimensional centered
+operator space, so $\beta<\infty$. We require $\lambda>0$.
+
+\begin{theorem}[Fourth-moment barrier]\label{thm:moment}
+Every such path contains a time $t_*$ such that, for every unit input,
+\[
+ \ell_x(U(t_*))\ge\frac{9\lambda^2}{4\pi^4\beta}.
+ \tag{2}
+\]
+Equivalently, $\min_t s_+(U(t))\le1-9\lambda^2/(4\pi^4\beta)$.
+\end{theorem}
+\begin{proof}
+Write $m_r=\tr(\rho H^r)$. Detection gives
+$V^*HV=0$, $V^*H^2V=m_2I$ and $V^*H^4V=m_4I$.
+The scalar inequality $|e^{iu}-1-iu|\le u^2/2$ gives
+$\norm{(e^{iH}-I-iH)Vx}\le\sqrt{m_4}/2$ by functional calculus.
+Since $HVx$ is perpendicular to the code and has norm $\sqrt{m_2}$,
+\[
+ \norm{(I-P)e^{iH}Vx}\ge
+ \left(\sqrt{m_2}-\tfrac12\sqrt{m_4}\right)_+. \tag{3}
+\]
+
+For a product unitary define the continuous defect
+$v(U)=\sum_j(1-|\tr(\rho_jU_j)|^2)$.
+The phase-logarithm lemma in~\cite[section ``Choosing the logarithms'']{limited}
+gives a real argument $\Theta$ of any unit-circle random variable $Y$
+with $\operatorname{Var}\Theta\le(\pi^2/3)(1-|\mathbb EY|^2)$.
+Apply it to eigenvalues of each $U_j$ weighted by the diagonal of $\rho_j$
+in that eigenbasis, then center the local logarithms. They exponentiate
+to $U_j$ up to phases and satisfy
+\[
+ v\le Q(H)\le c_0v,\qquad c_0=\pi^2/3.
+\]
+The lower inequality follows from $1-\cos(a-b)\le(a-b)^2/2$ with
+independent copies of each argument. Thus (1) and (3) imply
+\[
+ \norm{(I-P)UVx}\ge
+ \left(\sqrt{\lambda v}-\tfrac12c_0\sqrt\beta\,v\right)_+.
+ \tag{4}
+\]
+Logarithms are chosen separately at each unitary; continuity of their
+selection is unnecessary.
+
+Set $v_* =\lambda/(\beta c_0^2)$. The right side is positive for
+$0<v\le v_*$. An exact endpoint cannot have defect in this interval.
+At defect zero each local factor is scalar on $\operatorname{supp}\rho_j$;
+the code lies in the tensor product of these supports, so its logical
+action is scalar. Hence the nontrivial endpoint has $v>v_*$. Continuity
+forces a crossing of $v_*$, where squaring (4) gives (2).
+\end{proof}
+
+If one path has $\max_{t,x}\ell_x(U(t))\le\varepsilon$, necessarily
+\[
+ \frac{\beta}{\lambda^2}\ge\frac9{4\pi^4\varepsilon}. \tag{5}
+\]
+Vanishing peak leakage therefore requires an unbounded fourth-moment-to-
+covariance ratio, or failure of $\lambda>0$. This is a one-way implication:
+a large ratio does not construct a flexible path.
+
+Rank deficiency makes this particular $\beta$ infinite. If $a$ is a unit
+vector in the support of $\rho_j$ and $b$ is in its kernel, the centered
+operator $H_t=|a\rangle\langle b|+|b\rangle\langle a|+t|b\rangle\langle b|$
+has fixed positive second moment and unbounded fourth moment. Pure
+single-site spectators can be removed by the tensor rule
+of~\cite{classification}. The product-marginal theorem below has no
+full-rank requirement.
+
+\subsection{Certificates from four-site data}
+All quantities in (1) depend only on reduced states on at most four sites.
+Choose real coordinates for centered local Hermitians and whiten $Q$,
+so $Q(z)=\sum_a z_a^2$. Then $m_2=z^TCz$ and $\lambda$ is the smallest
+eigenvalue of the real symmetric covariance matrix $C$. The fourth moment
+is a quartic polynomial $F(z)$. A certified lower bound
+$\underline\lambda>0$ and a sum-of-squares identity
+\[
+ B\left(\sum_a z_a^2\right)^2-F(z)=\sum_r p_r(z)^2 \tag{6}
+\]
+with quadratic $p_r$ certify leakage $9\underline\lambda^2/(4\pi^4B)$.
+A Gram representation of (6) is a semidefinite feasibility problem.
+Numerical feasibility alone is not a proof certificate, and this
+relaxation need not attain $\beta$. The calculation avoids path search.
+
+\begin{corollary}[Bounded four-site correlation incidence]
+For a two-uniform qubit code detecting four-site errors, let $\Delta_4$
+be the maximum vertex degree of the hypergraph whose edges are four-site
+sets with a nonzero full four-site Pauli correlation tensor. Then
+\[
+ \lambda=1,\qquad \beta\le\max\{3,1+6\Delta_4\}.
+\]
+Bounded $\Delta_4$ therefore gives a uniform barrier by (2), regardless
+of the weights of higher-order checks.
+\end{corollary}
+\begin{proof}
+Write $H_j=h_j\cdot\sigma$, $a_j=|h_j|$, so $Q=\sum_ja_j^2$.
+Two-uniformity makes all cross terms in $m_2$ vanish. Since
+$H_j^2=a_j^2I$, the quartic expansion is
+\[
+ m_4=3Q^2-2\sum_ja_j^4+
+ 24\sum_{|S|=4}\tr\left(\rho\prod_{j\in S}H_j\right).
+\]
+Each surviving correlation has modulus at most $\prod_{j\in S}a_j$.
+Apply $4\prod_{j\in S}a_j\le\sum_{j\in S}a_j^4$, count incidence,
+and use $\sum_ja_j^4\le Q^2$ when the remaining coefficient is positive.
+\end{proof}
+
+\begin{corollary}[Repeated concatenation]\label{cor:concat}
+Let a fixed pure qubit stabilizer code encode one qubit, have length $b$
+and exact distance $\delta\ge3$. Every $r$-fold concatenation, $r\ge2$,
+has $\lambda=1$, $\beta\le b$, and common all-input leakage at least
+$9/(4\pi^4b)$ along every nontrivial exact transversal logical path.
+\end{corollary}
+\begin{proof}
+The concatenation has distance at least $\delta^r$. Any stabilizer not generated
+by lowest-block stabilizers has at least $\delta$ nontrivial lowest-block
+logical Paulis, each of physical weight at least $\delta$. Its weight is
+therefore at least $\delta^2>4$. The four-site reduced states thus agree
+with those of the product of the lowest-block maximally mixed code states.
+There are no weight-one or weight-two stabilizers, so $\lambda=1$.
+
+For a bottom block $B$, put $Q_B=\sum_{j\in B}\norm{H_j}^2$.
+Then $\mathbb EH_B=0$, $\mathbb EH_B^2=Q_B$, and
+$\norm{H_B}^2\le bQ_B$. Hence $\mathbb EH_B^4\le bQ_B^2$.
+The product moment expansion gives
+\[
+ m_4\le b\sum_BQ_B^2+6\sum_{B<C}Q_BQ_C\le bQ^2,
+\]
+using $b\ge3$. Apply (2).
+\end{proof}
+This bound has an explicit sum-of-squares certificate. Within each block,
+the local terms commute and $H_j^2=\norm{H_j}^2I$, so
+\[
+ bQ_B^2-\mathbb EH_B^4
+ =\sum_{j<k\in B}\mathbb E\left[\bigl(H_B(H_j-H_k)\bigr)^2\right].
+\]
+Each summand is a sum of squared real and imaginary quadratic amplitudes.
+Combining blocks adds $(2b-6)\sum_{B<C}Q_BQ_C$, also a sum of squares.
+No numerical semidefinite solver is needed for this family certificate.
+For the five-qubit perfect code this gives $n=5^r$, distance $3^r$,
+and leakage at least $9/(20\pi^4)>0.0046$, uniformly in depth.
+It is a nonpure growing-distance family, since weight-four bottom-block
+stabilizers persist. The estimate is constant, not exponential.
+
+\Needspace{8\baselineskip}
+\section{Exponential rigidity with biased product marginals}
+Suppose for every $|S|\le k$ and every operator $B_S$,
+\[
+ V^*B_SV=\tr\left[\left(\bigotimes_{j\in S}\rho_j\right)B_S\right]I.
+ \tag{7}
+\]
+Local density matrices may be biased or rank deficient. This assumption
+is independence of small reductions, without maximal mixing.
+
+\begin{theorem}[Product reference states]\label{thm:product}
+If (7) holds with $k\ge4$, every product path between projectively
+distinct exact logical gates has a common time when every input has
+survival at most
+\[
+ e^{-k_e/64},\qquad k_e=2\lfloor k/2\rfloor. \tag{8}
+\]
+For $k\ge30$, the bound $e^{-k_e/7}$ from~\cite{limited} applies.
+\end{theorem}
+\begin{proof}
+Put $a_j=\tr(\rho_jU_j)$, $a=\prod_ja_j$, $v=\sum_j(1-|a_j|^2)$,
+and $h=\lfloor k/2\rfloor$. Use independent eigenbasis indices of $U_j$
+with probabilities $p_{j,b}=\langle b|\rho_j|b\rangle$.
+Map a low-support function $f$ and logical vector $x$ by
+$J(f\otimes x)=f_{\rm diag}Vx$. Equation (7) implies
+\[
+ V^*f_{\rm diag}^*g_{\rm diag}V=\mathbb E(\overline f g)I
+\]
+when each elementary term uses at most $h$ coordinates. Hence $J$ is
+isometric on those levels. Null reference vectors map to zero, handling
+zero probabilities. The low-level comparison lemma of~\cite{limited}
+then gives, with its original constant,
+\[
+ \norm{V^*UV-aI}\le2(\pi^2v/3)^h\frac{h!}{(2h)!}. \tag{9}
+\]
+No commutation between $\rho_j$ and $U_j$ is needed.
+
+Thus $\sqrt{s_+(U)}\le B_h(v)$, where
+$B_h(v)=e^{-v/2}+2(\pi^2v/3)^hh!/(2h)!$.
+The estimates in~\cite{limited} give
+$B_h(k_e/30)<e^{-k_e/128}<1$. Convexity and $B_h(0)=1$ imply
+strict contraction for $0<v\le k_e/30$. A nontrivial logical endpoint
+has $v>0$ by the support argument above, so exactness places it beyond
+this interval. Continuity proves (8). For the large-$k$ bound, use
+$v=k_e/6$. For arbitrary exact endpoints, multiply the path by the
+inverse of its first endpoint.
+\end{proof}
+
+\begin{lemma}[Local filtering]\label{lem:filter}
+Let $k\ge1$. Start with a $(k+r)$-uniform code $V_0$. Apply nonzero positive filters
+$F_j$ on a set $R$ of $r$ sites. Then
+\[
+ V'=\frac{(\bigotimes_{j\in R}F_j)V_0}
+ {\sqrt{\prod_{j\in R}\tr(F_j^2)/q_j}}
+\]
+is an isometry satisfying (7), with $\rho_j=F_j^2/\tr(F_j^2)$ on $R$
+and $\rho_j=I/q_j$ elsewhere. Exact product gates commuting with the
+filters retain their logical action.
+\end{lemma}
+\begin{proof}
+For $|S|\le k$, the operator $F B_SF$ is supported on $S\cup R$,
+containing at most $k+r$ sites. Original uniformity evaluates its
+compression by normalized trace. Factor this trace over filtered sites
+outside $S$ to obtain (7); $B_S=I$ gives normalization. Commutation
+transfers the endpoint intertwining equation.
+\end{proof}
+
+\begin{corollary}[Non-stabilizer codes of exact reduced distance]
+Start with a pure qubit stabilizer code of distance $d$. Choose a
+minimum-weight logical Pauli $Q=\bigotimes_{j\in W}Q_j$, $|W|=d$,
+and filter $r$ of its sites by
+$F_j=(I+t_jQ_j)^{1/2}$, $0<|t_j|<1$.
+For $1\le r\le d-2$, the new code has exact distance $d'=d-r$ and retains
+logical $Q$ transversally. It is not locally-unitarily equivalent to any
+stabilizer code. If $d'\ge5$, (8) holds with $k=d'-1$.
+\end{corollary}
+\begin{proof}
+The filtering lemma detects weights below $d-r$.
+For $B=\prod_{j\in W\setminus R}Q_j$, expansion of $F^2B$ has one term
+of weight $d$; every other nonidentity term has weight below $d$ and zero
+compression by purity. The normalization here is one, so
+\[
+ V'^*BV'=\left(\prod_{j\in R}t_j\right)Q_L.
+\]
+This is nonscalar, proving exact distance. The original $Q$ commutes with
+the filters. A filtered site's marginal has eigenvalues $(1\pm t_j)/2$,
+both positive and unequal. One-qubit marginals of stabilizer codes are
+maximally mixed or pure. Local unitaries preserve these spectra.
+\end{proof}
+
+\section{A spectral certificate for diagonal paths}
+Assume only single-site error detection, but require every local factor
+along the path to be diagonal in one fixed product basis. Let $f(x)$
+concatenate the one-hot vectors of the symbols of a basis string $x$,
+and write $D(\theta)|x\rangle=e^{if(x)^T\theta}|x\rangle$.
+For unordered pairs $e=(x,y)$, $x\ne y$, with $P_{xy}\ne0$, put
+\[
+ a_e=f(x)-f(y),\quad w_e=|P_{xy}|^2,\quad
+ L=\sum_e w_ea_ea_e^T,\quad R_{\max}=\max_e a_e^TL^+a_e. \tag{10}
+\]
+Assume this edge set is nonempty. The matrix $L$ is the weighted projector
+graph's Laplacian pulled back to local phase coordinates. Its resistance
+quantities need not equal those of the unrestricted graph; $L^+$ denotes
+the Moore--Penrose inverse.
+
+\begin{theorem}[Winding forces leakage]\label{thm:winding}
+Every such path to an exact nonscalar logical gate obeys
+\[
+ \max_t\ell_{\rm av}(D(t))\ge\frac4{K R_{\max}},\qquad
+ \ell_{\rm av}(D)=1-\frac1K\tr(PD^*PD). \tag{11}
+\]
+Peak worst-input leakage has the same lower bound. There is no
+simultaneous all-input claim here.
+\end{theorem}
+\begin{proof}
+Lift local phases continuously, starting at zero. The projector identity
+from~\cite{classification} is
+\[
+ \ell_{\rm av}(D(\theta))=\frac2K\sum_e w_e(1-\cos(a_e^T\theta)).
+ \tag{12}
+\]
+Exactness at the endpoint implies $a_e^T\theta(1)\in2\pi\mathbb Z$.
+If every integer were zero, the local diagonal Hamiltonian with entries
+$f(x)^T\theta(1)$ would commute with $P$. Detection makes its restriction
+scalar, so its exponential would have scalar logical action. Therefore
+some edge has nonzero winding.
+
+At the first time $\max_e|a_e^T\theta|=\pi$, all arguments lie in
+$[-\pi,\pi]$. The inequality $1-\cos u\ge2u^2/\pi^2$ gives
+$\ell_{\rm av}\ge4\theta^TL\theta/(K\pi^2)$.
+For an edge attaining $\pi$, $a_e$ lies in the range of $L$.
+Generalized Cauchy--Schwarz yields
+$\theta^TL\theta\ge\pi^2/(a_e^TL^+a_e)$, proving (11).
+\end{proof}
+
+Single-site detection already gives
+\[
+ L/K=\operatorname{Cov}_{\rho}(f), \tag{13}
+\]
+since $\theta^TL\theta=\tr(PH^2)-\tr(PHPH)=K\operatorname{Var}_\rho(H)$.
+The covariance uses two-site reductions; the edge list additionally needs
+projector support. A coarser bound follows from $\norm{a_e}^2\le2n$:
+\[
+ \max_t\ell_{\rm av}(D(t))\ge
+ \frac{2\lambda_{\min}^+(\operatorname{Cov}_{\rho}(f))}{n}. \tag{14}
+\]
+Diagonalizing an endpoint does not extend this statement to arbitrary
+product paths. The fixed basis is essential.
+
+\textbf{Sharp average example.}
+For the four-qubit code with
+$|0_L\rangle=(|0011\rangle+|1100\rangle)/\sqrt2$ and
+$|1_L\rangle=(|0000\rangle+|1111\rangle)/\sqrt2$,
+there are two projector edges of weight $1/4$, with orthogonal feature
+differences. Each resistance is $4$, so (11) gives $1/2$.
+The path generated by $(\pi/4)\sum_jZ_j$ compresses to
+$\operatorname{diag}(1,\cos\pi t)$ and has average leakage
+$\sin^2(\pi t)/2$, attaining the bound. Best-input leakage is zero on
+that path, so the input quantifier cannot be strengthened.
+
+\section{Scope}
+These tools give numerical constraints on the earlier normal-subgroup
+filtrations. The fourth-moment ratio supplies a necessary degeneration
+for vanishing peak leakage and sufficient structural criteria for rigidity.
+Product reference states yield exponential bounds for biased, non-stabilizer
+encodings. Winding supplies a static certificate for diagonal controls.
+
+None is a full classification: a large moment ratio need not imply
+flexibility, the sum-of-squares relaxation may be conservative, and the
+winding theorem restricts the control class. No priority claim or
+foundational-tier designation is made. Separate AI red-team reviews
+checked the arguments. This is not external peer review or formal proof
+certification. The included checks test examples and identities, not
+arbitrary codes. Authorship is left unassigned.
+
+\begin{thebibliography}{9}
+\bibitem{limited} T. Rudd.
+\href{https://github.com/tavisrudd/limited-independence-leakage}{Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes}.
+The low-level comparison, phase-logarithm lemma and crossing estimates
+are imported from this source.
+\bibitem{classification} \emph{Normal-subgroup filtrations of transversal leakage}.
+Companion manuscript developed in this conversation, included in the archive.
+\end{thebibliography}
+\end{document}

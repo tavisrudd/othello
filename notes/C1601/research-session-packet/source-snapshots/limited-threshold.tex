@@ -1,0 +1,193 @@
+\section{The distance threshold for product paths}\label{sec:threshold}
+
+\subsection{A common crossing for all logical inputs}
+
+Write \(k_e=2h\), where \(h=\lfloor k/2\rfloor\). Equation~\eqref{eq:phase}
+and the bound \(|a|=\prod_j|a_j|\le e^{-v/2}\) give
+\begin{equation}\label{eq:path-majorant}
+ \sqrt{s(U)}\le B_h(v)
+ := e^{-v/2}+2(\pi^2v/3)^h\frac{h!}{(2h)!}
+ \le e^{-v/2}+2\left(\frac{e\pi^2v}{6k_e}\right)^h.
+\end{equation}
+The last inequality follows from
+\(\log((2h)!/h!)\ge\int_h^{2h}\log x\,dx=h\log(4h/e)\).
+In particular, at any \(v_* > 0\) with \(B_h(v_*)<1\), convexity
+and \(B_h(0)=1\) give strict contraction for \(0<v\le v_*\).
+
+For the path in Theorem~\ref{thm:threshold}, set \(U(t)=T(0)^*T(t)\).
+Preservation of the code at \(T(0)\) gives
+\(A(U(t))=A(T(0))^*A(T(t))\), with \(A(T(0))\) unitary.
+Thus \(s(U(t))=s(T(t))\). The defect of a product gate is continuous
+in the gate itself. In fact, tracing out just site \(j\) with the
+normalized partial trace \(\operatorname{tr}_j\) gives
+\(\norm{\operatorname{tr}_j U}=|a_j|\). At \(t=0\) the defect is zero. At
+\(t=1\) it is positive, since a local unitary has normalized trace of
+modulus one only when it is scalar. The relative endpoint preserves the
+code and has survival one, so its defect exceeds \(v_*\). Continuity
+then gives a time with defect \(v_*\), at which \(s(T(t))\le B_h(v_*)^2\).
+This bound applies at the same time to every unit logical input.
+
+\paragraph{Distance five and above.}
+Take \(v_*=k_e/30\). For \(k_e=4\), the elementary bounds on the
+exponential give
+\[
+ B_2(2/15)=e^{-1/15}+\frac{2\pi^4}{6075}
+ <1-\frac1{32}\le e^{-1/32}.
+\]
+Here one can use \(e^{-x}\le 1-x+x^2/2\) and \(\pi<22/7\).
+For even \(k_e\ge6\), \(e\pi^2/180<3/20\) and
+\[
+ 2(3/20)^{k_e/2}e^{k_e/60}
+ < k_e(1/60-1/128)
+ \le e^{k_e(1/60-1/128)}-1 .
+\]
+The strict inequality holds at \(k_e=6\) using \(e^{1/10}<10/9\),
+and the left side decreases as \(k_e\) increases. Therefore
+\(B_h(k_e/30)<e^{-k_e/128}\), giving survival below \(e^{-k_e/64}\).
+
+\paragraph{Distance thirty-one and above.}
+For \(k_e\ge30\) take \(v_*=k_e/6\). Now \(e\pi^2/36<3/4\) and
+\[
+ 2(3/4)^{k_e/2}e^{k_e/12}
+ <k_e/84\le e^{k_e/84}-1 .
+\]
+At \(k_e=30\) the strict inequality uses \(e^{5/2}<13\), and the
+left side decreases thereafter. This gives survival below \(e^{-k_e/7}\).
+Using just thirty sites of uniformity also gives a bound independent
+of \(k_e\) in this range. At \(h=15\) and \(v_*=5\) the factorial
+expression yields
+\[
+ B_{15}(5)<\frac{50}{609}
+ +2\left(\frac{2420}{147}\right)^{15}\frac{15!}{30!}
+ <\frac{50}{609}+\frac7{400}<\frac1{10}.
+\]
+The first inequality uses \(\pi<22/7\) and the exponential series
+through degree ten, which gives \(e^{5/2}>609/50\).
+The resulting simultaneous survival bound is below \(1/100\).
+
+\subsection{A distance-four path with vanishing leakage}
+
+The construction puts most of the mass of each logical basis state
+on a single eigenvalue of a sum of local Pauli operators. A few other
+eigenvalues match the first three moments of independent signs.
+The two supports occupy different residue classes, which gives an
+exact logical \(Z\) at the end of the path.
+
+\begin{proposition}\label{prop:distance-four-path}
+There is a sequence of pure distance-four qubit codes encoding one
+qubit and continuous product paths from the identity to a logical
+\(Z\) up to phase, with the minimum survival over all times and unit
+logical inputs tending to one.
+\end{proposition}
+
+\begin{proof}
+Take an integer \(M\ge12\) divisible by four and set \(n=3M+1\).
+Define
+\[
+ r=1/M,\qquad b=(n+1)/M^2,\qquad D=r-(3n+1)/M^3 .
+\]
+For \(L=2,3\) let \(T_L\) have support \(\{-1,0,1,L\}\).
+With \(c=D/(L^3-L)\), set
+\[
+ p_L=c,\qquad
+ p_1=\frac{b-r-(L^2+L)c}{2},\qquad
+ p_{-1}=\frac{b+r-(L^2-L)c}{2},\qquad
+ p_0=1-p_L-p_1-p_{-1}.
+\]
+These are probabilities, since \(0<D<r\), \(b>3r\),
+\((L^2+L)c=D/(L-1)\le r\), and the nonzero mass
+\(b-(L^2-1)c\) is at most \(b<1\). The first three moments
+of \(T_L\) are \(-r,b,-r+D\). Consequently
+\(R_L=1+MT_L\) satisfies
+\[
+ \E R_L=\E R_L^3=0,\qquad \E R_L^2=n.
+\]
+Its fourth moment depends on \(L\) because
+\(\E(T_L^4-T_L^2)=LD\) and all lower moments agree.
+
+Choose uniformly among sign strings with the sampled sum, using \(R_2\)
+as the sum for the first law and \(-R_3\) for the second.
+These sums are odd and belong to \([-n,n]\). A specified pattern
+of \(s\) coordinates has conditional probability polynomial of
+degree at most \(s\) in the sum. Indeed, sampling without replacement
+uses falling factorials of the counts \((n+S)/2\) and \((n-S)/2\)
+when the sum is \(S\), with denominator the falling factorial of
+\(n\) of order \(s\). The first three moments of either sum law
+match those of a sum of \(n\) independent fair signs. The two laws
+are therefore three-wise uniform.
+
+Apply Lemma~\ref{lem:flags} with \(k=3\). For the resulting
+three-uniform qubit code, each diagonal operator on the first
+\(n\) qubits compresses to a diagonal matrix of the two law
+expectations, since diagonal products span these operators.
+In particular the diagonal expectations of
+\(S^4\), for \(S=\sum_{j=1}^n Z_j\) the sum of the Pauli
+\(Z\) operators on those qubits, differ. Each term of \(S^4\)
+acts on at most four qubits. Thus some weight-four term compresses
+to a nonscalar, giving exact pure distance four.
+
+Use the product path \(e^{i\theta S}\) for \(0\le\theta\le\pi/2\).
+In each diagonal entry of its compression a phase has mass at
+least \(1-b\), so the modulus is at least \(1-2b\).
+Every unit logical input therefore has survival at least
+\((1-2b)^2\) throughout the path, and \(b\to0\).
+The two supports lie in the classes \(1\) and \(-1\) modulo \(M\).
+As \(4\) divides \(M\), the endpoint phases are exactly \(i\) and
+\(-i\) on the two supports. The endpoint preserves the code and acts
+as \(iZ\).
+\end{proof}
+
+\subsection{The exponential order in distance}
+
+\begin{proposition}\label{prop:distance-exponential-order}
+For each \(d=2^{a+1}-1\) with \(a\ge2\), there is a pure
+distance-\(d\) qubit code with a product path from the identity
+to a full logical \(Z\) up to phase on which every unit logical
+input has minimum survival \(2^{1-d}\).
+\end{proposition}
+
+\begin{proof}
+Let \(E\) be the binary Reed--Muller code formed by evaluating all
+multilinear polynomials of degree at most \(a\) on
+\(\mathbb F_2^{2a+1}\). It is self-dual. Products of pairs of such
+polynomials have degree at most \(2a\) after reduction to multilinear
+form, and every monomial of that degree range has even evaluation
+weight. Thus \(E\subseteq E^\perp\), while binomial symmetry gives
+dimension half the length.
+The minimum weight is \(2^{a+1}\). In general a nonzero polynomial
+of degree at most \(r\le m\) on \(m\) binary variables has
+weight at least \(2^{m-r}\). The case \(r=m\) is immediate.
+For induction, write the polynomial as \(g+x_m q\).
+When \(q\ne0\), each position where \(q=1\) contributes one
+to the weight across the two slices, and \(\deg q\le r-1\).
+When \(q=0\), the slices agree and the weight doubles. The
+bound is attained by a monomial of degree \(r\).
+
+Let \(C\) be the shortening of \(E\) at zero, obtained by retaining
+words that are zero there and deleting that coordinate. Let \(D\)
+be the puncturing, obtained by deleting it from all words.
+Self-duality and dimensions give \(D=C^\perp\) with
+\(\dim D=\dim C+1\). The word given by
+\(\prod_{j=1}^a(1+x_j)\) punctures to a word \(w\in D\setminus C\)
+of weight \(d=2^{a+1}-1\), so the minimum distance of \(D\) is \(d\).
+
+Encode the two logical basis states as uniform superpositions over
+\(C\) and \(w+C\). Their union is \(D\), so a Pauli with a nonzero
+bit-flip pattern of weight below \(d\) has zero compression.
+For a nonidentity Pauli with only \(Z\) factors and weight below \(d\),
+its sign character sums to zero on either coset because its mask
+does not lie in \(C^\perp=D\). This proves \((d-1)\)-uniformity.
+The Pauli \(Z^w=\prod_{j\in\operatorname{supp}(w)} Z_j\)
+acts as logical \(Z\), since \(w\) is orthogonal to \(C\) and has
+odd weight. This gives exact distance \(d\).
+
+On the path \(\prod_{j\in\operatorname{supp}(w)}e^{i\theta Z_j}\),
+\(0\le\theta\le\pi/2\), all proper nonempty terms in the product
+expansion have zero compression. The compression is
+\(\cos^d\theta\,I+i^d\sin^d\theta\,Z\).
+The cross term vanishes in survival since \(d\) is odd. The
+survival is \(\cos^{2d}\theta+\sin^{2d}\theta\) for every unit
+logical input and attains its minimum \(2^{1-d}\) at \(\theta=\pi/4\).
+At \(\theta=\pi/2\) the product preserves the code and acts
+as \(i^dZ\).
+\end{proof}

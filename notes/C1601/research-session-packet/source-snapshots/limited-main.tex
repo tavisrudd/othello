@@ -1,0 +1,178 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ds}{\operatorname{dist}}
+\title{Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many coordinates must be independent to control the expectation of a product? We prove that for $k$-wise independent complex variables in the unit disk, the optimal power of the total variance in the factorization error is $\lfloor k/2\rfloor$. Matching examples on the unit circle give the sharp dependence on the variance and the independence order up to absolute constants inside the power. The proof bounds the cost of reaching a given number of active coordinates and returning to the constants. Its operator form gives a threshold for pure quantum codes. At distance five and above, every continuous path of product unitaries between projectively distinct exact physical gates reaches a common time when the probability of remaining in the code is exponentially small in the distance for every input. At distance four, a product path can implement a logical Pauli with arbitrarily little leakage on every input throughout.
+\end{abstract}
+
+\section{How much independence does a product need?}
+Let \(Y_1,\ldots,Y_n\) take values in the closed complex unit disk.
+Suppose that every set of at most \(k\) coordinates is independent.
+Write
+\[
+ v=\sum_j\Var Y_j,\qquad
+ \Var Y=\E|Y-\E Y|^2,\qquad
+ D(Y)=\left|\E\prod_jY_j-\prod_j\E Y_j\right|.
+\]
+The number of factors is unrestricted. At \(k=1\), take
+\(Y_j=e^{iX/n}\) with the same fair sign \(X\) at every site.
+Then \(v\to0\) but \(D(Y)\to1-\cos 1\).
+
+\begin{theorem}[Sharp product error]\label{thm:product}
+Let \(k\ge2\) and \(h=\lfloor k/2\rfloor\). There are absolute
+constants \(c,C>0\) such that for every \(0<v\le k\),
+\[
+      (cv/k)^h\ \le\ \sup_Y D(Y)\ \le\ (Cv/k)^h .
+\]
+The supremum is over all such families of total variance exactly
+\(v\). The lower bound holds already for unit phases with
+\((2h+1)\)-wise independence.
+\end{theorem}
+
+For example, the smallest independence order guaranteeing
+\(D(Y)=O_r(v^{r/2})\) as \(v\downarrow0\), uniformly in \(n\),
+is \(2\lceil r/2\rceil\) for every positive integer \(r\).
+The exponent and parameter scale are sharp. The constants inside
+the power need not be optimal.
+
+\paragraph{Why pairs?}
+On the independent product space, group functions by the number
+of coordinates carrying a mean-zero factor. Inner products through
+level \(h\) involve at most \(2h\) coordinates, so they are known
+exactly. Express each disk factor as the average of two exponentials.
+For each choice the product is the exponential of a sum of local
+terms, each of which can raise the level by at most one.
+For the expectation to detect any unknown part of the evolution,
+it must reach level \(h\) and return. Each passage costs \(h\)
+factors of the standard deviation. We control the return by running
+the adjoint evolution from the other end.
+
+\subsection{The operator version}
+Let \(V\) be an isometry from a finite-dimensional logical space into
+\(\mathcal H=\bigotimes_{j=1}^n\C^{q_j}\). Its range is
+\emph{\(k\)-uniform} if for every set \(S\) of at most \(k\) sites
+and every operator \(B\) on them,
+\[
+              V^* B V=\frac{\tr B}{\prod_{j\in S}q_j}\,I .
+\]
+We extend local operators by identities and take the displayed
+trace on \(S\). Equivalently every encoded unit vector has maximally
+mixed reductions on these sets, by polarization. A code of distance
+\(d\) detects all operators on fewer than \(d\) sites, meaning that
+their compressions are scalar, and some operator on \(d\) sites has
+nonscalar compression. The code is pure if it is \((d-1)\)-uniform.
+
+For a product unitary \(U=\bigotimes_j U_j\) put
+\[
+ A(U)=V^*UV,\quad a_j=\tr(U_j)/q_j,\quad
+ a=\prod_j a_j,\quad v=\sum_j(1-|a_j|^2).
+\]
+Here \(v\) is the total variance of the local eigenvalues under
+normalized counting measure. Norms of operators are operator norms.
+
+\begin{theorem}[Scalar compression]\label{thm:compression}
+For a \(k\)-uniform subspace, \(k\ge2\) and \(h=\lfloor k/2\rfloor\),
+\begin{equation}\label{eq:phase}
+              \norm{A(U)-aI}
+                 \le 2(\pi^2 v/3)^h\frac{h!}{(2h)!}.
+\end{equation}
+For every \(0<v\le k\) there are a two-dimensional \(k\)-uniform
+subspace of qubits and a product unitary of this defect for which
+\(\inf_{z\in\C}\norm{A(U)-zI}\ge(cv/k)^h\)
+with an absolute \(c>0\).
+\end{theorem}
+
+\subsection{A threshold for pure codes}
+A physical gate is exact if it preserves the code. For a logical
+unit vector \(x\), the probability of passing a test of the original
+code after applying \(U\) is \(\norm{A(U)x}^2\). Its complement is
+leakage. Write \(s(U)=\norm{A(U)}^2\) for the best survival over
+inputs. We test the path at one instant without earlier measurements
+or recovery.
+
+\begin{theorem}[Distance-five threshold]\label{thm:threshold}
+Suppose the code is \(k\)-uniform with \(k\ge4\).
+Let \(T:[0,1]\to U(\mathcal H)\) be a continuous path of product
+unitaries with exact endpoints and nonscalar \(T(0)^*T(1)\).
+Write \(k_e=2\lfloor k/2\rfloor\). Then
+\[
+ \min_t s(T(t))<e^{-k_e/64}.
+\]
+For \(k\ge30\) this minimum is below both \(1/100\) and
+\(e^{-k_e/7}\). In particular one may take \(k=d-1\) for a pure
+code of distance \(d\ge5\).
+Conversely, there is a family of pure distance-four qubit codes
+with product paths from the identity to a logical \(Z\) up to phase
+on which the maximum leakage over all times and all inputs tends
+to zero.
+\end{theorem}
+
+The same instant works for all inputs in the upper bound, even
+when the two physical gates induce the same logical action. The
+threshold reflects the first exponent \(h\) for which the error
+in~\eqref{eq:phase} is smaller than linear in the defect near zero.
+The distance-four construction shows that this distinction survives
+the requirement of an exact gate at the end of the path.
+
+\subsection{Relation to earlier bounds}
+Gopalan, Kane and Meka~\cite[Lemma~4.1 and (3)]{gkm} bound the error
+of products in the complex disk under limited independence.
+Gopalan and Yehudayoff~\cite[Theorem~4.1]{gy} give a real-interval
+bound via elementary symmetric polynomials. The concrete estimates
+there use a sufficiently large constant multiple of the desired
+power of the standard deviation as the independence budget.
+Theorem~\ref{thm:product} determines the least such budget on the
+disk. For approximate independence we compare with the product
+estimate of Lee and Viola~\cite[Lemma~4.1]{lv} in
+Section~\ref{sec:approx}. We make no assertion about the seed
+length of a pseudorandom generator.
+
+The lower bound uses the exchangeable moment formulation of
+Peled, Yadin and Yehudayoff~\cite[Sec.~2]{pyy}. They ask how much
+mass can lie at one endpoint. A characteristic function also sees
+the compensating mass. We choose its locations so that the
+interpolation errors have a common sign.
+
+For the subspace identities see Gour and Wallach
+\cite[Propositions 5 and 8]{gw} and Huber and Grassl
+\cite[Observation 1]{hg}. Eastin and Knill~\cite[Theorem~1]{ek}
+restrict exact transversal actions. Low moments of logical sectors
+enter the study of diagonal gates by He et al.~\cite[(23)--(24)]{he}
+and the angle bounds of Ehara and Haruna~\cite[Theorem~3]{eh}.
+Here the reference law is the independent product law, and the
+gate being estimated may leave the code.
+
+For absolutely maximally entangled encoders, \cite[Sec.~8]{ame}
+bounds average survival along product paths. Theorem~\ref{thm:threshold}
+controls the best input for a broader class of uniform subspaces.
+The stabilizer LDPC bound in \cite[Theorem~1.1]{ldpc} permits
+degeneracy under bounded check weight and incidence and assumes
+distinct logical actions. Its proof uses local checks. The present
+argument uses uniform marginals and requires no check presentation.
+
+\input{support}
+\input{lower}
+\input{threshold}
+\input{approximate}
+\input{disclosure}
+\input{references}
+\end{document}

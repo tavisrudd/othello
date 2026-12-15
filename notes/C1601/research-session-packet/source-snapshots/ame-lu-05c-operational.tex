@@ -1,0 +1,127 @@
+\subsection{From average leakage to a uniform conversion}
+
+One can test conversion between two encoders without specifying a
+logical gate.  Even if the test averages over the input, the resulting
+approximation holds on every encoded vector.
+
+\begin{corollary}[Uniform conversion of encoders]\label{cor:uniform-encoder}
+Let \(V,W:\mathbb C^q\to(\mathbb C^q)^{\otimes(2m-1)}\) be isometries
+with stabilizer \(\AME(2m,q)\) normalized Choi states, where \(q=p^e\)
+and \(m\geq2\).  Let \(T\) be a product unitary on the outputs.  If
+\[
+  \ell=1-q^{-1}\|W^\dagger TV\|_F^2\leq 1/32 ,
+\]
+there exist a physical product Clifford \(K\) and a logical Clifford
+\(G\) such that \(KV=WG\) and
+\[
+ \min_{|z|=1}\|TV-zWG\|_{\mathrm{op}}
+ \leq
+ \begin{cases}
+ \pi\sqrt{2\ell/3}, & m\geq3,\\
+ \pi\sqrt{2\ell}, & m=2 .
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(Q\) be a unitary polar factor of \(A=W^\dagger TV\).
+Write \(\psi_V,\psi_W\) for the normalized Choi vectors.  As in
+Corollary~\ref{cor:average-leakage-rounding}, the singular values
+of \(A\) lie in \([0,1]\), so
+\[
+ \|(\overline Q\otimes T)\psi_V-\psi_W\|^2
+   =2-2q^{-1}\|A\|_*\leq 2\ell\leq 1/16 .
+\]
+Apply Theorem~\ref{thm:uniform-transport} to this pair.  If \(K_0\)
+is the reference Clifford, the physical factors \(K\) satisfy
+\(KV=WG\) with \(G=\overline{K_0}\) up to phase, by vectorization.
+Dropping the reference logarithm leaves \(T=zK e^{iH}\), where
+\(H=\sum_j h_j\) is the sum of the traceless one-site logarithms on
+the output and
+\(\sum_j\|h_j\|_F^2\leq 2\pi^2 q\ell/3\).
+Functional calculus bounds the squared error by
+\(\|V^\dagger H^2V\|_{\mathrm{op}}\).
+For \(m\geq3\), the Choi marginal on the reference and any two
+outputs is maximally mixed.  Thus the compression of each mixed term
+vanishes and that of \(h_j^2\) is \(q^{-1}\|h_j\|_F^2 I\).
+For \(m=2\) the latter identity still holds.  The inequality
+\(\|HVx\|^2\leq3\sum_j\|h_jVx\|^2\) on the three outputs gives the
+second bound.
+\end{proof}
+
+\subsection{A marginal test with a uniform threshold}
+
+For the complementary tests of
+Proposition~\ref{prop:complementary-marginal-tests} on a stabilizer
+\(\AME(2m,q)\) target \(\phi\), put \(\nu_*=(m+1)/(2m)\).
+Suppose the preparation is \(U\psi\) for a product unitary \(U\) and
+another stabilizer \(\AME(2m,q)\) state \(\psi\).  If its rejection
+probability satisfies
+\[
+ r\leq \nu_*\,\frac{63}{1024},
+\]
+then the two states admit an exact Clifford conversion with the
+local bounds of Theorem~\ref{thm:uniform-transport}.  Indeed,
+\eqref{eq:complementary-fidelity} gives squared overlap at least
+\(1-r/\nu_*\geq(31/32)^2\), hence defect at most \(1/4\).
+The promise concerns the form of the preparation.  The test alone
+cannot certify that promise.
+
+Since \(\nu_*\geq1/2\), an all-pass record on
+\[
+ N\ \geq\ \frac{\log(1/\alpha)}{-\log(1-63/2048)}
+\]
+independent repetitions suffices at confidence \(1-\alpha\), with
+\(0<\alpha<1\), for the same fixed preparation.  Above the rejection
+threshold the probability of such a record is less than \(\alpha\).
+The number of copies required for this inference is independent of
+the length and local dimension.  Each test still acts jointly on
+\(m+1\) parties.
+
+\subsection{Testing leakage on the outputs alone}
+
+The encoder criterion can be certified without access to the reference
+or to the optimizing logical gate.  The following test uses the same
+support projectors as the state test, but accepts an entire code space.
+
+\begin{proposition}[Output tests]\label{prop:output-tests}
+In the setting of Corollary~\ref{cor:uniform-encoder}, choose one
+output \(h\) and divide the others into sets \(A,B\) of size \(m-1\).
+Choose uniformly from the list
+\[
+ \{h\}\cup A\cup\{j\}\quad(j\in B),\qquad
+ \{h\}\cup B\cup\{i\}\quad(i\in A).
+\]
+On the selected set measure the support projector of the target
+Choi marginal.  If \(\Omega\) is the mean acceptance operator on
+the outputs, then
+\[
+ I-\Omega\ \geq\ \frac{m}{2m-2}(I-WW^\dagger).
+\]
+Thus a rejection probability at most \(1/64\) on \(TVV^\dagger T^\dagger/q\)
+suffices for Corollary~\ref{cor:uniform-encoder}.
+\end{proposition}
+
+\begin{proof}
+Let \(L_0\) be the target stabilizer label space with zero reference
+coordinate.  The output density is \(WW^\dagger/q\), so the stabilizer
+projector formula gives \(|L_0|=q^{2m-2}\).  Each tested set supports
+a subgroup of order \(q^2\) and its projector tests precisely that
+subgroup, with the target phases.
+
+Any \(m-1\) entries in the list give a direct sum of label spaces.
+Indeed, suppose a relation uses first-family indices \(J\subset B\)
+and second-family indices \(I\subset A\), with
+\(|I|+|J|=m-1\).  The partial sum from the first family equals
+the negative of the other partial sum.  It is therefore supported
+on \(\{h\}\cup I\cup J\), of size \(m\), so must vanish.
+Within each family every summand has a private site.  Its vanishing
+there forces the whole summand to vanish by the minimum weight.
+The orders now give the full group \(L_0\).
+
+The projectors commute and any \(m-1\) of them have common range
+\(\operatorname{im}W\).  Every simultaneous eigenvector orthogonal
+to this range fails at least \(m\) tests.  This also covers \(m=2\),
+where the list repeats the full output test.  Taking expectations
+gives \(r\geq m\ell/(2m-2)\geq\ell/2\), as required.
+\end{proof}

@@ -1,0 +1,7 @@
+full branch q=5 normal closure size 25
+full branch q=5 normal closure size 50
+full branch q=5 normal closure size 3000
+torus branch q= 5 all 100 normal closures passed
+torus branch q= 7 all 294 normal closures passed
+397 normal-closure tests passed
+four-qubit exact distance, 1001 path samples, 64 weighted-graph checks passed

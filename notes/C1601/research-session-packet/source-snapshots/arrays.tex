@@ -1,0 +1,165 @@
+\section{Exact survival from parallel representatives}\label{sec:arrays}
+Here every site is a single qubit. For a nonidentity projective
+logical action \(P\) realizable by an exact product define
+\[
+ S(P)=\sup_T\min_t s(T(t)),
+\]
+where \(T\) ranges over continuous paths of single-qubit products
+starting at \(I\) whose final product acts as \(P\) up to phase.
+The physical representative at the endpoint is free. We give a
+criterion under which one can compute \(S(P)\) exactly. Its main
+ingredient is a collection of measurements that must agree on the
+code. At a suitable time their agreement alone is unlikely.
+
+For a CSS code, write \(H_Z,H_X\) for the binary check matrices
+whose rows list the supports of the \(Z\) and \(X\) checks.
+Fix a full basis of logical Pauli pairs \(\bar Z_i,\bar X_i\).
+Suppose for each pair there is an \(a_i\)-by-\(b_i\) rectangular
+array of distinct physical qubits, with both sizes at least three,
+satisfying the following conditions.
+\begin{enumerate}
+\item Each row of \(Z\)'s realizes \(\bar Z_i\) and each column of
+\(X\)'s realizes \(\bar X_i\), with consistent signs.
+\item Among masks supported in the array, the kernel of \(H_Z\)
+consists exactly of masks constant down each column. The kernel
+of \(H_X\) there consists exactly of masks constant along each row.
+\end{enumerate}
+Masks are extended by zero off the array. The second condition
+controls which Pauli terms survive when local rotations mix the axes.
+
+\begin{theorem}[Array criterion]\label{thm:array}
+Under these hypotheses every exact product acts logically as a
+Pauli up to phase. Give \(\bar Z_i\) weight \(b_i\) and
+\(\bar X_i\) weight \(a_i\). Write \(P\) as a product of distinct
+basis generators up to phase, and let \(h\) be the largest weight
+used. Then
+\[
+                              S(P)=f(h).
+\]
+The distance is the smallest assigned weight, and the maximum of
+\(S(P)\) over nonidentity logical actions is \(f(d)\).
+\end{theorem}
+
+\begin{proof}
+Fix an array with \(a\) rows. Denote its row observables by \(R_j\)
+and their common logical action by \(\bar Z\). For \(U=\bigotimes_e U_e\)
+put
+\[
+ u_j=\prod_{e\text{ in row }j}\tfrac12\tr(ZU_e^*ZU_e).
+\]
+These numbers are real and lie in \([-1,1]\). Each is the normalized
+physical trace of \(R_j U^* R_j U\), hence continuous along the path
+without choosing local phases.
+
+\paragraph{Proper subsets.}
+For every proper subset \(J\) of rows,
+\begin{equation}\label{eq:proper}
+ V^*U^*\Big(\prod_{j\in J}R_j\Big)UV
+       =\Big(\prod_{j\in J}u_j\Big)\bar Z^{|J|}.
+\end{equation}
+Each conjugated one-qubit observable is traceless. Every Pauli
+term in the expansion therefore has full support on the selected
+rows. For a surviving term its \(X\) mask, including the \(X\) part
+of every \(Y\), belongs to the kernel of \(H_Z\). It is constant
+down each column and vanishes on an omitted row, so it vanishes
+everywhere. This leaves only the original \(Z\) product with the
+indicated coefficient. Interchange rows and columns and \(Z,X\)
+for the other orientation.
+
+For exact \(U\) the singleton left side is a unitary conjugate of
+\(\bar Z\), so \(u_j=\pm1\). Thus every logical basis generator is
+fixed up to sign. A Pauli realizes the same signs by taking the
+partners of the sign-reversed generators. The remaining action
+commutes with the full logical matrix algebra and is scalar.
+For the square torus, preservation of the individual Pauli axes
+already follows from the proof of Sarvepalli and Raussendorf
+\cite[Theorem~13]{sr}.
+
+\paragraph{Agreement.}
+Suppose a generator of maximal weight used in \(P\) is a column
+\(\bar X\). There are \(h\) parallel rows and \(P\) reverses the
+sign of \(\bar Z\). Their coefficients all run from \(+1\) to
+\(-1\). The case of a row generator uses columns instead.
+Select \(r=r(h)\) of these representatives. The code lies in the
+range of their agreement projector
+\[
+             Q=\prod_{j=1}^r\frac{I+R_j}{2}
+                 +\prod_{j=1}^r\frac{I-R_j}{2}.
+\]
+Only even subsets occur in the expansion. Since \(r\) is odd,
+each is proper in the full family, even if we selected every row.
+By~\eqref{eq:proper},
+\[
+ V^*U^*QUV=
+  2^{-r}\left(\prod_{j=1}^r(1+u_j)+\prod_{j=1}^r(1-u_j)\right)I .
+\]
+At a time when \(\sum_{j=1}^r u_j=0\), both products are at most
+one by the arithmetic--geometric mean inequality. Since \(\Pi\le Q\),
+this gives \(s(U)\le 2^{1-r}\).
+
+\paragraph{Attainment.}
+A nonempty proper part of any one column of \(X\)'s fails a \(Z\)
+check by the kernel hypothesis, and likewise for a row of \(Z\)'s.
+Thus~\eqref{eq:string} holds for each individual generator with its
+assigned weight in place of \(d\). Concatenate the corresponding
+rotations. Each completed part is exact, so it does not change
+the singular values during the next part. Since \(f\) is
+nonincreasing, the minimum is \(f(h)\).
+
+Finally a nontrivial logical Pauli anticommutes with some basis
+generator. It must meet every disjoint copy of that generator,
+whose number is the weight assigned to its partner. This proves
+the distance lower bound, attained by a shortest row or column.
+\end{proof}
+
+\subsection{Cubical tori}
+Take the product of \(D'\) periodic chains of lengths \(L_j\ge3\).
+For \(1\le p<D'\), put qubits on the \(p\)-cells, \(Z\) checks
+on boundaries of \((p+1)\)-cells and \(X\) checks on coboundaries
+of \((p-1)\)-cells. All chains have binary coefficients.
+
+\begin{corollary}\label{cor:tori}
+For each \(p\)-element orientation \(I\subseteq\{1,\dots,D'\}\)
+there is a logical pair of weights
+\[
+             b_I=\prod_{j\in I} L_j\quad(\bar Z_I),\qquad
+             a_I=\prod_{j\notin I} L_j\quad(\bar X_I).
+\]
+Theorem~\ref{thm:array} gives \(S(P)\) with these weights.
+\end{corollary}
+\begin{proof}
+Each cell of orientation \(I\) is specified by its base vertex.
+Use the coordinates outside \(I\) as the row index and those
+inside \(I\) as the column index. A \((p+1)\)-cell of orientation
+\(I\cup\{j\}\) has two faces of orientation \(I\), one step apart
+in direction \(j\). Thus a mask in the array passing the \(Z\)
+checks is constant down each column, and conversely. The two
+cofaces of orientation \(I\) incident to a \((p-1)\)-cell of
+orientation \(I\setminus\{j\}\) give row constancy for the \(X\)
+checks.
+
+Two adjacent full rows differ by a product of \(Z\) checks.
+Sum the \((p+1)\)-cells between the two rows over all coordinates
+in \(I\). Faces of other orientations cancel in pairs. Dually,
+summing coboundaries over the coordinates outside \(I\) identifies
+adjacent columns. Each row and column in a pair meet once, and
+different orientations are disjoint. Thus the pairs are independent.
+
+To count them, split the binary chain complex of each periodic chain
+into one vertex and the sum of all edges with zero differential,
+together with contractible pairs. Indeed the edge boundary has
+image the even vertex masks and kernel the constant edge masks.
+In the tensor product, each summand containing a contractible pair
+contracts on that factor, since cross terms cancel in characteristic
+two. The remaining degree-\(p\) dimension is \(\binom{D'}p\).
+This homology dimension equals the number of logical qubits by
+subtracting the ranks of the two adjacent boundary maps from the
+number of \(p\)-cells. The displayed pairs exhaust them.
+\end{proof}
+
+For a square of side \(L\) every nontrivial target has optimum
+\(2^{1-L}\) for odd \(L\) and \(2^{2-L}\) for even \(L\).
+For a cubic three-torus with qubits on edges, a logical string
+has optimum \(f(L)\) and its dual membrane has optimum \(f(L^2)\).
+Thus distance sets the scale for the most accessible logical gate,
+while the target can force a much smaller survival probability.

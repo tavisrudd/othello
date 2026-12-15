@@ -1,0 +1,247 @@
+\section{Leakage along paths of product unitaries}
+\label{sec:paths}
+
+How much leakage is unavoidable along a continuous path between exact
+transversal gates?  For this question we can drop the stabilizer hypothesis.
+Let \(m,q\geq2\) be integers, put \(N=2m-1\), and fix an isometry
+\(V:\mathbb C^q\to(\mathbb C^q)^{\otimes N}\) whose normalized Choi state
+\[
+ \psi=q^{-1/2}\sum_{b=1}^q |b\rangle\otimes V|b\rangle
+\]
+is \(\AME(2m,q)\).  Site \(0\) is the reference.  A physical unitary
+is \emph{exact} if it preserves the range of \(V\).  Recall that the
+average leakage
+\[
+ \ell(T)=1-q^{-1}\lVert V^\dagger T V\rVert_F^2
+\]
+is the probability of leaving this range for a maximally mixed encoded input.
+
+\begin{theorem}[Leakage along a product path]
+\label{thm:path-barrier}
+Let \(T:[0,1]\to U(q^N)\) be a continuous path of product unitaries
+with exact endpoints.  If \(T(0)^\dagger T(1)\) is nonscalar, then
+\[
+ \max_{0\leq s\leq1}\ell(T(s))
+ \ \geq\ \max\left\{\frac14,\,
+ 1-\frac{55}{24}\left(\frac{16}{25}\right)^m\right\}.
+\]
+\end{theorem}
+
+The endpoints may even implement the same logical gate up to phase.
+Eastin and Knill prove finiteness of the projective logical image
+under local error detection \cite{EastinKnill2009}.  Liu and Zhou
+bound the precision of transversal rotations with integer-spectrum
+generators \cite[Corollary~5]{LiuZhou2023}.  Here we require neither
+a group law nor a prescribed intermediate logical action.
+The code stays fixed throughout, with no recovery, ancillas or
+entangling steps.
+
+For \(U=\bigotimes_{i=1}^N U_i\) put
+\[
+ p_i(U)=1-|\Tr(U_i)/q|^2,\qquad
+ a(U)=\frac1N\sum_{i=1}^N p_i(U).
+\]
+The trace defect \(p_i(U)\) measures the squared norm off the scalar
+line in normalized Hilbert--Schmidt space.  It is continuous in \(U\)
+itself, since \(1-p_i(U)\) is the squared norm of the orthogonal
+projection of \(U\) onto the operators scalar on site \(i\).
+
+\begin{proposition}[Separation of exact endpoints]
+\label{prop:endpoint-separation}
+Every nonscalar exact product unitary \(U\) for the above encoder satisfies
+\[
+ \sum_{i=1}^N p_i(U)\geq m .
+\]
+Equality is attained for every additive stabilizer \(\AME(2m,q)\).
+\end{proposition}
+
+Ehara and Haruna bound the sum of local spectral arc widths for
+a nonzero logical phase difference \cite[Theorem~3]{EharaHaruna2026}.
+The distinction between width and trace defect matters as \(q\) grows.
+A reflection with a single negative eigenvalue has width half a turn
+and trace defect \(4(q-1)/q^2\).
+
+\subsection*{A polynomial from a balanced cut}
+
+We use the same estimate twice.  Its derivative at radius one separates
+the endpoints.  At a larger radius it bounds survival when \(a(U)\)
+passes through an intermediate value.
+
+Take matrices \(D_i\) on all \(2m\) sites with
+\(q^{-1}\Tr(D_i^\dagger D_i)=1\).  Write
+\[
+ c_i=q^{-1}\Tr(D_i),\qquad p_i=1-|c_i|^2,\qquad
+ D_i(z)=c_i I+z(D_i-c_i I).
+\]
+Put \(F(z)=\langle\psi|\bigotimes_i D_i(z)|\psi\rangle\) and
+\(c=\prod_i c_i\).  Every term of degree \(1\) through \(m\)
+has zero expectation, since it is a product of traceless operators
+on a maximally mixed set of sites.  Thus \(F(z)-c\) is divisible
+by \(z^{m+1}\).
+
+Fix a partition into halves \(A,B\) and let \(|z|=r>1\).
+For either half \(S\) put
+\[
+ D_S(z)=\bigotimes_{i\in S} D_i(z),\qquad c_S=\prod_{i\in S}c_i,
+ \qquad P_S=\prod_{i\in S}(1-p_i+r^2p_i).
+\]
+By maximal mixing, \(D_S(z)\) has expectation \(c_S\) and
+\(\lVert D_S(z)\psi\rVert^2=P_S\).  Hence both \(D_S(z)-c_S I\)
+and its adjoint send \(\psi\) to vectors of squared norm
+\(P_S-|c_S|^2\).  Center both halves before applying Cauchy--Schwarz
+to obtain
+\[
+ |F(z)-c|
+ \leq\sqrt{(P_A-|c_A|^2)(P_B-|c_B|^2)}
+ \leq \sqrt{P_AP_B}-|c|.
+\]
+The second inequality is Cauchy--Schwarz for the two vectors
+\((\sqrt{P_S-|c_S|^2},|c_S|)\).  Applying the maximum modulus
+principle to \((F(z)-c)/z^{m+1}\) at \(z=1\) now gives
+\begin{equation}
+ \label{eq:balanced-path-polynomial}
+ |F(1)|\leq (1-r^{-m-1})|c|+r^{-m-1}\sqrt{P_AP_B}.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:endpoint-separation}]
+Since \(U\) is exact, \(L=V^\dagger U V\) is unitary and \(UV=VL\).
+Taking \(U_0=\overline L\) gives
+\((U_0\otimes U)\psi=\psi\), as in Tan's symmetry correspondence
+\cite[Theorem~3.6]{Tan2026}.  Use \(D_i=U_i\) on all sites and
+write \(U_S=\bigotimes_{i\in S}U_i\).
+For every balanced cut, \(U_A\psi=U_B^\dagger\psi\), so taking
+expectations gives \(|c_A|=|c_B|\).  If any trace vanishes, at least
+\(m+1\) must vanish, since otherwise one half could contain all the
+zeros.  At least \(m\) physical sites then have \(p_i=1\).
+
+If all traces are nonzero, swapping a pair of sites across a cut shows
+that their trace moduli coincide.  Thus every \(p_i\) has the same
+value \(p>0\), since \(U\) is nonscalar.  As \(F(1)=1\),
+\eqref{eq:balanced-path-polynomial} gives
+\[
+ r^{m+1}\leq (r^{m+1}-1)(1-p)^m+(1-p+r^2p)^m .
+\]
+The sides agree at \(r=1\).  Comparing right derivatives there yields
+\[
+ 2m\geq (m+1)\frac{1-(1-p)^m}{p}
+       =(m+1)\sum_{j=0}^{m-1}(1-p)^j .
+\]
+The right side decreases strictly in \(p\).  At \(p=m/(2m-1)\)
+it is at least \(2m\), equivalently
+\(((m-1)/(2m-1))^{m-1}\leq1/(m+1)\).  This is equality for \(m=2\)
+and follows from \(2^{m-1}\geq m+1\) for \(m\geq3\).
+Hence \(Np\geq m\).
+
+For an additive stabilizer AME state, projection of the stabilizer
+labels onto any \(m\) sites is injective by minimum weight and
+bijective by cardinality.  Prescribe a nonzero reference label and
+zeros on \(m-1\) physical sites.  The unique extension is nonzero
+on all remaining \(m\) sites by minimum weight.  Its stabilizer lift
+fixes \(\psi\).  Tracing out the reference shows that the physical
+part preserves \(VV^\dagger/q\), and its \(m\) nonidentity Weyl
+factors are traceless, giving equality.  Prescribing instead a zero
+reference label and a nonzero physical label gives a nonscalar
+physical product that acts trivially on the code up to phase.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path-barrier}]
+Put \(U(s)=T(0)^\dagger T(s)\).  This leaves leakage unchanged since
+\(T(0)\) commutes with \(VV^\dagger\).  By
+Proposition~\ref{prop:endpoint-separation}, \(a(U(s))\) runs from
+zero to at least \(m/N>1/2\).
+
+Fix \(U=U(s)\) and put \(a=a(U)\).  To measure survival we allow
+all reference matrices \(R\) of normalized Hilbert--Schmidt norm one,
+including nonunitaries.  Indeed,
+\[
+ \langle\psi|R\otimes U|\psi\rangle
+ =q^{-1}\Tr(R^{\mathsf T}V^\dagger U V),
+ \qquad
+ \sqrt{1-\ell(U)}
+ =\max_R|\langle\psi|R\otimes U|\psi\rangle|
+\]
+by Hilbert--Schmidt duality.  Set \(D_0=R\), \(D_i=U_i\) for \(i>0\)
+and \(t=|\Tr(R)/q|\).  Applying the arithmetic--geometric mean
+inequality to the physical factors in \eqref{eq:balanced-path-polynomial}
+gives
+\[
+ |F(1)|\leq (1-r^{-m-1})(1-a)^{N/2}t
+ +r^{-m}(1-a+r^2a)^{N/2}\sqrt{1-(1-r^{-2})t^2}.
+\]
+The last square root and \(\sqrt{1-r^{-2}}\,t\) are the coordinates
+of a unit vector.  Cauchy--Schwarz therefore gives
+\begin{equation}
+ \label{eq:path-survival}
+ 1-\ell(U)\leq
+ \frac{(1-r^{-m-1})^2}{1-r^{-2}}(1-a)^N
+ +r^{-2m}(1-a+r^2a)^N .
+\end{equation}
+
+At \(r=2\) the two terms have the same exponential rate when
+\(1-a=(1-a+4a)/2\), or \(a=1/5\).  The path crosses this value.
+Bounding the numerator in the first term by one gives
+\[
+ 1-\ell(U)\leq
+ \left(\frac53+\frac58\right)\left(\frac{16}{25}\right)^m,
+\]
+which is below \(3/4\) for \(m\geq3\).  For \(m=2\) take
+\(a=1/(r+2)\) in \eqref{eq:path-survival}.  The right side becomes
+\[
+ \left(\frac{r^2+r+1}{r(r+2)}\right)^2,
+\]
+equal to \(3/4\) at \(r=1+\sqrt3\).  The path also crosses this
+value of \(a\), proving the bound.
+\end{proof}
+
+The rate \(16/25\) minimizes the larger of the two exponential bases
+in \eqref{eq:path-survival}.  For fixed \(r>1\) one base decreases
+and the other increases with \(a\).  They agree at
+\(a=(r-1)/(r^2+r-1)\), whose maximum is \(1/5\) at \(r=2\).
+The optimal lower bound on peak leakage remains open.
+
+\subsection{Which low-leakage gates can be joined?}
+
+For stabilizer AME encoders, rounding and the path bound together
+give a criterion even when the endpoints are imperfect.  Fix \(V,W\)
+as in Corollary~\ref{cor:uniform-encoder} and write
+\(\ell_{V,W}(T)=1-q^{-1}\|W^\dagger TV\|_F^2\).
+
+\begin{corollary}[Components at low leakage]\label{cor:leakage-components}
+Each path component of the physical product unitaries satisfying
+\(\ell_{V,W}<1/4\) that meets \(\ell_{V,W}\leq1/32\) contains
+exactly one ray of exact physical conversions from \(V\) to \(W\).
+Conversely every such ray occurs.  Two gates with leakage at most
+\(1/32\) can be joined below \(1/4\) precisely when they round to the
+same physical ray.  If their rounded rays differ, any continuous product
+path joining them reaches the full bound of
+Theorem~\ref{thm:path-barrier}.
+\end{corollary}
+
+\begin{proof}
+For \(T\) of leakage \(\ell\leq1/32\) use the decomposition
+\(T=zK e^{iH}\) in the proof of Corollary~\ref{cor:uniform-encoder}.
+Set \(T_t=zK e^{itH}\), \(0\leq t\leq1\).  This is a product path
+because \(H\) is a sum of one-site terms.  Since \(KV=WG\),
+\[
+ \begin{aligned}
+ \ell_{V,W}(T_t)
+ &=q^{-1}\|(I-WW^\dagger)T_tV\|_F^2\\
+ &\leq q^{-1}\|(e^{itH}-I)V\|_F^2
+ \leq t^2q^{-1}\Tr(V^\dagger H^2V)\\
+ &=t^2q^{-1}\sum_j\|h_j\|_F^2
+ \leq \tfrac{2\pi^2}{3}t^2\ell\leq\pi^2/48<1/4 .
+ \end{aligned}
+\]
+The trace identity uses only the two-output marginals of the Choi
+state, so it holds even when \(m=2\).  The mixed terms vanish by
+tracelessness.
+
+For any exact product conversion \(K_0\) one has
+\(\ell_{V,W}(T)=\ell_{V,V}(K_0^\dagger T)\).
+Thus a path between distinct exact rays obeys
+Theorem~\ref{thm:path-barrier}.  Appending the two rounding paths to
+a path between imperfect gates forces the same peak on the original
+path whenever their rounded rays differ.  This also proves uniqueness
+of the rounded ray.  When the rays agree, the two rounding paths can
+be joined by a scalar phase rotation at zero leakage.
+\end{proof}

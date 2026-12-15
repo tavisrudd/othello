@@ -1,0 +1,57 @@
+{
+  "icosahedral": {
+    "group_order": 60,
+    "molien_degrees_0_to_6": [
+      1,
+      0,
+      1,
+      2,
+      2,
+      4,
+      7
+    ],
+    "symmetric_degree_6": 4,
+    "quartic_sos": "symbolically exact",
+    "conference_square": "not S6 invariant",
+    "golden_hamiltonian_moments": "degrees 2, 4, 6 symbolically exact"
+  },
+  "cubature": {
+    "initial_atoms": 70,
+    "remaining_atoms": 32,
+    "feature_bound": 37,
+    "preservation": "exact rational"
+  },
+  "homometry": {
+    "homometric_atoms": 6,
+    "matched_moment_degrees": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "distance_witness_degree": 5,
+    "charge_maximum": 39,
+    "survival_identity": "exact autocorrelation equality"
+  },
+  "composition": {
+    "operator_jet_degrees_checked": 7,
+    "orientation_counterexample_second_moments": [
+      "4",
+      "2"
+    ]
+  },
+  "leakage": {
+    "commutator_and_translation_checks": 50,
+    "sixth_moment_taylor_checks": 100
+  },
+  "css_existence": {
+    "sites": 120,
+    "logical_coordinates_per_field": 40,
+    "union_bounds": {
+      "2": 0.01401286191685358,
+      "3": 1.1844769819811316e-07
+    },
+    "sixth_ratio": "15 - 6/n^2"
+  }
+}

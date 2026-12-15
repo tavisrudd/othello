@@ -1,0 +1,253 @@
+\section{Which pair can the cache lose?}\label{sec:game}
+
+Take a stream with equal masses. Six tokens form three pairs. You have five slots.
+Each pair carries the same attention mass at every query.
+Which token would you discard?
+
+The seventh token will tell you which pair you needed intact.
+Once you see it, you can fit a summary into five slots, including
+the seventh token itself. To guarantee that you can still form
+such a summary, you need all six ordinary tokens until then.
+
+Let \(e_0,e_1,e_2\) be the coordinate vectors in \(\mathbb R^3\).
+Pair \(i\) has value \(e_i/32\) at each of the keys \(-1,+1\).
+The special token has key zero and value \(c/32\), where \(c\) is a
+cyclic permutation of \((20,-19,0)\). We call this choice the
+\emph{ending}. It is fixed before the policy draws any random bits
+and becomes known only when the special token arrives. All seven
+input masses are one. The value diameter in each input is at most
+\(\sqrt{800}/32<1\).
+
+A summary assigns nonnegative weights \(w_j\) to retained tokens
+with keys \(k_j\) and values \(v_j\), with at least one weight positive.
+It returns
+\[
+ A_w(u)=\frac{\sum_j w_j e^{u k_j}v_j}{\sum_j w_j e^{u k_j}} .
+\]
+Write \(A\) for the answer using all seven unit masses.
+Only the final summary is tested. One choice of weights must satisfy
+\[
+ \|A_w(u)-A(u)\|_2\le 1/8000
+ \qquad\text{for every } |u|\le \log(6/5).
+\]
+A slot holds one original token after an arrival. The policy may
+inspect the incoming token before deciding which tokens to keep.
+It may store arbitrary auxiliary information and refit all the
+weights after seeing the ending. Eviction permanently removes a
+token from consideration for the final summary.
+
+\begin{theorem}\label{thm:seven-tokens}
+For each ending the minimum final support is five. If the special
+token arrives last and the ordinary order is common to the three
+endings, six slots are necessary and sufficient for a deterministic
+guarantee. With five slots the best success probability a randomized
+policy can guarantee for every fixed ending is \(2/3\).
+
+Under a uniform random permutation of all seven tokens independent
+of the ending, the optimal five-slot guarantee is \(20/21\).
+A deterministic policy attains it.
+\end{theorem}
+
+To see what information is missing at the sixth arrival, put
+\(t=e^u+e^{-u}\). Deleting any whole pair removes exactly
+\(t/(1+3t)\) of the attention mass. Keeping the surviving weights
+unchanged fails for all three deletions. Indeed, rotate coordinates
+so \(c=(20,-19,0)\). At zero the first coordinate of \(32A(0)\)
+is \(22/7\). Deleting pair \(i\) changes this scaled answer by
+\(2(32A(0)-e_i)/5\), whose first coordinate is at least \(6/7\).
+Before scaling, the error is therefore at least \(3/112\).
+
+Allowing new weights repairs exactly two of the three deletions in
+each column below. Each entry asks whether the surviving five tokens
+can meet the tolerance on the whole interval.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \multicolumn{3}{c}{Ending \(c\)}\\
+\cmidrule(l){2-4}
+Pair omitted & \((0,20,-19)\) & \((-19,0,20)\) & \((20,-19,0)\)\\
+\midrule
+0 & No & Yes & Yes\\
+1 & Yes & No & Yes\\
+2 & Yes & Yes & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven-tokens}]
+By cyclic symmetry take \(c=(20,-19,0)\). Multiply all answers by
+32, so the tolerance is \(1/250\). With \(\mathbf 1=(1,1,1)\),
+the scaled target is
+\[
+ a(t)=\frac{c+t\mathbf 1}{1+3t},
+ \qquad 2\le t\le 61/30 .
+\]
+
+\emph{Two ways to fit five tokens.}
+Choose the midpoint \(s=121/60\) of this short interval.
+Give the special token weight \(1+\rho s\) and each token of pair
+\(i\) weight \(1-\rho c_i\). At \(t=s\) the change in the ordinary
+numerator cancels the change in the special contribution. Taking
+\(\rho=1/20\) drops pair 0, and taking \(\rho=-1/19\) drops pair 1.
+All other weights are positive in either case.
+
+The numerator changes by \(\rho(s-t)c\) and the denominator by
+\(\rho(s-t)\), since the coordinates of \(c\) sum to one.
+Subtracting \(a(t)\) from the new ratio gives
+\[
+ \frac{\rho(s-t)t(3c-\mathbf 1)}
+      {(1+3t)(1+3t+\rho(s-t))}.
+\]
+Its norm is at most
+\[
+ \frac{(1/19)(1/60)(61/30)\,83}{7\cdot 6}<\frac1{250},
+\]
+using \(|s-t|\le 1/60\) and \(\|3c-\mathbf 1\|_2=\sqrt{6846}<83\).
+
+\emph{Three queries rule out every fit missing a sign of pair 2.}
+Normalize any successful weights to sum to one and let \(w\) be
+the special weight. At zero the first coordinate gives
+\[
+ 1+19w\ge 22/7-1/250,\qquad w>1/9 .
+\]
+Thus the special token is compulsory. Its weight also limits how
+far the denominator can move between the extreme queries. At each
+endpoint the denominator belongs to
+\[
+ [w+(1-w)5/6,\ w+(1-w)6/5].
+\]
+
+Consider the linear functionals
+\[
+ f(x)=x_2,\qquad g(x)=(19x_0+20x_1)/39 .
+\]
+Both vanish at \(c\), have norm at most one and are nonnegative
+on the ordinary vectors. At either endpoint each reads \(61/213>2/7\)
+on the target. Thus for each test both summary readings are positive,
+and their larger-to-smaller ratio is at most
+\[
+ \frac{2/7+1/250}{2/7-1/250}=\frac{507}{493}.
+\]
+If only one key sign contributed to a test, its two numerators
+would have ratio \((6/5)^2\). Even dividing the larger numerator by
+the largest allowed denominator and the smaller by the smallest
+would give a ratio at least
+\[
+ (6/5)^2\frac{w+(1-w)5/6}{w+(1-w)6/5}
+ > (6/5)^2\frac{1+8(5/6)}{1+8(6/5)}
+ =\frac{276}{265}>\frac{507}{493}.
+\]
+The strict inequality uses \(w>1/9\). Each test therefore needs
+both signs. The first uses only pair 2, the second only pairs 0
+and 1. This forces four distinct ordinary tokens and the special
+token, proving the support bound and all entries of the table.
+
+\emph{Choosing before the ending.}
+Six slots let the policy keep every ordinary token until it can
+choose either fit. With five slots at least one sign is lost before
+the last arrival. The ending with a zero in that pair's coordinate
+requires the lost sign. For any fixed random choices of the policy,
+at most two of the three endings can succeed. Averaging over the
+choices shows that some fixed ending has success probability at most
+\(2/3\). Conversely, omit a uniformly chosen pair and use the
+corresponding fit whenever possible. On the remaining ending return
+any legal summary. This succeeds with probability \(2/3\) for each
+ending.
+
+\emph{Random order.}
+If the special token arrives before position seven, keep every
+preceding token until that arrival. At most five have arrived.
+Choose a feasible pair to omit, discard any of its tokens already
+held and skip the rest of that pair. Conditional on the special
+token coming last, the ordinary order is independent of the ending.
+The preceding averaging argument still bounds the mean success over
+endings by \(2/3\) in this case. The worst ending therefore has
+success probability at most \(6/7+(1/7)(2/3)=20/21\).
+For equality, when the sixth ordinary token arrives before the
+special token, omit the pair of the first arrival. Conditional on
+this event the pair is uniform, giving equality for each ending.
+\end{proof}
+
+\subsection{Sharing slots across requests}
+\setlength{\parskip}{2pt}
+
+\emph{For the general bound, skip to Section~\ref{sec:finished}.}
+
+Can a server lend slots among $H$ requests? All $6H$ ordinary tokens
+arrive first, in an order common to every ending vector. Requests
+are labelled and cannot share tokens. The policy knows the reveal
+order. The endings are fixed jointly in advance and hidden until
+arrival. Charge a shared cap $M$ after each arrival. Every final
+summary stays resident, including those that fail the uniform tolerance.
+
+\begin{theorem}\label{thm:shared-slots}
+Let \(H\ge 1\), \(5H\le M\le 6H\) and \(0\le s\le H\) be integers.
+Put \(b=6H-M\) and \(k_z=\max\{0,\lceil(b-6z)/2\rceil\}\).
+Among randomized policies, the optimal worst-case probability of
+at most \(s\) failures over fixed vectors of endings is
+\begin{equation}\label{eq:shared-probability}
+ \max_{z\in\{0,\ldots,s\}}
+ \sum_{j=0}^{\min(k_z,s-z)}
+ \binom{k_z}{j}(1/3)^j(2/3)^{k_z-j}.
+\end{equation}
+The minimum worst-case number of failures for a deterministic
+policy is \(\lceil b/6\rceil\).
+\end{theorem}
+
+The choice of \(z\) expresses a trade. A request that still has
+some chance of success can give up at most two ordinary tokens.
+Accepting one certain failure can release all six.
+
+\begin{proof}
+Fix the policy's random choices and inspect the cache just before
+the first reveal. At least \(b\) tokens are gone. Suppose \(z\)
+requests have lost three or more tokens. Each must fail because every successful
+summary needs four ordinary tokens. If \(z>s\) the event in question
+is impossible. Otherwise those requests save at most \(6z\) slots,
+so at least \(k_z\) other requests have lost a token. Select \(k_z\)
+of them and mark one ending on each that requires a lost token.
+
+To bound the worst case, average over independent uniform endings.
+All marks were made without seeing any ending. The number of hits
+therefore has the binomial law with parameters \(k_z\) and \(1/3\).
+Each hit adds a failure to the \(z\) already forced. This bounds
+the probability of at most \(s\) failures by
+\eqref{eq:shared-probability}. Averaging over policy randomness
+leaves the same bound, so some fixed vector of endings satisfies
+it. For a deterministic policy at least \(\lceil b/6\rceil\)
+requests have lost a token, and their fatal endings can all be
+chosen together.
+
+For attainment choose a maximizing \(z\). In the known reveal
+order keep all six ordinary tokens for the first \(H-z-k_z\)
+requests, four for the next \(k_z\) and none for the last \(z\).
+This partition exists since \(b\le H\) gives \(k_z\le H-z\).
+For each request keeping four, choose the omitted pair independently
+and uniformly at the outset. The number of occupied slots increases
+through the ordinary arrivals to
+\[
+ 6H-6z-2k_z\le M .
+\]
+Each request holding six now releases one slot when its special
+token arrives and a five-token fit is chosen. Every subsequent
+reveal adds one slot. A request holding four uses the fit omitting
+its chosen pair whenever possible, and otherwise keeps all five
+with unit weights. A request holding none keeps the special token
+alone. The final count is \(5H-4z\le M\), so both peaks fit.
+For every fixed vector of endings the failures consist of the last
+\(z\) requests and exactly the independent hits among the \(k_z\)
+omissions. This attains \eqref{eq:shared-probability}. Taking
+\(z=\lceil b/6\rceil\) and \(k_z=0\) gives the deterministic bound.
+\end{proof}
+
+At \(M=5H\), requiring every request to pass forces \(z=0\).
+The guarantee is \((2/3)^{\lceil H/2\rceil}\). For \(H=64\)
+the policy protects the first 32 requests with six slots each
+and gives the other 32 four each. The 32 released slots pay for
+the last 32 arrivals. Success requires all 32 omissions to work,
+with probability \((2/3)^{32}<1/400{,}000\). Allowing eleven
+failures instead gives a deterministic guarantee. Keep all six
+ordinary tokens on the first 53 requests and none on the last
+eleven. This uses 318 slots before the reveals and 276 at the end.
+
+\setlength{\parskip}{4pt plus 1pt}

@@ -1,0 +1,7 @@
+1024 Pauli compressions: code distance three, 15 nonidentity weight-four stabilizers
+200 pointwise all-input inequalities, quartic bounds and explicit SOS identities passed
+Five-qubit fixture has scalar second/fourth local-Hamiltonian moments; distance is three
+100 concatenated-block fourth-moment bounds passed
+Certified family barrier: 0.004619692014607952
+3 biased filters: single-site detection, exact distance two and preserved logical Pauli passed
+100 winding first-exit checks, covariance identity and sharp average bound passed
