@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1598
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the C1581 standalone paper with symmetry classification, review and DOI preparation.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27743-9089-7281-9cfc-3baecf422b47
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 18:14]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1598 — Local-unitary equivalence and canonical forms for CSS codes in prime dimension — paper and first deposit
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27743-9089-7281-9cfc-3badf662dda7
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+
+Local-unitary equivalence and canonical forms for CSS codes in prime dimension — paper and first deposit
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27743-9089-7281-9cfc-3bac894c7e06
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+
+Scope covers =papers/css-local-equivalence=, registration, portfolio and local mirrors per [[file:brief.org][approved brief]]. See [[file:../C1581/canonical.org][proof]] and [[file:../C1581/priority.org][priority evidence]].
+
+* STARTED Local-unitary equivalence and canonical forms for CSS codes in prime dimension — paper and first deposit
+:PROPERTIES:
+:ID: org:01a27743-9089-7281-9cfc-3baba2517ba8
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 18:14] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Assemble the paper and complete independent cold review, checks and local export. Tavis controls publication.

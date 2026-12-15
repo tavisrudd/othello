@@ -1,0 +1,95 @@
+#+title: css-local-equivalence · approved editorial brief
+#+date: 2026-12-14
+
+* Authority
+:PROPERTIES:
+:ID: org:01a27744-5074-71e0-a8ed-ec04b3db1834
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+Tavis Rudd approved one standalone paper, /Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension/, after [[file:../C1581/report.org][C1581]] and its symmetry upgrade (7c821b929). First preprint, no baseline PDF. Working source =papers/css-local-equivalence=. No venue submission authorized. First assembly is the review baseline.
+
+* Identity and evidence
+:PROPERTIES:
+:ID: org:01a27744-5074-71e0-a8ed-ec03d4e8fcb0
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+A quantum coding theorist wants to know whether two check descriptions represent the same encoded space after unrestricted changes of basis at the individual labelled sites. Aim for a quantum information theory journal. Assume Pauli and stabilizer familiarity. Explain projection and character conventions once for coding theorists. Explain to an adjacent finite geometer why a matrix orbit solves a question about unitary orbits.
+
+- =thm:classification= in the opening. Every prime, both endpoints CSS, fixed labelled sites, no logical map specified. Canonical representative, decision and witness in cubic field operations. [[file:../C1577/css-bridge.org][Quantum argument]] and [[file:../C1581/canonical.org][normalization and group proof]]. All structural proofs in text. No numerical, Lean or finite-search theorem.
+- Vectorize the projector. Read axes on minimal supports. Split fully mixed sites by comparing conditional displacements. Cancel phases across four intersections and replace permutations by field scalings. Normalize each orientation on a labelled tree. Identify ties with the exact groups. Expand the third and fourth links, where merely knowing a monomial action is insufficient.
+- Open with the code question, a precise theorem, the distinction between replacing a witness and keeping it, and the mechanism. Keep the all-odd-prime three-site example near the symmetry application. The same key decides single-qudit logical control by physical Clifford products. State the shear obstruction and sharp widths there. End with the extension-field obstruction. Keep permutations with bounded component size as a short consequence. Omit test counts, a separate visual guide and general circuit-generation claims. Protect the common-block criterion, character lift and mixed-site argument.
+- [[file:../C1577/css-search.org][CSS-P/L/R]] and [[file:../C1581/priority.org][CSS-C/S/Q]] govern prior work. Provisional calibration from partial reads in these registers follows. No priority by absence.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a27744-5074-71e0-a8ed-ec027edbb17c
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+- Mingyuan Wang, [[https://arxiv.org/abs/2612.11944][Local-unitary equivalence and CSS representatives of stabilizer codes]] (2026), II.1–2 and III. Separate labelled code-space existence from construction, and credit the projector reduction.
+- Wang and Krastanov, [[https://arxiv.org/abs/2610.28737][Local Clifford equivalence to CSS codes]] (2026), Thm 1 and Prop 3. State valid inputs and arithmetic model early. Explain the change from one CSS endpoint to two.
+- Albert, [[https://arxiv.org/abs/2608.05688v2][Beyond transversality]] (2026), E.2, E.3, F.1–2. Specify action side and mask, recover his binary disjoint supports in the width-one argument.
+- Khesin and Li, [[https://arxiv.org/abs/2406.12083][Equivalence Classes of Quantum Error-Correcting Codes]] (2024), Thm 3.2 and Def 6.2. Say exactly what a canonical representative forgets.
+- Zhan, Ye and Deng, [[https://arxiv.org/abs/2611.29430][No-Go Theorems for Transversal and Automorphism Clifford Gates on Prime-Dimensional Qudit Stabilizer Codes]] (2026), Thm 1 and one-qudit example. Distinguish physical restrictions from the logical image.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a27744-5074-71e0-a8ed-ec01d52f547a
+:ADDED: [2026-12-14 Mon 18:14]
+:END:
+Opening checks above at 7c821b929. See the linked release record on the card for the remaining locators and dispositions.
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

@@ -11,7 +11,7 @@
 While quota is limited, verify the strongest extensions before drafting more.
 Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], integrate [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]] and repeat referee review.
 
-1. [[file:../C1581/report.org][C1581 · prime-dimensional CSS conversion]] — seek scope approval for one paper on local-unitary equivalence and canonical forms. Include the [[file:../C1581/canonical.org][symmetry criterion]] and credit the [[file:../C1581/priority.org][binary precedents]].
+1. [[file:../C1598/index.org][C1598 · css-local-equivalence]] — review and prepare the approved standalone paper for its first deposit.
 2. [[file:../C1595/index.org][C1595 · discrete updates]] — cold-read the general bound and exact array optimum together before extending transversal-survival.
 3. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.
 4. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
