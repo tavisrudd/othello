@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1670
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a Terra review of sym5-griffiths-density and all other paper repositories for DOI cross-links.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:ID: org:01a27ba9-457e-71be-9446-d54682d75ed7
+:ADDED: [2026-12-15 Tue 14:43]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 14:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
+#+title: C1670 — Route paper README cross-links to GitHub repositories
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ba9-457d-7482-a78d-0da5e5c75b81
+:ADDED: [2026-12-15 Tue 14:43]
+:END:
+
+Route paper README cross-links to GitHub repositories
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ba9-457d-7482-a78d-0da4a5ec30b4
+:ADDED: [2026-12-15 Tue 14:43]
+:END:
+
+Active paper READMEs and C1670. Verify GitHub targets, preserve DOI badges, original releases and citations, then verify local exports.
+
+* TODO Route paper README cross-links to GitHub repositories
+:PROPERTIES:
+:ID: org:01a27ba9-457d-7482-a78d-0da32b20a610
+:ADDED: [2026-12-15 Tue 14:43]
+:END:
+
+Inspect sym5-griffiths-density and all registered papers. Record the link audit and mirror results.
