@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1617
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1599 referee and source screen. Tavis authorized publication preparation and consolidation by audience.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:11]
   Note: Combine the continuous and discrete results for the stabilizer audience.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:29]
+  Note: Reviewed discrete extension including prescribed-target theorem. Verified standalone v0.2.0 at clean local HEAD.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@
 
 Revise papers/transversal-survival and the portfolio entries. Independent referee and prose review, checks, local forward sync only.
 
-* STARTED Integrate the distance left outside an update into transversal-survival
+* DONE Integrate the distance left outside an update into transversal-survival
 :PROPERTIES:
 :ID: org:01a27778-3129-752e-afff-6e37831f917d
 :ADDED: [2026-12-14 Mon 19:11]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:29] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

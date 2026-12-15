@@ -80,3 +80,16 @@ The clean prior mirror e3475f4 at v0.1.1 matched all 12 old source files.
   uncapped inequality and arbitrary unaligned optimum open.
 - No further blocker. Interior nonattainment is genuine. Keep the
   worst-input comparison and abstract classification at C1603.
+
+* Export
+:PROPERTIES:
+:ID: org:01a27788-955c-72ac-b13e-86c9f5bc7b48
+:ADDED: [2026-12-14 Mon 19:29]
+:END:
+Local v0.2.0 on 954ce9df9b5052abc5741a6ee6cac9973a5ddb70
+descends from v0.1.1. Source 242cde2a4ebb7d29e080cd9f087c12d60e537c21.
+The first verify excluded the new untracked finite.tex. Compared all
+13 sources and staged the nine intended paths including it. Manifest
+and tree verification passed before and after the forward commit.
+Standalone make check passed, identical PDF, tag at clean HEAD.
+No remote operation. Portfolio refresh paired with C1618.
