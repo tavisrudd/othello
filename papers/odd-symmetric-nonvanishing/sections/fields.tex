@@ -1,0 +1,187 @@
+\section{Finite abelian groups}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field-count}]
+Take the primary factors of \(G\) in decreasing order of their
+primes \(\ell\). At the step of exponent \(\ell^m\), use
+\(\calP_{\ell,1}\) with all divisors of \(|G|\), the original
+exclusions and the old ramification removed. Use the cyclic
+quotient of order \(\ell^m\) at primes in \(\calP_{\ell,m}\)
+and of order \(\ell\) elsewhere in the set. These quotients kill
+\(U\) by the power-residue conditions. Lemma~\ref{lem:supply}
+provides infinitely many generator primes for every required depth.
+
+For every old character \(\eta\), the order of \(\eta(q)\) has
+all prime factors greater than \(\ell\). Each reduced \(\beta_j\)
+belongs to \(\F_{\ell^2}^{\times}\). Since \(\ell\) is odd,
+\(\ell^2-1\) has no prime factor greater than \(\ell\). Thus
+\(\beta_j\eta(q)=1\) in the residue field would force
+\(\beta_j=1\), excluded by \eqref{eq:eligible}. This proves
+\eqref{eq:augmentation} by \eqref{eq:unit} without imposing any
+splitting in the old field. Proposition~\ref{lem:primary-step}
+advances the induction. Every character is even, and at each step
+the exact-support periods remain nonzero.
+
+At the last prime \(p\) keep the previous field fixed and reserve
+the correction and generator primes of
+Proposition~\ref{lem:primary-step}. Write \(\calP'\) for the
+remaining eligible set. For a squarefree integer \(d\) supported
+on \(\calP'\), send a generator at each \(q\mid d\) to any nonzero
+element of \(G[p]\), and assign zero on the other free coordinates.
+There are \(w^{\omega(d)}\) choices, with \(\omega(d)\) counting
+the distinct primes of \(d\). Use one successful correction for
+each choice. The maps remain surjective and distinct by restriction
+to the free and generator coordinates. At most
+\(|\operatorname{Aut}G|\) of the resulting surjections have the
+same kernel. All the characters of every resulting field satisfy
+\eqref{eq:all} by Proposition~\ref{prop:indexed-period}.
+
+The inertia order at \(q\mid d\) is exactly \(p\). Thus tame
+ramification contributes \(q^{|G|(1-1/p)}\) to the absolute
+discriminant. The remaining ramification involves only finitely
+many fixed primes with bounded exponents. It suffices to prove
+\begin{equation}\label{eq:harmonic}
+ \sum_{\substack{d\le Y,\ d\ \mathrm{squarefree}\\
+                  q\mid d\Rightarrow q\in\calP'}}
+       w^{\omega(d)}
+       \gg Y(\log Y)^{w\delta-1}
+\end{equation}
+and take \(Y\) a sufficiently small constant times \(X^a\).
+
+Choose \(0<c<1/(12w)\). On squarefree \(b\) made up of primes in
+\(\calP'\) up to \(Y^c\), the weights \(w^{\omega(b)}/b\) have
+total mass
+\[
+   \prod_{\substack{q\le Y^c\\ q\in\calP'}}(1+w/q)
+                     \asymp(\log Y)^{w\delta}
+\]
+by the Mertens estimate for Chebotarev sets \cite{Mertens}.
+Indeed \(\calP'\) is a union of classes in a fixed finite Galois
+group up to finitely many primes, and the terms of order \(q^{-2}\)
+are summable. The weighted mean of \(\log b\) is
+\[
+      \sum_{\substack{q\le Y^c\\q\in\calP'}}
+                     \frac{w\log q}{q+w}\le 2wc\log Y
+\]
+for large \(Y\), by the prime number theorem. At least half the
+mass therefore has \(b\le Y^{1/3}\). For each such \(b\), take
+\(d=bq\) with \(q\in\calP'\) in \((Y/(2b),Y/b]\).
+Chebotarev gives \(\gg Y/(b\log Y)\) choices uniformly in \(b\)
+since \(Y/b\ge Y^{2/3}\). The prime \(q\) is uniquely the largest
+prime of \(d\). Summing proves \eqref{eq:harmonic}.
+\end{proof}
+
+\section{One extension for all orders}\label{sec:infinite}
+
+In the infinite product we have to return to each order prime
+infinitely often. We replace the decreasing order argument by
+requiring each new ramified prime to split in the entire old field.
+The issue is compatibility with \(C\) and the power-residue conditions,
+especially if the next order prime was previously a conductor prime.
+
+\begin{lemma}\label{lem:intersection}
+Let \(N\) be squarefree and supported on primes unramified in \(F\).
+Let \(\ell>[F:\Q]\) be odd and unramified in \(F\).
+For any finite \(V\subset\Q_{>0}^\times\) and \(m\ge1\),
+\[
+ F(\mu_N)\cap K_m(V)=
+ \begin{cases}
+  \Q & \ell\nmid N,\\
+  \Q(\mu_\ell) & \ell\mid N .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The intersection of \(F\) and \(\Q(\mu_N)\) is everywhere
+unramified at finite primes and hence trivial over \(\Q\).
+Every \(\ell\)-subgroup of the direct product Galois group of
+\(F(\mu_N)\) is central, since it lies in the abelian factor.
+This property passes to quotients by the Sylow theorems.
+In the common quotient for the stated intersection, the image
+of the radical subgroup of \(\Gal(K_m(V)/\Q)\) is therefore
+central. Complex conjugation inverts it, so it is trivial.
+The intersection lies in \(\Q(\mu_{\ell^m})\).
+Here \(\ell\) is totally ramified, whereas its inertia order in
+\(F(\mu_N)\) is one or \(\ell-1\) according as \(\ell\nmid N\)
+or \(\ell\mid N\). This gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one-extension} and
+Corollary~\ref{cor:local-degrees}]
+Choose \(B\) as in Lemma~\ref{lem:supply}, large enough also for
+Lemma~\ref{lem:intersection}. Enumerate the cyclic factors in the
+theorem. At stage \(t\) let the next factor have order \(\ell^m\),
+let \(D_t\) be the product of the first \(t\) orders, and let \(N\)
+be the product of all primes ramified at the preceding stages.
+Initially \(N=1\). Keep these primes out of the new conductor.
+
+Enlarge \(U\) at this stage to a finite set \(V\) by adjoining the
+prime divisors of \(N\) and all primes \(s\) with \(h(s)<D_t\).
+Exclude primes in the support of \(V\) from the new conductor.
+For the height condition also exclude all primes ramifying in any
+\(\Q(\alpha)\) with
+\[
+           [\Q(\alpha):\Q]\le D_t,\qquad H(\alpha)\le t .
+\]
+This excludes finitely many primes by Northcott's theorem \cite{Northcott}.
+Indeed for degree \(d\) the primitive minimal polynomial has
+coefficients bounded in absolute value by \(2^d H(\alpha)^d\),
+by expanding in its roots.
+
+Use primes of class \(C\) that split in both \(\Q(\mu_N)\) and
+\(K_m(V)\). By Lemma~\ref{lem:intersection} the identity on
+\(K_m(V)\) agrees on the intersection with the chosen action on
+\(F(\mu_N)\). The compositum is solvable over \(F\). The same
+perfectness and trace argument as in Lemma~\ref{lem:supply}
+therefore gives a positive density of primes satisfying all the
+unit tests for the initial list. The lower bound \eqref{eq:union}
+for the conditional proportion is independent of \(N,V,m\).
+Every old character is trivial at these primes, by splitting in
+\(\Q(\mu_N)\), so \eqref{eq:augmentation} holds.
+Use quotients of order \(\ell^m\) throughout this step, including
+the correction coordinates. They kill \(V\). By
+Proposition~\ref{lem:primary-step} we can realize the cyclic factor
+with a full-order inertia generator and preserve \eqref{eq:old}.
+
+The union of the finite stages has the stated product group, since
+each step uses disjoint conductors. Every finite-order character
+appears at a finite stage. This proves \eqref{eq:all}. A prime \(s\)
+splits in each factor with \(D_t>h(s)\). Its decomposition group
+thus injects into the initial product of order at most \(h(s)\),
+allowing the empty product. At an unramified prime this finite group
+is cyclic. At a prime ramified at stage \(t\) all earlier factors
+split by the condition on \(\mu_N\) and all later ones split by the
+choice of \(V\). Its decomposition group lies in the single cyclic
+factor at \(t\).
+
+Finally suppose \(\alpha\) first appears at stage \(t\).
+The new full-order inertia group generates the last factor and acts
+trivially on the old field. Hence it acts nontrivially on \(\alpha\).
+The abelian field \(\Q(\alpha)\) ramifies at this fresh prime.
+Since \([\Q(\alpha):\Q]\le D_t\), the exclusion at stage \(t\)
+forces \(H(\alpha)>t\). Elements of bounded height consequently
+lie in a fixed finite stage, where Northcott's theorem applies again.
+\end{proof}
+
+\begin{corollary}\label{cor:points}
+For the members with \(n_i=1\), write \(A_i\) for the quadratic
+twist of \(E_i\) by \(\kappa_i\). One may choose the extension in
+Theorem~\ref{thm:one-extension} so that \(A_i(M)=A_i(\Q)\) for all
+these members, retaining Corollary~\ref{cor:local-degrees}.
+\end{corollary}
+
+\begin{proof}
+Require two distinct common good primes \(r_1,r_2\) to split completely.
+For every finite subextension \(L\) of \(M\), condition
+\eqref{eq:all} gives finiteness of \(A_i(L)\) by the consequence
+of Kato's theorem in \cite[Corollary 6.3]{FN} and isogeny invariance
+of rank. The prime-to-\(r_1\) torsion injects by reduction at \(r_1\),
+and the \(r_1\)-primary torsion by reduction at \(r_2\). Thus
+\[
+             |A_i(L)|\le |A_i(\F_{r_1})|\,|A_i(\F_{r_2})|.
+\]
+Increase \(B\) beyond these finitely many bounds before constructing
+\(M\). Every prime divisor of \([L:\Q]\) then exceeds the size of
+the set on which \(\Gal(L/\Q)\) acts. The action is trivial.
+Taking the union gives the assertion.
+\end{proof}

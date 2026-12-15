@@ -1,0 +1,197 @@
+\section{The indexed linear period}\label{sec:periods}
+
+We use one cohomology class for each initial representation.  As
+the conductor varies, we translate the cycle on which we evaluate
+the class.  Dividing the evaluation by a level index gives the
+linear period with Haar measure.  Keeping the index gives control
+of denominators, even at primes dividing the index itself.
+
+Fix one member \(\Pi_i=\Sym^{2n_i-1}E_i\otimes\kappa_i\) of the
+list and suppress the subscript.  We use the unitary normalization,
+so \(s=1/2\) corresponds to the classical central point \(s=n\).
+Write \(G=\GL_{2n}\) and embed \(H=\GL_n\times\GL_n\) in \(G\)
+by diagonal blocks.  Write
+\[
+  d=n(n+1)-1,\qquad L_{\max}=H(\widehat{\Z}).
+\]
+For a neat open compact \(K\subset G(\widehat{\Z})\) and
+an open compact \(L\subset L_{\max}\), consider
+\begin{align*}
+ X_K &= G(\Q)\backslash G(\A)/
+       \bigl(\mathbf R_{>0}\,\mathrm{SO}(2n)K\bigr),\\
+ Y_L &= H(\Q)\backslash H(\A)/
+       \bigl(\mathbf R_{>0}\,\mathrm{SO}(n)^2 L\bigr).
+\end{align*}
+The positive scalar group is the same in both quotients.  In
+particular the relative scale of the two blocks contributes one
+of the \(d\) real dimensions of \(Y_L\).  Orient its components
+by a fixed left-invariant orientation at infinity.
+
+Put \(L_0=H(\A_f)\cap K\).  If \(x\in G(\A_f)\) and
+\(L\subset xKx^{-1}\), the map
+\[
+             j_x:Y_L\longrightarrow X_K,\qquad [h]\longmapsto[hx]
+\]
+is proper.  Indeed the block inclusion before quotienting by
+finite levels is proper by \cite[(4.9)]{JST}, and right translation
+is a homeomorphism.  The level projections are proper since they
+are quotients by compact groups.  Thus the inverse image of a
+compact set in \(X_K\) is the projection to \(Y_L\) of the compact
+inverse image obtained before taking levels.
+
+Identify an even Dirichlet character \(\chi\) with the idele class
+character taking a uniformizer at an unramified prime \(q\) to
+\(\chi(q)\).  On \(\Z_q^\times\) its local component is the inverse
+of the corresponding Dirichlet factor.  Write
+\(\nu(h)=\det h_1/\det h_2\).  When \(\chi\circ\nu\) is trivial
+on \(L\) it is constant on each component \(D\) of \(Y_L\), with
+value \(\chi_D\).  For \(\Omega\in H_c^d(X_K,\C)\) put
+\[
+   P_L(x,\chi)=\sum_D\chi_D
+             \bigl\langle j_x^*\Omega,[D]_{\mathrm{BM}}\bigr\rangle,
+\]
+using the integral Borel--Moore fundamental classes.
+
+\begin{proposition}\label{prop:indexed-period}
+There are a product level \(K\) as above, a class \(\Omega\), a
+\(K\)-fixed pure tensor \(v_f=\bigotimes_q v_q\in\Pi_f\) and
+a constant \(c_\infty\ne0\) such that
+\begin{equation}\label{eq:indexed-period}
+ \frac{P_L(x,\chi)}{[L_{\max}:L]}
+   =c_\infty L(1/2,\Pi\otimes\chi)
+       \prod_{q} Z_q^\circ\bigl(\Pi_q(x_q)v_q,1/2,\chi_q\bigr)
+\end{equation}
+for all \(x,L,\chi\) as above.  The normalized local integrals
+are finite and almost all are one.  At \((x,\chi)=(1,1)\) they
+are all one.  In particular \(P_{L_0}(1,1)\ne0\), and
+\(P_L(x,\chi)\ne0\) implies \(L(1/2,\Pi\otimes\chi)\ne0\).
+
+There are finitely many \(c_a\in\C\), independent of \(x,L,\chi\),
+such that each unweighted component pairing belongs to
+\(\sum_a\Z c_a\).
+\end{proposition}
+
+\begin{proof}
+By modularity \cite[Theorem A]{BCDT} and Newton--Thorne \cite[Theorem~A]{NT}, the
+positive symmetric powers of the non-CM curve \(E\) are cuspidal
+with the symmetric power parameters.  The central character
+of \(\Pi\) is trivial.  On determinant-one parameters the
+Clebsch--Gordan decomposition gives
+\[
+    \bigwedge\nolimits^2\Sym^{2n-1}
+          =\bigoplus_{a=0}^{n-1}\Sym^{4a},
+\]
+since the alternating summands correspond to odd numbers of
+contractions.  The quadratic twist disappears from the exterior
+square.  The partial exterior-square \(L\)-function therefore has
+a simple pole at one.  The trivial summand gives the pole and
+the standard partial \(L\)-functions of the other unitary cuspidal
+summands are regular and nonzero there.
+
+Here is a direct check of the last assertion using the same
+symmetric power functoriality. For \(b>0\) let \(t_b(q)\) be the
+trace of the unitary \(b\)-th symmetric power at a good prime and
+let \(r_b\ge0\) be the order at one of its partial \(L\)-function.
+Cuspidality gives holomorphy there, and deleting Euler factors
+introduces no poles. For real \(s\downarrow1\), taking logarithms gives
+\[
+ \sum_q t_b(q)q^{-s}=-r_b\log(1/(s-1))+O_b(1)
+\]
+over the good primes, since the unitary roots have modulus one.
+But \(t_b^2=1+\sum_{j=1}^b t_{2j}\) by Clebsch--Gordan.
+For even \(b>0\), if \(r_b>0\) the sum of \(t_b(q)^2q^{-s}\)
+is bounded above. Cauchy--Schwarz then contradicts the displayed
+asymptotic. This proves the asserted nonvanishing for \(b=4a>0\).
+The pole now gives the Shalika model with trivial multiplier
+\cite[Proposition~2.5 and Remark~2.6]{JST}.
+
+At infinity the parameter is the sum of the inductions from
+\(\C^\times\) of angular characters of powers \(2n-1,2n-3,\ldots,1\).
+Twisting by the real sign preserves each induction.  This is the
+cohomological representation of \cite[\S5.1, (58)--(59)]{Sun}
+for highest weight zero.  The trivial coefficient system is
+balanced at shift zero, its only critical shift
+\cite[Definition~2.19 and Proposition~2.20]{JST}.  Choose a
+degree-\(d\) class with nonzero archimedean modular symbol by
+\cite[Theorem~3.11]{JST}, with real character one.
+To specify the sign, a reflection in one block acts on its
+symmetric tangent matrices with determinant \((-1)^{n+1}\).
+Removing the common scalar leaves that determinant unchanged.
+Thus the detected line has sign \((-1)^{n+1}\) under
+\(\mathrm O(2n)/\mathrm{SO}(2n)\), by
+\cite[(68)--(70) and Theorem~5.5]{Sun} with both block
+characters trivial.  In particular we use the negative line for
+even \(n\).  The same class works for every even \(\chi\).
+
+Fix the standard additive character and factor the global Shalika
+functional as in \cite[(4.1)--(4.4)]{JST}.  For the local Shalika functional
+\(\mathcal S_q\), the normalized Friedberg--Jacquet integral is
+\[
+ Z_q^\circ(w,s,\chi_q)=
+ \frac{\displaystyle\int_{\GL_n(\Q_q)}
+   \mathcal S_q\bigl(\Pi_q(m(g))w\bigr)
+   \chi_q(\det g)|\det g|_q^{s-1/2}\,dg}
+ {L(s,\Pi_q\otimes\chi_q)}.
+\]
+Here \(m(g)=\operatorname{diag}(g,I_n)\) and \(\GL_n(\Z_q)\)
+has volume one.  The formula holds for
+\(\Re s\) large and we use its continuation
+\cite[(2.6), Proposition~2.10]{JST}.
+At each unramified finite place take the spherical vector on which the
+Shalika functional is one.  By Lemma~2.9 and part~(6) of that
+proposition its normalized integral is one for all unramified
+characters.  At the remaining finite places choose \(v_q\) by
+part~(4) for the trivial character.  Part~(5) makes the normalized
+integral a Laurent polynomial in \(q^s\) for every finite test
+vector and local character.  In particular, changing the character
+at a bad place cannot introduce a pole at the center.
+
+Tensor the chosen archimedean class with \(v_f\).  Its image in
+compactly supported cohomology by \cite[(4.8)]{JST} is represented
+by a class \(\Omega\) at some sufficiently small neat product level
+\(K\) fixing \(v_f\).  We take \(K_q=G(\Z_q)\) outside a fixed
+finite set.  Pullback by right translation from level \(K\) to
+\(xKx^{-1}\) replaces \(v_f\) by \(\Pi_f(x)v_f\).
+The modular symbol of \cite[\S4.2, (4.10)--(4.14)]{JST} then
+restricts this class to the block space and weights it by
+\(\chi\circ\nu\).  Its integral is the component sum divided by
+\([L_{\max}:L]\), as in \cite[(4.7)]{JST}.  Passing to a smaller
+level multiplies both the sum and the index by the covering
+degree, so this formula also holds when the two representatives
+in the direct limit are compared at a common refinement.
+Proposition~4.3 of \cite{JST} now gives \eqref{eq:indexed-period},
+with the fixed archimedean symbol and the archimedean
+\(L\)-factor absorbed in \(c_\infty\).  The assumed nonzero
+central value gives the assertion at \((1,1)\).
+
+Finally \(X_K\) has a compactification by a finite cell pair
+with its boundary, by Borel--Serre reduction theory.  Thus
+\(\Omega=\sum_a c_a\Omega_a\) for finitely many integral
+compactly supported classes \(\Omega_a\).  Proper pullback
+and evaluation on \([D]_{\mathrm{BM}}\) preserve integrality.
+This gives the asserted fixed span.
+\end{proof}
+
+We record two uses of the normalization.  First, fixing the other
+local vectors in the right side of \eqref{eq:indexed-period}
+gives a possibly zero functional \(\Lambda\) at \(q\).  By
+\cite[(2.8) and Proposition~2.10(3)]{JST} it satisfies
+\[
+ \Lambda\bigl(\Pi_q(h)w\bigr)
+       =\chi_q(\det h_2/\det h_1)\Lambda(w)
+       \qquad(h\in H(\Q_q)).
+\]
+This transformation law applies to the period after division
+by the index.
+
+Second, let \(P_*\) be any nonzero indexed evaluation, for example
+one taken at the exact conductor support of an earlier twist.
+All such evaluations lie in the finite-dimensional
+\(\overline{\Q}\)-span of the \(c_a\).  Choose a
+\(\overline{\Q}\)-linear map from this span to \(\overline{\Q}\)
+sending \(P_*\) to one.  The images of the \(c_a\) lie in a single
+number field and are integral away from finitely many primes.
+These exceptions can depend on \(P_*\).  At a new order prime we
+may have to clear denominators even though the initial evaluation
+was nonzero.  Throughout we use only the implication from a
+nonzero projected evaluation to a nonzero period.

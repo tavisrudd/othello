@@ -1,0 +1,161 @@
+\section{Adding one conductor prime}\label{sec:local}
+
+Fix a member of the list and suppress \(i\). At a good prime \(q\)
+write \(v=v_q\) for the spherical vector and
+\(\alpha_1,\ldots,\alpha_{2n}\) for the unitary Satake parameters.
+For the double coset with \(a\) diagonal entries \(q\) and the
+remaining entries \(1\), let \(\lambda_a\) be the eigenvalue of its
+characteristic function, giving the spherical compact volume one.
+Put
+\begin{equation}\label{eq:satake}
+ A(X)=\sum_{a=0}^{2n}\lambda_a X^a,\qquad
+ \lambda_a=q^{a(2n-a)/2}e_a(\alpha_1,\ldots,\alpha_{2n}),
+\end{equation}
+where \(e_a\) is the elementary symmetric polynomial.
+See \cite[(3.14), (6.7)]{Satake}. In normalized upper triangular induction a pivot set
+\(I\) for the \(q\)'s gives \(q^b\) representatives with
+\(b=\#\{(i,j):i<j,\ i\in I,\ j\notin I\}\), by the free entries
+above the diagonal. The square root of the Borel modulus contributes
+\(q^{a(2n-a)/2-b}\), giving \eqref{eq:satake}.
+
+Write \(u(B)=\left(\begin{smallmatrix}1&B\\0&1\end{smallmatrix}\right)\).
+We seek the scalar for \(u(I_n/q)\) in an indexed period. Let
+\(\Lambda\) be any linear functional satisfying
+\[
+ \Lambda(\Pi_q(\operatorname{diag}(h_1,h_2))w)
+ =z^{\ord_q(\det h_2)-\ord_q(\det h_1)}\Lambda(w),\qquad z\in\C^\times.
+\]
+Here \(\ord_q(q)=1\).
+For \(n=1\), the two coordinate lines give \(z+z^{-1}\) times
+\(\Lambda(v)\) in the first Hecke sum. The \(q-1\) other lines each
+give \(z^{-1}\Lambda(\Pi_q(u(1/q))v)\). Thus
+\[
+ (q-1)\Lambda(\Pi_q(u(1/q))v)=(z\lambda_1-z^2-1)\Lambda(v).
+\]
+We compute the corresponding polynomial in all ranks.
+
+Let \(\Gbin{h}{a}\) count \(a\)-planes in \(\F_q^h\), with value
+zero outside \(0\le a\le h\), and set \(J_h(X)=\sum_a\Gbin{h}{a}X^a\).
+Define \(D_k(Z)\) by matching coefficients through degree \(n\) in
+\begin{equation}\label{eq:flags}
+ A(X)=\sum_{k=0}^n D_k(Z)X^k J_{n-k}(X/Z)J_{n-k}(ZX).
+\end{equation}
+The system is triangular with ones on the diagonal. Since the
+Satake multiset is reciprocal with product one, \(A\) is reciprocal
+about degree \(n\). Each summand on the right has the same symmetry
+by \(\Gbin{h}{a}=\Gbin{h}{h-a}\). Thus \eqref{eq:flags} holds in all
+degrees. The Laurent exponents of \(D_k\) lie between \(-k\) and \(k\)
+by induction. In particular \(\trans_q(Z)=Z^nD_n(Z)\) is a polynomial.
+
+\begin{proposition}\label{prop:transition}
+For \(B_k\in M_n(\Z_q)\) of rank \(k\) on reduction,
+\[
+ \Gbin{n}{k}^{\!2} |\GL_k(\F_q)|
+ \Lambda(\Pi_q(u(B_k/q))v)=z^kD_k(z)\Lambda(v).
+\]
+In particular the indexed full-rank multiplier is \(\trans_q(z)\).
+For any prime \(\ell\mid q-1\) the polynomial has \(\ell\)-integral
+coefficients and
+\begin{equation}\label{eq:unit}
+ \trans_q(Z)\equiv(-1)^n\prod_{j=1}^{2n}(1-\beta_j Z)\pmod{\ell},
+ \qquad \beta_j=q^{-1/2}\alpha_j .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The value on the translate depends only on the residual rank.
+Changing the lift introduces a right integral unipotent, and integral
+block changes of basis preserve both the functional and the spherical
+vector. Use the convention \(|\GL_0|=1\).
+
+The right cosets in the \(a\)-th Hecke sum are lattices between
+\(q\Z_q^{2n}\) and \(\Z_q^{2n}\) of residual codimension \(a\).
+In the reduced sum \(V\oplus W\) of the two blocks, write \(b\) for
+the codimension in \(V\) of the intersection and \(e\) for the
+codimension in \(W\) of the projection. Then \(b+e=a\). Once these
+subspaces are fixed, the remaining datum is a map from the projection
+to the quotient of \(V\) by the intersection. In adapted bases the
+lattice has representative
+\[
+ \operatorname{diag}\bigl(\operatorname{diag}(qI_b,I_{n-b}),
+                          \operatorname{diag}(I_{n-e},qI_e)\bigr)
+ u(B/q),
+\]
+where the first \(b\) rows and first \(n-e\) columns of \(B\) contain
+the map and all other entries vanish. The diagonal factor contributes
+\(z^{e-b}\).
+
+For maps of rank \(k\), counting the two subspaces, then image,
+kernel and isomorphism gives
+\[
+ \Gbin{n}{b}\Gbin{n}{e}\Gbin{b}{k}\Gbin{n-e}{k}|\GL_k(\F_q)|
+ =\Gbin{n}{k}^{\!2}\Gbin{n-k}{b-k}\Gbin{n-k}{e}|\GL_k(\F_q)|.
+\]
+With \(b=k+t\) the weight is \(z^{-k}z^{-t}z^e\).
+Summing with \(X^{b+e}\) gives the two \(J\)-factors of
+\eqref{eq:flags}. Comparing triangular coefficients with
+\(A(X)\Lambda(v)\) proves the first assertion, even if \(\Lambda(v)=0\).
+
+The \(\beta_j\) are the degree \(2n-1\) monomials in the two elliptic
+Frobenius roots multiplied by \(\kappa(q)/q^n\).
+Thus \(\lambda_a=q^{a(2n+1-a)/2}e_a(\beta)\) lies in \(\Z[1/q]\).
+Triangularity preserves integrality away from \(q\). Since the Gaussian
+binomials specialize to ordinary binomials at \(q=1\), \(J_h(-1)\)
+is divisible by \(q-1\) for \(h>0\). Substitution of \(X=-Z\) in
+\eqref{eq:flags} now gives \eqref{eq:unit}.
+\end{proof}
+
+\subsection{Comparison with the inverse Euler factor}
+The transition for one translate usually differs from the inverse
+Euler polynomial. The latter is obtained by combining all ranks.
+Indeed,
+\begin{equation}\label{eq:allranks}
+ q^{n(n+1)/2}\prod_j(1-\beta_j Z)
+ =\sum_{k=0}^n(-1)^k Z^kD_k(Z)\prod_{t=1}^{n-k}(q^t-1).
+\end{equation}
+To see this, apply to \eqref{eq:flags} the linear map over Laurent
+polynomials in \(Z\) sending \(X^a\) to
+\((-Z)^a q^{(n-a)(n-a+1)/2}\). On the left use \eqref{eq:satake}.
+On the right set \(h=n-k\) and fix the exponent \(s\) in \(J_h(ZX)\).
+After extracting \(D_k(Z)(-Z)^k(-Z^2)^s\Gbin{h}{s}\), the sum over
+the exponent in \(J_h(X/Z)\) is
+\[
+ q^{(h-s)(h-s+1)/2}\prod_{t=0}^{h-1}(1-q^{t-(h-s)})
+\]
+by the finite \(q\)-binomial theorem. The factor at \(t=h-s\) kills
+every \(s>0\), and \(s=0\) gives the product in \eqref{eq:allranks}.
+
+This is the spherical relation of Graham and Shah
+\cite[Theorem 7.1 and \S7.6]{GS} after converting to indices for the
+full block stabilizers and removing a factor \(q^{n(n-1)/2}\).
+In their notation the alternating subspace chains give
+\(\lambda_m^{\rm GS}=(-1)^{m+1}q^{\binom m2}\Gbin{n}{m}\)
+by the subspace M\"obius formula, with \(\lambda_0^{\rm GS}=-1\).
+Dividing their translate coefficients by the rank counts \(c_{k,n}\)
+gives
+\[
+ \frac{(q-1)b_k}{c_{k,n}}
+ =\sum_{m=k}^n(-1)^m q^{\binom m2+n(n-m)}\Gbin{n-k}{m-k}
+ =(-1)^k q^{\binom n2}\prod_{t=1}^{n-k}(q^t-1).
+\]
+Here the first equality uses \cite[(7.22)]{GS} and the second is
+again the finite \(q\)-binomial theorem. We will need only the
+full-rank term and its reduction \eqref{eq:unit}.
+
+\subsection{The period at a squarefree level}
+For a finite set \(S\) of good primes with full spherical level,
+put \(x_S=u(I_n/q)\) at \(q\in S\) and identity elsewhere. Set
+\(L_S=H(\A_f)\cap x_SKx_S^{-1}\). At \(q\in S\) the integral blocks
+must agree modulo \(q\), so the index relative to \(L_0\) gains
+\(|\GL_n(\F_q)|\). Write \(P_S(\chi)=P_{L_S}(x_S,\chi)\)
+for even characters supported on \(S\) of conductor dividing
+\(\prod_{q\in S}q\). The determinant ratio is \(1\) modulo \(q\)
+on the level, so the weights descend. For \(q\notin S\) good,
+freeze the other places in the normalized period of
+Proposition~\ref{prop:indexed-period}. The multiplier law there
+and Proposition~\ref{prop:transition} give
+\begin{equation}\label{eq:delete}
+ P_{S\cup\{q\}}(\chi)=\trans_q(\chi(q))P_S(\chi).
+\end{equation}
+Here \(\chi(q)\) is the arithmetic Frobenius value. The new index
+has already been included in \(\trans_q\).
