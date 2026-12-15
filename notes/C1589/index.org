@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1589
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
 :CREATED_BY: gpt-6.3-astra-high
@@ -31,6 +31,8 @@
   Note: Combined scope approved. Integrate after C1590 priority check and obtain a new cold read.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 16:17]
+  User: tavis
 :END:
 #+title: C1589 — strand-deletion-images — recognize all feasible strand sets and test selection complexity
 #+date: 2026-12-14
@@ -52,7 +54,7 @@
 :ADDED: [2026-12-14 Mon 13:26]
 :END:
 
-Private proof under =notes/C1589/=. Use the full lattice test at 34cc9572f. Keep the reviewed draft unchanged until the scope decision.
+Approved integrated edition in =papers/strand-deletion-images/= and supporting records here. See [[file:edition.org][editorial brief]].
 
 * DONE strand-deletion-images — recognize all feasible strand sets and test selection complexity
 :PROPERTIES:
@@ -102,9 +104,14 @@ addition to =strand-deletion-images= if the comparison holds.
 :END:
 Tavis agreed on 14 December to the [[file:placement.org][combined scope]]. Fresh review required for expansion.
 
-* NEXT Integrate the family index and ordinary-word reduction
+* STARTED Integrate the family index and ordinary-word reduction
 :PROPERTIES:
 :ID: org:01a2764e-5e87-72e4-bed2-580c6480fb4e
 :ADDED: [2026-12-14 Mon 13:46]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "NEXT" [2026-12-14 Mon 19:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 Follow the [[file:placement.org][brief]] and arrange a fresh referee read before export.
