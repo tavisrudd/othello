@@ -1,5 +1,26 @@
 \section{Equal Pauli filtrations and different survival}\label{sec:cylinders}
 
+First compare the two observation models in the single-qubit case.
+
+\begin{proposition}\label{prop:mesh}
+For single-qubit sites on any code, write \(S_1(P)\) for the
+singleton optimum. Then \(S_1(P)/2\le S(P)\le S_1(P)\).
+For a fixed input the two suprema coincide.
+\end{proposition}
+\begin{proof}
+Up to phase a single-qubit change lies on a circle
+\(\exp(i\theta R)\) with \(R\) a traceless Hermitian involution.
+For any fixed input density matrix the survival along that circle
+has form \(a+b\cos(2\theta)+c\sin(2\theta)\).
+Its nonempty superlevel sets are connected modulo \(\pi\), so one
+can join the two endpoints without dropping below the smaller
+endpoint value. Restore phases continuously. For best-input survival,
+use the equal mixture of the maximizing inputs at the two ends of
+each step. Its survival bounds best-input survival from below.
+The reverse inequalities follow by subdivision as in the proof of
+Theorem~\ref{thm:uniform-target}.
+\end{proof}
+
 \begin{theorem}\label{thm:cylinders}
 For every \(L\ge d\ge3\) there are two CSS codes of the same length
 and distance \(d\), each encoding two qubits, with \(w\le8\) and
@@ -12,7 +33,7 @@ In fact on the latter code both implementations attain this lower
 bound throughout on an entire fixed two-dimensional input space.
 \end{theorem}
 
-Thus for \(L/d\) unbounded even the exponential scale of best-input
+Thus as \(L/d\to\infty\) even the exponential scale of best-input
 survival escapes the filtration. The construction sweeps a controlled
 gate twice. The split checks at the moving boundary depend on the
 circumference, whereas the target string runs the length of the cylinder.
@@ -155,22 +176,3 @@ In particular the protected space contains a state with orthogonal
 initial and final codewords. Other directions can disappear completely.
 Just after the bottom horizontal row, every odd control word induces
 a nonzero mask on that row alone and thus violates a target plaquette.
-
-\begin{proposition}\label{prop:mesh}
-For single-qubit sites on any code, write \(S_1(P)\) for the
-singleton optimum. Then \(S_1(P)/2\le S(P)\le S_1(P)\).
-For a fixed input the two suprema coincide.
-\end{proposition}
-\begin{proof}
-Up to phase a single-qubit change lies on a circle
-\(\exp(i\theta R)\) with \(R\) a traceless Hermitian involution.
-For any fixed input density matrix the survival along that circle
-has form \(a+b\cos(2\theta)+c\sin(2\theta)\).
-Its nonempty superlevel sets are connected modulo \(\pi\), so one
-can join the two endpoints without dropping below the smaller
-endpoint value. Restore phases continuously. For best-input survival,
-use the equal mixture of the maximizing inputs at the two ends of
-each step. Its survival bounds best-input survival from below.
-The reverse inequalities follow by subdivision as in the proof of
-Theorem~\ref{thm:uniform-target}.
-\end{proof}

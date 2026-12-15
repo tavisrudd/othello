@@ -119,7 +119,9 @@ but can be applied in two updates of \(d\) sites each.
 For \(j\ge0\) let
 \(\mathcal G_j\) be the group generated, modulo phase, by the logical
 Paulis that have a representative on some allowed set plus at most
-\(j\) other sites. These groups increase with \(j\). The first
+\(j\) other sites. Commutation of projective Paulis means vanishing
+binary symplectic pairing, equivalently commutation of their
+representatives. These groups increase with \(j\). The first
 nontrivial one occurs at \(j=t\).
 
 \begin{theorem}[Prescribed Pauli]\label{thm:target}
@@ -167,16 +169,14 @@ The upper bounds hold also along continuous paths with \(h\)
 computed for single-site updates.
 \end{theorem}
 
-The fraction has a sharp dependence on the number of correctable
-regions in a partition, under the conditions of
-Theorem~\ref{thm:fraction}. For one logical qubit the largest
-singular value obeys the same exponential upper bound for large
-\(h\). This remains true if all other logical qubits have their
-Pauli algebra on a sufficiently small region
-(Theorem~\ref{thm:spectators}). In contrast, two codes with the
-same entire filtration \((\mathcal G_j)_j\) can have exponentially
-different optima even when we protect a fixed two-dimensional space
-throughout the better implementation (Theorem~\ref{thm:cylinders}).
+For one logical qubit the best input also obeys the full exponent
+for large \(h\), even with localized spectators
+(Theorem~\ref{thm:spectators}). With more logical qubits,
+Theorem~\ref{thm:fraction} gives sharp fractions under partition
+hypotheses. But the entire filtration \((\mathcal G_j)_j\) can agree
+for two codes while one protects a fixed two-dimensional input space
+exponentially better than the other protects even its best input
+(Theorem~\ref{thm:cylinders}).
 
 \paragraph{Why closed words help.}
 Even the identity \(UU^*=I\) need not survive compression.
@@ -189,7 +189,7 @@ them by polynomials gives a sum in which each term acts on fewer than
 \(d\) qubits. Its compression is therefore exactly scalar.
 
 The difficulty is that the polynomials can be enormous far from the
-code. We work from the right. The factors already replaced produce
+code. For a closed word we work from the right. The factors already replaced produce
 only low-weight errors, and the exact factors still on the left
 contract the error of the next replacement. This estimate lets us
 apply the familiar nested Pauli commutators for exact transversal

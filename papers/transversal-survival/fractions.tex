@@ -11,7 +11,7 @@ class together with any allowed update set and at most
 \(\lfloor\lambda h\rfloor\) further sites compresses to an even
 matrix, for fixed \(\lambda>0\). Suppose also that each check
 block \(B_i\) admits its own partition into at most \(s\)
-correctable pieces. For some \(c,\kappa>0\) depending only on
+correctable pieces, each a union of whole sites. For some \(c,\kappa>0\) depending only on
 \(r,s,\lambda\) and the local bounds, at some vertex at least
 \begin{equation}\label{eq:fraction}
          \left\lceil N\min\{2^{1-s},(1-e^{-\kappa h})2^{2-r}\}\right\rceil
@@ -37,7 +37,8 @@ to control the mean by these common failures.
 
 \begin{lemma}\label{lem:local-energy}
 Assume only the local partition hypothesis of
-Theorem~\ref{thm:fraction}. Put \(p=2^{s-1}\). If fewer than
+Theorem~\ref{thm:fraction}, with pieces consisting of whole sites.
+Put \(p=2^{s-1}\). If fewer than
 \(N/p\) squared singular values of \(A(U)\) are at most \(e^{-b}\),
 then \(e(U)\le C_* b\) for a constant depending only on \(s\)
 and the local bounds.
@@ -145,6 +146,18 @@ the same estimate holds by \(p_i(U)\le1\).
 Summing over indices and colours proves the lemma.
 \end{proof}
 
+A piece cannot split an entangling site in this lemma. For example,
+make each of three rows a site containing two Bell pairs. Repeat
+each of the sixteen Bell basis products in all three rows to encode
+a basis. Pauli checks equate the four \(XX,ZZ\) eigenvalue bits
+on adjacent rows. Each check block consists of two rows. Its two
+pieces taking respectively the first and second halves of every pair
+are correctable. Their marginals are maximally mixed on basis inputs
+and the third row kills cross terms. But transposing two alphabet
+states on the middle site gives fourteen unit singular values and
+two zeros. For \(s=2\) the hypothesis on the singular values holds
+for arbitrarily small \(b>0\), while \(e(U)>0\).
+
 \begin{proof}[Proof of the bound in Theorem~\ref{thm:fraction}]
 Use the mixed words of Section~\ref{subsec:mixed} on the first
 \(l=r-1\) classes with all logical Paulis, available by cleaning.
@@ -188,8 +201,9 @@ with \(\lambda=1/2\). The minimum in~\eqref{eq:fraction} for
 \end{proof}
 
 \subsection{A path losing just two directions}\label{subsec:shares}
-We show sharpness for \(s=r-1\) by constructing codes with
-\(N=2^{r-1}\). First consider any orthonormal alphabet of row states
+In our examples for \(s=r-1\) and \(N=2^{r-1}\), the predicted
+loss is two directions. To see why two is natural for repeated
+rows, consider any orthonormal alphabet of row states
 \(v_1,\ldots,v_N\), with basis encodings \(v_i^{\otimes L}\).
 For a product over the rows the compressed entries are
 \[
