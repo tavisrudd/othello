@@ -10,6 +10,7 @@
 - [2026-11-26 Thu 20:07] [[file:../C1237/index.org][C1237]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
 - [2026-12-15 Tue 10:28] [[file:../C1646/index.org][C1646]] — Named edits: exact separating-length formula, labelled source is the quotient. Profile edits: counts are exact once refusals are total. Jointly legal comparison need not be transitive. See notes/C1646/report.org.
 - [2026-12-15 Tue 10:36] [[file:../C1644/index.org][C1644]] — Track comparisons complete in report.org with scope recommendation in the card. Jointly legal criterion in C1646 needs a positive-score correction; cancellation explains whole-menu moves only. No priority claim; inaccessible sources listed as gaps.
+- [2026-12-15 Tue 11:09] [[file:../C1645/index.org][C1645]] — Free deletion bound K-1 sharp; exact fixed-reward test for single-option jobs; mandatory service harmless; prefixes unbounded and, with two resources, can lose information. See notes/C1645/report.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

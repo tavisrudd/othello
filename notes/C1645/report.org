@@ -1,0 +1,270 @@
+#+title: C1645: the smallest distinguishing allocation context
+#+date: 2026-12-15
+
+* Answer
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b7be913d49
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+Private working result. No priority is claimed. The unrestricted deletion
+bound was already derived in [[file:../C1644/report.org][C1644]] from the C980 argument.
+
+1. With free deletion, at most K - 1 outside families separate two tables,
+   where K = r_1 + r_2 is the total capacity. This is attained.
+2. For single-option jobs with fixed rewards there is an exact test. It uses
+   only the best few jobs of each load, so its work does not grow with the rest
+   of the catalogue once those are selected.
+3. Forcing families to be served costs nothing. The obstruction is an unused
+   family that the rules do not let us delete.
+4. Required groups and prerequisites have a sharp closure bound. For prefixes
+   of a fixed list, no bound depends only on capacity and component scores.
+5. With two resources and rewards no smaller than the component's score unit,
+   no single ordered list identifies every component. One resource has no
+   such obstruction.
+6. The longest useful single test has K - 1 jobs. Identifying all components
+   in one batch needs exactly (r_1+1)(r_2+1) - 1 tests.
+
+* Model
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b6f660165a
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+The capacity is B = (r_1, r_2), with K = r_1 + r_2. Everything below except
+the two-resource statements also holds for one resource. A component is a
+table V on the box 0 ≤ i ≤ B, nondecreasing, with nonnegative integer scores.
+Skip is allowed, so V(0) = 0.
+There is one boundary state.
+
+An outside family is a finite menu of options with nonzero load and positive
+integer reward. At most one option is used and skip is free unless stated. For
+a collection T, g_T(b) is the best outside reward at load at most b. The
+observer reads one number at the full capacity:
+
+: R_T(V) = max over i of V(i) + g_T(B - i).
+
+Only the best score is read, so ties and labels play no role. If every budget
+could be read, the empty collection would separate unequal tables.
+
+*Controls.* The convolution identity is the definition above. For pooling, let
+V allow only load (1,0) worth 1, and let W also allow (0,1) worth 1. Both pooled
+tables are 1 from total budget 1. At B = (1,1) an outside job of load (1,0)
+worth 2 gives 2 and 3. The vector tables already differ at (0,1).
+
+* Which deletions are safe
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b5cf8ae40b
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+*Theorem 1.* Suppose T separates V and W, with R_T(V) > R_T(W). Fix an optimum
+for V and let U be the families it uses. Every T' with U ⊆ T' ⊆ T also
+separates. Moreover |U| ≤ K - 1.
+
+Proof. The optimum survives in T', so R_{T'}(V) ≥ R_T(V). Deletion cannot help
+W. If the component receives i, then V(i) > W(i), so i is nonzero. Each family
+in U uses at least one unit of the remainder. ∎
+
+The bound K - 1 is attained for every B. Let V be 1 on all nonzero budgets,
+and let W agree except W(e_1) = 0. Offer unit jobs worth 1. The tables are
+separated by jobs filling B - e_1 exactly. With fewer jobs, the same best
+outside reward leaves more than e_1, where V = W.
+
+The size of a legal test is therefore the cost of the smallest permitted set
+between U and T.
+
+| Legality rule                           | Families needed              | Status                         |
+|-----------------------------------------+------------------------------+--------------------------------|
+| any subcollection                       | at most K - 1                | sharp                          |
+| unions of disjoint groups of size q     | at most q(K - 1)             | sharp                          |
+| prerequisites, each job needs at most q | at most q(K - 1)             | q counts the job itself        |
+| every selected family must be served    | at most K - 1                | no deletion needed             |
+| prefixes of a fixed list                | position of last used family | no bound from B and V, W alone |
+
+For sharpness of the group bound, put one unit job worth 1 and q-1 jobs of
+load B worth 1 in each group, using the pair above. When every selected family
+must be served and every option has nonzero load, the V optimum uses all of T,
+so U = T. A mandatory family with a zero-load option is an optional family
+plus a constant, after subtracting that option's reward.
+
+If the component itself is mandatory, i may be 0 and the bound becomes K.
+This is attained: compare a component of constant value 0 with one that must
+take load e_1, value 0, against unit jobs worth 1 that fill B.
+
+* An exact test for fixed rewards
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b42ab0e332
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+Take single-option jobs, any subcollection permitted.
+
+*Theorem 2.* Some permitted T gives R_T(V) > R_T(W) exactly when there is a set
+U of jobs with total load l(U) ≤ B such that, for i = B - l(U) and every
+D ⊆ U,
+
+: reward(D) > W(i + l(D)) - V(i).
+
+For each load it suffices to consider the highest-reward jobs of that load, and
+for D the lowest-reward jobs among those chosen.
+
+Proof. By Theorem 1 take T = U, with the optimum for V using all of U. Raise the
+component budget to B - l(U) by monotonicity. The best W reading is the maximum
+over retained subsets X = U \ D of W(i + l(D)) + reward(X). Comparing it with
+V(i) + reward(U) gives the inequalities. Replacing a chosen job by a better one
+of equal load preserves all of them. ∎
+
+Here is the meaning. Dropping jobs D frees l(D). A difference at i is visible
+when every such set is worth more than the advantage W gains from that
+capacity over V at i. Otherwise it is masked. The case D = ∅ says V(i) > W(i).
+
+- At most the top min over k of floor(r_k / w_k), taken over w_k > 0, jobs of
+  each load w can matter. The decision depends on those rewards only.
+- For unit jobs, let S_k(c,j) be the sum of the j lowest rewards among the top c
+  jobs on resource k. The test asks, for some i, that S_1(c_1,j_1) + S_2(c_2,j_2)
+  exceed W(i+j) - V(i) for all j ≤ c = B - i. This takes a number of
+  comparisons at most quadratic in the number of cells.
+- Masked example: B = 2, V = (0,1,3), W = (0,2,3), unit jobs worth 1. The only
+  difference is at 1, where the job is worth 1 and the freed unit is worth 1.
+- For menus the same argument compares the chosen options with every other
+  selection from the same families. The reduction to top rewards is lost,
+  since a better menu may also help W.
+- With tunable rewards, the visible cells are exactly B - l(U) over packable U.
+  Rewards above the largest component score make every such cell readable.
+
+* Prefixes of a fixed list
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b36251be4f
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+*Proposition 3.* The first separating prefix can be arbitrarily late with B = 2
+and component scores 0 and 1, even when every job changes the outside table
+and every step raises the reading.
+
+Proof. Take V = (0,0,1) and W = (0,1,1). List jobs of load 2 worth 1, ..., N,
+then a job of load 1 worth N+1. After j ≤ N jobs, j ≥ 1, both readings are j.
+At the end they are N+1 and N+2. The last job alone separates them. ∎
+
+Thus the first useful job can be delayed without any visible sign. A bound must
+charge the catalogue. With M distinct single-option job types and unlimited
+repeats, at most MK list entries change g, since copies beyond K of one type
+are never used. The example shows that growth linear in M is necessary.
+
+*Theorem 4.* Let B = (1,1) and consider three components, each with routes worth
+h: route e_1 only, route e_2 only, or either route. If every outside reward is at
+least h, no fixed list of menus has prefixes separating "either" from both of
+the others. If a reward ρ with 0 < ρ < h is available, two jobs suffice.
+
+Proof. Separating "either" from e_1 only at a prefix T requires
+h + g(e_1) > g(B) and g(e_1) > g(e_2). The other separation requires the same
+with e_1 and e_2 exchanged, at a prefix T'. By symmetry suppose T ⊆ T'. Then
+g'(e_2) > g'(e_1) ≥ g(e_1) ≥ h. Within load e_1 or e_2 only one family can be
+used. If the families attaining g(e_1) in T and g'(e_2) in T' differ, then
+g'(B) ≥ g'(e_2) + h, a contradiction. If they are the same family, it lies in T,
+so g(e_2) ≥ g'(e_2) > g'(e_1) ≥ g(e_1), again a contradiction. For the converse
+list (e_1, ρ) and then (e_2, M) with M > ρ. The second condition is
+h + M > M + ρ. ∎
+
+Free selection separates these components with single jobs worth h. The loss is
+caused by the order alone. It is not a matter of test length.
+
+*Theorem 5.* Let s = min(r_1, r_2), and let components have scores 0 and 1. The
+least number of fixed lists whose prefixes identify every component is at least
+floor((s+1)/2) + 1 and at most s + 1. One list suffices for one resource.
+
+Proof. Upper bound: unit jobs worth 2, when they fit together with total load l,
+read V(B - l) plus a constant. Order k jobs on the smaller resource followed by
+all jobs on the larger one, for k = 0..s. The prefixes reach every cell. With
+one resource a single chain does so.
+
+Lower bound: for a nonzero cell a, let A_a be the component worth 1 on the
+nonzero cells not strictly below a. Compare it with A_a minus a. Writing
+a = B - l, separation requires g(l) = g(B), and g(m) < g(l) for every other
+l-incomparable load m. Let l and m be incomparable with l + m ≤ B. Suppose T
+separates at l, T' separates at m, and T ⊆ T'. Take optimal selections σ for l in
+T and σ' for m in T'. If σ uses a family absent from σ', adding its option gives
+g'(B) > g'(m), a contradiction. Otherwise replace options of σ' by those of σ
+whenever the latter are better. The load is still at most l + m, so equality
+g'(B) = g'(m) shows that σ' is at least as good on every family of σ. Those
+families lie in T, so g(m) ≥ g(l), a contradiction. Hence one list cannot
+serve both. The loads (t, M-t), 0 ≤ t ≤ M, with M = floor((s+1)/2), are
+incomparable with pairwise sums at most B. Each needs its own list. ∎
+
+For s = 1 the two bounds agree: two lists are needed and suffice.
+
+* One test and a family of tests
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b29be73590
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+*Theorem 6.* With any catalogue of integral rewards, a nonadaptive collection of
+tests identifying all 0/1 components has at least N = (r_1+1)(r_2+1) - 1 members.
+The catalogue of r_1 + r_2 unit jobs worth 1 attains N.
+
+Proof. Use the pairs A_a and A_a minus a above. They are separated by T exactly
+when a is the only cell x of A_a with g_T(B - x) = g_T(B). The set Z of all
+cells with that equality is closed downward. If it contained another maximal
+cell or a cell not below a, that cell would lie in A_a. So Z is exactly the set
+below a, and one test serves one a. Conversely, the jobs filling B - a separate
+any two 0/1 tables differing at a, by Theorem 2, and there are N such cells. ∎
+
+All these components are realizable: use one family with an option worth 1 at
+each minimal cell. Their number is C(r_1+r_2+2, r_1+1) - 1. An adaptive observer
+may use fewer tests, but at least the binary logarithm of that number, because
+each reading has two possible values on 0/1 components.
+
+* Handoff to C1647
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b158f2d37a
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+- Size parameters: capacities r_1 and r_2, cells N, score range, number of load
+  types, and the top rewards of each load.
+- Candidate lower bound: an exact summary of 0/1 components needs at least
+  log2( C(r_1+r_2+2, r_1+1) - 1 ) bits in the worst case, under the catalogue of
+  r_1 + r_2 unit jobs worth 1. For r_1 = r_2 = r this is 2r bits up to lower
+  order, while a dense bitmap uses r^2 + 2r. An explicit boundary path attains
+  the order.
+- Realizable examples: the three components of Theorem 4 and the cell pairs A_a.
+- Fixed rewards can shrink the required table. Theorem 2 decides which pairs
+  merge. It does not itself give the number of classes.
+
+* Relation to C980
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22b00663764c
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+The inference in Theorem 1 is the restriction step there: keep one witness and
+delete options that help only the other side. C980 can always restrict. Here
+the permitted catalogues need not allow it. Theorems 4 and 5 show that the loss
+can be one of information. Prior work on Theorems 2 to 6 has not been searched.
+
+* Finite control
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22afbd4fa495
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+: nix shell nixpkgs#python3 --command python3 notes/C1645/check_contexts.py
+
+The script compares Theorem 2 with brute-force readings over all subcatalogues,
+replays Proposition 3, checks that no listed test serves two cell pairs, and
+searches short lists for Theorem 4. Its domains are in the output and source.
+Theorem 5 and the group, prerequisite and mandatory rows are proved by hand
+only. Plain Python is used because the check enumerates ordered and restricted
+catalogues on tiny boxes. The card excluded new software, and this is a control
+only. There is no independent second implementation.
+
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a27ae5-55bc-75d9-89b5-22ae3354b3f4
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+- *Settled:* mandatory service looked like the hard case and is harmless. Its
+  families are all used by the witness.
+- *Settled:* two resources differ from one because two incomparable residual
+  budgets can require conflicting orders.
+- *Settled:* the threshold in Theorem 4 is the component's score unit. A small
+  earlier reward does not obscure the later test.
+- *Open:* the exact number of lists in Theorem 5 from s = 2, where the bounds
+  are 2 and 3.
+- *Open:* whether the factor K in MK is needed together with M.
+- *Open:* a catalogue reduction for menus with several options and fixed
+  rewards. The proof for single-option jobs does not extend.
+- *Open:* a count of classes under fixed rewards. Owner C1647, if needed there.

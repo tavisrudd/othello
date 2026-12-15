@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1645
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,13 @@
 - CARD_PRIORITY (none) → C [2026-12-15 Tue 10:14]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state TODO → STARTED [2026-12-15 Tue 11:05]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+- Card state STARTED → DONE [2026-12-15 Tue 11:09]
+  Note: Free deletion bound K-1 sharp; exact fixed-reward test for single-option jobs; mandatory service harmless; prefixes unbounded and, with two resources, can lose information. See notes/C1645/report.org.
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 #+title: C1645 — Bound the smallest distinguishing allocation context
 #+date: 2026-12-15
@@ -45,10 +52,15 @@ an explicit obstruction for two resources, a single boundary state
 and a fixed finite menu catalogue. Record any failure with the legal
 attachments and budgets. No new software or manuscript.
 
-* TODO Bound the smallest distinguishing allocation context
+* DONE Bound the smallest distinguishing allocation context
 :PROPERTIES:
 :ID: org:01a27ab1-55b2-7046-a45b-24d8660e548e
 :ADDED: [2026-12-15 Tue 10:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 11:09] \\
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 
 First verify the all-budget convolution control and the example where
@@ -67,3 +79,23 @@ Spend one pass on a sharper criterion for fixed rewards. Stop before
 adding boundary states if this case is unresolved. Supply C1647 with
 the realizable examples, exact size parameters and one candidate
 lower bound. Give C1642 the proved scope and any lost hypotheses.
+
+* Result
+:PROPERTIES:
+:ID: org:01a27ae5-55b1-73f4-b00c-795b598b2769
+:ADDED: [2026-12-15 Tue 11:09]
+:END:
+Full statements and proofs: [[file:report.org][report.org]]. Control: [[file:check_contexts.py][check_contexts.py]].
+
+- Free deletion: at most r_1 + r_2 - 1 outside families, sharp.
+- Fixed rewards, single-option jobs: an exact test using only the top jobs of
+  each load.
+- Groups and prerequisites: sharp bound for groups by closing the used jobs.
+  Mandatory service adds no cost. Prefixes have no bound from the interface.
+- Two resources: no one ordered list tells "either route" from each single
+  route when outside rewards are at least the route score.
+- A complete batch needs (r_1+1)(r_2+1) - 1 tests, each with at most
+  r_1 + r_2 - 1 jobs.
+
+For C1647 use the 0/1 components. A candidate storage lower bound is
+log2(C(r_1+r_2+2, r_1+1) - 1) bits.
