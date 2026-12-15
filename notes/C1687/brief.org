@@ -22,3 +22,18 @@ and prose stand unchanged. New drafting, recalibration, prose comparisons,
 visual design and export do not apply. Check source and rendering,
 formal scope, replay, and independent review before closing. Carry the
 existing scholarly review separately from the directed artifact review.
+
+* Source audit before independent replay
+
+Frozen Lean sources at bf0d7fe01. The annotation bundle is under
+directed review and lacks its reviewed digest baseline. Its uncommitted
+paths inside =papers/sym5-fano-selmer/= are =sym5_fano_selmer.tex=,
+=formal-annotations.tex=, all files containing theorem environments
+in =sections/= (01 through 05, 06-analytic-order, 06a-fano-class-29,
+06b-packet-comparison, 06b-packets, 06b-period, 06c-boundary,
+06c-deformation, 06c-incidence, 06c-integral-reciprocity, 06d-leading-term),
+=lean/verification/{claims.json,check_formal_artifact.py,refresh_claim_digests.py}=
+and =verification/dependency_graph.py=. The in-place manuscript build
+preserved the PDF byte for byte. An alternate output directory changed
+only the PDF trailer ID. The printed computational manifest has a pinned
+hash. Keep the original files of the computational supplement intact.
