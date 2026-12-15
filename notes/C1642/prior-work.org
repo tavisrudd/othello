@@ -1,0 +1,411 @@
+#+title: C1642: bounded prior-work check
+#+date: 2026-12-15
+
+* Scope and verdicts
+Statements compared are claims under separate proof review. No priority
+statement is made here. Zero sources were read in full. The source register
+gives the sections read. "Not located" means not located within the
+searches listed below.
+
+Versions compared (SHA-256, commit 7a644a092). C1642/report.org later gained Theorems E
+and F in commit 8deb1660c. Theorems A, B and D did not change. E and F were not searched.
+- C1642/report.org 45df2e6ad652fec3f3ef2c6854769187a4105d9b10df50abafdff18b1abc4876
+- C1645/report.org 67089413cf5a4788c4035babff8148c281269d0619190ac8da8e7a1be221be0f
+- C1647/report.org 3c60f830e25e723f92e79cd8a84e88f2e093e26645ec7e304ac2b5032225ec28
+
+| Statement                         | Verdict                                | Nearest source                                        |
+|-----------------------------------+----------------------------------------+-------------------------------------------------------|
+| C1642 B, k = 0                    | settled                                | Kim 1982 via Priss, Lemmas 1 and 3; Kuznetsov 2001    |
+| C1642 B, horizon for all subsets  | settled after replacing W by W \ D     | Damaschke et al., Theorem 1                           |
+| C1642 B, k > 0                    | partly covered                         | same; the edit-to-W \ D step was not located          |
+| C1642 A, k = 0                    | settled                                | MacMahon's box formula, in Cohn, Larsen and Propp     |
+| C1642 A, k > 0                    | partly covered                         | Shen et al. 2012, Theorems 1 and 2 (kept set only)    |
+| C1642 D                           | partly covered; can be strengthened    | Dinur and Steurer, Corollary 1.5; test cover hardness |
+| C1645 Theorem 7, H = 1            | settled for a family of OR tests       | Kim 1982 p. 16 via Priss, Lemma 3                     |
+| C1645 Theorem 7, H > 1            | partly covered                         | same; the shift count was not located                 |
+| C1647 Theorem 5 and Corollary 6   | partly covered                         | Yi et al. 2003; Shen et al. 2012                      |
+| C1645 Theorems 4 and 5            | not located                            | Disser et al.; Bernstein et al.                       |
+| C1645 Theorem 6                   | follows from the reduced-context fact  | Kim 1982 p. 16 via Priss, Lemma 3                     |
+| C1647 Proposition 2               | first count settled                    | MacMahon's box formula at height 1                    |
+| C1647 Theorem 3                   | not located as stated; direct counting | none opened                                           |
+| C1645 Theorem 2                   | not located; one short query pass only | none opened                                           |
+
+* Theorem B of C1642
+** At k = 0 this is a classical count
+Let M be the 0/1 matrix with rows the regions W and columns the labels. The
+response to x is the union of the columns in x. So the classes are the elements
+of the column space under union, and the stated count is the size of the row
+space under union. These are isomorphic lattices up to order reversal. Priss,
+Lemma 1, items 3 and 4, states this and credits Kim 1982, Corollary 1.2.4, and
+the Basic Theorem of Ganter and Wille. Kim and Ganter-Wille were not opened.
+
+Equivalently, take the formal context with objects the regions and attributes
+the labels, where W has a when a is not in W. Unions of regions are complements
+of intents. The number of classes is the number of concepts.
+
+** All k by substitution
+Apply the same fact to the matrix with rows W \ D, |D| ≤ k. This gives Theorem B
+once one knows that edits reveal exactly the OR tests W \ D. That step is short
+and belongs to the edit model. No source located states it.
+
+The horizon formula also reduces. Damaschke, Sheikh Muhammad and Wiener,
+Theorem 1, says a design is strict exactly when the complement of every candidate
+set is a union of pools. When all subsets are candidates, strict and ordinary
+identification coincide. Every singleton is then a complement, and must itself
+be a pool. With pools W \ D this is the stated value of k.
+
+** Nearby models that differ
+- Set basis and strict group testing choose the pools. Here the regions are
+  given and D is forced by the edit allowance.
+- Error-tolerant group testing changes test outcomes. Here k labels are removed
+  and the removed labels are known. With X = {a,b} and the one region X, the
+  outcome cannot separate {a} from {a,b}. One known withdrawal does separate them.
+- Inhibitor and threshold group testing appeared in the search list only by
+  title. They were not opened.
+
+** What the comparison adds (auditor's inference, needs a proof check)
+Kuznetsov, Theorem 1, proves that counting all concepts is #P-complete. Put the
+labels on the antichain of Theorem D and take the downward closures as regions.
+A union of such regions is determined by its antichain elements. So counting the
+classes of an explicit family is #P-hard already at k = 0, with two resources
+and one reward-1 menu per test. At k ≥ N - 1 the count is simply 2^u, where u is
+the number of observed cells. Choosing a minimum test family behaves the other
+way round: polynomial at k = 0 by irreducibles and NP-hard at k ≥ N - 1.
+
+* Theorem A of C1642
+** k = 0
+The tables V are plane partitions in an R by R by S box, apart from the fixed
+value V(0) = 0. Cohn, Larsen and Propp quote MacMahon's formula in section 1:
+the number in an a by b by c box is the product over 0 ≤ i < a, 0 ≤ j < b,
+0 ≤ k < c of (i+j+k+2)/(i+j+k+1). Telescoping in k and taking logarithms gives
+
+: sum over i, j = 1..R of log(1 + S/(i+j-1)).
+
+Each denominator is below 2R, which gives the lower order. Concavity and the
+fact that the average of 1/(i+j-1) is O(1/R) give the upper order. The result is
+Θ(R^2 log(1 + S/R)). The fixed corner changes the logarithm of the count by at
+most log(S+1). For R = 2..64 and S = 1..1024 in powers of two, skipping some, the ratio to
+R^2 log2(1+S/R) lay between 1.01 and 1.36. Thus the k = 0 order should be
+presented as a corollary of MacMahon.
+
+** k > 0
+The kept set is the points dominated at most k times in the three coordinates
+(i, j, -s), with ties counted as domination. Shen, Cheema, Lin, Zhang and Wang
+call the points dominated by at most K - 1 others the K-skyband, citing Papadias
+et al. Their Theorem 1 says it answers every top-k query, k ≤ K, over every
+suffix window. Theorem 2 says no member can be omitted.
+
+Reduction: the maximum over a region after k known edits is determined by the
+best k + 1 original items of that region. Replace their one-dimensional age by
+the two load coordinates and use K = k + 1. Their counting argument then proves
+sufficiency. Necessity differs. They must report the pair itself, at a fixed
+source. Theorem A only reads maxima and must separate two whole sources.
+
+Not located: the space order for k > 0, or any bound depending on S sqrt(k+1)/R.
+The encoding papers use the same notion of counting query-equivalent inputs.
+Golin et al. call its logarithm the effective entropy. Their output is the
+position of the maximum, not its value, and their arrays receive no edits.
+- Gawrychowski and Nicholson settle one-dimensional top-k encodings to lower
+  order terms for k = o(n).
+- Jo, Lingala and Satti treat two-dimensional arrays. Their one-sided range is
+  [1..m] by [1..a]. Table 1 gives O(min(nk log m, nm log k)) bits for the sorted version.
+  Queries return positions and all entries are distinct.
+Small separating case: a one-cell array has one answer as a position problem,
+but S + 1 answers as a value problem.
+
+Corollary A' is direct counting. No separate search was made for it.
+
+* Theorem D of C1642
+Classical minimum test collection asks that tests separate given pairs of
+items. Crowston et al. record that it is NP-hard, has an O(log n)
+approximation, and has no o(log n) approximation unless P = NP. They cite Garey
+and Johnson and Halldórsson et al., neither of which was opened.
+
+Theorem D asks for preservation of every distinction between subsets. For large
+k this depends only on the union of the regions, so it is set cover itself.
+Example: two items and the single test {1} solve the classical problem. They
+do not determine arbitrary subsets of {1,2}, since label 2 is never observed.
+So hardness of test collection is not literally the stated theorem.
+
+*Strengthening.* The gadget preserves solution size exactly. Dinur and Steurer,
+Corollary 1.5, says approximating set cover within (1 - α) ln n is NP-hard for
+every α > 0, with n the instance size. The same ratio is therefore NP-hard for
+Theorem D, with n the size of the source instance. Conversely, for an explicit
+family and k ≥ N - 1, greedy set cover on the observed cells gives a
+1 + ln N ratio. This gives matching logarithmic order.
+
+*Fixed k.* The later Theorem E treats every fixed k ≥ 1. No prior-work search was
+made for it. The citation it left open was checked at abstract level: Holyer,
+The NP-Completeness of Some Edge-Partition Problems, SIAM J. Comput. 10(4),
+713-717, 10.1137/0210054. The abstract says that edge partition into copies of
+K_n is NP-complete for each fixed n ≥ 3. That is the result Theorem E uses.
+
+* C1645 Theorem 7
+For one score unit, each test is one row. Priss, Lemma 3, credits Kim 1982,
+p. 16, with uniqueness of the reduced basis: it consists of the irreducible
+lattice elements. Hence the irreducible rows are necessary and sufficient. This
+settles the minimum number of tests for an explicit family.
+
+For H > 1 a single test contributes a whole chain of thresholds. The count of
+irreducibles that are not shifts of other irreducibles was not located. The
+difference matters with one cell and H = 2: there are two irreducible sets,
+but one test reads both. The ordinary reduced-basis count is two and the test
+count is one. Fuzzy and many-valued contexts were not examined beyond titles, so
+this is the main gap for that theorem.
+
+C1645 Theorem 6 is the case in which every principal downset must be readable.
+Those are the irreducibles of the lattice of downsets, one for each nonzero cell.
+
+* C1647 Theorem 5 and Corollary 6
+** The extra-items argument
+Yi et al., section 3, keep k' items with k ≤ k' ≤ kmax. A bad update lowers k'
+by one, and the base table is queried when k' falls below k. On a chain, H_k is
+the first k + 1 available items. With top-1 reads and kmax = k + 1, their
+algorithm gives the chain case of sufficiency and Corollary 6.
+
+Conversely, our sufficiency argument works on every finite poset. If m items
+must be reported, keep those with at most k + m - 1 predecessors. On a chain
+this returns their guarantee that kmax - k bad updates cause no refill. Their
+amortized refill analysis is a separate result and is not recovered.
+
+Shen et al. give the two-dimensional skyband form for windows, as above. Vittis
+et al. maintain a K-skyband index under insertions and deletions for package
+queries. There K comes from repetition limits in the query. Only their first
+page was read. DeltaSky handles skyline deletions by querying the base data. It
+does not keep a k-deletion reserve in the parts read.
+
+** Parts not located
+- Exactness of H_k for reads through k named edits, as an equality of classes.
+- The order R sqrt(k+1) for the largest such set on a grid.
+- The order R sqrt(k+1) for the number of bits, with a matching lower bound.
+
+Shen et al. obtain O(K log(N/K)) expected size for random scores. This does not
+control the worst case on a grid. Work on sets with few comparable pairs in
+posets is close in method. Balogh, Petříčková and Wagner study {0,...,k}^n for
+large n and fixed k. Here the dimension is two and the side grows. No theorem
+for that regime was found in the parts read. The bound needs at most kM
+comparable pairs for a set of M kept cells, so such a theorem would be a shorter
+route to its size.
+
+Fault-tolerant coresets (Prabhu et al.) alter entries of the summary, use
+approximate clustering cost and recover from the damaged summary. Here the
+source is edited, the edits are known and answers are exact.
+
+The present version has no log k gap. Within the sources opened, nothing
+contradicts the stated orders.
+
+* C1645 Theorems 4 and 5
+The corrected count is floor((s+1)/2) + 1. An ordinary chain cover of the load
+grid needs s + 1 chains by Dilworth's theorem, since the grid has width s + 1.
+Lists do better because a later, more valuable job can exclude an earlier one.
+The selected load need not increase along the list. At B = (2,2) two lists work
+although the width is three. Thus a Dilworth citation gives neither the sharp
+upper bound nor a reduction.
+
+The new construction was replayed on boxes (1,1), (2,2), (2,3), (3,3), (3,5),
+(4,4), (4,6), (5,5) and (6,6). In each, the stated number of lists gave distinct
+readings for every binary component. This checks the upper bound only. It was a
+scratch run and is not retained evidence.
+
+Nearest papers on fixed orders:
+- Disser, Klimm, Megow and Stiller fix one item order for a knapsack of unknown
+  capacity and show a worst-case factor of two. One capacity is used.
+- Bernstein, Disser and Groß evaluate every prefix of one order against the best
+  set of that size. Section 1 notes that the knapsack example can use vectors.
+Both ask for high value. Here prefixes must distinguish components at a fixed
+capacity, and several lists are counted. A high-value prefix need not identify
+anything: Theorem 4 gives three components with the same value at zero outside
+jobs. Neither paper yields Theorem 4 or 5 in the parts read.
+
+Preset and adaptive distinguishing sequences fix or branch on inputs to a state
+machine. Lee and Yannakakis 1994 was found but its file could not be reached.
+Spencer 1972 on scrambling orders was also found only as metadata. It is the
+first source to inspect for a family-of-orders lower bound.
+
+* Older short items
+- C1647 Proposition 2: the first count is MacMahon at height one, which is
+  C(r_1+r_2+2, r_1+1), minus the excluded state. The fixed-m count was not traced.
+- C1647 Theorem 3: independent bits exposed by deletions. Titles on deletion
+  streams were seen. None was opened or matched to exactly N bits.
+- C1645 Theorem 2: title searches on knapsack value functions and interdiction
+  found no matching test. Coverage is too thin for more.
+
+* Forward citations
+Screen fields: title only. Yi words, case ignored: skylin, skyband, delet,
+robust, bound, space, maint, self. The other two lists were read in full by title.
+
+| Seed                                 | OpenAlex count, retrieved | Crossref count | Semantic Scholar count, retrieved |
+|--------------------------------------+---------------------------+----------------+-----------------------------------|
+| Yi et al., 10.1109/ICDE.2003.1260792 | 106, 100                  | 12             | 115, 115                          |
+| Shen et al., 10.1109/icde.2012.89    | 29, 27                    | 21             | 30, 30                            |
+| Disser et al., 10.1137/16m1070049    | 23, 19                    | 12             | not found; arXiv key rate-limited |
+
+OpenAlex seeds were W2127003315, W1986625687 and W2735725418. The Yi union gave
+DeltaSky and the 2009 paper on maintaining top-k views (10.1007/s10619-009-7057-4)
+as relevant titles. Neither list gave a title on grid size or exact bits. The
+Disser list gave no title on distinguishing components or on several orders.
+The Semantic Scholar check for Disser failed, so that citation check is incomplete.
+No forward check was made for Theorem B, Theorem D or C1645 Theorem 7.
+
+* Source register
+Keys are in the shared cache unless marked. All readings are partial unless
+stated. Files were fetched and text was extracted with pdftotext. Formulas were
+not checked against page images.
+
+| Source                                                       | Read                                          | Key                                        |
+|--------------------------------------------------------------+-----------------------------------------------+--------------------------------------------|
+| Yi et al. 2003                                               | section 3 algorithm; introduction in part     | 10.1109/ICDE.2003.1260792                  |
+| Shen et al. 2012, author copy                                | introduction; section III, Theorems 1 and 2   | 10.1109/icde.2012.89                       |
+| DeltaSky 2007, author copy                                   | matching lines in sections 1 to 3             | 10.1109/icde.2007.367894                   |
+| Vittis et al. 2026                                           | first page                                    | 10.14778/3827998.3828072                   |
+| Priss, Lattice Spaces and Formal Concept Analysis            | section 2, Lemmas 1 to 3                      | CEUR:4247-paper5                           |
+| Kuznetsov 2001, published copy                               | abstract; Theorem 1 and start of proof        | KUZNETSOV:2001-lattice-size                |
+| Damaschke et al., author's extended version                  | introduction in part; Theorem 1 with proof    | DAMASCHKE:strict-group-testing             |
+| Cohn, Larsen and Propp, arXiv v3                             | abstract; section 1 around MacMahon's formula | arXiv:math/9801059                         |
+| Golin et al., arXiv v2                                       | abstract; section 1 in part                   | arXiv:1109.2885                            |
+| Jo et al., arXiv v3                                          | abstract; section 1 and part of Table 1       | arXiv:1809.07067                           |
+| Dinur and Steurer, arXiv                                     | Corollary 1.5 and nearby text                 | arXiv:1305.1979                            |
+| Crowston et al., test cover, arXiv                           | introduction in part                          | arXiv:1209.6528                            |
+| Disser et al., arXiv v1                                      | abstract; introduction                        | arXiv:1307.2806                            |
+| Bernstein et al., arXiv v3                                   | abstract; section 1 in part                   | arXiv:1705.10253                           |
+| Gawrychowski and Nicholson, arXiv v2                         | abstract and start of introduction only       | arXiv:1411.6581                            |
+| Prabhu et al., Fault Tolerant Coresets, arXiv v1             | abstract; section 1 theorem statements        | arXiv:2611.17574                           |
+| Balogh et al., comparable pairs, arXiv                       | abstract and start of introduction only       | arXiv:1703.05427                           |
+| Noel, Scott and Sudakov, arXiv                               | theorem headings only                         | arXiv:1610.01521                           |
+| Samotij, arXiv v1                                            | abstract and Theorem 1 only                   | arXiv:1708.02436                           |
+| Disser et al., Incremental-Decremental Maximization          | abstract only                                 | arXiv:2508.14516                           |
+| Pripužić et al., probabilistic k-skyband                     | abstract and introduction lines only          | EPFL:208386                                |
+| Kim 1982; Ganter and Wille 1999                              | secondary only, through Priss section 2       | not obtained                               |
+| Papadias et al. 2005                                         | secondary only, through Shen et al.           | 10.1145/1061318.1061320, not obtained      |
+| Garey and Johnson; Halldórsson et al. 2001                   | secondary only, through Crowston et al.       | not obtained                               |
+| MacMahon 1915-16                                             | secondary only, through Cohn et al.           | not obtained                               |
+| Mouratidis et al. 2006; Baikousi and Vassiliadis 2009        | metadata only, OpenAlex                       | not obtained                               |
+| Lee and Yannakakis 1994; Spencer 1972                        | metadata only, OpenAlex                       | 10.1109/12.272431; 10.1007/bf01896428      |
+| Holyer 1981                                                  | abstract only, Crossref                       | 10.1137/0210054                            |
+
+The cache manifest has the SHA-256 for each cached key. The keys without a DOI
+or arXiv number were made for this check. Years entered there for Damaschke
+and Pripužić were not checked against the files.
+
+Key hashes:
+: 4c84729d5f1d49b80c6ea2b48093537f627b8bb25d53fda1f1740f7d01ce46e0  Shen et al.
+: fe8ad447527cdfab657705ac649f0fb702fb21cea855ca377328c4beffa23ebb  Yi et al.
+: b20676d658a0de3944b437bca08eb54a23b68299edbadbf504f119a167f7847b  Priss
+: 893d8d6fac2380a9c223944cb2d7300125410b3e901f4fef842955dcdec0d3f9  Kuznetsov
+: 4b7a1acd6e40768662111c07c50380b1db40e48cce2cbc20fa10ba3f25bd6111  Damaschke et al.
+: e77aefffa5b0a05468e58f5352a1642a95448e839989469c9e2f0f56d25c90e4  Cohn et al.
+: c9e92f05412fe5f282b3e616f5f655977e3e3842f6930c691ba73f09286ef798  Dinur and Steurer
+: d25a4a56ba93ccb6ecabcf174105b13b0daca8385bbf42aedf2c5f0cbfd6e288  Crowston et al.
+: 363a33d096a4fb67de2bb1dd648c34a18bfee149dca41231e5ee8a53cdb3b8c2  Disser et al.
+: 4988b8664fca8b5f88e4843e7f3e31d371842ac85ef203d64fdf165be831e799  Bernstein et al.
+
+* Queries
+** OpenAlex, parameter search, first 7, 8 or 12 titles screened
+- k-skyband size bound grid
+- skyline maintenance deletions space lower bound
+- efficient maintenance of materialized top-k views
+- k-skyband sliding window top-k continuous monitoring
+- deletion-robust skyline
+- space usage sliding window skybands independent dimensions expected size
+- k-skyband cardinality upper bound two dimensions
+- robust kernel peeling outliers coreset directional width k outliers
+- fault-tolerant data structure summary exact after k deletions space lower bound
+- deletion-robust streaming coreset sketch maximal points
+- k-dominance depth maxima layers few dominators random sampling bound
+- shallow cuttings dominance ranges optimal
+- sparse certificate k deletions maximal elements poset
+- encoding dominance emptiness grid bits lower bound staircase
+- quadtree compact representation clustered binary matrix k2-tree bits
+- nested test suites incremental distinguishing tests preset adaptive
+- preset versus adaptive distinguishing sequences finite state machines testing
+- packing a knapsack of unknown capacity
+- incremental maximization nested solutions cardinality competitive ratio
+- incremental knapsack multiple capacities ordering universal
+- incremental multidimensional knapsack universal sequence unknown capacity
+- chain cover test prefixes of permutations separating every element
+- minimal scrambling sets of simple orders
+- recognition of monotone function chain decomposition number of queries
+- searching ordered structures monotone function product of chains
+- minimum number of permutations whose initial segments contain sets
+- separating systems ordered tests precedence constraints identification
+- teaching dimension monotone functions minimal test set essential points
+- knapsack value function equivalence distinguishing item sets
+- knapsack interdiction exact characterization unit capacity value function
+- enumeration of antichains in product of two chains lattice paths
+- succinct encoding two-dimensional skyline queries effective entropy
+- deletions force linear space streaming maximum insertion-only versus turnstile lower bound
+- dynamic graph streams deletions space lower bound index problem
+- supersaturation in posets comparable pairs container method
+- families in posets minimizing the number of comparable pairs
+- comparable pairs subsets of product of two chains minimum number
+- fault tolerant coresets deletion exact
+- top-k view maintenance skyband deletions refresh minimal set
+- number of sparse matrices forbidden pattern exponential blocks encoding
+- cardinality of row space of Boolean matrix equals column space
+- row and column spaces of Boolean matrices concept lattice number of unions
+- row basis Boolean matrix join-irreducible unique minimal
+- union-closed family generated by sets with elements deleted
+- when is individual testing optimal nonadaptive group testing
+- group testing inhibitors items removed disjunct matrix
+- robust separating system deletions of elements identification
+- minimum test collection problem approximation hardness
+- minimum test set problem approximability set cover
+- attribute reduction formal context preserving concept lattice minimal
+- encoding two-dimensional range maximum queries lower bound
+- encodings for range selection and top-k queries
+- asymptotically optimal encodings range selection
+- two dimensional encoding range top-k
+- plane partitions in a box MacMahon formula
+- dominance maximum queries encoding two-dimensional array space
+- monotone matrix encoding space sorted two-dimensional array information theoretic
+- robust range maximum deletions updates encoding data structure
+
+** arXiv API, at most 12 results
+- all:"k-skyband" (no total was returned, so this is not a valid negative)
+- all:"deletion-robust" (10)
+- all:skyline AND all:deletions AND all:space (1)
+- all:"incremental knapsack" (8)
+- all:"incremental maximization" (7)
+- all:"unknown capacity" AND all:knapsack (1)
+- all:"shallow cuttings" AND all:dominance (result not inspected)
+
+** zbMATH Open API, search_string
+- skyband (3)
+- row space Boolean matrix cardinality (12, first 8 titles screened)
+- skyline deletions space lower bound (null total, not a valid negative)
+- test collection nested (59, first 8 titles screened)
+
+** Web search, first result page
+- k-skyband maximum number of points integer grid n x n bound "k-skyband" worst-case size sqrt(k) dominated by at most k points
+- space lower bound maintaining skyline (maxima) of planar points under k deletions summary "at most k" dominators deletion-robust exact
+- incremental nested test sets distinguishing two-dimensional knapsack "chain decomposition" minimum number of nested sequences of tests covering grid
+- "k-skyband" deletions "at most k" points deleted skyline maintained from skyband without accessing the database, insertions and deletions, recompute after k deletions
+- monotone function on grid product of two chains test sequences increasing loads "minimum number of chains" vector of tests nested fault detection preset incremental test sequence covering poset width Dilworth
+- minimal test set identifying all monotone functions on poset nonadaptive queries every point necessary teaching dimension monotone Boolean function boundary points specification number
+- Papadias Tao Fu Seeger "Progressive skyline computation in database systems" K-skyband definition pdf top-k monotone functions guaranteed
+- incremental knapsack unknown capacity vector multi-dimensional universal ordering items lower bound several sequences "two-dimensional" OR "multidimensional" robust packing policies
+- Boolean matrix row space column space same cardinality theorem "row space" Boolean matrix number of unions concept lattice Belohlavek OR Kim OR Konieczny
+- minimum test collection problem NP-hard approximability (1-o(1)) ln n "test cover" De Bontridder Halldórsson "Approximation algorithms for the test cover problem"
+- nonadaptive group testing identify all subsets arbitrary defectives requires individual testing each singleton pool; OR tests with deleted items "pool" minus k items separating arbitrary sets
+
+* Gaps
+- Could not access: Papadias et al. 2005, Mouratidis et al. 2006 (10.1145/1142473.1142544), Baikousi and
+  Vassiliadis 2009, Lee and Yannakakis 1994, the 2010 paper on sliding-window
+  skyband space (10.1155/2010/828035), Huang and Hwang on individual testing,
+  and the peeling-coreset paper of Agarwal et al. Attempted copies were missing
+  or returned web pages.
+- Located but not opened: shallow cuttings for dominance ranges, deletion-robust
+  coverage, Spencer 1972, many-valued context reduction, and streams with
+  bounded deletions. k-level bounds were not compared in detail.
+- C1642 Theorems E and F were not searched.
+- MathSciNet was not covered. Google Scholar was not used.
+- The main missing checks are many-valued reductions for C1645 Theorem 7 and
+  families of orders for C1645 Theorem 5. Next are shallow cuttings
+  and grid comparable-pair bounds for C1647 Theorem 5.
+
+* Suggested text changes for the owning reports
+1. Present C1642 Theorem B as the row-space count applied to W \ D.
+2. Derive the k = 0 case of Theorem A from MacMahon.
+3. Cite Dinur and Steurer for the logarithmic inapproximability in Theorem D.
+4. Credit the reduced basis in C1645 Theorem 7 and state the shift count separately.
+5. Credit the extra-items and skyband arguments in C1647 Theorem 5.

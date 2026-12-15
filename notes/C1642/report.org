@@ -164,7 +164,7 @@ arises, and every larger generator is a union of them. By Theorem B a
 subfamily preserves all distinctions exactly when its cliques cover the same
 edges. If every edge lies in a q-clique, a cover by |E| / C(q,2) cliques exists
 exactly when the edges can be partitioned into q-cliques. That problem is
-NP-complete for every q ≥ 3 (Holyer 1981, cited from memory and to be checked). ∎
+NP-complete for every q ≥ 3 (Holyer 1981, confirmed from its abstract). ∎
 
 At k = 0 the minimum for binary tests is the number of irreducible regions, which
 is easy to find. So the change happens at the first edit. In general the
@@ -196,6 +196,27 @@ the bucket argument uses R/(k+1)^(1/d) buckets. ∎
 So each extra unit of protection costs less as resources are added, relative
 to a present-answer summary of order R^(d-1), while that base cost grows.
 
+* Prior work so far
+:PROPERTIES:
+:ID: org:01a27b08-5852-706c-bf66-8c297c9a2e7b
+:ADDED: [2026-12-15 Tue 11:47]
+:END:
+Details, locators and search limits are in [[file:prior-work.org][prior-work.org]]. "Not located" refers only to
+that search and supports no priority claim.
+
+| Statement                                 | Verdict                                                                               |
+|-------------------------------------------+---------------------------------------------------------------------------------------|
+| A, k = 0                                  | settled: MacMahon's box formula                                                       |
+| A, k > 0                                  | kept cells form a k-skyband, sufficiency known, space order not located               |
+| B, k = 0                                  | settled: row and column space of a Boolean matrix                                     |
+| B, k > 0                                  | horizon follows from a known separation theorem, step from edits to W \ D not located |
+| D                                         | a set cover reduction, which also inherits its inapproximability                      |
+| C1645 Theorem 7, one score unit           | settled: unique reduced basis                                                         |
+| C1645 Theorem 7, shifts for more scores   | not located                                                                           |
+| C1645 Theorems 4 and 5, ordered lists     | not located                                                                           |
+| C1645 Theorem 6                           | follows from the reduced basis                                                        |
+| C1647 Theorem 5, quotient and space order | refresh argument known on a chain, grid statement not located                         |
+
 * Added control
 :PROPERTIES:
 :ID: org:01a27b01-0484-7767-9d17-92adc2bff0d0
@@ -220,4 +241,6 @@ exhaustive run that is not kept.
   every k edits uses M = O(R sqrt(k+1)) bits and O(R^2/(wk)) amortized source probes,
   so M^2 times probes is O(R^4/w) for 1 ≤ k ≤ N/w. A matching lower bound is unknown.
 - A useful special case of C, for example one shared capacity and unit loads.
-- Prior work for A to F. Not searched.
+- Prior work for E and F. Not searched yet.
+- Counting the classes of Theorem B may be #P-hard already at k = 0, by a known
+  result on counting unions. This is an inference in [[file:prior-work.org][prior-work.org]], not yet proved here.
