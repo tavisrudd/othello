@@ -1,0 +1,35 @@
+#+title: transversal-leakage-cost · editorial and proof disposition
+#+date: 2026-12-14
+
+* Scope and checks
+:PROPERTIES:
+:ID: org:01a277ee-ca65-729b-ad76-73c4ae9a60d9
+:ADDED: [2026-12-14 Mon 21:21]
+:END:
+The [[file:brief.org][approved charter]] governs the revision from 46b4766d6 to 97b0e125a. Keep this card open through fresh review. No remote release action.
+
+- [X] Freeze the assembled article and PDF at 97b0e125a. Baseline 46b4766d6. The public citation, title, author, license and disclosures are unchanged.
+- [ ] Fresh Astra/Fable journal referee on the frozen manuscript, without author intent or earlier reviews. The coordinator owns this pass. The C1624 checks below are directed technical evidence only.
+- [ ] Compare inferred identity after the cold pass, resolve findings and repeat affected checks.
+- [X] The abstract and README ask how much mean leakage a peak constraint costs. The first theorem on page 2 states the criterion and two opposing optima. The finite results and exact derivative norm from the old abstract remain in the body. The retained title keeps the mean as the optimization objective. The frontier can equally be read with the mean as constraint.
+- [X] Verification at 97b0e125a. =make update && make check= gave identical PDFs, 24 pages, no TeX warnings at the Makefile gate. Nix issued its texlive.combined deprecation notice. Checked page occupancy and references in extracted PDF text, inspected the final rendered comparison on page 12. The only process-word hits were in the mandatory disclosures. No separate guide in this revision, per coordinator.
+- [X] Prose growth justified by the new claims. About 2703 to 7958 alphabetic tokens by the same source filter excluding inline and display math, align, equation, figure and TeX commands, across main and all proof files. The original moment proof, small cases and central derivative argument remain single occurrences. The added material proves the converse, frontier, oscillatory limit, second coefficient and contact rounding. The smooth supporting test subsumes the older polygon polynomial, so the latter is omitted. The derivative constant is defined exactly, with its leading parity asymptotic. The longer subsidiary analytic expansion in C1624 stays private because no fixed truncation can replace the exact constant at arbitrary relative growth rates.
+- [ ] Final release review and mirror validation, including standard disclosure check, local tag, public summary and source correspondence, by coordinator.
+
+* Directed checks and issue ledger
+:PROPERTIES:
+:ID: org:01a277ee-ca65-729b-ad76-73c36912dd21
+:ADDED: [2026-12-14 Mon 21:21]
+:END:
+- 01 · =thm:budgets= · substantive. A single circle might lose test frequencies. [[file:../C1624/report.org][C1624]], sharp joint budgets, and [[file:../C1624/polygon-check.org][the directed check]] items 1–2. Verified necessity by averaging over sectors at each common frequency, sufficiency by interpolation, minimum correction duality and bounded variation on the folded grid. In =circle.tex= explicitly take the joint limit with the density and cutoff fixed before the other limits. Resolved at 97b0e125a.
+- 02 · =thm:polygon=, =thm:osc= · substantive attribution. The periodic rational polynomial predates this calculation. [[file:../C1624/theta-lit.org][Source register]] and [[file:brief.org][partial-read calibration]]. Explicit attribution in the opening and at the permuted samples, proof of the coefficient estimates and signs at fixed denominator. Neither a priority claim nor a claim that grid positivity is new. No change to the earlier manuscript's priority verdict.
+- 03 · =thm:osc= · potentially blocking. A second moment bound alone does not centre the Fourier coefficients. Checked the two odd moment equations in the auxiliary test. The first cancels the linear boundary term and both remove the inverse square and fourth power in the rational factor. The remaining absolute second-derivative bound is summable against the cluster estimates. The positive rational grid then attains every rounded variance simultaneously. See [[file:../C1624/oscillation-audit.org][directed construction]]. Resolved at 97b0e125a.
+- 04 · =thm:mean= · potentially blocking. The naive replacement of the derivative norm by r can dominate the second term. Checked the two growth regimes in [[file:../C1624/asymptotic-check.org][the directed second-order review]]. In the coarse regime sparse symmetric support separates all fixed microscopic contacts. In the fine regime move one rounded contact to make the imbalance little-o of the square of w. Each construction saturates both collision sums. Resolved at 97b0e125a.
+- 05 · =prop:edges= · substantive. A finite optimizer need not be a vertex. Checked the tangent-direction reduction, parity alternation and first increment comparison. The excess charge improves only distance two. The finite enumeration is an exact algorithm, with no efficiency claim.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277ee-ca65-729b-ad76-73c252fc5288
+:ADDED: [2026-12-14 Mon 21:21]
+:END:
+Directed ej + tt pass on the assembled revision. The factors 2 and π/2 have distinct equality mechanisms, visible in the comparison figure. The coefficient 11/12 separates into normalization, squaring the large atom and summing unsplit tail squares. The fourth-order oscillation is an integer variance cost and the scaled curvature is purely atomic. The latter says nothing by itself about corners of the original frontier. Exact supporting lines at arbitrary finite noninteger contacts and time-varying controls remain open, outside the charter. No incidental cross-lane lead.
