@@ -1,0 +1,299 @@
+\section{Independent order sequences at two}\label{sec:grid}
+For a list of directions write \(g(k)=\log_2|H_k|\) and
+\(l(k)=\log_2|\Lambda\bmod 2^k|\). The first layer and the tail
+restrict differences of these functions. In variable rank these
+restrictions suffice.
+
+\begin{theorem}\label{thm:separation}
+Compare two lists on the same dyadic symplectic lattice, with the
+same exponents, costs \(d_{ij}\) and entrywise reductions modulo two.
+Require both lists to span integrally, with primitive directions
+pairwise distinct modulo two in each, and open groups of the same
+least full level. As the rank varies,
+\[
+ (g_1-g_2,l_1-l_2)
+\]
+ranges over all pairs of eventually constant integer sequences on
+\(k\ge1\) vanishing at \(1,2\). When the second difference sequence
+is zero one may require \(\Lambda_1=\Lambda_2\). When the first is
+zero one may require \(H_1=H_2\) as closed groups, where the subscripts
+here index the lists.
+\end{theorem}
+
+Necessity follows from the common first layer and
+Theorem~\ref{thm:depth}. We construct a single change of one bit
+in either count at a prescribed precision. The first relation among
+the squares contributes differently to the two counts because its
+transvections do not commute. A second relation among commuting
+transvections fills whichever space was deficient. We delay the
+change by one precision when needed, then join the blocks without
+changing the differences.
+
+\subsection{One relation and two signs}
+Take two orthogonal symplectic planes \(A,B\), and set
+\[
+ U=A\perp B,\quad W=A\otimes B,\quad
+ L=U\perp(W\oplus W^*),\quad P=U\oplus W .
+\]
+Use the hyperbolic alternating pairing on the last summand of \(L\).
+Thus \(W\) is the radical on \(P\). In each plane use the triple
+\((1,0),(0,1),(1,1)\) in a symplectic basis. With \(a,b\) ranging
+over the two triples, take the 24 directions
+\[
+ a,\quad b,\quad a\otimes b,\quad w_{ab}=a+b+a\otimes b
+\]
+in numbers \(3,3,9,9\). All exponents are \(2^r\), \(r\ge1\).
+Write \(e_{ij}\) for the tensor basis. In the modified list replace
+only the pure \(e_{11}\) by \(e_{11}+2^r e_{22}\). Every pairing
+is unchanged. We will obtain, at \(r=1\),
+\[
+\begin{array}{c|cc}
+ &g(3)&l(3)\\ \hline
+ \text{original}&59&58\\
+ \text{modified}&58&59
+\end{array}
+\]
+All increments are supported on \(P\), with symmetric leading
+arrays of dimension at most 36. Write \(x^2=xx^t\) and
+\(x\odot y=xy^t+yx^t\).
+
+\paragraph{Before depth \(h=2r\).}
+Products add modulo \(2^h\), and only singleton costs contribute
+to the lattice. The 24 squares have rank 23 modulo two.
+The three squares in each plane are independent, as are the nine
+pure tensor squares by tensoring the two triples of squares.
+In a relation the \(A\times W\) block gives
+\(\sum c_{ab}aa^t\otimes b=0\) for the coefficients of the mixed
+vectors. Thus each row of coefficients is constant, and likewise
+each column. There is indeed a relation. Give the triples signs
+\(\sigma=(1,1,-1)\) in their stated order and use coefficients
+\[
+ \begin{array}{c|cccc}
+ x &w_{ab}&a\otimes b&a&b\\ \hline
+ c_x &\sigma_a\sigma_b&-\sigma_a\sigma_b&-\sigma_a&-\sigma_b .
+ \end{array}
+\]
+Then \(\sum c_x x^2=0\) integrally in the original list by
+\(\sum \sigma_a a=0\), \(\sum\sigma_a=1\) and the same identities
+in \(B\). The relation remains valid modulo \(2^r\) after modification.
+Omitting the pure \(e_{11}\) position leaves a unit minor, so these
+23 columns span a direct summand and the relation generates the
+kernel modulo \(2^r\). Both counts have layer rank 23 from depth
+\(r\) through \(h-1\).
+
+\paragraph{The missing dimension.}
+At depth \(h\), powers and commutators supply the squares and the
+products \(x\odot y\) for odd pairings. These are also the singleton
+and edge contributions to the lattice. Their span is exactly the
+kernel on symmetric arrays on \(P\) of
+\[
+ q(Y)=Y_{11,22}-Y_{12,21},
+\]
+using tensor indices on \(W\). On a square this is the determinant
+of its tensor component. Its polarization on two pure tensors is
+the product of the two plane determinants modulo two. Mixed vectors
+pair oddly exactly when one coordinate differs. Hence \(q\) kills
+the indicated span. The pure tensor squares already give nine of
+the ten symmetric coordinates on \(W\). The two first-plane directions
+different from \(a\) pair oddly with \(w_{ab}\) and span \(A\).
+Likewise for \(B\). Row and column sums of the mixed vectors recover
+the plane directions modulo two, hence these vectors span \(P\)
+modulo two. This supplies \(U\odot P\), and the pure plane squares
+supply the diagonal on \(U\). The dimension is therefore 35.
+
+Modulo \(2^{h+1}\) commutators are central since \(3r\ge h+1\).
+In a word trivial modulo \(2^h\) the exponents are a multiple of
+the relation modulo \(2^r\). Dividing by a power of the ordered
+relation word leaves only powers with exponents divisible by \(2^r\)
+and commutators after collection. For the additive lattice the same
+elimination leaves only the elementary span. Thus we need only test
+\[
+ 2^{-r}\sum_x c_x x^2\quad\text{and}\quad
+ 2^{-r}\sum_x c_x x^2+\sum_{x<y}\langle y,x\rangle xy^t
+ \pmod 2
+\]
+for the lattice and group respectively. The second formula expands
+the ordered product, using that all \(c_x\) are odd. The first array
+has \(q\) equal to zero before modification and one afterwards.
+In the cross sum only mixed pairs can contribute to \(q\). Their
+contributions are
+\[
+ \langle w_{a'b'},w_{ab}\rangle\,a_1a'_2\det(b,b')\pmod2 .
+\]
+Only pairs in a common row with distinct second coordinates survive
+the pairing and determinant factors. Exactly the row \(a=(1,1)\)
+contributes, once for each of three pairs. Thus the cross sum
+changes \(q\) by one in either list. This proves the displayed table.
+
+At depth \(h+1\) take the two mixed vectors indexed by the first
+basis vectors in both planes and the second basis vectors in both.
+Their pairing is \(\pm2\). Their edge and commutator give a tensor
+with \(q=1\), since
+\([g,g']-I=(gg'-g'g)g^{-1}g'^{-1}\).
+All earlier directions persist by doubling or squaring from depth
+\(h\ge2\). Every subsequent layer is full on \(P\).
+
+\paragraph{Sharp full levels.}
+For this paragraph only, append the 45 vectors \(y+u\), with \(u\)
+in the first triple and \(y\) any nonzero binary vector in the dual
+basis of \(W^*\), at exponent \(2^r\). The lists span integrally.
+For \(r\ge2\), whenever \(y(e_{11})=0\) and \(y(e_{22})=1\), lift
+its first coordinate to 2. This preserves every pairing valuation
+between the two lists since \(v_2(2+2^r)=1\). At \(r=1\) use the
+binary lifts. Any changed even pairing with \(y+u\) can be bypassed
+at cost three through \(y'+u'\) with \(y'(e_{11})=1\) and \(u'\ne u\).
+Thus the cost matrices agree.
+
+The new squares together with the pure \(A\) squares span the
+symmetric block on \(A\oplus W^*\) integrally. Indeed modulo two
+summing over the three \(u\)'s at fixed \(y\) and removing pure
+plane squares gives \(y^2\), then subtraction gives \(y\odot u\).
+This adds 18 dimensions. Choose 18 extending the independent 23.
+Every further square relation modulo \(2^r\) after eliminating the
+old pivot is generated by relations on this block, with zero
+\(W\) projection. These contribute nothing to \(q\) in either count.
+At depth \(h\), the \(y\) with \(y(a\otimes b)\) odd span the dual
+modulo two. Their \(y+a\) pair oddly with \(w_{ab}\), giving
+\(y\odot w_{ab}\) after removing known terms. This adds all 32
+cross coordinates and the dual squares add ten. The elementary
+space has dimension 77, still killed by \(q\).
+Thus at \(h\) the group and lattice ranks are respectively 78 and
+77, reversed after modification. At \(h+1\) both are full by the
+same commutator. Full layers give containment by successive correction
+and closedness. Consequently the Smith and group levels \((a,b)\)
+in Theorem~\ref{thm:depth} are \((2r+1,2r)\) and \((2r,2r+1)\).
+
+\subsection{A relation that changes only one count}
+Return to the 24 directions. Add two hyperbolic planes with first
+vectors \(t,s\), enlarging \(P\) by these two radical coordinates.
+At the same exponent append
+\[
+ t+a,\quad s+a\quad(a\text{ in the first triple}),\qquad
+ s,\quad s+e_{21},\quad s+e_{22},\quad s+e_{21}+e_{22}.
+\]
+Compare the settings with and without replacing \(s+e_{22}\) by
+\(s+e_{22}+2^r e_{11}\), keeping the earlier modification fixed
+in each comparison. Pairings again agree.
+
+Deleting the pure \(e_{11}\) position, \(s\) and the last vector
+leaves 31 independent squares modulo two. Each triple for \(z=t,s\)
+adds three coordinates on \(z^2,z\odot A\), since for a basis \(u,v\)
+of \(A\)
+\[
+ z^2=(z+u)^2+(z+v)^2-(z+u+v)^2+u\odot v.
+\]
+The remaining two new columns add \(s\odot e_{21}\) and \(s\odot e_{22}\).
+Besides the original relation and this identity at \(z=s\), use
+the relation on the seven nonempty subset sums \(v_I\) of
+\(s,e_{21},e_{22}\),
+\[
+ \sum_{|I|=1}v_I^2-\sum_{|I|=2}v_I^2+v_{\{1,2,3\}}^2=0 .
+\]
+Here \(e_{21}+e_{22}\) is a pure grid vector. With the replacement
+the left side changes by \(-2^r(s+e_{22})\odot e_{11}-2^{2r}e_{11}^2\).
+The three relations have triangular unit pivots at the deleted
+positions, so generate the kernel modulo \(2^r\).
+
+At depth \(h\) the elementary space is again \(\ker q\). Besides
+the old 35 coordinates it contains sixteen cross terms with \(s,t\)
+by pairing \(z+a'\) with \(w_{ab}\) for \(a'\ne a\) and subtracting
+known terms. It contains both new squares and \(s\odot t\) by
+pairing \(s+a\) with \(t+a'\) for \(a\ne a'\). All 54 directions
+lie in the kernel and no odd edge escapes it. Word collection as
+above reduces the remaining question to the three relations.
+The identity for \(s^2\) has zero tensor projection. The seven
+vectors commute, so the divided change in their relation contributes
+one to \(q\) in both models. Thus the replacement fills the single
+missing dimension, in the lattice if the original grid was unchanged
+and in the group if it was modified. The other object is full in
+both settings at this layer. From \(h+1\) both are full on \(P\).
+
+The object whose order stays fixed is identical in the two settings.
+Indeed each model agrees as a set modulo \(2^h\) between settings.
+Symplectic matrices supported on \(P\) in increment coordinates
+form a closed subgroup by the product and inverse formulas. Full
+symmetric layers from \(h\) on imply containment of its entire
+depth-\(h\) subgroup by successive correction. Subtraction does the
+same for lattices. Thus the changing object is a subgroup of index
+two in its enlarged version, and the unchanged one agrees exactly.
+
+\subsection{Delaying the change by one precision}
+To change orders first at precision \(h+2\) instead of \(h+1\),
+replace \(e_{11}\) in the basis of \(P\) by \(v=e_{11}+t\).
+Let \(D\) double \(v\) and fix the other basis vectors. Apply \(D\)
+to all directions. Pairings agree since \(D\) changes vectors only
+in the radical. Thus \(Y\mapsto DYD^t\) preserves both laws and
+is injective integrally. Modulo two it substitutes \(t\) for \(e_{11}\).
+The tensor basis still has independent images. The mixed vectors have
+two plane components, the new triples have one, and the additional
+radical vectors involve \(s\). Hence the directions remain distinct
+and nonzero modulo two.
+
+We compare the kernels on the uncompressed finite images.
+At precision \(h+1\) a killed array has depth at least \(h-1\),
+since only the \(v,v\) coordinate gains two powers of two.
+At \(h-1\) its leading term would be \(v^2\), impossible since
+every singleton square has zero \(e_{11},t\) entry in the original
+basis. At depth \(h\) the kernel on the full space contains
+\(v\odot e_{22}\) with \(q=1\). Restricting to \(\ker q\) therefore
+loses exactly one kernel bit, cancelling the order difference.
+
+At precision \(k\ge h+2\) killed arrays have depth at least \(k-2\).
+They are symmetric modulo \(2^k\) since \(2(k-2)\ge k\).
+At \(k=h+2\) the only possible nonzero leading term at depth \(h\)
+is \(v^2\), with \(q=0\). All higher layers are full. Thus both
+kernels contain the same symmetric arrays killed by the map, by
+lifting the leading term and correcting the next coefficient freely.
+This proves the delay. The compressed layers are full on \(P\) at
+every depth \(j\ge h+3\). Pull back any symmetric array at depth
+\(j\) by \(D^{-1}\) and its transpose. Its depth is at least \(j-2\).
+The original full layers realize it modulo \(2^{j+1}\) since
+\(2(j-2)\ge j+1\), so the group corrections add. Push forward again.
+
+\subsection{Completion of the proof of Theorem~\ref{thm:separation}}
+For each unit of each jump of the desired sequences take the
+corresponding rank-sixteen block, reversing settings for the opposite
+sign. Orthogonal sums multiply the orders. For two zero sequences
+take identical copies of a single block. Let \(P=\bigoplus P_i\)
+be the sum of the active spaces and \(Q\) the sum of their radical
+duals. Use a basis \(p_i\) of \(P\) made of block bases including a
+symplectic pair \(a_1,a_2\) in the first plane. In each dual block
+choose a basis \(y_j\) all evaluating oddly on the changing radical
+vector in both settings. Add one such functional to each basis
+functional with even value to obtain this basis.
+
+Set \(d=\max(2r+3)\) over the blocks. Append at exponent \(2^d\)
+\[
+ p_i+p_{i'}\quad\text{once per pair from distinct blocks},\qquad
+ y_j,\qquad y_j+p_i\quad\text{for every }j,i .
+\]
+These new vectors are distinct modulo two from one another and all
+old vectors. Subtraction gives integral spanning. Pairings involving
+a changing vector and a new one are odd or zero in both settings.
+Hence all costs agree.
+
+Below depth \(d\) nothing changes. At \(d\) the old full layers
+and cross sums give every symmetric coordinate on \(P\). Pure dual
+squares and mixed sums give all diagonal coordinates on \(Q\) and
+all \(P\) by \(Q\) entries. Until depth \(2d\) a term with distinct
+outer dual indices must start and end at new vertices in either
+a word or a walk, and a singleton has only one dual index.
+At \(2d\) the brackets and edges between \(y_j+a_1,y_{j'}+a_2\)
+for \(j\ne j'\) supply all missing terms by unit pairing. Thus
+the least full level is \(2d\) and the differences persist.
+
+Equal old groups remain equal on adjoining common generators.
+For the lattices in increment coordinates the completed lattice is
+\[
+ \Lambda_{\rm old}J^{-1}\oplus 2^d C_P\oplus 2^d(P\odot Q)
+ \oplus 2^d\operatorname{Diag}(Q)\oplus 2^{2d}\operatorname{Off}(Q),
+\]
+where \(C_P\) denotes the symmetric cross terms between blocks,
+and the last terms use diagonal and off-diagonal symmetric arrays
+in the chosen dual basis. Indeed any walk through a new vertex
+costs at least \(d\), and the old lattices contain all depth-\(d\)
+arrays within their blocks. The reverse inclusion follows by
+subtracting known squares from the appended squares and known terms
+from the indicated edges. Old walks remain available since costs
+can only decrease. This proves exact equality on the unchanged
+side and completes the construction.

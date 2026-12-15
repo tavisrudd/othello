@@ -1,0 +1,144 @@
+\section{Counting the fibres}
+Use coordinates \(\langle x,v\rangle=v^tJx\), so \(V^\#=V^tJ\).
+For \(g\) put \(Y=(g-I)J^{-1}\). In these coordinates multiplication
+has law \(Y*Y'=Y+Y'+YJY'\) and symplectic inversion sends \(Y\)
+to \(-Y^t\). Write \(H_k\) for the image of \(H\) modulo \(p^k\).
+Use the lattice \(\Lambda\) of Corollary~\ref{cor:smith} at every prime.
+
+Work over \(R=\Z_p/p^k\) or \(\Z_p\). Let \(D\) be the image of
+\(\D\) over \(R\). Write \(r(C)=VCV^t\), \(\partial C=C-C^t\), and set
+\[
+ S=\{C\in D:\partial C=0\},\quad N=\{C\in D:VC=VC^t=0\},\quad
+ T=N_{\rm alt}/\partial N,
+\]
+where alternating matrices are skew with zero diagonal. Compute kernels
+over \(R\) itself. Reduction of an integral kernel can miss solutions.
+Since \(\partial A=2A\) for alternating \(A\), the module \(T\)
+vanishes at odd primes and is a finite binary space at two.
+
+First solve the linear equations in \(C\in D\)
+\begin{equation}\label{eq:linear}
+ r(C)=Y,\qquad V\partial C=Y^tJVC.
+\end{equation}
+If consistent, write the solution set as \(C_0+U_Y\). In particular
+\(U_0=\ker r\cap\ker(V\partial)\) inside \(D\).
+Put \(F(C)=\partial C-C^t\Omega C\).
+
+\begin{theorem}\label{thm:fibres}
+Membership requires consistency of \eqref{eq:linear}. Given consistency,
+the map
+\[
+ X\longmapsto [F(C_0+X)-F(C_0)]\quad (X\in U_Y)
+\]
+is additive into \(T\), and membership is equivalent to its image
+containing \(-[F(C_0)]\). For finite \(R\), define on \(U_0\)
+\(\phi(X)=[\partial X]\), \(\psi(X)=[X^t\Omega X]\). Then
+\[
+ |H_k|=\frac{|S|\,|\partial N|\,|\operatorname{im}(\phi-\psi)|}{|U_0|}
+ =|\Lambda\bmod p^k|\,
+   \frac{|\operatorname{im}(\phi-\psi)|}{|\operatorname{im}\phi|}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:chart} requires \(r(C)=Y\) and \(F(C)=0\).
+The substitutions in its proof work over either ring. The equation
+\(VF(C)=0\) is the second equation of \eqref{eq:linear}.
+Thus \(F(C)\) belongs to \(N_{\rm alt}\) on the solution set,
+using \(D\Omega D\subseteq D\) and alternation.
+
+For \(X,X'\in U_Y\), the matrix \(X^t\Omega X'\) lies in \(N\)
+since \(r(X)=r(X')=0\). The second difference of \(F\) is
+\(-\partial(X^t\Omega X')\), proving additivity in the quotient.
+Conversely \(N\subseteq U_Y\), and \(F(C+W)=F(C)+\partial W\)
+for \(W\in N\) since \(VW=0\). A zero in the quotient therefore
+gives an actual zero.
+
+For the count take the group on the independent lifts in
+Theorem~\ref{thm:chart}. It has order \(|S|\) over the finite ring,
+by the split injections and surjections there. Its map onto \(H_k\)
+has kernel in bijection with the parameters \(C\) satisfying
+\(r(C)=F(C)=0\). Exactly \(|U_0|/|\operatorname{im}(\phi-\psi)|\)
+elements have zero obstruction. In each such \(N\)-coset the fraction
+of actual zeros is \(1/|\partial N|\). This gives the first formula.
+Repeating with \(\partial C=0\) gives
+\(|S\cap\ker r|=|U_0|/(|\operatorname{im}\phi|\,|\partial N|)\).
+Now \(r(S)J\) is the reduction of \(\Lambda\), proving the second.
+\end{proof}
+
+One need only evaluate the differences on additive generators.
+At two the log correction is the rank of \(\phi-\psi\) minus that
+of \(\phi\), of absolute value at most \(\binom n2\). Indeed
+\(N_{\rm alt}\) is a submodule of a free module of that rank over
+a principal ideal ring.
+
+\subsection{Where the count stabilizes}
+Take \(p=2\). Suppose \(\Lambda\ne0\), since otherwise every direction
+vanishes. Write \(W=\mathbf Q_2\Lambda\),
+\(W_0=W\cap\mathfrak{sp}(L)\), \(s=\dim W\), and let \(2^a\)
+be the largest nonzero Smith divisor of \(\Lambda\).
+Put \(\operatorname{Cay}(X)=(I+X/2)(I-X/2)^{-1}\).
+\begin{theorem}\label{thm:depth}
+For \(h\ge a+1\) and \(j\ge0\),
+\[
+ H\cap\Gamma_h=\operatorname{Cay}(2^h W_0),\qquad
+ |H_{h+j}|=2^{js}|H_h|.
+\]
+The group is open exactly when the directions span rationally and
+their nonorthogonality graph after removal of zero vectors is connected.
+When open, the least positive \(b\) with \(\Gamma_b\subseteq H\) satisfies
+\(\max(1,a-1)\le b\le a+1\). Both extremes occur.
+\end{theorem}
+\begin{proof}
+We have
+\[
+ \operatorname{Cay}(2\Lambda)\subseteq H,\qquad g-g^{-1}\in\Lambda
+ \quad(g\in H).
+\]
+Indeed \(C=2Z(I-\Omega Z)^{-1}\) for integral \(Z\in S\) belongs
+to \(2\D\) by the walk rule. The chart identity with \(B=\Omega/2\)
+over the field gives \(F(C)=0\), and the resulting element is
+\(\operatorname{Cay}(2VZV^\#)\). Conversely subtraction of the
+adjoint gives \(V(C+C^t)V^\#\) for every chart point.
+
+Since \(2^aW_0\subseteq\Lambda\), this proves one inclusion.
+For the other, \(g-I\) lies in the rational algebra \(V(\mathbf Q_2\D)V^\#\)
+by the walk rule. The skew adjoint part of this algebra is \(W\)
+by taking half the difference with the adjoint. The inverse Cayley
+series has terms \((-1/2)^{i-1}(g-I)^i\), \(i\ge1\), so its sum
+lies in this algebra and has depth at least \(h\). It is skew adjoint
+since \(g\) is symplectic. In both series inputs of depth \(h\)
+congruent modulo \(2^k\), \(k\ge h\), give terms congruent modulo
+\(2^{k+(i-1)(h-1)}\), by telescoping. This proves the order formula.
+
+Openness is thus equivalent to \(W=\mathfrak{sp}(L\otimes\mathbf Q_2)\).
+A nonspanning list misses columns. For a spanning list the nonzero
+components span mutually orthogonal nondegenerate summands, and each
+gives every symmetric tensor on its summand. Two summands miss the
+mixed tensors. Finally testing \(I+2^b vv^tJ\) and subtracting its
+inverse gives \(2^{b+1}vv^tJ\in\Lambda\) for every \(v\). Squares
+and squares of sums span the symmetric arrays integrally. Hence
+\(a\le b+1\). The tail gives the upper bound. Examples attaining
+both bounds appear in Section~\ref{sec:grid}.
+\end{proof}
+
+For fixed rank there is also a bound on the total variation of the
+error \(e(k)=\log_2|H_k|-\log_2|\Lambda\bmod 2^k|\).
+Let \(A_h,B_h\) be the leading spaces of the lattice and the group,
+respectively, in increment coordinates. Take elements zero modulo
+\(2^h\), divide their increments by \(2^h\), and reduce modulo two.
+The lattice increment of \(X\) means \(XJ^{-1}\). Both spaces consist
+of symmetric arrays. They agree at depth one by the singleton terms.
+For \(h\ge2\),
+\[
+ A_h+B_h\subseteq A_{h+1}\cap B_{h+1}.
+\]
+Doubling and squaring preserve the respective directions. For the
+crossed inclusions use the two formulas in the proof above, whose
+errors relative to \(2X\) and \(2(g-I)\) have depth at least \(2h\).
+Since \(e(h+1)-e(h)=\dim B_h-\dim A_h\), we obtain
+\[
+ \sum_{h\ge2}|e(h+1)-e(h)|
+ \le\sum_{h\ge2}(\dim(A_h+B_h)-\dim(A_h\cap B_h))
+ \le s-\dim(A_2\cap B_2).
+\]
+The second sum telescopes by inclusion and the common tail.
