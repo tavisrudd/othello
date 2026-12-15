@@ -1,0 +1,465 @@
+#+title: C1639 — Odd quadratic companions by analytic means
+#+date: 2026-12-15
+
+* Conclusion and scope
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d6c672bca45
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+I obtain several sufficient conditions independent of the Selmer
+comparison. The first two need neither GRH nor a rank assumption.
+The second only examines shifts separated from the center. Gate D uses a short
+resonator and GRH. I have no unconditional
+proof of any of the required extra estimates. None uses a
+positive-density hypothesis on nonvanishing.
+
+Fix the non-CM rational E of one-companion.org, and write Π
+for the unitary symmetric fifth, λ(n) for its coefficients,
+M for its conductor, γ(s) for its archimedean factor. Assume
+L(1/2,Π) nonzero, hence global root number +1. Select a progression
+D of positive squarefree d ≡ a (mod B), (a,B)=1, B a multiple
+of 8Mℓ, a ≡ 3 (mod 4), χ_{−d}(−M)=+1. This is possible if M
+has an odd prime of odd exponent as in half.org. Take −a ≡ 1
+(mod 8) and require −a to be a nonsquare at one such prime and
+a nonzero square at every other odd prime dividing M. Use CRT at ℓ too.
+Otherwise I require the stated progression explicitly. Each
+−d is fundamental and unramified at ℓ. The conductors are Md⁶.
+The real twists have the same γ since the real parameter
+is a sum of two-dimensional inductions invariant by sign.
+The standard coprime quadratic twist root formula gives sign +1.
+Write L_d(z)=L(1/2+z,Πχ_{−d}), so
+
+  L_d(z)=A(z)d^{−6z} L_d(−z),
+  A(z)=M^{−z} γ(1/2−z)/γ(1/2+z),  A(0)=1.
+
+The only arithmetic imports in the diagonal argument beyond
+these standard L-function properties are symmetric-power
+automorphy and cuspidality for non-CM E
+([[https://doi.org/10.1007/s10240-021-00126-4][Newton–Thorne, Symmetric power functoriality II]]) and
+nonvanishing at 1 for standard cuspidal GL L-functions.
+
+* The common main term
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d6b25fdd422
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Write s=1/2+z. Set c_B=B^{−1}∏_{p∤B}(1−p^{−2}). Define
+
+  R(z)=c_B ∏_{p|B} L_p(s,Π times the fixed unramified sign at p)
+       × ∏_{p∤B} [1+p/(p+1) ∑_{j≥1} λ(p^{2j}) p^{−2js}].
+
+The fixed signs are χ_{−d}(p), independent of d in D. For Re s>1,
+this is the mean of L_d(z), counting by all positive integers.
+Indeed the mean of χ_{−d}(n) vanishes unless n=n_B m², n_B
+supported on B, (m,B)=1. In that case its mean is c_B times
+the fixed value on n_B times ∏_{p|m} p/(p+1). Expand μ²(d)
+and count residues, using complete character cancellation at any
+prime outside B of odd exponent. The error in a sum up to X is
+O_B(min(X,√(Xn))) by truncating the square divisor h² at
+√(X/n), with period at most Bn. Interpolate these two bounds
+and sum against |λ(n)|n^{−Re s} for a local power saving
+everywhere Re s>1.
+
+At good primes λ(p²) is the trace of Sym²Π, which decomposes
+as Sym¹⁰ ⊕ Sym⁶ ⊕ Sym² of the unitary elliptic parameter.
+Divide the product away from B by the three partial L-functions
+at 2s. Each remaining factor is 1+O(p^{−1−2Re s}+p^{−4Re s})
+locally uniformly for Re s>1/4, by temperedness. Thus R is
+holomorphic there. At z=0 the local even series including its
+constant is the average of the two sign Euler factors, both
+strictly positive by conjugate pairing and temperedness.
+This gives positivity also after mixing with 1. The remaining
+finite factors are positive and the three partial L-functions
+are nonzero at 1 and positive by continuity from the right.
+In particular R(0)>0.
+
+* Gate A. Only continuation at the intersection of the two poles
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d6ae306acf4
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Put Z(z,u)=∑_{d∈D} d^{−1−u}L_d(z), G(z,u)=u(u+6z)Z(z,u).
+It suffices that G have a single holomorphic continuation near
+the union of two closed real segments
+
+  (z,0), 0≤z≤1,    and    (0,u), 0≤u≤2,
+
+agreeing with the initial germs at the far ends. No growth
+condition or global functional equation in u is necessary.
+The first germ exists by the preceding power saving and partial
+summation. The second follows by ordinary convexity. By the
+identity theorem on the first segment,
+
+  G(z,0)=6zR(z).
+
+Near the far end of the second segment the individual functional
+equations give G(z,u)=A(z)G(−z,u+6z). Differentiate at z=0
+and continue the identity down this segment to get
+
+  2G_z(0,u)=A'(0)G(0,u)+6G_u(0,u).
+
+Consequently G(0,0)=0, G_z(0,0)=6R(0), G_u(0,0)=2R(0).
+The vertical Z(0,u) has residue 2R(0), so even finitely many
+nonzero central values are impossible. This argument uses only
+matching first derivatives of the two continued restrictions at
+the origin. If every L_d(0)=0, the vertical germ and its first
+z-derivative vanish identically but the horizontal derivative
+at the intersection is strictly positive. Merely computing the two
+restrictions separately gives no compatibility. An extra polar
+divisor through the intersection could invalidate the gate.
+
+A diagnostic model makes this caveat concrete. Suppress the
+fixed gamma and conductor factor and take
+
+  f_d(z)=(1−d^{−3z})²,   d>1.
+
+Then f_d(z)=d^{−6z} f_d(−z), all its zeros are on the
+imaginary axis, all centers vanish doubly, and for each
+positive real shift the mean tends to 1 with a power saving.
+For the continuous d-average the Mellin transform from 1 to ∞
+against d^{−1−u} is exactly
+
+  1/u − 2/(u+3z) + 1/(u+6z).
+
+A discrete squarefree progression gives the same three polar
+parts multiplied by c_B. The middle term can cancel both
+residues at the center without affecting the fixed-shift main
+term. This is a model of the analytic obstruction only, with
+no claim to the Euler product or arithmetic of the true family.
+It also explains why GRH plus fixed positive real-shift means
+alone does not supply the missing argument.
+
+* Gate B. An off-center test on one interval of imaginary shifts
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d691ce35fc4
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Let W≥0 be smooth supported inside (1,2), of integral 1,
+Ŵ(v)=∫ W(t)t^{v−1}dt. Put
+
+  F_X(z)= X^{−1}∑_{d∈D} W(d/X)L_d(z)
+          −R(z)−A(z) X^{−6z} Ŵ(1−6z) R(−z).
+
+For fixed 0<b<1/4, F_X is holomorphic on a neighborhood of
+|z|≤b with real symmetry. We have the bound
+
+  |X^{3z} F_X(z)| ≪_{ε,b} X^{1+ε}.
+
+For the large sieve in this and the next section I use
+[[https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums][D. R. Heath-Brown, A mean value estimate for real character sums]]
+in the form
+
+  ∑_{m≤U}* |∑_{n≤V}* b_n (n/m)|²
+      ≪_ε (UV)^ε (U+V) ∑_{n≤V}* |b_n|²,
+
+with both stars denoting odd squarefree integers. Reciprocity
+interchanges the two variables upon splitting modulo 4.
+
+To prove the bound, the two predicted terms cost O(X^{3b}). For the first
+sum in the shifted approximate functional equation take a dyadic
+block n∼N and split n=k²m with m squarefree. With x=Re z
+the m-vector of coefficients λ(n)n^{−1/2−z} has norm
+O(N^{−x+ε}/k). After separating the smooth weights on dyadic
+scales, Cauchy and Heath-Brown’s quadratic large sieve over d,m
+then summation over k bound the normalized block before X^{3z} by
+
+  ≪ (XN)^ε (1+√(N/X)) N^{−x} (1+N/X³)^{−10}.
+
+Coprimality (d,k)=1 restricts the first variable alone and
+factors at 2 are handled by residue classes. The smooth weight
+comes from e^{w²}γ(1/2+z+w)/(wγ(1/2+z)) and has uniform
+rapid decay at infinity including logarithmic derivatives.
+For the dual sum take −x instead and include d^{−6z}A(z).
+Multiplication by X^{3z} and dyadic summation give the bound
+by maximizing at N=1 or X³ (renaming ε). Convexity alone
+would give 3/2+ε in place of 1+ε. Take 0<a<b fixed and q>0 arbitrary.
+A sufficient input along any sequence X→∞ is
+
+  (∫_a^b |F_X(it)|^q dt)^{1/q} ≪ X^{−η},
+  η > h/(1−h),   h=4a/(πb)<1.
+
+Thus any fixed positive exponent uniform as to the choice of
+arbitrarily small fixed a suffices, even with constants depending
+arbitrarily on a. This test need never sample shifts tending
+to 0. It forces F_X(0)=o(1), giving infinitely many nonzero
+central values since the predicted average at 0 is 2R(0).
+
+Proof. Apply the subharmonic inequality to log|X^{3ia sin w} F_X(ia sin w)|
+in the rectangle |Re w|<π/2, |Im w|<H=acosh(b/a), at 0.
+The image lies in |z|≤b. The two vertical sides lie exactly on
+±i[a,b]. The total harmonic measure h₀ of the horizontal sides
+at 0 is
+
+  (4/π)∑_{j≥0} (−1)^j sech((2j+1)H)/(2j+1) ≤ h,
+
+by expanding boundary data 1 on these sides in the Dirichlet
+cosine basis across the rectangle. Harmonic measure on the
+vertical sides is dominated by the harmonic measure of the
+infinite strip (by comparison for nonnegative boundary data).
+Its density is O(sech v) in the imaginary coordinate v, by
+the map exp(iw) to the right half-plane. Push it to [a,b]
+by t=a cosh v, combining the sides using real symmetry.
+The resulting density is O(a/(t√(t²−a²))). Its L^{3/2}
+norm is O(a^{−1/3}) by scaling. Jensen for log on the
+normalized vertical measure, then Hölder on |F_X|^{q/3},
+bounds the vertical contribution by
+
+  (1−h₀) log[(C/(1−h₀))^{3/q}
+                   (a^{−1}∫_a^b |F_X(it)|^q dt)^{1/q}].
+
+The other sides cost at most h₀((1+ε)log X+O_ε(1)). This proves
+the assertion. Equivalently, it suffices to save in the geometric
+mean under this explicit harmonic measure. Zeros cause no issue
+by regularizing the logarithm before taking the limit.
+
+A version with only logarithmic savings takes
+a=c log log X/log X for any fixed c>0, with b still fixed.
+Assume
+
+  (a^{−1}∫_a^b |F_X(it)|^q dt)^{1/q} ≪ (log X)^{−η},
+  η>4c/(πb).
+
+The same proof applies verbatim. The excluded interval still
+contains a growing number of mean spacings. Another
+sufficient hypothesis replaces this normalized integral by the
+maximum of dyadic L^q means over [r,min(2r,b)] normalized by r,
+a≤r≤b. Indeed the pushed density has L^{3/2} norm
+O((a/r)r^{−1/3}) on each dyadic block. These estimates concern
+the signed first moment after summing d. Bounds for individual
+L-functions or their absolute moments do not establish them.
+
+* Gate C. A signed coefficient obstruction, without GRH
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d6813e0e57d
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+The exact symmetric approximate functional equation is
+
+  L_d(0)/2=∑ λ(n)χ_{−d}(n)n^{−1/2} V(n/(√M d³)),
+
+where V is the inverse Mellin transform of
+e^{z²} γ(1/2+z)/(z γ(1/2)) on Re z>0. It tends to 1 at 0
+and is rapidly decreasing at infinity, with the same control
+on logarithmic derivatives. Sum with W(d/X), without division by X.
+All n=n_B m² together contribute R(0)X+o(X). Indeed squarefree
+counting with (d,m)=1 by Möbius inversion gives error
+O_B(√X τ(m)), preserved by partial summation with the smooth
+weight and rapid decay. The weight n^{−1/2} on this restricted
+set makes the total error O(X^{1/2+ε}). Insert Mellin inversion
+in the main term and shift R(z)Ŵ(1+6z)M^{z/2}X^{3z} times
+the kernel of V to Re z=−1/8. Only the residue at 0 contributes
+at order X. Polynomial vertical growth follows from the three
+standard symmetric powers and the absolutely convergent ratio.
+
+The complementary n≤X^{2/3−δ} contribute o(X) for fixed δ>0.
+For such n the character in d is nonprincipal outside B. Expand
+μ²(d) and split the square divisor h² at √X n^{−1/4}. Below,
+use Pólya–Vinogradov with the coprimality conditions on the
+extra prime factors removed by inclusion-exclusion (loss n^ε),
+and above sum trivially. This gives O(X^{1/2}n^{1/4+ε}) before
+the n weight. Partial summation preserves the estimate. The tail
+n>X^{3+δ} is negligible.
+
+One can replace 2/3−δ by 1−δ with Heath-Brown's quadratic
+large sieve. Here are details to make the short range explicit.
+Partition the complementary n dyadically at N≤X^{1−δ} with
+smooth cutoffs and write d=h²j²t, where h is the square divisor
+from μ² and t is squarefree. First, when h≤X^{δ/4}, sum over
+the original unrestricted d/h² before writing it as j²t.
+The sequence is periodic of mean zero modulo at most Bn.
+Smooth summation over length X/h² saves arbitrarily many powers
+of X since X/(h²Bn)≫X^{δ/2}. For larger h, write n=k²m,
+m squarefree. For fixed h,j,k the symbol separates into a
+Jacobi symbol in t,m and factors in one variable, including
+(t,k)=(m,hj)=1 and fixed factors at 2 (split into finitely
+many residue classes). The condition that m contain a prime
+outside B restricts m only. The t-length is T=X/(hj)² and
+the m-length is N/k². Separate smooth weights by Mellin
+inversion on these dyadic scales. Their transforms have uniform
+rapid decay by the derivative bounds for V. The norms of the
+coefficient vectors are O(√T) and O(X^ε/k). The large sieve
+and Cauchy therefore give
+
+  ≪ X^ε (√T + √N/k)√T/k
+
+per triple. Summing over h>X^{δ/4}, j≤√(2X)/h, k≪√N
+gives ≪ X^{O(ε)}(X^{1−δ/4}+√(XN)), enough. Use a smooth
+partition at the lower endpoint to avoid an artificial sharp
+cutoff in n.
+
+Hence complete vanishing forces a real off-diagonal contribution
+−R(0)X+o(X) from the remaining window X^{1−δ} to X^{3+δ},
+with dyadic endpoints understood. A limsup strictly greater
+than −R(0) after division by X is sufficient. This reduction
+alone gives no control of that long window.
+
+* Gate D. A resonated prime test
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d67fce0f9b2
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Assume GRH for the twists in D. Average over d with weights
+W(d/X) normalized to mass 1, denoting this by E_X. Set y=23/6,
+
+  B_d=(log X)^{−1} ∑_{p≤X^y} λ(p) χ_{−d}(p)
+                   (log p)/√p (1−log p/(y log X)),
+  S_d=the part with p≤X^{1/5}, p∤B,
+  v=∫_0^{1/5} t(1−t/y)² dt,
+  w_d=(1+S_d/√v)².
+
+One sufficient condition is
+
+  limsup E_X[w_d(B_d−S_d)] / E_X[w_d] > 1/8−√v.
+
+The threshold is strictly below −1/100. Thus even some
+negative bias is allowed. The weight is fixed explicitly. The
+claim does not compare the difficulty of a weighted estimate
+to that for the unweighted prime sum.
+
+Indeed apply the explicit formula with
+h(t)=(sin(πσt)/(πσt))², σ=y/6, scaling ordinates by
+6 log X/(2π). The Fourier transform is the triangle of height
+1/σ on [−σ,σ]. Uniformly for d in the chosen range the result is
+
+  ∑_ρ h((ρ−1/2)6 log X/(2πi)) = 6/y + 1/2 − 2B_d/y + o(1).
+
+Here ρ ranges over nontrivial zeros in the unshifted variable.
+The conductor gives 6/y. The trace of Frobenius squared in
+Sym⁵ at unramified primes is the alternating sum of characters
+Sym¹⁰ − Sym⁸ + Sym⁶ − Sym⁴ + Sym² − 1. Its prime mean is −1
+by Sato–Tate, and partial summation against the triangle for
+p² gives +1/2. Removing p|d has cost o(1) by splitting the
+sum of log p/p at log X. Higher powers and the fixed bad
+primes have cost O(1/log X), as does the archimedean remainder.
+On GRH all terms on the left are nonnegative. Complete vanishing
+would give at least 2 from the center, hence B_d≤3−3y/4+o(1)
+=1/8+o(1).
+
+The first three moments of S_d converge to 0,v,0 respectively.
+Indeed in the first and third moments every prime product is
+nonsquare outside B. In the second only repeated primes survive.
+The preceding Pólya–Vinogradov argument gives total error in
+moment j at most X^{−1/2+3j/20+ε}, enough even for j=3.
+The diagonal terms have relative density p/(p+1), with error
+O_B(X^{−1/2}) for each p, and Sato–Tate gives mean λ(p)²=1.
+Partial summation yields v. Thus E_X w→2 and E_X(wS)→2√v.
+Taking the weighted mean proves the test. Omitting the weight
+entirely gives the simpler sufficient condition limsup E_X B_d
+>3−3y/4 for any y>0, with negative threshold for y>4.
+Without GRH the argument requires bounding the weighted negative
+real contribution of zeros off the line.
+
+* Gate E. A two-scale absolute moment test
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d66bee7dddd
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Here even the diagonal and signs of the values at nonreal
+arguments can be discarded. For real r>0, p>0 put
+
+  M_X(r)=E_X ∫_0^{2π} |L_d(r exp(iθ)/log X)|^p dθ/(2π).
+
+If all centers vanish, each L_d(z)/z² is holomorphic. Circular
+means of its p-th absolute power are increasing, so for 0<r<R
+
+  M_X(r) ≤ (r/R)^{2p} M_X(R).
+
+A single strict reverse inequality suffices. This works with
+any nonnegative weights and no GRH. The same test applies to
+completed L-functions, or to the signed first moment before
+taking absolute values. One sufficient asymptotic input is
+comparability at these microscopic circles up to constants
+independent of r for arbitrarily small fixed r and R=1, with
+no main-term computation. Even loss r^{−α} in the comparison
+M_X(1) ≪ r^{−α} M_X(r) suffices for α<2p. The scale 1/log X
+matters here. Convexity on larger circles does not give this.
+
+If only real shifts are accessible, a weaker zero-location
+assumption than GRH gives a pointwise two-shift obstruction.
+Write Λ_d(z)=(Md⁶)^{z/2} γ(1/2+z)L_d(z). Assume for each
+twist being averaged there is no zero α=β+iγ' of Λ_d with
+
+  β²−(γ')² > (r²+R²)/(2 log²X).
+
+This condition concerns only a wedge near the real axis.
+The order-one Hadamard product for the even entire Λ_d pairs
+opposite zeros into 1−z²/α² and has constant exponential factor.
+Every such pair contributes an absolute factor at r/log X no
+larger than at R/log X by the displayed condition. Thus complete
+vanishing gives |Λ_d(r/log X)| ≤ (r/R)² |Λ_d(R/log X)|.
+For r=1/6, R=1/3, it follows that
+
+  E_X |L_d(r/log X)| ≤ (exp(1/2)/4 + o(1)) E_X |L_d(R/log X)|.
+
+A ratio above 1/2 along an unbounded sequence contradicts this.
+Neither the two-scale comparison nor the wedge hypothesis is
+proved here.
+
+* What an automorphic attack would have to detect
+:PROPERTIES:
+:ID: org:01a27a4f-632e-75d8-b77e-1d65a637148e
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+There is a precise Fourier test on a fixed metaplectic packet.
+It does not require guessing a quadratic character. Use the ψ
+normalization in [[https://arxiv.org/abs/1705.10106][Gan–Ichino,
+The Shimura–Waldspurger correspondence for Mp2n]], Remark 1.3,
+the discussion beginning at (global) Proposition A.2 and the
+proof of Proposition A.1, and the tower argument in the proof
+of Lemma 6.8. These are locators for the
+standard implications being imported, including Furusawa and
+the Rallis formula cited there. I did not reprove those inputs.
+The generic global parameter is Π for Mp₆ relative to ψ.
+Take a cuspidal summand in that packet. In the standard maximal
+unipotent N use coordinates on its abelianization scaled so the
+standard character relative to ψ is ψ(x+y+t), retaining any
+fixed factor on the long root in t. For a cusp form f put
+
+  H_f(n,g)=∫_{[N,N](Q)∖[N,N](A)} f(u n g) du.
+
+For fixed g this is a function on (Q∖A)³. Project just the
+t-frequency to the negative real half-line and to units at ℓ
+by Fourier multipliers. For instance use a smooth compactly
+supported multiplier in the negative half-line and the indicator
+of ℤ_ℓ^×. A sufficient condition is that this projection be
+nonzero for some f,g and some such multiplier.
+
+Indeed Fourier expansion gives a nonzero Whittaker coefficient
+with frequencies (x',y',a), a negative rational and an ℓ-unit.
+The first two frequencies must be nonzero too, since omission
+of any simple root makes the coefficient factor through a
+proper parabolic constant term. The rational diagonal torus can
+adjust x',y' independently to a without changing the last
+coordinate. This gives global ψ_a-genericity. Relative to ψ_a
+the parameter is Πχ_a by Remark 1.3. By the generic theta
+nonvanishing and Rallis argument in Appendix A of Gan–Ichino,
+L(1/2,Πχ_a)≠0. For this application cuspidality of the equal-rank
+lift follows from the generic parameter by the tower property
+at unramified places, as in their proof of Lemma 6.8. Their auxiliary supercuspidal place in the globalization
+argument is not needed for that step. Local factors omitted in
+a partial L-value are finite nonzero by temperedness. The field
+Q(√a) is admissible in one-companion.org for odd ℓ.
+
+This is a reformulation of the missing global Fourier support,
+not a deduction from local genericity. In particular applying
+the packet existence theorem anew relative to ψ_a and keeping
+the parameter Π changes the packet for the fixed ψ. Applying
+an involution that just reverses ψ has the same sign problem.
+The need for quadratic-twist nonvanishing in the equal-rank
+theta approach is explained in the introduction to Gan–Ichino.
+
+The family's rational 3-isogeny also gives a tempting residual
+coincidence. If E[3] has semisimplification α ⊕ αχ_{−3} then
+α²=1 and Sym⁵E[3] has semisimplification 3α ⊕ 3αχ_{−3},
+where 3 denotes multiplicity. This is invariant under χ_{−3}.
+It gives no integral comparison of opposite-sign periods or
+control of the 3-adic valuation at the trivial twist. Even the
+root number of that particular companion would need checking.

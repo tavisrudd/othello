@@ -1,0 +1,214 @@
+#+title: C1639 · Dyadic obstruction for arbitrary spherical translates at a tame prime
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27a4f-6322-72f5-9a50-012c30708790
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Keep the local hypotheses of C1639/sol-local.org. Write q for an
+odd good rational prime, O for the local integers, K for GL₆(O),
+K₃ for GL₃(O), H for the two rank-three blocks, and U for K₃².
+Give U volume one. Let W be the spherical Shalika vector with
+W(1)=1 for trivial multiplier and additive character of conductor
+zero. Write Λ for the Friedberg–Jacquet functional at the centre
+normalized by Λ(W)=1. For any x in GL₆(Q_q) put
+\[
+ L_x=H\cap xKx^{-1},\qquad
+ C(x)=\operatorname{vol}(L_x)^{-1}\Lambda(R(x)W).
+\]
+Use any dyadic valuation of the algebraic numbers. Then C(x)
+is integral. If a nontrivial tame character of the determinant
+ratio is trivial on L_x, the stronger assertion is
+\[
+ C(x)\in(q-1,L_q(1/2,\Pi)^{-1})
+\]
+in the dyadic valuation ring. For the unitary symmetric fifth
+this implies divisibility by two, and by four if q≡1 modulo four.
+The quantifier on x includes arbitrarily deep translates.
+
+* Weighted Cartan integrality
+:PROPERTIES:
+:ID: org:01a27a4f-6322-72f5-9a50-012b823f2a42
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+Use w(h)=W(diag(h,I)). It is bi-K₃-invariant. Translating on the
+right by integral upper block unipotents forces h integral whenever
+w(h) is nonzero. For a nonnegative decreasing triple μ let a_μ
+be the diagonal matrix of q-powers and N_μ the volume of its
+GL₃ Cartan shell, with vol(K₃)=1. This is the number of sublattices
+of O³ with quotient type μ. The needed assertion is
+\[
+                   N_\mu w(a_\mu)\text{ is dyadically integral}.
+\]
+The factor N_μ may be even.
+
+Apply the spherical operator for diag(a_μ,I) at the identity.
+Its eigenvalue is dyadically integral by the unramified Satake
+formula, or by evaluating normalized unramified induction on
+integral triangular representatives. The Satake roots and the
+square root of q are units. Each right K-coset corresponds to a
+lattice L of quotient type μ padded by three zeros. Write
+\[
+            g_L=\begin{pmatrix}a&X\\0&d\end{pmatrix}
+\]
+for a basis matrix, with A=aO³ the first-block intersection and
+D=dO³ the second-block projection. Its value is
+\(\psi(\operatorname{tr}(d^{-1}X))w(d^{-1}a)\).
+The terms with D=O³ sum to
+\(q^{3|\mu|}N_\mu w(a_\mu)\), choosing d=I and the three
+columns of X freely modulo A. If D is proper the determinant
+valuation in w drops by twice the colength of D.
+
+Group those lower terms by the diagonal K₃-action on L. All
+values on an orbit are equal by the Shalika law. A nonzero term
+has A contained in D. Write ν for the type of D/A and J for
+the stabilizer of L under this action. Then
+\[
+ J\subseteq\operatorname{Aut}(D,A)\subseteq\operatorname{Aut}(D),
+ \quad [K_3:J]=[\operatorname{Aut}(D):J]
+   =N_\nu[\operatorname{Aut}(D,A):J].
+\]
+Indeed Aut(D) is conjugate to K₃, hence has the same volume by
+unimodularity, and Aut(D,A) preserves the specified sublattice.
+Thus every lower orbit contribution is integral by induction.
+Division by the odd power of q proves the assertion, starting at
+the identity. This replaces the flag-index division in the
+Cartan argument of C1639/shalika.org.
+
+* Orbit, Fourier tail and specialization
+:PROPERTIES:
+:ID: org:01a27a4f-6322-72f5-9a50-012ad0b1319e
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+By block Iwasawa and integral row and column operations it
+suffices to treat x=u(B), upper block unipotent, with B diagonal
+modulo integral matrices. Each nonzero entry is q to a negative
+power. Left H changes preserve C(x) by unimodularity and
+invariance. Right K changes do nothing. The subgroup L_x lies in
+U and stabilizes B modulo integral matrices under B↦aBd⁻¹.
+Thus its index is the size of the finite U-orbit O_B. If any
+diagonal entry of B is zero modulo O, scaling that row gives the
+whole unit group in the determinant ratio of L_x. Conversely if
+all three entries are fractional, B⁻¹ has entries divisible by q.
+For aBd⁻¹=B+Y with Y integral the ratio is det(I+YB⁻¹)≡1.
+Thus precisely the full fractional case supports a nontrivial
+tame ratio weight on the full level.
+
+Set X=q^(1/2−s) and P(X)=L_q(s,Π)⁻¹, an integral polynomial
+with constant term one. Summing the local zetas over O_B gives
+\[
+ Z_B(X)=\sum_{\mu\ge0} N_\mu w(a_\mu)S_B(a_\mu)X^{|\mu|},
+ \quad S_B(h)=\sum_{B'\in O_B}\psi(\operatorname{tr}(hB')).
+\]
+Here μ ranges over decreasing triples. The sum is well defined
+on integral h and bi-K₃-invariant. The power series is integral
+by the preceding proof. Moreover P(X)Z_B(X) is a polynomial and
+its value at X=1 is C(x), since all orbit representatives give
+the same central functional.
+
+For polynomiality, use [[https://arxiv.org/pdf/1802.10064][DJR]] (48), Prop. 3.3 for holomorphy
+after normalization on X≠0. Rationality follows by the Jacquet
+recurrence in C1639/shalika.org, with the following details.
+Each t_i=diag(qI_i,I_{6−i}), i=1,2,3, is central in its standard
+Levi. A monic polynomial in t_i annihilates the spherical image
+in the unnormalized Jacquet module by admissibility. Lift to a
+finite sum of (π(n)−1)v' for n in its parabolic radical. After
+translation by diag(a_μ,I) the conjugated n is uniformly close
+to the identity for μ_i−μ_{i+1} large, μ₄=0. Its upper right
+block is removed by the trivial phase on integral arguments.
+For its diagonal part (u,I), remove diag(u,u) on the left.
+The remaining (I,u⁻¹) commutes with diag(a_μ,I) and fixes v'.
+This gives eventual linear recurrences in each gap independently.
+If q^m B is integral, S_B depends only on μ truncated at m,
+and N_μ is a fixed constant times a q-power linear in the gaps
+on each pattern of equalities, by the lattice stabilizer index.
+Partition each gap into singletons below max(1,m) and the tail.
+Then S_B is constant on each region and the volume is exponential.
+Multiplying by the three reversed recurrence polynomials, adjusted
+for those powers, bounds the remaining degree in each variable.
+Specialize the gap variables to X^i. This gives rationality.
+Regularity also at zero now proves polynomiality. Integrality
+of the coefficients follows from the power series.
+
+In the full fractional case take m the largest denominator
+exponent. If μ₁≥m, the trace phase is unchanged by scaling
+row one of B' by a Teichmüller unit. This order q−1 action is
+free, since no row is zero modulo integral matrices and the
+difference of distinct Teichmüller units is a unit. Hence
+S_B(a_μ) is divisible by q−1. Modulo q−1 only finitely many
+terms of Z_B survive. Reduce the polynomial P Z_B coefficientwise,
+then evaluate at one. This gives precisely the ideal inclusion,
+without evaluation of a divergent series.
+
+For the elliptic trace a, P(1) is \(q^{-6}\) times
+\[
+ (q+1-a)\,
+ (q(q+1)-a^3+3qa)\,
+ (q^2(q+1)-a^5+5qa^3-5q^2a).
+\]
+Each factor is even for a even. For a odd the middle one is
+even and is zero modulo four when q≡1 modulo four. This proves
+the stated divisibilities. At q≡3 modulo four with a odd the
+translate in sol-two.org realizes valuation one.
+
+* Scope of the obstruction
+:PROPERTIES:
+:ID: org:01a27a4f-6322-72f5-9a50-0129187aed2d
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+In the fixed global period comparison use the local FJ
+factorization, or uniqueness of the local H-period to identify
+a normalized frozen functional with Λ. If the initial global
+period vanishes, use the factorization directly. The assertion
+concerns the integral cycles with the full intersection index
+and their finite covers. For a subgroup L of finite index in
+L_x on which a nontrivial tame dyadic weight is trivial, multiply
+C(x) by [L_x:L]. If the full level excluded the weight, this
+index is divisible by its entire local inertia order. Otherwise
+the full fractional calculation already applies. Thus every
+such unweighted integral comparison is even, and divisible by
+four for a character of local order at least four on inertia.
+The bounds persist under arbitrary dyadically integral finite
+linear combinations of these tests and fixed other integral
+period factors. They also hold for sums presented on one level
+permuting the terms with invariant coefficients, by grouping
+orbits and passing to the stabilizer of each term.
+
+Consequently changing spherical translates cannot restore the
+unit needed by the weight-reduces-to-one argument in tame.org.
+This is not a divisibility theorem on a saturated quotient of
+the homology lattice. Dividing by a proved common factor, using
+higher congruences, integral relations only visible after passing
+to a representation quotient, or using a wild prime at two or
+a nonspherical old prime would need additional arguments.
+
+* Cyclic CM variant
+:PROPERTIES:
+:ID: org:01a27a4f-6322-72f5-9a50-0128295b0a5d
+:ADDED: [2026-12-15 Tue 08:25]
+:END:
+
+For a cyclic CM field of degree 2^k with k≥2, the unique quadratic
+subfield is real. In the character group the faithful characters
+are precisely the odd ones. It is necessary to establish the
+lower even nonzeros as well as the faithful orbit. For a primitive
+character of conductor one odd good prime q one has v₂(q−1)=k.
+Thus every translated full-level untwisted scalar above is
+divisible by four. Project determinant fibres to the cyclic
+quotient of order 2^k. All faithful Fourier evaluations vanish
+exactly when the masses are invariant by the half-turn, by
+Fourier inversion. If Fricke also requires invariance by j↦c−j,
+the two involutions commute. Every orbit has size at most four.
+Any integral total divisible by four can therefore be realized
+by constant masses on one such orbit and zero elsewhere, with all
+faithful evaluations zero. If c is odd, inversion already kills
+the order-two moment. If c is even, choose j with 2j=c and put
+half the total at j and half at the opposite point. For nonzero
+total this makes *every* even moment nonzero while all odd
+moments vanish. This countermodel uses only the total and the
+symmetries. It does not prescribe the numerical lower moments or
+imply that these masses occur in automorphic cohomology.
