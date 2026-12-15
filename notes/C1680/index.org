@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1680
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1679 recommended first implementation, pending Tavis's choice of package and gate
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c02-eaec-724e-8e7a-d30d91de4382
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+#+title: C1680 — Check residual independence from detector rows and raw logarithms in Lean
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c02-eaec-724e-8e7a-d30ce6a59135
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Check residual independence from detector rows and raw logarithms in Lean
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c02-eaec-724e-8e7a-d30bdbce0df1
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Private notes/C1680 and card state. Before Lean edits confirm the package and validation gate with Tavis. No change to manuscripts, existing gates or release trees.
+
+* TODO Check residual independence from detector rows and raw logarithms in Lean
+:PROPERTIES:
+:ID: org:01a27c02-eaec-724e-8e7a-d30a2875811e
+:ADDED: [2026-12-15 Tue 16:21]
+:END:
+
+Use [[file:../C1679/2026-12-15-dependencies.org][the C1679 plan]], first two milestones. Start with the general
+two-functional theorem and the 23,97 instance. Then reconstruct all
+three rows from the twelve raw inputs, prove invariance and cover the
+two additional family fibres including arbitrary x. No geometry axiom
+is needed. Keep arithmetic realizations explicit. Compare with the
+printed tables independently of the proof. Include a singular example.
+
+Require guarded target and import-only gate, trace confirmation, exact
+terminal axiom audit, whole-closure review and a dated coverage note.
+Stop before claiming formal coverage of the geometric evaluations.
