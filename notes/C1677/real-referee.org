@@ -1,0 +1,133 @@
+#+title: C1677 · Cold referee report on the real-character argument
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-5789a5a8604b
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+Fable, reviewing holomorphic.org at 807969ab1 with the first descent
+and return transfer of assembly.org. The proposed replacement identifies
+an individual discrete-series pseudocoefficient trace on its regular
+infinitesimal-character block with a signed compact-type index. For
+U(3,3) this detects actual cohomology with trivial coefficients, and
+isolates the prescribed scalar holomorphic discrete series on the
+entire unitary dual after the extra determinant twist.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-5788bb3f5e44
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+The distinction between the two weights matters. At the lower weight
+even the trivial representation has index -1. It would be unsafe to
+assume positivity there. At the higher weight the second coefficient
+layer suffices to prove isolation. These are useful, precisely targeted
+local inputs. I treat matching and separation of finite data, exclusion
+of residual spectrum, the PEL realization with Hecke localization,
+and the construction of the cusp vector on return as independent
+premises. This report does not certify the full period argument.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-5787bd44652f
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+- The positive system for the generating line has half sum
+  \(\rho_c-\rho_n\). Adding the lowest weight gives
+  \(\xi_a=(a,a,a;0,0,0)+\rho\), regular in both cases. In the
+  cochain model the coefficient action is on the dual. The dual
+  action preserves the self-adjoint property on real noncompact
+  generators. For the cross term the coefficient of \(Y_b\) in
+  \([X_i,X_j]\) is \(-\mathrm{tr}([X_i,X_j]Y_b)\), precisely the
+  matrix entry in row i and column j of the exterior action on
+  one-forms. Substituting invariance after commuting the actions
+  gives \(U(Y_b)^2-T(Y_b)^2\). The sign of the compact Casimir
+  and the duality argument are correct.
+- On one lower argument the only surviving term is the action
+  on the image. On upper arguments with coefficient in
+  \(\bigwedge^2 E\otimes F\) the surviving terms are the wedge
+  pairing, spanning all nine linear forms after trivializing the
+  coefficient line. The top scalar type generates the unique
+  irreducible highest weight quotient and has multiplicity one.
+  This uses unitarity for harmonicity and requires no exhaustion
+  of the unitary dual by a list of cohomological modules.
+- For the trivial coefficient and j below nine an omitted cell
+  gives paired weight at most four. Conjugating the rotation by
+  \(a^{-1}\) gives the positive sinh term, and the lowering
+  equation gives \(S_0v=iHv\). Thus the logarithmic derivative
+  where defined is \(-m_i\tanh t_i\). The angular norm bound
+  is uniform by compact finiteness. One long root and four short
+  positive roots involving the escaping coordinate give growth
+  exponent ten against decay exponent at most eight. This rules
+  out every unwanted discrete series at the specified character.
+- The projection of a real split direction supplies a trivial
+  line for the compact Levi. Compact complete reducibility then
+  cancels the alternating sum, even after twisting. For the trace
+  one may simply use the standard-module convention of Dalal
+  §2.1.2. The alternative continuation from unitary induction is
+  consistent with it. Limits have singular character. Expansion
+  within each infinitesimal block proves (1) without applying
+  harmonicity to any nonunitary constituent.
+- Labesse 5.1 permits the individual real tests over this degree-two
+  real base. A nonzero separated contribution suffices on descent.
+  For each real factor nonzero index supplies an actual cochain.
+  Their product lies in degree \(j_1+j_2\le18\). With the stated
+  cuspidal injection and ordinary lower bound this forces equality
+  and both degrees nine. On return the normalized product trace is
+  zero or one on every unitary competitor, more than required for
+  the fixed finite part in condition (*) before Corollary 5.3.
+  That corollary explicitly includes split places even if ramified.
+  The stronger real base-change conclusion there requires cuspidal
+  blocks, which the assembly addresses separately.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-578694f4c733
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+The local argument has a good order. In particular the separate
+angular estimate avoids an implicit assumption that the lower-degree
+vector generates a one-dimensional compact type. The opening of
+holomorphic.org gives a clear substitution rule, but a reader starting
+in assembly.org still encounters the displaced proof twice.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-578551ac41da
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+No blocking objection within the stated scope.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-578446c5a7e3
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+1. Link both transfer paragraphs directly to holomorphic.org. State
+   the degree squeeze on descent and the zero-or-one product trace
+   on return. Dalal §2.1.2 remains an appropriate reference for the
+   standard characters.
+2. As a sign check, at a=0 the trivial module has only j=0 by the
+   compact central grading. Its trace -1 illustrates why descent
+   needs a separate global argument.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27c15-d680-74e4-945e-57832ced9b6a
+:ADDED: [2026-12-15 Tue 16:42]
+:END:
+
+Accept this substitution with minor editorial revision. It resolves
+the local trace question at both weights conditional on the named
+standard inputs. The downstream global hypotheses remain separate.
+
+Directed checks against the versions and SHA-256 digests listed in
+holomorphic.org covered [[https://arxiv.org/pdf/2106.09313v3][Dalal §2.1.2]], [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse pp. 40–43]] and the
+ordinary range in [[https://arxiv.org/pdf/2309.08705v6][Hamann–Lee Theorem 1.10 and Remark 1.16]].
