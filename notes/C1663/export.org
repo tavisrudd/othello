@@ -27,3 +27,21 @@ correction to invoke the verification scripts with Python.
   main at the root, run paper-pages.py --check edit-robust-summaries and
   compare the live PDFs and page fragments. Push, release and DOI remain
   with Tavis. No DOI recorded for this paper at export.
+
+* Published deposit and DOI links, 2026-12-15
+:PROPERTIES:
+:ID: org:01a27bdf-ad13-72bf-9bb3-c3f61401fc54
+:ADDED: [2026-12-15 Tue 15:43]
+:END:
+Zenodo's concept record [[https://doi.org/10.5281/zenodo.25258225][10.5281/zenodo.25258225]] returned the title and
+version v0.1.0. The versions endpoint with size 25 listed one deposit,
+[[https://doi.org/10.5281/zenodo.25258226][10.5281/zenodo.25258226]], published 2026-12-15. Use the concept DOI for the
+badge and the version DOI only for the original publication link.
+
+Source 5a0a01140, standalone eddbd4e and local tag v0.1.1, summary c5910d7.
+The published v0.1.0 tag remains at 28bb1b8. Both disclosures compared equal
+to the standard. Guarded plan, audit, sync, verify and clean make check passed.
+Content SHA-256 6667527e62ef188ae65246b4466eb117a7c2c71660be33c25d5219dbc1858a1a.
+Only the README and generated provenance and manifest changed downstream.
+Portfolio and accordion checks passed. Pages served both PDFs byte for byte
+and Firefox opened each live guide fragment at the requested page, 2 to 9.
