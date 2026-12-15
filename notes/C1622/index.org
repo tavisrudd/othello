@@ -55,3 +55,4 @@ Directed audit and proofs are in [[file:report.org][the 2026-12-14 report]].
 [[file:two.org][Optimal two-direction loss on repeated shares]].
 [[file:mixed.org][Sharp lost fraction from reference and mixed words]].
 [[file:quantile-check.org][Local cleaning proof for the rank-to-energy estimate]].
+[[file:mixed-check.org][Independent mixed-word review and exponentially close endpoint]].

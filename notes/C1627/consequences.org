@@ -1,0 +1,72 @@
+#+title: Cycle powers · regularity, moving ratios and the periodic Turán normalization
+#+date: 2026-12-14
+
+* Definitions and the reciprocal
+:PROPERTIES:
+:ID: org:01a277dc-62ac-71d3-a5ac-f53579ff8e83
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Use the precise comparison in [[file:../C1624/theta-lit.org][the Turán literature check]]. Let \(A(h)\) be the largest integral of a continuous positive definite function of period one supported in the closed arc \([-h,h]\), normalized to value one at zero. By the cited discrete formula and continuity, the graph function extends to reals as \(\Theta(r)=1/A(1/r)\). This extension is fixed by its values on the rationals. The real cusp laws follow either by continuity or directly by the same monotone squeeze. In particular the known continuity is an input available independently of the power laws.
+
+For reduced \(h_0=c/a\in(0,1/2)\) and \(\tau=\pm1\), set \(\delta=-\tau/a\). Then
+\[
+ A(h_0+\tau u)=A(h_0)-A(h_0)^2 C_\delta
+                       (a^2 u)^{1+2\delta}+o(u^{1+2\delta})
+ \quad (u\downarrow0).
+\]
+Indeed the reciprocal changes the sign of the increment and \(c^2|1/(h_0+\tau u)-1/h_0|\sim a^2 u\). The exponent below the rational support radius is \(1+2/a\), the one above it \(1-2/a\). This reversal matters for the two audiences.
+
+* A residual set with extreme secant slopes
+:PROPERTIES:
+:ID: org:01a277dc-62ac-71d3-a5ac-f534f0e43c4f
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+All four one-sided Dini derivatives have their extreme monotone values on a dense \(G_\delta\) of irrational arguments for either function on its open interval. More precisely on this set both lower derivatives are zero and both upper derivatives are infinite. For any fixed positive integer j, the set of points admitting a right step of length less than \(1/j\) and slope greater than j is open by continuity. It is dense by taking a rational in a given open interval and using a sufficiently short steep secant on its steep side, starting at its left endpoint. The same construction with the right endpoint gives density for the left step, and flat secants give both slopes below \(1/j\). Intersect the four families over j and delete the countable rationals. This is consistent with almost everywhere differentiability of a monotone function. It does not identify the derivative on a set of full measure.
+
+* The first small-support coefficient
+:PROPERTIES:
+:ID: org:01a277dc-62ac-71d3-a5ac-f5337935cd29
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Put \(V(t)=\{t\}(1-\{t\})\) and
+\[
+             D(x)=2\sum_{n\ge1} V(nx)/n^2.
+\]
+By [[file:../C1624/uniform.org][the uniform expansion]], continuity and inversion,
+\(A(h)=h+h^3 D(1/h)+O(h^4)\).
+The arithmetic profile sharpens the earlier uniform order estimate. The exact range of accumulation values of \((A(h)-h)/h^3\) as h decreases to zero is \([0,\max D]\), because D is continuous, nonnegative, periodic, vanishes at zero and every phase can be held fixed. Moreover
+\[
+ D(x)=\pi^2/18-\frac2{\pi^2}\sum_{k\ge1}\frac{d(k)}{k^2}\cos(2\pi kx),
+\]
+where \(d(k)\) counts positive divisors. This follows by integrating the Fourier coefficients of V on \([0,1]\) twice and regrouping the absolutely convergent series.
+
+No rational phase maximizes D. In fact at reduced \(u/v\) one has
+\[
+ D(u/v+t)-D(u/v)=\frac{2|t|}{v}\log(1/|t|)+O_v(|t|).
+\]
+For \(n\le(2v|t|)^{-1}\), terms at multiples of v contribute \(2|t|/n\) plus the quadratic error. Elsewhere the linear coefficients \(1-2\{nu/v\}\), extended by zero on the multiples, are periodic with mean zero. Their harmonic sum stays bounded by summation by parts. The sum of quadratic errors and the discarded tail are each \(O_v(|t|)\). This proves the formula, including both signs. Every rational is a strict local minimum. The location of the global maximum is left open.
+
+* Two profiles from the same variance
+:PROPERTIES:
+:ID: org:01a277dc-62ac-71d3-a5ac-f53292499021
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Write \(H(x)=(\pi/4)\sum_{n\ge1}V(nx)/n^4\) for the fourth-order leakage profile in [[file:../C1624/oscillation-audit.org][the independent proof]]. Then
+\[
+ H(x)=\frac{\pi}{8}\sum_{k\ge1}\frac{\prod_{p\mid k,\ p\ {\rm prime}}(1-p^2)}{k^4}D(kx),
+ \qquad
+ D(x)=\frac8\pi\sum_{k\ge1}\frac{\prod_{p\mid k,\ p\ {\rm prime}}(1-p^{-2})}{k^2}H(kx).
+\]
+The two transformations are absolutely convergent on bounded periodic functions. They follow by inverting the dilation sums with Möbius inversion, or comparing the coefficients of each \(V(nx)\) prime power by prime power. The second is a positive combination. This is a relation between the profiles. It does not identify the two finite optimisation problems.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277dc-62ac-71d3-a5ac-f5312e81becc
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+The rational cusp of theta itself depends on the reduced numerator. The logarithmic cusp in its first large-ratio coefficient instead depends on the denominator of the phase. This difference precludes reading the fixed-rational exponents off the uniform leading term. The natural next analytic question is whether an irrational maximizer of D can be characterized. Do not spend the first deposit on that question.
