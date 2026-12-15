@@ -75,3 +75,12 @@ Public surface e062332816e0e3a78411e0798177e4370beb2b5adaac5050d97358d29be95c29.
 PDF 981650d9a1ae908eb1a16f9dbf11c15b9d4a65af7e2d84d237eca2bb3e84fe15
 matches byte for byte. Local v0.1.0 at 1cf8ad48d5c7a7d8bc2cbe98b66a640cea07baf0.
 Portfolio mirror 0f66053 matches all three files. No push or deposit.
+
+15 December 2026 metadata addendum. Author provided the concept DOI.
+Zenodo API concept 25248139 and record 25248140/versions?size=25
+confirmed one version, v0.1.0, first deposit 10.5281/zenodo.25248140.
+README badge and portfolio point to 10.5281/zenodo.25248139.
+Scope and review unchanged, protected blocks unchanged. Authority
+838aa23a0, local metadata tag v0.1.1 at b62b24c, portfolio 78a3379.
+Summary, export audit and verification and both clean PDF checks passed.
+Same PDF hash as v0.1.0. No push or further deposit.
