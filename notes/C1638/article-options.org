@@ -1,0 +1,359 @@
+#+title: C1638 · Article choices after the literature audit
+#+date: 2026-12-15
+
+* Proposed opening for the companion
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0d55eee1ae
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+The storage operator knows the inner and outer codes, the partition
+into blocks, the boundary of the block under repair and the price of
+each helper. All are public. There is no adversary. The operator issues
+ordinary repair requests and compares the prices for specified choices
+of external coefficients. We ask which features of the published
+construction can be read from the table of prices alone.
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0ce00242b2
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Start with A. Give B a separate article if the author wants a second
+one. C has its own finite-geometry readership and a sharper question
+than a second case study in A. D is a short quantitative note if the
+additive comparison holds up. E belongs with =surviving-multiple-losses=
+if its programme continues. These are private title and abstract proposals
+under the request of 15 December, not a decision to issue five papers.
+See [[file:brief.org][the companion charter]], especially the final section.
+
+In A the operator can compare different published outer relations at
+design time. Each row concerns a specified construction. A system
+running one fixed outer code need not realize the entire table. In C
+the public partition is deliberately omitted from a summary, so one
+can check whether another copy of that summary still describes the
+same grouping. In all plans, 'determines' means that two admissible
+constructions giving the same data agree on the stated invariant.
+Use 'exit' if a short term is needed for the first use of another block.
+
+The audits use 25 distinct external works directly, including two
+full-text readings, 22 partial and one abstract/metadata only. One
+additional historical attribution is secondary only. The counts are
+by work, counting the two versions of E in the purchase audit once.
+Consult [[file:audit-inverse.org][I1, I2 and F1]], [[file:audit-conic.org][the conic ledger]] and
+[[file:audit-robust.org][the purchase ledger]] for exact versions, access, comparisons and gaps.
+No priority wording belongs in the abstracts. The proof supplements
+in [[file:reductions.org][R1–R4]] and the latter two audits supersede the corresponding limits
+of [[file:records.pdf][the earlier reading copy]]. That copy has not been silently revised.
+
+* A · Recommended companion
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0b8fa17e5c
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+** What Repair Prices Determine About Linear Codes
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0a1a178a37
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Alternative for a specialist journal: /Target Subspaces and Column
+Directions from Block Repair Costs/. Coding and information theory.
+A reader should know generator matrices and finite-field duality.
+Explain the field action before introducing any group notation.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0980cf5240
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+A storage operator can compare the cost of a repair across a family of
+public concatenated codes. We ask which features of the construction
+are determined by these costs alone. The price counts the fewest
+helpers that recover a requested subspace when the selected local
+helpers by themselves do not suffice. For a two-dimensional target
+containing no local helper direction, prices on at most \(q+2\) blocks
+determine the target and the projective column set together, up to
+common multiplication in the extension field of \(\mathbb F_q\).
+Four blocks suffice unless the plane is a scalar multiple of a
+quadratic subfield. In that case a longer relation lets the operator
+specify several column directions at once. We give a sharp length
+example for this family of decisions. In cubic extensions we also
+characterize equality of all operational prices, including the case
+where a local helper lies in the target.
+
+** Argument and allocation
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a08e9696072
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+1. Open with the public operator paragraph above. Give two binary
+   cubic examples related by swapping the first two basis elements
+   as in R1. Every corresponding local dependence agrees. The prices
+   of a specified four-block repair are three and four. Cite
+   =compositional-recovery= A.5 for the existing example. The question
+   here is how much of the representation the prices determine.
+2. Define the observation and the equivalence, including the choice of
+   trace coordinates, projective scaling over the base field, zero
+   columns, repetitions and the original leaf boundary. State R2
+   for planes immediately. Cardinalities of helper sets are unit costs.
+   Announce separately which observations need the whole table.
+3. Prove P4 for a single relation among the external coordinates.
+   Deleting any one coordinate leaves the same joint rank. At the
+   lower bound, the local columns lie inside the requested subspace
+   and all active external maps use one common direction. This also
+   explains the first attainable length in terms of local incidence.
+4. In the absence of local points, read out all scalar copies of the
+   target indexed by column directions. Use O for the scalar field
+   preserving a subspace. State the coprime-dimension consequence.
+   For a plane only the quadratic case remains.
+5. Resolve it with R2. Take one representative of every point of
+   the projective line as an external column. Any two suffice to
+   determine the two coordinates. Vary the multipliers to ask whether
+   an entire list of directions occurs after a common rescaling.
+   One missing direction explains both the need for the extra positions
+   within this family and the limit of the four-block argument.
+   State the distinction between observing existence and counting
+   translates. Give the covering interpretation in a short corollary.
+6. Close with cubic extensions. A local point in the target lets a
+   rank-one optimum match every finite optimum. P1–P2 then identify
+   the minima on the scalar orbits. Without a local point, P3 shows
+   that the aligned column set already suffices. P5 separates the
+   additional data needed for the equation price. Move the general
+   finite-direction argument and query counts to an appendix.
+
+The claim is about a bound on blocks per request. It does not give
+a small total number of requests in all dimensions. The general
+plane theorem determines the pair of spaces and directions. Complete
+operational equivalence beyond cubic extensions needs the local-rank
+hypothesis in R2 or a separate argument. Keep the sharp dimension
+hierarchy in =compositional-recovery=. Do not duplicate its proof.
+The distinction from labelled matroid ports and the prior scalar
+field results is recorded in I1–I2.
+
+* B · Strongest direct generalization
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a07bcda8684
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+** Counting Minimal Repairs in Lifts of Linear Codes
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a06b6a36919
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Alternative: /From Cone Ranks to Minimal Recovery Sets/.
+Matroid theory and algebraic coding. The reader needs a concrete
+description of a fibre as the copies of one column with every possible
+extra coordinate vector.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a05189aef6d
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Replace each generator column by all columns obtained by adjoining
+a vector of \(\ell\) field elements. Which selections recover several
+prescribed linear combinations, and how many are inclusion-minimal?
+We describe the span of a selection by its projection, the additional
+directions supplied by dependencies and a linear map into a quotient.
+The description gives a recurrence for the distribution of ranks
+and recovers the Tutte polynomial formula of Bonin and Qin for a
+\(q\)-cone. For targets whose projections are independent, we count
+minimal repairs with prescribed numbers of copies of each column.
+As the number of extra coordinates varies, these counts determine
+weighted counts of base representations grouped by nullity. In the
+binary one-coordinate construction we describe precisely when a
+minimal repair projects to a larger set than is needed downstairs.
+
+** Argument and allocation
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a04ab1e1183
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+1. Open with the four-column binary example in R3. One additional
+   coordinate can make a dependent selection independent. Removing
+   the coordinate can leave unnecessary columns.
+2. Prove the description by \((\operatorname{im}A,H\ker A,f)\).
+   Credit W for the role of projected dependencies. Keep the map
+   to the quotient because a prescribed target needs its value.
+3. Sum over graph inclusions for the rank recurrence. Add the apex
+   and specialize to Q Theorem 6, with the original normalization.
+   State the corollary for every representation of the base geometry.
+4. Return to a given target basis. A minimal set is independent and
+   every coefficient row occurs. Count injective images of the
+   dependency space, then divide by the slot factorials. Include
+   repeated projected positions and the two-target example.
+5. Invert by tag dimension at each total size. State exactly which
+   weighted counts this recovers. It need not identify the base code.
+6. Derive the one-copy parity choices and count in P and the
+   additional choices with one projected dependency. Cite the
+   distinction already present before P Theorem 1. Present the
+   four-column example as clarification of minimality. Avoid
+   generalizations about unexamined service claims.
+
+The direct reductions are the reason to keep B separate. The input
+is a represented list, not a price table. Before promoting it, compare
+the inversion with pointed weight enumerators and check P's latest
+wording. See F1.
+
+* C · Finite geometry and error correction
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a03fadc5ed6
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+** How Many Pair Errors Can a Conic Code Tolerate?
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a0229310129
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+More precise alternative: /Block Partitions and Pair Counts in a Binary
+Conic Code/. Finite geometers and coding theorists. Explain the
+difference between recovering block membership and recovering all
+pair incidences.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a017d18c4d7
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Consider a public concatenated code whose inner dual is the binary
+passant code of a conic in \(\mathrm{PG}(2,13)\). We retain one bit
+for each pair of coordinates, the parity of the number of smallest
+repairs of the first coordinate that use the second. When the outer
+dual distance is at least thirteen, these bits determine the block
+partition and the marked planes. For at least two blocks the minimum
+number of bit changes between different partitions is exactly 112.
+Thus 55 wrong bits still allow the partition to be determined. For
+the entire pair table we prove a distance of at least 32 and exhibit
+a relabelling at distance 56. We also show how to obtain the pair
+counts from the change in repair probability at a single helper
+availability setting, with an explicit error tolerance.
+
+** Argument and allocation
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-4a00016a6900
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+1. Start with a public partition omitted from a table. State the
+   two different accuracy guarantees. Introduce pair counts before
+   the particular conic. Prove the general formula for disjoint
+   copies of a connected graph, including the exact partition cost
+   of four times edge connectivity. Add R4 to bound the part of
+   the table requiring further comparison.
+2. Cite =compositional-recovery= for confinement and =q13-passant-code=
+   for the binary parity image and marked geometry. Explain exactly
+   which finite verification is inherited. These inputs give the
+   unperturbed conclusion. The disjoint-copy formula gives 112.
+3. Supply the harder argument for the single-block interval in
+   =distance.org=. Separate the operator-field calculation, the
+   absence of a triple of minimum words summing to zero, the
+   shortening estimates and the changed-row argument. Do not claim
+   the transposition is globally closest.
+4. Translate to ordinary observations. At availability \(1/3\),
+   six possible concurrence counts lead to disjoint intervals with
+   guaranteed probability tolerance strictly below \(5/3^{13}\).
+   Cite KP and KMSU for the unrestricted event and explain the
+   restriction to the smallest repairs. No sampling complexity bound.
+5. End with the outer-distance-twelve example. Seven crossing
+   supports per block pair preserve the equality-to-eight indicator.
+   Eight can change it. This tests a different indicator and gives
+   no converse to identifiability.
+
+Use the more precise title if the interval remains open. The
+general estimate for components and conic-specific interval have
+different dependence on the finite input. See the conic ledger.
+Keep the unrelated frame and genus applications in the private records.
+
+* D · Short quantitative note, conditional on further comparison
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49ff8adc94ed
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+** How Often Can a Reed–Solomon Repair Save One Helper?
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49fe1774b01f
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Alternative: /Incomplete Additive Designs and Repair After Erasures/.
+Coding theorists interested in additive combinatorics.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49fda1faa052
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+For an evaluation code of dimension \(k\) on \(n=r+k\) points,
+we study a coset represented by a polynomial of degree \(k+1\).
+After \(k\) prescribed erasures the unique representative vanishing
+on the erased positions has weight at most \(r\). When can it have
+weight at most \(r-1\)? Interpolation turns the question into
+completion of a set of \(k\) points to a prescribed sum. A theorem
+of Nilov and Polyanskii settles perfect completion. In characteristic
+greater than three we bound the fraction of erasure sets that fail,
+uniformly over the evaluation set and the prescribed sum. For two
+erasures and \(n\) a power of the characteristic, the largest success
+fraction is exactly \(1-2/n\) for \(n\ge5\). Additive subgroups attain
+it even in a larger field.
+
+** Argument and allocation
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49fce4a070b4
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+1. Put the unique polynomial and the missing root on the first page.
+   Explain the repair interpretation via the parity-check equation.
+2. Cite N Theorem 3 with the constant-sum reduction in purchase row
+   R1. Keep the character proof only if it explains a quantitative
+   improvement. The perfect-completion list belongs in a corollary.
+3. Freeze \(k-2\) erasures. Count failed pairs in each remaining
+   set of \(r+2\) points using the parity of degrees and the first
+   and third moments at points with no failures.
+4. Double count the links, prove the subgroup equality example
+   and state which sizes and characteristics remain unresolved.
+   Reserve the simultaneous-target Steiner criterion as context.
+   See purchase rows R1–R3. Check quantitative additive results
+   before deciding whether the note has enough independent scope.
+
+* E · Algorithmic follow-up for a different readership
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49fb8a8e7072
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+** Minimum-Cost Recovery of a Prescribed Subspace After Multiple Losses
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49fafb076b03
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Algorithms and parameterized complexity. See purchase row R4.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49f9390cd66e
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+An operator buys subspaces at given prices and requests a fixed
+target space after any \(k\) vulnerable purchases are lost. Different
+losses may leave different spans. We give a deterministic algorithm
+for minimum-cost selection over a finite field. For \(m\) offers in
+dimension \(r\), target dimension \(t\), and vulnerable dimensions
+at most \(b\), its field and indexing operation count is
+\[
+ m\,2^{O(kr\log(r+1)+(kbr+\min\{rt,(r-t)^2\})\log q)}.
+\]
+The bound recovers the full-span estimate and has the same asymptotic
+form for a single requested direction. A family of inputs forces the
+additional exponent for procedures that retain explicit prefix
+selections for every possible continuation.
+
+** Argument and allocation
+:PROPERTIES:
+:ID: org:01a27a21-4bd4-7259-bcf4-49f87c01da1d
+:ADDED: [2026-12-15 Tue 07:35]
+:END:
+Begin with a survivor rank drop that preserves the target. Derive
+the projection criterion with variable ranks. Give the small-target
+and small-codimension algorithms as two ways to retain the required
+information. Compare exponents only after stating the separate basis
+and price arithmetic costs. Specialize to the full-span theorem of
+=surviving-multiple-losses=. End with the common-prefix construction
+for codimension at least two. It restricts a particular representation
+of partial choices. A general running-time lower bound would require
+a different proof. Recheck weighted variants before advancing.
