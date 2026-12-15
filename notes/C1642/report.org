@@ -27,7 +27,7 @@ Lead with storage and order. Hardness is supporting material.
 2. *Second result.* With two resources a fixed order of tests can lose
    information, and floor((s+1)/2) + 1 lists are exactly enough for binary
    components (C1645 Theorems 4 and 5).
-3. *Support.* Theorem B, the minimum-test theorem, and Theorems D, E, G and H.
+3. *Support.* Theorem B, the minimum-test theorem, and Theorems D, E, E', G and H.
 
 The [[file:../C1656/prior-work.org][C1656 audit]] narrows both. The kept set is a k-skyband and its relevance to
 deletions is known. For item 1 claim at most the tight order on the grid, in cells and
@@ -236,7 +236,7 @@ for OR tests. With several score units each test yields a chain of shifted sets.
 reduction in Theorem D preserves the optimum, so large k inherits the known
 logarithmic inapproximability of set cover, when permitted tests are single menus.
 
-*Free combination.* Theorem E remains true when every collection of the menus is also
+*Free combination.* Theorem E remains true when every nonempty collection of the menus is also
 a permitted test and the number of tests is minimized. Use capacities (M,M)
 with M = 2n + 1. Each option load B - a_i has both coordinates at least M - n, so
 no two options fit together. A combined test therefore reads 1 + OR over the
@@ -246,9 +246,47 @@ distinction. A union of two different q-cliques has at least q + 1 = k + 3 label
 never yields a single edge. Each edge still needs a test that is one clique
 containing it, and the minimum is unchanged. ∎
 
+The empty collection is excluded because it reads V(B), so its region is every
+label, not the empty set. Admitting it changes the minimum by at most one and
+exposes no edge once the label set has at least k + 3 members. Hardness is unaffected.
+
+*Growing k.* The same conclusion holds for some k of order N, with an option
+at every nonzero grid cell.
+
+*Theorem E'.* Minimum test selection under nonempty free combination is NP-hard when
+k = |P| + 1, where P may be the set of all nonzero cells strictly below the n
+antichain cells. Then |P| = (n+1)(n+2)/2 - 1 and N = (2n+2)^2 - 1, so k is of order N.
+
+Proof. Reduce from covering the edges of a graph by its triangles, after rejecting
+graphs with an edge in no triangle. Use capacities (M,M), M = 2n + 1, and
+cells a_i = (i, n+1-i). For each triangle T take one menu with options of load B - x
+and reward 1, for x in P and for x = a_i with i in T. All these loads have both
+coordinates at least M - n, so no two fit together. The region of T is P ∪ T, and
+a nonempty combination has region P ∪ (union of its triangles). Cells elsewhere in
+the box are never observed.
+
+A single triangle region has k + 2 labels, so k deletions expose exactly its
+subsets of size at least 2. These are unions of pairs. A combination with two
+different triangles has at least k + 3 labels and exposes only sets of size at least 3, each a
+subset of P ∪ T_1 ∪ T_2 ∪ .... Such a set is a union of exposed pairs unless all its
+pairs are unexposed. Every pair is exposed except two antichain labels that are not
+adjacent. A set exposed by the combination misses at most |P| + 1 labels. If it
+misses all of P it misses at most one antichain label, so each remaining
+label keeps a neighbour from its own triangle. If it contains a label of P, that
+label is paired with every other one. So combinations add no distinction.
+
+No single label is exposed, hence every exposed pair is irreducible. A pair can
+come only from a single triangle test. Pairs inside P come from any of them, and
+pairs of P with a_i from any triangle through i. The remaining pairs are the graph's
+edges. A selection covering all edges also covers every vertex in use. The minimum
+is therefore the triangle edge-cover number. ∎
+
+If only chosen cells carry options, P can be any set of other labels in every
+region, so k can be any polynomially bounded number at least 1.
+
 This does not carry over to Theorem D. With the same incompatible loads and k ≥ N - 1,
 the one test combining all menus preserves every distinction. Hardness under
-free combination is proved for each fixed k and can disappear for large k.
+free combination holds at k = 1 and at k of order N, and disappears once k ≥ N - 1.
 
 * F. More resources
 :PROPERTIES:
@@ -359,7 +397,7 @@ for arbitrary test families, in contrast to the grid.
 It brute-forces C1645 Theorems 5 and 7, the quotient in C1647 Theorem 5, the
 quotient in Theorem A, Theorem B at every k, and the gadget in Theorem D.
 It also checks the edge-cover equivalence of Theorem E for q = 3 and 4, with and without
-free combination, the recovery in Theorem G, and Theorem H against raw distances.
+free combination, the growing-k Theorem E', the recovery in Theorem G, and Theorem H against raw distances.
 Domains are in its output. It does not test lower bounds on lists, space orders
 or the C1645 menu reduction. The example in C was checked by a separate
 exhaustive run that is not kept.
@@ -381,5 +419,5 @@ exhaustive run that is not kept.
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
-- Free combination of menus in Theorem D at intermediate, growing k.
+- An independent read of Theorem E'.
 - The search gaps listed in [[file:../C1656/prior-work.org][C1656]]. The three later additions passed a [[file:../C1656/cold-read.org][third cold read]].

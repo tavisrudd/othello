@@ -312,6 +312,60 @@ def check_unit(fam, S, B):
     print(f"C1642 Thm H: families {fam}, S={S} B={B}, {len(first)} pairs, longest {max(first.values())}")
 
 
+def preserves(F, R, k):
+    """Is every W minus D, with W in R and |D| <= k, a union of such sets from F?
+
+    A label v of z is recovered exactly when some region in F contains v and
+    has at most k labels outside z.
+    """
+    for w in R:
+        z = w
+        while z:
+            if (w & ~z).bit_count() <= k:
+                got = 0
+                for f in F:
+                    if (f & ~z).bit_count() <= k:
+                        got |= f & z
+                if got != z:
+                    return False
+            z = (z - 1) & w
+    return True
+
+
+def check_growing_k(rng, trials, n, full_grid):
+    """C1642 Theorem E': a common base P under triangle regions, k = |P| + 1."""
+    M = 2 * n + 1
+    B, anti = (M, M), [(i + 1, n - i) for i in range(n)]
+    P = [x for x in box(B)[1:] if any(le(x, a) and x != a for a in anti)]
+    if full_grid:
+        labels = anti + P
+    else:
+        P = rng.sample(P, 2)                 # restricted catalogue, any base
+        labels = anti + P
+    k, idx = len(P) + 1, {x: i for i, x in enumerate(labels)}
+    for _ in range(trials):
+        tri = rng.sample(list(combinations(range(n), 3)), rng.randint(2, 4))
+        menus = [tuple((sub(B, x), 1) for x in P + [anti[i] for i in t]) for t in tri]
+        regions = {}
+        for m in range(1, len(tri) + 1):
+            for F in combinations(range(len(tri)), m):
+                g = outside([menus[f] for f in F], B)
+                assert g[B] == 1
+                w = sum(1 << idx[x] for x in labels if g[sub(B, x)] == 1)
+                want = {anti[i] for f in F for i in tri[f]} | set(P)
+                if full_grid:
+                    assert {x for x in labels if w >> idx[x] & 1} == want
+                regions[F] = w
+        R = list(dict.fromkeys(regions.values()))
+        pairs = lambda F: {e for t in F for e in combinations(t, 2)}
+        cover = next(m for m in range(1, 9) for F in combinations(tri, m)
+                     if pairs(F) == pairs(tri))
+        best = next(m for m in range(1, 9) for F in combinations(R, m)
+                    if preserves(F, R, k))
+        assert best == cover
+    print(f"C1642 Thm E': {trials} families, n={n}, |P|={len(P)} k={k}, full grid {full_grid}")
+
+
 if __name__ == "__main__":
     for s, r in ((1, 1), (1, 3), (2, 2), (2, 4), (3, 3), (3, 5), (4, 4), (5, 5)):
         check_lists(s, r)
@@ -329,6 +383,8 @@ if __name__ == "__main__":
     check_one_edit(rng, 25, 4, 6)
     check_free_combination(rng, 40, 3, 6)
     check_free_combination(rng, 25, 4, 7)
+    check_growing_k(rng, 12, 5, False)
+    check_growing_k(rng, 2, 4, True)
     for k in (1, 2, 3):
         check_padding(rng, 30, 5, k)
     check_unit([[0, 1], [2]], 2, 1)
