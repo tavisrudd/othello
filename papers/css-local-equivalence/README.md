@@ -1,5 +1,7 @@
 # Local-Unitary Equivalence and Canonical Forms for CSS Codes in Prime Dimension
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25218211-blue.svg)](https://doi.org/10.5281/zenodo.25218211) · Originally published 2026-12-15 ([10.5281/zenodo.25218212](https://doi.org/10.5281/zenodo.25218212))
+
 Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
