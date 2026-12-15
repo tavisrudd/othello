@@ -1,0 +1,197 @@
+#+title: C1638 · Three summaries of the same one-coordinate lift
+#+date: 2026-12-15
+
+* Operator and purpose
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-0288fb3f6a85
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+The storage operator knows the public construction. There is no
+adversary. We compare three ways to tabulate a single extra field
+coordinate on each helper. The question is which distinctions between
+public constructions each table preserves. See [[file:extra-lifts.org][the profile theorem]]
+for the first level and [[file:reductions.org][R3]] for the lift counts.
+
+Take a list \(G=(g_i)_{i\in E}\) spanning \(V\) over \(F=\mathbb F_q\),
+with \(R=\dim V\), and a prescribed nonzero subspace \(T\le V\)
+of dimension \(t\). Use all copies \((g_i,z)\), \(z\in F\).
+The lifted target is \(T\times0\). Field, dimension \(t\) and helper
+labels are fixed. Neither parallel columns nor zero columns are excluded.
+Define
+\[
+ r(A)=\dim\langle G_A\rangle,\qquad
+ b(A)=\dim(\langle G_A\rangle+T),\qquad
+ c(A)=[b(A)=r(A)].
+\]
+Let \(C\) be the row space of \(G\), viewed intrinsically as
+\(\{(\phi(g_i))_i:\phi\in V^*\}\), and let \(C_0\le C\) correspond to
+functionals vanishing on \(T\).
+
+* Three exact equivalences
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-02876976dee0
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+1. Keep only the sets of base indices used by minimal lifted repairs
+   that use at most one copy of each index. This determines and is
+   determined by \((r,c)\), by the profile theorem. The same data
+   determine even the counts for every multiplicity pattern, tag
+   dimension and choice of target tags with independent projection.
+2. For every \(D\subseteq E\), count the assignments \(h\in F^E\)
+   supported inside \(D\) for which the helpers
+   \((g_i,h_i)\), one at each index, fail to span \(T\times0\).
+   These counts determine and are determined by \((r,b)\).
+3. Keep the yes-or-no answer for each assignment \(h\) itself. These
+   answers determine and are determined by the nested pair \(C_0\le C\),
+   equivalently the labelled column list and target up to a common
+   invertible linear map on their span.
+
+The last table and the full list of minimal lifted repairs with their
+actual tags and distinct base indices carry equivalent information.
+The list decides success of each complete assignment by containment.
+The nested pair reconstructs the represented problem and therefore
+also that list. The middle table is obtained by summing entries of the
+last table. The first is computable from the middle one by the two
+rank functions, even though it records a different kind of event.
+
+** Why the last table is enough
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-02865620eaa2
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+Project the chosen helpers to \(V\). If \(h\) does not vanish on
+\(\ker G\), the span contains the vertical line and hence the entire
+product. Otherwise \(h=\phi G\) and the span is the graph of \(\phi\).
+Thus the exact set of failures is
+\[
+                 \mathcal F=C\setminus C_0.
+\]
+Its span is \(C\). Indeed it contains a vector \(f\), and for
+\(a\in C_0\) it contains \(f+a\) as well. Then
+\(C_0=C\setminus\mathcal F\). Taking \(C^*\) as ambient space,
+the coordinate evaluations are the columns and the annihilator of
+\(C_0\) is the target under the canonical identification with \(V\).
+The argument uses the zero target tag and a nonzero target.
+
+** Recovering both rank functions from counts
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-02854ee5e018
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+Write \(F_D\) for the middle count and put \(A=E\setminus D\).
+The functionals counted by the restriction on support vanish on
+\(\langle G_A\rangle\). Subtract those also vanishing on the target.
+This gives the exact formula
+\[
+              F_D=q^{R-r(A)}-q^{R-b(A)} .
+\]
+First \(F_E=q^{R-t}(q^t-1)\) determines \(R\). At every nonzero
+entry the smaller exponent is the largest integer \(j\) such that
+\(q^j\) divides \(F_D\), since \(q^u-1\) is coprime to \(q\) for
+\(u>0\). Add back \(q^j\) to read the larger exponent. This works
+unchanged for nonprime \(q\).
+
+A zero entry tells us that \(A\) spans the target. Choose by inclusion
+a maximal \(B\subset A\) failing to do so, using the same table.
+It exists since \(T\ne0\). For each \(i\in A\setminus B\) the
+additional column supplies the whole missing quotient of the target.
+That quotient is a nonzero line modulo \(\langle G_B\rangle\).
+Every such added column therefore has the same image direction there.
+Consequently \(r(A)=b(A)=r(B)+1\). This recovers even the ranks
+on the zero entries. Recording counts with support exactly \(D\)
+is equivalent by subset summation and inversion.
+
+** Strictness and boundary cases
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-0284ad96edbf
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+The two binary planes in [[file:extra-lifts.org][the six-column example]] give equal first
+tables and different second tables. For instance the first two basis
+columns and the respective targets span dimensions four and three.
+Thus even all counts by multiplicity of minimal repairs need not
+replace the second table.
+
+For \(q>2\) let \(G=(1,1)\) or \(G'=(1,a)\), \(a\ne0,1\),
+and let the target be the entire one-dimensional space. The second
+tables agree. The assignment \((1,1)\) fails in the first and succeeds
+in the second. The helper tags are held fixed by the public convention.
+Independent rescaling of individual columns is not an allowed change
+of the assignment table.
+
+For \(t=1\), \(b(A)=r(A)+1-c(A)\), so the first two levels coincide.
+Over the binary field the last two levels coincide for every \(t\).
+Indeed the counts of words of \(C\) and \(C_0\) supported in each
+\(D\) are the two displayed powers separately. Subset inversion gives
+the count on each exact support, and a binary vector is uniquely
+specified by its support. Thus in the binary scalar case all three
+summaries are equivalent.
+
+* An additional inversion with only two available tag values
+:PROPERTIES:
+:ID: org:01a27a2e-1fe2-776d-8652-02836bcbb97e
+:ADDED: [2026-12-15 Tue 07:49]
+:END:
+The complete-assignment table above used all field elements. For
+the profile theorem there is a different economy. If the operator
+may choose the target tag separately and records whether some tag
+works, the binary menu \(\{0,1\}\) at each base index suffices over
+every field. More precisely, keep the profiles realizable with
+one of these two values per selected helper and some target tag
+\(Z\in F^{1\times t}\) depending on the profile. They are exactly
+the full one-coordinate profiles with a fixed zero target tag.
+
+Indeed a projected solution with every row used and nullity at most
+one is the criterion in the profile theorem. In nullity zero take
+zero tags. In nullity one choose a single nonzero coordinate of a
+kernel generator and put tag one there, zero elsewhere. This row
+is injective on the kernel. Take \(Z\) equal to its product with
+the projected solution matrix. Conversely any minimal set upstairs
+is independent, hence the projected nullity is at most one, and
+projection preserves the coefficient matrix with full row support.
+The freedom to choose \(Z\) matters. With two equal nonzero base
+columns, a nonzero scalar target and zero target tag, choosing
+two distinct tags from \(\{0,1\}\) leaves one copy that already
+suffices. For \(q>2\) two distinct nonzero tags do give a minimal
+pair, as their horizontal intercept uses both points.
+
+* Fixed target and at most two nonzero tags suffice for all base ranks
+:PROPERTIES:
+:ID: org:01a27a2e-f11d-75ad-a6a1-b6633bc5df0e
+:ADDED: [2026-12-15 Tue 07:50]
+:END:
+Even the freedom to choose the target tag can be dropped if the
+objective is to obtain \(r,c\), rather than reproduce exactly the
+same observed profiles. Set the target tag to zero. Retain only
+profiles from tags zero and one with at most two ones in the entire
+selection. This works over every field.
+
+Indeed minimal projected recoveries still occur with zero tags, so
+\(c\) is determined. Use the independence test of [[file:extra-lifts.org][the profile theorem]]
+with a minimal projected recovery \(B\) and a minimal dependence \(D\)
+modulo its span, disjoint from \(B\). Let \(a\) generate the kernel
+of \(G_{B\cup D}\), with nonzero entries throughout \(D\). Let
+\(X_0\) be the unique recovery on \(B\), extended by zeros.
+Pick \(i\in B\), and give it tag one. If \(a_i=0\), also give
+one \(j\in D\) tag one. Set all other tags to zero. Then the tag
+row \(h\) has \(ha\ne0\) and \(hX_0\ne0\). The matrix
+\[
+                 X=X_0-a\frac{hX_0}{ha}
+\]
+has the required projection and zero tag. It uses all of \(D\).
+The lift is independent by \(ha\ne0\), so restricting to the nonzero
+rows gives an observed minimal profile meeting \(D\). Conversely
+no such profile can meet a set independent modulo \(B\). This is
+exactly the test needed to recover every rank.
+
+The number two is necessary for a uniform guarantee with target tag
+zero. If a single nonzero tag occurs, its helper must have coefficient
+row zero in any recovery and so is absent from every minimal one.
+Thus one allowed nonzero tag gives only the unlifted observations,
+which fail in the binary rank-four example of the profile theorem.
+
+Over a nonbinary field these restricted profiles can actually carry
+more information than \(r,c\). For \(G=(1,1)\) and \(G'=(1,a)\)
+above, the two-index profile with both tags one occurs only for \(G'\).
+Neither choosing one tag one nor using two zeros gives a minimal pair.
+No converse from \(r,c\) to this particular restricted table is asserted.
