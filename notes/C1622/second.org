@@ -1,0 +1,233 @@
+#+title: C1622 — Independent check of prescribed Pauli survival
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a277bf-0829-763c-a213-7a620d09456a
+:ADDED: [2026-12-14 Mon 20:28]
+:END:
+
+I checked the new arguments in =report.org= at
+=ac6e28ecd0f8917cbf177b273c7995f0349aefe2= against the definitions
+and cited inputs of =papers/transversal-survival=. This is a directed
+mathematical check. The obstruction and both bounds pass. The spectator
+argument also works for arbitrary distance at sufficiently large target
+cost, as proved below. No priority claim or manuscript review is intended.
+
+* Attempted counterexamples to the separation
+:PROPERTIES:
+:ID: org:01a277bf-0829-763c-a213-7a6163cc0f1e
+:ADDED: [2026-12-14 Mon 20:28]
+:END:
+
+1. A mixed Pauli might save weight after parity encoding. In binary
+   coordinates the inner normalizer condition is \(x_c=x_a+x_b\).
+   Decoding gives X coordinates \(x_a,x_b\) and Z coordinates
+   \(z_a+z_c,z_b+z_c\), followed by the swap on the second qubit.
+   Any nonzero X coordinate before that swap costs at least two
+   occupied qubits. Using the same triple for two components can save
+   their sum but cannot reduce their maximum. The \(L\) disjoint rows
+   and \(d\) disjoint columns therefore force the four component
+   thresholds \(d,2L,2d,L\) even with Y letters. Each pure component
+   attains its threshold. Taking the binary span at each level gives
+   exactly the claimed filtration, including ties such as \(L=2d\).
+   This argument uses the generators of the filtration and makes no
+   additivity assertion about mixed representatives.
+2. The other pair has horizontal arrays of shapes \(2L\) by \(d\)
+   and \(L\) by \(2d\). With vertical edges set to zero the two
+   incident horizontal bits must agree on each plaquette for an X mask,
+   and at each vertex for a Z mask. The converses hold, so the arrays
+   exhaust both logical pairs and meet the criterion. Singleton
+   updates align, with \(2^{1-L}\le f(L)\). The qubit counts are
+   \(8dL-3d\) and \(6dL-3d\) before padding the latter. Fixed ancillas
+   affect neither the projected normalizer nor the physical path.
+3. At a completed prefix the even control sector can never induce
+   an undetected odd shift. The masked vector has a horizontal row
+   of even parity, and membership in \(K\) propagates that parity to
+   all rows. When all \(d\) possible split plaquettes occur, the bottom
+   row is complete and the top row untouched. Summing all syndrome
+   bits then gives zero on \(K_0\) since each remaining edge appears
+   twice. Thus the completed amplitude is at least \(2^{1-d}\)
+   on both target eigenvectors. Conversely the odd sector really
+   dies after the bottom horizontal row, since a nonzero bottom-only
+   mask violates at least one bottom plaquette.
+4. For the middle phase the four real coefficients after removing
+   the phase \(e^{i\pi/4}\) and multiplying by \(\sqrt2\), in order
+   \(ab=00,10,01,11\), are
+   \(1,1,\cos t+\sin t,\cos t-\sin t\).
+   The last may be negative. Regrouping by \(D\) and \(D'\) gives
+   exactly \(R_0+R_1\cos t+T_1\sin t\). For each prefix the inserted
+   \(Z_b\) changes the target membership constraint to an affine
+   translate with at most the original solution count. This proves
+   both required signs even for the negative eigenvalue of target X.
+   The outer two phases lose at most \(\sqrt2\) in amplitude.
+   Conjugation by \(F\) exchanges sectors, and the completed first
+   sweep preserves them. At each instant orthogonality prevents
+   cancellation between the two sectors or between target eigenvectors.
+   The resulting lower bound is the operator inequality
+   \(A^*A\ge 2^{-2d}I\) /after compression to the fixed control-plus
+   subspace/. Tensoring this inequality with a reference identity is
+   legitimate. The input chosen at the start need never change.
+5. The circle proof allows different arcs at successive updates.
+   The superlevel set on the relative projective circle is closed
+   and connected whenever nonempty, including the constant case.
+   The mixture for a best-input bound is a witness for one update
+   only. The mesh approximation at fixed blocklength goes in the
+   opposite direction. In particular the repetition example gives
+   discrete supremum one by approximation of its continuous path.
+
+* Descent and input quantifiers
+:PROPERTIES:
+:ID: org:01a277bf-0829-763c-a213-7a604b24c0b8
+:ADDED: [2026-12-14 Mon 20:28]
+:END:
+
+A commuting product of positive compressed acceptances at one color
+follows by Pauli expansion and the absence of any generator joining
+two blocks. A product lower bound \(aI\) implies the scalar inequality
+\(\sum_i(1-b_i)\le-\log a\) on each joint eigenvector. Taking the
+normalized trace gives the necessary energy estimate at arbitrary
+distance. Best-input survival alone would give control on just one
+vector and could miss a kernel. The rotation and jump construction
+of =thm:target= has exactly one surviving term at a time on each
+indecomposable piece, which validates the lower bound on every input.
+
+For each site color \(T\), an even smaller average suffices. The
+orthogonal of the subgroup cleanable off \(T\) consists of logical
+classes supported on \(T\), by
+\((S_0^\perp\cap W_{T^c})^\perp=S_0+W_T\).
+Each splits into single-site centralizers and therefore belongs to
+\(\mathcal G_0\). Hence \(Q\) itself has a representative off \(T\).
+Taking just \(R=I,Q\) gives the projection \(Z\mapsto(Z+QZQ)/2\)
+onto the commutant. Repeated colors shrink physical support even
+when the chosen representatives of \(Q\) change between levels.
+
+I checked both nonunitary issues directly. For
+\(D_Y=Y^{-1}QY\), the child commutator after removal of its final
+\(R\) and multiplication by the inverses is
+\(D_YR-\chi R D_Y^*\). Multiplication by \(RQ\) yields
+\(D_YQ-RD_Y^*QR\). The average puts \(X=D_YQ\) within
+\(M^2\eta\) of a commuting operator. Since \(QXQ=X^{-1}\),
+\(\|X\|\le3/2\) and \(\|(I+X)^{-1}\|\le2/3\), the asserted
+\(2M^2\eta\) estimate follows. The needed small neighborhood
+propagates down the tree by doubling. The inverse norm costs at
+most \(2^r\) inverse factors of the initial compression. The restart
+multiplies the leaf error by at most \((2M^2)^r\), then adjacency
+uses one more inverse. Including \(T_0^{-1}\) in that last comparison
+costs exponential rate \(zc(r+1)\), within the reported budget.
+For bounded positive \(h\), the telescoping comparison tends to
+zero with \(c\), uniformly over this finite set of \(h\).
+
+The one-qubit restart uses the larger diagonal entry at the current
+vertex only. The off-diagonal rows of \(A^*A,AA^*\) bound the
+larger of \(|p|,|q|\) times \(|a|-|b|\), irrespective of phases.
+If the gap is small the least singular value is at least \(\alpha/4\).
+For adjacency the first rows of \(A^*B,AB^*\) control different
+off-diagonal entries of \(B\). Thus no maximizing input at the
+next vertex is prescribed. The all-input theorem bounds a minimum
+over vertices and inputs. It does not force simultaneous loss for
+all inputs at any one vertex.
+
+* Spectator proof and removal of the distance restriction for large h
+:PROPERTIES:
+:ID: org:01a277bf-0829-763c-a213-7a5ffbf161fa
+:ADDED: [2026-12-14 Mon 20:28]
+:END:
+
+Retain the common support hypothesis on \(E\), the nondegenerate
+subspace of dimension \(2k-2\), and the covering update family.
+For some \(c,\rho>0,h_0\) depending only on \(q,w,\Delta\), the bound
+\(S_{\mathcal J}(P)\le e^{-c h}\) holds if \(|E|\le\rho h\) and
+\(h=t_P\ge h_0\), at every distance. The report covers bounded
+\(h\) when \(d>qw\). Here is an independent derivation for large \(h\).
+
+Take \(h>w\) and \(\rho<1/4\). The witness acts as \(Z\otimes I\)
+since the spectator Paulis belong to \(\mathcal G_{h-1}\).
+Physical lifts of a symplectic spectator basis on \(E\) obey the
+exact Pauli signs on the entire physical Hilbert space. Their
+products in a fixed order induce a unital star homomorphism.
+Compression is its prescribed logical action. This supplies
+norm-one lifts of all spectator matrix units without a factor
+depending on \(k\).
+
+At a vertex with \(\|A\|>\alpha=e^{-ch/2}\) and
+\(\|[Q,A]\|\le T_0\), use the singular vectors \(u,v\) from the
+larger diagonal block as in the report. Label that sector 0.
+Then \(a=(A_{uv})_{00}\) satisfies \(|a|\ge7\alpha/8\).
+Only the first off-diagonal row of each cross product is needed.
+
+For every test block disjoint from \(E\), all compressed block
+operators commute with the spectator matrix algebra by disjointness.
+They commute with \(Q\) by \(w<h\). They therefore act by scalars
+on each sector. As in the report's one-eigenvector argument,
+same-color tests on those blocks factor on every input from a
+single sector, with probabilities independent of the spectator
+vector. The inputs \(UV|0,v\rangle\) and \(U^*V|0,u\rangle\) each
+pass the full code test with probability at least \(|a|^2\).
+For either one, the sum of failure probabilities away from \(E\)
+is at most \(C(ch+\log4)\). At most \(D|E|\) other tests occur,
+so on each input
+\[
+ \mathbb E\,8^H \le
+ 8^{D|E|}\exp((8^C-1)C(ch+\log4)).
+\]
+This uses only commutation of all tests and the deterministic
+upper bound on the omitted count.
+
+Insert the physical lift of \(|u\rangle\langle u'|\) in the
+first cross product and of \(|v\rangle\langle v'|\) in the second.
+Interpolation on the displayed left inputs at
+\(k'=\lfloor(h-1-|E|)/w\rfloor\) has squared error at most
+\(2^{-k'}\mathbb E\,8^H\), exponentially small for sufficiently
+small fixed \(\rho,c\). Each resulting term has support in one
+allowed set plus at most \(h-1\) sites. Thus both first-row
+off-diagonal estimates hold uniformly for every \(u',v'\),
+including \(W=U\). No full operator norm error on the other
+sector has been used.
+
+If \(|b|<|a|/2\) for \(b=(A_{uv})_{11}\), these same two estimates
+give the restart directly. Otherwise the second sector also passes
+with probability at least \(\alpha^2/16\) on the corresponding
+input. Away from \(E\) either sector has total failure at most
+\(C(ch+\log16)\). Taking the normalized code trace gives
+\[
+ e(U)\le C(ch+\log16)+D|E|.
+\]
+This is at most \(\epsilon h\) for the word estimate by choosing
+\(\rho,c\) small and \(h_0\) large.
+
+Use the two children \(I,Q\) above with representatives clean
+off each color, available at every distance. Sandwiching the root
+between spectator matrix units gives precisely
+\(A_{uv}\otimes |f\rangle\langle f|\). At each child the same
+spectator projection survives. Removing the insertions leaves
+a scalar physical word at the leaf. In the prefix identity each
+insertion can be moved through its adjacent code projection before
+conjugation by the transversal prefix. Its support remains in
+\(E\) and its norm is at most one. Thus each suffix adds at most
+\(D|E|\) to the count bound independently of the number of
+insertions. With \(b_{\rm deg}\) the degree constant of =lem:words=,
+choose first \(\epsilon,\rho\) so that
+\(K(D\rho+\ell m^2\epsilon)\le b_{\rm deg}\log(2)/8\).
+Shrink \(\rho\) further to allow \(D\rho<\epsilon/2\) and the
+first-row exponent above. Choose \(c\) small and \(h_0\) large.
+The leaf error remains exponentially small and the total extra
+support is at most \(h/2+|E|<h\). Taking the \(f,f\) element
+allows the inverse descent on the two-dimensional matrix alone.
+
+Both cases now give the report's restart estimate for \(A_{uv}\).
+The first rows of its two cross products control both off-diagonals
+of every \(B_{u'v'}\) at the next vertex. Taking suprema yields
+the full operator norm bound there. Induction and the endpoint
+contradiction finish the proof. This extension uses less information
+than the full cross-product estimates in the original \(d>qw\)
+proof, which are valid under that original assumption.
+
+For the singleton rank consequence, a precise failure subsequence has
+\(h>0\) and \(-\log S_{\rm singleton}(P)/h\to0\), with \(d>qw\)
+or \(h\to\infty\). Eventually every \(j\ge0\) satisfying
+\((2k-1)(j+1)\le\rho h\) has rank at most \(2k-4\) for \(k\ge2\).
+Indeed \(j<h\) makes the subspace proper. Rank \(2k-2\) would give
+a symplectic summand supported on the union of a generating basis,
+contradicting the uniform exponent. The same argument works with
+variable \(k\) whenever the indicated range of \(j\) is nonempty.
