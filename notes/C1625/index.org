@@ -49,3 +49,4 @@ Private work inside this card only. No manuscript edits. Resolve risky claims by
 
 Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
 [[file:fibres.org][Dyadic count and membership]].
+[[file:grid.org][Opposite counting errors on two lists with the same pairings]].
