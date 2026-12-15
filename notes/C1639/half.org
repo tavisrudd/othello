@@ -1,0 +1,161 @@
+#+title: C1639 · A sharp half of the even twists in logarithmic measure
+#+date: 2026-12-15
+
+* Product hypothesis and conclusion
+:PROPERTIES:
+:ID: org:01a27a27-162b-705a-a11a-b2737e550657
+:ADDED: [2026-12-15 Tue 07:41]
+:END:
+
+Fix a rational symmetric fifth with conductor \(M\), write \(L_m\)
+for its central value twisted by the fundamental discriminant \(m\),
+and take \(L_1\ne0\). Suppose some odd prime \(P\) occurs in \(M\)
+to odd exponent. Let \(S\) be any fixed finite set of primes
+containing those dividing \(2M\) and any coefficient exclusions.
+Use the family of odd fundamental discriminants prime to \(S\)
+with even functional equation, including 1. Write \(I\) for
+its negative part and \(H\) for its positive part.
+
+Assume for every distinct \(x,y\in I\) that
+\[
+                      L_x L_y L_{x*y}=0 ,
+ \qquad x*y=xy/\gcd(|x|,|y|)^2 .
+\]
+In particular the two discriminants may have common prime factors.
+This is a hypothesis on individual biquadratic fields. Under it,
+for **every** \(X\ge1\), with \(Z=\{m\in H\cup I:L_m=0\}\),
+\[
+ \sum_{\substack{m\in Z\\ |m|\le X}}\left\lfloor{X\over |m|}\right\rfloor
+ \ \ge\
+ \sum_{\substack{x\in I\\ |x|\le X}}\left\lfloor{X\over |x|}\right\rfloor
+       -\lfloor X\rfloor .
+\]
+In particular
+\[
+ \sum_{\substack{m\in Z\\ |m|\le X}}{1\over |m|}
+ \ \ge\ \tfrac12
+ \sum_{\substack{m\in H\cup I\\ |m|\le X}}{1\over |m|}-O_S(1).
+\]
+The constant \(1/2\) is sharp for these implications. There is
+no need to choose a first successful nonzero twist. Adding a
+finite set of local exclusions just changes the denominator
+family and the bounded error.
+
+* Proof by averaging finite groups of divisors
+:PROPERTIES:
+:ID: org:01a27a27-162b-705a-a11a-b272de147eb1
+:ADDED: [2026-12-15 Tue 07:41]
+:END:
+
+Each squarefree positive integer \(d\) prime to \(S\) has a unique
+sign \(m(d)=(-1)^{(d-1)/2}d\) giving an odd fundamental discriminant.
+This map respects square classes. By the [[file:../C1555/signs.org][coprime twist formula]]
+the sign condition is \(\chi_{m(d)}(-M)=1\), since \(L_1\ne0\).
+It defines a subgroup. The sign of \(m(d)\) and this condition
+are independent quadratic characters on the units modulo
+\(8\prod_{p\in S,\ p>2}p\). Indeed keep the class modulo eight
+and all other odd coordinates fixed and change the Legendre
+symbol at \(P\).
+
+For every positive integer \(n\) keep the \(m(d)\) above with
+\(d\mid n\) and the prescribed even sign. This is a finite
+elementary abelian group under \(*\), including when \(n\)
+has square factors or factors in \(S\). Write \(I_n,H_n\)
+for its two parts and \(B_n\) for its nonzero-valued imaginary
+members. The number of imaginary zeros is \(|I_n|-|B_n|\).
+If \(B_n\) is nonempty, fix \(b\in B_n\). The other elements
+of \(B_n\) give distinct real zeros \(b*x\) in \(H_n\).
+Thus there are at least \(|I_n|-1\) zeros in the group,
+also if \(B_n\) is empty. This is the translation argument
+of [[file:../C1555/finite-grid.org][the finite test]].
+
+Now sum over **all integers** \(1\le n\le X\). Each discriminant
+of absolute value \(d\) occurs exactly \(\lfloor X/d\rfloor\)
+times. This proves the finite inequality. Dividing by \(X\),
+the total error on either side in removing floors is at most
+one. In particular the zero mass is at least the imaginary
+mass minus two. The cutoff on the products has caused no loss
+because a squarefree product in the group still divides \(n\).
+
+By Möbius inversion of the squarefree condition, every reduced
+class modulo the displayed fixed modulus \(R\) has count
+\[
+ {X\over R}\prod_{p\nmid R}(1-p^{-2})+O_R(\sqrt X).
+\]
+Indeed for each square divisor \(j^2\), \(j\le\sqrt X\),
+coprime to \(R\), the quotient occupies one reduced class.
+Sum the unit errors and bound the tail by the integral test.
+Consequently each part has count
+\(\kappa_S X/4+O_S(\sqrt X)\), with
+\(\kappa_S=\prod_{p\in S}(1-p^{-1})\prod_{p\notin S}(1-p^{-2})\).
+Partial summation proves the claimed bound. The same proof
+works after fixing more homogeneous square-class conditions
+provided the retained subgroup still contains an imaginary
+class and is defined by finitely many residue tests. One
+can also avoid equidistribution entirely and use the exact
+finite inequality.
+
+* What this would take analytically
+:PROPERTIES:
+:ID: org:01a27a27-162b-705a-a11a-b2717e4f3301
+:ADDED: [2026-12-15 Tue 07:41]
+:END:
+
+Conditional on the central product relations under failure of
+rational descent, it suffices to show that the harmonic excess
+\[
+ \sum_{\substack{m\in H\cup I,\ |m|\le X\\L_m\ne0}}{1\over|m|}
+       -\sum_{\substack{h\in H\\h\le X}}{1\over h}
+\]
+exceeds two at even one cutoff. Equivalently one may beat the
+finite floor test with no asymptotic error. For example a strict
+limsup above one half for the relative logarithmic proportion
+of nonvanishing suffices. A lower natural density strictly above
+one half would imply this by partial summation. No such analytic
+estimate is being assumed as a theorem. All the counted zeros
+have order at least two. The lower limit on their relative
+logarithmic mass gives a lower bound of one on relative
+logarithmic mean order.
+
+Declaring all imaginary values zero and every real value nonzero
+attains half asymptotically. Conversely declaring all nontrivial
+real values zero and the imaginary values nonzero saturates
+the finite bound whenever the imaginary coset is present.
+These are models of the product implications only. Natural
+lower density is a different question. In particular one must
+not promote a lower bound on logarithmic density to the same
+bound on natural lower density.
+
+* The odd conductor prime is cofinite in the reciprocal family
+:PROPERTIES:
+:ID: org:01a27a27-162b-705a-a11a-b27085eac5b8
+:ADDED: [2026-12-15 Tue 07:41]
+:END:
+
+Fix **any** finite set \(S_0\) containing 2, 3 and 11. Write
+\(N=5a^2-729b^2,\ D=a^2-5b^2\) for a primitive pair.
+At every prime outside \(S_0\) dividing \(ND\) the [[file:../C1358/report.org][integral model]]
+has multiplicative reduction. Indeed the linear forms in
+\(a^2,b^2\) given by \(P_0=a^2-27b^2,\ R_0=31a^2-243b^2\)
+do not vanish there. Their determinants against \(N,D\)
+have prime factors only at 2, 3 and 11. Thus \(c_4\) is a
+unit while the discriminant vanishes. The symmetric fifth
+of the special two-dimensional Weil–Deligne block has one
+Jordan block of length six and unramified Weil action on
+inertia, so the conductor exponent is five.
+
+If every prime of \(ND\) lies in \(S_0\), write \(ND=c v^4\)
+with \(c\) signed and each of its \(S_0\)-exponents in
+\(\{0,1,2,3\}\). For each of finitely many \(c\), the plane
+quartic
+\[
+       (5a^2-729b^2)(a^2-5b^2)=c v^4
+\]
+is smooth over characteristic zero. Indeed a singular point
+would have \(v=0\) and be a multiple root of the binary
+quartic, whose four roots are distinct. Its genus is three.
+Faltings gives finitely many rational points, hence finitely
+many ratios \(a:b\). This strengthens the density-one supply
+in [[file:../C1555/transfer.org][the earlier transfer]] to a cofinite supply, ineffectively.
+The same proof works for any binary quartic with simple
+projective roots.
