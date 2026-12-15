@@ -631,3 +631,9 @@ id = "css_local_equivalence"
 dir = "papers/css-local-equivalence"
 main = "main.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "local_circuit_traversal"
+dir = "papers/local-circuit-traversal"
+main = "main.tex"
+lane = "ame-lu"

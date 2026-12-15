@@ -1181,3 +1181,11 @@ release_output_policy = "immutable-source"
 source = "papers/css-local-equivalence"
 paper_ids = ["css_local_equivalence"]
 disposition = "active"
+
+[[repository]]
+name = "local-circuit-traversal"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/local-circuit-traversal"
+paper_ids = ["local_circuit_traversal"]
+disposition = "active"
