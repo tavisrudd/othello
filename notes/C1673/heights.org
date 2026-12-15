@@ -1,0 +1,28 @@
+#+title: sym5-fano-heights · A visual guide to the preprint
+#+date: 2026-12-15
+
+* Scope and checks before drafting
+
+- [X] Tavis approved the guide (“begin”). Keep the preprint's audience and evidence from [[file:../C1568/brief.org][the height brief]], [[file:../C1568/checklist.org][checklist]] and [[file:../C1568/review.org][review]]. No new mathematical claim or priority assessment. C1673 owns the guide, the paper's authorship and text are fixed.
+- [X] Source 4e06a72b18606d00c35b9dfcec0c371c9288da45, baseline sym5_fano_heights.pdf SHA-256 3654720a8b47d944c336915b7e8eb0b2e9ea837590f6264a9d589645f6e6f078. Local mirror 8b7914a37403653ac76374ab4725c623e18bb69a, origin and repositories.toml agree on https://github.com/tavisrudd/sym5-fano-heights. Guide https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf pending deployment.
+- [X] Arithmetic geometers and adjacent numerical readers should be able to say which quantity can be computed without central vanishing, and why one local coefficient evades this test. The allowed answer is an interval comparison, rational uniqueness with a denominator cap and a separate conditional criterion.
+- [X] Preserve the brief's calibration. Model the question on the Clebsch I cover, the figure framing on skewness-k3 plates 1 and 2, and the short moves on the original oscillator plate 1. Keep the full verification, marked maps, normal-function equations and hypotheses in the paper. Retain the imported inputs and relevant hypotheses beside each use.
+
+* Plate plan and evidence
+
+1. Place A and B in the height matrix, pair signed permutations under inversion and isolate BB. Ask for its size. Introduction, thm:finite-matrix and prop:eleven-mean, importing Gu.
+2. Read the tent weight at one actual wall, restore its sign, then normalize the full certified sum. How does it enter the real calculation? sections/crossing-example.tex and prop:eleven-mean.
+3. Conjugate at the reciprocal fibre and cancel opposite frame terms. What remains to compare? prop:cm-anchor, tab:frame-corrections and prop:green-heights, using certified continuation.
+4. Rotate a contour and keep the constant when dividing the even completion. What precision survives? prop:certified-kappa and the companion's continuation and positivity.
+5. Scale by the candidate denominator and count possible fractions with bounded denominator. Can the arithmetic force equality? Abstract and prop:certified-kappa.
+6. Count residue classes at five, cancel factors in the conditional arithmetic criterion and expose the undetermined dyadic relation. thm:five-dual-index, prop:leading-term-criterion and README.
+
+* Review and delivery
+
+Guide-only review carries forward the preprint's existing review. No new manuscript cold read, release, tag or remote action. Parent handles the shared build changes, independent reading, commit and export disposition.
+
+- [X] Guide SHA-256 =4df903db378998812f18e04ca602116f4fd06abef5dede5f0550c7c327717a8c=. C1673 review replaced the generic cover title with the two cycles and 44 digits. Zero error labels the origin of the ruler. Plate 5 now clears the central tick. The parent corrected a pre-existing digest and rebuilt the paper, PDF SHA-256 =2d03415a6e8b4370174769dd56d3b036a048c1a2205f3c67b3f9e6cbbd78935c=.
+- [X] Checked signs, normalizations, title, assumption boundaries and figures against the six locators above. No new computational input. The term at 11 cancels in the global height and rational uniqueness has a denominator cap.
+- [X] =make visual-update= built the PDF plus seven PNGs under the pinned visual environment. Parent confirmed the verification and release checks. Inspected each page at reading size in colour and grayscale. =check_labels.py= passed all 12 panels. Checked A4 landscape, English PDF metadata, author, title, subject, one repository link per page and footer counts.
+- [X] =visual_accordion.py --write= followed by the check-only invocation passed. In Firefox, the local rendered section opened from a closed accordion with one cover and six thumbnail/plate pairs, all 13 image links targeting the intended PDF pages and six returns to the strip. Checked 1200 and 500 CSS pixels, with 390 and 1280 window widths also checked by the parent. The protected README tail matches the baseline byte for byte.
+- [ ] Parent records the local mirror and commit on C1673. Hosted PDF and fragment checks remain pending Tavis's deployment.

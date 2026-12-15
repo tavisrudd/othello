@@ -51,3 +51,31 @@ interval calculation. Keep the mathematical scope of the published papers.
 
 - [[file:exceptional.org][sym5-griffiths-exceptional plan and review]]
 - [[file:heights.org][sym5-fano-heights plan and review]]
+
+** Guide checks and local delivery, 2026-12-15
+:PROPERTIES:
+:ID: org:01a27be3-9a66-723c-ba1f-cd2126126ef4
+:ADDED: [2026-12-15 Tue 15:47]
+:END:
+
+- sym5-fano-heights, 811f456e7. In the baseline 87597d940 the analytic
+  README link edit changed the two nested manifests. Their digests checked
+  out, but the manuscript printed the previous top-level digest. Corrected
+  at c2b4d4b31. Full PDF text diff isolated to that digest. The paper's
+  release-check passed after the correction.
+- sym5-griffiths-exceptional, 9dd085e36. The release-check passed. The
+  paired arrows at the end of the loop are opposite on the cover and
+  plate 5. The prime bound is explicit.
+- Each guide has its own source, pinned build, PDF and seven images.
+  Both make visual comparisons passed. Both visual_accordion checks
+  passed. Firefox rendered the local accordion at window widths 390
+  and 1280. Checked all 13 image links per guide, opened the collapsed
+  plates and followed the last return anchor. Checked both PDFs' page
+  counts, metadata and repository links. The standard disclosures agree
+  in the README and manuscript, including the approved computation addenda.
+  The two export plans and audits passed with no findings. The tracked
+  manifests cover 327 and 32 entries respectively.
+- The portfolio check passed on 654f0f291. README, ABSTRACTS and GUIDES
+  compare byte for byte with math-papers-summary at 8f5c64e.
+- Tavis asked for an independent cold read of both guides. Review the
+  proposed changes with him before a further editorial pass.

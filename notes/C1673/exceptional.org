@@ -1,0 +1,57 @@
+#+title: sym5-griffiths-exceptional · visual guide · 2026-12-15
+
+* Scope and decision
+Tavis approved the guide with “begin”. Reuse [[file:../C1384/brief.org][the preprint brief]], including the
+provisional journal status. Source 87597d9401eef2643aeff03abc0fe04a57009466,
+local standalone 7ee12a2517dd5b38eb85714dc9ec4571b46a5480, baseline
+sym5_griffiths_exceptional.pdf, DOI 10.5281/zenodo.24942644.
+Repository slug checked against repositories.toml and local mirror origin.
+https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf
+awaits publication by Tavis.
+
+Arithmetic geometers asking whether a density-one theorem leaves infinitely
+many exceptional rational invariants can now rule out an infinite exceptional
+set. Adjacent readers need the step from a vanishing class to a low-degree
+point. The key move is to change the coefficient prime while retaining one
+integral class. No effective list, no verdict at CM values. Reuse the approved
+claims and evaluation of the preprint. Journal consolidation, a new calibration
+and manuscript review are outside this presentation change. Use skewness-k3's
+cover and grid, the original Clebsch guide's move before its explanation,
+and the noise guide's short paired captions.
+
+* Plan and evidence
+- Cover. Trace a loop round 5 and see the sign reverse. Can the sign let us
+  change primes? Source lem:kodaira and lem:torsion-free.
+- 1. Group four lines in the 3-torsion, read the quartic degree and specialize
+  at −729/11. What does this tell us about other fibres? Source sec:intro,
+  thm:family-class, prop:c7 and thm:certificate-import (imported local input).
+- 2. Count six symmetric monomials and follow translation on a seven-point
+  orbit. What would a vanishing class give? Source thm:affine-monodromy.
+- 3. Compare twice four with ten. The two gonality bounds, then Faltings–Frey,
+  leave finitely many zeros. What else can obstruct a certificate?
+  Source cor:gonality-torsor and cor:bounded-degree.
+- 4. Read the eight genera from the exact search. Keep the level-three choice
+  fixed as a translation removes fixed points. Does the linear image suffice?
+  Source thm:avoiders, prop:level-three, thm:galois-image and cor:route.
+- 5. Use the sign round 5 to exclude torsion and inspect divisibility in a free
+  module. Which prime can replace seven? Source lem:torsion-free,
+  prop:comparison and thm:almost-all-primes.
+- 6. Compare modular genera and assemble four finite sets. Apply the imported
+  certificate theorem. Source thm:seven, cor:seven-families, prop:genus-bounds,
+  thm:cofinite-ell and thm:main.
+
+* Verification and review · 2026-12-15
+- [X] Scope, reader, source, evidence, approval and plate plan above.
+  Presentation only. Baseline manuscript and protected passages unchanged.
+- [X] Directed review requested the payoff on the cover and explicit
+  prime restriction on plate 5. Both included. The two vectors occupy a
+  separate fibre and are opposite. Checked section references, gonality
+  thresholds, signs, eight genera, degree bound, scope and ineffectivity.
+- [X] make visual-update yielded seven 180 dpi pages. Final PDF SHA-256
+  694f0e2ddadffe13bbf1c5b85682cd53cf264ef31608dc1d7541692435eca827.
+  Inspected every sheet in colour and grayscale including revised loop.
+  Confirmed metadata, plate totals and seven unbordered repository links.
+  The label check counted all twelve panels. visual_accordion.py passed.
+  C1673 lead confirmed Firefox checks at both widths.
+- [X] Release and standalone checks delegated to the owning card. Test
+  the public PDF after publication. No change to the paper's review status.
