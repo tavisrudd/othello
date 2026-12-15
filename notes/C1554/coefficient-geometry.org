@@ -141,8 +141,14 @@ Use the [[file:open-complement.org][open-complement lemma]] with the following t
    smooth projective cohomology and hence de Rham.
 
 In both cases start with the integral class already constructed.
-Apply LTXZZ v3, Lemma 2.2.6, to its lattice and the rational
-finite condition, with unramified base and \(5\le29-2\).
+By definition of the rational finite condition its extension
+splits over \(B_{\rm cris}\), hence is crystalline. Its weights
+are those of the kernel together with zero. The integral
+extension is itself a stable lattice, so its reductions are
+quotients of crystalline lattices in the same interval. This
+direction does not need the inverse limit theorem of Breuil.
+The latter is still used in [[file:uniform-traces.org][the adjoint limit]].
+
 Reduction and the finite coordinate work on extensions of
 \(\mathbf Z_{29}\). Explicitly if \(E_b\) is the middle
 lattice and \(M\to N\) is the map on kernels, take the quotient
@@ -157,14 +163,24 @@ the finite lattice presentation. Dualizing and twisting sends
 \([a,b]\) to \([-1-b,-1-a]\), the same interval here.
 No lift of the coordinate is required.
 
-Apply this a second time to each additive functional
-\(u:A_m\to\mathbf Q_{29}/\mathbf Z_{29}\) on the evaluation
-map. These are automatically \(\mathbf Z_{29}\)-linear.
+More economically, take the fixed multiplier of \(z\) to be
+a power of 29. Write \(T=T_{29}\) before extending scalars.
+For \(29^r A_m=0\) and any additive functional
+\(u:A_m\to\mathbf Q_{29}/\mathbf Z_{29}\), identify its target
+on this finite image with \(\mathbf Z/29^r\) by the inclusion
+\(t\mapsto 29^{-r}t\bmod\mathbf Z_{29}\). Compose
+\[
+ A\longrightarrow T_m^D=T^\vee(1)\otimes A_m
+    \xrightarrow{1\otimes u} T^\vee(1)/29^r .
+\]
+This is a single map of \(\mathbf Z_{29}\)-modules with Galois
+action. Pair the resulting extension with \(z\bmod29^r\).
 LTXZZ Definitions 2.2.4–5 and Lemma 2.2.7 apply over
 \(\mathbf Z_{29}\) with \(5\le(29-2)/2\) and trivial
 different. Naturality gives zero after every \(u\), hence
 zero in \(A_m\). This avoids a different ideal even if the
-splitting coefficient ring is highly ramified.
+splitting coefficient ring is highly ramified. Terra checked
+the comparison hypotheses and supplied these simplifications.
 
 * Sources and boundary
 :PROPERTIES:
