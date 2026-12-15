@@ -1,0 +1,279 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which way does the pentagon bend?},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Rational Cusps of Lovász Theta for Powers of Cycles}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/cycle-power-cusps}{\mono{github.com/tavisrudd/cycle-power-cusps}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / POWERS OF CYCLES}\par
+\vfill
+\begin{minipage}{.466\linewidth}\raggedright
+{\sizeat{36}{40}Which way does the pentagon bend?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Rational Cusps of Lovász Theta for Powers of Cycles\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}
+\foreach \i in {0,...,4}{\coordinate (v\i) at (90-72*\i:3.25);}
+\draw[solidline,line width=1.8pt] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+\draw[highlight,dashed] (v0)--(v2)--(v4)--(v1)--(v3)--cycle;
+\foreach \i in {0,...,4}{\fill[blue] (v\i) circle(3pt);}
+\node[fill=white] at (0,0) {\Large $5/2$};
+\end{tikzpicture}\par\vspace{12pt}\raggedright
+\captionline{\argumentlabel{exact example} Walk two steps around the pentagon.
+The dashed chord joins the endpoints. Including distance two adds all five chords at once.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in five plates}
+
+\newcommand{\pent}[2]{\begin{scope}[shift={(#1,2.8)}]
+\foreach \i in {0,...,4}{\coordinate (v\i) at (90-72*\i:2);}
+\draw[solidline] (v0)--(v1)--(v2)--(v3)--(v4)--cycle;
+\ifnum#2=1\draw[highlight,dashed] (v0)--(v2)--(v4)--(v1)--(v3)--cycle;\fi
+\foreach \i in {0,...,4}{\fill[blue] (v\i) circle(2.3pt);}
+\end{scope}}
+\plate{1}{THE BOUNDARY}{Which pentagon does a circle see?}
+{Keep the points fixed. Change only the rule for a pair exactly two steps apart.}
+\begin{panel}
+\sub{Count along the rim}{exact example}
+\begin{fig}
+\pent{3}{0}\pent{9}{1}
+\node at (3,.45) {fewer than two steps};
+\node at (9,.45) {at most two steps};
+\end{fig}
+\captionline{The five boundary pairs turn a cycle into the complete graph. Distance here means the shorter trip along the rim.}
+\medskip
+For $p\ge 2b$, join distinct vertices of a regular $p$-gon at cyclic distance strictly below $b$. Write $T(p/b)$ for the Lovász number of this graph $E_{p/b}=C_p^{b-1}$. On the left we have $E_{5/2}$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move the grid instead}{local argument}
+\begin{fig}
+\foreach \p/\b/\y in {5/3/4.5,7/3/2.8,12/5/1.1}{
+\draw[secondary] (1,\y)--(10,\y);
+\foreach \i in {0,...,\p}{\fill[blue] ({1+9*\i/\p},\y) circle(2pt);}
+\draw[red,dashed] (4.6,\y-.45)--(4.6,\y+.45);
+\draw[highlight] ({1+9*\b/\p},\y) circle(5pt);
+\node[left] at (.95,\y) {$\p$};
+\node[right] at (10.15,\y) {$b=\b$};}
+\node[above] at (4.6,4.92) {$2/5$};
+\end{fig}
+\captionline{Unroll one turn from zero. Ring the first grid point strictly past the dashed threshold, even when a dot lies on the line.}
+\medskip
+A closed radius $2/5$ gives the strict cutoff $b=\lfloor 2p/5\rfloor+1$.
+Hence $p/b<5/2$. For $p=5$ every pair is adjacent. For $7$ and $12$ the ratios are $7/3$ and $12/5$.
+\end{panel}
+\takeaway{A closed boundary makes every regular sample approach the target ratio from below.}
+
+\plate{2}{THE ZEROS}{Find the one progression that moves}
+{Take the neighbours $12/5$ and $13/5$ of $5/2$. Their cross differences $2p-5b$ are $-1$ and $+1$.}
+\newcommand{\zeros}[5]{\node[left] at (.7,#1) {#2};
+\draw[secondary] (.85,#1)--(11.3,#1);
+\foreach \i in {0,...,12}{\draw[secondary] ({1+.83*\i},#1-.08)--++(0,.16);}
+\foreach \i in {#3}{\fill[blue] ({1+.83*\i},#1) circle(2.8pt) node[above=3pt] {$\i$};}
+\foreach \i in {#4}{\draw[#5,line width=1pt] ({1+.83*\i-.11},#1-.11) rectangle ++(.22,.22) node[above=1pt,xshift=-3pt] {$\i$};}}
+\begin{panel}
+\sub{Read from both ends}{exact example}
+\begin{fig}
+\zeros{4.35}{$12$}{2,7}{4,9}{red}
+\zeros{3.25}{$12'$}{3,8}{5,10}{ink}
+\zeros{1.8}{$13$}{2,7}{5,10}{ink}
+\zeros{.7}{$13'$}{3,8}{6,11}{red}
+\end{fig}
+\captionline{Units of $1/5$. Each primed row reflects the row above it by subtracting its entries from $p$. Follow every other mark.}
+\medskip
+In the Bachoc--Pêcher--Thiéry product, the rescaled zeros start at $z_j=\lfloor jp/b\rfloor/5$, $1\le j<b$. The dots start at complementary offsets $2/5,3/5$. The squares start at $1$ and either $4/5$ or $6/5$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Pair the dots}{from the paper}
+\begin{fig}
+\foreach \y/\u/\v in {4.35/2/3,2.65/4/5,.95/5/6}{
+\foreach \i in {0,1}{\draw[secondary] ({1+4.7*\i},\y)--++(4.7,0);
+\draw[secondary] ({1+4.7*\i},\y-.17)--++(0,.34);
+\ifnum\u=2
+\draw[solidline] ({1+4.7*\i+.94*\u},\y) to[bend left=65] ({1+4.7*\i+.94*\v},\y);
+\foreach \j in {2,3}{\fill[blue] ({1+4.7*\i+.94*\j},\y) circle(3pt);}
+\else
+\draw[highlight,->] ({1+4.7*\i+4.7},\y+.45)--({1+4.7*\i+.94*(\u+\v-5)},\y+.45);
+\foreach \j in {\u,\v}{\draw[ink,thick] ({1+4.7*\i+.94*\j-.11},\y-.11) rectangle ++(.22,.22);}
+\fi}}
+\foreach \x/\v in {1/0,5.7/1,10.4/2}{\node[below] at (\x,.7) {$\v$};}
+\node[right] at (1,3.23) {$-1/5$};\node[right] at (1,1.53) {$+1/5$};
+\end{fig}
+\captionline{Extend the lists by period one. The dots rebuild the base polynomial. One square per period moves by a signed fifth.}
+\medskip
+Section 2 gives the same split for every reduced $a/c>2$ and $pc-ab=\sigma=\pm1$. Complementary offsets pair by the sine product. The two remaining progressions start at $1$ and $1+\delta$, where $\delta=\sigma/a$.
+\end{panel}
+\takeaway{The numerator fixes the displacement. The side of approach fixes its sign.}
+
+\plate{3}{THE FOURIER TRANSFORM}{Slide a window and measure what falls out}
+{The two remaining progressions give a product of two factors. Fourier transformation turns that product into an overlap integral.}
+\begin{panel}
+\sub{Keep the density fixed}{from the paper}
+\begin{fig}
+\draw[secondary,->] (1,1.4)--(11.5,1.4);
+\fill[red!20] (2,1.4) -- plot[domain=0:.25,samples=50] ({2+7*\x},{1.4+2.2*sin(180*\x)^.4}) -- (3.75,1.4)--cycle;
+\draw[solidline] plot[domain=0:1,samples=121] ({2+7*\x},{1.4+2.2*max(0,sin(180*min(\x,1)))^.4});
+\draw[highlight,|-|] (3.75,.6)--(10.75,.6) node[midway,below] {shifted unit window};
+\draw[red,dashed] (3.75,.65)--(3.75,3.65);
+\draw[<->] (2,4)--(3.75,4) node[midway,above] {$r$};
+\node[below] at (2,1.4) {$0$};\node[below] at (9,1.4) {$1$};
+\node at (6.6,4.6) {$\sin^{2/5}(\pi u)$};
+\end{fig}
+\captionline{For $\delta=1/5$ and $r=1/4$ the shaded part is lost. The horizontal coordinate starts at the left end of the density.}
+\medskip
+Section 2 transforms the two remaining factors into a unit window and a cosine power. Translating the origin gives the sine power above. The lost fraction for $0\le r\le1$ is
+\[
+ H_*(r)=\frac{\int_0^r\sin^{2\delta}(\pi u)\,du}{\int_0^1\sin^{2\delta}(\pi u)\,du}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Zoom in on the lost end}{local argument}
+\begin{fig}
+\foreach \x/\s/\e in {1/-.4/{-2/5},7/.4/{2/5}}{
+\begin{scope}[shift={(\x,.8)}]
+\draw[axis] (0,0)--(4.35,0);
+\draw[axis] (0,0)--(0,4.35);
+\fill[red!15] (.06,0)--plot[domain=.06:2,samples=60] (\x,{1.25*\x^(\s)})--(2,0)--cycle;
+\draw[solidline] plot[domain=.06:4,samples=90] (\x,{1.25*\x^(\s)});
+\draw[red,dashed] (2,0)--(2,{1.25*2^(\s)});
+\node[below] at (2,0) {$r$};\node at (2.6,3.65) {$u^{\e}$};
+\end{scope}}
+\end{fig}
+\captionline{\argumentlabel{illustration} Leading power profiles on common axes. The divergent tip on the left is truncated. Both tails are integrable.}
+\medskip
+Since $\sin(\pi u)\sim\pi u$, the leading power of the lost mass comes from
+\[
+ \int_0^r u^{2\delta}\,du=\frac{r^{1+2\delta}}{1+2\delta}.
+\]
+The denominator is positive because $a>2$. The full product $L$ has transform $\widehat L(r)=P_0-2B H_*(r)$ with $P_0=T(a/c)/a$ and $B>0$ (Section 2).
+\end{panel}
+\takeaway{Integrating the displaced power adds one to its exponent. At the pentagon this gives $3/5$ and $7/5$.}
+\plate{4}{THE CUSP}{Divide by the distance to the rational}
+{Let $x>0$ be the change in ratio. The same horizontal step tests two different powers of $x$.}
+\begin{panel}
+\sub{Transfer the power to the graph}{from the paper}
+\begin{fig}
+\draw[secondary] (.6,2.6)--(11.4,2.6);
+\foreach \b in {3,5,7,9,11}{\foreach \s in {-1,1}{
+\fill[blue] ({6+\s*15/\b},2.6) circle(2pt);}}
+\foreach \b in {3,5,7}{\foreach \s in {-1,1}{
+\node[above] at ({6+\s*15/\b},2.85) {$\frac{1}{2\cdot\b}$};}}
+\draw[highlight] (6,1.8)--(6,3.55) node[above] {$5/2$};
+\draw[solidline,->] (1,1.5)--(4.8,1.5) node[midway,below] {left neighbours};
+\draw[solidline,->] (11,1.5)--(7.2,1.5) node[midway,below] {right neighbours};
+\end{fig}
+\captionline{Labels give distances from $5/2$. Consecutive odd denominators give gaps of order $x^2$.}
+\medskip
+For $pc-ab=\sigma$, the Fourier argument evaluates the transform at scale $1/D$, where $D=p/a$. Theorem 2.1 proves that the leading change is $C_\delta D^{-s}$ with $s=1+2\delta$ and $\mathrm{sign}(C_\delta)=\sigma$. The next term is smaller by two powers of $D$.
+
+\medskip
+Here $x=1/(bc)$ and $1/D\sim c^2x$. Monotonicity traps every intervening value between its neighbours, whose leading magnitudes have ratio tending to one.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the secants}{local argument}
+\begin{fig}
+\draw[axis] (.55,2.7)--(11.5,2.7);
+\draw[axis] (6,.1)--(6,5.2);
+\draw[solidline] plot[domain=0:1,samples=121] ({6-5*\x^5},{2.7-2.35*\x^3});
+\draw[solidline] plot[domain=0:1,samples=121] ({6+5*\x},{2.7+2.35*\x^1.4});
+\draw[highlight,dashed] (6,1.35)--(6,2.7)--(8.55,2.7);
+\node at (2.6,3.48) {$-x^{3/5}$};
+\node at (9.3,1.94) {$+x^{7/5}$};
+\end{fig}
+\captionline{\argumentlabel{illustration} Signed leading powers with each coefficient normalized to one. The dashed rays are their limiting tangents.}
+\medskip
+Theorem 1.1 gives positive magnitudes $K_-,K_+$ at each fixed reduced $a/c>2$. Divide the loss and gain by $x$.
+\[
+ \frac{\text{loss}}x\sim K_- x^{-2/a}\to\infty,\qquad
+ \frac{\text{gain}}x\sim K_+ x^{2/a}\to0 .
+\]
+The powers straddle one at every such rational, even when the numerator is large.
+\end{panel}
+\takeaway{Lovász theta has a vertical tangent from the left and a horizontal tangent from the right.}
+
+\plate{5}{FINITE SAMPLING}{When is another point worth adding?}
+{Choose up to $m$ points anywhere on a circle of circumference one. Join distinct points at distance at most $c/a$.}
+\begin{panel}
+\sub{Circle the eligible budgets}{exact example}
+\begin{fig}
+\foreach \p in {6,...,22}{
+\pgfmathsetmacro{\xx}{.55+.675*(\p-6)}
+\node at (\xx,2.8) {$\p$};
+\draw[secondary] (\xx,2.2)--++(0,-.15);}
+\foreach \p/\b in {7/3,12/5,17/7,22/9}{
+\pgfmathsetmacro{\xx}{.55+.675*(\p-6)}
+\draw[highlight] (\xx,2.8) circle(.31);
+\node[above] at (\xx,3.55) {$\p/\b$};}
+\foreach \i in {0,1,2}{\draw[solidline,|-|] ({1.225+3.375*\i},1.45)--++(2.7,0);}
+\node at (6,.55) {five budgets per group};
+\end{fig}
+\captionline{For $a/c=5/2$, solve $5b-2p=1$. Each ring begins a run of five integer budgets. The ruler shows arithmetic candidates.}
+\medskip
+Section 3 reduces the optimization over arbitrary samples to the largest $p/b<a/c$ with $p\le m$ and $p/b\ge2$. A system of inequalities on oriented gaps puts an extremal configuration on a regular grid.
+
+\medskip
+With $m=16$, the last ring is $12$. The grid uses $b=5$ and gives the same $12/5$ that supplied the left zeros.
+\end{panel}\hfill
+\begin{panel}
+\sub{Rule out a better ratio}{local argument}
+\begin{fig}
+\draw[axis] (.8,1.7)--(11.45,1.7);
+\foreach \x/\t in {1/0,4.2/8,5.8/12,7.4/16,10.6/24}{\draw[secondary] (\x,1.6)--(\x,1.8) node[below=6pt] {$\t$};}
+\draw[solidline,|-|] (1,3.85)--(7.4,3.85) node[midway,above] {all $p'\le16$};
+\draw[highlight,|-|] (5.8,2.65)--(10.6,2.65) node[midway,above] {double $p$};
+\end{fig}
+\captionline{A rival with cross difference at least two would need more than $2p=24$ points to beat the ring at $12$.}
+\medskip
+Take the largest $p\le m$ with $ab-cp=1$. A rival with $\ell=ab'-cp'\ge1$ beats $p/b$ exactly when $p'>\ell p$, by cross multiplication. For $\ell=1$ this contradicts maximality. For $\ell\ge2$ it fails once $2p\ge m$.
+
+\medskip
+Eventually $p=m+O_a(1)$. Theorem 1.2 gives loss asymptotic to $|C_{-1/a}|(a/p)^{1-2/a}$. Its relative error $O(p^{-2})$ is small enough to separate successive rings.
+\end{panel}
+\takeaway{The best theta value eventually improves exactly once every $a$ budgets. Equal spacing attains it.}
+\end{document}
