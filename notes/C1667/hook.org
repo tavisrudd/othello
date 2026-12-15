@@ -1,0 +1,40 @@
+#+title: Does the paired cover earn the next page? — 2026-12-15
+
+* Cold pass
+Fresh Astra, original tweet and paired cover image only. No earlier
+discussion, portfolio, linked sources or other plates. Cover SHA-256
+e23f403344e1a602ad3757cad19c947a6e6934e3d5cd740d95aeec2737b3de4a.
+
+Minor revision. The reviewer read Strogatz, title, prime question,
+growing wave, rank claim and caption in that order. The particular
+L-function was clear only on rereading. The reader correctly understood
+the rank as proved, the double zero as predicted and RH as open in the
+guide. This is an assessment of communication, not a proof check.
+
+The contrast between oscillation and steady growth is the invitation
+for a dynamicist. The reviewer expects Strogatz to turn the page.
+Followers may hesitate at the unnamed Selmer group and confuse the
+predicted zero with a zeta zero. Name each function at its own plot.
+Say amplitude for the envelope, and label log x. The reviewer would
+trim the preprints line. That is a taste call.
+
+* Follow-up
+After returning that verdict the same reader saw only printed plates
+01–04 and 12 of the paired PDF. SHA-256
+51ae860801fd8cf3e52ea93100cca468b98aa4b4d819d1b88b7f4a0d395c29fc.
+
+The rank story lands and the distinction between established and
+predicted results is clear. The closing plate explains frequency and
+growth but leaves the zero-frequency example implicit. Replace the
+generic reference to the opening example with a concrete explanation.
+Suggested wording for 12, preserving the conditional status throughout:
+
+  The predicted zero in our example is central, so its contribution
+  would have zero frequency. Its multiplicity of two would double it.
+
+* Editorial assessment
+Keep the broad title, paired illustration and rank-first headline.
+Move the identification of the symmetric fifth L-function out of
+the bottom line. At a simulated 390 px width, the headline renders
+at about 7.4 px and the identification at about 5.1 px. Keep the key
+distinction in the large text. No changes made to any guide edition.
