@@ -38,7 +38,9 @@ external priority assessment or publication claim is attached.
 
 For the concatenation in =thm:minimal-support-confinement= take an
 \(L\)-linear outer code projecting onto block \(j\), a represented inner
-encoder and \(0\ne T\le U_P\). All individual helper coordinates are
+encoder and \(0\ne T\le U_P=\operatorname{im}G_P\). Local recovery
+requires \(T\le W_P=U_P\cap\operatorname{im}G_J\), which we need
+not assume. All individual helper coordinates are
 vulnerable. A purchase \(A\) is feasible if any loss of at most \(k\)
 members leaves a recovery of \(T\). Write \(\epsilon_k\) for the least
 cardinality of a feasible purchase whose local part fails this test in
@@ -105,7 +107,7 @@ safe purchase \(\langle e_1+e_2\rangle\) modulo \(\langle e_2\rangle\).
 A minimum-price selection or a report of infeasibility after
 exhausting the search can be obtained deterministically in
 \[
- m\,2^{O\left(r[k\log(r+1)+(kb+\min(t,r-t))\log q]\right)}
+ m\,2^{O\left(kr\log(r+1)+(kbr+\min\{rt,(r-t)^2\})\log q\right)}
 \]
 field and indexing operations, with the same bound on price additions
 and comparisons. As in =surviving-multiple-losses=, input basis reduction
@@ -195,9 +197,13 @@ purchased columns span the ambient space.
 
 Put \(c=r-t\). Guess the actual selected span \(S\supseteq T\) and an
 ordered independent list of at most \(c\) forms on \(S\) vanishing on
-\(T\). Denote their span by \(U\). One can enumerate \(S\) by adding at
-most \(c\) vectors to \(T\), and then list the forms, in \(q^{O(rc)}\)
-choices up to polynomial factors. Disallow purchases outside \(S\).
+\(T\). Denote their span by \(U\). Work in the \(c\)-dimensional quotient
+\(V/T\). Enumerate \(S/T\) by lists of at most \(c\) vectors there and
+recover \(S\) by taking the full preimage. Each form comes from
+\((S/T)^*\), so listing the forms takes at most another \(c^2\) field
+entries. This gives \(q^{O(c^2)}\) choices up to polynomial factors.
+For \(c=0\) the only guess is \(S=V\) with an empty list of forms.
+Disallow purchases outside \(S\).
 Require each chosen form to vanish on all selected safe columns and to
 have nonzero evaluations on at most \(k\) selected vulnerable purchases.
 Record each such row of evaluations sparsely by vulnerable block number
@@ -253,8 +259,11 @@ factor at most \(2^r\) after summing over \(p\). Per record at most
 marks. Sorting, elimination, state updates and all final tests fit a
 polynomial in these bounds, \(r,h,N\) and \(\binom Nk\), using maximal
 losses only. In the second search a final pass on maximal losses implies
-feasibility for every subloss by monotonicity. These bounds give the
-displayed time by choosing the cheaper search.
+feasibility for every subloss by monotonicity. At most \(c\le r\) sparse
+rows cost a factor \(2^{O(kr\log(r+1)+kbr\log q)}\), already covered
+by the bound with \(a=0\). The additional factor is \(q^{O(rt)}\)
+for the first search or \(q^{O(c^2)}\) for the second. Choosing the
+cheaper search proves the time bound.
 
 For a check take \(T=\langle e_1\rangle\), a vulnerable purchase
 \(\langle e_1,e_2\rangle\) and another \(\langle e_1\rangle\), with
@@ -262,6 +271,48 @@ For a check take \(T=\langle e_1\rangle\), a vulnerable purchase
 so the ordinary full projection test would reject the selection. Here
 \(U=\langle e_2^*\rangle\) and the first loss requires rank one on its
 two columns, exactly as supplied by the relation between the copies.
+
+** A limit on retaining actual prefix selections
+:PROPERTIES:
+:ID: org:01a27915-fd57-75b9-a15e-55c8d9bb5678
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+
+Consider a fixed cut in the input. Before seeing the suffix, retain a
+family of subsets of the prefix purchases. For every possible suffix,
+if some feasible selection costs at most a fixed budget, one such
+selection must use exactly a retained subset on the prefix. The family
+may depend on the prefix, the budget and the problem parameters.
+
+Put \(c=r-t\ge2\) and \(\ell=\min\{t,\lfloor c/2\rfloor\}\). Some
+prefix forces at least \(q^{\ell(c-\ell)}\) retained subsets, even
+with only safe single columns. Write \(V=T\oplus U\oplus Z\) with
+\(\dim U=\ell\) and \(\dim Z=c-\ell\). Fix bases \(e_i\) of \(T\)
+and \(u_i\) of \(U\). The common prefix offers each column
+\((0,u_i,z)\) once for every \(1\le i\le\ell\) and \(z\in Z\), at
+price one. Set the budget to \(\ell\).
+
+For every linear map \(B:U\to Z\), offer the following free suffix
+\[
+      (e_i,u_i,Bu_i)\quad(1\le i\le\ell),\qquad
+      (e_i,0,0)\quad(\ell<i\le t).
+\]
+To span \(e_i\) one must use its own suffix column with coefficient one
+and the other suffix columns with coefficient zero, by projection to
+\(T\). Cancelling the \(U\) component therefore needs at least one
+prefix column for each of the first \(\ell\) indices. At this budget
+there is exactly one per index, with coefficient \(-1\) in the
+corresponding cancellation. Its \(Z\) coordinate must equal \(Bu_i\).
+These choices suffice and give a distinct forced subset for each \(B\).
+Allowing any number of vulnerable losses has no effect on safe columns.
+
+When \(t\le c/2\), the exponent \(t(c-t)\) is at least \(rt/3\).
+Otherwise it is \(\lfloor c^2/4\rfloor\ge c^2/5\). Thus the
+\(\min\{rt,c^2\}\) dependence in the exponent is necessary up to
+constants for the number of explicit representatives in this model.
+This argument does not bound the memory of an implicit description or
+the running time of an arbitrary algorithm. It gives no positive
+exponent at \(c=0,1\).
 
 * Adversarial errors with known erasures
 :PROPERTIES:
@@ -327,7 +378,8 @@ Suppose the least support of any solution is \(r-1\). Then the cap
 \(r-1\) succeeds exactly if the zero sets of the minimum solutions form
 a Steiner system \(S(k,k+1,n)\), meaning each \(k\)-set lies in one
 block of size \(k+1\). Equivalently, it suffices to count
-\(\binom nk/(k+1)\) minimum solutions. In general if there are \(M\)
+\(\binom nk/(k+1)\) minimum solutions. Still assuming minimum support
+\(r-1\), if there are \(M\)
 minimum solutions, the fraction of uniformly random size-\(k\) losses
 admitting a radius-\((r-1)\) repair is exactly
 \[
@@ -390,7 +442,7 @@ one of the three would make the other two equal.
 :ADDED: [2026-12-15 Tue 02:34]
 :END:
 
-Suppose \(Y\) is a field subset of size \(s\ge5\) such that every
+Suppose \(Y\) is a finite field subset of size \(s\ge5\) such that every
 distinct pair \(u,v\) extends to a distinct third member \(C-u-v\)
 in \(Y\). In characteristic two \(C\) cannot belong to \(Y\), and
 \((Y-C)\cup\{0\}\) is additively closed. In characteristic three one
@@ -486,8 +538,11 @@ of representable designs.
 :END:
 
 The failure of full-span projection for a proper target is accounted for
-by the permitted survivor annihilators. Whether the extra
-\(\min(t,r-t)\) term can be removed in the middle ranks is open here.
+by the permitted survivor annihilators. Quotient enumeration reduces
+the additional exponent to \(\min\{rt,(r-t)^2\}\). Retaining actual
+prefix witnesses for all possible suffixes requires this order of
+exponent for \(r-t\ge2\). A faster algorithm using an implicit
+representation remains open here.
 The extremal repair cap is settled for the monomial coset above.
 The absence of \(k\ge4\) examples there gives no exclusion for general
 cosets or general MDS columns. The count criterion remains exact.
