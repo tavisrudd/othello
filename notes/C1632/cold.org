@@ -1,0 +1,245 @@
+#+title: Independent cold referee report · 97b0e125ad
+#+date: 2026-12-14
+
+Astra — Independent cold referee report
+
+Paper: /Sharp Mean Leakage Costs for Transversal Logical Gates/
+Revision: =97b0e125ad2d33ef27d0efee37740d043143a62a=
+Recommendation: *Minor revision*
+
+1. Sources and coverage
+
+I read =README.md=, =main.tex= and all nine included TeX files under =papers/transversal-leakage-cost/=, including the references and disclosure. I inspected the rendered PDF through =pdftotext=, including the opening, theorem sequence, figure caption, representative technical passages and conclusion. Visual typography and graphical rendering were not assessed.
+
+This is a cold reading under prompts 00–02. No charter, previous assessment, external literature, independent evidence map or venue specification was consulted. The mathematical assessment rests on the supplied arguments and standard mathematical background. I give no novelty verdict.
+
+2. Summary and independent identification
+
+The question is how little a quantum code must leak during a fixed transversal evolution implementing an exact logical Pauli \(Z\), when the code itself may be designed subject to distance and spectral-width constraints.
+
+The principal result is Theorem 1.1. In the joint limit \(d,L/d\to\infty\), the entire attainable region of normalized mean and peak upper budgets is characterized by positive even measures on a circle with prescribed sine moment and bounded Fourier deficits. Minimizing the mean forces normalized peak two. Minimizing the peak forces both normalized costs to approach \(\pi/2\).
+
+Theorem 1.2 supplies a second substantial result,
+\[
+ A_d(L)=h\kappa_r-\frac{11}{12}w^2+o(w^2),
+\]
+uniformly over relative growth rates, with a continuous pointwise polynomial derivative norm retaining the necessary finite-degree information.
+
+My initial reading identified the decisive mechanism as follows. Opposite endpoint phases force interlaced spectral supports. Error detection forces moment agreement. Concentration near two adjacent charges then requires compensating tails whose mass is controlled by polynomial differentiation. Folding those tails captures the peak constraints, while a squared-sinc interpolation reverses the folding.
+
+The abstract establishes the question and headline consequences. The exact physical model and quantifiers appear at =main.tex:26–63=, the principal statements at lines 65–100, and the decisive mechanism at lines 109–138. The intended readership is primarily quantum error correction and mathematical quantum information, with substantial independent interest for approximation theory and harmonic analysis.
+
+3. Significance and scope
+
+The strongest contribution is the equivalence between a physical design problem and an explicit infinite-dimensional linear optimization problem. The converse construction is essential to this significance. A necessary Fourier condition alone would have given substantially less information about achievable gates.
+
+Several further results have genuine mathematical weight.
+
+- The realization theorem removes the apparent obstruction associated with neighbouring occupied charges.
+- The polygon contact theorem and certified finite approximations make the limiting optimization problem informative away from its endpoints.
+- The fourth-order oscillation and its atomic limiting curvature reveal unexpected arithmetic structure.
+- The uniform second-order mean theorem resolves a difficulty that a leading-order equivalence conceals.
+
+The conclusions concern a fixed generator, full physical spectral width, a single encoded qubit, exact endpoint action and optimization over code designs permitting additional idle sites. They do not establish analogous costs for a prescribed code family, time-dependent controls, connected geometric architectures or a fixed resource count.
+
+The oscillation concerns the limiting frontier after the physical joint limit. The manuscript correctly distinguishes this from a finite-grid oscillation and from the existence of corners on the original frontier.
+
+4. Correctness and proof assessment
+
+I found no blocking mathematical defect after checking the following arguments and attempting to invalidate their principal transitions.
+
+4.1. Spectral reduction and finite optimization
+
+= laws.tex:13–111 =
+
+The spectral residue argument works with the smallest occupied energy even when the physical spectrum extends beyond the occupied support. The half-width normalization gives exactly the asserted integer grid bound. The scalar compression of low powers follows from support size, and the fixed-input integral reduces to the maximum of the two sector costs.
+
+The converse handles mixed data-label errors correctly. Orthogonal encoded labels eliminate cross terms, while the auxiliary distance condition supplies the same scalar for all diagonal label elements. The idle parity bits witness exact distance without changing the active spectrum. The random stabilizer estimate has sufficient numerical slack, including its simultaneous dependence on label count and distance.
+
+= laws.tex:113–295 =
+
+I checked the threshold collision formula, both parity cases for the peak, the small-distance constructions and lower bounds, and the exceptional quadratic test at distance three. The equality analysis survives the possible extra endpoint nodes. The face-descent argument for the finite algorithm is valid because both collision quadratics are nondecreasing along the selected oriented ray. The rational segment and quadratic-root reduction follows.
+
+4.2. Leading asymptotics and circle equivalence
+
+=cost.tex:15–158=
+
+The contracted Chebyshev argument avoids an endpoint derivative assumption. The damping argument correctly controls the one-sided dual constraints even when \(hr^2\) is large. In particular, the order of vanishing supplies the angular separation needed before transporting the controlling node to angular coordinates. The resulting central derivative estimate has the claimed leading constant.
+
+=circle.tex:19–169=
+
+I checked the cutoff degree, the phase error after localization, the change of tail centre, the sector averaging factors and the normalization after weak convergence. The necessity argument produces the required budget inequalities.
+
+The converse is particularly convincing. The normalization of the first sine coefficient in the reproducing identity is correct. The support of the triangular transform eliminates the higher odd harmonics, including at the boundary frequencies. The dual correction estimate is uniform over feasible polynomials. The high-frequency argument uses the correct parity-grid period and controls frequencies escaping compact sets through partial summation. The order of smoothing, truncation and diagonal passage is sufficient.
+
+The endpoint rigidity statements follow from the positive Fourier weights and the elementary peak-to-mean inequality. I found no interchange of the worst input and the measurement-time integral that would change the objective.
+
+4.3. Frontier and fourth-order oscillation
+
+=frontier.tex:8–132=
+
+The product inequality and rational equality cases check out. I independently recovered the distributional differential equation for the compactly supported test function and the normalization of its Fourier transform. The nonnegative remainder identity gives the asserted contact classification, including exclusion of nonintegral rational parameters.
+
+The finite rounding argument correctly allows Fourier coefficient sums below one. The use of \(K\ge m\) is important here. The uniform error estimate and endpoint example establish the claimed order.
+
+=oscillation.tex:32–249=
+
+This is the most demanding part of the frontier analysis. I checked the following possible failure points.
+
+- The Fejér estimates provide uniform cluster mass bounds before the argument uses first absolute moments.
+- The auxiliary interpolation function has the necessary cancellation at infinity. Its sixth-power derivative decay makes the Taylor errors summable against the fourth-power cluster bounds.
+- The two moment conditions on the odd sequence force the claimed relation between cluster centres. The order of the limits in \(J\) and \(q\) is justified by the uniform quadratic bound on the first moments.
+- The discrete variance inequality gives the correct factor after counting positive and negative frequencies.
+- The rational construction handles the self-paired index when \(b\) is even. The two prescribed roots in each nonzero residue class are adjacent grid samples, so local convexity suffices for positivity.
+- Restoring the prescribed mean by mixing with an integer contact contributes a lower-order error. Rational bracketing and bounded curvature establish uniformity without requiring estimates uniform in the rational denominator.
+- The smooth curvature cancels with the continuous part of the distributional second derivative of the periodic series. Grouping the remaining atoms gives the stated \(\zeta(3)b^{-3}\) factor.
+
+The argument is internally supported independently of the cited identification with earlier extremal constructions.
+
+4.4. Second-order mean and derivative contacts
+
+=second.tex:12–203=
+
+The tightness argument recovers information lost in folding. The limiting signed measure is uniquely determined by the saturated sine test and Fourier inversion on the shifted lattice. Parseval gives squared mass \(1/6\) per sector. The three contributions to the second-order coefficient are consequently \(1/2,1/4,1/6\), with the asserted signs.
+
+For the coarse-grid construction I checked the pole count, reflection bound, endpoint exclusion, angular derivative comparison and the cost of parity adjustments. The rational comparison argument counts enough crossings to contradict the total pole order. The symmetric basic optimum and Vandermonde rank force the alternating support required by complementary slackness. This prevents splitting of the limiting atoms.
+
+=contacts.tex:12–224=
+
+The exposed-face representation, uniqueness argument and exclusion of \(r+1\) nonzero derivative coefficients are valid. The logarithmic derivative calculation gives the stated external critical point. The speed comparison supplies the spacing and nodal-product estimates used later.
+
+I specifically checked the regime \(r^2h\to0\), where absolute errors that are harmless at bounded positive \(r^2h\) could overwhelm the answer. The adjustable contact changes the logarithmic derivative in increments of order \(hr^2/k^2\). Its displacement remains small compared with central spacing, and its weighted loss is \(O(k^2w^3)=o(w^2)\). The endpoint losses likewise remain negligible. The subsequence argument covers arbitrary relative growth rates.
+
+The parity refinement is consistent with the angular-speed expansion and the derivative interpolation at the extrema of \(T_{r-1}\).
+
+4.5. Evidence boundaries
+
+- *Checked from the supplied proofs:* the principal reductions, asymptotic constants, limiting frontier, finite optimization argument and derivative-contact constructions.
+- *Imported standard results:* spectral theory, basic stabilizer and symplectic facts, finite linear programming duality, Carathéodory, polynomial inequalities, Fourier uniqueness and elementary complex analysis. I checked their stated uses and hypotheses locally.
+- *Conditional on external descriptions:* the identification of particular previously published codes and extremal polynomials, and the precise scope and attribution of cited earlier results.
+- *Computational evidence:* no essential theorem depends on a numerical search or trusted executable certificate. The finite algorithm is justified mathematically.
+- *Unassessed:* bibliographic accuracy against original publications, historical priority, independent compilation and byte-for-byte PDF reproducibility.
+
+5. Major comments
+
+No blocking or substantive mathematical revision identified.
+
+The two technically vulnerable transitions are the exact positive moment correction in Section 4 and the preservation of collision mass in Sections 7–8. Both receive actual proofs. I would resist requests to replace either with an informal approximation argument or to require numerical experiments as additional foundations for these theorems.
+
+6. Minor mathematical and scope comments
+
+M1. Minor — Interpretation of the derivative constant.
+=contacts.tex:226–227=
+
+The closing claim that the exact derivative norm retains information about the charge grid is imprecise. The definition of \(\kappa_r\) involves the continuous interval and the degree alone. Changing \(N\) at fixed \(r\) leaves it unchanged. Its contribution becomes observable through the comparison between \(h\) and \(r\).
+
+Smallest repair: say that the derivative norm retains finite-degree information that becomes visible on sufficiently fine charge grids.
+
+M2. Minor — Meaning of doubling.
+=README.md=, “What the test time costs”, final three sentences.
+
+“Optimizing this test doubles the leading leakage at the worst instant” leaves the comparison baseline ambiguous. The peak of a mean-optimal sequence is twice its mean. Its ratio to the best achievable peak is \(4/\pi\).
+
+Smallest repair: identify the denominator explicitly. This matters for a reader interpreting the result as a performance penalty relative to peak optimization.
+
+M3. Minor — Scope of the concentration statement.
+=README.md=, last bullet under “Reading the proof”.
+
+“Near-optimal laws” is ambiguous in a paper with two distinct optimization objectives and a full frontier. Corollary 3.1 assumes \(P/w\to1\).
+
+Smallest repair: specify “asymptotically mean-optimal laws”. No strengthening of the theorem is needed.
+
+M4. Minor — Simultaneous subsequential limits.
+=second.tex:36–37=
+
+“The difference of any two simultaneous subsequential limits” momentarily leaves open which measures are being subtracted. The proof requires the left and right tail limits along one common subsequence, in that order.
+
+Smallest repair: introduce \(\nu=\nu_0-\nu_1\) with the ordered simultaneous limits named explicitly. This fixes the sign convention at its point of use.
+
+7. Separate literary assessment
+
+7.1. Cold reading and audience
+
+The paper offers an unusually good reason to continue reading. A gate that is exact at its endpoint leads to two incompatible optimal distributions of leakage through time. The reader then discovers that the distinction is encoded by a point mass and a uniform measure on a circle.
+
+The organizational spine is clear through Section 4. The later paper branches into the fine structure of the frontier and the fine structure of the mean. Both branches are worthwhile. Their relative independence becomes apparent slightly later than would be ideal.
+
+The title communicates the physical subject and the mean objective. It understates the role of the joint frontier but remains defensible. The opening is accessible to a mathematically trained quantum-information reader. Sections 6 and 8 require substantial analytical maturity. The manuscript generally earns that difficulty through the strength of the conclusions.
+
+7.2. Scores
+
+Scores use 5 for competent writing with substantial friction, 7 for good specialist writing, 9 for exceptional writing and 10 for a rare benchmark.
+
+| Dimension               | Score | Evidence |
+|-------------------------+-------+----------|
+| Structure               | 8/10  | Strong progression through realization and the circle, less explicit branching afterwards |
+| Mathematical spine      | 9/10  | The two large atoms and compensating tails connect the main arguments |
+| Clarity                 | 8/10  | Effective physical opening and local proof introductions |
+| Elegance                | 9/10  | Sinc interpolation, nonnegative remainder identity and contact adjustment |
+| Precision of expression | 8/10  | Careful quantifiers and normalizations, a few ambiguous summaries |
+| Surprise and delight    | 9/10  | Polygon contacts and purely atomic limiting curvature |
+| Rhythm                  | 7/10  | Good thematic transitions, sustained density in Sections 6–8 |
+| Economy                 | 8/10  | Little defensive repetition, some opportunity to improve hierarchy |
+| Visual typography       | N/A   | PDF inspected through text extraction only |
+
+7.3. Passages worth protecting
+
+- =main.tex:26–32= makes the optimization problem concrete before introducing notation. The permission to change the code is especially well placed.
+- =main.tex:109–138= explains both the derivative and the circle through a single physical obstruction. This is the paper's best introductory passage.
+- =cost.tex:97–107= gives an excellent explanation of why conventional sampling estimates fail and what the damping factor accomplishes.
+- =circle.tex:72–94= lets one elementary transform perform two distinct mathematical jobs. The transition between them is particularly effective.
+- =circle.tex:155–194= and Figure 1 make the incompatibility of the endpoint optima memorable.
+- =oscillation.tex:25–30= gives the reader exactly the conceptual preparation needed for the long proof.
+- =second.tex:3–8= explains why the circle has discarded precisely the information needed for the next theorem.
+
+7.4. Prioritized editorial findings
+
+L1. Minor — Make the two later branches visible earlier.
+=main.tex:81–107= and =second.tex:3–8=.
+
+The reader encounters a long excursion through the frontier before returning to the second principal theorem. A reader primarily interested in the mean has little advance indication of which intervening arguments are necessary.
+
+Smallest repair: replace part of the introductory inventory with one sentence identifying Sections 5–6 as the frontier refinement and Sections 7–8 as the return to the charge laws for the second term. Avoid adding another full proof map.
+
+Risk: excessive navigation would weaken the present economy.
+
+L2. Minor — Motivate the auxiliary interpolation function.
+=oscillation.tex:63–82=.
+
+The introduction of the odd sequence \(d\) is the point where my attention first faltered. The two moment conditions look arbitrary until the decay calculation and centre relation have both appeared.
+
+Smallest repair: precede the formula with a sentence explaining that a band-limited test must isolate first displacements while making the errors summable across all clusters. The existing calculations should remain.
+
+Risk: explaining the entire construction in advance would diminish the pleasure of seeing the cancellation.
+
+L3. Minor — Clarify the purpose of the distant contact.
+=contacts.tex:109–125=.
+
+The reader sees the choice \(k=\lfloor r^{1/8}\rfloor\) before seeing the competing requirements on its distance. The later estimates explain the choice correctly.
+
+Smallest repair: move a short description of the tradeoff immediately before choosing \(k\). A distant contact permits finer adjustment, while its small mass makes the movement inexpensive.
+
+Risk: avoid presenting the particular exponent as intrinsically important.
+
+L4. Preference — Give the final question a more exact physical setting.
+=contacts.tex:228–230=.
+
+The time-dependent extension is a natural closing question. Its meaning depends on whether the resource is instantaneous width or integrated width. This distinction becomes especially important for an average-time objective.
+
+Smallest repair: specify a pointwise half-width bound if that is the intended extension. Leave the question open.
+
+Risk: a longer discussion of alternative control models would dilute the conclusion.
+
+7.5. Suggested opening architecture
+
+Keep the existing single-test experiment and changing-code premise. State the fixed generator, width constraint and exact endpoint immediately afterwards. Present the two incompatible optimal costs together, then explain that opposite spectral residues and equal low moments force compensating tails. Introduce the circle as the device that records the peak constraints and the derivative norm as the quantity controlling the mean. Close the opening with the distinction between refining the limiting frontier and recovering the information lost in passing to that limit.
+
+Most of this architecture is already present. The appropriate editorial intervention is a small adjustment of emphasis and ordering.
+
+8. Recommendation
+
+*Minor revision.*
+
+The manuscript presents a substantial and coherent mathematical contribution within its stated physical model. The realization theorem, reversible circle reduction, arithmetic frontier analysis and uniform second-order construction withstand detailed local scrutiny. The requested changes concern interpretation, precision and navigation. I see no reason to require a new mathematical argument, additional computation or wholesale restructuring on the evidence supplied.
+
+The literature comparisons remain outside this assessment's verification boundary.

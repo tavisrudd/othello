@@ -1,0 +1,4 @@
+#+title: transversal-leakage-cost · release check
+#+date: 2026-12-14
+
+See [[file:brief.org][scope and approval]], [[file:cold.org][independent review]] and [[file:revision.org][calibrated repair log]]. The distinction between twice the mean and 4/π times the optimal peak is material. The refined language preserves both normalizations.
