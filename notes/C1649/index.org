@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1649
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Follow C1648 priority audit with combined private proof check at user request.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27ac4-b047-70ed-aed9-236f7bad766e
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 10:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1649 — Verify the finite-level simultaneous tame Sym5 theorem and residual density
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ac4-b047-70ed-aed9-236ef743475d
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+Verify the finite-level simultaneous tame Sym5 theorem and residual density
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ac4-b047-70ed-aed9-236db66ecfcb
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+Private notes under notes/C1649 plus card state. Check the finite-level proof, auxiliary transition and exact splitting density against C1639 and C1648. No publication changes.
+
+* TODO Verify the finite-level simultaneous tame Sym5 theorem and residual density
+:PROPERTIES:
+:ID: org:01a27ac4-b047-70ed-aed9-236caea73b7c
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+Stop at a checked proof with imports and any outstanding assumptions identified.
