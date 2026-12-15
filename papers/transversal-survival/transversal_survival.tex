@@ -20,7 +20,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. For a prescribed logical Pauli, we track which targets can be generated at each distance. The bounds match in exponential scale when the distance needed to generate the target does not exceed the code distance. The proof separates the actions on logical observables by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
+How much of a quantum code survives a transversal implementation of a logical gate? We prove that every continuous path of products on fixed bounded sites between distinct exact logical actions on a qubit stabilizer LDPC code has a common time of exponentially small survival in the code distance for all inputs. For a prescribed logical Pauli the distance needed to generate it can be much larger. We prove matching exponential bounds at this larger scale when survival is required on every input at every observed step, for arbitrary families of allowed updates. If each site is correctable, a positive fraction of the logical dimensions must be lost together. Yet a fixed encoded qubit can fare exponentially better, even on codes with the same distances for generating every logical Pauli. The proof compares products of rotated code projections that differ in one gate.
 \end{abstract}
 
 \section{How much of the code survives?}
@@ -143,6 +143,41 @@ For \(t_P>d\) the two exponents can differ. The exact results in
 Sections~\ref{sec:arrays} and~\ref{sec:finite} distinguish logical
 strings from much larger membranes even in that regime.
 
+\subsection{Which inputs survive?}
+Let \(N\) be the logical dimension. The smallest squared singular
+value of \(A(U)\) is the minimum acceptance probability over all
+inputs. More generally, its \(j\)-th squared singular value in
+\emph{increasing} order is at most \(b\) precisely when some
+\(j\)-dimensional input space has acceptance at most \(b\) on every
+unit vector, by the variational principle. Such a space may depend
+on the vertex.
+
+\begin{theorem}[Uniform survival for a prescribed Pauli]\label{thm:uniform-target}
+Fix the local bounds \(q,w,\Delta\) and let \(h=t_P\).
+Write \(S^{\rm all}_{\mathcal J}(P)\) for the optimum in
+Theorem~\ref{thm:target} with the smallest squared singular value
+in place of the largest. At every distance,
+\[
+                 2^{-h}\le S^{\rm all}_{\mathcal J}(P)\le e^{-ch}.
+\]
+If every site is correctable, then at some vertex at least
+\(\lceil\beta N\rceil\) squared singular values are at most \(e^{-ch}\).
+Here \(c,\beta>0\) depend only on the local bounds.
+The upper bounds hold also along continuous paths with \(h\)
+computed for single-site updates.
+\end{theorem}
+
+The fraction has a sharp dependence on the number of correctable
+regions in a partition, under the conditions of
+Theorem~\ref{thm:fraction}. For one logical qubit the largest
+singular value obeys the same exponential upper bound for large
+\(h\). This remains true if all other logical qubits have their
+Pauli algebra on a sufficiently small region
+(Theorem~\ref{thm:spectators}). In contrast, two codes with the
+same entire filtration \((\mathcal G_j)_j\) can have exponentially
+different optima even when we protect a fixed two-dimensional space
+throughout the better implementation (Theorem~\ref{thm:cylinders}).
+
 \paragraph{Why closed words help.}
 Even the identity \(UU^*=I\) need not survive compression.
 The product \(A(U)A(U)^*\) instead tests the overlap with the
@@ -163,13 +198,18 @@ Continuity keeps the path in one class. For discrete changes we show
 that even a large update cannot cross the gap if enough sites are
 still needed to support a logical operator.
 
+For prescribed targets we compare two words differing only in the
+first gate. One gate changes between observations, and all remaining
+letters refer to the previous vertex. They allow us to detect a
+change in the logical action even if some singular values vanish.
+
 \subsection{The scale of the bound}
 For an integer \(h\ge1\) put
 \[
  r(h)=2\lfloor(h-1)/2\rfloor+1,\qquad f(h)=2^{1-r(h)} .
 \]
 Thus \(r(h)\) is the largest odd integer at most \(h\).
-A simultaneous rotation along a logical string gives the following
+For the exact array results later, a logical string gives the following
 benchmark. The two surviving amplitudes occur in the projected
 rotation of Choi et al.~\cite[Sec.~II, (3)--(5)]{choi}
 and the syndrome analysis of Yoshioka et al.~\cite[Theorem~1]{yoshioka}.
@@ -213,6 +253,9 @@ transversal gates \cite[Theorems~1 and~3]{cedillo},
 \cite[Theorem~3]{ehara}. Here the constraint is on the intermediate
 overlap with the code, even for paths of unbounded length.
 
+Approximate symmetry can be measured by comparing the encoded and
+physical actions over a group \cite[(2)]{lz}. Here no logical action
+is prescribed between the endpoints.
 Syndrome-resolved gate protocols study the individual branches of
 a transversal rotation, including the zero-syndrome branch
 \cite[(1)]{huang}, \cite{yoshioka}. Our survival refers to that
@@ -226,8 +269,12 @@ to interpolate only the low part of the spectrum. The accuracy we
 need depends on the input subspace at each step.
 
 \input{relations}
+\input{targets}
+\input{fractions}
+\input{spectators}
 \input{arrays}
 \input{finite}
+\input{cylinders}
 \input{disclosure}
 \input{references}
 \end{document}

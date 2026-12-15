@@ -1,0 +1,299 @@
+\section{How many directions are lost together?}\label{sec:fractions}
+
+Two partitions control the answer. One removes sites from the
+physical words. The other lets a local test detect loss even when
+some logical inputs pass it with certainty.
+
+\begin{theorem}[Fraction of suppressed directions]\label{thm:fraction}
+Suppose the sites are partitioned into \(r\ge3\) classes.
+The first \(r-1\) are correctable. Every operator on the last
+class together with any allowed update set and at most
+\(\lfloor\lambda h\rfloor\) further sites compresses to an even
+matrix, for fixed \(\lambda>0\). Suppose also that each check
+block \(B_i\) admits its own partition into at most \(s\)
+correctable pieces. For some \(c,\kappa>0\) depending only on
+\(r,s,\lambda\) and the local bounds, at some vertex at least
+\begin{equation}\label{eq:fraction}
+         \left\lceil N\min\{2^{1-s},(1-e^{-\kappa h})2^{2-r}\}\right\rceil
+\end{equation}
+squared singular values are at most \(e^{-ch}\).
+This applies also to continuous paths with single-site updates
+used to define the hypotheses and \(h\).
+For \(s=r-1\) the limiting fraction \(2^{2-r}\) is sharp.
+\end{theorem}
+
+For \(s\ge r\) the count is \(\lceil N2^{1-s}\rceil\) for large
+\(h\). For \(s\le r-1\) it equals \(\lceil N2^{2-r}\rceil\)
+whenever \(N<2^{r-2}e^{\kappa h}\), since \(N\) is a power of two.
+We leave open the exact ceiling in this latter case without a
+dimension bound.
+
+\subsection{From a fraction of inputs to mean failure}
+A bound on the sum of local failures is immediate on inputs passing
+every test with appreciable probability. The other inputs could
+account for most of the failures. We first locate failures common
+to many directions, then use cleaning inside each test neighbourhood
+to control the mean by these common failures.
+
+\begin{lemma}\label{lem:local-energy}
+Assume only the local partition hypothesis of
+Theorem~\ref{thm:fraction}. Put \(p=2^{s-1}\). If fewer than
+\(N/p\) squared singular values of \(A(U)\) are at most \(e^{-b}\),
+then \(e(U)\le C_* b\) for a constant depending only on \(s\)
+and the local bounds.
+\end{lemma}
+\begin{proof}
+Enlarge \(B_i\) to \(B(i)\) by adjoining every check block
+meeting it. These regions have bounded size, say at most \(M\)
+qubits, and bounded incidence. As before, colour them with a
+bounded number of colours so that regions of one colour are
+disjoint and no generator meets two. Fix one colour and write
+\[
+                F_i=V^*U^*(I-L_{B(i)})UV .
+\]
+These failures commute and \(\prod_i(I-F_i)\ge A(U)^*A(U)\).
+Let \(G\) project onto the spectral space of the product above
+\(e^{-b}\). With normalized logical trace \(\tau\), the variational
+principle gives \(\tau(G)>1-1/p\), and on \(G\) we have
+\(\sum_i F_i\le bI\).
+
+\paragraph{Counting common failures.}
+Choose the largest \(t_i\) for which
+\(E_i=1_{[t_i,1]}(F_i)\) has \(\tau(E_i)\ge1/p\).
+We claim \(\sum_i t_i=O(b)\), even if \(\tau(G)\) barely exceeds
+\(1-1/p\). The key is that a nonzero one-sided difference
+\(E_i(I-E_j)\) has trace at least \(2^{-2M}\).
+Indeed \(F_i\) lifts to an operator on \(B(i)\) preserving the code
+by keeping only centralizing terms in its Pauli expansion.
+These lifts commute across disjoint regions. On the local stabilizer
+space of their union they have the same normalized joint trace
+moments as on the code, by the marginal identity and preservation
+of the code. Thus their joint spectral probabilities are multiples
+of the reciprocal local dimension, which is at least \(2^{-2M}\).
+
+Take \(0<2u<2^{-2M}\). The indices with \(\tau(GE_i)\ge u\)
+contribute at most \(b/u\) by tracing the bound on \(G\).
+For any other index,
+\(\tau((I-G)(I-E_i))<\tau(GE_i)<u\).
+Hence among the remaining indices
+\(\tau(E_i(I-E_j))<2u\). Their projections all coincide.
+If this group is nonempty, its common projection meets \(G\)
+nontrivially by dimension. A unit vector in the intersection
+bounds the remaining sum by \(b\).
+
+\paragraph{Passing to a local code.}
+Fix \(i\), write \(B=B(i)\), and on \(\mathcal L_B\) consider
+\(F=L_BU_B^*(I-L_B)U_BL_B\).
+Average \(F\) over conjugation by the restrictions to \(B\)
+of all stabilizers. These restrictions preserve \(\mathcal L_B\)
+and have at most \(4^M\) distinct projective values. Thus
+\(\bar F\ge4^{-M}F\). The average keeps only centralizing terms
+and compresses to \(F_i\), so on \(\mathcal L_B\) it has the
+spectral distribution of \(F_i\) by the same trace argument.
+The subspace where \(\bar F\le t_i\) has relative codimension
+strictly less than \(1/p\), by maximality of \(t_i\).
+On that subspace \(U_B\) leaks out of \(\mathcal L_B\) with
+amplitude at most \(v=2^M\sqrt{t_i}\).
+
+\paragraph{Cleaning inside the enlargement.}
+Write \(D_1,\ldots,D_s\) for the pieces of \(B_i\), allowing
+empty pieces. Every local logical Pauli on \(\mathcal L_B\)
+has a representative avoiding any one \(D_j\).
+Indeed in binary symplectic coordinates the orthogonal of the
+restriction of the global centralizer to \(B\) is exactly the
+stabilizer space supported in \(B\), by extending vectors by zero.
+Thus all local centralizers occur as restrictions. Clean a global
+lift off \(D_j\) and retain from the correcting stabilizer only
+the generators meeting \(D_j\). These lie in \(B\), so their product
+acts trivially on \(\mathcal L_B\) and still cleans \(D_j\).
+
+Start with \(Y=U_B\) and form children \(YRY^*R\) for all such
+Hermitian representatives, avoiding \(D_j\) at step \(j\).
+At depth \(j\), leakage out of \(\mathcal L_B\) is at most
+\(2^jv\) on a space of relative codimension less than \(2^j/p\).
+For an adjoint this follows from the equal singular values of a
+compression and its adjoint. For a product, project the intermediate
+state onto the local code and pull the next good space back through
+this projected map. Codimensions add at worst, and the two leakage
+errors add by unitarity. The representatives preserve the local code.
+Thus through depth \(s-1\) there is always at least one good vector.
+
+At depth \(s-1\) the word acts within \(B_i\) only on \(D_s\).
+Its squared leakage through the \emph{original} test \(I-L_i\)
+is scalar on \(\mathcal L_B\). Indeed the exterior factors cancel
+in \(Y^*(I-L_i)Y\). Expand the remaining factors on \(D_s\) in
+Paulis, moving the stabilizers from \(L_i\) to the right up to
+signs. A Pauli on \(D_s\) either anticommutes with a generator
+inside \(B\) or is a stabilizer up to phase by correctability.
+Since \(L_B\le L_i\), one good vector therefore bounds the original
+leakage amplitude by \(pv\) on the whole local code.
+
+Suppose every child has original leakage at most \(z\) there.
+Choose one unit vector \(\psi\in\mathcal L_B\) with
+\(\norm{(I-L_B)Y^*\psi}\le pv\) and put \(\xi=L_BY^*\psi\).
+Applying the child bound to \(R\psi\) gives
+\[
+                   \norm{(I-L_i)YR\xi}\le z+pv
+\]
+for every cleaned representative. If \(pv<1/2\), then
+\(\norm{\xi}>1/2\). Averaging squared norms over the local logical
+Paulis bounds the mean squared original leakage by \(4(z+pv)^2\).
+The worst amplitude is at most \(2^{1+M/2}(z+pv)\) by the dimension
+bound. Ascending the bounded number of levels gives
+\(p_i(U)=O(t_i)\) by the marginal identity. If \(pv\ge1/2\),
+the same estimate holds by \(p_i(U)\le1\).
+Summing over indices and colours proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the bound in Theorem~\ref{thm:fraction}]
+Use the mixed words of Section~\ref{subsec:mixed} on the first
+\(l=r-1\) classes with all logical Paulis, available by cleaning.
+Suppose the asserted count fails at each vertex. Put \(a=e^{-ch/2}\)
+and take \(\beta\) equal to the minimum in~\eqref{eq:fraction}.
+Lemma~\ref{lem:local-energy} gives \(e(U)\le C_*ch\).
+The mixed physical leaves are supported on the last class and
+the update set. Lemma~\ref{lem:region} again bounds their compressed
+words' odd parts by \(\delta=e^{-\gamma h}\) for large \(h\) and
+small enough \(c\).
+
+At a nonleaf satisfying the reference estimate~\eqref{eq:reference},
+\[
+ \big(\tau(Y_+^*Y_+)\big)^{1/2}\ge \tfrac12 a^p\sqrt{1-p\beta}.
+\]
+This replaces the inverse estimate. If the children have odd norm
+at most \(z\), apply the adjoint of~\eqref{eq:cross} to a maximizing
+vector of \(Z_-^*\). Averaging squared norms over \(R\) gives
+\(\norm{Z_-}\big(\tau(Y_+^*Y_+)\big)^{1/2}\le z\).
+The square root in the preceding display is at least \(1/\sqrt2\)
+except at \(p=p_*=2^{r-2}\), where it is at least
+\(e^{-\kappa h/2}\). Descending under~\eqref{eq:restart} yields
+\[
+ \norm{A(W)_-}\le 2(2\sqrt2)^{r-2}
+                    e^{\kappa h/2}a^{-(2p_*-1)}\delta .
+\]
+Choose \(\kappa,c>0\) with \((3p_*-1)c+\kappa<2\gamma\).
+This propagates~\eqref{eq:restart} for large \(h\).
+For bounded positive \(h\) use~\eqref{eq:small-energy} as before
+and decrease \(c\). The endpoint contradiction proves the bound.
+\end{proof}
+
+\begin{proof}[Fraction assertion of Theorem~\ref{thm:uniform-target}]
+Use the site colouring of Lemma~\ref{lem:classes}, with at least
+two colours, and add an empty last class. A centralizer on a colour
+splits into single-site centralizers, hence acts scalarly by site
+correctability. Intersecting each block with the colours gives its
+local partition. The empty last class works for every allowed update
+with \(\lambda=1/2\). The minimum in~\eqref{eq:fraction} for
+\(h\ge1\) is bounded below by a positive constant.
+\end{proof}
+
+\subsection{A path losing just two directions}\label{subsec:shares}
+We show sharpness for \(s=r-1\) by constructing codes with
+\(N=2^{r-1}\). First consider any orthonormal alphabet of row states
+\(v_1,\ldots,v_N\), with basis encodings \(v_i^{\otimes L}\).
+For a product over the rows the compressed entries are
+\[
+                  A_{ij}=\prod_{\nu=1}^L
+                              \langle v_i,U_\nu v_j\rangle .
+\]
+Entries exceeding \(2^{-(L-1)/2}\) in modulus form a partial
+permutation. Indeed two distinct entries sharing a row or column
+have product of moduli at most \(2^{-L}\) by the sum of squares
+bound in each factor. Even across a change in one row unitary the
+product is at most \(2^{-(L-1)}\). Thus adjacent partial permutations
+are compatible. If at least \(N-1\) entries stay large at every
+vertex, the unique completions agree across every change.
+For continuous paths the completion is locally constant, since
+each large entry persists nearby. Different endpoint permutations
+therefore force at most \(N-2\) large entries somewhere.
+Keeping these entries gives rank at most \(N-2\) with norm error at
+most \(N2^{-(L-1)/2}\), so two squared singular values are at most
+\(N^2 2^{1-L}\).
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:fraction}]
+Put \(m=r-2\) and take a binary extension field of order
+\(q'\ge m+2\) with distinct nonzero points \(t_1,\ldots,t_{m+1}\).
+A message consists of \(m\) control bits \(x_i\) and one target bit
+\(b\), viewed as field elements. Its row state is the normalized
+uniform superposition of the following \(m+1\) shares:
+\[
+       \left((x_i+t_j a_i)_{i=1}^m,y_j\right)_{j=1}^{m+1},
+       \qquad a\in\mathbb F_{q'}^m,\qquad \sum_j y_j=b .
+\]
+Two evaluations recover the controls and summation recovers \(b\).
+Repeat the row state \(L\) times. This is a CSS code in a binary
+field basis. Use \(Z\) checks for membership in each linear row
+space of allowed strings and equality of the recovered messages
+on adjacent rows. Use \(X\) translations by a basis of each
+zero-message kernel. The translations act transitively on each
+message fibre, giving exactly the stated code. Weights and
+incidences are bounded for fixed \(r\). One share on a fixed
+message is maximally mixed. Its classical marginal is uniform,
+and the remaining shares determine the missing one given the message.
+
+Let \(\lambda_j\) be the interpolation coefficients for evaluation
+at zero in degree at most \(m\). For a bit pattern \(p\) apply on
+each share the reversible addition
+\[
+       y_j\longmapsto y_j+
+                \lambda_j\prod_i(x_i+t_j a_i+1+p_i).
+\]
+The summands use only the stored evaluations. By interpolation the
+total addition is one if \(x=p\) and zero otherwise. Thus each row
+operation transposes just the two messages with \(x=p\).
+Sweeping through all rows gives this exact logical transposition,
+and concatenating the sweeps over all patterns flips \(b\).
+
+To realize the sweeps by single-qubit products, include Hadamards on
+the target field registers in the encoding. The additions become
+diagonal signs. Next encode the bits \(u\) of each share as all
+nonzero binary linear functions of \(u\), retaining the coordinate
+bits. The checks remain CSS since controls and targets originally
+had separate constraints and the added bits are parities.
+Every real function on the share is a constant plus a real linear
+combination of its parity bits, by Fourier expansion. Thus the
+diagonal path changing the negative signs by phases \(e^{i\pi t}\),
+\(0\le t\le1\), is a product of physical single-qubit phases up to
+a scalar. Choose the scalar to realize the path exactly.
+
+Process the shares one at a time, one row at a time. For an inactive
+message \(x\ne p\) the real part of the row overlap is at least
+\((q')^{-m}\) throughout. Indeed on a fixed mask \(a\), completed
+shares have translated the target coset, which is then identical
+or disjoint. The moving share acts before the encoding as
+\[
+           (1+e^{i\pi t})I/2+(1-e^{i\pi t})T/2
+\]
+with \(T\) the corresponding translation. Both coefficients have
+nonnegative real part, and the zero mask gives overlap one since all
+its additions vanish. All other rows fix the inactive messages
+and distinguish them from every other message. Hence \(N-2\)
+singular values stay at least \((q')^{-m}\). Prior full sweeps
+only permute the inputs. Fine single-site subdivision retains
+half this bound.
+
+The logical \(Z\) reading \(b\) is available on every row, so any
+Pauli reversing it must meet every row. A translation by one on
+one target share per row becomes a single parity \(Z\) per row.
+Thus \(h=L-1\) for singleton updates and the indicated \(Z\) is
+a witness. To partition the sites, omit one of the \(r\) colours
+per row, omitting each on at least \(\lfloor L/r\rfloor\) rows.
+Assign the other colours bijectively to the expanded shares.
+Each colour is correctable for large \(L\). Its diagonal reductions
+are message independent by the one-share calculation, and a missed
+row kills cross reductions. Even with one update and
+\(\lfloor h/(3r)\rfloor\) extra sites the last colour misses
+a row, so commutes logically with the witness after compression.
+Each check meets at most two rows. Within these rows partition it
+by original share index, using \(r-1\) pieces. Each is correctable
+by the same argument, since another row is absent. This gives the
+claimed partitions and proves sharpness.
+\end{proof}
+
+The same example shows that the strict fraction in
+Lemma~\ref{lem:local-energy} cannot be increased for \(s=r-1\).
+Apply one fixed transposition on alternating rows. For \(L\ge3\)
+the other \(N-2\) messages pass with certainty, whereas the two
+moved messages violate every adjacent equality check for the
+target bit. Thus \(e(U)\ge (L-1)2/N\) while only a fraction
+\(2/N=2^{1-s}\) is lost. This is a statement about a single vertex.

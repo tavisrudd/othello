@@ -1,0 +1,176 @@
+\section{Equal Pauli filtrations and different survival}\label{sec:cylinders}
+
+\begin{theorem}\label{thm:cylinders}
+For every \(L\ge d\ge3\) there are two CSS codes of the same length
+and distance \(d\), each encoding two qubits, with \(w\le8\) and
+\(\Delta\le5\). Use single-qubit sites and singleton updates.
+Under a logical Pauli identification their filtrations
+\((\mathcal G_j)_j\) coincide. A common target of cost \(L-1\)
+has continuous and finite best-input optima \(f(L)\) on one code.
+On the other code both optima are at least \(2^{-2d}\).
+In fact on the latter code both implementations attain this lower
+bound throughout on an entire fixed two-dimensional input space.
+\end{theorem}
+
+Thus for \(L/d\) unbounded even the exponential scale of best-input
+survival escapes the filtration. The construction sweeps a controlled
+gate twice. The split checks at the moving boundary depend on the
+circumference, whereas the target string runs the length of the cylinder.
+
+\begin{proof}
+Use a square grid of circumference \(d\) and \(L\) rows, open in
+the second direction. Put a qubit on each edge, \(X\) stars at
+all vertices including the boundary, and \(Z\) checks on plaquettes.
+There are \(d(2L-1)\) edges. Stars have rank \(dL-1\) by connectivity,
+and the \(d(L-1)\) plaquettes are independent by peeling horizontal
+rows from the bottom. This gives one logical qubit. Each row of
+horizontal edges gives the same logical \(Z\) by plaquettes.
+Each column of horizontal edges gives the same logical \(X\)
+by stars. A row and a column meet once.
+
+\paragraph{Two ways to encode the same logical operators.}
+Take two such cylinders, apply a Hadamard on every qubit of
+the second and encode each corresponding pair as
+\[
+                  |a,b\rangle\longmapsto |a,b,a\oplus b\rangle .
+\]
+This is part of the code definition. On the triple \(a,b,c\) add
+the check \(Z_aZ_bZ_c\). The two inner \(X\)'s lift to
+\(X_aX_c,X_bX_c\), and the \(Z\)'s to \(Z_a,Z_b\).
+Each original check has weight at most eight after encoding.
+Each of \(a,b\) belongs to at most four original checks and the
+triple check. Qubit \(c\) sees at most two stars, two transformed
+plaquettes and the triple check.
+
+In the original logical coordinates the component weights are
+\[
+                 (Z_1,X_1,Z_2,X_2)\quad\longmapsto\quad
+                 (d,2L,2d,L).
+\]
+Each is attained by the displayed lifts of rows or columns.
+A centralizing Pauli decodes through the triple checks to a Pauli
+on the pair. Before undoing the Hadamard its binary \(X\) coordinates
+are \(x_a,x_b\), with \(x_c=x_a+x_b\). A nonzero such coordinate
+costs at least two occupied qubits. An \(X_1\) component needs
+\(x_a\) on at least \(L\) edges by the disjoint rows, and a \(Z_2\)
+component needs \(x_b\) on at least \(d\) edges by the disjoint
+columns. Similarly the projected \(Z_1,X_2\) masks already require
+\(d,L\) edges respectively. These lower bounds hold in the presence
+of every other component. Thus \(\mathcal G_j\) is exactly the span
+of components of weight at most \(j+1\).
+
+Instead take uncoupled cylinders of sizes \((d,2L)\) and
+\((2d,L)\). They have the same component weights and filtration by
+the disjoint representative argument. The horizontal arrays meet
+Theorem~\ref{thm:array}: with only horizontal edges in use,
+plaquettes force \(X\) masks constant down columns and stars force
+\(Z\) masks constant along rows. Theorems~\ref{thm:array}
+and~\ref{thm:finite} give both optima \(f(L)\) for \(X_2\).
+Pad the coupled code with \(2dL\) individually \(Z\)-fixed qubits
+to match the uncoupled length \(8dL-3d\). This changes no component
+weight or construction.
+
+\paragraph{A controlled gate on a growing set of edges.}
+On the original pair let \(C_B\) apply controlled \(X\) from the
+first to the second copy on edges in \(B\). The full \(C\)
+preserves the joint CSS code by conjugation. Let \(F\) be a column
+\(X\) on the first copy. Sweep from \(I\) to \(C\) through \(C_B\),
+then from \(C\) to \(FCFC=X_2\) through \(FC_BFC\), identifying
+the final physical column with its logical action.
+Process rows from bottom to top, visiting the horizontal edges in
+each row and then its upward edges.
+
+Use the eigenbasis of \(Z_1,X_2\), writing \(z=0,1\) for the
+control bit and \(x=\pm1\) for the target sign. After encoding,
+these observables are products of \(Z_a\)'s and \(Z_b\)'s.
+The controlled gate becomes a diagonal sign on each triple since
+\[
+        i^{a+b-(a\oplus b)}=(-1)^{ab}.
+\]
+Implement it by \(S_a,S_b,S_c^*\) in that order, with
+\(S=\mathrm{diag}(1,i)\), interpolating by
+\(S(t)=\mathrm{diag}(1,e^{it})\), \(0\le t\le\pi/2\).
+Thus the first sweep has diagonal compression in this basis.
+For the second sweep conjugate the moving product by the encoded
+\(F\) and multiply on the right by the completed first sweep.
+All products remain single-qubit products, changing one qubit
+at a time.
+
+\paragraph{A uniform amplitude on the even sector.}
+Write \(K=\ker H_Z\) on one original cylinder and
+\(K_0=\operatorname{rowspan}H_X\). All rows of a word in \(K\)
+have the same horizontal parity by summing plaquettes across each
+strip. The even subspace is \(K_0\) by dimension and the odd
+column representative. At \(z=0\) the control is the uniform
+superposition on \(K_0\). For a completed prefix \(B\) let \(D_B\)
+mask coordinates outside \(B\) to zero. If \(u\in K_0\) and
+\(D_Bu\in K\), then \(D_Bu\in K_0\), since the prefix misses
+the last row or contains the entire bottom row. The induced
+target translation is then a star product. Otherwise it fails
+a plaquette. Thus either sign \(x\) gives amplitude
+\[
+             p_B=\Pr_{u\in K_0}[D_Bu\in K]
+                   =2^{-\operatorname{rank}(H_ZD_B|_{K_0})}
+                   \ge 2^{1-d}.
+\]
+Indeed only split plaquettes contribute. After \(j\) horizontal
+edges in a row at most \(d-j\) below and \(j\) above are split.
+While visiting upward edges only the upper strip can be split.
+If exactly \(d\) plaquettes split, the bottom row is complete and
+the top horizontal edges untouched. The sum of all syndrome bits
+is the sum of the two boundary parities, zero on \(D_BK_0\).
+Thus even then the rank is at most \(d-1\).
+
+During the first phase of a triple or backwards from the next
+completed prefix during the last, the amplitude has modulus at
+least the corresponding \(p_B\cos(t/2)\). Indeed after removing
+a phase the additional term is imaginary, since the completed
+prefix acts by real signs. For the middle phase denote the
+successive completed products by \(D,D'\), for prefixes \(B,B'\).
+With expectations in the same encoded basis state put
+\(R_j=\langle D\,1_{b=j}\rangle\),
+\(T_j=\langle D'\,1_{b=j}\rangle\). Then \(R_0=T_0\).
+Also \(R_1,T_1\ge0\). In fact \(|\langle D Z_b\rangle|\le p_B\):
+undoing the encoding inserts a target \(X\) at the current edge
+\(e\). A contribution requires \(D_Bu+e\in K\), identifying \(e\)
+with its unit vector. This affine system has at most as many
+solutions as the homogeneous one, and each contribution has modulus
+at most one. The same argument applies to \(D'\).
+Since \(D'=(-1)^{ab}D\) on the triples,
+\[
+ \sqrt2\,\Re\big(e^{-i\pi/4}\langle S_a S_b(t)D\rangle\big)
+     =R_0+R_1\cos t+T_1\sin t\ge\min(p_B,p_{B'}).
+\]
+Thus throughout the first sweep every input with \(z=0\) has
+survival at least \(2^{1-2d}\). On the second sweep the full \(C\)
+preserves both sectors and \(F\) exchanges them, giving the same
+bound on \(z=1\). The two sectors always have orthogonal compressed
+images. Fixing the control in logical \(+\) puts half the norm
+squared in each, giving survival at least \(2^{-2d}\) for every
+target state. Taking the phase endpoints gives the singleton
+sequence with the same guarantee.
+\end{proof}
+
+In particular the protected space contains a state with orthogonal
+initial and final codewords. Other directions can disappear completely.
+Just after the bottom horizontal row, every odd control word induces
+a nonzero mask on that row alone and thus violates a target plaquette.
+
+\begin{proposition}\label{prop:mesh}
+For single-qubit sites on any code, write \(S_1(P)\) for the
+singleton optimum. Then \(S_1(P)/2\le S(P)\le S_1(P)\).
+For a fixed input the two suprema coincide.
+\end{proposition}
+\begin{proof}
+Up to phase a single-qubit change lies on a circle
+\(\exp(i\theta R)\) with \(R\) a traceless Hermitian involution.
+For any fixed input density matrix the survival along that circle
+has form \(a+b\cos(2\theta)+c\sin(2\theta)\).
+Its nonempty superlevel sets are connected modulo \(\pi\), so one
+can join the two endpoints without dropping below the smaller
+endpoint value. Restore phases continuously. For best-input survival,
+use the equal mixture of the maximizing inputs at the two ends of
+each step. Its survival bounds best-input survival from below.
+The reverse inequalities follow by subdivision as in the proof of
+Theorem~\ref{thm:uniform-target}.
+\end{proof}

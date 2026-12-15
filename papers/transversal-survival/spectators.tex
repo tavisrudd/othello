@@ -1,0 +1,140 @@
+\section{When the best input also fails}\label{sec:spectators}
+
+A single logical qubit has only two one-dimensional eigenspaces
+for the witness. A large diagonal entry in one of them controls
+both off-diagonal entries at the next vertex. The same reasoning
+works with more logical qubits if their observables are localized.
+
+\begin{theorem}[Localized spectators]\label{thm:spectators}
+Suppose the code encodes \(k\) qubits and a nondegenerate symplectic
+subspace of logical Paulis of dimension \(2k-2\) has representatives
+on a common set \(E\) of at most \(\rho h\) sites. Then
+\[
+                    S_{\mathcal J}(P)\le e^{-ch}
+\]
+if \(h\ge h_0\) or \(d>qw\), with \(\rho,c>0\) and \(h_0\)
+depending only on the local bounds. The same upper bound holds
+for continuous paths with the singleton cost. In particular for
+one logical qubit take \(E=\varnothing\).
+\end{theorem}
+\begin{proof}
+Take \(\rho<1/4\). The indicated space belongs to
+\(\mathcal G_{h-1}\), so in suitable logical coordinates it acts
+on a spectator factor and \(Q=Z\otimes I\) acts on the remaining
+qubit. Every spectator contraction lifts to a contraction on \(E\)
+commuting with \(\Pi\). Indeed Hermitian physical lifts of a
+symplectic basis have the required squares and commutation signs
+on the entire physical space. Thus they represent the spectator
+matrix algebra by a unital star homomorphism, which preserves norms.
+
+Suppose \(h>w\) is large and all compression norms exceed
+\(\alpha=e^{-ch/2}\). Use the \(l\) site colours of the uniform-input
+proof and \(p_*=2^{l-1}\). Assume at the current vertex that
+\[
+       \norm{A(U)_-}\le T,\qquad
+       T=(\alpha/4)^{p_*}/(2p_*).
+\]
+Put \(A=A(U), B=A(W)\) for \(W=U\) or the next vertex. For unit
+spectator vectors \(u,v\) write
+\(A_{uv}=(I\otimes\langle u|)A(I\otimes|v\rangle)\).
+Label the larger diagonal block of \(A\) by 0 and take singular
+vectors \(u,v\) realizing its norm. Thus
+\[
+ A_{uv}=\begin{pmatrix}a&x\\y&b\end{pmatrix},
+ \qquad |a|\ge\alpha-T\ge7\alpha/8.
+\]
+
+\paragraph{Testing one sector.}
+For all unit \(u',v'\), we claim
+\begin{equation}\label{eq:one-sector}
+ |(A_{uv}^* B_{u'v'})_{01}|,\quad
+ |(A_{uv} B_{u'v'}^*)_{01}|\ \le\delta=e^{-\gamma h}
+\end{equation}
+for a fixed \(\gamma>0\) once \(\rho,c\) are sufficiently small.
+Indeed every block operator away from \(E\) compresses to a matrix
+commuting with the spectator algebra by disjointness and with \(Q\)
+by \(w<h\). Thus it is scalar on each sector. Within a test colour,
+outcomes away from \(E\) are independent on a sector by the product
+identity of Section~\ref{sec:targets}. The inputs \(UV|0,v\rangle\)
+and \(U^*V|0,u\rangle\) each pass the code test with probability at
+least \(|a|^2\). Thus on each input the sum of failure probabilities
+away from \(E\) is at most \(C(ch+\log4)\), by taking logarithms
+within each colour. Bounding the other count by \(D|E|\) gives
+\[
+          \mathbb E\,8^H\le8^{D|E|}
+                       \exp((8^C-1)C(ch+\log4)).
+\]
+Here we used convexity over colours as in
+Lemma~\ref{lem:interpolation}, then independence to multiply the
+individual exponential moments.
+
+For the first product in~\eqref{eq:one-sector} take the \(v,v'\)
+element of \(V^*U^*\Pi R W V\), where \(R\) lifts the spectator
+matrix unit \(|u\rangle\langle u'|\). Replace \(\Pi\) by
+\(b_j(H)\) with \(j=\lfloor(h-1-|E|)/w\rfloor\).
+The squared error on the left input is at most \(2^{-j}\mathbb E\,8^H\),
+exponentially small for sufficiently small \(\rho,c\).
+Since \(U,W\) agree off the update up to phases, each term has
+support in that update plus at most \(h-1\) further sites and so
+compresses to an even operator. For the second product use
+\(U^*,W^*\) and lift \(|v\rangle\langle v'|\) instead. This proves
+the claim without testing the other sector.
+
+\paragraph{The two alternatives.}
+If \(|b|<|a|/2\), take \(W=U,u'=u,v'=v\) in~\eqref{eq:one-sector}.
+Then
+\[
+                |\bar a x+\bar y b|,\quad
+                |a\bar y+x\bar b|\le\delta.
+\]
+Using the inequality with the larger off-diagonal entry next to
+\(a\) gives \(\max(|x|,|y|)\le 2\delta/|a|\).
+
+Otherwise the other sector too has an input passing with probability
+at least \(\alpha^2/16\). Since the failures away from \(E\) depend
+only on the sector, \(e(U)\le C(ch+\log16)+D|E|\). Also the smallest
+singular value of \(A_{uv}\) is at least \(|b|-T\ge\alpha/4\).
+We can therefore use the uniform-input descent at this vertex on
+the two-by-two matrix alone. To justify its leaf estimate, fix a
+unit spectator vector \(f\) and sandwich \(A\) between the lifts
+on the code of \(|f\rangle\langle u|\) and \(|v\rangle\langle f|\).
+This gives \(A_{uv}\otimes|f\rangle\langle f|\). Form the children
+of~\eqref{eq:mixed} with both roots equal to this matrix and
+\(R=I,Q\). The spectator projection persists at every step.
+Ignoring the insertions the physical leaves are scalar. Thus
+Lemma~\ref{lem:region} with \(B=\varnothing,\lambda=1/2\)
+applies after decreasing \(\rho,c\) and increasing \(h_0\).
+Taking the \(f,f\) element gives the two-dimensional leaf estimate
+with the same \(\delta\), reducing \(\gamma\) if needed.
+Equations~\eqref{eq:cross}--\eqref{eq:reference} with lower bound
+\(\alpha/4\) and zero bad fraction yield
+\[
+           \max(|x|,|y|)\le 2^l(4/\alpha)^{2p_*-1}\delta .
+\]
+
+Finally~\eqref{eq:one-sector} bounds both off-diagonal entries
+of every \(B_{u'v'}\) by \((\delta+\max(|x|,|y|))/|a|\).
+In both cases this is less than \(T\) for all large \(h\) on
+choosing \(3p_* c/2<\gamma\). Taking suprema gives
+\(\norm{B_-}\le T\). The induction from identity contradicts the
+target. For bounded positive \(h\) with \(d>qw\),
+Lemma~\ref{lem:energy} would give \(e(U)\le Cch\).
+By~\eqref{eq:small-energy}, all squared singular values would then
+be at least \(1-\ell Cch\), contradicting
+Theorem~\ref{thm:uniform-target} after further decreasing \(c\).
+\end{proof}
+
+The distance qualification for bounded \(h\) matters. In the
+two-qubit repetition code with singleton updates the logical flip
+has \(h=1\), yet \(U\otimes\bar U\) fixes the encoded Bell state
+along a path from \(I\) to \(X\otimes X\). The finite supremum is
+one by subdivision.
+
+Consider singleton updates.
+Suppose \(k\ge2\) and \(-\log S_{\mathcal J}(P)/h\to0\) along a
+family in the indicated range of \(h,d\). Eventually every
+\(\mathcal G_j\) with \((2k-1)(j+1)\le\rho h\) has symplectic rank
+at most \(2k-4\). Indeed \(j<h\), so this is a proper subspace.
+Choose a basis from the defining generators. Their union occupies
+at most \((2k-1)(j+1)\) sites. Rank \(2k-2\) would supply the
+nondegenerate subspace of Theorem~\ref{thm:spectators} there.

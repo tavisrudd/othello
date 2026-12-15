@@ -1,0 +1,178 @@
+\section{Prescribed targets at arbitrary distance}\label{sec:targets}
+
+Throughout the next three sections take \(h=t_P>0\).
+Choose a Hermitian logical Pauli \(Q\) commuting with
+\(\mathcal G_{h-1}\) and anticommuting with \(P\), as in the proof of
+Theorem~\ref{thm:target}. Call the two parts
+\[
+                   Y_\pm=(Y\pm QYQ)/2
+\]
+of any logical matrix even and odd. We show that the odd part of
+the compression stays small from one vertex to the next as long as
+enough of the code survives. At the target it has norm one.
+
+\subsection{Two estimates without distance assumptions}
+Use the tests of Section~\ref{sec:tests} with the same constants.
+For any region \(B\) of whole sites write \(L_B\) for the projection
+defined by the stabilizers supported there, and
+\(\mathcal L_B\) for its range on that region.
+The normalized code projector still reduces to \(L_B/\tr L_B\).
+Thus \(p_i(U)\) is the mean failure probability under this input.
+The adjoint and triangle rules of Lemma~\ref{lem:energy} and
+Lemma~\ref{lem:interpolation} use only this definition and remain
+valid. On any code input the probability of failing test \(i\)
+is at most \(\ell p_i(U)\), by bounding
+\(\norm{N_iU_iL_i}^2\) by its squared Hilbert--Schmidt norm.
+Consequently
+\begin{equation}\label{eq:small-energy}
+            \norm{UV-VA(U)}^2\le\ell e(U).
+\end{equation}
+
+For disjoint blocks with no generator meeting two, compression
+preserves products of operators on distinct blocks. Indeed in the
+Pauli expansion each surviving term must centralize the checks on
+each block separately. Those factors preserve the code.
+Thus in any test colour the compressed acceptances
+\(V^*U^*L_iUV\) commute and their product dominates \(A(U)^*A(U)\).
+If the smallest squared singular value exceeds \(e^{-b}\), on every
+joint eigenvector the sum of failure probabilities is at most \(b\),
+by taking logarithms. Normalized trace and summation give
+\begin{equation}\label{eq:all-energy}
+                             e(U)\le C b.
+\end{equation}
+
+We need a version of Lemma~\ref{lem:words} in which the physical
+product may occupy a large region. We also allow insertions for use
+in Section~\ref{sec:spectators}.
+
+\begin{lemma}[Products supported on a region]\label{lem:region}
+Fix \(m\ge2\) and \(\lambda>0\). Suppose each operator supported on
+\(B\) together with at most \(\lfloor\lambda h\rfloor\) additional
+sites compresses to an even matrix. Consider at most \(m\) transversal
+letters with physical product supported on \(B\) and individual
+energies at most \(\epsilon h\). Between, before or after their
+compressions we may insert compressions of contractions commuting with
+\(\Pi\), all supported on a common set \(E\) of at most \(\rho h\)
+sites. For some \(\epsilon,\rho,\gamma>0\) depending only on \(m,\lambda\)
+and the local bounds, the resulting product has odd part of norm at
+most \(e^{-\gamma h}\) for sufficiently large \(h\).
+\end{lemma}
+\begin{proof}
+As in~\eqref{eq:prefix}, move the physical product to the right,
+retaining the projections conjugated by the successive prefixes.
+An insertion moves past its adjacent projection since it commutes
+with \(\Pi\). Conjugation by the prefix preserves its support in \(E\).
+The physical product on the right need not send the code into a
+low-count space. Replace projections from the \emph{left}, testing
+the error on the adjoint of the replaced prefix applied to \(V\).
+
+Use the same \(R\) as in Lemma~\ref{lem:words}. Set
+\(k_j=R^{j-1}\lfloor b h\rfloor\) at the \(j\)-th projection
+from the left, choosing \(b>0\) so that \(w\sum_j k_j\le\lambda h/2\).
+The adjoint prefix has range on code inputs in the space of counts
+at most \(D(|E|+w\sum_{i<j}k_i)\). Even many insertions add only
+\(|E|\) sites to the union. Choose \(\rho\le\lambda/2\) and
+\(\epsilon,\rho>0\) small enough that
+\[
+                 K(D\rho+\ell m^2\epsilon)\le b(\log 2)/8.
+\]
+The interpolation error on that space is at most \(2^{-bh/8}\)
+for large \(h\), by the same geometric sum as before.
+The untouched suffix is contractive. The total error is at most
+\((1+2^{-bh/8})^{m-1}-1\). Every expanded term now acts inside
+\(B\) and at most \(|E|+w\sum_jk_j\le\lambda h\) further sites.
+The odd projection is contractive, giving the assertion.
+\end{proof}
+
+\subsection{Changing just one letter}\label{subsec:mixed}
+Take a list of \(l\) classes of sites. For each class choose a
+collection of Hermitian logical Paulis \(R\) represented off it.
+Use either all logical Paulis or just \(I,Q\). For neighbouring
+vertices \(U,W\), start two words at \(Y=A(U), Z=A(W)\).
+At the next class form all pairs of children
+\begin{equation}\label{eq:mixed}
+                   Y'=YRY^*R,\qquad Z'=ZRY^*R .
+\end{equation}
+The corresponding physical words use the same cleaned representatives.
+At every depth their relative product, mixed times reference adjoint,
+is \(WU^*\), by cancellation. The physical reference loses the current
+class from its support at each step. Thus if the classes cover all
+sites, the mixed leaves are physically supported on the update set.
+Only one letter in each mixed word comes from \(W\).
+
+If the odd part of every mixed child has norm at most \(\delta\),
+then
+\begin{equation}\label{eq:cross}
+                         \norm{Z_- RY_+^*}\le\delta
+\end{equation}
+for each allowed \(R\). Indeed right multiplication by \(R\) in
+the odd part of \(Z'\) bounds the sum
+\(Z_- RY_+^*+Z_+ RY_-^*\), since \(R\) has definite parity.
+Repeat with \(QR\) up to phase and remove \(Q\) on the left to bound
+the difference. Both collections permit this operation.
+
+Here is the common estimate for the reference. Put
+\(p_*=2^{l-1}\), \(0<a<1\) and assume
+\begin{equation}\label{eq:restart}
+                  \norm{A(U)_-}\le a^{p_*}/(2p_*).
+\end{equation}
+Suppose a fraction at most \(\beta\) of the singular values of
+\(A(U)\) are below \(a\). At depth \(j<l\), write \(p=2^j\).
+On a subspace of codimension at most \(p\beta N\), the reference
+word expands norms by a factor at least \(a^p\). Indeed impose the
+good right singular space of each of its \(p\) letters \(A(U)\) or
+\(A(U)^*\) by pulling back through the suffix to its right.
+Replacing these letters by their even parts produces an even word,
+since every inserted Pauli occurs in pairs. The change in norm is
+at most \(p a^{p_*}/(2p_*)\) by telescoping. Hence
+\(\norm{Y_-}\le a^p/2\), so on the same subspace
+\begin{equation}\label{eq:reference}
+                       \norm{Y_+x}\ge(a^p/2)\norm{x}.
+\end{equation}
+
+\begin{proof}[Uniform-input bounds of Theorem~\ref{thm:uniform-target}]
+Colour the sites with \(l=1+D(w-1)\) colours as in
+Lemma~\ref{lem:classes}. Even without distance, \(Q\) can be
+represented off each colour. In fact every centralizer there splits
+into single-site centralizers, which belong logically to
+\(\mathcal G_0\) by coverage. They commute with \(Q\), so the
+symplectic cleaning argument of that lemma applies to \(Q\).
+Use \(I,Q\) in~\eqref{eq:mixed}.
+
+Suppose every singular value at every vertex is greater than
+\(a=e^{-ch/2}\). By~\eqref{eq:all-energy}, \(e(U)\le Cch\).
+For large \(h\), take \(c\) small enough for Lemma~\ref{lem:region}
+with \(m=3\cdot2^l-2\), \(\lambda=1/2\) and \(B\) the update set.
+The support condition follows from the choice of \(Q\).
+The mixed leaves have odd norm at most \(\delta=e^{-\gamma h}\).
+Under~\eqref{eq:restart}, \eqref{eq:reference} with \(\beta=0\)
+bounds the inverse norm of \(Y_+\) by \(2a^{-p}\).
+Use~\eqref{eq:cross} with \(R=I\) and descend. Since the sum of
+the nonleaf lengths along a branch is \(2p_*-1\),
+\[
+              \norm{A(W)_-}\le2^l a^{-(2p_*-1)}\delta.
+\]
+This is below the threshold in~\eqref{eq:restart} for large \(h\)
+if \((3p_*-1)c/2<\gamma\). For the remaining bounded positive
+\(h\), compare each leaf directly with the compression of its
+physical product. Telescoping using~\eqref{eq:small-energy} gives
+\(\delta=m\sqrt{\ell Cch}\), so decreasing \(c\) suffices.
+Thus~\eqref{eq:restart} propagates from identity through any number
+of vertices, impossible at \(P\).
+
+In the lower construction of Theorem~\ref{thm:target} exactly one
+Pauli term survives on each side of each jump. Its compression is
+a scalar times a unitary, giving the same lower bound on every input.
+For \(h=0\) every step can be exact.
+
+Any continuous product path can be approximated at fixed blocklength
+by single-site updates. Indeed the product of the local projective
+unitary groups maps homeomorphically onto the projective product
+subgroup by compactness and uniqueness of factors up to phase.
+On a sufficiently fine mesh, changing one factor at a time keeps
+each intermediate vertex arbitrarily close to the path up to phase.
+A strict lower bound on any ordered singular value throughout the
+path has a positive margin by compactness, hence persists on such a
+sequence. This proves the continuous upper bound and applies also
+to the singular-value bounds below.
+\end{proof}

@@ -6,7 +6,7 @@ Tavis Rudd · December 2026
 
 [Working note (PDF)](transversal_survival.pdf) · [TeX source](transversal_survival.tex)
 
-How much of an encoded state can survive a change of logical action by transversal gates? For qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when every input has exponentially small survival in the code distance. The partition into bounded-size sites is fixed. If we observe only the ends of discrete updates, the controlling distance is the fewest extra sites needed to make an allowed update set an uncorrectable erasure. We prove matching exponential bounds for the best choice of endpoints, independently of the number of updates. For a prescribed logical Pauli, we track which targets can be generated at each distance. The bounds match in exponential scale when the distance needed to generate the target does not exceed the code distance. The proof separates the actions on logical observables by approximating products of rotated code projectors. For single-qubit products on cubical tori we determine exact optima for prescribed logical Paulis along continuous paths and for discrete updates satisfying an alignment condition.
+How much of a quantum code survives a transversal implementation of a logical gate? We prove that every continuous path of products on fixed bounded sites between distinct exact logical actions on a qubit stabilizer LDPC code has a common time of exponentially small survival in the code distance for all inputs. For a prescribed logical Pauli the distance needed to generate it can be much larger. We prove matching exponential bounds at this larger scale when survival is required on every input at every observed step, for arbitrary families of allowed updates. If each site is correctable, a positive fraction of the logical dimensions must be lost together. Yet a fixed encoded qubit can fare exponentially better, even on codes with the same distances for generating every logical Pauli. The proof compares products of rotated code projections that differ in one gate.
 
 ## What survives?
 
@@ -20,9 +20,17 @@ An update changes the gates on a chosen set of sites at once. On a square torus,
 
 For a prescribed logical Pauli, start with the logical Paulis supported by one allowed update. Add one extra site to the budget at a time and close the available operations under products. The first budget that generates the target controls the exponential cost up to the code distance. For aligned arrays the exact answer is within a factor of two of the construction even beyond that distance.
 
+## A prescribed target
+
+If every input must have a good chance of passing at every observation, the full target budget controls the exponential cost even beyond the code distance. If we can choose the input, two codes with identical budgets for every logical Pauli can have exponentially different costs. The distinction persists when one fixed two-dimensional input space has to survive the entire implementation.
+
 ## Proofs
 
 - [Local tests, products of projections and the distance bounds](relations.tex)
+- [Prescribed targets and uniform survival](targets.tex)
+- [How many dimensions are lost together](fractions.tex)
+- [One logical qubit and localized spectator qubits](spectators.tex)
+- [Equal Pauli budgets and different survival probabilities](cylinders.tex)
 - [Exact survival from parallel representatives and applications to cubical tori](arrays.tex)
 - [Discrete optima, finite attainment and the column versus diagonal example](finite.tex)
 
