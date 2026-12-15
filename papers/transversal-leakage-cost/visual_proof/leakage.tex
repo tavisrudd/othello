@@ -1,0 +1,336 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks,pdflang=en]{hyperref}
+\hypersetup{pdftitle={What Does a Peak Limit Cost?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Mean Leakage Costs for Transversal Logical Gates}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/transversal-leakage-cost}{\mono{github.com/tavisrudd/transversal-leakage-cost}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / TRANSVERSAL LEAKAGE}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What does a peak\\limit cost?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Sharp Mean Leakage Costs for\\Transversal Logical Gates\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\fill[blue!8] (1,1) rectangle (11,3.5);
+\draw[axis] (1,1)--(11.7,1) node[right] {$t$};
+\draw[axis] (1,1)--(1,6.5) node[above] {leakage};
+\draw[other] (1,3.5)--(11,3.5) node[right] {mean};
+\draw[solidline,samples=120,domain=0:10] plot ({1+\x},{1+5*sin(18*\x)^2});
+\foreach \x/\t in {1/0,6/{1/2},11/1}{
+\fill[blue] (\x,1) circle(2.4pt) node[below=4pt] {$\t$};}
+\draw[highlight,dashed] (6,1)--(6,6);
+\fill[red] (6,6) circle(3pt) node[above=4pt] {peak};
+\node[left] at (1,6) {$1$};
+\node[left] at (1,3.5) {$1/2$};
+\end{tikzpicture}
+\par\vspace{12pt}
+\captionline{\argumentlabel{exact example}\quad Test one logical basis state in a distance-two code at a uniform random time. It fails with probability one half. Test it at the midpoint and it fails with certainty. The gate ends exactly on the code.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{CHARGES}{How can an exact gate fail a test?}
+{Let a fixed sum of one-site Hamiltonians implement a logical Pauli $Z$ in unit time, up to phase. Test once for escape from the code.}
+\begin{panel}
+\sub{Put the two signs on a grid}{exact example}
+Shift the lowest occupied energy to zero. In units of $\pi$, even charges give the endpoint sign $+$ and odd ones give $-$. Take half spectral width $L=\pi$ and distance $d=2$.
+\begin{fig}
+\draw[axis] (1,1)--(11,1) node[right] {$j$};
+\foreach \x/\j in {2/0,6/1,10/2} \node[below=4pt] at (\x,1) {$\j$};
+\foreach \x in {2,10}{
+\draw[solidline,line width=3pt] (\x,1)--(\x,2.7);
+\fill[blue] (\x,2.7) circle(3pt) node[above=4pt] {$1/2$};}
+\draw[highlight,dashed] (6,1)--(6,4.4);
+\fill[red] (5.9,4.3) rectangle (6.1,4.5);
+\node[above=4pt] at (6,4.4) {$1$};
+\node[blue] at (3.2,2) {even};
+\node[red] at (7.2,2) {odd};
+\end{fig}
+\captionline{Bar heights are probabilities. Both laws have mean charge one. The even law puts equal weight on charges zero and two.}
+\medskip
+The even survival amplitude is $(1+e^{-2\pi it})/2$. At $t=1/2$ the terms cancel. Squaring the modulus and subtracting from one gives the cover curve $\sin^2(\pi t)$. The odd state has zero leakage throughout.
+\end{panel}\hfill
+\begin{panel}
+\sub{Match the moments}{from the paper}
+For a code of distance at least $d$, every operator on fewer than $d$ sites compresses to a scalar. This includes powers of the generator through $r=d-1$. Write $N=\lfloor 2L/\pi\rfloor$.
+\begin{fig}
+\foreach \y/\k in {4.45/0,3.2/1,1.95/2,.7/r}{
+\node[blue] at (3,\y) {$\displaystyle\sum_{j\ \mathrm{even}}\mu_0(j)\,j^{\k}$};
+\node at (6,\y) {$=$};
+\node[red] at (9,\y) {$\displaystyle\sum_{j\ \mathrm{odd}}\mu_1(j)\,j^{\k}$};}
+\node at (6,1.32) {$\vdots$};
+\end{fig}
+\captionline{For large $r$, each row tests one power on charges $0,\ldots,N$. The zeroth row counts all mass. The first two rows suffice at distance two.}
+\medskip
+Section 2 realizes every matching pair. Weight-$j$ bit strings give local marginals polynomial in $j$. Encoded labels on idle sites remove cross terms. A pair exists exactly when $N\ge d$. Integrating within a parity cancels distinct frequencies, giving the worst fixed-input mean
+\[
+ P=\max_{b=0,1}\Big(1-\sum_j\mu_b(j)^2\Big).
+\]
+\end{panel}
+\takeaway{A small mean requires a large atom in each law. The two atoms must occupy different charges.}
+
+\plate{2}{THE CIRCLE}{Which test times survive the fold?}
+{Let $d$ and $L/d$ grow without bound. Use grid spacing $h=2/N$ on $[-1,1]$ and measure leakage in units of $w=rh\sim\pi d/L$.}
+\begin{panel}
+\sub{Wrap the remaining mass}{from the paper}
+For $P=O(w)$, each tail outside its largest atom has mass $O(w)$. A localized polynomial in Section 4 tests the gap between the large atoms. It acts like a sine near them.
+\begin{fig}
+\draw[axis] (.4,4.6)--(11.6,4.6) node[right] {$y$};
+\foreach \x/\l in {1/{-\pi},6/0,11/\pi} \draw (\x,4.5)--(\x,4.7) node[above] {$\l$};
+\foreach \x in {2.6667,7.6667}{
+\fill[red] (\x,4.6) circle(2.8pt);
+\draw[->,red] (\x,4.33)--(5.28,3.46);}
+\draw[solidline] (6,1.85) circle(1.55);
+\fill[red] (5.225,3.192) circle(3pt) node[left=4pt] {$\pi/3$};
+\fill[blue] (7.55,1.85) circle(2pt) node[right] {$0\bmod\pi$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad In the local sine coordinate $y$, the two points differ by $\pi$. Both $|\sin y|$ and all $\cos(2ky)$ agree. Arrows indicate identification only.}
+\medskip
+Divide the tails by $w$, fold modulo $\pi$, add and symmetrize. Let $P_{\max}$ be the worst leakage over inputs and times. Every frequency is tested since $t\in[0,1]$ sweeps a full period of each sector leakage. The polynomial forces a limiting absolute sine integral at least one. Scale down to equality. Averaging the sector means bounds the mass. At frequency $2k$ in the local coordinate the analogous peak test bounds each cosine deficit. The budgets bound the limit superiors of $P/w$ and $P_{\max}/w$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Fill in the missing frequencies}{local argument}
+For an even positive circle measure $\rho$ with $\int|\sin y|\,d\rho=1$, write $m=\int d\rho$, $c_k=\int\cos(2ky)\,d\rho$ and $D_k=m-c_k$ for integers $k\ge1$. Could an intermediate frequency cost more?
+\begin{fig}
+\draw[axis] (.8,1)--(11.3,1) node[right] {$\xi$};
+\draw[other] (1,4)--(11,4);
+\draw[solidline] (1,1)--(3,4)--(5,4)--(7,1)--(9,4)--(11,4);
+\foreach \k/\d in {0/1,1/4,2/4,3/1,4/4,5/4}{
+\fill[blue] (1+2*\k,\d) circle(2.7pt);
+\node[below=4pt] at (1+2*\k,1) {$\the\numexpr2*\k\relax$};}
+\node[above] at (4,4.2) {$\sqrt3$};
+\node[above] at (7,2.65) {lifted deficit};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad The triangle of plate 4 has $D_k=\sqrt3$ except at multiples of three. Join consecutive values at $\xi=2k$. No segment exceeds its higher end.}
+\medskip
+Section 4 removes mass at zero and smooths the measure. Multiplying its periodic density by $(\sin y/y)^2$ gives this linear interpolation in frequency because the factor transforms to a tent. Splitting by the sign of $\sin y$ gives two tails. The paper repairs the sampled moments with $o(w)$ positive mass and controls arbitrarily high frequencies.
+\end{panel}
+\takeaway{Upper budgets $(M,K)$ for scaled mean and peak are attainable exactly when some such measure has $m\le M$ and every $D_k\le K$.}
+\newcommand{\deficits}[1]{%
+\begin{fig}
+\draw[axis] (.9,1)--(11.25,1) node[right] {$k$};
+\draw[other] (.9,{1+1.65*pi/2})--(11,{1+1.65*pi/2});
+\node[left] at (.9,4.3) {$2$};
+\node[left] at (.9,{1+1.65*pi/2}) {$\pi/2$};
+\foreach \k in {1,...,10}{
+\pgfmathsetmacro{\val}{#1}
+\draw[solidline] (.6+\k,1)--(.6+\k,{1+1.65*\val});
+\fill[blue] (.6+\k,{1+1.65*\val}) circle(2.6pt);
+\node[below=5pt] at (.6+\k,1) {$\k$};}
+\end{fig}}
+\plate{3}{TWO OPTIMA}{Can the cheapest mean also buy the lowest peak?}
+{Read the dots as cosine deficits. The sine constraint fixes their weighted average at the dashed line in both pictures.}
+\begin{panel}
+\sub{Spend one unit of mean}{local argument}
+Since $|\sin y|\le1$, the normalization costs at least one unit of mass. To spend exactly one, put it all at $y=\pi/2$. Then $\cos(2ky)=(-1)^k$.
+\deficits{1-(-1)^\k}
+\captionline{Odd frequencies reach two. Even frequencies contribute nothing. The mean-optimal measure forces a peak of at least two.}
+\medskip
+That peak is attainable. In fact $P_{\max}\le2P$ for every design since each same-parity pair of distinct charges contributes a factor $1-\cos(\cdot)\le2$ to leakage. The mean uses the average factor one.
+\[
+ P/w\longrightarrow1\quad\Longrightarrow\quad P_{\max}/w\longrightarrow2 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Make every deficit equal}{local argument}
+Integrate the Fourier series of $|\sin y|$ from Section 4. The weights $2/(4k^2-1)$ telescope to a total of one. Thus $\sum_{k\ge1}2D_k/(4k^2-1)=\pi/2$.
+\deficits{pi/2}
+\captionline{Every weight is positive. To keep the peak at the average, every dot must lie on the line. Uniform mass $d\rho=dy/2$ does exactly this.}
+\medskip
+Remove any mass at zero, which leaves the deficits unchanged. The $c_k$ then average to zero over all positive frequencies by the geometric sum and bounded convergence. Hence $m=\pi/2$. Since the mean never exceeds the peak, the budget criterion forces
+\[
+ P_{\max}/w\longrightarrow\pi/2\quad\Longrightarrow\quad P/w\longrightarrow\pi/2 .
+\]
+\end{panel}
+\takeaway{Minimizing the mean makes the peak $4/\pi$ times its best possible value in the limit.}
+
+\plate{4}{CONTACTS}{Where can a polygon attain the bound?}
+{Write $K_*(M)$ for the least limiting peak at mean budget $M$. Try the two nonzero points of a regular three-point grid.}
+\begin{panel}
+\sub{Count by threes}{exact example}
+Give each marked point mass $1/\sqrt3$. Each supplies half the sine integral, so $M=2/\sqrt3$. The circle angle is $2y$.
+\begin{fig}
+\draw[solidline] (2.8,2.7) circle(2);
+\draw[other] (4.8,2.7)--(1.8,4.432)--(1.8,.968)--cycle;
+\draw[blue,fill=white] (4.8,2.7) circle(3pt) node[right=3pt] {$0$};
+\foreach \y/\l in {4.432/{\pi/3},.968/{2\pi/3}}
+\fill[red] (1.8,\y) circle(3pt) node[left=3pt] {$\l$};
+\draw[axis] (6,1)--(11.5,1) node[right] {$k$};
+\foreach \k/\y in {1/4,2/4,3/1,4/4,5/4,6/1}{
+\draw[solidline] (5.6+.86*\k,1)--(5.6+.86*\k,\y);
+\fill[blue] (5.6+.86*\k,\y) circle(2.6pt);
+\node[below=4pt] at (5.6+.86*\k,1) {$\k$};}
+\node[above] at (7,4.15) {$\sqrt3$};
+\end{fig}
+\captionline{At multiples of three both cosines equal one. Otherwise each equals $-1/2$, so the deficit is $3M/2=\sqrt3$.}
+\medskip
+Could a smaller peak work? Cauchy--Schwarz bounds the squared sine integral by $m\int\sin^2 y\,d\rho=mD_1/2$. Therefore
+\[
+ 2\le MK,\qquad (2/\sqrt3)\sqrt3=2 .
+\]
+The triangle attains the lower bound.
+\end{panel}\hfill
+\begin{panel}
+\sub{Let the number of sides vary}{from the paper}
+Put $a=\pi/2$. For real $q\ge2$, set $K_0(q)=q\tan(a/q)$ and $M_q=(1-1/q)K_0(q)$. Section 5 proves $K_*(M_q)\ge K_0(q)$.
+\begin{fig}
+\draw[axis] (1,1)--(11.25,1) node[right] {$M$};
+\draw[axis] (1,1)--(1,5) node[above] {$K$};
+\draw[other] (1,1.52)--(10.7,1.52);
+\draw[solidline,domain=.001:.5,samples=110,variable=\u] plot ({1+16*((1-\u)*tan(90*\u)/\u-1)},{1+7.5*(tan(90*\u)/\u-1.5)});
+\foreach \q in {2,3,4,5,8}{
+\pgfmathsetmacro{\K}{\q*tan(90/\q)}
+\fill[red] ({1+16*((1-1/\q)*\K-1)},{1+7.5*(\K-1.5)}) circle(2.6pt) node[above right=2pt] {$\q$};}
+\node[left] at (1,4.75) {$2$};
+\node[left] at (1,1.52) {$a$};
+\node[below] at (1,1) {$1$};
+\node[below] at (10.13,1) {$a$};
+\node at (7.6,4.15) {selected integer $q$};
+\end{fig}
+\captionline{The solid curve is the smooth lower bound. Equality holds precisely at integer $q$, with mass $\tan(a/q)$ at every nonzero grid point $j\pi/q$.}
+\medskip
+Between contacts, restrict the measure to an even $n$-point grid, $n\ge4$. Frequencies repeat modulo $n$. Section 5 rounds measures to certify that this finite linear program overestimates $K_*(M)$ by at most $\pi^2/n^2$ throughout $1\le M\le a$.
+\end{panel}
+\takeaway{The real parameter traces a lower bound. Only whole numbers of sides give contact.}
+
+\plate{5}{MAGNIFICATION}{A fourth-order gap remembers the nearest integers}
+{First take the joint limit to obtain the budget curve. Now let real $q$ grow and magnify the excess $K_*(M_q)-K_0(q)$ by $q^4$.}
+\begin{panel}
+\sub{Round a frequency}{local argument}
+Section 6 finds clusters of Fourier mass near $jq$. For each fixed positive integer $j$, their masses tend to one and their mean displacements tend to zero. What variance does the integer grid force?
+\begin{fig}
+\foreach \s/\f in {0/.25,6/.5}{
+\begin{scope}[shift={(\s,0)}]
+\draw[axis] (.45,1.2)--(5.65,1.2);
+\draw[highlight,dashed] (1+4*\f,1.2)--(1+4*\f,4.75);
+\node[above,red] at (1+4*\f,4.75) {$jq$};
+\foreach \x/\v/\l in {1/{1-\f}/n,5/\f/{n+1}}{
+\draw[solidline,line width=2pt] (\x,1.2)--(\x,{1.2+3.5*(\v)});
+\pgfmathsetmacro{\weight}{\v}
+\node[above] at (\x,{1.2+3.5*(\v)}) {$\pgfmathprintnumber{\weight}$};
+\node[below=3pt] at (\x,1.2) {$\l$};}
+\node at (3,.25) {$f=\f$};
+\end{scope}}
+\end{fig}
+\captionline{Write $jq=n+f$ with integer $n$ and $0\le f<1$. The bars show the two weights with this mean on the adjacent integers.}
+\medskip
+For any integer-valued $X$ of mean $jq$, the product $(X-n)(X-n-1)$ is nonnegative. Take expectations to obtain
+\[
+ \mathrm{Var}(X)\ge f(1-f)=V_0(jq).
+\]
+Both illustrated laws attain equality. Can one measure do this for all the clusters at once in the limit?
+\end{panel}\hfill
+\begin{panel}
+\sub{Watch the phase repeat}{from the paper}
+The periodic Tur\'an grid of Ivanov and Ivanov supplies the rational construction. Section 6 proves the simultaneous asymptotic bound and extends it to all phases.
+\begin{fig}
+\draw[axis] (.8,1)--(11.3,1) node[right] {$q$};
+\foreach \j/\style in {1/solidline,2/other}{
+\foreach \l in {1,...,\the\numexpr2*\j\relax}{
+\draw[\style,domain=0:1,samples=35] plot ({1+5*(\l-1+\x)/\j},{1+11*\x*(1-\x)/(\j^4)});}}
+\foreach \x/\l in {1/N,6/{N+1},11/{N+2}} \node[below=4pt] at (\x,1) {$\l$};
+\node[blue] at (3.5,4.22) {$V_0(q)$};
+\node[gold] at (6,3.22) {$V_0(2q)/16$};
+\draw[->,gold] (6,2.93)--(7.17,1.35);
+\end{fig}
+\captionline{The first two summands before the factor $\pi/4$, over two periods starting at an integer $N$. Every term vanishes at integers. At half-integers the first alone contributes $1/4$.}
+\[
+ q^4(K_*(M_q)-K_0(q))
+ =\frac{\pi}{4}\sum_{j\ge1}\frac{V_0(jq)}{j^4}+o(1).
+\]
+Since $a-M_q\sim a/q$ and the lower bound is analytic in this gap, the two phases preclude a fourth Taylor coefficient.
+\end{panel}
+\takeaway{The first three orders agree with the smooth bound. At order four the spacing of the polygons survives.}
+
+\plate{6}{THE MINIMUM MEAN}{What did folding hide?}
+{Return to the physical charge grid with no peak cap. At second order even splitting a small atom between two nodes can change the mean.}
+\begin{panel}
+\sub{Separate the copies of one point}{from the paper}
+Suppose $P/w\to1$. The largest atoms become neighbours near the centre. From the left one at $u$, magnify by $y=r(x-u)$ and divide both tail masses by $w$.
+\begin{fig}
+\draw[axis] (.6,1.1)--(11.4,1.1) node[right] {$y$};
+\foreach \j in {-4,...,3}{
+\pgfmathsetmacro{\xpos}{6+1.25*(\j+.5)}
+\pgfmathsetmacro{\ypos}{1.1+9/(pi*(\j+.5))^2}
+\ifodd\j
+\draw[highlight] (\xpos,1.1)--(\xpos,\ypos);
+\fill[red] (\xpos-.085,\ypos-.085) rectangle (\xpos+.085,\ypos+.085);
+\else
+\draw[solidline] (\xpos,1.1)--(\xpos,\ypos);
+\fill[blue] (\xpos,\ypos) circle(2.5pt);
+\fi}
+\node[below left] at (5.375,1.05) {$-\pi/2$};
+\node[below right] at (6.625,1.05) {$\pi/2$};
+\node[red] at (3.85,4.5) {right tail};
+\node[blue] at (8.2,4.5) {left tail};
+\end{fig}
+\captionline{Eight central limiting masses $1/y_j^2$ at $y_j=\pi(j+1/2)$. Dots belong to the law with the left large atom, squares to the other. All fold to $\pi/2$.}
+\medskip
+Section 7 uses sine and cosine tests to recover the alternating weights. Each tail has limiting mass $1/2$ and sum of squared limiting masses $1/6$. Splitting lowers a square since $(b+c)^2-b^2-c^2=2bc$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the squares}{local argument}
+For a tail of mass $e$, the sector mean is $2e-e^2-\sum_{\rm tail}\mu(j)^2$. For the larger tail of an optimizer Section 7 gives $2e\ge h\kappa_r-w^2/2+o(w^2)$.
+\begin{fig}
+\node at (6,4.9) {savings from $h\kappa_r$, in units of $w^2$};
+\foreach \x/\w/\t/\v/\col in {1/6/{tail mass}/{1/2}/blue,7/3/{large atom}/{1/4}/gold,10/2/{tail squares}/{1/6}/red}{
+\fill[\col!13] (\x,2.2) rectangle (\x+\w,3.45);
+\draw[\col,thick] (\x,2.2) rectangle (\x+\w,3.45);
+\node at (\x+.5*\w,2.825) {$\v$};
+\node[above] at (\x+.5*\w,3.5) {\t};}
+\foreach \x in {1,...,12} \draw[secondary] (\x,1.8)--(\x,1.98);
+\node at (6.5,.87) {$6/12+3/12+2/12=11/12$};
+\end{fig}
+\captionline{The first term comes from balancing the atoms. Squaring $e\sim w/2$ supplies the next. Concentrating each limiting mass on one node gives the last.}
+\medskip
+Here $\kappa_r$ is the minimum over $u\in[-1,1]$ of the largest $|p'(u)|$ for real polynomials of degree at most $r$ bounded by one on that interval. Sections 7--8 attain all three terms. On very fine grids replacing $\kappa_r$ by $r$ can swamp the correction.
+\end{panel}
+\takeaway{In the joint limit the least mean is $h\kappa_r-11w^2/12+o(w^2)$, whatever the relative growth rates of $d$ and $L/d$.}
+\end{document}

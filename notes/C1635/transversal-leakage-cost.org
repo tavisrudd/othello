@@ -1,0 +1,31 @@
+#+title: transversal-leakage-cost · visual companion
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a277fa-f27d-7420-98ec-bbf9b337e5ec
+:ADDED: [2026-12-14 Mon 21:34]
+:END:
+- [X] Source f050013e1 in papers/transversal-leakage-cost, main.pdf, standalone 9b049654ec87e3e45110993d22d1fe63818ee72a. Public GitHub title and HTTP 200 verified at https://github.com/tavisrudd/transversal-leakage-cost, matching local origin.
+- [X] C1635 author request extends [[file:../C1632/brief.org][approved mathematical scope]] to a guide. Carry forward the audience, three literature calibrations and manuscript review there. No new research or change in manuscript, protected text or claims. Quantum information readers deciding whether a peak cap rules out the best mean should remember the Fourier deficits. Approximation theorists need the encoded-label converse. Retain fixed generators and variable codes, including idle sites.
+- [X] Cover and plates 1–6 below explain the whole preprint. Leave detailed sampling estimates and the finite algorithm in the paper. The guide takes no finite convergence rate from a limiting certificate.
+* Plan
+:PROPERTIES:
+:ID: org:01a277fa-f27d-7420-98ec-bbf8c3588cc7
+:ADDED: [2026-12-14 Mon 21:34]
+:END:
+- Cover and 1. From distance two at N=2 to a failing halfway test via two equal amplitudes. Charge parity and matching moments explain the general model. How do tails pay for adjacent energies? thm:laws, eq:collision, prop:small.
+- 2. Fold the tails to see the trigonometric tests. Lift a triangle example by sinc squared to see why frequencies between knots cost no more. Import moment repair and control at infinity from sec:circle. What are the cheapest measures?
+- 3. Compare the same frequencies for point and uniform laws. Apply eq:sine and thm:budgets. What happens in between?
+- 4. Match triangle weights and its deficits to thm:polygon. Compare integer contacts to the real bound and use prop:cert. How large are the gaps?
+- 5. Compare nearest integers and the first phases of the magnified gap. Import joint attainability, grid attribution and thm:osc. What was lost before folding?
+- 6. Unfold alternating masses and split a node. Keep collision squares and add three terms for thm:mean. Use lem:tails, eq:lowersecond, secs. 7–8.
+* Review and disposition
+:PROPERTIES:
+:ID: org:01a277fe-a6e0-77b9-bcd0-e66aff2453a9
+:ADDED: [2026-12-14 Mon 21:38]
+:END:
+- [X] SHA-256 d9404e878268f20636fee9fa18d23d12387b35188aa75c54291e8f78c28682b2 for visual_proof/leakage.pdf. The author-approved preprint has its own cold review in C1632. The guide alone is a presentation addition, so the manuscript revision and growth diagnostics do not apply.
+- [X] Reread the proof route against the introduction and the labels above. Made the peak and limit superior explicit, separated diagram labels and corrected the rendering of both pairs of probabilities on plate 5. Rechecked the independent limits, triangle weights, fourth-order phase and coefficient sum.
+- [X] Checked every rendered page in colour and grayscale, all seven PDF links, English metadata, numbering, cover and twelve labelled panels (check_labels.py), relative README links and order (visual_accordion.py). Ran make guide-update guide-check check with the paper's pinned Nix tools. Both guide and paper replayed byte for byte. No changes to manuscript or mandatory blocks.
+- [ ] Independent reading, Firefox, disclosure comparison, catalogue and local mirror validation are recorded separately by C1635's coordinator.

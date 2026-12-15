@@ -4,9 +4,58 @@
 
 Tavis Rudd · December 2026
 
-[Preprint (PDF)](main.pdf) · [TeX source](main.tex)
+[Preprint (PDF)](main.pdf) · [TeX source](main.tex) · [Visual guide (PDF)](visual_proof/leakage.pdf)
 
 A fixed sum of one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How small can the mean leakage be under a bound on its peak? We optimize over codes of distance at least $d$ and generators of half spectral width at most $L$. As $d$ and $L/d$ tend to infinity, the minimum worst-input mean is asymptotic to $\pi d/L$. Achieving it forces a peak twice as large. Minimizing the peak instead makes both costs asymptotic to $\pi^2d/(2L)$. We prove that the full limiting tradeoff is a linear optimization problem for measures on a circle. Its boundary touches a smooth lower bound at every regular polygon and has a periodic fourth-order correction near the minimum peak. We also determine the second term of the minimum mean uniformly over the relative growth rates.
+
+## Visual companion
+
+Why does a test at the worst time cost more than a test at a random time?
+The [six-plate guide](visual_proof/leakage.pdf) starts with a distance-two code,
+follows the two optimal measures around the circle and magnifies the gap
+between polygon contacts on the limiting budget curve. The last plate returns
+to the charge grid to recover the second term of the minimum mean.
+
+[![Cover. A distance-two code has mean leakage one half and peak one for a particular logical state.](visual_proof/pages/page-1.png)](visual_proof/leakage.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. Equal masses at charges zero and two match the first moment of charge one but cancel at the midpoint of the gate.](visual_proof/pages/page-2.png)](visual_proof/leakage.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. Folding the tails modulo pi preserves cosine tests and the squared sinc lift interpolates their deficits linearly.](visual_proof/pages/page-3.png)](visual_proof/leakage.pdf)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. The minimum mean forces alternating deficits two and zero while the minimum peak requires a constant pi over two in the joint limit.](visual_proof/pages/page-4.png)](visual_proof/leakage.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. Two nonzero triangle weights attain the product bound and the limiting budget curve meets its smooth lower bound at integer polygons.](visual_proof/pages/page-5.png)](visual_proof/leakage.pdf)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. Rounding a frequency to its two neighbours gives a variance whose phase survives fourth-order magnification after the joint limit.](visual_proof/pages/page-6.png)](visual_proof/leakage.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. Unfolding the alternating tails restores the collision squares and yields a correction of minus eleven twelfths times the squared leakage scale.](visual_proof/pages/page-7.png)](visual_proof/leakage.pdf)
+
+</details>
 
 ## What the test time costs
 
@@ -28,6 +77,9 @@ A gate can act exactly on the code at the end while leaving the code almost enti
 ## Build
 
 With Nix flakes enabled, run `make check` to rebuild and compare the PDF byte for byte.
+
+Run `make guide-update` to regenerate the guide and its page images.
+Run `make guide-check` to rebuild them in isolation and compare the PDF and all PNGs byte for byte.
 
 ## AI assistance
 
