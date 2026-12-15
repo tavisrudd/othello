@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1642
 :LANE:     complete-ports
-:TODO_STATE: NEXT
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private research plan requested by Tavis after C1638. Generalize the two recovery papers to composition under shared resource limits.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -18,6 +18,13 @@
 - Card state TODO → NEXT [2026-12-15 Tue 10:14]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state NEXT → STARTED [2026-12-15 Tue 11:32]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+- Card state STARTED → DONE [2026-12-15 Tue 11:57]
+  Note: Synthesis complete: exact k-edit summary with tight size, exact ordered-list count, restricted-test quotient. Two cold reads passed after repairs. Static cases and hardness core known. No priority claim. See notes/C1642/report.org.
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 #+title: C1642 — Determine the smallest reusable summaries for finite resource allocation
 #+date: 2026-12-15
@@ -45,10 +52,15 @@ invariant, separating tests and size bounds for a specified class or a
 documented obstruction. Audit priority before any novelty verdict.
 No manuscript, implementation, release or external correspondence.
 
-* TODO Determine the smallest reusable summaries for finite resource allocation
+* DONE Determine the smallest reusable summaries for finite resource allocation
 :PROPERTIES:
 :ID: org:01a27a94-0c59-7283-97ef-232a3109997d
 :ADDED: [2026-12-15 Tue 09:40]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 11:57] \\
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
 :END:
 
 Collect the comparison from [[file:../C1644/index.org][C1644]], the static and dynamic results
@@ -58,3 +70,16 @@ strongest statement against its examples and the nearest earlier
 theorem. Record a proof, precise obstruction or unresolved hypothesis
 for each branch. Recommend further work only where a specific claim
 survives. Keep the private handoff independent of any package release.
+
+* Result
+:PROPERTIES:
+:ID: org:01a27b10-f15f-74a5-84e9-a75699292179
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+Synthesis, theorem matrix and recommendation: [[file:report.org][report.org]]. Evidence:
+[[file:cold-read.org][first cold read]], [[file:cold-read-synthesis.org][second cold read]], [[file:prior-work.org][prior work]], [[file:check_strengthenings.py][finite control]].
+
+Gate met. The explicit invariant is the k-edit summary on a capacity grid, with
+tight size bounds and separating edits. The second result is the exact number of
+ordered test lists. Static special cases and the hardness core are known. No
+priority is claimed and no manuscript is opened.

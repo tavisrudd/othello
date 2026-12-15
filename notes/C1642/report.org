@@ -6,13 +6,57 @@
 :ID: org:01a27b01-0484-7767-9d17-92b2afc28349
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
-Draft. The theorem matrix waits for the cold proof read and the prior-work check.
-Read with the corrected [[file:../C1645/report.org][C1645]], [[file:../C1646/report.org][C1646]] and [[file:../C1647/report.org][C1647]]. The four statements below were
-proposed in an Astra review pass on 2026-12-15. The proofs here were written
-independently from its short summary. No priority is claimed.
+Final synthesis, private. Read with [[file:../C1645/report.org][C1645]], [[file:../C1646/report.org][C1646]] and [[file:../C1647/report.org][C1647]].
+Independent cold reads: [[file:cold-read.org][C1645 to C1647]] and [[file:cold-read-synthesis.org][this report]]. Every proof stands after
+the stated repairs, which are applied. [[file:prior-work.org][Prior work]] was searched within recorded
+limits. No priority is claimed. Statements A to D were proposed in an Astra
+review pass on 2026-12-15, with proofs written here from its short summary.
 
-Proposed spine: how the permitted future edits change both the information an
-exact summary must keep and the difficulty of choosing tests that identify it.
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27b10-f14f-71ca-a817-6f0ef182970f
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+Lead with storage and order. Hardness is supporting material.
+
+1. *Main result.* The exact summary that survives k further named edits on a
+   capacity grid, with its tight size (C1647 Theorem 5, Theorems A and F).
+   It runs from present answers at k = 0 to the full source at k = N - 1.
+2. *Second result.* With two resources a fixed order of tests can lose
+   information, and floor((s+1)/2) + 1 lists are exactly enough for binary
+   components (C1645 Theorems 4 and 5).
+3. *Support.* Theorem B, the minimum-test theorem, and Theorems D and E.
+
+Before any manuscript decision, open the shallow-cutting and k-level literature
+for item 1 and complete the forward-citation search for item 2. A manuscript needs a
+new card and the author's approval. The most useful new theorem would be a lower
+bound relating memory to source access between refreshes.
+
+For an implementation: keep profile counts for profile edits without labels;
+keep the k-edit summary when refresh is guaranteed within k named edits;
+otherwise keep the labelled source with an index, or charge for reading it. None
+of this predicts machine time.
+
+* Theorem matrix
+:PROPERTIES:
+:ID: org:01a27b10-f14f-71ca-a817-6f0dc693b7ec
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+| Observer and tests               | Edits              | Exact invariant                | Size                      | Update                       | Where               |
+|----------------------------------+--------------------+--------------------------------+---------------------------+------------------------------+---------------------|
+| all budgets, freely chosen jobs  | none               | score table                    | 2r + O(log r), binary     | not resumable                | C1647 Prop. 2       |
+| same, fixed rewards              | none               | union of threshold sets        | log2 of the class count   | not resumable                | C1645 Thms 2, 7     |
+| prefixes of fixed lists          | none               | same, if enough lists          | lists: floor((s+1)/2) + 1 | not applicable               | C1645 Thm 5         |
+| all budgets, one option per cell | k named            | kept cells and scores          | R^2 log(1+S sqrt(k+1)/R)  | self-updating, allowance k-1 | Thm A, C1647 Cor. 6 |
+| any OR tests                     | k named            | union of sets W \ D            | log2 of the class count   | not studied                  | Thm B               |
+| full capacity only               | unlimited named    | labelled source                | r^2 + 2r, binary          | O(log r) with an index       | C1647 Thm 3         |
+| best score, one family           | profile moves      | profile counts                 | log2 C(n+q-1, q-1)        | O(1) for few scores          | C1646 Thm 5         |
+| best score, jointly legal only   | profile menu moves | none: not transitive           | not applicable            | not applicable               | C1646 Prop. 6       |
+| scheduled past reads             | any                | past answers and current class | up to T - 1 extra bits    | append                       | C1646               |
+
+Separating examples: scores (2,1) against (1,2) and then withdraw the first, for names
+against counts; scores (2,1) against (2,0), for an invisible local change; either
+route against each single route, for fixed order.
 
 * A. Variable scores
 :PROPERTIES:
@@ -95,8 +139,12 @@ equivalent to the union of all such sets contained in that complement, and
 every union occurs. All subsets are distinguished exactly when every singleton
 {a} is one of the sets, since a singleton is a union only of itself. ∎
 
-With scores, use pairs (a,t) and threshold regions as in C1645, Theorem 7, and
-delete at most k whole label columns. The same proof applies. For k = 0 and the
+With scores, suppose each label carries an independently assignable score, and
+assigning 0 removes its column from later questions. Use pairs (a,t) and threshold regions as in C1645, Theorem 7, and
+delete at most k whole label columns. The same proof applies to this label model.
+It does not make the monotone tables of C1645 editable by cell. The horizon is
+the least k at which every single-column segment {(a,t') : t' ≥ t}, for observed
+(a,t), is a threshold set with at most k columns removed. For k = 0 and the
 tests there, this is the class count of C1645. For reads at every grid cell the
 region of b is everything below it, and the horizon is the N - 1 of C1647.
 
@@ -107,8 +155,9 @@ region of b is everything below it, and the horizon is the N - 1 of C1647.
 :END:
 The exact separating length for named edits with free skips has a finite
 formulation: choose which source wins, a budget, a winning allocation P and its
-final scores, pay for the edits inside P, then withdraw a minimum set of options
-outside P that meets every allocation of the other source reaching the same total.
+final scores, pay for the edits inside P (a restoration and a score assignment count
+separately), then withdraw a minimum set of options
+outside P that meets every allocation of the other source reaching at least the winning total.
 Allocations inside P must fall short by themselves.
 
 Minimizing over final scores is necessary. It is not enough to expose P and
@@ -138,7 +187,7 @@ some i in A_j. The region of test j is the set of nonzero cells below its
 elements. For k ≥ N - 1, Theorem B says that a family distinguishes exactly the subsets
 of the union of its regions. A subfamily preserves all distinctions exactly
 when its union is unchanged, which is when its sets cover 1..n. The box has
-polynomial size. ∎
+polynomial size. It is enough that k be at least the largest region size minus one. ∎
 
 For k = 0, C1645 Theorem 7 gives the minimum from irreducible sets, in polynomial
 time for an explicit family with readable regions and bounded H. The proof uses
@@ -156,20 +205,22 @@ listed tests that preserves every distinction through k edits is NP-hard. This
 holds with two resources and one menu of k + 2 unit-reward options per test.
 
 Proof. Put q = k + 2. Given a graph on 1..n, let the available labels be options
-at the incomparable cells a_i of Theorem D, and only those. For every q-clique,
+at the incomparable cells a_i of Theorem D, and only those. First reject
+graphs having an edge in no q-clique. For every q-clique,
 take the one-menu test whose region is that clique, as in Theorem D. Up to k
 deletions leave every subset of a clique of size at least 2. The two-element sets
 are the edges covered by cliques. They are irreducible, since no one-element set
 arises, and every larger generator is a union of them. By Theorem B a
 subfamily preserves all distinctions exactly when its cliques cover the same
-edges. If every edge lies in a q-clique, a cover by |E| / C(q,2) cliques exists
+edges. A cover by |E| / C(q,2) cliques exists
 exactly when the edges can be partitioned into q-cliques. That problem is
 NP-complete for every q ≥ 3 (Holyer 1981, confirmed from its abstract). ∎
 
 At k = 0 the minimum for binary tests is the number of irreducible regions, which
 is easy to find. So the change happens at the first edit. In general the
 problem is to cover the irreducible sets W \ D by the tests producing them. For fixed k there are
-polynomially many, so greedy selection is within a logarithmic factor. The
+polynomially many, so greedy selection is within a logarithmic factor. This remark is
+for OR tests. With several score units each test yields a chain of shifted sets. The
 reduction in Theorem D preserves the optimum, so large k inherits the known
 logarithmic inapproximability of set cover. Permitted tests are single menus
 here. Free combination of menus remains open.
@@ -179,7 +230,7 @@ here. Free combination of menus remains open.
 :ID: org:01a27b05-ecb7-74bf-9149-160d48f61bdb
 :ADDED: [2026-12-15 Tue 11:45]
 :END:
-*Theorem F.* With d ≥ 2 equal capacities r and d fixed, C1647 Theorem 5 and
+*Theorem F.* With d ≥ 2 equal capacities r, d fixed, N = R^d - 1 and 0 ≤ k ≤ N - 1, C1647 Theorem 5 and
 Theorem A become
 
 : Θ( R^(d-1) (k+1)^(1/d) )   and   Θ( R^d log(1 + S (k+1)^(1/d) / R) ).
@@ -190,7 +241,7 @@ predecessors in its band, and some band has Ω(R^(d-1) h) cells. For the upper
 bound take blocks of side t = ceil((k+1)^(1/d)). A grid of side n has
 O((n/t)^(d-1)) block diagonals when n ≥ t, each with at most t^d + k occupied
 squares. This gives O(n^(d-1) t), also valid for n < t, and the sum over dyadic n
-is geometric because d ≥ 2. The quotient proof uses only the partial order, and
+is geometric because d ≥ 2. Constants depend on d. The quotient proof uses only the partial order, and
 the bucket argument uses R/(k+1)^(1/d) buckets. ∎
 
 So each extra unit of protection costs less as resources are added, relative
@@ -244,7 +295,20 @@ Domains are in its output. It does not test lower bounds on lists, space orders
 or the C1645 menu reduction. The example in C was checked by a separate
 exhaustive run that is not kept.
 
+* Closeout and mystery ledger
+:PROPERTIES:
+:ID: org:01a27b10-f14f-71ca-a817-6f0c15a12d85
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+- *Settled:* why the static half looks familiar. It is Boolean row-space theory
+  and MacMahon counting. The edit half replaces each test by its deletions.
+- *Settled:* the exponent 1/d for d resources is the depth of a band whose cells
+  each have about k predecessors.
+- *Settled:* hardness at the first edit comes from a known covering problem.
+- *Open:* the items below. None is needed for this card's gate.
+
 * Open
+- Exact separating lengths for several families in closed form (section C).
 :PROPERTIES:
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]

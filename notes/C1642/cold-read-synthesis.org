@@ -1,0 +1,216 @@
+#+title: Cold read of the C1642 synthesis: Theorems A, B, D, E, F, Corollary A' and section C
+#+date: 2026-12-15
+
+* Versions judged
+
+| File                                | Commit    | SHA-256 (first 16 hex) |
+|-------------------------------------+-----------+------------------------|
+| notes/C1642/report.org              | 9793f0edc | 101541f365666923       |
+| notes/C1642/check_strengthenings.py | 8deb1660c | 42c1368c5a0f611e       |
+
+The report was first read at b1ddf1f46. The later commit changed only the
+prior-work table and the open list, which are outside this read. Sections A
+to F are identical in both. notes/C1642/prior-work.org was not read. No
+existing file was edited.
+
+* Summary and contribution
+
+The synthesis extends the three source notes in five directions.
+
+- Theorem A replaces availability bits by editable scores in 0..S and gives
+  the exact quotient through k edits together with the order of the space.
+- Theorem B replaces grid reads by an arbitrary family of OR tests on regions
+  and identifies the classes through k edits as unions of regions with up to
+  k labels removed.
+- Section C gives a finite formulation of the shortest separating length for
+  several families and an example showing that scores must be optimized.
+- Theorems D and E show that choosing a smallest subfamily of tests is
+  NP-hard, for large k by set cover and for every fixed k ≥ 1 by covering
+  edges with cliques.
+- Theorem F carries the space orders to d ≥ 2 resources.
+
+* Significance and scope
+
+Theorem B is the organizing statement: A's quotient, D and E all follow from
+it or from the same argument. Theorems A and F are order-of-magnitude
+results with unoptimized constants. Theorems D and E concern explicitly
+listed, nonhereditary test families, and the report says so. Theorem E uses
+a component whose options sit only on an antichain, which is a legitimate
+instance but not the full grid catalogue of C1647. None of the statements
+depends on the items left open in the source notes.
+
+* Correctness verdicts
+
+Every proof was re-derived by hand before the script was consulted.
+
+| Statement                   | Verdict | Note                                                                                              |
+|-----------------------------+---------+---------------------------------------------------------------------------------------------------|
+| Theorem A, quotient         | correct | Both directions. Assignments of score 0 alone already separate.                                   |
+| Theorem A, lower bound      | correct | Both cases, including S < 2L. Constants checked at the case boundary.                             |
+| Theorem A, upper bound      | correct | Including the bucket decoding step.                                                               |
+| Theorem A, end checks       | correct |                                                                                                   |
+| Corollary A'                | correct |                                                                                                   |
+| Theorem B, class count      | correct |                                                                                                   |
+| Theorem B, horizon          | correct |                                                                                                   |
+| Theorem B, scores           | correct | Two assumptions are implicit. See minor comment 1.                                                |
+| Theorem B, grid horizon     | correct | The region of the top cell has N labels.                                                          |
+| Section C, formulation      | correct | Under the reading in minor comment 4. Matches raw shortest lengths on small domains.              |
+| Section C, example          | correct | Availability edits need q, one score raise needs one.                                             |
+| Theorem D                   | correct |                                                                                                   |
+| Theorem D, k = 0 remark     | correct |                                                                                                   |
+| Theorem E                   | correct | See the step-by-step check below.                                                                 |
+| Theorem E, k = 0 remark     | correct |                                                                                                   |
+| Theorem E, approximation    | correct | For OR tests on regions. See minor comment 3.                                                     |
+| Theorem F, binary           | correct | Including n < t and sides that are not multiples of t.                                            |
+| Theorem F, scores           | correct |                                                                                                   |
+| Open item, M² times probes  | correct | R² k times R²/(wk).                                                                               |
+
+No statement was found wrong and none needs a mathematical repair.
+
+** Theorem E, step by step
+
+1. *Region gadget with the restricted label set.* The component has options
+   only at the antichain cells a_i. Its table is V(x) = 1 exactly when some
+   available a_i ≤ x. The menu of a clique C has options of load B − a_c and
+   reward 1, so g(B − x) = 1 exactly when x ≤ a_c for some c in C.
+2. *Exactly the OR, nothing else.* The reading is 2 exactly when some x has
+   a_i ≤ x ≤ a_c with i available and c in C. The cells are incomparable, so
+   this forces i = c. Otherwise the reading is 1. The test returns one
+   number, so nothing else is observed. Without the label restriction the
+   region would be the whole down-set, and the deletion count would change.
+3. *Generators.* With q = k + 2, the sets C \ D with |D| ≤ k are all subsets
+   of C of size at least 2.
+4. *Irreducibility.* No one-element generator exists, so every two-element
+   generator is irreducible. Every larger generator is the union of its
+   pairs. The union-closed family is generated by the covered edges.
+5. *Use of Theorem B.* A subfamily yields a subfamily of unions. The two
+   coincide exactly when every covered edge is a generator of the subfamily,
+   that is, lies in a chosen clique. An uncovered edge cannot be recovered
+   as a union, since no generator is a proper nonempty subset of it.
+6. *Partition to cover.* If every edge lies in a q-clique, a cover has at
+   least |E|/C(q,2) cliques, with equality exactly for a partition. A graph
+   with an edge in no q-clique is rejected at once. The number of q-cliques
+   is polynomial for fixed q, so the test list is explicit.
+7. *Holyer.* The cited statement, NP-completeness of edge partition into
+   K_q for each fixed q ≥ 3, agrees with my recollection of the paper. I did
+   not open the source.
+
+** Theorem A, the delicate steps
+
+- *Bucket decoding.* For a kept cell a and a bucket floor t, with F the kept
+  cells of score at least t: if s(a) ≥ t and a is not in H_k(F), then a has
+  more than k members of F below it, and the first k + 1 in a linear
+  extension lie in H_k(F). If s(a) < t, the members of F below a all score
+  more than s(a), so there are at most k because a is kept. The rule
+  therefore decides membership of a in F for every floor, and the largest
+  such floor names the bucket. The kept bit is needed for the second half.
+- *S < 2L.* The chosen bands hold at least N min(S,L)/L cells. With S below
+  2L the target is of order R² min(1, S/L), so the bound matches for both
+  S ≤ L and L ≤ S < 2L.
+- *S ≥ 2L.* The intervals fit since L floor(S/L) ≤ S, and floor(S/L) ≥ 2
+  keeps the logarithm positive.
+- *Rounding.* L lies between R/sqrt(k+1) and 5R/sqrt(k+1) because
+  sqrt(k+1) < R on the whole range. The two bounds split cases at different
+  thresholds. That is harmless, since each is compared with the same formula.
+- *Upper bound, large S.* S exceeds R/sqrt(k+1), so S is at least the number
+  of buckets and the argument of the logarithm exceeds 1, which absorbs the
+  N kept bits and the O(R²) bits of the bucket sets.
+
+** Theorem F
+
+The per-diagonal count holds in every dimension: on a diagonal of blocks,
+every cube of a lower block is strictly smaller in all indices than every
+cube of the highest occupied block. A grid of side n has at most
+d ceil(n/t)^(d-1) block diagonals. For n < t there is one truncated block
+and n^d ≤ n^(d-1) t. The dyadic sum of n^(d-1) t is geometric exactly when
+d ≥ 2. For d = 1 the true order is (k+1) log(R/(k+1)), so the restriction
+is needed.
+
+* Major comments
+
+None.
+
+* Minor comments
+
+1. Theorem B with scores. Say that labels carry independently assignable
+   scores, and that assigning 0 to a label removes its column from every
+   later question. Both hold in the grid model. The monotone tables of
+   C1645 Theorem 7 are not themselves label-editable, so the sentence "the
+   same proof applies" refers to the label model, not to that theorem's
+   state space. The horizon for scores is not stated. It is the least k for
+   which every single column segment {(a,t') : t' ≥ t} equals some threshold
+   set with at most k columns removed.
+2. Theorem E. State the two preliminaries of the reduction: graphs with an
+   edge in no q-clique are rejected first, and the instance uses a component
+   with options on the antichain only.
+3. Approximation remark. "In general" covers OR tests on regions. With
+   scores a test produces a chain of shifted sets, and the covering problem
+   should be restated before the greedy bound is claimed there.
+4. Section C. "Pay for the edits inside P" can cost two edits on one option,
+   a restoration and a score assignment. "Reaching the same total" means at
+   least the winner's total. With these readings the formulation is exact.
+5. Theorem F. State N = R^d − 1 and the range 0 ≤ k ≤ N − 1, and that the
+   constants depend on d through the 2^d child bits and the d ceil(n/t)^(d-1)
+   diagonals.
+6. Theorem D needs only k at least the largest region size minus one. The
+   stated k ≥ N − 1 is sufficient.
+
+* Where the script tests less than the statements
+
+notes/C1642/check_strengthenings.py ran clean.
+
+- Theorem A: quotient only, on two small boxes. No bucket decoding, no
+  bounds.
+- Theorem B: binary regions only. The score extension is not tested.
+- Theorem D: the region of one menu. Preservation and set cover are not
+  tested.
+- Theorem E: random families of q-subsets as abstract regions. It does not
+  use the menu model, the restricted labels, all cliques of a graph, or the
+  partition step.
+- Theorem F and section C: not scripted. The report says the section C run
+  was not kept.
+
+* Independent computation
+
+Scripts are in /tmp/claude-1000/s/446225080078/scratchpad/coldread/
+(syn.py and secC.py). All assertions passed.
+
+- *Theorem A quotient.* Raw refinement equals kept data at every k, with all
+  score assignments and with zero assignments alone, on boxes (1,1) with
+  S = 3, (1,2) with S = 2, (2,1) with S = 3, (2,2) with S = 2 and the
+  three-resource box (1,1,1) with S = 2.
+- *Theorem A bucket decoding.* The rule, at every floor and every k, on every
+  source of those boxes and on (2,2) and (1,1,1) with S = 3. Also the
+  identity "kept score = largest level whose H_k contains the cell".
+- *Theorem A lower bound.* Both constructions keep every present cell for
+  r = 3, 5, 8, a spread of k, and S on both sides of L and 2L.
+- *Theorem B with scores.* Raw classes equal unions of threshold sets minus
+  up to k columns, on random tests with three or four labels and scores up
+  to 3.
+- *Theorem E.* Through the actual menu readings on the antichain: readings
+  equal 1 + OR, class-preserving subfamilies are exactly the clique edge
+  covers, and the optimum equals |E|/C(q,2) exactly for partitions. Random
+  graphs on five and six vertices for q = 3 and six vertices for q = 4.
+- *Theorem D.* Through the menu readings with all grid labels on B = (2,2)
+  and k = N − 1: class-preserving subfamilies are exactly the set covers.
+- *Theorem F.* The per-diagonal bound t^d + k and the level count on random
+  sets for d = 2, 3, 4, with sides below and above t. Band predecessor
+  counts for d = 3.
+- *Section C.* The formulation equals the raw shortest separating length on
+  sampled pairs with three and four options. The example for q = 2 and 3
+  needs one edit in general and q without raising a score.
+
+The space orders of Theorems A and F cannot be confirmed on boxes this
+small. Those verdicts rest on the proofs.
+
+* Recommendation
+
+Accept sections A to F as stated. The six minor comments are clarifications.
+
+1. Theorem E: correct at every step, including the k = 0 and approximation
+   remarks for region tests.
+2. Theorem A and Corollary A': correct over the whole range of k and S.
+3. Theorem B and its score extension: correct, with the label-model
+   assumption and the score horizon to be written out.
+4. Theorem F: correct for d ≥ 2, including n < t.
+5. Theorem D and section C: correct.
