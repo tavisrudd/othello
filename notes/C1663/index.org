@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1663
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Opened 2026-12-15 on Astra's advice as forwarded by Tavis, after C1642 and C1656. Drafting waits for Tavis's approval of the brief.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+:ID: org:01a27b4f-2425-7456-b6ae-932bb9d3a147
+:ADDED: [2026-12-15 Tue 13:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 13:05]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+:END:
+#+title: C1663 — Editorial brief and manuscript on exact summaries that survive k edits
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b4f-2425-7456-b6ae-932abff02cac
+:ADDED: [2026-12-15 Tue 13:05]
+:END:
+
+Editorial brief and manuscript on exact summaries that survive k edits
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b4f-2425-7456-b6ae-9329d57ddfae
+:ADDED: [2026-12-15 Tue 13:05]
+:END:
+
+Own notes/C1663/ and card lifecycle paths. Nothing under papers/ until Tavis approves
+the [[file:brief.org][brief]]. First gate: an approved brief and a completed primary-source audit in
+audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] and papers/style-guide.md.
+
+* TODO Editorial brief and manuscript on exact summaries that survive k edits
+:PROPERTIES:
+:ID: org:01a27b4f-2425-7456-b6ae-93282b0d736b
+:ADDED: [2026-12-15 Tue 13:05]
+:END:
+
+1. Proposed [[file:brief.org][editorial brief]]: written, awaiting Tavis.
+2. Primary-source audit and calibration reads: audit.org.
+3. Independent check of the top-score table form in C1642 section A and the shortened
+   proof of Theorem E'.
+4. Drafting, only after approval.
+
+Checklist record: charter proposed, community and spine recorded, placement recorded,
+calibration owed, approval pending. Review and export stages not started.
