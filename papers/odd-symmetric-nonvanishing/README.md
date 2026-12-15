@@ -1,5 +1,7 @@
 # Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25253629-blue.svg)](https://doi.org/10.5281/zenodo.25253629) · Originally published 2026-12-15 ([10.5281/zenodo.25253630](https://doi.org/10.5281/zenodo.25253630))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](odd_symmetric_nonvanishing.pdf) · [TeX source](odd_symmetric_nonvanishing.tex) · [References](refs.bib)
