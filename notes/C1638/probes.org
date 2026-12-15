@@ -81,6 +81,33 @@ on the \(K\)-orbits survive, by applying 2 in both directions. There
 is no extra alignment ambiguity because any two alignments differ by
 a stabilizer.
 
+** Which directions can occur at finite cost?
+:PROPERTIES:
+:ID: org:01a27929-43f5-7280-be45-6a0b154c7da9
+:ADDED: [2026-12-15 Tue 03:04]
+:END:
+Choose a basis from \(J\). On the basis positions join two vertices
+if some helper has nonzero coordinates at both. Call a component
+active if some target vector has a nonzero coordinate there. Then
+\(c(s)<\infty\) exactly when \(s\) lies in the helper span and has
+nonzero projection on an active component. The graph presents the
+direct sum into components of the represented matroid. In particular
+the directions of infinite cost inside the helper span form one flat.
+
+Necessity follows from the direct sum since every helper is confined
+to one component and the residual direction must occur with nonzero
+coefficient. Projecting onto all active components fixes the target and
+would kill a direction supported only on inactive components, leaving
+a local recovery. For sufficiency take a shortest path from the support of
+\(s\) to the support of the target in this basis. If the length is zero,
+drop a common position and use the remaining basis. Otherwise replace
+the first basis vector by a helper joining the first two positions.
+In the new coordinates the second position of \(s\) becomes nonzero,
+while target coordinates do not change since the first position was
+zero on all of \(T\). Each subsequent edge still has its original
+witness because a helper meeting the first and any position beyond
+the second would shorten the path. Iterate to length zero.
+
 * P2. An adaptive reconstruction and the remaining tests
 :PROPERTIES:
 :ID: org:01a27924-e28f-721d-91d4-9fb70ba45a0c
@@ -89,14 +116,15 @@ a stabilizer.
 One need not know \(S\) first. For a nonempty candidate point set \(A\),
 test a dual line with target entry 1 and each direction of \(A\)
 repeated \(k-t+1\) times. Repeat any of these entries further if
-needed to reach \(p=\max(k,(k-t+1)|A|)\) external blocks.
+needed to reach \(p=\max(k-t+2,(k-t+1)|A|)\) external blocks.
 The answer is below \(p+k\)
 if and only if some scalar translate of \(A\) lies inside \(S\) with
-that translating direction of finite \(c\). Indeed rank at least two
-costs at least \(2p\), a missing point costs
-at least \(k-t+1\) extra on top of at least \(t-1\) local helpers,
-and any finite
-local cost is at most \(k-1\). In the affirmative case the exact excess
+that translating direction of finite \(c\). Indeed rank \(h\ge2\)
+on this line costs at least \(hp+t-h\), since the kernel must be
+recovered locally. This is at least \(p+k\) by the padding rule.
+In rank one a missing point costs at least \(k-t+1\) extra on top
+of at least \(t-1\) local helpers, and any finite local cost is at
+most \(k-1\). In the affirmative case the exact excess
 over \(p\) is the least such \(c\).
 
 Start empty, pass through all \(Q=(q^k-1)/(q-1)\) projective points
@@ -109,7 +137,7 @@ translate of the recovered set. The excesses, with any excess at least
 the recovered set is \(A_*=g^{-1}S\), testing \(A_*/s\) gives
 \(\min_{h\in K}c(hgs)\). This takes at most \(Q+Q/|K_{\rm proj}|\)
 queries where \(K_{\rm proj}=K/F^\times\), and length at most
-\(1+\max(k,(k-t+1)\min(Q,|S|+1))\). Greedy order chooses coordinates, not an
+\(1+\max(k-t+2,(k-t+1)\min(Q,|S|+1))\). Greedy order chooses coordinates, not an
 observable preferred origin. The long tests here answer a different
 question from the short tests for comparing two given problems.
 
@@ -246,25 +274,97 @@ The cubic argument uses two different facts. One concerns the rank of
 the local helper set. The other concerns the multiplicative symmetries
 of the target. Separate them as follows.
 
-Suppose \(t=2\) in any extension degree and no local point lies in
-the target. For every plane \(U=\langle u,v\rangle\) the four-block
-test of P3 has price three exactly when \(sU=T\) for some \([s]\in S\).
-The proof of the lower bound and equality in P3 used only that a
-rank-one repair needs at least two local helpers. The equation price
-also detects the same event since a sufficient local set needs at least
-three helpers before buying any external one. There is no general upper
-bound of four in this assertion.
+** The first possible price for a circuit of external coordinates
+:PROPERTIES:
+:ID: org:01a27929-43f5-7280-be45-6a0ac1cb6acd
+:ADDED: [2026-12-15 Tue 03:04]
+:END:
+This test works for every \(t\). Choose \(r\ge1\) vectors
+\(u_1,\ldots,u_r\) of \(L\) and put \(u_0=0\). Take the dual
+\[
+ \left(\sum_{i=1}^r u_iX_i,\ X_0,X_1,\ldots,X_r\right),
+ \qquad X_i\in L,\qquad \sum_{i=0}^r X_i=0.
+\]
+This is an admissible context of length \(r+2\). The operational cost
+is at least \(t+1\). Equality holds exactly under the following condition.
 
-These observations give the set of planes
-\(\{s^{-1}T:[s]\in S\}\). Pick any observed plane as \(H\).
-After transporting \(T\) to \(H\), the observed set determines the
+Choose \(B\subseteq\{0,\ldots,r\}\) of size at least two and \(j\in B\).
+The differences \(u_i-u_j\) for \(i\in B\setminus\{j\}\) must be
+independent over \(F\). Write \(U_B\) for their span. There must be
+an independent set of local helper columns \(A\) inside \(T\) and an
+available external direction \([s]\in S\) such that
+\[
+                  T=\langle A\rangle\oplus sU_B .
+\]
+
+Proof. In any repair with insufficient local part let \(a\) be its
+local cost and \(h\ge1\) the joint base-field rank of all external maps
+\(X_i:T\to L\). Projecting the target equation modulo the local span
+gives \(h\ge t-\dim(T\cap\langle A\rangle)\ge t-a\), with \(A\)
+now the purchased local columns. Deleting any one external coordinate
+preserves the joint rank by the sum relation. The external cost is at
+least the sum of the component ranks, at least \(h+\max_i\operatorname{rank} X_i\).
+This proves the lower bound.
+
+At equality the local columns are independent inside \(T\), every
+active external map has rank one, and their index set \(B\) has size
+\(h+1\). They each cost one. Write \(X_i=s_i\ell_i\) on \(B\).
+After any one deletion the remaining \(h\) functionals are independent.
+The relation \(\sum_i s_i\ell_i=0\) therefore forces every \(s_i\)
+to be a nonzero base-field multiple of the omitted \(s_j\), by
+expressing \(\ell_j\) in the remaining basis. Eliminating \(X_j\)
+shows that the target component has image exactly \(s_j U_B\).
+Its image modulo the local span has dimension \(h\), forcing the
+independence and direct sum claimed. Conversely express the target
+in this direct-sum basis, send the difference coefficients times
+\(s\) to the corresponding blocks, and send their negative sum to
+block \(j\). This uses exactly \(t+1\) helpers.
+
+For \(\Gamma\) the same decision holds unless the target is spanned
+by \(t\) local columns and a zero column is present in the inner code.
+Indeed a locally sufficient set costs at least \(t\), and nonzero
+external labels need at least two external coordinates. Zero-label
+escape costs \(\rho_T+d(I^\perp)\), reaching \(t+1\) precisely in
+the exception. There the equation price is always \(t+1\).
+
+** Recovering local incidence and relative orientation
+:PROPERTIES:
+:ID: org:01a27929-43f5-7280-be45-6a098903335c
+:ADDED: [2026-12-15 Tue 03:04]
+:END:
+Let \(W\) be the span of the local columns lying in \(T\) and
+\(w=\dim W\). The smallest \(r\) at which any such operational test
+attains \(t+1\) is
+\[
+                      r_0=\max(1,t-w).
+\]
+Necessity follows from \(h\le r\). For sufficiency choose a local
+basis of \(W\) or, when \(w=t\), omit one member. Pick any available
+\(s\) and take the \(u_i\) to be a basis of a complement in \(T\)
+divided by \(s\). If \(w<t\), a test at \(r_0\) on a basis of \(U\)
+attains the bound precisely when \(sU\) complements \(W\) in \(T\)
+for some \([s]\in S\). At \(w=t\), the one-vector test needs only
+a nonzero \(su_1\in T\), by basis exchange. The ambiguity between
+\(w=t-1\) and \(w=t\) in the first successful length disappears if
+the ordinary local cost is also known, since \(\rho_T=t\) exactly
+in the latter case.
+
+When \(w=0\), tests on bases of all \(t\)-spaces recover exactly
+\(\{s^{-1}T:[s]\in S\}\), from either price. Pick any observed space
+as \(H\). After transporting \(T\) to \(H\), this set determines the
 transported \(S\) saturated under the stabilizer of \(H\), by taking
-the inverse image under \([r]\mapsto r^{-1}H\). If that stabilizer
-is projectively trivial, this recovers the actual transported set.
-The scalars carrying a plane into itself form a finite subfield
-including zero. Its degree divides both two and \(k\), so the only
-exception is a scalar multiple of the quadratic subfield when \(k\)
-is even. In particular this procedure works in every odd extension.
+the inverse image under \([r]\mapsto r^{-1}H\). The scalars carrying
+\(H\) into itself form a finite subfield including zero. Its degree
+divides both \(t\) and \(k\). Thus for \(\gcd(t,k)=1\) this recovers
+the actual transported set. For planes the only exception to trivial
+projective stabilizer is a scalar multiple of the quadratic subfield
+when \(k\) is even.
+
+** Consequence for planes
+:PROPERTIES:
+:ID: org:01a27929-43f5-7280-be45-6a081e8da4dd
+:ADDED: [2026-12-15 Tue 03:04]
+:END:
 
 For \(b\le3\) and trivial plane stabilizer the long tests P2 together
 with these four-block tests are complete for operational responses.
@@ -273,8 +373,9 @@ one the dimension bound still leaves only rank one or zero local cost.
 The former is fixed by P2. The latter uses only the aligned pair
 \((H,S_*)\). No compatibility between the choice of frames for these
 two separate optimizations is necessary since only their minimum is
-observed. For larger \(b\) the tests still recover those two pieces,
-but intermediate local costs remain possible.
+observed. For larger \(b\), assuming \(w=0\) and trivial plane
+stabilizer, the tests still recover those two pieces, but
+intermediate local costs remain possible.
 
 * P5. A reduction for the equation price in every degree
 :PROPERTIES:
