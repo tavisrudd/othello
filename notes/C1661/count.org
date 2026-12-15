@@ -1,0 +1,236 @@
+#+title: C1661 | Quantitative cyclic count, directed literature update
+#+date: 2026-12-15
+
+0 external sources read in full. Eight external mathematical
+preprints read in part, plus one misidentified record checked in
+part and three metadata-only leads. Two local mathematical notes read
+in full, two earlier local records in part. A comparison for
+odd-symmetric-nonvanishing, with no priority verdict. No change to
+any ledger or public text.
+
+* What to cite
+:PROPERTIES:
+:ID: org:01a27b4b-5c3d-70b6-951f-804d61e2863d
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+1. For the precise logarithmic comparison use Kriz–Nordentoft
+   (Horizontal, Definition 4.1 and Theorem 5.9, especially (5.25)
+   and (5.27)). With a single elliptic curve E/Q, nonzero central
+   value, order p and full mod p image, their displayed exponent
+   specializes to
+     α=(p−1)d(P_ord)=1−p/(p²−1).
+   Calculation here. Their test at q≡1 mod p, outside fixed
+   exceptions, removes trace 2 in SL₂(F_p). The matrix minus I
+   has trace and determinant zero. Writing it [a,b;c,−a], one
+   has p(p−1) solutions of a²+bc=0 for b nonzero and p for b=0.
+   Divide p² by p(p²−1), then use the cyclotomic density 1/(p−1).
+   Their lower bound thus uses Y/(log Y)^{p/(p²−1)} by conductor.
+   In this calibration the revised lower bound uses
+   Y/(log Y)^{Δ_p}, Δ_p=O(p^{−2}). The latter counts fields with
+   all powers nonvanishing and so also gives a character bound.
+   For tame degree p each field accounts for p−1 primitive
+   characters of that order and discriminant is conductor^{p−1}.
+   Compare only the displayed exponents, for sufficiently large p
+   with data fixed, allowing p-dependent constants. The earlier
+   theorem also controls valuations, which is a different assertion.
+   For p^m with m>1 their ordering by conductor and the revised
+   ordering by discriminant are different. No numerical comparison
+   by naive substitution of Y is warranted there.
+2. Keep Fischer–Nordentoft Theorem 5.3 for the simultaneous,
+   all-characters, discriminant formulation for even-weight newforms.
+   Its κ<1 is existential. Avoid deriving a specific comparison
+   exponent from their introductory normalization or Lemma 5.1.
+   For the unrestricted cyclic field benchmark one can cite
+   Frei–Loughran–Newton (1.3), Theorem 1.7 with vacuous local
+   restrictions. The factor (p−1)/[Q(μ_p):Q] is one, hence
+   polynomial degree zero in log X. The elementary upper bound
+   in the private argument also suffices if only used as an upper
+   bound. O(p^{−2}) in the exponent for fixed p does not give a
+   constant positive proportion.
+3. Retain Fearnley–Kisilevsky–Kuwata 3.7, 3.9 for the all-support
+   unit criterion. In the revised proof failed unit tests can
+   occur at a growing number of ramified primes. The product rank
+   bound supplies the quantitative contribution from these primes.
+   It should be presented with its proof. The adjacent algebra
+   comparison below concerns one linear form. No external
+   classification theorem is needed for the tensor calculation.
+4. Optional context only. Kumar is a recent instance of a
+   horizontal positive proportion within a restricted field
+   family, with a class-group statistic. Li–Park use a different
+   base field and limit. Neither comparison is needed to justify
+   the displayed rational cyclic count. The common-tail quantifier
+   needs its own proof. The count first takes χ=1 and the tail
+   index is then chosen separately for each finite field. The
+   earlier analytic counts cited above do not enter this implication.
+
+* Sources and boundaries
+:PROPERTIES:
+:ID: org:01a27b4b-5c3d-70b6-951f-804c61b09e01
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+All individual external PDF readings here used pdftotext from the
+shared cache. For arXiv:IDvN below the key is arXiv:ID and the URL
+is https://arxiv.org/pdf/ID. Hashes are SHA-256 of the cached PDFs.
+Numbers without theorem labels are cached text lines. Assertions
+are confined to the specified versions. All applications and
+comparative judgments above are my inferences.
+
+- Partial. Kriz–Nordentoft, Horizontal p-adic L-functions,
+  arXiv:2310.20678v3
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf.
+  133–150 definition of K_d(X), 197–210 Theorem 1.2,
+  2910–22 Definition 4.1, 3962–4018 Lemma 5.7 through (5.23),
+  4134–4219 Theorem 5.9 and proof opening, 4331–68 end of proof
+  through the assumptions of Corollary 5.10. The explicit
+  density formula (5.25) is the one used above.
+- Partial. Fischer–Nordentoft, Diophantine rank stability and
+  non-vanishing of L-functions, arXiv:2606.31646v1
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  34–109, 2438–2512, 2574–98, 2632–66, 2709–56, rechecking
+  Theorem 5.3 (5.5)–(5.6) for this pass. The earlier C1654 check
+  on these same bytes covers the proof slices and the log placement.
+- Partial. Frei–Loughran–Newton, The Hasse norm principle for
+  abelian extensions, arXiv:1508.02518v4
+  dca00f7b78eeebc8a2f4329ff5e6f219dc3b71b006a7f8ca3ea77ededbf93018.
+  Reusing C1654 reading, 1–9 and 215–258 (1.3), Theorem 1.7.
+  This benchmark is used without the sieve restrictions.
+- Partial. Fearnley–Kisilevsky–Kuwata, Vanishing and non-vanishing
+  Dirichlet twists of L-functions of elliptic curves,
+  arXiv:0711.1771v3
+  3193519121d4a1a2fea7c913498649d4b9841ed4494b2d78e9bb17b93f55d0e8.
+  1–5, 570–604 Theorems 3.7 and 3.9 with intervening remark.
+- Partial. Kriz–Nordentoft, p-adic moments of L-functions,
+  arXiv:2507.01836v1
+  edf7bec6d19b286637656533240426709d33140348a6413aabd8744fe7188901.
+  1–13, 285–99 Theorem 1.1 hypotheses and start of (1.7),
+  404–420 Remark 1.4. Weighted moments on an eventually
+  Taylor–Wiles sequence. The indicated family condition matters
+  when comparing to a growing number of failures.
+- Partial. Abhiram Kumar, Horizontal Iwasawa theory and applications,
+  arXiv:2612.08228v1
+  1fc98a73bc8d0dd951e88b33463e89c2a86482654856a230d0f1e3015ad5db16.
+  1–19, 157–191 Theorems 2a, 2b, 1610–32 Proposition 5.2.4,
+  1670–95 Lemmas 5.2.5–6 and opening of proof. Minimum
+  class-group valuation in the specified degree-p family by
+  conductor norm, with a finite character correction and bounded
+  rescaling of the conductor cutoff.
+- Partial. Wanlin Li–Sun Woo Park, Rank stability of elliptic
+  curves over prime cyclic extensions of function fields,
+  arXiv:2611.03535v1
+  51d8f3c8dede9e04b82e1ead21b5fd57a3c6bfda9f81666a38a211e9eff601a1.
+  1–19, 112–157 Theorem 1.2 and Corollary 1.3. Density one
+  rank stability in the growing constant-field regime with
+  polynomial degree conditions over F_q(t).
+- Partial. Kyomuhangi–Marangone–Raicu–Reed, Lefschetz properties
+  for monomial complete intersections, arXiv:2609.09534v1
+  a81727f7b66ac11f0724416b9c794890bfd233197f00fa1ed0eea1217bb31e10.
+  1–14, 25–39 definitions (1.2) and following, 82–95
+  Theorem 1.2 numerical criterion. The single-linear-form
+  maximal-rank question differs from a quantitative whole-ring
+  lower bound for products of many prescribed forms satisfying
+  a column-deletion condition.
+- Abstract/metadata only. Brubaker et al., Non-vanishing twists
+  of GL(2) automorphic L-functions. Author listing and first-page
+  heading/snippet via queries 22 and 20 respectively,
+  https://www-users.cse.umn.edu/~brubaker/ and
+  https://chinta.ccny.cuny.edu/publ/bbcfh.pdf#page=1.
+  Version unverified. No PDF download, cache key or hash.
+  Screened only for relevance, no quantitative use.
+- Abstract/metadata only. Kisilevsky–Nam, Non-zero central values
+  of Dirichlet twists of elliptic L-functions. Journal abstract
+  snippet via web.run query 21 and publisher record
+  https://www.sciencedirect.com/science/article/abs/pii/S0022314X24001719
+  (10.1016/j.jnt.2024.07.003). Heuristic predictions for small
+  nonzero values. No PDF retrieved or cached, no hash.
+- Abstract/metadata only. Elliptic curves with rank zero and rank
+  one over positive proportions of cubic fields. Query 12, result
+  2 abstract fragment, https://aixiv.online/abs/2612.02402.
+  Non-Galois cubic fields in that fragment. Identifier and version
+  not independently verified. No PDF retrieved under this ID,
+  no hash and no inference on the full work.
+- Partial. Nicholas Teh, Computing Fair and Efficient Indivisible
+  Chore Allocations with Bounded Surplus, arXiv:2612.00556v1
+  1b6315f372d969a9c5fed72c1cdd52fdc20369d78ce890d65d94a24693c963b0.
+  1–19. A third-party search heading at query 9 result 9
+  associated its own 2612.00556v1 with the cubic-fields work.
+  The arXiv PDF under those digits is unrelated. Corrected the
+  title metadata on my cache ingest using the identical bytes.
+
+Local primary inputs, versioned by content SHA-256.
+- Full text. notes/C1657/rank.org, linear algebra, primitive
+  evaluations and two separated ranges, lines 1–132.
+  47c69659a8c476a11238be9592a75fa826e26958c22aa2f9f11f0d8555dd9851.
+- Full text. notes/C1659/all-powers.org, both existence and
+  quantitative completion, index obstruction, lines 1–164.
+  995b2058cb15044b7d617907cc6c8611737d0e80e5c50416b68ab64e3aca657d.
+- Partial. notes/C1654/count.org, primary comparisons on
+  discriminant and conductor counts, especially lines 54–83,
+  e8de675f649374bcb886b442be7a4d6b5749f0dc7a3ffbcc3fa9349aca8066b7.
+- Partial. notes/C1654/audit.org, entries at lines 37, 55,
+  97, 100 and 102 on earlier scope and searches,
+  1ed964499e8fb06cdc0a82c082c457e77040a9285c864cac6033d4907aeb521b.
+
+* Screen and gaps
+:PROPERTIES:
+:ID: org:01a27b4b-5c3d-70b6-951f-804b1adf6421
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+2026-12-15, web.run search_query, one q per call. Each line gives
+query number, returned lines containing the literal “(http” before
+deduplication, response_length setting, then verbatim q. 362 such
+lines, including repeats, page fragments and occasional embedded
+links. Screened on first 48–99 characters of the heading or
+equivalent URL fragment, using snippets on selected leads. Promote
+to individual reading direct cyclic conductor or field estimates,
+nearby recent horizontal valuation results, prime cyclic analytic
+rank stability and characteristic-p multiplication estimates.
+The primary quantitative anchors were also checked directly from
+the cache. Empty responses reported “No results were found”.
+A separate metadata check for an older GL₂ title (query 22)
+gave three Crossref hits, screened on DOI and title for exact match,
+none exact. Request:
+https://api.crossref.org/works?query.title=Non-vanishing%20twists%20of%20GL%282%29%20automorphic%20L-functions&query.author=Brubaker&rows=3&select=title,DOI
+Left at screening depth. No inference about publication status
+or mathematical contents.
+
+No citation-graph or exhaustion claim. The gaps include unverified
+publisher editions, the metadata-only leads above and the older GL₂
+title. MathSciNet NOT COVERED (institutional access), Google Scholar
+NOT COVERED (automated-access restrictions), no direct zbMATH search.
+No negative conclusion for these services. The specific primary
+preprint theorem statements used for comparisons were accessible.
+
+- 1 [18 medium] "non-vanishing" "order p" "log" Kriz Nordentoft number twists elliptic curves horizontal exponent primes optimal
+- 2 [18 medium] "horizontal" "non-vanishing" "logarithmic" L-values fixed order elliptic curves Kriz Nordentoft density loss
+- 3 [3 medium] site:arxiv.org "non-vanishing" horizontal twists elliptic curves "Nordentoft" fixed order 2026 central values characters log
+- 4 [17 medium] "positive proportion" "twists" "fixed order" nonvanishing elliptic curves cyclic characters Kriz Nordentoft central values
+- 5 [18 medium] "nonvanishing" "cyclic" "prime power" twists modular forms conductor simultaneous p-adic horizontal finite order 2026
+- 6 [18 medium] "non-vanishing" "higher order twists" elliptic curves order p twists central values characters lower bounds rank growth L-functions
+- 7 [16 medium] "horizontal p-adic L-functions" "exponent" explicit nonvanishing twists bad primes Nordentoft Kriz
+- 8 [18 medium] "non-vanishing" "Mazur-Tate" twists "order" nonvanishing rank modulus power residue symbols modular symbols Kolyvagin derivative
+- 9 [19 medium] "cyclic" "Mazur-Rubin" rank growth elliptic curves "positive proportion" prime cyclic extensions rank-zero counting conductor twists nonvanishing
+- 10 [19 medium] "Selmer" "cyclic" prime degree "positive proportion" elliptic curves twists rank stability extensions Koymans Smith non-vanishing 2026
+- 11 [13 medium] "nonvanishing" "order" "central values" finite field group algebra multiplication rank cyclic twist log loss "Kriz" elliptic curves
+- 12 [20 short] "Elliptic curves with rank zero and rank one over positive proportions of cubic fields" arxiv
+- 13 [2 medium] "rank stability" "cyclic" "order" "Kriz" "Kumar" twists elliptic curves horizontal Iwasawa theory 2026 nonvanishing
+- 14 [3 medium] site:arxiv.org "cyclic extensions" "rank stability" "elliptic" prime density residue symbols 2026 elliptic curves non-vanishing over Q
+- 15 [19 medium] "Dirichlet twists" "non-vanishing" elliptic curves "order" extension conductor prime fixed Fearnley Kisilevsky David Mazur numerical positive density arxiv
+- 16 [14 medium] "Kriz" "Nordentoft" "nonvanishing" optimal "horizontal" exponent logarithm non-vanishing 2026 order p twists prime
+- 17 [1 medium] site:arxiv.org "horizontal" "Kriz" "non-vanishing" twists prime order 2026 refined L-functions nonvanishing density
+- 18 [0 medium] site:arxiv.org "truncated polynomial" "multiplication" "linear forms" characteristic p rank products variables Lefschetz tensor power freeness group algebra
+- 19 [12 medium] "products of linear forms" "truncated polynomial rings" characteristic p rank multiplication codes group algebra elementary abelian Fp Tor rank variety deleting columns
+- 20 [18 medium] "non-vanishing twists of GL(2) automorphic L-functions" Chinta DOI Friedberg quantitative prime order
+- 21 [18 short] "Non-zero central values of Dirichlet twists of elliptic L-functions" "Kisilevsky" Nam arxiv
+- 22 [18 short] "Non-vanishing twists of GL(2) automorphic L-functions" "10." Brubaker DOI
+- 23 [0 short] site:arxiv.org "products of linear forms" "group algebra" Alon Jaeger Tarsi vector space finite characteristic p nonzero product
+- 24 [1 short] site:arxiv.org "rank of multiplication" "truncated" characteristic p product linear forms rank tor power hyperplane multiplicity group algebra
+- 25 [13 short] "group algebra" "Alon-Jaeger-Tarsi" finite fields product hyperplane multiplicative basis norm elements Szabo Nagi Nagy truncated polynomials
+- 26 [11 short] "truncated polynomial ring" "Alon" finite fields "products" linear forms hyperplanes nowhere zero vectors group algebra basis polynomial
+- 27 [18 short] "truncated symmetric" "Lefschetz" positive characteristic tensor Jordan rank products linear forms group algebra elementary abelian representation freeness Tor probability random linear forms
+- 28 [0 medium] site:arxiv.org "Alon-Jaeger-Tarsi" "group algebra" Nagy Szabo additive bases
+- 29 [5 medium] "nonvanishing" twists prime order "Kisilevsky" Dirichlet characters arithmetic proportions elliptic "Nam" "positive proportion" nonzero quantitative bound elementary cyclic "log"
+- 30 [12 medium] "Non-vanishing" "orderly primes" horizontal Dirichlet twists bad primes quantitative cyclic newforms p-adic valuation class groups all elliptic p′-extensions 2026
+- 31 [0 medium] "positive proportion" "cyclic degree" "rank zero" rational elliptic curves primes Selmer twists  Dirichlet conductor non-vanishing site:arxiv.org

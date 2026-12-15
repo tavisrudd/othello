@@ -1,0 +1,244 @@
+#+title: C1661 — Common continuation and the fixed-tail obstruction
+#+date: 2026-12-15
+
+* Scope and citation decisions
+:PROPERTIES:
+:ID: org:01a27b4b-5c31-752b-aafb-0af05a08338c
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+Full text count 1, the local target only. All 13 external preprints and
+the earlier local comparison were read in part. This is a targeted
+comparison for =odd-symmetric-nonvanishing=, with no priority verdict.
+Bracketed references resolve to individual access and depth records below.
+
+For the induction cite [KN] and especially [FN] Lemma 5.2, Theorems
+3.2 and 5.3, and Remark 4.1. For the simultaneous vertical comparison
+cite [DJR] Corollary 4.10 with its weight condition. For the field
+construction retain [CF]. The closest finite local comparison here
+is [FLN] Theorem 5.2. [T1] supplies context for the logarithmic
+exponent of the obstruction. The elementary proof is worth keeping.
+
+* The analytic quantifiers
+:PROPERTIES:
+:ID: org:01a27b4b-5c31-752b-aafb-0aef8fbdfaac
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+- [KN] Theorem 1.2 starts with a finite nonzero list of elliptic curves
+  and counts simultaneous twists of a specified order. Theorem 2.12
+  gives finite corrections, with an extra coefficient hypothesis for
+  its any-character clause. [FN] Theorem 3.2 treats all powers of
+  one corrected character at once under nonzero mass and bounded
+  exponent. Corollary 3.3 concerns attaining the Fourier norm.
+- [FN] Theorem 5.3 counts fields of a fixed finite abelian group with
+  every character working for a fixed list of newforms. Their induction
+  uses *splitting in the old field* explicitly in Lemma 5.2, equation
+  (5.4). That lemma assumes the old discriminant is coprime to the
+  order prime and the residual field discriminant. The tower in [A]
+  returns to every admissible order prime and accepts arbitrary old
+  conductors. It imposes identity on the entire auxiliary solvable
+  field before choosing projective involutions. The old-field splitting
+  device deserves credit independently of the change in hypotheses.
+- My deduction for exponent one of the symmetric power is that once
+  the prime supply in [A] is available, the analytic continuation step
+  is already accessible by [FN]. At each finite step take the primitive
+  newform of each old twist, choose the common orderly sequence, apply
+  §4 to each and multiply their measures. Project to the desired bounded
+  exponent and apply Theorem 3.2 as in their proof after (5.7). Only
+  finitely many coefficient extensions enter at each stage. This is
+  an adaptation. The higher rank product in [FN] (4.20) is isobaric,
+  and their Remark 4.1 explicitly points toward cuspidal Shalika models.
+  For the higher symmetric powers acknowledge that proposal alongside
+  the integral period work required to implement the step.
+- [DJR] Theorem 4.8 and Corollary 4.10 give all but finitely many
+  characters of prime-power conductor for a finite list, under
+  ordinarity and strict middle weight inequality (78). Their example
+  concerns simultaneous first and third powers of a higher-weight form.
+  For the elliptic lifts here the coefficient weight is zero, so the
+  strict inequality fails. [J] Theorem B likewise assumes another
+  critical value in its nearly ordinary Rankin–Selberg setting. [RY]
+  Theorem 1 gives infinitely many central nonzero twists of either
+  parity for a single unitary cuspidal GL4 representation. Thus for
+  the symmetric cube it can supply starting twists. In [A] a starting
+  nonzero is continued, with its own starting index.
+- The distinction to state precisely is that one sequence is chosen
+  before the positive odd exponent and the initial character. Every
+  finite character of a sufficiently late tail works, and a finite
+  list shares the maximum starting index. This gives neither nonzero
+  seeds at every exponent nor one index for infinitely many triples.
+
+* Arithmetic and the obstruction
+:PROPERTIES:
+:ID: org:01a27b4b-5c31-752b-aafb-0aee88e968df
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+- As in [B], [CF] Theorem 1.2 and its construction already give
+  totally real products of arbitrary finite solvable groups with
+  finite local degrees, by increasingly many splitting constraints.
+  [KK] Theorem 5.1 records finite tame solvable realizations with
+  decomposition equal to cyclic inertia at ramification. [MR]
+  Theorem 4.1 builds infinite stable extensions with finite prescribed
+  splitting by cyclic steps over the preceding field. These address
+  the respective field and point conditions separately.
+- [FLN] Theorem 5.2 gives density zero for finite abelian extensions
+  with cyclic decomposition outside a finite set when the smallest
+  Sylow subgroup is noncyclic. [KR] Theorems 1.2 and 3.3 count weak
+  approximation on norm-one tori and identify the exterior-square
+  restriction criterion. Cyclic local image suffices. For elementary
+  abelian groups it is equivalent by linear algebra. For higher
+  exponent the restriction can vanish on a noncyclic subgroup, e.g.
+  \(pA\) in \(A=(\mathbb Z/p^2)^2\). Neither of these aggregate
+  statements alone controls one varying cyclic field meeting a
+  *fixed* tail. In particular [FLN] Theorem 1.7 condition (1.4)
+  would require allowing all inertia of order p almost everywhere.
+- My comparison to [T1] Theorem 1.3 and §3.5 is especially direct
+  for degree p. Select r fixed independent factors as in [A]. The
+  degree-p subfields have compositum of degree \(p^r\), disjoint
+  from \(\mathbf Q(\mu_p)\). Outside fixed exceptions every new
+  ramified prime must split there. In the conductor count the mean
+  in Lemma 3.5 at the trivial parameter is therefore
+  \((p-1)p^{-r}/(p-1)=p^{-r}\), since order-p inertia requires
+  \(q\equiv1\bmod p\). This refines the sufficient bound
+  \((p-1)p^{-r}\). For all fixed m the same refinement follows by
+  imposing the congruence in the elementary order-p part of [A].
+  Larger inertia has strictly larger discriminant cost and the
+  convergent remainder stays unchanged. This is an inference here,
+  not an application of a conductor theorem to the wrong height.
+  [T2] Theorem 1.1 allows general heights with a fixed set of
+  inertia types. In this comparison the allowed primes also depend
+  on a separate splitting field. [H] Theorem 1.4 concerns continuity
+  sets over global function fields.
+- The fixed-tail upper bound uses local cyclicity of the compositum,
+  even without disjointness. It places no obstruction on a uniform
+  index for the analytic assertion alone. Keep this qualification.
+
+* Access and read depths
+:PROPERTIES:
+:ID: org:01a27b4b-5c31-752b-aafb-0aeddf8e56c7
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+Access on 2026-12-15. The two local files were read in the working
+tree at =85b4fc4446ec6ce0e9916b7ff3df97b013d42a81=. External versions
+are the linked arXiv preprints via the shared litcache PDF text
+extractions. Numbers in parentheses used as ranges are extraction
+lines under =/tmp/persistent/tavis/lit-search/text=. Checked all 13
+PDF digests against their cache manifests.
+
+- [A] =notes/C1659/all-powers.org=. Read depth =full text=. All four
+  sections, lines 1–164, especially the quantifiers and final bound.
+  SHA-256 =995b2058cb15044b7d617907cc6c8611737d0e80e5c50416b68ab64e3aca657d=.
+- [B] =notes/C1654/fields.org=. Read depth =partial=. Opening comparison,
+  lines 1–24. Relevant preprints independently revisited below.
+  SHA-256 =d72f273f4b85e116550bd547dd2e89512c43085adc504a99b9a915727c81b95b=.
+- [FN] [[https://arxiv.org/abs/2606.31646v1][Fischer and Nordentoft, Diophantine rank stability and non-vanishing of L-functions]].
+  Read depth =partial=. §2 Theorem 2.15 and Lemma 2.16 (838–868), §3 Theorem 3.2 and Corollary 3.3 (1396–1407, 1482–1498), §4 Theorem 4.4 opening (1942–1962), (4.16) and §4.1.1 (2232–2256, 2376–2419), §5 Lemma 5.2, Theorem 5.3 through the induction setup and correction (2520–2609, 2687–2719).
+  =arXiv:2606.31646=, v1, SHA-256
+  =bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339=.
+- [KN] [[https://arxiv.org/abs/2310.20678v3][Kriz and Nordentoft, Horizontal p-adic L-functions]].
+  Read depth =partial=. Introduction Theorem 1.2 and Corollary 1.3 opening (197–219), §2 Corollary 2.9 and Theorem 2.12 openings (1212–1227, 1458–1479).
+  =arXiv:2310.20678=, v3, SHA-256
+  =327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf=.
+- [DJR] [[https://arxiv.org/abs/1802.10064v4][Dimitrov, Januszewski and Raghuram, L-functions of GL(2n) — p-adic properties and non-vanishing of twists]].
+  Read depth =partial=. Introduction Theorems A and B (42–68, 140–162), §4 Theorem 4.8, Corollaries 4.9–4.10 and example (3361–3381, 3435–3510).
+  =arXiv:1802.10064=, v4, SHA-256
+  =d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5=.
+- [J] [[https://arxiv.org/abs/1708.02616v6][Januszewski, Non-abelian p-adic Rankin-Selberg L-functions and non-vanishing of central L-values]].
+  Read depth =partial=. Introduction Theorem B and discussion of simultaneous twists and symmetric powers (218–285).
+  =arXiv:1708.02616=, v6, SHA-256
+  =543c223befb9366b7af9165912cfab4b3e937a495f624ba37de492ff4ce452ee=.
+- [RY] [[https://arxiv.org/abs/2304.09171v1][Radziwiłł and Yang, Non-vanishing of twists of GL4 L-functions]].
+  Read depth =partial=. Introduction Theorem 1 and following paragraph (19–28).
+  =arXiv:2304.09171=, v1, SHA-256
+  =2d06023600839d4107c1cfba97cffe6aedd94116db31e704ffe535760f7f1ce8=.
+- [CF] [[https://arxiv.org/abs/2005.10609v2][Checcoli and Fehm, On the Northcott property and local degrees]].
+  Read depth =partial=. §1 Theorem 1.2, Corollary 1.3 (73–87) and §2 induction (253–270).
+  =arXiv:2005.10609=, v2, SHA-256
+  =c22365a75fb28bb6d4e45432f6739c76a1f7b9d900265791e3efa70bf2a16624=.
+- [MR] [[https://arxiv.org/abs/1503.04642v3][Mazur and Rubin, Diophantine stability]].
+  Read depth =partial=. §4 Theorem 4.1 and construction through the union of fields (455–468).
+  =arXiv:1503.04642=, v3, SHA-256
+  =3f84ac2a0f92592c68b15b1c35a51d15ee8ccb7b28094f8b2e4e20f8612363ce=.
+- [KK] [[https://arxiv.org/abs/1911.08742v3][Kim and König, On Galois extensions with prescribed decomposition groups]].
+  Read depth =partial=. §5 Theorem 5.1 (543–548).
+  =arXiv:1911.08742=, v3, SHA-256
+  =17845410da583cf18a5611de7345f14331707146cf72fda56f109b18e1a1c8c3=.
+- [FLN] [[https://arxiv.org/abs/1508.02518v4][Frei, Loughran and Newton, The Hasse norm principle for abelian extensions]].
+  Read depth =partial=. Introduction Theorems 1.5–1.7 (157–186, 209–243), §5 Theorem 5.2 and proof with Proposition 5.5 (2555–2568, 2784–2809), §6 Theorem 6.2 and Proposition 6.3 (2859–2893).
+  =arXiv:1508.02518=, v4, SHA-256
+  =dca00f7b78eeebc8a2f4329ff5e6f219dc3b71b006a7f8ca3ea77ededbf93018=.
+- [KR] [[https://arxiv.org/abs/2211.05911v2][Koymans and Rome, Weak approximation on the norm one torus]].
+  Read depth =partial=. Theorem 1.2 and (1.1) (36–76), §3 Theorems 3.1–3.4 (521–633), §5 Theorem 5.2 and Theorem 5.3 statement (1112–1159, 1190–1212).
+  =arXiv:2211.05911=, v2, SHA-256
+  =dc3a3a5a3831e86c81983512115021bc7cb3df9903f66199bea21b23c8739c00=.
+- [T1] [[https://arxiv.org/abs/2407.14341v1][Tavernier, Abelian number fields with frobenian conditions]].
+  Read depth =partial=. §1 Theorem 1.3 and subsequent discussion (100–138), §3.5 Lemma 3.5 through the opening of Proposition 3.6 (860–898).
+  =arXiv:2407.14341=, v1, SHA-256
+  =1cab803bcdb125c0a6d62224955c956d37d692f06368fb053c68a49201bf9ee3=.
+- [T2] [[https://arxiv.org/abs/2507.00448v1][Tavernier, Counting abelian number fields with restricted ramification type]].
+  Read depth =partial=. Abstract opening (1–9), §1 Theorem 1.1 (82–104).
+  =arXiv:2507.00448=, v1, SHA-256
+  =81aeb55c28e6b1e229e6cd34083e65e4c871b2aff852a31d28c88acd221cee7b=.
+- [H] [[https://arxiv.org/abs/2607.16079v2][He, Equidistribution for abelian extensions of global fields]].
+  Read depth =partial=. Introduction Theorem 1.4 and surrounding context (257–296).
+  =arXiv:2607.16079=, v2, SHA-256
+  =9a671fcb64cdfafa7d87fb253f10c61e86c67d0453ada5f980204ec85f0f7350=.
+
+* Search provenance and limits
+:PROPERTIES:
+:ID: org:01a27b4b-5c31-752b-aafb-0aec27dfaf43
+:ADDED: [2026-12-15 Tue 13:01]
+:END:
+
+2026-12-15. Starting points [B] and the following title and key screen
+of the shared cache. Seven rows matched, all seven examined.
+
+#+begin_example
+python3 /tmp/persistent/tavis/lit-search/bin/litcache.py list | rg -i 'non.?vanishing.*twist|horizontal.*function|locally cyclic|Galois extensions.*decomposition|counting.*abelian|abelian.*local conditions|symmetric power.*twist' | head -n 15 | cut -c1-140
+#+end_example
+
+Web search, one web.run medium-response query per line. 25 queries,
+175 URL-bearing blocks returned and 94 headings screened, counting
+duplicates. Split at runs of at least 30 hyphens, retain blocks with
+=https://= and examine the first line up to 145 characters of each
+of the first five blocks or fewer, including visible identifiers.
+Bracketed counts give returned and screened. Zeroes were explicit
+empty responses. Manual promotion favored simultaneous nonvanishing,
+horizontal correction, higher symmetric powers, fixed-group local
+cyclicity and Frobenian ramification counts. Skip duplicate pages,
+software, unrelated group theory and special-value algebraicity
+without a visible nonvanishing link. The screen is selective.
+
+#+begin_example
+[7/5] site:arxiv.org "locally cyclic" count abelian extensions discriminant splitting primes decomposition groups Hasse norm
+[7/5] site:arxiv.org abelian fields counted by "ramification" Frobenian restrictions fixed extension Wood Frei Loughran Newton infinite local specifications
+[0/0] site:arxiv.org "infinite abelian" "non-vanishing" twists L-functions Dirichlet all characters elliptic curves in towers Nordentoft
+[9/5] site:arxiv.org "horizontal" "non-vanishing" simultaneous powers of modular forms Dirichlet character twists 2026
+[18/5] "locally cyclic" "counting" abelian extensions weak approximation norm one tori Hasse norm principle Koymans Rome
+[1/1] site:arxiv.org "counting abelian" "ramification" frobenian conditions on primes conductor discriminant number fields
+[10/5] site:arxiv.org "symmetric powers" twists central values nonvanishing of L-functions modular forms simultaneous characters Dirichlet
+[0/0] site:arxiv.org "nonvanishing" "Dirichlet twists" nonvanishing GL2n L-functions central values cyclotomic Rohrlich 2026
+[10/5] site:arxiv.org "weak approximation" norm one tori abelian extension Koymans
+[9/5] site:arxiv.org Frobenian "abelian extensions" conductor counting frobenius conditions Steinberg Loughran
+[8/5] site:arxiv.org "horizontal p-adic L-functions" twists simultaneous non-vanishing elliptic modular forms Fischer rank stability
+[10/5] site:arxiv.org "non-vanishing" "GL(2n)" characters Shalika p-adic L-functions twists
+[3/3] site:arxiv.org "weak approximation" "abelian extensions" norm one torus erratum Koymans analytical Frobenius restrictions Rome Corrigendum
+[9/5] site:arxiv.org Frobenian multiplicative function abelian extensions norms local conditions Frobenius conductor Tavernier asymptotic splitting
+[2/2] site:arxiv.org "non-vanishing" "symmetric power" "Dirichlet" twists higher-rank critical values L-functions p-adic fixed characters non-vanishing
+[6/5] site:arxiv.org "non-vanishing" "infinite" abelian extensions Dirichlet twists rank stability p-adic modular symbols Mazur Rubin nonvanishing rank growth Kato
+[7/5] site:arxiv.org "non-vanishing of twists" "central" odd symmetric powers Dirichlet modular forms by characters GL(n) new 2026
+[8/5] site:arxiv.org "diophantine" "horizontal" rank stability infinitely many cyclic fields compositum L-functions twists Fischer Nordentoft 2026
+[1/1] site:arxiv.org "Frobenian" "discriminant" counting extensions local ramification restrictions Malle conjecture Alberts abelian extensions primes
+[4/4] site:arxiv.org "nonvanishing" "p-power conductor" Shalika automorphic representations ordinary central L-values 2026
+[13/5] "non-vanishing" "odd symmetric powers" "twists" elliptic curves central L-values Dirichlet character horizontal GL2n
+[16/5] "horizontal" "Diophantine rank stability" twists elliptic curves non-vanishing abelian extensions universal cyclic nonvanishing
+[14/5] "infinite abelian" "rank stability" modular elliptic curves nonvanishing twists all characters cyclotomic Mazur rank zero
+[0/0] site:arxiv.org "locally cyclic extensions" "abelian" realization subgroup decomposition number fields primes asymptotic
+[3/3] site:arxiv.org "non-abelian" "Januszewski" Rankin Selberg central non-vanishing p-adic symmetric
+#+end_example
+
+All selected preprints were accessible. Other versions, unscreened
+blocks, citation graphs, MathSciNet, zbMATH Open and Google Scholar
+were NOT COVERED. No absence claim or change of ledger verdict.
