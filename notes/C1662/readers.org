@@ -1,0 +1,161 @@
+#+title: One arithmetic, many languages? — staged reviews, 2026-12-15
+
+* Protocol
+Astra xhigh and Astra medium were separate fresh gpt-6.3-astra agents.
+Claude Fable 5.2 ran through Claude Code in a new restricted directory
+with only Read enabled and no MCP. Each reader first received the
+original tweet screenshot and the guide. Only after the initial verdict
+did that same reader get the portfolio. No reader received a previous
+reader's comments. The reports below are editorial condensations.
+
+- Tweet SHA-256 edc0b97f633d8e5e44001b1e3b5c7e0ef0e44b0aa2a6c3d1aaeaf1c75e508d4f
+- Astra PDF 327a14d290fad6b71280422bc9f5de538cd0b3e731a944cbf4efe9c5814045b8
+- Fable PDF after plate 08 correction f5d17621ac1a0e639a46fb6f10ed83ab69ad5b84ffa3b661a9dfaa59a7fdf0f0
+- After moving and enlarging section labels on 01, 05, 09, 13
+  76401a01216fab93ef01af79eba4a1130b646a8cdbcf2e1c6aadf6cfb92a3a89
+- Portfolio inputs include papers/summary/ABSTRACTS.md, THREADS.md,
+  visual_proof/research-programme/guide.pdf, README.md and GUIDES.md.
+  The two key text hashes begin 741e695cdf81 and a01a6a2d41a1.
+- The visual edits and the reviews are separate. The original edition
+  and both reviewed PDFs were retained. No other slide edits authorized
+  by this review. No source proof or certificate replay claimed.
+
+* First pass — tweet and guide only
+** Astra xhigh
+Revise and resubmit. The initial pages read like a specialist announcement.
+The reader changed their mind at 06. The public can participate in the
+discovery by tracing the oscillator. Start with 06–08 or give a direct
+route from the overview. Identify multiplicity versus location immediately.
+Keep the distinction on 04 between knowing a derivative and knowing a value.
+
+07 should show why the balanced sign vectors are critical. All the
+derivatives 3x_i² coincide, so any change preserving the sum gives zero
+first variation. The corner needs an additional argument. On 08 name
+the symmetry and specify the parameters. On 10 the within-team triangle
+P and cross-team block M obey MMᵀ = 5I − P². Either signing of a triangle
+up to switching has squared eigenvalues 4,1,1, explaining the three
+numbers. Explain why maximal entropy in 11 forces a flat spectrum here.
+12 and 16 work especially well. Label 06 as configurations, 17 with
+interval endpoints and 18 with the coefficient field.
+
+** Astra medium
+Revise. Keep the diagram readers can check with pencil and paper at
+the front. Show the two wave envelopes with the same frequency, labelling
+the second hypothetical. Define what the rank calculation can say about
+one central zero early. Close by saying what the examples teach us about
+the extra information a spectrum might need.
+
+Clarify the integral lifting argument on 02. Name the common symmetry
+on 08 and use 4² = 5 modulo 11. State the common flat spectrum on 11,
+the label identification fixed beforehand on 15 and the extension field
+on 18. Distinguish the first variation from the analysis producing the
+corner. Keep 04's warning that even exact agreement leaves central
+vanishing unresolved.
+
+** Claude Fable 5.2
+Major revision. The guide rewards a specialist before rewarding a general
+reader. Lead with the wave picture, then 06–08, 10–11 and 01–04. The
+cover question is our formulation inspired by the post. Strogatz asks
+about synthesis. Fable wants explicit treatment of the omitted AI themes
+and a close distinguishing proof, numerics, conditional results and
+open questions. Fable found no definite mathematical error in the
+corrected PDF. The numerical checks concerned the displayed examples.
+
+Name the lines on the cubic threefolds on 02. Two tests already suffice.
+The three drawings on 10 exhibit a symmetry, so do not imply that
+inequivalent objects have the same spectrum. The gate counts on 11 are
+the surprise. Label 06 as configurations, fix frequency across 12 and
+state the symplectic restriction on 14 in body text. Distinguish shared
+labels, a common family and actual maps. Separate the excursions.
+
+* Second pass — portfolio access
+** Astra xhigh
+Changed preferred opening to the count at 23. Hidden Structure 05
+draws the same curve as sym5-fano-selmer modulo 23. Next show why noise
+chooses six junctions among thirty equal-energy paths. Hidden Structure
+02 and conference-noise-metastability give the weak-noise time scale.
+Four times weaker diffusion means roughly eight times slower switching
+in the limit. Then show the corner and the two-dimensional invariant
+space. The six icosahedral axes explain why the family is so restrictive.
+Credit Pinardin and Zhang for the complex pencil and chordal members.
+Use the six-reading K3 calculation to contrast the corner's local slopes
+with its global height. Move clocks and spectral examples to excursions.
+
+** Astra medium
+Still prefers oscillators first. Strongest missing result is the two
+limiting densities of primes in sym5-griffiths-certificates. Replace
+the spectral detour with this and the count at 23. Also consider
+sym5-fano-family and sym5-fano-rigidity. Their classes persist at all but
+finitely many rational parameters for each fixed coefficient prime ≥ 7
+and exhaust the specified generic cohomology. This gives a lower bound
+on individual fibres. It does not give exact rank two on each fibre.
+The unexplained power of two on 04 is a genuine question.
+
+** Claude Fable 5.2
+Top addition is the count at 23 and sym5-griffiths-density. Show why
+many test primes cover a density-one set of curves. The elementary
+count alone does not prove that theorem. Fable would replace 14 with
+sunset-order. The differential order for closed periods equals the
+minimum coefficient degree in a planar random walk moment recurrence.
+For four distinct lengths both are six. The uncut integral has
+homogeneous order seven. This is an exact link between topics but
+peripheral to the prime question.
+
+On 08 insert the intermediate Jacobian of a smooth member, isogenous to
+an elliptic curve raised to the fifth power. Exclude the singular
+skewness member from that assertion. On 06 show the thirty arcs. On 04
+ask about the two-power. Fable would open with waves and retain 11
+over 10. Fable's first choice if there is room for only one addition
+is the result at 23. It also flagged a conflict in VERIFICATION.md.
+
+* Source checks and editorial assessment
+** What the count at 23 buys us
+Hidden Structure 05 and sym5-fano-selmer use the same curve modulo
+23. Put t=x−8 in y²=x³−x²−77x+289 to obtain y²=t³+7t+6 mod 23.
+Then X=16t, Y=64y gives Y²=X³+21X+12 mod 23. Twenty affine points
+and one at infinity give trace 24−21=3. The separate theorem in
+sym5-griffiths-density covers every rational elliptic curve with good
+reduction and trace ±3 at 23. Its symmetric-fifth Griffiths group
+over the algebraic closure and over the complex numbers is
+infinite-dimensional. This does not compute the rational Selmer rank.
+The plate 02 tests count fixed lines on cubic threefolds, a third
+distinct operation. Keep those roles explicit.
+
+** Which primes see the geometry?
+Highest editorial value for the tweet. In sym5-griffiths-certificates,
+main.tex lines 95–114, 173–200 and 829–857, four lines of E[3]
+correspond to the roots of (W+27)(W+3)^3−jW. A certificate needs a
+local isogeny condition and nonvanishing of a reduced cycle class.
+A transposition fixes two lines. Three of the four sign choices
+leave at least one eligible. The share of transpositions is 1/4
+for a transitive action and 1/2 otherwise. The resulting eligibility
+densities are (3/4)(1/4) and (3/4)(1/2). Passing from eligibility
+to a certificate requires the separate nonvanishing argument.
+
+For each rational j count each rational prime once across roots and
+auxiliary coefficients. For every ε>0, outside finitely many rational j,
+the lower and upper prime densities lie between (1−ε)D and D, where
+D=3/16 for the irreducible quartic and 3/8 otherwise. Do not assert an
+exact density for a particular j. This supplies a concrete theorem
+about frequencies of prime events, distinct from the RH error term.
+
+** Accuracy and action
+- Plate 08 fixed. In sym5-fano-selmer/sections/02*.tex, definition of A
+  and B, the marked parameters are conjugates. Their squares are −11
+  and −729/11. Each pair gives an average over Q transported to E⁵.
+  A₅ is the common symmetry and 4²=5 mod 11.
+- Plate 02. Section 05 of sym5-fano-selmer uses absence of seven-torsion
+  to divide a putative relation by every common factor of seven.
+- Plate 03 is correct. papers/summary/VERIFICATION.md line 52 implies
+  unconditional exact order. The governing sym5-fano-selmer theorem in
+  sections/01-introduction.tex lines 105–115 requires (P) or (D) for
+  order two. Report the conflict separately. No summary edit here.
+- Plate 18 uses the algebraic closure of the field with seven elements.
+  See frobenius-avoidance/frobenius_avoidance.tex lines 13 and 88.
+- For any later revision credit the cover as our question inspired by
+  Strogatz. Keep the big question and direct headlines. Preserve the
+  three-prime story, with the count at 23 as a possible visual entrance.
+  Give the limiting densities priority over an extra analogy. Keep
+  the 44-digit result and let the unexplained 2^13 be the follow-up.
+  The order of sections and scope of excursions remain editorial choices.
+  No reader feedback requires a general disclaimer or claims about AI.
