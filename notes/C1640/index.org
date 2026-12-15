@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1640
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Continue cubic-threefolds after C1639. Private proof and independent checks only.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27a64-6b9e-7309-9d6f-2a13b009f5b3
+:ADDED: [2026-12-15 Tue 08:48]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 08:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1640 — Odd companion obstruction after C1639 and a sharper twist test
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27a64-6b9e-7309-9d6f-2a126755c96e
+:ADDED: [2026-12-15 Tue 08:48]
+:END:
+
+Odd companion obstruction after C1639 and a sharper twist test
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27a64-6b9e-7309-9d6f-2a11447aa516
+:ADDED: [2026-12-15 Tue 08:48]
+:END:
+
+Private files under notes/C1640 only. Use the C1639 tame period conventions.
+
+* TODO Odd companion obstruction after C1639 and a sharper twist test
+:PROPERTIES:
+:ID: org:01a27a64-6b9e-7309-9d6f-2a1075586b95
+:ADDED: [2026-12-15 Tue 08:48]
+:END:
+
+Test the fixed-component method on existing odd nonzeros, determine
+exactly what integral normalization is available, and check whether
+even twists improve the remaining odd nonvanishing condition.
+Record a proof or a sharp obstruction with independent checks.
