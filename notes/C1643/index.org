@@ -1,0 +1,42 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1643
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis published sym5-fano-family v0.10.0 and asked to continue the proposed standalone follow-up.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27a97-0cc2-763e-b5b4-1157d545295b
+:ADDED: [2026-12-15 Tue 09:44]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 09:44]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1643 — Prepare sym5-fano-rigidity on the generic rank and integral norm
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27a97-0cc2-763e-b5b4-11566f7ff443
+:ADDED: [2026-12-15 Tue 09:44]
+:END:
+
+Prepare sym5-fano-rigidity on the generic rank and integral norm
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27a97-0cc2-763e-b5b4-1155afc7aad4
+:ADDED: [2026-12-15 Tue 09:44]
+:END:
+
+Own notes/C1643, lane metadata and papers/sym5-fano-rigidity. Review assembled proof, counts, comparisons, references and rendered PDF. See [[file:brief.org]] for charter.
+
+* TODO Prepare sym5-fano-rigidity on the generic rank and integral norm
+:PROPERTIES:
+:ID: org:01a27a97-0cc2-763e-b5b4-1154cd4e2ea9
+:ADDED: [2026-12-15 Tue 09:44]
+:END:
