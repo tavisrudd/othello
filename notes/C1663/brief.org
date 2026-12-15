@@ -1,7 +1,9 @@
 #+title: Exact summaries that survive k edits • Proposed editorial brief
 #+date: 2026-12-15
 
-*Proposed, second version. Not approved. No drafting before Tavis approves.* Revised after
+*Approved by Tavis Rudd on 2026-12-15.* Approved: two notes, discrete mathematics readers
+first, the sharp constant and the one-edit formula as lead, and drafting of Note 1. No novelty
+sentence until the outstanding sources in audit.org are closed. Revised after
 the [[file:audit.org][primary-source audit]], which found that much of the binary storage result follows
 from known work. Working alias
 =edit-robust-summaries= (provisional). Mathematics at 42ad84161:
@@ -167,7 +169,7 @@ owed before any novelty sentence: MathSciNet, which needs an institutional login
 counting ordered graphs that avoid subgraphs, Cibulka on halving constants, and citing sets that
 were screened by keyword only.
 
-* Decisions for Tavis
+* Decisions, all approved as recommended on 2026-12-15
 :PROPERTIES:
 :ID: org:01a27b4f-248e-7287-b40a-aa0ae7a46267
 :ADDED: [2026-12-15 Tue 13:05]

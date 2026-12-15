@@ -33,8 +33,7 @@ Editorial brief and manuscript on exact summaries that survive k edits
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
 
-Own notes/C1663/ and card lifecycle paths. Nothing under papers/ until Tavis approves
-the [[file:brief.org][brief]]. First gate: an approved brief and a completed primary-source audit in
+Own notes/C1663/ and card lifecycle paths. The approved [[file:brief.org][brief]] adds papers/edit-robust-summaries/. First gate: an approved brief and a completed primary-source audit in
 audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] and papers/style-guide.md.
 
 * TODO Editorial brief and manuscript on exact summaries that survive k edits
@@ -43,11 +42,11 @@ audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] a
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
 
-1. Proposed [[file:brief.org][editorial brief]]: second version after the audit, awaiting Tavis.
+1. Proposed [[file:brief.org][editorial brief]]: approved by Tavis on 2026-12-15.
 2. [[file:audit.org][Primary-source audit and calibration reads]]: done, gaps listed there.
 3. Independent check of the top-score table form in C1642 section A and the shortened
    proof of Theorem E': passed, [[file:../C1656/cold-read.org][fourth reading]].
 4. Drafting, only after approval.
 
 Checklist record: charter proposed, community and spine recorded, placement recorded,
-calibration recorded, approval pending. Review and export stages not started.
+calibration recorded, charter approved 2026-12-15. Review and export stages not started.

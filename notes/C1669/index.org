@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1669
+:LANE:     complete-ports
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Split from C1663, approved by Tavis 2026-12-15. Mathematics in C1645 Theorems 4 and 5 and the fitting-prefix comparison.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+:ID: org:01a27b84-5a41-743d-949a-cfd90e7429e8
+:ADDED: [2026-12-15 Tue 14:03]
+:END:
+#+title: C1669 — Ordered test lists for two shared resources: editorial brief for a separate note
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b84-5a41-743d-949a-cfd8332d8f4a
+:ADDED: [2026-12-15 Tue 14:03]
+:END:
+
+Ordered test lists for two shared resources: editorial brief for a separate note
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b84-5a41-743d-949a-cfd703ffaa0e
+:ADDED: [2026-12-15 Tue 14:03]
+:END:
+
+Own notes/C1669/ and card lifecycle paths. Deliver a proposed editorial brief under
+[[file:../editorial/checklist.md][the paper checklist]] for Tavis. No drafting and no novelty claim before approval.
+
+* TODO Ordered test lists for two shared resources: editorial brief for a separate note
+:PROPERTIES:
+:ID: org:01a27b84-5a40-75fe-b677-7a31fb11b54b
+:ADDED: [2026-12-15 Tue 14:03]
+:END:
+
+Start from [[file:../C1645/report.org][C1645]] Theorems 4 and 5 and the comparison with s + 1 fitting lists, and from the
+list sections of [[file:../C1656/prior-work.org][C1656]] and [[file:../C1663/audit.org][C1663]]. Question: how many fixed orders of outside
+jobs identify every binary two-resource component? Readers: incremental optimization and index
+selection. Decide whether scores above 1 or more resources are needed for a full note. Hardness
+may appear as one remark. Follows C1663 in priority.
