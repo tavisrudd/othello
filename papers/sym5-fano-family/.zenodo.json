@@ -1,7 +1,7 @@
 {
   "title": "Selmer Rank in a Symmetric Fifth-Power Family",
   "creators": [{"name": "Rudd, Tavis"}],
-  "description": "A lower bound for the Selmer rank of a symmetric fifth-power representation across a family of elliptic curves, including an arithmetic progression and a density-one result.",
+  "description": "Two Fano surface cycles give symmetric fifth-power Selmer rank at least two for each fixed prime at least seven and all but finitely many rational parameters. The least extension degree realizing an integral enlargement of index s after normalization is s to the sixth power.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "cc-by-4.0",

@@ -1,8 +1,8 @@
 # Literature audit: Selmer Rank in a Symmetric Fifth-Power Family
 
 This file is the paper's literature audit. It is excluded from export (`papers/repositories.toml`)
-and linked from the card as `notes/C1357/literature-audit.md`. Round 3 (6 December 2026) is first;
-the round 2 record follows unchanged.
+and linked from the card as `notes/C1357/literature-audit.md`. The 15 December 2026 comparison is in notes/C1641/screen.org.
+Zero of nine sources were read in full. The comparison concerns Cadoret’s specialization theorems and the division-degree argument. No new absence claim is made. The earlier records follow unchanged.
 
 # Round 3 (6 December 2026)
 
