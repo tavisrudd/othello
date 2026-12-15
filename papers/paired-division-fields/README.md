@@ -6,11 +6,11 @@ Tavis Rudd · December 2026
 
 [Read the paper](main.pdf) · [Source](main.tex)
 
-For n ≥ 3 pairs of branch points we consider the hyperelliptic Jacobians obtained by retaining any two or more pairs. The scales vary independently over ℂ and the ratios within pairs are fixed and different from 0, 1, −1. We prove that the simultaneous two-adic image over the function field of the scales is determined by its reduction modulo $2^{n+1}$, and that this exponent is least. The last step contributes n − 1 independent quadratic characters to the intersection of the full tower with the compositum of all proper towers, and one more when n = 4. The common field of any two or more distinct towers is already attained at four-torsion. We describe it by radicals. At fixed torsion level $2^m$, the compositum requires at most m + 1 pairs at a time, and this bound too is sharp for m ≥ 2.
+For n ≥ 3 pairs of branch points we consider the hyperelliptic Jacobians obtained by retaining any two or more pairs. The scales vary independently over ℂ and the ratios within pairs are fixed and different from 0, 1, −1. We prove that the simultaneous two-adic image over the function field of the scales is determined by its reduction modulo $2^{n+1}$, and that this exponent is least. The last step contributes n − 1 independent relative quadratic characters to the intersection of the full tower with the compositum of all proper towers, and one more when n = 4. The common field of any two or more distinct towers is already attained at four-torsion. We describe it by radicals. At fixed torsion level $2^m$, the compositum requires at most m + 1 pairs at a time, and this bound too is sharp for m ≥ 2.
 
 ## Why simultaneous information matters
 
-Start with four pairs and form the eleven curves on two or more pairs. Comparing any two of their towers only requires division by four. Combine all ten proper towers, however, and they detect four independent quadratic characters in the genus-three tower between levels sixteen and thirty-two.
+Start with four pairs and form the eleven curves on two or more pairs. Comparing any two of their towers only requires division by four. Combine all ten proper towers, however, and they detect four independent relative quadratic characters in the genus-three tower between levels sixteen and thirty-two.
 
 ## Why compare the fields themselves?
 
