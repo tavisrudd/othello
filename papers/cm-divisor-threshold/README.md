@@ -8,7 +8,7 @@ Revision **v0.3.0**.
 
 ## Read the paper
 
-[Open the paper (PDF)](cm_divisor_threshold.pdf)
+[Open the paper (PDF)](https://tavisrudd.github.io/cm-divisor-threshold/cm_divisor_threshold.pdf)
 
 A point on a complex abelian variety has degree one. The intersection of as many divisors as the dimension can have degree divisible by a fixed prime for *every* choice of the divisors. Which primes occur, and how much of the integral Hodge lattice do divisors generate on powers?
 

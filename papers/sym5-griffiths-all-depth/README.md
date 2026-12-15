@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_griffiths_all_depth.pdf) · [TeX source](sym5_griffiths_all_depth.tex) · [Verification script](replay.sh)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-all-depth/sym5_griffiths_all_depth.pdf) · [TeX source](sym5_griffiths_all_depth.tex) · [Verification script](replay.sh)
 
 **For $`E = 176\mathrm{c}2`$, conditional on the Fano-cycle construction, trace identity, and 3-adic transport model of the companion papers, we prove that the symmetric-fifth Griffiths group of $`E^5_{\overline{\mathbf Q}}`$ contains $`\mathbf Q \oplus \bigoplus_{n \ge 1} U_n`$, where each $`U_n`$ is an absolutely irreducible induced representation of dimension $`3^n`$.**
 

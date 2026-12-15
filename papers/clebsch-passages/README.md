@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21682515-blue.svg)](https://doi.org/10.5281/zenodo.21682515) · Originally published 2026-07-29 ([10.5281/zenodo.21682516](https://doi.org/10.5281/zenodo.21682516))
 
-[Read the paper (PDF).](clebsch_passages.pdf) · [Visual companion (PDF)](visual_proof/guide.pdf)
+[Read the paper (PDF).](https://tavisrudd.github.io/clebsch-passages/clebsch_passages.pdf) · [Visual companion (PDF)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf)
 
 The rational twist in Hitchin's double cover of the projective space of
 harmonic cubics is a discriminant rather than a fitted constant: the two
@@ -37,18 +37,18 @@ the standard rational harmonic space.
 
 ## Visual companion
 
-The conjugate configurations, triangle cubic and switching rigidity. Read the [print guide](visual_proof/guide.pdf).
+The conjugate configurations, triangle cubic and switching rigidity. Read the [print guide](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf).
 
-[![Cover. Two conjugate icosahedral configurations associated with one cubic.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+[![Cover. Two conjugate icosahedral configurations associated with one cubic.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
 </p>
 
 <details>
@@ -56,27 +56,27 @@ The conjugate configurations, triangle cubic and switching rigidity. Read the [p
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Six axes give two conjugate icosahedral configurations.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+[![Plate 1. Six axes give two conjugate icosahedral configurations.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. A two-sheeted cover illustrates why branch data alone does not fix a square class.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+[![Plate 2. A two-sheeted cover illustrates why branch data alone does not fix a square class.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Triangle products appear in the Pfaffian of a skew commutator.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+[![Plate 3. Triangle products appear in the Pfaffian of a skew commutator.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. Vertex sign switches preserve all triangle products.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+[![Plate 4. Vertex sign switches preserve all triangle products.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. An aligned four-set reduces outside vertices to sign cuts.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+[![Plate 5. An aligned four-set reduces outside vertices to sign cuts.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. Three outside vertices force rigidity; six vertices admit a counterexample.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+[![Plate 6. Three outside vertices force rigidity; six vertices admit a counterexample.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/clebsch-passages/visual_proof/guide.pdf#page=7)
 
 </details>
 

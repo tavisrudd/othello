@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Read the paper](frobenius_avoidance.pdf) · [Source](frobenius_avoidance.tex) · [Verification](verification/README.md)
+[Read the paper](https://tavisrudd.github.io/frobenius-avoidance/frobenius_avoidance.pdf) · [Source](frobenius_avoidance.tex) · [Verification](verification/README.md)
 
 **We determine which finite sets of residual Frobenius ratios can
 be avoided for every finite list of forbidden eigenvalues in

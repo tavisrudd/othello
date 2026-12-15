@@ -4,26 +4,26 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Manuscript (PDF)](main.pdf) · [Visual companion (PDF)](visual_proof/distribution_visual_proof.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/skewness-distribution/main.pdf) · [Visual companion (PDF)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) · [TeX source](main.tex) · [Build instructions](verification/README.md)
 
 How can we recover the exact density of signed sample skewness from its behaviour at one end of its range? For n ≥ 3 independent observations from a common normal distribution, we give a system of n − 2 differential equations that carries the density across every critical value. On each interval between critical values we determine the least order of a scalar differential equation for the density. Allowing polynomial nonlinearities saves one derivative for odd n and none for even n. We also obtain sharp bounds for recurrences of the even moments. Continuing solutions around the critical values gives a group of transformations called monodromy. For six observations one real hypergeometric integral gives the density. Periods of a K3 surface explain the two exceptional primes in the matrix reductions of the monodromy group. For seven observations the group has infinite index in the integral orthogonal group, yet an integral isometry can be matched by monodromy at every modulus exactly when it can be matched modulo 30. The resulting congruence closure has index 480. Finite quotients of odd order separate the elements of determinant-one monodromy but miss an involution in its integral congruence closure.
 
 ## Visual companion
 
-Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. Plates 5 and 6 follow a solution around a loop. The last two plates explain why the matrices at three and five must agree on a permutation and how one modulus tests all the others. The [visual guide](visual_proof/distribution_visual_proof.pdf) collects all nine pages. The [manuscript](main.pdf) gives the proofs.
+Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. Plates 5 and 6 follow a solution around a loop. The last two plates explain why the matrices at three and five must agree on a permutation and how one modulus tests all the others. The [visual guide](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf) collects all nine pages. The [manuscript](https://tavisrudd.github.io/skewness-distribution/main.pdf) gives the proofs.
 
-[![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)](visual_proof/distribution_visual_proof.pdf)
+[![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
-<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
-<a href="#user-content-proof-plate-8"><img src="visual_proof/pages/page-9.png" width="110" alt="Go to proof plate 8"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=9"><img src="visual_proof/pages/page-9.png" width="110" alt="Go to proof plate 8"></a>
 </p>
 
 <details>
@@ -31,35 +31,35 @@ Why does a formula for the density need a correction when it crosses a critical 
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Centering and rescaling put the sample on a sphere. For three observations, six arcs give a probability of one third.](visual_proof/pages/page-2.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 1. Centering and rescaling put the sample on a sphere. For three observations, six arcs give a probability of one third.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. A line meets a parabola twice. Choosing the two higher entries of a six-observation sample gives fifteen stationary points.](visual_proof/pages/page-3.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 2. A line meets a parabola twice. Choosing the two higher entries of a six-observation sample gives fifteen stationary points.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Continuing around a critical value adds a segment where a squared radius would be negative. Removing it gives the crossing rule.](visual_proof/pages/page-4.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 3. Continuing around a critical value adds a segment where a squared radius would be negative. Removing it gives the crossing rule.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. The six-observation density has a corner and two vertical tangents. A triangular integration region explains how to obtain tail probabilities.](visual_proof/pages/page-5.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 4. The six-observation density has a corner and two vertical tangents. A triangular integration region explains how to obtain tail probabilities.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=7)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. A loop permutes three letters in the same way at three and five. Only three of nine pairs with matching signs agree.](visual_proof/pages/page-8.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 7. A loop permutes three letters in the same way at three and five. Only three of nine pairs with matching signs agree.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=8)
 
 <a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 8. The square classes at three and five determine the sign at seven. The three factors of the index multiply to 480.](visual_proof/pages/page-9.png)](visual_proof/distribution_visual_proof.pdf)
+[![Plate 8. The square classes at three and five determine the sign at seven. The three factors of the index multiply to 480.](visual_proof/pages/page-9.png)](https://tavisrudd.github.io/skewness-distribution/visual_proof/distribution_visual_proof.pdf#page=9)
 
 </details>
 

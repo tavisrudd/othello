@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-second-fibre/sym5_fano_second_fibre.pdf) · [TeX source](sym5_fano_second_fibre.tex) · [Verification guide](verification/README.md)
 
 **We prove from certified enclosures and the functional equation that, for the elliptic curve $E:y^2=x^3-3024x-26136$, a second fibre of the Fano family, the normalized ratio of the second derivative at the centre of $L(\mathrm{Sym}^5 E,s)$ to the height determinant of two Fano cycles on $E^5$ agrees with $405/29^3$ to relative error below $1.13\times10^{-6}$.** The certified inputs are enclosures of the real heights and of the $L$-series sums. The finite height coefficients on this fibre are a further input: they are computed and recorded in a public supplement, but proved in no manuscript. The local factors of the $L$-function at 2 and 3, and with them its functional equation with the stated conductor, are assumed. Assume in addition the Bloch–Kato leading-term formula, the central vanishing $L(3)=0$, that the two cycles span the rank-two motivic group, finiteness of the Bloch–Kato quotients and nondegeneracy of the height pairing. Then the ratio is rational and lies in one of eight square classes, and no other fraction of the shape the formula allows, with numerator and denominator at most $10^6$, lies in the certified interval. Compared with the curve 176c2, the fibre changes the split multiplicative prime from 11 to 29 and the sign of the discriminant. Exact equality and central vanishing remain open.
 

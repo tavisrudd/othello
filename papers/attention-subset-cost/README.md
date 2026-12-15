@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/support.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
+[Manuscript (PDF)](https://tavisrudd.github.io/attention-subset-cost/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
 
 How many original key–value pairs must remain available to approximate
 softmax attention uniformly over a ball of queries? We prove sharp
@@ -28,21 +28,21 @@ are asymptotic to $\min(N,R)$.
 ## Visual companion
 
 Can a token discarded today become indispensable tomorrow, even if
-we can change every surviving weight? The [six-plate guide](visual_proof/support.pdf)
+we can change every surviving weight? The [six-plate guide](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf)
 starts with an equal-mass example and explains how the general lower
 bound survives refitting. That bound allows a heavy last token.
 The paper supplies the quantitative interpolation estimates.
 
-[![Cover. Adding one unit at value one separates equal averages with different total masses.](visual_proof/pages/page-1.png)](visual_proof/support.pdf)
+[![Cover. Adding one unit at value one separates equal averages with different total masses.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
 </p>
 
 <details>
@@ -50,27 +50,27 @@ The paper supplies the quantitative interpolation estimates.
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Three rows carry equal attention mass. Each row is indispensable for one of the three possible endings.](visual_proof/pages/page-2.png)](visual_proof/support.pdf)
+[![Plate 1. Three rows carry equal attention mass. Each row is indispensable for one of the three possible endings.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. Cross multiplication reduces derivative matching to one vector per monomial plus one normalization row.](visual_proof/pages/page-3.png)](visual_proof/support.pdf)
+[![Plate 2. Cross multiplication reduces derivative matching to one vector per monomial plus one normalization row.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Subtraction reveals the denominator only when both continuations use the same prefix weights.](visual_proof/pages/page-4.png)](visual_proof/support.pdf)
+[![Plate 3. Subtraction reveals the denominator only when both continuations use the same prefix weights.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. A cubic separates two grids and a quadratic isolates a point on one of them without multiplying the tests.](visual_proof/pages/page-5.png)](visual_proof/support.pdf)
+[![Plate 4. A cubic separates two grids and a quadratic isolates a point on one of them without multiplying the tests.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. With one random tape, losing a distinct prefix type leaves at most one successful ending.](visual_proof/pages/page-6.png)](visual_proof/support.pdf)
+[![Plate 5. With one random tape, losing a distinct prefix type leaves at most one successful ending.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. One extra family of scalar moments suffices in a stream. When keys equal values, differentiation supplies both sums.](visual_proof/pages/page-7.png)](visual_proof/support.pdf)
+[![Plate 6. One extra family of scalar moments suffices in a stream. When keys equal values, differentiation supplies both sums.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/attention-subset-cost/visual_proof/support.pdf#page=7)
 
 </details>
 

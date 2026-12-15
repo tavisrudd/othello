@@ -54,7 +54,9 @@ with tempfile.TemporaryDirectory() as tmp:
             raise SystemExit(f"Run make update-visual. Stale files: {stale}")
         readme = (root / "README.md").read_text()
         embedded = re.findall(r"\[!\[[^\]]+\]\(visual_proof/pages/([^)]+)\)\]"
-                              r"\(visual_proof/cubic-guide\.pdf\)", readme)
-        if embedded != images:
+                              r"\(https://tavisrudd\.github\.io/cubic-theta-notes/"
+                              r"visual_proof/cubic-guide\.pdf(#page=\d+)?\)", readme)
+        if embedded != [(name, f"#page={i}" if i > 1 else "")
+                        for i, name in enumerate(images, 1)]:
             raise SystemExit("Check the README links and plate order.")
     print(f"Visual guide and {len(images)} page images verified.")

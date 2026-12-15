@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [TeX source](main.tex)
+[Manuscript (PDF)](https://tavisrudd.github.io/surviving-multiple-losses/main.pdf) · [TeX source](main.tex)
 
 A purchase supplies a subspace of a finite vector space. We prove
 that a cheapest spanning family surviving up to $k$ vulnerable purchase

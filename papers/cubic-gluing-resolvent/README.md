@@ -4,7 +4,7 @@
 
 Tavis Rudd · August 2026
 
-[Manuscript (PDF)](cubic_gluing_resolvent.pdf) · [TeX source](cubic_gluing_resolvent.tex)
+[Manuscript (PDF)](https://tavisrudd.github.io/cubic-gluing-resolvent/cubic_gluing_resolvent.pdf) · [TeX source](cubic_gluing_resolvent.tex)
 
 **We identify the five-sheet packet of stable principal gluing kernels on the nonstandard A₅-invariant pencil of cubic threefolds, three rational sheets and two golden ones, with the root and discriminant resolvents of the ordered two-torsion torsor on its elliptic norm axis.**
 

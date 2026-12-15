@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_griffiths_tower.pdf) · [TeX source](sym5_griffiths_tower.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-tower/sym5_griffiths_tower.pdf) · [TeX source](sym5_griffiths_tower.tex) · [Verification guide](verification/README.md)
 
 **The symmetric-fifth Griffiths group of an elliptic curve $`E`$ is the summand of the rational Griffiths group of $`E^5`$ cut out by the symmetric fifth power of $`H^1(E)`$. For the non-CM curve $`E=176\mathrm{c}2`$ over $`\overline{\mathbf Q}`$ we prove, under one hypothesis, that this group contains a subrepresentation of $`\operatorname{Gal}(\overline{\mathbf Q}/\mathbf Q)`$ isomorphic to $`\mathbf Q\oplus\bigoplus_{j\ge1}U_{3j}`$, which injects into the corresponding group over $`\mathbf C`$; in particular both are infinite-dimensional.**
 

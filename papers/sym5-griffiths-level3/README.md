@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24955034-blue.svg)](https://doi.org/10.5281/zenodo.24955034) · Originally published 2026-12-07 ([10.5281/zenodo.24955035](https://doi.org/10.5281/zenodo.24955035))
 
-[Manuscript (PDF)](sym5_griffiths_level3.pdf) · [TeX source](sym5_griffiths_level3.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-level3/sym5_griffiths_level3.pdf) · [TeX source](sym5_griffiths_level3.tex) · [Verification guide](verification/README.md)
 
 **We reduce the level-three exceptional locus of the symmetric-fifth Griffiths problem for elliptic curves over ℚ from eight modular-sheet curves to three, of which two map to explicit curves of genus three, and carry out arithmetic descents on the sheet curve $`Y`$ and the complement $`H_1`$.**
 

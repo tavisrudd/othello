@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_fano_rigidity.pdf) · [TeX source](sym5_fano_rigidity.tex) · [References](refs.bib)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-rigidity/sym5_fano_rigidity.pdf) · [TeX source](sym5_fano_rigidity.tex) · [References](refs.bib)
 
 Two Fano surface cycles are known to give independent Selmer classes on all but finitely many rational fibres of an elliptic family over a double cover of X₀(3) for each fixed prime ℓ ≥ 7. **We prove that after normalization they generate the entire first Galois cohomology of the twisted symmetric fifth Tate module over L(u), for every number field L and every prime ℓ ≥ 7.** At five, two punctures coalesce. The cup product identifies the inertia invariants with parabolic cohomology on the special fibre. Two short counts determine the line of vectors with finite local Galois orbit in the direct parabolic space. Its primitive norm generates (19) over ℤ[1/30].
 

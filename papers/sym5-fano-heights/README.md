@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
 **We prove, by a computer-assisted interval calculation, that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by $`2\Omega R`$, where Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions. The number $`q_0`$ is read off from the computed value; it is the only rational number with denominator at most $`10^{44}`$ in the enclosure. A rational rescaling of either cycle or of the pairing multiplies $`q`$ by a rational number, so the agreement does not test such normalizations.
 

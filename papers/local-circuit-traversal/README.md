@@ -4,23 +4,23 @@
 
 Tavis Rudd · December 2026
 
-[Preprint (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/guide.pdf) · [TeX source](main.tex)
+[Preprint (PDF)](https://tavisrudd.github.io/local-circuit-traversal/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) · [TeX source](main.tex)
 
 How little probability can a local circuit leave outside two orthogonal subspaces while transferring a state between them? When each gate has zero matrix elements from source to target, we prove that the sum of the intermediate outside probabilities is at least the final target probability. Two-qubit gates on three qubits attain the optimal peak $1/(m-1)$ for exact transfer in every length $m\ge2$. We also determine the sharp order of the peak energy guaranteed by the commuting Hamiltonian construction of Gosset, Mehta and Vidick. For a fixed lower bound on the sum of the two input layers, the order changes from $m^{-2}$ below one to $m^{-3/2}$ at one and $m^{-1}$ above one. The inverse-square regime requires input layers that do not commute. A signed probability tracks the transfer even when the two layers interfere.
 
 ## Visual companion
 
-How much probability must pass through the other six strings on the way from 000 to 111? This [five-plate guide](visual_proof/guide.pdf) follows a sharp five-gate transfer, then uses a signed probability to explain the three energy scales of the commuting Hamiltonian construction.
+How much probability must pass through the other six strings on the way from 000 to 111? This [five-plate guide](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf) follows a sharp five-gate transfer, then uses a signed probability to explain the three energy scales of the commuting Hamiltonian construction.
 
-[![Cover. In a five-gate transfer, each of four intermediate states puts exactly one quarter of its probability outside the source and target.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+[![Cover. In a five-gate transfer, each of four intermediate states puts exactly one quarter of its probability outside the source and target.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="150" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="150" alt="Go to proof plate 5"></a>
 </p>
 
 <details>
@@ -28,23 +28,23 @@ How much probability must pass through the other six strings on the way from 000
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. The pulled-back target lies in the target plus outside space, so the gain cannot exceed the previous outside probability.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+[![Plate 1. The pulled-back target lies in the target plus outside space, so the gain cannot exceed the previous outside probability.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. Alternating the untouched bit and matching the two branch overlaps realizes the optimal peak with two-qubit gates.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+[![Plate 2. Alternating the untouched bit and matching the two branch overlaps realizes the optimal peak with two-qubit gates.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Direct transitions add an angle in the abstract recursion. In the flagged construction each of the six outside strings in the last register costs one.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+[![Plate 3. Direct transitions add an angle in the abstract recursion. In the flagged construction each of the six outside strings in the last register costs one.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. Each untouched bit defines a different four-string slice. Removing three strings leaves the same target for telescoping.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+[![Plate 4. Each untouched bit defines a different four-string slice. Removing three strings leaves the same target for telescoping.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. Forward trips carry more probability than returns. The two transition widths differ, and commuting data layers preclude inverse-square scaling below one at fixed positive threshold.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+[![Plate 5. Forward trips carry more probability than returns. The two transition widths differ, and commuting data layers preclude inverse-square scaling below one at fixed positive threshold.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/local-circuit-traversal/visual_proof/guide.pdf#page=6)
 
 </details>
 

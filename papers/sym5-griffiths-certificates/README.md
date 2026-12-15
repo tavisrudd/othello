@@ -4,7 +4,7 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Read the paper (PDF)](main.pdf) · [Source](main.tex) · [Build](#build)
+[Read the paper (PDF)](https://tavisrudd.github.io/sym5-griffiths-certificates/main.pdf) · [Source](main.tex) · [Build](#build)
 
 We prove that if a number field $F$ has a real place or a place of odd
 local degree above 3, then for all but finitely many $j$ in $F$ and

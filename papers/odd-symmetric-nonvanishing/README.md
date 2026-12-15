@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](odd_symmetric_nonvanishing.pdf) · [Visual guide](visual_proof/odd_guide.pdf) · [TeX source](odd_symmetric_nonvanishing.tex) · [References](refs.bib)
+[Manuscript (PDF)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf) · [Visual guide](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) · [TeX source](odd_symmetric_nonvanishing.tex) · [References](refs.bib)
 
 We prove a simultaneous nonvanishing theorem for all odd symmetric powers of a fixed finite family of non-CM elliptic curves over ℚ. We construct one sequence of cyclic fields. Given any Dirichlet twist with nonzero central value, we can discard finitely many initial fields so that every finite-order character of the remaining compositum preserves nonvanishing. Each prime-power degree with sufficiently large underlying prime occurs infinitely often.
 
@@ -12,19 +12,19 @@ For a finite list of such twists we count cyclic fields of degree $p^m$ that can
 
 ## Visual companion
 
-Can we choose the fields before we know which central value to preserve? The [seven-plate guide](visual_proof/odd_guide.pdf) follows two twists through a single row of the construction. The last three plates show how the first surviving term of a period helps count possible first fields, and why the starting index matters.
+Can we choose the fields before we know which central value to preserve? The [seven-plate guide](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf) follows two twists through a single row of the construction. The last three plates show how the first surviving term of a period helps count possible first fields, and why the starting index matters.
 
-[![Cover. Four nonzero central values have different starting fields. All four rows work from the fifth field on.](visual_proof/pages/page-1.png)](visual_proof/odd_guide.pdf)
+[![Cover. Four nonzero central values have different starting fields. All four rows work from the fifth field on.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
-<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
 </p>
 
 <details>
@@ -32,31 +32,31 @@ Can we choose the fields before we know which central value to preserve? The [se
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Two active coordinates give a mixed twist that separate tests would miss.](visual_proof/pages/page-2.png)](visual_proof/odd_guide.pdf)
+[![Plate 1. Two active coordinates give a mixed twist that separate tests would miss.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. Odd powers of a root of order four occupy the two positions that avoid one, even after a sign change.](visual_proof/pages/page-3.png)](visual_proof/odd_guide.pdf)
+[![Plate 2. Odd powers of a root of order four occupy the two positions that avoid one, even after a sign change.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Projection and evaluation have identical weights after reduction, preserving a nonzero element for Fourier inversion.](visual_proof/pages/page-4.png)](visual_proof/odd_guide.pdf)
+[![Plate 3. Projection and evaluation have identical weights after reduction, preserving a nonzero element for Fourier inversion.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. Each old twist fills a row of five products. A ramified prime splits in every other field.](visual_proof/pages/page-5.png)](visual_proof/odd_guide.pdf)
+[![Plate 4. Each old twist fills a row of five products. A ramified prime splits in every other field.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. After omitting the trivial character, three nonzero diagonal entries certify three choices in the example.](visual_proof/pages/page-6.png)](visual_proof/odd_guide.pdf)
+[![Plate 5. After omitting the trivial character, three nonzero diagonal entries certify three choices in the example.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. Multiplication by the square of the variable retains five of seven basis directions in the free model.](visual_proof/pages/page-7.png)](visual_proof/odd_guide.pdf)
+[![Plate 6. Multiplication by the square of the variable retains five of seven basis directions in the free model.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=7)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. The lower bound with a moving tail exceeds the fixed-tail upper bound for large primes and small positive epsilon.](visual_proof/pages/page-8.png)](visual_proof/odd_guide.pdf)
+[![Plate 7. The lower bound with a moving tail exceeds the fixed-tail upper bound for large primes and small positive epsilon.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/odd-symmetric-nonvanishing/visual_proof/odd_guide.pdf#page=8)
 
 </details>
 

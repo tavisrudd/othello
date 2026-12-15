@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747) · Originally published 2026-08-03 ([10.5281/zenodo.21766748](https://doi.org/10.5281/zenodo.21766748))
 
-[Manuscript (PDF)](conference_cut_spectra.pdf) · [TeX source](conference_cut_spectra.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf) · [TeX source](conference_cut_spectra.tex) · [Verification guide](verification/README.md)
 
 **We prove that every balanced cut of a real symmetric 6 × 6 conference matrix has the same normalized squared singular spectrum {1/5, 4/5, 4/5}, and that order six is the unique nontrivial symmetric conference order with this property.** For the associated transfer, the twenty balanced sign vectors are exactly the maximizers of each degree-three Schur sector over the full control cube.
 

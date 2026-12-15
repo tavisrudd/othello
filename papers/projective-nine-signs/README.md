@@ -4,7 +4,7 @@
 
 Tavis Rudd · Working notes · December 2026
 
-[Read the paper (PDF)](main.pdf) · [Visual guide](visual_proof/signs-guide.pdf) · [Source](main.tex) · [Geometric argument](geometry.tex) · [Build](#build)
+[Read the paper (PDF)](https://tavisrudd.github.io/projective-nine-signs/main.pdf) · [Visual guide](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf) · [Source](main.tex) · [Geometric argument](geometry.tex) · [Build](#build)
 
 Take the twelve roots of $x^3(x^3-24)^3=j(x^3-27)$ and form their
 splitting field over the rationals. At each root adjoin a square root of
@@ -30,22 +30,22 @@ among radicals at roots that need never be rational individually.
 
 ## Visual companion
 
-[**Where did the eighth sign go?**](visual_proof/signs-guide.pdf)
+[**Where did the eighth sign go?**](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf)
 
 One rational square can cut the degree in half. But a relation among
 several roots could do the same thing, even if none of them is rational.
 The guide follows that possibility to a curve where four choices of
 signs share just enough information to settle the question.
 
-[![Cover. Four triples of signs with one sign fixed.](visual_proof/pages/page-1.png)](visual_proof/signs-guide.pdf)
+[![Cover. Four triples of signs with one sign fixed.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="150" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="150" alt="Go to proof plate 5"></a>
 </p>
 
 <details>
@@ -53,23 +53,23 @@ signs share just enough information to settle the question.
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Each triple admits four even sign changes, giving at most 256 patterns.](visual_proof/pages/page-2.png)](visual_proof/signs-guide.pdf)
+[![Plate 1. Each triple admits four even sign changes, giving at most 256 patterns.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. At the rational root −48/35, two squares force one sign to stay fixed.](visual_proof/pages/page-3.png)](visual_proof/signs-guide.pdf)
+[![Plate 2. At the rational root −48/35, two squares force one sign to stay fixed.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Cancelling shared factors exposes a pair and gives a double cover of genus one.](visual_proof/pages/page-4.png)](visual_proof/signs-guide.pdf)
+[![Plate 3. Cancelling shared factors exposes a pair and gives a double cover of genus one.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. Each oriented choice agrees once with each other choice in its fibre.](visual_proof/pages/page-5.png)](visual_proof/signs-guide.pdf)
+[![Plate 4. Each oriented choice agrees once with each other choice in its fibre.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. Changing the last mark from 2 to −1 changes the answer while preserving the pattern of dots.](visual_proof/pages/page-6.png)](visual_proof/signs-guide.pdf)
+[![Plate 5. Changing the last mark from 2 to −1 changes the answer while preserving the pattern of dots.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/projective-nine-signs/visual_proof/signs-guide.pdf#page=6)
 
 </details>
 

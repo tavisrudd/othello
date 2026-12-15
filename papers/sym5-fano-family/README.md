@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex) · [Verification and replay](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-family/sym5_fano_family.pdf) · [TeX source](sym5_fano_family.tex) · [Verification and replay](verification/README.md)
 
 **For each fixed prime $`\ell\ge7`$, two Fano surface cycles give independent Bloch–Kato Selmer classes over $`\mathbb Q`$ for the symmetric fifth power of $`E_u`$ at all but finitely many rational parameters $`u`$.** The family comes from the pencil of $`A_5`$-invariant cubic threefolds over a double cover of $`X_0(3)`$. After a common normalization the classes span a saturated lattice. An enlargement of index $`s`$ becomes integral over a number field of degree $`s^6`$, and every field realizing that enlargement has degree divisible by $`s^6`$. The exceptional set is ineffective and may depend on the prime.
 

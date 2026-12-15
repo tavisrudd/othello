@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](optimal_selmer_fields.pdf) · [TeX source](optimal_selmer_fields.tex) · [Verification script](verify_optimal.py)
+[Manuscript (PDF)](https://tavisrudd.github.io/optimal-selmer-fields/optimal_selmer_fields.pdf) · [TeX source](optimal_selmer_fields.tex) · [Verification script](verify_optimal.py)
 
 **We prove that for a full signed-permutation Galois representation with coordinate permutation group $`H`$, the least extension degree giving a fixed space of dimension at least $`r`$ is $`2^r`$ times the least index in $`H`$ of a pointwise stabilizer of $`r`$ coordinates, attained by fixing those signed coordinates.**
 

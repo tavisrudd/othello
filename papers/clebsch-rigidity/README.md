@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21652792-blue.svg)](https://doi.org/10.5281/zenodo.21652792) · Originally published 2026-07-28 ([10.5281/zenodo.21652793](https://doi.org/10.5281/zenodo.21652793))
 
-[**Open the manuscript (PDF) →**](clebsch_rigidity.pdf) · [Computational companion (PDF)](clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Geometry from absence (PDF)](visual_proof/guide.pdf) · [Golden ratio proof (PDF)](visual_proof/golden-ratio/guide.pdf)
+[**Open the manuscript (PDF) →**](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity.pdf) · [Computational companion (PDF)](https://tavisrudd.github.io/clebsch-rigidity/clebsch_rigidity_computational_companion.pdf) · [Verification guide](verification/README.md) · [Geometry from absence (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf) · [Golden ratio proof (PDF)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf)
 
 ## Summary
 
@@ -26,21 +26,21 @@ problem to finitely many fields.
 
 ### Geometry from absence
 
-Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](visual_proof/guide.pdf).
+Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [print guide](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf).
 
-[![Cover. Six marked points and the geometry forced by their missing directions.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+[![Cover. Six marked points and the geometry forced by their missing directions.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf)
 
 <p>
 <a id="geometry-thumbnails" name="geometry-thumbnails"></a><a name="user-content-geometry-thumbnails"></a>
-<a href="#user-content-geometry-plate-1"><img src="visual_proof/pages/page-2.png" width="80" alt="Go to geometry plate 1"></a>
-<a href="#user-content-geometry-plate-2"><img src="visual_proof/pages/page-3.png" width="80" alt="Go to geometry plate 2"></a>
-<a href="#user-content-geometry-plate-3"><img src="visual_proof/pages/page-4.png" width="80" alt="Go to geometry plate 3"></a>
-<a href="#user-content-geometry-plate-4"><img src="visual_proof/pages/page-5.png" width="80" alt="Go to geometry plate 4"></a>
-<a href="#user-content-geometry-plate-5"><img src="visual_proof/pages/page-6.png" width="80" alt="Go to geometry plate 5"></a>
-<a href="#user-content-geometry-plate-6"><img src="visual_proof/pages/page-7.png" width="80" alt="Go to geometry plate 6"></a>
-<a href="#user-content-geometry-plate-7"><img src="visual_proof/pages/page-8.png" width="80" alt="Go to geometry plate 7"></a>
-<a href="#user-content-geometry-plate-8"><img src="visual_proof/pages/page-9.png" width="80" alt="Go to geometry plate 8"></a>
-<a href="#user-content-geometry-plate-9"><img src="visual_proof/pages/page-10.png" width="80" alt="Go to geometry plate 9"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="80" alt="Go to geometry plate 1"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="80" alt="Go to geometry plate 2"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="80" alt="Go to geometry plate 3"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="80" alt="Go to geometry plate 4"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="80" alt="Go to geometry plate 5"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="80" alt="Go to geometry plate 6"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="80" alt="Go to geometry plate 7"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=9"><img src="visual_proof/pages/page-9.png" width="80" alt="Go to geometry plate 8"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=10"><img src="visual_proof/pages/page-10.png" width="80" alt="Go to geometry plate 9"></a>
 </p>
 
 <details>
@@ -48,56 +48,56 @@ Reconstructing the Clebsch code from its deep-hole syndrome locus. Read the [pri
 
 <a id="geometry-plate-1" name="geometry-plate-1"></a><a name="user-content-geometry-plate-1"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 1. Nearest-word decoding and its translation into projective geometry.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+[![Plate 1. Nearest-word decoding and its translation into projective geometry.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=2)
 
 <a id="geometry-plate-2" name="geometry-plate-2"></a><a name="user-content-geometry-plate-2"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 2. Six points, fifteen chords and twelve uncovered directions.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+[![Plate 2. Six points, fifteen chords and twelve uncovered directions.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=3)
 
 <a id="geometry-plate-3" name="geometry-plate-3"></a><a name="user-content-geometry-plate-3"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 3. Triple chord intersections and the secant coverage count.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+[![Plate 3. Triple chord intersections and the secant coverage count.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=4)
 
 <a id="geometry-plate-4" name="geometry-plate-4"></a><a name="user-content-geometry-plate-4"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 4. Pairings of six vertices bound triple concurrences along each chord.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+[![Plate 4. Pairings of six vertices bound triple concurrences along each chord.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=5)
 
 <a id="geometry-plate-5" name="geometry-plate-5"></a><a name="user-content-geometry-plate-5"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 5. A quadratic containing the holes forces an extremal concurrence pattern.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+[![Plate 5. A quadratic containing the holes forces an extremal concurrence pattern.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=6)
 
 <a id="geometry-plate-6" name="geometry-plate-6"></a><a name="user-content-geometry-plate-6"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 6. A projective frame and three concurrences determine the coordinates.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+[![Plate 6. A projective frame and three concurrences determine the coordinates.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=7)
 
 <a id="geometry-plate-7" name="geometry-plate-7"></a><a name="user-content-geometry-plate-7"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 7. The golden quadratic fixes the configuration over F₁₁.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
+[![Plate 7. The golden quadratic fixes the configuration over F₁₁.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=8)
 
 <a id="geometry-plate-8" name="geometry-plate-8"></a><a name="user-content-geometry-plate-8"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 8. Nearest-error supports recover matchings and hexagon combinatorics.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
+[![Plate 8. Nearest-error supports recover matchings and hexagon combinatorics.](visual_proof/pages/page-9.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=9)
 
 <a id="geometry-plate-9" name="geometry-plate-9"></a><a name="user-content-geometry-plate-9"></a>[↑ Thumbnails](#user-content-geometry-thumbnails)
 
-[![Plate 9. Paired conic directions recover the signs of the conference operator.](visual_proof/pages/page-10.png)](visual_proof/guide.pdf)
+[![Plate 9. Paired conic directions recover the signs of the conference operator.](visual_proof/pages/page-10.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/guide.pdf#page=10)
 
 </details>
 
 ### Why Fifteen Lines Force the Golden Ratio
 
-The [second guide](visual_proof/golden-ratio/guide.pdf) follows the incidence argument in six plates. How do ten triple concurrences force a quadratic equation? The last two plates trace the consequence for decoder ambiguity and the conference matrix.
+The [second guide](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf) follows the incidence argument in six plates. How do ten triple concurrences force a quadratic equation? The last two plates trace the consequence for decoder ambiguity and the conference matrix.
 
-[![Cover. Twelve missed directions constrain the six points that drew the chords.](visual_proof/golden-ratio/pages/page-1.png)](visual_proof/golden-ratio/guide.pdf)
+[![Cover. Twelve missed directions constrain the six points that drew the chords.](visual_proof/golden-ratio/pages/page-1.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf)
 
 <p>
 <a id="golden-ratio-thumbnails" name="golden-ratio-thumbnails"></a><a name="user-content-golden-ratio-thumbnails"></a>
-<a href="#user-content-golden-ratio-plate-1"><img src="visual_proof/golden-ratio/pages/page-2.png" width="128" alt="Go to golden ratio plate 1"></a>
-<a href="#user-content-golden-ratio-plate-2"><img src="visual_proof/golden-ratio/pages/page-3.png" width="128" alt="Go to golden ratio plate 2"></a>
-<a href="#user-content-golden-ratio-plate-3"><img src="visual_proof/golden-ratio/pages/page-4.png" width="128" alt="Go to golden ratio plate 3"></a>
-<a href="#user-content-golden-ratio-plate-4"><img src="visual_proof/golden-ratio/pages/page-5.png" width="128" alt="Go to golden ratio plate 4"></a>
-<a href="#user-content-golden-ratio-plate-5"><img src="visual_proof/golden-ratio/pages/page-6.png" width="128" alt="Go to golden ratio plate 5"></a>
-<a href="#user-content-golden-ratio-plate-6"><img src="visual_proof/golden-ratio/pages/page-7.png" width="128" alt="Go to golden ratio plate 6"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=2"><img src="visual_proof/golden-ratio/pages/page-2.png" width="128" alt="Go to golden ratio plate 1"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=3"><img src="visual_proof/golden-ratio/pages/page-3.png" width="128" alt="Go to golden ratio plate 2"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=4"><img src="visual_proof/golden-ratio/pages/page-4.png" width="128" alt="Go to golden ratio plate 3"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=5"><img src="visual_proof/golden-ratio/pages/page-5.png" width="128" alt="Go to golden ratio plate 4"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=6"><img src="visual_proof/golden-ratio/pages/page-6.png" width="128" alt="Go to golden ratio plate 5"></a>
+<a href="https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=7"><img src="visual_proof/golden-ratio/pages/page-7.png" width="128" alt="Go to golden ratio plate 6"></a>
 </p>
 
 <details>
@@ -105,27 +105,27 @@ The [second guide](visual_proof/golden-ratio/guide.pdf) follows the incidence ar
 
 <a id="golden-ratio-plate-1" name="golden-ratio-plate-1"></a><a name="user-content-golden-ratio-plate-1"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 1. Syndromes outside the chords correspond to the hardest decoding errors.](visual_proof/golden-ratio/pages/page-2.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 1. Syndromes outside the chords correspond to the hardest decoding errors.](visual_proof/golden-ratio/pages/page-2.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=2)
 
 <a id="golden-ratio-plate-2" name="golden-ratio-plate-2"></a><a name="user-content-golden-ratio-plate-2"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 2. A triple concurrence changes how many points the fifteen chords cover.](visual_proof/golden-ratio/pages/page-3.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 2. A triple concurrence changes how many points the fifteen chords cover.](visual_proof/golden-ratio/pages/page-3.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=3)
 
 <a id="golden-ratio-plate-3" name="golden-ratio-plate-3"></a><a name="user-content-golden-ratio-plate-3"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 3. Twelve holes force ten triple concurrences.](visual_proof/golden-ratio/pages/page-4.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 3. Twelve holes force ten triple concurrences.](visual_proof/golden-ratio/pages/page-4.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=4)
 
 <a id="golden-ratio-plate-4" name="golden-ratio-plate-4"></a><a name="user-content-golden-ratio-plate-4"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 4. The five unused matchings force the golden quadratic in a projective normal form.](visual_proof/golden-ratio/pages/page-5.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 4. The five unused matchings force the golden quadratic in a projective normal form.](visual_proof/golden-ratio/pages/page-5.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=5)
 
 <a id="golden-ratio-plate-5" name="golden-ratio-plate-5"></a><a name="user-content-golden-ratio-plate-5"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 5. Two matchings join to form a hexagon.](visual_proof/golden-ratio/pages/page-6.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 5. Two matchings join to form a hexagon.](visual_proof/golden-ratio/pages/page-6.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=6)
 
 <a id="golden-ratio-plate-6" name="golden-ratio-plate-6"></a><a name="user-content-golden-ratio-plate-6"></a>[↑ Thumbnails](#user-content-golden-ratio-thumbnails)
 
-[![Plate 6. A signed pentagon makes distinct rows of the conference matrix orthogonal.](visual_proof/golden-ratio/pages/page-7.png)](visual_proof/golden-ratio/guide.pdf)
+[![Plate 6. A signed pentagon makes distinct rows of the conference matrix orthogonal.](visual_proof/golden-ratio/pages/page-7.png)](https://tavisrudd.github.io/clebsch-rigidity/visual_proof/golden-ratio/guide.pdf#page=7)
 
 </details>
 

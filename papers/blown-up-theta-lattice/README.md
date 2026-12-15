@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036585-blue.svg)](https://doi.org/10.5281/zenodo.22036585) · Originally published 2026-08-21 ([10.5281/zenodo.22036586](https://doi.org/10.5281/zenodo.22036586))
 
-[Download the paper (PDF)](blown_up_theta_lattice.pdf)
+[Download the paper (PDF)](https://tavisrudd.github.io/blown-up-theta-lattice/blown_up_theta_lattice.pdf)
 
 This paper computes the integral lattice
 `IH^3(Theta,Z) = H^3(Bl_0 Theta,Z)` for the theta divisor of the intermediate

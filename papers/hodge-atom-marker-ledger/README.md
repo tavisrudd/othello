@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22036390-blue.svg)](https://doi.org/10.5281/zenodo.22036390) · Originally published 2026-08-21 ([10.5281/zenodo.22036391](https://doi.org/10.5281/zenodo.22036391))
 
-[Download the paper (PDF)](hodge_atom_marker_ledger.pdf)
+[Download the paper (PDF)](https://tavisrudd.github.io/hodge-atom-marker-ledger/hodge_atom_marker_ledger.pdf)
 
 This short companion note identifies the standard Hodge-atom construction
 with an occurrence-indexed marker ledger. It separates the abstract atom

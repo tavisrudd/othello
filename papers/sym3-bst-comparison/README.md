@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](sym3-bst-comparison.pdf) · [TeX source](sym3-bst-comparison.tex) · [Mathematical supplement](height-calculation.md) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym3-bst-comparison/sym3-bst-comparison.pdf) · [TeX source](sym3-bst-comparison.tex) · [Mathematical supplement](height-calculation.md) · [Verification guide](verification/README.md)
 
 **We prove that, under stated hypotheses on the height computation and on a computer-assisted evaluation of the $L$-function, the following holds for the elliptic curve $E:y^2+xy=x^3+x^2+x$ (Cremona 39a4) and the two cycles on $E^3$ that Buhler, Schoen and Top construct at the parameter $t=5/2$: the ratio $L''(2)/(2\Omega R)$ agrees with $1/638976=1/(2^{14}\cdot3\cdot13)$ to about thirteen significant digits, and every other rational in the certified interval has denominator greater than $1.5\times10^{13}$.** Here $L''(2)$ is the central second derivative of the symmetric-cube $L$-function, $\Omega$ the primitive period and $R$ the height determinant of the cycles; central vanishing $L(2)=0$ is not proved. The hypotheses concern the frames, local orders and transported potentials of the height computation and the correctness of the $L$-value evaluation; the reduction of the heights to adelic means of rational functions, the local data of the $L$-function and the comparison itself are proved. Limits at degenerating fibres fix the finite-place height corrections independently of the $L$-value. An uncertified numerical value of $L''(2)$ agrees to thirty-eight digits. Exact equality remains open.
 

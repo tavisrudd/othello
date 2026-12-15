@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [Visual guide](visual_proof/ordered.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
+[Manuscript (PDF)](https://tavisrudd.github.io/ordered-reconstruction/main.pdf) · [Visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
 
 Which single distribution best approximates every law in a family?
 Consider laws on a finite space indexed by finitely many ordered
@@ -24,19 +24,19 @@ reconstruction of the individual trials achieves only $2^{-m}$.
 
 ## Visual companion
 
-You have 24 units to divide among four columns. Can you cover ten units in each of three different arrangements? The [visual guide](visual_proof/ordered.pdf) uses this example to explain the general path bound, the binomial reconstruction algorithm and the cost of requiring independent outputs.
+You have 24 units to divide among four columns. Can you cover ten units in each of three different arrangements? The [visual guide](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf) uses this example to explain the general path bound, the binomial reconstruction algorithm and the cost of requiring independent outputs.
 
-[![Cover. Two extreme columns and a third profile share two strips of height three.](visual_proof/pages/page-1.png)](visual_proof/ordered.pdf)
+[![Cover. Two extreme columns and a third profile share two strips of height three.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
-<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
 </p>
 
 <details>
@@ -44,31 +44,31 @@ You have 24 units to divide among four columns. Can you cover ten units in each 
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. Interval superlevel sets make the new area equal to the distance from the preceding row.](visual_proof/pages/page-2.png)](visual_proof/ordered.pdf)
+[![Plate 1. Interval superlevel sets make the new area equal to the distance from the preceding row.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. Adding the fair row leaves 42 units uncovered across three rows, forcing error at least 14 in 24.](visual_proof/pages/page-3.png)](visual_proof/ordered.pdf)
+[![Plate 2. Adding the fair row leaves 42 units uncovered across three rows, forcing error at least 14 in 24.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Buying the longest surviving strips covers ten units per row with purchases of ten, seven and seven.](visual_proof/pages/page-4.png)](visual_proof/ordered.pdf)
+[![Plate 3. Buying the longest surviving strips covers ten units per row with purchases of ten, seven and seven.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. The count blocks need ten, four and ten units. Splitting the four evenly works for every bias.](visual_proof/pages/page-5.png)](visual_proof/ordered.pdf)
+[![Plate 4. The count blocks need ten, four and ten units. Splitting the four evenly works for every bias.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. Two counts enter together with unequal heights. Reflection and averaging recover the symmetric law.](visual_proof/pages/page-6.png)](visual_proof/ordered.pdf)
+[![Plate 5. Two counts enter together with unequal heights. Reflection and averaging recover the symmetric law.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. Each individual probability drop is bounded by the total drop across the competing prefixes.](visual_proof/pages/page-7.png)](visual_proof/ordered.pdf)
+[![Plate 6. Each individual probability drop is bounded by the total drop across the competing prefixes.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=7)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. Independent fair signs assign only three units to each constant string. The joint law assigns ten.](visual_proof/pages/page-8.png)](visual_proof/ordered.pdf)
+[![Plate 7. Independent fair signs assign only three units to each constant string. The joint law assigns ten.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/ordered-reconstruction/visual_proof/ordered.pdf#page=8)
 
 </details>
 

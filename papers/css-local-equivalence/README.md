@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Preprint (PDF)](main.pdf) · [TeX source](main.tex)
+[Preprint (PDF)](https://tavisrudd.github.io/css-local-equivalence/main.pdf) · [TeX source](main.tex)
 
 When do two quantum codes differ only by a change of basis at each site? We prove that for CSS codes on labelled sites of prime dimension, every local-unitary equivalence can be replaced by a local Clifford equivalence. On each common indecomposable block, the two check spaces may be exchanged and their coordinates rescaled by reciprocal factors. Comparing conditional states separates the sites where both Pauli axes mix. On the remaining sites, phases cancel across four coordinate sets. We construct a canonical representative and a conversion in a cubic number of field operations. For a code encoding one qudit, products of single-site Clifford gates realize every logical Clifford exactly when the two check spaces on the block encoding that qudit are diagonally equivalent.
 

@@ -6,7 +6,7 @@ Tavis Rudd — December 2026.
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](elliptic_integral_hodge.pdf)
+[**Open the paper (PDF) →**](https://tavisrudd.github.io/elliptic-integral-hodge/elliptic_integral_hodge.pdf)
 
 On a product of complex elliptic curves, every rational Hodge class is a
 rational combination of algebraic cycles. Over the integers the question is
@@ -99,7 +99,7 @@ fails on LaTeX warnings.
 
 ## Files
 
-- [Manuscript PDF](elliptic_integral_hodge.pdf) and
+- [Manuscript PDF](https://tavisrudd.github.io/elliptic-integral-hodge/elliptic_integral_hodge.pdf) and
   [LaTeX source](elliptic_integral_hodge.tex), with sections in
   [`sections/`](sections/) and the bibliography in `refs.bib`.
 - [`verification/`](verification/) contains the appendix certificate and the

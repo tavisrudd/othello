@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [Visual guide](visual_proof/simulation.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
+[Manuscript (PDF)](https://tavisrudd.github.io/private-multisampling/main.pdf) · [Visual guide](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
 
 How much privacy budget does it cost to simulate a product law
 when the simulator learns its parameter from a sample?
@@ -23,19 +23,19 @@ $1/C$ as $C$ grows after the proportional limit.
 
 ## Visual companion
 
-Why does one ball break into shells? The [visual guide](visual_proof/simulation.pdf) follows the cap on the local density through Gaussian smoothing. For a fixed alphabet, as input and output lengths grow at a fixed ratio, the optimum changes shape as soon as that ratio exceeds one. The final bounds concern this limit.
+Why does one ball break into shells? The [visual guide](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf) follows the cap on the local density through Gaussian smoothing. For a fixed alphabet, as input and output lengths grow at a fixed ratio, the optimum changes shape as soon as that ratio exceeds one. The final bounds concern this limit.
 
-[![Cover. A ball and a schematic set of rings represent local noise before smoothing at input ratios one and above one.](visual_proof/pages/page-1.png)](visual_proof/simulation.pdf)
+[![Cover. A ball and a schematic set of rings represent local noise before smoothing at input ratios one and above one.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf)
 
 <p>
 <a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
-<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
-<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
-<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
-<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
-<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
-<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
-<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=8"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
 </p>
 
 <details>
@@ -43,31 +43,31 @@ Why does one ball break into shells? The [visual guide](visual_proof/simulation.
 
 <a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 1. A common privacy floor and cap permit 89 percent overlap for a two-draw example.](visual_proof/pages/page-2.png)](visual_proof/simulation.pdf)
+[![Plate 1. A common privacy floor and cap permit 89 percent overlap for a two-draw example.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=2)
 
 <a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 2. The simulator pays for the height before smoothing and earns overlap afterward.](visual_proof/pages/page-3.png)](visual_proof/simulation.pdf)
+[![Plate 2. The simulator pays for the height before smoothing and earns overlap afterward.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=3)
 
 <a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 3. Filling to the cap above the threshold and leaving the rest empty eliminates both shaded losses.](visual_proof/pages/page-4.png)](visual_proof/simulation.pdf)
+[![Plate 3. Filling to the cap above the threshold and leaving the rest empty eliminates both shaded losses.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=4)
 
 <a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 4. A proposed last radius would leave the entire distant tail underfilled, forcing positive density beyond the cutoff.](visual_proof/pages/page-5.png)](visual_proof/simulation.pdf)
+[![Plate 4. A proposed last radius would leave the entire distant tail underfilled, forcing positive density beyond the cutoff.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=5)
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. The two translated strips bound the integral of the middle strip across the corner.](visual_proof/pages/page-6.png)](visual_proof/simulation.pdf)
+[![Plate 5. The two translated strips bound the integral of the middle strip across the corner.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=6)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. The horizontal distance between equal-overlap crossings measures the extra log budget.](visual_proof/pages/page-7.png)](visual_proof/simulation.pdf)
+[![Plate 6. The horizontal distance between equal-overlap crossings measures the extra log budget.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=7)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 7. Successive column sums of the Gaussian transition table test centered balls on a fixed grid.](visual_proof/pages/page-8.png)](visual_proof/simulation.pdf)
+[![Plate 7. Successive column sums of the Gaussian transition table test centered balls on a fixed grid.](visual_proof/pages/page-8.png)](https://tavisrudd.github.io/private-multisampling/visual_proof/simulation.pdf#page=8)
 
 </details>
 
