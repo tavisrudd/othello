@@ -1,0 +1,208 @@
+#+title: The fixed Euler factors without classifying definite forms · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Where global classification enters
+:PROPERTIES:
+:ID: org:01a2784e-ed90-72e2-8626-45beac54b135
+:ADDED: [2026-12-14 Mon 23:06]
+:END:
+
+Use [[https://arxiv.org/pdf/1206.0882v5][Mok]] on the hyperbolic rank-six group, with untwisted
+transfer. In particular retain 2.4.2, 2.4.10, localization
+after 2.4.11, 2.5.1 and 2.5.2. The classification is an
+import, with the upstream status in [[file:classification-chain.org][the classification audit]]
+and [[file:weighted-transfer.org][the weighted transfer check]]. This note replaces the
+definite comparison at the end of §6.6 in the direct proof.
+
+The simple conjugate self-dual cusp form \(\Pi_0^\vee\)
+has the required sign. The sign in 2.4.2 is forced by
+localization at either real place. The distinct argument
+exponents \(\pm1,\pm3,\pm5\) each give parity minus
+by evaluation at \(-1\). Use Lemma 2.2.1 and Remark 2.2.2
+to obtain \(\kappa=+\). Its transfer comes from the untwisted
+group. Temperedness follows from
+[[https://arxiv.org/pdf/2108.06998v1][LTXZZ deformation Proposition 2.3.3(1)]]. With trivial
+global component quotient, select the two holomorphic
+members of lowest type \((3^3;-3^3)\), spherical members
+at every good place and any allowed remaining members.
+
+This discrete \(\sigma_0\) is cuspidal. In the contrary case
+take cuspidal support of a nonzero proper constant term.
+Langlands' square-integrability criterion gives a nonzero
+real exponent. A proper Levi here is a product of restriction
+of scalars general linear groups and a smaller unitary group,
+whose center has split rank zero. Thus a general linear
+block has a nonzero real twist of a unitary cuspidal
+representation. At almost every split place the local
+spherical support contains this entire twisted block,
+by unramified induction. The absolute value of its determinant
+would differ from one, impossible for a subset of the tempered
+roots. Equivalently apply the residual-spectrum argument
+of Chen–Zou 7.3 restricted to this quasi-split group.
+
+Apply the [[file:period-inputs.org][doubling calculation]], [[file:whittaker-type.org][the compact test at 13]],
+the split auxiliary and spherical tests and [[file:direct-period.org][the definite
+projection]]. Write \(\tau=\overline{\sigma_1}\) for the
+cuspidal representation entering the odd lift. Its split
+supercuspidal component at \(t\) forces simple generic
+transfer \(\Xi=\mathrm{BC}(\tau)\), as proved in the first
+local argument of [[file:classification-chain.org][the classification audit]]. At \(q_i\)
+the local representation is supercuspidal, so no nonzero
+real inducing exponents are possible. The bounded packet
+is identified by disjointness, giving \(B\otimes\mu\).
+At infinity the lowest type \((4^3;-3^3)\) gives doubled
+Harish-Chandra coordinates \(7,5,3,-1,-3,-5\) in the
+chosen embeddings. Thus \(\Xi\) is RACSDC and tempered.
+Set \(\Pi^\natural=\Xi\mu^{-1}\). Its argument exponents
+are \(6,4,2,-2,-4,-6\), negated at the conjugates.
+
+* Project first
+:PROPERTIES:
+:ID: org:01a2784e-ed90-72e2-8626-45bdb13b6c14
+:ADDED: [2026-12-14 Mon 23:06]
+:END:
+
+Take the actual irreducible definite pair with nonzero
+period. The two projections of the theta kernels give
+nonzero local maps
+\[
+ \omega_6\longrightarrow \sigma_{0,v}\boxtimes\pi_{0,v}^\vee,
+ \qquad
+ \omega_7\longrightarrow \tau_v\boxtimes\pi_{1,v}.
+\]
+Indeed integrate against the conjugate input and a dual
+output vector. Fix pure data away from the place retaining
+a nonzero pairing. On the remaining smooth vectors the
+functional takes values in the smooth bidual by the compact
+stabilizer of each Schwartz function and admissibility.
+This works at every finite place, including when a
+particular product of spherical Schwartz vectors projects
+to zero.
+
+At a good split place apply the matrix calculation of §6.6
+(lines 480–502 of =06b-period.tex=), including at 29.
+Ichino 8.4 gives the odd twist by \(\mu^{-1}\) and singleton
+one. In equal ranks the raw right action is through inverse
+transpose, so the dualization of matrix supports restores
+the original support after cancellation of the half
+Jacobians. Thus the even support after dualizing is
+\(\Pi_0\). No multiplicity calculation enters.
+
+At an unramified nonsplit place use the unlabelled assertions
+of [[https://arxiv.org/pdf/1409.6824v2][Gan–Ichino 4.1(iii), 4.4(i)(a) and (ii)(b)]].
+With \(\chi_W=1\), the even splitting is trivial and
+the odd splitting is \(\mu\). The nonzero odd lift has
+parameter \((\phi_\tau\otimes\mu^{-1})\oplus1\),
+whether or not \(\phi_\tau\) contains \(\mu\). Alternatively
+the spherical calculation below suffices. No prescription
+of an enhanced label at \(q_i\) on the definite group is
+needed. The exceptional set is finite and fixed before
+the moving prime is chosen.
+
+* Good inert places by a Jacquet module
+:PROPERTIES:
+:ID: org:01a2784e-ed90-72e2-8626-45bc9cdecbda
+:ADDED: [2026-12-14 Mon 23:06]
+:END:
+
+Here is Sol's direct calculation. Omit the finitely many
+places of ramification of the fixed data, the forms and
+the two outputs. The unramified groups are quasi-split.
+Use the Schrödinger formulas of [[https://arxiv.org/pdf/2402.12159v2][Li §2.1]] with \(m=6,7\),
+\(\chi=\chi_{V_m}\), \(X=E^3\), for \(E/D\) the local
+quadratic extension. Let \(P_X\) be the Siegel parabolic
+of the source. A tempered spherical input embeds in normalized
+induction from an unramified unitary principal series
+\(\rho\) of \(\mathrm{GL}(X)\). Indeed the unramified unitary
+principal series of the source is semisimple and contains
+its spherical constituent. Frobenius reciprocity gives a
+nonzero map
+\[
+       r_{P_X}\omega_m \longrightarrow \rho\boxtimes\pi ,
+\]
+where \(\pi\) denotes the projected local output in the
+preceding maps. The normalized Jacquet module consists of
+Schwartz functions on \(T:X\to V_m\) with \(T^*T=0\).
+For the ordinary coinvariants this is restriction, since
+the Siegel radical acts by characters indexed by \(T^*T\).
+Functions vanishing on that locus are killed locally in
+coinvariants, hence globally by a finite compact-open
+partition of the support. Locally constant compactly
+supported functions on the closed locus extend. The Levi
+action is
+\[
+ f(T)\longmapsto\chi(\det a)|\det a|_E^c f(h^{-1}Ta),
+                 \qquad c=(m-3)/2 .
+\]
+
+Filter by rank, beginning with the open rank-three stratum.
+For rank \(k<3\) fibre over the kernel. In normalized
+induction from its stabilizer the \(\mathrm{GL}_{3-k}\)
+factor acts by \(\chi|\cdot|^{c-k/2}\) on the determinant.
+Indeed it acts trivially on the quotient defining \(T\)
+and the half modulus contributes \(k/2\). The exponent
+is strictly positive. By second adjointness there is no
+map to \(\rho\), whose opposite Jacquet constituents
+have unitary central characters on each block by the
+geometric lemma. This includes \(k=0\) by the center.
+The original map is therefore nonzero on rank three.
+
+Fibre now over the image \(Z\). In normalized induction
+for the target parabolic \(P_Z\) the fibre is
+\(\mathcal S(\mathrm{GL}_3(E))\) with action
+\[
+     (a,l)f(y)=\chi(\det a)
+         |\det a/\det l|_E^c f(l^{-1}ya).
+\]
+Here the half modulus on \(l\) has exponent \(c\), and
+the remaining group \(U(V_{m-6})\) acts trivially.
+Tensor with \(\rho^\vee\) and take diagonal source-Levi
+coinvariants. Contraction with the nonzero map gives a
+nonzero map to \(\pi\). The fibre coinvariants identify
+with \((\chi\circ\det)\rho^\vee\) by
+\[
+ f\otimes v\longmapsto
+       \int f(y)\chi(\det y)|\det y|_E^c\rho^\vee(y)v\,dy .
+\]
+After multiplying the vector-valued functions by the three
+indicated factors this is integration on the right regular
+module. Its kernel is spanned by differences of translates
+as seen on compact cosets. This operation commutes with
+the target induction by its compact picture, or by exactness
+and commutation with direct sums using the cokernel defining
+coinvariants. Thus \(\pi\) is a spherical constituent of
+the resulting normalized target induction. At an inert
+place \(\chi\) is trivial or unramified quadratic and the
+base change of the source spherical torus lists the three
+roots together with their inverses. Passing to the dual
+permutes that list. The target has precisely these roots
+twisted by \(\chi^{-1}\) and in odd rank an extra one.
+This proves the asserted good inert comparison by Satake.
+
+* What survives
+:PROPERTIES:
+:ID: org:01a2784e-ed90-72e2-8626-45bbcc780cff
+:ADDED: [2026-12-14 Mon 23:06]
+:END:
+
+Consequently the standard Euler factors are those of
+\(\Pi_0\) and \(\Pi^\natural\boxplus1\) almost everywhere.
+This replaces the appeal to Chen–Zou 2.1 at the beginning
+of [[file:marked-vertex-row.org][the marked row]] and supplies item 1 of
+[[file:odd-by-parity.org][the odd argument]], up to its indicated dual convention.
+For the odd Galois representation apply deformation 2.3.3
+to \(\Xi\) first, then tensor with the algebraic character
+for \(\mu^{-1}|\cdot|_F^{-1/2}\) and twist by three.
+At \(q_i\) the monodromy vanishes by irreducibility, so
+the prescription on inertia is exact by 2.3.3(2a). It
+includes the order-seven scalar. This use of \(B\) comes
+from the quasi-split source. There is no need to read the
+parameter of the definite target at that bad place.
+
+The argument retains the local split matrix correspondence,
+the quasi-split classification and standard local and global
+Galois results. It removes the application of a global
+classification theorem to either fixed definite output.
+It makes no assertion about every dependency in proofs of
+the imported results. Gan–Ichino v2 PDF SHA-256
+=4aaf7bd6281dd8726cdfca2de32b6f515924a8277865684fc9e011770ec0be5e=.
