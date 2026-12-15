@@ -1,0 +1,123 @@
+#+title: From the leakage frontier to powers of cycles · two-sided cusps for Lovász theta
+#+date: 2026-12-14
+
+* Source, definition and scope
+:PROPERTIES:
+:ID: org:01a277d4-ed8c-7098-956e-89b05bd534c6
+:ADDED: [2026-12-14 Mon 20:52]
+:END:
+
+This is a mathematical offshoot of [[file:oscillation-audit.org][the rational grid]]. The frequency support and cosine equations for that grid are precisely those in Bachoc, Pêcher and Thiéry, [[https://arxiv.org/pdf/1103.0444][On the theta number of powers of cycle graphs]], Proposition 3.1 and Definition 3.2. With their parameters k=p, d=b, normalize \(f_0\) to one and divide the other folded weights by \(2 f_0\) to obtain \(U_j\). Their Lemmas 3.3 and 3.4 give positivity of the frequency weights and optimality. In particular the atom \(\lambda=(1+2\sum U_j)/p=1/\vartheta\). Positivity on the *sample grid* beyond the prescribed zeros is a separate issue, handled asymptotically in our proof. Credit the original construction explicitly.
+
+For reduced \(q=p/b\ge2\), let \(\Theta(q)\) be the Lovász number of the graph on p equally spaced points joined at positive circular distances strictly below b steps. Thus this is the power \(C_p^{b-1}\), the complement of the circular complete graph. At integers \(\Theta(m)=m\). We use the exact product of Bachoc, Pêcher and Thiéry (BPT), Theorem 1.2. The following asymptotics are our derivations from it. These notes make no priority determination.
+
+* Two different exponents at every integer
+:PROPERTIES:
+:ID: org:01a277d4-ed8c-7098-956e-89af45bfea83
+:ADDED: [2026-12-14 Mon 20:52]
+:END:
+
+Fix an integer \(m\ge3\), take a sign \(\sigma=\pm1\), and set \(\delta=\sigma/m\). As a positive real x decreases to zero through rational values,
+\[
+ \Theta(m+\sigma x)=m+\sigma A_\delta x^{1+2\delta}
+                               +o(x^{1+2\delta}),
+\quad
+ A_\delta=
+ \frac{m\,\Gamma(1+\delta)^2\pi^{2\delta}
+      \delta\cos(\pi\delta)}{\sigma(1+2\delta)}
+     \int_0^1(\sin\pi y)^{-2\delta}\,dy>0.                 \tag{1}
+\]
+In particular the left difference quotient diverges and the right quotient tends to zero. The proof also gives the same limits for any monotone extension to real arguments.
+
+It suffices to take \(x=1/b\), \(p=mb+\sigma,\ D=p/m=b+\delta\). Indeed \(\Theta\) is increasing in the weak sense. For \(q\le q'\) the map \(i\mapsto\lfloor i p'/p\rfloor\) takes pairs separated by at least b steps in both directions to pairs separated by at least \(b'\) steps, since \(bp'/p\ge b'\). This is a homomorphism of complementary graphs, so apply monotonicity of theta (or pull back an orthonormal representation). Squeeze between consecutive reciprocal spacings.
+
+For the positive sign the nodes in BPT are \(\cos(2\pi j/D)\) for \(1\le j<b\). For the negative sign replace j by b−j in their list, since \(\lfloor jp/b\rfloor=mj-1\). Consequently
+\[
+ \Theta(q)=q\left(1+\sum_{n=1}^{b-1} P_n\right),\qquad
+ P_n=\prod_{j=1}^{b-1}
+       \left(1-\frac{\sin^2(\pi n/b)}{\sin^2(\pi j/D)}\right).
+\]
+Here \(P_n=P_{b-n}\). For \(1\le n\le b/2\) put \(y=n/b,\ X=Dy=n+\delta y\).
+
+** Uniform product estimate
+:PROPERTIES:
+:ID: org:01a277d4-ed8c-7098-956e-89ae9bac8b69
+:ADDED: [2026-12-14 Mon 20:52]
+:END:
+
+We claim
+\[
+ P_n=\frac{\sin\pi X}{\pi X}
+ \frac{\Gamma(1+\delta)^2}
+      {\Gamma(1+\delta-X)\Gamma(1+\delta+X)}
+ \left(\frac{\pi y}{\sin\pi y}\right)^{2+2\delta}
+ (1+O_m(b^{-1})).                                      \tag{2}
+\]
+To see this put \(H(t)=\log[\sin(\pi t)/(\pi t(1-t))]\), smoothly continued on \([-1/2,3/2]\), \(H_y(t)=H(t+y)+H(t-y)-2H(t)\), and \(F_y(t)=\log(1-y^2/t^2)\) for \(t>y\). Separate the two endpoint factors from each sine. Their infinite products for j≥1 are
+\(\prod(1-X^2/j^2)\prod(1-X^2/(j+\delta)^2)\),
+giving the first two factors of (2) by Euler's products. The residual logarithm is exactly
+\[
+ \sum_{j=1}^{b-1}H_y(j/D)
+ -\sum_{j=b}^\infty [F_y(j/D)+F_y((j+\delta)/D)] .
+\]
+The leading integrals cancel since \(\int_0^1 H_y=2\int_1^\infty F_y\). Indeed the shifted log absolute sine integrates periodically, and \(\int_0^\infty\log|1-y^2/t^2|\,dt=0\) by evaluating the antiderivative with terms \((t\pm y)\log|t\pm y|-2t\log t\), using the sum of the two signed shifts. The endpoint correction for the first sum is \(-(1+\delta)H_y(0)\) by symmetry. Those for the tails are \((1/2+\delta)F_y(1)\) and \(F_y(1)/2\). The trapezoid errors after multiplying by D are uniformly \(O_m(1/b)\) since the second derivatives on the finite interval and the integrals of the absolute second derivatives on the tails are bounded uniformly in y. Combining with \(H_y(0)+F_y(1)=2\log(\sin(\pi y)/(\pi y))\) proves (2). The omitted tails are positive as products, so the signed formula holds.
+
+** Summing the small and large indices together
+:PROPERTIES:
+:ID: org:01a277d4-ed8c-7098-956e-89ad8e998287
+:ADDED: [2026-12-14 Mon 20:52]
+:END:
+
+Write
+\[
+ a=2\delta,\quad
+ C=\Gamma(1+\delta)^2\delta\sin(\pi\delta)/\pi,\quad
+ R_n=\Gamma(n-\delta)/\Gamma(n+1+\delta),
+\quad
+ W(y)=\frac{\sin(\pi\delta y)\sin(\pi\delta(1-y))}
+              {\pi\delta y\sin(\pi\delta)}
+           \left(\frac{\pi y}{\sin(\pi y)}\right)^{2+a}.
+\]
+Then \(W(0)=1\), and reflection in (2) gives
+\[
+                   -P_n=(C/b)R_n W(n/b)(1+O_m(1/b)).
+\]
+Indeed the reflected ratio is \(\Gamma(X-\delta)/\Gamma(1+\delta+X)\) and the sine product in the numerator has negative sign. Replacing X by n in that ratio and in the outside denominator X costs a relative \(O_m(1/b)\), since the argument displacement is \(O(n/b)\) and the logarithmic derivative is \(O_m(1/n)\).
+
+Now \(R_n=n^{-1-a}(1+O_m(n^{-1}))\) and
+\[
+ \sum_{n=1}^{B}R_n
+ =\frac{\Gamma(1-\delta)/\Gamma(1+\delta)
+  -\Gamma(B+1-\delta)/\Gamma(B+1+\delta)}{a}.
+\]
+For \(B=\lfloor b/2\rfloor\), the second quotient is \((b/2)^{-a}(1+O_m(1/b))\).
+Replace W by \(1+(W-1)\); the latter term gives a Riemann sum with integrable singularity \(O(y^{-a})\) since \(-1<a<1\). Explicitly,
+\[
+ \sum_{n=1}^{b-1}(-P_n)=
+ \frac{2C}b\frac{\Gamma(1-\delta)}{a\Gamma(1+\delta)}
+ +\frac{2C}{b^{1+a}}\left[
+ \int_0^{1/2}\frac{W(y)-1}{y^{1+a}}\,dy-\frac{2^a}a\right]
+ +o(b^{-1-a}).
+\]
+Counting a midpoint twice costs \(O_m(b^{-2-a})\). The relative errors in (2) contribute \(O_m(b^{-2}(1+b^{-a}))\), negligible at the stated order. By reflection the first term is exactly \(\delta/b\). In \(\Theta=q(1-\sum(-P_n))\) this cancels the linear change \(\sigma/b\), up to \(O_m(b^{-2})\).
+
+** The signed constant
+:PROPERTIES:
+:ID: org:01a277d4-ed8c-7098-956e-89acc3f7d583
+:ADDED: [2026-12-14 Mon 20:52]
+:END:
+
+The coefficient of \(b^{-1-a}\) in the sum is the finite-part integral
+\[
+ \Gamma(1+\delta)^2\pi^a\operatorname{FP}\int_0^1
+ \frac{f(y)}{(\sin\pi y)^{2+a}}\,dy,
+ \quad f(y)=\sin(\pi\delta y)\sin(\pi\delta(1-y)).
+\]
+Here finite part means truncate symmetrically at \(\epsilon,1-\epsilon\) and subtract the two leading endpoint divergences, each equal after including the prefactor to \(C\epsilon^{-a}/a\). For negative a this is the ordinary integral. With \(g(y)=(\sin\pi y)^{-a}\),
+\[
+ g''+a^2\pi^2 g=a(1+a)\pi^2(\sin\pi y)^{-2-a},\qquad
+ f''+a^2\pi^2 f=-2\pi^2\delta^2\cos(\pi\delta).
+\]
+Integrate twice by parts on the truncated interval. The boundary term \([fg'-f'g]\) after division by \(a(1+a)\pi^2\) and multiplication by the prefactor is \(2C\epsilon^{-a}/a+O_m(\epsilon^{1-a})\). Thus the coefficient is
+\(-\Gamma(1+\delta)^2\pi^a\delta\cos(\pi\delta)\int g/(1+a)\).
+This proves (1) with both signs. The same product proof was used only for m≥3. At m=2 the positive reciprocal sequence is the complement of an odd cycle, so the elementary theta formula in BPT (1)–(2) and squeezing give \(\Theta(2+x)=2+\pi^2 x^2/8+o(x^2)\).

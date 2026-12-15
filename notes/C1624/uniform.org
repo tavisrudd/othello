@@ -1,0 +1,65 @@
+#+title: Cycle powers · denominator-uniform expansion and exact periodization
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a277d5-d03a-7330-afcf-e2edcc9c4525
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Use [[file:theta.org][the notation and Bachoc–Pêcher–Thiéry input]]. For rational \(q=p/b\to\infty\), with no restriction on b,
+\[
+ \Theta(q)=q-\frac2q\sum_{n\ge1}\frac{\{nq\}(1-\{nq\})}{n^2}
+                         +O(q^{-2}).
+\]
+The implied constant is absolute. The series is continuous and periodic. Compare Theorem 5.1 of BPT, whose stated asymptotic fixes b and whose explicit estimate assumes \(p\ge4 b^3/\pi\) for \(b\ge3\). Our first term detects the residue including nonintegral phases arbitrarily close to an integer. The error is absolute. It does not give the fixed-integer cusp of [[file:theta.org][the companion calculation]].
+
+* Exact periodization
+:PROPERTIES:
+:ID: org:01a277d5-d03a-7330-afcf-e2ecc72333cc
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Write \(\xi_j=\{jq\}\) for all signed integers j. For \(n\ge1\) put
+\[
+ R_n=\prod_{j\in\mathbf Z\setminus\{0\}}
+             \left(1-\frac{n^2}{(j-\xi_j/q)^2}\right).
+\]
+The product converges absolutely for fixed n and vanishes if b divides n. Split the j indices into residue classes modulo b. The class zero contributes \(\mathrm{sinc}^2(\pi n/b)\). For representative \(1\le j<b\), the corresponding product equals
+\[
+  1-\frac{\sin^2(\pi n/b)}
+          {\sin^2(\pi(j-\xi_j/q)/b)}
+\]
+by Euler's sine product applied on the two-sided progression. The denominator is precisely \(\sin^2(\pi\lfloor jq\rfloor/p)\). Hence \(R_n\) is the n-th BPT product times the squared sinc, with the BPT product viewed as periodic. Sum over all signed n, assigning \(R_0=1\). The sum of these squared sinc factors on each residue class equals one by \(\sum_{j\in\mathbf Z}(x+j)^{-2}=\pi^2/\sin^2(\pi x)\), also at zero by continuity. As \(R_{-n}=R_n\) this yields
+\[
+                      \Theta(q)/q=1+2\sum_{n\ge1}R_n .
+\]
+This works also for b=1, with empty products. No passage between rational and irrational theta numbers is being used.
+
+* Uniform expansion
+:PROPERTIES:
+:ID: org:01a277d5-d03a-7330-afcf-e2ebdbb81638
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+If \(\xi_n\ne0\), the two factors at \(j=\pm n\) multiply to
+\[
+ -\frac{4\xi_n(1-\xi_n)}{n^2 q^2}(1+O(1/(nq))).
+\]
+With the shifts removed, the product excluding those two terms is \(1/4\) by removing the simple zero from each of the two sine products. The absolute logarithmic change on inserting the shifts is at most
+\[
+             \frac{C}q
+              \sum_{j\ge1,\ j\ne n}\frac{n^2}{j|j-n|(j+n)}
+             \le \frac{C'}q\log(2n).
+\]
+Indeed along shifts of size ≤1/2 each derivative of the logarithm in the shifted coordinate is bounded by an absolute constant times the displayed summand. Sum over \(j<n/2\), \(n/2\le j\le 2n\) excluding n, and the remaining cubic tail. Signs outside the extracted pair are unchanged in product. Consequently the error after factoring out the two small factors and \(1/4\) is bounded in absolute value by \(C''q^{-1}\log(2n)(2n)^{C'/q}\). For sufficiently large q this is summable against \(n^{-2}\) with total \(O(q^{-1})\), proving the assertion.
+
+In fact keeping the fractional parts fixed and replacing \(1/q\) by a complex variable z in the product gives a uniformly convergent analytic expansion on a common small disc. The same logarithmic estimate follows by integrating the logarithmic derivative along straight segments without encountering zeros off the extracted pair. After summation this gives coefficient functions of the phase and arbitrary orders of uniform absolute approximation by Taylor truncation. No individual regularity claim on the higher coefficients is needed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d5-d03a-7330-afcf-e2eae927e4ac
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+The denominator disappears because the omitted multiples of b supply the sinc weights which sum to one. The two near-zeros per index give the variance of rounding. Compare the fourth-power denominator in [[file:oscillation-audit.org][the leakage frontier]]. The two profiles have different smoothness. It is not established here how the higher terms control rational boundary behaviour away from integers.

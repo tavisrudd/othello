@@ -1,0 +1,42 @@
+#+title: C1624 · priority crossover with cycle powers
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a277d5-d048-7110-8b01-e5c70750a718
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Background and positive identification, zero sources read at full text, one partial source used for a claim. This is neither forward-citation closure nor a negative search. The exact finite candidate for the high-frequency interpolation in [[file:oscillation-audit.org][the fourth-order result]] has a direct predecessor. Keep the attribution with the proof even if self-contained. For the additional graph questions see [[file:theta.org][cusps]] and [[file:uniform.org][uniform expansion]].
+
+* Source register
+:PROPERTIES:
+:ID: org:01a277d5-d048-7110-8b01-e5c605cbcf29
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+- Christine Bachoc, Arnaud Pêcher and Alain Thiéry, [[https://arxiv.org/pdf/1103.0444][On the theta number of powers of cycle graphs]], arXiv:1103.0444v1, partial. Fetched PDF and locally inspected extracted passages of §1 (cycle conventions, (1)–(2), Theorem 1.2), §3 (Proposition 3.1 display (7), equation (13), Definition 3.2, Lemmas 3.3–3.4 statements), §5 opening and Theorem 5.1 statement. Cache =arXiv:1103.0444=, SHA-256 =f5f2f765802cd67b12fd67e5a9f520a51ea506ad17d87cf3a5f0bec66308c61c=. Source for the product formula, support, finite cosine system and old estimate. The atom identity and the use for the sine objective are our deductions. The finite LP in that source has no explicit nonnegativity constraint on the remaining sampled cosine values in (7), so keep our positivity check. Do not claim the candidate itself as new.
+
+* Queries
+:PROPERTIES:
+:ID: org:01a277d5-d048-7110-8b01-e5c5d7b972fb
+:ADDED: [2026-12-14 Mon 20:53]
+:END:
+
+Web text search on 2026-12-15 UTC. These were discovery queries for a constructive comparison. Only the source above entered our arguments. No conclusion about the remaining hits, no screened-set verdict or claim of priority.
+
+- Lovasz theta circular complete graphs explicit formula floor interpolation positive Bachoc Pecher Thiery
+- Turan problem on torus positive definite functions rational intervals extremal trigonometric quadrature Ivanov Rudomazina
+- circle positive definite functions linear programming average chord length Delsarte energy distance bounds circle
+- "powers of cycles" "theta" positive dual Schrijver equality circular complete graphs
+- "circular complete graphs" positive Fourier Lovasz Schrijver theta formula nonnegative weights Turan Bachoc
+- rational Turan problem periodic positive definite solved Ivanov Gorbachev Berdysheva extremal
+- Lovász theta circular complete graphs asymptotics continuity rational fraction powers cycle graphs improve Bachoc Pecher 2026
+- "theta" "circular complete graphs" asymptotic approximation Bachoc k/d uniform conjecture continuity
+- theta number fractional graphs circular graphs asymptotic spectrum continuity Zuiddam 2025
+- fraction graphs continuity Lovasz theta number rational circular Zuiddam Turan arxiv 2024 2025 Schrijver
+- "theta" "fraction graphs" circle graph continuity Zuiddam open problems 2026
+- "circular" Turán positive definite graph theta Gorbachev 2025 uniform 1-periodic
+- "theta" "fraction graphs" asymptotic spectrum limits Zuiddam continuity arxiv cycle powers "Lovász"
+- "Lovász" "theta" circular graphs continuity theta function rational Jeroen Zuiddam Turán problem periodic Gorbachev
+- "theta number" "powers of cycles" Lovasz continuity fractional circular graphs Lipschitz integers

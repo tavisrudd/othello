@@ -53,3 +53,5 @@ See [[file:report.org][finite mean costs and the sharp joint mean and peak budge
 [[file:frontier.org][Supporting lines and both endpoint laws]].
 [[file:asymptotic-check.org][Second-order verification, stability and odd-degree expansion]].
 [[file:polygon-check.org][Independent polygon and budget check, continuous envelope and fourth-order oscillation]].
+[[file:oscillation-audit.org][Exact fourth-order law and rational curvature]].
+[[file:graph-source.org][Grid precedent and source record]] · [[file:theta.org][Cycle-power cusps]] · [[file:uniform.org][Denominator-uniform expansion]].
