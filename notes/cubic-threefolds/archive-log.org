@@ -164,6 +164,7 @@
 - [2026-12-15 Tue 15:03] [[file:../C1671/index.org][C1671]] — Full-range exponent proved. Higher terms alone insufficient even in characteristic zero. Actual positive proportion open.
 - [2026-12-15 Tue 15:38] [[file:../C1672/index.org][C1672]] — Full-range count and explicit exponent integrated, reviewed, verified and locally tagged v0.3.0. Fixed-p proportion open.
 - [2026-12-15 Tue 15:54] [[file:../C1674/index.org][C1674]] — Precise reduction in 2026-12-15-report.org and regular.org. Inert packet calls removed. Central zero remains conditional. Next verify integral specialization on raised even space.
+- [2026-12-15 Tue 16:03] [[file:../C1675/index.org][C1675]] — 2026-12-15-report.org, edge.org, row.org and quotient.org. Zero extra loss in specialization. Exact even congruence under detected trace inputs. Next assemble the analytic period.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

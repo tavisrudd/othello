@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1675
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1674 direct central zero, Tavis continues
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 15:58]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 16:03]
+  Note: 2026-12-15-report.org, edge.org, row.org and quotient.org. Zero extra loss in specialization. Exact even congruence under detected trace inputs. Next assemble the analytic period.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Verify integral graph specialization and translated vertex divisibility for 176c
 
 Private notes/C1675 only. Use C1554 direct reduction and C1674. Require a proof with explicit remaining inputs or an exact obstruction.
 
-* TODO Verify integral graph specialization and translated vertex divisibility for 176c2
+* DONE Verify integral graph specialization and translated vertex divisibility for 176c2
 :PROPERTIES:
 :ID: org:01a27bee-1b97-7212-a055-289c51b105a6
 :ADDED: [2026-12-15 Tue 15:58]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 16:03] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Follow the contracted graph to inertia, test integral vertical classes against the marked row and verify the period valuation uniformly in depth.

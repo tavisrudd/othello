@@ -1,0 +1,120 @@
+#+title: C1675 · Integral specialization and exact even congruence for 176c2
+#+date: 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27bf2-4023-7591-9eee-86789b5cb11b
+:ADDED: [2026-12-15 Tue 16:03]
+:END:
+
+Pass under the specified inputs for =sym5-fano-selmer=.
+The strict-trait passage and vertical test impose zero
+additional loss. The geometry also produces a local fixed
+class testing to a unit even when the global period has
+positive valuation. Keep this distinction in the direct
+proof of [[file:../C1674/2026-12-15-report.org][C1674]]. No public edit.
+
+1. [[file:edge.org][Sol's edge check]] localizes the finite-coefficient spectral
+   sequence directly. Contract by the global odd functional.
+   On restriction to the strict trait, the odd model lift
+   gives the same arithmetic class via pullback along the
+   paired map. Only then apply independent even operators.
+2. [[file:row.org][Terra's marked-row check]] gives the entire image of the
+   vertical row, including the content of the counting test.
+   For primitive g₀ it is precisely (G). The graph value
+   is the fixed period times a unit. Consequently for every
+   integral split operator H killing its inertia restriction d,
+   \(v_\varpi(\phi_0(H))\ge L-a'\). Here a′ is the fixed
+   period valuation and L the moving depth. No factor
+   involving the torsor order enters.
+3. [[file:quotient.org][The second column]] gives the stronger local conclusion
+   \(S_*/(J,Z)=\mathcal O/(G)\) canonically as O-algebras.
+   Sol checked both bounds and the degree-u normalization.
+   This uses the detected trace comparison. The preceding
+   geometric surjection needs only the even inputs.
+4. Retain the [[file:../C1554/direct-coordinate.org][coordinate argument]] for the global class.
+   In the notation there, if the image of \(\varpi^k d\)
+   dies at precision m≤L, then \(\varpi^{k+L-m}sd=0\)
+   by the determinant intersection. The representative of
+   s has target value \(\varpi^{h_0}\). Step 2 gives
+   \(k\ge m-a'-h_0\). After the independent cost c of
+   killing the fixed bad localizations the strict inequality
+   \(m>a'+h_0+c\) still suffices.
+
+* Input check and boundary
+:PROPERTIES:
+:ID: org:01a27bf2-4023-7591-9eee-8677ad41be0e
+:ADDED: [2026-12-15 Tue 16:03]
+:END:
+
+Use [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], partial primary check,
+cache arXiv:1912.11942, PDF SHA-256
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+Checked Definition 3.3.4, 3.5.8, §5.1, opening of 5.2,
+5.2.5(1), 5.2.8, 5.3.6 and 5.4.6 on labels, 5.6.2,
+5.8.3 incidence exponents, (5.21)–(5.23), 5.11.5(3)
+statement and opening proof, and the line choice on p. 111.
+
+The moving prime is degree one on the real side, inert
+in the CM extension, unramified and odd. The chosen CM
+type has unramified quadratic reflex completion. Section
+5.1 asks for special inert. Its geometry applies without
+the extra degree-one reflex assumption in very special
+inert. Use the prescribed self-dual lattices at both
+places above p on the definite side, the paired level,
+and the raised model only at the selected place.
+Projectivity follows from 5.2.5 and proper generic fibre
+since the real field is quadratic. Both sets of definite
+labels have trivial Galois action after torsor return.
+The trace in 3.5.8 sums one component per orbit. The
+two coefficients in 5.11.5(3) have ratio u² before adding
+the common even row factor u.
+
+The application retains the geometric reciprocity theorem
+5.11.5(3), the corrected [[file:../C1554/rank-six-intersections.org][rank-six intersections]] and
+[[file:../C1554/marked-vertex-row.org][marked flag relations]]. Use [[file:../C1554/fixed-theta-transfer.org][the later fixed transfer]]
+for the spherical comparison. Retain free generic
+concentration, the [[file:../C1554/fermat-lift.org][odd fixed lift]] and its global
+invariance for the edge. The congruence algebra conclusion
+also uses the split polynomial, detected matrix units and
+trace comparison. This directed audit does not prove the
+analytic period, these general theorem inputs or the
+uniform adjoint estimate. It does not use Peng 3.2.3.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27bf2-4022-72e9-89cb-0b64d521d66e
+:ADDED: [2026-12-15 Tue 16:03]
+:END:
+
+- Settled. The apparent depth cost in the integral graph
+  comparison is zero. The degree of the intersection
+  contributes 1/u, and the second column evaluates to ID.
+  An arbitrary integral test against a primitive eigenvector
+  suffices. Projecting the input to an exact eigenlattice
+  could have introduced an unwarranted congruence loss.
+- Further consequence. The construction works simultaneously
+  for every vector in a saturated lattice M of counting
+  tests with the same character and spherical type. The
+  fixed extending classes surject onto
+  \(M^\vee/G M^\vee\). Indeed the counting pairing is
+  perfect and M is a direct summand over O, so any functional
+  is realized by a single f. The second column evaluated
+  on each g in M gives ID times that functional. Divide
+  by this common unit. Vertical evaluations belong to
+  G times the dual by testing a basis. Thus no multiplicity
+  one hypothesis enters the quotient.
+- Open. Can one dispense with h₀ for the global graph?
+  The exact algebra length alone cannot do this. For
+  example let O act on O/ϖ^{L+1} and take its submodule
+  generated by ϖ. The submodule maps isomorphically to
+  O/ϖ^L taking ϖ to one, but in the ambient reduction
+  modulo ϖ^L the element loses one exponent. This illustrates
+  the saturation issue alone. The actual proof uses the
+  bounded adjoint loss and needs no improvement.
+- Next verification gate. Assemble the doubling continuation,
+  coherent value and nonzero fixed period with the revised
+  split cuspidality and torus test. Check that one common
+  set of local data satisfies all of them. This is the
+  recommended next task before a full review. No incidental
+  discovery outside the intended specialization question.
