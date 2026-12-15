@@ -140,7 +140,7 @@ special linear group give exactly this section if the
 connected preimage misses the residual special linear
 group. Lift the section to a subgroup of \(N(T)/T\)
 for the maximal torus of the connected reductive quotient.
-The normalizer of a Sylow \(\ell\)-subgroup of the inverse
+Inside that subgroup the normalizer of a Sylow \(\ell\)-subgroup of the inverse
 image of \(C_\ell\) surjects onto the cyclic acting group
 by Sylow conjugacy. As in the linked proof the lift of
 this Sylow group through the torus centralizes it, and

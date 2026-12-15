@@ -1,0 +1,73 @@
+#+title: C1555 · Four inertia groups and the fixed coefficient
+
+* Assessment
+:PROPERTIES:
+:ID: org:01a27a1e-dde4-77f6-8ebe-392495759a7a
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Pass for cofinite.org and current.org item 1, with the good-reduction
+qualifier made explicit below. The arithmetic argument does not need
+the additional analytic hypotheses in item 3.
+
+Fix a prime ℓ ≥ 7 such that the geometric direct class b_ℓ is nonzero.
+This includes 7 and all sufficiently large primes by
+sym5-griffiths-exceptional/integral.tex 156–175. Work on the common
+open of admissible smooth fibres and étale degree-two pullbacks.
+Discarding additional finitely many parameters is harmless.
+
+* Checks
+:PROPERTIES:
+:ID: org:01a27a1e-dde4-77f6-8ebe-3923dcb8aaf2
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+- The four geometric punctures are the disjoint simple zero sets of
+  5u²−729 and u²−5. Both pullbacks are unramified there. Widths 1,3
+  in sym5-griffiths-exceptional/torsor.tex 342–351 survive the
+  degree-three transport. Its linear-monodromy lemma at 376 and
+  perfectness give the full geometric SL₂ even after a double cover.
+- Over Q(μ_ℓ) every deficient image gives a rational orbit on a
+  frame quotient over that field. If its order is divisible by ℓ,
+  two distinct fixed lines of conjugate transvections would generate
+  both full root groups over the prime field. Hence a line is fixed.
+  The line quotient has 2g−2 ≥ 2ℓ−6. For order prime to ℓ the coset
+  bound is d(2−4/ℓ). Both are positive. The finite list is taken
+  for this ℓ before applying Faltings.
+- Corestriction injects each geometric pullback, since 2 is invertible.
+  The deck signs are relative identities from c=3u/z and the odd
+  projector, as in sym5-fano-family/sym5_fano_family.tex 846ff.
+  Specialization uses its lines 733ff and the direct class in
+  torsor.tex 309ff. All denominators and isogeny degrees are ℓ-units.
+- For each projective combination the geometric translations fill M
+  by absolute simplicity of Sym⁵ and the central −I test. On Sym⁵ a
+  transvection has one block since 5! is a unit. Affine augmentation
+  has size seven, so even at ℓ=7 its ℓth power is identity. At most ℓ
+  fixed points give 2g−2 ≥ 2ℓ⁶−4ℓ⁵−4ℓ+4 > 0. No local splitting
+  of affine inertia is necessary. The finite list of ℓ+1 torsors
+  catches every rational dependence. The same −I argument on the
+  specialized linear group then gives both translations jointly.
+- Residual invariants vanish, excluding integral ℓ-torsion. Reduction
+  modulo ℓ detects primitivity, so the generated lattice is saturated.
+  For finite local conditions use good reduction at ℓ and the
+  projected closure on the good fifth power as in class29-audit.org
+  74–83. Away from ℓ the weight or Tate-line test and self-duality
+  kill rational H¹.
+
+* Quantifiers for current.org
+:PROPERTIES:
+:ID: org:01a27a1e-dde4-77f6-8ebe-39222dbe6b8a
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+For any fixed such ℓ the residual assertions hold outside a finite
+set S_ℓ. The stated good-model regulator argument gives the Selmer
+assertion there for u with E_u good at ℓ. Avoid suggesting that bad
+reduction at an arbitrary large fixed ℓ happens only finitely often.
+To cover all u outside S_ℓ choose ℓ ≡ 7 mod 60 outside the finite
+coefficient exclusions. Both 3 and 5 are nonsquares. Then the three
+forms in C1358/report.org 8–15 are units for every primitive pair,
+including ℓ dividing b. The same applies at seven. This yields the
+one-coefficient assertion of item 3 without interchanging quantifiers.
+For its updated analytic route retain the separate endpoint.org class
+change. No uniform exceptional set or effective determination follows.

@@ -39,8 +39,8 @@ above these two primes in the good spherical system.
 Perform the local construction of [[file:../C1554/whittaker-type.org][the compact type]]
 at all four. The character \(B\) and the wild coordinates
 are local to each prime. Use the matched pair at each
-rational prime. The determinant change by a sign on
-the elliptic matrix has disappeared, and ordinary reduction
+rational prime. Multiplication by −1 on
+the elliptic matrix preserves the determinant. Ordinary reduction
 at each auxiliary prime suffices for the principal series.
 
 Here is why one period works. In [[file:../C1554/direct-period.org][the finite prescription]]

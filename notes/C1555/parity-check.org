@@ -1,0 +1,74 @@
+#+title: Directed check of the two-form lemma and original four signs
+
+* Verdict and hypotheses
+:PROPERTIES:
+:ID: org:01a27a1e-ddd8-7230-a851-81c9b96720eb
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Pass for positive lower density by rational height, using the cited
+local constant identities and local Tate-module constancy. No Selmer
+implication was checked. The standalone lemma needs two nonsingular
+integral binary quadratics with disjoint projective roots over the
+algebraic closure, primitive coordinates, distinct-prime counting,
+a fixed finite exclusion set and finitely many nonempty local opens.
+Discard zeros. First shrink to fix any extra sign and all added
+excluded factors. Neither form needs to be irreducible.
+
+* Checks on the walk
+:PROPERTIES:
+:ID: org:01a27a1e-ddd8-7230-a851-81c80b85459f
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+- In DCBA minus ABCD the coefficient of VU−UV is
+  cd+ad−bc+ab+γabcd by Cayley–Hamilton on VU and UV.
+  Cubic words equal their reversals. This proves closure.
+- At the split prime T=BCD has T12=0 and T21/t=2cu(b−d) nonzero.
+  Both x and Tx avoid the kernel X in both trials, so Ax and ATx
+  reduce to Y without dividing by a nonunit. The four exposed
+  tests give three versus two hits. All other tests pair.
+- Require near-identity at every place used to freeze extra signs.
+  Fix new bad matrix primes identically for both trials. The stated
+  primitive sector count, linear height bound and at most eight
+  preimages give the claimed lower bound for both signs.
+
+* Original-field extension and useful repair
+:PROPERTIES:
+:ID: org:01a27a1e-ddd8-7230-a851-81c734ac7d4d
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Outside 2,3,5,11 the loci D,N are split multiplicative with
+conductor exponent five. At P the inverse tame pairs give even
+conductor. The sign χ₄(p)^vₚ(P) has locally constant global product
+after shrinking as stated. The following argument can replace
+the reference to numerical companions in sign-vectors.org, lines
+23–32. At 3 the class −11 is a square and at 11 the class 3 is a
+square. At infinity 3 is positive. In each case the four signs
+pair. At 2 pair each of 1 and 3 with its unramified −11 twist.
+The product is (−1)^(12+4)=+1 by C1554/analytic-inputs.org,
+lines 45–81. Elsewhere the unramified twist factors multiply to
+one. Thus the seed local types at 2,3,11 suffice with no analytic
+replay. Other neighborhoods require their own constant product.
+
+The three toggle primes exist by independence of 5,3,−11.
+The displayed first derivatives separate the eight *edge* pairs.
+The sixteen endpoint polynomials repeat each pair twice. Freeze
+the baseline ratio bits by fixing signs, exceptional valuations
+and units modulo 4,3,11 up to squares. Multiplicity-weighted
+contributions outside S pair, so the baseline ratio sum equals
+the actual sum, zero. Keep the fresh valuation-two primes outside
+the baseline S and omit them only from the sieve. Each toggles
+just the two ends of one edge. A spanning path realizes every
+even-sum change. Apply fixed-sign-field.org, lines 138–166, to
+individual values, never their product. Conditional loss through
+Y is at most 32/38. Choose Y large relative to the final box
+before bounding the absolute tail. The original sign sum remains
+odd, giving both signs with the chosen ratios.
+
+The optional compression also works. The cleared fourth matrix
+is (3n²+1508m²)I+mnV. Outside the fixed bad and resultant primes
+at most one determinant vanishes. Hence both incoming maps on
+the forward paths are invertible there. Avoiding the roots at
+the two inputs leaves exactly two image-root hits.

@@ -1,0 +1,288 @@
+#+title: C1555 · Which central zeros follow over the original field?
+#+date: 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b56529536a9a
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+The reduced direct implication transfers to the family
+and to the second fibre **after changing the elliptic
+test at the auxiliary primes**. It remains conditional
+on the theorem and comparison inputs below. The general
+conclusion concerns the base-changed product. The two
+individual rational conclusions have additional numerical
+evidence.
+
+Read [[file:current.org][the previous claims and six checks]] for the independent
+arithmetic and sign statements. Read [[file:../C1554/2026-12-14-direct-reduction.org][the 176c2 dependency map]]
+for the proof in order. Make three substitutions.
+
+1. Use [[file:descent-disposition.org][the reviewed hyperbolic descent]] for the two
+   global unitary transfers. The cold recommendation is
+   acceptance after minor revision on the indicated
+   assumptions. The disposition incorporates the comments.
+2. Use [[file:endpoint.org][the endpoint test]] in place of the original
+   diagonal class in the family and at 89. The fixed
+   line and the line with root \(p^2\) now force the
+   two extreme weights in the moving even comparison.
+3. For a class defined only over the CM field use
+   [[file:both-signs.org][the sign of conjugation]]. One can either select
+   the auxiliary sign after finding the class or fix
+   both pairs of auxiliary places simultaneously.
+
+The first substitution retains the applications of
+Labesse 5.1 and 5.3, Hamann–Lee, the local tempered
+correspondence and other imports detailed in the
+disposition. The conditional route no longer applies
+a global unitary packet classification to a moving
+cohomological constituent or to either fixed period
+output. The proof does not discharge Peng's comparison
+at a fixed prime, and no use of that conclusion is made.
+
+* Exact conditional implication
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b56487cc8ee7
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Let \(F\) be either of the two biquadratic CM fields
+below, \(E/\mathbf Q\) non-CM with good reduction at
+\(\ell\), and residual elliptic image
+\(\mathrm{GL}_2(\mathbf F_\ell)\). Use the following
+coefficient choices.
+
+| application | real subfield | imaginary generator | coefficient |
+|-------------+---------------+---------------------+-------------|
+| seed and seed box | \(\sqrt3\) | \(\sqrt{-11}\) | 29 |
+| reciprocal family | \(\sqrt3\) | \(\sqrt{-11}\) | large prime \(607\bmod660\) |
+| second fibre | \(\sqrt6\) | \(\sqrt{-3}\) | 89 |
+
+In the middle row the extra residue modulo 11 is
+convenient for copying the split auxiliary line literally.
+Dirichlet applies since 607 is prime to 660. We have
+\(\ell\equiv7\bmod60,\ \ell\equiv2\bmod11\), so
+3 and 5 are nonsquares and
+\((-11/\ell)=(\ell/11)=-1\). Thus the real and
+imaginary generators each give the unramified quadratic
+completion and the third quadratic field splits.
+At 29 and 89 the analogous third fields are respectively
+\(\mathbf Q(\sqrt{-33})\) and \(\mathbf Q(\sqrt{-2})\),
+also split. In each case the coefficient completion
+of the real field has degree two and splits in the
+CM extension. Its residue size is \(\ell^2\).
+The congruence refinement costs no family density since
+it selects the coefficient once.
+
+Under the imports at this individual datum we obtain
+\[
+ L(\mathrm{Sym}^5 E/F,3)\ne0
+  \quad\Longrightarrow\quad
+ H^1_f(F,\mathrm{Sym}^5 V_\ell(E)(-2))=0 .
+\]
+The contrapositive for a nonzero rational class requires
+only the positive auxiliary sign. There is no upper
+bound on Selmer dimension when the value vanishes.
+
+* Assembly at a single fibre
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b563f9f7a9bb
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Here are the interfaces to check in applying the dependency map.
+Its external hypotheses at each of these interfaces are retained,
+including those concerning integral models, local-global compatibility,
+trace identities, periods and concentration. Quantify over the moving
+levels within a fixed fibre. No uniformity across curves is needed.
+
+1. Start with symmetric fifth automorphy and solvable base change.
+   The full residual image retains the special linear group on
+   abelian extensions. The restricted fifth power is absolutely
+   irreducible, excluding a quadratic self-twist at each base
+   change step by restriction to the next field. See
+   [[file:minimal-bypass.org][the cuspidality argument]]. This avoids requiring a multiplicative
+   prime throughout the family.
+2. Prescribe the auxiliary places of [[file:both-signs.org][both signs]] before
+   choosing the level. Use [[file:descent-disposition.org][the two hyperbolic comparisons]] and
+   [[file:../C1554/period-inputs.org][the doubling inputs]] with [[file:../C1554/direct-period.org][the finite prescription]] and
+   [[file:../C1554/whittaker-type.org][the local types]]. Keep the archimedean gap two for
+   the auxiliary descent. Apply [[file:../C1554/fixed-theta-transfer.org][the fixed transfer]] to
+   the projected pair, retaining the good inert eigenvalues too.
+   The auxiliary characters are chosen locally. The second
+   conjugation sign changes no global period character.
+3. At a raising prime imitating the selected auxiliary place
+   the two split factors used in [[file:../C1554/pel-shift.org][generic concentration]] satisfy
+   the root tests of [[file:endpoint.org][the new class]]. Use [[file:../C1554/ordinary-frobenius.org][the full polynomial]]
+   before twisting. At the coefficient place the split auxiliary
+   field and inert real place above give the good hyperspecial
+   product in [[file:../C1554/coefficient-geometry.org][the integral comparison]]. The dual interval
+   \([-3,2]\) has width \(5\le(\ell-2)/2\). Retain the smooth
+   projective comparison hypotheses there.
+4. At the vertex use [[file:../C1554/fermat-lift.org][the lift]], [[file:../C1554/marked-vertex-row.org][the distinguished torsion]]
+   and [[file:../C1554/rank-six-intersections.org][the intersection row]]. For odd invariance take
+   [[file:../C1554/odd-by-parity.org][the parity route]] or [[file:../C1554/coherent-residue.org][the coherent residue]] with
+   [[file:../C1554/primitive-parity.org][primitive parity]]. Keep integral invariance with zero loss.
+   These steps have the same ranks and need no multiplicity one
+   assertion for the raised global system.
+5. For [[file:../C1554/even-without-transfer.org][the even reconstruction]] use the corrected endpoint
+   projector. With \(Q\) of order greater than six,
+   [[file:../C1554/raised-support.org][raised support]] leaves only the indicated monodromy entry.
+   Use [[file:../C1554/uniform-traces.org][trace control]] and [[file:../C1554/allen-adjoint.org][the adjoint input]] with
+   \(\ell>14\) and fixed bad support for this fibre. Neither
+   the exceptional parameters nor the denominators here must
+   be uniform in the family.
+6. A nonzero Selmer vector has a nonzero conjugation
+   projection. Make it primitive in its lattice and use
+   the corresponding auxiliary sign for affine detection.
+   Restriction removes the quadratic twist. The fixed data
+   and local clearings over \(F\) are unchanged. Apply
+   [[file:../C1554/direct-coordinate.org][the coordinate calculation]] and [[file:../C1554/edge-to-reciprocity.org][the reciprocity contradiction]]
+   at depth \(m>a'+h_0+c\), where \(c\) is the fixed
+   valuation in the affine calculation. This gives the
+   displayed rational-coefficient implication. It makes
+   no assertion that residual Selmer vanishes.
+
+* Apply the contrapositive
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b56262f05068
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+** Family
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b56132f2a92b
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+In [[file:cofinite.org][the specialization argument]] the simple zero and pole
+sets of \(z=(5u^2-729)/(u^2-5)\) give four distinct punctures
+for \(z,729/z\) with widths 1 and 3. On the line cover
+\(2g-2\ge2\ell-6\). On the affine torsor of degree
+\(d=\ell^6\) each inertia fixes at most \(\ell\) points,
+so the lower bound is
+\[
+       -2d+4(d-\ell)(1-1/\ell)>0 .
+\]
+Use the connectedness and deck separation arguments there
+before applying Faltings. This gives two independent saturated
+classes at seven and at a fixed sufficiently large coefficient
+with nonzero geometric class, subject to good reduction.
+
+Indeed for the chosen progression the forms
+\(5a^2-729b^2,\ a^2-5b^2,\ a^2-27b^2\) are units on
+primitive pairs at the coefficient. A zero would make 5 or 3
+a square, or force both coordinates to vanish. The same
+argument applies at seven. Thus outside a finite ineffective
+set the arithmetic conclusion supplies the required nonzero
+class and image, giving conditional vanishing over the original
+field. Alternatively the seed residues at 5 and 71 with good
+reduction at 29 give the separate [[file:minimal-bypass.org][explicit box]] without
+the Faltings exceptions, using the new auxiliary test.
+
+The [[file:sign-progressions.org][two-form argument]] uses distinct prime divisors
+outside a fixed finite set. It requires nonsingular forms with
+disjoint geometric projective roots. The [[file:sign-vectors.org][eight compatible vectors]]
+each occur on \(\gg H^2\) parameters of height at most \(H\)
+in the seed neighborhoods at 2, 3 and 11. The constant product
+is locally forced. At 3, 11 and infinity one character is
+trivial, pairing the signs. At 2 the unramified −11 twist
+pairs the two conductor exponents 12 and 4, giving
+\((-1)^{12+4}=1\). Elsewhere the unramified twisting factors
+cancel. This proof needs no numerical exclusion of a twist.
+
+Remove the finite exceptional set from the all-positive box.
+By Artin factorization and even functional equations at least
+one of the four factors has order at least two, conditionally.
+There is no distinguished factor in this argument.
+[[file:linear-descent.org][The varying-field alternative]] requires additional applications
+over other fields. None is inferred from this one field.
+
+** Two rational conclusions
+:PROPERTIES:
+:ID: org:01a27a1e-ddaf-71a9-8f05-b5605936914b
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+- For 176c2 use [[file:../C1554/replay.org][the detector at 71]] with point \((20,32)\)
+  of order 29 and the exclusion at 5. The [[file:../C1554/analytic-inputs.org][analytic bounds]]
+  exclude twists by 3, −11 and −33 and give
+  \(L''(3)>40.146611\).
+- For =sym5-fano-second-fibre= use [[file:graph/report.org][the direct class at 257]]
+  modulo 89 and [[file:screen/report.org][the image checks]] at 29 and 7.
+  The [[file:wild.org][wild factors]] and [[file:local-transfer.org][local identifications]] enter the
+  [[file:values/report.org][companion enclosures]] with [[file:values/replay.org][their prior replay]]. For 24, −8
+  and −3 the respective lower endpoints are 4.201559,
+  0.504581 and 0.007585.
+
+In each case the other three factors are nonzero, forcing
+the rational zero under the stated imports. Even sign and the
+positive second derivative give exactly order two. The second
+fibre still lacks a Selmer upper bound. This application uses
+existing evidence without a new numerical run.
+
+
+* Directed checks and disposition
+:PROPERTIES:
+:ID: org:01a27a1e-ddae-7612-b22d-ee7536164752
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+The [[file:descent-referee.org][cold report]] concerns the descent proof alone. The
+[[file:descent-real.org][real]] and [[file:descent-transfer.org][transfer]] checks supplement it. Three further
+directed checks passed within their specified scopes. Original
+SHA-256 values below precede Org heading stamps.
+
+- [[file:endpoint-check.org][Astra on endpoints and signs]]. Choose the imitated prime
+  after projecting the class, even with both types fixed.
+  =64859fc37e0f64b930a57967c9bd47da0c518e017a0d8baf989c804bbff05bf5=
+- [[file:cofinite-check.org][Terra on specialization]]. Retain the prime-to-\(\ell\)
+  quotient bound \(2g-2\ge d(2-4/\ell)\) alongside the
+  line bound. Impose the unit condition before quantifying
+  over parameters.
+  =e7281572cd4e9ae143e7e2126097f6b6461ef716adc0c6f0e832e0b7bec977fe=
+- [[file:parity-check.org][Sol on signs]]. Use the local product above and apply
+  the sieve separately to the individual values. The edge
+  polynomials occur twice. The assertion is positive lower
+  density, without an asymptotic constant.
+  =f935ccfc48ce323351d4952a951419eb97daaa75034c1c4e57ea0ab4a08f2007=
+
+The assembled implication has yet to receive its own cold read.
+The task gate is a transfer test and two rational descent tests.
+No manuscript, release or precedence decision follows.
+
+* Mystery ledger · ej and tt closeout
+:PROPERTIES:
+:ID: org:01a27a1e-ddae-7612-b22d-ee742a6ec288
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+1. *Why could the old comparison lose the extreme weights?*
+   Settled. The two middle weights already occur in the
+   natural representation. Changing the elliptic diagonal
+   moves the fixed and determinant roots to the ends.
+   The sharper normalizer obstruction uses the maximum
+   element order in \(S_6\), so 89 poses no divisibility gap.
+2. *Could the negative eigenspace escape detection?* Settled
+   under the same imports. Squaring forgets the sign. The
+   unsquared affine action distinguishes it, with the second
+   auxiliary type already present.
+3. *Does a fixed coefficient impose a hidden density loss?*
+   Settled for the progression above. More strongly, prescribe
+   any finite nonempty list of sufficiently large such primes
+   in advance. Delete the union of their exceptional sets and
+   the set for seven. On the remaining cofinite set the two
+   classes are simultaneously saturated at every listed prime
+   and at seven. The analytic imports at any one listed prime
+   suffice per fibre. An infinite union need not be finite.
+   Effectivity would require controlling the rational points
+   of the covers, beyond the genus bounds.
+4. *Which factor vanishes when all signs agree?* Open for
+   the family. Even orders \((0,2,0,0)\) already satisfy
+   the sign and product constraints. To isolate the first
+   factor by this method one needs simultaneous nonvanishing
+   of the other three or independent constraints excluding
+   every such allocation. The two numerical examples supply
+   the former only at their respective data. The lower bound
+   on Selmer rank provides no reverse implication here.

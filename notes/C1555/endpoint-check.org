@@ -1,0 +1,135 @@
+#+title: C1555 · Directed check of the endpoint and both CM signs
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27a1e-ddcc-7456-bdf6-8b4cc09c97a4
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+The endpoint correction passes the reconstruction in
+notes/C1554/even-without-transfer.org. Two distinct rational auxiliary
+primes with opposite central signs are compatible with the same
+direct-period construction. They allow the affine step to treat either
+eigenspace over F, conditional on the remaining inputs of the direct
+implication. One must choose which prime to imitate after selecting a
+nonzero eigensummand. There is no claim that one raising prime detects
+both summands.
+
+* Endpoint
+:PROPERTIES:
+:ID: org:01a27a1e-ddcc-7456-bdf6-8b4bc11d2752
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+At diag(d²,d³) the six unsquared exponents run from 0 through 5.
+The square on the elliptic module is a diag(d⁻¹,d), with a=d⁵.
+The two extreme exponents on the determinant-one diagonal yield
+1 and a² after multiplying by a. At order 11 the six odd exponents
+-5,-3,-1,1,3,5 remain distinct, since each difference is even and
+has magnitude at most ten. The order 14 and primitive cases also
+separate. The exclusions -1 and -a for the squares hold in each row.
+At order 14 their exponents are 7 and 12, at odd order both lie outside
+the subgroup, and at the large even orders neither exponent is in
+the interval [0,10]. Multiplication of the original diagonal by -I
+negates all six unsquared roots and preserves the entire square test.
+
+The old middle-weight obstruction is genuine. Even the two-dimensional
+elliptic representation obeys the residual annihilator and sees both
+middle roots there. For the replacement, the scalar aI belongs to the
+residual image because the square is in that image and SL₂ is present.
+Pass to the residual semisimplification to strip this scalar. Lift the
+primitive diagonal through the commutator of the connected preimage,
+as in the linked proof. Injectivity on the six weights suffices even
+though the powering map on the entire torus can have a kernel.
+
+The normalizer proof works for primes greater than 21. The kernel of
+the permutation action on simultaneous characters centralizes the
+lift, hence acts trivially on the quotient of its Sylow subgroup.
+A cyclic quotient of a subgroup of S₆ has a generator with a lift
+of at least that order. The bound six on element orders rules out
+the required quotient even when every prime divisor is small.
+The split and nonsplit determinant tests likewise work with orders
+ℓ-1 and ℓ+1. In the square-determinant case the split ratio of order
+(ℓ-1)/2 gives distinct roots and a unique initial point of the
+six-term progression. The connected dimension argument, dense trace
+comparison and integral primary projector use no further feature of
+29 in these steps. This checks the replacement within the stated
+rows, without extending the geometric input to arbitrary primes.
+
+* Simultaneous choices
+:PROPERTIES:
+:ID: org:01a27a1e-ddcc-7456-bdf6-8b4a66ee5d5e
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Choose distinct good q₊ and q₋ above ℓ in size by the same two
+Chebotarev prescriptions with signs + and −. Their determinants
+and all auxiliary congruences agree. Their traces are opposite and
+nonzero, so the same ordinary local test applies. At 29 one can
+instead retain 13 for the positive prescription and choose a new
+large negative prime. At 89 use the separate regular wild element
+of transfer-89.org within either pair of places.
+
+In notes/C1554/direct-period.org enlarge the finite set to the four
+places q₊,₁, q₊,₂, q₋,₁, q₋,₂ together with t and v. Keep all four
+places spherical for the first descent. Require the local D_J
+appropriate to each residue field at all four in the second step.
+The finite tensor surjection survives freezing fewer outside factors.
+Its tensor with the line Schwartz space has a preimage of the product
+type, and compact averaging projects onto all six local types at once.
+The weak approximation argument uses a finite set and still has an
+outside place to shrink. One supercuspidal factor suffices for the
+constant terms. The cuspidal projection retains every prescribed type.
+For the auxiliary transfer the separated nonnegative trace argument
+can include all four type idempotents. Use conjugately identified data
+within each pair. No comparison between different residue fields is
+needed. Fix the enlarged bad set, period, omissions, levels and
+clearing multiplier before passing to moving primes.
+
+* Twisting the affine argument
+:PROPERTIES:
+:ID: org:01a27a1e-ddcc-7456-bdf6-8b4921870739
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+
+Write Δ=Gal(F/F⁺) and let χ be its nontrivial character inflated to
+G_{F⁺}. Use the natural Δ-action on cohomology induced by the original
+extension of T. The finite local conditions are stable under this
+action. Since 2 is a unit, split an integral class by (1±c)/2.
+For a nonzero rational class clear denominators and choose a nonzero
+component of sign η. Divide to primitivity on F. The original lattice
+has no residual invariants by SL₂, so H¹ has no ℓ-torsion and the
+division preserves the sign. The inverse-image finite condition
+preserves this operation.
+
+Set Tη=T for η=+ and Tη=T⊗χ for η=−. The selected class is now
+Δ-invariant with these coefficients. Inflation–restriction, with
+positive-degree cohomology of Δ killed by averaging, lifts it
+integrally to H¹(F⁺,Tη). Only a global cocycle lifting the class is
+needed. All Selmer and reciprocity tests still run over F with T.
+
+Use an outside lift g at qη. Before twisting its unsquared eigenvalue
+on the simple square-fixed line is η. After twisting it is +1,
+also integrally for the prime-to-ℓ part of the lift. On G_F the
+twist disappears. Hence K, both odd kernels, and the wild Sylow
+argument of finite-odd.org are unchanged. Residual nonvanishing is
+already given on G_F. For the resulting translation group H one has
+z(H)=T, and the integral projector P satisfies
+
+  P z((kg)²) = 2 P (z(k)+z(g))   for k in H
+
+with z the lifted twisted cocycle. Thus a unit coordinate is available.
+The scalar perturbation lies in G_F and works unchanged. Chebotarev
+over F⁺ in the finite affine quotient, including the normal core of
+the odd data, gives degree-one primes outside the enlarged exceptions.
+Use the place and representative realizing the selected class. Both
+squares act on the original untwisted lattice over F. All fixed local
+clearings are performed there. Twisting the automorphic system or its
+period would change the argument unnecessarily.
+
+The simultaneous construction is useful for fixed common data.
+If only vanishing is sought, separate constructions after choosing
+the sign would also suffice. This review covers the endpoint,
+simultaneous finite types and affine detection, without a new audit
+of the global reciprocity, local geometry or family hypotheses.
