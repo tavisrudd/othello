@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 21:19]
 :END:
 
-Working note 408df9850, compared with d69cd079d, approved [[file:brief.org][charter]]. Independent cold report and calibrated disposition pending with coordinator. No release instruction implied.
+Working note 408df9850, compared with d69cd079d, approved [[file:brief.org][charter]]. Independent cold report and calibrated disposition below. No release instruction implied.
 
 - =make update && make check= in papers/transversal-survival rebuilt and reproduced 26 pages. PDF text inspection places the distance theorem on p. 1, prescribed-target comparison on pp. 2–3 and proofs in §§4–6 and 9. No figures or guide in baseline. Title, README lede and abstract retain general scope. Process-word search found only the protected disclosure. Mandatory text unchanged. Mirror and release checks separate.
 - TeXcount words in text excluding references and disclosure, all mathematical sections, 5610 to 10519. Growth buys the proof of the arbitrary-distance bound, the local energy lemma and sharp examples, the spectator extension and both cylinder constructions. Reused interpolation and cleaning. The original exact torus and finite theorems retain their source and labels.
@@ -22,3 +22,16 @@ Working note 408df9850, compared with d69cd079d, approved [[file:brief.org][char
 - Settled by ej + tt. Invertibility of the current compression suffices in arbitrary distance. The two children I,Q give the cross estimate directly. No conjugation by a nonunitary inverse or separate restart tree is needed. The same argument applies to each two-dimensional spectator compression with a large second diagonal entry.
 - Settled. Local mean failure cannot be controlled from a larger fraction in general. Alternating a transposition on regular rows alone gives the obstruction for every s≥2 with separate partitions per check. The interpolation and rank estimate retain the sharp limiting fraction for matched partition sizes.
 - Open. The uniform exact ceiling for unbounded N when s≤r−1 needs a dimension-free lower bound at the deepest nonleaf or another argument. The current result states the exponentially small deficit. Equal filtered Pauli spaces fail to determine best-input cost. No replacement invariant is claimed.
+
+* Calibrated disposition · 04fe18586
+:PROPERTIES:
+:ID: org:01a277f0-9aac-7377-bbef-4738c9ab7fd6
+:ADDED: [2026-12-14 Mon 21:23]
+:END:
+
+The [[file:cold.org][cold report]] on 408df9850 independently identified the quantum-code reader, distance bound, target filtration, rotated projections, mixed words and cylinder contrast. These match [[file:brief.org][the charter]]. The substantive mathematical finding is resolved. No expanded claim on novelty or external source coverage.
+
+- M1 accepted, substantive. =thm:fraction= and =lem:local-energy= now explicitly require the local pieces to be unions of whole sites, as required by the support intersection argument. Checked the referee's three-row Bell example algebraically. Distinct repeated Bell labels are orthogonal on any missed row, each half-row has a common marginal, transposition affects two labels and forces violation on them. Included this boundary after the lemma. The general partition by site colours and the singleton sharpness construction satisfy the stated condition.
+- M2–4 accepted, minor. Qualified the closed-word direction, used L/d tending to infinity for the asymptotic separation and made symplectic commutation explicit at the projective filtration.
+- L1–3 accepted. Condensed the list of target extensions, motivated the two losses in the repeated-row argument, and moved =prop:mesh= to the start of the cylinder section so the protected-space result closes the paper. The comparison with the two observation models now immediately precedes their common example.
+- Verification. Rebuilt and compared the 26-page PDF with =make update && make check=. Extracted text confirms the site qualifier in both statements, Bell boundary, projective convention and proof direction. New mathematical text here concerns the necessity of the clarified hypothesis only. No unresolved mathematical or literary blocker from this read. Release and mirror records remain with the coordinator.

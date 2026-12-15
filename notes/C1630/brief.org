@@ -39,7 +39,7 @@ Reconstruct the selected claims from the linked evidence. Compare the new scope 
 - [X] Put =thm:uniform-target= and the quantifiers after =thm:target=. Reuse completed tests, estimate concentrations on a spectral fraction, remove colours by changing only one letter, descend by averaging, then force a crossing. The hard part is to bound total test energy from a fraction of inputs. State the global and local hypotheses separately in =thm:fraction=. Give the cylinder example after the array theorem. Keep protocol costs and recovery outside scope. Proofs in text, no computation or formal layer.
 - [X] Comparison and calibration below. The proofs give direct comparisons only. No novelty or citation graph inference.
 - [X] Freeze assembled revision and request cold journal report.
-- [ ] Compare inferred audience, claims, proof and limits to charter, log dispositions.
+- [X] Compare inferred audience, claims, proof and limits to charter, log dispositions.
 - [X] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
 - [ ] Resolve blockers and check export and mirror separately.
 
