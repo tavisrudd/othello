@@ -1,0 +1,28 @@
+#+title: strand-deletion-images · mathematical and editorial disposition
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a277f2-3bd5-73c3-a884-97acff350196
+:ADDED: [2026-12-14 Mon 21:24]
+:END:
+
+The [[file:brief.org][approved charter]] keeps thm:deletion-image, thm:entry-test and the rank-one distinction intact. Baseline d69cd079d. The new thm:words at 2fb461447 determines the order of length in the reduction itself. It concerns images in even dimension, signed adjacent Artin letters and arbitrary lifts, with pure words for the upper bound. A circuit gate or constant has one fresh output signal. Variable fan-out, repeated inputs, padding and unsatisfiable outputs do not affect the wire minor. The weighted extension cor:weights uses the same two tests and alphabet. The README and deposit description identify these as the matrices of this particular reduction.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a277f2-3bd5-73c3-a884-97ab0a1949a0
+:ADDED: [2026-12-14 Mon 21:24]
+:END:
+
+Clean =make update check= and separate layout inspection of the new section at 2fb461447 and the change at 4f94e231e. Byte-identical 23-page rebuilds, no bad boxes or TeX warnings. Nix warned of a future package rename. Read layout-preserving extraction and inspected rendered pp. 16–18, including the replacement remark and the transition into rank one. Protected author, disclosure and citation content unchanged against baseline. Process-word scan matched only the protected disclosure. No computation used as evidence.
+
+Prose estimate 7855 to 8815 words from baseline to 4f94e231e. Same scope, abstract through last mathematical section, after expanding inputs and stripping delimited math, equation environments and commands with one argument. More than 5% is necessary to replace the old one-edge recurrence with a row algorithm, prove a matching lower bound and explain when arbitrary edge coefficients change the answer. The four-strand quotient remains separate and independent. No new visual companion. The short pair sweep gives the concrete picture inside the argument.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277f2-3bd5-73c3-a884-97aa8b3083d1
+:ADDED: [2026-12-14 Mon 21:24]
+:END:
+
+ej and tt after the construction. The potential dependence of the lower bound on the order of the vertices disappears in the exterior minor on the wire vertices. The central quadratic error in the shortcut is killed by the next commutator. The old auxiliary nonadjacent-chain bound can be retained and sharpened. At 4f94e231e, rem:chain-cost, use the nearest three spare strands on the longer side after closing the gap. The two available lengths sum to n−4, so even an operation at the first or last chain index is covered. The (i,j+1) entry forces every intervening cut and bounds the operator norm from below. Thus distance and coefficient bit length contribute additively up to constants. The dense independent-weight count and antipodal matching settle both worst-case growth questions. Determining the exact minimum word for a given matrix is a separate question. No unrelated discoveries.
