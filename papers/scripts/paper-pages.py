@@ -1,4 +1,7 @@
-"""Enable public paper sites from main / in the othello registry. Default: preview."""
+"""Enable public paper sites from main / in the othello registry. Default: preview.
+For --apply, supply a fine-grained token via PAPER_PAGES_TOKEN, GH_TOKEN or
+the hidden prompt, in that order. Preview and --check need no token.
+"""
 import argparse, collections, json, re, time
 from paper_repos import api_open, auth, guard, owner, papers, select
 from urllib.error import HTTPError, URLError

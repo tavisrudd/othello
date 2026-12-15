@@ -12,7 +12,7 @@ if registry["destinations"]["github_owner"] != owner or root.is_symlink():
 active = {r["name"] for r in registry["repository"] if r["disposition"] == "active"}
 
 def git(name, *args):
-    env = {k:v for k,v in os.environ.items() if not k.startswith(("GIT_", "PAPER_"))}
+    env = {k:v for k,v in os.environ.items() if k != "GH_TOKEN" and not k.startswith(("GIT_", "PAPER_"))}
     return subprocess.check_output(["git","-C",root/name,*args],env=env,text=True).strip()
 
 def guard(name):
@@ -33,7 +33,7 @@ def select(requested):
 
 def auth(action, required=True):
     key = "PAPER_"+action.upper()+"_TOKEN"
-    keys = [key, "GH_TOKEN"] if action == "releases" else [key]
+    keys = [key, "GH_TOKEN"]
     source = next((k for k in keys if os.environ.get(k)), None)
     token = os.environ[source] if source else None
     if not token and required:

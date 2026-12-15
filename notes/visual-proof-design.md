@@ -40,6 +40,9 @@ at the figure. The pages together should explain why the argument works.
   Escalate a suspected error separately.
 - [ ] Check the actual repository name, public landing URL, formal title,
   byline and date. Keep unpublished arguments and drafts in the private card.
+- [ ] Record the GitHub Pages URL of each PDF. For a new repository include
+  Pages activation in the first-push handoff described in
+  `notes/export-and-mirror-conventions.md`.
 
 ## Voice · Conway's playfulness and Milnor's clarity
 
@@ -327,7 +330,14 @@ formal paper title and language to the actual language. Hide link borders.
 
 ## README and reproducible build
 
-Put a relative PDF link in the top navigation. After the opening paragraph,
+Use **absolute GitHub Pages URLs for every public PDF link** in navigation,
+prose, covers, thumbnails and full-size plates. Use
+`https://tavisrudd.github.io/<repository>/<path-from-export-root>.pdf`.
+Take the repository name from `papers/repositories.toml` and preserve the exact
+path and case. Avoid relative PDF targets, GitHub blob previews and raw links.
+Keep PNG sources relative and keep PDF footers linked to the GitHub repository.
+
+Put the Pages PDF link in the top navigation. After the opening paragraph,
 give the reader a short `## Visual companion` section with a question, the
 precise scope, status where relevant, and a link to the PDF. Embed the
 cover and **every** plate in reading order. Each full-size image opens the PDF.
@@ -335,7 +345,9 @@ cover and **every** plate in reading order. Each full-size image opens the PDF.
 Use one accordion per guide, following `papers/cubic-stabilization-m1/README.md`.
 Keep the full cover and a strip of thumbnails visible above a closed
 `<details>` element. The summary gives the number of plates, excluding the
-cover. Each thumbnail links to the corresponding plate inside the fold.
+cover. Link the cover to the plain PDF URL. Link each thumbnail and its
+full-size plate to that PDF with `#page=N`, using the one-based PDF page.
+The cover counts as page 1, so plate 1 opens at `#page=2`.
 Give each plate an ↑ Thumbnails link back to its own strip. Give every
 guide its own anchor prefix. Preserve the paired anchors used for local
 rendering and GitHub's `user-content-` prefix.
@@ -344,7 +356,7 @@ For a new guide, first write the PDF-linked images as consecutive
 paragraphs with a blank line between pages. For example, a plate looks like this.
 
 ```markdown
-[![Plate 1. The two solid columns have exponent zero and survive on the divisor.](visual_proof/pages/page-2.png)](visual_proof/cubic-guide.pdf)
+[![Plate 1. A shrinking cycle labels a boundary ray and its double-pole period locates the node.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/cubic-theta-notes/visual_proof/cubic-guide.pdf#page=2)
 ```
 
 Adapt the example to the actual figure. Give each image distinct alt text
@@ -356,12 +368,14 @@ images, exclude them when reporting plates.
 Run `python3 papers/scripts/visual_accordion.py --write papers/<alias>/README.md`
 to convert the flat page list. Run it again without `--write` to check the
 markup. For a new collection, register the distinct guide labels in the
-script’s `LABELS` mapping in reading order. Check the cover, strip, closed and open jumps, and return links
+script’s `LABELS` mapping in reading order. Check the cover, strip, PDF page targets and return links
 in Firefox at desktop and phone widths. Add the guide and its paper to
 `papers/summary/GUIDES.md`, then run `python3 papers/scripts/check_summary.py`.
 
-1. Keep the TeX, vector inputs, final PDF and page images under
-   `visual_proof/`. Start from a working paper's preamble and layout
+1. For individual papers keep the TeX, vector inputs, final PDF and page images
+   under `visual_proof/`. Cross-paper guides in `papers/summary/` publish under
+   `guides/<slug>/` on the `math-papers-summary` site. Follow the summary README
+   for their markup. Start from a working paper's preamble and layout
    commands. Replace the metadata, footer target, labels and page total.
 2. Build the complete PDF in isolation with the paper's pinned tools and
    fixed dates. Render the README images from that PDF, typically with
@@ -407,14 +421,15 @@ reader's place and make the starting state recoverable.
   A clean log cannot detect two overlapping TikZ labels.
 - [ ] **Navigation.** Check title, author, date, status, PDF metadata, number
   of plates, header and footer sequence. Test every page's repository link.
-  Inspect the README at reading width. Check alt text, relative paths,
-  image order and count, PDF links and existing DOI links.
+  Inspect the README at reading width. Check alt text, relative PNG paths,
+  image order and count, Pages PDF links and page fragments. Test the live
+  PDF after deployment. If deployment is pending, record the outstanding check.
 - [ ] **Delivery.** Run the paper's check from the authoritative source.
   Preserve mandatory text and compare the disclosure with the standard.
   Follow `notes/export-and-mirror-conventions.md` for local synchronization.
   Verify the export from the pinned commit, replay the checks in the clean
   standalone repository and check the local tag. Tavis handles remote
-  pushes, releases and DOI publication.
+  pushes, Pages activation, releases and DOI publication.
 
 ## Calibration shelf
 

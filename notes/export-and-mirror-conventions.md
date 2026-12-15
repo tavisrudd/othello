@@ -45,6 +45,9 @@ authoritative paper root and include it in the committed source tree used by
 the exporter.  This is a mandatory part of first-export preparation, even when
 no Zenodo deposit has yet been created.
 
+Every new paper repository also needs GitHub Pages. Include the
+[Pages checklist](#github-pages-and-pdf-links) in the first-push handoff.
+
 A public Lean repository README is solely for external reviewers: mathematical
 scope, trust boundary, verification command, citation, and license. It does not
 describe synchronization, internal repository roles, publication gates, or DOI
@@ -171,6 +174,50 @@ Two refusals have no tool-side workaround and must be resolved deliberately:
   it downstream. Keep every pin that describes the paper's formal artifacts
   in the authority for this reason.
 
+### GitHub Pages and PDF links
+
+Always link public PDFs in our repositories through
+`https://tavisrudd.github.io/<repository>/<path-from-export-root>.pdf`.
+This applies to papers, companions, appendices, guides, linked images and
+the portfolio catalogue. Use the registered GitHub name and the exact exported
+path, including any subdirectories. For example,
+`https://tavisrudd.github.io/sym5-fano-selmer/sym5_fano_selmer.pdf`.
+Avoid relative PDF links, GitHub `blob` previews and raw download URLs.
+For an individual plate append `#page=N` to the PDF link, counting the cover
+as page 1. Keep PNG sources relative. Follow `notes/visual-proof-design.md`.
+
+Link a related paper by title to its GitHub repository landing page.
+Keep links to specific historical versions on the corresponding tag or commit.
+In paper documentation reserve DOI links for badges, initial releases and
+citation blocks. Preserve those blocks during link changes.
+
+#### New repository checklist
+
+- [ ] Before export, check the link paths against the planned public tree.
+  Register each manuscript in `papers/summary/ABSTRACTS.md` and each guide in
+  `papers/summary/GUIDES.md`. Run `python3 papers/scripts/check_summary.py`.
+  The Pages helper discovers PDFs from those two files.
+- [ ] Verify the exporter generated a tracked, empty `.nojekyll` at the
+  mirror root and included it in `export-manifest.json`. The marker disables
+  Jekyll processing. Pages activation is a separate GitHub setting.
+- [ ] After Tavis creates the public repo and pushes `main`, preview from
+  the monorepo root with `python3 papers/scripts/paper-pages.py <repository>`.
+  Use the registered name for every command. Omitting it selects the full
+  active paper registry.
+- [ ] If the preview says `would-enable`, give Tavis the exact command
+  `python3 papers/scripts/paper-pages.py --apply <repository>` for the handoff.
+  He can also select **Settings → Pages → Deploy from a branch → main → /
+  (root)**. The command uses a fine-grained token with Pages and Administration
+  write access, checking `PAPER_PAGES_TOKEN`, then `GH_TOKEN`, then a hidden
+  prompt. Never put a token in a command line, report or commit. The helper
+  preserves existing sites. Check their serving paths before relying on them.
+- [ ] After deployment, run
+  `python3 papers/scripts/paper-pages.py --check <repository>`. The check
+  tests the PDF content type and file signature for catalogued URLs.
+  Check any additional PDF links separately. For new or changed files compare
+  the downloaded bytes with the verified mirror PDF and test plate fragments
+  in a browser. Report pending activation or deployment explicitly.
+
 ### Release versions and DOIs
 
 The author publishes each mirror revision as a GitHub release, and Zenodo's
@@ -209,7 +256,12 @@ normalized PDF stem to each ID. Review the subject assignments and rendered
 diagram separately. The checker compares the recorded categories.
 
 Keep `papers/summary/GUIDES.md` in step with each new visual companion.
-Link the guide PDF and its manuscript, including secondary guides. Run
+Link the guide PDF and its manuscript, including secondary guides, using
+the [Pages URL rules](#github-pages-and-pdf-links). The summary's own guides
+use `https://tavisrudd.github.io/math-papers-summary/guides/<slug>/guide.pdf`
+and its atlas uses `https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf`.
+Keep the summary's root `.nojekyll` tracked and check these URLs directly.
+The summary is outside the paper helper's registry. Run
 `python3 papers/scripts/check_summary.py --refresh` to recompute the
 portfolio header and refresh existing DOI and deposit fields from the
 paper READMEs. The command validates the proposed changes before writing.
