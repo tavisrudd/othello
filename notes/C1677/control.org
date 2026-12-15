@@ -1,0 +1,197 @@
+#+title: C1677 · Exact restriction on the common tail
+#+date: 2026-12-15
+
+* What survives integrally
+:PROPERTIES:
+:ID: org:01a27c22-331e-7465-bff6-bf4a32dabc6a
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+Keep Ω and the notation of [[file:tower.org][the companion theorem]]. Include d=1.
+Write \(A=(V/T)\otimes\chi_d\), and use the same twist on
+V and T below. Let S(K) be the discrete Selmer group with
+local condition the image of \(H^1_f(K_v,V)\) in \(H^1(K_v,A)\).
+For *every* finite pair \(K\subset L\subset\Omega\),
+\[
+               S(K)\simeq S(L)^{\mathrm{Gal}(L/K)} .
+\]
+For the three nontrivial d these are finite groups. The control
+identity itself uses neither the period argument nor any special
+value. It uses the choice of primes in the proof of the common-tail
+theorem in =odd-symmetric-nonvanishing=, sections on finite Fourier
+correction and the tower. Take exactly the order-four supply there
+for all primes including those used for correction.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27c22-331e-7465-bff6-bf496344bca8
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+The full elliptic image over \(LF_0\) kills global invariants of
+A by the action of −I. Inflation-restriction gives exact control
+on global cohomology. Finite conditions restrict. For descent at
+2,3,11 and 29 all completions are unchanged. Infinite places
+give zero. At every other prime q the representation is unramified
+and the rational finite condition vanishes by weight. In particular
+the local condition on A is zero. At an unramified step restriction
+has trivial kernel since that kernel is unramified and
+\(A/(\Phi-1)A=0\) by invertibility on V.
+
+At ramification the inertia order divides the single prime power
+attached to the conductor containing q. If this power is prime
+to 29, restriction on inertia cohomology is injective by
+corestriction. Again the kernel is unramified. In the other
+case \(q\equiv1\bmod29\), and both elliptic roots modulo
+29 have order four by construction. On the twisted fifth power
+they still have order four, since the Tate factor is trivial,
+every exponent is odd and either sign preserves order four.
+Residue degrees are odd, so \(A^{G_{L_w}}=0\) already on
+testing the 29-torsion. Local inflation-restriction gives
+injectivity. This exhausts the cases, including mixed layers.
+
+* Finiteness
+:PROPERTIES:
+:ID: org:01a27c22-331e-7465-bff6-bf487d76fdeb
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+All S(L) have finite 29-torsion. They are supported on a
+fixed finite set for L consisting of infinity and the places
+over 2,3,11,29, since outside it the condition is zero.
+Apply the multiplication sequence using global invariants zero,
+then finiteness for finite modules by Hermite–Minkowski.
+If S(L) is infinite, the finite groups S(L)[29^n] have
+unbounded exponent and a finite branching argument gives a
+compatible division chain \(x_n\) with \(x_1\ne0\). Lift uniquely
+to classes with coefficients \(T/29^n\) on the same restricted
+Galois group. Their inverse limit gives y in integral cohomology
+(compatible cocycles can be chosen by adjusting coboundaries).
+It survives rationally by global invariants zero. Locally the
+image of \(29^{-n}y_v\) in A-cohomology is \(x_{n,v}\). Thus
+the class of \(y_v\) modulo the finite subspace lies in
+\(29^n\) times the image of integral cohomology in this quotient
+for every n. The latter image is a finitely generated
+29-adic module by local finiteness, so this class vanishes.
+This contradicts the rational vanishing for each companion.
+
+* A single generator count even with infinitely many factors
+:PROPERTIES:
+:ID: org:01a27c22-331e-7465-bff6-bf47426caf28
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+Fix any finite base K above and adjoin all the cyclic 29-power
+factors of Ω to K, obtaining B with group Γ over K. Put
+\(S_\infty=\varinjlim_{K\subset L\subset B}S(L)\), using
+finite layers only. Its invariants at each such L equal S(L)
+by the theorem. The minimum number of topological generators of
+its Pontryagin dual X as a module over \(\mathbf Z_{29}[[\Gamma]]\)
+is exactly \(\dim_{\mathbf F_{29}} S(K)[29]\).
+
+Indeed lift a dual basis of this last vector space to X.
+At every finite layer the images generate the dual of S(L)
+modulo 29 and the augmentation ideal together by exact control.
+The dual is finitely generated over the integers of \(\mathbf Q_{29}\)
+by finiteness of the socle (or use finite quotients dual to
+S(L)[29^n]). The group algebra modulo 29 of a finite 29-group
+is local with nilpotent augmentation ideal. Nakayama on the
+finite quotients and compactness give generation on X, and the
+bottom quotient proves minimality. In particular vanishing of
+the discrete group at K propagates to B. The result gives no
+numerical value for the bottom socle and assumes no identification
+with an independently defined infinite-field Selmer condition.
+
+* Seven and the exact character formula
+:PROPERTIES:
+:ID: org:01a27c24-477f-72b5-9814-3ba069966e3c
+:ADDED: [2026-12-15 Tue 16:58]
+:END:
+
+Shrink the tail once so 7 too splits completely. Seven is
+admissible by Proposition “Image modulo seven” of
+=sym5-fano-selmer=. Everything about restriction, finiteness
+of the socle and generation above applies verbatim with
+p=7 instead of p=29 and \(T_p=\mathrm{Sym}^5T_pE(-2)\).
+Indeed the image over the abelian extension still contains
+the perfect \(\mathrm{SL}_2(\mathbf F_7)\), hence −I acts
+on the residual module. The order-four test is now at primes
+introduced for 7-power factors. We do not transfer the
+rational companion vanishing from 29 to 7.
+
+For either p, keep K and B as in the generator count, replacing
+29 by p. For a finite character ψ of Γ take a finite extension
+of \(\mathbf Q_p\) containing the values, with integers O,
+uniformizer π and residue field κ. Use d as above. Let \(S_\psi\)
+be the discrete Selmer group over K for the twist by ψ of
+\(A\otimes O\), with the same image convention. If L cuts
+out ψ then
+\[
+ S_\psi = \big(S(L)\otimes_{\mathbf Z_p} O(\psi)\big)^{\mathrm{Gal}(L/K)}.
+\]
+Indeed restricting to L removes the twist. The global
+inflation-restriction test is unchanged. The conditions at
+the split primes are unchanged as well. At a ramified prime
+of L/K the order-four test kills invariants over L, and at
+the remaining good primes the twisted unramified argument
+still works by weight. Scalar extension commutes with each
+finite condition by freeness. Thus this equality holds
+*before* inverting p. In particular
+\[
+ S_\psi[\pi] = S(K)[p]\otimes_{\mathbf F_p}\kappa .
+\]
+Here ψ reduces to one, and the scalar identification uses
+\(t\bmod\pi\mapsto t/\pi\). More generally characters
+congruent modulo \(\pi^a\) give the same \(\pi^a\)-torsion
+under the residual identification. Take the compositum of
+their fields in B and use the same invariants formula,
+since all the ramified primes still pass the test.
+
+Let \(r_\psi\) denote the dimension over the coefficient
+field of the rational Selmer group and let Ш denote the
+quotient of \(S_\psi\) by its rational image. Then
+\[
+      r_\psi+\dim_\kappa Ш[\pi]=\dim_{\mathbf F_p} S(K)[p].
+\]
+Indeed the inverse limit argument above identifies the
+π-adic Tate module of \(S_\psi\) with the inverse-image
+integral Selmer lattice. In the reverse direction take the
+images of \(y/\pi^n\). Every rational class has bounded
+denominators by compactness, and is unramified outside the
+same set enlarged by the conductor, so this lattice has
+rank \(r_\psi\). It is finite free by global invariants
+zero and finiteness modulo π. Its divisible image is
+therefore the maximal divisible subgroup by the structure
+theorem for cofinitely generated O-modules. The quotient
+is finite, and taking π-torsion remains right exact here
+by divisibility.
+
+For \(p=7,\ d=1,\ K=\mathbf Q\) the right side is *two*
+by the basis and discrete quotient theorems of
+=sym5-fano-selmer= (sections 1 and 6d in the sources).
+The two residual coordinates can always be taken to be
+the reductions of the same two Fano classes under the
+above identification. Thus on the full 7-primary subproduct
+
+- X has exactly two generators, and any presentation by two
+  generators has all relations in the augmentation ideal
+  times the free module. Indeed augmentation gives a
+  surjection of free rank-two integer lattices, hence an
+  isomorphism.
+- Every finite character has rank at most two. Rank two
+  is equivalent to Ш zero, and rank zero forces *two*
+  nonzero elementary divisors of Ш. Neither alternative is
+  presumed for a particular nontrivial character.
+- At any finite layer L of the subproduct the rational
+  rank is at most \(2[L:\mathbf Q]\) by character decomposition.
+  Equality holds precisely if the finite-layer dual is
+  free of rank two over \(\mathbf Z_7[\mathrm{Gal}(L/\mathbf Q)]\).
+  Indeed the two generators give a surjection, with kernel
+  a sublattice of a free integer module. At equality it
+  has rank zero. This also forces vanishing of the discrete
+  quotient over L.
+
+This explains why a residual rank-two test at the new
+characters cannot alone distinguish persistence of cycles
+from torsion. No nonvanishing theorem for twists of the
+untwisted central zero was used.
