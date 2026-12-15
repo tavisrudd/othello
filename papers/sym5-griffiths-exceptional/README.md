@@ -4,13 +4,58 @@ Tavis Rudd · December 2026
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24942644-blue.svg)](https://doi.org/10.5281/zenodo.24942644) · Originally published 2026-12-07 ([10.5281/zenodo.24942645](https://doi.org/10.5281/zenodo.24942645))
 
-[Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · [TeX source](sym5_griffiths_exceptional.tex) · [Verification guide](verification/README.md)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-griffiths-exceptional/sym5_griffiths_exceptional.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) · [TeX source](sym5_griffiths_exceptional.tex) · [Verification guide](verification/README.md)
 
 **We prove that for all but finitely many rational numbers j, and for every elliptic curve E over a number field with j-invariant j, the symmetric-fifth summand of the rational Griffiths group of codimension-three cycles on E⁵ is infinite-dimensional, both over $`\overline{\mathbb Q}`$ and over ℂ.**
 
 The finite exceptional set is not effective. The Abel–Jacobi classes of a family of Fano-surface cycles over an open subset of the modular curve X₀(3) define torsors modulo primes ℓ, whose geometric monodromy is the full affine group once the torsor is nontrivial. A gonality bound for affine covers leaves only finitely many trivial specializations of degree at most four, and a Galois-image criterion turns a nontrivial specialization into local certificates outside finitely many j. At the prime 7 alone, the method reaches every rational j outside a finite set and the images of three modular curves of level 7. An integral Betti class carries a single nonvanishing modulo 7 to all but finitely many coefficient primes, so changing the prime removes these infinite families without further geometric computation.
 
 **Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the density theorem](https://github.com/tavisrudd/sym5-griffiths-density), [the field criterion](https://github.com/tavisrudd/sym5-griffiths-certificates), and [the level-three descents](https://github.com/tavisrudd/sym5-griffiths-level3).
+
+## Visual companion
+
+Why can changing one prime remove three infinite families of possible exceptions? The [six-plate guide](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) follows the quartic parameters to a cover of gonality at least ten. A loop around 5 then explains why the same family of cycles works at larger coefficient primes. The manuscript supplies the specialization theorem, the group calculations and the genus bounds. The finite exceptional set remains ineffective.
+
+[![Cover. Transport around the puncture at 5 reverses a vector in the symmetric fifth power.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. Four opposite pairs in the 3-torsion plane give four cyclic subgroups. A class modulo 7 has nonzero localization at 23.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=2)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. Six monomials give the translation space. A nonzero translation modulo 7 moves every point in an orbit of length seven.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=3)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. The two bounds at 7 both exceed nine squared. Gonality at least ten rules out infinitely many points of degree at most four by Faltings–Frey.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=4)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. A four-cycle exchanges diagonals. A translation of order seven has trivial image in a common quotient of order divisible only by two and three.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=5)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. The sign change kills invariant sections modulo odd primes. The example of eleven times a primitive vector survives modulo seven and vanishes modulo eleven.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=6)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. At a suitable larger prime, the modular curves have genus at least two. Four finite sets account for all possible rational exceptions.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=7)
+
+</details>
 
 ## Method
 
@@ -24,6 +69,8 @@ The cycles are the Fano-surface cycles Xₜ of *Infinite-Dimensional Symmetric-F
 Theorem 1.2, at the prime 7, is the same chain with the surjectivity of the mod-7 image as a hypothesis. Section 2 of the manuscript, the proof map, names the statement that carries each step.
 
 ## Verification
+
+Run `make visual` to rebuild the guide in isolation and compare the PDF and all seven page images byte for byte. Run `make visual-update` to refresh them.
 
 | Claim                                                                                      | Status                                                                                                                                                          | How to check                    |
 | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |

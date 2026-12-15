@@ -1,0 +1,421 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How one loop lets us change primes},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Infinite-Dimensional Symmetric-Fifth Griffiths Groups for All but Finitely Many Rational j-Invariants}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/sym5-griffiths-exceptional}{\mono{github.com/tavisrudd/sym5-griffiths-exceptional}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{diagstyle/.style={secondary,dash dot,line width=1pt},axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\mathrm{SL}_2}
+\newcommand{\loopfive}{%
+ \draw[secondary] (.35,2.7)--(8,2.7);
+ \foreach \x/\t in {.85/-27,2.96/0,6/5}{
+  \draw[fill=white,thick] (\x,2.7) circle (3pt);
+  \node[below=4pt] at (\x,2.7) {$\t$};}
+ \draw[solidline,->] (8,2.7) arc (0:145:2);
+ \draw[solidline,->] (6,2.7) ++(145:2) arc (145:315:2);
+ \draw[solidline] (6,2.7) ++(315:2) arc (315:360:2);
+ \fill[ink] (8,2.7) circle (2.5pt);
+ \draw[secondary,densely dashed] (8.17,2.7)--(9.8,2.7);
+ \draw[solidline,->] (9.8,2.7)--(10.8,4.35) node[above] {$v$};
+ \draw[highlight,->] (9.8,2.7)--(8.8,1.05) node[below] {$-v$};
+ \fill[ink] (9.8,2.7) circle (2.5pt);
+ \node[right] at (10.55,3.55) {start};
+ \node[right] at (9.65,1.7) {return};
+}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / GRIFFITHS GROUPS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How one loop lets us\\change primes\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to why only finitely many\\rational $j$ can be exceptions\par}
+\vspace{27pt}
+{\sizeat{13}{16}Infinite-Dimensional Symmetric-Fifth Griffiths Groups\\
+for All but Finitely Many Rational $j$-Invariants\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,>=Stealth,line cap=round]
+\loopfive
+\end{tikzpicture}
+\par\vspace{12pt}
+\captionline{\argumentlabel{illustration}\quad Follow the circle around $5$.
+A vector in the symmetric fifth power returns with the opposite sign.
+The punctures are spaced schematically. The two straight arrows represent vectors in the fibre.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE PARAMETER}{How many choices lie over one rational $j$?}
+{A density-one theorem can miss an infinite family. To leave only finitely many exceptions, begin with the four choices on one elliptic curve.}
+\begin{panel}
+\sub{Pair the opposite points}{local argument}
+Choose $E/\Q$ with invariant $j$ and without complex multiplication.
+Over $\overline{\Q}$ the points killed by $3$ form a plane over $\F_3$.
+Join each nonzero point to its negative.
+\begin{fig}
+\begin{scope}[shift={(3,2.7)},scale=1.72]
+\draw[solidline] (-1,0)--(1,0);
+\draw[highlight] (0,-1)--(0,1);
+\draw[other] (-1,-1)--(1,1);
+\draw[secondary,dash dot,line width=1pt] (-1,1)--(1,-1);
+\foreach \x in {-1,0,1}\foreach \y in {-1,0,1}
+ \fill[ink] (\x,\y) circle(2.9pt);
+\filldraw[fill=white,draw=ink] (0,0) circle(3.5pt);
+\end{scope}
+\foreach \y/\sty/\pair in {4.5/solidline/{(1,0)},3.3/highlight/{(0,1)},2.1/other/{(1,1)},.9/diagstyle/{(1,-1)}}{
+ \draw[\sty] (6.2,\y)--(7.3,\y);
+ \node[right] at (7.6,\y) {$0,\quad\pm\pair$};}
+\end{fig}
+\captionline{The open point belongs to every line. The eight filled points
+come in four pairs, each generating one cyclic subgroup of order three.}
+\vspace{9pt}
+
+Marking a subgroup gives a point of $X_0(3)$. In the coordinate of
+\S3 its parameter $w$ satisfies
+\[
+ (w+27)(w+3)^3-jw=0.
+\]
+Thus even a choice with four conjugates needs only a quartic field.
+\end{panel}\hfill
+\begin{panel}
+\sub{Two primes in one calculation}{from the paper}
+At each admissible $w$ a Fano surface gives a cycle on the fifth power
+of an elliptic curve $R_w$ with invariant $j$. Its Abel--Jacobi class
+modulo a prime $\ell\ge7$ is $b_{\ell,w}$.
+\begin{fig}
+\node at (3,4.5) {parameter};
+\node at (9,4.5) {class with coefficients in $\F_7$};
+\node at (3,3.36) {$\displaystyle w_0=-\frac{729}{11}$};
+\node at (9,3.36) {$b_{7,w_0}$};
+\draw[->,solidline] (3,2.8)--(3,1.47) node[midway,right] {reduce at $23$};
+\draw[->,solidline] (9,2.8)--(9,1.47) node[midway,right] {localize at $23$};
+\node[red] at (3,.9) {$9\in\F_{23}$};
+\node[red] at (9,.9) {$\mathrm{loc}_{23}(b_{7,w_0})\ne0$};
+\end{fig}
+\captionline{Check the left column by multiplying $9$ by $11$ modulo $23$.
+The right column uses the computer-assisted nonvanishing from the
+density theorem, Corollary C.2, imported in \S4.}
+\vspace{9pt}
+
+The local result forces $b_{7,w_0}\ne0$. A single local certificate
+satisfying all five conditions of \S3 suffices to give infinitely many
+independent cycle classes in the symmetric-fifth summand. How do we
+find certificates for other $j$?
+\end{panel}
+\takeaway{Every rational $j$ under consideration gives parameters of degree at most four.}
+
+\plate{2}{THE ABEL--JACOBI TORSOR}{What would a vanishing class look like?}
+{Let the parameter move on $U=\mathbb P^1\setminus\{0,\infty,5,-27\}$. One family class $c_\ell$ specializes to $b_{\ell,w}$ at every admissible $w$.}
+\begin{panel}
+\sub{Choose an origin in the fibre}{from the paper}
+Section 4 represents $c_\ell$ by a finite cover $\mathcal T_\ell$ of $U$.
+Each geometric fibre is a torsor, an affine space without a chosen origin.
+Its translations form $V=\mathrm{Sym}^5(\F_\ell^2)\otimes\det^{-2}$.
+\begin{fig}
+\foreach \i/\term in {0/{x^5},1/{x^4y},2/{x^3y^2},3/{x^2y^3},4/{xy^4},5/{y^5}}{
+ \foreach \k in {1,...,5}{
+  \ifnum\k>\i\relax
+   \fill[blue] (1+2*\i,.59*\k+1.3) circle(3.3pt);
+  \else
+   \draw[red,thick] (1+2*\i,.59*\k+1.3) circle(3.3pt);
+  \fi}
+ \node at (1+2*\i,1) {$\term$};}
+\end{fig}
+\captionline{Replace one filled $x$ at a time by an open $y$.
+The six columns form a basis before the determinant twist.
+The twist multiplies all six by the same scalar under a given matrix.}
+\vspace{9pt}
+
+Choose an origin. Galois now acts by $z\mapsto gz+v_g$.
+An origin fixed by every element exists exactly when the translations
+can all be removed by one change of origin, that is, when $b_{\ell,w}=0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow a translation}{exact example}
+At $\ell=7$, take $v\ne0$ and iterate $z\mapsto z+v$.
+Every orbit contains seven points. The drawing shows the orbit of zero
+in the chosen coordinates.
+\begin{fig}
+\begin{scope}[shift={(6,2.65)}]
+\foreach \i/\lab in {0/0,1/v,2/2v,3/3v,4/4v,5/5v,6/6v}{
+ \pgfmathsetmacro{\ang}{90-360*\i/7}
+ \draw[solidline,->] (\ang-6:1.92) arc[start angle=\ang-6,delta angle=-39.42,radius=1.92];
+ \fill[blue] (\ang:1.92) circle(2.7pt);
+ \node at (\ang:2.4) {$\lab$};}
+\node at (0,0) {$+v$};
+\end{scope}
+\end{fig}
+\captionline{One such element prevents a common fixed point.
+The circular order records iteration. The full fibre has $7^6$ points.}
+\vspace{9pt}
+
+Section 4 proves that if the geometric class $b_\ell$ of $c_\ell$ is
+nonzero, geometric monodromy contains every translation and has linear
+part $\SL(\F_\ell)$. This holds at $7$ by the calculation on plate 1.
+Specializing can still shrink the group.
+\end{panel}
+\takeaway{A zero at $w$ gives a point of $\mathcal T_\ell$ over the very same field $\Q(w)$.}
+
+\plate{3}{POINTS OF BOUNDED DEGREE}{Can infinitely many quartic points fit on this cover?}
+{Fix $\ell\ge7$ with $b_\ell\ne0$. The gonality of the completed cover is the least degree of a nonconstant map to the projective line over $\mathbb C$.}
+\begin{panel}
+\sub{Test the smallest prime}{from the paper}
+Section 8 compares the genus forced by affine monodromy with the genus
+allowed by translates of a function of degree $d$. The four branch
+orders are $\ell,\ell,6,2$. For $d<\ell^6$ the bound is
+\[
+ d^2>\min\left\{\frac{\ell^4(2\ell-3)}{3(\ell^2-1)},
+                    \frac{4\ell^5}{15(\ell^2-1)}\right\}.
+\]
+\begin{fig}
+\begin{scope}[xshift=5mm,x=.055cm]
+\foreach \x in {0,50,100,150,200}{
+ \draw[secondary] (\x,.95)--(\x,.73) node[below] {$\x$};}
+\draw[axis] (0,.95)--(204,.95);
+\draw[solidline,line width=2pt] (0,4)--({183+59/144},4);
+\draw[highlight,line width=2pt] (0,2.4)--({93+67/180},2.4);
+\foreach \x/\y/\n/\d in {183.4097/4/26411/144,93.3722/2.4/16807/180}{
+ \fill[ink] (\x,\y) circle (2.4pt) node[above=3pt,fill=white,inner sep=2pt] {$\n/\d$};}
+\draw[secondary,densely dashed] (81,.95)--(81,2.55) (81,3.15)--(81,4.7) node[above] {$9^2$};
+\end{scope}
+\end{fig}
+\captionline{Both terms increase with $\ell$. At $\ell=7$ even the
+shorter bar reaches beyond $81$. The dashed line rules out $d=9$
+and every smaller degree.}
+\vspace{8pt}
+
+The other possibility, $d\ge\ell^6$, already gives $d\ge10$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Double the field degree}{local argument}
+By Faltings--Frey, infinitely many points of degree at most $r$
+on this smooth projective curve over $\Q$ would force gonality
+at most $2r$. Try each degree the quartic allows.
+\begin{fig}
+\foreach \r in {1,2,3,4}{
+ \pgfmathsetmacro{\y}{5.5-1.05*\r}
+ \node[left] at (1.7,\y) {$r=\r$};
+ \draw[solidline] (2,\y)--({2+1.76*\r},\y);
+ \foreach \k in {1,...,\r}{
+  \fill[blue] ({2+1.76*\k-.88},\y) circle (2.25pt);
+  \fill[blue] ({2+1.76*\k},\y) circle (2.25pt);}
+ \node[right=4pt] at ({2+1.76*\r},\y) {$\the\numexpr2*\r\relax$};}
+\draw[highlight] (10.8,.9)--(10.8,4.9) node[above] {$10$};
+\end{fig}
+\captionline{Each dot adds one unit of degree. Even the longest row
+ends two units short of the proved lower bound. At degree five
+the same argument would stop giving a contradiction.}
+\vspace{9pt}
+
+Plate 2 puts every zero over $w$ on this one curve. Since the cover is
+defined over $\Q$, projecting those finitely many points down to $w$
+and then to $j$ leaves a finite set.
+\end{panel}
+\takeaway{Outside finitely many rational $j$, every admissible root has nonzero class at the chosen prime.}
+
+\plate{4}{TWO GALOIS CONDITIONS}{Can one Frobenius do both jobs?}
+{Take $\ell\equiv3\pmod4$, $\ell\ge7$, with $b_\ell\ne0$. We need a four-cycle in the level-three data and an affine action without a fixed point.}
+\begin{panel}
+\sub{Find the four-cycle}{from the paper}
+The level-three test uses cyclic subgroups of order nine and square
+roots controlling a sign. Label the six signed roots by pairs of four letters (\S6).
+A four-cycle interchanges the diagonals and cycles the sides.
+\begin{fig}
+\foreach \a/\b/\lab in {135/45/1,45/-45/2,-45/-135/3,-135/-225/4}{
+ \node[blue] at ($(2.7,2.7)+(\a:1.97)$) {$\lab$};
+ \draw[solidline,->,shorten <=9pt,shorten >=9pt]
+   ($(2.7,2.7)+(\a:1.97)$)--($(2.7,2.7)+(\b:1.97)$);}
+\draw[red,dashed,thick,shorten <=10pt,shorten >=10pt] ($(2.7,2.7)+(135:1.97)$)--($(2.7,2.7)+(-45:1.97)$);
+\draw[red,dashed,thick,shorten <=10pt,shorten >=10pt] ($(2.7,2.7)+(45:1.97)$)--($(2.7,2.7)+(-135:1.97)$);
+\node at (2.7,.55) {$13\leftrightarrow24$};
+\node at (8.63,4.75) {genera of the eight curves};
+\foreach \y/\a/\b in {3.75/99/127,2.8/157/257,1.85/892/1449,.9/2687/2965}{
+ \node at (7.55,\y) {$\a$};
+ \node at (9.7,\y) {$\b$};}
+\draw[highlight] (7.1,3.45)--(8,3.45);
+\end{fig}
+\captionline{Section 7 searches a group of order $165\,888$.
+After local and complex conjugation tests, eight maximal cases up to
+conjugacy avoid the required condition. Even the least genus exceeds one.}
+\vspace{9pt}
+
+Faltings gives finitely many rational points on each curve.
+Outside a finite set of $j$, a non-CM curve over $\Q$ has an admissible
+root $w$ meeting the paper's auxiliary conditions with a four-cycle
+over $\Q(w)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep that choice fixed}{local argument}
+Suppose the mod-$\ell$ image on $R_w$ contains $\SL(\F_\ell)$ and
+$b_{\ell,w}\ne0$. Section 6 gives all translations. Can we use them
+while leaving the four-cycle alone?
+\begin{fig}
+\node at (2.7,4.72) {translation};
+\node at (9,4.72) {common quotient};
+\foreach \i in {0,...,6}{
+ \pgfmathsetmacro{\a}{90-360*\i/7}
+ \draw[solidline,->] ($(2.7,2.53)+(\a-7:1.48)$) arc[start angle=\a-7,delta angle=-37.42,radius=1.48];
+ \fill[blue] ($(2.7,2.53)+(\a:1.48)$) circle(2.45pt);}
+\node at (2.7,2.53) {order $7$};
+\draw[axis] (4.8,2.53)--(7.85,2.53) node[midway,above] {maps to};
+\fill[red] (9,2.53) circle(3pt) node[below=6pt] {identity};
+\node at (9,.62) {order divides $2^a3^b$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad At $\ell=7$ the image
+order divides both $7$ and $2^a3^b$. The same holds with any prime $\ell\ge7$.}
+\vspace{8pt}
+
+By Goursat's lemma the two actions agree only through a common
+quotient, whose order divides the level-three group order $2^{11}3^4$. Translations
+and elementary matrices therefore vary freely. Section 6 solves the
+remaining determinant constraint and chooses a translation outside
+$(g-1)V$, so $z=gz+v$ has no solution.
+\end{panel}
+\takeaway{With the required linear image, Chebotarev and the trace estimate give certificates at primes of positive lower density.}
+
+\plate{5}{THE INTEGRAL CLASS}{Why can we change the coefficient prime?}
+{The calculation at $23$ used coefficients modulo $7$. To get away from $7$, follow the family once round the missing parameter $5$.}
+\begin{panel}
+\sub{Transport a vector around the hole}{local argument}
+The local monodromy at $5$ acts by $-1$ on the first cohomology of
+the elliptic curve (\S4). On the symmetric fifth power the sign is
+$(-1)^5=-1$. Write $\mathbb T$ for the resulting Betti system of \S5.
+\begin{fig}
+\loopfive
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The spacing is schematic.
+A global section modulo $\ell$ must return unchanged, so its value satisfies
+$v=-v$. As $\ell\ge7$, this forces $v=0$.}
+\vspace{9pt}
+
+The cohomology sequence for multiplication by $\ell$ now gives
+\[
+ 0=H^0(U(\mathbb C),\mathbb T/\ell)
+ \longrightarrow H^1(U(\mathbb C),\mathbb T)[\ell]\longrightarrow0.
+\]
+Thus there is no $\ell$-torsion for any prime left in $\Z[1/30]$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read divisibility in one coordinate}{local argument}
+This first cohomology group is finitely generated, hence free over
+$\Z[1/30]$. Section 5 identifies the reduction of a single class $\eta$
+with $b_\ell$ by Betti--\'etale comparison. Since $b_7\ne0$, write
+$\eta=m\eta_0$ with $\eta_0$ primitive and $m\ne0$.
+\begin{fig}
+\node at (6,4.88) {Example on the line spanned by $\eta_0$};
+\foreach \y/\n in {3.65/7,1.65/11}{
+ \draw[secondary] (.8,\y)--(11.15,\y);
+ \foreach \k in {0,...,22} \draw[secondary] (.8+.47*\k,\y-.08)--(.8+.47*\k,\y+.08);
+ \foreach \k in {0,\n,...,22}{
+  \draw[blue,thick,fill=white] (.8+.47*\k,\y) circle(3.6pt);
+  \node[below=5pt] at (.8+.47*\k,\y) {$\k$};}
+ \fill[red] (.8+.47*11,\y) circle (2pt) node[above=6pt] {$m=11$};}
+\node at (6,.45) {integer multiples of $\eta_0$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Open circles mark
+multiples of $7$ above and $11$ below. The example $11\eta_0$ survives
+modulo $7$ and vanishes modulo $11$. The actual $m$ is unknown.}
+\vspace{9pt}
+
+Only the finitely many prime divisors of $m$ outside $2,3,5$
+can erase the class. Call this set $P_\eta$.
+\end{panel}
+\takeaway{One nonzero localization at $23$ gives a nonzero geometric class at every prime $\ell\ge7$ outside $P_\eta$.}
+
+\plate{6}{THE EXCEPTIONAL SET}{Where did the infinite families go?}
+{Fix one prime $\ell\equiv3\pmod4$ with $\ell\ge23$ outside $P_\eta$. Infinitely many primes meet the congruence, so one choice works for the whole family.}
+\begin{panel}
+\sub{Compare the modular curves}{from the paper}
+For a non-CM elliptic curve $E/\Q$, surjectivity on $E[\ell]$
+supplies the linear image on plate 4, even after passing to $\Q(w)$ and
+twisting (\S6). A smaller image puts $j$ on a modular curve.
+\begin{fig}
+\node at (2.1,4.95) {subgroup type};
+\node at (6,4.95) {$\ell=7$};
+\node at (9.9,4.95) {chosen $\ell$};
+\foreach \y/\lbl in {3.96/Borel,2.96/split normalizer,1.96/nonsplit normalizer,.96/exceptional}{
+ \node at (2.1,\y) {\lbl};
+ \node[blue] at (9.9,\y) {$g\ge2$};}
+\foreach \y in {3.96,2.96,1.96}{
+ \node[red] at (6,\y) {$g=0$};}
+\node at (6,.96) {excluded};
+\draw[secondary,thin] (.2,4.48)--(11.8,4.48);
+\end{fig}
+\captionline{Sections 9 and 11 give the genus bounds for the relevant
+maximal cases. At $7$ the three curves $X_0(7),X_s^+(7),X_{ns}^+(7)$
+each have a rational point and genus zero. Their $j$-images are infinite.}
+\vspace{9pt}
+
+At the chosen prime, Faltings leaves only finitely many rational
+$j$ with a smaller image. This avoids having to resolve the three
+families individually at $7$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Collect the exclusions}{local argument}
+Section 10 takes the union below. A value in the union is a possible
+exception. The proof does not decide each of those values.
+\begin{fig}
+\foreach \y/\s/\t in {4.55/{\Sigma_{\rm CM}}/{13 rational CM values},3.32/{\Sigma^{(3)}}/{level-three exclusions (plate 4)},2.09/{N_\ell}/{smaller images (left)},.86/{J_3(W_\ell)\cap\Q}/{vanishing fibres (plate 3)}}{
+ \node[anchor=east,blue] at (3.6,\y) {$\s$};
+ \node[anchor=west] at (4.6,\y) {\t};}
+\foreach \y in {3.935,2.705,1.475}
+ \node[secondary] at (3,\y) {$\cup$};
+\end{fig}
+\captionline{$W_\ell$ consists of the zeros of degree at most four.
+The map $J_3(w)=(w+27)(w+3)^3/w$ sends them back to the $j$-line.
+Faltings and the unknown divisors of $\eta$ leave the theorem ineffective.}
+\vspace{9pt}
+
+Outside this finite union we have a local certificate.
+The density paper's theorem in \S3 gives infinitely many independent
+homologically trivial codimension-three classes modulo algebraic
+equivalence, with rational coefficients, in the symmetric-fifth
+summand selected by $\Pi$ for every elliptic curve $E$ over a number field with that $j$.
+\end{panel}
+\takeaway{For all but finitely many rational $j$, $\Pi\mathrm{Griff}^3(E_k^5)_\Q$ is infinite-dimensional for $k=\overline{\Q}$ and $k=\mathbb C$.}
+\end{document}
