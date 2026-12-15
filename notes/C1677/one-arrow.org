@@ -150,9 +150,37 @@ the q-primary part on the detected lattice is
 part of inertia cohomology. As in the compression proof,
 the complement has no fixed class.
 
-We have not proved either \(b_0=1\) or \(b_5=q\) on
-ramified branches by this argument. Only
-\((b_5-qb_0)x=0\) follows. Neither stronger identity is
-needed with the extension of functionals in the direct
-reciprocity calculation. In particular there is no use
-of the first-page weight bound on the even tower.
+* Recover exact Frobenius values by polarization
+:PROPERTIES:
+:ID: org:01a27c11-d9e2-75b0-9c7a-55de57486d41
+:ADDED: [2026-12-15 Tue 16:37]
+:END:
+
+The tame relation alone gives only
+\((b_5-q b_0)x=0\). Use one further identity already
+needed for the adjoint estimate. At the inert place
+choose a lift s of arithmetic Frobenius over k and
+\(\Phi=s^2\) over F. Conjugation by s induces the
+same action as complex conjugation on traces, since
+the lifts differ by an element of \(G_F\). It fixes Φ.
+The polarized trace equation of [[file:compression.org][the joint representation]]
+after twisting by three reads
+\[
+   \operatorname{tr}V(g^c)=\varepsilon_{29}(g)
+                          \operatorname{tr}V(g^{-1}).
+\]
+Apply it to the first six powers of Φ, with
+\(\varepsilon_{29}(\Phi)=q\). By Newton identities the
+characteristic polynomial is unchanged on replacing
+every root b by q/b. The residual labelling is simple,
+so \(b_i b_{5-i}=q\) over S. Consequently
+\[
+          0=(b_5-q b_0)x=(1+b_0)(b_5-q)x .
+\]
+Since \(1+b_0\) is a unit, \(Z=b_5-q\) annihilates x.
+It differs from the determinant at q by a unit. On every
+ramified field factor the two eigenvalues are exactly
+1 and q. This proves the support needed for the
+[[file:law.org][reciprocity law]] without the first-page weight estimate.
+The odd Fermat calculation and the even incidence geometry
+remain part of the model proof.
