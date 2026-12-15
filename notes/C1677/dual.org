@@ -1,0 +1,185 @@
+#+title: C1677 · Every finite Selmer functional at exact raising depth
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27c13-6952-7432-a07e-64685f82c6b7
+:ADDED: [2026-12-15 Tue 16:39]
+:END:
+
+Keep T, F and k of [[file:assembly.org][the direct calculation]].
+Fix the auxiliary six-block and its two Green types of
+[[file:affine.org][the finite fibre proof]]. Over F put
+\(S_n=\mathrm{Sel}_n\) as in [[file:exponent.org][the exponent argument]] and
+\(R_n=\mathbf Z/29^n\mathbf Z\). This is a finite module
+by finite ramification and the Hermite–Minkowski theorem
+applied to the affine actions with the given finite target.
+Write \(S_n=S_n^+\oplus S_n^-\) for conjugation over k.
+
+Fix either sign η. For *every* \(n\ge1\) and every
+\(R_n\)-linear map \(\lambda:S_n^\eta\to R_n\)
+there are infinitely many raising places satisfying the
+[[file:one-arrow.org][one-entry conditions]], including the odd square test and
+\[
+            v_{29}\det(1-\Phi_w\mid T)=n,\qquad
+            L=en.
+\]
+They realize λ as the unramified localization of this
+whole sign module and kill the opposite sign. Here choose
+a Frobenius representative and identify the unramified
+quotient by the fixed last monomial in an elliptic basis.
+Without this choice the functional is defined up to a unit.
+The conclusion includes λ=0. No assumption of central
+nonvanishing enters apart from the construction of the
+fixed inputs being used.
+
+* Fix the elliptic action to one more digit
+:PROPERTIES:
+:ID: org:01a27c13-6952-7432-a07e-64673277452f
+:ADDED: [2026-12-15 Tue 16:39]
+:END:
+
+The elliptic image of \(G_F\) is all of
+\(\mathrm{GL}_2(\mathbf Z_{29})\). Use the two root groups
+from [[file:../C1554/exact-depth.org][the Tate curve at 11]]. The parameter valuation
+over F is six, a unit. A conjugate with a different residual
+line supplies the opposite root group in a simultaneous
+integral basis, giving SL₂. The determinant is surjective
+because F is unramified at 29 and every nontrivial subfield
+of the 29-power cyclotomic union ramifies there. The same
+matrix can therefore be prescribed outside \(G_F\) in \(G_k\).
+Let a be a primitive element modulo 29, α its Teichmüller lift,
+\(u=1+29^n\). Prescribe s outside \(G_F\) with matrix
+\[
+                 \eta u\operatorname{diag}(\alpha^3,\alpha^2)
+                                    \pmod {29^{n+1}} .
+\]
+On T modulo \(29^{n+1}\) the squared roots are
+\(u^2\alpha^{2j}\) for \(0\le j\le5\).
+The one near 1 has difference of valuation exactly n.
+The other extreme is \(u^2\alpha^{10}\), while the required
+q is \(u^4\alpha^{10}\). This also gives difference of
+valuation n. There is no threshold on n. Modulo \(29^n\)
+the signed action on the last line is exactly trivial.
+
+* Evaluation on the elliptic kernel
+:PROPERTIES:
+:ID: org:01a27c13-6952-7432-a07e-64663f600dc7
+:ADDED: [2026-12-15 Tue 16:39]
+:END:
+
+Let K be the kernel of the elliptic action modulo
+\(29^{n+1}\) over F. Restriction
+\[
+      S_n\hookrightarrow\operatorname{Hom}_{\rm cont}(K,T[n])
+\]
+is injective. Indeed −I is central in the finite elliptic
+image and acts by minus one. The inflation group in degree
+one vanishes by the cocycle identity. Evaluation gives a
+homomorphism
+\[
+                   K\longrightarrow\operatorname{Hom}_{R_n}(S_n,T[n]).
+\]
+It is onto. Its image is a submodule stable under the full
+matrix algebra on T[n]. In fact conjugating K by \(G_F\)
+acts on evaluations by the matrix on coefficients alone,
+since K acts trivially on T[n]. The matrices span modulo
+29 by absolute irreducibility and hence over \(R_n\) by
+Nakayama. Using matrix units, the image is six copies
+of a common submodule D of the linear dual of \(S_n\).
+Its annihilator in \(S_n\) is zero by injectivity of
+restriction. Thus D is the entire dual, by finite duality
+over \(R_n\) (or an additive character with trivial kernel).
+This proves the simultaneous assertion even for classes
+of mixed orders and for arbitrary relations among them.
+
+* Adjustment and transport
+:PROPERTIES:
+:ID: org:01a27c13-6952-7432-a07e-646588a77b6e
+:ADDED: [2026-12-15 Tue 16:39]
+:END:
+
+Each sign class extends uniquely in cohomology over k
+with the corresponding quadratic twist, by index two.
+For a class in the η summand write z for a representing
+cocycle of that extension. On the last coordinate the
+signed action of s is one modulo \(29^n\), so this
+coordinate of z(s) is independent of the representative
+and linear in the class. Write P for this coordinate.
+For \(v\in K\),
+\[
+                 Pz((vs)^2)=2Pz(v)+2Pz(s).
+\]
+On the other summand the analogous expression is zero
+since the signed action is minus one. Choose v by
+simultaneous evaluation so the right hand side on the
+chosen summand equals λ. No choices of representatives
+need to respect addition at the cochain level.
+
+Now apply [[file:affine.org][the finite fibre result]] with the exponent
+modification in [[file:one-arrow.org][the primitive ratio calculation]].
+Use level n+1 on the elliptic action and keep a finite
+list of cocycles representing generators for both signs.
+They are unramified on inertia at t. The kernel over the
+residual elliptic image is still a 29-group. Thus one
+can impose odd avoidance without changing the preceding
+evaluation. Use Chebotarev with the normal core over k
+and choose a degree-one place and a representative as in
+that proof. Over F the unramified quotient is the last
+coordinate since each other squared root differs from
+one by a unit. This proves the statement.
+
+* The obstruction seen by reciprocity
+:PROPERTIES:
+:ID: org:01a27c13-6951-7564-a712-9b77819c0445
+:ADDED: [2026-12-15 Tue 16:39]
+:END:
+
+Assume the model and global inputs of [[file:law.org][the integral law]].
+Take for E the module generated by all translated graph
+restrictions. Put \(Y=\operatorname{im}(E\to P_L)\)
+and let \(a'\) now denote the *minimum* period valuation
+on M and N, with infinity for the identically zero pairing.
+The choice is legitimate by taking any two integral bases
+and a matrix entry of minimum valuation. Suppose the
+localization image of \(S_n\) at such w has order \(29^j\).
+Then
+\[
+     \varpi^{L-ej}Y=0,\qquad
+                    ej\le a'+\delta\le a'+h_0 .
+\]
+Indeed every functional \(P_L\to O_L\) gives a global
+coefficient map by the law. Its evaluation on each graph
+class pairs trivially with the whole localization image,
+by global reciprocity and the same other-place checks.
+Use all additive characters of \(O_L\), with \(L=en\),
+to test the invariant. The localization image is the
+ideal \(29^{n-j}R_n\) in the unramified line. Hence
+\(\varpi^{L-ej}\) kills every functional value on
+each graph generator. The same holds for all translates
+by the scalar action modulo J. Duality over \(O_L\)
+gives the first assertion. Apply the law with optimal
+δ to get the second.
+
+In particular a primitive localization forces \(Y=0\).
+Then the exact graph loss is
+\(\delta=\max(0,L-a')\) for finite a′, since Q on
+the graph span has image of that exponent by definition
+of the period ideal. On the other hand δ is bounded
+by the one fixed adjoint group. The Fano class gives
+primitive localizations for arbitrarily large n by
+the statement above. Thus central nonvanishing would
+force *the whole graph span* to die on quotients where
+its model evaluation has unbounded exponent. This
+recovers the contradiction without any interpolation
+between different depths.
+
+Conversely for the general bound, choose λ with image
+of order the exponent of \(S_n\) on a sign attaining
+that exponent, by the structure theorem. The displayed
+inequality then proves the bound of [[file:exponent.org][the finite argument]]
+without reducing the primitive class to a smaller
+torsion crystalline extension. It controls the exponent,
+not the cardinality. The realizations use primes chosen
+separately for each functional and give no assertion of
+independence of the associated global cohomology classes.
