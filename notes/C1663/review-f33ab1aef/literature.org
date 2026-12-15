@@ -1,0 +1,138 @@
+#+title: C1663 • targeted literature supplement • 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-537234b78e05
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Zero papers read in full in this supplement. Pinned text f33ab1aef,
+papers/edit-robust-summaries. This extends [[file:../audit.org][the card audit]], especially
+its final two-sided permutation question. See [[file:citing.org][forward check]] for graph queries and
+coverage. No claim of priority. The screened material supplies neither the
+sharp planar law nor a derivation of the rectangular one-edit formula. This
+limited result leaves the existing decision against a novelty sentence intact.
+No ledger claim or downstream manuscript, summary or snapshot has changed.
+
+* Distinguish the statistics
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-5371e4a5dfff
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Inferences below are the auditor's. For the permutation obtained by sorting
+points by column then row and ranking them by row then column, an ascent
+between consecutive positions permits merging columns. An ascent between
+consecutive values permits merging rows. Merging both across an immediate
+succession collapses two points. Thus the joint distribution of ascents and
+inverse ascents alone leaves a question, contrary to the suggestion in gap 2
+of the earlier audit. Example for k=1, permutations 132 and 231 both have one
+ascent and one inverse ascent. Only 231 has a consecutive rise by exactly
+one. For 132 the two available merges use different pairs, so both can be
+made. For 231 the two available merges use the same pair, so both cannot
+be made. This difference affects the coefficient for two rows and two
+columns. Count the immediate successions too, or supply an identity that
+recovers their effect.
+
+Value complementation turns at most k smaller entries on the left into at
+most k larger ones. This is equivalent to drop at most k. Indeed i−π(i)
+is bounded by the number of larger entries before position i. Conversely
+the last entry of value ≤v occurs by position v+k under the drop condition,
+so at most k entries greater than v can precede v. Hence use the reversed
+descent polynomial of the bounded-drop class, with reversal taken in degree
+length minus one. This confirms M3 of [[file:disposition.org][the review]]. For a shortcut to the
+one-edit count, a reference should handle simultaneous row and column merges.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-537007d5004b
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Cached PDFs under /tmp/persistent/tavis/lit-search. SHA-256 after each key.
+- Petersen, Two-sided Eulerian numbers via balls in boxes, partial, arXiv v1,
+  definition before Table 2 and Theorem 2, extracted lines 680–700, 1047–57.
+  Counts left and right descents on the entire symmetric group. That identity
+  alone supplies neither the restriction nor the third statistic.
+  arXiv:1209.6273 73f8843e2bdeca18c9064ea6fdfb644606c4c93de4c29cb16194e9ebef800812
+- Baltić, On the number of certain types of strongly restricted permutations,
+  partial, accepted manuscript, abstract, opening of §1 and Theorems 1 and 2
+  (statements and transfer interpretation preceding Theorem 2). Displacement
+  intervals and forbidden offsets govern a total count there.
+  url:pefmath.etf.bg.ac.rs/849-Baltic-nnv ff3c9b3e481a8e9cb0aad33f3fa8e94102c186c18af17ba6efbca20c1a3d9d5a
+  https://pefmath.etf.bg.ac.rs/accepted/849-Baltic-nnv.pdf
+  The published doiserbia PDF timed out. Cao et al., partial, arXiv preprint
+  lines 299–316 and ref. 4, used to identify the source.
+  arXiv:2603.03474 d8520921b8d79ae54773c9bbaf89fb7dc726a22f31517ae9d1661b8abb739d2e
+- Gao and Kitaev, partial, arXiv v1, Theorem 2.2 formula and end of proof
+  (lines 460, 538–546, 638–644). Insert the maximum in one of k+1 places
+  once the forbidden pattern length is k+2.
+  arXiv:1903.08946 2e884143517135a0eb54ff06ec0e449fa97ff3d8c968421bd9805105b7ef1571
+- Chung et al., partial, arXiv preprint, §3.1 opening and Theorem 1 heading,
+  with definitions and recurrence as located by the previous audit.
+  arXiv:0908.2456 2a19b197e4db354b8ecf31a35218dc7172a1ccf9aa45005da1d549909efdff6c
+- Ozsvárt, doi 10.1016/j.disc.2016.01.007, abstract/metadata only,
+  published ScienceDirect abstract via web search. Forbidden ordered
+  two-edge subgraphs, including noncrossing and nonnesting examples.
+- Cibulka, doi 10.1016/j.jcta.2008.06.003, abstract/metadata only,
+  published ScienceDirect abstract excerpt via web search. Compares
+  permutation avoidance growth constants and matrix extremal constants.
+  Neither publisher PDF could be cached (HTTP 403 for both pdfft URLs).
+  These abstracts cannot rule out relevant intermediate claims.
+- OEIS A099216, partial, web entry recurrence and formula fields. Substitution
+  x=y in eq:gf gives precisely its displayed generating function. It
+  counts the antidiagonal sums, which do not determine individual rectangles.
+
+* Searches and access
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536f6605cfeb
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Web search, medium, five query groups below. Screened the first 18, 18, 17,
+18 and 18 returned title/link lines respectively (including duplicates and
+nonpaper results), then selected snippets for exact titles, formula overlap,
+restricted two-sided statistics, grid fork avoidance or hook-weight entropy.
+A page is not a census. Web snippets and HTML were not cached as PDFs.
+MathSciNet NOT COVERED. Its publications-search path returned the application
+shell (HTTP 200), without a usable result set. No inference from missing
+access. No published theorem-number verification from preprints alone.
+
+** A
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536e6ef00366
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+: Petersen two-sided Eulerian numbers arxiv descents permutations inverse
+: Baltić restricted permutations maximum drop Eulerian ascents permutations Baltic
+: "Counting ordered graphs" Ozsvárt pdf
+: "On constants in the Füredi-Hajnal" Cibulka pdf
+** B
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536d3b7ff3ed
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+: "On the number of certain types of strongly restricted permutations" Baltić pdf
+: "bounded drop" permutations "inverse descents" two sided Eulerian numbers
+: "grid" fork-free subsets "predecessors" counting k-skyband entropy "partitions"
+** C
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536c14f3151d
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+: "2, 12, 82, 580" grid enumeration antichain sequence
+: "1, 2, 12, 82, 580" OEIS
+: "two-sided" "maximum drop" Eulerian permutations bounded descents inverse
+: "A099216" permutations matrices generating function
+** D
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536bd9c306af
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+: "fork-free" subsets "grid" enumeration k poset number subsets posets
+: "number of" "grid" "forbidden subposet" container counting copies posets hypergrid
+: grid "hook lengths" entropy Ferrers diagrams partitions distinct parts upper bound number subsets predecessors
+** E
+:PROPERTIES:
+:ID: org:01a27bae-cafa-7530-a4b6-536ab885507f
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+: "fork-free" "grid" forbidden subposet problems grid Gerbner counting sets
+: "k-skyband" "space" size estimation worst case fixed grid storage bits dominance top-k encoding
+: "fork-free" "counting" subsets of a grid poset enumeration antichains logarithm

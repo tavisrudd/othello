@@ -1,0 +1,167 @@
+* Forward citations of the two permutation papers, C1663
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c856a2dd8d55
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+2026-12-15. Full text read end to end in this pass: 0 sources. Eleven individually
+recorded sources below. All 46 Semantic Scholar citing records were screened by
+title. The largest reported graph was screened for the first seed only. No claim
+of priority or of complete citation coverage.
+
+** Evidence rows
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c855eecafaef
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+| Question | Finding | Evidence boundary |
+|----------+---------+-------------------|
+| Is the joint grid enumeration supplied in the first seed's forward citations? | Not located in this screen. | All 29 titles from the largest graph, 20 available abstracts searched, secondary index comparison and selected passages below. |
+| Same question for the second seed | Not located in the reachable set. Largest set NOT COVERED. | 17 Semantic Scholar titles, 14 available abstracts searched. OpenAlex reported 19 but refused list access. Do not infer that exactly two titles were missed. |
+| Does the k=1 case need the two descent statistics independently? | No. The comparison still needs immediate successions. | Auditor's deduction below. |
+
+The target is the distribution needed for the row and column merges in the
+second audit. The statistics are ascents, ascents of the inverse and adjacent
+entries increasing by one. After complementing values these become descents,
+descents of the inverse and adjacent entries decreasing by one. A direct grid
+enumeration or an equivalent generating function would also qualify.
+
+Auditor's deduction for k=1. In a permutation of maximum drop at most 1, a
+first entry j forces 1,...,j−1 in positions 2,...,j since i must appear by
+position i+1. Repeat on the suffix after standardization. Each nonsingleton
+block j,1,...,j−1 gives one descent and one inverse descent, with no descent
+across blocks. Only blocks of size two give a descending adjacent step of one.
+For instance 213 and 312 have the same two descent counts and different step
+counts. Thus a search restricted to two-sided Eulerian statistics would miss
+part of the question. A suitable joint refinement by the step count suffices.
+
+** Coverage and method
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c8545148fdea
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Pinned seeds A and B are the first two entries in the register. Both DOI titles
+agreed on Crossref and OpenAlex. The indexing services disagree in both rows.
+
+| Seed | OpenAlex ID | OpenAlex count / list read | Crossref is-referenced-by-count | Semantic Scholar citationCount / list read | OpenCitations rows compared |
+|------+-------------+---------------------------+---------------------------------+--------------------------------------------+-----------------------------|
+| A | W1999694368 | 26 / blocked | 10 | 29 / 29 | 12 |
+| B | W2924164958 | 19 / blocked | 1 | 17 / 17 | 3 |
+
+The Semantic Scholar DOI record and its citations endpoint returned identical
+paper-ID sets for each seed, with distinct records for some versions. The first
+arXiv alias also resolved to the same record. The second alias failed. The
+alternative OpenAlex ID W2969274333 in OpenCitations resolved to W2924164958.
+Crossref supplied independent counts only. On all services only successful HTTP
+200 JSON with the expected numeric field or result array counted, and an
+explicit zero or empty array would have been required to record no results.
+OpenAlex list queries returned HTTP 429, anonymous shared daily quota exhausted.
+The browser web tool could not open either seed query, the second list query
+or the OpenAlex landing page. Direct requests succeeded for both seed counts.
+
+I read the 29 and 17 titles manually for bounded drop, sorting classes, Ferrers
+restrictions, Eulerian or inverse statistics, flat or bipartite partial patterns,
+joint distributions or relevant grid enumeration. I searched the 20 and 14
+available Semantic Scholar abstracts with this exact case-insensitive Python
+regular expression, inspecting hit excerpts (8 and 0 abstracts respectively).
+Nine and three records respectively lacked an abstract.
+: .{0,34}(?:ascen|descen|inverse|two-sided|bounded drop|Eulerian).{0,53}
+OpenCitations supplement, identifiers only. After matching lower-case DOI
+or version-stripped arXiv identifiers against the Semantic Scholar records,
+there was one unmatched identifier per seed. I checked the first by Crossref
+title and the second by the cached preprint. These counts are record counts,
+not a deduplicated union of papers.
+
+** Source register and passage limits
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c853eea26d4e
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+All PDF access below used pdftotext extractions in the shared lit-search cache.
+The first field after the read depth is the version and key. Hashes are SHA-256
+of the actual PDF bytes. Unless stated otherwise, no conclusion about another
+version is intended. The passages and statistical comparisons here are the
+auditor's selection.
+
+- A. Chung, Claesson, Dukes and Graham, Descent polynomials for permutations with bounded drop size. Partial. arXiv:0908.2456 v2, Lemma 1(i–ii) and Theorem 1 recurrence statements. Published DOI 10.1016/j.ejc.2010.01.011 used for metadata only. Descent recurrence and bubble-sort class identification.
+- B. Gao and Kitaev, On partially ordered patterns of length 4 and 5 in permutations. Partial. arXiv:1903.08946 v1, Theorem 2.2 statement across pp. 6–7 through the formula for a(n). Published DOI 10.37236/8605 used for metadata only. Unweighted avoidance count.
+- Song, Descents of Permutations in a Ferrers Board. Partial. Published 10.37236/14, abstract through the application to bounded drop, including the formula for A_F(t,q). The marked pair is descents and inversion number.
+- Chung and Graham, Inversion-descent polynomials for restricted permutations. Partial. Author copy dated 4 April 2012, key 10.1016/j.jcta.2012.08.009, abstract. Its advertised joint law counts inversions, descents and maximum drop. Inversion number and inverse descents are different statistics.
+- Two permutation classes related to the Bubble Sort operator. Partial. Published 10.37236/2556, abstract and opening of introduction. The abstract treats descents and fixed points on classes defined using two sorting operators.
+- Statistics on permutations with bounded drop size. Partial. arXiv:2101.06026 v1, abstract and opening of section 1 through the descent definition. The abstract names inversion and left-maximum, sorting and cycle statistics and a further restricted descent law.
+- On Permutations with Bounded Drop Size. Partial. arXiv:1306.5428 v1, abstract. Advertised results concern coefficient symmetry and unimodality.
+- Counting permutations avoiding two flat partially ordered patterns. Partial. arXiv:2603.03474 v1, first part of abstract through the claim about six statistics and their definitions on pp. 3–4. The six comprise ascents, descents and four directional extremum counts on a separable subclass.
+- Permutations avoiding bipartite partially ordered patterns have a regular insertion encoding. Partial. arXiv:2312.07716 v1, opening summary and beginning of introduction. It supplies a general rationality result for permutation counts, relevant to the existing comparison.
+- A maxdrop statistic for standard Young tableaux. Abstract/metadata only. Published DOI 10.1142/s1793830921501056, title from Crossref, no text accessed or cached. Title alone does not establish the statistical scope.
+- Hecke and Artin monoids and their homomorphisms. Partial. arXiv:2405.18821 v5, opening abstract lines and reference [22] identifying B. No assertion about all applications inside the paper.
+
+For the six PDFs from Song through the two-flat-pattern paper I additionally
+searched the complete text extractions case-insensitively with
+: inverse descent|inverse ascent|two-sided|inverse permutation|ides\(
+: immediate succession|adjacent succession|succession|adjacent descent|ides\b
+The latter suffix also matches ordinary words. No relevant result emerged
+from the displayed first hits. These searches do not resolve formula-only
+variants, notation changes, broken extractions or papers without abstracts.
+
+*** Cached PDF keys and hashes
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c852128e58d2
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+| arXiv:0908.2456 | 2a19b197e4db354b8ecf31a35218dc7172a1ccf9aa45005da1d549909efdff6c |
+| arXiv:1903.08946 | 2e884143517135a0eb54ff06ec0e449fa97ff3d8c968421bd9805105b7ef1571 |
+| 10.37236/14 | 8a313eeeb752f836415412bddf64c827fc4118bd5134a8a7faa5bc1871fbcdbe |
+| 10.1016/j.jcta.2012.08.009 | e4627124ed8798cf62d77a86760fecdf03bc2cf9f7c122a4bbf432ca3b14fff6 |
+| 10.37236/2556 | ff5f6c99aa30a0c2d961bc4769f16e2ceea088295a212a7c65f0d3ff69c195c4 |
+| arXiv:2101.06026 | 167dabff3bef593423a07dc2fa08f239f07e91f0ff94efa861456b92e96bd039 |
+| arXiv:1306.5428 | 2cb5a20d171e40d9bef617b96be99e5e99e8eb5b9b7c9cfdde4d03545c245c76 |
+| arXiv:2603.03474 | d8520921b8d79ae54773c9bbaf89fb7dc726a22f31517ae9d1661b8abb739d2e |
+| arXiv:2312.07716 | 3655511e6609e24eef9949f990b72e1135dd8fd6f79be8f8c68d3219ed6b4029 |
+| arXiv:2405.18821 | b35184a6a95d5f571e566e8decc0a47e3a3a24675d0f3788f3eaeef4973aedcc |
+
+** Verbatim GET log
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c8512ab87051
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+Direct API calls. Parentheses for OpenAlex show (resolved ID, count, optional list total),
+for Semantic Scholar (count, returned rows, paper ID). None denotes an absent
+field. The additional Crossref DOI lookup crz is title resolution only.
+#+begin_example
+oa0 https://api.openalex.org/works/https://doi.org/10.1016/j.ejc.2010.01.011?select=id,cited_by_count,title 200 ('https://openalex.org/W1999694368', 26, None)
+ss0 https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.ejc.2010.01.011?fields=title,citationCount,citations.title,citations.externalIds 200 (29, 29, '4370dc7e4a8ef832cadce62e2a3c2a44ffedfbde')
+cr0 https://api.crossref.org/works/10.1016/j.ejc.2010.01.011 200 10
+ss1 https://api.semanticscholar.org/graph/v1/paper/DOI:10.37236/8605?fields=title,citationCount,citations.title,citations.externalIds 200 (17, 17, '9ffb397d9a6fcf3509009e5030a80221cfa58873')
+cr1 https://api.crossref.org/works/10.37236/8605 200 1
+oa1 https://api.openalex.org/works/https://doi.org/10.37236/8605?select=id,cited_by_count,title 200 ('https://openalex.org/W2924164958', 19, None)
+oc0 https://api.opencitations.net/index/v2/citations/doi:10.1016/j.ejc.2010.01.011 200 12
+oalist0 https://api.openalex.org/works?filter=cites:W1999694368&per_page=200&select=id,doi,title,abstract_inverted_index HTTP Error 429: Too Many Requests
+oalist1 https://api.openalex.org/works?filter=cites:W2924164958&per_page=200&select=id,doi,title,abstract_inverted_index HTTP Error 429: Too Many Requests
+ssar0 https://api.semanticscholar.org/graph/v1/paper/ARXIV:0908.2456?fields=title,citationCount,citations.title,citations.externalIds 200 (29, 29, '4370dc7e4a8ef832cadce62e2a3c2a44ffedfbde')
+ssar1 https://api.semanticscholar.org/graph/v1/paper/ARXIV:1903.08946?fields=title,citationCount,citations.title,citations.externalIds HTTP Error 429:
+ssabs0 https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.ejc.2010.01.011/citations?limit=100&fields=title,abstract,externalIds 200 (None, 29, None)
+ssabs1 https://api.semanticscholar.org/graph/v1/paper/DOI:10.37236/8605/citations?limit=100&fields=title,abstract,externalIds 200 (None, 17, None)
+oc1 https://api.opencitations.net/index/v2/citations/doi:10.37236/8605 200 3
+oaall0 https://api.openalex.org/works?filter=cites:W1999694368 HTTP Error 429: Too Many Requests
+oaall1 https://api.openalex.org/works?filter=cites:W2924164958 HTTP Error 429: Too Many Requests
+ssar1 https://api.semanticscholar.org/graph/v1/paper/ARXIV:1903.08946?fields=title,citationCount,citations.title,citations.externalIds HTTP Error 429:
+oaold https://api.openalex.org/works/W2969274333?select=id,cited_by_count,title 200 ('https://openalex.org/W2924164958', 19, None)
+crz https://api.crossref.org/works/10.1142/s1793830921501056 200 0
+ssar1b https://api.semanticscholar.org/graph/v1/paper/ARXIV:1903.08946?fields=title,citationCount HTTP Error 429:
+#+end_example
+
+The browser web tool attempts used the two oa0 and oa1 URLs above plus
+: https://api.openalex.org/works?filter=cites:W2924164958&per_page=100
+: https://openalex.org/works/w2924164958
+One additional PDF was fetched after a cache miss.
+: https://arxiv.org/pdf/2405.18821
+
+** Open coverage
+:PROPERTIES:
+:ID: org:01a27bae-caec-7692-bf13-c850ae2a7a3b
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+The larger OpenAlex set for B is unresolved. A new authenticated or replenished
+OpenAlex list query is needed before any exhaustive verdict. Neither MathSciNet
+(institutional access) nor Google Scholar (automated access restrictions) was
+covered. No revised novelty verdict. No changes to manuscript, ledger, public
+summary or snapshot. Other C1663 audit gaps remain outside this pass.
