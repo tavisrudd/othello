@@ -72,4 +72,4 @@ release identities and local mirrors. No visual revision planned.
 :ID: org:01a27909-f004-7697-866b-850136269e1e
 :ADDED: [2026-12-15 Tue 02:30]
 :END:
-Open. Refresh on the frozen revisions.
+See [[file:review.org][the frozen reviews and disposition]] for the same-audience revision.

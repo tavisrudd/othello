@@ -35,7 +35,7 @@ Extensions and cross-paper consequences of compositional-recovery for a working 
 
 Own notes/C1638/ and its CLI lifecycle paths. Tavis expanded scope to
 same-audience results in papers/compositional-recovery/, with required
-summary rows and local downstream synchronization. See [[file:brief.org][brief and review disposition]]. Read compositional-recovery,
+summary rows and local downstream synchronization. See [[file:brief.org][brief]] and [[file:review.org][review disposition]]. Read compositional-recovery,
 matching cards, summary collection and both requested notes. Separate existing
 claims and concurrent work from proved extensions. Check counterexamples,
 record cross-paper provenance and prepare an editorial decision for Tavis.

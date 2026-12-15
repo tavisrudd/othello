@@ -1,0 +1,105 @@
+#+title: compositional-recovery · Review disposition, 2026-12-15
+
+* Frozen readings
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d1865432413
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+The baseline is in [[file:brief.org][the brief]]. The first candidate was 0057416b0.
+Astra, fresh context, received only the paper and instructions to give a
+journal-style report. Readback below records the findings and decisions.
+The second pass on 02515a3c9 included the charter after mathematical review.
+
+** Summary, readership and significance
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d17ccb84a1a
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+The abstract led the reader to coding theorists asking which local data
+survive concatenation. They identified the two distinct thresholds,
+local separation, and testing a single coordinate in two blocks under
+the fixed boundary. The reviewer singled out the operational threshold
+and the two-block test. The component lift and elimination principles
+are familiar. Keep the attribution and scope as in the paper.
+
+** Correctness and organization
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d1683e23208
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+Astra checked surjectivity, both sectors, the external minimality
+argument, singleton reconstruction, distance examples, service and
+projective counting. The binary example and three-level calculation
+convey the main distinctions. No independent audit of software, priority
+or formal artifacts. First recommendation was minor revision.
+
+** Major comments and decisions
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d159e8cba4a
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+1. M1, sections/02-confinement-transfer.tex. The earlier text made
+   distance-based exclusion necessary. With binary repetition and dual
+   line (0,1,1), the sectors tie at three. Accepted. State sufficiency.
+2. M2, prop:rank-bounded-outer-tests. Real radius 3/2 with binary
+   repetition and outer dual line (1,1,1) breaks truncation. Accepted.
+   Require an integer as used by the proof.
+3. M3, prop:exact-hierarchical-optimizer. Naive paired enumeration
+   squares table sizes. Accepted. Substitute H=X−U, solve the free
+   target constraint once, then optimize only the helper map with shifted
+   syndrome. Rechecked the width statement. This is a mathematical
+   improvement and carries no implementation claim.
+
+** Minor comments and decisions
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d14ad962515
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+Explicit minimization over targets and the kernel-distance reminder were
+accepted. Keep the singleton proof in the appendix with its headline in
+the introduction. The final simplex paragraph is a characterization
+under fixed parameters, compatible with the general reliability separation.
+Second pass accepted 02515a3c9, including the unbounded operational
+comparison, small k, zero lift and infinite cases. The optional suggestion
+to spell out the replacement count is implicit in the adjacent inequality.
+No open correctness finding. Sol independently checked the short-test
+argument and strengthened the averaging step.
+
+* Checklist for this content round
+:PROPERTIES:
+:ID: org:01a27915-f03b-73be-a9e1-9d139c37b4dc
+:ADDED: [2026-12-15 Tue 02:43]
+:END:
+- [X] Alias, owner, prior PDF, status, scope and evidence at 43daf4fe7 in brief.org.
+- [X] Primary readers, venue class, background and storage bridge in brief.org.
+- [X] thm:minimal-support-confinement, thm:rank-one-contextual-state,
+  cor:bounded-contextual-state and cor:service-rate-transfer rechecked at
+  02515a3c9. For a rank-one optimum the repeated direction probe forces
+  inclusion after scaling. When none exists each replacement costs strictly
+  more and averaging bounds all remaining comparisons. Human proofs only.
+- [X] Three local comparators, specific passages in brief.org. Provisional
+  for external venue choice. No venue selection or novelty verdict here.
+- [X] Opening and proof placement, exclusions and protected material in brief.org.
+- [X] Same-audience revision authorized directly on December 15. Separate
+  companion approval is independent of this decision.
+- [X] Freeze and cold reading above. Independent mathematical and prose
+  observations in one report. No external packet or submission.
+- [X] Calibrated follow-up and issue dispositions above. No separate blind
+  comparison of an unchanged overall structure.
+- [X] Title, opening, README, tables and main proof at 02515a3c9 agree.
+  Approximate prose counts 14721 to 14746 on root TeX plus sections,
+  excluding displays, inline math, tables, comments and braced macros.
+- [X] Visual companion unchanged. All ten guide manifest paths tracked.
+- [X] Both revisions passed make update-pdf and make check. Inspected
+  the 44-page renders as contact sheets and read the changed operational
+  and finite-comparison displays enlarged. Clean build and example replay,
+  source-only coverage 32 claims, four terminals. No change to Lean proofs,
+  no elaboration or new axiom audit. No added computational dependency.
+- [X] First-release check inapplicable to this existing deposit. No change
+  to attestation, authorship, license or citation. Both disclosures agree
+  after whitespace normalization with the formal-proof standard in
+  continuation-graph-rigidity/README.md. Checked mandatory tails bytewise
+  against the baseline. Process-word hits are disclosure and verification
+  terminology. Export plan at 02515a3c9 has 67 source files matching the
+  distribution, four private exclusions, zero findings. Local sync, tag
+  and identity checks to be recorded after replay. No publication.
