@@ -378,3 +378,61 @@ path every admissible hyperplane needs its own query, giving exactly
 the difference of projective point counts in =cor:depth-bounded=.
 The maximum joint ambiguity remains open beyond the displayed family.
 No further unaccounted release issue or incidental mathematical lead.
+
+* Unified repair-prices · superseding release decision
+:PROPERTIES:
+:ID: org:01a27a73-2daa-755d-b559-f69bac6ac2c9
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+Tavis chose to evolve the single DOI candidate into the linear repair
+port paper. The original title stands with the subtitle What Determines
+a Linear Repair Port? The central theorem now classifies combined
+observations for each fixed field and finite integer radius at least
+two, allowing dimensions to vary. The price witnesses are essential
+to completeness. The known-list identification bounds stand separately.
+See [[file:ports-review.org][review and scope]] and [[file:audit-ports.org][incremental literature evidence]].
+
+** Mystery ledger · ej + tt after verification
+:PROPERTIES:
+:ID: org:01a27a73-2daa-755d-b559-f69ad91ef6ec
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+- Settled. How can maps on minimal sets see a circuit that is never
+  itself minimal for repair? Exchange along a shortest path to expose
+  it in the union of two repairs. Their difference supplies the missing
+  relation. Proposition 2.3 gives the full kernel on visible labels.
+- Settled. Is seeing every label enough to stop one step early?
+  Proposition 10.1 defeats this for k at least t+2, since t+1 is
+  within the observed radius. At k=t+1 the same lower bound holds
+  but the protected basis is visible and local labels cannot be.
+  A repair of size t
+  would lie entirely in T, excluding every nonzero local column.
+- Settled. Over the binary field on visible lists H, M, K and L
+  are equivalent by chaining Theorem 1.1. Removing visibility loses
+  H to M. The ternary rule only upgrades the pair M,H to K in general.
+- Open. Which separations survive prescribed k,t and a bound on the
+  number of labels? The universal table permits different dimensions
+  for different rows. A fixed-dimension theorem needs simultaneous
+  control of the witnesses in each row.
+- Open. How large can a joint price and labelled tag fibre be beyond
+  one omission? Eight in degree six is a witness. A general maximum
+  needs control of field positions within one linear equivalence class.
+
+** Local deposit candidate
+:PROPERTIES:
+:ID: org:01a27a73-2daa-755d-b559-f699a607eb9b
+:ADDED: [2026-12-15 Tue 09:04]
+:END:
+- Source 3520f4e3a905c6d3b4ab18c1ce7ef0c4bc0209db. 22 pages.
+  PDF SHA-256 a4ea0a88bd9c06ae72b6dc80e0b34d5ec3c075e3fcc0ed1fac91bb8be6cec581.
+- Local repair-prices v0.2.0 accd9f6e89043ca78514ef0781972fc93ffcff6b.
+  Old unpublished tag v0.1.0 retained. Manifest SHA-256
+  1c77f9992560700171d8e4a6156113e9dcc3f5e7581d7f39cca569acaf1c66d7.
+  Export plan and audit clean. Verified all 18 tracked files after
+  staging new sources and again after commit. Both manuscript builds
+  reproduce the same PDF with nix develop .#manuscript --command make check.
+- Local math-papers-summary 4d363dce5863a91891730a624daa1206b1edf073.
+  Both changed files compared byte for byte. Summary checker passed.
+- Personal attestation, license confirmation and publication remain
+  with Tavis. No priority verdict. No external action. After release
+  verify the concept and first version DOI and update citation records.
