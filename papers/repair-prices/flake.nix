@@ -11,7 +11,9 @@
       devShells = forAllSystems (system:
         let
           pkgs = import nixpkgs { inherit system; };
-          basePackages = with pkgs; [ texliveFull git coreutils gnumake diffutils python3 ];
+          basePackages = with pkgs; [
+            texliveFull poppler-utils git coreutils gnumake diffutils gnugrep python3
+          ];
         in {
           manuscript = pkgs.mkShell { packages = basePackages; };
           default = pkgs.mkShell { packages = basePackages; };

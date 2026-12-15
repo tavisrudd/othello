@@ -1,0 +1,400 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Can a Repair Reveal?},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the working note Repair Prices and Subspace Containment in Linear Codes}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/repair-prices}{\mono{github.com/tavisrudd/repair-prices}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / LINEAR REPAIR PORTS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What can a repair\\reveal?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the working note\par}
+\vspace{32pt}
+{\sizeat{13}{16}Repair Prices and Subspace Containment\\in Linear Codes\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {1,...,4}{
+ \draw[secondary,densely dashed] (2.65*\i,1)--(2.65*\i,4.7);
+ \node[above=7pt] at (2.65*\i,4.7) {\Large$e_\i$};
+ \node[below=7pt] at (2.65*\i,1) {\Large$e_\i$};
+ \foreach \j in {1,4.7} \draw[solidline,fill=white] (2.65*\i,\j) circle(8pt);}
+\draw[highlight,line width=2pt] (2.65,4.7)--(5.3,1) (7.95,1)--(10.6,4.7);
+\foreach \i/\j in {1/4.7,2/1,3/1,4/4.7} \fill[red] (2.65*\i,\j) circle(8pt);
+\node[anchor=east,blue] at (1.9,4.7) {local};
+\node[anchor=east,blue] at (1.9,1) {protected};
+\end{tikzpicture}\par\vspace{15pt}\raggedright
+\captionline{\argumentlabel{exact example}\quad Pick one copy of each axis.
+The filled choices span both $e_1+e_2$ and $e_3+e_4$. Delete any
+choice and one sum becomes impossible. Can you recover the pairing
+of the axes from the list of all minimal repairs?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\newcommand{\axes}[2]{%
+\begin{fig}
+\foreach \i/\j in {1/1,2/#1,3/#2,4/4}{
+ \node at (2.35*\i,5) {label $\i$};
+ \draw[secondary,dashed] (2.35*\i,1.25)--(2.35*\i,3.8);
+ \foreach \y in {1.25,3.8} \node[circle,solidline,fill=white,draw,minimum size=9mm] at (2.35*\i,\y) {$e_\j$};}
+\node[anchor=east] at (1.45,3.8) {local};
+\node[anchor=east] at (1.45,1.25) {copy};
+\draw[highlight,rounded corners=8pt] (1.53,3.08) rectangle (5.52,4.52);
+\draw[blue,line width=1.3pt] (2.35,.52)--(2.35,.28)--(2.35*#1,.28)--(2.35*#1,.52);
+\end{fig}}
+\plate{1}{MINIMAL SUPPORTS}{Exchange two axes and keep every repair}
+{A repair spans the target $T$. It is minimal if no label can be dropped. The list of all such sets of labels is the port.}
+\begin{panel}
+\sub{Keep the first two local labels}{exact example}
+Work in dimension four over any finite field. The target is
+$T=\langle e_1+e_2,e_3+e_4\rangle$. Each axis comes with a protected copy.
+\axes{2}{3}
+\captionline{The bracket joins the positions carrying $e_1$ and $e_2$.
+The outline marks the two local labels we shall follow.}
+\medskip
+
+Each target generator needs both of its coordinates. Every repair
+therefore uses all four axes. Taking one of each gives $2^4=16$
+minimal repairs. The outlined pair spans a plane meeting $T$ in the line
+$\langle e_1+e_2\rangle$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Swap positions 2 and 3 in both rows}{exact example}
+Keep the target fixed. A choice of one label in each vertical pair
+still works. The list of sixteen sets is unchanged.
+\axes{3}{2}
+\captionline{The outlined labels stay put. The bracket now reaches
+the third position. Both selected columns remain independent.}
+\medskip
+
+A vector in the new plane $\langle e_1,e_3\rangle$ has second and
+fourth coordinates zero. In $T$ this forces both coefficients to vanish.
+Adding $T$ to the selected plane now gives dimension four, up from three.
+\end{panel}
+\takeaway{Every minimal repair survived. The first two labels lost their entire intersection with the target.}
+
+\plate{2}{COEFFICIENTS}{Subtract two ways to make the same vector}
+{Work over the binary field with basis $a,b,c,d$ and target $T=\langle a,b\rangle$. Add $x=a+c$ and $y=c+d$. Follow the coefficient of $a$.}
+\begin{panel}
+\sub{Move the target along a path}{exact example}
+Start with $a,b$ as the repair. Replace $a$ by $x$ in the basis.
+Now $a=x+c$, so $c$ has become useful. Replace $c$ by $y$ next.
+\begin{fig}
+\draw[solidline] (1,4.6)--(11,4.6);
+\foreach \i/\v in {0/{*},1/a,2/x,3/c,4/y,5/d}
+ \node[draw=blue,fill=white,circle,minimum size=8mm] at (1+2*\i,4.6) {$\v$};
+\foreach \i/\v in {1/a,2/x,3/c,4/y,5/d}
+ \node at (1+2*\i,3.37) {$\v$};
+\foreach \j/\v in {2.6/{a},1.6/{x+c},.6/{x+y+d}}
+ \node[anchor=west] at (-.1,\j) {$\v$};
+\foreach \i/\j in {1/2.6,2/1.6,3/1.6,2/.6,4/.6,5/.6}
+ \fill[blue] (1+2*\i,\j) circle(4pt);
+\draw[highlight,rounded corners=3pt] (4.6,.23) rectangle (5.4,1.97);
+\end{fig}
+\captionline{The star marks target use. Edges after $a$ record basis
+coordinates. Dots give the three expressions for $a$. The column $b$
+stays in all three repairs and is omitted here.}
+\medskip
+
+Add the last two rows. Both copies of $x$ cancel, leaving the hidden
+relation $c+y+d=0$. Each row together with $b$ is an independent
+minimal repair. These columns can all be protected, with separate
+local helpers $c,c+a,c+b$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover the whole kernel}{from the paper}
+Let $G$ send a coefficient vector to its column sum. On each minimal
+repair $A$ the unique coefficient map $X_A$ satisfies $GX_A(u)=u$ for
+all $u\in T$. Extend its rows by zero elsewhere.
+\begin{fig}
+\node[blue] at (3,4.7) {$X_A(u)$};
+\node[blue] at (9,4.7) {$X_{A'}(u)$};
+\draw[solidline,->] (3,4.24)--(5.58,2.72) node[midway,below left] {$G$};
+\draw[solidline,->] (9,4.24)--(6.42,2.72) node[midway,below right] {$G$};
+\node at (6,2.49) {$u$};
+\draw[highlight,->] (4.1,4.7)--(7.9,4.7) node[midway,below] {difference};
+\node[red] at (6,.93) {\large $G\big(X_{A'}(u)-X_A(u)\big)=0$};
+\end{fig}
+\captionline{Every difference lands in the kernel. For the reverse
+inclusion see Lemma 2.1 and Proposition 2.3 of the working note.}
+\medskip
+
+Call a label visible if some minimal repair uses it. For each
+nonbasis column in the visible part, shortest paths let us pivot
+without changing its final basis relation. Two repairs expose that
+relation. These relations span the kernel on the visible labels.
+\end{panel}
+\takeaway{The port recovers the rank of every subset of visible labels. The repair maps recover the relations themselves.}
+
+\plate{3}{JOINT DETERMINATION}{Which records can replace one another?}
+{Fix a finite field of size $q$ and an integer cutoff $\rho\ge2$. Keep labels fixed. Write $k$ for ambient dimension and $t$ for target dimension, $2\le t<k$.}
+\begin{panel}
+\sub{Follow every available arrow}{from the paper}
+Both the local and protected parts must span the target. Nonzero
+local columns lie outside it. Work in the field of size $q^k$ viewed
+as a vector space over the field of size $q$.
+\begin{fig}
+\foreach \i/\j/\v in {1/4.8/L,1/2.8/D,3.5/4.8/K,3.5/2.8/S,3.5/.8/O,6/4.8/M,6/2.8/H,8.5/3.8/P,11/3.8/B}
+ \node[draw=blue,circle,minimum size=9mm] (\v) at (\i,\j) {$\mathsf{\v}$};
+\foreach \u/\v in {L/K,D/K,D/S,D/O,K/M,K/H,M/P,H/P,P/B}
+ \draw[solidline,->] (\u)--(\v);
+\node[anchor=west,align=left] at (5.4,1.07) {$q=2\quad\mathsf M\to L$\\$q=3\quad\mathsf M,H\ \text{together}\to K$\\all labels visible $\quad\mathsf H\to M$};
+\end{fig}
+\captionline{Theorem 1.1. Include $T$ in $\mathsf L,K,D,S$.
+$\mathsf L,K$ retain labelled vectors or directions up to linear isomorphism.
+$\mathsf D,S$ retain labelled or unlabelled directions up to one field multiplier.
+$\mathsf O$ gives the least cost of repair using external blocks when the local purchases alone cannot repair $T$.}
+\medskip
+
+For each subset with span $V$, $\mathsf M$ records just the two dimensions of
+$V$ and $V+T$. $\mathsf H$ gives the intersections $V\cap T$ up to
+one isomorphism of $T$. Either detects $T\subseteq V$, giving the
+port $\mathsf P$ and hence $\mathsf B$, the sets in it of size at most $\rho$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Stop one column too soon}{exact example}
+Take a binary basis $a,b,c$ with target $\langle a,b\rangle$.
+Use protected columns $a,b$ and the five local labels below.
+Swap the first two local columns only.
+\begin{fig}
+\foreach \i in {1,...,5} \node at (2*\i,4.8) {$\i$};
+\foreach \i/\u/\v in {1/c/{c+a},2/{c+a}/c,3/{c+a}/{c+a},4/{c+b}/{c+b},5/{c+a+b}/{c+a+b}}{
+ \node at (2*\i,3.8) {$\u$};
+ \node at (2*\i,1.5) {$\v$};}
+\draw[highlight,->] (2,3.39)--(4,1.91);
+\draw[highlight,->] (4,3.39)--(2,1.91);
+\foreach \i in {1,3,4}
+ \foreach \y in {1.5,3.8} \draw[blue,rounded corners=2pt] (2*\i-.83,\y-.37) rectangle (2*\i+.83,\y+.37);
+\node at (6,.46) {The same three positions now repeat a column.};
+\end{fig}
+\captionline{Read positions 1, 3 and 4. Before the swap their pairwise
+sums give $a$ and $b$. Afterwards they give only $a+b$ in the target.}
+\medskip
+
+Only the protected pair spans $T$ at size two. Its coefficients
+stay fixed. Relabelling preserves prices. Proposition 10.1 gives the
+sharp cutoff $k$ for every $q,t,k$ in range, even with coefficients
+through size $k-1$ and all operational prices.
+\end{panel}
+\takeaway{Repeated use of the rules gives every universal implication when the dimensions may vary.}
+
+\newcommand{\orbitgrid}[1]{%
+\begin{fig}
+\foreach \i in {0,...,8}{
+ \draw[secondary!60] (1.2+1.2*\i,.65)--(1.2+1.2*\i,4.25);
+ \foreach \j in {0,...,6} \fill[blue] (1.2+1.2*\i,.65+.6*\j) circle(2.8pt);}
+#1
+\end{fig}}
+\plate{4}{PRICES}{How many different omissions can cost the same?}
+{Count a helper once per block where it is used. The operational price is the minimum count when the local helpers used cannot span $T$ on their own.}
+\begin{panel}
+\sub{Choose one hole in each column}{local argument}
+View $\mathbb F_{64}$ over the binary field and put $T=\mathbb F_8$.
+Multiplication by the seven nonzero elements of $T$ preserves $T$.
+These are all the multipliers that do.
+\orbitgrid{
+\foreach \i/\j in {0/0,1/3,2/2,3/6,4/4,5/1,6/3,7/5,8/2}
+ \node[red,draw,circle,fill=white,inner sep=0,minimum size=4mm] at (1.2+1.2*\i,.65+.6*\j) {$\times$};
+\node at (1.2,4.92) {$T^\times$};
+\node at (6.6,4.92) {eight exterior orbits};}
+\captionline{Each column is an orbit of seven points. Make nine lists,
+deleting just one cross per list. Vertical order is arbitrary.}
+\medskip
+
+Choose the crosses in a common binary space $A$ of dimension four
+with $A+T=\mathbb F_{64}$. Each orbit with zero adjoined has dimension
+three, so it meets $A$ in dimension at least one. Use all points
+outside $T\cup A$ locally and protect the other remaining points.
+
+\medskip
+\captionline{\argumentlabel{from the paper}\quad Theorem 4.1 fixes the scalar orbit of $T$.
+If its stabilizer field has size $q^e$, the maximum number of pairs
+(target, direction set) up to common scaling for one price table is
+$(q^k-1)/(q^e-1)$ when $e\ge3$ and $(q^e-1)/(q-1)>t+1$.
+Otherwise it is one.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Avoid the missing point}{from the paper}
+A binary-linear map $B$ sends each $u\in T$ into a fixed space
+of outer relations over $\mathbb F_{64}$. Local helpers supply
+$u-B_0(u)$. External block $i$ supplies $B_i(u)$ from a copy of the
+list. Section 6 gives a common minimum cost for rank-one maps.
+\begin{fig}
+\foreach \i in {0,...,6}{
+ \node at (1.5+1.5*\i,4.7) {$g_{\i}$};
+ \draw[secondary!70] (1.5+1.5*\i,4.17)--(1.5+1.5*\i,1);}
+\foreach \i/\j in {0/1,1/4,2/0,3/6}{
+ \node[red] at (1.5+1.5*\j,3.9-.83*\i) {\large$\times$};}
+\draw[solidline,rounded corners=4pt] (5.55,.79) rectangle (6.45,5.14);
+\node[blue] at (6,.32) {available};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Four exclusions leave at least three choices.
+Each used direction $v$ forbids at most one $g$, since $gv$ can equal
+the missing point for only one multiplier.}
+\medskip
+
+If prices differ, the cheaper optimum beats that common cost.
+By Lemma 6.1 it uses only external helpers, at most four.
+Choose a surviving $g$ and transport the cheaper repair by
+$B(u)\mapsto gB(g^{-1}u)$. The outer relations are field-linear,
+the target is preserved and every purchased direction avoids the
+hole. This contradicts the higher price.
+\end{panel}
+\takeaway{The same prices allow nine inequivalent placements. No multiplier preserving the target moves a hole between columns.}
+
+\plate{5}{TAGGED TESTS}{How many yes or no answers locate the target?}
+{Now fix a known spanning list of rank $R$. Let the target vary among $t$-spaces, $1\le t<R$. Choose each test after seeing the earlier answers.}
+\begin{panel}
+\sub{Try one more coordinate}{local argument}
+Give each basis helper $g$ the tag $h(g)$ for a linear form $h$.
+The tagged basis spans the graph of $h$. It contains $T\times\{0\}$
+exactly when $h$ vanishes on $T$.
+\begin{fig}
+\node at (6,4.96) {Binary target plane with known coordinates $u,v$};
+\foreach \i/\a/\b/\v in {0/0/0/0,1/1/0/u,2/0/1/v,3/1/1/{u+v}}{
+ \node at (1.5+3*\i,3.97) {$(\a,\b)$};
+ \node at (1.5+3*\i,2.95) {$w=\v$};
+ \draw[secondary,->] (1.5+3*\i,2.48)--(1.5+3*\i,1.64);}
+\foreach \i in {0,...,2}\node[red] at (1.5+3*\i,1.17) {no};
+\node[blue] at (10.5,1.17) {forced};
+\draw[solidline] (9.68,.72)--(11.32,.72);
+\end{fig}
+\captionline{Every equality is on $T$. Test the difference between
+$w$ and a proposed combination. Three misses identify the fourth
+possibility without a fourth test.}
+\medskip
+
+With $i<t$ independent restrictions, try all $q^i$ combinations.
+If every test misses, the next restriction is independent.
+Once there are $t$ independent restrictions, a match is certain.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the trials}{from the paper}
+Suppose $j$ forms are already known to restrict independently,
+$0\le j\le t$. Put $N_i=(q^i-1)/(q-1)$. Section 8 gives the optimal
+deterministic worst-case depth.
+\begin{fig}
+\node at (6,4.95) {$q=2,\quad R=4,\quad t=2$};
+\foreach \j/\skipcount in {0/0,1/1,2/3}{
+ \node[anchor=east] at (1.37,3.83-1.2*\j) {$j=\j$};
+ \foreach \i in {1,...,9}{
+ \ifnum\i>3 \fill[blue] (1.12+\i,3.54-1.2*\j) rectangle +( .82,.58);
+ \else
+ \ifnum\i>\skipcount\relax \draw[red,line width=1pt] (1.12+\i,3.54-1.2*\j) rectangle +(.82,.58);\fi
+ \fi}
+ \node at (11.52,3.83-1.2*\j) {\ifcase\j 9\or 8\or 6\fi};}
+\node at (3.48,.46) {independent};
+\node at (8,.46) {dependent};
+\end{fig}
+\captionline{Each outlined square buys one trial toward a new
+independent coordinate. Each group of three solid squares settles one
+dependent coordinate in the worst case.}
+\medskip
+
+The independent steps cost $q^j+\cdots+q^{t-1}=N_t-N_j$.
+Each of the $R-t$ dependent steps takes at most $q^t-1$ trials.
+The resulting relations cut out the target. The paper proves the matching lower bound even for arbitrary
+subspace containment questions.
+\end{panel}
+\takeaway{The exact count is $(R-t)(q^t-1)+N_t-N_j$. One more independent coordinate saves $q^j$ tests when $j<t$.}
+
+\plate{6}{FIELD PLACEMENT}{Give the observer every tag and every price}
+{Return to the nine binary lists on plate 4. Now the list can move. Carry the labels with the columns and compare the answers for the same tags.}
+\begin{panel}
+\sub{Move the hole by changing basis}{local argument}
+For two exterior holes $p,p'\in A\setminus T$, start with a basis of
+$A\cap T$. Extend it in $A$ using $p$ on one side and $p'$ on the
+other. Extend the common part separately in $T$.
+\begin{fig}
+\foreach \i/\x/\y in {0/p/{p'},1/r/{r'},2/s/{s'},3/b/b,4/u/u,5/v/v}{
+ \node at (1+2*\i,3.93) {$\x$};
+ \node at (1+2*\i,1.51) {$\y$};
+ \draw[solidline,->] (1+2*\i,3.51)--(1+2*\i,1.96);}
+\draw[solidline] (.5,4.4)--(.5,4.65)--(7.5,4.65)--(7.5,4.4);
+\node[blue] at (4,5.04) {basis of $A$};
+\draw[other] (6.5,1.08)--(6.5,.83)--(11.5,.83)--(11.5,1.08);
+\node at (9,.4) {basis of $T$};
+\draw[highlight,rounded corners=3pt] (.52,1.05) rectangle (1.48,4.34);
+\end{fig}
+\captionline{The shared column $b$ spans $A\cap T$. Each row is a
+basis of the ambient space because $A+T$ has dimension six.}
+\medskip
+
+The resulting linear map preserves both spaces and the local and
+protected parts. Extend it by the identity on tag coordinates.
+It then carries every tagged spanning test to one with the same
+answer. The prices already agree by plate 4.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the points still inside}{visual proof}
+A label lies in some three-element repair exactly when its column
+belongs to $T$. Indeed three columns spanning $T$ must be a basis
+of $T$, and the available points in $T$ still span it.
+\begin{fig}
+\foreach \y/\txt in {3.95/{exterior hole},1.84/{interior hole}}{
+ \node[anchor=west] at (.05,\y) {\txt};
+ \foreach \i in {0,...,5} \fill[blue] (3.55+1.04*\i,\y) circle(5pt);}
+\fill[blue] (9.79,3.95) circle(5pt);
+\node[draw=red,circle,inner sep=1pt,red] at (9.79,1.84) {$\times$};
+\node at (11.22,3.95) {$7$};
+\node at (11.22,1.84) {$6$};
+\node at (6,.52) {Union of all three-element repairs};
+\end{fig}
+\captionline{A proper subspace of a binary three-space contains at
+most three nonzero points. Even the six remaining points span,
+so every one can be extended to a basis.}
+\medskip
+
+Use zero tags to read these repairs. Their union distinguishes
+the single interior omission from the eight exterior ones.
+Within the exterior class the change of basis on the left makes
+all answers agree. A field multiplier preserving $T$ still cannot
+move between the eight orbits.
+\end{panel}
+\takeaway{Eight scalar placements remain indistinguishable even with every labelled tag answer and every operational price.}
+\end{document}
