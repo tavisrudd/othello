@@ -1,0 +1,70 @@
+\section{Reading all choices of strands at once}\label{sec:labels}
+For a nonempty set of labels \(S\subseteq\{1,\ldots,n\}\) write
+\[
+               N_S=\rho\Big(\bigcap_{i\in S}\ker d_i\Big).
+\]
+The fan test uses one distinguished label in \(S\). We now remove
+that choice. This will let us vary \(S\) while keeping the same
+matrix coordinates.
+
+Let \(f_i\) be the restriction of the \(i\)th coordinate covector
+to \(R\), reduced modulo two. Since \(R/2R\) is the even-sum
+subspace of \(\F_2^n\), the \(f_i\) sum to zero and omitting any one
+leaves a basis. For \(g\in G_s\) use the integral tensor
+\(B=(g-I)/2^s\) of Section~\ref{sec:fan}. Write
+\(b_{ij}=B(f_i,f_j)\), using integral lifts of the two covectors.
+In even degree we still obtain \(B\) from the action on the full
+lattice \(L\).
+
+\begin{theorem}[Strand labels]\label{thm:labels}
+Fix \(5\le k\le n\), \(s=k-1\). If \(g\notin G_s\), or if any
+\(b_{ii}\) is nonzero modulo four, then \(g\) lies in no \(N_S\)
+with \(|S|=k\). Otherwise form a set \(F\) and a graph \(H\).
+\begin{enumerate}
+\item Put in \(F\) all labels whose row in \((b_{ij})\) is nonzero
+modulo two. Of the remaining labels, include in \(F\) those with
+\(b_{ii}=4\bmod8\).
+\item On the labels outside \(F\), join \(i\ne j\) in \(H\)
+when \(b_{ij}=2\bmod4\).
+\end{enumerate}
+Then for every \(k\)-set \(S\),
+\[
+ g\in N_S\quad\Longleftrightarrow\quad
+ F\subseteq S\ \text{ and }\ S\setminus F\text{ meets every edge of }H .
+\]
+\end{theorem}
+
+\begin{proof}
+The tensor is symmetric modulo eight by~\eqref{eq:symmetry}.
+Replacing a lift \(x\) by \(x+2u\) changes \(B(x,x)\) by
+\(4(B(x,u)+B(u,u))\) modulo eight. This preserves the first
+diagonal test. Once that test passes, \(B\) is alternating modulo
+two, since the \(f_i\) span. Thus for a zero row modulo two the
+diagonal is well defined modulo eight. Between two such rows the
+mixed entry is well defined modulo four.
+
+Choose \(p\in S\) and conjugate by a braid that puts \(p\) first
+and the rest of \(S\) next. The Artin matrices reduce to swaps
+modulo two. Transporting the fan back to the original labels gives
+a basis reducing to the pairs \(e_p+e_i\) for \(i\ne p\).
+Its dual therefore consists of lifts of the \(f_i\) with \(i\ne p\).
+Only this reduction uses a permutation matrix.
+
+In these lifts the omitted diagonal satisfies
+\[
+ b_{pp}\equiv\sum_{i\ne p}b_{ii}
+            +2\sum_{\substack{i<j\\i,j\ne p}} b_{ij}\pmod4 .
+\]
+Consequently the fan diagonals modulo four and the even sum of
+upper entries in Theorem~\ref{thm:entry-test} are equivalent to
+the diagonal test on all labels. The first fan test requires each
+label outside \(S\) to have zero row modulo two and each pair
+outside \(S\) to have entry zero modulo four. The remaining test
+requires the outside diagonals to vanish modulo eight. These are
+exactly the stated conditions on \(F,H\).
+\end{proof}
+
+Thus one graph and one list of compulsory labels describe all
+choices at a given size. A proposed set is easy to check. To count
+how many matrices pass several prescribed requests, we will instead
+vary the matrix and keep the requests fixed.

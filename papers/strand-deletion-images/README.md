@@ -4,14 +4,7 @@ Tavis Rudd · December 2026
 
 [Read the paper](strand_deletion_images.pdf) · [Source](strand_deletion_images.tex)
 
-A pure braid may become trivial whenever any one of several specified
-strands is removed. **We determine which integral Burau matrices at
-−1 have a single representative passing all those tests.** With at
-least five strands we give the exact index, the least principal
-congruence level contained in the image and a membership test using
-at most three bits per entry after normalization. Four strands give
-infinite index as soon as two deletions are required. We determine
-the free group images and the integral lifts in that case.
+Which integral Burau matrices at −1 have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? We determine these images. For at least five strands we compute their indices and least contained principal congruence levels. Membership uses at most three bits per entry after division by the initial power of two. We also compute the index of an arbitrary intersection of the images from the largest request size and the size one below it. A graph on the strand labels describes all feasible sets of a given size at least five. Choosing a set of variable prescribed size is NP-complete, even for ordinary braid words whose images commute. For four strands, requiring two or more deletions gives infinite index. We determine the free group images and the integral lifts in this case.
 
 ## What a level can miss
 
@@ -26,6 +19,19 @@ are tensor coefficients formed with the ambient pairing. In even
 degree keep the full lattice. The symplectic quotient alone loses
 information about integral lifts.
 
+## What changes when the labels are unknown?
+
+Imagine receiving a braid word and a number of strands to choose.
+For each choice, one representative of the matrix must pass all
+the requested deletions. The supplied word need not be that representative.
+A graph records which pairs of strands cannot both be left out.
+Checking a proposed set is fast. Finding one of a specified size can
+encode the accepting inputs of a Boolean circuit.
+
+There is a different question when several sets are given in advance.
+Each set may have its own representative. Only the largest requests
+and those one size smaller can affect the index of the intersection.
+
 ## Reading the argument
 
 - [Integral containment](integral.tex) explains how a commutator
@@ -35,6 +41,9 @@ information about integral lifts.
   a missing parity direction.
 - [Entry test](recognition.tex) and [successive quotients](steps.tex)
   determine membership and the cost of one more deletion.
+- [Strand labels](labels.tex) removes the choice of the moving strand.
+- [Families of requests](families.tex) computes the index from cycle ranks and odd cycles.
+- [Choosing strands](selection.tex) constructs short braid words for the counting reduction.
 - [Three and four strands](rank-one.tex) uses the free quotient and
   computes the remaining translation and central coordinates.
 
@@ -48,9 +57,7 @@ conclusions from the full layer calculation.
 
 ## Build
 
-Run `make` with latexmk and pdfLaTeX to rebuild the PDF. With TeX Live
-2025, `make check` rebuilds in a temporary directory, checks the log
-and compares the PDF byte for byte. The proofs require no computation.
+With Nix flakes enabled, run `make check` to rebuild in a temporary directory, check the log and compare the PDF byte for byte. Use `make update` to regenerate it. The proofs require no computation.
 
 ## AI assistance
 

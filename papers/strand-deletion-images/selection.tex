@@ -1,0 +1,145 @@
+\section{Choosing the strands}\label{sec:selection}
+
+Given \(g\) and \(5\le k\le n\), does some \(k\)-set \(S\) satisfy
+\(g\in N_S\)? We also ask how many such labelled sets there are.
+Each set counts once, however many representatives work. If a braid
+word specifies \(g\), the representative passing the tests may differ
+from the braid supplied. Paterson and Razborov's minimality problem
+\cite[p.~393]{PatersonRazborov} concerns the length of a word for
+the same braid.
+
+Take \(n\) in unary and \(k\) in binary. Supply either the matrix
+on \(L\) in signed binary (chain basis in odd degree, coordinate
+basis in even degree) or a pure braid word with one signed Artin
+generator index per letter, in binary. Reject invalid inputs, with
+count zero.
+
+\begin{theorem}\label{thm:selection}
+For either encoding and variable \(k\), existence is NP-complete
+and counting is \(\#\mathrm P\)-complete under parsimonious
+reductions. For fixed \(k\) both problems take polynomial time.
+
+Hardness holds even for even \(n,k\) with \(6\le k\le n-2\),
+\(g\in G_k\setminus G_{k+1}\) and \(F=\varnothing\). In the
+reduction every smaller set is feasible and no larger set is.
+For each \(n\) all the resulting images commute and satisfy
+\((g-I)^2=0\).
+\end{theorem}
+
+A parsimonious reduction preserves the count exactly. We will give
+each vertex of a graph two consecutive strands. Doubling makes the
+degrees and edge count even, and the sums of the two coordinate
+vectors in each pair are mutually orthogonal. The first property
+meets the parity conditions of the graph test. The second lets us
+write a word for each edge and add their contributions exactly.
+
+\begin{proof}
+Theorem~\ref{thm:labels} tests a specified set in polynomial time.
+For a matrix we check membership in \(G_1\) by the form, the fixed
+vector in even degree and reduction modulo two. For a word we check
+purity by its permutation and multiply the unreduced blocks.
+Each letter increases the largest absolute entry by a factor of
+at most three, so the bit lengths grow at most linearly. In odd
+degree we then restrict to \(R\). Guessing just the \(n\) bits of
+the set and checking its size and feasibility gives membership in
+NP and \(\#\mathrm P\). For fixed \(k\) we can test all
+\(\binom nk\) sets.
+
+\smallskip
+\noindent\emph{From circuits to covers.}
+We count accepting inputs to a Boolean circuit of fan-in at most
+two. This suffices for any \(\#\mathrm P\) function. Fix the instance
+in its polynomial-time verifier and leave the fixed-length witness
+bits free. Unrolling the deterministic computation for its polynomial
+time bound gives a polynomial-size circuit, with a unique computation
+for each witness. The same construction gives the NP decision problem.
+
+Use the complement of the consistency graph construction of Feige,
+Goldwasser, Lov\'asz, Safra and Szegedy
+\cite[Definition~3.4 and Lemma~3.5]{FGLSS}. Form a graph \(J\) with
+one clique for each of the following tests. A wire allows both bit
+values, a gate allows the assignments to its distinct incident wires
+satisfying its truth table, and the output test requires value one.
+Treat each constant as a separate test fixing a wire. A vertex records
+one allowed assignment for its test. Join vertices of different cliques
+when they disagree on some common wire.
+
+With \(b\) cliques and \(m\) vertices, every independent set has size
+at most \(b\). Equality gives one consistent choice per test. The
+wire tests recover even unused input bits, and each accepting input
+determines every choice uniquely. Hence every vertex cover has size
+at least \(t=m-b\), and covers of size \(t\) correspond bijectively
+to accepting inputs by complementation. There are no isolated vertices.
+Each wire clique has size two, and every other assignment conflicts
+with some wire value. Appending pairs of negations to the output
+ensures \(m\ge6\) and \(t\ge3\) without changing the count.
+
+\smallskip
+\noindent\emph{Doubling.}
+Put \(n=2m\) and \(k=2t\). Replace vertex \(i\) by the independent
+pair \(\{2i-1,2i\}\) and each edge by all four edges between its
+pairs. In any cover of this graph \(H\), the fully selected pairs
+cover \(J\). Indeed, an omitted strand at each end of an edge of
+\(J\) would leave their connecting edge uncovered. Thus at least
+\(t\) pairs are fully selected. A cover of size \(k\) has room for
+exactly these pairs and no single strands. Conversely doubling a
+cover of size \(t\) gives such a cover of \(H\).
+
+Set \(z_i=a_{2i-1}\). We seek the image
+\[
+              g=I+2^k\sum_{\{i,j\}\in E(J)}E(z_i,z_j).
+\]
+The mixed tensors have pairwise zero products, including their
+squares, by orthogonality. Thus the edge factors multiply to \(g\)
+and all such images commute. In the coordinate lifts of the \(f_i\)
+the tensor \((g-I)/2^k\) has exactly the adjacency matrix of \(H\).
+In particular it is nonzero modulo two. At size \(k\) the tensor
+\(B\) is twice this tensor, giving zero diagonals, \(F=\varnothing\)
+and precisely \(H\) in Theorem~\ref{thm:labels}. At size \(k-1\)
+all entries are divisible by four and the diagonals still vanish.
+At size \(k+1\) every row is nonzero modulo two since \(H\) has no
+isolates. This forces all \(n\) labels, whereas \(n-k=2b\ge2\).
+Feasibility passes to subsets, proving the assertions at all sizes
+once we construct the words.
+
+\smallskip
+\noindent\emph{Words for the edge factors.}
+For \(j\ge i+2\) and \(h\ge1\) we construct a pure word of length
+\(O(nh^2)\) with image \(I+2^h E(a_i,a_j)\). First take \(h=1\)
+and \(j=i+2\). On its four coordinates
+\(C=\sigma_i\sigma_{i+1}\sigma_{i+2}\) sends
+\[
+ (a,b,c,d)\longmapsto(d+2\alpha,a,b,c),
+ \qquad \alpha=a-b+c-d .
+\]
+It preserves \(\alpha\), so \(C^4\) adds \(2\alpha\) to each
+coordinate and has image \(T_{a_i+a_{i+2}}^2\). Since the two
+vectors are orthogonal, \(C^4\sigma_i^{-2}\sigma_{i+2}^{-2}\)
+is pure and gives the required mixed term. For \(j\ge i+3\),
+\(\sigma_i\sigma_{i+1}\) takes \(a_i\) to \(a_{i+1}\) and fixes
+\(a_j\). Repeating and conjugating the gap-two word back costs
+\(O(n)\) letters and preserves purity.
+
+For \(h\ge2\) write \(x=a_i,\ y=a_j\). Choose consecutive chain
+vectors \(u,v\) perpendicular to both, in order so that
+\(\pair u v=1\). Deleting \(i,j\) and their neighbours from the
+chain leaves at least \(n-7\) indices in at most three intervals,
+so a consecutive pair exists for \(n\ge12\). For
+\(U=E(x,u)\) and \(V=E(y,v)\) the tensor convention gives
+\[
+ UV=-x\otimes y,\qquad VU=y\otimes x,\qquad
+ U^2=V^2=UVU=VUV=0.
+\]
+Hence for \(\ell=\lfloor h/2\rfloor\) and \(q=h-\ell\),
+\[
+            [I+2^q V,I+2^\ell U]=I+2^h E(x,y).
+\]
+Both inputs again use nonadjacent chain indices, which we may
+reorder by symmetry. Expanding the recursive commutators gives
+at most \(4^{\lceil\log_2 h\rceil}\) base words or inverses,
+as each step halves the exponent index up to rounding and uses
+four subwords. This proves the length bound. With \(h=k\) the
+product over all edges takes \(O(n^3k^2)\) letters, written out
+in polynomial time. Evaluating it gives the matrix encoding as
+well, with the same count.
+\end{proof}

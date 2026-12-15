@@ -1,0 +1,24 @@
+{
+  "title": "Symplectic Images of Strand-Deletion Subgroups of Braid Groups",
+  "description": "Which integral Burau matrices at −1 have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? We determine these images. For at least five strands we compute their indices and least contained principal congruence levels. Membership uses at most three bits per entry after division by the initial power of two. We also compute the index of an arbitrary intersection of the images from the largest request size and the size one below it. A graph on the strand labels describes all feasible sets of a given size at least five. Choosing a set of variable prescribed size is NP-complete, even for ordinary braid words whose images commute. For four strands, requiring two or more deletions gives infinite index. We determine the free group images and the integral lifts in this case.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "braid groups",
+    "Burau representation",
+    "symplectic groups",
+    "congruence subgroups",
+    "strand deletion",
+    "counting complexity"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

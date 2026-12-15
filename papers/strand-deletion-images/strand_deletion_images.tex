@@ -1,3 +1,4 @@
+\pdftrailerid{}
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
@@ -26,18 +27,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A pure braid may become trivial whenever any one of several specified
-strands is removed. We determine the images of these subgroups under
-the integral Burau representation at \(-1\). For at least five strands
-we give the exact index and the least principal congruence level
-contained in each image. After dividing the matrix increment by its
-initial power of two, membership depends on at most three bits of
-each entry in suitable coordinates. The proof tracks the first and
-last letters of meridian words to determine which congruence classes
-lift through successive levels. On four strands two or more deletion
-conditions give infinite index. We describe the images there by
-their projections to a free group and the integral lifts of each
-element.
+Which integral Burau matrices at \(-1\) have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? We determine these images. For at least five strands we compute their indices and least contained principal congruence levels. Membership uses at most three bits per entry after division by the initial power of two. We also compute the index of an arbitrary intersection of the images from the largest request size and the size one below it. A graph on the strand labels describes all feasible sets of a given size at least five. Choosing a set of variable prescribed size is NP-complete, even for ordinary braid words whose images commute. For four strands, requiring two or more deletions gives infinite index. We determine the free group images and the integral lifts in this case.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -135,10 +125,33 @@ index, answering the four-strand question of
 additional congruences on integral lifts. In the Brunnian case the
 permitted translations depend on the free group element being lifted.
 
+\paragraph{Varying the requests.}
+Two further questions reverse the roles of the matrix and the
+strand labels. First, suppose several sets of strands are prescribed.
+Each set requires one common representative, but different sets
+may use different representatives of the same matrix. How many
+conditions survive in the intersection of these images?
+Theorem~\ref{thm:families} computes its index from two graphs.
+If the largest set has size \(k\), requests of size below \(k-1\)
+do not change the answer.
+
+Second, fix the matrix and ask which sets of \(k\) strands work.
+For \(k\ge5\), Theorem~\ref{thm:labels} gives a list of compulsory
+strands and a graph on the rest. The chosen set must contain the
+list and meet every edge. This makes it easy to check a proposed
+set. Yet finding whether one exists is NP-complete when \(k\)
+is part of the input, and counting the sets is \(\#\mathrm P\)-complete
+(Theorem~\ref{thm:selection}). Even a pure braid word can encode
+the hard instances. The question is about its matrix, so another
+braid with the same image may pass tests that the input braid fails.
+
 \input{integral}
 \input{layers}
 \input{recognition}
 \input{steps}
+\input{labels}
+\input{families}
+\input{selection}
 \input{rank-one}
 \input{disclosure}
 \input{references}
