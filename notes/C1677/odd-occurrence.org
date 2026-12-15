@@ -1,0 +1,271 @@
+#+title: C1677 · Coherent six-space from the odd pole
+#+date: 2026-12-15
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a27c07-ff71-76ff-bf74-08a92993062b
+:ADDED: [2026-12-15 Tue 16:27]
+:END:
+
+The implication in [[file:../C1554/coherent-residue.org][coherent-residue.org]] passes. Assume an actual
+automorphic copy \(\tau\) on the same anisotropic \(G=U(X)\)
+of signatures \((6,1),(7,0)\), with partial standard factors
+of \(\Pi^\natural\boxplus1\) or its dual at *all* good places.
+Here \(\Pi^\natural\) is the unitary cuspidal six-block with
+omitted factors regular and nonzero at one. Take the same
+additive character throughout and source splitting 1. Use
+\(k=F^+\), \(E=F\) and the skew convention for \(X\).
+
+One gets a single global Hermitian six-space per occurrence,
+with the required local maps at nonsplit finite places and
+compact types at infinity. This suffices for parity at a fixed
+full finite part. No conjectural classification or global
+nonvanishing criterion enters this implication. The input
+Euler factors, literal equality of the two finite parts and
+degree-four vanishing are separate hypotheses.
+
+* Detecting the residue
+:PROPERTIES:
+:ID: org:01a27c07-ff71-76ff-bf74-08a8be9a578c
+:ADDED: [2026-12-15 Tue 16:27]
+:END:
+
+Use [[file:doubling.org][the earlier unfolding]], now on \(D=U(X\oplus-X)\), with
+exponent \(s+7/2\). Anisotropy leaves just the graph orbit.
+The source quotient is compact, so the same continuation argument
+commutes with taking residues. Exceptional finite chart sections
+again give volumes. For the unramified factors the exact ratio is
+\[
+ \frac{L^S(s+1/2,\Pi^\natural)\zeta_E^S(s+1/2)}
+ {\prod_{i=1}^{7}L^S(2s+i,\eta^{7-i})}
+\]
+up to replacing the six-block by its dual. Indeed the split
+calculation works for every dimension \(N\). In the inert
+line-parabolic calculation put \(a=s+N/2\), replace \(2n-2\)
+by \(N-2\), and use \(\delta_P(m)=q^{-2(N-1)r}\).
+Writing \(x=q^{-2s-1}\), the normalized step factor beyond
+\(z_{N-2,s}x^{|r|}\), indexing here by dimension, is
+\[
+ (1+q^{-(N-2)}x)(1-q^{-(N-1)}x)/(1-x^2).
+\]
+The terminal compact \(U(1)\) gives one, as its standard root
+one cancels the \(i=1\) factor locally. Globally the denominator
+starts with \(\zeta_k^S(2s+1)\). It is finite and nonzero at
+\(1/2\). GL nonvanishing at one gives a simple pole of the ratio.
+
+At infinity choose the doubled compact preserving the sum
+of the two positive metrics adapted to \(X\). One may take
+a rational orthogonal basis for \(X\) and rescale each real
+coordinate to unit length for this metric. The diagonal and
+anti-diagonal frames are then orthogonal for the metric.
+On the compact isotropic Grassmannian let \(P_L\) be orthogonal
+projection, \(D_L=2^7\det((P_L)_{22})\) and
+\(Q_L=\operatorname{tr}(P_LP_\Delta)/7\).
+Both are polynomials with finite-dimensional compact translates.
+On \(L=(g,1)^{-1}\Delta\), comparison of Gram determinants gives
+\[
+ D_L=2^7/\det(1+(g^{-1})^*g^{-1})=|\det a(g,1)|_{\mathbf C}.
+\]
+Use compact data \(D_L^4 Q_L^M\). On \(U(6,1)\) we have
+\(D_L=\cosh^{-2}t\) and radial density proportional to
+\((\sinh t)^{10}\sinh(2t)\). Thus \(D_L^{\Re s+7/2+4}\)
+is integrable near \(s=1/2\). At the compact place \(D_L=1\).
+The real part of the normalized coefficient is at least \(1/2\)
+near identity. Since \(0\le Q_L\le1\) peaks uniquely at \(\Delta\),
+its supremum outside this neighborhood is strictly below its
+infimum on a smaller neighborhood. Large \(M\) gives nonzero
+local integrals at the pole. Thus a compact-finite residue
+has nonzero pairing against \(\overline f(g_1)f(g_2)\) for a
+pure vector \(f\) of the chosen copy.
+
+* Image statement and a proof using only nonsplit local structure
+:PROPERTIES:
+:ID: org:01a27c07-ff71-76ff-bf74-08a79a9bc53a
+:ADDED: [2026-12-15 Tue 16:27]
+:END:
+
+GQT §§6.3–6.4, Propositions 6.1 and 6.2(i) give precisely
+the coherent image for \(n=d(n)=7,\ m=8,\ m'=6,\ \chi=1\).
+The complementary dimension six includes all real signatures,
+even compact ones. Jiang–Wu (JW) Corollary 4.3 gives the needed
+factorization directly for \(n=7,\ell=6,j=3,\epsilon_\chi=0\).
+
+There is a reason to isolate what is used. Read literally, GQT
+§5.5 sets the missing split \(R(V')\) to zero, incompatible
+with calling its intersection with \(R(V)\) irreducible in
+5.2(iii). Likewise JW p. 18 needs a polarization change if
+one starts on the displayed split space \(Y_1\otimes W_1\).
+The split GL group preserves that polarization, so ordinary
+evaluation at its origin gives a character. Neither wording
+is needed. Here is an independent deduction of the required
+weaker statement.
+
+1. Use JW 2.7 and 4.2 for simplicity and square integrability.
+   In 4.2 the Borel exponents shuffle an initial segment of
+   \((-5,-3,-1,1,3,5,7)/2\) with negatives of the reversed
+   remaining entries. A prefix with \(c,d\) entries respectively
+   has sum \((c(c-6)-d(8-d))/2\). A nonempty prefix can be
+   nonnegative only for \(c\ge6,d=0\), hence only for identity
+   or the last simple reflection, both regular since the last
+   rank-one exponent is \(7/2\). This checks the strict residue
+   inequalities in the square-integrability criterion.
+
+2. In the discrete spectrum choose an irreducible residue
+   constituent \(\rho\) with nonzero pairing. At fixed level,
+   compact types and infinitesimal character the decomposition
+   is finite by discrete-spectrum finiteness. Projection of the
+   residue map onto this copy gives a nonzero quotient of
+   \(I(1/2,1)\). Locally, duality followed by conjugation embeds
+   the unitary \(\rho_v\) in \(I_v(-1/2,1)\). Use JW Proposition
+   3.4(1),(3),(5) only at nonsplit places. It identifies
+   \(\rho_v\) with a Siegel–Weil image \(R(Y_v)\) for some
+   six-space \(Y_v\), the image of the oscillator by evaluation
+   at zero. Use the same rational Siegel coordinates throughout.
+
+3. Force rank six at one inert finite place \(v\). In the
+   Schrödinger model choose a nonnegative nonzero indicator
+   supported near a spanning seven-tuple in \(Y_v\), so a fixed
+   six-row principal minor of its Gram matrix is invertible
+   throughout. Its section is nonzero by evaluation at the long
+   Weyl element, giving a nonzero multiple of its integral.
+   Choose a nonzero pure automorphic vector with this component.
+   One can arrange nonzero value at identity without changing
+   this component. Indeed at a point of nonzero value left
+   multiply by a rational element making the \(v\)-component
+   belong to the vector stabilizer. Weak approximation at this
+   one place follows from the rational Cayley chart of \(D\).
+   Right translate by the remaining components.
+
+4. Some rational Siegel Fourier coefficient of this vector is
+   nonzero by Fourier uniqueness on the compact abelian quotient
+   of the Siegel radical. Denote its Hermitian matrix by \(\beta\)
+   in the Gram convention of [[file:doubling.org][the doubling check]].
+   At each nonsplit place the coefficient composed with the
+   oscillator map is supported on tuples of Gram matrix
+   \(\beta\). Indeed the radical acts by multiplication with
+   the Gram character. At a point with different character
+   choose a radical element separating the characters and
+   divide locally by their difference. This proves the support
+   assertion by a partition on compact supports. In particular
+   the chosen \(v\)-component forces rank six. Every nonsplit
+   place must represent \(\beta\).
+
+   For the real support assertion use the Casselman–Wallach
+   globalization theorem. The smooth closure of \(R(Y_v)\)
+   in the principal series identifies with the smooth vectors
+   of \(\rho_v\) by uniqueness of globalization. The Schwartz
+   map into it is continuous by the compact picture and dense
+   by the compact-finite image. The Fourier functional with
+   other factors fixed is continuous on those smooth vectors
+   by local Sobolev bounds on a compact set of representatives
+   at fixed finite level in the automorphic \(L^2\) realization.
+   Thus its composite is a nonzero distribution, and compactly
+   supported smooth functions are dense in Schwartz space.
+
+5. Take the rational Hermitian form of matrix \(\beta\) modulo
+   its radical. It has dimension six and is isometric locally
+   to the chosen spaces by spanning, with the unique class at
+   split places. This supplies coherence without a split
+   image theorem. For its discriminant use the determinant on
+   the quotient, equivalently any nonsingular principal minor
+   of size six modulo norms.
+
+* Local extraction and comparison
+:PROPERTIES:
+:ID: org:01a27c07-ff71-76ff-bf74-08a6e9886e08
+:ADDED: [2026-12-15 Tue 16:27]
+:END:
+
+Freeze other inputs in the nonzero restriction pairing on
+\(\rho\), precomposing locally with the oscillator quotient.
+The radical on the conjugate first test representation is a
+submodule by translations, or by differentiation and compact
+action at infinity. The integral is over a compact quotient.
+Irreducibility makes this radical zero. Smooth duality at a
+finite place therefore gives the first oscillator a nonzero
+map to \(\tau_v\) after fixing a second oscillator vector.
+At infinity every required first compact type occurs. This
+reasoning uses no discrete decomposition on restriction.
+
+For the finite splitting issue use Sun–Zhu's enhanced towers.
+On the split double the Schrödinger functional transforms by
+\(|\det|^3\) with no character. By (39) and Definition 4.5
+the Kudla character is trivial. Two different local six-forms
+have distinct underlying Witt classes by cancellation. Their
+difference is therefore the nonidentity element of the kernel
+of the Kudla character, of order two by Corollary 4.8.
+Restriction to the first source carries this difference to
+the anti-split class by (34)–(37), Lemma 3.14(ii) and the
+definition in §4. Theorem 1.10 and Proposition 1.6 would
+then force two first occurrences at most six to sum to
+\(2\cdot7+2=16\). Thus the finite classes coincide for the
+same full finite representation.
+
+At a real place work directly on the doubled Fock space.
+The source \(U(p)\), \(p=6\) or \(7\), lies in the positive
+\(U(7)\) of the doubled compact. All doubled compact types
+of the quotient come from Fock polynomials by density and
+compact projection into finite-dimensional isotypic spaces
+of the induction. For \(Y_v\) of signature \((r,6-r)\)
+the vacuum on \(U(p)\) is \(\det^{r-3}\).
+Indeed in the rotation computation of [[file:doubling.org][doubling.org]] each
+positive column contributes \(i(1+N)\) at Hermite degree
+\(N\) in one complex coordinate, and a negative column gives
+the negative. Combining half this rotation with half the
+diagonal Levi rotation gives the positive compact coordinate.
+The degree-one excitations carry one standard copy per positive
+column and one dual copy per negative column, the other
+variables trivial on this factor. Equivalently the compatible
+complex structure on the tensor coordinates reverses on the
+negative columns. The Fock space is the symmetric algebra of
+the creation variables times the vacuum.
+
+By Cauchy and dual Pieri, after subtracting \(r-3\) from each
+entry there are at most \(r\) positive and \(6-r\) negative
+entries. Trivial type at \(p=7\) forces \(r=3\). At \(p=6\)
+use the primitive kernel in [[file:../C1554/primitive-parity.org][primitive-parity.org]].
+Its Pieri calculation checks out, provided degree four vanishes
+in the isotype so harmonic contraction vanishes pointwise.
+For \((1^A,(-1)^{6-A})\) the shifted entries are \(4-r,2-r\).
+Only \(r=2,3,4\) are possible, requiring respectively
+\(A\le2,A=3,A\ge4\). Thus the negative index is odd exactly
+for bidegree \((3,3)\). Simultaneous reversal of signs or
+dualization preserves the test. The determinant ratio of two
+global six-spaces has local norm character one at every finite
+place and at the compact real place. Reciprocity forces the
+same sign at the remaining place, as required.
+
+* Directed source check and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c07-ff71-76ff-bf74-08a58bc99b27
+:ADDED: [2026-12-15 Tue 16:27]
+:END:
+
+Read C1554 =coherent-residue.org= and =primitive-parity.org=
+in full, =odd-by-parity.org= through the sign comparison and
+the closing source notes (1–204, 324–395), and the analytic
+calculations of =doubling.org= at =92d5429ce=. External reading
+on 2026-12-15 was partial, from the shared PDF cache.
+
+- [[https://arxiv.org/abs/1207.4709v3][GQT v3]], =arXiv:1207.4709=, §§2.8, 2.10, 5.1–6.5 and
+  11.2–3, especially pp. 25–26 and 28–29. Image and conventions.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- [[https://arxiv.org/abs/1409.0767v3][Jiang–Wu v3]], =arXiv:1409.0767=, Proposition 2.7 and pp. 18–22
+  through Corollary 4.3 and the start of (4.2). The substitute
+  proof uses their nonsplit local structure and square integrability.
+  =37e4ccc0ce8731ee21a3fd8c189c500a48b96d0c06beb87e895b3b1cf5a3b74d=
+- [[https://arxiv.org/abs/1204.2969v3][Sun–Zhu v3]], =arXiv:1204.2969=, Proposition 1.6,
+  §§1.4–1.5, 2.1, 3.4, Lemma 3.14, §4 introduction, (39),
+  Definition 4.5, Lemma 4.6, Corollary 4.8 and Propositions
+  6.1–2. Tower normalization and conservation.
+  =dbd11f450840ecf3b33cec57b22b9bc37ff80d11da000c55743429a43c402676=
+- [[https://arxiv.org/abs/2104.11954v2][Wu v2]], =arXiv:2104.11954=, p. 9 conventions and Theorem 2.3
+  only, as a cross-check. Its lowest-occurrence result is unused.
+  =f220cd1f5be346e0c9c8a150daec39ad7b72f04825db8de03926cc28c4843cef=
+
+The odd Euler-factor cancellation, the potentially ambiguous
+split model and the enhanced finite signs are resolved above.
+No further mystery remains in this implication. Standard
+discrete-spectrum theory and smooth globalization enter the
+independent proof. The direct coherent-image citation suffices
+if taken as stated. No Galois conclusion was re-audited here.
