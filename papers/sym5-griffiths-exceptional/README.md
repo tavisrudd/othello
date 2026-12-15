@@ -16,6 +16,8 @@ The finite exceptional set is not effective. The Abel–Jacobi classes of a fami
 
 Why can changing one prime remove three infinite families of possible exceptions? The [six-plate guide](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf) follows the quartic parameters to a cover of gonality at least ten. A loop around 5 then explains why the same family of cycles works at larger coefficient primes. The manuscript supplies the specialization theorem, the group calculations and the genus bounds. The finite exceptional set remains ineffective.
 
+The [height comparison](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=2) measures this same cycle B on 176c2. Here the proof uses its nonzero class at 23 and needs no height estimate.
+
 [![Cover. Transport around the puncture at 5 reverses a vector in the symmetric fifth power.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf)
 
 <p>

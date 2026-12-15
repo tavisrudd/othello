@@ -28,6 +28,8 @@ The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://g
 
 What can 44 digits of agreement tell us? [These six plates](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) follow one crossing at 11 into the height matrix, show why its local contribution cancels on changing rational functions, and compare the determinant with the independently computed quadratic coefficient. The interval isolates one fraction under a denominator bound. Exact equality remains open.
 
+The [guide to exceptional rational j-invariants](https://tavisrudd.github.io/sym5-griffiths-exceptional/visual_proof/guide.pdf#page=2) uses the same cycle B on 176c2. Its class modulo 7 stays nonzero at 23, independently of the height calculation.
+
 [![Cover. Two Fano cycles and 44 digits of agreement. The relative error lies between −0.508 and 0.508 in units of ten to the minus 44.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf)
 
 <p>
