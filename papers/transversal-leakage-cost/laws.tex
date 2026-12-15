@@ -190,7 +190,8 @@ Thus the remaining case is \(W=M+1\), and we need only consider
 \(j=i+1\), since a gap of at least three suffices in the linear
 test. Now \(D=i+j-a-b\equiv2\pmod4\) because \(i-a\) is odd
 and \(M\) is divisible by four. In particular \(|D|\ge2\).
-With \(y=x-a\) take
+A quadratic correction can keep the values at \(a,b\) fixed while
+increasing the difference across the adjacent charges. With \(y=x-a\) take
 \[
             p(x)=y+\operatorname{sgn}(D)\frac{y(y-W)}{W-2}.
 \]
@@ -232,8 +233,10 @@ at \(2\). Again the outer atoms are \(M-1\) apart and the adjacent
 inner atoms are centred between them.
 \end{proof}
 
-This rigidity can fail at distance two. For even \(N\), the minimizing
-laws above have both principal atoms within one charge of zero.
+At distance two with even \(N\ge4\), reflection gives a second
+minimizer. The even support stays \(\{0,N\}\) while the odd atom
+moves from \(1\) to \(N-1\), impossible by translation and sector
+exchange alone.
 
 For \(n=2^k-1\), \(k\ge3\), the Reed--Muller example of Liu
 and Zhou \cite[(28)--(29)]{lz} gives the distance-three laws above
@@ -242,3 +245,8 @@ with \(N=n\). Indeed the weights of logical zero are \(0\) and
 Complementing gives logical one. Thus taking \(\pi\) times the
 weight operator in that example is optimal for the mean leakage
 defined here at \(L=\pi n/2\).
+
+As a check, \(\kappa_2=1\). The linear test gives the lower bound,
+and the derivative of a quadratic at zero is half the difference
+of its endpoint values. Thus the finite formula at distance three
+agrees with the leading term in Theorem~\ref{thm:mean}.
