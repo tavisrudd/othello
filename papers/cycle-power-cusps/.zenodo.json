@@ -1,0 +1,22 @@
+{
+  "title": "Rational Cusps of Lovász Theta for Powers of Cycles",
+  "description": "Join two distinct vertices of a cycle of length p when their cyclic distance is less than b. We prove that the Lovász number, as a function of p/b, has a vertical left tangent and a horizontal right tangent at every reduced rational a/c>2. The changes from the left and right have respective powers 1-2/a and 1+2/a, with explicit positive magnitudes. The two powers come from the displacement of one progression of zeros in the exact formula for theta. On the circle with closed adjacency radius c/a, we determine the optimal finite sampling error. The best value eventually stays constant for exactly a consecutive sample sizes at a time.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "Lovász theta",
+    "powers of cycles",
+    "periodic Turán problem",
+    "graph limits"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

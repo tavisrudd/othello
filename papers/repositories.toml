@@ -1221,3 +1221,11 @@ release_output_policy = "immutable-source"
 source = "papers/transvection-paths"
 paper_ids = ["transvection_paths"]
 disposition = "active"
+
+[[repository]]
+name = "cycle-power-cusps"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/cycle-power-cusps"
+paper_ids = ["cycle_power_cusps"]
+disposition = "active"

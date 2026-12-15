@@ -661,3 +661,9 @@ id = "transvection_paths"
 dir = "papers/transvection-paths"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "cycle_power_cusps"
+dir = "papers/cycle-power-cusps"
+main = "main.tex"
+lane = "ame-lu"

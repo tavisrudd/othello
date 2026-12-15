@@ -59,7 +59,7 @@ circumference one join distinct points at distance \emph{at most} \(c/a\).
 Write \(\Delta_m\) for \(T(a/c)\) minus the largest theta of a graph
 induced by at most \(m\) points.
 \begin{theorem}\label{thm:sample}
-For all sufficiently large \(m\), an optimal sample consists of \(p\)
+With \(a,c\) as in Theorem~\ref{thm:cusp}, for all sufficiently large \(m\), an optimal sample consists of \(p\)
 equally spaced points, where \(p\le m\) is largest with \(cp\equiv-1\pmod a\).
 With \(s=1-2/a\),
 \[
@@ -128,7 +128,7 @@ of the left-limit question in de Boer, Buys and Zuiddam
 \cite[Remark 3.11]{DBBZ}. Our estimates concern this one parameter.
 They do not give continuity for all spectral points or for Shannon capacity.
 
-\section{The two progressions}
+\newpage\section{The two progressions}
 \begin{theorem}\label{thm:farey}
 Fix the data of Theorem~\ref{thm:cusp}. Along \(pc-ab=\sigma\)
 with \(b\to\infty\), put \(D=p/a=(b+\delta)/c\).
@@ -177,7 +177,7 @@ Extend each list indefinitely by these progressions. Take the product over both 
 
 \subsection{Cancellation of endpoint corrections}
 Put \(\nu=s+1\) and write \(H_y(t)=H(t+y)+H(t-y)-2H(t)\).
-Work on \(0\le y=X/D\le3/4\) to allow a smooth cutoff. The function
+For sufficiently large \(D\), work on \(0\le y=X/D\le3/4\) to allow a smooth cutoff. The function
 \(H(t)=\log(\sin(\pi t)/(\pi t(1-t)))\) extends smoothly on
 \([-3/4,7/4]\). Use the centered second difference \(H_y\) with
 step \(y\) and \(F_y(t)=\log(1-y^2/t^2)\) on the tails. Factoring the
@@ -187,9 +187,7 @@ two endpoint terms out of each sine factor gives the infinite product
  \sum_{1\le j<b}H_y(z_j/D)
  -\sum_{j\ge b}\{F_y(z_j/D)+F_y(z'_j/D)\}.
 \]
-Indeed the paired infinite progressions \(u,1-u\) give
-\(1-\sin^2(\pi X)/\sin^2(\pi u)\), and the remaining two give
-the sinc and gamma factors. In fact each finite factor splits as \((1-X^2/z_j^2)(1-X^2/(D-z_j)^2)\exp H_y(z_j/D)\). Only the smooth nonzero residual receives
+Each finite factor splits as \((1-X^2/z_j^2)(1-X^2/(D-z_j)^2)\exp H_y(z_j/D)\). Only the smooth nonzero residual receives
 a logarithm. The identity thus includes repeated zeros. The integral terms in Euler--Maclaurin
 cancel because \(\int_0^1 H_y(t)\,dt=2\int_1^\infty F_y(t)\,dt\).
 To see this, split \(H\) into its log sine and the two endpoint
@@ -199,26 +197,31 @@ logarithms, taking absolute values before splitting. The identity holds by perio
 Write \(\mathcal B_m\) for Bernoulli polynomials, with
 \(\mathcal B_1(t)=t-1/2\), and
 \(b_m=\sum_l(\mathcal B_m(u_l)+\mathcal B_m(v_l))\).
-The finite sum has Euler--Maclaurin correction at \(D^{1-m}/m!\)
-equal to \(-b_m H_y^{(m-1)}(0)\). Indeed the lower endpoint
+At order \(D^{1-m}/m!\) the Euler--Maclaurin coefficients are
+\[
+\begin{array}{ll}
+ \text{finite sum}&-b_m H_y^{(m-1)}(0),\\
+ \text{two tails before subtraction}&-(-1)^m b_m F_y^{(m-1)}(1).
+\end{array}
+\]
+Indeed the lower endpoint
 contributes \(-\mathcal B_m(u_l)\) times the derivative at zero,
 and the upper contributes \((-1)^m\mathcal B_m(v_{l'})\) times the
-derivative at one. Here reflection \(j\mapsto b-j\) permutes the residue classes modulo \(c\), pairing each starting point with a last point. Use symmetry of \(H_y\). For the two tails the
-correction before subtraction is
-\(-(-1)^m b_m F_y^{(m-1)}(1)\), since each progression ending at \(D-v_{l'}\) resumes at \(D+1-v_{l'}\), and likewise with \(u,v\) exchanged. Here we used
+derivative at one. Here reflection \(j\mapsto b-j\) permutes the residue classes modulo \(c\), pairing each starting point with a last point. Use symmetry of \(H_y\). For the tails each progression ending at \(D-v_{l'}\)
+resumes at \(D+1-v_{l'}\), and likewise with \(u,v\) exchanged. Here we used
 \(\mathcal B_m(1-v)=(-1)^m\mathcal B_m(v)\).
 These rules also follow by ordinary Euler--Maclaurin between the
 actual endpoints and Taylor expansion over the bounded endpoint
 shifts. Through \(m=M\) the error is \(O_{a,c,M}(y^2D^{-M})\),
 using one further order. Each fixed derivative of \(H_y\) is
-\(O(y^2)\), and those of \(F_y\) of order r are
-\(O_r(y^2t^{-2-r})\) on \(t\ge7/8\), which contains all large-D tails.
+\(O(y^2)\), and those of \(F_y\) of order \(r\) are
+\(O_r(y^2t^{-2-r})\) on \(t\ge7/8\), which contains all tails for large \(D\).
 
 Near zero let \(S_y\) be the centered second difference of
 \(\log(\sin(\pi t)/(\pi t))\). Then
 \(H_y(t)=S_y(t)-F_y(1-t)\). Thus the combined coefficient is
-\(-b_m S_y^{(m-1)}(0)\). It vanishes for every even m by evenness.
-For odd m the paired offsets cancel, leaving only
+\(-b_m S_y^{(m-1)}(0)\). It vanishes for every even \(m\) by evenness.
+For odd \(m\) the paired offsets cancel, leaving only
 \(\mathcal B_m(1)+\mathcal B_m(1+\delta)\).
 In particular \(b_1=1+\delta\). Define \(E_j(y)\) by the formal series
 \[
@@ -233,7 +236,7 @@ Here \(E_0=1\), and every higher coefficient is smooth, even and
  \left(\sum_{j=0}^N E_j(y)D^{-2j}
                      +O_{a,c,N}(y^2D^{-2N-2})\right).
 \]
-In particular the putative \(D^{-1}\) correction cancels exactly.
+In particular the \(D^{-1}\) correction cancels exactly.
 
 \subsection{The Fourier transform near zero}
 Choose a smooth function \(\eta\) on the line equal to one below
@@ -371,7 +374,7 @@ Let \(r>2\) and let the closed circle graph join distinct points of the unit-cir
 \[
  u_m(r)=\max\{p/b:2\le p/b<r,\quad p,b\in\mathbb N,\ p\le m\}.
 \]
-For the family of its induced graphs on at most \(m\) points, the fraction graph \(E_{u_m(r)}\) is a greatest element in the cohomomorphism preorder. Consequently for \emph{every} graph parameter monotone in this preorder the maximum over these induced graphs equals its value at \(E_{u_m(r)}\). \end{lemma}
+For the family of its induced graphs on at most \(m\) points, the fraction graph \(E_{u_m(r)}\) in reduced form is a greatest element in the cohomomorphism preorder. Consequently for \emph{every} graph parameter monotone in this preorder the maximum over these induced graphs equals its value at \(E_{u_m(r)}\). \end{lemma}
 \begin{proof}
 
 Order the sample points once around the circle. If there are no nonedges the result is immediate. Write inequalities for variables \(x_i\), with an edge \(i\to j\) of weight \(w\) encoding \(x_j\ge x_i+w\). Put edges to each cyclic successor of weight zero, except weight \(-1\) on the wrap. For each nonedge include both oriented edges of weight \(t-\epsilon_{ij}\), where \(\epsilon_{ij}=1\) when the step wraps past the origin and zero otherwise. Feasibility means every nonedge has both oriented gaps at least \(t\). The given sample is feasible for some \(t>1/r\) by strictness and finiteness.
@@ -396,7 +399,7 @@ open circle maps to this grid by rounding down after multiplication
 by \(a\), preserving both oriented gaps of every nonedge.
 
 \section{Consequences for the periodic problem}
-By \eqref{eq:reciprocal}, for \(h_0=c/a\), \(\tau=\pm1\) and
+By \eqref{eq:reciprocal}, for reduced \(h_0=c/a\in(0,1/2)\), \(\tau=\pm1\) and
 \(\delta=-\tau/a\), we have as \(u\downarrow0\)
 \[
  A(h_0+\tau u)-A(h_0)
@@ -408,7 +411,7 @@ Taking the reciprocal reverses the sides since
 All four one-sided Dini derivatives have their extreme monotone values on a dense \(G_\delta\) of irrational arguments for either \(T\) or \(A\) on its open interval. More precisely on this set both lower derivatives are zero and both upper derivatives are infinite. For any fixed positive integer \(j\), the set of points admitting a right step of length less than \(1/j\) and slope greater than \(j\) is open by continuity. It is dense by taking a rational in a given open interval and using a sufficiently short steep secant on its steep side, starting at its left endpoint. The same construction with the right endpoint gives density for the left step, and flat secants give both slopes below \(1/j\). Intersect the four families over \(j\) and delete the countable rationals. This is consistent with almost everywhere differentiability of a monotone function. It does not identify the derivative on a set of full measure.
 
 \subsection{Small support}
-The estimate \(A(h)=h+O(h^3)\) is recorded in
+The local estimates fix the base rational. We now let the ratio tend to infinity without restricting its denominator. The estimate \(A(h)=h+O(h^3)\) is recorded in
 \cite[Theorem 1]{GM} and \cite[Section 6]{II}, where it is
 attributed to Gorbachev. One can retain the dependence on the
 fractional part of the reciprocal radius.
