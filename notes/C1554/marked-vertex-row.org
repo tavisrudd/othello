@@ -1,0 +1,433 @@
+#+title: A marked flag calculation for the even vertex row · sym5-fano-selmer
+#+date: 2026-12-14
+
+* The assertion
+:PROPERTIES:
+:ID: org:01a2783f-5cae-76c8-9c7b-45a7fa88cb1b
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+In the vertex test of §6.8.3 we need an identity of
+linear functionals after pairing with *one fixed spherical
+test*. The following argument does not identify a single
+other definite automorphic representation at the raising
+place. It also avoids a bound on the dimension of the
+bullet cohomology, the Tate–Thompson multiplicity calculation
+and degeneration of the weight spectral sequence for this row.
+
+Keep the [[file:rank-six-intersections.org][two corrected incidence columns]], including the
+Satake and intertwining identities. Write \(u=p+1\),
+\(G=uR-I\), \(D=G+u(R+uT)\) in the notation of
+[[file:translated-row.org][the translated row]]. Let \(\lambda\) be the counting
+pairing with the fixed even test and put
+\(t(v)=J_{g_0}\partial_!\partial(0,v)\) on the full
+degree-four bullet space. We prove
+\[
+              t(v)=\frac G{uD}
+                \big(I\lambda(L_1v)+u^2\lambda(L_2v)\big).
+                                                        \tag{1}
+\]
+This is the same lossless formula used there.
+
+The local assumption here is that the test belongs to the
+spherical type at \(w^+\) with the target unramified tempered
+parameters. It is enough to know weak transfer at almost
+all places for the *one fixed* definite representation.
+Indeed choose the test before raising, as in
+[[file:packet-forcing.org][the definite comparison]]. Use Chen–Zou 2.1 and (2.4)
+and the fixed transfer \(\Pi_0\) identified by the period
+calculation. Omit its finite exceptional set when applying
+Chebotarev. The target is tempered by the elliptic Weil
+bound. Dualizing has no effect on the spherical character
+here. This use of almost-everywhere comparison is legitimate
+precisely because only the fixed representation enters.
+
+* The threefold and two families of divisors
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f235a9259d42
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+Use [[https://arxiv.org/pdf/1912.11942v3][LTXZZ v3]] §§5.3–5, 5.7–8 and A.2 at rank six. The
+source SHA-256 and the incidence normalizations are in
+[[file:rank-six-intersections.org][the intersection calculation]]. The special fibre is geometric
+at one auxiliary torsor index. Use marked branches throughout.
+
+Write \(h\) for the local Hermitian form, and \(\#\) for
+duality under \(\psi=p h\). A bullet lattice \(L\) satisfies
+\(L^{\vee h}=pL\), i.e. \(L^\#=L\). Its adjacent circles
+are the self-dual lattices \(C\) for \(h\) between \(pL\)
+and \(L\). They correspond to rational maximal isotropic
+spaces \(U=C/pL\) in the six-space \(L/pL\) for \(\psi\).
+Rational here means over \(\mathbf F_{p^2}\).
+The marked incidence variety over \(L\), written \(Y_L\),
+is the smooth projective threefold of 5.4.4. In A.2.1
+write \(B=H_2\subset A=H_1\) of ranks two and three.
+The two cross pairings vanish. They use Frobenius of
+degree \(p\) on the first variable. Put
+\[
+          Y=A/B,\qquad e=c_1(\det A^\vee),\qquad
+          y=c_1(Y^\vee).
+\]
+The letter \(Y\) without a subscript denotes a line bundle.
+
+There are two kinds of divisors.
+- \(D_U\) is the plane \(A=U\), where \(B\) is a hyperplane
+  in \(U\). The section given by the pairing on \(Y\)
+  has zero divisor \(\sum_U D_U\) of class \(uy\).
+  Indeed \(A=A^a\) forces \(A\) to be rational by applying
+  the orthogonal operation twice. The section vanishes
+  simply on each plane. Fix a rational \(B\subset U\)
+  and vary \(A/B\) in the binary Hermitian space
+  \(B^\perp/B\). The resulting projective line has
+  \(p+1\) distinct simple zeros. Hence the normal class
+  of \(D_U\) is \(-uH\) on this plane, since \(Y\) is
+  its tautological quotient \(\mathcal O(1)\).
+- \(E_l\) for a rational isotropic line \(l\) is the locus
+  \(l\subset B\). The two cross pairings force
+  \(A\subset l^\perp\). Passing to \(l^\perp/l\) identifies
+  it scheme-theoretically with the smooth irreducible
+  surface of A.2 in dimension four. It meets \(D_U\)
+  exactly in the reduced projective line of hyperplanes
+  containing \(l\) if \(l\subset U\), and is disjoint
+  otherwise.
+
+The restriction of the Lie line is \(A^a/B\) by 5.4.4(5).
+Taking determinants of the orthogonal sequence gives
+\[
+            c_1(A^a/B)=(1-p)e-y.                         \tag{2}
+\]
+
+** A divisor identity for each rational maximum
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f23414f216ac
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+Fix a rational maximal isotropic \(U_0\). Then
+\[
+ e=u\sum_{l\subset U_0}[E_l]+
+       \sum_U n(U,U_0)[D_U],\qquad
+ n(U,U_0)=\#\mathbf P(U\cap U_0)(\mathbf F_{p^2}),        \tag{3}
+\]
+where the line sum ranges over rational lines.
+
+Take the determinant of the projection \(A\to (L/pL)/U_0\).
+It is nonzero somewhere, by taking an opposite rational
+maximum. Off the planes a nonzero intersection
+\(S=A\cap U_0\) lies in \(B\), since on \(A/B\) the
+pairing is nonzero and \(U_0\) is isotropic. Both \(S\)
+and its \(p^2\)-Frobenius image lie in \(U_0\cap A^a\),
+by the two cross vanishings. The latter has dimension
+\(\dim S\) by orthogonal duality. Thus \(S\) is rational.
+The only possible components are the indicated \(E_l\)
+and the planes.
+
+Write their coefficients as \(m_l,a_U\). Restrict to
+a line in \(D_U\). The degree of \(e\) there is zero, so
+\[
+              u a_U=\sum_{l\subset U\cap U_0}m_l.
+\]
+For each rational \(l\subset U_0\) choose a rational
+isotropic two-plane \(B_0\) spanned by the last two
+opposite Witt vectors in a basis with \(l\) first in \(U_0\).
+Vary \(A/B_0\) on the binary projective line as above.
+It meets no \(E_{l'}\) in the sum since \(B_0\cap U_0=0\).
+The sole plane it meets with possibly nonzero coefficient
+is \(U=B_0+l\), once transversely. The determinant line
+has degree one on the curve. Hence \(a_U=1\), \(m_l=u\).
+This proves (3).
+
+* From a class on the bullet to functions on lattices
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f233cedb72cd
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+Let \(v\) be any rational degree-four class with twist two.
+For each circle \(C\) the intersection on its
+\(\mathbf P^5\) is a Fermat fourfold \(X_C\) of degree \(u\).
+Write \(\xi\) for the hyperplane class. Define
+\[
+ d_C=\int_{X_C}\xi^2v,\quad
+ a_{L,C}=\int_{D_{C/pL}}v,\quad
+ g_L=\int_{Y_L}e\,v,\quad b_{L,l}=\int_{E_l}v .
+\]
+Pull back along the marked maps in each integral.
+By Theorem 5.5.3, its proof on p. 70 and 5.5.5 the
+marked plane is a linear plane in \(X_C\). Indeed
+\(C/pC\to C/pL\) has kernel \(pL/pC\), a maximal
+isotropic, and we take the hyperplanes containing that
+kernel. Hermitian duality gives the usual plane description
+in the space of lines. The condition \(A=A^a\) by itself
+describes the union of the planes. A marking specifies
+the particular \(A=C/pL\).
+
+For every rational isotropic two-space \(R_0\) in the
+circle six-space the section by \(\mathbf P(R_0^\perp)\)
+is the union of the \(u\) planes through \(\mathbf P(R_0)\),
+each once. On the quotient the equation is the split
+binary Hermitian equation. This gives
+\[
+               \sum_{\text{planes through }\mathbf P(R_0)}
+                    a_{L,C}=d_C.                       \tag{4}
+\]
+Both descriptions of projective space give this relation,
+since the identifications and incidence of the rational
+planes are preserved by the field involution.
+
+** Sharing a surface across bullet lattices
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f232d2287328
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+The number \(b_{L,l}\) depends only on
+\(M=\{x\in L:\bar x\in l^\perp\}\). In fact
+\(M^\#=L+p^{-1}\widetilde l\), with \(\widetilde l\)
+any lift of the line. On \(M^\#/M\) the form \(p\psi\)
+induces a split binary Hermitian form. The \(u\) self-dual
+intermediate lattices for \(\psi\) are the bullet
+lattices at this mark. Any two distinct ones \(L,L'\)
+have intersection \(M\), with \([L:M]=p^2\) as an
+additive index.
+
+To check the maps, use the Hom lattice of Construction
+4.4.2 as in 5.4.6. In a common rational frame the change
+from \(L\) to \(L'\) has elementary divisors
+\((-1,0,0,0,0,1)\). This is \(j=1\) of 5.7.1,
+with \(\ker(p\phi)[p]\) of rank \(p^{10}\). The image
+of \(p\phi^{-1}\) in (5.14) is
+\((pL'+pL)/pL=pM^\#/pL=l\), with the usual one-dimensional
+tensor frame. The kernel on the other side is its
+perpendicular by 5.7.3(4). Theorem 5.7.7(1) therefore
+identifies the marked fibre product with the flags in
+\(l^\perp/l\). Inverse images of the two subspaces give
+exactly \(E_l\) on \(Y_L\). Swapping the factors gives the
+corresponding surface on \(Y_{L'}\) by the same theorem.
+Their maps into the bullet agree on the fibre product.
+Thus there is no degree factor, and we write \(b_M\).
+This uses 5.7.6 with the quasi-isogeny marked, even when
+endpoints coincide in a shallow quotient. No assumption
+from Remark 5.7.2 about sufficiently small levels is needed.
+
+Pair (3) with \(v\). For every \(U_0\) at \(L\) we obtain
+\[
+ g_L=u\sum_{l\subset U_0} b_{M(L,l)}
+       +\sum_{C\sim L} n(C/pL,U_0)\,a_{L,C}.            \tag{5}
+\]
+Equations (4) and (5) are relations of ordinary definite
+functions on marked lattices. They require no Hecke action
+at this place on the class \(v\).
+
+* Test only one local spherical representation
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f23160612f87
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+Freeze the other places. Take the smooth space of complex
+automorphic functions on the definite group with that away
+level and trivial real type. At \(w^+\) let the local group
+act by right translation. Use scalar extension to compare
+with characteristic-zero geometric cohomology. At every
+compact open subgroup the invariant space is finite
+dimensional by definiteness. Its natural invariant inner
+product is counting up to a fixed volume on a given neat
+level. The unnormalized flag sums above are literal coset
+sums, as stabilizers are trivial. In particular, changing
+levels does not turn the sums into averages.
+
+The conjugate of the vector defining \(\lambda\) generates
+one copy of its irreducible spherical representation \(\pi\)
+at this place. Indeed the vector lies in the spherical
+lines of copies of this one local representation, so is
+a single multiplicity vector times a spherical vector.
+Project orthogonally to that copy in the unitary completion.
+Projection commutes with right translations and takes
+compact invariants to compact invariants. The scalar
+\(\lambda\) at circle level is unchanged after projection.
+All sums in (4) and (5) commute with projection. Formally,
+fix each flag in the local space and evaluate the relation
+after all left translates of that flag. This gives an
+identity of functions of the adelic argument, with the
+various flags obtained by fixed right translates.
+
+Embed \(\pi\) in a normalized unramified principal series
+with unitary inducing character \(\chi\). One may start
+with a spherical subquotient. A submodule of an admissible
+unitary smooth representation splits on smooth vectors
+by orthogonal projection, since its fixed spaces in each
+finite-dimensional compact invariant space are closed.
+This justifies using a subrepresentation. Use the model
+\(f(bg)=\delta_B^{1/2}(b)\chi(b)f(g)\) and right
+translation. At either hyperspecial vertex choose a Witt
+basis with the Borel upper triangular in the order
+\[
+                     e_1,e_2,e_3,f_3,f_2,f_1 .
+\]
+Use the form \(h\) at the circle and \(\psi\) at the
+bullet. Either Borel model can be used, since the
+conclusion of each calculation is intrinsic. Iwasawa
+decomposition reduces the compact calculations to the
+finite Hermitian flag geometry. In particular the
+integral Borel acts without a character.
+
+** At the circle
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f23039ce45f3
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+The projected \(d_C\) is a single scalar at the standard
+circle. The projected \(a\) is determined by eight values
+\(a_\epsilon\), one for each choice of one vector from
+each hyperbolic pair. Indeed the Borel orbits of maximal
+isotropics are the eight signed coordinate representatives
+by the finite Bruhat decomposition. Equivalently, the
+three pivots choose one position in each opposite pair,
+and the upper triangular unitary group is transitive for
+fixed pivots. Reduction of the integral Borel is onto,
+as is seen on the diagonal and root groups.
+
+Hold two of the chosen vectors fixed in (4). In the
+remaining hyperbolic plane the positive line is a single
+orbit, and the other \(p\) lines form one orbit by the
+upper trace-zero translations fixing the other pairs.
+For each edge of the sign cube this gives
+\[
+                   a_+ + p a_-=d.
+\]
+Thus the projected data \((d,a)\) have dimension at most
+two. The cube is connected, so one value and \(d\)
+suffice. This count uses neither the primitive cohomology
+representation nor the global transfer of a contributor.
+
+** At the bullet
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f22fbd3e6425
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+We claim that the projection of \(g\) is determined by
+that of \((d,a)\). By linearity assume their projections
+are zero. Equation (5) now says that the sum of \(b\)
+over the lines of a maximal isotropic space is independent
+of that space. We need this assertion in the one principal
+series only.
+
+For the standard bullet let \(M_+\) correspond to the
+line of \(e_1\). The function for \(b\) is invariant on
+the right by its stabilizer. Denote its values by
+\(b_{+j},b_{-j}\) at Witt permutations taking \(e_1\)
+to \(e_j,f_j\). All lines with the same last nonzero
+position have that value, by the finite Borel orbits
+on isotropic lines. The reflection exchanging \(e_1\)
+and \(p f_1\), and fixing the other pairs, stabilizes
+\(M_+\). This is the lattice having first pair
+\((e_1,p f_1)\). Write \(\lambda_j(p^{-1})\) for scaling
+\(e_j,f_j\) by \(p^{-1},p\). Moving the diagonal part
+of the reflection to the left gives
+\[
+           b_{+j}=p^{2(3-j)+1}
+                      \chi(\lambda_j(p^{-1})) b_{-j}.       \tag{6}
+\]
+Indeed the relative roots \(e_i\pm e_k\), \(i<k\), have
+multiplicity two and \(2e_i\) has multiplicity one.
+The modulus square root therefore has the indicated
+power. Equivalently each later pair contributes \(p^2\),
+the last root contributes \(p\) and earlier pairs cancel.
+
+Compare the all-positive maximum with the one having
+\(e_j\) replaced by \(f_j\), successively for \(j=3,2,1\).
+In a coordinate maximum the lines with last position its
+\(i\)-th chosen vector are \(p^{2(i-1)}\) in number.
+After the already vanishing terms with index larger than
+\(j\) are removed, the comparison gives
+\[
+            p^{2(j-1)}b_{+j}=p^4 b_{-j}.
+\]
+Together with (6) and \(|\chi|=1\), this forces both
+entries to vanish at each step. Equation (5) gives zero
+for the spherical \(g\) at the identity, hence everywhere.
+This proves the claim. The distinction between \(p^2\)
+in the line counts and \(p\) from the last root is essential.
+
+* Recover the row
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f22e3954cbbc
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+The three outputs on \(v\) use only \((d,a,g)\).
+Let \(s_L=\sum_{C\sim L}a_{L,C}\). Before scalar evaluation,
+Construction 5.8.3 gives
+\[
+ \begin{aligned}
+ L_1v&=-u d,\\
+ L_2v&=T^{\circ\bullet}\big(s+u(1-p)g\big),\\
+ t(v)&=\lambda\big(-I^\circ d+uT^{\circ\bullet}s\big).
+ \end{aligned}                                             \tag{7}
+\]
+For the first line, the class of the line bundle on
+p. 111 restricts to \(-2u\xi+u\xi\) on the intersection,
+by 5.3.5 and (5.19). For the second, on \(Y_L\) it is
+\(2uy+u((1-p)e-y)=uy+u(1-p)e\), by (2). For the last
+line use bullet minus circle. The circle output is minus
+the Gysin of the restriction and the bullet output is
+cup product with the boundary. The Cartesian square of
+5.5.3 and the reduced divisor above give precisely the
+marked sum. For a circle input \(\alpha_C\xi^2\) the two
+terms cancel by \(uI^\circ-uT^{\circ\bullet}T^{\bullet\circ}=0\).
+
+Consequently the three scalar evaluations
+\((\lambda L_1,\lambda L_2,t)\) have joint image of
+dimension at most two. On the two columns \(j\) of
+[[file:target-incidence.org][the incidence calculation]] choose the same circle input
+\(f\) with \(\lambda(f)=1\) over the field. The resulting
+three-by-two matrix is
+\[
+        \begin{pmatrix}
+            u^3&-uI\\
+            -uI&I(2R+uT)\\
+            0&IG
+        \end{pmatrix}.
+\]
+Only the fixed spherical evaluations are taken, using
+adjoints and the intertwining of the corrected columns.
+The upper minor \(u^2 I D\) is nonzero. The two columns
+therefore span the *image of the three tests*. The identity
+\((I,u^2)M_0=(0,uID)\) for the upper square gives (1)
+on the entire domain.
+
+Return to the integral test. This calculation was over a
+field only to prove an equality of linear functionals.
+Since \(uD\) is a unit the right side takes values in
+\(G\mathcal O\) on integral inputs, including any torsion
+which a map to \(\mathcal O\) kills. No rational projection
+or division by a flag index is applied to an integral
+cycle. The [[file:translated-row.org][vertical argument]] now goes through for all
+the required split translates with the original cost.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2783f-5cad-77f3-a96b-f22d0c06fa71
+:ADDED: [2026-12-14 Mon 22:49]
+:END:
+
+- The two incidence columns suffice for a local reason.
+  The sections of the Fermat fourfold give a connected
+  cube of equations, leaving two parameters. The Lie
+  insertion might appear to add another. The shared
+  surfaces and the final root of the unitary modulus
+  rule it out on the fixed spherical test.
+- The \(u\) in the divisor decomposition is forced by a
+  binary curve and the negative normal degree. This is
+  distinct from the \(p^2\) additive index at a marked
+  neighbouring bullet.
+- Sol checked the divisor and Borel calculations. Terra
+  checked the marked lattice interpretation, the shared
+  surfaces and all three formulas in (7). This alternative
+  retains the clean intersection inputs, the fixed period
+  and its spherical identification. No conclusion about
+  other members of the definite spectrum is required.
