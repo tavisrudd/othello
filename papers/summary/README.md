@@ -16,6 +16,8 @@ We use [**Ergodis**](#research-software-ergodis), our **exact solver and reasoni
 
 <a name="visual-guides"></a>
 
+**[One arithmetic, many languages?](visual_proof/one-arithmetic-many-languages/)** · A visual response to Steven Strogatz · [PDF](visual_proof/one-arithmetic-many-languages/guide.pdf)
+
 [Browse all visual guides](GUIDES.md) · [See the portfolio map](#portfolio-map)
 
 [![Cover. Ten ways to divide six readings into two triples surround a sketch of the skewness density. The same ten splits give the nodes of the Segre cubic.](visual_proof/research-programme/pages/page-1.png)](visual_proof/research-programme/guide.pdf)

@@ -1,6 +1,6 @@
 # Visual guides
 
-*48 visual guides · 41 distinct papers linked · 78 preprints in the portfolio*
+*49 visual guides · 41 distinct papers linked · 78 preprints in the portfolio*
 
 [Back to the portfolio](README.md) · [Abstracts](ABSTRACTS.md) · [Common Threads](THREADS.md)
 
@@ -8,6 +8,7 @@ Each title opens a PDF. The paper links open the corresponding manuscripts.
 
 ## Across the papers
 
+- [One arithmetic, many languages?](visual_proof/one-arithmetic-many-languages/guide.pdf) · A response to Steven Strogatz on primes, geometry and zeros · [Browse the plates](visual_proof/one-arithmetic-many-languages/)
 - [The Hidden Structure of Hard Problems](visual_proof/research-programme/guide.pdf) · From six measurements to the design of an exact solver
 - [Clebsch: Rigidity from Sparse Shadows](visual_proof/clebsch-series/guide.pdf) · Six papers that begin with the points missed by fifteen lines
 
