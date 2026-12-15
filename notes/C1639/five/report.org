@@ -112,7 +112,12 @@ isometry from the special parabolic space onto the full
 generic inertia-fixed space. At r equal to five both
 lattices are unimodular by the boundary argument of
 norm.org, including at the merged negative block where
-\(T+1\) is invertible. The rational isometry maps the
+\(T+1\) is invertible. The
+generic fixed lattice is unimodular by orthogonal direct
+summand splitting. On the special fibre use étale duality
+with the same free boundary invariants and coinvariants,
+as the merged monodromy minus identity is invertible.
+The rational isometry maps the
 special lattice into the generic one, hence onto it by
 unimodularity. This also follows by the same argument
 modulo \(\ell\). This rank comparison answers the possible
@@ -208,7 +213,11 @@ cross-checking. [[file:SHA256SUMS][The manifest]] has byte counts in order
 twist by t over each of the four fields is counted by
 Frobenius orbits with the two finite exclusions 0 and 3.
 Take the negative sum of the symmetric fifth trace and
-subtract one for the split cusp at infinity. The rows
+subtract one for the split cusp at infinity. Its minimal
+cubic is \((x-3)^2(x+6)\), with slopes \(\pm3\). At zero
+twisting by t negates the original transvection. All these
+actions are tame since the twist has order two and the
+remaining additive inertia has order six. The rows
 record degree, field size, smooth count, orbit count,
 exponent and trace. Compare all rows against the
 [[file:../../C1416/bundle/traces_p5_collision.json][prior independently checked bundle]] in addition to

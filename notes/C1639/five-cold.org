@@ -1,0 +1,116 @@
+#+title: C1639 · Astra cold referee report on five/report.org
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-83278659b3f8
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+At the collision over five the author recovers the entire inertia-fixed
+summand, with its Frobenius action and pairing, from a three-puncture
+special fibre. The complementary block has no finite orbit except zero.
+This yields an upper bound of one for the direct arithmetic rank over
+every number field, attained by the previously constructed class.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-8326d55cec2d
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+The main gain is control over every finite local extension in
+characteristic zero by one decomposition group. The calculation also
+detects the norm ideal at every coefficient prime under consideration.
+The restriction on residue degree and ramification in the finite-level
+statement is important. This is a result on the family. It gives no
+upper bound for the Selmer group of an individual elliptic fibre.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-832571294d1a
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+I checked the collision calculation in upper.org and the lattice
+argument in norm.org, taking the existing nonzero divided class and
+isogenies as inputs. The acyclic boundary makes the braid calculation
+a direct sum. The Kummer extension has degree prime to five and
+specialization along a=5 retains its full inertia quotient. The two
+generalized summands split integrally since their eigenvalues differ
+by a unit.
+
+The decisive step is to specialize compact supports before taking the
+parabolic image. The cup form pulls back to one of rank r. The map
+into the inertia-fixed parabolic space has rank at most r, so its
+kernel, contained in the radical, exhausts that radical. This argument
+avoids any assumption about base change for the intermediate extension.
+The trace class is constant, which also fixes the Frobenius sign.
+Unimodularity rules out an index in the resulting lattice isometry.
+
+On the negative block the extreme eigenvalues have product one and
+ratio a power of five with exponent r-1 up to sign. For r=5 the
+kernel eigenvalue therefore has absolute value 25 or 1/25. Even
+ramification cannot produce a finite orbit in characteristic zero.
+
+I replayed bash notes/C1639/five/run.sh --check successfully. The
+Newton coefficients, reflected sign, quadratic trace obstruction and
+normalized derivative agree. The residual parity argument applies
+in rank five, since a residual fixed dimension of at least three
+would force valuation at least two for every four-row minor.
+The derivative has valuation one at 19. Primitivity then gives
+all powers. The two transported classes have independent reductions
+by their opposite deck signs, so the rank comparison gives an
+integral basis. Generic unramifiedness in joint.org applies over
+each number field. This review did not independently recount points
+or reconstruct the original cycle.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-8324734014e9
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+The order makes the comparison proof easy to isolate from the
+numerical input. The distinction between rational and finite-level
+invariants is particularly clear. For standalone reading, give the
+equation or a precise pointer to the variable equation in upper.org
+when introducing S_t.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-8323eb5f17c2
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+No blocking defect found. Retain the explicit dependence on the
+arithmetic purity argument and the primitive class in any condensation.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-8322c7bdd7a7
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+1. At the special fibre make tameness and the split sign transparent.
+   The untwisted cusp at zero is multiplicative and twisting by t
+   negates its transvection. At infinity the rescaled cubic reduces
+   to (x-3)^2(x+6), with nodal tangent slopes ±3 even modulo five.
+   This explains the subtraction of one in the trace formula.
+2. At the integral comparison explicitly recall that the generic
+   fixed summand is unimodular as an orthogonal direct summand.
+   On the special fibre the merged operator minus identity is
+   invertible, so the boundary duality proof goes through with
+   étale duality in place of the compact topological surface.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a54-fe2c-73cd-b64f-83210fae023c
+:ADDED: [2026-12-15 Tue 08:32]
+:END:
+
+Accept the mathematical argument with minor expository revisions.
+The rank comparison handles the potential unramified twist and the
+negative block argument handles extension of constants. The remaining
+suggestions make local inputs easier to verify. This recommendation
+concerns the private result and does not assess publication priority.
