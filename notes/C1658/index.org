@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1658
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested Astra high to reopen the whole tower, identify missed opportunities and use priority judo at any ceiling. Distinct from the local C1014 comparison.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:ID: org:01a27b2d-7914-73ea-b93f-3277db6dbff0
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 12:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
+#+title: C1658 — Revisit the Dickson tower after recent advances and new portfolio results
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b2d-7914-73ea-b93f-3276ac7a4a51
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Revisit the Dickson tower after recent advances and new portfolio results
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b2d-7914-73ea-b93f-3275cf45e038
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Own notes/C1658/ only. Private research. Read C1013 and C1014 as prior evidence.
+Compare the recent advances briefing and current portfolio with the tower.
+Deliver a dated assessment, strongest concrete deduction or obstruction,
+priority boundaries, evidence gaps and a ranked next test. No manuscript edits.
+
+* TODO Revisit the Dickson tower after recent advances and new portfolio results
+:PROPERTIES:
+:ID: org:01a27b2d-7914-73ea-b93f-3274e739b3b7
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Astra high leads the independent revisit. Separate imported results, checked
+deductions, numerical hints and speculative bridges. Try to explain the
+closest precedent as a corollary, or find an independent question if the
+headline is taken. Stop after a bounded assessment and concrete test.
