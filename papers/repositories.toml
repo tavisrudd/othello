@@ -1197,3 +1197,11 @@ release_output_policy = "immutable-source"
 source = "papers/transversal-leakage-cost"
 paper_ids = ["transversal_leakage_cost"]
 disposition = "active"
+
+[[repository]]
+name = "strand-deletion-images"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/strand-deletion-images"
+paper_ids = ["strand_deletion_images"]
+disposition = "active"
