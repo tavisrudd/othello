@@ -1,0 +1,72 @@
+#+title: local-circuit-traversal · review and release
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27777-6b92-77d0-a269-697340d8ea21
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Accept f84c49a1f7c184c363126b462fa188ba485cc347 for a first local release. [[file:brief.org][Brief]].
+Two fresh Astra readers received the assembled baseline 2485ff72d
+without the brief or prior discussion. Both independently recovered the
+question of interference, the role of a one-step probability increment,
+the ground state connectivity audience and the two kinds of attainment.
+After their reports they calibrated against the brief and [[file:../C1600/comparison.org][comparison]].
+Source checks remain the author's separate task. Neither read establishes priority.
+
+* Mathematical report
+:PROPERTIES:
+:ID: org:01a27777-6b92-77d0-a269-69726db53eaa
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+The projection order proves the cumulative estimate directly. The two
+orthogonal rotation planes give exact equality. Applying the bound to
+prefixes and summing in the commuting example improves soundness for
+that construction. The referee blocked only Proposition 2.2. At j=N-1
+the half-angle probability is 1/2, too large for N>2. The referee
+verified the repair algebraically, including N=1. Grow from each end
+for ceil and floor halves, inverting the second circuit. At the common
+state both amplitudes agree including phase. All forward rounds now have
+N-j at least N/2. The claim and gate count stand.
+
+* Literary report
+:PROPERTIES:
+:ID: org:01a27777-6b92-77d0-a269-6971f22c0142
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Publish after light edits. Structure 9, spine 9, clarity 8, elegance 9,
+precision 8, delight 9, rhythm 8, economy 9. Retain the six-string puzzle,
+the no-square-root explanation, gate table and last-bit calculation.
+We named the directional hypothesis, identified the rotations before
+the table and specified net gain in the README. Calibrated reader accepts.
+Keep the convenient 3/4 by projecting onto the orthogonal complement.
+No optimality claim for the soundness dependence.
+
+* Blind comparisons and checks
+:PROPERTIES:
+:ID: org:01a27777-6b92-77d0-a269-697054594933
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Sol (complexity, Y then X) and Terra (adjacent, X then Y) independently
+selected X, the repaired PDF. Both identified Y's error and checked
+both parities in X. Same five pages, pdftotext -layout word counts
+2101 to 2227 including formula tokens. Extra length pays for the join.
+The closing comparison moved to page five. Accept this page turn to keep
+the endpoint estimate with the proof. Inspected all five pages, in
+particular the table and meeting formula. Pinned make update and check
+passed. Checked abstract and metadata agreement, citations, labels,
+links, disclosure and license against surviving-multiple-losses, summary
+counts, export inventory and zero audit findings. No external data,
+computation, Lean claim or separate visual companion.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27777-6b92-77d0-a269-696f8172f778
+:ADDED: [2026-12-14 Mon 19:10]
+:END:
+Why does interference cost no square root? Orthogonality eliminates the
+source before taking the norm, and the remainder contains the old target
+and the outside space orthogonally. Four strings attain every increment.
+Running the two-qubit circuit backwards from the other end removes the
+angle singularity. Sharp two-qubit constant and optimal commuting
+soundness remain open. Neither is needed for the headline.
