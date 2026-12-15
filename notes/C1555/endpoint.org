@@ -1,0 +1,199 @@
+#+title: An endpoint condition on the raising class · sym5-fano-family
+#+date: 2026-12-15
+
+* Why a change is needed
+:PROPERTIES:
+:ID: org:01a27a18-21a8-73cb-941d-1da14e4d9ef4
+:ADDED: [2026-12-15 Tue 07:25]
+:END:
+
+The two old choices \(\operatorname{diag}(a,1)\) in
+[[file:minimal-bypass.org][the family transfer]] and [[file:../C1554/transfer-89.org][the transfer at 89]] meet
+their original tests. They do not implement the
+[[file:../C1554/even-without-transfer.org][detected even comparison]] without an extra step.
+For \(V=E[\ell]\), put \(D_0=\mathrm{Sym}^5 V\det^{-2}\).
+The weights at this diagonal are \(a^j\), \(-2\le j\le3\).
+The fixed and determinant lines are \(j=0,1\), the
+two middle weights. Squaring preserves their positions.
+
+This is a real obstruction to that inference. The natural
+two-dimensional representation \(V\) already satisfies
+\(\chi_{D_0(g)}(V(g))=0\) for every \(g\), by the
+inclusion of the two elliptic eigenvalues in the six
+and Cayley–Hamilton (including double roots). It sees
+both tested lines at that diagonal without seeing
+either extreme. Even the four-dimensional
+\(\mathrm{Sym}^3 V\det^{-1}\) has the same problem.
+These are counterexamples to a residual inference,
+with no assertion of occurrence in cohomology.
+
+* Replace the prescribed elliptic class
+:PROPERTIES:
+:ID: org:01a27a18-21a8-73cb-941d-1da076bd16d5
+:ADDED: [2026-12-15 Tue 07:25]
+:END:
+
+Use a unit \(d\) of the indicated order and prescribe
+\[
+       \operatorname{diag}(d^2,d^3),\qquad
+       a=d^5,\qquad q_*\equiv a\bmod\ell
+\]
+at the auxiliary rational prime \(q_*\). Leave the
+conditions prime to \(\ell\) unchanged. The actual raising
+prime \(p\) will have the same residue \(a\). Write
+\(Q=p^2\). Use any one of the following rows.
+
+| coefficient | d | order of d | a | order of \(Q\) modulo the coefficient |
+|-------------+---+------------+---+----------------------------------------|
+| 29 | 22 | 14 | 13 | 7 |
+| 89 | \(2^9\) | 11 | 2 | 11 |
+| \(\ell\ge67,\ \ell\equiv7\bmod60\) | generator | \(\ell-1\) | \(d^5\) | \((\ell-1)/2\) |
+
+At 29 one has \(22^2=20,\ 22^3=5,\ 22^7=-1\) in
+the residue field. At 89 use \(2^{11}=1\) and \(45=1+4\cdot11\).
+Thus \(d=67\) gives the diagonal \((39,32)\) with
+determinant 2, distinct from the earlier \((2,1)\).
+In the last row \(5\nmid\ell-1\). The determinant
+remains a generator.
+
+Take \(q_*>\ell\) arbitrarily large with good reduction.
+The full residual image has abelianization given by the
+determinant. The auxiliary cyclotomic conditions have
+modulus prime to \(\ell\), so disjointness and Chebotarev
+apply exactly as in the two linked constructions. Over
+the original field use \(q_*\equiv13\bmod924\).
+Over \(\mathbf Q(\sqrt6,\sqrt{-3})\) use
+\(q_*\equiv-1\bmod168\). For 176c2 itself the original
+13 works. Since \(d^2(1+d)\ne0\), the auxiliary trace
+cannot vanish. Hasse implies ordinary reduction at the
+large primes, preserving the three distinct non-self-dual
+pairs in the characteristic-zero principal series test.
+All definite levels and period data are chosen afresh
+after fixing this auxiliary prime.
+
+* All local tests for the new class
+:PROPERTIES:
+:ID: org:01a27a18-21a8-73cb-941d-1d9ff27b506a
+:ADDED: [2026-12-15 Tue 07:25]
+:END:
+
+The unsquared list on \(D_0\) is \(d^i,\ 0\le i\le5\),
+since \(2(5-i)+3i-2\cdot5=i\). Thus the fixed line
+has unsquared sign plus. The square on the elliptic
+module is \(a\operatorname{diag}(d^{-1},d)\). On
+\(D_0\) the squared roots are \(d^{2i}\), and the
+normalized Satake roots are \(d^{5-2i}\).
+In each row the six squares are distinct. The roots
+\(1,Q\) are now the two endpoints. Neither \(-1\)
+nor \(-a\) occurs among the squares. At 29 the first
+excluded exponent is 7 and the second is 12 modulo
+14. At 89 the subgroup has odd order. In the last
+row the half order exceeds ten. In particular the
+normalized pairs are distinct and avoid \(\pm1\).
+Also \(p(p^2-1)\) is a unit and \(Q\) has order
+greater than six.
+
+Keep the original odd data at \(q_*\). In the second
+field the squared odd test may have repeats. Its six
+noncentral roots still avoid the prime field. Use
+instead the separate wild coordinate \(1+2(\zeta-\zeta^{-1})\)
+of [[file:../C1554/transfer-89.org][test 3 at 89]] for simultaneous regularity.
+The other rows use the first-unit coordinate one.
+The order-seven scalar and the seven distinct *wild*
+lines persist, including the odd singleton. These tests
+give the unique tensor pair, the negative exclusions,
+the two generic split factors, and the wild normalizer
+argument of [[file:../C1554/finite-odd.org][the integral affine calculation]].
+
+For the vertex write \(\mu_i\) for the three reciprocal
+sums, \(s=p+p^{-1}\), \(x_i=\mu_i-s\), \(u=p+1\).
+Exactly one \(x_i\) is zero modulo \(\ell\). By
+[[file:../C1554/rank-six-intersections.org][the rank-six calculation]],
+\[
+ I=p^9\prod_i(\mu_i+2),\quad G=-p^9\prod_i x_i,\quad
+ D=G-u(p^{10}-p^8)\sum_j\prod_{i\ne j}x_i.
+\]
+Both \(I,D\) are units since the roots avoid \(-1\)
+and the derivative sum has just one nonzero summand.
+The simplification to \(7p^9\) for \(I\) in the
+29 calculation is unnecessary. The odd ambiguity is
+killed integrally by \(\Phi-1\) since its only eigenvalue
+for \(\Phi\) is \(-p\), by [[file:../C1554/fermat-lift.org][the Hermitian calculation]].
+This removes the earlier need to classify definite
+primitive contributors for the ambiguity.
+
+* A uniform replacement for the component argument
+:PROPERTIES:
+:ID: org:01a27a18-21a8-73cb-941d-1d9e22a11f4d
+:ADDED: [2026-12-15 Tue 07:25]
+:END:
+
+Here are the changes to [[file:../C1554/even-without-transfer.org][the reconstruction]].
+For every prime \(\ell>21\) the same argument rules out a
+section
+\[
+             C_\ell\rtimes C_{(\ell-1)/2}
+\]
+with faithful action on the first factor. Indeed the
+upper unipotents and diagonal elements in the projective
+special linear group give exactly this section if the
+connected preimage misses the residual special linear
+group. Lift the section to a subgroup of \(N(T)/T\)
+for the maximal torus of the connected reductive quotient.
+The normalizer of a Sylow \(\ell\)-subgroup of the inverse
+image of \(C_\ell\) surjects onto the cyclic acting group
+by Sylow conjugacy. As in the linked proof the lift of
+this Sylow group through the torus centralizes it, and
+a nontrivial last commutator would give at least \(\ell\)
+distinct eigenvalues. It is abelian and diagonalizable.
+The bound of six on its simultaneous characters uses only
+\(\binom72<\ell\). The action of the normalizer on the
+quotient \(C_\ell\) thus factors through a subgroup of
+\(S_6\), since the kernel on characters centralizes the
+lift. **Every permutation of six letters has order at most
+six**, by the partitions of six. Its image cannot generate
+a cyclic group of order \((\ell-1)/2>6\). No prime larger
+than six dividing \(\ell-1\) is needed.
+
+Now a primitive diagonal in the connected preimage
+can be powered down to \(\operatorname{diag}(d^{-1},d)\)
+in the same residual basis. The powering map is injective
+on the six weights even at order eleven. Thus either tested
+root forces weight \(5\) or \(-5\) before powering.
+In the [[file:../C1554/extreme-projector.org][two-unipotent proof]] a shift up from
+5 by at most 10 cannot wrap into the allowed weights
+since \(\ell-1>20\). Interpolation has \(\ell-1>5\)
+points. The connected weight, radical and dimension
+arguments are in characteristic zero. For nonsquare
+determinant the two available ratios have orders
+\(\ell-1,\ell+1\). Their subgroups meet in \(\{\pm1\}\)
+and \(-1\) is absent among ratios in six consecutive
+powers of a primitive split root. For square determinant
+one can use a scalar and then a ratio of order
+\((\ell-1)/2\) for simple spectrum. This verifies the
+multiplicity and trace steps. The integral projector
+therefore retains the fixed inertia class in every row.
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a18-21a8-73cb-941d-1d9d0b128332
+:ADDED: [2026-12-15 Tue 07:25]
+:END:
+
+Combine with [[file:../C1554/exact-depth.org][the affine perturbation]] if desired.
+Openness follows from the Lie argument of [[file:minimal-bypass.org][the family proof]]
+and the open determinant. The scalar changes a squared
+root by \(t^2\) and the norm by \(t^4\). Only
+\(a^2\ne1\) is needed for the simple incidence factor.
+For a rational class one can divide by its largest power
+of \(\ell\) in integral cohomology before restriction,
+since the finite condition here is the inverse image
+of the rational one. The multiplier still clears the
+new fixed bad localizations. The original cofinal
+exact-depth calculation then works fibre by fibre.
+
+This change concerns the smaller direct implication for
+a nonzero class defined over \(\mathbf Q\). It does not
+by itself prove vanishing of the entire Selmer space
+over the CM field or the older transfer for every
+\(\ell\ge17\).
