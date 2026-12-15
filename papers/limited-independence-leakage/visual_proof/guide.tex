@@ -1,0 +1,381 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why distance five forces leakage},pdflang={en},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/limited-independence-leakage}{\mono{github.com/tavisrudd/limited-independence-leakage}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\bn}[1]{{\color{blue}#1}}
+\newcommand{\rn}[1]{{\color{red}#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\cost}[3]{
+ \node[anchor=east] at (2.2,#1) {distance $#2$};
+ \foreach \i in {1,...,#3} \fill[blue] (2.5+\i,#1) circle(3pt);
+ \draw[solidline] (3.5,#1+.17)--(3.5,#1+.45)--(4.5,#1+.45)--(4.5,#1+.17);
+ \node at (4,#1+.82) {$v$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / QUANTUM CODES AND LIMITED INDEPENDENCE}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Why distance five\\forces leakage\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the working note\par}
+\vspace{32pt}
+{\sizeat{13}{16}Sharp Product Bounds under Limited Independence\\and a Distance-Five Threshold for Quantum Codes\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\cost{5.1}{4}{3}
+\cost{2.65}{5}{4}
+\cost{.2}{6}{5}
+\foreach \y in {2.65,.2}{
+ \draw[highlight] (5.5,\y+.17)--(5.5,\y+.45)--(6.5,\y+.45)--(6.5,\y+.17);
+ \node[red] at (6,\y+.82) {$v$};}
+\foreach \y/\l in {5.1/v,2.65/{v^2},.2/{v^2}}{
+ \node at (9.9,\y) {\Large $\l$};}
+\node at (9.9,6.32) {error power};
+\node at (5.5,6.32) {uniform sites};
+\end{tikzpicture}
+\gap\raggedright
+\captionline{\argumentlabel{illustration}\enspace A pure code of distance $d$ has uniform marginals on any $d-1$ sites. Pair the dots. Each pair buys one power of the total variance $v$ in a product estimate. The second pair changes what a continuous path of gates can do.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE THRESHOLD}{Can a product of local gates keep every input in the code?}
+{On a pure code of distance at least five, join two exact physical gates that differ by more than a phase. Use only continuous product paths.}
+\begin{panel}
+\sub{Test the original code once}{local argument}
+An isometry $V$ encodes the logical space as a subspace of the physical one. Start with a unit vector $x$ and apply $U=\bigotimes_j U_j$, one unitary per site. How much of $UVx$ remains in the code?
+\begin{fig}
+\fill[blue!6] (1.2,.85) rectangle (10.85,1.42);
+\draw[solidline] (1.2,1.42)--(10.85,1.42);
+\node[below] at (9.7,1.42) {code};
+\draw[secondary,dashed] (7.65,1.42)--(7.65,4.65);
+\draw[secondary] (7.32,1.42)--(7.32,1.75)--(7.65,1.75);
+\draw[highlight,->] (2,1.42)--(7.65,4.65) node[above] {$UVx$};
+\draw[solidline,->,line width=2pt] (2,1.42)--(7.65,1.42);
+\node[blue,below=2pt] at (4.7,1.42) {$VV^*UVx$};
+\node[anchor=west] at (7.89,3.08) {outside the code};
+\end{fig}
+\captionline{\argumentlabel{illustration}\enspace The drawing shows the two orthogonal components, with no prescribed angle. The squared lengths give survival (horizontal) and leakage (vertical).}
+\gap
+Write $A(U)=V^*UV$ for the compression to the code. Since $V$ preserves lengths, survival is $\|A(U)x\|^2$. The best survival over all inputs is
+\[
+ s(U)=\|A(U)\|^2 .
+\]
+An exact gate preserves the code. We test a continuous product path at a single instant, without earlier tests or recovery.
+\end{panel}\hfill
+\begin{panel}
+\sub{A path that almost empties the code}{exact example}
+On the distance-seven code of Proposition~4.2, rotate seven qubits together by $e^{i\theta Z}$, where $Z$ is the Pauli sign gate. The endpoint acts as a logical $Z$ up to phase. The paper gives
+\[
+ A=\cos^7\theta\,I-i\sin^7\theta\,Z .
+\]
+\begin{fig}
+\draw[axis] (1,.9)--(11.35,.9) node[right] {$\theta$};
+\draw[axis] (1,.9)--(1,5.05) node[above] {$s$};
+\draw[secondary,dashed] (1,4.65)--(11,4.65);
+\node[left] at (1,4.65) {$1$};
+\draw[solidline] plot[domain=0:90,samples=101] ({1+\x/9},{.9+3.75*(cos(\x)^14+sin(\x)^14)});
+\foreach \x/\m in {1/0,6/{\pi/4},11/{\pi/2}}\node[below=3pt] at (\x,.9) {$\m$};
+\fill[red] (6,.958594) circle(2.6pt);
+\draw[red,<-] (6,1.13)--(6,2.25) node[above] {$1/64$};
+\end{fig}
+\captionline{The mixed terms cancel in $A^*A$. Every input has survival $\cos^{14}\theta+\sin^{14}\theta$, smallest when the two squared trigonometric functions equal $1/2$.}
+\gap
+Theorem~1.3 forces leakage on every such path from distance five on. For a pure code of distance at least 31, even the best input has survival below $1/100$ at some instant. How can a local condition force this?
+\end{panel}
+\takeaway{It is enough to bound one operator norm. The same instant then works for every input.}
+
+\plate{2}{LIMITED INDEPENDENCE}{Four sites pay for two levels}
+{Two functions can each use two sites and still have an inner product determined by four-site data.}
+\begin{panel}
+\sub{Cover the coordinates you use}{local argument}
+Let $Y_1,\ldots,Y_n$ be complex variables in the unit disk. They are $k$-wise independent if any set of at most $k$ has the product law of its marginals. Compare them with independent copies of those marginals.
+\begin{fig}
+\foreach \i in {1,...,7} \node at (2.0+1.2*\i,5) {$\i$};
+\foreach \y/\l in {4/f,2.83/g,1.27/{\bar f g}}{
+ \node at (1.42,\y) {$\l$};
+ \foreach \i in {1,...,7} \draw[secondary!55] (2.0+1.2*\i,\y) circle(2.5pt);}
+\foreach \i in {1,4}{
+ \fill[blue] (2.0+1.2*\i,4) circle(4pt);
+ \fill[blue] (2.0+1.2*\i,1.27) circle(4pt);}
+\foreach \i in {2,6}{
+ \fill[red] (2.0+1.2*\i-.118,2.712) rectangle ++(.236,.236);
+ \fill[red] (2.0+1.2*\i-.118,1.152) rectangle ++(.236,.236);}
+\draw[secondary,thin] (.8,2.03)--(10.9,2.03);
+\node at (6.2,.39) {four sites in the union};
+\end{fig}
+\captionline{The solid circles mark sites of $f$, the squares those of $g$. An overlap can only reduce the number of sites in $\bar f g$.}
+\gap
+On the independent space, a product of centred factors on $s$ sites and constants elsewhere belongs to level $s$. If $2h\le k$, all inner products through level $h$ agree under the two laws, by linearity. This includes the constants at level zero. The quantity we want to bound is the change in the expected product when we replace the joint law by the independent one.
+\end{panel}\hfill
+\begin{panel}
+\sub{Replace the average by a matrix}{local argument}
+For a pure distance-$d$ code put $k=d-1$. Every encoded unit vector has a maximally mixed marginal on any $k$ or fewer sites. For every operator $B$ there, this means
+\[
+ V^*BV=\frac{\tr B}{\dim(\text{sites of }B)}\,I ,
+\]
+where the denominator is the dimension of the selected tensor factors.
+\gap
+Choose an eigenbasis at each site of $U$. On independent uniform basis indices, a function $f$ defines the diagonal matrix $f_{\rm diag}$. Use the four marked sites on the left.
+\begin{fig}
+\node at (6,4.8) {\large $\langle f_{\rm diag}Vx,\,g_{\rm diag}Vy\rangle$};
+\draw[secondary,->] (6,4.32)--(6,3.68);
+\node at (6,3.12) {\large $\langle x,\, V^*\bn{f_{\rm diag}^*}\rn{g_{\rm diag}}V y\rangle$};
+\draw[secondary,->] (6,2.6)--(6,1.71) node[midway,right=4pt]{trace on four sites};
+\node at (6,1.05) {\large $\E(\bn{\bar f}\,\rn{g})\,\langle x,y\rangle$};
+\end{fig}
+\captionline{For $d\ge5$, the matrix identity applies to every such pair. Keeping $x$ and $y$ distinct is what gives an operator estimate.}
+\end{panel}
+\takeaway{With $k$ trusted sites, the largest level covered by this pairing argument is $h=\lfloor k/2\rfloor$.}
+
+\plate{3}{THE RETURN TRIP}{Why a round trip costs two powers of the standard deviation per level}
+{Write each unit phase as $e^{L_j}$ with $L_j$ imaginary. Evolving the constant $1$ under $L=\sum_jL_j$ for one unit of time gives the product.}
+\begin{panel}
+\sub{Stop just before level two}{local argument}
+On the independent space let $\sigma^2=\sum_j\Var L_j$. A single summand of $L$ changes only one coordinate. The raising operator from level $s-1$ to $s$ has norm at most $\sqrt s\,\sigma$ by Cauchy--Schwarz (§2).
+\begin{fig}
+\foreach \y/\m in {1/0,2.64/1,4.28/2}{
+ \draw[secondary!45,dashed] (1.4,\y)--(11.05,\y);
+ \node[left] at (1.34,\y) {$\m$};}
+\draw[solidline,->] (2,1)--(4,2.64);
+\draw[solidline,->] (4,2.64)--(6,4.28);
+\draw[highlight,dashed,->] (10,1)--(8,2.64);
+\draw[highlight,dashed,->] (8,2.64)--(6,4.28);
+\foreach \x/\y in {2/1,4/2.64,6/4.28,8/2.64,10/1}\fill[ink] (\x,\y) circle(2.3pt);
+\node[above] at (6,4.48) {first omitted level};
+\node[blue] at (2.65,3.15) {forward};
+\node[red] at (9.45,3.15) {adjoint};
+\node at (2,.43) {constants};
+\node at (10,.43) {constants};
+\end{fig}
+\captionline{\argumentlabel{illustration}\enspace The shortest routes to the cut are shown. The proof bounds the full evolution, including all longer routes. Horizontal position records order of steps.}
+\gap
+Expectation projects back to the constants. To compare the two laws, first keep only levels zero and one. Integrating the first raise up to time $t$ gives at most $t\sigma$ on level one. The next raise feeds level two at rate at most $\sqrt2\,t\sigma^2$. From the other end, the integrated cost over time $1-t$ is at most $(1-t)^2\sigma^2/\sqrt2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Multiply the two costs}{local argument}
+The truncated adjoint is orthogonal to the level-two error. Only its remainder contributes. Lemma~2.1 bounds each side of the comparison by
+\[
+ \sigma^4\int_0^1 t(1-t)^2\,dt=\frac{\sigma^4}{12}.
+\]
+\begin{fig}
+\draw[axis] (1.25,.75)--(11,.75) node[right] {$t$};
+\draw[axis] (1.25,.75)--(1.25,4.78);
+\fill[blue!10] (1.25,.75) -- plot[domain=0:1,samples=81] ({1.25+9*\x},{.75+23*\x*(1-\x)^2})--cycle;
+\draw[solidline] plot[domain=0:1,samples=81] ({1.25+9*\x},{.75+23*\x*(1-\x)^2});
+\node[above,blue] at (4.25,4.26) {$t(1-t)^2$};
+\node at (4.3,2.27) {area $1/12$};
+\node[below] at (1.25,.75) {$0$};
+\node[below] at (10.25,.75) {$1$};
+\node[left] at (1.25,3.05) {$0.1$};
+\draw[secondary] (1.14,3.05)--(1.36,3.05);
+\end{fig}
+\captionline{At level two the two errors add to at most $2\sigma^4/12$.}
+\gap
+At level $h$, the two passes each supply $\sigma^h$. The total bound is
+\[
+ 2\,\sigma^{2h}\frac{h!}{(2h)!}.
+\]
+Bounded logarithms with nonpositive real parts work too.
+\end{panel}
+\takeaway{Each additional pair of sites buys one more factor of the variance.}
+
+\plate{4}{SHARPNESS}{Can one extra site improve the power?}
+{Start with independent fair signs. Move some probability while leaving every test on a small set of sites unchanged.}
+\begin{panel}
+\sub{Hide a change from five sites}{exact example}
+For eight signs let $W$ count the plus signs and $x=W-4$. Begin with the binomial law of $W$. Add the following signed changes in units of $1/512$, then sample a sign string uniformly given $W$.
+\begin{fig}
+\draw[secondary] (.63,2.9)--(11.47,2.9);
+\foreach \x/\m in {-4/1,-3/0,-2/-20,-1/64,0/-90,1/64,2/-20,3/0,4/1}{
+ \pgfmathsetmacro{\xx}{6+1.2*\x}
+ \pgfmathsetmacro{\yy}{2.9+.021*\m}
+ \node at (\xx,5.18) {$\x$};
+ \ifnum\m<0
+  \draw[highlight] (\xx,2.9)--(\xx,\yy);
+  \fill[red] (\xx-.077,\yy-.077) rectangle ++(.154,.154);
+  \node[below=3pt,red] at (\xx,\yy) {$\m$};
+ \else
+  \draw[solidline] (\xx,2.9)--(\xx,\yy);
+  \fill[blue] (\xx,\yy) circle(2.35pt);
+  \node[above=3pt,blue] at (\xx,\yy) {$\m$};
+ \fi}
+\end{fig}
+\captionline{The top row is $x$. The changes respect the available masses of $56/512$ at $x=\pm2$ and $140/512$ at zero. Symmetry cancels the odd moments.}
+\[
+ 2(1-20+64)-90=0,\quad
+ 4^2-20\cdot2^2+64=4^4-20\cdot2^4+64=0.
+\]
+A fixed pattern on five sites has conditional probability polynomial of degree at most five in $W$, by sampling without replacement. The five-site marginals therefore stay uniform.
+\end{panel}\hfill
+\begin{panel}
+\sub{Make a product detect the change}{from the paper}
+Set $Y_j=e^{i\theta X_j}$ for signs $X_j$. Since $\sum_j X_j=2x$, the product is $e^{2i\theta x}$. To get a sharp lower bound for small variance the number of sites must be allowed to grow.
+\gap
+In §3 of the working note, interpolation moves binomial mass to an endpoint while preserving moments through degree $2h$. Reflection gives degree $2h+1$. The proof chooses the frequency so the cosine interpolation errors all have the same sign. That prevents cancellation by the compensating masses.
+\gap
+For complex variables in the unit disk, put
+\[
+ v=\sum_j\E|Y_j-\E Y_j|^2,\qquad
+ D=\left|\E\prod_jY_j-\prod_j\E Y_j\right|.
+\]
+Lemma~2.2 writes each disk variable as the average of two exponentials. Each logarithm has variance at most $196\Var Y_j$. Apply the return estimate before averaging to obtain the upper bound.
+\gap
+\sub{The sharp scale}{from the paper}
+For $k\ge2$, $0<v\le k$, $h=\lfloor k/2\rfloor$, Theorem~1.1 gives
+\[
+ \bn{(cv/k)^h}\ \le\ \sup D\ \le\ \bn{(Cv/k)^h}
+\]
+over $k$-wise independent families with total variance $v$, with absolute constants $c,C>0$. Unit phases with $(2h+1)$-wise independence already give the lower bound. Lemma~3.1 encodes the dependent and independent sign laws in a qubit code, making the two product expectations its diagonal compression entries.
+\end{panel}
+\takeaway{Four-wise and five-wise independence both give power two. Power three requires six-wise independence.}
+
+\plate{5}{THE FORCED CROSSING}{How far must an exact gate move from a scalar?}
+{For $U=\bigotimes_j U_j$ write $a_j=\tr(U_j)/q_j$ with local dimension $q_j$. The local eigenvalues have total variance $v=\sum_j(1-|a_j|^2)$.}
+\begin{panel}
+\sub{Watch the linear loss win}{local argument}
+Let $a=\prod_j a_j$. Since $1-x\le e^{-x}$ we have $|a|\le e^{-v/2}$. Choosing arguments of the eigenvalues with $\sigma^2\le\pi^2 v/3$ (§2), Theorem~1.2 gives
+\[
+ \|A(U)-aI\|\le 2\left(\frac{\pi^2v}{3}\right)^h\frac{h!}{(2h)!}.
+\]
+At distance five, $h=2$. Hence $\sqrt{s(U)}\le B_2(v)=e^{-v/2}+\pi^4v^2/54$.
+\begin{fig}
+\draw[axis] (1.75,.8)--(11.12,.8) node[right] {$v$};
+\draw[axis] (1.75,.8)--(1.75,5.03);
+\foreach \y/\m in {.8/{.96},2.6/{.98},4.4/1}{
+ \draw[secondary,dashed] (1.75,\y)--(10.35,\y);
+ \node[left] at (1.75,\y) {$\m$};}
+\draw[solidline] plot[domain=0:1,samples=61] ({1.75+8.6*\x},{.8+90*(exp(-\x/15)+.03206884*\x*\x-.96)});
+\draw[other] (1.75,4.4)--(10.35,1.4818);
+\node[blue] at (4.4,1.76) {$B_2(v)$};
+\node[gold] at (7.1,3.3) {chord};
+\node[below] at (1.75,.8) {$0$};
+\node[below] at (10.35,.8) {$2/15$};
+\fill[red] (10.35,1.4818) circle(2.8pt);
+\end{fig}
+\captionline{The vertical axis starts at $0.96$. Convexity puts the curve below its chord. Section~4 proves $B_2(2/15)<e^{-1/32}<1$.}
+Thus no exact gate can have $0<v\le2/15$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow one continuous number}{local argument}
+For a path $T(t)$ set $U(t)=T(0)^*T(t)$. Exactness of $T(0)$ preserves survival under this change. Each $|a_j|$ is the norm of a normalized partial trace, so $v$ varies continuously from zero to a positive value at the nonscalar endpoint.
+\begin{fig}
+\fill[blue!7] (1.42,1.05) rectangle (10.75,2.78);
+\draw[axis] (1.42,1.05)--(11.3,1.05) node[right] {$t$};
+\draw[axis] (1.42,1.05)--(1.42,5.05) node[left] {$v$};
+\draw[secondary,dashed] (1.42,2.78)--(10.75,2.78);
+\node[left] at (1.42,2.78) {$v_*$};
+\draw[solidline] (1.42,1.05) .. controls (2.6,2.23) and (3.45,1.11) .. (5.25,2.78)
+ .. controls (7.1,4.5) and (8.51,3.16) .. (10.75,4.65);
+\fill[red] (5.25,2.78) circle(3pt) node[above left=4pt] {crossing};
+\fill[blue] (1.42,1.05) circle(2.4pt);
+\fill[blue] (10.75,4.65) circle(2.4pt) node[above left=3pt] {exact endpoint};
+\node at (8.43,1.93) {strict contraction};
+\node[below] at (1.42,1.05) {$0$};
+\node[below] at (10.75,1.05) {$1$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\enspace The exact endpoint has survival one and must lie above the shaded strip. The path shape is schematic.}
+\gap
+For a pure distance-$d$ code with $d\ge5$, set $k=d-1$, $k_e=2\lfloor k/2\rfloor$. The crossing at $v_*=k_e/30$ gives, by Theorem~1.3,
+\[
+ \min_t s(T(t))<e^{-k_e/64}.
+\]
+At $d\ge31$ the minimum is below both $e^{-k_e/7}$ and $1/100$. The logical actions may coincide.
+\end{panel}
+\takeaway{The bound becomes linear at distance four. Can a path really escape?}
+
+\plate{6}{DISTANCE FOUR}{Hide an exact sign change in two residue classes}
+{The construction encodes one logical qubit. A large share of each basis state's probability travels with a single phase.}
+\begin{panel}
+\sub{Match three moments, then stop}{from the paper}
+Choose $M\ge12$ divisible by four and $n=3M+1$. Let $S$ be the sum of $n$ signs. Proposition~4.1 places two laws on the following supports. In each row the ring marks an atom of mass at least $1-b$, where $b=(n+1)/M^2$.
+\begin{fig}
+\foreach \y/\l in {4/{+1},1.47/{-1}}{
+ \node[anchor=east] at (1.82,\y) {$\l$};
+ \draw[secondary] (2.05,\y)--(11.33,\y);}
+\foreach \i in {-1,0,1,2}{
+ \fill[blue] (7.58+1.7*\i,4) circle(3pt);
+ \node[above=6pt] at (7.58+1.7*\i,4) {$\i$};}
+\foreach \i in {-3,-1,0,1}{
+ \fill[red] (7.58+1.7*\i-.086,1.384) rectangle ++(.172,.172);
+ \node[below=6pt] at (7.58+1.7*\i,1.47) {$\i$};}
+\foreach \y in {4,1.47}\draw[ink] (7.58,\y) circle(6pt);
+\node at (4.21,4.8) {$S=1+jM$};
+\node at (9.56,.36) {$S=-1+jM$};
+\node[secondary] at (4.47,2.81) {ticks give $j$};
+\end{fig}
+\captionline{The rows show allowed values of $j$, with no mass scale. Both laws have moments $\E S=0$, $\E S^2=n$, $\E S^3=0$, and different fourth moments.}
+\gap
+Sampling uniformly given the sum gives three-wise uniform signs. Lemma~3.1 attaches encoded records to the strings so the two laws form the logical basis of a three-uniform code. Since $S^4$ distinguishes them and each term uses at most four sites, its distance is exactly four.
+\end{panel}\hfill
+\begin{panel}
+\sub{Turn all data qubits together}{local argument}
+Now $S=\sum_{j=1}^n Z_j$ on the data qubits. Apply $e^{i\theta S}$, fixing the record qubits. The two diagonal entries of the compression are the averages of $e^{i\theta S}$ in the two laws. The off-diagonal entries vanish by orthogonality of the records.
+\begin{fig}
+\foreach \x in {3.1,9.1}{
+ \draw[secondary] (\x,2.77) circle(1.76);
+ \draw[secondary!60] (\x-1.92,2.77)--(\x+1.92,2.77);}
+\draw[solidline,->] (3.1,2.77)--(4.55,3.77);
+\draw[highlight,dashed,->] (3.1,2.77)--(4.55,1.77);
+\node[right=5pt,blue] at (4.55,3.77) {$e^{i\theta}$};
+\node[right=5pt,red] at (4.55,1.77) {$e^{-i\theta}$};
+\draw[solidline,->] (9.1,2.77)--(9.1,4.53) node[above] {$i$};
+\draw[highlight,dashed,->] (9.1,2.77)--(9.1,1.01) node[below] {$-i$};
+\node at (3.1,.4) {dominant phases};
+\node at (9.1,.19) {$\theta=\pi/2$};
+\end{fig}
+\captionline{Left, follow the two ringed atoms. Right, every atom in a row has the same endpoint phase since $e^{i\pi M/2}=1$.}
+\gap
+At every time each average has modulus at least $(1-b)-b=1-2b$ by the triangle inequality. Every input therefore has survival at least $(1-2b)^2$, tending uniformly to one as $M$ grows. The endpoint acts as $iZ$.
+\end{panel}
+\takeaway{At distance four a full logical sign change can cost arbitrarily little leakage. Distance five rules that out.}
+\end{document}
