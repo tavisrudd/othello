@@ -625,3 +625,9 @@ id = "limited_independence_leakage"
 dir = "papers/limited-independence-leakage"
 main = "main.tex"
 lane = "ame-lu"
+
+[[paper]]
+id = "css_local_equivalence"
+dir = "papers/css-local-equivalence"
+main = "main.tex"
+lane = "ame-lu"
