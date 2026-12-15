@@ -1,0 +1,978 @@
+{
+  "claims": {
+    "lem:marking-swap": {
+      "objects": "The marked cubic pencil on the sum-zero hyperplane, with s = (t+6)/t.",
+      "hypotheses": "The six-coordinate permutation is induced by an element of PGL₂(F₅) outside PSL₂(F₅).",
+      "conclusion": "The permutation identifies X_s with X_{−s}.",
+      "cautions": "The two orbits of triples are interchanged. This concerns the cubic, without identifying the edge maps.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "lem:models": {
+      "objects": "The models E_z and R_{729/z}, the fixed curve E and the maps κ₀ and κ_w.",
+      "hypotheses": "Use the rational-function models where defined, with z = −11 and w = −729/11 for the two rational isomorphisms.",
+      "conclusion": "κ₀ identifies E_{−11} with E. The reciprocal equation scales the linear and constant coefficients by δ² and δ³, where δ = 9(5z−729)/(z²(z−5)). At −11, δ = (−21/11)² and κ_w identifies R_w with E_z.",
+      "cautions": "The sign c = −21/11 fixes the y-coordinate of the transport. The general twist identity alone gives no rational choice of square root.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": [
+        "arith-models"
+      ]
+    },
+    "def:edge-maps": {
+      "objects": "The Fano surface S_s and elliptic quotient ρ of the incidence curve D.",
+      "hypotheses": "Work on the smooth member with the incidence pair defined on a dense open and with nonsingular quotient R_z.",
+      "conclusion": "Extend the sum of the two quotient points to f₄₅ and put fᵢⱼ = f₄₅ ∘ g⁻¹ for g carrying (4,5) to (i,j).",
+      "cautions": "The ordering of the labels and the quotient sign matter. The stabilizer of the ordered pair must preserve the sum.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [
+        "arith-fano-scheme"
+      ],
+      "evidence": []
+    },
+    "prop:edge-maps": {
+      "objects": "The A₅ action, edge maps and the multiplicity space U_ℓ of W in H¹ of S_s.",
+      "hypotheses": "Characteristic zero, smooth X_s and nonsingular D and R_z. For the cohomological conclusions require nonconstant f₄₅.",
+      "conclusion": "The maps are equivariant and antisymmetric. Pullback has the form (eᵢ−eⱼ) ⊗ υ with υ an isomorphism. Triangle sums are constant two-torsion and the five edges to label 5 induce an Albanese isogeny.",
+      "cautions": "The isomorphism on cohomology uses rational ℓ-adic coefficients. The triangle constants need not vanish as points.",
+      "uses": [
+        "def:edge-maps"
+      ],
+      "proof_uses": [
+        "def:edge-maps"
+      ],
+      "imports": [
+        "arith-fano-scheme",
+        "arith-pencil"
+      ],
+      "evidence": []
+    },
+    "def:projector": {
+      "objects": "The degree-one correspondence π₁ and permutations of the factors of R⁵.",
+      "hypotheses": "Use the origin of the elliptic curve R and coefficients in ℤ[1/120].",
+      "conclusion": "Π is the signed permutation average after π₁ on every factor.",
+      "cautions": "The signs are those of the permutations before passage to graded cohomology.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:sym5-projector": {
+      "objects": "The correspondence Π on R⁵ and its action on geometric and continuous étale cohomology.",
+      "hypotheses": "The prime ℓ is at least seven and differs from the field characteristic. Cycles have codimension three and coefficients in ℤ localized at ℓ.",
+      "conclusion": "Π is self-transpose and idempotent, kills geometric degrees other than five and selects Sym⁵T_ℓ(R)(−2) in H⁵(3), with inversion acting by −1. A projected cycle is homologically trivial and has continuous class in H¹ of this lattice.",
+      "cautions": "Odd cohomological degree cancels the alternating sign. The H¹ identification uses continuous cohomology and the projected Hochschild–Serre sequence.",
+      "uses": [
+        "def:projector"
+      ],
+      "proof_uses": [
+        "def:projector"
+      ],
+      "imports": [
+        "arith-jannsen-class",
+        "arith-jannsen-hs"
+      ],
+      "evidence": []
+    },
+    "def:fano-cycle": {
+      "objects": "The base-line translation f♭ of the five edge maps and the fundamental cycle of S_s.",
+      "hypotheses": "The member satisfies the smoothness and field conditions for the edge maps.",
+      "conclusion": "Z_s is the Π-projection of the pushforward by f♭ minus its image under inversion, of codimension three on R_z⁵ over ℤ[1/120].",
+      "cautions": "The subtraction occurs before taking the class. Translation by the base-line value fixes the normalization.",
+      "uses": [
+        "def:edge-maps",
+        "prop:edge-maps",
+        "def:projector"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "def:cycles-AB": {
+      "objects": "The roots of z = −11 and w = −729/11 in ℚ(√−11) and their four Fano cycles.",
+      "hypotheses": "Use the two conjugate markings of each root curve, with good reductions at 23 and the given rational maps to E.",
+      "conclusion": "Average the conjugates first. A is pushed forward by the fifth power of κ₀ ∘ φ_z, B by the fifth power of κ₀ ∘ κ_w.",
+      "cautions": "The two maps have different degrees. Half-traces and the projector use coefficients in ℤ localized at seven.",
+      "uses": [
+        "def:fano-cycle",
+        "lem:models",
+        "lem:smoothness"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:reciprocal-pair": {
+      "objects": "A and B on E⁵ over ℚ and the lattice T = Sym⁵T₇(E)(−2).",
+      "hypotheses": "Use the two specified pushforwards of conjugate half-traces.",
+      "conclusion": "Both cycles are homologically trivial and fixed by Π as cycle classes. Their Abel–Jacobi classes belong to H¹(ℚ,T). The only denominators come from 5! and two.",
+      "cautions": "These operations are integral at seven. Local Selmer membership requires a separate argument.",
+      "uses": [
+        "def:cycles-AB"
+      ],
+      "proof_uses": [
+        "def:cycles-AB",
+        "prop:sym5-projector"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "def:graph-functional": {
+      "objects": "An elliptic curve R over F_p and a codimension-three cycle on R⁵ with coefficients in ℤ localized at seven.",
+      "hypotheses": "Exclude 2,3,5,7,11. Require p ≠ 1 modulo seven and exactly one factor of seven in the group order.",
+      "conclusion": "Intersect with the graphs of p-power Frobenius on factor pairs (1,2) and (3,4), push to factor five and sum the points in R(F_p)[7] to define λ_p.",
+      "cautions": "Each graph is ordered (P,F(P)). The definition on cycles does not by itself factor through cohomology.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "thm:graph-functional": {
+      "objects": "The global lattice Sym⁵T₇(E′)(−2), graph contraction λ_p and twisted fixed-line sums on the reduced Fano surface.",
+      "hypotheses": "At an allowed prime require good eligible reduction and Π-fixed cycles with seven-integral coefficients. Transport uses eligible curves and an isogeny of degree prime to seven. Evaluation needs an integral marking with residue field F_p, smooth cubic, nonsingular D and eligible nonsingular root curve, and a solution of the stated linear system on ℒ.",
+      "conclusion": "Λ_p factors through reduction of global H¹ modulo seven and agrees on classes with λ_p of the reduced cycles. Transport multiplies the image by the squared degree. The logarithm for a Fano cycle is eight times the κ-weighted sum of the b_{g,i}.",
+      "cautions": "The detector solution is a hypothesis. The fixed lines use hF, and the incidence check for the specialized edge formulas covers the twelve tabulated markings. General specialization of the maps uses the Néron extension.",
+      "uses": [
+        "def:graph-functional",
+        "def:fano-cycle",
+        "prop:edge-maps",
+        "prop:sym5-projector",
+        "lem:fano-cohomology",
+        "lem:arithmetic-diagonal",
+        "prop:local-conditions",
+        "lem:smoothness"
+      ],
+      "proof_uses": [],
+      "imports": [
+        "arith-fano-relative",
+        "arith-neron",
+        "arith-specialization"
+      ],
+      "evidence": []
+    },
+    "lem:calibration": {
+      "objects": "The intersection of the pullbacks of the origin under f₄₅ and f₂₃ on S_s.",
+      "hypotheses": "Characteristic zero, smooth cubic and nonsingular D and R_z.",
+      "conclusion": "The intersection degree is 16. In particular f₄₅ is nonconstant.",
+      "cautions": "The certificate evaluates two lines at s = 3. The degree calculation and constancy over the connected open parameter space are separate geometric arguments.",
+      "uses": [
+        "def:edge-maps"
+      ],
+      "proof_uses": [
+        "prop:edge-maps"
+      ],
+      "imports": [
+        "arith-fano-relative",
+        "arith-neron",
+        "arith-intersection"
+      ],
+      "evidence": [
+        "arith-calibration"
+      ]
+    },
+    "lem:fano-cohomology": {
+      "objects": "The pullbacks xᵢ,yᵢ of the normalized Frobenius eigenbasis, and the form I₀ on exterior squares.",
+      "hypotheses": "Use the smooth specialization of the marked member and eligible reduction, with F₇ coefficients and the normalized integral of x∪y equal to one.",
+      "conclusion": "The ten pullbacks form a basis of geometric H¹. Cup product identifies its exterior square with H². Fourfold integrals equal 4I₀ and I₀ is nondegenerate.",
+      "cautions": "The scale comes from 16 = 4γ². The integral index two disappears at seven, and the comparison uses smooth proper base change.",
+      "uses": [
+        "def:edge-maps"
+      ],
+      "proof_uses": [
+        "prop:edge-maps",
+        "lem:calibration"
+      ],
+      "imports": [
+        "arith-fano-class",
+        "arith-homology",
+        "arith-cup-index"
+      ],
+      "evidence": []
+    },
+    "lem:arithmetic-diagonal": {
+      "objects": "The diagonal on S × S projected by 1 × c and the tensor δ′ formed from the inverse cup matrix.",
+      "hypotheses": "Use the arithmetic lifts of xᵢ,yᵢ, the idempotent c and Gram matrix 4I₀ over F₇ in the eligible reduction setting.",
+      "conclusion": "The projected diagonal δ equals δ′ in H⁴(S × S,F₇(2)) over the finite field.",
+      "cautions": "Geometric equality alone leaves a Hochschild–Serre ambiguity. The idempotent and diagonal A₅ invariants remove it.",
+      "uses": [
+        "lem:fano-cohomology"
+      ],
+      "proof_uses": [
+        "lem:fano-cohomology"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "lem:smoothness": {
+      "objects": "The two signs of the z and w markings at 23, 97 and 653.",
+      "hypotheses": "Use the respective root pairs ±9 and ±3, ±38 and ±39, ±51 and ±231.",
+      "conclusion": "Each reduced cubic is smooth, its D and root curve are nonsingular and the incidence formula is defined on a nonempty open where it agrees with chord evaluation.",
+      "cautions": "The check concerns only the listed markings. The K1 chord comparison at 653 runs for one sign per source.",
+      "uses": [
+        "def:edge-maps"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": [
+        "arith-incidence",
+        "arith-marked"
+      ]
+    },
+    "lem:detector": {
+      "objects": "The linear forms on ℒ and five raw logarithms for the four specified nonidentity conjugacy classes of A₅.",
+      "hypotheses": "Use the fixed-line setting and the class representatives in the stated order, with p congruent to two or six modulo seven.",
+      "conclusion": "The target is in the span of dimension two or three respectively. The centralizer shapes reduce the logarithm to eight times the pairing with (5,5,2,0,1) or (0,2,2,5,3). For residue two the relation (1,3,3,3,0) annihilates the raw vector and accounts for the row ambiguity.",
+      "cautions": "The identity contributes zero. Checking the relation on specific inputs does not establish the span or the relation for all members.",
+      "uses": [
+        "thm:graph-functional"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": [
+        "arith-detector",
+        "arith-marked",
+        "arith-incidence"
+      ]
+    },
+    "prop:independence": {
+      "objects": "The values of Λ_p on the two specified classes in source order A,B at 23, 97 and 653.",
+      "hypotheses": "Use the first affine generators of order seven in lexicographic order, respectively (0,6), (10,15), (42,103).",
+      "conclusion": "The pairs are (O,(0,6)), ((60,2),O), ((262,644),(262,9)). Their logarithms are (0,1), (3,0), (5,2) and their pairwise minors in that order are 4,2,6 modulo seven.",
+      "cautions": "The two markings are averaged on each root curve. Transport multiplies by 9μ for z and μ for w. A nonzero minor alone does not fix any multiplier or generator.",
+      "uses": [
+        "def:cycles-AB",
+        "thm:graph-functional"
+      ],
+      "proof_uses": [
+        "prop:reciprocal-pair",
+        "thm:graph-functional",
+        "lem:smoothness",
+        "lem:detector",
+        "lem:models"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-incidence",
+        "arith-marked",
+        "arith-transport"
+      ]
+    },
+    "cor:independence": {
+      "objects": "The reductions of cl(A) and cl(B) in H¹(ℚ,T) ⊗ F₇.",
+      "hypotheses": "Use two graph evaluations with an invertible minor on the classes.",
+      "conclusion": "The two reduced classes are linearly independent.",
+      "cautions": "This proves a lower bound. A basis in the integral Selmer lattice also needs membership and the upper bound.",
+      "uses": [
+        "prop:reciprocal-pair"
+      ],
+      "proof_uses": [
+        "thm:graph-functional",
+        "prop:independence"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:local-conditions": {
+      "objects": "Local H¹ of the twisted fifth symmetric power, its integral lattice, ordinary filtration and reduction.",
+      "hypotheses": "Away from seven use any elliptic curve over ℚ, with good reduction for integral unramifiedness. The remaining statements use the fixed E and T.",
+      "conclusion": "Away from seven rational H¹ vanishes and at good primes integral classes are unramified, giving the global restriction to Σ. At seven the finite part is three-dimensional and comes injectively from V⁺, with integral lifts from T⁺. At two residual H¹ vanishes. At eleven integral H¹ is unramified cyclic of order seven.",
+      "cautions": "Rational vanishing away from seven does not imply integral vanishing. The ordinary comparison at seven uses the graded characters of this curve.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [
+        "arith-bk-dimension",
+        "arith-dainobu"
+      ],
+      "evidence": []
+    },
+    "cor:cycles-in-selmer": {
+      "objects": "The two seven-adic cycle classes in H¹(ℚ,T).",
+      "hypotheses": "The projected cycles are homologically trivial and E has good reduction at seven.",
+      "conclusion": "Both cl(A) and cl(B) lie in Sel(T).",
+      "cautions": "At seven the finite condition is checked after rationalizing on the smooth projective model, then applying the crystalline projector. Sel(T) is the inverse image of that condition.",
+      "uses": [
+        "prop:reciprocal-pair"
+      ],
+      "proof_uses": [
+        "prop:local-conditions",
+        "prop:reciprocal-pair",
+        "prop:sym5-projector"
+      ],
+      "imports": [
+        "arith-cycle-finite"
+      ],
+      "evidence": []
+    },
+    "lem:torsion-free": {
+      "objects": "Global H¹ of T and its integral Selmer submodule.",
+      "hypotheses": "Use finite ramification and absence of invariants in T/7T for the fixed curve.",
+      "conclusion": "Global H¹ is finite free over ℤ₇. Sel(T) is saturated, free of rank dim H¹_f(ℚ,V), and the maps of its reduction into reduced global H¹ and onward to H¹(ℚ,T/7T) are injective.",
+      "cautions": "The last injection need not be surjective. The proof also cites the full image calculation as an alternative source of −1.",
+      "uses": [
+        "prop:image"
+      ],
+      "proof_uses": [
+        "prop:local-conditions"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:image": {
+      "objects": "The Galois representation on the seven-torsion of E.",
+      "hypotheses": "Frobenius at three has irreducible characteristic polynomial modulo seven. Inertia at eleven supplies a transvection and the determinant is cyclotomic.",
+      "conclusion": "The image equals GL₂(F₇).",
+      "cautions": "The transvection argument uses two different axes over the prime field.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:induced": {
+      "objects": "The twisted space ℐ of degree-five homogeneous functions on nonzero E[7], evaluation and the vector moment m.",
+      "hypotheses": "Use the Weil pairing for evaluation and twist the function action by ε³.",
+      "conclusion": "The sequence from T/7T through ℐ to E[7] ⊗ ε³ is exact, with injective evaluation and surjective moment f ↦ ∑ f(v)v.",
+      "cautions": "The sum runs over all nonzero vectors. Evaluating at a line generator gives the inducing character χ = η ε³.",
+      "uses": [
+        "prop:image"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "cor:kummer": {
+      "objects": "The octic line field K, cyclic sextic extension M/K and θ = ε/χ.",
+      "hypotheses": "Use the induced representation and irreducible moment target. The extension M/K has degree prime to seven.",
+      "conclusion": "Evaluation embeds H¹(ℚ,T/7T) in the θ-part of Mˣ/Mˣ⁷ via Shapiro and Kummer. Its image is the kernel of the induced moment map.",
+      "cautions": "The twist μ₇ ⊗ θ⁻¹ yields the θ-eigenspace. Vanishing of one local moment is weaker than this global condition.",
+      "uses": [
+        "prop:induced"
+      ],
+      "proof_uses": [
+        "prop:induced",
+        "prop:image"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:kummer-space": {
+      "objects": "The θ-part 𝒦₀ with all valuations divisible by seven, its unit subspace 𝒦ᵤ and the class group of M.",
+      "hypotheses": "Use the specified local conditions, the line field and θ-eigenspace of the degree-48 field M.",
+      "conclusion": "The reduced Selmer image lies in 𝒦₀. Its ambient space 𝒦₀ is an extension of Cl(M)[7]^(θ) by the four-dimensional 𝒦ᵤ.",
+      "cautions": "Valuations over seven vanish modulo seven by the decomposition-group action. The exact sequence alone does not rule out a class-group contribution.",
+      "uses": [
+        "cor:kummer"
+      ],
+      "proof_uses": [
+        "lem:torsion-free",
+        "cor:kummer",
+        "prop:local-conditions",
+        "prop:image"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-fields"
+      ]
+    },
+    "lem:ordinary": {
+      "objects": "The component loc₇ of the Kummer description at the place corresponding to E[7]⁰.",
+      "hypotheses": "Take the reduction of an integral Selmer class, whose restriction at seven lifts from T⁺.",
+      "conclusion": "The functional loc₇ vanishes on the reduced Selmer image.",
+      "cautions": "Evaluation at a generator of the connected line kills the first filtration step. The choice of scalar coordinate on the local line does not change the kernel.",
+      "uses": [
+        "cor:kummer"
+      ],
+      "proof_uses": [
+        "prop:local-conditions",
+        "prop:induced",
+        "cor:kummer"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "prop:unit-kernel": {
+      "objects": "The four relative units u₁,…,u₄, loc₇ and the moment at 65731 in the specified torsion basis.",
+      "hypotheses": "Use θ(σ) = 5 and the given marked places and local coordinates. The representatives used to evaluate the forms are the negatives of the projected classes.",
+      "conclusion": "The units have norm one to both intermediate fields and their projections form a basis of 𝒦ᵤ. The two nonzero rows (0,2,4,4) and (4,4,1,4) are independent with kernel basis (1,0,6,1), (0,1,3,0). The first moment coordinate vanishes.",
+      "cautions": "The sign in both rows is essential for values but cancels from the kernel. Row reduction alone cannot verify the units, their projections or the local evaluations.",
+      "uses": [
+        "prop:kummer-space",
+        "cor:kummer"
+      ],
+      "proof_uses": [
+        "prop:kummer-space"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-fields",
+        "arith-units"
+      ]
+    },
+    "cor:two-plus-delta": {
+      "objects": "The common kernel of loc₇ and mom₂ on 𝒦₀ and δ = dim Cl(M)[7]^(θ).",
+      "hypotheses": "The two functionals are jointly surjective on 𝒦ᵤ and vanish on the reduced Selmer image.",
+      "conclusion": "The common kernel has dimension 2 + δ and contains that image. Thus rank Sel(T) ≤ 2 + δ.",
+      "cautions": "Control of the unit kernel alone leaves δ undetermined.",
+      "uses": [
+        "prop:kummer-space",
+        "prop:unit-kernel"
+      ],
+      "proof_uses": [
+        "prop:unit-kernel",
+        "prop:kummer-space",
+        "lem:ordinary",
+        "cor:kummer",
+        "lem:torsion-free"
+      ],
+      "imports": [],
+      "evidence": []
+    },
+    "lem:index-prime": {
+      "objects": "The relative units 𝒞 of M and subgroup 𝒢 generated by uⱼ and σuⱼ.",
+      "hypotheses": "Use the norm-one units in both faithful character components, with σ fixed by θ(σ) = 5.",
+      "conclusion": "The index [𝒞:𝒢] is finite and prime to seven.",
+      "cautions": "Both θ and θ⁻¹ are required. For the inverse projection the change of weights gives determinant four modulo seven.",
+      "uses": [
+        "prop:unit-kernel"
+      ],
+      "proof_uses": [
+        "prop:unit-kernel",
+        "prop:kummer-space"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-units"
+      ]
+    },
+    "lem:integrality": {
+      "objects": "The relative class number h_rel = h_M h_K/(h_{M₂}h_{M₃}) and the subfield and relative unit index d_Υ.",
+      "hypotheses": "Use the cyclic degree-six extension M/K with the indicated unit ranks and norm kernels.",
+      "conclusion": "N = 12⁴ h_rel/d_Υ is a positive integer. The possible prime divisors of d_Υ are two and three. The seven-adic valuation of N is the sum of the lengths of the θ and θ⁻¹ parts of the seven-primary class group.",
+      "cautions": "Splitting the group ring by cyclotomic factors away from six does not treat two and three. Their denominators are controlled separately by the factor 12⁴.",
+      "uses": [
+        "prop:image"
+      ],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": [
+        "arith-fields"
+      ]
+    },
+    "prop:class-number": {
+      "objects": "The primitive faithful character ψ = ι ∘ θ⁻¹, the logarithmic matrix Ω of the four units and q_ψ = 2¹⁶·7⁹·11⁶.",
+      "hypotheses": "Use arithmetic Frobenius, ι(3) = exp(πi/3), the specified field signatures and regulator weights and the finite index of 𝒢 in 𝒞.",
+      "conclusion": "The squared modulus of L_K(1,ψ) equals (4π)⁸ |det Ω|² N divided by q_ψ [𝒞:𝒢].",
+      "cautions": "Complex places carry weight two. The exact regulator factor 256·12⁴ and the ball enclosure of |det Ω|² play distinct roles.",
+      "uses": [
+        "prop:unit-kernel",
+        "lem:integrality"
+      ],
+      "proof_uses": [
+        "lem:integrality",
+        "lem:index-prime",
+        "prop:unit-kernel"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-fields",
+        "arith-regulator",
+        "arith-character"
+      ]
+    },
+    "lem:overgroup": {
+      "objects": "The rank-eight relative unit lattice 𝒞 and the subgroup 𝒢 generated by four units and their σ-images.",
+      "hypotheses": "Use the eight displayed unit witnesses and the expressions of the old generators in them.",
+      "conclusion": "They generate an intermediate subgroup 𝒢′ with [𝒢′:𝒢] = 290709 = 81·3589.",
+      "cautions": "This determines the enlargement factor, leaving [𝒞:𝒢′] to be bounded. No conditional estimates of prime sums are used.",
+      "uses": [
+        "prop:unit-kernel"
+      ],
+      "proof_uses": [
+        "lem:index-prime",
+        "prop:unit-kernel"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-overgroup"
+      ]
+    },
+    "lem:directed-fp": {
+      "objects": "A rational positive definite quadratic form in triangular coordinates and the descending integer enumeration.",
+      "hypotheses": "Use R > 0, inverse-Gram coordinate bounds Lᵢ, integer scales S,V ≥ 1, rounded slopes with error at most 1/2, δᵢ ≥ (∑_{j>i} Lⱼ)/2 and positive integer weights d′ᵢ ≤ Vdᵢ.",
+      "conclusion": "Every integer vector with Q(y) ≤ R lies in the box and satisfies every partial cost inequality ∑_{j≥i} κⱼ(y) ≤ RVS². Thus the pruned recursion reaches every such vector.",
+      "cautions": "The rounded cost is a lower bound. Candidates can survive outside the ellipsoid. The lemma does not certify implementation arithmetic or overflow checks.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [],
+      "evidence": []
+    },
+    "lem:packing": {
+      "objects": "The index of the eight-generator subgroup 𝒢′ in the relative units 𝒞.",
+      "hypotheses": "Use the degree-48 integral model, directed enumeration at trace threshold 707 and the relative logarithmic covolume.",
+      "conclusion": "The index [𝒞:𝒢′] is at most 22,776,299.",
+      "cautions": "Two modular norm tests are necessary filters. The certificate reconstructs the survivors ±1, and the volume argument uses the eight-dimensional logarithmic body.",
+      "uses": [
+        "lem:overgroup"
+      ],
+      "proof_uses": [
+        "lem:directed-fp",
+        "lem:overgroup",
+        "prop:class-number"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-packing",
+        "arith-regulator"
+      ]
+    },
+    "lem:trapezoid": {
+      "objects": "Vertical contour integration at x₀, mesh h and strip half-width a.",
+      "hypotheses": "Take h,a > 0. Require holomorphy on a neighbourhood of the closed strip, uniform decay at both ends and finite normalized boundary integrals J₊ and J₋.",
+      "conclusion": "The absolute error of the infinite trapezoidal sum is bounded by (J₊ + J₋)/(exp(2πa/h) − 1).",
+      "cautions": "The two boundary norms are kept separate. The estimate excludes truncation of the infinite sum.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [
+        "arith-trapezoid"
+      ],
+      "evidence": []
+    },
+    "lem:prime-tail": {
+      "objects": "The sum of p^(−s) over rational primes strictly above X.",
+      "hypotheses": "X ≥ 60184 and real s > 1.",
+      "conclusion": "The upper bound is X^(1−s) times the difference s/((s−1)(log X−1.1)) − 1/(log X−1). At X = 4·10⁸ and s = 7 it is below 2.2446·10⁻⁵⁴.",
+      "cautions": "Partial summation uses the lower estimate for π(X) at the subtracted endpoint and the upper estimate inside the integral.",
+      "uses": [],
+      "proof_uses": [],
+      "imports": [
+        "arith-prime-count"
+      ],
+      "evidence": [
+        "arith-character"
+      ]
+    },
+    "prop:hecke-value": {
+      "objects": "The squared modulus of the octic Hecke value L_K(1,ψ).",
+      "hypotheses": "Use the primitive order-six character with arithmetic Frobenius, conductor norm 200704 and opposite parities at the real places.",
+      "conclusion": "The squared modulus lies strictly between 0.859331516026 and 0.859331530319.",
+      "cautions": "The enclosure combines Euler-product tails, contour quadrature, finite-product evaluation and ball rounding. A separate numerical approximation cannot certify these error bounds.",
+      "uses": [
+        "prop:image"
+      ],
+      "proof_uses": [
+        "lem:trapezoid",
+        "lem:prime-tail"
+      ],
+      "imports": [
+        "arith-hecke-fe",
+        "arith-hecke-growth"
+      ],
+      "evidence": [
+        "arith-character",
+        "arith-hecke"
+      ]
+    },
+    "cor:delta-zero": {
+      "objects": "The integer N, the index [𝒞:𝒢′] and the faithful class-group components.",
+      "hypotheses": "Use the identity ℋ/H₀ = N/[𝒞:𝒢′], the certified enclosures and the denominator bound 22,776,299.",
+      "conclusion": "N equals [𝒞:𝒢′], is prime to seven and both θ and θ⁻¹ components of Cl(M)[7] vanish.",
+      "cautions": "The rational separation argument assumes the class-number identity, integrality and index bound. Primality to seven additionally uses [𝒞:𝒢].",
+      "uses": [
+        "lem:integrality",
+        "lem:overgroup"
+      ],
+      "proof_uses": [
+        "prop:hecke-value",
+        "prop:class-number",
+        "lem:overgroup",
+        "lem:packing",
+        "lem:index-prime",
+        "lem:integrality"
+      ],
+      "imports": [],
+      "evidence": [
+        "arith-packing",
+        "arith-regulator"
+      ]
+    },
+    "thm:upper-bound": {
+      "objects": "The integral Selmer lattice of T, its residual image in 𝒦 and the rational finite cohomology of V.",
+      "hypotheses": "Use the Kummer injection, the two necessary equations and vanishing of the θ-part of Cl(M)[7].",
+      "conclusion": "The reduced Selmer image lies in the two-dimensional unit kernel of loc₇ and mom₂. The rational Selmer dimension equals the integral rank and is at most two.",
+      "cautions": "The argument uses the unconditional index and Hecke bounds. Equality requires the separate lower bound from the cycle classes.",
+      "uses": [
+        "cor:kummer",
+        "prop:unit-kernel"
+      ],
+      "proof_uses": [
+        "cor:two-plus-delta",
+        "cor:delta-zero",
+        "lem:torsion-free"
+      ],
+      "imports": [],
+      "evidence": []
+    }
+  },
+  "sources": {
+    "arith-fano-scheme": {
+      "citation": "AltmanKleiman",
+      "pinpoint": "(1.4), (1.12), (1.16)(i)",
+      "used": "Smoothness, projectivity and geometric connectedness of the surface of lines.",
+      "conventions": [
+        {
+          "aspect": "variety",
+          "requirement": "Use the line scheme of a smooth cubic threefold.",
+          "matched": "The incidence construction takes place on S_s for X_s smooth in projective four-space."
+        }
+      ]
+    },
+    "arith-pencil": {
+      "citation": "Hartlieb",
+      "pinpoint": "Proposition 5.7 and Remark 5.8, including the proof of Proposition 5.7",
+      "used": "Comparison for the A₅ pencil and the multiplicity-two description of the degree-one cohomology of its Fano surface.",
+      "conventions": [
+        {
+          "aspect": "representation",
+          "requirement": "Identify the five-dimensional representation on the cubic hyperplane before comparing actions.",
+          "matched": "The sum-zero hyperplane of the six-coordinate permutation action affords the self-dual W. The determinant character of A₅ is trivial."
+        },
+        {
+          "aspect": "base field",
+          "requirement": "The Hodge decomposition is taken over the complex numbers.",
+          "matched": "The manuscript passes to rational ℓ-adic cohomology by comparison and smooth proper base change for ℓ invertible on the fibre."
+        }
+      ]
+    },
+    "arith-jannsen-class": {
+      "citation": "Jannsen",
+      "pinpoint": "(3.23)",
+      "used": "Continuous étale cycle class with the cycle codimension as Tate twist.",
+      "conventions": [
+        {
+          "aspect": "degree",
+          "requirement": "Codimension i gives degree 2i and twist i with the coefficient prime invertible.",
+          "matched": "The cycle on R⁵ has codimension three and ℓ differs from the field characteristic, giving degree six and twist three. The denominators divide powers of 120, prime to ℓ."
+        }
+      ]
+    },
+    "arith-jannsen-hs": {
+      "citation": "Jannsen",
+      "pinpoint": "(3.4)",
+      "used": "Hochschild–Serre spectral sequence for continuous étale cohomology.",
+      "conventions": [
+        {
+          "aspect": "projection",
+          "requirement": "Pass to the image of a Galois-equivariant idempotent and account for every surviving geometric degree.",
+          "matched": "Π acts over the base, kills all geometric degrees except five and leaves only bidegree (1,5) in total degree six."
+        }
+      ]
+    },
+    "arith-fano-relative": {
+      "citation": "AltmanKleiman",
+      "pinpoint": "(4.2)",
+      "used": "Smooth projective relative Fano scheme for the smooth cubic family.",
+      "conventions": [
+        {
+          "aspect": "family",
+          "requirement": "Use the relative scheme of lines over a base where the cubic threefold family is smooth.",
+          "matched": "The specialization works over the local ring at a smooth reduction. Calibration restricts to the open locus of smooth X_s with nonsingular auxiliary curves."
+        }
+      ]
+    },
+    "arith-neron": {
+      "citation": "BLR",
+      "pinpoint": "§1.2, Proposition 8",
+      "used": "The abelian scheme gives the Néron model and permits unique extension of edge maps.",
+      "conventions": [
+        {
+          "aspect": "base and source",
+          "requirement": "Use an abelian scheme over a discrete valuation ring and a smooth source over that ring.",
+          "matched": "Good reduction gives the abelian scheme. The relative Fano scheme is smooth over the local ring, including at the fibres of the open parameter curve in the calibration."
+        }
+      ]
+    },
+    "arith-intersection": {
+      "citation": "Stacks",
+      "pinpoint": "Tags 0BEU, 0BEY, 0BEM, 0BEP and 0B9T",
+      "used": "Interpret the intersection degree by the mixed coefficient of the Euler polynomial and prove its local constancy.",
+      "conventions": [
+        {
+          "aspect": "intersection",
+          "requirement": "Compute the product of two divisor classes on a proper surface using their associated line bundles.",
+          "matched": "The two pullbacks of the origin define line bundles on the relative Fano scheme. On the fibres the total degree bound two isolates the mixed coefficient by a double difference."
+        },
+        {
+          "aspect": "flatness",
+          "requirement": "The Euler characteristics used in the family must come from flat coherent sheaves in a proper family.",
+          "matched": "The structure sheaf, inverse line bundles and their tensor product are flat over the connected open parameter locus by smoothness of the projective family."
+        }
+      ]
+    },
+    "arith-fano-class": {
+      "citation": "ClemensGriffiths",
+      "pinpoint": "Proposition 13.1",
+      "used": "The Fano surface has class Θ³/3! in its principally polarized Albanese variety.",
+      "conventions": [
+        {
+          "aspect": "normalization",
+          "requirement": "Compute on the complex Fano surface with the intermediate Jacobian polarization.",
+          "matched": "The calculation uses the smooth characteristic-zero lift and the alternating form of its principal polarization. The resulting fourfold product is transferred by comparison and specialization."
+        }
+      ]
+    },
+    "arith-homology": {
+      "citation": "Collino",
+      "pinpoint": "Torsion-freeness of H₁ as recalled in BeauvillePi1, §3",
+      "used": "The first integral homology of the complex Fano surface has no torsion.",
+      "conventions": [
+        {
+          "aspect": "coefficients",
+          "requirement": "The homology assertion concerns the complex surface and integral coefficients.",
+          "matched": "The manuscript uses it before reduction, to exclude torsion in cohomology of the lift, then compares at seven."
+        }
+      ]
+    },
+    "arith-cup-index": {
+      "citation": "BeauvillePi1",
+      "pinpoint": "§3, Proposition 2 and Remark 4, and the recollection of Collino’s theorem in §3",
+      "used": "Integral H₁ is torsion-free and the exterior-square image in H² has index two.",
+      "conventions": [
+        {
+          "aspect": "prime",
+          "requirement": "The finite index must be a unit in the new coefficient ring.",
+          "matched": "The comparison is at seven on the smooth lift. Two is invertible and torsion-freeness allows reduction of H² modulo seven."
+        }
+      ]
+    },
+    "arith-specialization": {
+      "citation": "BuhlerSchoenTop",
+      "pinpoint": "Proposition 3.1",
+      "used": "Comparison for specialization of Abel–Jacobi classes at a prime of good reduction.",
+      "conventions": [
+        {
+          "aspect": "model",
+          "requirement": "Compare classes on generic and special fibres through a smooth proper model with invertible coefficient prime.",
+          "matched": "The closure of the codimension-three cycle lies on the fifth power of the good elliptic model at p ≠ 7. Proper base change and projection compare the local class with inflation from the residue field."
+        }
+      ]
+    },
+    "arith-bk-dimension": {
+      "citation": "BlochKato",
+      "pinpoint": "Local finite dimension formula in the form cited from Dainobu, Proposition 5.2",
+      "used": "The dimension of the local finite part equals the de Rham quotient dimension plus the invariant dimension.",
+      "conventions": [
+        {
+          "aspect": "local field",
+          "requirement": "Apply to a de Rham representation over the coefficient prime field.",
+          "matched": "At seven, good reduction and the ordinary filtration give de Rham V and V⁺. Their graded characters have no invariants."
+        }
+      ]
+    },
+    "arith-dainobu": {
+      "citation": "Dainobu",
+      "pinpoint": "Proposition 5.2",
+      "used": "Formulation of the Bloch–Kato dimension formula used at seven.",
+      "conventions": [
+        {
+          "aspect": "filtration",
+          "requirement": "Count D_dR modulo Fil⁰, adding the dimension of H⁰.",
+          "matched": "In the convention of the manuscript an unramified twist of ℚ₇(j) contributes one for j ≥ 1. Three graded characters contribute for both V and V⁺, with H⁰ zero."
+        }
+      ]
+    },
+    "arith-cycle-finite": {
+      "citation": "Niziol",
+      "pinpoint": "Theorem 3.2",
+      "used": "The local Abel–Jacobi map for homologically trivial rational cycles lands in the finite part.",
+      "conventions": [
+        {
+          "aspect": "model",
+          "requirement": "The scheme must be smooth projective over a complete discrete valuation ring with characteristic-zero fraction field and perfect residue field of characteristic p.",
+          "matched": "Use the fifth power of the abelian scheme over ℤ₇ afforded by good reduction, with fraction field ℚ₇ and residue field F₇."
+        },
+        {
+          "aspect": "coefficients and projection",
+          "requirement": "A homologically trivial codimension-i cycle with rational coefficients gives a finite class in H¹ of H^{2i−1}(i).",
+          "matched": "Apply to A and B with i = 3 after rationalization, then project H⁵(3) to V by Π and use the inverse-image definition for integral Selmer membership."
+        }
+      ]
+    },
+    "arith-trapezoid": {
+      "citation": "TrefethenWeideman",
+      "pinpoint": "Theorem 5.1 and its residue-calculus proof",
+      "used": "Exponential trapezoid error bound using separate absolute integrals on the two horizontal boundary lines.",
+      "conventions": [
+        {
+          "aspect": "coordinates",
+          "requirement": "Use a function holomorphic on a neighbourhood of the strip, decaying uniformly at infinity, with finite boundary integrals.",
+          "matched": "In the variable u the function is H(x₀+iu)/(2π), with strip half-width a. The application takes x₀ = 3, a = 1 and bounds the lines of real part two and four."
+        },
+        {
+          "aspect": "bound",
+          "requirement": "The residue proof bounds the two boundary contributions separately before replacing them by twice a common bound.",
+          "matched": "The two norms are J₊ and J₋. Keeping their sum preserves the factor 1/(exp(2πa/h)−1)."
+        }
+      ]
+    },
+    "arith-prime-count": {
+      "citation": "Dusart",
+      "pinpoint": "Theorem 6.9, (6.6)",
+      "used": "Upper and lower bounds for the prime-counting function in the partial summation estimate.",
+      "conventions": [
+        {
+          "aspect": "range and direction",
+          "requirement": "The lower bound x/(log x−1) starts at 5393 and the upper bound x/(log x−1.1) at 60184.",
+          "matched": "X ≥ 60184 suffices for both. The lower bound is applied to the negative endpoint term and the upper bound to the positive integral."
+        }
+      ]
+    },
+    "arith-hecke-fe": {
+      "citation": "Tate",
+      "pinpoint": "(3.5.3)–(3.5.5)",
+      "used": "Analytic continuation and functional equation of the completed Hecke L-function.",
+      "conventions": [
+        {
+          "aspect": "character",
+          "requirement": "Use a primitive nontrivial character with its conductor and archimedean factors.",
+          "matched": "The order-six ray character has finite conductor norm 200704, opposite parities at the two real places and three complex places. This gives D^w Γ(w)^4 with D = √q_ψ/(2π)⁴."
+        },
+        {
+          "aspect": "duality",
+          "requirement": "Pair the character with its inverse at 1−w and retain the root number for the chosen orientation.",
+          "matched": "The finite-order inverse is the conjugate. The manuscript uses arithmetic Frobenius for ψ = ι ∘ θ⁻¹ and evaluates its Gauss sum for ε_ψ."
+        }
+      ]
+    },
+    "arith-hecke-growth": {
+      "citation": "ThornerZaman",
+      "pinpoint": "Lemma 2.3",
+      "used": "Rademacher’s convexity estimate for polynomial growth of the Hecke L-function inside the contour strip.",
+      "conventions": [
+        {
+          "aspect": "strip",
+          "requirement": "Use the convexity bound in its central strip for the primitive character of the fixed number field.",
+          "matched": "The field has degree eight. The proof uses growth O((3+|t|)⁸) for −1/2 ≤ Re w ≤ 3/2, bounding the rest by absolute convergence or the functional equation."
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "arith-models": {
+      "role": "Exact reciprocal-model identities and the special rational coordinate changes.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python reciprocal_pair.py | cmp - reciprocal_pair.json'"
+      ]
+    },
+    "arith-calibration": {
+      "role": "Exact evaluation of two lines at s = 3 used to compare the second quotient map with the edge to labels 2 and 3.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python frobenius-intersection.py | cmp - frobenius-intersection.json'"
+      ]
+    },
+    "arith-detector": {
+      "role": "Conjugacy and orbit calculations, ranks of the detector systems over F₇, two coefficient rows and the residue-two relation.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python source_orbits.py | cmp - source_orbits.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python detector_rows.py | cmp - detector_rows.json'"
+      ]
+    },
+    "arith-incidence": {
+      "role": "Reduced members and fixed-line calculations at 23 and 97, with the transverse chord comparison. On the rescaled w model at 23 the raw logarithms have the opposite sign from those for the root generator.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python twist_target.py | cmp - twist_target.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python twist_fixed_lines.py | cmp - twist_fixed_lines.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python rational_pair_97.py | cmp - rational_pair_97.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python rational_pair_chords.py'"
+      ]
+    },
+    "arith-marked": {
+      "role": "K1 fixed-line sums for all twelve markings, including w at 97 and both sources at 653. The second chord evaluation runs at both signs at 23 and 97 and one sign per source at 653.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; for a in \"23 z 9\" \"23 z -9\" \"23 w 3\" \"23 w -3\"; do set -- $a; sage -python k1_marked_sums.py \"$1\" \"$2\" \"$3\" --enumerator k1 --chords --cross-check | cmp - \"marked-sums-k1/$1-$2-$3.json\"; done'",
+        "bash -e -o pipefail -c 'cd verification; for a in \"97 z 38\" \"97 z -38\" \"97 w 39\" \"97 w -39\"; do set -- $a; sage -python k1_marked_sums.py \"$1\" \"$2\" \"$3\" --enumerator batched --chords --cross-check | cmp - \"marked-sums-k1/$1-$2-$3.json\"; done'",
+        "bash -e -o pipefail -c 'cd verification; for a in \"653 z 51 --chords\" \"653 z -51\" \"653 w 231 --chords\" \"653 w -231\"; do set -- $a; sage -python k1_marked_sums.py \"$1\" \"$2\" \"$3\" --enumerator k1 $4 | cmp - \"marked-sums-k1/$1-$2-$3.json\"; done'",
+        "bash -e -o pipefail -c 'cd verification; sage -python k1_independence_row.py | cmp - k1_independence_row.json'"
+      ]
+    },
+    "arith-transport": {
+      "role": "Exact verification of the seven-torsion points of logarithm one on the root curves and their images under the six specified transports.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python transport_table.py | cmp - transport_table.json'"
+      ]
+    },
+    "arith-fields": {
+      "role": "Descent fields and their explicit models, including the unconditional class number of K by bnfcertify. Intermediate class-group outputs conditional on GRH play no role.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python selmer_descent_fields.py | cmp - selmer_descent_fields.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python descent_models.py | cmp - descent_models.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python selmer_descent_rows.py | cmp - selmer_descent_rows.json'"
+      ]
+    },
+    "arith-units": {
+      "role": "Marked residue fields and four unit witnesses, their norms, logarithms for the two faithful projections and the ordinary and moment rows.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python residue_markings.py | cmp - residue_markings.json'",
+        "bash -e -o pipefail -c 'cd verification; sage -python selmer_unit_basis.py | cmp - selmer_unit_basis.json'"
+      ]
+    },
+    "arith-regulator": {
+      "role": "Discriminant of M, exact regulator constant and enclosure of the squared modulus of the logarithmic determinant with 4096-bit balls.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python selmer_relative_regulator.py | cmp - selmer_relative_regulator.json'"
+      ]
+    },
+    "arith-overgroup": {
+      "role": "Eight relative units and the exponent identities giving index 290709. The smoothed prime sums in the output are excluded.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python hecke_value_estimate.py | cmp - hecke_value_estimate.json'"
+      ]
+    },
+    "arith-packing": {
+      "role": "Directed integer enumeration, norm filters, volume comparison giving the upper bound 22,776,299 and outward-rounded interval for H₀.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python hecke_unit_separation.py | cmp - hecke_unit_separation.json'"
+      ]
+    },
+    "arith-character": {
+      "role": "Identification of the primitive ray character, exact Gauss sum for its root number and the Euler tail bound.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; sage -python hecke_ray_character.py | cmp - hecke_ray_character.json'"
+      ]
+    },
+    "arith-hecke": {
+      "role": "Finite-product quadrature with regenerated prime stream and moment table. The archived output gives the interval and separate error budgets for c = 10 and 11.",
+      "checksum_manifest": "verification/SHA256SUMS",
+      "commands": [
+        "(cd verification && sha256sum -c SHA256SUMS)",
+        "bash -e -o pipefail -c 'cd verification; work=$(mktemp -d); cc -O3 -std=c11 hecke_prime_stream.c -lpari -o \"$work/hecke-prime-stream\"; c++ -O3 -std=c++17 hecke_prime_moments.cpp -lgmpxx -lgmp -o \"$work/hecke-prime-moments\"; sage -python hecke_value_integral.py --stream \"$work/hecke-prime-stream\" --collector \"$work/hecke-prime-moments\" --jobs 20 | cmp - hecke_value_integral.json'"
+      ]
+    }
+  }
+}
