@@ -1,5 +1,8 @@
 \section{The rank-one quotient and its integral lifts}\label{sec:rank-one}
 
+For two strands both deletions are trivial maps and the image in
+each case is \(\langle T_{e_1+e_2}^2\rangle=\Gamma_2[2]\).
+
 On four strands the action on \(W=e^\perp/\Z e\) already detects
 infinite index. Its projectivization is the free quotient of Cohen,
 Falk and Randell \cite[(3.2) and Remark~3.1]{CF}. We first determine
@@ -88,8 +91,9 @@ With all four deletions required, collect a fan word modulo
 three central pair commutators. Each single-letter deletion leaves
 one pair and forces its commutator exponent to vanish. Indeed, that
 commutator has infinite order in the class-two quotient, as seen
-by mapping the pair to \(I+E_{12},I+E_{23}\) in the integral
-unitriangular group of degree three. Thus every such word lies in
+by mapping the pair to \(I+e_{12},I+e_{23}\) in the integral
+unitriangular group of degree three, with \(e_{ij}\) the ordinary
+matrix units. Thus every such word lies in
 \(\gamma_3\) of the fan group. Conversely, in the projective action
 \(z=(xy)^{-1}\), so
 \[
@@ -306,8 +310,11 @@ In particular \(D_4\subseteq U(16W,32\Z)\).
 
 We now realize the whole kernel in this bound. Permute the strand labels in the case \(k=3\) just proved. Then \(\rho(P_1\cap P_3\cap P_4)\cap U\) has horizontal
 image \(8W\), as does \(\rho(P_1\cap P_2\cap P_4)\cap U\).
-Conjugation by a braid permuting the labels fixes \(e\) and acts
-on the horizontal quotient by its integral automorphism of \(W\).
+A braid permuting the labels fixes \(e\) and normalizes \(H\)
+by normality of level two. Hence conjugation preserves \(U\),
+the kernel of the action of \(H\) on \(e^\perp/\Z e\).
+On the horizontal coordinates it acts by the induced integral
+automorphism of \(W\).
 Commuting the first family with \(\widehat x\) and the second
 with \(\widehat y\) gives elements of \(D_4\) with horizontals
 \(\pm16u,\pm16v\). Each deletion kills at least one of the two
@@ -346,5 +353,3 @@ four, whereas those of its negative are three. Level four therefore
 uses the free section, and on four strands its \(h,t\) are multiples
 of four by evaluation on \(f\). The indices two and eight exclude
 level two, and \(T_a^m\) excludes every odd level \(m\).
-For two strands both deletions are trivial maps and the image in
-each case is \(\langle T_{e_1+e_2}^2\rangle=\Gamma_2[2]\).
