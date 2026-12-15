@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1634
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Review the C1626 private extension for a cohesive revision of strand-deletion-images, with literature and editorial checks before drafting.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 21:19]
   Note: Tavis approved implementing and reviewing the revisions from this hour.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 21:27]
+  Note: Reviewed and built strand-deletion-images. Clean local v0.2.0 verified. See release.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -40,13 +44,16 @@ strand-deletion-images — Replace the hardness witness by optimal word synthesi
 
 Revise papers/strand-deletion-images under the paper and release rules.
 
-* STARTED strand-deletion-images — Replace the hardness witness by optimal word synthesis
+* DONE strand-deletion-images — Replace the hardness witness by optimal word synthesis
 :PROPERTIES:
 :ID: org:01a277dc-fb24-76a3-814f-e963bba01bb4
 :ADDED: [2026-12-14 Mon 21:01]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 21:19] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 21:27] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

@@ -141,6 +141,7 @@
 - [2026-12-14 Mon 21:03] [[file:../C1626/index.org][C1626]] — Sharp joint depth and last layer, optimal word lengths checked. Revisions C1629 and C1634.
 - [2026-12-14 Mon 21:25] [[file:../C1629/index.org][C1629]] — Reviewed and built paired-division-fields. Clean local v0.2.0 verified. See release.org.
 - [2026-12-14 Mon 21:25] [[file:../C1631/index.org][C1631]] — Reviewed and built transvection-paths. Clean local v0.2.0 verified. See release.org.
+- [2026-12-14 Mon 21:27] [[file:../C1634/index.org][C1634]] — Reviewed and built strand-deletion-images. Clean local v0.2.0 verified. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -2,3 +2,7 @@
 #+date: 2026-12-14
 
 See [[file:brief.org][approved brief]] and [[file:cold.org][independent review]]. After calibration and repair, I separately checked the extension =rem:chain-cost=. The four strands used after routing leave at least eight others in the stated range. One side provides three consecutive strands for a disjoint symplectic pair. The entry at (i,j+1) is nonzero across each intervening cut and has magnitude 2|M|. The two lower bounds therefore match the construction. This additional remark followed the cold freeze. The shortest words lift matrices without any assertion that the words themselves satisfy the deletion conditions.
+
+[[file:revision.org][Calibrated decisions, proof and style checks]].
+
+- [X] Authority 890703119, guarded plan and audit clean, manifest 726abd6dfb135d0afff6c95d3272932b0230aaecf77dfcb6026d437b49cd91fe verified. Compared all source and PDF bytes, mandatory disclosure in both places and release materials. Clean mirror make check. Local v0.2.0 at 3911fa81ef94138a88be7a028203d11604047102. Tavis handles publication.
