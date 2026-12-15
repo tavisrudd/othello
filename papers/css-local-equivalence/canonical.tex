@@ -1,9 +1,8 @@
 \section{A canonical representative on labelled sites}\label{sec:canonical}
 
-It remains to decide which Fourier choices can occur together.
-We first recover the common blocks from the two check matrices. The
-same calculation then determines all the scales up to one scalar per
-block.
+Which exchanges and scales suffice to compare the checks? The two
+check matrices determine the blocks and, for each choice of order,
+the scales up to one scalar per block.
 
 \subsection{The common blocks}
 Put the two check matrices separately in reduced row echelon form
@@ -57,8 +56,11 @@ so the same argument applies to \(bE\) and \(cD\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:classification}, equivalence]
-Theorem~\ref{thm:replacement} gives a Clifford conversion. Applying
-Lemma~\ref{lem:blocks} to its label action gives the block criterion.
+Theorem~\ref{thm:replacement} gives a Clifford conversion.
+The Pauli expansion of the projector has support exactly \(D\times E\),
+by multiplying the averages over the two check groups. Clifford
+conjugation therefore carries this label space onto \(D'\times E'\).
+Lemma~\ref{lem:blocks} gives the block criterion.
 Conversely remove the characters and apply the Fourier transform on
 every site of each exchanged block. The minus sign in the transformed
 shift label leaves the space unchanged. Apply the indicated scalings

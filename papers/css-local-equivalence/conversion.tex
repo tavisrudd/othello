@@ -32,8 +32,9 @@ and zero elsewhere. For \(r=\tr P\), its normalized vectorization is
 \]
 Use primes for the target. If \(UPU^\dagger=P'\), then
 \(U\otimes\overline U\) takes \(\ket{W}\) to \(\ket{W'}\).
-Conversely, for any product \(V_1\otimes V_2\) on these two registers
-taking one state to the other up to phase, the partial trace gives
+Conversely, if a product of unitaries \(V_1\otimes V_2\) takes one state
+to the other up to phase, tracing out the second register gives
+\(V_1PV_1^\dagger/r=P'/r'\). Comparing ranks gives \(r=r'\), hence
 \(V_1PV_1^\dagger=P'\). We can therefore replace the gates independently
 on all doubled sites and keep just the first register.
 
@@ -173,7 +174,8 @@ Composing them gives direct sums
  \qquad J\in\{A\cap A',A\cap B',B\cap A',B\cap B'\},
 \end{equation}
 where \(S_J\) consists of the words supported in \(J\), and
-\(\sigma(S_J)=S'_J\).
+\(\sigma(S_J)=S'_J\). These four summands first separate the mixed
+sites and then let us cancel the phases on the remaining sites.
 
 \begin{lemma}\label{lem:mixed-factor}
 The original states split across \(M\) and \(R\). Their factors on

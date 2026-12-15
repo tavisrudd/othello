@@ -86,8 +86,9 @@ of the kernel.
 For codes encoding at least two qudits, Zhan, Ye and Deng
 \cite[Theorem~1]{ZYD} rule out full logical Clifford control even
 for Clifford products on fixed blocks smaller than the number of
-encoded qudits. For a single encoded qudit the tie test gives an
-exact answer for CSS codes and single-site Clifford products.
+encoded qudits. They also exhibit a Reed--Solomon family with full
+control on one encoded qudit. The tie test decides the one-qudit
+question for all CSS codes under single-site Clifford products.
 
 \begin{corollary}\label{cor:logical-clifford}
 Suppose the code encodes one qudit. Products of single-site Cliffords
@@ -118,8 +119,9 @@ is invertible, one entire family acts by zero. The logical image
 therefore preserves a line.
 \end{proof}
 
-The tie test includes an unconstrained singleton. For a distance-two
-example at every odd prime, take
+Both three-site codes over \(\mathbb F_5\) in the introduction pass
+the tie test, even though no local unitary relates them. More generally,
+for a distance-two example at every odd prime, take
 \[
  D=\langle(1,1,1)\rangle,\qquad
  E=\ell D,\qquad \ell=\diag(1,1,-2).
@@ -151,6 +153,7 @@ conversion, two shear layers on the source suffice in addition.
 A layer here means one global \(U\) or one global \(L\) preserving
 the checks. We count layers on labels, with Pauli corrections understood.
 
+\begin{samepage}
 \begin{proposition}\label{prop:shear-factorization}
 Every fixed-site symplectic conversion \(g\) between CSS label spaces
 has a unique factorization \(g=M L(x)U(y)\) under the normalizations
@@ -166,6 +169,7 @@ With entries of \(g\) as above, the formulas are coordinatewise.
 \end{array}
 \]
 \end{proposition}
+\end{samepage}
 
 \begin{proof}
 Lemma~\ref{lem:blocks} makes \(ad\) scalar on each block and gives
