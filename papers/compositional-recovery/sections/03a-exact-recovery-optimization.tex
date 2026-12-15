@@ -131,8 +131,9 @@ For $c\in\operatorname{Hom}_{\F_q}(T,\F_q^m)$, define
 Then $D_N(c)$ is the exact prescribed-coset support cost of the concatenated
 code at label $c$.  Storing a minimizing label $b$ and predecessor state at
 each finite entry returns an exact block-labelled recovery witness, not only
-its scalar cost.  The same recursion applies to the target-normalized formula
-after adjoining its target-image labels to the state.
+its scalar cost.  For~\eqref{eq:target-cost-composition}, first check target
+feasibility by linear algebra. If feasible, the same recursion on
+helper coordinates at $c-\iota_T$ gives the target-normalized minimum.
 
 If every label is enumerated, put $Q=q^{mt}$ and $S=q^{st}$.  The direct
 table algorithm uses $O(NQS)$ min--sum transitions, $O(Q)$ working cost
@@ -149,8 +150,12 @@ induction proves the claim.  The leaf supports lie in disjoint blocks, hence
 their costs add.  Backtracking the stored minimizers reconstructs the labels;
 the inner prescribed-coset witnesses then reconstruct the coefficient-level
 recovery system.  There are $Q$ states and $S$ candidate labels per block,
-which gives the stated bounds.  The target-normalized case is the same
-invariant applied to the paired labels in~\eqref{eq:target-cost-composition}.
+which gives the stated bounds.  For the target case put $H=X-U$ in~\eqref{eq:target-cost-composition}.
+The conditions on $U$ alone ask for a lift of $\iota_T$ through the
+target columns. Fix one if it exists. The only remaining constraint is
+$\phi_AH=c-\iota_T$, and the objective depends only on $H$. Thus one
+helper table suffices, and adding the fixed target lift reconstructs
+the coefficients.
 \uses{prop:prescribed-coset-composition}%
 \proves{prop:exact-hierarchical-optimizer}%
 \end{proof}
@@ -342,8 +347,8 @@ separately.  Coordinate maps are precomputed by polynomial linear algebra;
 processing a pair has polynomial arithmetic cost in the interface dimensions,
 in addition to cost addition and comparison.  Exact rational prices also
 incur their arithmetic bit cost.
-Paired normalization labels must be included when measuring width for a
-target-normalized query.  Support or Pareto messages multiply combination
+For a feasible free target normalization, measure width on the
+helper maps after subtracting $\iota_T$ as above.  Support or Pareto messages multiply combination
 work by the numbers of retained alternatives and their pruning costs.
 On a balanced tree, a change to one leaf's costs or availability, with the
 linear interfaces and fixed query unchanged, recomputes only its ancestor

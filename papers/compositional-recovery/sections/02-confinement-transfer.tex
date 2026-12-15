@@ -212,11 +212,9 @@ target subspaces of each dimension, strictly increases with that dimension.
 The cost need not strictly increase when a prescribed target subspace is
 enlarged: helpers $(u+v,v)$ recover $u$ and $(u,v)$ with the same two-helper
 union, although the best one-dimensional target costs one helper.
-These minima solve the single-block problem but
-do not yet provide recursive state: the next section restores the functional
-labels needed for exact concatenation.  Only when an outer-distance condition
-removes every nonzero label does the answer collapse to
-$M_t(D_P,K_P)+d(I^\perp)$.
+Under a sufficient outer-distance condition the equation threshold
+reduces to $M_t(D_P,K_P)+d(I^\perp)$. To calculate it in general
+we restore the labels specifying what the helpers supply.
 
 \subsection{Prescribed quotient operations}
 

@@ -9,10 +9,10 @@
       "statement": "Minimum-support lifts over the complete outer functional dual give the exact finite rank-stratified nonconfinement cost, and confinement through a helper radius holds exactly below that cost.",
       "terminals": [],
       "objects": "Represented inner code, target/helper split, and complete outer functional dual.",
-      "hypotheses": "Finite fields; nonzero helper-recoverable target; at least two outer blocks and surjective distinguished projection.",
+      "hypotheses": "Finite fields, at least two outer blocks, surjective distinguished projection. Minimize over all helper-recoverable targets of the prescribed positive dimension.",
       "conclusion": "Minimum-support lifts over the complete outer functional dual give the exact finite rank-stratified nonconfinement cost, and confinement through a helper radius holds exactly below that cost.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "4142e392db0ecb85446e0a0addf5441086fa17fce64929fb2f94f26e50e739cb"
+      "statement_digest": "f452235bb60777a6cddad4570bd249e4023b462b453a8ba6a6c16a43746dfe80"
     },
     {
       "id": "mds-reconstruction",
@@ -150,19 +150,19 @@
       "hypotheses": "Finite base and extension fields, nonzero helper-recoverable rank-t target, integer r>=0, represented encoders and compatible outer contexts.",
       "conclusion": "For a nonzero rank-t target, exact nonconfinement cost is the minimum over functional-dual subcontexts of dimension at most t; through helper radius r it is determined by contexts of length at most max(2,r+1) and functional-dual dimension at most min(t,r), every unequal bounded response has a separator within those bounds, and every bounded coefficient-level witness restricts to and zero-extends from such a context. Both minimization identities and the bounded separator bounds also apply to the first external minimal repair cost.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "53ec3f4caee2b878006d5a7bdc064711033e7ccc2eb897045fe7b7383119e659"
+      "statement_digest": "344a505e7a1bbf71084c7645116f34c8a97dab5f192c8b818992bf101a2ebd01"
     },
     {
       "id": "bounded-contextual-state",
       "manuscript_label": "cor:bounded-contextual-state",
       "status": "absent",
-      "statement": "For each finite field, nonzero rank-t target, and helper radius r, the finite bounded-context response vector is the coarsest exact bounded numerical equivalence. Equality persists against composed outer contexts with the original leaf confinement region and target normalization fixed. For helper-recoverable targets the zero-sector value gives an exact finite untruncated test bound.",
+      "statement": "For either threshold, the finite bounded response vector gives the coarsest equivalence for all bounded responses. Exact equation comparison uses the zero-sector cap. Exact operational comparison uses dual lines of length at most 1+(k-t+1)n and dual dimension at most t up to length 1+(q+1)(k-2), with k the extension degree and n the larger projective column count.",
       "terminals": [],
-      "objects": "Finite truncated response vector and untruncated zero-sector bound.",
-      "hypotheses": "Same finite fields, identified nonzero target normalization, nontrivial proper inner code; original leaf boundary fixed; finite zero-sector bound for helper-recoverable targets.",
-      "conclusion": "For each finite field, nonzero rank-t target, and helper radius r, the finite bounded-context response vector is the coarsest exact bounded numerical equivalence. Equality persists against composed outer contexts with the original leaf confinement region and target normalization fixed. For helper-recoverable targets the zero-sector value gives an exact finite untruncated test bound.",
+      "objects": "Two truncated response vectors and exact tests for equation and minimal-support escape.",
+      "hypotheses": "Same finite fields, identified nonzero locally recoverable targets of dimension t, proper represented inner codes, original leaf boundary fixed. Integer helper radius for truncated comparison.",
+      "conclusion": "For either threshold, the finite bounded response vector gives the coarsest equivalence for all bounded responses. Exact equation comparison uses the zero-sector cap. Exact operational comparison uses dual lines of length at most 1+(k-t+1)n and dual dimension at most t up to length 1+(q+1)(k-2), with k the extension degree and n the larger projective column count.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement. Numerical equivalence observes escape from the original leaf; it does not preserve new macroblock observations, support alternatives, or arbitrary prices.",
-      "statement_digest": "d210b729f9ccbc19c1430e84d40f6d52fa17c87c77ba3b5956cba33e989af977"
+      "statement_digest": "a3ede3aadea800322403bce64709955973bfb273f5a4de9cdb14082eb3d6cb3e"
     },
     {
       "id": "all-rank-bottleneck",
@@ -180,13 +180,13 @@
       "id": "exact-hierarchical-recovery-optimizer",
       "manuscript_label": "prop:exact-hierarchical-optimizer",
       "status": "absent",
-      "statement": "A min-sum dynamic program over intermediate labels computes exact prescribed-coset support costs and returns one coefficient-level witness per finite entry when local lifts are supplied. The O(NQ) predecessor bound retains one minimizer per entry; all tied transitions and expanded recoveries have separate storage and output costs.",
+      "statement": "A min-sum dynamic program over intermediate labels computes exact prescribed-coset support costs and returns one coefficient-level witness per finite entry when local lifts are supplied. The O(NQ) predecessor bound retains one minimizer per entry; all tied transitions and expanded recoveries have separate storage and output costs. Under free target normalization, target feasibility and a single residual helper table suffice.",
       "terminals": [],
       "objects": "Finite functional-label DP with local support-cost tables.",
       "hypotheses": "Enumerated finite label spaces, additive costs on disjoint blocks; one selected predecessor per finite entry and supplied local lifts for coefficient reconstruction.",
-      "conclusion": "A min-sum dynamic program over intermediate labels computes exact prescribed-coset support costs and returns one coefficient-level witness per finite entry when local lifts are supplied. The O(NQ) predecessor bound retains one minimizer per entry; all tied transitions and expanded recoveries have separate storage and output costs.",
+      "conclusion": "A min-sum dynamic program over intermediate labels computes exact prescribed-coset support costs and returns one coefficient-level witness per finite entry when local lifts are supplied. The O(NQ) predecessor bound retains one minimizer per entry; all tied transitions and expanded recoveries have separate storage and output costs. Under free target normalization, target feasibility and a single residual helper table suffice.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "ed5cb0571bd3832b83e44de97b247edaa2a2570c26241b6a6364935c00c1aa7b"
+      "statement_digest": "8123840a8fd29a9b2e5f1823e3191f892d409c312f30f7da17a39b676b841d9b"
     },
     {
       "id": "fixed-target-confinement",

@@ -55,22 +55,18 @@ target-constrained coset-weight formula. It can certify transfer when ordinary
 outer support distance cannot; a construction using a Singer cycle and
 `[k+1,k,2]_q` inner codes gives explicit examples.
 
-For repeated concatenation, the labelled ordinary prescribed-coset support
-functions compose by exact min-sum substitution. Helper-restriction costs
-together with the target images give the target-normalized recursion, and the
-inner-dual distance obeys a compatible formula. Thus the exact nonconfinement
-cost can be evaluated through any finite tower while retaining the zero and
-nonzero functional sectors. Through helper radius `r`, every numerical
-distinction is detected by an outer context of length at most `max(2,r+1)` and
-functional-dual dimension at most `min(t,r)`. The resulting finite response
-vector is the coarsest exact bounded numerical state. Further concatenation
-preserves it with the original leaf confinement region, target coordinates,
-and normalization fixed, provided the composed outer code belongs to the
-context family defined in the appendix. This does not assert preservation of
-escape costs recomputed at newly formed composite boundaries. At rank one
-the state has an explicit projective description. A single scalar threshold is not sufficient input
-for this recursion; in particular, the zero-functional nonconfinement cost
-`rho_T(I)+d(I⊥)` loses the required functional labels.
+For repeated concatenation, ordinary labelled costs compose by min-sum
+substitution. With free target coefficients one can fix a target lift
+by linear algebra and solve a single helper problem for the residual.
+A separate recursion carries the inner dual distance.
+
+For target dimension t, unequal responses through integer helper radius r
+are detected at length at most max(2,r+1) and dual dimension at most min(t,r).
+Exact comparisons also need only finitely many contexts, even for the first
+external minimal repair, whose cost can grow without bound. The proof
+reduces large optimal repairs to one outer label direction, then repeats
+each available column direction to test its cost. The original leaf
+boundary and target normalization stay fixed throughout.
 
 ## Visual companion
 

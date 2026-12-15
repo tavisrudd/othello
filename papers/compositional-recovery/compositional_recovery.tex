@@ -163,10 +163,9 @@ below computes equation escape, including dispensable external coefficients.
 Let $\ell=\dim W_P\geq1$ and $1\leq t\leq\ell$.  Let $I$ be used as the
 represented inner code in a concatenation with an
 $L$-linear outer code $O\leq L^N$ with $N\geq2$, where $L$ is the message space of $I$,
-and fix a block $j$ onto which $O$ projects nontrivially.  The minimum cost of a
-nonconfined recovery system---one using at least one helper outside block
-$j$---for a helper-recoverable target subspace $T\leq W_P$ of dimension $t$
-is $\Gamma_{j,t}(O,I)$.  Hence confinement through radius $r$ of every such
+and fix a block $j$ onto which $O$ projects nontrivially.  Minimize over all $t$-dimensional
+$T\leq W_P$ and all recovery systems for $T$ using at least one helper
+outside block $j$. This minimum is $\Gamma_{j,t}(O,I)$.  Hence confinement through radius $r$ of every such
 system holds exactly when $r<\Gamma_{j,t}(O,I)$.
 \end{theorem}
 
@@ -245,7 +244,8 @@ thresholds at a fixed original leaf boundary. For a single recoverable
 target coordinate, asking which two-block contexts admit a one-helper
 external repair recovers the set of projective column directions relative
 to the target. This set alone predicts $\varepsilon$ in every context.
-Two more tests suffice for $\Gamma$.
+Two more tests suffice for $\Gamma$. Higher ranks also admit finite tests
+for both exact costs even though $\varepsilon$ has no uniform ceiling.
 
 Even identical image codes, relative-weight hierarchies, and unlabelled
 helper-support families can give different recovery costs with one fixed

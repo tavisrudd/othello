@@ -67,6 +67,7 @@ digraph manuscript {
   "prop:rank-bounded-outer-tests" -> "cor:bounded-contextual-state" [style=solid];
   "prop:rank-one-reliability-separation" -> "thm:rghw-reliability-separation" [style=solid];
   "prop:relative-profile" -> "thm:mds-thresholds" [style=solid];
+  "thm:minimal-support-confinement" -> "cor:bounded-contextual-state" [style=solid];
   "thm:minimal-support-confinement" -> "cor:positive-density" [style=solid];
   "thm:minimal-support-confinement" -> "cor:service-rate-transfer" [style=solid];
   "thm:minimal-support-confinement" -> "prop:functional-label-separation" [style=solid];
