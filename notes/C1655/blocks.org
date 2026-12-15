@@ -1,0 +1,86 @@
+#+title: Independent packets of primitive twists even at a nonunit seed
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27b23-d9f3-7583-840a-d93f2649fe04
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+Use the measures of sections/measure.tex of odd-symmetric-nonvanishing
+on a sequence of cyclic groups of order p^m with chosen generators.
+It suffices to have finitely many integral measures ν_i with nonzero
+masses. Normalize v(p)=1 and put V=max_i v(ν_i(1)), with 1 denoting
+trivial evaluation. Take M=⌊V φ(p^m)⌋. Choose B=p^b with b≥m,
+and if M≥1 require b>V+⌊log_p M⌋. There exist infinitely many
+disjoint blocks of B primes such that sending each local generator
+in a block to the same standard generator of C_{p^m}, independently
+for each block, gives nonzero evaluations for ALL finite characters
+of the resulting product, simultaneously for all measures. Every
+local map on a chosen block is primitive. There is no auxiliary
+correction. The construction works inside any infinite supply.
+When V=0 singleton blocks already work if splitting is built in.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27b23-d9f3-7583-840a-d93ef83df85b
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+Fix the old blocks and any character on them. Twist each measure by
+that character, keeping the new coordinates. Coefficients remain
+integral after adjoining roots of unity. For each possible common
+new character ξ of C_{p^m}, expand the integral on a block of its
+product of values by writing each value as 1+(ξ−1) pointwise.
+For a subset J the term is the integral of the product of these
+differences over J against the twisted measure. Its valuation is
+at least |J|/φ(p^m), so only sizes 1 through M can affect the
+difference from the old integral modulo valuation >V.
+
+Colour each j-subset for these sizes by this term modulo valuation
+>V for every old character, each ξ and each measure. These are
+finitely many colours since the coefficient field is a finite local
+extension and only finitely many blocks precede this step. Repeated
+infinite Ramsey gives a common infinite homogeneous set for each
+size. Take B members. Each j contributes modulo valuation >V the
+same term repeated binom(B,j) times. Since j≤M<B,
+v_p binom(B,j)≥b−v_p(j)>V. Thus every new evaluation agrees with
+the old one modulo valuation >V. Iterate on fresh coordinates.
+This proves the assertion by induction and finite support of
+characters. If U splitting is needed without restricting the supply,
+first thin to identical residue maps on the finite generating set
+U. Each sum then vanishes since p^m divides B.
+
+The same proof handles a sequence of possibly different depths m_t
+for one fixed p and fixed measures on the entire product, with each
+depth infinitely available. Use the indicated B(m_t) at each step.
+If V is fixed then B(m)=O_{p,V}(p^m) directly from the formula.
+
+* Consequences and boundaries
+:PROPERTIES:
+:ID: org:01a27b23-d9f2-76a9-bad6-84df98448531
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+For one admissible p use the initial measures with no old field.
+At each desired depth the supply of C1654/upgrades.org §1 suffices.
+This yields a whole p-primary product with full inertia at every
+used prime in its factor and boundedly many primes per factor of
+each fixed order, even if the projected seed is a nonunit. For
+a prescribed order of depths, assign countably many candidates to
+each stage by dovetailing. They can all be made mutually split,
+by imposing old cyclotomic and power conditions at every choice,
+and can meet the stage's height and local exclusions in advance.
+For this last assertion use the intended finite degree D_t and
+the restrictions of sections/fields.tex at stage t. At a later
+candidate choice impose splitting with all earlier candidates in
+the enumeration regardless of their intended stage. This ensures
+the pairwise conditions in both directions. The height proof
+uses full inertia at one prime of the block.
+
+For changing order primes one can instead restart with the measures
+for all old characters at each stage. Then V can change. Full inertia
+still holds throughout, but no uniform bound over stages is claimed.
+In either form the counterexample of C1654 rules out replacing blocks
+by arbitrary single primes on the strength of mass alone. No density
+is asserted for the selected sequence.
