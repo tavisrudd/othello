@@ -1,0 +1,173 @@
+#+title: C1639 · How much can a change of CM field remove?
+
+* Assessment
+:PROPERTIES:
+:ID: org:01a27a30-6633-73d4-b467-f60921405b93
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+The smallest effective product I can reach from the proper geometry
+has just two rational factors,
+\[
+                  L_1 L_{\chi_K}=0 .
+\]
+Here L_κ is the symmetric fifth central value for the rational
+curve twisted by κ. The proof candidate in [[file:shalika.org][the tame congruence]]
+uses an auxiliary cyclic totally real field of large odd prime
+degree rather than a direct application over K. The essential
+extra inputs are simultaneous nonvanishing for those tame twists
+(proof there, awaiting independent review) and the reduced C1555
+implication applied to the indicated larger fields. The latter
+is a new theorem-application requirement. The existing two
+biquadratic instances do not imply it.
+
+With these inputs, one may take K=Q(√−33) in the family and
+at 176c2, or K=Q(√−2) for the second fibre. Only the one existing
+companion of discriminant −132 or −8 is needed, respectively.
+Nonvanishing of either of the other companions is irrelevant.
+The coefficient prime splits in K. The chosen real cyclic field
+can also be made totally split there. All later costs can depend
+on the field, curve, levels and coefficient.
+
+More generally, conditional on those applications for the
+corresponding K, failure of rational descent forces *every*
+allowed imaginary quadratic twist to vanish. This replaces
+the two-way choice of a zero at −t or −dt in C1555
+linear-descent.org. For example take K of discriminant −t,
+t>11 squarefree, t≡7 mod 8, coprime to 3·7·11·ℓ and the
+symmetric fifth conductor M, χ_K(ℓ)=1. If the rational sign is
+positive and M has an odd prime P with odd exponent, prescribe
+a nonsquare at P and squares at the other odd primes of M,
+assuming ℓ good. Then χ_K(−M)=+1. This is a positive-density
+squarefree progression of even-sign twists, all of which must
+vanish if L₁≠0. A single nonzero value in that progression
+would suffice. This is an implication for a fixed curve.
+No such analytic nonvanishing input is assumed for the family.
+
+* Why direct imaginary quadratic descent still costs more
+:PROPERTIES:
+:ID: org:01a27a30-6633-73d4-b467-f608b76062a0
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+A direct application over K would give the same two factors by
+quadratic base change. The archimedean signatures would be
+(5,1) and (6,1) with no other real place, and the hyperbolic
+comparison would be over Q. Two independent problems remain.
+
+1. [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse 5.1 and Remark 5.2, pp. 41–42]] assume real
+   degree at least two, using Corollary 3.11. This prevents a
+   literal use of either hyperbolic descent over Q. Reintroducing
+   the quasi-split classification for these two fixed data would
+   address this step but leave the next problem.
+2. For any ordinary Hermitian space over K of dimension 6 or 7
+   with the indicated indefinite signature the underlying
+   rational quadratic form is indefinite of dimension 12 or 14.
+   Meyer gives a rational isotropic vector. Thus the group has
+   a rational parabolic and the raised Shimura variety is not
+   proper. A nonsplit finite determinant cannot cure this.
+   A division algebra would change the group and the transfer
+   and is outside the current model theorems. The split étale
+   algebra Q×Q likewise cannot realize these unitary signatures
+   or the compact target.
+
+There is relevant positive evidence in
+[[https://arxiv.org/pdf/1912.11942v3][LTXZZ v3]]. Remark 1.1.2(c) isolates two older barriers.
+Lemmas 4.2.4, 5.2.7 and 5.11.2 already use Lan–Stroh
+Corollary 5.20 in the nonproper case. Lemma 6.1.11 describes
+the toroidal boundary for Witt index one. Its localization
+argument assumes their conditions and does not automatically
+apply to the reducible odd target. Also Hamann–Lee 5.2 gives
+only ordinary lower and compact-support upper bounds before
+identifying the two localizations. One still needs the actual
+replacement for the proper crystalline comparison, the split
+Frobenius correspondence on nonproper cohomology, purity in
+raised-support.org and integral duality for the graph used in
+the C1554 chain. Ordinary vanishing on the hyperbolic group
+alone does not provide them.
+
+A possible boundary test is worth distinguishing from a proof.
+At a fixed level the rank-one rational parabolic has two GL₁
+slots at split places, coming from a common CM torus character
+and its conjugate inverse with Tate factors. If boundary
+cohomology admits the expected finite torus-character description
+integrally, take the split regularity prime to kill the corresponding
+finite characters and cyclotomic residue. The two slots then coincide,
+contradicting regularity. On the even target a primitive residual
+diagonal lies in the derived image. On the odd target tame cyclic
+permutation acts on the first-unit wild character via a primitive
+sixth root, so the difference operator on that coordinate is
+invertible. The wild test can be realized by a commutator too.
+This permits imposing abelian splitting conditions separately at
+each level. This suggestion still needs an integral description
+of the boundary action and does not recover the other proper
+arguments.
+
+* Lower-degree choices and their limitations
+:PROPERTIES:
+:ID: org:01a27a30-6633-73d4-b467-f607facad34f
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Without extra nonvanishing, the smallest degree preserving the
+other compact real place is four. A biquadratic CM field gives
+the three quadratic companions already treated. A cyclic quartic
+CM field cut out by an odd quartic character ψ would instead give
+\[
+             L_1 L_{\psi^2} L_\psi L_{\bar\psi}
+                  = L_1 L_{\psi^2}|L_\psi|^2 .
+\]
+This needs two independent nonzero values. A non-Galois quartic
+CM field with dihedral closure gives 1 ⊕ χ_real ⊕ ρ₂,
+where the last constituent is induced from the quadratic character
+of the extension over its real field. Its two-dimensional twist
+is another new analytic requirement.
+
+The cyclic quartic option has no imaginary quadratic subfield.
+For any such F, the replacement scalar torus is
+T_F={t in Res_F G_m : t·c(t) is a rational scalar}.
+Use the product algebra F×F on V⊕F, dividing the first similitude
+by the second scalar as before. The reflex field of each CM type
+lies in F by Galois normality. To preserve split coefficient
+conditions take ℓ split completely, and for an inert auxiliary
+prime require ψ(q_*)=−1. These modifications would need separate
+checks. The odd-degree cyclic construction of shalika.org keeps
+the original imaginary CM line and avoids these changes entirely.
+
+* Induction cannot finish by itself
+:PROPERTIES:
+:ID: org:01a27a30-6633-73d4-b467-f6064480f511
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Take a common finite Galois closure and any complex conjugation c.
+The permutation representation attached to a number field F has
+trace at c equal to its number of real embeddings. For every CM
+field this is zero. Thus no virtual rational linear combination
+of those permutation representations equals the trivial character.
+The argument survives arbitrary enlargement of the solvable
+closure and also applies to non-Galois CM fields. More generally
+induction of any character from a totally imaginary field has
+trace zero there.
+
+Even inequalities of central orders do not suffice. On irreducible
+Artin constituents ρ consider the purely formal assignment
+\[
+ v(\rho)=2\dim\ker(1+c\mid\rho)+e(\rho),
+\]
+where e=1 on self-dual negative-sign twists and 0 otherwise,
+extended additively. This respects induction identities and dual
+pairing, and gives the prescribed parities for self-dual sums.
+For a positive rational sign it has v(1)=0. Every CM permutation
+module has strictly positive order since half its dimensions are
+negative under c. The additional nonvanishing implication in
+shalika.org for the characters θ is compatible with this
+assignment: the characters have odd order and trivial value at c,
+and the nontrivial twists of a quadratic character by them are
+not self-dual. This is a logical countermodel for the inference,
+not a conjecture about arithmetic behavior.
+
+Thus the genuine extra step would be an odd companion theorem
+or another input detecting the individual rational summand.
+The finite-field and linear alternatives, by themselves, provide
+neither. No absence-of-literature claim is made.

@@ -1,0 +1,304 @@
+#+title: C1639 · Directed degree check for a cyclic real field and an imaginary quadratic field
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c45129aad15
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+The reduced conditional implication extends fibre by fibre to
+F = BK with B totally real cyclic of odd prime degree b, K imaginary
+quadratic and F unramified at ell. Take b different from ell and
+retain the good reduction, full residual image, endpoint and other
+coefficient inequalities and the external imports at this datum.
+I find no further requirement b < ell or b bounded in terms of ell.
+The proof needs the adjustments below. The two most consequential
+are the determinant parity of a global definite six-space and the
+choice of the auxiliary CM line. Neither permits simply copying all
+the biquadratic descriptions. The earlier inert-check.org applies at
+the coefficient places with the residue-degree correction below.
+
+This is a check of the interfaces of the conditional proof. It
+does not independently verify all imported comparison theorems,
+their transitive dependencies or any proposed analytic use of the
+new fields. No assertion of uniformity in b is needed.
+
+* Global and auxiliary data
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c44fffae5cb
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+1. The residual special linear group survives restriction to every
+   abelian extension. This gives absolute irreducibility on the
+   intermediate fields and on F. In the cyclic base change of prime
+   degree b exclude a self-twist of *order b* by the same argument
+   as for the quadratic step. A nontrivial intertwining character
+   trivial on the next Galois subgroup makes its intertwiner scalar
+   there by irreducibility, contradicting the nontrivial twist.
+   Use the stated automorphic and Galois compatibility to compare
+   the twists. This works also at b=3. Determinant disjointness
+   from the division field uses unramifiedness at ell. The rational
+   class restricts injectively and remains primitive since 2b is
+   an ell-adic unit.
+
+2. Use K as the auxiliary imaginary quadratic field in the product
+   datum. For b odd there is no third quadratic field. Use the CM
+   type induced by one embedding of K everywhere, with its choice
+   fixed for the angular character. A splitting character of K as
+   in inert-check.org pulls back by norm to F. Its restriction to
+   B is the character of F/B by quadratic base change. All b real
+   factors have the same desired angular convention.
+
+3. Take the large auxiliary q congruent to -1 modulo the least
+   common multiple of 168 and the conductor of F. Its Frobenius
+   is complex conjugation. It splits completely in B, and every
+   prime above q is inert in F/B. Joint prescription of the
+   elliptic endpoint at q is legitimate since the auxiliary
+   cyclotomic field is unramified at ell and the maximal abelian
+   elliptic subextension is cyclotomic of conductor ell. Use the
+   q congruent to -1 modulo six version of C1554/transfer-89.org,
+   replacing the elliptic diagonal by C1555/endpoint.org. At all b
+   places transport the local data through embeddings over Q_q.
+   The same wild element then gives the regular coordinate
+   1+2(zeta-zeta^{-1}) at every factor, up to common permutations
+   or inversion. This is distinct from the avoiding square with
+   repeated roots. The seven wild lines and the order-seven scalar
+   survive. No independence of b residual representations is used.
+   For both CM signs take two such primes and prescribe all 2b
+   types before fixing the single period. For a rational input
+   only the positive sign is needed.
+
+* Hyperbolic descent and the definite period
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c4343fd22da
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Labesse §5 takes totally real degree at least two. Use discrete
+series pseudocoefficients at all b real places. In the first
+separation the cuspidality test still uses a nonunit determinant
+of a twisted GL block at a good split place. The hyperbolic
+symmetric domain now has dimension 9b. A nondiscrete factor
+would give a nonzero cuspidal class of degree strictly less
+than 9b by adding the minimal degrees at all b places. The
+ordinary lower bound excludes it. The adjoint group is Q-simple
+by restriction of scalars, and the domain dimension exceeds one.
+The auxiliary descent uses gap two at every place. For the
+simultaneous finite prescriptions, the product of the type
+projectors has nonnegative trace and positive trace on the chosen
+representation. Their number is finite for each datum. One split
+supercuspidal test still forces a single cuspidal block.
+
+There is a genuine parity change. Compare the rank-six definite
+target to a hyperbolic Hermitian space. The determinant ratio is
+negative at every real place, so its product of local quadratic
+characters there is -1 for b odd. The finite product must be -1.
+One cannot prescribe the hyperbolic six-space everywhere finite.
+In doubling retain the prescribed hyperbolic lattice preimages at
+the coefficient places and the positive real vacua. Leave the
+exceptional finite places free in the expansion at zero. One may
+include a spare inert place away from all prescriptions with the
+compact graph-chart section giving nonzero integral. The original
+unfolding, incoherent vanishing and coherent extraction under the
+central nonvanishing assumption then give a global definite space
+with the necessary parity. There is no need to force which finite
+place carries it. At the auxiliary type places the Whittaker
+embedding concerns the hyperbolic *source*. The projected target
+at a bad place is not prescribed by an enhanced label. Put all
+exceptions of the resulting pair into the fixed support before
+raising. This also explains why assuming an everywhere finite
+hyperspecial definite level would break this extension.
+
+The fixed-period surjection and evaluation involve only finitely
+many additional local factors. Use inert-check.org at every v
+above ell. The good split and good inert Euler comparisons are
+local at places of B. For the inert Jacquet calculation replace
+the local residue size by the norm of the place. The positive
+exponents and the reciprocal pairs are unchanged. In particular
+the partial odd product is still the cuspidal six-block times
+one zeta function of F. Agreement at all but finitely many places
+of B, including those of larger residue degree, follows from the
+local comparisons, not just the completely split Chebotarev set.
+The odd pole argument must keep this stronger statement.
+
+* Product geometry and the split polynomial
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c42342a446f
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Use F times K on V direct sum K, with the same division by the
+auxiliary torus coordinate. At the raised signatures the selected
+Lie multiplicities are (n-1,1), then b-1 copies of (n,0), and
+(1,0) on the line. The abelian dimension is bn+1. The Shimura
+dimension is n-1. The distinguished pair fixes the embedding of
+F in the reflex calculation. In the hyperbolic use b copies of
+(3,3) and the line. The latter datum only needs the cohomological
+bound, not the same reflex field as the raised datum.
+
+At the completely split rational P the local group in
+Hamann–Lee Assumption 1.8 has b split rank-n blocks and one
+rank-one block with common similitude. Each individual local
+degree in the first row of Table (1) is one. The quantity s(G)
+is zero. Neither the number b of factors nor a comparison of
+roots between different blocks enters. Use a primitive diagonal
+for rank six and the transported wild test for rank seven.
+For the former the system is defined over Q. For the latter
+choose the restrictions in the normal closure simultaneously
+as above. Thus a completely split P congruent to one modulo ell
+is available separately for each rank outside any finite set.
+Theorem 5.2 gives the required ordinary bound for the hyperbolic
+case and concentration by properness for the raised cases.
+If needed, shrink levels away from P. At a distinct completely
+split rational prime of order ell-1 modulo ell the factors
+GL_n of the residue field have order prime to ell since
+n <= 7 < ell-1. This stays true for their b-fold product.
+For deeper principal levels the extra indices are powers of
+that auxiliary prime. Neatness does not require control of a
+permutation group on b factors. The factors are labelled by
+the order action and are not permuted in the level group.
+
+In C1554/ordinary-frobenius.org there are now b+1 pairs of
+idempotents. At the distinguished pair retain the height n
+dimension one group G. At every other rank-n pair the selected
+part has dimension and height n, and the opposite part dimension
+zero. The auxiliary line has the analogous full and zero parts.
+At a completely split prime the diagonal CM point proof uses
+F^n times K, giving 2(bn+1) height-one pieces up to isogeny.
+Only G admits a variable choice of subgroup in the correspondence
+C_i. On every remaining pair use the full selected kernel and
+the zero opposite kernel. This remains a single choice in
+families. In the comparison of a pure étale branch followed by
+Frobenius with a mixed branch followed by C_0, the remaining
+pairs take the full selected kernel twice. No extra degree
+multiplies the two relative lengths P^i and 1. The polynomial
+therefore still has degree n and coefficient exponent i(i-1)/2.
+The torus constants remain an equivariant inclusion with no
+division by a class number.
+
+* Moving prime and integral descent
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c41307418bc
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Take Chebotarev over B and a degree-one place outside the fixed
+support. Since B/Q is Galois the rational prime p splits completely
+in B. The retained quadratic coset makes every place over p inert
+upstairs. Raise at just the chosen place. Its CM completion is
+the unramified quadratic extension of Q_p. The other b-1 places
+remain hyperspecial. The affine argument uses the CM subgroup
+of index two, hence only its two cosets and the conjugate odd
+kernel for that involution. There is no extra factor b in the
+square of Frobenius. The normal closure for rational split
+tests and the degree-one choice for the moving prime serve
+different purposes.
+
+LTXZZ 3.3.3–4 gives reflexive closure F since F is Galois.
+The type induced from K has local reflex degree two at p.
+In §5.1 choose the totally positive element of valuation one
+at the selected place and zero at all the others over p by
+weak approximation. The semilocal lattice basis and simultaneous
+isogeny of C1554/fermat-lift.org retain all b integral conditions
+over p. The de Rham line and reduced Hermitian matrix calculation
+is performed at the single selected embedding. Thus its field is
+still F_{p^2}. No return power depending on b replaces the actual
+Frobenius. Neatness gives the same stabilizer argument. Theorem
+5.2.5 is for every allowed away level. Remark 5.2.8 explicitly
+covers every other place over p when B differs from Q. This
+last point is essential to the fixed support after killing x.
+The rank-six and rank-seven special fibres, the marked flags
+and the weight calculation depend on the local ranks and p,
+not the abelian dimension bn+1. Retain the same integral model
+and incidence inputs on each new datum.
+
+* Odd parity and even reconstruction
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c403f099ab0
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+For two occurrences with the same full finite part compare their
+two global smaller Hermitian spaces. At each of the b-1 compact
+places the odd source is trivial and both smaller signatures have
+odd negative index. Thus the *ratio* of determinants has local
+quadratic character +1 at every compact place, even when the
+individual determinants have a different global parity from the
+biquadratic case. Conservation handles all finite places and the
+product formula fixes the remaining parity. The Galois separation
+uses one distinguished embedding, six nonzero weights and the
+same order-seven scalar. No b-fold tensor product of these
+six-blocks is taken.
+
+Replace the four field automorphisms in the dense simple-spectrum
+argument by all 2b automorphisms of F. This is a finite intersection
+of open dense sets for each fixed level, including both orientations.
+Pass to the normal closure to get completely split rational primes.
+The six-dimensional annihilator, component bound, residual
+two-unipotent calculation and 36 matrix units have the same size.
+There is no factorial in 2b here. The sole possible monodromy
+entry is at the selected place. All other places above p are
+already unramified. Hence the quotient with x killed is over one
+fixed support for this datum.
+
+* Coefficient comparison and deformation
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c3f5b248f25
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+At ell, if B is inert the real completion has degree b, which
+is odd. An inert K therefore stays nonsplit upstairs. This is
+a difference from the real quadratic case. The CM residue degree
+can be 1, 2, b or 2b. Use all coefficient places and their actual
+degrees f in phi^f and the purity bounds. The same self-dual
+lattice, étale descent, smooth proper comparison and de Rham
+open-complement reasoning applies over these unramified bases.
+Hodge intervals come from cohomology degrees five and six,
+not the abelian dimension. In LTXZZ §2 the standing requirement
+is odd ell unramified in F. Lemmas 2.2.6–7 bound the widths by
+ell-2 and (ell-2)/2 as used. No bound on the unramified degree
+appears. Keep Breuil's crystalline limit input over these bases.
+For the adjoint H_g condition restriction to the CM completion
+and corestriction costs at most the local quadratic degree.
+
+In Allen Theorem A take the automorphy field to be F itself.
+Exclude zeta_ell in F by unramifiedness at ell, replacing the
+old small-degree argument. The residual action over F(zeta_ell)
+retains the perfect special linear subgroup by abelianity. The
+adequacy inequality ell > 2(6+1) is unchanged. The finite
+cocycle count, stabilized trace contradiction, cotangent length
+and determinant trick are for one field and curve at a time.
+The support, coefficient extension, period valuation, adjoint
+bound, local multiplier and raising depth may all vary with b.
+Only their independence of the subsequent moving level within
+that datum is used.
+
+* Source checks and limits
+:PROPERTIES:
+:ID: org:01a27a30-65a0-725c-a5ca-4c3ed6c5cc96
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+I checked the indicated primary passages in the shared text
+cache, in addition to the linked private calculations. These
+are targeted reads of hypotheses and degree dependencies.
+
+- Labesse-CBCM-2011, §5 introduction, 5.1, 5.2 and 5.3.
+  SHA-256 5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865.
+- arXiv:2309.08705, Table (1), 1.8–9, 1.15–16 and 5.2.
+  SHA-256 54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450.
+- arXiv:1912.11942, opening of §2, 2.2.4–7, 3.1.11,
+  3.3.2–4, §5.1, 5.2.5 and 5.2.8.
+  SHA-256 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+- arXiv:1411.7661, Theorem A and adequacy criterion following it.
+  SHA-256 3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879.
+
+The remaining gates are the same imported theorem, geometric
+and integral comparisons for each datum, plus the unramified
+lattice normalization in inert-check.org. This extension does
+not establish any older admissibility or packet statement, any
+simultaneous bound in the degree, or an analytic exclusion of
+the additional Artin factors.

@@ -1,0 +1,159 @@
+#+title: C1639 · One imaginary companion suffices
+#+date: 2026-12-15
+
+* Conditional theorem
+:PROPERTIES:
+:ID: org:01a27a30-663f-724b-aa4f-ad3bef589367
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Let \(E/\mathbf Q\) be non-CM, \(T=\mathrm{Sym}^5V_\ell(E)(-2)\)
+in the covariant convention, and \(\Pi\) the unitary symmetric fifth.
+Take a good coefficient of full elliptic image in any row of
+[[file:../C1555/endpoint.org][the endpoint table]]. Let \(K\) be *any* imaginary quadratic
+field unramified at \(\ell\). Use the analytic inputs of
+[[file:tame.org][the simultaneous twist lemma]] and the geometric, automorphic
+and integral comparison inputs of [[file:disposition.org][the reduced implication]]
+on the auxiliary fields specified below. Then
+\[
+ L(1/2,\Pi)L(1/2,\Pi\chi_K)\ne0
+       \quad\Longrightarrow\quad H^1_f(K,T)=0 .
+\]
+For just the rational Selmer conclusion one auxiliary sign
+suffices. The full assertion uses the two-sign argument.
+In particular a nonzero rational finite class forces
+\(L(1/2,\Pi)=0\) as soon as **one** such imaginary twist is
+known nonzero, even if other companions are known to vanish.
+No direct comparison on a nonproper rank-six variety over
+\(K\) enters. No residual vanishing is claimed.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27a30-663f-724b-aa4f-ad3ad5ae3a9a
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+Suppose both values nonzero. Use the list \(1,\chi_K\) in
+the tame lemma. Fix a sufficiently large odd prime \(b\ne\ell\).
+Choose one good \(r\equiv1\bmod b\) in its Chebotarev set,
+split in \(K\), away from the fixed exceptions, with \(\ell\)
+a \(b\)-th power modulo \(r\). Let \(\theta\bmod r\) have
+order \(b\). Its kernel cuts out the totally real cyclic field
+\(B\) of degree \(b\), with \(\ell\) completely split. Put
+\(F=BK\). Global base change and Artin formalism give
+\[
+ L(1/2,\Pi_F)=
+ \prod_{i=0}^{b-1} L(1/2,\Pi\theta^i)
+                    L(1/2,\Pi\chi_K\theta^i)\ne0 .
+\]
+Use compatible local factors throughout. It would suffice to
+compare partial products with finitely many regular nonzero
+local factors omitted. Only this one auxiliary field needs
+the reduced implication after the choices have been made.
+The sufficient hypothesis that the imports apply throughout
+the candidate set avoids any uniformity or effectivity claim
+about the large-prime threshold.
+
+Apply [[file:degree-check.org][the degree check]] together with [[file:unramified.org][the coefficient-place proof]].
+Their role is to justify the following extension of the private
+argument to this \(F\).
+
+1. Keep \(K\) itself for the auxiliary line, the norm character
+   and the parallel orientations. An abelian extension preserves
+   the residual special linear subgroup. This rules out inducing
+   self-twists at both cyclic steps. The coefficient splits in
+   \(B\) by construction, so each coefficient completion in
+   \(F\) has degree one or two. Allen's root-of-unity exclusion
+   follows from unramifiedness at \(\ell\).
+2. Apply the fixed hyperbolic comparisons at all \(b\) real
+   places. [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf#page=41][Labesse §5]] requires degree at least two.
+   The first ordinary cohomology cutoff is \(9b\), the second
+   archimedean cross gap is two at every real place. Prescribe
+   positive definite real targets in doubling. For odd \(b\)
+   the determinant ratio against the hyperbolic six-space has
+   product \(-1\) at infinity. Leave **finite exceptional
+   spaces free** in the coherent extraction. Fix the spherical
+   coefficient data, add an unrestricted inert place if needed,
+   and use the nonzero unfolded value to obtain a coherent
+   summand. It automatically has finite product \(-1\). Do
+   not require the definite space to be everywhere hyperbolic
+   at finite places. The change for raising reverses one finite
+   and one real sign together.
+3. At each auxiliary rational prime prescribe the transported
+   compact type at all \(b\) places. Use complex conjugation
+   on \(F\) and the two elliptic signs at two separate large
+   primes. The finite evaluation and projection argument uses
+   \(2b\) such places and one split supercuspidal test. Take
+   split genericity at each block separately. The rank-seven
+   pole needs the fixed transfer at almost every place of
+   \(B\), including inert places. In the odd parity comparison
+   the other \(b-1\) compact signatures cancel in the determinant
+   ratio. Neither test requires a bound \(b<\ell\).
+4. Raise at one place of degree one of \(B\), keeping the
+   other \(b-1\) hyperspecial. This tests the square over
+   \(\mathbf F_{p^2}\). All length and torsion calculations
+   use that distinguished place. At a split polynomial test
+   the other selected factors have the full kernel, hence
+   no extra variable subgroup or multiplicity. The abelian
+   dimension changes to \(bn+1\) but the raised cohomological
+   degree stays \(n-1\). Apply the same interval and integral
+   comparison at each coefficient completion. Keep every
+   fixed denominator and finite omission specific to \(F\)
+   before raising.
+5. For any nonzero finite class over \(F\), project under
+   \(F/B\) and choose the auxiliary sign accordingly as in
+   [[file:../C1555/both-signs.org][the affine proof]]. The restriction calculation uses
+   an index-two subgroup irrespective of \(b\). Apply the
+   [[file:disposition.org][coordinate and reciprocity argument]] to obtain a
+   contradiction. This gives \(H^1_f(F,T)=0\).
+   Restriction from \(K\) preserves the finite conditions and
+   corestriction after restriction multiplies by \(b\).
+   This proves the theorem.
+
+The degree check was directed and separate from the earlier cold
+review. Original SHA-256 before stamps
+=37267292627b7fbd700b3c46e2d9fadcbfee516ed012a443c171c65d5255be1d=.
+See [[file:terra.org][Terra's field comparison and induction obstruction]],
+original SHA-256
+=a9805496e7646215b5da2743043649c97b1435f369e5bb54b3c9c778b04cde64=.
+The new tower requires additional theorem applications. The
+old proof using three companion bounds only needs the one
+fixed biquadratic field.
+
+* Consequences and exact remaining input
+:PROPERTIES:
+:ID: org:01a27a30-663f-724b-aa4f-ad397c357106
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+
+- With the usual identification by restriction and the two
+  quadratic idempotents the conclusion over \(K\) includes
+  both rational spaces for \(T\) and \(T\otimes\chi_K\).
+  Descent of the local conditions follows by restriction and
+  averaging on inertia away from the coefficient and on the
+  crystalline period coefficients at the coefficient.
+- In the reciprocal family, fix one sufficiently large good
+  coefficient in the progression of [[file:../C1555/2026-12-15-reduced-transfer.org][C1555]]. Delete its
+  finite ineffective exceptional set. The class is rational
+  and nonzero at that coefficient. Subject to the new inputs,
+  either the rational central value vanishes or **every**
+  imaginary quadratic twist unramified at that coefficient
+  vanishes. On the latter branch, by [[file:half.org][the odd conductor argument]]
+  and after a further finite deletion, the even-sign imaginary
+  twists prime to the conductor and the coefficient have
+  positive natural density and each vanishes to order at
+  least two. In that population the conditional fraction
+  of zeros is one. The logarithmic half theorem requires
+  only biquadratic applications and remains independent.
+- On 176c2 the exclusion of the twist by \(-33\) already
+  suffices here. For =sym5-fano-second-fibre= the exclusion
+  at \(-8\) suffices. These are the imaginary fields of
+  discriminants \(-132\) and \(-8\), respectively. Use the
+  previous [[file:disposition.org][analytic checks]] for the additional order statement.
+- No choice among the two branches follows just from the
+  existence of the class. The formal order assignment in
+  the field comparison illustrates why. Every CM permutation
+  representation has trace zero at complex conjugation,
+  whereas all the new tame characters are even. Nonvanishing
+  for one *odd quadratic* companion per fibre would finish
+  this route. The argument has not supplied it.
