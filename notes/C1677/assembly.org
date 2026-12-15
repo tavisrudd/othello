@@ -220,38 +220,42 @@ Use [[file:affine.org][the finite fibre proof]] in this order.
    on both conjugate split factors. Its cyclotomic
    character is one. This supplies the odd completely
    split concentration test independently of w.
-2. Choose a lift s outside \(G_F\) over k with elliptic
-   image of order 14 modulo \(29^n\) reducing to diag(5,20).
-   The unique line fixed by its square in T[n] is fixed
-   before squaring. On the elliptic kernel at that level
-   z surjects onto T[n] by the central involution,
-   irreducibility and Nakayama. Translate s there to make
-   the projection of \(z(s^2)\) onto that line a generator.
+2. Use [[file:dual.org][the exact-depth prescription]]. Let a generate
+   \(\mathbf F_{29}^\times\), α its Teichmüller lift.
+   Prescribe on E modulo \(29^{n+1}\) a lift s outside
+   \(G_F\) over k with action
+   \((1+29^n)\operatorname{diag}(\alpha^3,\alpha^2)\).
+   The last line on T[n] is fixed before squaring.
+   On the elliptic kernel at depth n+1, z surjects onto
+   T[n] by the central involution, irreducibility and
+   Nakayama. Translate s there to make the projection
+   of \(z(s^2)\) onto that line a generator.
 3. Freeze the resulting affine action. On its kernel K
-   over F, keeping the entire elliptic action at depth n,
+   over F, keeping the elliptic action at depth n+1,
    Γ=r(K) contains both the tame generator and a monomial
-   six-cycle from Frobenius raised to \(d=7\cdot29^b\)
-   for b sufficiently large. Also \(s^{2d}\in K\).
-   Conjugate duality on r gives
+   six-cycle from Frobenius raised to \(7\cdot29^b\)
+   for b sufficiently large. Also \(s^{28\cdot29^b}\in K\).
+   Conjugate duality gives
    \(r(shs^{-1})=A r(h)^{-t} A^{-1}\) for \(h\in G_F\),
-   hence \(r(s^2)=a AA^{-t}\) by Schur. Apply the
-   [[file:square.org][six-line lemma]] with the coprime exponent d as in
-   [[file:affine.org][the extension]]. Varying s in this fibre makes
+   hence \(r(s^2)=c AA^{-t}\) by Schur for a scalar c.
+   Apply the [[file:square.org][six-line lemma]] with [[file:one-arrow.org][the primitive ratio
+   amendment]], allowing the block permutation coset to
+   have order four. Varying s in this fibre makes
    \(r(s^2)\) have simple spectrum disjoint from the
    prime field. No joint image assumption enters.
 
-Apply Chebotarev on the finite data, including the
-affine action. Use a degree-one place of k inert in F over
-a sufficiently large p with \(p\equiv13\bmod29\).
+Apply Chebotarev on the finite data, including the affine
+action. Use a degree-one place of k inert in F over a
+sufficiently large p with \(p\equiv a^5\bmod29\).
 Write w for the place over it in F and \(q=p^2\).
-On T the arithmetic roots at w reduce to
+With \(y=a^2\) of order 14, the arithmetic roots on T
+at w reduce to
 \[
-                        24,7,25,23,20,1.
+                       y^5=q,\ y^4,\ y^3,\ y^2,\ y,\ 1 .
 \]
-The first is q modulo 29. By duality the two simple roots
-at 1 and q have equal depth
+The two extreme roots give exactly
 \(L=v_\varpi\det(1-\Phi_w\mid T)=v_\varpi\det(q-\Phi_w\mid T)
-\ge m=en\), finite by purity. The odd off-center roots avoid
+=m=en\) by the scalar perturbation. The odd off-center roots avoid
 all prime-field values. This gives the central tensor test.
 No ratios among the six off-center odd roots enter. The real
 reflex subfield in LTXZZ 3.3.4 splits at p since F is Galois
@@ -273,7 +277,17 @@ descent, taking traces at one auxiliary index, without dividing
 by the torsor order.
 
 On the generic factors write \(A=H^5(3), B=H^6(3)\)
-with integral localization. Apply the [[file:../C1554/pel-shift.org][PEL product test]]
+with integral localization. At the good split primes use
+the reductions of the spherical characters of \(\Pi_0\)
+and \(\Pi^\natural\boxplus1\), respectively, in the pullback
+orientation below. Thus before twisting the minuscule
+operator \(U_i\) has value \(P^{i(N-i)/2}\) times the
+ith elementary function of the normalized roots at the
+labelled place, with a consistent dual label on reversing
+the convention. The counting tests transform under the
+adjoint (inverse double coset) by these characters. The
+odd geometric lift belongs to the adjoint localization
+for contraction. Apply the [[file:../C1554/pel-shift.org][PEL product test]]
 and Hamann–Lee 5.2, with the even and odd split tests above,
 for concentration and freeness. These test primes may be
 chosen afresh away from w. Apply the [[file:../C1554/ordinary-frobenius.org][ordinary split relation]]
@@ -291,8 +305,15 @@ The [[file:../C1554/coefficient-geometry.org][good model comparison]] gives crys
 
 Lift the definite f₁ to the integral fixed class on the model
 and restrict to the generic fibre. Use [[file:../C1554/packet-forcing.org][full away equivariance]]
-on the separate odd tower. Consider in turn every full finite
-isotype with nonzero rational projection of this restriction. All its automorphic contributions
+on the separate odd tower. The lift J satisfies
+\(J^*J=u^2 I_{\rm odd} T^\circ\) there on definite
+functions, with u=p+1. Both operators have unit spherical
+value by odd avoidance. Consider in turn every full finite
+isotype with nonzero rational projection of the restriction.
+The corresponding Hecke projector commutes with Galois.
+We compare occurrences only within that full type, including
+the p-components. The comparison with the definite test
+is away from p alone. All its automorphic contributions
 have the stated good standard factors, including inert ones,
 so the singleton gives a pole at one. The cuspidal block is
 regular and nonzero there.
@@ -313,7 +334,7 @@ or all weights nonzero in the projected cohomology.
 Apply the [[file:../C1554/odd-by-parity.org][seven translates argument, lines 209–304]].
 The split relation extends to every Galois element by
 density. In the joint semisimple image the kernel on R
-is unipotent and thus trivial, so the order-seven scalar
+is unipotent and thus trivial, so the scalar of order t−1
 is central. Its two eigenspaces are trivial or supported
 on R respectively, by translating seven times against six
 roots. The second has no weight zero by the exterior-power
@@ -340,7 +361,10 @@ the extending class after translation is vertical. Apply
 [[file:../C1554/rank-six-intersections.org][the corrected rank-six products]] (second factor \(p^3+1\),
 Lie index \(3-j-1\) for one Lie class). Its first two
 coordinates have unit minor \(u^2ID\) for u=p+1. The
-vertical values lie in (G), \(G=uR_{\rm row}-I\), of
+[[file:one-arrow.org][unit and valuation tests]] use the three pairs with
+exponents ±5,±3,±1 at the primitive a. In particular use
+the derivative at a simple root in place of the old
+numerical evaluation at 13. The vertical values lie in (G), \(G=uR_{\rm row}-I\), of
 valuation L. On the graph the value is the period times
 a unit, including the odd simple-root factor. Consequently
 \[
@@ -375,18 +399,32 @@ Retain only split primes simultaneously simple on those
 systems and their conjugates, dense up to conjugacy.
 The polynomial now recovers traces and polarization.
 
-Over the integral retained image S, use the Hensel
-projector at 1 and its two-sided translates, with
-[[file:../C1554/coefficient-descent.org][matrix units]], to get the integral detected summand
-\(V\otimes_S U\) of A. The complement misses the
-q-root and hence has no fixed inertia cohomology. Thus
-d is entirely detected. Use the idempotent on the
-generic lattice only. The [[file:../C1554/raised-support.org][first-page weight calculation]]
-gives arithmetic roots 1, roots of absolute value p
-and q. The only possible inertia entry is \(x:1\to q\)
-in the Hensel decomposition. The residual-one part of
-inertia cohomology is \(C=U/xU\). Put
-\(Z=\det(q-V(\Phi_w))\). Then \(xZ=0\) and \(Zd=0\).
+For this prime choice the scalar times determinant-one
+diagonal on E[29] at Φ is \(a^5\operatorname{diag}(a,a^{-1})\).
+Use [[file:compression.org][the six translates]] with this substitution
+in place of the old 13. Retain just \(P^{-3}U_1\) at
+these primes. Let S be the image on detected systems.
+Use the Hensel projector at q and the upper and lower
+unipotent translates with indices 0 through 5. The
+Gram determinant reduces to \((5!)^6\). This recovers
+a free rank-six representation V, the detected integral
+summand \(V\otimes_S U\) of A, and the representation
+on adjoining the target character. The complement
+misses q and hence has no fixed inertia cohomology.
+Thus d is entirely detected. Use the idempotent on the
+generic lattice only.
+
+Use [[file:one-arrow.org][the tame relation and polarization]] in place
+of the even weight spectral sequence. In the six Hensel
+lines, the only residual ratio q occurs from 1 to q.
+Nakayama on the other entries of tame inertia minus
+one leaves only \(x:1\to q\). Write \(b_0,b_5\) for
+the Frobenius roots near 1 and q. As Φ is the square
+of a lift over k, conjugation fixes it up to conjugacy.
+Polarized traces give \(b_5 b_0=q\), so the tame
+relation gives \(xZ=0\) for \(Z=b_5-q\). The
+residual-one part of inertia cohomology is \(C=U/xU\)
+and \(Zd=0\) since Frobenius acts there by \(b_5/q\).
 
 Let J be the ideal of differences from φ₀ for retained
 split operators. Use the [[file:../C1554/uniform-traces.org][joint trace algebra]] after
@@ -403,23 +441,26 @@ period, moving data and z. The determinant trick gives
 a split representative s of target value \(\varpi^{h_0}\)
 with \(sJC=0\).
 
-Use [[file:../C1554/direct-coordinate.org][the direct quotient]]. Trace comparison identifies
-the system modulo J with the target, so \(x\in J\)
-and \(ZsC=\varpi^L sC\). Also
-\(C[Z]\cap ZC=0\), since \(Z^2v\in xU\) implies
+Now \(C[Z]\cap ZC=0\), since \(Z^2v\in xU\) implies
 \(Z^3v=0\) and then \(Zv=0\) on the torsion-free
-O-lattice by generic reducedness. If \(\varpi^i d\)
-vanishes in \(U/(J,\varpi^m)U\), multiplication by
-\(\varpi^{L-m}s\) puts it in this intersection. Thus
-the vertex implication for that actual split representative gives
+O-lattice by generic reducedness. The joint representation
+modulo J is the target, so \(x\in J\) and Z reduces
+modulo J to a scalar of valuation L. Put
 \[
-            i+L-m+h_0+a'\ge L.
+     P_L=U/(J,\varpi^L)U=C/(J,Z)C .
 \]
-One cyclic coordinate preserves the surviving exponent.
-Compose with the detected projector. This gives a single
-global map on A to the dual Tate target modulo \(\varpi^m\)
-whose value on b has singular exponent at least
-\(m-a'-h_0\) in uniformizer units.
+If d dies in \(P_L\), then sd belongs to that zero
+intersection. The vertex implication gives \(L\le a'+h_0\).
+Consequently for \(L>a'+h_0\) some linear functional
+\(P_L\to O/\varpi^L\) detects d by elementary divisors.
+Every such functional is realized by a global coefficient
+map from A to the dual Tate target at L, by specializing
+\(V\otimes_S U\) modulo J on the multiplicity quotient.
+The first basis column is the q-line throughout, so the
+restriction on C is exactly the chosen coordinate.
+See [[file:law.org][the integral reciprocity law]] for this construction,
+the converse and the stronger simultaneous formula for the
+whole period matrix. The single coordinate suffices here.
 
 * Reciprocity and the rank
 :PROPERTIES:
@@ -428,7 +469,7 @@ whose value on b has singular exponent at least
 :END:
 
 Take \(m=en>a'+h_0\). At w evaluation against the
-generator furnished by z detects this positive exponent
+generator furnished by z detects the nonzero coordinate
 by the perfect unramified and singular line pairing.
 Postcompose evaluation with one additive character of
 O modulo \(\varpi^m\) nonzero on that invariant. Use
@@ -460,7 +501,7 @@ The [[file:../C1308/report--176c2-basis-reader.org][independent 7-adic basis res
 rational curve and twist, giving the claimed equality.
 
 The proof of the contradiction used only the positive sign
-and one integral class. With the two signs of [[file:exponent.org][the finite argument]]
+and one integral class. With the two signs of [[file:dual.org][the finite dual argument]]
 it proves the stronger implication from central nonvanishing
 over F to an exponent bound at all levels and rational
 Selmer vanishing over F. That extra generality is optional.
