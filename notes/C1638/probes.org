@@ -361,6 +361,56 @@ the actual transported set. For planes the only exception to trivial
 projective stabilizer is a scalar multiple of the quadratic subfield
 when \(k\) is even.
 
+** Breaking a subfield symmetry with unequal multipliers
+:PROPERTIES:
+:ID: org:01a2792e-af72-73bb-947c-42a796703e77
+:ADDED: [2026-12-15 Tue 03:10]
+:END:
+Still suppose \(w=0\). Keep the target entry of the preceding test
+and \(\sum X_i=0\), but send \(\alpha_i X_i\) on external block
+\(i\) for any prescribed nonzero multipliers. Take \(r=t\) and a
+basis of an observed space \(H\) as the \(u_i\). Use coordinates
+with \(T=H\), write \(S'\) for the transported column set and let
+\(K\) be the projective scalar stabilizer of \(H\). At price \(t+1\)
+all \(t+1\) blocks must be active. The rank argument applies to the
+unscaled maps. It forces their common direction into \(K\). Thus
+success is equivalent to
+\[
+       gA\subseteq S'\quad\hbox{for some }g\in K,\qquad
+       A=\{[\alpha_0],\ldots,[\alpha_t]\}.
+\]
+Repetitions allow every nonempty pattern of size at most \(t+1\).
+
+If \(|K|\le t+1\) these experiments determine \(S'\) up to \(K\).
+Indeed, if a larger pattern fails, choose for each \(g\in K\) one
+point witnessing failure of that translate. The chosen points form
+a failed pattern of size at most \(|K|\). Consequently every pattern
+can be decided. The inclusion-maximal successful ones are exactly the
+translates of \(S'\). For example the quadratic subfield exception
+for binary planes has \(|K|=3\), so three external blocks suffice
+even there. Only the first price is needed.
+
+Even a large group poses no problem if some orbit has a single
+available point. Singleton and two-point patterns inside that orbit
+certify this property. Pick one reference point on the orbit as
+anchor and use a pair with each other projective point. There is just
+one group element taking the anchor to the available point because
+the scalar action on projective points is free. These pairs therefore
+read all of \(S'\) in a common frame.
+
+There is a real limit to these first-price measurements. If
+\(|K|>t+1\), a set missing only one point passes every pattern:
+each entry rules out at most one multiplier. So does the full set.
+Both can occur, for example with target the quadratic subfield in
+degree four over \(q>2\). Choose the omitted point inside the target,
+use a helper basis outside the target and all remaining points as
+protected columns. Such a basis exists since the complement of a
+proper subspace spans the ambient space. The remaining target points
+span the plane. This ambiguity holds for every choice of test plane:
+outside the scalar orbit both problems fail, and inside both succeed.
+It concerns the first price on these tests. P2 can distinguish the
+two sets by cardinality.
+
 ** Consequence for planes
 :PROPERTIES:
 :ID: org:01a27929-43f5-7280-be45-6a081e8da4dd
