@@ -1,0 +1,37 @@
+#+title: C1648 primary passages, main pass
+0/5 papers full text. All five partial from shared litcache PDF text
+(line numbers in text/arXiv_NUMBER.txt), arXiv versions only. For
+other sources see search.org and worker records.
+
+- Marius Fischer and Asbjørn Christian Nordentoft, Diophantine rank
+  stability and non-vanishing of L-functions, arXiv:2606.31646v1,
+  30 Jun 2026, bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  Partial 4–6, 182–201 Thm 1.3, 1273–89 Prop 2.24, 1529–1795,
+  1832–1977 §4 conditions, Lemmas 4.1, 4.3 and Thm 4.4,
+  2246–65 §4.1.1, 2405–27 Remark 4.1, 2574–91, 2632–51,
+  2756–74 Thms 5.3–4 on GL2 inputs. Direct antecedent and explicit proposal.
+- Daniel Kriz and Asbjørn Christian Nordentoft, Horizontal p-adic
+  L-functions, arXiv:2310.20678v3, 16 Nov 2025,
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf.
+  Partial 1–8, 197–211 Thm 1.2, 904–14 Prop 2.2 on augmentation units.
+- Andrew Graham and Syed Waqar Ali Shah, Anticyclotomic Euler systems
+  for unitary groups, arXiv:2001.07825v4, 22 Sep 2023,
+  28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1.
+  Partial 1–6, 109–120, 144–150 Remarks 1.3, 1.5, 2570–2642
+  Thm 7.1, 2957–3025 Cor 7.16, 3285–3306 Thm 7.20,
+  3450–3644 Prop 7.23, Lemma 7.24 and proof of 7.1.
+- Li Cai, Yangyu Fan and Shilin Lai, Euler systems and relative Satake
+  isomorphism, arXiv:2410.18392v2, 27 Oct 2025,
+  e42154d7da064f21f2909c97fc00cee27539c1a1abbdc79c1031615b0af08102.
+  Partial 1–6, 1663–75, 1720–25. Positive forward citation recovering
+  the split tame construction (GS Prop 9.27). No graph completeness inference.
+- Dihua Jiang, Binyong Sun and Fangyang Tian, Period relations for
+  standard L-functions of symplectic type, arXiv:1909.03476v3, 2 Feb 2024,
+  b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+  Partial 1–7, 1546–53 Thm 3.11, 1853–64 (4.7) index. Additional
+  primary period comparisons by Terra, see separate record.
+
+Local target partial at 671a1ceeb under notes/C1639, tame.org 9–232,
+cycles.org 1–18 and 21–150, tame-cold.org 127–145, sol-local.org
+121–end, one-companion.org 41–55, 2026-12-15-report.org 91–105
+and 186–198. Scope and proof comparison only.

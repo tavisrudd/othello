@@ -1,0 +1,32 @@
+#+title: C1648 search record, 2026-12-15
+Main pass via web.run search_query, medium. Split on runs of >=25 hyphens,
+trim, count blocks containing https:// (duplicates retained). Screen first
+line to 164 chars of first ten per query for cuspidal GL(2n), horizontal
+twists, Euler relations and simultaneous GL2 results. Some snippets (esp.
+Q7) have uninformative first lines. Zero denotes empty retrieval.
+1. [21 returned, 10 inspected] Fischer Nordentoft simultaneous nonvanishing Dirichlet twists horizontal 2026 arxiv
+2. [10 returned, 10 inspected] "horizontal" "Shalika" "Nordentoft" non-vanishing cuspidal twists higher rank 2026
+3. [0 returned, 0 inspected] site:arxiv.org "horizontal p-adic" automorphic L-functions "higher rank" nonvanishing twists 2026
+4. [10 returned, 10 inspected] site:arxiv.org "simultaneous non-vanishing" twists abelian extensions L-functions Fischer Nordentoft Shalika symmetric power
+5. [18 returned, 10 inspected] "horizontal p-adic L-functions" "Shalika" GL2n 2026 automorphic rank Euler systems tame conjecture
+6. [8 returned, 8 inspected] "horizontal p-adic L-functions" modular symbols cuspidal 2026 GL(n) site:arxiv.org
+7. [18 returned, 10 inspected] "Graham" "Shah" horizontal norm relations linear periods Shalika spherical varieties GL2n tame translates
+8. [16 returned, 10 inspected] "Diophantine rank stability and non-vanishing" cuspidal "Fischer" higher rank GL2n 2026 Nordentoft papers research
+9. [0 returned, 0 inspected] site:arxiv.org "orderly primes" "non-vanishing" L functions p-adic GL2n extensions Fischer
+10. [1 returned, 1 inspected] site:arxiv.org "nonvanishing" "Shalika" "twists" critical L-values GL(2n) finite order characters 2026
+
+Metadata only, https://sites.google.com/view/asbjornnordentoft/start
+web.run page lines 13,15,17,20,27,29,35,36,42,45 filtered for horizontal,
+non-vanishing, higher rank, Diophantine, L-function or Preprint (first
+12 hits, 200 chars). Entries 17 and 20 used to locate papers.
+No exhaustive citation graph, MathSciNet or Google Scholar coverage.
+See report and separate worker logs for promoted sources and reading depth.
+
+zbMATH Open GET https://api.zbmath.org/v1/document/_search
+search_string=ti:nonvanishing & ti:twists & ti:simultaneous
+results_per_page=10, 7/7 on 15 Dec. Identifier and first 135 chars of
+title object, manual screen for higher rank or arbitrary tame products.
+1050.11054, arXiv:2609.19649, 1287.11067, 1425.11086, 1494.11049,
+arXiv:2610.31631, 1441.11208. Broad titles remain unresolved by this
+screen. No exclusion by title alone. MathSciNet NOT COVERED (institutional),
+Scholar NOT COVERED (automation restrictions).
