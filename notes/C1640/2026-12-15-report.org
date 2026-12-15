@@ -125,9 +125,15 @@ Alternatively take \(A=E^{(-3)}\). Its companion over
 \(\mathbf Q(i)\) has the central value of the **positive**
 3 twist of E, which exceeds 0.945 in the same C1554
 certificate. At 29 the coefficient is good and the
-quadratic field is unramified. Full residual elliptic
-image for E at 29 persists under this twist. Indeed
-the index-at-most-two restriction contains the perfect
+quadratic field is unramified. The original mod-29 image
+is full. At 3 the trace −1 gives discriminant −11,
+a nonsquare modulo 29 since 7 is a nonsquare modulo
+11. At 11 the split Tate parameter has valuation three,
+so inertia provides a transvection. Its conjugate with
+a different fixed line supplies the other root group,
+and the determinant is surjective. Full residual elliptic
+image persists under twisting.
+The index-at-most-two restriction contains the perfect
 special linear group, and the twisted determinant is
 unchanged. Hence, under the varying-field transfer
 and analytic imports of C1639 at this new datum, one
