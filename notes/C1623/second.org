@@ -1,0 +1,208 @@
+#+title: C1623 · local-circuit-traversal · independent directed audit
+#+date: 2026-12-14
+
+* Verdict and hypotheses
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f1d71d2fbfb
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+Checked [[file:report.org][the report]] at 5a4fc7c97 against =thm:soundness= in
+=papers/local-circuit-traversal/commuting.tex= and the output convention
+and constructions in =main.tex=. The estimates, equality conditions
+and four-line repair pass. This check concerns the mathematics.
+Publication priority and the cited papers are outside this review.
+
+Use m ≥ 2 for traversal and soundness, and m ≥ 4 for (5). A gate is
+an arbitrary unitary on at most two qubits. Energy is tested after
+each gate. The explicit rotations use freely chosen real angles.
+There is no prescribed finite instruction set. The three-qubit
+necessity argument concerns just those three qubits, with no work
+register. The defect results instead optimize over abstract unitaries
+and spaces satisfying the block bounds, starting in the source.
+
+The lower bounds on H allow arbitrary data and entanglement at
+intermediate times. The examples use two initially clean data qubits
+with identity action of the Hamiltonian on h. Thus the upper bounds
+apply to the infimum allowing such data. The small-m exact result
+below uses the specified product endpoints, including the data.
+
+* Checks on the table
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f1c96cb497c
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+For a bit untouched by gate i, restriction to its one-slice commutes
+with that gate. Within the slice the pullback of U lies in U+G, since
+V cannot reach U. Inverting gives the corresponding bound for V.
+Thus the signed increment costs at most g_{i-1}+g_i even in a coherent
+state. Subtracting the intermediate subset costs at most 2M. Adding
+the V mass at X=111 at the end costs at most (m−1)E. This recovers
+(1) without telescoping a moving subset.
+
+On any intermediate subset the sum of the two diagonal C forms is
+at most a+c+2δw. Positivity of C bounds the absolute cross term by
+half this sum. For β≥1/2, compression gives p≤8mE and q≤mE, enough
+for (2) with room in the reported constants. For β>1 the lower bound
+on each layer gives w≤E/(β−1). In the commuting case the normalized
+layers are simultaneously diagonal with nonnegative entries summing
+to one. The inner product expansion therefore gives the stated
+bound independently of the size of either individual kernel.
+
+The return vector with a minus sign is proportional to
+−|0⟩+√r|1⟩, as required for the same B kernel. During marking and
+merging, even the decomposed parity gates preserve the endpoint
+supports of both registers. During the three flips controlled by h,
+only h=1 visits intermediate X. After merging, all occupied branches
+again have h=0. Each pair advances (1/r−r)Q in U, returning V in full.
+The definition of Q is exactly the initial U budget identity.
+The count with the longer preparation is 64n−27. The cleaner
+preparation using (3) also works since Q≤1/2. No three-qubit
+controlled gate or measurement is needed.
+
+The substitution n=floor(m/64) preserves every bound uniformly for
+m≥256 since m/128≤n≤m/64. In particular, for the commuting
+small-β example with βn<4 the apparent loss in the square-root
+regime is bounded by √(βm)<√512. The exact scalar upper bound below
+covers 2≤m<256 at the cost of an absolute factor in the table.
+
+* Three-qubit equality and strict superpositions
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f1b518805b5
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+At gate i the branch vectors on the acted-on pair need just one
+common Gram matrix. The two inner products are positive square roots
+of the reported ratios, so equality of the ratios suffices. For m=2
+the intermediate state is entirely outside in the exact transfer.
+For strict endpoints with m=2 set the sole l to zero. Both constructions
+work without interior gates.
+
+Conversely equality forces the whole nonsource component into the
+target by equality in orthogonal projection. Consequently each
+intermediate outside component has the two fixed opposite bits in
+the report. Only the weight-one part can contribute to the incoming
+overlap with 00 and only the weight-two part to the outgoing overlap
+with 11. This survives changes of the spare bit and arbitrary phases.
+The last gate has two populated branches for 0<τ<1, forcing zero
+overlap. Backward recursion starts with l_{m−1}=0. The largest
+multiplier is (m−2)p/(1−(m−2)p), which is at most one exactly in (3)
+when m≥3. At τ=1 the disappearing branch removes this constraint.
+
+For (5) the proposed q gives (m−2)p+q=(m−1)p/(1+p)=τ and p<τ.
+If the deficit D is small as assumed, every increment is positive.
+The outside mass minus the increment equals
+|a|²+|b|²+2‖g‖² in each pair. At the last pair, |A|²≥ε−D and
+|B|²≥τ−ρ follow by splitting on b_m. Off-diagonal cancellation for
+b_m costs at most 2√D, hence |f_0|≤√(8D/ε).
+The loss in the lower estimate of H is bounded by
+(1+3+1+1)√(D/ε). Comparison with the upper estimate adds at most
+one more such unit. This checks 49 and the positive part in (5).
+
+* Defects and the necessity of a fourth line
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f1a2f987651
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+Write the incoming, middle and outgoing rotation angles as a,d,b.
+Take distinct incoming and outgoing outside lines. The source to
+target entry has modulus sin d and the target to source entry has
+modulus |cos a sin d cos b|. The unused incoming amplitude from a
+target basis vector never visits the outgoing plane. Alternating
+the lines works at every step including a zero jump. The same
+construction allows a different cap at each step, as used in (4).
+If the last state is required in S+T, the final split is already
+absent. In (4) the interior intervals have disjoint interiors and
+total length at most d in [a,b]. Moving their mass toward π/4
+maximizes the integral of sin(2θ). For m=2 the length is zero and
+the two jumps coincide.
+
+Four dimensions can be necessary. Take m=3, both defects zero
+at every gate, peak cap 1/2 and exact transfer. In dimension three
+each of S,T and the outside must then be a line. Equality forces
+masses (1/2,0,1/2) and (0,1/2,1/2) at the two intermediate times,
+in that order of spaces. Gate two must send the outside line to T
+and S to the outside line. Unitarity sends T to S, contrary to the
+reverse bound. This obstruction is already present for zero defects.
+
+* Edge constants and short circuits
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f193a6d388e
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+The sharp X traversal with Y fixed and A=B=βI/2 gives
+F≤F_c≤β/[2(m−1)] for every m≥2. For commuting data normalize the
+layers as in the report and form K' from them. Then K≥βK' and the
+compressions of K' to both U and V equal Π_X/2. Using the notation
+of =thm:soundness= gives
+\[
+ \sqrt{p_i}\le\sqrt{2(E-g_i)/\beta}+\sqrt{q_i}.
+\]
+Since 2/β≥1 and q_i≤(m−2)E for i<m, one has
+p_i+g_i≤E(√(2/β)+√(m−2))². Summing by =eq:extra= gives
+\[
+ F_c\ge \frac{\beta}{2(m-1)(1+\sqrt{\beta(m-2)/2})^2}.
+\]
+This determines the leading constant as βm tends to zero. For β≥1
+we also have H≥(β−1)Π_X with identities implicit, hence
+F≥(β−1)/(m−1) by X traversal. This determines the leading constant
+for both classes as β tends to two, with equality at two.
+
+In fact F=F_c=β/[2(m−1)] for every 2≤m≤6 and all allowed β.
+At a cut use either the prefix from the initial state or the inverse
+suffix from the exact endpoint. Form the graph on qubits joining
+the supports of two-qubit gates in that segment. Its components
+have product state since the endpoint was a product.
+
+Suppose the three Y bits are split across components. Project onto
+any fixed intermediate string of X. This preserves the product
+across components. If p,q,g are the resulting unnormalized masses
+on U,V,G, then g≥2√(pq). Indeed, split the components into two
+groups each containing Y bits. The two mixed outcomes (all zero
+on one group and all one on the other, or vice versa) have product
+of probabilities pq. Since ‖A−B‖≤2−β by the contraction bounds,
+the contribution to E at this string is at least
+\[
+ \tfrac{\beta}{2}(p+q)-(2-\beta)\sqrt{pq}+g
+ \ge \tfrac{\beta}{2}(p+q+g).
+\]
+Here and below a contribution means the contribution to the energy
+at this cut. Summing gives energy at least β/2 times the intermediate
+X probability. This also holds if the three Y bits are connected in
+a segment of at most two gates, since then X stays at its endpoint.
+These cases cover every cut through m=5. X traversal now suffices.
+
+For m=6 only the middle cut remains. Assume both halves connect
+the three Y bits. Each half touches at most two X bits. Hence the
+middle state has one fixed zero and one fixed one in X. Together
+the halves touch all X bits, so one half touches two. Its three
+gates must be two gates solely on Y and a separate gate on the two
+X bits. Thus Y is independent of the data and q, its probability
+of 111, is at most E by two-step traversal on that half in the
+appropriate direction. Write a,b for the data expectations of A,B.
+If c is the smaller and e the larger squared overlap of Y with
+the two flags, then c+e=1−g and e−c≤2√q. Minimizing the weighted
+sum over a,b in [0,1] with a+b≥β gives at least
+β(1−g)/2−min(β,2−β)√q. Including g gives
+\[
+ E\ge\beta/2-\min(\beta,2-\beta)\sqrt E.
+\]
+If E≤β/10 this implies E≥β(1/2−1/√10)>β/10, a contradiction.
+Thus this last type of cut cannot improve on the scalar example.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c3-68cf-7347-9dab-7f18a62a1f4d
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+The ej + tt check settled dimension necessity for two-sided defects,
+the two limiting constants above and the short-circuit range through
+six. The first length admitting a strict improvement over the scalar
+example for 0<β<2 remains undetermined by this check. A shorter
+explicit circuit or a longer obstruction is needed. The proof uses
+exact product endpoints for the graph argument only.
