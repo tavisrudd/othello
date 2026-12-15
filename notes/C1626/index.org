@@ -57,3 +57,5 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:words-check.org][Word audit, rank lower bounds and independently weighted graphs]].
 [[file:joint-check.org][Sharp simultaneous depth and the four-mark exception]].
 [[file:sharp-audit.org][Independent audit of sharp depth and the four-mark scalar]].
+[[file:../C1629/index.org][C1629 · paired-division-fields revision]].
+[[file:../C1634/index.org][C1634 · strand-deletion-images revision]].

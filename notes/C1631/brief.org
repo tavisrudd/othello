@@ -1,0 +1,30 @@
+#+title: transvection-paths · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1625/index.org][C1625]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-d878-74f1-b750-782f5d4c5e4c
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For arithmetic group and computational algebra readers. Give an exact test for arbitrary direction lists, including two. Two groups can have the same path data and the very same additive lattice while the ratios of their finite orders follow any prescribed eventually constant binary-log gap vanishing at the first two precisions, as rank varies.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-d878-74f1-b750-782e843a8fef
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Start from the integral chart and [[file:../C1625/fibres.org][linear obstruction]]. Present [[file:../C1625/depth.org][the sharp one-level bound]] before the [[file:../C1625/grid.org][small signed example]]. Put [[file:../C1625/independent.org][delays and variation]], [[file:../C1625/independence.org][the second relation]] and [[file:../C1625/switch-check.org][actual lattice equality]] in a single structural section. Distinguish integral kernels from kernels at requested precision. Preserve the basis theorem as the transparent special case.
+
+Show two coinciding cost matrices and the one missing dimension swapping sides. Check bit complexity before any complexity claim. Compare dyadic congruence subgroups, integral Lie methods and order estimates. Do not infer optimal ambient rank.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-d878-74f1-b750-782d1aa65451
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

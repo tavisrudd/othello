@@ -1,0 +1,30 @@
+#+title: strand-deletion-images · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-dd02-709e-b398-93d18c92dc3a
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For braid groups and algorithms readers. Keep the image classification as the main theorem. Sharpen the existing complexity section by showing that the ordinary circuit reduction already has optimal quadratic length in signed Artin letters. Separate representative length for an image from shortest words for a specified braid.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-dd02-709e-b398-93d0e2619469
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Use [[file:../C1626/words.org][pair routing, a hyperbolic plane and the central correction]] and [[file:../C1626/words-check.org][the cut and exterior lower bounds]]. The wire cliques supply a large induced matching. State the condition of one fresh output per gate. Route the general bounded-degree and independent-weight estimates to an appendix only if they support the same audience.
+
+Illustrate one row gathered by swaps, and the same wires crossing a cut. Acknowledge arithmetic shortcuts and cut ranks, and recheck the braid-specific comparison. Keep the rank-four distinction clear. Use the existing paper for this revision.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-dd02-709e-b398-93cf9ff5e1ad
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

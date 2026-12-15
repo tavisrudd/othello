@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1634
+:LANE:     cubic-threefolds
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Review the C1626 private extension for a cohesive revision of strand-deletion-images, with literature and editorial checks before drafting.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277dc-fb24-76a3-814f-e9669a579f44
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 21:02]
+  Note: Private extension checked under C1626. Compare to primary sources and prepare the revision decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1634 — strand-deletion-images — Replace the hardness witness by optimal word synthesis
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277dc-fb24-76a3-814f-e9650a74400f
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+strand-deletion-images — Replace the hardness witness by optimal word synthesis
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277dc-fb24-76a3-814f-e9642571bdcd
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Private comparison and editorial planning in this card. After approval revise papers/strand-deletion-images under the paper and release rules.
+
+* TODO strand-deletion-images — Replace the hardness witness by optimal word synthesis
+:PROPERTIES:
+:ID: org:01a277dc-fb24-76a3-814f-e963bba01bb4
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Follow [[file:brief.org][the proposed editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1626/index.org][C1626]].

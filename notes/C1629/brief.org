@@ -1,0 +1,30 @@
+#+title: paired-division-fields · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-d359-77f9-878e-14861c868298
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For arithmetic geometers and braid group researchers. How much information suffices to recover the simultaneous two-adic image when every subfamily is observed? Pairwise overlaps do not settle this. Lead with the exact exponent n+1 for n≥3 and the sharp failure one step earlier. Keep the pairwise field theorem as the comparison at the start. Separate the number of retained marks from torsion depth throughout.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-d358-716b-a33f-1807ae367cde
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Use [[file:../C1626/arity.org][Boolean interpolation]] for the support cutoff, [[file:../C1626/last-layer.org][the exterior complex]] for the remaining support rank, then [[file:../C1626/joint.org][raw cancellations]] and [[file:../C1626/joint-check.org][the last congruence layer]]. Start the proof reconstruction with [[file:../C1626/sharp-audit.org][the independent review]], whose explicit six paths replace a longer argument. Emphasize that the least determining exponent does not enumerate every earlier layer. The four-mark anomaly is an extra scalar condition, not a different exponent. Keep fixed-mark refinements in reserve if they distract.
+
+Show the lattice of supports and compare cancellation before and after killing the boundary cycle. Require a separate referee check of collection in the raw lattice, the four-mark obstruction, the complex function field hypotheses and the attained degree. Compare joint monodromy literature and dependent branch loci.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-d358-716b-a33f-1806e845220d
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

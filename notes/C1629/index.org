@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1629
+:LANE:     cubic-threefolds
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Review the C1626 private extension for a cohesive revision of paired-division-fields, with literature and editorial checks before drafting.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277dc-f4c8-7549-8f32-59b2a3ba2040
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 21:02]
+  Note: Private extension checked under C1626. Compare to primary sources and prepare the revision decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1629 — paired-division-fields — Determine the simultaneous image to sharp depth and its last layer
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277dc-f4c8-7549-8f32-59b1b5d3bfdf
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+paired-division-fields — Determine the simultaneous image to sharp depth and its last layer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277dc-f4c8-7549-8f32-59b012ba3770
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Private comparison and editorial planning in this card. After approval revise papers/paired-division-fields under the paper and release rules.
+
+* TODO paired-division-fields — Determine the simultaneous image to sharp depth and its last layer
+:PROPERTIES:
+:ID: org:01a277dc-f4c8-7549-8f32-59afb9cf37dc
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Follow [[file:brief.org][the proposed editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1626/index.org][C1626]].

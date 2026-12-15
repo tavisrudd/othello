@@ -54,3 +54,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:independent.org][Proof check, variation bound and arbitrary error sequences]].
 [[file:independence.org][Independent order differences with identical costs, including identical Smith data]].
 [[file:switch-check.org][Switch verification and exact equality of lattices or groups]].
+[[file:../C1631/index.org][C1631 · transvection-paths revision]].
