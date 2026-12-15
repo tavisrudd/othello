@@ -1,7 +1,7 @@
-#+title: strand-deletion-images · proposed revision
+#+title: strand-deletion-images · approved revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
+Approved editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
@@ -28,3 +28,76 @@ Illustrate one row gathered by swaps, and the same wires crossing a cut. Acknowl
 :END:
 
 Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.
+
+* Decision and record
+:PROPERTIES:
+:ID: org:01a277ed-f0ee-75e8-993c-d992ae290357
+:ADDED: [2026-12-14 Mon 21:20]
+:END:
+
+Tavis Rudd, 14 December 2026, “now do and review all the upgrades and new papers if any from this hour”. Baseline d69cd079d, =papers/strand-deletion-images/strand_deletion_images.pdf=. Retain all protected blocks. Continue [[file:../C1589/edition.org][the integrated charter]] and [[file:../C1584/decision.org][original examples and venue calibration]]. The new result belongs after thm:selection. State signed Artin letters and lift equivalence precisely. Route adjacent pairs, collect a row by a sweep, multiply the row using a plane disjoint from its active pairs, remove the central term by a commutator, then test all wire vertices in one exterior minor. Place the weighted consequences as a short continuation using the same proof. Avoid a separate paper or any change to thm:deletion-image. No minimum-length algorithm and no universal lower bound for different reductions.
+
+* Comparison register
+:PROPERTIES:
+:ID: org:01a277ed-f0ed-75c3-b427-bfe4acbf786b
+:ADDED: [2026-12-14 Mon 21:20]
+:END:
+
+Zero new full-text reads. Reuse [[file:../C1626/words-check.org][the targeted comparison and its hashes]] and [[file:../C1589/braid-sources.org][the previous braid register]]. Rechecked three partial readings from the cache. Riley arXiv:math/0504091v1 Proposition 2.1 gives elementary powers for the full elementary alphabet. Cohen arXiv:1404.7412v2 §4 opening gives the symplectic objective. Use the PDF title “A Dehn function for Sp(2n, Z)” for this version. Kutin–Moulton–Smithline arXiv:quant-ph/0701194v1 Lemma 7.7 proof opening motivates a cut rank proof, with only one block used for our integral alphabet. No literature negative or new priority assertion.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
