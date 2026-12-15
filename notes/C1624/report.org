@@ -29,6 +29,12 @@ At finite N, the exact mean optimum is a quadratic algebraic number
 (degree at most two), from a finite list of rational vertices and
 quadratic crossings on edges. The list also applies beyond d=3.
 
+The uniform mean expansion is A_d(L)=hκ_r−(11/12)w²+o(w²) for
+every joint limit. The proof identifies a universal microscopic tail
+law, handles rw→∞ by rational damping and treats bounded rw by rounding
+the derivative extremal contacts. The parity estimate for κ_r is at
+the end of the uniform proof.
+
 * Audit of the existing claims
 :PROPERTIES:
 :ID: org:01a277b0-fdf9-727c-901d-1573b3aecdb4
@@ -551,6 +557,264 @@ separated on that scale.
 Finally e=τ/(2+τ)≤w/2−w²/4+o(w²) in both sectors, and subtracting the
 tail collision probability (1/6+o(1))w² gives the matching upper bound.
 
+* Uniform second term for every joint limit
+:PROPERTIES:
+:ID: org:01a277b7-7122-71da-9029-2642f36d2d06
+:ADDED: [2026-12-14 Mon 20:20]
+:END:
+
+The restriction rw→∞ in the preceding proof can be removed if the
+linear term retains the paper's pointwise derivative constant. The
+result for r→∞ and w→0 is
+
+  A_d(L) = h κ_r − (11/12)w² + o(w²).
+
+The part already proved applies on every subsequence with rw→∞,
+since r−π≤κ_r≤r by the paper's contracted Chebyshev test and the
+Bernstein bound at zero. It remains to treat rw bounded by an arbitrary
+fixed constant C. Constants below may depend on C. Together the two
+subsequence statements are sufficient.
+
+For the lower bound apply the derivative extremizer at the midpoint
+between the largest atoms. The paper's location corollary puts the
+segment in a fixed compact subinterval of (−1,1), where the first
+three derivatives of a degree-r unit polynomial are O(r^j) at order j
+by trigonometric Bernstein and the chain rule. The symmetric difference
+is therefore at least hκ_r−O(w³). Exactly the same argument as above
+with this difference in place of w gives the lower bound since
+hκ_r/w→1.
+
+For the upper bound the contact nodes of a minimizing derivative test
+tell us where the added atoms should be placed. Rounding every node
+can leave the two large masses uneven by order w². To remove this
+error, adjust a single atom many local spacings from the main pair
+by a small fraction of one local spacing.
+
+** Structure of a continuous minimizing derivative test
+:PROPERTIES:
+:ID: org:01a277b7-7122-71da-9029-2641b8e7683b
+:ADDED: [2026-12-14 Mon 20:20]
+:END:
+
+Write u for a minimizer in the definition of κ_r, and choose p of norm
+one, p'(u)=κ_r. The contracted test centered at u has derivative
+(r−π)/√(1−z²) at u for a Chebyshev zero z within 2π/r of u. Since
+κ_r≤r this forces u→0. The following arguments need only sufficiently
+large r.
+
+Derivative evaluation at u is a signed combination of point evaluations
+with total variation κ_r, supported where p=±1 and with matching signs.
+Indeed the dual unit ball is the convex hull of the point evaluations
+and their negatives, by finite-dimensional separation and compactness.
+Use at most r+1 points by Carathéodory on the exposed face for p.
+At least r are necessary. Otherwise the monic nodal polynomial Q and
+(x−u)Q vanish on the support and have degree ≤r, which would imply
+Q'(u)=Q(u)=0. The maximizer p is unique, since any other maximizer
+matches its values at all the support points and its vanishing derivative
+at the interior contacts. This supplies more than r zeros with
+multiplicities for their difference. The derivative norm as a function
+of the evaluation point thus has derivative p''(u) at u. To see this,
+bound its increment from below by the increment for p and from above
+by that for the new point's maximizer, which tends to p by compactness.
+In particular p''(u)=0.
+
+A representation with r+1 nonzero coefficients would force p=±T_r.
+Indeed there would be both endpoints and r−1 interior critical points
+of modulus one, giving p²−1=(x²−1)(p'/r)² by factorization. Equivalently
+p solves the Chebyshev equation with unit endpoint value up to sign.
+The Lagrange derivative coefficients would retain their signs near u,
+so p would remain maximizing locally. But the differentiated Chebyshev
+equation gives (1−u²)p'''(u)=−(r²−1)p'(u)<0, contradicting minimality.
+
+We therefore have exactly r support points t_1<...<t_r with monic
+Q(x)=∏(x−t_j). We have Q'(u)=0, Q(u)≠0, and the coefficients are
+
+  λ_j = −Q(u)/[(u−t_j)² Q'(t_j)].
+
+In particular the signs alternate. Both endpoints occur. If neither
+occurred, p' would have r roots. With just one endpoint b we would
+have Q proportional to (x−b)p', contradicting Q'(u)=p''(u)=0 and
+p'(u)>0. This also shows why optimizing the evaluation location
+simplifies the interpolation problem.
+
+If p has degree r−1 it equals ±T_{r−1} by the same factorization and
+u=0 by Q'(u)=0. Otherwise
+
+  p'(x)=const·(x−α)Q(x)/(x²−1),    α=(1+u²)/(2u).
+
+The second identity follows by logarithmic differentiation at u,
+using Q'(u)=p''(u)=0. It also excludes u=0 in this case. Thus
+|α|→∞. Reflect x and reverse p's sign if necessary so α>1.
+The polynomial moves monotonically outwards from the contacted value
+at 1 up to α, then reverses and crosses both levels ±1 beyond α.
+Denote those two roots by β and γ. Counting all roots of p²−1 gives
+the angular phase speed
+
+  D(x)=√(1−x²)|p'(x)|/√(1−p(x)²)
+      = r(α−x)/√((β−x)(γ−x)).
+
+Use continuous extension at contacts. For degree r−1 set D=r−1.
+The integral of D(cos θ) from 0 to π equals (r−1)π, since each
+successive pair of contacts accounts for π. The ratio of maximum
+to minimum tends to one since β,γ>α→∞. Thus D/r→1 uniformly.
+
+Here are the estimates needed below, with constants uniform in r.
+
+1. Consecutive angles arccos t_j have gaps comparable to 1/r. Hence
+   |t_i−t_j|≥c(i−j)²/r², with gaps comparable to 1/r in the middle.
+   The nearest contact to u is at distance comparable to 1/r.
+   Indeed the speed formula and p'(u)/r→1 show p(u)→0.
+2. All |Q'(t_j)| are comparable, and |Q(u)|/|Q'(t_j)| is comparable
+   to 1/r. At interior contacts (1−t_j²)|p''(t_j)|=D(t_j)² by the
+   phase formula. At endpoints |p'(±1)|=D(±1)². Substitute in the
+   factorization of p', with a factor two at the endpoints and
+   α−x comparable to α throughout. At u use p'(u)∼r.
+   In the lower-degree case omit α−x throughout.
+
+** Grid rounding and balancing
+:PROPERTIES:
+:ID: org:01a277b7-7122-71da-9029-2640e8712238
+:ADDED: [2026-12-14 Mon 20:20]
+:END:
+
+Choose a central pair a,a+h with a of even index and midpoint m within
+2h of u. Here central means near u, which itself tends to zero. Round
+each t_j to a node b_j of the parity prescribed by sign λ_j (positive
+is even), in strict order, with errors O_C(h). This is possible because
+only boundedly many nodes at either end can have gaps below 10h. More
+explicitly start at each endpoint and round successively toward the
+middle to the nearest allowed parity, forcing each new index past its
+predecessor if needed. The displacement is at most the ordinary
+rounding error plus the accumulated positive deficits (2h−gap)_+
+on that side, which total O_C(h). The two runs meet across a gap
+comparable to 1/r. The nearest contacts straddling u have signs −,+
+by the coefficient formula, so inserting the pair +,− there preserves
+strict alternation.
+
+Write B(x)=∏(x−b_j). Initially
+
+  |B'(m)/B(m)| = |Σ_j 1/(m−b_j)| = O_C(r²h)
+
+by comparison with Q'(u)/Q(u)=0 and Σ_j |u−t_j|^(−2)=O(r²).
+Take k=floor(r^(1/8)) and the kth contact to the right of u. Its
+distance from m is comparable to k/r. Move just its rounded node by
+steps of 2h, by at most a sufficiently large fixed multiple of k²h.
+This is o(1/r), so preserves order. Each step changes the sum
+monotonically by an amount comparable to h r²/k². In both directions
+the available span exceeds the initial discrepancy, so we can ensure
+
+  |B'(m)/B(m)|=O_C(r²h/k²)=o(r²h).
+
+Use B for the resulting polynomial. The signed barycentric vector on
+the r+2 nodes b_j,a,a+h annihilates degrees through r. Choose sign
+so that the principal mass at a is +1 and the mass at a+h is −R.
+The remaining signed masses have the prescribed signs. Taylor expansion
+of log |B| around m gives
+
+  |log R| = |log |B(a)| − log |B(a+h)||
+          ≤ h |B'(m)/B(m)| + O(h³r³) = o(w²),
+
+since the sum of inverse cubed distances is O(r³).
+
+For clarity the absolute tail weights v_j satisfy
+
+  v_j = h |B(a)| / (|b_j−a| |b_j−a−h| |B'(b_j)|)
+      ≤ C' h/(r |t_j−u|²).
+
+Here |B(a)|/|Q(u)| is bounded by exponentiating a sum
+O_C(hr log r+khr)=o(1). To compare the derivative products, ordinary
+rounding contributes O_C(1) to the sum of absolute log ratios at
+each j. For pairs with original gaps above a sufficiently large
+multiple of h, use Σ_{i≠j}h/|t_i−t_j|=O_C(1) from the quadratic
+spacing bound. For closer pairs there are boundedly many indices and
+both old and new distances are comparable to h up to C-dependent
+constants, by the spacing bound and distinctness. Moving the one
+adjustable node contributes at most O_C(k²hr log r)=o(1) to each
+log product, since it lies in the middle where gaps are comparable
+to 1/r. This proves the claimed estimate using the bounds for Q.
+In particular Σv_j=O(w).
+
+** Loss at the rounded contacts
+:PROPERTIES:
+:ID: org:01a277b7-7122-71da-9029-263f1187af25
+:ADDED: [2026-12-14 Mon 20:20]
+:END:
+
+Testing the signed barycentric relation with p gives
+
+  Σ_j v_j sign(λ_j)p(b_j) = R p(a+h)−p(a) = hκ_r+o(w²),
+
+by p''(u)=0, |m−u|≤2h, and the central third derivative bound.
+Replacing sign(λ_j)p(b_j) by 1 costs o(w²), as follows.
+
+- On |t_j|≤1/2 ordinary contacts lose O(w²) each in test value
+  by the vanishing first derivative. The moved contact loses
+  O_C(k^4 w²) with mass O_C(w/k²), hence contributes O_C(k²w³)=o(w²).
+- On |t_j|>1/2 the masses are O_C(h/r). For an interior contact l
+  angle gaps from its nearer endpoint the loss in test value is
+  O_C((r²h/l)²). Indeed the angular displacement is O_C(hr/l)
+  by the cosine difference formula, and the angular second derivative
+  is O(r²). Summing over l≥1 contributes O_C(w³).
+- At either endpoint Markov gives loss O_C(r²h), contributing
+  O_C(w²/r) in total.
+
+Consequently Σv_j=hκ_r+o(w²). The two tail sums differ by o(w²)
+since the constant moment matches and R=1+o(w²). Normalize by the
+common mass. Each tail then has mass hκ_r/2−w²/4+o(w²). The costs
+are asymptotically optimal at first order. The contacts have spacing
+at least c/r in the middle after rounding, so the weak tail limit
+again gives the full squared mass (1/6+o(1))w² in each sector.
+This proves the uniform second term.
+
+** Size and parity of the derivative constant
+:PROPERTIES:
+:ID: org:01a277b7-7122-71da-9029-263eee425001
+:ADDED: [2026-12-14 Mon 20:20]
+:END:
+
+The contact argument also gives a short asymptotic evaluation. Put
+k=r−1. For all sufficiently large r,
+
+  κ_r = k                         if r is even,
+  κ_r = k + π²/(8k) + O(k^(−2))   if r is odd.
+
+Here is a proof. In the degree-r case of the contact analysis,
+write f=1−D/r. Each factor (α−x)/(β−x) or (α−x)/(γ−x) lies in (0,1)
+and differs from 1 by at most 2f. Logarithmic differentiation gives
+|f'|≤2f/(α−1), so f=O(1/r) uniformly by its angular average 1/r.
+A second differentiation gives |D'|=O(1/α), |D''|=O(1/α²),
+using 1−[(α−x)/(β−x)]²≤4f and the same inequality for γ.
+Since the angular average of x is zero, D(0)=k+O(1/α²), and
+D(u)=k+O(u²). At u, logarithmic differentiation of the phase-speed
+identity gives
+
+  p(u)p'(u)/(1−p(u)²)=D'(u)/D(u)+u/(1−u²),
+
+because p''(u)=0. Thus p(u)=O(|u|/r). Consequently
+
+  κ_r=k+k u²/2+O(u²+r u^4).
+
+This exceeds k for nonzero u eventually. For even r the derivative
+norm at zero is k by taking the odd part, applying Bernstein, and
+using T_k. Thus u=0 and κ_r=k in this case.
+
+For odd r, k is even. Let v=sin a where a is a critical point of
+cos(a)sin(ka) in (0,π/(2k)). This makes the derivative of the
+nodal polynomial (x²−1)T'_k(x) vanish at v. Lagrange interpolation
+on the k+1 extrema of T_k is therefore exact for the derivative at
+v even through degree k+1. Its coefficients alternate by the same
+nodal formula as above. Thus the norm there is |T'_k(v)|≤k/cos a,
+giving the upper bound k+π²/(8k)+O(k^(−3)). In particular |u|=O(1/k).
+The lower-degree case is impossible as T'_k(0)=0. In the degree-r
+case D(x)=k+O(1/k) uniformly by the derivative bound and angular
+average. The phase at x=u differs by O(1/k²) from an odd multiple
+of π/2 because p(u)=O(1/k²). Its difference from k arccos u is
+O(1/k) up to a multiple of π by integrating D from the endpoint.
+Since kπ/2 is a multiple of π, this forces |u|≥π/(2k)−O(1/k²).
+Substitution proves the stated lower bound. These estimates are
+derived here for the leakage problem. Their relationship to existing
+pointwise Markov results would need a separate literature check.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a277b0-fdf8-76cb-b84e-f49d3aaf51b8
@@ -581,6 +845,9 @@ simple bounds can miss.
   optimizer have a universal weak limit. Their squared masses explain
   the 1/6 component of the second coefficient. Rational damping and
   a basic symmetric solution give the −11/12 coefficient when rw→∞.
-  At bounded rw the degree rounding in this proof costs too much.
-  A uniform second term there would need a sharper centering rule and
-  an attainment argument that handles both degree parities.
+  On the complementary bounded-rw range, rounding the continuous
+  extremal contacts and adjusting one remote contact settles the mass
+  imbalance. This yields the uniform formula with hκ_r and explains
+  the first parity correction to κ_r. Independent checks should target
+  the contact structure, derivative-product estimates, and the two
+  separate upper constructions. No priority inference is intended.
