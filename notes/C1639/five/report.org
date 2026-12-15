@@ -1,0 +1,217 @@
+#+title: C1639 · One bad place controls the entire constant-field rank
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27a51-fb6f-7157-b21a-cae2d0bb8c60
+:ADDED: [2026-12-15 Tue 08:28]
+:END:
+
+For the direct symmetric fifth, the actual inertia-fixed
+part of the normalized rank-ten parabolic lattice at five
+is isometric to the rank-five parabolic lattice of the
+special twist by t. This identifies its Frobenius, including
+the sign. The other summand has no finite-orbit vector even
+over a local extension. Together with the existing direct
+class this proves the following for every \(\ell\ge7\).
+
+1. Over **every finite extension of \(\mathbf Q_5\)** the
+   direct parabolic fixed space is exactly the same
+   one-dimensional rational line. Its primitive norm has
+   valuation one at 19 and zero elsewhere.
+2. Over every number field the full integral arithmetic
+   degree-one cohomology of the direct family is generated
+   by the primitive divide. On the reciprocal family the
+   two primitive divides form a basis, also for the full
+   function-field cohomology.
+3. For finite coefficients at every power, the parabolic
+   lattice has just that one fixed generator already over
+   \(\mathbf Q_5\). It stays so over every local extension
+   with residue degree one and odd ramification index.
+
+Thus [[file:../rank/report.org][the three good places]] and the quadratic-character sieve
+are independent checks of the rank and the distinguished
+prime. This argument uses none of those three counts.
+It does use the pure braid and arithmetic purity proof in
+[[file:../upper.org][the collision calculation]], and the integral comparisons of
+[[file:../division.org][arithmetic division]] and [[file:../norm.org][the parabolic pairing]].
+
+* Recovering the unramified summand by cup product
+:PROPERTIES:
+:ID: org:01a27a51-fb6f-7157-b21a-cae1f573f261
+:ADDED: [2026-12-15 Tue 08:28]
+:END:
+
+Here is the comparison argument for an odd symmetric
+exponent r and twist \((r+1)/2\) with rational coefficients.
+Keep \(\ell\ge7\). At r equal to five use integral and
+residual coefficients as well. The argument at all other
+r is only used to clarify the structure.
+
+Over the trait \(\mathbf Z_5\) take the proper relative
+projective t-line with the union of \(0,5,-27,\infty\)
+deleted to define the open j. Let \(\mathcal K\) be extension
+by zero of the twisted symmetric power on that open.
+On the geometric special fibre the equation is precisely
+the twist of \(S_t\) by t. The merged point at zero has
+monodromy a negative unipotent block with no invariants,
+the point at \(-27\) still has none by the odd exponents,
+and infinity contributes one. The geometric parabolic
+rank is \((r+1)-1=r\) by the conductor formula.
+The generic parabolic rank is \(2r\).
+
+On the generic space inertia at five has type
+\(1^r\oplus J_r(-1)\) by the proof in upper.org.
+For clarity the interior group is \((T-1)V\) of dimension
+r for the length \(r+1\) unipotent block T. The boundary
+circle has monodromy \(-T\) and is acyclic. The full twist
+acts on the interior by \(-T\) or its inverse and fixes
+the exterior. For arbitrary r choose stable lattices of
+the rational parabolic variation. Horizontal inertia on
+each finite reduction is killed by twice a power of
+\(\ell\), since its square is unipotent. This is all the
+Kummer purity transfer at 5 needs. For large r do not
+use the length-five binomial bound without enlarging the
+exponent. The relative tame construction works on the
+symmetric power itself, requiring no division by \(r!\).
+One may first use the lisse compact and ordinary systems
+over the parameter base, then take their rational image.
+For r equal to five the integral braid calculation also
+reduces with the full length, by the triangular pivots.
+The two generalized summands are orthogonal and split
+integrally since two is invertible. Frobenius preserves
+both since conjugation takes a tame generator to a unit
+power.
+
+Let \(\pi\) be the proper line over the trait. Geometric
+stalk specialization for \(R^1\pi_*\mathcal K\) maps
+special compactly supported cohomology to generic compactly
+supported cohomology by proper base change. Its image is
+inertia-fixed and it intertwines Frobenius. Use the product
+\[
+ \mathcal K\otimes\mathcal K\longrightarrow
+       j_!\mathbf Q_\ell(1)\longrightarrow\mathbf Q_\ell(1)
+\]
+or the corresponding lattice and finite products. It gives
+a cup pairing on both stalks. Specialization preserves the
+pairing by naturality of cup product on the proper line,
+since the target in degree two is identified by the class
+of \(\mathcal O(1)\). Equivalently one may take the product
+in the derived direct image before taking geometric stalks.
+In particular no local acyclicity assertion about the
+colliding sections is needed.
+
+On each fibre the radical of the compact pairing is the
+kernel of the map to ordinary cohomology by duality.
+Project the specialized image to generic parabolic
+cohomology. Its rank is at least r because its pulled
+back form has rank r. But the generic inertia-fixed space
+has dimension r. Equality forces the kernel to be exactly
+the special radical. This proves a Frobenius-equivariant
+isometry from the special parabolic space onto the full
+generic inertia-fixed space. At r equal to five both
+lattices are unimodular by the boundary argument of
+norm.org, including at the merged negative block where
+\(T+1\) is invertible. The rational isometry maps the
+special lattice into the generic one, hence onto it by
+unimodularity. This also follows by the same argument
+modulo \(\ell\). This rank comparison answers the possible
+ambiguity of an extra unramified sign in the exterior block.
+
+* The negative block after extension
+:PROPERTIES:
+:ID: org:01a27a51-fb6f-7157-b21a-cae02950a69b
+:ADDED: [2026-12-15 Tue 08:28]
+:END:
+
+In the normalized orthogonal representation put N equal
+to the logarithm of the unipotent part of the generator
+on the negative block, using characteristic zero. The
+kernel of N is a line. The Frobenius F relation is
+\(FNF^{-1}=5^{-1}N\) for geometric Frobenius, or the
+reciprocal convention for arithmetic Frobenius. Starting
+with the one-dimensional top quotient by N, the successive
+lines have eigenvalues differing by factors of five.
+The two extremal lines pair perfectly, since N is
+skew-adjoint. Their eigenvalues are reciprocal. In
+particular on \(\ker N\) the eigenvalue is
+\(\pm 5^{(r-1)/2}\) or its inverse. For \(r>1\) it is not
+a root of unity. Every finite-orbit vector is fixed by an
+open inertia subgroup, hence lies in \(\ker N\) on this
+block. No nonzero vector there has finite orbit. The
+exception \(r=1\) is deliberately excluded from this
+last inference.
+
+* The fifth at five
+:PROPERTIES:
+:ID: org:01a27a51-fb6f-7157-b21a-cadf4f328e0f
+:ADDED: [2026-12-15 Tue 08:28]
+:END:
+
+For \(d=1,2,3,4\) the untwisted weight-six traces on
+the special parabolic space are
+\[
+                -145,\quad12425,\quad434375,\quad938463125 .
+\]
+With \(h=125\), Newton gives \(c_1=145,c_2=4300\) and
+\(c_3=-537500=-hc_2\). Orthogonal reciprocity has therefore
+determined its sign. The fourth trace checks the reflected
+first coefficient. The polynomial is
+\[
+ (X-h)R(X),\qquad
+ R(X)=X^4+270X^3+38050X^2+270h^2X+h^4 .
+\]
+For a normalized quartic root x put \(y=x+x^{-1}\).
+Then \(y=(-27\pm\sqrt{457})/25\). These are quadratic
+and their trace \(-54/25\) is not integral. Thus x
+cannot be a root of unity. There is just one finite-orbit
+direction, already fixed. The direct arithmetic class
+occupies it. Boundary residues have nonzero weights, so
+give no extra rational classes over a number field.
+Use the two descents of upper.org and generic unramifiedness
+of [[file:../joint.org][the specialization proof]] for claim 2.
+
+On the integral unramified summand the normalized derivative
+at one is
+\[
+                     R(h)/h^4=7200\cdot19/h^2 .
+\]
+Apply the adjugate and odd fixed-dimension argument of
+norm.org to this orthogonal rank-five lattice, with
+four-row minors in place of nine-row minors. This proves
+the norm assertion and the unique residual line also at
+19. A primitive fixed lift then generates all fixed
+vectors at every power by induction. If the local
+ramification index is odd, inertia still kills the
+negative part of the fixed space, since its image
+contains an odd power of the generator. Residue degree
+one preserves the Frobenius test. This proves claim 3.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a27a51-fb6f-7157-b21a-cade9406fa2b
+:ADDED: [2026-12-15 Tue 08:28]
+:END:
+
+Run at repository root
+
+#+begin_src sh
+bash notes/C1639/five/run.sh --check
+#+end_src
+
+Use =--write= to regenerate [[file:special.json][the output]]. This reuses the
+same PARI/GP 2.17.3 C1416 kernel as rank/report.org for
+the same lack of an elliptic point-count kernel in native
+Ergodis or Evolve. Two pinned workers, Python 3.13.18 for
+cross-checking. [[file:SHA256SUMS][The manifest]] has byte counts in order
+7480, 803, 813, 615, 226. Every smooth parameter of the
+twist by t over each of the four fields is counted by
+Frobenius orbits with the two finite exclusions 0 and 3.
+Take the negative sum of the symmetric fifth trace and
+subtract one for the split cusp at infinity. The rows
+record degree, field size, smooth count, orbit count,
+exponent and trace. Compare all rows against the
+[[file:../../C1416/bundle/traces_p5_collision.json][prior independently checked bundle]] in addition to
+the fourth-trace test. The GP point counter is trusted
+beyond the kernel's small-field character checks. The
+new input is the comparison proof, not new point data.
