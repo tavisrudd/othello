@@ -1,4 +1,7 @@
-"""Preview stable paper releases. --apply publishes the highest existing vX.Y.Z tag."""
+"""Preview stable paper releases. --apply publishes the highest existing vX.Y.Z tag.
+Uses a fine-grained token from PAPER_RELEASES_TOKEN, then GH_TOKEN, then a
+hidden prompt when authentication is required.
+"""
 import argparse, collections, json, re, time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request

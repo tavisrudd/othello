@@ -33,15 +33,17 @@ def select(requested):
 
 def auth(action, required=True):
     key = "PAPER_"+action.upper()+"_TOKEN"
-    token = os.environ.get(key)
+    keys = [key, "GH_TOKEN"] if action == "releases" else [key]
+    source = next((k for k in keys if os.environ.get(k)), None)
+    token = os.environ[source] if source else None
     if not token and required:
         if not sys.stdin.isatty():
-            raise SystemExit("Set "+key+" or run interactively")
+            raise SystemExit("Set "+" or ".join(keys)+" or run interactively")
         token = getpass.getpass(f"Fine-grained GitHub token for {action} (hidden): ")
     if not token and not required:
         return {}
     if not token or not re.fullmatch(r"github_pat_[A-Za-z0-9_]+", token):
-        raise SystemExit("Expected a fine-grained personal access token for "+key)
+        raise SystemExit("Expected a fine-grained personal access token for "+(source or key))
     return {"Authorization":"Bearer "+token}
 
 class NoRedirect(HTTPRedirectHandler):
