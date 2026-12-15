@@ -1,0 +1,387 @@
+#+title: C1625 · Independent proof audit and the possible dyadic errors
+#+date: 2026-12-14
+
+* Verdict and conventions
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f815f43cba0
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+The three extensions in [[file:fibres.org][fibres]], [[file:grid.org][grid]] and [[file:depth.org][depth]] survive independent
+reconstruction at b660b8a51. The chart used here is the one in
+papers/transvection-paths/directions.tex, with the path proof in main.tex.
+No correction to the claimed counts or level bounds is needed. Below I
+give two further results. There is a bound on the total variation of
+the error for fixed directions. Across lists of unrestricted dimension
+every eventually constant integer sequence vanishing at precisions one
+and two occurs, even for primitive, distinct, integrally spanning
+directions. A second such list with identical costs realizes its negative.
+
+I use \(\langle x,v\rangle=v^tJx\) to match the paper's order of the
+arguments, \(V^\#=V^tJ\), and \(Y=(g-I)J^{-1}\). Thus the product law is
+\(Y*Y'=Y+Y'+YJY'\). I compare H with the additive lattice
+\(\Lambda=VSV^t\) in these coordinates. Right multiplication by J converts
+this lattice to the one in depth.org and preserves all congruences.
+In particular the error at precision k means
+\[
+ \delta(k)=\log_2|H_k|-\log_2|\Lambda\bmod 2^k|.
+\]
+Throughout, the exponents are nonzero multiples of the prime, as in
+transvection-paths. An exponent of two means the scalar 2.
+
+* Tests on the chart and fibres
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f80a882596f
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+1. In the paper's free lift the two maps on either side of the coefficient
+   matrix split over the integers and hence over every residue ring.
+   Prescribed zero blocks for the added complement persist because
+   multiplication only contracts middle indices. A tied chord costs
+   strictly more in edge weight than the replaced consecutive edges,
+   thanks to the positive intervening vertex weights. Once every vertex
+   must occur in a commutator term, that vertex cost cannot be saved.
+   Repetitions cost extra too. Thus only the two monotone terms survive
+   at the predicted depth. They occupy separate tensor entries, including
+   modulo two. Increasing the first exponent's valuation charges every
+   term at least the increase and charges the forward term exactly once.
+   This justifies using the direct-summand result even for a degenerate
+   restricted form.
+
+2. Write \(F(C)=C-C^t-C^t\Omega C\). With the paper's triangular B,
+   \(Z=C(I+BC)^{-1}\) satisfies
+   \((I+C^tB^t)(Z-Z^t)(I+BC)=F(C)\). Every series term stays inside D
+   by contraction at the edge cost. These inverse changes operate at
+   finite precision since D has positive valuations. Symmetric Z lifts
+   entrywise. Hence the free chart group has exactly \(|S|\) elements
+   over the residue ring. Descent to \(E^\perp/E\) gives a surjective
+   homomorphism even after reduction. Its kernel consists of *coefficient
+   matrices* satisfying \(VCV^t=0,\ F(C)=0\). This does not assume
+   that a modular null vector lifts to an integral null vector.
+
+3. For \(VCV^t=Y\) the second linear equation of fibres.org is \(VF(C)=0\).
+   Alternation gives the right kernel condition and also zero diagonal,
+   which would not follow from skew symmetry alone. For homogeneous
+   solutions X and X', the matrix \(X^t\Omega X'\) belongs to D and
+   is killed by V on the left and \(V^t\) on the right, using
+   \(VXV^t=VX'V^t=0\). The second difference is its negative skew part.
+   Translation by \(N=\{W\in D:VW=VW^t=0\}\) changes F by exactly
+   \(W-W^t\), since both cross terms vanish. The affine obstruction
+   therefore vanishes precisely on cosets admitting a solution, and each
+   such coset contains \(|N|/|\partial N|\) solutions. Applied at Y zero
+   this gives kernel size
+   \[
+    |U|/(|\operatorname{im}(\phi-\psi)|\,|\partial N|).
+   \]
+   Replacing F by its linear term gives the same expression with \(\phi\).
+   Their ratio recovers (2), including its sign. In particular one can
+   neither discard the quadratic evaluation nor infer an error solely
+   from nonzero T. The target is killed by two because \(\partial A=2A\)
+   there before passage to the quotient. The integral statement only
+   needs finite generation and the translation argument.
+
+* Tests on the grids
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f7f699840c3
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+Over the binary field, inspecting \(A\times W\) forces constant rows of
+mixed coefficients by independence of the three \(aa^t\), and \(B\times W\)
+forces constant columns. The nine pure tensor squares are independent
+in the rearranged tensor product of the two spaces of symmetric arrays.
+The single relation even has an integral lift for the first list, given
+below. This gives rank 23. For the elementary second layer, odd pairings
+of mixed vectors occur precisely in a common row or column, with the
+other coordinate different. The determinant functional q kills their
+symmetric products. The pure tensor squares account for nine coordinates
+in the W block. The brackets with pure A and B vectors supply all
+\(U\odot P\), as the mixed vectors span P by their row and column sums.
+Adding the pure plane squares yields all 26 coordinates outside the W
+block. Thus the elementary space has rank 35.
+
+With dual directions appended as in depth.org, the three squares at
+each fixed y yield \(yy^t\) after subtraction of the A terms and summation
+modulo two. This supplies all ten dual coordinates and then the eight
+A cross coordinates, independently of the old span. For \(w_{ab}\), the
+y satisfying \(y(a\otimes b)=1\) span the dual, and the brackets with
+\(y+a\) yield \(y\odot w_{ab}\) after subtraction of known terms.
+This supplies all 32 cross coordinates at the second layer. Neither
+new relations on the zero-W directions nor the new odd brackets can
+change q. For the changed pure vector every changed even pairing with
+an appended direction can be bypassed at cost three via \(y'+u'\)
+with \(y'(e_{11})=1\), \(u'\ne u\). Thus shortest costs agree.
+
+The ordered product on the unique old relation adds one to q compared
+with the divided linear sum. Indeed each unordered pair of distinct b
+in the row \(a=(1,1)\) contributes one, and all other pairs contribute
+zero. The lifted pure tensor changes the divided sum by one. This gives
+the respective H and lattice ranks \(36,35\) then \(35,36\) on the
+two lists, and \(78,77\) then \(77,78\) after appending. Together with
+first ranks 23 and 41 this reproduces all four pairs of orders. To
+check the next layer directly, \(w_{11},w_{22}\) with subscripts denoting
+the first and second basis vectors in the two planes pair to \(\pm2\).
+Their commutator supplies the missing tensor at depth three. Indeed
+\([g,h]-I=(gh-hg)g^{-1}h^{-1}\), so the leading term retains the
+pairing's full valuation. Its q is one. Squaring preserves every
+leading coefficient from depth two onward. This also checks persistence
+without using the nested bracket in grid.org.
+
+* Depth, openness and a bound on total variation
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f7e91e1a5b9
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+For symmetric Z in the path lattice the substitution
+\(C=2Z(I-\Omega Z)^{-1}\) stays in \(2\mathcal D\). The chart identity
+with \(B=\Omega/2\) holds over the field and all denominators in the
+two inverse factors cancel here. Conversely \(C\in2\mathcal D\) with
+\(F(C)=0\) yields a symmetric \((C/2)(I+\Omega C/2)^{-1}\) in the path
+lattice. Normality descends from the kernel of reduction of the free
+coefficient group by the two-sided ideal \(2\mathcal D\) for the
+contracted product. The adjoint formula gives
+\((g-g^{-1})J^{-1}=V(C+C^t)V^t\).
+
+When the lattice is nonzero, its largest elementary-divisor valuation
+\(a\) is positive. At \(h\ge a+1\) the inverse Cayley series has terms
+\((-1/2)^{j-1}(g-I)^j\) for \(j\ge1\). Two inputs congruent modulo
+\(2^k\), \(k\ge h\), have corresponding terms differing by multiples of
+\(2^{k+(j-1)(h-1)}\). The forward series has the same estimate. The
+rational coefficient algebra is closed and stable by adjunction.
+Taking the skew part there gives exactly the rational lattice span
+even for dependent V. The Smith inclusion and doubled Cayley chart
+give the other containment, proving the tail formula.
+
+If the directions span rationally, distinct nonzero graph components
+span mutually orthogonal nondegenerate summands. A second summand
+removes a mixed symmetric coordinate. Conversely a single spanning
+component gives every rational symmetric tensor. A nonspanning list
+cannot produce every column. This proves the openness criterion.
+For full level b, testing \(I+2^bvv^\#\) and subtracting its inverse gives
+the lower bound \(a\le b+1\), since squares and squares of sums span
+all symmetric arrays integrally. The upper bound follows from the tail.
+If the lattice is zero, all individual squares vanish over the field
+and H is trivial.
+
+Let \(A_h,B_h\) be the binary leading spaces of \(\Lambda,H\) in Y
+coordinates at depth h. At depth one they agree by the singleton
+generators. For every \(h\ge2\),
+\[
+ A_h+B_h\ \subseteq\ A_{h+1}\cap B_{h+1}.
+\]
+Doubling and squaring preserve the respective leading directions.
+The crossed inclusions follow from
+\(\operatorname{Cay}(2X)-I\equiv2X\bmod 2^{h+2}\) for X in the Lie
+lattice at depth h, and \(g-g^{-1}\equiv2(g-I)\bmod 2^{h+2}\) for
+g at depth h. In both estimates the error has valuation at least
+\(2h\). Consequently for \(k\ge2\)
+\[
+ \sum_{h=2}^{k-1}|\delta(h+1)-\delta(h)|
+ \le\sum_{h=2}^{k-1}\big(\dim(A_h+B_h)-\dim(A_h\cap B_h)\big)
+ \le s-\dim(A_2\cap B_2),
+\]
+where s is the rational rank. The second inequality telescopes, using
+the common saturated leading space of dimension s in the tail. Both
+grids, with or without the appended directions, attain the bound one.
+
+* Which errors can occur?
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f7db2664da6
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+The answer with varying rank is exact. For every eventually constant
+integer sequence f with \(f(1)=f(2)=0\), there are two lists of primitive,
+pairwise distinct modulo two, integrally spanning directions with the same
+shortest-path matrix and with \(\delta=f,-f\), respectively. They give
+open groups. Necessity follows from the first layer and the tail. I prove
+sufficiency by constructing a unit jump at each precision. All following
+calculations are over the dyadic integers or their indicated quotients.
+
+** A delayed jump at odd precision
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f7cf150accb
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+Use the original grid with all exponents \(2^r,\ r\ge1\), changing the
+pure \(e_{11}\) in the second list to \(e_{11}+2^r e_{22}\). Index the
+three vectors in each plane in the original order, put
+\(\sigma=(1,1,-1)\), and use the following coefficients in the sum of
+squares \(xx^t\).
+\[
+ \begin{array}{c|cccc}
+ x &w_{ab}&a\otimes b&a&b\\ \hline
+ c_x &\sigma_a\sigma_b&-\sigma_a\sigma_b&-\sigma_a&-\sigma_b
+ \end{array}
+\]
+In the first list the sum is exactly zero. Each cross block vanishes
+by \(\sum\sigma_a a=\sum\sigma_b b=0\), and each diagonal block
+cancels by \(\sum\sigma_a=\sum\sigma_b=1\). In the second list the
+sum is divisible by \(2^r\) and its quotient has odd q.
+
+Up to precision \(2r\), products add and only singleton costs count.
+Omit the changed pure square in both lists. The remaining 23 squares
+are independent modulo two and hence span a saturated direct summand.
+The displayed relation gives the omitted square in their span modulo
+\(2^r\). Thus at every depth from r to \(2r-1\) the two counts have
+identical layers. At depth \(2r\) the common elementary space is
+\(\ker q\), just as before. Indeed the non-singleton costs at most
+\(2r\) are precisely the odd edges, and commutators give their mixed
+tensors. Modulo \(2^{2r+1}\) commutators are central. In any word
+trivial modulo \(2^{2r}\) the exponent vector must be a multiple of
+the displayed relation modulo \(2^r\), by independence of the retained
+squares. Subtracting that multiple by an ordered relation word leaves
+only powers divisible by \(2^r\) and commutators. This also proves the
+linear analogue by subtraction in the additive lattice.
+
+For the relation word, all coefficients are odd and terms of degree
+at least three have valuation at least \(2r+1\). The second-order
+contribution to q is unchanged from the grid, namely one. Thus the
+first list gains one group dimension over the lattice and the second
+loses one. At depth \(2r+1\) the direct commutator on \(w_{11},w_{22}\)
+again has q one, and their edge supplies the same lattice direction.
+All subsequent layers are full on P. The errors are precisely
+\(\pm{\bf1}_{k\ge2r+1}\).
+
+A rank-twelve variant keeps the sharp level bounds at arbitrarily
+large a. Append the 45 vectors of depth.org with exponent \(2^r\).
+For \(r\ge2\), lift a binary y with \(y(e_{11})=0,\ y(e_{22})=1\)
+by setting its first coordinate to 2. Then pairing valuations agree
+also on the changed pure vector, since \(v_2(2+2^r)=1\). All other y
+already agree in valuation. For \(r=1\) keep the original bypass.
+These new squares together with the pure A squares span the integral
+symmetric block on \(A\oplus W^*\), because they span it modulo two.
+Every additional relation after subtracting the old signed relation
+modulo \(2^r\) is supported on zero-W directions. To see this, choose
+18 independent new columns extending the retained 23 modulo two,
+and express the remaining new squares in the block just described.
+Thus no further q correction occurs. The crossing brackets of depth.org
+are unchanged modulo two. Ranks starting at depth r are 41 up to
+\(2r-1\), then 78 and 77 in opposite orders, then 78 forever. This
+gives \((a,b)=(2r+1,2r)\) and its reversal.
+
+** Moving the jump by one precision
+:PROPERTIES:
+:ID: org:01a277c2-ebf8-76ba-8d90-4f7bdd9927d4
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+For a uniform construction return to the grid *without* the 45 vectors.
+Add one hyperbolic plane on t and its dual, and include \(t+a\) for the
+three a in A at exponent \(2^r\). Write
+\(P=U\oplus W\oplus\mathbf Z_2t\) in this paragraph and below. The new
+squares together with the pure A squares span the integral symmetric
+block on \(A\oplus\mathbf Z_2t\), by reduction modulo two. The retained
+26 squares are independent modulo two. The single old signed relation
+therefore remains sufficient. In the elementary layer at \(2r\), the
+odd brackets of \(t+a'\) with \(w_{ab}\), \(a'\ne a\), supply
+\(t\odot w_{ab}\) after subtracting the old A tensors. Thus the
+elementary space again equals \(\ker q\) on the enlarged P. The old
+commutator fills the last direction at \(2r+1\). This gives the same
+odd jump in ambient rank 14.
+
+Let \(v=e_{11}+t\). In the basis replacing \(e_{11}\) by v, let D
+double v and fix every other basis vector of P. Apply D to all
+directions in each of these two lists. This preserves all pairings
+since \(W\oplus\mathbf Z_2t\) is radical on P. In particular the new
+Y coordinates are images under \(Y\mapsto DYD^t\), a homomorphism
+for the product law as well as for addition. The new directions are
+still primitive and distinct modulo two. The binary image of W has
+basis \(t,e_{12},e_{21},e_{22}\), and \(t+a\) has only one nonzero
+plane component whereas every mixed \(w_{ab}\) has both.
+
+Here are the kernel checks at each precision. They concern the original
+uncompressed images on P.
+
+- For \(k\le2r\) the two kinds of image already agree as sets.
+- For \(k=2r+1\), an element killed by D on both sides in the displayed
+  map must have depth at least \(2r-1\). At that latter depth its leading
+  array would have to be \(vv^t\). This is impossible as the \(e_{11},t\)
+  entry of every singleton square vanishes, whereas that entry of
+  \(vv^t\) is one. Thus the kernel is exactly the part of the \(2r\)
+  layer killed by D modulo two. The kernel in the full symmetric space
+  contains \(v\odot e_{22}\), whose q is one. Its dimension therefore
+  drops by one upon restriction to \(\ker q\). This cancels the
+  uncompressed one-bit discrepancy.
+- For \(k\ge2r+2\), any element in the kernel has depth at least
+  \(k-2\). Its array is symmetric modulo \(2^k\), since the symplectic
+  correction has valuation at least \(2(k-2)\ge k\). When \(k=2r+2\)
+  the only possible leading direction at depth \(2r\) is \(vv^t\),
+  which has q zero. At all greater depths the layers are full.
+  Consequently the two kernels contain exactly the same symmetric
+  arrays killed by D. Indeed one can first lift the allowed leading
+  array, then correct the next coefficient arbitrarily in the full
+  layer. For the group these corrections add modulo \(2^k\) at the
+  depths in question.
+
+The compressed lists thus have errors \(\pm{\bf1}_{k\ge2r+2}\).
+For either choice of compression, both counts have full P layers by
+depth \(2r+3\). For the compressed case, at depth h at least \(2r+3\)
+pull back \(2^hX\) for any symmetric X by \(D^{-1}\) on the left and
+its transpose on the right. Its depth is at least \(h-2\). Realize
+this symmetric array modulo \(2^{h+1}\) by the full old layers, which
+add at these depths since \(2(h-2)\ge h+1\). Pushing forward gives
+the required direction.
+
+** Making the sums spanning and open
+:PROPERTIES:
+:ID: org:01a277c2-ebf7-72ec-8592-6a3498c051fb
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+For every jump \(f(k)-f(k-1)\) take its absolute value in copies of
+the corresponding rank-14 block, switching the two lists for a negative
+jump. Use orthogonal sums, so the orders multiply for both counts.
+The zero sequence can instead use the same symplectic basis on both
+sides. Otherwise let P denote the sum of all the old P spaces, and
+let Q be the sum of the duals of \(W\oplus\mathbf Z_2t\). Choose a
+basis \(p_i\) of P containing the first symplectic pair \(a_1,a_2\)
+in the first A plane. In each dual choose a basis \(y_j\) all of whose
+members pair oddly with the changed pure vector in that block on
+both lists. This is possible by taking one dual coordinate with value
+one on its binary reduction and adding that coordinate to all the
+other basis vectors having value zero. Use the union as basis of Q.
+
+Choose \(d=\max(2r+3)\) over the blocks. On both sides append, with
+exponent \(2^d\), the directions
+\[
+ p_i+p_{i'}\quad\text{for basis vectors in distinct blocks, once per pair},
+ \qquad y_j,\qquad y_j+p_i\quad\text{for every }j,i.
+\]
+These directions are distinct modulo two from one another and from
+the old ones. The lists now span integrally by subtraction. All new
+pairing valuations agree, since only the old pure vector could affect
+them and it pairs either oddly or identically to zero with each added
+direction. Thus the two entire cost matrices agree.
+
+Below depth d nothing changes. At d the old full layers and cross sums
+give every symmetric coordinate on P. The pure dual squares and mixed
+sums then supply the diagonal coordinates on Q and all P by Q entries.
+These layers persist. Until depth \(2d\) the off-diagonal Q entries
+cannot appear. For H a nonsingleton product with two outer Q indices
+must start and end at new vertices. For the lattice a nonsingleton
+walk with those endpoints has the same lower bound. Each singleton
+has at most one Q coordinate in this basis. At \(2d\) the brackets
+of \(y_j+a_1\) and \(y_{j'}+a_2\) for \(j\ne j'\) have unit pairing
+and supply every missing Q product, as do their edges for the lattice.
+Hence the layer ranks in the two counts agree throughout the added
+range and are full from \(2d\) onward. Closedness gives openness and
+the original error sequences persist at every precision.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c2-ebf7-72ec-8592-6a33830d6b29
+:ADDED: [2026-12-14 Mon 20:33]
+:END:
+
+The sign, displacement and eventual stability of the dyadic count
+are accounted for by the two crossed inclusions and the grid relation.
+The question in depth.org about monotonicity is settled negatively.
+For example taking one positive odd jump at precision three and one
+negative even jump at precision four gives a one-precision error, even
+after the spanning completion. The construction classifies possible
+sequences with varying ambient rank. It gives no minimal-rank claim.
+No unresolved defect remains in the three audited proofs.
