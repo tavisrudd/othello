@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1610
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1601 packet 05.1. Private verification and scope check.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27767-627c-71ad-8939-f88a0b0628f3
 :ADDED: [2026-12-14 Mon 18:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1610 — Check Hamming support design against projective-nine-signs
 #+date: 2026-12-14
@@ -30,10 +35,17 @@
 
 Private work in =notes/C1610/=. Preserve the original packet. No manuscript edits.
 
-* TODO Check Hamming support design against projective-nine-signs
+* STARTED Check Hamming support design against projective-nine-signs
 :PROPERTIES:
 :ID: org:01a27767-627c-71ad-8939-f8879da13e18
 :ADDED: [2026-12-14 Mon 18:53]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
 Compare the four-product construction with every admissible mark and independence condition. Derive the proposed degree and genus or isolate the first failure. Coordinate with C1573. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.
+
+[[file:report.org][Verification, design bounds and an allowed deficient specialization]].
