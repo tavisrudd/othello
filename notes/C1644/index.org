@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1644
 :LANE:     complete-ports
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,9 @@
 - CARD_PRIORITY (none) → C [2026-12-15 Tue 10:14]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state TODO → STARTED [2026-12-15 Tue 10:26]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6/agent:a0b39c6aad8b764ac
 :END:
 #+title: C1644 — Map prior results on allocation summaries and update stability
 #+date: 2026-12-15
@@ -72,3 +75,57 @@ a reduction, a missing hypothesis with a separating example, or an
 unresolved comparison. Record an early one-page scope recommendation
 in this card for C1645 and C1646. Use the bounded extraction procedure
 if pre-empted. Never promote an incomplete search to a priority claim.
+
+* Scope recommendation for C1645 and C1646
+:PROPERTIES:
+:ID: org:01a27ac5-03cf-700b-9afe-7596c92530c4
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+Written from the dynamic comparison. Evidence and locators are in
+[[file:report.org][report.org]]. No priority claim is made for any statement below.
+
+** C1646: keep the result, narrow the headline
+:PROPERTIES:
+:ID: org:01a27ac5-03cf-700b-9afe-759566a007e6
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+1. Present it as a worked characterization for one allocation model. The
+   general mechanisms are known: refinement of states by experiments,
+   counters for interchangeable members, non-transitive compatibility under
+   partial inputs, and early cutoff.
+2. The part worth keeping is the exact separating length for named edits.
+   When an option already separates the two sources, the length is the size of a
+   smallest contingency set, as in database responsibility. The additional
+   edit that exposes a hidden difference, and the minimum over both sources,
+   budgets and thresholds, are not in that definition.
+3. Correct the jointly legal criterion. Counts must agree on available
+   profiles of *positive* score. An available member of score 0 and a
+   withdrawn one are never separated by jointly legal edits.
+4. State the cancellation explanation for whole-menu moves only. There,
+   cancellation makes the relation transitive. Its failure does not by itself
+   break transitivity. With edits to options inside menus, transitivity can
+   fail even when the observation is cancellative.
+5. Treat the stopping rule and the recorded-answer rule as known or
+   elementary. Cite them and spend no further proof effort there.
+6. Do not open a manuscript on this card alone.
+
+** C1645: aim at the fixed read budget
+:PROPERTIES:
+:ID: org:01a27ac5-03cf-700b-9afe-75945e236db5
+:ADDED: [2026-12-15 Tue 10:34]
+:END:
+
+1. The generic quotient by all attachments is standard. Do not restate it.
+2. Deleting the unused families gives the first bound at once. With free
+   skips, positive integral loads and a freely selectable subcatalogue,
+   a difference read at total budget r needs at most r-1 outside families.
+   Unit jobs attain this for one fixed read budget. If every budget may be
+   read, the empty attachment already separates unequal tables.
+3. The deletion step is the one in C980, so call the bound a corollary of
+   that argument. The open content is what happens when deletion is illegal:
+   required groups, prefixes of a fixed list, or mandatory families.
+4. Keep the size of one separating test apart from the size of a family of
+   tests. Representative sets bound the number of retained partial
+   solutions, which is a third quantity.
