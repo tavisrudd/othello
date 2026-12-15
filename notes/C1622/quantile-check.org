@@ -204,8 +204,13 @@ the original local rank bound as a constant multiplier of energy.
 There is no rank condition on the fraction.
 
 Stop global descent after \(r-1\) steps. At a leaf the physical product
-is supported in \(T_r\) up to phase. In the large-h interpolation of
-report.org each term is this product times an operator on at most
+is supported in \(T_r\) up to phase. Use the large-h interpolation of
+report.org with the order reversed as in [[file:mixed.org][mixed.org]].
+Specifically, after moving the physical product to the right, replace
+the prefix-conjugated projectors from the left by applying the error
+estimate to the adjoint on V. This starts the low-count estimate on
+the code itself even when the physical product takes V outside the
+code. Each term is then this product times an operator on at most
 \(qw\sum k_j\) extra sites. Conjugating local factors by the product
 letters keeps their supports fixed. Limit this budget also by
 \(\lambda h/2\), decreasing the fixed interpolation orders by a common
