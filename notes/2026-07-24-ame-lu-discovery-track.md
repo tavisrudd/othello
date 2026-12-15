@@ -315,3 +315,10 @@ would settle the first question at that size in minutes.
 Grouping the four edges of a minimum string into two pairs permits pair rotations with best-input survival one throughout, while single-qubit products give 1/4. More generally a partition into h nonempty pieces of a minimum string allows the same two-amplitude lower bound f(h) by rotating each piece as a unit. This uses detection for every proper nonempty subproduct.
 **Question** When is that bound sharp for a given partition? Conjugating a row observable can now bring other rows into its support. A proof would have to control the enlarged supports.
 **Evidence** Elementary lower bound only. Open, unallocated.
+
+### 2026-12-14 — A leakage grid also computes a graph invariant
+
+**Provenance** C1624, notes/C1624/oscillation-audit.org at 0aa2e0075, notes/C1624/graph-source.org and notes/C1624/theta-lit.org.
+**Observed** The frequency choices in the rational-phase upper bound coincide with the discrete Turán extremizer after a modular permutation. The mass at zero is reciprocal Lovász theta for a cycle power. This correspondence appeared while checking a quantum leakage frontier.
+**Evidence** Positive identification from primary theorem statements. The derived power laws received two directed checks. Priority for the rates remains open.
+**Status** graduated -> C1627, notes/C1624/rational.org and notes/C1627/brief.org.
