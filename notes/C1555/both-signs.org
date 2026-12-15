@@ -1,0 +1,141 @@
+#+title: Two signs in a single fixed period · sym5-fano-family
+#+date: 2026-12-15
+
+* Claim and order of choices
+:PROPERTIES:
+:ID: org:01a27a1b-328c-73d0-87be-a66ca2d2e031
+:ADDED: [2026-12-15 Tue 07:28]
+:END:
+
+Under the imports of [[file:descent-disposition.org][the descent]] and the reduced
+direct argument, central nonvanishing over \(F\) forces
+\[
+    H^1_f(F,T[1/\ell])=0,\qquad T=\mathrm{Sym}^5 T_\ell(E)(-2)
+\]
+for the data in [[file:endpoint.org][the endpoint test]]. Here use a rational
+elliptic curve with full residual image, the biquadratic
+CM fields of the two applications and the indicated
+coefficient conditions. Use the finite Selmer condition
+over \(F\), including all places above \(\ell\).
+The following proof treats a putative class over \(F\)
+without changing the elliptic curve. The older
+[[file:minimal-bypass.org][quadratic-twist argument]] is a separate alternative.
+
+Fix two distinct sufficiently large good rational
+primes \(q_+,q_-\) **before** constructing the odd
+system. For \(\eta=\pm1\) choose at \(q_\eta\) the
+residual elliptic class
+\[
+               \eta\,\operatorname{diag}(d^2,d^3).
+\]
+The determinants \(d^5\) agree, and the traces are both
+nonzero. Use the same prime-to-\(\ell\) congruences as
+in the endpoint test. Both signs are obtained by the
+same disjointness argument. Do not assert independence
+of an elliptic scalar from an already chosen odd system.
+
+Run [[file:descent-disposition.org][the first descent]] keeping all four places
+above these two primes in the good spherical system.
+Perform the local construction of [[file:../C1554/whittaker-type.org][the compact type]]
+at all four. The character \(B\) and the wild coordinates
+are local to each prime. Use the matched pair at each
+rational prime. The determinant change by a sign on
+the elliptic matrix has disappeared, and ordinary reduction
+at each auxiliary prime suffices for the principal series.
+
+Here is why one period works. In [[file:../C1554/direct-period.org][the finite prescription]]
+enlarge the finite set of two inert places to the four
+just chosen, retaining the split place \(t\) and the
+coefficient test. The first nonzero cusp pairing still
+surjects onto the tensor of the local source factors. To do so,
+freeze pure data outside this finite set, and use smooth
+duality and irreducibility on the product. The compact
+projection is the product of the four type projectors
+and the existing split projectors. Its image on the
+tensor with the line oscillator is nonzero by the four
+local embeddings. Exact averaging lifts a vector in
+this image. The nonzero evaluation and the globalization
+use only finitely many restrictions. One supercuspidal
+place already kills every proper constant term. In the
+second trace separation include all four type idempotents.
+Their product has positive trace on the constructed
+representation, so no one of the four twisted factors
+can vanish. This gives the required prescriptions
+simultaneously, without comparing periods across choices.
+
+Fix the resulting integral test, exceptional set and
+adjoint bound. Either pair of places supplies the wild
+regular element for the split generic test and an
+order-seven scalar on the odd six-block. The two
+auxiliary primes can cost more in the fixed denominator.
+No later step bounds this cost uniformly in the curve.
+
+* Detect a class after fixing the period
+:PROPERTIES:
+:ID: org:01a27a1b-328c-73d0-87be-a66bb4022ab8
+:ADDED: [2026-12-15 Tue 07:28]
+:END:
+
+Suppose the displayed Selmer space is nonzero. Its
+finite conditions are invariant under \(F/F^+\) because
+\(T\) extends to \(\mathbf Q\). Project to a nonzero
+eigenspace for the involution, of sign \(\eta\).
+Clear denominators and take a primitive integral class
+in that eigenspace. This uses the inverse image of the
+rational local conditions and the idempotents with
+denominator two. The lattice in cohomology is finite
+over \(\mathbf Z_\ell\) after imposing fixed ramification
+support, and has no \(\ell\)-torsion by the vanishing
+of residual invariants. Outside the support the good
+unramified lattice has torsion-free inertia cohomology,
+so rational unramifiedness implies integral unramifiedness.
+The primitive class has nonzero cohomological reduction.
+
+Let \(\chi_\eta\) on \(G_{F^+}\) be trivial on \(G_F\)
+and take value \(\eta\) on the other coset. By restriction
+and averaging for a quotient of order two our class
+is the restriction of a cocycle \(z\) with coefficients
+in \(T\otimes\chi_\eta\) on \(G_{F^+}\). We need the
+lift only to evaluate the affine action at a square.
+Choose the inert lift at \(q_\eta\) of the endpoint
+construction, taking its prime-to-\(\ell\) part with the
+quadratic quotient retained. On \(T\) its residual
+unsquared roots are \(\eta d^i\) for \(0\le i\le5\).
+On the twisted lattice they are \(d^i\). The square
+has the original six distinct roots. The line fixed
+by the square is therefore fixed by the twisted action
+itself, integrally by the prime-to-\(\ell\) choice.
+
+Let \(P\) denote the averaging projector to that line
+and \(g\) the chosen lift. On the elliptic kernel in
+\(G_F\) intersected with both conjugate residual odd
+kernels the restricted cocycle still has image \(T\)
+by [[file:../C1554/finite-odd.org][the wild normalizer proof]]. Indeed the central
+involution and irreducibility argument starts on \(G_F\)
+and uses just the nonzero residual restriction there.
+The character twist disappears on this group. For
+\(k\) in the indicated intersection,
+\[
+           Pz((kg)^2)=2P(z(k)+z(g)).
+\]
+Thus we can choose the projected value primitive.
+Multiply by a fixed scalar \(b\) clearing the bad
+localizations over \(F\), giving cost \(c=v_\varpi(b)\).
+Chebotarev over \(F^+\) now uses the twisted affine
+action and the same quadratic quotient and odd tests.
+At \(w\) the Frobenius is the square. All calculations
+of the pairing are over \(F\), so the coefficient twist
+has disappeared. In particular the unramified value
+on the simple line has the required valuation.
+
+Apply the single global coordinate and reciprocity
+argument with \(m>a'+h_0+c\) to this class. Either
+sign gives the contradiction. It follows also that
+the integral inverse image of this zero Selmer space
+is zero. No vanishing for the residual Selmer group
+is implied.
+
+Sol checked the sign and descent for a single selected
+eigenspace. The simultaneous construction above fixes
+the period before the sign is known. For a rational
+input alone the positive auxiliary choice suffices.
