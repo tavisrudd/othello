@@ -1,0 +1,128 @@
+#+title: C1653 · Bibliography and scope of the cited results
+#+date: 2026-12-15
+
+Zero full-text reads in this directed citation check. Sixteen
+bibliography sources read in part, one via a secondary source.
+Two additional comparisons below. No priority assessment.
+Keys refer to consulted.bib. The article omits unused entries. Preprint year means the version date.
+All PDF hashes below are SHA-256. Access by shared litcache
+under /tmp/persistent/tavis/lit-search with text line locators
+unless an image is specified. Article versions are distinguished
+from the manuscripts read.
+
+* Versioned preprints
+:PROPERTIES:
+:ID: org:01a27b10-d09e-7174-a19a-b469cbcd6cd2
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+
+- JST · partial · [[https://arxiv.org/abs/1909.03476v3][arXiv:1909.03476]] v3
+  b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa
+  Proposition 2.5, Remark 2.6 (415–428), Proposition 2.10 (517–543), Theorem 3.11 (1546–1556), (4.7), (4.10)–(4.15), Propositions 4.1 and 4.3 (1853–1943, 1976–2200). Partial exterior square pole, modular symbol, normalized character and compact index.
+
+- Sun · partial · [[https://arxiv.org/abs/1111.2636v3][arXiv:1111.2636]] v3
+  26dadadfe317e06b56238de20e980a4c33a23b7a0056cd45d53472a2f76da180
+  §5.1 (58)–(59), 1497–1532. At weight zero use angular exponents 2n−1 through 1 in steps of two.
+
+- NT · partial · [[https://arxiv.org/abs/2009.07180v2][arXiv:2009.07180]] v2
+  0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf
+  Introduction 21–31 and Theorem A 38–40. Parameters at every place and cuspidal symmetric powers for regular algebraic non-CM GL2 over Q.
+
+- DJR · partial · [[https://arxiv.org/abs/1802.10064v4][arXiv:1802.10064]] v4
+  d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5
+  Proposition 3.3, 1818–1832 for finite holomorphy and spherical tests. Theorem A and §4.4 Theorem 4.8, Corollaries 4.9–10, 42–54, 3352–3385 and 3410–3506 on simultaneous ordinary twists of p-power conductor.
+
+- GS · partial · [[https://arxiv.org/abs/2001.07825v4][arXiv:2001.07825]] v4
+  28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1
+  §7 opening through Theorem 7.1 and Propositions 7.4–5, Corollary 7.16 opening, Theorem 7.20, Proposition 7.23, Lemma 7.24 and §7.6 construction (2562–2758, 2957–3007, 3285–3320, 3432–3659). Their ν is second determinant over first. Proposition 7.5 resolves the prose before 7.1.
+
+- FN · partial · [[https://arxiv.org/abs/2606.31646v1][arXiv:2606.31646]] v1
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339
+  Theorem 3.2 (1396–1421), Corollary 3.3 (1482–1499), Theorem 4.4 (1930–1995), §4.1.1 (2246–2265), Remark 4.1 (2412–16), Lemma 5.2 and Theorem 5.3 (2520–2555 and 2574–2608), Corollary 6.3 (2933–2951). For weight two and each finite abelian subfield this last result gives finiteness for the modular abelian variety. Isogeny gives rank zero for the elliptic curve over each layer. It does not by itself bound the union of torsion.
+
+- KN · partial · [[https://arxiv.org/abs/2310.20678v3][arXiv:2310.20678]] v3
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf
+  Proposition 2.2 (904–921), augmentation unit criterion for an abelian pro-p group.
+
+- FKK · partial · [[https://arxiv.org/abs/0711.1771v3][arXiv:0711.1771]] v3
+  3193519121d4a1a2fea7c913498649d4b9841ed4494b2d78e9bb17b93f55d0e8
+  §3, Theorems 3.5, 3.7 and 3.9, Corollary 3.6 (334–357, 572–592). Every order-prime twist on arbitrary selected support.
+
+- MR · partial · [[https://arxiv.org/abs/1503.04642v3][arXiv:1503.04642]] v3
+  3f84ac2a0f92592c68b15b1c35a51d15ee8ccb7b28094f8b2e4e20f8612363ce
+  Definition 1.1, Theorem 1.2 (65–81) and Theorem 4.1 with proof opening (455–470) for stable towers with prescribed splitting.
+
+- Williams · partial · [[https://arxiv.org/abs/2305.07809v3][arXiv:2305.07809]] v3
+  4c848018b102720714aa88556cf2dfbe3683546ecde65aad3cd471aa349217b1
+  §1.2 Theorem B, proof and next paragraph (202–241). Explicit one-seed variant with the middle gap dropped. Reference [JS76] at 2818–19.
+
+- Chebotarev · partial · [[https://arxiv.org/abs/1803.02823v3][arXiv:1803.02823]] v3
+  3c019952ee21660631da1b51811c1fbc034e613f8415b84ddc360557bd5a7695
+  Theorem 1.1 (115–137). Fixed nontrivial Galois extension, one conjugacy class. The possible fixed exceptional term Li(x^β) with β<1 is absorbed in O_L(x exp(−c_L √log x)) for sufficiently large x. Sum over the selected classes. The trivial extension uses the ordinary prime number theorem.
+
+- Mertens · partial · [[https://arxiv.org/abs/2103.14747v2][arXiv:2103.14747]] v2
+  6e0e30f6f9451ab227f7e06693042fe16bbe4e1a1aceb5cb3a8a8fdf3965bf24
+  Theorem A (234–252), (1.6). Take logs, use absolute convergence of the higher powers, sum over the finite union of classes and omit finitely many primes. This gives δ log log x + O(1) for the reciprocal sum. This citation is optional if deriving the sum directly by partial summation from Chebotarev.
+
+- Northcott · partial · [[https://arxiv.org/abs/1609.08720v1][arXiv:1609.08720]] v1
+  69019e43af9cd3c53f4856f0dbe2fdd5f25109982bb0978ca67090f447017756
+  Introduction first paragraph (47–49) and §1.2 opening (309–330). Modern statement and height identity. For a primitive degree-d minimal polynomial of a number α, the Mahler measure is H(α)^d. The triangle inequality bounds each coefficient by 2^d H(α)^d. Bounded height and degree give finitely many such integral polynomials and roots. This elementary proof supplies the import.
+
+* Other entries
+:PROPERTIES:
+:ID: org:01a27b10-d09e-7174-a19a-b46843dcabdd
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+
+- Serre · partial · [[https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf][published scan]] · 10.1007/BF01405086
+  93970ed93730194af8bed0f1f59d29cbed061d20f34f4bcffc079ad8aedf01d5
+  Verified on page images pp. 259–260, introduction (1)–(7).
+  In particular (7) gives full residual image for all sufficiently
+  large primes of a fixed non-CM curve.
+- BCDT · partial · [[https://math.stanford.edu/~conrad/papers/tswfinal.pdf][author manuscript]] · 10.1090/S0894-0347-01-00370-8
+  13043cf6e9043a69dc7988882658cd92595efc88dfd4fd2f326ac3ef3cae8e06
+  Introduction, Theorem A, line 13, every rational elliptic curve
+  is modular. [[https://www.ams.org/jams/2001-14-04/S0894-0347-01-00370-8/S0894-0347-01-00370-8.pdf][Publication metadata only]] from AMS first-page web
+  excerpt. AMS PDF download returned 403.
+- Satake · partial · [[https://people.math.harvard.edu/~gross/preprints/sat.pdf][Gross author manuscript]] · 10.1017/CBO9780511662010.006
+  9bd0077b2057edd32885e46fd38872f423a4d45fef6bec0aa181af32dee062b3
+  Equations (3.13)–(3.14), (6.7), lines 482–530 and 844–862.
+  For GL_d take the i-th exterior power, so the coset eigenvalue
+  is q^{i(d−i)/2} times the i-th elementary symmetric polynomial
+  in normalized roots. Gross calls the Hecke eigenvalues α_i.
+  Publication metadata only via [[https://celebratio.org/Gross_BH/article/1029/][Celebratio entry 64]] and
+  [[https://doi.org/10.1017/CBO9780511662010.006][Cambridge DOI record]] search excerpts.
+- JS · secondary only · [[https://doi.org/10.1007/BF01390166][1976 article]], publisher PDF route returned
+  HTML. Williams §1.2, proof of Theorem B and [JS76], partial
+  as above. This is the standard nonvanishing input, without
+  a primary theorem number verified here. To avoid depending
+  on that unchecked reference, the following argument suffices
+  for this application given standard holomorphy of positive
+  symmetric powers at 1 from cuspidality.
+
+Let S include the bad primes, and x_m(q) be the normalized
+symmetric-power trace at good q. It is real of absolute value
+at most m+1. For s>1 the log absolute partial L-function differs
+from the prime sum of x_m(q)/q^s by O(1) uniformly as s tends
+to 1. If the m-th partial L-function vanishes at 1, the sum
+is at most −log(1/(s−1))+O(1). But
+\(x_m^2=1+x_2+\cdots+x_{2m}\). For positive even m the
+vanishing term appears on the right and offsets the pole
+of the partial zeta function. Each other positive symmetric
+power contributes at most O(1) by holomorphy. The weighted
+square sum stays bounded, contradicting Cauchy–Schwarz.
+This proves precisely the necessary nonvanishing at 1.
+
+* Additional comparisons
+:PROPERTIES:
+:ID: org:01a27b10-d09e-7174-a19a-b467fec2c417
+:ADDED: [2026-12-15 Tue 11:57]
+:END:
+
+- [[https://arxiv.org/abs/1804.00136v2][arXiv:1804.00136]] v2 · partial · lines 4171–4193.
+  11d2c275c5dcf3bd715de9e4dc95ebcdb9884259cd7bc4fec01294b4bbf6cdc7
+  Satake normalization only, superseded here by the explicit
+  double coset in Gross.
+- [[https://www.math.columbia.edu/~hj/On%20Euler%20products%20II.pdf][10.2307/2374050]] · partial · published image p. 777, opening.
+  4d3f68841a558631a1624482d497665c2b52059bb9e0b7333948b8d1610b57d8
+  No substitute theorem inferred from this passage.
