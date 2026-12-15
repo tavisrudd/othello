@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1581
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1577 pj on the December CSS comparison. Validate the implication for arbitrary local unitaries, outside the original ame_lu scope.
 :CREATED_BY: gpt-6.3-astra-high
@@ -22,6 +22,10 @@
   User: tavis
 - Card state DONE → STARTED [2026-12-14 Mon 18:04]
   Note: Follow up the agy review with a separate canonical-form proof and priority audit. Private notes only.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 18:13]
+  Note: Canonical form and symmetry proof checked. See canonical.org, priority.org and revised brief. No manuscript changes.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -58,10 +62,15 @@ Verification report and author brief: [[file:report.org][report.org]] (script: [
 
 Check LU necessity independently, including one-dimensional components, tilted blocks and odd primes. Verify the two block trials, reciprocal ratios, phase correction and field-operation count. Keep free permutations and unrestricted prime powers separate. Give a proof disposition and brief for author approval before drafting.
 
-* STARTED Verify canonical representatives and audit close precedents
+* DONE Verify canonical representatives and audit close precedents
 :PROPERTIES:
 :ID: org:01a2773d-05ba-7013-b834-45d64b354898
 :ADDED: [2026-12-14 Mon 18:06]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-14 Mon 18:13] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 [[file:canonical.org][Canonical form and symmetry proof]] · [[file:priority.org][priority audit]] · [[file:report.org][corrected review and author brief]]. Private pending scope approval.
