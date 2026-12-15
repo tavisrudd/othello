@@ -1,0 +1,97 @@
+#+title: Mean versus peak leakage · regular polygons and both endpoint laws
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a277b8-9779-75b7-89f0-a4ed87d03101
+:ADDED: [2026-12-14 Mon 20:21]
+:END:
+
+Conditional on the circle criterion in [[file:report.org][the main proof]], this extracts infinitely many exact Pareto points and the behavior near both ends. It uses the first-order mean and peak reduction only. The second-order result is independent. Standard linear-programming ideas for distance bounds on the circle motivate the supporting polynomial. No priority claim.
+
+For \(1\le M\le\pi/2\), let \(K_*(M)\) be the least asymptotic peak budget when the asymptotic mean is bounded by M, in units of w. Thus one needs a finite even nonnegative measure \(\rho\) on \(\mathbf R/\pi\mathbf Z\) of mass \(m\le M\), sine integral \(\int|\sin y|d\rho=1\), and \(m-c_k\le K\) for all \(k\ge1\), with \(c_k=\int\cos(2ky)d\rho\). This frontier is convex and nonincreasing by mixing feasible measures. Minimum budgets are attained in the measure problem by weak compactness. The first-order theorem gives \(K\ge\pi/2\).
+
+* A sharp supporting line for every polygon
+:PROPERTIES:
+:ID: org:01a277b8-9779-75b7-89f0-a4ec07ea9f7f
+:ADDED: [2026-12-14 Mon 20:21]
+:END:
+
+For \(q\ge2\) put
+\[
+ \alpha=\frac{\pi}{2q},\quad
+ B_q=\frac{\cot\alpha-3\cot(3\alpha)}4,\quad
+ A_q=\frac{\cot\alpha+B_q}q .
+\]
+Then
+\[
+ 1\le (A_q-B_q)K+B_q M.
+\]
+Equality occurs at
+\[
+ M_q=(q-1)\tan\alpha,\qquad K_q=q\tan\alpha.
+\]
+In particular \(K_*(M_q)=K_q\). For q≥3 the supporting line touches at only this pair. At q=2 this is just \(M\ge1\), and \(K_*(1)=2\) follows from the sine constraint.
+
+To prove it put \(\nu=\rho+(K-m)\delta_0\), a positive measure of mass K with nonnegative Fourier coefficients and \(\nu(\{0\})\ge K-M\). With \(x=\cos(2y)\) the integrand is \(F(x)=\sqrt{(1-x)/2}\). Write
+\[
+ D(x)=\frac{1-T_q(x)}{1-x}
+      = q+2\sum_{j=1}^{q-1}(q-j)T_j(x).
+\]
+The Chebyshev polynomial \(T_j\) satisfies \(T_j(\cos\theta)=\cos(j\theta)\). The displayed identity is the square of a geometric sum. On \([-1,1]\), D is nonnegative with zeros at the nonidentity q-th roots in cosine coordinates, of multiplicity two except for a simple zero at −1 when q is even.
+
+Let H of degree at most q−2 interpolate F at the zeros of D with these multiplicities. Then \(H\ge F\), with equality exactly at its interpolation nodes, and all nonconstant Chebyshev coefficients of H are strictly negative. For details use
+\[
+ F(x)=\frac1{\pi\sqrt 2}\int_0^\infty
+     \frac{1-x}{1+t-x}\frac{dt}{\sqrt t}.
+\]
+At \(z=1+t\) the interpolant of \(1/(z-x)\) is \((D(z)-D(x))/((z-x)D(z))\), so the error H−F is the integral of \(tD(x)/((z-x)D(z))\) with the same positive weight. Interpolation commutes with integration since all nodes are below one, and the required values and first derivatives are integrable. For the coefficient signs use
+\[
+ \frac{T_j(z)-T_j(x)}{z-x}
+ =U_{j-1}(z)+2\sum_{a=1}^{j-1} U_{j-1-a}(z)T_a(x),
+\]
+by the Chebyshev recurrence. \(U_i\) are the second-kind polynomials and are positive for z>1. Apply this to the interpolation of \(1-t/(z-x)\).
+
+Here is a verification of the constants. Write \(H(\cos\theta)=\sum_{|j|\le q-2} h_j e^{ij\theta}\) and B=H(1). Averaging on the q-th roots gives \(h_0=(B+\cot\alpha)/q\). Projecting the values and then the derivatives onto frequency one gives respectively
+\[
+ qh_1=B+\tfrac12(\cot(3\alpha)-\cot\alpha),
+ \qquad qh_1=-\tfrac14(\cot(3\alpha)+\cot\alpha).
+\]
+Indeed only frequency one contributes in this residue class, taking \(h_1=0\) for q=2. The angular derivative at zero is zero, and on the other roots it equals \(\cos(\theta/2)/2\) with \(0<\theta<2\pi\). At the simple node −1 both angular derivatives vanish. The sums use \(\sum_{j=1}^{q-1}\sin(\ell\pi j/q)=\cot(\ell\pi/(2q))\) for odd \(\ell\). Hence B and \(h_0\) are \(B_q,A_q\). In particular \(B_q>0\) by strict interpolation error at 1 and \(A_q>B_q\) for q≥3 by the coefficient signs.
+
+Now integrate. Positivity of the Fourier coefficients gives
+\[
+ 1\le \int H(\cos(2y))\,d\nu-B_q\nu(\{0\})
+ \le A_qK-B_q(K-M).
+\]
+Take \(\rho\) to have mass \(\tan\alpha\) at each nonzero point \(j\pi/q\) modulo \(\pi\). Its sine integral is one and the largest deficit is \(K_q\). Equality for q≥3 requires support of \(\nu\) on the grid, vanishing of coefficients 1 through q−2, and \(\nu(\{0\})=K-M\). Reflection gives the remaining nonzero residue class by complex conjugation, so \(\nu\) must be uniform. This proves uniqueness on that line.
+
+* Both endpoints
+:PROPERTIES:
+:ID: org:01a277b8-9779-75b7-89f0-a4ebace87f2f
+:ADDED: [2026-12-14 Mon 20:21]
+:END:
+
+The sequence \(M_q\) increases to \(\pi/2\) (differentiate in q and use \(\sin x>x(1-x/\pi)\) for \(0<x\le\pi/2\), or use \(\sin x\ge x-x^3/6\) there). As \(q\to\infty\),
+\[
+ K_q=\pi/2+\pi^3/(24q^2)+O(q^{-4}),\qquad
+ M_q=\pi/2-\pi/(2q)+O(q^{-2}).
+\]
+Monotonicity between adjacent values gives
+\[
+ K_*(\pi/2-s)=\pi/2+(\pi/6)s^2+O(s^3)
+ \quad(s\downarrow0).
+\]
+At the other endpoint the product bound \(MK\ge2\) and the exact odd-denominator points of the main report give
+\[
+ K_*(1+s)=2/(1+s)+O(s^3).
+\]
+Indeed consecutive odd q give \(M=\sec(\pi/(2q))\) with gap \(O(q^{-3})=O(s^{3/2})\). The error in linear interpolation of \(2/M\) between them is quadratic in the gap. Convexity supplies the upper bound.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277b8-9779-75b7-89f0-a4ea8e0828d1
+:ADDED: [2026-12-14 Mon 20:21]
+:END:
+
+Why the two endpoints differ: single frequencies can saturate the product bound, but equality of every cosine deficit forces the uniform measure after removing invisible mass at zero. The regular grids mediate this change. A formula for every intermediate point has not been established.
