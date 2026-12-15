@@ -7,10 +7,10 @@
 :ADDED: [2026-12-14 Mon 20:48]
 :END:
 
-For bounded qubit sites, check weights and incidences, fix a covering update family and a prescribed Pauli P with \(h=t_P>0\). Choose the logical Pauli witness Q commuting with \(\mathcal G_{h-1}\) and anticommuting with P. Suppose we can partition the sites into r≥2 classes with the following properties, with constants uniform along the family.
+For bounded qubit sites, check weights and incidences, fix a covering update family and a prescribed Pauli P with \(h=t_P>0\). Choose the logical Pauli witness Q commuting with \(\mathcal G_{h-1}\) and anticommuting with P. Suppose we can partition the sites into r≥3 classes with the following properties, with constants uniform along the family.
 
 1. Each of the first r−1 classes is correctable (every logical Pauli cleans off it).
-2. On the last class together with one allowed set J and at most \(\lfloor\lambda h\rfloor\) further sites, every supported Pauli has compression commuting with Q, for some fixed \(\lambda>0\).
+2. For every allowed set J, on the last class together with J and at most \(\lfloor\lambda h\rfloor\) further sites, every supported Pauli has compression commuting with Q, for some fixed \(\lambda>0\).
 3. Each completed check block \(B_i\) can be partitioned into at most s correctable pieces, allowed to depend on i. They need not be restrictions of the first partition.
 
 For any fixed
@@ -21,7 +21,7 @@ there is \(c>0\) such that at all sufficiently large h some vertex has at least 
 
 Here we use the local energy estimate of [[file:quantile-check.org][the local cleaning proof]] under hypothesis 3. Alternatively for \(d>qw\) one may omit hypothesis 3 and the \(2^{1-s}\) restriction, since energy already follows from a single good singular value. Without the local lemma, the argument in [[file:quantile.org][the first quantile proof]] suffices for \(\beta<1/(2\ell)\). In each case the consequence used below is that if fewer than \(\beta N\) singular values at a vertex are at most \(a=e^{-ch/2}\), then \(e(U)\le C' ch\).
 
-A common graph colouring satisfies the hypotheses at large h when every single site is detected. In a class with at most one site per check, supported centralizers split across sites. To ensure property 2 when J can be large, one should not simply charge all checks touching J to the small extra budget. For singleton updates the bound is immediate. Every last-class site away from the extra sites and their neighbouring checks, counting the singleton among the extras, is an individual centralizer in any surviving term. It is therefore removable. The remaining support is at most \((1+D)(1+\lfloor\lambda h\rfloor)\), which is less than h for small enough \(\lambda\) and large h. For larger updates use property 2 as stated or the weaker conclusion of [[file:quantile.org][the first argument]] with all colours removed.
+A common graph colouring satisfies the hypotheses for singleton changes at large h when every single site is detected. In a class with at most one site per check, supported centralizers split across sites. To ensure property 2 when J can be large, one should not simply charge all checks touching J to the small extra budget. For singleton updates the bound is immediate. Every last-class site away from the extra sites and their neighbouring checks, counting the singleton among the extras, is an individual centralizer in any surviving term. It is therefore removable. The remaining support is at most \((1+D)(1+\lfloor\lambda h\rfloor)\), which is less than h for small enough \(\lambda\) and large h. For larger updates use property 2 as stated or the weaker conclusion of [[file:quantile.org][the first argument]] with all colours removed.
 
 * Reference and mixed words
 :PROPERTIES:

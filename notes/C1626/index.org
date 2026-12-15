@@ -56,3 +56,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:words.org][Optimal commuting word lengths and quadratic hardness witnesses for strand-deletion-images]].
 [[file:words-check.org][Word audit, rank lower bounds and independently weighted graphs]].
 [[file:joint-check.org][Sharp simultaneous depth and the four-mark exception]].
+[[file:sharp-audit.org][Independent audit of sharp depth and the four-mark scalar]].
