@@ -1,0 +1,75 @@
+#+title: C1638 · Editorial decisions, 15 December 2026
+
+* compositional-recovery
+:PROPERTIES:
+:ID: org:01a27909-f004-7697-866b-8504d8a4247d
+:ADDED: [2026-12-15 Tue 02:30]
+:END:
+Owner Tavis Rudd. Baseline 43daf4fe7, papers/compositional-recovery/compositional_recovery.pdf,
+44 pages, SHA-256 2e87fefb109ef74e8152bc9891ba78544d00518e8e636080ea1877db64f40eb5.
+On 15 December Tavis explicitly directed applying results clearly suited to
+the same readership in the paper and extending the clock ten minutes.
+No change of audience, title, article type, formal scope or validation gates.
+Previous decisions in C1237/report.org and the September C1127 disposition.
+There is no assumption of approval for unrelated rewrites or new deposits.
+
+Coding theorists working on local recovery, in a coding or information
+theory journal. They know duality and minimum distance and want the cheapest
+choice that can change service after a failure. A storage reader needs the
+difference between a nonzero external coefficient and a useful helper.
+Keep scalar helper cost, disjoint blocks, fixed target normalization and
+the leaf boundary. Retain thm:main for equations. Strengthen
+thm:minimal-support-confinement for the first operational difference.
+An insufficient local set admits a separating functional. Remove helpers
+seen by it, optimize the existing labelled costs, lift the minimizer and
+shrink the support. Test failure by making just that set available.
+This also answers the universal service question. The full outer code
+separates the two thresholds. Keep the cheap distance certificate visible.
+Give the appendix the bounded operational test. Sharpen thm:mds-thresholds
+using the actual target rank. Keep independent geometry and procurement
+results out. No attribution or priority verdict from these deductions.
+
+* Companion decision
+:PROPERTIES:
+:ID: org:01a27909-f004-7697-866b-8503663c2fab
+:ADDED: [2026-12-15 Tue 02:30]
+:END:
+Proposed private working note for coding theorists on determining hidden
+geometry from repair responses. Observe cost-one decisions in a two-block
+context, recover column directions, probe residual local costs by repetition,
+then compare what is identifiable when only local reliability is observed.
+Adjacent finite geometers need the step from a pivotal helper to a count of
+incident minimum words. No baseline PDF. Keep exact data separate from
+sample estimates and new inferences separate from imported classifications.
+The author controls all publication. Separate charter decision pending.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a27909-f004-7697-866b-8502e710d44c
+:ADDED: [2026-12-15 Tue 02:30]
+:END:
+Local manuscripts at 43daf4fe7, partial readings for comparison.
+- Tavis Rudd, Minimum-Cost Spanning Families under Multiple Subspace Failures,
+  2026, doi:10.5281/zenodo.25171746, main.tex 41–95. The empty deletion and
+  price model precede thm:selection. State the order of quantifiers before
+  drawing consequences for capacity or failures.
+- Tavis Rudd, Reconstructing Projective Frames from Their Continuation Graphs,
+  2026, doi:10.5281/zenodo.22651105, continuation_graph_rigidity.tex 42–91.
+  Erase the ambient structure explicitly. Separate extension of an
+  isomorphism from recognition given a field.
+- Tavis Rudd, Reconstructing PG(2,13), Its Conic, and Polarity from the
+  Minimum Words of a Binary Conic Code, 2026, doi:10.5281/zenodo.21783970,
+  passant_code_q13.tex 586–646. State the measurement, pair reconstruction
+  and loss of unary information together. A theorem imported from a finite
+  replay must retain that evidence boundary.
+These are local comparators. External venue fit remains provisional.
+Protect all mandatory text, the existing running example and qualified main
+statement. Recheck abstract, README, dependent statements, formal map, PDF,
+release identities and local mirrors. No visual revision planned.
+
+* Review disposition
+:PROPERTIES:
+:ID: org:01a27909-f004-7697-866b-850136269e1e
+:ADDED: [2026-12-15 Tue 02:30]
+:END:
+Open. Refresh on the frozen revisions.
