@@ -265,3 +265,52 @@ give degree $r<[L:E]$, outside the span. The result now follows
 from Theorem~\ref{thm:ambiguity} since the exceptional bound decreases
 with $e$.
 \end{proof}
+
+\subsection{The cost of finding a reference}\label{sec:reference}
+We now count decisions. Suppose only $q,k,t$ and the hypotheses of
+Section~\ref{sec:question} are given. Call a space $s^{-1}T$ with
+$[s]\in S$ a \emph{reference}. It specifies the orbit of $T$ and
+also certifies that in these coordinates the support contains $[1]$.
+Require the output to be such a space. Each test asks whether
+$\varepsilon(D)=t+1$, with no limit on the number of blocks.
+
+\begin{proposition}\label{prop:reference}
+Choose one $H$ in each scalar orbit of $t$-spaces and let $e_H$
+be the degree of its multiplier field. The minimum worst-case
+number of adaptive tests for a reference is
+\[
+ \left\lceil\log_2\sum_H(q^{k-e_H}-q^{t-e_H})\right\rceil .
+\]
+\end{proposition}
+\begin{proof}
+Within an orbit normalize $T$ to $H$ by scaling all columns with it.
+Write $E$ for the multiplier field of $H$. Possible outputs correspond
+bijectively to $E$-lines via $Es\mapsto s^{-1}H$. Choose an
+$E$-hyperplane $K$ not containing $H$. List the lines outside both
+$H$ and $K$. They number $q^{k-e_H}-q^{t-e_H}$ by subtraction.
+A local helper lies on one of them since their span contains $H$
+and none points into $H$.
+
+Conversely, in any list serving every design, the unlisted lines
+outside $H$ cannot span $L$ over $E$. Otherwise their union contains
+an $F$-basis, usable both as local helpers and as protected copies,
+with no listed reference. Thus these lines lie in an $E$-hyperplane.
+A hyperplane not containing $H$ holds the most exterior lines, since
+its intersection with $H$ has codimension one there. This proves
+minimality. The orbit contributions add, and the possible outputs
+at the leaves of any correct binary tree form such a list.
+
+To bisect the list, test a whole sublist at once. For each entry
+take the experiment of Lemma~\ref{lem:common-direction} with
+$M=[I_t\mid-\mathbf 1]$ and unit multipliers. Keep disjoint groups
+of external coordinates and sum the first coordinates, allowing
+the parameter rows to vary independently. This defines an admissible
+$D$. If $b$ groups are active in a repair, dropping one active
+coordinate per such group preserves the joint rank $r$ of the
+external labels because each group sums to zero. The cost is at
+least $r+b$ externally and $t-r$ locally. An operational repair
+has $b\ge1$, so cost $t+1$ forces a single group. The lemma now
+says exactly that some entry in the sublist is a reference.
+Conversely a successful group works alone. Bisection attains
+the leaf bound.
+\end{proof}
