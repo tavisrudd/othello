@@ -129,7 +129,7 @@ def joint(states, obs, events):
 
 
 def check_profiles(n, S, B):
-    prof = [(a, w, s) for a in (0, 1) for w in range(1, B + 1) for s in range(1, S + 1)]
+    prof = [(a, w, s) for a in (0, 1) for w in range(1, B + 1) for s in range(S + 1)]
     K = range(len(prof))
     states = list(counts(n, len(prof)))
     # Same load only: withdraw, restore, or change the score of m members.
@@ -152,7 +152,7 @@ def check_profiles(n, S, B):
         return best
 
     J = joint(states, obs, events)
-    active = [p for p in K if prof[p][0]]
+    active = [p for p in K if prof[p][0] and prof[p][2] > 0]
     for (x, y), d in J.items():
         assert d == formula(x, y)
         assert (d == INF) == all(x[p] == y[p] for p in active)

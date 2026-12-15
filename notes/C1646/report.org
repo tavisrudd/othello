@@ -6,7 +6,7 @@
 :ID: org:01a27abf-42e5-7568-a265-1ab0b79dbed4
 :ADDED: [2026-12-15 Tue 10:28]
 :END:
-Private working result. Priority is not assessed here (C1644).
+Private working result. [[file:../C1644/report.org][C1644]] compares prior work. No priority is claimed.
 
 1. An unchanged table of best scores over all budgets lets numerical
    propagation stop. The local source change must still be stored.
@@ -166,10 +166,11 @@ Counts and legality update from counts alone.
    over the p with x_p ≠ y_p. The next attempt is then refused in exactly one.
 2. If refusal is a silent no-op, counts are still the exact quotient. At most
    |P_on| + 1 edits separate two states, where P_on is the set of available
-   profiles. This bound is not claimed to be sharp.
+   profiles with positive score. This bound is not claimed to be sharp.
 3. If only jointly legal sequences are compared and legality is unobserved,
    x and y agree forever exactly when their counts agree on P_on. Withdrawn
-   scores are never exposed. The separating length is the least number of
+   scores are never exposed, nor is an available member of score 0
+   distinguished from a withdrawn one. The separating length is the least number of
    profiles p in U with u_p > 0, over both orders (u,v) and all
    U = {p in P_on : load ≤ b, score ≥ t} with v - u nonnegative and nonzero
    on U.
@@ -184,8 +185,8 @@ holds. (1) Until the first refusal d is fixed. An accepted unit edit lowers
 x_p by at most one, and legality first differs when one count reaches zero at
 a differing p. No value difference comes earlier: in (3), a differing p in U
 has u_p = min(x_p, y_p), and all u_p members must leave. (2) If d is nonzero
-on P_on use (3). Otherwise some withdrawn p has x_p > y_p = k, say. Attempt
-to restore k+1 members. Only x changes, and then (3) applies. ∎
+on P_on use (3). Otherwise some p outside P_on has x_p > y_p = k, say. Attempt
+to move k+1 members to an available profile of positive score. Only x changes, and then (3) applies. ∎
 
 The two edit languages differ on x = (a:2, b:1) and y = (a:1, b:2). Counts,
 values and every profile future agree. Withdrawing a gives 1 and 2. Named
@@ -221,7 +222,11 @@ second have no common menu, nor do the second and third, so each of those
 pairs agrees forever. The first and third both permit withdrawing c, leaving
 the different tables of a and b. ∎
 
-The cause is failure of cancellation: a+c and b+c agree while a and b do not.
+Here a+c and b+c agree while a and b do not. For these whole-menu moves such
+a failure of cancellation is necessary: if the tables cancelled, the relation
+would be equality of v(x) and v(y). It is not sufficient in general. If edits
+may change options inside a menu, transitivity can fail even for a
+cancellative observation. See [[file:../C1644/report.org][C1644]].
 No function of the state can have this relation as its equality. A
 specification must therefore make refused edits total, either reported or a
 no-op. Both choices give an ordinary quotient.
@@ -305,4 +310,8 @@ exists.
 - *Open:* an exact separating length for named edits across several families
   with all-budget reads. Only the upper bound n is proved. Convolution may
   expose a difference sooner. This bears on C1647 if it charges delayed work.
-- *Open:* prior work for every statement. Owner C1644.
+- *Corrected after C1644:* Theorem 5 part 3 first counted available members of
+  score 0, which no jointly legal sequence exposes. The control had omitted
+  score 0 and now includes it. The cancellation remark was also too broad.
+- *Prior work:* compared in [[file:../C1644/report.org][C1644]]. Failure of transitivity and stopping at an
+  unchanged result are known in general form. No priority is claimed.
