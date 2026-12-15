@@ -146,3 +146,57 @@ mass is ≫ exp((λ−1)L). Free good assignments with product ≤Y^{1/3}
 from primes ≤Z contribute ≫ (log Y)^a by the same log mean estimate.
 Reserved factors cost at most A. All conductors are ≤Y for large Y.
 Choose h large in terms of ε. This proves the harmonic estimate.
+
+* Cyclic prime powers and the unrestricted benchmark
+:PROPERTIES:
+:ID: org:01a27b23-544b-76bc-bb32-653d83ba0de0
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+Keep p fixed as above. For cyclic degree p^m count by
+Y=X^{1/(p^{m−1}(p−1))} where X bounds the discriminant. Define
+the harmonic weight of a field to be disc^{-1/(p^{m−1}(p−1))}.
+For any 1≤s≤m replace the preceding harmonic gain b by
+  b_{m,s}=(1−p^{s−1−m})(p^{1−D/φ(p^s)}−1)β.
+The uniform gain holds for every fixed k with kD<φ(p^m).
+All implied constants may depend on m. In particular the limsup
+log exponent as m grows approaches the unrestricted class-C
+benchmark. More precisely, if N_m is expressed in the Y variable,
+  lim_{m→∞} limsup_{Y→∞} log(N_m(Y)/Y)/log log Y
+   = a+wβ−1 = |C|/[F:Q]−1.
+This does not interchange the two limits.
+
+Use order p^m at the forcing prime and at each r, killing U individually
+by K_m(U), and order p everywhere else. Values at free primes and
+pivots lie in the subgroup of order p, so cancellation is unchanged.
+Keep a generator at the forcing prime. In the uniform proof use one
+r, and require each bad q nontrivial in its degree p subfield.
+Avoid at most one residue class of t_r modulo p per q to ensure
+primitive values when k<p. For k possibly ≥p use instead the
+following choice. Require q to split in the degree p subfield of
+the forcing field and stay nontrivial in that of r. This still
+has positive density by disjointness. For m≥2 choose t_r a unit.
+Other order p contributions vanish modulo p in exponent notation,
+so all these values are primitive. For m=1 use the original proof.
+
+In the harmonic proof use independent uniform t_r modulo p^m.
+For q nontrivial in at least one degree p subfield at R, the value
+χ₀(q) is uniform among p^m-th roots. It has order ≥p^s with
+probability 1−p^{s−1−m}. At such a root the transition valuation
+normalized by v(ζ_p−1)=1 is at most d_i(q)/p^{s−1}, by the same
+expansion (the coefficient field for valuations is now more ramified,
+but the transition coefficients themselves are rational p-integral).
+The grid proof uses the minimum of v(b_e)+∑e_j as before. Divide by
+any scalar of that valuation, which can be fractional, before reducing.
+The norm quotient proof needs this valuation strictly below w, exactly
+the displayed uniform condition with s=m.
+
+All powers prime to p follow by conjugacy. Every other power drops
+all the free and pivot components and is covered by the good-prime
+unit proof or the seed. The reserved primes contribute bounded factors
+to both Y and its reciprocal. For the upper bound apply the upper
+estimate in C1654/upgrades.org §3 with every prime of class C
+congruent to one mod p allowed for order-p inertia. This uses no
+L-value tests. For the lower limit take s=ceil(m/2), so both losses
+tend to zero. With F trivial the iterated exponent is zero. A fixed
+positive proportion at any fixed m does not follow.
