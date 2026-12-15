@@ -1,0 +1,511 @@
+#+title: C1622 — Prescribed Pauli survival, a two-logical-qubit obstruction and two positive theorems
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f46d5d08254c
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Directed proof audit of =papers/transversal-survival= at
+=242cde2a4ebb7d29e080cd9f087c12d60e537c21=, including =relations.tex=,
+=arrays.tex= and =finite.tex=. Private research record. No manuscript edits,
+release review, literature priority claim or computational assumptions.
+
+1. I find no mathematical error in the stated discrete or continuous
+   barriers. The cut at the code distance in =thm:target= is necessary
+   for a uniform bound of the proposed kind.
+2. For every \(L\ge d\ge3\) there is a CSS code with exactly two logical
+   qubits, single-qubit sites, \(w\le8,\Delta\le5\), distance \(d\) and a
+   logical Pauli with singleton-update cost \(t_P=L-1\). One fixed
+   encoded input has survival at least \(2^{-2d-1}\) throughout a
+   singleton sequence and throughout a continuous path realizing that
+   Pauli. Thus the paper's upper exponent is sharp in order on these
+   examples, even for an unbounded ratio \(L/d\).
+3. For exactly one logical qubit the paper's best-input survival obeys
+   \(2^{-t_P}\le S_{\mathcal J}(P)\le \exp(-c t_P)\) for all \(d>qw\),
+   and also at arbitrary distance once \(t_P\ge h_0\).
+4. Requiring all inputs to survive gives the same two-sided estimate
+   for every number of logical qubits and every code distance, with no
+   condition on \(t_P\). The direction of the quantifier change matters.
+   The counterexample already protects one fixed input. In the positive
+   result, the input with small survival may depend on the vertex.
+
+The constants \(c>0,h_0\) here and below depend only on \(q,w,\Delta\).
+Finite updates use the covering convention of =thm:updates=. The results
+concern exact endpoints from identity to a specified nonidentity logical
+Pauli, with its physical representative free.
+
+* The obstruction
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f46cb3e24220
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+** A one-qubit code on a cylinder
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f46bc004dfd1
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Take \(d\) vertices around a periodic horizontal direction and \(L\)
+rows in an open vertical direction. Use one qubit per edge, the \(X\)
+stars of all vertices including the boundary, and \(Z\) plaquettes.
+Write \(H_Z\) for the plaquette matrix and \(K=\ker H_Z\).
+
+The star matrix has rank \(dL-1\) by connectivity. The \(d(L-1)\)
+plaquettes are independent, as one sees by reading the horizontal
+boundaries a row at a time from the bottom. There are \(d(2L-1)\)
+edges. Hence there is one logical qubit. Any horizontal row gives a
+logical \(Z\), and all rows agree by multiplying intervening plaquettes.
+A column of horizontal edges at a fixed horizontal coordinate gives a
+dual logical \(X\) of length \(L\). It passes every plaquette, intersects
+each row once and agrees with any adjacent such column modulo the stars
+along their common line of vertices. The disjoint representatives in
+both directions give distance \(d\). In particular every Pauli
+anticommuting with the row class touches all \(L\) rows.
+
+** A partial controlled gate with high overlap
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f46ad4af54b4
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+First work with two copies and corresponding edge pairs. Let \(C_B\)
+be CNOT from the first copy to the second on the edge set \(B\).
+The full gate \(C\) is exact since it preserves the two CSS stabilizer
+groups together by conjugation. On both copies take the same codeword
+\(|K\rangle=|K|^{-1/2}\sum_{u\in K}|u\rangle\). This is allowed since
+star additions preserve \(K\). Their product \(\psi\) is fixed by \(C\)
+and by the logical column \(F=X(x)\) on the control, where \(x\in K\).
+For the coordinate mask \(D_B\),
+\[
+ \langle\psi,C_B\psi\rangle
+ =\Pr_{u\in K}[D_Bu\in K]
+ =2^{-\operatorname{rank}(H_Z D_B|_K)}.
+\]
+Indeed the target word \(v\) becomes \(v+D_Bu\). Each nonzero row of
+this restricted linear map requires a plaquette split by \(B\).
+
+Visit rows from bottom to top. Within each row visit all horizontal
+edges, then all outgoing upward edges. After \(m\) horizontal edges in
+the current row, at most \(d-m\) plaquettes immediately below and
+\(m\) above are split. While visiting upward edges only the upper strip
+can be split. Thus every prefix has rank at most \(d\). Sweep \(C_B\)
+from \(I\) to \(C\), then sweep \(F C_B F C\) from \(C\) to
+\(FCFC=X_{\rm target}(x)\). These are single-pair changes even on
+the second sweep, since conjugation by a product preserves support.
+The same \(\psi\) has the same overlap at matching prefixes.
+
+This construction works with any CSS pair of identical codes. The
+rank formula gives a bound for each ordering, and the number of
+split \(Z\) checks is a convenient upper bound on that rank.
+
+** Single-qubit sites and a fixed input
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f4697ef47c1e
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+On each pair apply Hadamard to the second member and then the
+isometry \(E|a,b\rangle=|a,b,a\oplus b\rangle\). This defines the
+physical code, without requiring any encoding operation on the path.
+The extra check is \(Z_a Z_b Z_c\) on the triple, where \(c\) labels
+the parity bit. The two inner \(X\)'s become \(X_a X_c,X_b X_c\)
+and the two inner \(Z\)'s become \(Z_a,Z_b\). Thus every outer check
+has weight at most eight. Qubit \(c\) belongs to at most two stars,
+two Hadamard-transformed plaquettes and its triple check. Qubits \(a,b\)
+also belong to at most five checks.
+
+Projecting a centralizing Pauli through the triple checks gives a
+Pauli on the two copies. Its support on either copy after undoing
+Hadamards has at most one edge per occupied triple. The checks make
+this an actual two-logical-qubit CSS encoding and imply distance at
+least \(d\). A control row of \(Z_a\)'s gives equality. The target
+\(P\) is a column of \(Z_b\)'s. In any Pauli factorization of \(P\)
+some factor anticommutes with the target's original row class.
+Projecting that factor gives weight at least \(L\) by the preceding
+row argument. The displayed column attains it, hence \(t_P=L-1\)
+for singleton updates.
+
+Write \(S=\operatorname{diag}(1,i)\). The gate \(C_B\) becomes CZ on
+the corresponding Hadamard pairs and is implemented on encoded triples by
+\[
+                 S_a S_b S_c^\dagger,\qquad
+            i^{a+b-(a\oplus b)}=(-1)^{ab}.
+\]
+Apply those three gates in the displayed order. At completed triples
+the physical prefix \(D\) acts by real signs on the triple code.
+Write \(\phi\) for the image of \(\psi\) in this code. It is real,
+with \(\langle\phi,D\phi\rangle\ge2^{-d}\). After the first gate
+the state is \(S_a D\phi\) relative to the previous completed prefix.
+After the second it is \(S_c D'\phi\) relative to the next completed
+prefix \(D'\). Since \(S=e^{i\pi/4}(I-iZ)/\sqrt 2\), the modulus of
+each such overlap with \(\phi\) is at least \(2^{-d}/\sqrt2\).
+On the second sweep conjugate the partial gates by the encoded \(F\)
+and multiply on the right by the completed first sweep. Both fix
+\(\phi\), so the same calculation applies. At all vertices survival
+of this fixed input is at least the squared overlap \(2^{-2d-1}\).
+
+The distinction from uniform protection is visible already after
+the first row of horizontal edges. In the original basis take the
+control word \(X(x)|\operatorname{rowspan}H_X\rangle\) with the
+same uniform-superposition notation. Every computational component
+has odd parity on that row. On the target the added mask fails
+a plaquette, since it is supported in the bottom row and is nonzero.
+Every component leaks. The compression has a kernel there.
+
+** Continuous paths and a general comparison
+:PROPERTIES:
+:ID: org:01a277b6-9560-72d5-89c3-f4682f741ec5
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+For any singleton update, up to phase the relative qubit gate is
+\(\exp(i\theta R)\) for a traceless Hermitian involution \(R\).
+Along this circle the survival probability for a fixed density matrix
+is \(a+b\cos(2\theta)+c\sin(2\theta)\), by expanding the exponential.
+A nonempty superlevel set is connected modulo \(\pi\).
+Thus one can lift the step continuously with survival at least the
+smaller endpoint probability. Phases can be restored continuously.
+This proves the continuous fixed-input claim.
+
+For arbitrary codes with single-qubit sites the same argument gives
+\[
+          \tfrac12 S_{\rm singleton}(P)
+                \le S(P)\le S_{\rm singleton}(P).
+\]
+For the first inequality use on each step the equal mixture of the
+two maximizing endpoint inputs. Its survival lower bounds the best
+input at each time. For the second, approximate a continuous product
+path by singleton changes on a fine mesh. The product of the local
+projective unitary groups maps homeomorphically onto the projective
+product subgroup, by compactness and uniqueness of factors up to
+phase. Hence changing factors one at a time stays uniformly close
+in projective norm for a sufficiently fine mesh at fixed blocklength.
+For a fixed input the two suprema coincide, by the same proof without
+mixing. No attainment statement follows from the mesh limit.
+
+* A uniform bound for the least surviving input
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3fda19fde7
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Write \(a(U)=\sigma_{\min}(A(U))^2\). Define \(S^{\rm all}_{\mathcal J}\)
+as in the paper, replacing \(s\) by \(a\). I claim
+\[
+     2^{-t_P}\le S^{\rm all}_{\mathcal J}(P)\le e^{-c t_P}.
+\]
+The lower construction of =thm:target= has only one surviving Pauli
+term on either side of each jump. It is a scalar multiple of a logical
+unitary, so the same lower bound holds for every input. For the
+upper bound take \(h=t_P>0\), and choose a Hermitian logical Pauli
+\(Q\) commuting with \(\mathcal G_{h-1}\) and anticommuting with \(P\)
+by binary symplectic duality. In fact every such \(Q\) commuting with
+the subgroup must be preserved by any exact endpoint reached above
+the stated threshold. The proof works also when the subgroup is
+nonabelian before quotienting by phase.
+
+** Energy and word estimates at scale h
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3e11bc06a7
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Keep \(B_i,L_i,N_i,H,p_i,e,C,\ell,D\) from =sec:tests=. At arbitrary
+distance the reduced /normalized code projector/ still gives
+\(L_i/\operatorname{Tr} L_i\) on each block by the stabilizer sum.
+Consequently \(p_i(U)\) is the mean failure on the normalized code
+projector. The adjoint and triangle rules for \(\sqrt e\) are unchanged.
+For a test color the compressed acceptances
+\(B_i'=V^*U^*L_i U V\) commute and their product equals the compression
+of the product. Indeed disjoint blocks of this color cannot meet the
+same generator. In the Pauli expansion only terms whose individual
+factors centralize all checks can survive. Those factors preserve the
+code and commute across blocks. Since the full code test implies
+acceptance by this color, \(\prod_i B_i'\ge a(U)I\).
+Simultaneous diagonalization and \(1-x\le-\log x\) therefore give
+\(\sum_i (I-B_i')\le-\log(a(U))I\) for that color. Normalized traces
+and summation give
+\[
+                        e(U)\le -C\log a(U).
+\]
+The interpolation lemma needs only the local projectors and these
+Hilbert--Schmidt failure numbers, so it remains valid verbatim.
+
+For bounded word length \(m\) there are \(\epsilon,\gamma>0\) such
+that a product of compressed letters with each energy at most
+\(\epsilon h\) has commutator norm with \(Q\) at most
+\(e^{-\gamma h}\) for large \(h\), provided their physical product is
+scalar. To see this, use the prefix proof of =lem:words= with \(h\)
+in place of \(d\). Interpolate from right to left, keeping
+\(qw\sum k_j\le h/2\). The low-count input and error estimates in
+that proof do not require detection. Every surviving Pauli term
+now belongs to \(\mathcal G_{h-1}\) up to phase, so the interpolant
+commutes with \(Q\). The commutator costs at most twice the norm
+error, absorbed by decreasing \(\gamma\).
+
+For adjacent \(U,W=OU\) the same commutator estimate holds for both
+\(A(U)^*A(W)\) and \(A(U)A(W)^*\). Their physical products are supported
+on the allowed set \(J\). For example approximate \(V^*U^*\Pi W V\)
+with \(b_k(H)\), \(k=\lfloor(h-1)/w\rfloor\), acting on \(UV\)
+after taking the adjoint. The support is \(J\) plus \(wk<h\) extra
+sites termwise. The error is at most
+\(2^{-k/2}\exp(K\ell e(U)/2)\) in the notation of =lem:interpolation=.
+For the second product use \(U^*,W^*\), whose relative gate is again
+supported on \(J\). Reduce \(\epsilon,\gamma\) if necessary.
+
+Suppose \(a(U)>e^{-ch}\) at every vertex. Choose \(Cc\le\epsilon\).
+For bounded \(h\) the same commutators are at most
+\(2m\sqrt{1-e^{-ch}}\). Indeed
+\(\|G V-V A(G)\|\le\sqrt{1-e^{-ch}}\) for each letter. Telescope
+\(G_1\cdots G_s V - V A(G_1)\cdots A(G_s)\), then compress and take
+the commutator. The physical product is scalar or supported on the
+allowed set, so its compression commutes with \(Q\). Pauli letters
+are exact.
+Denote the applicable large- or small-\(h\) bound by \(\delta\).
+
+** Descent with inverses
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3d4f986bef
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Color sites in \(r=1+D(w-1)\) colors as in =lem:classes=. At a color
+\(T\), take the subgroup \(\mathcal K_T\) of logical Paulis having a
+representative off \(T\). Its symplectic orthogonal is the subgroup
+of logical Paulis supported on \(T\). Indeed in physical binary
+coordinates, with stabilizer space \(S_0\) and Pauli space \(W_T\)
+on \(T\), the orthogonal of \(S_0^\perp\cap W_{T^c}\) is
+\(S_0+W_T\). Intersect with \(S_0^\perp\) and quotient by \(S_0\).
+Every centralizing Pauli on \(T\) splits into single-site centralizers
+since no check touches two of its sites. Their classes belong to
+\(\mathcal G_0\) by coverage. Thus averaging \(R Z R\) over Hermitian
+representatives \(R\) of \(\mathcal K_T\) lands in the commutant of
+\(Q\), for any matrix \(Z\). Expand \(Z\) in the logical Pauli basis
+to see this.
+
+Start at \(Y=A(U)\), and at consecutive colors take all children
+\(Y R Y^* R\) for the corresponding \(\mathcal K_T\). No inverse
+appears in the physical words. After \(r\) steps their physical
+products are scalar by support intersection. Use \(z=2^r\),
+\(m=3z-2\), and \(M=e^{zch/2}\). Every node is a contraction, has
+inverse norm at most \(M\) since it has at most \(z\) non-Pauli
+letters, and every leaf commutes with \(Q\) up to \(\delta\).
+
+If \(\|[Q,A(U)]\|\le T_0=(2zM)^{-1}\), every node satisfies
+\(\|[Q,Y]\|\le1/(2M)\). Each step at most doubles the commutator
+norm since the two occurrences of \(R\) have cancelling signs.
+Suppose all children have commutator norm at most \(\eta\). Set
+\(D_Y=Y^{-1}QY,\ X=D_Y Q\). Multiply the child commutator on the
+right by \(R\), then on the left by \(Y^{-1}\) and on the right by
+\((Y^*)^{-1}\). With \(R Q R=\chi Q\) this gives
+\[
+ \|D_Y R-\chi R D_Y^*\|\le M^2\eta,\qquad
+ \|X-R D_Y^* Q R\|\le M^2\eta .
+\]
+Averaging puts \(X\) within \(M^2\eta\) of the commutant of \(Q\).
+Now \(XQXQ=I\) and \(\|X-I\|\le1/2\), so
+\[
+ \|X^2-I\|\le\|X\|\|X-QXQ\|\le3M^2\eta,\qquad
+ \|X-I\|\le 2M^2\eta .
+\]
+The last step uses \(\|(X+I)^{-1}\|\le2/3\). This bounds
+\(\|[Q,Y]\|\) as well. Descending to the root gives the implication
+\[
+       \|[Q,A(U)]\|\le T_0\quad\Longrightarrow\quad
+       \|[Q,A(U)]\|\le (2M^2)^r\delta .
+\]
+
+Adjacent gates satisfy
+\[
+ \|[Q,A(W)]\|\le M\big(\delta+\|[Q,A(U)]\|\big)
+\]
+by the estimate on \(A(U)^*A(W)\) and invertibility. Choose \(c\)
+so that \(M(1+(2M^2)^r)\delta<T_0\). This holds for large \(h\)
+once \(zc(r+1)<\gamma/2\), and for the remaining finitely many
+positive \(h\) by decreasing \(c\) again in the elementary bound.
+From the identity, the implication and the adjacent estimate keep
+the commutator small without accumulation. At an exact representative
+of \(P\) its norm is two. This contradiction proves the upper bound.
+
+* One encoded qubit suffices for best-input control
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3c796a5d80
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Now assume \(k_{\rm logical}=1\). Use the eigenbasis of the witness
+\(Q\), so \(Q\) has two one-dimensional eigenspaces. We only assume
+\(s(U)>e^{-ch}=\alpha^2\) along the sequence. The inverse descent
+applies to each well-conditioned vertex separately. To handle a
+nearly singular vertex, we need only one diagonal entry.
+
+** One good eigenvector
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3b948a06d9
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Take \(h>w\). Every single-block operator compresses to a matrix
+commuting with \(Q\), since every block is supported on at most \(w\)
+sites. For a unit \(Q\)-eigenvector \(v\) the same-color factorization
+proved above therefore gives independent test outcomes on \(UVv\).
+Here the one-dimensional eigenspaces are essential.
+
+Suppose \(|\langle v,A(U)v\rangle|\ge\alpha/2\). The probability
+of passing every test in each color is at least \(\alpha^2/4\),
+for \(U\) and for \(U^*\). If \(p_i(v)\) are the respective failure
+probabilities, then \(\sum_i p_i(v)\le C(ch+\log 4)\).
+For \(H_j\) the failure count in one color,
+\[
+ \mathbb E\,8^H\le C^{-1}\sum_j\mathbb E\,8^{C H_j}
+ \le\exp\big((8^C-1)C(ch+\log4)\big).
+\]
+This uses the simultaneous eigenbasis for the first inequality
+and same-color independence for the second. With
+\(k'=\lfloor(h-1)/w\rfloor\), the squared interpolation error on
+\(UVv\) and \(U^*Vv\) is at most \(2^{-k'}\) times this bound by
+the pointwise estimate in =lem:interpolation=.
+
+Write \(A=A(U)\), \(B=A(W)\), where \(W=U\) or an adjacent vertex.
+In the row corresponding to \(v\), the off-diagonal entry of each of
+\(A^*B,AB^*\) is bounded in modulus by \(\delta=e^{-\gamma h}\).
+Indeed the interpolation on the left just proved suffices for that row,
+and the interpolants commute with \(Q\) by the support argument.
+Here and below choose \(c\) small and \(h_0\) large, and use a common
+positive \(\gamma\) for this bound and the word estimate.
+
+** Restarting the small commutator estimate
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b3ae508c350
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+Set \(M=(4/\alpha)^z\), \(T_0=(2zM)^{-1}\) with \(z=2^r\) as
+above. Suppose \(g(A)=\|[Q,A]\|\le T_0\). Relabel the eigenspaces
+so that \(A=\left(\begin{smallmatrix}a&p\\q&b\end{smallmatrix}\right)\)
+has \(|a|\ge |b|\). Then
+\[
+       \max(|p|,|q|)=g(A)/2,\qquad
+       |a|\ge\alpha-T_0/2\ge 7\alpha/8 .
+\]
+Use the preceding row estimate with the first eigenvector.
+
+If \(|b|<|a|/2\), the off-diagonal entries of \(A^*A,AA^*\) give
+\[
+ |\bar a p+\bar q b|\le\delta,\qquad
+ |a\bar q+p\bar b|\le\delta.
+\]
+Taking the inequality for the larger off-diagonal entry yields
+\(g(A)\le4\delta/|a|\le8\delta/\alpha\).
+Otherwise \(\sigma_{\min}(A)\ge |b|-T_0/2\ge \alpha/4\).
+Here \(e(U)\le C(ch+\log16)\), small enough for the large-\(h\)
+word estimate after lowering \(c\) and raising \(h_0\). Apply the
+inverse descent at this vertex with the present \(M\). Consequently
+in both cases
+\[
+          g(A)\le \max\{8/\alpha,(2M^2)^r\}\delta .
+\]
+For an adjacent \(B\), the first-row off-diagonals of \(A^*B,AB^*\)
+control \(B_{12},\overline{B_{21}}\) respectively. Each is at most
+\((\delta+g(A)/2)/|a|\) in modulus because \(\|B\|\le1\). Hence
+\[
+                g(B)\le(4/\alpha)(\delta+g(A)/2)< T_0.
+\]
+The last strict inequality holds uniformly for large \(h\) on choosing
+\(c\) sufficiently small. For example \(c(z(r+1)+2)<\gamma/2\)
+dominates all powers of \(1/\alpha\) above. Induct from \(I\) to
+exclude the endpoint with commutator norm two.
+
+For the finitely many \(h<h_0\) with \(d>qw\), =lem:energy= gives
+\(e(U)\le Cch\), and on every input the union bound gives
+\(a(U)\ge1-Cch\ge e^{-2Cch}\) when \(Cch\le 1/2\).
+Take \(2Cc\) below the uniform-input exponent. This completes the
+proof. At small \(d,h\) a caveat is essential. For the length-two
+repetition code the path \(U\otimes\bar U\) fixes the encoded Bell
+state and can reach \(X\otimes X\) with \(s=1\) and \(t_P=1\).
+
+The single-qubit mesh argument also gives the corresponding continuous
+upper bounds for one encoded qubit or for least-input survival. More
+generally one can approximate products on fixed bounded sites by
+whole-site changes by the same compactness argument.
+
+* Checks on the existing proofs
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b39a45681a6
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+- In =lem:energy=, disjointness alone would be insufficient. Coloring
+  the square of the block intersection graph also excludes a generator
+  meeting two same-color blocks. Completing the tests gives the
+  Hilbert--Schmidt identity even for redundant checks. The given
+  \(d>qw\) makes the compressed factors scalar.
+- In =lem:interpolation= the tensor upper bound is used only on
+  disjoint blocks. The exponential comparison follows from commuting
+  upper factors. For =lem:words= the suffix of degree sum \(b'\) maps
+  into the single subspace \(H\le Dwb'\) even for a sum of different
+  supports. The geometric degree schedule pays for that whole
+  subspace. Each replacement is bounded on its actual input and the
+  remaining exact prefix contracts. This avoids any uniform polynomial
+  bound on the full spectrum.
+- In =lem:classes= the first physical word has length two, so
+  \(4\cdot2^r-2\) is sufficient. The trace of every positive-depth
+  commutator is real by cyclicity, positive in the near-identity
+  branch. Pauli averaging costs no logical dimension factor. Exact
+  endpoints give zero error in that descent. The jump proof uses
+  just the left input of the interpolant, as required for a large
+  update. The lower construction survives concatenation because each
+  completed piece is exact on the right.
+- In =thm:array= a missing row kills every nonzero column-constant
+  \(X\) mask. Odd-size agreement avoids the full mixed moment.
+  The distance argument uses all partners and the cubical homology
+  count gives a full basis. In =thm:finite= the zero-product case
+  survives deletion of the largest reserved probability when at
+  least two were reserved. At even \(m,k=1\) the positivity argument
+  uses two independent signs and forces the last exceptional
+  coefficient to vanish. Applying it once more at the predecessor
+  excludes finite attainment. The diagonal lift counts a dual
+  horizontal edge with start at \((i,i-1)\) before swapping coordinates,
+  so the ceiling shift is indeed \(-1\).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277b6-955f-76d4-8871-8b38aa9bbc82
+:ADDED: [2026-12-14 Mon 20:19]
+:END:
+
+An explicit =ej= and =tt= pass after the proof checks asked which
+input quantifier fails, how many logical qubits are needed, and whether
+the discrete obstruction survives interpolation.
+
+1. Settled. A CSS pair uses one logical direction as the control for
+   a sweep. Two sweeps give an unconditional long Pauli while a
+   common codeword survives on both. The singular vertex identified
+   above explains why even the fixed-input condition loses the long
+   exponent. The cylinder and the one-qubit proof give the exact
+   minimum number of logical qubits for this asymptotic failure.
+2. Settled. Partial CNOT overlap is an exact binary rank, bounded by
+   the number of split checks. The xor encoding and circle argument
+   transfer the obstruction to continuous single-qubit products and
+   compare continuous and discrete optima generally within a factor
+   of two. No ancillary gates are required during either sweep.
+3. Settled. Small distance in the all-input theorem is handled by
+   operator factorization and restricted Pauli averaging. Full
+   cleaning of every logical operator is unnecessary.
+4. Open beyond this gate. For general best-input codes with at least
+   two logical qubits, \(t_P\) alone cannot classify the optimum.
+   A useful next question is which other logical eigenspaces can
+   support an independent sweep. A test would be to prove a bound
+   depending on the available controls, matching both the cylinder
+   and the unencoded array examples. These arguments also do not
+   settle exact optima for unaligned updates in =finite.tex=.
+
+The counterexample, the uniform-input proof and the one-qubit proof
+are directed answers to this card. No incidental discovery entry.
+Before any public use, have an independent reader check the restricted
+averaging and the one-eigenvector restart, then decide scope and
+literature positioning. The present results need no correction to
+the published statements.
