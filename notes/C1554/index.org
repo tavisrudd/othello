@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1554
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis agreed to prioritize flagship verification after the multiple-loss release cycle. Check the analytic bridge before extending the family.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-13 Sun 18:02]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 23:23]
+  Note: Conditional verification completed in 1c2dbc632. Keep quasi-split classification explicit. Separate Labesse alternative awaits review. Release unchanged.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1554 — sym5-fano-selmer — independently verify the central vanishing proof for 176c2
 #+date: 2026-12-13
@@ -35,10 +39,15 @@ Use the released [[file:../../papers/sym5-fano-selmer/README.md][sym5-fano-selme
 
 Reports under notes/C1554 only. Freeze the release and keep the cold journal read independent of prior criticisms.
 
-* TODO sym5-fano-selmer — independently verify the central vanishing proof for 176c2
+* DONE sym5-fano-selmer — independently verify the central vanishing proof for 176c2
 :PROPERTIES:
 :ID: org:01a2720d-3a85-71cd-9ad0-1215e21de361
 :ADDED: [2026-12-13 Sun 17:56]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 23:23] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Trace the 29-adic detection, localized comparison, raising prime,
@@ -47,8 +56,13 @@ Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
-For the [[file:../C1567/review.org][revised argument]] use [[file:reading-order.org][the proof order and evidence map]]
-and [[file:hypotheses.org][the remaining hypotheses]]. Next match the exact packet, level
-and period inputs granted in [[file:edge-to-reciprocity.org][the shorter reciprocity review]].
-Keep the [[file:one-factor-review.org][specialist questions]] and [[file:../C1562/review.org][released review]] separate.
-Independent math audit of the four unrefereed Dec 14 joints, paired-level seam, and recommendations: [[file:2026-12-14-independent-math-audit.org][2026-12-14-independent-math-audit.org]].
+Verification complete at the conditional level. The
+[[file:2026-12-14-direct-reduction.org][dependency map, proof order and mystery ledger]] records
+the surviving classification inputs, the three precision
+costs and the independent twist and derivative checks.
+The [[file:hyperbolic-descent.org][additional descent proposal]] still needs independent
+transfer review. The release remains frozen.
+
+See [[file:reading-order.org][the supporting work]], [[file:combined-disposition.org][the cold review disposition]],
+[[file:2026-12-14-independent-math-audit.org][the earlier joint audit]], [[file:../C1567/review.org][the revised argument]]
+and [[file:../C1562/review.org][the released review]].

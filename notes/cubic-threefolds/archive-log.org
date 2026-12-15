@@ -143,6 +143,7 @@
 - [2026-12-14 Mon 21:25] [[file:../C1631/index.org][C1631]] — Reviewed and built transvection-paths. Clean local v0.2.0 verified. See release.org.
 - [2026-12-14 Mon 21:27] [[file:../C1634/index.org][C1634]] — Reviewed and built strand-deletion-images. Clean local v0.2.0 verified. See release.org.
 - [2026-12-14 Mon 21:42] [[file:../C1636/index.org][C1636]] — Visual guides, print and browser review, catalogue and local mirror checks complete. Public releases stay with Tavis.
+- [2026-12-14 Mon 23:23] [[file:../C1554/index.org][C1554]] — Conditional verification completed in 1c2dbc632. Keep quasi-split classification explicit. Separate Labesse alternative awaits review. Release unchanged.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

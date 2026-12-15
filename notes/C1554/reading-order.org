@@ -1,6 +1,11 @@
 #+title: C1554 · Reading order for sym5-fano-selmer
 #+date: 2026-12-14
 
+Start with [[file:2026-12-14-direct-reduction.org][the final dependency map and review boundary]].
+It specifies which inputs below have been replaced in the
+private proof. [[file:hyperbolic-descent.org][The further descent proposal]] remains
+outside the audited implication.
+
 * Proposed direct proof for 176c2
 :PROPERTIES:
 :ID: org:01a27567-e6a1-74f7-ab78-1df4a9c29eb3
