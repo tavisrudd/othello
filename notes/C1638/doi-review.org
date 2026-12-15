@@ -92,3 +92,30 @@
   in isolated directories. No final warnings, missing glyphs or overfull
   boxes. No reorganization requiring a blind choice between alternative
   layouts. No visual proof requested.
+
+* Assembled release review
+:PROPERTIES:
+:ID: org:01a27a49-343e-753c-807a-9e0a118977e5
+:ADDED: [2026-12-15 Tue 08:19]
+:END:
+- [X] Fresh Astra cold report on 27436c0c3. All four TeX files,
+  README and PDF statement sequence. Identified the intended reader,
+  scalar action, rank obstruction and deterministic containment model
+  from the opening. The payoff was the eight placements surviving
+  linear reconstruction. Checked the disjoint-group decision,
+  polynomial proof, dimension endpoints, failure counts, loops in
+  two-tag inversion, sparse lower examples and final transport.
+  No mathematical or substantive concern. No external priority,
+  source or reproducibility assessment. Recommendation was no further
+  required changes. Editor comparison with the brief agrees.
+- [X] Final minor M1 in =prop:reference=. Accepted explicit subject
+  for the span containing H. Revision 46b015f51 changes two lines,
+  only rendered page 6 changes, inspected separately. PDF 13 pages,
+  SHA-256 14f28133c261d28b16a742de7e6b95ed931e77622ed05ae17edaa137659b747e.
+- [X] Before export. The authority passed make check with locked
+  toolchain, exact abstract match across public surfaces, protected
+  disclosure comparison, plan and audit (11 input files, zero findings).
+  No reports, letters or administrative material in the paper root.
+  Portfolio map, placement and abstracts checked. The clean build
+  used disk logs for TeX output because raw binary log characters
+  disrupted the summary wrapper. The final gate is PDF comparison.
