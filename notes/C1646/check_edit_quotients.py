@@ -160,8 +160,33 @@ def check_profiles(n, S, B):
 
     silent, ds = moore(states, obs, lambda x, e: move(x, e) or x, events)
     assert silent == len(states)
-    assert max(ds.values()) <= len(active) + 1
     unit = [e for e in events if e[2] == 1]
+    _, du = moore(states, obs, lambda x, e: move(x, e) or x, unit)
+    by_load = [[p for p in K if prof[p][1] == w] for w in range(1, B + 1)]
+    totals = {x: tuple(sum(x[p] for p in group) for group in by_load) for x in states}
+    worst = {}
+    for (x, y), distance in ds.items():
+        batch_cost = unit_cost = INF
+        for i, U in enumerate(ups):
+            diff = [p for p in K if prof[p][1] <= 1 + i // S and x[p] != y[p]]
+            if not diff:
+                continue
+            same = all(x[p] == y[p] for p in U)
+            bins = min(sum(z[p] > 0 for p in U) for z in (x, y))
+            mass = min(sum(z[p] for p in U) for z in (x, y))
+            delay = 1 + min(min(x[p], y[p]) for p in diff) if same else 0
+            batch_cost = min(batch_cost, bins + same)
+            unit_cost = min(unit_cost, mass + delay)
+        assert (distance, du[x, y]) == (batch_cost, unit_cost), (x, y)
+        if totals[x] == totals[y]:
+            key = totals[x]
+            a, b = worst.get(key, (0, 0))
+            worst[key] = max(a, distance), max(b, du[x, y])
+    for key, distances in worst.items():
+        sizes = [k for k in key if k]
+        assert distances == (len(sizes) + (sizes[-1] > 1), n), (key, distances)
+    print(f"silent n={n} S={S} B={B}: both distances on {len(ds)} pairs, "
+          f"both maxima on {len(worst)} load multisets")
 
     def worst_reported(evs):
         # Refusal is read after each attempt: one extra observation per event.
@@ -249,6 +274,6 @@ if __name__ == "__main__":
     trace()
     for args in ((1, 2, 2), (2, 2, 2), (3, 1, 2), (3, 2, 1), (4, 1, 1)):
         check_named(*args)
-    for args in ((2, 2, 1), (3, 2, 1), (4, 2, 1), (2, 2, 2), (3, 2, 2)):
+    for args in ((2, 2, 1), (3, 2, 1), (4, 2, 1), (2, 2, 2), (3, 2, 2), (3, 1, 3)):
         check_profiles(*args)
     check_nontransitive()

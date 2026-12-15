@@ -1,0 +1,28 @@
+0 start                  a=(1, 2) b=(1, 1) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+1 set a to 2 (no-op)     a=(1, 2) b=(1, 1) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+2 swap scores            a=(1, 1) b=(1, 2) budget0=(0, 0, 'skip') budget1=(2, 1, 'b')
+3 swap back              a=(1, 2) b=(1, 1) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+4 set b to 0             a=(1, 2) b=(1, 0) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+5 withdraw c (refused)   a=(1, 2) b=(1, 0) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+6 withdraw a             a=(0, 2) b=(1, 0) budget0=(0, 0, 'skip') budget1=(0, 0, 'skip')
+7 restore a              a=(1, 2) b=(1, 0) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+8 set b to 1             a=(1, 2) b=(1, 1) budget0=(0, 0, 'skip') budget1=(2, 1, 'a')
+9 withdraw a             a=(0, 2) b=(1, 1) budget0=(0, 0, 'skip') budget1=(1, 1, 'b')
+named n=1 S=2 B=2: pairs 30, all distances match, max 1
+named n=2 S=2 B=2: pairs 2520, all distances match, max 2
+named n=3 S=1 B=2: pairs 16128, all distances match, max 3
+named n=3 S=2 B=1: pairs 23220, all distances match, max 3
+named n=4 S=1 B=1: pairs 32640, all distances match, max 4
+silent n=2 S=2 B=1: both distances on 210 pairs, both maxima on 1 load multisets
+profile n=2 S=2 B=1: states 21, jointly legal never separates 57 pairs, max finite 1; silent refusal separates all, max 2; legality preview separates all, max 0 (any m), 0 (m=1)
+silent n=3 S=2 B=1: both distances on 1540 pairs, both maxima on 1 load multisets
+profile n=3 S=2 B=1: states 56, jointly legal never separates 298 pairs, max finite 2; silent refusal separates all, max 2; legality preview separates all, max 0 (any m), 1 (m=1)
+silent n=4 S=2 B=1: both distances on 7875 pairs, both maxima on 1 load multisets
+profile n=4 S=2 B=1: states 126, jointly legal never separates 1134 pairs, max finite 2; silent refusal separates all, max 2; legality preview separates all, max 0 (any m), 1 (m=1)
+silent n=2 S=2 B=2: both distances on 3003 pairs, both maxima on 3 load multisets
+profile n=2 S=2 B=2: states 78, jointly legal never separates 742 pairs, max finite 1; silent refusal separates all, max 2; legality preview separates all, max 0 (any m), 0 (m=1)
+silent n=3 S=2 B=2: both distances on 66066 pairs, both maxima on 4 load multisets
+profile n=3 S=2 B=2: states 364, jointly legal never separates 9940 pairs, max finite 2; silent refusal separates all, max 3; legality preview separates all, max 0 (any m), 1 (m=1)
+silent n=3 S=1 B=3: both distances on 66066 pairs, both maxima on 10 load multisets
+profile n=3 S=1 B=3: states 364, jointly legal never separates 16716 pairs, max finite 2; silent refusal separates all, max 3; legality preview separates all, max 0 (any m), 1 (m=1)
+families: {a,c} ~ {e,null} ~ {b,c} but not {a,c} ~ {b,c}; criterion v(d+) = v(d-) holds on all pairs

@@ -17,9 +17,9 @@ Private working result. [[file:../C1644/report.org][C1644]] compares prior work.
    symmetric observation. They are minimal when refusals are reported or act
    as silent no-ops.
 4. Comparing only jointly legal edits, with legality unobserved, can fail to
-   be transitive. It then defines no summary at all.
-5. Past reads need their recorded answers, or the log, in addition to any
-   summary of the current state.
+   be transitive. No summary then realizes it by equality.
+5. Past reads require enough information to recover the requested answers.
+   The final state alone can lose this information.
 
 * Model
 :PROPERTIES:
@@ -49,6 +49,8 @@ The state family is the same in both cases. Only the edits differ.
 :END:
 Two unit-load options in the order a, b. Ties prefer smaller load, then skip,
 then the earlier option. Budget 0 always reads score 0, load 0, skip.
+Each swap abbreviates two assignments, raising one score before lowering
+the other. The table reads only at the displayed boundaries.
 
 | Step | Event                | Source a | Source b | Score at 1 | Load | Label |
 |------+----------------------+----------+----------+------------+------+-------|
@@ -132,18 +134,21 @@ refining that many states is exponential.
 *Corollary 3.* Replacing the source y by a stale source x gives correct
 scores through the next k named edits exactly when d(x,y) > k. No nontrivial
 change can be discarded for an unlimited future. Lowering an available score
-in place from s to s' leaves at least
+in place from s to s' gives exactly
 
-: min over s' < t ≤ s of |A_{w(l),t} \ {l}|
+: d = |A_{w(l),s} \ {l}|.
 
-edits before any discrepancy. This is a count of current competitors, so it
-can be checked locally.
+Every such competitor masks l at every budget that admits it until edited.
+Assigning the score of l erases the difference. Withdrawing the competitors
+and reading at w(l) attains the bound, including d = 0.
 
-The bound n also holds for several families with skips: withdraw everything
-except l. Skip matters. Take two mandatory families with one unit-load option
-each, scored (1,2) in one source and (2,1) in the other. Under withdrawal and
-restoration alone, every reading agrees forever: total 3 when both are
-present and infeasible otherwise. One score assignment separates them.
+The bound n also holds for several families with skips. Withdraw every
+option except a differing l, then if necessary restore l to expose its score
+or assign it a positive score to expose availability. Skip matters. Take two
+mandatory families with one unit-load option each, scored (1,2) in one source
+and (2,1) in the other, with B,S ≥ 2. Under withdrawal and restoration alone
+both give 3 when both are present and the budget is at least 2, and are
+infeasible otherwise. One score assignment separates the initial states.
 
 * Profile edits
 :PROPERTIES:
@@ -154,19 +159,21 @@ Let x_p count the members with profile p, and d = x - y for two states with
 equal n. An edit legal in both states leaves d unchanged.
 
 *Proposition 4.* An observation of the labelled state factors through counts
-exactly when it is invariant under permuting names. Feasibility, best score,
-least used load, the profile of an optimum and the number of optimal members
-factor. A prescribed label and the labelled set of optimal supports do not.
+exactly when it is invariant under permuting names within each load.
+Feasibility, best score, least used load, the set of optimal profiles and
+the number of optimal members factor. A prescribed label and the labelled set of optimal supports do not.
 Counts and legality update from counts alone.
 
 *Theorem 5.* Take one family with every same-load profile move allowed.
+Multiplicities are arbitrary positive integers unless restricted to one.
 1. If legality can be read, counts are the exact quotient. With arbitrary m,
    one attempt separates any two count vectors. With m = 1, the least number
    of accepted edits before legality differs is the minimum of min(x_p, y_p)
    over the p with x_p ≠ y_p. The next attempt is then refused in exactly one.
-2. If refusal is a silent no-op, counts are still the exact quotient. At most
-   |P_on| + 1 edits separate two states, where P_on is the set of available
-   profiles with positive score. This bound is not claimed to be sharp.
+2. With silent refusal, counts are exact even for unit moves. For a fixed
+   nonempty load list with D distinct loads, the maximum shortest length is
+   D plus one if the heaviest load repeats, and D otherwise. For unit moves
+   the maximum is n. The pair formulas below prove both claims.
 3. If only jointly legal sequences are compared and legality is unobserved,
    x and y agree forever exactly when their counts agree on P_on. Withdrawn
    scores are never exposed, nor is an available member of score 0
@@ -184,14 +191,63 @@ no smaller). On the U determined by p, only p differs, so the condition
 holds. (1) Until the first refusal d is fixed. An accepted unit edit lowers
 x_p by at most one, and legality first differs when one count reaches zero at
 a differing p. No value difference comes earlier: in (3), a differing p in U
-has u_p = min(x_p, y_p), and all u_p members must leave. (2) If d is nonzero
-on P_on use (3). Otherwise some p outside P_on has x_p > y_p = k, say. Attempt
-to move k+1 members to an available profile of positive score. Only x changes, and then (3) applies. ∎
+has u_p = min(x_p, y_p), and all u_p members must leave. ∎
+
+*Proof of (2), including exact lengths.* For 1 ≤ b ≤ B and 1 ≤ t ≤ S use
+U from (3). Write H for the set of differing profiles of load at most b,
+including unavailable and zero-score profiles. Ignore tests with H empty,
+since same-load moves cannot create differences within that budget.
+Let h(z) count occupied profiles in U and a(z) count members there.
+Minimize each row over the remaining tests, with empty minimum infinity.
+
+| moves | counts differ somewhere in U | counts agree throughout U             |
+|-------+------------------------------+---------------------------------------|
+| any m | min(h(x),h(y))               | h(x) + 1                              |
+| m = 1 | min(a(x),a(y))               | a(x) + 1 + min over H of min(x_p,y_p) |
+
+A separating read empties some U on one side. Each initially occupied
+profile there must source a move, or each initial member must leave in
+the unit case. If counts differ on U, empty the cheaper side by moving
+each profile to its withdrawn counterpart. With batches the other side
+has at least as many occupied profiles. It either has an untouched extra
+profile or the same support with a different positive count. A smaller
+positive count refuses the whole batch and a larger one leaves a surplus.
+With units the other side has at least as many members, hence a surplus
+somewhere since the vectors differ.
+
+If counts agree on U, the first attempt with unequal success at load ≤ b
+must have source p in H outside U. Until then all differences within
+budget are preserved. In the unit case at least min(x_p,y_p) earlier
+departures from p are needed. These moves and the unequal attempt are
+additional to the departures from U. To attain the cost, pick a minimizing
+p and clear U identically, avoiding p as destination. There are at least
+two withdrawn profiles per load. With units drain the smaller count at p
+to another withdrawn profile, then try one move from p to available score
+S. With batches just try the smaller count plus one to that target. Exactly
+one side succeeds.
+
+For the maximum, order distinct loads increasingly. Take b at the first
+differing load j (by rank) and t = S. There are at most j top profiles.
+If that load occurs once, at least one side lacks its top profile, so
+the cost is at most j. Otherwise it is at most j+1. With units the cost
+is at most n since in the equal case the larger count at p is at least
+the smaller plus one and lies outside U. For sharpness put all members
+at available score S except one heaviest member, withdrawn with score
+0 versus 1. Every eligible test contains all n−1 common members, occupying
+D−1 profiles plus one if the heaviest load repeats. Both formulas attain
+their maxima on this same pair. ∎
 
 The two edit languages differ on x = (a:2, b:1) and y = (a:1, b:2). Counts,
 values and every profile future agree. Withdrawing a gives 1 and 2. Named
-edits need the assignment of names to profiles: log2(n! / product of x_p!)
-bits beyond the counts. Here that is one bit.
+edits need the assignment of names to profiles. With fixed loads and n_w
+labels at load w, the number of assignments is
+
+: M = (product over w of n_w!) / (product over p of x_p!).
+
+Each load class contributes its own multinomial. Theorem 2 distinguishes
+all assignments, and an index suffices, so fixed-length storage beyond the
+counts costs ceil(log2 M) bits. Here that is one bit. With all loads distinct
+it is zero.
 
 * Jointly legal comparison is not a state summary
 :PROPERTIES:
@@ -227,9 +283,10 @@ a failure of cancellation is necessary: if the tables cancelled, the relation
 would be equality of v(x) and v(y). It is not sufficient in general. If edits
 may change options inside a menu, transitivity can fail even for a
 cancellative observation. See [[file:../C1644/report.org][C1644]].
-No function of the state can have this relation as its equality. A
-specification must therefore make refused edits total, either reported or a
-no-op. Both choices give an ordinary quotient.
+No function of the state can have this relation as its equality. Reporting refusals
+or treating them as silent no-ops gives an ordinary quotient for the chosen
+total semantics. Keeping the partial semantics instead requires handling
+compatibility directly or refining it.
 
 * Three observation times
 :PROPERTIES:
@@ -273,8 +330,8 @@ class shortens the replay. Three conditions apply.
   needs the current score of b.
 - Safe stop: V is unchanged at all budgets, the source is committed, the event
   is logged, and labels are read from the current source.
-- Corollary 3 gives a local lower bound on how long a stale source stays
-  harmless when its score was lowered in place.
+- Corollary 3 gives the exact shortest delay to a discrepancy after
+  lowering an available score in place.
 
 * Finite control
 :PROPERTIES:
@@ -286,7 +343,7 @@ Run from the repository root:
 : nix shell nixpkgs#python3 --command python3 notes/C1646/check_edit_quotients.py
 
 The script iterates the raw edit semantics and asserts the distance formulas
-of Theorem 2 and Theorem 5 parts 1 and 3, the quotient and length bound in
+of Theorem 2 and Theorem 5 parts 1 and 3, both distances and both maxima in
 part 2, and the criterion and example of Proposition 6. The domains are
 listed in its output. These checks support the proofs and do not replace
 them. The stopping, mandatory-service and history statements are proved by
@@ -294,6 +351,14 @@ hand only. The script is plain Python because it needs shortest separating
 lengths and a partial, non-transitive pair relation. The Ergodis interfaces
 inspected return quotient classes. No independent second implementation
 exists.
+
+Review replay on 2026-12-15 compared raw refinement with both silent
+formulas on 144,760 unordered pairs across six domains. The maxima use
+only pairs with matching load totals. All inputs are in the script.
+SHA-256 and bytes for the script and [[file:review-checks.txt][saved stdout]] follow.
+
+: cc3afd46cc7802a6aabb9869bd8d45a82b650e2d9f25d84cd55edfb25829a55f  10509 check_edit_quotients.py
+: 651a31d10a4aabaa5112acf3008edfa3d35d718e42179c790a0895aff9b8d307   2829 review-checks.txt
 
 * Closeout and mystery ledger
 :PROPERTIES:
@@ -304,9 +369,9 @@ exists.
   the number of them is the exact separating length.
 - *Settled:* why legality matters so much. Jointly legal edits preserve the
   count difference, so only a refusal can expose withdrawn profiles.
-- *Open:* the exact worst case for silent refusal. The bound is |P_on| + 1,
-  and the control stays below it on some domains. Cheap, but no current
-  consumer needs it.
+- *Settled in review:* the worst silent delay counts distinct loads and
+  a possible repeated heaviest load for batches. Unit edits count members.
+  The same extremal pair proves both bounds.
 - *Open:* an exact separating length for named edits across several families
   with all-budget reads. Only the upper bound n is proved. Convolution may
   expose a difference sooner. This bears on C1647 if it charges delayed work.
