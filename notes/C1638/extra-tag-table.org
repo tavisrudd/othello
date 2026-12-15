@@ -195,3 +195,129 @@ more information than \(r,c\). For \(G=(1,1)\) and \(G'=(1,a)\)
 above, the two-index profile with both tags one occurs only for \(G'\).
 Neither choosing one tag one nor using two zeros gives a minimal pair.
 No converse from \(r,c\) to this particular restricted table is asserted.
+
+* Exact number of nonzero tags needed for the represented problem
+:PROPERTIES:
+:ID: org:01a27a31-307b-77de-8691-a2843ff9db9f
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+Here the operator retains the chosen tag values. For every base subset
+\(A\) and assignment \(h\in F^A\) of weight at most \(s\), record
+one bit saying whether \((g_i,h_i)_{i\in A}\) span \(T\times0\).
+This is equivalent to retaining the actual minimal sets with at most
+one copy per base position and at most \(s\) nonzero tags. Restricting
+an assignment to a subset cannot increase its weight. The comparison
+is for labelled columns with their given scaling, up to a simultaneous
+linear isomorphism of the ambient spans.
+
+For fixed \(q,t\), the least bound working for all lists and all
+ambient ranks \(R\ge t\) is exactly
+\[
+ s_*=
+ \begin{cases}
+   \max(2,t)&q=2,\\
+   \max(3,t+1)&q>2 .
+ \end{cases}
+\]
+The upper bound is constructive. With \(n=|E|\) it takes
+\(O(n+qR(n-R)+Rq^t)\) binary entries, chosen successively, for
+the construction below. The output is a representative in coordinates
+given by an ordered helper basis. The bound counts table entries alone.
+
+** Choosing the basis with two tags
+:PROPERTIES:
+:ID: org:01a27a31-307b-77de-8691-a28350f2861c
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+Starting with the full list, use at most \(n\) zero-tag entries to
+delete down to a minimal spanning set for the target. Call this
+independent set \(B\). Select one \(i\in B\). Its row in the
+unique representation of a target basis is nonzero. Enlarge \(B\)
+to an independent set \(D\), initially \(B\), testing new columns
+one by one. Each time the chosen row stays nonzero since all added
+coordinates of that representation are zero.
+
+For \(j\notin D\) use the two assignments \(e_i\) and \(e_i+e_j\)
+on \(D\cup\{j\}\). If \(j\) is independent modulo \(D\), both fail.
+Otherwise the single relation has a nonzero coordinate at \(j\).
+At least one assignment takes a nonzero value on this relation,
+providing the whole vertical line and hence success. Thus both
+fail precisely when the column can be added. At most \(2n\)
+additional entries give a basis, again denoted by \(D\).
+
+** Reading the columns
+:PROPERTIES:
+:ID: org:01a27a31-307b-77de-8691-a2827c394bd0
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+In these coordinates let \(X\) be a basis matrix for \(T\), so its
+rows are indexed by \(D\), and let \(a\) be the unknown column at
+\(j\notin D\). Call a row \(l\) active when \(X_l\ne0\), detected
+by failure on \(D\) at tag \(e_l\). There is at least one active
+row \(i\). For a row \(u\) of tags on \(D\) and tag \(v\) at
+\(j\), failure on the augmented basis is equivalent to
+\[
+                     v=ua \quad\text{and}\quad uX\ne0.
+\]
+Indeed \(v-ua\) is the value on the unique relation normalized at
+\(j\). If it vanishes, the selected span is the graph of \(u\).
+
+Take \(u=e_l\) on each active row, varying \(v\). The unique failure
+reads \(a_l\). For an inactive row take \(u=e_i+e_l\) and subtract
+the known \(a_i\) from the failing value. For \(q>2\) this uses at
+most three nonzero tags. For \(q=2\) use only \(v=0\) throughout:
+the bit already specifies the scalar \(ua\). Two tags suffice here.
+
+** Reading the target
+:PROPERTIES:
+:ID: org:01a27a31-307b-77de-8691-a28192b4acaf
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+On \(D\), success at \(h\) is exactly \(hX=0\). View the rows of
+\(X\) as vectors in dimension \(t\). Find \(t\) independent ones
+greedily by trying to express each candidate as a combination of
+the current independent rows. Each trial has candidate coefficient one
+and at most \(t-1\) other nonzero positions until a basis is found.
+At most \(q^t\) trials per candidate suffice. Use this row basis as
+coordinates and express all remaining rows. The resulting tests have
+weight at most \(t+1\). Over the binary field, omit the combination
+using all \(t\) basis rows. If all other trials fail this is the
+only possibility left. Hence \(t\) tags suffice in that step. A change
+of row coordinates here is right multiplication of \(X\) by an
+invertible matrix, which preserves the target subspace.
+
+** Necessity and cost of reading a table
+:PROPERTIES:
+:ID: org:01a27a31-307b-77de-8691-a28039c05bb4
+:ADDED: [2026-12-15 Tue 07:52]
+:END:
+For the dimension term take \(G=I_{t+1}\) and \(T\) a hyperplane
+with normal vector \(v\) of weight at least two. No proper coordinate
+set spans \(T\). On the full list success occurs exactly for multiples
+of \(v\). For \(q>2\) take two nonproportional full-support normals.
+All replies through weight \(t\) agree. For \(q=2,\ t\ge2\) use
+two different normals of weight \(t\). All replies through weight
+\(t-1\) agree. In both cases any isomorphism preserving the labelled
+basis is the identity.
+
+For \(q>2,\ t=1\) take \(e_1,e_2,a e_2\) with target \(Fe_1\)
+and compare \(a=1\) to a different nonzero scalar. To reveal the
+ratio requires a nonzero tag at the first position and a nonzero tag
+at each other position. Indeed if the first tag is zero and present,
+success is automatic. Without that position recovery is impossible.
+When its tag is nonzero and at most one other tag is nonzero, success
+requires both other positions and exactly one of their tags nonzero,
+independently of the ratio. For binary \(t=1\), compare lists
+\(e_1,e_2,e_3,e_2\) and \(e_1,e_2,e_3,e_2+e_3\), requesting \(e_1\).
+With at most one nonzero tag, success requires and suffices that the
+first position is present and untagged. This proves sharpness in
+all cases.
+
+Even with no tag weight limit, the hyperplane example gives a lower
+bound on the number of individual entries. There are
+\((q^{t+1}-1)/(q-1)-(t+1)\) admissible projective normals of weight
+at least two. Each informative entry can single out only one of them.
+In the worst case one needs at least that number minus one entries.
+For this family with the basis supplied it is exact by elimination.
+This explains why an exponential dependence on \(t\) can occur even
+when the number of nonzero tags grows only linearly.
