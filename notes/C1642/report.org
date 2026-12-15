@@ -12,7 +12,7 @@ the stated repairs, which are applied. [[file:prior-work.org][Prior work]] was s
 limits. No priority is claimed. Statements A to D were proposed in an Astra
 review pass on 2026-12-15, with proofs written here from its short summary. A second
 pass corrected three statements and proposed free combination in E and Theorems G and H.
-Those additions came after the cold reads.
+Those additions passed a later read in C1656.
 
 * Recommendation
 :PROPERTIES:
@@ -29,9 +29,12 @@ Lead with storage and order. Hardness is supporting material.
    components (C1645 Theorems 4 and 5).
 3. *Support.* Theorem B, the minimum-test theorem, and Theorems D, E, G and H.
 
-Before any manuscript decision, open the shallow-cutting and k-level literature
-for item 1 and complete the forward-citation search for item 2. A manuscript needs a
-new card and the author's approval.
+The [[file:../C1656/prior-work.org][C1656 audit]] narrows both. The kept set is a k-skyband and its relevance to
+deletions is known. For item 1 claim at most the tight order on the grid, in cells and
+in bits. Clarkson-Shor sampling gives only a factor k + 1 where the truth is its
+d-th root. For item 2 show the contrast with s + 1 lists when every prefix must fit.
+Neither was located, within searches that had blocked queries. Those must be rerun
+before any novelty sentence. A manuscript needs a new card and the author's approval.
 
 An earlier version proposed proving that memory squared times source probes per edit
 is of order R^4/w. That is false when the current source can be read. With w = R
@@ -223,7 +226,7 @@ arises, and every larger generator is a union of them. By Theorem B a
 subfamily preserves all distinctions exactly when its cliques cover the same
 edges. A cover by |E| / C(q,2) cliques exists
 exactly when the edges can be partitioned into q-cliques. That problem is
-NP-complete for every q ≥ 3 (Holyer 1981, confirmed from its abstract). ∎
+NP-complete for every q ≥ 3 (Holyer 1981, section 2, read in a retypeset copy). ∎
 
 At k = 0 the minimum for binary tests is the number of irreducible regions, which
 is easy to find. So the change happens at the first edit. In general the
@@ -379,6 +382,4 @@ exhaustive run that is not kept.
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
 - Free combination of menus in Theorem D at intermediate, growing k.
-- Prior work for Theorems G and H and for free combination. Not searched.
-- An independent read of those three additions.
-- Shallow cuttings and k-level bounds were not opened for Theorem F.
+- The search gaps listed in [[file:../C1656/prior-work.org][C1656]]. The three later additions passed a [[file:../C1656/cold-read.org][third cold read]].

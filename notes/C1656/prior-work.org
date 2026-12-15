@@ -1,0 +1,366 @@
+#+title: C1656: second prior-work audit for storage and ordered lists
+#+date: 2026-12-15
+
+* Verdicts
+Zero sources were read in full. Each reading is listed below. No priority
+statement is made. "Not located" refers only to the searches recorded here and
+in [[file:../C1642/prior-work.org][the first audit]]. Derivations marked "auditor" need a proof read.
+
+Compared versions, by SHA-256 of the working files:
+- C1642/report.org b99b20267b9457b9, first 16 digits, commit ecd77ee63
+- C1645/report.org 648e9115625f597f93a5274400096f1d805d3127ced12d160052746839adcb3b
+- C1647/report.org 7035056b46667ec5ec982be2ec14ae202ac9b2e994fc542bea9bd103fbd7a467
+
+| Target                                        | Verdict                                                  | Nearest source                                     |
+|-----------------------------------------------+----------------------------------------------------------+----------------------------------------------------|
+| Kept set is the right set, cell by cell       | covered by an immediate argument from the skyband        | Papadias et al. 2005, sections 4.6 and 7           |
+| Kept set is an exact minimum summary          | partly covered; known for expiry in a fixed order        | Mouratidis et al. 2006, p. 637; Tao and Papadias 2006, Theorem 2 |
+| Grid count R^(d-1) (k+1)^(1/d)                | not located; standard general bounds do not imply it     | Clarkson and Shor 1989, Theorem 3.1; Chan and Tsakalidis 2015 |
+| Bit bound for kept cells, scores or not       | not located; generic coding of the count loses a log     | Farzan, Munro and Raman, Lemmas 5 and 8            |
+| One list loses information, two resources     | not located                                              | Jordan, Scholz and Subotić 2017, Theorems 2 and 3  |
+| Number of lists floor((s+1)/2) + 1            | not located; s + 1 follows when all listed jobs must fit | same                                               |
+| Selecting tests when unions are allowed       | not located beyond the covering core                     | Goldschmidt et al. 1996; Damaschke et al.          |
+| Counting classes for every fixed k            | standard method; exact statement not located             | Kuznetsov 2001; Provan and Ball 1983 by title      |
+| Shortest edits for top-b sums over families   | not located                                              | Aissi et al. 2022, targeted perturbation           |
+
+* Storage
+** The skyband statements
+Papadias, Tao, Fu and Seeger, section 4.6, define the K-skyband as the points
+dominated by at most K points. The conclusion adds that the top-K result of a
+monotone scoring function is always part of the K-skyband, so a system could
+keep only that. This gap in the first audit is closed.
+
+Mouratidis, Bakiras and Papadias, section 3, p. 637, put score and expiry time on
+two axes. Without further arrivals, the records that appear in some future top-k
+result are exactly those in the k-skyband. Both directions are argued there.
+Their k-skyband allows at most k - 1 dominators.
+
+Tao and Papadias, Theorem 2, say: "At any timestamp, Eager retains exactly the live
+skyline points in the extended space." The extra coordinate is arrival time.
+Their Lemma 1 is the reason a dominated older point can be discarded for ever.
+
+These are necessary-and-sufficient statements about deletions in a known order.
+They concern which records can be output. They give neither a bound on a grid
+nor a lower bound in bits.
+
+** What follows about exactness (auditor)
+For available set x and minimality in the product order, cell a can become minimal
+after at most k withdrawals of other cells exactly when at most k available cells
+lie strictly below it. All of them must go, and withdrawing them suffices. So
+H_k is exactly the set of records with a possible future use. This is the
+deletion analogue of the 2006 observation and needs no new idea.
+
+The quotient theorem says more. Two whole sources must give different answers
+when their H_k sets differ, although the observer sees only values. C1647 takes
+a minimal cell of the symmetric difference, so the same common predecessors
+can be withdrawn on both sides. No source located states this equality of classes,
+or its form with scores. It is a short extension, and should be presented that way.
+The weight of a storage result therefore rests on the tight size.
+
+** General level bounds do not give the count
+*** Random sampling
+Clarkson and Shor, Theorem 3.1, bounds the objects with at most k conflicts by
+4 k^b T_0(n/k), up to a factor tending to one, when b sites define an object.
+Here one cell defines its set of strict predecessors, so b = 1. A direct version is
+enough. Sample each cell with probability p = 1/(k+1). Every cell of H_k is minimal in
+the sample with probability at least p(1-p)^k ≥ p/e. Minimal cells form an antichain,
+and an antichain in [R]^d has at most d R^(d-1) cells. Hence
+
+: |H_k| ≤ e d (k+1) R^(d-1).
+
+The layer bound gives (k+1) times the width by a similar route. Both exceed
+the bound in C1642 by order (k+1)^(1-1/d). Using the size of the sample itself cannot
+repair this: it gives only |H_k|/(k+1) ≤ O(|H_k|/(k+1)).
+
+The factor k + 1 is right for general posets. Take W mutually incomparable chains of
+k + 1 points each. The width is W, every point has at most k predecessors, and the
+number of kept points is W(k+1). The smaller power needs the geometry of the grid.
+
+*** Shallow cuttings
+For dominance, Nekrich 2020, section 2, gives the definition and size. A t-shallow
+cutting covers all points of level at most t by orthants containing at most 2t input
+points. One of size O(n/t) exists for d = 2 and d = 3. Nekrich and Rahul 2026, section 1,
+state O(n/k) cells with at most 10k points each in three dimensions. For
+halfspaces, Chan and Tsakalidis 2015, after Definition 2, quote Matoušek for size O(r^floor(d/2)),
+with k of order n/r. They note that orthants map to halfspaces.
+
+All are bounds in the number of input points. Multiplying O(n/k) cells by O(k)
+points returns O(n). In particular an antichain has every point at level zero, so no
+bound on shallow points below n can follow without the grid. Taking the kept cells
+themselves as input gives |H_k| ≤ O(|H_k|).
+
+The implication runs the other way for d = 2, 3. Once the grid count is known, the
+cutting theorem applied to H_k gives O((R/(k+1)^(1/d))^(d-1)) orthants, each with O(k+1)
+kept cells, covering all shallow positions of H_k.
+
+*** A shallow-cutting form of the grid proof (auditor)
+Put t = ceil((k+1)^(1/d)), n = ceil(R/t), and cut [R]^d into blocks of side t. On each
+diagonal of blocks, choose the highest block containing a kept cell. Every kept cell
+in a lower block of that diagonal is strictly below the chosen kept cell, so these
+number at most k. The chosen block holds at most t^d cells. There are
+n^d - (n-1)^d ≤ d n^(d-1) diagonals, so
+
+: |H_k| ≤ d n^(d-1) (k + t^d) = O_d(R^(d-1) (k+1)^(1/d)),   k + 1 ≤ R^d.
+
+This uses t < 2 (k+1)^(1/d) and n ≤ 2R/t. It is the proof already in C1642 F, read as a
+cutting with one orthant and one block per diagonal. It is self-contained, so the cutting literature supplies language
+and context, not the theorem. A scratch check in dimensions 2 and 3 tested the
+two per-diagonal bounds on 1935 occupied diagonals without a violation.
+
+** The bit bound
+Let M = R^(d-1) (k+1)^(1/d). Encoding an arbitrary set of O(M) grid cells takes
+O(M log(e R^d / M)) bits, which is O(M log(e R / (k+1)^(1/d))). The quadtree argument uses
+the count at every resolution and removes this logarithm. The count at one scale
+does not suffice for that step. No source located performs it.
+
+Farzan, Munro and Raman study two-sided range maxima, which are dominance maxima.
+Lemma 5 reconstructs the answer diagram with at most 2(n-r) + log C(n,r) ≤ 3n extra bits,
+given the points. Lemma 8 gives an index of about 2.33 N bits in a permuted-point model.
+Both leave out the cost of the coordinates. They return positions and allow no edits.
+They show that priorities cost O(1) bits per point once coordinates are known.
+They do not bound the cost of which cells are present, which is the binary theorem.
+
+Expected-size results are also different. He, Nguyen and Zeh bound the k-th maximal
+layer of independent random points by O(k^d log^(d-1)(n/k^d)). Grid sources here are arbitrary.
+
+Deletion-robust summaries in the searches optimize approximate coverage or
+submodular value. No exact maxima summary under k adaptive deletions was located.
+
+** Consequence for the report
+1. Cite Papadias et al. for the kept set and Mouratidis et al. for the matching exactness
+   idea. Do not present the kept set itself as the contribution.
+2. The unlocated part is the grid-size order together with the matching bit bound,
+   including scores and d resources.
+3. Explain why sampling gives k + 1 and cuttings give no bound in R.
+
+* Ordered lists
+** Nearest covering theorem
+Jordan, Scholz and Subotić choose attribute orders so that each required search
+set is a prefix of an order (Definition 5). Theorems 2 and 3 identify optimal
+families of orders with optimal chain covers of the required sets, and Dilworth gives
+the minimum. Subotić et al. 2018 give the published version. This closely matches
+the question "how many fixed orders have all the needed prefixes?"
+
+*Corollary for fitting lists (auditor).* Suppose every list consists of single-option
+jobs, and every prefix fits within B. For binary components the least number of
+identifying lists is exactly s + 1.
+
+Proof. All listed jobs fit and have positive rewards. With free skips, the unique
+best outside selection is therefore the whole prefix, of load l. The prefix detects
+exactly one critical cell, B - l. Each nonzero critical cell is needed, by the
+pairs in C1645 Theorem 5. So all loads except B must occur. Prefix loads in one
+list form a chain. The load grid without B has antichain (t, s-t), 0 ≤ t ≤ s, so s + 1
+lists are necessary. Unit jobs along a chain cover attain this number. ∎
+
+The C1645 theorem has fewer lists because its lists contain jobs that cannot fit
+together. A later job can displace an earlier one, and the selected loads no longer
+form a chain. At (2,2) the counts are three and two. Thus Dilworth settles the
+restricted problem, and the gain below Dilworth is the part not located. A scratch
+matching computation confirmed width s + 1 for seven small boxes.
+
+** Other families of orders
+- Chalopin, Chepoi and Knauer, Theorem 21, quote Edelman and Saks: the least number
+  of total orders generating a convex geometry is the width of its
+  meet-irreducibles. Sets there are intersections over all orders. Here one prefix of
+  one list must do the work, and incompatible jobs change the outcome.
+- "Robust randomized matchings" (10.1137/1.9781611973730.127) mixes solutions to guard
+  against an unknown size. Its abstract concerns an approximation ratio. It does not count lists for identification.
+- The priority-list, nested-test and side-constraint searches returned no matching
+  title. Choice-function and priority-mechanism papers were not opened.
+
+** Forward citations
+Seeds: Disser et al., arXiv:1307.2806, 10.4230/lipics.stacs.2014.276 and
+10.1137/16m1070049; Bernstein et al., arXiv:1705.10253 and 10.1007/s10107-020-01576-0.
+
+| Seed                        | OpenAlex count, retrieved | Crossref | Semantic Scholar retrieved | OpenCitations rows |
+|-----------------------------+---------------------------+----------+----------------------------+--------------------|
+| Disser et al., journal      | 23, 19 (first audit)      | 12       | 29, by arXiv identifier    | 12                 |
+| Bernstein et al., journal   | 24, 22                    | 10       | 21, by arXiv and by DOI    | 8                  |
+
+The failed Semantic Scholar route for Disser is replaced by the arXiv identifier. Its
+largest set and the OpenCitations set were screened by title. So were the Bernstein
+OpenAlex and Semantic Scholar sets. OpenCitations printed one fewer parsed DOI
+than its row count for each seed; those rows were not resolved.
+
+The closest covering paper, Subotić et al. 2018 (10.14778/3282495.3282500), was also
+followed. Semantic Scholar retrieved 42 citing works, OpenCitations had 28 rows and
+Crossref counted 31. The 42 titles concern database engines and index tuning. None
+mentions capacities, incompatible items or identification. OpenAlex was unavailable.
+
+The discriminator was any mention of several orders, identification, tests,
+separation or vector capacity. None occurred. "Randomized strategies for cardinality
+robustness in the knapsack problem", 10.1016/j.tcs.2016.12.019, mixes strategies and was
+the closest title. No abstract was available from OpenAlex and it was not opened.
+
+* Short passes
+** Minimum tests when unions are allowed
+If every union of listed regions is also a permitted region and no edits occur, the
+minimum is still the number of irreducibles. Unions create no new irreducible,
+by the reduced-basis theorem cited in the first audit. The classical set-basis
+problem is different. It may choose sets outside this union closure, and
+Damaschke et al., after Theorem 1, describe its minimization as NP-hard.
+
+At one or more edits, C1642's argument isolates the original q-cliques. The
+hardness then reduces again to covering graph edges by q-cliques (Goldschmidt et al.,
+p. 495; Holyer, section 2, Theorem). No source was located for closure under unions
+together with deletions. The size condition that prevents combined cliques from
+making single edges is the added step.
+
+Large k can become easy because one union of all regions may suffice. This is
+not a contradiction with the fixed-k theorem, as C1642 notes.
+
+** Counting under bounded deletions
+Kuznetsov, Theorem 1, supplies the zero-edit case. C1642 recovers that count from
+the counts after padding, by a triangular system. Recovering one count from a family of padded instances
+is a standard interpolation method for #P-hardness. Provan and Ball 1983,
+10.1137/0212053, was found by title as a classical place to check it, but was not
+opened. Hence no locator for the method is given. The exact count of unions W \ D with
+|D| ≤ k was not located, and no source was found that proves it directly.
+
+** Shortest edits for top-b sums
+Aissi, Attias, Chen and Ravi, abstract, study the targeted problem of raising a minimum
+spanning tree to a given value at least perturbation cost. They quote polynomial
+solvability for continuous changes and hardness for bulk changes from earlier
+work. A uniform choice of b items after taking family maxima resembles a matroid
+optimum, but the question differs. C1642 H edits two sources simultaneously and seeks
+any unequal reading at budgets 1..B. It uses restoration and arbitrary reassignment.
+
+Threshold counts turn its sums into capped counts. The remaining calculation is
+a knapsack-style dynamic program over families. These are familiar ingredients. The
+combined problem and running time were not located on this single pass. Matroid
+interdiction and partition-matroid perturbation remain to be opened.
+
+* Corrections and cautions
+- C1642 E still says Holyer was confirmed from its abstract. The theorem was
+  read at section 2 in the first audit. This is an outdated note, not an error.
+- The table entry "grid statement not located" in C1642 should be split. Element-wise
+  sufficiency and necessity are routine from skybands. Only the class equality and
+  grid or bit orders remain unlocated.
+- No source opened contradicts the stated storage or list orders.
+
+* Source register
+All readings are partial unless marked. The first 16 hash digits are given.
+
+| Source                                         | Read                                                        | Cache key                        | SHA-256, first 16 |
+|------------------------------------------------+-------------------------------------------------------------+----------------------------------+-------------------|
+| Papadias et al. 2005, author's site            | section 4.6; conclusion                                     | 10.1145/1061318.1061320          | 25a10454ddf4f391  |
+| Mouratidis et al. 2006, author's site          | p. 637 reduction to skybands; parts of section 5            | 10.1145/1142473.1142544          | e6869db6ae9742a1  |
+| Tao and Papadias 2006, author's site           | Lemma 1; section 4.2, Theorem 2 and most of proof           | 10.1109/tkde.2006.48             | d7c3d0f87f88c4c2  |
+| Clarkson and Shor 1989, course copy            | introduction in part; section 3.1 through Corollary 3.3     | 10.1007/bf02187740               | 157864439b3fadb4  |
+| Nekrich 2020, arXiv                            | shallow-cutting definitions in section 2                    | arXiv:2003.06742                 | 56f96a6d8ed15518  |
+| Nekrich and Rahul 2026, published              | section 1 definition and size; conflict-list definition     | 10.4230/LIPIcs.SoCG.2026.81      | 32769d4a985f1c3c  |
+| Chan and Tsakalidis 2015, published            | introduction around Definition 2 and the orthant case       | 10.4230/LIPIcs.SOCG.2015.719     | 57ee80d7a14fe99c  |
+| Farzan, Munro and Raman, arXiv                 | introduction in part; Lemma 5; Lemma 8 statement            | arXiv:1204.4835                  | c05493aa69b63f5d  |
+| He, Nguyen and Zeh, author copy                | abstract only                                               | LATIN18:maximal-convex-layers    | 1b694b4ddd6d0194  |
+| Jordan, Scholz and Subotić 2017, arXiv         | abstract; Definitions 4, 5 and 8; Theorems 2 and 3          | arXiv:1709.03685                 | 6f8167b0864f5046  |
+| Subotić et al. 2018, published                 | abstract; introduction in part                              | 10.14778/3282495.3282500         | e7115c79431b381d  |
+| Chalopin, Chepoi and Knauer, arXiv             | section 4.3 and Theorem 21                                  | arXiv:2405.12660                 | 0f5ae81fa72565ea  |
+| Aissi et al. 2022, arXiv                       | abstract only                                               | arXiv:2203.03697                 | 2525d05187aad1d5  |
+| Robust randomized matchings                    | abstract only, OpenAlex                                     | not cached                       |                   |
+| Matoušek 1992; Edelman and Saks 1988           | secondary only, through Chan-Tsakalidis and Chalopin et al. | not obtained                     |                   |
+| Afshani and Tsakalidis 2014                    | secondary only, through Chan-Tsakalidis and Nekrich-Rahul   | not obtained                     |                   |
+| Provan and Ball 1983                           | metadata only, Crossref                                     | not obtained                     |                   |
+
+Kuznetsov, Goldschmidt et al., Holyer, Damaschke et al. and the reduced-basis source
+have their reading records in the first audit. Section 3 for Mouratidis is inferred from
+the heading order around p. 637. Years for cache entries identify the copies obtained.
+
+* Queries and coverage
+** Web search, first result page
+- Mouratidis Bakiras Papadias "Continuous monitoring of top-k queries over sliding windows" SIGMOD 2006 pdf skyband maintenance algorithm
+- shallow cutting dominance ranges d dimensions size O(n/k) lemma "at most k" points dominate, corners, Afshani Arge Larsen "orthogonal range reporting" shallow cutting dominance arXiv
+- number of (≤k)-level vertices union of orthants Clarkson Shor bound dominance d dimensions "n^{⌊d/2⌋}" OR "k^{⌈d/2⌉}" orthants at most k deep complexity Kaplan Rubin Sharir Verbin "colored orthogonal range" orthants
+- Papadias Tao Fu Seeger "Progressive Skyline Computation in Database Systems" ACM TODS 30(1) 2005 pdf "K-skyband" "thickness" full text lecture course
+- Clarkson Shor "Applications of random sampling in computational geometry, II" pdf (<=k)-sets theorem; Sharir "Clarkson-Shor technique revisited and extended" pdf
+- Afshani Tsakalidis "Optimal Deterministic Shallow Cuttings for 3D Dominance Ranges" pdf definition k-shallow cutting O(n/k) staircase two dimensions
+- Edelman Saks "Combinatorial representation and convex dimension of convex geometries" minimum number of linear orders generating, antimatroid chains feasible sets width
+- succinct indices range queries applications orthogonal range maxima Farzan Munro Raman encoding "maximal points" permutations dominance "effective entropy" 2-sided range maxima staircase bits top-k dominance
+- minimal information maintained to answer all future queries after at most k deletions exact summary "necessary and sufficient" skyline OR maxima OR top-k view self-maintainable minimal auxiliary data deletions
+- "shallow cutting" OR "(≤k)-level" dominance "integer grid" OR "U x U grid" number of points with few dominators k^{1/d} maxima layers grid worst case
+- kinetic OR robust "k deletions" OR "k failures" "dominance" OR "Pareto front" data structure space bound bits encoding fault-tolerant "sensitivity oracle" maxima points plane
+- single fixed order loses information versus adaptive selection: minimum number of fixed permutations so that some prefix of one permutation achieves each target, covering by prefixes of permutations "initial segments" chains Boolean lattice knapsack two constraints
+- minimum number of changes to alter sum of top-k weights, inverse or "minimum cost" perturbation partition matroid optimum value distinguishing two inputs, polynomial algorithm
+
+** Crossref bibliographic search, first six or seven titles
+Storage:
+- optimal deterministic shallow cuttings 3-d dominance ranges
+- applications of random sampling in computational geometry II
+- reporting points in halfspaces
+- k-levels orthants at most k deep union of orthants complexity
+- skyband size estimation cardinality k-skyband
+- maintaining sliding window skylines data streams
+- stabbing the sky efficient skyline computation sliding windows
+- deletion robust skyline summary
+- succinct data structure orthogonal range maxima dominance
+- encoding range skyline queries
+- space lower bound k-skyband bits
+- Clarkson-Shor technique revisited and extended
+Lists:
+- convex dimension of convex geometries number of linear orders
+- path independent choice functions minimal number of orderings
+- priority lists several rankings identify
+- adaptive versus fixed order testing nested tests two resources
+- nested sequential tests chain cover poset side constraints conflicts
+- priority list mechanism number of priority orders needed
+- universal sequence multiple resource capacities scheduling order robust
+- path cover poset forbidden pairs chain decomposition
+Short passes:
+- minimum number of pools unions of pools allowed set basis complexity
+- minimum test set closed under unions composite tests NP-hard
+- counting unions of sets after deletions #P-complete interpolation
+- counting union-closed family size #P-complete
+- complexity of counting cuts and of computing the probability that a graph is connected
+- number of minimal hitting sets or unions counting bounded deletion
+- minimum cost modification top-k sum partition matroid
+- shortest distinguishing edit sequence top-k aggregate
+- inverse optimization partition matroid maximum weight basis minimum change
+- minimal perturbation to change knapsack optimal value multiple-choice
+- bribery margin of victory top-k score group constraints
+
+** Failed searches, which support no negative
+OpenAlex returned rate-limit errors for these queries:
+- optimal deterministic shallow cuttings 3-d dominance ranges
+- applications of random sampling in computational geometry II at most k levels
+- reporting points in halfspaces shallow cutting lemma
+- number of k-sets orthants dominance at most k points
+- k-level in orthants complexity boxes
+- skyband cardinality estimation
+- k-maxima points expected number dominated by at most k
+- union complexity of orthants at most k deep staircase
+- skyband k-dominating grid cardinality bound
+- k-skyband size upper bound grid domain
+- shallow level dominance integer grid points few dominators
+- exact summary bounded number of deletions minimal state top-k
+- encoding data structure maxima after deletions bits
+- top-k sum change minimum number of updates robustness
+- matroid interdiction partition matroid polynomial
+- unions of tests allowed minimum test cover composite
+- counting closed sets context deletion attributes complexity
+A later retry of "k-skyband size upper bound grid domain" was also rate-limited. The arXiv API returned no total for abs:skyband;
+abs:"shallow cuttings"; abs:skyline AND abs:deletions; abs:"maximal points" AND
+abs:deletions; abs:"dominance" AND abs:"shallow" AND abs:grid. These are failures. The
+first is known to have matching papers, so the empty output is not evidence.
+Semantic Scholar title searches returned no usable total for robust skyline deletions k
+points removed minimum summary; k-skyband minimal set deletions without access to base
+data; number of lexicographic orders covering searches chain cover; k-skyband size bound.
+
+** Remaining gaps
+- Afshani-Tsakalidis and Matoušek themselves, and Sharir's extended sampling paper.
+- Self-maintainable views, "n-of-N" skylines (10.1109/icde.2005.137) and
+  deletion-robust coverage were not opened. They could affect exactness, less
+  likely the grid size.
+- The 2010 paper on sliding-window skyband space was not obtained. Its abstract
+  assumes independent dimensions.
+- Choice functions, priority mechanisms, randomized cardinality robustness and
+  scheduling with several fixed orders were screened by title only.
+- Provan and Ball, and matroid interdiction sources, were not opened.
+- Forward citations of the 2005 and 2006 skyband papers and of the shallow-cutting
+  papers were not enumerated. MathSciNet was not covered.
+
+* Recommendation
+Keep storage first, with the claim narrowed to the tight grid and bit orders.
+State the exact summary as a short extension of known skyband facts. For ordered
+lists, put the Dilworth count s + 1 for fitting lists beside the smaller count for
+conflicting lists. That comparison explains the second result and gives credit
+to the closest covering theorem. Before a manuscript sentence about novelty, rerun the
+failed storage searches and follow the skyband papers forward.

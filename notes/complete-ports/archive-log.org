@@ -13,6 +13,7 @@
 - [2026-12-15 Tue 11:09] [[file:../C1645/index.org][C1645]] — Free deletion bound K-1 sharp; exact fixed-reward test for single-option jobs; mandatory service harmless; prefixes unbounded and, with two resources, can lose information. See notes/C1645/report.org.
 - [2026-12-15 Tue 11:26] [[file:../C1647/index.org][C1647]] — Matched on one two-capacity family: present answers 2r+O(log r) bits, unlimited named edits r^2+2r bits, k edits order r sqrt(k) within log k. Hand proofs only. See notes/C1647/report.org.
 - [2026-12-15 Tue 11:57] [[file:../C1642/index.org][C1642]] — Synthesis complete: exact k-edit summary with tight size, exact ordered-list count, restricted-test quotient. Two cold reads passed after repairs. Static cases and hardness core known. No priority claim. See notes/C1642/report.org.
+- [2026-12-15 Tue 12:28] [[file:../C1656/index.org][C1656]] — Grid storage order and ordered-list count not located within recorded searches; kept set is a known k-skyband. Three later additions passed a proof read. Blocked queries must be rerun before any novelty sentence.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

@@ -211,6 +211,16 @@ incomparable with pairwise sums at most B. Each needs its own list. ∎
 
 For s = 1 this recovers the two-list obstruction.
 
+*Comparison.* Suppose instead that all jobs of every prefix must fit together
+within B, with one option per job. Then exactly s + 1 lists are needed. The
+outside optimum uses the whole prefix, and any other selection loses at least one
+unit, so the prefix reads only V(B - l) for its total load l. Along one list these
+loads form a chain. The s + 1 loads (t, s-t) are pairwise incomparable and each must
+be read. The unit-job lists, with t jobs on the smaller resource first, attain
+s + 1. This is the chain-cover count of Dilworth type known for index orders. The
+saving to floor((s+1)/2) + 1 comes entirely from later jobs that displace earlier
+ones.
+
 * One test and a family of tests
 :PROPERTIES:
 :ID: org:01a27ae5-55bc-75d9-89b5-22b29be73590
