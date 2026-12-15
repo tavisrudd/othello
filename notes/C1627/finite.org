@@ -32,6 +32,30 @@ Here the superscript c on the circle graph means closed, not complement. This bo
 
 For the open convention with strict adjacency the same proof uses \(p/b\le r\) and works with t initially equal to \(1/r\). At a rational ratio the value is attained for M≥a. For the closed convention every finite graph has strictly smaller theta, by the cusp and monotonicity. For every monotone extension of theta to the circle graphs both values nevertheless equal the finite fraction value at rational r, by the lower limit and the upper rounding to the open grid. This does not prove simultaneous convergence over all spectral points.
 
+* Exact plateaux and the next sample correction
+:PROPERTIES:
+:ID: org:01a277df-bb4e-72c2-b420-cfcabb522db2
+:ADDED: [2026-12-14 Mon 21:04]
+:END:
+
+For fixed reduced \(a/c>2\), put \(s=1-2/a\), \(\delta=-1/a\), and let \(\rho_M\) be the residue of \(M+c^{-1}\) modulo a in \([0,a-1]\), with inverse taken modulo a. Then the optimal numerator for large M is \(p=M-\rho_M\). For the optimal deficit \(\Delta_M\) the expansion in [[file:../C1624/rational-second.org][the second audit]] gives
+\[
+ \Delta_M=|C_\delta|\left(\frac a{M-\rho_M}\right)^s
+ \left[1+\frac{\pi^2\delta s(s+1)(2s+1)}{36(s+2)}
+                    \left(\frac a{M-\rho_M}\right)^2+O_{a,c}(M^{-4})\right].
+\]
+Use \(pc-ab=-1\) and \(D=p/a\) directly. Replacing D by a function of M before taking the expansion would hide the first correction. In M units the relative \(M^{-1}\) term is exactly \(s\rho_M/M\). At a new optimal numerator the deficit decreases by
+\[
+             |C_\delta|\,s\,a^{s+1}M^{-s-1}(1+O_{a,c}(M^{-1})).
+\]
+At every other sufficiently large M the maximum is unchanged. Hence the optimal value has plateaux of exactly a sample sizes, even though the chosen points are free to move with the budget. For the plateau-length conclusion only the first term with relative error \(O(D^{-2})\) on Farey neighbours is needed.
+
+Equivalently write \(T=a(|C_\delta|/\epsilon)^{1/s}\). The minimum size for deficit at most \(\epsilon\) is \(T+O_{a,c}(1)\). More precisely put \(A=\pi^2\delta s(s+1)(2s+1)/(36(s+2))\). The continuous threshold in numerator units is
+\[
+                T+\frac{A a^2}{s T}+O_{a,c}(T^{-3}).
+\]
+To interpret the last expression, there exists a number within the stated error whose upward rounding in the progression \(pc=-1\bmod a\) gives the exact optimum. Upper and lower comparisons follow by substitution in the deficit formula with the two signs of a sufficiently large constant times \(T^{-3}\). If a progression point falls in that uncertainty interval, the displayed truncation alone need not decide the rounding.
+
 * Source record and mystery ledger
 :PROPERTIES:
 :ID: org:01a277d9-f829-74d9-8f97-051ae109aea0

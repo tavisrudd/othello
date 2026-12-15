@@ -51,3 +51,4 @@ Use [[file:../C1624/rational.org][the main proof]], [[file:../C1624/uniform.org]
 [[file:../C1628/index.org][C1628 · optional contact after verification]].
 [[file:consequences.org][Real extension, Turán constants and the two variance profiles]].
 [[file:../C1624/rational-second.org][All orders on Farey neighbours]] · [[file:../C1624/rational-check.org][Independent error bound]].
+Start with [[file:check.org][the theorem, proof route and review disposition]].

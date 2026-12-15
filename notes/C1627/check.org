@@ -1,0 +1,51 @@
+#+title: C1627 · mathematical handoff and directed-review disposition
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a277e0-3edf-7796-ae4a-b2995e56dcb2
+:ADDED: [2026-12-14 Mon 21:05]
+:END:
+
+Develop =cycle-power-cusps= as a single graph and harmonic-analysis paper. It is the first new-deposit candidate in [[file:../main/sequence.org][the main sequence]]. The calculations are private. The graph result is independent of the quantum optimization. Avoid scheduling a separate Turán paper or a separate paper for the integer case. The only shared material needed by the quantum paper is the earlier grid construction and its attributed interpretation.
+
+* What to verify first
+:PROPERTIES:
+:ID: org:01a277e0-3edf-7796-ae4a-b298df1763ba
+:ADDED: [2026-12-14 Mon 21:05]
+:END:
+
+Use \(E_{a/c}=C_a^{c-1}\) for coprime a,c with \(a>2c\). Its vertices are numbered modulo a. Edges join points at positive cyclic distance less than c. Let \(T(a/c)=\vartheta(E_{a/c})\), extended continuously. The working theorem is
+\[
+  T(a/c+\sigma t)-T(a/c)
+       = C_\delta (c^2 t)^{1+2\sigma/a}
+           +O_{a,c}(t^{2+2\sigma/a}),\quad
+     \delta=\sigma/a,\quad \operatorname{sign} C_\delta=\sigma .
+\]
+The constant is explicit in [[file:../C1624/rational.org][the main proof]]. The right-hand error uses the higher precision argument below. At \(5/2\), a pentagon, the predicted powers are 3/5 on approach from smaller ratios and 7/5 on approach from larger ratios. On the support-radius axis of the periodic Turán problem those sides reverse. This instance is an illustration of a law at every rational, not a result limited to pentagons.
+
+1. Recheck the exact graph convention in Bachoc, Pêcher and Thiéry, Theorem 1.2. Average their product on the denominator grid, equivalently integrate it by its degree. The formula is for the complement of the circular complete graph. Denominator one is elementary.
+2. Use the two sequences \(pc-ab=\pm1\). The only moving endpoint progressions are at offsets 1 and \(1+\sigma/a\). Paired progressions recover the old degree-\((c-1)\) polynomial. Reduction of signs in the floor and reflected ceiling must treat multiples of c separately.
+3. Check the quadrature estimate before taking a limit. A bare uniform \(O(1/D)\) perturbation of the product is inadequate on the flat side. The centered second differences give the required factor \(y^2\). Use \(D=p/a\) and \(y=X/D\).
+4. The normalized cosine-power transform has mass one. The periodic polynomial contributes only its first two Fourier coefficients near frequency zero. Their difference is twice the positive grid integral B. The sign of the mean tail integral changes with \(\sigma\). This is the source of the two nonzero constants.
+5. Monotonicity by cyclic rounding gives the general result. Only on the two Farey sequences is an expansion to arbitrary order presently justified. For optimal sampling the extremizing grids lie precisely on the negative sequence once M is large, so the stronger estimate applies.
+
+* Independent evidence and risks
+:PROPERTIES:
+:ID: org:01a277e0-3edf-7796-ae4a-b297c2b139a5
+:ADDED: [2026-12-14 Mon 21:05]
+:END:
+
+- Primary proof at 023ab77d2, with [[file:../C1624/theta.org][the separate integer derivation]] checked in [[file:../C1624/theta-check.org][the integer audit]]. The integer calculation need not appear in the paper.
+- [[file:../C1624/rational-check.org][Directed audit at 5b8e6c344]] verifies the leading constants and a simpler remainder. [[file:../C1624/rational-second.org][Separate reconstruction at 34ee7d351]] verifies the constants independently and improves the remainder by a smooth cutoff, exact Fourier transform and even Euler–Maclaurin expansion. I checked the cancellation of paired Bernoulli terms, transform normalization and first correction against those formulas. Seek independent referee scrutiny of the all-orders extension, including cutoff independence. The headline exponents stand without that refinement.
+- [[file:finite.org][Finite circle samples]] and [[file:consequences.org][the reciprocal and regularity corollaries]] are new deductions. Audit the small-support arithmetic coefficient in [[file:../C1624/uniform.org][the periodization proof]] separately. It is optional for the main result.
+- [[file:../C1624/theta-lit.org][Targeted prior art]] and [[file:../C1624/graph-source.org][the initial source record]] contain partial primary reads. Complete the literature protocol for a manuscript. Review the earlier Russian solution and forward citations, especially any local estimates on the periodic Turán constant. The old continuity result alone answers the Lovász-theta example in Remark 3.11 once translated. Give that implication its own attribution. There is no claim concerning the other spectral points.
+- The two proof checks were model reviews. They are not independent human endorsements. Before release use the editorial gate in [[file:brief.org][the proposed brief]], including a new cold read of the integrated paper. Optional author contact is [[file:../C1628/index.org][C1628]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277e0-3edf-7796-ae4a-b2964793bb7a
+:ADDED: [2026-12-14 Mon 21:05]
+:END:
+
+The numerator controls both the local exponents and, for a different reason, the spacing between optimal sample sizes. The first phenomenon comes from the unpaired root. The second is a congruence on the closest numerator. The all-order cancellation explains why the first relative correction on a Farey sequence is quadratic. The sharpest unverified scope is uniformity as the base rational itself varies. The separate large-ratio statement must not be substituted for such uniformity.
