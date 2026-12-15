@@ -4,11 +4,11 @@ Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
 
-How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose no single allowed gate has a matrix element between the subspaces. The sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in $m$ gates the peak is therefore at least $1/(m-1)$. Three-qubit gates attain this bound on four qubits for every $m\ge2$. Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order $\beta^2/m^6$ to order $\beta/m^2$, where $\beta$ is the lower bound on the input energy.
+How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in $m$ gates the peak is therefore at least $1/(m-1)$. Three-qubit gates attain this bound on four qubits for every $m\ge2$. Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order $\beta^2/m^6$ to order $\beta/m^2$, where $\beta$ is the lower bound on the input energy.
 
 ## Reading the proof
 
-- [The one-step bound](main.tex) counts the probability that can enter the target at each gate. Adding these gains gives the traversal bound.
+- [The one-step bound](main.tex) bounds the net increase in target probability at each gate. Adding these gains gives the traversal bound.
 - [Matching circuits](main.tex) show how to keep the outside probability constant during a transfer on four qubits and how to transfer between two three-bit strings with two-qubit gates.
 - [The commuting Hamiltonian](commuting.tex) uses the same estimate on two registers to control interference in a ground state connectivity problem.
 

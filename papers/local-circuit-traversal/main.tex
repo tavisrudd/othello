@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose no single allowed gate has a matrix element between the subspaces. The sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in \(m\) gates the peak is therefore at least \(1/(m-1)\). Three-qubit gates attain this bound on four qubits for every \(m\ge2\). Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order \(\beta^2/m^6\) to order \(\beta/m^2\), where \(\beta\) is the lower bound on the input energy.
+How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in \(m\) gates the peak is therefore at least \(1/(m-1)\). Three-qubit gates attain this bound on four qubits for every \(m\ge2\). Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order \(\beta^2/m^6\) to order \(\beta/m^2\), where \(\beta\) is the lower bound on the input energy.
 \end{abstract}
 
 \section{Probability transferred by a gate}
@@ -117,7 +117,7 @@ Here \(r_i\) is exactly the probability of leaving the code.
 \section{Matching local circuits}\label{sec:attain}
 
 \begin{proposition}\label{prop:sharp}
-For every \(m\ge2\) there is a circuit of \(m\) three-qubit gates
+For every \(m\ge2\) there is a circuit of \(m\) gates on at most three qubits each
 from \(\ket{0000}\) to \(\ket{1111}\) with outside probability
 \(1/(m-1)\) at every intermediate state.
 \end{proposition}
@@ -131,7 +131,8 @@ We prescribe the state after gate \(i\), for \(1\le i<m\), as
 \]
 The first gate rotates \(s\) towards \(a\) on the first two qubits.
 
-For a step replacing \(a\) by \(b\), leave the first qubit untouched.
+To replace \(a\) by \(b\), rotate independently in the planes
+\((s,b)\) and \((a,t)\), leaving the first qubit untouched.
 The last three bits of the four strings are
 \[
 \begin{array}{c|cc|cc}
@@ -140,8 +141,7 @@ The last three bits of the four strings are
   \text{last three bits}&000&011&100&111
 \end{array}
 \]
-so a single three-qubit gate can perform two independent plane
-rotations. In the first plane move probability \(p\) from \(s\)
+These four triples are distinct, so both rotations fit in one gate. In the first plane move probability \(p\) from \(s\)
 to \(b\). In the second move the entire probability \(p\) of \(a\)
 to \(t\). The displayed amplitudes have precisely the required
 norm in each plane. Interchanging the two pairs of qubits gives
@@ -157,7 +157,8 @@ takes \(\ket{000}\) to \(\ket{111}\) with outside probability at
 most \(1/N\) throughout the sequence of gate outputs.
 \end{proposition}
 \begin{proof}
-After \(j\) rounds, \(0\le j<N\), the state is
+First construct \(\lceil N/2\rceil\) rounds. At the start of round
+\(j+1\), with \(0\le j<\lceil N/2\rceil\), the state is
 \[
        \sqrt{1-j/N}\ket{000}+\sqrt{j/N}\ket{111}.
 \]
@@ -180,10 +181,26 @@ The fourth gate rotates the last qubit conditional on the first
 being one. Choose it to send the last two terms to
 \(\sqrt{(j+1)/N}\ket{111}\). It fixes \(\ket{000}\).
 
-After the first and second gates the outside probability is
-\(\sin^2(\theta/2)\le 1/N\), including the contribution from
-\(\ket{001}\). After the third it is \(1/N\) and after the fourth
-it vanishes.
+After the first and second gates the outside probability, including
+the contribution from \(\ket{001}\), is
+\[
+ \sin^2(\theta/2)=\frac{\sin^2\theta}{2(1+\cos\theta)}
+          \le\frac{1}{2(N-j)}\le\frac1N .
+\]
+Here \(N-j\ge N/2\). After the third gate it is \(1/N\)
+and after the fourth it vanishes.
+
+Start a second circuit at \(\ket{111}\). Use the first
+\(\lfloor N/2\rfloor\) rounds, conjugating each gate by \(X^{\otimes3}\).
+This preserves two-qubit support and exchanges the endpoint strings.
+The two circuits meet at
+\[
+ \sqrt{\lfloor N/2\rfloor/N}\ket{000}+
+ \sqrt{\lceil N/2\rceil/N}\ket{111}.
+\]
+Append the inverse of the second circuit to the first. This retraces
+its gate outputs with the same outside probabilities and gives \(4N\)
+gates in all. For \(N=1\) the second circuit is empty.
 \end{proof}
 
 Consequently for \(0<\Delta<1\) the least number of two-qubit gates
