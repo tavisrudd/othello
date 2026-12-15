@@ -26,3 +26,5 @@ ej and tt. Ties are harmless when all vertices must occur. The lift distinguishe
 Source f5f315d8ad76a7ba8fbe26cb2614f231c0389fea. PDF SHA256 1e51257fc491292bfc143cf80df65bbace6f25ce6520244e3be4c6e021b346ff. Checked five rendered pages, pinned make update and check, inputs, citations, protected blocks and license, disclosure, local links, metadata and portfolio. No computational claims. Plan and audit 11 files and no findings, absent destination, summary patch applies. [[file:../C1573/weighted-sources.org][Prior group results]] and [[file:comparison.org][chart antecedents]] limit the novelty framing.
 
 Local v0.1.0 f401e10f7522126d1cd5c36e2843f3449cb5fb09. All 11 files matched, pinned standalone check, clean tree and exporter verification passed. Summary 7a54e0d.
+
+Zenodo record and versions API verified concept 10.5281/zenodo.25219893 and sole first version 10.5281/zenodo.25219894 dated 2026-12-15 for v0.1.0. Badge-only local v0.1.1 b02ef4c. Summary ea911d3. Export verification and portfolio checks passed.
