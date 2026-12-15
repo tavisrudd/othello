@@ -655,3 +655,9 @@ id = "paired_division_fields"
 dir = "papers/paired-division-fields"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "transvection_paths"
+dir = "papers/transvection-paths"
+main = "main.tex"
+lane = "cubic-threefolds"
