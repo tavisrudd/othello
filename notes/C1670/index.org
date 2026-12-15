@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1670
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a Terra review of sym5-griffiths-density and all other paper repositories for DOI cross-links.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 14:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+- Card state STARTED → DONE [2026-12-15 Tue 14:48]
+  Note: All 74 repositories checked and 18 local mirrors updated. Only publication and citation blocks retain DOI links.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
@@ -35,10 +39,17 @@ Route paper README cross-links to GitHub repositories
 
 Active paper READMEs and C1670. Verify GitHub targets, preserve DOI badges, original releases and citations, then verify local exports.
 
-* TODO Route paper README cross-links to GitHub repositories
+* DONE Route paper README cross-links to GitHub repositories
 :PROPERTIES:
 :ID: org:01a27ba9-457d-7482-a78d-0da32b20a610
 :ADDED: [2026-12-15 Tue 14:43]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 14:48] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
 
 Inspect sym5-griffiths-density and all registered papers. Record the link audit and mirror results.
+
+See [[file:audit.org][audit and verified mirror commits]].

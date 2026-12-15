@@ -1,0 +1,45 @@
+#+title: DOI cross-links in public paper documentation
+
+* Scope and evidence
+On 2026-12-15 Terra mapped 18 links across ten sym5 journal-plan paragraphs
+and removed two redundant archive links beside existing GitHub titles in
+cubic-stabilization-m1. The remaining audit covered all published Markdown
+in the 74 active paper repositories. The badge and first-release lines,
+citation sections and disclosures stayed unchanged. No manuscripts, PDFs
+or tags changed. Source commit 87597d940.
+
+The August 17, August 25 and September 11 records for cubic-stabilization-m1
+identify tags v0.8.0, v0.15.0 and v0.20.0. The finitegeom 0.2.0 archive
+identifies v0.2.0. The archived census links to its recorded commit.
+The q13-passant-code documentation now links the named paper to
+clebsch-rigidity. Its previous DOI identified finitegeom.
+External references use the publisher, the dataset record or a plain
+bibliographic identifier. The publisher page for Dummigan–Watkins refused
+automated access, so its title, proposition and plain DOI were retained.
+
+* Checks
+The DOI URL audit passed on both sides. check_summary.py, the two checksum
+chains, high-weight-grs-cosets bundle verification and sym5-fano-second-fibre
+numerical checks passed. The exporter allowed only reviewed DOI URL removals
+from README metadata. Every exported tree passed manifest verification.
+No remote writes. All findings were within the requested review.
+
+* Local mirror commits
+- =arcs-complete-outside-conic= =24925f0ae1f219f7adffcc0e83f873a10859ff7e=
+- =continuation-graph-rigidity= =0c4c1dda0df072beafb92b672e7fb8ad949f5d03=
+- =cubic-stabilization-m1= =dad8732e0e4747dd0388e0282d02ff8f85aaafc1=
+- =elliptic-integral-hodge= =00528215af09d45796be05602a15bbda65ecd488=
+- =high-weight-grs-cosets= =25069f90c54593438c9546458a33583c4fdcefb6=
+- =q13-passant-code= =6cf920a2a6ad76ed4454a38160b7a1f96c8ebdeb=
+- =strand-deletion-images= =f9110f6b90cbda823364efa4d29d44f63375adb2=
+- =sym3-bst-comparison= =615a43146e596e07646d25009b408c53003e65ce=
+- =sym5-fano-family= =f6dd3bfb1cc7439190288acf74282e5e21a81f47=
+- =sym5-fano-heights= =8b7914a37403653ac76374ab4725c623e18bb69a=
+- =sym5-fano-rigidity= =2791f601f11b2bf5d544f46b630a6ca17a833992=
+- =sym5-fano-second-fibre= =a31cb4e54fd500839bcd110aa52d753cc4bbae06=
+- =sym5-griffiths-all-depth= =ca890524ceebe621f1b4acbf6813a0fccce8cca8=
+- =sym5-griffiths-certificates= =7521456a4af5eb8535407cbc85ce6cb3343d8da6=
+- =sym5-griffiths-density= =7f00389b4cf76f792fc9628ef0f484e1f455cbeb=
+- =sym5-griffiths-exceptional= =7ee12a2517dd5b38eb85714dc9ec4571b46a5480=
+- =sym5-griffiths-level3= =d51717c7fe50cb59ae06e991e1784a759bc2a705=
+- =sym5-griffiths-tower= =293db256dc9f14791c70827069c80c6b2b241a31=
