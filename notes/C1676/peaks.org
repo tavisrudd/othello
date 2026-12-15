@@ -1,0 +1,18 @@
+#+title: skewness-peaks · guide brief and review · 2026-12-15
+Approved continuation. Carry forward [[file:../C1445/2026-12-12-skewness-peaks-brief.org][C1445]], calibration, review and paper scope.
+Tavis Rudd, main.tex 4b3c6c2e4, main.pdf at mirror c24b793.
+https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf
+For probabilists and adjacent statisticians. How can one tell whether a
+moment estimate sees the rarer population? Keep the two laws distinct.
+Cover and 1. Drop the rare contribution, compare two relative errors.
+State both events. Introduction and thm:transfer. Why a graph?
+2. Balance three edge labels, then expand centred covariance. Section 2.
+Which components matter?
+3. Group vertices outside pairs. Increase order with row fixed. eq:rows
+and eq:radial. Why do two different multipliers emerge?
+4. Compare peak contributions to the rate at criticality. Section 3.
+Can a moment ratio alone separate them?
+5. Integrate a flat polynomial and apply the error envelope to the sample
+only. Section 4, lem:difference. What scale of mass can this resolve?
+6. Shift log odds by log n and compare conditional widths. thm:peaks
+and cor:shift. No pointwise density or coupling.
