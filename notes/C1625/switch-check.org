@@ -1,0 +1,210 @@
+#+title: C1625 · Independent check of the two switches and equality in fixed coordinates
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a277c9-091c-7144-8ca5-ffb5086f2816
+:ADDED: [2026-12-14 Mon 20:39]
+:END:
+
+The construction in [[file:independence.org][independence.org]] at 8c6f8b075 passes. It
+proves a stronger assertion in the original coordinates. For any
+eventually constant integral sequence f with \(f(1)=f(2)=0\) one may
+arrange either of the following.
+\[
+ \begin{array}{ll}
+   g_1-g_2=f,&\Lambda_1=\Lambda_2,\\
+   l_1-l_2=f,&H_1=H_2.
+ \end{array}
+\]
+Here the equalities on the right are exact over the dyadic integers.
+The lists span integrally, are individually primitive and distinct
+modulo two, agree entrywise modulo two, and have the same exponents,
+costs and least full level. The existing rank-sixteen blocks suffice.
+In fact the two kinds of choices can be made independently in the
+same construction.
+
+Use \(Y(g)=(g-I)J^{-1}\) as in [[file:independent.org][the first check]]. The additive
+lattice in these coordinates equals the Lie lattice multiplied on
+the right by the same invertible matrix for both lists. Write
+\(x^2=xx^t\) below, and \(x\odot y=xy^t+yx^t\).
+
+* Three independent relations and their full effect
+:PROPERTIES:
+:ID: org:01a277c9-091c-7144-8ca5-ffb4c1ad276b
+:ADDED: [2026-12-14 Mon 20:39]
+:END:
+
+There are 34 directions before completion. Deleting the pure
+\(e_{11}\) position, s and \(s+e_{21}+e_{22}\) leaves 31 squares
+independent modulo two. The retained grid squares give 23 by the
+two rectangular blocks in the grid proof. Each of the triples
+\(z+a,\ z=t,s\), adds three independent coordinates on
+\(z^2,z\odot A\). In fact for a basis a,b of A,
+\[
+ z^2=(z+a)^2+(z+b)^2-(z+a+b)^2+a\odot b,
+ \qquad a\odot b=(a+b)^2-a^2-b^2.
+\]
+The last two retained squares supply the coordinates
+\(s\odot e_{21},s\odot e_{22}\). This accounts for all columns,
+including the binary reduction of the switched column.
+
+The three relations used in independence.org have a triangular
+pivot matrix with unit diagonal up to sign on the three deleted
+positions. The signed old grid relation concerns the first position,
+the identity above concerns the second, and the inclusion-exclusion
+relation on \(s,e_{21},e_{22}\) concerns the third and second.
+Its pure \(e_{21}+e_{22}\) is indeed a grid vector. Each relation
+holds modulo \(2^r\). The retained columns have a unit minor, so the
+three relations generate the entire kernel at that precision.
+
+At depth \(h=2r\) the elementary span on the ten-dimensional P
+contains 35 old coordinates, sixteen cross coordinates with s and
+t, and the three symmetric coordinates on their span. The cross
+terms come from odd brackets with the mixed grid vectors as in
+independence.org. The last mixed term comes from \(s+a,t+b\)
+after subtracting the known A terms. All 54 lie in \(\ker q\),
+as radical vectors pair to zero and the new nonradical vectors
+have zero W component. Thus this is the entire hyperplane.
+
+For the extra seven-term relation, its change divided by \(2^r\) is
+\[
+ -(s+e_{22})\odot e_{11}-2^r e_{11}^2.
+\]
+This has odd q. All seven directions lie in the radical on P, so
+the product has exactly the same correction. The second relation
+involving s and A has no W terms. For the old grid relation the
+ordered cross terms contribute one to q, independently of the
+pure-vector modification, by the three unordered pairs in the
+\((1,1)\) row. The divided sum contributes one precisely when the
+old pure vector was modified. This exhausts the possibilities.
+Products add through precision h, and at precision \(h+1\) the
+commutators are central. Removing the three relation words from
+any word trivial modulo \(2^h\) leaves exponents divisible by
+\(2^r\) and commutators. These give only elementary directions.
+The additive argument uses the same three pivots.
+
+With the extra switch off, the unmodified old grid has H full
+at layer h and \(\Lambda\) deficient by one. The modified old
+grid reverses the roles. With the switch on both are full.
+All four possibilities are full on P from layer \(h+1\) on,
+by the bracket and edge with pairing of valuation one. These
+facts also verify that no interaction between the relations
+affects the stated jump.
+
+* Why the unaltered object is exactly equal
+:PROPERTIES:
+:ID: org:01a277c9-091c-7144-8ca5-ffb3c97b2e58
+:ADDED: [2026-12-14 Mon 20:39]
+:END:
+
+Before compression, the two settings agree as sets modulo \(2^h\)
+for each model. For the group the changed generator agrees to
+this precision. For the lattice the changed singleton agrees
+and every nonsingleton already vanishes there.
+
+For a fixed P, the symplectic matrices supported on P in increment
+coordinates form a closed subgroup. Indeed the product has increment
+\(Y+Y'+YJY'\) and inversion has increment \(-Y^t\). A closed subgroup
+with every symmetric leading direction on P at all depths from h on
+contains the whole depth-h subgroup with this support. For an element
+there, correct its leading coefficient by multiplication by an inverse,
+then repeat one level deeper and take the limit. The same argument by
+subtraction holds for the additive lattice. Consequently at the side
+which is full in both settings, equality modulo \(2^h\) implies equality
+of the entire objects. On the changing side the deficient object is a
+subobject of index two in the full one. The index follows from the one
+lost dimension at h and complete agreement below and above that layer.
+
+For even-precision jumps put \(v=e_{11}+t\) and double v in the
+specified basis. The map \(Y\mapsto DYD^t\) is a homomorphism for
+both laws, injective over the integers since D is rationally invertible.
+It preserves the equalities and inclusions just proved. For the finite
+orders it is necessary to check the shift separately. In the original
+coordinates every singleton square has zero \(e_{11},t\) entry, even
+the modified \(s+e_{22}\) square. Thus a hidden array at precision
+\(h+1\) cannot begin at \(h-1\), where its leading term would have
+to be \(vv^t\). At h the killed directions include \(v\odot e_{22}\)
+with q one. Hence the full side loses exactly one more kernel bit
+than the deficient side. At precision \(h+2\) the only possible
+hidden leading term at h is \(vv^t\), of q zero. The remaining
+higher coefficients can be filled freely. More explicitly, at
+precision \(k\ge h+2\) hidden arrays have depth at least \(k-2\)
+and are symmetric modulo \(2^k\) since \(2(k-2)\ge k\). The full
+next layer corrects every lift. The two kernels therefore agree in
+size at all these precisions. This proves the one-step delay. The
+binary substitution \(e_{11}\mapsto t\) causes no duplicate with
+the new s directions, which have zero \(e_{11}\) coordinate modulo
+two. Neither of the two triples contains the pure t direction.
+
+* Completion in the same ambient coordinates
+:PROPERTIES:
+:ID: org:01a277c9-091c-7144-8ca5-ffb25b3b44e3
+:ADDED: [2026-12-14 Mon 20:39]
+:END:
+
+Take the orthogonal sums before adjoining the common directions.
+Let P now denote the sum of the active blocks \(P_i\), and Q the
+sum of their radical duals with the prescribed bases \(y_j\).
+Use \(d=\max(2r+3)\) over the blocks. Every old lattice contains
+\(2^d\operatorname{Sym}(P_i)\) in each block, including after
+compression since pulling back a symmetric array costs at most two
+levels. The same full leading layers hold for the groups by the
+compression check in independent.org. The only varying old direction
+in each block is the switched radical column. Choosing all the dual
+basis vectors in that block to evaluate oddly on its common binary
+value guarantees equal valuations on every changed pairing with
+added directions. The other blocks evaluate to zero.
+
+Equality of old groups survives adjoining identical generators and
+taking the closure. For lattices one must also control new paths.
+Let \(C_P\) be the symmetric cross coordinates between distinct
+\(P_i\), and let \(\operatorname{Diag}(Q),\operatorname{Off}(Q)\)
+denote the diagonal and symmetric off-diagonal coordinates in the
+chosen basis. The exact completed lattice is
+\[
+ \Lambda_{\rm old}\ \oplus\ 2^d C_P\
+ \oplus\ 2^d(P\odot Q)\
+ \oplus\ 2^d\operatorname{Diag}(Q)\
+ \oplus\ 2^{2d}\operatorname{Off}(Q).
+\]
+For containment from left to right, expand a lattice generator by a
+minimizing walk. A walk using any new vertex costs at least d. To
+contribute distinct Q indices it needs two new endpoints and costs
+at least \(2d\). A purely old walk stays within its block. Conversely
+old generators remain available since distances can only decrease.
+Subtracting the pure squares from the appended singleton squares
+gives the claimed P cross terms and \(P\odot Q\) exactly. For
+\(j\ne j'\) the edge between \(y_j+a_1\) and \(y_{j'}+a_2\) has
+unit pairing for a fixed symplectic pair in A. Subtracting known
+terms from its symmetric product gives \(2^{2d}y_j\odot y_{j'}\).
+This proves the decomposition and hence literal lattice equality
+on the side where the group varies.
+
+For the groups the same restrictions on the new coordinates follow
+from the word expansion. The powers and commutators above realize
+all allowed leading directions from d onward. Thus all settings have
+the same layer ranks from d and least full level \(2d\), since
+two distinct Q indices exist. Below d the new generators have no
+effect. This verifies the order differences as well as preservation
+of the exact objects.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277c9-091c-7144-8ca5-ffb17016f98a
+:ADDED: [2026-12-14 Mon 20:39]
+:END:
+
+One further consequence is that all group choices in this construction
+are preimages of coordinate subspaces of a single elementary abelian
+quotient. Before completion each changing block is an index-two
+inclusion, hence normal, and the blocks form a direct product. The
+quotient already appears modulo \(2^d\), since the full one-bit
+difference is visible by then. After completion all choices are
+contained in the largest completed group. Each equals the inverse
+image there of its reduction modulo \(2^d\), since the common ranks
+at all depths from d give the entire kernel by successive correction.
+The same coordinate description holds independently for the additive
+choices by the displayed direct sum. In particular fixing either
+whole object imposes no additional restriction on the other signed
+order gap in variable rank. The smallest possible rank remains open.
