@@ -56,3 +56,40 @@
   manuscript build and byte replay, portfolio checker, disclosure and
   abstract comparisons pass. Process language confined to disclosure.
   Personal checks and release remain with Tavis.
+
+* Visual companion · 15 December 2026
+:PROPERTIES:
+:ID: org:01a27a7e-7c74-7565-bb93-e9081f4142eb
+:ADDED: [2026-12-15 Tue 09:17]
+:END:
+[[file:brief.org][Scope and six-plate plan]]. The visual guide distinguishes arguments
+on the page from imported results. The main guide covers all abstract
+headlines. No change to the manuscript or mandatory text.
+
+- [X] Fresh Astra journal read of all seven initial pages (8cd625cd)
+  before checking selected proofs. Accept with minor revisions. The
+  reader recovered the path cancellation, the short-repair exclusion
+  argument and the basis change carrying tags, distinguishing each
+  from the necessary imported results. Strongest passages were the
+  fixed outlines and the shared basis vector on plates 1 and 6.
+- [X] Separated the cover diagonals. Clarified the displayed repairs,
+  ranks versus actual intersections and operational price. Explained
+  local residual and external components. The cheaper optimum beats
+  the common rank-one cost. Lemma 6.1 gives at most four exclusions,
+  leaving at least three good multipliers. Added the general maximum
+  and distinguished the known-list search from varying lists.
+- [X] Inspected the final figures in colour and grayscale, checked
+  text, plate order, PDF identity and all seven footer destinations.
+  Label checker found all twelve panels. Verified landing page HTTP
+  200. Accordion checked with visual_accordion.py and local Firefox
+  159.0.1 using Pandoc GFM at 1280 by 900 and 390 by 844. Six closed
+  and six open jumps plus twelve returns passed per viewport.
+- [X] Source 9486b8283 and clean mirror 50c2f0d both passed
+  nix develop .#manuscript --command make check check-guide.
+  Guide d1225ee69642f627114f362ad06b7bfa02869253c5dbe3b636feb0dfeb95e685.
+  Images regenerated at 180 dpi from the same PDF. Disclosure diff,
+  summary check, export audit and verification of 27 files passed.
+  Portfolio guide list synchronized at 61a330a.
+- [X] Zenodo versions for concept 25245966 now list v0.2.0 at
+  10.5281/zenodo.25246113 and first deposit v0.1.0 at 25245967.
+  Keep those tags intact. Local v0.3.0 includes the guide. No push.
