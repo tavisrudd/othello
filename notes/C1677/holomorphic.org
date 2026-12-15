@@ -1,0 +1,270 @@
+#+title: C1677 · The two holomorphic traces on U(3,3)
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27c0f-67b5-750d-ba99-e6214754122d
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+This replaces the two uses of the proof of Dalal 2.2.1 in
+[[file:assembly.org][the assembly]] for =sym5-fano-selmer=. We keep existence of the
+specified holomorphic discrete series and their pseudocoefficients,
+the standard-module character expansion and the global descent
+inputs. The local argument below includes the possible nontempered
+unitary contributors.
+
+Write \(K=U(E)\times U(F)\) with \(E,F\) complex three-spaces
+in the prescribed compact order. Use
+\(\mathfrak p^+=\operatorname{Hom}(F,E)\) and
+\(\mathfrak p^-=\operatorname{Hom}(E,F)\), with the lowering
+operators in \(\mathfrak p^-\). For \(a=0,1\) let
+\[
+ V_0=L_0=\mathbf C,\qquad V_1=\bigwedge^3(E\oplus F),
+ \qquad L_1=\det E\subset V_1 .
+\]
+Here \(V_a\) is a representation of the full group, \(L_a\)
+a compact type. Let \(D_a\) be the holomorphic discrete series
+with lowest scalar character
+\[
+ B_a=L_a\otimes\bigwedge^9\mathfrak p^+
+     =\det_E^{3+a}\det_F^{-3}.
+\]
+Its infinitesimal character \(\xi_a\) is that of \(V_a\).
+Indeed the scalar line is highest for the compact positives
+and \(\mathfrak p^-\). Adding the half sum
+\(\rho_c-\rho_n\) for this system to the weight of \(B_a\)
+gives \((a,a,a;0,0,0)+\rho\) for the usual upper triangular
+system with \(\rho=\rho_c+\rho_n\). Here
+\(2\rho_n=(3,3,3;-3,-3,-3)\).
+
+Take an individual pseudocoefficient \(f_a\) with trace one
+on \(D_a\) and zero on other irreducible tempered modules.
+Define
+\[
+ C_j^a(\sigma)=
+ \operatorname{Hom}_K(\bigwedge^j\mathfrak p^+\otimes L_a,\sigma),
+ \quad
+ I_a(\sigma)=\sum_{j=0}^9(-1)^{9-j}\dim C_j^a(\sigma).
+\]
+For every irreducible admissible module
+\[
+ \operatorname{tr}\sigma(f_a)=
+ \begin{cases}
+ I_a(\sigma)&\text{at infinitesimal character }\xi_a,\\
+ 0&\text{otherwise}.
+ \end{cases}                                                   \tag{1}
+\]
+In particular on the unitary dual the \(a=1\) trace singles out
+\(D_1\). For \(a=0\) a nonzero trace implies actual cohomology
+of type \((j,0)\) for some \(j\le9\), up to Hodge convention.
+If \(\sigma\ne D_0\) we can take \(j<9\). The character condition
+in (1) is essential to the proof.
+
+* A cochain calculation on the unitary dual
+:PROPERTIES:
+:ID: org:01a27c0f-67b5-750d-ba99-e620331aa9c0
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+Assume \(\sigma\) is irreducible unitary of character \(\xi_a\).
+Extend \(c\in C_j^a(\sigma)\) by zero on other summands to
+a relative cochain
+\[
+  \bigwedge^j\mathfrak p_{\mathbf C}\otimes V_a\longrightarrow\sigma
+\]
+using \(\mathfrak p_{\mathbf C}=\mathfrak p^+\oplus\mathfrak p^-\)
+and the decomposition by exterior degrees in \(E,F\).
+Every cochain in this complex is harmonic. Here are details
+ensuring this assertion also works with \(V_1^\vee\) coefficients.
+
+Use the invariant form \(\operatorname{tr}(XY)\) on the real Lie
+algebra, positive on \(\mathfrak p\) and negative on \(\mathfrak k\).
+Take real orthonormal bases \(X_i,Y_b\) respectively with the
+corresponding positive metrics. Write \(U,T\) for the actions on
+\(\sigma,V_a^\vee\). The \(U(X_i)\) are skew-adjoint and the
+\(T(X_i)\) self-adjoint for the usual exterior and dual metrics
+since the off-diagonal real generators are Hermitian. If
+\(\epsilon_i,\iota_i\) denote exterior multiplication by \(X_i^*\)
+and contraction by \(X_i\), the differential and adjoint are
+\[
+ d=\sum_i\epsilon_i(U+T)(X_i),\qquad
+ d^*=\sum_i\iota_i(-U+T)(X_i).
+\]
+Here \([\mathfrak p,\mathfrak p]\subset\mathfrak k\).
+In \(dd^*+d^*d\) the diagonal sum is
+\(\sum_i(-U(X_i)^2+T(X_i)^2)\). The bracket term is
+\(\sum_b \lambda(Y_b)(-U+T)(Y_b)\), with \(\lambda\) the
+action on exterior forms, because the \(Y_b\)-coefficient
+of \([X_i,X_j]\) is \(\operatorname{tr}(X_i[Y_b,X_j])\).
+On invariants \(\lambda(Y_b)=-(U+T)(Y_b)\), and the exterior
+action commutes with the coefficient actions. Hence the
+Laplacian is \(-U(\Omega)+T(\Omega)\) for the signed Casimir.
+It vanishes since the Casimir is fixed by duality and the
+infinitesimal character agrees with that of \(V_a\). The
+relative cochain spaces are finite dimensional by admissibility.
+Every nonzero cochain therefore gives a nonzero cohomology class.
+
+Evaluate \(dc=0\) on one lowering operator, \(j\) upper
+operators and an element of \(L_a\). Lowering sends \(L_a\)
+outside that summand or to zero. All other terms have a
+lowering argument in \(c\). Thus \(\mathfrak p^-\) kills
+the entire image of \(c\). In particular for \(j=9\) a
+nonzero image is the scalar line of type \(B_a\), generating
+\(\sigma\) by irreducibility. The lowest weight module with
+this generating type has a unique irreducible quotient by
+highest weight theory. Hence \(\sigma=D_a\); the lowest line
+occurs once, also clear by grading with the compact center.
+
+For \(a=1\), evaluate instead on \(j+1\) upper operators and
+\(v\in\bigwedge^2 E\otimes F\subset V_1\). Terms involving the
+action on \(\sigma\) vanish since \(c\) vanishes on this
+coefficient summand. What remains says that the one-form
+\(X\mapsto Xv\in L_1\) wedges to zero with \(c\), contracting
+\(L_1\) against its dual. These one-forms span
+\((\mathfrak p^+)^\vee\otimes L_1\) by the perfect pairing
+\(E\otimes\bigwedge^2 E\to\det E\). If \(j<9\), wedging with
+every one-form is jointly injective, so \(c=0\).
+
+* Why other discrete series have index zero for a=0
+:PROPERTIES:
+:ID: org:01a27c0f-67b5-750d-ba99-e61f724d81cd
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+Suppose \(j<9\) and a nonzero cochain occurs. Some basic
+exterior monomial of matrix units has nonzero image. Normalize
+its image to a unit vector \(v\). It has torus weight given
+by row counts and negative column counts of the chosen cells
+in a three by three array. It is killed by \(\mathfrak p^-\).
+Pair a row and column of one omitted cell, then match the
+other rows and columns bijectively. These three pairs give
+commuting real rank-one groups. Their compact rotation weights
+\(m_i\) are sums of the paired counts, so \(m_1\le4\).
+
+Use the rotation calculation of [[file:doubling.org][the real doubling check]] with
+these weights. In each real split plane take
+\(K_0=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\),
+\(H=\operatorname{diag}(1,-1)\) and
+\(S_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\).
+Thus \(K_0v=im_i v\) and \((H+iS_0)v=0\), since the latter
+root operator lowers the paired weight. For the normalized
+coefficient \(C(g)=\langle\sigma(g)v,v\rangle\), linear first,
+on \(a(t)=\prod_i\exp(t_iH_i)\), moving the left rotation to
+the right gives
+\[
+ im_i C=im_i\cosh(2t_i)C+i\sinh(2t_i)\partial_{t_i}C,
+ \qquad C(a(t))=\prod_i\cosh(t_i)^{-m_i}.
+\]
+No scalar compact type of \(v\) is needed.
+
+The angular integral of \(|C(k a(t) k')|^2\) dominates a fixed
+positive constant times \(|C(a(t))|^2\), since all these angular
+functions lie in a single finite-dimensional space by compact
+finiteness of \(v\), where evaluation is bounded in the \(L^2\)
+norm. The Cartan density is proportional to
+\[
+ \prod_i\sinh(2t_i)\prod_{i<j}
+       \sinh^2(t_i-t_j)\sinh^2(t_i+t_j)
+\]
+on \(t_1>t_2>t_3>0\), by the restricted roots of multiplicities
+one and two respectively. Fix the latter two variables in
+disjoint ordered compact intervals of positive length in the
+open chamber. As \(t_1\to\infty\) the density grows like
+\(e^{10t_1}\), while the squared coefficient decays at most
+like \(e^{-8t_1}\). This precludes discrete series because
+the center is compact. Thus at \(\xi_a\) for either \(a\)
+the index is one on \(D_a\) and zero on all other discrete series.
+
+* Full trace comparison
+:PROPERTIES:
+:ID: org:01a27c0f-67b5-750d-ba99-e61e8e484993
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+The index is additive by exactness on compact types. On a
+proper parabolic induction it vanishes by the compact picture
+and Frobenius reciprocity. Indeed choose a Cartan-compatible
+parabolic \(P=MAN\) with nonzero split direction in
+\(\mathfrak a\subset\mathfrak p\) since the center is compact.
+Its projection to \(\mathfrak p^+\) is nonzero by real
+conjugation and is fixed by \(K\cap M\). Thus the restricted
+alternating exterior sum contains the zero virtual factor
+\(1-1\), including after the twist by \(L_a\).
+
+The pseudocoefficient also has zero trace on each proper
+standard induction. For unitary twists this follows by
+temperedness and absence of discrete-series constituents in
+proper tempered induction. The trace continues holomorphically
+in the induction exponent by compact support in the compact
+picture. Equivalently use the standard-module normalization
+of Dalal §2.1.2. At a regular infinitesimal character there
+are no limits of discrete series as additional elliptic
+standard modules. Singular limits at other characters also
+have zero pseudocoefficient trace by temperedness.
+
+Finally use the real Langlands classification in the
+Grothendieck group, expressing each irreducible character
+as a finite linear combination of standard ones at its
+own infinitesimal character. This proves (1), including on
+nondiscrete, nonunitary constituents. Unitarity was needed
+for the cochain argument on discrete series and for reading
+off the consequences of (1) on the unitary dual. In particular
+no comparison of individual pseudocoefficient signs across
+a nontempered packet enters.
+
+* Global application and source boundary
+:PROPERTIES:
+:ID: org:01a27c0f-67b5-750d-ba99-e61d36e91f64
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+1. Keep the fixed-lift proof of [[file:../C1674/labesse.org][Labesse separation]]. In the
+   first descent the nonzero principal term forces a contributor
+   before any sign assertion. After excluding residual spectrum
+   take a nonzero \(C_{j_i}^0\) at each real place by (1).
+   Their tensor gives cohomology in degree \(j_1+j_2\).
+   By the cuspidal injection and PEL argument in
+   [[file:../C1555/descent-disposition.org][the descent check]] the degree is at least eighteen.
+   Hence both \(j_i=9\), identifying the prescribed holomorphic
+   pair. This only uses the generic spherical variable at the
+   completely split prime and does not impose extra level.
+2. For the return transfer \(a=1\), (1) and the coefficient
+   calculation already isolate the desired pair on the
+   unitary dual. Labesse's sign condition follows. For the
+   dual convention apply the same argument to contragredients
+   using \(f(g^{-1})\) as test and the dual coefficient.
+
+Directed partial readings on 2026-12-15, with PDF SHA-256
+from the shared cache. The local proof retains standard
+real Langlands theory, highest weight theory and Cartan
+integration. It uses neither a general trace-distinguishability
+criterion nor a classification of cohomological unitary modules.
+
+- [[https://arxiv.org/abs/2106.09313v3][Dalal v3]], =arXiv:2106.09313=, §§2.1.1–2.1.2 p. 6 and
+  opening of proof of Proposition 2.2.1 p. 7. Use the
+  pseudocoefficient convention and standard character expansion.
+  =cf61af47ec882790017b234a4c50ece0e5adc1b8f808066a2d7f88a7b402f27c=
+- [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse author version]], =Labesse-CBCM-2011=, pp. 28–29,
+  32–34, 40–43, especially Lemma 4.7, Proposition 4.9,
+  Theorems 4.12, 5.1 and the condition preceding 5.3.
+  =5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865=
+- [[https://arxiv.org/abs/2309.08705v6][Hamann–Lee v6]], =arXiv:2309.08705=, Definition 1.1,
+  Table (1), Assumptions 1.8 and 1.15, Remark 1.16, §2.1.1
+  and Theorem 5.2. The product algebra is allowed. At the
+  completely split prime the common-similitude blocks have
+  sizes \(6,6,1\), and no banality assumption is required.
+  =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27c0f-67b4-7458-ae1f-af2a9f391beb
+:ADDED: [2026-12-15 Tue 16:35]
+:END:
+
+The gap of one more unit in the second lowest type is
+accounted for by the extra coefficient layer
+\(\bigwedge^2 E\otimes F\). Its perfect pairing forces top
+holomorphic degree locally. In the first descent the global
+ordinary lower bound is still needed to exclude lower-degree
+unitary contributions. No additional local sign issue remains.
