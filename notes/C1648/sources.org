@@ -1,5 +1,5 @@
 #+title: C1648 primary passages, main pass
-0/5 papers full text. All five partial from shared litcache PDF text
+0/7 papers full text. All seven partial from shared litcache PDF text
 (line numbers in text/arXiv_NUMBER.txt), arXiv versions only. For
 other sources see search.org and worker records.
 
@@ -35,3 +35,13 @@ Local target partial at 671a1ceeb under notes/C1639, tame.org 9–232,
 cycles.org 1–18 and 21–150, tame-cold.org 127–145, sol-local.org
 121–end, one-companion.org 41–55, 2026-12-15-report.org 91–105
 and 186–198. Scope and proof comparison only.
+
+Follow-up primary checks, same cache and conventions.
+- Chris Williams, On p-adic L-functions for symplectic representations
+  of GL(N) over number fields, arXiv:2305.07809v3, 29 Apr 2026,
+  4c848018b102720714aa88556cf2dfbe3683546ecde65aad3cd471aa349217b1.
+  Partial 1–6, 207–222, 224–243, especially 238–239 after Theorem B.
+- Dimitrov, Januszewski and Raghuram, arXiv:1802.10064v4,
+  d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5.
+  Partial 3358–71, 3425–40, 3462–79. Theorem 4.8, (78), proof
+  using another critical point, Corollary 4.10 and adjacent remarks.

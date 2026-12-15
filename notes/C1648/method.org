@@ -1,0 +1,345 @@
+#+title: C1648 · Tame linear periods and horizontal norm relations
+#+date: 2026-12-15
+
+* Assessment
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-909105305618
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+Two of nine individually compared sources were read at full
+text, both local. The seven external preprints were read in
+part, with the relevant statements checked below.
+
+The inverse Euler test at a split place, including the integral
+normalization at a determinant congruence subgroup, is already
+in [GS]. The global cohomological comparison, including the
+division by the compact index, is in [JST]. For the target
+representation the comparison needs no conjectural period
+identity. Given the initial nonzero central values, these two
+inputs and the choice of finite tests in [DJR] suffice to
+derive the simultaneous tame congruence. My deduction below
+explains how. No new test vector or noncompact comparison
+theorem is required. [KN] supplies an explicit horizontal
+precedent in degree two.
+
+This is a method comparison. It does not decide priority for
+the precise simultaneous nonvanishing theorem, for the entire
+minuscule generating polynomial or for a congruence modulo
+the square of q−1. Do not infer such priority from this screen.
+
+* The local overlap
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-90908dbff0ec
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+Use q for the auxiliary prime, b for the congruence prime,
+H for the block group and σ for the local GL(2n) representation.
+In [GS, §7] the extra scalar factor acts trivially. The authors
+explicitly allow even as well as odd n in this local section.
+They require an irreducible smooth admissible unramified generic
+σ, unitary up to twist, with a nonzero H-invariant functional.
+A good factor of the cuspidal representation here satisfies
+the first conditions. Freezing the other variables in the
+nonzero starting linear period gives the last one.
+
+Let u_k have upper right block diag(I_k,0)/q. Put V_k equal
+to the intersection of H with the conjugated maximal compact
+and V_{1,k} its subgroup with determinant ratio 1 modulo q.
+Write c_k=[H(Z_q):V_k]. By [GS, (7.22), Proposition 7.23],
+c_k counts rank-k matrices of size n over F_q. We have
+[V_k:V_{1,k}]=q−1 for k<n, and V_n=V_{1,n}. In particular
+c_n=|GL_n(F_q)|. With the spherical compact of volume one,
+[GS, Theorem 7.1] gives integers b_k such that
+
+  (q−1) ∑_k b_k Λ(u_k v)
+    = q^{n²} L_q(1/2,σ⊗χ)^{−1} Λ(v),
+
+where v is spherical and χ any finite-order unramified
+character in their convention for the twisted functional.
+The theorem asserts integrality of
+
+  d_k=(q−1)b_k/[H(Z_q):V_{1,k}].
+
+This is exactly the conversion needed for integral block cycles.
+For inversion conventions use the inverse Frobenius throughout
+if necessary.
+
+Here is my check on the proposed simplified coefficients.
+Set λ_0=−1. The alternating chains of [GS, Corollary 7.16]
+for m≥1 give λ_m=(−1)^{m+1}q^{m(m−1)/2}[n,m]_q, with
+Gaussian coefficients. Indeed for each minimal lattice the
+chains give minus the Möbius function of the subspace lattice
+of the m-dimensional quotient. The product expansion of
+∏_{i=0}^{m−1}(1−q^i X) at X=1 proves the Möbius recursion.
+By (7.22), [n,m]_q c_{k,m}/c_k=[n−k,m−k]_q. Substituting
+in their §7.6 construction, including b_0, gives
+
+  (q−1)b_k/c_k
+   = −∑_{m=k}^n q^{n(n−m)} λ_m c_{k,m}/c_k
+   = (−1)^k q^{n(n−k)+k(k−1)/2} ∏_{j=1}^{n−k}(1−q^{−j})
+   = (−1)^k q^{n(n−1)/2} ∏_{j=1}^{n−k}(q^j−1).
+
+The final expression multiplies *full V_k* indexed periods for
+unramified weights. For V_{1,k} divide it by q−1 when k<n.
+This distinction matters in a group ring. For a ramified
+nontrivial mod-q weight the terms k<n vanish by summing over
+V_k/V_{1,k}. The remaining coefficient d_n is a signed power
+of q. This argument uses neither a ramified version of the
+unramified identity nor division by q−1 modulo b.
+
+* Global comparison
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-908fe1e9a674
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+[JST, Proposition 2.5 and Remark 2.6] give the Shalika
+criterion by the pole of the partial twisted exterior square.
+For the application take each initial quadratic twist as a
+new representation. In the unitary normalization the multiplier
+is trivial. The good-prime decomposition of the exterior square
+of the fifth is 1 ⊕ Sym⁴ ⊕ Sym⁸. Using the symmetric-power
+automorphy and nonvanishing at 1 inputs of [T], this supplies
+the pole. That automorphy input and the initial central nonzeros
+are separate from the period comparison examined here.
+
+Use [JST] with field Q, trivial coefficient, j=0 and finite
+even χ. The highest weight conditions (2.29)–(2.30) and
+balance are immediate. The real character is 1=sgn^0.
+Theorem 3.11 is the nonvanishing of the archimedean modular
+symbol for this character. Theorem 3.12 concerns variation
+across critical places and is unnecessary. The orientation
+character on a block reflection is (−1)^{n+1}, agreeing with
+[GR, §6.5]. For n=3 it is positive. At all n one may simply
+choose a class detected by the nonzero archimedean symbol.
+
+[JST, (4.7)–(4.15), Proposition 4.3] work with the common
+positive scalar removed, connected real compact, and the
+direct limit over compact opens. They restrict compactly
+supported cohomology to the block space and integrate against
+its oriented fundamental classes after multiplication by the
+character in (4.10). Their integral at level C_f is explicitly
+divided by [C_max,f:C_f]. The result is the L-value times
+the archimedean symbol and the normalized finite zeta
+functional. Thus to obtain an integral cycle evaluation one
+*multiplies* by this index. The same convention appears as
+inverse volume for a special vector in [GR, Theorem 6.7.1].
+
+In detail, take a vector with nonzero archimedean symbol and
+nonzero finite normalized integrals at the trivial twist.
+[DJR, Proposition 3.3] gives a spherical vector almost everywhere
+and smooth tests at the remaining places, together with
+holomorphic normalized integrals for all characters. A common
+neat level C suffices after shrinking finitely many places.
+One needs no newvector condition or varying eigenfamily.
+The issue for variation in [BDGJW] therefore presents no
+obstruction here. Choose one finite-level representative Ω
+of the compactly supported class. Translation x means
+transporting that representative to xCx^{-1} and restricting
+at any sufficiently small block level inside it on which the
+weight is defined. Finite pullback preserves the representative
+and the normalized integral, since the covering degree cancels
+the change in index. Equivalently both maps agree at a smaller
+common level in the direct limit. For the translates above
+use V_{1,k} at q. All these groups are inside H(Z_q), so
+C_max,f may be held fixed. The index away from the moving
+primes is constant. Proper pullback and integration of the
+fixed class now give [Y] directly. No passage to an integral
+structure on an infinite union of levels is used.
+
+* Deduction of the horizontal relation
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-908e6bb5402d
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+This section gives my inference from the above results.
+Use a finite set S of good primes away from b. Form the
+component sums of [Y] at all products of the u_k, with
+weights the corresponding basis elements of the group ring
+of the maximal b-primary Dirichlet quotient G_S at S.
+Equivalently record the ray class of the determinant ratio,
+choosing the convention matching the local functional.
+Multiply the terms by the product of the d_k and sum. Denote
+the resulting element by A_S. Its coefficients are integral
+linear combinations of a fixed finite list of complex
+coefficients of Ω, by finite generation and change of scalars
+in compactly supported cohomology. One can use a separate
+list for each initial period. This is the fixed lattice step
+of [T] and [Y].
+
+Projection deleting q in S sends A_S to
+
+  q^{n²} L_q(1/2,σ⊗[Frob_q])^{−1} A_{S∖{q}},
+
+where the Euler polynomial is evaluated on Frobenius in
+the remaining ray factors. Indeed test at every character
+of G_{S∖{q}}. Freeze all other translates in the global
+period. Its local functional at q is twisted by an unramified
+finite-order character there. Apply [GS, Theorem 7.1] and
+the index conversion above. A zero functional causes no
+problem. Character separation in characteristic zero proves
+the identity. At characters of exact support S only the
+full-rank translates remain. Nonzero evaluation implies
+nonzero twisted L-value by [JST, Proposition 4.3] and
+holomorphy of the normalized local factors.
+
+Already the augmentation gives [T]'s nonvanishing test.
+Apply a fixed algebraic-linear functional on the complex
+coefficient span sending the nonzero initial period to one.
+The finitely many resulting coefficients are integral outside
+finitely many b. If all inverse Euler factors are units at b,
+the augmentation is a unit, and every character of the b-group
+reduces to the augmentation. This works simultaneously for a
+fixed finite list. One can even normalize to a compatible
+measure by dividing at level S by the product of these group
+ring Euler operators, lifting each Frobenius with trivial
+coordinate at its own prime. A unit augmentation gives a unit
+in the valuation-ring group ring of a finite b-group. The
+other lifts project compatibly. No interpolation in a
+critical strip or ordinary stabilization is involved.
+
+For comparison [KN, Corollary 3.6] already couples integral
+modular-symbol interpolation and projection with Frobenius
+terms at squarefree level for modular forms. Their Theorem
+1.2 treats simultaneous nonvanishing for elliptic curves.
+[CFL, Theorems 1.1 and 1.3] provides a broader tame
+norm framework for special cycles, with this split pair in
+case (i). The cited application there concerns a decomposable
+Galois representation. I used the explicit functional relation
+of [GS] for the present comparison.
+
+* Read record
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-908d92ff4d1a
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+Local sources accessed directly in the repository at
+671a1ceebeab, checked clean in these paths.
+
+- [T] full text. notes/C1639/tame.org, lines 1–232, all
+  sections including the local polynomial, global congruence
+  and supply of primes.
+- [Y] full text. notes/C1639/cycles.org, lines 1–150, all
+  sections including the normalization and compact-support
+  argument.
+
+External texts accessed from the shared lit-search cache.
+Each key below has the indicated PDF SHA-256, rehashed in
+this session. Sections and line numbers refer to pdftotext
+for those exact bytes, with one additional layout check for
+[GS]. Read depths concern preprints, with no attribution to
+a different edition.
+
+- [GS] partial. Andrew Graham and Syed Waqar Ali Shah,
+  [[https://arxiv.org/abs/2001.07825v4][Anticyclotomic Euler systems for unitary groups]],
+  key arXiv:2001.07825, v4,
+  28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1.
+  §7 opening, Theorem 7.1, Corollary 7.16 statement and proof
+  opening, formula (7.22), Proposition 7.23 statement and proof
+  opening, §7.6 Lemma 7.24 and construction through the local
+  identity. Lines 2564–2642, 2957–3004, 3451–3491,
+  3527–3708, 3730–3763. Also p. 30 layout at Theorem 7.1.
+- [JST] partial. Dihua Jiang, Binyong Sun and Fangyang Tian,
+  [[https://arxiv.org/abs/1909.03476v3][Period relations for standard L-functions of symplectic type]],
+  key arXiv:1909.03476, v3,
+  b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+  Introduction fragment, Proposition 2.5 and Remark 2.6,
+  (2.29)–(2.30), (3.8)–(3.10), Theorems 3.11–12 statements,
+  §§4.1–4.3 selected definitions and Propositions 4.1 and 4.3
+  including beginning and end of the latter proof. Lines 1–9,
+  255–266, 415–429, 1047–1070, 1466–1496, 1544–1569,
+  1660–1731, 1786–1828, 1837–1889, 1891–1968, 1970–1991,
+  1992–2088, 2096–2222, 2261–2280.
+- [DJR] partial. Dimitrov, Januszewski and Raghuram,
+  [[https://arxiv.org/abs/1802.10064v4][L-functions of GL2n, p-adic properties and non-vanishing of twists]],
+  key arXiv:1802.10064, v4,
+  d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5.
+  Openings of §§2.2.1, 2.2.5, Proposition 3.3,
+  Theorem 4.1, Proposition 4.3, (57)–(58), (72) and
+  end of its proof, (75)–(76). Lines 749–768, 933–950,
+  1818–1833, 2225–2248, 2260–2300, 2360–2415,
+  2905–2923, 3007–3040, 3070–3108.
+- [GR] partial. Harald Grobner and A. Raghuram,
+  [[https://arxiv.org/abs/1106.4249v5][On the arithmetic of Shalika models and the critical values of L-functions for GL2n]],
+  key arXiv:1106.4249, v5,
+  de146d4ca9da36efb7c930a7313b3c39eee5976e3eadb8d80292f17a80ae558d.
+  Properness statement, §6.5 sign choice, Theorem 6.6.2 and
+  opening of Theorem 6.7.1. Lines 2132–2142, 2552–2563,
+  2670–2711, 2778–2800.
+- [KN] partial. Daniel Kriz and Asbjørn Christian Nordentoft,
+  [[https://arxiv.org/abs/2310.20678v3][Horizontal p-adic L-functions]],
+  key arXiv:2310.20678, v3,
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf.
+  Abstract opening, Theorem 1.2, Corollary 3.6 including
+  (3.20) and proof opening. Lines 1–8, 197–211, 2808–2859.
+- [CFL] partial. Li Cai, Yangyu Fan and Shilin Lai,
+  [[https://arxiv.org/abs/2410.18392v2][Euler systems and relative Satake isomorphism]],
+  key arXiv:2410.18392, v2,
+  e42154d7da064f21f2909c97fc00cee27539c1a1abbdc79c1031615b0af08102.
+  Theorem 1.1, part of Remark 1.2, Theorem 1.3 and local
+  splitting cases. Lines 89–111 and 163–183.
+- [BDGJW] partial. Daniel Barrera Salazar, Mladen Dimitrov,
+  Andrew Graham, Andrei Jorza and Chris Williams,
+  [[https://arxiv.org/abs/2211.08126v3][On the GL(2n) eigenvariety, branching laws, Shalika families and p-adic L-functions]],
+  key arXiv:2211.08126, v3,
+  8bd2ffc42e03a2a8a85c785fc311acc1dd348862cf896dc4502f78f9ee3a71a3.
+  Introduction discussion of tame level one and the bad-place
+  test vector versus new level, lines 433–450.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27ac2-1bc0-77ac-95a1-908c68063933
+:ADDED: [2026-12-15 Tue 10:31]
+:END:
+
+Web search on 2026-12-15, medium result length. Each line
+records [URL blocks returned / leading blocks inspected].
+Split on runs of at least 30 hyphens and retain blocks
+containing https://. Inspect the first line, truncated to
+160 characters, of the first five such blocks or all if
+fewer. Keep duplicates. Headers can include snippets rather
+than the title. The discriminator was a split linear-period
+test or norm relation, Shalika modular-symbol comparison or
+horizontal distribution directly comparable to [T] or [Y].
+This was a targeted search for positive comparisons. The
+cache and the explicit keys in [T] and [Y] were additional
+retrieval paths. Only individually recorded sources were
+used for conclusions. Rows 15, 18 and 22 returned explicit
+empty-result messages.
+
+1. [16/5] "Shalika" "tame norm relations" GL2n Friedberg Jacquet Euler systems
+2. [18/5] GL2n "horizontal" Shalika distributions Mazur Tate elements twists interpolation arithmetic cycles Euler factors
+3. [30/5] spherical varieties tame norm relations Friedberg Jacquet GLn GLn GL2n multiplicity free Euler systems
+4. [7/5] site:arxiv.org "Anticyclotomic Euler systems for unitary groups" Graham Shah
+5. [1/1] site:arxiv.org "Euler systems and relative Satake isomorphism" GL2n
+6. [8/5] site:arxiv.org "Shalika" "tame" modular symbols tame Euler systems horizontal p-adic L-functions GL2n
+7. [18/5] "horizontal" "Friedberg-Jacquet" p-adic measures higher rank central special values tame twists arxiv
+8. [17/5] "horizontal Euler systems" p-adic L-functions horizontal norm relations GL(2n) anticyclotomic
+9. [17/5] "Anticyclotomic Euler systems for unitary groups" improvements Shah Graham tame norm relations local test vectors GL(n) split primes
+10. [27/5] Dimitrov Januszewski Raghuram erratum GL2n p-adic L-functions Shalika periods gap nonvanishing archimedean Friedberg Jacquet
+11. [10/5] site:arxiv.org archimedean Friedberg Jacquet periods nonvanishing Sun Jiang Chen standard L-function GL2n trivial coefficients
+12. [9/5] site:arxiv.org linear periods GL2n modular symbols Shalika Borel Serre compact support cycles critical values cohomology orientation
+13. [6/5] site:arxiv.org "Sun" "gap" cohomological test vectors Shalika archimedean nonvanishing 2025
+14. [9/5] site:arxiv.org "horizontal p-adic L-functions" automorphic twists modular symbols Kriz Nordentoft
+15. [0/0] site:arxiv.org "Friedberg-Jacquet" "tame norm" GL2n Shalika local zeta integrals translate interpolation
+16. [6/5] site:arxiv.org "Euler systems" "Shalika" tame norm relations spherical varieties GL2n linear models Graham Shah
+17. [6/5] site:arxiv.org "horizontal" "Shalika" L-values characters p-adic GL(2n) periods tame non-vanishing
+18. [0/0] site:arxiv.org "p-adic" "Friedberg-Jacquet" "horizontal" anticyclotomic Euler systems unitary periods split primes norm relations
+19. [12/5] "Mazur–Tate elements" "GL(2n)" L-values higher rank Shalika interpolation distributions
+20. [14/5] "Graham" "Shah" "horizontal" tame L-functions nonvanishing GL2n Euler systems periods
+21. [1/1] site:arxiv.org "Shalika" "tame norm relations" modular symbols p-adic L-functions nonvanishing twists automorphic periods unitary groups 2026
+22. [0/0] site:arxiv.org "linear period" "tame" GL2n(n) Euler factor test vector translate spherical Shalika congruence formula
+23. [6/5] site:arxiv.org "Friedberg-Jacquet" p-adic L-functions tame interpolation anti-cyclotomic linear periods Shalika class norm relation
+24. [10/5] site:arxiv.org GL(2n) "Euler systems" spherical varieties Hecke polynomials tame norm relation integral Shah split primes
+
+All selected texts were accessible. Coverage excludes citation
+graphs, MathSciNet, zbMATH, Google Scholar, later editions,
+and results below the screen cutoff. The symmetric-power
+automorphy and image inputs, the original seed and the exact
+breadth of any prior nonvanishing theorem were outside this
+method check. This record changes no manuscript or ledger
+verdict.
