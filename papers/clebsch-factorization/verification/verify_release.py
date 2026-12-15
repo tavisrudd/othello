@@ -16,6 +16,7 @@ from pathlib import Path, PurePosixPath
 EXPECTED_SCHEMA = "clebsch-factorization-trust-manifest-v1"
 EXPECTED_IDENTITY = "verification/statement_identity.json"
 FINGERPRINT = "verification/evidence_fingerprint.json"
+FINGERPRINT_SCHEMA = "clebsch-factorization-evidence-fingerprint-v3"
 ALLOWED_MODES = {"conceptual", "classical-input", "certificate", "lean"}
 EXTERNAL_FORMAL_EVIDENCE = {
     "arithmetic-gluing",
@@ -462,73 +463,6 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def normalized_manuscript_sha256(path: Path) -> str:
-    text = path.read_text(encoding="utf-8")
-    pattern = re.compile(
-        r"(Its SHA-256 digest is\s*\\begin\{center\}\s*"
-        r"\\small\\texttt\{)[0-9a-f]{38}"
-        r"(\}\\\\\[-2pt\]\s*\\texttt\{)[0-9a-f]{26}(\})"
-    )
-    normalized, replacements = pattern.subn(
-        r"\g<1>" + "0" * 38 + r"\g<2>" + "0" * 26 + r"\g<3>",
-        text,
-    )
-    if replacements != 1:
-        raise ValueError("expected one displayed evidence-fingerprint digest")
-    return sha256_bytes(normalized.encode("utf-8"))
-
-
-def normalized_identity_sha256(path: Path) -> str:
-    identity = json.loads(path.read_text(encoding="utf-8"))
-    identity["source_sha256"] = "<normalized-manuscript>"
-    return sha256_bytes(
-        (json.dumps(identity, sort_keys=True, separators=(",", ":")) + "\n").encode()
-    )
-
-
-def displayed_fingerprint_sha256(path: Path) -> str:
-    text = path.read_text(encoding="utf-8")
-    pattern = re.compile(
-        r"Its SHA-256 digest is\s*\\begin\{center\}\s*"
-        r"\\small\\texttt\{([0-9a-f]{38})\}\\\\\[-2pt\]\s*"
-        r"\\texttt\{([0-9a-f]{26})\}"
-    )
-    matches = pattern.findall(text)
-    if len(matches) != 1:
-        raise ValueError("expected one displayed evidence-fingerprint digest")
-    return "".join(matches[0])
-
-
-def check_displayed_fingerprint_sha256(paper_root: Path) -> None:
-    expected = sha256(paper_root / FINGERPRINT)
-    actual = displayed_fingerprint_sha256(
-        paper_root / "clebsch_factorization.tex"
-    )
-    if actual != expected:
-        raise ValueError("displayed evidence-fingerprint digest is stale")
-    print("displayed evidence-fingerprint digest: CHECK OK")
-
-
-def update_displayed_fingerprint_sha256(paper_root: Path) -> None:
-    source = paper_root / "clebsch_factorization.tex"
-    digest = sha256(paper_root / FINGERPRINT)
-    pattern = re.compile(
-        r"(Its SHA-256 digest is\s*\\begin\{center\}\s*"
-        r"\\small\\texttt\{)[0-9a-f]{38}"
-        r"(\}\\\\\[-2pt\]\s*\\texttt\{)[0-9a-f]{26}(\})"
-    )
-    updated, replacements = pattern.subn(
-        lambda match: (
-            match.group(1) + digest[:38] + match.group(2)
-            + digest[38:] + match.group(3)
-        ),
-        source.read_text(encoding="utf-8"),
-    )
-    if replacements != 1:
-        raise ValueError("expected one displayed evidence-fingerprint digest")
-    source.write_text(updated, encoding="utf-8")
-
-
 def lean_import_closure(repo_root: Path, entry: Path) -> dict[str, str]:
     lean_root = repo_root / "lean"
     pending = [entry]
@@ -652,6 +586,30 @@ def metadata_success_line(statement_count: int, evidence_count: int) -> str:
     )
 
 
+def review_source_hashes(paper_root: Path) -> dict[str, str]:
+    """Hash the complete files shared by both verification modes."""
+    return {
+        "manuscript": sha256(paper_root / "clebsch_factorization.tex"),
+        "statement_identity": sha256(paper_root / "verification" / "statement_identity.json"),
+        "statement_extractor": sha256(
+            paper_root / "verification" / "extract_statement_identity.py"
+        ),
+        "release_boundary_checker": sha256(
+            paper_root / "verification" / "check_release_boundary.py"
+        ),
+        "manuscript_checker": sha256(
+            paper_root / "verification" / "check_manuscript_build.py"
+        ),
+        "paper_flake_nix": sha256(paper_root / "flake.nix"),
+        "paper_flake_lock": sha256(paper_root / "flake.lock"),
+        "paper_readme": sha256(paper_root / "README.md"),
+        "verification_readme": sha256(paper_root / "verification" / "README.md"),
+        "evidence_manifest_tool": sha256(
+            paper_root / "verification" / "evidence" / "manifest.py"
+        ),
+    }
+
+
 def build_fingerprint(
     repo_root: Path,
     paper_root: Path,
@@ -697,7 +655,7 @@ def build_fingerprint(
     }
     check_lean_source_policy(combined_closure, repo_root)
     return {
-        "schema": "clebsch-factorization-evidence-fingerprint-v2",
+        "schema": FINGERPRINT_SCHEMA,
         "python": platform.python_version(),
         "lean_toolchain": environment_paths["lean_toolchain"]
         .read_text(encoding="utf-8")
@@ -717,30 +675,7 @@ def build_fingerprint(
         ),
         "runner_sha256": sha256(Path(__file__).resolve()),
         "review_sources_sha256": {
-            "normalized_manuscript": normalized_manuscript_sha256(
-                paper_root / "clebsch_factorization.tex"
-            ),
-            "normalized_statement_identity": normalized_identity_sha256(
-                paper_root / "verification" / "statement_identity.json"
-            ),
-            "statement_extractor": sha256(
-                paper_root / "verification" / "extract_statement_identity.py"
-            ),
-            "release_boundary_checker": sha256(
-                paper_root / "verification" / "check_release_boundary.py"
-            ),
-            "manuscript_checker": sha256(
-                paper_root / "verification" / "check_manuscript_build.py"
-            ),
-            "paper_flake_nix": sha256(paper_root / "flake.nix"),
-            "paper_flake_lock": sha256(paper_root / "flake.lock"),
-            "paper_readme": sha256(paper_root / "README.md"),
-            "verification_readme": sha256(
-                paper_root / "verification" / "README.md"
-            ),
-            "evidence_manifest_tool": sha256(
-                paper_root / "verification" / "evidence" / "manifest.py"
-            ),
+            **review_source_hashes(paper_root),
             "lean_gates": {
                 path.name: sha256(path) for path in gate_paths
             },
@@ -767,30 +702,9 @@ def check_standalone_fingerprint(
     paper_root: Path,
     manifest: dict[str, object],
 ) -> None:
-    expected_review_sources = {
-        "normalized_manuscript": normalized_manuscript_sha256(
-            paper_root / "clebsch_factorization.tex"
-        ),
-        "normalized_statement_identity": normalized_identity_sha256(
-            paper_root / "verification" / "statement_identity.json"
-        ),
-        "statement_extractor": sha256(
-            paper_root / "verification" / "extract_statement_identity.py"
-        ),
-        "release_boundary_checker": sha256(
-            paper_root / "verification" / "check_release_boundary.py"
-        ),
-        "manuscript_checker": sha256(
-            paper_root / "verification" / "check_manuscript_build.py"
-        ),
-        "paper_flake_nix": sha256(paper_root / "flake.nix"),
-        "paper_flake_lock": sha256(paper_root / "flake.lock"),
-        "paper_readme": sha256(paper_root / "README.md"),
-        "verification_readme": sha256(paper_root / "verification" / "README.md"),
-        "evidence_manifest_tool": sha256(
-            paper_root / "verification" / "evidence" / "manifest.py"
-        ),
-    }
+    if fingerprint.get("schema") != FINGERPRINT_SCHEMA:
+        raise ValueError("unexpected evidence fingerprint schema")
+    expected_review_sources = review_source_hashes(paper_root)
     recorded_sources = fingerprint.get("review_sources_sha256", {})
     for name, expected in expected_review_sources.items():
         if recorded_sources.get(name) != expected:
@@ -872,17 +786,6 @@ def main() -> int:
         if args.update_fingerprint:
             fingerprint_path.write_text(fingerprint_rendered, encoding="utf-8")
             print(f"wrote {fingerprint_path}")
-            update_displayed_fingerprint_sha256(paper_root)
-            run(
-                [
-                    "python3",
-                    str(
-                        paper_root / "verification"
-                        / "extract_statement_identity.py"
-                    ),
-                ],
-                paper_root,
-            )
         elif (
             not fingerprint_path.exists()
             or fingerprint_path.read_text(encoding="utf-8") != fingerprint_rendered
@@ -893,7 +796,6 @@ def main() -> int:
             raise ValueError("cannot refresh the formal fingerprint without its Lean companion")
         fingerprint = json.loads(fingerprint_path.read_text(encoding="utf-8"))
         check_standalone_fingerprint(fingerprint, paper_root, manifest)
-    check_displayed_fingerprint_sha256(paper_root)
     if formal_available:
         run(
             [

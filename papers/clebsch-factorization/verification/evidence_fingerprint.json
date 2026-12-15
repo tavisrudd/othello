@@ -1,5 +1,5 @@
 {
-  "schema": "clebsch-factorization-evidence-fingerprint-v2",
+  "schema": "clebsch-factorization-evidence-fingerprint-v3",
   "python": "3.14.6",
   "lean_toolchain": "leanprover/lean4:v4.32.0-rc1",
   "mathlib_revision": "571b8a8e54219b4d393f75f4b8653fac08197fcc",
@@ -9,17 +9,17 @@
     "nix_lock": "d09429301f88f348b7cbe8de2356bf024efa15063585c21c558afb515c3e77f5"
   },
   "trust_manifest_sha256": "62cc17ce3810db416532c5520026f2109e608c5839383e05a57478c672400955",
-  "runner_sha256": "ea5e28887c323ac9872df30df9cdb077c8a04290f183a1e07b1e9567089e1fe2",
+  "runner_sha256": "b7cec64bdfdc4cd659f21ad0023981ec81bae61f19354a1dd72c64a8ea46dac1",
   "review_sources_sha256": {
-    "normalized_manuscript": "a47f3fdca42182d66797f04356b9aa986e67951353aa5bf7087a2e7c643b62d8",
-    "normalized_statement_identity": "cf40961a484c99509a3f08f3f5d99615f7a082b0ea4e958426ebd364409d3b41",
+    "manuscript": "8c941df60c6023f86672751d59ea19e2fcee03bc9af6e908f691858e774aafbd",
+    "statement_identity": "9497f27cac10f2c0419de653b6e55c99e51fada95c879fc2191fa344ba8f8db6",
     "statement_extractor": "902ba1d31789d308d74b9e97252004ec55a8de79e5d8432773d4ccf64756d5db",
-    "release_boundary_checker": "17074251080caf9246bb8ea374d197fd1a899792b384fcecfe108a8bef4b7ce2",
+    "release_boundary_checker": "b98529574a5b526363dd454a9da49a9a92312bed5ce3685a7058edf63cc3593a",
     "manuscript_checker": "f8e9beb7ad5653f5354027d210b09ab64709f5aed3a62c7448aa92cf6fe2adcd",
     "paper_flake_nix": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
     "paper_flake_lock": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
-    "paper_readme": "232f6ce9f4a554ea2abf4edce00629500a3098b9380c851c1247ed9ab76991b7",
-    "verification_readme": "5a51cf754c41a910afd4ca6870ec6b00ed3c6ffea58aca2fc39274616d8338ef",
+    "paper_readme": "5ac743f98211f97fe192b6d596f62664c97eba17f84a35ee8cf1717eaae75070",
+    "verification_readme": "dea9df104e624cd69d53ae0d35e3ecefc06fbda54474bcf5f2180df69b921bbb",
     "evidence_manifest_tool": "1ac363dbb652fe7a605fb41e7333318fff5133a35ef7efe41dd2eeb93a528ca5",
     "lean_gates": {
       "ClebschArithmeticGluing.lean": "0af02636b81d5003028764dc87ac58f125823329bcbb80f2257c4a03d619a9ca",

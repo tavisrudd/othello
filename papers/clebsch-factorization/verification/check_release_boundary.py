@@ -115,6 +115,9 @@ def main() -> int:
             "manuscript checker",
             paper_root / "verification" / "check_manuscript_build.py",
         ),
+        ("manuscript", paper_root / "clebsch_factorization.tex"),
+        ("statement identity", paper_root / "verification" / "statement_identity.json"),
+        ("paper README", paper_root / "README.md"),
         ("paper flake.nix", paper_root / "flake.nix"),
         ("paper flake.lock", paper_root / "flake.lock"),
     ):
@@ -195,27 +198,12 @@ def main() -> int:
             "Lean metaprogram proof generation was accepted",
         )
 
-    with tempfile.TemporaryDirectory() as scratch:
-        root = Path(scratch)
-        (root / "verification").mkdir()
-        (root / release.FINGERPRINT).write_bytes(
-            (paper_root / release.FINGERPRINT).read_bytes()
-        )
-        manuscript = (paper_root / "clebsch_factorization.tex").read_text(
-            encoding="utf-8"
-        )
-        digest = release.displayed_fingerprint_sha256(
-            paper_root / "clebsch_factorization.tex"
-        )
-        replacement = "0" if digest[0] != "0" else "1"
-        (root / "clebsch_factorization.tex").write_text(
-            manuscript.replace(digest[:8], replacement + digest[1:8], 1),
-            encoding="utf-8",
-        )
-        expect_rejection(
-            lambda: release.check_displayed_fingerprint_sha256(root),
-            "stale displayed fingerprint digest was accepted",
-        )
+    sources = baseline["review_sources_sha256"]
+    for key, path in (
+        ("manuscript", paper_root / "clebsch_factorization.tex"),
+        ("statement_identity", paper_root / "verification" / "statement_identity.json"),
+    ):
+        require(sources[key] == release.sha256(path), f"incomplete hash for {key}")
 
     print("clebsch release-boundary adversarial checks: CHECK OK")
     return 0

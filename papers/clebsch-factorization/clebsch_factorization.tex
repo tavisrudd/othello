@@ -3461,34 +3461,18 @@ structural, arithmetic-gluing, Hilbert-symmetry, and
 hyperplane-square Lean gates, and rebuilds this manuscript with the pinned
 manuscript Nix environment and build checker.
 
-The reproducible review source is pinned by
+The file
 \begin{center}
-\small\path{verification/evidence_fingerprint.json}.
+\small\path{verification/evidence_fingerprint.json}
 \end{center}
-Its SHA-256 digest is
-\begin{center}
-\small\texttt{a59dfb7e3580a79612f9e55940b50e29e46dbc}\\[-2pt]
-\texttt{6baea6d5edd313cae27fda79b1}.
-\end{center}
-That fingerprint fixes a normalized manuscript, statement contents,
-extractor, paper Nix inputs, manuscript checker, adversarial boundary checker,
-verification documentation, the admitted evidence manifests, command vectors,
-Lean gates and their full project-owned import closure, runner, trust manifest, and
-environment: Python 3.13.12, Lean
-4.32.0-rc1, and Mathlib revision
-\begin{center}
-\small\path{571b8a8e54219b4d393f75f4b8653fac08197fcc}.
-\end{center}
+records the hashes of the manuscript source, statement identity,
+verification scripts, documentation, and evidence manifests. It also
+records the replay commands, the Lean gates and their project-local
+imports, and the versions of Python, Lean, and Mathlib used for verification.
 A successful replay ends with
 \begin{center}
 \texttt{clebsch factorization release: CHECK OK}.
 \end{center}
-The normalization replaces only the displayed fingerprint digest and
-the statement identity's derived full-source hash, avoiding a circular
-self-hash.  This is an explicit review-source allowlist, not a claim to
-hash every file in the repository or every transitive tool dependency.
-The fingerprint identifies the source closure; it is not an immutable
-public locator.
 
 The structural gate
 \begin{center}

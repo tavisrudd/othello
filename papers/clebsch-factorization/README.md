@@ -73,11 +73,11 @@ Conic restriction, matching trades and the cubic that orients their sheets. Read
 - `verification/statement_identity.json`: exact identity of every
   theorem-like statement.
 - `verification/trust_manifest.json`: proof-mode and evidence mapping.
-- `verification/evidence_fingerprint.json`: normalized review-source and
-  environment fingerprint.
+- `verification/evidence_fingerprint.json`: source hashes and verification
+  environment.
 - `verification/verify_release.py`: aggregate local verification entry point.
 - `verification/check_release_boundary.py`: adversarial checks for the pinned
-  source, terminal, and displayed-digest boundary.
+  source files, Lean imports, and theorem declarations.
 
 ## Verification
 

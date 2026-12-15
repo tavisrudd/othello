@@ -33,8 +33,8 @@ Faber's tame subgroup theorem. Those human and classical inputs are proved
 or cited in the manuscript's specialist appendix and are not marked as Lean
 proofs in the trust manifest.
 
-`evidence_fingerprint.json` pins the normalized manuscript and statement
-identity, statement extractor, paper README, Nix inputs, manuscript checker,
+`evidence_fingerprint.json` pins the complete manuscript source and statement
+identity file, statement extractor, paper README, Nix inputs, manuscript checker,
 adversarial boundary checker, this documentation, the guarded-Lean launcher,
 and the complete project-owned Lean import closure,
 the admitted checksum manifests, exact command vectors, verification runner, trust
@@ -42,20 +42,20 @@ manifest, Python version, Lean toolchain, Mathlib revision, Nix lock, and
 expected success lines. The expected metadata line is derived from the
 statement and evidence counts the runner observes, and the runner rejects a
 fingerprint whose recorded line disagrees with them, so a stale count cannot
-survive a metadata-only check. The manuscript normalization replaces only its
-displayed fingerprint digest; the identity normalization replaces only its
-derived full-source hash. This is the explicit review-source allowlist, not a
-hash of the entire repository or every transitive dependency. Refresh it only
-after an intentional verification-surface change:
+survive a metadata-only check. The fingerprint covers the listed inputs. Refresh it only
+after an intentional change to those inputs. If the manuscript changed,
+first run `python3 verification/extract_statement_identity.py` to update
+the statement record. Then run the following from the paper directory
+with the Lean companion available.
 
 ```text
 python3 verification/verify_release.py \
   --update-fingerprint --metadata-only
 ```
 
-That update also rewrites the displayed fingerprint digest in the manuscript
-and refreshes the derived statement-identity source hash. A following ordinary
-metadata run must pass before the refreshed files are accepted.
+This command writes only `verification/evidence_fingerprint.json`.
+Run `python3 verification/verify_release.py --metadata-only` again to
+check it. A README edit leaves the manuscript and PDF unchanged.
 
 From the repository root, run:
 
