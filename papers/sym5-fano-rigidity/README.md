@@ -1,5 +1,7 @@
 # Two Fano Classes Generate the Generic Symmetric Fifth-Power Cohomology
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25248139-blue.svg)](https://doi.org/10.5281/zenodo.25248139) · Originally published 2026-12-15 ([10.5281/zenodo.25248140](https://doi.org/10.5281/zenodo.25248140))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](sym5_fano_rigidity.pdf) · [TeX source](sym5_fano_rigidity.tex) · [References](refs.bib)
