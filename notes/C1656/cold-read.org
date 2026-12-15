@@ -454,3 +454,155 @@ used abstract regions and do not depend on the box size.
 ** Recommendation
 
 Accept both passages as written, with the wording change in minor comment 1.
+
+* Fifth read: the counting corollary, the scored recursion and the plane bound in the C1663 audit
+
+** Version judged
+
+| File                   | Commit    | SHA-256 (first 16 hex) |
+|------------------------+-----------+------------------------|
+| notes/C1663/audit.org  | 5b8d65a2b | 9cb41990333eea69       |
+
+Only the sections "Size in the plane", "From size to number" and "With
+scores" were read. The cited papers were not opened, so statements about
+what those papers contain are not judged here.
+
+** Verdicts
+
+| Statement                                         | Verdict                       | Note                                                                 |
+|---------------------------------------------------+-------------------------------+----------------------------------------------------------------------|
+| Strict class closed under merging 2^d blocks      | correct                       |                                                                      |
+| Weak class not closed under merging               | correct                       | Two incomparable cells can merge into a comparable pair.             |
+| Block-diagonal size bound O_d(n^(d-1) t)          | correct                       | For n ≥ t.                                                           |
+| Recursion and stop at n < 2t                      | correct                       | Every merged level has side at least t.                              |
+| Corollary, range k + 1 ≤ R^d                      | correct                       | The range gives t ≤ R, which the stopping cost needs.                |
+| Scored recursion, O(n^d) occupied boxes           | correct                       | The line count is the step the text leaves out. See below.           |
+| Scored recursion, total and changeover            | correct                       | Constants depend only on d.                                          |
+| Case S ≤ R/t by threshold sets                    | correct                       |                                                                      |
+| Yields the order of C1642 Theorem F uniformly     | correct                       | Upper bound here, lower bound from the bands of Theorem F.           |
+| Plane bound: size at most R sqrt(2(k+1))          | correct after a stated repair | True, but the argument as written does not parse. See major comment. |
+
+** Binary corollary, re-derived
+
+- *Merging.* If a merged block has k + 1 occupied blocks smaller in every
+  index, one point from each is smaller in every coordinate than any point
+  of the block, and the points are distinct. So the merged set stays in the
+  strict class with the same k.
+- *Size.* On a diagonal of blocks of side t, every point of a lower block is
+  smaller in every coordinate than every point of the highest occupied
+  block. That gives at most t^d + k points per diagonal and at most
+  d ceil(n/t)^(d-1) diagonals.
+- *Recursion.* A set of side 2n is its merged set plus one of at most
+  2^(2^d) − 1 fillings per occupied block, so the logarithm grows by
+  2^d times the largest merged set. The step is used only while 2n ≥ 2t, so
+  the size bound applies at every merged level. The sum is geometric for
+  d ≥ 2.
+- *Stop.* A side below 2t costs at most (2t)^d bits, which is
+  O_d(R^(d-1) t) because t ≤ R on the stated range.
+- *Sides that are not powers of two.* Pad to the next power of two, which
+  is below 2R, or merge with ceilings. Either changes only constants.
+
+** Scored recursion, re-derived
+
+- *Classes and sides.* m_0 is a power of two in [R/t, 2R/t), so after each
+  joint halving m < 2n/t, and when one class is left the side is R/m_0,
+  which lies in (t/2, t]. m_0 ≤ R, so the side stays integral.
+- *Lines.* Group positions into blocks of side t and keep classes single. A
+  line steps up by one block in every coordinate and down by one class. A
+  line starts where it cannot step back: at the top class, or at a block
+  with a least index. So there are at most
+  ceil(n/t)^d + d m ceil(n/t)^(d-1) lines. With m ≤ 2n/t this is
+  O_d((n/t)^d). This is where the bound on m is used, and the text should
+  say so.
+- *True predecessors.* On a line, every occupied box other than the one with
+  the largest positions has a smaller block index in every coordinate and a
+  higher class. Classes are consecutive score intervals, so it holds a kept
+  cell that is smaller in every coordinate and has a strictly larger score
+  than any cell of the top box. Distinct boxes hold distinct cells, so there
+  are at most k. The top box has at most t^d positions and one class.
+- *Count.* At most 2 t^d occupied boxes per line gives O_d(n^d) per level
+  and O_d(R^d) over all levels, for every d ≥ 1. Each occupied box stores
+  2^(d+1) child bits.
+- *Unequal classes.* Consecutive classes whose sizes differ by at most one
+  keep the order, and adjacent classes merge to consecutive classes. The
+  score inside a class costs at most log2 ceil(S/m_0) bits per cell. Empty
+  classes, when S < m_0, do no harm.
+- *Total.* O_d(R^d) + R^d log(1 + S/m_0). Since m_0 ≥ R/t and t is at most
+  twice (k+1)^(1/d), the second term is within a factor 2 of the target. In
+  this regime S t/R > 1, so the target is at least a constant times R^d and
+  absorbs the first term.
+- *S ≤ R/t.* S threshold sets cost O_d(S R^(d-1) t), and the target is at
+  least a constant times that because its logarithm has argument at most 2.
+- *R not a power of two.* Pad positions to P < 2R and define m_0 from P.
+
+The encoding determines the kept cells and their scores and uses only the
+property that a kept cell has at most k kept predecessors of at least its
+score. So it is a valid replacement for the bucket-recovery argument of
+C1642 Theorem A, in every fixed dimension.
+
+** Major comment: the plane bound
+
+The text says the cited proof reduces to a convex F, counts "pairs
+consisting of a lowest cell of a column and a member at or above it", finds
+Σ b_i(b_i+1)/2 of them with b_i the row counts, and bounds each lowest cell
+by s. Pairs of that description are not counted by row sizes, and the
+convexity reduction is only cited. As written the bound depends on a step
+that is not shown.
+
+It does not need that step. A direct argument, in the orientation where no
+member has more than k members strictly below it:
+
+1. Count pairs (p, q) of members in one row with p at or left of q. Row i
+   contributes b_i(b_i+1)/2.
+2. Charge each pair to the column of q. For a column, let q* be its highest
+   member. The lower members q of the column, and the members left of each q
+   in its row, and the members left of q* in its row, are distinct and all
+   strictly below q*. So the column receives at most k + 1 pairs.
+3. Hence Σ b_i(b_i+1) ≤ 2(k+1)R, so Σ b_i² ≤ 2(k+1)R, and Cauchy-Schwarz
+   over the R rows gives |F| ≤ R sqrt(2(k+1)).
+
+This holds for every k and R with no reduction. For an R_1 by R_2 box the
+same steps give sqrt(2(k+1) R_1 R_2). *Repair:* replace the sketch by these
+three steps, or state plainly that the uniform bound is the auditor's own
+and give them.
+
+** Minor comments
+
+1. Corollary. Say that the size bound is applied at merged levels of side at
+   least t, which the stopping rule guarantees.
+2. Scored recursion. Add the line count and name m ≤ 2n/t as its reason.
+   "O((n/t)^d) lines" is otherwise unexplained and is the heart of the
+   saving over the trivial bound.
+3. Scored recursion. State the padding for R not a power of two and that
+   classes are consecutive intervals with sizes differing by at most one.
+4. The plane bound is sharper than the block-diagonal bound of C1647
+   Theorem 5 by a constant factor and has an explicit constant. It could
+   replace that step in the plane.
+
+** Independent computation
+
+Script: /tmp/claude-1000/s/446225080078/scratchpad/coldread/audit.py. All
+assertions passed.
+
+- *Merging.* Exhaustive on the 4 by 4 grid for k from 0 to 3: the strict
+  class is closed. The weak class is not, already at k = 0 with the cells
+  (0,2) and (1,0). Random sets of side 8 in the plane and sides 6 and 8 in
+  three dimensions: closure at every halving and the block-diagonal size
+  bound at every level of side at least t.
+- *Plane bound.* Exhaustive for R = 2, 3, 4 and every k: the largest member
+  of the weak class is within the bound. On greedy maximal sets with R up to
+  12 and k up to 30, the per-column charge is at most k + 1.
+- *Scored box counts.* Random, falling, rising and sparse score tables with
+  sides 16 and 32 in the plane and 8 in three dimensions, several k and S
+  above R/t with unequal class sizes. At every level: m ≤ 2n/t, the line
+  count is within the stated bound, no line holds more than t^d + k occupied
+  boxes, and the last side lies in (t/2, t]. The largest ratio of occupied
+  boxes to n^d was 1.75.
+
+These checks support the per-level counts. They cannot confirm the order in
+R, k and S, which rests on the proofs.
+
+** Recommendation
+
+Accept the corollary and the scored recursion with the two explanatory
+additions. Replace the plane sketch by the direct three-step argument.

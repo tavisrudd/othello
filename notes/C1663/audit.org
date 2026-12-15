@@ -5,7 +5,7 @@
 One source was read in full (Klazar 2000, six pages). All others were read in part, as
 marked in the register. No priority statement is made. "Not located" refers only to the
 searches recorded here, in [[file:../C1656/prior-work.org][C1656]] and in [[file:../C1642/prior-work.org][C1642]]. MathSciNet was NOT COVERED: the search
-page redirected to an institutional login. Derivations marked "auditor" need a proof read.
+page redirected to an institutional login. The size, count and score derivations passed a [[file:../C1656/cold-read.org][proof read]] after two repairs, applied here.
 
 | Target                                        | Verdict         | Nearest source and what remains                                              |
 |-----------------------------------------------+-----------------+------------------------------------------------------------------------------|
@@ -37,10 +37,13 @@ Gerbner et al., Theorem 1.5(i), p. 3, proof p. 6. For s ≥ 1 let k_s be the lar
 : La([R]^2, ∨_s) = (k_s + c_s/(k_s + 1) + o(1)) R.
 
 With s = k + 1 the leading constant is asymptotic to sqrt(2(k+1)) as k grows. The theorem
-fixes s, with R tending to infinity. Its proof gives a uniform bound (auditor). They reduce to a
-convex F with b_i cells in row i and count pairs consisting of a lowest cell of a column and
-a member at or above it. There are Σ b_i(b_i+1)/2 such pairs, and each lowest cell is in at
-most s of them. Hence Σ b_i² ≤ 2sR, and by Cauchy-Schwarz
+fixes s, with R tending to infinity.
+
+A uniform bound has a direct proof, supplied by the [[file:../C1656/cold-read.org][fifth proof read]]. Let row i contain b_i
+members of F. Count pairs (p,q) of members in one row with p at or left of q. Row i gives
+b_i(b_i+1)/2. Charge each pair to the column of q. All cells p charged to a column are distinct
+and lie at or below its highest member, which has at most k members strictly below it. So a column
+receives at most k + 1 charges, Σ b_i² ≤ 2(k+1)R, and by Cauchy-Schwarz
 
 : |F| ≤ R sqrt(2(k+1)) for all k and R.
 
@@ -103,8 +106,8 @@ kinds of side alike. Blocks of a different shape repair it.
 Upper bound for S > R/t, with t = ceil((k+1)^(1/d)) and R a power of two. Split the scores into m_0 equal classes,
 m_0 the least power of two at least R/t. Merge positions and classes by two together until one class is left.
 At position side n there are m ≤ 2n/t classes. Use blocks of t^d positions and *one* class, and
-follow lines on which the position block rises by one in every coordinate and the class falls by one. There are O((n/t)^d)
-lines. The block on a line with the largest positions has at most t^d occupied boxes. Every other occupied
+follow lines on which the position block rises by one in every coordinate and the class falls by one. There are at most
+ceil(n/t)^d + d m ceil(n/t)^(d-1) lines, which is O((n/t)^d) because m ≤ 2n/t. The block on a line with the largest positions has at most t^d occupied boxes. Every other occupied
 box on that line holds a point smaller in every position and strictly larger in score, so there are at most k.
 Hence O(n^d) boxes are occupied, not the trivial O(n^d m). Each box has 2^(d+1) children, so all
 halvings cost O(R^d) bits in total. At the last step n is of order t and a bitmap costs

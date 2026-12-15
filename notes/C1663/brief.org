@@ -85,7 +85,7 @@ enumerative combinatorics, so the two results now share neither proofs nor reade
    blocks rise and the class falls. A line holds at most t^d + k occupied boxes,
    t = ceil((k+1)^(1/d)), because lower boxes hold predecessors. So O(n^d) boxes are occupied at side n.
 5. Each halving then costs O(n^d) bits and the costs sum geometrically. Scores inside a class are
-   stored directly. This one recursion replaces the quadtree and the buckets. It needs its proof read.
+   stored directly. This one recursion replaces the quadtree and the buckets. Its proof read passed.
 
 Opening example: the plane with binary data and k = 1, drawn on a small grid, with two
 sources that agree now and separate after one deletion.
@@ -139,7 +139,7 @@ the linear rewrite. The list theorem is for two resources and scores 0 and 1.
 :END:
 All proofs are by hand and were re-derived by one fresh-context reader. This
 includes the equivalent top-score table in every dimension d ≥ 2 and the shortened
-hardness proof.
+hardness proof, the halving recursion with scores, and the plane bound R sqrt(2(k+1)).
 Finite controls cover small cases only and never the asymptotic orders. There is no Lean
 development. A paper that cites the controls must follow the reproducibility rules.
 
@@ -158,4 +158,4 @@ were screened by keyword only.
 2. Discrete mathematics readers first, with the count as main theorem?
 3. Is a short note with one clean theorem enough, or should it wait for a sharper result? The natural
    target is the leading constant of the binary plane count for fixed k.
-4. Approval to draft Note 1 once the new recursion passes its proof read.
+4. Approval to draft Note 1. The new recursion has passed its proof read.
