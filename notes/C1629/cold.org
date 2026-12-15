@@ -1,0 +1,174 @@
+#+title: Independent cold referee report · f69191e021
+#+date: 2026-12-14
+
+Astra — Independent cold referee report
+
+Manuscript: /Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points/
+Revision: =f69191e0214742dbe657bcffaf7435cd09e3696e=
+Recommendation: *Minor revision*
+
+1. Source and coverage
+
+I read the three supplied review prompts, =version=, =README.md=, and the complete manuscript sources under =papers/paired-division-fields/=, including the disclosure and bibliography. I also inspected the 19-page PDF through layout-preserving text extraction. My assessment of typography is consequently limited.
+
+I used no external literature, previous assessments, charter or supplementary evidence. The venue is unspecified. I independently checked the arguments and performed a small binary linear-algebra calculation for the first-layer ranks. The manuscript requires no computational certificate.
+
+2. Cold identity, summary and contribution
+
+The opening question is unusually well defined. How much information about one hyperelliptic division tower can be recovered from other towers obtained by deleting pairs of branch points?
+
+The distinction between intersection with individual towers and intersection with their compositum appears immediately in §1. The principal result, Theorem 1.1 on p. 2, determines the least simultaneous congruence exponent as \(n+1\), and computes the final relative elementary abelian extension, of rank
+\[
+n-1+\mathbf1_{n=4}.
+\]
+
+Two substantial companion results explain different aspects of this phenomenon. Theorem 1.2 gives the sharp support cutoff \(m+1\) at exponent \(m\). Theorem 1.3 describes every common field of distinct towers by radicals and a parity rule on the ratios. Theorem 5.2 subsequently computes the degree contributed at the cutoff.
+
+The decisive idea is visible in the paragraph following Theorem 1.1. A relation on compact homology may cease to be a relation when additional branch points are retained. The uncapped homology of the branched double cover retains precisely the boundary information needed to control this phenomenon. The necessity argument must recover restrictions even when these boundary contributions interact.
+
+I infer an intended readership in arithmetic geometry, particularly specialists in division fields, geometric monodromy and integral symplectic representations. The braid-group arguments and binary combinatorics should also interest adjacent specialists.
+
+The scope is clear from §1.1. These are geometric function fields over \(\mathbf C\), with independent scales and prescribed nondegenerate ratios. Repeated colours are allowed. The results do not establish corresponding assertions after arithmetic specialization.
+
+3. Significance and scope
+
+The strongest contribution is the combination of an exact simultaneous congruence threshold with a calculation of its final defect. Pairwise independence alone loses information of unbounded depth in this family. The exceptional fourth mark makes the result particularly compelling, since it requires an explanation beyond a general support count.
+
+The radical calculation has independent mathematical value. The example of two degree-eight fields meeting in degree four demonstrates why even knowing the common branch locus and the degrees need not identify the common field.
+
+The paper also distinguishes a finite determination theorem from an explicit description of every intermediate field. The final paragraph on p. 18 states the outstanding limitation appropriately.
+
+I make no novelty judgment. The comparisons with Garnek and Yelton are restrained in their stated purpose. I could assess their role in the argument, but not their bibliographic accuracy or priority from the supplied material.
+
+4. Correctness and evidence
+
+I found no counterexample or unsupported essential implication after working through the proofs. The following are the principal checks underlying that conclusion.
+
+- *Geometric transport and isolation, §§2–3.* The finite étale basis-cover argument supports the passage from analytic monodromy to the joint division fields. The even-subspace model has the correct radical and compact dimension. The collision multiplicities agree with the restrictions on the ratios. In Lemma 2.1 the two stars supply the requisite squares and most mixed tensors. The additional edge \(C_{ij}\) supplies the missing mixed tensors, including the case \(i=j\). The nested-support cancellation in Proposition 2.2 is essential and works. The resulting maximal elementary abelian quotient justifies the further assertion about \(C\cap L_D\).
+
+- *Radicals, Lemma 3.1 and Theorem 1.3.* I checked the symmetric-matrix calculation before quotienting, the row-sum condition, and the projection of the parity constraint. An outside colour of odd multiplicity indeed removes the constraint on the retained variables. The free label map has rank \(h+t\), including when \(h=2\). The cases \(h=0,1\), the distinctness of the quadratic extensions and their realizability all follow. The worked examples agree with the formulas.
+
+- *Rational product, §4.* Pairwise surjectivity together with simplicity of the characteristic-zero symplectic Lie algebras gives the stated product. The geometric homomorphism argument uses the usual finite-cover and connected-monodromy passage appropriately. I checked the numerical comparison \(4370<6399\).
+
+- *Interpolation and sharpness, §5.* The two anchors eliminate the compact boundary ambiguity. When three fixed marks are distinct all four tested entries are off diagonal, providing the indispensable extra factor of two. Boolean inversion then gives the claimed bound. I checked separately the two-mark construction, the cancellation of the unavailable triangle at three marks, and the longer alternating paths in Lemma 5.1. Their boundary tensor survives precisely where the sharpness argument needs it.
+
+- *Cutoff ranks, Theorem 5.2.* The triple tests remove the variable sign contribution to the diagonal entries. The ensuing two-mark tests force an alternating tensor annihilating the pair span. The boundary injection and Boolean inversion give the stated cocycle condition. The shift in the kernel of \(D_r^\bullet\to C_r^\bullet\) yields the asserted cohomology recurrence, and the constructed words supply all degree-two coboundaries. The final parity correction agrees with the parity of cuts. Independently, I computed the joint first-layer rank increments for \(n=3,\ldots,7\), both with one colour and with all colours distinct. They were \(4,9,16,25,36\) in both cases. This checks a limited part of the theorem only.
+
+- *Sufficiency, §6.* I checked the two-digit bracket formula (3), including the inverse correction, and the connected graph used to span \(x^\perp\). The functional argument in §6.2 is the most delicate part of sufficiency. An uncapped binary relation makes the product eligible at the next depth on every superset. This validates the definition of \(L\). The correction defining \(R\) is independent of the integral lifts, and the three incompatible bits indeed exclude \(\epsilon=1\), already for four marks. The small-support argument and increasing-support correction establish Proposition 6.1.
+
+- *Necessity, §§7.1–7.2.* I tried particularly to invalidate the removal of exponent parities, collection by support, and the contribution from products of smaller supports. The complementary twists cancel on each compact quotient. The free-group collection argument gives compatible expressions at the required finite precision. In Lemma 7.1 the gain from disjoint supports uses even cross pairings. The zero within-mark blocks supply the additional vanishing needed in (8). At total depth \(n-1\), the integral isotropic lifts and the even cross corrections really do supply two further digits. At depth \(n\), one extra overlap or one two-mark factor exhausts the possibilities. The common bit for three marks is killed by the compact relation among the three pair vectors.
+
+- *The fourth mark, §7.3.* The directed connector cycle supplies the required bilinear refinement, including its value on complementary edges. The weight-two divisibility follows from \(k\) even and \(B(x,y)\) odd. The weight-three calculation agrees with (7). For the remaining products I checked the trace identity and the quadratic determinant coefficient comparison. The subset sums of the restricted operators have rank at most one and square zero. Their individual second coefficients disappear under the four-mark difference. This establishes the additional obstruction.
+
+- *Attainment and Galois conclusion, §8.* The path half-values give the stated quadratic polynomial, with the three-mark linear terms cancelling. For five or more marks the six-path relation cancels the leading tensor and diagonal while giving contraction one. The argument works at the lower endpoint \(n=5\), where the penultimate path has exactly three leaves. The resulting dimensions and the fixed-field quotient give both minimality and the relative degree in Theorem 1.1.
+
+The ordinary background results on covering comparison, braid fibrations, Kummer theory, algebraic groups and spreading out are imported mathematical inputs. I checked their applicability locally. I did not independently verify the cited publications or the author's disclosure. No additional conditional hypothesis or essential computational dependency emerged.
+
+5. Mathematical findings
+
+Major comments
+
+No blocking or substantive mathematical finding. The proof of necessity deserves particular weight in the editorial decision. It addresses the plausible failure of an argument based solely on additive leading terms.
+
+Minor comments
+
+M1 — Uncapped tensors versus operators.
+=support.tex:82–104=, =deep.tex:38–44,69–78=, =obstruction.tex:42–51=.
+
+The initial definition of a layer is in terms of actions. Before capping, the map from tensors to operators is not injective. For example, a tensor with second factor \(b_S\) acts as zero on \(D_S\). The paper subsequently uses actual tensor relations, which carry stronger information.
+
+The constructions do provide the required representatives, and §7 explicitly addresses tensor divisibility. The earlier presentation nevertheless permits an incorrect inference concerning unique recovery of a tensor from its action.
+
+Smallest repair: at the first uncapped path calculation in §5.3, specify that the displayed layers are tensor representatives obtained by expanding the transvection words, with their images giving the actions. Refer forward to the multiplication convention in §7.1. No additional lemma appears necessary.
+
+M2 — Base field of the last characters.
+=main.tex:31–33= and the corresponding README abstract.
+
+“Independent quadratic characters” can suggest characters over \(K\), especially beside the radical theorem. Proposition 2.2 makes that reading problematic since every elementary abelian subextension of the individual tower over \(K\) already occurs at four-torsion.
+
+Smallest repair: describe the last step as an elementary abelian extension of rank \(n-1+\mathbf1_{n=4}\) over \(L_N[n]\cap E\), or use “relative quadratic characters” in the abstract. The theorem itself is precise.
+
+M3 — Signed tests.
+=support.tex:190–199=.
+
+“Testing the same difference on both sides” is literally valid after binary reduction. Integrally, an ordinary difference of opposite-sign point coordinates need not annihilate \(b_S\). The preceding sentence supplies the correct signed functional, so the proof is recoverable.
+
+Smallest repair: specify “the same binary difference on both sides, using the signed lift on the left.” This keeps the division by \(2^{m-1}\) unambiguous.
+
+6. Successful mathematical passages
+
+Lemma 2.1 is particularly effective. The extra bracket resolves the actual restriction imposed by repeated ratios with very little machinery.
+
+The projection argument in §3.2 explains the apparently counterintuitive influence of colours outside the common support.
+
+The proof of Theorem 5.2 earns its complexity. The boundary injection turns a collection of tests into a tractable complex, and the explicit coboundaries establish attainability.
+
+The determinant argument at the end of §7.3 and the six paths in §8 are complementary highlights. Together they explain exactly why the exceptional contraction disappears when a fifth mark becomes available.
+
+7. Separate literary assessment
+
+I assess the writing here provisionally assuming the mathematical claims correct. The coverage is the full manuscript and the PDF inspection described above. No charter or audience exemplar was supplied.
+
+The title places the question in a recognizable mathematical community. The opening promises a distinction between two natural meanings of overlap. The memorable consequence is the four-pair example, where ten proper towers together detect four final bits invisible to pairwise comparison.
+
+The narrative spine is strong. It proceeds from exclusive collisions through common radicals, then to support interpolation and finally to the failure and recovery of simultaneous independence. The most attractive recurring object is \(u_a\odot b_T\). Its disappearance on one curve and reappearance on enlargement make the underlying mathematics tangible.
+
+Scores on the supplied scale
+
+| Dimension | Score | Evidence |
+|-----------+-------+----------|
+| Structure | 8 | Distinct theorem sequence and purposeful escalation |
+| Narrative spine | 9 | The boundary class connects cutoff, obstruction and attainment |
+| Clarity | 8 | Concrete opening and explicit calculations, with compression in §§6–7 |
+| Elegance | 9 | Two stars, the boundary injection, the connector cycle and six paths |
+| Precision of expression | 8 | Generally excellent, subject to M1–M3 |
+| Surprise and delight | 9 | The degree-eight example and exceptional fourth mark |
+| Rhythm | 7 | Sustained technical intensity across pp. 12–17 |
+| Economy | 8 | Little defensive exposition, some duplicated orientation in §1 |
+
+The writing assumes familiarity with monodromy, congruence filtrations and standard symplectic linear algebra. That seems reasonable for the inferred audience. A longer introductory tutorial would dilute the opening.
+
+Passages to protect
+
+- =main.tex:42–47,94–110=. The question, numerical surprise and boundary explanation form an excellent sequence.
+- =main.tex:133–138,211–217=. The comparison of fields of equal degree supplies a genuine reason to read the radical calculation.
+- =support.tex:127–129=. The exceptionally economical sharpness argument gives the boundary class its first payoff.
+- =deep.tex:109–118=. The contradiction expressed through three pairwise different bits is memorable.
+- =attain.tex:63–95=. The six-path construction provides a satisfying mathematical ending.
+
+Editorial findings, in priority order
+
+L1 — Minor, orientation through the necessity proof.
+=obstruction.tex:93–103,140–177=, pp. 14–15.
+
+The reader must keep track of the distinction between a single bracket, a collected factor and a product of factors while also counting valuation gains. The transition to products is the principal point at which I lost the overall direction.
+
+Replace the start of “Products on smaller supports” with a compact statement of the two tasks remaining there, namely extracting full support by alternating differences and controlling the surviving products using (8). Preserve the valuation details. The risk of a longer preliminary proof map is unnecessary repetition.
+
+L2 — Minor, introduction hierarchy.
+=main.tex:123–149,228–247=.
+
+The short §1.2 introduces an example and notation, while §1.3 immediately continues the same discussion. The break makes the example feel temporarily suspended. The later proof orientation also repeats some of the work of the first roadmap.
+
+Merge §§1.2–1.3 under a common-field heading, retaining the colour rule as a subordinate paragraph if useful. Keep the literature comparison and trim repeated navigation. The risk is burying the degree-eight example, which should remain prominent.
+
+L3 — Preference, the second-digit calculation.
+=deep.tex:63–101=, p. 12.
+
+The passage moves rapidly from a functional on compact symmetric tensors to a functional on uncapped tensors and then to a bilinear form. The purpose of the correction in \(R\) becomes apparent only after (4).
+
+Replace one introductory sentence with a statement that the construction separates the unknown second digit from the forced alternating part of the functional. Avoid an additional exposition of the entire duality argument.
+
+Suggested opening architecture
+
+Retain the present opening question and its immediate answer about four-torsion versus unbounded depth. Introduce the paired family and state the least simultaneous level. Give the four-pair numerical consequence immediately, followed by the boundary-class explanation. Let the support cutoff emerge as the complementary question obtained by fixing precision. Then introduce the equal-degree example as the reason to identify the common radicals explicitly. The existing opening already follows most of this architecture.
+
+Further editorial change is desirable on the local points above. I would preserve the overall organization and authorial voice.
+
+8. Recommendation
+
+*Minor revision.*
+
+The manuscript presents a coherent and substantial mathematical argument. The simultaneous threshold, the exceptional four-mark obstruction and the sharp support calculation withstand my local checks. The requested changes concern precision about uncapped representatives, signed tests and relative characters, together with economical improvements to the most demanding transitions.
+
+I see no reason from the supplied mathematics to require a new proof, additional computation or major reorganization. Assessment of external attribution and literature positioning remains outside this cold report.

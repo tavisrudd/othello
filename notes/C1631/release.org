@@ -1,0 +1,8 @@
+#+title: transvection-paths · independent review and decisions
+#+date: 2026-12-14
+
+- [X] Scope, owner, assumptions, base PDF and compared sources in [[file:brief.org][the approved brief]]. Growth beyond five percent is for two new sections proving the fibre count, sharp levels and independent order sequences. The original basis proof and integral chart remain in place. No new formal or computational dependency. No negative priority assertion.
+- [X] Cold revision 3253baa53, [[file:cold.org][isolated Astra referee]]. Reader identified the dependent-list obstruction and independence result, with the intended arithmetic and computational audience. No blocking or substantive finding. All M1–4 and L2–3 addressed. Over the dyadic integers the map factors through the quotient by twice the kernel, so the test uses lifts of a finite binary basis. Clarified dimension, hypotheses, differences and the order change on compression. Retained the sharpness paragraph next to the grid calculation it uses (L1). Confirmed binary kernel proof and both equalities in fixed coordinates against [[file:../C1625/switch-check.org][the reconstruction]].
+- [X] Validated title, matched abstract and README, ordered proofs, protected text and revised eleven-page PDF by clean update and byte comparison. No separate visual guide or numerical evidence is needed for the order table. Blind comparison with a formal journal submission version remains outside this release.
+
+Mystery ledger after EJ and TT. The first two precisions and eventual common slope are forced. No further restrictions survive varying rank, even fixing one entire object. Fixed-rank efficiency and optimal size of a block remain open. No incidental discovery requiring separate routing.

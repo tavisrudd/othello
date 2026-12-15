@@ -1,0 +1,4 @@
+#+title: Review and validation · C1629
+#+date: 2026-12-14
+
+See [[file:brief.org][scope and approval]] and [[file:cold.org][independent journal report]].
