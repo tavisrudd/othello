@@ -276,7 +276,7 @@ to a present-answer summary of order R^(d-1), while that base cost grows.
 :END:
 *Theorem G.* For every fixed k ≥ 0, counting the classes of Theorem B for an
 explicit family of regions is #P-complete under polynomial-time Turing reductions. The
-two-resource menus of Theorem D suffice.
+two-resource menus of Theorem E suffice, with options only on an antichain.
 
 Proof. For fixed k there are polynomially many sets W \ D, and a set is a union of
 them exactly when it equals the union of those it contains. So the count is in

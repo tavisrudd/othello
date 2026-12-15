@@ -1,0 +1,196 @@
+#+title: Cold read of the additions to the C1642 synthesis: free combination, Theorems G and H, corrected statements
+#+date: 2026-12-15
+
+* Versions judged
+
+| File                                | Commit    | SHA-256 (first 16 hex) |
+|-------------------------------------+-----------+------------------------|
+| notes/C1642/report.org              | 5b705d913 | b6852943c1075a12       |
+| notes/C1642/check_strengthenings.py | 223eba6a2 | 3bd0088b05056623       |
+
+notes/C1642/prior-work.org was not read, and nothing else in notes/C1656 was
+read. No existing file was edited. Sections A to F were judged earlier in
+notes/C1642/cold-read-synthesis.org. This read covers only what changed.
+
+* Summary
+
+Three additions and three corrected passages were checked. All proofs were
+re-derived by hand before the script was consulted. One statement needs a
+one-clause repair (Theorem G, realizability). One step is imported from a
+file I was told not to read (Theorem G at k = 0). Everything else is correct.
+
+* Correctness verdicts
+
+| Statement                              | Verdict                       | Note                                                                               |
+|----------------------------------------+-------------------------------+------------------------------------------------------------------------------------|
+| Free combination under Theorem E       | correct                       | Minimum number of tests unchanged for every fixed k ≥ 1.                           |
+| Remark: fails for Theorem D at large k | correct                       | One combined test preserves everything once k ≥ size of the union minus one.       |
+| Theorem G, membership                  | correct                       | Holds even with k in the input. See minor comment 1.                               |
+| Theorem G, k = 0                       | not established in this read  | Imported from prior-work.org, which I did not open.                                |
+| Theorem G, padding identity            | correct                       |                                                                                    |
+| Theorem G, recovery of N_0             | correct                       | Triangular with unit diagonal, k + 1 oracle calls at the same fixed k.             |
+| Theorem G, two-resource menus          | correct after a stated repair | See major comment 1.                                                               |
+| Theorem H, capped counts               | correct                       |                                                                                    |
+| Theorem H, per-option costs            | correct                       |                                                                                    |
+| Theorem H, operation count             | correct                       |                                                                                    |
+| Dropped memory-versus-probes target    | correct                       | The counterexample is valid.                                                       |
+| Past-reads row of the matrix           | correct                       | Matches C1646.                                                                     |
+| Comparison after Corollary A'          | correct                       |                                                                                    |
+| Six earlier clarifications             | all applied correctly         |                                                                                    |
+
+** Free combination, re-derived
+
+With B = (M,M) and M = 2n + 1, each load B − a_i has both coordinates at
+least n + 1, and 2(n + 1) > M, so no two options fit together even from
+different menus. For any collection of clique menus, g(B − x) = 1 exactly
+when x ≤ a_c for some c in the union U of its cliques. The labels are an
+antichain, so the reading is 1 + OR over U.
+
+Deleting at most k labels leaves at least two labels of each clique in U, so
+every generator of a combined test is a union of covered edges. The family
+of unions is unchanged. An edge is irreducible, so a preserving subfamily
+must contain a test with U \ D equal to that edge, which forces |U| ≤ k + 2
+= q. A union of two distinct q-cliques has more than q labels, so that test
+is a single clique. Combined tests therefore never help, and the minimum is
+the minimum clique cover of the covered edges.
+
+** Theorem G, padding identity, re-derived
+
+A new generator (W_i ∪ Q_m) \ D lies inside a union Y with Y ∩ Q_m = Q only
+if D contains the d = m − |Q| missing new labels. Its old part is then
+W_i \ D' with |D'| ≤ k − d. So the old part of Y is a union counted by
+N_(k−d). Conversely every such union together with Q is realized: use the
+same D' plus the missing new labels, and the singleton regions supply Q when
+the old part is empty. The map from Y to (Q, old part) is a bijection, which
+gives C_m = sum over d of C(m,d) N_(k−d). Since d ≤ m ≤ k, every index is
+nonnegative.
+
+** Theorem H, re-derived
+
+With unit loads and one option per family, V(b) is the sum of the b largest
+family maxima, so the readings at 1..B are equivalent to the B largest
+maxima in order, and those are equivalent to the counts of families with
+maximum at least t, capped at B, for t in 1..S.
+
+For a fixed t, an option's final membership pair depends only on which of
+its two fields were assigned:
+
+| Edits on the option              | Cost | Resulting pair                           |
+|----------------------------------+------+------------------------------------------|
+| none                             |    0 | original memberships                     |
+| withdraw, or score below t       |    1 | (0,0)                                    |
+| restore                          |    1 | (s_x ≥ t, s_y ≥ t)                       |
+| score at least t                 |    1 | original availabilities                  |
+| restore and score at least t     |    2 | (1,1)                                    |
+
+Not every pair is reachable, and the dynamic programme must allow for that.
+Edits chosen for one threshold need not be good for another, which is fine
+because the minimum is taken over t. The family step has four states and the
+cross-family step has (B+1)² states with at most four transitions, which
+gives O(n + mB²) per threshold.
+
+** Corrected statements
+
+- *Memory versus probes.* With w = R a column fits in at most two words.
+  The index of C1647 Proposition 4 holds O(R log R) bits and answers every
+  read without touching the source, and an edit reads one column. A bound
+  of order R^4/w = R^3 on memory squared times probes would require order
+  R/log² R probes per edit. The target is correctly dropped.
+- *Past reads.* "Past answers and current class", with at least T − 1 extra
+  bits in the worst case, is what C1646 proves.
+- *After Corollary A'.* Theorem A at k = 1 gives order R² log(1 + S/R),
+  which is order RS for S below R. The corollary gives R² log(S + 1). For
+  S ≥ R^(1+c) both are of order R² log S, since log(S/R) ≥ (c/(1+c)) log S.
+
+** The six earlier clarifications
+
+1. Theorem B with scores: label model, zero removes a column, horizon stated.
+2. Theorem E: graphs with an uncovered edge are rejected first.
+3. Approximation remark: restricted to OR tests.
+4. Section C: two edits on one option count separately, "at least the
+   winning total".
+5. Theorem F: N, the range of k, and the dependence of constants on d.
+6. Theorem D: the weaker sufficient condition on k.
+
+Each is present and worded correctly.
+
+* Major comments
+
+1. *Theorem G, realizability.* The statement says "the two-resource menus of
+   Theorem D suffice". In Theorem D every nonzero grid cell is a label, so a
+   menu's region is a whole down-set. Arbitrary region families, and the
+   padded families of the proof, are then not realized, and for k ≥ 1
+   deletions of cells below the antichain change the count. The proof's own
+   last sentence uses labels on incomparable cells only.
+   *Repair:* replace the sentence by "The two-resource menus of Theorem E
+   suffice, with options only on an antichain." With that label set every
+   region family is one menu per region, and the new labels are further
+   antichain cells with one-option menus. At k = 0 alone the full grid would
+   also do, since unions of down-sets of antichain subsets correspond to
+   unions of the subsets.
+
+* Minor comments
+
+1. Theorem G, membership. A set Y is counted exactly when Y is the union of
+   W ∩ Y over the regions W with |W \ Y| ≤ k. This test is polynomial with
+   k in the input, so membership does not need k fixed.
+2. Theorem G, k = 0. The hardness of counting distinct unions is imported.
+   The statement should carry its citation in the theorem, not only a link.
+3. Theorem H. Say that an option's four joint outcomes are not all
+   reachable. The proof's "at most two edits reach any possible outcome" is
+   right but easy to misread as "every outcome".
+4. Theorem matrix, row for Theorem A. "Self-updating" cites C1647
+   Corollary 6, which is binary. It does extend: the kept data determine
+   H_k of every level set, because every member of such a set is kept and a
+   count of kept predecessors at that level is exact or already exceeds k.
+   Corollary 6 then applies level by level. One sentence would close this.
+5. Free combination. State that the instance still has labels only on the
+   antichain, now inside the larger box.
+
+* Where the script tests less than the statements
+
+notes/C1642/check_strengthenings.py ran clean at the version above.
+
+- Free combination: classes are computed with the Theorem B formula, not
+  from raw edits. Menu readings are checked only for the test combining all
+  menus. Families are random q-subsets, not the cliques of a graph.
+- Theorem G: the identity and the recovery, with counts from the same
+  union routine on both sides. Membership and realizability are not tested.
+- Theorem H: readings use the sorted-maxima formula, which is the first
+  claim of the proof. Domains have at most four options and budgets up to 2.
+- The corrected statements are not scripted.
+
+* Independent computation
+
+The script is /tmp/claude-1000/s/446225080078/scratchpad/coldread/add.py.
+All assertions passed.
+
+- *Free combination.* Random graphs on five vertices with q = 3 and six
+  vertices with q = 4. Every combined test's raw menu reading on (M,M)
+  equals 1 + OR of its union on every source. Raw class counts through k
+  edits are unchanged by adding combinations. The smallest preserving
+  family of tests, searched over all combined tests, has the size of the
+  minimum clique cover.
+- *Theorem D remark.* Random region families on up to six labels: the single
+  union test separates all subsets at k equal to the union size minus one.
+- *Theorem G.* Random families on up to five labels, k up to 3. The
+  membership count equals the raw class count, the padding identity holds
+  for every m, and N_0 is recovered.
+- *Theorem H.* Ten domains with up to four options, up to four families,
+  S up to 3 and B up to 4. Readings were computed as true allocation maxima.
+  The capped-count criterion matches equality of readings on every source,
+  and my own implementation of the algorithm equals the raw shortest
+  separating length on every pair, sampled where there are many.
+
+* Recommendation
+
+Accept the additions after the one-clause repair to Theorem G. Record that
+the k = 0 base of Theorem G rests on an imported result that this read did
+not verify.
+
+1. Free combination and the Theorem D remark: correct.
+2. Theorem G: correct after the realizability repair, with the k = 0 base
+   imported.
+3. Theorem H: correct, including the operation count.
+4. Corrected statements: all three correct.
+5. Earlier clarifications: all six applied correctly.
