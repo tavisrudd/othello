@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1661
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1659 brief with go
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 12:55]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 13:06]
+  Note: Revised and checked article 53df34b61. See C1661/2026-12-15-report.org. Awaiting author review, no export.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,19 @@ Revise and review odd-symmetric-nonvanishing for common continuation and cyclic 
 
 Own notes/C1661, C1659 approval record, papers/odd-symmetric-nonvanishing and lane metadata. Rebuild, check and review the assembled article. No export.
 
-* TODO Revise and review odd-symmetric-nonvanishing for common continuation and cyclic counts
+* DONE Revise and review odd-symmetric-nonvanishing for common continuation and cyclic counts
 :PROPERTIES:
 :ID: org:01a27b45-dcf3-77af-8c14-3df40acaa08a
 :ADDED: [2026-12-15 Tue 12:55]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 13:06] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Tavis approved the [[file:../C1659/brief.org][revision charter]] at 85b4fc444 with “go” after the scope and pending approval were stated. Retain one article. Baseline 9d69f9c21.
+
+[[file:2026-12-15-report.org][Review decisions, source boundaries and validation]] · [[file:../C1659/checklist.md][checklist]]
+[[file:math.org][Mathematical read]] · [[file:literary.org][literary read]] · [[file:tail.org][continuation literature]] · [[file:count.org][quantitative literature]]
+[[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][15-page revised article]] · 53df34b61. Author review pending. No export.

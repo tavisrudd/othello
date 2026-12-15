@@ -1,13 +1,13 @@
-#+title: odd-symmetric-nonvanishing • Editorial brief for the next revision
+#+title: odd-symmetric-nonvanishing • Approved editorial brief for C1661
 #+date: 2026-12-15
 
 *Approved by Tavis Rudd for [[file:../C1661/index.org][C1661]].* One article, same audience.
 Title — Universal Continuation of Nonvanishing for Odd Symmetric
 Power L-Functions. No journal selected.
 
-The [[file:../C1652/brief.org][approved charter]] at 2249c0e59 governs the [[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][14-page draft]] at
+The [[file:../C1652/brief.org][approved charter]] at 2249c0e59 governs the 14-page draft at
 9d69f9c21. Its [[file:../C1653/2026-12-15-report.org][two cold reads and revisions]] addressed that scope.
-Proposed proofs at 1bc9e88df and [[file:2026-12-15-report.org][selection rationale]] at de064acc7.
+Private proofs at 1bc9e88df and [[file:2026-12-15-report.org][selection rationale]] at de064acc7.
 [[file:checklist.md][Revision checklist]] · [[file:../C1654/audit.org][Earlier comparison ledger]]
 
 * What the reader should remember
@@ -26,7 +26,7 @@ tame cyclic fields with disjoint conductors, repeating every admissible
 prime-power degree infinitely often. Here ℓ≥5 must have full residual
 image on each curve. For every positive odd power and every Dirichlet
 twist with nonzero central value, all finite characters of a sufficiently
-late tail preserve that value. Define a tail as the compositum after
+late tail preserve nonvanishing. Define a tail as the compositum after
 discarding finitely many initial fields. Display the quantifiers.
 The sequence comes first. The index may depend on the nonzero value.
 One maximum works for any finite list. The trivial character explains
@@ -94,10 +94,12 @@ Leave the alternative estimates, Ramsey blocks, class groups and
 identical completions in the research notes. No companion proposed.
 
 Protect the author, disclosure, citation and license blocks verbatim.
-The proposed labels above are private. Directed checks cover the proof
+The labels above are stable manuscript identifiers. Directed checks cover the proof
 notes. The earlier audit predates the stronger quantifiers and count.
 Update the comparison ledger and check the imports before making any
 priority statement. Approval covers the title, new claims
 and cuts. Freeze the assembled article for fresh
 mathematical and literary cold reads. Ask whether readers recover the
 order of choices and the local hypothesis behind the obstruction.
+
+[[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.pdf][Revised 15-page article]] · [[file:../C1661/2026-12-15-report.org][review and validation]]

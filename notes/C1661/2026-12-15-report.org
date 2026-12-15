@@ -1,0 +1,154 @@
+#+title: odd-symmetric-nonvanishing • C1661 editorial disposition
+#+date: 2026-12-15
+
+Tavis approved the revised [[file:../C1659/brief.org][brief]] at 85b4fc444. One article.
+The baseline PDF and TeX remain at 9d69f9c21. First assembly
+2d202616c, PDF 49d9abe82119ae7faa552bd6e528e3f2685d003597ab1350960afaa077b4be7c.
+The separately authorized citation-title substitution is 275a0f492.
+Revised article 6dbbf5257, PDF
+06f409e1769e8eb5b8a750ae2b3cdd230653a2b28ec567637b94d91564369cb1.
+Final article 53df34b61, PDF
+1beb26b65ea1b39bd3a4a616aab4d0b5d962d66708dc8b49727b4d739a63d8c8.
+The review is complete for this revision. No author attestation
+verification, export, mirror, release, tag or DOI.
+
+* Evidence and comparison
+:PROPERTIES:
+:ID: org:01a27b50-b495-7135-ae2d-86240e37ed59
+:ADDED: [2026-12-15 Tue 13:06]
+:END:
+
+Zero full-text external reads claimed by this supplemental comparison.
+See [[file:count.org][quantitative screen]] and [[file:tail.org][continuation screen]] at e28c0af49.
+Checked the markers and opening counts separately. The former has
+eight partial mathematical preprints plus one miscued record, three
+metadata leads and two full local texts. The latter has thirteen
+partial external preprints and one full local target. Overlap is not
+independent coverage. Use [[file:../C1653/sources.org][earlier checks]] for the inherited imports,
+versions, source depth, hashes and locators. No blanket absence
+claim or priority reversal. The earlier C1654 ledger covers the
+old scope only. The following decisions extend it for this article.
+
+- thm:common-tail, lem:supply and lem:correction. C1659/all-powers.org
+  §§1–2 and bridge.org §2. The sequence precedes both exponent and
+  character. The tail index follows them. The proof uses projective
+  involutions and finite correction at every stage. The paper
+  credits the earlier finite correction and splitting argument.
+  See tail.org [FN], including Lemma 5.2, (5.4) and Remark 4.1.
+  Independently checked cached lines 2520–2566 in that partial
+  preprint for the precise discriminant restriction. No claim of
+  priority for the correction or old-field splitting.
+- prop:indexed-period and prop:transition. Sections 2–3, the C1653
+  sources and C1659/bridge.org. For every new old twist use the
+  local test at its even character in the same normalized formula.
+  Retain all original index, sign and spherical restrictions. A
+  nonzero projection suffices. No converse or uniform integral
+  lattice across twists is required.
+- thm:cyclic-count, lem:rank. C1657/uniform.org §1, rank.org and
+  C1659/all-powers.org §3. The two prime ranges and free cover are
+  used together. The elementary alternative and the limsup calculation
+  stay private. In the comparison in §6.1 use count.org, first entry
+  under What to cite. Independently checked (5.25)–(5.27) of that
+  partial preprint at lines 4137–4202. The comparison concerns the
+  displayed prime-order exponent, without inheriting the valuation
+  statement or equating prime-power conductor and discriminant.
+- prop:fixed-tail. C1659/all-powers.org §4. Uses independent degree-p
+  quotients of a fixed tail and the elementary upper count. Compare
+  tail.org on local cyclicity. No assertion of an analytic obstruction.
+  The full proposed quantifiers, exponents and limitations are visible
+  in the paper and README. No other public novelty text is introduced.
+
+* Issue ledger
+:PROPERTIES:
+:ID: org:01a27b50-b495-7135-ae2d-86238ed8562e
+:ADDED: [2026-12-15 Tue 13:06]
+:END:
+
+The two fresh independent reports [[file:math.org][mathematical]] and [[file:literary.org][literary]] at
+32b8a2465 recorded the inferred problem and audience before disclosure
+of the charter. Both recommended minor revision. The second passes
+recovered the intended question, proof and boundaries. The decisions
+below apply to the freeze 2d202616c. The revising editor owned all
+repairs, verified in 6dbbf5257 except the separate citation commit.
+
+- M1, also literary major comment. Accept. The §6.1 trace example
+  admitted a reading with arbitrary symmetric power. A root of order
+  three gives trace −1 and fails for the cube. Specified the single
+  seed (E,1,1). Rechecked p² matrices and the density conversion.
+- M2, literary minor 1. Accept. The opening could imply identical
+  complex values. Abstract, introductory exposition and README now
+  explicitly preserve nonvanishing. The mathematical statement stands.
+- M3, literary metadata. Resolved by the author's explicit instruction
+  to update only the protected citation title. Checked one changed
+  line, 275a0f492. No other protected text changed.
+- Literary minor 2. Accept. The opening makes the index common to
+  the list and dependent on the counted field. Checked against the
+  local obstruction on page 2.
+- Literary preferences 3–4. Move the free-module fraction before the
+  kernel calculation and explain the two factors of order 1/p in
+  §6.1. Keep the range cost and the once-only half in the proof.
+  No section reorder or new mathematical claim.
+- Adjacent blind comparison of the two frozen PDFs 9d69f9c21 and
+  2d202616c. Fresh Astra chose the latter with high confidence for
+  arithmetic geometers. The count can be skipped after the complete
+  tower proof. Accepted the request to make the meaning of rank
+  visible in the abstract. The lost general group and arithmetic
+  applications remain accessible in the earlier revision and notes.
+
+- Specialist blind comparison, fresh Astra, 9d69f9c21 and 6dbbf5257.
+  The specialist preferred 6dbbf5257 with confidence 9/10, conditional
+  on the imports. Both minor recommendations accepted in 53df34b61.
+  For the trace-two case the two reduced roots both equal one, hence
+  multiplicity two and factor 1−2/p. Distinguished adjoining roots for
+  evaluation from conjugation over the original unramified field.
+  Rechecked §6.1–2 and the final 15-page render, clean build and
+  byte comparison. No proof or theorem changed.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a27b50-b495-7135-ae2d-8622ac7893c1
+:ADDED: [2026-12-15 Tue 13:06]
+:END:
+
+- Rebuilt from clean source with make manuscript and make release-check
+  at both freezes. The first assembly needed one overfull line fixed
+  before acceptance. Both committed PDFs reproduced byte for byte.
+  Inspected all pages as rendered contact sheets and extracted key
+  passages. Page 1 contains the common sequence theorem, page 2 the
+  count and obstruction. The proof of the sequence ends on page 10,
+  the count and obstruction occupy the remaining mathematical pages.
+- Reviewed the GFM README render, local paths, title and dates.
+  All 14 bibliography keys are used, all citations resolve. Protected
+  comparison against 9d69f9c21 passed with only the approved title
+  substitution. Process scan found only mandatory disclosure language.
+  No computational, certificate, numerical or formal claims. No
+  figures or separate visual companion.
+- Prose diagnostic in TeX from abstract through mathematical conclusion,
+  expanding section inputs, omitting displayed and inline math,
+  citations, references, labels, control words and environment names.
+  Count alphabetic words with internal apostrophes or hyphens.
+  Baseline 5066, assembly 5450, final 5529 (+9.1% over baseline,
+  +1.4% over assembly). The extra page pays for the new rank lemma,
+  selection argument and fixed-tail obstruction. Removed the old
+  separate measure argument, general-group proof and height material.
+  No second proof of the count.
+
+* Post-gate ej and tt • Mystery ledger
+:PROPERTIES:
+:ID: org:01a27b50-b495-7135-ae2d-8621dcb4584c
+:ADDED: [2026-12-15 Tue 13:06]
+:END:
+
+- Settled. A moving index is necessary for the stated abundance
+  under local cyclicity. In the upper proof one may intersect the
+  splitting set with q≡1 mod p. Coprime degrees of the p-extension
+  and the (p−1)-degree cyclotomic field give density p^{−r}/(p−1).
+  This saves a factor w in the intermediate exponent but has no
+  effect on the arbitrary epsilon conclusion. Keep the simpler proof.
+- Open. A fixed-index statement from L-values alone and positive
+  proportion for fixed p remain unproved. Neither is used. The
+  multiplication estimate loses rank already on a free module.
+  No forced lower bound on actual vanishing follows from that loss.
+- All observations were directed checks. Reviewed the lane discovery
+  record, with no incidental lead. The next gate is Tavis's own review
+  and release decision.

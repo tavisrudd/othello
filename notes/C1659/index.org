@@ -52,5 +52,5 @@ Private notes under notes/C1659 and card metadata. Test a common theorem and con
 
 Record proofs, boundaries and editorial recommendation.
 
-[[file:brief.org][Proposed revision brief]] · [[file:checklist.md][preparation checks]] · [[file:2026-12-15-report.org][proof disposition and cuts]].
+[[file:brief.org][Approved revision brief]] · [[file:checklist.md][preparation checks]] · [[file:2026-12-15-report.org][proof disposition and cuts]].
 The [[file:../C1653/index.org][reviewed draft]] remains the approved baseline. Revised scope approved in [[file:../C1661/index.org][C1661]].
