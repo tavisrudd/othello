@@ -1,0 +1,75 @@
+#+title: From marked logarithms to the three detector rows
+#+date: 2026-12-15
+
+* Scope
+
+Module =Sym5FanoSelmer.DetectorRows= in =papers/sym5-fano-selmer/lean/=.
+The formal calculation begins with the twelve raw five-vectors, two detector
+rows and six image logarithms as literals. It assumes the normalizations in
+=papers/sym5-fano-selmer/sections/03-independence.tex=. Fixed-line enumeration,
+the span and rank assertions of =lem:detector=, discrete logarithms, reduction,
+the graph functional and the interpretation of transport by isogenies remain
+outside this check. In particular the calculation gives no cohomology class
+or evaluation on one without a separate comparison.
+
+* Table correspondence
+
+A second read of =lem:detector= and =tab:raw= (lines 678–686 and 706–717)
+matched the coefficients (5,5,2,0,1) and (0,2,2,5,3), each of the twelve
+five-vectors and its marking. The marking names in the table below give
+the positive representative followed by its negative. Each pair is ordered
+the same way in the Lean definition. The two raw values are eight times the
+corresponding dot products. Four is the inverse of two in the half-sum.
+The last three columns were checked against =tab:transport= (777–782) and
+the outputs against =prop:independence= (734–736).
+
+| prime | source | markings | values | half-sum | μ | multiplier | output |
+|-------+--------+----------+--------+----------+---+------------+--------|
+|    23 | z      | ±9       | 0,0    |        0 | 4 | 9μ         |      0 |
+|    23 | w      | ±3       | 4,4    |        4 | 2 | μ          |      1 |
+|    97 | z      | ±38      | 5,5    |        5 | 1 | 9μ         |      3 |
+|    97 | w      | ±39      | 0,0    |        0 | 2 | μ          |      0 |
+|   653 | z      | ±51      | 1,1    |        1 | 6 | 9μ         |      5 |
+|   653 | w      | ±231     | 2,2    |        2 | 1 | μ          |      2 |
+
+* Theorems and replay
+
+- =Sym5FanoSelmer.DetectorRows.relation_checks= checks the prime residues and
+  the eight instances of the vanishing relation for 23 and 653.
+- =Sym5FanoSelmer.DetectorRows.detector_invariant= treats every shift by a
+  multiple of (1,3,3,3,0) on every vector satisfying that relation.
+- =Sym5FanoSelmer.DetectorRows.marked_values= and
+  =Sym5FanoSelmer.DetectorRows.half_sums= check both markings and their averages.
+- =Sym5FanoSelmer.DetectorRows.row23_eq=,
+  =Sym5FanoSelmer.DetectorRows.row97_eq= and
+  =Sym5FanoSelmer.DetectorRows.row653_eq= supply (0,1), (3,0), (5,2)
+  respectively to the comparison in C1686.
+- =Sym5FanoSelmer.DetectorRows.changed_transport= changes μ for z at 97
+  from one to two and checks both determinants with the row at 23.
+
+The finite equalities use kernel reduction. Invariance uses a polynomial
+identity. No native computation, generator or imported classical hypothesis
+is required.
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 --cache-mode off Sym5FanoSelmer.DetectorRows
+#+end_src
+
+The leaf and its aggregate trace passed in run 20261215-233301-3a0854c7
+(directory run-20261215-233301-afc1400d). The table source was last
+changed in b92da2b90. The module imports only Mathlib.Data.ZMod.Basic
+and Mathlib.Tactic.Ring. The combined gate, axiom audit and independent
+review belong to the package check.
+
+* Mystery ledger
+
+The ej + tt check asked which normalizations can be recovered from rank.
+=Sym5FanoSelmer.DetectorRows.changed_transport= settles the question for
+the nonzero z entry at 97. The altered row (6,0) still detects independence.
+Indeed, in the formula for transport, the first coordinate there is
+9·5·μ = 3μ modulo seven. Every nonzero μ gives the same line. The two
+zero entries lose even the multiplier information. This explains why
+C1686 must compare actual evaluations before using rank. The reason for
+the zeros in the geometric data remains outside the finite calculation.
+An explanation would require the geometry of the marked line sums.
+No unexplained discrepancy in the tables remains.
