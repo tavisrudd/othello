@@ -38,6 +38,10 @@ of \(j\), the number of new primes and their sizes. The
 congruence alone treats characters of odd prime-power order.
 It does not give the first imaginary quadratic nonzero value.
 
+A character modulo \(r\) means a Dirichlet character. Use the
+idele convention and the fixed cycle value \(P(x,\theta)\) in
+[[file:cycles.org][the corrected level comparison]], which is part of this proof.
+
 * Short proof of the local identity
 :PROPERTIES:
 :ID: org:01a27a2d-e48c-75be-9fe6-93fee30fc096
@@ -223,6 +227,6 @@ and take the compositum of the degree \(b^j\) subfields of
 their cyclotomic fields. Every finite subextension is totally
 real abelian, split at the prescribed unit primes, and has
 nonzero base-changed central value for every initial member
-by Artin factorization. Here include the unit primes among
+by Artin factorization. Here include each prime to be split individually in \(U\) and among
 the finite exclusions. This construction does not use a
 second critical point or an ordinary refinement.

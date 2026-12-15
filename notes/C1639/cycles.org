@@ -1,0 +1,150 @@
+#+title: C1639 · Fixed integral periods at every translated level
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27a31-b373-717f-bada-57efa41b0c9c
+:ADDED: [2026-12-15 Tue 07:53]
+:END:
+
+[[file:tame-cold.org][Astra's cold referee report]] on =7bbd0f26c= recommends
+minor revision. Original SHA-256 before heading stamps
+=dca20ba5c160e92eeb51d2071d5b7dd49d507c1c36c9e9688f390a156ace685b=.
+The issue is the scope of the differential-form evaluation
+on noncompact components. Here are the exact identification
+and an argument for the compact-support step. The analytical
+Friedberg–Jacquet and Sun inputs of [[file:tame.org][the short proof]] remain.
+
+* Normalization
+:PROPERTIES:
+:ID: org:01a27a31-b373-717f-bada-57ee1fc1af86
+:ADDED: [2026-12-15 Tue 07:53]
+:END:
+
+Let \(G=\mathrm{GL}_6,\ H=\mathrm{GL}_3\times\mathrm{GL}_3\),
+with block inclusion \(\iota\). For a neat compact open \(C\)
+and a finite adelic translate \(x\), put
+\[
+ C_x=xCx^{-1},\qquad L_x=\iota^{-1}(C_x),
+ \qquad
+ X_C=G(\mathbf Q)\backslash G(\mathbf A)/
+       (C\,\mathrm{SO}(6)\mathbf R_{>0}),
+\]
+and use \(Y_{L_x}\) for the corresponding block quotient by
+\(\mathrm{SO}(3)^2\) and the *same* real positive center.
+The map \(j_x\) factors through ordinary block restriction
+to \(X_{C_x}\), followed by the proper isomorphism
+\([g]\mapsto[gx]\) to \(X_C\). The pullback of the cuspidal
+representative by the latter is its right translate. For
+a fixed compactly supported class \(\Omega\) define
+\[
+ P(x,\theta)=\sum_D \theta_D
+     \left\langle j_x^*\Omega,[D]_{\rm BM}\right\rangle .
+\]
+Here \(D\) runs over components of \(Y_{L_x}\), the orientation
+is from the left invariant volume, and \(\theta_D\) is the
+value of the idele class character on \(\det h_1/\det h_2\).
+Use the character whose value on a good arithmetic Frobenius
+is the given Dirichlet character at that prime. Equivalently
+choose the inverse convention everywhere since the whole
+twist family is closed under inversion. For the translates
+used here the weight is trivial on \(L_x\).
+
+Apply the block integral comparison componentwise at \(C_x\).
+The steps used are the differential-form restriction of
+[[https://arxiv.org/pdf/1802.10064][DJR, proof of 4.6, (72)]] and the first equalities
+in [[https://arxiv.org/pdf/1106.4249][Grobner–Raghuram, proof of 6.7.1, pp. 25–26]],
+before the special local vector evaluations. The latter
+source, cached SHA-256
+=de146d4ca9da36efb7c930a7313b3c39eee5976e3eadb8d80292f17a80ae558d=,
+also gives the sign and contraction in §§6.5–6.6. Here the
+coefficient is constant, there are no determinant powers at
+the center, and multiplying the integral on each component
+by its constant weight gives the claimed sum. With a common
+nonzero measure scalar \(c\), the contracted right-translated
+form \(\phi_x\) therefore gives
+\[
+                 P(x,\theta)=
+   {c\over\operatorname{vol}(L_x)}\,\Psi(1/2,\phi_x,\theta,1).
+\]
+Take the measure of the compact residual central quotient
+before dividing by the finite compact subgroup. The real
+orientation is unchanged by either reflection because the
+two symmetric rank-three tangent determinants are fourth
+powers. The Haar integral alone is invariant under right
+block translations at trivial character. The indexed
+cycle value need not be invariant.
+
+* A direct compact-support argument
+:PROPERTIES:
+:ID: org:01a27a31-b373-717f-bada-57edaa1c95fc
+:ADDED: [2026-12-15 Tue 07:53]
+:END:
+
+Here are details allowing one to use the same compactly
+supported class for all the maps without requiring an
+extension of \(j_x\) between compactifications.
+
+Use the usual Borel–Serre smooth corner charts at neat level
+and rapid decrease with all derivatives for smooth cuspidal
+vectors of fixed real compact type. In rational Siegel sets
+the boundary coordinates are reciprocals of the diverging
+simple roots, with the remaining coordinates in compact sets
+in each local corner chart. Invariant forms, conversion to
+coordinate derivatives and the inverse conversion have at
+most polynomial growth in the inverse boundary coordinates.
+For the diagonal group these are products of root characters,
+and the bounded unipotent coordinates give bounded polynomial
+factors. Thus the cuspidal differential form \(\alpha\) on
+\(X_C\) extends flatly across the boundary. Conversely a
+form flat at the entire boundary decreases in invariant norm
+faster than any power of the largest simple-root height on a
+Siegel set. These uses of reduction theory and cusp decay
+concern the ambient fixed quotient only.
+
+The complex of smooth forms flat at the boundary computes
+compactly supported cohomology. Indeed its sheaves are fine,
+and at a boundary point integration in one incident normal
+coordinate from zero gives a contracting homotopy of germs.
+All derivatives remain zero along every incident face.
+At interior points use the ordinary Poincaré lemma. This
+resolves extension by zero of the constant sheaf on the
+interior, as does the complex vanishing in a neighborhood
+of the boundary. Their natural inclusion gives the same
+isomorphism on cohomology. Hence one may write
+\(\alpha=\alpha_c+d\beta\) with \(\alpha_c\) compactly
+supported in the interior and \(\beta\) flat. Use the class
+of \(\alpha_c\) for \(\Omega\).
+
+For each fixed component both \(j_x^*\beta\) and
+\(j_x^*\alpha\) are integrable in invariant norm. To see
+this, the real block map is homogeneous and has bounded
+differential. Up to finite covers the block component is
+two finite-volume determinant-one quotients times the line
+of relative scales \(e^t,e^{-t}\), with a fixed multiple of
+the product volume. Indeed the arithmetic group is commensurable
+with a product of integral special linear groups on the
+positive component. Normalize the ambient lattice to fixed
+covolume. At the fixed finite translate the defining rational
+lattice is commensurable with the direct sum lattice. By
+Minkowski on the smaller rank-three summand its shortest
+length is at most \(C_x' e^{-|t|}\), uniformly in the two
+determinant-one factors. On a reduced ambient Siegel set
+the inverse shortest length is bounded by a polynomial in
+the largest simple-root height, by the matrix norm bound on
+the inverse and the fixed determinant. The invariant norm
+of a flat form is thus \(O_x(e^{-|t|})\), which suffices.
+No uniform estimate in \(x\) is needed.
+
+The pullback of \(\alpha_c\) is compactly supported by
+properness. On the complete block component use compactly
+supported distance cutoffs tending to one with uniformly
+bounded differential. Lipschitz cutoffs suffice by local
+smooth approximation on each compact support. Stokes and
+the integrable tail of \(j_x^*\beta\) give
+\(\int_D d(j_x^*\beta)=0\). This proves the componentwise
+identity with the ordinary integral of the cuspidal form.
+In particular one can obtain the required lattice of
+periods directly from one integral cohomology basis at
+the original level. The argument supplies the comparison
+for these maps and trivial coefficients only.
