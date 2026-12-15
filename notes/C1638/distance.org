@@ -1,4 +1,4 @@
-#+title: C1638 · Thirteen wrong pair bits
+#+title: C1638 · Fifteen wrong pair bits
 #+date: 2026-12-15
 
 * Result and inputs
@@ -6,14 +6,14 @@
 :ID: org:01a2791e-d554-7301-8e2f-59ba2ebb1613
 :ADDED: [2026-12-15 Tue 02:53]
 :END:
-This strengthens [[file:geometry.org][G4]] from 20 to 28 changed unordered pairs. In
-particular \(2e+s<28\) permits unique correction of \(e\) erroneous
+This strengthens [[file:geometry.org][G4]] from 20 to 32 changed unordered pairs. In
+particular \(2e+s<32\) permits unique correction of \(e\) erroneous
 bits and \(s\) known erasures in the parity observation of G1. The
 block partition need not be given. Exhaustive nearest-signature
 comparison suffices. There is no claim of efficient decoding or
 optimal distance. The proof below is analytic, with finite input from
 =q13-passant-code=, =passant_code_q13.tex=, at 02515a3c9, read in part,
-specifically the pair table, integral intersection rows,
+specifically the minimum-support families, pair and orbit tables, integral intersection rows,
 =eq:scheme= and =prop:hidden-field=. These retain the finite verification
 dependencies of that paper. No further search over permutations is used.
 
@@ -60,6 +60,104 @@ overlaps is at most eight by the integral square rows (in order
 \(4,8,8,7,7,7\)). There are six ordered mixed terms, hence overlap at
 most 32 and distance at least \(2(42-32)=20\).
 
+* No three minimum words sum to zero
+:PROPERTIES:
+:ID: org:01a27923-ffd3-7263-b304-9a4af8b8763a
+:ADDED: [2026-12-15 Tue 02:58]
+:END:
+
+Suppose three minimum words sum to zero. Each is supported on a
+single block, necessarily the same block for all three. They meet
+pairwise in six points, with no triple intersection. Their union of
+size 18 splits into three six-point classes, each pair of classes
+making one of the supports.
+
+We need the relations within each support. By =q13-passant-code=,
+lines 475–482 and 775–789, the point stabilizer acts transitively
+on the fourteen supports through the point in each of four orbits.
+The internal degrees for a given orbit are therefore the six
+concurrences in its orbit row multiplied by the respective valencies
+and divided by fourteen. In particular the first row gives degrees
+\((0,2,2,5,0,2)\) in the order \(0,1,3,9,10,12\). Only that row has
+both \(A_0\) and \(A_{10}\) degrees zero.
+
+Here is why the first row must be the octahedral family. The other
+three families are the punctured conics \(S_r(e)\) of
+=sec:minimum-families=, with \(r=2,5,11\). In their displayed
+coordinates the label between parameters \(x\) and \(2^j x\) is
+\[
+          \frac{(2r-2^j-2^{-j})^2}{(r-1)^2}\quad\bmod 13.
+\]
+The powers of 2 parametrize the twelve points, since \(2^6=-1\)
+and \(2^4=3\) modulo 13. For \(r=2\), steps 5 and 6 have labels
+0 and 10. For \(r=5\), step 4 has label 10. For \(r=11\), steps 1
+and 2 have labels 0 and 10. In each case the graph of
+\(B=A_0+A_{10}\) contains an odd cycle. In the first, six steps of
+5 followed by a step of 6 close a seven-cycle. In the other two cases
+there is a triangle. This identifies the octahedral row.
+
+Two of the three supports cannot be toric, since distinct nonsingular
+conics intersect in at most four points. Indeed the restriction of the
+second equation to a quadratic parametrization of the first gives a
+nonzero binary quartic, and the two punctures of each conic are exactly
+its intersection with the original conic. Thus at least two supports
+are octahedral. Their six-point classes have no internal \(B\)-edges,
+so the third support is bipartite for \(B\), hence also octahedral.
+
+The whole union \(Y\) now has no internal \(B\)-edges. Each of its
+vertices belongs to two supports, hence has at most ten \(A_9\)
+neighbors and at least two \(A_3\) neighbors in \(Y\). Use ordinary
+integer matrices. By the intersection rows of =q13-passant-code=
+at lines 667–680, \(B^2\) has diagonal 21 and entries \(6,4,7,6\)
+on \(A_1,A_3,A_9,A_{12}\), respectively. Consequently
+\[
+     \|B1_Y\|^2 \le 18(21+6\cdot17+10-4)=2322.
+\]
+But \(B1_Y\) has sum \(21\cdot18\) and is supported on the sixty
+remaining points in the block, giving
+\(\|B1_Y\|^2\ge(21\cdot18)^2/60>2322\). This proves the assertion.
+
+* Shortened dimensions
+:PROPERTIES:
+:ID: org:01a27923-ffd3-7263-b304-9a49baade594
+:ADDED: [2026-12-15 Tue 02:58]
+:END:
+
+Let \(C\) be any \(h\)-dimensional subcode of \(V\) supported on
+\(n\) positions. Every word is even since the generating rows of
+\(R\) have weight 28. For \(h>0\) at most half the words have weight
+12, since translating those words by one of them gives a disjoint set.
+Summing the weights gives
+\[
+           n2^{h-1}\ge 12\cdot 2^{h-1}+14(2^{h-1}-1).
+\]
+In particular the dimension bounds for \(n\le18,22,24,25\) are
+respectively \(1,2,3,4\).
+
+For longer shortenings, the pair table limits the number \(A\) of
+minimum words by \(66 A\le12\binom n2\). On even weights at least
+12 the polynomial \(P(w)=(14-w)(16-w)(18-w)\) is positive only
+at 12. For the weight \(w\) of a uniform word of \(C\) we have
+\[
+   4032+48A\ \ge\ 2^h\mathbb E P(w)
+    \ \ge\ 2^h\left(P(n/2)+(48-3n/2)n/4\right)
+                  \qquad(27\le n\le30).
+\]
+For the second inequality put \(X=n-2w\), a sum of \(n\) signs.
+Every product of distinct signs has expectation zero or one by
+linearity of the code. Thus \(\mathbb E X\ge0\),
+\(\mathbb E X^2\ge n\) and \(\mathbb E X^3\ge(3n-2)\mathbb E X\)
+by retaining repeated indices. In
+\(8P(w)=(X+28-n)(X+32-n)(X+36-n)\) the quadratic coefficient is
+positive and the linear coefficient plus \(3n-2\) is positive in this
+range. Substitution gives the inequality.
+
+For \(n=27,29,30\) the parenthesized values are \(225/4,30,39/2\).
+Dimensions \(7,8,9\), respectively, would force
+\(A\ge66,76,124\), exceeding the respective pair bounds. Padding with
+zero coordinates therefore gives dimension at most \(6,7,8\) for
+\(n\le27,29,30\), respectively.
+
 * The size of the change
 :PROPERTIES:
 :ID: org:01a2791e-d554-7301-8e2f-59b839553429
@@ -69,7 +167,7 @@ Let \(R'\) be another signature on the same coordinates and
 \(\Delta =R+R'\ne0\). The graph of changed entries has \(m\) edges on its
 \(n\) active vertices \(S\). Since both graphs have the same degree at
 each vertex, every active degree is even and \(m\) is even. Suppose
-\(m\le 26\), so \(n\le m\). Put \(U=S^c\) and
+\(m\le 30\), so \(n\le m\). Put \(U=S^c\) and
 \(h=\dim (V\cap \mathbb F_2^S)\). The unchanged columns indexed by \(U\)
 have rank \(\dim V-h\) by symmetry. Since \(R'\) has the same rank,
 the image of \(\Delta\) modulo \(V\) has dimension at most \(h\).
@@ -77,16 +175,7 @@ Its intersection with \(V\) is supported on \(S\), so
 \(\operatorname {rank}\Delta \le 2h\). In particular \(h\ge 1\) and
 \(n\ge 12\).
 
-We will use the elementary binary length bound
-\(n\ge \sum _{j=0}^{h-1}\lceil d/2^j\rceil\)
-for dimension \(h\) and minimum weight at least \(d\). Puncture off a
-minimum word of weight \(d'\). The kernel consists of its multiples.
-Outside that support a nonzero projected word has weight at least
-\(\lceil d'/2\rceil\), by comparing a lift with its sum with the
-minimum word. Induct on dimension. At distance 12 the successive
-length bounds are \(12,18,21,23,24,25,26\), then increase by one.
-
-** At most seventeen active vertices
+** At most eighteen active vertices
 :PROPERTIES:
 :ID: org:01a2791e-d554-7301-8e2f-59b7a469c780
 :ADDED: [2026-12-15 Tue 02:53]
@@ -98,7 +187,7 @@ coordinate pairs. All parts are even in the bipartite case. In the
 tripartite case all are of the same parity, and three odd parts give
 an odd number of edges. Three even parts require at least \(4n-12\)
 edges. Two even parts each of size at least four require at least
-\(4(n-4)\). Both exceed 26. Thus one part has size two.
+\(4(n-4)\). Both exceed 30. Thus one part has size two.
 
 Let \(y\) indicate that part. The image of \(\Delta\) is spanned by
 the two part indicators, so contains \(y\) and, by the quotient bound,
@@ -124,7 +213,7 @@ It is nonzero by the pair bound. Multiplying by its inverse scalar on
 this line makes \(x\) one of the seven nonempty sums applied to \(y\).
 Its weight would be at least 20, impossible.
 
-** At least eighteen active vertices
+** At least nineteen active vertices
 :PROPERTIES:
 :ID: org:01a2791e-d554-7301-8e2f-59b639198a2c
 :ADDED: [2026-12-15 Tue 02:53]
@@ -140,29 +229,51 @@ all excess degrees above two is \(2(m-n)\), so
 Indeed the sum of degrees of rows outside \(L\) dominates the left side
 and is at most twice their total excess.
 
-For \(18\le n\le 23\) we have \(h\le 4\) and \(l\le h\). Otherwise
-\(h+1\) independent degree-two rows have a nonzero combination in
-\(V\), of weight at most \(2(h+1)\le 10\).
+The combinations of a basis of degree-two rows that lie in \(V\)
+form a binary code on the \(l\) basis coefficients. Its dimension
+is at least \(l-h\) and its minimum distance at least six, because
+each basis row has weight two and the resulting nonzero vector in
+\(V\) has weight at least twelve. In particular for \(h\le4\)
+one must have \(l\le h\), since any \(h+1\) independent degree-two
+rows would give a nonzero combination of weight at most ten in \(V\).
 
-In detail, on the coefficients of a degree-two row basis the combinations
-lying in \(V\) form a binary code of length \(l\), dimension at least
-\(l-h\), and distance at least six. For \(n=24,25,26\) respectively,
-\(h\le 5,6,7\) while \(2(n-2l)\le 4(26-n)\) forces
-\(l\ge 10,12,13\). At distance six and dimension at least three the
-binary length bound above requires redundancy at least
-\((6-1)+(3-1)+(2-1)=8\), a contradiction.
+Here are the length bounds we need for that coefficient code. In a
+binary code of minimum weight \(d\), delete the support of a minimum
+word. The kernel has dimension one. The remaining code has minimum
+weight at least \(\lceil d/2\rceil\) by comparing a lift with its sum
+with the deleted word. Thus dimension at least three at distance six
+requires redundancy at least
+\((6-1)+(3-1)+(2-1)=8\) by two deletions. If redundancy is exactly
+eight and length at least fourteen, distance greater than six is
+impossible by the same bound starting at seven. Deleting a weight-six
+word then leaves at least eight positions at distance at least three
+and redundancy three. This is impossible since the check columns would
+have to be distinct nonzero binary triples.
 
-For \(19\le n\le 23\), the respective bounds \(h\le 2,2,3,3,4\)
-and \(l\le h\) contradict \(n-2l\le 2(26-n)\).
-For \(n=18\), \(h\le 2\) and \(1\le l\le h\).
-If \(l=1\) equality is necessary throughout the degree estimate,
-so all rows outside \(L\) have weight four. Rank two would require
-at least \(2(n-2)=32\) edges by the part argument above. Otherwise
-one degree-two row and two further independent rows have total weight
-ten, yet a nonzero combination belongs to \(V\), impossible.
-If \(l=2\), the two basis rows are independent even modulo \(V\).
-Every row outside \(L\) therefore differs from a member of \(L\) by
-a nonzero word of \(V\), so has degree at least eight. Its degree
-is at most \(4/3\) times its excess. The degrees outside \(L\) sum
-to at most \(16\cdot 4/3<2(18-4)\), again impossible. This proves
-the distance guarantee.
+For \(26\le n\le30\) the degree bound gives
+\(l\ge9,11,12,14,15\), respectively, while the shortening bounds give
+\(h\le6,6,7,7,8\). Thus the coefficient code has dimension at least
+three and redundancy at most \(h\), excluded by the preceding paragraph.
+For \(23\le n\le25\) the degree bound gives \(l\ge5,6,8\), respectively,
+contradicting \(l\le h\le4\).
+
+It remains to consider \(19\le n\le22\), where \(l\le h\le2\).
+Degree two must occur since \(m\le30<2n\). If \(l=1\), all \(p\)
+degree-two vertices have the same pair of neighbors, and lie outside
+that pair since there are no loops. The pair contributes at least
+\(2p\) to the degree sum. This gives \(2m\ge4p+4(n-2-p)>60\).
+
+If \(l=2\), its basis rows are independent even modulo \(V\).
+Every row outside \(L\) therefore differs from some member of \(L\)
+by a nonzero word of \(V\), so has degree at least eight. The total
+excess is at most 22, so at most three rows lie outside \(L\).
+A vertex outside \(K\) can only have neighbors with rows outside
+\(L\). Thus its degree is at most three and hence exactly two. It has
+no degree-two neighbor, by the definition of \(K\). Its two edges
+therefore go into \(K\), which has at most four vertices. This gives
+\(30\ge m\ge2(n-|K|)\ge30\). Equality forces \(n=19\),
+\(|K|=4\), and no edges inside \(K\). Every vertex of \(K\) then has
+only degree-two neighbors outside \(K\), so cannot itself have
+degree two. At least one of the four vertices has row in \(L\),
+hence all of its neighbors in \(K\), a contradiction.
+This proves the distance guarantee.
