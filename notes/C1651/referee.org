@@ -1,0 +1,145 @@
+#+title: Referee report on simultaneous central nonvanishing in tame abelian extensions
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58ba433cb814
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+The package starts with finitely many odd symmetric powers of non-CM
+elliptic curves over Q, allowing quadratic twists and assuming each
+central value is nonzero. It transfers this condition to every character
+of a single totally real abelian extension with all sufficiently large
+primary orders represented to arbitrary finite exponent and multiplicity.
+For a prescribed finite group it also gives a discriminant lower bound.
+
+The key step is to retain the indexed period at the exact character
+support. Its transition under deletion of a prime is invertible in the
+relevant local group ring. A finite Fourier argument then corrects any
+assignment away from finitely many primes simultaneously for all the
+characters required at a finite stage.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b9d4d03bbc
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+The most compelling result is the infinite extension with prescribed
+Frobenius, cyclic decomposition groups, arbitrarily slowly growing local
+degree bounds and Northcott finiteness. The uniform threshold as the
+splitting constraints grow is essential. The separate counting result
+uses a more economical supply of primes and merits its own statement.
+The initial central nonvanishing is indispensable since the trivial
+character occurs. The elliptic application is restricted to weight two.
+
+This review concerns the private theorem package in C1649/proof.org,
+C1649/2026-12-15-report.org lines 31–53, C1651/mixed.org and
+C1651/infinite.org. I take the specified analytic inputs as given.
+I have assessed neither priority nor the source texts of the imports.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b8b9887a26
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+1. The flag count gives the factors [n,k]_q squared by choosing image
+   and kernel. The remaining Gaussian indices are a−k and e. In the
+   twisted case the multiplier z^{e−a} leaves z^{−k}, hence z^k on
+   solving for the indexed translate. This agrees with the displayed
+   rank-two example. Reciprocity extends the triangular identity to
+   degree 2n. Substitution at −Z then kills all lower ranks modulo l.
+   This argument works even at a zero of the earlier functional.
+
+2. The fixed finite integral cohomology span controls the denominators
+   after projection for each old character. The projection only needs
+   algebraic linearity. In the decreasing induction the reduced old
+   values have order prime to l²−1, so the augmentation test survives.
+   In the tower the old values are exactly one at the new primes.
+   Deleting a coordinate removes its transition factor and projects
+   every other factor to its smaller version. This proves compatibility
+   after division and explains why a nonunit total mass is harmless.
+
+3. Restriction to an atom of least valuation gives integral normalized
+   masses on every finer cylinder. Every finite tail character thus has
+   unit integral on that atom. Fourier inversion supplies one head
+   character for the full convolution product. The fixed generator
+   coordinates ensure surjectivity independently of its choice.
+   Evaluating on the exact support permits the next induction step.
+
+4. The counting argument distinguishes maps on the variable inertia
+   coordinates, with multiplicity bounded by the automorphism group.
+   The imposed order p gives discriminant exponent |G|(1−1/p) there.
+   The largest prime is unique since d≤Y^{1/3}. The stated first
+   moment estimate retains at least half the weighted harmonic sum,
+   giving the claimed logarithmic power with the indicated input.
+
+5. For the tower the common quotient kills the radical subgroup by
+   centrality and inversion, even with dependent radicals. At l the
+   squarefree old conductor contributes at most l−1 to inertia, so
+   the asserted cyclotomic intersection also holds when l is itself
+   an old ramified prime. The solvable extension preserves each perfect
+   residual projection. Splitting controls the local degrees, and a
+   fresh full-order inertia group detects every new subfield element.
+   The bounded-height exclusion therefore proves Northcott finiteness.
+   The two reductions bound torsion uniformly and the permutation
+   argument yields equality of elliptic points given the rank input.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b7f8658bda
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+Present the finite transition and correction once, followed by the
+two prime selections. The finite count benefits from avoiding extra
+splitting in the old field. The infinite construction needs arbitrary
+ordering and achieves it by imposing that splitting. Explaining this
+difference early would clarify why both arguments appear.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b6cb474fca
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+I found no major mathematical defect under the stated imports. Preserve
+the distinction between a corrected mixed assignment and unrestricted
+single-primary products, and between the finite count and the subfields
+of one tower. The arguments establish precisely those distinctions.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b5e213ec74
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+1. The supplied prescribed-class excerpt ends at determinant one.
+   Spell out the signed trace test wherever this result is used.
+   For seed sign ε_i the forbidden eigenvalues satisfy z^a=ε_i
+   for some positive odd a≤2n_i−1. The negative-sign traces are the
+   negatives of the positive-sign traces. The union of both at the
+   largest exponent per curve bounds the loss uniformly, while the
+   actual signs determine the density δ. This also handles several
+   twists of the same curve.
+2. State that homomorphisms out of the profinite products are continuous.
+   This is used in passing to a finite set of coordinates. Distinguish
+   evaluation at the trivial character from the mass of the identity
+   singleton when writing ν(1).
+3. In the rank-two check say that the sum over the q−1 nonzero graphs
+   contributes z^{-1} times the indexed translate. This makes the
+   location of the index unambiguous.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27ae9-b667-7169-9fbf-58b4c9843509
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+Minor revision of the theorem package. The central deductions withstand
+review and the requested clarifications are local. I recommend proceeding
+to manuscript consideration, with the exact analytic hypotheses and
+the signed density calculation explicit. Publication merits and the
+finished exposition require a separate assessment.

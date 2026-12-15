@@ -1,0 +1,106 @@
+#+title: C1651 · Simultaneous nonvanishing in tame abelian extensions
+#+date: 2026-12-15
+
+* Decision and evidence
+:PROPERTIES:
+:ID: org:01a27ae9-b657-70d9-b1d9-35789765ac04
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+0/10 distinct external preprints read in full across this pass (including
+the reused local comparison source). See search.org, sol.org and terra.org
+for individual read depths, hashes, counts and access limits. The
+three full reads reported by Sol and Terra were local files. The
+directed checks and the separate private referee read concern deductions
+under the analytic imports. No public novelty verdict.
+
+Recommend a single analytic treatment. The inputs are a finite list of
+odd symmetric powers of non-CM elliptic curves with optional quadratic
+twists and nonzero starting central values. Use the fixed-class
+construction of C1649/proof.org. Keep its unrestricted one-prime product
+statement. Then present mixed.org and infinite.org as applications of
+the same finite-level calculation. The mixed case uses a fixed finite
+set of correction primes per stage. It does not permit arbitrary
+mixtures with no correction. Nothing here supplies a missing seed.
+
+* Priority and bounded extraction
+:PROPERTIES:
+:ID: org:01a27ae9-b657-70d9-b1d9-357785f5a242
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+- Fearnley–Kisilevsky–Kuwata already have arbitrary support in the
+  elliptic order-prime setting (sol.org). Fischer–Nordentoft explicitly
+  point to the Shalika case and already count simultaneous GL2
+  nonvanishing for abelian extensions. Retire independent priority for
+  that goal, the abstract correction step and the descending induction.
+  Their Theorem 3.2 and Corollary 3.3 give related and stronger control
+  of norms. Our minimum-cylinder argument uses only nonzero evaluation.
+- C1648 already traced the local Euler expression and the global period
+  comparison. The exact twisted specialization in mixed.org strengthens
+  the comparison. Do not present it as a separate paper.
+- Mazur–Rubin Theorem 4.1 already produces uncountably many stable
+  fields by a tower with prescribed splitting (search.org). Our
+  particular abelian group and local conditions are deductions here.
+  In weight two the construction is close to an iteration of available
+  methods. The case for a paper rests primarily on the joint higher-rank
+  analytic application. No exclusive claim for the field construction.
+
+The bounded screen found no statement with the whole combination among
+those checked. It does not clear absence claims. This extends C1648's
+extraction at the explicit higher-rank suggestion in Remark 4.1.
+Two candidates tested. First, simultaneous counting at mixed order
+works by preserving old periods, treating a whole primary factor at
+once and varying every order-p label at the last step. Second, repeated
+order primes in an infinite group work by imposing splitting at prior
+conductors. Both use the same period proof. No separate task for either.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27ae9-b657-70d9-b1d9-357643d6d13b
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+- Why should the threshold survive all primary steps? The projected
+  coefficients need only be bounded after scaling for each fixed old
+  list. A cylinder of minimum valuation gives a single correction set
+  for all tails. The residual units for older twists follow from the
+  prime divisors of l²−1 in descending order, or from auxiliary
+  splitting without any ordering.
+- What happens to the lower ranks? The twisted q-binomial transform
+  recovers the full unramified Euler relation. The rank-two example
+  distinguishes the triangular coefficient from the actual indexed
+  multiplier, correcting a missing Z in the initial example.
+- Is the infinite group compatible with small completions? Yes, by
+  stagewise splitting and the cyclotomic intersection calculation.
+  Every decomposition group can be cyclic. A finite exclusion at
+  each step gives Northcott. Terra's exact-depth refinement in
+  terra.org additionally controls all local b-parts in the single
+  prime construction.
+- The log exponent wδ−1 is a lower bound from the eligible primes.
+  Sharpness would require controlling vanishing outside them. No
+  optimality claim. The role of one fixed starting period, the
+  correction and local degrees is settled for the stated goals.
+  No incidental items outside the requested comparison and corollaries.
+
+Public surfaces unchanged. C1648 checked sym5-fano-rigidity and the
+private lane surfaces. There is no manuscript, summary, snapshot or
+claim ledger for this new theorem package. The C1650 consolidation
+plan stands. Obtain author approval for the audience and scope and
+record the source and claim ledger before any drafting or export.
+
+* Referee disposition
+:PROPERTIES:
+:ID: org:01a27ae9-b657-70d9-b1d9-357557a73995
+:ADDED: [2026-12-15 Tue 11:14]
+:END:
+
+The independent referee recommends minor revision of the private proof
+package under the imports, with no assessment of source texts or priority.
+The signed test is now explicit in mixed.org. The prescribed-class
+excerpt supplied to the referee stopped at determinant one. The full
+deduction is spelled out in the revised text and independently checked
+in terra.org. Added continuity of homomorphisms, defined total mass
+at the trivial character, and made the sum over nonzero rank-two graphs
+explicit. Preserve the two scope distinctions in the major comments.
+A manuscript would require its own review.

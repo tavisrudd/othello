@@ -151,6 +151,7 @@
 - [2026-12-15 Tue 09:58] [[file:../C1643/index.org][C1643]] — sym5-fano-rigidity generic rank, norm and joint growing-prime specialization together. Local v0.1.0 verified at 1cf8ad4.
 - [2026-12-15 Tue 10:32] [[file:../C1648/index.org][C1648]] — Bounded priority screen and extraction complete. Joint tame statement remains a candidate pending proof review. No public claims.
 - [2026-12-15 Tue 10:37] [[file:../C1649/index.org][C1649]] — Directed finite-level proof check complete. Added mixed odd powers and prescribed Frobenius. Imports and release boundaries recorded.
+- [2026-12-15 Tue 11:14] [[file:../C1651/index.org][C1651]] — Mixed abelian extension count and locally cyclic Northcott tower checked under imports. Referee clarifications applied. No public novelty claim.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

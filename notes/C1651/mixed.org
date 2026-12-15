@@ -77,7 +77,7 @@ by substitution X=−Z since J_h(−1)≡0 for h>0. Here β_j are the
 normalized elliptic monomials of C1649. All coefficients are l-integral
 by triangularity. In rank two, D_1(Z)=λ_1−Z−Z^{-1} and the actual
 indexed multiplier is E_q(Z)=Z λ_1−Z²−1. Indeed the two rank-zero
-cosets contribute z+z^{-1} and the q−1 nonzero graphs contribute
+cosets contribute z+z^{-1} and the sum over the q−1 nonzero graphs contributes
 z^{-1} times the indexed translate. In general D_k has Laurent
 exponents between −k and k by induction, so E_q is a polynomial.
 
@@ -119,7 +119,8 @@ in H's field is needed.
 Write B for the l-primary factor, of exponent l^m. Use a cyclic
 quotient Q_q of (Z/q)^× of order l^{d_q}, taking d_q=m when the
 depth-m condition holds and 1 otherwise. All these quotients kill U.
-Write Q=∏ Q_q over the eligible set. Each character factors through
+Write Q=∏ Q_q over the eligible set. All characters and homomorphisms from
+profinite groups here are continuous. Each finite-order character factors through
 some finite subproduct. For finite S form a group-ring element with
 complex coefficients by sorting the components of the full-rank
 period at T_η ∪ S by their ray labels in Q_S and weighting by η.
@@ -146,7 +147,8 @@ Each is a group-ring unit because the augmentation is a unit over a
 complete local ring of residue characteristic l on a finite l-group
 (reduce modulo the maximal ideal and use nilpotence of the augmentation
 ideal). Lifts commute with deleting other primes. This yields a bounded
-integral measure ν_{i,η} on Q with ν_{i,η}(1)≠0. Nonzero evaluation
+integral measure ν_{i,η} on Q with ν_{i,η}(1)≠0. Here 1 denotes the trivial character,
+so this value is the total mass. Nonzero evaluation
 at χ implies nonzero P at T_η ∪ supp χ by evaluating there. In
 particular we propagate the exact period needed for the next step.
 
