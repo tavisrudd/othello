@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Read the paper](strand_deletion_images.pdf) · [Source](strand_deletion_images.tex)
 
-Which integral Burau matrices at −1 have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is #P-complete, even for pure braid words with commuting images. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
+Which integral Burau matrices at −1 have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is #P-complete, even for pure braid words with commuting images. For every matrix in the reduction the shortest lift has quadratic length in the number of strands. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
 
 ## What a level can miss
 
@@ -26,7 +26,10 @@ For each choice, one representative of the matrix must pass all
 the requested deletions. The supplied word need not be that representative.
 A graph records which pairs of strands cannot both be left out.
 Checking a proposed set is fast. Finding one of a specified size can
-encode the accepting inputs of a Boolean circuit.
+encode the accepting inputs of a Boolean circuit. Every matrix obtained
+by this reduction has a pure word of quadratic length in the number
+of strands. Even if purity is dropped, a shorter order is impossible
+because every wire contributes to a large determinant.
 
 There is a different question when several sets are given in advance.
 Each set may have its own representative. Only the largest requests
@@ -43,7 +46,8 @@ and those one size smaller can affect the index of the intersection.
   determine membership and the cost of one more deletion.
 - [Strand labels](labels.tex) removes the choice of the moving strand.
 - [Families of requests](families.tex) computes the index from cycle ranks and odd cycles.
-- [Choosing strands](selection.tex) constructs short braid words for the counting reduction.
+- [Choosing strands](selection.tex) turns accepting inputs into feasible strand sets.
+- [Shortest lifts](words.tex) constructs words for the reduction and proves the matching lower bound.
 - [Three and four strands](rank-one.tex) uses the free quotient and
   computes the remaining translation and central coordinates.
 

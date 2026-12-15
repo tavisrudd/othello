@@ -27,7 +27,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Which integral Burau matrices at \(-1\) have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is \(\#\mathrm P\)-complete, even for pure braid words with commuting images. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
+Which integral Burau matrices at \(-1\) have a pure braid representative that becomes trivial upon deletion of any one of a prescribed set of strands? For at least five strands we determine the images, indices and least contained principal congruence levels. The first and last letters of meridian words control which classes lift. After dividing the matrix increment by its initial power of two, membership uses at most three bits per entry in suitable coordinates. We compute intersection indices using only requests of maximum size or one smaller. For sets of at least five strands a graph describes all feasible choices. With the size as input, existence is NP-complete and counting is \(\#\mathrm P\)-complete, even for pure braid words with commuting images. For every matrix in the reduction the shortest lift has quadratic length in the number of strands. On four strands two or more deletion conditions give infinite index. We describe the images by their free group projections and integral lifts.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -145,7 +145,10 @@ list and meet every edge. This makes it easy to check a proposed
 set. Yet finding whether one exists is NP-complete when \(k\)
 is part of the input, and counting the sets is \(\#\mathrm P\)-complete
 (Theorem~\ref{thm:selection}). Even a pure braid word can encode
-the hard instances. The question is about its matrix, so another
+the hard instances. In the circuit reduction every resulting
+matrix admits a word of quadratic length in the number of
+strands, and every lift needs at least this order of length
+(Theorem~\ref{thm:words}). The question is about its matrix, so another
 braid with the same image may pass tests that the input braid fails.
 
 \input{integral}
@@ -155,6 +158,7 @@ braid with the same image may pass tests that the input braid fails.
 \input{labels}
 \input{families}
 \input{selection}
+\input{words}
 \input{rank-one}
 \input{disclosure}
 \input{references}

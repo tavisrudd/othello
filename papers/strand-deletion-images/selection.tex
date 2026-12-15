@@ -48,7 +48,8 @@ NP and \(\#\mathrm P\). For fixed \(k\) we can test all
 \smallskip
 \noindent\emph{From circuits to covers.}
 We count accepting inputs to a Boolean circuit of fan-in at most
-two. This suffices for any \(\#\mathrm P\) function. Fix the instance
+two. Each gate and each constant has its own output wire. A wire
+denotes one signal with arbitrary fan-out. This suffices for any \(\#\mathrm P\) function. Fix the instance
 in its polynomial-time verifier and leave the fixed-length witness
 bits free. Unrolling the deterministic computation for its polynomial
 time bound gives a polynomial-size circuit, with a unique computation
@@ -102,44 +103,9 @@ isolates. This forces all \(n\) labels, whereas \(n-k=2b\ge2\).
 Feasibility passes to subsets, proving the assertions at all sizes
 once we construct the words.
 
-\smallskip
-\noindent\emph{Words for the edge factors.}
-For \(j\ge i+2\) and \(h\ge1\) we construct a pure word of length
-\(O(nh^2)\) with image \(I+2^h E(a_i,a_j)\). First take \(h=1\)
-and \(j=i+2\). On its four coordinates
-\(C=\sigma_i\sigma_{i+1}\sigma_{i+2}\) sends
-\[
- (a,b,c,d)\longmapsto(d+2\alpha,a,b,c),
- \qquad \alpha=a-b+c-d .
-\]
-It preserves \(\alpha\), so \(C^4\) adds \(2\alpha\) to each
-coordinate and has image \(T_{a_i+a_{i+2}}^2\). Since the two
-vectors are orthogonal, \(C^4\sigma_i^{-2}\sigma_{i+2}^{-2}\)
-is pure and gives the required mixed term. For \(j\ge i+3\),
-\(\sigma_i\sigma_{i+1}\) takes \(a_i\) to \(a_{i+1}\) and fixes
-\(a_j\). Repeating and conjugating the gap-two word back costs
-\(O(n)\) letters and preserves purity.
-
-For \(h\ge2\) write \(x=a_i,\ y=a_j\). Choose consecutive chain
-vectors \(u,v\) perpendicular to both, in order so that
-\(\pair u v=1\). Deleting \(i,j\) and their neighbours from the
-chain leaves at least \(n-7\) indices in at most three intervals,
-so a consecutive pair exists for \(n\ge12\). For
-\(U=E(x,u)\) and \(V=E(y,v)\) the tensor convention gives
-\[
- UV=-x\otimes y,\qquad VU=y\otimes x,\qquad
- U^2=V^2=UVU=VUV=0.
-\]
-Hence for \(\ell=\lfloor h/2\rfloor\) and \(q=h-\ell\),
-\[
-            [I+2^q V,I+2^\ell U]=I+2^h E(x,y).
-\]
-Both inputs again use nonadjacent chain indices, which we may
-reorder by symmetry. Expanding the recursive commutators gives
-at most \(4^{\lceil\log_2 h\rceil}\) base words or inverses,
-as each step halves the exponent index up to rounding and uses
-four subwords. This proves the length bound. With \(h=k\) the
-product over all edges takes \(O(n^3k^2)\) letters, written out
-in polynomial time. Evaluating it gives the matrix encoding as
-well, with the same count.
+Theorem~\ref{thm:words} below supplies a pure word in \(O(n^2)\)
+signed Artin letters for this matrix, in polynomial time,
+using \(k\le n\). Its construction uses only the form and the
+two-coordinate generator blocks. This finishes the reduction for
+both encodings.
 \end{proof}

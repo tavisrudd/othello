@@ -1,0 +1,191 @@
+\subsection{Shortest lifts of the circuit images}\label{sec:words}
+
+Count signed Artin letters, allowing any braid with the stated
+matrix. For even \(n=2m\ge12\) and a simple graph \(J\) on the
+\(m\) pairs, put
+\[
+       g_J(w)=I+\sum_{\{i,j\}\in E(J)} w_{ij} E(z_i,z_j),
+       \qquad z_i=a_{2i-1},
+\]
+where the weights are nonzero even integers.
+Write \(\ell(g)\) for minimum length, without requiring purity.
+
+\begin{theorem}\label{thm:words}
+For a common weight \(2M\ne0\), every \(g_J(2M)\) has a pure
+word of length \(O(n^2+n\log |2M|)\), constructible in polynomial
+time in \(n\) and the bit length of \(M\). This order is sharp
+in the worst case. For \emph{every} circuit image of
+Theorem~\ref{thm:selection}, in any order of the vertices,
+\(\ell(g)=\Theta(n^2)\).
+\end{theorem}
+
+Logarithmic length for large elementary powers is familiar in
+arithmetic groups. See Riley \cite[Proposition~2.1]{Riley} for
+the special linear group and Cohen \cite[\S4]{Cohen} for
+symplectic shortcuts. In the adjacent Artin alphabet we must also
+pay for distance along the chain. We pay this cost once per row,
+even when a row has many neighbours.
+
+\begin{proof}
+\emph{One edge.}
+For \(j\ge i+2\) we can write \(I+2E(a_i,a_j)\) in
+\(O(j-i)\) letters. First take \(j=i+2\).
+On its four coordinates \(C=\sigma_i\sigma_{i+1}\sigma_{i+2}\)
+sends
+\[
+ (a,b,c,d)\longmapsto(d+2\alpha,a,b,c),
+ \qquad \alpha=a-b+c-d .
+\]
+It preserves \(\alpha\), so \(C^4\) adds \(2\alpha\) to each
+coordinate and has image \(T_{a_i+a_{i+2}}^2\). Since the two
+vectors are orthogonal, \(C^4\sigma_i^{-2}\sigma_{i+2}^{-2}\)
+is pure and gives the required mixed term. For \(j\ge i+3\),
+\(\sigma_i\sigma_{i+1}\) takes \(a_i\) to \(a_{i+1}\) and fixes
+\(a_j\). Repeat and conjugate the gap-two word back.
+
+\smallskip
+\noindent\emph{One row.}
+On consecutive pairs the word
+\(\sigma_{2i}\sigma_{2i-1}\sigma_{2i+1}\sigma_{2i}\)
+interchanges \(z_i,z_{i+1}\), by applying the two-coordinate
+blocks to \(1100,0011\). It fixes every other pair vector.
+For \(x=z_i\) and \(y\) a sum of other pair vectors, we can
+therefore write \(I+2E(x,y)\) in \(O(n)\) letters. Move pair
+\(i\) to one end and sweep across the list. At a selected neighbour
+use the constant-length adjacent word conjugated back by the
+current permutation word. For example, with neighbours \(2,4\)
+and centre \(1\) the sweep begins
+\[
+   (1,2,3,4)\ \longrightarrow\ (2,1,3,4)\
+     \longrightarrow\ (2,3,1,4).
+\]
+Insert the adjacent operation at the first and last positions.
+In general, if the successive routing prefixes satisfy
+\(P_{j+1}=S_jP_j\), multiply \(P_j^{-1}W_jP_j\) in reverse time
+order, with \(W_j=I\) at skipped positions. The prefixes telescope
+to single swaps between positions. The conjugates are pure and
+their increments add by orthogonality.
+
+\smallskip
+\noindent\emph{Scaling a row.}
+Partition the \(m\) pairs into three groups of size at least two.
+Assign each edge to one union of two groups containing it and
+to one of its endpoints. There are at most \(3m\) rows indexed
+by union and endpoint. Each has two spare pairs from the omitted
+group. With \(O(n)\) letters route the centre and the spares to
+the first three positions. Now \(x=a_1\). Put \(u=-a_4,v=a_3\).
+Then \(\pair u v=1\) and the plane they span is perpendicular
+to \(x\) and \(y\). We have a linear-length word for
+\(B=I+2E(y,v)\) since \(v\) is a pair vector.
+
+On this plane \(A=T_u T_v^{-1}\) has matrix
+\(\left(\begin{smallmatrix}2&-1\\-1&1\end{smallmatrix}\right)\).
+Its power traces \(b_j\) there satisfy
+\[
+ b_0=2,\quad b_1=3,\qquad b_{j+1}=3b_j-b_{j-1}.
+\]
+The sequence \(1,b_1,b_2,\ldots\) grows geometrically with ratios
+at most three. Greedy expansion gives
+\(L=c_0+\sum_{j=1}^d c_j b_j\) for any \(L\ge0\), with digits
+\(0\le c_j\le2\) and \(d=O(\log(2+L))\). On the plane,
+\(A^j+A^{-j}=b_j I\). Multiply conjugates of \(I+2E(x,u)\)
+by \(A^j\) for \(-d\le j\le d\), with multiplicity \(c_{|j|}\)
+and the middle term taken just \(c_0\) times. The base word has
+constant length by the one-edge construction. Successive powers
+telescope. The result in \(O(1+d)\) letters is
+\[
+                 D=I+2L E(x,u)+c Q_x
+\]
+for an integer \(c\), since \(A\) fixes \(x\) and products of
+two mixed terms are multiples of \(Q_x\), killing all further
+terms.
+
+The unwanted \(Q_x\) annihilates both \(E(y,v)\) and \(E(x,u)\)
+on either side. With \(U=E(x,u)\), \(V=E(y,v)\), we have
+\(UV=-x\otimes y,\ VU=y\otimes x\), and
+\(U^2=V^2=UVU=VUV=0\). Thus
+\[
+                       [B,D]=I+4L E(x,y).
+\]
+Take \(L=\lfloor |M|/2\rfloor\), add the unscaled row if
+\(M\) is odd, invert for negative \(M\) and undo the routing.
+All nonpure words occur inside conjugations. This gives the
+claimed constructive upper bound, including polynomial time
+to choose the digits and write the letters.
+
+\smallskip
+\noindent\emph{Two lower bounds.}
+For the cut after pair \(s\), let \(C_s\) be the weighted
+adjacency submatrix from the first \(s\) vertices to the rest.
+As in the cut argument for adjacent binary addition gates
+\cite[Lemmas~5.2 and~7.7]{KMS}, track the block in the first
+\(2s\) rows and last \(n-2s\) columns. It starts at zero.
+Under left multiplication only a letter at index \(2s\) can
+change its rank, and that changes one row. The odd rows and
+even columns of the final block give \(-C_s\) since
+\(\pair{e_{2j}}{z_i}=-\delta_{ij}\). Thus
+\[
+             \ell(g_J(w))\ge\sum_{s=1}^{m-1}
+                              \operatorname{rank}_{\mathbf Q} C_s .
+\]
+For an induced matching \(F\), the crossing edges exhibit a
+weighted permutation minor at each cut. An edge from 1 to 4,
+for example, contributes at all three intervening cuts.
+Taking instead all odd rows and even columns on the endpoints
+of \(F\) gives a minor with absolute determinant
+\(\prod_{e\in F}|w_e|^2\). Every signed letter has Euclidean
+operator norm at most \(1+\sqrt2\) on every exterior power,
+since its only singular values different from one are
+\(1+\sqrt2,\sqrt2-1\). We obtain
+\begin{equation}\label{eq:matching}
+ \ell(g_J(w))\ge\sum_{\{i,j\}\in F}|i-j|,\qquad
+ \ell(g_J(w))\ge\frac{2\sum_{e\in F}\log |w_e|}{\log(1+\sqrt2)} .
+\end{equation}
+Taking the matching \(i\leftrightarrow i+\lfloor m/2\rfloor\)
+for \(1\le i\le\lfloor m/2\rfloor\) proves worst-case sharpness.
+
+Finally let \(W\) count circuit wires. There are at most \(W\)
+gate and constant tests combined, each with at most four allowed
+assignments. Hence \(2W\le m\le6W+1\) and \(k=2t\ge2W\) from
+the wire cliques. These cliques induce a matching of size \(W\)
+because distinct wire tests involve disjoint variables.
+The second bound in \eqref{eq:matching} gives at least
+\(2Wk/\log_2(1+\sqrt2)\) letters for every lift. Since \(k\le n\),
+the upper bound matches.
+\end{proof}
+
+\begin{corollary}\label{cor:weights}
+For maximum degree at most \(\Delta\), \(\Delta\ge1\),
+\[
+ \ell(g_J(w))=\Theta_\Delta\!\left(
+       \sum_{\{i,j\}\in E(J)}(|i-j|+\log |w_{ij}|)\right).
+\]
+If each possible edge independently takes a weight in
+\(\{0,2,\ldots,2(2^h-1)\}\), with zero denoting absence and
+\(h\ge1\), the worst length over all graphs is \(\Theta(n^2h)\).
+\end{corollary}
+\begin{proof}
+Greedily partition the edges into at most \(2\Delta^2\) induced
+matchings. An edge forbidden by \(ij\) meets a neighbour of \(i\)
+or \(j\), accounting for at most \(2\Delta^2\) edges including
+\(ij\). Apply \eqref{eq:matching} to a class of greatest total
+cost. Conversely move \(j\) beside \(i\) and route the two
+inside a window of four consecutive pairs to its first and
+fourth positions. The middle pairs are spares. The one-row
+proof inside this window costs \(O(\log|w_{ij}|)\) letters,
+and routing and returning cost \(O(|i-j|)\).
+
+For independent weights, use the \(h\) binary digits of half
+the weights as separate graphs when \(h\le n\), at total cost
+\(O(n^2h+nh^2)\). When \(h>n\) use single edges at cost
+\(O(n^3+n^2h)\). For the converse the odd-row, even-column
+entries distinguish \(2^{h\binom m2}\) images. Words of length
+at most \(l\) give at most \(2^{O(n+l)}\) images. Record counts
+per index in unary with delimiters, the signs in occurrence order
+at each index, and the binary interleaving for each two consecutive
+indices. The interleavings together cost at most \(2l\) bits.
+These data prescribe the order on equal and neighbouring indices.
+All linear extensions differ by adjacent swaps of incomparable
+letters, by moving each desired first letter to the front in
+turn. Such letters commute. This proves the bound.
+\end{proof}
