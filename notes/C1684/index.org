@@ -1,0 +1,80 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1684
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1681 Lean epic following the C1679 dependency review
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c09-8106-722f-a181-f91bda39e2e7
+:ADDED: [2026-12-15 Tue 16:28]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 16:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 16:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1684 — Prove the four-unit kernel and the two-plus-delta dimension bound
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c09-8106-722f-a181-f91a68a80bbd
+:ADDED: [2026-12-15 Tue 16:28]
+:END:
+
+Use sections/04-selmer-upper-bound.tex prop:unit-kernel and cor:two-plus-delta.
+See [[file:../C1681/index.org][the epic]] and [[file:../C1679/2026-12-15-dependencies.org][source map]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c09-8106-722f-a181-f91988763021
+:ADDED: [2026-12-15 Tue 16:28]
+:END:
+
+Private notes/C1684 and the owned part of =papers/sym5-fano-selmer/lean/=.
+No TeX, paper README, public coverage, mirror or foreign build changes.
+
+* TODO Prove the four-unit kernel and the two-plus-delta dimension bound
+:PROPERTIES:
+:ID: org:01a27c09-8106-722f-a181-f91898c9460e
+:ADDED: [2026-12-15 Tue 16:28]
+:END:
+
+- [ ] On the negative projected units use (0,2,4,4),(4,4,1,4) mod 7.
+  Prove joint surjectivity and the exact kernel (a,b,6a+3b,a).
+- [ ] Lift to a finite-dimensional ambient space containing the four
+  units with quotient dimension δ. Derive the kernel dimension 2+δ.
+- [ ] Bound a space injecting into that kernel. Keep arithmetic
+  comparison, unit basis and class-group dimension explicit.
+
+Standards and review
+
+- [ ] Read =AGENTS.md=, =lean/AGENTS.md= and =papers/style-guide.md=
+  completely. Check the applicable named-expert routing entry in
+  =notes/2026-07-07-named-expert-personas-context.md= before proof work.
+  Load only matching dossiers. Follow the paper-specific scope.
+- [ ] State conventions, exact hypotheses, trust and conclusions in
+  scholarly module headers and public docstrings. No private references.
+  Prefer explicit inputs. A missing classical result may be isolated
+  with pinpoint source, dependency audit and replacement plan.
+- [ ] Use the guarded queue with explicit package root, serial profile,
+  leaf before import-only gate, exact trace confirmation and per-terminal
+  =#print axioms=. Reject unexpected axioms, sorry and hidden evaluation.
+- [ ] Freeze the revision. Record named directed reviewer, evidence,
+  issue dispositions and recheck. For a cold read use fresh Astra or
+  Fable without prior discussion, brief or reviews. Follow
+  =notes/editorial/review-workflow.md= and request a journal report
+  covering contribution, significance and scope, correctness, exposition
+  and organization, major and minor comments and reasoned recommendation.
+  A directed check cannot replace a cold read.
+- [ ] Review the whole owned closure before claiming coverage. Apply
+  =notes/formal-annotation-conventions.md= before annotation changes.
+  Record exact modules, declarations, replay and remaining gaps in a
+  dated report, run ej + tt, review incidental findings, check and commit.
