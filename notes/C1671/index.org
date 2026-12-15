@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1671
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved pursuing the logarithmic loss in the existing paper
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27bb5-96ca-76f8-9e9d-771fa49d785b
+:ADDED: [2026-12-15 Tue 14:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 14:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1671 — Test positive proportion for fixed p in odd-symmetric-nonvanishing
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27bb5-96ca-76f8-9e9d-771ec7e5be64
+:ADDED: [2026-12-15 Tue 14:57]
+:END:
+
+Test positive proportion for fixed p in odd-symmetric-nonvanishing
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27bb5-96ca-76f8-9e9d-771d47a1a37b
+:ADDED: [2026-12-15 Tue 14:57]
+:END:
+
+Private work in notes/C1671 only. Seek a fixed-p lower bound of order Y or prove and delimit an obstruction in the proposed method.
+
+* TODO Test positive proportion for fixed p in odd-symmetric-nonvanishing
+:PROPERTIES:
+:ID: org:01a27bb5-96ca-76f8-9e9d-771c30618e5b
+:ADDED: [2026-12-15 Tue 14:57]
+:END:
+
+Compare the information in the multiplication estimate with the full system of deletion identities. Record hypotheses and failure cases in a dated report.
