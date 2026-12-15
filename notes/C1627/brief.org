@@ -17,6 +17,8 @@ Proposed for Tavis, based on 023ab77d2. Proposed alias =cycle-power-cusps=. The 
 
 Explain why the degree of a power of a cycle can vary through essentially identical proportions yet the variation of theta depends on which side is approached. For a reduced ratio \(a/c>2\) the numerator determines both exponents. The left slope diverges and the right slope vanishes at every such rational. The abstract should name the graph convention, both exponents, positive leading constants and the finite sampling consequence. Keep the proof mechanics, literature dates, AI history, and the quantum route of discovery outside the headline.
 
+Use \(\vartheta(E_r)\) or T(r) for the graph parameter in public prose. The private calculations use capital theta as a function of the ratio. Graph readers also use that symbol for Shannon capacity, which has no such theorem here. Define adjacency by strict distance and print the complementary graph explicitly on first use. At an integer verify the edgeless graph convention before quoting the product.
+
 A reader should be able to predict the two slopes at any rational and the best loss from replacing a closed circle by M samples. Show why a finite formula does not by itself make continuity transparent when the denominators diverge.
 
 * Proof order
@@ -28,7 +30,7 @@ A reader should be able to predict the two slopes at any rational and the best l
 1. Define the fraction graph and distinguish theta of the graph from that of its complement. State the cusp and sampling results first. Establish monotonicity by rounding.
 2. Use the Bachoc–Pêcher–Thiéry formula exactly as stated. Take Farey neighbours to split the two lists of endpoint zeros. Pairing all unchanged progressions recovers the base rational polynomial.
 3. Factor out the remaining two progressions by the sine and gamma products. Give the quadrature error with its essential vanishing at zero. The Fourier integral recovers the limit without assuming continuity.
-4. Average the periodic leading term. Evaluate the signed integral by one integration of the differential equation. Keep the positive constant as a finite average times a beta integral. Give the bound from [[file:../C1624/rational-check.org][the directed audit]] or a stronger verified replacement.
+4. Average the periodic leading term. Evaluate the signed integral by one integration of the differential equation. Keep the positive constant as a finite average times a beta integral. Present the leading constants from [[file:../C1624/rational-check.org][the directed audit]]. Use [[file:../C1624/rational-second.org][the smooth Fourier proof]] for the sharper remainder. Reserve the all-orders expansion for an appendix if it survives the final review.
 5. Show finite sampling via the rational colouring argument in [[file:finite.org][the circle note]]. Place periodic Turán duality adjacent to this, including change of variable, inversion and interchange of left and right.
 6. Include [[file:../C1624/uniform.org][the arithmetic large-ratio law]] only after verifying the independent coefficient argument and its priority. Use the integer calculation as a check. Do not print two full proofs of the same theorem.
 
