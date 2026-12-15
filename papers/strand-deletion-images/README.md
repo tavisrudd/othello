@@ -1,5 +1,7 @@
 # Symplectic Images of Strand-Deletion Subgroups of Braid Groups
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25222179-blue.svg)](https://doi.org/10.5281/zenodo.25222179) · Originally published 2026-12-15 ([10.5281/zenodo.25222180](https://doi.org/10.5281/zenodo.25222180))
+
 Tavis Rudd · December 2026
 
 [Read the paper](strand_deletion_images.pdf) · [Source](strand_deletion_images.tex) · [Visual guide](visual_proof/guide.pdf)
