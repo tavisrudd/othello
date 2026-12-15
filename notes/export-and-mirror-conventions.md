@@ -203,7 +203,10 @@ citation blocks. Preserve those blocks during link changes.
 - [ ] After Tavis creates the public repo and pushes `main`, preview from
   the monorepo root with `python3 papers/scripts/paper-pages.py <repository>`.
   Use the registered name for every command. Omitting it selects the full
-  active paper registry.
+  active paper registry. Preview and `--apply` skip sites recorded in each
+  checkout's `.git/paper-pages-enabled`. The cache has no expiry. Use
+  `--refresh` to reconcile configuration changes made on GitHub. `--check`
+  always checks live and updates the configuration cache.
 - [ ] If the preview says `would-enable`, give Tavis the exact command
   `python3 papers/scripts/paper-pages.py --apply <repository>` for the handoff.
   He can also select **Settings → Pages → Deploy from a branch → main → /
