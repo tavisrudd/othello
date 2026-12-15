@@ -1,0 +1,264 @@
+#+title: C1638 — Buying helpers before failures
+#+date: 2026-12-15
+
+* Question and provenance
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a25c4d483443
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+Private proof record. Fix a nonzero space \(T\) of requested functionals.
+Buy a set of helpers once. After learning which purchases failed, choose
+a linear repair for all of \(T\) from the survivors. The repair may change
+with the loss. A radius \(R\), when imposed, limits the support of each
+repair. A purchase budget limits the union available before any failures.
+
+- =compositional-recovery=, =sections/03-positive-density.tex= at
+  =91f9eac53=, =thm:minimal-support-confinement= and the following definition
+  of \(\varepsilon_{j,T}\), supply the one-scenario interface.
+- =surviving-multiple-losses=, =main.tex= at =74daae051=,
+  =thm:selection=, =lem:projection=, =lem:seed= and the final proof, supply
+  the full-span algorithm, successive spanning sets, polynomial specialization
+  and exterior compression. That paper credits Bentert et al., Kundu et al.
+  and Fomin et al. for the corresponding earlier methods. The two adaptations
+  below accommodate a prescribed subspace even when survivor ranks vary.
+- =high_weight_grs_cosets= supplies the motivating syndrome problem. Its
+  =sections/02-overview.tex= discusses a different zero-sum obstruction
+  at the even diagonal. The classification below concerns a specified
+  syndrome on a finite evaluation set and is proved directly.
+
+The arguments are mathematical. No implementation, timing, formalization,
+external priority assessment or publication claim is attached.
+
+* The first purchase that needs external helpers
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a25b75108dc9
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+For the concatenation in =thm:minimal-support-confinement= take an
+\(L\)-linear outer code projecting onto block \(j\), a represented inner
+encoder and \(0\ne T\le U_P\). All individual helper coordinates are
+vulnerable. A purchase \(A\) is feasible if any loss of at most \(k\)
+members leaves a recovery of \(T\). Write \(\epsilon_k\) for the least
+cardinality of a feasible purchase whose local part fails this test in
+the inner code. Empty minima are infinite. Use unrestricted repair radius
+for now. Then \(\epsilon_0=\varepsilon_{j,T}\) and
+\[
+                  \epsilon_{k+h}\ \ge\ \epsilon_k+h
+                  \qquad(k,h\ge0).
+\]
+Indeed a feasible purchase for \(k+h\) contains more than \(k+h\)
+coordinates, since the nonzero target cannot be recovered from nothing.
+Choose at most \(k+h\) local losses witnessing local failure and pad
+to exactly \(k+h\) losses in \(A\). Remove any \(h\) of these. The
+remaining purchase tolerates \(k\) losses globally and fails locally
+after the local members of the remaining \(k\) losses. This proves the
+inequality, including the infinite case. A minimal feasible purchase
+using an external helper necessarily fails the local test, and conversely
+minimizing inside any witness to local failure produces such a purchase.
+The same argument works throughout with one fixed repair radius.
+
+Thus if \(\delta_j(O^\perp)>R+1\), the inclusion-minimal purchases
+tolerating \(k\) losses through purchase size \(R+k\) are precisely
+the embedded local ones. Indeed \(\epsilon_0>R\) by the cited theorem.
+A locally minimal purchase cannot shrink globally since every subset
+is local and the outer projection is onto. This also transfers arbitrary
+nonnegative prices subject to that size cap. With a per-repair radius of
+\(R\) the same distance hypothesis transfers *all* minimal purchases,
+regardless of size, by applying the cited theorem separately after each
+loss. The additive gain in purchase size uses individual vulnerable
+coordinates. With safe helpers the padding argument can fail.
+
+Sharpness simultaneously in both parameters. Over a field with at least
+\(R+k+1\) points take an outer evaluation MDS code of length \(R+k+1\)
+and dimension \(R\ge1\), with inner repetition of length two. Request
+one copy at \(j\). The least dual weight touching \(j\) is \(R+1\),
+by independence of any \(R\) evaluation columns and dependence of any
+\(R+1\). Buying one copy at each of the other \(R+k\) positions suffices.
+Any proper subpurchase can be reduced by at most \(k\) failures to fewer
+than \(R\) positions, which cannot span the target. The local part is
+empty and \(\epsilon_0=R\), since any purchase with no local recovery
+uses only external copies. Thus \(\epsilon_k=R+k\).
+
+* A deterministic algorithm for a prescribed target
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a25afe5f331b
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+Let \(V=\mathbb F_q^r\), \(0<t=\dim T\le r\), and \(m,k\ge1\).
+Each indexed purchase is a safe or vulnerable subspace given by a basis
+with a nonnegative integer price. Vulnerable dimensions are bounded by
+\(1\le b\le r\). A loss removes a whole vulnerable purchase. Write
+\(W\) for the juxtaposed basis columns of a selection. The test is
+\[
+                T\subseteq\operatorname{im}W_{\bar F}
+             \quad\text{for every allowed loss } |F|\le k.
+\]
+For code recovery use helper columns in message dual space. Solving on
+a basis of \(T\) and extending linearly recovers a normalized system.
+Here the repair radius is unrestricted. A complement quotient would
+give false positives already for \(T=\langle e_1\rangle\) and a sole
+safe purchase \(\langle e_1+e_2\rangle\) modulo \(\langle e_2\rangle\).
+
+A minimum-price selection or a report of infeasibility after
+exhausting the search can be obtained deterministically in
+\[
+ m\,2^{O\left(r[k\log(r+1)+(kb+\min(t,r-t))\log q]\right)}
+\]
+field and indexing operations, with the same bound on price additions
+and comparisons. As in =surviving-multiple-losses=, input basis reduction
+and bit costs of price arithmetic are separate. In particular a single
+target has the original full-span asymptotic bound.
+
+** Common reductions
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a259e2f88eda
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+An optimum uses at most \(N=(k+1)r\) purchases if one exists.
+Extract the owners of basis columns of the current sum and remove that
+batch, repeating until exhausted or \(k+1\) batches are chosen. In the
+latter case some batch survives whole. It spans every omitted purchase,
+so the retained survivors span the same space as all original survivors
+under any allowed losses among the retained purchases. Nonnegative
+prices justify discarding the rest.
+
+For either search let \(M\) consist of safe columns and a list of
+distinguished columns. The latter are the vulnerable columns in purchase
+order, followed in the first search only by a fixed basis matrix \(B\)
+of \(T\). Put \(a=t\) with this suffix and \(a=0\) without it. Let
+\(L=Nb+a\) and choose the least positive \(h\) satisfying
+\[
+                q^h>L\binom Nk q^{kb+a}.
+\]
+For every selection of size at most \(N\), there exists a matrix \(G\)
+with \(h\) columns over \(\mathbb F_q\) such that \(MG=0\) and, for every
+allowed \(F\), its rows on the lost positions together with the suffix
+have column space equal to the projection of \(\ker M\) there. Moreover
+the distinguished rows in a fixed field basis are \(x^j\), starting at
+\(j=0\), for one \(x\in\mathbb F_{q^h}\) with at most \(r\) exceptions.
+No prior rank or feasibility assumption is needed.
+
+To see this choose a basis from the safe columns for their sum and extend
+it to a basis of the actual column space with distinguished columns.
+Set safe nonpivots to zero, give the other nonpivots independent variables,
+and solve for pivot coefficients to obtain a relation. This parametrizes
+every possible distinguished projection of a relation, since the safe
+pivots can absorb every residual in the safe span. Replace each free
+variable by the monomial \(X^j\) at its position. For each maximal loss
+and each linear form on the tested coordinates that is nonzero on the
+projected kernel, the resulting polynomial is nonzero by distinctness of
+the monomials. Its degree is below \(L\). With \(v\) vulnerable purchases
+there are \(\binom{v}{\min(v,k)}\le\binom Nk\) maximal losses. The field
+size therefore avoids all forbidden roots at some common \(x\).
+Expand the coefficients into rows over the base field. Equality of
+annihilators gives the claimed equality of projected spaces on maximal
+losses and hence on their subsets. Only pivots require exceptions.
+
+** The small-target search
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a258ba9c72dc
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+Use \(M=[W\mid B]\). For each allowed \(F\) require
+\[
+          \operatorname{rank}G_{F\cup B}-\operatorname{rank}G_F=t,
+\]
+where subscripts denote row positions, including the fixed suffix when
+shown. This difference is the dimension of the possible suffix values
+when lost entries vanish in the relations carried by \(G\). If it equals
+\(t\), survivors can balance every target. Conversely feasibility gives
+all suffix values in the true kernel with those entries zero. The common
+reduction preserves this joint projection exactly.
+
+Scan purchases for each \(x\), skipping or taking each index, with state
+given by the count selected, the ordered vulnerable dimensions, the
+exception positions and values, and the running sum of matrix products
+\(D=\sum_i W_iG_i\). Try all allowed exception choices and values for
+new distinguished rows, and arbitrary rows on safe columns. Append the
+fixed suffix for free by the same distinguished rule and add \(BG_B\)
+to \(D\). Require \(D=0\) and the rank tests. Within each state keep just
+a cheapest prefix with predecessor. The remaining input and all final
+tests see identical data for any two prefixes of that state. The common
+reduction ensures an optimum survives. There is no test that the
+purchased columns span the ambient space.
+
+** The small-codimension search
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a257e9fb8570
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+Put \(c=r-t\). Guess the actual selected span \(S\supseteq T\) and an
+ordered independent list of at most \(c\) forms on \(S\) vanishing on
+\(T\). Denote their span by \(U\). One can enumerate \(S\) by adding at
+most \(c\) vectors to \(T\), and then list the forms, in \(q^{O(rc)}\)
+choices up to polynomial factors. Disallow purchases outside \(S\).
+Require each chosen form to vanish on all selected safe columns and to
+have nonzero evaluations on at most \(k\) selected vulnerable purchases.
+Record each such row of evaluations sparsely by vulnerable block number
+and values. These requirements can be enforced as the scan proceeds.
+
+Use \(M=W\) and require ordinary spanning of \(S\), as well as \(WG=0\).
+For each loss let \(d_F\) count its columns and compute from the recorded
+rows
+\[
+       u_F=\dim\{\lambda\in U:\lambda W_{\bar F}=0\}.
+\]
+Require \(\operatorname{rank}G_F=d_F-u_F\). Indeed, since \(W\) spans
+\(S\), \(\pi_F\ker W\) is the kernel of the surjection from lost
+coefficients to \(S/\operatorname{im}W_{\bar F}\). Its dimension is
+\(d_F-\dim\operatorname{Ann}_S(\operatorname{im}W_{\bar F})\), with
+annihilators taken in \(S^*\). The tested rank is at most that dimension,
+which is at most \(d_F-u_F\). Equality forces every survivor annihilator
+into \(U\), so survivors span \(T\). Conversely for a feasible selection
+take \(U\) spanned by all survivor annihilators over allowed losses.
+They vanish on \(T\). A basis chosen from their union has the required
+sparse evaluations. The common reduction realizes every required rank.
+
+To enforce ordinary spanning, mark any subset of the new columns at each
+step, retaining only independent marks, and add their total number \(p\)
+to the state. At termination require \(p=\dim S\). Within each state sort
+by price and keep a basis of the exterior products of the marks in
+\(\bigwedge^p S\) by greedy elimination. If a discarded product admits a
+successful suffix, wedging with the suffix marks is nonzero on it, hence
+on some retained product of no greater cost in its expression. All
+intermediate marks on that extension remain independent. All other tests
+read only the state, including the sparse evaluations. This proves the
+replacement argument at every layer.
+
+** Complexity and a check
+:PROPERTIES:
+:ID: org:01a2790c-f9b5-713d-bd9d-a25625413a0e
+:ADDED: [2026-12-15 Tue 02:33]
+:END:
+
+We have \(h\log q=O(k\log(r+1)+(kb+a)\log q)\) by
+\(\binom Nk\le(2er)^k\). Deterministic construction by exhaustive monic
+irreducibility testing and scanning all \(x\) cost \(q^{O(h)}\) up to
+polynomial factors. Before the optional sparse rows and exterior records,
+the state count for each scan is bounded by
+\[
+                (N+1)(b+1)^N(1+Lq^h)^r q^{rh}.
+\]
+One can pad the dimension list with zeros after discarding zero purchases.
+Each sparse row has at most \(\binom Nk q^{kb}\) possibilities by padding
+its support to \(k\) positions among \(N\). The exterior records add a
+factor at most \(2^r\) after summing over \(p\). Per record at most
+\(1+2^{2r}q^{rh}\) choices suffice for skipping, rows, exceptions and
+marks. Sorting, elimination, state updates and all final tests fit a
+polynomial in these bounds, \(r,h,N\) and \(\binom Nk\), using maximal
+losses only. In the second search a final pass on maximal losses implies
+feasibility for every subloss by monotonicity. These bounds give the
+displayed time by choosing the cheaper search.
+
+For a check take \(T=\langle e_1\rangle\), a vulnerable purchase
+\(\langle e_1,e_2\rangle\) and another \(\langle e_1\rangle\), with
+\(k=1\). Both are needed. Losing the first drops the span by one,
+so the ordinary full projection test would reject the selection. Here
+\(U=\langle e_2^*\rangle\) and the first loss requires rank one on its
+two columns, exactly as supplied by the relation between the copies.
