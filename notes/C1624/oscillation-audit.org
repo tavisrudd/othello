@@ -1,0 +1,194 @@
+#+title: C1624 · Exact fourth-order profile of the circle frontier
+#+date: 2026-12-14
+
+* Result and directed check
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-52215f515b8c
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+I checked the real envelope and oscillation proof in
+[[file:polygon-check.org][the polygon audit]] at 6e95a8019. I use the circle criterion as input.
+With its notation \(a=\pi/2,\ K_0(q)=q\tan(a/q),\
+M_q=(1-1/q)K_0(q),\ V(t)=\{t\}(1-\{t\})\), the lower bound in (2)
+is sharp. As real \(q\to\infty\),
+\[
+ K_*(M_q)=K_0(q)+q^{-4}H(q)+o(q^{-4}),\qquad
+ H(x)=\frac{\pi}{4}\sum_{j=1}^\infty\frac{V(jx)}{j^4}.
+\]
+The error is uniform in the fractional part. The proof below is analytic.
+
+The two places where a change of normalization would matter both check out.
+The jump in the derivative of g is \(2q^2C(\cos(2\alpha)-1)=-\pi^2\).
+The resulting zero Fourier term \(C-1\) gives exactly (1). Positivity
+of \(C-g(0)\) follows from \(1-\sin(2\alpha)/(2\alpha)\le
+\pi^2/(6q^2)<1/q\). Equality requires the orbit of the atom at zero
+to avoid the punctured open arc, which gives the claimed integer condition.
+
+In the lower bound proof, the Fejér kernel at width \(\lfloor q\rfloor\)
+has integral against \(\mu\) of \(1+O(q^{-1})\) and the atom alone
+contributes at least \(1-1/q\). Thus modulation costs \(O(q^{-1})\)
+uniformly. In the centering test the two moment identities cancel the
+linear term at the edge of the tent and the powers \(x^{-2},x^{-4}\)
+in the expansion of the rational factor of f. Oddness kills the odd
+powers. This gives the required summable second derivative bound with
+J fixed. The two limits in the bound for \(b_1\) are in the right order.
+The positive and negative frequencies together give \(a/2=\pi/4\).
+I found no defect in (1) or (2).
+
+* Rational phases and a positive grid
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-522060545289
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Fix coprime \(1\le r<b\), and let \(p=bN+r,\ q=p/b\) with \(N\to\infty\).
+Put \(v_j=\{jr/b\},\ k_j=\lfloor jq\rfloor\) for \(1\le j<b\).
+We seek a probability on the p-grid with weights
+\[
+ \mu_l=\frac1p\left(1+2\sum_{j=1}^{b-1}U_j\cos(2\pi k_j l/p)\right).
+\]
+For large N the frequencies \(\pm k_j\) are distinct and nonzero
+modulo p, since \(p-k_{b-j}=k_j+1\) and the adjacent centers are q
+apart. The weights sum to one. Prescribe \(\mu_l=0\) for \(1\le l<b\).
+
+** Solving the equations
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-521f354a5997
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Write \(z=1/p\). The equations read
+\[
+ 1+2\sum_j U_j\cos(2\pi(jl/b-v_j lz))=0.
+\]
+Keep one row for \(1\le l\le b/2\), and for \(1\le l<b/2\)
+take the difference of rows l and \(b-l\), divided by z. This system
+is analytic at zero. Up to a nonzero constant the limiting difference
+rows are \(\sum_j v_j U_j\sin(2\pi jl/b)=0\).
+By finite Fourier inversion on the odd subspace these say
+\(v_jU_j=v_{b-j}U_{b-j}\). In the retained rows the cosine transform
+of the even vector with entries \(1\) at zero and \(U_j+U_{b-j}\)
+elsewhere vanishes off zero. Thus \(U_j+U_{b-j}=1\), also at
+\(j=b/2\) when present. The unique solution is \(U_j=1-v_j\).
+
+Consequently the system is invertible for sufficiently small z and
+its solution is positive with \(U_j=1-v_j+O_b(z)\). In each retained
+row the term linear in z from expanding the cosine has zero coefficient
+at the limiting solution by the sine equations. Fourier inversion again
+gives \(U_j+U_{b-j}=1+O_b(z^2)\). In particular,
+\[
+ \lambda=\mu_0=b/p+O_b(p^{-3})=1/q+O_b(q^{-3}).
+\]
+
+** Positivity between the prescribed zeros
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-521ec695e57d
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+For \(l\equiv h\bmod b\) write \(x=l/p\). Then \(p\mu_l\) is the
+value at x of
+\[
+ P_h(x)=1+2\sum_j U_j\cos(2\pi(jh/b-v_j x)).
+\]
+Let \(d\equiv r^{-1}h\bmod b,\ 0\le d<b\). Permuting by \(j\mapsto bv_j\)
+shows that \(P_h\) converges in \(C^2\) on compact sets to
+\[
+ F_b((d-x)/b),\qquad
+ F_b(t)=b^{-1}\left|\sum_{m=0}^{b-1}e^{2\pi i mt}\right|^2.
+\]
+By evenness of the grid weights it suffices to use \(0\le x\le1/2\).
+The limit is strictly positive there except at \(x=0\) when \(h\ne0\).
+In that case the zero is quadratic. Thus for some fixed neighborhood
+of zero \(P_h\) is strictly convex for large p. Its roots include
+\(h/p\) and \((h-b)/p\) by the prescribed zeros and evenness, taking
+\(1\le h<b\). These are adjacent points of this residue class. Every
+sample in that neighborhood is therefore nonnegative. On the remaining
+compact interval positivity follows from uniform convergence. This
+proves positivity on the whole grid.
+
+* Cost and exact adjustment of the mean
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-521dd338dcf6
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+The Fourier coefficients of this probability are one on \(p\mathbf Z\),
+\(U_j\) on \(\pm k_j+p\mathbf Z\), and zero elsewhere. For each
+positive integer j the only frequencies near \(jq\) are its floor
+and ceiling, with coefficients tending to \(1-\{jq\},\{jq\}\)
+respectively, or a single coefficient one for integral \(jq\).
+The sine expectation tends to \(1/a\) by the absolutely convergent
+series and the absence of frequencies \(0<k<\lfloor q\rfloor\).
+Set K equal to its reciprocal, and let \(M=K(1-\lambda)\).
+Deleting the atom from \(K\mu\) gives a feasible pair \((M,K)\).
+There is no mass at \(0<|t|<1/q\).
+
+For this pair (1) has only the Fourier sum on the right. At each
+frequency \(k=jq+D,\ |D|\le1\), its multiplier times \(q^4\)
+is bounded by \(O(j^{-4})\) and tends to \(D^2/(4j^4)\) for each
+fixed j and displacement along this progression. The weighted second
+moment tends to \(V(jr/b)\). Dominated convergence, with \(K\to a\),
+gives
+\[
+ C(K-K_0)-g(0)(K\lambda-K_0/q)=q^{-4}H(r/b)+o_b(q^{-4}).
+\]
+Since \(g(0)=O(1/q)\), the atom estimate implies
+\(K-K_0=O_b(q^{-4})\) and \(M-M_q=O_b(q^{-3})\).
+
+Write \(B(M_q)=K_0(q)\). Differentiation gives
+\(B'(M_q)=-g(0)/(C-g(0))\). Thus the last display measures the
+vertical excess above the tangent at \(M_q\), multiplied by
+\(C-g(0)\to1\). Mix the constructed pair with the integer contact at
+N or \(N+1\) on the opposite side of \(M_q\), as needed. The weight
+of that contact is \(O_b(q^{-1})\) since its horizontal distance is
+of order \(q^{-2}\) at fixed nonzero phase. Its excess above the
+tangent is \(O(q^{-4})\) by bounded curvature of B near a. Affinity
+therefore gives the required upper bound at exactly \(M_q\).
+
+* Passage to arbitrary phases
+:PROPERTIES:
+:ID: org:01a277d1-4b51-71fe-a45d-521c08a19456
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+For \(q=N+\theta_N\) with \(\theta_N\to\theta\in(0,1)\), bracket
+the limiting phase by fixed rationals \(u<\theta<v\) in \([0,1]\).
+Use convexity between \(M_{N+u}\) and \(M_{N+v}\). The scaled chord
+error for B is \(O((v-u)^2)\) since \(M'_q\sim a/q^2\). Thus the
+limsup of \(q^4(K_*(M_q)-B(M_q))\) is at most
+\(\max(H(u),H(v))+O((v-u)^2)\). Continuity of H and (2) give the
+limit. The phases 0 and 1 already follow from (2). Compactness now
+gives the stated uniform remainder.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d1-4b50-7702-b541-3a236410fce8
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+The simultaneous variance question in the polygon audit is settled.
+The adjustment of the paired coefficients costs only \(O_b(1/p)\)
+while forcing an exact empty arc. No uniform estimate in b is needed.
+
+The ej + tt check also identifies the limiting curvature. For integer
+N use \(M=M_N+ax/N^2\), subtract the tangent to B at \(M_N\) from
+\(K_*(M)\), and multiply by \(N^4\). Since the corresponding real
+parameter is \(N+x+o(1)\) locally uniformly and \(B''(a)=2a/3\),
+the resulting convex functions converge locally uniformly to
+\[
+ \frac{\pi^3}{24}x^2+H(x).
+\]
+In distributions the second derivative of \(V(jx)\) is
+\(-2j^2+2j\sum_{l\in\mathbf Z}\delta_{l/j}\).
+After summation the constant cancels the smooth curvature, leaving
+\[
+ \frac{\pi}{2}\zeta(3)
+ \sum_{\substack{r\in\mathbf Z,\ b\ge1\\(r,b)=1}}b^{-3}\delta_{r/b}.
+\]
+The sum is locally finite as a measure by comparison with
+\(\sum b^{-2}\). This is a statement about the scaled limit.
+Whether the unscaled frontier has corners at particular finite
+budgets would require exact supporting lines there. No such inference
+is needed for the fourth-order result.
