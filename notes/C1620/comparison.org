@@ -1,0 +1,136 @@
+#+title: C1620 · Redundant directions, reduction and Cayley coordinates
+#+date: 2026-12-14
+
+* Scope and framing
+:PROPERTIES:
+:ID: org:01a2779f-b278-7017-b1d6-18ae218120b2
+:ADDED: [2026-12-14 Mon 19:54]
+:END:
+
+Zero external sources read at full text, four partial reads. This
+supplements the [[file:../C1573/weighted-sources.org][basis comparison]] for [[file:chart.org][the integral chart]] (private
+draft, read in full at the time of this check). Statements about
+implications are my comparisons. No priority verdict or change to a
+published claim.
+
+The free lift preserving the pairing matrix has a close precedent in
+Sjöstrand. The odd-prime Cayley bijection for the ambient congruence
+filtration and its algebraic mechanism are established tools. For a
+paper, lead with the exact generation question. Which coefficients
+can actually be attained by words in the specified powers? The
+path bounds must suffice for *all* admissible symplectic increments
+in the lifted coordinates. One can then project that answer to any
+list, even at two. I did not find this combination in the passages
+below. The screen is too narrow for a first-in-literature claim.
+
+* Four passage checks
+:PROPERTIES:
+:ID: org:01a2779f-b278-7017-b1d6-18adbe84b812
+:ADDED: [2026-12-14 Mon 19:54]
+:END:
+
+All versions are arXiv preprints, accessed via the shared PDF cache
+and Poppler text. Cache keys omit the version suffix. SHA-256 values
+identify the PDFs. No claim about a journal version.
+
+- Jonas Sjöstrand, arXiv:2312.03933v1. Read depth: partial. Abstract
+  opening, definition of the transvection group and graph at the
+  start, §6 free construction on p. 9, Theorem 6.1 and proof through
+  the first commuting diagram and its verification.
+  SHA-256 5f36b160a165d4c020e7b03bcb37c585102d3299af41e79d4fa7f9976573c130.
+  A finite spanning set S over a field is replaced by a basis
+  indexed by S with the same pairings. The map back intertwines each
+  transvection with the same parameter. The theorem identifies the
+  original dual action with restriction to the pullback image. This
+  addresses group actions as well as orbits. The definition allows
+  every nonzero field parameter. The intertwining calculation itself
+  survives restricting the parameters generator by generator.
+  Credit the free lift explicitly. Here a hyperbolic enlargement
+  supplies a split embedding even for nonprimitive, repeated or
+  nonspanning data. Simply taking the span and forgetting the ambient
+  lattice can lose the action, as a single nonzero direction acts
+  trivially on its own line.
+
+- Victor Kleptsyn and Evgeny Smirnov, arXiv:1401.6160v3.
+  Read depth: partial. Paragraph crossing pp. 15–16 from the
+  restriction of a graph to the definition of restriction of a
+  Lagrangian by coisotropic reduction.
+  SHA-256 35539171637c00c4465225ad85d47e2fb8235f51dbd156adf6e1bb945a44296f.
+  Their coordinate model over the field of two elements drops
+  hyperbolic pairs by intersection and quotient. It is a concrete
+  analogue of the underlying linear operation. Its object here is a
+  Lagrangian, whereas the chart descends a group action.
+
+- Michitaka Miyauchi and Shaun Stevens, arXiv:1212.0525v1.
+  Read depth: partial. Opening of §1 on the field, §1.3 definitions
+  of lattice and endomorphism sequences, §1.5 self-duality and
+  normalization through the Cayley bijection.
+  SHA-256 8c386610e7be90a9ac8a04f5b64985100c796e5f9cedf1473e5147a8c2bc476a.
+  At odd residual characteristic the skew lattice at positive level
+  maps bijectively to the corresponding filtration subgroup by
+  \(x\mapsto(1+x/2)(1-x/2)^{-1}\). For the ambient symplectic
+  congruence group this gives exactly the coordinate used in the
+  chart. To match their even-period normalization use
+  \(\Lambda(i)=p^{\lceil i/2\rceil}L\). The exponents at i and 1−i
+  sum to one, so their duality condition holds with d=1. Index 2k
+  then means divisibility by \(p^k\). This ambient calculation
+  does not identify the image of the specified generators.
+
+- Carlos A. M. André, Pedro J. Freitas and Ana Margarida Neto,
+  arXiv:1502.01512v1. Read depth: partial. Abstract opening,
+  definitions surrounding (1c) and (1d) through the skew subspace.
+  SHA-256 697e6414393b3cd00093659ad5f344923d55f2ab6a6596c542a1976023d90cc4.
+  In their nilpotent finite-field algebra setting of odd characteristic,
+  the Cayley map intertwines the involutions and identifies skew
+  elements with fixed group elements. The same algebraic identity
+  explains the odd case here. On coefficient arrays use the product
+  \(C\star D=C\Omega D\) and involution \(C^*=-C^t\).
+  The equation in the chart is exactly
+  \((1+C)^*\star(1+C)=1\) after adjoining a unit. Finite quotients
+  over the integers modulo prime powers need not be field algebras.
+  The direct formula in the chart avoids that hypothesis. The
+  triangular choice of B at two deserves separate attention because
+  these odd-characteristic arguments use division by two.
+
+* Discovery screen
+:PROPERTIES:
+:ID: org:01a2779f-b278-7017-b1d6-18acd1e09ca9
+:ADDED: [2026-12-14 Mon 19:54]
+:END:
+
+Web search, 2026-12-14, short responses. Each pair gives the number
+of citation-bearing blocks returned, then hits on title, URL and
+snippet together, retaining duplicates. Split on runs of at least
+16 hyphens followed by newline. R12 returned an explicit empty
+result. Final case-insensitive filter over the responses after
+exploratory title checks, verbatim
+
+#+begin_example
+cayley|transvection|symplectic reduction|coisotropic|semisimple types|algebra groups
+#+end_example
+
+Promoted by proximity to the free lift, coisotropic quotient, p-adic
+filtration or algebra involution. Unpromoted results remain leads.
+All four target preprints were accessible. No citation graph
+enumeration. MathSciNet NOT COVERED (authentication), Google Scholar
+NOT COVERED (automated access). No additional zbMATH search in this
+supplement.
+
+- R0 (9, 9) site:arxiv.org "Cayley transform" p-adic symplectic group lattice ideals symplectic Lie algebra principal congruence subgroups odd
+- R1 (7, 7) site:arxiv.org "Cayley" "lattice" symplectic group filtration bijection pro-p subgroups Lie algebra semisimple characters classical groups Stevens
+- R2 (16, 16) p-adic symplectic "transvections" subgroup "Cayley transform" congruence ideals lattice exact generated
+- R3 (18, 16) symplectic transvections "symplectic reduction" generated graph lifted subgroup transvections p-adic isometry degenerate symplectic group
+- R4 (10, 6) site:arxiv.org classical algebra groups Cayley transform involution finite odd characteristic unitary group Lie algebra fixed points subalgebra supercharacters
+- R5 (10, 6) site:arxiv.org symplectic group local ring Cayley transform residue characteristic two Lie algebra filtration dyadic groups lattice transvections
+- R6 (12, 3) "Cayley transform" "classical groups" "lattice sequence" bijection compact subgroups p-adic Stevens Skodlerack semisimple characters
+- R7 (18, 10) "Cayley map" "filtration" classical groups lattice bijection p-adic Moy Prasad odd orthogonal groups
+- R8 (1, 1) site:arxiv.org "Cayley" "lattice sequence" Stevens classical groups c(x) skew-symmetric bijection
+- R9 (13, 6) symplectic group Cayley transform characteristic two symplectic graph Lagrangian complements symmetric forms symplectic automorphisms arbitrary characteristic
+- R10 (16, 13) symplectic group transvections subgroup lift "symplectic reduction" parabolic projection isotropic subspace monodromy powers transvections
+- R11 (9, 9) site:arxiv.org Miyauchi Stevens "Semisimple types" p-adic classical groups
+- R12 (0, 0) site:arxiv.org "symplectic reduction" "transvection" isotropic vector finite symplectic group transvections subgroup quotient stabilizer symplectic
+- R13 (6, 6) site:arxiv.org "transvections" symplectic stabilizer "quotient" degenerate symplectic space lift subgroup integral transvections reduced Burau
+- R14 (10, 9) site:arxiv.org "symplectic reduction" isotropic subspace linear symplectic quotient lagrangian Grassmannian quadratic forms graphs symmetric tensors
+- R15 (10, 10) site:arxiv.org "symplectic" "transvections" generated by spanning set independent vectors graph radical quotient symplectic transvection groups degenerate integral lift
+- R16 (6, 0) site:arxiv.org symplectic transvections "lifts" "degenerate" lattice symplectic vector space linear combinations graph transvection groups universal basis
+- R17 (1, 1) site:arxiv.org "Orbits under dual symplectic transvections" linearly independent reduction spanning kernel
