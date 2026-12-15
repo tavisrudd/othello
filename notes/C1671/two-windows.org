@@ -1,0 +1,144 @@
+#+title: Full conductor range in odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27bb8-138a-71da-a913-82d21878652d
+:ADDED: [2026-12-15 Tue 14:59]
+:END:
+
+Use the hypotheses and notation of §6 at 71c8555ff. For a fixed
+nonempty finite seed list, sufficiently large fixed p, each m≥1 and
+arbitrary fixed finite exclusions, the lower bound holds with
+
+  N_m(X) ≫ Y (log Y)^{−κ},   κ = (w/p) ∑_{d>0} d β_d,
+  w=p−1,   Y=X^{1/(p^{m−1}(p−1))}.
+
+In particular κ=2/(p²−1) for one seed (E,1,1), since the failed
+conditional density is p/(p²−1) and both roots there are 1.
+This improves the exponent by exactly ρ∑β_d λ_d in the notation
+of the published proof. It does not give a fixed-p positive proportion.
+
+* The change of prime ranges
+:PROPERTIES:
+:ID: org:01a27bb8-138a-71da-a913-82d10f13e0ce
+:ADDED: [2026-12-15 Tue 14:59]
+:END:
+
+Retain the reserved character at r₀ and the independent selections
+of §6, with λ_d=w(1−d/p), up to Z=Y^c, c<1/(24w). Allow every
+failed prime up to Z, without the lower cutoff. Put L=log log Y.
+As before call the selected unit primes R and the selected failed
+primes S. The odds are w/r and λ_{d(q)}/q respectively.
+Write a=wδ, b'=∑β_d λ_d. Then a+b'=1−κ. Mertens gives normalizer
+asymptotic to a positive constant times (log Y)^{1−κ}.
+We only need comparability. As before, ∏_{R∪S}q ≤ Y^{1/3}
+with probability at least 3/4 by the first moment of its logarithm.
+
+For the columns of the matrix of linear forms in eq:leading take
+the union of the two windows
+
+  log log r ≤ L/5                 and     log log r ≥ 4L/5.
+
+With probability 1−o(1) each contains between .18L and .21L
+selected columns, since each mean is aL/5+O_p(1), a→1, and the
+variances are at most the means. Also n=|S|≤2wβL with probability
+1−o(1), since b'≤wβ, β>0. Set l equal to the combined column
+count. For sufficiently large p we have n≤l/8 and
+h=⌊l/3⌋≤.14L. We show that no nonzero row combination over F_p
+has support ≤h on these columns, except on a set of probability
+o(1). This suffices over every extension by minors.
+
+* Combinations involving a row with log log q > L/4
+:PROPERTIES:
+:ID: org:01a27bb8-138a-71da-a913-82d0e0e58900
+:ADDED: [2026-12-15 Tue 14:59]
+:END:
+
+Condition on the selected small columns and all rows up to L/4
+in the log log coordinate. Expose subsequent selected rows in order.
+Given the previous rows, for a combination involving the new row to
+vanish on all but at most ⌊.14L⌋ small columns, its restriction
+must lie in the previous span after some such deletion. Each residue
+vector is equally frequent on invertible classes modulo the product P
+of the small columns by CRT. Hence the exceptional fraction is at most
+
+  2^{.21L} p^{2wβL−.04L} = exp(−Ω_p(L)),
+
+while the count bounds hold. Only stop on the upper row cap or a
+failure of this span test. No independence among previous rows is
+needed. Since log P ≤ .21L exp(L/5), P≤√x throughout this range.
+Brun–Titchmarsh and partial summation bound exceptional reciprocal
+mass by O(L) times this fraction. Conditional on the history the
+probability the next selection is exceptional is at most w times
+that mass. The span is static until that selection. Summing over
+O(L) trials costs o(1). Take the last row with nonzero coefficient
+in any proposed dependence. This covers all combinations of this type.
+
+* Combinations supported on rows with log log q ≤ L/4
+:PROPERTIES:
+:ID: org:01a27bb8-138a-71da-a913-82cf14ab1fb1
+:ADDED: [2026-12-15 Tue 14:59]
+:END:
+
+Freeze those rows only and assume their count is at most 2wβL.
+For each nonzero vector of coefficients take representatives
+0≤c_q<p and set B=∏ q^{c_q}. At a large column r the combination
+vanishes precisely when B is a p-th power modulo r. Since r≡1 mod p
+and r is outside pB, this is complete splitting in
+
+  K = Q(μ_p, B^{1/p}).
+
+Indeed the residue quotient at r has kernel the p-th powers, and
+over F_r one root gives all roots. A prime dividing B to exponent
+between 1 and p−1 is unramified in Q(μ_p), so the root extension
+has degree p by valuations. K is Galois of degree pw. The relative
+polynomial discriminant divides the bound furnished by p^p B^{p−1}
+in absolute value (the field discriminant divides the polynomial
+discriminant). Thus log |disc K| ≪_p 1+log B ≪_p L exp(L/4).
+
+For x≥X₀=exp(exp(4L/5)), effective Chebotarev gives uniformly
+π_split(x) ≤ (2+o(1)) Li(x)/(pw). Indeed the degree is fixed,
+(log |disc K|)²=o(log X₀) uniformly, and even bounding the possible
+exceptional term by Li(x) suffices. See Thorner–Zaman (1.2), p. 1,
+arXiv:1803.02823v3, cached PDF SHA-256
+3c019952ee21660631da1b51811c1fbc034e613f8415b84ddc360557bd5a7695.
+This uses a uniform estimate, not pointwise Chebotarev for changing K.
+
+Ignore the good-prime restriction for an upper bound. The expected
+number of selected zero columns in the large window is at most
+
+  w ∑_{X₀≤r≤Z, split} 1/r ≤ (2/(5p)+o(1)) L
+
+by partial summation. For this fixed vector it is a sum of independent
+indicators. For large p the probability of ≥.03L zeros is at most
+(e·.5/(.03p))^{.03L} by the exponential moment bound. This beats the
+union over at most p^{2wβL} vectors since wβ=O(1/p).
+On the column count event the support therefore exceeds .15L.
+The two failure bounds are unconditional after averaging their own
+histories and adding the probability of count failures. Neither uses
+conditioning on the success of the other.
+
+* Completion
+:PROPERTIES:
+:ID: org:01a27bb8-138a-71da-a913-82cec7dff9da
+:ADDED: [2026-12-15 Tue 14:59]
+:END:
+
+The rank lemma now applies unchanged. Filtering by degree in the
+other variables restores their factor w per variable. For every
+selected support satisfying these conditions, eq:weight supplies
+
+  ≥ (1/2) w^{|R|} ∏_{q∈S} λ_{d(q)}
+
+assignments even after appending one more unit prime (with its extra
+factor w). The successful event including the product bound has
+probability ≥3/4−o(1). For b=∏_{R∪S}q append a unit prime between
+Y/(2r₀²b) and Y/(r₀²b). There are ≫ Y/(b log Y) choices by fixed-field
+Chebotarev and it is uniquely largest. As in §6 the discriminant cost
+of r₀ is at most r₀² in Y units, and each other prime costs itself.
+The reserve ensures exact degree. Conjugation over the unramified
+coefficient field gives every prime-to-p power. For p-divisible powers
+only the reserved unit component can remain. At most φ(p^m) characters
+per field and the normalizer above prove the bound. The common tail
+and mutual splitting follow by the published finite-list argument.
