@@ -1,0 +1,63 @@
+#+title: odd-symmetric-nonvanishing • Directed comparison of exponents
+#+date: 2026-12-15
+
+Zero external works read in full. Three preprints consulted in part.
+This supplements [[file:../C1661/count.org][the earlier comparison]]. It checks the precise benchmark
+and the analytic input, without a priority verdict or a citation-graph
+claim. No change to the novelty ledger or any novelty statement.
+
+* Sources and inferences
+:PROPERTIES:
+:ID: org:01a27bd6-81cc-74df-a095-829d07654452
+:ADDED: [2026-12-15 Tue 15:33]
+:END:
+
+All three from the shared cache via pdftotext. Only the versions
+identified here were checked.
+
+- partial · Kriz and Nordentoft, Horizontal p-adic L-functions,
+  arXiv:2310.20678v3, SHA-256
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf.
+  Definition 4.1 and Theorem 5.9 (5.25), (5.27), text lines
+  2910–23, 4135–51, 4165–81 and 4188–4203. Our specialization
+  for order p and a single elliptic seed with nonzero central
+  value removes precisely trace two from primes 1 mod p, apart
+  from fixed exceptions. The loss 1−α is p/(p²−1). In the tame
+  degree-p comparison the conductor cutoff is Y. The revised
+  2/(p²−1) is for nonvanishing. Retain their valuation distinction.
+- partial · Fischer and Nordentoft, Diophantine rank stability and
+  non-vanishing of L-functions, arXiv:2606.31646v1, SHA-256
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  Theorem 5.3 (5.5)–(5.6), lines 2574–80, 2584–98 and the
+  character-to-field passage 2709–21. Their simultaneous field
+  result states an exponent below one. Do not use it to infer
+  a specific optimal exponent or a conductor comparison for m>1.
+- partial · Thorner and Zaman, A unified and improved Chebotarev
+  density theorem, arXiv:1803.02823v3, SHA-256
+  3c019952ee21660631da1b51811c1fbc034e613f8415b84ddc360557bd5a7695.
+  Page 1 (1.2) and opening of §2, lines 26–48 and 471–76 checked
+  in C1671. The estimate recalled there is unconditional. Our use
+  fixes the degree while varying the field, bounds the possible
+  exceptional term by Li(x), and checks the discriminant uniformly.
+  Cite their displayed estimate as recalled there.
+
+* Targeted web screen
+:PROPERTIES:
+:ID: org:01a27bd6-81cc-74df-a095-829cfb453c48
+:ADDED: [2026-12-15 Tue 15:33]
+:END:
+
+Web search, 2026-12-15, medium results. Screened the returned titles
+for results on central nonvanishing of fixed-order twists by conductor
+or field discriminant, or a matching rank argument with residue symbols.
+Inspected additional snippets in searches 1 and 3 for ambiguous entries.
+Counts below are result entries before deduplication. The first two
+preprints above are the relevant benchmark texts retained. No attempt
+to enumerate all citations. MathSciNet, Google Scholar, zbMATH and
+citation graphs NOT COVERED in this pass. No intended benchmark
+was inaccessible. No absence claim.
+
+- 1 [20] "non-vanishing" "Nordentoft" elliptic curves cyclic extensions logarithmic exponent prime order twists 2026 nonvanishing fixed order
+- 2 [18] "nonvanishing" "symmetric powers" Dirichlet characters prime order twists "central" elliptic 2026 cyclic fields quantitative
+- 3 [18] "Kummer" "Brun-Titchmarsh" residue symbol matrix rank cyclic extensions discriminant prime counting nonvanishing L-values
+- 4 [7] site:arxiv.org "non-vanishing" twists "fixed order" elliptic curves characters 2026 Nordentoft positive proportion horizontal L-functions
