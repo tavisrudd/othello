@@ -54,3 +54,21 @@ through d7115901b leave these arguments and theorem references intact.
   both returned 404. At publication verify the live PDF and page jumps, set the
   footer to the verified landing page, rebuild, and integrate the accordion
   without the private preview notice. Retain the paper's own navigation.
+
+* Integration supersedes the private preview
+:PROPERTIES:
+:ID: org:01a27bbb-c11e-71f0-85b4-ce8d2380e02d
+:ADDED: [2026-12-15 Tue 15:03]
+:END:
+2026-12-15. The authoritative version is now in papers/edit-robust-summaries
+at 230153566. The earlier files here are a review snapshot. Per Tavis, use
+GitHub Pages even before the first push. All nine footers target
+https://tavisrudd.github.io/edit-robust-summaries/ and the README uses the
+Pages PDF and page fragments. Do not restore the temporary cover link.
+After publication check HTTP responses and the PDF viewer's page jumps.
+
+The combined make check reproduced both PDFs and all nine images. Relative to
+the reviewed images only the footer pixels changed. Inspected each changed
+region in colour and grayscale. PyMuPDF confirmed each URI. The panel checker
+and visual_accordion.py passed. Firefox on the integrated GFM preview at 390
+and 1200 pixels checked image loading, both sets of page targets and returns.

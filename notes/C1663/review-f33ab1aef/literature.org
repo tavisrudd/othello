@@ -136,3 +136,39 @@ access. No published theorem-number verification from preprints alone.
 : "fork-free" "grid" forbidden subposet problems grid Gerbner counting sets
 : "k-skyband" "space" size estimation worst case fixed grid storage bits dominance top-k encoding
 : "fork-free" "counting" subsets of a grid poset enumeration antichains logarithm
+
+* Follow-up on the unnamed grid reference, 2026-12-15
+:PROPERTIES:
+:ID: org:01a27bbb-c14d-7733-9189-7dbc3926c9ba
+:ADDED: [2026-12-15 Tue 15:03]
+:END:
+Question from [[file:../audit.org][audit]], gap 5. Does the Sudakov, Tomon and Wagner
+reference supply a grid fork estimate uniform in the number of leaves?
+Targeted web search and manual identification, no exhaustive citation search.
+Tomon's [[https://sites.google.com/view/istvantomon/publications/list-of-publications][publication list]] (bibliography entries only, Wagner matches) gives
+two candidates. Both preprints below are cached. Neither was read in full.
+No journal comparison. The audit does not uniquely identify the intended work.
+
+- Sudakov, Tomon and Wagner, [[https://arxiv.org/abs/1911.09533][Uniform chain decompositions and applications]],
+  v1, PDF pp. 14–15 definitions and Theorem 3.1, p. 17 forbidden
+  subposets discussion. Theorem 3.1 assumes a power bound on grid extremal
+  size and derives a Boolean lattice bound. The application cites Tomon's
+  constant depending on P and defines normalized limits for fixed P. Those
+  steps do not give the dependence on the number of fork leaves required
+  here. Their k is grid side. This is the likely grid reference.
+  SHA-256 e5f18c36e72ad6b73cf8988f72ce77b26fdce7458115936cad149d8f1e1f4227.
+- Same authors, [[https://arxiv.org/abs/2008.04804][Infinite Sperner’s theorem]], v2, abstract in part on p. 1.
+  Infinite antichains restricted to finite Boolean lattices. No literal
+  grid, fork or subposet hit in the extracted PDF text. Screen only.
+  SHA-256 23c62d5db5bf8b0c2acb08b95a33460d8595d74f0fb588af9e42ad35a7390deb.
+- Crossref metadata for [[https://doi.org/10.1201/9780429440809-14][Forbidden subposet problems]] gives pp. 227–264,
+  2018. DOI redirected to a publisher URL returning 404. No chapter text
+  inspected. Ozsvárt and MathSciNet remain open. No priority decision.
+
+Web queries, stopping after the two author-list matches and chapter lookup
+: Sudakov Tomon Wagner grids forbidden posets fork arxiv grid subposets
+: "Sudakov" "Tomon" "Wagner" grid poset "grid" arxiv maximum antichains supersaturation
+: site:arxiv.org "Uniform chain decompositions and applications" Sudakov Tomon Wagner grids
+: site:arxiv.org "Infinite Sperner" Sudakov Tomon Wagner
+: site:arxiv.org "Infinite Sperner's theorem" Wagner
+: "Forbidden subposet problems" "Extremal Finite Set Theory" grid Gerbner chapter 14
