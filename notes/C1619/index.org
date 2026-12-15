@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1619
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1573 J-D. Tavis authorized focused publication preparation. Separate arithmetic readership from projective-nine-signs. Test varying ratios, audit precedents, then assemble one integrated paper if gates pass.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27795-cb1b-7609-96b4-5b3bd90fd904
+:ADDED: [2026-12-14 Mon 19:43]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:44]
+  Note: Test parity projections before drafting. Include the common-ratio theorem as a corollary.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1619 — paired-division-fields — classify full tower intersections for paired branch points, including incomparable fields
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27795-cb1b-7609-96b4-5b3a153e6921
+:ADDED: [2026-12-14 Mon 19:43]
+:END:
+
+[[file:../C1573/decision.org][C1573 decision]] · [[file:colors.org][ratio refinement]] · [[file:../C1573/audit.org][source register]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27795-cb1b-7609-96b4-5b3960abbf67
+:ADDED: [2026-12-14 Mon 19:43]
+:END:
+
+Private proof and review here. After the charter and comparison, papers/paired-division-fields and its release and catalogue entries. Cold reviews and verified local mirror before handoff.
+
+* STARTED paired-division-fields — classify full tower intersections for paired branch points, including incomparable fields
+:PROPERTIES:
+:ID: org:01a27795-cb1b-7609-96b4-5b385294ef35
+:ADDED: [2026-12-14 Mon 19:43]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Verify the parity projection, check the literature and prepare a single focused arithmetic paper.
