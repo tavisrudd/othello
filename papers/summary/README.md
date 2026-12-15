@@ -1,6 +1,6 @@
 # Reconstruction, Rigidity, and Computational Tractability through Mathematical Structure
 
-*74 preprints including companions · 9 areas · 1 exact Rust solver*
+*75 preprints including companions · 9 areas · 1 exact Rust solver*
 
 [Intro](#intro) · [Discover](#discover) · [Explore](#explore) · [Investigate](#investigate) · [All visual guides](GUIDES.md) · [Ergodis](#research-software-ergodis)
 
@@ -260,6 +260,7 @@ flowchart LR
 
   subgraph ASIM["Approximation and Simulation"]
     direction TB
+    cycle_power_cusps["Powers of cycles<br/>Two slopes and optimal sampling"]
     attention_subset_cost["Softmax attention<br/>Support and streaming limits"]
     ordered_reconstruction["One law<br/>Ordered families in total variation"]
     private_multisampling["Private simulation<br/>Known law or observed sample"]
@@ -480,10 +481,11 @@ Take steps of prescribed positive lengths in independent uniform directions. How
 
 ## Approximation and Simulation
 
-How much information must survive to reproduce a distribution or an answer? One problem restricts the records a cache can keep. Another loses the parameter. The third limits what the output may reveal about the input.
+How much information must survive to reproduce a distribution or an answer? One problem restricts the records a cache can keep. Another loses the parameter. A third limits what the output may reveal about the input. For a graph on the circle, how many points recover its Lovász number to a given accuracy?
 
 | Paper | Main Result | Scope / Quantifier | Links |
 |---|---|---|---|
+| **Rational Cusps of Lovász Theta for Powers of Cycles** | At each reduced ratio $a/c>2$, the left and right powers are $1-2/a$ and $1+2/a$. The optimal closed-circle sample improves every $a$ points eventually. | Strict cyclic distance below $b$ on a cycle of length $p$ at ratio $p/b$. | [PDF](https://github.com/tavisrudd/cycle-power-cusps/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps) · [abstract](ABSTRACTS.md#rational-cusps-of-lovász-theta-for-powers-of-cycles) |
 | **Sharp Support Bounds for Offline and Streaming Softmax Attention** | Keeping original key–value pairs eligible through an unknown ending costs one more block of moments than fitting a completed input. Tying values to keys removes the leading gap. | Uniform error on a query ball, fixed dimensions, positive masses and irreversible deletion. | [PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [DOI](https://doi.org/10.5281/zenodo.25166984) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25166985) · [abstract](ABSTRACTS.md#sharp-support-bounds-for-offline-and-streaming-softmax-attention) |
 | **Minimax Reconstruction of Ordered Families in Total Variation** | A path of settings certifies the smallest worst-case error of a common distribution. For binomial laws a count partition yields an attaining reconstruction. | Finite outcome space with each probability rising then falling along the parameter. | [PDF](https://github.com/tavisrudd/ordered-reconstruction/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/ordered-reconstruction) · [visual guide](https://github.com/tavisrudd/ordered-reconstruction/blob/main/visual_proof/ordered.pdf) · [DOI](https://doi.org/10.5281/zenodo.25166997) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25166998) · [abstract](ABSTRACTS.md#minimax-reconstruction-of-ordered-families-in-total-variation) |
 | **Private Simulation of Product Laws from a Known Law or an Observed Sample** | The additive privacy cost of learning a law from a sample decreases with the sample-to-release ratio. The optimal local density fills a ball at ratio one and infinitely many shells above one. | Whole-input privacy and fixed joint error on a fixed alphabet, in the proportional limit. | [PDF](https://github.com/tavisrudd/private-multisampling/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/private-multisampling) · [visual guide](https://github.com/tavisrudd/private-multisampling/blob/main/visual_proof/simulation.pdf) · [DOI](https://doi.org/10.5281/zenodo.25167005) · [first release 2026-12-13](https://doi.org/10.5281/zenodo.25167006) · [abstract](ABSTRACTS.md#private-simulation-of-product-laws-from-a-known-law-or-an-observed-sample) |

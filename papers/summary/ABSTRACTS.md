@@ -398,6 +398,16 @@ A receiver observes power without phase. Five moments can put the weakest of thr
 
 ## Approximation and Simulation
 
+### Rational Cusps of Lovász Theta for Powers of Cycles
+
+[PDF](https://github.com/tavisrudd/cycle-power-cusps/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/cycle-power-cusps)
+
+The pentagon has ratio 5/2. Why does a small decrease in the ratio cost so much more than the same increase gains?
+
+> **Abstract.** Join two distinct vertices of a cycle of length $p$ when their cyclic distance is less than $b$. We prove that the Lovász number, as a function of $p/b$, has a vertical left tangent and a horizontal right tangent at every reduced rational $a/c>2$. The changes from the left and right have respective powers $1-2/a$ and $1+2/a$, with explicit positive magnitudes. The two powers come from the displacement of one progression of zeros in the exact formula for theta. On the circle with closed adjacency radius $c/a$, we determine the optimal finite sampling error. The best value eventually stays constant for exactly $a$ consecutive sample sizes at a time.
+
+---
+
 ### Sharp Support Bounds for Offline and Streaming Softmax Attention
 
 [PDF](https://github.com/tavisrudd/attention-subset-cost/blob/main/main.pdf) · [repo](https://github.com/tavisrudd/attention-subset-cost) · [visual guide](https://github.com/tavisrudd/attention-subset-cost/blob/main/visual_proof/support.pdf) · [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166984-blue.svg)](https://doi.org/10.5281/zenodo.25166984) · First public deposit 2026-12-13 ([10.5281/zenodo.25166985](https://doi.org/10.5281/zenodo.25166985))

@@ -1,0 +1,202 @@
+#+title: Independent cold referee report · 99f654c419
+#+date: 2026-12-14
+
+Astra — Independent cold referee report
+
+Rational Cusps of Lovász Theta for Powers of Cycles
+
+*Source and coverage*
+
+Revision =99f654c41905dc440f7cdce1059c37708a621b82=, as recorded in =version=. I read the three review prompts, =papers/cycle-power-cusps/README.md=, the complete =main.tex= and =disclosure.tex=, and inspected all nine rendered pages of =main.pdf=. Line references below are to =main.tex=.
+
+I used only the supplied local material. I independently checked the arguments and performed numerical spot checks of the asymptotic coefficients. The cited papers were unavailable for independent inspection. No venue, charter, audience exemplars or separate evidence map informed this report. I make no novelty determination.
+
+*I. Mathematical referee report*
+
+*Cold identity and contribution*
+
+My initial reading, from the title, abstract, README and opening section, was as follows.
+
+The question is how the Lovász number of a power of a cycle changes when its defining ratio approaches a rational number. The familiar pentagon becomes a surprisingly effective example of a general singularity.
+
+The principal result is Theorem 1.1, lines 38–55. At every fixed reduced rational \(a/c>2\), the two one-sided powers are \(1-2/a\) and \(1+2/a\), with explicit signed leading coefficients and a quantitative remainder. Theorem 1.2 turns this asymmetry into a discrete optimization result for arbitrary finite samples of a closed circle graph.
+
+The decisive idea first becomes visible in lines 71–79. Approach through determinant-one fractions, reorganize the moving zeros into fixed progressions, and isolate the displaced progression responsible for the fractional power. Endpoint symmetry supplies the extra precision needed to distinguish successive sampling optima.
+
+The natural audience comprises researchers in graph parameters, circular graphs and extremal harmonic analysis. The connection to the periodic Turán problem becomes mathematically explicit in lines 105–126. The limitation to theta is clear by lines 126–129.
+
+The memorable consequence is that even completely unrestricted placement of sample points eventually cannot improve upon the appropriate regular grid, with strict improvements recurring exactly \(a\) sample sizes apart.
+
+*Significance and scope*
+
+I consider the contribution substantial on its stated mathematical terms. The paper connects three levels of information that require genuinely different arguments.
+
+- A local law with explicit constants at every rational interior point.
+- An expansion to arbitrary order along determinant-one approximations, including the disappearance of all odd relative powers.
+- An extremal interpretation of that precision through an exact finite ordering lemma.
+
+The third point matters particularly. The sampling theorem could otherwise be mistaken for an asymptotic calculation restricted to regular polygons. Lemma 3.1 establishes considerably more.
+
+The periodic small-support profile in Theorem 4.1 is also a worthwhile result in its own right. Its relationship to the main theorem is thematic and methodological. It addresses a different limiting regime.
+
+The scope is appropriately restrained. Constants in the cusp expansion depend on the fixed rational. The dense residual statement supplies no almost-everywhere derivative value. The results imply no corresponding regularity theorem for Shannon capacity.
+
+*Correctness and evidence*
+
+I found no blocking or substantive mathematical defect. The following are the principal checks behind that assessment.
+
+1. Graph normalization and imported foundations, lines 81–129.
+
+The rounding map preserves both oriented nonedge gaps, including the wrap, and gives the correct direction of monotonicity. Reduction therefore preserves theta.
+
+The passage from the finite polynomial sum to its integral uses exactly the available degree bound. The positivity argument for \(B\) survives the unpaired middle index when \(c\) is even, and the empty product when \(c=1\). The strict inequality \(a>2c\) ensures positivity at the specified witness.
+
+The circulant argument has the correct normalization. A symmetric probability vector gives trace one under Fourier inversion, and the all-ones quadratic form is \(a\) times the zero-frequency mass. The forbidden offsets correspond to edges of the complement. The reciprocal identity follows using the vertex-transitive product formula.
+
+I verified these deductions conditional on the imported statements. I could not independently verify the exact hypotheses or numbering of the Bachoc–Pêcher–Thiéry formula, Gorbachev–Manoshina reduction, Ivanov continuity theorem or the cited left-limit question.
+
+2. Determinant-one reduction, lines 131–176.
+
+The identities \(D=(b+\delta)/c\) and \(x_b=1/(bc)\) give the stated change of scale. Consecutive admissible denominators differ by \(c\). Monotonicity consequently transfers the leading expansion with precisely the claimed loss of one relative power.
+
+For \(1\le j<b\), the perturbation in \(jp/b\) has magnitude strictly below \(1/c\). Only multiples of \(c\) can cross a floor boundary. Reflection produces the ceiling offsets with the opposite exceptional displacement. This also works for \(c=1\).
+
+The paired Euler products recover \(P\), and the two exceptional one-sided products give the stated sinc and gamma quotient. Multiplicities are retained.
+
+3. Endpoint expansion, lines 178–236.
+
+This is the most vulnerable part of the argument, and I checked the signs independently.
+
+Factoring the sine expression gives both endpoint quadratic factors and the centered difference of the smooth logarithm. The tails stay uniformly away from its potential singularity for sufficiently large \(D\). The primitive in line 197 has the required zero endpoint limits.
+
+The finite correction and subtracted tail correction combine to give
+\[
+-b_m H_y^{(m-1)}(0)+(-1)^m b_m F_y^{(m-1)}(1)
+=-b_m S_y^{(m-1)}(0).
+\]
+Thus even \(m\) disappear by parity. For odd \(m\), reflection of Bernoulli polynomials removes the paired progressions. I obtain \(b_1=1+\delta\), giving the exponent \(2+2\delta=\nu\) of the smooth multiplier.
+
+The bounded endpoint shifts permit the claimed Euler–Maclaurin remainder. The factor \(y^2\) is preserved by the centered difference and the tail derivative estimates. Exponentiation also preserves it. I found no lost endpoint term of order \(D^{-1}\).
+
+4. Fourier argument, lines 238–305.
+
+The symmetric cutoff correctly converts the original integral to a whole-line test without an additional factor of two. The beta integral gives decay \(O(|X|^{-\nu})\) after including the sinc factor. In particular the integrated error has the required order because
+\[
+D^{-2}\int_0^{3D/4}X^2(1+X)^{-\nu}\,dX
+=O(D^{-s}).
+\]
+
+The cosine-density recurrence remains legitimate at the most negative allowed displacement, \(\delta=-1/3\). The first derivative vanishes at the endpoints and the second derivative is integrable. Normalization and concentration give the gamma quotient.
+
+The convolution has the stated support and boundary values. On the first frequency interval the two weights are \(1-H_*(r)\) and \(H_*(r)\). Since \(P_0-P_1=2B\), the displayed transform follows exactly. The rapid-decay argument justifies expansion against every required Fourier moment.
+
+5. Constants and continuation, lines 307–364.
+
+I checked the Fourier normalization of \(K_s\), the beta and duplication simplification, and the continuation at \(\nu\). Here \(1<\nu<3\), so subtracting the constant on the whole line is valid.
+
+The cutoff symmetry is sufficient even though the test varies with the continuation parameter. The relevant continued distributions are regular at the evaluation point. For the second coefficient, integration by parts contributes the multiplier \(\nu(\nu+1)\), cancelling the separated inverse-square term exactly. The remaining beta recurrence gives
+\[
+\frac{M_{-(\nu+2)/2}}{M_{-\nu/2}}=\frac{\nu}{\nu+1}.
+\]
+I recover both the sign of \(C_\delta\) and the stated \(d_1/d_0\).
+
+As a separate floating-point check, I evaluated the finite grid formula at determinant-one neighbours on both sides of \(3,5/2,7/3,8/3\), using four increasing denominator scales. For \(5/2\), the normalized second-coefficient estimator
+\[
+D^2\left(\frac{(T(p/b)-T(a/c))D^s}{C_\delta}-1\right)
+\]
+gave approximately \(-0.0445383\) and \(0.2059085\) at the largest scale, against predicted values \(-0.0445398\) and \(0.2059070\). The other cases behaved consistently. These are corroborative checks using equation (1), without independent SDP certification.
+
+6. Arbitrary samples and strict improvements, lines 366–396.
+
+The difference-constraint argument is sound. The successor constraints permit coincidences in the optimized coordinates, which are legitimate under cohomomorphisms. The reverse pair of a nonedge bounds \(t\) by \(1/2\). A simple minimizing cycle has at most \(m\) nonedge steps, and maximal paths give the requisite rational grid.
+
+The strict threshold \(t>1/r\) is essential and is used correctly. The extremizing fraction's denominator is the least integer strictly exceeding \(p/r\), exactly as required by closed adjacency.
+
+For competing fractions, comparison reduces to \(lp\ge p'\). The determinant-one progression eventually wins uniformly over \(l\ge2\). The relative \(O(p^{-2})\) remainder is sufficient to resolve the \(p^{-s-1}\) difference between consecutive candidates. Inverting the deficit gives the asserted bounded additive uncertainty in sample complexity.
+
+7. Periodic consequences, lines 398–462.
+
+Reciprocation reverses the sides and gives the factor \(a^2\) in the argument. The Baire construction works for both directions by choosing the appropriate endpoint of a short secant. Its measure-theoretic qualification is correct.
+
+For Theorem 4.1 I checked the signed residue decomposition, the squared-sinc partition, and the exceptional case \(b=1\). For \(\xi_n\ne0\), the shifts at \(n\) and \(-n\) have fractional parts summing to one. This gives the negative extracted product. Removing the simple zero from each unshifted sine product gives \(1/4\).
+
+The logarithmic perturbation is uniformly summable after exponentiation for sufficiently large \(q\). In particular one may fix \(C'/q<1/2\) before summing. The uniform passage from rational to real arguments and the accumulation interval then follow.
+
+No essential claim depends on a finite search, formal certificate or uninspected computational pipeline.
+
+*Major comments*
+
+None. The central expansion and its applications survived the checks above. The imported results remain an external verification boundary, as described above.
+
+*Minor comments*
+
+- M1 — Minor. Theorem 1.2, lines 57–69, and the opening of §4, lines 399–404. The coprimality and interior hypotheses are inherited from Theorem 1.1 somewhat implicitly. Reduction matters intrinsically to the exponent and plateau length. For example, writing \(5/2\) as \(10/4\) would even make the displayed sampling congruence insoluble. Carry the hypotheses forward explicitly with a short phrase referring to Theorem 1.1.
+
+- M2 — Minor. Lemma 3.1, lines 370–379. A rational index determines the cohomomorphism class of a fraction graph, while its representative determines its vertex count. The assertion that the graph is a greatest element of the actual sample family needs the reduced representative. The proof already constructs exactly that representative. Specify it in the lemma statement.
+
+- M3 — Minor. Lines 180–189. The logarithmic tail identity is used in a large-\(D\) regime, but the required restriction appears explicitly only later, in line 215. At \(a=3,c=1,\sigma=1,b=1\), for example, the first continued offset has \(z_1/D=3/4\), where the proposed tail logarithm is singular at the cutoff boundary. Begin the factorization with “For sufficiently large \(D\)”. This has no effect on the asymptotic proof.
+
+*Successful passages*
+
+The positivity proof for \(B\), the combined Bernoulli correction, the identity \(\widehat L(r)=P_0-2BH_*(|r|)\), and the simple-cycle argument in Lemma 3.1 are especially successful. Each resolves a genuine mathematical difficulty with a short structural observation.
+
+*Recommendation*
+
+Minor revision.
+
+The mathematics appears sound subject to the stated imports. The three local qualifications above would remove avoidable ambiguities without changing any principal result. I see no reason to require a new argument, further computation or expansion of the paper's scope.
+
+*II. Separate literary assessment*
+
+*Coverage and cold inference*
+
+I assessed the complete manuscript and rendered PDF, provisionally accepting the mathematics for this part of the report.
+
+The title promises a local singularity theorem for a familiar graph invariant. The abstract delivers the direction, exponents, mechanism and a concrete consequence. The pentagon supplies the reason to keep reading. The central narrative is the discovery that a tiny displacement in an otherwise rigid arrangement of zeros controls a macroscopic asymmetry.
+
+The prose addresses mathematically mature graph theorists and analysts. It assumes comfort with Fourier inversion, Euler–Maclaurin summation and elementary special functions. The difficulty rises sharply in §2.1, stays high through §2.3, then releases in the elementary sampling argument. That rhythm largely works.
+
+No charter comparison is available or intended.
+
+*Dimension scores*
+
+| Dimension               | Score | Evidence |
+|-------------------------+-------+----------|
+| Structure               |   8/10 | Two principal results visible on page 1. The independent final theorem receives less preparation. |
+| Narrative spine         |   9/10 | Displaced zeros, fractional powers, cancellation and sampling steps form a coherent sequence. |
+| Clarity                 |   8/10 | Excellent concrete opening. The endpoint indexing requires concentrated rereading. |
+| Elegance                |   9/10 | The short Fourier identity and simple-cycle extremizer carry considerable explanatory weight. |
+| Precision of expression |   8/10 | Strong control of direction and scale, with a few inherited conventions left implicit. |
+| Surprise and delight    |   9/10 | The pentagon asymmetry and exact grid plateaus are memorable consequences of the mathematics. |
+| Rhythm                  |   8/10 | The return to elementary combinatorics after the analytic proof is well judged. |
+| Economy                 |   8/10 | Little extraneous commentary. A small amount of product explanation is repeated. |
+
+These are judgments of the writing and presentation in the supplied version. They carry no assessment of external priority or venue fit.
+
+*Passages worth protecting*
+
+- Lines 33–36. The pentagon example turns two abstract exponents into immediately intelligible behavior.
+- Lines 71–79. The proof map explains why additional precision matters. This is unusually useful motivation for a technical asymptotic expansion.
+- Lines 284–291. The transform formula makes the entire preceding construction intelligible in retrospect.
+- Lines 377–379. The path interpretation gives a satisfying elementary resolution to a continuous placement problem.
+- Lines 459–462. The ending distinguishes the uniform absolute estimate from the unresolved moving-base regime with admirable restraint.
+
+*Prioritized editorial findings*
+
+- L1 — Minor, audience-essential. Lines 199–209, PDF pages 3–4. The densest indexing argument crosses a page boundary while the reader is tracking the two endpoint signs, reflection permutation and continuation of the tails. Display the finite and tail correction coefficients together, replacing their prose equivalents. Keep the actual endpoint explanation. The risk is making a short argument look more formidable through excessive notation.
+
+- L2 — Minor, organizational. Lines 398–428. The small-support theorem arrives after a paragraph that already feels like a conclusion. Its independent scale and uniformity deserve slightly earlier orientation. Move the existing observation about varying base rationals from the closing discussion into a short transition at the start of §4.1, retaining a concise final qualification. Avoid promising a uniform cusp theorem.
+
+- L3 — Preference, economy. Lines 171–175 and 190–192. The explanation of the paired infinite products is repeated almost immediately. Retain the first explanation and proceed directly to the finite factorization in the second passage. Preserve the sentence about repeated zeros, which carries real explanatory value.
+
+- L4 — Preference, typography. PDF pages 2–3. Theorem 2.1 leaves its coefficient specification isolated at the top of page 3. Keeping the full theorem together would make the statement easier to consult. Do this only if ordinary page balancing permits it.
+
+The necessary endpoint estimates and continuation argument should remain. Their density reflects the work being done. I would resist adding a general tutorial on theta or harmonic analysis.
+
+*Suggested opening architecture*
+
+Retain the present definition and pentagon example, then state the two one-sided laws with their explicit constants, introduce the closed-circle optimization problem, and give the sampling theorem. Follow immediately with the displaced-progression explanation and the need to resolve consecutive sample sizes. The existing opening already follows this architecture remarkably closely. Any adjustment should preserve its directness.
+
+*Literary recommendation*
+
+Minor editorial refinement. The manuscript has a distinctive and effective mathematical voice. Its strongest feature is the progression from an elementary question through a demanding calculation to an unexpectedly exact combinatorial consequence. Preserve that progression and repair the few places where notation or page layout obscures it.
