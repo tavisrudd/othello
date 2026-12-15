@@ -124,46 +124,24 @@ is used in selecting a square, and disappears over F.
 :ADDED: [2026-12-15 Tue 16:18]
 :END:
 
-In [[file:split.org][the square argument]] choose s₀ outside the subgroup
-for F with residual elliptic matrix η diag(5,20). This
-is possible by disjointness. Both choices have determinant
-13 and fourteenth power one modulo 29. Apply the same
-lemma to this choice. It changes neither t nor R nor
-the period nor the trace estimate. In particular this
-step never assumes that the elliptic and auxiliary
-residual images are independent. Retain the prime-to-29
-part g as there. On the twisted lattice the simple line
-fixed by the square has unsquared eigenvalue +1. Indeed
-on T modulo 29 the roots for η=+1 are
-\(5^{5-i}20^i/13^2\) for \(0\le i\le5\). The last is
-one and no other root squares to one. The two sign
-changes cancel on the twisted lattice. The integral
-claim follows by prime-to-29 order. Let P be its
-averaging projector.
-
-On the full elliptic kernel over F the image of z
-is all of T_j. The central involution in the elliptic
-image kills H¹ on T₁, so restriction of the nonzero
-reduction is nonzero and surjects by absolute
-irreducibility. Then apply Nakayama. This holds also
-after imposing both residual odd kernels by step 3 of
-[[file:split.org][the split argument]], which uses only z modulo 29.
-Choose k₀ in this intersection making
-\[
-              Pz((k_0g)^2)=2P(z(k_0)+z(g))
-\]
-a generator on the fixed line. Use Chebotarev on the
-finite joint data including this affine action and
-elliptic reduction modulo \(29^j\), taking the normal
-core for the odd restriction. This gives arbitrarily
-large degree-one places of the real field inert in F,
-outside the fixed and class-dependent omissions. Degree
-greater than one has density zero. Choose primes realizing
-the representative. The class is unramified there and
-over F its evaluation at the square is a generator of
-the unramified line. The even depth satisfies L≥m=ej.
-We need no exact-depth perturbation or extension of the
-class to higher precision.
+Use [[file:dual.org][the exact-depth argument]] at depth j. For α the
+Teichmüller lift of a generator of the residual multiplicative
+group prescribe outside the subgroup for F the matrix
+\(\eta(1+29^j)\operatorname{diag}(\alpha^3,\alpha^2)\)
+modulo \(29^{j+1}\). Modulo \(29^j\) on the signed system
+the η factors cancel. The powers of α have exponents 5 down
+to 0, so the last line is fixed and the other five remain
+nontrivial after squaring. The extra digit fixes both depths
+without any lift of z. Evaluate on the elliptic kernel at
+j+1, where surjectivity for the primitive reduction follows
+by the central involution, irreducibility and Nakayama.
+Translate to make the projected value at the square a
+generator, then freeze this affine action. The [[file:affine.org][finite fibre]]
+and [[file:square.org][square lemma]] retain the odd tests on precisely
+this fibre as in [[file:assembly.org][the direct argument]]. Chebotarev gives
+arbitrarily large degree-one places of k inert in F
+outside all fixed and class-dependent exceptions, with
+primitive unramified localization and L=m=ej.
 
 * Reciprocity and the torsion bound
 :PROPERTIES:

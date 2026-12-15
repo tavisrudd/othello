@@ -200,7 +200,7 @@ is used.
 
 Take \(t>1000\) fresh, split completely in \(F(\sqrt3)\),
 with elliptic Frobenius a scalar of order seven modulo 29.
-Choose \(S_t\) to contain every one of the \(d\) places over
+Let \(S_t\) consist of exactly the \(d\) places over
 \(t\). At each impose the [[file:split.org][Green type]]. The proof in
 [[file:local.org][the finite-type construction]] takes a tensor over any such
 finite set. Indeed the cyclic span under \(G_{S_t}\) of

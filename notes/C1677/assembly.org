@@ -311,7 +311,9 @@ The [[file:../C1554/coefficient-geometry.org][good model comparison]] gives crys
 :END:
 
 Lift the definite f₁ to the integral fixed class on the model
-and restrict to the generic fibre. Use [[file:../C1554/packet-forcing.org][full away equivariance]]
+and restrict to the generic fibre. For the arithmetic pullback
+and normalization of the graph use [[file:../C1554/odd-contraction.org][the contraction, lines 214–280]].
+Use [[file:../C1554/packet-forcing.org][full away equivariance]]
 on the separate odd tower. The lift J satisfies
 \(J^*J=u^2 I_{\rm odd} T^\circ\) there on definite
 functions, with u=p+1. Both operators have unit spherical
@@ -364,7 +366,8 @@ Use [[file:../C1675/edge.org][the integral edge comparison]]. On the strict trai
 pull back the model lift before applying independent even
 operators. For an integral split operator H with Hd=0,
 the extending class after translation is vertical. Apply
-[[file:../C1675/row.org][the full marked row]] using [[file:../C1554/marked-vertex-row.org][the marked-flag bound]] and
+[[file:../C1675/row.org][the full marked row]] (its order-seven specialization is
+superseded here) using [[file:../C1554/marked-vertex-row.org][the marked-flag bound]] and
 [[file:../C1554/rank-six-intersections.org][the corrected rank-six products]] (second factor \(p^3+1\),
 Lie index \(3-j-1\) for one Lie class). Its first two
 coordinates have unit minor \(u^2ID\) for u=p+1. The
@@ -502,13 +505,13 @@ has three nontrivial companions. Use [[file:../C1554/replay.org][the existing re
 with [[file:../C1554/analytic-inputs.org][the local and error checks]]. The twists by 3, −11,
 −33 at 3 have strict lower bounds 0.945, 5.389, 0.383
 respectively. Thus the rational central value vanishes.
-The sign is positive and \(40.146611<L''(3)<40.146971\).
+The functional equation sign is positive and \(40.146611<L''(3)<40.146971\).
 This proves exact order two under the stated inputs.
 The [[file:../C1308/report--176c2-basis-reader.org][independent 7-adic basis result]] is for the same
 rational curve and twist, giving the claimed equality.
 
-The proof of the contradiction used only the positive sign
-and one integral class. With the two signs of [[file:dual.org][the finite dual argument]]
+The proof of the contradiction used only one integral class
+in the +1 eigenspace for conjugation over the real field. With the two signs of [[file:dual.org][the finite dual argument]]
 it proves the stronger implication from central nonvanishing
 over F to an exponent bound at all levels and rational
 Selmer vanishing over F. Each functional on one sign

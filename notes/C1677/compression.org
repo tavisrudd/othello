@@ -101,7 +101,8 @@ by the projection of \(c_g\) to S. No a priori action of S on
 all of A is used.
 
 In the elliptic basis of the raising test the residual Φ is
-\(\operatorname{diag}(5^2,20^2)=13\operatorname{diag}(22,4)\)
+\(\operatorname{diag}(a^6,a^4)\) for a primitive a as in
+[[file:dual.org][the exact-depth prescription]]
 on E[29]. Thus P projects onto the first pure fifth power in
 the twisted residual representation. The fixed sign choice in
 the unsquared elliptic action does not affect this assertion.

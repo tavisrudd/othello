@@ -84,7 +84,8 @@ is a product of a character of k and either the trivial
 character or that of M. Its twist against χ₃ is therefore
 one of the three seeds times a character covered by the
 common-tail theorem. Thus the normalized fifth symmetric
-base change of E′ has nonzero central value over F.
+base change of E′ has nonzero central value over F
+(unitary point \(1/2\), motivic point 3).
 
 Here are details justifying base change in this assertion.
 The elliptic 29-adic image of E on \(G_{kF_0}\) is full.
@@ -134,6 +135,20 @@ uniformity assertion as the layer grows.
   Use a fixed finite exceptional set away from 29.
   In particular none of the specific class group bounds
   used to shrink the support for the original k is required.
+  Freeze all prolongations of the rational primes under
+  ramification, fixed levels and weak-transfer exceptions,
+  including 2,3,11,t. Treat 29 separately. At every other
+  rational prime distinct from the moving p, make the
+  unramified PEL cover comparison of [[file:geometry-extension.org][the geometry check]]
+  locally at that prime. Raising preserves hyperspecial
+  level there. Smooth proper purity passes to the rational
+  summand by trace, and lattice torsion-freeness gives
+  integral inertia triviality. Weight −1 excludes invariants
+  after twisting by inverse cyclotomic. Over p use LTXZZ
+  5.2.8 at all siblings and the one-arrow argument at the
+  selected place. Thus the fixed support suffices for both
+  the adjoint bound and clearing the fixed local conditions
+  at every depth.
 - Use [[file:geometry-extension.org][the geometry check]] with the auxiliary line M.
   The distinguished signature alone contributes the
   dimension of each proper variety. The other real
@@ -200,7 +215,8 @@ inertia homomorphisms there.
 
 Use [[file:dual.org][the affine prescription]] on this class, with
 the chosen sign, prescribing the extra elliptic digit.
-Its proof works with the elliptic image just verified.
+Every elliptic prescription here is on E′, hence on T′
+after applying the twisted fifth power functor.
 At each place over t, T′ is unramified and Frobenius
 acts by a nonidentity scalar on reduction, so the local
 class is zero. In particular the tame generator survives
