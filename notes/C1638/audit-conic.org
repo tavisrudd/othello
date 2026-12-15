@@ -1,0 +1,241 @@
+#+title: C1638 · Conic repair identification, influences and graph relabelling
+#+date: 2026-12-15
+
+* Scope and search record
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd87a51c0919
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+
+Private bounded comparison. The targets at repository revision 324115756
+are =geometry.org= lines 1–208 (G1–G4, partial,
+2954339c4403431d322d654ee103a0ffed3bb5b66799e409a052ad9b4a372b4d)
+and =distance.org= (full text,
+c76846594e333d67a887007d6ea98275fac00e629ca393d8eed32b1b1e157082).
+Read in full, 2 of 5 external sources, 2 of 7 including repository
+antecedents. Five partial reads. The two targets are separate.
+
+Web search, 2026-12-15, standard web.run short results. Screened the first
+ten cards per query by displayed title/header and link, using snippets for
+selection where available. 120 positions including repeats. Headers can be
+truncated. Promoted direct overlaps in graph permutation costs, code geometry
+or binary erasure support and pivotal events. Kept one accessible version per
+selected work. Other keyword hits received no individual assessment. Added
+the two repository inputs directly. Exact queries in order follow.
+
+#+begin_example
+1. minimum symmetric difference graph relabeling graph asymmetry permutation transposition robustness graph automorphism defect
+2. graph rigidity distance graph permutation "robustly self-ordered" symmetric difference arxiv
+3. minimum symmetric difference distance graph "non-automorphism" permutations graph edge distance near automorphism
+4. code ambiguity binary erasure channel bit EXIT pair influences minimum supports partial derivative Reed Muller codes
+5. binary code reconstruction minimum supports pair incidence matrices projective plane conic internal passant lines 13
+6. "near automorphisms" "diameter two" total relative displacement regular graphs lower bound
+7. "near automorphisms" "strongly regular" transposition graph displacement minimum
+8. binary codes minimum-weight codewords influence polynomials EXIT erasure weight enumerator minimum codeword supports pair influence number
+9. "near automorphisms" "complement" "disjoint union" graph relative displacement union of cliques
+10. "robust" "automorphism group" "symmetric difference" graph isomorphism robustly self-ordered distance automorphisms modulo
+11. switching isomorphic graphs minimum number of changed edges permutation "near-automorphism" elliptic association scheme PG(2,13)
+12. EXIT function influence derivative h_i binary erasure "partial derivative" Kudekar Kumar Pfister MAP
+#+end_example
+
+No citation graph closure or dedicated MathSciNet, zbMATH or Google Scholar
+search. Unseen pages, alternative terminology, other versions and other
+results remain open. The ledger below contains all source-specific verdicts.
+No public priority sentence or change to an earlier verdict follows.
+External SHA-256 values refer to PDFs in the shared litcache at
+=/tmp/persistent/tavis/lit-search/=, checked by key, with readings from
+the corresponding extracted text. Local SHA-256 values refer to repository
+sources at the revision above.
+
+* Comparison ledger
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd86db78c6e1
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+
+** CFC · G4 and distance · definition already present
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd855ca90a6b
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+Chang, Chen and Fu, Near automorphisms of cycles. Discrete Mathematics 308
+(2008), 1088–1092. Full text, five pages. Key 10.1016/j.disc.2007.03.062.
+https://ir.lib.nycu.edu.tw/server/api/core/bitstreams/633e9939-f653-4f26-9926-0711d3951a6b/content
+SHA-256 a5bc602b99c22d4f05bba7474365baf8745ac828a58cc1109cd1df3a9b46e6ee.
+The older repository bitstream link failed. Used the API copy.
+
+Section 1 p. 1088 minimizes the positive sum of absolute distance
+changes over unordered pairs under a permutation of a connected graph.
+Section 2 Lemmas 2.1–2.5 give parity, automorphism invariance and the
+transposition bound 2n−4 for connected noncomplete graphs. Theorem 2.6
+treats cycles. On diameter two the cost is exactly the symmetric
+difference of edge sets. The common-neighbour counts in =distance.org=
+are positive on every off-diagonal relation, so the one-block problem
+is this near-automorphism problem. Their general upper bound gives 152.
+The conic-specific interval [32,56] requires the extra structure.
+Disconnected copies need a separate argument given below.
+
+** GW · G4 and distance · different normalization
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd847b54b290
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+Goldreich and Wigderson, Robustly Self-Ordered Graphs: Constructions and
+Applications to Property Testing. Key arXiv:2112.00673, published text
+2022:1 dated 12 December 2022, DOI 10.46298/theoretics.22.1.
+https://arxiv.org/pdf/2112.00673
+SHA-256 8e0ce8301c7d307001c7bc837165bbe5df6978dcc4cfde3c3b233190ddac3436.
+Partial, opening lines 1–18 and pp. 2–3 lines 93–126. Definition 1.2,
+equation (1) lower bounds edge symmetric difference by a positive
+constant times the number of moved vertices for every permutation.
+Nontrivial automorphisms preclude that condition here. Taking distance
+to the automorphism group gives a related result below and specializes
+to their condition when the group is trivial.
+
+** KMSU · G2 · event already present
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd836dfe94f1
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+Kudekar, Mondelli, Şaşoğlu and Urbanke, Reed-Muller Codes Achieve Capacity
+on the Binary Erasure Channel under MAP Decoding. Key arXiv:1505.05831,
+v1, 21 May 2015. Full text, four pages including references.
+https://arxiv.org/pdf/1505.05831
+SHA-256 f5e5b0af65e180e5cea3d6a5527469954ce07aafc474994496d0faff8bce8be0.
+Section II Definition 2 and Lemmas 4–5 p. 2 describe the increasing
+bit-MAP ambiguity event by codeword supports with bit i removed.
+Use the dual as their code and read erased coordinates as available
+helpers. Their ambiguity is then unrestricted repair success.
+
+** KP · G2 · pivotal identity already present
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd82788f3bb8
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+Kumar and Pfister, Reed-Muller Codes Achieve Capacity on Erasure Channels.
+Key arXiv:1505.05123, v2, 15 June 2015. https://arxiv.org/pdf/1505.05123
+SHA-256 91f700b3a41286ad50c11513ae4c7cb377b512df28e8111737e2fd78bb4c70c2.
+Partial, lines 1–12 and pp. 4–5 lines 450–662, Definition 2,
+Proposition 3(a,b) and proof through (6). The pivotal boundary for
+coordinate j of the i event gives the EXIT partial derivative, a
+mixed entropy derivative. Restricting the witnesses to weight 12
+still gives a pivotal probability by conditioning on j. The restricted
+polynomial need not equal unrestricted EXIT. Leading minimum-support
+counts are elementary on this reading. Finite-setting identification
+below exploits the q13 count gaps. No capacity claim.
+
+** MW · G1 · algebraic input
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd8143603ca8
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+Madison and Wu, On Binary Codes from Conics in PG(2,q). Key
+arXiv:1104.0324, v1, 2 April 2011. https://arxiv.org/abs/1104.0324
+SHA-256 f3edf20a2b63286164b3aced06a04a9039d7bbba2eb955a6461b7f7e793f6343.
+Partial, abstract and Theorem 6.1 through opening of Lemma 6.2,
+lines 1–12 and 1903–1965. For q congruent to 1 mod 4 over an
+algebraically closed field of characteristic two the kernel splits into
+(q−1)/4 inequivalent simple summands of dimension q−1. This supplies
+dimension 36 at q=13. Pair reconstruction relies on the next source.
+
+** Q13 · G1–G4 · single-block reconstruction already present
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd80ff3caec8
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+=q13-passant-code=, =passant_code_q13.tex=, local.
+SHA-256 1f8c245c0f73af91883fe2f0e714f6dde28614b2c6c4e1d28d2a564dc188763e.
+Partial, lines 95–122 (thm:main), 464–544 (minimum supports),
+545–653 (pair counts), 667–790 (eq:scheme, prop:hidden-field and
+orbit rows). The [78,36,12] code D has 364 minimum words, 56 through
+each point, pair counts 6,7,8,9,12 and transitive projective action.
+The parity row image and the kernel for count 8 both give D, and the
+integer pair data recover the marked plane. Thus G1 on clean blocks
+is a direct corollary by separating components and recomputing the
+counts from D. The G3 cross-block threshold and noisy graph estimates
+require further work.
+
+** CR · G1 and G3 · confinement already present
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd7fc0b15809
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+=compositional-recovery=, =sections/03-positive-density.tex=, local.
+SHA-256 d4ffd5f6cba0ae39bc231f2e1fc1692805a8967140e95053818f6b5305e948d3.
+Partial, lines 245–283, thm:minimal-support-confinement,
+eq:operational-escape and proof opening. Projection gives the lower
+bound δ_j−1 for external supports. Outer dual distance at least 13
+confines the witnesses of G1. At distance 12 escaping minimum words
+are transversal. Each cross pair gets at most the number of outer
+minimum supports through its two blocks. Through seven this preserves
+the count-8 predicate. The example at eight changes the predicate,
+leaving global identifiability open.
+
+* Extraction from KP and Q13 · larger error allowance for G2
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd7e2df7438a
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+
+Assume G2 with outer dual distance at least 13. Force j and sample
+the other helpers independently with probability p. Let M be the
+number of i witnesses containing j among the 56. For each of these
+M witnesses the remaining ten helpers survive with probability p^10.
+Pivotality requires some such event and no completed witness avoiding j.
+Distinct weight-12 words meet in at most six places by minimum distance.
+Their union therefore needs at least 16 other helpers after i,j are
+removed whenever at least one witness contains j. Bonferroni on
+the M events and subtraction of the mixed intersections give
+
+  0 ≤ M − P_ij(p)/p^10 ≤ B(M) p^6,
+  B(M) = M(56−M) + M(M−1)/2.
+
+At p=1/3 compare the normalized observation to the six intervals
+[M−B(M)/729,M] for M in {0,6,7,8,9,12}. The smallest gap is
+1−459/729 = 10/27 between 8 and 9. Nearest interval thus recovers
+every M with absolute error strictly below 5/3^13 in each unnormalized
+probability. This improves the stated G2 allowance by over 26 times.
+The argument uses the restricted event throughout.
+
+* Extraction from CFC and GW · recovering only the partition
+:PROPERTIES:
+:ID: org:01a27a19-aaf2-724d-9fdb-fd7d1f196e70
+:ADDED: [2026-12-15 Tue 07:27]
+:END:
+
+For a connected simple graph H on at least two vertices let D(H)
+minimize positive edge symmetric difference under relabelling, with
+empty minimum infinite. Let λ denote edge connectivity. For b≥2 copies
+
+  D(bH) = min{D(H), 4λ}.
+
+A change of component partition splits at least two source blocks
+by equal sizes. In each split block take the preimage of a single
+occupied target block. At least λ source edges cross this cut and
+are lost. Gains equal losses. Exchanging corresponding minimum-cut
+sides between two copies loses exactly the two cuts, so partition
+change costs exactly 4λ at minimum. A preserved partition reduces to
+independent within-block comparisons.
+
+For the parity graph H, degree 28 and common-neighbour upper bound
+14 follow from =distance.org=. For a smaller cut side T of size
+1≤t≤28 the cut has size at least t(29−t)≥28. For 29≤t≤39 and
+adjacency matrix R, the squared norm of R1_T is at most
+28t+14t(t−1). Cauchy bounds the internal degree sum by
+t sqrt(14(t+1)), so the cut has size at least t(28−sqrt(560))>28.
+A singleton gives equality in the minimum. Thus partition change
+costs exactly 112 for b≥2. Even with unknown internal labels,
+2e+s<112 suffices to identify the partition alone under e erroneous
+and s erased pairs. The full-signature distance stays in [32,56].
+
+Finally write a for the number of split source blocks and c for the
+number of intact blocks mapped by a nonisomorphism. Losses counted
+inside these disjoint blocks give at least 56a+32c changed pairs
+after doubling. Extend the assignment of intact blocks to a block
+permutation, realize every good assignment exactly and match at
+least one vertex in each bad intact block by transitivity. This
+automorphism differs from the given permutation in at most 78a+77c
+positions. Edge cost is therefore at least 32/77 times Hamming
+distance to the automorphism group, uniformly in b. The exact
+single-block minimum, optimal constant and efficient noisy decoding
+remain open in this argument.
