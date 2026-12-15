@@ -1,0 +1,179 @@
+#+title: C1677 · Cold referee report on the two transfers for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-54330ddea83a
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+The argument for 176c2 needs a holomorphic cuspidal descent of a
+specified six-dimensional GL system and a cuspidal GL transfer of a
+different, constructed unitary representation. The paper's proposed
+method separates the two problems. The first uses ordinary cohomology
+to promote nonzero real traces to discrete series. The second replaces
+two local packet prescriptions with regular compact characters. A
+matching calculation and a power trace then detect those characters
+on GL. This report assesses that module in C1674/regular.org,
+C1674/labesse.org and C1555/descent-disposition.org at 72bcf85a6,
+with the supporting arguments indicated below.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-5432fe7fdce8
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+The refinement matters because the quadratic extension ramifies at
+finite places, the first weight has a noncompact gap one, and the
+second transfer must control two inert components simultaneously.
+The argument avoids two direct applications of global unitary packet
+classification and, for these components, the local twisted packet
+identity. This is useful even if one regards the general classification
+as available. The return is weaker local information, adequate for
+tests using only the six tame characters. It gives neither the original
+induced parameter nor irreducibility of a global Galois representation.
+I have not refereed the full Bloch–Kato implication.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-5431e9c8c778
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+1. The fixed principal lifts are legitimate. Labesse 5.1 alone has
+   an existential quantifier. Its proof uses 4.12 for associated
+   functions with a Lefschetz factor, then the regular split-place
+   argument with the other components fixed. Thus the bad-place
+   inverse intertwiner on the finite Hecke module can be retained,
+   as can the explicitly matched translations in the other direction.
+   The involution-stable compact makes the matrix argument valid.
+   The real principal trace is nonzero by 4.4–7 and the proof of 5.1.
+   The comparison here imports the spectral argument of pp. 41–45.
+   The extra assumption at the beginning of §5.2 prevents applying
+   5.4 directly.
+
+2. Spherical separation works in two stages. Fix tests at designated
+   primes while removing all competitors with different systems
+   elsewhere. By 4.9(ii) one may choose the twisted normalized constant
+   terms at the varying good primes, since stable orbital integrals
+   determine the required match. Proper terms and noncuspidal strings
+   cannot share this cuspidal GL list by the GL classification and
+   rigidity used on pp. 44–45. The remaining principal coefficient
+   is nonzero. Varying the designated tests now separates their
+   characters, including the relative Satake parameters by the
+   reciprocal-pair polynomial. No positivity at infinity is required
+   for this first existence argument.
+
+3. A proper residual exponent would give a twisted GL sublist of
+   determinant of absolute value different from one at good split
+   places, contradicting temperedness, as in C1554/fixed-theta-transfer.org.
+   For the resulting cusp, Dalal's proof implies cohomology. A
+   nondiscrete component gives bottom degree below nine, hence total
+   degree below eighteen. The rapid-decay pairing in
+   C1554/hyperbolic-descent.org gives injection into ordinary
+   cohomology. The literal CM-line product in C1554/pel-shift.org
+   preserves this class. Hamann–Lee v6, 5.2, excludes it after
+   localization and reduction, with the ordinary lower bound in the
+   correct direction. At a completely split P the factors have sizes
+   6,6,1 under Assumption 1.8, and Remark 1.16 applies to the
+   Q-simple adjoint group of this datum. At P congruent to one
+   modulo 29, distinct powers with exponents ±1, ±3, ±5 of an
+   element of order 28 suffice. The GL case of their check of
+   Assumption 4.6 applies here. Their separate odd unitary case uses
+   Mok and KMSW. I draw no conclusion about all indirect dependencies.
+   Both real factors are therefore discrete series and the
+   pseudocoefficients isolate the specified pair.
+
+4. Conversely the auxiliary real tuple has minimum cross gap two.
+   The roots pairing to one lie within compact blocks and generate
+   only compact roots. Dalal's proof gives trace isolation on the
+   unitary dual, hence Labesse's sign condition. The split
+   supercuspidal component in 5.3 forces a single cuspidal transfer,
+   including the required infinity type. The projected product must
+   already have the stated real tuple and split type. Its existence
+   is an input to this part of the report.
+
+5. For the two inert tests, strict contraction gives the triangular
+   congruence lifting in regular.org. The ordered valuations of the
+   square force a diagonal conjugator between representatives.
+   The induced centralizer has trivial first cohomology and
+   the unit kernel of the paired norm is the image of
+   one minus the involution. Thus quotient volumes are independent
+   of the diagonal unit. Labesse pp. 28–29 allows the trivial
+   principal factor. A scalar for each test suffices.
+   Regularity kills the reflected coset in each adjoint product.
+   Chamber length additivity gives powers, and the compact kernels
+   keep the relevant space fixed. On this nonzero finite sum the
+   tensor translation is invertible. Grouping equal eigenvalues,
+   positive integer multiplicities cannot annihilate every positive
+   power sum in characteristic zero. This supplies one common power
+   and hence two nonzero twisted traces on the same transfer.
+   The Jacquet averaging argument works because the expanding
+   conjugates exhaust the upper unipotent. The distinct restrictions
+   force irreducible GL induction, then six distinct inertial
+   characters and zero monodromy by GL compatibility.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-5430bd56351c
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Present the two conclusions separately, with their finite sets.
+In the first comparison designate both places above the new q
+alongside 29 and P. In the second put both above q among the
+exceptional tests. Keep t distinct and split. This resolves the
+older references to 13. Explicitly retire the last local prescription
+in C1555/descent-disposition.org for this application. Otherwise the
+reader may infer that the two different local conclusions must hold
+simultaneously.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-542f63016b82
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+- Cite Assumption 1.8, Table (1), and Theorem 5.2 of Hamann–Lee v6.
+- Cite the proof of Dalal 2.2.1 for the set of roots pairing to one.
+  The printed criterion has a typographical ambiguity.
+- Specify that arbitrary proper matches at designated places are
+  fixed for each test before interpolation. Only the surviving
+  principal term needs a uniform coefficient.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-542e8afedb4f
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Accept this proof module after minor revision. The local calculation
+and the separation argument address the principal risks. I found no
+additional conjectural packet assertion needed in these two steps
+given the imported comparison and spectral results, cohomological
+vanishing, GL classification and compatibility, and the stated seed,
+generic-prime and projected-product inputs. The theorem applications
+do not themselves establish the period, the downstream arithmetic
+tests, or rational central vanishing. Their status must be reported
+separately.
+
+* Source checks
+:PROPERTIES:
+:ID: org:01a27bf7-8cc8-7598-985b-542da2c42950
+:ADDED: [2026-12-15 Tue 16:09]
+:END:
+
+Directed reading only. No external work read in full. Cached PDF
+SHA-256 and selected extraction passages follow.
+
+- Labesse, Changement de base CM et séries discrètes, Labesse-CBCM-2011,
+  5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865.
+  Introduction and lines 1512–1648, 1661–1755, 1801–1872,
+  1907–1961, 2070–2135, 2136–2405.
+- Hamann–Lee, arXiv:2309.08705v6,
+  54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450.
+  Lines 172–248, 514–529, 4570–4613, 5593–5657.
+- Dalal, arXiv:2106.09313,
+  cf61af47ec882790017b234a4c50ece0e5adc1b8f808066a2d7f88a7b402f27c.
+  Lines 344–395.
