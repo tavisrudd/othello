@@ -1,0 +1,126 @@
+#+title: C1657 • Uniform counts for cyclic nonvanishing fields
+#+date: 2026-12-15
+
+Private continuation of C1655 in odd-symmetric-nonvanishing. No change
+to the manuscript, references, public wording or mirrors. The C1654
+audit predates these deductions. No priority verdict.
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27b2f-e853-723f-8463-753ee4ec0558
+:ADDED: [2026-12-15 Tue 12:31]
+:END:
+
+Use uniform.org for the elementary proof and rank.org for the
+sharper comparison. For every fixed sufficiently large p and fixed
+m≥1, write Y=X^{1/(p^{m−1}(p−1))}, θ=|C|/[F:Q]. The number of
+simultaneously nonvanishing cyclic degree p^m fields at discriminant
+≤X with the given conditions satisfies
+
+  Y (log Y)^{θ−1−Δ_p} ≪ N_m(X) ≪ Y (log Y)^{θ−1},
+  Δ_p = wβ − (1−100wβ/a) ∑_d β_d w(1−d/p) = O(1/p²).
+
+Here w=p−1, wβ and a are the weighted densities failing and passing
+the residual unit test, respectively, and a+wβ=θ. Lower constants
+can depend on m. The upper bound uses C1654/upgrades.org §3 with
+all primes in C congruent to one mod p allowed for order-p inertia.
+This gives every large cutoff. For large m the C1655 harmonic and
+limsup bounds can still be stronger. For editorial economy retain
+a single proof of the uniform result. Prefer the rank proof with
+the common good-coordinate setup from uniform.org. Retain the
+elementary argument privately as an alternative.
+
+* Directed verification
+:PROPERTIES:
+:ID: org:01a27b2f-e853-723f-8463-753d736a86e4
+:ADDED: [2026-12-15 Tue 12:31]
+:END:
+
+- Astra checked the C1655 weighted grid, overcount, prime-power
+  interpolation and partial summation. Terra checked the analytic
+  transition and controls. Two clarifications to C1655/escape.org
+  apply throughout its prime-power extension. The multiplicity is
+  at most φ(p^m), and a safe A in the large-prime interval is the
+  square of the product of all reserves and pivots. The order-p
+  formulas in the first part of that file apply literally for m=1.
+  Both changes only affect fixed constants. For partial summation
+  use the harmonic lower bound with a strictly smaller epsilon.
+- Sol identified the good-coordinate norm quotient and tensor
+  resolution. Terra independently checked the adaptive row estimates.
+  A separate fresh Astra check of both C1657 files accepted the
+  filtration, the h+2 Tor shift, grid and probability arguments.
+  Row ranks and spans of the symbol vectors may be computed over
+  F_p even if k is larger, by row reduction over the prime field.
+  These were focused checks conditional on the draft's analytic
+  inputs, not a new referee report.
+- Checked two fragile quantifiers. No moving-field Chebotarev is
+  needed. The exceptional condition is on residue classes before
+  filtering for badness. The next-selection probability is bounded
+  with the earlier history frozen up to the next success. No event
+  about future counts is used as a conditioning hypothesis.
+- The proof has no computational evidence requirement. Its inequalities
+  are symbolic. The bounds on p only assert sufficient largeness.
+
+* Post-gate ej and tt
+:PROPERTIES:
+:ID: org:01a27b2f-e853-723f-8463-753c0a3aabe3
+:ADDED: [2026-12-15 Tue 12:31]
+:END:
+
+Ask how many genuinely new ramified primes and how much common
+arithmetic survive the sharp proof. One can retain the same rank.org
+lower bound while imposing all of the following.
+
+1. The degree p^{m−1} subfield is fixed throughout. The pth power of
+   the generating character is exactly the pth power of the fixed
+   forcing component. Every proper subfield is therefore fixed,
+   with Q as the common base for m=1.
+2. For every fixed ε>0 at least (a−ε) log log Y good and
+   (b'−ε) log log Y bad primes ramify, with b' as in rank.org.
+   Indeed the independent odds there give means a log log Y+O(1)
+   and b' log log Y+O(1) with variance O(log log Y). Intersecting
+   with these lower bounds loses o(1) probability. All selected
+   coordinates survive and the appended prime is good. In particular
+   this counts fields with an unbounded number of failures of the
+   former sufficient test, even at every large cutoff.
+3. The ordinary class group has p-rank at least
+   (a+b'−2ε) log log Y. For a resulting E take L the compositum
+   of the degree p^m forcing field and the degree p fields attached
+   separately to every other active conductor prime. The factors
+   have disjoint conductors. Restriction to E is injective on every
+   inertia axis, including the forcing axis. Thus L/E is everywhere
+   unramified and totally real. Its group is a product of one C_p
+   per active nonforcing prime, since the forcing axis maps
+   isomorphically to Gal(E/Q). Apply the ordinary class field
+   quotient. No assertion about all twists over L is involved.
+4. The point equality for the weight-two members follows without
+   changing the exponent by the fixed splitting argument of C1654's
+   report. Use the two reduction primes and the finite torsion field
+   splitting witnesses as extra members of U. The pivot construction
+   handles this larger fixed set with the same densities.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27b2f-e853-723f-8463-753bab0914f8
+:ADDED: [2026-12-15 Tue 12:31]
+:END:
+
+- Settled. The limsup obstruction came from counting assignments
+  that were allowed to lose conductor primes. Varying the good
+  characters and using the norm quotient keeps every chosen prime.
+- Settled. The cost of a fixed splitting condition is confined to
+  finitely many pivots. The old residual sieve exponent is strictly
+  exceeded, even for fields with many failing primes.
+- Open. The rank proof loses a fraction of the initial logarithmic
+  range and a factor 1−d/p per bad prime. Even a free module has
+  exactly this rank fraction for the monomial. A better freeness
+  estimate alone cannot remove both losses. A full positive
+  proportion needs new control of characteristic-zero evaluations
+  invisible after reduction. No fixed-p matching claim.
+- Open. Literature assessment of these strengthened counting claims
+  and author selection precede paper revision. No new article is
+  needed for this argument.
+
+Reviewed the discovery track. These are directed second-order
+consequences with no incidental entry. The next gate is a targeted
+comparison of the new bound and approval of the revised theorem set.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1657
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continues after C1655 counting priority
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 12:24]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 12:31]
+  Note: Uniform cyclic log-power gain and rank refinement verified. See notes/C1657/2026-12-15-report.org. No manuscript edits.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Independent verification and uniformity of C1655 cyclic counts
 
 Private notes under notes/C1657 and card metadata. Audit C1655 cyclic proof independently and attempt uniform improvements. No manuscript edits.
 
-* TODO Independent verification and uniformity of C1655 cyclic counts
+* DONE Independent verification and uniformity of C1655 cyclic counts
 :PROPERTIES:
 :ID: org:01a27b29-dd2a-73c4-a0fb-644d08b96f18
 :ADDED: [2026-12-15 Tue 12:24]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 12:31] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Record proof verification, limits and uniformity findings.
