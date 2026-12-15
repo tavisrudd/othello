@@ -1,0 +1,80 @@
+#+title: transversal-leakage-cost · review and release
+#+date: 2026-12-14
+
+* Review disposition
+:PROPERTIES:
+:ID: org:01a2778a-cb6d-75d8-b6d2-72044080026b
+:ADDED: [2026-12-14 Mon 19:31]
+:END:
+[[file:brief.org][Brief and calibration]] · [[file:../C1602/literature.org][source register]].
+Two rounds of fresh isolated mathematical and literary Astra journal
+reports. Initial audience inference before calibration, no earlier
+dialogue or reports. Both pairs independently recovered the QEC
+reader, fixed generator and fixed-input test, spectrum-to-polynomial
+mechanism and the two regimes. All TeX, README and PDF pages read
+in each round, via extraction for mathematics and renderings for prose.
+No outside citation or priority verification by referees. The targeted
+source register distinguishes primary passages from deductions.
+
+1. 80e0997d7, seven pages. Mathematical minor revision. The largest
+   sector loss is a maximum of two quadratics. Calling it quadratic
+   obscured a genuine switch of maximizing sector. The README claim
+   about central atoms requires both d and L/d growing. At d=2 and
+   even N the pair concentrated at 0 and 1 is a counterexample to the
+   stronger reading. Fix both. The core estimates passed including
+   the one-sided signs and m=1 rounding case.
+2. Literary minor revision, scores 9/9/8/9/8/9/8/9 in checklist order.
+   Adopt the uniformly chosen test with fixed input, collision complement,
+   derivative magnitude, damping tradeoff and clearer peak transition.
+   Keep the realization and the two-atom explanation. The realization
+   now starts page 3.
+3. Directed work after M1 led to exact finite costs. The adversarial
+   example gives one equality case. Matching the first moment alone
+   gives all but one width at distance three. Fixing both ends of a
+   quadratic while steepening its central difference settles that
+   width and forces the two tails. An independent directed check
+   confirmed the test and extracted the equality classification.
+   A parity register gives a simpler exact-distance witness than a
+   conditioned stabilizer. This replaces the perturbation argument.
+4. 29d9662dd. New cold mathematical reader verified all proofs including
+   the outer nodes of the quadratic, reflection and exact realization.
+   No required changes. The new literary report accepts, scores
+   9/9/9/9/8/9/8/9. Keep title with exact Z scope in the first sentence.
+   Leave both asymptotic regimes together. Add the reason for the
+   quadratic and exhibit reflection at d=2, even N at least four.
+   Sol (approximation, Y first) and Terra (QEC, X first) independently
+   preferred X=29d9662dd over Y=80e0997d7. Both asked to restore the
+   kappa-two calculation. Restored and checked with the second referee.
+
+* Acceptance
+:PROPERTIES:
+:ID: org:01a2778a-cb6d-75d8-b6d2-72038000201b
+:ADDED: [2026-12-14 Mon 19:31]
+:END:
+Source e6c6686bd3fa16f2c1e7e89f35cd51913d1eb0ba. TeX prose counts on main,
+laws and cost excluding commands, citations, references, disclosure,
+displays and inline math: 2167, 2667, 2730. Growth paid for exact
+optimization and rigidity, with the general optimization left intact.
+No duplicated peak construction. Pinned make update and check passed.
+Inspected first four pages of the second assembly and revised pages
+5 to 9. Last page carries references. Checked metadata, abstract,
+links, TeX targets, citation keys, protected disclosure and license.
+No visual companion, computation or Lean claim. Registered at 18c57a77b.
+Summary checker passes 71 preprints, 67 repositories, nine areas.
+Export audit 12 sources, zero findings. No external priority assertion.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2778a-cb6d-75d8-b6d2-72025491a5fa
+:ADDED: [2026-12-14 Mon 19:31]
+:END:
+- Why distance three gives steps of four: the parity of the centre
+  forces a quadratic correction until the next centred grid fits.
+  Every minimizing spectral pair is classified, not every encoding.
+- Why a fixed-distance extremizer can be far from the centre:
+  derivative evaluation of degree one has the same norm everywhere.
+  Growth of degree forces the two dominant atoms into the middle.
+- Exact-distance attainment no longer needs distinct dth moments.
+  A dormant parity observable witnesses distance for every law.
+- The sharp leading peak constant, optimal auxiliary overhead and
+  time-dependent improvement are open. No blocker for the mean law.

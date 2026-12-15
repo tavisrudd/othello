@@ -48,3 +48,5 @@ Create papers/transversal-leakage-cost, register and index it, obtain cold repor
 :END:
 
 Establish sharp mean costs, physical realization and the threshold within one paper. Keep time-dependent controls separate.
+
+[[file:review.org][Review and local release]].
