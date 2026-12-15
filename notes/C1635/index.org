@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1635
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested the missing guides in EV order
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277f9-d974-7749-8705-bc332ee79e3b
+:ADDED: [2026-12-14 Mon 21:33]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 21:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1635 — Add visual proof guides to December preprints
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277f9-d974-7749-8705-bc32e767eae3
+:ADDED: [2026-12-14 Mon 21:33]
+:END:
+
+Add visual proof guides to December preprints
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277f9-d974-7749-8705-bc31c16da3ef
+:ADDED: [2026-12-14 Mon 21:33]
+:END:
+
+Tavis approved the missing visual guides. Keep manuscript scope fixed. Check print, navigation and reproducibility in each paper and its local mirror.
+
+* STARTED Add visual proof guides to December preprints
+:PROPERTIES:
+:ID: org:01a277f9-d974-7749-8705-bc302f1c934e
+:ADDED: [2026-12-14 Mon 21:33]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 21:34] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+- [[file:cycle-power-cusps.org][cycle-power-cusps]]
+- [[file:transversal-leakage-cost.org][transversal-leakage-cost]]
+- [[file:transversal-survival.org][transversal-survival]]
+- [[file:local-circuit-traversal.org][local-circuit-traversal]]

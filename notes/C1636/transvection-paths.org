@@ -1,0 +1,8 @@
+#+title: transvection-paths · guide · 2026-12-14
+
+Tavis approved guides. Carry [[file:../C1631/brief.org][the charter and review]] forward at e9d1d9123 main.pdf, mirror 1d40288. GitHub landing returned 200. Arithmetic group readers want the finite images from powered generators. Follow the first surviving tensor coordinate and see when a lattice ceases to count correctly.
+
+- Cover and 1. Compare rank-two unit-pair examples and read precisions from the three costs. Section 1, paths theorem. Why can each mixed term occur?
+- 2. Force all vertices of a cheapest path into a word. Compare the shortcut with the two allowed orders. Section 2. How do dependent lists change this?
+- 3. Identify fibres in the chart, quotient the quadratic residual by invisible adjustments and cancel second differences. Chart and fibres theorems. What does the remaining bit change?
+- 4. Locate one modified direction and compare reversed counts at eight. Section on independent orders supplies the ranks. Separate that example from the equal-lattice construction. Reconstruct a gap from steps, with rank variable.
