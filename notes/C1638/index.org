@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1638
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
 :CREATED_BY: gpt-6.3-astra-medium
@@ -23,6 +23,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state NEXT → STARTED [2026-12-15 Tue 07:22]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-15 Tue 07:38]
+  Note: Literature audit and five options in article-options.org complete. Awaiting Tavis on companion scope before drafting.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -73,3 +77,15 @@ mirror v0.9.0. See [[file:brief.org][charter decisions]] and [[file:review.org][
 The separate manuscript awaits Tavis's scope decision. The proposed
 focus is reconstruction by outer tests and pivotal probabilities.
 Keep robust purchase proofs available separately. No public release.
+
+* Audit and article choices
+:PROPERTIES:
+:ID: org:01a27a23-7687-708e-b090-f6af556a7a00
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+Read [[file:article-options.org][the five options]] first. A is the recommended companion.
+The opening adopts the public operator model in [[file:brief.org][the updated charter]].
+See [[file:audit-inverse.org][inverse and lift audit]], [[file:audit-conic.org][conic audit]], [[file:audit-robust.org][purchase audit]],
+[[file:reductions.org][proof supplements]] and the final section of [[file:2026-12-15-report.org][the report]].
+These extend the 27-page reading copy. Choose the companion scope
+before drafting. Keep the existing article unchanged.

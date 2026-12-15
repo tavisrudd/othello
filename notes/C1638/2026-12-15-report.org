@@ -162,3 +162,78 @@ external coefficients. This led to the last P4 test.
 - Reviewed the lane discovery track. All these deductions answer the
   requested search directly. No incidental entry or new allocation.
   The next gate is Tavis's companion charter and split decision.
+
+* Literature and editorial follow-up, 15 December
+:PROPERTIES:
+:ID: org:01a27a23-7672-737d-a5b4-03a5da40b5e5
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+Tavis requested an audit followed by titles, abstracts and argument
+plans, with priority judo. The scope of this pass is private planning.
+The updated companion charter at c288c71f9 governs the operator model.
+See [[file:article-options.org][article options]] for the proposed first paragraph and abstracts.
+It supersedes the earlier bundling recommendation. The article remains
+at d05f4a72d. No edits to the public text, summaries or prior reading copy.
+
+** Audit disposition
+:PROPERTIES:
+:ID: org:01a27a23-7672-737d-a5b4-03a4626e7a3d
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+Of 25 distinct external works consulted directly, two were read at full
+text, 22 partially and one by abstract/metadata only. One separate
+historical attribution was checked through a secondary work. Counts
+and passages were checked across the three source registers. All 24
+cached PDF versions matched the shared manifest and their recorded
+SHA-256 values, counting two versions of one work. See N and P of the
+purchase audit for the two direct-access limits. This is a bounded
+comparison for planning. No forward-citation closure. No global
+priority sentence follows. Verdicts live only in the three linked
+ledgers. No earlier public verdict was changed.
+
+- [[file:audit-inverse.org][I1, I2, F1]]. Use the field action as an input. R1 exhibits the
+  distinction from recovering the labelled incidence structure. R2
+  realizes existence of translates by changing the external columns.
+  R3 recovers Q Theorem 6 with the same normalization and P's parity
+  families with the original hypotheses. P Theorem 1(ii) requires
+  care about the word minimal. Check later versions before citing it.
+- [[file:audit-conic.org][Conic comparison]]. Use the existing one-block computation.
+  Distinguish the probability event restricted by repair size from
+  the unrestricted event. Prove the exact distance for changes of
+  partition first, and state the interval for the whole table separately.
+- [[file:audit-robust.org][Purchase comparison R1–R4]]. The additive classification is closed as
+  an independent objective per R1. Its bounded extraction gives a
+  quantitative alternative, including the sharp subgroup example.
+  The selection algorithm needs its own weighted-algorithms comparison.
+- [[file:reductions.org][Proof supplements]]. Sol supplied the purchase comparison. Terra
+  supplied the conic comparison and checked R2, R3 and the component
+  reduction of R4. The final group procedure and the count of requests
+  in R2 are primary-session deductions following that check. No claim
+  of a separate cold read. A fresh one is required before first release.
+
+** Mystery ledger · ej and tt after the audit gate
+:PROPERTIES:
+:ID: org:01a27a23-7672-737d-a5b4-03a3697ddd0e
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+- Settled for planes. A quadratic scalar field can leave many choices
+  after the four-block calculation. Taking all columns of a projective
+  line permits exactly the pattern sizes needed for the remaining
+  translations. The family with one omission shows the length limit
+  within those first-price experiments.
+- Settled with a supplied reference. Checking every large pattern
+  appeared to require many requests. Filling one orbit either uses no
+  further space or shrinks the translating group enough to pay for the
+  retained points. The resulting upper and lower bounds on the number
+  of binary answers differ by at most k+1+log₂|K|. A good bound for
+  locating the reference itself is still missing. This is the first
+  technical question to ask when developing A.
+- Settled for partition errors. R4 leaves at most (2e+s)|V(H)| vertices
+  for the remaining comparison, independent of the number of copies.
+  No practical complexity assertion. The exact one-block distance and
+  the general higher-rank problem remain separate questions.
+- Open for editorial choice. A is the direct companion. B has the
+  cleanest exact reductions. C is a possible independent geometric
+  note. D and E need the comparisons specified in their ledger rows.
+  No separate cards or public aliases allocated. All observations
+  arose directly in the requested pass, with no incidental entry.
