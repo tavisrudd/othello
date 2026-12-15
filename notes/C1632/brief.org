@@ -1,7 +1,7 @@
-#+title: transversal-leakage-cost · proposed revision
+#+title: transversal-leakage-cost · approved revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1624/index.org][C1624]]. The released version and the private extensions have different evidence dates.
+Approved editorial scope from [[file:../C1624/index.org][C1624]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
@@ -28,3 +28,16 @@ A guide should show the two optimal schedules, the cost of insisting on one, and
 :END:
 
 Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.
+
+* Approval and placement
+:PROPERTIES:
+:ID: org:01a277e7-b66e-74ad-a21e-68932fa3ff13
+:ADDED: [2026-12-14 Mon 21:13]
+:END:
+2026-12-14. Tavis Rudd authorized “now do and review all the upgrades and new papers if any from this hour”. Retain the existing title, author, disclosure, license, citations and first-release identity. The baseline PDF and source are frozen at 46b4766d6 under =papers/transversal-leakage-cost/=. C1621 concerns a single possibly inexact gate averaged over inputs. Leave that independent question on its own card.
+
+- [X] Primary readership is quantum information theorists concerned with physical gate design. Aim at a mathematical quantum information journal. Assume error detection and spectral calculus. For approximation theorists explain exactly how moment compatibility lifts to an encoding.
+- [X] Use =thm:budgets= to answer the constrained mean question. Parity and detection give two moment-matched laws. Their large atoms force a localized derivative functional. Project its tails to a circle. Lift every feasible measure by sinc squared. Repair all moments with negligible positive mass while controlling arbitrarily large frequencies. The converse is the hard direction. The example is the three-point grid. Keep a fixed generator throughout, allow idle sites, and make no finite-rate assertion about convergence to the frontier.
+- [X] Keep the finite small-distance cases. Put the second coefficient, including the two grid regimes, after the joint frontier. Use the known rational grid and prove its frequency asymptotics in the article. Leave graph regularity to C1627.
+- [X] Calibration and comparison. Zero new full-text reads. Partial texts from the cache. Ehara and Haruna (2026), Structure theorem and angle bound for transversal gates of quantum codes, arXiv:2612.16341v1, SHA-256 9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af, Theorem 3, motivate distinguishing endpoint threshold from in-flight cost. [[file:../C1624/theta-lit.org][C1624 source register]] has the versions, URLs, depths and hashes for the following two partial reads. Ivanov and Ivanov (2010), Turán problems for periodic positive definite functions, §8 Lemma 1 and the identity before Lemma 2, fix the positive sample and zero-set conventions. Bachoc, Pêcher and Thiéry, On the theta number of powers of cycle graphs, arXiv:1103.0444v1, §3 opening through Proposition 3.1, separate feasibility from optimality. Use that separation for the attainable budgets. No negative priority assertion. Earlier rational polynomial and graph formula receive explicit credit.
+- [X] Existing mathematical charter retained with joint costs, finite algorithm and analytic expansions authorized above. Retain the exact spectral reduction and finite examples. Keep technical rounding out of the introduction. The illustrated comparison belongs with the endpoint laws. Standalone guide deferred per coordinator.
