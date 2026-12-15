@@ -1,0 +1,257 @@
+#+title: C1602 independent proof audit of the static two-lattice result
+
+* Disposition
+
+I checked the two-lattice reduction, its peak construction, and both parts
+of the sharp mean theorem in [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][packet 01]].
+I found no mathematical blocker in these results. The joint limit requires
+only \(d\to\infty\) and \(L/d\to\infty\). In particular it allows
+\(L/d^2\to0\). The argument for that regime uses the one-sided dual
+constraints directly and never bounds the original dual polynomial
+uniformly up to the endpoints. This was a directed proof check. Prior-work
+attribution and the separate transport theorem were outside this check.
+
+* Exact reduction and realization
+
+The statement ranges over all finite block lengths, arbitrary
+finite-dimensional physical sites, a two-dimensional code detecting every
+operator supported on fewer than \(d\) sites, and a time-independent
+Hermitian sum of one-site terms on the rescaled interval \([0,1]\). Its
+half spectral width is at most \(L\). The endpoint preserves the code and
+acts as logical \(Z\) up to a common phase. Write
+\(N=\lfloor 2L/\pi\rfloor\). The exact data are probability laws of even and
+odd parity on \(0,\ldots,N\) with common moments of degrees \(0,\ldots,d-1\).
+
+For necessity, the spectral theorem decomposes each endpoint eigenvector
+into energy eigenspaces with a single prescribed residue modulo
+\(2\pi\). The two residues differ by \(\pi\). Their occupied energies are
+disjoint, so the compression of every function of the generator is
+diagonal in the logical eigenbasis. Subtracting the smallest occupied
+energy and, if required, exchanging labels yields integer charges in
+\(0,\ldots,N\). Exchanging labels changes the endpoint logical operator by
+a common sign. Each power of the shifted generator of degree below
+\(d\) is a sum of operators on fewer than \(d\) sites, so the two charges
+have equal moments. A fixed superposition with logical probabilities
+\(a,1-a\) has leakage equal to the convex combination of sector leakages
+at every time. Within either sector the frequency differences are integer
+multiples of \(2\pi\), so integration over one unit of time leaves precisely
+the sum of squared masses. Thus the worst fixed-input mean equals
+\(\max_b(1-\sum_j\mu_b(j)^2)\), and the peak equals
+\(\max_{b,t}(1-|\sum_j\mu_b(j)e^{-i\pi jt}|^2)\). Translation of all the
+occupied energies contributes a common phase.
+
+For sufficiency, place the charge on the Hamming weight of an \(N\)-bit
+register, uniformly conditional on weight. On \(s<d\) specified bits,
+any fixed pattern of \(a\) ones has probability equal to the average of
+\((j)_a(N-j)_{s-a}/(N)_s\). This is a polynomial of degree at most \(s\) in
+\(j\), and \(N\ge d\) follows by interpolation since equal moments
+through degree \(N\) would force the disjoint laws to be equal. The
+marginals thus agree on every relevant data support. Attach mutually
+orthogonal auxiliary encoded labels \(F_{b,z}\) to all pairs of logical
+sector and data string. A term on fewer than \(d\) total qubits expands
+into data/auxiliary products. The auxiliary factor compresses to a scalar
+on the auxiliary code, leaving only equal labels and thus equal sectors
+and equal data strings. The diagonal matrix element of the data operator
+on a string depends only on the supported bits, whose marginals agree.
+The same argument covers products with either factor the identity. The
+result detects all the required operators, including mixed data-label
+operators. The generator \(\pi\sum_i|1\rangle\langle1|_i\) on the data
+realizes the sector functions and has full physical half width
+\(\pi N/2\). If degree-\(d\) moments differ, the \(d\)th generator power has
+a nonscalar compression. Since that power is a sum of terms supported
+on at most \(d\) sites, at least one term witnesses distance exactly
+\(d\).
+
+The auxiliary count also works at small \(N\). For \(n_a=16N\) physical
+auxiliary qubits and \(k_a=N+1\) logical qubits, a random isotropic
+dimension-\(n_a-k_a\) subspace has any given nonzero Pauli vector in its
+symplectic orthogonal complement with probability
+\((2^{n_a+k_a}-1)/(2^{2n_a}-1)<2^{k_a-n_a}\). By the entropy bound and
+\(H_2(1/16)\le (4+\log_2 e)/16\), the count of nonzero Pauli vectors
+through weight \(N\) is at most \(2^{(4+\log_2 e+\log_2 3)N}\).
+The union bound is below one for every \(N\ge1\). An isotropic subspace
+admits commuting Pauli lifts of an independent basis, giving a
+\(2^{k_a}\)-dimensional stabilizer code that detects all operators
+through weight \(N\). Total length is \(17N\), and the auxiliary qubits
+are idle for the entire path.
+
+* Uniform peak construction
+
+Take \(d\ge3\), \(M\ge7\) with \(M\equiv3\pmod4\),
+\(m=\lfloor d/2\rfloor\), \(a_j=2j-1\), and \(N=a_mM\). The full
+ordered set formed by \(\pm1\) and \(\pm a_jM\) has alternating
+residues modulo four. For even \(d\), remove the rightmost node \(N\),
+preserving alternation. The resulting \(d+1\) barycentric weights
+alternate in sign. The leading coefficient identity for degree at most
+\(d\) gives zero signed moments through degree \(d-1\) and a nonzero
+degree-\(d\) moment. Their positive and negative masses agree. The change
+of variable \(j=(x+N)/2\) sends the two residue classes to the two
+integer parities and preserves a nonzero degree-\(d\) difference.
+
+On the full symmetric set, opposite nodes have equal absolute weights
+and opposite signs. Let \(A\) be the weight magnitude at either central
+node. The ratio at \(a_jM\) is
+\[
+ {1\over Ma_j}\prod_{l\ne j}
+ {a_l^2-M^{-2}\over |a_l^2-a_j^2|}
+ \le {1\over M a_j^2}\,
+ {((2m-1)!!)^2\over 4^{m-1}(m-j)!(m+j-1)!}.
+\]
+The factorial product is smallest at \(j=1\), since the ratio upon
+incrementing \(j\) is \((m+j)/(m-j)\). The remaining factor at \(j=1\)
+is \(\prod_{l=2}^m(1-a_l^{-2})^{-1}\le4/\pi\) by the cosine product.
+Thus each sign has total tail mass at most
+\(A\pi/(2M)\) by the odd reciprocal-square sum. On deletion, every
+retained absolute weight is multiplied by \(N-x\). The old sum weighted
+by \(x\) vanishes by symmetry, and the removed node has multiplier zero.
+The new total mass of either sign is therefore at most
+\(NA(1+\pi/(2M))\). Its center has absolute weight at least \((N-1)A\).
+The resulting tail fraction is at most \(\pi/(2M)+1/N<2/M\) because
+\(m\ge2\) in the even case. The odd case follows directly from its
+full-set tail bound.
+
+Each characteristic function has modulus at least \(1-4/M\), which is
+positive, so the peak is at most \(8/M\). Each actual sector path differs
+from the corresponding central phase on the codeword by norm at most
+\(2\sqrt{2/M}\). The sector errors stay orthogonal by the encoded
+labels. The charges at the two centers differ by one, yielding the
+claimed continuous logical phase up to a common phase and choice of
+sector orientation.
+
+* Both sharp static mean limits
+
+Let \(r=d-1\), \(h=2/N\), and let \(A_d(L)\) denote the infimum of
+worst fixed-input mean leakage over the static class. Then \(Lh\to\pi\).
+For fixed \(d\ge2\), the limit of \(LA_d(L)\) is
+\(\pi\min_{u\in[-1,1]}\max_{\deg p\le r,\|p\|_\infty\le1}|p'(u)|\).
+In the joint regime \(A_d(L)=(1+o(1))rh\), which is equivalent to the
+claimed \((\pi+o(1))d/L\).
+
+** Lower bound
+
+Take the largest atom in each law at \(u,v\), and let \(e\) be the
+larger of their tail masses. Each collision deficit is at least its
+tail mass, since the sum of squared probabilities is at most the
+largest probability. The worse tail also gives a deficit at least
+\(2e(1-e)\), since the total of squared tail masses is at most \(e^2\).
+Removing common mass \(1-e\) from the two atoms leaves probability
+submeasures of total mass \(e\). Consequently
+\(\bar p\ge(1-e)^2|p(u)-p(v)|\) for every polynomial of degree at most
+\(r\) bounded by one on the interval. Parity forces
+\(\Delta=|u-v|\ge h\). At fixed degree, a near-minimizing sequence can
+be restricted to \(\bar p=O_r(h)\) by the upper bound below. The test
+\(p(x)=x\) then gives \(\Delta=O_r(h)\). A derivative extremizer at
+\(u\), with the uniform fixed-degree second-derivative bound, gives
+\(\bar p\ge h\kappa_r-O_r(h^2)\).
+
+In the joint regime the upper bound below permits
+\(\bar p=O(rh)\) on near-minimizers, so \(e=o(1)\). Put
+\(\beta=\sqrt{rh}+r^{-1/2}\). The angular node spacing for the zeros of
+\(T_r\) gives a zero \(z\) within \(\pi/r=o(\beta)\) of
+\((1-\beta)u\) in the Cartesian coordinate. At maximal slope
+\(1-2\beta\), the affine intercept \(z-(1-2\beta)u\) has modulus at most
+\(\beta+\pi/r\), so the image is contained in the interval. At any
+smaller nonnegative slope this containment follows by convex combination
+with the constant map \(z\). Choose
+\(a=\min(1-2\beta,\beta/(r\Delta))\) for all sufficiently large \(r\).
+On moving from \(z\) to \(z+a(v-u)\) we stay at least \(\beta/2\) from
+either endpoint, since \(a\Delta\le\beta/r\) and
+\(|z|\le1-\beta+\pi/r\). Thus the angular increment multiplied by
+\(r\) is at least \(ra\Delta\) and at most
+\(O(ra\Delta/\sqrt\beta)=O(\sqrt\beta)\). The change in
+\(T_r\) is the sine of that angular increment in absolute value
+because the phase starts at a zero. This gives at least
+\((1-o(1))\min((1-2\beta)r\Delta,\beta)\ge(1-o(1))rh\).
+The separate scale \(r^{-1/2}\) in \(\beta\) keeps the zero selection
+valid even if \(rh\) decays extremely fast.
+
+** Linear program and fixed-degree upper bound
+
+With \(x_j=-1+jh\), start with unit atoms at \(x_i=v\) and \(x_{i+1}=v+h\)
+for even \(i\). Add nonnegative masses \(c_j\) and match moments via the
+constraint \(\sum_j(-1)^jc_jp(x_j)=p(v+h)-p(v)\) at degree at most \(r\).
+Feasibility follows by scaling the order-\(N\) binomial weights and
+subtracting the two prescribed masses. The constant polynomial forces
+equal added masses of \(\tau/2\) where \(\tau=\sum_jc_j\). The normalized
+prescribed atoms have mass at least \((1+\tau/2)^{-1}\), so
+\(\bar p\le 1-(1+\tau/2)^{-2}\le\tau\). Finite LP duality identifies
+the minimum \(\tau\) with the supremum of
+\(p(v+h)-p(v)\) under the constraints \((-1)^jp(x_j)\le1\).
+Both feasibility and the nonnegative objective give a finite attained
+primal optimum.
+
+For fixed \(r\), every prescribed parity has a node within \(2h\)
+of any point in the interval, including both boundaries as \(N\) grows.
+Choose the sign-controlling parity at the location of the largest absolute
+value. Markov gives \(\|p\|_\infty\le1+2hr^2\|p\|_\infty\), so
+\(\|p\|_\infty\le1+O_r(h)\). The admissible left endpoints \(x_i\) with
+even \(i\) and \(i+1\le N\) come within \(2h\) of a minimizer of
+\(K_r\). Normalizing the dual polynomial and using the uniform
+fixed-degree second-derivative bound on the whole interval
+\([v,v+h]\) proves \(\tau\le h\kappa_r+O_r(h^2)\).
+
+** Growing-degree upper bound
+
+Put \(m=\lceil r\sqrt{rh}\rceil\), \(s=r+2m\) and
+\(q=(1-x^2)^m p\). The new polynomial satisfies the one-sided
+constraints because its multiplier lies in \([0,1]\), even at nodes
+where the original signed value is negative. We have \(s\sim r\),
+\(hs^2/m\le (s/r)^2\sqrt{rh}=o(1)\), and
+\(hs^2/m^2\le(s/r)^2/r=o(1)\), using \(m^2\ge r^3h\). These bounds
+also cover rounding to \(m=1\).
+
+Let \(F(\theta)=q(\cos\theta)\), with \(B=\|F\|_\infty>0\).
+This is a real trigonometric polynomial of degree at most \(s\)
+with zeros of order at least \(2m\) at \(0\) and \(\pi\). At an absolute
+maximum on \([0,\pi]\), at angular distance \(\delta\) from the nearer
+endpoint, Taylor and repeated trigonometric Bernstein give
+\(1\le(s\delta)^{2m}/(2m)!\), hence
+\(\delta\ge2m/(\mathrm e s)\) by the elementary factorial bound.
+Reflection symmetry makes the supremum on \([0,\pi]\) equal to the
+full-period supremum. At the corresponding Cartesian maximum
+\(1-x_0^2\gtrsim(m/s)^2\). For a node of the controlling parity within
+\(2h\), the entire Cartesian connecting segment satisfies the same lower
+bound up to a constant, since \(h=o((m/s)^2)\). The mean value theorem
+for arccos thus gives an angular separation \(O(hs/m)\).
+One more Bernstein bound yields \(B\le1+O(hs^2/m)B\), so \(B\le1+o(1)\)
+uniformly over feasible dual polynomials.
+
+Choose the distinguished pair with \(|v|\le2h\). On its interval
+\(|x|\le3h\), differentiation of the cosine substitution gives
+\(|q'|\le sB/\sqrt{1-x^2}\). The factor \((1-x^2)^{-m}\) has logarithm
+\(O(mh^2)=o(1)\) and derivative \(O(mh)=o(r)\) on that interval.
+Together with \(s/r\to1\) this uniformly bounds \(|p'|\) there by
+\((1+o(1))r\). Integrating proves the dual upper bound
+\(\tau\le(1+o(1))rh\). The uniform constants require only
+\(r\to\infty\) and \(rh\to0\).
+
+* Red-team closeout and Mystery ledger
+
+- Exact-distance approximation is available at every feasible finite
+  budget. Mix both laws with the parity restrictions of the order-\(d\)
+  binomial law, each normalized on its parity. This pair has common
+  lower moments and a nonzero degree-\(d\) difference by finite
+  differences. If the original difference is zero, every positive
+  mixing fraction repairs it. If it is nonzero, the original laws
+  already suffice. A fraction \(\eta\) changes each law by at most
+  \(2\eta\) in \(\ell^1\). Both collision deficit and peak change by at
+  most \(4\eta\). This proves equality of the exact-distance and
+  at-least-distance infima for either observable at every feasible
+  budget, beyond the claimed asymptotic transfer. The packet's
+  \(\eta=h^2\) is negligible relative to \(rh\).
+- The order-\(d\) pair already proves sufficiency of the endpoint action
+  threshold \(N\ge d\). At equality, the degree-\((d-1)\) Vandermonde
+  system on \(d+1\) nodes has a one-dimensional kernel, so this
+  normalized pair is unique. This is a finite-budget check on parity,
+  support bounds and normalization.
+- The central pair in the LP is only a device for achieving the
+  upper bound. The LP minimizes added mass. The collision deficit is
+  nonlinear and a finite-budget equality with the LP objective is
+  unnecessary. The parity correction also preserves the full path
+  uniformly, which would be missed by checking only the endpoint.
+- The scope of the sharp constant remains the static worst
+  fixed-input mean. The separate uniform peak theorem establishes
+  order \(d/L\). Its sharp coefficient and a possible gain from
+  time-dependent controls remain open in packet 01 and were outside
+  this audit. No unresolved estimate remains inside the two mean
+  asymptotics.
