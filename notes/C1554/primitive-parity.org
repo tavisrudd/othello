@@ -1,0 +1,140 @@
+#+title: Odd parity by primitive forms and the oscillator · sym5-fano-selmer
+#+date: 2026-12-14
+
+* A smaller archimedean input
+:PROPERTIES:
+:ID: org:01a27852-46e0-7321-9f89-6de7a10f3409
+:ADDED: [2026-12-14 Mon 23:09]
+:END:
+
+For the real and Hodge steps of [[file:odd-by-parity.org][the odd-line argument]],
+omit the cohomological classification and the real
+almost equal rank theta theorem. Keep the actual finite
+isotype, compact quotient, degree-four vanishing, and
+the occurrence on a coherent rank-six space in (1).
+
+Take a nonzero harmonic class of bidegree \((a,b)\),
+\(a+b=6\), in this isotype at the distinguished embedding.
+The locally symmetric Kähler metric is invariant under
+the level correspondences. Contraction with the Kähler
+form commutes with the Laplacian and preserves the Hecke
+system. Since the localized degree-four cohomology vanishes,
+the representative is pointwise primitive. Take a nonzero
+automorphic component in Matsushima's formula. Projection
+commutes with the pointwise contraction, a map on the
+exterior factor. At the compact real place the automorphic
+component is trivial.
+
+At the other place put \(E=\mathbf C^6\) for the standard
+module of \(U(6)\subset U(6,1)\). Up to interchanging
+\(a,b\) and omitting the \(U(1)\) character, the exterior
+factor is
+\[
+             \bigwedge^a E\otimes\bigwedge^b E^\vee .
+\]
+Its primitive kernel is the single type
+\((1^a,(-1)^b)\). Indeed after tensoring by the determinant
+the displayed module is \(\bigwedge^a E\otimes\bigwedge^a E\).
+Pieri gives one copy of \((2^i,1^{2a-2i})\) for
+\(\max(0,2a-6)\le i\le a\). For \(a,b>0\) the target of
+contraction, after the same twist, is
+\(\bigwedge^{a-1}E\otimes\bigwedge^{a+1}E\), with the
+same lower bound and upper bound \(a-1\).
+Contraction is surjective by linear Lefschetz theory.
+The endpoints \(a=0,6\) are immediate. Dualizing to pass
+from the exterior factor to the automorphic type can
+again interchange \(a,b\). Thus a compact type
+\((1^A,(-1)^{6-A})\) occurs with
+\(\{A,6-A\}=\{a,b\}\).
+
+* A bound on every compact type
+:PROPERTIES:
+:ID: org:01a27852-46df-76b0-b642-a3159bc827fb
+:ADDED: [2026-12-14 Mon 23:09]
+:END:
+
+Let the smaller Hermitian space have signature \((r,s)\),
+\(r+s=6\). In the convention of
+[[https://arxiv.org/pdf/2008.06174v2][Ichino §4.1 and the Fock model before Lemma 7.10]],
+with \(m_0=0\), restriction to the positive compact
+factor \(U(p)\) has vacuum character
+\(\det^{(r-s)/2}\). The polynomial variables carrying
+that factor are \(r\) copies of its standard representation
+and \(s\) of its dual. Indeed the positive-positive
+tensor coordinates have the positive complex structure
+and the positive-negative ones its conjugate. The
+half determinant on their sum is the indicated vacuum
+character. The remaining coordinates are trivial for
+this factor. The signs agree with degrees zero and one
+of 7.10, which are automatically harmonic. Reversing
+conventions dualizes the calculation or exchanges the
+two signature indices.
+
+After subtracting \(r-3\) from each entry of a highest
+weight, there are at most \(r\) strictly positive and
+at most \(s\) strictly negative entries. On the *whole*
+polynomial model, Cauchy first gives polynomial partitions
+of length at most \(r\), tensored with duals of ones of
+length at most \(s\). Tensoring with copies of the dual
+standard module only decreases coordinates of a dominant
+highest weight, by the dual Pieri rule. This proves the
+positive bound. Dualize for the negative bound.
+
+The radical of the local pairing in the conjugate source
+is a submodule, hence zero by irreducibility. Project on
+the oscillator side by compact averaging. Every required
+compact type therefore occurs. Polynomials times the
+vacuum are dense in the Schwartz model and the projected
+pairing is continuous. There is no minimal-degree assumption
+or use of irreducibility of the theta image.
+
+* The parity test
+:PROPERTIES:
+:ID: org:01a27852-46df-76b0-b642-a314adc3b041
+:ADDED: [2026-12-14 Mon 23:09]
+:END:
+
+At \(p=7\) we need the trivial type. All seven shifted
+entries equal \(3-r\), forcing \(r=3\). At \(p=6\)
+the shifted entries are \(4-r\) repeated \(A\) times
+and \(2-r\) repeated \(6-A\) times. For \(r<2\) they
+are all positive and for \(r>4\) all negative, both
+impossible. The remaining bounds are
+
+| r | necessary condition |
+|---+---------------------|
+| 2 | \(A\le 2\) |
+| 3 | \(A=3\) |
+| 4 | \(6-A\le2\) |
+
+Thus, conditional on occurrence, the smaller negative
+index is odd exactly at bidegree \((3,3)\). In (1) use an
+arbitrary contributing component as above. Cuspidality
+follows from anisotropy. Wu's pole theorem requires no
+discrete-series condition at infinity.
+
+For the finite comparison one can retain just
+[[https://arxiv.org/pdf/1204.2969v3][Sun–Zhu §2.1 and Proposition 6.1]].
+Two different local Hermitian classes with the same
+splitting give the anti-split difference tower. Tensor
+the two oscillator pairings, conjugating the second,
+and contract the common irreducible local representation
+with its dual. This gives a nonzero invariant functional
+on the oscillator for \(Y\oplus(-Y')\), using the
+additive inverse on the second summand. The common
+source splitting cancels, and the difference of two
+distinct six-spaces has anisotropic kernel of dimension
+two. The trivial representation in this tower requires
+dimension at least \(2\cdot7+2=16\), whereas this space
+has dimension twelve. Equivalently take the lower bound
+in the unitary conservation law already cited.
+The determinant ratio now has to be positive at the
+distinguished embedding by the product formula.
+The Hodge–Tate separation and the Galois argument follow
+unchanged.
+
+Terra independently obtained the primitive-kernel
+calculation and checked the oscillator signs. The use of
+degree-four vanishing matters. On the full exterior tensor
+before contraction, the lower Pieri summands have zero
+entries, so the same counting argument need not apply.
