@@ -9,13 +9,16 @@
 :SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :ID: org:01a27c09-69ca-7493-a3da-0ed91c44e713
 :ADDED: [2026-12-15 Tue 16:28]
-:DEPENDS_ON: C1686
+:DEPENDS_ON: C1686 C1687
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1686 [2026-12-15 Tue 16:28]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → NEXT [2026-12-15 Tue 16:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- DEPENDS_ON C1686 → C1686 C1687 [2026-12-15 Tue 16:33]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -43,7 +46,7 @@ inventories per paper. Revisit extraction when a second consumer exists.
 :END:
 
 Private notes/C1681 and the owned part of =papers/sym5-fano-selmer/lean/=.
-No TeX, paper README, public coverage, mirror or foreign build changes.
+C1687 alone owns the approved annotation changes. No release or mirror work.
 
 * TODO Lean epic for the conditional integral Selmer basis of 176c2
 :PROPERTIES:
@@ -57,6 +60,7 @@ No TeX, paper README, public coverage, mirror or foreign build changes.
 - [ ] [[file:../C1684/index.org][C1684]] proves the unit kernel and dimension bound with δ.
 - [ ] [[file:../C1685/index.org][C1685]] proves rational separation for the class-number ratio.
 - [ ] [[file:../C1686/index.org][C1686]] composes all five on one module and exposes every premise.
+- [ ] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [ ] Cross-check the terminal inventory and replay instructions against
   the audited closure. Record review disposition and remaining imports.
   Membership and arithmetic comparisons remain hypotheses. Exclude

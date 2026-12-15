@@ -1,0 +1,24 @@
+#+title: sym5-fano-selmer · verification metadata
+#+date: 2026-12-15
+
+Owner C1687. Frozen source 8b3edc414. The published scope and audience
+of C1322 stand. The author requested the cubic-stabilization-m1 macros
+and claim audit on 2026-12-15. This change introduces no mathematical
+or audience revision. Keep all prose, citations and mandatory blocks.
+Baseline sym5_fano_selmer.pdf SHA-256
+714618aefb6d5cf257b3ccc72e84ee229a544bf31f8813c7a1555b88acd8c215.
+
+The arithmetic geometer reading thm:selmer-basis should be able to
+trace the two detector evaluations, kernel and index bounds, and
+integral lift. The adjacent formal referee needs the precise boundary
+between abstract modules and arithmetic realization. Do not promote
+the analytic conclusion. The formal comparison covers the released
+manuscript, independent of private refinements.
+
+* Checklist disposition
+
+Metadata only. Earlier audience, examples, calibration, venue, structure
+and prose stand unchanged. New drafting, recalibration, prose comparisons,
+visual design and export do not apply. Check source and rendering,
+formal scope, replay, and independent review before closing. Carry the
+existing scholarly review separately from the directed artifact review.

@@ -1,0 +1,65 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1687
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests the same manuscript macros and claim audits during C1681
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c0d-401a-7744-827e-fd03ba4b14c2
+:ADDED: [2026-12-15 Tue 16:32]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 16:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 16:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1687 — Map sym5-fano-selmer statements to Lean and audit claims with the cubic-stabilization-m1 method
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c0d-401a-7744-827e-fd025ea7bd74
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+Map sym5-fano-selmer statements to Lean and audit claims with the cubic-stabilization-m1 method
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c0d-401a-7744-827e-fd01d2db9e60
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+Only notes/C1687 and papers/sym5-fano-selmer/ annotation macros, placement,
+semantic labels, Makefile, verification, lean/README.md, lean/verification/
+and interface/audit. Preserve mathematical content, mandatory text,
+PDF and existing computational artifacts. No export. See the
+[[file:brief.org][metadata brief and review disposition]].
+
+* TODO Map sym5-fano-selmer statements to Lean and audit claims with the cubic-stabilization-m1 method
+:PROPERTIES:
+:ID: org:01a27c0d-401a-7744-827e-fd00b8a02afb
+:ADDED: [2026-12-15 Tue 16:32]
+:END:
+
+- [ ] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md,
+  notes/editorial/checklist.md, notes/formal-annotation-conventions.md
+  and notes/research-reproducibility-conventions.md.
+- [ ] Match every theorem-like environment to one row. Author external
+  source conventions, evidence links, detached proofs and dependency
+  edges. Compare the rendered PDF to the frozen baseline.
+- [ ] Check each row against the statement and terminals before recording
+  digests. Partition public terminals, pin machinery, reject drift with
+  negative controls. Guarded exact build and kernel axiom comparison.
+- [ ] Freeze and request named directed review, record disposition and
+  recheck. For cold reads use fresh Astra or Fable with the complete
+  journal brief as specified on [[file:../C1681/index.org][C1681]]. Review is technical, no release.
+- [ ] Check the graph, counts, source-only and audit modes from the
+  self-contained paper tree. Record evidence and unresolved boundaries.
