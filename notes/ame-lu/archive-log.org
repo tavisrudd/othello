@@ -29,6 +29,7 @@
 - [2026-12-14 Mon 15:07] [[file:../C1590/index.org][C1590]] — Reviewed and exported limited-independence-leakage locally. See release.org for checks and tag.
 - [2026-12-14 Mon 16:12] [[file:../C1581/index.org][C1581]] — PASS: verified prime-dimensional LU->LC proof, tilted blocks, 1D components, O(n^3) algorithm + canonical form; report & brief in notes/C1581/report.org
 - [2026-12-14 Mon 18:13] [[file:../C1581/index.org][C1581]] — Canonical form and symmetry proof checked. See canonical.org, priority.org and revised brief. No manuscript changes.
+- [2026-12-14 Mon 18:25] [[file:../C1598/index.org][C1598]] — Reviewed and verified css-local-equivalence v0.1.0 locally. Tavis owns publication. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

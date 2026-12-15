@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1598
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the C1581 standalone paper with symmetry classification, review and DOI preparation.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 18:14]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 18:25]
+  Note: Reviewed and verified css-local-equivalence v0.1.0 locally. Tavis owns publication. See release.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@ Local-unitary equivalence and canonical forms for CSS codes in prime dimension �
 Scope covers =papers/css-local-equivalence=, registration, portfolio and local mirrors per [[file:brief.org][approved brief]]. See [[file:../C1581/canonical.org][proof]] and [[file:../C1581/priority.org][priority evidence]].
 See [[file:release.org][referee dispositions, checklist verification and export record]].
 
-* STARTED Local-unitary equivalence and canonical forms for CSS codes in prime dimension — paper and first deposit
+* DONE Local-unitary equivalence and canonical forms for CSS codes in prime dimension — paper and first deposit
 :PROPERTIES:
 :ID: org:01a27743-9089-7281-9cfc-3baba2517ba8
 :ADDED: [2026-12-14 Mon 18:14]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 18:14] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 18:25] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

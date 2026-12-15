@@ -156,3 +156,17 @@ is extension-field replacement. §6 obstructs two proof steps only. A
 replacement proof for additive local Cliffords or a pair excluding every
 such conversion would decide it. This is a stated scope boundary. No
 incidental discovery to promote.
+
+* Verified local release
+:PROPERTIES:
+:ID: org:01a2774d-9ee6-740a-8f18-cf08904dacc8
+:ADDED: [2026-12-14 Mon 18:25]
+:END:
+New standalone =~/src/math-papers/css-local-equivalence= on main,
+commit =50ab025a2e6faeba2f6c0806f066ac0f6e863a7c=, verified tag =v0.1.0=.
+The 14 approved source files match the frozen commit byte for byte.
+The 17-file export verifies before and after the standalone =make check=,
+with content SHA-256 =86b89e1be8c341fba1839e69222dc3da0893133a59b7d89805eec9eea868da34=.
+The mirror is clean. No push, public release, deposit or DOI assignment.
+Tavis owns publication. After release retrieve the concept and version
+records for the exact repository before adding DOI links.
