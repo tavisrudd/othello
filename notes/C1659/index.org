@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1659
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks for well connected unifying upgrades
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27b34-d5e7-76b4-957a-164fba60b2be
+:ADDED: [2026-12-15 Tue 12:36]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 12:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1659 — Unify cyclic counting and infinite nonvanishing constructions
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b34-d5e7-76b4-957a-164ef6dfe8a7
+:ADDED: [2026-12-15 Tue 12:36]
+:END:
+
+Unify cyclic counting and infinite nonvanishing constructions
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b34-d5e7-76b4-957a-164d4e5ba811
+:ADDED: [2026-12-15 Tue 12:36]
+:END:
+
+Private notes under notes/C1659 and card metadata. Test a common theorem and consequences. No manuscript changes.
+
+* TODO Unify cyclic counting and infinite nonvanishing constructions
+:PROPERTIES:
+:ID: org:01a27b34-d5e6-7484-9107-673843dc92d3
+:ADDED: [2026-12-15 Tue 12:36]
+:END:
+
+Record proofs, boundaries and editorial recommendation.
