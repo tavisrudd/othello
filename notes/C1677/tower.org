@@ -1,0 +1,292 @@
+#+title: C1677 · Bloch–Kato rank zero on the three companion directions
+#+date: 2026-12-15
+
+* Result under review
+:PROPERTIES:
+:ID: org:01a27c1f-1d18-7486-bab3-9198f8e1f34e
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+This is an application of the *implication* in
+[[file:assembly.org][the direct rank proof]] to genuinely nonzero central values.
+It also uses the common-tail theorem of
+[[file:../../papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.tex][odd-symmetric-nonvanishing]] with the three certified
+companion seeds of [[file:../C1554/replay.org][sym5-fano-selmer]].
+Take the same E=176c2 and write
+\(T=\mathrm{Sym}^5T_{29}E(-2)\), \(V=T[1/29]\).
+Write χ_d for the quadratic character of square class d.
+Let \(F_0=\mathbf Q(\sqrt3,\sqrt{-11})\).
+
+There is a common tail Ω as in that theorem such that
+
+1. For every finite \(k\subset\Omega\), including the
+   rationals, and every \(d=3,-11,-33\),
+   \[
+                         H^1_f(k,V\otimes\chi_d)=0 .
+   \]
+2. For each finite-order character ψ of Ω over the rationals
+   and each such d, the analytic order at 3 of
+   \(L(\mathrm{Sym}^5E\otimes\chi_d\psi,s)\)
+   and the 29-adic Bloch–Kato dimension for
+   \(V\otimes\chi_d\psi\) over the rationals are both zero.
+   Use a finite coefficient extension for ψ and compatible
+   complex and 29-adic realizations. Both ψ and its inverse
+   are covered.
+3. Restriction induces an isomorphism of *integral lattices*
+   \[
+            H^1_f(k,T)\ \xrightarrow{\sim}\ H^1_f(kF_0,T),
+   \]
+   using the inverse image of the rational finite condition.
+   The corresponding analytic orders of the untwisted base
+   changes to k and \(kF_0\) are equal. At the bottom this
+   common order is two by the direct argument. There is
+   no upper bound of two here for the 29-adic rank over
+   the rationals or for growth along the real tower.
+
+In particular this is not an argument that rank remains
+constant in Ω. The entire contribution over each \(kF_0\)
+descends to k. The finite layers include degrees divisible
+by 29 since E has full residual image at 29. We make no
+claim about passage to Selmer groups at infinite level.
+
+* One twist and two quadratic fields
+:PROPERTIES:
+:ID: org:01a27c1f-1d18-7486-bab3-9197aa78bc27
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Choose the tail for the family consisting of E alone.
+Use the maximum of the three seed thresholds and the
+splitting threshold for 2,3,11,29. Every finite subfield
+k is abelian, totally real of odd degree, and these four
+primes split completely in k. The tail still contains
+infinitely many independent fields of each admissible
+prime-power degree. Use
+\[
+ E'=E^{(3)},\qquad
+ \mathrm{Sym}^5T_{29}(E')(-2)=T\otimes\chi_3=:T'.
+\]
+The fifth power keeps the quadratic character. For
+\(M=\mathbf Q(\sqrt{-11}),\mathbf Q(\sqrt{-33})\)
+in turn, take F=kM. The two rational characters underlying
+induction from F to k on the twisted system are obtained
+by the products
+\[
+      \chi_3\chi_{-11}=\chi_{-33},\qquad
+      \chi_3\chi_{-33}=\chi_{-11}.
+\]
+We use the same twist E′ twice. Take \([k:\mathbf Q]>1\)
+for the construction. At k equal to the rationals,
+descend from any such larger k.
+
+For each M every character of \(\operatorname{Gal}(F/\mathbf Q)\)
+is a product of a character of k and either the trivial
+character or that of M. Its twist against χ₃ is therefore
+one of the three seeds times a character covered by the
+common-tail theorem. Thus the normalized fifth symmetric
+base change of E′ has nonzero central value over F.
+
+Here are details justifying base change in this assertion.
+The elliptic 29-adic image of E on \(G_{kF_0}\) is full.
+By [[file:start.org][the two local tests]] it is full already over the
+rationals. Its maximal abelian subextension is cyclotomic,
+since the elementary upper and lower matrices over the DVR
+are commutators with a diagonal element, and they generate
+SL₂. The abelian field \(kF_0\) is unramified at 29.
+As χ₃ is trivial on that subgroup, the same full image
+holds for E′ there and over F. This argument is insensitive
+to the 29-part of the degree.
+
+Apply [[file:start.org][the cyclic lifting argument]] up a tower of
+prime-degree subextensions. At each step choose a good
+prime of the preceding field with nontrivial image in
+the cyclic step and with trivial E′[29] image. Such a
+coset exists by the full elliptic image over the top
+field. The same nonzero trace excludes invariance under
+every nontrivial character of that step, now also for
+odd prime degrees. Thus each lift is cuspidal. At
+infinity the real steps are split and the final step
+is complex. Omit the finitely many ramified or bad
+Euler factors. At each remaining prime the characteristic
+polynomial identity for the regular permutation representation
+of the abelian group gives the product over the characters
+just listed. All omitted factors are regular and nonzero
+at the center by temperedness. The same proof works for
+the untwisted E and all the subfields used here.
+
+* Transport of the rank-zero implication
+:PROPERTIES:
+:ID: org:01a27c1f-1d18-7486-bab3-919695fc4030
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Keep this k and M fixed throughout a contradiction.
+All supports, periods, coefficient fields and adjoint
+groups below can depend on this choice. There is no
+uniformity assertion as the layer grows.
+
+- Use [[file:period-extension.org][the period check]] with the entire totally real
+  base, with the two possible decompositions at 29 and
+  the splitting character obtained from M. At t impose
+  the generating Green type at every place over t. One
+  residue generator now gives the seven distinct odd
+  roots on all conjugate factors, by tame transport.
+  Use a fixed finite exceptional set away from 29.
+  In particular none of the specific class group bounds
+  used to shrink the support for the original k is required.
+- Use [[file:geometry-extension.org][the geometry check]] with the auxiliary line M.
+  The distinguished signature alone contributes the
+  dimension of each proper variety. The other real
+  places are all compact there. The projection and
+  residue argument run over each full finite isotype.
+  The product formula for the determinant ratio still
+  compares just one possibly differing signature.
+  Use [[file:one-arrow.org][the same primitive ratio]] and the same simple
+  residual roots. With k Galois, a sufficiently large
+  degree-one raising place of k is over a rational
+  prime split completely in k. Exactly one place is
+  modified and the others have the good-reduction
+  assertion of LTXZZ 5.2.8.
+- The [[file:compression.org][integral trace construction]] and
+  [[file:law.org][period law]] need only the same rank, elliptic
+  image and local tests. In retaining a simultaneous
+  dense set take all finitely many conjugates under
+  \(\operatorname{Gal}(F/\mathbf Q)\). An intersection
+  of finitely many open dense sets is dense. Absolute
+  degree-one primes suffice. Use the adjoint
+  [[file:adjoint.org][through the cotangent injection only]], with the fixed
+  exceptional set enlarged to include the ramification
+  and level places. Retain the scalar part. Its separate
+  vanishing and the ten-character decomposition are
+  unnecessary and are not asserted over these fields.
+- In [[https://arxiv.org/pdf/1411.7661v2][Allen Theorem A(1)]] use F itself as automorphy
+  field. Regular algebraicity, cuspidality and the
+  alternating polarization are unchanged, the multiplier
+  is cyclotomic to exponent −5, and all complex conjugations
+  act with odd multiplier. F does not contain the 29th
+  roots of unity by unramifiedness. Over \(F(\mu_{29})\)
+  the residual elliptic image contains SL₂ by abelianity,
+  giving absolute irreducibility and adequacy as in
+  [[file:../C1554/allen-adjoint.org][the fixed adjoint check]]. At 29 all fields are
+  unramified and the interval [−5,5] is unchanged.
+  If a place of k is inert in F the de Rham test for
+  the descended class still holds. Its image in cohomology
+  with de Rham period coefficients restricts to zero
+  by the crystalline test over F. Corestriction back
+  multiplies by two. This proves precisely the local
+  condition of Allen, including when M has 29 inert.
+  Thus a fixed finite trace loss exists.
+
+* The contradiction for an arbitrary class
+:PROPERTIES:
+:ID: org:01a27c1f-1d18-7486-bab3-919521887da8
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Suppose \(H^1_f(F,T'[1/29])\ne0\).
+Take an integral representative with nonzero reduction
+modulo 29. Indeed a rational cocycle is bounded on
+the compact group. After clearing denominators there
+is no lattice torsion, since the residual invariants
+vanish. Successive division must stop for a nonzero
+class by the inverse limit description of H¹. Take a
+sign summand retaining nonzero reduction. The reduction
+modulo \(29^n\) then has exact order \(29^n\), just as
+for the original Fano class. Its crystalline condition
+at 29 follows by LTXZZ 2.2.6 and passage to finite
+quotients in [−3,2]. Unramifiedness at good places
+away from 29 holds integrally by torsion-freeness of
+inertia homomorphisms there.
+
+Use [[file:dual.org][the affine prescription]] on this class, with
+the chosen sign, prescribing the extra elliptic digit.
+Its proof works with the elliptic image just verified.
+At each place over t, T′ is unramified and Frobenius
+acts by a nonidentity scalar on reduction, so the local
+class is zero. In particular the tame generator survives
+in the affine kernel. All three uses of the orbit in
+[[file:affine.org][the finite fibre]] apply. This gives a primitive
+localization and \(L=en\) for every n.
+
+At each fixed exceptional place away from 29 the rational
+local class vanishes. Indeed after potential good reduction
+the absolute values of the arithmetic roots on T′ are the
+square root of the local norm, and after split multiplicative
+reduction the invariant line has eigenvalue the cube of
+that norm. There are no rational invariants. Self-duality,
+local duality and Euler characteristic give zero rational
+H¹. Take one \(29^b\) killing the finitely many integral
+localizations. This is done before varying n. Apply the
+[[file:law.org][law]] on one nonzero test. For \(en>a'+h_0+eb\)
+it gives a nonzero pairing against the multiplied class
+at w. At all other places it gives zero by the good
+reduction, fixed clearing and crystalline arguments of
+[[file:assembly.org][the direct proof]]. Global reciprocity contradicts this.
+Consequently
+\[
+                 H^1_f(kM,T'[1/29])=0
+                    \quad\text{for both choices of M}.
+\]
+
+* Descent and the exact scope of the equality
+:PROPERTIES:
+:ID: org:01a27c1f-1d17-7308-88fd-6672c9c8aeb6
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Restriction preserves the rational finite conditions.
+Away from 29 use restriction to inertia, and at 29 use
+the period-ring kernel. The vanishing just proved kills
+the two rational summands over k for each choice of M,
+since they restrict to the same module over kM and
+restriction is injective over a field of characteristic
+zero. Together these are precisely the three twists.
+The same restriction argument handles the bottom field.
+Every finite character ψ of Ω factors through some finite
+k, so restriction also proves assertion 2. Its analytic
+half is exactly the common-tail theorem. For a finite
+group of order divisible by 29 this step divides only
+in characteristic zero.
+
+Over \(kF_0/k\) the four idempotents are already integral
+at 29. On rational cohomology the corresponding finite
+parts identify with the four twisted Selmer groups by
+restriction. To see the local converse, a class trivial
+after restriction to the smaller inertia subgroup is
+trivial on inertia by restriction and corestriction over
+the coefficient field. For the crystalline condition apply
+the same argument after tensoring with the crystalline
+period ring. Thus the three nontrivial eigenspaces vanish
+on rational Selmer. On the actual lattice H¹ over
+\(kF_0\) is torsion-free by the full residual image,
+so the same holds integrally. Invariants descend by
+inflation–restriction, and the preceding rational local
+converse gives assertion 3. The analytic order identity
+follows by factoring over the four characters and the
+finite characters of k. The three nontrivial directions
+have order zero by assertion 2. There is no input about
+central values of the new untwisted directions on k.
+
+* Boundaries
+:PROPERTIES:
+:ID: org:01a27c1f-1d17-7308-88fd-66715e9219c4
+:ADDED: [2026-12-15 Tue 16:52]
+:END:
+
+Use the common-tail theorem in =odd-symmetric-nonvanishing=
+as a separate input. Its proof in =sections/tower.tex= uses
+the three nonzero seeds, without any rank statement or
+the rational zero. The rank-zero result here is independent
+of that zero and of the 7-adic computation. Conversely
+the bottom rank-two argument in =sym5-fano-selmer= needs
+none of this tower. The comparison concerns each finite
+layer. It gives neither uniform integral torsion bounds
+over Ω nor a leading coefficient formula.
+
+Partial primary checks of Allen v2 Theorem A and LTXZZ
+2.2.6–7 use the same versions as [[file:adjoint.org][the fixed adjoint bound]].
+The cyclic lifting statements and checks are in
+[[file:start.org][the two-lift argument]]. In particular for cyclic degree
+29, the trace witness is nonzero in characteristic zero.
+One must not reduce the twisting 29th root of unity and
+argue that it remains nontrivial.
