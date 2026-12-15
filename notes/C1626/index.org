@@ -51,3 +51,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 [[file:arity.org][Sharp joint support size]].
 [[file:last-layer.org][Exact last rank]].
 [[file:independent.org][Independent verification, minimal anchored top family and fixed-mark exceptions]].
+[[file:isolate.org][The infinite intersection with the compositum of all proper subfamilies]].
