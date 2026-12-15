@@ -1,0 +1,374 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two Fano cycles and 44 digits of agreement},pdflang={en},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/sym5-fano-heights}{\mono{github.com/tavisrudd/sym5-fano-heights}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\bn}[1]{{\color{blue}#1}}
+\newcommand{\rn}[1]{{\color{red}#1}}
+\newcommand{\ruler}{
+ \draw[secondary] (.35,1)--(11.65,1);
+ \foreach \x/\lab in {1/-1,6/0,11/1}{
+   \draw[secondary] (\x,.88)--(\x,1.12);
+   \node[below=3pt] at (\x,1) {$\lab$};}
+ \draw[red,dashed] (6,1.12)--(6,3.7);
+ \draw[solidline,line width=2pt] (3.46,2)--(8.54,2);
+ \foreach \x in {3.46,8.54}\draw[blue,fill=white,line width=1pt] (\x,2) circle(2.5pt);
+ \node[blue,above=4pt] at (3.46,2) {$-0.508$};
+ \node[blue,above=4pt] at (8.54,2) {$+0.508$};
+ \fill[red] (6,2) circle(3pt);
+}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / TWO FANO CYCLES}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Two Fano cycles and\\44 digits of agreement\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the preprint\par}
+\vspace{32pt}
+{\sizeat{13}{16}Finite Height Contributions of Two Fano Cycles\\on the Fifth Power of an Elliptic Curve\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.06cm,y=1.1cm]
+\ruler
+\node[red,above] at (6,3.7) {\large zero error};
+\node at (6,5.1) {\Large $\displaystyle\frac{1}{2^{13}\cdot11^3}$};
+\node at (6,-.1) {relative error in units of $10^{-44}$};
+\end{tikzpicture}
+\gap\raggedright
+\captionline{\argumentlabel{numerical evidence}\enspace Compare the central second derivative of a symmetric fifth-power $L$-function with the height determinant of two Fano cycles. This is the only fraction in the certified interval for the normalized ratio with denominator at most $10^{44}$. Could the ratio still be irrational?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE HEIGHT MATRIX}{Which entries survive at the finite primes?}
+{Two Fano surfaces give two cycles $A,B$ on $E^5$. Measure their heights before looking at the $L$-function.}
+\begin{panel}
+\sub{Three measurements for two cycles}{local argument}
+Take the elliptic curve $E$ labelled $176\mathrm{c}2$,
+\[
+ y^2=x^3-x^2-77x+289.
+\]
+Five elliptic quotients carry each surface of lines on a cubic threefold into $E^5$. The resulting projected cycles have codimension three and vanish in homology. Their Beilinson--Bloch height pairing $h$ is symmetric.
+\begin{fig}
+\node at (1.15,2.7) {\large $H=$};
+\foreach \x/\l in {4/A,8/B} \node at (\x,4.83) {$\l$};
+\foreach \y/\l in {3.55/A,1.85/B} \node at (1.95,\y) {$\l$};
+\draw[secondary,line width=.8pt] (2.85,4.32)--(2.58,4.32)--(2.58,1.08)--(2.85,1.08)
+ (9.15,4.32)--(9.42,4.32)--(9.42,1.08)--(9.15,1.08);
+\draw[solidline] (4,3.55)--(8,1.85);
+\draw[other] (4,1.85)--(8,3.55);
+\foreach \x/\y/\m in {4/3.55/AA,8/1.85/BB,4/1.85/AB,8/3.55/AB}
+ \node[fill=white] at (\x,\y) {\large $H_{\m}$};
+\node at (6,.36) {\large $R=\big|\bn{H_{AA}H_{BB}}-{\color{gold}H_{AB}^{\,2}}\big|$};
+\end{fig}
+\captionline{Multiply along each line. The mixed height occurs twice, so its square enters the absolute determinant $R$.}
+\gap
+Each entry adds a real contribution to a sum over primes. The split depends on the rational functions chosen to represent the divisors. We use the normalization of Theorem~1.1.
+\end{panel}\hfill
+\begin{panel}
+\sub{Pair opposite terms}{from the paper}
+Gu's height identity turns the intersection calculation into averages of logarithms. At $11$ we sum over all $2^5\,5!=3840$ signed permutations $g$ of the coordinates, each weighted by its determinant $\chi(g)$.
+\begin{fig}
+\foreach \x/\l in {3.75/{g},7.05/{-g},10.35/{\text{sum}}} \node at (\x,4.78) {$\l$};
+\draw[secondary,thin] (.65,4.35)--(11.35,4.35);
+\foreach \y/\l in {3.68/AA,2.43/AB,1.18/BB}
+ \node at (1.2,\y) {$\l$};
+\foreach \y/\v in {3.68/c,2.43/d}{
+ \node[blue] at (3.75,\y) {\large $+\v$};
+ \node[blue] at (7.05,\y) {\large $-\v$};
+ \node at (10.35,\y) {\large $0$};}
+\node at (3.75,1.18) {\large $+e$};
+\node at (7.05,1.18) {\large $-e'$};
+\node[red] at (10.35,1.18) {\large $e-e'$};
+\end{fig}
+\captionline{A pair with $\chi(g)=1$. The letters give the values before weighting. In five coordinates $\chi(-g)=-\chi(g)$.}
+\gap
+For $AA$ and $AB$, inversion preserves the first surface's weighted collection of squares on the tropical torus. Folding the coordinates identifies opposite points. The two values agree before weighting. For $BB$, the positions of the squares can differ after inversion (Proposition~2.8).
+\gap
+At $2$ all three contributions vanish by a separate calculation. The normalization gives zero at all other finite primes except $11$.
+\end{panel}
+\takeaway{The entire finite matrix comes down to the self-pairing of $B$ at $11$.}
+
+\plate{2}{A LOCAL INTERSECTION}{How much does one crossing count?}
+{At $11$ a segment crosses walls where a piecewise linear function changes slope. A crossing near the midpoint counts more.}
+\begin{panel}
+\sub{Read the weight at $t=-2/3$}{exact example}
+Take the crossing of squares 31 and 26 in Proposition~2.8. Move in direction $v=(1,1,1,0,0)$, with $-2\le t\le2$. The wall has primitive normal $n=(0,-2,-1,1,1)$ and lattice index $32$.
+\begin{fig}
+\draw[axis] (.48,.95)--(11.5,.95) node[right] {$t$};
+\draw[solidline] (1.2,.95)--(6,4.75)--(10.8,.95);
+\draw[secondary,dashed] (6,.95)--(6,4.75);
+\draw[highlight] (4.4,.95)--(4.4,3.48333);
+\fill[red] (4.4,3.48333) circle(2.8pt);
+\node[red,left=5pt] at (4.4,3.48333) {$4/3$};
+\node[above right,blue] at (7.18,4.03) {$2-|t|$};
+\foreach \x/\l in {1.2/-2,4.4/{-2/3},6/0,10.8/2}
+ \node[below=3pt] at (\x,.95) {$\l$};
+\end{fig}
+\captionline{A unit slope jump at $t$ contributes $2-|t|$ to the second difference of the endpoint and midpoint values. Only the segment parameter is drawn.}
+\gap
+Here $|n\cdot v|=3$. Subtract this zero of the function, then apply the permutation sign $\chi(g)=-1$.
+\[
+ \underbrace{-32\cdot3\cdot \rn{\tfrac43}}_{-128}
+ \ \xrightarrow{\ \times(-1)\ }\ 128
+ \ \xrightarrow{\ \times 2^3\ }\ \bn{1024}.
+\]
+The final weight comes from the three nonzero coordinates of $v$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Sum over all 31 directions}{from the paper}
+Group the nonempty coordinate supports by size $k$. Each $U_k$ sums the signed second differences over supports of that size and over all 3840 group elements, including both zero and pole contributions.
+\begin{fig}
+\foreach \k/\u/\y/\w in {1/{6\,356\,992}/4.5/6.356992,2/{14\,319\,616}/3.67/14.319616,3/{13\,910\,016}/2.84/13.910016,4/{6\,455\,296}/2.01/6.455296,5/{1\,392\,640}/1.18/1.392640}{
+ \node at (.7,\y) {$\k$};
+ \node[anchor=east] at (4.05,\y) {$\u$};
+ \fill[blue] (4.55,\y-.115) rectangle ++(\w*2^\k*.058,.23);}
+\node at (.7,5.21) {$k$};
+\node[anchor=east] at (4.05,5.21) {$U_k$};
+\node[anchor=west] at (4.55,5.21) {$2^k U_k$};
+\draw[secondary] (4.55,.78)--(4.55,4.85);
+\node at (6,.24) {$\sum_k 2^kU_k=329\,121\,792$};
+\end{fig}
+\captionline{Proposition~2.8 gives the exact sums. Bar length measures the weighted contribution on a common linear scale.}
+\gap
+Divide by $4\cdot243$ to undo doubling, change valuation and average. Trace and norm give a factor $-1/4$ in the log-mean. The height contributes a second minus sign.
+\[
+ \frac{329\,121\,792}{4\cdot243}
+ \cdot\frac{-1}{4}\cdot\frac{-1}{7680}\log11
+ =\rn{\frac{496}{45}\log11}.
+\]
+\end{panel}
+\takeaway{The finite term is positive. Can we detect it in the final determinant?}
+
+\plate{3}{THE REAL HEIGHTS}{Start at a fibre where the mixed height vanishes}
+{The two surfaces vary in a family with reciprocal parameters $z$ and $729/z$. At $z=27$ these parameters coincide.}
+\begin{panel}
+\sub{Conjugate just one cycle}{local argument}
+The marking uses $u^2=(5z-729)/(z-5)$. At $z=27$ the two choices of $u$ are complex conjugates. Proposition~3.1 identifies the action on the cycles.
+\begin{fig}
+\foreach \x/\m in {2/{u},6/A,9.9/B} \node at (\x,5) {$\m$};
+\draw[secondary] (.5,4.55)--(11.5,4.55);
+\node at (2,3.87) {$3\sqrt{-3}$};
+\node at (2,1.14) {$-3\sqrt{-3}$};
+\draw[->,secondary] (2,3.46)--(2,1.55) node[midway,right]{conjugate};
+\foreach \x/\m/\n in {6/A/A,9.9/B/{-B}}{
+ \node at (\x,3.87) {\large $\m$};
+ \node at (\x,1.14) {\large $\n$};}
+\draw[solidline,->] (6,3.46)--(6,1.55) node[midway,right]{fixed};
+\draw[highlight,->] (9.9,3.46)--(9.9,1.55) node[midway,right]{negated};
+\end{fig}
+\captionline{At this fibre conjugation preserves the absolute height while bilinearity reverses the sign of the mixed entry.}
+\[
+ h(A,B)=h(A,-B)=-h(A,B),\qquad h(A,B)=0.
+\]
+For the normalized mixed function, conjugation takes the function to its reciprocal. Its mean logarithm also vanishes. This fixes the additive constant for continuation to $u=7$, $z=-11$, the fibre of $176\mathrm{c}2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Change the rational functions}{from the paper}
+The paper continues the cycles' normal functions, which record how their Abel--Jacobi classes vary. It uses separate initial data for the diagonal entries. A change of rational function by a scalar shifts the local averages, with total shift zero by the product formula.
+\begin{fig}
+\node at (6,4.91) {\large $C=\rn{\frac{496}{45}\log11}$};
+\node[anchor=east] at (3.4,3.45) {real part of $BB$};
+\node at (5.9,3.45) {continued value};
+\node[red] at (9.5,3.45) {\large $-C$};
+\node[anchor=east] at (3.4,2.36) {finite part of $BB$};
+\node[red] at (9.5,2.36) {\large $+C$};
+\draw[secondary] (1.05,1.78)--(10.9,1.78);
+\node[anchor=east] at (3.4,1.05) {$H_{BB}$};
+\node[blue] at (5.9,1.05) {continued value};
+\node at (9.5,1.05) {$0$};
+\end{fig}
+\captionline{Only the terms involving $C$ are separated out. The continued value includes the other frame corrections of §4.}
+\gap
+The family calculation fixes the valuations at $11$ independently. Converting to the functions of Theorem~1.1 subtracts precisely the wall mean that the finite calculation adds. Proposition~4.44 combines all three entries to give
+\[
+ R=128\,422\,088.58607498\ldots
+\]
+with a certified radius of $6.69\cdot10^{-52}$ about the full printed centre.
+\end{panel}
+\takeaway{The comparison cannot test the wall coefficient. It cancels before we take the determinant.}
+
+\plate{4}{THE ANALYTIC SIDE}{What happens to the constant term?}
+{Write $L(s)=L(\mathrm{Sym}^5 E,s)$. The completion $\Phi(z)=G(z)L(3+z)$ is even, and $G(0)=2$.}
+\begin{panel}
+\sub{Turn the contour halfway round}{local argument}
+To recover the constant and quadratic coefficients of $\Phi$, integrate $\Phi(z)/z^k$ around this rectangle for $k=1,3$. The bounds in §5 make the horizontal integrals vanish in the limit.
+\begin{fig}
+\draw[axis] (1.9,2.7)--(10.5,2.7) node[right] {$\mathrm{Re}\, z$};
+\draw[axis] (6,.22)--(6,5.1);
+\draw[secondary,dashed] (3.9,.6)--(8.1,.6) (3.9,4.8)--(8.1,4.8);
+\draw[solidline,->] (3.9,4.8)--(3.9,.6);
+\draw[solidline,->] (8.1,.6)--(8.1,4.8);
+\node[left] at (3.9,2.36) {$-2$};
+\node[right] at (8.1,2.36) {$2$};
+\fill[red] (6,2.7) circle(2.6pt) node[below right] {$0$};
+\draw[highlight,->] (4.55,2.7) arc (180:0:1.45);
+\node[red] at (6.98,4.4) {$z\mapsto-z$};
+\end{fig}
+\captionline{The left side rotates onto the right. For odd $k$, both $dz$ and $z^k$ change sign. The contributions add.}
+\gap
+The residue is $A_k=[z^{k-1}]\Phi$. Thus
+\[
+ A_k=\frac1\pi\int_{\mathbb R}\frac{\Phi(2+it)}{(2+it)^k}\,dt .
+\]
+The paper encloses the two integrals by quadrature with explicit error bounds. No height enters the integrals.
+\end{panel}\hfill
+\begin{panel}
+\sub{Divide by the completing factor}{local argument}
+Let $b=(\log G)'(0)$ and $b'=(\log G)''(0)$. Multiply the two rows, keeping only products whose degrees add to two.
+\begin{fig}
+\foreach \x/\l in {3.65/1,6.65/z,9.65/{z^2}} \node at (\x,4.98) {$\l$};
+\draw[secondary] (.65,4.48)--(11.42,4.48);
+\node at (1.25,3.82) {$\Phi$};
+\node at (1.25,1.05) {$1/G$};
+\draw[highlight] (3.65,3.6)--(9.65,1.43);
+\draw[solidline,dashed] (9.65,3.6)--(3.65,1.43);
+\node[red] at (3.65,3.92) {\large $A_1$};
+\node at (6.65,3.92) {$0$};
+\node[blue] at (9.65,3.92) {\large $A_3$};
+\node[blue] at (3.65,1.02) {\large $1/2$};
+\node at (6.65,1.02) {$-b/2$};
+\node[red] at (9.65,1.02) {\large $(b^2-b')/4$};
+\end{fig}
+\captionline{The dashed product uses the quadratic term of the completion. The solid one brings back its constant $A_1=2L(3)$.}
+\[
+ \frac{L''(3)}2=\bn{\frac{A_3}2}+\rn{\frac{b^2-b'}4 A_1}.
+\]
+Proposition~5.1 retains both terms. If $L(3)=0$, the correction vanishes and the relative error bound in the comparison improves to $3.21\cdot10^{-49}$.
+\end{panel}
+\takeaway{Evenness belongs to the completion. We can recover the quadratic coefficient of $L$ without assuming a central zero.}
+
+\plate{5}{THE COMPARISON}{How far away is the nearest rival fraction?}
+{Compare the two independently computed numbers. The fraction $1/(2^{13}11^3)$ emerged from their ratio.}
+\begin{panel}
+\sub{Put the answers on one scale}{from the paper}
+Divide the quadratic coefficient by the primitive period
+$\Omega=u_+^6|u_-|^3/(2\pi)^3$. Here $u_+,u_-$ are the periods of $dx/(2y)$ on primitive real and anti-real eigencycles. Put $D=2^{13}11^3$.
+\begin{fig}
+\node[anchor=east] at (3.12,4.61) {$\kappa=L''(3)/(2\Omega)$};
+\node[anchor=west] at (3.42,4.61) {\large $11.778004872730921137929987\ldots$};
+\node[anchor=east] at (3.12,3.79) {$R/D$};
+\node[anchor=west] at (3.42,3.79) {\large $11.778004872730921137929987\ldots$};
+\begin{scope}[yshift=-.25cm,y=.80cm]
+\ruler
+\end{scope}
+\node[fill=white,inner sep=2pt] at (6,2.95) {$10^{44}(D\kappa/R-1)$};
+\end{fig}
+\captionline{The decimals are shortened. The open endpoints show the proved outer bound after magnification. The signed interval contains zero.}
+\gap
+With $q=\kappa/R$ and $q_0=1/D$, interval arithmetic gives
+\[
+ \left|\frac q{q_0}-1\right|<5.08\cdot10^{-45}
+ \qquad\text{(Proposition 5.1).}
+\]
+A rational rescaling of a cycle or the pairing changes the ratio by a rational factor. This test cannot choose among such conventions.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try to fit another rational}{visual proof}
+Suppose a different fraction $a/b$ has $1\le b\le10^{44}$. Its relative displacement from $1/D$ has a nonzero integer in the numerator.
+\[
+ \left|D\,\frac ab-1\right|=\frac{|Da-b|}{b}
+ \ \ge\ \frac1b\ \ge\ 10^{-44}.
+\]
+\begin{fig}
+\ruler
+\draw[secondary,line width=1.1pt,->] (1,3.16)--(.14,3.16);
+\draw[secondary,line width=1.1pt,->] (11,3.16)--(11.86,3.16);
+\draw[secondary,dotted] (1,1.14)--(1,3.16) (11,1.14)--(11,3.16);
+\node at (3.02,4.04) {other fractions};
+\node at (8.98,4.04) {other fractions};
+\node[red] at (6,4.55) {$1/D$};
+\end{fig}
+\captionline{Relative displacement in units of $10^{-44}$. A rival with the stated denominator must lie at or beyond one of the outer ticks.}
+\gap
+So the enclosure contains exactly one rational with denominator at most $10^{44}$. We have no such bound on the denominator of $q$. Even its rationality remains open.
+\end{panel}
+\takeaway{Forty-four digits isolate a candidate. They cannot establish equality.}
+
+\plate{6}{THE ARITHMETIC TEST}{What would exact agreement require?}
+{The completion is even and $L''(3)>0$. The central order is zero or two. The quadratic term leads exactly when $L(3)=0$.}
+\begin{panel}
+\sub{Count the cosets at five}{local argument}
+Assume the five-adic Selmer space $H^1_f(\mathbb Q,V_5)$ has dimension two. Write $S$ for its primal lattice and $S'$ for the dual lattice inside it. Theorem~6.2 identifies $S'/5S$ as a line in the plane $S/5S$, generated by the image of $A$.
+\begin{fig}
+\foreach \j in {0,...,4}{
+ \draw[secondary,densely dashed] (2.25, .65+\j)--(6.95,.65+\j);
+ \foreach \i in {0,...,4}\fill[ink] (2.6+\i,.65+\j) circle(2pt);}
+\draw[solidline] (2.25,.65)--(6.95,.65);
+\foreach \i in {0,...,4}\fill[blue] (2.6+\i,.65) circle(3pt);
+\node[blue,anchor=west] at (7.4,.65) {$S'/5S$};
+\draw[secondary] (7.4,1.65)--(7.65,1.65)--(7.65,4.65)--(7.4,4.65);
+\node[anchor=west] at (7.86,3.15) {four translates};
+\end{fig}
+\captionline{Choose the first coordinate along the line. Each row contains five points and represents one coset of the line.}
+\[
+ [S:S']=\frac{25}{5}=5.
+\]
+This explains the factor at five in the index $J=5\cdot2^{j_2}$ used in the leading-term formula. The rank hypothesis at five is essential here.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cancel the primes we can account for}{from the paper}
+Assume $L(3)=0$ and (H1)--(H5) of §6, covering the motivic basis, realizations, height nondegeneracy and finiteness of the index products and Bloch--Kato groups. Proposition~6.9 makes the normalized leading-term formula equivalent to
+\[
+ q I^2=\frac{810}{1331}\,2^{k_2}J s.
+\]
+Here $I=180N$ is the cycle index, $s$ the product of Bloch--Kato group orders, and $2^{k_2}$ the dyadic volume. Now suppose also that $q=q_0$.
+\begin{fig}
+\node at (6,4.5) {\large $\displaystyle
+ \frac{180^2N^2}{2^{13}\cdot\rn{11^3}}
+ =\frac{810}{\rn{1331}}\cdot 2^{k_2}\cdot\bn{5}\cdot2^{j_2}s$};
+\node at (6,2.78) {$11^3=1331\qquad\qquad 180^2=2^3\cdot810\cdot\bn{5}$};
+\draw[secondary,->] (6,2.18)--(6,1.6);
+\node at (6,.93) {\Large $\displaystyle\frac{N^2}{s}=2^{10+k_2+j_2}$};
+\end{fig}
+\captionline{The Tamagawa factor $1620/1331$ at $11$ accounts for $11^3$. The index at five cancels the explicit factor of five.}
+\gap
+The last equality still requires $2v_p(N)=v_p(s)$ at every odd prime $p$ and the correct volume and index at two.
+\end{panel}
+\takeaway{The comparison holds without central vanishing. Exact equality and the source of the $2^{13}$ remain open.}
+\end{document}

@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
+[Manuscript (PDF)](https://tavisrudd.github.io/sym5-fano-heights/sym5_fano_heights.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) · [Verification and replay](verification/README.md) · [Computational claim map](verification/claim-map.json)
 
 **We prove, by a computer-assisted interval calculation, that for the elliptic curve 176c2 the central second derivative of the symmetric-fifth-power L-function, divided by $`2\Omega R`$, where Ω is the primitive period and R the Beilinson–Bloch height determinant of two explicit Fano cycles, agrees with 1/(2¹³·11³) to 44 digits.** We compute the heights independently of the L-value by combining local intersections with continuation of the cycles’ normal functions. The number $`q_0`$ is read off from the computed value; it is the only rational number with denominator at most $`10^{44}`$ in the enclosure. A rational rescaling of either cycle or of the pairing multiplies $`q`$ by a rational number, so the agreement does not test such normalizations.
 
@@ -23,6 +23,51 @@ The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; th
 The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://github.com/tavisrudd/sym5-griffiths-density) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.7.0](https://github.com/tavisrudd/sym5-fano-selmer). Its Theorem 1.2 gives central vanishing under either (P) or (D) of Section 6.5. The basis at seven holds independently of these assumptions.
 
 **Journal plans.** For journal submission, I intend to consolidate the preprints on the height comparisons for two fibres of the Fano family. See also [the second fibre](https://github.com/tavisrudd/sym5-fano-second-fibre).
+
+## Visual companion
+
+What can 44 digits of agreement tell us? [These six plates](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf) follow one crossing at 11 into the height matrix, show why its local contribution cancels on changing rational functions, and compare the determinant with the independently computed quadratic coefficient. The interval isolates one fraction under a denominator bound. Exact equality remains open.
+
+[![Cover. Two Fano cycles and 44 digits of agreement. The relative error lies between −0.508 and 0.508 in units of ten to the minus 44.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. Inversion pairs opposite signs in the first two entries of the height matrix. Only the self-pairing of B can contribute at 11.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=2)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. The crossing at minus two thirds has tent weight four thirds. Its signed contribution is 1024 after the support weight.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=3)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. Conjugation reverses the mixed height at the reciprocal fibre. At the target the real correction cancels the finite wall mean.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=4)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. A half-turn matches two contour integrals. Multiplying Taylor coefficients shows why the constant term matters when the central value is unknown.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=5)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. A competing rational with denominator at most ten to the 44 must miss the certified interval for the normalized ratio.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=6)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. In rank two the five cosets give index five. Under central vanishing, the arithmetic hypotheses and exact candidate equality, a relation at two remains to be checked.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/sym5-fano-heights/visual_proof/guide.pdf#page=7)
+
+</details>
 
 ## What is proved, assumed and open
 
@@ -50,6 +95,8 @@ N^2/s=2^{10+k_2+j_2}.
 The computed five-primary index cancels the remaining explicit factor of five. The criterion still requires $`v_5(N)=v_5(s)/2`$. Computing the dyadic exponential volume $`2^{k_2}`$ for 176c2 is open. At two, square order of the two-primary group would force $`k_2+j_2`$ to be even if the leading-term equality holds at $`q_0`$. This parity prediction remains open.
 
 ## Reproducing the results
+
+Run `make visual` to rebuild the visual guide in isolation and compare the PDF and every page image byte for byte. Use `make visual-update` to regenerate them.
 
 From this directory, `make release-check` rebuilds the PDF byte for byte, checks the supplement manifest, verifies the portable finite certificates, and recomputes the period and the comparison. It uses the retained source fit, complex Green balls and derivative quadratures. The [verification guide](verification/README.md) gives separate commands to regenerate these inputs. The SHA-256 printed in the PDF identifies `verification/SHA256SUMS`. To identify the manuscript itself, run `sha256sum sym5_fano_heights.pdf`.
 
