@@ -1,0 +1,138 @@
+#+title: One sequence continuing every finite nonvanishing field
+#+date: 2026-12-15
+
+Private theorem and proof. Use the setting of odd-symmetric-nonvanishing
+at 9d69f9c21. The inputs are a fixed finite list with all central seeds
+nonzero, a fixed finite Galois field F, class C and finite exclusions
+including the original exceptional primes. Keep the large cutoff B of
+the draft, enlarged for C1657 when invoking the count. A start E is
+a finite totally real tame abelian field over Q with conductor supported
+at permitted primes of class C unramified in F, such that
+  L(1/2,Π_i⊗η) ≠ 0   (all i and η in the dual of Gal(E/Q)).
+Q qualifies. Old order primes need not exceed B.
+
+* The common continuation
+:PROPERTIES:
+:ID: org:01a27b37-7da2-766f-a1fc-e9b2a74f71e9
+:ADDED: [2026-12-15 Tue 12:39]
+:END:
+
+There is ONE sequence K_t of cyclic fields of prescribed successive
+degrees ℓ_t^{m_t}, listing every prime power with ℓ_t>B infinitely
+often, with pairwise disjoint permitted conductors. Write Ω_j for
+the compositum of all K_t with t≥j. For each start E there is j(E)
+such that E and Ω_{j(E)} have coprime conductors in the sense of
+disjoint ramification, are linearly disjoint, and
+  L(1/2,Π_i⊗ηχ) ≠ 0
+for all i, all old η and all finite characters χ of Ω_{j(E)}.
+Any finite batch has a common index, separately for each E in the
+batch. No assertion about products between different starts is needed.
+Take j(Q)=1. Each tail has the same universal product group. All
+resulting extensions EΩ_{j(E)} share a tail pairwise and are finite
+over it. For starts with order primes above B the finite extra factor
+is absorbed by the product isomorphism.
+
+The sequence can be chosen with cyclic decomposition groups for each
+EΩ_{j(E)} whenever the start has them. It can respect any common
+bound h(q)≥1 tending to infinity at primes for starts respecting the
+bound. A fixed finite set splitting in a start can be required to split
+in the extension (use the same prescribed set for the whole sequence).
+Northcott can be retained. These refinements are optional.
+
+* Finite continuation lemma
+:PROPERTIES:
+:ID: org:01a27b37-7da2-766f-a1fc-e9b129618c6c
+:ADDED: [2026-12-15 Tue 12:39]
+:END:
+
+Take finitely many old even characters η from the finite fields to
+be advanced at the current stage, including trivial, all with the
+required central nonzeros. They need not form a group. For each
+(i,η) reset the finite test vector at old places. Keep the spherical
+vector at every good unramified place. At the remaining finitely
+many places choose normalized integrals equal to one for η there.
+This uses Jiang–Sun–Tian, arXiv:1909.03476v3, partial, Proposition
+2.10(3)–(4), shared litcache text lines 517–544, key arXiv:1909.03476,
+PDF SHA-256 b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+The choice is separate for each η. Use sections/period.tex, keeping
+the archimedean sign since η is even, shrinking the neat level at
+the finitely many necessary places so the vector is fixed and η
+descends on the block components. Omit any new level exceptions
+from the fresh supply. The indexed evaluation at empty fresh support
+is nonzero. This avoids assuming a converse for the original fixed
+vectors. Finiteness of the component lattice is needed only for each
+fixed pair at this stage.
+
+For an infinite supply of fresh q split in all old conductor fields
+and passing the initial unit tests at ℓ, fix a quotient Q_q of order
+ℓ^m at each. For S finite take the projected, denominator-cleared
+component element A_{i,η,S} of sections/measure.tex with the old
+tests just chosen. Use one scaling per pair for every S, with
+coefficients in the integers O of a single finite local extension.
+At the empty level each element is a nonzero scalar. In O[∏_{q∈S}Q_q]
+form
+  B_S = ∏_{i,η} ∏_{a mod ℓ^m} [a]_* A_{i,η,S},
+where [a] is raising to a. Evaluation at a character thus tests
+every power, even the trivial one. On forgetting one coordinate
+the projected element is the smaller product times a unit. Indeed
+the deletion factors are the transitions evaluated on the remaining
+Frobenius labels raised to a, with η(q)=1. Their augmentations are
+units. A group ring of a finite ℓ-group over O has this unit test
+by nilpotence of the augmentation ideal in residue characteristic.
+
+Choose a finite S₀ attaining the least coefficient valuation over all
+finite levels. It exists by discreteness, integrality and the nonzero
+empty product. Divide every product by the same uniformizer power.
+At any larger finite level the projection onto S₀ still has nonzero
+reduction by the unit formula. Evaluate the new coordinates at ANY
+characters. All their values reduce to one, so the specialized element
+on S₀ is nonzero. Fourier inversion in characteristic zero supplies
+one character on S₀ making the entire evaluation nonzero. Assign a
+primitive character on one fresh coordinate to ensure exact order.
+At each power, delete inactive coordinates and use the nonzero
+projected evaluation to infer the desired central nonzero.
+
+This uses only finite group rings. In particular no normalized inverse
+system, convolution of measures, or cylinder lemma is required. For
+a finite abelian ℓ-group one can instead use the assignment group of
+sections/measure.tex and take one pushforward per target character.
+The same proof works. Keep the attribution of the correction method
+in the draft, even if presenting this finite proof.
+
+* Diagonal construction
+:PROPERTIES:
+:ID: org:01a27b37-7da2-766f-a1fc-e9b01a473058
+:ADDED: [2026-12-15 Tue 12:39]
+:END:
+
+Enumerate the countably many starts E_i, E₁=Q (here subscripts refer
+to fields). At stage t advance the first t fields
+  E_i K_i ⋯ K_{t−1}   (1≤i≤t)
+using the UNION of their character sets in the finite lemma. At
+activation i=t there is no previous factor in that start. Take N the
+squarefree product of all conductor primes in the first t starts and
+all preceding factors. No prime of N ramifies in F. Force new q to
+split in Q(μ_N) and in K_{m_t}(V) of sections/fields.tex, where V
+includes every prime dividing N, the fixed splitting requirements
+and, if requested, the primes with h(s)<D_t for
+  D_t=max_{i≤t}[E_i:Q] · ∏_{u≤t} [K_u:Q].
+Exclude those primes from the new conductors. The draft intersection
+lemma, including ℓ_t dividing N, and the uniform trace bound give
+the required infinite supply. Here one may enlarge F once by the
+quadratic signs and fix a lift of C, since the exceptional sign
+ramification was already excluded. For Northcott exclude also
+ramification of all fields generated by elements of degree ≤D_t and
+height ≤t as in the draft.
+
+Each new K_t is independent of the entire old compositum by coprime
+conductors. The union of old families satisfies the induction after
+adjoining it by the lemma. All characters in the assertion occur at
+a finite level. At ramification in an active start every subsequent
+factor splits. At new ramification the old fields and all later
+factors split. Elsewhere the local group is cyclic, with eventual
+splitting of all new factors at each fixed prime under the h rule.
+If no factor is added locally the start's bound suffices, otherwise
+use D_t at the last nonsplit factor. A full inertia generator at
+stage t acts nontrivially on any element first appearing there over
+an active start. The same degree and height exclusion proves Northcott.
+No uniform lower bound on projected valuations across stages is used.
