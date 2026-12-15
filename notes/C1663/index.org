@@ -43,11 +43,11 @@ audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] a
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
 
-1. Proposed [[file:brief.org][editorial brief]]: written, awaiting Tavis.
-2. Primary-source audit and calibration reads: audit.org.
+1. Proposed [[file:brief.org][editorial brief]]: second version after the audit, awaiting Tavis.
+2. [[file:audit.org][Primary-source audit and calibration reads]]: done, gaps listed there.
 3. Independent check of the top-score table form in C1642 section A and the shortened
    proof of Theorem E': passed, [[file:../C1656/cold-read.org][fourth reading]].
 4. Drafting, only after approval.
 
 Checklist record: charter proposed, community and spine recorded, placement recorded,
-calibration owed, approval pending. Review and export stages not started.
+calibration recorded, approval pending. Review and export stages not started.

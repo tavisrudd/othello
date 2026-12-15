@@ -1,0 +1,393 @@
+#+title: C1663: primary-source audit and calibration reads
+#+date: 2026-12-15
+
+* Summary
+One source was read in full (Klazar 2000, six pages). All others were read in part, as
+marked in the register. No priority statement is made. "Not located" refers only to the
+searches recorded here, in [[file:../C1656/prior-work.org][C1656]] and in [[file:../C1642/prior-work.org][C1642]]. MathSciNet was NOT COVERED: the search
+page redirected to an institutional login. Derivations marked "auditor" need a proof read.
+
+| Target                                        | Verdict         | Nearest source and what remains                                              |
+|-----------------------------------------------+-----------------+------------------------------------------------------------------------------|
+| Binary plane, size of a kept set, R sqrt(k+1) | settled         | Gerbner, Nagy, Patkós and Vizer, Theorem 1.5(i); uniform by their proof      |
+| Binary plane, number of kept sets             | partly covered  | Klazar's halving argument plus the line above; short corollary, not stated   |
+| Binary, fixed d ≥ 3, size and number          | partly covered  | Klazar and Marcus; Gunby, Corollary 7.2; remainder is the factor (k+1)^(1/d) |
+| Scores, R^d log(1 + S (k+1)^(1/d) / R)        | partly covered  | same halving in d + 1 coordinates; joint statement not located               |
+| Quotient equals the kept set                  | partly covered  | known for expiry order (Lin et al. 2005, Theorem 1); class equality short    |
+| Two-dimensional top-k encodings               | not located     | Jo, Lingala and Satti treat other query ranges and return positions          |
+| Number of ordered lists, floor((s+1)/2) + 1   | not located     | Jordan, Scholz and Subotić; nothing closer than in C1656                     |
+
+*Main finding.* The uniform count was not located as a statement. Its binary upper bound is
+nevertheless a short corollary of a known method. The kept sets are the fork-free
+subsets of a grid, a studied class. The "quadtree that loses no logarithm" is the
+Alon-Friedgut and Klazar argument that turns a size bound into a count. The brief must credit both.
+
+* Main claim
+** The right name for the class
+Let ∨_s be the poset with one element below s others. A family is (weakly) ∨_s-free when no
+member lies strictly below s other members. Reversing the order, a set of cells is a possible kept set
+H_k exactly when no member has k + 1 members strictly below it. So the binary
+states are the (k+1)-fork-free subsets of [R]^d. C1642 and C1656 did not use this
+name, which explains why the sources below were missed.
+
+** Size in the plane: settled
+Gerbner et al., Theorem 1.5(i), p. 3, proof p. 6. For s ≥ 1 let k_s be the largest j with
+2 + 3 + ... + j < s (k_2 = c_2 = 1), and c_s = s - 1 - (2 + ... + k_s). Then
+
+: La([R]^2, ∨_s) = (k_s + c_s/(k_s + 1) + o(1)) R.
+
+With s = k + 1 the leading constant is asymptotic to sqrt(2(k+1)) as k grows. The theorem
+fixes s, with R tending to infinity. Its proof gives a uniform bound (auditor). They reduce to a
+convex F with b_i cells in row i and count pairs consisting of a lowest cell of a column and
+a member at or above it. There are Σ b_i(b_i+1)/2 such pairs, and each lowest cell is in at
+most s of them. Hence Σ b_i² ≤ 2sR, and by Cauchy-Schwarz
+
+: |F| ≤ R sqrt(2(k+1)) for all k and R.
+
+The band in C1642 is a cruder version of their construction. So the plane size bound, with
+its sharp constant for fixed k, is known.
+
+** Size in dimension d ≥ 3: order in R known, dependence on k not located
+- Klazar and Marcus, Theorem 3.1, p. 7: a d-dimensional 0-1 matrix of side n avoiding a fixed
+  permutation matrix has O(n^(d-1)) ones. Section 4 calls their constant double
+  exponential in the pattern size.
+- Tomon 2017, Corollary 4: a subset of [m]^d without a copy of a fixed d-dimensional poset P
+  has at most c_P m^(d-1) members.
+- Tomon 2019 (1708.07711), Theorem 5: weak P-free families in [k]^n have size O(w h log^(3/2) |P|), for
+  height h and width w, but only when n ≥ 2 log2 |P|. With fixed dimension and growing
+  fork this hypothesis fails. The plane bound shows that a logarithmic dependence is false there.
+
+*Where the corollary fails.* A fork-free set avoids a chain of k + 2 points. That gives only a
+factor k + 1. No single avoided pattern gives the d-th root, because the k + 1
+lower points may have any arrangement. The missing step is the block-diagonal count already
+recorded in C1656 as a shallow-cutting form. It takes one paragraph.
+
+** From size to number: known method
+Klazar 2000, Theorem 1 and proof, p. 3. Merge the n by n matrix into 2 by 2 blocks. The merged matrix
+still avoids the pattern, and each nonempty block has at most 15 fillings. Thus
+
+: |M(n)| ≤ 15^(c ceil(n/2)) |M(ceil(n/2))|,
+
+which sums geometrically. He credits the method to Alon and Friedgut. Gunby, version 2, Corollary 7.2
+and proof, pp. 15-16, does this in d dimensions: c^(n^(d-1)) matrices of side n avoid a fixed
+d-dimensional permutation matrix, using at most 2^(2^d) - 1 fillings per block. This is the
+quadtree proof of C1647 Theorem 5 and C1642 F, written as a recursion.
+
+*Corollary (auditor).* For fixed d ≥ 2 and k + 1 ≤ R^d, the number of sets H_k in [R]^d is
+2^(Θ(R^(d-1) (k+1)^(1/d))).
+
+Proof of the upper bound. Let C_k(n) be the sets M in [n]^d in which each point has at most k
+points of M smaller in *every* coordinate. It contains all H_k. The class is closed under merging
+2^d blocks: if a block has k + 1 occupied blocks below it in every index, then
+representatives of those blocks lie below any of its points in every coordinate.
+Put t = ceil((k+1)^(1/d)). For n ≥ t cut into blocks of side t. On each diagonal of blocks the
+highest occupied block has at most t^d points and the others together at most k. There are at most
+d ceil(n/t)^(d-1) diagonals, so |M| = O_d(n^(d-1) t). Klazar's recursion gives
+
+: log |C_k(2n)| ≤ log |C_k(n)| + O_d(n^(d-1) t),
+
+and the sum over halvings is geometric since d ≥ 2. Stop at n < 2t, where a bitmap costs
+O(t^d) ≤ O(R^(d-1) t). The lower bound is the band in C1642 F. ∎
+
+The weak order must be replaced by the strict one here. The class defined by weak predecessors
+is not closed under merging, since points in one column of blocks become comparable. An
+exhaustive scratch check on the 4 by 4 grid, k = 0 to 3, confirmed closure for the strict class.
+
+** With scores: the same recursion suffices (auditor)
+Think of a kept cell a with score s(a) as a point (a, s(a)) of [R]^d × [S]. Its predecessors
+are smaller in position and at least as large in score. Applying the corollary above directly in d + 1 equal
+dimensions fails twice. At S = R it gives R^d (k+1)^(1/(d+1)), where the truth is
+R^d log(1 + (k+1)^(1/d)), because it ignores that each cell has one score. It also treats both
+kinds of side alike. Blocks of a different shape repair it.
+
+Upper bound for S > R/t, with t = ceil((k+1)^(1/d)) and R a power of two. Split the scores into m_0 equal classes,
+m_0 the least power of two at least R/t. Merge positions and classes by two together until one class is left.
+At position side n there are m ≤ 2n/t classes. Use blocks of t^d positions and *one* class, and
+follow lines on which the position block rises by one in every coordinate and the class falls by one. There are O((n/t)^d)
+lines. The block on a line with the largest positions has at most t^d occupied boxes. Every other occupied
+box on that line holds a point smaller in every position and strictly larger in score, so there are at most k.
+Hence O(n^d) boxes are occupied, not the trivial O(n^d m). Each box has 2^(d+1) children, so all
+halvings cost O(R^d) bits in total. At the last step n is of order t and a bitmap costs
+O(t^d). This determines the kept cells and their classes. The score inside its class costs
+R^d log(1 + S/m_0). Together this is the claimed order. For S ≤ R/t store each threshold set by the binary corollary.
+
+This replaces the bucket-recovery argument in C1642 A and gives one proof for both
+statements. A scratch check on random score tables in dimensions 2 and 3 (159 cases) found no
+violation of the per-line bound t^d + k. It is not evidence for the order.
+
+** Other routes tried
+- *Containers.* Noel, Scott and Sudakov, Lemma 5.3, p. 21, is a multi-stage container lemma for
+  antichains in any poset with a supersaturation bound. The size bound supplies it: a set of
+  twice the maximum size has at least half its points with more than k predecessors.
+  For k = 0 the stages sum without a logarithm. For k > 0 the lemma must be changed to
+  remove a point after k + 1 selected predecessors instead of one. This looks routine (auditor, not
+  written out). Balogh, Treglown and Wagner 2018 describe the method (abstract and introduction).
+- *Counting P-free families.* Gerbner et al. 2020 (2007.06854, abstract) and Jiang, Longbrake and Yepremyan 2026
+  (Theorem 1.2) prove that the number is 2^(O(largest size)) type bounds in the
+  Boolean lattice for a fixed poset. Neither states it for grids with fixed dimension or a growing poset.
+- *Divisor order.* Davis 2026, abstract, p. 1 and Remark 5: for fixed r the number of r-fork-free subsets of
+  {1..n} under divisibility grows as β^n with computable β. This is the closest enumeration of fork-free sets. It
+  is a different poset with fixed r.
+- *Capped counts as plane partitions.* The table min(k+1, number below b) is a plane partition in an
+  R by R by k+1 box. MacMahon gives order (k+1) R bits for k < R, too large by sqrt(k+1).
+- *Antichains.* Moshkovitz and Shapira, Observation 2.5, identify antichains in [n]^d with high-dimensional
+  partitions. This is k = 0 only.
+- *Discrete entropy of capped or approximate counts.* Wei and Yi use additive error εn for n points on an n by n grid. Their
+  bound does not involve an exact cap. Rahul 2016, section 4.2, defines K-capped dominance counting as an
+  algorithmic problem, with failure allowed above K. It gives no encoding bound.
+
+** Exact remainder
+1. The order (k+1)^(1/d) for fork-free sets in fixed d ≥ 3, uniformly in k. One paragraph.
+2. The count uniform in k. One more paragraph by Klazar's method.
+3. The score factor, jointly with k. The recursion above, or C1642 A.
+4. The identification of top-(k+1) tables and k-update states with these sets.
+
+Items 1 and 2 are unlikely to surprise a reader who knows pattern avoidance. The weight of a paper
+falls on items 3 and 4, and on sharp constants if they can be found. For the plane, the natural sharper
+question is whether log2 of the count is c_k R with an identifiable c_k. The size constant is known.
+
+* Skyband, shallow cuttings and top-k encodings
+** What the opened sources add
+- Lin, Yuan, Wang and Lu 2005, Theorem 1 and the next paragraph, PDF p. 4: an element is needed for some n-of-N skyline query
+  exactly when no younger element dominates it, and this set "gives the minimum number of elements we should keep".
+  It is the k = 0 case for expiry in a known order, a year before the source cited in C1656. It counts elements, not bits.
+- Yi, Yu, Yang, Xia and Chen 2003, introduction in part: maintain the top k' rows, k ≤ k' ≤ k_max, and refill after
+  deletions. The idea of k spare rows against deletions is stated there for one ranking, without a space bound.
+- Golin et al., introduction, define the effective entropy of a query set as the logarithm of the number of classes
+  of inputs with equal answers. That is our quotient. Worst-case O(nm) bits are stated for 2-sided maximum positions.
+  Theorem 4 gives the expected value Θ(log² n log m) for random arrays. Two-sided queries are our dominance queries,
+  but they return positions of distinct values.
+- Jo, Lingala and Satti, Theorems 1 and 2: sorted and unsorted 1-sided top-k on an m by n array need
+  Θ(min(nm log k, nk log m)) and Θ(min(nk log(m/k), nm log(k/m))) bits. Here 1-sided means all rows and a prefix of columns. No theorem
+  covers two-sided prefixes [1..i][1..j]. Their bounds neither imply nor contradict ours, as answers are positions.
+- Gawrychowski and Nicholson, introduction: one-dimensional range top-k with the exact constant.
+- Jo and Satti 2025, a survey of encodings for range queries on arrays (10.4230/OASIcs.Grossi.12), pages around Table 2 and the
+  top-k section: for two-dimensional top-k it reports only the 1-sided and arbitrary-rectangle results of Jo et al.
+  For 2-sided ranges it reports only k = 1, expected space. So the survey supports the gap for this query model up to its date.
+
+** Forward citations
+Retrieved 2026-12-15. "Union" is by distinct lower-case title from OpenAlex and Semantic Scholar.
+
+| Seed                                        | OpenAlex count | Crossref | Semantic Scholar | OpenCitations | Union |
+|---------------------------------------------+----------------+----------+------------------+---------------+-------|
+| Papadias et al. 10.1145/1061318.1061320     |            983 |      732 |             1010 |           716 |  1016 |
+| Mouratidis et al. 10.1145/1142473.1142544   |            283 |      180 |              276 |           174 |   297 |
+| Tao, Papadias 10.1109/tkde.2006.48          |            302 |      165 |              273 |           158 |   293 |
+| Lin et al. 10.1109/icde.2005.137            |            304 |       45 |              297 |            44 |   294 |
+| Chan, Tsakalidis 10.1007/s00454-016-9784-4  |             62 |       19 |               64 |            27 |    64 |
+| Matoušek 10.1016/0925-7721(92)90006-E       |            283 |      129 |              294 |           135 |   282 |
+| Jo et al. 10.1007/s00453-021-00856-1        |              4 |        1 |                4 |             1 |     4 |
+| Grossi et al. 10.1145/3012939               |             13 |        4 |               12 |             4 |    12 |
+| Gerbner et al. 10.1016/j.disc.2021.112720   |              4 |        2 |                5 |             3 |     5 |
+| Gunby, Pálvölgyi 10.1016/j.ejc.2019.07.003  |              - |        4 |               15 |             4 |    15 |
+| Klazar, Marcus 10.1016/j.aam.2006.05.002    |              - |       27 |               72 |            29 |    72 |
+| Klazar 10.1007/978-3-662-04166-6_22         |              - |       19 |                - |            28 |     - |
+
+OpenAlex stopped after about 200 records for the first three seeds and returned no list after that (401, then 429), so the
+Semantic Scholar sets carry those rows. A dash means not retrieved. For Afshani and Tsakalidis only counts were
+obtained: Crossref 4 and OpenCitations 4 for the journal version, 6 and 5 for the conference version.
+
+*Screens.* The last group (Gerbner, Gunby, Klazar-Marcus) was read title by title. The last row was not screened. The first four seeds and the two cutting
+seeds were filtered on titles by this case-insensitive expression, then read:
+: lower bound|space (usage|complex|bound|effic)|encod|succinct|entropy|delet|robust|grid|lattice|integer|count|cardinal|size (of|estim|bound)|combinator|maxima|layers|k-skyband|thick|minimal|minimum set|self-maint|fault|bits
+
+No title states a worst-case grid bound, a count of skybands, or a bit bound for them. The closest titles are "Effective
+space usage estimation for sliding-window skybands" (10.1155/2010/828035, independent dimensions according to its abstract as recorded in C1656),
+"Efficient computation of deletion-robust k-coverage queries" (10.1007/s10115-020-01540-6) and "Dynamic
+layers of maxima with applications to dominating queries" (10.1016/j.comgeo.2020.101699). None was opened. A title screen can miss a
+lemma inside a paper. The Jo and Grossi lists were read title by title. They led to the 2025 survey and to an ESA 2026 paper on two-dimensional range minima (10.4230/LIPIcs.ESA.2026.51, section titles and search hits only), which is not about top-k.
+
+* Sources C1656 left unopened
+| Source                                       | Outcome on 2026-12-15                                                   |
+|----------------------------------------------+-------------------------------------------------------------------------|
+| Lin et al., n-of-N skylines                  | obtained from a UNSW page and read in part                              |
+| Self-maintainable views                      | Yi et al. 2003 was cached, read in part; 10.1145/294260.294274 closed   |
+| Afshani and Tsakalidis                       | no open copy found; two guessed author addresses returned 404           |
+| Matoušek 1992                                | Semantic Scholar lists it as closed; secondary use only                 |
+| Sharir, Clarkson-Shor revisited              | publisher page only; no open copy in one web search                     |
+| Provan and Ball 1983                         | closed; no copy obtained                                                |
+| Kobayashi and Takazawa, cardinality strategy | listed as free to read, but the server returned a web page, not the PDF |
+| Deletion-robust k-coverage                   | closed; search summary only                                             |
+| Sliding-window skyband space, 2010           | not obtained again                                                      |
+| Choice functions, priority mechanisms        | not opened                                                              |
+| Matroid interdiction                         | not opened                                                              |
+
+None of the missing items is a likely home for the grid count. Sharir would matter only for the sampling
+comparison and Provan-Ball only for the counting-hardness remark.
+
+* Ordered lists
+Verdict: not located within this one short pass. Two web searches on index selection returned again Jordan,
+Scholz and Subotić (arXiv:1709.03685), the published version by Subotić et al., and patents on the same minimum chain
+cover. One search on universal sequences with several capacities gave online vector packing, whose
+question is competitive ratio. One on nested test orders gave group testing and monotonicity testing. zbMATH queries for nested
+tests, index selection and prefix covers gave no relevant title; the query "universal sequence & knapsack &
+several" returned no records (404). Nobody in these results lets a later listed
+job displace an earlier one. The comparison in C1656 stands: s + 1 by Dilworth when every prefix fits, and fewer when jobs conflict.
+
+* Calibration
+All five were read in the arXiv version, in part: introduction, main statements and one proof transition.
+
+1. *Encoding 2D range maximum queries.* M. Golin, J. Iacono, D. Krizanc, R. Raman, S. S. Rao, S. Shende. Theoretical
+   Computer Science 609 (2016) 316-327; https://arxiv.org/abs/1109.2885, 19 pages. Read: introduction, Theorem 4 and proof.
+   - Supports: "effective entropy of the queries" for our quotient, defined by equal answers to all queries. "2-sided query" for [1..i] × [1..j].
+   - Transition used: the answer is the largest prefix maximum inside the query, so the list of prefix maxima is an encoding.
+2. *Encoding two-dimensional range top-k queries.* S. Jo, R. Lingala, S. R. Satti. Algorithmica (2021),
+   doi 10.1007/s00453-021-00856-1; https://arxiv.org/abs/1809.07067, 20 pages. Read: introduction, Theorem 1 and proof, Theorem 2 and part of its proof.
+   - Supports: "encoding model", a table of earlier and new bounds, and explicit min(·,·) regimes uniform in k.
+   - Transition used: show that every code sequence is realized by some array, so the encoding is optimal. Our lower bound should read this way.
+3. *Optimal encodings for range top-k, selection, and min-max.* P. Gawrychowski, P. K. Nicholson. ICALP 2015, LNCS pp. 593-604;
+   https://arxiv.org/abs/1411.6581, 24 pages. Read: introduction with techniques. No full proof was read.
+   - Supports: separate "encoding" (recover answers) from "data structure" (fast queries). Our theorem is about encodings. It also names shallow cuttings as
+     the earlier method for top-k encodings.
+4. *The space complexity of 2-dimensional approximate range counting.* Z. Wei, K. Yi. SODA 2013, pp. 252-264;
+   https://arxiv.org/abs/1207.4382, 20 pages. Read: introduction, Theorems 2.1, 3.1, 3.2, and the proof of 3.1 from 3.2.
+   - Supports: the opening question "How many bits do we need to encode all ...", an integer grid to make bits meaningful, and one combined bound without separate regimes.
+   - Transition used: a large family of inputs, any two separated by a query, gives the bit bound.
+5. *Forbidden subposet problems in the grid.* D. Gerbner, D. T. Nagy, B. Patkós, M. Vizer. Discrete Mathematics 345 (2022) 112720;
+   https://arxiv.org/abs/2102.08297, 12 pages. Read: introduction, Theorem 1.5, proof of (i), open problems.
+   - Supports: "fork-free" for the kept sets, grid [k]^d, bounds normalized by the side or by the width w_(k,d).
+   - Transition used: reduce to a convex family, then count comparable pairs by rows.
+
+** Audience
+The proposed audience is half right. Skyline papers in databases study algorithms and average sizes and would not read a worst-case count.
+Encoding-model readers fit the *question* and the score bound. They will ask for query time, which we do not give. The *main theorem and proof* sit
+in extremal and enumerative combinatorics: forbidden subposets, 0-1 matrices, plane partitions. Those readers will recognize
+the binary case quickly and judge the paper on the uniform dependence on k, the scores and possible sharp constants.
+
+Recommendation: write for discrete mathematics readers first, state the main theorem as a count, and use the encoding
+question as the opening motivation and the first corollary. Keep "k-skyband" to one sentence linking to databases.
+
+** Terms and normalization
+- Kept set: call it a (k+1)-fork-free set, once its order convention is stated. Our forks point down; the literature's ∨_s points up.
+- Do not write k-fork for this set. With the cited convention, at most k predecessors means (k+1)-fork-free.
+- Updates: no calibration paper has them. Define "k named updates" in one sentence and reduce at once to the top-(k+1) table.
+- Bound: keep the single logarithm for all regimes. Put "constants depend only on d" in the theorem, with the binary case displayed after it.
+
+* What the brief should change
+1. *Known results.* Add that the plane size order, with its constant for fixed k, is Gerbner et al. Theorem 1.5(i), and that the passage from size to
+   count is the Alon-Friedgut and Klazar method, in d dimensions in Gunby. The sentence that a quadtree "loses no logarithm" cannot be presented as a new step.
+2. *Candidate contribution.* Narrow it to the uniform order for fixed d ≥ 3, the joint score bound, and the identification with updates and top-(k+1) tables.
+   The fixed-k ceiling from MacMahon's formula remains.
+3. *Lead statement.* Lead with the scored count. The binary plane case alone is too close to known work.
+4. *Proof spine, steps 4 and 5.* Replace by the single recursion above if its proof read succeeds.
+5. *Priority judo.* The stronger form is a statement containing both: for every class of sets closed under merging with
+   at most C n^(d-1) points, the count is 2^(O(C n^(d-1))), and the scored version with boxes. Antichains (k = 0), the plane fork count and Theorem F are then specializations.
+   The size theorem of Gerbner et al. is an input for d = 2 and is not rederived with its constant.
+6. *Decision 1.* A single paper is weaker than the brief suggests, since the storage part is shorter. The lists are now the part with the least located
+   overlap. Their proofs still share nothing with the count.
+
+* Source register
+All readings are partial unless marked. Cache keys refer to the shared literature cache. The first 16 hash digits are given.
+
+| Source                                              | Read                                                                  | Cache key                  | SHA-256, first 16 |
+|-----------------------------------------------------+-----------------------------------------------------------------------+----------------------------+-------------------|
+| Klazar 2000, author copy                            | full text                                                             | doi-less:klazar-fhisw      | 76f9a99d3c8db628  |
+| Gerbner, Nagy, Patkós, Vizer 2022, arXiv v2         | introduction; Theorem 1.5; proof of (i); section 4                    | arXiv:2102.08297           | 1a25d932233c56a4  |
+| Gunby, arXiv v2 (journal version: Gunby, Pálvölgyi) | section 7 around Theorem 7.1 and Corollary 7.2, with proof            | arXiv:1609.06023v2         | b3ada43a6a80ee5e  |
+| Klazar, Marcus 2007, arXiv                          | introduction in part; section 3 definitions, Theorem 3.1; section 4   | arXiv:math/0507164         | c95695e25f6bc078  |
+| Tomon 2017, arXiv v2                                | introduction; section 2 to Corollary 4                                | arXiv:1705.09551           | 2029847b176545dc  |
+| Tomon 2019, arXiv                                   | section 1.1, Theorems 3 to 5                                          | arXiv:1708.07711           | 9d4df4418818bdb4  |
+| Noel, Scott, Sudakov 2018, arXiv                    | section 5 to Lemma 5.3 statement; section 7                           | arXiv:1610.01521           | 9cd8ccc3f01f6fa4  |
+| Balogh, Treglown, Wagner, arXiv v4                  | abstract; introduction                                                | arXiv:1602.05870           | acbe5d959be60ae0  |
+| Gerbner et al. 2020, arXiv                          | abstract; introduction in part                                        | arXiv:2007.06854           | b3751b73d3682310  |
+| Jiang, Longbrake, Yepremyan 2026, arXiv             | abstract; introduction in part                                        | arXiv:2603.23431           | 15b833f555d8265a  |
+| Davis 2026, arXiv                                   | abstract; page 1; Remark 5                                            | arXiv:2604.17613           | d518536b8596b1c3  |
+| Moshkovitz, Shapira 2014, arXiv v1                  | sections 1.1, 1.2; Observation 2.5                                    | arXiv:1206.4001            | 63331da98e0c829c  |
+| Golin et al. 2016, arXiv v2                         | introduction; Theorem 4 with proof                                    | arXiv:1109.2885            | b004973ff5a4cc4a  |
+| Jo, Lingala, Satti 2021, arXiv v3                   | introduction; section 2.1; Theorem 2 in part                          | arXiv:1809.07067           | 23467af6a22b1b82  |
+| Gawrychowski, Nicholson 2015, arXiv v2              | introduction                                                          | arXiv:1411.6581            | f4e6f76109451fad  |
+| Wei, Yi, arXiv v3                                   | sections 1 and 2; section 3 to Theorem 3.2 and proof of 3.1           | arXiv:1207.4382            | a027797f3fec25b3  |
+| Lin et al. 2005, author-site copy                   | section 3.1                                                           | 10.1109/icde.2005.137      | f23ed0ddcf55782e  |
+| Yi et al. 2003                                      | scattered sentences of the introduction                               | 10.1109/ICDE.2003.1260792  | fe8ad447527cdfab  |
+| Jo, Satti 2025, published survey                    | abstract; Table 2 and its paragraph; paragraph on 2D top-k            | 10.4230/OASIcs.Grossi.12   | 6d975bb126936465  |
+| Near-optimal 2D range minimum encoding, ESA 2026    | matched lines from a text search only                                 | 10.4230/LIPIcs.ESA.2026.51 | 7650ad580bddfd9a  |
+| Rahul 2016, arXiv                                   | section 4.2 definition and Theorem 4                                  | arXiv:1612.08097           | 4c2e7cb161a4e601  |
+| Elvey Price, Park 2026, arXiv                       | abstract only; random antichains, not a fork count                    | arXiv:2611.30371           | 206f8688f56ce129  |
+| Çiçeksiz et al. 2026, arXiv                         | abstract in part; minimum saturated sets, not a count                 | arXiv:2604.12641           | 275282bd38fde11e  |
+| Alon, Friedgut 2000                                 | secondary only, through Klazar (full text)                            | not obtained               |                   |
+| Marcus, Tardos 2004                                 | secondary only, through Klazar-Marcus; copy cached but unread         | REU-note:marcus-tardos     | 20739e3a31cecff2  |
+| Afshani-Tsakalidis; Matoušek; Sharir; Provan-Ball   | metadata only                                                         | not obtained               |                   |
+
+The published versions of the arXiv items were not compared. Version 1 of Gunby's paper is cached under arXiv:1609.06023 and lacks Corollary 7.2.
+
+* Queries, all on 2026-12-15
+** Web search, first result page
+Size, count and encodings:
+- two-dimensional range top-k encoding lower bound bits "top-k" 2D array encoding "two-dimensional" Jo Satti
+- number of subsets of grid [n]^d with no chain of length k+1 logarithm count antichains k-antichains poset [n]^d enumeration
+- number of point sets in integer grid where each point dominates at most k others, counting, k-skyband grid encoding entropy bits
+- Kleitman-Winston container algorithm count vertex subsets inducing subgraph of bounded degree "at most k" comparable elements poset supersaturation number of families few comparable pairs
+- supersaturation comparable pairs subset of grid [n]^d poset "product of chains" minimum number of comparable pairs size m Kleitman Noel Scott Sudakov large n fixed dimension
+- number of k-chain-free subsets of [n]^d grid poset "product of chains" containers Sperner k-families counting 2026 balanced supersaturation d-dimensional grid
+- Klazar "The Füredi-Hajnal conjecture implies the Stanley-Wilf conjecture" contraction number of 0-1 matrices avoiding permutation matrix 15^{cn} pdf
+- 0-1 matrices extremal function each one entry has at most k ones to the lower left dominated, maximum number of ones n√k, d-dimensional n^{d-1} k^{1/d}
+- encoding 2D array dominance (two-sided, anchored) top-k queries effective entropy bits "2-sided" range maximum values "only the values" monotone plane partition encoding
+- Klazar Marcus "Extensions of the linear bound in the Füredi-Hajnal conjecture" d-dimensional matrices number n^{d-1} exponential hypergraphs pdf arXiv
+- counting d-dimensional 0-1 matrices avoiding pattern 2^{O(n^{d-1})} contraction enumeration "d-dimensional" Klazar Marcus Cibulka Kynčl number of matrices constant dependence
+- threshold dominance counting grid succinct encoding "counts capped at k" OR "k-capped" OR "at most k" anchored rectangle count bitmap quadtree point set encoding lower bound
+- number of subsets of [n]^d avoiding induced poset copy 2^{O(n^{d-1})} "k-fold" dominance counting 0-1 matrices "Füredi-Hajnal" polynomial dependence pattern size sqrt(k) extremal n\sqrt{k}
+- "deletion-robust" OR "robust to deletions" skyline OR Pareto OR "maximal points" exact coreset k deletions k-skyband necessary sufficient space lower bound streaming maxima
+- maximum size and number of subsets of the grid {1..n}^d in which every point strictly dominates at most k other points of the subset; bound n^{d-1} k^{1/d}; "at most k" dominated points integer lattice maxima layers extremal enumeration (extended mode)
+- "Forbidden subposet problems in the grid" Gerbner Nagy Patkós Vizer arXiv [k]^2 number of families counting
+- La([k]^d, fork poset ∨_s) grid d-dimensional largest subset no element below s others s-fork "grid" forbidden subposet asymptotics counting number of fork-free families
+- "r-fork" OR "s-fork" free subsets product of chains [k]^d largest size weak fork poset "grid" k^{1/d} OR "s^{1/d}" every element below fewer than s others
+Copies of unopened sources:
+- Afshani Tsakalidis "Optimal Deterministic Shallow Cuttings for 3D Dominance Ranges" pdf author copy
+- Sharir "The Clarkson-Shor technique revisited and extended" pdf
+- Lin Yuan Wang Lu "Stabbing the sky" efficient skyline computation over sliding windows n-of-N pdf ICDE 2005
+Lists:
+- minimum number of indexes automatic index selection prefix chain cover Dilworth lexicographic orders conjunctive queries number of column orders needed lower bound all subsets prefixes of permutations
+- universal sequence multiple knapsack constraints prefixes "vector packing" incremental solution one ordering insufficient minimum number of orderings two-dimensional capacity all budgets
+- group testing OR sequential diagnosis nested test sequences minimum number of test orders identify staircase monotone boolean function two-dimensional grid chains teaching set queries
+- Subotić index selection follow-up minimum index cover queries "prefix" two attributes budget adaptive nested "order" knapsack identification OR "distinguish" chain partition conflicting items lists
+
+** arXiv API, at most 25 results, totals as returned with status 200
+This reruns the storage queries that failed in C1656.
+| Query                                                                                          | Total |
+|------------------------------------------------------------------------------------------------+-------|
+| all:"k-skyband"                                                                                |     1 |
+| abs:skyband                                                                                    |     1 |
+| abs:"shallow cuttings"                                                                         |    14 |
+| abs:antichains AND abs:containers                                                              |   124 |
+| abs:"comparable pairs" AND abs:poset                                                           |     5 |
+| abs:"plane partitions" AND abs:"bounded" AND abs:entropy                                       |     0 |
+| abs:"range top-k" AND abs:encoding                                                             |     1 |
+| abs:skyline AND abs:deletions                                                                  |     3 |
+| abs:"dominance" AND abs:"encoding" AND abs:"lower bound" AND abs:bits                          |     3 |
+| abs:"k-Sperner" AND abs:number                                                                 |     4 |
+| abs:antichains AND abs:"product of chains"                                                     |     3 |
+| abs:"maximum degree" AND abs:"induced subgraph" AND abs:containers AND abs:number              |    21 |
+| abs:"metric entropy" AND abs:"distribution functions" AND abs:dimensional                      |     0 |
+| abs:"monotone" AND abs:"arrays" AND abs:"number of" AND abs:"entropy"                          |     2 |
+| abs:"maximal points" AND abs:deletions                                                         |     1 |
+
+Titles were printed for all but the last three rows, where a local tool failed. Those two sets were not screened. For the
+antichain query only the first 25 of 124 were screened. Zero totals came with status 200 in the same run as nonzero totals.
+
+** zbMATH Open API, first 8 titles
+Returned with status 200: k-skyband (3); skyline & deletions (2); shallow cuttings & dominance (4); plane partitions & bounded & asymptotic & number & multiplicity (3);
+0-1 matrices & permutation matrix & number of & d-dimensional (1); comparable pairs & poset & supersaturation (1); encoding & top-k & range & two-dimensional (6);
+forbidden subposet & grid (2); index selection & chain cover (5); nested tests & chain decomposition (1); prefixes & permutations & covering & minimum number (1).
+Returned 404, whose meaning between "no result" and "query error" was not settled, so they support no negative: antichains & grid & number & container;
+(k-Sperner | k-families) & counting & chains product; dominance & at most k & lattice points & maxima; universal sequence & knapsack & several.
+
+** Crossref bibliographic search, first 8 titles
+Returned: optimal deterministic shallow cuttings for 3D dominance ranges; constructing two-sided skyline deletion-robust Pareto;
+counting lattice points monotone arrays bounded multiplicity enumeration entropy; representative skyline index selection minimum number of indexes multi-column prefix covering queries;
+self-maintainable top-k view deletions auxiliary. Apart from known items, none was relevant.
+Failed with an empty reply, so no negative: Stabbing the sky; enumeration of 0-1 matrices with bounded corner sums; number of matrices with bounded northwest rank dominance;
+Sharir The Clarkson-Shor technique revisited and extended; minimum number of permutations prefixes cover family of sets.
+
+** OpenAlex
+The text query "k-skyband size upper bound grid" was refused for rate or budget limits. The seventeen OpenAlex queries that C1656 lists as failed were not
+replayed one by one. Their subjects were covered by the web, arXiv and zbMATH searches above, except matroid interdiction and closed-set counting.
+
+* Remaining gaps
+1. MathSciNet was not covered. The 2609.30336 preprint on second-order terms for r-fork-free families was seen by title only.
+2. The literature on forks in grids may contain the fixed-d bound for growing s. Only Gerbner et al. and five citing works were followed. The book chapter
+   "Forbidden subposet problems" (10.1201/9780429440809-14) and the second paper of Sudakov, Tomon and Wagner were not opened.
+3. "Counting ordered graphs that avoid certain subgraphs" (10.1016/j.disc.2016.01.007) and Cibulka on the constants (10.1016/j.jcta.2008.06.003) cite or extend the halving method and were
+   screened by title only. They should be opened before a manuscript describes the method.
+4. The journal versions of Gunby-Pálvölgyi and Gerbner et al. should be checked for numbering.
+5. The scored recursion and the uniform reading of the plane proof need an independent proof read.
+6. The unopened sources listed above.

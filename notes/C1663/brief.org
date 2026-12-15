@@ -1,7 +1,9 @@
 #+title: Exact summaries that survive k edits • Proposed editorial brief
 #+date: 2026-12-15
 
-*Proposed. Not approved. No drafting before Tavis approves.* Working alias
+*Proposed, second version. Not approved. No drafting before Tavis approves.* Revised after
+the [[file:audit.org][primary-source audit]], which found that much of the binary storage result follows
+from known work. Working alias
 =edit-robust-summaries= (provisional). Mathematics at 42ad84161:
 [[file:../C1642/report.org][synthesis]], [[file:../C1645/report.org][test lists]], [[file:../C1647/report.org][binary storage]]. Reads: [[file:../C1642/cold-read.org][one]], [[file:../C1642/cold-read-synthesis.org][two]], [[file:../C1656/cold-read.org][three and four]].
 Prior work: [[file:../C1642/prior-work.org][C1642]], [[file:../C1656/prior-work.org][C1656]]. There is no manuscript or baseline PDF.
@@ -21,8 +23,10 @@ you must keep everything. Between the two, protection costs only the d-th root o
 : Θ( R^d log(1 + S (k+1)^(1/d) / R) ) bits,
 
 for side R, scores 0..S, fixed dimension d ≥ 2, and every k short of full protection.
-The lead statement is C1642 Theorem F, with C1647 Theorem 5 as the binary plane case
-R sqrt(k+1). In one sentence: the data that matters lies in a band whose depth is the d-th root of k.
+State it as a count: the number of tables "the k + 1 largest scores at or below b, for every
+b" is two to this power. The encoding question is the motivation and first corollary.
+The scored d-dimensional statement leads. The binary plane case R sqrt(k+1) is an example,
+since it is too close to known results to lead.
 
 * Why the results belong together
 :PROPERTIES:
@@ -43,23 +47,29 @@ The technical link is real but modest: in all three, incomparable cells of the
 capacity grid carry independent information. The first two do not use each other's
 proofs, and their natural readers differ. This is the main weakness of a single paper.
 
-*Recommendation.* One paper led by storage. Give the lists one section, introduced by
-the same table and grid, and hardness a short section. If the opening cannot state the common
-question in a paragraph without strain, split off the lists as a short note.
+*Revised recommendation.* Split. The audit shortens the storage proof and moves it to
+enumerative combinatorics, so the two results now share neither proofs nor readers.
+
+- *Note 1, this card.* The uniform count of top-(k+1) tables on a grid, with the k-update
+  encoding as its corollary. Short: one main theorem and one proof.
+- *Note 2, separate card if wanted.* Ordered test lists. It has the least located overlap with
+  prior work. Its readers are in incremental optimization and index selection.
+- *Hardness.* Leave in the research notes, or one remark in Note 2.
 
 * Readers
 :PROPERTIES:
 :ID: org:01a27b4f-248e-7287-b40a-aa110fcbe406
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
-- *Primary.* Researchers in data structures and discrete geometry who study
-  dominance queries, skylines and space lower bounds. Venue class: a specialist
-  journal in algorithms or discrete mathematics. Fit is provisional.
-- *Assumed.* Dominance order, information-theoretic counting, quadtrees.
+- *Primary.* Discrete mathematicians who work on forbidden subposets, 0-1 matrices and plane
+  partitions. Venue class: a specialist discrete mathematics journal. Fit is provisional.
+- *Second.* Readers of encoding lower bounds. They will ask for query time, which is not given.
+- *Assumed.* Grid order, plane partitions, the halving argument for pattern avoidance.
 - *Adjacent.* Resource allocation and knapsack. One bridge: a cell is a load
   vector and a query is a budget.
-- *Terms.* Use k-skyband for the kept set, named update, and encoding. Avoid
-  contextual equivalence, ports, observers and product language.
+- *Terms.* A kept set is a (k+1)-fork-free set, with forks pointing down here. Mention k-skyband
+  once. Define "k named updates" in one sentence and pass at once to the table. Use the
+  effective entropy of the table. Avoid contextual equivalence, ports and product language.
 
 * Proof spine
 :PROPERTIES:
@@ -71,11 +81,11 @@ question in a paragraph without strain, split off the lists as a short note.
    is exposed by deleting its at most k common predecessors.
 3. Lower bound: in a diagonal band of depth (k+1)^(1/d) every subset is kept.
    Disjoint score intervals on successive bands add the score factor.
-4. Upper bound, the main step: at every resolution, occupied squares obey the same
-   predecessor bound, so a diagonal of blocks holds O(k+1) of them. A quadtree pays a
-   geometric sum and loses no logarithm.
-5. Scores: bucket them so that the levels cost O(R^d) together. The kept sets of the
-   levels determine each bucket.
+4. Upper bound: merge positions and score classes by two together. Follow lines on which position
+   blocks rise and the class falls. A line holds at most t^d + k occupied boxes,
+   t = ceil((k+1)^(1/d)), because lower boxes hold predecessors. So O(n^d) boxes are occupied at side n.
+5. Each halving then costs O(n^d) bits and the costs sum geometrically. Scores inside a class are
+   stored directly. This one recursion replaces the quadtree and the buckets. It needs its proof read.
 
 Opening example: the plane with binary data and k = 1, drawn on a small grid, with two
 sources that agree now and separate after one deletion.
@@ -85,12 +95,14 @@ sources that agree now and separate after one deletion.
 :ID: org:01a27b4f-248e-7287-b40a-aa0ff58e3be7
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
-- The kept set is a k-skyband, and its relevance to deletions is known.
-- The quotient also equals the table of the k + 1 largest scores at every
-  budget. That is k + 1 monotone tables, so for fixed k the storage order follows from
-  MacMahon's formula. The text must say this early.
-- The candidate contribution is uniformity: growing k costs a d-th root, not a factor
-  k + 1, jointly with the score range and for each fixed dimension.
+- The kept sets are the (k+1)-fork-free subsets of the grid. In the plane their largest size is
+  known with its constant for fixed k (Gerbner, Nagy, Patkós and Vizer, Theorem 1.5).
+- Passing from size to count by repeated halving is the method of Alon and Friedgut, Klazar, and
+  in d dimensions Gunby. It must be credited and not presented as new.
+- For fixed k the order also follows from MacMahon's formula, by k + 1 monotone tables.
+- The candidate contribution is the joint order in k and S for fixed d, the d-th root for d ≥ 3, and
+  the identification of k-update states with these tables. The text must say that the
+  binary case is a short corollary.
 - The hardness core is the known problem of covering edges by triangles.
 - No novelty sentence is allowed until the audit below is complete.
 
@@ -99,14 +111,14 @@ sources that agree now and separate after one deletion.
 :ID: org:01a27b4f-248e-7287-b40a-aa0e7748587a
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
-| Part           | Content                                                                        |
-|----------------+--------------------------------------------------------------------------------|
-| Opening        | question, example, main theorem, fixed-k ceiling, one paragraph on the spine   |
-| Main proof     | exact quotient, band lower bound, quadtree upper bound, scores, dimension      |
-| Second section | ordered lists, the two-route example, the s + 1 comparison                     |
-| Short section  | restricted tests, hardness for every fixed k and for k/N tending to 1/2        |
-| Remarks        | private restored scores for small S, self-updating summary, open problems      |
-| Research cards | profile edits, replay logs, unit-load algorithm, counting hardness, menu tests |
+| Part           | Content                                                                  |
+|----------------+--------------------------------------------------------------------------|
+| Opening        | question, two-source example, main count, what is already known          |
+| Main proof     | fork-free form, band lower bound, one halving recursion with scores      |
+| Corollaries    | encoding under k named updates, binary plane case, fixed-k comparison    |
+| Remarks        | private restored scores for small S, sharp constants as an open question |
+| Note 2         | ordered lists, the two-route example, the s + 1 comparison               |
+| Research cards | hardness, counting, unit-load algorithm, profile edits, replay logs      |
 
 Cut: engineering advice, the dropped memory against probes target, state counts
 presented as performance, and the history of the cards.
@@ -131,27 +143,19 @@ hardness proof.
 Finite controls cover small cases only and never the asymptotic orders. There is no Lean
 development. A paper that cites the controls must follow the reproducibility rules.
 
-* Primary-source audit, required before any novelty claim
-:PROPERTIES:
-:ID: org:01a27b4f-248e-7287-b40a-aa0b01482055
-:ADDED: [2026-12-15 Tue 13:05]
-:END:
-Owner: this card, in =audit.org=.
-1. Rerun the storage searches that were blocked in C1656.
-2. Follow the k-skyband, shallow-cutting and encoding papers forward.
-3. Open the sources C1656 lists as unopened.
-4. Search plane partitions and monotone arrays with bounded multiplicity, the
-   most likely home of a uniform count.
-5. Cover MathSciNet, or record that it was unavailable.
-
-Calibration against three to five papers is also owed. It is provisional until read.
+* Audit status
+Done in [[file:audit.org][audit.org]], with calibration against five papers. The joint count was not located. Still
+owed before any novelty sentence: MathSciNet, which needs an institutional login, the paper on
+counting ordered graphs that avoid subgraphs, Cibulka on halving constants, and citing sets that
+were screened by keyword only.
 
 * Decisions for Tavis
 :PROPERTIES:
 :ID: org:01a27b4f-248e-7287-b40a-aa0ae7a46267
 :ADDED: [2026-12-15 Tue 13:05]
 :END:
-1. One paper, or storage alone with the lists as a separate note?
-2. Primary readers as above, or combinatorics readers with the counting result in front?
-3. Is the hardness section kept, reduced to a remark, or left out?
-4. Approval to draft once the audit leaves the main claim standing.
+1. Split into two notes as recommended, or keep one paper with the common question in front?
+2. Discrete mathematics readers first, with the count as main theorem?
+3. Is a short note with one clean theorem enough, or should it wait for a sharper result? The natural
+   target is the leading constant of the binary plane count for fixed k.
+4. Approval to draft Note 1 once the new recursion passes its proof read.
