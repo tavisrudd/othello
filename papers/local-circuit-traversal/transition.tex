@@ -1,0 +1,297 @@
+\section{Sharp energy scales for the commuting construction}\label{sec:transition}
+
+Call the penultimate register \(X\) and the last \(Y\). Let
+\(F(m,\beta)\) be the infimum of the peak energy \(E\) of
+Theorem~\ref{thm:soundness} over its allowed data contractions,
+data sizes and \(m\)-gate circuits with exact transfer
+\[
+       \ket{0\cdots0,000,000}\longmapsto\ket{0\cdots0,111,000}.
+\]
+Write \(F_{\rm c}\) for the same infimum with \(AB=BA\).
+This additional restriction is on the data before the two layers
+acquire their orthogonal flags.
+
+\begin{theorem}[Transition in the energy bound]\label{thm:transition}
+For \(m\ge2\) the following entries give \(F\) and \(F_{\rm c}\)
+up to positive absolute factors, uniformly in \(m,\beta\).
+\[
+\begin{array}{c|cc}
+ &F(m,\beta)&F_{\rm c}(m,\beta)\\ \hline
+0<\beta\le1 &
+ \displaystyle\frac{\beta}{m(\sqrt m+(1-\beta)m)}&
+ \displaystyle\frac1m\min\{\beta,\sqrt{\beta/m}\}\\[7pt]
+1\le\beta\le2 &
+ \displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m&
+ \displaystyle\frac{m^{-1/2}+\sqrt{\beta-1}}m
+\end{array}
+\]
+The lower bounds multiplied by \(t_m\) apply to every instance
+with arbitrary initial data. The upper bounds require just two
+initially zero data qubits, one unused by the Hamiltonian, and
+each layer consists of one local term.
+\end{theorem}
+
+Thus an endpoint error of at most \(1/2\) as in
+Theorem~\ref{thm:soundness} preserves all orders. For general
+data the two transition widths at one differ. On the left
+\(1-\beta\) competes with \(m^{-1/2}\), whereas on the right
+\(\beta-1\) competes with \(m^{-1}\).
+These are uniform guarantees for this Hamiltonian construction.
+No change of the complexity reduction is required.
+
+\subsection{A signed probability}
+Keep \(U,V,G,g_i,q_i\) as in the proof of
+Theorem~\ref{thm:soundness}. For a set \(Z\) of \(X\)-strings,
+let \(D_i(Z)\) be the probability of \(Z\) jointly with \(U\)
+minus that jointly with \(V\). At gate \(i\) choose an untouched
+bit of \(X\) and let \(L\) be the strings with that bit one.
+Within this invariant slice the \(U\) probability increases by at
+most \(g_{i-1}\), since \(V\) cannot enter \(U\).
+Applying the inverse gate bounds the decrease of \(V\) by \(g_i\).
+Thus \(D_i(L)-D_{i-1}(L)\le g_{i-1}+g_i\).
+
+Let \(M\) bound \(|D_j(W)|\) for all \(j\) and every such
+\(W=L\setminus\{111\}\). Subtracting the contribution of \(W\)
+costs at most \(2M\) per gate. Now only the fixed singleton
+\(\{111\}\) remains, so we may telescope even though the untouched
+bit varies. Since \(q_m\le(m-1)E\), this gives
+\begin{equation}\label{eq:signed}
+                           t_m\le 3mE+2mM .
+\end{equation}
+
+\begin{proof}[Lower bounds in Theorem~\ref{thm:transition}]
+In a slice \(W\) at a fixed output let \(u,v\) be the two amplitude
+vectors on the data and \(X\) with \(Y=000,111\), respectively.
+Write \(p=\norm u^2,\ q=\norm v^2,\ w=p+q,\ x=u+v,\ y=u-v\).
+Since \(H\) respects the slice,
+\[
+ a=\langle x,Ax\rangle,\quad b=\langle y,By\rangle,\qquad
+ a+b\le 2E,\qquad D=p-q=\Re\langle x,y\rangle .
+\]
+The data operators act by identity on the \(X\) factor.
+Put \(\beta_0=\min(\beta,1)\), \(\delta=1-\beta_0\) and
+\(C=A+B-\beta_0 I\ge0\). Expanding \(\beta_0 I=A+B-C\) gives
+\begin{equation}\label{eq:interference}
+                   \beta_0|D|\le2\sqrt{Ew}+E+\delta w .
+\end{equation}
+Indeed the \(A,B\) terms cost at most
+\(\sqrt a\norm y+\sqrt b\norm x\le2\sqrt{Ew}\).
+The \(C\) cross term costs at most half the sum of its diagonal
+forms on \(x,y\), at most \((a+b)/2+\delta w\) by contraction.
+
+For \(\beta\ge1/2\), the compression estimate in the proof of
+Theorem~\ref{thm:soundness} gives
+\(\sqrt{\beta p/2}\le\sqrt E+\sqrt q\).
+With \(q\le(m-1)E\) this yields \(w\le9mE\).
+Equations~\eqref{eq:signed} and~\eqref{eq:interference} give
+\(t_m=O(m(\sqrt m+\delta m)E/\beta_0)\).
+For \(\beta<1/2\) Theorem~\ref{thm:soundness} already gives the
+required bound. For \(\beta>1\) both \(A,B\) dominate
+\((\beta-1)I\), so also \(w\le E/(\beta-1)\).
+Substituting gives \(t_m=O(mE/\sqrt{\beta-1})\).
+Combining proves the second row.
+
+If \(AB=BA\), the positive contractions
+\(A'=A(A+B)^{-1}, B'=B(A+B)^{-1}\) sum to \(I\) and satisfy
+\(A'\le A/\beta,\ B'\le B/\beta\).
+Expanding with \(I=A'+B'\) gives
+\(|D|\le2\sqrt{Ew/\beta}\). Now \(w\le |D|+2mE\), so
+\[
+ |D|\le 2\sqrt{E|D|/\beta}+2E\sqrt{2m/\beta}
+      \le |D|/2+2E/\beta+2E\sqrt{2m/\beta}.
+\]
+Substitution in~\eqref{eq:signed} proves the remaining bound.
+\end{proof}
+
+\subsection{An eight-qubit circuit}
+The smaller \(Y=111\) branch travels back and forth in full.
+It accompanies more of the \(Y=000\) branch on each forward trip
+than on the return. This moves a net probability from \(X=000\)
+to \(X=111\) while keeping both sums and differences of the moving
+amplitudes near low-energy directions of the respective layers.
+
+\begin{proof}[Upper bounds in Theorem~\ref{thm:transition}]
+For all \(m\), take \(A=B=\beta I/2\), keep \(Y\) at zero and
+apply Proposition~\ref{prop:three} on \(X\). Thus
+\begin{equation}\label{eq:scalar}
+           F\le F_{\rm c}\le \frac{\beta}{2(m-1)} .
+\end{equation}
+This suffices up to absolute factors for \(m<256\).
+For \(m\ge256\) put \(n=\lfloor m/64\rfloor\). Choose
+\(1/\sqrt n\le z<1\) and set
+\[
+ r=\frac{1-z}{1+z},\qquad Q=\frac{1}{1+n/r-(n-1)r},
+ \qquad \phi=\tfrac12\arccos z .
+\]
+Then \(\tan\phi=\sqrt r\) and
+\[
+           Q\le\frac{r}{n(1-r^2)}=\frac{1-z^2}{4nz}\le1/2.
+\]
+
+\paragraph{Moving the probabilities.}
+Use data qubits \(d,h\), with only \(d\) acted on by the layers.
+With \(X=000\) prepare
+\(\sqrt{1-Q}\ket{000}+\sqrt Q\ket{111}\) on \(Y\) using
+\(n+1\) gates from Proposition~\ref{prop:three}.
+Equation~\eqref{eq:superposition} holds since \(Q\le1/2\).
+The peak cost is \(Q/n\). Copy one \(Y\) bit into \(d\) by
+a controlled flip. From now until unpreparation \(Y\) is supported
+on \(000,111\). Make \(n\) forward trips alternating with \(n-1\)
+returns. The transferred probabilities are
+\[
+\begin{array}{c|c|cc|cc}
+ & X &\multicolumn{2}{c|}{\text{probability}}&
+                 \multicolumn{2}{c}{\text{bit }d}\\
+ & & U&V & U&V\\ \hline
+ \text{forward}&000\to111& Q/r&Q&0&1\\
+ \text{return}&111\to000& rQ&Q&1&0
+\end{array}
+\]
+Flip \(d\) between trips. Each trip moves all of \(V\).
+The initial \(U\) probability is \(1-Q=nQ/r-(n-1)rQ\), so each
+return can draw on the preceding forward trip, and the final
+forward trip uses exactly the remainder.
+
+To make a trip, rotate \(h\) on the departing endpoint to mark
+the specified probabilities by \(h=1\), separately for \(U,V\).
+One bit each of \(X,Y\) suffices as controls. Flip each of the three
+\(X\) bits in turn controlled by \(h\). At arrival rotate \(h\)
+to merge the incoming and old amplitudes into \(h=0\) with positive
+sign, separately for \(U,V\). The old and new \(d\) labels agree
+in each branch. Only after the first and second controlled flips
+can \(X\) be intermediate.
+
+For control bits \(i,j\) expand the angle table on \(h\) in
+\(1\), \((-1)^i\), \((-1)^j\) and \((-1)^{i+j}\).
+For each term conjugate a constant plane rotation
+by the controlled flips of \(h\) for the indicated parity.
+A flip negates the angle under conjugation. This costs at most
+\(1+3+3+5=12\) two-qubit or smaller gates per table and never
+changes the controls. At the end \(X=111\). Unmark \(d\) and
+invert the preparation of \(Y\). The total count is at most
+\[
+                  2(n+1)+2+27(2n-1)+(2n-2)\le64n .
+\]
+Pad by identities.
+
+\paragraph{Choosing the layers.}
+Let \(P_\theta^\pm\) on \(d\) project onto the orthogonal complements
+of \(\cos\theta\ket0\pm\sin\theta\ket1\).
+During an intermediate \(X\) string the forward amplitudes are
+\(u=\sqrt{Q/r}\ket0,\ v=\sqrt Q\ket1\), suppressing common factors.
+On return they are \(u=\sqrt{rQ}\ket1,\ v=\sqrt Q\ket0\).
+In both cases \(u\pm v\) point up to sign along
+\(\cos\phi\ket0\pm\sin\phi\ket1\).
+For \(A=P_\theta^+, B=P_\theta^-\) the energy is therefore
+\(w\sin^2(\theta-\phi)\), with
+\[
+                    w\le Q(1+1/r)\le1/(nz).
+\]
+
+For \(0<\beta\le1\) take \(\theta=\tfrac12\arccos(1-\beta)\).
+The sum of the two projectors has eigenvalues \(\beta,2-\beta\).
+Choose \(z=\max(1-\beta,1/\sqrt n)\). When \(z=1-\beta\) the
+intermediate energy vanishes. Otherwise \(\beta\ge1/2\) and
+\(|\theta-\phi|\le z\) by the derivative on \([0,1/2]\), so the
+cost is at most \(z/n=n^{-3/2}\). In both cases
+\(Q/n\le\beta/(2n^2z)\) since \(1-z\le\beta\).
+This proves the first entry as \(m/128\le n\le m/64\).
+
+For \(1\le\beta\le2\) take \(\theta=\pi/4\) and replace each
+projector \(P\) by \(P+(\beta-1)(I-P)\). These layers commute
+and sum to \(\beta I\). Take
+\(z=\min(1/2,\max(1/\sqrt n,\sqrt{\beta-1}))\).
+Then \(|\theta-\phi|\le z\) and the cost during trips is at most
+\((\beta-1+z^2)/(nz)\le5z/n\).
+Preparation costs at most \(1/(4n^2z)\), proving the second row.
+
+For commuting data and \(0<\beta\le1\) take \(\beta P_{\pi/4}^\pm\).
+If \(\beta n\ge4\), choose \(z=1/\sqrt{\beta n}\).
+The two costs are at most \(\beta z/n\) and \(1/(4n^2z)\).
+If \(\beta n<4\), use~\eqref{eq:scalar}, since \(\beta m<512\).
+This proves the remaining entry.
+\end{proof}
+
+\subsection{When the scalar choice is optimal}
+
+\begin{proposition}\label{prop:short}
+For exact product endpoints as in the definition of \(F\),
+\[
+ F_{\rm c}\ge\frac{\beta}{2(m-1)(1+\sqrt{\beta(m-2)/2})^2},
+ \qquad F\ge\frac{\beta-1}{m-1}.
+\]
+In particular~\eqref{eq:scalar} gives the leading constant for
+\(F_{\rm c}\) as \(\beta m\to0\), and for both classes as
+\(\beta\to2\). For \(2\le m\le6\) at every allowed \(\beta\),
+\[
+                          F=F_{\rm c}=\frac{\beta}{2(m-1)} .
+\]
+\end{proposition}
+\begin{proof}
+For commuting data form \(K'\) using the normalized layers \(A',B'\)
+of the lower bound. Then \(K\ge\beta K'\), and both the \(U\)
+and \(V\) compressions of \(K'\) act as \(\Pi/2\) on \(X\).
+Thus the argument of Theorem~\ref{thm:soundness} gives
+\[
+ \sqrt{p_i}\le\sqrt{2(E-g_i)/\beta}+\sqrt{q_i}.
+\]
+Since \(2/\beta\ge1\) and \(q_i\le(m-2)E\) for \(i<m\),
+\(p_i+g_i\le E(\sqrt{2/\beta}+\sqrt{m-2})^2\).
+Sum by~\eqref{eq:extra}. For \(\beta\ge1\), \(H\ge(\beta-1)\Pi_X\),
+where \(\Pi_X\) projects onto intermediate \(X\) strings.
+Traversal on \(X\) gives the second inequality.
+
+\paragraph{Short circuits.}
+At a cut use either the prefix from the initial state or the
+inverse suffix from the final state. Join the qubits acted on by
+each two-qubit gate in this segment. Since the endpoint is a
+product, so is the state across the connected components.
+
+Suppose the \(Y\) bits are split across components. Project onto a
+fixed intermediate \(X\) string. The state remains a product across
+components. Write \(p,q,g\) for the resulting unnormalized masses
+in \(U,V,G\). Split the components into two groups each containing
+\(Y\) bits. The two outcomes with all zeros on one group and all
+ones on the other have probabilities with product \(pq\).
+Hence \(g\ge2\sqrt{pq}\). Since \(\norm{A-B}\le2-\beta\) by
+\(2A-(A+B)\le(2-\beta)I\) and its reverse, the energy contribution
+is at least
+\[
+             \tfrac\beta2(p+q)-(2-\beta)\sqrt{pq}+g
+                       \ge\tfrac\beta2(p+q+g).
+\]
+Summing bounds the energy below by \(\beta/2\) times the
+intermediate \(X\) probability. The same bound holds if \(Y\)
+is connected in a segment of at most two gates, since then \(X\)
+stays at its endpoint. These cases cover all cuts through \(m=5\).
+Traversal on \(X\) now gives the scalar optimum.
+
+For \(m=6\) only the middle cut remains. Suppose both halves
+connect the three \(Y\) bits. Each then touches at most two \(X\)
+bits, so the middle state has a fixed zero and a fixed one in \(X\).
+Together the halves touch every \(X\) bit. One half therefore
+touches two. Connecting three \(Y\) bits and touching two \(X\)
+bits with just three gates requires two gates solely on \(Y\)
+and a separate gate on the two \(X\) bits.
+
+Thus \(Y\) is independent of the data and has probability \(q\le E\)
+on \(111\) by two-step traversal from the appropriate endpoint.
+Let \(g\) be its intermediate probability. The squared overlaps
+with the two flags sum to \(1-g\) and differ by at most \(2\sqrt q\).
+The expectations of \(A,B\) on the data lie in \([0,1]\) and sum
+to at least \(\beta\). Their weighted sum is minimized by assigning
+as much of \(\beta\) as possible to the smaller overlap. Including
+the cost \(g\) gives
+\[
+                E\ge\beta/2-\min(\beta,2-\beta)\sqrt E .
+\]
+If \(E\le\beta/10\) then
+\(\min(\beta,2-\beta)\sqrt E\le\beta/\sqrt{10}\), yielding
+\(E\ge\beta(1/2-1/\sqrt{10})>\beta/10\), a contradiction.
+This last cut cannot improve on the scalar example.
+\end{proof}
+
+For every fixed \(0<\beta\le1\), the long circuits eventually beat
+the scalar choice in the unrestricted class. Determining the first
+length at which this happens would locate the onset of a benefit
+from the second register.

@@ -1,0 +1,84 @@
+\section{Imperfect separation}\label{sec:defects}
+
+Suppose a gate may transfer some amplitude directly. Keep \(S,T\)
+orthogonal and assume
+\[
+                 \norm{P_TU_iP_S}\le\sin\delta_i,\qquad
+                 0\le\delta_i\le\pi/2 .
+\]
+We optimize over spaces and unitaries subject to these bounds alone.
+The constructions below need no tensor structure. They attain both
+optima even if \(\norm{P_SU_iP_T}\le\sin\delta_i\) is required too.
+
+\begin{theorem}[Peak and cumulative cost]\label{thm:defects}
+Set \(f_d(x)=\sin^2(\min\{\pi/2,\arcsin\sqrt x+d\})\).
+Under the caps \(r_i\le\rho_i\) with \(0\le\rho_i\le1\)
+for \(1\le i<m\), the largest final target probability is \(y_m\),
+where
+\[
+ y_1=f_{\delta_1}(0),\qquad
+ y_i=f_{\delta_i}(\min\{1,y_{i-1}+\rho_{i-1}\})\quad(2\le i\le m).
+\]
+For \(m\ge2\) and \(0\le\tau\le1\), put \(\alpha=\arcsin\sqrt\tau\).
+Without caps, the minimum of \(\sum_{i=1}^{m-1}r_i\) subject to
+\(t_m\ge\tau\) is zero if \(\sum_i\delta_i\ge\alpha\).
+Otherwise put \(a=\delta_1,\ b=\alpha-\delta_m\) and
+\(d=\sum_{i=2}^{m-1}\delta_i\). The minimum is
+\begin{equation}\label{eq:cumulative}
+ \sin^2 b-\sin^2 a-
+ \max_{a\le u\le b-d}\{\sin^2(u+d)-\sin^2u\}.
+\end{equation}
+The maximizer can be taken to be \(\pi/4-d/2\) clipped to
+\([a,b-d]\).
+\end{theorem}
+\begin{proof}
+Pull a unit target vector back through gate \(i\). Its source
+component has norm \(\sin d'\) for some \(0\le d'\le\delta_i\).
+On a unit input with nonsource probability \(x\) the overlap
+has modulus at most
+\(\sin d'\sqrt{1-x}+\cos d'\sqrt x\).
+Maximizing and squaring gives \(f_{\delta_i}(x)\).
+Monotonicity proves the recursion as an upper bound.
+
+Take source and target lines and two orthogonal outside lines.
+In one gate first rotate the incoming outside amplitude entirely
+into the target, then rotate source towards target by the allowed
+angle, stopping at the target if reached. Finally split residual
+source probability up to the cap into the other outside line.
+Alternate the two lines and omit the first and last unused rotations.
+This attains the recursion. If the three angles are \(a',d',b'\),
+the forward entry has modulus \(\sin d'\), and the reverse entry
+has modulus \(|\cos a'\sin d'\cos b'|\), since the incoming outside
+line misses the final rotation. With only the forward condition
+one outside line suffices.
+
+For cumulative cost the direct rotations alone suffice when their
+sum reaches \(\alpha\). Otherwise replay the actual intermediate
+probabilities of any feasible circuit as caps in the recursion.
+Starting at angle \(a\), add each cap to the probability and
+then advance by the next gate angle. Stop at \(b\) before the last
+gate, truncating any excess. The recursion ensures we can reach
+\(b\). The interior gate angles cover disjoint intervals in
+\([a,b]\) of total length at most \(d\). Their total probability
+gain is the integral of \(\sin(2\theta)\) over these intervals.
+Since this function decreases with distance from \(\pi/4\), the
+best interval of length \(d\) in \([a,b]\) collects at least that
+much. The remaining increase has to be paid for by caps, proving
+the lower bound in~\eqref{eq:cumulative}.
+
+Conversely, jump from \(a\) to the maximizing \(u\) in probability,
+use all interior angles consecutively, then jump from \(u+d\) to
+\(b\). Each jump is realized by the preceding gate's final split
+and the next gate's initial rotation. For \(m=2\) combine the jumps.
+This attains~\eqref{eq:cumulative}, with outside cost only at the
+first and penultimate outputs.
+\end{proof}
+
+Four dimensions can be necessary with both defects bounded. Take
+\(m=3\), zero defects, cap \(1/2\) and exact transfer. In three
+dimensions all three spaces would be lines. Equality forces the
+two intermediate probability triples in source, target and outside
+order to be \((1/2,0,1/2)\) and \((0,1/2,1/2)\).
+Gate two sends the outside line to the target and the source line
+outside. Unitarity would then send the target to the source,
+violating the reverse bound.

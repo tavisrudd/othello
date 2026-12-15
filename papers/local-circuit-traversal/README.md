@@ -4,13 +4,19 @@ Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
 
-How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in $m$ gates the peak is therefore at least $1/(m-1)$. Three-qubit gates attain this bound on four qubits for every $m\ge2$. Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order $\beta^2/m^6$ to order $\beta/m^2$, where $\beta$ is the lower bound on the input energy.
+How little probability can a local circuit leave outside two orthogonal subspaces while transferring a state between them? When each gate has zero matrix elements from source to target, we prove that the sum of the intermediate outside probabilities is at least the final target probability. Two-qubit gates on three qubits attain the optimal peak $1/(m-1)$ for exact transfer in every length $m\ge2$. We also determine the sharp order of the peak energy guaranteed by the commuting Hamiltonian construction of Gosset, Mehta and Vidick. For a fixed lower bound on the sum of the two input layers, the order changes from $m^{-2}$ below one to $m^{-3/2}$ at one and $m^{-1}$ above one. The inverse-square regime requires input layers that do not commute. A signed probability tracks the transfer even when the two layers interfere.
 
 ## Reading the proof
 
 - [The one-step bound](main.tex) bounds the net increase in target probability at each gate. Adding these gains gives the traversal bound.
-- [Matching circuits](main.tex) show how to keep the outside probability constant during a transfer on four qubits and how to transfer between two three-bit strings with two-qubit gates.
+- [Matching circuits](circuits.tex) attain the bound for two-qubit gates on three qubits. Prescribing a final superposition can instead force a strict gap.
+- [Imperfect separation](defects.tex) gives the exact peak recursion and cumulative cost when small direct transitions are allowed.
 - [The commuting Hamiltonian](commuting.tex) uses the same estimate on two registers to control interference in a ground state connectivity problem.
+- [The sharp energy scales](transition.tex) follow from a signed probability and an eight-qubit circuit attaining the bounds up to absolute factors.
+
+## Why commutation matters
+
+Two input layers can fail to commute even when adding two registers makes all the Hamiltonian terms commute. Below the threshold one, that freedom lets the circuit move probability by alternating two transfers with unequal weights. If the original layers commute as well, the sharp order for each fixed positive threshold below one is $m^{-3/2}$. These are energy bounds for the same construction, with no change to the complexity reduction.
 
 ## Related work
 

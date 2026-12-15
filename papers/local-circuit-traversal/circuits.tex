@@ -1,0 +1,150 @@
+\begin{proposition}[Three-qubit transfer]\label{prop:three}
+For \(m\ge2\) and \(0<\tau\le1\), two-qubit gates on three qubits
+can take \(s=\ket{000}\) to a state with probability \(\tau\) on
+\(t=\ket{111}\), with outside probability \(p=\tau/(m-1)\)
+at every intermediate output. For \(\tau=1\) this is exact transfer.
+For \(0<\tau<1\) the prescribed output
+\(\sqrt{1-\tau}\,s+\sqrt\tau\,t\) admits this peak if and only if
+\begin{equation}\label{eq:superposition}
+                        2(m-2)\tau\le m-1 .
+\end{equation}
+The constructions alternate between the pairs \(2,3\) and \(1,3\).
+The necessity holds for any choice of pairs on the three qubits.
+\end{proposition}
+
+In particular the least gate count for exact transfer with peak at
+most \(\Delta\in(0,1)\) is \(1+\lceil1/\Delta\rceil\), by
+Theorem~\ref{thm:traversal}. Gharibian and Sikora
+\cite[Theorem~8.1]{GS} give an \(O(\Delta^{-2})\) construction
+for \(0<\Delta<1/2\).
+
+\begin{proof}
+Let gate \(i\) leave bit \(b_i\) alone, alternating between bits
+one and two. Write \(z_i\) for the state with bit \(b_i\) zero,
+bit \(b_{i+1}\) one and third bit
+\(e_i=\sqrt{\ell_i}\ket0+\sqrt{1-\ell_i}\ket1\).
+For \(1\le i<m\) prescribe
+\begin{equation}\label{eq:three-states}
+             \psi_i=\sqrt{1-ip}\,s+\sqrt p\,z_i+\sqrt{(i-1)p}\,t.
+\end{equation}
+The first gate can prepare \(\psi_1\) since \(b_1\) stays zero.
+At an interior gate \(2\le i<m\) put \(a=(i-1)p\). The two
+branches of \(b_i\) keep their probabilities \(1-a,a\).
+On the acted-on pair their normalized vectors must change as follows.
+\[
+\begin{array}{c|c|c}
+ b_i&\text{input}&\text{output}\\ \hline
+ 0 & \ket{00} &
+ (\sqrt{1-ip}\ket{00}+\sqrt p\ket1 e_i)/\sqrt{1-a}\\[2pt]
+ 1 &(\sqrt p\ket0 e_{i-1}+\sqrt{(i-2)p}\ket{11})/\sqrt a &
+ \ket{11}
+\end{array}
+\]
+A common unitary exists precisely when the two pairs have equal
+Gram matrices, since the isometry between their spans extends to
+the whole space. The overlaps are nonnegative, so it suffices that
+\begin{equation}\label{eq:gram}
+              p\ell_{i-1}/a=p(1-\ell_i)/(1-a).
+\end{equation}
+Choosing \(\ell_i=ip/(1+p)\) makes both sides \(p/(1+p)\).
+For \(\tau=1\) the last gate has only the bit-one branch, which
+it sends to \(\ket{11}\). Otherwise send that branch to \(\ket{11}\)
+and the bit-zero branch to any unit vector with the required
+overlap \(\sqrt{p/(1+p)}\) with \(\ket{11}\). Since \(b_m\) is
+zero on the latter branch, the final target probability is \(\tau\).
+
+For a prescribed strict superposition the two final output branches
+must instead be orthogonal on the acted-on pair. Set
+\(\ell_{m-1}=0\) and solve backwards
+\[
+          \ell_{i-1}=\frac{(i-1)p}{1-(i-1)p}(1-\ell_i).
+\]
+Under~\eqref{eq:superposition} every multiplier is at most one.
+Equation~\eqref{eq:gram} holds, and the last gate can map the
+orthogonal inputs to \(\ket{00},\ket{11}\).
+
+Conversely, a peak of \(p\) forces equality in every traversal
+increment and \(r_i=p\) for \(1\le i<m\). At each gate the actual
+input component orthogonal to \(s\) must map wholly into the target
+line, by equality in the projection bound. Choose any untouched bit
+at each gate. The outside part after gate \(i\) has bit \(b_i\)
+zero since it comes from \(s\), and bit \(b_{i+1}\) one since it
+will enter \(t\). Thus these bits differ. Let \(\ell_i\) be the
+fraction of this outside probability on weight-one strings.
+At gate \(i\) only the incoming weight-one part can overlap
+\(\ket{00}\) on the acted-on pair, and only the outgoing weight-two
+part can overlap \(\ket{11}\). Taking squared overlaps gives
+\eqref{eq:gram} even with phases and changing pairs.
+The last gate forces \(\ell_{m-1}=0\), since both final branches
+are present and orthogonal on the pair. For \(m\ge3\) the condition
+\(\ell_{m-2}\le1\) now gives~\eqref{eq:superposition}.
+For \(m=2\) the recursion is empty and the condition automatic.
+\end{proof}
+
+\subsection{How far a prescribed state can miss equality}
+The loss for a strict superposition above the threshold is smaller
+by one power of \(m\) than the traversal cost itself. The obstruction
+is a coherence of the untouched qubit, visible at the last two cuts.
+
+\begin{proposition}\label{prop:gap}
+For the prescribed superposition of Proposition~\ref{prop:three},
+fix \(1/2<\tau<1\) and put \(\epsilon=1-\tau\).
+The minimum peak \(\rho\) over two-qubit gates on these three
+qubits satisfies, for \(m\ge4\),
+\[
+ \rho\le\frac{\tau}{m-1-\tau},\qquad
+ (m-1)\rho-\tau\ge
+ \frac{\epsilon\rho}{49}
+ \left(\sqrt{\tau-\rho}-\sqrt{\epsilon+\rho}\right)_+^2 ,
+\]
+where \(u_+=\max(u,0)\).
+Thus \(\rho-\tau/(m-1)=\Theta_\tau(m^{-2})\) as \(m\to\infty\).
+\end{proposition}
+\begin{proof}
+For the upper bound put \(p=\tau/(m-1-\tau)\) and use
+\eqref{eq:three-states} through \(i=m-2\) with
+\(\ell_i=ip/(1+p)\). At the next gate send the outside probability
+into \(t\) and split off only
+\(q=p(1-(m-2)p)/(1+p)\) into \(z_{m-1}\) with \(\ell_{m-1}=0\).
+The output squared overlap is \(q/(1-(m-2)p)=p/(1+p)\),
+so the gate exists. The last gate gives \((m-2)p+q=\tau\).
+
+A minimizing circuit exists by compactness for each of finitely many
+support patterns and the upper construction. Let \(x_i\) be the
+probability that the bit untouched by gate \(i\) is one, on either
+side of the gate. Then \(x_1=0,x_m=\tau\). Each increment
+\(x_{i+1}-x_i\) is at most \(\rho\), since only outside strings
+contribute. The deficits sum to \(D=(m-1)\rho-\tau\). Assume
+\(D<\epsilon\rho/2\), since otherwise the lower bound holds.
+Every increment is positive, so consecutive untouched bits differ.
+
+At cut \(i\), group amplitudes by the bits \(b_i,b_{i+1}\)
+into vectors \(v_{00}=(A,a), f=v_{01}, g=v_{10}, v_{11}=(b,B)\)
+on the third available bit. The outside mass minus the increment
+is \(|a|^2+|b|^2+2\norm g^2\le D\), and
+\(\rho-D\le\norm f^2\le\rho\).
+At the final cut \(i=m-1\), the reduced state of bit \(b_m\)
+is diagonal because the last gate leaves it unchanged. Thus
+\[
+        |A|\,|f_0|\le |a|\,|f_1|+\norm g\,\norm{v_{11}}\le2\sqrt D .
+\]
+Here \(|A|^2\ge\epsilon-D\ge\epsilon/2\) from the zero branch of
+\(b_m\). Hence \(|f_0|\le3\sqrt{D/\epsilon}\) and
+\(|f_1|\ge\sqrt\rho-\sqrt D-3\sqrt{D/\epsilon}\).
+Also \(|B|^2\ge\tau-\rho\) by the outside cap.
+The modulus \(H\) of the off-diagonal entry for bit \(b_{m-1}\)
+therefore satisfies
+\[
+ H\ge |B|\,|f_1|-|b|\,|f_0|-\norm{v_{00}}\norm g
+   \ge \sqrt{\tau-\rho}\sqrt\rho-6\sqrt{D/\epsilon}.
+\]
+At the preceding cut the same \(H\), using that cut's vectors,
+is at most
+\[
+       \norm{v_{00}}\norm f+\norm g\,\norm{v_{11}}
+            \le\sqrt{\epsilon+\rho}\sqrt\rho+\sqrt D,
+\]
+since \(x_{m-1}\ge\tau-\rho\). Comparing gives the lower bound.
+The positive part tends to \(\sqrt\tau-\sqrt\epsilon>0\), proving
+the asserted order.
+\end{proof}

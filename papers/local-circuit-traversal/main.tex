@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How little probability can a local circuit leave outside two subspaces while transferring a state from one to the other? Suppose the subspaces are orthogonal and each gate has zero matrix elements from the source to the target. We prove that the sum of the intermediate outside probabilities is at least the final probability in the target. For exact transfer in \(m\) gates the peak is therefore at least \(1/(m-1)\). Three-qubit gates attain this bound on four qubits for every \(m\ge2\). Two-qubit gates attain the same order on the three-qubit example of Gharibian and Sikora. The proof bounds the increase in target probability at each gate by the outside probability immediately before it. Applied to the commuting Hamiltonian of Gosset, Mehta and Vidick, it improves the soundness bound from order \(\beta^2/m^6\) to order \(\beta/m^2\), where \(\beta\) is the lower bound on the input energy.
+How little probability can a local circuit leave outside two orthogonal subspaces while transferring a state between them? When each gate has zero matrix elements from source to target, we prove that the sum of the intermediate outside probabilities is at least the final target probability. Two-qubit gates on three qubits attain the optimal peak \(1/(m-1)\) for exact transfer in every length \(m\ge2\). We also determine the sharp order of the peak energy guaranteed by the commuting Hamiltonian construction of Gosset, Mehta and Vidick. For a fixed lower bound on the sum of the two input layers, the order changes from \(m^{-2}\) below one to \(m^{-3/2}\) at one and \(m^{-1}\) above one. The inverse-square regime requires input layers that do not commute. A signed probability tracks the transfer even when the two layers interfere.
 \end{abstract}
 
 \section{Probability transferred by a gate}
@@ -45,7 +45,8 @@ Suppose \(P_T U_i P_S=0\) for every gate. Then
 \]
 For \(m\ge2\), some intermediate state has outside probability
 at least \(t_m/(m-1)\). The constant is sharp for every \(m\ge2\),
-even for exact transfer by gates on at most three qubits.
+even for exact transfer from \(\ket{000}\) to \(\ket{111}\) by
+two-qubit gates on a path of three qubits.
 \end{theorem}
 
 \begin{proof}
@@ -56,13 +57,27 @@ Hence
        t_i-t_{i-1}\le r_{i-1}.
 \]
 Sum over the gates and use \(t_0=r_0=0\). The construction proving
-sharpness is in Proposition~\ref{prop:sharp}.
+sharpness is in Proposition~\ref{prop:three}.
 \end{proof}
 
 The estimate counts a gain in probability. Amplitudes from \(T\)
 and from the outside space can add in \(T\), but their combined
 squared norm before projection is exactly \(t_{i-1}+r_{i-1}\).
 This is why no square root of \(r_{i-1}\) is needed.
+
+The bound requires each step to use the whole available outside
+probability if the peak is to be minimal. We enforce that condition
+by prescribing all intermediate states. The two branches of the
+untouched qubit must undergo the same gate on the other pair.
+Matching their inner products is enough.
+
+A second application concerns the minimum peak energy in a
+commuting Hamiltonian construction. Here the transfer can borrow
+amplitude from an auxiliary register. A bound on this amplitude
+alone misses a change in the optimal power of the circuit length.
+Theorem~\ref{thm:transition} determines the scale uniformly in the
+input energy threshold. Its proof tracks the difference of two
+probabilities distinguished by the auxiliary register.
 
 \paragraph{Relation to traversal lemmas.}
 On a tensor product, two subspaces are \(k\)-orthogonal if
@@ -81,6 +96,8 @@ Section~\ref{sec:attain} gives matching constructions. The upper bounds
 there concern particular transfers. The general problem of following
 a prescribed state path by local gates is different
 \cite[Theorem~1.8 and Section~5.3]{GR}.
+Section~\ref{sec:defects} allows a prescribed direct transition
+amplitude at each gate, without a fixed tensor geometry.
 Section~\ref{sec:commuting} applies the one-step estimate to the
 two pairs of subspaces in the commuting construction of Gosset,
 Mehta and Vidick \cite[Lemma~9 and Theorem~10]{GMV}.
@@ -115,6 +132,12 @@ complement within the code. A product of \(j\) gates on at most
 Here \(r_i\) is exactly the probability of leaving the code.
 
 \section{Matching local circuits}\label{sec:attain}
+
+\input{circuits}
+
+\subsection{A construction with basis strings}
+One extra qubit and three-qubit gates permit a simpler choice of
+the intermediate direction, always a single basis string.
 
 \begin{proposition}\label{prop:sharp}
 For every \(m\ge2\) there is a circuit of \(m\) gates on at most three qubits each
@@ -151,66 +174,9 @@ amplitude to \(t\), using only the second plane in the appropriate
 order. The endpoint lines are three-orthogonal.
 \end{proof}
 
-\begin{proposition}\label{prop:three}
-For every integer \(N\ge1\), a circuit of \(4N\) two-qubit gates
-takes \(\ket{000}\) to \(\ket{111}\) with outside probability at
-most \(1/N\) throughout the sequence of gate outputs.
-\end{proposition}
-\begin{proof}
-First construct \(\lceil N/2\rceil\) rounds. At the start of round
-\(j+1\), with \(0\le j<\lceil N/2\rceil\), the state is
-\[
-       \sqrt{1-j/N}\ket{000}+\sqrt{j/N}\ket{111}.
-\]
-Let \(R(\alpha)\) on qubits one and two be the real rotation in
-the ordered plane \(\ket{00},\ket{11}\) sending the first vector
-to \(\cos\alpha\ket{00}+\sin\alpha\ket{11}\), fixing the other two
-basis vectors. Choose \(0<\theta\le\pi/2\) by
-\(\sin^2\theta=1/(N-j)\). Apply in order
-\[
-             R(\theta/2),\qquad {\rm CZ}_{13},\qquad R(\theta/2).
-\]
-For last bit zero the rotations add. For last bit one the middle
-gate acts on the plane as \(Z=\operatorname{diag}(1,-1)\), and
-\(R(\theta/2) Z R(\theta/2)=Z\). The resulting state is
-\[
-     \sqrt{1-(j+1)/N}\ket{000}
-       +N^{-1/2}\ket{110}-\sqrt{j/N}\ket{111}.
-\]
-The fourth gate rotates the last qubit conditional on the first
-being one. Choose it to send the last two terms to
-\(\sqrt{(j+1)/N}\ket{111}\). It fixes \(\ket{000}\).
-
-After the first and second gates the outside probability, including
-the contribution from \(\ket{001}\), is
-\[
- \sin^2(\theta/2)=\frac{\sin^2\theta}{2(1+\cos\theta)}
-          \le\frac{1}{2(N-j)}\le\frac1N .
-\]
-Here \(N-j\ge N/2\). After the third gate it is \(1/N\)
-and after the fourth it vanishes.
-
-Start a second circuit at \(\ket{111}\). Use the first
-\(\lfloor N/2\rfloor\) rounds, conjugating each gate by \(X^{\otimes3}\).
-This preserves two-qubit support and exchanges the endpoint strings.
-The two circuits meet at
-\[
- \sqrt{\lfloor N/2\rfloor/N}\ket{000}+
- \sqrt{\lceil N/2\rceil/N}\ket{111}.
-\]
-Append the inverse of the second circuit to the first. This retraces
-its gate outputs with the same outside probabilities and gives \(4N\)
-gates in all. For \(N=1\) the second circuit is empty.
-\end{proof}
-
-Consequently for \(0<\Delta<1\) the least number of two-qubit gates
-in this transfer with peak outside probability at most \(\Delta\)
-lies between \(1+\lceil 1/\Delta\rceil\) and \(4\lceil1/\Delta\rceil\).
-The lower bound uses Theorem~\ref{thm:traversal}. The construction
-in \cite[Theorem~8.1]{GS} gives \(O(\Delta^{-2})\) gates for the same
-transfer.
-
+\input{defects}
 \input{commuting}
+\input{transition}
 \input{disclosure}
 \input{references}
 \end{document}
