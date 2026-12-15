@@ -96,10 +96,10 @@ Indeed consecutive odd q give \(M=\sec(\pi/(2q))\) with gap \(O(q^{-3})=O(s^{3/2
 
 For even \(q\ge4\) let \(K^{[q]}(M)\) minimize K in the same measure problem restricted to the q-point grid \(j\pi/q\). This is an ordinary linear program with algebraic coefficients, q nonnegative weights, the two integral constraints and just q−1 Fourier inequalities. Let \(\sigma_q=(1+\cos(\pi/q))/2\). Then uniformly for \(1\le M\le\pi/2\),
 \[
- \sigma_q K^{[q]}(M)-2(1-\sigma_q)M
+ \sigma_q K^{[q]}(M)-2(1-\sigma_q)
  \ \le\ K_*(M)\ \le\ K^{[q]}(M).
 \]
-The width is at most \((2+\pi)\pi^2/(4q^2)\). Doubling q gives nested upper bounds. In particular no guessed truncation of the higher frequencies is required.
+The width is at most \(\pi^2/q^2\). Doubling q gives nested upper bounds. In particular no guessed truncation of the higher frequencies is required.
 
 To prove the lower certificate, first round a unit mass at y to grid points z with probabilities
 \[
@@ -110,13 +110,18 @@ By discrete orthogonality the probabilities sum to one. The Fourier expansion of
 \[
  \mathbb E(e^{2ikz}\mid y)=\sum_{\ell\equiv k\bmod q}d_\ell e^{2i\ell y}.
 \]
-The coefficient sum for any residue is at most one by evaluating at y=0. For a nonzero residue this need *not* be one. This is harmless because \(K\ge m\) by averaging the Fourier deficits. The new cosine integral is at least \(m-K\), preserving every deficit bound. Rounding preserves evenness. At frequency one there is no alias, so the triangle inequality gives
+The coefficient sum for any residue is at most one by evaluating at y=0. For a nonzero residue this need *not* be one. This is harmless because \(K\ge m\) since the first-order theorem gives \(K\ge\pi/2\ge M\ge m\). The new cosine integral is at least \(m-K\), preserving every deficit bound. Rounding preserves evenness. At frequency one there is no alias, so the triangle inequality gives
 \[
  \mathbb E(|\sin z|\mid y)\ge |1-d_1e^{2iy}|/2\ge \sigma_q|\sin y|.
 \]
 The second inequality follows by squaring, leaving \((1-d_1)^2\cos^2 y\) before division by four.
 
-Round an optimizer with budget \(\sigma_q M\) when this is at least one. After dividing by the new sine integral, its budgets are at most \(M,K_*(\sigma_q M)/\sigma_q\). Convexity and \(K_*(M)\ge2/M\) with equality at one bound every descending slope in magnitude by two. This proves the claimed estimate. If \(\sigma_q M<1\), use \(K^{[q]}(M)\le2\) from the grid point \(\pi/2\) and \(K_*(M)\ge2-2(M-1)\), giving the same estimate. The width follows from \(1-\sigma_q\le\pi^2/(4q^2)\).
+Round an optimizer with budget \(\sigma_q M\) when this is at least one. After dividing by the new sine integral, its budgets are at most \(M,K_*(\sigma_q M)/\sigma_q\). For M>1 convex interpolation with the point (1,2) gives
+\[
+ K_*(\sigma_q M)-K_*(M)
+ \le (1-\sigma_q)M(2-K_*(M))/(M-1)\le 2(1-\sigma_q)
+\]
+by the product bound. If \(\sigma_q M<1\), use \(K^{[q]}(M)\le2\) from the grid point \(\pi/2\) and \(K_*(M)\ge2/M>2\sigma_q\), giving the same estimate. The width follows from \(1-\sigma_q\le\pi^2/(4q^2)\).
 
 * Mystery ledger
 :PROPERTIES:

@@ -50,3 +50,4 @@ Private work inside this card only. No manuscript edits. Resolve risky claims by
 Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
 
 Directed audit and proofs are in [[file:report.org][the 2026-12-14 report]].
+[[file:second.org][Independent check and removal of the distance hypothesis at high cost]].
