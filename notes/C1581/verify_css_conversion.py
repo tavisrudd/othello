@@ -555,7 +555,7 @@ def verify_witness_algebraic(
 
 
 # ---------------------------------------------------------------------------
-# Exact complex matrix quantum verification (small n, p)
+# Numerical complex matrix quantum verification (small n, p)
 # ---------------------------------------------------------------------------
 
 def mat_mul(A: List[List[complex]], B: List[List[complex]]) -> List[List[complex]]:
@@ -731,7 +731,7 @@ def max_diff(A: List[List[complex]], B: List[List[complex]]) -> float:
 # ---------------------------------------------------------------------------
 
 def test_quantum_cases() -> None:
-    print("[1] Exact complex projector tests (non-Clifford LU, tilted F != 0, 1D blocks, characters)...")
+    print("[1] Numerical complex projector tests (non-Clifford LU, tilted F != 0, 1D blocks, characters)...")
 
     # Case 1a: Binary GHZ3 with non-Clifford diagonal phase gate T on site 0, T^dag on site 1
     # (fixes |000>+|111>, non-Clifford LU!).
@@ -746,7 +746,7 @@ def test_quantum_cases() -> None:
     P_img = mat_mul(U_nc, mat_mul(P, mat_dag(U_nc)))
     assert max_diff(P_img, P) < 1e-12
 
-    # Case 1b: Odd prime p=3, NON-PURE [[3, 1]]_3 self-orthogonal CSS code D = E = span(1,1,1)
+    # Case 1b: Odd prime p=3, pure distance-two [[3, 1]]_3 self-orthogonal CSS code D = E = span(1,1,1)
     # acted on by TILTED Clifford M = [[1, 1], [1, 2]] in SL_2(F_3) on all 3 sites!
     # All four entries of M are nonzero (F = {0,1,2}!).
     p, n = 3, 3
@@ -839,7 +839,7 @@ def test_quantum_cases() -> None:
     wit_bad, _ = recognize_css_lu_prime(n, p, D, E, [0], [0], [[1, 0, 0]], [], [0], [])
     assert wit_bad is None
 
-    print("    PASSED all exact complex projector cases (err < 1e-11).")
+    print("    PASSED all numerical complex projector cases (err < 1e-11).")
 
 
 def random_css_code(n: int, p: int, rng: random.Random) -> Tuple[List[List[int]], List[List[int]], List[int], List[int]]:

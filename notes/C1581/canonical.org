@@ -1,0 +1,375 @@
+#+title: C1581 · Canonical representatives and the ambiguity of CSS conversion
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d376c071636
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+The fixed-label construction passes independent proof review. The same two
+orientations used to decide equivalence produce a canonical representative
+of the entire local-unitary orbit restricted to CSS codes. An orientation
+tie detects exactly the blocks with full two-axis symmetry. This explains
+the exceptional mixing case and counts the possible Clifford witnesses.
+See [[file:priority.org][the private comparison and attribution]] before using these results.
+
+Input consists of independent X and Z checks on n labelled sites over
+\(\mathbf F_p\), with p prime. Their row spaces are D and E with
+\(D\perp E\). Treat labels as columns when applying a local symplectic
+matrix. Work modulo Pauli corrections until the last step. The only
+quantum input to canonization is the [[file:../C1577/css-bridge.org][CSS conversion argument]],
+independently rechecked by Terra. That argument replaces a product
+unitary between CSS projectors by a product of Fourier transforms,
+scalings and Paulis. It need not retain the original logical action.
+Sol checked the normalization separately. All checks here are proofs.
+The earlier script tests pairwise recognition and examples only.
+
+* A canonical code and a transporter
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d3642f2c5f3
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+Take reduced row echelon bases in the fixed site order. In either
+matrix each pivot i joins every nonpivot j with nonzero entry in
+row i. Keep both colours and every parallel edge. A diagonal operator
+preserves a space precisely when its entries agree along each edge of
+that matrix. Indeed, the pivot values force a transformed basis row
+to be its original multiple, even if that multiple is zero. Thus
+the connected components of the union are the finest common blocks.
+Pivot sets are invariant under invertible column scaling by the ranks
+of prefixes. Restriction to the blocks preserves the systematic bases.
+
+For clarity, the criterion applies even before one chooses an
+axis-preserving or exchanging witness. Let
+\(g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\)
+be any local symplectic conversion, with diagonal entries a,b,c,d
+and \(ad-bc=1\) sitewise. All whole-site masks commute with g.
+Pull the projection onto target X back through g. Its diagonal blocks
+are \(ad,-bc\). Hence ad preserves D and, since \(ad=1+bc\), also E.
+It is constant on each common block. Where \(ad\ne0\), the images
+\(aD,dE\) lie in the respective target spaces and have the required
+total dimension, so the target is \((aD,a^{-1}E)\).
+Where \(ad=0\), use \(bc=-1\) to get \((bE,b^{-1}D)\).
+Conversely either choice is symplectically realizable on a block.
+This short Clifford argument and the cited quantum input give the
+same fixed-label criterion.
+
+** Rooted normalization
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d3564203d7a
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+For each order of the pair on a block assign gain \(g_{ij}=A_{ij}\)
+to a first-matrix pivot edge i to j and \(g_{ij}=B_{ij}^{-1}\)
+to a second-matrix edge. Traversing an edge backwards inverts its
+gain. Under reciprocal scaling by \(\lambda\), every gain changes to
+\(g_{ij}\lambda_j/\lambda_i\), since each pivot row is renormalized.
+Choose a rooted spanning tree from the labelled support alone, for
+example breadth first from the least site with neighbours ordered
+by label and parallel edges by matrix index. Never break ties by value.
+
+Set \(t_{\rm root}=1\) and \(t_j=t_i/g_{ij}\) from parent to child.
+Apply t to the first space and its inverse to the second and restore
+unit pivots. All tree gains become one. For scaled input the very same
+tree gives \(t'_i=t_i\lambda_{\rm root}/\lambda_i\) by induction.
+Thus every normalized entry agrees, including chords and unused parallel
+edges. Conversely equality of the normalized matrices exhibits a scaling
+by composing the first normalization with the inverse of the second.
+This also proves idempotence for each ordered normalization.
+
+Encode the site list, ordered ranks and both complete normalized matrices
+using residues 0 through p−1. Choose the lesser of the two orderings
+lexicographically on each block. Swapping interchanges the two candidates,
+since the reciprocal action becomes its inverse. Order blocks by least
+site and put their rows back on the original sites with zero characters.
+An empty space has zero rows. A free singleton has two empty spaces and
+is distinct from a fixed singleton. A tie may be broken either way for
+the transporter. It does not change the output code. Equality of the
+resulting keys is equivalent to labelled LU equivalence, in both directions.
+
+For a witness solve the two character systems to remove eigenvalue
+phases, then use the chosen Fourier exchange followed by the recorded
+scaling. With Fourier kernel \(\omega^{bt}/\sqrt p\), the label exchange
+is \((x,z)\mapsto(-z,x)\). The minus sign does not change a row space.
+Composing the two transporters through the common zero-character
+representative restores the target characters and avoids sign ambiguity.
+
+** Cost and permutations
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d34650b1aeb
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+Two augmented reductions suffice. After this, ordered bases for a swap
+are already available. All graph, normalization and comparison work
+costs \(O(n^2)\) field and indexing operations using dense ordered
+adjacency lists. Two equivalent inputs yield the witness in the same
+\(O(n^3)\) total field budget. Residue comparison and key storage are
+separate from field arithmetic. For N codes, key construction takes
+\(O(Nn^3)\) field operations. Fixed-p radix grouping costs \(O(Nn^2)\)
+symbol operations with padded keys, or use comparison sorting with
+\(O(N n^2\log N)\) symbol comparisons. No bit-complexity optimality claim.
+
+A bounded-component permutation variant follows for free. For a block
+of size m forget its labels, minimize its key over all m! assignments
+to positions 1 through m, and sort the multiset of resulting block keys.
+Any site permutation transports the finest common partition. Conversely
+equal multisets give a matching of blocks, with a permutation and a
+transporter on each matched pair. This gives a complete invariant up
+to permutations and LU in \(O(\sum_K |K|!\,|K|^3)\) field operations
+plus sorting and indexing. It is fixed-parameter tractable in maximum
+common block size. The general permutation problem remains separate.
+
+* The symmetry detected by a tie
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d33c1016e20
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+The next statements concern symplectic labels of single-site Clifford
+products. They apply algebraically over any field, subject to the
+stated field counts, without importing the arbitrary-LU result outside
+prime dimension. On one connected block write
+\[
+ B=\{b:bE\subseteq D\},\qquad C=\{c:cD\subseteq E\}
+\]
+for diagonal multiplier spaces. Write U(b) and L(c) for upper and
+lower unitriangular label maps respectively. These are exactly the
+allowed shears of the respective types. Every \(bc\) preserves both
+spaces, so it is scalar. A nonzero product forces \(E=cD\).
+
+** Tie
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d32120bac6e
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+The two normalized orientations coincide iff \(E=\ell D\) for some
+invertible diagonal \(\ell\). Then the two support graphs agree, so
+each is connected, allowing a singleton. For a label automorphism
+the four multipliers \(a,b\ell,c\ell^{-1},d\) all preserve D and
+hence are scalar. Conversely the whole group is
+\[
+ \left\{\begin{pmatrix}u&v\ell^{-1}\\w\ell&z\end{pmatrix}
+       :uz-vw=1,\quad u,v,w,z\in\mathbf F_p\right\}.
+\]
+It is a conjugate of \({\rm SL}_2(\mathbf F_p)\), of order
+\(p(p^2-1)\). There are \(2(p-1)\) axis-preserving or exchanging
+elements and \((p-1)^2(p-2)\) with all four entries nonzero. For
+the latter choose nonzero u,v and \(s=uz\notin\{0,1\}\), which
+determine w,z. The earlier count p−2 counted s alone.
+
+** No tie
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d319ab009f8
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+All products \(bc\) vanish. Indeed the unions of supports of B and C
+are disjoint, since any common site would give a nonzero product.
+Thus ad=1 for every automorphism. Since a preserves D and its inverse
+preserves E, a preserves both and is scalar. The entire group is
+\[
+ \left\{\begin{pmatrix}u&b\\c&u^{-1}\end{pmatrix}:
+ u\in\mathbf F_p^\times,\ b\in B,\ c\in C\right\}.
+\]
+Conversely these matrices preserve both checks together and have
+determinant one. The shears commute here and form a normal vector
+subgroup. The order is \((p-1)p^{\dim B+\dim C}\). The multiplier
+spaces can be recovered from linear equations, for example B is
+orthogonal to the span of componentwise products of E with \(D^\perp\).
+The cubic canonization bound does not charge for finding bases of B,C.
+
+** Counts and action
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d30a0095c0d
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+For equivalent endpoints, composing with one conversion bijects the
+stabilizer of the source with all conversions. Multiply the above
+orders over blocks. For Fourier/scaling label maps alone the answer
+is \((p-1)^r2^t\) for r blocks and t ties. Each label map admits
+\(p^{2n-\dim D-\dim E}\) physical Clifford lifts up to global phase
+with the required signs. Indeed the Pauli pairing maps onto the dual
+of the target stabilizer label space, and this is its kernel size.
+Different lifts can have different logical actions.
+
+On a tied block the map \(\ell\) identifies \(E^\perp/D\) with
+\(D^\perp/E\). In these coordinates the same scalar two-by-two
+matrix acts on every logical direction. For one encoded qudit this
+is the full logical symplectic group. On an untied block encoding
+one qudit, the two induced off-diagonal maps between one-dimensional
+quotients still have all mutual products zero. At least one entire
+direction therefore vanishes. The image preserves a line and cannot
+be the full group, including at p=2. Pauli representatives realize
+all logical Pauli translations. Thus for a CSS code encoding one
+qudit, full logical Clifford control by physical one-site Cliffords
+is equivalent to a tie on its unique logical block. A free singleton
+is included. The tie flag comes with the cubic key, so this test
+needs no separate enumeration of logical gates. No assertion about
+physical non-Cliffords follows.
+
+* Width one over a field · comparison with Albert
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d2fe7be9cca
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+** Unique factorization
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d2e3a34b22a
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+Write \(g=M L(x) U(y)\), with the shears acting first on the source.
+On each block, use the following two rules. Ratios are coordinatewise.
+\[
+\begin{array}{c|c|cc|c}
+ &M&x&y&\text{normalization}\\\hline
+ ad\ne0&\operatorname{diag}(a,a^{-1})&ac&b/a&1+xy\ne0\\
+ ad=0&\left(\begin{smallmatrix}0&b\\-b^{-1}&0\end{smallmatrix}\right)&a/b&-bd&xy=0
+\end{array}
+\]
+In the first row \(M^{-1}g\) has upper left entry 1, lower right
+entry ad and off-diagonals \(b/a,ac\). In the second row use
+\(bc=-1\) to obtain entries \(1,1\) on the diagonal and \(-bd,a/b\)
+off it. Thus the table follows by multiplication. M already converts
+the code by the block criterion, so the off-diagonals of \(M^{-1}g\)
+are in B and C. Both shear layers separately preserve the source.
+Conversely the normalizations recover the branch from ad, then a or b
+fixes M and the off-diagonals recover x,y. The two shears need not
+commute at odd primes. A given permutation merely relabels the source
+before this argument, so the factorization also describes the fibre
+over every admissible permutation. It does not find those permutations.
+
+Over the binary field the scalar factor is trivial and \(xy=0\)
+in both rows. The shears commute and M is a partial exchange.
+Conjugate both shears through M, which interchanges their types
+on swapped sites, and transpose to row action. In Albert's notation
+\((A,B,C,D)=(a,c,b,d)\) the exchange mask is BC, and the two
+target parameters are BD and AC. Off the mask these are B,C as
+A=D=1. On it they are D,A as B=C=1. This recovers the
+disjoint-parameter factorization for a given permutation as well.
+
+At odd primes disjointness is impossible for a fully
+mixed matrix, since an axis map followed by disjoint shears has at
+least one zero entry per site. Two layers are genuinely needed even
+in the binary worst case. On the connected block
+\(D=\langle(1,1,1,0)\rangle,\ E=\langle(0,1,-1,1)\rangle\)
+an upper shear at site 1 and a lower shear at 4 are both valid.
+The spaces have different supports so exchanging the block is impossible.
+No one shear type with a scaling represents their product.
+
+** Exactly when shears generate, and the sharp number of layers
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d2d38fba928
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+Let G be the fixed-site label automorphism group and H the subgroup
+generated by all allowed upper and lower shears. If r blocks contain
+t ties then
+\[
+             G/H\simeq(\mathbf F_p^\times)^{r-t}.
+\]
+On untied blocks the homomorphism is the top-left scalar, with both
+shears in its kernel and every kernel element their product. On tied
+blocks remove the diagonal conjugacy above. All elementary shears of
+\({\rm SL}_2\) are allowed and generate it by the explicit reduction
+below. The blocks act independently. In particular H is characteristic,
+being generated by all order-p elements (the quotient has order prime
+to p and each nonidentity shear has order p). For \(p>3\), H is also
+the derived group. Conjugate each shear by
+\(\operatorname{diag}(u,u^{-1})\) with \(u^2\ne1\).
+The parameter is multiplied by \(u^{\pm2}\), so every shear is a
+commutator. The quotient above is abelian.
+
+One layer means any single global U or any single global L valid on
+the code. Count lengths inside H. After untwisting, a tied block with
+\(c\ne0\) has the expression
+\[
+ U((a-1)/c)\,L(c)\,U((d-1)/c).
+\]
+The determinant fixes b. If \(c=0\) this order works exactly when
+\(a=d=1\). Otherwise multiply on the right by \(L(-1)\), making
+the new lower left entry \(-d\ne0\), and append \(L(1)\) afterwards.
+Use zero parameters on blocks needing no correction. Untied kernel
+elements fit either order of two layers. Thus four layers suffice
+simultaneously, and three suffice over the binary field. With a tie,
+a nonidentity diagonal on that block at odd p cannot be ULU or LUL,
+so four are necessary in the worst case. Over the binary field an
+exchange is neither UL nor LU, forcing three. Without ties the maximum
+in H is the number of nonzero global parameter spaces among B,C.
+This follows from disjoint support and the fact that a product with
+both entries nonzero cannot be a single shear.
+
+This specializes to binary three-layer generation. At odd primes there
+is a second obstruction besides length. For example take the connected
+four-site example with both shear directions above. Its nonidentity
+diagonal torus survives in G/H. These
+statements concern label maps of one-site gates only. They neither
+classify all circuits on a qudit code nor assert a splitting of the
+permutation extension.
+
+* Boundary checks and corrections to the original review
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d2c9fdc984b
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+An all-nonzero local matrix on a whole common block between given
+equivalent endpoints exists exactly at odd p on a tie. Indeed one
+can compose a conversion by an axis map with a fully mixed element
+of the tied stabilizer. An untied block has none since its two shear
+supports are disjoint. An arbitrary target must first be matched.
+This assertion is about the original label spaces. The residual F in
+the LU proof is defined after removing one-site and Bell factors.
+A free singleton is a tie but becomes a removed Bell pair. The Bell
+state \(D=\langle(1,1)\rangle,\ E=\langle(1,-1)\rangle\) gives
+another removed tie.
+
+For every odd prime take \(D=\langle(1,1,1)\rangle\) and
+\(E=\ell D,\ \ell=\operatorname{diag}(1,1,-2)\).
+Every nonidentity single-site Pauli has nonzero syndrome. A weight-two
+X label \((1,-1,0)\) is logical, so this is a pure distance-two code
+encoding one qudit. In its vectorization
+\(W=\{(y+u\mathbf1,y): y_1+y_2-2y_3=0\}\)
+nonzero u gives weight at least three and u=0 doubles the weight of y.
+Using \(y=(s-t,s+t,s)\), the columns for W are the six distinct
+projective points \((1,j,k)\) for \(j=-1,0,1\) and \(k=0,1\).
+Hence the dual also has minimum weight at least three. There is no
+peeling. For a state take D spanned by \((1,1,1,0),(0,1,-1,1)\)
+and \(\ell=\operatorname{diag}(-2,1,1,-2)\). Direct orthogonality
+gives \(E=\ell D=D^\perp\), and every pair of columns is independent.
+Both examples admit \(a=1,b=\ell^{-1},c=\ell,d=2\) with Pauli
+correction. Each physical matrix and its complex-conjugate partner
+mix both axes. These provide examples on the residual sites.
+
+The distinction between the binary product lemma and its replacement
+is visible even in the three-site example at p=5. With
+\(b=\ell^{-1}, c=\ell\) we have \(bc=1\), yet D and E are
+distinct lines. Their product multiplier preserves each space but
+does not map either into their intersection. Binary idempotence
+cannot be imported here.
+
+The earlier four-element-field example tests singular symplectic
+blocks. A distinct obstruction to scalar linearization uses
+\(S=\{(u,v,u+v,u+\omega v)\}\) over \(\mathbf F_4\) with
+\(\omega\notin\mathbf F_2\). Coordinatewise squaring replaces
+\(\omega\) by \(\omega^2\). Invertible diagonal transport would
+force the first three scalars equal by the sum coordinate and the
+fourth equal to the first by comparing u. Comparing v is impossible.
+Squaring is still linear over the prime field and its permutation
+matrix is Clifford for the additive Pauli system. Neither obstruction
+refutes an extension of LU-to-LC.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27740-36f5-71b9-803c-6d2b3caf4b8a
+:ADDED: [2026-12-14 Mon 18:10]
+:END:
+- The tree carries no invariant coefficients. Every residual gain
+  including a parallel edge records a cycle constraint. A tie is
+  equivalent to an entire conjugate SL₂, explaining why a canonical
+  code need not have a unique transporter.
+- Odd characteristic changes both the number of shear layers and
+  the generated subgroup. The determinant parameter ad and the
+  torus quotient account for the two effects separately. Sol checked
+  the two branches, the quotient and the sharp lengths independently.
+- Permutations with bounded common components are settled above.
+  Unbounded components and extension-field arbitrary LU remain open
+  here. Neither is needed for the fixed-label prime-field result.
+  The degenerate singleton and nonzero support examples close the
+  overstatement in the original review. No unrelated lead arose.

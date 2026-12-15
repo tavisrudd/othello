@@ -1,0 +1,167 @@
+#+title: C1581 · Fixed-label CSS canonization and the width-one comparison
+#+date: 2026-12-14
+
+* Decision and method
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c58d3af568
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+Zero complete texts read in this follow-up. Eight partial primary PDF reads
+and three abstract/metadata-only records. The judgments
+below are our inferences, bounded by the passages and searches here.
+Retain [[file:../C1577/css-search.org][CSS-P, CSS-L and CSS-R, with their original scope and register]].
+The binary width-one precedent is closer than a splitting comparison
+alone would indicate. Give it explicit credit. No unconditional
+priority claim. This supplements the private ledger only.
+
+* Private claim–proof–novelty ledger · additional rows
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c4eb57ef8f
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+** CSS-C · canonical labelled CSS representative
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c3be98cf2c
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+Claim and evidence in [[file:canonical.org][the rooted normalization proof]].
+Canonicalize an entire arbitrary-LU class restricted to CSS projectors,
+with a transporter, in cubic field operations. K gives a canonical
+ZX presentation of a CSS code and a separate diagram equivalence
+problem. B explicitly separates representation canonicalization
+from physical search. For example even the distinct one-site spaces
+fixed by X and by Z must receive the same key here. W already gives
+the labelled binary arbitrary-LU implication and a general qubit
+algorithm. We do not claim priority for canonical CSS presentations,
+the binary existence theorem, graph normalization or recognition in
+isolation. The close question is the joint odd-prime arbitrary-LU
+reduction and complete labelled orbit key. No replacement for that
+combination was identified in the passages read. Keep the limitation
+to prime sites, two CSS endpoints, field cost and free choice of
+logical action explicit. See CSS-P and CSS-R for preceding evidence.
+
+** CSS-S · exact label stabilizer and valid shear generation
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c285fc61d3
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+The tied/untied group calculations, counts and sharp widths are
+proved in [[file:canonical.org][the group and width-one sections]]. A is the key precedent.
+Read A's Lemma F.2 for two CSS label spaces, in addition to its
+automorphism theorem. This already supplies the binary Clifford
+reduction. Its Theorem F.1 permits a permutation. Corollary E.1
+and Theorem E.2 give generation and the three alternating layers.
+G supplies a prior binary splitting constraint. WK's projector
+method is close. DB considers the same physical operation at each
+position, a different group from the independent one-site choices
+here. R concerns binary stabilizers and the larger unitary group.
+
+The stronger comparison is constructive. Transpose our column action
+and move the shears to the target to recover A's binary disjoint
+normal form, even with given permutation. Applying the kernel result
+and lifting generators of the permutation image also gives the binary
+generation statement, since two lifts differ by a kernel element.
+For the prime extension, on a connected block products of opposite
+multipliers preserve both spaces. They need not map into the intersection
+as in A's Lemma E.3. The p=5 example pinpoints the failure. The
+resulting prime-to-p quotient and the four-layer case distinguish the
+odd-prime outcome. A explicitly discusses changing alphabets and the
+generation issue. Claim only the one-site field-linear result, with
+the physical arbitrary-LU implication restricted to prime dimension.
+This leaves general qudit circuit generation, arbitrary additive
+symplectic blocks, and efficient permutation search unresolved.
+No priority claim for the elementary matrix identities. Do not
+describe the binary statements as new or as errors in A.
+
+** CSS-Q · scope of logical control
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c179a4a42c
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+The one-logical-qudit consequence follows by acting on the paired
+logical quotients in [[file:canonical.org][the counts and action paragraph]].
+Z rules out full control for at least two logical qudits in a broader
+model, and constructs a one-qudit family with full control. The present
+criterion decides which labelled CSS codes encoding one qudit have it
+using physical Clifford products. DB's introduction also discusses
+a binary self-dual criterion in the repeated-gate context. The Q and N
+metadata are leads only. Treat this as a corollary, with no firstness
+claim. It does not decide Z's questions about automorphisms with
+permutations or non-Clifford physical implementations.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65c0935c6db2
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+PDF text via shared litcache extraction, manuscript versions only.
+Cache keys have prefix =arXiv:=. SHA-256 below belongs to the PDF.
+No claim about a journal revision.
+
+| ID | Key | Version | Depth | Passages used | SHA-256 |
+|----+-----+---------+-------+---------------+---------|
+| W | 2612.11944 | v1 | partial | II.1, opening II.2, opening proof II.1 through (3.9), version history 7 Dec | babb2c71caf9be856204ffef5b07597691f8376b491f58d54f56e00eeb32ac54 |
+| WK | 2610.28737 | v1 | partial | Thm 1 opening and Prop 3 two-branch test opening, see CSS-L for projector proof context | 132b9c767d8e6c49d63d45e79a5e2818a962d7512881ec7dbd15ef07a3a5d4d9 |
+| A | 2608.05688v2 | v2 | partial | alphabet discussion before Two-fold automorphism group, App E (E4–5), E.2 theorem statement (E7–8), E.3 through idempotence in proof of (E9), Thm F.1, Lemma F.2 statement through (F15), commentary following (F27) | 32baae538fee305e75ddd1f27bc905b90cfda6d20791f7bbf7afe07e012742c5 |
+| K | 2406.12083 | v1 | partial | §3 Def 3.1, Thm 3.2 bipartite and phase rules, Remark 3.3, Def 6.1–2 | ffdef29e75b080f4ec0a1f205ebb4bd158307a857361076dc7c7da6bda22330d |
+| B | 2610.18218 | v1 | partial | Definition 4, Canonicalization and following physical-search discussion at Fig 6 | 377749cec7b571e49ad57990df815a85ff0873753f3d26d49e6a51d96fa746bc |
+| DB | 2507.10519 | v1 | partial | opening examples, question before Fig 1 and caption, Thm 6.1 opening | da95db6671622a7356666212017749eb42da3e5ab545c3acb7e4a5013bc8452f |
+| G | 2502.13889 | v4 | partial | Prop 7 statement, Prop 8 statement and argument, Thm 1 opening | 449d3f418dc50d84e4a40b8665853eed898736570a93a8ca9cf37da582ad4589 |
+| R | 1102.5715 | v1 | abstract/metadata only | cached PDF abstract, binary group scope | 5cfd43e7f314056c7c7f61e6da6599a56252a759c11552a7b2c4d50d736d8164 |
+| Z | 2611.29430 | v1 | partial | opening abstract, Thms 1–2, Cor 1, Reed–Solomon one-qudit example in tightness proof, discussion | ce6ed6243a064dde717d717ef1d57263eb80575d9d2ba4873b2811a7cb041ce5 |
+| Q | 2606.13521 | v1 | abstract/metadata only | arXiv abstract page, title, abstract opening and version | web metadata only |
+| N | 2602.13395 | v3 | abstract/metadata only | arXiv abstract page, title, abstract opening and versions | web metadata only |
+
+* Screen and stopping rule
+:PROPERTIES:
+:ID: org:01a27742-1ad3-70e7-b9f6-65bfe876d3b5
+:ADDED: [2026-12-14 Mon 18:12]
+:END:
+Topical follow-up only, not a citation-graph or exhaustive search.
+Promote direct CSS orbit keys, reductions of arbitrary LU, field or
+characteristic-specific restrictions on local Cliffords, and the
+closest diagram or automorphism comparisons. Use metadata from the
+web index only for leads. Exclude post-cutoff dates (the web engine
+also returned later index pages), duplicates and unrelated listings.
+
+OpenAlex GET =https://api.openalex.org/works=, search strings in order,
+filter =to_publication_date:2026-12-14=, per_page 100, select
+=id,title,doi,publication_date=, first page then pages 2 and 3 as
+needed. All pages returned JSON. 476 unique IDs. Title regex below
+case-insensitive retained 25 titles inspected with DOIs.
+#+begin_example
+82 "CSS codes" AND ("canonical form" OR "canonical forms") AND ("equivalence" OR "local Clifford")
+170 "stabilizer codes" AND "local Clifford" AND ("qudit" OR "nonbinary") AND "equivalence"
+272 "CSS codes" AND ("local Clifford group" OR "transversal Clifford gates")
+local[ -](?:unitar|clifford)|(?:equivalen|canonical|symmetr|automorph|classification).*(?:stabili[sz]er|quantum code|CSS code|qudit)|(?:stabili[sz]er|CSS code|qudit|quantum code).*(?:equivalen|canonical|symmetr|automorph|classification)|LU.LC|transversal Clifford
+#+end_example
+
+Web search, one query per request, result headings/URLs (including
+repeats and excerpt headings), selected snippets, leading counts.
+#+begin_example
+19 "CSS codes" "local Clifford" "prime" LU LC equivalence qudits canonical form Wang
+23 "CSS codes" "local Clifford" automorphism group diagonal transversal gates qudits stabilizer symmetries
+13 "CSS codes" "canonical form" equivalence LU LC quantum prime qudits "local unitary"
+19 "Beyond transversality" "CSS codes" prime qudits extension local Clifford decomposition Albert transversal gates F.2
+22 CSS codes "full logical Clifford" "transversal" one encoded qudit if and only if self-dual local Clifford prime single logical qubit
+#+end_example
+
+GET =https://export.arxiv.org/api/query= with =id_list=2612.11944,2610.28737,2406.12083=
+returned all three v1 identifiers. The four =search_query= attempts
+with max_results 100 failed (in order timeout, timeout, HTTP 429,
+timeout). No negative inferred from those attempts.
+#+begin_example
+(all:"CSS" AND (all:"LU-LC" OR all:"local unitary" OR all:"local Clifford"))
+((all:"qudit" OR all:"nonbinary" OR all:"prime dimension") AND (all:"LU-LC" OR all:"local Clifford equivalence" OR all:"local unitary equivalence"))
+(all:"CSS codes" AND (all:"automorphism" OR all:"canonical form" OR all:"diagonal equivalence"))
+((all:"stabilizer codes" OR all:"stabilizer states") AND (all:"local Clifford group" OR all:"local Clifford symmetries" OR all:"transversal Clifford gates"))
+#+end_example
+
+Consulted primary pages and cached passages above after the screen.
+The three older topical arXiv queries in the linked CSS-P audit are
+separate evidence. MathSciNet NOT COVERED (institutional access).
+Google Scholar NOT COVERED (automation restrictions). No new zbMATH
+or citation graph enumeration. Alternate graph and matroid terminology
+and titles outside the filter remain gaps. No earlier ledger verdict
+is changed. No manuscript, public ledger, portfolio or snapshot is
+being updated. The author brief remains private.

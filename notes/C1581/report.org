@@ -6,9 +6,9 @@
 :ID: org:01a276d3-d7c7-77c9-8370-26004a8c4cb0
 :ADDED: [2026-12-14 Mon 16:12]
 :END:
-Verdict: *PASS (mathematically sound and computationally verified)*.
+Verdict: *PASS for the proof and supplied finite checks, with follow-up qualifications below.* See the [[file:canonical.org][independent proof and corrections]] and [[file:priority.org][priority comparison]].
 
-The prime-dimensional LU-to-LC existence theorem, the connected-component reciprocal-scaling criterion, and the deterministic \(O(n^3)\) fixed-label recognition and witness-construction algorithm in [[file:../C1577/css-bridge.org][notes/C1577/css-bridge.org]] all survive independent line-by-line verification and adversarial computational testing across \(p \in \{2,3,5,7,11\}\). No mathematical gap or counterexample was found.
+The prime-dimensional LU-to-LC existence theorem, component criterion and deterministic cubic fixed-label algorithm in [[file:../C1577/css-bridge.org][the proof]] passed directed mathematical review. The script exercises recognition, witness construction and examples at selected primes. It does not establish the universal theorem or implement canonization.
 
 Three small precision refinements and two free upgrades emerged from the check and should be folded in if drafted (listed below). No manuscript, public ledger, or =ame_lu= wording was modified.
 
@@ -33,10 +33,10 @@ Three small precision refinements and two free upgrades emerged from the check a
 :END:
 - *Vectorization:* After removing linear characters \(\chi_X \in D^*, \chi_Z \in E^*\) by independent Pauli translations \(Z(b_0) X(a_0)\) with \(b_0 \cdot d = \chi_X(d)\), \(a_0 \cdot e = -\chi_Z(e)\), the projector \(P\) has entries \(|D|^{-1}\) on \(W = \{(x,y) \in \mathbf F_p^{2n} : x,y \in E^\perp,\; x-y \in D\}\) and \(0\) elsewhere; its normalized vectorization is \(|W\rangle\) with \(\operatorname{Tr}_2(|W\rangle\langle W|) = p^{-k} P\). Tracing out the second half of any product Clifford \(V_1 \otimes V_2\) mapping \(|W\rangle \mapsto e^{i\theta}|W'\rangle\) yields \(V_1 P V_1^\dagger = P'\) without requiring \(V_2 = \overline{V_1}\).
 - *One-dimensional components:* Every 1-site component \(K=\{i\}\) of \((D,E)\) has one of three types: \((\mathbf F_p,0)\), \((0,\mathbf F_p)\), or \((0,0)\) (an unconstrained logical qudit, which vectorizes to a dimension-2 Bell pair on \(\{i,i'\}\) and splits off at the dim-2 minimal pair step). Multi-site blocks with \(\dim D_K = 1\) or \(\dim E_K = 1\) (including disconnected \(D\) and disconnected \(E\) whose graph union \(G_D \cup G_E\) is connected) are handled uniformly without special cases.
-- *Tilted blocks (\(F \neq \emptyset\), odd \(p \ge 3\)):* Verified that \(F \neq \emptyset\) is genuinely realized for every odd \(p \ge 3\) — both for pure CSS states (e.g., the \([4,2,3]_3\) tetracode AME(4,3) under \(\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 2 \end{smallmatrix}\bigr)^{\otimes 4}\)) and for non-pure self-orthogonal CSS codes (e.g., the indecomposable \([[3,1]]_3\) code \(D = E = \operatorname{span}(1,1,1)\)).
+- *Tilted blocks.* The two qutrit examples illustrate the state and one-encoded-qudit cases. The [[file:canonical.org][uniform examples]] give actual surviving factors after peeling for every odd prime.
   - In \(|C\rangle\), invertibility of \(\alpha,\beta,\gamma,\delta\) on \(F\) forces \(\dim H = \dim H' = |F|/2\) and \(\alpha H = \beta H^\perp = H'\), \(\gamma H = \delta H^\perp = H'^\perp\). Hence every nontrivial pure-\(X\) or pure-\(Z\) displacement acquires both nontrivial \(X\) and \(Z\) displacements mod \(H' \times H'^\perp\), killing all displacements on each of the four mask summands \(S_{\mu\nu}\) and (by linearity of lifts) on all of \(S\). Thus \(F\) decouples cleanly.
   - Retaining \(U_F\) on \(F\): because every target conditional lies on the ray of \(|H'\rangle\), the centering Pauli is unnecessary on \(F\), and undoing source/target Pauli normalizations cancels identically on \(F_1 = F \cap [n]\), retaining the exact original physical gate \(U_{F_1}\). Replacing \(U_F\) by \(S_\alpha\) instead gives a pure Fourier+scaling+Pauli witness on all \(2n\) sites (hence also on its first \(n\) sites).
-  - *Extra structural check (independent of LU):* On any indecomposable block \(K\) admitting a tilted Clifford equivalence \(\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)\) (\(ad-bc=1\), all entries nonzero), pulling back the target \(X\)-projection forces \(ad = s I_K\) (\(s \notin \{0,1\}\)) to be constant on \(K\), hence \(D'_K = a D_K = b E_K\) and \(E'_K = a^{-1} E_K = b^{-1} D_K\). Thus tilted blocks occur iff \(D_K\) and \(E_K\) are diagonally equivalent (forcing \(\dim D_K = \dim E_K\) and \(\dim W_K = |K| = |F_K|/2\)), parametrized by \(c_1 \neq c_2 \in \mathbf F_p^\times\) — directly explaining why \(F = \emptyset\) for \(p=2\) (\(|\mathbf F_2^\times|=1\)).
+  - *Physical symplectic labels.* On a connected block between equivalent endpoints an all-nonzero matrix is possible exactly for odd p with D and E diagonally equivalent. Then \(ad=sI\), \(s\notin\{0,1\}\). The \(p-2\) choices count s alone. A tie on an already removed Bell or singleton factor does not put it back into the residual set F.
 
 ** Phase removal and linearization on \(R\)
 :PROPERTIES:
@@ -85,9 +85,9 @@ Three small precision refinements and two free upgrades emerged from the check a
 - Script: =notes/C1581/verify_css_conversion.py= (pure Python, zero external dependencies).
 - Replay command: =python3 notes/C1581/verify_css_conversion.py=
 - Results (all passed):
-  1. *Exact complex projector checks (\(\|W P W^\dagger - P'\|_\infty < 10^{-11}\)):*
+  1. *Numerical complex projector checks, entrywise (\(\|W P W^\dagger - P'\|_\infty < 10^{-11}\)):*
      - Binary GHZ\(_3\) with non-Clifford \(T \otimes T^\dagger \otimes I\).
-     - Non-pure \([[3,1]]_3\) self-orthogonal CSS code (\(D=E=\operatorname{span}(1,1,1)\)) with tilted Clifford \(M^{\otimes 3}\), \(M=\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)\) (\(F=\{0,1,2\}\)) plus scaling and nonzero characters.
+     - Pure distance-two \([[3,1]]_3\) self-orthogonal CSS code (\(D=E=\operatorname{span}(1,1,1)\)) with tilted Clifford \(M^{\otimes 3}\), \(M=\bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)\) (\(F=\{0,1,2\}\)) plus scaling and nonzero characters.
      - Pure \([4,2,3]_3\) tetracode AME(4,3) with tilted Clifford \(M^{\otimes 4}\) and matched target characters.
      - \(n=4, p=3\) code with individually disconnected \(D\) and \(E\) whose union \(G_D \cup G_E\) is connected, whole-block Fourier swap, nontrivial \(\Lambda\), and nonzero characters.
      - Mixed 1D components \((\mathbf F_3,0)\), \((0,\mathbf F_3)\), \((0,0)\) with swaps, characters, and rejection of \((\mathbf F_3,0)\) vs \((0,0)\).
@@ -102,7 +102,7 @@ Three small precision refinements and two free upgrades emerged from the check a
 :ADDED: [2026-12-14 Mon 16:12]
 :END:
 1. *Free site permutations:* Excluded from the \(O(n^3)\) bound; deciding equivalence up to permutation embeds linear code equivalence.
-2. *Unrestricted prime powers (\(q = p^r, r \ge 2\)):* Both prime-field linearization (\(\sigma_j\) additive gives only \(\mathbf F_p\)-linearity) and tilted-block invertibility fail (witnessed by the \(q=4\) \([8,4,4]_4\) example).
+2. *Unrestricted prime powers.* In dimension four, squaring on a two-dimensional linear space can defeat scalar linearization, and the affine code illustrates singular blocks. These are separate failures of the proof. Neither gives an LU-equivalent, LC-inequivalent pair. See [[file:canonical.org][boundary checks]].
 3. *Arbitrary non-CSS stabilizers:* The site test (1)--(2) holds for general additive stabilizer codes over prime powers, but the CSS existence theorem (3) and component criterion use both endpoints CSS.
 4. *Logical action:* Vectorization trace-out preserves the code projector \(P\) and does not preserve the induced logical unitary (indeed, transversal non-Clifford logical gates such as transversal \(T\) on triorthogonal CSS codes fix \(P\) while implementing a non-Clifford logical gate, so no local Clifford can match the logical action).
 
@@ -115,7 +115,7 @@ Three small precision refinements and two free upgrades emerged from the check a
 - *Central result:* For any prime \(p\), two labelled \(p\)-dimensional CSS codes are LU-equivalent (even via non-Clifford local unitaries) iff they are equivalent via a product of single-site Fourier transforms, \(\mathbf F_p^\times\) scalings, and Pauli translations; equivalently, iff they share the same finest common direct-sum block decomposition of \((D,E)\) and on each block \((D'_K,E'_K) = (\Lambda_K D_K, \Lambda_K^{-1} E_K)\) or \((\Lambda_K E_K, \Lambda_K^{-1} D_K)\). Fixed-label equivalence and witness construction are decidable in \(O(n^3)\) field operations, and canonical BFS-normalized systematic forms yield an \(O(n^3)\) canonical normal form.
 - *Scope and literature positioning (per [[file:../C1577/css-search.org][notes/C1577/css-search.org]]):* Present as a prime-dimensional extension of Mingyuan Wang's binary CSS LU-to-LC theorem (=arXiv:2612.11944= v1, Thm II.1), combined with the sitewise coverage test from =ame_lu= and the componentwise reciprocal-scaling recognition algorithm. Keep free permutations, extension fields \(q = p^r\), non-CSS stabilizers, and logical-action preservation explicitly separated. Do not claim priority for the Clifford-only corollary, matroid-forest diagonal scaling, or polynomial recognition in isolation; keep =ame_lu= unchanged.
 - *Proof structure:* (1) Restricted-span site test; (2) CSS vectorization + matroid coverage; (3) Decoupling of tilted Clifford blocks \(F\) (with the \(p=3\) tetracode / \([[3,1]]_3\) illustration); (4) Phase cancellation and bilinear linearization on \(R\); (5) Componentwise reciprocal-scaling criterion, \(O(n^3)\) algorithm (with explicit multigraph check and odd-\(p\) Fourier sign table for character restoration), and canonical normal form; (6) Sharp boundary counterexamples (binary GHZ non-Clifford stabilizer, transversal-\(T\) logical-action separation, \(q=4\) affine code).
-- *Recommended packaging:* A crisp standalone short paper (or companion note, separate from =ame_lu=), pending Tavis's approval of scope and venue.
+- *Recommended packaging.* One standalone paper subject to author approval. Lead with arbitrary-LU classification and the cubic complete invariant. Use the orientation tie to explain the symmetry groups and the generation obstruction, with the sharp width result in the same treatment. Credit Albert's binary width-one normal form explicitly, see [[file:priority.org][CSS-S]]. Keep permutation search, the unrestricted qudit circuit problem and the physical-vs-logical distinction visible. Suggested title: /Local-unitary equivalence and canonical forms for CSS codes in prime dimension/.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -123,10 +123,10 @@ Three small precision refinements and two free upgrades emerged from the check a
 :ADDED: [2026-12-14 Mon 16:12]
 :END:
 - *Settled in this pass:*
-  - *Exact characterization of tilted blocks \(F\):* Proved that tilted blocks occur iff \(D_K\) and \(E_K\) are diagonally equivalent (hence \(\dim D_K = \dim E_K\) and \(\dim W_K = |F_K|/2\)), with \(|\mathbf F_p^\times| - 1 = p - 2\) nontrivial ratio choices explaining both \(F = \emptyset\) at \(p=2\) and explicit non-pure realizations (\([[3,1]]_3\)) for all odd \(p\).
-  - *Free upgrade to \(O(n^3)\) canonical normal form:* Canonical lexicographic RREF + canonical BFS spanning-tree normalization per block (taking the lex-min of unswapped/swapped) upgrades pairwise \(O(n^3)\) decision to \(O(N n^3)\) deduplication across \(N\) labelled CSS codes.
+  - *Tilted labels.* The full group, its count and the distinction from residual F are now in [[file:canonical.org][the follow-up]].
+  - *Canonical form.* Key construction for N inputs costs \(O(N n^3)\) field operations. Account for indexing, sorting or radix grouping separately as in [[file:canonical.org][the cost analysis]].
   - *Logical-action non-preservation:* Transversal non-Clifford logical gates on CSS codes (e.g., transversal \(T\) on triorthogonal codes) prove that leaving the logical action unspecified in vectorization trace-out is sharp, not an artifact of the proof.
   - *Character sign on swapped blocks & multigraph parallel edges:* Both verified explicitly and pinned down by exact formulas and adversarial tests.
 - *Open genuine mysteries (outside C1581 scope):*
   - *Prime-power extension fields (\(q = p^r, r \ge 2\)):* Does LU equivalence of two labelled \(\mathbf F_q\)-linear (or \(\mathbf F_p\)-additive) CSS codes over \(q = p^r\) still imply LC equivalence by another method, or does a genuine non-LC LU-equivalent CSS pair exist in prime-power dimension? (Evidence gap: both the linearization step and the tilted-block invertibility step break at \(q=4\).)
-  - *Canonical/efficient complexity with site permutations:* Exact parameterized complexity (e.g., bounded block size or bounded degree of \(G_D \cup G_E\)) when party permutations are allowed.
+  - *Permutations.* Bounded common block size is handled by local enumeration and multiset sorting in [[file:canonical.org][the follow-up]]. Unbounded blocks, including the bounded-degree case without a block-size bound, remain separate.
