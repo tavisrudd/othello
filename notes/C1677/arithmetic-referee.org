@@ -1,0 +1,221 @@
+#+title: C1677 · Referee report on the arithmetic implication for 176c2
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f20e39ce4e0
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+I reviewed the private argument for =sym5-fano-selmer= in the C1554
+direct reduction, with the C1674 and C1675 substitutions and C1677
+=split.org= and =square.org= through f49d5158f. I take the projected
+automorphic data as given. Under central nonvanishing over F the
+construction detects a primitive rational Selmer class by a second
+global class with finite coefficients. Their pairing would have
+exactly one nonzero local invariant. The key advance is being able
+to pass from the geometric test to the required finite coefficient
+quotient without controlling every raised automorphic summand.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1f378abf4e
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+This proves the required rank-zero implication under the inputs below.
+A class over Q gives the positive unsquared sign in the construction.
+The argument does not address arbitrary classes over the CM field.
+For the application I take the residual measurement at 71 and the
+three nonvanishing twist enclosures as prior computational inputs.
+The former gives a primitive global class since residual invariants
+vanish, also immediate from absolute irreducibility. The local class
+at 71 can vanish rationally. Restriction preserves detection since
+the degree is four. The contradiction forces central vanishing over F.
+The twist exclusions then force the rational zero. Exact order two
+additionally uses the sign and nonzero second derivative.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1e965e7645
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+** What the split place buys
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1d0f59fed0
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+At both places the generator has six distinct Frobenius conjugates.
+Mieda 5.1 and 5.3 apply after extending by the scalar uniformizer
+action. The rectifier is unramified. Given the actual split transfer
+there, Allen 2.1.2(3) supplies the local compatibility. Distinct
+inertial characters kill monodromy and leave the Frobenius permutation
+unchanged by semisimplification. Since ord modulo 29 of t is seven,
+reduction keeps those characters. The seventh Frobenius power still
+cycles all six lines in the elliptic residual kernel. The order-seven
+scalar and the six distinct order-thirteen characters survive
+simultaneously. At conjugate places the choice of tame generator may
+change by a unit, which preserves these tests. The pro-13 subgroup
+lies in the full elliptic kernel and is killed by the residual
+additive cocycle there. The normalizer of the containing 13-Sylow
+on the two seven-dimensional factors has order prime to 29, by
+diagonalization and permutation of the specified lines. Sylow
+conjugacy then precludes losing any residual translations.
+
+The square lemma is sound. In each independent torus factor the two
+exterior powers use opposite exponents, giving the claimed bound
+10+28. Cyclic translation and the bracket force a full block Lie
+algebra. The connected group preserves each block by normalization
+of this algebra and has full dimension there. In the block quotient
+the fourteenth power condition reduces to the square condition since
+seven cannot divide the quotient order. For even block count the sum
+of differences forces at least one shift to be a derangement. The only
+odd-cycle exception among derangements of six has order three.
+The alternating products can therefore be varied independently.
+The resulting avoidance suffices even if some ratios are fixed.
+Taking the prime-to-29 part preserves the square since it has simple
+residual spectrum. It also preserves the positive elliptic sign.
+The later affine translation uses the smaller full elliptic kernel,
+so does not undo the square choice.
+
+** A remaining automorphic input on the raised odd space
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1c74f0a7bb
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+For the arithmetic argument retain the implication from the partial
+standard pole to occurrence in a coherent six-space, finite local
+conservation, and the archimedean parity calculation. These concern
+each contributing raised representation. The supplied definite
+period alone gives no global invariance theorem for an arbitrary
+Frobenius-fixed class. Full away equivariance gives the good factors
+including inert places, whereas comparison of two occurrences uses
+the same *full* finite part including the moving place. Splitting
+into these parts is only needed rationally. I take the occurrence
+and parity results as imported in this review.
+
+With this distinction the scalar translate argument works. In the
+joint semisimplified image the kernel on the six-block is normal
+unipotent, hence trivial. The order-seven scalar is central there.
+Seven translates separate trivial constituents from those whose
+weights are among the six nonzero labelled weights. Allen 2.1.2(2)
+with the correction in C1554 =allen-adjoint.org= gives these directly.
+A fixed lift forces a trivial constituent by square avoidance. Parity
+excludes all six other weights in its full finite part. Simple roots
+at the translates then exclude extensions. This justifies the
+integral functional by torsion-freeness.
+
+** Geometry and reconstruction
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1be2bf4b1c
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+The product with the CM torus has split factors of sizes 6,6,1
+or 7,7,1 and one common multiplier. At the separate generic primes
+the two large factors are regular and P equals one modulo 29.
+Hamann–Lee 1.10 applies in both directions by properness. Constants
+on the finite torus factor inject without averaging. The split
+polynomial needs its own argument. In C1554 =ordinary-frobenius.org=
+the finiteness over nonordinary points uses the one-dimensional
+formal factor. At the ordinary generic point the pure and mixed
+lengths differ by precisely P^i from the number of complements.
+Matching the dual kernels at multiplier P² and retaining the level
+identifies targets. This gives cancellation as cycles and hence a
+polynomial annihilator, stronger than a restriction on eigenvalues.
+
+I checked the use of this annihilator in =even-without-transfer.org=.
+A central extension of the 29-subgroup by the torus cannot have a
+nontrivial last commutator because it would force a spectral orbit of
+length at least 29. Seven candidate characters give only 21 bad pairs.
+Thus the normalizer cannot realize the order-seven action required
+to absorb the residual simple group. The extreme weight forces the
+six weights by the two unipotents, and the rank-two triangle case
+is multiplicity free. The six-root annihilator excludes a radical
+of weight zero, while the root-lattice argument would force one.
+The two determinant-coset tests exclude a multiplicity action,
+including a possible scalar ratio reducing to one by using a
+squarefree reduction. Traces are then needed only on the common
+dense simple locus. The integral two-sided projector acts after
+geometric detection. No conjectural semisimplicity for general
+Shimura cohomology or ramified transfer of every raised summand
+appears in this step.
+
+For the geometric test I retain the actual LTXZZ strata, marked
+intersection and graph theorems. The C1554 tensor frame is compatible
+with simultaneous quasi-isogenies and torsor return. The resulting
+Fermat counts give the required exact outer roots and the invertible
+odd ambiguity operator. The tangent cokernels in 5.7.7–8 fit the
+corrected degrees, in particular rank d−1 for the excess with a Lie
+insertion. The marked projection only bounds three evaluations.
+The reflection modulus and line counts differ by a factor p, so
+the kernel test forces the extra projected coordinates to vanish.
+The two columns with unit determinant then control the integral
+image. Lemma 5.9.2(3) and Theorem 5.11.5(3) use the same relative
+factor (p+1)². The graph edge over the strict trait has no second
+filtration contribution, and independent even operators are applied
+after pullback. These steps support the stated loss a′.
+
+** Uniformity and reciprocity
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1aba7b5cc3
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+The first-page absolute values leave only the arrow 1 to q.
+Killing its entry fixes support by good reduction, including the
+other place over p. The finite trace argument uses the full polarized
+adjoint with negative scalar sign. Allen A(1) has no local condition
+away from 29 inside the fixed set. Adequacy follows from absolute
+irreducibility over the cyclotomic extension and 29 greater than 14.
+Breuil Proposition 6 applies over the unramified coefficient places
+to the stabilized extensions in width five. Thus a surviving trace
+variation would contradict geometric adjoint vanishing. This supplies
+the uniform length bound independently of the moving generators.
+
+The intersection argument uses reducedness only before the inertia
+quotient. Indeed Z²v in xU implies Z³v zero, hence Zv zero on the
+torsion-free lattice. One coordinate preserves the detected exponent.
+At 29 the open graph complement supplies a de Rham extension by
+subquotients. Crystalline purity of the dual twist removes the
+difference between geometric and finite conditions. Forgetting
+coefficients and testing additive characters permits LTXZZ 2.2.7
+with trivial different. The same global map works at every place.
+At the moving place the free lines pair by evaluation, leaving
+exponent at least m−a′−h₀−c, strictly positive as required.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f19dde49194
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+Collect the assumptions on the raised odd representations next to
+the fixed data. Distinguish the two elliptic kernels and the generic
+split test from the moving square. LTXZZ Definition 3.3.4 uses the
+*real* reflex subfield for very special inert. Here F is Galois,
+so this stronger condition holds too. The full reflex completion
+is still quadratic. The geometric argument only needs special inert.
+
+* Recommendation and reading limits
+:PROPERTIES:
+:ID: org:01a27bff-544e-7234-a95c-2f1802ebe308
+:ADDED: [2026-12-15 Tue 16:17]
+:END:
+
+Accept the arithmetic implication with minor exposition revisions
+under the stated imports. I found no hidden conjectural arithmetic
+step. This recommendation excludes the construction of the fixed
+period, independent proof of the odd occurrence theorems, a fresh
+derivation of all the LTXZZ strata and flag products, numerical
+replay and a release decision.
+
+Partial primary checks in the shared cache covered Mieda-explicit-LLC
+5.1 and 5.3, arXiv:1411.7661 A and 2.1.1–2, 10.24033/bsmf.2357
+Proposition 6, arXiv:2309.08705 Table (1), 1.8 and 1.10,
+arXiv:1211.1731 4.1.7 and 4.3.2–3, and arXiv:1912.11942
+2.2.6–7, 3.3.4, 5.2.8, 5.7.7–8, 5.9.2(3), 5.11.5(3)
+and B.4.3–4. These are statement and normalization checks.
