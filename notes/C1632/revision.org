@@ -9,8 +9,8 @@
 The [[file:brief.org][approved charter]] governs the revision from 46b4766d6 to 97b0e125a. Keep this card open through fresh review. No remote release action.
 
 - [X] Freeze the assembled article and PDF at 97b0e125a. Baseline 46b4766d6. The public citation, title, author, license and disclosures are unchanged.
-- [ ] Fresh Astra/Fable journal referee on the frozen manuscript, without author intent or earlier reviews. The coordinator owns this pass. The C1624 checks below are directed technical evidence only.
-- [ ] Compare inferred identity after the cold pass, resolve findings and repeat affected checks.
+- [X] Fresh Astra/Fable journal referee on the frozen manuscript, without author intent or earlier reviews. The coordinator owns this pass. The C1624 checks below are directed technical evidence only.
+- [X] Compare inferred identity after the cold pass, resolve findings and repeat affected checks.
 - [X] The abstract and README ask how much mean leakage a peak constraint costs. The first theorem on page 2 states the criterion and two opposing optima. The finite results and exact derivative norm from the old abstract remain in the body. The retained title keeps the mean as the optimization objective. The frontier can equally be read with the mean as constraint.
 - [X] Verification at 97b0e125a. =make update && make check= gave identical PDFs, 24 pages, no TeX warnings at the Makefile gate. Nix issued its texlive.combined deprecation notice. Checked page occupancy and references in extracted PDF text, inspected the final rendered comparison on page 12. The only process-word hits were in the mandatory disclosures. No separate guide in this revision, per coordinator.
 - [X] Prose growth justified by the new claims. About 2703 to 7958 alphabetic tokens by the same source filter excluding inline and display math, align, equation, figure and TeX commands, across main and all proof files. The original moment proof, small cases and central derivative argument remain single occurrences. The added material proves the converse, frontier, oscillatory limit, second coefficient and contact rounding. The smooth supporting test subsumes the older polygon polynomial, so the latter is omitted. The derivative constant is defined exactly, with its leading parity asymptotic. The longer subsidiary analytic expansion in C1624 stays private because no fixed truncation can replace the exact constant at arbitrary relative growth rates.
@@ -33,3 +33,22 @@ The [[file:brief.org][approved charter]] governs the revision from 46b4766d6 to 
 :ADDED: [2026-12-14 Mon 21:21]
 :END:
 Directed ej + tt pass on the assembled revision. The factors 2 and π/2 have distinct equality mechanisms, visible in the comparison figure. The coefficient 11/12 separates into normalization, squaring the large atom and summing unsplit tail squares. The fourth-order oscillation is an integer variance cost and the scaled curvature is purely atomic. The latter says nothing by itself about corners of the original frontier. Exact supporting lines at arbitrary finite noninteger contacts and time-varying controls remain open, outside the charter. No incidental cross-lane lead.
+
+* Cold report and calibrated repair · 2026-12-14
+:PROPERTIES:
+:ID: org:01a277f1-bd9f-711f-a8fa-fda9588cf7da
+:ADDED: [2026-12-14 Mon 21:24]
+:END:
+The [[file:cold.org][independent journal report]] on 97b0e125a recommends minor revision. Its unaided reading identifies the same primary and adjacent readers, fixed-generator scope, two opposing optima and reversible circle criterion as the approved charter. The second-order law remains a separate branch within that question. Retain the title, single-test opening, large-atom explanation, sinc interpolation and figure. The referee found no new correctness blocker and did not assess historical priority. The earlier comparison and its limits remain in force.
+
+All eight suggestions accepted by the revising editor and applied at 37418cdc9. M1–M4 are minor scope and notation issues. L1–L3 improve navigation. L4 is an accepted preference.
+- M1 · =contacts.tex= ending. The derivative norm belongs to the degree. Only the visibility of that correction depends on the grid spacing.
+- M2 · README “What the test time costs”. Separate the peak-to-own-mean ratio two from the peak-to-best-peak ratio 4/π. Checked by dividing 2 by π/2 in =thm:budgets=.
+- M3 · README final reading bullet. Name the mean objective required by =cor:large=.
+- M4 · =lem:tails=. Take the left and right weak limits on one common subsequence and subtract in that order. This gives the positive sine sign in the transform.
+- L1 · After =thm:mean= identify the independent frontier and second-term routes after Section 4. Checked that Sections 7–8 require no results from Sections 5–6.
+- L2 · =oscillation.tex= centring test. Explain why the first displacement must be detected with summable errors before choosing the odd sequence.
+- L3 · =contacts.tex= rounding. Identify the tradeoff between adjustment size and moved mass before choosing the auxiliary index.
+- L4 · =contacts.tex= closing question. Preserve the same exact endpoint and bound the instantaneous half spectral width throughout the gate. This is an open question only.
+
+Rebuilt with =make update && make check= in =papers/transversal-leakage-cost/=, identical PDFs at 24 pages. Inspected the updated passages and references in the extracted PDF and checked the rendered figure on page 12 after reflow. No changes to the theorem claims, abstract, author blocks or citations. No further substantive item identified in the post-repair ej + tt check. The mystery ledger above stands.
