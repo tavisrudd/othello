@@ -1,0 +1,311 @@
+#+title: The characteristic change in the nonstandard weighted identity · C1554
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-250265cca335
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+The classification dependency of =sym5-fano-selmer= runs through
+stabilization for fixed global data. This note checks the change
+of characteristic in [[https://arxiv.org/pdf/2611.26750v1][Halleck-Dubé v1]] (HD) §1.14. The standard
+weighted identity is explicitly transferred in Waldspurger,
+Ann. Inst. Fourier 59 (2009), §8.7. That theorem is stated for
+ordinary endoscopic data. Here is a separate argument for the
+nonstandard identity. In particular it avoids inferring an
+unstated second conclusion just from the numbering of §8.7.
+
+Assume HD Theorem 17.9 in equal characteristic. For each fixed
+unramified paired root datum in HD §§17.1–2 including the
+rational identification of the Cartans, the same identity
+holds over local fields of characteristic zero of sufficiently
+large residue characteristic. The bound can be chosen for a
+finite list of such data. There is no bound here for a local
+identity at an assigned bad place. We do not review the global
+Hitchin arguments proving HD 16.6 or 17.9.
+
+* Reduce the stable recursion to a fibre integral
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-25013c203bad
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+Let \(K\) be a nonarchimedean local field with residue size
+\(Q\). Use \(H\) for any group in the recursion of HD 16.5,
+including the initial group, and \(M\) for its specified Levi.
+The recursion uses only the trivial endoscopic datum on \(M\).
+Thus it suffices to handle \(J_M^{H,1}\). The ordinary transfer
+factor in HD Proposition 16.3 for this input is one, with
+the matching \(M\)-stable class understood. In particular
+no nontrivial character of a cohomology set needs to be
+transferred.
+
+Take \(b\in\mathfrak c_M(K)\) regular for the ambient group.
+Write \(j:\mathfrak c_M\longrightarrow\mathfrak c_H\) for
+the finite map. In the regular fibre of \(\chi_H\) over \(j(b)\)
+use the definable subset
+\[
+ X_b=\{X\in\mathfrak h(O_K): X=\operatorname{Ad}(g)^{-1}Y,
+          \quad g\in H(K),\ Y\in\mathfrak m(K),\
+          \chi_M(Y)=b\}.
+\]
+Keep this existential condition. For two presentations the
+two \(Y\)'s are geometrically \(M\)-conjugate, and the entire
+centralizer in \(H\) lies in \(M\). Therefore the rational
+conjugator between them belongs to \(M(K)\). This proves
+simultaneously that different rational \(M\)-classes give
+disjoint pieces and that the weight \(v_M^H(g)\) is well
+defined. Indeed the Iwasawa vectors of HD 16.1 all translate
+by the same vector under left multiplication by \(M(K)\).
+For each fixed \(Y\) its piece has the quotient coordinates
+\(H_Y(K)\backslash H(K)\) with the integral condition imposed.
+This is exactly the sum of HD 16.3. There is no extra Weyl
+factor. The pieces are open and closed in the integral fibre
+by smoothness of the regular orbit maps and the finiteness of
+rational classes in a regular stable class.
+
+** Compatible measures
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-2500e7294a43
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+Choose integral volume forms in Lie algebra coordinates and
+on the Chevalley bases, and take Haar volume \(dh\) given at
+the identity by the Lie form. Write \(V_H=\int_{H(O_K)}dh\).
+On the Lie algebra of the centralizer use the volume form
+transported by \(d\chi_M|_{\mathfrak h_Y}\) from the base
+\(\mathfrak c_M\). It is invertible at regular points. Extend
+by translation to Haar measure \(dt\). This choice is invariant
+under stable transport. Across the paired groups choose the
+two base forms compatibly under HD 17.5, which is integral
+away from a finite set. Their differentials transport the
+centralizer measures under the paired Cartan map. This is
+the small-open-subgroup convention of HD 17.7. Equivalently
+it follows by the analytic inverse function theorem near the
+identity. Within the stable recursion the same \(M\) and
+the same measure are used on each side of each subtraction.
+
+Let \(D_H\) be the determinant of \(\operatorname{ad}Y\)
+on the quotient by its kernel, up to sign. Give the fibre
+the quotient differential \(\omega=dX/d\chi_H\), meaning
+the Gelfand–Leray form for the chosen base volume. At \(Y\)
+the derivative of the orbit parametrization on the quotient
+has absolute determinant \(|D_H|\). On transverse directions
+take \(\mathfrak h_Y\), where the map to the base has
+absolute determinant \(|\det dj_b|\) for our choice of \(dt\).
+Translation and adjoint invariance therefore give
+\[
+ |\omega|=\frac{|D_H|}{|\det dj_b|}\,\frac{dh}{dt}.
+\]
+The raw term of the recursion is consequently
+\[
+ |D_M|^{1/2} V_H J_M^{H,1}(b)
+ =|\det dj_b|\,|D_M/D_H|^{1/2}\int_{X_b}v_M^H(g)|\omega|.
+\]
+
+The prefactor on the right equals one outside a finite set
+of residue characteristics. On a split Cartan the Jacobian
+of basic homogeneous invariants is a constant times the
+positive-root product. It is alternating, divisible by all
+the corresponding linear forms and of their total degree
+by the degrees of Weyl invariants. It is nonzero by generic
+étaleness. Allow degree-one central generators. The constants
+for fixed integral choices are units after finitely many
+exclusions. Apply the chain rule to the two Cartan quotients
+to obtain \(|\det dj_b|^2=|D_H/D_M|\). This computation can
+be made over a splitting field of the regular torus with the
+extended absolute value. The descent bases for the unramified
+groups differ from integral split bases by units. In particular
+the regular centralizer itself need not be unramified.
+
+Thus there is a common scaling \(|D_M|^{1/2}\) for every term,
+and it agrees on the two sides because the paired roots differ
+by units for all sufficiently large residue characteristics.
+Remove it before applying any transfer principle. This avoids
+a square root of a motivic function.
+
+* Uniformity of the remaining integrals
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-24ff77a48ab2
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+Use the Denef–Pas language over the integers after excluding
+finitely many primes. The following details matter to the
+quantifier over all points \(b\).
+
+1. Fix the paired based root data and the finite cyclic
+   unramified descent action. Use integral monic polynomials
+   of the requisite degree with irreducible reduction as
+   parameters for a splitting algebra, and matrices for an
+   automorphism generating its cyclic Galois group. These
+   conditions are first order in fixed degree. On the two
+   sides descend the split pinned data with the same generator.
+   Include integral bases as parameters where needed. Operations
+   in the finite algebra are polynomial in its coordinates.
+   Invariant polynomial generators can be chosen integrally
+   away from finitely many primes by spreading out the
+   characteristic-zero generators and the Chevalley maps.
+   For example take homogeneous lifts of bases modulo products
+   of positive-degree invariants, equivariantly by averaging
+   the finite pinned action, and descend these spaces by
+   unramified descent. The Jacobian test above is unchanged.
+   Fixed denominators may always be cleared.
+
+2. A definable choice of arithmetic Frobenius among generators
+   is unnecessary. Changing generator replaces the automorphism
+   by a relatively prime power. It precomposes both actions by
+   the same cyclic automorphism. The invariant centres, the
+   relative lattices and the ellipticity tests are unchanged.
+   For induced groups use the action from the induced datum
+   \(\rho_s\) in HD 14.18, lifted with a pinning. This
+   construction commutes with precomposition of the Galois
+   action. In particular the same recursion, coefficients
+   and finite list of types work for each choice. The root
+   data are fixed, with finitely many elliptic induced terms
+   at each step and decreasing root systems. The equal
+   characteristic theorem applies to every resulting twist.
+   Thus the parameter family includes the desired group
+   without assuming uniform definability of the \(Q\)-power map.
+
+3. The weight can be evaluated by a fixed polynomial in the
+   differences \(H_P(g)-H_{P_0}(g)\) for parabolics with Levi
+   \(M\). Use the generic rational linear functional in the
+   weight formula of Cluckers–Hales–Loeser (CHL) §6.1,
+   (6.1.7) and Lemma 6.2.1. The differences are uniquely
+   determined by \(X,b\) and their integer coordinates are
+   definable by existential Iwasawa decompositions. No
+   representative \(g\) needs to be selected. Choose rational
+   volume on the relative space, transported across the pair.
+   This suffices since all the induced elliptic groups have
+   the same real central subspace in \(\mathfrak a_M\).
+   Thus the same volume normalization works throughout the
+   recursion. In particular the coefficients of the polynomial
+   are rational after fixing lattice coordinates. This use of
+   a fixed formula avoids ordering nonlinear expressions in
+   value-group variables.
+
+4. To integrate, partition by the first nonzero maximal minor
+   of \(d\chi_H\). Projection to the complementary coordinates
+   is étale there with uniformly bounded finite fibres by the
+   degree bound on isolated polynomial solutions. In these
+   coordinates the absolute form is additive Haar measure
+   times the inverse absolute minor. For each projected point
+   collect the valuation of the minor and the Iwasawa
+   differences in a tuple. List these integer tuples in
+   lexicographic order with repetitions. Each list has bounded
+   length, and its graph is definable by quantifying the
+   corresponding number of distinct points and requiring
+   that they exhaust the fibre of this piece. Hence summing
+   the finitely many weights times powers of \(Q\) gives
+   a constructible function. Change of variables on local
+   analytic charts gives exactly the indicated integral.
+   The regular integral fibre is compact and the weight
+   locally constant there on the indicated orbits. Thus
+   ordinary integrability suffices at every allowed parameter.
+
+5. Apply Cluckers–Gordon–Halupczok Theorem 4.3.1 to these
+   affine integrals, extending by zero outside the relevant
+   domains. \(V_H\) is also constructible, being
+   \(\#H(\mathbf F_Q)Q^{-\dim H}\) by smooth reduction.
+   Clear all the nonzero \(V_H\)'s and fixed rational
+   denominators in the recursion and the paired identity.
+   Its difference is now a constructible function on the
+   entire parameter space. Apply CHL Theorem 2.7.2 to its
+   identical vanishing. Here we use the specialization of
+   constructible functions on local fields, so an identity
+   only after integration in one characteristic is enough.
+
+For every sufficiently large finite residue field take its
+Laurent series field. HD 17.9 gives identical vanishing there.
+The equal residue field test proves the assertion for every
+mixed characteristic local field in the stated range. Outside
+the integral parameters all terms vanish. Indeed \(j\) is finite
+over the integral base, so integrality of \(j(b)\) would force
+integrality of \(b\) by integral closedness. This also covers
+an assertion stated on all regular elements.
+
+* Uniformity in rational rescalings
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-24fe40c58bca
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+For the semisimple simply connected groups in the nonstandard
+statement as given by Li §5.3, one can take a bound depending
+only on a rank bound. Indeed there are finitely many based
+root systems, pinned cyclic actions, standard Levi types and
+permutations of root and coroot lines in bounded rank. For
+each realizable choice fix one rational pairing \(\psi_0\).
+Any other such pairing differs on the target by scalars
+\(k\in\mathbf Q^\times\), one per orbit of simple factors.
+To see this, the quotient fixes each simple coroot line.
+For two adjacent simple coroots their sum is a coroot, so
+the scalars agree. Descent makes them equal on each orbit.
+Beyond the finitely many exclusions for \(\psi_0\), good
+characteristic for the new pairing says each \(k\) is a
+local unit.
+
+Consider one such orbit. Scaling the corresponding part of
+the Lie element by \(k\) preserves the integral test, all
+centralizers and absolute discriminants. In the recursive
+groups the same scaling acts on the corresponding ideal.
+Indeed their roots are drawn from that ambient factor and
+the induced action preserves the factor orbit. On centralizer
+Lie measures the additional determinant is a local unit.
+On the relative real space of dimension \(e\) for that orbit,
+transported volume changes by \(|k|_\infty^{-e}\). Every
+elliptic induced term has the same split centre, hence the
+same exponent in the weight. Meanwhile the index quotient
+in HD 17.9 changes by \(|k|_\infty^e\). The exponent is
+the rank of the ambient invariant coroot lattice minus
+that of the Levi invariant coroot lattice, exactly \(e\)
+by taking invariants over the rationals. The same calculation
+works in coinvariants since the ranks agree. The factors
+cancel. This proves uniformity in these rescalings and
+does not assert a bound for arbitrary varying central tori.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-24fd1023c3c9
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+The two potential normalization defects are settled in this
+reduction. The Cartan Jacobian cancels the discriminant ratio,
+and the compatible choice of centralizer measures avoids
+comparing volumes of unrelated maximal compact subgroups.
+The remaining dependency is the actual equal characteristic
+theorem with its stated coefficient. This reduction proves
+neither the twisted descent theorem nor its trace formula use.
+The controlling primes here are the places outside a finite
+set in a global application. This does not address the small
+residue characteristic local packet assertions directly.
+
+Sol checked the orbit count, Jacobian and common scaling.
+Terra checked the generator quantifier and uniform finite
+fibre summation. Their checks concern this reduction, not
+the proofs of the imported vanishing or integration theorems.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a27822-ff63-709b-a293-24fcf4d8ed4f
+:ADDED: [2026-12-14 Mon 22:18]
+:END:
+
+Partial reads of these PDFs, with SHA-256.
+- [[https://arxiv.org/pdf/2611.26750v1][HD v1]] §1.14, Definitions 2.1, 14.18, 16.1, 16.5,
+  Proposition 16.3, §§17.1–2, especially 17.3–9.
+  =c02813f2fa918d3256c7032d4e903f56e5612eaf16266b742e95334bff4b4aed=.
+- [[https://doi.org/10.5802/aif.2476][Waldspurger, Ann. Inst. Fourier 59]], §§7.3 and 8.7.
+  =583f1ed637c67f873e3d085b185cbc47efc7767b38c845a674df406e03e4ff51=.
+- [[https://arxiv.org/pdf/0712.0708v1][CHL v1]] §§2.7, 2.9, 6.1–2 and 9.3.
+  =09824ebcc29f31d69fe65496caf8444907ea96ba3f954b7569e85286a6022ffc=.
+- [[https://arxiv.org/pdf/1111.4405v2][Cluckers–Gordon–Halupczok v2]], Theorem 4.3.1.
+  =a58248be5dbd8d7267dfda52d9c33b6ce33c785b2d70f3eb319932af962f30ad=.
+- [[https://arxiv.org/pdf/1006.4780v1][Wen-Wei Li v1]], §5.3, (5), Conjecture 5.3.1 and
+  references 13–15. Li explicitly includes the erratum in
+  the direction of the index quotient.
+  =ab3cd5d4f16550644e5cb54faef81d932b5fa55db3a704dc2ed45999d4790ef9=.
