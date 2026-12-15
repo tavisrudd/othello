@@ -63,6 +63,27 @@ Write \(H(x)=(\pi/4)\sum_{n\ge1}V(nx)/n^4\) for the fourth-order leakage profile
 \]
 The two transformations are absolutely convergent on bounded periodic functions. They follow by inverting the dilation sums with Möbius inversion, or comparing the coefficients of each \(V(nx)\) prime power by prime power. The second is a positive combination. This is a relation between the profiles. It does not identify the two finite optimisation problems.
 
+* A shape invariant and a check on constants
+:PROPERTIES:
+:ID: org:01a277e1-7a70-73a6-a087-3b921eccc43f
+:ADDED: [2026-12-14 Mon 21:06]
+:END:
+
+Compare two reduced base ratios \(a/c,a/c'>2\) with the same numerator. On each Farey sequence write \(D=p/a\) and let B be the positive grid integral at the chosen base. The *whole* asymptotic expansion of
+\[
+              \frac{\Theta(p/b)-\Theta(a/c)}{a B}
+\]
+in D depends only on a and the side, by [[file:../C1624/rational-second.org][the second reconstruction]]. The two sequences need not use identical values of D. This is equality of the coefficients with that normalization. For arbitrary approaches one can compare the first coefficients at the same scaled distance \(c^2 x\) without a Farey restriction.
+
+In particular write \(L_+=C_{1/a}\) and \(L_-=-C_{-1/a}\) for the two positive magnitudes, in scaled distance. The ratio \(L_+/L_-\) is independent of c. Their product satisfies
+\[
+                   L_+ L_-=4 B^2
+             \frac{(\pi/a)\cot(\pi/a)}{1-4/a^2}.
+\]
+Indeed each constant equals \(2B\) times its corresponding integer-base value. Multiply the two beta integrals using
+\(M_z=\Gamma(1/2+z)/(\sqrt\pi\Gamma(1+z))\)
+and apply reflection to both gamma pairs. This gives an additional normalization check when the proof is presented on the Turán axis. The two leading magnitudes in ordinary units multiply by an extra \(c^4\) because the exponents sum to two.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a277dc-62ac-71d3-a5ac-f5312e81becc
