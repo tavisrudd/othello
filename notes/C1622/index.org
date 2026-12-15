@@ -56,3 +56,4 @@ Directed audit and proofs are in [[file:report.org][the 2026-12-14 report]].
 [[file:mixed.org][Sharp lost fraction from reference and mixed words]].
 [[file:quantile-check.org][Local cleaning proof for the rank-to-energy estimate]].
 [[file:mixed-check.org][Independent mixed-word review and exponentially close endpoint]].
+[[file:../C1630/index.org][C1630 · transversal-survival revision]].

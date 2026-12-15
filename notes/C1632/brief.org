@@ -1,0 +1,30 @@
+#+title: transversal-leakage-cost · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1624/index.org][C1624]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-da03-7362-85e8-6254c2580694
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For quantum information and approximation theory. What is the smallest peak loss when the mean is constrained? The two individual optima are incompatible. Give the sharp peak constant, attainable budget region and certified finite approximations. Stay with the fixed-generator model.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-da03-7362-85e8-62535d153202
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Start with [[file:../C1624/report.org][the circle criterion]] and [[file:../C1624/frontier.org][quadratic budget certificates]]. Use [[file:../C1624/polygon-check.org][the real envelope]] and [[file:../C1624/oscillation-audit.org][the exact fourth-order law]] to explain why finite polygon contacts do not yield an ordinary fourth Taylor coefficient. Independently the mean has [[file:../C1624/asymptotic-check.org][second coefficient −11/12 and stability]]. Preserve the exact derivative constant on fine grids.
+
+A guide should show the two optimal schedules, the cost of insisting on one, and the polygon phase after magnification. Attribute the old rational grid via [[file:../C1624/theta-lit.org][the Turán comparison]]. Keep the graph-theory paper [[file:../C1627/index.org][C1627]] independent. Audit both limit orders and the operator-to-measure realization. Distinguish curvature in the scaled limit from corners in the original curve.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-da03-7362-85e8-6252d815c788
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

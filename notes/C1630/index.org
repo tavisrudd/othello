@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1630
+:LANE:     ame-lu
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Review the C1622 private extension for a cohesive revision of transversal-survival, with literature and editorial checks before drafting.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277dc-f5cd-7651-9d1d-2c5e13014d6c
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 21:02]
+  Note: Private extension checked under C1622. Compare to primary sources and prepare the revision decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1630 — transversal-survival — Settle prescribed targets and the fraction of lost logical directions
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277dc-f5cd-7651-9d1d-2c5d75f59b39
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+transversal-survival — Settle prescribed targets and the fraction of lost logical directions
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277dc-f5cd-7651-9d1d-2c5ca6255fb2
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Private comparison and editorial planning in this card. After approval revise papers/transversal-survival under the paper and release rules.
+
+* TODO transversal-survival — Settle prescribed targets and the fraction of lost logical directions
+:PROPERTIES:
+:ID: org:01a277dc-f5cd-7651-9d1d-2c5b07235e28
+:ADDED: [2026-12-14 Mon 21:01]
+:END:
+
+Follow [[file:brief.org][the proposed editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1622/index.org][C1622]].

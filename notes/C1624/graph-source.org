@@ -9,6 +9,8 @@
 
 Background and positive identification, zero sources read at full text, one partial source used for a claim. This is neither forward-citation closure nor a negative search. The exact finite candidate for the high-frequency interpolation in [[file:oscillation-audit.org][the fourth-order result]] has a direct predecessor. Keep the attribution with the proof even if self-contained. For the additional graph questions see [[file:theta.org][cusps]] and [[file:uniform.org][uniform expansion]].
 
+The follow-up [[file:theta-lit.org][Turán comparison]] identifies earlier work on the polynomial, sampling positivity, continuity and the uniform big-O estimate. Read both records before writing the attribution. The candidate is older than BPT.
+
 * Source register
 :PROPERTIES:
 :ID: org:01a277d5-d048-7110-8b01-e5c605cbcf29

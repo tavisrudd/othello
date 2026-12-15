@@ -12,7 +12,7 @@ Use [[file:theta.org][the notation and Bachoc–Pêcher–Thiéry input]]. For r
  \Theta(q)=q-\frac2q\sum_{n\ge1}\frac{\{nq\}(1-\{nq\})}{n^2}
                          +O(q^{-2}).
 \]
-The implied constant is absolute. The series is continuous and periodic. Compare Theorem 5.1 of BPT, whose stated asymptotic fixes b and whose explicit estimate assumes \(p\ge4 b^3/\pi\) for \(b\ge3\). Our first term detects the residue including nonintegral phases arbitrarily close to an integer. The error is absolute. It does not give the fixed-integer cusp of [[file:theta.org][the companion calculation]].
+The implied constant is absolute. The uniform order without the explicit profile follows from earlier Turán results. See [[file:theta-lit.org][the primary comparison]] for the old estimates and the irrational product. The series is continuous and periodic. Compare Theorem 5.1 of BPT, whose stated asymptotic fixes b and whose explicit estimate assumes \(p\ge4 b^3/\pi\) for \(b\ge3\). Our first term detects the residue including nonintegral phases arbitrarily close to an integer. The error is absolute. It does not give the fixed-integer cusp of [[file:theta.org][the companion calculation]].
 
 * Exact periodization
 :PROPERTIES:

@@ -1,0 +1,30 @@
+#+title: transversal-survival · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1622/index.org][C1622]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-d6ed-7413-a75d-696dac99035a
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For quantum coding and fault-tolerance readers. A target can force exponential loss on a definite fraction of logical dimensions while a fixed encoded qubit survives far better. Distinguish preserving a single direction, a prescribed subspace and all directions. Put the arbitrary finite updates and the continuous path corollary under the same survival definition.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-d6ed-7413-a75d-696c029053fd
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Use [[file:../C1622/report.org][the paired cylinders]] and [[file:../C1622/second.org][the spectator audit]] to show that even the full Pauli filtration cannot predict best-input cost. Shorten the all-input upper bound using [[file:../C1622/mixed.org][mixed words]] where its hypotheses hold. Keep the inverse argument for genuinely unrestricted distance and updates. For the fraction theorem combine [[file:../C1622/quantile-check.org][local energy]], [[file:../C1622/mixed-check.org][the near-endpoint bound]] and [[file:../C1622/two.org][unique completion]]. Use the first repeated-share model with omitted colours as specified in mixed.org. The exact ceiling for arbitrary N at the limiting fraction in the global regime remains open.
+
+A guide should juxtapose equal filtration staircases and different singular-value plots, then show why a partial permutation with one blank cannot change. Check local erasure assumptions, every allowed update, and whether constants are uniform in the logical dimension. Compare approximate transversality and logical subspace protection.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-d6ed-7413-a75d-696bc7943549
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

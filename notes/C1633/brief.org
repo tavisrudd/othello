@@ -1,0 +1,30 @@
+#+title: local-circuit-traversal · proposed revision
+#+date: 2026-12-14
+
+Proposed editorial scope from [[file:../C1623/index.org][C1623]]. The released version and the private extensions have different evidence dates.
+
+* Headline and audience
+:PROPERTIES:
+:ID: org:01a277dd-db8b-777e-afbd-51586c0190a3
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+For quantum complexity and Hamiltonian simulation readers. Exactly two-qubit gates already attain the sharp transfer bound on three qubits. For the commuting construction the minimum peak energy changes order across the soundness threshold. Explain the unrestricted data problem separately from the extra condition that both data operators commute with one another.
+
+* Proof spine and checks
+:PROPERTIES:
+:ID: org:01a277dd-db8b-777e-afbd-515707cfeb9e
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Use [[file:../C1623/report.org][the signed probability and Gram constructions]] and [[file:../C1623/second.org][the independent audit and short circuits]]. Show how the untouched bit constrains each step and why changing the soundness parameter changes the cheapest route. Keep fixed-β powers and the uniform transition window together. The four-line construction for two-sided imperfections supersedes an invalid private three-line attempt.
+
+Check the prescribed product endpoints for m≤6, the extra workspace for the upper construction and the distinction between transfer energy and a complexity-theoretic promise. Compare recent commuting Hamiltonian connectivity and traversal results. No stronger hardness claim without a separate reduction.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a277dd-db8b-777e-afbd-51560eca856c
+:ADDED: [2026-12-14 Mon 21:02]
+:END:
+
+Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.

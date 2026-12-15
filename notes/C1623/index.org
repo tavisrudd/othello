@@ -51,3 +51,4 @@ Read the relevant current paper. Attack the least secure step. Record proof chec
 
 [[file:report.org][Directed audit, exact two-qubit traversal and optimal commuting soundness]]
 [[file:second.org][Independent check and exact short-circuit bounds]].
+[[file:../C1633/index.org][C1633 · local-circuit-traversal revision]].

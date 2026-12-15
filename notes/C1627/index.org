@@ -45,3 +45,4 @@ Private work in notes/C1627. Verify both exponents, constants, prior attribution
 Use [[file:../C1624/rational.org][the main proof]], [[file:../C1624/uniform.org][large ratios]], [[file:finite.org][finite sampling]], [[file:../C1624/graph-source.org][the grid precedent]] and [[file:../C1624/theta-lit.org][prior results]]. See [[file:brief.org][editorial brief and gates]].
 [[file:../C1628/index.org][C1628 · optional contact after verification]].
 [[file:consequences.org][Real extension, Turán constants and the two variance profiles]].
+[[file:../C1624/rational-second.org][All orders on Farey neighbours]] · [[file:../C1624/rational-check.org][Independent error bound]].
