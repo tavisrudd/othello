@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1668
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested the same staged hook review from a fresh Fable reader.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:ID: org:01a27b6c-bf87-740d-8fa5-8f0561400718
+:ADDED: [2026-12-15 Tue 13:37]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 13:37]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
+#+title: C1668 — Independent Claude Fable hook review of paired cover
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b6c-bf87-740d-8fa5-8f045f9653f6
+:ADDED: [2026-12-15 Tue 13:37]
+:END:
+
+Independent Claude Fable hook review of paired cover
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b6c-bf87-740d-8fa5-8f03e1e61ed7
+:ADDED: [2026-12-15 Tue 13:37]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Independent Claude Fable hook review of paired cover
+:PROPERTIES:
+:ID: org:01a27b6c-bf86-767c-9583-7786c98165e1
+:ADDED: [2026-12-15 Tue 13:37]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
