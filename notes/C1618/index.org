@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1618
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1602 and C1607 passed directed proof checks. Tavis authorized a focused publication, consolidating by reader.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 19:15]
   Note: Prepare one paper on the sharp cost law and physical realization.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 19:32]
+  Note: First local preprint v0.1.0 verified after two rounds of review. Tavis handles release.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@
 
 Create papers/transversal-leakage-cost, register and index it, obtain cold reports and verify a first local export.
 
-* STARTED Sharp mean leakage for a fixed transversal generator — integrated preprint
+* DONE Sharp mean leakage for a fixed transversal generator — integrated preprint
 :PROPERTIES:
 :ID: org:01a2777b-e765-710d-bb84-c2c84193e93a
 :ADDED: [2026-12-14 Mon 19:15]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 19:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 19:32] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

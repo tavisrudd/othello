@@ -78,3 +78,14 @@ Export audit 12 sources, zero findings. No external priority assertion.
   A dormant parity observable witnesses distance for every law.
 - The sharp leading peak constant, optimal auxiliary overhead and
   time-dependent improvement are open. No blocker for the mean law.
+
+* Export
+:PROPERTIES:
+:ID: org:01a2778b-435d-721c-ab1a-6c9a9fd97890
+:ADDED: [2026-12-14 Mon 19:32]
+:END:
+Verified all twelve source files bytewise and the 15-file manifest.
+Standalone make check passed, clean HEAD at v0.1.0,
+568b1b10fd2bc165f086bad1dc57f66edaa0c5b8. Summary 6242f9c includes
+the transversal-survival refresh, preserving the two existing atlas
+differences at README lines 170 and 172. No public action.

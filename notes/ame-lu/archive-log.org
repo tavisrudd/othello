@@ -37,6 +37,7 @@
 - [2026-12-14 Mon 19:16] [[file:../C1602/index.org][C1602]] — Directed checks pass and literature comparison recorded. Sharp law consolidated into C1618.
 - [2026-12-14 Mon 19:16] [[file:../C1607/index.org][C1607]] — Short realization passed with a smaller label count. Include in C1618.
 - [2026-12-14 Mon 19:29] [[file:../C1617/index.org][C1617]] — Reviewed discrete extension including prescribed-target theorem. Verified standalone v0.2.0 at clean local HEAD.
+- [2026-12-14 Mon 19:32] [[file:../C1618/index.org][C1618]] — First local preprint v0.1.0 verified after two rounds of review. Tavis handles release.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
