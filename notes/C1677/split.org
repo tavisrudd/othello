@@ -1,0 +1,189 @@
+#+title: C1677 · Two Green types over a single split prime
+#+date: 2026-12-15
+
+* What changes
+:PROPERTIES:
+:ID: org:01a27bfa-74ff-74da-97a4-2778099b1a3c
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+
+In the direct argument of =sym5-fano-selmer= we can drop both
+inert auxiliary prescriptions of [[file:../C1674/regular.org][C1674]], including their
+principal twisted matching and the second interpolation. Keep
+the two global transfers of [[file:descent-referee.org][the cold module review]]
+and require ordinary split local identification for the second
+transfer at the two places below. The first descent needs no
+prescribed inert test. The price is [[file:square.org][one residual matrix lemma]].
+There is no change to the moving inert prime of level raising.
+
+* Choose the prime after the first theta pairing
+:PROPERTIES:
+:ID: org:01a27bfa-74ff-74da-97a4-2777f0faaa84
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+
+Take F⁺=Q(√3), F=F⁺(√−11) and E=176c2. Before varying
+the raising depth, choose one rational prime t>1000 outside
+all finite exceptions with
+
+- complete splitting in F,
+- scalar action of order seven on E[29] by arithmetic Frobenius,
+- t ≡ 1 modulo 7 and t ≡ 4 modulo 13.
+
+Indeed [[file:../C1554/discriminant.org][the residual image]] is GL₂ over the field of 29
+elements. Its abelianization is the determinant, so any
+intersection with F(μ₇,μ₁₃) lies in Q(μ₂₉), totally ramified
+at 29. The abelian field is unramified there. The other
+three prescriptions are independent by ramification at 7
+and 13. Apply Chebotarev. In particular t modulo 29 has
+order seven by the determinant. Hence 29 does not divide
+t⁶−1. The congruence modulo 13 has order six.
+
+At both places of F⁺ over t prescribe on the projected
+cuspidal τ the inflated cuspidal representation of GL₆
+over the residue field attached to a generator of the
+character group of the field of t⁶ elements. Its orbit
+has length six. The dual generator is equally suitable.
+Use [[file:../C1554/auxiliary.org][the finite flag calculation]] twice. The projection
+to τ is on the product itself, with σ₁ its conjugate.
+In particular, if using the inert alternative, the function
+on the inducing coset in C1674 must have character χ for
+a prescribed χ on τ. Inverting all six characters has no
+effect on any arithmetic conclusion.
+
+The fixed Green type forces its own inertial support.
+For an irreducible local representation containing it,
+extend the central character on units to the given action
+of a scalar uniformizer. The type subspace is then stable
+under the center times the maximal compact. Extend the
+residue character of the unramified degree-six extension
+by this uniformizer value. Compact Frobenius reciprocity
+and irreducibility of the resulting compact induction
+identify the local representation. By [[https://www.ms.u-tokyo.ac.jp/~mieda/pdf/explicit-LLC.pdf#page=35][Mieda 5.1 and 5.3]]
+its Weil representation is induced from this character up
+to an unramified twist. Ordinary split transfer and GL
+compatibility are used here. All subsequent rank corrections
+and the splitting character μ are unramified at t. Thus
+on the weight-zero six-block R of the rank-seven system
+a tame generator acts diagonally with eigenvalues
+\[
+                 \xi,\xi^t,\ldots,\xi^{t^5}
+\]
+of order t⁶−1. Frobenius permutes the lines cyclically.
+These conclusions survive duals and choice of place above
+a split prime. Frobenius semisimplification in compatibility
+does not affect inertia or this permutation. Monodromy
+commutes with inertia and so is zero. On any stable lattice
+the six inertia idempotents are integral after coefficient
+extension. The reduction is already irreducible by this
+cyclic permutation. In particular the residual global
+six-block is absolutely irreducible as well.
+
+* Three uses of the same cyclic inertia
+:PROPERTIES:
+:ID: org:01a27bfa-74ff-74da-97a4-2776fe05010d
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+
+1. The element of order seven acts as one primitive scalar
+   on R in characteristic zero since t ≡ 1 modulo 7. It
+   supplies the translates in [[file:../C1554/odd-by-parity.org][the odd invariance test]].
+2. An element of order 13 in the tame image has six
+   distinct nontrivial eigenvalues, including after reduction.
+   The singleton gives the seventh line. The same inertia
+   element works simultaneously at all conjugate places by
+   transport, since the 13-primary tame quotient is procyclic
+   and each character used is primitive on the indicated
+   quotient. Its 29-cyclotomic value is one. This gives
+   [[file:../C1554/pel-shift.org][the two split generic factors]] by Chebotarev.
+3. Use a pro-13 Sylow of inertia in [[file:../C1554/finite-odd.org][the integral image proof]],
+   including the conjugate system. It fixes the entire
+   elliptic lattice and maps trivially under the residual
+   cocycle on its kernel. The residual seven lines on each
+   factor are distinct. Any containing finite 13-Sylow of
+   the residual image of that cocycle kernel is diagonal
+   in these lines since 13 exceeds seven. Its normalizer
+   acts by permutations with diagonal kernel, hence has
+   order prime to 29. The same Sylow argument gives the
+   full lattice after intersecting both odd kernels. We
+   do not need a characteristic-zero realization of the
+   residual cocycle quotient.
+
+* A fourth use by varying the square
+:PROPERTIES:
+:ID: org:01a27bfa-74ff-74da-97a4-2775e9ee44ec
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+
+Choose s₀ in the absolute Galois group of F⁺ lifting
+arithmetic Frobenius at a place over 13. As in
+[[file:../C1554/combined-place.org][the elliptic calculation]], this is in the nontrivial
+coset for F/F⁺ and has residual elliptic roots 5,20 of
+orders 14 and 7. We make no local assumption on R at 13.
+Write K for the kernel of E[29] on the absolute Galois
+group of F and Γ for its image under the residual six-block
+r. This kernel is larger than the full lattice kernel used
+in step 3. It contains the inertia at t and the seventh
+power of its local Frobenius. Thus Γ contains both the
+diagonal generator and a monomial six-cycle.
+
+The corrected block is conjugate self-dual. This also
+follows from its unitary normalization at almost all
+unramified split places, density and semisimplicity.
+Hence \(r(s_0 h s_0^{-1})=A r(h)^{-{\rm t}} A^{-1}\)
+for some invertible A over the algebraic closure, by
+absolute residual irreducibility. The automorphism
+normalizes Γ. Applying it twice and using Schur's lemma
+gives \(r(s_0^2)=a A A^{-{\rm t}}\) for a scalar a.
+Since \(s_0^{14}\in K\), the seventh power condition
+of [[file:square.org][the lemma]] holds. For k in K,
+\[
+ r((k s_0)^2)=a(r(k)A)(r(k)A)^{-{\rm t}}.
+\]
+Choose k by the lemma. This preserves both residual elliptic
+roots and puts all six odd roots outside the prime field.
+Use the prime-to-29 part in the compact image of the full
+elliptic lattice, the quadratic quotient and the residual
+odd data with their conjugates. The elliptic reduction
+is unchanged. The square on r has order prime to 29 by
+the distinct roots, so it too is unchanged. Equivalently
+take compatible powers congruent to one on the finite
+prime-to-29 image and tending to zero on the pro-29 part.
+
+The fixed sign on the simple elliptic line is still positive.
+Continue with [[file:../C1554/exact-depth.org][the affine translation and scalar adjustment]].
+The odd test at the moving prime requires a simple central
+root one and avoidance of the prime field, as checked in
+[[file:../C1554/finite-odd.org][the precision audit]]. Ratios with the singleton and products
+with even roots are controlled because all even residual
+roots lie in the prime field. The two-factor regularity
+test for concentration uses step 2 separately. No ratio
+condition on distinct off-center roots of this square
+is used.
+
+* Read depth
+:PROPERTIES:
+:ID: org:01a27bfa-74ff-74da-97a4-2774b2a5abb0
+:ADDED: [2026-12-15 Tue 16:12]
+:END:
+
+Mieda, Geometric approach to the explicit local Langlands
+correspondence, 55-page author PDF, cache Mieda-explicit-LLC,
+SHA-256 7a51b8251227ca18036d3f5617a4143102188402fbb98dd872ed471863e01bbf.
+Partial check of pp. 35–36, Definition 5.1, Theorem 5.3 and
+the unramified rectifier. The general theorem is imported.
+The initial global and arithmetic inputs are those of the
+linked notes. The split transfer must hold at the specified
+ramified places.
+
+For this last requirement, [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse, Corollary 5.3]]
+explicitly says unramified *or split*. Its proof on p. 44
+attributes this to transfer. Hence both t-components are
+covered including their ramification. Partial primary check
+of pp. 43–44, cache Labesse-CBCM-2011, PDF SHA-256
+5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865.
+Use Dalal's proof for the gap condition as in the referee
+report. For the first transfer keep all proper matches fixed
+before interpolation and use Hamann–Lee Assumption 1.8,
+Table (1) and Theorem 5.2. No second comparison at inert
+prescribed types remains.
