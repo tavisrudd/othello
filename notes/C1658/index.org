@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1658
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested Astra high to reopen the whole tower, identify missed opportunities and use priority judo at any ceiling. Distinct from the local C1014 comparison.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 12:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+- Card state STARTED → DONE [2026-12-15 Tue 12:41]
+  Note: Private m=8 proof and independent replay in 0b781da15. Period conclusions conditional. All discoveries part of requested tower review.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
@@ -38,10 +42,15 @@ Compare the recent advances briefing and current portfolio with the tower.
 Deliver a dated assessment, strongest concrete deduction or obstruction,
 priority boundaries, evidence gaps and a ranked next test. No manuscript edits.
 
-* TODO Revisit the Dickson tower after recent advances and new portfolio results
+* DONE Revisit the Dickson tower after recent advances and new portfolio results
 :PROPERTIES:
 :ID: org:01a27b2d-7914-73ea-b93f-3274e739b3b7
 :ADDED: [2026-12-15 Tue 12:28]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 12:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
 
 Astra high leads the independent revisit. Separate imported results, checked
