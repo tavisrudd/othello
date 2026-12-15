@@ -1,0 +1,212 @@
+#+title: Which classification theorem is needed at each step · sym5-fano-selmer
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-449c924714d8
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+For the direct proof import the quasi-split discrete spectrum
+at one specified split supercuspidal place, the near-equivalence
+theorem on the other forms, and the generic global packet
+formula with its local LLC. There are three distinct uses.
+The first already forces simplicity. The local pairs in the
+third are explicitly treated in the proof of the JEMS theorem.
+
+This is a theorem-application audit. It neither referees
+the classification literature nor independently proves
+stabilization. The classification still depends upstream on
+recent work. No use of a missing general Galois comparison
+in the Peng argument is made here.
+
+* Force simplicity before using the inert prescription
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-449b96639cd4
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+Use the globally hyperbolic skew-Hermitian space in
+[[file:assembly.org][the fixed choices]]. Scaling by a trace-zero element gives a
+quasi-split unitary group. The [[file:auxiliary.org][compact type]] at the good
+split place \(t\) survives projection to a cuspidal
+\(\sigma_1\), up to dual. Its only use here is to ensure
+supercuspidality of \(\sigma_{1,t}\). An unramified central
+twist does not matter.
+
+Apply Mok 2.5.2 with the untwisted split transfer normalization
+\(\chi_+=1\), (2.5.1), and the localization after 2.4.11.
+The split local packet consists of the prescribed GL
+representation. If there are two or more distinct real
+exponents in the decomposition on p. 29, this is full
+proper parabolic induction. No subquotient is supercuspidal.
+With one common exponent, remove the scalar twist. By (2.2.11)
+the ordinary GL parameter is the sum of the underlying
+Weil–Deligne blocks twisted by the successive weights of
+each Arthur factor. A global direct sum contributes multiple
+nonzero summands at this place. An Arthur factor of dimension
+greater than one also contributes multiple summands. Neither
+is compatible with the irreducible Weil parameter with zero
+monodromy of a supercuspidal representation of GL. Thus the
+global parameter is already simple generic.
+
+Keep the inert prescription. Its six-dimensional induced
+parameter and action on inertia are needed for the later
+residual tests. Now use the generic local packet description
+and disjointness to read that parameter at the specified
+place. The simplicity inference no longer depends on reading
+it there. In particular this order does not require a
+classification of arbitrary nongeneric packets on inner forms
+at the bad primes.
+
+The split compact type cannot simply be tested by weak transfer
+at almost every place. The projected summand depends on the
+choice of the type and of \(t\). Varying this construction
+would not furnish arbitrarily many tests for that one summand.
+Chen–Zou Remark 2.7(1) and the Case U argument in Lemma 6.14
+are consistent with the use of Mok here.
+
+* Pure inner forms and the local pairs
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-449acb0c9385
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+Use the global Hermitian spaces, not just local isomorphism
+classes of unitary groups. The definite and the indefinite
+spaces have a compact real place and hence Witt index zero
+over the base. Chen–Zou 2.1 supplies near equivalence.
+For a fixed contributor exclude Arthur strings by
+[[file:split-test.org][varying the test prime]] or at the exact definite character by
+the tempered spectra in [[file:packet-forcing.org][the definite comparison]]. Then
+use 2.6, the given generic parameter and one common Whittaker
+reference. Its global blocks are individually conjugate
+self-dual of the requisite parity. Localization takes a
+whole block to a local representation which need not be
+irreducible. The argument needs the global parity condition
+on those blocks. It does not require every irreducible local
+constituent to be conjugate self-dual.
+
+The first bullet after JEMS (2.3) is in tension with this
+last distinction. There is direct evidence in the *proof*
+of the theorem for the intended domain. In §6.2, equation
+(6.3) on p. 4797, the local decomposition reads
+\[
+              \phi=\varphi+\phi_0+(\varphi^c)^\vee .
+\]
+The exponents in \(\varphi\) can be zero for summands outside
+the specified good parity. The authors identify the component
+group with that of \(\phi_0\), impose Witt index at least
+\(\dim\varphi\), and describe the packet by induction.
+Lemma 6.5 proves irreducibility in this almost tempered
+setting. Lemma 6.8 uses this reduction to prove the two
+required local assertions from their good parity versions.
+Remark 6.1 supplies the strict exponent bound for localizations
+of the global generic blocks. The same paired input is
+covered in local Chen–Zou 2.5.1(7)–(8). Thus the generic
+application is supported by an explicit step in the proof.
+[[file:../C1564/index.org][C1564]] remains the wording question.
+
+Concretely, the automorphisms preserving the pairing on a
+non-self-dual constituent of multiplicity \(m\) and its mate
+form \({\rm GL}_m(\mathbf C)\), acting contragrediently on the
+second multiplicity space. This is connected. Thus the
+block sign there is trivial in the component group. At the
+moving inert place the three even unramified pairs require
+Witt index three. The original definite hyperspecial member
+is on that form, and (5.13) compares on the same definite
+group. This is no assertion of a spherical member on the
+other even form. In odd rank the three pairs leave the
+singleton, with index three on the local Hermitian spaces
+of dimension seven. For a finite tuple already occurring
+there is no new finite relevance condition when changing
+only an archimedean coordinate. The remaining real labels
+and their Hodge degrees are as in [[file:labels-audit.org][the real calculation]].
+In particular the odd comparison needs only the sign of the
+six-block in [[file:packet-forcing.org][the full finite part argument]].
+
+Chen–Zou explicitly obtain their pure-inner generic formula
+independently of KMSW. One need not stack two global generic
+formulas as independent hypotheses here. This observation
+does not remove the normalized local LLC or prove that no
+other result in the argument ever cites KMSW.
+
+* Upstream arithmetic inputs
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-4499703ef322
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+1. Atobe, Gan, Ichino, Kaletha, Mínguez and Shin v3 §0.4
+   identify the residual twisted weighted fundamental lemma
+   needed by the quasi-split classification. Their Theorems
+   1.8.1 and 1.9.1 cite the parts of Mok 3.5 being supplied.
+   Theorem 1.10.5 and Corollary 1.10.7 explicitly assume
+   Hypothesis 1.10.4. This is the tempered case at that rank
+   and the smaller standard dimensions in the classification
+   induction. The co-tempered result enters at the local
+   step of Mok §8.2. It is not a free-standing proof of LIR
+   for every parameter. Use the classification including
+   the surrounding induction, as in their §§0.1–2.
+2. For the reduction cite the *weighted* paper [W4] in
+   Atobe et al. §0.4, Waldspurger, Math. Ann. 343 (2009),
+   §§3.5–8, DOI [[https://doi.org/10.1007/s00208-008-0267-7][10.1007/s00208-008-0267-7]].
+   HD v1 §1.14 points to [Wal11] with these numbers but its
+   bibliography gives the other title without “pondéré”.
+   Use the explicit attribution in Atobe et al. and check
+   the nonstandard coefficient against Li §5.3 (5) including
+   his reference to the erratum. The full Math. Ann. text
+   was not retrieved. Theorem 3.8 remains an import via
+   these sources, without an independent proof check.
+3. For the standard Lie algebra identity take HD 16.6 and
+   Waldspurger, Ann. Inst. Fourier 59 (2009), §8.7. For the
+   nonstandard one take HD 17.9 and the
+   [[file:weighted-transfer.org][separate characteristic-change argument]]. Both use large
+   residue characteristic. For fixed unramified forms the
+   Weyl groups and finite pinned actions have fixed orders.
+   The paired scalar freedom in the semisimple simply
+   connected case imposes no unbounded exclusion by the
+   last calculation there. At the global stabilization step
+   HD §1.14 invokes Mœglin–Waldspurger X with the finite set
+   of excluded places enlarged. This is a statement about
+   the hyperspecial identities away from that set. It does
+   not require a lower bound on the coefficient prime or a
+   new computation of a twisted integral at 13, 29 or \(t\).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-4498bdf2d5f5
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+The split supercuspidal test settles two questions at once.
+The paired local summands cause no extra component label.
+The actual Witt-index test is indispensable. The upstream
+characteristic restriction and the citation mismatch are
+different issues. The latter has a precise replacement
+reference. The remaining reliance on the published reduction
+and stabilization, the recent equal characteristic work
+and the assembled classification is explicit. There is no
+independent verification here of all their proofs. This is
+not an additional conjecture about the curve.
+
+* Sources and reading limits
+:PROPERTIES:
+:ID: org:01a27825-5974-762f-91e4-44971e709ab2
+:ADDED: [2026-12-14 Mon 22:20]
+:END:
+
+Partial primary reads. Sol checked the JEMS reduction and
+Terra the split localization. Source hashes for HD, Li and the
+characteristic step are in [[file:weighted-transfer.org][the transfer record]].
+- [[https://arxiv.org/pdf/1206.0882v5][Mok v5]] (2.2.11), pp. 29, 33–35, §8.2 opening.
+  =48be19203a9dc55ffc6df58f68e391490c8411afb0af6d72aa7edb8c5d6136df=.
+- [[https://doi.org/10.4171/JEMS/1564][Chen–Zou, JEMS 27]] §§2.1–3, Theorem 2.6, Remark 2.7,
+  Remark 6.1 and §6.2 through Lemma 6.8. Local sources in
+  [[file:../C1564/contact.org][the local comparison]]. Journal PDF
+  =0ef48790281a8d8ee952f67d71dc39273f39149ca881faa8ca1a3f01b1afc860=.
+  [[https://arxiv.org/pdf/2103.07956v3][Preprint v3]], introduction and Case U in 6.14,
+  =e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5=.
+- [[https://arxiv.org/pdf/2410.13504v3][Atobe et al. v3]], introduction, §§0.1–2, 0.4,
+  1.8–10 cited statements and bibliography [W4].
+  =7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23=.
