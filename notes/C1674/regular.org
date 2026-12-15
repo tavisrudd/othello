@@ -1,0 +1,287 @@
+#+title: C1674 · A matched regular torus test for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Replacement lemma
+:PROPERTIES:
+:ID: org:01a27be8-8224-71f5-b761-5d9763abec75
+:ADDED: [2026-12-15 Tue 15:52]
+:END:
+
+Assume the first descent and the separated trace identities in
+[[file:labesse.org][the Labesse audit]] and [[file:../C1555/descent-disposition.org][the reviewed descent]], the oscillator and
+projection inputs of [[file:../C1554/2026-12-14-direct-reduction.org][C1554]], and ordinary GL local compatibility
+away from 29 for the resulting algebraic cuspidal transfer.
+The two inert prescriptions can be chosen so that the transferred
+six-block has six distinct tame characters at each place. They
+suffice for the direct proof below. This replaces the local
+tempered twisted packet identity, the cuspidal packet criterion
+and the construction of a unitary supercuspidal type at those
+places. It does not give the original induced local parameter.
+
+* Choose the two places and the compact characters
+:PROPERTIES:
+:ID: org:01a27be8-8224-71f5-b761-5d9626e0d41c
+:ADDED: [2026-12-15 Tue 15:52]
+:END:
+
+Take a large rational q with the Frobenius class of 13 on
+F, Q(E[29]) and Q(μ₄₂) jointly, and q ≡ 1 modulo 101.
+The first compositum is unramified at 101 by good reduction.
+The second cyclotomic field is totally ramified there, so
+Chebotarev applies with independent last coordinate. Avoid the
+other exceptional primes. F⁺ splits at q and both places are
+inert in F. The trace is −4 modulo 29, hence nonzero, and
+has absolute value less than q. The two elliptic roots have
+different q-adic valuations. Thus exactly as in §6.6 at 13 the
+three pairs of unitary roots are regular. Keep both places as
+spherical variables in the first descent. The spherical source
+is the full regular unitary principal series by Satake and
+unitary induction (the geometric lemma gives endomorphism
+dimension one, and unitary admissible induction is semisimple).
+
+Write L/K for the unramified quadratic local extension with
+involution c. Use the upper Iwahori I of U(3,3) in antidiagonal
+coordinates. Its diagonal compact torus has three independent
+unit entries. On them take
+\[
+       \chi_i=\rho(\nu\circ N_{L/K})^i,\qquad i=1,2,3,
+\]
+with residue characters ρ of order seven on L and ν of order
+101 on K. Inflate their product χ through I. Since q ≡ −1
+modulo seven, the paired entries χ_i^{-c} have exponents −i
+and the same ρ. All six are distinct even after reduction at 29.
+The relative signed permutation stabilizer is trivial.
+
+Prescribe χ on τ at each place, taking the dual on σ₁.
+Indeed [[file:../C1554/whittaker-type.org][the open orbit]] embeds compact induction from the
+upper unipotent N with character Ψ into the local tensor.
+Support a function on N d I with value Ψ(n)χ(i)^{-1} on
+n d i, for d strictly contracting N sufficiently far that
+Ψ kills N ∩ d I d^{-1}. This is well defined since χ is
+trivial on the unipotent intersection. Apply the compact
+averaging and nonzero evaluation of [[file:../C1554/direct-period.org][the projected product]],
+keeping also 29 and the split cuspidal type at t of
+[[file:../C1554/auxiliary.org][the split calculation]].
+
+Use t already for cuspidality of this product. For each
+proper rational parabolic and evaluation point g, the
+constant term functional on the type is invariant by the
+intersection of the compact at t with the g_t-conjugated
+unipotent radical (conjugation by g_t inverse). By Iwasawa
+this intersection reduces onto a conjugate finite radical.
+Finite cuspidality kills the functional. Thus every such
+constant term vanishes before spectral projection. The
+same type forces the projected t-component supercuspidal.
+
+* Principal matching on one chamber
+:PROPERTIES:
+:ID: org:01a27be8-8224-71f5-b761-5d95b56fb067
+:ADDED: [2026-12-15 Tue 15:52]
+:END:
+
+On GL₆(L) put θ equal to conjugate inverse transpose relative
+to the defining form. It preserves the upper Iwahori and
+permutes the positive root groups. Write B(u)=uθ(u) on the
+diagonal torus. The GL compact character is ξ=χ∘B with precisely
+the six entries above. Take
+\(d=\mathrm{diag}(q^3,q^2,q, q^{-1},q^{-2},q^{-3})\).
+For m positive match the GL function on I d^m I θ with the
+unitary function on I d^{2m} I, using the respective Iwahoris.
+Values at the representatives are one and the left and right
+transformation rules use ξ inverse and χ inverse respectively.
+These rules agree on overlaps by diagonal reduction. We allow
+a nonzero scalar in the match, depending on m.
+
+Here are details of the support argument. In either group let
+a denote its indicated translation and σ denote θ or identity.
+Every element of I a I σ is I-conjugate to a u σ for a diagonal
+unit u. First move the left factor around. For x upper integral
+unipotent, y lower unipotent congruent to one and u as above, put
+\(k=(axa^{-1})y\). Then
+\[
+ a^{-1} k a u \sigma(k)^{-1}
+ =x(a^{-1}ya)u\,\sigma(y)^{-1}\sigma(axa^{-1})^{-1}.
+\]
+This covers I. Modulo q use upper times diagonal factorization.
+For lifting a solution modulo q^s, changes by q^s in x,y,u
+affect the two contracted terms only modulo q^{s+1}. In right
+tangent coordinates the remaining changes are upper, diagonal
+and lower directions conjugated by preceding upper triangular
+factors, with invertible induced maps on successive quotients
+by upper unipotent and Borel directions. Thus they span the
+full congruence layer. This works on the unitary fixed subgroup
+as well by its triangular decomposition and smooth root and
+torus coordinates (unramified, q odd). Completeness gives k.
+
+The twisted square has distinct eigenvalue valuations, in
+strict order. A conjugator between two representatives must
+therefore be diagonal. Equal diagonal norms are sufficient
+since on each paired coordinate the kernel of B on units is
+the image of 1−θ on units, by solving for one coordinate with
+the other set to one. Every diagonal unitary unit is a norm
+by the same computation. Moreover a diagonal conjugator
+preserving these valuations has θ-fixed valuation vector and
+can be multiplied into the units by a fixed diagonal. Hence
+the transporter into the support is precisely T^θ I. On the
+ordinary side the analogous statement is T_U I by the same
+ordered valuations. Both centralizers are the induced torus
+\((\mathrm{Res}_{L/K}\mathbf G_m)^3\), so stable classes
+are single rational classes by Hilbert 90. Over the splitting
+field the twisted norm is the product of the two factors,
+giving exactly the ordinary class of d^{2m} B(u).
+
+The orbital integrals are therefore the respective quotient
+volumes times χ(B(u)) inverse, and vanish off corresponding
+classes. Discriminant factors if included are constant in u
+by the strict root valuations and fixed diagonal differential.
+This proves proportionality for compatible measures in the
+principal convention of [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse pp. 28–29]]. Choose transfers
+for proper data separately by 4.3 and 4.9(i), then use 4.12.
+
+* Detecting the transfer without positivity of a translation
+:PROPERTIES:
+:ID: org:01a27be8-8224-71f5-b761-5d94e5650269
+:ADDED: [2026-12-15 Tue 15:52]
+:END:
+
+Use Haar volume one on I. The compact character translation
+operators are invertible on the corresponding isotypic spaces.
+Here we use the ordinary affine Bruhat double coset rules for
+the Iwahori of a split GL or unramified even hyperbolic unitary
+group. For a simple affine reflection s the function between
+χ and sχ supported on I s I exists since the two reductions
+agree on the intersection after conjugation by the monomial
+representative. Its adjoint product is supported on I and
+I s I by the rank one rule. The latter coset cannot intertwine
+χ with itself, already on diagonal units, by regularity.
+The identity value is strictly positive. The reverse product
+works identically. Along a reduced expression each product
+is supported on the single product coset by length additivity
+and remains invertible between the successive spaces. Length
+zero normalizers simply translate. This applies equally to ξ.
+In particular the m-th unitary test is the m-th power of the
+first. Indeed lengths add along a chamber and the coefficient
+at the product is one by the unique intermediate alcove for
+a reduced gallery of fixed type.
+
+Use 5.3 as in the reviewed descent with the real gap two and
+the split t-component to obtain the cuspidal transfer Ξ of τ.
+Separate again with fixed real functions and outside compact
+projectors nonzero on τ, using the two translations at q.
+On the unitary side with the specified spherical eigenvalues
+the trace is up to common sign the trace of S^m, where S is
+the tensor of the two first translations on the finite sum
+of the prescribed compact spaces counted with multiplicities.
+This space is nonzero by τ. The real traces isolate its tuple.
+Finiteness follows at fixed level (use the kernels of χ)
+and infinitesimal character. The sum can be kept fixed as m
+varies. For each m use the same exceptional set and separate
+the finite competing lists anew at good places. Proper data
+cannot have the cuspidal spherical system by strong multiplicity
+one, irrespective of their matching functions at q. This uses
+the separated identity of 5.1, including its proper terms.
+
+Some positive power has nonzero trace by Vandermonde on the
+distinct nonzero eigenvalues with positive multiplicities.
+Thus both twisted GL tests have nonzero trace on Ξ and in
+particular both local components contain ξ. No assertion
+about individual translation traces being positive is needed.
+
+For clarity this forces the GL inducing characters on units.
+The map to ordinary upper Jacquet coinvariants is injective
+on the ξ-space. If a vector maps to zero it is killed by
+averaging over d^{-j} N(O) d^j for large j, since these
+exhaust N. But the d^j translation acts on this vector by
+that average followed by d^j and a nonzero index. Indeed
+the right coset representatives are n d^j for n representing
+N(O) modulo d^j N(O) d^{-j}, by Iwahori factorization.
+This contradicts invertibility. The finite length Jacquet
+module thus has a torus quotient of unit character ξ by
+compact character decomposition. Adjunction embeds the
+representation in the associated principal series. All
+pairwise ratios are ramified, so GL induction is irreducible.
+GL compatibility gives these six inertia characters, up to
+reciprocity inversion. Monodromy vanishes since it commutes
+with inertia and the lines are distinct. The rank correction
+and μ are unramified here.
+
+* Scope of sources
+:PROPERTIES:
+:ID: org:01a27be8-8223-73ec-b7b2-a786bdb4164f
+:ADDED: [2026-12-15 Tue 15:52]
+:END:
+
+Partial direct consultation of Labesse, author version, cache
+Labesse-CBCM-2011, SHA-256
+5df9d8fcfa158064fe362d4fdf46858648991eb32dddabc63a4a998840785865,
+pp. 28–29, §§4–5 as detailed in [[file:labesse.org][the parallel audit]].
+The affine BN-pair rules, geometric lemma, Satake, GL
+irreducibility criterion and local compatibility are theorem
+inputs. The proof here concerns the particular matching and
+detection, without auditing those general theorems.
+
+* From tame units to the two arithmetic tests
+:PROPERTIES:
+:ID: org:01a27be9-18e7-766e-8956-f52af9e6358e
+:ADDED: [2026-12-15 Tue 15:53]
+:END:
+
+Write R for the rank-six block in rank-seven normalization.
+An element of pro-seven inertia acts by a primitive scalar
+of order seven on R and fixes the singleton. At each place
+the pro-101 part has weights ±1, ±2, ±3 and zero including
+the singleton, up to common nonzero rescaling. These statements
+hold on the actual representation by zero monodromy. The
+projectors are integral over a sufficiently large coefficient
+ring since the orders are units at 29. A generator in a
+101-Sylow of inertia maps onto the order-101 tame quotient
+at both places under transport, since inertia modulo wild
+inertia is procyclic and transport induces an isomorphism.
+The same applies to conjugates. The cyclotomic character at
+29 is trivial on this inertia. This gives the simultaneous
+split test of [[file:../C1554/pel-shift.org][the product argument]] by Chebotarev.
+
+Use that Sylow subgroup in place of wild inertia in
+[[file:../C1554/finite-odd.org][the integral image argument]]. It fixes the elliptic lattice
+by good reduction and maps trivially to its additive residual
+cocycle quotient. In the joint residual odd group enlarge its
+image to a 101-Sylow of the image of the cocycle kernel.
+The latter image is normal in the odd image of the elliptic
+kernel. Each of the two projections of this Sylow is diagonal
+on the seven indicated lines since 101 exceeds the dimension.
+Its normalizer acts by permutations with diagonal kernel,
+hence has order prime to 29. Sylow conjugacy makes this
+normalizer surject onto the 29-group quotient, which therefore
+vanishes. No uniqueness of a Sylow in absolute inertia is used.
+
+Finally let s lift arithmetic Frobenius at q on the real side
+and h generate the chosen pro-101 inertia image. On the CM side
+s² preserves each inertia line. On replacing s by h^j s, the
+six residual eigenvalues of its square become
+\[
+            b_i\,\zeta_{101}^{(1+q)e_i j},
+        \qquad e_i\in\{1,2,3,-1,-2,-3\},
+\]
+with the same possible common rescaling as above. Indeed conjugation
+on tame inertia is the q-power map. The b_i are nonzero and need
+not be specified. Each of the six values and fifteen pairwise
+ratios hits the prime field at most once as j varies modulo 101,
+since 1+q ≡ 2 and 101 does not divide 28. Even imposing both
+transported tests excludes at most 42 choices. Inversion causes
+no change to avoidance. The singleton stays fixed.
+
+The elliptic action and the cyclotomic value are unchanged.
+Thus the squared even roots and the unsquared positive sign
+are exactly the residual ones at 13. In the joint residual
+image these odd squares are diagonal of order prime to 29
+and the elliptic reduction is regular split. Taking the
+prime-to-29 part of the lift preserves these data. Continue
+with [[file:../C1554/exact-depth.org][the affine argument]] or its weaker depth inequality.
+Fix all auxiliary choices, support, lattices and costs afresh
+before increasing the moving depth.
+
+Use [[file:../C1554/odd-by-parity.org][the parity proof]] throughout. The older transitive
+wild orbit argument in packet-check.org does not apply to
+these six separate characters. Nor does this calculation
+assert irreducibility of R. Sol checked the matching and
+trace argument, Terra checked the downstream substitutions.
