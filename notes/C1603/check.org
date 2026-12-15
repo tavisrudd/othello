@@ -1,0 +1,238 @@
+#+title: C1603 · Exact fibres, finite changes and survival levels
+#+date: 2026-12-14
+
+* Directed check and recommendation
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f7d258c24e
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+Private mathematical check of [[file:../C1601/research-session-packet/02-classification/classification.tex][02 classification]], against the local
+sources at 9b5c92b17. No priority verdict or cold read. Keep the packet
+unchanged. The two useful additions for =transversal-survival= are the
+threshold subgroup distinction for prescribed targets and the comparison
+between input conventions below. Both fit the existing hypotheses.
+The MDS application, general algorithm and mixed-code example would
+require a different scope. No manuscript change proposed for approval here.
+
+* What survives discrete updates
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f6ffb9b3a3
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+Use a fixed product of site groups, a code detecting every site, the
+projective exact logical group G and the entire exact physical fibre E_g.
+The Lie argument in 02 works. Each infinitesimal product symmetry acts
+scalarly on the code by detection, hence the identity component acts
+projectively trivially. The compact Lie group has finitely many components.
+In particular the E_g are finitely many disjoint compact sets. There is
+no assertion that one fibre is connected.
+
+Use either squared extreme singular value s of the compression. Start at
+identity and end anywhere in E_g. For a covering family of allowed sets
+as in [[file:../C1595/geometry.org][C1595]], a finite step changes factors only within one such set. Test only
+the vertices. No intermediate recovery. For each threshold a in [0,1] put
+
+- R_a = targets reached by a finite sequence with minimum at least a.
+- H_a = targets whose supremal minimum b is at least a.
+
+Both are normal subgroups. Left or right multiplication by an exact
+product preserves singular values. Adjoint, conjugation by a fixed exact
+product, and left translation preserve the sites of change. Thus taking
+adjoints, conjugating and concatenating after translating the second
+sequence prove the assertion for R_a. For a>0,
+\(H_a=\bigcap_{0\le r<a}R_r\), and coverage gives \(R_0=H_0=G\).
+Equivalently \(b(gh)\ge\min(b(g),b(h))\), with inversion and conjugation
+invariance. Thus equal normal closures force both equal b and the same
+answer about attainment. At most \(\lfloor\log_2|G|\rfloor\) nonidentity
+values occur, by inserting the trivial group and counting strict inclusions.
+No fixed length or action budget is allowed in this argument.
+
+Under coverage, finite b dominates continuous b. Sample any continuous
+tuple path on a fine mesh, then switch sites one at a time between mesh
+points. In the maximum factor metric every intermediate vertex stays
+close to the preceding mesh point. Uniform continuity loses arbitrarily
+little survival. This comparison does not transfer attainment.
+
+In particular, in the aligned square case of C1595 with even L and
+singleton updates, a nonidentity Pauli with optimum f(L) belongs to
+H at that value but not R. The endpoint must be free within the specified
+logical fibre. Use the alignment hypothesis for both equality and
+attainment as stressed in [[file:../C1599/screen.org][C1599]]. The outside count t controls freely
+chosen endpoints. It does not give a matching lower bound for every g.
+
+** The exact threshold for a fixed target
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f5bb382f33
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+Let S be the union over allowed J of projective logical actions of
+exact products supported in J. Then
+\[
+ R^-_1=H^-_1=\langle S\rangle .
+\]
+Indeed s_- equals one exactly on the exact set E. A sequence of exact
+vertices has successive relative gates supported on allowed sets, and
+conversely products of such gates can be built by successive steps.
+
+To pass from supremum to attainment choose open neighbourhoods of the
+E_g with pairwise disjoint closures. For all sufficiently small positive
+epsilon every vertex with s_- at least 1−epsilon lies in their union by
+compactness. Label it by the corresponding g. Uniformly for small enough
+epsilon each allowed pair of such vertices labelled g,h satisfies
+\(g^{-1}h\in S\). Otherwise take violations with epsilon tending to
+zero. Pass to a subsequence fixing g,h,J and converging in the compact
+product of two tuple groups. The limits are exact in the indicated
+fibres and agree outside J, a contradiction. Telescope the labels of
+any sufficiently good finite sequence. No bound on its length is needed.
+
+For stabilizers, S has a nonidentity element iff t=0 by the one-step
+Pauli expansion in C1595. This existence test alone does not describe
+S for an individual target. Even when the perfect threshold is attained,
+a product of several supported exact actions need not be one allowed step.
+
+** Both input conventions in transversal-survival
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f49dbeef7a
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+Assume d>qw with q qubits per site at most, checks of weight at most w
+and incidence at most Δ. For every site product U one has
+\[
+  1-s_+(U)\ \le\ 1-s_-(U)\ \le\ C(1-s_+(U)),
+  \qquad C=1+[w(q\Delta-1)]^2 .
+\]
+Use the colours from [[file:../../papers/transversal-survival/relations.tex][relations.tex]], proof of Lemma energy.
+Let Q_j project onto simultaneous success of all completed tests of
+colour j. They commute and their product is the code projector. On any
+encoded input transformed by U the success probability of Q_j is the
+same product of single-test probabilities. Indeed no check meets two
+blocks of this colour. A product of block Paulis centralizes the checks
+iff each does, and then each has scalar action since its weight is <d.
+Pauli expansion gives factorization and independence from the input.
+
+On a best input each colour failure is at most 1−s_+. The same bound
+therefore holds on a worst input. Use the commuting projection inequality
+\(I-\Pi\le\sum_j(I-Q_j)\) there. This proves the comparison. For equality
+at one alone, single test failures already suffice, without colouring.
+
+Take maximum leakage along each implementation and then the infimum.
+The same inequalities hold for 1−b_± in both models, uniformly in code
+length. In particular the finite perfect threshold above holds for
+both signs, and the continuous distances are both genuine ultrametrics.
+For finite updates the distances become ultrametrics on the quotient
+by the common perfect subgroup. The comparison controls small leakage,
+not the ratio of small survival probabilities.
+
+* Continuous assertions and correction
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f3756566fa
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+For continuous paths the nested compact components in 02 do meet E_g
+in the limit by compactness of their intersections with E_g. Correct
+the aside after the attainment proof's connectivity step. The intersection
+is actually the identity component of the limiting superlevel. It is
+connected and contained there, and conversely that component lies in
+every earlier component. It is therefore semialgebraic. Semialgebraic
+path connectivity supplies an optimizer, including at zero by connectedness
+of the whole product. This uses semialgebraicity over real parameters,
+without requiring an algebraic input for existence.
+
+The same normality argument applies. The strong triangle inequality for
+\(1-b(g^{-1}h)\) follows from the product rule. For the minus sign a
+perfect path is exact throughout and its continuous finite logical image
+is constant. The plus sign can fail separation in general. In 02's four
+qubit example every pair of distinct strings has Hamming distance at
+least two, and each complementary pair balances every site. The two
+logical sectors have Z-sums 0 and ±4 respectively. Hence compression is
+diag(1,cos πt), the endpoint is projective Z, and the weight-two Z_1 Z_3
+has opposite signs on the sectors. This code need not satisfy d>qw.
+
+The tensor formula follows from multiplicativity of each extreme
+singular value, the contraction bound, and sequential implementation.
+It requires sites respecting the two blocks. Appending separate fixed
+spectators and conjugating by local equivalences are valid. The diagonal
+trace identity follows by pairing conjugate entries and using
+\(\sum|P_{xy}|^2=K\). The scalar criterion follows because every occupied
+basis coordinate occurs in some code vector. The average bounds are
+the extremal inequalities for K numbers in [0,1].
+
+For algebraic data the two minor tests and projective fibre equations
+are correct. Sampling every exact component and merging projectively
+equal actions is essential. The stated continuous algorithm follows
+conditional on effective compatible semialgebraic trivialization and
+path construction as invoked in 02. No independent citation check or
+implementation here. This argument gives no decision procedure for
+unbounded finite sequences at a threshold of nonattainment.
+
+* Group imports and strata
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f2f1317df5
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+The exact input is [[file:../../papers/mds_css_transversal_groups/sections/01-introduction.tex][mds_css_transversal_groups, Exact transversal logical group]],
+with the two branches proved in [[file:../../papers/mds_css_transversal_groups/sections/03-diagonal-isoduality.tex][03-diagonal-isoduality.tex]]. The hypotheses
+match a linear [2m,m,m+1] code over an odd prime, m≥2, one marked input
+and fixed coordinates. Its nullity is that of the orthogonal complement
+of the Schur square. The theorem gives the entire projective group with
+Pauli translations, not just a label action. This is an imported theorem,
+including its AME rigidity input. [[file:../../papers/css-local-equivalence/main.tex][css-local-equivalence]] allows replacement
+of a conversion without prescribing the logical map. Its [[file:../../papers/css-local-equivalence/symmetry.tex][tie symmetry]]
+concerns symplectic labels and does not by itself identify exact logical
+fibres. Local equivalence still transports the filtration by conjugation
+with the induced logical identification and the same sites.
+
+For prime q≥5 let W be the additive plane. In the full branch irreducibility
+forces a normal subgroup meeting W trivially to centralize W, hence to
+be trivial by faithfulness. All others contain W. Using simplicity of
+PSL_2(q) and perfectness of SL_2(q), a normal subgroup projecting onto
+PSL_2(q) must be all of SL_2(q) since its quotient would be abelian.
+The only remaining possibilities in SL_2 are the centre and the identity.
+This gives precisely the three nested nontrivial normal closures in 02
+and the descending inequalities, allowing ties.
+
+In the split branch an element with a²≠1 separates the two axes over
+the prime field. They are the only proper nonzero invariant subspaces,
+and every nonidentity torus projection has A−I invertible. Commutators
+then supply all of W. Thus the mixed translation normally generates W,
+with value the minimum of the two axis values. Above W, normal closures
+correspond to cyclic subgroups. Joining two takes the lcm of their
+orders and the minimum of their values by subgroup membership. This
+gives the prime-power lists and at most two plus the number of prime
+factors of q−1 counted with multiplicity. Both calculations apply also
+to R_a and H_a separately. Neither establishes physical realizability
+of arbitrary lists, strict separation, or any extension to q=3 or
+nonprime fields.
+
+* Mixed example and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2777e-b115-7304-8c51-37f19bc68746
+:ADDED: [2026-12-14 Mon 19:18]
+:END:
+
+The rigid factor matches [[file:../../papers/limited-independence-leakage/threshold.tex][limited-independence-leakage]] at
+d=2^(a+1)−1, a≥2. Its punctured length is (d+1)²/2−1 and d−1 is even,
+so the distance-five theorem gives the stated exponent. In [[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][01]] the
+odd grid with M=d gives N=d(d−2). Alternating residues, Lagrange
+moments and the tail bound give opposite parities, exact distance by
+the differing dth moments, and amplitudes at least 1−4/d with the
+protected labels. Lengths sum to (35d²−66d−1)/2. Distance is the minimum
+of the factors by expanding supported operators into simple tensors.
+The use of 01 is consistent with this specialization. Its independent
+general check belongs to C1602. No stabilizer claim for the flexible
+factor or LDPC conclusion for this product follows.
+
+- Settled the apparent gap at perfect finite survival by compactness
+  of pairs, and the best versus worst ambiguity under d>qw by the
+  colour comparison. No limit of increasingly long sequences is needed.
+- At interior thresholds attainment remains extra information, as the
+  even array shows. Outside aligned arrays C1595 supplies no general
+  target formula. No numerical MDS levels follow from the group alone.
+- This is a directed analytic check. Independent literature comparison
+  remains a gate before a publication proposal. No incidental lead.
