@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1638
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27905-ce66-7427-9c47-d286f85a72d2
+:ADDED: [2026-12-15 Tue 02:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 02:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1638 — Extensions and cross-paper consequences of compositional-recovery for a working note
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27905-ce66-7427-9c47-d285f812ef66
+:ADDED: [2026-12-15 Tue 02:25]
+:END:
+
+Extensions and cross-paper consequences of compositional-recovery for a working note
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27905-ce66-7427-9c47-d2849954e6d6
+:ADDED: [2026-12-15 Tue 02:25]
+:END:
+
+Only notes/C1638/ and its CLI lifecycle paths. Read compositional-recovery,
+matching cards, summary collection and both requested notes. Separate existing
+claims and concurrent work from proved extensions. Check counterexamples,
+record cross-paper provenance and prepare an editorial decision for Tavis.
+
+* TODO Extensions and cross-paper consequences of compositional-recovery for a working note
+:PROPERTIES:
+:ID: org:01a27905-ce66-7427-9c47-d283ee341d3a
+:ADDED: [2026-12-15 Tue 02:25]
+:END:
+
+Deliver proofs and scope limits for a separate working note. DOI reserved to Tavis.
