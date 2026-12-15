@@ -1,0 +1,35 @@
+#+title: Choosing the fields first • odd-symmetric-nonvanishing
+
+Tavis requested this guide after publication of the approved
+[[file:../C1659/brief.org][article]]. The paper at 14e70f8 (same PDF as v0.1.0) and the GitHub
+landing page (HTTP 200) fix title, byline and scope. For an arithmetic
+geometer starting with one central nonzero, how can the choice survive
+a later change of power? Keep every earlier product when extending
+one row. The index may move. This is a guide, with separate deductions
+and no new claims. The count allows a moving tail.
+
+* Plate plan
+:PROPERTIES:
+:ID: org:01a27b6a-4993-72a8-9468-0696c19c6341
+:ADDED: [2026-12-15 Tue 13:34]
+:END:
+
+Cover and 1. Given a seed, cross off the prefix and restrict the remaining
+character to finitely many factors. Compare rows and take the maximum.
+Why do mixed products matter? Introduction, thm:common-tail.
+2. Starting with one old twist, project the indexed JST period and forget
+one coordinate. Follow odd powers around four residues to get units.
+What if the old scalar is divisible? prop:indexed-period, eq:transition,
+eq:unit and lem:supply (Chebotarev and joint image imported).
+3. Choose the coefficient of least valuation. Compare projection and
+evaluation after reduction. Fourier inversion gives all powers together.
+How to repeat? lem:correction.
+4. Fill a five by five array, repeat on each row. Check reciprocal splitting
+by tracing a ramified prime. What can be inserted first? Proof of thm:common-tail.
+5. Drop the trivial local character, read multiplication rank on evaluation
+coordinates and pass to leading terms. How big can the rank be?
+Section 6, eq:leading.
+6. Shift the free monomial basis by two. Import lem:rank for the actual
+truncation and combine the two losses in eq:weight. What is counted?
+7. Enlarge a finite list and slide the start. Contrast a fixed tail by
+intersecting splitting conditions. thm:cyclic-count and prop:fixed-tail.
