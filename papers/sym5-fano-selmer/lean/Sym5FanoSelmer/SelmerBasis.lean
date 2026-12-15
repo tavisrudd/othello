@@ -61,7 +61,8 @@ theorem defect_eq_zero (δ n d m : ℕ) (hd : 0 < d) (hb : d ≤ 22_776_299)
 
 variable {V : Type*} [AddCommGroup V] [Module F V] [FiniteDimensional F V]
 
-/-- When the unit coordinates have codimension zero, the joint kernel
+/-- When the four unit coordinates embed with codimension zero and the
+forms restrict to the two specified rows, the joint kernel
 has dimension two and every space admitting a linear injection into it
 has dimension at most two. -/
 theorem residual_bound (u : UnitKernel.Coordinates →ₗ[F] V) (f : V →ₗ[F] (F × F))
@@ -73,13 +74,65 @@ theorem residual_bound (u : UnitKernel.Coordinates →ₗ[F] V) (f : V →ₗ[F]
   ⟨UnitKernel.finrank_ker_eq_two_add u f hu hf 0 hδ,
    UnitKernel.finrank_le_two_add u f hu hf 0 hδ i hi⟩
 
+/-- For the two given row forms, if the four negative unit coordinates
+fill the ambient space, their joint kernel is the span of two displayed
+unit combinations. Simultaneously negating the two generators leaves
+their span unchanged. -/
+theorem unit_plane (u : UnitKernel.Coordinates →ₗ[F] V) (f : V →ₗ[F] (F × F))
+    (hf : f.comp u = UnitKernel.rows)
+    (hδ : Module.finrank F (V ⧸ LinearMap.range u) = 0) :
+    LinearMap.ker f = Submodule.span F {u (1,0,6,1), u (0,1,3,0)} := by
+  have hs : Function.Surjective u := by
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_top_of_finrank_eq
+    simpa [hδ] using (LinearMap.range u).finrank_quotient_add_finrank
+  have pair (a b : F) :
+      a • u (1,0,6,1) + b • u (0,1,3,0) = u (a,b,6*a+3*b,a) := by
+    rw [← map_smul, ← map_smul, ← map_add]
+    congr 1
+    simp [Prod.smul_mk, smul_eq_mul, Prod.mk_add_mk, mul_comm]
+  ext x
+  rw [Submodule.mem_span_pair]
+  constructor
+  · intro hx
+    obtain ⟨⟨a,b,c,d⟩, rfl⟩ := hs x
+    have hmem : (a,b,c,d) ∈ LinearMap.ker UnitKernel.rows := by
+      rw [← hf, LinearMap.mem_ker, LinearMap.comp_apply]
+      exact LinearMap.mem_ker.mp hx
+    obtain ⟨hc, hd⟩ := (UnitKernel.mem_ker_rows_iff a b c d).mp hmem
+    rw [hc, hd]
+    exact ⟨a, b, pair a b⟩
+  · rintro ⟨a,b,rfl⟩
+    rw [pair, LinearMap.mem_ker, ← LinearMap.comp_apply, hf]
+    exact LinearMap.mem_ker.mp ((UnitKernel.mem_ker_rows_iff _ _ _ _).mpr ⟨rfl,rfl⟩)
+
 variable {S : Type*} [AddCommGroup S] [Module ℤ_[7] S]
-    [Module.Finite ℤ_[7] S] [Module.Free ℤ_[7] S]
 
 /-- The ordered reductions of two integral elements, with coefficients
 in the field of seven elements through the residue isomorphism. -/
 noncomputable def reduced (v : Fin 2 → S) : Fin 2 → SevenAdic.Reduction S :=
   TensorProduct.mk ℤ_[7] (ResidueField ℤ_[7]) S 1 ∘ v
+
+/-- If the transported evaluations detect the reduced pair and the
+reduction embeds in the joint kernel of the two forms, then in
+codimension zero the pair spans the indicated unit plane. This
+identifies the span without assigning either vector to a specific unit. -/
+theorem image_spans_unit_plane (v : Fin 2 → S)
+    (a b : SevenAdic.Reduction S →ₗ[F] F)
+    (ha : (a (reduced v 0), a (reduced v 1)) = DetectorRows.row23)
+    (hb : (b (reduced v 0), b (reduced v 1)) = DetectorRows.row97)
+    (u : UnitKernel.Coordinates →ₗ[F] V) (f : V →ₗ[F] (F × F))
+    (hu : Function.Injective u) (hf : f.comp u = UnitKernel.rows)
+    (hδ : Module.finrank F (V ⧸ LinearMap.range u) = 0)
+    (i : SevenAdic.Reduction S →ₗ[F] LinearMap.ker f) (hi : Function.Injective i) :
+    Submodule.span F (Set.range ((LinearMap.ker f).subtype ∘ (i ∘ reduced v))) =
+      Submodule.span F {u (1,0,6,1), u (0,1,3,0)} := by
+  have hind := (independent_of_transport (reduced v) a b ha hb).map' i
+    (LinearMap.ker_eq_bot_of_injective hi)
+  have dim := (residual_bound u f hu hf hδ i hi).1
+  have hspan := hind.span_eq_top_of_card_eq_finrank' (by simp [dim])
+  rw [Set.range_comp, ← Submodule.map_span, hspan, Submodule.map_subtype_top]
+  exact unit_plane u f hf hδ
 
 /-- An integral ordered basis of length two gives dimension two after
 extension of scalars to the seven-adic numbers. -/
@@ -87,7 +140,10 @@ theorem rational_dimension (b : Module.Basis (Fin 2) ℤ_[7] S) :
     Module.finrank ℚ_[7] (ℚ_[7] ⊗[ℤ_[7]] S) = 2 := by
   simpa using Module.finrank_eq_card_basis (b.baseChange ℚ_[7])
 
-/-- An ordered pair with the transported evaluations at 23 and 97 is an
+variable [Module.Finite ℤ_[7] S] [Module.Free ℤ_[7] S]
+
+/-- In a finite free seven-adic module, an ordered pair with the
+transported evaluations at 23 and 97 is an
 integral basis under the unit, index and enclosure hypotheses below.
 The same reduction embeds in the joint kernel. The index comparison
 bounds the codimension of the four unit directions by the seven-adic
