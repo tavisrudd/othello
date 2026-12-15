@@ -16,3 +16,16 @@ Can a moment ratio alone separate them?
 only. Section 4, lem:difference. What scale of mass can this resolve?
 6. Shift log odds by log n and compare conditional widths. thm:peaks
 and cor:shift. No pointwise density or coupling.
+
+* Review, 2026-12-15
+- [X] Guide source and PDF pinned at 542bd08db. The plate plan above follows
+  the approved brief and its calibration. The plot at the transition uses
+  the large stationary root. The paired examples show counts, not a coupling.
+  Section 4 supplies the high difference bound and the omitted-row estimate.
+- [X] The [[file:cold.org][independent read]] caught a collision at the unit tick. Moved
+  the red label and the axis title, and rechecked colour and grayscale.
+  Cover and six plates inspected. The README links the seven final PNGs.
+- [X] Byte build, panel labels, title and footers, Firefox navigation and
+  manuscript check passed. Guide SHA-256
+  =980c6e467d751d8c5aeb436cc2635832f77eb03077329bfd9f677484c840c681=.
+  Mirror checks on C1676. Deployment pending Tavis.

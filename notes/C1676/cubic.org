@@ -1,0 +1,72 @@
+#+title: cubic-stabilization-irrationality · guide and review · 2026-12-15
+
+* Audience and approval
+Tavis approved continuing the visual backfill. Preserve the preprint and
+its claims. Source bff56acaa4e3f3f8e92fa62fb0317c2aece19984 for
+cubic_stabilization_irrationality.tex, baseline cubic_stabilization_irrationality.pdf,
+standalone f9293026e4efe9fb43e54cd849f261dc912476cf, DOI 10.5281/zenodo.21937490.
+Slug checked in repositories.toml and the local mirror origin.
+https://tavisrudd.github.io/cubic-stabilization-irrationality/visual_proof/guide.pdf
+awaits publication. Use the existing scope from [[file:../C1469/editorial-brief.org][C1469]] lines 340–346.
+No separate paper brief identified in the inventory. This record covers a
+presentation change for arithmetic and birational geometers. No journal
+retargeting, manuscript changes or new priority assessment.
+
+An adjacent reader knows projection and birational maps. Show why three
+torus parameters can be removed over the ground field and why two remain.
+The answer concerns this family of smooth cubics. Separate the imported
+one-step obstruction from the constructive upper bound. Follow the paired
+plots of skewness-k3, the original Clebsch guide's incidence puzzle and the
+short instructions of the oscillator guide. Go beyond the additional guide
+in cubic-stabilization-m1 by showing the lattice, evaluation, correction and
+projection. Keep the verification algebra and optional extensions in the paper.
+
+* Plate plan and source locations
+- Cover. Project four weights from a corner of the unit cube. Which
+  three parameters can these edges remove? Section 3, weight table.
+- 1. Multiply the two quadrics by w and z and cancel h. What is the
+  Picard action on this quartic over the function field? eq:family-quadrics.
+- 2. Read five singular fibres and the parity of the exchanges. Identify
+  the type I3 subgroup, hence stable permutation. How does this give two
+  variables? eq:family-determinant, eq:family-sign-compatibility,
+  eq:family-signed-group and the Tschinkel–Zhang classification.
+- 3. Pair the selected generators and subtract the 111 corner. Contrast
+  with the index-two lattice. How do these ratios meet a section?
+  eq:rank-three-lattice, rem:saturation, eq:boundary-subspace.
+- 4. Check the sum-zero evaluation rows and recover three ratios from
+  signed minors. How is the resulting section rational?
+  prop:tangent-section, lem:universal-tangent-cover (exact certificate),
+  thm:torus-quotient and eq:orbit-correction.
+- 5. Project the same section, then count residual variables with the
+  equivariant product. Source eq:rational-quotient, eq:product-quotient,
+  thm:two-variable. Does one fewer work?
+- 6. Recover the base parameter and test the lower bound by descent.
+  Check the family dimension. Source thm:uniform-cubic-family and
+  the imported one-stabilization theorem. Can a single variable preserve
+  distinctions between members?
+- 7. Count bad elliptic factors over 11 for 11, 1 and 5. Distinguish
+  squarefree parameters by potential toric rank and imported Hodge
+  conservation. Source prop:pencil-local-rank, thm:separated-pencil.
+
+* Review and verification · 2026-12-15
+- [X] Audience, approval, mathematical scope and source passages are above.
+  The existing published paper and its mandatory blocks are unchanged.
+  Presentation work carries forward the original paper review.
+- [X] Read the final sequence for the construction, obstruction and arithmetic
+  separation. Checked both sign identities, the choice of base weight 111,
+  all four signed minors, the open-set and descent hypotheses, the two
+  dimension counts, the field extensions and the three rank examples.
+  The illustration at 11 uses 16t²−27 ≡ 5(t²−1), hence residues 6, 0, 10.
+- [X] make visual-update and make visual regenerated and reproduced all eight
+  pages. The Nix evaluation warns of future removal of combined TeX schemes.
+  PDF SHA-256 dcdebe23f52b1d2758db9cff13d78c0ac35f64c9831afb40bce832cf73104cf9.
+  Checked every final sheet in colour and grayscale, the typography and
+  seven plate numbers, all eight links and language, title, subject and
+  author metadata. check_labels.py counted 14 panels. visual_accordion.py
+  and git diff --check passed.
+- [X] C1676 lead handles directed review, Firefox desktop and mobile,
+  summary and export checks. Live PDF test follows publication by Tavis.
+- [X] Independent review requested explicit markings for plate 3. The left
+  panel now says type I₁ sign cocharacters, the right type I₃ character
+  coordinates. Rebuilt and reproduced, rechecked plate 3 in colour and
+  grayscale. All other rendered sheets matched by hash.

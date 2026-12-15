@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1676
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis said done, cont after the two arithmetic backfills
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 16:02]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+- Card state STARTED → DONE [2026-12-15 Tue 16:10]
+  Note: Three guides reviewed, linked in the summary, locally verified and tagged.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
 :END:
@@ -35,11 +39,31 @@ Backfill visual guides for limited-independence-leakage, cubic-stabilization-irr
 
 Three paper roots, their guides, README, build tools, summary entries and local mirrors. Preserve manuscript claims. Inspect renders and verify builds, navigation and export.
 
-* TODO Backfill visual guides for limited-independence-leakage, cubic-stabilization-irrationality and skewness-peaks
+* DONE Backfill visual guides for limited-independence-leakage, cubic-stabilization-irrationality and skewness-peaks
 :PROPERTIES:
 :ID: org:01a27bf0-ff5f-7050-95bd-3ac7602424ac
 :ADDED: [2026-12-15 Tue 16:02]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 16:10] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27b07-2aba-7851-8331-ddccff918bcc
+:END:
 
 Tavis requested continuation after the two arithmetic guides.
 See [[file:quantum.org][quantum]], [[file:cubic.org][cubic]] and [[file:peaks.org][probability]] for plans and checks.
+
+The [[file:cold.org][independent review]] led to three changes. Made the two lattice
+conventions explicit, moved the error label off the tick, and showed
+the sign sum giving twice the centred count. No new research claims.
+Guide sources 542bd08db. Both check and visual passed in all three
+standalone repositories after export audit and verification. The
+mandatory disclosures match. Firefox tested the collapsed and expanded
+local accordions at 390 and 1280, including all page destinations.
+Panel checker counted 39 labels on 22 sheets. Summary f67cc73ca matches
+local summary ec63abc. Live checks require publication. The previous
+two arithmetic guides matched the deployed PDFs byte for byte.
+No incidental research discoveries.
+- limited-independence-leakage ef6b415 v0.2.0
+- cubic-stabilization-irrationality f621ed7 v0.15.0
+- skewness-peaks 18d76e8 v0.2.0

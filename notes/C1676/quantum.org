@@ -1,0 +1,33 @@
+#+title: limited-independence-leakage · Why distance five forces leakage
+#+date: 2026-12-15
+
+* Editorial record
+
+- [X] C1676 authorization by Tavis to continue the visual backfill. Preserve working-note status, protected blocks and the mathematical scope of [[file:../C1590/brief.org][the approved charter]] and [[file:../C1590/review.org][the directed review]]. No new priority, evidence or release decisions.
+- [X] Source =7bb80cd5d7644d2fdcd43db84c302781862657c6=, main.pdf SHA-256 =06335b1f63416f57fc5895b55a2a177346d71556a06b45fc65f0cc0d19ba8087=. Local mirror =398deb655077b0eb97233956d41c7fad8073b9d2=. Origin and repository catalog agree on https://github.com/tavisrudd/limited-independence-leakage. Guide https://tavisrudd.github.io/limited-independence-leakage/visual_proof/guide.pdf awaiting deployment.
+- [X] Primary readers in probabilistic combinatorics can answer how much independence a product test needs. For adjacent quantum information readers, put the distance-five question first and show how a scalar average becomes a matrix of inner products. The memorable deduction is that four trusted sites pay for two levels, giving a quadratic error below the linear decrease in survival amplitude.
+- [X] Carry forward the C1590 calibration for GY, GKM, P2 and Huber–Grassl. Use the question-led Clebsch cover, the oscillator guide's opening example and the skewness-k3 panel structure. Read the exact support, interpolation and endpoint arguments. Keep approximate independence and technical estimates in the note. Preserve exact endpoints, purity, common time, one test and sharpness up to constants inside the power.
+
+* Six plates
+
+1. Measure survival, plot the exact distance-seven path and locate its minimum. Does every path lose probability? thm:threshold and prop:distance-exponential-order.
+2. Overlay the supports of two functions. The trace identity preserves inner products under a four-site budget. What does this control? main.tex operator version and support.tex §2.
+3. Walk up to level h and back. Integrate the two powers of time at h=2, then use the general estimate in lem:comparison, the angle bound and lem:disk. Is the power necessary?
+4. Replace binomial mass by interpolation and reflect the signed change. Use the common-sign bound of §3 and encoded flags in lem:flags. Which power can force a crossing? thm:product and thm:compression.
+5. Compare the convex majorant with its chord and force a time at a prescribed defect. Why does the argument stop at distance four? thm:threshold, §4.1.
+6. Read residues of the two sum laws and the concentration of the two phases. The moment conditions and flag lemma give exact distance four. prop:distance-four-path supplies the uniform all-time bound.
+
+* Review
+
+C1676 is a presentation-only revision. The parent handles shared tooling, independent review, local commits and any mirror disposition.
+
+- [X] Guide SHA-256 =fb30ef851f297710d2adda0b90dca36c11e6a508ed9f24df629b7fc4a5638f79=. Checked the six arguments against the passages above, including phases, all-input quantifier, exact endpoint convention, common time, variance powers and support of each sum law. The eight-sign teaching example in plate 4 is a direct illustration of the moment mechanism. Its displayed even sums vanish and reflection cancels odd moments. It does not supply the asymptotic lower bound.
+- [X] Ran =make visual-update= and =make visual= with the pinned environment. All seven images and the PDF reproduced byte for byte. No TeX warning or overflow. Nix warned that the current texlive.combined scheme is deprecated in a future release. Inspected each page at reading size in colour and grayscale, adjusted an overlapping label in the moment example and brought all footers onto the grid.
+- [X] Typography check passed all 13 panel labels. Verified A4 landscape dimensions, title, subject, author, English language, seven repository links and all plate numbers. The relative image paths and corresponding PDF fragments passed =visual_accordion.py=, after its write operation. Local Firefox checks at 1280 and 390 CSS pixels opened the initially collapsed accordion, checked all 13 image links and six returns and followed the last return to the thumbnail strip. No horizontal overflow.
+- [X] Compared README from AI assistance onward against the baseline byte for byte. Presentation-only changes preserve the working note. No new release or cold manuscript read.
+- [ ] Local commit and mirror disposition belong to the parent on C1676. Public PDF delivery and deployed fragment checks await Tavis.
+
+After the independent read, added the identity between the sign sum and
+twice the centred count on plate 4. Rebuilt, reproduced and inspected
+that plate in colour and grayscale. Final PDF at 542bd08db, SHA-256
+=5187005d26d34f5ba458f775321b246385fb02df64d456e5472cb483ae8d6d03=.
