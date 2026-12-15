@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1674
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis resumes the Bloch–Kato target from C1554
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27be2-0a23-705a-ba89-2993e4f76430
+:ADDED: [2026-12-15 Tue 15:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 15:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1674 — Remove the remaining assumptions for central vanishing of Sym5 of 176c2
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27be2-0a23-705a-ba89-299220c3578c
+:ADDED: [2026-12-15 Tue 15:45]
+:END:
+
+Remove the remaining assumptions for central vanishing of Sym5 of 176c2
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27be2-0a23-705a-ba89-2991960aed7b
+:ADDED: [2026-12-15 Tue 15:45]
+:END:
+
+Private research in notes/C1674 only. Require a verified implication to central vanishing or a precisely delimited reduction with surviving inputs and failure modes.
+
+* TODO Remove the remaining assumptions for central vanishing of Sym5 of 176c2
+:PROPERTIES:
+:ID: org:01a27be2-0a23-705a-ba89-2990f476bf11
+:ADDED: [2026-12-15 Tue 15:45]
+:END:
+
+Revisit the C1554 hyperbolic descent proposal, the fixed-prime comparison and any independent route to the rational central factor. Keep the public statement frozen.
