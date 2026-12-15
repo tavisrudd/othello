@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Simultaneous Nonvanishing of Odd Symmetric Power L-Functions in Abelian Extensions},pdfauthor={Tavis Rudd}}
+\hypersetup{pdftitle={Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions},pdfauthor={Tavis Rudd}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -27,138 +27,146 @@
 \newcommand{\trans}{\mathcal E}
 \newcommand{\unit}{\mathbf 1}
 \setlength{\emergencystretch}{2em}
-\title{Simultaneous Nonvanishing of Odd Symmetric Power\\ \(L\)-Functions in Abelian Extensions}
+\title{Universal Continuation of Nonvanishing for\\ Odd Symmetric Power \(L\)-Functions}
 \author{Tavis Rudd}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove simultaneous nonvanishing for a finite list of odd symmetric
-powers of non-CM elliptic curves over \(\Q\), allowing quadratic twists.
-Assume that all initial central values are nonzero. We construct one
-totally real, tamely ramified abelian extension for which all these
-values remain nonzero after twisting by any finite-order character.
-Its Galois group has every finite abelian group of sufficiently
-large least prime divisor as a quotient. We can also impose cyclic
-decomposition groups and the Northcott property. For a nontrivial
-finite abelian group \(G\) with only sufficiently large prime divisors
-in its order, we bound below the number of \(G\)-extensions of
-absolute discriminant at most \(X\) with simultaneous nonvanishing.
-For each representation we evaluate a fixed complex cohomology class
-on integral cycles. The resulting pairings lie in a fixed finitely
-generated additive group at all levels. A finite Fourier argument
-then allows us to vary the primes dividing the character orders.
+We prove that one sequence of cyclic fields over \(\Q\) preserves
+nonvanishing for all odd symmetric powers of any fixed finite family
+of non-CM elliptic curves. Given a nonzero central Dirichlet twist,
+discard finitely many initial fields. Twisting further by any
+finite-order character of the remaining compositum preserves the
+nonzero value. The sequence contains infinitely many factors of
+each prime-power degree with sufficiently large underlying prime.
+For a finite list of nonzero values we count cyclic fields of degree
+\(p^m\) that can precede a common tail. The logarithmic exponent
+in our discriminant lower bound lies within \(O(p^{-2})\) of the
+unrestricted exponent as \(p\) grows. We use the effect of adding
+one conductor prime on an indexed linear period, first to correct
+characters and then to count them by a multiplication rank.
 \end{abstract}
 
 \section{Introduction}
 
 Suppose \(L(\Sym^5 E,3)\ne0\) for a non-CM elliptic curve over
-\(\Q\), in classical normalization. How large an abelian extension
-can one choose so that the central value remains nonzero after twisting
-by \emph{every} character of the extension? The symmetric fifth has
-only one critical point. We use its value there to start the construction,
-without an ordinary refinement or a second critical value.
+\(\Q\), in classical normalization. The symmetric fifth has only
+one critical point. How large an abelian extension can we choose
+while keeping this value nonzero after twisting by every character
+of the extension? Can we choose the fields before we know which
+symmetric power or which nonzero twist we want to preserve?
 
-We work henceforth in unitary normalization. Fix a finite list
+Fix a finite nonempty family of non-CM elliptic curves over \(\Q\).
+We use the unitary centre \(1/2\), corresponding to \(n\) for
+\(\Sym^{2n-1}\) in classical normalization. Call \((E,a,\xi)\)
+a \emph{seed} if \(E\) belongs to the family, \(a\) is positive
+and odd, \(\xi\) is a Dirichlet character, and
 \[
- \Pi_i=\Sym^{2n_i-1} E_i\otimes\kappa_i,\qquad
- n_i\ge1,\quad E_i/\Q\ \text{non-CM},\quad \kappa_i^2=1,
- \qquad 1\le i\le r,
+                L(1/2,\Sym^a E\otimes\xi)\ne0.
 \]
-where the \(\kappa_i\) are Dirichlet characters, possibly trivial.
-Curves may repeat. The unitary center \(1/2\) corresponds to \(n_i\)
-in classical normalization. Throughout we assume
-\begin{equation}\label{eq:seed}
-                   L(1/2,\Pi_i)\ne0\quad(1\le i\le r).
+We identify characters with their primitive representatives and
+use continuous finite-order characters of Galois groups.
+An order prime \(\ell\) is admissible if \(\ell\ge5\) and every
+curve in the family has full mod-\(\ell\) image. This includes
+all sufficiently large primes by Serre's open image theorem
+\cite{Serre}.
+
+\begin{theorem}\label{thm:common-tail}
+There is a sequence \(K_1,K_2,\ldots\) of totally real, tamely
+ramified cyclic extensions of \(\Q\) with pairwise coprime conductors.
+Its degrees are the powers \(\ell^m\) of admissible primes,
+each occurring infinitely often for each \(m\ge1\). Write
+\(\Omega_j\) for the compositum of the \(K_t\) with \(t\ge j\).
+For every seed \((E,a,\xi)\) there exists \(j\) such that
+\begin{equation}\label{eq:tail}
+ L(1/2,\Sym^a E\otimes\xi\chi)\ne0
+ \qquad\text{for every character \(\chi\) of \(\Gal(\Omega_j/\Q)\)}.
 \end{equation}
-For an abelian extension \(M/\Q\) the condition of interest is
-\begin{equation}\label{eq:all}
- L(1/2,\Pi_i\otimes\chi)\ne0
- \quad\text{for every \(i\) and every finite-order character \(\chi\)
- of \(\Gal(M/\Q)\)}.
+All decomposition groups of \(\Omega_1/\Q\) are finite cyclic.
+For each positive integer \(N\), every prime dividing \(N\) splits
+completely in all sufficiently late \(K_t\), and all primes ramifying
+in those \(K_t\) split completely in \(\Q(\mu_N)\).
+\end{theorem}
+
+The sequence depends only on the curves. The index may depend on
+the seed. A finite list of seeds has a common index by taking the
+maximum. Each tail still has Galois group
+\[
+       \prod_{\ell\ \mathrm{admissible}}
+       \prod_{m\ge1}\prod_{k\ge1}\Z/\ell^m\Z.
+\]
+The trivial character in \eqref{eq:tail} explains the initial
+nonvanishing hypothesis.
+
+At each step we preserve finitely many values, including all
+twists already made for the seeds under consideration. Two choices
+make this possible. We select conductor primes at which the
+residual elliptic roots have order four, so every odd power passes
+the same local test. We also choose the test vector anew at each
+old twist. The resulting period need only be nonzero, even when
+we return to an order prime used much earlier.
+
+\subsection{How many fields can precede a tail?}
+Fix a finite nonempty list of seeds. Count cyclic fields \(M/\Q\)
+of degree \(p^m\), unramified at \(p\), with absolute discriminant
+at most \(X\), for which some \(j=j(M)\) has the following properties.
+Every prime ramified in either of \(M,\Omega_j\) splits completely
+in the other, and for every listed seed
+\begin{equation}\label{eq:prefix}
+ L(1/2,\Sym^a E\otimes\xi\psi\chi)\ne0
+ \qquad(\psi\in\widehat{\Gal(M/\Q)},\
+         \chi\in\widehat{\Gal(\Omega_j/\Q)}).
 \end{equation}
-All characters and homomorphisms of profinite groups are continuous.
+Denote the count by \(N_m(X)\), with \(p\) understood.
 
-\begin{theorem}\label{thm:one-extension}
-There is a bound \(B\) and a totally real, tamely ramified abelian
-extension \(M/\Q\) satisfying \eqref{eq:all} with
+\begin{theorem}\label{thm:cyclic-count}
+For all sufficiently large primes \(p\) depending on the list and
+the family, and each \(m\ge1\), put
+\(Y=X^{1/(p^{m-1}(p-1))}\). There is \(0\le\Delta_p=O(p^{-2})\),
+independent of \(m\), such that for all sufficiently large \(X\)
 \[
- \Gal(M/\Q)\simeq
- \prod_{\substack{\ell>B\\ \ell\ \mathrm{prime}}}
- \prod_{m\ge1}\prod_{k\ge1}\Z/\ell^m\Z.
+               N_m(X)\gg Y(\log Y)^{-\Delta_p}.
 \]
+The implied lower bound constant may depend on the list, \(p\)
+and \(m\). Any fixed finite set of primes may be excluded from
+ramification in \(M\).
 \end{theorem}
 
-In Theorem~\ref{thm:one-extension} one can require a prescribed finite set of primes to split completely.
-One can also require that every ramified prime be unramified in a fixed
-finite Galois extension \(F/\Q\) and have a prescribed Frobenius
-conjugacy class \(C\) there. The bound may depend on the list and \(F\).
+The unrestricted upper bound is \(O_{p,m}(Y)\), as we check below.
+The estimate leaves open a positive proportion for fixed \(p\).
+It suffices to prove \eqref{eq:prefix} for \(\chi=1\).
+Indeed, once all the \((E,a,\xi\psi)\) are seeds, apply
+Theorem~\ref{thm:common-tail} to this enlarged finite list and
+increase the index for the conductor of \(M\). The splitting
+conditions make \(M\Omega_j\) locally cyclic, meaning that each
+decomposition group is cyclic.
 
-Thus a single extension realizes every finite abelian group supported
-on primes above \(B\). There is considerable freedom in the local
-behavior even after fixing this group.
-\begin{corollary}\label{cor:local-degrees}
-For any function \(h\) on the rational primes with \(h(q)\ge1\) and
-\(h(q)\to\infty\), one may choose \(M\) in Theorem~\ref{thm:one-extension}
-so that each decomposition group at \(q\) is cyclic of order at most
-\(h(q)\). At the same time \(M\) can have the Northcott property,
-meaning that it contains only finitely many elements of any bounded
-absolute multiplicative Weil height.
-\end{corollary}
+\begin{proposition}\label{prop:fixed-tail}
+Fix \(j\), an admissible prime \(p\) and \(m\ge1\).
+Even if one requires only that \(M\Omega_j\) be locally cyclic,
+the number of such cyclic \(M\) of degree \(p^m\) unramified
+at \(p\) and of absolute discriminant at most \(X\) is
+\(O_{j,p,m,\varepsilon}(Y(\log Y)^{-1+\varepsilon})\)
+for every \(\varepsilon>0\).
+\end{proposition}
 
-\subsection{One order prime and many conductor primes}
-Call \(\ell\) the order prime when the characters have
-\(\ell\)-power order. Their conductor primes \(q\) will differ
-from \(\ell\). All character values then reduce to one at a place
-above \(\ell\). We use this to propagate a unit period as the
-conductor grows. Changing the order prime creates a different
-problem. A period already known to be nonzero may no longer be
-a unit. We then adjust the character at finitely many auxiliary
-primes by Fourier inversion.
-For local conditions fix \(F,C\) as above and a finite set
-\(U\subset\Q_{>0}^{\times}\). We can enlarge \(F\) to contain the fields
-of the \(\kappa_i\), choosing one conjugacy class above \(C\). Keep this
-choice throughout. Always omit the primes in the support of \(U\)
-from conductors. A character kills \(U\) if it is trivial on the
-residue of each member. Taking \(U\) to consist of primes enforces
-complete splitting of those primes in the corresponding fields.
+Thus a bounded range of indices accounts for a vanishing fraction
+of the fields in Theorem~\ref{thm:cyclic-count} for large \(p\).
+This obstruction uses local cyclicity. It leaves open what happens
+for the nonvanishing condition alone.
 
-\begin{theorem}\label{thm:tame-products}
-For every sufficiently large prime \(\ell\) there is a positive-density
-set of primes \(q\equiv1\bmod\ell\) of Frobenius class \(C\) such that
-every Dirichlet character of \(\ell\)-power order supported there
-kills \(U\) and preserves the nonvanishing in \eqref{eq:seed}.
-For each \(j\ge1\) a positive-density subset has
-\(v_\ell(q-1)=j\). Any fixed finite set of primes can be omitted.
-\end{theorem}
+\subsection{The period and its precedents}
+We keep the level index in the linear period of Jiang, Sun and
+Tian \cite{JST}. Its component evaluations then lie in a fixed
+finitely generated additive group as the conductor varies.
+Forgetting a prime multiplies the period by an explicit polynomial
+in the Frobenius value. A unit multiplier permits finite Fourier
+correction. To count fields we must also handle primes at which
+the multiplier vanishes on reduction at the trivial character.
+Its first nonzero term will control how many choices of characters
+remain when we require ramification at every selected prime.
 
-Here support means the prime divisors of the conductor. The local
-choices at different primes are independent. For instance one may
-multiply a character of order \(\ell\) at one prime by characters
-of order \(\ell^4\) at arbitrarily many other selected primes.
-
-\subsection{Counting fields}
-Write \(N_G(X)\) for the number of abelian extensions of \(\Q\) with
-group \(G\) and absolute discriminant at most \(X\) satisfying
-\eqref{eq:all}, with all characters killing \(U\), and ramification
-confined to primes of class \(C\) outside a fixed finite set and
-away from \(|G|\). This counts fields without a chosen identification
-of the Galois group. It ranges over all qualifying fields, independently
-of the field in Theorem~\ref{thm:one-extension}.
-
-\begin{theorem}\label{thm:field-count}
-Let \(G\ne1\) be finite abelian, with least prime divisor \(p\) of
-\(|G|\) sufficiently large in terms of the initial list and \(F\).
-Set \(w=|G[p]|-1\), \(a=p/(|G|(p-1))\).
-Let \(\delta>0\) be the density among all primes of the set
-\(\calP_{p,1}\) defined in \eqref{eq:eligible} below. Then
-\[
-                  N_G(X)\gg X^a(\log X)^{w\delta-1}.
-\]
-The implied constant may depend on all the fixed data, including \(G\).
-\end{theorem}
-
-\subsection{The mechanism and its precedents}
 For elliptic curves Fearnley, Kisilevsky and Kuwata
 \cite[Theorems 3.7 and 3.9]{FKK} prove nonvanishing for all order-\(\ell\)
 characters supported on suitable sets of primes. Kriz and Nordentoft
@@ -167,37 +175,26 @@ Fischer and Nordentoft \cite[Theorems 3.2, 4.4 and 5.3]{FN} give a
 finite character correction, an axiomatic construction in arbitrary
 degree and a simultaneous field count for newforms. They explicitly
 suggest the cuspidal Shalika case in \cite[Remark 4.1]{FN}.
+Their Lemma~5.2 and (5.4) use splitting in an old field under a
+coprimality hypothesis. Here we allow an order prime to have
+ramified earlier by prescribing splitting in a solvable compositum.
 In the fixed-prime conductor direction, see Dimitrov, Januszewski
 and Raghuram \cite[Corollary 4.10]{DJR} for simultaneous nonvanishing
 and Williams \cite[\S1.2, after Theorem B]{Williams} for propagation
 from a central nonzero without a middle weight gap, under ordinarity.
 
-We treat the cuspidal odd symmetric powers by keeping a period at
-the exact conductor of each character. We use the modular symbol
-of Jiang, Sun and Tian \cite{JST}. The sum over integral cycles
-differs from the normalized linear period by a level index.
-Keeping this index lets us work in a fixed finitely generated
-additive group before inserting character values.
-At a new conductor prime we compute the effect of a single
-full-rank translate. Its reduction detects the same units as the
-local Euler polynomial. Section~\ref{sec:local} compares the exact
-formula with Graham and Shah \cite[\S7]{GS}.
-
-Restricting a measure to a cylinder of minimum valuation gives
-one correction for an entire primary factor of \(G\) at once. Descending order of the primes
-then permits the count, whereas splitting at old conductors permits
-an infinite sequence in any order. In the latter construction the
-bound on the order primes must stay fixed as the splitting conditions
-grow. We verify this in Section~\ref{sec:infinite}. For an earlier
-construction of infinite fields with stability of rational points
-by successive cyclic extensions see Mazur and Rubin
-\cite[Theorem 4.1]{MR}.
+For an earlier construction of infinite fields with stability of
+rational points by successive cyclic extensions see Mazur and Rubin
+\cite[Theorem 4.1]{MR}. Here every step acts on several lists of
+characters at once. Section~\ref{sec:local} compares the single
+translate we use with the local Euler relation of Graham and Shah
+\cite[\S7]{GS}.
 
 \input{sections/period}
 \input{sections/local}
-\input{sections/primes}
-\input{sections/measure}
-\input{sections/fields}
+\input{sections/correction}
+\input{sections/tower}
+\input{sections/count}
 
 \section*{AI assistance disclosure}
 

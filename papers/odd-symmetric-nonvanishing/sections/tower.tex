@@ -1,0 +1,83 @@
+\section{One sequence for all twists}\label{sec:tower}
+
+We need the local tests to hold for an increasing list of exponents
+even when the same order prime recurs. We arrange that the two
+elliptic roots have order four after reduction.
+
+\begin{lemma}\label{lem:supply}
+Fix admissible \(\ell\), integers \(m,N\ge1\), and a finite list
+of seeds with character conductors dividing \(N\). Suppose \(4\mid N\).
+Infinitely many fresh primes \(q\) split completely in
+\[
+ D=\Q(\mu_N,\mu_{\ell^m},s^{1/\ell^m}\ (s\text{ prime},\ s\mid N))
+\]
+and satisfy the unit hypotheses of Lemma~\ref{lem:correction}.
+\end{lemma}
+
+\begin{proof}
+The extension \(D/\Q\) is solvable. For each curve the image over
+\(D\) is \(\SL_2(\F_\ell)\). Indeed the full image over \(\Q\)
+contains this perfect group, which survives passage to the kernel
+of a solvable quotient, and the cyclotomic determinant is trivial
+over \(D\).
+
+Write \(J=\mathrm{PSL}_2(\F_\ell)\). The joint projective image
+over \(D\) is a subgroup of a product of copies of \(J\) surjecting
+onto each factor. Such a subgroup is a product of diagonals, possibly
+twisted by automorphisms. To see this, delete the last factor. The
+kernel is normal in that copy of the simple group \(J\). A full
+kernel gives an independent factor. For a trivial kernel we have
+the graph of a surjection from the preceding product of diagonals
+by induction. Exactly one factor maps onto \(J\) since the images
+are commuting normal subgroups.
+
+Choose an involution on each independent diagonal, for instance
+the projective class of the matrix with rows \((0,-1),(1,0)\).
+Every coordinate has order two. Each determinant-one lift squares
+to \(-I\), since the only determinant-one matrices squaring to \(I\)
+are scalar. Chebotarev in the compositum of \(D\) and the division
+fields now gives infinitely many fresh primes splitting in \(D\)
+with this property. The elliptic roots modulo \(\ell\) have order
+four. As \(q\equiv1\bmod\ell\), the roots \(\beta_j\) in
+\eqref{eq:unit} are odd powers of these roots times the quadratic
+sign. None is one, and \(\eta_i(q)=1\) by splitting in \(D\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:common-tail}]
+List all triples of a curve, a positive odd exponent and a primitive
+Dirichlet character. Independently prescribe a sequence of admissible
+prime powers in which each occurs infinitely often.
+At step \(t\) consider the seeds among the first \(t\) triples.
+For the triple of index \(i\le t\) that is a seed, include every
+twist of its character by a character of
+\[
+                       K_i K_{i+1}\cdots K_{t-1}.
+\]
+For \(i=t\) this field is \(\Q\). All the values in this finite
+list are nonzero by induction. We choose the test vectors of
+Section~\ref{sec:periods} separately for each member of the list.
+
+Let \(\ell^m\) be the next degree. Choose \(N\) divisible by
+\(4t!\), the conductors of the listed characters and the conductors
+of all earlier fields. Apply Lemma~\ref{lem:supply}, omitting
+divisors of \(N\), and take the cyclic quotient of order \(\ell^m\)
+at each supplied prime. Every prime dividing \(N\) maps trivially
+into every such quotient by the radical condition. At one prime
+outside the finite set of Lemma~\ref{lem:correction} prescribe
+a character of exact order \(\ell^m\). Correct it as in the lemma.
+For an empty list just take the prescribed character. Its product
+with the correction cuts out \(K_t\). The order is still \(\ell^m\),
+and every power preserves all listed nonzeros.
+
+Coprime conductors give linear disjointness from the entire previous
+compositum. Hence every character required at the next stage occurs
+among the products just tested or comes from a newly considered seed.
+Each finite character of a tail factors through a finite stage, so
+\eqref{eq:tail} holds with \(j=i\). The factor \(t!\) ensures the
+eventual splitting assertions. At any ramified prime all factors
+except the one in which it ramifies split by the two splitting
+conditions imposed at each step. Elsewhere the decomposition group
+is cyclic since the prime is unramified and splits from some point
+on. All characters have odd order and squarefree conductor, giving
+total reality and tame ramification.
+\end{proof}

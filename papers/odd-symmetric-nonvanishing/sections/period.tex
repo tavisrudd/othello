@@ -1,14 +1,15 @@
 \section{The indexed linear period}\label{sec:periods}
 
-We use one cohomology class for each initial representation.  As
-the conductor varies, we translate the cycle on which we evaluate
-the class.  Dividing the evaluation by a level index gives the
-linear period with Haar measure.  Keeping the index gives control
-of denominators, even at primes dividing the index itself.
+Fix a seed \((E,2n-1,\xi)\). Write \(\xi=\kappa\eta\), taking
+\(\kappa=1\) for even \(\xi\) and the odd quadratic character
+modulo four otherwise. Thus \(\eta\) is even. Put
+\(\Pi=\Sym^{2n-1}E\otimes\kappa\). We choose a cohomology class
+for the pair \((\Pi,\eta)\) and keep it fixed as we add conductor
+primes. The initial value we use is \(L(1/2,\Pi\otimes\eta)\).
+Dividing the cycle evaluation by a level index gives the linear
+period with Haar measure. Keeping the index controls denominators
+even at primes dividing the index itself.
 
-Fix one member \(\Pi_i=\Sym^{2n_i-1}E_i\otimes\kappa_i\) of the
-list and suppress the subscript.  We use the unitary normalization,
-so \(s=1/2\) corresponds to the classical central point \(s=n\).
 Write \(G=\GL_{2n}\) and embed \(H=\GL_n\times\GL_n\) in \(G\)
 by diagonal blocks.  Write
 \[
@@ -62,8 +63,8 @@ a constant \(c_\infty\ne0\) such that
        \prod_{q} Z_q^\circ\bigl(\Pi_q(x_q)v_q,1/2,\chi_q\bigr)
 \end{equation}
 for all \(x,L,\chi\) as above.  The normalized local integrals
-are finite and almost all are one.  At \((x,\chi)=(1,1)\) they
-are all one.  In particular \(P_{L_0}(1,1)\ne0\), and
+are finite and almost all are one.  The level \(K\) can be chosen so that \(\eta\circ\nu\) is trivial on \(L_0\). At \((x,\chi)=(1,\eta)\) they
+are all one.  In particular \(P_{L_0}(1,\eta)\ne0\), and
 \(P_L(x,\chi)\ne0\) implies \(L(1/2,\Pi\otimes\chi)\ne0\).
 
 There are finitely many \(c_a\in\C\), independent of \(x,L,\chi\),
@@ -137,11 +138,12 @@ Here \(m(g)=\operatorname{diag}(g,I_n)\) and \(\GL_n(\Z_q)\)
 has volume one.  The formula holds for
 \(\Re s\) large and we use its continuation
 \cite[(2.6), Proposition~2.10]{JST}.
-At each unramified finite place take the spherical vector on which the
+For unramified \(\Pi_q\) consider the spherical vector on which the
 Shalika functional is one.  By Lemma~2.9 and part~(6) of that
 proposition its normalized integral is one for all unramified
-characters.  At the remaining finite places choose \(v_q\) by
-part~(4) for the trivial character.  Part~(5) makes the normalized
+characters.  Use this choice when both \(\Pi_q\) and \(\eta_q\)
+are unramified. At every other finite place use part~(4) to choose
+\(v_q\) with normalized integral one for \(\eta_q\).  Part~(5) makes the normalized
 integral a Laurent polynomial in \(q^s\) for every finite test
 vector and local character.  In particular, changing the character
 at a bad place cannot introduce a pole at the center.
@@ -150,7 +152,8 @@ Tensor the chosen archimedean class with \(v_f\).  Its image in
 compactly supported cohomology by \cite[(4.8)]{JST} is represented
 by a class \(\Omega\) at some sufficiently small neat product level
 \(K\) fixing \(v_f\).  We take \(K_q=G(\Z_q)\) outside a fixed
-finite set.  Pullback by right translation from level \(K\) to
+finite set. Shrink it at the conductor of \(\eta\) to ensure the
+condition on \(L_0\). Pullback by right translation from level \(K\) to
 \(xKx^{-1}\) replaces \(v_f\) by \(\Pi_f(x)v_f\).
 The modular symbol of \cite[\S4.2, (4.10)--(4.14)]{JST} then
 restricts this class to the block space and weights it by
@@ -162,7 +165,7 @@ in the direct limit are compared at a common refinement.
 Proposition~4.3 of \cite{JST} now gives \eqref{eq:indexed-period},
 with the fixed archimedean symbol and the archimedean
 \(L\)-factor absorbed in \(c_\infty\).  The assumed nonzero
-central value gives the assertion at \((1,1)\).
+central value gives the assertion at \((1,\eta)\).
 
 Finally \(X_K\) has a compactification by a finite cell pair
 with its boundary, by Borel--Serre reduction theory.  Thus
