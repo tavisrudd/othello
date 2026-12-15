@@ -1,0 +1,91 @@
+#+title: C1676 independent referee reports on three visual guides
+#+date: 2026-12-15
+
+I read all 22 rendered pages before consulting the corresponding paper
+sources at 72bcf85a68b4. The hashes identify the PDFs as read. These
+reports assess the guides as companions. They do not independently
+referee the underlying papers, imports or certificates.
+
+* skewness-peaks
+
+PDF SHA-256 75b683a0b87a768ed3490d9752d6413ec880ab6a94123eefac1068f7b7a516e0
+
+** Audience, contribution and significance
+A probabilist familiar with Gaussian moments can see how an exponentially
+small share survives a comparison of two experiments. The opening change
+of denominator explains why even an excellent estimate of a total can be
+useless. The result concerns tilted sample skewness near the transition.
+It supplies no coupling between a sample and a graph.
+
+** Correctness, exposition and organization
+The flow count and cancellation both give (n−1)(n−2). The two-vertex
+extension makes the dependence on the retained row visible. Plates 03–05
+distinguish s from J and fix the original denominator during shifts.
+These are the crucial precautions in §§2–4. The relative bounds agree
+with thm:transfer. Plate 06 correctly separates saddle error from transfer
+error and gives both variances from thm:peaks. The change from an
+illustrative cubic to a polynomial of growing degree is well signposted.
+
+** Comments and recommendation
+No major objection. Minor correction on plate 01, left. The red stem
+crosses “relative error” and touches the ratio above it. Move both labels
+clear. Accept after this small adjustment. The denominator example and
+the return to the logarithmic shift make the guide useful independently
+of the technical difference estimates.
+
+* limited-independence-leakage
+
+PDF SHA-256 da1af7af8ab124bbf43cac5a98a8b308b0406ac91a7dc2eb7d21a86946afa69d
+
+** Audience, contribution and significance
+For a quantum information reader comfortable with operator norms,
+this explains why a product path between physically distinct exact
+gates up to phase must lose survival at a common time for all inputs.
+The significance of purity and the distance-five cutoff emerges from
+counting sites in a pair of tests. The conclusion concerns a single
+compression without intermediate recovery.
+
+** Correctness, exposition and organization
+The seven-site minimum is 2/128. The level-two integral gives 1/12 per
+comparison as in support.tex. The signed perturbation has zero mass and
+vanishing second and fourth moments, with odd moments zero by reflection.
+The illustrated contraction interval agrees with threshold.tex. The
+last plate shows the support of R₂ and −R₃ and explains how the
+endpoint phases differ despite uniform survival tending to one.
+Opening and closing with actual paths clarifies both quantifiers.
+
+** Comments and recommendation
+No major objection. Optional clarification on plate 04, right. Write
+Σ X_j = 2W − 8 = 2x to explain the doubled frequency at sight.
+Accept. The separation of the finite example from the sharp lower bound
+with growing site count is especially worth retaining.
+
+* cubic-stabilization-irrationality
+
+PDF SHA-256 e970f4ceb8d4972f74e67b26983105724a52456c3c6b10854cad5177039dd590
+
+** Audience, contribution and significance
+An algebraic geometer familiar with torsors can follow how a general
+orbit acquires a unique representative and why the residual torus
+contributes two variables. The scope is smooth members in characteristic
+zero. The guide explicitly imports the obstruction at level one and
+ends with a concrete arithmetic distinction surviving that level.
+
+** Correctness, exposition and organization
+The cancellation reproduces the cubic on the slope chart. The parity
+check tracks §5, and the four signed minors show why the three ratios
+determine a unique translate. Plate 05 counts dimensions correctly from
+both sides. At 11 the three displayed residues give ranks 1, 3 and 0
+as in §6. The return to the free slope ties the surface calculation to
+the original question particularly well.
+
+** Comments and recommendation
+One substantive local correction on plate 03, left. In rem:saturation
+the three sign vectors are *cocharacters* in the type I₁ description.
+The weights on the right are characters, in the dual lattice. Calling
+both characters hides which map has kernel μ₂. Say “three visible sign
+cocharacters” on the left and retain “characters” on the right.
+Minor suggestion on plate 05. Name the minimal case before the tangent
+projection to orient readers before the separate contraction argument.
+Recommend minor revision. The lattice correction is necessary but leaves
+the determinant, projected tetrahedron and orbit calculation intact.
