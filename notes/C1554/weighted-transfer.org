@@ -84,7 +84,11 @@ away from a finite set. Their differentials transport the
 centralizer measures under the paired Cartan map. This is
 the small-open-subgroup convention of HD 17.7. Equivalently
 it follows by the analytic inverse function theorem near the
-identity. Within the stable recursion the same \(M\) and
+identity. If the Cartan map is only rational on lattices,
+clear denominators by an integer prime to the residue
+characteristic, as allowed by HD 17.4. This gives an actual
+isogeny on the twisted regular tori with the same absolute
+Lie determinant. Within the stable recursion the same \(M\) and
 the same measure are used on each side of each subtraction.
 
 Let \(D_H\) be the determinant of \(\operatorname{ad}Y\)
@@ -218,7 +222,7 @@ quantifier over all points \(b\).
    constructible functions on local fields, so an identity
    only after integration in one characteristic is enough.
 
-For every sufficiently large finite residue field take its
+For every finite residue field of sufficiently large characteristic take its
 Laurent series field. HD 17.9 gives identical vanishing there.
 The equal residue field test proves the assertion for every
 mixed characteristic local field in the stated range. Outside
