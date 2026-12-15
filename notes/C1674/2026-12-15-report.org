@@ -1,0 +1,136 @@
+#+title: C1674 · Central vanishing of Sym⁵ of 176c2 after regular inert matching
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27be9-ead4-7130-b26b-c75cc150039d
+:ADDED: [2026-12-15 Tue 15:54]
+:END:
+
+Private reduction for =sym5-fano-selmer=. The two local packet
+identifications on the auxiliary hyperbolic group can be removed
+from the direct argument. The new test determines only inertia.
+No unconditional upgrade of the analytic order or of Bloch–Kato
+is claimed. No change to the release.
+
+* Exact implication and substitutions
+:PROPERTIES:
+:ID: org:01a27be9-ead4-7130-b26b-c75bfc642eaa
+:ADDED: [2026-12-15 Tue 15:54]
+:END:
+
+Use the hypothesis list and order of proof of
+[[file:../C1554/2026-12-14-direct-reduction.org][the 176c2 dependency map]] with these changes.
+
+1. For the fixed spherical system use [[file:labesse.org][Sol's first transfer]]
+   and [[file:../C1555/descent-disposition.org][the reviewed cohomological descent]].
+   Keep the two new inert places as good variables there.
+   Use the second transfer with the gap-two real tuple and
+   the supercuspidal type at t. Retain the separated trace
+   formula for variable finite tests.
+2. Replace the prescriptions at 13 throughout by
+   [[file:regular.org][the regular torus proof]]. This includes moving cuspidality
+   to t before projection. The principal match is proved
+   directly. The two simultaneous twisted traces are detected
+   by powers. Ordinary GL compatibility then gives the tame
+   test. No local twisted packet character identity at these
+   places, no unitary supercuspidal construction there and
+   no transitive orbit of wild characters are required.
+3. Use the pro-101 test for both split concentration and the
+   integral image, the pro-seven scalar for odd parity, and
+   the adjusted Frobenius for moving reciprocity. The original
+   rational class needs only the positive sign. Keep the
+   primitive exterior and coherent residue arguments and
+   the even reconstruction on detected summands.
+
+For precision the retained inputs include the following, with
+their local hypotheses as in the linked map.
+
+- Symmetric fifth automorphy, solvable base change, Labesse
+  5.1 and the separation in 5.3, ordinary cohomology vanishing
+  below degree 18 at the auxiliary generic character for
+  the first descent, GL Galois realizations including local
+  compatibility and labelled weight bounds. Failure to
+  isolate the first real pair would prevent even forming
+  the proposed product. The elementary principal match does
+  not establish global stabilization or proper transfer.
+- The doubling continuation and coherent Siegel–Weil identity
+  giving a definite period under central nonvanishing,
+  the projected theta calculation and fixed standard factors,
+  local conservation and coherent occurrence for odd parity.
+  A vanishing projected period would give no finite cost a′.
+- At every required moving level, the integral models and
+  graph, rational split Frobenius polynomial, localized
+  concentration and freeness, the specialization and incidence
+  calculation, the uniform adjoint bound on the detected
+  algebras and the integral local condition at 29. These
+  uses are detailed in the map from “On the raised models”
+  through reciprocity. An uncontrolled loss growing with
+  depth could destroy the strict inequality.
+
+Under these inputs central nonvanishing over F would produce
+a global pairing of the nonzero rational class restricted to
+F with a class whose local invariants vanish away from one
+place and there have exponent at least m−a′−h₀−c>0.
+Reciprocity excludes this. The three certified nonzero twists
+in [[file:../C1554/replay.org][the earlier replay]] then force the rational zero at 3.
+The sign and nonzero second derivative give exact order two.
+The enclosures alone permit order zero. This argument supplies
+no upper bound on the 29-adic Selmer dimension.
+
+* Independent route and review
+:PROPERTIES:
+:ID: org:01a27be9-ead4-7130-b26b-c75a05e3df7a
+:ADDED: [2026-12-15 Tue 15:54]
+:END:
+
+[[file:peng.org][Terra's fixed-prime check]] reduces one packet comparison to
+a single finite part and permits a bounded loss on a fixed
+split injection. It does not prove Peng 3.2.3 at 29. In
+particular control of a chosen pair of blocks does not
+control every congruent simple seven-dimensional lift at
+3.5.2. Do not use that route to certify the direct one.
+
+Sol reviewed the local proof and trace application. The
+proper transfer citations were corrected to 4.3 and 4.9(i).
+Terra reviewed the downstream substitutions. These were
+directed checks. No full cold review of the new assembly or
+transitive verification of all cited results was performed.
+All findings were sought in the task. No incidental entry.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27be9-ead3-73b0-b06c-a96f77a38f5f
+:ADDED: [2026-12-15 Tue 15:54]
+:END:
+
+- Settled. The trace need not be positive. In fact one of
+  the first r positive exponents works, where r counts
+  distinct eigenvalues on the fixed finite space. The matrix
+  for powers 1 through r is Vandermonde times an invertible
+  diagonal. Equivalently one can interpolate a polynomial
+  with zero constant term and value one on that spectrum.
+  This also explains why a single common exponent suffices
+  at the two places.
+- Settled. The unspecified unramified parts cannot frustrate
+  the arithmetic test. At least 59 of the 101 adjustments
+  work simultaneously. No lower bound on the least auxiliary
+  rational prime enters.
+- Scope check. If one also retains local identification of
+  Ξ at split t with the supercuspidal component, then local
+  GL compatibility there already forces irreducibility of
+  the fixed R. Its local Weil representation is irreducible,
+  so a proper global invariant subspace would restrict to
+  an impossible one. This supplies that hypothesis of the
+  separate single-part lemma only for this lift. It says
+  nothing about the other lifts. The direct argument avoids
+  this extra identification.
+- Open. Which retained applications still require a conjectural
+  statement after all substitutions? The next check should
+  start with the integral comparison from the graph through
+  specialization on the raised even space. Require the
+  actual residue field, the integral image of the marked
+  component and a depth-independent loss. Then check the
+  period and descent imports in one assembled proof. An
+  unchecked theorem application leaves a verification gap. It gives no
+  evidence of a false theorem.

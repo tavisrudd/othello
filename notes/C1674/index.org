@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1674
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis resumes the Bloch–Kato target from C1554
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 15:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 15:54]
+  Note: Precise reduction in 2026-12-15-report.org and regular.org. Inert packet calls removed. Central zero remains conditional. Next verify integral specialization on raised even space.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Remove the remaining assumptions for central vanishing of Sym5 of 176c2
 
 Private research in notes/C1674 only. Require a verified implication to central vanishing or a precisely delimited reduction with surviving inputs and failure modes.
 
-* TODO Remove the remaining assumptions for central vanishing of Sym5 of 176c2
+* DONE Remove the remaining assumptions for central vanishing of Sym5 of 176c2
 :PROPERTIES:
 :ID: org:01a27be2-0a23-705a-ba89-2990f476bf11
 :ADDED: [2026-12-15 Tue 15:45]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 15:54] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Revisit the C1554 hyperbolic descent proposal, the fixed-prime comparison and any independent route to the rational central factor. Keep the public statement frozen.
