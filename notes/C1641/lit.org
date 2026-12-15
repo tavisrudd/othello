@@ -1,0 +1,102 @@
+#+title: sym5-fano-family | Fable | Cold literary referee | 2026-12-15
+
+* Inference from pp. 1–4 before the body or any calibration
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a76e94e272
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+- Audience. Arithmetic geometers who use Galois cohomology, Selmer conditions and specialization. Cycle theorists can enter through the Griffiths group consequence.
+- Question. How far do two known classes on a single elliptic fifth power persist over rational fibres, and how much can they be divided after changing the ground field?
+- Main result. Theorems 1.1 and 1.2 together. For each prime at least seven, outside a finite ineffective set of rational parameters that may vary with the prime, a common Betti normalization gives a saturated rank-two Selmer lattice in its plane. Prescribing index s costs exactly degree s^6 and forces this divisibility on every realizing degree.
+- Mechanism and memory. Two complementary graph measurements on one fibre, Betti divisibility and opposite signs on the base, then high genus from four degenerations. Full translations on the elliptic torsion kernel make one division cost six powers of the prime and two divisions twelve. That final comparison is the reason to read on.
+- Limits. Rank is a lower bound. The unknown normalizing integer is prime to 210. Division concerns rational cohomology, ignoring torsion. Explicit congruences at seven and the numerical sign evidence have different status.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a68100172c
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+I read all 25 pages of the assembled PDF by PyMuPDF text extraction, including the bibliography, and inspected page images of pp. 2, 3, 15 and 22. I checked section order and selected wording in papers/sym5-fano-family/sym5_fano_family.tex (SHA-256 8334d4d9a7c563f93a1a9295009e4f0a9ff8b26340a28a150f5c4fdb65a66d97). The PDF /tmp/c1641/new.pdf has SHA-256 3512d7655283628e3081ebfd6916b70753df7f29994acf1d7d9026eddd8c4e3c. No charter, prior reviews, exemplar evidence, README, external sources or computation files entered this reading. Venue unknown. Charter comparison deferred.
+
+* Journal report
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a517fd12f0
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+** Summary, contribution, significance and scope
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a450e69fe9
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+What makes the paper distinctive is the control of divisibility after specialization. The section on Cadoret acknowledges a route to rational independence once the family classes are independent. Here the argument continues to the full integral translation image, even at seven. This answers an exact field-degree question for every enlargement in the plane. The two applications I would remember are the explicit progression and the passage from two arithmetic classes to two geometric classes modulo algebraic equivalence. On the modular curve the rational classes generally live in distinct twists. The final numerical example asks whether the plane exhausts the Selmer group.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a3da41700a
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+I assume the claims provisionally. The degree argument clearly distinguishes necessity on the torsion kernel from attainment by a stabilizer, including the possibility of a coboundary of higher order. The projection and specialization arguments in §§2 and 4 explain the change of coefficients. I saw no literary symptom of a missing decisive step. I have not validated proofs, priority, cited results, algorithms or numerical evidence.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a272fff43d
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+The title foregrounds rank. The abstract quickly tells me why the paper also matters to a reader interested in integral specialization. The principal statements arrive early, and the proof of both fits in about three pages. The intervening ten pages make sense once one knows which parts of the explicit seven-adic argument §6 actually needs. The reader learns this rather late. The page 11 closing paragraph explains the limitations of §4, but the second half of §5 then interposes an unrelated question at 653. The return to the main result in §6 is brisk and lucid.
+
+Scores on the requested scale, with 7 for good specialist prose and 9 for exceptional writing.
+- Structure 7/10. Strong early theorem pair and clean subsections in §6. Table 1 interrupts the statement about the twists.
+- Spine 8/10. Full translations explain the power six throughout. The route from the seed to §6 could be more visible.
+- Clarity 8/10. The paired measurements on p. 10 and the line and torsor counts on p. 15 are easy to reconstruct.
+- Elegance 9/10. The two different base symmetries in Lemma 6.2 answer two different questions, common content and independence.
+- Precision of expression 8/10. Excellent on integrality and exceptional sets. Two local qualifications below could be sharper.
+- Surprise and delight 9/10. The stabilizer gives exactly the lower bound. In Proposition 10.2 the unknown fourth graph entry simply drops out.
+- Rhythm 7/10. The short comparisons after Theorem 1.2 work especially well. The long opening tour and the detour at 653 slow the return to it.
+- Economy 7/10. §6 is exemplary. The introduction gives considerable space to subsidiary cases later introduced again in §7.
+
+** Major comment on the reading route
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a157a27d49
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+1. Moderate priority, pp. 2–4 and §§4–6. I reached the end of §4 wondering how its height estimate could advance a finiteness proof. The useful datum is already on the fibre at seven. In the paragraph after Theorem 1.2, use the existing reference to §6 to distinguish the seed input and Proposition 5.1 from the independent height argument. Move the Cadoret paragraph to the head of Related work, so the reader can immediately place the integral advance. Preserve the dependence on the family comparison in Lemma 4.1 and the local lemma in §7. A direction to skip all of §§3–4 would obscure those inputs. No section reorder is needed.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-95a037d96f1d
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+2. Medium, pp. 2–3. Table 1 occupies nearly half a page between “equivalently of” and the two symmetric powers. Move its callout and float after the mathematical overview, then inspect the page break. Preserve the distinction between imported computations, certificates and numerical evidence.
+3. Low, abstract line 31. “Trivial at seven” can suggest that the scalar is literally one. Say that the normalizing integer is a unit at seven. Preserve the distinction between unchanged lattice and rescaled classes.
+4. Low, §2 lines 370–376 and Remark 2.1. Give the normalized degree-three isogeny its symbol at definition. The reader otherwise meets the symbol on p. 6 before the explicit naming on p. 12. Keep the normalization on the differential.
+5. Low, §10 p. 22. The phrase “a fibre of sign −1” briefly sounds unconditional when the reader comes straight to this example. Use “computed sign” there. Retain the certified independence statement and the separate qualifications on the derivative and its numerical inputs.
+
+** Passages to protect
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-959f299274db
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Keep the two one-line costs following Theorem 1.2, the graph matrix on p. 10, the passage from coordinate ideals to opposite eigenspaces on p. 14 and the higher-order coboundary sentence on p. 15. Keep the opening of §9, where the missing Hodge types explain why the CM exception matters before the proof begins.
+
+** Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-959e77af3820
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Start from the pair on the known fibre, ask how their integral span varies and what division costs, then give the model and the cohomological convention. Keep the principal theorem pair together, with the one-class and two-class costs immediately following. Let the two symmetries and four fibres explain the route to §6 before turning to explicit parameters. This can be achieved by redistributing existing material.
+
+I recommend minor revision on literary grounds. The paper already gives a compelling specialist account of the main inference. A local improvement to navigation and a few wording changes suffice. I would stop there, subject to independent mathematical review.
+
+* Calibrated pass after notes/C1641/brief.org
+:PROPERTIES:
+:ID: org:01a27a84-0b38-71a4-a682-959da89abc60
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+The cold inference matches the approved question, audience, mechanism, exclusions and memorable consequence. The existing title identifies the rank problem, and the abstract gives the specialist the more distinctive degree law before the method. Keep both the title and the parameter-first opening. I withdraw the optional suggestion to lead with the known fibre. The text already follows the three ordering decisions reported for sym5-fano-selmer, sym5-griffiths-exceptional and sym5-griffiths-tower. That comparison is provisional, based on the brief's account of the excerpts alone.
+
+- Correctness-essential exposition. Preserve integrality modulo torsion, the quantifier on the prime, and the coboundary argument on the torsion kernel. Keep the lower bound and the stabilizer construction adjacent. No expansion needed.
+- Audience-essential exposition. The conventions on the Tate module and the local condition suit a specialist number theory journal. In the paragraph after Theorem 1.2, identify the role of the known fibre in fixing the Betti content at seven and distinguish the independent height estimate. This is the only navigation change I would prioritize. Moving Cadoret is optional.
+- Adjacent-reader help. The distinction from Chow division is already clear. If adjusting the same paragraph, connect the full pair of translations to the degree by indicating that each denominator imposes six scalar congruences on the kernel. Keep the exact argument in §6.4.
+- Redundant defense. No additional disclaimers on rank, effectivity or the scope of the numerical work. The brief supports keeping the independent arguments and the examples. The smaller local edits in comments 2–5 stand, subject to checking pagination after revision.
+
+The managing editor can verify the changes by reading pp. 1–3 against §§6.2 and 6.4 and checking the labels on the example at 9/5. No expansion of scope or further round of structural editing is needed.

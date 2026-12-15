@@ -1,0 +1,71 @@
+#+title: C1641 • sym5-fano-family • 15 December 2026
+* Review decisions
+:PROPERTIES:
+:ID: org:01a27a84-0b1c-7422-b68b-4de89107d39a
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Tavis approved the proposal recorded in brief.org. Baseline PDF
+f8fbabeed33f4cf8949cd710f8c1474b2d932e5ed033cd9e788c756fba55490b.
+Fresh mathematical and literary readers independently saw frozen TeX
+8334d4d9a7c563f93a1a9295009e4f0a9ff8b26340a28a150f5c4fdb65a66d97
+and PDF 3512d7655283628e3081ebfd6916b70753df7f29994acf1d7d9026eddd8c4e3c
+before the brief. Both recommended minor revision. Calibrated readings
+confirmed the intended scope. Dispositions below are mine as editor and
+reviser. No overlapping blockers. Budget limited to local repairs.
+
+- M1 accepted. prop:fricke-orbit needed the action on cycles modulo
+  algebraic equivalence. On the elliptic square the projected difference
+  has trivial divisor class in cohomology, hence lies in Pic⁰ rationally.
+  Taking products gives the required scalar. Checked both directions.
+- M2 accepted. Appendix A now attributes only the graph logarithm to the
+  five logs. Checked against thm:graph and the formula. No change in data.
+- L1 accepted. Name seed, family edge and Fricke inputs after the two
+  costs, separate the height estimate and lead related work with Cadoret.
+  Also clarify that the specific images matter in thm:family-griffiths.
+- L2 accepted. Keep the dependencies table after the overview and related
+  work. It now sits in one piece directly under its callout on page 4.
+- L3–5 accepted. Unit at seven in abstract, name the degree-three
+  isogeny when introduced, specify computed sign in the example.
+- Fresh blind comparisons against PDF 746d51ab280ec05b7f6123607006d5b5c2d0e48222f59c59bf26c8082825d4e0
+  preferred the revision in opposite orders. Specialist Astra chose B,
+  verified §6, M1, M2 and the determinants. Defer listing five indices by
+  the table as optional duplication of the companion lemma. Adjacent Fable
+  chose A, confirmed the route and requested explicit conditionality
+  after prop:third-fibre. Accepted. Only pages 3, 4 and 22 changed after
+  comparison, moving the table and adding that condition. Compared pixels
+  and inspected these pages anew. No unresolved substantive finding.
+
+* Acceptance
+:PROPERTIES:
+:ID: org:01a27a84-0b1c-7422-b68b-4de71cd113e3
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Authority 23b577401. Opening, README, ledger and portfolio agree on
+fixed-prime quantification, original cycles and normalization. Approximate
+prose count 8348 to 10131 (+21%, alphabetic tokens from abstract to
+appendix excluding TeX commands, math, citation keys and tables). The
+two new proofs require comparison, linear and affine covers and the
+translation argument. The old height proof retains independent value
+for descent. Reused the local proof for every coefficient prime.
+25 rendered pages inspected, 215 links, no broken internal page targets,
+unresolved references, overfull boxes or clipped text detected. No new
+visual companion. Standard disclosure matches sym5-fano-selmer after
+whitespace normalization. Protected tails and headers unchanged. All
+228 manifest entries tracked. make release-check passed including replay
+of retained sums, not regeneration of all line domains. Portfolio check
+passed. Export plan and audit clean, 138 files with the private ledger
+and literature audit excluded. No new claim of absence in the literature.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27a84-0b1c-7422-b68b-4de68534fe20
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+ej and tt. The simultaneous minimum is forced by all translations even
+over the infinite torsion field. The sharp lower bound survives torsion
+after restriction because every coboundary vanishes on its kernel.
+The common Betti divisor is prime to seven but its other factors are
+unknown. Determining them needs integral coordinates or independent
+primitive tests. Faltings supplies no explicit list of exceptions or
+uniformity as the prime varies. These are outside this revision. No
+incidental discovery separate from the intended release checks.

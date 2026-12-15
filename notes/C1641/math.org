@@ -1,0 +1,66 @@
+#+TITLE: sym5-fano-family — mathematical referee, cold reading
+* Source and first reading
+:PROPERTIES:
+:ID: org:01a27a84-0b2a-7367-96e2-e391644d1233
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+I read the assembled new.pdf (SHA-256 3512d7655283628e3081ebfd6916b70753df7f29994acf1d7d9026eddd8c4e3c) against sym5_fano_family.tex (8334d4d9a7c563f93a1a9295009e4f0a9ff8b26340a28a150f5c4fdb65a66d97). No venue, charter, previous reports or cards supplied.
+
+The abstract and first page address arithmetic geometers interested in cycles and Selmer groups. Can two geometric classes detected at one rational point persist in the symmetric fifth power as the elliptic curve varies? Theorems 1.1–1.2 (pp. 1–2) give a stronger integral answer. On a specified double cover, after one common scaling, for each fixed prime at least seven the pair spans a saturated plane lattice off a finite ineffective set. Enlarging it by index s costs exactly degree s^6, a divisor of every admissible degree. The abstract announces Betti comparison and four bad fibres. Page 2 explains how involution signs, high genus and full translations fit together. The seven-adic progression gives explicit access despite ineffectivity. Table 1 (p. 3) locates the imported graph data, separate certificates and numerical tests. Theorems 1.4–1.5 identify a second audience studying algebraic equivalence. No exact Selmer rank or uniform exceptional set is promised.
+
+* Summary, significance and scope
+:PROPERTIES:
+:ID: org:01a27a84-0b2a-7367-96e2-e390de11b165
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+The manuscript turns an imported detection of two cycles into a family result. The most valuable contribution is the joint control of integral specialization and field degrees. Rational specialization has a recognized antecedent in Cadoret, and the paper gives due credit to earlier symmetric-cube constructions and to [18] for the seed. I see a meaningful advance for a specialist arithmetic geometry audience in reaching seven, controlling the residual pair after simultaneous normalization at every fixed prime in range, and realizing the optimal degree for arbitrary elementary divisors. The height estimate supplies a separate argument at seven and the progression identifies actual fibres. The full modular curve gives two groups over the rationals, with the conclusions combined over a quadratic field. The distinction matters. The root number experiments are secondary.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc8a226dee03
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+I read all 25 pages via PyMuPDF, cross-checked selected TeX passages including the graph definitions, Fricke transport and degree argument, and inspected graph replay routing and the corresponding verification guide and README instructions. I did not run the computations, assess visual polish, or consult external sources. The following checks concern the argument with the cited inputs as stated. I have no independent priority verdict or verification of source numbering.
+
+- Sections 2–5. The finite marking trace, signed projector and Tate twist have compatible normalization. The good reduction change of variables at seven covers denominators divisible by seven. Smoothness and a nonempty incidence chart lift in the direction used. Refined pullback and collapse onto one Leray row explain why the finite affine action specializes to the reductions of the integral classes. The arithmetic image suffices for the height estimate even with constants. The two seed evaluations and the determinant at five are imported from [18], as are the edge construction and graph functional. The sign change and the differential scaling cc' = 1/3 give the claimed exchange. See M1 for the application to equivalence.
+- Section 6. The degree obstruction to an invariant line applies on the z-line, before the quadratic pullback. Both widths survive and the image has no quotient of order two. The central involution removes the degree-zero obstruction to arithmetic division at every finite level. Finite graph cohomology gives a free module over Z[1/30], and Fricke transport identifies the two content ideals. Opposite signs then separate the primitive reductions. I checked both subgroup cases in the linear genus argument and the affine inertia estimate, including the augmented block of size seven at seven. Faltings applies to finitely many connected covers over a fixed number field for each prime. In the degree argument the kernel of the full Tate action kills all coboundaries even for denominators larger than the chosen elementary divisors. Full residual translations, closedness and Nakayama give the asserted index, and the zero stabilizer attains it. I found no missing uniformity hypothesis.
+- Sections 7–9. The quadratic character and the odd symmetric power agree under twisting. The local computations respect the covariant convention, with crystalline absolute value q^(-1/2) in the good case and eigenvalue q^(-3) on the monodromy kernel for split multiplicative reduction. This uses the stated comparison, regulator and Bloch–Kato inputs. The Hodge group argument excludes correspondence images from curves in the non-CM case. Spreading to closed points over the algebraic closure and specialization from a finite cover of the base give the two required transfers. I accept the standard intersection and comparison results, the cited height bound and the class-number-one list as imports.
+- Sections 8, 10 and Appendix A. I checked the displayed row arithmetic from the supplied logarithms, including the factors 8 and 1/2, and determinants 6 and 2 modulo seven. The missing reciprocal entry at 419 has zero cofactor. Smoothness, line enumeration, raw values, transports, invariant tests and symbolic computations remain supplied evidence. The quick checks use retained inputs. Full regeneration has distinct routes for 3/2 and 9/5 as documented. I have not independently assessed enumeration completeness or the numerical enclosure. The local sign formula follows in the cases stated given the cited sign rules and polynomial identities. Functional equation and local signs use external results. The computed global signs, PARI inputs, interval bounds and sympow estimates do not prove an exact order, and the Selmer predictions are properly conditional.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc899136f776
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+The examples immediately following Theorem 1.2 convey the strength of the divisibility statement. Table 1 and the end of Section 4 separate seed detection from what still needs proving about monodromy. The order of Section 6 makes the proof easy to audit. In particular, doing division before specialization explains the role of integral comparison. The argument explains the absolute degree cost even for non-Galois extensions. The numerical discussion preserves the boundary of the proved claims.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc88b09ad726
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+No blocking or substantive defect found in the principal theorems within the stated coverage.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc878ae200e0
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+1. M1, prop:fricke-orbit, p. 12, TeX lines 953–980. The proof moves from a scalar action on cohomology to preservation of independence modulo algebraic equivalence. Proper pushforward preserves a relation but the transported second generator involves multiplication by three in every factor. One needs its scalar action on the projected cycles here, since a cohomological calculation alone says nothing about their homologically trivial parts. Insert the standard identity π₁ ∘ Γ_[3] ∘ π₁ = 3π₁ in rational Chow correspondences of an elliptic curve. Indeed Γ_[3] − 3Δ acts trivially on Pic⁰ and differs from zero by pullbacks from the two factors, killed by sandwiching with π₁. Thus the fivefold map acts by 3^5 on Π cycles. Applying the exchange at both parameters then gives the equivalence. This is a routine local justification. The named examples also follow independently by Selmer transport and Theorem 1.4.
+2. M2, Appendix A, p. 23, TeX lines 1826–1830. The assertion that five raw logarithms determine the fixed-line sums themselves is stronger than the formula on p. 9. The sums were defined as elliptic points, and projection to the seven-primary part discards prime-to-seven components. The calculation needs only the graph logarithm. State that the five raw logarithms determine log_G λ_p for the two residue classes displayed. No change to Table 2 or its use is needed.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc86c791cb2d
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Minor revision. The integral argument is convincing on the stated inputs and warrants publication in a specialist venue. M1 and M2 concern a routine missing transfer and the precise scope of a computational summary. Neither calls for a new family theorem or new computation.
+
+* Calibrated addendum
+:PROPERTIES:
+:ID: org:01a27a84-0b29-7437-b717-bc856c457920
+:ADDED: [2026-12-15 Tue 09:23]
+:END:
+Cold text frozen before reading notes/C1641/brief.org, SHA-256 728b641c86c1c2ad7f621be0a16830cdcabb1135891a6aa18ba6061d665cef2f. The inferred audience, examples and boundaries match the approved scope. I initially framed the question as persistence in a family. Page 2 makes the intended sharper question about primitivity under restriction clear immediately. The statement about torsion on p. 1 and the restriction to C on p. 15 are essential to that transition. Preserve both and the two degree examples. The calibration supplied is provisional and I have not separately examined the exemplar papers or audited priority.
+
+No change to the recommendation or principal argument. For M1 the manuscript editor can add the projected graph identity and its one-line Pic⁰ justification in prop:fricke-orbit, then check that pushforward sends either rational relation to one with coefficients exchanged and one scaled by 3^5. For M2 the same editor can narrow the subject of the Appendix A sentence to the graph logarithm and compare the result with Theorem 3.4(3) and the two formulas on p. 9. This preserves every claimed numerical value. Neither issue requires a change to the approved charter.
