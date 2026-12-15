@@ -314,3 +314,33 @@ says exactly that some entry in the sublist is a reference.
 Conversely a successful group works alone. Bisection attains
 the leaf bound.
 \end{proof}
+
+\subsection{Specifying one available label per block}\label{sec:specified}
+There is a small change of experiment that removes the ambiguity
+entirely. In each external copy permit just one prescribed helper.
+Different copies can specify different labels. Local helpers are
+unchanged.
+
+\begin{proposition}\label{prop:specified}
+The restricted bits $\varepsilon=t+1$ for the experiments of
+Lemma~\ref{lem:common-direction} with $m=t+1$ and the last column
+of $M$ all ones determine exactly $\mathsf D$.
+\end{proposition}
+\begin{proof}
+The proof of the lemma applies with the available direction in
+each block in place of $S$. Use a single label $i$ throughout
+and unit multipliers. For a nonzero column the unique successful
+trial space is $g_i^{-1}T$, while a zero column gives no success.
+Choose a nonzero anchor $i$ and keep this trial space. Give the
+first $t$ blocks label $i$ and unit multipliers. Give the last
+block label $j$ and multiplier $\alpha$. The bit is positive
+precisely when $g_j\ne0$ and $[\alpha]=[g_j/g_i]$, since the
+common direction is forced to be $[g_i]$. These are the labelled
+directions in coordinates where the anchor equals one.
+
+Conversely rescaling individual columns over $F$ does not change
+their spans. A common multiplication by $s\in L^\times$ carries
+a repair to $x\mapsto sB(s^{-1}x)$ with the same costs. This
+also proves $\mathsf D\longrightarrow\mathsf O$ for unrestricted
+external copies.
+\end{proof}

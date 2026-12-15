@@ -1,0 +1,106 @@
+\section{What an attached system can observe}\label{sec:contexts}
+
+Give the attached system a copy of $T$ as its boundary. It has a
+finite list of columns in $T\oplus W$, where $W$ is a fresh vector
+space, and the combined list lies in $L\oplus W$. Start with any
+specified active labels on both sides. A column becomes active if
+it is spanned by at most $s$ active columns, where $s\ge1$ is the
+repair budget. Repeat to closure. The observations are the terminal
+active labels of the attached system. We compare systems under a
+single identification of their boundaries for all experiments.
+
+\begin{theorem}\label{thm:context}
+For fixed $s\ge k$ the collection of these observations over all
+attachments and all initial active sets is equivalent to $\mathsf H$.
+For every $s$, $\mathsf H$ suffices.
+\end{theorem}
+\begin{proof}
+For necessity, start with local list indices $A\subseteq I$ active
+and attach just one inactive vector $x\in T$. Until it activates,
+the active span stays $V_A$. A basis of $V_A$ costs at most $k$,
+so $x$ activates exactly when $x\in T\cap V_A$.
+
+For sufficiency, the direct complement in \eqref{eq:visible-split}
+can be ignored. Its columns have zero projection onto the sum of
+the visible space and the attachment. Deleting any such terms from
+an expression for a vector in this sum cannot increase its cost.
+Thus we only need to follow visible and attached labels.
+
+Write $H_B=T\cap V_B$. We know the ranks on the visible part by
+Proposition~\ref{prop:visible-circuits}, since $H_B=T$ detects
+containment. Take any currently active visible subset $B$ and any
+active attached subset $C$ with $|B|+|C|\le s$. Write $U_C$ for
+the span of $C$. An attached vector $y$ is in their joint span
+exactly when $y\in U_C+H_B$. A visible column $g_i$ is in that
+span if it lies in $V_B$, a rank test. Otherwise it is in the span
+exactly when
+\[
+           U_C\cap (H_{B\cup\{i\}}\setminus H_B)\ne\varnothing .
+\]
+Indeed any point of this intersection has nonzero coefficient on
+$g_i$ modulo $V_B$, and conversely the attached part of any such
+expression lies in the intersection. This simulates every activation
+and hence the terminal set.
+\end{proof}
+
+\subsection{A finite test for a fixed initial set}
+The quantification over all attachments has a finite equivalent even
+when $s<k$. Use costs $0,\ldots,s,\infty$, replacing larger sums
+by infinity. A set of active columns has profile $d:T\to
+\{0,\ldots,s,\infty\}$ giving the least number needed for each
+boundary vector. For two profiles put
+\[
+            (d*f)(x)=\min_{u\in T}\bigl(d(u)+f(x-u)\bigr).
+\]
+When the two sides meet only along the boundary, this is their
+joint profile. Each side of an expression for $x$ must itself
+produce a boundary vector, and conversely the two expressions
+can be combined.
+
+For an initial set $A$ in $G$, keep the attached seeds fixed with
+profile $d$. Close only the labels of $G$ and call their resulting
+profile $f_A(d)$. This depends only on $d$ since the contribution
+from the attachment to a local expression belongs to $T$.
+Define $\Phi_A(d)=d*f_A(d)$.
+
+\begin{proposition}\label{prop:response}
+The realizable inputs are exactly the functions $d$ zero at zero,
+positive elsewhere, constant on directions and subadditive for the
+truncated sum. Two seeded lists on the same boundary give identical
+terminal observations in every attachment if and only if their
+$\Phi_A$ agree on these inputs.
+\end{proposition}
+\begin{proof}
+The profile conditions follow by scaling and adding expressions.
+For each direction of finite cost $a$ choose a representative $v$
+and supply the seeded columns
+\[
+             e_1,\ldots,e_{a-1},\quad v-\sum_{i=1}^{a-1}e_i
+\]
+using disjoint private axes for different directions. A combination
+in the boundary has equal coefficients within each group. Each
+nonzero group pays its full cost, so subadditivity rules out any
+cheaper expression. This realizes $d$.
+
+For sufficiency, close the local list first. Any attached column
+that can now activate has an expression using active attached
+columns and a local contribution $u\in T$. The cost of this
+contribution can only decrease if we allow active attached columns
+as well. The common $\Phi_A(d)$ provides such a replacement at no
+extra cost on the other side. Repeated columns may be combined.
+Thus the possible next attached activations agree. Repeat after
+each enlargement of the attached active set. Closing locally from
+the original seeds at each step gives the same result by monotonicity.
+This procedure reaches the least closed superset of the seeds.
+
+For necessity, suppose the two values at $x$ differ and the smaller
+is $a$. Realize the input as above and add $s-a$ fresh seeded axes
+$w_i$ and one inactive column $x+\sum_i w_i$. The axes do not
+alter the input profile. The new column requires every one of them
+and can therefore activate exactly on the side of smaller cost.
+\end{proof}
+
+Thus the combined profile, restricted to realizable inputs, records
+exactly what matters to the attachment. At budget at least $k$,
+varying the initial set reduces this entire comparison to the
+intersection data of Theorem~\ref{thm:context}.

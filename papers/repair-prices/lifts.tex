@@ -186,6 +186,7 @@ one, success is equivalent to the condition that the first position is present
 and untagged.
 \end{proof}
 
+\input{separations}
 \section{Keeping both tables}\label{sec:joint}
 Return to the omissions of Section~\ref{sec:omission}. Apply the tag
 experiment to the full list in an external block, retaining the marks
@@ -225,6 +226,53 @@ Conversely the union of the independent $t$-sets spanning $T$
 consists exactly of the available points in $T$. Those points span
 $T$, so each extends to such a basis. Theorem~\ref{thm:summaries}
 recovers the union, whose size differs by one between the classes.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:order}]
+In the family above every label is visible. Each point of $T$ present
+lies in a basis of $T$. For an exterior column $v$, the points
+$[v+u]$ for $u\in T$ lose at most one member. The available
+differences $u$ span $T$, since $q^t-1>q^{t-1}$. Choose a basis
+among them. Its translates together with $v$ form an independent
+minimal repair, since $v$ has a nonzero coefficient in each
+difference. At $k=6,t=3,T=\mathbb F_{q^3}$ the exterior class
+therefore gives $q^3$ visible examples with common $\mathsf L$
+and $\mathsf O$ but distinct $\mathsf S$.
+
+The forward rules follow from the definitions,
+Propositions~\ref{prop:small-fields} and~\ref{prop:specified},
+and, under visibility, Proposition~\ref{prop:visible-circuits}
+together with
+$b(A)=r(A)+t-\dim(T\cap V_A)$.
+For the converse, close the supplied collection under those rules.
+The table lists the maximal inputs that can still miss each output,
+omitting observations already implied by the displayed inputs.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\hline
+Missing & Inputs held fixed & Range\\ \hline
+$\mathsf B$ & $\mathsf O,\mathsf S$ & all\\
+$\mathsf P$ & $\mathsf B,\mathsf O,\mathsf S$ & all\\
+$\mathsf M$ & $\mathsf H,\mathsf O,\mathsf S$ & without visibility\\
+$\mathsf M$ & $\mathsf P,\mathsf O,\mathsf S$ & visible lists\\
+$\mathsf H$ & $\mathsf P,\mathsf O,\mathsf S$ & $q=2$\\
+$\mathsf H$ & $\mathsf M,\mathsf O,\mathsf S$ & $q\ge3$\\
+$\mathsf K$ & $\mathsf M,\mathsf H,\mathsf O,\mathsf S$ & $q\ge4$\\
+$\mathsf L$ & $\mathsf D$ & $q>2$\\
+$\mathsf D$ & $\mathsf L,\mathsf O,\mathsf S$ & all\\
+$\mathsf O$ & $\mathsf L,\mathsf S$ & all\\
+$\mathsf S$ & $\mathsf L,\mathsf O$ & all\\ \hline
+\end{tabular}
+\end{center}
+The binary row for $\mathsf H$ uses the two copies of the four
+axes, where the dimension of one intersection changes.
+For $q=2$ the missing outputs $\mathsf K,\mathsf L$
+reduce to the row for $\mathsf M$. For $q=3$, missing $\mathsf K$
+requires missing $\mathsf M$ or $\mathsf H$, so use the corresponding
+row. In every other case the closed collection omitting the output
+is contained in the closure of the inputs shown. The examples of
+Section~\ref{sec:separations} and the exterior class above therefore
+disprove every additional implication.
 \end{proof}
 
 In degree six over $F_2$ the split is eight and one. The tag table

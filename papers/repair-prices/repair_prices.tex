@@ -19,70 +19,29 @@ pdftitle={Repair Prices and Subspace Containment in Linear Codes}]{hyperref}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove two sharp bounds on the information retained by linear repair
-tables. First we vary the outer relations of a concatenated code and
-record the minimum number of helpers needed for a repair whose local
-part is insufficient. Suppose the target is a proper subspace of
-dimension at least two. Local helpers span it but none has a direction
-in it. We determine the maximum number of pairs consisting of a target
-and a set of column directions that give identical prices, up to a
-common field multiplier. In the second experiment we append one
-coordinate to each helper. For a known spanning list we determine the
-exact number of adaptive spanning tests needed to specify a target
-subspace, even with partial coordinate information. For a varying
-labelled list and a nonzero target the full second table determines the
-representation up to linear isomorphism. Over the binary field, eight
-inequivalent pairs in degree six agree on both tables.
+We classify which observations of a linear repair system determine which
+others, even when several observations are combined. We compare bounded
+and full families of minimal repairs, rank and intersection data,
+labelled representations, field coordinates and repair prices. The full
+family recovers every rank on the labels it uses. Differences of the
+repair equations recover the entire space of dependencies on those
+labels. We characterize the additional implications over the binary and
+ternary fields. For a proper target of dimension at least two, spanned
+by local helpers whose nonzero columns lie outside it, we determine the
+largest ambiguity left by all operational prices up to a common field
+multiplier. We also give the exact adaptive cost of identifying a target
+by tagged spanning tests on a known list. Eight inequivalent binary
+designs in degree six agree on both tables.
 \end{abstract}
 
-\section{What can a repair table tell us?}\label{sec:question}
-A storage operator knows the public codes, the division into blocks,
-the target and the unit cost of each helper. There is no adversary.
-At design time the operator can compare choices of the outer code.
-For each choice, record the cheapest repair for which the local helpers
-used would not suffice alone. Which features of the design can be
-read from the resulting prices? In both experiments we separate
-what the operator knows when making the table from what a reader
-can infer from its entries alone.
+\input{order}
+\input{reconstruction}
+\input{contexts}
 
-There is a second way to summarize a design. Append one field element
-to each column, and record whether the resulting columns span the
-target with last coordinate zero. Such a table can specify the whole
-linear representation. Yet it can leave almost all the ambiguity of
-the price table intact. The issue is which changes of coordinates each
-experiment respects.
-
-\subsection{The price problem}
-Use the linear recovery model of \emph{Exact Compositional Transfer of
-Bounded Linear Recovery}~\cite{transfer}. We give its equations here.
-Put $F=\mathbb F_q$ and $L=\mathbb F_{q^k}$. Dimensions and spans are
-over $F$ unless specified. A list $G$ of columns in $L$ spans $L$ and
-is partitioned into local helpers $J$ and protected columns $P$. Both
-parts span spaces containing the requested subspace $T$, where
-$2\le t=\dim T<k$. No nonzero local column belongs to $T$.
-Write $[x]=Fx$ for $x\ne0$ and $S$ for the set of directions of $G$.
-We count pairs $(T,S)$ modulo $(T,S)\mapsto(sT,sS)$ for $s\in L^\times$.
-The coordinates used for multiplication in $L$ remain fixed.
-
-For each $p\ge1$ choose an $L$-linear space $D\le L^{p+1}$ of outer
-relations whose projection off coordinate zero is injective. A repair
-chooses an $F$-linear map $B=(B_0,\ldots,B_p):T\to D$. For every
-$x\in T$ express
-\[
-       x-B_0(x)\text{ on }J,\qquad B_i(x)\text{ on a copy of }G
-       \quad(1\le i\le p)
-\]
-using $F$-linear coefficient functions of $x$. Thus one local column
-and one external copy of it are distinct purchases. Count one helper
-for each position with nonzero coefficient function. An unused block
-costs zero. We take the minimum of the empty set to be infinity.
-
-The \emph{operational price} $\varepsilon(D)$ requires that the used
-local columns do not span $T$. The \emph{equation price} $\Gamma(D)$
-requires only that some external coefficient function be nonzero.
-This permits a dependence in an external copy even when $B=0$.
-The table runs over all $p,D$, so the experiments need not occur
-within a single installed code.
+\section{How much ambiguity can prices leave?}\label{sec:ambiguity}
+We now compare $\mathsf O$ with $\mathsf S$. Count only different
+pairs $(T,S)$ up to simultaneous scalar multiplication, regardless of
+how many labelled designs produce each pair.
 
 \begin{theorem}[Maximum ambiguity]\label{thm:ambiguity}
 Fix the scalar orbit of $T$. Write
@@ -161,6 +120,12 @@ the Plotkin-type Construction},
 \bibitem{Huang} W. Huang,
 \emph{Boundary Probes and the Reconstruction of Microscopic Relations},
 \href{https://huang-wanhong.com/pdfs/huang2026_4t16x_das53.pdf}{14 December 2026}.
+\bibitem{ports} J. Mart\'i-Farr\'e, C. Padr\'o and L. V\'azquez,
+\emph{On the Diameter of Matroid Ports},
+\href{https://doi.org/10.37236/902}{doi:10.37236/902}.
+\bibitem{oxley} J. G. Oxley, \emph{A Characterization of the Ternary
+Matroids with No $M(K_4)$-Minor}, J. Combin. Theory Ser. B 42
+(1987), 212--249, \href{https://doi.org/10.1016/0095-8956(87)90041-4}{Theorem 1.5}.
 \bibitem{transfer} T. Rudd,
 \emph{Exact Compositional Transfer of Bounded Linear Recovery},
 \href{https://github.com/tavisrudd/compositional-recovery}{manuscript}.

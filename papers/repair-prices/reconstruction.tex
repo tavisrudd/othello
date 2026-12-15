@@ -1,0 +1,201 @@
+\section{Reconstruction from minimal repairs}\label{sec:reconstruction}
+
+Write $I_0=\bigcup\mathsf P$. We first recover
+the ranks on $I_0$. We shall do so by exposing each dependence on
+a pair of repairs. Keeping the coefficients in the same argument
+will recover the represented list.
+
+Regard $G$ as the map $F^I\to L$ sending $e_i$ to $g_i$.
+For $A\in\mathsf P$ the columns on $A$ are independent, since
+otherwise we could delete one without changing their span.
+Thus there is a unique linear map
+\[
+ X_A:T\longrightarrow F^I,\qquad GX_A(x)=x,\qquad
+               \operatorname{supp}X_A\subseteq A,
+\]
+where the support consists of the nonzero rows. Every row on $A$
+is nonzero by minimality. Conversely, expressing $T$ on any basis
+$B$ chosen from the list gives one of these maps. Indeed its
+nonzero rows give a minimal repair by uniqueness of coordinates.
+Write $X_B$ for this expression even when its support is smaller
+than $B$.
+
+\subsection{Bringing a dependence into a repair}\label{sec:expose}
+
+Fix such a basis $B$. For each $j\notin B$ write
+\[
+ g_j=\sum_{i\in B}a_{ij}g_i,\qquad
+ R_j=e_j-\sum_{i\in B}a_{ij}e_i .
+\]
+Form a bipartite graph with parts $B$ and $I\setminus B$, joining
+$i$ to $j$ when $a_{ij}\ne0$. Add a vertex $*$ adjacent to the
+nonzero rows of $X_B$. The labels outside the component of $*$
+span a direct complement to the span of the labels inside it.
+Indeed the two groups use disjoint basis coordinates, and $T$
+uses only coordinates inside. Thus all visible labels are inside,
+since columns from the complement can be discarded from any repair.
+
+\begin{lemma}\label{lem:expose}
+For $j\notin B$ in the component of $*$ there are two minimal
+repairs $A,A'$ such that $X_{A'}-X_A=R_j f$ for some nonzero
+linear form $f$ on $T$. The space of dependencies supported on
+$A\cup A'$ is exactly $FR_j$.
+\end{lemma}
+
+\begin{proof}
+Choose a shortest path
+\[
+                 *,i_1,j_1,i_2,j_2,\ldots,i_s,j_s=j .
+\]
+Replace $i_1$ in the basis by $j_1$. If $u$ is row $i_1$ of
+$X_B$, the new expression for $T$ is
+\[
+                 X_B+R_{j_1}\,u/a_{i_1j_1}.
+\]
+Indeed the correction kills row $i_1$ without changing the vector
+represented. For $s>1$ this makes row $i_2$ nonzero, since it
+was zero by shortestness and $a_{i_2j_1}\ne0$. Also
+$a_{i_1j_l}=0$ for $l\ge2$, so all the remaining relations on
+the path are unchanged. We have shortened the distance to $j$
+while preserving its original relation. Repeat with a shortest
+path in the new graph until the distance is two.
+
+At that stage the displayed change of basis uses $j$ itself.
+The supports immediately before and after the change give $A,A'$.
+Their union lies in the last basis before the change together
+with $j$, where the only dependence up to scale is $R_j$.
+The difference of the two expressions is a nonzero multiple of
+$R_j$ at some $x\in T$, so the union supports that dependence.
+\end{proof}
+
+In particular every such $j$ is visible. Every basis label inside
+the component is either already used by $X_B$ or adjacent to such
+a $j$, in which case the difference in Lemma~\ref{lem:expose}
+uses that label. We have proved
+\begin{equation}\label{eq:visible-split}
+              L=V_{I_0}\oplus V_{I\setminus I_0},\qquad
+              T\subseteq V_{I_0}.
+\end{equation}
+This also describes what the minimal repairs omit. Changing the
+list in the second summand while keeping it there and spanning it
+has no effect on them.
+
+\subsection{Reading the circuits}\label{sec:reading-circuits}
+
+For a union $U=A\cup A'$ of two minimal repairs put
+\[
+ N(U)=U\setminus\bigcap_{\substack{C\in\mathsf P\\ C\subseteq U}}C .
+\]
+These are the positions one can individually dispense with in $U$.
+The following is the circuit reconstruction of Lehman for a
+matroid port, as described in \cite[Theorem~2]{ports}. We give
+the argument for a target of arbitrary dimension.
+
+\begin{proposition}\label{prop:visible-circuits}
+The inclusion-minimal nonempty sets $N(U)$ are exactly the circuits
+of the list on $I_0$. Hence $\mathsf P$ determines $r$ on $I_0$.
+\end{proposition}
+
+\begin{proof}
+A circuit is a minimal dependent set. Every position on a circuit
+in $U$ can be removed without changing $V_U$, so it belongs to
+$N(U)$. Conversely, a position in $N(U)$ occurs in one of the
+original two repairs and is absent from another repair inside $U$.
+Subtracting their expressions at a vector where the position is
+used gives a dependence with nonzero coefficient there. The
+position therefore lies on a circuit in $U$, by choosing a minimal
+expression for its column on the others.
+
+Now take any circuit on $I_0$, leave out one member $j$ and extend
+the rest to a basis of the full list. Its relation $R_j$ has
+precisely the given circuit as support. By Lemma~\ref{lem:expose}
+some union $U$ has that as its only circuit. Thus every circuit
+occurs as $N(U)$ and every nonempty $N(U)$ contains a circuit.
+This gives the assertion, since independent sets are exactly the
+sets containing no circuit.
+\end{proof}
+
+\subsection{Keeping the coefficients}\label{sec:keeping-coefficients}
+
+\begin{proposition}\label{prop:coefficient-port}
+On the visible restriction the family $(X_A)_{A\in\mathsf P}$,
+up to a common change of target coordinates, is equivalent to
+$\mathsf L$. Allowing also a common invertible diagonal change
+of the helper coordinates gives $\mathsf K$.
+\end{proposition}
+
+\begin{proof}
+Use coordinates in $F^{I_0}$ and let $G_0$ be the restricted list.
+We have
+\[
+ \ker G_0=\sum_{A,A'\in\mathsf P}\operatorname{im}(X_{A'}-X_A).
+\]
+Indeed every difference maps to zero under $G_0$. Conversely
+the relations $R_j$ for the visible nonbasis labels form a basis
+of $\ker G_0$, by their coordinates outside $B$. Each occurs
+in the sum by Lemma~\ref{lem:expose}.
+
+Pass to the quotient of $F^{I_0}$ by this sum. The classes of
+the unit vectors are the labelled columns and the image of any
+one $X_A$ in the quotient is the target. This reconstructs the
+pair, with a diagonal change rescaling the columns independently.
+Conversely, transporting a represented pair transports its unique
+expressions on the minimal repairs. Rescaling a column multiplies
+its coefficient row by the inverse scalar in every expression.
+\end{proof}
+
+For a scalar target, consider also what happens if we forget
+the normalization of each expression. Choose a target generator and label each
+edge $(A,i)$ of the incidence graph, $i\in A$, by its nonzero
+coefficient. The ratio of two edge labellings factors into a repair factor and
+a helper factor exactly when the alternating product of ratios
+around each cycle is one. Indeed, fix one factor per component
+and propagate along a spanning tree. Each remaining edge then
+tests precisely the product around its fundamental cycle.
+This checks agreement up to independent repair and helper factors.
+For normalized expressions the repair factor must be common,
+which can be checked directly by comparing ratios at each helper.
+
+\subsection{Two small fields}\label{sec:small-fields}
+
+\begin{proposition}\label{prop:small-fields}
+Over $\mathbb F_2$, $\mathsf M$ determines $\mathsf L$.
+Over $\mathbb F_3$, $\mathsf H$ together with $\mathsf M$
+determines $\mathsf K$. Neither assertion requires visibility.
+\end{proposition}
+
+\begin{proof}
+Choose a basis of a represented list and put its columns in identity
+form, leaving a matrix $C$ of the other columns. The rank function
+determines which square minors of $C$ vanish, by replacing the
+corresponding basis columns. In particular it determines the support
+of $C$, hence the entire matrix over $\mathbb F_2$. Apply this
+first to $G$ using $r$, then to its image in $L/T$ using $b-t$.
+The second kernel in $F^I$ maps under the first list onto $T$.
+This recovers the labelled pair.
+
+We recall the ternary uniqueness argument for the theorem of
+Brylawski and Lucas stated in \cite[Theorem~1.5]{oxley}.
+Over $\mathbb F_3$ the rank function determines $C$ up to row
+and column scaling. To see this, compare two such matrices on
+their common bipartite support graph. A chordless cycle selects a
+square submatrix whose determinant has precisely two nonzero
+terms. Each signed term is $1$ or $-1$, so vanishing determines
+whether the two terms are opposite or equal. Hence the alternating
+product of entry ratios around the cycle is one. Splitting cycles
+along chords gives the same identity on every cycle, since the
+chord factors cancel. The spanning tree argument gives the claimed
+scalings. Row scalings are absorbed by the ambient map and inverse
+scalings of the basis columns.
+
+Adjoin to $G$ one labelled representative of every direction of
+$T$, using the common target coordinates of $\mathsf H$. For a
+subset of these representatives spanning $W\subseteq T$, the
+rank after adding them to $A$ is
+\[
+           r(A)+\dim W-\dim\bigl(W\cap(T\cap V_A)\bigr).
+\]
+Thus we know the entire augmented rank function. Its ternary
+representation is determined up to projective equivalence by
+the preceding argument, and the added labels span the target.
+\end{proof}

@@ -1,0 +1,132 @@
+\section{What determines a linear repair port?}\label{sec:question}
+A storage operator knows the public inner and outer codes, the block
+boundaries, the target and the unit price of each helper. There is
+no adversary. The operator can keep a table of the sets that work,
+keep the equations they use, or record the prices of repairs for
+different choices of outer relations. What can be inferred from
+the entries alone?
+
+Suppose we keep every minimal set that works. As a first test, can
+we tell whether two columns are parallel? If every column is used
+somewhere, we can in fact recover the rank of \emph{every} subset.
+But the same information can fail to tell us whether those two
+columns together provide even one direction of the requested space.
+The distinction first arises for simultaneous requests.
+
+\subsection{The observations}
+Let $F=\mathbb F_q$ and $L=\mathbb F_{q^k}$. All dimensions and
+spans are over $F$ unless specified. A list $G=(g_i)_{i\in I}$ spans
+$L$. Write $V_A=\langle g_i:i\in A\rangle$. The target $T\le L$ has
+dimension $2\le t<k$. The labels are partitioned into local helpers
+$J$ and protected positions $P$. We require $T\subseteq V_J\cap V_P$
+and no nonzero local column in $T$. Local restrictions apply in the
+block under repair. The whole list is available in an external copy.
+The port below concerns the whole list, so either kind of label
+can occur in it.
+
+Write $r(A)=\dim V_A$ and $b(A)=\dim(V_A+T)$. Fix a radius $r\ge2$. The following table specifies the data retained.
+A linear isomorphism acts simultaneously on all the indicated objects.
+Labels are fixed unless explicitly forgotten. Write $[g]=Fg$ for a
+direction, recording zero separately, and let $S$ be the set of
+nonzero directions, without multiplicities.
+
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\hline
+ & Observation\\ \hline
+$\mathsf B$ & Minimal sets spanning $T$ of size at most $r$.\\
+$\mathsf P$ & The full port, all inclusion-minimal $A$ with $T\subseteq V_A$.\\
+$\mathsf M$ & The two ranks $\dim V_A,\dim(V_A+T)$ for all $A$.\\
+$\mathsf H$ & The subspaces $T\cap V_A$ for all $A$, up to isomorphism of $T$.\\
+$\mathsf K$ & $T$ and all labelled directions $[g_i]$, up to linear isomorphism.\\
+$\mathsf L$ & $T$ and all labelled vectors $g_i$, up to linear isomorphism.\\
+$\mathsf D$ & $T$ and all labelled directions up to a common multiplier in $L^\times$.\\
+$\mathsf S$ & The pair $(T,S)$ up to a common multiplier in $L^\times$.\\
+$\mathsf O$ & Operational prices for all outer relations, defined below.\\ \hline
+\end{tabular}
+\end{center}
+
+For $\mathsf O$ use the model of \emph{Exact Compositional Transfer
+of Bounded Linear Recovery}~\cite{transfer}. The field coordinates
+of each outer relation are fixed.
+For each $p\ge1$ choose an $L$-linear space $D\le L^{p+1}$ of outer
+relations whose projection off coordinate zero is injective. A repair
+chooses an $F$-linear map $B=(B_0,\ldots,B_p):T\to D$. For every
+$x\in T$ express
+\[
+       x-B_0(x)\text{ on }J,\qquad B_i(x)\text{ on a copy of }G
+       \quad(1\le i\le p)
+\]
+using $F$-linear coefficient functions of $x$. Thus one local column
+and one external copy of it are distinct purchases. Count one helper
+for each position with nonzero coefficient function. An unused block
+costs zero. We take the minimum of the empty set to be infinity.
+
+The \emph{operational price} $\varepsilon(D)$ requires that the used
+local columns do not span $T$. The \emph{equation price} $\Gamma(D)$
+requires only that some external coefficient function be nonzero.
+This permits a dependence in an external copy even when $B=0$.
+The table runs over all $p,D$, so the experiments need not occur
+within a single installed code.
+
+\subsection{The implication theorem}
+An arrow means that two designs agreeing on its input agree on its
+output. In a comparison $q,k,t,I,J,P$ and the radius are common.
+A rule is universal at fixed $q,r$ if it works for all remaining
+parameters. In particular the rules below need not be complete at
+an individually prescribed dimension. Call a label \emph{visible}
+if it belongs to some member of $\mathsf P$.
+
+\begin{theorem}[Joint determination]\label{thm:order}
+Start with any collection of the nine observations. For each prime
+power $q$ and each finite $r\ge2$, the observations it universally
+determines are exactly those obtained by repeatedly applying
+\[
+\begin{gathered}
+ \mathsf L\ \longrightarrow\ \mathsf K\ \longleftarrow\ \mathsf D,
+ \qquad \mathsf D\longrightarrow\mathsf S,\qquad
+ \mathsf D\longrightarrow\mathsf O,\\
+ \mathsf K\longrightarrow\mathsf M,\quad
+ \mathsf K\longrightarrow\mathsf H,\quad
+ \mathsf M\longrightarrow\mathsf P,\quad
+ \mathsf H\longrightarrow\mathsf P,\quad
+ \mathsf P\longrightarrow\mathsf B,
+\end{gathered}
+\]
+together with these field rules.
+\[
+ q=2:\quad \mathsf M\longrightarrow\mathsf L,
+ \qquad
+ q=3:\quad (\mathsf M,\mathsf H)\longrightarrow\mathsf K .
+\]
+On the class where every label is visible, add just the rule
+$\mathsf H\longrightarrow\mathsf M$.
+\end{theorem}
+
+Thus, on visible lists over fields with at least four elements,
+even \emph{all} the rank, intersection, support, price and unlabelled
+field data together can miss a coefficient ratio. Over the ternary
+field intersections suffice for the labelled directions. Over the
+binary field even the rank pair determines the actual vectors up to
+a common linear change of coordinates.
+
+Here is how to read the theorem operationally. On visible lists
+the coefficients of the full port, modulo changes of units at the
+columns, give $\mathsf K$. The response to every attached linear
+system acting through the target gives $\mathsf H$ in the model
+of Section~\ref{sec:contexts}. Allowing one specified helper per
+external block gives $\mathsf D$. With tags on the helpers we can
+read $\mathsf L$ or, by keeping only counts, $\mathsf M$.
+Each description has its own equivalence convention.
+
+The main step in proving the arrows is to expose any dependence
+in the visible part by changing a basis until a minimal repair
+uses it. This gives a represented version of the connected port
+reconstruction theorem of Lehman as stated in
+Mart\'i-Farr\'e, Padr\'o and V\'azquez~\cite[Theorem~2]{ports},
+and recovers coefficient information at the same time.
+For completeness of the rules we need a stronger kind of example
+than a separation of two observations. For each missing output we
+keep a maximal collection of other observations fixed. The two
+quantitative questions along the way are how many scalar placements
+one price table permits and how many tag decisions specify a target.
