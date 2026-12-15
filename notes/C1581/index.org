@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1581
 :LANE:     ame-lu
-:TODO_STATE: DONE
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1577 pj on the December CSS comparison. Validate the implication for arbitrary local unitaries, outside the original ame_lu scope.
 :CREATED_BY: gpt-6.3-astra-high
@@ -20,6 +20,10 @@
 - Card state STARTED → DONE [2026-12-14 Mon 16:12]
   Note: PASS: verified prime-dimensional LU->LC proof, tilted blocks, 1D components, O(n^3) algorithm + canonical form; report & brief in notes/C1581/report.org
   User: tavis
+- Card state DONE → STARTED [2026-12-14 Mon 18:04]
+  Note: Follow up the agy review with a separate canonical-form proof and priority audit. Private notes only.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1581 — Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
 #+date: 2026-12-14
@@ -53,3 +57,11 @@ Verification report and author brief: [[file:report.org][report.org]] (script: [
 :END:
 
 Check LU necessity independently, including one-dimensional components, tilted blocks and odd primes. Verify the two block trials, reciprocal ratios, phase correction and field-operation count. Keep free permutations and unrestricted prime powers separate. Give a proof disposition and brief for author approval before drafting.
+
+* STARTED Verify canonical representatives and audit close precedents
+:PROPERTIES:
+:ID: org:01a2773d-05ba-7013-b834-45d64b354898
+:ADDED: [2026-12-14 Mon 18:06]
+:END:
+
+Check fixed-label invariance, converse, ties, complexity and the limits of the existing tests. Keep the proof, corrections and comparison private pending author approval.
