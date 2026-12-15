@@ -55,4 +55,6 @@ At depth h the allowed leading coefficients form a subspace of the symmetric arr
 
 The obstacle in [[file:paths.org][the first proof]] was an even nonzero pairing. Computing a bracket only in the first available binary layer throws away its first nonzero digit. Keeping whole words and requiring every letter replaces that loss with a toll. Even a tied shortcut costs strictly more if all the intermediate vertices still have to appear. In particular there is no need to assume primitive pairings, unique geodesics, or smooth lifting at the first binary step.
 
-Changing the basis assumption matters. The word construction continues to give directions for redundant lists, but divisibility in independent coordinates no longer makes sense. The paired-branch application only needs the direction argument. Check the stronger group statement and its closest prior formulations separately before public use.
+Changing the basis assumption matters. The word construction gives a congruence for redundant lists, with exact depth only if the displayed leading tensor survives modulo p, but divisibility in independent coordinates no longer makes sense. The paired-branch application only needs the direction argument. Check the stronger group statement and its closest prior formulations separately before public use.
+
+Directed Astra check. The basis and index claims pass. At two the redundant endpoints e and e+2f with powers two and a third vector f tie at cost three, but their symmetric mixed tensor vanishes modulo two. The depth assertion above is restricted accordingly.

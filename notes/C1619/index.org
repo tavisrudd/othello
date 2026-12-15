@@ -47,4 +47,4 @@ Private proof and review here. After the charter and comparison, papers/paired-d
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Verify the parity projection, check the literature and prepare a single focused arithmetic paper.
+See [[file:brief.org][approved scope and checklist]]. Verify the parity projection, check the literature and prepare one arithmetic paper.

@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 19:44]
 :END:
 
-Over \(K=\mathbf C(a_1,\dots,a_n)\) take ordered pairs \(a_i,\lambda_{c(i)}a_i\), with each ratio nonzero and different from ±1, different colours having distinct ratios even up to inversion. Work over the open where all roots are distinct. For a support R use the monic hyperelliptic equation with those roots. Let \(F_R,L_R\) denote the four-division and full two-primary fields. For distinct supports of size at least two take their intersection D and h=|D|. The pairwise isolated groups in [[file:../C1573/overlap.org][the original proof]] still work, since all individual opposite-sign edges still occur, even between different colours. The sum of the two parallel edges occurs for identical colours, with two separate meridians otherwise. Only these coincidences occur by comparing ratios. Thus \(C=\bigcap L_R=\bigcap F_R\) for two or more distinct supports, with the same result at mixed levels above or equal to four. For h<2, C is K.
+Over \(K=\mathbf C(a_1,\dots,a_n)\) take ordered pairs \(a_i,\lambda_{c(i)}a_i\), with each ratio a complex constant, nonzero and different from ±1, different colours having distinct ratios even up to inversion. Work over the open where all roots are distinct. For a support R use the monic hyperelliptic equation with those roots. Let \(F_R,L_R\) denote the four-division and full two-primary fields. For distinct supports of size at least two take their intersection D and h=|D|. The pairwise isolated groups in [[file:../C1573/overlap.org][the original proof]] still work, since all individual opposite-sign edges still occur, even between different colours. The sum of the two parallel edges occurs for identical colours, with two separate meridians otherwise. Only these coincidences occur by comparing ratios. Thus \(C=\bigcap L_R=\bigcap F_R\) for two or more distinct supports, with the same result at mixed levels above or equal to four. For h<2, C is K.
 
 For h≥2 let I be the colours of D and t their number. Let M count distinct collision forms on D. Thus
 \[
@@ -24,7 +24,7 @@ For each R let \(f_R\) be its vector of multiplicities modulo two restricted to 
 \[
  C=B_D(f),\qquad F_D=B_D(f_D).
 \]
-If f and \(f_D\) are distinct nonzero vectors the fields are incomparable. In fact the extra bit on the C side never enters \(L_D\), and the missing bit on the D side never enters the common tower. Taking one ratio, these relations recover the earlier parity reversal over the same field by rescaling each mark.
+If f and \(f_D\) are distinct nonzero vectors the fields are incomparable. In fact the extra bit on the C side never enters \(L_D\), and the missing bit on the D side never enters the common tower. Any one ratio gives the parity rule. With \(\lambda=\zeta\) rescale each old mark by \(\zeta\) to recover the earlier family.
 
 * Kernel and proof
 :PROPERTIES:

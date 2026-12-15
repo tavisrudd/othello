@@ -1,0 +1,83 @@
+#+title: paired-division-fields · arithmetic research article
+#+date: 2026-12-14
+
+* Approved publication scope and choice
+:PROPERTIES:
+:ID: org:01a27797-ffdd-741c-89b8-36c7ae473ce3
+:ADDED: [2026-12-14 Mon 19:46]
+:END:
+C1619, cubic-threefolds. First edition, no baseline PDF. Tavis authorized publication preparation with strong editorial focus, separating different readerships, on 14 December. This implements [[file:../C1573/decision.org][the arithmetic brief]] under that standing approval. I selected the title and generality, including the ratio extension proved at 49d66e019. One preprint for the full theorem and its specializations. Keep separate from projective-nine-signs (fixed marks and a different parameter), strand-deletion-images (discrete braid kernels), and the weighted path question (local group structure). No visual companion or software claim for this edition.
+
+Audience and venue class. Arithmetic geometers reading a specialist number theory journal. They know Tate modules, finite étale covers and Kummer theory. They want the actual common field when large-image independence hypotheses fail on a labelled configuration. Topologists need the passage from a meridian to a radical via its valuation and back to Galois subfields. Lead with common tower versus shared Jacobian and answer in thm:fields. Define all notation for ratio multiplicities and levels. Give the genus-two pair over an elliptic overlap early. Distinguish exact field equality from degree.
+
+Proof order. Ordered collisions give edge tensors. Squares and brackets with an exclusive root give a full isolated level four, the difficult point when the supports nest. Hence common information stops at four. Relations are vertex potentials. Repeated ratios identify the within-pair differences. Project the sole parity relation to the common marks. Use explicit radicals to realize every line. Include the rational product and obstruction to upgrading pairwise integral independence as secondary consequences if concise. Exclude isogeny partners, code examples, path estimates and arithmetic specialization. Keep distinct supports, complex constants, ratios nonzero and unequal to ±1 and restriction up to inversion. No joint integral classification.
+
+* Evidence and calibration
+:PROPERTIES:
+:ID: org:01a27797-ffdd-741c-89b8-36c69c9683b0
+:ADDED: [2026-12-14 Mon 19:46]
+:END:
+Use [[file:colors.org][colour proof]], [[file:../C1573/overlap.org][isolation and joint bounds]], [[file:../C1573/audit.org][S6–S10]] and the C1573 additional search. Directed Astra checked all three arguments including genus one, nesting and realization. Fixed constant-ratio wording. No assertion that prior literature is exhausted.
+
+Partial readings of pinned versions from the C1573 register. I rechecked these passages in the cached texts on 14 December. Web metadata queries for arXiv:1802.10504v2, 1703.10917v5, 1410.2668v1, 2207.01951v2 contributed no evidence beyond the pinned texts.
+- Yelton S7 Theorem 2.4, display and genus-one opening. Name the radical field directly and specify the generators. Generic single-family radicals are prior work.
+- Yelton S6 Proposition 2.2 and preceding comparison. Pass from topological to torsion action explicitly before computing the group.
+- Garnek S10 Theorems 1.2 and 1.6. State the ground field and individual hypotheses before discussing disjointness. Make clear why the arithmetic setting is different.
+- Yelton S8 Remark 3.4. Distinguish a sufficient graph bound from an exact isolated factor. Exhibit the brackets instead of appealing to openness.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
