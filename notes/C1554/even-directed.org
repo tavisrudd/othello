@@ -1,0 +1,524 @@
+#+title: Directed assessment of the moving even cohomology in sym5-fano-selmer
+#+date: 2026-12-14
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19e012830d31
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+I found no blocking defect in the proposed replacement in
+=even-without-transfer.org= at
+=6419e4e45bf5fcafaf8b0ff688ff1294ddcb648a=. I would use it for the
+detected coordinate, with a short explicit argument for uniform good
+reduction and a few changes to the cross-references below. This is a
+directed review with access to the C1554 notes and the frozen §6
+sources at =c08a696d3188fb2e27bf4568aba6ec9c18ce5674=.
+
+There are two judgments here.
+
+1. Grant the full degree-six annihilator of =ordinary-frobenius.org=.
+   The algebraic argument works on the actual localized cohomology,
+   even with arbitrarily large characteristic-zero multiplicities
+   and initially unknown Galois extensions. It yields an integral
+   equivariant projector supporting the singular class, with the
+   required rank-six systems on its image. The three costs survive.
+2. I also checked the proposed proof of that stronger input. I find it
+   convincing under the stated PEL interpretation and the usual
+   specialization formalism. In particular the proof treats the
+   multiplicities in the specialized correspondences. Merely knowing
+   which Frobenius roots can occur would leave a serious gap at the
+   unipotent radical.
+
+This removes the moving even transfer, Galois attachment and real
+packet count from this implication. It gives no full comparison for
+the discarded cohomology. The fixed system and its adjoint theorem,
+the definite and period inputs, odd argument, integral concentration,
+semistable geometry, vertex test and global reciprocity remain inputs.
+My checks of those interfaces concern the substitution of the new
+summand and algebra. They do not constitute a new audit of all those
+theorems or the remaining manuscript.
+
+* Algebra with the annihilator granted
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19dfa54c8d70
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+All line references in this section are to =even-without-transfer.org=.
+
+** From Frobenius to all elements, lines 28–88
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19de933bcb42
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+Spherical adjoints on the compact automorphic quotient give the
+simultaneous rational eigenspace decomposition by Betti comparison.
+No semisimplicity for the Galois action is implicit. At each point
+the coefficients of the polynomial on \(H^5(3)\) have factors
+\(P^{\binom i2-3i}\). The minuscule normalization and the geometric
+cyclotomic value \(P^{-1}\) give this sign and exponent. The fixed
+residual character identifies the reduction with the characteristic
+polynomial of \(D_0=\operatorname{Sym}^5 V\det^{-2}\). The choice of
+projection causes no residual ambiguity since the fixed system
+extends from \(\mathbf Q\).
+
+Conjugacy saturation and Chebotarev supply a dense set at each level.
+The coefficients lie in the compact ring of integers of a finite
+splitting field. Limits preserve annihilation and the given reduction
+without selecting any continuous family of polynomials. Thus the
+seven matrix powers from degree zero through six are dependent,
+a closed condition on the algebraic image. Six distinct roots force
+semisimplicity of that element. Reduction on any stable lattice also
+shows that the kernel of the elliptic action has finite unipotent
+image, a 29-group by Cauchy's theorem. It is normal and acts trivially
+on simple factors. A scalar \(aI\) then acts by \(a\) on each such
+factor by centrality and the reduced polynomial. These arguments
+work on restrictions and subquotients.
+
+** The component group, lines 96–150
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19dd2f9bba67
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+This is the key protection against a large finite image on an
+unbounded multiplicity space. In characteristic zero the kernel on
+the composition factors is unipotent and connected, and the unipotent
+radical acts trivially there. Hence the reductive quotient acts
+faithfully with the same components and the same bound on distinct
+eigenvalues. Generic torus elements separate its distinct weights.
+Conjugacy of maximal tori gives the surjection from \(N(T)/T\),
+which is finite even for a disconnected reductive group.
+
+Suppose a subgroup maps onto the indicated Frobenius group of
+order 203. A Sylow 29-subgroup of the inverse image of the normal
+\(C_{29}\) maps onto it. Sylow conjugacy there gives normalizer
+elements inducing the required action of order seven. Its full
+inverse image \(M\) over the Sylow subgroup centralizes \(T\)
+because the weight action embeds the induced torus automorphisms
+in \(S_6\). The central extension is nilpotent. A nontrivial last
+commutator can be chosen central, of order dividing the Sylow order
+by the power commutator identity. On a nontrivial eigenspace of that
+commutator one gets at least 29 different roots of a single element
+by conjugation. Faithfulness rules out escape by a scalar kernel.
+
+Thus \(M\) is abelian and diagonalizable since every element has a
+semisimple positive power. The finite components still matter.
+For seven distinct characters the bad pairs with common torus
+restriction exclude at most \(21/29\) of the components together.
+On one remaining component a generic translate separates the other
+pairs. This proves the six-character bound. The kernel of the
+normalizer action on the characters centralizes \(M\), so its action
+on the Sylow subgroup cannot induce order seven. This excludes the
+section. If \(V(\Gamma_0)\) missed \(\mathrm{SL}_2\), its intersection
+with that group would be central by simplicity modulo the centre
+and perfectness. The upper unipotents and a diagonal element of
+order seven would survive in the quotient with faithful action
+by squaring. This is exactly the excluded section.
+
+** The connected module, lines 158–214
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19dcc4ab3549
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+The scalar 13 belongs to the elliptic image since the complementary
+diagonal factor of \(V(\Phi)\) has determinant one. Modulo 29,
+\(22^5=13\) and \(13^2=24=q\), so the extreme exponents give \(q,1\).
+Passing from a primitive diagonal to the diagonal of order 14 keeps
+the six odd exponents distinct. The scalar calculation on the full
+residual semisimplification therefore detects an extreme at the lift
+\(h\) in the commutator subgroup of \(\Gamma_0\). Multiplication of
+characteristic polynomials over a connected composition series puts
+an extreme in at least one constituent \(L\). This step requires no
+compatibility of chosen lattices on different constituents.
+
+I checked the residual calculation of =extreme-projector.org=,
+especially lines 180–207. The two unipotent actions have degree at
+most five since \((u-1)^6=0\) on reduction. Starting at weight 5
+after Weyl reflection, all positive shifts by \(2j\), \(1\le j\le5\),
+are forbidden modulo 28. Projecting the Gauss factorization to the
+top weight gives the binomial coefficients of \((1+xy)^5\). There
+are enough nonexceptional values for interpolation and none of the
+six coefficients vanishes. Thus all six lower coefficients occur
+in distinct weights. This also works on a simple residual factor
+of the restriction to \(\mathrm{SL}_2\).
+
+The semisimple part of the lift in the reductive quotient lies in
+the connected derived group. Its six distinct values on \(L\)
+exhaust the weights of the whole representation, and none reduces
+to 1. In particular the derived zero weight is absent. For a product
+of effective simple factors the only nontrivial factorization of
+the weight count is \(2\cdot3\). Those factors are multiplicity
+free by rank one or a single highest orbit. For one simple factor,
+a repeated weight would force a second nonzero orbit as the highest
+orbit has multiplicity one. The orbit bound \(r+1\) leaves rank
+one or two. Two triangles in rank two force type \(A_2\) by the
+faithful reflection action on a spanning triangle. A wall highest
+weight there gives a symmetric power or its dual, with distinct
+monomial weights. Thus \(\dim L=6\).
+
+For the radical, a torus-fixed Lie vector \(X\) in it commutes with
+a separating \(t\). The element \(t\exp X\) has six roots and hence
+is semisimple. This kills \(X\) by Jordan decomposition. Every
+weight in the Lie radical is a difference of weights of the same
+\(L\), so is central-trivial and in the derived root lattice.
+The zero-weight argument of =extreme-projector.org= lines 86–108
+applies. Starting from a dominant root-lattice highest weight,
+one can subtract a simple root with positive pairing and positive
+coefficient by the norm identity and the root string property,
+until reaching zero. A nonzero radical would thus have a torus-fixed
+vector. This proves reductivity and complete reducibility on this
+\(W\). The common six-weight set determines the highest weight,
+so the connected isotype is invariant under components.
+
+** Multiplicity action and twists, lines 222–288
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19dbaa106c55
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+Burnside and the matrix commutant give \(A_g\otimes B_g\) on that
+isotype. Only the projective multiplicity action is initially
+defined. Its eigenvalue ratios are units because each is a ratio
+of roots on every \(gk\) with \(k\in\Gamma_0\). The component
+argument lets one prescribe any residual elliptic matrix of the
+given determinant. For square determinant a scalar suffices to
+force reduction of every ratio to 1. For nonsquare determinant a
+primitive split ratio and a generator of the quadratic field give
+orders 28 and 30 respectively. The norm of the latter is primitive,
+so scalar adjustment to the required nonsquare determinant works.
+Their intersection allows only the two signs and the split list
+of six consecutive powers excludes minus one.
+
+A split ratio of order 14 or 28 in the same coset then gives a
+squarefree residual polynomial. Roots with equal reduction must
+coincide. This rules out even a hidden 29-power scalar ratio.
+Finite projective order makes \(B_g\) scalar. Restriction to one
+copy gives an honest continuous representation without a choice
+of a projective lift. Its dimension and the extreme calculation
+force absolute irreducibility on residual \(\mathrm{SL}_2\). The
+two unipotent formulas in the coefficient basis identify the
+fifth symmetric power, including the exceptional parameter by
+interpolation. The possible determinant character is trivial
+because the six successive powers have a unique element with
+missing predecessor at each chosen ratio. Repeating the argument
+on the complementary constituents excludes either extreme there.
+The previously discarded points require no semisimplicity.
+
+* Dense operators and the integral projector
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19dabfb5273f
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+** Identifying traces, lines 296–355
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d93120669c
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+A component of the algebraic image of a selected \(D_i\) is met by
+a coset of the connected preimage for its original \(W_i\).
+There is a witness with distinct residual roots in that coset.
+The discriminant therefore cuts out a proper closed set on each
+component. The closure of an open subgroup contains the identity
+component by the finite coset cover, so the ordinary profinite
+topology really does give an open dense locus. This step would
+fail if one simply kept the places of distinct *residual* roots.
+
+Intersect for all selected points at this level and their conjugates.
+Chebotarev on each open test, with conjugacy saturation, still
+works for absolute degree-one primes. Higher degree primes over
+\(\mathbf Q\) have density zero and \(F/\mathbf Q\) is Galois.
+There is no need for one set of operators working at all levels.
+At each retained place the six distinct characteristic-zero roots
+exhaust the monic annihilator. Inverting the normalized roots at
+the opposite projection and removing the twist gives
+\[
+  t_i(g^c)=\varepsilon_{29}^{-5}(g)t_i(g^{-1}).
+\]
+The sign follows from the factor \(P^5\) on the inverse list
+at geometric Frobenius. The identity extends by continuity.
+
+The actual restricted image \(S_*\) in the product of integer rings
+is a finite torsion-free reduced algebra. Integrality and the common
+residual character give one maximal ideal and the original residue
+field. Closedness gives all joint traces there. The trace-Gram
+construction in =coefficient-descent.org= uses 36 group matrices
+forming a basis after reduction, then a lifted rank-one idempotent.
+Absolute irreducibility supplies the invertible Gram determinant.
+Different selected points could coincide on this smaller algebra.
+In that case all traces agree, and the same matrix argument
+identifies their systems. No separation or division by a
+congruence index is involved.
+
+** The two projectors, lines 363–391
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d8fb89e1be
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+The Hensel polynomial \(P_1\) on \(A\) has image the residual-1
+primary part and kills the remaining primary parts. On selected
+copies it agrees with the rank-one projector over \(S_*\) on
+specialization, by uniqueness. On every other rational summand it
+is zero. It need not itself commute with all of \(G_F\).
+
+The two-sided translates span the full matrix algebra on reduction
+since the nonzero rank-one matrix generates its two-sided ideal.
+Lift a basis of 36 of them and express the identity over \(S_*\).
+The coefficients lift to actual integral split operators by
+definition of the image. Using the same sum on \(A\) acts by the
+identity on every selected copy and vanishes elsewhere. Thus
+equivariance, idempotence and independence of the lifts descend
+to \(A\) by torsion-freeness. This also proves that the actual
+restricted image on \(eA\) is \(S_*\). The matrix units give the
+factorization \(eA=D_*\otimes_{S_*} U\), with \(U\) free over
+\(\mathcal O\).
+
+On the complement every inertia element has only residual root
+one, by the polynomial on the rational summands and multiplication
+of their characteristic polynomials. The finite reduction image is
+a 29-group, so inertia acts through the 29-primary tame quotient.
+On this complement \(\Phi-q\) is invertible with polynomial inverse,
+which also works on coinvariants. Consequently the group of fixed
+classes in the inertia coinvariants twisted by \(-1\) is zero.
+This verifies \(d=ed\) integrally even for torsion coinvariants.
+The empty selection gives the same argument with \(e=0\) and is
+excluded by the identity vertex test.
+
+* Local inputs, fixed loss and the global map
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d7ab78f9a4
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+** A clarification worth making at lines 392–408
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d6315be182
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+The per-level finite omissions of the split relation cannot
+supply a fixed ramification set. There is a short independent
+justification here. I would include it explicitly, since
+=raised-support.org= lines 29–46 originally retain unramifiedness
+and the older transfer assumptions.
+
+Choose \(\Sigma\) over whole rational primes, including the fixed
+level and ramification exceptions, 2 and 29. For any other rational
+\(r\ne p\) the level is hyperspecial and the field orders are
+étale at \(r\). Apply the product construction of
+=coefficient-geometry.org= lines 25–74 at this \(r\). Use the
+given good lattices and a self-dual auxiliary torus lattice.
+If the Hermitian lattice is specified up to a modular scaling,
+absorb that local valuation into the pairing by a totally real
+factor, preserving the real signs by weak approximation. The
+resulting trace alternating lattice is self-dual. After an étale
+splitting extension, the centralizer of the orders preserving
+the common similitude form is the indicated reductive product
+via \((g,t)\mapsto(tg,t)\). Division by \(t\) remains integral.
+This checks the closed reductive model also when \(D\) is nonsplit.
+The principally polarized lattice and shrinkage away from \(r\)
+work as in the coefficient-place argument. Madapusi Pera,
+Corollary 4.1.7 and §§4.3.2–3, now give projectivity by anisotropy
+and smoothness for the integral embedding. Smooth proper base
+change gives unramifiedness at each place over \(r\), passed
+through torus constants and rational pullback and trace. At the
+other place over \(p\) use LTXZZ Remark 5.2.8. This proof allows
+different auxiliary models and smaller levels at different \(r\).
+Only the list of exceptional primes has to be fixed.
+
+** Coefficient places and the raising place
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d52a2c4fb6
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+At 29 the split local description over \(k_{29}\) in
+=coefficient-geometry.org= applies to both places of \(F\).
+The product gives crystalline degree five with weights \([0,5]\)
+by rational comparison, including Bhatt–Morrow–Scholze 14.6(i).
+Katz–Messing and purity give absolute value \((29^2)^{-1/2}\)
+for the linearized Frobenius on \(H^5(3)\) and its dual twist,
+so the latter has no fixed vector. Every selected factor occurs
+there after the appropriate twist and orientation. Crystalline
+comparison passes to subquotients and descends from a splitting
+field. The lattice \(S_*^6\) thus has the requisite rational
+ambient representation. The finite quotient lattice criterion
+of =uniform-traces.org= lines 83–100 survives nonflat maps by
+taking inverse images between lattices, finite sums and quotients.
+The global coefficient map can likewise be applied after the
+integral odd coordinate in the cycle argument. This requires
+neither an integral crystalline comparison for all cohomology
+nor an endomorphism of the integral model realizing \(e\).
+
+At \(w\) use the exact outer roots in =raised-support.org=
+lines 54–165. Here the relative frame and torsor return matter.
+The middle absolute value alone and the order seven congruence
+would not justify the one-entry assertion. The outside Hermitian
+fourfold count saturates the pure trace bound in the descended
+frame. The weight table passes to rational summands. On a
+six-dimensional branch any nontrivial 29-power eigenvalue of
+tame inertia would give a Frobenius orbit of length at least
+seven. The logarithm can therefore be used, and the table allows
+only \(1\to q\). Reducedness of \(S_*\) gives the single entry
+\(x\) integrally and \(xZ=0\) for \(Z=\det(q-D_*(\Phi))\).
+Killing \(x\) removes that inertia group, also in the conjugate
+orientation because the place is inert.
+
+** Fixed denominator and detection
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d416cba46e
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+In =uniform-traces.org= take \(Q=S_* /(x)\). For the joint
+image with the target, density gives all traces and Newton
+identities recover all retained generators since \(6!\) is a
+unit. Determinant inverses lie in the same local algebra.
+This verifies both inclusions even if the target character
+does not factor through \(S_*\). Trace descent over the possibly
+nonreduced joint ring works by the same unit Gram determinant.
+The fixed support just checked gives finiteness of cocycles at
+each precision. The compactness argument, Breuil's lattice
+criterion, polarized trace descent and Newton–Thorne 5.2 for
+the fixed adjoint then apply unchanged. Unbounded cotangent
+exponents would give a surviving trace variation of a rational
+coboundary. The resulting length bound and adjugate yield an
+actual integral operator with value \(s\), period value
+\(\varpi^{h_0}\) and \(sJ\subset xS_*\), where \(J\) uses just
+the retained operators.
+
+Use =direct-coordinate.org= lines 16–96 with \(eA\). Dense
+target traces modulo \(J\) give \(x\in J\) and the global
+target identification. In \(C=U/xU\) one has \(Zd=0\) and
+\(C[Z]\cap ZC=0\), since \(Z^2v\in xU\) implies \(Z^3v=0\),
+hence \(Zv=0\) by the product of fields and torsion-freeness.
+If \(\varpi^k d\) dies modulo \((J,\varpi^m)\), multiplying by
+\(\varpi^{L-m}s\) kills it in \(C\) since \(ZsC=\varpi^LsC\).
+As \(d=ed\), the same operator kills the corresponding multiple
+on the original lattice. The vertex test is available there for
+every lift and gives \(k\ge m-a'-h_0\) with \(a'\le a\).
+No geometric projection of a stratum is required. Projection
+to a cyclic coordinate attaining the exponent, followed by
+the standard inclusion into \(A_m\), preserves it on inertia.
+Precomposing with \(e\) gives the required global coefficient
+map on the original lattice. This leaves the costs \(a,h_0,c\)
+unchanged.
+
+* Independent check of the split annihilator
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d3a88cc07e
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+References in this section are to =ordinary-frobenius.org=.
+I tested the cycle proof directly, without using the alternative
+congruence statements at lines 328–346. In particular the
+conclusion needed in the first part is an operator polynomial
+on all rational cohomology at a fixed level.
+
+1. Lines 38–102 and =pel-shift.org= lines 34–81. The additional
+   \(D\)-line rigidifies the torus coordinate, so the principal
+   level on the sum is a product. The PEL cocharacter has Lie
+   multiplicities \((n-1,1),(n,0),(1,0)\), with reflex field \(F\).
+   The generic PEL description in Kottwitz §8 as used in Hamann–Lee
+   §2.1.1 supplies the component and the family up to isogeny.
+   The specified lattices and the polarization ray give actual fine
+   data. The quotient needed to realize the lattices can be made
+   after clearing denominators and the integral marked level
+   rigidifies the data. A rational identification respecting them
+   is a common similitude centralizing both orders, with the residual
+   change of marking in the principal kernel. This explains why
+   geometric injectivity on the generic fibre suffices. The
+   off-diagonal fibre product over finite type data has constructible
+   image missing the generic point, hence only finitely many bad
+   primes. The spread is made once before varying \(P\).
+2. Lines 103–123. An orthogonal CM point in each complex component
+   with its finite representative supplies rank-one constituents
+   after splitting \(P\) completely. Clearing denominators for the
+   finitely many CM endomorphisms, or using the isogenous CM
+   factors, gives ordinary specialization. Smooth proper
+   specialization of components and openness of ordinariness
+   suffice. No uniform choice over all raising levels is needed.
+3. Lines 131–183. The local scalar \((P^{-1},1)\) gives an
+   \(i\)-space on the height \(n\), dimension-one factor \(G[P]\)
+   and its exact annihilator on the dual, with the full selected
+   kernels elsewhere. Scaling the polarization by \(P\) agrees
+   with the larger lattice. Each generic coset occurs once.
+   The subgroup parameter is projective, and over an algebraically
+   closed special field the connected factor has a one-variable
+   truncated local ring with at most one ideal of each colength.
+   The finite reduced part and the functorial connected–reduced
+   product give finite geometric fibres even at nonordinary points.
+   Keeping the target still gives finite fibres by extension of the
+   quotient identification over a trait and separation of the fine
+   data. This excludes extra top-dimensional vertical supports in
+   specialization. Parameters keep branches distinct even if the
+   targets agree.
+4. Lines 185–212. The horizontal closure at a generic special
+   source is finite torsion-free over a DVR and hence flat there.
+   Strict henselization separates the special local factors,
+   including any purely inseparable residue degree in the length.
+   Geometric generic points of \(G[P]\) specialize surjectively
+   with a line as kernel. The \(P^i\) complements of that line
+   in the preimage of an étale \(i\)-space give exactly its length.
+   A mixed kernel has the full preimage of its reduced space as
+   its unique generic lift. These lengths also sum to the generic
+   degree by partitioning the generic subspaces by intersection
+   with the line.
+5. Lines 220–274. The finite birational graph for \(C_0\) really
+   is a morphism over the normal source. The first \(f\) matches
+   the mixed \(C_1\) branch. For the other pairs the two-step
+   kernels on \(G[P^2]\) are \(W\oplus\mu_P\), and the common
+   multiplier \(P^2\) forces identical dual kernels. The other
+   selected factors take two full layers. The common multiplier
+   and transported markings identify the targets. The remaining
+   maps agree since \(c\) commutes with \(f\). No pure branch
+   remains at \(n\). The ratio \(P^i\) of the lengths is exactly
+   the ratio of successive unsigned coefficients. Pushing forward
+   the geometric generic zero cycles adds lengths even for
+   inseparable maps. Extension of fields is injective here on
+   cycles, and finiteness over the source makes those generic
+   tests decisive.
+6. Lines 282–315. Specialization of cycle classes and smooth
+   proper base change transfer the identity. Target pullback
+   followed by source pushforward inserts geometric Frobenius
+   for the graph of \(f\). The powers of the central translation
+   disappear on constant torus functions, a canonical invariant
+   copy of the unitary cohomology. Thus the full polynomial
+   with coefficients \((-1)^i P^{\binom i2}U_i\) vanishes.
+   Principal-level pullback and trace are used only rationally.
+   No assumption on the distinctness of the roots, or on
+   semisimplicity of the specialized Frobenius, was used.
+
+* Minor presentation and dependency comments
+:PROPERTIES:
+:ID: org:01a27842-802f-7045-8090-19d287b91458
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+- At =even-without-transfer.org= lines 311–324 specify that each
+  retained split place of \(F^+\) comes with both projections. If
+  instead all factors over the same rational prime are wanted,
+  intersect the regular loci after all four automorphisms of
+  \(F/\mathbf Q\). This finite intersection is still open dense.
+- At lines 326–355 keep one uniform \(e_6\in\{1,c\}\). Read the
+  older \(r_S^c(3)\) in =coefficient-descent.org= with that choice.
+  The trace lemma itself is orientation independent.
+- When importing =raised-support.org= and =direct-coordinate.org=
+  explicitly replace their old full \(A,S\) hypotheses by \(eA,S_*\)
+  in the matrix and coordinate arguments. The weight table and
+  vertex test are still on the original geometry. The older
+  reconstruction links in =coefficient-geometry.org= lines 97–103
+  and =ordinary-frobenius.org= lines 313–315 describe another route.
+  They are unnecessary for this substitution.
+
+The only point I would insist on spelling out before integrating the
+argument is the fixed ramification support. The local product proof
+above uses the existing good-level hypotheses. I found no further
+missing transfer input on the moving rank-six cohomology.

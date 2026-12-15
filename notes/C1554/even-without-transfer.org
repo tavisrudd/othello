@@ -308,6 +308,9 @@ component. The Zariski closure of any open subgroup
 contains the connected component, by the finite coset
 cover. Thus every open coset meets the locus. The same
 argument applies after composing by complex conjugation.
+Include all four field automorphisms so we may retain
+whole rational primes and use one uniform orientation
+\(e_6\in\{1,c\}\) in the trace lemma.
 Take the common intersection of these finitely many open
 dense sets. It is conjugacy stable. Absolute degree-one
 Frobenius classes lying in it, outside any fixed finite
@@ -410,6 +413,45 @@ The [[file:translated-row.org][vertex test]] already applies to *every* split
 operator. It sees the lifted annihilator without requiring
 any projector on the model. This preserves the three
 costs \(a,h_0,c\) of the original argument.
+
+* A uniform ramification set
+:PROPERTIES:
+:ID: org:01a27842-803b-74e5-8d0c-42082782011f
+:ADDED: [2026-12-14 Mon 22:52]
+:END:
+
+Choose \(\Sigma\) over whole rational primes, with the fixed
+ramification and level exceptions, 2 and 29 included. For
+each rational \(r\ne p\) outside them use the product model
+of [[file:coefficient-geometry.org][the crystalline argument]] at \(r\). The field orders are
+étale there. Choose the given self-dual lattices and the
+integral auxiliary torus lattice. A modular scaling can
+be absorbed in the Hermitian pairing by a totally real
+scalar with prescribed valuation and real signs. Choose
+the pure imaginary factors to be local units. After étale
+splitting, the same centralizer calculation exhibits the
+closed reductive group by \((g,t)\mapsto(tg,t)\), since
+division by the torus coordinate is integral. This also
+works for the nonsplit auxiliary torus by descent. As at
+29, Madapusi Pera 4.1.7 and 4.3.2–3 apply to the integral
+embedding. Smooth proper base change gives unramified
+cohomology at every place above \(r\), inherited through
+the torus constants and rational trace. The auxiliary
+models and any shrinkage away from \(r\) can vary. At
+the other place above \(p\) use LTXZZ 5.2.8. Thus the
+support of the quotient is uniform independently of all
+prime omissions in the congruence relation.
+
+Use \(eA,S_*\) throughout the matrix-unit and coordinate
+parts of the linked older proofs. Use the original geometry
+for the weight table and vertex test. No earlier full
+reconstruction assumption is retained in this substitution.
+
+This incorporates the support clarification from the
+[[file:even-directed.org][directed Astra audit]] at =6419e4e45=. It granted the split
+identity for the algebraic argument and separately tested
+its geometric proof. The report before heading IDs has
+SHA-256 =cb756b878b44e8a10ef41a76a7d781ed544e196cb2f971964f5a468671657d14=.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
