@@ -1,0 +1,114 @@
+#+title: local-circuit-traversal · first preprint
+#+date: 2026-12-14
+
+* Authority and identity
+:PROPERTIES:
+:ID: org:01a27770-62d0-771f-b004-50352fac3312
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Tavis authorized publication preparation with strong editorial focus,
+combining work for the same audience and separating different readers.
+Scope selected here under that authorization. No outside send or push.
+No earlier draft of this paper. Basis [[file:../C1600/seed.org][C1600]] at 862392137 and the subsequent
+discrete extremizers and soundness proof. The first assembled PDF will
+be the review baseline. No numerical or formal evidence. The supplied
+packet inspired the nested-space viewpoint. Its continuous theorem
+and static optimization remain separate. No packet prose is imported.
+
+* Charter
+:PROPERTIES:
+:ID: org:01a27770-62d0-771f-b004-50341fe4cda7
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Quantum complexity and Hamiltonian complexity readers, short theory
+paper. The adjacent quantum information reader needs a precise definition
+of measured mass at an unmeasured circuit vertex. The question is how
+little of a state can leave two subspaces during a local transfer.
+Lead with the sum and peak bounds (thm:traversal), exact universal
+example and tight order for the original three-qubit instance. Show
+that one-step orthogonality bounds the increase of target probability
+by current outside mass. Sum, attain by alternating slots, recover
+the two-local instance by conditional rotations, then charge the same
+probability twice in the commuting Hamiltonian application. Protect
+the precise distinction between a probability and its square root,
+and between equality at locality three and order at locality two.
+Keep the nested-space consequence short. Exclude syndrome applications,
+which need stabilizer hypotheses, and any unsupported hardness upgrade.
+No visual companion required for the first deposit. Use a compact gate
+table or an explicit amplitude trace in the proof.
+
+* Calibration and evidence
+:PROPERTIES:
+:ID: org:01a27770-62d0-771f-b004-5033aecbcadf
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+The comparisons are provisional, from partial preprint reads. See
+[[file:../C1599/screen.org][source register]] and [[file:../C1600/comparison.org][C1600 comparisons]].
+
+- Gharibian–Sikora 1409.3182v3, Lemma 4.2 and Theorem 8.1. Use their
+  k-orthogonality and probability conventions and solve their named
+  example in its own right.
+- Gosset–Mehta–Vidick 1610.03582v2, Lemmas 8–9 and Theorem 10. Preserve
+  both register flags and state the improved estimate on their actual
+  construction, with the same endpoint tolerance.
+- Gharibian–Hecht 2411.04874v2, Lemma 4. Lead with the exact traversal
+  statement so a reduction can invoke it independently.
+- Gharibian–Rudolph 2206.05243v1, §5.3. Separate the general path
+  simulation question from the gate count on a particular instance.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a27770-62d0-771f-b004-503266b35b6a
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Opening decisions above. Record reviewer dispositions and release evidence
+separately on this card.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

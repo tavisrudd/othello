@@ -1,0 +1,78 @@
+#+title: C1600 · traversal, coupling and publication scope
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27770-e6f5-73ae-ae40-7742e6e49289
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Zero new full texts. The comparison below records partial readings
+and a targeted screen. No priority by absence. Two readerships.
+[[file:../C1616/brief.org][C1616]] takes local traversal, sharp examples and the commuting
+Hamiltonian application. [[file:../C1599/index.org][C1599]] should consider the Pauli-walk
+result as a complement if the distinction between additive and peak
+questions stays clear. No change to existing public novelty statements.
+
+* Checks against sources
+:PROPERTIES:
+:ID: org:01a27770-e6f5-73ae-ae40-7741b32b0348
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+- [[file:../C1599/screen.org][Prior passage register]] · partial, 1409.3182v3, Lemma 4.2 and
+  Theorem 8.1. Here also checked the two-stage construction through
+  the choice of cutoff (cached text lines 1230–1304). Outside
+  probability, rather than amplitude, appears in both comparisons.
+  Their stated lower bound is inverse-square and the exhibited
+  three-qubit upper construction uses O(Δ^−2) gates. Compare the new
+  inverse-linear bound and four gates per packet of probability.
+- 1610.03582v2 partial, arXiv cache 28b07d3a994b26b8b7c9a3f350a7aa5fe656b3fdcd18511cfdb7a42bf1dcf168.
+  Gosset, Mehta and Vidick. Read Lemma 9 statement and proof opening,
+  Theorem 10 statement, definitions of the three summands, completeness
+  gates and soundness estimates (3) through the final energy comparison.
+  They state Ω(β²/m⁶). Our estimate Ω(β/m²) keeps their Hamiltonian.
+  The term under the square root is positive because the two last
+  register flags are orthogonal and A,B are positive contractions.
+- 2411.04874v2 partial, [[file:../C1599/screen.org][register]], Lemma 4 incl. (13) and following
+  first application. Gharibian and Hecht use the original inverse-square
+  inequality. Do not imply an automatic hardness ratio improvement.
+- 2206.05243v1 partial, arXiv cache 5f4c7ab0c51004368bfd460ce3a8a363e0d7698c10063a6d097230a43a604735.
+  Gharibian and Rudolph, §5.3 including Lemma 5.9 and comparison with
+  Theorem 1.8. Our upper construction treats the named three-qubit
+  example only. See [[file:../C1615/index.org][C1615]] for possible author clarification.
+- quant-ph/0408035v1 partial, arXiv cache fcc86ae7ec84e32532116b2f6b89e8dfa75016c0f80daaf73156cba32091faa3.
+  Aaronson, marginalization, indifference and the Dieks construction
+  (extracted lines 197–202, 327–339 and 409–422). The blockwise
+  product coupling is prior machinery. Dieks 1994 secondary only,
+  via those passages and reference 10. Our use chooses Pauli cosets
+  so that all transitions in each block can be implemented and the
+  specified endpoint is a single basis vector.
+- 1412.2858v2 partial, arXiv cache 2d9b47718b8a135ec904dbbf94aea63e7f31839160761051d7deb9af0aad6b34.
+  Temme, abstract opening and Definition 10 opening on ordinary
+  Pauli paths versus paths paired with syndromes. No comparison of
+  thermalization estimates attempted.
+
+* Search limits
+:PROPERTIES:
+:ID: org:01a27770-e6f5-73ae-ae40-7740d186d8f8
+:ADDED: [2026-12-14 Mon 19:03]
+:END:
+Web search short responses 2026-12-14, title/URL line counts including
+duplicates. Inspected leading titles and arXiv identifiers for direct
+traversal estimates, modifications with additional subspaces, Pauli
+paths or blockwise stochastic representations. No citing-set inference.
+MathSciNet, zbMATH, Scholar and citation graphs not covered. No
+published-version conclusion from an arXiv read.
+- 14 · ="traversal lemma" "GSCON" improved tight bound quantum state reconfiguration 2026 arxiv=
+- 16 · ="traversal lemma" quantum "optimal" Gharibian Nagaj tightness k-local arxiv 1/m=
+- 9 · ="quantum" GSCON tight traversal lemma path length energy barrier Gharibian 2026 site:arxiv.org=
+- 18 · =stabilizer codes "Pauli paths" arbitrary unitary energy barriers syndrome probability classical trajectories Choi=
+- 21 · =stabilizer codes coherent noise "Pauli twirling" syndrome distributions stabilizer logical channels same syndrome=
+- 22 · =quantum circuit simulation stochastic trajectories marginal distributions hidden variables block diagonal unitaries Aaronson indifference=
+- 15 · ="traversal lemma" "1/Δ" quantum optimal tightness Gharibian Sikora ground state paths 000 111=
+- 17 · ="Traversal Lemma" quantum "1/m" local unitary energy QCMA 2026 quantum reconfiguration improved m squared=
+- 2 · =site:arxiv.org "k-orthogonal" "Traversal Lemma" quantum tight subspaces GSCON=
+- 19 · ="Ground State Connectivity" "traversal" 2026 improved bounds quantum path PSPACE approximation hard=
+- 18 · =Gosset Mehta Vidick "modified traversal lemma" quantum Hamiltonian 1/m commuting hardness improved bound GSCON=
+- 18 · ="ground space connectivity" "Gosset" quantitative improvement traversal simultaneous probability leakage 2026=
+- 16 · ="quantum" traversal lemma 1/m tight Gharibian Sikora improvement "connectivity" 2026 site:arxiv.org OR site:quantum-journal.org=
+- 21 · ="Pauli" "energy barrier" stabilizer code paths arbitrary local unitaries generalized energy barrier Davies Temme Pauli walk=
