@@ -146,6 +146,56 @@ a nonhereditary test family: each permitted test is one named menu. It says
 nothing about intermediate k or about catalogues with free deletion, where
 smaller tests are also available.
 
+* E. One edit already makes test selection hard
+:PROPERTIES:
+:ID: org:01a27b05-ecb7-74bf-9149-160e79eceba2
+:ADDED: [2026-12-15 Tue 11:45]
+:END:
+*Theorem E.* For every fixed k ≥ 1, finding a smallest subfamily of explicitly
+listed tests that preserves every distinction through k edits is NP-hard. This
+holds with two resources and one menu of k + 2 unit-reward options per test.
+
+Proof. Put q = k + 2. Given a graph on 1..n, let the available labels be options
+at the incomparable cells a_i of Theorem D, and only those. For every q-clique,
+take the one-menu test whose region is that clique, as in Theorem D. Up to k
+deletions leave every subset of a clique of size at least 2. The two-element sets
+are the edges covered by cliques. They are irreducible, since no one-element set
+arises, and every larger generator is a union of them. By Theorem B a
+subfamily preserves all distinctions exactly when its cliques cover the same
+edges. If every edge lies in a q-clique, a cover by |E| / C(q,2) cliques exists
+exactly when the edges can be partitioned into q-cliques. That problem is
+NP-complete for every q ≥ 3 (Holyer 1981, cited from memory and to be checked). ∎
+
+At k = 0 the minimum for binary tests is the number of irreducible regions, which
+is easy to find. So the change happens at the first edit. In general the
+problem is to cover the irreducible sets W \ D by the tests producing them. For fixed k there are
+polynomially many, so greedy selection is within a logarithmic factor. The
+reduction in Theorem D preserves the optimum, so large k inherits the known
+logarithmic inapproximability of set cover. Permitted tests are single menus
+here. Free combination of menus remains open.
+
+* F. More resources
+:PROPERTIES:
+:ID: org:01a27b05-ecb7-74bf-9149-160d48f61bdb
+:ADDED: [2026-12-15 Tue 11:45]
+:END:
+*Theorem F.* With d ≥ 2 equal capacities r and d fixed, C1647 Theorem 5 and
+Theorem A become
+
+: Θ( R^(d-1) (k+1)^(1/d) )   and   Θ( R^d log(1 + S (k+1)^(1/d) / R) ).
+
+Proof. Only the geometry changes. For the lower bound take bands of
+h = floor((k+1)^(1/d)) levels of the coordinate sum. A cell has at most h^d - 1
+predecessors in its band, and some band has Ω(R^(d-1) h) cells. For the upper
+bound take blocks of side t = ceil((k+1)^(1/d)). A grid of side n has
+O((n/t)^(d-1)) block diagonals when n ≥ t, each with at most t^d + k occupied
+squares. This gives O(n^(d-1) t), also valid for n < t, and the sum over dyadic n
+is geometric because d ≥ 2. The quotient proof uses only the partial order, and
+the bucket argument uses R/(k+1)^(1/d) buckets. ∎
+
+So each extra unit of protection costs less as resources are added, relative
+to a present-answer summary of order R^(d-1), while that base cost grows.
+
 * Added control
 :PROPERTIES:
 :ID: org:01a27b01-0484-7767-9d17-92adc2bff0d0
@@ -155,6 +205,7 @@ smaller tests are also available.
 
 It brute-forces C1645 Theorems 5 and 7, the quotient in C1647 Theorem 5, the
 quotient in Theorem A, Theorem B at every k, and the gadget in Theorem D.
+It also checks the edge-cover equivalence of Theorem E for q = 3 and 4.
 Domains are in its output. It does not test lower bounds on lists, space orders
 or the C1645 menu reduction. The example in C was checked by a separate
 exhaustive run that is not kept.
@@ -164,6 +215,9 @@ exhaustive run that is not kept.
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]
 :END:
-- Intermediate k in Theorem D, and free deletion of menus or options.
+- Free combination of menus in Theorems D and E.
+- Whether source access must grow as space shrinks. Keeping H_k and rescanning
+  every k edits uses M = O(R sqrt(k+1)) bits and O(R^2/(wk)) amortized source probes,
+  so M^2 times probes is O(R^4/w) for 1 ≤ k ≤ N/w. A matching lower bound is unknown.
 - A useful special case of C, for example one shared capacity and unit loads.
-- Prior work for A to D. Not searched.
+- Prior work for A to F. Not searched.

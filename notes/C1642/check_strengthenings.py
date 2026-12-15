@@ -169,6 +169,33 @@ def check_cover(rng, trials):
     print(f"C1642 Thm D gadget: {trials} random subsets realized exactly")
 
 
+def check_one_edit(rng, trials, q, n):
+    """C1642 Theorem E: with k = q - 2 edits, fewest tests = fewest q-cliques covering edges."""
+    k, hard = q - 2, 0
+    edits = [(i, v) for i in range(n) for v in (0, 1)]
+    step = lambda x, e: x | 1 << e[0] if e[1] else x & ~(1 << e[0])
+
+    def classes(W):
+        run = refine(range(1 << n), lambda x: tuple(bool(x & w) for w in W), edits, step)
+        for j, cls in enumerate(run):
+            if j == k:
+                return len(set(cls.values()))
+
+    for _ in range(trials):
+        cliques = [sum(1 << i for i in c) for c in combinations(range(n), q)]
+        W = rng.sample(cliques, rng.randint(2, min(6, len(cliques))))
+        pairs = lambda F: {(i, j) for w in F for i, j in combinations(range(n), 2)
+                           if w >> i & 1 and w >> j & 1}
+        full = classes(W)
+        for m in range(1, len(W) + 1):
+            for F in combinations(W, m):
+                assert (classes(F) == full) == (pairs(F) == pairs(W))
+            if any(pairs(F) == pairs(W) for F in combinations(W, m)):
+                hard += m < len(W)
+                break
+    print(f"C1642 Thm E: {trials} random families, q={q} k={k} n={n}; {hard} allow dropping a test")
+
+
 if __name__ == "__main__":
     for s, r in ((1, 1), (1, 3), (2, 2), (2, 4), (3, 3), (3, 5), (4, 4), (5, 5)):
         check_lists(s, r)
@@ -182,3 +209,5 @@ if __name__ == "__main__":
     check_scores(1, 4)
     check_scores(2, 2)
     check_cover(rng, 200)
+    check_one_edit(rng, 60, 3, 5)
+    check_one_edit(rng, 25, 4, 6)
