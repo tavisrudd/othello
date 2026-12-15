@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1638
 :LANE:     complete-ports
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
 :CREATED_BY: gpt-6.3-astra-medium
@@ -27,6 +27,13 @@
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state STARTED → WAITING [2026-12-15 Tue 07:38]
   Note: Literature audit and five options in article-options.org complete. Awaiting Tavis on companion scope before drafting.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state WAITING → NEXT [2026-12-15 Tue 07:43]
+  Note: Tavis requested further research on options A and B
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state NEXT → STARTED [2026-12-15 Tue 07:43]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
