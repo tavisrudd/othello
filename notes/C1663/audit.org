@@ -394,3 +394,175 @@ replayed one by one. Their subjects were covered by the web, arXiv and zbMATH se
 4. The journal versions of Gunby-Pálvölgyi and Gerbner et al. should be checked for numbering.
 5. The scored recursion and the uniform reading of the plane proof need an independent proof read.
 6. The unopened sources listed above.
+
+* Second audit, 2026-12-15: exact enumeration
+Compared text: [[file:enumeration.org][enumeration.org]] at commit af1f61d22. No source in this section was read in full. No priority statement is
+made. MathSciNet was again NOT COVERED. Derivations marked "auditor" are not independently read.
+
+| Target                                               | Verdict         | Nearest source and remainder                                                          |
+|------------------------------------------------------+-----------------+---------------------------------------------------------------------------------------|
+| k = 1, closed form T_1(m,n) and bivariate series G_1 | not located     | only edge cases are in OEIS: antidiagonal sums (A099216) and the row m = 2 (A223764)  |
+| G_k rational for every fixed k                       | partly covered  | Bean, Nadeau, Pantone and Ulfarsson, Theorem 1.2; remainder is a short weighting step |
+| Existence of c_k, algebraic 2^(c_k)                  | standard method | superadditivity and a rational series; this instance not located                      |
+| Values t_1, t_2, t_3                                 | not located     | t_1 is the root of the recurrence of A099216                                          |
+| Limit of c_k / sqrt(k+1)                             | not located     | a conjectural value is given below                                                    |
+
+** Rationality and the insertion encoding
+*Short answer.* For the underlying permutations it is a direct instance of a published theorem. For the
+grid counts it is not literally an instance, but follows after recording three local statistics.
+
+*Permutations.* Give a k-bounded set with no empty row or column a permutation: list the cells by column, and by row inside
+a column, and read the heights with ties broken the same way. Comparable cells stay comparable in the same direction, and
+incomparable cells become descents. So the result is a permutation in which each entry has at
+most k smaller entries to its left. These are the permutations avoiding the partially ordered pattern whose last position
+is larger than k + 1 incomparable earlier positions. This pattern has height two.
+
+- Bean, Nadeau, Pantone and Ulfarsson, Theorem 1.2: the class avoiding a partially ordered pattern has a regular insertion
+  encoding if and only if the pattern is bipartite, meaning height at most two. They derive it from the next source.
+- Albert, Linton and Ruškuc, Proposition 13, p. 12, and Corollary 10, p. 11: a finitely based class whose complement contains one vertical juxtaposition
+  of each of the four monotone types has a regular encoding and a rational series. Here the basis is all permutations of length k + 2
+  ending in their maximum, so the test is immediate. The remark after Proposition 13 covers such cases with a single upper entry and credits Vatter.
+
+As a plain class it is elementary: each inserted maximum has at most k + 1 places, so there are (k+1)! (k+1)^(n-k-1)
+permutations for n ≥ k + 1 (auditor).
+
+*Grid counts (auditor).* The sets with a given permutation arise by merging. An ascent between neighbouring positions may
+be merged into one column. An ascent between neighbouring values (v + 1 to the right of v) may be merged into one row.
+When v + 1 stands immediately right of v, both merges together are forbidden, since the two cells would coincide. Hence with N entries
+
+: weight = (uv)^N (1 + 1/u)^a (1 + 1/v)^b (1 + 1/u + 1/v)^c,
+
+where c counts pairs of the last kind, a the other position ascents and b the other value ascents. Inserting maxima one by one, a new entry makes a
+position ascent exactly when its left neighbour is already placed. This depends on the letter and on whether the slot is the first one open on the left. The
+value ascent and the immediate succession depend on where the previous maximum was placed relative to the at most k + 1 open slots.
+That is finite memory. So the regular language becomes a finite weighted automaton, and the series in u, v is rational.
+Substituting x/(1-x) and y/(1-y) and multiplying by 1/((1-x)(1-y)) gives G_k.
+
+A scratch enumeration confirmed the weights against the grid counts for k = 1 and 2 and all m, n ≤ 3 with mn ≤ 6.
+The state in enumeration.org, Theorem 3, builds by columns instead of by values. It is the same
+finite-state idea. The automaton above is an explicit route to proving the fitted k = 2 and 3 denominators.
+
+*Other encodings.* Bean, Bell and Ollson extend regular encodings to Cayley permutations (Theorems 3.5 and 5.5, statements in part). These merge equal values but
+not positions, so they also do not cover sets with several cells in both rows and columns directly. Cerbai and Claesson, section 6, define
+two-sided polynomials for binary Burge matrices, which are 0-1 matrices with no zero row or column, counted by size, rows and columns. This is the
+unrestricted form of the weighting above. They credit the strict polynomial to Riordan and Stein. No restriction on predecessors was found by a text search for avoidance terms.
+A manuscript should cite the insertion encoding and the Burge matrix language, and present rationality as a consequence.
+
+** Closed form for one edit
+The source search returned nothing with a three-term fork condition on grid subsets counted by side lengths.
+Ju and Seo (abstract) count 0-1 matrices avoiding certain 2 by 2 submatrices and give exponential series. Brualdi and Cao (abstract, introduction, matched lines) determine maximum
+numbers of ones for 123- and 312-avoiding matrices and construct the maximal ones. They do not count all avoiding matrices
+in the parts seen. The proof by stars in enumeration.org is elementary, and its sequence-of-components step is standard.
+
+*** OEIS
+Service: the JSON search on 2026-12-15. A control query for 2,6,20,70,252,924 returned A000984. "None" means an empty result from the working service.
+
+| Data                            | Query terms                           | Result                      |
+|---------------------------------+---------------------------------------+-----------------------------|
+| k=1 squares, origin included    | 2,12,82,580,4214,31170,233484         | none                        |
+| k=1 squares, without first term | 12,82,580,4214                        | none                        |
+| k=1 squares, origin removed     | 7,63,511,3963,30247,230053            | none                        |
+| same, empty set removed         | 6,62,510,3962,30246,230052,1752586    | none                        |
+| k=1 row m=2                     | 4,12,28,56,101,169,267,403            | A223764, ten terms agree    |
+| k=1 row m=3                     | 7,28,82,200,431,848,1555              | none                        |
+| k=1 row m=4                     | 11,56,200,580,1459,3304,6896          | none                        |
+| k=1 antidiagonal sums           | 2,4,10,28,80,228,648                  | A099216                     |
+| k=1 array by antidiagonals      | 2,4,4,7,12,7,11,28,28,11              | A223770, A223777, not equal |
+| k=2 squares, origin included    | 2,15,187,2368,30071,386245,5017560    | none                        |
+| k=2 squares, without first term | 15,187,2368,30071                     | none                        |
+| k=2 squares, origin removed     | 8,124,1857,26108,355998,4787507       | none                        |
+| k=2 row m=2                     | 4,15,46,118,265,539,1016              | none                        |
+| k=2 row m=3                     | 8,46,187,603,1659,4066,9120           | none                        |
+| k=2 row m=4                     | 15,118,603,2368,7785,22480,58733      | none                        |
+| k=2 antidiagonal sums           | 2,4,10,33,124,477,1822                | none                        |
+| k=2 array by antidiagonals      | 2,4,4,8,15,8,15,46,46,15              | none                        |
+| k=3 squares, origin included    | 2,16,309,6524,135194,2794842,58118385 | none                        |
+| k=3 squares, without first term | 16,309,6524,135194                    | none                        |
+| k=3 squares, origin removed     | 8,185,4667,109086,2438844,53330878    | none                        |
+| k=3 row m=2                     | 4,16,58,180,485,1167,2568             | none                        |
+| k=3 row m=3                     | 8,58,309,1268,4313,12784,34108        | none                        |
+| k=3 row m=4                     | 16,180,1268,6524,27123,96624,305874   | none                        |
+| k=3 antidiagonal sums           | 2,4,10,34,150,733,3622                | none                        |
+
+- A099216 is titled "a(n)=4a(n-1)-4a(n-2)+2a(n-3)." This is the denominator of G_1(t,t) = (1-2t)/((1-2t)^2 - 2t^3), and the entry's own generating function
+  (1-2x)/((1-2x)^2-2x^3) is identical. It also lists a binomial sum over floor(n/3) and calls the sequence the binomial transform of A000213.
+  So the antidiagonal sums at k = 1, and hence t_1, belong to a recorded sequence. The entry (read in full) mentions no grid, poset or matrix.
+- A223764 counts n by 2 binary arrays with unimodal rows, columns and antidiagonals and nondecreasing diagonals. The terms agree as far as computed (ten). No bijection was
+  sought. The associated arrays A223770 and A223777 have 71 and 78 at (3,3), where T_1(3,3) = 82.
+
+** Growth constants
+The existence proof is the usual one for sum-closed classes: superadditivity with a linear upper bound. For pattern classes it is
+commonly credited to Arratia, which was not opened here. The special values were not located.
+
+*A candidate limit (auditor, heuristic, not a proof).* Look at the sets as a front from northwest to southeast.
+Scale depth below the front by sqrt(k+1), and let ρ(w) be the density of cells at depth w under the top of the band.
+In a level band the region below a top cell contains about w positions at depth w. The bound on predecessors becomes ∫ w ρ(w) dw ≤ 1. The number of
+bits per unit of R sqrt(k+1) is ∫ H(ρ(w)) dw, with H the binary entropy. The maximum is at
+ρ(w) = 1/(1 + e^(λw)) with λ = π/√12, and it equals
+
+: π / (√3 ln 2) = 2.61676 bits.
+
+This suggests c_k / sqrt(k+1) → π/(√3 ln 2). The same constant governs partitions into distinct parts, whose number grows like
+exp(π sqrt(n/3)) up to a power, because both maximize the same entropy. The computed ratios 2, 2.129, 2.196, 2.240
+increase below this value. Extrapolation in 1/sqrt(k+1) from successive pairs gives 2.44, 2.49, 2.52, so the data
+are compatible but far from decisive. A lower bound should follow by sampling the profile with slightly smaller depth and deleting the few bad cells.
+The upper bound needs an argument that no tilted or uneven front does better.
+One search for this constant in pattern or limit-shape work found only neighbouring entropy maximization
+for permutations: Miner and Pak, Kenyon et al. and Budzinski et al., all seen through search summaries only.
+
+** The two papers owed before drafting
+- L. Ozsvárt, "Counting ordered graphs that avoid certain subgraphs", Discrete Mathematics 339 (2016) 1871-1877, 10.1016/j.disc.2016.01.007.
+  Metadata only. Semantic Scholar lists the publisher copy as free to read and gives no abstract. zbMATH 1334.05063 withholds its summary. No other copy was found in
+  two searches. STILL OWED: whether it counts by contraction with a growing pattern is unknown.
+- J. Cibulka, "On constants in the Füredi-Hajnal and the Stanley-Wilf conjecture", JCTA 116 (2009) 290-302, 10.1016/j.jcta.2008.06.003. Not obtained.
+  Secondary only, through Omar 2026, abstract and introduction: the Stanley-Wilf limit is at most 2.88 times the square of the
+  Füredi-Hajnal limit, by sharpening Klazar's contraction. Omar improves the constant using larger blocks. These results count permutation
+  matrices, not all 0-1 matrices. Applied to our class they would not give c_k. STILL OWED at first hand.
+
+Neither title alone suggests an exact count for forks.
+
+** Sources added
+All readings are partial.
+
+| Source                                         | Read                                                           | Cache key        | SHA-256, first 16 |
+|------------------------------------------------+----------------------------------------------------------------+------------------+-------------------|
+| Albert, Linton, Ruškuc 2005, published         | pp. 9-12: SB(k), Theorem 8, Corollary 10, Proposition 13       | 10.37236/1944    | ca0c1487ffea202a  |
+| Bean, Nadeau, Pantone, Ulfarsson, arXiv v1     | introduction in part; Theorems 1.1, 1.2; statements 2.1 to 2.3 | arXiv:2312.07716 | 3655511e6609e24e  |
+| Bean, Bell, Ollson, arXiv v2                   | abstract; opening lines of Theorems 3.5 and 5.5                | arXiv:2505.08480 | e4873d7c57da33f6  |
+| Cerbai, Claesson, Caylerian polynomials, arXiv | section 3 opening; section 6 to Lemma 6.1                      | arXiv:2310.01270 | b0ef510aaf0d5277  |
+| Vatter, regular insertion encodings, arXiv     | search summary only; cached                                    | arXiv:0911.2683  | fe76921fabb32ae5  |
+| Brualdi, Cao, arXiv v2                         | abstract; introduction in part; matched lines                  | arXiv:2005.00379 | e7413764c60abdc9  |
+| Ju, Seo, arXiv v3                              | abstract only                                                  | arXiv:1107.1299  | b43e41a366d7a7cf  |
+| Omar 2026, arXiv v2                            | abstract; introduction in part                                 | arXiv:2602.17401 | 3f3600d1ca716758  |
+| Riordan and Stein; Vatter's earlier result     | secondary only, through Cerbai-Claesson and Albert et al.      | not obtained     |                   |
+
+** Queries
+Web search, first result page:
+- Albert Linton Ruškuc "The insertion encoding of permutations" regular insertion encoding rational generating function juxtaposition criterion pdf
+- insertion encoding Cayley permutations OR "ordered set partitions" OR matrices regular rational generating function "insertion encoding" generalization Burge matrices
+- enumeration of 0-1 matrices by size avoiding patterns rational bivariate generating function m by n (0,1)-matrices avoiding 123 213 Brualdi Cao "pattern-avoiding (0,1)-matrices"
+- number of subsets of m x n grid V-free OR fork-free poset product of two chains generating function comparability graph stars enumeration binomial sum
+- permutations every entry bounded number of inversions inversion table entries at most k class growth rate rational generating function descents; permutation graphs bounded degree enumeration
+- "Counting ordered graphs that avoid certain subgraphs" pdf arXiv Discrete Mathematics 2016
+- Counting ordered graphs that avoid certain subgraphs authors Discrete Mathematics 339 2016 exponential number linear extremal function ordered graph
+- Cibulka "On constants in the Füredi-Hajnal and the Stanley-Wilf conjecture" pdf arXiv
+- Burge matrices Cayley permutations two-sided Eulerian "ascents" inverse ascents matrices no zero rows columns binary pattern-avoiding Cerbai Claesson Caylerian polynomials
+- limit constant exp(pi sqrt(n/3)) number of point configurations or 0-1 matrices each element dominating at most k others growth rate pattern avoiding permutations limit shape logistic density
+
+arXiv API, at most 20 results, status 200, totals in brackets, titles read: abs:"insertion encoding" [9]; abs:"Burge matrices" [1];
+abs:"0-1 matrices" AND abs:avoiding AND abs:"generating function" [1]; abs:"inversion table" AND abs:bounded AND abs:permutations [0]; abs:"fork-free" [19];
+abs:"V-free" AND abs:poset [0]; abs:"permutation graphs" AND abs:"bounded degree" [2]; abs:"rook placements" AND abs:avoiding AND abs:rational [0];
+abs:"product of two chains" AND abs:enumeration [0]; abs:"partial permutations" AND abs:avoiding AND abs:rational [0];
+abs:"lower-left" AND abs:matrices AND abs:"at most k" [0]; abs:"entropy" AND abs:"pattern-avoiding" AND abs:"limit shape" [0].
+
+zbMATH, first 6 titles, totals in brackets: insertion encoding [95]; permutations & bounded & inversion table [1]; binary matrices & pattern avoiding & rational generating function [2];
+permutation graphs & bounded degree & enumeration [20]; the two owed titles [1 each]. Returned 404 and so support no negative: enumeration & 0-1 matrices & avoiding &
+generating function; V-free & grid.
+
+** Gaps
+1. Ozsvárt and Cibulka at first hand.
+2. Gao and Kitaev, and Kitaev and Pyatkin, on partially ordered patterns of height two. Both are cited by Bean et al. They may treat the star pattern with ascent statistics. Not opened.
+3. Gridded permutations were not searched separately. Mansour's and the Integers paper on polyomino patterns in binary matrices appeared in a search and were not opened.
+4. Petersen's two-sided Eulerian paper, Riordan and Stein, and Arratia were not opened.
+5. The OEIS entry A223764 was not read beyond name and terms.
+6. The weighting argument and the conjectured limit need a proof read.

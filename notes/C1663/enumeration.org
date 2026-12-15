@@ -6,9 +6,11 @@
 :ID: org:01a27b72-088c-74af-8b12-8a0e2a2e7320
 :ADDED: [2026-12-15 Tue 13:43]
 :END:
-The one-edit formula was found by Astra. The proof, the rationality theorem and the
-constants below were written here. Not independently read. Prior work not searched. No
-priority claim.
+The one-edit formula was found by Astra. Theorems 1 to 4 passed the [[file:../C1656/cold-read.org][sixth proof read]], which also
+proved the k = 2 and k = 3 rows by an independent exact transfer. Theorem 5 is new and unread. Its
+constant was suggested by a heuristic in the [[file:audit.org][second audit]]. That audit did not locate
+Theorem 1 or the constant. Rationality for fixed k is close to the insertion encoding (Albert, Linton and
+Ruškuc; Bean, Nadeau, Pantone and Ulfarsson) and must be credited to that method. No priority claim.
 
 * Setting
 :PROPERTIES:
@@ -96,7 +98,7 @@ arises once, and the process ends when no gap is marked. The transfer matrix giv
 rational series. ∎
 
 The same argument works with scores 0..S for fixed k and S: remember the k + 1 lowest cells of
-score at least t for each t. It does not extend to three dimensions, where the state is not finite.
+score at least t for each t. This argument does not give a finite state in three dimensions.
 
 *Theorem 4.* For every k the limit c_k of log2 T_k(R,R) / R exists, and c_k = -2 log2 t_k, where t_k is the
 least positive pole of G_k(t,t). In particular 2^(c_k) is algebraic.
@@ -121,10 +123,66 @@ So the exact space is c_k R + o(R) bits on the R by R grid, with or without the 
 | 2 | s^4 + ps^3 - ps^2 - ps - p^2                         | 0.2675810 | 3.80390 | 2.196           |
 | 3 | total degree 10 in x and y, printed by the script    | 0.2117327 | 4.47937 | 2.240           |
 
-The first two rows are proved. For k = 2 the numerator is s (s^2 + ps - 2p). Rows k = 2 and 3 come from an
-overdetermined fit to exact counts. Theorem 3 says a rational form exists, but no degree bound
-has been worked out, so these two rows are computed and not proved. Running the transfer of
-Theorem 3 symbolically would prove them.
+All four rows are proved. For k = 2 the numerator is s (s^2 + ps - 2p). The exact transfer of Theorem 3, in
+transfer.py, returns these fractions, with 2, 6, 18 and 54 states. The fit to counts agrees. The antidiagonal
+sums for k = 1 are OEIS A099216, whose generating function is G_1(t,t).
+
+* The sharp constant as k grows
+:PROPERTIES:
+:ID: org:01a27b7a-baa8-7012-af00-ff78b6bb2f9b
+:ADDED: [2026-12-15 Tue 13:52]
+:END:
+*Theorem 5.* As k tends to infinity,
+
+: c_k = (π / (sqrt(3) ln 2)) sqrt(k) (1 + o(1)) = 2.6168... sqrt(k) (1 + o(1)).
+
+More generally, ln T_k(R,R) = (1 + o(1)) π R sqrt(k/3) whenever k → ∞ and k/R^2 → 0. For every k,
+c_k ln 2 ≤ π sqrt((k+1)/3) + (9/4) ln 2.
+
+Let f(z) = ln(1 + e^(-z)). It is positive, decreasing and convex, with integral π^2/12 over z ≥ 0.
+
+/Upper bound./ Let S be a permitted set and D the set of cells at or below a member of S. The boundary of D is a lattice
+path from (0,R) to (R,0), a word of n = 2R steps, R across and R down. There are at most 4^R words.
+Fix one. A cell of D corresponds to a pair i < j, where step i crosses its column and step j descends past
+its row. Its hook length h = j - i is the number of path vertices strictly above and to the right of it.
+The rectangle below an interior vertex is empty, or has its top corner cell in D. That cell lies at or below a member of S,
+so the rectangle holds at most k + 1 members. Write K = k + 1. For α > 0, weight each of the n - 1 interior
+vertices by α. The number of permitted S with this path is at most
+
+: exp(αK(n-1)) times the product over cells b of D of (1 + exp(-α h(b))).
+
+Let a_i = 1 if step i is across and 0 if down, and w_i = a_i - 1/2. The logarithm of the product is
+
+: sum over i<j of f(α(j-i)) a_i (1 - a_j)
+:   = (1/4) sum f(α(j-i)) + (1/2) sum f(α(j-i)) (w_i - w_j) - sum f(α(j-i)) w_i w_j.
+
+- The first term is at most (n/4) sum over d ≥ 1 of f(αd) ≤ π^2 R / (24 α).
+- In the second, the coefficient of w_i is half the difference of two partial sums of f(αd). Those
+  differ from the full sum by tails, so the term is at most (1/2) sum of d f(αd) = O(1/α^2), independent of R.
+- The sequence f(α|d|) is even, convex on d ≥ 0 and tends to 0, so it is positive definite by
+  Pólya's criterion. Hence the third term is at most (1/2) f(0) sum w_i^2 = (R/4) ln 2.
+
+Take α = π / sqrt(48K). The first term and αKn are each at most πR sqrt(K/12), and together at most πR sqrt(K/3). So
+
+: ln T_k(R,R) ≤ π R sqrt(K/3) + (9/4) R ln 2 + O(K),
+
+with an absolute constant. Divide by R and let R grow for c_k. For the uniform statement the last two terms are o(R sqrt(k)).
+
+/Lower bound./ Put B = floor(k^(3/4)) and, if R ≥ B, split R into parts between B and 2B. Otherwise use
+R itself. By supermultiplicativity it suffices to treat one block of side M, where M/sqrt(k) → ∞ and M ≤ 2k^(3/4).
+Let ω → ∞ with ω ≤ ln k and ω = o(M/sqrt(k)), and put Z = floor(ω sqrt(k)). Include each cell with x + y = M - 1 - z,
+0 ≤ z ≤ Z, independently with probability ρ_z = 1/(1 + e^(μz)), and no others. A cell in the band has at most z + 1 cells
+at depth z at or below it. So its expected number of predecessors is at most the sum of (z+1)ρ_z = π^2/(12 μ^2) + O(1/μ).
+Choose μ = π/sqrt(12k) (1 + O(k^(-1/3))) to make this at most k - k^(2/3). By Bernstein's inequality a given cell has
+more than k with probability at most exp(-c k^(1/3)). There are at most k^2 cells for large k, so the random set is permitted
+with probability 1 - ε, where εk^2 → 0. Its entropy is at least
+
+: (M - Z) times the sum over z ≤ Z of H(ρ_z) = (1 + o(1)) M π^2/(6μ) = (1 + o(1)) π M sqrt(k/3) nats.
+
+Splitting by whether the set is permitted, this entropy is at most ln T_k(M,M) + ln 2 + ε M^2 ln 2. This proves the bound. ∎
+
+So for two resources and binary data the order R sqrt(k+1) has the exact leading constant 2.6168 in
+bits. The profile ρ_z is the one for partitions into distinct parts, which explains the constant.
 
 * Control
 :PROPERTIES:
@@ -138,11 +196,16 @@ The counts come from a row transfer on capped prefix counts, checked against exh
 m, n ≤ 4 and k ≤ 3. The closed form agrees for all m, n ≤ 18. Python is used for exact series and
 linear algebra on small tables. No Ergodis route was tried.
 
+The script check_limit.py tests the hook-sum inequality on random and periodic words, the hook-length identity, and
+the explicit upper bound against exact counts. It does not test the limit itself.
+: nix shell nixpkgs#python3 --command python3 notes/C1663/check_limit.py
+: same SymPy environment as above, then: python3 notes/C1663/transfer.py 3
+
 * Open
 :PROPERTIES:
 :ID: org:01a27b72-088c-74af-8b12-8a088f5fe8e4
 :ADDED: [2026-12-15 Tue 13:43]
 :END:
-- Prove the k = 2 and 3 denominators by the symbolic transfer.
-- The limit of c_k / sqrt(k+1). Theorem 5 of C1647 shows it is bounded above and below by positive constants.
+- The second term of c_k. Numerically π sqrt((k+1)/3) - c_k ln 2 is 0.43, 0.48, 0.51, 0.52 for k = 0 to 3.
+- Sharp constants with scores, or in dimension d ≥ 3.
 - The form of the exact generating function in s and p for all k.

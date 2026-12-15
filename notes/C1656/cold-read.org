@@ -606,3 +606,148 @@ R, k and S, which rests on the proofs.
 
 Accept the corollary and the scored recursion with the two explanatory
 additions. Replace the plane sketch by the direct three-step argument.
+
+* Sixth read: exact enumeration for a fixed number of edits (C1663)
+
+** Versions judged
+
+| File                                  | Commit    | SHA-256 (first 16 hex) |
+|---------------------------------------+-----------+------------------------|
+| notes/C1663/enumeration.org           | af1f61d22 | 96c4bf244b7d74f4       |
+| notes/C1663/generating_functions.py   | af1f61d22 | 1d4530dc873e8ca3       |
+| notes/C1663/check_enumeration.py      | af1f61d22 | ab98715f12e7647f       |
+
+** Verdicts
+
+| Statement                                     | Verdict | Note                                                                         |
+|-----------------------------------------------+---------+------------------------------------------------------------------------------|
+| Origin correction T°_k = T_k − T°_(k−1)       | correct | And T°_0 = C(m+n,m) − 1.                                                     |
+| Theorem 1, star decomposition and order       | correct |                                                                              |
+| Theorem 1, component series W                 | correct | Including the p = 1 correction.                                              |
+| Theorem 1, empty rows and columns, G_1        | correct |                                                                              |
+| Theorem 1, coefficient formula and R by R sum | correct |                                                                              |
+| Corollary 2                                   | correct | The O(1) needs only that R − j is between R/3 and R.                         |
+| Theorem 3, rationality                        | correct | The proof is a sketch, but each step holds. Now also implemented.            |
+| Theorem 3, extension to scores                | correct | Finite state and finitely many steps. Not implemented by me.                 |
+| Theorem 3, "not in three dimensions"          | not established | A remark with no argument. It is not used.                           |
+| Theorem 4                                     | correct |                                                                              |
+| Table, rows k = 0 and 1                       | correct | Proved in the note.                                                          |
+| Table, rows k = 2 and 3                       | correct | The note rightly calls them computed. They are now proved. See below.        |
+
+Nothing was found wrong.
+
+** Theorem 1, re-derived
+
+- *Stars.* A predecessor of a predecessor is a second predecessor, so every
+  non-minimal member sits directly above one minimal member. Two upper
+  members of one centre are incomparable, or the higher would have two.
+- *Order of components.* Incomparable cells are strictly northwest and
+  southeast of each other. If a centre c is northwest of z and an upper
+  member a of c is southeast of z, then a has a smaller row than c. The
+  mirror case gives a smaller column. So a whole component lies on one side
+  of each outside cell. If a component lay southeast of one cell and
+  northwest of another cell of a second component, the second would straddle
+  a cell of the first. So components are totally ordered and use separate
+  rows and separate columns.
+- *One component.* The p upper cells are an antichain on p columns and p
+  rows. The centre takes the first upper column or one new earlier column,
+  and the last upper row or one new lower row. For p = 1 the choice "same
+  column, same row" is the upper cell itself and is removed. For p ≥ 2 that
+  cell is a different cell and is allowed. Summing with the single cell gives
+  W = uv(1+u)(1+v)/(1 − uv).
+- *Algebra.* With q = (1−x)(1−y) = s + p: uv = p/q, (1+u)(1+v) = 1/q,
+  W = p/(q(q−p)), and G_1 = (q−p)/(q(q−p) − p) = s/(s² + ps − p).
+- *Coefficients.* G_1 = Σ p^j (x+y)^j s^(−2j−1). In z = x + y the coefficient
+  of z^(m+n−2j) in z^j (1−z)^(−2j−1) is C(m+n−j, 2j), and the split into
+  x^(m−j) y^(n−j) gives C(m+n−2j, m−j).
+- *Check.* For R = 2 and 3 the formula gives 7 and 63, which are the class
+  counts found by raw edit refinement in the first read.
+
+** Corollary 2, re-derived
+
+The generating function of Σ_j C(n−j, 2j) z^j is (1−x)/((1−x)² − z x³). At
+z = 1/4 and x = 2ρ the denominator is 1 − 4ρ + 4ρ² − 2ρ³, which equals
+(1−ρ)²(1−2ρ) − ρ². The cubic has one real root. The product of its roots is
+1/2, so the complex pair has modulus about 1.19 and the real root is the
+unique pole of least modulus. It is simple and the numerator does not vanish
+there. The central binomial contributes 4^(R−j) times a factor between
+(πR)^(−1/2) and (πR/3)^(−1/2), which is all the O(1) requires. The origin
+correction subtracts a term of order 4^R against 8.06^R.
+
+** Theorem 3, the points asked about
+
+- *Finite states.* A later cell at height h has as predecessors exactly the
+  placed cells at height at most h. So a row is usable exactly when the
+  number of placed cells at or below it is at most k. Every occupied row
+  below the unusable region is among the k + 1 lowest cells, so the usable
+  rows with their multiplicities form a composition of total at most k, and
+  each of the gaps around them carries one mark. Nothing above matters.
+- *Each set once.* A gap is marked exactly when the final set has a row
+  there that is not yet created. That is a function of the set and the
+  column reached, so every set has one path.
+- *Ties.* Cells at the height of the (k+1)-th lowest are unusable, and
+  several cells in one row are a multiplicity. Both are handled by counting
+  cells at or below a height.
+- *Marked gaps above the usable height.* Gaps lie between occupied rows, so
+  each is wholly usable or wholly not. A step after which a marked gap is
+  unusable has no completion and is dropped.
+- *Fewer than k + 1 cells placed.* Every row is usable and the top gap is
+  unbounded. It is one more gap with a mark.
+- *Several new rows in one gap in one column.* The gap splits into parts,
+  each marked or not. The proof says this in one phrase and it is needed.
+- *Scores.* A new cell of score σ counts placed cells at or below it with
+  score at least σ. Remembering the k + 1 lowest cells of score at least t
+  for every t is finite, and a column has at most (k+1)S cells.
+
+** Theorem 4, re-derived
+
+Placing one set northwest of another gives incomparable blocks, so the
+counts are supermultiplicative. With the linear upper bound, Fekete gives
+the limit and T_k(R,R) ≤ 2^(c_k R). Transposition preserves the order, so
+T_k(m,n)² ≤ T_k(m+n, m+n). The diagonal series therefore has radius exactly
+2^(−c_k/2). Its coefficients are nonnegative, so the radius is a
+singularity, and a rational function has only poles. T_k ≤ 2 T°_k, so the
+origin does not change the constant.
+
+** Independent symbolic transfer
+
+Script: /tmp/claude-1000/s/446225080078/scratchpad/coldread/transfer.py,
+with compare3.py for the last comparison. It implements the transfer of
+Theorem 3 from scratch: states are the usable rows with multiplicities and
+the gap marks, a column adds cells bottom-up, the weight is u per column and
+v per new row, and the linear system is solved exactly over the field of
+rational functions. Empty rows and columns are then inserted.
+
+| k | Reachable states | Result                                                       |
+|---+------------------+--------------------------------------------------------------|
+| 0 |                2 | 1/s                                                          |
+| 1 |                6 | s/(s² + ps − p)                                              |
+| 2 |               18 | exactly the stated numerator and denominator                 |
+| 3 |               54 | exactly the fitted numerator and denominator, degree 10      |
+
+For each k the series was compared with exhaustive counts on all grids up to
+4 by 4, and agreed. The poles are t_2 = 0.2675810 and t_3 = 0.2117327, each
+the root of least modulus of the diagonal denominator, giving c_2 = 3.80390
+and c_3 = 4.47937.
+
+This proves the k = 2 and k = 3 rows, subject to the correctness of the
+transfer, which is argued above and matches exhaustive counts. The note's
+own scripts obtain those rows by fitting. Both ran clean.
+
+** Minor comments
+
+1. The table rows k = 2 and 3 can now be marked proved, citing a symbolic
+   transfer. The author should keep one in the repository, since mine is in
+   a scratch directory.
+2. Theorem 3. Add that one column may open several rows in one gap, and that
+   "usable" means at most k placed cells at or below the row.
+3. Theorem 3, last sentence. "The state is not finite" in three dimensions
+   is unproved. Say "this argument does not give a finite state".
+4. Corollary 2. State that the pole is simple and that the O(1) uses only
+   R/3 ≤ R − j ≤ R.
+5. Setting. Say which of m, n counts columns. Nothing depends on it.
+
+** Recommendation
+
+Accept the note. Its separation of proved and computed rows is accurate as
+written, and the computed rows are confirmed exactly.

@@ -33,11 +33,14 @@ since it is too close to known results to lead.
 :ID: org:01a27b72-0899-7205-b764-7a9c63beb232
 :ADDED: [2026-12-15 Tue 13:43]
 :END:
-[[file:enumeration.org][enumeration.org]] proves, for the plane with binary data, an exact count for one edit
-(formula by Astra), rationality of the generating function for every fixed k, and an exact
-storage constant: c_k R + o(R) bits with c_0 = 2 and c_1 = 3.01105.... Proposed lead: this exact
-theory for fixed k, together with the uniform scored order for growing k. It is unread and its
-prior work is unsearched, so it does not yet change the approved-scope question.
+For the plane with binary data, [[file:enumeration.org][enumeration.org]] gives
+1. an exact count for one edit (formula by Astra);
+2. a rational generating function for every fixed k, by a known method that must be credited;
+3. exact storage constants c_k, proved for k ≤ 3;
+4. the sharp law: ln T_k(R,R) is asymptotic to πR sqrt(k/3) when k → ∞ and k/R^2 → 0.
+
+Proposed lead: items 4 and 1, with the uniform scored order as the general theorem. The audit did not
+locate items 1 or 4. Items 1 to 3 passed a proof read. Item 4 is unread.
 
 * Why the results belong together
 :PROPERTIES:
