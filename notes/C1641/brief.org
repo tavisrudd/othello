@@ -1,0 +1,97 @@
+#+title: sym5-fano-family • C1641 • 15 December 2026
+Tavis Rudd approved this priority revision by “do it” after the proposal
+for each fixed prime at least seven and the sixth-power law. Baseline
+fcbfc7707 papers/sym5-fano-family/sym5_fano_family.{tex,pdf}, local
+mirror v0.9.1. Keep the existing research article and audience. No pending
+split. Reserve the norm, generic rank and analytic results for other work.
+
+Arithmetic geometers in a specialist number theory journal ask how far two
+Selmer classes stay primitive under restriction. Assume Galois cohomology
+and Bloch–Kato conventions. For algebraic cycle readers explain why division
+takes place in cohomology before specialization and why this detects index.
+Lead with thm:cofinite and thm:division-degree. A common Betti content,
+opposite signs, four inertia groups and high genus give independent residual
+classes outside a finite ineffective set depending on the prime. Lift the
+joint image. The hard step is turning divisibility modulo torsion into an
+index on translations, then attaining it with a subgroup. One extra division
+costs the sixth power, simultaneous division the twelfth. Keep explicit
+seven examples, density and z-line bounds in their own arguments, with the
+existing verification package. No uniform exceptional set or Chow division.
+Evidence in C1555/cofinite.org and C1639/division.org and degree.org.
+Preserve mandatory blocks, title and computational claims.
+
+Provisional calibration from local TeX excerpts only. sym5-fano-selmer
+abstract lines 70–75 fixes the curve before introducing the pair. Give our
+parameter before naming the classes. sym5-griffiths-exceptional abstract
+42–47 puts the quantifiers and ineffectivity together. Follow that order.
+sym5-griffiths-tower tower.tex 16–22 states the exact image and level
+before the model calculation. State sharpness before the lifting argument.
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a27a7b-f2f7-7465-8c29-cbf263478c6d
+:ADDED: [2026-12-15 Tue 09:14]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a27a7b-f2f7-7465-8c29-cbf1ec6cf786
+:ADDED: [2026-12-15 Tue 09:14]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a27a7b-f2f6-7611-9299-47b6b192ede3
+:ADDED: [2026-12-15 Tue 09:14]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
