@@ -1,0 +1,106 @@
+#+title: Revised section introductions — returning and fresh readers, 2026-12-15
+
+* Inputs
+- Current PDF SHA-256 802cfed52fc9bda6acd096dc0d0cc2cb32324708d8c5aa451bbd86a65f64e519.
+- Tweet screenshot SHA-256 edc0b97f633d8e5e44001b1e3b5c7e0ef0e44b0aa2a6c3d1aaeaf1c75e508d4f.
+- Astra medium resumed the C1662 review with knowledge of the earlier
+  edition and portfolio. Its verdict is comparative.
+- Fable has a fresh restricted directory, Read only and no MCP. The
+  verdict on the tweet and PDF precedes the portfolio comparison.
+  Neither reader has access to the other's report. No edits to the guide.
+
+* Astra medium — comparative assessment
+Minor revision. Retain the arithmetic opening, the order and the scope.
+Previously inclined to replace the spectra examples with certificate
+primes, the reader now considers the latter suitable for a separate
+guide. The new framing explains why the current material belongs together.
+
+- 01 gives a usable map of 02–04. Name the symmetric fifth-power
+  L-function here and distinguish multiplicity at the centre from the
+  location of zeta zeros.
+- 05 is the largest improvement. It explains what the oscillator labels
+  have to do with the cubic family. Keep the circle and highlighted row.
+- 08 now correctly specifies the squared parameters. Keep the common
+  symmetry and reduction of 4². Define E⁵ as five copies of the curve on 03.
+- 09 improves the headline. Restore the question of what information
+  a spectrum leaves undetermined to connect the examples to 12.
+- 11 explain why the maximal entropies here imply flat spectra.
+- 12 let the reader leave with two lessons, geometry predicting one
+  multiplicity and spectra concealing geometry. Then ask what would
+  force the same growth exponent for every zeta wave.
+- 13 helps with compatibility versus realizability. A broader question
+  could replace its specific headline. The reader marks this as taste.
+- 18 specify that reductions can take values in extension fields of F₇.
+
+No need to add AI or absolute shtukas to this argument. Source checks
+of the averaging and transport step are recorded in C1662.
+
+* Fresh Claude Fable 5.2 — first pass
+Minor revision with six requested clarifications. Reviewed all 19 pages.
+No definite mathematical error found. The cold reader checked the three
+minors, six configurations, ten sign rows, three drawn spectra and wave
+envelopes. This was not independent verification of the preprints.
+
+Strongest is 06–07. A reader can follow the oscillator into the table.
+Weakest is the return to RH on 12. The previous examples do not yield
+a common exponent. Keep the question. Fable proposes the known case
+of curves over finite fields as a precedent. On the cover credit the
+apparent-randomness question to the author, inspired by the tweet.
+Fable also wanted a position on the tweet's proof link, which is outside
+the mathematical scope of this reply.
+
+01 is the clearest introduction. Define cycle and rank briefly.
+05 is clear but “change of reference” and “phase” arrive early. State
+exactly what the oscillators share with the cubic. 09 has a memorable
+number but “actions on encoded labels” needs an example. 13 covers
+five results with a headline about one. Fable prefers a companion.
+
+Keep the evidence labels, the zero-or-two distinction, the highlighted
+row, signed graphs, inverse permutations and integer argument. Name
+the lattice on 02 and explain why any two primes work. On 03–04 give
+the bound on the central value and identify the assumptions. On 07
+specify unadjusted skewness. On 11 identify SL₂ over the field of 17
+elements. For 18 choose one primitive fifth root throughout.
+
+* Fable — same session with portfolio
+Minor revision stands. The reader surveyed the summary abstracts,
+threads, catalogue, verification and visual guides including Hidden
+Structure. The snapshot includes odd-symmetric-nonvanishing. Keep
+sym5-fano-selmer central. That newer paper preserves nonvanishing
+given a nonzero starting value and does not settle the example here.
+
+Fable's one recommended swap is sym5-griffiths-density for 18, using
+the diagram at 23. Explain that this counts geometric classes rather
+than zeros. Other suggestions, in priority order, include reconciling
+VERIFICATION.md, an AI credit, the noise switching law, the unexplained
+factor 2^13, and why the two invariant cubics exhaust the possibilities.
+The intermediate Jacobian statement concerns smooth members of the
+family. Fable considers the clock comparison secondary. The two further
+height comparisons require their own assumptions and should not be
+described as confirmations of the same numerical prediction.
+
+* Editorial judgement and source checks
+1. Keep the order, headings and proved claims. The common improvement
+   is to connect 09 to 12. Geometry predicts a multiplicity in one
+   example. Identical spectra can conceal different geometry. What
+   extra structure could force the zeta zeros onto one line?
+2. Keep the bold cover question. Credit it as our question prompted
+   by Strogatz. No need to adjudicate the external proof link to tell
+   this particular story. If crediting AI, preserve the author's
+   existing disclosure exactly.
+3. Useful quantitative answer to Fable. In sym5-fano-heights,
+   verification/analytic/primary.json lines 12–13 give the completed
+   constant in [−875157707770,875157707783] / 10^52. It equals 2L(3)
+   by sections/analytic-enclosure.tex lines 77–81. The existing enclosure
+   implies |L(3)| < 4.38 × 10^−41. This is a reading of a deposited
+   certificate, not a new run. It contains zero and proves no vanishing.
+   This bound and the 44-digit relative match concern different quantities.
+4. The unconditional analytic order is zero or two. Either (P) or (D)
+   gives order two in sym5-fano-selmer/sections/01-introduction.tex
+   lines 105–115. The guide is right. papers/summary/VERIFICATION.md
+   line 52 omits the hypotheses. Separately, skewness-distribution
+   identifies itself as working notes in its README. Use that label
+   on 15 and 16 for consistency. No edits to these sources.
+5. Both reviews are advisory. Retain the direct result headlines rather
+   than replacing them with generic questions. The growth-exponent
+   question is the natural ending, with the optional material separate.
