@@ -110,3 +110,42 @@ boundary of q13-passant-code. G5 is an optional short recognition example.
 Keep G6, robust.org and literature priority questions outside the central
 argument unless Tavis chooses otherwise. No effective arithmetic claim.
 This proposed split and the companion charter remain pending.
+
+* Absent adversary and security framing
+:PROPERTIES:
+:ID: org:01a27a1f-849c-7095-9f38-1182ca2fe98c
+:ADDED: [2026-12-15 Tue 07:33]
+:END:
+State in the companion's first paragraph that there is no adversary.
+The observer is the storage controller or operator issuing repair
+requests through the ordinary interface. The inner and outer codes, the
+block structure, the leaf boundary and the price model are public.
+Nothing reconstructed is a key, a plaintext or a credential, and no
+party withholds the code from another. What varies is which external
+coefficients the operator selects; what the answers expose is geometry
+already fixed by the published construction. Reconstruction here is
+identification of that geometry, not defeat of a protection.
+
+The reason to say it explicitly. The inverse question has the shape of
+a structural key-recovery argument over a monomial-equivalence group,
+and the present drafts use that vocabulary throughout: hidden blocks
+and hidden directions, adaptive probes, subfield stabilizers resolved
+by varying external multipliers, distinguishing and separating tests,
+and a permutation bound stated modulo automorphisms together with the
+absence of an efficient decoder. The q13 pair-distance ledger entry
+reads most strongly this way. A reader meeting those terms cold, and
+automated classifiers, will file the note under code-based
+cryptanalysis. One paragraph prevents that reading.
+
+Keep the boundary in both directions. Assert no claim about code-based
+cryptography, no security reduction, and no comparison to the hardness
+of code equivalence or syndrome decoding. The 02-confinement-transfer
+citation to relative generalized Hamming weights for nested pairs in
+linear secret sharing stays an attribution for the weight machinery
+and is not a security application of this work.
+
+Vocabulary preference if the appendix is ever revisited: prefer exit or
+release to escape, matching 04-reliability-exit.tex. Not a change to
+the article, which is settled at d05f4a72d, and not a reason to reopen
+it. Raised by Tavis on 15 December after a classifier flagged the
+working material.
