@@ -729,3 +729,140 @@ was used for the two owed papers and reported no repository copy of either.
 3. Work of Baltić on restricted permutations, cited by Cao et al., and Petersen's two-sided Eulerian paper were not opened.
 4. Published numbering for Gerbner et al., Gunby-Pálvölgyi, Klazar-Marcus and Chung et al.
 5. MathSciNet.
+
+* Fourth audit, 2026-12-15: forward citations and manuscript check
+Compared text: papers/edit-robust-summaries/main.tex at commit f33ab1aef. Theorem numbers below are from that source: 1.1 sharp constant,
+1.2 one predecessor, 1.3 order with scores, 1.4 sharp constant with scores, 6.1 fixed k. No source was read in full in this pass. No priority statement is
+made. MathSciNet was NOT COVERED.
+
+| Question                                                | Verdict                                                                           |
+|---------------------------------------------------------+-----------------------------------------------------------------------------------|
+| Theorem 1.2 covered by a citing work?                   | not located; no joint law of ascents and inverse ascents over the class was found |
+| Theorem 6.1 covered by a citing work?                   | not located as stated; the insertion encoding remains the close prior method      |
+| Fork-free sets in grids counted, or bounds uniform in k | not located among works citing Gerbner et al.                                     |
+| Sharp constants of Theorems 1.1 and 1.4                 | not located                                                                       |
+| Manuscript citations                                    | one wrong theorem number, one misleading description, several to sharpen          |
+
+** Forward citations
+Retrieved 2026-12-15. Counts are kept separate. "Screened" is the number of titles read, all of them.
+
+| Seed                                            | OpenAlex | Crossref | Semantic Scholar | OpenCitations | Screened |
+|-------------------------------------------------+----------+----------+------------------+---------------+----------|
+| Chung et al. 2010, 10.1016/j.ejc.2010.01.011    | 26       | 10       | 29               | 12            | 26       |
+| same, proceedings version, 10.46298/dmtcs.2856  | 0        | 0        | not found        | 12            | 0        |
+| Gao, Kitaev 2019, 10.37236/8605                 | 19       | 1        | 17               | 3             | 17       |
+| Kitaev, Pyatkin 2023, 10.37236/11199            | 1        | 0        | 2                | 0             | 2        |
+| Bean et al. 2024, 10.37236/12686                | 4        | 1        | 5                | 0             | 5        |
+| Chen, Chen 2016, 10.1016/j.ejc.2015.12.008      | 1        | 0        | 0                | 0             | 0        |
+| Chung, Graham 2012, 10.1016/j.jcta.2012.08.009  | 7        | 2        | 9                | 2             | 9        |
+| Hyatt, type B, 10.1016/j.ejc.2013.04.006        | 5        | 3        | 6                | 3             | 6        |
+| Chen, Zhou 2021, arXiv:2101.06026               | -        | -        | 0                | -             | 0        |
+| Gerbner et al. 2022, 10.1016/j.disc.2021.112720 | 4        | 2        | 5                | 3             | 5        |
+
+A dash means not retrieved. OpenAlex gave counts but refused every list (401 or 429). The 29 records of Chung et al. reduce to 26 distinct titles. Semantic Scholar supplied the screened lists.
+OpenCitations titles were resolved through Crossref for Chung et al., Gao and Kitaev, and Gerbner et al. They added "A maxdrop statistic for standard Young tableaux"
+(10.1142/s1793830921501056, title only). zbMATH Open offers no citing list through the interface used here. For Chen and Chen,
+OpenAlex counts one citing work that the other three services do not show. It was not identified. For Gao and Kitaev OpenAlex counts 19 against the 17 screened.
+
+*** Opened after screening
+- Chung and Graham 2012: abstract, introduction in part, text search. Joint law of inversions, descents and maximum drop. Inverse descents occur only in the title of one reference.
+- Chen and Zhou 2021: earlier read in part. Partial inversions, cycles, left-to-right maxima and descents on a subclass. No inverse descents.
+- Song and Yan 2012, Descents of permutations in a Ferrers board: abstract and matched lines. Descents and inversions for one cell in each row and column.
+- Barnabei, Bonetti and Silimbani 2012, on the bubble sort operator: abstract. Descents and fixed points on classes sorted by the operator and its dual.
+- Biswas 2026, claw-shaped patterns: abstract and opening page. Permutations and transversals of Ferrers boards, one cell in each line, with the known count.
+- Burstein, Han, Kitaev and Zhang 2024: abstract and opening page. Equivalences between sets of patterns. The text search found no count of fillings with several cells per line.
+- Han and Kitaev 2024, two patterns of length 3 (found by search): abstract and search for "inverse". It covers our class at k = 1 up to symmetry, {123, 213}, and gives six statistics
+  including ascents and descents. It does not include inverse ascents or successions.
+- Lee, Lesnevich and Precup 2026 (found by search): abstract. A different refinement of descent sets.
+- Çiçeksiz et al. 2026 cites Gerbner et al. and concerns minimum saturated sets. The other citing titles concern saturation of ordered graphs and permutation matrices, and the cycle poset. One record has no usable title.
+
+*** What this says about Theorems 1.2 and 6.1
+All located work on the class places exactly one point in every row and column. Our count allows several or none. The translation in the second audit needs the joint law of position ascents,
+value ascents and immediate successions, and no located work gives it. At k = 1 such a law could be read off from the simple structure
+in a few lines, so absence from these lists is weak evidence that nobody knows the formula. For fixed k, Bean et al. and Albert et al. already give
+rationality of the permutation class. The manuscript credits this correctly.
+
+** Sharp constants once more
+Four further searches covered scored or multi-level versions, boxed plane partitions of small height, hook products with Pólya's criterion, and
+two-dimensional posets with bounded down-degree. Nearest items, all through search summaries except the first:
+- Cohn, Larsen and Propp: typical shapes and MacMahon's formula. At k = 0 the formula gives c_0 = 2 in Theorem 1.4 when S/R tends to 0. So the k = 0 case is classical (auditor, from the product).
+- "Maximum entropy and integer partitions", arXiv:2012.14498, is reported to pose boxed plane partition asymptotics as a question. It has no predecessor condition.
+- A 2026 preprint on extremal hook products (arXiv:2605.25995) minimizes the product of hook lengths. This is a different functional.
+- Counts of two-dimensional posets with n elements have no degree condition.
+None states the constant π/√3 for this problem or a scored analogue.
+
+** Manuscript check
+*** Corrections recommended
+0. *Gao and Kitaev, "Theorem 2.2". Wrong number for the cited version.* The bibliography links the journal article, where the statement is *Theorem 2*, p. 5 (seen).
+   It is Theorem 2.2 only in arXiv:1903.08946. Correct text: "\cite[Theorem~2]{GK}".
+1. *Klazar and Marcus, "use the same merging in dimension d". Misleading.* In their section 3 contraction serves the size bound, Theorem 3.1. They do not count matrices in dimension d in the part read. Suggested text:
+   "Klazar and Marcus~\cite[Section~3]{KM} use such contractions in dimension \(d\) to bound the size of a matrix avoiding a permutation." Then add that the count follows by Klazar's argument.
+2. *Gerbner et al., Theorem 1.5.* The statement used is part (i). Use "Theorem~1.5(i)". The number was seen in arXiv v2 only. The journal numbering is unseen. Either check it or add the arXiv number to the entry.
+3. *The uniform size bound called "elementary".* The bound is correct. Its count of pairs along rows is close to the proof of Theorem 1.5(i), p. 6, which counts pairs of a lowest cell
+   of a column and a member at or above it, and minimizes the sum of b_i(b_i+1)/2. Suggested text: "A uniform size bound follows by a variant of their argument."
+   For fixed k their constant is sharp and is asymptotic to sqrt(2(k+1)) as k grows.
+4. *Chung et al., "determine their descent polynomials". Unclear.* Their class bounds i - π(i). It corresponds to the manuscript's class after complementing values, which exchanges ascents and descents.
+   Suggested text: "after complementing the values, Chung, Claesson, Dukes and Graham~\cite[Theorem~1]{CCDG} determine the descent polynomials." Theorem 1 was seen at p. 5 of arXiv v2 and has the same number in the author-site copy. The journal pages themselves are unseen.
+   The correspondence was checked by computer for length at most 7 and k ≤ 3, and is the standard description of k passes of bubble sort.
+5. *Albert, Linton and Ruškuc.* No locator is given. Add "Corollary~10 and Proposition~13" (published version, seen, pp. 11-12).
+6. *"follows the insertion encoding".* Correct in method, but the proof builds by columns and handles several points per line. "is close to the insertion encoding" is more exact.
+
+*** Correct as written
+- Gao and Kitaev, apart from the number: the statement and proof were read in the arXiv version, pp. 6-8. For their pattern size K = k + 2 it gives (k+1)!(k+1)^(ℓ-k-1) = k!(k+1)^(ℓ-k) for ℓ ≥ k + 2. The values at ℓ = k and k + 1 also agree. The case used is the
+  one where the top element is last.
+- Alon and Friedgut: the general attribution is supported by Klazar's abstract, read in full, and by Theorem 1.2 with Lemmas 2.2 and 2.3 in the author copy. They use words, not block merging. The manuscript says this fairly.
+- Klazar, Theorem 1: read in full in the author copy. It concerns avoidance of a permutation matrix and is stated conditionally on the Füredi-Hajnal conjecture. The proof counts all 0-1 matrices avoiding it. The description is fair.
+- Bean et al., Theorem 2: the published number, seen. The arXiv number is 1.2.
+- Cohn, Larsen and Propp, Section 1: seen, p. 3 of arXiv v3. The formula there is for an a by b by c box. Reversing both axes turns increasing tables into plane partitions.
+- Papadias et al., Section 4.6: seen. Dominance there is with respect to preferred values, which matches predecessors after the usual orientation.
+- The fork description, "whether or not the others are comparable", matches the weak containment in Gerbner et al.
+- Bibliographic data for all ten entries agree with Crossref or, for the New York Journal, with the search records. Two issue numbers are omitted by style: Gerbner et al. 345(3) and Papadias et al. 30(1).
+- The withdrawn paper by Gunby is not cited. Good.
+
+*** Not in the bibliography
+- Optional: A099216 for the antidiagonal sums at k = 1. Its generating function equals G_1(z,z). Omitting it hides nothing essential, but a reader may find it useful.
+- Optional: Cibulka's thesis for the explicit form 15^(cn).
+- Partitions into distinct parts are explained by a product in the text and need no source.
+
+*** Reading depth behind the citations
+Only Klazar was read in full. The other nine entries were read in part by this audit, at the locators above. The attestation that cited sources were checked is the author's, so the author should know that depth before release.
+
+** What still bars a "to our knowledge" sentence
+1. MathSciNet has not been searched.
+2. Ozsvárt 2016 is unread. Its title is close to the counting method, and it could contain a count with growing patterns.
+3. Cibulka 2009 is unread in its published form. The thesis covers its main theorem.
+4. OpenAlex refused its citing lists for every seed. Its counts exceed the screened set for Gao-Kitaev (19 against 17) and Chen-Chen (1 against 0), so a few citing works are unseen.
+   The ten resolved OpenCitations records for the proceedings version of Chung et al. are the same works as for the journal version. Chen-Zhou has a zero from Semantic Scholar only.
+5. Chapter "Forbidden subposet problems" of the book Extremal Finite Set Theory (10.1201/9780429440809-14) and the paper by Sudakov, Tomon and Wagner on grids are unopened. They are the likeliest place for a fork bound uniform in k.
+6. "King permutations and partially ordered patterns" and the maxdrop paper on tableaux were seen by title only.
+
+Items 1, 2, 4 and 5 bear on Theorems 1.1, 1.3 and 1.4. Items 1, 4 and 6 bear on Theorem 1.2. Until they are closed, the manuscript should describe prior work without an absence claim, as it now does.
+
+** Sources added
+All partial.
+
+| Source                            | Read                                        | Cache key                  | SHA-256, first 16 |
+|-----------------------------------+---------------------------------------------+----------------------------+-------------------|
+| Chung, Graham 2012, author copy   | abstract; introduction in part; text search | 10.1016/j.jcta.2012.08.009 | e4627124ed8798cf  |
+| Biswas 2026, arXiv                | abstract; opening page; text search         | arXiv:2604.27683           | 0d33272bf38d66b6  |
+| Burstein et al. 2024, arXiv       | abstract; opening page; text search         | arXiv:2405.14041           | f5ab9cbef5a59cdf  |
+| Song, Yan 2012, published         | abstract in part; matched lines             | 10.37236/14                | 8a313eeeb752f836  |
+| Barnabei, Bonetti, Silimbani 2012 | abstract; opening lines                     | 10.37236/2556              | ff5f6c99aa30a0c2  |
+| Lee, Lesnevich, Precup, arXiv     | abstract; opening lines                     | arXiv:2511.05676           | a488a1685a9f55d5  |
+| Han, Kitaev 2024, arXiv v4        | abstract; text search                       | arXiv:2311.02974           | b8f54457b24883bf  |
+| Gao, Kitaev 2019, arXiv           | Theorem 2.2 with proof, pp. 6-8             | arXiv:1903.08946           | 2e884143517135a0  |
+| Gao, Kitaev 2019, published       | Theorem 2 statement, p. 5                   | 10.37236/8605              | 699ae01cbb012c91  |
+
+** Queries
+Web search, first result page, standard mode unless marked:
+- limit shape OR entropy plane partitions "each entry" bounded number of larger entries dominance multi-level; counting integer arrays top-k tables asymptotic constant pi/sqrt(3) (extended)
+- joint distribution descents and inverse descents permutations avoiding patterns bounded inversion sequences class rational generating function two-sided Eulerian pattern-avoiding classes
+- fillings of rectangles 01-fillings northeast chains bounded number of cells southwest of each filled cell enumeration sharp asymptotics "exp" sqrt(k) band random distinct partition profile Fermi
+- Chung Graham "Inversion-descent polynomials for restricted permutations" pdf abstract
+- Gerbner Nagy Patkós Vizer "forbidden subposet problems in the grid" cited fork-free subsets of grid number of P-free subsets [k]^d counting 2023 2024 2025 2026
+- "shape-Wilf" claw-shaped partially ordered patterns fillings of Ferrers boards number of 0-1 fillings avoiding claw generating function
+- number of plane partitions OR monotone arrays in n x n x S box small height S asymptotic independent levels nonintersecting paths top-(k+1) tables "nested" multi-level antichains count sharp constant
+- "hook lengths" product (1+e^{-h}) maximize over partitions boundary path positive definite Pólya criterion counting subsets of Young diagram bounded dominance entropy sharp constant
+- random points OR poset of dimension two number of linear orders each element above at most k others, bounded down-degree two-dimensional posets enumeration asymptotic; bounded degree permutation graphs count
+
+Citation lists: Semantic Scholar graph interface by DOI or arXiv number; OpenCitations index version 2; Crossref and OpenAlex by DOI. Empty lists were accepted only with a successful status.

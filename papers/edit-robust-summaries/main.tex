@@ -154,14 +154,14 @@ semidefinite.
 \paragraph{Related work.}
 With the order reversed, \(k\)-thin sets are the sets that contain no
 \((k+1)\)-fork, one element below \(k+1\) others, whether or not the others are comparable. Gerbner, Nagy, Patk\'os and
-Vizer~\cite[Theorem~1.5]{GNPV} determine the largest size of such a set in
+Vizer~\cite[Theorem~1.5(i)]{GNPV} determine the largest size of such a set in
 \([R]^2\) for fixed \(k\), to leading order in \(R\). Passing from a bound on
 size to a bound on number goes back to Alon and Friedgut~\cite{AF}, and
 Klazar~\cite[Theorem~1]{Klazar} does it for matrices by merging \(2\times2\)
-blocks. Klazar and Marcus~\cite[Section~3]{KM} use the same merging in dimension
-\(d\). Our upper bound in Theorem~\ref{thm:scores} is an argument of this kind. A uniform
-size bound in the plane is elementary: every \(k\)-thin \(A\subseteq[R]^2\) has
-\(|A|\le R\sqrt{2(k+1)}\). Indeed, if row \(i\) has \(b_i\) members, charge each of the
+blocks. Klazar and Marcus~\cite[Section~3]{KM} use such contractions in
+dimension \(d\) to bound the size of a matrix avoiding a permutation. Our upper bound in Theorem~\ref{thm:scores} is an argument of this kind. A
+variant of the proof in~\cite{GNPV} gives a size bound in the plane for all \(k\): every
+\(k\)-thin \(A\subseteq[R]^2\) has \(|A|\le R\sqrt{2(k+1)}\). Indeed, if row \(i\) has \(b_i\) members, charge each of the
 \(b_i(b_i+1)/2\) pairs of members \(p\le q\) in the row to the column of \(q\). A column is
 charged at most \(k+1\) times, since the cells \(p\) lie at or below its highest member. So
 \(\sum b_i^2\le2(k+1)R\), and the Cauchy--Schwarz inequality gives the bound. The merging
@@ -174,11 +174,12 @@ databases as the \(k\)-skyband~\cite[Section~4.6]{Papadias}.
 
 Permutations in which each entry has at most \(k\) smaller entries to its left are
 well understood. For length \(\ell\ge k\) there are \(k!\,(k+1)^{\ell-k}\) of
-them~\cite[Theorem~2.2]{GK}, and Chung, Claesson, Dukes and
-Graham~\cite{CCDG} determine their descent polynomials. Theorem~\ref{thm:one} is a
+them~\cite[Theorem~2]{GK}. After the values are complemented, Chung, Claesson, Dukes and
+Graham~\cite[Theorem~1]{CCDG} determine their descent polynomials. Theorem~\ref{thm:one} is a
 two-sided version for \(k=1\), in which rows and columns may hold several points
 or none. For fixed \(k\) the rationality proved in Section~\ref{sec:fixed} follows the
-insertion encoding of Albert, Linton and Ru\v{s}kuc~\cite{ALR}; see
+insertion encoding of Albert, Linton and Ru\v{s}kuc~\cite[Corollary~10 and
+Proposition~13]{ALR}; see
 also~\cite[Theorem~2]{BNPU}.
 
 \section{What a summary must distinguish}\label{sec:states}
@@ -705,7 +706,8 @@ in permutations}, \href{https://doi.org/10.37236/8605}{Electron. J. Combin.
 \bibitem{GNPV}
 D.~Gerbner, D.~T.~Nagy, B.~Patk\'os and M.~Vizer, \emph{Forbidden subposet
 problems in the grid}, \href{https://doi.org/10.1016/j.disc.2021.112720}{Discrete
-Math. \textbf{345} (2022), 112720}.
+Math. \textbf{345} (2022), 112720}. Theorem numbers refer to
+\href{https://arxiv.org/abs/2102.08297v2}{arXiv:2102.08297v2}.
 \bibitem{Klazar}
 M.~Klazar, \emph{The F\"uredi--Hajnal conjecture implies the Stanley--Wilf
 conjecture}, in: Formal Power Series and Algebraic Combinatorics,

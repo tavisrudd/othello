@@ -51,3 +51,15 @@ audit.org. Then follow [[file:../editorial/checklist.md][the paper checklist]] a
 
 Checklist record: charter proposed, community and spine recorded, placement recorded,
 calibration recorded, charter approved 2026-12-15. Review and export stages not started.
+
+* Open before release
+:PROPERTIES:
+:ID: org:01a27bae-5c78-73b1-9546-3515860a9285
+:ADDED: [2026-12-15 Tue 14:49]
+:END:
+1. Tavis reads the paper. The disclosure attests that the author checked the cited sources. Only Klazar (2000)
+   was read in full during the audits, the others in the parts listed in [[file:audit.org][audit.org]].
+2. MathSciNet, and Ozsvart (2016).
+3. Two likely homes for a fork bound uniform in k, unopened: the forbidden-subposet chapter of Extremal Finite
+   Set Theory, and the grid paper of Sudakov, Tomon and Wagner.
+4. No "to our knowledge" sentence until 2 and 3 are closed.
