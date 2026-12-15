@@ -1,0 +1,121 @@
+#+title: C1640 · Exactly two zeros near the centre of the −3 twist
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27a6b-2ca8-7558-b44e-9cd8f045ebd4
+:ADDED: [2026-12-15 Tue 08:56]
+:END:
+
+Use \(L(s)=L(s,\mathrm{Sym}^5(176\mathrm c2)\otimes\chi_{-3})\)
+in the arithmetic convention of [[file:minus3.org][the first certificate]].
+Under the same analytic inputs, counting multiplicities,
+\[
+ \boxed{\#\{L(s)=0:\ |s-3|<4.6\cdot10^{-7}\}
+   =\#\{L(s)=0:\ |s-3|\le10^{-3}\}=2.}
+\]
+There is no zero on either boundary. The possibilities are
+a central double zero, a simple pair on the critical line,
+or a simple real pair symmetric around 3. The computation
+does not distinguish these cases. In particular a sign +1
+and a very small value do not establish exact vanishing.
+
+* Second evaluation
+:PROPERTIES:
+:ID: org:01a27a6b-2ca8-7558-b44e-9cd75425ad7a
+:ADDED: [2026-12-15 Tue 08:56]
+:END:
+
+The [[file:jet.txt][ordinary derivative enclosures]] give, rounding outwards,
+\[
+ |L(3)|<6.572\cdot10^{-12},\qquad
+ |L'(3)|<5.72\cdot10^{-11},\qquad
+ 63.1293675530 < L''(3)<63.1293675541 .
+\]
+The displayed bounds use the symmetric smoothing. The
+asymmetric smoothing at \(9/8\) independently of that
+choice encloses zero at orders zero and one and gives
+\(63.1293675515<L''(3)<63.1293675555\).
+The two nonzero opposite-scale arms in the asymmetric
+central sum cancel within their intervals. Both choices
+share a coefficient traversal. The earlier value-only
+run used a shorter cutoff. All these enclosures include
+truncation and rounding.
+
+* Proof of isolation
+:PROPERTIES:
+:ID: org:01a27a6b-2ca8-7558-b44e-9cd60b1abda0
+:ADDED: [2026-12-15 Tue 08:56]
+:END:
+
+Write \(N=480895709184,\ Q=\sqrt N/(2\pi)^3\), and set
+\[
+ F(z)=G(z)L(3+z),\qquad
+ G(z)= Q^z\Gamma(1+z)\Gamma(2+z)\Gamma(3+z)/2 .
+\]
+This entire completion is even, is real on the real axis,
+and is bounded in fixed vertical strips, using the same
+automorphic strip and functional-equation inputs as
+[[file:../C1554/analytic-inputs.org][the seed]]. The multiplier is regular and nonzero on
+the disks under consideration, with \(G(0)=1\).
+Write \(F(z)=\sum b_{2j}z^{2j}\).
+For \(\Re z=1\) the absolute Euler product bound
+\(|L(3+z)|\le\zeta(3/2)^6<3^6\) follows from local
+root magnitudes at most \(p^{5/2}\), including the
+specified bad factors. Bounding gamma by its defining
+integral gives \(|G(z)|\le6Q<18000\). By evenness,
+the three-lines theorem and Cauchy's inequality,
+\[
+       |b_{2j}|\le 13122000
+\]
+for every j. One can take circles of radius approaching
+one from below, so no separate factor evaluation at a
+gamma pole is needed.
+
+The logarithmic derivative of G at zero equals
+\(\log Q+5/2-3\gamma\), of absolute value below 11,
+and its derivative there is positive and at most
+\(3\zeta(2)<5\). Thus \(|G''(0)|<126\).
+The product rule with the second certificate yields
+\[
+      31.56<b_2<31.57,\qquad
+      |F(z)-b_2z^2|
+      \le 6.572\cdot10^{-12}
+         +13122000\,|z|^4/(1-|z|^2).
+\]
+At \(r=4.6\cdot10^{-7}\) the right side is less than
+\(6.573\cdot10^{-12}\), while \(31.56r^2\) exceeds
+\(6.67\cdot10^{-12}\). At \(r=10^{-3}\) it is less
+than \(1.32\cdot10^{-5}\), below \(31.56r^2\).
+Rouché at both radii proves the count. Reality and evenness
+give the alternatives since any off-axis nonzero root
+would occur in a quartet. The constant sign would also
+distinguish a real pair (negative central value) from an
+imaginary pair (positive central value), by the opposite
+signs of F at the real and imaginary right-angle endpoints.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27a6b-2ca8-7558-b44e-9cd588643d0d
+:ADDED: [2026-12-15 Tue 08:56]
+:END:
+
+From the repository root run
+
+#+begin_src sh
+bash notes/C1640/derivatives.sh --check
+#+end_src
+
+Use =--write= to regenerate. [[file:jet.sha256][Hashes]] in order cover
+derivatives.sh, minus3.local, jet.txt and jet.cert of sizes
+866, 158, 1768 and 1544 bytes. Use the exact Ergodis binary,
+local verification and verification boundary in [[file:minus3.org][the first run]].
+This time use all 24,000,000 terms, the first three derivative
+orders, both smoothing parameters, mesh bits three and four
+threads. No random sampling of the coefficient series.
+The stock check reported identical replay, 210 mesh samples
+within bounds, 1,507,119 prime traces proved and three bad
+primes. This uses the native derivative algorithms, with
+functional-equation consistency through different smoothings,
+a separate earlier central sum and local checks. No second
+implementation of the full derivative enclosure was run.
