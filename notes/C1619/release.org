@@ -1,0 +1,27 @@
+#+title: paired-division-fields · review and release
+#+date: 2026-12-14
+
+* Referees
+:PROPERTIES:
+:ID: org:01a2779d-ce25-74d2-809a-42069b51e2c8
+:ADDED: [2026-12-14 Mon 19:52]
+:END:
+Two fresh independent Astra journal reads of d422eff38 (entire TeX, README and PDF placement, literary reader inspected all seven pages). Both independently identified the audience, pairwise isolation and projected parity as the proof spine and recommended minor revision. Both then saw [[file:brief.org][the charter]] and relevant comparison or decision, and found the plan sufficient. Neither independently checked external priority or the revised PDF. Model reviews only.
+
+Mathematical read. No major issue. Checked even-subset pairing, squared twists, simultaneous collisions, two-star argument including repeated index, lifting, nested cancellation, outside parity, small intersections, Kummer independence, all realizations, connected monodromy and count 4370 < 6399. M1 and M2 scope matter. I stated the exclusion of −1 and explained the coalescing opposite edges. The abstract and README restrict the quadratic choices to parity vectors. M3 replaced manual numbering and added a corollary label.
+
+Literary read. Structure 9, spine 9, clarity 8, elegance 9, precision 7, surprise 9, rhythm 8, economy 9. No major revision. I separated the common-field question from the comparison with the shared curve, qualified the README example with the colour pattern, motivated the collision labels and the cubic specialization. Kept the two stars, parity absorption and final count. Blind Sol comparison of d422eff38 (X) and final (Y) preferred Y for the scope and opening. TeX body and abstract prose estimate 2514 to 2568 after stripping commands and math. Proof text retained.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2779d-ce25-74d2-809a-4205ba12d0b3
+:ADDED: [2026-12-14 Mon 19:52]
+:END:
+ej and tt. Colouring showed that two equal ranks can hide incomparable fields. Every vector occurs already on two enlargements. Opposite-sign collisions at −1 explain the missing step in that boundary case. No extension to that locus or arithmetic specializations. Full joint integral classification remains open, with an explicit obstruction in §4. No unrelated discoveries. [[file:../C1573/tower-sources.org][Comparison]] and [[file:../C1573/audit.org][ledger]]. No blanket priority assertion.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a2779d-ce25-74d2-809a-4204f1967ad0
+:ADDED: [2026-12-14 Mon 19:52]
+:END:
+Source 3a2a869b80f9e277aaa1b5001c865dba60ff0e9d. PDF 1504467b022d904ebb6421fe1e6446e16bb8595842fa4877dbf928ae8c725298. Pinned make update and check passed. Inspected seven rendered pages, headers and breaks. Verified protected template and disclosure in both places, license, metadata, labels, citations, inputs and links. No computational dependency. Portfolio check passed. Plan and audit 12 source files and zero findings. Absent mirror and clean applicable summary patch.

@@ -48,3 +48,4 @@ Private proof and review here. After the charter and comparison, papers/paired-d
 :END:
 
 See [[file:brief.org][approved scope and checklist]]. Verify the parity projection, check the literature and prepare one arithmetic paper.
+[[file:release.org][Referee disposition and release checks]].
