@@ -1,0 +1,166 @@
+#+title: C1677 · Referee report on finite layers and the three companions
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a5982c2b978
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+I read tower.org, period-extension.org and geometry-extension.org
+through 7897e665e. I take the specific direct argument in assembly.org
+and the common-tail theorem of =odd-symmetric-nonvanishing= with its
+three seeds as inputs. I assess the extension of the argument, without
+assuming a rank-zero theorem over the new fields.
+
+A single quadratic twist of 176c2 and two imaginary quadratic
+extensions turn three analytic families into three vanishing
+29-adic Selmer directions over every finite real layer k. The result
+identifies the full integral finite-condition lattice over the
+biquadratic enlargement with the one over k by restriction.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a582a42ec24
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+The two applications share the character of 3. This overlap avoids
+a separate construction on each of the other twists. The useful
+strength is the statement for every finite layer, including layers
+of degree divisible by 29. The method leaves the new untwisted
+directions on k open. It gives neither a bound on their ranks nor
+control of torsion at infinite level. The order two at the bottom
+uses the separate direct result.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a57f6173d6e
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+1. For M of square class −11 the two factors have labels 3 and −33.
+   For M of square class −33 they have labels 3 and −11. All characters
+   of k occur in both products. The whole abelian enlargement is
+   unramified at 29, so its intersection with the elliptic division
+   field is trivial by abelianization and total ramification of the
+   determinant field. The same full image survives the twist since
+   the enlargement contains the twisting field. For each cyclic
+   step one can therefore choose a nonidentity coset with trivial
+   residual elliptic action. The trace witness is nonzero in
+   characteristic zero, enough even for an order-29 self-twist.
+   The unitary Euler factor argument only needs the good-place
+   identity and regular nonvanishing of the omitted factors.
+
+2. The splitting character on the imaginary quadratic field respects
+   the unit ambiguity at −1, including at the ramified dyadic place
+   for −33. Extension across the finite class quotient is harmless.
+   Pullback gives one infinity exponent per embedding. The first
+   descent uses d real indices each bounded above by nine with sum
+   at least 9d. The split concentration test has independent coroots
+   within each block. Primitive tame types at all places over t
+   suffice for the simultaneous odd test because transport preserves
+   generators. The finite fibre argument itself needs only one such
+   place. The residual scalar u there has order seven on the twisted
+   Tate module, with residue norm congruent to u squared. Thus neither
+   1 nor the norm occurs and the tame prescription survives.
+
+3. The inert case is M of square class −11. The further nonsquare
+   factor 3 gives the split case. At inert 29 the self-dual lattice
+   and the unramified splitting ring suffice for reductivity by
+   descent. The base completion is unramified, so the same crystalline
+   intervals apply. The local restriction test on de Rham coefficients
+   for the polarized adjoint descends by multiplication by two.
+   The scalar part may stay in that adjoint. There is no appeal to
+   a field-independent scalar estimate.
+
+4. The distinguished real place alone contributes to the dimension
+   on the proper varieties. The compact signatures agree pairwise
+   in the determinant comparison. Their ratios are all one regardless
+   of the number of compact factors. A degree-one raising place away
+   from ramification forces complete splitting in k. The reflex closure
+   is F and exactly one of the d places is modified. I checked the
+   relevant hypotheses in the cached extractions of Hamann–Lee v6
+   1.8, 1.15–16 and LTXZZ v3 3.3.3–4, 5.2.5(1), 5.2.8, with the
+   PDF hashes in geometry-extension.org. In particular 5.2.8 covers
+   every remaining place over the moving rational prime.
+
+5. A rational nonzero class can be scaled to integral primitive
+   reduction. Residual invariants vanish, and divisibility at every
+   depth would force zero in all finite quotients. Projection to a
+   surviving sign uses only two as denominator. At each fixed bad
+   place away from 29 the potential good or split Tate test kills
+   invariants, hence also dual invariants by self-duality. Local
+   Euler characteristic kills rational H¹. A single power of 29
+   thus kills the integral localizations of this class before depth
+   varies. The law gives valuation a′+h₀+eb after multiplication,
+   strictly below en for large n. The local pairing then survives.
+
+6. The finite character argument divides by the layer degree only
+   over a characteristic-zero coefficient field. For the integral
+   conclusion the relevant quotient has order four. The three
+   rational eigenspaces vanish, and residual invariants over the top
+   field vanish, so integral H¹ injects into rational H¹ there.
+   Inflation–restriction descends the invariant lattice. Restriction
+   and corestriction on inertia and crystalline coefficients give the
+   local converse for the rational conditions defining that lattice.
+   This also explains why no descent of a residual character
+   decomposition through a 29-extension is required.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a565e9de3a3
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+The separation between the period, the geometric extension and the
+contradiction works well. The place where the reader must supply the
+most detail is uniformity in depth within one fixed field. The sign
+and the affine prescription are sufficiently specified by dual.org.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a5523b06668
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+I found no blocking gap relative to the granted inputs. I recommend
+making one quantifier explicit in the support argument. Freeze the
+rational primes under the fixed defects, including ramification,
+levels, 2, 3, 11, t and the exceptional transfers, with all their
+prolongations. Handle 29 separately. At any other prime distinct
+from the moving p, repeat the unramified PEL cover argument of
+geometry-extension.org locally at that prime. Hyperspecial level
+there survives raising. Rational smooth proper purity passes through
+the generic trace projector, and torsion-freeness transfers inertia
+triviality to the lattice. The weight −1 excludes invariants after
+the inertia twist. At p use 5.2.8 for the siblings and kill the one
+moving entry in the adjoint argument. This gives one support for
+Allen and one clearing exponent for the chosen class. Spreading
+out each raised variety separately would leave the needed bound
+unproved. The local argument already available avoids this problem.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a5453a72638
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+- In period-extension.org choose the set of Green places to equal
+  the d places above t. The word “contain” could suggest imposing
+  the same prescription at unrelated primes.
+- In tower.org distinguish the normalized central point 1/2 from
+  motivic 3 once at the product formula. Use the superscript prime
+  on the elliptic module in the affine prescription throughout.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27c21-82bd-719a-86d5-8a53d57ec938
+:ADDED: [2026-12-15 Tue 16:55]
+:END:
+
+Accept the finite-layer extension subject to minor clarification of
+support and notation. The field-dependent costs are paid before
+choosing depth, and the only integral descent in the conclusion
+has index four. I see no reason to exclude the inert case or degrees
+divisible by 29. This recommendation concerns the extension alone.
