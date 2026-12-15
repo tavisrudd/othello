@@ -1,0 +1,151 @@
+\section{Which square roots survive?}
+
+Identify a product of collision forms modulo squares with its binary
+exponent vector. This is injective by the valuation at each hyperplane.
+The corresponding quadratic character on \(U\) records precisely those
+exponents on the meridians. Conversely these characters exhaust the
+binary characters of \(\pi_1(U)\) by normal generation. Thus a product
+gives a square root in \(F_R\) exactly when its exponent vector
+annihilates the relations among the first-layer meridian images on
+\(R\). In particular an exponent involving a mark outside \(R\)
+must vanish.
+
+\subsection{Relations on one set}
+
+\begin{lemma}\label{lem:potentials}
+On the forms of \(R\) the space of relations consists of the
+values of \eqref{eq:labels}, with variables indexed by the marks
+and colours of \(R\), subject to
+\[
+ \sum_c |R_c|\nu_c=0\quad\text{in }\F_2.
+\]
+\end{lemma}
+
+\begin{proof}
+Work first on the \(2d\) points before quotienting. Write an edge
+as the binary column \(e_p+e_q\). Its square tensor is the symmetric
+matrix \((e_p+e_q)(e_p+e_q)^t\). A sum of these matrices has row
+sums zero and its off-diagonal entries record the edge coefficients.
+For a simultaneous collision put the same coefficient on both edges.
+
+A matrix of this type gives zero on \(V\) precisely when its bilinear
+form vanishes on the even subspace times itself. Indeed the even
+subspace maps onto \(V\) and the dot product there is nondegenerate
+after quotienting. A symmetric form vanishing on this hyperplane
+times itself has matrix
+\[
+ u\mathbf1^t+\mathbf1u^t+z\mathbf1\mathbf1^t .
+\]
+To see this, use the coordinate sum as the last dual basis vector.
+Only the last row and column can remain. Since \(2d\) is even,
+zero row sums are equivalent to \(\sum_p u_p=0\). Conversely the
+off-diagonal entries then determine the required diagonal by the
+row sums.
+
+Equality of the two coefficients on a simultaneous collision says
+\(u_{i+}+u_{i-}=u_{j+}+u_{j-}\) for marks of the same colour.
+Writing this common value as \(\nu_c\) yields \eqref{eq:labels},
+and the row condition becomes the stated equation.
+\end{proof}
+
+\subsection{Projection onto the shared marks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fields}]
+Proposition~\ref{prop:pair} gives the tower assertions.
+The common field is elementary abelian, so its quadratic characters
+determine it. Such a character is supported on the forms of \(D\).
+Its extension by zero must annihilate the relations on every \(R\).
+Equivalently it annihilates their projections onto the forms of \(D\).
+For \(h=0\) there are no forms. For \(h=1\) the variable \(z\)
+alone ranges over the one coordinate, leaving no character.
+
+Suppose \(h\ge2\). On \(D\) the parameters \(w_i,z\) in
+\eqref{eq:labels} are unrestricted. An assignment of the \(\nu_c\)
+for \(c\in I\) extends to \(R\) precisely when \(f_R\cdot\nu=0\).
+In fact an outside colour occurring oddly can absorb either parity,
+and otherwise no outside colour changes the equation.
+
+With all parameters free, the labels on \(D\) span a space of
+dimension \(h+t\). The label sums for the products \(b_c\) give
+the \(t\) variables \(\nu_c\). A within-mark label now recovers
+\(z\), and like-sign labels recover all differences \(w_i+w_j\).
+The common shift of all \(w_i\) is invisible. This proves the
+dimension and hence the formula for \([B_D:K]\).
+
+For a product to annihilate the projected relations from \(R\),
+its label sum must be a multiple of \(f_R\cdot\nu\). The permissible
+coefficient vectors for a common character therefore form
+\[
+ \bigcap_{R\in\supp}\langle f_R\rangle=\langle f\rangle .
+\]
+The product of the indicated \(b_c\)'s supplies this label, and
+products with zero label give exactly the characters of \(B_D\).
+This proves the formula for \(C\). Applying the same relation
+calculation to \(D\) itself proves the formula for \(F_D\).
+
+The \(b_c\) give independent square classes over \(B_D\) by the
+independence of their labels and elementary Kummer theory. In
+particular distinct nonzero vectors give distinct fields.
+To realize a prescribed vector \(v\), enlarge \(D\) twice using
+disjoint sets of new marks. For each enlargement add one mark
+of every colour where \(v\) differs from \(f_D\). If there are
+no differences, add two marks of one colour in \(I\) instead.
+This keeps the intersection fixed and gives \(f_R=v\) twice.
+\end{proof}
+
+\section{Pairwise and joint images}
+
+The same calculation has different consequences for rational
+monodromy and integral monodromy. At the rational level there are
+no further constraints.
+
+\begin{corollary}
+The connected geometric monodromy on rational homology is the full
+product of the symplectic groups for the distinct sets in \(\supp\).
+Each \(J_R\) has geometric endomorphism ring \(\Z\), and there are
+no nonzero geometric homomorphisms between different factors.
+\end{corollary}
+
+\begin{proof}
+Any rational polynomial relation on the integral monodromy also
+holds on its two-adic closure by continuity. An open subgroup of a
+symplectic group over \(\Q_2\) is Zariski dense, since a regular
+function vanishing in an analytic neighbourhood vanishes identically
+on the connected group. Proposition~\ref{prop:pair} therefore gives
+surjectivity onto every pair, also for the identity component since
+the targets are connected.
+
+Induct on the number of factors in the Lie algebra. By induction
+projection off the last factor is onto. Its kernel is an ideal in
+the last simple Lie algebra. If zero, the last factor is a quotient
+of the earlier product. The images of the summands are commuting
+ideals, so exactly one maps onto it. This contradicts the full
+pair projection. Thus the kernel is the full last factor.
+
+A geometric homomorphism spreads out over a finite cover of a
+nonempty open subset and hence intertwines the connected monodromy
+actions. The standard representations of different factors have
+no cross intertwiners and each has scalar centralizer. The action
+on integral homology is faithful for homomorphisms of complex
+abelian varieties, and a rational scalar preserving that lattice
+is integral.
+\end{proof}
+
+Integral independence at level four can fail for the whole family.
+Take eight marks of one colour and all subsets of size at least two.
+There are \(M=8+3\binom82=92\) meridians, one per hyperplane.
+Modulo eight their images generate the joint image, since this is
+a finite two-group and every maximal subgroup is normal.
+Expanding \(1+2A\) modulo eight shows that squares and commutators
+are central of order dividing two. Collecting generators in a fixed
+order thus bounds the binary logarithm of the image size by
+\[
+ 2M+\binom M2=4370 .
+\]
+Yet the level-four product alone would contribute
+\[
+ \sum_{d=2}^8\binom8d(d-1)(2d-1)=6399
+\]
+in this logarithm, by the dimension of the symmetric tensors on
+\(2d-2\) coordinates. Thus the pairwise isolation used to compute
+the common field cannot in general isolate all factors at once.

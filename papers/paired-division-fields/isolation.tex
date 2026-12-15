@@ -1,0 +1,139 @@
+\section{Isolating a factor at level four}
+
+Let \(U\) be the complement in \(\C^n\) of the collision hyperplanes
+for all marks. The curves and their Jacobians form smooth proper
+families over \(U\), using the two points over infinity to complete
+each monic equation. Fix a base point. Write \(H_R\) for the integral
+first homology of the corresponding curve tensored with \(\Z_2\), with
+its intersection pairing. Put
+\[
+ \Gamma_R(2^j)=\ker\bigl(\Sp(H_R)\longrightarrow
+                       \Sp(H_R/2^j H_R)\bigr).
+\]
+The closed image of \(\pi_1(U)\) on \(H_R\) identifies with
+\(\Gal(L_R/K)\), and likewise for joint images and composita.
+Indeed the \(2^m\)-torsion in the analytic Jacobian is the period
+lattice divided by \(2^m\), modulo the lattice. Trivializing the
+torsion by choosing a basis gives a finite étale cover. A connected
+component has function field the splitting field of the torsion,
+and finite covering comparison identifies its group with the finite
+monodromy image. Pass to the inverse limit. Compare the argument
+in \cite[Proposition~2.2]{Ytop} for the generic odd-degree curve.
+
+\subsection{What a collision contributes}
+
+For \(d=|R|\), identify \(H_R/2H_R\) with
+\[
+ V=\{x\in\F_2^{2d}:\ \textstyle\sum_p x_p=0\}/\langle\mathbf1\rangle,
+\]
+with the dot product. A joining arc between two branch points lifts
+to a cycle whose reduction is the pair of endpoints. Indeed, the
+return on the second sheet doubles the Abel integral along the arc,
+so its half-period gives the difference of the two ramification
+points in \(J_R[2]\). These differences add along paths. The pairing
+of two lifts modulo two counts shared endpoints, since interior
+crossings lift twice and a shared endpoint gives one intersection
+in the square-root coordinate. The dot product on the even subspace
+has radical \(\langle\mathbf1\rangle\) and rank \(2d-2\), the full
+homology dimension. This proves the identification. All endpoints
+are labelled, so the action modulo two is trivial.
+
+At a simple collision the local equation after removing a unit
+and translating the midpoint is \(y^2=z^2-t^2\), where \(t\)
+is a transverse parameter. In the two coordinates \(z+y,z-y\)
+the smoothing parameter is \(t^2\). One circuit gives two twists
+about the lifted arc. Each twist adds one core per signed crossing
+as in \cite[\S3]{BM}. The action of the meridian is therefore
+\(1\pm2N_v\), where \(N_v(x)=\langle x,v\rangle v\) and \(v\)
+is the transported cycle. At a simultaneous collision there are
+two disjoint such annuli and the actions multiply. A collision
+involving a missing mark acts trivially on that factor because
+its curve is smooth across a general point of the hyperplane.
+
+In the layer from two to four, send \(1+2A\) to \(A\bmod2\).
+Identify tensors with endomorphisms by
+\(v\otimes w:x\mapsto\langle x,w\rangle v\).
+Then a meridian contributes \(v\otimes v\) for each colliding pair,
+added when two pairs collide. The pair now means its class in \(V\).
+Thus within-mark edges and all edges joining opposite signs occur
+individually. Two edges joining like signs occur together precisely
+for two marks of the same colour. Meridians normally generate
+\(\pi_1(U)\) since a bounding disc in \(\C^n\) can be made transverse
+to the hyperplanes and disjoint from their pairwise intersections.
+So the displayed tensors span the image in this additive layer.
+
+\subsection{An exclusive mark}
+
+Yelton obtains congruence subgroups from powers of transvections
+using the pairings of a basis \cite[Proposition~3.1 and
+Remark~3.4]{Ybound}. Here we need words that also vanish on a second
+curve. A basis with every pairing odd would suffice for the first
+calculation, but two like-sign edges may be inseparable in a
+meridian. We use two stars and one extra bracket.
+
+\begin{lemma}\label{lem:star}
+Fix \(r\in R\). Squares of individual meridians involving \(r\)
+and commutators of individual meridians with at least one involving
+\(r\) generate \(\Gamma_R(4)\) topologically. Here individual means
+that the meridian has a single colliding pair on \(R\).
+\end{lemma}
+
+\begin{proof}
+Use the edges
+\[
+ p=(r^+,r^-),\qquad A_i=(r^+,i^-),\qquad
+ B_i=(r^-,i^+)\quad(i\in R\setminus\{r\}).
+\]
+They form a tree. Its paths give every pair by binary addition,
+so these vectors span \(V\). Each edge occurs individually.
+
+In the layer from four to eight, a square gives \(v\otimes v\)
+because \(N_v^2=0\). Expanding a commutator gives
+\(\langle v,w\rangle v\odot w\), where
+\(v\odot w=v\otimes w+w\otimes v\). This supplies the mixed
+tensors within each star, including those with \(p\). For the
+remaining tensors use the individual edge
+\[
+ C_{ij}=(i^-,j^+)=A_i+B_j+p.
+\]
+When \(i=j\) this is a within-mark edge. It pairs to one with
+\(A_i\), so the commutator supplies
+\(A_i\odot B_j+A_i\odot p\). The second term is already available.
+
+Thus the words give every symmetric tensor on a basis. These exhaust
+the possible leading terms, since the symplectic equation makes
+the first nonzero coefficient skew adjoint, hence symmetric in
+these binary tensor coordinates. For \(j\ge2\),
+\[
+ (1+2^j A)^2\equiv1+2^{j+1}A\pmod{2^{j+2}} .
+\]
+Consequently the same directions occur at every deeper level.
+Successive correction and closure prove the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:pair}
+For distinct \(R,S\) the joint image contains
+\(\Gamma_R(4)\times\Gamma_S(4)\). For each \(R\), the largest
+elementary abelian subextension of \(L_R/K\) is \(F_R\).
+\end{proposition}
+
+\begin{proof}
+If \(r\in R\setminus S\), every word in Lemma~\ref{lem:star}
+is trivial on \(S\). This isolates the first factor. If \(S\setminus R\)
+is nonempty, interchange the roles. Otherwise \(S\subsetneq R\).
+Apply the lemma to \(S\) using any of its marks. Each square or
+commutator used there has \(R\)-coordinate in \(\Gamma_R(4)\),
+because the first layer on \(R\) is elementary abelian.
+Cancel that coordinate using the isolated subgroup. This gives
+the other factor also in the nested case.
+
+Every elementary abelian quotient kills the squares and commutators
+of the lemma, while reduction modulo four gives just such a quotient.
+This proves maximality.
+\end{proof}
+
+In particular a common element of two towers is fixed by the
+level-four subgroup of each factor. Comparing each set with
+one other set proves \(C=\bigcap_{R\in\supp} F_R\).
+Also \(C\cap L_D\) is elementary over \(K\) when \(h\ge2\),
+so it lies in \(F_D\).

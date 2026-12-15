@@ -1,0 +1,170 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points},
+ pdfauthor={Tavis Rudd},pdflang={en}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Q}{\mathbf Q}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Gal}{Gal}
+\newcommand{\supp}{\mathcal R}
+\title{Intersections of Division Towers for\\Hyperelliptic Jacobians with Paired Branch Points}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider hyperelliptic curves whose branch points come in pairs with fixed ratios and independently varying scales. Over the complex function field of the scales, we determine the intersection of the full two-power division fields of the Jacobians attached to any two or more distinct sets of pairs. The intersection is already attained at four-torsion. For fixed common pairs it is a fixed elementary extension or one quadratic step above it. The parity of the ratio multiplicities selects the extension, and every quadratic choice occurs with enough additional pairs. The common field and the four-division field of the shared pairs can have the same degree with neither containing the other.
+\end{abstract}
+
+\section{The common field}
+
+Two hyperelliptic curves share some branch points. Those points
+define a third curve. How much of its torsion can one recover
+from the torsion of either of the original Jacobians?
+
+Even for two curves of genus two the answer can depend on which
+square root one asks for. In the example below the common part of
+their two-power towers has degree eight. The four shared points
+define a curve of genus one whose four-division field also has
+degree eight. The two fields meet in degree four. The missing
+square root on either side stays missing at every higher level.
+
+\subsection{Paired points}
+
+Let \(K=\C(a_1,\ldots,a_n)\) with the \(a_i\) algebraically independent.
+Choose complex constants \(\lambda_c\ne0,1,-1\) indexed by a set
+of colours, with distinct constants even up to inversion. Assign a
+colour \(c(i)\) to each mark \(i\) and write
+\[
+ x_{i+}=a_i,\qquad x_{i-}=\lambda_{c(i)}a_i .
+\]
+Thus colour records a ratio. Interchanging the names of the two
+points allows one to use either orientation of a ratio.
+For each set \(R\) of at least two marks, let \(J_R\) be the Jacobian
+of the smooth projective curve
+\[
+ Y_R:\quad y^2=\prod_{i\in R}(x-x_{i+})(x-x_{i-}).
+\]
+Its genus is \(|R|-1\). In a fixed algebraic closure of \(K\) put
+\[
+ F_R=K(J_R[4]),\qquad L_R=\bigcup_{m\ge2} K(J_R[2^m]).
+\]
+Take a family \(\supp\) of at least two distinct such sets and put
+\[
+ D=\bigcap_{R\in\supp}R,\qquad h=|D|,\qquad
+ C=\bigcap_{R\in\supp}L_R.
+\]
+
+\subsection{Reading the answer from the colours}
+
+For \(h\ge2\) let \(I\) be the colours present in \(D\), \(t=|I|\).
+Write \(R_c\) for the marks of colour \(c\) in \(R\).
+For \(R\supseteq D\) form a vector \(f_R\in\F_2^I\) by the rule
+\[
+ f_R=
+ \begin{cases}
+  0 &\text{if some colour outside \(I\) occurs oddly in \(R\)},\\
+  (|R_c|\bmod 2)_{c\in I}&\text{otherwise}.
+ \end{cases}
+\]
+Let \(f\) be the common vector if all \(f_R\) for \(R\in\supp\)
+agree, and zero otherwise.
+
+Here are explicit fields for this rule. On the \(2h\) points of \(D\)
+take the differences \(x_p-x_q\) of distinct points, counting
+proportional forms only once. These are the \emph{collision forms}.
+Their number is
+\[
+ M=h+4\binom h2-\sum_{c\in I}\binom{|D_c|}2 .
+\]
+Indeed, the two differences between like signs for distinct marks
+of one colour are proportional. All other coincidences are excluded
+by the conditions on the ratios.
+
+Label a form joining \(p\) and \(q\) by the linear function
+\[
+ u_p+u_q+z,\qquad u_{i+}=w_i,\qquad u_{i-}=w_i+\nu_{c(i)}
+ \label{eq:labels}\tag{1}
+\]
+in independent binary variables \(z,w_i,\nu_c\).
+Proportional forms receive the same label. Define \(B_D\) by adjoining
+to \(K\) the square roots of all products of distinct collision forms
+whose labels sum identically to zero. For each \(c\in I\), choose a
+mark \(i\in D_c\) and any \(j\in D\) different from \(i\), and set
+\[
+ b_c=(a_i-a_j)(\lambda_c a_i-a_j),\qquad
+ B_D(v)=B_D\left(\sqrt{\prod_{c\in I} b_c^{v_c}}\right)
+ \quad(v\in\F_2^I).
+\]
+The label of this product under the radical is \(\sum_c v_c\nu_c\).
+Thus the field is independent of the choices, including the constant
+multiples used for the forms.
+
+\begin{theorem}\label{thm:fields}
+For any such family,
+\[
+ C=\bigcap_{R\in\supp} F_R .
+\]
+If \(h<2\) then \(C=K\). Otherwise
+\[
+ C=B_D(f),\qquad F_D=B_D(f_D),\qquad [B_D:K]=2^{M-h-t}.
+\]
+The fields \(B_D(v)\) for \(v\ne0\) are distinct quadratic extensions
+of \(B_D\). All of them, as well as \(B_D\) itself, occur as \(C\)
+when sufficiently many further marks of the given colours are available.
+Moreover \(C\cap L_D=C\cap F_D\) for \(h\ge2\).
+\end{theorem}
+
+The first equality also determines every intersection with possibly
+different finite levels \(2^{m_R}\), \(m_R\ge2\), by inclusion.
+
+\paragraph{Two ratios.}
+Let \(D\) consist of one red mark and one blue mark. Add a different
+red mark to each of two copies of \(D\). In red, blue order the two
+enlargements give \(f=(0,1)\), whereas \(f_D=(1,1)\).
+There are six forms and \(B_D\) has degree four. The two extra square
+roots are those of \(b_{\rm blue}\) and \(b_{\rm red}b_{\rm blue}\).
+This gives the two degree-eight fields of the opening example.
+
+\paragraph{One ratio.}
+Here \(h\ge2\) gives \(M=h+3\binom h2\). The common field has
+binary rank \(3\binom h2\) if all the sets have odd size, and one
+less otherwise. For two sets of size five sharing four marks,
+\(C\) is quadratic over \(F_D\). For two sets of size four sharing
+three marks, \(F_D\) is quadratic over \(C\).
+With \(\lambda=\zeta\) a primitive cube root of unity and
+\(a_i=\zeta A_i\), the paired factors are \(x^2+A_i x+A_i^2\).
+
+\subsection{What must be shown}
+
+Yelton gives radicals for the four-division field of a generic
+hyperelliptic Jacobian \cite[Theorem~2.4]{Yrad}. The issue here is
+whether simultaneous specialization to paired points leaves common
+information at arbitrarily deep levels. Garnek's intersection theorem
+for products over \(\Q\) uses maximal individual images and primes
+separating the discriminants \cite[Theorems~1.2 and~1.6]{G}.
+Here all branch points are rational over \(K\), and collisions of
+shared marks occur in several factors at once.
+
+We first isolate an entire level-four subgroup in one factor of
+each pair. An exclusive mark supplies enough commutators even when
+most of the collisions are shared. This reduces the infinite towers
+to one binary calculation. Equation~\eqref{eq:labels} describes the
+relations in that calculation. Projecting the relations onto the
+shared marks explains why a colour absent from \(D\) can change
+the answer.
+
+\input{isolation}
+\input{relations}
+\input{disclosure}
+\input{references}
+\end{document}
