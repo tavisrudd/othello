@@ -1,0 +1,285 @@
+#+title: C1602 targeted primary-source comparison for the static theorem
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a7e3759479
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+Full-text read count is 0 of 8 sources. I consulted specified sections of
+eight primary sources, marked =partial= below. This bounded pass verifies
+mathematical attribution and bibliographic anchors for packet 01's static
+result. It supplies no novelty, priority, or forward-citation verdict.
+
+The closest overlap is Ehara–Haruna's spectral-residue argument and
+alternating-residue Dicke construction, together with the subset-sum
+moment and physical-completion framework of Zhang et al. and He et al.
+For the other half of the static equivalence, Rudd's encoded flags are
+the direct construction precedent. The distinction to state precisely is
+the realization, at the given action scale, of *every* compatible parity
+pair by a code of full error-detecting distance, even when occupied charges
+are adjacent. The packet then optimizes a specific quantity for a
+constant generator, the worst fixed-input time-mean leakage. The published
+Reed–Muller example of Liu–Zhou already supplies a family attaining the
+packet's fixed-distance constant at distance three along a subsequence
+by a direct calculation below.
+
+* Spectral residues, moment matching and completion
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a6c6354a7c
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+** Koki Ehara and Junichi Haruna
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a58e07ed87
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Structure theorem and angle bound for transversal gates of
+quantum codes/, [[https://arxiv.org/abs/2612.16341v1][arXiv:2612.16341v1]] (2026). Cached 19-page v1 PDF plus extracted
+text, key =arXiv:2612.16341=, SHA-256
+=9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af=.
+Read Theorem 3 and its main-text setup in (11)–(15), the supplemental proof
+§II.D at (S29)–(S35), and supplement §III.B including Lemma S7 and
+(S44)–(S63).
+
+Theorem 3 is about a product of diagonal unitaries preserving the code.
+The local angle widths are shortest arcs on the unit circle, and
+the relevant distance is the smallest support size of an undetectable
+diagonal operator. Equations (S31)–(S35) give disjoint occupied residues
+differing by the endpoint logical phase, an interpolation support bound
+of diagonal distance plus one, and minimal gaps in the ordered support.
+Their proof explicitly connects the interpolation step to the moment
+conditions used by He et al. At a logical half-turn the angle bound
+specializes to the condition familiar from packet 01. In the packet,
+the actual static per-site spectral widths can exceed the widths of
+the endpoint arcs. The sum of the arc widths in radians is at most the
+sum of the actual local spectral widths, which equals the spectral width
+of the static sum since the terms act on separate sites. Full distance
+is at most the diagonal distance in the local eigenbasis. Thus their
+bound implies \(L\ge\pi d/2\) in the packet's model. The packet can
+derive the actual lifted support for its own fixed generator directly
+using the spectral theorem.
+
+The supplemental construction is particularly close and should be named
+explicitly. It uses Dicke states at alternating residues \(0,M\pmod N\)
+and the very same signed barycentric interpolation weights on its selected
+nodes. Lemma S7(c) establishes polynomial dependence of a local diagonal
+Dicke matrix element on the charge, and (S56)–(S58) give diagonal
+detection. For full detection the construction proves that distinct
+occupied weights cannot be linked by a low-weight error when
+\(\min(M,N-M)\ge\ell\), where \(\ell\) is the target distance. It proves
+exact diagonal distance, and exact full distance under that spacing
+hypothesis. At a logical half-turn the selected spacing condition is
+implemented by choosing the physical denominator large enough. The
+packet's encoded labels give full detection for arbitrary compatible
+laws, including closely spaced weights at a physical angle of \(\pi\)
+per data bit. This comparison is about the hypotheses of the two
+explicit constructions.
+
+** Xi He, Chao Zhang, Shilin Huang and Bei Zeng
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a46080cac9
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Finite Classification of Transversal Diagonal Gates Beyond
+Stabilizer Codes/, [[https://arxiv.org/abs/2610.29955v1][arXiv:2610.29955v1]] (2026). Cached 34-page v1 PDF and extracted
+text, key =arXiv:2610.29955=, SHA-256
+=ab1198b8c555b30a2b56c65fd8a17e49279913f071fa4d5eb07223bcec5c7b57=.
+Read §II.C through (25), especially (22)–(24), and the beginning of §III
+for its fixed-basis scope.
+
+For a fixed qubit register and finite-order diagonal product gate, the
+two support sectors are modular subset-sum solution sets. Matching every
+binary product moment of degree below target distance is equivalent to
+the diagonal Pauli detection test in their rank-two formulation. The
+probability moment test is a linear program. The complex amplitudes
+must also satisfy the remaining Knill–Laflamme equations on that
+register. In the packet, weight exchangeability turns agreement of
+one-dimensional charge moments into agreement of every relevant binary
+product moment. Appending idle encoded labels completes the remaining
+conditions in an enlarged register. Also, the packet's LP minimizes
+added mass to repair moments of two adjacent atoms. That objective is
+different from the finite code search's moment-feasibility test.
+
+** Chao Zhang, Zipeng Wu, Shilin Huang and Bei Zeng
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a3eda72a56
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Transversal Gates in Nonadditive Quantum Codes/,
+[[https://arxiv.org/abs/2504.20847v1][arXiv:2504.20847v1]] (2025). Cached v1 PDF and extracted text, key
+=arXiv:2504.20847=, SHA-256
+=25b1d9b1ec7260531f69544007e30c6ee8b850318073ba654db43bc47946f1d0=.
+Read §§6 and 6.1 through the diagonal KL filter and explanation of
+the non-diagonal completion stage.
+
+This is the SS-LP method attributed by He et al. in their §II.C. Its
+distance-three search first imposes modular support congruences, then
+matches first and second diagonal Pauli moments by LP, and handles
+the off-diagonal Pauli constraints through a separate search. Cite
+alongside He et al. when describing the origins of that moment method.
+
+** Ramis Movassagh and Yingkai Ouyang
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a268a408fe
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Constructing quantum codes from any classical code and their
+embedding in ground space of local Hamiltonians/, /Quantum/ *8*, 1541
+(2024), [[https://doi.org/10.22331/q-2024-11-27-1541][doi:10.22331/q-2024-11-27-1541]]. Cached version of record and
+extracted text, key =10.22331/q-2024-11-27-1541=, SHA-256
+=a813177cfccd98c0ac4a2ca49f9630b9dd4124cbabbe4d5e3e8353e5cdddb084=.
+Read §3, especially (9)–(13), Lemmas 1–2 and Algorithm 1.
+
+Its method starts from classical words separated by the target
+distance, so errors of smaller support cannot connect them. It obtains
+logical probability weights from the positive and negative pieces of
+a real null vector of diagonal expectation constraints, with the
+constant row enforcing equal normalization. This gives context for
+Ehara–Haruna's own attribution at the end of supplement §III.B. In
+packet 01, the comparable suppression of off-diagonal errors is
+implemented by encoded orthogonal labels, without a spacing assumption
+on the data strings.
+
+** Tavis Rudd
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a1b0dc558a
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Sharp Product Bounds under Limited Independence and a
+Distance-Five Threshold for Quantum Codes/ (2026), release
+[[https://github.com/tavisrudd/limited-independence-leakage/tree/v0.1.1][v0.1.1]] at commit =e25fc646968a82bbfb0a97d3359c93755097d732=.
+Cached its tracked PDF from the local public mirror at that commit,
+key =rudd-limited-independence-leakage-v0.1.1=, SHA-256
+=06335b1f63416f57fc5895b55a2a177346d71556a06b45fc65f0cc0d19ba8087=.
+Read §3, Lemma 3.1 and (8) with proof.
+
+The encoded-flags lemma starts from two laws of \(k\)-wise independent
+fair signs. To every sector and string it attaches an orthogonal
+encoded label, using \(N+1\) copies of a two-dimensional auxiliary
+\(k\)-uniform subspace. It obtains a \(k\)-uniform encoded span and
+reproduces expectations of all diagonal data products. Packet 01 uses
+the same label mechanism, with equal possibly nonuniform marginals
+sufficient for detection. It packs the labels into one high-rate
+distance-\(d\) auxiliary stabilizer code and gives a uniform linear
+overhead. Cite the specific lemma when introducing the construction.
+
+* Continuous covariance and polynomial comparison
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-59a04aa059a8
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+** Zi-Wen Liu and Sisi Zhou
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-599ff6170d53
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Approximate symmetries and quantum error correction/,
+ /npj Quantum Information/ *9*, 119 (2023),
+[[https://doi.org/10.1038/s41534-023-00788-4][doi:10.1038/s41534-023-00788-4]].
+Cached [[https://arxiv.org/abs/2111.06355v4][arXiv:2111.06355v4]] PDF and extracted text, key =arXiv:2111.06355=,
+SHA-256 =b035939c69cfa0d874191f7465487f6339b74a154f112e7be8e5e8b274280d6b=.
+Read the v4 passage headed “Concrete code examples,” pp. 8–9, in
+particular (28)–(29). The journal landing page supplies journal metadata.
+The arXiv text supplies the mathematical locators.
+
+Their \([[n=2^t-1,1,3]]\), \(t\ge3\), Reed–Muller example has exact
+single-erasure correction and exhibits global covariance violation
+\(\delta_{\rm global}\sim2/\sqrt n\) for their symmetry and metric.
+The comparably scoped citation is to the named examples passage.
+
+Auditor's inference from (28)–(29). There are \(n+1\) equiprobable
+strings in each logical word. The logical zero charge law has a single
+rare atom at weight 0 and its dominant atom at weight \((n+1)/2\).
+Complementing strings gives the other law, with a rare atom at weight
+\(n\) and its dominant atom at \((n-1)/2\). Thus the two parity laws have
+masses \(1/(n+1)\) and \(n/(n+1)\). The static generator \(\pi\hat w\)
+at unit time gives logical \(Z\) with action \(\pi n/2\). Direct
+integration gives mean leakage \(2n/(n+1)^2\) for either input sector
+and hence action times mean tending to \(\pi\). This realizes the packet
+constant \(\pi\kappa_2=\pi\) on that subsequence. This calculation uses
+the original-code leakage observable and the half-turn endpoint. The
+source reports a covariance metric and a finer transversal phase gate.
+
+** E. A. Rakhmanov
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-599ebe4c12b4
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Bounds for polynomials with a unit discrete norm/,
+ /Annals of Mathematics/ *165* (2007), 55–88,
+[[https://doi.org/10.4007/annals.2007.165.55][doi:10.4007/annals.2007.165.55]].
+Cached version of record and extracted text, key
+=10.4007/annals.2007.165.55=, SHA-256
+=4e73c9a7fa0a5e3d8ff6fa2153e0265ebad9ab0ff750534a5a0e3bf04767c41a=.
+Read §1 through Theorem 1 including (1.1)–(1.6).
+
+The discrete norm in §1 bounds absolute value at each equally spaced
+node, and Theorem 1 bounds the value attained in the interior with an
+absolute constant. Packet 01 has alternating one-sided constraints
+and requires a central derivative estimate with leading constant one
+in the joint regime. The source is a context citation for equispaced
+sampling and interior estimates. The packet's damped Bernstein
+argument supplies its own bound.
+
+** Aleksei Shadrin
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-599d7cafa03e
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+=partial=. /Twelve Proofs of the Markov Inequality/, in /Approximation
+Theory: A volume dedicated to Borislav Bojanov/, D. K. Dimitrov,
+G. Nikolov and R. Uluchev, eds. (2004).
+Cached [[https://www.damtp.cam.ac.uk/user/na/people/Alexei/papers/markov.pdf][author-hosted chapter manuscript]] and extracted text, key
+=shadrin-markov=, SHA-256
+=b2826f8fd831e1f9981f69825b49df1c47b314df28ef1841b46238c2103da478=.
+Read §1, particularly Problem 1.1 on PDF pp. 4–5 and the initial
+pointwise context. The download succeeded using the case-sensitive
+=Alexei= path with certificate verification disabled after the local
+issuer failure. The PDF itself identifies manuscript status by a
+publisher-information placeholder. The author publication list supplies
+the year. Omit the page range when citing this copy.
+
+Problem 1.1 formulates the pointwise norm of derivative evaluation,
+explicitly separated from taking its supremum in the spatial variable.
+The quantity \(K_r(u)\) in packet 01 is the order-one specialization
+on the unit polynomial ball of degree at most \(r\). The packet takes
+the *minimum* of that pointwise norm for its fixed-distance leakage
+constant. Attribute the pointwise extremal problem to this classical
+literature and state the leakage identification on its own.
+
+* Retrieval record and coverage
+:PROPERTIES:
+:ID: org:01a27774-4ed3-728a-84cc-599c4efca41b
+:ADDED: [2026-12-14 Mon 19:07]
+:END:
+
+- I opened the packet's pinned arXiv link =2612.16341=, its public
+  =tavisrudd/limited-independence-leakage= repository, and the supplied
+  Liu–Zhou and Rakhmanov DOI links. I queried the local literature cache
+  by the keys above before using or adding PDFs. The pinned arXiv
+  references =2610.29955= and =2504.20847= came from the bibliography
+  of Ehara–Haruna and then He et al., respectively. The Movassagh–Ouyang
+  seed came from Ehara–Haruna's supplement commentary and bibliography.
+- Targeted web retrieval queries were =Liu Zhou Approximate symmetries and quantum error correction 10.1038/s41534-023-00788-4 arxiv=,
+  =Rakhmanov Bounds for polynomials with a unit discrete norm annals PDF Shadrin Twelve Proofs of the Markov Inequality pdf=,
+  ="Twelve proofs of the Markov inequality" Shadrin "2004" pdf pointwise Duffin=,
+  ="Twelve proofs" filetype:pdf Markov inequality 233 299=,
+  =site:quantum-journal.org 1541 Movassagh Ouyang constructing quantum codes classical code=,
+  and =site:arxiv.org 2504.20847 Transversal gates in nonadditive quantum codes moment matching=.
+  These were source-recovery queries. I made no exhaustive screen of a
+  result set or citation graph.
+- The published Liu–Zhou article metadata was reachable. The comparison
+  uses v4 rather than assuming the journal's equation pagination.
+  The Shadrin typeset book chapter was not retrieved. Its author-hosted
+  version contains the pointwise definition used here.
