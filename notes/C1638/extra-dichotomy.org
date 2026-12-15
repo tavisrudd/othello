@@ -329,3 +329,68 @@ For each orbit the listed fraction of its spaces is
 constant. Since \(N\ge q^{t(k-t)}\) by counting graphs of linear
 maps on a fixed \(t\)-space, this is the asserted order. The
 constants may depend on both \(q\) and \(t\).
+
+* Exact maximum number of pairs with the same table
+:PROPERTIES:
+:ID: org:01a27a37-25fd-71dc-a5a8-f192722b6075
+:ADDED: [2026-12-15 Tue 07:59]
+:END:
+Fix the scalar orbit of the target. Let \(E\) be its actual field of
+multipliers of degree \(e\) over \(F\), and \(h=(q^e-1)/(q-1)\).
+Among all tables the largest possible number of inequivalent pairs
+\((T,S)\) giving one table is
+\[
+       \begin{cases}
+       1 & e\le2\ \text{or}\ h\le t+1,\\
+       (q^k-1)/(q^e-1) & \text{otherwise}.
+       \end{cases}
+\]
+This holds for operational prices alone and also for the combined
+table with equation prices. The larger value can be attained with
+a common local helper list, a common target, equal lengths, no
+repeated points and equal ordinary local price.
+
+Indeed R2 locates the scalar orbit of \(T\) even in the negative
+range. P1 locates the scalar orbit of \(S\). After aligning \(T\),
+the possible translates of \(S\) are equivalent at least modulo
+\(E^\times\), giving the second upper bound. The positive argument
+already gives uniqueness in the first range.
+
+For equality in the second range, fix an \(F\)-subspace \(A\) of
+codimension two whose intersection with \(T\) has codimension two
+in \(T\). For instance take two linear coordinates independent on
+\(T\) and set them to zero. Every \(E\)-line in \(L\) meets \(A\)
+nontrivially since \(e\ge3\). Choose one projective \(F\)-point
+of this intersection per line. Any one of the chosen points can
+serve as the single omission. Take every point outside \(T\cup A\)
+as a local helper and all remaining points except the omission as
+protected. The protected span contains \(T\) even after deletion.
+
+To verify the prices, for each nonzero \(s\) take a \((t+1)\)-space
+\(U\) containing \(T+Fs\). Choose a functional on \(U\) nonzero
+at \(s\) and at some fixed nonzero vector of \(T\cap A\).
+Such a vector exists since \(t\ge e\ge3\), and two proper hyperplanes
+cannot cover a vector space. Its kernel \(B\) projects onto \(U/T\)
+and \(B\cap T\) maps onto \(L/A\), by adjusting along the fixed
+vector. Normalize points of \(B\) off \(T\) to a common nonzero
+image in \(U/T\). This gives an affine \((t-1)\)-space, of which
+exactly \(q^{t-3}\) points lie in \(A\). The remaining
+\(q^{t-1}-q^{t-3}>q^{t-2}\) span \(B\), so \(c(s)=t\).
+Likewise the normalized points of \(U\) off \(T\) lose only
+\(q^{t-2}\) out of \(q^t\), so the available points span \(U\).
+This gives full local span and local prices \(t+1\) as before.
+
+The previous transport proof applies verbatim with \(h\) multipliers.
+Two omissions yield equivalent pairs precisely when they lie on
+the same \(E\)-line. Thus every possible relative position survives
+in one table. In particular the first failure \(t=3,k=6\) already
+has \(q^3+1\) inequivalent pairs, nine in the binary case.
+
+To maximize over all targets, take the least divisor \(e\) of
+\(\gcd(k,t)\) with \(e\ge3\) and \((q^e-1)/(q-1)>t+1\), if
+one exists. Every divisor occurs. For a generator \(x\) of \(L/E\)
+take the \(E\)-span of \(1,x,\ldots,x^{t/e-1}\). Any preserving
+scalar lies in this span by evaluating on 1. If its highest exponent
+is \(i>0\), multiplication by \(x^{t/e-i}\) gives highest exponent
+\(t/e<[L:E]\), a contradiction. Thus the field is exactly \(E\).
+If there is no such divisor the maximum is one.
