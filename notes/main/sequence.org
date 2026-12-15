@@ -11,9 +11,11 @@
 While quota is limited, verify the strongest extensions before drafting more.
 Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], integrate [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]] and repeat referee review.
 
-1. [[file:../C1599/index.org][C1599 · update geometry]] — check priority and the stronger bound for arbitrary allowed sets before expanding transversal-survival.
-2. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
-3. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
+1. [[file:../C1600/index.org][C1600 · cumulative leakage]] — check discrete transport and priority first. See the [[file:../C1601/map.org][packet map]] and [[file:../C1601/ev.org][ranked probes]].
+2. [[file:../C1599/index.org][C1599 · update geometry]] — check priority and the stronger bound for arbitrary allowed sets before expanding transversal-survival.
+3. [[file:../C1602/index.org][C1602 · leakage costs]] — verify exact spectral realization before the sharp asymptotic. Pair with [[file:../C1607/index.org][C1607 · shorter codes]].
+4. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
+5. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
 
 Keep author follow-up with Tavis ([[file:../C1579/index.org][C1579]], [[file:../C1591/index.org][C1591]]).
 

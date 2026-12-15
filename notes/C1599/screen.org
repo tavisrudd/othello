@@ -1,0 +1,82 @@
+#+title: Update geometry · referee and initial source screen
+#+date: 2026-12-14
+
+* Status at packet interruption
+:PROPERTIES:
+:ID: org:01a27769-a360-71be-b268-a6d25592d2d9
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+Zero full primary texts. Six partial reads below. No priority verdict.
+The fresh Astra journal referee read the joint proofs at 19cbbba94,
+geometry through the diagonal example, distance from Proposition and
+arrays through Constructions, alongside transversal-survival sources
+8041038a8. Author intent and previous reviews withheld. Initial inference
+matched the stabilizer audience, unrestricted endpoints versus a fixed
+target and the alignment condition.
+
+Minor revision recommended. The outside-site comparison, layer and word
+budgets, lexicographic construction, even nonattainment, patches and
+diagonal winding passed. The equal-size example motivates the result.
+Major exposition issue to address in any write-up: the finite attainment
+equivalence needs alignment too. The diagonal may give F=1 and a strict
+upper bound below one. State the logical change in the opening, free
+exact representative of a nonidentity projective Pauli and f at the
+array theorem, and allow all sets within budget in the budget example.
+The referee did not check literature. Scope remains private.
+
+* Passage register
+:PROPERTIES:
+:ID: org:01a27769-a360-71be-b268-a6d17d0343a1
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+Shared litcache, arXiv PDFs, text extraction. Interpretations are ours.
+- 1011.3529 v3 partial, correctability paragraphs lines 358–364 and 391–395.
+  No supported logical operator is the erasure criterion. Credit this
+  directly when pricing sites outside J at one and J at zero.
+  =ab337c357f952610609df41e8ac37ef811f88843843329d8f098c94f06db80e7=
+- 0904.3556 v1 partial, loss and superplaquette construction lines 224–233.
+  Physical loss and changed checks differ from coherent updates on the
+  original code. =dc6cb893886a458acd20339a8e1d57802080a93a6611c9316b13bdb9f239cc69=
+- 2408.00842 v1 partial, abstract lines 18–25. Noise-model effective
+  distance, no comparison beyond that abstract.
+  =20684db8c8846ecc663cb1065b901e4f67fba327137fd818b82abf61b1f457a9=
+- 1710.07256 v1 partial, abstract lines 18–23. Credit disjoint
+  logical representatives and exact hierarchy constraints. See also
+  [[file:../C1592/distance-audit.org][the earlier passage register]].
+  =a4adba8c4e92f8369bbb67a3134add9ff3418d7f3bd0839d2ed2fbdf73002933=
+- 1409.3182 v3 partial, introduction lines 185–198, Lemma 4.2 statement
+  and proof opening, Theorem 8.1 statement. Traversal for k-orthogonal
+  subspaces with inverse-square peak lower bound in sequence length.
+  Compare the different fixed-input question in [[file:../C1600/seed.org][C1600]].
+  =034635972aff6ff8a4640bd6dcc7b1a30020fb4ba6c35957e3fd705031cebda6=
+- 2411.04874 v2 partial, Lemma 4 opening through line 681, uses the
+  earlier traversal setup. No assessment of its hardness conclusions.
+  =eb02dc34feddaff07694a6b48f65d72919302b3f230c9d6867e9c670a7e075da=
+
+* Discovery trace
+:PROPERTIES:
+:ID: org:01a27769-a360-71be-b268-a6d02dd2d15e
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+Web search short responses, 2026-12-14. Counts are returned title/URL
+lines including duplicates. Inspected leading titles and selected arXiv
+URLs for direct matches on erasure, weighted support, disjointness or
+traversal. Not an exhaustive screen. The zero response explicitly said
+empty results. No citation-graph inference. MathSciNet, zbMATH and
+Scholar not covered. Weighted logical distance and later improvements
+to traversal remain open, as does exact minimax priority.
+- 19 · =quantum stabilizer "effective distance" "erasures" logical Pauli support outside erased set distance loss=
+- 20 · =quantum codes correctable regions "logical operator" erasure stabilizer cleaning lemma distance=
+- 19 · ="weighted distance" quantum stabilizer codes Pauli qubit weights zero logical operator=
+- 18 · ="transversal" "survival" paths quantum error correction logical gates discrete leakage code space=
+- 18 · ="energy barrier" "quantum codes" sequence bounded support gates logical paths low energy states=
+- 19 · =toric code "loss" superplaquettes shortest nontrivial path erased edges distance logical operators=
+- 20 · ="transversal" gate "disjointness" stabilizer logical representatives quantum error correction=
+- 0 · =site:arxiv.org "ground state connectivity" "quantum codes" energy barrier circuit paths=
+- 6 · =site:arxiv.org logical operator "erased" stabilizer Delfosse Zemor erasure channel=
+- 6 · =site:arxiv.org "transversal paths" quantum stabilizer leakage gates survival Rudd=
+- 10 · =site:arxiv.org "energy barriers" stabilizer codes logical arbitrary unitary paths quantum circuits 2026=
+- 18 · ="Traversal Lemma" "tight" GSCON optimal bound 1/m local unitaries 2026=
+- 19 · ="stabilizer" "Pauli paths" coherent unitary energy barrier quantum codes Choi classical paths=
+- 16 · =GSCON improved traversal lemma quantum subspaces Gharibian Hecht lower bound 2026 arxiv=
+- 17 · ="traversal lemma" "Gharibian" optimal quantum 2025 2026 gap amplification=

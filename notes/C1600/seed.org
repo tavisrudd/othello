@@ -1,0 +1,68 @@
+#+title: Discrete transport · hypotheses and probes at intake
+#+date: 2026-12-14
+
+* Distinguish the inputs
+:PROPERTIES:
+:ID: org:01a27769-a36b-71b2-8351-9944f5961fa4
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+[[file:../C1601/research-session-packet/01-leakage-costs/manuscript.tex][Packet 01, Transport]] uses a continuous local generator, a layer
+observable and leakage weighted by spectral half-width. The following
+discrete leads arose during triage. They are separate from the supplied
+text and from [[file:../C1599/index.org][C1599]]. No priority or independent referee verdict.
+
+* One-step test
+:PROPERTIES:
+:ID: org:01a27769-a36b-71b2-8351-994377199768
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+Let S and T be k-orthogonal subspaces. A k-site unitary U sends S into
+the orthogonal complement of T. Thus \(U^*\Pi_T U\le I-\Pi_S\).
+The increase in T probability at each step is bounded by the preceding
+mass outside S and T. Starting in S and ending in T after M steps forces
+the sum of the intermediate outside probabilities to be at least one.
+For M≥2 the peak is at least 1/(M−1). For an approximate endpoint use
+its actual final T probability. Check the strongest extant traversal
+lemma before investing further. See [[file:../C1599/screen.org][initial source screen]].
+
+For a code and input x use the packet's nested spans F_j, now formed
+by operators whose support can be covered by j allowed sets applied to x.
+If D is the minimum number of sets covering an undetectable operator,
+\(U F_{j-1}\subseteq F_j\) for one update. Consequently the increase
+in mass outside F_j is at most the current mass in \(F_j\ominus F_{j-1}\).
+Sum j=1 through D−1, then telescope in time. Each interior layer is
+orthogonal to the code by detection. For an exact flip of x into an
+orthogonal codeword this predicts cumulative leakage at least D−1.
+
+* Prescribed Pauli target
+:PROPERTIES:
+:ID: org:01a27769-a36b-71b2-8351-99425a8f5746
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+For qubit stabilizer codes use normalized Pauli translates of the encoded
+maximally entangled vector, modulo phases and stabilizers. The basis has
+\(2^{n+k}\) vectors for k logical qubits. Orthogonality follows by tracing
+the code projector against a Pauli. Zero syndrome means the vector lies
+in the code tensored with the reference. Thus nonzero syndrome mass is
+leakage averaged over logical inputs.
+
+Each update supported on J mixes amplitudes only within cosets of the
+Paulis supported on J. The total squared mass of each coset is preserved.
+Draw an edge between labels differing by an allowed Pauli. Charge 1
+on departure from a nonzero syndrome, otherwise 0. Let D(v) be shortest
+cost from identity. Within a coset the maximum D exceeds D(v) by at most
+the departure charge at v. Expected D therefore increases by at most
+current mean leakage. A shortest Pauli walk attains the bound, even
+with product vertices. This suggests an exact optimum for a specified
+logical Pauli with free physical representative. Split a shortest simple
+walk at zero syndromes. Each piece costs its length minus one. Equivalently
+minimize the sum of minimum cover numbers minus one per nonidentity
+logical Pauli factor over factorizations of the target. Empty path for
+identity. Sol checked the potential and factorization argument informally.
+
+Stronger probe for a fixed update schedule. Couple the before/after
+probabilities within each coset at each step, then glue the couplings.
+This would match all one-time syndrome marginals by a distribution on
+Pauli walks. A prescribed terminal Pauli fixes the terminal label.
+Check exactly which cost and endpoint functionals transfer. This is
+no claim about sequential measurement outcomes or best-input survival.

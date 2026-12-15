@@ -48,3 +48,5 @@ Private work in =notes/C1600/=. Preserve the original packet. No manuscript edit
 :END:
 
 Check the local-current theorem for a transported input. Compare the discrete layer and Pauli coupling argument with C1599, including arbitrary schedules and the traversal literature. Record proof, obstruction or precise unresolved step and compare with prior work before proposing publication.
+
+[[file:seed.org][Triage deductions and proof checks]] · [[file:../C1599/screen.org][Prior traversal leads]].

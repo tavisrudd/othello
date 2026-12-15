@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1601
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested full import, map and cards before further proof work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 18:52]
   Note: Archive byte-faithfully and route all sections before EV assessment.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 18:55]
+  Note: Verified archive, reading map, 14 work cards and EV grades. See map.org and ev.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,7 +40,7 @@
 
 Preserve the complete supplied ZIP and every member under =notes/C1601/=. Private archive only.
 
-* STARTED Import and route the research-session packet across the portfolio
+* DONE Import and route the research-session packet across the portfolio
 :PROPERTIES:
 :ID: org:01a27766-80de-76d3-8044-235f6ecd778a
 :ADDED: [2026-12-14 Mon 18:52]
@@ -45,6 +49,11 @@ Preserve the complete supplied ZIP and every member under =notes/C1601/=. Privat
 - State "STARTED"       from "TODO" [2026-12-14 Mon 18:54] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 18:55] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check all hashes, route every section, then assess the value of the next probes.
+
+[[file:ev.org][Ranked probes, ceilings and scope decisions]].

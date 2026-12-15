@@ -1,0 +1,60 @@
+#+title: Research packet · EV after import
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27769-a374-71e2-918e-41e394ea1aeb
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+First check [[file:../C1600/seed.org][discrete transport]]. Give it one bounded priority and proof pass
+before the longer approximation argument. The largest standalone paper
+candidate is [[file:../C1602/index.org][01]] with [[file:../C1607/index.org][04 cubature]]. The most direct addition to
+=transversal-survival= is the threshold distinction in [[file:../C1603/index.org][02]] alongside
+[[file:../C1599/index.org][C1599]]. Treat the numbered directories as inputs, not publication units.
+
+These grades are editorial judgments after triage, not verification,
+acceptance probabilities or priority determinations. Value of the next
+probe weighs the chance of changing the publication choice, effort,
+independence from uncertain imports, and reusable consequences. Ceiling
+assumes correctness and sufficient priority. No experiment was replayed.
+
+* Probe order across the packet
+:PROPERTIES:
+:ID: org:01a27769-a374-71e2-918e-41e2048380ef
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+| Rank | Card | Next EV | Ceiling | Decisive check and consequence |
+|------+------|---------|---------|--------------------------------|
+| 1 | [[file:../C1600/index.org][C1600]] | A+ | S− | Check stronger traversal precedents and the fixed-schedule Pauli coupling. An exact optimum for a prescribed gate would go beyond existence of a bad instant. If traversal alone is known, retain the schedule and endpoint problem. |
+| 2 | [[file:../C1602/index.org][C1602]] | A+ | S− | Audit both directions of the two-lattice theorem before the growing-degree dual estimate. If the uniform estimate fails, separate exact realization and the fixed-distance limit. |
+| 3 | [[file:../C1603/index.org][C1603]] | A | A+ | Test superlevel subgroup closure at equality. Finite paths can approach an optimum without attaining it. Distinguish reachable from arbitrarily approachable logical gates. Normality alone is cheap. |
+| 4 | [[file:../C1607/index.org][C1607]] | A | A | Check label quantum distance and slice compression. Near-unit length overhead makes the spectral construction substantially stronger. Fold into C1602. |
+| 5 | [[file:../C1610/index.org][C1610]] | A− | B+ | Check admissible marks and the seven-column Hamming example. Fast binary test of a useful corollary, independent of the monodromy programme. |
+| 6 | [[file:../C1604/index.org][C1604]] | A− | A+ | Find a bounded-moment family missed by both prior leakage results. Separate instantaneous generators from continuous logarithms. Demote if only weaker overlapping cases survive. |
+| 7 | [[file:../C1614/index.org][C1614]] | B+ | A | Check all-pairs privacy and permitted simulation. The substantive target is a crossover at small positive budget. The zero-budget identity alone is short. |
+| 8 | [[file:../C1606/index.org][C1606]] | B+ | S− | Seek a pair of admissible controls with matching lower moments whose conference term changes an optimized operational prediction. Present extremizers have zero cubic. Stop if the geometry only decorates the certificate. |
+| 9 | [[file:../C1605/index.org][C1605]] | B | A− | Compare biased marginals with existing product proofs. Retain winding if it detects a family the other certificates miss. |
+| 10 | [[file:../C1611/index.org][C1611]] | B | S− | Name a measured overlap complex and find a holonomy obstruction or a uniform estimate before attempting a general transfer. |
+| 11 | [[file:../C1613/index.org][C1613]] | B | A | Specify observable access. A trusted marginal is different from learning an unknown device. No quantum lower bound follows from the analogy alone. |
+| 12 | [[file:../C1608/index.org][C1608]] | B− | B+ | Look for identical survival with different attainable logical groups. Composition and scalar ambiguity alone belong as examples. |
+| 13 | [[file:../C1609/index.org][C1609]] | C+ | A | First check lumpability of physical components. Symmetry of equilibrium weights alone supplies no logical transition rates. |
+| 14 | [[file:../C1612/index.org][C1612]] | C | B+ | Require an observation model that distinguishes a new actual-membership case. Existing congruence examples already make the basic distinction. |
+
+* Scope of the comparison
+:PROPERTIES:
+:ID: org:01a27769-a374-71e2-918e-41e175161f51
+:ADDED: [2026-12-14 Mon 18:55]
+:END:
+The packet is strongest where it changes the question. The continuous
+cost measures action spent outside the code. Its sharp π claim concerns
+the worst fixed input's time mean for a static sum of one-site terms,
+optimizing over codes and lengths with one encoded qubit and a logical Z.
+It cannot be quoted as a sharp peak or general time-dependent result.
+The proposed discrete optimum measures a sum over listed times averaged
+over inputs, with a prescribed logical Pauli. C1599 bounds the smallest
+best-input survival and uses a fixed product partition. Preserve all three
+quantifiers even if some of the papers merge.
+
+Do not delay the already reviewed C1599 work for speculative bridges.
+Finish its priority and scope check after the short C1600 test. Keep
+the deeper C1602 proof ahead of any expansion to a four-paper series.

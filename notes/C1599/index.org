@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1599
 :LANE:     ame-lu
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1595 cold review led to a bound for arbitrary allowed sets, an exact patch optimum and a torus separation. Check before proposing an extension.
 :CREATED_BY: gpt-6.3-astra-high
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27757-17e0-73ac-99a9-b525b88d1fc6
 :ADDED: [2026-12-14 Mon 18:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 18:48]
+  Note: Independent referee read and scoped comparison of allowed-update geometry.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1599 — Check priority and referee the allowed-update theorem for transversal-survival
 #+date: 2026-12-14
@@ -42,3 +48,5 @@ torus obstruction. Follow [[file:../literature-audit-conventions.md][the literat
 paths, correctable erasures and weighted logical distance. Separate the known
 distance invariant from its implications for coherent survival. Return a
 claim-by-claim disposition and proposed scope for =transversal-survival=.
+
+[[file:screen.org][Joint referee report and partial source screen]] · [[file:../C1600/seed.org][Related discrete transport]].

@@ -65,6 +65,7 @@
 - [2026-12-13 Sun 17:56] [[file:../C1553/index.org][C1553]] — Independent reviews resolved. Clean local export at v0.1.0 with portfolio synchronized.
 - [2026-12-14 Mon 11:05] [[file:../C1569/index.org][C1569]] — 66 manuscripts reviewed at catalogue level. See ev.org, brainstorm.org and checks.org for the AME proof candidate and collaboration tests.
 - [2026-12-14 Mon 11:10] [[file:../C1570/index.org][C1570]] — Audited 149 READMEs and updated 15 paper links in eight repositories. Local tags and the PDF trailer caveat are in audit.org.
+- [2026-12-14 Mon 18:55] [[file:../C1601/index.org][C1601]] — Verified archive, reading map, 14 work cards and EV grades. See map.org and ev.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
