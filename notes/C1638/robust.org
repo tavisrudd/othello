@@ -262,3 +262,196 @@ For a check take \(T=\langle e_1\rangle\), a vulnerable purchase
 so the ordinary full projection test would reject the selection. Here
 \(U=\langle e_2^*\rangle\) and the first loss requires rank one on its
 two columns, exactly as supplied by the relation between the copies.
+
+* The MDS boundary and Steiner systems
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a34625d867b3
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+Assume every set of at most \(r\) helper columns is independent in
+\(\mathbb F_q^r\), every helper is vulnerable and prices are one.
+For any nonzero target space and \(k\ge1\) the unrestricted optimum is
+\(r+k\) if there are that many helpers, and infinity otherwise.
+Indeed a purchase of \(p\le k\) can be erased. If \(k<p<r+k\), fix
+\(p-k+1\le r\) of its columns. Any one of these can be deleted along
+with all the others outside the fixed set. The spans obtained by omitting
+each column in turn have zero intersection by independence. This excludes
+the nonzero common target. Conversely any \(r+k\) suffice.
+
+Now fix exactly \(n=r+k\) purchases with column matrix \(A\) and a
+target line represented by \(y\ne0\). For a coefficient vector \(w\)
+with \(Aw=y\) write \(Z(w)\) for its zero positions. A loss of exactly
+\(k\) columns leaves a basis and therefore a unique solution vanishing
+on that loss. Thus the sets \(Z(w)\) of size at least \(k\) partition
+the \(k\)-subsets by containment. A repair cap \(R\le r\) succeeds
+exactly if every one of those sets has size at least \(n-R\).
+
+Suppose the least support of any solution is \(r-1\). Then the cap
+\(r-1\) succeeds exactly if the zero sets of the minimum solutions form
+a Steiner system \(S(k,k+1,n)\), meaning each \(k\)-set lies in one
+block of size \(k+1\). Equivalently, it suffices to count
+\(\binom nk/(k+1)\) minimum solutions. In general if there are \(M\)
+minimum solutions, the fraction of uniformly random size-\(k\) losses
+admitting a radius-\((r-1)\) repair is exactly
+\[
+                      (k+1)M/\binom nk .
+\]
+This uses the weight count in a *single* coset of \(\ker A\).
+In the successful case the fraction tolerating exactly \(k+1\) losses
+at that radius is \(1/r\), since the tolerated sets are precisely the
+blocks. More losses always fail. Hence for independent erasures with
+probability \(p\) the success probability is
+\[
+  \sum_{i=0}^k\binom ni p^i(1-p)^{n-i}
+       +\frac1r\binom n{k+1}p^{k+1}(1-p)^{r-1}.
+\]
+For a plane arc of helpers and a target point outside that arc, the
+repairing pairs are the secants through the target. They are disjoint
+since two such secants sharing a helper would coincide. With the cap
+two the optimum is therefore \(2(k+1)\) if there are at least \(k+1\)
+such pairs and infinity otherwise. This is the secant count in
+=arcs_complete_outside_conic= and =clebsch-rigidity= interpreted as
+a purchase test. The unrestricted optimum above forgets this count.
+
+* Classification for a monomial coset on a finite evaluation set
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a3455320c3df
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+Take \(r\ge3,\ k\ge2,\ n=r+k\), and \(X\subseteq\mathbb F_q\) of size
+\(n\). Let \(\ker A\) be the vectors of evaluations on \(X\) of
+polynomials of degree less than \(k\), and take a surjective map \(A\)
+to \(\mathbb F_q^r\). The root bound gives the required independence of
+any \(r\) columns. Request \(y=A((x^{k+1})_{x\in X})\). This vector is
+nonzero and every solution has weight at least \(r-1\), again by the
+root bound. The radius \(r-1\) suffices after every \(k\) failures
+precisely in the following cases, subject throughout to the size condition.
+
+- \(k=2\), characteristic two, and \(X=H\setminus\{0\}\) for an
+  additive subgroup \(H\).
+- \(k=2\), characteristic three, and \(X\) an affine subspace over
+  \(\mathbb F_3\).
+- \(k=3\), characteristic two, and \(X\) an affine subspace over
+  \(\mathbb F_2\).
+
+For a prescribed loss \(D\) of size \(k\), the solution vanishing on
+\(D\) evaluates the polynomial
+\[
+              \prod_{x\in D}(z-x)\left(z+\sum_{x\in D}x\right).
+\]
+Indeed it is monic of degree \(k+1\) with zero coefficient of \(z^k\).
+The radius requires the final root to belong to \(X\setminus D\).
+Thus every \(k\)-subset must extend to a zero-sum \((k+1)\)-subset.
+Each listed family has this property immediately by addition. For
+\(k=3\) in characteristic two, coincidence of the fourth point with
+one of the three would make the other two equal.
+
+** Constant-sum triples
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a34483ca5ad5
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+Suppose \(Y\) is a field subset of size \(s\ge5\) such that every
+distinct pair \(u,v\) extends to a distinct third member \(C-u-v\)
+in \(Y\). In characteristic two \(C\) cannot belong to \(Y\), and
+\((Y-C)\cup\{0\}\) is additively closed. In characteristic three one
+must have \(C=0\), and \(Y\) is an affine subspace. There are no other
+characteristics.
+
+To prove the odd-characteristic exclusion when \(p>3\), translate by
+\(-C/3\) so the triple sum is zero. For each \(u\), the map
+\(v\mapsto-u-v\) permutes the remaining elements. Summing gives
+\(2\sum_{v\in Y}v=(3-s)u\), hence \(s=3\) in the field. The same
+involution negates \(v+u/2\), so
+\[
+             \sum_{v\in Y}(v+u/2)^3-(3u/2)^3=0 .
+\]
+This polynomial in \(u\) has leading coefficient
+\((s-27)/8=-3\ne0\) and at least five roots, a contradiction.
+
+In characteristic three any set with the stated property and \(C=0\)
+is affine. Translate to contain zero without changing the sum, then
+closure under negation and addition follows by completing pairs,
+using \(2v=-v\) for repeated pairs. Suppose instead \(C\ne0\).
+No two points can differ by \(C\), since the required third point
+would coincide with one of them. Projection modulo \(\mathbb F_3 C\)
+is therefore injective on \(Y\), and its image is affine by the zero-sum
+argument in the quotient vector space. As \(s\ge5\) this image contains
+an affine plane of order three. Each line in that plane lifts to three
+members of \(Y\) summing to \(C\). The three parallel lines in any
+direction give total sum zero. The four lines through one point give
+the same total, since the extra three copies of the common point sum
+to zero, but the line sums give \(4C=C\), a contradiction.
+
+** Reduction to triples
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a3434df5bdb2
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+Fix \(k-2\) distinct points \(D_0\) in \(X\). Apply the triple result
+to \(Y=X\setminus D_0\) with \(C=-\sum_{x\in D_0}x\).
+This settles \(k=2\). In characteristic three for \(k\ge3\) every
+such sum would have to vanish, impossible on varying one point.
+In characteristic two and \(k=3\), adjoining the removed point \(C\)
+back to \(Y\) gives the affine subspace asserted above.
+
+Finally for \(k\ge4\) in characteristic two, fix any \(k-3\) points,
+write \(C'\) for their sum, and let \(Z\) consist of the remaining
+\(r+3\) points. For each \(x\in Z\) the triple result makes
+\[
+                   (Z\setminus\{x\})\cup\{x+C'\}
+\]
+an affine binary subspace of size \(|Z|\). If \(C'\ne0\), each
+subspace omits its own \(x\) and contains the other members of \(Z\).
+Two of them would be distinct with at least \(|Z|-2>|Z|/2\) common
+points, impossible since a proper affine subspace has at most half
+the size. Thus every such sum \(C'\) vanishes, again impossible on
+varying one point. This proves the classification for the stated
+monomial coset only.
+
+** The smallest seven-column case, allowing arbitrary MDS columns
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a3426488c390
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+For \(r=5,k=2\) and minimum support four, radius four succeeds on
+seven columns for some choice of \(A,y\) over \(\mathbb F_q\) exactly
+when \(q=2^d\) with \(d\ge3\). The binary-subgroup construction above
+proves sufficiency, with a three-dimensional subgroup. For necessity
+write the solution space as \(w+\ker A\), choose two rows spanning
+\(\ker A\), and append \(w\) as third row. The first two rows have
+every two columns independent, since a nonzero kernel word cannot
+have two zeros. Hence \(q+1\ge7\). Three columns in the augmented
+matrix are dependent exactly when some solution vanishes there, since
+a nonzero vanishing row combination must use the last row. No four
+are collinear in the projective plane, and every pair extends uniquely
+to a triple by the Steiner condition.
+
+Choose three noncollinear points as coordinate vertices. Scale to
+put the third points on the first two sides at \((1,1,0)\) and
+\((1,0,1)\), and write the third on the remaining side as \((0,1,a)\).
+The seventh point must lie on all three lines from vertices to opposite
+third points, as the other four neighbors at each vertex already pair
+on the two sides. Hence it is \((1,1,1)\) and \(a=1\). The three side
+points must themselves be collinear since all their pairs with vertices
+and the seventh point are accounted for. Their determinant is \(-2\),
+forcing characteristic two. This proof uses no general classification
+of representable designs.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2790e-053b-70ad-9188-a341dfb24c45
+:ADDED: [2026-12-15 Tue 02:34]
+:END:
+
+The failure of full-span projection for a proper target is accounted for
+by the permitted survivor annihilators. Whether the extra
+\(\min(t,r-t)\) term can be removed in the middle ranks is open here.
+The extremal repair cap is settled for the monomial coset above.
+The absence of \(k\ge4\) examples there gives no exclusion for general
+cosets or general MDS columns. The count criterion remains exact.
