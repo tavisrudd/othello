@@ -119,3 +119,29 @@
   Portfolio map, placement and abstracts checked. The clean build
   used disk logs for TeX output because raw binary log characters
   disrupted the summary wrapper. The final gate is PDF comparison.
+- [X] Local export. =repair-prices= materialized by the guarded exporter
+  from 46b015f51ccbc4e8fd7c06f42f36bf7b7d93eda0 into the absent path
+  =~/src/math-papers/repair-prices=. Initial commit
+  3a087b09ee1949d12b942aa62bd0b3a439f2787c on main and local lightweight
+  tag v0.1.0 point to the same tree. Origin git@github.com:tavisrudd/repair-prices.git
+  configured locally only. Verified 14 files before and after clean
+  =nix develop .#manuscript --command make check=. Export content digest
+  f6cd3f51b6c27d6d8ce36170aa2926d2e2c8413734012bf98f87f500393546ad.
+  PDF identical to authority. Portfolio README, ABSTRACTS and GUIDES
+  preimages compared before forward sync. Local summary 6d98e16 matches
+  authority. Portfolio check passes with 76 manuscripts, 9 areas.
+  Publish the paper before exposing the new summary links.
+
+* Deposit handoff
+:PROPERTIES:
+:ID: org:01a27a4a-0c6c-7022-9ac2-7cf95c68e18a
+:ADDED: [2026-12-15 Tue 08:20]
+:END:
+No push, GitHub repository creation, release or DOI issuance.
+Tavis retains the personal author checks, licensing decision and
+publication. Check especially the source depth qualifications above.
+The combined working note uses CC BY 4.0 and the repository's preprint
+record type. No invented DOI, release date, version badge or remote
+availability claim. Once the author releases v0.1.0 and provides the
+record, verify the concept and first version, then refresh the README,
+citation and portfolio under the export conventions.

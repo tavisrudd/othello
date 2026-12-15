@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1638
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent working note for eventual DOI alongside ongoing extension work
 :CREATED_BY: gpt-6.3-astra-medium
@@ -45,6 +45,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state NEXT → STARTED [2026-12-15 Tue 08:09]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → WAITING [2026-12-15 Tue 08:20]
+  Note: Combined repair-prices v0.1.0 ready locally. Await author checks and deposit for concept and first-version DOI refresh.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -119,3 +123,13 @@ Begin with [[file:extra-options.org][the revised choices]], [[file:extras.pdf][t
 [[file:extra-tag-table.org][the exact decision theorem]]. See [[file:audit-decisions.org][attribution and comparisons]]
 and [[file:audit-subspace.org][the subspace search]]. The [[file:brief.org][charter]] stands. Directed checks
 are recorded in the report. No new manuscript approved or released.
+
+* Combined note ready locally
+:PROPERTIES:
+:ID: org:01a27a4a-0c60-7234-a9ff-fabc9ff29fee
+:ADDED: [2026-12-15 Tue 08:20]
+:END:
+Tavis selected one working note for DOI. See [[file:brief.org][approved scope]],
+[[file:doi-review.org][editorial checks and deposit handoff]], [[file:../../papers/repair-prices/repair_prices.pdf][repair-prices]]
+and [[file:2026-12-15-report.org][closeout]]. Local mirror v0.1.0 at 3a087b0 and local
+portfolio 6d98e16 verified. Publication and DOI remain with Tavis.

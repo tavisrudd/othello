@@ -354,3 +354,27 @@ cmp notes/C1638/extras.pdf "$OUT/extras.pdf"
   the audience and scope of A. The highest-value independent math
   check for B is the prior incidence literature on the exact minimum
   with prescribed directions.
+
+* DOI preparation · one combined working note
+:PROPERTIES:
+:ID: org:01a27a4a-0c78-7179-954c-51177450aa40
+:ADDED: [2026-12-15 Tue 08:20]
+:END:
+Author choice 1 supersedes the earlier split. See [[file:doi-review.org][review and release record]]
+for the 13-page =repair-prices=, 46b015f51, local mirror 3a087b0,
+v0.1.0. No publication. Preserve the existing =compositional-recovery=
+version. No claim of comprehensive prior-art clearance.
+
+** Mystery ledger · ej + tt after the release checks
+:PROPERTIES:
+:ID: org:01a27a4a-0c78-7179-954c-51169d8ff0a0
+:ADDED: [2026-12-15 Tue 08:20]
+:END:
+The exact reference cost now connects the two decision problems.
+The proof of rank recovery itself now gives the two-tag bound.
+A final endpoint check distinguishes a fixed full space (no decisions)
+from an upper bound equal to the ambient dimension. On the full-space
+path every admissible hyperplane needs its own query, giving exactly
+the difference of projective point counts in =cor:depth-bounded=.
+The maximum joint ambiguity remains open beyond the displayed family.
+No further unaccounted release issue or incidental mathematical lead.
