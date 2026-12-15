@@ -21,3 +21,5 @@ The reader recovered the compulsory pair from the doubled edge and the reversal 
 - [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
 - [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
 - [X] Authority 256cfcb1b803ba7957e99421b86161c643e01895, local v0.3.0 at e4f7800cab4bc48942aa6e2fb0222ff8b083d81c. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.
+
+Publication follow-up · 2026-12-15 UTC. GitHub now returns 200. Zenodo records/25222180/versions?size=25 returned one deposit, v0.3.0, concept 10.5281/zenodo.25222179 and first version 10.5281/zenodo.25222180. Metadata only. Authority 48279e39b, local mirror b8a25f041 v0.3.1, summary 0fa66b4. Disclosure, accordion, catalogue, export verification and standalone manuscript and visual checks passed.
