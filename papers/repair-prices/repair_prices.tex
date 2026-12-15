@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E63}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Tavis Rudd},
+pdftitle={Repair Prices and Subspace Containment in Linear Codes}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\title{Repair Prices and Subspace Containment\\in Linear Codes}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two sharp bounds on the information retained by linear repair
+tables. First we vary the outer relations of a concatenated code and record
+the minimum number of helpers needed for a repair whose local part is
+insufficient. When the local helpers span the target but none points into
+it, we determine the largest number of target and column pairs with
+identical prices, up to a common field multiplier. In the second experiment
+we append one coordinate to each helper. For a known spanning list we
+determine the exact number of adaptive spanning tests needed to specify
+a target subspace, even with partial coordinate information. With a
+varying list the full second table determines the representation up to
+linear isomorphism. Over the binary field, eight inequivalent pairs in
+degree six agree on both tables.
+\end{abstract}
+
+\section{What can a repair table tell us?}\label{sec:question}
+A storage operator knows the public codes, the division into blocks,
+the target and the unit cost of each helper. There is no adversary.
+At design time the operator can compare choices of the outer code.
+For each choice, record the cheapest repair for which the local helpers
+used would not suffice alone. Which features of the design can be
+read from the resulting prices?
+
+There is a second way to summarize a design. Append one field element
+to each column, and record whether the resulting columns span the
+target with last coordinate zero. Such a table can specify the whole
+linear representation. Yet it can leave almost all the ambiguity of
+the price table intact. The issue is which changes of coordinates each
+experiment respects.
+
+\subsection{The price problem}
+Use the linear recovery model of \emph{Exact Compositional Transfer of
+Bounded Linear Recovery}~\cite{transfer}. We give its equations here.
+Put $F=\mathbb F_q$ and $L=\mathbb F_{q^k}$. Dimensions and spans are
+over $F$ unless specified. A list $G$ of columns in $L$ spans $L$ and
+is partitioned into local helpers $J$ and protected columns $P$. Both
+parts span spaces containing the requested subspace $T$, where
+$2\le t=\dim T<k$. No nonzero local column belongs to $T$.
+Write $[x]=Fx$ for $x\ne0$ and $S$ for the set of directions of $G$.
+We count pairs $(T,S)$ modulo $(T,S)\mapsto(sT,sS)$ for $s\in L^\times$.
+The coordinates used for multiplication in $L$ remain fixed.
+
+For each $p\ge1$ choose an $L$-linear space $D\le L^{p+1}$ of outer
+relations whose projection off coordinate zero is injective. A repair
+chooses an $F$-linear map $B=(B_0,\ldots,B_p):T\to D$. For every
+$x\in T$ express
+\[
+       x-B_0(x)\text{ on }J,\qquad B_i(x)\text{ on a copy of }G
+       \quad(1\le i\le p)
+\]
+using $F$-linear coefficient functions of $x$. Thus one local column
+and one external copy of it are distinct purchases. Count one helper
+for each position with nonzero coefficient function. An unused block
+costs zero. We take the minimum of the empty set to be infinity.
+
+The \emph{operational price} $\varepsilon(D)$ requires that the used
+local columns do not span $T$. The \emph{equation price} $\Gamma(D)$
+requires only that some external coefficient function be nonzero.
+This permits a dependence in an external copy even when $B=0$.
+The table runs over all $p,D$, so the experiments need not occur
+within a single installed code.
+
+\begin{theorem}[Maximum ambiguity]\label{thm:ambiguity}
+Fix the scalar orbit of $T$. Write
+$E=\{a\in L:aT\subseteq T\}$, $e=[E:F]$ and $h=(q^e-1)/(q-1)$.
+The largest number of inequivalent pairs producing one operational
+price table is
+\[
+ \begin{cases}
+  1 & \text{if } e\le2\text{ or }h\le t+1,\\
+  (q^k-1)/(q^e-1)&\text{otherwise}.
+ \end{cases}
+\]
+The maximum is unchanged if the table also records all equation prices.
+\end{theorem}
+
+For example, take $T=\mathbb F_8$ inside $\mathbb F_{64}$ over
+$\mathbb F_2$. Here $h=7$ and the maximum is nine. Think of deleting
+a single direction from the full projective space. The nine possible
+positions up to multiplication by $\mathbb F_8^\times$ can all have
+the same prices.
+
+The scalar field in the theorem is the stabilizer subfield of cyclic
+orbit codes~\cite[Section 3]{orbit}. Indeed $E$ is closed under
+addition and multiplication, and a nonzero member sends $T$ onto
+itself. Thus $E$ is a field and $e$ divides both $k$ and $t$.
+The price table determines the orbits of $S$ and $T$ separately.
+To align them one must test several directions at once. A matrix in
+which every $t$ columns are independent supplies such a test. For the
+deletion example the same independence condition bounds the length
+of any repair that improves on a single direction.
+
+In Section~\ref{sec:depth} we turn to the second table. For a fixed
+spanning list of rank $R$, a $t$-space with $1\le t<R$ takes exactly
+\[
+              (R-t)(q^t-1)+(q^t-1)/(q-1)
+\]
+adaptive yes-or-no entries in the worst case. Each projective direction
+in a quotient contributes a separate affine blocking problem.
+Section~\ref{sec:joint} returns to the nine positions and explains
+which ones the second table separates.
+
+\input{prices}
+\input{depth}
+\input{lifts}
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\bibitem{AGM} S. Arunachalam, A. S. Gilani and N. S. Mande,
+\emph{Optimal Quantum-Classical Separations for Exact Learning},
+\href{https://arxiv.org/abs/2609.38073v1}{arXiv:2609.38073v1}.
+\bibitem{BW} D. I. Bernstein and Z. Walsh,
+\emph{Matroid lifts and representability},
+\href{https://arxiv.org/abs/2306.12543v2}{arXiv:2306.12543v2}.
+\bibitem{BB} A. Bishnoi, S. Boyadzhiyska, S. Das and T. M\'esz\'aros,
+\emph{Subspace coverings with multiplicities},
+\href{https://arxiv.org/abs/2101.11947}{arXiv:2101.11947}.
+\bibitem{plotkin} P. Choudhary and M. Bhaintwal,
+\emph{Recovery Set Structures and Service Rates of Codes Obtained by
+the Plotkin-type Construction},
+\href{https://arxiv.org/abs/2610.01900v2}{arXiv:2610.01900v2}.
+\bibitem{FHV} P. Fromonot, M. Haiech and T. Vaccon,
+\emph{On the Complexity of Computing with $p$-adic Lattices},
+\href{https://arxiv.org/abs/2610.38535v1}{arXiv:2610.38535v1}.
+\bibitem{orbit} H. Gluesing-Luerssen, K. Morrison and C. Troha,
+\emph{Cyclic Orbit Codes and Stabilizer Subfields},
+\href{https://arxiv.org/abs/1403.1218v1}{arXiv:1403.1218v1}.
+\bibitem{HPT} T. H\'eger, B. Patk\'os and M. Tak\'ats,
+\emph{Search Problems in Vector Spaces},
+\href{https://arxiv.org/abs/1309.6731v2}{arXiv:1309.6731v2}.
+\bibitem{Huang} W. Huang,
+\emph{Boundary Probes and the Reconstruction of Microscopic Relations},
+\href{https://huang-wanhong.com/pdfs/huang2026_4t16x_das53.pdf}{14 December 2026}.
+\bibitem{transfer} T. Rudd,
+\emph{Exact Compositional Transfer of Bounded Linear Recovery},
+\href{https://github.com/tavisrudd/compositional-recovery}{manuscript}.
+\bibitem{Yun} A. Yun, \emph{Generic Hardness of the Multiple Discrete
+Logarithm Problem}, EUROCRYPT 2015,
+\href{https://doi.org/10.1007/978-3-662-46803-6_27}{doi:10.1007/978-3-662-46803-6\_27}.
+\end{thebibliography}
+\end{document}

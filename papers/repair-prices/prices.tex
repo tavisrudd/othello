@@ -1,0 +1,267 @@
+\section{Two experiments with the operational price}\label{sec:experiments}
+
+An external block asked to supply a single vector $y$ costs
+\[
+  \lambda_S(y)=\min\{|H|:H\subseteq S,\ y\in\textstyle\sum_{V\in H}V\}.
+\]
+In particular $\lambda_S(0)=0$, and a nonzero vector costs one exactly
+when its direction belongs to $S$. For several requests in the same
+block we need to span their joint image. Indeed, once a set of columns
+spans the image of a linear map, we can choose expressions on a basis
+of the domain and extend linearly.
+
+For $s\in L^\times$ put
+\[
+ c(s)=\min\{|A|:A\subseteq J,\ T\subseteq\langle A\rangle+Fs,
+                                  \ T\nsubseteq\langle A\rangle\}.
+\]
+Here and below subsets of a list select positions. Whenever $c(s)$
+is finite, it lies between $t$ and $k-1$. The local span must contain
+a hyperplane of $T$, and equality with that hyperplane would place
+nonzero local columns in $T$. For the upper bound take a basis of
+the local span, which is proper in $L$. At least one $s$ has finite
+cost. Take a basis from $J$ for $\langle J\rangle$ and remove a
+basis vector $s$ whose coordinate is nonzero somewhere on $T$.
+
+\subsection{Repeating a direction}\label{sec:repetition}
+
+Write $\varepsilon_1(D)$ for the operational price restricted to
+maps $B$ of rank one over $F$. Then
+\begin{equation}\label{eq:rank-one}
+ \varepsilon_1(D)=
+ \min_{\substack{(1,\alpha_1,\ldots,\alpha_p)\in D\\s\in L^\times}}
+ \left(c(s)+\sum_{i=1}^p\lambda_S(\alpha_i s)\right).
+\end{equation}
+Indeed $B_0$ must be nonzero, since otherwise the local columns used
+would span $T$. Thus the image of $B$ has a generator
+$s(1,\alpha_1,\ldots,\alpha_p)$, giving the lower bound. Conversely,
+for $A$ attaining a finite $c(s)$, project $T$ onto $Fs$ along
+$\langle A\rangle$. This gives $B_0$ and we take $B_i=\alpha_i B_0$.
+
+For a nonempty set $X$ of directions choose a representative $x$
+of each member. Take $D$ to be the $L$-line with first entry one
+and each $x$ repeated $k$ times in the remaining $p=k|X|$ entries.
+Then
+\begin{equation}\label{eq:repeat-test}
+ \varepsilon(D)<p+k
+ \quad\Longleftrightarrow\quad
+ sX\subseteq S\text{ for some }s\text{ with }c(s)<\infty .
+\end{equation}
+Every block after the first has the full rank of $B$, so rank at
+least two costs at least $2p\ge p+k$. At rank one a single missing
+direction costs at least $k$ extra helpers across its copies.
+The bound $c(s)\le k-1$ in the finite case proves the converse.
+The maximal successful sets are therefore translates $s^{-1}S$.
+This recovers the scalar orbit of $S$.
+
+\subsection{Forcing a common direction}\label{sec:common-direction}
+
+Choose a trial space $U$ of dimension $t$ with basis $u_1,\ldots,u_t$.
+Take a matrix $M$ over $F$ with $t$ rows and $m\ge t+1$ columns,
+the first $t$ forming the identity and every $t$ independent. Assign
+a multiplier $\alpha_i\in L^\times$ to each column. Use the relation
+space
+\[
+ D=\left\{\left(\sum_{j=1}^t u_j X_j,\,
+               (\alpha_i (XM)_i)_{i=1}^m\right):X\in L^t\right\}.
+\]
+
+\begin{lemma}\label{lem:common-direction}
+For this experiment $\varepsilon(D)\ge m$, with equality precisely
+when some $s\in L^\times$ satisfies
+\[
+             sU=T,\qquad [\alpha_i s]\in S\quad(1\le i\le m).
+\]
+\end{lemma}
+
+\begin{proof}
+A repair gives a linear map $X:T\to L^t$ of rank $r$ over $F$.
+Any $t$ external blocks recover $X$, so at most $t-1$ external
+labels can vanish identically. Discard any $m-t$ blocks with
+nonzero labels. The remaining coefficient functions must still
+have joint rank at least $r$, giving at least $m-t+r$ external
+helpers in all.
+
+If the repair uses $a>0$ local helpers, their span meets $T$ in
+dimension at most $a-1$, since any nonzero local column lies outside
+$T$. This intersection contains $\ker B_0$, so $r\ge t-a+1$ and
+the total cost exceeds $m$. With no local helpers $B_0$ is the
+identity and $r=t$. At equality every active block costs one, since
+we could include any more expensive block among those discarded.
+Consequently all $m$ blocks are active.
+
+By the first $t$ columns, $X_j=s_j\ell_j$ for nonzero $s_j\in L$
+and independent forms $\ell_j:T\to F$. Every entry of column $t+1$
+is nonzero by independence. Its label has rank one, so the $s_j$
+all have the same direction $[s]$. Now $B_0(T)=sU$ and the block
+directions are $[\alpha_i s]$. Conversely, write $x$ in the basis
+$(su_j)_j$ of $T$ and take $X_j(x)$ to be $s$ times its $j$th
+coordinate. Each external block costs one.
+\end{proof}
+
+Append the all-ones column to the identity and take all multipliers
+one. The successful trial spaces are exactly $s^{-1}T$ for $[s]\in S$.
+Thus the table also recovers the orbit of $T$. Fixing a representative
+of this orbit leaves at most $|L^\times|/|E^\times|$ possible placements
+of $S$ up to equivalence.
+
+To distinguish placements, take $U=T$. The lemma tests whether a
+pattern of at most $m$ directions can be multiplied into $S$ by a
+member of $E^\times$. Use representatives as multipliers, repeating
+entries to fill the list. If a pattern of any size fails, a subpattern
+of size at most $h$ fails. For each of the $h$ classes in
+$E^\times/F^\times$ choose one direction it sends outside $S$.
+Hence when $m\ge h$ the table determines all successful patterns.
+The maximal ones give exactly the $E^\times$-orbit of $S$.
+
+For $h\le t+1$ the appended column suffices. The remaining case with
+$e\le2$ has $e=2$ and $h=q+1>t+1$. Use the $q$ columns
+$(1,b,\ldots,b^{t-1})^{\mathsf T}$ for $b\in F$ and the last unit
+vector. Every $t$ are independent by the Vandermonde determinant.
+Row reduction gives the required matrix with $m=q+1$. This proves
+the upper bounds in Theorem~\ref{thm:ambiguity}.
+
+\section{Repairs that improve on rank one}\label{sec:improvement}
+
+The same column independence arises inside an optimal repair when
+the local cost $c$ is constant at its lower bound. Here the columns
+are the individual coefficient functions, even when several belong
+to one block.
+
+\begin{lemma}\label{lem:short-repair}
+Suppose $c(s)=t$ for all $s\ne0$. If
+$\varepsilon(D)<\varepsilon_1(D)$, every operational optimum uses
+no local helpers. Its $m$ external coefficient functions have every
+$t$ independent, and
+\[
+ m\le q+t-1,\qquad m\le t+1\quad\text{if }t\ge q.
+\]
+\end{lemma}
+
+\begin{proof}
+Take an optimum with $a$ local and $m$ external helpers. For any
+$v\in T$ with $B_0(v)\ne0$, use the word $B(v)$ in
+\eqref{eq:rank-one}, normalizing by $s=B_0(v)$. The resulting price
+is at most $t$ plus the number of external coefficients nonzero at
+$v$. Thus $a\ge t$ is impossible.
+
+If $0<a<t$, then $\dim\ker B_0\le a-1$ as before. The external
+coefficients determine $B_0$ by injectivity of the projection of $D$,
+so there are at least $t-a+1$ of them. Any $t-a$ have a common
+kernel of dimension at least $a$. Evaluating there outside $\ker B_0$
+gives a rank-one repair costing at most $t+m-(t-a)=m+a$.
+
+We are left with $a=0$ and $B_0$ the identity. Now $m\ge t$, and
+a dependent set of $t$ forms would have a nonzero common zero,
+again giving a rank-one repair at no extra cost. Quotienting the
+dual of $T$ by the span of any $t-2$ forms leaves $m-t+2$ distinct
+directions in dimension two. This proves the first bound. If
+$m\ge t+2$, select $t+2$ forms and consider the two-dimensional
+space of relations among them. Projection onto any two coordinates
+is injective by independence of the other $t$. Its $t+2$ coordinate
+forms therefore give distinct directions in a plane, forcing
+$t+2\le q+1$.
+\end{proof}
+
+We also need the price of allowing sufficient local helpers. Write
+$a(y)$ for the least number of local helpers spanning a space
+containing $T+Fy$, and $d_G$ for the least size of a dependent
+sublist of $G$. Then
+\begin{equation}\label{eq:equation-price}
+ \Gamma(D)=\min\left\{\varepsilon(D),\ a(0)+d_G,\
+   \min_{0\ne w\in D}\left(a(w_0)+\sum_{i=1}^p\lambda_S(w_i)\right)
+             \right\}.
+\end{equation}
+Every operational repair qualifies. If the local helpers span $T$
+and $B=0$, some external copy must carry a nonzero dependence.
+Conversely, multiply such a dependence by any nonzero linear form
+on $T$. If $B\ne0$, evaluate at $v$ with $w=B(v)\ne0$. The local
+span contains $v$ and $v-w_0$, hence also $w_0$. This gives the
+last lower bound, attained or improved by multiplying the word
+$w$ by a nonzero linear form on $T$ and using local expressions
+in a span containing $T+Fw_0$.
+
+\section{Omitting one direction}\label{sec:omission}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:ambiguity}]
+Suppose $e\ge3$ and $h>t+1$. We shall place all possible omissions
+in one subspace, so that the same local list works throughout.
+Choose a codimension-two subspace $A$ of $L$ with $T+A=L$ by
+extending two independent forms on $T$ to $L$ and taking their
+common kernel. Each one-dimensional $E$-subspace of $L$ meets
+$A$ in dimension at least $e-2$ over $F$. Choose one direction
+in each such intersection.
+
+For each chosen direction form a separate list $G$ with one
+representative of every direction except that one. Take as $J$
+all directions outside $T\cup A$, putting the rest in $P$.
+The protected list contains all directions of $T$ save at most
+one, so it spans a space containing $T$. The pairs are inequivalent
+since a scalar preserving $T$ preserves each $E$-line.
+
+We verify $c(s)=t$ for $s\ne0$ and $a(y)=t+1$ for every $y$.
+Fix $s\ne0$ and choose a $(t+1)$-space $U$ containing $T+Fs$.
+Take $0\ne z\in T\cap A$, possible since $t\ge e\ge3$. On $U$
+choose a linear form nonzero at both $z$ and $s$, and let $W$
+be its kernel. Then $W+Fs=U$. Moreover $W$ maps onto $U/T$ and
+$W\cap T$ maps onto $L/A$, since we can adjust any representative
+in $U$ or $T$, respectively, by a multiple of $z$.
+
+Normalize directions of $W$ outside $T$ to have a fixed nonzero
+image in $U/T$. They form an affine space of dimension $t-1$,
+of which exactly $q^{t-3}$ points lie in $A$. The remaining
+$q^{t-1}-q^{t-3}>q^{t-2}$ points span this affine space and hence
+linearly span $W$. A basis among them proves $c(s)=t$. In $U$
+the same normalization leaves $q^t-q^{t-2}>q^{t-1}$ local points,
+so they span $U$. As $U$ varies this proves $\langle J\rangle=L$
+and $a(y)\le t+1$ for every $y$. Equality follows because $t$
+local columns cannot span $T$.
+
+Compare any two omissions. The rank-one prices agree by
+\eqref{eq:rank-one}, since a scalar carrying the first omission to
+the second carries the whole support with it and $c$ is constant.
+If one operational price were strictly smaller, it would improve
+on rank one. By Lemma~\ref{lem:short-repair} an optimum would have
+no local helpers and would use fewer than $h$ external helpers.
+Indeed for $t\ge q$ use $t+1<h$, and for $t<q$ use
+$q+t-1<q^2+q+1\le h$.
+
+Each used direction rules out at most one class in $E^\times/F^\times$
+that would send it to the second omission. Choose $g\in E^\times$
+avoiding all these classes. The map
+\[
+                    x\longmapsto gB(g^{-1}x)
+\]
+still takes values in $D$ and has first coordinate $x$. Every
+transported direction is available in the second list, with any
+change of representative absorbed into the coefficient function.
+This contradicts strict improvement.
+
+Finally $d_G=3$ in each list by taking three points of a projective
+line avoiding the omission. In \eqref{eq:equation-price} the word
+term agrees by scaling $w$ by a scalar carrying one omission to the
+other, since $a$ is constant. Thus all equation prices agree as well.
+There are $(q^k-1)/(q^e-1)$ lines over $E$, attaining the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:gcd}
+Put $d=\gcd(k,t)$. The operational table determines every pair up
+to simultaneous scaling exactly when
+\[
+              d\le2\qquad\text{or}\qquad (q^d-1)/(q-1)\le t+1.
+\]
+Otherwise the largest ambiguity over all targets is
+$(q^k-1)/(q^e-1)$ for the least divisor $e\ge3$ of $d$ with
+$(q^e-1)/(q-1)>t+1$. Both statements persist with equation prices added.
+\end{corollary}
+
+\begin{proof}
+Every divisor $e$ of $d$ occurs. Over $E=\mathbb F_{q^e}$ take a
+generator $b$ of the field extension $L/E$ and put $r=t/e$.
+The $E$-span of $1,b,\ldots,b^{r-1}$ has multiplier field exactly
+$E$. A multiplier belongs to this span since it contains $1$.
+If its highest exponent were $i>0$, multiplying by $b^{r-i}$ would
+give degree $r<[L:E]$, outside the span. The result now follows
+from Theorem~\ref{thm:ambiguity} since the exceptional bound decreases
+with $e$.
+\end{proof}

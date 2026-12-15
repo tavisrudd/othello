@@ -1,0 +1,231 @@
+\section{How many containment tests determine the target?}\label{sec:depth}
+
+Fix a known spanning list \(G=(g_i)_{i\in I}\) of labelled helpers in
+an \(R\)-dimensional space \(V\) over \(F=\mathbb F_q\).
+The operator chooses a subset \(A\subseteq I\) and one tag \(z_i\in F\)
+for each \(i\in A\). A test returns the single bit
+\[
+  \left[T\times\{0\}\ \le\
+      \left\langle (g_i,z_i):i\in A\right\rangle\right].
+\]
+We ask how many such bits determine the subspace \(T\le V\).
+Each choice may depend on the earlier answers. We count the worst-case
+number of tests in a deterministic procedure that always identifies
+\(T\) exactly, with the ambient coordinates fixed.
+
+A basis of helpers already permits every hyperplane question.
+Given \(h\in V^*\), tag the basis by \(z_i=h(g_i)\). The lifted basis
+spans the graph of \(h\), so the answer says whether \(T\le\ker h\).
+Conversely, every test asks whether \(T\le U\) for the subspace
+\[
+ U=\{v\in V:(v,0)\in\langle(g_i,z_i):i\in A\rangle\}.
+\]
+Thus an upper bound using hyperplanes and a lower bound allowing
+arbitrary subspaces apply to every spanning list.
+
+Suppose \(\dim T=t\). A partial information set consists of \(j\)
+known functionals whose restrictions to \(T\) are independent.
+Equivalently, their span \(J_0\le V^*\) has dimension \(j\) and
+restriction to \(T\) is injective on \(J_0\). Only this independence
+is given. At \(j=t\) the functionals give coordinates on \(T\).
+Put \(c=R-t\) and \(N_i=(q^i-1)/(q-1)\), the number of one-dimensional
+subspaces of \(F^i\).
+
+\begin{theorem}[Exact depth]\label{thm:depth}
+For \(0\le j\le t<R\) and \(t\ge1\), the minimum worst-case number of
+tests with the given partial information set is
+\[
+                 D_j=c(q^t-1)+N_t-N_j.
+\]
+The same minimum holds for arbitrary containment questions \(T\le U\)
+and for hyperplane questions alone. If \(J_0\) is spanned by coordinate
+functionals of a helper basis, an optimal procedure uses at most \(t\)
+nonzero tags per test for \(q=2\) and at most \(t+1\) otherwise.
+\end{theorem}
+
+With no initial information the depth is \((c(q-1)+1)N_t\).
+Each additional independent coordinate saves exactly \(q^j\) tests
+when \(j\) are already given. For a line with \(j=0\), the depth
+\(1+(R-1)(q-1)\) is the upper bound of H\'eger, Patk\'os and
+Tak\'ats \cite[Theorem~1.3]{HPT}, who prove equality in the
+Desarguesian projective plane \cite[Theorem~1.1]{HPT}.
+Huang \cite[Sections~4.1--4.2]{Huang} proves equality for a guaranteed
+line in every dimension by following negative answers and applying
+affine blocking. For higher-dimensional targets we will need one
+affine blocking problem for each projective direction in a quotient.
+The partial information set changes the blocking requirement in
+exactly \(N_j\) directions.
+
+\subsection{Reading the restrictions}\label{subsec:depth-upper}
+
+Extend a basis of \(J_0\) to a basis of \(V^*\). Process its elements
+in order, retaining those whose restrictions to \(T\) are independent
+of the earlier retained restrictions. Start with the given \(j\).
+For a new element \(v\) and retained elements \(u_1,\dots,u_i\),
+test the possible relations
+\[
+           \left.(v-a_1u_1-\cdots-a_i u_i)\right|_T=0,
+           \qquad a\in F^i .
+\]
+Each trial asks a hyperplane question. While \(i<t\), a match gives
+the relation and \(q^i\) misses certify independence. Once \(i=t\)
+a match is certain, so the last possibility can be inferred.
+
+The independent steps cost \(\sum_{i=j}^{t-1}q^i=N_t-N_j\).
+Each of the \(c\) dependent steps costs at most \(q^t-1\), since
+before the last independent step it costs at most \(q^{t-1}\).
+The \(c\) relations vanish on \(T\) and have distinct last nonzero
+positions. They form a basis of the annihilator \(T^\perp\le V^*\).
+
+For the tag bound, order the dual helper basis with the given
+coordinates first. Each comparison uses at most \(i+1\) positions.
+In the binary case with \(i=t\), leave the all-ones tuple for inference.
+Every actual comparison then uses at most \(t\) positions.
+
+\subsection{Neighbours of the surviving subspace}\label{subsec:depth-lower}
+
+Pass to the dual space. The candidates for \(W=T^\perp\) are the
+\(c\)-spaces disjoint from \(J_0\), where disjoint means intersection
+zero. A question asks whether \(U^\perp\le W\). In any correct
+decision tree follow a negative answer whenever at least one remaining
+candidate permits it. Every affirmative answer on this path retains
+all remaining candidates.
+
+Let \(W\) be the unique survivor at the leaf. For each negative answer
+choose one projective point of \(U^\perp\) outside \(W\).
+Every candidate removed by that answer contains the chosen point.
+Thus the chosen points meet every other candidate. We count how many
+are needed just to meet the neighbours of \(W\), those candidates
+intersecting it in dimension \(c-1\).
+
+Fix a projective direction in \(V^*/W\) and choose \(x\in V^*\)
+whose image represents it. Each chosen point projecting to that
+direction has a unique representative \(x+w\) with \(w\in W\).
+Let \(B\subseteq W\) be the set of these \(w\). Each affine
+hyperplane \(w_0+H\) of \(W\) gives a neighbour in the full
+Grassmannian,
+\[
+                  W'=H+\langle x+w_0\rangle .
+\]
+Its points outside \(W\) project to this one direction, and their
+normalized representatives are precisely \(x+w\) for \(w\in w_0+H\).
+Whenever \(W'\) is admissible, \(B\) must therefore meet \(w_0+H\).
+
+Outside the image of \(J_0\) every such \(W'\) is admissible.
+In a direction belonging to that image choose \(x\in J_0\).
+Since projection is injective on \(J_0\), the only possible point of
+intersection with \(J_0\) is \(\langle x\rangle\). Thus \(W'\) is
+admissible exactly when \(0\notin w_0+H\).
+
+We give the short polynomial argument for the affine bounds of
+Jamison and Brouwer--Schrijver, whose history is recalled in
+\cite[Introduction]{BB}. If \(B\) meets every affine hyperplane
+avoiding zero, the polynomial on \(W^*\)
+\[
+                      \prod_{b\in B}(1-u(b))
+\]
+is the indicator of zero. Indeed for every nonzero \(u\) some
+\(b\in B\) satisfies \(u(b)=1\). In coordinates the same indicator
+is \(\prod_{k=1}^c(1-u_k^{q-1})\). Reduction by \(u_k^q=u_k\)
+does not increase degree, and the reduced representative is unique
+by the univariate root bound applied successively. Hence
+\(|B|\ge c(q-1)\). If \(B\) meets all affine hyperplanes, translate
+one member to zero and discard it. The remaining set still meets
+every hyperplane avoiding zero, so the bound increases by one.
+
+Summing over directions gives at least
+\[
+             N_jc(q-1)+(N_t-N_j)(c(q-1)+1)=D_j
+\]
+distinct chosen points, each requiring a negative answer.
+This proves Theorem~\ref{thm:depth}.
+
+\begin{corollary}[Incidence equality]\label{cor:depth-incidence}
+For every admissible \(W\), the minimum number of projective points
+outside \(W\) meeting all other admissible spaces is \(D_j\).
+The minimum is unchanged if only the neighbours must be met.
+\end{corollary}
+\begin{proof}
+The lower bound used only neighbours. Applying the point selection
+to the optimal procedure supplies a set meeting every other candidate
+for its surviving space. An automorphism fixing \(J_0\) pointwise
+can carry this space to any admissible \(W\), by extending bases
+of the two direct sums with \(J_0\). On the selected path of any
+optimal tree every answer is negative, the selected points are
+distinct and every direction attains its own lower bound. Otherwise
+the path would exceed \(D_j\).
+\end{proof}
+
+\subsection{The two ends of the search}\label{subsec:depth-chart}
+
+For \(c=1\) and \(j=0\) the answer is \(N_R-1\). In the dual space
+a nontrivial question can test equality with just one line.
+The same counting argument over a prime field occurs in the norm
+problem of Fromonot, Haiech and Vaccon \cite[proof of Theorem~4.1]{FHV}.
+
+With a full information set, choose coordinates in which
+\(T=\{(x,Mx):x\in F^t\}\) for a \(c\times t\) matrix \(M\).
+A hyperplane question tests \(M^{\mathsf T}z=y\) for prescribed
+\(z\in F^c,y\in F^t\). Reading one row at a time, with one value
+left for inference, costs exactly \(c(q^t-1)\) in the worst case.
+For prime \(q\) and \(t=1\) this is Yun's affine hyperplane search
+\cite[Section~5.2, Theorem~2]{Yun}. For binary \(F\) these are
+the matrix membership questions of Arunachalam, Gilani and Mande
+\cite[Section~2.1]{AGM}, who give a randomized lower bound of
+order \(c2^t\).
+
+\subsection{A dimension bound and an empty request}\label{subsec:depth-bounded}
+
+\begin{corollary}\label{cor:depth-bounded}
+Under the weaker promise \(j\le\dim T\le t\le R\), with restriction
+still injective on \(J_0\), the depth is \(D_j\) with \(c=R-t\).
+\end{corollary}
+\begin{proof}
+Run the same trials, allowing all possibilities until \(t\) independent
+restrictions are known. If the actual dimension is \(s\), independent
+steps cost \(N_s-N_j\). Charge \(R-t\) dependent steps at \(q^t-1\)
+each. When \(s<t\), the remaining steps cost at most
+\((t-s)q^s\le N_t-N_s\). The relations determine \(T\), including
+zero. For \(1\le t<R\) the fixed dimension subclass supplies the
+lower bound. For \(t=R\), follow the answers for \(V\). Each
+hyperplane with normal outside \(J_0\) is admissible, and only a
+query of that hyperplane itself separates it from \(V\).
+There are \(N_R-N_j\) such hyperplanes. The case \(t=0\) is immediate.
+\end{proof}
+
+A zero target is contained in every subspace. Suppose instead that
+the possibilities are the original fixed \(t\)-spaces, \(1\le t<R\),
+and a symbol for no request which always gives a negative reply.
+The depth is \(D_j+1\). The path selected among the \(t\)-spaces
+still needs \(D_j\) negatives and now needs a positive answer to
+exclude the symbol. Conversely, run the original tree, returning the
+symbol if no candidate remains. After an entirely negative transcript
+test a hyperplane containing the survivor. For \(t=1,j=0\) this gives
+Huang's zero-or-line count \cite[Section~4.2]{Huang}.
+
+\subsection{What a rank answer adds}\label{subsec:depth-rank}
+
+In Huang's rank model \cite[Lemma~2]{Huang} a query of width
+\(\dim U\) reveals \(\dim(U\cap T)\). For known \(1\le t<R\)
+a hyperplane returns \(t\) or \(t-1\), so the exact depth for
+hyperplanes alone is again \(D_j\). Allowing all widths from 1 to
+\(R-1\) gives an upper bound of
+\[
+                       R-1+t(R-t)(q-1).
+\]
+
+Indeed for any nonzero proper \(D\le V^*\) the rank of its restrictions
+to \(T\) is \(t-\dim(T\cap D^\perp)\). Retain independent restrictions
+from a dual basis by testing the rank after each proposed addition.
+The final decision is forced after \(R-1\) trials. For each remaining
+basis element \(v\), read its coefficients on the retained restrictions
+one at a time. Replace the retained \(u_i\) by \(v-a u_i\).
+The ambient family stays independent, and its restricted rank drops
+exactly when the coefficient is \(a\). As in Huang's coefficient
+tests \cite[Section~4.3]{Huang}, infer the last possibility by
+exclusion. Here each coefficient costs at most \(q-1\) tests of
+width \(R-t\).
+
+With a full information set only the coefficient tests remain.
+For \(t>1\), \(t(q-1)<q^t-1\), so these rank answers strictly reduce
+the cost even when the coordinates on \(T\) are given.

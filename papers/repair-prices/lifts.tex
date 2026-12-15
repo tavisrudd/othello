@@ -1,0 +1,217 @@
+\section{What the tags record about the list}\label{sec:lifts}
+Now let the list itself vary. Fix the labels $I$, the field $F$ and
+the positive target dimension $t$. The columns $g_i$ span $V$ and may
+include zeros and repetitions. Write $V_A=\langle g_i:i\in A\rangle$,
+$R=\dim V$ and
+\[
+ r(A)=\dim V_A,\qquad b(A)=\dim(V_A+T),\qquad
+ c(A)=\mathbf 1_{\{T\subseteq V_A\}} .
+\]
+Here $G$ denotes the matrix of the list. An isomorphism must send
+each column to the column with the same label, including its scale,
+and carry the target onto the target.
+
+\subsection{Three ways to retain a table}
+A full fibre at $i$ consists of all $(g_i,z)$ with $z\in F$.
+Call a selection a minimal repair if it spans $T\times0$ and no
+proper subset does. Its profile records the number selected in each
+fibre. First keep just the family $\mathcal P$ of sets of indices
+occurring as minimal repairs with one selection per occupied fibre,
+forgetting the tags.
+
+\begin{theorem}\label{thm:summaries}
+The following summaries determine exactly the data indicated.
+\begin{enumerate}
+\item The family $\mathcal P$ determines and is determined by $(r,c)$.
+It determines the number of minimal repairs of every profile even
+when the tag space is replaced by $F^\ell$ for any $\ell\ge1$.
+\item For each $D\subseteq I$, count the failing assignments with
+one tag at every index and all tags outside $D$ zero. These counts
+determine and are determined by $(r,b)$.
+\item The individual success bits for all assignments on $I$
+determine and are determined by the isomorphism class of $(G,T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We start with the individual bits. Let $C$ consist of the rows
+$(\phi(g_i))_{i\in I}$ for $\phi\in V^*$, and $C_0$ of those with
+$\phi|_T=0$. A row of tags nonzero on $\ker G$ supplies the entire
+vertical line by taking a combination with projection zero.
+Otherwise the span is the graph of $\phi$ for a unique $\phi$.
+Thus the failing assignments form $C\setminus C_0$. They span $C$,
+since for one such row $f$ and any $a\in C_0$ both $f+a$ and $f$
+fail. Taking the complement inside $C$ recovers $C_0$.
+Under $V\simeq C^*$ the columns are coordinate evaluations and
+$T$ is the annihilator of $C_0$. Conversely the isomorphism extends
+by the identity on tags.
+
+For the counts put $A=I\setminus D$. The failing rows supported
+in $D$ number
+\[
+                 q^{R-r(A)}-q^{R-b(A)}.
+\]
+Indeed the functional must vanish on $V_A$ but not on all of $T$.
+Taking $D=I$ gives $q^{R-t}(q^t-1)$ and hence $R$. At a positive
+entry the largest power of $q$ dividing it is the second term.
+Adding this back gives the first term. For a zero entry choose a
+maximal subset $B\subset A$ with $c(B)=0$, detectable by positivity
+at its complement. Modulo $V_B$, each column in $A\setminus B$
+alone spans the nonzero image of $T$. All these images therefore
+span the same line and $r(A)=b(A)=r(B)+1$.
+
+For profiles, write $Y$ for a basis matrix of $T$. Take ordered slots
+of multiplicities $m_i$ and let $M$ be their matrix of projected
+columns, $m=\sum_i m_i$, $r_0=\operatorname{rank}M$ and $d=m-r_0$.
+If $T$ is in the projected span, the number of minimal repairs is
+\begin{equation}\label{eq:profile}
+ \frac{N}{\prod_i m_i!}\ q^{\ell(r_0-t)}
+                      \prod_{a=0}^{d-1}(q^\ell-q^a),
+\end{equation}
+where $N$ counts solutions $MX=Y$ with no zero row. Otherwise the
+answer is zero. A dependent selection permits a deletion. For
+independent lifted columns the unique solution must use each row.
+Given $X$, the tag matrix must kill its image and be injective
+on $\ker M$. This use of an extra row on dependencies also appears
+in the lift construction of Bernstein and Walsh~\cite[Proposition 9]{BW}.
+The two spaces intersect trivially since $Y$ has rank $t$.
+Choose independent images for a kernel basis and arbitrary images
+for the remaining $r_0-t$ basis vectors. Independence forbids
+duplicate selections within a fibre, so forgetting order gives
+exactly the stated divisors. Finally, for a subset $U$ of slots let
+$I_U$ be its set of indices. Inclusion-exclusion gives
+\[
+ N=\sum_U(-1)^{m-|U|}c(I_U)\,q^{t(|U|-r(I_U))}.
+\]
+This proves sufficiency of $(r,c)$, including for $\mathcal P$.
+
+To invert, observe that $c(A)=1$ precisely when $A$ contains a
+member of $\mathcal P$, since zero tags realize every minimal
+projected repair. For such an $A$ choose a minimal projected repair
+$B\subseteq A$. It is independent. We claim that $C'\subseteq
+A\setminus B$ is independent modulo $V_B$ exactly when no member
+of $\mathcal P$ contained in $B\cup C'$ meets $C'$. Independence
+forces all the corresponding coefficients to vanish on projection.
+Conversely take a minimal dependence $D'\subseteq C'$ modulo $V_B$.
+The matrix on $B\cup D'$ has a one-dimensional kernel spanned by
+$a$ with every entry on $D'$ nonzero. Extend the solution on $B$
+by zero rows and add $aw$ for any nonzero row $w\in F^{1\times t}$.
+On its nonzero rows this solution uses all of $D'$ and the nullity
+is at most one. Formula~\eqref{eq:profile} with $\ell=1$ realizes
+that support. This proves the claim and gives $r(A)$ by adding
+$|B|$ to the maximum independent size in the quotient.
+For $c(A)=0$ take a minimal augmentation $D'$ disjoint from $A$
+with $c(A\cup D')=1$. Its columns are independent modulo $V_A$,
+since otherwise one could be deleted. Subtract $|D'|$ from
+$r(A\cup D')$.
+\end{proof}
+
+For a binary scalar target the three answers coincide. Indeed
+$b=r+1-c$ for $t=1$, and over $F_2$ subset inversion of the failure
+counts gives each individual bit since a support specifies a row.
+For a minimal binary base repair of size $m$ and one binary tag,
+\eqref{eq:profile} gives $2^{m-1}$ choices. These are exactly the
+even tag sets in the doubling construction of Choudhary and
+Bhaintwal~\cite[Theorems 2(i) and 3]{plotkin}.
+
+Both distinctions matter in general. For the six binary basis columns
+compare the planes with bases $(111000,000111)$ and $(110000,001111)$.
+Both require all six indices for containment, but adjoining the target
+to the first two columns gives ranks four and three. Over $q>2$ the
+lists $(1,1)$ and $(1,a)$ for $a\ne0,1$ with target $F$ have equal
+rank data. Tags $(1,1)$ fail only for the first list.
+
+\subsection{How many nonzero tags are needed?}
+Allow arbitrary subsets of the list, still with one tag per selected
+index and zero target tag. Count the nonzero tags in a single test.
+
+\begin{proposition}\label{prop:weight}
+The least weight bound sufficient to determine the labelled
+representation and target uniformly over all spanning lists is
+$\max(2,t)$ for $q=2$ and $\max(3,t+1)$ for $q>2$.
+\end{proposition}
+
+\begin{proof}
+Delete columns using zero tags down to a minimal repair. It is
+independent. Extend it to a basis as follows. For the current
+independent list $B$ choose a position $i$ of the original repair.
+Its coefficient row remains nonzero on $T$. To consider a new
+column at $j$, try tags $e_i$ and $e_i+e_j$ on $B\cup\{j\}$.
+Both fail if the enlarged list is independent. Otherwise their
+difference is nonzero on the unique dependence up to scale, so
+at least one test supplies the vertical line and succeeds.
+
+Use the resulting basis as coordinates. A test on it with tag
+row $u$ fails precisely when $u|_T\ne0$. For an extra column $a$
+with tag $v$ the enlarged test fails precisely when
+$u|_T\ne0$ and $v=ua$. Thus for every coordinate nonzero on $T$,
+varying $v$ gives the corresponding entry of $a$. For a coordinate
+vanishing on $T$ add one already known nonvanishing coordinate
+functional and subtract its value afterwards. This uses at most
+three tags, or two over $F_2$ where testing $v=0$ suffices.
+Section~\ref{sec:depth} gives the target from the basis within the
+claimed bound.
+
+For necessity take the basis of $F^{t+1}$ and a hyperplane with
+normal of weight at least two. No proper subset spans it. On the
+full basis only multiples of the normal succeed. For $q>2$ compare
+two nonproportional full-support normals. For binary $t\ge2$ compare
+two distinct normals of weight $t$. The labelled basis fixes all
+ambient coordinates.
+
+For $t=1$ request $Fe_1$. Over $q>2$ compare $(e_1,e_2,a e_2)$
+at $a=1$ and $a\ne0,1$. With at most two nonzero tags, a tagged
+first position needs both other positions with exactly one of them
+tagged, independently of $a$. An untagged first position suffices
+alone and without it recovery is impossible. Over $F_2$ compare
+$(e_1,e_2,e_3,e_2)$ and $(e_1,e_2,e_3,e_2+e_3)$. At weight at most
+one, success requires and suffices that the first position is present
+and untagged.
+\end{proof}
+
+\section{Keeping both tables}\label{sec:joint}
+Return to the omissions of Section~\ref{sec:omission}. Apply the tag
+experiment to the full list in an external block, retaining the marks
+that distinguish local and protected positions. The following count
+concerns this family.
+
+\begin{proposition}\label{prop:joint}
+One can label and scale the columns so that the full assignment table
+splits the $(q^k-1)/(q^e-1)$ inequivalent pairs into just two classes,
+of sizes
+\[
+          \frac{q^k-q^t}{q^e-1}\qquad\text{and}\qquad
+          \frac{q^t-1}{q^e-1}.
+\]
+Even the family of profiles $\mathcal P$ separates these classes.
+\end{proposition}
+
+\begin{proof}
+Write $A$ for the common codimension-two space used to choose the
+omissions. The group of invertible $F$-linear maps preserving $A$
+and $T$ acts transitively on points of $A$ outside $T$, and on
+points of $A\cap T$. Indeed extend a basis of $A\cap T$ separately
+in $A$ and $T$. The combined basis spans $L$. In the first case
+start the extension in $A$ with the omitted representative. In
+the second start the intersection basis with it. Match the resulting
+bases. The two counts are the numbers of $E$-lines outside and
+inside $T$.
+
+Within each class transport the labels and actual representatives
+from a single model by these maps. This preserves the local and
+protected index classes, though individual local representatives
+may move. Extending each map by the identity on tags preserves
+every spanning answer. The prices are insensitive to the choices
+of representatives and labels.
+
+Conversely the union of the independent $t$-sets spanning $T$
+consists exactly of the available points in $T$. Those points span
+$T$, so each extends to such a basis. Theorem~\ref{thm:summaries}
+recovers the union, whose size differs by one between the classes.
+\end{proof}
+
+In degree six over $F_2$ the split is eight and one. The tag table
+can recover every labelled linear dependence and still leave eight
+possible positions relative to field multiplication. What is the
+largest ambiguity for the two tables together when the support may
+omit more than one point?
