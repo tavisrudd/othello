@@ -232,9 +232,9 @@ orientation. Indeed the rank-six centering adds \(5/2\)
 to the half argument exponents of the algebraic block,
 the correcting character supplies \(1/2\) and cancels
 the argument shift, and the final twist subtracts 3.
-The singleton gives the trivial system. Keep the
-Galois realization, its labelled weights and the inert
-prescription on the fixed six-block as imports. In
+The singleton gives the trivial system. For a proof from the printed weaker interval, use
+[[file:odd-directed.org][the two-twist argument]] below. Keep the Galois realization
+and its local compatibility on the fixed six-block. In
 particular there exists \(h\in G_F\) acting on \(R\)
 by a primitive seventh root \(\zeta\). The joint prime
 choice gives \(1\notin\operatorname{Spec}R(\Phi_w)\)
@@ -303,7 +303,10 @@ Alternatively, if only split set containment is available,
 a nontrivial successive extension of trivial modules would
 give a nonsplit extension of a trivial line by a trivial
 line by taking a shortest nonsplit interval of a composition
-series. It is de Rham. The associated additive character
+series. Its initial submodule is trivial, possibly of
+dimension greater than one. Push out by a coordinate
+nonzero on the extension class. The resulting extension
+of two lines is de Rham. The associated additive character
 is unramified away from 29 by local class field theory,
 and at 29 by \(H_g^1(F_v,K)=H_f^1(F_v,K)=H^1_{\rm unr}(F_v,K)\)
 for the trivial module. Indeed the dual twist has no
@@ -357,3 +360,36 @@ need to assume semisimplicity of the cohomology. Remaining
 inputs are the actual fixed standard factors, pole theorem,
 local theta facts, comparison and the geometric lift.
 No claim to the general global packet formula follows.
+
+* Directed check at de3177be7
+:PROPERTIES:
+:ID: org:01a27850-afc8-7446-b26c-c3c2cb7d7bbb
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+[[file:odd-directed.org][Astra's check]] found no blocker and supplied a proof of
+the required labelled weights from the exact statement of
+deformation 2.3.3. The unstamped report SHA-256 is
+=e83d365cb250877320f8a613ac40439d8f4ffab4cf79e5d0c6d0ab7d0288bc56=.
+
+Use [[file:fixed-theta-transfer.org][the fixed Euler factors]]. In either orientation
+apply 2.3.3 to the two twists of the six-block by
+\(\mu^{\pm1}\). Both have weight bounds \([-1,6]\).
+Correct by \(\mu^{\mp1}|\cdot|^{-1/2}\) and twist by
+three. The systems agree by their Frobenius polynomials
+and semisimplicity. At each label the correcting characters
+have weights zero and one in some order. Intersect the
+two bounds to get \([-3,3]\). The determinant is the
+finite-order central character of the six-block, since
+the argument exponents sum to zero. Thus the six distinct
+weights sum to zero and omit exactly zero. This also
+agrees with the direct labelled calculation using
+[[file:allen-adjoint.org][Allen §2.1.2]].
+
+Use the ground-field quadratic character on the normalized
+determinant to name the two finite Witt classes. The
+display with \(\chi_V\) on Atobe p. 9 would give the same
+label twice for the trivial splitting. Only the unordered
+pair and the sum on p. 10 enter. In the real proof only
+BMM (3.2.1–2) were used, avoiding the adjacent misprint
+identified in the directed check.

@@ -1,0 +1,351 @@
+#+title: Directed check of odd-rank parity in sym5-fano-selmer
+#+date: 2026-12-14
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-299e401130d1
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+At =de3177be79ece4a70310917ce388827694908b29= I find no blocking
+defect in =odd-by-parity.org=. Under the stated imports this does
+remove the generic global multiplicity formula on the raised odd
+form from the proof of invariance of the detected lift. The
+essential comparison is between two possible real choices on the
+same group with identical full finite part. The sign is a product
+of local characters of a global determinant ratio. It requires
+neither multiplicity one nor an identification of the ramified
+member on the indefinite form.
+
+I would retain the argument with a more explicit citation or the
+short interval calculation below for the six Galois weights.
+There are two cautions about formulas adjacent to the cited
+statements and a minor clarification in the optional extension
+argument. Neither caution affects the formulas the proof uses.
+
+Line numbers refer to =odd-by-parity.org=. I checked the interfaces
+with =packet-forcing.org=, =fermat-lift.org=, =labels-audit.org=,
+the split relation and the frozen §6 sources. I used the indicated
+portions of Wu v2, Sun–Zhu v3, Atobe v1, Ichino v2,
+Bergeron–Millson–Mœglin v2 and LTXZZ on deformation v1.
+I take the pole theorem and the local theta results as theorems.
+I did not reprove the underlying Jiang–Wu or Paul results.
+The separate period construction, its fixed six-block
+identification, the prescribed local Galois data, middle
+concentration and the geometry of the lift remain inputs.
+In particular the earlier use of classification for the
+quasi-split rank-six auxiliary system still belongs to that
+construction.
+
+* Which finite and real representations enter
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-299dd5570d56
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+** Full away comparison, lines 17–43
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-299c8b2852f6
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+The test must be chosen inside the fixed definite finite isotype,
+with the dual dictated by the counting pairing. The fixed lift
+on the separate odd tower intertwines the full prime-to-\(p\)
+algebra as explained in =packet-forcing.org= lines 120–172.
+Level intersections, incidence pullback and trace, uniqueness
+of the Frobenius-fixed lift and proper specialization are the
+relevant steps. Upon restriction to that algebra the local
+invariants at \(p\) give only multiplicity spaces. A nonzero
+projection on another full finite part therefore identifies
+the away simple module. In particular it identifies the good
+inert components as well as the split ones. Split Frobenius
+density alone would not imply the required equality of standard
+Euler products by this argument.
+
+The fixed input in =06b-period.tex= lines 378–393, 454–468 and
+502–510 identifies the six-block and trivial singleton using
+almost-everywhere comparison. A dual choice replaces the six-block
+by its dual and preserves the singleton. Nothing here requires
+a classification of the other contributors on the raised group.
+The projector on the full finite part exists rationally because
+the full finite Hecke image is semisimple after comparison with
+the adjoint decomposition and its simple modules distinguish the
+finite parts with invariants. It is a combination of correspondences
+over \(F\) with coefficient scalars. Thus it commutes with the
+Galois action, including the chosen arithmetic Frobenius, even at
+a level where there are several copies.
+
+** Concentration and discrete series, lines 51–81
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-299ba8fdbe79
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+The compact real factor must be trivial to give cohomology.
+For the distinguished factor, Matsushima implies that any lower
+degree supplied by the same automorphic representation occurs at
+the same fixed level and localization. There is no cancellation
+between summands. For \(A_{\mathfrak q}\) the distinguished
+compact type in (3.2.1–2) of Bergeron–Millson–Mœglin occurs
+in degree \(a=\dim(\mathfrak u\cap\mathfrak p)\). The Casimir
+formula at trivial infinitesimal character makes the relative
+cochain Laplacian zero. Thus concentration forces \(a=6\).
+All noncompact root pairs are then separated. Refining ties
+among compact roots leaves \(\mathfrak u\cap\mathfrak p\)
+unchanged. The discrete series with parameter \(\rho\) for
+the refined ordering has trivial central character, the required
+infinitesimal character and lowest compact type \(2\rho_n\).
+The characterization cited in the note identifies the module.
+
+A source caution here is that the nearby (3.2.3) in the cached
+v2 prints \(\mathfrak l\cap\mathfrak k\) in the exterior-power
+formula. The usual relative expression uses the noncompact
+part. The note uses (3.2.1–2) and the Casimir calculation, so
+it avoids that display.
+
+The maximum pairing with the regular parameter in the exterior
+algebra of the tangent space occurs only on the wedge of all
+positive noncompact roots. The lowest compact type occurs there
+once and all higher types of the discrete series pair strictly
+higher. This verifies the one Hodge line per real occurrence
+in =labels-audit.org= lines 111–144. The noncompact directions
+give \((j-1,7-j)\) up to reversal, hence weight zero after twist
+three exactly at \(j=4\). A full finite projection contributes
+all its copies of these lines. Hecke compatibility with the Hodge
+filtration and smooth proper comparison transport this statement
+to the chosen labelled embedding at 29.
+
+* From the pole to coherent local problems
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-299a266f8b1d
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+** Pole and conventions, lines 89–146
+:PROPERTIES:
+:ID: org:01a27850-afbd-700a-9a2c-29992f6a7463
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+The compact real factor precludes a global isotropic line. The
+unitary group has no proper rational parabolic, so each relevant
+automorphic representation is cuspidal. With a common imaginary
+scaling of the form use a skew-Hermitian seven-space \(X\).
+The splitting character on \(U(X)\) is 1 for an even target.
+The character on the target may be \(\mu\) since its restriction
+is the quadratic character and the source has odd rank.
+
+Wu v2, arXiv:2104.11954, §1.2 and Theorem 2.3(1), pp. 7–9,
+use the standard base-change normalization explicitly stated
+before the theorem. With \(\chi=1\) the partial function equals
+\(L^S(s,\Pi^\natural)\zeta_F^S(s)\) or its dual-block version.
+The first factor is holomorphic and nonzero at 1 by the standard
+nonvanishing theorem for unitary cuspidal general linear
+representations on the 1-line. Temperedness of the fixed
+six-block, obtained before removing the unitary twist, suffices
+to remove finitely many local factors. Hence there is a pole at
+1. In Wu's first alternative \(1=(7+1-0)/2-3\), which gives
+lowest occurrence at most six. That alternative does not require
+an additional central nonvanishing or a separate maximal-pole
+argument.
+
+Wu's minimum runs over global Witt towers of the correct parity.
+Start at a nonzero occurrence in one such tower. Translate the
+other group to evaluate at its identity. In the conjugate-test
+convention a nonzero pure term gives locally an invariant pairing
+of the oscillator with the conjugate of the source. Unitarity
+identifies the smooth dual of that conjugate with the source.
+One can also project the theta function on the compact automorphic
+quotient to the chosen copy and freeze the other factors. Projection
+commutes with translations and preserves smooth vectors. At
+infinity one may take compact-finite vectors by density and
+continuity. This justifies the direction of the Hom in (1).
+Changing the target splitting multiplies by a target determinant
+character by Wu (1.1), without changing occurrence.
+
+If necessary add whole global hyperbolic planes to reach six.
+They preserve the fixed source splitting by taking trivial
+splitting there on each added plane. In the mixed model the
+extra action is pullback on Schwartz functions on \(X_v\).
+The modulus on \(U(X_v)\) is one and evaluation at zero is an
+equivariant surjection. Tensoring and composing with the previous
+local Hom works at every place, including the real places. The
+result is a coherent global \(Y\) of dimension six with the
+specified local occurrences. There is no need for a new global
+nonvanishing at the enlarged dimension.
+
+** Conservation and signs, lines 154–203
+:PROPERTIES:
+:ID: org:01a27850-afbc-7615-82b1-cba522ae64dc
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+For two occurrences with identical full finite part fix the same
+additive character and splittings. At a nonsplit finite place
+the two even Hermitian towers with this splitting are the pair
+in the unitary conservation relation. Sun–Zhu arXiv:1204.2969v3,
+Theorem 1.10, uses enhanced towers. The unitary specialization
+in Atobe arXiv:1610.07794v1 §§1.3–1.4, especially p. 10, is useful
+here because it explicitly fixes the characters and gives the
+sum \(2n+2\) for arbitrary irreducible smooth representations.
+The field has characteristic zero, including at the dyadic
+places. Two first occurrence indices bounded by six cannot sum
+to sixteen. Thus the two six-spaces are locally in the same
+tower. Split places give no choice.
+
+A caution about Atobe v1 p. 9 is that the displayed label for
+the towers uses \(\chi_V\) on the normalized determinant. For
+even \(m\) and \(\chi_V=1\) that expression is constant. Use
+the quadratic character of the ground field on the normalized
+determinant to distinguish the two classes. Only the unordered
+pair and the symmetric conservation sum on p. 10 are needed.
+
+At infinity Atobe 2.1(4) and 3.14(2) give the signature directly.
+The character of the source splitting occurs once at argument
+zero. In the two sign counts the factor
+\((-1)^{i-1}\eta(e_i)\) is positive for a positive coordinate
+and negative for a negative one. The zero therefore contributes
+to neither count. Equivalently in Ichino arXiv:2008.06174v2,
+§4.1 and Theorem 4.1(ii), take \(m_0=0,\ k=n-m=1\).
+Exactly one of \(p_1,q_1\) equals one and the other is zero, so
+\(r_1=s_1=0\). The two indices are \(p^++q^-\) and \(p^-+q^+\).
+This is the almost equal rank case of Paul. At the compact place
+the indices are \(3,3\). At the distinguished place the indices
+are \(3,3\) for \(j=4\), \(2,4\) for \(j<4\) and \(4,2\) for
+\(j>4\), up to interchange. Reversals leave parity invariant
+since six is even. The big occurrence from (1) suffices.
+
+The ratio of the two global determinants has quadratic character
+one at the finite places and the compact real place. Any common
+signed-determinant normalization cancels. The product formula
+forces character one at the only remaining real place. This
+excludes a mixture of middle and nonmiddle slots within one full
+finite part, with no restriction on multiplicity.
+
+* Six Galois weights from the printed interval
+:PROPERTIES:
+:ID: org:01a27850-afbc-7615-82b1-cba4188b5077
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+Lines 221–242 retain the labelled weights as an input. The actual
+statement in LTXZZ on deformation, arXiv:2108.06998v1, Proposition
+2.3.3(2b), gives regularity and an interval. That distinction
+matters. Here is a way to get the required weights using that
+statement and the usual weights of algebraic Hecke characters.
+
+Write \(\Pi\) for the fixed six-block in the appropriate orientation.
+By =06b-period.tex= lines 37–56 and 463–468 the argument exponents
+after removing the splitting character are
+\(\{-6,-4,-2,2,4,6\}\). The conjugate and dual versions have
+the same multiset. Apply Proposition 2.3.3 twice to
+\[
+               \Xi_\pm=\Pi\otimes\mu^{\pm1}.
+\]
+Both are cuspidal and conjugate self-dual since \(\mu^c=\mu^{-1}\).
+At each embedding the exponents shift by one in opposite directions.
+In Definition 2.3.2 the two tuples of archimedean weights are
+\((0,0,0,1,1,1)\) and \((-1,-1,-1,0,0,0)\) in some order.
+The characters remain distinct and have the required parity.
+Notation 2.3.1 therefore bounds both systems by \([-1,6]\).
+
+Correct each system by the algebraic Hecke character
+\(\mu^{\mp1}|\cdot|_F^{-1/2}\) and twist by three. At a given
+labelled place the two corrections have weights 0 and 1 in
+some order, since their infinity types are \(z^{-1}\) and
+\(\bar z^{-1}\) with cyclotomic weight \(-1\). The rank-six
+norm factor \(|\cdot|_F^{-5/2}\), the additional half power and
+the twist cancel. Both corrected systems have the same unramified
+Frobenius polynomials, so they are isomorphic by Chebotarev and
+semisimplicity. Their intervals after correction and twist are
+\([-4,3]\) and \([-3,4]\). Thus \(R\) has six distinct integer
+weights in \([-3,3]\) at each label.
+
+Its determinant agrees at good places with the central character
+of \(\Pi\), in the same orientation. That character is trivial
+at infinity since the argument exponents sum to zero and there
+is no remaining absolute-value factor. It has finite order by
+the ray class group, so the determinant has weight zero. Six
+distinct integers in this seven-element interval summing to zero
+omit exactly zero. This proves the required list. It avoids
+having to infer exact labelled weights from a single interval.
+
+At \(q_1\) the prescribed local six-block is irreducible, so the
+kernel of a nilpotent monodromy operator forces monodromy zero.
+Frobenius semisimplification preserves inertia. The prime-to-seven
+monomial image followed by the order-seven twist in
+=06b-period.tex= lines 239–261 supplies the scalar of order seven.
+The separate avoiding condition concerns the Frobenius upstairs
+at the moving prime. It survives dualizing and conjugating as
+specified. Neither assertion follows just from regular weights.
+
+* Galois separation and the integral conclusion
+:PROPERTIES:
+:ID: org:01a27850-afbc-7615-82b1-cba34ebc83b4
+:ADDED: [2026-12-14 Mon 23:08]
+:END:
+
+At the good split primes the degree-seven polynomial on the full
+finite part after twist three is the characteristic polynomial
+of \(1\oplus R\). The fixed realization and the geometric
+annihilator suffice. Density up to conjugacy and continuity give
+(8) for every group element. It is important to apply the
+annihilator to \(W\) itself in the last step.
+
+For the intervening separation only spectral containment is
+needed. In the joint algebraic image of \(W^{\rm ss}\oplus R\)
+it is a closed condition, for example by divisibility of
+\(((X-1)\det(X-R))^{\dim W}\) by the characteristic polynomial
+on \(W^{\rm ss}\). The image is reductive by faithfulness and
+complete reducibility. The kernel on \(R\) consists of unipotents
+and is normal, hence trivial in characteristic zero even in
+the disconnected case. The element giving the primitive scalar
+on \(R\) is therefore central of order seven in this image.
+
+Testing the seven translates gives exactly the two conclusions
+at lines 266–272. Any eigenvalue
+\(\lambda\ne1\) on \(W_1\) would require seven distinct roots
+of \(R(g)\). Thus every element acts unipotently there and
+semisimplicity of the module makes it trivial. On \(W_\zeta\)
+choose a translate avoiding the singleton to obtain containment
+in \(R(g)\) alone. In the representation ring the remainder on
+dividing the indicated power of the characteristic polynomial
+of \(R\) by that of \(W_\zeta\) has zero character coefficient
+by coefficient. Brauer–Nesbitt kills these virtual classes.
+All tensor and exterior constructions are de Rham at 29, as
+are their subquotients. Restriction and the labelled Hodge
+character preserve the identity. This proves containment of
+weight sets, which is sufficient even for repeated roots.
+Consequently \(W_\zeta\) has no weight zero.
+
+The fixed lift uses actual arithmetic Frobenius after the
+torsor return in =fermat-lift.org=. A power fixing
+the auxiliary labels alone would be insufficient for the avoiding
+condition. A nonzero projection gives a root one on the
+semisimplification. It must occur on \(W_1\), so at least one
+weight is zero. The real parity comparison forces all weights
+at the chosen label to be zero and therefore \(W_\zeta=0\).
+Now \(W\) has only eigenvalue one on every element. At the
+scalar element \(h\) the annihilating polynomial has a simple
+root one, giving \(W(h)=1\). Among the seven translates of
+any \(g\), at most six can have a root one on the translated
+six-block. At another translate the same simple-root argument
+gives \(W(g)=1\). This eliminates possible extensions directly.
+
+The alternative in lines 302–313 also works. I would add that
+a shortest nonsplit interval in a chosen filtration may have
+length greater than two. Its proper initial submodule is
+trivial, so push out by a coordinate nonzero on the extension
+class to obtain a nonsplit extension of two lines. The local
+de Rham condition and the absence of crystalline fixed vectors
+of the dual twist give the unramified condition at 29. Away
+from 29 inertia dies by local class field theory. Global class
+field theory leaves only the finite ideal class group, which
+has no nonzero additive character into the coefficient field.
+
+Finally all full finite projections supporting the chosen class
+are now fixed. Pairing with the integral lift descends the
+equivariance to the lattice because the scalar target is
+torsion-free. No integral isotypic splitting or multiplicity
+bound is required for the odd contraction.
