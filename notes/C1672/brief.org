@@ -1,0 +1,8 @@
+#+title: odd-symmetric-nonvanishing • Exponent revision
+Tavis approved continuing the proposed audit and integration after
+[[file:../C1671/2026-12-15-report.org][C1671]]. Retain the [[file:../C1659/brief.org][approved audience and headline]] and the
+[[file:../C1666/plan.org][guide plan]]. Give the reader the loss directly from powers and
+twist orders. Preserve the tower proof, first-deposit metadata and
+scope. Use the two complementary prime ranges and the two torus
+averages in §6. Keep positive proportion open. No new article,
+countermodel, computational claim or priority assertion.

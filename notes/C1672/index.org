@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1672
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved continuing C1671 in the existing paper
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27bd4-f044-7464-bc2a-b981b8b73d72
+:ADDED: [2026-12-15 Tue 15:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 15:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1672 — Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27bd4-f044-7464-bc2a-b9800a8582d4
+:ADDED: [2026-12-15 Tue 15:31]
+:END:
+
+Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27bd4-f044-7464-bc2a-b97ff9d6da95
+:ADDED: [2026-12-15 Tue 15:31]
+:END:
+
+Own notes/C1672, papers/odd-symmetric-nonvanishing, matching summary files and local mirrors. Require a targeted comparison, proof review and both release checks.
+
+* TODO Audit and integrate the full-range exponent in odd-symmetric-nonvanishing
+:PROPERTIES:
+:ID: org:01a27bd4-f044-7464-bc2a-b97e808cd8c3
+:ADDED: [2026-12-15 Tue 15:31]
+:END:
+
+Integrate the two-window count and explicit formula. Keep the countermodel private. See [[file:brief.org][brief]].
