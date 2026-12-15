@@ -397,6 +397,12 @@ main = "sym5_fano_family.tex"
 lane = "cubic-threefolds"
 
 [[paper]]
+id = "sym5_fano_rigidity"
+dir = "papers/sym5-fano-rigidity"
+main = "sym5_fano_rigidity.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
 id = "sym5_fano_second_fibre"
 dir = "papers/sym5-fano-second-fibre"
 main = "sym5_fano_second_fibre.tex"
