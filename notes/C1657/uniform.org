@@ -1,0 +1,201 @@
+#+title: A uniform cyclic count beyond the unit sieve
+#+date: 2026-12-15
+
+Use the hypotheses, exclusions, notation and initial projected lattices
+of C1655/escape.org. Fix a nonempty list and F,C,U. The analytic input
+is the indexed deletion identity of odd-symmetric-nonvanishing at
+9d69f9c21, sections/local.tex lines 145–164, together with the fixed
+integral span and nonvanishing implication in sections/period.tex.
+Use p sufficiently large in terms of the list and F. Write w=p−1,
+D=∑ 2n_i < w. Among primes in C congruent to 1 mod p, call those with
+total transition multiplicity at 1 equal to zero good, the rest bad.
+Use the actual signs, with all lifts of C. Let δ, β_d be their absolute
+prime densities (bad split by multiplicity d), β=∑ β_d, a=wδ. Put
+
+  λ_d=w^{1−d/(w−1)},    b=∑_{1≤d≤D} β_d λ_d.
+
+For every fixed m≥1 let N_m(X) count cyclic degree p^m fields of
+discriminant ≤X satisfying the simultaneous nonvanishing, class and
+finite splitting conditions of the draft, with ramification away
+from p and the exclusions. For Y=X^{1/(p^{m−1}(p−1))} we have
+
+  N_m(X) ≫ Y (log Y)^{a+b−1}                  (all sufficiently large X).
+
+The constant can depend on all fixed data. The unrestricted class-C
+benchmark is a+wβ=|C|/[F:Q] before subtracting one. Thus the gain b
+is positive and at most wβ. For fixed input the remaining deficit is
+at most wβ D log(w)/(w−1) = O(log p/p²). Indeed wβ=O(1/p)
+by the fixed-list trace union bound conditional on the sign fields
+(sections/primes.tex). We may require wβ<a/(12D), since a tends to
+|C|/[F:Q]>0. Positivity of β follows by prescribing one signed
+scalar as in C1655. No limit in m is required.
+
+* Good coordinates and the top term
+:PROPERTIES:
+:ID: org:01a27b2d-28de-711e-970d-fe96749d5aae
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Choose fixed good pivots P and a linear cancellation rule for U
+as in C1655/escape.org. For clarity, any attainable residue functional
+on U modulo p is attainable up to nonzero scalar at infinitely many
+good primes. Fix the action on FK_1(U) and the sign fields coming
+from the given prime. The determinant is one. The marginal residual
+images over this compositum are SL₂ by full image over the fixed
+enlarged F and perfectness over solvable extensions. The same trace
+union bound applies to every lift. Conjugating the Kummer action only
+scales the functional. Select a basis and solve linearly. Reserve also
+one good prime killing U with a fixed local character of exact order
+p^m via K_m(U). At all free primes and pivots use the order-p subgroup
+of the target. Pivots may be inactive. Keep a fixed generator for
+each local character group used below.
+
+Fix free good support R and bad support S, all disjoint from reserves.
+For r in R vary y_r in F_p, and at bad primes fix arbitrary nonzero
+exponents x_q. Apply pivot cancellation to the entire assignment.
+The product of projected indexed periods at the common level
+(including pivots and the reserved prime) is the evaluation of
+B_x in O[C_p^R], by linearity of the labels as in C1655. Here O
+contains all values and is the integer ring of a finite local
+extension. Reducing modulo its maximal ideal removes all fixed
+characters, including x and the fixed part of the pivot rule.
+Thus the reduction equals that obtained by setting x=0.
+
+At x=0 deletion of S gives the product of the good-level element
+and all bad transition factors evaluated on the Frobenius labels.
+This equality holds in the integral group ring by character separation
+in characteristic zero. The good-level element has unit augmentation
+because after reduction every remaining character is trivial and
+all the good transitions and projected seeds are units. Write z_r=g_r−1
+in the group ring and reduce modulo both the maximal ideal and the
+coordinate norms 1+g_r+⋯+g_r^{p−1}. The result lives in the truncated
+ring k[z_r]/(z_r^w) over the residue field. For each bad q define
+
+  L_q = ∑_{r∈R} a_{qr} z_r,
+
+where a_{qr} is the exponent of the order-p character at r evaluated
+at q plus the term from the pivot response to y_r=1. The Frobenius
+label minus one has linear part L_q in that ring. The bad transition
+product at q therefore starts in degree d(q) with homogeneous term
+a nonzero scalar times L_q^{d(q)}. Consequently if
+
+  H = ∏_{q∈S} L_q^{d(q)} ≠ 0  modulo (z_r^w),
+
+then the degree t=∑_{q∈S}d(q) term of reduced B_x is a nonzero
+multiple of H. This assertion is uniform in x. Adding further good
+variables preserves the test by setting them equal to zero in H.
+
+* Keeping all primes active
+:PROPERTIES:
+:ID: org:01a27b2d-28de-711e-970d-fe95381e1af3
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Before coefficient reduction the quotient by the norms is free on
+z^e with 0≤e_r≤w−1 by the monic relations Φ_p(1+z_r). Write B_x
+there with coefficients c_e. With v(ζ_p−1)=1, the minimum
+u=min_e(v(c_e)+|e|) is ≤t by the preceding paragraph. Evaluate at
+y in (F_p^×)^R, divide by a scalar of valuation u and reduce. These
+evaluations are well-defined on the norm quotient. They give a
+nonzero polynomial of degree ≤t and individual degrees ≤w−1
+since (ζ_p^y−1)/(ζ_p−1) reduces to y. The distinct minimal terms
+cannot cancel as formal monomials. For a lex leading monomial f the
+nonzero grid count is at least ∏(w−f_r), by induction on the leading
+coefficient in the first variable. By concavity of log this is at
+least w^{|R|−t/(w−1)}. Multiplying by all w^{|S|} choices of x gives
+at least
+
+  w^{|R|} ∏_{q∈S} λ_{d(q)}
+
+successful maps with every free coordinate active. Deletion at any
+inactive pivots shows nonvanishing at exact support. Conjugacy over
+the unramified fixed coefficient field gives every prime-to-p power.
+Powers divisible by p retain at most the good reserved component,
+covered by the unit proof. The seed covers the trivial character.
+Each field costs at most φ(p^m) maps.
+
+* A sparse exceptional set of rows
+:PROPERTIES:
+:ID: org:01a27b2d-28de-711e-970d-fe9454632661
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Process the selected bad primes in increasing order. At q in band
+j≤log log q<j+1 use only the selected good variables of log log r≤j/2.
+Suppose their number l is between aj/3 and 2aj, and at most aj/(6D)
+bad primes have been selected up to the end of this band. When the
+variables increase, the previous product stays nonzero by specialization.
+Choose any nonzero monomial z^e of that product, degree ≤aj/6.
+There are at least aj/6 unused coordinates i with e_i=0.
+
+For any 1≤d≤D, failure after multiplying by (∑ A_r z_r)^d requires
+vanishing of every coefficient of z^{e+d·1_i} for these i. Each
+such monomial survives truncation since d<w. Its coefficient is
+a polynomial of degree d in A_i with leading coefficient the old
+nonzero coefficient at e, involving otherwise only A_r in the
+support of e. Conditioning on those entries gives failure fraction
+at most (d/p)^{aj/6} among uniform rows. Union over d to avoid
+any independence assumption on the sign or residual tests.
+
+For M the product of pivots and these l good primes, the row of q
+is uniform on unit residue classes modulo M, since after conditioning
+on the pivot residues every entry is an independent surjective
+order-p symbol plus a constant. This describes residue classes only.
+For actual primes, log M≤O(1)+2aj exp(j/2). Throughout the band,
+M≤√x at x≥exp(exp j) for all sufficiently large j. Brun–Titchmarsh
+in each exceptional class gives at most O(η_j x/log x) primes up to
+x there in aggregate, η_j=D(D/p)^{aj/6}. Partial summation over
+the band gives exceptional reciprocal mass O(η_j). This bound is
+uniform in all previously selected rows. No growing-field Chebotarev
+or distribution assertion conditional on badness is used.
+
+* Counting supports
+:PROPERTIES:
+:ID: org:01a27b2d-28de-711e-970d-fe938c49b7ac
+:ADDED: [2026-12-15 Tue 12:28]
+:END:
+
+Take Z=Y^c for sufficiently small fixed c>0. Independently include
+each free good prime ≤Z with odds w/r and each bad prime ≤Z of
+band j≥J with odds λ_{d(q)}/q. Here J is a large fixed integer.
+Omit reserves and pivots. The normalizing Euler product is
+≍ (log Y)^{a+b} by Chebotarev Mertens for fixed strata. With
+probability bounded below independently of Y all of the following
+conditions hold.
+
+1. In every band J≤j≤floor(log log Z) the above count bounds hold.
+   The good mean is aj/2+O(1) and the bad mean through that band
+   is ≤wβ(j+1)+O(1), even with the final band truncated. By
+   exponential Markov bounds for independent Bernoulli sums the
+   failure probabilities are O(exp(−c₁j)) for some c₁>0. The sum
+   is small for large J.
+2. No selected row kills the product. First expose all good choices.
+   For each q expose the bad selections strictly before q and use
+   the current product, stopping after a failure. On histories with
+   the requisite counts so far the exceptional harmonic estimate
+   applies. To justify summation with changing history, subdivide
+   each band at selected bad primes. After each selection (also at
+   band start), the next selected prime in the remaining band is
+   exceptional with conditional probability at most O(wη_j) by
+   the union bound with that history frozen until the next selection.
+   Allow at most 1+floor(aj/(6D)) such trials before violating the
+   count bound. The resulting sum over j≥J is small. There is no
+   conditioning on future counts.
+3. The product d' of selected primes is ≤Y^{1/3}. The expected log
+   product is at most 2w log Z for large Z by the prime number
+   theorem. Markov gives the desired small loss by choosing c small.
+
+These estimates follow by a union bound, for example making each
+loss below 1/5. The empty bad prefix has product one. At the end
+adjoin all remaining selected good variables by specialization.
+Thus qualifying supports have total reciprocal mass with the grid
+weights ≫(log Y)^{a+b}.
+
+Let A be the square of the product of all fixed pivots and reserves.
+Append one good prime in (Y/(2Ad'),Y/(Ad')]. There are ≫Y/(d' log Y)
+choices uniformly by fixed-field Chebotarev. This enlarges R without
+spoiling H. The appended prime is uniquely largest and all selected
+primes stay active. The tame discriminant formula bounds the normalized
+cost of the reserved factors by A since (1−p^{−m})/(1−1/p)<2.
+Summing the grid count and dividing by the bounded field multiplicity
+proves the assertion for every sufficiently large Y.
