@@ -38,9 +38,9 @@ Reconstruct the selected claims from the linked evidence. Compare the new scope 
 - [X] Primary readers know stabilizer Paulis and cleaning. For adjacent quantum complexity readers relate singular values to survival of all superpositions in a subspace by the variational principle.
 - [X] Put =thm:uniform-target= and the quantifiers after =thm:target=. Reuse completed tests, estimate concentrations on a spectral fraction, remove colours by changing only one letter, descend by averaging, then force a crossing. The hard part is to bound total test energy from a fraction of inputs. State the global and local hypotheses separately in =thm:fraction=. Give the cylinder example after the array theorem. Keep protocol costs and recovery outside scope. Proofs in text, no computation or formal layer.
 - [X] Comparison and calibration below. The proofs give direct comparisons only. No novelty or citation graph inference.
-- [ ] Freeze assembled revision and request cold journal report.
+- [X] Freeze assembled revision and request cold journal report.
 - [ ] Compare inferred audience, claims, proof and limits to charter, log dispositions.
-- [ ] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
+- [X] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
 - [ ] Resolve blockers and check export and mirror separately.
 
 * Comparison and calibration

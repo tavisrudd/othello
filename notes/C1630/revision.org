@@ -1,0 +1,24 @@
+#+title: transversal-survival · revision and review
+#+date: 2026-12-14
+
+* Review freeze
+:PROPERTIES:
+:ID: org:01a277ed-69a5-701a-9d4c-8534588baa85
+:ADDED: [2026-12-14 Mon 21:19]
+:END:
+
+Working note 408df9850, compared with d69cd079d, approved [[file:brief.org][charter]]. Independent cold report and calibrated disposition pending with coordinator. No release instruction implied.
+
+- =make update && make check= in papers/transversal-survival rebuilt and reproduced 26 pages. PDF text inspection places the distance theorem on p. 1, prescribed-target comparison on pp. 2–3 and proofs in §§4–6 and 9. No figures or guide in baseline. Title, README lede and abstract retain general scope. Process-word search found only the protected disclosure. Mandatory text unchanged. Mirror and release checks separate.
+- TeXcount words in text excluding references and disclosure, all mathematical sections, 5610 to 10519. Growth buys the proof of the arbitrary-distance bound, the local energy lemma and sharp examples, the spectator extension and both cylinder constructions. Reused interpolation and cleaning. The original exact torus and finite theorems retain their source and labels.
+- Directed proof audit [[file:../C1622/second.org][spectators and cylinders]], [[file:../C1622/mixed-check.org][fraction]], [[file:../C1622/quantile-check.org][energy]]. These support the mathematics, not a referee disposition for the assembled paper.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277ed-69a5-701a-9d4c-85333ebe50fe
+:ADDED: [2026-12-14 Mon 21:19]
+:END:
+
+- Settled by ej + tt. Invertibility of the current compression suffices in arbitrary distance. The two children I,Q give the cross estimate directly. No conjugation by a nonunitary inverse or separate restart tree is needed. The same argument applies to each two-dimensional spectator compression with a large second diagonal entry.
+- Settled. Local mean failure cannot be controlled from a larger fraction in general. Alternating a transposition on regular rows alone gives the obstruction for every s≥2 with separate partitions per check. The interpolation and rank estimate retain the sharp limiting fraction for matched partition sizes.
+- Open. The uniform exact ceiling for unbounded N when s≤r−1 needs a dimension-free lower bound at the deepest nonleaf or another argument. The current result states the exponentially small deficit. Equal filtered Pauli spaces fail to determine best-input cost. No replacement invariant is claimed.
