@@ -1,0 +1,75 @@
+#+title: transvection-paths · exact local group
+#+date: 2026-12-14
+
+* Charter
+:PROPERTIES:
+:ID: org:01a2779e-3f3b-764d-a84b-fd0f596d4eb7
+:ADDED: [2026-12-14 Mon 19:53]
+:END:
+C1620 cubic-threefolds. New article with no previous PDF. Tavis authorizes local publication preparation with focused editorial scope and separate audiences on 14 December. I selected one article combining the basis, index and redundant-list theorems. Distinct from paired-division-fields, whose question is the common Galois subfield and whose two-star proof needs none of these exact subgroup results.
+
+Primary community local group theory, specialist algebra journal. Determine the closed group from given generators, rather than deducing what a Galois image contains. Assume local fields and symplectic linear algebra. Arithmetic readers need the distinction between powers in a basis and mere residual spanning. Explain the pairing contraction before the criterion. Main thm:paths. Proof route: word expansion gives walk bounds, a shortest path bars cheap jumps, a nested commutator forces all vertices to occur, leading tensors allow correction at each depth, summing missing coordinates gives every index. Protect the tied shortcut explanation and depth one. Finish with symplectic reduction, an integral chart and odd-prime Smith factors. Positive exponent valuations required. No claim of an additive count for dependent lists at two. No computational input or guide.
+
+* Proof and calibration
+:PROPERTIES:
+:ID: org:01a2779e-3f3b-764d-a84b-fd0e584f9284
+:ADDED: [2026-12-14 Mon 19:53]
+:END:
+[[file:../C1573/tolls.org][Basis proof at 96feeb4df]], [[file:chart.org][chart at 0fc0ca5a4]]. Directed Astra checked both. State existence of a representative, not uniqueness. [[file:../C1573/weighted-sources.org][Pinned source comparisons]], partial reads only. Yelton Proposition 3.1 and Remark 3.4 give sufficient exponents, so lead with exact membership and give the chain as a sharpness example. Shchegolev Theorem 1 uses large elementary blocks, so state the precise generating set. El Maazouz et al. Proposition 6 and Corollary 9 characterize closure for matrix orders, so explain why a divisibility argument still leaves generation to prove. Credit the topology and index contributions separately from antecedents. No global priority claim.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
