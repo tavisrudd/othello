@@ -362,6 +362,195 @@ denominator attains π/2, and for odd denominator q the nearest
 residue has exactly the distance π/(2q). This proves exhaustion.
 For example the pair (2/√3,√3) is sharp between the two endpoints.
 
+* Second term for the mean when r ≪ N ≪ r²
+:PROPERTIES:
+:ID: org:01a277b4-7c8c-7518-81bb-5c34f3ed5abb
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+In the regime w→0 and rw→∞ I obtain
+
+  A_d(L) = w − (11/12)w² + o(w²).
+
+Here and below ≪ in the heading means little-o. In this regime switching
+r to d in w costs o(w²). The mechanism has three parts. Near equality
+determines the weak limit of both microscopic tail measures. Rational
+damping attains the sharp total added mass up to o(w²). A symmetric
+extreme point prevents splitting each limiting tail atom over several
+grid nodes. Weak convergence alone would give only one inequality.
+
+** The limiting tail masses for all asymptotic mean minimizers
+:PROPERTIES:
+:ID: org:01a277b4-7c8c-7518-81bb-5c33da5ad7bb
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+This step only requires r→∞, w→0 and P/w→1. Order the two dominant
+nodes u<v. By the paper's location corollary v=u+h and u→0. Push the
+two tail measures divided by w to the line by y=r(x−u), calling the
+result ν_0 and ν_1 in left and right order. Each mass is ≤1/2+o(1)
+by the mean expansion.
+
+They are tight. Use the localized test in the peak proof with fixed ε.
+On |y|>T replace its cutoff parameter l by the nearest odd integer
+to r/√T, with this same l used on the whole interval. For fixed large T
+this gives |p|≤O(1/T) on the indicated tail, by the formula for D.
+At v the difference divided by w tends to
+(1−2ε)(1−2/√T), since z→0 and D(v)→1. Moment matching and the total
+mass bound show that the sum of the masses outside [−T,T] has limsup
+O(ε+1/√T). Take ε↓0 and then T→∞.
+
+For any common subsequential limit, denote the difference by ν.
+We claim that ∫exp(ity)dν(y)=it for |t|≤1. For 0<t≤1 take n/r→t,
+1≤n≤r. Use the test T_n(z+a(x−u)) with a=1−π/n and the nearest
+zero z to au, orienting for positive derivative. It is bounded by one
+and tends on compact y-sets to sin(ty), since z→0. Its difference
+between v and u divided by w tends to t by the local phase expansion.
+Choosing the nearest extremum instead and orienting for value one
+gives cos(ty) and difference quotient tending to zero. Both choices
+have |z−au|≤π/n. Tightness and moment matching prove the claim, with
+negative t by conjugation and zero by continuity.
+
+At t=1 the imaginary part saturates the mass bound. Consequently ν_0
+is supported where sin y=1 and ν_1 where sin y=−1 in the limit. At
+y_k=π(k+1/2), k∈Z, exponential orthogonality on [−1,1] yields
+
+  ν({y_k}) = (1/2)∫_{−1}^1 it exp(−ity_k)dt = (−1)^k/y_k².
+
+Thus all subsequences have the same limits. Parseval gives
+Σ_k 1/y_k^4 = (1/2)∫_{−1}^1 t²dt = 1/3, split equally by reflection.
+For either original tail, the sum of squared probabilities is therefore
+at most (1/6+o(1))w². Indeed group the masses in disjoint small intervals
+around finitely many limiting atoms, square the group totals, then use
+tightness and exhaust the atoms. Equality holds if around every fixed
+limiting atom a sufficiently small interval eventually contains at
+most one occupied tail node.
+
+** Lower estimate for the second term
+:PROPERTIES:
+:ID: org:01a277b4-7c8c-7518-81bb-5c32af8b16e0
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+For a mean optimum use the larger tail mass e. The paper's phase test
+has value difference sin((1−π/r)w)=w+o(w²) in this regime. Hence
+2e≥(1−e)(w+o(w²)), or e≥w/2−w²/4+o(w²). The cost of this sector
+is twice e less e² and its tail collision probability. The preceding
+bound gives the asserted coefficient −1/2−1/4−1/6=−11/12.
+
+** A rationally damped LP bound
+:PROPERTIES:
+:ID: org:01a277b4-7c8c-7518-81bb-5c312427df66
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+For central adjacent atoms the added mass in =eq:dual= obeys
+
+  τ ≤ w(1+O(w²))  whenever w→0 and rw→∞.
+
+Take a sufficiently large fixed A, put σ=Aw, m=ceil(rσ), and set
+
+  W(x)=[(1+σ²)(1−x²)/(1+σ²−x²)]^m,
+  Q(θ)=W(cos θ)p(cos θ),    B=||Q||∞.
+
+Here 0≤W≤1, W(0)=1. We give the needed rational Bernstein bounds
+directly. In the coordinate z=exp(iθ) the rational function Q has
+possible poles of orders r at zero and infinity, and of orders m at
+±b and ±1/b where b=√(1+σ²)−σ. Set
+
+  J(z)=z^r [(z−b)(z+b)/((1−bz)(1+bz))]^m.
+
+This has modulus one on the unit circle and degree s=r+2m there.
+The product QJ is regular on the closed disk and bounded by B there.
+Reflection across the circle, using the reality of Q, thus bounds
+|Q| by B max(|J|,1/|J|) near the circle away from poles and zeros of J.
+
+Two elementary consequences will control the sampling.
+
+1. On a complex disk of radius c/r about any point of the unit circle,
+   |log |J||=O(1), for small absolute c. Indeed each distance in the
+   nontrivial factors is at least a constant times σ on the circle,
+   so the change in log modulus is O(1+m/(rσ)). Cauchy estimates on
+   these disks give ||Q''||∞≤C r²B in the angular variable.
+2. On disks of radius cσ about ±1 the same argument gives
+   |log |J||=O(rσ+m)=O(m). Since Q vanishes to order at least 2m
+   at each of ±1, division by the corresponding power and the maximum
+   principle bound it by B exp(Cm)(|z∓1|/(cσ))^(2m).
+   Thus a maximizer θ_* with B>0 satisfies δ=|sin θ_*|≥c'σ for an
+   absolute c'>0. The constants in both steps are independent of A.
+
+Take a node of controlling sign within 2h of cos θ_*. Since h/σ²=o(1),
+its sine is comparable to δ and the angular displacement is O(h/δ).
+Taylor expansion at the maximum now gives
+
+  B ≤ W(x_j)+C(w/δ)² B.
+
+If |cos θ_*|≤1/2 then B≤1+O(w²). Otherwise |x_j|≥1/3 eventually and
+
+  1−W(x_j) ≥ σ² x_j²/(1+σ²−x_j²) ≥ c'' σ²/δ².
+
+Choosing A sufficiently large absorbs the entire error and gives B≤1
+in this case. In particular the sampled bound is uniform.
+
+A sharper first derivative estimate is needed only near the center.
+Writing J(exp(iθ))=exp(iΦ(θ)) with a continuous lifted argument gives
+
+  Φ' = r + m Σ_{a=±b}(1−b²)/|exp(iθ)−a|².
+
+We have |Q'(θ)|≤B Φ'(θ). To prove it, suppose the strict reverse at
+some point. Take a cosine of phase Φ plus a constant shift, with
+amplitude slightly above B, matching Q at that point with the same
+derivative sign but smaller derivative magnitude. Between its 2s
+successive extrema on the circle there must be a crossing in each
+interval. In the interval of the matched point the sign of the
+derivative difference forces two further crossings, one on either
+side. Yet Q minus this cosine has at most 2s zeros with multiplicity,
+since its only possible poles are the listed poles of Q, of total
+order 2s. It cannot vanish identically by amplitude. This proves
+the derivative estimate.
+
+On |x|≤3h we now have Φ'=r+O(mσ)=r(1+O(w²)), W^(-1)=1+O(mσ²h²)
+and (W^(-1))'=O(mσ²h). The chain rule gives |p'|≤r(1+O(w²)),
+proving the LP bound by integration. The gain over polynomial
+damping is that the extra phase derivative at the center is of
+order mσ even though the poles suppress the ends on scale σ.
+
+** Attainment without splitting tail atoms
+:PROPERTIES:
+:ID: org:01a277b4-7c8c-7518-81bb-5c305ecf5c3a
+:ADDED: [2026-12-14 Mon 20:17]
+:END:
+
+Use the largest N'≤N congruent to 1 modulo 4 and the least odd d'≥d.
+The new w' differs from w by O(w/r+w/N)=o(w²), and the regime is
+unchanged. We can use these stronger moment constraints and the smaller
+grid by the original realization theorem, with the idle parity bits
+still chosen at distance d. Suppress primes in this paragraph.
+
+The central pair −h/2,h/2 is in even, odd order. Reflection and sector
+exchange preserve the correction LP. Averaging gives a symmetric optimum.
+For r=2k there are only k odd moment equations on the reflection orbits
+of added masses, since the even moments cancel automatically. Choose
+a basic optimal solution with at most k nonzero orbits. The final
+support has size at most 2+2k=d+1, hence exactly d+1 by the Vandermonde
+rank. Thus no orbit adds mass at the two principal nodes and the
+occupied parities strictly alternate.
+
+By complementary slackness, every added node has the dual polynomial
+value +1 on even nodes and −1 on odd nodes. On every fixed microscopic
+window |x|≤T/r this polynomial has derivative at most 2r eventually.
+Indeed the rational argument above applies with W^(-1)=1+O_T(mσ²/r²)
+and inverse derivative O_T(mσ²/r) throughout that window. Consecutive
+added nodes on the same side of the central pair therefore have spacing
+at least 1/r. The cost is asymptotically optimal by the LP bound and
+the original mean theorem, so the tail limit applies. Its atom squares
+are attained on each side of the sector comparison, since every fixed
+limiting atom is away from the central pair and the added nodes are
+separated on that scale.
+
+Finally e=τ/(2+τ)≤w/2−w²/4+o(w²) in both sectors, and subtracting the
+tail collision probability (1/6+o(1))w² gives the matching upper bound.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a277b0-fdf8-76cb-b84e-f49d3aaf51b8
@@ -388,3 +577,10 @@ simple bounds can miss.
   linear program. A closed form between the explicit equality points
   would require sharp trigonometric majorants under all cosine constraints.
   The variable-generator question needs a different reduction.
+- Settled by the further ej + tt pass. The tail atoms of every mean
+  optimizer have a universal weak limit. Their squared masses explain
+  the 1/6 component of the second coefficient. Rational damping and
+  a basic symmetric solution give the −11/12 coefficient when rw→∞.
+  At bounded rw the degree rounding in this proof costs too much.
+  A uniform second term there would need a sharper centering rule and
+  an attainment argument that handles both degree parities.
