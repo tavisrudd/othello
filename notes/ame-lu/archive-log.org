@@ -44,6 +44,7 @@
 - [2026-12-14 Mon 21:25] [[file:../C1627/index.org][C1627]] — Reviewed and built cycle-power-cusps. Clean local v0.1.0 verified. See release.org.
 - [2026-12-14 Mon 21:25] [[file:../C1630/index.org][C1630]] — Reviewed and built transversal-survival. Clean local v0.3.0 verified. See release.org.
 - [2026-12-14 Mon 21:25] [[file:../C1632/index.org][C1632]] — Reviewed and built transversal-leakage-cost. Clean local v0.2.0 verified. See release.org.
+- [2026-12-14 Mon 21:30] [[file:../C1633/index.org][C1633]] — Reviewed and built local-circuit-traversal. Clean local v0.2.0 verified. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

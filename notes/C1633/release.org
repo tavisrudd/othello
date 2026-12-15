@@ -6,3 +6,7 @@ See [[file:brief.org][scope and approval]] and [[file:cold.org][independent revi
 I checked the branch overlaps for both strict superpositions and full transfer, the probability conservation in the long circuit and the split-component argument for short circuits. The equality condition describes attainment of the traversal lower bound, which may be strictly below a constrained minimum. No separate hardness implication is claimed.
 
 - [X] The reader independently identified the local gate problem, attainable transfer constant and separate energy application at 6ce1a9b73. Accepted M1 and M2 at 9c7290990. Checked the amended attainment condition on p. 2 and that cor:distance now restricts every circuit gate to the family defining its filtration. The opening states the two transition widths and distinguishes commutation before flagging. The circuit construction now motivates the balance of transferred probabilities in advance. L1–3 addressed. No mathematical blocker left in the reviewed scope.
+
+[[file:revision.org][Calibrated decisions, proof and style checks]].
+
+- [X] Authority 17da62ad1, guarded plan and audit clean, manifest 45e1c5688c011685e3b963c117817bb93a716dabcf31c716de81317b3d3925f2 verified. Compared all source and PDF bytes, mandatory disclosure in both places and release materials. Clean mirror make check. Local v0.2.0 at 00204ca0dda88ec7562105dbb509d4d96c22207f. Tavis handles publication.

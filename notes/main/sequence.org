@@ -10,7 +10,7 @@
 
 Weight the next check by the value of dating a distinct result, its readiness and the work left to verify it. An earlier deposit covers only the claims it contains. See the [[file:../C1601/ev.org][DOI-weighted decisions]] and [[file:../C1601/map.org][packet map]].
 
-Finish [[file:../C1633/brief.org][C1633 · local-circuit-traversal]] first. Check the uniform transition across the energy threshold and the exact small circuits. Then return to flagship verification.
+Return to [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] for independent verification. Before the next circuit revision, test the [[file:../C1633/seven.org][seven-gate obstruction]] separately.
 
 Keep author follow-up with Tavis ([[file:../C1628/index.org][C1628]], [[file:../C1579/index.org][C1579]], [[file:../C1591/index.org][C1591]]).
 
