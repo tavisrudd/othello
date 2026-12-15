@@ -1,5 +1,6 @@
 """Assemble the private C1638 proof records. Run with Python 3 and Pandoc.
-Pass a temporary output directory, then run XeLaTeX twice there.
+Pass a temporary output directory and optionally --extras for the supplement.
+Run latexmk -xelatex there.
 The Org records are authoritative. This does no mathematical computation.
 """
 from pathlib import Path
@@ -85,8 +86,56 @@ Finite inputs retain the verification assumptions of the cited papers.
 No priority assessment or new formal verification.}
 \clearpage\tableofcontents
 """
+extras = sys.argv[2:] == ["--extras"]
+if extras:
+    parts = [
+        ("extra-dichotomy", "The exact ambiguity of repair prices"),
+        ("extra-lifts", "What minimal repairs retain"),
+        ("extra-tag-table", "From a tag table to exact decision counts"),
+        ("reductions", "Underlying constructions"),
+    ]
+    tex = tex.split(r"\begin{document}")[0].replace(
+        "Extensions of compositional-recovery", "Repair prices and lifted repairs"
+    ) + r"""\begin{document}
+{\Large\bfseries\color{ink}Repair prices and lifted repairs}\par
+{\large Supplement to the research notebook \hfill C1638}\par
+The storage operator knows the public codes, block boundaries, helper
+prices and target. There is no adversary. The question is which features
+of the construction the operator can read from a given summary alone.
+All costs of reading a table count entries, without charging for the
+calculation of an entry.
+
+\bigskip\hrule\medskip
+\textbf{How much ambiguity can a price leave?} Part 1 gives a criterion
+in terms of a subfield. Read its last section for the sharp count.
+Already in dimension three over the binary field, nine different
+answers can fit one table in degree six. P1--P5 refer to Part 1 of
+\texttt{records.pdf}. The weighted experiment R2 is in Part 4 here.
+
+\textbf{What does one extra coordinate record?} Part 2 starts with
+the sets of occupied fibres. Part 3 keeps successively more detail.
+Its final theorem counts the decisions needed for a fixed helper list.
+Each additional independent target coordinate saves exactly a power
+of the field size. R3 in Part 4 gives the counting formulas.
+
+\textbf{Attribution.} The guaranteed-line case is due to Huang,
+building on H\'eger, Patk\'os and Tak\'ats. The chart calculation
+uses the classical affine covering bound. See the decision and
+subspace audits for the overlap with Yun and the other sources.
+Letter keys in Part 4 refer to \texttt{audit-inverse.org}.
+
+\vfill
+{\small\color{ink}Private proof records\quad / \quad 15 December 2026.
+The Org sources in \texttt{notes/C1638} govern. No priority verdict,
+formal verification or publication decision.}
+\clearpage\tableofcontents
+"""
 for stem, title in parts:
     s = (src / (stem + ".org")).read_text()
+    if stem == "reductions":
+        s = s[s.index("* R2."):s.index("* R4.")]
+    if extras:
+        s = re.sub(r"\{(k|d|\\ell)\\brack\s*(\w)\}", r"\\genfrac{[}{]}{0pt}{}{\1}{\2}", s)
     s = re.sub(r"(?ms)^:PROPERTIES:\n.*?^:END:\n", "", s)
     s = re.sub(r"(?m)^#\+.*\n", "", s)
     s = re.sub(r"\[\[file:[^]]+\]\[([^]]+)\]\]", r"\1", s)
@@ -113,4 +162,4 @@ for stem, title in parts:
     tex += r"\clearpage\section{" + title + "}\n"
     tex += r"{\small\color{accent}\texttt{" + stem + ".org}}\\par\n"
     tex += body + "\n"
-(out / "records.tex").write_text(tex + "\\end{document}\n")
+(out / ("extras.tex" if extras else "records.tex")).write_text(tex + "\\end{document}\n")
