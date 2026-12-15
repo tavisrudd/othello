@@ -89,10 +89,12 @@ At \(r=4.6\cdot10^{-7}\) the right side is less than
 than \(1.32\cdot10^{-5}\), below \(31.56r^2\).
 Rouché at both radii proves the count. Reality and evenness
 give the alternatives since any off-axis nonzero root
-would occur in a quartet. The constant sign would also
+would occur in a quartet. The sign of the constant coefficient F(0) would also
 distinguish a real pair (negative central value) from an
 imaginary pair (positive central value), by the opposite
 signs of F at the real and imaginary right-angle endpoints.
+
+See [[file:derivative-check.org][the derivative weights and tail check]] for the evaluator inputs.
 
 * Replay
 :PROPERTIES:

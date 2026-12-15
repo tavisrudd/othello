@@ -1,0 +1,109 @@
+#+title: C1640 · Derivative weights, tails and independent review
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27a6e-c84b-73cc-8f61-6e3fb073992a
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+[[file:zeros-cold.org][Astra's cold referee report]] accepts the private deduction
+with minor clarifications. The fixed inputs are the
+analytic identification of [[file:minus3.org][the curve and twist]] and
+the derivative enclosures. The referee did not certify
+the numerical kernel itself. The ambiguity in the sign
+test now explicitly refers to the constant coefficient.
+
+From the repository root use
+
+#+begin_src sh
+bash notes/C1640/replay.sh --all
+#+end_src
+
+The wrapper checks the executable digest and both input
+and certificate manifests before invoking the individual
+runners. Use =--hash-only= to check integrity alone.
+The full individual runs reproduced both tracked outputs
+and certificates byte for byte with trace verification.
+The two smoothings in the second run are exact binary
+floating-point numbers.
+
+* Normalization
+:PROPERTIES:
+:ID: org:01a27a6e-c84b-73cc-8f61-6e3e6f77bc20
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+Source reviewed at ergodis-private
+=54d6aaf3dad9efba2e243f41ff211de8ede296fa= under
+=crates/ball-setup/src=. The tested binary is pinned
+separately. Read =evaluate.rs= lines 290–390 and
+428–453, =spectral.rs= lines 9–73 and =enclosure.rs=
+lines 118–175. For this request the kernel has the six
+shifts in [[file:minus3.local][the input]], with
+\[
+ \gamma(s)=\prod_\mu \pi^{-(s+\mu)/2}
+                       \Gamma((s+\mu)/2).
+\]
+At \(s=3\) write \(\Lambda(s)=N^{s/2}\gamma(s)L(s)\)
+and let t be the smoothing. The completed moments are
+coefficients in
+\[
+       \Lambda(s+h)t^{-h} N^{-s/2} .
+\]
+They use the scales \(t/\sqrt N\) and \(1/(t\sqrt N)\).
+Reflection contributes \((-1)^j\) at moment j since the
+root number is positive at the centre. When the scales
+coincide the evaluator combines the two weights before
+applying them. In particular the odd moment vanishes at
+\(t=1\). The ordinary derivative of order d is the sum
+of these moments for \(0\le j\le d\) with multipliers
+\[
+          d!\,[h^{d-j}]
+          \frac{(t/\sqrt N)^h}{\gamma(s+h)} .
+\]
+This is the reversed product series in
+=spectral::derivative_coefficients=, including the factor
+two at d equal to two. No extra factor of two should be
+applied to the printed derivative interval.
+
+* Tail check
+:PROPERTIES:
+:ID: org:01a27a6e-c84b-73cc-8f61-6e3dd9bd584a
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+For scale C the j-th smoothed moment uses
+\(\log(x/y)^j/j!\) for \(x\ge y=nC\) against the
+positive inverse Mellin gamma kernel. The inequality
+\(\log(x/y)^j/j!\le(x/y)^\sigma/\sigma^j\) gives the
+factor \(C^{-\sigma}\gamma(s+\sigma)/\sigma^j\)
+and leaves the tail of \(d_6(n)n^{-a}\) with
+\(a=s-5/2+\sigma>1\). Positivity follows also by
+multiplicative convolution of the six positive
+real-gamma kernels. To see the divisor majorant, induct
+on k using the divisor convolution and
+\[
+ \sum_{d\le x}d^{-1}\log^i(x/d)
+       \le \log^i x+\log^{i+1}x/(i+1).
+\]
+It gives \(\sum_{n\le x}d_k(n)\le
+ x\sum_{i<k}\binom{k-1}{i}(\log x)^i/i!\).
+Partial summation from cutoff M, dropping the nonpositive
+lower endpoint term, bounds the remaining tail by
+\[
+ a\sum_{i=0}^{5}
+   \binom5i\frac{\Gamma(i+1,(a-1)\log M)}
+                  {i!(a-1)^{i+1}}.
+\]
+These are the terms of =coefficient_tail=, evaluated
+separately for each scale and moment. Taking the smallest
+of valid upper bounds over the tested shifts preserves
+validity. The assembly in =evaluate.rs= adds the weighted
+arm tails with absolute weights to the truncated ball.
+
+This check addresses the conversion and omitted-coefficient
+errors. It imports the native ball arithmetic, certified kernel
+approximation, accumulation error bounds and the local trace
+checker. It is not a second implementation or an audit of
+every numerical primitive.

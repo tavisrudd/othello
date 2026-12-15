@@ -1,0 +1,102 @@
+#+title: C1640 · Astra cold referee report on minus3.org and zeros.org
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2ae357132ea
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+The two notes identify the conductor-three quadratic twist of the fifth
+symmetric power of 176c2 and use interval estimates of its central jet
+to isolate exactly two zeros counted with multiplicity. The strongest
+statement is the simultaneous small inner disk and empty surrounding
+annulus through radius 0.001.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2adc63b49d7
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+This is useful quantitative information even if the central value later
+proves nonzero. It limits the alternatives to a double central zero or
+one simple symmetric pair on either axis. Neither exact vanishing nor
+nonvanishing follows. The finding alone cannot supply a nonzero twist
+for the component argument. I assess the mathematical inference and
+recorded inputs, without a fresh evaluator run or a novelty assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2ac9893da8d
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+The model is consistent. The substitution x = X − 1/3 gives coefficients
+−232/3 and −7108/27 before twisting by 3. The C1554 row for the original
+curve gives exponents 12 and 5 at 2 and 11. The unramified nonsplit
+twists flip only the latter sign. At 3 the quadratic sixth power gives
+−1, and the three real induced blocks together give +1. The resulting
+local data agree with params and minus3.local. Pairing the six real
+gamma shifts gives the three complex factors with the stated centering.
+
+The bounds in both notes round the recorded seed.txt and jet.txt
+enclosures outwards. The runners select the claimed curves, cutoffs
+and smoothings. With the stated analytic inputs the three-lines bound
+is valid, since on the right edge the gamma product divided by two
+is at most 1! 2! 3! / 2 = 6, and the left edge follows by symmetry.
+The product rule changes L''(3)/2 by less than 1.1 × 10^{-9}.
+At the inner radius the geometric remainder beyond the constant is
+below 6 × 10^{-19}, while the quadratic lower bound is
+6.678096 × 10^{-12}. At the outer radius the remainder including
+the constant is below 1.32 × 10^{-5}, compared with 3.156 × 10^{-5}.
+Both inequalities are strict. Evenness and reality give the claimed
+multiplicities, and the indicated sign test follows by continuity.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2ab4451f792
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+The separation of local identification, numerical trust and analytic
+inference works well. The two smoothings share the same coefficients
+and code, a limitation clearly disclosed. The shorter first run adds a
+consistency check. The jet alone supplies all the needed numerical bounds.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2aab320ce15
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+No blocking mathematical defect within the stated trust assumptions.
+For publication an audit of the derivative evaluator would be important.
+The cited C1555 method describes scalar mode, and the checks recorded
+here do not independently establish the derivative kernel error bounds.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2a9e5a7f22d
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+1. Link the specific native derivative method or source revision, including
+   the conversion from Taylor coefficients to ordinary derivatives and
+   the treatment of differentiated tails. The binary hash identifies the
+   executable but neither shell runner checks that hash automatically.
+2. Replace “constant sign” with “sign of the constant coefficient F(0)”
+   to distinguish this unavailable datum from the known root number.
+3. The first note could point forward to the stronger bound and zero
+   count, so readers see why the inconclusive first interval matters.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a6e-c85d-7669-b97a-c2a830a73f0d
+:ADDED: [2026-12-15 Tue 09:00]
+:END:
+
+Accept as private conditional research evidence with minor clarifications.
+The zero count has ample numerical margin and a short sound argument.
+For a journal submission I would request fuller derivative certification
+documentation before treating the calculation as independently auditable.

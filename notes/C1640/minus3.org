@@ -22,6 +22,8 @@ with all terms through 16,000,000. It is a single
 discriminant, chosen because it has just two determinant
 labels in [[file:../C1639/sol-two.org][the component test]].
 
+See [[file:zeros.org][the stronger two-zero result]] for the derivative run.
+
 * Identification
 :PROPERTIES:
 :ID: org:01a27a69-2ea2-75b7-b73d-5387751bfc18
