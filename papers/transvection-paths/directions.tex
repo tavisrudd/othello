@@ -1,0 +1,106 @@
+\section{Arbitrary directions}
+
+Now take any finite list \(v_1,\ldots,v_n\) in \(L\), with the same
+conditions on the exponents. Use the same definitions of \(H\)
+and the costs. Let \(V\) be the column map from \(\Z_p^n\) to \(L\)
+and put
+\[
+ V^\#x=(\langle x,v_i\rangle)_i,\qquad
+ \Omega=V^\#V,\qquad
+ \D=\{C\in M_n(\Z_p):v_p(C_{ij})\ge d_{ij}\}.
+\]
+Choose \(B\) with \(B-B^t=\Omega\) and
+\(v_p(B_{ij})\ge v_p(\Omega_{ij})\), for instance the strictly
+upper triangular part of \(\Omega\).
+
+\begin{theorem}\label{thm:chart}
+For every prime \(p\),
+\[
+ H=\{I+VZ(I-BZ)^{-1}V^\#:\ Z\in\D,\ Z=Z^t\}.
+\]
+Equivalently, \(g\in H\) if and only if there exists \(C\in\D\)
+such that
+\[
+ g-I=VCV^\#,\qquad C-C^t=C^t\Omega C .
+\]
+The parametrization by \(Z\) gives the finite images on reduction
+modulo every \(p^k\). Parameters need not be unique.
+\end{theorem}
+
+\begin{proof}
+First let the list be a basis of a direct summand. By the end of
+Section~2 we need exactly the symplectic elements \(I+VCV^\#\)
+with \(C\in\D\). Since \(V\) is split injective and \(V^\#\)
+split surjective, the symplectic equation is precisely
+\(C-C^t=C^t\Omega C\). Indeed the change in the pairing of
+\(x,y\) is
+\[
+ (V^\#x)^t(C-C^t-C^t\Omega C)V^\#y .
+\]
+
+For \(Z=C(I+BC)^{-1}\), direct multiplication gives
+\[
+ (I+C^tB^t)(Z-Z^t)(I+BC)=C-C^t-C^t\Omega C .
+\]
+The inverse substitution is \(C=Z(I-BZ)^{-1}\).
+Both substitutions preserve \(\D\). The geometric series converge
+since all entries of elements of \(\D\) are divisible by \(p\).
+Every contraction against \(B\) joins two walks at a cost at
+least the intervening edge weight, so each term satisfies the
+bounds. This gives the assertion without dividing by two.
+
+For the general case we keep the pairings and make the list
+independent. Compare Sj\"ostrand's passage to a basis with
+prescribed pairings for a spanning set over a field
+\cite[Theorem~6.1]{Sj}. Here adjoin one hyperbolic plane per
+index to \(L\) by orthogonal direct sum. Let \(e_i\) be the first
+basis vector of the \(i\)th plane and \(E\) their span. The
+vectors \(v_i+e_i\) form a basis of a direct summand by projection
+to \(E\) in these coordinates. Their Gram matrix is unchanged.
+
+The lifted generators fix \(E\) pointwise and preserve \(E^\perp\).
+On \(E^\perp/E=L\) they induce the original generators. By
+compactness the image of their closed group is exactly \(H\).
+In either formula for the lifted group the reduction sends the
+column map to \(V\) and its pairing map to \(V^\#\). Thus both
+descriptions descend. Finally every allowed symmetric parameter
+modulo \(p^k\) lifts entry by entry to a symmetric element of
+\(\D\), proving the finite statement.
+\end{proof}
+
+\subsection{Counting at odd primes}
+
+For odd \(p\) use the Cayley transform on the first congruence
+subgroup, as in \cite[\S1.5]{MS} up to normalization. Write
+\(\mathfrak{sp}(L)\) for the skew adjoint endomorphisms.
+
+\begin{corollary}\label{cor:smith}
+For odd \(p\), the map \(g\mapsto 2(g-I)(g+I)^{-1}\) takes \(H\)
+bijectively onto the additive lattice
+\[
+ \Lambda=V(\D\cap\Sym_n(\Z_p))V^\#
+ \subseteq p\mathfrak{sp}(L).
+\]
+If \(p^{a_j}\) are its nonzero elementary divisors relative to
+\(\mathfrak{sp}(L)\), then
+\[
+ \log_p[H:H\cap\Gamma_k]=\sum_j\max(0,k-a_j).
+\]
+\end{corollary}
+
+\begin{proof}
+Take \(B=\Omega/2\) in Theorem~\ref{thm:chart}. Moving the inverse
+past \(V^\#\) gives
+\[
+ 2(g-I)(g+I)^{-1}
+   =VC(I+\Omega C/2)^{-1}V^\#=VZV^\# .
+\]
+The inverse is \(X\mapsto(I+X/2)(I-X/2)^{-1}\).
+Both maps respect congruences. Thus we can count the reductions
+of the lattice in Smith coordinates, without requiring the
+bijection to preserve multiplication.
+\end{proof}
+
+At two the integral parametrization still gives every finite
+image. For dependent lists one must account for coincidences of
+parameters before using it to count.
