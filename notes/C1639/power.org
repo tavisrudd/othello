@@ -1,0 +1,175 @@
+#+title: C1639 · A power window from one eigenvector and one affine coordinate
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27a54-98c3-764e-9d33-63162d0e779f
+:ADDED: [2026-12-15 Tue 08:31]
+:END:
+
+In the reciprocal family, let H be the height bound for
+rational parameters. There is a fixed small \(c>0\) such
+that, putting \(L=cH^{1/8}\), outside
+\(O(H^{15/8}\log H)\) parameters of height at most H,
+every prime \(\ell\in[L,2L]\) with
+\(\ell\not\equiv1\bmod5\) has full specialized joint
+residual affine image for the two original classes.
+In particular both are independent and saturated there.
+There is a subprogression of positive prime density for
+which reduction of the elliptic curve is good on *every*
+rational fibre. This uses the geometric comparison of
+[[file:division.org][the two classes]] and the spreading argument of
+[[file:../C1555/window.org][C1555]]. No unitary or central-value hypothesis enters
+the image assertion.
+
+Consequently on the inputs of [[file:one-companion.org][one-companion descent]]
+and [[file:coefficients.org][the coefficient extension]], for some \(c'>0\)
+and the same exceptional bound, a nonzero rational
+central value forces vanishing for **every imaginary
+quadratic twist of absolute discriminant below**
+\[
+                         \exp(c'H^{1/8}).
+\]
+More precisely the discriminant of any surviving twist
+is divisible by every prime in a fixed positive-density
+progression in the window. No assumed bound on the first
+nonzero twist is built into this implication.
+
+* Local test
+:PROPERTIES:
+:ID: org:01a27a54-98c3-764e-9d33-6315a56d6569
+:ADDED: [2026-12-15 Tue 08:31]
+:END:
+
+As in the cited spreading argument take a fixed affine
+smooth open with a fixed good integral model away from
+finitely many primes and finitely many geometric punctures.
+For large \(\ell\) every nonzero scalar combination of
+the two classes has geometric affine image
+\(M\rtimes\mathrm{SL}_2(\mathbf F_\ell)\), where
+\(V=E[\ell]\), \(M=\mathrm{Sym}^5 V\otimes\det^{-2}\).
+This holds also on the reduction at the auxiliary primes
+p below. Indeed \(p>\ell+1\), so the frame and translation
+groups have order prime to p, and the fixed model gives
+the same tame specialization as in C1555. The unknown
+fixed content is irrelevant for all large \(\ell\).
+
+Put \(X=\sqrt H\). At primes \(X\le p\le2X\) with
+\(D=p\bmod\ell\ne1\), choose the unique
+\(s\in\mathbf F_\ell^\times\) with \(s^5=D^3\).
+The two potential elliptic eigenvalues \(s,D/s\) are
+distinct, since \(s^2=D\) would give \(D=1\).
+Over the open count rational points of the cover of
+nonzero vectors with descent modified so arithmetic
+Frobenius fixes exactly \(v\ne0\) satisfying \(Fv=sv\).
+It is geometrically connected of degree \(\ell^2-1\)
+by transitivity of the special linear group.
+
+Over each such geometric vector project an affine torsor
+for the chosen combination along the kernel of
+\[
+      M\longrightarrow
+        \mathrm{Sym}^5(V/\langle v\rangle)\otimes\det^{-2}.
+\]
+Equivalently retain the torsor modulo the translation
+subspace in this kernel. Descent by rescaling v acts
+trivially on the original affine point and respects
+the kernel. This gives a second cover, geometrically
+connected by full translations, of degree
+\(\ell(\ell^2-1)\) over the original open. Above a rational
+vector on the twisted cover the linear Frobenius on the
+retained coordinate is
+\[
+                      (D/s)^5 D^{-2}=1 .
+\]
+Therefore the number of rational lifts is either zero or
+\(\ell\). A zero specialization of the cohomology class
+forces a lift over *every* rational vector there, since
+a global fixed affine point projects to a fixed point.
+
+Both counts equal p up to \(O(d\sqrt p)\) for the respective
+degree d by tame Riemann–Hurwitz and Weil, including removal
+of the boundary. Subtract the second count **divided by
+\(\ell\)** from the first. This counts the vectors with
+no lift and is
+\[
+                  p(1-1/\ell)+O(\ell^2\sqrt p)\ge p/2
+\]
+for sufficiently small c. Above any base point at most
+\(\ell-1\) vectors satisfy the test by distinctness.
+Hence the proportion of residues detecting this combination
+is \(\gg1/\ell\), including when pulled back to pairs
+\((a,b)\) with b nonzero modulo p. This argument avoids
+a progression theorem with moving modulus. Of the primes
+in the test interval at most \(1+X/\ell\) are discarded
+by \(p\equiv1\bmod\ell\).
+
+* Box estimate
+:PROPERTIES:
+:ID: org:01a27a54-98c3-764e-9d33-6314e1d95cca
+:ADDED: [2026-12-15 Tue 08:31]
+:END:
+
+For a fixed coefficient and projective combination let
+S be the pairs in \([-H,H]\times[1,H]\) missing the
+local tests everywhere. For each p, Parseval and Cauchy
+on the residue counts give
+\[
+ \sum_{h\in\mathbf F_p^2\setminus0}
+       \left|\sum_{x\in S}e^{2\pi i h\cdot x/p}\right|^2
+                         \gg |S|^2/\ell .
+\]
+Indeed the support has size at most \((1-c_0/\ell)p^2\).
+All the rational frequencies in the sum over p are
+separated on the two-torus in sup norm by at least
+\(1/(4X^2)\). Their squared sums total \(O(H^2|S|)\).
+To see this, majorize the box in the dual inequality
+by a constant times
+\(\prod_{i=1}^2(\sin(\pi x_i/(16H))/(\pi x_i/(16H)))^2\),
+taking the value one at zero. Poisson summation leaves
+only diagonal terms by Fourier support and spacing, each
+of size \(O(H^2)\). Duality gives the claimed inequality.
+Thus \(|S|\ll H^2\ell\log X/X\). Summing over the
+\(\ell+1\) projective combinations and \(O(L)\) primes
+gives \(O(H^2 L^3\log H/X)\), as asserted. Reduction to
+primitive pairs only decreases the count.
+
+* Linear image and descent
+:PROPERTIES:
+:ID: org:01a27a54-98c3-764e-9d33-631390e5de3e
+:ADDED: [2026-12-15 Tue 08:31]
+:END:
+
+Outside finitely many parameters there is a multiplicative
+prime away from \(2,3,11\) by [[file:half.org][the quartic argument]].
+To ensure one away from a possibly bad coefficient too,
+we only need a transvection at that multiplicative prime.
+Its minimal discriminant valuation is positive and
+\(O(\log H)<\ell\) by [[file:../C1358/report.org][the integral model]]. If the
+prime differs from \(\ell\), Tate inertia gives a nontrivial
+transvection after at most an unramified quadratic extension.
+If it equals \(\ell\), pass also to the local cyclotomic
+extension adjoining \(\mu_\ell\). The valuation is still
+prime to \(\ell\) after this extension of degree dividing
+\(\ell-1\). Adjoining the \(\ell\)-th root of the Tate
+parameter therefore gives the required order-\(\ell\)
+element in the linear image. By [[https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=1][Mazur's prime isogeny theorem]]
+the image is irreducible for \(\ell>163\). Conjugate the
+transvection to a different fixed line. The two root groups
+generate the special linear group and determinant is full.
+The central minus identity now turns independence into
+full joint translations as in [[file:joint.org][the joint argument]].
+
+For the analytic implication use the progression
+\(\ell\equiv17\bmod120\). Here 3 and 5 are nonsquares,
+and the three discriminant forms are units for every
+primitive pair by the same reasoning as at 17 in
+[[file:divide-check.org][the local check]]. The total log of these primes in the
+window is asymptotic to \(L/\varphi(120)\) by the prime
+number theorem for fixed progressions. Each supplies
+a nonzero finite class. A twist discriminant coprime to
+even one of these primes would force a zero of one of
+the two factors by the one-companion theorem, with its
+field-specific assumptions. Thus the discriminant of
+any simultaneous nonzero must contain their whole
+product. Take for example \(c'=c/(2\varphi(120))\).
