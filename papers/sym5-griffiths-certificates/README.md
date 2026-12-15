@@ -20,7 +20,7 @@ For rational $j$, the lower and upper densities of certificate primes
 tend to 3/16 or 3/8 as height grows, according as the quartic is
 irreducible or reducible over $\mathbf Q$.
 
-**Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the density theorem](https://doi.org/10.5281/zenodo.24909205), [the finite exceptional set](https://doi.org/10.5281/zenodo.24942644), and [the level-three descents](https://doi.org/10.5281/zenodo.24955034).
+**Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the density theorem](https://github.com/tavisrudd/sym5-griffiths-density), [the finite exceptional set](https://github.com/tavisrudd/sym5-griffiths-exceptional), and [the level-three descents](https://github.com/tavisrudd/sym5-griffiths-level3).
 
 ## Two imaginary quadratic fields
 

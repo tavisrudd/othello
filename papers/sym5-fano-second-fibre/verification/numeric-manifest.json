@@ -81,8 +81,8 @@
       "sha256": "1beed83843abf95cd7314620938bc270a3eba7844e2ab51dbadadec8e1736807"
     },
     "height-inputs.md": {
-      "bytes": 8372,
-      "sha256": "31c8fd7d5b5c9dded8deccf428295a14264de09bc7a383eb454086fdd1f9cd61"
+      "bytes": 8385,
+      "sha256": "4200914dd8f28499ba3cd3396c9850f3e89b9605ac4c92e0ffac3c0df5c4d904"
     },
     "heights/assemble.py": {
       "bytes": 2687,

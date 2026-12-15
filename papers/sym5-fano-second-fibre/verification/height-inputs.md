@@ -166,5 +166,5 @@ it takes the height records as computer-assisted inputs. Their geometric
 derivations and validated integration bounds are part of the stated trust
 boundary.
 
-[H]: https://doi.org/10.5281/zenodo.24852205 "Tavis Rudd, Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve"
-[F]: https://doi.org/10.5281/zenodo.24882643 "Tavis Rudd, Selmer Rank in a Symmetric Fifth-Power Family"
+[H]: https://github.com/tavisrudd/sym5-fano-heights "Tavis Rudd, Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve"
+[F]: https://github.com/tavisrudd/sym5-fano-family "Tavis Rudd, Selmer Rank in a Symmetric Fifth-Power Family"

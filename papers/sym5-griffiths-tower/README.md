@@ -12,7 +12,7 @@ The hypothesis is that the starting cycle of the construction has a nonzero 7-ad
 
 The copy of $`U_n`$ is spanned by the conjugates of one codimension-three cycle, a Fano-surface cycle carried along a tower of $`3`$-isogenies to depth $`n`$, and the quadratic extension cut out by the character, of degree $`2\cdot3^n`$, is the field of definition of its Griffiths class. A power of a Frobenius element at 23 fixes every path of the tower but takes opposite signs on the quadratic transport characters of two sibling paths: on a sibling branch the tower curve has 493 points over the field of 529 elements, trace 37 against −37 for its target. This structure holds without the hypothesis for every tower class that is nonzero. Correspondences from $`E^m`$ with $`m\le4`$ carry homologically trivial cycles to classes with zero Abel–Jacobi image in this summand, so the subrepresentation meets the images of such cycles only in zero. Each class also gives a nonzero element of the Bloch–Kato Selmer group $`H^1_f(K_n,\mathrm{Sym}^5V_7(E^{\Delta_n})(-2))`$ of a quadratic twist of $`E`$ over the field $`K_n`$ of degree $`3^n`$, and the square class of $`\Delta_n`$ is an explicit product of one factor per edge of the tower path.
 
-**Journal plans.** For journal submission, I intend to consolidate the preprints on the Galois representations arising from the 3-isogeny tower. See also [the extension to every depth](https://doi.org/10.5281/zenodo.24990695).
+**Journal plans.** For journal submission, I intend to consolidate the preprints on the Galois representations arising from the 3-isogeny tower. See also [the extension to every depth](https://github.com/tavisrudd/sym5-griffiths-all-depth).
 
 ## Arithmetic verification
 

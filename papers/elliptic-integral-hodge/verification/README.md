@@ -1,6 +1,6 @@
 # Verification artifacts
 
-The computer-assisted claim in Appendix A is the quotient computed in the proposition on two families of elliptic eightfolds. The `octet/` directory contains its complete PARI/GP generator, shared determinant routines, expected output and SHA-256 manifest; the certificate is `octet/octet-depth.json`. The other computations below, including those for the eight-slot theorem in `eight-slots/`, are checks on results proved in the text. All of this is archived with the paper under the DOI [10.5281/zenodo.24770027](https://doi.org/10.5281/zenodo.24770027), which resolves to all versions.
+The computer-assisted claim in Appendix A is the quotient computed in the proposition on two families of elliptic eightfolds. The `octet/` directory contains its complete PARI/GP generator, shared determinant routines, expected output and SHA-256 manifest; the certificate is `octet/octet-depth.json`. The other computations below, including those for the eight-slot theorem in `eight-slots/`, are checks on results proved in the text. The [paper releases](https://github.com/tavisrudd/elliptic-integral-hodge/releases) include these files.
 
 ## Replay Appendix A
 

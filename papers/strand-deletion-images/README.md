@@ -89,9 +89,9 @@ and those one size smaller can affect the index of the intersection.
 - [Three and four strands](rank-one.tex) uses the free quotient and
   computes the remaining translation and central coordinates.
 
-[Brendle and Margalit’s correction](https://doi.org/10.1515/crelle-2023-0093)
+[Brendle and Margalit’s correction](https://www.degruyterbrill.com/document/doi/10.1515/crelle-2023-0093/html)
 explains the distinction between individual representatives and a
-common one. [Lupini’s Theorem 1.1](https://doi.org/10.5281/zenodo.25124246)
+common one. [Lupini’s Theorem 1.1](https://zenodo.org/records/25124246)
 establishes the level-four obstruction and finite index of the
 intersection with level four for at least five strands, and the sharp
 outer depth for at least three deletions. Section 3 recovers these

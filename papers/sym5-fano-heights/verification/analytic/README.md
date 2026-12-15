@@ -73,7 +73,7 @@ differential $`dx/(2y)`$. The quintic conductor is $`2^{12}11^5`$, the
 root number is $`+1`$, and the bad Euler factors at 2 and 11 are
 $`1`$ and $`(1-11^{-s})^{-1}`$. The real and anti-real periods are on
 primitive eigencycles, with $`u_-=2w_2-w_1`$ for a tilted period basis
-satisfying $`\Re w_2=w_1/2`$. [Dummigan–Watkins, Proposition 3.3(2)](https://doi.org/10.4310/PAMQ.2009.v5.n1.a4)
+satisfying $`\Re w_2=w_1/2`$. See Dummigan–Watkins, *Critical Values of Symmetric Power L-functions*, Proposition 3.3(2) (DOI `10.4310/PAMQ.2009.v5.n1.a4`).
 
 [The C program](central_derivative.c) uses PARI elliptic traces and exact
 FLINT operations for the coefficient stream. The functions

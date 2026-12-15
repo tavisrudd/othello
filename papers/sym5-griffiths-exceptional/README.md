@@ -10,7 +10,7 @@ Tavis Rudd · December 2026
 
 The finite exceptional set is not effective. The Abel–Jacobi classes of a family of Fano-surface cycles over an open subset of the modular curve X₀(3) define torsors modulo primes ℓ, whose geometric monodromy is the full affine group once the torsor is nontrivial. A gonality bound for affine covers leaves only finitely many trivial specializations of degree at most four, and a Galois-image criterion turns a nontrivial specialization into local certificates outside finitely many j. At the prime 7 alone, the method reaches every rational j outside a finite set and the images of three modular curves of level 7. An integral Betti class carries a single nonvanishing modulo 7 to all but finitely many coefficient primes, so changing the prime removes these infinite families without further geometric computation.
 
-**Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the density theorem](https://doi.org/10.5281/zenodo.24909205), [the field criterion](https://doi.org/10.5281/zenodo.25144270), and [the level-three descents](https://doi.org/10.5281/zenodo.24955034).
+**Journal plans.** For journal submission, I intend to consolidate the preprints on infinite-dimensional Griffiths groups and the exceptional parameters. See also [the density theorem](https://github.com/tavisrudd/sym5-griffiths-density), [the field criterion](https://github.com/tavisrudd/sym5-griffiths-certificates), and [the level-three descents](https://github.com/tavisrudd/sym5-griffiths-level3).
 
 ## Method
 
