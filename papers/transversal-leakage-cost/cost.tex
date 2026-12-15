@@ -37,7 +37,8 @@ at fixed degree. Taylor's theorem in~\eqref{eq:test} yields
 \(P\ge h\kappa_r-O_r(h^2)\).
 
 \paragraph{A test that works near either endpoint.}
-For growing \(r\), we want a derivative of order \(r\) wherever
+For growing \(r\), we want a first derivative of magnitude
+comparable to \(r\) wherever
 the largest atoms lie. Write \(T_r(\cos\theta)=\cos(r\theta)\)
 and let \(\alpha=1-\pi/r>0\). Choose a zero \(z\) of \(T_r\)
 within \(\pi/r\) of \(\alpha u\), possible by the angular spacing
@@ -75,8 +76,8 @@ After normalization each law has an atom of size at least
 \[
               A_d(L)\le1-(1+\tau/2)^{-2}\le\tau .
 \]
-This program minimizes the added mass. The collision objective
-itself is quadratic.
+This program minimizes the added mass. The leakage objective
+is the maximum of two quadratic functions.
 
 By finite linear programming duality, assigning a multiplier to
 each monomial constraint gives
@@ -138,7 +139,9 @@ differentiating \(p(x)=(1-x^2)^{-m}q(x)\) gives
 \[
    p(x_{i+1})-p(x_i)\le hr\big(1+O(w^{2/3}+1/r)\big).
 \]
-Here \(m/r\le w^{2/3}+1/r\). Taking the maximum proves
+The choice of \(m\) balances the relative degree increase of order
+\(m/r\) against the sampling error of order \((hr^2/m)^2\).
+Rounding adds at most \(1/r\) to \(m/r\). Taking the maximum proves
 \eqref{eq:joint}, completing the proof of Theorem~\ref{thm:mean}.
 
 \begin{corollary}[Location of the large atoms]

@@ -13,15 +13,13 @@ We call these laws compatible. Write
 \begin{theorem}[Realization]\label{thm:laws}
 Up to a common energy shift and exchange of logical basis vectors,
 the possible compressed evolutions \(V^*e^{-itH}V\) are exactly
-\(\operatorname{diag}(f_0(t),f_1(t))\) for compatible laws. In
-particular
+\(\operatorname{diag}(f_0(t),f_1(t))\) for compatible laws. In~particular
 \begin{equation}\label{eq:collision}
             P=\max_{b=0,1}\Big(1-\sum_j\mu_b(j)^2\Big).
 \end{equation}
 Every compatible pair can be realized on
-\(N+O(d\log(\mathrm e N/d))\) qubits with only \(N\) active.
-If the moments of order \(d\) differ, the realization has distance
-exactly \(d\).
+\(N+O(d\log(\mathrm e N/d))\) qubits with only \(N\) active,
+at distance exactly \(d\).
 \end{theorem}
 
 \begin{proof}
@@ -63,30 +61,38 @@ The resulting string laws \(q_0,q_1\) keep every charge probability
 and all the required marginals.
 
 \paragraph{Removing off-diagonal errors.}
-For each selected string \(z\), take a different orthonormal
-label \(\ket{F_z}\) in a common auxiliary code of distance at
-least \(d\). Parity determines the sector from \(z\). Set
+Append \(d\) idle bits \(y\) to the data string \(z\).
+In sector \(b\) choose \(y\) independently of \(z\), uniformly
+among strings of parity \(b\). Every proper subset of these bits
+is uniform in both sectors. The enlarged data laws thus still
+agree on all marginals of fewer than \(d\) bits.
+
+Take different orthonormal labels \(\ket{F_{z,y}}\) in a common
+auxiliary code of distance at least \(d\). With \(|y|\) denoting
+Hamming weight, set
 \[
-        V\ket b=\sum_{z:q_b(z)>0}\sqrt{q_b(z)}\,
-                          \ket z\ket{F_z},
-      \qquad H=\pi\sum_{i=1}^N(\ket1\!\langle1\rvert)_i .
+ V\ket b=\sum_{\substack{z:q_b(z)>0\\ |y|\equiv b\ (2)}}
+         \sqrt{\frac{q_b(z)}{2^{d-1}}}\,
+          \ket{z,y}\ket{F_{z,y}},
+ \qquad H=\pi\sum_{i=1}^N(\ket1\!\langle1\rvert)_i .
 \]
-Here \((\ket1\!\langle1\rvert)_i\) denotes the one-bit projector on data
-qubit \(i\). The labels are idle. The physical half width is
-\(\pi N/2\), and the compressed evolution has the desired entries.
-For an error of total weight below \(d\), expand it into products
-of a data operator and a label operator on the given support.
-Auxiliary detection makes the label matrix elements scalar times
-\(\delta_{z,z'}\). Thus the logical off-diagonal entries vanish.
-The two diagonal entries agree because the diagonal of the data
-operator depends only on the bits in its support. This proves full
-detection. If the \(d\)th moments differ, \(H^d\) has nonscalar
-compression, so one of its terms on at most \(d\) qubits witnesses
-exact distance.
+The projectors act on the original \(N\) data bits alone. The
+physical half width is \(\pi N/2\), and the compressed evolution
+has the desired entries.
+
+Expand each error on fewer than \(d\) sites into products of
+operators on the enlarged data and the labels, on that same
+support. Auxiliary detection makes the label matrix elements
+scalar times \(\delta_{z,z'}\delta_{y,y'}\). Thus the logical
+off-diagonal entries vanish. The diagonal entries agree because
+the diagonal of the data operator depends only on the bits in its
+support. Conversely the product of the \(d\) Pauli \(Z\)'s on the
+idle parity bits realizes logical \(Z\), witnessing exact distance.
 
 \paragraph{Space for the labels.}
-There are at most \((N+1)D\) labels. Take
-\(a=\lceil\log_2((N+1)D)\rceil\) and \(s=8(a+d)\).
+There are at most \(2^{d-1}(N+1)D\) labels since the parity of
+\(z\) determines the sector. Take
+\(a=d-1+\lceil\log_2((N+1)D)\rceil\) and \(s=8(a+d)\).
 A uniformly random isotropic subspace of dimension \(s-a\) in
 the binary symplectic space of dimension \(2s\) defines a stabilizer
 code encoding \(a\) qubits, by choosing commuting lifts of a basis.
@@ -123,14 +129,13 @@ binomial coefficients are the middle coefficients of
 \((1+x)^{2d}\) and \((1-x^2)^d\), and the smaller parity sum
 controls \(P\).
 
-For any feasible budget the compatible pairs form a compact set,
-so the minimum in~\eqref{eq:collision} exists. Mixing any pair
-whose \(d\)th moments agree with an arbitrarily small fraction of
-the finite-difference pair makes those moments differ. By continuity
-the infimum is unchanged if we require exact distance. This also
-holds for peak leakage \(P_{\max}=\max_{x,t}p_x(t)\), with unit
-inputs and \(0\le t\le1\), since the evolution depends uniformly
-continuously on the laws. For each pair
+The compatible pairs form a compact set. Hence the minimum mean
+is attained, even at exact distance by Theorem~\ref{thm:laws}.
+
+The same holds for the minimum peak leakage
+\(P_{\max}=\max_{\norm{x}=1,\,0\le t\le1}p_x(t)\), since the
+functions \(f_b\) depend uniformly continuously on the laws.
+For each pair
 \[
                          P\le P_{\max}\le 2P .
 \]
@@ -141,15 +146,99 @@ At \(N=d\) the two functions, up to a common phase, are
 At \(y=\pi/4\) one vanishes for even \(d\). For odd \(d\)
 both squared moduli have minimum \(2^{1-d}\) there.
 
-\subsection{A distance-three check}
-For \(r=2\) the polynomial \(p(x)=x\) gives \(\kappa_2\ge1\).
-At zero the derivative of any quadratic is half the difference
-of its endpoint values, so \(\kappa_2=1\).
-The Reed--Muller example in Liu and Zhou \cite[(28)--(29)]{lz}
-already gives this leading constant along a subsequence. Indeed
-for \(n=2^k-1\), \(k\ge3\), their logical zero has weight zero
-with probability \(1/(n+1)\) and weight \((n+1)/2\) otherwise.
-The other word complements these weights. Taking \(\pi\) times
-the weight operator gives opposite endpoint signs. For the leakage
-defined here this yields \(P=2n/(n+1)^2\), so \(LP\to\pi\)
-at \(L=\pi n/2\).
+\subsection{Exact costs at distances two and three}
+
+Increasing the spectral budget by one charge need not buy any
+improvement. The width of the resulting steps depends on the
+number of moments being matched.
+
+\begin{proposition}\label{prop:small}
+For \(d=2,3\) and \(N\ge d\), put
+\[
+            M=2^{d-1}\left\lfloor\frac{N+1}{2^{d-1}}\right\rfloor.
+\]
+Then \(A_d(L)=2(M-1)/M^2\).
+\end{proposition}
+\begin{proof}
+At distance two with even \(N\), put odd mass one at \(1\), and even masses
+\(1-1/M,1/M\) at \(0,M\). For odd \(N\), put
+masses \(1-1/M,1/M\) at \(1,N\) in the odd law and at \(2,0\)
+in the even law. In either case the means agree and the cost
+is as claimed.
+
+At distance three use charges through \(M-1\). Put masses
+\(1-1/M,1/M\) at \(M/2-1,M-1\) in the odd law and reflect
+in the midpoint of the grid \(0,\ldots,M-1\) for the even law.
+The common mean is \((M-1)/2\). Reflection about the mean gives
+equal second moments, so these laws attain the stated cost.
+
+For the lower bound choose a heaviest charge in each law and order
+them as \(i<j\). Let \(e\) be the larger tail mass. Write \(a\)
+for the smallest node of the parity of \(j\), \(b\) for the largest
+of the parity of \(i\), and \(W=b-a\). Removing mass \(1-e\)
+from both chosen atoms and using~\eqref{eq:match} gives
+\begin{equation}\label{eq:tail}
+ (1-e)(p(j)-p(i))\le e\left(
+ \max_{x\equiv i\ (2)}p(x)-\min_{x\equiv j\ (2)}p(x)\right)
+\end{equation}
+on the charge grid. The linear test gives
+\(e\ge(j-i)/(W+j-i)\). This is at least \(1/M\) if
+\(W\le M-1\), which always holds at distance two.
+
+At distance three, \(W\) is odd and \(W\le N\le M+2\).
+Thus the remaining case is \(W=M+1\), and we need only consider
+\(j=i+1\), since a gap of at least three suffices in the linear
+test. Now \(D=i+j-a-b\equiv2\pmod4\) because \(i-a\) is odd
+and \(M\) is divisible by four. In particular \(|D|\ge2\).
+With \(y=x-a\) take
+\[
+            p(x)=y+\operatorname{sgn}(D)\frac{y(y-W)}{W-2}.
+\]
+This polynomial is nondecreasing in steps of two from \(y=0\)
+to \(W-1\) on the even grid and from \(1\) to \(W\) on the odd
+grid. Indeed the successive differences are
+\(2(1+\operatorname{sgn}(D)(2y+2-W)/(W-2))\).
+A possible odd node at \(-1\) has value at most \(W\), and a
+possible even node at \(W+1\) has value at least zero since \(W\ge5\).
+The right side of~\eqref{eq:tail} is therefore \(eW\), whereas
+\(p(j)-p(i)=1+|D|/(W-2)\ge W/(W-2)\). This gives
+\(e\ge1/(W-1)=1/M\).
+
+The law with tail \(e\) has collision probability at most both
+\(1-e\) and \((1-e)^2+e^2\). Thus
+\(P\ge\max\{e,2e(1-e)\}\). Use the first term if \(e>1/2\)
+and monotonicity of the second otherwise.
+\end{proof}
+
+\begin{corollary}\label{cor:shape}
+At distance three every minimizing pair is the reflected pair in the
+proof of Proposition~\ref{prop:small}, up to translation and exchange
+of sectors.
+\end{corollary}
+\begin{proof}
+Equality forces \(e=1/M\) and \(j-i=1\), since the linear test is
+strict for gaps of at least three. If \(W\le M-1\), equality in
+that test requires \(W=M-1\) and puts the two residual masses at
+\(b,a\) respectively. Matching second moments gives \(i+j=a+b\).
+
+Otherwise \(W=M+1\). Equality in the quadratic test requires
+\(|D|=2\). Reflect about \((a+b)/2\) and exchange the ordered laws
+if necessary so \(D=2\). The test in the \(y\) coordinate is
+\(y(y-2)/(W-2)\). Its maximum on the odd nodes occurs only at
+\(W\), and its minimum on the even nodes only at \(0,2\).
+Thus the first residual mass sits at \(W\). Mean matching forces
+the second residual mass to have mean \(W-(M-1)=2\), so it sits
+at \(2\). Again the outer atoms are \(M-1\) apart and the adjacent
+inner atoms are centred between them.
+\end{proof}
+
+This rigidity can fail at distance two. For even \(N\), the minimizing
+laws above have both principal atoms within one charge of zero.
+
+For \(n=2^k-1\), \(k\ge3\), the Reed--Muller example of Liu
+and Zhou \cite[(28)--(29)]{lz} gives the distance-three laws above
+with \(N=n\). Indeed the weights of logical zero are \(0\) and
+\((n+1)/2\) with probabilities \(1/(n+1)\) and \(n/(n+1)\).
+Complementing gives logical one. Thus taking \(\pi\) times the
+weight operator in that example is optimal for the mean leakage
+defined here at \(L=\pi n/2\).

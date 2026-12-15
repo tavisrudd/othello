@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Preprint (PDF)](main.pdf) · [TeX source](main.tex)
 
-A sum of fixed one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least $d$ and generators of half spectral width at most $L$. The minimum is $(\pi+o(1))d/L$ as both $d$ and $L/d$ tend to infinity. At fixed distance the leading constant is the minimum norm of polynomial derivative evaluation on an interval, after rescaling. We realize every compatible pair of even and odd energy distributions by a qubit code and reduce the leakage to a collision probability. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+A sum of fixed one-site Hamiltonians implements a logical Pauli $Z$ in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least $d$ and generators of half spectral width at most $L$. The minimum is $(\pi+o(1))d/L$ as both $d$ and $L/d$ tend to infinity. At fixed distance the leading constant is $\pi$ times the smallest pointwise norm of first derivative evaluation for polynomials of degree below $d$ on $[-1,1]$. We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
 
 ## Why the mean matters
 
@@ -14,7 +14,7 @@ A gate can act exactly on the code at the end while leaving the code almost enti
 
 - [The spectral reduction](laws.tex) turns the two logical signs into even and odd charges. Encoded labels let a physical code realize both distributions even when their largest atoms occupy adjacent charges.
 - [The sharp cost](cost.tex) comes from balancing those two atoms with small tails. A polynomial separates the atoms. A linear program shows how cheaply the tails can compensate.
-- At the minimum feasible budget, the distributions are forced by finite differences. At large budgets, near-optimal distributions concentrate at neighbouring charges near the middle of the spectrum.
+- At the minimum feasible budget, the distributions are forced by finite differences. As both $d$ and $L/d$ tend to infinity, near-optimal laws concentrate at neighbouring charges near the middle of the rescaled grid.
 
 ## Related work
 

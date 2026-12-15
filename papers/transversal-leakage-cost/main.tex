@@ -17,16 +17,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A sum of fixed one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least \(d\) and generators of half spectral width at most \(L\). The minimum is \((\pi+o(1))d/L\) as both \(d\) and \(L/d\) tend to infinity. At fixed distance the leading constant is the minimum norm of polynomial derivative evaluation on an interval, after rescaling. We realize every compatible pair of even and odd energy distributions by a qubit code and reduce the leakage to a collision probability. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
+A sum of fixed one-site Hamiltonians implements a logical Pauli \(Z\) in unit time. How little probability can leave the code on average during the gate? We minimize the worst fixed-input mean over all encodings of distance at least \(d\) and generators of half spectral width at most \(L\). The minimum is \((\pi+o(1))d/L\) as both \(d\) and \(L/d\) tend to infinity. At fixed distance the leading constant is \(\pi\) times the smallest pointwise norm of first derivative evaluation for polynomials of degree below \(d\) on \([-1,1]\). We also give exact finite-budget costs for distances two and three. We realize every compatible pair of even and odd energy distributions by a qubit code and express the mean leakage through two collision probabilities. A weighted polynomial estimate gives the sharp constant even when the spectral budget grows more slowly than the square of the distance.
 \end{abstract}
 
 \section{The cost of an exact endpoint}
 
 A transversal rotation can return a state to its code at the end of
 a gate even if the state spends most of the intervening time outside.
-We ask how little time-averaged probability must be lost when the
-strength of a fixed generator is limited. The code itself is a design
-variable. In particular we allow extra sites on which the generator
+Fix the input and choose one test time uniformly during
+the gate. How small can we make the probability of failing this test
+for the worst input, given a bound on the strength of a fixed
+generator? The code itself is a design variable. In particular we allow extra sites on which the generator
 vanishes.
 
 Let \(V\) encode one qubit isometrically in a finite tensor product
@@ -105,8 +106,8 @@ adjacent charges, we enlarge the register. Encoded labels as in
 \cite[Lemma~3.1]{flags} remove off-diagonal terms. A small support
 for each conditional law keeps the number of extra qubits sublinear
 in the number of active qubits when \(L/d\to\infty\).
-Section~\ref{sec:laws} gives the construction and an example from
-Liu and Zhou \cite{lz} at distance three.
+Section~\ref{sec:laws} gives the construction and proves optimality
+of a distance-three example from Liu and Zhou \cite{lz} for this cost.
 
 The derivative norm in the fixed-distance formula is the pointwise
 Markov problem \cite[Problem~1.1]{shadrin}, minimized over the
