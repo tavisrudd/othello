@@ -1,0 +1,312 @@
+#+title: C1638 · Specializations, separations and candidate proofs
+#+date: 2026-12-15
+
+Source letters refer to [[file:audit-inverse.org][the inverse and lift ledger]]. All arguments
+below are local deductions. Conventions for \(T,J,S,L,F\) and the
+two prices are those in [[file:probes.org][P1–P5]]. These supplements postdate records.pdf.
+
+* R1. Two different inverse problems
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f972b9c5619
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Take the binary cubic example of =compositional-recovery= A.5. As a
+linear map over the base field, exchange \(1,z\) and fix \(w\). This
+preserves the plane, interchanges the two omitted directions, permutes
+the common helper basis and takes the first protected set onto the
+second. Match the physical labels by this map. Every column dependence
+and every labelled spanning decision after transporting the requested
+vectors agrees. In particular every corresponding matroid port agrees.
+Yet with the outer test fixed, A.5 gives three and four. Multiplication
+in the supplied extension field imposes information that abstract linear
+dependence forgets. The experimenter controls the ratios in that field.
+
+Conversely duplicating a protected column leaves both the local helper
+options and the projective set unchanged. Operational prices agree
+everywhere by the span model, while even ground-set size can differ.
+This is why the numerical theorem neither implies nor contradicts L.
+
+* R2. Resolving the quadratic stabilizer by longer tests
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f96204ec922
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+** A rank bound for weighted external coordinates
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f956da23cbc
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Suppose no nonzero local column lies in the target \(T\) of dimension
+\(t\ge2\). Let \(u=(u_1,\ldots,u_t)\) be a base-field basis of a
+trial space \(U\). Take a base-field \(t\times m\) matrix \(G\)
+with every \(t\) columns independent, including the identity columns,
+\(m\ge t+1\). Choose arbitrary nonzero field multipliers \(\alpha_i\in L\).
+The outer dual consists of
+\[
+            (Xu^\top, XG\,\mathrm{diag}(\alpha_i)),\qquad X\in L^t.
+\]
+The operational price is at least \(m\). The equation price has a
+zero-label exception specified below.
+More precisely,
+\[
+ \varepsilon=m \quad\Longleftrightarrow\quad
+ \exists s\ne0:\ sU=T,\quad [\alpha_i s]\in S\ \text{for all }i .
+\]
+For the same decision using \(\Gamma\), require
+\(\rho_T+d(I^\perp)>m\). The operational assertion has no cap.
+
+To prove it, write \(h\) for the joint base-field rank of \(X\)
+in a recovery. For a locally insufficient purchase \(h\ge1\).
+At most \(t-1\) external blocks vanish identically. Deleting any
+\(m-t\) active blocks leaves joint rank \(h\), since any remaining
+\(t\) coordinates determine \(X\). Hence there are at least
+\(m-t+h\) external helpers. If \(a>0\) local helpers are used then
+the target modulo their span has dimension at least \(t-a+1\), so
+the cost exceeds \(m\). With no locals \(h=t\). Equality forces
+each active block to cost one, by including any heavier block in
+the deletion. Thus all \(m\) blocks are active. The identity columns
+give \(t\) independent scalar functionals times image directions.
+Any further column has all coefficients nonzero. Its unscaled image
+has rank one precisely when those directions coincide. This proves
+necessity and the coordinate functions in the basis \(su_i\) give
+sufficiency. For locally sufficient escape, a nonzero system needs
+at least \(m-t+1\) external helpers and at least \(t+1\) local ones.
+Zero labels cost exactly the stated cap.
+
+** Every target plane, any ambient degree
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f9497d677c0
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+First use P4 on all trial planes with three external coordinates.
+Select one successful plane \(H\) and align the target to it. The
+unknown direction set in that frame is \(S'\). Write \(K\) for the
+projective stabilizer of \(H\). By O it has size one or \(q+1\).
+If trivial, P4 already determines \(S'\). Otherwise choose all
+\(q+1\) projective columns of a base-field two-space for \(G\).
+The test above decides, for every nonempty pattern \(A\) of at most
+\(q+1\) points, whether \(gA\subseteq S'\) for some \(g\in K\).
+Repeat multipliers to fill unused positions. Any failed pattern has
+a failed subpattern of at most \(|K|\) points by choosing one
+obstruction per translate. Thus even larger patterns can be decided.
+Maximal successful patterns recover precisely the \(K\)-orbit of \(S'\).
+
+Consequently tests of length at most \(q+2\), all of dual dimension
+two, recover the pair \((T,S)\) up to common multiplication. This
+holds for every extension admitting the stated no-local-point setup.
+With local helper rank at most three, adding P2 gives complete
+operational comparison for target planes even in the exceptional
+quadratic case. For larger local rank, intermediate local purchases
+may still matter. The length conclusion concerns the pair only.
+
+Sharpness within the displayed family of first-price decisions follows
+in degree four with \(H\) the quadratic subfield. Compare full \(S\)
+to \(S\) missing one point of \(H\), with the same helper basis outside
+\(H\) and all remaining points protected. The complement spans the
+ambient space and the remaining target points still span \(H\).
+A trial plane outside the scalar orbit always fails. Inside the orbit
+each multiplier rules out at most one of the \(q+1\) choices of \(s\).
+Every test with fewer external positions therefore agrees. All positions
+can exclude all scalars by listing \(K\) itself when the omission is
+\([1]\). Other test families, in particular P2, can distinguish these
+sets. No lower bound for arbitrary observations is inferred.
+
+** The group comparison
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f93eba7c0b0
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+When the only missing points form \(B\subset K\) in one orbit,
+the first failed pattern contained in that orbit has size
+\(\tau(B,K)\) if attainable. Indeed failure means
+\(K=\bigcup_{a\in A}Ba^{-1}\). The greedy and harmonic estimates of
+B apply, for instance \(\tau\le |K|H_{|B|}/|B|\) for nonempty B.
+For planes every such size through \(q+1\) is testable by padding.
+Thus the entire translate covering question on this cyclic group
+embeds in the price experiments, including arbitrary nonempty hole
+sets. If the whole orbit is omitted, use the other protected points
+outside the helper basis to span the plane in degree four. In detail,
+there are \(q^3+q^2-4>q^2+q+1\) such points for every \(q\ge2\),
+so they span the ambient space.
+
+K's counted-deck theorem cannot be applied to these bits. In a cyclic
+group of order five the whole set and the set missing a point both
+contain translates of every triple and every smaller pattern. Singleton
+counts already differ. Order five occurs here at \(q=4\). This tests
+loss of multiplicity even in the prime case of K Theorem 2.1.
+
+* R3. One description of lifted spans, two specializations
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f92546498ae
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+For a list \(g_i\in V\) over \(\mathbb F_q\) replace position \(i\)
+by the labelled columns \((g_i,z)\), one per \(z\in W=\mathbb F_q^\ell\).
+Allow also optional columns over zero. For a selected subset let \(A\)
+be its projected column matrix with repetitions, \(H\) its tag matrix,
+and \(D=H\ker A\). Its span consists exactly of pairs \((v,z)\) with
+\(v\in\operatorname{im}A\) and \(z\bmod D=f(v)\), where
+\(f(Ax)=Hx\bmod D\). This follows by varying a solution by the kernel.
+The rank is \(\operatorname{rank}A+\dim D\). W supplies the
+representation-level antecedent for this use of dependencies.
+
+** All ranks at once
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f91688a976f
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Fix nonempty projected index set \(I\), \(r=\operatorname{rank}G_I\).
+Exclude apex columns for now. Give every chosen column over \(i\)
+weight \(v_i\), multiplicatively. For a specified \(d\)-space \(D\)
+and specified map \(f\) as above, the total weight with span contained
+in this graph modulo \(D\) and projecting onto index set \(I\) is
+\[
+            C_d=\prod_{i\in I}((1+v_i)^{q^d}-1).
+\]
+Each fibre may use any nonempty subset of the allowed coset.
+Let \(E_d\) count exact span for this fixed graph. Then
+\[
+       C_d=\sum_{j=0}^d {d\brack j}_q q^{r(d-j)} E_j .
+\]
+Indeed choose the actual \(j\)-space inside \(D\) and any lift of
+the prescribed map modulo that space. Induction shows \(E_d\)
+independent of the chosen graph. Multiplying by
+\({\ell\brack d}_q q^{r(\ell-d)}\) counts the entire stratum.
+The empty index set contributes only the empty subset. If apex
+columns are offered, sum over their subsets and enlarge the vertical
+space by their span. For target containment retain \(f\) and check
+the image of a target basis. Discarding \(f\) can lose that decision.
+
+** Bonin–Qin Theorem 6 with its normalization
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f90ec1a3776
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Let the base be any positive-rank represented simple geometry of
+rank \(R\). For \(\ell=1\) add the unique projective apex as an
+optional column. This is exactly Q Definition 1 after coordinates
+are chosen along the apex. Put
+\(Z_M(Q,v)=\sum_A Q^{R-r(A)}v^{|A|}\).
+For every projected index set \(I\), including the empty one,
+assign all its lifted subsets rank \(r(I)+1\) tentatively. Correct
+those avoiding the apex and having rank \(r(I)\). The latter choose
+a linear functional on the projected span and exactly one point in
+each fibre, giving \(q^{r(I)}v^{|I|}\). Hence
+\[
+ Z_{\rm cone}(Q,v)=(1+v)Z_M(Q,(1+v)^q-1)
+                   +(Q-1)q^R Z_M(Q/q,v).
+\]
+With \(v=y-1,\ Q=(x-1)v\), divide by \(v^{R+1}\) and use
+\(Z_M(Q,v)=v^R T_M(1+Q/v,1+v)\). This gives
+\[
+ \frac{y(y^q-1)^R}{(y-1)^{R+1}}T_M(1+Q/(y^q-1),y^q)
+ +\frac{q^R(xy-x-y)}{y-1}T_M(1+(x-1)/q,y),
+\]
+exactly Q Theorem 6 as a polynomial identity. This recovers the
+formula, without asserting the other construction results of Q.
+
+** Minimal simultaneous recovery and inversion
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f8fadd105d6
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Fix a target basis \((Y,Z)\) with \(Y\) of column rank \(t\).
+Fix multiplicities \(m_i\) over the base indices and form \(A\)
+with ordered slots, \(m=\sum m_i,\ r=\operatorname{rank}A,\ d=m-r\).
+Allow only full fibres and no apex. Let \(N\) count matrices \(X\)
+such that \(AX=Y\) and no row of \(X\) vanishes. Then the number
+of inclusion-minimal lifted sets of that profile recovering the
+target is
+\[
+       \frac{N}{\prod_i m_i!}\, q^{\ell(r-t)}
+                  \prod_{j=0}^{d-1}(q^\ell-q^j)
+\]
+when the projected target is spanned, and zero otherwise.
+
+Indeed a dependent helper column can always be removed. For
+independent columns the coefficient matrix is unique and every row
+must be used. Fix such a projected solution \(X\). Its columns are
+independent modulo \(\ker A\) because \(Y\) has rank \(t\).
+Prescribe \(HX=Z\), send a kernel basis to any independent tuple,
+and assign the other \(r-t\) images freely. This counts all choices,
+and independence excludes coincident tags within a fibre. Forgetting
+slot order accounts for exactly the factorials.
+
+Even the total count at a fixed size \(m\ge t\) over tag dimensions
+\(\ell=0,\ldots,m-t\) determines the sum of \(N/\prod m_i!\) at
+each nullity \(d\). Indeed the coefficient matrix is triangular:
+the factor for \(d>\ell\) vanishes and the diagonal is positive.
+Use the same formal profiles for every tag dimension. A fibre with
+\(m_i>q^\ell\) gives \(d\ge m_i-1>\ell\), so contributes zero.
+With no repeated projected positions the factorials are all one.
+For a simultaneous example take \(Y=I_2\), three columns
+\(e_1,e_2,e_1+e_2\) over the binary field, one slot each and \(Z=0\).
+The third row of \(X\) can only be \((1,1)\) for all rows to be
+nonzero. Thus the count is \(2^\ell-1\). This goes beyond a single
+requested object or a one-dimensional tag space.
+
+** Binary Plotkin specialization and a statement check
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f8eba845f26
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+In P, II-D, take a nonzero binary target \((e_i,0)\) with the two
+tags 0 and 1. Write \(A\) with repetitions as above. Minimality forces
+independence upstairs. Every selected coefficient is one, so
+\(A\mathbf1=e_i\) and the second-half selection has even size.
+The exact remaining test is injectivity of the chosen tag row on
+\(\ker A\). Thus only nullities zero and one occur. At nullity one
+the unique dependency must have odd tag parity.
+
+This proves P Theorem 1(i). For any given minimal base set \(R\)
+all even choices of tags work, one per selected index. This is
+Theorem 2(i) and the \(2^{|R|-1}-1\) new one-copy choices in
+Theorem 3, including zero new choices for a singleton. For disjoint
+\(R,D\) under exactly Theorem 2(iii)'s unique-dependency assumption,
+odd tag sets on both parts give precisely the required total and
+dependency parities. There are \(2^{|R|+|D|-2}\) of them. The two
+copies at a nonzero column sum to the pure tag and are independent,
+giving Theorem 2(ii) despite its target having zero projection.
+For systematic \(G\), both copies at \(j\ne i\) and the tagged copy
+at \(i\) give Theorem 4 since the two projected directions are
+independent under II-D's no-zero and no-repeated-systematic assumptions.
+These arguments address the stated families, not later service bounds.
+
+Definition 1 uses \(R_i\) for minimal sets. Under that convention
+the displayed mapping in P Theorem 1(ii), v2 PDF p. 6, needs care.
+For \(G=[e_1,e_2,e_3,e_2+e_3]\) choose tagged positions 1 and 2
+and untagged 3 and 4. Their sum is \((e_1,0)\). The only projected
+dependency is on 2,3,4 and has odd tag parity, so the lift is minimal.
+The displayed symmetric difference has all four positions and already
+contains the singleton recovery at 1. The projection is a recovery
+set in the unrestricted sense and contains a minimal set, just as
+the proof before Remark 3 allows. Remove the unique dependency when
+present to obtain the latter. No conclusion here about later versions.
+
+* R4. Localizing the noisy partition search
+:PROPERTIES:
+:ID: org:01a27a1e-cedd-7746-98fd-3f8de05efa36
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Read with [[file:audit-conic.org][the conic audit]], final section. Let the observed graph
+be the positive bits, treating erased pairs as absent. Suppose
+\(2e+s<4\lambda\), where \(e\) counts wrong unerased bits and \(s\)
+counts erased pairs. Any observed connected component isomorphic to
+the template \(H\) must have exactly the vertex set of a true block.
+Otherwise its vertices meet at least two true blocks in proper parts.
+There are at least \(\lambda\) observed edges from one such part to
+the rest of this component, all erroneous insertions. Each intersected
+true block has at least \(\lambda\) edges leaving the component. These
+missing edges are distinct errors or erasures. Thus \(2e+s\) would be
+at least \(2\lambda+2\lambda\).
+
+Freeze their vertex sets. Every untouched true block appears as
+one of them. At most \(2(e+s)|V(H)|\) vertices remain, regardless
+of the number of blocks. An insertion touches at most two true blocks,
+a deletion at most one, and an erasure need only be charged if it
+hides a true edge, hence at most one block. Exhaust the possible labelled copies there
+and minimize disagreement on known bits. The removed blocks already
+realize zero such disagreement and the threshold guarantees a unique
+partition. For a full-signature guarantee also impose \(2e+s<D(H)\).
+This bounds the exceptional search size, with exponential enumeration
+still required by this procedure. It is not a practical runtime claim.

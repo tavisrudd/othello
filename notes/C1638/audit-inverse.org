@@ -1,0 +1,200 @@
+#+title: C1638 · Inverse tests and lifts · Literature audit and claim ledger
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc5a56352e9
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Zero of nine external papers read at full text. Nine partial primary
+readings, one additional historical attribution through a secondary
+source. These are targeted theorem comparisons against identified
+versions. The two other audits have independent counts. No citing-set
+claim, exhaustive priority clearance or authorization to change any
+published novelty statement. Local inputs are =compositional-recovery=
+(full text through d05f4a72d, especially A.4–5), [[file:probes.org][P1–P5]] (full text
+41833f4d4) and the local [[file:2026-12-15-report.org][report]] (full text 324115756).
+Prior verified article results are constraints on what can lead a companion.
+
+* External source register
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc4b280b810
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+All below accessed by the shared litcache PDF and text extraction on
+15 December 2026. Each link names the cache key, followed by SHA-256.
+Versions refer to the PDF itself. No inference to a later version.
+
+- O · partial · Gluesing-Luerssen, Morrison and Troha, Cyclic Orbit
+  Codes and Stabilizer Subfields, [[https://arxiv.org/abs/1403.1218v1][arXiv:1403.1218]] v1, §3 Lemma 3.3,
+  Definition 3.10, Proposition 3.12 with proof and Corollary 3.13.
+  a50a3e04f133c0abdb881485a88665dca3a47ecdfce9eff65c04c949d3be1e95
+- K · partial · Keleti and Kolountzakis, On the determination of sets
+  by their triple correlation in finite cyclic groups, [[https://arxiv.org/abs/math/0603415v1][arXiv:math/0603415]]
+  v1, abstract defining the deck, §1.2 opening and Theorem 2.1 statement.
+  16ae0b4e4d173683779dcb4207e9235a987ce0a8f725e2f9dde8746936879ead
+- B · partial · Bollobás, Janson and Riordan, On covering by translates
+  of a set, [[https://arxiv.org/abs/0910.3815v2][arXiv:0910.3815]] v2, abstract, Theorem 3.1 and opening of
+  proof, Corollary 3.2 statement.
+  396abfae89a5615d95b9a9aa0d4e2f0cc48062983b4e977977fb5baeccd1fc01
+- L · partial · Martí-Farré, Padró and Vázquez, On the Diameter of
+  Matroid Ports, published PDF [[https://doi.org/10.37236/902][10.37236/902]], abstract, construction
+  preceding Theorem 2 and Theorem 2 statement. Lehman, secondary only,
+  via the attribution to [6] at this exact passage. No claim about the
+  original wording.
+  59138f289babf3a327410ee98e36c1848f4f4c540c3e907e688441326f346ca2
+- S · partial · Kazemi, Karimi, Soljanin and Sprintson, A Combinatorial
+  View of the Service Rates of Codes Problem, its Equivalence to
+  Fractional Matching and its Connection with Batch Codes,
+  [[https://arxiv.org/abs/2001.09146v1][arXiv:2001.09146]] v1, Theorems 1–2 and Corollary 1 statements.
+  a52f36467c4aba2deffaa0df820e98f7d43d6c82b1ca96a7c90db890000571b9
+- J · partial · Jin and Fu, Constructions of locally repairable codes
+  via concatenated codes, [[https://arxiv.org/abs/2605.04618v1][arXiv:2605.04618]] v1, Theorem 3.1,
+  Construction 3.2 and Theorem 4.1 statements and opening proof lines.
+  69847fc4ed1ada75f615ab8d2b2c08484da31253d278f9485cd03f5ab9587d93
+- P · partial · Choudhary and Bhaintwal, Recovery Set Structures and
+  Service Rates of Codes Obtained by the Plotkin-type Construction,
+  [[https://arxiv.org/abs/2610.01900v2][arXiv:2610.01900]] v2, Definition 1, II-D, III remarks 1–3 and
+  end of argument before Theorem 1, Theorems 1–4 statements, proof of
+  2(iii) final paragraph and count after Theorem 3. Checked layout on
+  PDF p. 6. No review of later rate results.
+  8e528a3f9dd69fb5ecde7cf86f155d118cfa805bee2bd5a3c83d16eff08eaf25
+- W · partial · Bernstein and Walsh, Matroid lifts and representability,
+  [[https://arxiv.org/abs/2306.12543v2][arXiv:2306.12543]] v2, abstract and Proposition 9 through the
+  construction of the circuit image matrix and its dependence argument.
+  27b3021ea85bfce654743a42a4cc1b90582e6e59d4fbfadeb22380bcf607f2c0
+- Q · partial · Bonin and Qin, Tutte polynomials of q-cones,
+  [[https://doi.org/10.1016/S0012-365X(00)00343-5][10.1016/s0012-365x(00)00343-5]], [[https://bpb-us-e1.wpmucdn.com/blogs.gwu.edu/dist/3/152/files/2016/04/webqcones-1qc79eb.pdf][author PDF]] carrying published
+  citation, abstract, Definition 1, Theorem 2, Theorem 6 with opening
+  proof lines and layout check on PDF p. 4. Publisher pagination unchecked.
+  d594bf7d8d354133616c45ccdf4e2c94afdb9d087fac170841513e57f8d46d2d
+
+* Claim–proof–novelty ledger
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc307737523
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+These rows alone own the comparison judgments for this slice.
+The proofs and counterexamples in [[file:reductions.org][the reductions]] are our deductions.
+
+** I1 · What is being reconstructed?
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc211feb6c0
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+L Theorem 2 determines a matroid from a connected port given as a
+labelled clutter. S turns prescribed recovery families into demand
+feasibility and bounds capacity at unit rates. J turns an outer code
+over four elements and a particular binary inner code into an LRC,
+with an optimality result for the specified MDS outer family. P1–P4
+of the companion instead vary the specified outer dual and return
+one number per experiment. They identify a configuration relative to
+the field action. They cannot recover multiplicities or a connected
+labelled clutter in general. Neither direction subsumes L. The binary
+example in R1 below shows what even all local linear dependencies miss.
+Claim only the recovery of that extra relative information. No such
+inverse statement was identified in these passages or the title screen.
+Do not sell the already incorporated A.5 hierarchy again.
+
+** I2 · Scalar symmetry, covering and how many tests are needed
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc197bb3c71
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+O already supplies the stabilizer subfield and orbit cardinality,
+including the rescaling needed to put 1 in a nonzero subspace. Retire
+any separate attribution to P4 for those facts. K Theorem 2.1 reconstructs
+all subsets of cyclic groups of the indicated odd orders from counted
+triples. A price at the threshold supplies only existence. R2 gives
+an explicit failure of replacing counts by bits, and a way to realize
+longer patterns. The first experiment detecting holes in one orbit is
+exactly a translate covering problem subject to realizable lengths.
+B's greedy and harmonic bounds then apply as inputs. The part to claim
+subject to further search is realizing this oracle by repair and the
+sharp q+2 length within the specified family for arbitrary planes,
+including quadratic ones. The group theory and the covering estimates
+remain imported. No unrestricted query lower bound.
+
+** F1 · What survives a lift?
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cc0b8ec42ea
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+W Proposition 9 already uses the map on dependencies induced by extra
+rows in a representation. P Theorems 1–4 address the binary one-row
+doubling. Q Theorem 6 gives the ordinary Tutte polynomial of a q-cone.
+R3 below recovers Q Theorem 6 for every representation and P's valid
+single-copy lifts and their counts with the same quantifiers, from
+one description of the lifted span. The literal minimal-set reading of
+P Theorem 1(ii) needs the deletion already visible in its proof.
+Do not claim to have superseded P as a whole. Retire the general rank
+identity and the binary parity construction as independent headlines.
+The targeted screen located no matching simultaneous-target fibre
+formula with an inverse count by nullity. Before submission check
+pointed Tutte and support enumerator analogues at proof depth and
+verify the current version of P. Keep this as a separate candidate.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27a1e-cef7-7386-af70-6cbf726fa691
+:ADDED: [2026-12-15 Tue 07:32]
+:END:
+Web search 15 December 2026, default web index, medium results. Counts
+are leading result blocks inspected / blocks returned, duplicates kept,
+split at dashed separators. Field screened is first line (title or
+excerpt and link when supplied). Human discriminator was a possible
+match to an inverse recovery observable, translated pattern queries,
+a projection of a minimal recovery set, or a cone/lift rank identity.
+Q3 additionally inspected titles 11–28, Q4 11–25 and Q6 11–22.
+An exploratory short query on cyclic set decks before Q1 has no
+evidentiary role. Empty output explicitly reported as such in Q9.
+The Crossref DOI check used query.title=Tutte polynomials of q-cones,
+rows=1, select=DOI,title and matched Q. The selected PDF passages above
+go beyond title screening. Index hits without accessible or useful
+title information carry no negative weight.
+
+- Q1 (10/16) finite groups reconstruct subsets from translates k-deck "without multiplicities" k-reconstruction Radcliffe
+- Q2 (10/18) cyclic orbit codes stabilizer subfield best friend Gluesing Luerssen reconstruction subspace arxiv
+- Q3 (10/28) recover generator matrix from service rate region linear code inverse recovery sets coding theory geometry
+- Q4 (10/25) reconstruction subsets cyclic groups k deck Pebody Radcliffe translates reconstructibility finite groups
+- Q5 (10/16) linear code "recovery sets" "reconstruct" projective system code equivalence repair geometry inverse problem locally recoverable
+- Q6 (10/22) concatenated codes "repair" outer code inner code recovery sets dual locality sharp bound scalar concatenated code reconstruction cost
+- Q7 (10/15) reconstruction "k-deck" without counting multiplicity support translates cyclic "set" deck finite abelian groups
+- Q8 (10/19) testing equivalence linear code minimum recovery costs matroid ports reconstruction span programs minimal qualified subsets matroid connected Brickell Davenport
+- Q9 (0/0) site:arxiv.org "A geometric view" "service rates" codes projective recovery sets construction prescribed region
+- Q10 (2/2) Choudhary Bhaintwal "Recovery Set Structures" Plotkin construction correction arxiv minimal recovery sets
+- Q11 (10/25) matroid port Lehman reconstruction connected matroid circuits through a fixed element matroid ports theorem
+- Q12 (10/23) subsets of group translates "covering" number Bollobas Janson Riordan finite groups covering by translates arxiv
+- Q13 (1/1) site:arxiv.org reconstruction sets from triple correlations cyclic groups Keleti Kolountzakis k deck multiplicities
+- Q14 (10/10) codes "stabilizer subfield" cyclic subspace codes "reconstruction" multiplicative orbit recovery linear measurements
+- Q15 (10/25) matroid secret sharing access structure recover representation matroid port uniqueness representation field linear secret sharing equivalence
+- Q16 (10/15) support of triple correlation without multiplicity reconstruction finite cyclic set "k-deck" translates covering number
+- Q17 (10/19) matroid "elementary lift" circuit rank lift gain graph multi dimensional group generalized lift matroids circuits representation matrix rows
+- Q18 (10/28) matroid q-cone Tutte polynomial free cone q cone rank counting subsets affine lifts complete fibers weighted enumerator
+- Q19 (10/14) Plotkin construction recovery sets minimal supports enumeration codes lifted generator matrices affine fibre code recovery service rates
+- Q20 (10/26) critical theorem Crapo Rota matroid extensions full support polynomial weight enumerators support subcode Tutte punctured linear codes
+- Q21 (10/27) Tutte polynomial generalized q cones higher rank apex flat matroids iterated Bonin Qin weighted characteristic
+- Q22 (10/16) "q-cones" "Tutte" multivariate matroid cone affine fibres pointed polynomial representation projection rank generating
+- Q23 (10/20) Reed Muller doubling Plotkin minimal recovery sets count support codes minimum service rate Reed Muller 2026
+
+Not covered here: MathSciNet (institutional), Google Scholar (automated
+access restrictions), direct zbMATH search, non-indexed manuscripts,
+or a forward citation census. Only the listed PDF versions were sought
+for close reading. No failed PDF retrieval among those nine. No
+comparison with an unidentified concurrent extension. The ledger is
+new and private. Existing article, proof records, README, summary and
+snapshot were left unchanged. No prior public verdict was revised.
+
+** Additional method check for R4
+:PROPERTIES:
+:ID: org:01a27a1f-33d2-7414-ae11-5b574b3544bb
+:ADDED: [2026-12-15 Tue 07:33]
+:END:
+Same web index, fields and first-ten rule as above. Discriminator:
+editing to identical connected components with a promised error budget.
+- Q24 (10/28) editing graph disjoint union copies fixed graph H parameterized edge editing packing isomorphic components uniform cluster editing FPT
+- Q25 (10/28) parameterized complexity editing graph to disjoint union of copies H connected bounded components edge modifications fixed graph
+
+No individual external source promoted here. R4 is an implementation
+consequence of the cut proof in [[file:audit-conic.org][the conic ledger]], treated as an
+elementary reduction. No priority judgment on general graph editing.
