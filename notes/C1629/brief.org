@@ -1,7 +1,7 @@
-#+title: paired-division-fields · proposed revision
+#+title: paired-division-fields · approved revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
+Approved editorial scope from [[file:../C1626/index.org][C1626]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
@@ -28,3 +28,80 @@ Show the lattice of supports and compare cancellation before and after killing t
 :END:
 
 Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.
+
+* Decision and record
+:PROPERTIES:
+:ID: org:01a277e7-d233-76ef-a530-8b2bb56c9142
+:ADDED: [2026-12-14 Mon 21:13]
+:END:
+
+Tavis Rudd, 14 December 2026, “now do and review all the upgrades and new papers if any from this hour”. Baseline d69cd079d, =papers/paired-division-fields/main.pdf=. Retain the deposited title, citation, AI text and author blocks. Keep one arithmetic article, using [[file:../C1619/brief.org][the specialist journal calibration and reader prerequisites]] including the three explicitly located comparison passages on Galois comparison, transvection bounds and products. Carry forward the example distinguishing the two degree-eight fields. Use four marks to explain the difference between any pair and all supports. State thm:joint before thm:fields. Isolate the pairwise level, calculate the common radicals, interpolate by support, construct deep independent factors using paths, then prove necessity via the integral fan before capping. The simultaneous theorem takes precedence over the rank formulas. Exclude fixed marks, individual arithmetic specializations and any enumeration of the intermediate joint images.
+
+* Comparison register for this revision
+:PROPERTIES:
+:ID: org:01a277e7-d233-76ef-a530-8b2ad4ec7b48
+:ADDED: [2026-12-14 Mon 21:13]
+:END:
+
+Zero new full-text readings. Import [[file:../C1573/audit.org][S6–S10]] and [[file:../C1573/tower-sources.org][the pinned source checks]] at their recorded partial depths and hashes. The joint theorem concerns dependent branch loci over a complex function field. S8 concerns single-factor bounds, S10 assumes arithmetic maximality and separation. Compare the actual independent factors and hypotheses. No negative priority claim. Additional web title screen on 14 December, combined 18 result entries, discriminator joint images with deletion by pairs or shared branch loci. No extra positive comparison selected by title. Searches were
+- hyperelliptic Jacobians subcollections shared branch points simultaneous 2-adic monodromy exact congruence level division fields braid
+- Burau representations deleting subsets of strands joint image hyperelliptic congruence kernels pairwise level Brunnian
+
+The screen gives no forward-citation or exhaustive coverage. No MathSciNet, Scholar or zbMATH search this round.
+## Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+## Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+## Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
