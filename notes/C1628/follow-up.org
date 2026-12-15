@@ -1,0 +1,37 @@
+#+title: Tavis only · a question on fraction graphs
+#+date: 2026-12-14
+
+* Why and when
+:PROPERTIES:
+:ID: org:01a277db-82e5-72cd-bbc6-5c42589e491d
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+This is an opportunity to compare results, with no alleged mistake. After [[file:../C1627/index.org][C1627]] has a checked, shareable proof, recheck the latest public text of David de Boer, Pjotr Buys and Jeroen Zuiddam and the literature around Remark 3.11. See [[file:../C1627/finite.org][the passage and application]], [[file:../C1624/graph-source.org][the graph source]] and [[file:../C1624/theta-lit.org][the Turán sources]] for versions, access depth and attribution. If the question is still pertinent, Tavis can send the short note below with a public link. Avoid sending private reports, implying outside endorsement or writing separately to multiple authors of the same work.
+
+* Suggested text for Tavis after those checks
+:PROPERTIES:
+:ID: org:01a277db-82e5-72cd-bbc6-5c41b6814d32
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+Subject — One-sided rates for Lovász theta on fraction graphs
+
+Dear David, Pjotr and Jeroen,
+
+I was interested in the question about Lovász theta in Remark 3.11 of your paper on the asymptotic spectrum distance. I found a link to the periodic Turán problem that seems worth sharing. The reciprocal of the Turán constant at b/a gives theta of the fraction graph at a/b. In particular, earlier continuity results for that constant give continuity for this spectral point.
+
+I also worked out a quantitative refinement. At a reduced ratio a/b above two, the difference from the limiting value has power 1−2/a from the left and 1+2/a from the right, with explicit nonzero coefficients. The calculation uses the product formula for powers of cycles. It also gives an optimal finite-sampling rate on the closed circle graph.
+
+Have you encountered these rates elsewhere, or an argument that might transfer quantitative control to another spectral point? I would be glad to compare notes. The simultaneous question for the entire spectrum remains open in my argument.
+
+Best,
+Tavis
+
+* Before sending
+:PROPERTIES:
+:ID: org:01a277db-82e5-72cd-bbc6-5c404421f865
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+Add the verified public preprint link and the precise Turán sources. Adapt the opening if a later version already gives the qualitative observation. No message has been sent.

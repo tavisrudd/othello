@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1628
+:LANE:     priority
+:TODO_STATE: WAITING
+:MODE:     CONTRACT
+:ORIGIN:   C1627 addresses the Lovász theta example in Remark 3.11 of arXiv:2404.16763v2. Private handoff for Tavis only. A question in a preprint is not an error.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a277db-3173-70a0-891f-484d0392763f
+:ADDED: [2026-12-14 Mon 20:59]
+:END:
+:LOGBOOK:
+- Card state TODO → WAITING [2026-12-14 Mon 21:00]
+  Note: Wait for the C1627 public proof and updated comparison, then Tavis decides on contact.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1628 — After verification, offer the cycle-power cusp proof and Turán comparison to the graph-limit authors
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a277db-3173-70a0-891f-484cc46a55cf
+:ADDED: [2026-12-14 Mon 20:59]
+:END:
+
+After verification, offer the cycle-power cusp proof and Turán comparison to the graph-limit authors
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a277db-3173-70a0-891f-484b34dcc524
+:ADDED: [2026-12-14 Mon 20:59]
+:END:
+
+Private notes/C1628 only. Tavis controls contact after [[file:../C1627/index.org][C1627]] has a shareable proof.
+
+* TODO After verification, offer the cycle-power cusp proof and Turán comparison to the graph-limit authors
+:PROPERTIES:
+:ID: org:01a277db-3173-70a0-891f-484ae8472e59
+:ADDED: [2026-12-14 Mon 20:59]
+:END:
+
+See [[file:follow-up.org][version check, questions and proposed note]].
