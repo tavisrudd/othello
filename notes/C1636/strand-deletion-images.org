@@ -1,0 +1,16 @@
+#+title: strand-deletion-images · visual guide
+#+date: 2026-12-14
+
+Tavis approved the visual guide round on C1636. Retain [[file:../C1634/brief.org][C1634]] audience, calibration, manuscript approval and scope. Authority e9d1d9123, strand_deletion_images.pdf, title source f25230d26. December preprint. WARNING GitHub landing matches the actual configured local mirror origin but returned HTTP 404. Local authority only pending public availability. Braid and algorithms readers need to recognize a single representative passing several tests. Endpoints make the cost of each extra bit visible. Distinguish choosing labels from checking them and lifting the matrix from minimizing a prescribed braid.
+
+Plate plan
+1. Five strands on the cover, then delete variables and reverse a shortest outside diagonal word to get a third bit. What else suffices? sec:fan, sec:layers, lem:reversal.
+2. Apply the fan table to compare levels and indices for four and five tests. Contrast four strands via projective quotient. thm:entry-test, thm:deletion-image, thm:four-lifts. What if labels vary?
+3. Turn residues into forced labels and edges. Doubling a graph edge forces a whole pair. Import thm:families and the circuit correspondence, thm:labels and thm:selection. What is the length cost?
+4. Gather one row by swaps and compare a wire matching minor with the norm of one letter, thm:words. End on every lift of these images, in any ordering.
+
+Presentation review 2026-12-14. Carry forward the linked checklist for all unaffected manuscript items including cold review, scope, approval and calibration.
+- [X] Proof route, title, claims and examples checked against the passages above. No new mathematical or computational results.
+- [X] Four plates plus cover. Inspected all final page renders in colour and grayscale at 1100 px, including alignment, type, contrast, labels, equations, page order, byline, footer fit and links. Distinct markers and direct labels survive grayscale.
+- [X] make visual-update visual-check check, visual_accordion.py and check_labels.py. Five A4 pages, eight panel labels, metadata and five repository annotations verified with PyMuPDF. Protected README tail unchanged.
+- [ ] Independent reader, responsive browser checks, export, mirror and tag disposition with C1636 coordinator.

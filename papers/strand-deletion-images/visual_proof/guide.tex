@@ -1,0 +1,227 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can One Braid Pass Every Test?},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Symplectic Images of Strand-Deletion Subgroups of Braid Groups}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/strand-deletion-images}{\mono{github.com/tavisrudd/strand-deletion-images}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\letterrow}[3]{%
+\foreach \i [count=\j] in {#2}{
+\node[blue] at ({1.3*\j},#1) {\large$\i$};}
+\node[anchor=west] at (8.6,#1) {#3};}
+\mono{VISUAL GUIDE / STRAND DELETION}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Can one braid pass\\every test?\par}
+\vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}{\sizeat{13}{16}Symplectic Images of Strand-Deletion\\Subgroups of Braid Groups\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1.12cm,y=1.12cm]
+\foreach \i in {1,...,5}{
+\node at (0,6-\i) {test $\i$};
+\foreach \j in {1,...,5}{
+\ifnum\i=\j
+\draw[highlight] (2*\j-.16,6-\i-.16)--(2*\j+.16,6-\i+.16) (2*\j-.16,6-\i+.16)--(2*\j+.16,6-\i-.16);
+\else \draw[solidline] (2*\j,6-\i-.33)--(2*\j,6-\i+.33);\fi}}
+\foreach \j in {1,...,5}\node at (2*\j,6) {$\j$};
+\end{tikzpicture}\par\vspace{12pt}
+\captionline{\argumentlabel{illustration} Each row starts with the same five-strand pure braid. Erase the marked strand. The strokes record which labels remain and omit crossings. Can we choose a braid of given matrix so every row untangles?}
+\end{minipage}\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in four plates}
+
+\plate{1}{THE ENDS OF A WORD}{Why does a diagonal entry cost an extra bit?}
+{Ask for one pure braid with a given integral Burau matrix at $-1$ that becomes trivial upon each of $k$ separate deletions. Label those strands first.}
+\begin{panel}
+\sub{Erase one variable}{local argument}
+For $n\ge5$ and $2\le k\le n$, passing the first test lets us move strand $1$ around the other $r=n-1$ punctures. Its loop $x_i$ about strand $i+1$ is a free generator. Expand $x_i$ as $1+Y_i$ in noncommuting variables.
+\begin{fig}
+\foreach \x/\j in {1/2,4/3,7/4,10/5}{
+\fill[blue] (\x,4.65) circle(3pt) node[right=4pt] {strand $\j$};
+\draw[secondary,->] (\x,4.27)--(\x,3.42);
+\node at (\x,3.05) {$Y_{\the\numexpr\j-1\relax}$};}
+\draw[highlight] (.5,2.5)--(.5,2.22)--(7.5,2.22)--(7.5,2.5);
+\node[red] at (4,1.8) {required when $k=4$};
+\node at (10,1.8) {outside};
+\node at (6,.62) {$Y_2=0\quad\Longrightarrow\quad Y_1Y_2Y_3=0,\qquad Y_1Y_3\ \text{survives}$};
+\end{fig}
+\captionline{A surviving nonconstant monomial would contradict triviality. Apply this test separately at all $s=k-1$ required variables.}
+\vspace{9pt}
+In the fan basis $v_i=\sum_{h=1}^i(e_h+e_{h+1})$, the substitution is $Y_i=2v_i\otimes v_i$, with $(a\otimes b)x=\langle x,b\rangle a$.
+Each required letter contributes a factor of two. Thus the matrix $g$ satisfies $g\equiv I\bmod 2^s$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Reverse the shortest terms}{local argument}
+Multiplication contracts adjacent factors. Only the first and last indices remain in the tensor. Take $s=3$ and aim for entry $(4,4)$ of $B=(g-I)/2^s$ in these coordinates.
+\begin{fig}
+\letterrow{4.6}{1,2,3}{$(1,3)$}
+\letterrow{3.4}{4,1,2,3}{$(4,3)$}
+\letterrow{2.15}{4,1,2,3,4}{$(4,4)\quad 2^2$}
+\letterrow{.9}{4,3,2,1,4}{$(4,4)\quad 2^2$}
+\foreach \x in {1.3,6.5}\foreach \y in {.9,2.15}\draw[highlight] (\x,\y) circle(.34);
+\draw[other,<->] (7.6,2.15)--(7.6,.9);
+\end{fig}
+\captionline{Each digit denotes a variable. The circled ends add two factors of two. The final rows are reversals. The displayed powers omit signs and coefficients.}
+\vspace{9pt}
+For $s\ge2$ the shortest outside diagonal terms have all required letters once inside. Inverting the series negates their coefficients since a product would repeat those letters. Inverting the word reverses the terms up to sign. Thus reversed coefficients agree modulo two. The interior letters are distinct, so reversal has no fixed point.
+\end{panel}
+\takeaway{Every shortest outside diagonal term has a partner. The normalized entry is divisible by eight for $s\ge2$.}
+
+\plate{2}{THE IMAGE}{The same congruence level can hide five independent bits}
+{Let $N_{n,k}$ be the image for the first $k$ deletions and $\Gamma_n[b]$ the ambient kernel modulo $b$. Take $n\ge5$, $2\le k\le n$ and $s=k-1$.}
+\begin{panel}
+\sub{Test the normalized entries}{from the paper}
+Use the symplectic group on a lattice of rank $n-1$ for odd $n$. For even $n$ use the stabilizer of the all-ones vector on the full rank-$n$ lattice. Require $g\in\Gamma_n[2^s]$. Split the fan into required indices $U$ and the rest $O$.
+\begin{fig}
+\foreach \x/\t in {3.9/U,8.6/O}\node at (\x,4.95) {$\t$};
+\foreach \y/\t in {3.64/U,1.48/O}\node at (.8,\y) {$\t$};
+\fill[blue!8] (1.6,.4) rectangle (10.95,4.7);
+\fill[blue!19] (6.25,.4) rectangle (10.95,2.55);
+\draw[white,line width=2pt] (6.25,.4)--(6.25,4.7) (1.6,2.55)--(10.95,2.55);
+\node[align=center] at (3.9,3.64) {any off diagonal\\diagonal $0\bmod4$};
+\node at (8.6,3.64) {even};\node at (3.9,1.48) {even};
+\node[align=center] at (8.6,1.48) {$0\bmod4$\\diagonal $0\bmod8$};
+\end{fig}
+\captionline{Blocks of $B$ for $s\ge3$. Write $\Lambda=\sum_{i<j} B_{ij}$. Require $\Lambda$ even for $s\ge4$ and $\Lambda\equiv2B_{13}\bmod4$ for $s=3$.}
+\vspace{9pt}
+Section 4 proves sufficiency by matching one layer at a time. For $s=1,2$ drop the sum test. At $s=2$ use $B_{ii}\equiv2B_{12}\bmod4$ on $U$. At $s=1$ allow any $B_{11}$ and use $B_{jj}\equiv2B_{1j}\bmod8$ on $O$. All other block conditions stay in force.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the last two choices}{exact example}
+The least contained principal level is $2^{s+2+[k<n]}$ by Section 1. Read the exponent of the index inside the pure image $\Gamma_n[2]$ from the same theorem. Take five strands.
+\begin{fig}
+\foreach \x/\t in {1/{tests},4/{initial},7/{least level},10.3/{log$_2$ index}}\node at (\x,4.8) {\t};
+\foreach \y/\k/\a/\b in {3.6/4/8/34,2.25/5/16/39}{
+\node at (1,\y) {$\k$};\node at (4,\y) {$\a$};
+\node[blue] at (7,\y) {\large$64$};\node[red] at (10.3,\y) {\large$\b$};}
+\draw[solidline] (6.38,1.75) rectangle (7.62,4.1);
+\node at (6,.75) {\large$[N_{5,4}:N_{5,5}]=2^{39-34}=32$};
+\end{fig}
+\captionline{The initial divisor doubles. The outside block disappears. Both images contain the same principal kernel at their least level.}
+\vspace{9pt}
+\argumentlabel{from the paper} On four strands Section 8 gives infinite index for $k\ge2$. In a free projective quotient $F$ of rank two the images for $k=2,3,4$ are the normal closure of one generator, $F'$ and $[F,F']$. Integral lifts require extra conditions. At $k=4$ the free word fixes the residue of the horizontal translation divided by eight modulo two.
+\end{panel}
+\takeaway{On five strands only one of the 32 cosets passing four deletions also passes the fifth.}
+
+\plate{3}{CHOOSING LABELS}{Which strands must we erase?}
+{Keep the matrix fixed and vary the set $S$ of $k\ge5$ labels. A different representative may work for each set. Within one set it must pass every test.}
+\begin{panel}
+\sub{Read a graph from residues}{from the paper}
+Require $g\in\Gamma_n[2^{k-1}]$. Evaluate the normalized tensor on the coordinate covectors of the original labels to get $b_{ij}$. Require all diagonals zero modulo four. Section 5 then gives the following test.
+\begin{fig}
+\foreach \y/\t/\f in {4.55/{row nonzero modulo two}/{required},3.4/{otherwise diagonal $4\bmod8$}/{required},2.25/{remaining pair $2\bmod4$}/{meet this edge}}{
+\node[anchor=west] at (.1,\y) {\t};
+\node[anchor=west] at (8.95,\y) {\f};}
+\foreach \y in {4.55,3.4}\fill[red] (7.25,\y) circle(4pt);
+\draw[solidline] (6.45,2.25)--(8.05,2.25);
+\foreach \x in {6.45,8.05}\draw[solidline,fill=white] (\x,2.25) circle(4pt);
+\node at (6,.8) {$S\supseteq F,\qquad S\setminus F\ \text{covers the remaining graph}$};
+\end{fig}
+\captionline{Collect both kinds of compulsory label in $F$. An edge rules out leaving both endpoints outside $S$, since the outside block must vanish modulo four.}
+\vspace{9pt}
+These conditions are necessary and sufficient. For a prescribed family of requests, Section 6 instead counts the index of the intersection of their images using two graphs. Only sizes $k$ and $k-1$ matter when $k$ is the largest request.
+\end{panel}\hfill
+\begin{panel}
+\sub{Double each vertex}{local argument}
+Section 7 turns a Boolean circuit into a graph $J$ whose covers of size $t$ correspond bijectively to accepting inputs. No smaller cover exists. Give each vertex two strands. Replace each edge by all four connections.
+\begin{fig}
+\foreach \x/\t in {3/{one at each end},9/{both on one side}}{
+\node at (\x,4.9) {\t};
+\foreach \y in {1.4,3.75}\foreach \z in {1.4,3.75}
+\draw[secondary] (\x-1.5,\y)--(\x+1.5,\z);}
+\draw[highlight,dashed] (1.5,1.4)--(4.5,1.4);
+\foreach \x/\y in {1.5/1.4,4.5/1.4,10.5/1.4,10.5/3.75}
+\draw[solidline,fill=white] (\x,\y) circle(5pt);
+\foreach \x/\y in {1.5/3.75,4.5/3.75,7.5/1.4,7.5/3.75}
+\fill[blue] (\x,\y) circle(5pt);
+\node[red] at (3,.55) {uncovered edge};
+\node at (9,.55) {all four covered};
+\end{fig}
+\captionline{Solid dots are selected. Any omission at each end leaves an uncovered edge. Thus the fully selected pairs must themselves cover $J$.}
+\vspace{9pt}
+At $k=2t$ there is room for exactly $t$ whole pairs and no singles. The reduction realizes this doubled graph with $F$ empty using commuting matrices. It preserves the count exactly. For fixed $k$, enumeration takes polynomial time.
+\end{panel}
+\takeaway{With variable $k$, existence is NP-complete and counting is \#P-complete, even for commuting images.}
+
+\plate{4}{SIGNED ARTIN LENGTH}{How short can a braid with this matrix be?}
+{In the circuit construction let $n=2m$ for $m\ge6$ graph vertices. Write $z_i=e_{2i-1}+e_{2i}$ and $E(x,y)=x\otimes y+y\otimes x$.}
+\begin{panel}
+\sub{Gather a row in one sweep}{from the paper}
+The $z_i$ are mutually orthogonal for the alternating form. Every product of two edge increments vanishes, so we can add rows to build
+\[
+ g=I+2^k\sum_{\{i,j\}\in J} E(z_i,z_j).
+\]
+\begin{fig}
+\foreach \y/\a/\b/\c/\d/\t in {4.5/1/2/3/4/{add $12$},2.8/2/1/3/4/{skip $13$},1.1/2/3/1/4/{add $14$}}{
+\foreach \x/\i in {1.5/\a,3.5/\b,5.5/\c,7.5/\d}
+\node at (\x,\y) {\large$\i$};
+\node at (10,\y) {\t};}
+\foreach \x/\y in {1.5/4.5,3.5/2.8,5.5/1.1}\draw[highlight] (\x,\y) circle(.36);
+\draw[highlight,->] (1.85,4.15)--(3.15,3.15) (3.85,2.45)--(5.15,1.45);
+\draw[solidline] (3.15,4.15)--(1.85,3.15) (5.15,2.45)--(3.85,1.45);
+\end{fig}
+\captionline{First four pair positions. Move pair 1 past 2 and 3. Insert adjacent operations beside its neighbours 2 and 4. Successive conjugations share their routing swaps.}
+\vspace{8pt}
+After division by $2^{k-1}$ each edge gives four entries of value two between its pairs, exactly the doubled graph.
+Section 7 uses $O(n)$ letters for the unscaled sweep. A spare symplectic plane scales the row by binary steps. A commutator removes the extra central term. This costs $O(n+k)$ letters per row for $O(n)$ rows, giving a pure word of length $O(n^2)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read one minor on all wires}{local argument}
+Each of the $W$ circuit wires has two conflicting values. Different wire tests share no variable. Their vertices induce a matching, even though other tests can connect to them.
+\begin{fig}
+\foreach \i in {0,1,2}{
+\draw[solidline] (1.1,4.4-1.65*\i)--(3.8,4.4-1.65*\i);
+\foreach \x/\b in {1.1/0,3.8/1}
+\node[draw=blue,circle,fill=white] at (\x,4.4-1.65*\i) {$\b$};
+\foreach \j in {0,1}\fill[blue] (6.75+1.28*\i+.64*\j,3.46-1.28*\i+.64*\j) rectangle ++(.58,.58);
+\draw[secondary] (6.72+1.28*\i,3.43-1.28*\i) rectangle ++(1.28,1.28);}
+\draw[secondary] (6.55,.67)--(6.4,.67)--(6.4,4.92)--(6.55,4.92)
+ (10.72,.67)--(10.87,.67)--(10.87,4.92)--(10.72,4.92);
+\end{fig}
+\captionline{Three wire tests shown. Use odd rows and even columns on the matched vertices. Each filled square is $-2^k$. Each block contributes $2^{2k}$ in absolute determinant.}
+\vspace{8pt}
+A signed Artin letter has norm at most $1+\sqrt2$ on every exterior power (Section 7). Thus $(1+\sqrt2)^\ell\ge2^{2Wk}$ for any lift of length $\ell$. With one fresh output per gate or constant and fan-in at most two, $m\le6W+1$ and $k\ge2W$.
+\end{panel}
+\takeaway{Every circuit image has shortest lift length $\Theta(n^2)$ in any vertex order. The lift need only realize the matrix.}
+\end{document}
