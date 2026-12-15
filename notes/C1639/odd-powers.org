@@ -1,0 +1,112 @@
+#+title: C1639 · Removing the real-degree restriction for odd powers over imaginary quadratics
+#+date: 2026-12-15
+
+* Implication
+:PROPERTIES:
+:ID: org:01a27a40-9365-719f-90de-7d70cfe04c0e
+:ADDED: [2026-12-15 Tue 08:09]
+:END:
+
+Let \(A/\mathbf Q\) be a non-CM elliptic curve and \(K\)
+imaginary quadratic. For every fixed \(n\ge1\) put
+\[
+  M_\ell=\mathrm{Sym}^{2n-1}H^1_{\rm et}
+       (A_{\overline{\mathbf Q}},\mathbf Q_\ell)(n).
+\]
+With the analytic inputs below, **the assertion of Peng A
+over real fields of degree greater than one implies its
+imaginary quadratic case** for A. More explicitly,
+\[
+ L(n,\mathrm{Sym}^{2n-1}A/K)\ne0
+     \ \Longrightarrow\ H^1_f(K,M_\ell)=0
+       \quad\text{for all but finitely many }\ell .
+\]
+Here use [[https://arxiv.org/abs/2509.18615][Peng v1]], Theorem A and Corollary 5.1.9,
+as a conditional input. In particular retain the unitary
+multiplicity and comparison issue of [[file:../C1555/transfer.org][the earlier audit]],
+now in ranks \(2n,2n+1\), including the passage to finite
+level. This is a reduction between statements. It makes
+no claim that the proofs of the inputs are complete.
+The case \(n=1\) already occurs in Theorem A.
+
+* Analytic passage
+:PROPERTIES:
+:ID: org:01a27a40-9365-719f-90de-7d6f5af24eab
+:ADDED: [2026-12-15 Tue 08:09]
+:END:
+
+Write \(\Pi\) for the unitary symmetric power over the rationals.
+Use automorphy and cuspidality of the nontrivial symmetric powers,
+their local compatibility and standard nonvanishing on the line
+one in unitary normalization. For \(\kappa=1,\chi_K\) the
+representations \(\Pi\kappa\) have trivial central character.
+Their partial exterior-square functions have a simple pole at one.
+Indeed on determinant-one parameters the decomposition is
+\[
+ \bigwedge^2\mathrm{Sym}^{2n-1}
+       =\bigoplus_{i=0}^{n-1}\mathrm{Sym}^{4i},
+\]
+by the alternating terms in Clebsch–Gordan, and the quadratic
+twist disappears. Thus use the Shalika criterion, the global
+Friedberg–Jacquet integral with holomorphic normalized finite
+factors at the center and local test vectors, and the nonzero
+archimedean cohomological functional as in [[file:shalika.org][the period inputs]].
+The infinity parameter has weights of consecutive integers
+from 0 through \(2n-1\) before unitary normalization. Its
+coefficient system is trivial. Twisting by the imaginary
+character preserves each two-dimensional induced real Weil
+summand. Treat it as part of the initial representation,
+so only even determinant weights occur in the moving periods.
+
+Use [[file:cycles.org][the fixed cycles]] with blocks of size n. Their dimension
+is \(n(n+1)-1\), the top cuspidal degree. Take the quotient
+by the *connected* real compact and positive center, orient
+by left translation, and use sign \((-1)^{n-1}\) on the
+nonidentity component of the ambient orthogonal group,
+as in Grobner–Raghuram §§6.5–6.7. The determinant on symmetric
+real matrices is \((\det k)^{n+1}\) under conjugation by
+\(k\in O(n)\). Hence a right reflection in either block has
+orientation character matching this cohomological sign, also
+when n is even. Contraction against the oriented frame gives
+an unweighted Haar integral for the initial test. The proper
+maps, rapid decrease, integral cycles and finite period span
+in the cited argument apply in these dimensions with no
+change to the volume ratio.
+
+Use the identity of [[file:tame.org][the simultaneous tame lemma]] in its
+general block size. For any sufficiently large prime b and
+primitive \(a\bmod b\) the exponents
+\(2n-1,2n-3,\ldots,1-2n\) are all nonzero modulo \(b-1\).
+At a selected prime r with elliptic Frobenius conjugate to
+\(\operatorname{diag}(a,a^{-1})\) modulo b, the reduced
+factor is the product of \(1-a^i\) over these exponents.
+Here r splits in K. This proves exactly the required unit
+condition for both periods. The threshold may depend on
+A, K and n. Finite products are allowed as before.
+
+* One field fixed before the coefficient
+:PROPERTIES:
+:ID: org:01a27a40-9365-719f-90de-7d6e7e29a1fd
+:ADDED: [2026-12-15 Tue 08:09]
+:END:
+
+By Artin formalism both initial rational central values are
+nonzero. Choose b, then one r and the degree b subfield B of
+the r-th cyclotomic field. The \(2b\) factors of the central
+value over \(F=KB\) are all nonzero by the previous step.
+The base curve over B is modular by cyclic base change,
+with cuspidality also following from non-CM and the absence
+of a self twist of order b by the central character. Thus
+Peng A over F with real field B has exactly the desired
+nonzero premise. Its finite exceptional list belongs to the
+single fixed F. Restriction to F preserves the finite local
+conditions by functoriality. Corestriction composed with
+restriction is multiplication by b, invertible in every
+\(\mathbf Q_\ell\). This proves the implication, with no
+interchange of exceptional sets.
+
+For fixed A and any *finite* list of pairs \((n,K)\) with
+the indicated nonzero values, the same B works. Take the
+union of the exponents, the compositum of the quadratic
+fields and the maximum of the finitely many thresholds.
+This does not yield uniformity over K or n.
