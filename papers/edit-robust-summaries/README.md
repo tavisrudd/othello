@@ -1,5 +1,7 @@
 # Counting Grid Sets with Few Predecessors
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25258225-blue.svg)](https://doi.org/10.5281/zenodo.25258225) · Originally published 2026-12-15 ([10.5281/zenodo.25258226](https://doi.org/10.5281/zenodo.25258226))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF) ↗](https://tavisrudd.github.io/edit-robust-summaries/main.pdf) · [Visual guide (PDF) ↗](https://tavisrudd.github.io/edit-robust-summaries/visual_proof/grid-guide.pdf) · [TeX source](main.tex) · [Build and verification](#build-and-verification)
