@@ -37,3 +37,4 @@ Private proof and literature audit under notes/C1621/. No paper until the claim 
 :END:
 
 Check the polar-factor and odd-distance cases against the source and related approximate Eastin–Knill results. Test sharpness near equality. Return a graded scope decision, preferring an integrated revision when readers coincide.
+[[file:scope.org][Scope distinction and sharpness tests]].

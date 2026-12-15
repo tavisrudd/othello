@@ -1,0 +1,12 @@
+#+title: Logical angle and leakage · initial comparison
+#+date: 2026-12-14
+
+* Which quantity is new?
+:PROPERTIES:
+:ID: org:01a277a4-5cc7-702b-b695-bf9a18e84b4d
+:ADDED: [2026-12-14 Mon 19:59]
+:END:
+
+Compare [[file:../C1577/angle-bridge.org][Part A, display (A)]] with [[file:../../papers/transversal-leakage-cost/main.tex][the exact endpoint theorem and its comparison paragraph]]. The released result fixes the exact logical action and averages over time for a fixed generator. Part A measures leakage at a single possibly inexact product gate and averages over logical inputs. Its phases come from a unitary completion of the compressed operator. Neither the averaging variable nor the allowed endpoints agree.
+
+Credit the exact threshold to Ehara and Haruna. Test whether the apparent inverse logical-dimension penalty is necessary by separating one phase against a large coincident cluster, then compare with the sum over disjoint pairs. The next test is for a near-threshold family at fixed phase separation and odd distance. No novelty or split decision until that inequality has been compared with existing stability results.
