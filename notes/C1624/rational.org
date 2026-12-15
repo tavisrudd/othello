@@ -1,0 +1,133 @@
+#+title: One-sided power laws for Lovász theta at every rational cycle ratio
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a277d7-b13c-7727-8eff-82eb55fb78e0
+:ADDED: [2026-12-14 Mon 20:55]
+:END:
+
+Use the graph conventions and the product formula of Bachoc, Pêcher and Thiéry, Theorem 1.2, recorded in [[file:theta.org][the integer calculation]] and [[file:graph-source.org][the source register]]. For every reduced \(a/c>2\) and each \(\sigma=\pm1\) put \(\delta=\sigma/a,\ \nu=2+2\delta\). Then for positive rational x tending to zero,
+\[
+  \Theta(a/c+\sigma x)=\Theta(a/c)
+       +C_\delta(c^2 x)^{1+2\delta}+o(x^{1+2\delta}),
+\]
+where
+\[
+ P(t)=\prod_{j=1}^{c-1}\left(1-
+ \frac{\sin^2(\pi t)}{\sin^2(\pi\lfloor ja/c\rfloor/a)}\right),
+\quad B=\int_0^1 P(t)\sin^2(\pi t)\,dt ,
+\]
+\[
+ C_\delta=
+  2a\Gamma(1+\delta)^2\pi^{2\delta}\cos(\pi\delta)\,
+             B\,\frac{\delta}{1+2\delta}
+                   \int_0^1(\sin\pi y)^{-2\delta}\,dy .
+\]
+In particular \(B>0\) and the coefficient has sign \(\sigma\). The left difference quotient is infinite and the right one is zero on a dense set. This concerns the Lovász number. No statement about Shannon capacity follows just from equality of the graph parameter at some arguments.
+
+Indeed the integral for B equals the average over the a-grid by degree. The weight \(P(k/a)\) is nonnegative. The roots indexed by j and c−j give consecutive grid points in cosine coordinates, hence their factors multiply to a nonnegative value at any sample. If c is even the unpaired root is the last cosine-grid point at \(\lfloor a/2\rfloor\) and gives a nonnegative factor too. At k=1 all factors are strictly positive since \(a>2c\). This also covers the empty product when c=1.
+
+It suffices to take \(q=p/b\) with \(pc-ab=\sigma\) and \(b\to\infty\). These are reduced fractions. Allowed b form an arithmetic progression of step c, and the neighbouring distances \(1/(bc)\) have ratio tending to one. Monotonicity as proved in the integer note squeezes all other approaches. Put
+\[
+                 D=p/a=(b+\delta)/c .
+\]
+The BPT product for the new ratio has degree b−1 as a trigonometric polynomial. Its average on the b-grid equals its integral. Changing variables therefore gives exactly
+\[
+ \Theta(q)=2a\int_0^{D/2} L_D(X)dX,\qquad
+ L_D(X)=\prod_{j=1}^{b-1}
+ \left(1-\frac{\sin^2(\pi X/D)}{\sin^2(\pi z_j/D)}\right),
+ \quad z_j=\lfloor jp/b\rfloor/a .
+\]
+
+* Endpoint lattices
+:PROPERTIES:
+:ID: org:01a277d7-b13c-7727-8eff-82eaaf66cefa
+:ADDED: [2026-12-14 Mon 20:55]
+:END:
+
+The left zeros are initial terms of a fixed list, consisting of c arithmetic progressions of step one with first terms
+\[
+ u_j=\lfloor ja/c\rfloor/a,\ 1\le j<c,\qquad
+ u_c=1+\min(\delta,0).
+\]
+Explicitly \(z_{jc+l}=j+u_l\), with \(j\ge0,\ 1\le l\le c\) while the index is below b. This holds because the perturbation in the floor is less than \(1/c\) in modulus, with a jump only on multiples of c for the negative sign. The reflected list \(D-z_{b-j}\) is likewise an initial segment with offsets
+\[
+ v_j=\lceil ja/c\rceil/a=1-u_{c-j},\ 1\le j<c,\qquad
+ v_c=1+\max(\delta,0)
+\]
+by the ceiling identity. Indices past the last retained point are defined by these progressions, not by the moving floor formula.
+
+Take the product over both infinite endpoint lists of \(1-X^2/z^2\). By the two-sided sine product for the paired offsets \(u,1-u\) and Euler's products at the remaining two, it is
+\[
+ L(X)=P(X)\,W_\delta(X),\quad
+ W_\delta(X)=\frac{\sin\pi X}{\pi X}
+     \frac{\Gamma(1+\delta)^2}{\Gamma(1+\delta-X)\Gamma(1+\delta+X)} .
+\]
+The closed expression for the envelope of the finite product, uniformly for \(0\le y=X/D\le1/2\), is
+\[
+ L_D(X)=L(X)\left(\frac{\pi y}{\sin\pi y}\right)^\nu
+                         (1+O_{a,c}(y^2/D)).                 \tag{1}
+\]
+The error vanishes quadratically at zero. That rate is essential for the right exponent.
+
+Here are details for (1). With H, \(H_y,F_y\) as in [[file:theta.org][the product estimate]], the residual logarithm after factoring L is
+\[
+ \sum_{j=1}^{b-1} H_y(z_j/D)
+ -\sum_{j=b}^\infty\big[F_y(z_j/D)+F_y(z'_j/D)\big],
+\]
+where the primes denote the reflected progressions. For fixed y the singular factors have already been removed, so this expression continues through shared zeros. We have \(\int_0^1 H_y=2\int_1^\infty F_y\) as in the integer proof. Define
+\(\lambda_u=\sum_{l=1}^c(1/2-u_l)\)
+and similarly \(\lambda_v\). The endpoint corrections in the finite sum are \(\lambda_u H_y(0)+\lambda_v H_y(1)\). Indeed apply the trapezoid rule separately on each progression. For the upper endpoints use the reflected progressions in reverse order. For the omitted left tails the correction is \(-\lambda_v F_y(1)\) since their first points are exactly one step after the last retained points of each progression. For the reflected tails it is \(-\lambda_u F_y(1)\). Each rule includes its integral with factor cD. The error in each combined sum is \(O_{a,c}(y^2/D)\), since the derivatives of \(H_y\) through order two are uniformly \(O(y^2)\) on the interval, and similarly for the tail boundary derivatives and the integral of \(|F_y''|\) near and beyond 1. These bounds follow by Taylor's theorem on smooth functions, with integrable decay on the tails. Now \(H_y(0)=H_y(1)\), \(\lambda_u+\lambda_v=-(1+\delta)\) and \(H_y(0)+F_y(1)=2\log(\sin(\pi y)/(\pi y))\). This proves (1).
+
+* The limiting integral without assuming continuity
+:PROPERTIES:
+:ID: org:01a277d7-b13c-7727-8eff-82e965adb539
+:ADDED: [2026-12-14 Mon 20:55]
+:END:
+
+The function W is integrable. Its Fourier transform at integer k is \(1\) for k=0 and zero otherwise. Indeed the gamma quotient is the normalized Fourier transform of \((\cos\pi t)^{2\delta}\) on \([-1/2,1/2]\), by the cosine beta integral, and the sinc is the transform of the indicator of that interval. Their convolution is continuous, zero at and beyond ±1 and one at zero. Fourier inversion gives the assertion. Alternatively the beta identity follows from the following elementary product argument. With \(I_\delta(X)=\int_{-\pi/2}^{\pi/2}(\cos t)^{2\delta} e^{2iXt}dt\), integrating by parts twice in \(I_{\delta+1}\) gives
+\[
+ (1-X^2/(\delta+1)^2)I_{\delta+1}(X)/I_{\delta+1}(0)=I_\delta(X)/I_\delta(0).
+\]
+The boundary terms vanish since \(2\delta+2>1\). Iterate and use concentration of normalized cosine powers at zero, obtaining exactly the Euler product. It follows that
+\[
+                 2a\int_0^\infty L(X)dX=a\int_0^1P(t)dt=\Theta(a/c).
+\]
+
+* Signed leading term
+:PROPERTIES:
+:ID: org:01a277d7-b13c-7727-8eff-82e847476a7b
+:ADDED: [2026-12-14 Mon 20:55]
+:END:
+
+For large positive X, reflection and the gamma ratio estimate give
+\[
+ L(X)=X^{-\nu}\big[A(X)+O_{a,c}(1/X)\big],\qquad
+ A(X)=\frac{\Gamma(1+\delta)^2}{\pi^2}
+          P(X)\sin(\pi X)\sin(\pi(X-\delta)).
+\]
+The continuous periodic coefficient has mean
+\(\bar A=\Gamma(1+\delta)^2 B\cos(\pi\delta)/\pi^2\)
+by symmetry. Put \(J(y)=(\pi y/\sin\pi y)^\nu\) on \([0,1/2]\) with limit 1 at zero, and zero above. Since \(1<\nu<3\), \(y^{-\nu}(J(y)-1)\) is integrable on the positive half-line. The error in (1) costs \(O(D^{-\nu})\) on integration by \(|L(X)|\ll(1+X)^{-\nu}\). Subtract the limiting integral and multiply by \(D^{\nu-1}\). The limit is
+\[
+            2a\bar A\int_0^\infty y^{-\nu}(J(y)-1)dy .
+\]
+Indeed after \(X=Dy\) the bounded function \(X^\nu L(X)\) differs from \(A(X)\) by a term tending to zero, handled by dominated convergence. A continuous periodic function against an integrable weight at dilated argument tends in average to its mean by step function approximation.
+
+Finally for \(g=(\sin\pi y)^{-2\delta}\), integrate
+\(g''+4\pi^2\delta^2g=2\delta(1+2\delta)\pi^2(\sin\pi y)^{-\nu}\)
+from \(\epsilon\) to \(1/2\). The singular term from \(-g'(\epsilon)\) cancels \(\int_\epsilon^\infty y^{-\nu}dy\) after multiplication by \(\pi^\nu/(2\delta(1+2\delta)\pi^2)\). The next error is \(O(\epsilon^{3-\nu})\). Thus
+\[
+ \int_0^\infty y^{-\nu}(J(y)-1)dy=
+     \frac{\pi^\nu\delta}{1+2\delta}\int_0^1 g(y)dy .
+\]
+Since \(D\sim1/(c^2 x)\), this proves the formula. At c=1 the integral B is 1/2 and the signed constants agree with the independent integer calculation.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d7-b13c-7727-8eff-82e7b11e5739
+:ADDED: [2026-12-14 Mon 20:55]
+:END:
+
+The same numerator controls both exponents. Only one endpoint progression moves across the integer under the two perturbations, and its offset changes by \(1/a\). The other progressions pair into the original trigonometric polynomial. Open here are uniform estimates as the base rational varies and any implication for the derivative at irrational ratios. This is an offshoot for graph theory and harmonic analysis, with no claim to have solved a Shannon-capacity problem.
