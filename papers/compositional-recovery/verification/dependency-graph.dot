@@ -69,6 +69,9 @@ digraph manuscript {
   "prop:relative-profile" -> "thm:mds-thresholds" [style=solid];
   "thm:minimal-support-confinement" -> "cor:positive-density" [style=solid];
   "thm:minimal-support-confinement" -> "cor:service-rate-transfer" [style=solid];
+  "thm:minimal-support-confinement" -> "prop:functional-label-separation" [style=solid];
+  "thm:minimal-support-confinement" -> "prop:rank-bounded-outer-tests" [style=solid];
+  "thm:minimal-support-confinement" -> "thm:rank-one-contextual-state" [style=solid];
   "thm:objectwise-confinement" -> "cor:positive-density" [style=solid];
   "thm:objectwise-confinement" -> "thm:best-target-ghw" [style=solid];
   "thm:objectwise-confinement" -> "thm:ranked-confinement" [style=solid];

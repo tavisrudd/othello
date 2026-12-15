@@ -132,25 +132,25 @@
       "id": "rank-one-contextual-state",
       "manuscript_label": "thm:rank-one-contextual-state",
       "status": "absent",
-      "statement": "For represented inner codes with an identified target/helper split and recoverable target line, the zero-functional escape cost and truncated projective line probes characterize exact numerical response equivalence over all finite outer contexts. Equality persists against composed outer contexts with the original leaf confinement region, target coordinates, and normalization fixed; no macroblock escape congruence is asserted.",
+      "statement": "For represented inner codes with an identified target/helper split and recoverable target line, the zero-functional escape cost and truncated projective line probes characterize exact numerical response equivalence over all finite outer contexts. Equality persists against composed outer contexts with the original leaf confinement region, target coordinates, and normalization fixed; no macroblock escape congruence is asserted. For one nonzero recoverable target coordinate, length-two tests suffice. The relative projective column set characterizes operational equivalence, and adjoining local recovery cost and dual distance characterizes equation equivalence.",
       "terminals": [],
       "objects": "Zero-sector cost and truncated projective line probes.",
       "hypotheses": "Identified helper-recoverable target lines over the same extension field; N>=2 and nonzero distinguished projection; original leaf region fixed in composed-context evaluations.",
-      "conclusion": "For represented inner codes with an identified target/helper split and recoverable target line, the zero-functional escape cost and truncated projective line probes characterize exact numerical response equivalence over all finite outer contexts. Equality persists against composed outer contexts with the original leaf confinement region, target coordinates, and normalization fixed; no macroblock escape congruence is asserted.",
+      "conclusion": "For represented inner codes with an identified target/helper split and recoverable target line, the zero-functional escape cost and truncated projective line probes characterize exact numerical response equivalence over all finite outer contexts. Equality persists against composed outer contexts with the original leaf confinement region, target coordinates, and normalization fixed; no macroblock escape congruence is asserted. For one nonzero recoverable target coordinate, length-two tests suffice. The relative projective column set characterizes operational equivalence, and adjoining local recovery cost and dual distance characterizes equation equivalence.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement. Numerical equivalence observes escape from the original leaf; it does not preserve new macroblock observations, support alternatives, or arbitrary prices.",
-      "statement_digest": "64dba699ea46b8da1a32af1a759a139211d8cd8403ba60794419b1a8d37fde4f"
+      "statement_digest": "c5d1331d8aad32a986d93554fa7a2357a8d5b6bcf875a242e544929cbee728de"
     },
     {
       "id": "rank-bounded-outer-tests",
       "manuscript_label": "prop:rank-bounded-outer-tests",
       "status": "absent",
-      "statement": "For a nonzero rank-t target, exact nonconfinement cost is the minimum over functional-dual subcontexts of dimension at most t; through helper radius r it is determined by contexts of length at most max(2,r+1) and functional-dual dimension at most min(t,r), every unequal bounded response has a separator within those bounds, and every bounded coefficient-level witness restricts to and zero-extends from such a context.",
+      "statement": "For a nonzero rank-t target, exact nonconfinement cost is the minimum over functional-dual subcontexts of dimension at most t; through helper radius r it is determined by contexts of length at most max(2,r+1) and functional-dual dimension at most min(t,r), every unequal bounded response has a separator within those bounds, and every bounded coefficient-level witness restricts to and zero-extends from such a context. Both minimization identities and the bounded separator bounds also apply to the first external minimal repair cost.",
       "terminals": [],
       "objects": "Rank-bounded dual subcontexts, bounded separators, and coefficient witnesses.",
       "hypotheses": "Finite base and extension fields, nonzero helper-recoverable rank-t target, integer r>=0, represented encoders and compatible outer contexts.",
-      "conclusion": "For a nonzero rank-t target, exact nonconfinement cost is the minimum over functional-dual subcontexts of dimension at most t; through helper radius r it is determined by contexts of length at most max(2,r+1) and functional-dual dimension at most min(t,r), every unequal bounded response has a separator within those bounds, and every bounded coefficient-level witness restricts to and zero-extends from such a context.",
+      "conclusion": "For a nonzero rank-t target, exact nonconfinement cost is the minimum over functional-dual subcontexts of dimension at most t; through helper radius r it is determined by contexts of length at most max(2,r+1) and functional-dual dimension at most min(t,r), every unequal bounded response has a separator within those bounds, and every bounded coefficient-level witness restricts to and zero-extends from such a context. Both minimization identities and the bounded separator bounds also apply to the first external minimal repair cost.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "c6ff3fe4f51d04d28efee3a67e33453ac26a5e3133c699e346744dfa5a6f9398"
+      "statement_digest": "53ec3f4caee2b878006d5a7bdc064711033e7ccc2eb897045fe7b7383119e659"
     },
     {
       "id": "bounded-contextual-state",
@@ -252,13 +252,13 @@
       "id": "mds-thresholds-and-rigidity",
       "manuscript_label": "thm:mds-thresholds",
       "status": "absent",
-      "statement": "MDS inner codes have the stated exact formulas throughout the recoverable hierarchy, attain the global ceiling when the helper side spans the message space, and first-rank equality in the global ceiling is rigid.",
+      "statement": "The ceiling 2k-u+t+1 is attained at any one admissible rank exactly for MDS codes and then holds with equality at every rank. Equality with 2k-ell+t+1 additionally requires b=k.",
       "terminals": [],
       "objects": "Relative recovery thresholds, universal ceiling, MDS staircase and rigidity.",
       "hypotheses": "Inner dimension k, target/helper ranks u,b, nonzero recoverable rank ell; 1<=t<=ell; MDS for the direct staircase assertion.",
-      "conclusion": "MDS inner codes have the stated exact formulas throughout the recoverable hierarchy, attain the global ceiling when the helper side spans the message space, and first-rank equality in the global ceiling is rigid.",
+      "conclusion": "The ceiling 2k-u+t+1 is attained at any one admissible rank exactly for MDS codes and then holds with equality at every rank. Equality with 2k-ell+t+1 additionally requires b=k.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "6b4c24a02d928a52412238591841e361bd53164ecf091d80fc408971fb845dc6"
+      "statement_digest": "04e8a00e23ccfd3cf6ec394d379b4199a0493ea94b249a9e70d32ab9a3737821"
     },
     {
       "id": "positive-density-transfer",
@@ -276,13 +276,13 @@
       "id": "bounded-service-rate-transfer",
       "manuscript_label": "cor:service-rate-transfer",
       "status": "absent",
-      "statement": "Target-touching dual distance greater than r+1, or equation confinement for every demand, preserves bounded fractional service regions and support-based integral allocations. No inner additive bound is needed under the target-touching criterion.",
+      "statement": "Equality of bounded service regions for all capacities, for either fractional or integral allocations, is equivalent to staying below every first external minimal repair cost. Target-touching distance and equation confinement give sufficient tests.",
       "terminals": [],
       "objects": "Bounded fractional service regions and integral support allocations.",
-      "hypotheses": "Finite nonzero recoverable demands, nonnegative capacities, N>=2, nonzero target projection; either target-touching gate or equation confinement for every demand.",
-      "conclusion": "Target-touching dual distance greater than r+1, or equation confinement for every demand, preserves bounded fractional service regions and support-based integral allocations. No inner additive bound is needed under the target-touching criterion.",
+      "hypotheses": "Finite nonzero recoverable demands, nonnegative capacities, N>=2 and nonzero target projection.",
+      "conclusion": "Equality of bounded service regions for all capacities, for either fractional or integral allocations, is equivalent to staying below every first external minimal repair cost. Target-touching distance and equation confinement give sufficient tests.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "0c0b488cbdb48b96247d524c8ea4b9b40f6ebf9f6a53b984e41af9331445a465"
+      "statement_digest": "90d22ff50c60cf26e02e7cfe12fb9c9852e7d29982e4e7a66730e537ae23cc74"
     },
     {
       "id": "rank-one-reliability-separation",
@@ -336,25 +336,25 @@
       "id": "projective-rank-reliability",
       "manuscript_label": "thm:projective-reliability",
       "status": "absent",
-      "statement": "The projective-simplex family has the displayed rank-reliability and Moebius-inversion formulas.",
+      "statement": "A single alternating Gaussian-binomial sum gives the projective-simplex rank-reliability law. Complementary flats and projective frames give its two endpoint terms.",
       "terminals": [],
       "objects": "Failed projective-point sets, their span dimensions and rank-t reliability.",
       "hypotheses": "The stated projective-simplex family; independent homogeneous helper survival; 1<=t<=m. The recovered target subspace may depend on surviving helpers.",
-      "conclusion": "The projective-simplex family has the displayed rank-reliability and Moebius-inversion formulas.",
+      "conclusion": "A single alternating Gaussian-binomial sum gives the projective-simplex rank-reliability law. Complementary flats and projective frames give its two endpoint terms.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "c560d8fb5f9c1b7e2b7febf62655601076e226628654920b2571d80bee1ddb7e"
+      "statement_digest": "7d933e0515a686b67f31c4c45ae5b479df9b35d499861995fa47eb6cf7919076"
     },
     {
       "id": "minimal-support-confinement",
       "manuscript_label": "thm:minimal-support-confinement",
       "status": "absent",
-      "statement": "Under surjective target projection and target-touching outer dual distance greater than r+1, every minimal bounded recovery support is local. Success indicators and reliability agree for arbitrary availability laws with the same target-block marginal.",
+      "statement": "Minimizing over separating functionals and compatible labels gives the exact first external minimal repair cost. It is at least the target-touching distance minus one. Below this cost, and only then, minimal families coincide and success probabilities agree for every law and its local marginal.",
       "terminals": [],
       "objects": "Inclusion-minimal helper supports and availability success events.",
-      "hypotheses": "Nonzero target image; surjective distinguished projection; target-touching dual distance greater than r+1.",
-      "conclusion": "Under surjective target projection and target-touching outer dual distance greater than r+1, every minimal bounded recovery support is local. Success indicators and reliability agree for arbitrary availability laws with the same target-block marginal.",
+      "hypotheses": "Nonzero target subspace of the target column span, N>=2, L-linear outer code with surjective distinguished projection.",
+      "conclusion": "Minimizing over separating functionals and compatible labels gives the exact first external minimal repair cost. It is at least the target-touching distance minus one. Below this cost, and only then, minimal families coincide and success probabilities agree for every law and its local marginal.",
       "cautions": "Human proof only; no Lean terminal or computational evidence is asserted for this statement.",
-      "statement_digest": "1a9d6f8672f3d59d1d9e0e3e633a1214153683f1780c4eb2d130a1260aa50ce5"
+      "statement_digest": "8f568acea16577a70f0595072b952724b4a8626cfce6449ec5563965a3b68c5b"
     },
     {
       "id": "quotient-lifting-composition",

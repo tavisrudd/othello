@@ -39,12 +39,10 @@ linear automorphism and changes nothing else.
 \proves{lem:outer-column-types}%
 \end{proof}
 
-For rank-one targets, the exact quotient of the labelled functions observable
-by outer concatenation has a projective description.  Informally, two
-rank-one inner recovery problems are indistinguishable under every compatible
-outer concatenation exactly when they agree on the zero-sector cost and on the
-cheapest response to every projective functional line an outer code can probe.
-We now encode those probes.  Fix a line
+For a single target coordinate even length-two outer codes suffice
+to test the two escape costs. We first give the general line
+formula, which also applies when several target coordinates specify
+a single combination. Fix a line
 $T=\langle u\rangle\leq W_P$.  For $b\in L$, let
 $\tau_b:T\to L^*$ be defined by
 \[
@@ -87,7 +85,7 @@ to a newly formed composite block.  Target coordinates and normalization also
 remain fixed.  Compatibility requires that the composed outer code, viewed
 over $L$, belongs to the context family just defined.
 
-\begin{theorem}[Minimal contextual quotient at rank one]
+\begin{theorem}[Rank-one probes and the single-coordinate case]
 \label{thm:rank-one-contextual-state}
 \coverage{absent}%
 Let $D=O^\perp\leq L^N$ under the trace identification, and suppose the
@@ -103,22 +101,21 @@ projection of $O$ onto block $j$ is nonzero.  Then
 where $Lb$ is the one-dimensional $L$-subspace spanned by $b$, and the inner
 minimum is empty when $D=0$.
 
-Consequently, represented inner codes over the same extension field with
-identified target lines are contextually equivalent at $T$ if and only if
-their values $z_{I,T}$ agree and the family of truncated profiles
+Thus two problems agree on $\Gamma$ in every context exactly when
+they agree on $z_{I,T}$ and on $\min\{z_{I,T},\Theta_{I,T}([b])\}$
+for all the indicated lines.
+
+For $P=\{x\}$ with nonzero, locally recoverable column $G_x$, identify columns with trace
+coefficients and put
 \[
- [b]\longmapsto\min\{z_{I,T},\Theta_{I,T}([b])\}
+ S_x=\{[G_i/G_x]:i\in E,\ G_i\ne0\}\subset L^\times/\F_q^\times .
 \]
-agrees for every $N\geq2$, target block $j$, and projective tuple with nonzero
-external part.  Thus equality of this response family realizes the exact
-numerical contextual quotient at rank one: no coarser numerical summary can
-predict the costs in every outer context.  It is enough to test the full outer
-code and outer codes whose functional dual has $L$-dimension one.  The bounded
-higher-rank theorem below also shows that, after truncation at any fixed helper
-radius, only finitely many of these probes are needed.
-Moreover, equality of responses persists when the outer contexts are themselves
-formed by compatible further concatenation, with the original leaf confinement
-region fixed.
+In this case two problems agree on $\varepsilon$ in every context
+exactly when their $S_x$ agree. They agree on $\Gamma$ in every context
+exactly when their triples $(S_x,\rho_T(I),d(I^\perp))$ agree.
+For each observable it suffices to compare its values on length-two
+contexts. Both equivalences persist under compatible further concatenation
+with the original leaf boundary fixed.
 \end{theorem}
 
 \begin{proof}
@@ -139,16 +136,28 @@ $\min\{z_{I,T},\Theta_{I,T}([b])\}$.  Equality in every context therefore
 forces equality of the displayed response family; the first part of the
 theorem gives the converse.
 
-For the closure statement, let $A$ and $C$ form a compatible outer context
-$C\circ A$.  Associativity identifies
-$C\circ(A\circ I_i)=(C\circ A)\circ I_i$ at the physical leaf coordinates.
-On both sides, measure escape from the same original $I_i$-block, with the
-same target coordinates and normalization.  Thus parenthesization preserves
-the recovery equations, their helper unions, and the requirement of a nonzero
-coefficient outside that region.  Since $C\circ A$ is an $L$-linear member
-of the quantified context family, contextual equivalence gives equal responses
-for $I_1$ and $I_2$ in this context.
-\uses{thm:ungated-ranked-confinement}%
+For a single target scale every trace column by $G_x^{-1}$. This
+preserves compatibility since $D$ is $L$-linear. For $a\in L^\times$,
+test $D=L(1,a)$ with the first block targeted. Either escape cost is
+one exactly when $[a]\in S_x$. Indeed, the only helper must be external,
+so the target label is $1$ and the other label must be $a$. Such a
+repair is automatically minimal. For $\Gamma$, the tests $D=L(0,1)$
+and $D=0$ return $\rho_T(I)+1$ and $\rho_T(I)+d(I^\perp)$,
+respectively. In the former context the second outer symbol is always
+zero, and a single external coefficient can be adjoined to a local
+repair. Here $\rho_T(I)$ is finite by the recoverability assumption.
+
+Conversely, a scalar label costs the fewest column directions spanning
+it. Repetitions and zero columns have no effect. In an external minimal
+repair no local helper parallel to $G_x$ can occur, since it would
+suffice alone. Hence~\eqref{eq:operational-escape} uses just $S_x$
+externally and $S_x\setminus\{[1]\}$ locally, with the same separating
+test in normalized coordinates. For equations, the local helper directions
+also include $[1]$ exactly when $\rho_T(I)=1$. Thus the triple determines
+all ordinary and target costs and the zero sector. Finally, a compatible
+composition is already a context in the quantified family, since the
+target and its original block are unchanged.
+\uses{thm:ungated-ranked-confinement,thm:minimal-support-confinement}%
 \proves{thm:rank-one-contextual-state}%
 \end{proof}
 
@@ -195,7 +204,8 @@ Consequently, if two such inner problems have different truncated responses
 in some compatible outer context, a separating context exists with length at
 most $\max\{2,r+1\}$ and functional-dual dimension at most
 $\min\{t,r\}$.  The target leaf and target image are kept fixed under the
-identifications used to compare the two problems.  The same bounds cover
+identifications used to compare the two problems.  The two minimum formulas and the separator bound also hold with
+$\varepsilon$ in place of $\Gamma$. The same bounds cover equation
 witnesses: every nonconfined normalized coefficient-level system of cost at
 most $r$ restricts to such a context and zero-extends back to the original
 system.
@@ -232,6 +242,12 @@ there: every map into the punctured $D_B$ zero-extends to a map into the
 original $D$.  The resulting context therefore still separates, and it has the
 claimed length and functional-dual dimension.
 
+For $\varepsilon$, retain the same functional $f$ in
+\eqref{eq:operational-escape} when restricting or extending a map.
+Neither operation changes the local helper restriction. The condition
+$B_j\ne0$ ensures a nonempty external part, so only the nonzero case
+of the separator argument is needed.
+
 Finally, let $Y$ be a nonconfined normalized system of cost at most $r$, put
 $B_h=\Phi_IY_h$, and retain the target block together with the external blocks
 on which $Y_h\ne0$.  There are at most $r$ of the latter.  Replace the
@@ -240,7 +256,7 @@ The preceding dimension argument gives the same $\min\{t,r\}$ bound.  Keeping
 activity at the coefficient level, rather than retaining only blocks with
 $B_h\ne0$, preserves zero-label inner-dual lifts.  Thus $Y$ restricts to the
 smaller context and zero-extension recovers it exactly.
-\uses{thm:ungated-ranked-confinement}%
+\uses{thm:ungated-ranked-confinement,thm:minimal-support-confinement}%
 \proves{prop:rank-bounded-outer-tests}%
 \end{proof}
 

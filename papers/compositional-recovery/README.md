@@ -8,16 +8,20 @@
 
 **Title:** *Exact Compositional Transfer of Bounded Linear Recovery*
 
-Scalar recovery thresholds do not compose: an outer code can select an
-intermediate functional whose cost scalar minimization discarded. The paper
-identifies labelled prescribed-coset costs as an exact compositional state,
-proves their min--sum closure, and determines when outer distance collapses
-them to a relative-weight formula. A stronger operational theorem transfers
-minimal recovery supports whenever every outer dual word touching the target
-has weight greater than `r+1`, without the inner additive restriction needed
-for equation confinement. Quotient-labelled lifting, support antichains,
-weighted pricing, and fixed-query boundary width connect composition to
-operational optimization.
+We determine two exact thresholds for bounded linear recovery in concatenated
+codes. The first counts the fewest helpers in a system that uses an external
+coefficient. The second asks when the repair needs an external helper.
+A separating functional certifies local failure by vanishing on the chosen
+local columns while detecting a requested direction. Restricting the local
+helpers to its kernel lets the same labelled costs answer both questions.
+These costs compose associatively, and stored lifts reconstruct coefficients.
+
+The second threshold characterizes transfer of reliability for all availability
+laws and of fractional and integral support allocations for all capacities.
+If every outer dual word touching the target block has weight greater than
+`r+1`, all minimal repairs of size at most `r` stay local, regardless of inner
+dual distance. For one locally recoverable nonzero target coordinate, tests
+on two blocks determine both thresholds in every finite outer context.
 
 For a target set `P` and helper set `J`, shortening and puncturing the inner
 dual onto `J` give `K_P = short_J(I⊥) ⊆ D_P = punct_J(I⊥)`. Thus the pair depends
@@ -151,8 +155,8 @@ companion has its own, narrower scope: the associated-pair exact sequence.
   `d_e(C⊥) − e`.
 - MDS inner codes have an exact recovery-cost staircase. When the helper
   columns span the message space, it attains the confinement ceiling at every
-  recovered dimension; equality in that ceiling at dimension one forces
-  equality at every dimension.
+  recovered dimension. Equality at any one admissible dimension forces
+  the MDS condition and equality throughout the hierarchy.
 - Suitable outer families copy the normalized equations onto coordinate
   classes of positive density while retaining positive rate and relative
   distance.

@@ -134,9 +134,8 @@ equations is
 Writing $N_v=(q^v-1)/(q-1)$, this equals
 \begin{equation}
  R_t(s)=
- \sum_{u=0}^{m-t}\qbinom{m}{u}
- \sum_{v=0}^{u}\qbinom{u}{v}
- (-1)^{u-v}q^{\binom{u-v}{2}}s^{N-N_v}.
+ \sum_{v=0}^{m-t}(-1)^{m-t-v}q^{\binom{m-t-v+1}{2}}
+ \qbinom{m}{v}\qbinom{m-v-1}{m-t-v}s^{N-N_v}.
  \label{eq:projective-mobius-reliability}
 \end{equation}
 \emph{Endpoint behavior.}
@@ -182,9 +181,17 @@ Here the total weight of all failed sets contained in $\mathbb P(V)$ is
  =s^{N-N_{\dim V}},
 \]
 which accounts for the power of $s$ before inversion.
-There are $\qbinom{m}{u}$ choices for $U$ and $\qbinom{u}{v}$ subspaces
-$V\leq U$ of dimension $v$.  Summing over $u\leq m-t$ proves
-\eqref{eq:projective-mobius-reliability}.
+Sum first over $V$. Each of the $\qbinom{m}{v}$ choices lies in
+$\qbinom{m-v}{j}$ spaces of dimension $v+j$. Put $b=m-v$ and
+$a=m-t-v<b$. The resulting coefficient uses
+\[
+ \sum_{j=0}^a(-1)^j q^{\binom j2}\qbinom bj
+ =(-1)^a q^{\binom{a+1}2}\qbinom{b-1}{a}.
+\]
+Indeed, substituting
+$\qbinom bj=q^j\qbinom{b-1}j+\qbinom{b-1}{j-1}$
+with the out-of-range term zero cancels consecutive terms.
+This gives~\eqref{eq:projective-mobius-reliability}.
 
 For $s\to0$, a smallest surviving set that permits rank-$t$ recovery is the
 complement of the points in an $(m-t)$-dimensional vector subspace.  It has

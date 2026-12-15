@@ -149,14 +149,14 @@ The three ranks governing the statement are
 \end{array}
 \]
 
-\begin{theorem}[MDS ceiling and rank-one rigidity]
+\begin{theorem}[MDS ceiling and rigidity at any rank]
 \label{thm:mds-thresholds}
 \coverage{absent}%
 \emph{Universal ceiling.}
 For $1\leq t\leq\ell$,
 \begin{equation}
  M_t(D_P,K_P)+d(I^\perp)
- \leq2k-\ell+t+1.
+ \leq2k-u+t+1\leq2k-\ell+t+1.
  \label{eq:threshold-ceiling}
 \end{equation}
 \emph{MDS staircase.}
@@ -173,13 +173,17 @@ Then $\ell=u+b-k$.  If $\ell\geq1$, then, for $1\leq t\leq\ell$,
 \end{equation}
 If $|J|\geq k$, then $\ell=u$ and these values attain the ceiling in
 \eqref{eq:threshold-ceiling} at every rank.
-\emph{Rank-one rigidity.}
-Conversely, when $\ell\geq1$, equality in~\eqref{eq:threshold-ceiling} at
-$t=1$ forces $I$ to be MDS and forces equality at every rank.
+\emph{Rigidity.}
+Equality in the first inequality of~\eqref{eq:threshold-ceiling} at
+any one admissible rank is equivalent to $I$ being MDS. Equality with
+the last bound additionally requires $b=k$. In either case the same
+equality holds at every admissible rank.
 \end{theorem}
 
 \begin{proof}
-The ceiling follows from~\eqref{eq:singleton-bounds} and $b\leq k$.  For an
+Since the columns together span, $\ell=u+b-k$ for every $I$.
+Hence $b-\ell=k-u$ and $\ell\leq u$, giving the ceiling
+from~\eqref{eq:singleton-bounds}.  For an
 MDS code every set of at most $k$ generator columns is independent; equivalently,
 the column matroid is uniform.  Thus $\rank G_P=u$, $\rank G_J=b$,
 $\ell=u+b-k$, and, for $H\subseteq J$ with $|H|=h\leq k$,
@@ -194,19 +198,13 @@ $1\leq t\leq\ell$; here $k-u+t\leq b\leq|J|$.  Now
 $d(I^\perp)=k+1$, and if $|J|\geq k$, then $b=k$ and $\ell=u$, proving the
 remaining direct assertions.
 
-Equality at $t=1$ forces equality in both Singleton bounds and $b\leq k$.
-Hence $d(I^\perp)=k+1$; equality in the dual Singleton bound is precisely the
-MDS condition for $I$.  Also $M_1=b-\ell+1$.  Strict growth
-then gives $M_t\geq b-\ell+t$, while relative Singleton gives the reverse
-inequality; every rank is extremal.
+At any rank, equality in the first bound forces $d(I^\perp)=k+1$,
+the MDS condition. The staircase gives its converse simultaneously
+at every rank. The two bounds coincide exactly when $\ell=u$, or $b=k$.
 \uses{prop:relative-profile}%
 \imports{Luo:relative-profile,Luo:relative-Singleton}%
 \proves{thm:mds-thresholds}%
 \end{proof}
-
-Thus extremality is detected at rank one: equality in the first threshold
-forces the inner code to be MDS and forces every later rank to attain its
-ceiling.  No separate higher-rank hypothesis is needed.
 
 We next show that the transferred local structure can occupy a positive
 fraction of an asymptotically good concatenated family, rather than appearing
@@ -317,33 +315,28 @@ nonnegative capacities.
 \coverage{absent}%
 \imports{Alfarano:minimal-service}%
 Let $O\leq L^N$ be an outer code with $N\geq2$ whose projection onto the
-target block is nonzero.  Suppose either
+target block is nonzero. The inner and concatenated bounded service-rate
+regions agree for every nonnegative capacity vector, with local capacities
+given by restriction, if and only if
 \[
- \delta_j(O^\perp)>r+1,
- \qquad\text{or}\qquad
- r<\Gamma_{j,T_a}(O,I)\quad\text{for every }a\in\mathcal A.
+ r<\varepsilon_{j,T_a}\quad\text{for every }a\in\mathcal A.
 \]
-Transport capacities from the inner helper set to its copy in that block of
-$O\circ I$.  Then the inner and concatenated bounded service-rate regions are
-equal.  Capacities assigned outside the target block do not change this
-equality, because every minimal support is local.  The same transfer holds
-for support-based integral allocations, obtained by requiring the variables
-$f_{a,R}$ to be nonnegative integers.  Consequently, for an outer family
-with $d(O_N^\perp)\to\infty$, both equalities hold eventually at every
-fixed finite radius, without an inner-distance inequality.
+The same equivalence holds for integral allocations. Either
+$\delta_j(O^\perp)>r+1$ or $r<\Gamma_{j,T_a}(O,I)$ for every demand
+suffices. Both regions therefore transfer eventually at each fixed radius
+when $d(O_N^\perp)\to\infty$.
 \end{corollary}
 
 \begin{proof}
-Theorems~\ref{thm:minimal-support-confinement} and
-\ref{thm:ungated-ranked-confinement} give minimal-support equality under
-the respective hypotheses.  The
-helper bijection therefore transports the
-feasible variables $f_{a,R}$ and every capacity inequality in both
-directions.  Allowing the full upward-closed recovery-set family gives the
-same region: flow assigned to a nonminimal set can be moved to a contained
-minimal set and weakly decreases every helper load.  Thus cross-block
-supersets and capacities outside the target block are irrelevant.  These
-operations preserve integrality, proving the integral assertion as well.
+Below the stated thresholds the minimal families agree. Moving flow
+from a larger support to a contained minimal one weakly decreases every
+load and preserves integrality. Conversely, if a demand has an external
+minimal support within budget, assign capacity one on that support
+and zero elsewhere. The global system can serve one unit of this demand,
+whereas every local option uses a helper of zero capacity. The sufficient
+conditions follow from~\eqref{eq:operational-escape} and
+$\Gamma_{j,T}\leq\varepsilon_{j,T}$, since every external minimal
+repair requires an equation leaving the block.
 \uses{thm:ungated-ranked-confinement,thm:minimal-support-confinement}%
 \proves{cor:service-rate-transfer}%
 \end{proof}
