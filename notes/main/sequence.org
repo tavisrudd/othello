@@ -10,10 +10,17 @@
 
 Weight the next check by the value of dating a distinct result, its readiness and the work left to verify it. An earlier deposit covers only the claims it contains. See the [[file:../C1601/ev.org][DOI-weighted decisions]] and [[file:../C1601/map.org][packet map]].
 
-1. [[file:../C1621/index.org][C1621 · logical angles at nonzero leakage]] — check sharpness and overlap with transversal-leakage-cost before deciding placement.
-2. [[file:../C1603/check.org][C1603 · transversal-survival]] — test the remaining subgroup and MDS–CSS consequences against the integrated result.
+Prioritize results still undated by the existing releases. Check primary sources and the hardest proof before polishing. Keep one revision per existing audience.
 
-Keep author follow-up with Tavis ([[file:../C1579/index.org][C1579]], [[file:../C1591/index.org][C1591]]).
+1. [[file:../C1627/brief.org][C1627 · cycle-power-cusps]] — separate graph paper on sharp one-sided rates at every rational. Resolve Turán attribution first.
+2. [[file:../C1629/brief.org][C1629 · paired-division-fields]] — sharp simultaneous level and final obstruction.
+3. [[file:../C1630/brief.org][C1630 · transversal-survival]] — prescribed targets and the fraction of logical directions lost. Check [[file:../C1603/check.org][C1603]] for overlap.
+4. [[file:../C1631/brief.org][C1631 · transvection-paths]] — exact dyadic counting and independent order profiles.
+5. [[file:../C1632/brief.org][C1632 · transversal-leakage-cost]] — sharp joint budgets. Check [[file:../C1621/index.org][C1621 · logical angles]] for fit.
+6. [[file:../C1633/brief.org][C1633 · local-circuit-traversal]] — sharp two-qubit transfer and the commuting energy transition.
+7. [[file:../C1634/brief.org][C1634 · strand-deletion-images]] — optimal lengths for the hardness construction.
+
+Keep author follow-up with Tavis ([[file:../C1628/index.org][C1628]], [[file:../C1579/index.org][C1579]], [[file:../C1591/index.org][C1591]]).
 
 * Flagship programme
 :PROPERTIES:
