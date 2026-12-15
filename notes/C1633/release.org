@@ -1,0 +1,6 @@
+#+title: local-circuit-traversal · review and validation
+#+date: 2026-12-14
+
+See [[file:brief.org][scope and approval]] and [[file:cold.org][independent review]]. The refereed energy statement is for the flagged construction. The optional commutation of the two original data operators is a separate hypothesis. The exact scalar optimum for short circuits in this manuscript stops at six gates. The signed probability and both widths of the transition were explicitly included in the review.
+
+I checked the branch overlaps for both strict superpositions and full transfer, the probability conservation in the long circuit and the split-component argument for short circuits. The equality condition describes attainment of the traversal lower bound, which may be strictly below a constrained minimum. No separate hardness implication is claimed.

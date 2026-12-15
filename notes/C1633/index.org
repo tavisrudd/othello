@@ -52,3 +52,5 @@ Private comparison and editorial planning in this card. After approval revise pa
 :END:
 
 Follow [[file:brief.org][the approved editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1623/index.org][C1623]].
+
+[[file:cold.org][Cold referee report]] · [[file:release.org][Decisions and validation]].

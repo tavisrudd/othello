@@ -1,0 +1,208 @@
+#+title: Independent cold referee report · 6ce1a9b73a
+#+date: 2026-12-14
+
+Astra — Independent cold referee report
+
+Sharp Traversal Bounds for Local Quantum Circuits
+Tavis Rudd, December 2026
+
+*Recommendation — Minor revision.*
+
+The principal results withstand detailed checking. The paper establishes a particularly economical traversal inequality, gives genuinely sharp local realizations, and develops a substantially more intricate application to commuting Hamiltonians. I found one minor overstatement in the explanatory prose and no outstanding gap in the principal proofs.
+
+*Source and coverage*
+
+- Revision =6ce1a9b73a193568ba0044bbf336492b17a19117=, as supplied in =version=.
+- Read =README.md= and all manuscript sources under =papers/local-circuit-traversal/=, including the references and disclosure.
+- Inspected the eleven-page =main.pdf= through bounded =pdftotext -layout= extraction, checking theorem numbering, selected passages, pagination and the conclusion. I did not inspect the visual rendering directly.
+- Read the three supplied referee prompts. This is a cold assessment without a charter, venue specification, audience exemplars, earlier evaluations or separate evidence map.
+- The mathematics is sufficiently self-contained for a direct proof audit. I did not consult external literature, verify bibliographic comparisons against the cited originals, rebuild the PDF or assess novelty.
+
+*Mathematical report*
+
+*1. Cold identity, summary and contribution*
+
+My initial reading identified the following paper.
+
+- *Question.* How much probability must an unmeasured local circuit place outside two distinguished subspaces to transport a state between them? The abstract asks this immediately. The opening example on p. 1 makes the interference difficulty concrete.
+- *Principal theorem.* A gate with no direct source-to-target matrix elements can increase target probability by at most the incoming outside probability. Consequently the cumulative outside probability dominates final target probability. Theorem 1.1 gives the precise statement and the optimal peak for exact transfer.
+- *Decisive mechanism.* The order relation between two projections, first displayed in the proof on p. 1, accounts for interference without estimating amplitudes separately.
+- *Second principal result.* Theorem 5.1 determines uniform energy scales for a particular commuting Hamiltonian construction. The abstract announces the three fixed-threshold regimes. The signed probability is anticipated on p. 2 and defined in §5.1.
+- *Community.* Quantum complexity theorists, particularly readers concerned with ground state connectivity, local Hamiltonians and circuit traversal. The reach into quantum error correction is visible in §1.1.
+- *Scope.* Discrete gate boundaries, arbitrary admissible unitaries, no intermediate measurements. The sharp local constructions concern specific endpoints. The optimization in §3 deliberately drops tensor geometry. The Hamiltonian results concern the specified construction and normalized input layers.
+
+The initial identity survives the proof reading. The paper has two substantial accomplishments connected by a common method. The first achieves exact sharpness in a small and restrictive local geometry. The second obtains uniform asymptotic sharpness in a setting where the first estimate alone loses essential information.
+
+*2. Significance and scope*
+
+The most immediately useful result is the passage from an amplitude estimate to an additive probability estimate. Its simplicity gives it considerable potential utility. The several-layer corollary illustrates this particularly well.
+
+Proposition 2.1 adds mathematical substance beyond the elementary lower bound. Having to implement the same operation on both branches of an untouched qubit is a real constraint. The characterization of prescribed superpositions demonstrates precisely where it matters.
+
+Theorem 5.1 is the deepest result. I regard the distinction between commuting extended terms and commuting input layers as especially significant. The different transition widths on either side of one and the additional small-\(\beta\) regime for commuting data give the uniform theorem substantially more content than a list of fixed-\(\beta\) exponents.
+
+The conclusions should retain their present construction-specific scope. In particular, the upper witnesses optimize over data instances. They do not imply that every instance permits comparably inexpensive transfer, or establish a complexity classification for a different promise problem.
+
+*3. Correctness and evidence*
+
+I checked the following arguments directly.
+
+- *Theorem 1.1 and Corollary 1.2* (=main.tex=, lines 31–66 and 105–132).
+
+  The one-sided condition suffices. The range of \(U_i^*P_TU_i\) lies in \(S^\perp\), giving the claimed operator inequality without any reverse transition hypothesis. Summation uses exactly the intended input indices.
+
+  For the corollary, the reachability spaces are nested even without assuming identity gates are allowed. Summing the conjugated projection inequalities first over gates and then over layers gives the stated factor \(D-1\). The code application correctly uses support size and scalar compression.
+
+- *Proposition 2.1* (=circuits.tex=, lines 1–82).
+
+  The normalized branch probabilities and Gram equality check. Substituting \(\ell_i=ip/(1+p)\) gives the same squared overlap \(p/(1+p)\) on both sides. The arbitrary-output and prescribed-output requirements genuinely differ at the last gate.
+
+  I tested necessity against changing supports and complex phases. Equality forces the incoming nonsource component into the target line. Since the source contribution cannot enter that line, each outside component has the two asserted fixed bits. The remaining bit therefore accounts for the full weight-one/weight-two decomposition. Absolute squared overlaps recover the recurrence regardless of phases.
+
+  The boundary cases are handled correctly. At \(m=2\) the interior recurrence is empty. At \(\tau=1\) the disappearing zero branch removes the final orthogonality obstruction. For strict superpositions, the last backward multiplier gives precisely \(2(m-2)\tau\le m-1\).
+
+- *Propositions 2.2 and 2.3* (=circuits.tex=, lines 84–150, and =main.tex=, lines 138–175).
+
+  In the upper construction of Proposition 2.2, substitution gives \((m-2)p+q=(m-1)p/(1+p)=\tau\).
+
+  For the lower bound, the deficit identity is exact at each cut. The small-deficit assumption excludes repeated consecutive untouched bits. At the final cut diagonality bounds \(f_0\), while the preceding cut bounds the same reduced coherence from above. The two estimates yield the factor \(7\sqrt{D/\epsilon}\) before squaring, hence the denominator 49. The asserted asymptotic gap follows for fixed \(1/2<\tau<1\). I found no hidden uniformity assertion at the endpoints.
+
+  The basis-string construction uses distinct acted-on triples, so the two independent plane rotations really are compatible with a single three-qubit gate.
+
+- *Theorem 3.1* (=defects.tex=, lines 3–84).
+
+  The pulled-back target vector gives the clipped angular recursion. The proposed sequence of rotations attains it. Distinct incoming and outgoing outside lines account correctly for the reverse transition bound.
+
+  The cumulative optimization is sound. Replaying actual outside probabilities as caps creates a monotone comparison path. Truncating it at \(b\) permits disconnected angular intervals of total length at most \(d\). The symmetric unimodality of \(\sin(2\theta)\) gives the clipped maximizing interval. The two jumps attain the remaining cost, including when they coincide for \(m=2\).
+
+  The three-dimensional obstruction also checks. Equality forces the specified images of two orthogonal lines, leaving the forbidden reverse image for the third.
+
+- *Theorem 4.1* (=commuting.tex=, lines 10–88).
+
+  Enlarging the source to \(S\oplus V\) is legitimate. The prefix application controls \(q_i\) without charging the same occupation twice within an increment. Positivity, \(KG=0\), and the compression to \(U\) give the displayed square-root inequality. Summing the resulting estimate gives the claimed denominator, using \(\beta\le2\). The endpoint-error conversion is conservative and valid.
+
+- *Theorem 5.1, lower bounds* (=transition.tex=, lines 42–104).
+
+  The potentially vulnerable point is the varying untouched bit. Within its invariant slice, the forward gate bounds the increase in \(U\) and the inverse gate bounds the decrease in \(V\). Removing \(W\) before telescoping leaves a fixed singleton. The terminal correction is bounded by \(q_m\). This proves (6).
+
+  For (7), the positive operator \(C\) has diagonal forms bounded in sum by \(a+b+2\delta w\). Cauchy–Schwarz for its positive form gives the stated cross-term estimate. The remaining two terms cost at most \(2\sqrt{Ew}\).
+
+  The estimates \(w\le9mE\) and, above threshold, \(w\le E/(\beta-1)\) give the two competing scales. Below \(\beta=1/2\) the earlier soundness estimate suffices uniformly. For commuting data the normalized operators are indeed positive contractions, and solving the resulting inequality for \(|D|\) gives the stated minimum of the two scales.
+
+- *Theorem 5.1, upper bounds* (=transition.tex=, lines 106–213).
+
+  I checked probability availability, coherence, ancillary restoration, intermediate energy and gate count separately.
+
+  The normalization of \(Q\) gives exactly the required initial \(U\) mass. Each return withdraws less than the preceding forward trip deposits. Flipping \(d\) globally preserves agreement of the incoming and stationary labels within each branch. There are an even number of these flips, so the final unmarking restores the data.
+
+  The parity expansion implements each controlled angle table with at most twelve elementary gates. During its decomposition \(X\) stays at endpoint strings, so the decomposition introduces no unaccounted energy peak. The stated count is \(58n-25\), within \(64n\).
+
+  On the return trip the exchanged data labels give the same two projective directions up to sign. The eigenvalues of the chosen layer sum, the bound on moving mass and the preparation cost all check. The clipping choices of \(z\) cover the transition regions, including \(\beta=1,2\). The scalar fallback covers the finite short-length range and the small commuting parameter range with absolute factors.
+
+- *Proposition 5.2* (=transition.tex=, lines 215–292).
+
+  The normalized compression argument and the large-\(\beta\) operator bound are valid. For split \(Y\) components the two mixed outcomes have probability product \(pq\), even after conditioning on a fixed intermediate \(X\) string. Their contribution compensates for the possible interference.
+
+  I particularly examined the six-gate exception. Connecting three \(Y\) vertices takes at least two edges. A three-gate half touching two distinct \(X\) vertices while connecting \(Y\) must use a separate \(X\)-pair edge and two \(Y\)-only edges. This gives the required product structure. The two-step estimate on \(q\) applies from either endpoint. Finally \(\min(\beta,2-\beta)\le\sqrt\beta\) on the specified domain, which validates the contradiction at \(E\le\beta/10\).
+
+*Evidence boundaries.* These are direct mathematical checks. The central arguments have no essential computational certificate, finite enumeration or numerical assumption. The comparisons with GS, GH, GR and GMV are imported historical and quantitative claims. Their precise hypotheses, attribution and quoted rates remain independently unverified here. The manuscript supplies enough definitions to check the internal results without accepting those comparisons.
+
+*4. Prioritized mathematical findings*
+
+*Major comments*
+
+No blocking or substantive mathematical defect found.
+
+*Minor comments*
+
+- M1 — Equality versus constrained optimality. Minor. =main.tex=, lines 68–72, p. 2.
+
+  The sentence asserting that each step must use the whole available outside probability “if the peak is to be minimal” exceeds what the proof establishes. Equality is forced when the traversal lower bound is attained. A constrained optimization can have a larger minimum.
+
+  For example, restrict the three-bit exact transfer to three single-qubit gates. Each bit must be flipped in its sole operation. Both intermediate outside probabilities are one, and the second gate gains no target probability despite a unit incoming outside probability. This circuit minimizes the peak within that family.
+
+  Proposition 2.2 supplies a closely related warning within the paper's own principal geometry. Replace the condition by “to attain the peak \(t_m/(m-1)\).” No proof change is needed.
+
+- M2 — Gate-family quantifier. Minor. Corollary 1.2, =main.tex=, lines 105–117.
+
+  The proof requires every circuit gate to belong to the family defining \(F_j\). This is natural from context but implicit in the displayed result. Without it, an unrelated family can give arbitrarily large \(D\) for a circuit admitting direct transfer.
+
+  Begin the corollary with “For a circuit of allowed gates”. This makes the statement independently quotable.
+
+*5. Successful passages*
+
+The projection proof on p. 1 deserves preservation in essentially its present form. The branch table on p. 3 exposes the exact local compatibility condition. The interval argument on pp. 5–6 is unusually economical. The removal of the moving slice in §5.1 and the trip table on p. 9 are the two passages that make the longer Hamiltonian argument intelligible.
+
+*6. Mathematical recommendation*
+
+*Minor revision.* The substantive mathematical claims are supported by the supplied arguments. M1 corrects a real but local overstatement, and M2 makes an essential hypothesis explicit. Neither affects the principal theorem statements or their constructions. The significance judgment is based on the mathematical content and likely usefulness to the indicated community, subject to the stated limits on comparison with existing literature.
+
+*Separate literary assessment*
+
+*1. Cold reading and audience*
+
+I assessed the title, abstract, introduction, entire theorem sequence, routine and difficult proofs, closing question and extracted PDF text.
+
+The opening promises an answer to a clean extremal question. The surprising answer is that probability already present in the target cannot amplify the net gain beyond the available outside mass. The manuscript then repeatedly tests how far that observation survives additional constraints.
+
+Its strongest narrative development comes when the ordinary probability estimate ceases to distinguish the correct Hamiltonian scales. The signed difference restores the missing information. The forward and return trips subsequently give that difference a physical interpretation.
+
+The primary audience is well served by the notation and level of assumed knowledge. The paper expects familiarity with elementary quantum information, projections, local unitaries and Hamiltonian expectations. The computational motivation is introduced without requiring a preliminary course in complexity reductions.
+
+No charter or verified audience exemplars were supplied. I therefore assess the writing against the community inferred from the manuscript.
+
+*2. Scores*
+
+| Dimension               | Score | Evidence |
+|-------------------------+-------+----------|
+| Structure               |   8/10 | Increasingly demanding applications, with a substantial second culmination |
+| Narrative spine         |   8/10 | Gain, equality, interference and signed gain form a coherent progression |
+| Clarity                 |   9/10 | Opening example, branch table and explicit register bookkeeping |
+| Elegance                |   9/10 | Projection order, interval optimization and moving-slice cancellation |
+| Precision of expression |   8/10 | Generally exact distinctions, with the local qualification in M1 |
+| Surprise and delight    |   9/10 | Superposition obstruction and unequal forward and return transfers |
+| Rhythm                  |   8/10 | Brisk opening and convincing climax, with a somewhat extended middle |
+| Economy                 |   8/10 | Short proofs and restrained commentary, with one dispensable detour |
+
+Visual typography is unscored. Text extraction supports judgments about sequence and pagination but cannot establish fine mathematical typesetting quality.
+
+*3. Passages to protect*
+
+- The opening six strings question, p. 1. It gives the reader a complete small problem before introducing abstraction.
+- The explanation following Theorem 1.1, pp. 1–2. It explains the absence of a square root in exactly the terms that make the result surprising.
+- The branch table and Gram criterion, p. 3. The table performs mathematical work that several paragraphs would do less effectively.
+- The angular interval argument, pp. 5–6. It changes a potentially cumbersome optimization into a geometric observation.
+- The opening of §5.2 and the trip table, pp. 8–9. These give the construction an intelligible purpose before its implementation details.
+- The final question, p. 11. The paper ends with a precise unresolved extremal problem arising naturally from the established results.
+
+*4. Prioritized editorial findings*
+
+- L1 — The second principal result arrives late in full strength. Minor. =main.tex=, lines 74–80 and 95–103.
+
+  The introduction identifies the Hamiltonian application and its signed quantity, but readers must wait until §5 to discover the asymmetric transition widths and the particularly informative commuting-data comparison. The existing section inventory is less useful than this distinction.
+
+  Replace part of the inventory with a brief statement that the two sides of the threshold have different widths and that requiring the original layers to commute changes the subthreshold scale. Keep the detailed uniform formulas in Theorem 5.1.
+
+  Risk is overloading the introduction. A substitution should suffice.
+
+- L2 — Motivation for the trip parameters. Minor. =transition.tex=, lines 120–153, p. 9.
+
+  The reader meets the formula for \(Q\) before seeing the conservation equation that explains it. The most imaginative construction briefly becomes an exercise in retaining symbols.
+
+  Move \(1-Q=nQ/r-(n-1)rQ\) to the introduction of \(Q\), identifying it as the balance of the forward and return transfers. Retain the existing table.
+
+  Risk is slight repetition if the equation also remains in its present position.
+
+- L3 — The additional basis-string construction. Preference. §2.2, pp. 4–5.
+
+  Proposition 2.3 has pedagogical charm, but the main local sharpness result already uses fewer qubits and smaller gates. Its present position delays the transition to imperfect separation immediately after a stronger and more delicate result.
+
+  Consider shortening it to a compact example or moving it after the main development. The cost of cutting it entirely would be losing the easiest explicit picture of two simultaneous rotations.
+
+*5. Suggested opening architecture*
+
+Keep the three-qubit puzzle and the immediate projection proof. Follow them with one paragraph developing the two questions that equality raises. Can a common local gate realize the desired probability increments on both untouched-bit branches? What survives when an auxiliary register can interfere with the energy test? Give the three-qubit answer, then identify the signed probability and the contrasting behavior of commuting input layers. Let the existing relation-to-literature paragraph and subsequent sections supply the remaining detail.
+
+*6. Literary recommendation*
+
+*Minor editorial revision.* The writing is already unusually effective at exposing the elementary idea beneath the harder results. L1 and L2 would improve the reader's grasp of the paper's hierarchy and construction. L3 is optional. I would preserve the direct voice, the short proofs and the willingness to let a well-chosen formula carry the explanation.
