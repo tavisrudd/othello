@@ -1,0 +1,88 @@
+#+title: C1677 · One good-reduction argument for both cycle classes
+#+date: 2026-12-15
+
+* Observation
+:PROPERTIES:
+:ID: org:01a27c05-4c49-77e1-a3f4-65ea27debf52
+:ADDED: [2026-12-15 Tue 16:24]
+:END:
+
+At each completion above 29 we already use the PEL product
+of [[file:../C1554/coefficient-geometry.org][the crystalline calculation]] for the even and odd
+factors. This lets us apply [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł Theorem 3.2]]
+to the graph as well as to the Fano cycle. The de Rham
+comparison for open complements and the dimension calculation
+of H¹_g/H¹_f can both be omitted on this path.
+
+Let X be smooth projective over the local field K and
+assume that a smooth projective scheme over its integers
+has generic fibre Y with a finite étale map Y→X of constant
+positive degree. Any homologically trivial algebraic cycle
+of codimension i on X has 29-adic Abel–Jacobi class in
+H¹_f. Indeed pull it to Y, take its closure on the model
+and apply the cited theorem on that model. Homological
+triviality refers to geometric generic cohomology. If
+one also requires vanishing on the special fibre, the
+specialization of the closure has zero class by the smooth
+proper comparison for an auxiliary prime different from
+29 and compatibility of cycle classes. Use rational trace
+divided by the degree on generic cohomology. This is
+a Galois-equivariant left inverse, so the original class
+is finite by functoriality of the period-ring kernel. One
+can equally take a union of covers with different positive
+degrees on connected components and invert the degree
+operator there.
+
+We need a small coefficient detail. Suppose the cycle is
+a finite linear combination over a 29-adic field of cycles
+defined over a number field with zero geometric class after
+scalar extension. The relations among these finitely many
+cycle classes come by linear extension from rational relations
+in Betti cohomology, by comparison and compatibility of
+the cycle class map. Thus it suffices to apply the argument
+separately to rational linear combinations with zero class.
+No rational model of an entire Hecke eigenspace is claimed.
+
+* The two applications
+:PROPERTIES:
+:ID: org:01a27c05-4c49-77e1-a3f4-65e912f21f05
+:ADDED: [2026-12-15 Tue 16:24]
+:END:
+
+- For the projected Fano cycle on the fifth power of the
+  good elliptic curve take the identity cover, i=3, then
+  project the edge to the symmetric summand.
+- On the generic product of the two unitary varieties,
+  take the graph, i=6. Apply the finite rational-cohomology
+  Hecke operator of [[file:../C1554/open-complement.org][the complement proof]] killing geometric
+  degree twelve and acting by one on the localized degree
+  eleven in question. This is a finite sum of algebraic
+  correspondences over F with scalar coefficients. The
+  graph after applying it meets the coefficient condition
+  above. Localize its edge afterwards. Naturality gives
+  the original localized arithmetic edge since the operator
+  acts by one on the coefficient module. Push out by the
+  global odd functional, which is defined over the Galois
+  group independently. The result lies in H¹_f before
+  making any finite coordinate choice.
+
+For the cover in the second application use the product
+of the two PEL varieties U×T at sufficiently small product
+level, with levels unchanged at 29. The generic canonical
+model over F is the product with the zero-dimensional torus
+variety. Projection followed by level change is finite
+étale at these neat levels. The integral Hodge embeddings,
+compactness, smoothness and projectivity are as verified
+in [[file:../C1554/coefficient-geometry.org][the common comparison]]. In particular we do not
+need a finite map between *integral* models. All division
+by degrees precedes passage back to the actual integral
+extension. That extension is already given on the original
+lattice. Its rational crystallinity and weights imply the
+finite coefficient property by taking lattice quotients.
+This step incurs no denominator in the valuation test.
+
+Partial primary check of Nizioł, On the image of p-adic
+regulators, opening assumptions and pp. 394–395 including
+the Hochschild–Serre diagram, cache web:niziol-imagereg,
+SHA-256 f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846.
+The independent [[file:../C1554/open-complement.org][open comparison]] remains available.
