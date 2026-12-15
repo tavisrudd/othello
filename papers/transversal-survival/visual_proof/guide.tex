@@ -1,0 +1,245 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/transversal-survival}{\mono{github.com/tavisrudd/transversal-survival}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\finish}[1]{\end{panel}\takeaway{#1}}
+\newcommand{\coverend}{\end{minipage}\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}}
+\hypersetup{pdftitle={How much of a code survives?},pdfauthor={Tavis Rudd},pdflang=en,
+ pdfsubject={A visual guide to Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes}}
+\newcommand{\stringplot}[1]{%
+\draw[axis] (1,.65)--(11.4,.65) node[right] {$\theta$};
+\draw[axis] (1,.65)--(1,5.25);
+\draw[secondary,densely dashed] (6,.65)--(6,4.65);
+\foreach \x/\a in {1/0,6/{\pi/4},11/{\pi/2}}\node[below=3pt] at (\x,.65) {$\a$};
+\node[left] at (1,4.65) {$1$};
+\draw[solidline,samples=81,domain=0:90] plot ({1+\x/9},{.65+4*(cos(\x)^4+sin(\x)^4)^2});
+\draw[highlight,dashed,samples=81,domain=0:90] plot ({1+\x/9},{.65+4*cos(2*\x)^2});
+\fill[blue] (6,1.65) circle(3pt) node[above right] {$1/4$};
+\fill[red] (5.9,.55) rectangle (6.1,.75);
+\node[blue,fill=white] at (6,4.45){#1};
+\node[red,fill=white] at (6,3.65) {minus sign (dashed)};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / TRANSVERSAL SURVIVAL}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How much of a code\\survives?\par}
+\vspace{15pt}{\sizeat{15}{19}A visual guide to the working note\par}
+\vspace{32pt}{\sizeat{13}{16}Exponential Survival Bounds for Transversal Paths\\in Stabilizer LDPC Codes\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1.05cm,y=1.4cm,>=Stealth]
+\stringplot{plus sign (solid)}
+\end{tikzpicture}\gap
+\captionline{\argumentlabel{exact example} Rotate the four factors of a minimum logical Pauli through the same angle. Halfway through, the code accepts one eigenspace with probability $1/4$. The other disappears.}
+\coverend
+
+\plate{1}{THE CODE TEST}{Which terms can return to the code?}
+{Choose a shortest nontrivial logical Pauli. On each of its $d$ qubits turn on the corresponding factor $P_e$ by $e^{i\theta P_e}$.}
+\begin{panel}
+\sub{Try selecting just two factors}{local argument}
+Take a qubit stabilizer code of distance $d=4$. Each rotation contributes either $\cos\theta\,I$ or $i\sin\theta\,P_e$ to a term in the expansion.
+\begin{fig}
+\foreach \y/\word/\txt in {4.55/0000/identity,3.25/1010/rejected,1.95/1110/rejected,.65/1111/logical Pauli}{
+ \foreach \j [count=\n] in {1,2,3,4}{
+ \pgfmathtruncatemacro{\b}{mod(floor(\word/10^(4-\j)),10)}
+ \ifnum\b=1 \fill[blue] (1.58*\j,\y) circle(12pt) node[white] {$P_{\j}$};
+ \else \draw[secondary] (1.58*\j,\y) circle(12pt) node {$I$};\fi}
+ \node[right] at (7.7,\y) {\txt};}
+\end{fig}
+\captionline{Four of sixteen choices. Every nonempty proper selection must flip at least one check, even for a degenerate code.}
+\gap
+Otherwise that selection would act as a scalar by distance. Deleting it would give a shorter representative of the same logical action. Only two amplitudes remain.
+\nextpanel
+\sub{Add the amplitudes before squaring}{exact example}
+Let $V$ encode and $A(U)=V^*UV$. On a unit logical input $x$, survival is $\|A(U)x\|^2$. We test against the original code, with no earlier test or recovery.
+\begin{fig}
+\stringplot{plus sign (solid)}
+\end{fig}
+\captionline{For $d=4$ the logical signs give $(\cos^4\theta\pm\sin^4\theta)^2$. The largest and smallest squared singular values can differ even on a shortest string.}
+\gap
+In general the amplitudes are $\cos^d\theta\pm i^d\sin^d\theta$. For odd $d$ the cross term vanishes. For even $d$ choose the constructive sign. Convexity in $\cos^2\theta$ puts the minimum of the larger probability at $\pi/4$.
+\finish{The best input on this path has minimum survival $f(d)=2^{1-d}$ for odd distance and $2^{2-d}$ for even distance.}
+
+\plate{2}{OBSERVATIONS}{Can another route keep one input safe?}
+{Allow products on fixed sites of at most $q$ qubits. Bound check weight by $w$ and checks per qubit by $\Delta$. Both endpoints preserve the code.}
+\begin{panel}
+\sub{A closed product leaves a test}{from the paper}
+Write $\Pi=VV^*$. Even when $UU^*=I$, the compressed product $A(U)A(U)^*=V^*(U\Pi U^*)V$ retains a rotated code projection.
+\begin{fig}
+\foreach \y/\lab in {4.5/{physical identity},2.8/{insert tests},1.1/{rotate tests}}\node[right] at (0,\y) {\lab};
+\foreach \x/\t in {4/U,6/W,8/{W^*},10/{U^*}}{
+ \node[blue] at (\x,4.5) {$\t$};
+ \node[blue] at (\x,2.8) {$\t$};}
+\foreach \x in {5,7,9}{\node[red] at (\x,2.8) {$\Pi$};\draw[secondary,->] (\x,2.37)--(\x,1.55);}
+\foreach \x/\t in {5/U,7/UW,9/U}\node[red] at (\x,1.1) {$\Pi_{\t}$};
+\end{fig}
+\captionline{Exact identity with $\Pi_B=B\Pi B^*$. Read the last line from the right. Polynomial replacements there leave low-weight errors for the next test.}
+\gap
+For large $d$, the short-identity argument bounds the replacement errors when best-input survival stays high. Terms on fewer than $d$ qubits compress to scalars. Nested Pauli commutators then separate the possible logical classes, so a continuous path cannot change class while survival stays high.
+\nextpanel
+\sub{Skip the middle of a rotation}{exact example}
+Now observe only vertices. An update changes factors on any subset of an allowed set $J$. On the square torus take single-qubit sites, all singleton updates and one marked set.
+\begin{fig}
+\foreach \x/\k/\t in {0/0/0,6.3/1/4}{
+ \begin{scope}[shift={(\x+.6,1.1)}]
+ \foreach \i in {0,...,4}{
+ \foreach \j in {0,...,4}{
+ \draw[secondary!60] (\j*.95,\i*.9)--++(.68,0);}
+ \pgfmathsetmacro{\b}{(2+\k*(\i-2))*.95}
+ \draw[highlight,line width=2.7pt] (\b,\i*.9)--++(.68,0);}
+ \node at (2.25,-.76) {$t=\t$};
+ \end{scope}}
+\end{fig}
+\captionline{Horizontal edges only, side five. A column carries a logical Pauli. A diagonal also meets every row but needs four extra sites (Finite updates, “Patches and diagonals”).}
+\gap
+Minimize the number $t$ of sites outside one allowed set needed to support a nontrivial logical Pauli. For large $d$, the best achievable minimum of $\|A\|^2$ over finite sequences changing logical action lies between $2^{-t}$ and $e^{-ct}$ by the distance outside an update theorem.
+\finish{On a continuous path changing logical action, one instant forces survival $\le e^{-cd}$ for every input, for large $d$.}
+
+\plate{3}{A PRESCRIBED TARGET}{How much does a particular Pauli cost?}
+{Take finite updates covering all sites. Begin at the identity and end at any exact representative of the chosen nonidentity logical Pauli $P$, up to phase.}
+\begin{panel}
+\sub{Pay for generators separately}{local argument}
+Let $\mathcal G_j$ be generated by Paulis supported on one allowed set plus at most $j$ extra sites, modulo phase. Set $h=\min\{j:P\in\mathcal G_j\}$.
+\begin{fig}
+\foreach \y/\t in {4.4/{one step},2.8/{next step},.85/product}{
+ \node[right] at (0,\y) {\t};
+ \foreach \i in {0,...,3}{
+ \foreach \b in {0,1}{\draw[secondary] (3.5+4.5*\b+.82*\i,\y) circle(6pt);}
+ \ifdim\y pt>4pt\else\fill[blue] (8+.82*\i,\y) circle(6pt);\fi
+ \ifdim\y pt=2.8pt\else\fill[blue] (3.5+.82*\i,\y) circle(6pt);\fi}}
+\draw[secondary] (3,1.86)--(11,1.86);
+\end{fig}
+\captionline{Two disjoint distance-four copies. Filled sites carry minimum strings. Allow every four-site set. The product needs eight sites, yet $h=0$.}
+\gap
+For $h>0$ choose a logical Pauli $Q$ commuting with $\mathcal G_{h-1}$ and anticommuting with $P$ by symplectic duality. The odd part $Y_-=(Y-QYQ)/2$ starts at zero and must reach norm one.
+\nextpanel
+\sub{Change just the first letter}{from the paper}
+At adjacent vertices set $Y=A(U)$ and $Z=A(W)$. Insert a logical Pauli $R$ represented off one colour class of sites. Use the same tail twice.
+\begin{fig}
+\foreach \y/\a/\b in {4.5/Y/U,3.35/Z/W}{
+ \node[red] at (3,\y) {$\a$};
+ \foreach \x/\t in {4.5/R,6/{Y^*},7.5/R}\node[blue] at (\x,\y) {$\t$};}
+\draw[solidline] (4,2.82)--(8,2.82) node[right]{shared tail};
+\node at (6,1.65) {$ (W R U^*R)\,(U R U^*R)^*=WU^*$};
+\node[secondary] at (6,.6) {physical cancellation};
+\end{fig}
+\captionline{The equation uses physical representatives. Iterating over a proper colouring of sites sharing checks removes each colour from the reference. Only the update remains in the mixed physical word.}
+\gap
+“Changing just one letter” bounds the odd part at these leaves using local test failures. If all singular values stay above $e^{-ch/2}$ and the old odd part is sufficiently small, the even reference remains invertible with controlled inverse. Descending keeps each new odd part small, contradicting the endpoint.
+\finish{At every distance the optimal minimum over all vertices and all inputs lies between $2^{-h}$ and $e^{-ch}$.}
+
+\plate{4}{SIMULTANEOUS LOSS}{Can just one direction disappear?}
+{Encode a basis by $v_i^{\otimes L}$ for orthonormal row states $v_1,\dots,v_N$. Change one row unitary at a time between two different permutations.}
+\begin{panel}
+\sub{Fill the last blank}{local argument}
+A compressed entry is $A_{ij}=\prod_\nu\langle v_i,U_\nu v_j\rangle$. Mark entries of modulus greater than $b=2^{-(L-1)/2}$.
+\begin{fig}
+\foreach \s/\k in {0/3,6.3/2}{
+ \begin{scope}[shift={(\s+.8,1)}]
+ \draw[secondary,step=1cm] (0,0) grid (4,4);
+ \foreach \i/\j in {.5/2.5,2.5/.5}\fill[blue] (\i,\j) circle(6pt);
+ \ifnum\k=3 \fill[blue] (1.5,3.5) circle(6pt);\else
+ \draw[other] (1.5,1.5)--(3.5,3.5) (1.5,3.5)--(3.5,1.5);\fi
+ \draw[red,thick] (3.5,1.5) circle(7pt);
+ \node at (2,-.65) {\ifnum\k=3 one completion\else two completions\fi};
+ \end{scope}}
+\end{fig}
+\captionline{Four letters. The open circle is forced on the left. Remove one more dot and the two unused rows can exchange columns.}
+\gap
+Two rival marks in a row or column would have product greater than $b^2$. Each unchanged factor contributes at most $1/2$ by orthogonality, even comparing adjacent vertices. So the marks form compatible partial permutations. With at least $N-1$ marks the completion could never change.
+\nextpanel
+\sub{Count small singular values}{local argument}
+Some vertex therefore has at most $N-2$ marks. Keep just those entries. The remaining error has norm at most its Frobenius norm $Nb$.
+\begin{fig}
+\foreach \i in {1,...,8}{
+ \ifnum\i<3\draw[highlight] (1.1*\i+.8,.9)--++(0,.48);
+ \else\draw[solidline] (1.1*\i+.8,.9)--++(0,{1.8+.25*\i});\fi}
+\draw[axis] (1,.9)--(11,.9);
+\draw[red,dashed] (1,1.6)--(3.4,1.6) node[above left] {$N^2 b^2$};
+\node at (6,.35) {increasing squared singular values};
+\end{fig}
+\captionline{\argumentlabel{illustration} Heights are schematic. Rank at most $N-2$ gives a kernel of dimension at least two. On it the original matrix has squared norm at most $N^2 b^2$.}
+\gap
+\argumentlabel{from the paper} The uniform survival theorem goes beyond repeated rows. For any prescribed Pauli as on plate 3, if each site is correctable, at least $\lceil\beta N\rceil$ squared singular values fall below or equal to $e^{-ch}$ together. Both constants depend only on $q,w,\Delta$. The same bound holds continuously using single-site costs.
+\finish{A whole subspace suffers the loss at one vertex. Its position can depend on the path.}
+
+\plate{5}{TWO CYLINDERS}{What can a fixed encoded qubit keep?}
+{Compare two CSS codes of equal length and distance $d\ge3$, both encoding two qubits. Use single-qubit sites and singleton updates.}
+\begin{panel}
+\sub{Match every generation cost}{from the paper}
+For $L\ge d$, one code uses uncoupled cylinders. The other encodes corresponding bits as $(a,b,a\oplus b)$ after a Hadamard on the second copy, with padding to match lengths.
+\begin{fig}
+\foreach \y/\t in {3.1/uncoupled,.35/coupled}{
+ \node[right] at (0,\y+.85) {\t};
+ \draw[solidline] (2.7,\y)--(3.5,\y)--++(0,.4)--++(1.65,0)--++(0,.4)--++(1.65,0)--++(0,.4)--++(3.3,0)--++(0,.4)--++(1.1,0);
+ \foreach \x/\a/\v in {3.5/1/{Z_1},5.15/2/{Z_2},6.8/3/{X_2},10.1/4/{X_1}}{
+ \node[above] at (\x,\y+.4*\a) {$\v$};
+ \ifnum\a=3\fill[red] (\x,\y+.4*\a) circle(3pt);\fi}}
+\foreach \x/\t in {3.5/d,5.15/{2d},6.8/L,10.1/{2L}}\node[below] at (\x,2.95) {$\t$};
+\end{fig}
+\captionline{Ranks of $\mathcal G_j$ against $j+1$ for $L=3d$. Each newly available generator is named. The target $X_2$ enters at $j=L-1$.}
+\gap
+Disjoint representatives force the same four component weights in both codes. In the uncoupled arrays parallel measurements must agree, giving the exact best-input optimum $f(L)$ by the array and finite update theorems.
+\nextpanel
+\sub{Let the two sectors take turns}{from the paper}
+In the coupled code sweep a controlled gate across the cylinder twice, conjugating the second sweep by a control flip. The moving boundary has circumference $d$.
+\begin{fig}
+\foreach \x/\s in {3/first,8/second}\node at (\x+1,4.98) {\s\ sweep};
+\foreach \y/\z/\x in {4/0/2,3/1/7}{
+ \node at (1,\y) {$z=\z$};
+ \fill[blue!12] (\x,\y-.37) rectangle ++(4,.74);
+ \node[blue] at (\x+2,\y) {$\ge2^{1-2d}$};}
+\draw[axis] (2,.55)--(11,.55) node[right] {$k$};
+\foreach \x/\n in {2/0,5/{2d},8/{4d},11/{6d}}\node[below] at (\x,.55) {$\n$};
+\draw[solidline,<-] (2,1.9)--(5,1.9) node[right]{coupled $k\le2d$};
+\draw[highlight,->] (6,1.13)--(11,1.13);
+\node[left] at (6,1.13) {uncoupled $k\ge3d-1$};
+\end{fig}
+\captionline{Sector guarantees above. Below, $k=-\log_2$ survival for $L=9,d=3$. The uncoupled bound holds at some point even for the best input.}
+\gap
+Fix the control in $|+\rangle$. Every target state puts half its mass in each sector and their compressed images stay orthogonal. Hence survival is at least $2^{-2d}$ throughout, for continuous and discrete implementations (Equal Pauli filtrations and different survival).
+\finish{Identical Pauli costs can hide an exponential advantage for every superposition of one fixed encoded qubit.}
+\end{document}
