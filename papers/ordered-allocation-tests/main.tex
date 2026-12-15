@@ -1,0 +1,386 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Exact identification by prefix optima},
+ pdfkeywords={resource allocation, adaptive queries, index selection}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf{1}}
+\title{How Many Lists Identify a Two-Resource Allocation Table?}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An unknown binary table gives the value of the resources left after
+selecting jobs. We append jobs to lists and observe the optimal total
+value after each append. For two resources with smaller capacity $s$,
+we prove that the minimum number of lists is $s+1$ if all jobs in each
+list must fit together and $\lceil s/2\rceil+1$ if jobs may displace
+one another, with positive integer rewards. The latter count allows
+each job to offer a menu of alternatives. With exact rational rewards
+at least one, menus reduce the minimum to two. A single list suffices
+if the reward floor is any fixed positive number below one.
+Fractional rewards can encode a whole row in one observation.
+All minima hold even when earlier answers guide every append.
+\end{abstract}
+
+\section{What a prefix tells us}
+
+A supplier can finish a task with any one of several combinations of
+two resources. We want to learn exactly which budgets suffice. We can
+offer other jobs that compete for the same resources and see the best
+total reward, including one unit for finishing the task. We never see
+which jobs were chosen. Once offered, a job remains available. How
+many times must we start with a fresh list of offers?
+
+Suppose each resource has capacity two. Write $V(x,y)$ for the
+indicator that the supplier can finish with budget $(x,y)$. An outside
+job using $(2,1)$ and paying two lets us read $V(0,1)$ by subtracting
+two from the optimal total. Now append a job using $(1,0)$ and paying
+four. The two jobs cannot both fit. The new reading is $4+V(1,2)$.
+The budget available to the supplier has increased in both coordinates
+although the list has grown.
+
+\paragraph{Model.}
+Write $B=(s,r)$ with integers $1\le s\le r$. Budgets and loads belong
+to the integer box $[0,B]$ with the componentwise order. The unknown
+table $V\colon[0,B]\to\{0,1\}$ is nondecreasing and $V(0)=0$.
+Every such table has the interpretation above, by taking the minimal
+positive budgets as the ways to finish.
+
+A job is a finite nonempty menu of options, each with nonzero load and
+positive reward. A selection takes at most one option per job. Skipping
+a job is free. For a list $T$, let $g_T(b)$ be the maximum outside
+reward at total load at most $b$. The only observation is the exact number
+\begin{equation}\label{eq:reading}
+ R_T(V)=\max_{0\le x\le B}\{V(x)+g_T(B-x)\}.
+\end{equation}
+The observer knows the offers and can compute $g_T$. Every observation
+uses a fresh optimum over the entire current list.
+
+The observer receives $V(B)$ once, as the common empty reading.
+At each step the observer appends one job to a new or existing list and
+reads that list. Every occurrence is a separate job. Past offers are
+immutable. A new list always starts empty, so copying a prefix into
+another list costs another list. A \emph{fixed} design specifies all
+lists in advance. An \emph{adaptive} strategy can choose both the list
+and the menu as deterministic functions of all previous answers.
+It must stop after finitely many steps and identify $V$ on every input.
+The cost is the maximum number of lists opened on an input.
+
+\begin{theorem}\label{thm:lists}
+The minimum cost is the same for fixed and adaptive strategies.
+For freely chosen rewards in the indicated ranges it is given below.
+A fitting list consists of single-option jobs whose total load fits in $B$.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Jobs & Rewards & Minimum lists\\
+\midrule
+Fitting lists & Positive integers & $s+1$\\
+Arbitrary menus & Positive integers & $\lceil s/2\rceil+1$\\
+Single options & Rationals at least $1$ & $\lceil s/2\rceil+1$\\
+Arbitrary menus & Rationals at least $1$ & $2$\\
+Arbitrary menus & Rationals at least $\rho$, fixed $0<\rho<1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Two freedoms account for the savings. Displacement lets one list visit
+two columns of loads. Offering mutually exclusive alternatives at
+slightly different rewards lets the value of an optimum tell us which
+alternative succeeded. The distinction between the last two rows
+comes from the option to skip the menu. The construction uses a number
+of reward levels that can grow with $s$.
+
+\paragraph{Related questions.}
+In automatic index selection, an attribute order covers a chain of
+search sets. Suboti\'c et al.~\cite[Lemma~3 and Corollary~2]{index}
+reduce optimal index selection to a minimum chain cover.
+Fitting lists give the same chain-cover problem on a grid. With
+displacement, the sets of available jobs are still nested, but their
+optimal loads need not be comparable.
+
+There is also a useful interpretation of the answer as an indirect
+utility. Set $p_T(x)=g_T(B)-g_T(B-x)$. Then
+\[
+ R_T(V)-g_T(B)=\max_x\{V(x)-p_T(x)\}.
+\]
+Blumrosen and Nisan~\cite[query~4 and Lemma~4]{prices} use
+perturbations of item prices to recover a demanded bundle from
+indirect utilities. Here the prices on budgets can be nonlinear,
+and successive prices must arise from appending jobs.
+Negating the display gives a min-plus measurement. Wang, Gabrys
+and Vardy~\cite[Definitions~2--3 and Theorem~8]{tropical} study
+such measurements for sparse inputs and use distinct differences
+of offsets to identify a position. In our problem the cost counts
+how many lists generate the measurements. One list can supply
+arbitrarily many readings.
+
+\section{Following two columns with one list}
+
+Suppose that the rewards are integers and all outside optima at
+capacity $B$ have the same load $l$. Then
+\begin{equation}\label{eq:probe}
+ R_T(V)=g_T(B)+V(B-l).
+\end{equation}
+Indeed a suboptimal outside selection loses at least one, and the
+table can contribute at most one. Ties in the combined optimum
+therefore cause no ambiguity.
+
+In the opening example the following two lists recover the entire
+table. The notation $l:w$ means a single option of load $l$ and reward $w$.
+\[
+\begin{array}{c@{\quad}l}
+\text{First list} &(0,1):1,\ (0,1):1\\
+\text{Second list} &(2,0):1,\ (2,1):2,\ (1,0):4,\ (0,1):1,\ (0,1):1
+\end{array}
+\]
+The first list visits column zero. The second visits $(2,0),(2,1)$
+and then $(1,0),(1,1),(1,2)$. Only the full load $(2,2)$ is missing,
+and it would read the known value $V(0)$.
+
+\begin{proposition}\label{prop:columns}
+Fixed fitting lists suffice with $s+1$ lists. With displacement,
+$\lceil s/2\rceil+1$ fixed lists of single-option jobs with positive
+integer rewards suffice.
+\end{proposition}
+\begin{proof}
+For fitting lists use one list per column $i=0,\ldots,s$.
+Start with $(i,0):1$ if $i>0$, then append $r$ copies of $(0,1):1$.
+Omit the last copy for $i=s$. Every prefix selects all its jobs.
+
+For the second construction keep column zero. For each
+$1\le i\le\lfloor s/2\rfloor$, put $x=s+1-i$ and pair columns
+$x$ and $i$. Start a fresh list with the jobs
+\[
+ (x,0):1,\ (x,1):2,\ \ldots,\ (x,r):r+1.
+\]
+Omit the last job if $x=s$. Since $2x>s$, only one of these jobs
+fits at a time and the latest one wins. Append $(i,0):r+2$.
+It cannot coexist with any of the earlier jobs since $i+x>s$.
+It pays more than any of them and leaves the entire second resource
+free. Thus as we append $r$ copies of $(0,1):1$, every optimum keeps
+the new horizontal job and takes all available copies. This visits
+column $i$ from bottom to top.
+
+For odd $s$ the unpaired middle column uses its fitting list.
+This includes $s=1$, when the middle column is also the last.
+The count is one plus the number of pairs plus the number of
+unpaired positive columns. Equation~\eqref{eq:probe} reads every
+unknown entry.
+\end{proof}
+
+\section{Forcing all the distinctions on one run}
+
+A lower bound for adaptive testing must account for the possibility
+that different tables lead to different lists. We choose a single
+table with many entries that can be deleted separately. On the run
+for that table every one of these deletions must be detected.
+
+Write $|x|=x_1+x_2$. For $1\le m\le s$ put
+\[
+ L_m=\{(t,m-t):0\le t\le m\},\qquad
+ A(x)=\one\{|x|\ge s+r-m\}.
+\]
+For each $l\in L_m$ the cell $B-l$ is minimal among the positive
+cells of $A$. Changing its value to zero gives an admissible table
+$A_l$ with the same empty reading.
+
+\begin{lemma}\label{lem:run}
+On the run for $A$, for every $l\in L_m$ there is a prefix $T$
+such that
+\begin{equation}\label{eq:gap}
+ 1+g_T(l)>g_T(B),\qquad
+ g_T(l)>g_T(u)\quad(u\in L_m,\ u\ne l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the answers for $A_l$ agreed at every prefix on this run, induction
+on the number of appends would give the same choices and the same
+final output on $A_l$. At a prefix where the answers differ, the
+term for $B-l$ in~\eqref{eq:reading} must strictly beat every other
+term on $A$. Compare it with the terms for $0$ and for $B-u$.
+\end{proof}
+
+Say that $T$ serves $l$ when it satisfies~\eqref{eq:gap}.
+For fitting lists, take $m=s$. The first inequality forces
+$g_T(l)=g_T(B)$ by integrality. All jobs fit, so their total load
+is at most $l$. A strict subload would fit under another member
+of $L_s$ as well. Indeed one could move a unit from a coordinate
+with slack to the other coordinate. Hence the total load is $l$.
+The loads along a fitting list form a chain, whereas $L_s$ is an
+antichain of size $s+1$. This proves the first lower bound.
+
+\begin{lemma}\label{lem:conflict}
+Let $l,u$ be distinct members of $L_m$ with $l+u\le B$.
+No list can serve both if rewards are positive integers, or if
+each job has one option of reward at least one.
+\end{lemma}
+\begin{proof}
+Suppose a prefix $T$ serves $l$ and a later prefix $U$ serves $u$.
+Take selections $P,Q$ earning $g_T(l),g_U(u)$ within $l,u$,
+respectively. If a job selected by $P$ is absent from $Q$, add its
+chosen option to $Q$. This fits within $B$ and gains at least one,
+contrary to~\eqref{eq:gap} at $U$. Every job of $P$ therefore
+occurs in $Q$.
+
+For single-option jobs, $P$ itself now fits within $u$, contradicting
+$g_T(l)>g_T(u)$. With menus we must allow $Q$ to use a different
+option of the same job. Here integrality gives $g_U(u)=g_U(B)$.
+Replacing any one of these options in $Q$ by its counterpart in $P$
+still fits within $l+u$. Global optimality implies that the option
+used by $Q$ pays at least as much. Restrict $Q$ to the jobs of $P$.
+This selection was available at $T$, fits within $u$ and earns at
+least $g_T(l)$, the same contradiction.
+\end{proof}
+
+Take $m=\lceil s/2\rceil$. For two distinct members of $L_m$,
+each coordinate of their sum is at most $2m-1\le s$.
+Lemmas~\ref{lem:run} and~\ref{lem:conflict} force $m+1$ lists.
+Together with Proposition~\ref{prop:columns} this settles both
+the integer menu case and the rational single-option case.
+
+\section{Reading a row with a menu}
+
+Suppose there are three horizontal options paying $1.1,1.2,1.3$
+for loads $(1,0),(2,0),(3,0)$. If the first two leave enough
+resources to finish the task and the third does not, the combined
+optimum is $2.2$. From this number we learn the entire pattern
+of success among the three options. If all three fail, we see
+$1.3$ whether or not skipping the menu would allow success.
+This last ambiguity explains the second list.
+
+\begin{lemma}\label{lem:row}
+Choose positive prices $p_1<\cdots<p_s$ with $p_s-p_1<1$.
+Start a list with one menu offering $(i,0):p_i$ for $1\le i\le s$.
+Append $r$ vertical jobs $(0,1):1$. After $j$ vertical jobs,
+$0\le j\le r$, the reading minus $j$ is
+\begin{equation}\label{eq:decode}
+ \max\left\{V(s,r-j),\ \max_{1\le i\le s}
+                  \{p_i+V(s-i,r-j)\}\right\}.
+\end{equation}
+It determines the entries $V(0,r-j),\ldots,V(s-1,r-j)$.
+If $p_s<1$, it also determines $V(s,r-j)$.
+\end{lemma}
+\begin{proof}
+With the horizontal choice fixed, including a skip, all $j$ vertical
+jobs fit. Dropping one or more loses at least the largest possible
+gain in the table. Taking them all therefore attains the optimum
+for this choice, giving~\eqref{eq:decode}.
+
+The indices $i\ge1$ with $V(s-i,r-j)=1$ form an initial segment.
+If its last index is $t$, the maximum is $1+p_t$. This beats both
+the skip value and $p_s$. We recover $t$ exactly, and monotonicity
+also gives $V(s,r-j)=1$. If the segment is empty, the maximum is
+$\max\{V(s,r-j),p_s\}$. This is at most $\max\{1,p_s\}$, so the
+two cases are distinguishable. For $p_s<1$ the last maximum tells
+us the skip value as well.
+\end{proof}
+
+For a unit reward floor choose $p_i=1+i/q$ with integer $q>s$.
+A separate list of $r$ vertical unit jobs reads the missing column
+by~\eqref{eq:probe}, starting with the common empty reading.
+Thus two fixed lists suffice, even if all rewards must lie in
+$[1,1+\varepsilon]$ for a prescribed $\varepsilon>0$, by increasing $q$.
+
+\newpage
+\begin{lemma}\label{lem:axes}
+With rewards at least one, at least two lists are necessary even
+with menus and adaptive choices.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:run} with $m=1$. Suppose one list serves the
+first unit vector $e_1$ at $T$ and $e_2$ at a later prefix $U$,
+interchanging coordinates if necessary. Each strict ranking in
+\eqref{eq:gap} requires a positive reward within the preferred unit
+load. Each such selection uses exactly one option,
+because loads are nonzero and integral.
+
+If these two options belong to different jobs they fit together
+and earn at least $1+g_U(e_2)$, contradicting~\eqref{eq:gap}.
+If they belong to the same job, both were available at $T$. Then
+\[
+ g_T(e_2)\ge g_U(e_2)>g_U(e_1)\ge g_T(e_1),
+\]
+contrary to the ranking at $T$.
+\end{proof}
+
+Finally fix $0<\rho<1$. Choose an integer $q>s/(1-\rho)$ and put
+$p_i=1-(s+1-i)/q$. Now $\rho<p_1\le p_s<1$.
+Lemma~\ref{lem:row} recovers every row with one list.
+The empty reading alone cannot distinguish the two tables that are
+positive precisely on the upper sets generated by $B$ and by
+$B-e_1$, respectively. This completes the proof of
+Theorem~\ref{thm:lists}.
+
+\section{How many readings?}
+
+With integer rewards the constructions also minimize a second cost
+among fixed designs. Count the common empty reading once and each
+append once.
+
+\begin{proposition}\label{prop:queries}
+In both integer cases of Theorem~\ref{thm:lists}, a fixed design needs
+at least $N=(s+1)(r+1)-1$ readings. The designs of
+Proposition~\ref{prop:columns} attain this bound.
+\end{proposition}
+\begin{proof}
+For any prefix $T$ let
+\[
+ Z_T=\{x\in[0,B]:g_T(B-x)=g_T(B)\}.
+\]
+This set is closed downwards. By integrality the reading exceeds
+$g_T(B)$ exactly when $V$ is positive somewhere on $Z_T$.
+
+Fix $a\ne0$. Compare the table positive on the complement of
+$\{x:x\le a,\ x\ne a\}$ with the table obtained by deleting $a$
+from this positive set. Both are admissible. A prefix distinguishes
+them precisely when $Z_T$ contains $a$ and contains no point outside
+$[0,a]$. By downward closure this means $Z_T=[0,a]$.
+A fixed design must distinguish all these pairs, and a prefix can
+serve only one such $a$. Conversely, each construction visits every
+load except $B$ once, with the empty prefix shared by all lists.
+\end{proof}
+
+\begin{remark}\label{rem:scale}
+If the table takes integer values from $0$ to a known $H\ge1$,
+the two integer list counts and the fixed reading count are unchanged.
+The binary subclass gives the lower bounds. Multiply all rewards in
+Proposition~\ref{prop:columns} by $H$. Losing an outside optimum
+now costs at least $H$, so~\eqref{eq:probe} still holds.
+\end{remark}
+
+The fractional construction uses $s$ distinct horizontal prices to
+identify the end of an initial segment. How many lists are needed
+if rewards are restricted to positive multiples of $1/q$ at least
+one, with $q$ fixed as the capacities grow? Theorem~\ref{thm:lists}
+settles $q=1$, and the row construction gives two lists for $q\ge s$
+by taking $p_i=1+(i-1)/q$.
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{prices}
+L. Blumrosen and N. Nisan,
+\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/demand.pdf}
+{On the computational power of iterative auctions I: Demand queries},
+manuscript, 2005.
+\bibitem{index}
+P. Suboti\'c, H. Jordan, L. Chang, A. Fekete and B. Scholz,
+\href{https://doi.org/10.14778/3282495.3282500}
+{Automatic index selection for large-scale Datalog computation},
+\emph{Proc. VLDB Endow.} \textbf{12} (2018), 141--153.
+\bibitem{tropical}
+H.-P. Wang, R. Gabrys and A. Vardy,
+\href{https://arxiv.org/abs/2201.05440v2}{Tropical group testing},
+arXiv:2201.05440v2, 2022.
+\end{thebibliography}
+\end{document}
