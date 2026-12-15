@@ -155,6 +155,7 @@
 - [2026-12-15 Tue 11:46] [[file:../C1652/index.org][C1652]] — Proposed charter and evidence map ready for author decision. Drafting remains unapproved.
 - [2026-12-15 Tue 11:59] [[file:../C1653/index.org][C1653]] — One 14-page paper at 9d69f9c21 with both cold reviews and local revisions complete. Author review pending before export.
 - [2026-12-15 Tue 12:10] [[file:../C1654/index.org][C1654]] — Private stronger proofs, limits and extra literature audit in notes/C1654/2026-12-15-report.org and audit.org. Revision awaits author selection.
+- [2026-12-15 Tue 12:18] [[file:../C1655/index.org][C1655]] — See notes/C1655/2026-12-15-report.org for cyclic counts beyond the unit sieve, locally identical disjoint towers and full-inertia blocks.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

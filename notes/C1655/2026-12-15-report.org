@@ -1,0 +1,107 @@
+#+title: C1655 • Second pass on odd-symmetric-nonvanishing
+#+date: 2026-12-15
+
+Private proof files local.org, blocks.org and escape.org, against
+9d69f9c21 and C1654. The latter's literature audit predates these
+extensions. No priority verdict, numerical claims, or public edits.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27b24-c031-723a-824b-3409cccf3a8d
+:ADDED: [2026-12-15 Tue 12:18]
+:END:
+
+1. Strongest analytic addition for the existing paper is escape.org.
+   Its cyclic estimate breaks through the conductor restriction giving
+   the positive lower proportion in C1654. The gain for every large X
+   is a power of log log X. The larger gain in log X is proved for
+   harmonic mass and along unbounded sequences only. Use the sharper
+   formula below. Request an independent check of this proof before
+   adapting it. Its order prime p must be sufficiently large, including
+   for the projected integral lattices.
+2. The short triangular proof in local.org gives countably many jointly
+   linearly disjoint fields generating the original tower, each having
+   exactly its completions. This works already at the reviewed draft.
+   The completely split relative Z_ℓ extensions and finite cyclic fields
+   with large class group quotients follow by other choices of subgroup.
+   Include selectively as corollaries, avoiding a new paper.
+3. blocks.org resolves the full-inertia question at nonunit primes
+   by finite precision and Ramsey. Include if the stronger local
+   formulation is selected. No need to treat it as a separate project.
+
+* Post-gate ej and tt
+:PROPERTIES:
+:ID: org:01a27b24-c031-723a-824b-34080c13d7e3
+:ADDED: [2026-12-15 Tue 12:18]
+:END:
+
+The order threshold in the harmonic estimate discards useful values.
+Average the actual valuation cost instead. Let β_d be the absolute
+density of bad primes with d(q)=d, a Frobenius condition. In the
+notation of escape.org replace b_{m,s} by
+  b_m^* = ∑_{d=1}^D β_d ∑_{j=1}^m φ(p^j)/p^m · (p^{1−d/φ(p^j)}−1).
+Indeed for a fixed choice of t and a surviving q whose χ₀(q)
+has exact order p^j, give q the factor λ_q=p^{1−d(q)/φ(p^j)}.
+Drop q when χ₀(q)=1. The degree bound before the grid step is
+∑_{q∈S} d(q)/p^{j(q)−1}, so the grid lower bound is ∏ λ_q.
+Weighting and dividing out inactive coordinates gives
+ exp(∑_{survivors} (λ_q−1)/q)
+up to bounded factors, since 1≤λ_q≤p. The same log mean cutoff
+works uniformly with p in place of λ. Maximize this sum over t.
+On primes nontrivial in at least one degree p control field the
+mean over t uses the exact order probabilities φ(p^j)/p^m.
+Independence of these fields from each d-stratum follows from
+the same unramified choice of R. This gives (1−p^{−h})b_m^*
+in the exponent and h can again absorb any ε.
+In particular
+  0 ≤ wβ−b_m^* ≤ β(w + mpD log p)/p^m,
+by 1−exp(−x)≤x. Thus for fixed sufficiently large p the log
+exponent deficit in the cyclic limsup is O_p,D(m/p^m), including
+fixed local conditions. Constants in the field bounds can depend
+on m and ε. This is a rate for exponents only.
+
+A second check on local.org gives a decreasing sequence with
+intersection Q and unchanged completions at every finite step.
+Write T for the difference operator there and take Ω^{ker T^j}.
+Each kernel is torsion-free by induction, and the union is dense.
+Indeed prescribe the first j coordinates of each string, then
+solve T^j x=0 successively at m=1,2,… by lifting the next coordinate
+x_{m+j}, whose coefficient is (−1)^j modulo ℓ^m. Every finite
+specification extends for large j. This also distinguishes completing
+an intersection from intersecting completions.
+
+* Checks and mystery ledger
+:PROPERTIES:
+:ID: org:01a27b24-c031-723a-824b-34076a0af474
+:ADDED: [2026-12-15 Tue 12:18]
+:END:
+
+- Settled. The C1654 restriction to unit primes was a limitation of
+  that lower bound. At an inactive prime the projected indexed sum
+  has exactly the multiplier in sections/local.tex lines 158–162.
+  All unused variables in the grid argument hence cost at most their
+  harmonic overcount. With no bad variables the original good-prime
+  bound is recovered. The fixed control primes are disjoint from the
+  test fields by ramification, not assumed independent of the free
+  character values. These values are fixed before averaging.
+- Settled. For m>1, powers divisible by p erase every free and pivot
+  assignment. The remaining nontrivial powers are conjugate because
+  the projected coefficient field is unramified. Normalizing the
+  minimum in the grid proof requires a scalar possibly of fractional
+  valuation. No divisibility by a fractional group-ring power is used.
+- Open. For every-cutoff improvement of the log exponent one needs
+  successful assignments with conductor in the desired size range.
+  Losing an arbitrary subset of bad coordinates can shrink conductor
+  by an unbounded factor. Partial summation gives only a limsup.
+  No positive proportion in the unrestricted family is claimed.
+- Settled. Full inertia with nonunit seeds is possible on bounded
+  blocks. No assertion of singleton success. The block bound varies
+  with the valuations when restarting for a different order prime.
+- Settled. Independent fields with the same completions rely on finite
+  support at each place. The torsion-free relative kernel only needs
+  finite local degree. These conclusions do not apply to arbitrary
+  subfields by mere inheritance.
+
+All deductions were directed. Reviewed the discovery track, no
+incidental entry. Next gate is selection and independent review of
+the stronger counting package before manuscript revision.

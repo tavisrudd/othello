@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1655
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests tt2 ej2 after C1654
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 12:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 12:18]
+  Note: See notes/C1655/2026-12-15-report.org for cyclic counts beyond the unit sieve, locally identical disjoint towers and full-inertia blocks.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,15 @@ Second-order stress test and extensions of odd-symmetric-nonvanishing
 
 Private notes under notes/C1655 and card metadata. Test C1654 upgrades against stronger conclusions with proofs and explicit limitations. No manuscript changes.
 
-* TODO Second-order stress test and extensions of odd-symmetric-nonvanishing
+* DONE Second-order stress test and extensions of odd-symmetric-nonvanishing
 :PROPERTIES:
 :ID: org:01a27b1e-8b84-741a-a4cb-b03f9a791779
 :ADDED: [2026-12-15 Tue 12:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 12:18] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Record second-order deductions, proof checks and limits in 2026-12-15-report.org.
