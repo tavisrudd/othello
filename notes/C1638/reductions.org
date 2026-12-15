@@ -111,6 +111,69 @@ can exclude all scalars by listing \(K\) itself when the omission is
 \([1]\). Other test families, in particular P2, can distinguish these
 sets. No lower bound for arbitrary observations is inferred.
 
+** One additional decision per projective point
+:PROPERTIES:
+:ID: org:01a27a22-c977-77bc-a437-62dacfd35a2f
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+Here is a constructive replacement for checking all patterns.
+Let a finite group \(K\) act freely on a finite set \(\Omega\).
+Suppose one can decide whether a nonempty pattern of size at most
+\(|K|\) has some translate inside \(S'\). At most \(|\Omega|\)
+yes-or-no decisions suffice to recover \(S'\) up to translation.
+
+Maintain a successful pattern \(A\), initially empty. Its possible
+translations into \(S'\) are exactly one left coset
+\(gH=\{gh:h\in H\}\) for a known subgroup \(H\), initially \(K\).
+The translator \(g\) need not be known. Maintain
+\(|A|+|H|\le |K|\). All processed positions have been read in the
+frame given by every possible translator, and the remaining positions
+are a union of \(H\)-orbits.
+
+On any remaining orbit \(O\), start \(B\) empty. Inspect each
+\(x\in O\) once, adjoining it to \(B\) if the pattern
+\(A\cup B\cup\{x\}\) succeeds. The size bound holds by freeness.
+The final \(B\) is inclusion-maximal, by monotonicity. It is exactly
+the part of \(S'\) on this orbit in the frame of any translator
+still possible. Otherwise an omitted point could have been added.
+Choose any such translator \(g'\) conceptually. The new possible
+translators are precisely \(g'H'\), where
+\(H'=\{h\in H:hB=B\}\). This follows since \(hO=O\) and within
+\(O\) the set in the frame of \(g'\) is exactly \(B\).
+
+For an empty or full orbit discard the new pattern and retain \(A,H\).
+Otherwise store \(A\cup B,H'\). The nonempty complement of \(B\) in
+\(O\) is a union of free \(H'\)-orbits, so
+\(|B|+|H'|\le |H|\). This preserves the size bound. Earlier decisions
+remain valid since the possible translators only shrink. The subgroup
+can be computed by testing each element of \(H\) on \(B\), without
+knowing \(g'\). Remove \(O\) and continue. This proves the assertion.
+
+For target planes, after locating one successful reference plane by
+at most \({k\brack2}_q\) four-block decisions, use
+\(\Omega=\mathbf P(L)\), \(Q=|\Omega|=(q^k-1)/(q-1)\).
+Scalar multiplication modulo the base field acts freely. The R2
+matrix realizes the decisions with \(q+2\) blocks in the quadratic
+case. A trivial group requires only singleton patterns, using four
+blocks. Thus there are at most \(Q\) further requests. This count
+concerns a specified table of decisions, not the work of evaluating
+the prices.
+
+For comparison fix the reference plane itself as target, and a helper
+basis outside it. Include duplicate copies of the basis among protected
+columns so they span the target, and include \([1]\) so the reference
+test succeeds. Every subset of the remaining projective directions
+can independently be present or absent. If desired, duplicate an
+existing protected column to keep length constant. At least
+\(2^{Q-k-1}/|K|\) different answers up to the stabilizer must be
+distinguished. Thus even with the reference supplied, any deterministic
+method using one-bit answers needs at least
+\(Q-k-1-\log_2|K|\) decisions in the worst case. This bound concerns
+what can be inferred from the table alone. It does not apply when
+one also reads the public column list or receives unrestricted integer
+answers. The same orbit procedure applies in P4 in every dimension
+where the pattern size allowance reaches the group order.
+
 ** The group comparison
 :PROPERTIES:
 :ID: org:01a27a1e-cedd-7746-98fd-3f93eba7c0b0
@@ -301,7 +364,7 @@ missing edges are distinct errors or erasures. Thus \(2e+s\) would be
 at least \(2\lambda+2\lambda\).
 
 Freeze their vertex sets. Every untouched true block appears as
-one of them. At most \(2(e+s)|V(H)|\) vertices remain, regardless
+one of them. At most \((2e+s)|V(H)|\) vertices remain, regardless
 of the number of blocks. An insertion touches at most two true blocks,
 a deletion at most one, and an erasure need only be charged if it
 hides a true edge, hence at most one block. Exhaust the possible labelled copies there

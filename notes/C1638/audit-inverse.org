@@ -198,3 +198,20 @@ editing to identical connected components with a promised error budget.
 No individual external source promoted here. R4 is an implementation
 consequence of the cut proof in [[file:audit-conic.org][the conic ledger]], treated as an
 elementary reduction. No priority judgment on general graph editing.
+
+** I2 supplement · number of decisions
+:PROPERTIES:
+:ID: org:01a27a22-c965-7605-a8a9-a947216ad021
+:ADDED: [2026-12-15 Tue 07:37]
+:END:
+Same web index and title/header rule, looking for recovery by translating
+arbitrary finite patterns specified by the questioner.
+- Q26 (10/19) reconstruct cyclic binary string subset query pattern occurs cyclic shift partial word wildcard queries adaptive group translation necklace containment
+- Q27 (10/15) reconstruction set from "containment queries" group actions pattern translates orbit reconstruction query complexity
+
+No source promoted from these two additional screens. Their title
+coverage is insufficient to credit a general learning theorem.
+Treat the orbit procedure in R2 as an explicit proof of the number
+of operator decisions. The separate target for comparison would be
+group actions with restricted containment queries, not ordinary
+contiguous subsequences. Keep the supplied-reference qualification.

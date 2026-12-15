@@ -75,7 +75,9 @@ determine the target and the projective column set together, up to
 common multiplication in the extension field of \(\mathbb F_q\).
 Four blocks suffice unless the plane is a scalar multiple of a
 quadratic subfield. In that case a longer relation lets the operator
-specify several column directions at once. We give a sharp length
+specify several column directions at once. Once one reference plane
+has been located, at most one further yes-or-no decision per projective
+point suffices. We give a sharp length
 example for this family of decisions. In cubic extensions we also
 characterize equality of all operational prices, including the case
 where a local helper lies in the target.
@@ -111,6 +113,8 @@ where a local helper lies in the target.
    an entire list of directions occurs after a common rescaling.
    One missing direction explains both the need for the extra positions
    within this family and the limit of the four-block argument.
+   Give the orbit procedure and its counting lower bound from R2.
+   Explain why a completed orbit frees room in the next request.
    State the distinction between observing existence and counting
    translates. Give the covering interpretation in a short corollary.
 6. Close with cubic extensions. A local point in the target lets a
@@ -120,8 +124,10 @@ where a local helper lies in the target.
    additional data needed for the equation price. Move the general
    finite-direction argument and query counts to an appendix.
 
-The claim is about a bound on blocks per request. It does not give
-a small total number of requests in all dimensions. The general
+Separate blocks per request from the number of requests. Locating a
+reference plane may take up to \({k\brack2}_q\) decisions in this
+procedure. After that, the bound of \(Q\) bits is within
+\(k+1+\log_2|K|\) of the counting lower bound in the specified model. The general
 plane theorem determines the pair of spaces and directions. Complete
 operational equivalence beyond cubic extensions needs the local-rank
 hypothesis in R2 or a separate argument. Keep the sharp dimension
