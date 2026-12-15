@@ -277,3 +277,43 @@ only degree-two neighbors outside \(K\), so cannot itself have
 degree two. At least one of the four vertices has row in \(L\),
 hence all of its neighbors in \(K\), a contradiction.
 This proves the distance guarantee.
+
+* Upper bound and the cost of moving a few labels
+:PROPERTIES:
+:ID: org:01a27925-d374-75a4-95f6-acbd22d8f3b7
+:ADDED: [2026-12-15 Tue 03:00]
+:END:
+
+The least distance is at most 56, and is exactly 56 if the relative
+permutation moves at most 25 labels. Here the matrices are integral
+and \(R\) is the zero-one adjacency matrix as above.
+
+For two distinct vertices in a block, the common-neighbor count in
+\(R\) is at most 14, with equality on \(A_3\). Indeed the sum of
+the same-relation overlaps for \(A_{10},A_{12}\) is respectively
+\(4,4,6,5,6,3\) in the six relations. The two mixed terms add at
+most eight, as proved above. To see attainment, let \(u,v,w\)
+be the entries on \(A_3\) of \(A_9A_{10}, A_9A_{12}, A_{10}A_{12}\),
+respectively. The products commute since the matrices belong to the
+symmetric association scheme. For \(i=9,10,12\) compare the same entry
+in \((A_0^2)A_i=A_0(A_0A_i)\), using the integral table. This gives
+\[
+          u+v+2=6,\qquad u+w+4=10,\qquad v+w+2=8.
+\]
+Thus \(w=4\), giving fourteen common neighbors as claimed. On adjacent
+pairs the bound improves to at most thirteen. For \(A_{12}\) the
+preceding estimate gives eleven. For \(A_{10}\) the mixed entry equals
+the \(A_{12}\) entry of \(A_{10}^2\), namely one, by counting triangles
+and using equal valencies. Across blocks all overlaps vanish.
+
+Swapping two vertices changes twice the Hamming distance between their
+rows after deleting the two exchanged positions. For nonadjacent
+vertices this is at least \(2(56-2\cdot14)=56\), with equality for
+\(A_3\). For adjacent vertices it is at least
+\(2(56-2\cdot13-2)=56\). More generally, suppose a permutation moves
+\(s\) labels, where \(3\le s\le25\). Each moved vertex then changes
+at least \(28-s\) of its incidences to fixed vertices, since any two
+original rows differ on at least 28 positions. Hence at least
+\(s(28-s)\ge75\) unordered pairs change. This last bound is for
+a specified relabelling. A signature closer than 56, if it exists,
+must require at least 26 moved labels in every realization.
