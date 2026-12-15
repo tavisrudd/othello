@@ -1,0 +1,452 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can We Choose the Fields First?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/odd-symmetric-nonvanishing}{\mono{github.com/tavisrudd/odd-symmetric-nonvanishing}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ringdot}[2]{\draw[blue,line width=1pt,fill=white] (#1,#2) circle(3.5pt);}
+\newcommand{\startdot}[2]{\fill[red] (#1,#2) circle(4.2pt);}
+\newcommand{\tails}[1]{
+\foreach \i in {1,...,7}{\node[blue] at ({1.35*\i+1},5.05) {$K_{\i}$};}
+\foreach \j/\a/\y in {1/A/4.1,2/B/3.1,4/C/2.1,5/D/1.1}{
+\node at (.6,\y) {${\a}$};
+\draw[secondary,densely dotted] (1.8,\y)--({1.35*\j+1},\y);
+\draw[solidline,->] ({1.35*\j+1},\y)--(11.55,\y);
+\foreach \i in {\j,...,7}{\ringdot{1.35*\i+1}{\y}}
+\startdot{1.35*\j+1}{\y}}
+\ifnum#1=1
+\draw[red,dashed] (7.1,4.65)--(7.1,.55);
+\node[red] at (9.1,.3) {common tail};
+\fi}
+\mono{VISUAL GUIDE / ODD SYMMETRIC POWERS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Can we choose\\the fields first?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Universal Continuation of Nonvanishing\\for Odd Symmetric Power L-Functions\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}
+\begin{tikzpicture}[x=1.08cm,y=1.23cm,>=Stealth]
+\tails{1}
+\end{tikzpicture}\par\medskip
+\captionline{\argumentlabel{illustration}\quad Four nonzero central values, four possible starting points.
+Follow any row from its solid dot. Every finite product of twists from those fields preserves that value.
+Start at $K_5$ and all four rows work.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE ORDER OF CHOICE}{A new central value turns up. Which fields can we keep?}
+{Suppose $L(\Sym^5 E,3)\ne0$ in classical normalization. We want to twist again and again without ever landing on zero.}
+\begin{panel}
+\sub{Read across a row}{from the paper}
+Fix finitely many non-CM elliptic curves over $\Q$. A seed consists of one
+curve $E$, a positive odd power $a$ and a Dirichlet character $\xi$ with
+$L(\tfrac12,\Sym^a E\otimes\xi)\ne0$ in unitary normalization.
+\begin{fig}
+\tails{1}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Each row stands for a seed. Solid dots mark sufficient starts.
+A dotted prefix makes no claim about earlier fields.}
+\medskip
+
+The first theorem gives one sequence of totally real, tame cyclic fields for the family.
+For each seed some tail works. In the picture, taking the latest of
+four starts gives a tail for the whole list.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try two twists together}{local argument}
+Take row $B$. Write $\Omega_2$ for the compositum of the fields from
+$K_2$ on. Coprime conductors make their Galois groups independent.
+Take $\alpha$ on $K_3$ and $\beta$ on $K_6$.
+\begin{fig}
+\foreach \i/\t in {2/1,3/\alpha,4/1,5/1,6/\beta,7/1}{
+\node[blue] at ({1.5*\i-.8},4.8) {$K_{\i}$};
+\node at ({1.5*\i-.8},3.7) {$\t$};}
+\node at (11.1,3.7) {$\cdots$};
+\foreach \x in {3.7,8.2}{
+\draw[highlight] (\x,3.7) circle(.37);
+\draw[red,->] (\x,3.25)--(\x,2.65)--({.5*\x+3},1.95);}
+\node[red] at (6,1.5) {\large$\xi\alpha\beta$};
+\node at (6,.45) {$L(\tfrac12,\Sym^a E\otimes\xi\alpha\beta)\ne0$};
+\end{fig}
+\captionline{Only two coordinates act here. Checking $\xi\alpha$ and $\xi\beta$ separately would leave the displayed product unchecked.}
+\medskip
+
+Every continuous finite-order character has open kernel. It therefore
+ignores all but finitely many coordinates. If we keep every finite product
+nonzero, we have covered every character of the tail.
+\end{panel}
+\takeaway{The fields come first. Only the starting index needs to change with the seed.}
+
+\plate{2}{ADDING A PRIME}{Why does one local test work for every odd power?}
+{Fix an admissible order prime $\ell\ge5$ with full mod-$\ell$ image on each curve. A different prime $q$ will carry the new ramification.}
+\begin{panel}
+\sub{Forget one coordinate}{from the paper}
+For each old nonvanishing twist $\eta$, choose a fresh test vector. Sections 2--4
+package the indexed linear period of Jiang, Sun and Tian into integral
+group-ring elements $A_S$ for finite sets of conductor primes.
+\begin{fig}
+\foreach \x/\t in {2/u,6/v,10/w}{
+\node[blue] at (\x,4.95) {$\t$};
+\foreach \i in {-2,...,2}{\ringdot{\x+.55*\i}{3.95}
+\draw[secondary,->] ({\x+.55*\i},3.64)--({\x+.17*\i},2.32);}
+\node[red] at (\x,1.92) {$\sum_h a_{\t,h}$};}
+\node at (6,.7) {$\operatorname{pr}_S A_{S\cup\{q\}}=T_q([q])\,A_S$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Three old labels, five possible $q$-labels $h$ each. Add down each fibre. The period formula supplies the multiplier.}
+\medskip
+
+Here $[q]$ records the residues of $q$ at the old primes.
+Keeping the level index gives a fixed additive lattice before projection.
+After one denominator clearing, $A_\varnothing=c\ne0$.
+If $\theta(A_S)\ne0$, then $L(\tfrac12,\Sym^a E\otimes\eta\theta)\ne0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Walk around four roots}{local argument}
+Section 5 uses Chebotarev to supply infinitely many fresh $q$ with
+$q\equiv1\bmod\ell^m$, $\eta(q)=1$ for the list and residual elliptic
+roots $z,z^{-1}$ of order four on every curve.
+\begin{fig}
+\begin{scope}[shift={(3,2.7)}]
+\draw[secondary] (0,0) circle(1.72);
+\foreach \a/\t in {0/1,90/z,180/{-1},270/{z^{-1}}}{
+\draw[blue,->,line width=1pt] ({\a+19}:1.72) arc[start angle=\a+19,end angle=\a+71,radius=1.72];
+\node[fill=white] at (\a:1.72) {$\t$};}
+\foreach \y in {-1.72,1.72}{\draw[highlight] (0,\y) ellipse(.46 and .36);}
+\end{scope}
+\foreach \y/\a/\t in {4.4/1/{1,-1},3.25/3/{3,1,-1,-3},2.1/5/{5,3,1,-1,-3,-5}}{
+\node[anchor=west] at (5.55,\y) {$a=\a$};
+\node[red] at (9.45,\y) {$\t$};}
+\node at (8.55,.87) {exponents of $z$};
+\end{fig}
+\captionline{Read exponents modulo four. Multiplying by a quadratic sign moves a root two steps. Both circled positions still avoid $1$.}
+\medskip
+
+For $a=2n-1$ the local calculation gives
+$T_q(1)\equiv(-1)^n\prod_{j=1}^{2n}(1-\beta_j)$ modulo $\ell$.
+The normalized roots $\beta_j$ are precisely of the odd-power form above,
+up to sign. Every factor is a unit. By Serre, all sufficiently large $\ell$ are admissible.
+\end{panel}
+\takeaway{At these primes the multiplier is a unit. The old scalar $c$ can still be divisible by $\ell$.}
+
+\plate{3}{FINITE FOURIER CORRECTION}{How can we use the same order prime again?}
+{Use cyclic quotients of order $\ell^m$ at the primes from plate 2. Work over a finite extension of $\Q_\ell$ containing the coefficients and $\mu_{\ell^m}$.}
+\begin{panel}
+\sub{Find one coefficient that survives}{local argument}
+At level $U$ multiply the elements for all listed twists $i$ and all powers
+$b\bmod\ell^m$. The map $[b]_*$ raises group elements to the power $b$.
+\[
+ B_U=\prod_{i,b}[b]_*A_{i,U},\qquad
+ \theta(B_U)=\prod_{i,b}\theta^b(A_{i,U}).
+\]
+\begin{fig}
+\foreach \x/\name/\low in {1.8/W/3,4.6/U/2,7.4/A/1,10.2/V/2}{
+\node at (\x,.42) {$\name$};
+\foreach \j in {1,...,4}{
+\draw[quiet] (\x-1.15,\j)--(\x+1.15,\j);}
+\foreach \k in {0,1,2,3}{
+\pgfmathtruncatemacro{\v}{\low+mod(\k,5-\low)}
+\ringdot{\x-.8+.53*\k}{\v}}}
+\draw[red,dashed] (.4,1)--(11.6,1);
+\startdot{6.6}{1}
+\node[red] at (8.85,4.8) {least valuation $h$};
+\draw[red,->] (7.2,4.7)--(6.1,4.7)--(6.1,1.25);
+\node[secondary] at (2.85,4.8) {coefficient valuations};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Selected valuations at four nonempty levels. The solid dot marks a minimum. The minimum is taken over every finite level.}
+\medskip
+
+Integrality gives nonnegative integer valuations and $B_\varnothing\ne0$.
+Choose a level $A$ attaining the minimum $h$. Divide \emph{every}
+$B_U$ by $\pi^h$ for a uniformizer $\pi$. Now $\overline B_A' \ne0$,
+where the prime denotes division and the bar denotes reduction.
+\end{panel}\hfill
+\begin{panel}
+\sub{Two ways to remove the new primes}{local argument}
+Choose a disjoint finite set $S$ and prescribe $\psi$ there.
+Projecting $B'_{A\cup S}$ to $A$ gives $B'_A$ times a unit.
+Indeed, each multiplier has unit augmentation and the reduced
+augmentation ideal of a finite $\ell$-group is nilpotent.
+\begin{fig}
+\node at (6,4.95) {one coefficient over a fixed label on $A$};
+\node at (10,3.95) {$\cdots$};
+\foreach \x/\t in {3.8/1,5.7/2,7.6/3}{
+\node[blue] at (\x,3.95) {$b_{\t}$};}
+\node[anchor=west] at (.15,2.97) {project};
+\node[anchor=west] at (.15,1.99) {evaluate};
+\foreach \x/\t in {3.8/1,5.7/2,7.6/3}{
+\node at (\x,2.97) {$1$};
+\node[red] at (\x,1.99) {$\psi(s_{\t})$};
+\draw[secondary,->] (\x,1.62)--(\x,1.06);
+\node at (\x,.65) {$1$};}
+\node at (10,2.97) {$\cdots$};
+\node at (10,1.99) {$\cdots$};
+\node[anchor=west] at (.15,.65) {modulo $\pi$};
+\end{fig}
+\captionline{Multiply each coefficient by the weight below it and sum. Every $\ell$-power root of unity reduces to $1$, so the two sums agree after reduction.}
+\medskip
+
+Thus evaluation at $\psi$ leaves a nonzero element on $A$.
+By Fourier inversion in characteristic zero some character $\lambda$ of those remaining
+coordinates detects it. For $\theta=\lambda\psi$ every factor on the left
+is nonzero. Section 4 gives nonvanishing for each $\eta_i\theta^b$.
+\end{panel}
+\takeaway{Prescribe exact order $\ell^m$ at one fresh prime. A correction on disjoint primes cannot lower that order.}
+
+\plate{4}{THE INDUCTION}{Keep every product when a new field arrives}
+{List all triples $(E,a,\xi)$. At stage $t$ take the seeds among the first $t$ triples and include all their twists since each entered the list.}
+\begin{panel}
+\sub{Fill the square one row at a time}{exact example}
+Take two consecutive cyclic fields of degree five, with generators
+$\alpha,\beta$ of their character groups. Suppose a seed is already active.
+Each old entry $\xi\alpha^u$ goes on the list for the next step.
+\begin{fig}
+\foreach \i in {0,...,4}{
+\node[blue] at ({3.25+1.66*\i},5) {$\beta^{\i}$};
+\node[anchor=east] at (2.14,{4.13-.86*\i}) {$\xi\alpha^{\i}$};
+\draw[blue!65,->] (2.33,{4.13-.86*\i})--(10.94,{4.13-.86*\i});
+\foreach \j in {0,...,4}{\ringdot{3.25+1.66*\j}{4.13-.86*\i}}}
+\startdot{8.23}{2.41}
+\node[red,fill=white] at (8.23,1.99) {$\xi\alpha^2\beta^3$};
+\end{fig}
+\captionline{Column zero repeats the old list. Row zero checks the new twists alone.
+The other sixteen positions require both fields.}
+\medskip
+
+The corrected character cuts out the next field. One correction gives the same $\beta$ for every row and all five powers
+in every row. Coprime conductors make the 25 products distinct.
+Use rectangles when degrees differ.
+\end{panel}\hfill
+\begin{panel}
+\sub{A prime can ramify only once}{from the paper}
+Section 5 takes $N$ divisible by $4t!$ and all old field and listed character
+conductors. A new conductor prime $q$ splits in the field generated by
+$\mu_N,\mu_{\ell^m}$ and $s^{1/\ell^m}$ for every prime $s\mid N$.
+\begin{fig}
+\foreach \x/\t in {3.1/{K_1},5.25/{K_2},7.4/{K_3},9.55/{K_4}}{
+\node[blue] at (\x,4.9) {$\t$};}
+\foreach \i in {1,...,4}{
+\node at (1.1,{5.05-\i}) {$q_{\i}$};
+\foreach \j in {1,...,4}{
+\ifnum\i=\j
+\node[red] at ({.95+2.15*\j},{5.05-\i}) {ramifies};
+\else
+\node[blue] at ({.95+2.15*\j},{5.05-\i}) {splits};
+\fi}}
+
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad One ramified prime per field is shown. Below the diagonal use $q\equiv1\bmod N$. Above it each old prime is an $\ell^m$-th power modulo the new primes.}
+\medskip
+
+At a ramified prime only one cyclic factor contributes. Elsewhere the
+prime eventually divides $t!$, so it splits from then on. Its unramified
+decomposition group is finite cyclic, generated by Frobenius.
+\end{panel}
+\takeaway{Repeat every admissible prime-power degree infinitely often. A seed first listed at $i$ keeps every field from $K_i$ on.}
+
+\plate{5}{COUNTING FIELDS}{What if the multiplier vanishes on reduction?}
+{Fix a finite list of seeds and take $p$ sufficiently large for that list. Now we want many fields, with ramification at every prime we select.}
+\begin{panel}
+\sub{Count the nonzero coordinates}{local argument}
+Reserve a unit prime with a character of order $p^m$. At other primes
+$q\equiv1\bmod p$ choose characters of order $p$. Fix their nonzero
+exponents at the primes failing the unit test. Vary the exponents at the
+unit primes $r\in R$.
+\begin{fig}
+\node at (6,4.96) {one varying character of order five};
+\foreach \x/\t/\a in {1.35/0/{},3.65/1/a,5.95/2/0,8.25/3/b,10.55/4/c}{
+\node at (\x,3.99) {$\zeta_5^{\t}$};
+\node at (\x,3.08) {$\a$};}
+\draw[highlight] (1,3.63)--(1.7,4.35);
+\foreach \x/\t in {3.65/a,8.25/b,10.55/c}{
+\draw[solidline,->] (\x,2.71)--(\x,1.43);
+\node[blue] at (\x,.96) {$\t\,e$};}
+\draw[secondary,dashed] (5.95,2.71)--(5.95,1.43);
+\node at (5.95,.96) {$0$};
+\node[red] at (1.35,2.93) {omit};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Omit the trivial character. A diagonal operator with entries $(a,0,b,c)$, all three letters nonzero, has rank three. Each $e$ denotes its own coordinate vector.}
+\medskip
+
+In characteristic zero, evaluation splits the algebra into one coordinate
+per tuple of nontrivial characters. Multiplication by the product of
+projected periods acts diagonally. Its rank counts tuples certified by this product.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the first surviving degree}{from the paper}
+Write $z_r=g_r-1$ for a generator $g_r$ of each order-$p$ quotient.
+Removing the trivial character gives the equation $\Phi_p(1+z_r)=0$.
+Modulo $p$ it becomes $z_r^{p-1}=0$.
+\begin{fig}
+\node at (6,4.92) {one failed prime of multiplicity two};
+\foreach \x/\d/\t in {1.5/0/0,4.3/1/0,7.1/2/{cL_q^2},10/3/{\cdots}}{
+\node at (\x,3.84) {degree $\d$};
+\node[blue] at (\x,2.76) {\large$\t$};}
+\draw[highlight] (6.23,2.24)--(7.97,2.24);
+\draw[red,->] (7.1,2.16)--(7.1,1.63);
+\node at (6,1.05) {$L_q=\sum_{r\in R}a_{qr}z_r,\qquad [q]=\prod_{r\in R}(1+z_r)^{a_{qr}}$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad $c$ is a nonzero scalar. The underlined term survives if $L_q^2\ne0$. Degree three stands for the start of the remaining terms.}
+\medskip
+
+In Section 6 the fixed $p$-power weights reduce to $1$. Delete those primes, keeping each old twist in its multiplier. If $d(q)$ sums
+the root multiplicities at $1$ over the list, the lowest possible term
+is a nonzero scalar times $H=\prod_q L_q^{d(q)}$ over failed primes.
+Lowest degrees preserve independence of homogeneous images under $H$. Nonzero minors after reduction lift to characteristic zero.
+\end{panel}
+\takeaway{A zero constant term leaves a counting problem. How many independent products can $H$ still produce?}
+
+\plate{6}{THE LOGARITHMIC LOSS}{Two small losses multiply}
+{For the single seed $(E,1,1)$, precisely trace two fails the test among candidate primes. Both residual roots are then $1$, so $d(q)=2$.}
+\begin{panel}
+\sub{Shift the exponents by two}{exact example}
+First work in the free model $k[u]/(u^p)$ in characteristic $p$.
+Multiply every basis monomial by $u^2$. Try it with $p=7$.
+\begin{fig}
+\foreach \i in {0,...,6}{
+\node at ({1.25+1.55*\i},4.52) {$u^{\i}$};
+\node[blue] at ({1.25+1.55*\i},1.62) {$u^{\i}$};}
+\foreach \i in {0,...,4}{
+\draw[solidline,->] ({1.25+1.55*\i},4.1)--({4.35+1.55*\i},2.07);}
+\foreach \i in {5,6}{
+\draw[red,dashed,->] ({1.25+1.55*\i},4.1)--({1.92+1.55*\i},3.41);
+\node[red] at ({2.04+1.55*\i},3.19) {$0$};}
+\draw[blue] (3.9,1.03)--(3.9,.84)--(11,.84)--(11,1.03);
+\node[blue] at (7.45,.39) {five independent images};
+\end{fig}
+\captionline{The last two inputs fall off the end. The image occupies $1-2/p$ of the dimension. This is an exact calculation in the free model.}
+\medskip
+
+For distinct variables the monomial counts multiply. In the actual
+algebra the cutoff is $p-1$. Arbitrary changes of variables can fail
+there, since $(x+y)^{p-1}$ contains mixed terms.
+\end{panel}\hfill
+\begin{panel}
+\sub{How much of the lost density returns?}{from the paper}
+Use $l$ unit primes as columns of $(a_{qr})$. Suppose the $n\le l/8$
+rows remain independent after deleting any $\lfloor l/3\rfloor$ columns.
+For bounded $d(q)$, large $p$ and then large $l$, the rank lemma in
+Section 6 retains at least half the free fraction $\prod_q(1-d(q)/p)$.
+\begin{fig}
+\node at (6,5) {candidate primes $q\equiv1\bmod p$};
+\draw[solidline,line width=4pt] (.8,4.25)--(8.7,4.25);
+\draw[gold,line width=4pt] (8.7,4.25)--(11.2,4.25);
+\node[blue] at (4.4,3.76) {unit};
+\node[gold] at (9.95,3.76) {failed};
+\draw[gold,dashed] (8.7,4.08)--(.8,2.17) (11.2,4.08)--(11.2,2.17);
+\draw[solidline,line width=4pt] (.8,2.02)--(9.25,2.02);
+\draw[red,line width=4pt] (9.25,2.02)--(11.2,2.02);
+\node[blue] at (4.8,1.53) {recovered weight};
+\node[red] at (10.25,1.53) {loss};
+\node at (6,.54) {$\underbrace{O(1/p)}_{\text{failed share}}\ \times\
+\underbrace{O(1/p)}_{\text{loss within it}}=O(p^{-2})$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Both strips exaggerate the loss. The lower strip magnifies only the failed part of the upper one.}
+\medskip
+
+The sieve supplies enough such matrices. The rank loss and a restriction on prime sizes together cost
+$O(1/p)$ in the failed weight. The factor $\tfrac12$ enters just once. Section 6 recovers powers prime to $p$ by conjugation over the unramified coefficient field. For multiples of $p$ only the reserved component can remain.
+\end{panel}
+\takeaway{For trace two the failed share is $p/(p^2-1)$. Discarding it all would lose a full order of magnitude in the exponent.}
+
+\plate{7}{THE STARTING INDEX}{How many fields can go first?}
+{Fix a finite nonempty list of seeds. Count cyclic $M/\Q$ of degree $p^m$, unramified at $p$, with absolute discriminant at most $X$.}
+\begin{panel}
+\sub{Let the tail depend on $M$}{local argument}
+Suppose all characters $\psi$ of $M$ preserve every listed nonzero.
+Add every $\xi\psi$ to the list for its curve and power. There are
+only finitely many new seeds, so take a common start.
+\begin{fig}
+\foreach \i in {1,...,6}{\node[blue] at ({2.5+1.36*\i},4.95) {$K_{\i}$};}
+\foreach \i/\j/\y in {1/2/3.95,2/5/2.57,3/3/1.19}{
+\node at (1,\y) {$M_{\i}$};
+\draw[gold,dashed,->] (1.58,\y)--({2.3+1.36*\j},\y);
+\draw[solidline,->] ({2.5+1.36*\j},\y)--(11.7,\y);
+\foreach \k in {\j,...,6}{\ringdot{2.5+1.36*\k}{\y}}
+\startdot{2.5+1.36*\j}{\y}}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Three possible first fields. Move each start farther right if necessary so every ramified prime on either side splits completely on the other.}
+\medskip
+
+The eventual splitting theorem allows this move with $N$ the conductor
+of $M$. Every product $\psi\chi$ with $\chi$ a character of that tail
+now preserves the original nonzeros. The compositum is locally cyclic.
+\end{panel}\hfill
+\begin{panel}
+\sub{Hold the tail fixed}{from the paper}
+Put $Y=X^{1/(p^{m-1}(p-1))}$. For sufficiently large $p$ depending
+on the list and family, each $m\ge1$ and large $X$, the counting theorem
+gives the first line. The fixed-tail proposition gives the second.
+\begin{fig}
+\node[anchor=west,blue] at (.3,4.85) {moving start};
+\node[anchor=west] at (4.3,4.85) {$N_m(X)\gg Y(\log Y)^{-\Delta_p}$};
+\node[anchor=west,red] at (.3,3.89) {fixed start $j$};
+\node[anchor=west] at (4.3,3.89) {$N_{m,j}(X)\ll_{j,p,m,\varepsilon}Y(\log Y)^{-1+\varepsilon}$};
+\draw[secondary,->] (1.2,1.91)--(11.45,1.91);
+\foreach \x/\t in {1.5/{-1},10.8/0}{
+\draw[secondary] (\x,1.78)--(\x,2.04);
+\node at (\x,1.38) {$\t$};}
+\startdot{3.05}{1.91}
+\ringdot{9.61}{1.91}
+\node[red] at (3.05,2.56) {$-1+\varepsilon$};
+\node[blue] at (9.61,2.56) {$-\Delta_p$};
+\node at (6,.56) {exponent of $\log Y$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Schematic positions for small $\varepsilon>0$ and large $p$. Here $0\le\Delta_p=O(p^{-2})$ independently of $m$.}
+\medskip
+
+Choose $r$ tail factors of degree $p^m$. Outside finitely many exceptions, local cyclicity forces each prime ramifying in $M$ to split in all $r$ degree-$p$ subfields. Their joint splitting density is $p^{-r}$.
+The obstruction for nonvanishing alone remains open.
+\end{panel}
+\takeaway{One sequence suffices, yet any bounded set of starting indices accounts for a vanishing fraction of these fields.}
+\end{document}

@@ -7,10 +7,14 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f system);
     in {
       devShells = forAllSystems (system:
-        let pkgs = import nixpkgs { inherit system; };
+        let
+          pkgs = import nixpkgs { inherit system; };
+          shell = pkgs.mkShell {
+            packages = with pkgs; [ python3 texliveFull poppler-utils git coreutils ];
+          };
         in {
-          manuscript = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils ]; };
-          default = pkgs.mkShell { packages = with pkgs; [ python3 texliveFull git coreutils ]; };
+          manuscript = shell;
+          default = shell;
         });
     };
 }
