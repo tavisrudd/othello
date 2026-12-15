@@ -93,10 +93,10 @@ def check_criterion(B, H, jobs):
 
 def check_delay(N):
     V, W = {(0,): 0, (1,): 0, (2,): 1}, {(0,): 0, (1,): 1, (2,): 1}
-    lst = [(((2,), j),) for j in range(1, N + 1)] + [(((1,), N + 1),)]
+    lst = [(((2,), j),) for j in range(2, N + 2)] + [(((1,), N + 2),)]
     out = [(read(V, g, (2,)), read(W, g, (2,)))
            for g in (outside(lst[:m], (2,)) for m in range(N + 2))]
-    assert all(a == b for a, b in out[:-1]) and out[-1][0] != out[-1][1]
+    assert out == [(j + 1, j + 1) for j in range(N + 1)] + [(N + 2, N + 3)]
     g = outside(lst[-1:], (2,))
     assert read(V, g, (2,)) != read(W, g, (2,))
     print(f"prefix delay: first separation at {N + 1}, one free job suffices")

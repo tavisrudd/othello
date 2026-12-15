@@ -96,6 +96,11 @@ Full statements and proofs: [[file:report.org][report.org]]. Control: [[file:che
   route when outside rewards are at least the route score.
 - A complete batch needs (r_1+1)(r_2+1) - 1 tests, each with at most
   r_1 + r_2 - 1 jobs.
+- With freely designed lists, binary components need exactly
+  floor((min(r_1,r_2)+1)/2)+1 lists. The MK bound on changes is sharp.
+- For bounded scores Theorem 7 counts classes by unions of threshold
+  sets. It also gives the minimum number of score tests and a sufficient
+  menu subcatalogue under free deletion.
 
 For C1647 use the 0/1 components. A candidate storage lower bound is
 log2(C(r_1+r_2+2, r_1+1) - 1) bits.

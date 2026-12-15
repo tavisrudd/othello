@@ -21,15 +21,18 @@ bound was already derived in [[file:../C1644/report.org][C1644]] from the C980 a
 5. With two resources and rewards no smaller than the component's score unit,
    no single ordered list identifies every component. One resource has no
    such obstruction.
-6. The longest useful single test has K - 1 jobs. Identifying all components
-   in one batch needs exactly (r_1+1)(r_2+1) - 1 tests.
+6. A shortest separating test can require K - 1 jobs. Identifying all components
+   in one batch needs exactly (r_1+1)(r_2+1) - 1 tests for binary scores with freely chosen jobs.
+7. For bounded integer scores, unions of threshold sets count the exact
+   classes for arbitrary menu catalogues. Their irreducible members also
+   determine the minimum number of score tests preserving those classes.
 
 * Model
 :PROPERTIES:
 :ID: org:01a27ae5-55bc-75d9-89b5-22b6f660165a
 :ADDED: [2026-12-15 Tue 11:09]
 :END:
-The capacity is B = (r_1, r_2), with K = r_1 + r_2. Everything below except
+The capacity is B = (r_1, r_2), with positive capacities and K = r_1 + r_2. Everything below except
 the two-resource statements also holds for one resource. A component is a
 table V on the box 0 ≤ i ≤ B, nondecreasing, with nonnegative integer scores.
 Skip is allowed, so V(0) = 0.
@@ -68,22 +71,26 @@ and let W agree except W(e_1) = 0. Offer unit jobs worth 1. The tables are
 separated by jobs filling B - e_1 exactly. With fewer jobs, the same best
 outside reward leaves more than e_1, where V = W.
 
-The size of a legal test is therefore the cost of the smallest permitted set
-between U and T.
+For this witness one can pay just the size of the smallest permitted set
+between U and T. The global minimum also optimizes over witnesses.
 
 | Legality rule                           | Families needed              | Status                         |
 |-----------------------------------------+------------------------------+--------------------------------|
 | any subcollection                       | at most K - 1                | sharp                          |
 | unions of disjoint groups of size q     | at most q(K - 1)             | sharp                          |
-| prerequisites, each job needs at most q | at most q(K - 1)             | q counts the job itself        |
+| prerequisites, closure size at most q   | at most q(K - 1)             | q counts the job itself        |
 | every selected family must be served    | at most K - 1                | no deletion needed             |
 | prefixes of a fixed list                | position of last used family | no bound from B and V, W alone |
 
-For sharpness of the group bound, put one unit job worth 1 and q-1 jobs of
-load B worth 1 in each group, using the pair above. When every selected family
+For sharpness of both closure bounds, put one unit job worth 1 and q-1 jobs of
+load B worth 1 in each group, using the pair above. For prerequisites require all the
+fillers of a group whenever its unit job is selected. Fillers alone earn
+at most 1 and never separate. When every selected family
 must be served and every option has nonzero load, the V optimum uses all of T,
 so U = T. A mandatory family with a zero-load option is an optional family
-plus a constant, after subtracting that option's reward.
+plus a constant, after subtracting the best zero-load reward
+and discarding nonpositive alternatives. A mandatory family of this kind
+that cannot be omitted from the test still counts towards its size.
 
 If the component itself is mandatory, i may be 0 and the bound becomes K.
 This is attained: compare a component of constant value 0 with one that must
@@ -103,7 +110,7 @@ D ⊆ U,
 : reward(D) > W(i + l(D)) - V(i).
 
 For each load it suffices to consider the highest-reward jobs of that load, and
-for D the lowest-reward jobs among those chosen.
+for D the lowest-reward jobs within each chosen load at fixed multiplicities.
 
 Proof. By Theorem 1 take T = U, with the optimum for V using all of U. Raise the
 component budget to B - l(U) by monotonicity. The best W reading is the maximum
@@ -138,14 +145,17 @@ capacity over V at i. Otherwise it is masked. The case D = ∅ says V(i) > W(i).
 and component scores 0 and 1, even when every job changes the outside table
 and every step raises the reading.
 
-Proof. Take V = (0,0,1) and W = (0,1,1). List jobs of load 2 worth 1, ..., N,
-then a job of load 1 worth N+1. After j ≤ N jobs, j ≥ 1, both readings are j.
-At the end they are N+1 and N+2. The last job alone separates them. ∎
+Proof. Take V = (0,0,1) and W = (0,1,1). List jobs of load 2 worth 2, ..., N+1,
+then a job of load 1 worth N+2. After j ≤ N jobs both readings are j+1,
+including the empty prefix. At the end they are N+2 and N+3. The last job
+alone separates them. ∎
 
-Thus the first useful job can be delayed without any visible sign. A bound must
-charge the catalogue. With M distinct single-option job types and unlimited
-repeats, at most MK list entries change g, since copies beyond K of one type
-are never used. The example shows that growth linear in M is necessary.
+With M distinct single-option job types and unlimited repeats, at most MK
+entries change g, since copies beyond K of one type are never used. This
+is sharp. At one-resource capacity K, list K unit jobs at each reward
+1,...,M in increasing order. Each copy raises g(K) by one, replacing an
+empty slot or a job of the preceding reward. This counts changes, with
+no restriction on the number of unchanged prefixes.
 
 *Theorem 4.* Let B = (1,1) and consider three components, each with routes worth
 h: route e_1 only, route e_2 only, or either route. If every outside reward is at
@@ -166,15 +176,26 @@ Free selection separates these components with single jobs worth h. The loss is
 caused by the order alone. It is not a matter of test length.
 
 *Theorem 5.* Let s = min(r_1, r_2), and let components have scores 0 and 1. The
-least number of fixed lists whose prefixes identify every component is at least
-floor((s+1)/2) + 1 and at most s + 1. One list suffices for one resource.
+least number of fixed lists whose prefixes identify every component is
+floor((s+1)/2) + 1 when the lists may be designed with arbitrary positive
+integer rewards. One list suffices for one resource.
 
-Proof. Upper bound: unit jobs worth 2, when they fit together with total load l,
-read V(B - l) plus a constant. Order k jobs on the smaller resource followed by
-all jobs on the larger one, for k = 0..s. The prefixes reach every cell. With
-one resource a single chain does so.
+Proof. Upper bound. Write B = (s,r), s ≤ r. A prefix with a unique
+outside-optimal load l reads g(B) + V(B−l). Any suboptimal selection loses
+at least one unit, which the binary component can at most recover.
 
-Lower bound: for a nonzero cell a, let A_a be the component worth 1 on the
+Cover the column of loads (0,j) by successive unit jobs on resource two.
+For each i = 1,...,floor(s/2) pair column i with x = s+1−i. Start one list
+with jobs (x,j) worth j+1 for j = 0,...,r. Since 2x > s, only one fits,
+and each prefix selects the latest. Append (i,0) worth r+2, then r unit
+jobs on resource two worth 1 each. The new job excludes every earlier
+x-job since i+x > s. It beats each even if both sides can add all units.
+Thus successive optimal loads are (i,0),...,(i,r). For odd s cover the
+remaining middle column by its horizontal job followed by vertical units.
+This gives the stated number of lists. In one dimension use successive
+unit jobs.
+
+Lower bound: for a nonzero cellLower bound: for a nonzero cell a, let A_a be the component worth 1 on the
 nonzero cells not strictly below a. Compare it with A_a minus a. Writing
 a = B - l, separation requires g(l) = g(B), and g(m) < g(l) for every other
 l-incomparable load m. Let l and m be incomparable with l + m ≤ B. Suppose T
@@ -187,7 +208,7 @@ families lie in T, so g(m) ≥ g(l), a contradiction. Hence one list cannot
 serve both. The loads (t, M-t), 0 ≤ t ≤ M, with M = floor((s+1)/2), are
 incomparable with pairwise sums at most B. Each needs its own list. ∎
 
-For s = 1 the two bounds agree: two lists are needed and suffice.
+For s = 1 this recovers the two-list obstruction.
 
 * One test and a family of tests
 :PROPERTIES:
@@ -210,6 +231,73 @@ each minimal cell. Their number is C(r_1+r_2+2, r_1+1) - 1. An adaptive observer
 may use fewer tests, but at least the binary logarithm of that number, because
 each reading has two possible values on 0/1 components.
 
+* Fixed catalogues with bounded integer scores
+:PROPERTIES:
+:ID: org:01a27afd-162f-77d0-99be-017e5b0a9a53
+:ADDED: [2026-12-15 Tue 11:35]
+:END:
+Let component scores range over 0..H, H ≥ 1. Take any finite collection
+of permitted tests T with free skips, including menus with alternatives.
+A test returns a single full-capacity score. We seek the smallest subfamily
+preserving every distinction available from the original tests.
+
+*Theorem 7.* On pairs (x,a) with nonzero cell x and 1 ≤ a ≤ H, order x
+increasingly and a decreasingly. Define
+
+: D_V = {(x,a) : a > V(x)}
+: Z(T,j) = {(x,a) : a ≥ j + g_T(B) − g_T(B−x)},   1 ≤ j ≤ H.
+
+The number of distinguishable classes is the number of distinct unions
+of the Z sets, including the empty union. Call a nonempty distinct Z
+irreducible if it is not a union of strictly smaller Z sets under inclusion.
+Shift a set by increasing every score coordinate by one and dropping
+points past H. The minimum number of tests is the number of irreducibles
+that are not positive iterated shifts of another irreducible.
+
+Proof. The D_V range over all downsets, since at each x the omitted scores
+are an initial interval ending at V(x), and these endpoints are monotone.
+Each Z is a downset too. By the maximum formula,
+
+: R_T(V) < g_T(B) + j    iff    Z(T,j) ⊆ D_V.
+
+Thus the union of all Z contained in D_V determines the answers, and the
+answers determine this union. Every union occurs by taking it as D_V.
+
+All irreducibles must occur among the thresholds of retained tests.
+Otherwise compare the downset equal to a missing irreducible with the
+union of all proper Z subsets of it. The retained thresholds agree while
+that irreducible distinguishes the pair. Conversely all Z are unions of
+irreducibles by finite descent, so retaining all irreducibles suffices.
+
+The thresholds of each test are successive shifts starting at j = 1.
+One test can contain at most one of the counted irreducibles. Choose one
+realizing test per counted irreducible. Every other irreducible is reached
+from one of these by shifts, because reversing a nonempty shift strictly
+decreases the minimum score coordinate. The realizing test includes all
+these nonempty shifts. ∎
+
+*Menu reduction.* With free deletion each counted irreducible has a
+realizing test of size at most K−1. For each (x,a) in Z(T,j) take the
+families U used by an optimum at B−x. Then |U| ≤ K−1. Set
+
+: j' = j + g_T(B) − g_U(B).
+
+Here 1 ≤ j' ≤ a since g_U(B−x) = g_T(B−x). The set Z(U,j') contains the
+point and lies in Z(T,j) by g_U ≤ g_T. Their union recovers Z(T,j), so
+irreducibility forces one equality. Keeping the menus of one short test
+per counted irreducible preserves all distinctions. This gives a finite
+bound of (K−1)(H+1)^N menus since each downset has at most H+1 choices
+per cell. It need not minimize the number of distinct menus shared by tests.
+
+*Binary single-option case.* Under free deletion let P consist of nonzero
+residual cells B−l(U) for packable U. Selecting U alone reads its reward
+plus V(B−l(U)), since all rewards are positive integers. Every reading
+is a maximum over such selections, with V(0) known. Thus classes are
+exactly upsets on P, all realizable by upward closure. Each nonzero residual
+cell supplies a distinct principal downset and all generators are principal
+or empty. Hence exactly |P| tests suffice and are necessary. This recovers
+Theorem 6 for a full unit catalogue.
+
 * Handoff to C1647
 :PROPERTIES:
 :ID: org:01a27ae5-55bc-75d9-89b5-22b158f2d37a
@@ -224,7 +312,7 @@ each reading has two possible values on 0/1 components.
   the order.
 - Realizable examples: the three components of Theorem 4 and the cell pairs A_a.
 - Fixed rewards can shrink the required table. Theorem 2 decides which pairs
-  merge. It does not itself give the number of classes.
+  merge. Theorem 7 counts the classes for bounded scores.
 
 * Relation to C980
 :PROPERTIES:
@@ -234,7 +322,7 @@ each reading has two possible values on 0/1 components.
 The inference in Theorem 1 is the restriction step there: keep one witness and
 delete options that help only the other side. C980 can always restrict. Here
 the permitted catalogues need not allow it. Theorems 4 and 5 show that the loss
-can be one of information. Prior work on Theorems 2 to 6 has not been searched.
+can be one of information. Prior work on Theorems 2 to 7 has not been searched.
 
 * Finite control
 :PROPERTIES:
@@ -246,7 +334,7 @@ can be one of information. Prior work on Theorems 2 to 6 has not been searched.
 The script compares Theorem 2 with brute-force readings over all subcatalogues,
 replays Proposition 3, checks that no listed test serves two cell pairs, and
 searches short lists for Theorem 4. Its domains are in the output and source.
-Theorem 5 and the group, prerequisite and mandatory rows are proved by hand
+Theorems 5 and 7 and the group, prerequisite and mandatory rows are proved by hand
 only. Plain Python is used because the check enumerates ordered and restricted
 catalogues on tiny boxes. The card excluded new software, and this is a control
 only. There is no independent second implementation.
@@ -262,9 +350,10 @@ only. There is no independent second implementation.
   budgets can require conflicting orders.
 - *Settled:* the threshold in Theorem 4 is the component's score unit. A small
   earlier reward does not obscure the later test.
-- *Open:* the exact number of lists in Theorem 5 from s = 2, where the bounds
-  are 2 and 3.
-- *Open:* whether the factor K in MK is needed together with M.
-- *Open:* a catalogue reduction for menus with several options and fixed
-  rewards. The proof for single-option jobs does not extend.
-- *Open:* a count of classes under fixed rewards. Owner C1647, if needed there.
+- *Settled in review:* pairing columns with incompatible first loads
+  attains the lower bound for every s. Increasing blocks of unit rewards
+  attain MK changes. The delay control now checks the empty prefix too.
+- *Settled in review:* Theorem 7 counts classes and minimum score tests
+  even with menus, and bounds the size of a sufficient subcatalogue.
+- *Open:* minimizing distinct menus when several tests share them. The
+  proof minimizes tests only. No literature comparison for the new results.
