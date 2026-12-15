@@ -1,0 +1,86 @@
+#+title: C1639 · Disposition of the integrated conditional argument
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27a25-a2fb-762f-9ade-2c8cebb9da20
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+[[file:integrated.org][Astra's independent cold report]] at =d92bd4ebb83b=
+recommended acceptance after minor exposition revisions.
+Original SHA-256 before Org stamps
+=7c76797b3782cf54de626ad2b92c34c9996cb83095cf21f7378da22095fde05c=.
+Read the following corrections with the
+[[file:../C1555/2026-12-15-reduced-transfer.org][reduced implication]] and the
+[[file:../C1554/2026-12-14-direct-reduction.org][seed proof map]]. They supersede the indicated instructions
+in those private notes. They do not modify any manuscript.
+
+The review retains matching and spherical separation at the fixed
+places, lower vanishing on the noncompact product, the local
+correspondence, theta and trace identities, integral geometric
+comparisons and the descent of the frames to the required residue
+field. The argument uses the stipulated arithmetic and numerical
+inputs. This review certifies neither the imported theorems nor
+the numerical calculations. Its scope ends before the new field
+and counting arguments of C1639.
+
+* The primes in order
+:PROPERTIES:
+:ID: org:01a27a25-a2fb-762f-9ade-2c8b888e29e1
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+1. Fix the curve, field and coefficient. At 176c2, for a rational
+   class alone, the old auxiliary prime 13 suffices. For both CM
+   signs choose two fresh large rational primes as in
+   [[file:../C1555/both-signs.org][the simultaneous prescription]], even on that curve.
+   In the one-sign case only the positive choice is needed for
+   rational descent. Prescribe both places over each prime.
+2. Use [[file:../C1555/descent-disposition.org][the hyperbolic comparisons]] at the two fixed transfers.
+   The first uses a completely split concentration test for
+   the even system. For the second use the separate positive
+   trace argument after the supercuspidal type is present.
+   Keep [[file:../C1554/fixed-theta-transfer.org][the Jacquet calculation]] on the actual projected pair.
+   Fix one integral period test with cost \(a'\) and the
+   support for [[file:../C1554/uniform-traces.org][the trace algebra]] with
+   [[file:../C1554/allen-adjoint.org][Allen's polarized adjoint bound]] \(h_0\).
+3. Choose \(m>a'+h_0+c\) and use the sign appropriate to the
+   primitive class. The *raising* prime \(p\) splits on the real
+   side and is inert upstairs. Here use the squared endpoint
+   roots from [[file:../C1555/endpoint.org][the corrected diagonal]] and the odd avoidance
+   test. The order of \(p^2\) by itself would not prove support.
+   Use the actual residue field for the marked vertex, with its
+   two outside roots. Only \(L\ge m\) is needed at the chosen
+   precision.
+4. For concentration on the raised spaces use *separate*
+   completely split primes \(P\equiv1\bmod\ell\) outside the
+   level and fixed exclusions. The primes may depend on rank
+   and level. At both real-field places take the even element
+   with elliptic diagonal \((a,a^{-1})\), \(a\) primitive, or
+   the odd wild element with six distinct nonzero exponents
+   and the singleton zero. See [[file:../C1554/pel-shift.org][the two-factor test]]. At 89
+   the latter uses \(1+2(\zeta-\zeta^{-1})\) in
+   [[file:../C1554/transfer-89.org][the separate wild coordinate]]. The odd square at the
+   raising prime can have repetitions. It is not this test.
+5. The moving even comparison, odd invariance and geometric
+   vertex calculation feed the same [[file:../C1554/direct-coordinate.org][single coordinate]].
+   The resulting exponent after the fixed local clearing is
+   at least \(m-a'-h_0-c>0\). Apply reciprocity once.
+
+* Values versus orders
+:PROPERTIES:
+:ID: org:01a27a25-a2fb-762f-9ade-2c8a4916c66b
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+For each example the class first forces a base-changed zero.
+The nonzero companion enclosures in [[file:../C1554/analytic-inputs.org][the seed inputs]] and
+[[file:../C1555/values/report.org][the second fibre inputs]] then force the rational central value
+to vanish under those hypotheses. To infer order exactly two
+one additionally uses the even functional equations and the
+nonzero ordinary second derivatives. For the second fibre see
+[[file:../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::88][sym5-fano-second-fibre, H3 and the displayed interval]],
+with \(L''(3)>19.9297\), and [[file:../C1555/local-transfer.org][the local inputs]]. This step
+uses no inference from the height ratio. There is still no
+second-fibre upper bound on Selmer rank.

@@ -1,0 +1,292 @@
+#+title: C1639 · Independent referee report on the conditional symmetric fifth implication
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257fb96e1c55
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+I read the mathematical argument in C1555/2026-12-15-reduced-transfer.org
+and C1554/2026-12-14-direct-reduction.org at d92bd4ebb83b, with the
+hyperbolic descent, endpoint and two-sign replacements and supporting
+proof notes. I assessed the implication with the specified theorem,
+model, comparison and numerical inputs granted. This report does not
+certify the imported literature, the geometric formulas from the
+sources, the numerical certificates, or the wording of any paper.
+
+The result is a conditional implication from a nonzero central value
+over a specified biquadratic CM field F to vanishing of the
+rational-coefficient finite Selmer space over F. Its strength comes
+from constructing a definite period once per elliptic curve, then
+testing the obstruction from an arbitrary nonzero class against one
+raised graph at sufficiently great depth. A sign choice handles classes
+that do not descend to the real field. The main economy in the even
+argument is to reconstruct the Galois systems only on summands that
+can see the singular class. The odd argument uses a coherent smaller
+space and Hodge parity in place of a multiplicity assertion.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257e3534219c
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+The fixed applications to 176c2 and sym5-fano-second-fibre have a
+stronger conclusion than the family application. Given the analytic
+inputs including the three companion exclusions in each case, they
+give rational analytic order exactly two. This does not bound the
+second fibre's Selmer dimension above. For sym5-fano-family one
+gets product vanishing outside the stated finite exceptional set,
+subject to the imports at each fibre. On the all-positive set some
+factor has even order at least two. The result allows the zero to be
+entirely on a companion. An even functional equation for the rational
+factor and a rational Selmer class do not locate the zero by this
+argument. For instance the order tuple (0,2,0,0) passes the product
+and sign inferences. This is a logical test, with no claim to realize
+the tuple arithmetically.
+
+The replacement of global packet arguments on moving systems is a
+substantial simplification if all the stated inputs apply. It leaves
+nontrivial trace transfer, local packet and integral geometric inputs.
+I have no basis here to remove that qualification or infer an
+unconditional result at a fixed coefficient prime.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257d26d1ec3f
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+** Fixed data and local tests
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257c9cb0e335
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+The residual special linear subgroup survives restriction to abelian
+extensions. Irreducibility of the restricted fifth symmetric power
+therefore excludes a quadratic self-twist at each cyclic step of
+base change, by the intertwiner on restriction. This is the right
+replacement for relying on one fixed Steinberg place in the family.
+
+The two archimedean arguments must stay distinct. In
+C1554/hyperbolic-descent.org the first finite separation uses a
+nonzero principal twisted trace, exclusion of proper isobaric lists
+by rigidity, and a discrete spectral identity. This gives existence
+even with cancellations among real traces. Cuspidality follows by
+the nonunit determinant of a twisted GL block in any proper residual
+support. At a generic completely split test prime both real-field
+factors meet the coroot condition. Ordinary cohomology vanishing below
+18 then excludes any factor whose minimal cohomological degree is
+below nine, using the cuspidal injection. No compactness of this
+hyperbolic quotient was used. The argument requires the stated
+noncompact version of concentration and the asserted matching and
+separation with the chosen finite tests. The second descent has
+smallest cross gap two. Here equal signs and nonnegative finite
+projector traces make the simultaneous prescription legitimate.
+The split supercuspidal test excludes proper sums and strings before
+using local tempered transfer at the inert places.
+
+C1554/direct-period.org uses a surjection from actual functions onto
+the finite local tensor. Exact averaging permits a preimage of the
+prescribed type. Evaluation of the resulting sum and isolation of one
+rational Schwartz argument make the product nonzero. One needs
+cuspidality for that sum only. The final projection and freezing away
+data explain why the Jacquet calculation in fixed-theta-transfer.org
+applies to the pair giving the period. Agreement also at good inert
+places is essential for the odd pole. The four-place variant amounts
+to a finite product of these tests before the period is fixed.
+
+** Raising and the odd invariance argument
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257b825cac8e
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+For the new diagonal the six unsquared weights are d^i, i from zero
+through five, up to the chosen common sign. The squared roots at
+the two ends are 1 and p^2. They are distinct throughout the three
+rows, including order eleven at 89. Inverting the normalized roots
+permutes them. There is just one vanishing reciprocal-pair difference
+modulo the coefficient prime and its derivative is a unit. The
+primitive diagonal used for split concentration is a separate test.
+In particular at 89 one must use the distinct wild coordinate for
+concentration even though the avoiding square for raising has repeats.
+Only avoidance and simplicity at the singleton are needed there.
+
+In C1555/both-signs.org the sign character is on the real-field
+Galois group. On passage to its CM subgroup both selections give
+the original module and the original class in the selected eigenspace.
+The primitive reduction survives because the local finite condition
+is saturated and there are no residual invariants. In the wild
+normalizer argument the image of wild inertia is already inside the
+kernel of the residual cocycle on the elliptic kernel. A Sylow
+subgroup containing it has seven distinct lines in each odd factor.
+The kernel of the two permutation actions on its normalizer is
+diagonal, so the normalizer cannot surject onto a nontrivial
+coefficient-primary group. This proves the needed unit translation.
+The unsquared twisted action on the selected line is +1, explaining
+the factor two in the square calculation. Both conjugate odd kernels
+are necessary. No independence from a preselected odd system has
+been presumed.
+
+I checked the odd separation using the pole route of
+C1554/odd-by-parity.org. Conservation and the determinant product
+formula compare two occurrences with the same full finite part,
+using a common splitting and additive character. This prevents
+mixing the middle slot with the other Hodge types. The scalar of
+order seven on the six-block separates the two summands on
+semisimplification. The representation-ring division argument gives
+weight containment even with unknown multiplicities. The fixed lift
+forces a trivial factor and hence only zero weights. Testing the
+annihilator on translates with simple root one kills possible
+extensions as well. This last step needs the polynomial identity.
+Torsion-freeness then gives invariance of the original integral lift
+on the generic side without rational projector denominators.
+
+** Even detection, denominator and reciprocity
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-257ac84239b3
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+The split correspondence argument counts the geometric lengths
+P^i and 1 of the two ordinary branches. The exponent difference in
+the polynomial is i, exactly what their cancellation requires.
+This relies on the finite horizontal closure and the asserted
+PEL and specialization identifications. The arithmetic edge over
+the strict trait survives contraction because the second filtration
+step there vanishes. Pullback precedes the separate even projection.
+The marked-vertex calculation only bounds the joint image of three
+functionals. The two columns with unit upper minor suffice for that
+purpose. The translated divisibility test is on actual abstract
+operators, including the eventual representative of the annihilator.
+
+The old diagonal would have admitted the standard two-dimensional
+module as a false positive. The endpoint repair is effective. In the
+component argument the normalizer action factors through a subgroup
+of the six-letter symmetric group. A cyclic quotient of order
+(ell-1)/2 would require an element of at least that order, impossible
+in this range. Passage from a primitive diagonal to the prescribed
+one is injective on the six weights. The two-unipotent argument
+therefore sees the extreme on a connected constituent. The
+six-weight and ratio arguments recover the full dimension and
+remove a multiplicity action. The trace comparison requires a
+common dense set with simple characteristic-zero spectra. Its
+construction separately at each fixed level suffices. Hensel
+projection followed by two-sided matrix translates acts integrally.
+Missing the residual p^2 root excludes fixed inertia classes on
+the discarded part, without semisimplicity there.
+
+The weight restriction to the arrow 1 to p^2 requires the exact
+outside roots over the actual residue field. The order bound on
+p^2 alone only excludes nontrivial finite inertia orbits. With the
+given frame and support calculations the one entry x suffices.
+Killing x before taking tangent limits and keeping the other place
+above p unramified are essential to the fixed-support finiteness
+argument. The polarized adjoint vanishing in C1554/allen-adjoint.org
+applies to the limiting characteristic-zero extension under its
+hypotheses. The trace variation stays nonzero mod the uniformizer,
+so a rational coboundary cannot explain it. The determinant trick
+then has a fixed cost h_0 independent of the raised level.
+
+For C=U/xU the intersection C[Z] with ZC vanishes because a lift
+with Z^2 v in xU has Z^3 v=0 and hence Zv=0 on the torsion-free
+lattice. This uses reducedness before quotienting. From a relation
+at precision m the operator with period valuation k+L-m+h_0
+therefore annihilates the singular class. The vertex bound gives
+k at least m-a'-h_0. A cyclic coordinate preserves this exponent
+and defines one global map. At coefficient places the open
+complement gives the de Rham extension prior to pushout. Purity
+and the stipulated integral comparison, followed by additive
+characters over the prime ring, justify orthogonality. At the
+chosen inert place the two free lines pair with remaining exponent
+at least m-a'-h_0-c. All other terms vanish, giving the desired
+contradiction for the specified strict inequality.
+
+** Family and fixed examples
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-2579518d9d94
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+The progression 607 modulo 660 supplies both nonsquares and the
+imaginary-field condition. The three primitive forms stay units,
+including when the second coordinate reduces to zero. The four
+punctures in C1555/cofinite.org give positive genus bounds above
+one on both the line and affine covers. Connectedness uses geometric
+nonvanishing and deck separation before Faltings. This fixes a
+single sufficiently large coefficient with a finite ineffective
+exceptional set. Removing that set costs no positive lower density.
+The sign argument counts distinct divisors. Prescribing valuation
+two changes the ratio at both ends of one edge relative to the
+multiplicity baseline, preserving the total. Thus the all-positive
+consequence is compatible with the sign construction given its
+local and sieve inputs. The companion bounds for both fixed curves
+play a logically separate role from the detector and the positive
+second derivative.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-25786814ec4f
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+The argument is readable as a collection of proof notes but requires
+the reader to resolve several substitutions across versions.
+A theorem statement followed by the order of auxiliary choices,
+then the three independent comparisons and finally the common
+reciprocity calculation would make the conditional boundary much
+easier to verify.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-25771c2090fb
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+I found no blocking internal implication gap on the stated imports.
+The chief risk for a stronger claim is treating the imports as
+discharged. In particular the first descent needs finite matching
+at exceptional places, separation with the prescribed good places
+retained, and ordinary lower vanishing on a noncompact product.
+The raised argument needs integral comparison and the actual
+residue-field descent of the frames. Those hypotheses should remain
+explicit in any theorem derived from this proof.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-2576ce475800
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+1. In C1555/2026-12-15-reduced-transfer.org, assembly item 3,
+   distinguish the completely split concentration prime P from
+   the inert raising prime p. At P use the primitive determinant-one
+   diagonal or the separate wild element. At p use the endpoint
+   square and avoidance. The sentence currently runs these together.
+2. State explicitly that the small fixed prime 13 may serve the
+   seed with a rational class. For the simultaneous two-sign
+   construction choose fresh large primes before fixing the odd
+   system, including for the seed if that stronger result is wanted.
+3. Link the second fibre's positive second derivative and even sign
+   alongside its three companion bounds, as in C1555/values/report.org.
+   State the central value and order conclusions separately.
+4. When consolidating the notes, replace the old global classification
+   and denominator references at point of use. The weaker inequalities
+   L at least m and the cost for one fixed period vector suffice.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a25-a2ea-7725-8de5-2575cab44c38
+:ADDED: [2026-12-15 Tue 07:40]
+:END:
+
+Accept the conditional mathematical argument after minor exposition
+revisions. The endpoint and sign modifications address genuine
+obstructions and the denominator and coordinate calculations preserve
+the needed integral bound. This recommendation concerns the private
+proof with its stated inputs. An unconditional theorem, a claim of
+rational family vanishing from this one field, or a release decision
+would require evidence beyond this review.
