@@ -1,0 +1,127 @@
+#+title: C1640 · Exact period spans at arbitrarily deep powers of three
+#+date: 2026-12-15
+
+* Calibration and decision
+:PROPERTIES:
+:ID: org:01a27a6d-c152-73e7-816a-4435689b8366
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+[[file:test1640.org][Sol's local calculation]] gives a genuine calibration on
+176c2 after a base twist by \(+11\). In that case the odd
+test at 3 is the known −33 value. Use its existing enclosure
+in [[file:../C1554/replay.org][C1554]]. The base sign is negative, so the zero
+base-period assumption holds. No Fricke projection is
+needed. For the original 176c2 use the negative *real*
+cohomology sign to kill the base period independently of
+the central value. Its −3 test is [[file:zeros.org][unresolved]].
+A unit in the span of the two coarse period sums of a
+given test does not certify a unit in a prescribed integral
+cohomology lattice. In particular there is no inference
+from the calibration to the original −3 value.
+
+* Prime-power extension
+:PROPERTIES:
+:ID: org:01a27a6d-c152-73e7-816a-44344eea7bd8
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+Use the same global data and the negative real sign, fixed
+away from 3. Fix an embedding of the algebraic numbers
+into a dyadic closure and write O for the algebraic numbers
+integral there, acting on the complex period span. For
+\(1\le j\le J\) retain determinant-ratio labels modulo
+\(3^j\). On any level defining those labels use the entire
+sum over each label with its covering multiplicity.
+For a primitive odd Dirichlet character \(\chi\) of
+conductor \(3^k\) set
+\[
+      B_\chi=\tfrac12 P(u(I_3/3^k),\chi)
+\]
+at full intersection level. Then the O-module generated
+by **all** label sums at depths through J, all spherical
+translates at 3 and compatible finite covers, is precisely
+\[
+              \sum_{1\le k\le J}
+              \sum_{\substack{\chi\ {\rm odd,\ primitive}\\
+                            {\rm cond}(\chi)=3^k}} O B_\chi .
+\]
+The data at infinity must have the stated sign. This is
+a sum of modules of complex values. No independence or
+algebraic proportionality between the displayed generators
+is necessary.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27a6d-c152-73e7-816a-44334b0e1565
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+At any translate the real reflection sends the mass
+at t to the negative of the mass at \(-t\). Indeed the
+real block orientation is unchanged and the class changes
+sign. Since
+\((\mathbf Z/3^j)^\times=\{\pm1\}\times U_j\) with
+\(|U_j|=3^{j-1}\), the odd Fourier sums divided by two
+are precisely the ordinary Fourier transform of the
+masses on \(U_j\). Its inverse is integral at two.
+Thus on any fixed level their O-spans coincide, including
+imprimitive odd characters. Each minimal \(B_\chi\) belongs
+to the asserted left side.
+
+For the opposite inclusion repeat the right compact
+average of [[file:test1640.org][the conductor-one computation]] with the
+primitive local character of conductor \(3^k\), using
+\(q=3\). The average vanishes unless
+\(A=q^k Bh\) is integral by translation on the additive
+classes modulo \(q^k\). It also vanishes if A is singular
+modulo q. Indeed put A in Smith form using compact
+matrices, then scale a row divisible by q by a unit
+congruent to one modulo \(q^{k-1}\) on which the
+character is nontrivial. At \(k=1\) take any nonsquare
+unit. This preserves A modulo \(q^k\) and changes the
+character. For A invertible the average is the fixed
+matrix Gauss integral at identity times
+\(\chi(\det A)^{-1}\). This integral is nonzero by
+finite Fourier inversion on the additive matrix ring
+modulo \(q^k\). The transform of the determinant character
+extended by zero is supported on invertible matrices
+and all its values there are proportional by units.
+
+Consequently the only contributing coset is
+\(h_0K=q^{-k}B^{-1}K\) and the translate with diagonal
+denominator exponents \(\lambda_i\) must have
+\(\min\lambda_i\ge k\). The full level then already
+supports the character. In the ratio to the minimal
+translate the common matrix Gauss integral cancels.
+The stabilizer index ratio is, up to powers of q,
+\(N_{\lambda-(k,k,k)}\) by the kernel and image count
+of test1640.org. The remaining spherical value is
+\(w(h_0)\). Thus the ratio is dyadically integral by
+[[file:../C1639/orbits.org][weighted Cartan integrality]]. Any further covering
+index is an ordinary integer, including passage to a
+level supporting finer labels. These are multiplicative
+identities before division by any global period and
+remain valid for zero global factors. Fourier inversion
+now proves equality.
+
+* What can be tested independently
+:PROPERTIES:
+:ID: org:01a27a6d-c152-73e7-816a-4432aeebafad
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+There is an exact way to separate the quadratic entry
+from the others without choosing ratios of periods.
+On the formal label module keep the principal-unit
+translation operators and average over \(U_j\) with
+denominator \(3^{j-1}\). The resulting integral projector
+selects precisely the conductor-three odd character
+on the negative part. Its entries at any translate are
+multiples of \(B_{\chi_{-3}}\) by the proof. Conversely
+that generator occurs at depth one. Thus deeper tests
+do not force a nonzero quadratic projection just because
+they have some nonzero odd Fourier values. This projection
+takes place *before* evaluation. The evaluated complex
+span need not carry a well-defined action of label
+translations.

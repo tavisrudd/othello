@@ -1,0 +1,81 @@
+#+title: C1640 — The multiplicity obstruction for a fixed imaginary character
+
+Write v(χ) for the central order of Πχ, v(L) for the order
+over L. Work with the Artin products and the comparison
+hypotheses of C1639. On the hypothetical branch v(1)=0 take
+any finite compositum F of the tame fields in ideal.org for
+one large odd b, so B=Gal(F/Q) has odd order and v(θ)=0 for
+every character θ of B. Take K imaginary quadratic with
+character κ.
+
+* A sharper obstruction than the trace test
+:PROPERTIES:
+:ID: org:01a27a6d-c146-7311-9b0e-89a0ce267e13
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+In G=Gal(KF/Q)=C₂×B every subgroup is the product of its two
+primary parts (or project to each by raising to suitable powers).
+Thus every CM intermediate field is KE with E⊂F. In its
+permutation module 1 and κ both occur once. More generally
+Ind_H^G ψ for H fixing a CM intermediate field is invariant
+under tensoring by κ, since κ restricts trivially to H. This
+persists for virtual sums and all θ translates. The span of CM
+permutation characters and known zero-order nontrivial even
+characters is annihilated by the functional m₁−m_κ. It cannot
+contain 1. In particular an induced character containing 1
+also contains κ. Complex conjugation of coefficients only
+interchanges θ and θ⁻¹ and fixes both 1 and κ. Even the full
+cyclotomic Galois action preserves the two separate orbits.
+
+On the hypothetical branch one has exactly
+
+  v(KE)=v(κ)+∑_{1≠θ∈Gal(E/Q)^∧}v(κθ).
+
+A formal assignment making every nonquadratic twist nonzero,
+v(1)=0 and v(κ)=2 for sign + or 1 for sign −, respects Artin
+identities, duality, root parity and every positive-order CM
+test in this tower. For positive sign the assignment v(1)=2,
+v(κ)=0 gives identical CM data. This includes exact orders,
+even if all nontrivial even and odd products are independently
+known nonzero. A bounded order throughout this tower need not
+distinguish the two. Nonzero rational classes restrict to B-
+invariants, so projecting away θ=1 also discards those classes.
+
+* What would distinguish the rational order
+:PROPERTIES:
+:ID: org:01a27a6d-c146-7311-9b0e-899ff58afd21
+:ADDED: [2026-12-15 Tue 08:59]
+:END:
+
+For distinct imaginary quadratics K₁,K₂ take their real product
+character δ=κ₁κ₂. Let F be as above, chosen to preserve the
+trivial seed if it is nonzero. Exact factorization gives
+
+  v(FK₁)+v(FK₂)−v(FK₁K₂)
+       = v(F)−∑_{θ∈B^∧}v(δθ).
+
+Strict positivity for even one such triple forces v(1)>0.
+This criterion needs no separate nonzero odd value. It also
+works with F=Q. Quantitatively, take independent κ₁,…,κ_m
+unramified at the coefficient and of pairwise coprime negative
+fundamental discriminants prime to 2M, each with χ(−M)=+1.
+Such choices follow by CRT and primes in progressions if M has
+an odd prime of odd exponent. Every odd product is imaginary,
+unramified at the coefficient, and still has χ(−M)=+1.
+On v(1)=0 each of the 2^{m−1} odd products therefore costs at
+least two by one-companion, assuming all required comparisons.
+Consequently
+
+  v(FK₁⋯K_m) ≥ 2^m.
+
+The threshold is sharp for formal positive-order tests. Assign
+order two to the odd quadratics and zero to every other
+character of this compositum. Every CM subfield contains an
+imaginary quadratic since the 2-part is elementary abelian.
+All quadratic signs here are positive and all nonquadratic
+characters are paired with their inverses. The lower bound is
+independent of |B|, so increasing the tame degree dilutes the
+obstruction per degree. A rank upper bound strictly below
+2^m would suffice. I have no such upper bound or proof of the
+strict subadditivity test.
