@@ -1,0 +1,210 @@
+#+title: C1638 · When repair prices determine the target and the column directions
+#+date: 2026-12-15
+
+* A criterion for every target dimension
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33cc0ffbccf8
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+The operator compares public constructions. All codes, coefficients,
+block boundaries and prices are public and there is no adversary.
+We ask what a summary consisting solely of operational prices retains.
+Each row specifies an outer relation. The experiment need not run
+on one fixed installation. The ordinary local price, if included,
+does not change the negative example.
+
+Use [[file:probes.org][P1–P5]] and [[file:reductions.org][R2]]. Write \(F=\mathbb F_q\), \(L=\mathbb F_{q^k}\).
+The target \(T\le L\) has dimension \(2\le t<k\) over \(F\).
+Assume the protected columns and the local helpers \(J\) each span
+the target, that no nonzero local column belongs to \(T\), and that
+the whole column list spans \(L\). Let \(S\) be its set of nonzero
+projective directions over \(F\). The desired output is \((T,S)\)
+up to simultaneous multiplication by an element of \(L^\times\).
+Only that equivalence is allowed because the operators use fixed
+field coordinates for the outer coefficients.
+
+Put \(d=\gcd(k,t)\) and \(g=(q^d-1)/(q-1)\). Then the following
+are equivalent.
+1. On this entire class the table of operational prices determines
+   the desired output.
+2. The same holds if one also supplies all equation prices.
+3. Either \(d\le2\) or \(g\le t+1\).
+
+When 3 holds, price comparisons on outer duals of dimension \(t\)
+with at most \(1+\max(t+1,q+1)\) blocks suffice. For \(d=1\)
+or \(g\le t+1\), \(t+2\) blocks suffice. When 3 fails, two systems
+with the same \(T,J\) give identical answers at every length, every
+outer dual dimension and for both prices. Their column sets differ
+by the position of one omitted point.
+
+This is a universal criterion. Some individual systems in an excluded
+dimension can still be determined. In particular, a smaller actual
+scalar field preserving \(T\) can restore the positive argument.
+
+* Positive direction
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33cb0d605ce8
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+Let \(K_T=\{[s]:sT=T\}\). By the scalar field result O in
+[[file:audit-inverse.org][the audit]], or directly by closure under addition, the scalars together
+with zero form a subfield. Its degree divides \(d\), so
+\(|K_T|\le g\). The test R2 on the identity columns followed by
+their sum locates one plane or higher-dimensional space \(H\)
+with \(sH=T\) for some \([s]\in S\). Indeed such a space exists
+for every column. Align \(T\) with this \(H\). In the aligned
+coordinates, for any \(t\)-row base-field matrix of length \(m>t\)
+with every \(t\) columns independent and containing the identity,
+R2 tests whether \(S\) contains a \(K_H\)-translate of any specified
+pattern of size at most \(m\). Repeated multipliers fill unused positions.
+When \(m\ge |K_H|\), failure of a longer pattern is witnessed by
+choosing one failed position per multiplier in \(K_H\). Thus all
+patterns are determined, and the maximal successful ones are exactly
+the translates of the aligned set. The constructive orbit procedure
+in R2 takes at most \((q^k-1)/(q-1)\) further binary decisions.
+
+For \(g\le t+1\) take \(m=t+1\). The only outstanding positive
+case is \(d=2\) and \(q+1>t+1\). Use the \(q\) evaluation columns
+\((1,x,\ldots,x^{t-1})^\top\) and the last coordinate vector.
+Any \(t\) are independent by the polynomial root bound, also when
+the leading coefficient vanishes. Put the first \(t\) columns in
+identity form by row operations before specifying the outer relation.
+This gives \(m=q+1=g\).
+
+* Why MDS columns are forced
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33caec68dc4a
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+Use the residual cost \(c(s)\) of P1. In this section suppose it is
+\(t\) for every nonzero \(s\in L\). Let \(M_q(t)\) be the maximum
+length of a \(t\)-row matrix over \(F\) with every \(t\) columns
+independent, among lengths at least \(t+1\). Here this is the usual
+linear MDS condition.
+
+Suppose a finite optimum has no rank-one optimum. Write \(a\) for
+its local helper count and \(m\) for its external helper count.
+Let \(B_0:T\to L\) be its target label of rank \(h\ge1\). Write
+\(f_1,\ldots,f_m\in T^*\) for the individual external coefficient
+functionals, including separate helpers in a single block. Then
+\(a=0\) and every \(t\) of the \(f_i\) are independent. In particular
+\(m\le M_q(t)\), counting individual helpers, not blocks.
+
+For any \(v\) with \(B_0(v)\ne0\), keep the evaluated outer word.
+The definition of \(c(B_0(v))\) gives a local projection onto this
+direction using at most \(t\) local helpers with insufficient local
+part. Multiply the evaluated word by the corresponding scalar
+functional on \(T\). The external expressions use only positions
+with \(f_i(v)\ne0\). If \(a\ge t\) this already gives a rank-one
+optimum or better. For \(0<a<t\), the local span meets the target
+in dimension at most \(a-1\). Hence \(h\ge t-a+1\) by projection
+modulo that span. The joint external labels determine the target
+label, so \(m\ge h\). Choose any \(t-a\) of the external functionals.
+Their common kernel has dimension at least \(a\), strictly larger than
+\(\ker B_0\). Evaluating there off the latter kernel saves at least
+\(t-a\) external helpers. This again gives total cost at most \(a+m\).
+Thus \(a=0\). Now \(B_0\) is identity and \(m\ge t\). Any dependent
+\(t\)-tuple has a common nonzero kernel vector, giving the same
+contradiction. This proves the assertion, including \(m=t\).
+
+Two elementary length bounds suffice. Quotienting by \(t-2\) columns
+leaves distinct points on a projective line, so \(M_q(t)\le q+t-1\).
+If \(t\ge q\), even length \(t+2\) is impossible. Restrict to that
+length and take the two-row parity-check matrix. Any two check columns
+are independent, since no nonzero row combination of the original
+generator can vanish on \(t\) positions. This would give \(t+2\)
+distinct points on a projective line. Hence \(M_q(t)=t+1\) in this
+range. No conjectural general MDS length is used.
+
+* Two constructions with the same complete price table
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33c963b6bcf2
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+Suppose \(d\ge3\) and \(g>t+1\). Write \(E=\mathbb F_{q^d}\).
+Take \(T\) to be any \(t/d\)-space over \(E\) containing 1, and
+\(z\in L\setminus T\). The projective multipliers preserving \(T\)
+are exactly \(E^\times/F^\times\) by divisibility. In particular
+\(T\cap zE=0\). Use one representative of each projective direction
+outside \(T\cup zE\) as the common local helpers. In the first system
+include all remaining directions as protected columns except \([1]\).
+In the second omit \([z]\) instead. Both protected lists span \(T\).
+No simultaneous scalar carries one pair to the other, because a
+multiplier preserving \(T\) cannot move the omission outside \(T\).
+
+** Checking the local prices
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33c8505d092f
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+For \(s\notin T\), the space \(T+Fs\) meets \(zE\) in dimension
+at most one. In this space choose a hyperplane \(A\) different
+from \(T\) and missing \(s\), for instance the kernel of a functional
+nonzero at \(s\) and nonzero on \(T\). For \(s\in T\) nonzero,
+work in \(T+Fv\) for any \(v\notin T\), and choose a hyperplane
+missing \(s\). In either case the points of \(A\) off \(T\)
+are an affine \((t-1)\)-space with at most one point excluded by
+\(zE\). They still span \(A\), since \(q^{t-1}-1>q^{t-2}\)
+for \(t\ge3\). Hence \(c(s)\le t\). Fewer helpers are impossible
+since a span of \(t-1\) helpers covering a target hyperplane would
+lie inside \(T\). Thus \(c(s)=t\). Similarly all of \(T+Fs\) for
+\(s\notin T\) is spanned by its available local points off \(T\),
+an affine \(t\)-space less at most one point. This also proves that
+the full local span is \(L\). For every \(s\), including zero,
+the least local cost spanning \(T+Fs\) is \(t+1\).
+
+** Checking all contexts
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33c7af370c3f
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+Rank-one prices agree by P1 since the two complete direction sets
+differ by multiplication by \(z\) and their residual costs are constant.
+Suppose one system has a strictly smaller operational price in a
+context. It therefore has no rank-one optimum. By the preceding result
+an optimum uses no locals and at most \(M_q(t)\) external helpers.
+This is strictly less than \(g\). For \(t\ge q\) use \(t+1<g\).
+For \(t<q\) use \(q+t-1<q^2+q+1\le g\).
+
+Each used external direction forbids at most one of the \(g\)
+multipliers, namely a multiplier sending it to the other omission.
+Choose one avoiding all of them. Transport the entire repair by
+multiplying each label by this scalar and precomposing with its inverse
+on \(T\). The target label stays identity and the outer dual is
+\(L\)-linear. Absorb base-field rescalings into the coefficients.
+This contradicts the proposed difference. The local calculation and
+P5 give the same conclusion for equations, since both inner dual
+distances are three by projectivity and a line avoiding the omission.
+The nonzero word term in P5 agrees by scaling by \(z\), and the
+local price is \(t+1\) in both systems.
+
+For every \(q\), dimension three in degree six already gives failure.
+Over the binary field the group has seven elements and an optimum
+needing more than one label direction uses at most four helpers.
+In contrast, dimension two in degree four is always determined.
+Failures do not increase monotonically with dimension. For instance
+over the binary field at \(t=6,k=9\) the same group of order seven
+is covered by the seven external positions.
+
+* Complete equivalence on the constant-residual class
+:PROPERTIES:
+:ID: org:01a27a2c-5d7c-710e-a8de-33c64c521e43
+:ADDED: [2026-12-15 Tue 07:47]
+:END:
+Under the assumption \(c(s)=t\) throughout, two systems have identical
+operational prices if and only if both conditions hold.
+1. Their sets \(S\) are scalar translates.
+2. Their R2 decisions agree for every trial \(t\)-space and every
+   multiplier list of length \(M_q(t)\) with a fixed systematic
+   MDS matrix of that length.
+
+Necessity is P1 and R2. Conversely the first condition transports
+every rank-one optimum. For an optimum without a rank-one alternative
+write its at most \(M_q(t)\) external directions as a pattern, padded
+by repetition. Use the first target itself as the trial space. This
+pattern succeeds by the identity multiplier, so the second condition
+gives one scalar carrying the first target to the second and every
+used direction into its column set. Transport the solution as above.
+Apply in both directions. The two conditions need not select the same
+scalar. The examples show exactly why requiring a common one would
+be too strong.
