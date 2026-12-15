@@ -335,6 +335,11 @@ Its Shadow Sisters*
 
 ## Arithmetic geometry track — cubic threefolds and symmetric-fifth Griffiths groups
 
+**`odd-symmetric-nonvanishing`** — *Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions*
+- *Lane:* `cubic-threefolds`.
+- *Status:* standalone manuscript and PDF. Cold review and revisions completed in C1661.
+- *Owns:* one sequence of cyclic fields for all odd symmetric powers of a fixed finite family of non-CM elliptic curves over ℚ. Each initially nonvanishing twist admits a tail preserving nonvanishing. For a finite list the discriminant bound counts possible first fields with a common tail that may depend on the field.
+
 **`optimal-selmer-fields`** — *Optimal Fields for Signed-Permutation Selmer Representations*
 - *Lane:* `cubic-threefolds`.
 - *Status:* standalone LaTeX manuscript + PDF + Python standard-library verification bundle (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); literature audit and cold referee review completed in C1398.

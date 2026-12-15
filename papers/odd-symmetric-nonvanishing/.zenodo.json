@@ -1,0 +1,19 @@
+{
+  "title": "Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "For a fixed finite family of non-CM elliptic curves over ℚ, one sequence of cyclic fields works for all odd symmetric powers. For each Dirichlet twist with nonzero central value, every finite-order character of a sufficiently late tail compositum preserves nonvanishing. For a finite list of twists we give a discriminant lower bound for the number of cyclic fields of prime-power degree that can precede a common tail. The tail may depend on the field.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "symmetric powers",
+    "elliptic curves",
+    "Dirichlet twists",
+    "nonvanishing",
+    "cyclic extensions"
+  ]
+}

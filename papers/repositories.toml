@@ -859,6 +859,14 @@ path = "literature-audit.md"
 reason = "private literature audit"
 
 [[repository]]
+name = "odd-symmetric-nonvanishing"
+source = "papers/odd-symmetric-nonvanishing"
+paper_ids = ["odd_symmetric_nonvanishing"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+
+[[repository]]
 name = "sym5-fano-rigidity"
 source = "papers/sym5-fano-rigidity"
 paper_ids = ["sym5_fano_rigidity"]

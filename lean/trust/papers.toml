@@ -397,6 +397,12 @@ main = "sym5_fano_family.tex"
 lane = "cubic-threefolds"
 
 [[paper]]
+id = "odd_symmetric_nonvanishing"
+dir = "papers/odd-symmetric-nonvanishing"
+main = "odd_symmetric_nonvanishing.tex"
+lane = "cubic-threefolds"
+
+[[paper]]
 id = "sym5_fano_rigidity"
 dir = "papers/sym5-fano-rigidity"
 main = "sym5_fano_rigidity.tex"
