@@ -76,6 +76,14 @@ since a dependence would allow a deletion preserving the span. Thus
 \(r(A)=r(A\cup D)-|D|\). All witnesses needed in this proof have size
 at most \(R+1\), even if observations are taken at a larger \(\ell\).
 
+The size bound can be needed when the rank is unknown. For \(R\ge3\)
+take binary helpers \(e_1,\ldots,e_R\) and one last helper either
+\(e_2+\cdots+e_R\) or \(e_{R+1}\), with target \(e_1\). The two lists
+have ranks \(R\) and \(R+1\). The only profile below size \(R+1\) in
+either list is the first singleton, since using any other row requires
+a dependence among the remaining helpers. The full set occurs only
+for the first list, by its unique dependence off the first position.
+
 For the reverse direction put \(Q=q^t\). For an ordered slot set \(U\)
 carrying possibly repeated indices, let \(I(F)\) be the indices present
 in \(F\subseteq U\). Inclusion-exclusion on the zero coefficient rows
