@@ -1,0 +1,172 @@
+#+title: C1638 · Which rank data do minimal lifted repairs determine?
+#+date: 2026-12-15
+
+* Observation and conclusion
+:PROPERTIES:
+:ID: org:01a27a2b-3414-75eb-abac-eeb594de5643
+:ADDED: [2026-12-15 Tue 07:46]
+:END:
+
+Private proof record extending [[file:reductions.org][R3]]. This is a question about
+counts for a public construction. A storage operator can vary the tag
+dimension or sort minimal helper sets by the occupied fibres. There is
+no adversary and no security application is assumed.
+
+Use a finite labelled helper list \(G=(g_i)_{i\in E}\) over
+\(\mathbb F_q\), full fibres, no apex, and target basis \((Y,Z)\)
+whose projection \(Y\) has rank \(t>0\). Write \(T=\operatorname{im}Y\),
+\(r(A)=\operatorname{rank}G_A\), \(R=r(E)\), and
+\(c(A)=[T\subseteq\operatorname{im}G_A]\). Assume \(c(E)=1\).
+Without it all observations vanish regardless of the helper ranks.
+
+The following three data determine one another for fixed \(q,t,E\).
+
+1. For one fixed \(\ell\ge1\), the collection \(\mathcal P\) of sets
+   \(J\subseteq E\) that occur as the profile of a minimal lifted
+   recovery using exactly one helper over each \(i\in J\) and none
+   elsewhere. Only existence is recorded.
+2. The two functions \(r,c\) on labelled subsets.
+3. All minimal recovery counts by multiplicity profile for every tag
+   dimension and every target tag matrix \(Z\).
+
+Thus a single extra tag coordinate suffices, even with no counts or
+repeated indices. Below we also recover the rank distribution of the
+successful sets from much coarser unlabelled totals using repetitions.
+
+* Recovering the two functions
+:PROPERTIES:
+:ID: org:01a27a2b-3414-75eb-abac-eeb47418236d
+:ADDED: [2026-12-15 Tue 07:46]
+:END:
+
+For a squarefree profile \(J\), R3 says that \(J\in\mathcal P\) iff
+\(|J|-r(J)\le\ell\) and \(G_J X=Y\) has a solution without a zero
+row. Indeed the kernel must inject into the tag space, and the
+remaining constraints on the tag map are compatible because \(Y\)
+has full column rank. Every inclusion-minimal projected recovery
+is independent, as any dependent column can be removed. Its unique
+coefficient matrix uses every row. Consequently
+\(c(A)=1\) iff \(A\) contains some member of \(\mathcal P\).
+
+Suppose first that \(c(A)=1\). Choose an inclusion-minimal recovering
+\(B\subseteq A\). For \(C\subseteq A\setminus B\) we claim
+
+\[
+ G_C\text{ is independent modulo }\operatorname{im}G_B
+ \quad\Longleftrightarrow\quad
+ \nexists J\in\mathcal P:\ J\subseteq B\cup C,\ J\cap C\ne\varnothing .
+\]
+
+Indeed independence forces every coefficient on \(C\) to vanish
+in each projected solution, since \(B\) already spans the target.
+Conversely choose a minimal nonempty dependence \(D\subseteq C\)
+in the quotient. The matrix on \(B\cup D\) has nullity one, with a
+kernel vector \(a\) nonzero at every index of \(D\). Extend the
+recovery on \(B\) by zero rows on \(D\) and add \(aw\) for any nonzero
+row \(w\in\mathbb F_q^{1\times t}\). The resulting solution has row
+support \(J\) containing \(D\). Cancellation at some positions of
+\(B\) is harmless. Restricting to \(J\) leaves nullity at most one,
+so this is an observed profile. This proves the claim.
+
+Take the maximum size of an independent \(C\) in that test and add
+\(|B|\) to recover \(r(A)\). For any other \(A\), choose a minimal
+augmentation \(D\subseteq E\setminus A\) with \(c(A\cup D)=1\).
+The added columns are independent modulo \(\operatorname{im}G_A\),
+since a dependence would allow a deletion preserving the span. Thus
+\(r(A)=r(A\cup D)-|D|\). All witnesses needed in this proof have size
+at most \(R+1\), even if observations are taken at a larger \(\ell\).
+
+For the reverse direction put \(Q=q^t\). For an ordered slot set \(U\)
+carrying possibly repeated indices, let \(I(F)\) be the indices present
+in \(F\subseteq U\). Inclusion-exclusion on the zero coefficient rows
+gives the R3 numerator
+
+\[
+ N_U=\sum_{F\subseteq U}(-1)^{|U|-|F|} c(I(F))\,
+                     Q^{|F|-r(I(F))}.
+\]
+
+The unsigned term counts all solutions supported within \(F\).
+The remaining factors in R3 depend only on the profile, rank, field,
+target dimension and tag dimension. This proves 2 implies 3, and
+3 includes 1.
+
+* What is pointed here?
+:PROPERTIES:
+:ID: org:01a27a2b-3414-75eb-abac-eeb307d3d0ef
+:ADDED: [2026-12-15 Tue 07:46]
+:END:
+
+In particular the data determine the polynomial
+\[
+ \sum_{A\subseteq E} u^{r(A)} v^{c(A)}\prod_{i\in A}x_i .
+\]
+For \(t=1\) they give the entire labelled matroid with the target
+adjoined as a distinguished element, since adjoining it to \(A\)
+raises rank by \(1-c(A)\).
+
+For \(t>1\) even the rank distribution after adjoining the whole
+target can be lost. In \(\mathbb F_2^6\) take the six basis helpers.
+Compare the planes spanned respectively by the following two pairs
+of binary vectors.
+
+#+begin_example
+111000   000111
+110000   001111
+#+end_example
+
+Neither plane contains a helper. Both require all six positions for
+containment, so every profile count agrees by the theorem. The first
+plane meets each two-coordinate space trivially, while the second
+meets the first two-coordinate space in dimension one. Thus for
+\(|A|=2\) the rank of \(\operatorname{im}G_A+T\) is always four in
+the first example and can be three in the second. If separate requests
+for the lines in \(T\) are allowed, counting those contained in each
+helper span gives \((q^j-1)/(q-1)\) with
+\(j=\dim(T\cap\operatorname{im}G_A)\), which restores this information.
+
+The positive tag dimension is necessary in general. In binary rank
+four take target \(e_1\), helpers \(e_1,e_2,e_3,e_4\), and a fifth
+helper either \(e_2+e_3\) or \(e_2+e_3+e_4\). At tag dimension zero
+the sole minimal recovery is the first singleton in both lists.
+The last four positions contain a triangle only in the first list.
+
+* A second inversion using unlabelled totals
+:PROPERTIES:
+:ID: org:01a27a2b-3414-75eb-abac-eeb232fdf198
+:ADDED: [2026-12-15 Tue 07:46]
+:END:
+
+For \(k\ge t\) and \(k\le m\le 2k\), count all minimal lifted sets
+using \(k\) distinct base positions and \(m\) helpers, at most two
+from any fibre. Keep only this total for each
+\(\ell=0,\ldots,m-t\). These observations determine the numbers
+\(a_{k,r}\) of recovering \(k\)-subsets of projected rank \(r\).
+
+Indeed, at fixed \(k,m\) apply R3's triangular inversion in nullity
+\(m-r\) to the totals. The coefficient for a profile is zero when
+\(m-r>\ell\), and the diagonal factor is positive. The inversion
+gives, for each \(r\ge t\),
+\[
+ B_{k,m,r}=\sum_{\text{eligible profiles of rank }r} N_U/2^{m-k},
+\]
+because exactly \(m-k\) positions are doubled. Include profiles
+impossible at a small tag dimension with their zero contribution.
+Then
+\[
+ \sum_{m=k}^{2k} 2^{m-k} B_{k,m,r}
+      = (Q-1)^k Q^{k-r} a_{k,r}.
+\]
+
+To verify this identity fix a \(k\)-set and sum the coefficient rows
+within each fibre. An aggregate row \(x\in\mathbb F_q^{1\times t}\)
+has exactly \(Q-1\) expansions into one or two ordered nonzero rows.
+If zero it has \(Q-1\) ordered pairs. Otherwise it has one singleton
+and \(Q-2\) ordered pairs. The factor \(2^{m-k}\) has already restored
+the slot orders. Choices are independent between positions, and there
+are \(Q^{k-r}\) aggregate solutions precisely when the set recovers.
+This proves the formula. Values with \(k<t\) are zero.
+
+Consequently the part of the ordinary rank and size enumerator on
+recovering sets needs only these grouped totals. No reconstruction
+of a labelled configuration from unlabelled totals is asserted.
