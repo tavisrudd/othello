@@ -1,0 +1,182 @@
+#+title: C1638 · Two article plans after the second pass
+#+date: 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f97178b7c335
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+Use A for the companion to =compositional-recovery=. B now has a
+standalone theorem for a wider combinatorics readership. If selecting
+by breadth alone I would send B for independent scrutiny first. Keep
+the other three [[file:article-options.org][options]] separate. These are proposed titles, abstracts
+and outlines within the 15 December request, pending scope approval.
+See the [[file:brief.org][charter]], [[file:extras.pdf][24-page proof supplement]] and [[file:records.pdf][original records]].
+
+On a scale with S reserved for Annals, my provisional assessments are
+A− for the specialist companion and A− for B with a plausible A if
+the general containment result survives a broader literature review.
+For A the sharp example and matching positive theorem carry the case,
+but the freedom to vary outer codes and the exclusion of local points
+in the target limit generality. For B the problem can be stated in
+one sentence and has a sharp answer with partial information. The
+endpoints and much of the method have close precedents. Neither case
+yet supports S. These are editorial judgments, without venue forecasts.
+
+* A · How Many Linear Codes Have the Same Repair Prices?
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f9709e16e908
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+More precise title, preferred for submission: /When Repair Prices
+Determine the Target and the Column Directions/. The object counted
+is a pair up to a common scalar. Do not count generator matrices,
+repeated columns or all linear codes. Readers work on concatenation,
+linear repair or finite geometry.
+
+** Proposed opening
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96f0f697013
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+A storage operator knows the public codes, their block boundaries
+and the cost of each helper. There is no adversary. At design time
+the operator can compare different choices of the outer code. For
+each choice, the operator records the smallest number of helpers
+that suffice when the local helpers used would not suffice alone.
+What does this table retain about the target and the column directions?
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96edb9fa116
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+We study a table of minimum repair costs indexed by outer linear
+relations over a degree-\(k\) extension of \(\mathbb F_q\). The
+requested \(t\)-space lies in the span of the local helpers and
+contains none of their directions, with \(2\le t<k\). We determine
+the largest number of pairs of targets and projective column sets,
+up to common scalar multiplication, that can give the same table.
+Fix a target orbit and let \(e\) be the degree of its field of
+scalar multipliers. The answer is one if \(e\le2\) or
+\((q^e-1)/(q-1)\le t+1\). In every other case it is
+\((q^k-1)/(q^e-1)\), even when equation costs are also supplied.
+A matrix with every \(t\) columns independent gives the tests
+needed for uniqueness. Conversely an improvement over every
+one-direction repair forces that same independence condition in
+the extremal construction. Omitting one point then realizes every
+possible relative scalar position with the local helpers fixed.
+
+** Argument in order
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96dd03ba711
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+1. Start with nine indistinguishable pairs at \(q=2,k=6,t=3\).
+   Spell out the public inputs, unit prices and outer relation.
+   State the sharp maximum and deduce the criterion using
+   \(d=\gcd(k,t)\). Show why a plane always works.
+2. Prove P1 and the weighted experiment R2. They recover the two
+   scalar orbits separately. This proves the upper bound on ambiguity
+   before any uniqueness argument. Treat the actual stabilizer as
+   the remaining freedom.
+3. Give the positive proof by testing patterns. For degree two
+   use the extended evaluation code. Explain exactly where the
+   extra length is spent. Include the constructive orbit procedure.
+4. Prove the converse length restriction for constant residual cost.
+   Use the codimension-two construction immediately, replacing
+   the preliminary two-omission comparison in the proof records.
+   Derive the common equation prices by P5. The return of uniqueness
+   at binary \(t=6,k=9\) prevents a misleading monotonicity claim.
+5. End with the exact cost of a reference and the resulting bound
+   for reconstruction. Keep the bounded-length tradeoff and the
+   constant-residual equivalence in an appendix if needed. The
+   joint example in §1.8 of the supplement belongs in one concluding
+   paragraph. Omit the pivotal-probability material from this article.
+
+* B · How Many Containment Tests Determine a Subspace?
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96c32e7bb36
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+Alternative for a coding audience: /What One Extra Coordinate Reveals
+About Linear Repairs/. Prefer the first for a finite geometry or
+combinatorial search audience. The earlier counting proposal remains
+available if the author prefers a matroid article. Keep the lift
+application short in the search version.
+
+** Proposed opening
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96b1517baf9
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+A storage operator knows the public construction and records which
+sets of helpers span a requested subspace. There is no adversary.
+Appending one field coordinate to each helper gives a family of
+yes-or-no entries. We ask how many entries of this table suffice
+to specify the target when the helper list is fixed.
+
+** Proposed abstract
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f96aa113a94f
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+Let \(T\) be a \(t\)-dimensional subspace of \(\mathbb F_q^R\),
+where \(1\le t<R\). Each question asks whether \(T\) lies in a
+chosen linear subspace. Suppose a given \(j\)-dimensional space
+of linear functionals restricts injectively to \(T\). We prove
+that the exact worst-case number of adaptive questions is
+\[
+                 (R-t)(q^t-1)+(q^t-q^j)/(q-1).
+\]
+Hyperplanes suffice. The formula remains exact when \(t\) is only
+an upper bound. The lower bound counts points meeting neighbouring
+subspaces in the dual. Each projective direction in a quotient gives
+an affine blocking problem, and the prescribed functionals change
+the required count in exactly the directions of their image. The
+case of a line recovers Huang's bound. We realize the optimal tests
+by adding one field coordinate to each helper in a linear repair
+problem and determine how many nonzero coordinates are necessary
+when the represented helper list must also be specified.
+
+** Argument in order
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f9696ed9dfd2
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+1. State the finite question and give endpoint examples. A known
+   information set gives the affine cost. Removing one known
+   coordinate costs a power of \(q\). At \(R=4,t=2,q=2\) the
+   three costs in order \(j=0,1,2\) are 9, 8 and 6.
+2. Prove the greedy upper bound. State the incidence minimum as a
+   theorem. Prove it by considering neighbours alone and show why
+   a path in every decision tree yields a set of the required type.
+   The same construction proves attainability at every chosen leaf
+   space by symmetry. Include the variable-dimension corollary.
+3. Recover the line and empty-symbol results with explicit credit.
+   Explain the affine proof in a paragraph. Give the strict comparison
+   with arbitrary intersection ranks on an information chart.
+4. Show the equivalence with lifted spanning questions on a supplied
+   list. For general lists use the two-tag basis test and give the
+   sharp weight threshold, clearly changing which inputs are supplied.
+   The running cost counts entries. Avoid claims of efficient execution.
+5. For a longer coding version, put the three summaries before the
+   weight threshold and end with the inversion of all profile counts
+   from one lift. Keep the two-value experiment. If this overwhelms
+   the search argument, retain the full counting treatment in the
+   private supplement. No additional manuscript is assumed.
+
+* Attribution and checks before a manuscript
+:PROPERTIES:
+:ID: org:01a27a3d-5652-76d5-8838-f968c82e9961
+:ADDED: [2026-12-15 Tue 08:06]
+:END:
+Use [[file:audit-inverse.org][the original audit]], [[file:audit-decisions.org][the supplement]] and [[file:audit-subspace.org][the parallel comparisons]].
+The compact proof of the line case already exists. Give credit for
+both the result and the method. The affine calculation also has direct
+precedent. Lead with the parameters that change the problem.
+A needs an independent check of the forced independence step against
+arbitrary grouped helpers and of both prices in the common construction.
+B needs independent comparison with incidence literature on partial
+blocking and a check of the sharp tag examples. These directed checks
+and the earlier paper reviews do not constitute cold referee reports.
