@@ -1,0 +1,171 @@
+#+title: Extracting coherent local occurrence from a simple pole · sym5-fano-selmer
+#+date: 2026-12-14
+
+* A direct substitute for the lowest-occurrence step
+:PROPERTIES:
+:ID: org:01a27854-35b4-7354-af21-e3adaa18cfaa
+:ADDED: [2026-12-14 Mon 23:11]
+:END:
+
+In [[file:odd-by-parity.org][the odd argument]] we need (1) for each individual
+cuspidal \(\tau\) on the anisotropic global \(G=U(X)\),
+\(\dim X=7\). We already know the pole at one from
+[[file:fixed-theta-transfer.org][the fixed Euler factors]]. Here is a second route to (1).
+It requires no assertion on nonvanishing of a global
+theta integral and no prior identification of a first
+occurrence. Use [[https://arxiv.org/pdf/1207.4709v3][Gan–Qiu–Takeda v3]] (GQT) Propositions
+6.1 and 6.2(i) as the principal import.
+
+Let \(G^\square=U(X\oplus-X)\), with Siegel parabolic
+of the diagonal and normalized degenerate principal series
+\(I(s,1)\). The inducing power on its Levi before
+normalization is \(s+7/2\) in the absolute value of
+the quadratic extension. In GQT take
+\[
+ n=d(n)=7,\quad \epsilon_0=0,\quad m=8,\quad
+ s_{m,n}=1/2,\quad m'=2d(n)-m=6 .
+\]
+The character 1 has the required restriction in the table
+of Proposition 5.1. For instance the initial eight-space
+can be hyperbolic. The complementary spaces in §6.3 vary.
+The residue at \(1/2\) is simple at most, and its image
+as a representation is the sum of \(R_7(C)\) for coherent
+rank-six collections \(C\). The rank in this image is
+the complementary dimension.
+
+* Pairing which sees the residue
+:PROPERTIES:
+:ID: org:01a27854-35b4-7354-af21-e3acc6086e0a
+:ADDED: [2026-12-14 Mon 23:11]
+:END:
+
+Pair the Siegel Eisenstein series with
+\(\overline{f(g_1)}f(g_2)\) on \([G]^2\) for a pure
+unit vector in \(\tau\). The compact quotient makes this
+a continuous operation commuting with residues. For large
+real part unfold by GQT §§11.5–6, or as in
+[[file:period-inputs.org][the equal-rank calculation]]. Here there are no rational
+positive-dimensional isotropic intersections with either
+factor, so there is only the graph orbit. The integral
+is a fixed nonzero multiple of the product of local
+integrals of the section at \((g,1)\) against the
+conjugate matrix coefficient. The orientation can be
+reversed everywhere. Either standard product has the
+same pole.
+
+Outside a fixed finite set use the normalized unramified
+section. GQT §11.6 gives the partial standard function
+at \(s+1/2\) divided by an absolutely convergent product
+of unramified Hecke factors for real \(s>0\).
+The denominator is finite and nonzero at \(1/2\).
+The numerator has a simple pole there by the factor
+\(\zeta_F^S(s+1/2)\) and GL nonvanishing at one.
+For each omitted finite place prescribe the section
+on the open graph chart at \(s=1/2\) by the indicator
+of a compact open subgroup fixing the vector and extend
+by zero. Extend in \(s\) by the compact picture. The
+resulting local integral is entire and positive at the
+point. A small nonnegative bump similarly works at real
+places in the smooth compact picture, using the real
+part of the coefficient.
+
+* Compact-finite sections suffice
+:PROPERTIES:
+:ID: org:01a27854-35b4-7354-af21-e3abab9d230f
+:ADDED: [2026-12-14 Mon 23:11]
+:END:
+
+Here is a version avoiding smooth continuation issues.
+Use compatible Euclidean metrics at infinity and take
+the compact group of the doubled space preserving the
+metric. On the compact isotropic Grassmannian put
+\[
+      D(L)=2^7\,|\det(\operatorname{pr}_2|_L)|_{\mathbf C},
+\]
+with orthonormal frames and squared complex modulus.
+It is a polynomial in the matrix entries of the orthogonal
+projector onto \(L\), by taking the determinant of its
+second diagonal block. Its translates span a finite
+dimensional space. On \(L=(g,1)^{-1}\Delta\),
+\[
+  D(L)=\frac{2^7}{\det(1+(g^{-1})^*g^{-1})}
+       =|\det a(g,1)|_{\mathbf C}.
+\]
+Indeed in the decomposition \((g,1)=pk\) the inverse
+of \(p\) acts on the diagonal through \(a^{-1}\).
+Comparing Gram determinants of the transported diagonal
+frame gives the equality. At the compact place \(D=1\)
+on the chart. At \(U(6,1)\) the singular values are
+\(e^t,e^{-t}\) and five ones. Thus \(D=\cosh^{-2}t\).
+The radial density is proportional to
+\((\sinh t)^{10}\sinh(2t)\), from root multiplicities
+10 and 1. The product of the inducing power with \(D^4\)
+is integrable against Haar measure in an open half-plane
+containing \(s=1/2\), since \(2(4+4)>12\). Matrix
+coefficients have absolute value at most one.
+
+Use compact-picture sections \(D^4 P\) with \(P\) a
+polynomial in the projector entries and their conjugates.
+These are compact-finite and the local integral is holomorphic
+in the indicated half-plane. Choose a continuous nonnegative
+bump on the chart near \(g=1\) and extend by zero. With
+this bump in place of \(P\), the integral has positive real
+part at \(1/2\). Uniform approximation by polynomials on
+the compact Grassmannian preserves nonvanishing by the
+integrable bound. This argument requires no temperedness
+of \(\tau\) at any bad place.
+
+* One summand for all places
+:PROPERTIES:
+:ID: org:01a27854-35b4-7354-af21-e3aad91cbd9d
+:ADDED: [2026-12-14 Mon 23:11]
+:END:
+
+The product now has nonzero residue. Thus the restriction
+pairing is nonzero on at least one coherent summand of
+6.2(i). Fix this summand before localizing. It determines
+one global Hermitian \(Y\) of rank six. By §§6.2–3 it
+is a quotient of the oscillator for the doubled space
+with this \(Y\). Under \(G\times G\) this oscillator
+is the tensor of the oscillator for \(X,Y\) with the
+dual oscillator for the second copy, by §11.3. The
+additional determinant character in that formula is
+trivial. Use the same source splitting everywhere.
+
+Concretely, precompose the pairing with that quotient
+map. Freeze the other inputs on a nonzero tensor and
+let the first copy of \(G\) act at the selected place.
+At a finite place smooth duality gives a nonzero map
+from the first oscillator to \(\tau_v\). At a real
+place we only need the compact types in
+[[file:primitive-parity.org][the primitive calculation]]. One can work throughout
+on compact-finite vectors for the doubled group, then
+restrict the Lie algebra and compact action. Indeed
+the compatible positive complex structures on the
+two oscillator factors have direct sum the structure
+on the doubled space, with the second structure conjugated.
+The polynomial Fock space is the algebraic tensor of
+the two polynomial spaces. It maps onto the required
+compact-finite quotient. To see the last point, the
+Schwartz oscillator maps onto its Siegel–Weil image,
+and on each doubled compact type the image is finite
+dimensional by 5.3(i). Project dense polynomials onto
+that type by compact averaging. Their images exhaust
+it. The radical on the conjugate source is a submodule
+by differentiation of the integral on the compact
+quotient. It is zero by irreducibility. This gives the
+needed compact types without any assertion that the
+restriction of a smooth irreducible module is discretely
+decomposable.
+
+This proves precisely the coherent occurrence used
+in the sign comparison. GQT Theorem 11.4 and a converse
+local-global criterion are unnecessary. The cached GQT
+v3 PDF SHA-256 is
+=cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=.
+Sol separately checked that [[https://arxiv.org/pdf/2104.11954v2][Wu 2.3(1)]] remains available
+directly. The pole here is rightmost by the explicit
+Euler factors. The analytic implication through
+[[https://arxiv.org/pdf/1409.0767v3][Jiang–Wu §§2–4]] uses this pole, independently of their
+application to Arthur parameters in §5. Use the corrected
+theta test and normalization on Wu p. 9.
