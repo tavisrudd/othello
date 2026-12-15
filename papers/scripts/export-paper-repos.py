@@ -736,7 +736,7 @@ def materialize_repository(source_ref: str, repository: str, out: Path) -> dict[
             }
         )
 
-    reserved = {"PROVENANCE.md", "export-manifest.json"}
+    reserved = {"PROVENANCE.md", "export-manifest.json", ".nojekyll"}
     collisions = sorted(reserved & {path for path, _, _, _ in payloads})
     if collisions:
         raise Refused(f"repository {repository!r} source collides with generated files: {collisions}")
@@ -767,6 +767,19 @@ def materialize_repository(source_ref: str, repository: str, out: Path) -> dict[
                 "source_blob": None,
             }
         )
+    # Serve PDFs and other static files directly on branch-based GitHub Pages.
+    # Like .gitignore, this is export support outside the scholarly content hash.
+    payloads.append((".nojekyll", b"", "100644", "generated"))
+    manifest_files.append(
+        {
+            "bytes": 0,
+            "mode": "100644",
+            "path": ".nojekyll",
+            "role": "export-support",
+            "sha256": sha256(b""),
+            "source_blob": None,
+        }
+    )
     if ".gitignore" not in {path for path, _, _, _ in payloads}:
         ignore = (
             "".join(f"{name}/\n" for name in GENERATED_DIRECTORY_NAMES)

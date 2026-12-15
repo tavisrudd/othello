@@ -360,6 +360,10 @@ reason = "private analysis workspace"
             ]
 
         self.assertEqual(snapshot(first), snapshot(second))
+        self.assertEqual((first / ".nojekyll").read_bytes(), b"")
+        manifest = exporter.verify_materialized_tree(first)
+        marker = next(f for f in manifest["files"] if f["path"] == ".nojekyll")
+        self.assertEqual(marker["role"], "export-support")
         self.assertTrue((first / "export-manifest.json").is_file())
         self.assertTrue((first / "PROVENANCE.md").is_file())
         with self.assertRaisesRegex(exporter.Refused, "already exists"):
