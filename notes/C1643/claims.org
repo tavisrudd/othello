@@ -1,0 +1,29 @@
+#+title: sym5-fano-rigidity • proof and attribution ledger
+15 December 2026. No absence or priority claim. No formal proof.
+- thm:rank. Arithmetic H¹ over L(u) only. sym5-fano-family v0.10.0
+  §2, §5 and §6 give the classes, transports, primitive normalization
+  and the seed-dependent nonzero input. Here §2 identifies the entire
+  group with two copies of the invariant parabolic lattice. thm:local
+  supplies its upper bound. No fibrewise upper bound.
+- lem:braid. Relative tame charts then a second Kummer argument at (5,a).
+  Purity of the branch locus, Stacks Project Tag 0BMB, statement checked
+  on the project site on 15 December, hypotheses 1–5. Standard SGA 1
+  and 4 imports for fundamental groups, comparison and base change.
+- prop:cup. Specialization of the compact pairing and rank comparison.
+  Finite-orbit vectors on the negative summand vanish by monodromy.
+- lem:traces. Both traces are derived by hand from the displayed flex,
+  field norms and parity. No new computational input. Independent checks
+  in sol.org, terra.org and C1639/five/report.org. The latter's GP
+  calculation is redundant. Trace formula imported from SGA 4½.
+- thm:local. Simple normalized root 1 and Cayley argument with the
+  primitive adjugate. Norm is on the direct lattice. No formula for m.
+- thm:joint and lem:lift. Fixed open for torsion. Faltings on the
+  sym5-fano-family §6 covers, now for every nonzero residual class.
+  Cadoret, Theorem 2.6, author text §2.6 as checked in C1641/screen.org,
+  is related work and not needed as an input. Joint linear group by
+  elementary lifting and Goursat. Joint translations by central sign.
+- thm:window. window.org contains the new labelled variance and Selberg
+  weight proofs. Uniform model via sym5-fano-family §2 and §4. Tame
+  specialization, Weil, PNT, Tate uniformization and finite Fourier
+  analysis are classical inputs. Neither the analytic twist argument
+  nor its hypotheses are used. No density claim at the endpoint.

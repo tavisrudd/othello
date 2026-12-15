@@ -20,14 +20,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two Fano surface cycles give independent Selmer classes on almost all
-rational fibres of an elliptic family over a double cover of \(X_0(3)\).
+For each prime \(\ell\ge7\), two Fano surface cycles are known to give
+independent Selmer classes on all but finitely many rational fibres
+of an elliptic family over a double cover of \(X_0(3)\).
 We prove that after normalization they generate the entire first Galois
 cohomology of the twisted symmetric fifth Tate module over \(L(u)\),
 for every number field \(L\) and every prime \(\ell\ge7\). At five, two
 punctures coalesce. The cup product identifies the inertia invariants
 with parabolic cohomology on the special fibre, where two short counts
-determine the unique line of finite orbit. Its primitive norm generates
+determine the line of vectors with finite \(G_{\Q_5}\)-orbit in the
+direct parabolic space. Its primitive norm generates
 \((19)\) over \(\Z[1/30]\). We also prove simultaneous specialization
 for a growing set of coefficient primes. For \(0<\alpha<1/7\), the
 full joint affine image occurs for density one of rational parameters
@@ -43,12 +45,13 @@ Consider the elliptic curve
  E_u:\quad y^2=x^3-27d^2(z+27)(z+243)x+
        54d^3(z+27)(z^2-486z-19683).
 \]
-The two modular parameters \(z\) and \(729/z\) give two cycles
-\(A,B\) on \(E_u^5\). They come from the Fano surfaces of lines on
+The parameter \(z\) gives the direct cycle \(A\) on \(E_u^5\), and
+\(729/z\) gives the reciprocal cycle \(B\). Both come from Fano surfaces of lines on
 members of the pencil of \(A_5\)-invariant cubic threefolds.
-Their Abel--Jacobi images in the symmetric fifth power are independent
-at all but finitely many rational \(u\) for each fixed coefficient prime
-\(\ell\ge7\) \cite[Theorem~1.1]{Family}. This leaves open whether a
+\emph{Selmer Rank in a Symmetric Fifth-Power Family}
+\cite[Theorem~1.1]{Family} proves that their Abel--Jacobi images in the
+symmetric fifth power are independent at all but finitely many rational
+\(u\) for each fixed coefficient prime \(\ell\ge7\). This leaves open whether a
 third class exists over the function field, perhaps after extending
 the field of constants.
 
@@ -61,7 +64,9 @@ ideal of the Betti class of \(A\) over \(\Z[1/30]\), as in
  T_\ell=T_\ell^{(5)}(E_u),\qquad
  x_\ell=m^{-1}\AJ_\ell(A),\qquad y_\ell=m^{-1}\AJ_\ell(B).
 \]
-Division here takes place in cohomology.
+Division here takes place in cohomology. We use the integral family
+classes of \cite[\S6.2]{Family}, whose nonvanishing rests on a
+computer-assisted graph calculation at \(u=7\).
 
 \begin{theorem}\label{thm:rank}
 For every number field \(L\) and every prime \(\ell\ge7\),
@@ -231,7 +236,7 @@ At any extra smooth puncture the residue vanishes by the same weight
 argument, and at the four original punctures by the preceding boundary
 calculation. This holds integrally since the boundary coinvariants
 are free. Hence the descended class belongs to \(P_B\).
-Restriction to a smaller open has free cokernel onto its image in the
+Restriction to a smaller open has cokernel contained in the free
 residue modules, and pullback by the double cover splits by transfer.
 The isogeny is invertible over \(\Z[1/30]\). Thus the content in
 \(P_B\) is still \(m\). Denote the primitive quotient by \(v\), and
@@ -303,7 +308,7 @@ strict local chart with section parameter \(x\), adjoining
 Section~\ref{sec:descent}. The resulting ring is regular and strictly
 henselian. The normalization in the trivializing cover is unramified
 in codimension one, hence \'etale by purity of the branch locus
-\cite{SGA1}. The pulled-back sheaf is therefore constant.
+\cite[Exp.~X, Th\'eor\`eme~3.1]{SGA1}. The pulled-back sheaf is therefore constant.
 
 For clarity, this also gives local acyclicity of extension by zero.
 Filter by powers of \(\ell\), then take a composition series over a
@@ -383,7 +388,7 @@ The extreme lines pair perfectly since \(N\) is skew-adjoint. Thus on
 
 \section{Two traces and the prime nineteen}\label{sec:counts}
 
-\begin{lemma}
+\begin{lemma}\label{lem:traces}
 Before the twist by three, the traces of \(F,F^2\) on the special
 parabolic group are \(-145,12425\).
 \end{lemma}
@@ -569,8 +574,8 @@ Theorem~\ref{thm:rank}.
 Write \(Y=H^\alpha\) and \(X=\max(\sqrt H,BY^4)\) for a sufficiently
 large absolute constant \(B\) depending only on the family.
 We use primes \(p\in[X,2X]\) to test specializations at
-\(\ell\in[Y,2Y]\). The two primes play different roles. A test at
-\(p\) will leave at most one possible projective relation modulo
+\(\ell\in[Y,2Y]\). The two primes play different roles. An informative test
+at \(p\) leaves at most one possible projective relation modulo
 \(\ell\), without requiring the elliptic Frobenius to be the identity.
 
 \subsection{Choosing the test primes}
@@ -580,6 +585,9 @@ satisfies
                D_p\ne1,\qquad s^5=D_p^3
                   \quad\text{for some }s\in\F_\ell^\times .
 \]
+The equation makes the eigenvalue \((D_p/s)^5D_p^{-2}\) on the
+one-dimensional quotient used below equal to one. Frobenius will
+then act on its affine torsor by a translation.
 The first exclusion costs at most \(1+X/\ell\) integers. The second
 condition is automatic for \(\ell\not\equiv1\pmod5\).
 For the remaining primes we show that only boundedly many \(\ell\)
@@ -724,7 +732,8 @@ failure of each relation separately would lose a factor \(\ell+1\).
 
 \subsection{The elliptic image}
 The geometrically connected cover of lines in \(V\) has
-\(p+O(\ell\sqrt p)\) points. Above each point of \(A_p\) it has
+\(p+O(\ell\sqrt p)\) points. Here \(A_p\) again denotes base points before pullback to pairs.
+Above each of them the cover has
 two, so summing fibre sizes minus one gives \(\gg p/\ell\) base
 points with no rational line, increasing \(B\) if necessary.
 A reducible specialization avoids these residues. Applying the

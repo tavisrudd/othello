@@ -1,0 +1,175 @@
+* Inferred identity
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7ab066f6ab6e
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The question on p. 1 is whether extending constants can produce a third
+generic symmetric fifth-power class. Theorem 1.1 answers this integrally,
+without local conditions, for all number fields and primes from seven.
+The abstract flags the collision. Pages 1–2 explain why one sign and then
+one local calculation suffice. Theorem 1.2 isolates the norm and residual
+phenomenon. Pages 2–3 distinguish the consequences on individual fibres
+from the generic upper bound, then introduce two specialization regimes.
+I read this as arithmetic geometry for readers of elliptic monodromy,
+cycle classes and specialization, with an independently interesting sieve
+for analytic number theorists. The opening imports the cycles and their
+nonvanishing from [6]. The new argument is mathematical, with hand counts
+in §4 and no essential execution claimed.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aaf852a6a6c
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Cold mathematical referee, sym5-fano-rigidity at b6a67d955. I read all
+eleven pages of the assembled PDF via PyMuPDF, checked the specialization
+statements and §§5–6 in sym5_fano_rigidity.tex, and compared relevant
+passages of the local sym5-fano-family source, especially §§4 and 6.
+I did not verify identity of that source with the pinned deposit, reproduce
+the seed computation, inspect the other original references or conduct a
+priority search. I assessed the argument of §§2–4 for consistency with
+the applications, without independently redoing every finite-field count
+or the full sheaf-theoretic comparison. My detailed check concerns §§5–6.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aae1582e3ed
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The positive part of the generic group embeds in parabolic cohomology.
+A collision at five identifies the inertia-fixed part by the cup product.
+The Frobenius polynomial excludes further finite-orbit vectors there,
+while the monodromy filtration excludes them on the other summand.
+An isogeny supplies the opposite sign. The second result turns the two
+classes into simultaneous integral affine monodromy on specializations.
+In the moving interval, a quotient of each torsor records a scalar, and
+the pair of scalars determines a single candidate relation when informative.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aadb626381a
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The integral basis over arbitrary constant extensions and the survival
+of just one fixed direction at nineteen make a substantial result even
+before specialization. The moving interval has separate value because
+the fixed-list Faltings argument supplies no uniform exception count.
+The omissions depend on the height window and are independent of the
+parameter. The text correctly limits the fibre rank conclusion to a lower
+bound. Credit to [6] for the four-fibre argument and normalized classes
+is specific. I cannot independently assess priority relative to Cadoret
+or the wider literature from the supplied evidence.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aaccb6f667f
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+1. In Lemma 5.1 the commutator lifts work since the sum of each correction
+   polynomial of degree at most two vanishes modulo the prime. Perfectness
+   rules out cyclic common quotients and the simple nonabelian quotients
+   have distinct orders. The independent central involutions then kill
+   first cohomology on the joint linear image. Absolute simplicity,
+   Nakayama and the product idempotents give exactly the asserted kernel.
+2. In Theorem 1.3 any nonzero residual class remains nonzero geometrically.
+   The augmented unipotent block has size at most seven even at seven.
+   The genus lower bounds in [6, §6.3] survive extension to the indicated
+   fixed fields. The coefficient sequences give the required injections
+   by vanishing of degree-zero invariants at every level. Divisibility
+   follows by reduction, so saturation is justified.
+3. In §6.1 the sum of four character sums is five times the count of
+   fifth powers minus the prime count. This gives the stated negative
+   real part. Inversion gives the claimed diagonal weight and the crude
+   off-diagonal bound costs at most X^(3/4) per pair of characters.
+   Absorption against X/log X gives bounded omissions. Excluding
+   D_p = 1 then costs a negligible fraction for every fixed positive α.
+4. The projected Leray calculation of [6] uses concentration in degree
+   five, which persists over the spread-out smooth proper family with
+   ℓ inverted. The full affine group has order prime to p in this range.
+   Scalar descent respects the quotient kernel, and the surviving
+   eigenvalue is D_p^3/s^5 = 1. Subtracting the lift count divided by ℓ
+   leaves precisely nonvanishing vectors for the chosen relation.
+   The error O(ℓ²√p) is controlled by increasing B uniformly.
+5. The separation modulo one and the squared sinc support in §6.3 suffice
+   for the diagonal bound. Summing variances costs only the total density
+   by disjointness. For lines the total excess over one point per fibre
+   is O(ℓ√p), smaller than the positive contribution from the informative
+   residues for large B. Missing-line residues therefore suffice.
+   At q = ℓ the ramification index after adjoining roots of unity divides
+   ℓ−1, so the valuation still forces a nontrivial transvection. Summation
+   costs X³Y² up to an α-dependent constant, giving both stated exponents.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aabc3ac527b
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The transition from the local question to the two short traces makes
+the unusual role of an already known class clear. In §§6.2–6.3 the
+subtraction of cover counts and the equality of the summed densities
+show exactly where the factor of ℓ is saved. The reader can follow this
+argument independently of the proof of the generic upper bound.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aaa3b6778b3
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+I found no unsupported necessary step in §§5–6 and no reason to change
+the numbered results.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aa970c6b4ea
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+1. S1, abstract, “unique line of finite orbit”. A line can have finite
+   orbit as a projective point even if its nonzero vectors have infinite
+   orbit. This occurs already on the special rank-five piece. For the
+   quartic Q on p. 7, 625Q(2) = 30213 = 81·373 and 625Q′(2) = 43638
+   is −3 modulo 373. Hensel gives a second Frobenius-stable line over
+   the 373-adics. Its eigenvalue has infinite order by the argument
+   on p. 7. Specify the line of finite-orbit vectors as in §4.
+2. S2, §6 opening, “A test at p will leave at most one possible projective
+   relation”. A residue with both translations zero leaves every relation
+   possible. Qualify the sentence by restricting to informative tests.
+   The actual count already makes the restriction.
+3. S3, §§6.3–6.4, A_p. After the pullback to pairs, the line-cover count
+   uses A_p again for points on the base. Indicate the return to base
+   points or put a tilde on the pulled-back sets to keep the factor p−1
+   unambiguous.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aa822c8a0ae
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Minor revision. S1 admits an incorrect mathematical reading and has an
+explicit counterexample under that reading. S2–S3 are local clarifications.
+The estimates and the specialization conclusions require no change.
+
+* Calibrated reading after the cold report
+:PROPERTIES:
+:ID: org:01a27aa1-0dd6-7666-a590-7aa72f9d49e4
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The approved brief fits the inferred question, audience and proof order.
+The arithmetic group is named before the auxiliary lattice, the fibre
+limitation follows the first theorem immediately, and the cycle construction
+can reasonably stay in [6]. A specialist can recover the augmented-block
+argument and the Leray comparison from the cited passages. No additional
+background section is needed. The phrase “finite-orbit line” in the
+brief should be interpreted vectorwise as in S1.
+
+The strengthened window in thm:window is supported even for the primes
+congruent to one modulo five outside a bounded exceptional set. The
+character argument fixes that set before testing any fibre. Choosing
+one root s per test prime for the given coefficient makes the partition
+simultaneous over all relations. Once B is sufficiently large the two
+cover estimates are uniform throughout the dyadic interval. For fixed α,
+log X/log Y stays bounded, and both exponents 3/2 + 2α and 14α are below
+two precisely in the claimed positive range when imposed together.
+At 1/8 both equal 7/4. The result gives an exceptional set for each
+height bound and makes no assertion of eventual fullness for an individual
+fibre. This fits the brief as a secondary result. I retain the minor
+revision recommendation and see no conflict of scope.

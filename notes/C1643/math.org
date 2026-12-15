@@ -1,0 +1,78 @@
+* Inferred identity on first reading
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee84fba002b
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The opening question on page 1 asks arithmetic geometers whether two independent cycle classes exhaust unrestricted continuous Galois cohomology, even after changing constants. Theorem 1.1 answers integrally for the specified symmetric fifth twist over L(u) at every prime at least seven. Page 1 immediately separates this conclusion from the lower bound on individual fibres and imports the cycles. Pages 1–2 split the problem by involution and isogeny. Theorem 1.2 and its explanation locate the decisive upper bound in a degeneration at five, where duality supplies a Frobenius calculation on inertia invariants. The abstract and page 2 give a second application for readers interested in large Galois images. Its growing range concerns rational parameters. I expect a proof by geometry and explicit small-field arithmetic, with earlier cycle and monodromy results imported.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee78b19d733
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Cold mathematical report for sym5-fano-rigidity, revision b6a67d955. I read all eleven pages of the assembled PDF by PyMuPDF text extraction, cross-checked selected TeX passages, and checked the local sym5-fano-family source for the relative exchange, Betti comparison and content, and frame quotients. I used no brief, previous reports, remote sources or assumed venue. I did not compare the local companion with the archived release byte for byte, reproduce its seed computation, check its earlier geometric cycle construction from scratch, or verify external citations against originals. This assesses the mathematics, not visual layout or release readiness.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee67cf0f9f9
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Theorem 1.1 gives a basis over each integral coefficient ring for a generic arithmetic group. Theorem 1.2 explains the upper bound by determining the entire space of locally finite-orbit vectors and the ideal of the primitive norm. Theorem 1.3 gives simultaneous finite-level injectivity and full affine images for a fixed list outside a finite set. Theorem 1.4 controls many primes at once by letting each useful residue class single out just one possible relation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee529bd41d0
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The strongest conceptual contribution is the use of the cup product at the collision. The braid alone gives dimensions, whereas recovering Frobenius on the surviving lattice permits both the bound after arbitrary finite constant extension and the integral calculation at nineteen. The moving-prime result has independent value because the cost of testing all relations is kept at the scale of testing one. The paper clearly separates arithmetic cohomology over the moving base from assertions on individual fibres. Its comparisons with the previous family's results are proportionate to what I checked. I cannot adjudicate priority or the exact breadth of Cadoret's theorem from these inputs.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee42a807bd2
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+1. Section 2. With the stated covariant convention the fifth tensor twist has weight −1 and its inertia residue twist has weight +1. This kills residues at smooth points over number fields. At a cusp the coinvariant of the split Tate module is trivial, giving the claimed −3 twist after taking residues. The boundary at the two additive points has invertible monodromy minus identity for every allowed prime. The sign exchange follows from the scale changing sign, the odd exponent and the relative identity in sym5-fano-family §6.2. Transfer and the torsion-free boundary quotients preserve primitivity. The finite-level invariant vanishing gives the needed inflation–restriction and duality statements. The compact rank is 12 and the two boundary invariant lines account for the full drop to 10.
+2. Lemma 3.1. On the separating circle the matrix minus identity is invertible even integrally. Normalizing the second cocycle coordinate kills exactly the coboundaries, and conjugation by the product induces the negative unipotent block on the five-dimensional image. The arithmetic argument addresses the vertical divisor. The cyclic section covers kill finite-level inertia, purity applies on the regular local charts, and filtering the cyclic representation avoids averaging over the coefficient prime. In the parameter chart the order divides 2ℓ^n because all positive binomial terms through degree four vanish modulo ℓ^n for exponent ℓ^n. The section a=5 sees this Kummer quotient tamely with full image.
+3. Proposition 3.2. The single cusp leaves parabolic rank five in the special fibre. Compatibility with trace on the proper line makes the rank of the pulled-back pairing a lower bound on the specialization image. Equality with the inertia bound forces the special radical into the kernel, and unimodularity removes any remaining index. This uses no local acyclicity at the collision. On the other summand the successive Frobenius scalars have ratio 1/5 in the image filtration. Duality at the extremes gives ±1/25 on the terminal line, which excludes nonzero vectors fixed by any open subgroup.
+4. Section 4. I checked the symmetric trace recurrence, the norm and flex congruences, the three ambiguous Hasse cases and the cancellations in the two sums. For example the remaining ambiguous nonsplit-root test at 4+i rules out a root because 1−4v^4 is 2 for v nonzero. The split cusp contributes −1 in each trace. Newton gives (145²−12425)/2 = 4300 before division by 125². The known fixed vector determines the reciprocal sign, and the irrational quadratic pair has nonintegral trace −54/25. Evaluating the quartic at 1 gives 136800/15625 and at −1 gives 1800/15625. The Cayley rank argument therefore excludes residual fixed dimension three even at nineteen. A primitive adjugate, the perfect pairing and primitivity of v then give precisely one factor of nineteen. The subsequent induction concerns the original decomposition group, as stated.
+5. Section 5. The elementary congruence lifting, absence of common simple quotients and central sign give the joint linear and translation groups. The central sign lies in the determinant kernel even with coupled determinants. The four inertia estimates apply to every nonzero class by geometric injectivity and simplicity. For ℓ=7 the sum of powers of the unipotent action still vanishes because the block has length six. The fixed-field frame quotient bounds in sym5-fano-family §6.3 remain positive over L(μℓ). Vanishing of invariants on both ends justifies the level-one test for all levels and divisibility.
+6. Section 6. The character moment has off-diagonal error O(R^4 Y²) per pair, bounded by O(X^(3/4)), which is absorbable against X/log X. The geometric images persist because the finite group orders are prime to p. Scalar descent preserves the quotient by the vector line, and its fifth-power eigenvalue with twist is D_p³/s⁵ = 1. The lift count divided by ℓ removes exactly the zero translations. Partition by the unique projective combination therefore permits summation of variances without a further factor ℓ. The frequency separation and Fourier support suffice for the stated second moment. The line-cover excess forces enough missing lines. At q=ℓ the cyclotomic ramification index divides ℓ−1, preserving a nonzero valuation modulo ℓ and hence a transvection. The final bound has the asserted exponents in both ranges of X.
+
+The arithmetic checks above use the displayed formulas. There is no essential search or trusted numerical run in this manuscript. I take the companion's nonvanishing, integral family input and geometric image as imports, along with the standard foundational theorems cited. No conditional conjecture is needed in the deductions I checked.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee38185eca4
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The question on page 1 and the separation of generic and fibre claims orient the reader immediately. The paragraph preceding the collision gives a specific reason to care about Frobenius. The two paragraphs on specialization of the cup pairing deserve to stay together. In §6 the count of vectors minus normalized lifts and the identity for summed densities make the saving transparent. The second application is distinct enough to be read separately after the group lemma.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee28e0d1e30
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+No blocking or substantive finding. I found no gap in the main results under the cited imports.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27aa1-0dc5-732f-a458-9ee1230a1da0
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+M1 (minor, page 1 abstract). “Unique line of finite orbit” can assert uniqueness as a point of projective space. That assertion is false even on the special parabolic group. At ℓ=7 one branch of x+x⁻¹ reduces to 1 since 457 has square root 3 modulo 7. The resulting x²−x+1 has simple roots 3 and 5, distinct from the roots of the other branch. Both lift over Q₇ and yield Frobenius-stable lines, although their nonzero vectors have infinite orbit. This affects the advertised conclusion only. Replace the phrase with “unique line of finite-orbit vectors”, in accord with page 7.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27aa1-0dc4-7695-ac56-a6f4573d0b05
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Minor revision. Correct M1 in the abstract. The body proves the intended statement, and the local calculation and growing-prime application warrant publication for a specialist arithmetic geometry audience on the evidence reviewed.
+
+* Calibrated reading after freezing the cold report
+:PROPERTIES:
+:ID: org:01a27aa1-0dc4-7695-ac56-a6f366416c9d
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+I then read notes/C1643/brief.org. The inferred question, primary audience, proof mechanism, specialization quantifiers and excluded fibrewise upper bound match the approved scope. The adjacent reader can follow the transfer from cycles to a primitive arithmetic class through page 1 and the beginning of page 4. Theorem 1.2 and the example at nineteen make the integral stakes clear. My judgment uses the brief's calibration as supplied. I have not independently sampled the other exemplar papers. M1 remains necessary because the shorthand for a finite orbit can change the object of the assertion.
+
+I recommend one standalone sym5-fano-rigidity. The companion sym5-fano-family supplies the cycles, their content and monodromy. Its fibrewise independence question is already answered there. Determining the entire generic group after all finite changes of constants requires a distinct local theorem with its own integral consequence. Appending it to sym5-fano-family would obscure that change of question. The specialization sections belong here because the fixed-list theorem tests all classes and the varying list asks how far the same pair remains detectable together. The latter proof can use the earlier independence input directly, so it should retain its current status as a separate application. No expansion of the earlier construction or further split seems warranted.

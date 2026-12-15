@@ -1,0 +1,114 @@
+#+title: sym5-fano-rigidity — cold literary referee report
+
+* Inferred identity
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9accf0572851
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+For arithmetic geometers working on Galois representations and algebraic cycles, the question is whether a third independent class can appear over the function field, even after a finite extension of constants. Theorem 1.1 (=thm:rank=) says that the two normalized Abel–Jacobi images form an integral basis of unrestricted first cohomology over every L(u) for every number field L and every ℓ ≥ 7. A reader familiar with elliptic monodromy but less familiar with parabolic cohomology can follow the argument through the rank comparison in Proposition 3.2.
+
+The involution and isogeny reduce the question to one sign. Its classes descend to a parabolic lattice. Collision at five determines inertia. Cup product identifies the fixed part with a smaller special-fibre problem, and monodromy excludes finite-orbit vectors in the complement. Two traces and one known class single out the only possible direction over every finite extension. I will remember that the primitive vector becomes isotropic at nineteen while the fixed space modulo nineteen stays a line. Specialization controls the images of these classes. There is no corresponding upper bound asserted on number field fibres.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9acbb5d3d7bd
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Cold read of papers/sym5-fano-rigidity/sym5_fano_rigidity.pdf from b6a67d955. I read the text of all eleven pages via PyMuPDF, including all proofs, conclusion and references, inspected page thumbnails for overall hierarchy, and consulted the TeX for statement labels. This is not a full-size typesetting inspection. No README in the snapshot. No charter, venue exemplars, earlier reports, independent literature, or computation consulted. Audience comparison deferred.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9aca01dfa657
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The paper converts the previously exhibited pair of classes in [6] into a basis by obtaining a local upper bound and matching the integral lattices. It then proves full joint affine image and injective specialization at every finite level off a finite set for fixed L and fixed finite prime list. For rational parameters a separate sieve permits growing intervals [H^α,2H^α], 0 < α < 1/7, with boundedly many omissions confined to 1 mod 5 and independent of the parameter.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac999ab1c3f
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+A single degeneration controls even extensions ramified at five. That is a strong reason to continue past the first theorem. The second payoff is a way to count all potential residual relations together. The two results belong together because specialization now starts from a known basis, although the quantitative theorem has its own proof idea. The explicit comparison with Cadoret on p.3 is useful for locating the fixed-list assertion. My judgment of relevance takes the paper's account of [6] and [2] as given.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac8c7887456
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Provisionally assumed throughout. I assessed the alignment of language and argument. The abstract has a substantive ambiguity resolved in the proof below. I make no independent certification of imports, priority, trace computations or proofs.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac7d7a6bac2
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The title gives the outcome and the opening question gives it stakes. The first theorem arrives on p.1. The paragraph immediately below distinguishes the generic answer from the fibre question at exactly the right moment. The transition between the two halves works through the short discussion on p.3. The main interruption occurs when the sieve starts before the geometry of its congruence condition is visible. The final application of Lemma 5.1 closes the argument cleanly. No general conclusion is needed.
+
+Scores use 5 for substantial friction, 7 for good specialist writing, 9 for exceptional and 10 for a rare benchmark.
+
+- Structure 8/10. Four opening statements retain a visible hierarchy through the specialization heading.
+- Proof spine 9/10. The braid leaves a precise question for the pairing to answer, pp.2, 4–5.
+- Clarity 8/10. The cut circle gives a concrete model. The choice of test primes on p.8 briefly loses the reader.
+- Elegance 9/10. The equality of ranks in Proposition 3.2 and the disjoint sets on pp.9–10 both make an obstacle disappear visibly.
+- Precision of expression 7/10. Excellent distinction of integral and finite coefficients on p.3, with a significant ambiguity in the abstract.
+- Surprise and delight 9/10. The displayed adjugate on p.7 explains why the exceptional prime measures a norm even without a new fixed vector.
+- Rhythm 8/10. The short count by hand varies the pace after the dense change of characteristic.
+- Economy 8/10. The paper gives completeness arguments room without a separate audit narrative. The abstract's quantitative tail is crowded.
+
+* Passages worth protecting
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac655831aaa
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Keep the question heading, the warning about fibre ranks, and the sentence on p.4 explaining why horizontal eigenvalues alone are insufficient. Keep the explicit comparison of the two ranks on p.5 and the primitive adjugate on p.7. Keep the sentence identifying the lost factor ℓ+1 on p.10. It explains why the geometry of a single quotient is worth the trouble.
+
+* Major comment
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac5d9f72c1b
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+1. High priority, local wording repair. The abstract's “unique line of finite orbit” can mean a point of projective space with finite Galois orbit. The complementary ker N on p.6 is itself a stable line, although Frobenius acts there by a scalar of infinite order. Reuse the precise description on p.7, “only line consisting of finite-orbit vectors”, and locate it in the descended representation at five. This also prevents reading uniqueness on the full two-sign space. Preserve the finite-extension force of the statement. Restricting the description to vectors fixed over the base would lose it.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac42416b374
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+2. Medium priority, §§6.1–6.2. I had to hold s⁵ = Dₚ³ in mind through a page of character estimates before learning what it buys. Move the reason for the condition forward to its first use. The quotient eigenvalue (Dₚ/s)⁵Dₚ⁻² must equal one to make the affine action a translation. Leave the actual construction and independence of the origin in §6.2. Avoid implying that the whole elliptic representation becomes trivial.
+3. Low priority, pp.1–2. “Direct class” appears ahead of its identification, and the reader has to infer which modular parameter goes with A. Pair A and B explicitly with their parameters when first introduced and attach “direct” to A there. Preserve the distinction between the original cycle and the descended primitive vector.
+4. Low priority, abstract. The first sentence reports the prior lower bound without indicating its provenance. Mark it as known, retaining the precise citation and fixed-prime quantifier in §1. If space is tight, compress the description of the two counts before dropping the independence of the omitted primes from the rational parameter.
+
+* Opening architecture
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac34f3ec1d7
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Retain the question and equation, pair the two cycles with their parameters, identify the prior independence result and the open upper bound, then give the normalization and theorem. Keep the immediate warning about number field fibres. Let the one-sign reduction introduce the local theorem and its braid versus Frobenius question before the separate specialization heading. This architecture already works in the body.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac22cef5395
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Minor revision. Resolve comment 1 before publication and preferably make the small relocation in comment 2. The remaining suggestions are optional. The argument has a distinctive explanatory shape and a good specialist pace. I see no reason for structural revision or further expansion on literary grounds.
+
+* Calibrated reading after disclosure of notes/C1643/brief.org
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac1e719bdc8
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+The cold reading matches the approved question, theorem hierarchy, illustrative prime, specialist audience and fibre restriction. I checked the named passages at b6a67d955. As in sym5-fano-family §1 lines 53–66 the covariant convention precedes the first theorem. Here the explicit integral cohomology group and absence of local conditions do real work. Importing the earlier torsion convention could obscure that strength. As in sym5-griffiths-exceptional lines 42–47 the universal quantifiers are clear in the claim itself. Keep the fixed-prime qualifier next to the preceding fibre assertion as well. The opening supplies the geometric origin exemplified by sym5-fano-selmer lines 70–75. For cycle theorists the words “homologically trivial cycles of codimension three” would help at first mention if verified against [6]. Existing treatment of the Abel–Jacobi images and the fibre warning suffices for specialists.
+
+** Standalone judgment
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9ac0a8d6e12f
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Publish as one standalone continuation, subject to technical clearance. Remove everything already credited to sym5-fano-family and what remains still answers a different question. Independence after specialization leaves unrestricted generic cohomology unbounded from above. Identifying its entire integral lattice after every constant extension requires a local argument with its own geometric content. The norm calculation exploits that same pairing and Frobenius polynomial. Keep it here. The quantitative proof could be read separately, but asks how much of the same pair can be detected simultaneously and shares the affine image criterion. Retaining it gives the reader both the fixed-list and growing-list regimes in one place. Do not suggest that the sieve logically requires the generic upper bound. A separate note for the norm or a second paper for the sieve would make the same reader reconstruct the family and conventions again.
+
+** Minimal disposition
+:PROPERTIES:
+:ID: org:01a27aa1-0de3-7025-b983-9abf1cb5a760
+:ADDED: [2026-12-15 Tue 09:55]
+:END:
+Correctness-essential expression is comment 1, checked against pp.6–7. Audience-essential distinctions are already present in Theorems 1.1, 1.3 and 1.4. Comment 2 is the highest-value help for an arithmetic geometer entering the sieve. Comment 3 and the codimension gloss are adjacent-reader help only. Omit renewed caveats about fibre upper bounds or a recap of the construction in [6]. No change to title, scope or recommendation.
