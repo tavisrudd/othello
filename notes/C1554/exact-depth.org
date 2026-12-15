@@ -114,3 +114,14 @@ be taken to be \(\varpi^k s\) itself. No factor
 \(\varpi^{L-m}\) is needed. The uniform bound on the
 fixed trace cost and the integral period test are still
 necessary in this argument.
+
+Terra checked the perturbation independently. Each
+reciprocal pair gives
+\((p^2-p\alpha)(p^2-p/\alpha)=-p^3 x_i\).
+Hence on the fixed target
+\[
+ \det(p^2-V(\Phi))=-p^9\prod_i x_i
+                    =p^6\det(1-V(\Phi)).
+\]
+Keep the \(L\ge m\) proof for the assertion at every
+precision, including those outside the multiples of \(e\).

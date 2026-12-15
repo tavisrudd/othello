@@ -78,7 +78,9 @@ general 5.1 and the finite matching just supplied. Stop
 before the assertion of uniqueness of the entire finite
 part in the proof on that page.
 
-There must be a discrete \(U\)-contributor with that
+As on p. 43 of the proof of 5.3, the pseudocoefficient
+leaves only genuine discrete spectrum on the unitary
+side. There must be a discrete \(U\)-contributor with that
 spherical system and nonzero archimedean traces. Keep
 13 and 29 among the spherical variables in the separation
 to prescribe their unramified characters too. At inert
@@ -210,11 +212,14 @@ Indeed \(g^{-1}s^2=cgc\), and
 on \(s^2\) cancels the fifth power of the norm and
 leaves this minus sign. Equivalently these equations
 give an extension to the unitary L-group by the
-matrix recipe of Mok 2.2.1. Passage to Weil–Deligne
-and Frobenius semisimplification preserves the relation
-(the monodromy relation follows by differentiation
-on open inertia, and semisimple parts commute with
-duality and conjugation). Thus the bounded parameter
+matrix recipe of Mok 2.2.1. Pass to Weil–Deligne on the
+extended parameter, differentiating the relation on
+open inertia for monodromy. Take the semisimple part
+of the extended Frobenius inside the unitary L-group.
+Its square is the semisimple part of the square, and
+the new coset matrix supplies the new pairing. Keeping
+the old pairing while changing just the square would
+not justify the identity. Thus the bounded parameter
 is of the required parity.
 
 With principal untwisted transfer use
