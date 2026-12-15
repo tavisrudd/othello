@@ -132,6 +132,7 @@
 - [2026-12-14 Mon 13:23] [[file:../C1583/index.org][C1583]] — Four-strand projective images and exact integral lifts proved and reviewed in strand-deletion-images, section 5. See C1584.
 - [2026-12-14 Mon 13:23] [[file:../C1584/index.org][C1584]] — Drafted and reviewed strand-deletion-images with all sharp levels, entry tests and successive quotients. Local draft 34cc9572f. Publication undecided.
 - [2026-12-14 Mon 15:26] [[file:../C1445/index.org][C1445]] — Closed per Tavis (2026-12-14): skewness-k3 (v0.1.3, d5dd269), skewness-distribution (v0.8.4, 968ab21), and skewness-peaks (v0.1.1, e7679ac) are all published and pushed; open item 1 (skewness-k3 priority & import audit) split to C1596.
+- [2026-12-14 Mon 19:41] [[file:../C1589/index.org][C1589]] — Combined strand-deletion-images ready locally, see release.org. Tavis handles public release.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -20,5 +20,4 @@ See [[file:../main/sequence.org][the programme order]] for the independent stabi
 :ADDED: [2026-12-14 Mon 11:18]
 :END:
 
-[[file:../C1584/index.org][C1584 · higher-rank layers]] + [[file:../C1583/index.org][C1583 · rank one]] · draft [[file:../C1584/decision.org][strand-deletion-images]] and cold-read the assembled proof.
 [[file:../C1573/index.org][C1573 · projective-nine-signs]] · test the weighted path bound and decide the [[file:../C1573/decision.org][division-field brief]].

@@ -47,3 +47,5 @@ ej and tt. What information escapes the least level? Five characters already sep
 :ADDED: [2026-12-14 Mon 19:41]
 :END:
 Pinned make update and make check passed. Inspected 21-page renders and revised reader routes. Checked license, unchanged protected blocks against baseline and normalized disclosure text against the standard, metadata, inputs, citations, labels, local links and summary count and abstract link. Exporter plan and audit gave 18 files and zero findings. Standalone path absent. Summary patch applies over its own history. Final PDF SHA256 36a5b8bcdda5e0293432654c147dd33ca5bbd9a2add07c04958152af9e26fd2d.
+
+Local v0.1.0 = 6a0892b6211e92c6c7403414d52cfdc23431cbcc. Exporter refused an existing destination when a local shell variable shadowed the intended output. Scoped that variable and materialized into the absent standalone path. Verified before and after the standalone check, all 18 authority files byte-identical, clean tree. Summary forward commit 63934ca, retaining its pre-existing atlas differences. No publication action. Discovery review found only task-owned results.
