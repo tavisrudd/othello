@@ -1,0 +1,170 @@
+#+title: C1640 · The odd component, a close pair and an inertia obstruction
+#+date: 2026-12-15
+
+* Findings
+:PROPERTIES:
+:ID: org:01a27a70-0578-768d-8278-5e9574620fd0
+:ADDED: [2026-12-15 Tue 09:01]
+:END:
+
+1. On 176c2 the symmetric fifth twisted by the **negative
+   fundamental discriminant −3** has exactly two zeros in
+   \(|s-3|<4.6\cdot10^{-7}\), counted with multiplicity,
+   and no others through radius \(10^{-3}\). In particular
+   its central order is either zero or two. This result is
+   independent of the unitary Selmer transfer. It assumes
+   the stated analytic identifications and the native
+   numerical enclosure algorithms. Read [[file:zeros.org][the argument]],
+   [[file:minus3.org][local model]], [[file:zeros-cold.org][cold referee report]] and
+   [[file:derivative-check.org][review disposition and replay instructions]].
+2. The expected source of a class fails for this twist.
+   [[file:inertia.org][The inertia proof]] excludes **every** one-dimensional
+   character ramified at three from the span of marked
+   root-family transports to 176c2, even with arbitrary
+   isogenies. The proof uses the existing 3-adic image
+   proposition, local reduction and a conjugate of one
+   inertia generator per marked edge. Sol proposed the
+   fixed-apartment argument and Astra checked the local
+   comparison. It covers the marked cycle span only.
+3. [[file:test1640.org][Sol's calibration]] succeeds with base 176c2 twisted
+   by \(+11\), using the existing −33 companion. We obtain
+   an exact local period module, also for the
+   [[file:periods.org][higher-conductor odd labels]]. The comparison does
+   not prove primitivity in ambient integral cohomology.
+   On the original base the −3 test remains unresolved.
+4. [[file:analytic1640.org][Terra's multiplicity argument]] explains why even
+   exact orders throughout a fixed odd-degree tame tower
+   over one imaginary quadratic cannot distinguish the
+   two quadratic-part orders. The strict subadditivity
+   and multiquadratic upper-bound tests there are
+   sufficient additional conditions. Neither has been
+   verified. They use the stated Artin and comparison
+   hypotheses of [[file:../C1639/one-companion.org][C1639]].
+
+* ej + tt · two independent routes to deciding the centre
+:PROPERTIES:
+:ID: org:01a27a70-0578-768d-8278-5e9404295003
+:ADDED: [2026-12-15 Tue 09:01]
+:END:
+
+After the component test, ask how much integrality would
+suffice, and which single new class would suffice.
+
+** An explicit index threshold
+:PROPERTIES:
+:ID: org:01a27a70-0578-768d-8278-5e93558694fa
+:ADDED: [2026-12-15 Tue 09:01]
+:END:
+
+Use arithmetic central values \(L_D=L(3,\mathrm{Sym}^5 E
+\otimes\chi_D)\) on 176c2 and put
+\(B_D=|D|^{3/2}L_D\) for negative fundamental D.
+On the analytic inputs below
+\[
+       x=B_{-3}/B_{-11}\in\mathbf Q,\qquad
+       x=0\quad\text{or}\quad
+       \mathrm{den}(x)>5\,700\,000\,000\,000 .
+\]
+The scaling is part of the assertion. The bound is
+not invariant under arbitrary rational changes of scale.
+
+For rationality use [[https://arxiv.org/abs/1106.4249][Grobner–Raghuram, Theorem 7.1.2(1)]],
+the cached source identified in [[file:../C1639/cycles.org][C1639]], read here
+at §7.1. The cuspidal unitary symmetric fifth has
+trivial cohomological coefficient and Shalika multiplier
+one by the [[file:../C1639/shalika.org][exterior-square calculation]]. Its field
+of rationality is the rationals. Indeed after the
+cohomological Satake shift by \(p^{5/2}\) the good
+roots are the degree-five elliptic monomials, whose
+elementary symmetric functions are rational. The
+spherical Hecke eigenvalues have the remaining integral
+powers \(p^{-i(i-1)/2}\), so the rationality assertion
+follows from the cohomological Galois action and strong
+multiplicity one. Both characters are rational and
+odd. At \(m=0,n=3\) the archimedean factor and the
+cohomological sign are identical. The theorem thus
+cancels both periods in the ratio after dividing the
+values by the corresponding cubed Gauss sums. For
+quadratic negative discriminants a Gauss sum is a
+rational multiple of \(\sqrt D\), also if a normalized
+Haar measure is used. Since the quotient of the two
+squared discriminant roots is rational, this gives
+precisely the rationality of x. Equivalently multiply
+the ratio using inverse cubes by the rational factor
+\((3/11)^3\), up to the rational Gauss normalizations.
+No algebraicity of a noncentral derivative is assumed.
+
+By [[file:../C1554/replay.org][the −11 certificate]] \(L_{-11}>5.389\).
+Since \(49\cdot27<1331\), we have
+\[
+ |x|<(3/11)^{3/2}\frac{6.572\cdot10^{-12}}{5.389}
+       <\frac{6.572\cdot10^{-12}}{7\cdot5.389}
+       <\frac1{5.7\cdot10^{12}} .
+\]
+For a nonzero rational its reduced numerator has
+absolute value at least one. More intrinsically the
+required denominator is the exact index
+\[
+ [\,\mathbf Z B_{-11}+\mathbf Z B_{-3}:\mathbf Z B_{-11}\,].
+\]
+An independently controlled rank-one period lattice
+containing both numbers in which the anchor \(B_{-11}\)
+has divisibility at most the displayed threshold would
+prove central order two. This is a conditional criterion.
+The local dyadic ideal of the calibration on a different
+base does not bound this index. The ratio alone does not
+supply a bound on its own denominator.
+
+** A single new Selmer class
+:PROPERTIES:
+:ID: org:01a27a70-0578-768d-8278-5e926f63eca6
+:ADDED: [2026-12-15 Tue 09:01]
+:END:
+
+Alternatively take \(A=E^{(-3)}\). Its companion over
+\(\mathbf Q(i)\) has the central value of the **positive**
+3 twist of E, which exceeds 0.945 in the same C1554
+certificate. At 29 the coefficient is good and the
+quadratic field is unramified. Full residual elliptic
+image for E at 29 persists under this twist. Indeed
+the index-at-most-two restriction contains the perfect
+special linear group, and the twisted determinant is
+unchanged. Hence, under the varying-field transfer
+and analytic imports of C1639 at this new datum, one
+nonzero finite rational class on the twisted fifth
+at 29 forces the −3 centre to vanish. The isolated
+pair then gives order exactly two. Even without those
+imports the geometric obstruction shows that applying
+this route would need a source outside the indicated
+marked span. Merely restricting an original rational
+class to a field containing \(\sqrt{-3}\) leaves it
+in the wrong eigenspace.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27a70-0578-768d-8278-5e912d78b964
+:ADDED: [2026-12-15 Tue 09:01]
+:END:
+
+- **Is the close pair a double zero?** Open. The sign,
+  second derivative and isolating annulus leave exactly
+  the three configurations in zeros.org. Further finite
+  precision on its own cannot certify equality.
+- **Can another isogeny path supply the missing class?**
+  Settled negatively for the entire stated marked span.
+  This leaves genuinely different cycle or Selmer
+  constructions open.
+- **Does the calibrated component generate?** Settled
+  for the indicated local period module with fixed
+  data away from three. Integral comparison to a common
+  rational anchor remains open. A calibration that
+  uses the target nonzero cannot prove it anew.
+- **Next unallocated discriminator.** Work out the
+  exact conversion of the −11 and −3 labels to integral
+  periods on a common level, including the ramified
+  Steinberg integral at 11. Seek an upper bound on the
+  anchor index. A large lower bound for an unknown
+  denominator is not a proof that it is unattainable.
+
+These are private research records, with no priority
+claim or manuscript changes.
