@@ -1,0 +1,77 @@
+#+title: transvection-paths · exact counting and membership at two by a binary obstruction
+#+date: 2026-12-14
+
+* The issue
+:PROPERTIES:
+:ID: org:01a277ae-1314-75d1-b898-d43ee114e775
+:ADDED: [2026-12-14 Mon 20:10]
+:END:
+
+Use Theorem 3.1 of [[file:../../papers/transvection-paths/directions.tex][transvection-paths]]. The integral chart gives a surjection even for repeated, dependent or nonprimitive directions. Counting its symmetric parameters generally overcounts the image. At odd primes the Cayley transform removes the problem. Here is a linear method that works at every prime, including two.
+
+Let R be \(\mathbf Z_p/p^k\), \(k\ge1\), with D the image of the path lattice \(\mathcal D\) in matrices over R. Write \(V^\#=V^t J\), where J is alternating invertible in fixed coordinates, and \(\Omega=V^t JV\). Let \(r(C)=VCV^t\), \(\partial C=C-C^t\). Recall that D is transpose stable and \(D\Omega D\subseteq D\). The latter follows by concatenating two walks, paying the pairing toll between them. Put
+\[
+ S=\{Z\in D:Z=Z^t\},\quad
+ M=\ker(r|_D),\quad
+ N=\{C\in D:VC=VC^t=0\},\quad
+ N_{\rm alt}=\{C\in N:C^t=-C,\ C_{ii}=0\}.
+\]
+The target \(T=N_{\rm alt}/\partial N\) is killed by two since \(\partial A=2A\) on alternating matrices. Thus T vanishes at odd primes and is a binary vector space at two. All matrices and kernels here are taken *at the requested precision*. Reducing an integral kernel need not give the modular kernel.
+
+* Linearization theorem
+:PROPERTIES:
+:ID: org:01a277ae-1314-75d1-b898-d43d843b6941
+:ADDED: [2026-12-14 Mon 20:10]
+:END:
+
+For a proposed g write \(Y=(g-I)J^{-1}\). First solve two linear systems simultaneously in \(C\in D\):
+\[
+   r(C)=Y,\qquad V\partial C=Y^t J VC.                    \tag{1}
+\]
+Write \(A_Y\) for this affine solution set and \(U_Y\) for the homogeneous kernel (keeping the same multiplier \(Y^t J\)). If the system is inconsistent, g is absent. Otherwise choose any \(C_0\in A_Y\). Set
+\[
+ F(C)=\partial C-C^t\Omega C,\qquad
+ b_Y=[F(C_0)]\in T,\qquad
+ L_Y(X)=[F(C_0+X)-F(C_0)]\quad (X\in U_Y).
+\]
+Then \(L_Y\) is additive. The matrix g belongs to the finite image precisely when \(-b_Y\in\operatorname{im}L_Y\). No independent symplectic test is necessary. At two the last test is one linear system over \(\mathbf F_2\). It suffices to evaluate the displayed differences on any additive generating set of \(U_Y\).
+
+Proof. By the chart g is in the image exactly when some \(C\in D\) satisfies \(r(C)=Y,\ F(C)=0\). This equivalence also holds over R: the identities for the change of variables hold modulo \(p^k\), and every permitted symmetric parameter lifts. The equation \(VF(C)=0\) becomes the second equation of (1), since \(VC^t\Omega C=r(C)^tJVC\). As F is alternating, this puts \(F(C)\) in \(N_{\rm alt}\) for every \(C\in A_Y\).
+
+If \(X,X'\in U_Y\) then \(r(X)=r(X')=0\), so \(X^t\Omega X'\in N\) by multiplying on the left by V or on the right by \(V^t\). The second difference of F is exactly \(-\partial(X^t\Omega X')\). This proves additivity in T. Finally \(N\subseteq U_Y\), and for \(W\in N\),
+\[
+ F(C+W)=F(C)+\partial W
+\]
+because \(\Omega W=W^t\Omega=0\). A zero of the obstruction therefore lifts to an actual zero by one linear solve in N. Necessity is immediate.
+
+The identical criterion works over \(\mathbf Z_p\) for the closed group, with all modules computed there. At two the finitely generated quotient T is again a finite binary vector space. No choice of half of an alternating matrix is needed.
+
+* Counting theorem
+:PROPERTIES:
+:ID: org:01a277ae-1314-75d1-b898-d43ca2ccdba6
+:ADDED: [2026-12-14 Mon 20:10]
+:END:
+
+At \(Y=0\) choose \(C_0=0\) and put \(U=U_0=M\cap\ker(V\partial)\). Define
+\[
+ \phi(X)=[\partial X],\qquad
+ \psi(X)=[X^t\Omega X]\quad (X\in U).
+\]
+Both are additive into T. If \(H_k\) denotes the finite image, then
+\[
+ |H_k|=\frac{|S|\,|\partial N|\,|\operatorname{im}(\phi-\psi)|}{|U|}
+       = |r(S)|\,\frac{|\operatorname{im}(\phi-\psi)|}{|\operatorname{im}\phi|}.       \tag{2}
+\]
+
+Proof. Use the free hyperbolic lift in Theorem 3.1. Its column matrix is split injective, so over R the lifted group has order \(|S|\), with no collisions of parameters. Its reduction homomorphism onto the desired image has kernel parametrized bijectively by the distinct matrices C with \(r(C)=0,F(C)=0\). This says nothing about injectivity in the original space.
+
+Exactly \(|U|/|\operatorname{im}(\phi-\psi)|\) elements of U have zero obstruction. They are a union of N-cosets. In each such coset the fraction of actual zeros is \(1/|\partial N|\), by translation. Divide the order of the lifted group by this kernel size. For the second equality repeat the count with the equation \(\partial C=0\) in place of \(F(C)=0\). The linear kernel is \(S\cap M\) and its order is \(|U|/(|\operatorname{im}\phi|\,|\partial N|)\).
+
+The first factor on the right of (2) is computed by the ordinary Smith count in the paper. For odd p it gives the entire answer. At two the change in the binary logarithm is the rank of \(\phi-\psi\) minus the rank of \(\phi\). In absolute value this is at most \(\dim T\le n(n-1)/2\) for n directions: \(N_{\rm alt}\) is a submodule of the free module of alternating arrays of that rank over a principal ideal ring. All operations in (1) and (2) are linear module operations and quadratic evaluations on generators. In particular there is no enumeration of the chart.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277ae-1314-75d1-b898-d43bac8275ff
+:ADDED: [2026-12-14 Mon 20:10]
+:END:
+The quadratic condition survives reduction but its second difference is a removable skew part. This uses a simultaneous left and right kernel, which is lost if one merely counts linear images of symmetric arrays. The rank formula is exact even if the two ranks always agree. It remains to find an example of unequal ranks or prove that this is impossible. A nonzero target T alone does not settle the issue.
