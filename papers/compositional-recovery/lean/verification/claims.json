@@ -168,13 +168,13 @@
       "id": "plane-test",
       "manuscript_label": "prop:plane-test",
       "status": "absent",
-      "statement": "For every q two problems agree on both thresholds on all dual lines and through length three, but have equation costs min(6,m) and min(6,m+1) and operational costs m and m+1 on dimension-two duals of length m+1 for every 3 <= m <= q+1. The first cost at m=q+1 meets the rank reduction bound with no rank-one optimum.",
+      "statement": "For each q and t >= 2 the two thresholds can agree at all dual dimensions below t and all lengths through t+1 but differ at dimension t and length t+2. For m=t+1, and also 3 <= m <= q+1 when t=2, at length m+1 the operational costs are m,m+1, with equation costs capped at t+4. At t=2,m=q+1 the smaller optimum meets the rank reduction bound without a rank-one optimum.",
       "terminals": [],
-      "objects": "Two projective column sets each missing one point, a common target plane, and outer dual tests.",
-      "hypotheses": "Extension degree three, target dimension two, helper bases outside the target plane, fixed leaf boundary and nonzero outer projection.",
-      "conclusion": "For every q two problems agree on both thresholds on all dual lines and through length three, but have equation costs min(6,m) and min(6,m+1) and operational costs m and m+1 on dimension-two duals of length m+1 for every 3 <= m <= q+1. The first cost at m=q+1 meets the rank reduction bound with no rank-one optimum.",
+      "objects": "Two projective column sets each missing one point, a common target hyperplane, and outer dual tests.",
+      "hypotheses": "Extension degree t+1, target dimension t >= 2, common helper basis outside the target, fixed leaf boundary and nonzero outer projection.",
+      "conclusion": "For each q and t >= 2 the two thresholds can agree at all dual dimensions below t and all lengths through t+1 but differ at dimension t and length t+2. For m=t+1, and also 3 <= m <= q+1 when t=2, at length m+1 the operational costs are m,m+1, with equation costs capped at t+4. At t=2,m=q+1 the smaller optimum meets the rank reduction bound without a rank-one optimum.",
       "cautions": "Human proof only. Sharp for the cost bound in the rank reduction argument. No assertion of optimal general test length.",
-      "statement_digest": "1a174ebb4eb9f727aef27a82bd36e9cef1d55d8ca2342f6288e005d98646e9d3"
+      "statement_digest": "1d73b8fbe0f6d9a0b96188ba5213d46c1a32a04683f62088207af68a36d982b6"
     },
     {
       "id": "all-rank-bottleneck",

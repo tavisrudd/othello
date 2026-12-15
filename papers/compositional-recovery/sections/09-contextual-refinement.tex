@@ -313,92 +313,102 @@ the constructed line separates.
 \proves{cor:bounded-contextual-state}%
 \end{proof}
 
-\begin{proposition}[Where dual lines cease to suffice]
+\begin{proposition}[Sharp dual dimension]
 \label{prop:plane-test}
 \coverage{absent}%
-For every $q$ there are two problems with $k=3$ and the same target
-plane whose two thresholds agree on every dual line and in
-every context of length at most three. For each $3\leq m\leq q+1$,
-a context of length $m+1$ and dual dimension two gives operational
-thresholds $m$ and $m+1$. The equation thresholds are
-$\min(6,m)$ and $\min(6,m+1)$ respectively. At $m=q+1$ the smaller optimum attains the bound
+For every $q$ and $t\geq2$ there are two problems with $k=t+1$ and
+the same target $t$-space whose two thresholds agree whenever the dual
+dimension is less than $t$ or the length is at most $t+1$. A test of
+dual dimension $t$ and length $t+2$ gives $t+1$ and $t+2$ respectively
+for both thresholds.
+
+More generally take $m=t+1$, or any $3\leq m\leq q+1$ when $t=2$.
+At length $m+1$ the examples give operational thresholds $m$ and
+$m+1$ and equation thresholds $\min(t+4,m)$ and $\min(t+4,m+1)$.
+For $t=2$ and $m=q+1$ the smaller optimum attains the bound
 $(q+1)(k-2)$ in the preceding proof without a rank-one optimum.
 \end{proposition}
 
 \begin{proof}
-Take $L=\F_{q^3}$, $u=1$, $v=z\in L\setminus\F_q$ and
-$T=\langle u,v\rangle_{\F_q}$. In trace coordinates use one column per
-projective point of $L$ except one, omitting $[z]$ in the first problem
-and $[1]$ in the second. Use the same basis $z^2,z^2+1,z^2+z$
-outside $T$ for $J$, and the remaining columns for $P$. At least two
-directions of $T$ remain in $P$.
+Let $T$ be a hyperplane of $L$ with basis $u_1=1,u_2=z,\ldots,u_t$
+over $\F_q$. Use one column per projective point of $L$ in trace
+coordinates except for $[z]$ in the first problem and $[1]$ in the
+second. For $w\notin T$ use the common basis $w,w+u_1,\ldots,w+u_t$
+for $J$, and all remaining columns for $P$. The surviving points of
+$T$ span it since $t\geq2$. Each inner dual distance is three by
+projectivity and a collinear triple on a line avoiding the omitted point.
 
-Consider an external repair with insufficient local part. A target
-label of rank one requires at least two local helpers to recover its
-kernel, since no basis point lies in $T$. Conversely any prescribed
-label direction $[s]$ works at local cost two. Omit a basis column on
-which $s$ has nonzero coefficient, then project $T$ along the other
-two columns onto $\langle s\rangle$. The projection is nonzero since
-those two columns do not span $T$.
+Write $\lambda$ for scalar cost, one on available points, two at the
+omission and zero at zero. The local cost of spanning $T$ is $t+1$
+since every local column lies outside $T$. Any prescribed target
+label direction $[s]$ works at local cost $t$. Omit a basis column
+on which $s$ has nonzero coordinate and project $T$ along the others
+onto $\langle s\rangle$. Conversely a rank-one target label needs
+at least $t$ local helpers to cover its kernel, by the same
+outside condition.
 
-On a dual line with zero target entry the threshold is infinite.
-Otherwise normalize that entry to one and write the nonzero external
-entries as $\alpha_1,\ldots,\alpha_p$. Every plane is spanned by two
-available points. Thus a target label of rank two costs at least $2p$
-externally, attained with no local helpers. The threshold is
+For any outer dual $D$ let $p$ be the least external weight of a word
+with nonzero target entry. If none exists, $\varepsilon=\infty$.
+Otherwise a rank-one label map costs at best
 \[
- \min\left\{2p,\ 2+\min_{s\ne0}\sum_{i=1}^p\lambda(\alpha_i s)\right\},
+ t+\min_{b\in D,\ b_j\ne0}\sum_{i\ne j}\lambda(b_i).
 \]
-where $\lambda$ costs one on available points and two on the missing
-point. Scaling $s$ by $z^{-1}$ transports the first minimum over
-scalars to the second problem. The only further nontrivial case
-through length three has dual $(aX+bY,X,Y)$ with $ab\ne0$.
-Choose independent directions in $T$ whose respective multiples by
-$a^{-1},b^{-1}$ are available. Each choice excludes at most one
-point before imposing independence. The cost is two by dimension.
-One zero coefficient leaves a one-block external repair of cost two.
-Two give a zero target entry and infinite operational cost.
+This agrees for both problems by scaling $b$ by $z^{-1}$.
+If $p<Q=(q^{t+1}-1)/(q-1)$ the value is $t+p$, since each active
+entry forbids just one projective scaling. If $p\geq Q$ any operational
+repair needs at least $p$ external helpers. Since
+$Q>(q+1)(t-1)$, the proof of Corollary~\ref{cor:bounded-contextual-state}
+then guarantees a rank-one optimum.
 
-Now choose $m$ distinct directions $[a:b]$ over $\F_q$, with fixed
-representatives, and use the dual
+Suppose $p<Q$. With $a$ insufficient local helpers the target label
+has rank $h\geq t$ for $a=0$ and $h\geq t+1-a$ otherwise, by projection
+modulo the local span. Deleting any $p-1$ external blocks leaves
+external labels of joint rank at least $h$. Indeed a target argument
+annihilated by all remaining blocks must have zero target label by
+definition of $p$. Thus at least $h$ external helpers remain.
+Deleting $p-1$ active blocks shows that the total cost is at least
+$t+p$ if $a>0$ and at least $t+p-1$ otherwise.
+
+For $p=1$ both attain $t$ by realizing a scalar multiple of $T$
+in one block. Removing one projective point leaves every $t$-space
+spanned since $t\geq2$. For $p\geq2$ a difference therefore requires cost
+$t+p-1$ with no local helpers. Each active block then costs one,
+since we could include any heavier block in the deletion. Hence the
+length is at least $t+p$. The external maps have joint rank $t$
+and each takes values in a single base-field line. Select $t$
+independent coefficient functionals. On those blocks the label
+matrix in a target basis is invertible over $L$, being an invertible
+base-field matrix scaled by nonzero row factors. Thus $\dim_L D\geq t$.
+
+For equations the price is the minimum of $\varepsilon$, $t+4$ and
 \[
- \{(uX+vY,(aX+bY)_{[a:b]}): X,Y\in L\}.
+ t+1+\min_{0\ne b\in D}\sum_{i\ne j}\lambda(b_i).
 \]
-Regard $X,Y$ as $\F_q$-linear functions on $T$ in a repair. If their
-joint image spans an $L$-line, at least $m-1$ external maps are
-nonzero. Joint rank two over $\F_q$ then costs at least $2(m-1)>m$.
-Joint rank one costs at least $m+1$, attained by taking an $\F_q$-pair
-annihilated by one chosen direction, scaling to an available point
-and using the local projection above.
+Indeed a sufficient local part spans $L$. Zero labels require an external
+dual word. Otherwise evaluating the labels at one argument gives the
+last lower bound. Conversely multiply a minimizing word by a nonzero
+functional and realize its target residual on $J$. This gives escape
+at cost at most the displayed term. Again the last term is invariant under scaling between
+the two problems. This proves the agreements.
 
-If the joint image spans $L^2$, every external map is nonzero.
-Cost $m$ forces zero local helpers and rank one at every external
-block. Two external maps have distinct kernels, since otherwise their
-joint image would span only a line. A third is a combination of both
-with nonzero base-field coefficients. It can have rank one only if
-their image lines coincide. Hence $X,Y$ take values in the same
-available direction $[s]$, and the target equation forces $T=sT$.
-Only $[1]$ stabilizes $T$, since any scalar outside $\F_q$ generates
-$L$ as an algebra. Conversely, when $[1]$ is available take $X,Y$
-to be the coordinate functions in the basis $u,v$. This gives cost $m$.
+To separate, use the dual with target entry $\sum_i u_i X_i$ and
+external entries $XG$ for $X\in L^t$. Take $G$ over $\F_q$ with
+the $t$ identity columns followed by the all-ones column. For $t=2$
+extend as needed by distinct projective directions. Every $t$ columns
+are independent, so $p=m-t+1$ by taking a base-field word vanishing
+at $t-1$ columns. Its target entry is nonzero by independence of
+the $u_i$.
 
-For equations, local recovery costs three and the inner dual distance
-is three by projectivity and a collinear triple. Thus zero labels
-cost six for escape. On lines touching the target the equation cost
-is the smaller of six and the operational cost, since a nonzero target
-label still needs the same lower bounds. On lines missing the target
-replace $2p$ and the initial two in the displayed minimum by six and
-three respectively. Indeed local recovery is necessary and one nonzero
-scalar suffices for the external optimization. For dual dimension two
-at length three the equation cost is two if $(a,b)\ne(0,0)$ and four
-otherwise, by adding one external coefficient to local recovery in
-the latter case.
-
-Finally in the $m$-direction test a nonzero label system activates
-at least $m-1$ external blocks. With sufficient local part it therefore
-costs at least $3+(m-1)$. With insufficient local part it costs at
-least $\varepsilon$. Since both zero-label escape and an operational
-optimum are available, $\Gamma=\min(6,\varepsilon)$.
-\uses{lem:outer-column-types,prop:prescribed-coset-composition,thm:minimal-support-confinement,thm:main}%
+Cost $m$ forces each external map to have rank one, with no local
+helpers. The maps $X_i$ have independent coefficient functionals
+since the target label is the identity. Their sum has rank one,
+so their image lines coincide, say at $[s]$. The target equation
+forces $sT=T$. Such scalars, together with zero, form a subfield
+whose degree divides both $t$ and $t+1$. Thus only $[1]$ works.
+When available, the coordinate functions of $T$ give cost $m$.
+Otherwise the rank-one construction gives $m+1$. Every nonzero
+external word has weight at least $p$, so the equation formula gives
+the asserted truncations.
+\uses{lem:outer-column-types,prop:prescribed-coset-composition,thm:minimal-support-confinement,thm:main,cor:bounded-contextual-state}%
 \proves{prop:plane-test}%
 \end{proof}

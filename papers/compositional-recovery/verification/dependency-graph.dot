@@ -58,6 +58,7 @@ digraph manuscript {
   "Zhang:tuple-coset-support" -> "prop:prescribed-coset-composition" [style=dotted];
   "Zhang:tuple-coset-support" -> "thm:ungated-ranked-confinement" [style=dotted];
   "cor:all-rank-bottleneck" -> "cor:positive-density" [style=solid];
+  "cor:bounded-contextual-state" -> "prop:plane-test" [style=solid];
   "lem:outer-column-types" -> "cor:bounded-contextual-state" [style=solid];
   "lem:outer-column-types" -> "prop:plane-test" [style=solid];
   "prop:associated-pair" -> "prop:relative-profile" [style=solid];
