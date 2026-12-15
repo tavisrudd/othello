@@ -374,7 +374,6 @@ exhaustive run that is not kept.
 - *Open:* the items below. None is needed for this card's gate.
 
 * Open
-- Exact separating lengths for several families in closed form (section C).
 :PROPERTIES:
 :ID: org:01a27b01-0484-7767-9d17-92ac943b5984
 :ADDED: [2026-12-15 Tue 11:39]
