@@ -1,0 +1,238 @@
+#+title: C1624 · Cycle powers, the Turán constant and continuity
+#+date: 2026-12-14
+
+* Scope and finding
+:PROPERTIES:
+:ID: org:01a277db-c754-778a-91c8-a2a98f33ace4
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+Targeted source comparison for [[file:theta.org][the two cusp exponents]] and
+[[file:uniform.org][the arithmetic correction]]. Zero sources read at full text.
+The key comparison uses theorem statements in primary texts. This is a
+bounded check without a novelty verdict, manuscript wording or claim of
+citation closure.
+
+The useful distinction is between continuity and rates. Via the Turán
+problem, the continuity needed at every rational was already available
+in 2006. The rational extremal polynomial and its positivity are also in
+the Turán literature. The uniform estimate \(\Theta(q)=q+O(1/q)\) is
+another earlier consequence. The passages inspected give neither the
+one-sided exponents \(1\pm 2/a\) at reduced \(a/c>2\) with their positive
+constants nor the explicit periodic coefficient in the uniform estimate.
+This observation covers only the passages listed below.
+
+* Translation and comparison
+:PROPERTIES:
+:ID: org:01a277db-c754-778a-91c8-a2a872674559
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+My deductions use \(q=p/b\ge2\) reduced, \(h=b/p\), and
+\(E_q=C_p^{b-1}\). Write \(\Theta(q)=\vartheta(E_q)\) as in the task.
+Let \(A_T(h)\) be the largest integral on the period-one circle of an even
+continuous positive definite function taking value 1 at zero and vanishing
+for \(h\le |t|\le1/2\).
+
+1. The rational LP in GM, Theorem 2, maximizes \(s_0\) over probability
+   weights whose cosine transform vanishes on \(b,\ldots,p-b\). Symmetrize
+   to remove imaginary parts. This is the theta LP of the complement
+   divided by p. Indeed averaging a trace-one positive semidefinite matrix
+   over cyclic shifts makes it circulant, with eigenvalues \(s_j\).
+   Its entries at offset l are \(p^{-1}\sum s_j e^{2\pi ijl/p}\), and
+   the sum of entries is \(p s_0\). The theta product identity BPT (2)
+   therefore gives
+   \[
+     A_T(b/p)=\vartheta(\overline E_q)/p=1/\Theta(q).
+   \]
+   In particular the endpoint at 2 and the fixed small b cases have
+   exact antecedents in GM, Theorems 3–5.
+   At \(q=2+1/b\), GM Theorem 4 gives
+   \(1/A_T(1/q)=1+\sec(\pi/(2b+1))\).
+   The quadratic coefficient \(\pi^2/8\) follows on this sequence,
+   and monotonicity supplies the squeeze for all arguments.
+
+2. I06, Theorem 1, gives continuity of \(A_T\) throughout \((0,1/2]\).
+   Thus \(1/A_T(1/q)\) is a continuous extension on \([2,\infty)\).
+   This supplies both one-sided limits of theta at every rational.
+   DBBZ, Remark 3.11, explicitly leaves left continuity of theta at
+   noninteger rational points open. This translation answers that
+   specific question. General asymptotic spectrum distance and Shannon
+   capacity are separate. DBBZ already gives right continuity and
+   reports prior integer left continuity. The new task comparison should
+   emphasize constants and rates. Continuity extends estimates through
+   rational arguments to real ones by approximation, including the
+   continuous periodic coefficient of the first correction.
+
+3. There is an exact earlier route to the positivity needed in
+   [[file:oscillation-audit.org][the grid calculation]]. In II10, §§7–8,
+   swap their p,q to our b,p. Let \(R=b^{-1}\pmod p\) and
+   \(F=f_{b,p}\), \(c=\widehat F_0\), using their period-p Fourier
+   convention. By Lemma 1 and the identity just before Lemma 2,
+   \(F(0)=1\), the Fourier coefficients through degree \(b-1\) are
+   positive, and the grid samples are nonnegative with zeros precisely
+   at \(\pm R j,\ 1\le j<b\). Indeed the folded residues are exactly the
+   folded \(\lfloor ip/b\rfloor\), since
+   \(b\lfloor ip/b\rfloor\equiv-(ip\bmod b)\pmod p\).
+   Thus
+   \[
+      \mu_l=\frac{F(Rl)}{p c}
+   \]
+   is a nonnegative probability with all required zeros, for every
+   reduced ratio. Its cosine weights at folded \(Rj\) are
+   \(\widehat F_j/c\), and its atom is \(1/(pc)=A_T(b/p)\) by II10,
+   Theorem 1. This supplies the sample signs without an asymptotic
+   argument. The normalized degree-\((b-1)\) polynomial in cosine is
+   determined by its zeros. Averaging it over b equally spaced points
+   extracts c and gives the BPT product formula for \(pc=\Theta(q)\).
+   II10 attributes the rational solution to earlier work. Credit both
+   routes, distinguishing the graph interpretation from the polynomial.
+
+4. In II10, Theorem 3, the irrational extremal transform has a product
+   with zeros \(\lfloor jq\rfloor,\lceil jq\rceil\), \(j\ge1\), and their
+   negatives. Its ratio to the value at zero, evaluated at \(nq\), gives
+   precisely the paired factors in the irrational version of \(R_n\)
+   in uniform.org. The rational periodization and the arithmetic
+   expansion require their own argument.
+
+5. GM, Theorem 1, and II10, §6, attribute \(A_T(h)=h+O(h^3)\) to G01.
+   This gives the uniform order \(q+O(1/q)\) immediately by reciprocation.
+   BPT, Theorem 5.1, has a fixed-b asymptotic with a size restriction
+   for its explicit bound. BPZ, Theorem 1.2, is a limit for Shannon
+   capacity. The stronger arithmetic target in Turán notation is
+   \[
+      A_T(h)=h+2h^3\sum_{n\ge1}\frac{\{n/h\}(1-\{n/h\})}{n^2}
+                 +O(h^4).
+   \]
+   The error is absolute even when the sum is small.
+   As a check at odd \(p\), GM Theorem 3 gives
+   \(\Theta(p/2)=p\cos(\pi/p)/(1+\cos(\pi/p))\).
+   Thus the coefficient of \(1/q\) in \(q-\Theta(q)\) at half-integers
+   is \(\pi^2/16\), agreeing with the sum over odd n in uniform.org.
+
+* Read-depth register
+:PROPERTIES:
+:ID: org:01a277db-c754-778a-91c8-a2a75ecc6da0
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+The arXiv keys below identify cached preprints fetched from the
+corresponding arXiv PDF endpoint. I used the text extractions, with no
+transfer of these checks to other versions.
+
+- GM · D. V. Gorbachev and A. S. Manoshina, Turan Extremum Problem for
+  Periodic Function with Small Support. Depth *partial*. Preprint v1,
+  opening discussion, Theorem 1, definition of \(S_1\), statement of
+  Theorem 2 and special cases in statements 3–5. Cache
+  =arXiv:math/0211291=, SHA-256
+  =9c68601a4a2181c64cfaf391f280c795fc8e40e7425af4fd7a17024709b4535b=.
+- I06 · V. I. Ivanov, On the Turán and Delsarte problems for periodic
+  positive definite functions. Depth *partial*. Published Russian
+  article, Mat. Zametki 80:6 (2006), 934–939. Math-Net PDF via web
+  reader from [[https://www.mathnet.ru/eng/mzm3369][10.4213/mzm3369]],
+  p. 934, definitions and Theorem 1. Direct PDF cache download returned
+  HTTP 403. II10, Theorem 2, independently supplies an accessible text.
+- II10 · V. I. Ivanov and A. V. Ivanov, Turán problems for periodic
+  positive definite functions. Depth *partial*. Published English
+  [[https://ac.inf.elte.hu/Vol_033_2010/doi/219_33.pdf][journal PDF]],
+  Annales Univ. Sci. Budapest., Sect. Comp. 33 (2010), 219–237, abstract,
+  §6 historical statements, §7 sets, §8 Lemmas 1–3 and Theorem 1,
+  §9 Theorems 2 and 3 and the displayed extremal transform, bibliography
+  entries 2 and 17–20. Journal-volume-page key =ELTE:33-2010-219=
+  (no DOI on the volume entry), SHA-256
+  =b53aa995c43c98fb8f536177b5b5054a79354b628efed70643238b44bad46305=.
+- G01 · D. V. Gorbachev, Extremum Problem for Periodic Functions
+  Supported in a Ball. Depth *secondary only* for the order estimate,
+  via GM Theorem 1 and II10 §6, both partial. Math-Net abstract for
+  [[https://www.mathnet.ru/eng/mzm508][10.4213/mzm508]] confirms the setting.
+  The web PDF text was garbled and direct access returned HTTP 403.
+- The earlier rational solution in II10 references 17–19 has depth
+  *secondary only* via II10 §6 and bibliography (partial). In particular
+  Ivanov–Rudomazina, [[https://www.mathnet.ru/eng/mzm2552][10.4213/mzm2552]],
+  had a Math-Net record but its PDF link returned article metadata
+  and direct access returned 403. No allocation of the separate steps
+  among those three sources is inferred.
+- BPT · C. Bachoc, A. Pêcher and A. Thiéry, On the theta number of
+  powers of cycle graphs. Depth *partial*. Preprint v1, identity (2),
+  Proposition 3.1 and Theorem 5.1 including the preceding comparison.
+  Cache =arXiv:1103.0444=, SHA-256
+  =f5f2f765802cd67b12fd67e5a9f520a51ea506ad17d87cf3a5f0bec66308c61c=.
+- DBBZ · D. de Boer, P. Buys and J. Zuiddam, The asymptotic spectrum
+  distance, graph limits, and the Shannon capacity. Depth *partial*.
+  Preprint v2, Theorem 3.6, §3.2 opening and Remark 3.11. Its attribution
+  of left continuity at integers to Schrijver and Polak, [Pol19a] ch. 9,
+  has depth *secondary only* via those two DBBZ passages. Cache
+  =arXiv:2404.16763=, SHA-256
+  =22321687320721c3db937b2daaaf5587632d9a834494fb05373f80ac3d622ddf=.
+- BPZ · P. Buys, S. Polak and J. Zuiddam, A group-theoretic approach
+  to Shannon capacity of graphs and a limit theorem from lattice
+  packings. Depth *partial*. Preprint v1, statements of Theorems 1.1
+  and 1.2 and the figure discussion comparing theta with the ratio.
+  Cache =arXiv:2506.14654=, SHA-256
+  =79eafc3f75fd689d196883bfd08540472c6ea1e8e8b78ff37ccbc546393da315=.
+- Other opened records, depth *abstract/metadata only* via Math-Net,
+  are [[https://www.mathnet.ru/eng/mzm143][10.4213/mzm143]]
+  (web PDF text garbled and direct download HTTP 403) and
+  [[https://www.mathnet.ru/eng/sm9057][10.1070/SM9057]].
+  The page for cheb603 was inaccessible via web open. No conclusion
+  from these gaps. Conference and repository snippets were search leads.
+
+* Search register
+:PROPERTIES:
+:ID: org:01a277db-c754-778a-91c8-a2a6d288ed30
+:ADDED: [2026-12-14 Mon 21:00]
+:END:
+
+Web search on 2026-12-14 Pacific time. Each bracket gives the number
+of returned result blocks, counting duplicates. I screened returned
+titles or header fragments for periodic positive definite functions,
+Turán extrema, cycle powers, circular or fraction graphs and continuity.
+I inspected snippets selectively for results suggesting exact formulas,
+rates, continuity, singularities or links to primary texts. I followed
+the selected records above. Zero means an explicit empty-result response.
+This was not a citation graph enumeration. MathSciNet, zbMATH Open,
+Google Scholar and systematic forward trees were NOT COVERED.
+
+For II10 metadata I also checked the journal contents page
+https://ac.inf.elte.hu/Vol_033_2010/V_33_index.html and requested the
+following three Crossref records by title and author. The response
+had status ok, with three unrelated titles. This lookup only motivated
+the cache key and does not rule out a DOI.
+
+#+begin_example
+https://api.crossref.org/works?query.title=Turan%20problems%20for%20periodic%20positive%20definite%20functions&query.author=Ivanov&filter=from-pub-date:2010-01-01,until-pub-date:2010-12-31&rows=3&select=DOI,title
+#+end_example
+
+#+begin_example
+1. [17] "fraction graphs" "Lovász theta" continuity asymptotics integer powers cycles
+2. [19] "theta number" "powers of cycle" Bachoc asymptotic estimates Lovasz 2026
+3. [19] Turán extremal problem circle interval positive definite rational continuity asymptotics integer Ivanov Rudomazina
+4. [19] "Turán" "periodic" "small support" Ivanov asymptotic A(h) rational extremal
+5. [14] "задаче Турана" периодических функций Иванов асимптотика A(h) Ганзбург непрерывность
+6. [0] "fraction graphs" theta continuity open question "theta" 2026 site:arxiv.org integer
+7. [14] "left-continuity" "fraction graphs" theta Polak Shannon capacity 2026
+8. [14] "Lovász" "Turán" "fraction graphs" continuity theta graph limits positive definite circle
+9. [18] "Turan" "Ivanov" "Rudomazina" A(h) positive definite periodic asymptotic small h nonnegative Fourier rational
+10. [12] "непрерывность" "задача Турана" периодических "Иванов" Балаганский A(h) положительно определенных функций
+11. [12] "Ivanov" "Rudomazina" "continuity" Turan problem periodic positive definite function exact rational continuity
+12. [18] "continuity" "Turán constant" circle interval compact abelian group Delsarte extremal domain
+13. [18] "Lovász theta" "fraction graphs" "left" 2026 graphs continuity arxiv limits E_p/q
+14. [18] "On the Turán and Delsarte problems for periodic positive definite functions" Ivanov continuity
+15. [14] "Ivanov" "continuity" "extremal value" Turán rational h Revesz
+16. [18] "О задачах Турана и Дельсарта" Иванов положительно определенных непрерывность
+17. [12] "Turán" "periodic" "small support" Ivanov Gorbachev "asymptotics" Turan constant function Fourier exact formula h oscillation as h tends to zero
+18. [15] "задачи Турана" "асимптотика" положительно определенных периодических функций носитель малый h Иванов Горбачев точная
+19. [0] "задаче Турана" периодических функций "асимптотическая формула" "маленьким носителем" Рудомазина Иванов
+20. [16] "Lovász theta" "powers of cycles" circular complete graphs asymptotic values Bachoc Pêcher Thiéry derivative singular
+21. [18] D.V. Gorbachev 2001 ball "periodic" Mathematical notes extremal problem O(h3) support Fourier
+22. [13] "Turán" "periodic" interval "continuity"  irrational h "Ivanov" explicit solution graph theta rational formula A_T(h) derivatives
+23. [13] "powers of cycle graphs" "theta" continuity asymptotic "fraction graphs" 2026 Zuiddam arxiv circular
+24. [1] "On the Turan problem" "Rudomazina" periodic positive definite coefficients pdf "A(h)" sin cos
+25. [14] "A(h)" "Ivanov" "Turán" Gorbachev Маношина точное значение формула экстремальная задача Турана
+26. [8] "О задачах Турана" "производная" периодических положительно определенных функций константы гладкость рациональных
+27. [16] "Lovász theta" "circular complete graphs" explicit formula cyclotomic number graph power estimates 2026 -Bachoc
+28. [18] "Turán problems for periodic positive definite functions" Ivanov Rudomazina 2009 discrete periodic Delsarte exact solution
+29. [17] "Задачи Турана для периодических положительно определенных функций" Иванов формула тригонометрические полиномы
+30. [12] "Turán" "fraction graphs" theta "Delsarte" 2026 arxiv.ru positive definite limit
+31. [3] "Turán problems for periodic positive definite functions" "10." 219 237 ELTE doi site:ac.inf.elte.hu
+#+end_example
