@@ -18,17 +18,18 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-An unknown binary table gives the value of the resources left after
-selecting jobs. We append jobs to lists and observe the optimal total
-value after each append. For two resources with smaller capacity $s$,
-we prove that the minimum number of lists is $s+1$ if all jobs in each
-list must fit together and $\lceil s/2\rceil+1$ if jobs may displace
-one another, with positive integer rewards. The latter count allows
-each job to offer a menu of alternatives. With exact rational rewards
-at least one, menus reduce the minimum to two. A single list suffices
-if the reward floor is any fixed positive number below one.
-Fractional rewards can encode a whole row in one observation.
-All minima hold even when earlier answers guide every append.
+An unknown nondecreasing binary table, zero at the origin, gives
+the value of the resources left after selecting jobs. We append jobs
+to lists and observe the exact optimal total after each append.
+For two resources with smaller capacity $s$ and positive integer
+rewards, we prove that the minimum is $s+1$ lists when all
+jobs have one option and must fit together.
+Allowing displacement gives a minimum of $\lceil s/2\rceil+1$,
+even with menus of alternatives. With freely chosen rational rewards
+at least one, single options retain this minimum while menus need
+exactly two lists. For any fixed positive reward floor below one,
+a menu can reveal an entire row in one reading and one list suffices.
+Choosing each append adaptively leaves all five minima unchanged.
 \end{abstract}
 
 \section{What a prefix tells us}
@@ -73,7 +74,8 @@ another list costs another list. A \emph{fixed} design specifies all
 lists in advance. An \emph{adaptive} strategy can choose both the list
 and the menu as deterministic functions of all previous answers.
 It must stop after finitely many steps and identify $V$ on every input.
-The cost is the maximum number of lists opened on an input.
+The cost is the maximum number of lists opened on any input.
+We do not charge for reoptimization time.
 
 \begin{theorem}\label{thm:lists}
 The minimum cost is the same for fixed and adaptive strategies.
@@ -156,7 +158,7 @@ integer rewards suffice.
 \begin{proof}
 For fitting lists use one list per column $i=0,\ldots,s$.
 Start with $(i,0):1$ if $i>0$, then append $r$ copies of $(0,1):1$.
-Omit the last copy for $i=s$. Every prefix selects all its jobs.
+Omit the last copy for $i=s$. At every prefix the outside optimum takes all jobs.
 
 For the second construction keep column zero. For each
 $1\le i\le\lfloor s/2\rfloor$, put $x=s+1-i$ and pair columns
@@ -168,7 +170,7 @@ Omit the last job if $x=s$. Since $2x>s$, only one of these jobs
 fits at a time and the latest one wins. Append $(i,0):r+2$.
 It cannot coexist with any of the earlier jobs since $i+x>s$.
 It pays more than any of them and leaves the entire second resource
-free. Thus as we append $r$ copies of $(0,1):1$, every optimum keeps
+free. Thus as we append $r$ copies of $(0,1):1$, every outside optimum keeps
 the new horizontal job and takes all available copies. This visits
 column $i$ from bottom to top.
 
@@ -251,7 +253,7 @@ the integer menu case and the rational single-option case.
 
 \section{Reading a row with a menu}
 
-Suppose there are three horizontal options paying $1.1,1.2,1.3$
+For $s=3$, consider a menu paying $1.1,1.2,1.3$
 for loads $(1,0),(2,0),(3,0)$. If the first two leave enough
 resources to finish the task and the third does not, the combined
 optimum is $2.2$. From this number we learn the entire pattern
@@ -260,7 +262,7 @@ $1.3$ whether or not skipping the menu would allow success.
 This last ambiguity explains the second list.
 
 \begin{lemma}\label{lem:row}
-Choose positive prices $p_1<\cdots<p_s$ with $p_s-p_1<1$.
+Choose positive rewards $p_1<\cdots<p_s$ with $p_s-p_1<1$.
 Start a list with one menu offering $(i,0):p_i$ for $1\le i\le s$.
 Append $r$ vertical jobs $(0,1):1$. After $j$ vertical jobs,
 $0\le j\le r$, the reading minus $j$ is
@@ -341,9 +343,8 @@ For any prefix $T$ let
 This set is closed downwards. By integrality the reading exceeds
 $g_T(B)$ exactly when $V$ is positive somewhere on $Z_T$.
 
-Fix $a\ne0$. Compare the table positive on the complement of
-$\{x:x\le a,\ x\ne a\}$ with the table obtained by deleting $a$
-from this positive set. Both are admissible. A prefix distinguishes
+Fix $a\ne0$. Compare the two tables whose zero sets are
+$[0,a]\setminus\{a\}$ and $[0,a]$. Both are admissible. A prefix distinguishes
 them precisely when $Z_T$ contains $a$ and contains no point outside
 $[0,a]$. By downward closure this means $Z_T=[0,a]$.
 A fixed design must distinguish all these pairs, and a prefix can
@@ -359,7 +360,7 @@ Proposition~\ref{prop:columns} by $H$. Losing an outside optimum
 now costs at least $H$, so~\eqref{eq:probe} still holds.
 \end{remark}
 
-The fractional construction uses $s$ distinct horizontal prices to
+The fractional construction uses $s$ distinct horizontal rewards to
 identify the end of an initial segment. How many lists are needed
 if rewards are restricted to positive multiples of $1/q$ at least
 one, with $q$ fixed as the capacities grow? Theorem~\ref{thm:lists}
@@ -372,7 +373,7 @@ by taking $p_i=1+(i-1)/q$.
 L. Blumrosen and N. Nisan,
 \href{https://www.microsoft.com/en-us/research/wp-content/uploads/2005/01/demand.pdf}
 {On the computational power of iterative auctions I: Demand queries},
-manuscript, 2005.
+manuscript hosted by Microsoft Research.
 \bibitem{index}
 P. Suboti\'c, H. Jordan, L. Chang, A. Fekete and B. Scholz,
 \href{https://doi.org/10.14778/3282495.3282500}

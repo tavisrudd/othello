@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF) ↗](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [TeX source](main.tex)
 
-An unknown binary table gives the value of the resources left after selecting jobs. We append jobs to lists and observe the optimal total value after each append. For two resources with smaller capacity *s*, we prove that the minimum number of lists is *s* + 1 if all jobs in each list must fit together and ⌈*s*/2⌉ + 1 if jobs may displace one another, with positive integer rewards. The latter count allows each job to offer a menu of alternatives. With exact rational rewards at least one, menus reduce the minimum to two. A single list suffices if the reward floor is any fixed positive number below one. Fractional rewards can encode a whole row in one observation. All minima hold even when earlier answers guide every append.
+An unknown nondecreasing binary table, zero at the origin, gives the value of the resources left after selecting jobs. We append jobs to lists and observe the exact optimal total after each append. For two resources with smaller capacity *s* and positive integer rewards, we prove that the minimum is *s* + 1 lists when all jobs have one option and must fit together. Allowing displacement gives a minimum of ⌈*s*/2⌉ + 1, even with menus of alternatives. With freely chosen rational rewards at least one, single options retain this minimum while menus need exactly two lists. For any fixed positive reward floor below one, a menu can reveal an entire row in one reading and one list suffices. Choosing each append adaptively leaves all five minima unchanged.
 
 ## Build
 

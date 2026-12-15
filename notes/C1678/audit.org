@@ -150,3 +150,19 @@ Counts precede queries. Zero means an explicit empty response.
 : 5 "learning monotone" "multivalued" "Hansel" chains queries monotone functions multivalued domain
 : 0 "one indirect utility query" simulate demand query "perturb" prices valuations "one query" demand
 : 7 "indirect utility queries" "bits" "demand query" price perturbation tie-breaking exact utility single query choosing prices bundle
+
+* Bibliography checks for the draft
+:PROPERTIES:
+:ID: org:01a27bfd-bac4-7709-941c-11dd9f1fa03a
+:ADDED: [2026-12-15 Tue 16:15]
+:END:
+For the early Blumrosen and Nisan manuscript the cache key follows
+the host URL. Query =site:microsoft.com "On the Computational Power
+of Iterative Auctions" Blumrosen Nisan 2005 January=, first displayed
+heading and excerpt (metadata only), confirms the Microsoft-hosted
+title but gives no firm manuscript year. The actual PDF has creation
+date 8 December 2006. Cite that file by title and host without
+inferring a publication year from the URL. Verified the scalar query
+at PDF p. 4, simulation statement p. 9 and proof p. 18. The other
+two citations use the published Datalog text and v2 of the tropical
+paper (Theorem 8 on PDF p. 6). No proof invokes an external result.
