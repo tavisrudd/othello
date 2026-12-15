@@ -1,7 +1,7 @@
-#+title: local-circuit-traversal · proposed revision
+#+title: local-circuit-traversal · approved revision
 #+date: 2026-12-14
 
-Proposed editorial scope from [[file:../C1623/index.org][C1623]]. The released version and the private extensions have different evidence dates.
+Approved editorial scope from [[file:../C1623/index.org][C1623]]. The released version and the private extensions have different evidence dates.
 
 * Headline and audience
 :PROPERTIES:
@@ -28,3 +28,32 @@ Check the prescribed product endpoints for m≤6, the extra workspace for the up
 :END:
 
 Reconstruct the selected claims from the linked evidence. Compare the new scope to current primary sources, resolve the priority boundary and record editorial approval for the revision. Use a fresh journal-style referee read on the assembled paper. Verify the guide, theorem statements and public summary against the final source before synchronizing locally. No automatic public release.
+
+* Revision decision and checklist
+:PROPERTIES:
+:ID: org:01a277ee-63f3-72e4-ad16-fd5b0e81f366
+:ADDED: [2026-12-14 Mon 21:20]
+:END:
+- [X] Tavis Rudd authorized these extensions on 2026-12-14 (“now do and review all the upgrades and new papers if any from this hour”). Baseline d69cd079d, papers/local-circuit-traversal/main.pdf. One revised preprint for a quantum complexity journal. Retain the title, =thm:traversal=, =prop:sharp=, =thm:soundness= and protected blocks.
+- [X] Assume local unitaries and Hamiltonian expectation. For circuit readers explain the difference between data-layer commutation and commutation after extension by flags. Place the unrestricted operator version of imperfect traversal separately from circuit realizability.
+- [X] =prop:three= gives exact two-qubit attainment via unchanged-bit Gram matrices. Use it to prepare the small branch in =thm:transition=. Follow a signed probability through a preserved slice, bound interference by the two input forms, then match the scales by alternating coherent transfers. The bottleneck is to telescope the fixed target, since the unchanged bit varies. All proofs in text. No computation or formal layer.
+- [X] Calibration below. The comparisons in the body refer to stated results, with no broad novelty claim.
+- [ ] Freeze assembled revision and request cold journal report.
+- [ ] Compare inferred audience, claims, proof and limits to charter, log dispositions.
+- [ ] Check growth, rendered route, title, abstract, README and protected text. No current visual companion.
+- [ ] Resolve blockers and check export and mirror separately.
+
+* Comparison and calibration
+:PROPERTIES:
+:ID: org:01a277ee-63f2-74fd-8b65-5b593e6c7897
+:ADDED: [2026-12-14 Mon 21:20]
+:END:
+
+Zero sources read at full text in this supplement. The four partial readings below use shared cache preprints. Titles and authors as in the baseline bibliography. No claim about other versions. Final sentence per item is an editorial inference.
+
+- arXiv:1409.3182 v3, partial, Theorem 8.1 and proof opening, 034635972aff6ff8a4640bd6dcc7b1a30020fb4ba6c35957e3fd705031cebda6. The original three-bit transfer asks for an intermediate cap and gives quadratic inverse dependence under the restriction Δ<1/2. Give our exact minimum length in those variables.
+- arXiv:1610.03582 v2, partial, Theorem 10, 28b07d3a994b26b8b7c9a3f350a7aa5fe656b3fdcd18511cfdb7a42bf1dcf168. Preserve the two commuting layers, data threshold up to two, product endpoints, norm tolerance and peak energy convention to expose the precise comparison.
+- arXiv:2411.04874 v2, partial, Lemma 4 opening, eb02dc34feddaff07694a6b48f65d72919302b3f230c9d6867e9c670a7e075da. Retain the k-orthogonality convention while distinguishing the one-sided gate assumption.
+- arXiv:2206.05243 v1, partial, Theorem 1.8 opening, 5f4c7ab0c51004368bfd460ce3a8a363e0d7698c10063a6d097230a43a604735. Distinguish arbitrary low-energy endpoints from optimization of a particular transfer.
+
+Web supplement on 2026-12-14. Combined queries “"Traversal Lemma" ground state connectivity sharper bounds quantum Gharibian probability 2026” and “"commuting" "ground space connectivity" Gosset traversal optimal soundness exponent” returned 19 records. Title screen for the traversal problem and two-layer construction led back to the above baseline references. No negative from citation coverage. No systematic forward, Scholar or MathSciNet audit.

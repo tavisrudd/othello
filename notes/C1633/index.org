@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1633
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Review the C1623 private extension for a cohesive revision of local-circuit-traversal, with literature and editorial checks before drafting.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → NEXT [2026-12-14 Mon 21:02]
   Note: Private extension checked under C1623. Compare to primary sources and prepare the revision decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 21:19]
+  Note: Tavis authorized the revisions and review on 2026-12-14.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@ local-circuit-traversal — Integrate the exact two-qubit constant and commuting
 
 Private comparison and editorial planning in this card. After approval revise papers/local-circuit-traversal under the paper and release rules.
 
-* TODO local-circuit-traversal — Integrate the exact two-qubit constant and commuting energy transition
+* STARTED local-circuit-traversal — Integrate the exact two-qubit constant and commuting energy transition
 :PROPERTIES:
 :ID: org:01a277dc-fa21-70cd-8b42-e9a51c5d165d
 :ADDED: [2026-12-14 Mon 21:01]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 21:19] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
-Follow [[file:brief.org][the proposed editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1623/index.org][C1623]].
+Follow [[file:brief.org][the approved editorial brief and review gates]]. Proofs and directed checks are linked from [[file:../C1623/index.org][C1623]].
