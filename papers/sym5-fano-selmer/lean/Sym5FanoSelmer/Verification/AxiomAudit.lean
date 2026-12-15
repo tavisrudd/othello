@@ -1,0 +1,62 @@
+import Sym5FanoSelmer.PaperInterface
+
+/-!
+# Axiom dependencies of the arithmetic and linear algebra declarations
+
+Each query lists the transitive axioms of the named declaration. Numerical
+input values are definitions. The audit of a proof about these values does
+not certify the geometric or arithmetic computations that supplied them.
+-/
+
+#print axioms Sym5FanoSelmer.ResidualPair.independent_of_minor
+#print axioms Sym5FanoSelmer.ResidualPair.rescale_minor_iff
+#print axioms Sym5FanoSelmer.ResidualPair.change_columns_iff
+#print axioms Sym5FanoSelmer.ResidualPair.proportional_minor
+#print axioms Sym5FanoSelmer.ResidualPair.three_minors
+#print axioms Sym5FanoSelmer.ResidualPair.simultaneous_vanishing
+#print axioms Sym5FanoSelmer.ResidualPair.family_minors
+#print axioms Sym5FanoSelmer.ResidualPair.independent_of_two_rows
+
+#print axioms Sym5FanoSelmer.DetectorRows.Five
+#print axioms Sym5FanoSelmer.DetectorRows.Markings
+#print axioms Sym5FanoSelmer.DetectorRows.h2
+#print axioms Sym5FanoSelmer.DetectorRows.h6
+#print axioms Sym5FanoSelmer.DetectorRows.relation
+#print axioms Sym5FanoSelmer.DetectorRows.dot
+#print axioms Sym5FanoSelmer.DetectorRows.detector_invariant
+#print axioms Sym5FanoSelmer.DetectorRows.z23
+#print axioms Sym5FanoSelmer.DetectorRows.w23
+#print axioms Sym5FanoSelmer.DetectorRows.z97
+#print axioms Sym5FanoSelmer.DetectorRows.w97
+#print axioms Sym5FanoSelmer.DetectorRows.z653
+#print axioms Sym5FanoSelmer.DetectorRows.w653
+#print axioms Sym5FanoSelmer.DetectorRows.satisfiesRelation
+#print axioms Sym5FanoSelmer.DetectorRows.relation_checks
+#print axioms Sym5FanoSelmer.DetectorRows.marked
+#print axioms Sym5FanoSelmer.DetectorRows.marked_values
+#print axioms Sym5FanoSelmer.DetectorRows.rootLog
+#print axioms Sym5FanoSelmer.DetectorRows.half_sums
+#print axioms Sym5FanoSelmer.DetectorRows.transport
+#print axioms Sym5FanoSelmer.DetectorRows.row23
+#print axioms Sym5FanoSelmer.DetectorRows.row97
+#print axioms Sym5FanoSelmer.DetectorRows.row653
+#print axioms Sym5FanoSelmer.DetectorRows.row23_eq
+#print axioms Sym5FanoSelmer.DetectorRows.row97_eq
+#print axioms Sym5FanoSelmer.DetectorRows.row653_eq
+#print axioms Sym5FanoSelmer.DetectorRows.changed_transport
+
+#print axioms Sym5FanoSelmer.IntegralPair.spans_of_independent_image
+#print axioms Sym5FanoSelmer.IntegralPair.basis_of_residual_pair
+
+#print axioms Sym5FanoSelmer.UnitKernel.Coordinates
+#print axioms Sym5FanoSelmer.UnitKernel.rows
+#print axioms Sym5FanoSelmer.UnitKernel.rows_surjective
+#print axioms Sym5FanoSelmer.UnitKernel.mem_ker_rows_iff
+#print axioms Sym5FanoSelmer.UnitKernel.finrank_ker_rows
+#print axioms Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add
+#print axioms Sym5FanoSelmer.UnitKernel.finrank_le_two_add
+
+#print axioms Sym5FanoSelmer.RationalSeparation.eq_of_gap
+#print axioms Sym5FanoSelmer.RationalSeparation.boundary_example
+#print axioms Sym5FanoSelmer.RationalSeparation.endpoint_bounds
+#print axioms Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure
