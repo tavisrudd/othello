@@ -76,3 +76,5 @@ Keep task notes under the relevant TODO heading. Add reports and pinned
 Release evidence: [[file:report.org][first-export report and mystery ledger]].
 [[file-rev:4b4450b51:papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex][Standalone note]]
 and [[file-rev:4b4450b51:papers/sym5-fano-second-fibre/verification/numeric-manifest.json][portable arithmetic certificate]].
+
+See [[file:brief.org][the private editorial brief and deferred journal review]].

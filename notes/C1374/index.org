@@ -86,3 +86,5 @@ amplification lemma as a standalone tool; other curves, isogeny degrees, odd
 symmetric powers; twisted Selmer families; framing). Same cold-read rules: fresh
 context, no notes/ or drafting history, read-only companion repos. Direction
 outcomes become new cards only on Tavis's word.
+
+See [[file:brief.org][the private editorial brief and deferred journal review]].

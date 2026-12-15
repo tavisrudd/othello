@@ -1,0 +1,118 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1650
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Author requests deferred consolidation round and notes in existing private editorial briefs. Preserve current preprint trajectory.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27acc-1cb9-7571-a4de-5dceaabc87ae
+:ADDED: [2026-12-15 Tue 10:42]
+:END:
+#+title: C1650 — Review consolidation of arithmetic preprints before journal submission
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27acc-1cb9-7571-a4de-5dcdbeeb7a08
+:ADDED: [2026-12-15 Tue 10:42]
+:END:
+
+Review consolidation of arithmetic preprints before journal submission
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27acc-1cb9-7571-a4de-5dccf1ed94df
+:ADDED: [2026-12-15 Tue 10:42]
+:END:
+
+Deferred until journal preparation. Compare the full proofs, target readers,
+dependencies, length and evidence before recommending groupings. Keep existing
+preprints and DOIs. Preserve separate submissions where clarity, focus or
+audience warrants one. No target paper count. Seek Tavis’s approval of any
+changed charter before drafting. Own this card and the linked private notes.
+The README change is separately authorized and leaves all abstracts intact.
+
+* TODO Review consolidation of arithmetic preprints before journal submission
+:PROPERTIES:
+:ID: org:01a27acc-1cb9-7571-a4de-5dcb3c635053
+:ADDED: [2026-12-15 Tue 10:42]
+:END:
+
+
+Record one recommendation per group with a proposed main theorem, outline,
+dependencies and crosswalk to the existing DOIs. Explain what a reader gains
+from each decision. Check that conditional claims and replay instructions
+remain traceable. Return the choices to Tavis. Do not merge or withdraw papers
+during this review. The current research and preprint work continues.
+
+** The Galois representations arising from the 3-isogeny tower
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa71d8fdf1e
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Lead with the all-depth statement. Check which earlier construction, localization hypotheses and representation-theoretic conclusions must be retained to make it self-contained.
+
+- [[file:../C1374/brief.org][sym5-griffiths-tower]] · https://doi.org/10.5281/zenodo.24886193
+- [[file:../C1406/brief.org][sym5-griffiths-all-depth]] · https://doi.org/10.5281/zenodo.24990695
+
+** Infinite-dimensional Griffiths groups and the exceptional parameters
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa6970f285a
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Compare the density, cofinite and field criteria in one proof map. Preserve explicit local witnesses, thin-family results and quantitative bounds. Test the level-three descents as a supporting section or supplement. Separate them only for a distinct rational-point result or a genuine audience need.
+
+- [[file:../C1387/brief.org][sym5-griffiths-density]] · https://doi.org/10.5281/zenodo.24909205
+- [[file:../C1384/brief.org][sym5-griffiths-exceptional]] · https://doi.org/10.5281/zenodo.24942644
+- [[file:../C1467/editorial-brief.org][sym5-griffiths-certificates]] · https://doi.org/10.5281/zenodo.25144270
+- [[file:../C1392/brief.org][sym5-griffiths-level3]] · https://doi.org/10.5281/zenodo.24955034
+
+** The height comparisons for two fibres of the Fano family
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa5b8d325d9
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Use the second fibre to test what persists when the multiplicative prime changes. Distinguish the certified enclosures and each fibre’s extra hypotheses, including the unproved finite-height inputs.
+
+- [[file:../C1568/brief.org][sym5-fano-heights]] · https://doi.org/10.5281/zenodo.24852205
+- [[file:../C1366/brief.org][sym5-fano-second-fibre]] · https://doi.org/10.5281/zenodo.24886283
+
+** The Fano cycles over the function field and their specializations
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa48a0efdab
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Test a single account from generic generation to specialization and the sharp degree law. Compare the readership and proof length of the parabolic computation with the arithmetic family argument before deciding.
+
+- [[file:../C1641/brief.org][sym5-fano-family]] · https://doi.org/10.5281/zenodo.24882643
+- [[file:../C1643/brief.org][sym5-fano-rigidity]] · https://doi.org/10.5281/zenodo.25248139
+
+** Additional comparison
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa38087fde2
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Consider icosahedral-cubic-pencil and cubic-gluing-resolvent only if their
+proof dependencies and readers justify it. The abstract screen was borderline.
+No common journal destination is presumed. Keep sym5-fano-selmer independent.
+
+** Presentation change on 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c06b-7513-a66a-bfa2d340e27c
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+Tavis requested public notice of the intention to consolidate. Authority
+057ab5039 adds one paragraph to each of the ten linked READMEs. Baseline
+is its parent. Carry forward each existing review disposition and scope.
+No manuscript, lede, proof, PDF, approval block, DOI or release history
+changes. The links use the related preprints’ concept badges. GFM rendering
+and targets checked. New journal charters remain open. See [[file:checks.org][validation]].

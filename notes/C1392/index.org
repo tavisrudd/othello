@@ -159,3 +159,5 @@ Red team notes/C1392/redteam-fable.md, defects D1-D11:
   reference; Corollary proof; abstract wording; caption; adjugate identity
   g^T = det(g) J g^{-1} J^{-1}; rszb-data/PROVENANCE.txt.
 
+
+See [[file:brief.org][the private editorial brief and deferred journal review]].

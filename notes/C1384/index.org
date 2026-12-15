@@ -89,3 +89,5 @@ Result: papers/sym5-griffiths-exceptional; v0.1.0 (mirror 934afbc, from side ref
 
 Keep task notes under the relevant TODO heading. Add reports and pinned
 =file-rev:= links here as work proceeds.
+
+See [[file:brief.org][the private editorial brief and deferred journal review]].

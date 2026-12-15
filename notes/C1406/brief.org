@@ -1,0 +1,21 @@
+#+title: sym5-griffiths-all-depth · editorial brief
+#+date: 2026-12-15
+
+Private retrospective scope note for Tavis Rudd. The current abstract
+addresses arithmetic geometers studying the Galois representations arising from the 3-isogeny tower.
+The paper focuses on the extension to every depth. See [[file:../../papers/sym5-griffiths-all-depth/README.md][the existing overview]]
+and [[file:index.org][the original card]] for the statement, assumptions and evidence.
+The journal charter and audience remain provisional.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c08b-73d6-851b-90d86da461d3
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-griffiths-all-depth, compare with sym5-griffiths-tower
+at [[file:../C1650/index.org][the deferred consolidation round]]. Lead with the all-depth statement. Check which earlier construction, localization hypotheses and representation-theoretic conclusions must be retained to make it self-contained.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.

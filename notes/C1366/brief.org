@@ -1,0 +1,21 @@
+#+title: sym5-fano-second-fibre · editorial brief
+#+date: 2026-12-15
+
+Private retrospective scope note for Tavis Rudd. The current abstract
+addresses arithmetic geometers studying the height comparisons for two fibres of the Fano family.
+The paper focuses on the second fibre. See [[file:../../papers/sym5-fano-second-fibre/README.md][the existing overview]]
+and [[file:index.org][the original card]] for the statement, assumptions and evidence.
+The journal charter and audience remain provisional.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c0e9-737e-a162-a5576e80b325
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-fano-second-fibre, compare with sym5-fano-heights
+at [[file:../C1650/index.org][the deferred consolidation round]]. Use the second fibre to test what persists when the multiplicative prime changes. Distinguish the certified enclosures and each fibre’s extra hypotheses, including the unproved finite-height inputs.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.

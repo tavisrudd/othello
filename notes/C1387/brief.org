@@ -1,0 +1,21 @@
+#+title: sym5-griffiths-density · editorial brief
+#+date: 2026-12-15
+
+Private retrospective scope note for Tavis Rudd. The current abstract
+addresses arithmetic geometers studying infinite-dimensional Griffiths groups and the exceptional parameters.
+The paper focuses on the density theorem. See [[file:../../papers/sym5-griffiths-density/README.md][the existing overview]]
+and [[file:index.org][the original card]] for the statement, assumptions and evidence.
+The journal charter and audience remain provisional.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c09a-74a8-9860-9400c6883e63
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-griffiths-density, compare with sym5-griffiths-exceptional, sym5-griffiths-certificates, and sym5-griffiths-level3
+at [[file:../C1650/index.org][the deferred consolidation round]]. Compare the density, cofinite and field criteria in one proof map. Preserve explicit local witnesses, thin-family results and quantitative bounds. Test the level-three descents as a supporting section or supplement. Separate them only for a distinct rational-point result or a genuine audience need.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.

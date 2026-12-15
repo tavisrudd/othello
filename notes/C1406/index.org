@@ -58,3 +58,5 @@ Standalone sequel paper `sym5-griffiths-all-depth` combining C1399's verified Pa
   3. Gate #3 (manuscript + verification bundle): `papers/sym5-griffiths-all-depth/` built cleanly (13-page PDF, `make check` PASS, 17 statements / 6 imports / 2 evidence bundles verified).
   4. Gate #4 (cold referee read + revision): Astra (`codex exec`) cold referee report saved at `notes/C1406/referee-report-astra-1.md`; all 6 Major and 6 Minor comments resolved and revalidated (`make check` PASS, spotless 13-page PDF).
 - Ready for Tavis's sign-off to export/materialize `~/src/math-papers/sym5-griffiths-all-depth` (and optional second cold read by Opus if desired).
+
+See [[file:brief.org][the private editorial brief and deferred journal review]].

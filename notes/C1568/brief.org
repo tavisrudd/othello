@@ -36,3 +36,16 @@ rebuild statement and file pins for the reviewed changes only,
 check the rendered text, public summary and local standalone copy.
 The numerical witnesses and all protected blocks are fixed.
 No release or external communication.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c0da-72f6-ab7d-dfb65c9b0ccf
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-fano-heights, compare with sym5-fano-second-fibre
+at [[file:../C1650/index.org][the deferred consolidation round]]. Use the second fibre to test what persists when the multiplicative prime changes. Distinguish the certified enclosures and each fibre’s extra hypotheses, including the unproved finite-height inputs.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.

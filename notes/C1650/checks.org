@@ -1,0 +1,9 @@
+#+title: Journal plans in the preprint READMEs · 2026-12-15
+
+The only change on each public surface is a paragraph before the first
+second-level heading. Source 057ab5039. Compared each README with its
+parent after removing the new paragraph. Checked rendering of the notice
+and the DOI targets with Pandoc GFM. Existing mathematics is unchanged.
+The disclosures match the standard with permitted tool sentences.
+Checked SHA256SUMS entries against tracked paths. No abstract or portfolio
+status change. The original signed-off scope and review records stand.

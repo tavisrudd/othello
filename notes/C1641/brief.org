@@ -95,3 +95,16 @@ The workflow, template and five role files come from Tavis's
 `62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
 Their editorial stages complement `papers/style-guide.md`. Existing mandatory
 blocks and mathematical, evidence and release requirements remain in force.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c0f7-7270-9c04-d1bbf79788a2
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-fano-family, compare with sym5-fano-rigidity
+at [[file:../C1650/index.org][the deferred consolidation round]]. Test a single account from generic generation to specialization and the sharp degree law. Compare the readership and proof length of the parabolic computation with the arithmetic family argument before deciding.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.

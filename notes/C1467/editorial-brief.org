@@ -85,3 +85,16 @@ A full manuscript still needs an independent cold read. Check original
 imports, reconcile the claim and priority ledger, complete external
 calibration and review the field and height arguments before release.
 Tavis approved this scope, audience and separate DOI preparation. Title remains editorial. The grading is an editorial assessment.
+
+* Journal consolidation · 2026-12-15
+:PROPERTIES:
+:ID: org:01a27ace-c0ba-711c-aee8-4d89ef7fc398
+:ADDED: [2026-12-15 Tue 10:44]
+:END:
+
+For sym5-griffiths-certificates, compare with sym5-griffiths-density, sym5-griffiths-exceptional, and sym5-griffiths-level3
+at [[file:../C1650/index.org][the deferred consolidation round]]. Compare the density, cofinite and field criteria in one proof map. Preserve explicit local witnesses, thin-family results and quantitative bounds. Test the level-three descents as a supporting section or supplement. Separate them only for a distinct rational-point result or a genuine audience need.
+
+Tavis intends to consolidate related preprints for journal submission.
+The grouping is provisional. Continue the current preprint scope and keep
+the existing DOI. The README notice changes no mathematical claim.
