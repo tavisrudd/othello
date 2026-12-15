@@ -1,0 +1,254 @@
+#+title: C1573 · Weighted transvection paths · Source checks for J-F
+#+date: 2026-12-14
+
+* Scope of the comparison
+:PROPERTIES:
+:ID: org:01a27798-d035-7054-9310-1fe1ee436f55
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+Zero external sources read at full text. Eight partial, two at
+abstract/metadata depth and two further papers via reviews only.
+The comparisons below are my inferences. [[file:audit.org][J-F]] owns the verdict.
+This is evidence for that row, with no general priority conclusion.
+
+Yelton already states the connected graph result for an integral
+basis with a common ceiling on valuations. The proof of his complete
+case also explains why the two largest valuations suffice. The
+question to isolate from [[file:paths.org][the path argument]] is how much of the
+generated group can be read directly from the individual costs.
+
+Specifically, take a symplectic lattice with a basis over the p-adic
+integers, one transvection power per basis vector and all powers
+divisible by p. Charge each visited vertex the valuation of its
+exponent and each traversed edge the valuation of the pairing.
+Zero pairing forbids traversal. The proposed stronger test asks for
+*equality* of the closed generated subgroup with all symplectic g
+satisfying the resulting minimum costs as entrywise lower bounds on
+the valuations of the coefficients of g−I in the basis tensors,
+identifying the second factor by the pairing. This includes equality
+at every depth, a stronger conclusion than a congruence inclusion.
+I found no such equality in the passages checked below. This source
+check does not certify its proof. For disconnected graphs, infinite
+cost would require zero coefficients.
+
+* Direct comparison
+:PROPERTIES:
+:ID: org:01a27798-d035-7054-9310-1fe06c90e4ee
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+All PDF reads below use Poppler text from the shared literature cache.
+Each arXiv key omits the version suffix. Each SHA-256 is for the PDF.
+
+- Yelton, arXiv:1703.10917v5 (S8). Read depth: partial.
+  §3 Proposition 3.1 statement and proof, Proposition 3.3 statement
+  and proof through the reduction to independence, Remark 3.4 in full.
+  SHA-256 2d0b44452dbcb7064dd1dc0e979454a146b5cd62e65fdf20b9e7a487812b988e.
+  This check concerns the preprint. The [[file:../C1582/index.org][publisher access record]]
+  reports HTTP 403 for the journal PDF.
+  - Proposition 3.1 uses the prescribed complete pattern (3).
+    It bounds the first 2g−1 valuations by n and takes the last to be
+    n′, with n,n′ positive. Its exponent is n+max(n,n′). Its proof
+    uses integral Lie brackets, transvection powers, commutators
+    modulo the next power of two and lifting. Thus the numerical
+    upper bound given by the two largest valuations for even powers
+    in this complete case already follows by assigning the largest to
+    the last position. Indeed the integral transvection along the
+    sum of two of the vectors swaps their residues and fixes every
+    other residue, since the Gram matrix has 0 diagonal and 1
+    elsewhere modulo two. Conjugation preserves the target level.
+  - Proposition 3.3 gives a genus-one example with an extra direction
+    realizing the whole level at the common depth. Credit the idea of
+    using extra directions to span a layer.
+  - Remark 3.4 states openness for every prime for a connected graph
+    defined by odd pairings on a basis of the integral lattice.
+    For p=2 it gives exponent (δ+1)n, δ the diameter and n≥1
+    bounding all valuations. It indicates the proof strategy by
+    reference to Proposition 3.1. This already covers the upper bound
+    2g for the integral chain with powers two. On its domain a path
+    of at most δ edges costs at most (δ+1)n under the original
+    vertex convention, explaining the specialization. The remark
+    does not state the matching obstruction, the weighted subgroup
+    description or the redundant-family tensor criterion.
+
+- In ’t panhuis, Postma and Roozemond, arXiv:0705.2332v4.
+  Read depth: partial. Abstract opening on characteristic, §6.1
+  opening through Theorem 6.1, Lemmas 6.2–6.5 statements, Lemmas
+  6.7–6.8 statements, Theorems 6.10–6.11 and proofs.
+  SHA-256 f509a13eea16ace76eb90d5b5224cb952fd8e62eff3efb095a613a434ced2de2.
+  Theorem 6.10 obtains the symplectic Lie algebra from a chain of
+  infinitesimal transvections over a field in the paper's setting.
+  It uses full field transvection groups and a spanning orbit.
+  This is a qualitative chain precedent, with no p-adic depth in
+  that theorem.
+
+* Comparisons over rings
+:PROPERTIES:
+:ID: org:01a27798-d035-7054-9310-1fdf56aba71f
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+- Shchegolev, arXiv:1709.07038v1. Read depth: partial. Introduction
+  opening and Theorem 1, definitions of a net, Ep(σ,Γ) and Sp(σ,Γ)
+  under “Form nets of ideals and corresponding groups”, Theorem 8.1
+  statement. SHA-256 ae619c9a7bcce9e9ebea41a9491ffbd5e0b2c5c6c150cd8727e5e8868a3f8f07.
+  The ideals satisfy σik σkj ⊆ σij. The form net subgroup imposes
+  entry and row-length conditions. Theorem 1 places H between an
+  elementary subgroup and a normalizer. It assumes elementary
+  block-diagonal subgroups with block sizes bounded below by (4,5).
+  Over the p-adic integers these contain nonidentity reductions
+  modulo p, impossible for the proposed H.
+
+- Koibaev, published DOI 10.17516/1997-1397-2019-12-6-728-735.
+  Read depth: partial. Definition of tij preceding the net discussion,
+  Theorem 1 statement on p. 731. SHA-256 f8724c4a79524d2906d3370a14d16378d2129ec5d0b34d1716b4e76d2f016eeb.
+  For elementary nets over a DVR with derivative entries ideals,
+  membership of I+αeij implies membership with doubled parameter in the
+  two-direction subgroup. This addresses individual matrix units.
+
+- El Maazouz, Hahn, Nebe, Stanojkovski and Sturmfels, arXiv:2107.00503v2.
+  Read depth: partial. Remark 4, Proposition 6 and Corollary 9
+  statements, equation (7) and following explanation.
+  SHA-256 16fb9cd32b93dbc591533066a3804ebba6ee7acfbd3aeb7538f3cfbf68070b6a.
+  The triangle inequalities for a zero-diagonal exponent matrix
+  characterize when the associated lattice under ordinary matrix
+  multiplication is an order. Here diagonal costs are positive and
+  multiplying two coefficient arrays inserts the pairing matrix
+  between them, up to sign. A min-plus closure argument by itself
+  would still leave generation of all admissible elements to prove.
+
+- Nuzhin, 2011 Russian original, cache SFU-2519,
+  https://elib.sfu-kras.ru/bitstream/2311/2519/1/nugin.pdf.
+  Read depth: partial. Theorem 1 statement and opening calculation,
+  definitions immediately before Theorem 2 and its statement through
+  the product formula. SHA-256 29a8f8b65ae66735cc5a2429acb831eaf2dce1e4ca27ca97273001261e3422ee.
+  Theorem 2 factors a Chevalley carpet subgroup by its derivative
+  carpet subgroup and rank-one factors indexed by positive roots.
+  It starts with root-indexed data.
+
+- Nuzhin and Stepanov, arXiv:1812.03735v2. Read depth: partial.
+  Abstract opening and first assertion of Theorem 4.1.
+  SHA-256 8fba0771db35202b4ef3a30bc6d187a771c3d5fc2c126cb748d3c3aee3a69140.
+  This sandwich for types B and C takes algebras over the field of
+  two elements and assumes containment of the elementary group over
+  a subring. Neither assumption holds in the proposed p-adic test.
+
+- Nuzhin, published English version, DOI 10.1134/S0037446626040099.
+  Read depth: partial. Abstract opening, Theorem 1 statement and
+  first construction in the proof outline.
+  SHA-256 3fd4e1007aa57fbc98a420377bd7f783a248e9a20c464b6dd61aca96c4ed95ea.
+  Theorem 1 gives counterexamples to invariance of carpet Lie rings
+  over fields of positive characteristic. It warns against using
+  arbitrary additive root subgroups without checking closure.
+
+- Ishibashi, DOI 10.1006/jabr.1998.7837. Read depth: abstract/metadata only
+  for the paper (ScienceDirect abstract in W19, PII S0021869398978371).
+  Also read the opening of Huberta Lausch's review, zbMATH 0984.20031.
+  The abstract asks when all parameters on selected axes generate the
+  group obtained from all primitive directions. Here the parameters
+  in each chosen direction range over a proper ideal.
+- DOI 10.1016/0021-8693(88)90139-1. Read depth: review only,
+  E. W. Ellers, zbMATH 0641.20035. The reviewer reports a connected
+  spanning criterion using unit pairings and all parameters when
+  the residue field has more than two elements.
+- DOI 10.1112/blms/21.6.551. Read depth: review only, E. W. Ellers,
+  zbMATH 0688.20025. The review again uses all parameters and
+  includes an extra condition involving the Witt index or a line.
+  I draw no conclusion about the precise line convention.
+  All three publisher PDF attempts failed with HTTP 403 (ScienceDirect
+  for the first two, Wiley for the third). Their other results remain
+  unchecked.
+- Cullinan and Yelton, arXiv:1912.02356v3. Read depth: abstract/metadata only,
+  cached abstract. SHA-256 ce9080afda598939fb02c4ef41d279f6a7ffce6489aece73c226c362af7ba405.
+  The abstract addresses divisibility of torsion for abelian surfaces.
+  No exclusion of results in the body follows from this check.
+
+* Discovery record
+:PROPERTIES:
+:ID: org:01a27798-d035-7054-9310-1fde070aca8c
+:ADDED: [2026-12-14 Mon 19:47]
+:END:
+
+2026-12-14. No citation enumeration. MathSciNet NOT COVERED
+(authentication), Google Scholar NOT COVERED (automated access).
+The searches are lead generation. No inference from unpromoted hits
+or failed requests. Source selection favored the connected graph,
+generation with restricted parameters, and exact congruence or
+entry conditions. Internal comparison in local Git, [[file:paths.org][paths.org]] and
+[[file:audit.org][audit.org]] read in full, [[file:../C1582/index.org][C1582]] partial (access note).
+
+zbMATH Open, https://api.zbmath.org/v1/document/_search,
+search_string as below and results_per_page=100. Counts are records
+returned per query before filtering, including overlap. First two
+by title for generation or local structure. Subsequent successful
+queries screened titles case-insensitively by the first expression,
+switching to the second for the last three. These are candidate
+filters. Individual reviews via /v1/document/1340571, /4127502
+and /4044094 as cited above. For the carpet search also checked
+identifier links and available summary metadata on records 7325553,
+7795641 and 7222203 for retrieval.
+
+#+begin_example
+transvection|valuation ring|net subgroup|net of ideals|congruence|local ring|ideal net
+carpet|valuation ring|net subgroup|nets of ideals
+#+end_example
+
+- (1) ti:"transvections" & ti:"local ring"
+- (1) ti:"symplectic" & ti:"valuation ring"
+- (HTTP 404, inconclusive) ti:"symplectic" & ti:"net subgroups"
+- (17) ti:"transvections" & ti:"symplectic"
+- (17) ti:"symplectic" & ti:"local rings"
+- (2) ti:"symplectic" & ti:"nets"
+- (6) ti:"symplectic" & ti:"congruence subgroups"
+- (14) ti:"transvection groups"
+- (1) ti:"carpets" & ti:"valuation ring"
+- (2) ti:"carpets" & ti:"Chevalley"
+- (4) ti:"net subgroups" & ti:"ring"
+
+Web search, short response, one query per call. Counts show returned
+blocks with a citation marker (split on runs of at least 16 hyphens
+followed by newline), then hits over the whole block including title,
+URL and snippet. Duplicates retained. W8 and W10 explicitly returned
+empty results. Final case-insensitive screen over the saved responses
+after exploratory title and snippet checks, verbatim
+
+#+begin_example
+yelton|congruence subgroup|transvection graph|symplectic lie algebra|form net|graph of transvections|over local rings|valuation ring|block-diagonal|generated by transvections|nets of ideals|enough transvections|classical lie algebras|carpet|tiled order|shortest path|polytropes
+#+end_example
+
+- W0 (10, 1) "transvections" symplectic subgroup "diameter" congruence subgroup Yelton "Remark 3.4" graph
+- W1 (18, 18) symplectic transvections "congruence subgroup" weighted graph level generated symplectic group over local ring transvection ideals
+- W2 (21, 12) symplectic group "transvections" graph generated subgroup p-adic symplectic lattice congruence level diameter path index
+- W3 (8, 7) "Yelton" "transvections" powers "congruence" hyperelliptic symplectic open image graph arithmetic subgroup Galois
+- W4 (23, 7) "transvections" graph generating Lie algebra symplectic connected char 2 transvection directions brackets path
+- W5 (18, 4) "transvections" "symplectic" "levels" nets ideals elementary subgroups congruence subgroups root subgroups form nets
+- W6 (5, 5) site:arxiv.org "Overgroups of elementary block-diagonal" form nets symplectic
+- W7 (6, 4) site:arxiv.org "symplectic" graph transvections congruence subgroup level hyperelliptic Yelton "open" 2-adic
+- W8 (0, 0) "symplectic" "transvections" "congruence" "Yelton" "Open" Galois graph diameter subgroup level exponents 2-adic "3.4"
+- W9 (10, 4) site:arxiv.org transvections Lie algebra "connected" graph symplectic algebra generators path extremal
+- W10 (0, 0) site:arxiv.org "transvections" generated "powers" "principal congruence" symplectic level arithmeticity braid groups
+- W11 (13, 5) "symplectic" "nets of ideals" symplectic group elementary generators "local" symplectic transvections net subgroup equality
+- W12 (7, 6) "form net" "symplectic" group "local ring" Ep(σ) subgroup ideals Shchegolev transvections
+- W13 (17, 9) "symplectic" transvection subgroup lattice "valuation ring" ideals transvections generated subgroup DVR symplectic transvections local rings congruence subgroups
+- W14 (20, 9) "transvections" "symplectic group" local ring subgroups generated by transvections over rings p-adic DVR powers
+- W15 (19, 8) p-adic Lie algebra group generated by symplectic transvections principal congruence subgroup Bruhat Tits concave functions valuations root subgroups depth filtration
+- W16 (17, 4) symplectic groups over local rings "transvections" graph generation connected transvection subgroups lattice congruence dyadic groups generators
+- W17 (16, 10) "transvections" "over local rings" "subgroups" symplectic generated by transvections rings graph
+- W18 (13, 2) "symplectic" "transvection" "DVR" monodromy generated by transvections symplectic group congruence lattice rank 1 subgroup p-adic valuation graph
+- W19 (14, 5) "symplectic group" "generated by transvections" "local ring" local commutative rings connected graph Ishibashi congruence subgroup
+- W20 (9, 6) "nets of ideals" "symplectic" elementary net subgroups transvections valuation ring symplectic overgroups "exact"
+- W21 (18, 16) "symplectic" "valuation ring" "congruence subgroups" transvections structure local rings symplectic group O Meara levels
+- W22 (12, 1) "symplectic" "transvections" "congruence subgroup" Yelton braid "2-adic" graph group generated powers root subgroups Transvection graph p-adic integral Lie algebra
+- W23 (13, 7) "symplectic" "transvections" "local rings" "ideal" Ishibashi generators of relative congruence subgroup T_R(S) powers
+- W24 (15, 13) "transvections" "congruence subgroups" "symplectic groups" local rings transvections of level ideal normal subgroup classification orders
+- W25 (12, 8) "symplectic" "transvections" "local rings" "level" congruence kernels generators Ishibashi ideals 1999 classification group
+- W26 (12, 3) "powers of transvections" "symplectic" "p-adic" subgroup level exact congruence image index
+- W27 (20, 9) p-adic symplectic group generated by transvections prescribed depth filtration Lie bracket graph lattices congruence subgroup graph Zp p-adic transvections integral symplectic groups
+- W28 (17, 12) symplectic group exact images transvections "congruence subgroups" "nets" generators ring Chevalley sandwich unipotents nonstandard ideal levels local ring subgroups generators
+- W29 (18, 18) "Factorization of carpet subgroups" Chevalley commutative rings levchuk Gauss congruence ideal carpet exact generators
+- W30 (18, 18) "Elementary nets (carpets) over a discrete valuation ring" PDF
+- W31 (17, 17) symplectic transvections local ring carpet subgroups Chevalley factorization congruence level generators "carpet" Lie
+- W32 (18, 18) symplectic groups "tiled orders" involution p-adic group matrix ideals exponent matrices symplectic unit groups transvections valuation
+- W33 (13, 2) p-adic groups "tiled orders" "shortest path" orders graph valuation polytropes symplectic root group generated subgroup
+- W34 (2, 2) site:arxiv.org "orders and polytropes" shortest paths matrices lattices orders
