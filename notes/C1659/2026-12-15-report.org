@@ -1,0 +1,119 @@
+#+title: C1659 • Focus odd-symmetric-nonvanishing on continuation of nonzero twists
+#+date: 2026-12-15
+
+Private proposal. See all-powers.org for the proposed theorem,
+bridge.org for the finite argument and the alternative field version.
+No manuscript changes, new paper or priority verdict. The literature
+comparison in C1654 predates both C1657 and this strengthening.
+
+* Editorial decision proposed to the author
+:PROPERTIES:
+:ID: org:01a27b39-cf19-73b4-a499-762aa5e2570b
+:ADDED: [2026-12-15 Tue 12:41]
+:END:
+
+Make the question about one sequence chosen before the power or the
+twist. Open with a single nonzero symmetric fifth value. Explain that
+one can move in arbitrarily many independent character directions
+without losing it. Then ask whether the same directions work for
+another power, or for a nonzero value discovered later.
+
+1. Lead with one sequence for fixed curves, every positive odd power,
+   every nonzero Dirichlet twist, and all finite characters of a
+   sufficiently late tail. Display the order of the quantifiers.
+   Keep disjoint conductors and local cyclicity. The old one-extension
+   result for a finite list is the maximum of finitely many indices.
+2. Ask how many degree p^m fields can precede the same sequence.
+   Give the uniform count for all large cutoffs with its O(1/p²)
+   logarithmic deficit. Insist on mutual splitting and retain the
+   short fixed-tail obstruction. This makes the two results answer
+   consecutive parts of one question. The p threshold in the count
+   depends on the selection of starting values. The sequence does not.
+3. Develop the indexed period and single full-rank transition once.
+   In one finite group ring, deleting a prime gives a multiplier.
+   A unit preserves a minimum coefficient valuation. A nonunit has
+   a controlled first homogeneous term on the active grid. These
+   are the two uses of exactly the same identity. Present the finite
+   correction proof and the tower first. End with the count using
+   the common setup of C1657/uniform.org and only the rank proof of
+   C1657/rank.org. Keep prior attribution of the correction and local
+   methods. Keep the necessary normalization comparison, moving the
+   detailed all-ranks identity to an appendix if retained.
+
+Strip from the theorem list the independent local products result
+(one paragraph in the unit argument suffices), the arbitrary finite
+abelian count, general Frobenius prescriptions, quantitative local
+bounds, Northcott, and the rational-point application. For the latter
+at most one sentence of motivation in weight two if desired. Drop the
+measure construction, the intersection calculation for general F,
+and most prime-supply bookkeeping from the proof. Use F=Q with no
+prescribed splitting beyond mutual splitting in the construction.
+Retain the power p^m rather than just p since one forcing prime buys
+all depths and the proof cost is small.
+
+Do not add the C1655 harmonic estimates, the alternative grid proof,
+Ramsey blocks, class-group bounds, identical-completion constructions
+or local-global kernels. Keep these results in their existing notes.
+This is a selection for one article. No spin-offs proposed. Preserve
+all mandatory blocks and seek a revised charter before drafting.
+
+* Post-gate ej and tt
+:PROPERTIES:
+:ID: org:01a27b39-cf19-73b4-a499-76295eb1d021
+:ADDED: [2026-12-15 Tue 12:41]
+:END:
+
+A useful check on the quantifiers is that for any fixed twist ξ in
+the statement and any finite set of additional twists with nonzero
+values one can take the maximum index. For every further finite
+product of tail characters the same index continues to work, because
+the product is itself a tail character. Conversely the trivial
+character recovers the starting values. The tower theorem is therefore
+an exact criterion for a finite list to admit continuation.
+
+A cheap stronger variant remains private. Enumerate all non-CM
+elliptic curves over Q together with all powers and twists. Use a
+single sequence indexed by all prime powers of primes ≥5. In the
+subsequence for each curve retain only factors whose order prime
+has full image for it. At step t advance precisely the previously
+activated triples eligible at ℓ_t, using only their retained earlier
+factors. The joint involution argument applies to the finite active
+curve set at that step. Force splitting for the conductors of all
+earlier factors as before. For each finite selection take the common
+eligible subsequence and a sufficiently late tail. Only finitely
+many order primes are lost by open image, but infinitely many factors
+may be lost. This is why fixing the curves in the headline is cleaner.
+
+A check on natural scope. A sequence with eventual splitting in every
+cyclotomic field cannot demand a ramification class acting nontrivially
+on the abelianization of F, by Kronecker–Weber. Such a class is not a
+free refinement of the new headline. The restricted-start version
+in bridge.org avoids that conflict. No obstruction to an analytic
+assertion without those local conditions follows.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27b39-cf19-73b4-a499-7628ad07ad52
+:ADDED: [2026-12-15 Tue 12:41]
+:END:
+
+- Settled. The old fixed tensor only gave a one-way implication.
+  Choosing a fresh finite test at each old character uses actual
+  nonzero L-values as input. Rechecked the normalized test statement
+  at the source recorded in bridge.org. Parity is absorbed by a
+  single quadratic sign twist. The uniform involution calculation
+  removes all dependence of the sequence on the powers.
+- Settled. With local cyclicity the starting field must be allowed
+  to move the index in the quantitative assertion. Otherwise the
+  ramified primes would be forced into arbitrarily thin splitting
+  sets. This does not show that purely analytic nonvanishing needs
+  the same loss.
+- Open. The count does not give a fixed-p positive proportion.
+  C1657 records the rank loss. No higher-rank noncyclic analogue
+  of that exponent is claimed. The new quantifiers and count need
+  a targeted literature comparison and independent cold review
+  before release. These extensions have had directed checks only.
+
+Reviewed the discovery track. These were directed questions and no
+incidental lead needs logging. Next gate is author approval of the
+new scope before allocating a revision.
