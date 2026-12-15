@@ -150,6 +150,7 @@
 - [2026-12-15 Tue 09:24] [[file:../C1641/index.org][C1641]] — sym5-fano-family cofinite specialization and exact degree law. Reviewed, replayed, local v0.10.0 at 7856cf2.
 - [2026-12-15 Tue 09:58] [[file:../C1643/index.org][C1643]] — sym5-fano-rigidity generic rank, norm and joint growing-prime specialization together. Local v0.1.0 verified at 1cf8ad4.
 - [2026-12-15 Tue 10:32] [[file:../C1648/index.org][C1648]] — Bounded priority screen and extraction complete. Joint tame statement remains a candidate pending proof review. No public claims.
+- [2026-12-15 Tue 10:37] [[file:../C1649/index.org][C1649]] — Directed finite-level proof check complete. Added mixed odd powers and prescribed Frobenius. Imports and release boundaries recorded.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1649
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Follow C1648 priority audit with combined private proof check at user request.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 10:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 10:37]
+  Note: Directed finite-level proof check complete. Added mixed odd powers and prescribed Frobenius. Imports and release boundaries recorded.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,20 @@ Verify the finite-level simultaneous tame Sym5 theorem and residual density
 
 Private notes under notes/C1649 plus card state. Check the finite-level proof, auxiliary transition and exact splitting density against C1639 and C1648. No publication changes.
 
-* TODO Verify the finite-level simultaneous tame Sym5 theorem and residual density
+* DONE Verify the finite-level simultaneous tame Sym5 theorem and residual density
 :PROPERTIES:
 :ID: org:01a27ac4-b047-70ed-aed9-236caea73b7c
 :ADDED: [2026-12-15 Tue 10:34]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 10:37] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Stop at a checked proof with imports and any outstanding assumptions identified.
+
+- [[file:proof.org][Finite-level proof and prime supply]]
+- [[file:period.org][Terra on the analytic input]]
+- [[file:transition.org][Sol on the exact tame transition]]
+- [[file:2026-12-15-report.org][Disposition, prescribed Frobenius and mystery ledger]]

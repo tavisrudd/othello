@@ -1,0 +1,93 @@
+#+title: C1649 · Finite-level verification and Frobenius conditions
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27ac7-ab51-736a-adc7-da4c4c459a74
+:ADDED: [2026-12-15 Tue 10:37]
+:END:
+
+The proof in proof.org passes the directed check under its listed
+standard imports. It works for finite lists of odd symmetric powers
+of possibly different non-CM elliptic curves, given all the initial
+central nonzeros. A common set of primes works for the entire list
+and all finite products at a fixed sufficiently large b. No effective
+bound on b is obtained. The projection denominators depend on the
+initial periods. There is no assertion about varying b in a product.
+
+- period.org checks the actual analytic comparisons in the target
+  Sym⁵ case. The finite-level index multiplies the Haar period.
+  The integral class is fixed before translating. The bad tests
+  need only start nonzero. JST alone suffices for the finite tests.
+- transition.org checks the optional exact tame relation. Use
+  arithmetic Frobenius with the specified ray map. The full-rank
+  argument in proof.org needs no twisted Hecke identity.
+- C1648 compares the antecedents. Its screen did not assess priority
+  for all the strengthened statements. No paper or priority language
+  is approved by this directed proof check.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27ac7-ab51-736a-adc7-da4bcec6b315
+:ADDED: [2026-12-15 Tue 10:37]
+:END:
+
+Does the splitting restriction encode an obstruction? It can be
+replaced by any prescribed Frobenius class in a fixed finite Galois
+extension F/Q. This upgrade concerns the supply in proof.org. Retain
+the congruence and power-residue conditions, dropping complete
+splitting in the prescribed field. If further splitting conditions
+are imposed, require a compatible class in the compositum.
+
+Enlarge F to contain all seed quadratic fields and choose any
+conjugacy class C lifting the requested one. For b>[F:Q] unramified
+in F put K_j=Q(μ_{b^j},U^{1/b^j}). Its Galois group over the cyclotomic
+field is a b-group. Its image on F∩K_j is trivial by the degree
+bound, so this intersection lies in the cyclotomic field. There b
+is totally ramified, hence F∩K_j=Q. Thus the pair (C,1) is available
+at every depth and has prime density |C|/([F:Q][K_j:Q]).
+
+Condition on this pair. For each element over it the remaining
+choices are a coset of the joint residual group over FK_j. For
+each curve that subgroup projects onto SL2 by the argument of
+proof.org. The whole coset has determinant one in every projection
+since K_j contains μ_b. Thus each marginal is again uniform on SL2.
+Chebotarev applies to the union over C because the trace tests and
+quadratic signs are class functions.
+
+For each curve E and each seed sign ε occurring over C take the
+largest odd exponent m_{E,ε} with that sign. The forbidden traces are
+
+  B'_E = ⋃_ε ε B(m_{E,ε}),
+
+where B(m) is the set in proof.org. Indeed ε z^a=1 iff (ε z)^a=1
+for odd a. Opposite-sign sets are disjoint for odd b, since a root
+of unity of odd order cannot be the negative of another of odd
+order, and a trace determines the inverse pair. Replace B_E by B'_E
+in the density formula of proof.org. In particular the relative
+bound for one curve with symmetric fifth seeds is 1−4/(b−1) for
+one sign and 1−8/(b−1) for two. The latter is still positive for
+large b. Taking the passing primes at depth one with this class
+includes the higher-depth passing primes. The original splitting
+case follows by taking the identity class.
+
+The F∩K_j argument uses positive rational U to avoid any ambiguity
+about choosing roots. It does not assert independence between the
+different elliptic images. Their correlations are unnecessary for
+positivity. Exact joint densities beyond the union bound would need
+the joint image. No outstanding mystery for the finite-level
+congruence itself. The missing initial nonzeros remain a separate
+problem. All observations above came directly from the proof check.
+
+* Release boundary
+:PROPERTIES:
+:ID: org:01a27ac7-ab51-736a-adc7-da4ac7f1f8ea
+:ADDED: [2026-12-15 Tue 10:37]
+:END:
+
+Keep this as one analytic contribution. Before a manuscript, obtain
+an approved scope, check the strengthened generality against prior
+work, and subject the combined proof to an independent cold read.
+The present checks were directed. The analytic inputs are imports,
+not reproved here, and the auxiliary measure is unnecessary to the
+main theorem. No release or ledger changes.
