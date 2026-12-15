@@ -1,0 +1,43 @@
+#+title: Best finite approximations to the closed circle graph
+#+date: 2026-12-14
+
+* Exact sample complexity
+:PROPERTIES:
+:ID: org:01a277d9-f829-74d9-8f97-051c45d81ff8
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+Let \(r>2\) and let the closed circle graph join distinct points of the unit-circumference circle when their circular distance is at most \(1/r\). For \(M\ge2\) define
+\[
+ u_M(r)=\max\{p/b:2\le p/b<r,\quad p,b\in\mathbf N,\ p\le M\}.
+\]
+For the family of its induced graphs on at most M points, the fraction graph \(E_{u_M(r)}\) is a greatest element in the cohomomorphism preorder. Here \(E_{p/b}\) has p vertices at equal spacings and edges at positive cyclic distances strictly below b steps. Consequently for *every* graph parameter monotone in this preorder the maximum over these induced graphs equals its value at \(E_{u_M(r)}\). This finite observation uses the standard rational circular colouring argument. No priority claim for it.
+
+To see the upper assertion order the sample points once around the circle. If there are no nonedges the result is immediate. Write inequalities for variables \(x_i\), with an edge \(i\to j\) of weight w encoding \(x_j\ge x_i+w\). Put edges to each cyclic successor of weight zero, except weight −1 on the wrap. For each nonedge include both oriented edges of weight \(t-\epsilon_{ij}\), where \(\epsilon_{ij}=1\) when the step wraps past the origin and zero otherwise. Feasibility means every nonedge has both oriented gaps at least t. The given sample is feasible for some \(t>1/r\) by strictness and finiteness.
+
+Feasibility is equivalent to absence of positive cycles. Necessity follows by summation. Conversely take maximal weights of paths from a new source with a zero edge to each vertex, attained on simple paths after erasing nonpositive cycles. The greatest feasible t is the minimum of the ratios of the number of wraps to the number of nonedge steps on simple cycles with at least one such step. These cycles exist by a nonedge and its reverse. Thus the greatest t has form \(b/p>1/r\), with p≤M and \(b/p\le1/2\). Taking the maximal paths at that t gives coordinates in \(p^{-1}\mathbf Z\). Reducing modulo one preserves nonedges at separation at least \(b/p\). This gives a cohomomorphism to \(E_{p/b}\), then to \(E_{u_M(r)}\) by rounding. The reverse assertion follows by sampling the numerator of \(u_M(r)\) many equally spaced points. For this numerator p the denominator is the smallest integer strictly greater than p/r, exactly the closed graph convention. A reduction of the fraction, if necessary, preserves this minimality.
+
+* Exact deficit for Lovász theta
+:PROPERTIES:
+:ID: org:01a277d9-f829-74d9-8f97-051b8aacc11c
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+At a fixed reduced \(r=a/c>2\), take p maximal with \(p\le M,\ cp=-1\bmod a\), and \(b=(cp+1)/a\). For large M, \(p=M+O_a(1)\), and \(p/b=u_M(r)\). Indeed put \(l=ab'-cp'\ge1\) for any rival p'/b'. Its gap from r is \(al/[c(cp'+l)]\). For \(l\ge2\), \(lp\ge p'\) for large M, so it is no better. For \(l=1\) maximality of p suffices. Hence [[file:../C1624/rational.org][the power law]] yields
+\[
+ \Theta(a/c)-\max_{|S|\le M}\vartheta(E^c_{a/c}[S])
+  \sim |C_{-1/a}|\, (a/M)^{1-2/a}.
+\]
+Here the superscript c on the circle graph means closed, not complement. This both quantifies optimal finite sampling and shows that varying the positions cannot improve the leading constant over the best smaller regular grid. If exactly M points are required, adding distinct extra points only increases a monotone parameter.
+
+For the open convention with strict adjacency the same proof uses \(p/b\le r\) and works with t initially equal to \(1/r\). At a rational ratio the value is attained for M≥a. For the closed convention every finite graph has strictly smaller theta, by the cusp and monotonicity. For every monotone extension of theta to the circle graphs both values nevertheless equal the finite fraction value at rational r, by the lower limit and the upper rounding to the open grid. This does not prove simultaneous convergence over all spectral points.
+
+* Source record and mystery ledger
+:PROPERTIES:
+:ID: org:01a277d9-f829-74d9-8f97-051ae109aea0
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+No complete paper read in this particular comparison. David de Boer, Pjotr Buys and Jeroen Zuiddam, [[https://arxiv.org/pdf/2404.16763][The asymptotic spectrum distance, graph limits, and the Shannon capacity]], arXiv:2404.16763v2, partial. Cached PDF via extracted text, key =arXiv:2404.16763=, SHA-256 =22321687320721c3db937b2daaaf5587632d9a834494fb05373f80ac3d622ddf=. Consulted Remark 3.11, Definition 4.1, Lemma 4.2, statement of Theorem 4.12, Lemma 5.4 statement and opening proof. Their equidistant-grid identification gives the lower witness. Their Remark 3.11 mentions the specific left-limit question for Lovász theta. Our quantitative statement addresses that example, not the equivalence for the whole asymptotic spectrum. The separate Turán continuity precedent must be credited, see [[file:../C1624/theta-lit.org][the targeted source register]].
+
+The inverse exponent \(a/(a-2)\) comes from how many samples are required for theta error at most a prescribed tolerance. The finite ordering argument isolates the remaining challenge for other spectral points. It is enough to evaluate them at the preceding fraction, but the proof gives no estimates for them.

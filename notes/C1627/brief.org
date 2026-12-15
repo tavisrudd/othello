@@ -1,0 +1,59 @@
+#+title: Proposed editorial charter · Rational cusps of Lovász theta for powers of cycles
+#+date: 2026-12-14
+
+* Decision and audience
+:PROPERTIES:
+:ID: org:01a277d9-f81a-73d6-bb83-68610d56570b
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+Proposed for Tavis, based on 023ab77d2. Proposed alias =cycle-power-cusps=. The primary audience is graph theorists studying theta, graph homomorphisms and the asymptotic spectrum. The equivalent periodic Turán question gives harmonic analysts a second entry. Aim at a strong combinatorics journal with room for the analytic proof, pending outside judgment about significance. This has a separate central question, proof and audience from =transversal-leakage-cost=. Keep the shared grid attribution in both. Use one paper for the graph and Turán conclusions.
+
+* Editorial promise
+:PROPERTIES:
+:ID: org:01a277d9-f81a-73d6-bb83-6860d52cc2d2
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+Explain why the degree of a power of a cycle can vary through essentially identical proportions yet the variation of theta depends on which side is approached. For a reduced ratio \(a/c>2\) the numerator determines both exponents. The left slope diverges and the right slope vanishes at every such rational. The abstract should name the graph convention, both exponents, positive leading constants and the finite sampling consequence. Keep the proof mechanics, literature dates, AI history, and the quantum route of discovery outside the headline.
+
+A reader should be able to predict the two slopes at any rational and the best loss from replacing a closed circle by M samples. Show why a finite formula does not by itself make continuity transparent when the denominators diverge.
+
+* Proof order
+:PROPERTIES:
+:ID: org:01a277d9-f81a-73d6-bb83-685faee03131
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+1. Define the fraction graph and distinguish theta of the graph from that of its complement. State the cusp and sampling results first. Establish monotonicity by rounding.
+2. Use the Bachoc–Pêcher–Thiéry formula exactly as stated. Take Farey neighbours to split the two lists of endpoint zeros. Pairing all unchanged progressions recovers the base rational polynomial.
+3. Factor out the remaining two progressions by the sine and gamma products. Give the quadrature error with its essential vanishing at zero. The Fourier integral recovers the limit without assuming continuity.
+4. Average the periodic leading term. Evaluate the signed integral by one integration of the differential equation. Keep the positive constant as a finite average times a beta integral. Give the bound from [[file:../C1624/rational-check.org][the directed audit]] or a stronger verified replacement.
+5. Show finite sampling via the rational colouring argument in [[file:finite.org][the circle note]]. Place periodic Turán duality adjacent to this, including change of variable, inversion and interchange of left and right.
+6. Include [[file:../C1624/uniform.org][the arithmetic large-ratio law]] only after verifying the independent coefficient argument and its priority. Use the integer calculation as a check. Do not print two full proofs of the same theorem.
+
+* Scope and priority
+:PROPERTIES:
+:ID: org:01a277d9-f819-748d-aefa-5cfe9917ee04
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+The result concerns theta. It gives one spectral point in [[https://arxiv.org/pdf/2404.16763][de Boer–Buys–Zuiddam]], Remark 3.11. The simultaneous question for all spectral points and the Shannon-capacity question remain outside scope. Attribute qualitative continuity through earlier periodic Turán results, even if the graph readers have seen the continuity question posed as open. Credit the finite formula and cosine support in [[file:../C1624/graph-source.org][the source record]]. The likely priority question is the pair of sharp local laws and constants. Never stake the headline on qualitative continuity or a denominator-uniform big-O alone.
+
+* Reader guide and checks
+:PROPERTIES:
+:ID: org:01a277d9-f819-748d-aefa-5cfdb9739dfc
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+Proposed visual proof sequence for later design review. First show why the strict and closed graph conventions differ on a regular sample. Next overlay the two endpoint progressions at a single Farey neighbour and identify the moving root. Show the signed area governing each exponent, with analytic predictions separated from any numerical illustration. Finish by asking how many points are needed on a closed circle to approximate the best theta bound. This is a brief for future design, with no figures committed here.
+
+The main identity was reconstructed in [[file:../C1624/rational-check.org][one directed check]] and [[file:../C1624/rational-second.org][a separate audit]]. Check the arithmetic term, finite corollary and both source languages before release. Record the editorial decision, finish the formal literature audit, then obtain a fresh journal-style cold read of the assembled paper and respond to it. Deposits on the six earlier papers do not date these new conclusions. Tavis controls public release and any author contact.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d9-f819-748d-aefa-5cfc50eae07d
+:ADDED: [2026-12-14 Mon 20:58]
+:END:
+
+The denominator governs the period of the base polynomial. The numerator governs the one unpaired shift. That explains the asymmetric local exponents. Two genuine open directions remain here, uniformity as the base rational varies and the regularity of the limiting function at irrational arguments. A change of the argument to other spectral points would require a substitute for the exact product formula.
