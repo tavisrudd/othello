@@ -1,0 +1,260 @@
+#+title: C1643 · Coefficient window and disjoint projective labels
+#+date: 2026-12-15
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a27a9c-2f05-75bc-ad45-0f2065303344
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+The fixed-coefficient tests of C1639/power.org at c39aa3cb7 work.
+The extra union factor over projective directions is avoidable.
+Over the rationals take H large, L tending to infinity, S the primes
+\(\ell\in[L,2L]\) other than \(1\bmod5\). Put
+\(X=\max(\sqrt H,B L^4)\) with B a sufficiently large fixed constant.
+Up to
+\[
+ O\left(H(1+\log H)^3+
+   (H+X^2)^2\frac{L^2\log X}{X\log L}\right)
+\]
+exceptions of naive height at most H the two original classes have
+full joint affine image at all primes of S. Here require
+\(L\gg\log H\) with a sufficiently large constant for the elementary
+transvection argument below. The constant in the bound depends only
+on the family, the chosen fixed open and B. As usual bound by the
+trivial height count when the expression is larger.
+
+For \(L=c H^\alpha\), any fixed \(c>0,\ 0<\alpha<1/7\), this gives
+\(O_{c,\alpha}(H^{3/2+2\alpha}+H^{14\alpha})=o(H^2)\).
+The lower range uses X equal to \(\sqrt H\) eventually, so the log
+ratio is bounded by a constant depending on the fixed exponent. At
+\(1/8\) the count is \(O_c(H^{7/4})\) even for large fixed c.
+The estimate also gives density one for \(L=H^{1/7}/\log H\).
+No density-one conclusion at a fixed multiple of \(H^{1/7}\).
+The constants and the \(\ell\equiv1\bmod5\) exclusion matter.
+
+* Uniform local events
+:PROPERTIES:
+:ID: org:01a27a9c-2f05-75bc-ad45-0f1f701558d5
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+Use the v0.10.0 sym5-fano-family §6 geometric comparison and
+monodromy. Exclude the finitely many primes of common content. On
+one fixed smooth open, frame and cycle torsors extend at all large
+p distinct from \(\ell\). Spread the smooth proper marked sources,
+projectors, maps, finite traces and boundary, then apply the same
+finite coefficient Leray construction over the model. The relative
+classes and all scalar combinations specialize compatibly. The
+boundary is finite étale after inverting a fixed integer and includes
+infinity. As \(p>\ell+1\), all frame and affine group orders are prime
+to p. Prime-to-p specialization for a smooth pointed curve preserves
+the geometric image, equivalently connectedness for the frame and
+the joint affine cover with determinant fixed over a strict henselian
+base. See C1555/window.org lines 146–158 and 214–233 for import
+and prior SGA 1 check. The duality and sieve argument below requires
+no moving-modulus prime distribution result.
+
+For each \(\ell\) use primes \(X\le p\le2X\) with
+\(D=p\bmod\ell\ne1\). There are \(P\asymp X/\log X\) uniformly
+by the ordinary prime number theorem, dropping at most \(1+X/\ell\).
+Indeed \(\log X/\ell=o(1)\) in the power ranges. For the more
+general lower cutoff above make that ratio sufficiently small.
+
+For each such p choose \(s^5=D^3\) in \(\mathbf F_\ell^\times\).
+The choice is unique, and \(s^2\ne D\), since otherwise \(D=1\).
+On a rational base point with an arithmetic Frobenius eigenvector
+of eigenvalue s there is just one such eigenline. Twist the cover of
+nonzero vectors by scalar \(s^{-1}\) on arithmetic Frobenius to
+count those vectors. Over the twisted cover keep the quotient of each
+affine torsor by the translation kernel of
+\[
+ \mathrm{Sym}^5 V\otimes\det^{-2}\to
+ \mathrm{Sym}^5(V/\langle v\rangle)\otimes\det^{-2}.
+\]
+The descent rescales v only, preserving this quotient. On rational
+vectors the quotient Frobenius has linear part \((D/s)^5 D^{-2}=1\).
+Hence the two affine translations form a pair in a common line.
+They are independent of the torsor origins and of rescaling v.
+Call the point a signal when the pair is nonzero and label it by
+the unique projective direction r annihilating that pair.
+
+For every r the twisted vector cover and its affine lift for r
+are geometrically connected by SL₂ and full translations. Their
+degrees are \(\ell^2-1\) and \(\ell(\ell^2-1)\). Each has
+\(p+O(d\sqrt p)\) points for its degree d by tame Riemann–Hurwitz
+with fixed punctures, the Weil bound and removal of at most O(d)
+boundary points. Subtract the second count divided by \(\ell\)
+from the first, since the fibre has zero or \(\ell\) rational points.
+This gives \(p(1-1/\ell)+O(\ell^2\sqrt p)\ge p/2\) vectors with
+a signal of label different from r, uniformly by taking B large.
+There are exactly \(\ell-1\) vectors per qualifying base point.
+The vector count alone bounds all signal points by \(O(p/\ell)\).
+
+Lift these events by \(u=a/b\bmod p,\ b\ne0\bmod p\) to
+\(\mathbf F_p^2\). Write \(A_p=\coprod_r A_{p,r}\) for all signals
+partitioned by label and \(\delta_p,\delta_{p,r}\) for the respective
+densities. Thus \(\delta_p\ll1/\ell\) and
+\(\delta_p-\delta_{p,r}\gg1/\ell\) for every r. If a specialized
+class combination r vanishes globally, each local affine action for
+r fixes a point wherever the parameter reduces into the open, by
+pulling back the model over \(\mathbf Z_p\). Its projected translation
+vanishes. Every signal for that rational parameter has label r.
+
+* Dual box inequality and removal of the direction factor
+:PROPERTIES:
+:ID: org:01a27a9c-2f04-7210-9277-9c9f74800005
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+For any events \(C_p\subset\mathbf F_p^2\) of densities \(d_p\), put
+\(Z_C(x)=\sum_p(1_{C_p}(x\bmod p)-d_p)\). On the integer box
+\(\mathcal B=[-H,H]\times[1,H]\),
+\[
+ \sum_{x\in\mathcal B}|Z_C(x)|^2
+ \ll (H+X^2)^2\sum_p d_p(1-d_p).
+\]
+Indeed Fourier expansion with normalized coefficients gives nonzero
+frequencies \(h/p\) of squared coefficient sum \(\sum_p d_p(1-d_p)\)
+by Parseval. Distinct frequencies have sup distance on the torus at
+least \(1/(4X^2)\), also when one coordinate vanishes. Majorize the
+box by a fixed multiple of
+\(\prod_{i=1}^2 \mathrm{sinc}^2(x_i/R)\), with
+\(R=16(H+X^2)\), \(\mathrm{sinc}(y)=\sin(\pi y)/(\pi y)\).
+The Fourier transform is supported on \([-1/R,1/R]^2\), continuous
+and piecewise bilinear. Poisson summation leaves just diagonal terms
+of weight \(R^2\). Equivalently use the absolutely convergent Fourier
+series for the periodized triangular transform.
+
+Let Z be the sum for all signals and \(Z_r\) the sum for label r.
+At a bad pair x with global vanishing direction r,
+\[
+ Z_r(x)-Z(x)=\sum_p(\delta_p-\delta_{p,r})\gg P/\ell.
+\]
+This works even if x has no signals. Consequently
+\[
+ \#\mathrm{bad}_\ell(P/\ell)^2
+ \ll \sum_{x\in\mathcal B}\left(|Z(x)|^2+\sum_r |Z_r(x)|^2\right)
+ \ll (H+X^2)^2 P/\ell .
+\]
+The last step uses \(\sum_r\delta_{p,r}=\delta_p\). Thus **no**
+extra factor \(\ell+1\) occurs. Sum over \(O(L/\log L)\) primes.
+Primitive pairs with positive denominator represent the rational
+points uniquely. Restriction to primitive pairs only decreases the
+second moments.
+
+* Linear and joint image
+:PROPERTIES:
+:ID: org:01a27a9c-2f04-7210-9277-9c9ec466b74b
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+There is no need for a separate isogeny theorem. Over the same open
+the line cover has degree \(\ell+1\) and \(p+O(\ell\sqrt p)\) points.
+Its fibre size is zero, one, two or \(\ell+1\). Each signal gives
+two, so there are \(\gg p/\ell\) base points with zero, by summing
+fibre size minus one and taking B sufficiently large. For a reducible
+specialization such a residue is forbidden. Apply the same dual
+inequality once to these events. If their total density sum is D,
+the exceptional count is \(\ll(H+X^2)^2/D\) and \(D\gg P/\ell\).
+
+For transvections discard \(O(H(1+\log H)^3)\) pairs for which
+\(a^2-5b^2\) is a signed unit outside 2,3,11. Indeed there are
+\(O((1+\log H)^3)\) possibilities for this nonzero integer of size
+\(O(H^2)\), and at most two a for fixed b and integer. Otherwise
+take a prime q outside those three dividing it. Primitivity makes
+b a unit and \(5a^2-729b^2\equiv-704b^2\ne0\bmod q\).
+Thus z has pole order \(n=v_q(a^2-5b^2)=O(\log H)<\ell\).
+The model at infinity in sym5-fano-family Lemma 6.1 has unit
+\(c_4\) and discriminant of order n here. After at most an unramified
+quadratic extension and adjoining \(\mu_\ell\), the Tate parameter
+valuation is still prime to \(\ell\). Kummer theory supplies a
+nonidentity transvection even for \(q=\ell\).
+
+Irreducibility and this transvection give SL₂, then the cyclotomic
+determinant gives GL₂ over the rationals. The group arguments of
+C1639/joint.org lines 138–200 apply to the finite list at each H.
+The commutator surjects onto every integral SL₂, whose distinct
+simple quotients force their direct product. The joint determinant
+is full over the rationals. Central minus identity, absolute
+simplicity and residual independence give full pair translations
+on the joint kernel, then Nakayama and the Chinese remainder theorem
+give all integral levels jointly. The varying number of primes
+introduces no new numerical constants in this algebraic step.
+
+* Limits and checks
+:PROPERTIES:
+:ID: org:01a27a9c-2f04-7210-9277-9c9df5da8c00
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+The strengthened estimate uses local counts and a deterministic
+Fourier identity only. No analytic hypotheses on twists or central
+values enter. This is a directed proof check of the listed local
+notes and an improvement to their bound. No new external source
+verification or novelty search was undertaken. The remaining
+limitation is the \(\ell^2\sqrt p\) vector-count error, requiring
+\(X\gg L^4\), which explains the endpoint in this argument.
+
+* Optional strengthening · only boundedly many coefficients excluded
+:PROPERTIES:
+:ID: org:01a27a9c-2f04-7210-9277-9c9cbd02398b
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+
+Keep the entire interval of coefficient primes except a subset of
+bounded cardinality chosen independently of the rational parameter.
+Every excluded prime is \(1\bmod 5\). The parameter bound is unchanged.
+The discarded list may depend on H and L.
+
+Write \(P_0\asymp X/\log X\) for the number of primes in \([X,2X]\).
+For \(\ell\equiv1\bmod5\) with at least \(P_0/10\) such p fifth powers
+modulo \(\ell\), discard \(p\equiv1\) as before. At least \(P_0/20\)
+remain for sufficiently large H and a sufficiently large lower cutoff
+constant in \(L\gg\log H\). For each remaining p choose *any* solution
+of \(s^5=D^3\), fixed across r. The preceding proof only uses this
+identity and \(D\ne1\). This settles every coefficient except those
+with fewer than \(P_0/10\) fifth powers.
+
+For each of the m exceptional coefficients choose a nontrivial
+quintic character \(\chi_i\) modulo \(\ell_i\) with
+\(\Re\sum_{p\sim X}\chi_i(p)\le -P_0/8\).
+Indeed summing all four characters gives five times the fifth-power
+count minus \(P_0\). By Cauchy,
+\[
+ \sum_{p\sim X}\left|\sum_i\chi_i(p)\right|^2
+ \ge m^2 P_0/64.
+\]
+Take \(R=X^{1/16}\) and \(G=\sum_{r\le R}\mu^2(r)/\varphi(r)\gg\log R\).
+The lower bound follows by partial summation since a positive fraction
+of integers are squarefree, already by subtracting the multiples of
+\(n^2\) for \(n\ge2\). Define real weights by finite inversion
+\[
+ \sum_{\substack{d\le R\\r\mid d}}\frac{\lambda_d}{d}
+ =\frac{\mu(r)}{\varphi(r)G}.
+\]
+Then \(\lambda_1=1\) and \(|\lambda_d|\le d\) by the inverse formula
+and the triangle inequality on squarefree multiples. Thus
+\(w(n)=(\sum_{d\le R,d\mid n}\lambda_d)^2\) is nonnegative and
+equals one at the test primes. Expanding, with
+\((d,e)=\sum_{r\mid d,e}\varphi(r)\), gives
+\[
+ \sum_{X\le n\le2X} w(n)
+ =X\sum_{d,e\le R}\frac{\lambda_d\lambda_e}{[d,e]}+O(R^4)
+ =X/G+O(R^4).
+\]
+For \(i\ne j\), summing \(w(n)\chi_i(n)\overline{\chi_j(n)}\)
+on that interval costs \(O(R^4 L^2)\). On multiples of \([d,e]\)
+the product vanishes identically if this step shares a prime with
+\(\ell_i\ell_j\). Otherwise complete periods have zero sum and the
+remainder costs \(O(L^2)\) before multiplying by the weights.
+Consequently
+\[
+ m^2P_0/64\le\sum_{X\le n\le2X}w(n)
+                 \left|\sum_i\chi_i(n)\right|^2
+ \ll m X/\log X + m^2 X^{3/4},
+\]
+since \(L^2\ll X^{1/2}\). Absorption gives \(m=O(1)\).
+No distribution theorem for primes in moving progressions enters.
+The argument is the Selberg upper-bound sieve applied to a sum
+of distinct characters with a common sign bias.
