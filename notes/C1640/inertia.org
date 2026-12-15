@@ -1,0 +1,173 @@
+#+title: C1640 · A single inertia element excludes ramified characters from all marked isogeny transports
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27a6c-2607-760c-9645-a4e6e62b0c66
+:ADDED: [2026-12-15 Tue 08:57]
+:END:
+
+Let \(E=176\mathrm c2\). Consider the linear span on \(E^5\)
+of the Fano cycles from the marked root family of
+=sym5-fano-family=, allowing every smooth admissible
+\(R_t\) geometrically isogenous to E, either marking,
+and all isogenies \(R_t\to E\). Include the signed
+projector, trace, transports and their Galois conjugates.
+Use the cycles defined by the marked formulas over the
+field of the marking, with no further choice of auxiliary
+nonrational data. Take characteristic-zero coefficients
+with trivial Galois action on the scalars and the natural
+action on cycles. Then **no one-dimensional character
+ramified at three occurs**, including \(\chi_{-3}\).
+
+The result passes to equivariant quotients, including
+the image of the rational Abel–Jacobi classes in the
+direct limit of first cohomologies over finite extensions,
+with restriction maps. Those maps are injective by
+corestriction. In particular this construction gives no
+nonzero rational finite class for the twist in
+[[file:zeros.org][the isolation theorem]] by projection to that character.
+Even taking marking differences or composite degrees
+cannot fix it. This only bounds the linear span of the
+specified construction. It neither predicts a zero nor
+excludes a class from another construction.
+
+* Put the chosen edge on the fixed apartment
+:PROPERTIES:
+:ID: org:01a27a6c-2607-760c-9645-a4e51635f282
+:ADDED: [2026-12-15 Tue 08:57]
+:END:
+
+Take inertia at a place above three. Choose \(\sigma\)
+whose 3-adic cyclotomic value topologically generates
+\(\mathbf Z_3^\times\), by total cyclotomic ramification.
+In particular its determinant on the elliptic Tate module
+is −1 modulo three. Because E has a rational 3-isogeny,
+the two eigenvalues modulo three are distinct, 1 and −1.
+Hensel lifting gives a split integral eigenbasis.
+Thus the fixed apartment of this element in the lattice
+tree contains the rational edge linking E and
+\(E'=176\mathrm c1\). Indeed in the invariant lattice the
+rational kernel is one of the two eigenlines modulo three.
+
+Use [[file:../../papers/sym5-griffiths-tower/tower.tex::16][sym5-griffiths-tower, the level proposition]]
+on \(T_3(E')\). Its inverse Borel acts transitively on
+the edges at a given outward depth on either side of
+the distinguished edge. In an adapted basis the directions
+from the first vertex away from the distinguished neighbor
+are represented at distance n by primitive lines
+\((x,1)\) modulo \(3^n\). Upper unipotents act by all
+translations. From the other end, take the basis
+\((e_1/3,e_2)\) for the adjacent lattice. Lower unipotents
+of parameter \(3y\) in the first basis act by parameter y
+in the second, giving the same transitivity for lines
+\((1,x)\) there. An edge is determined by its outer vertex.
+Thus for any edge a global conjugate \(\tau\) of
+\(\sigma\) fixes it pointwise. Such a conjugate is still
+inertia at a possibly different place above three.
+The determinant and the scalar value of any character
+are unchanged.
+
+For a given transport use the dual isogeny \(E\to R_t\).
+Its 3-primary kernel gives an overlattice of \(T_3(E)\)
+in \(V_3(E)\). Add the adjacent lattice determined by
+the marked order-three subgroup on \(R_t\), using the
+common rational Tate space. This is the edge to fix.
+Homothety stabilization is actual lattice stabilization
+since the determinant has valuation zero. At all primes
+other than three, \(\tau\) fixes torsion pointwise by
+good reduction of E at three. Consequently the full kernel
+is stable, as is the designated subgroup on its quotient.
+The quotient curve Q, quotient map and subgroup therefore
+descend to a finite number field fixed by \(\tau\). For
+example take the fixed field of their open stabilizer
+using the canonical kernel quotient. The modular parameter
+t of this pair is fixed too by the rational coordinate on
+\(X_0(3)\) in [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::389][sym5-fano-family, the Fricke remark]].
+The underlying curves have no CM, so no exceptional
+automorphisms enter the transport. It remains to check
+the field of the marking and the possible sign of an
+isomorphism \(Q\simeq R_t\).
+
+* Local calculation including the prime-to-three isogenies
+:PROPERTIES:
+:ID: org:01a27a6c-2607-760c-9645-a4e43fbad6e4
+:ADDED: [2026-12-15 Tue 08:57]
+:END:
+
+Work at the place of \(\tau\), over the finite field of
+definition just chosen, completed there. Normalize \(v(3)=1\).
+The quotient Q has good ordinary reduction by isogeny
+invariance. Its reduced j is a unit and **cannot equal 2**.
+For the latter point, the original curve at 3 has trace
+−1 by the three-point count on its −1 twist in
+[[file:../C1639/sol-two.org][C1639]]. The curve
+\(y^2=x^3+x^2+1\) in characteristic three has j equal
+to 2 and six points by substitution, hence trace −2.
+Their rational Frobenius fields are respectively
+\(\mathbf Q(\sqrt{-11})\) and \(\mathbf Q(\sqrt{-2})\).
+No positive power changes either field, because in the
+ordinary case the conjugate roots have distinct 3-adic
+valuations and no power is rational. Isogeny over the
+algebraic closure would identify powers over some finite
+field. Reduction of the quotient isogeny excludes this.
+This step matters because an arbitrary prime-to-three
+isogeny need not preserve the reduced j itself.
+
+Write \(d=t-5\). By
+\[
+       j(R_t)=(t+27)(t+3)^3/t
+\]
+the unit condition forces \(v(t)=0\) or 6. Negative
+valuation gives \(3v(t)<0\), between zero and three the
+valuation is positive (including at one), and for
+\(v(t)>3\) it is \(6-v(t)\). At three itself it is
+positive. In the unit case the residue of j is \(t^3\),
+so \(t\equiv5\) would give the excluded value 2. Thus
+d is a unit in both cases. The marking \(\sqrt t\) lies
+in an unramified extension since both valuations are even
+integers and two is invertible.
+
+For the short root equation with
+\[
+ A=-27d^2(t+3)(t+27),\qquad
+ B=54d^3(t+27)(t^2+18t-27),
+\]
+the valuations of \(c_4=-48A,\ c_6=-864B\) are
+\((4,6)\) or \((8,12)\) respectively. For the good
+model of Q both are units by its unit j and the identity
+\(c_4^3-c_6^2=1728\Delta\). In short coordinates over
+the characteristic-zero completion the isomorphism scale
+u taking Q to the displayed model satisfies
+\[
+             u^2=\frac{c_6(R_t)c_4(Q)}{c_4(R_t)c_6(Q)} .
+\]
+This has valuation two or four. Thus every choice of
+scale is unramified. One must take the ratio here,
+since an arbitrary sixth root of a unit could ramify.
+Consequently \(\tau\) fixes the marking, the isomorphism
+and the transport, hence fixes the actual generator.
+
+* Projection
+:PROPERTIES:
+:ID: org:01a27a6c-2607-760c-9645-a4e3fa2551b9
+:ADDED: [2026-12-15 Tue 08:57]
+:END:
+
+Every continuous abelian finite-order character ramified
+at three is nontrivial on \(\sigma\). Indeed local
+reciprocity identifies the unit part with
+\(\mathbf Z_3^\times\), measured by the cyclotomic
+character up to inversion. For the quadratic case this
+also follows immediately from the unique nontrivial
+quadratic character on those units. The same holds on
+the chosen conjugate for each generator. Applying the
+character projector in a common finite Galois field to
+that fixed generator gives zero. Finite sums and
+equivariant images preserve this vanishing. All the
+orbits used here are finite, so there is no infinite
+semisimplicity assumption.
+
+This proof incorporates Sol's fixed-apartment argument,
+Terra's distinction between rational and twisted classes,
+and Astra's directed check of the transport ratio.
