@@ -1,0 +1,192 @@
+#+title: C1674 · A single finite part in the rank-seven comparison
+#+date: 2026-12-15
+
+Directed test. External full-text reads 0. Local full-text reads 1.
+No priority or literature-absence inference.
+
+* What localization can do
+:PROPERTIES:
+:ID: org:01a27be7-01c9-7222-99dc-296d03bd3ae0
+:ADDED: [2026-12-15 Tue 15:51]
+:END:
+
+At 29 keep the two different primes apart. Peng 5.1.8 uses split
+genericity to obtain (L6), then invokes 3.2.3 separately. The proof
+of 3.2.4 explicitly assigns our range to future work. Generic
+ratios at one split place are compatible with the very sum \(6+1\)
+under consideration. Every finite part with that transfer has
+the same spherical eigencharacter there. Localizing at it cannot
+distinguish the two summands of multiplicity-space cohomology.
+Even the degree-seven polynomial identity on every group element
+admits seven copies of the singleton, a free lattice in one degree.
+This is a countermodel to that inference alone.
+
+More importantly, (3.4) in 3.5.2 ranges over *all* characteristic-zero
+contributors congruent to the chosen system. An argument for the
+chosen lift alone does not give the weak semisimplicity or the
+dimension estimate in (3) and (4). Congruent simple seven-dimensional
+transfers must also be treated or excluded. Neither a geometric
+trace formula alone nor a stable alternating trace alone gives
+the required finite-part assertion.
+
+* A narrower replacement for the two-block step
+:PROPERTIES:
+:ID: org:01a27be7-01c9-7222-99dc-296c7cdff927
+:ADDED: [2026-12-15 Tue 15:51]
+:END:
+
+Here is a conditional shortcut in the setting of C1554/reconstruction.
+Work over algebraically closed characteristic zero with continuous
+29-adic representations of \(G_F\), defined over finite extensions.
+Use the same dual and twist convention for both sides. Suppose
+
+1. \(D=R\oplus\chi\) with \(R\) irreducible of dimension six and
+   \(\chi\) a character. At one embedding the Hodge--Tate numbers
+   of D are seven consecutive integers. Translate them to 0 through 6.
+2. One finite-part space W is Hodge--Tate there with simple weights
+   and dimension one or six. For every g each eigenvalue on W occurs
+   on D. A dense union of Frobenius conjugacy classes suffices by
+   closedness of this condition.
+3. For the one-dimensional case some h acts on \(R/\chi\)
+   (meaning \(R\otimes\chi^{-1}\)) by a scalar of order seven.
+
+Then W is respectively \(\chi\) or R. No companion, matching of
+the archimedean labels, or choice of which integer belongs to
+\(\chi\) is needed for this identification.
+
+Pass to the joint algebraic image of the semisimplifications and a
+maximal torus S of its identity component containing the Hodge--Tate
+cocharacter over the completed algebraic closure. The grading lies
+in the image by tensor compatibility as in C1554/reconstruction.
+All weights on each side are simple and those on W form a subset
+of those on D by irreducibility of S as a variety. The lone
+selected weight in dimension one, or lone omitted weight in
+dimension six, is fixed by the entire normalizer of S.
+
+A normalizer-fixed weight of R would equal the mean of all its
+weights. Indeed, in the connected summand containing it, Weyl
+averaging projects onto the central part, common to every weight
+of this summand. The components permute the connected summands
+transitively by irreducibility, with representatives normalizing S.
+Thus each summand has this same mean. Evaluating on the grading
+gives \((21-k)/6\), with k the weight of \(\chi\). This is integral
+only for \(k=3\), when it equals k, impossible by simplicity.
+The distinguished weight is therefore the one of \(\chi\).
+
+In dimension six the connected characters now agree with R. To see
+agreement on the other components, choose a highest line for one
+connected summand. For any component stabilizing that summand take
+a representative g preserving a Borel and S. The W eigenvalue
+on this line at gs must match one cycle of D weight lines identically
+in s. Raising to the cycle length shows that the average weight
+of the cycle is the chosen highest weight. The singleton cannot
+match. All R weights lie in the ball of radius the highest-weight
+norm for a normalizer-invariant metric, by the weight polytope
+and transitivity. Strict convexity forces a singleton cycle at the
+chosen weight. Agreement there identifies the intertwiners on the
+summand by Schur's lemma, and transport gives agreement on all
+summands. This also proves W itself irreducible.
+
+In dimension one divide by \(\chi\). The ratio is trivial on S.
+Testing hs forces it to be one on h since none of the six torus
+weights after division is trivial. If the ratio differs from one
+on g, testing \(gh^j\) for \(0\le j<7\) requires seven distinct
+eigenvalues on the six-dimensional block at g. This proves the claim.
+
+For use throughout the congruence class, one can take a pro-seven
+inertia element scalar of order seven on the residual six-block and
+trivial on the residual singleton. It works on every lift of this
+shape. The kernel of reduction on a stable lattice is pro-29 and
+the order-seven eigenvalues lift uniquely. This is an additional
+choice to verify, not a consequence of residual irreducibility alone.
+The fixed-lift argument in the direct reduction uses such a scalar.
+
+* Fixed level and remaining costs
+:PROPERTIES:
+:ID: org:01a27be7-01c9-7222-99dc-296b9ea67c8d
+:ADDED: [2026-12-15 Tue 15:51]
+:END:
+
+In 3.9.2(2) equal tower multiplicities need not imply equal
+dimensions of invariants at the chosen level for the two finite
+parts. Even if those dimensions differ, once the individual
+spaces are identified there is a fixed rational split injection
+of the fixed odd quotient into enough copies of \(D^c\) in Peng's
+notation (with his twist). Clear denominators of it and its
+retraction on the lattices, killing any fixed source torsion
+by one further power. The composite is multiplication by
+\(\lambda^c\) for a fixed c. Tensor with the variable even
+module, reduce and apply singular cohomology. The composite is
+still multiplication by the same scalar, so the image of the
+class in (3.10) loses at most c in exponent. This suffices for
+the coordinate lower bound whenever the stated fixed-quotient
+transport in the proof holds. No bounded cokernel of the injection
+is needed for that bound.
+
+This leaves the dimension and simplicity inputs, split spectral
+containment, the simple-transfer case, and the automorphic
+multiplicity comparison with the definite space in 3.5.3.
+The shortcut concerns only the indicated uses of 3.2.3. For the
+direct reduction the fixed odd lift and parity argument already
+avoid counting all these contributors. The shortcut supplies no
+reason to switch back to the full level-raising theorem.
+
+* Directed source record
+:PROPERTIES:
+:ID: org:01a27be7-01c8-7472-87a7-8fe0f131fb0e
+:ADDED: [2026-12-15 Tue 15:51]
+:END:
+
+Read on 2026-12-15 in shared-cache text extractions. Hashes are
+PDF SHA-256. Locators in lines refer to the cached extractions.
+
+- Peng, polarized motives, arXiv:2509.18615 v1, partial.
+  1050–1091, 1574–1638, 1656–1819, 1940–1981, 2915–2957,
+  3214–3267, 4125–4250 and 4300–4406. Especially Hypothesis
+  3.2.3 and Proposition 3.2.4, (3.4), (3.10), and the final
+  two checks of Theorem 5.1.8.
+  795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+- Peng, Higher Kolyvagin theorems in the arithmetic Gross–Prasad
+  setting, PENG:BBK-orthogonal, author PDF dated 2026-12-11,
+  partial, title and 2430–2445 immediately before Corollary 3.7.3.
+  Orthogonal scope. The PDF title differs from the cache title.
+  3f8edc4d35062dc2258e0e11f0bed446ded792109b9c2b1b9847c5396d1eddcc
+- Youcis, arXiv:2609.30537 v1, partial, abstract and Theorem G
+  opening and formula 580–592. Geometric trace, conditional on
+  the indicated point description and compatibility.
+  31e9569ca3e193ec3f3db893e48cddb8912a93937f3effa8e6f9d43225d828f6
+- Kelkar, arXiv:2609.18665 v1, abstract/metadata only, lines
+  1–11. Stable geometric distributions for Newton strata.
+  f44f1eea5e3e12badd76f7416406e0a6aa8d23e56ddc04a01ada05bc99bc889b
+
+Local checkout under notes/C1554, Git versions and file SHA-256.
+
+- two-routes.org 75d09dbf1, full text, fixed-prime route.
+  1951412a9b196c29a135b7b6a4e977656ce7be7758e2e365c385e96f2b6250d2
+- 2026-12-14-direct-reduction.org 1c2dbc632, partial,
+  9–42, 256–310, 445–484, fixed odd lift.
+  228ad23cc062c3c4a50b763f9866505617b429bf0c7a08dc1edb62bc145ebb04
+- hypotheses.org bae681dd3, partial, 58–113, comparison caveats.
+  c7cf5938dff444c8971d5b2a5e836759839c785bc26aae3d1a0a371ff4991ff8
+- reconstruction.org a96a57990, partial, 1–181, Hodge lines,
+  disconnected groups and the simple rank-seven case.
+  d980f13ce5ce2051d6ba18bfa64fbe9e12ac0cae32e93a94b6373997de0d9620
+
+Web search, 2026-12-15, medium response, returned URL blocks /
+screened leading blocks including duplicates. Screened first-line
+titles or snippets to 139 characters for relevant unitary Galois
+comparison or stabilization. No graph traversal, database coverage
+or claim about uninspected results.
+
+#+begin_example
+[23/5] Kisin Shin Zhu cohomology unitary Shimura varieties Kottwitz conjecture 2026 sequel almost cuspidal
+[27/5] arxiv 2026 "cohomology" "unitary Shimura varieties" Galois isotypic Kottwitz conjecture Igusa Shimura compact
+[18/5] Yifeng Peng BBK polarized motives sequel 2026 cohomology almost cuspidal Peng conjecture 2509.18615
+[10/5] site:arxiv.org 2026 "Kottwitz conjecture" Galois representations cohomology compact shimura varieties Ichino Scholze Koshikawa
+[10/5] site:arxiv.org "cohomology" "Shimura varieties" "Kisin" stabilized trace formula Kottwitz 2026 endoscopy
+[10/5] site:arxiv.org cohomology "unitary" "Igusa" geometric Jacquet Langlands 2026 generic split Galois Shimura varieties
+[10/5] site:arxiv.org cohomology "almost cuspidal" Galois representations Shimura varieties unitary Peng
+[10/5] site:arxiv.org 2026 Kottwitz "Galois representations" intersection cohomology Shimura varieties Johansson unitary cohomology conjecture unitary inner forms
+[1/1] site:arxiv.org 2026 "isotypic" "unitary Shimura varieties" Galois semisimplification endoscopic Bertoloni Xiao Koshikawa Igusa variety cohomology unitary Shimura
+[9/5] site:arxiv.org "Kottwitz" "abelian type" 2026 Kisin Shin Zhu endoscopic L-packets cohomology Galois representations Shimura varieties Scholze
+#+end_example
