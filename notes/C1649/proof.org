@@ -1,0 +1,230 @@
+#+title: Finite tame products for odd symmetric powers
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b5351527052
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Fix a finite list (E_i,n_i,κ_i), where each E_i/Q is non-CM,
+n_i≥1 and κ_i is quadratic or trivial. Use the unitary normalization
+Π_i=Sym^{2n_i−1}(E_i)⊗κ_i on GL_{2n_i}. Assume
+
+  L(1/2,Π_i)≠0 for every i.
+
+Fix a finite extension D/Q and finitely many positive rationals U.
+For every sufficiently large prime b there is a set P_b of good
+primes q≡1 mod b splitting completely in D such that
+
+- every finite product θ of local Dirichlet characters of b-power
+  order at distinct primes in P_b satisfies L(1/2,Π_i⊗θ)≠0 for all i,
+- for every j≥1, P_b contains a positive-density subset of primes
+  q≡1 mod b^j where every u in U is a b^j-th power modulo q.
+
+In the second assertion one may use orders up to b^j to force those
+local characters to kill U. The first assertion allows the entire
+b-part even if its order exceeds b^j. The threshold is independent
+of j. This includes the symmetric fifth for n_i=3. The proof uses
+standard imported theorems specified below. No ordinary hypothesis,
+independence of division fields or second critical point is used.
+
+* The global input
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b52522fbade
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+More generally take finitely many cuspidal GL_{2n}/Q representations
+of trivial central character, cohomological for the trivial coefficient
+system with center critical, admitting an untwisted Shalika model,
+each with a nonzero central value. The argument below applies when the
+unnormalized minuscule eigenvalues at the chosen good primes are
+algebraic and integral at a common place above b and their alternating
+sum is a unit there. Allow n to vary. Regard algebraic numbers in C
+and fix a place of the algebraic closure above b.
+
+Use Jiang–Sun–Tian (JST), arXiv:1909.03476v3, §§2–4, and the
+level conventions of period.org. For each representation choose one
+archimedean class detected by Thm 3.11 with j=0 and trivial real
+character. Trivial coefficients are balanced. At finite places
+Prop 2.10(4) supplies tests at the trivial twist, and (6) gives
+normalized spherical tests almost everywhere for the standard
+additive character. Fix a sufficiently small neat product level K
+fixing the vectors. Use the connected real compact quotients in
+(4.7)–(4.15), with just the common positive scalar removed. There is
+one compactly supported complex class Ω of degree n(n+1)−1 at K.
+For x finite adelic and L inside H∩xKx^{-1}, H=GL_n×GL_n, pull back
+along h↦hx and integrate on the block components at L. Write
+
+  P_L(x,θ)=∑_D θ(det h_1/det h_2)|_D ⟨Ω pulled back,[D]⟩.
+
+Here D runs over components and the weight is required trivial on L.
+It is constant there since θ is even, trivial on rational points as
+an idele class character, and finite order. At q a unit u evaluates
+as θ_q^{Dir}(u)^{-1}, while a uniformizer at an unramified q evaluates
+as θ^{Dir}(q). Orient by the invariant volume with connected compact.
+These are Borel–Moore fundamental classes. The map is proper as in
+JST (4.9), followed by an isomorphism and finite level projection.
+
+By (4.7) and Prop 4.3 this is [C_max,f:L] times the normalized period
+of the translated vector, up to one fixed nonzero scalar independent
+of x and L. That period factors through the central L-value, the
+archimedean symbol and the finite normalized integrals. The latter
+are holomorphic by Prop 2.10(5), with almost all 1. Thus P_{L0}(1,1)
+is nonzero at L0=H∩K, and nonzero P_L(x,θ) implies the required
+nonvanishing. No assertion of nonvanishing of a particular ramified
+local integral is needed. The untwisted normalized period is invariant
+under each local H by right translation. The indexed sum itself does
+not have that invariance.
+
+By finite type and change of scalars write Ω=∑ c_a Ω_a with integral
+compactly supported Ω_a. Every component pairing is therefore in
+∑ Z c_a. On the finite algebraic span of the c_a choose a Qbar-linear
+map f to Qbar taking P_{L0}(1,1) to 1 by extending it to a basis.
+Only finitely many b divide denominators of the f(c_a), independently
+of L and x. Make these choices once per initial representation.
+
+* Full-rank local calculation
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b51dcaf3682
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Here is a self-contained reduction of C1639/tame.org. Fix any
+H(Q_q)-invariant functional Λ with Λ(v)=1 on the spherical vector.
+Write u(B) for the upper off-diagonal unipotent with block B.
+For A_k of reduction rank k put
+
+  D_k=[n,k]_q² |GL_k(F_q)| Λ(π(u(A_k/q))v),   D_0=1.
+
+The value only depends on rank by integral block changes and right
+spherical invariance. With Gaussian binomials and J_h=∑[h,a]_q X^a,
+
+  ∑ λ_i X^i = ∑_{k=0}^n D_k X^k J_{n-k}².
+
+Indeed the i-th minuscule Hecke cosets correspond to codimension-i
+subspaces mod q. Let a be the codimension of intersection with the
+first block and e the codimension of projection to the second, a+e=i.
+After block basis changes the lattice has diagonal blocks
+diag(q I_a,I_{n−a}) and diag(I_{n−e},q I_e). The off-diagonal block
+B is supported in the first a rows and first n−e columns. Factoring
+out the diagonal on the left leaves u(B/q). For each flag pair the
+rank-k maps number [a,k]_q[n−e,k]_q |GL_k| by image, kernel and
+isomorphism. Multiplying by [n,a]_q[n,e]_q gives the asserted
+coefficient by flag counting, summing a−k and e independently.
+
+Here λ_i=q^{i(2n−i)/2} e_i(α) by normalized Satake, with unitary
+parameters α. The first n+1 coefficients solve for D_k by a unit
+triangular system so all D_k are algebraic and integral at the place.
+Since J_h(−1)=0 modulo q−1 for h>0,
+
+  D_n ≡ (−1)^n ∑ (−1)^i λ_i mod (q−1)^2.
+
+In particular D_n is a unit under the stated criterion with q≡1
+mod b. This direct calculation avoids the twisted Euler relation.
+See C1648 for the precise Graham–Shah overlap.
+
+* All products
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b50e46555b9
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+For a finite support S take x_S with u(I_n/q) at each q in S,
+identity elsewhere. At q the block intersection L_S=H∩x_SKx_S^{-1}
+requires h_1≡h_2 mod q since conjugation gives (h_1−h_2)/q.
+Its index relative to L0 is the product of |GL_n(F_q)|. Every
+specified weight descends. Add one prime at a time, freezing the
+other places in the normalized untwisted period. Divide by the
+previous nonzero value to obtain Λ. The new index converts its
+translate precisely to D_n. Induction gives
+
+  P_{L_S}(x_S,1)=P_{L0}(1,1) ∏_{q∈S} D_{n,q} ≠ 0.
+
+As every b-power root of unity reduces to 1 at the chosen place,
+
+  f(P_{L_S}(x_S,θ)) ≡ ∏_{q∈S} D_{n,q} ≠ 0 in the residue field.
+
+This works for every finite S with no bound on size. Nonzero image
+implies nonzero period and hence nonzero central value. The proof
+uses no division by the cycle index after reduction.
+
+* Odd symmetric powers
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b4f7c41258c
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Use modularity of elliptic curves over Q and Newton–Thorne, Symmetric
+power functoriality for holomorphic modular forms II, Theorem A
+(arXiv:2009.07180v2, partial, lines 1–8, 38–40 of cached text,
+SHA-256 0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf).
+Use the standard compatible unramified and archimedean parameters,
+standard nonvanishing at 1 for unitary GL cuspidal L-functions of
+degree >1, and Serre open image for non-CM elliptic curves as imports.
+
+For m=2n−1 the real parameter consists of the induced angular powers
+m,m−2,...,1, unchanged by a sign. These are exactly the trivial
+coefficient parameters of Sun §5.1 (58)–(59) at ν=0. Trivial coefficients
+in JST (2.29)–(2.30) give the critical shift 0. The central character
+is trivial. On determinant-one parameters the alternating square of
+Sym^m is the sum of Sym^{4a} for 0≤a≤n−1 by Clebsch–Gordan
+(the summands indexed by odd contraction number are alternating).
+Quadratic twists leave this unchanged. Thus the partial exterior
+square has a simple pole at 1 from ζ, the other factors being finite
+and nonzero by the imports. Apply JST Prop 2.5 and Remark 2.6.
+Here and below remove only finitely many bad Euler factors, which
+are regular and nonzero at 1 for the unitary elliptic symmetric
+powers by the local bounds. Equivalently use the standard partial
+nonvanishing theorem directly. See period.org for the detailed n=3
+checks and source versions.
+
+Write α_l for the unitary Satake parameters at a good q. Then
+β_l=q^{-1/2}α_l are the monomials of degree m in the two elliptic
+Frobenius roots times κ(q)/q^n. In particular the λ_i are rational,
+integral away from q, since λ_i=q^{i(2n+1−i)/2} e_i(β). At q≡1
+mod b the alternating sum reduces to ∏(1−β_l). Thus the test uses
+the mod-b elliptic image, with no choice of a square root.
+
+* Supply and density
+:PROPERTIES:
+:ID: org:01a27ac6-fa58-7039-bbd0-7b4efff73a98
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Let M_j be the compositum of the normal closure of D, the seed
+quadratic fields, μ_{b^j} and b^j-th roots of U. Exclude all relevant
+finite bad primes, including b. For b larger than the normal closure
+degree and all open-image thresholds, the image for each individual
+curve over M_j is SL2(F_b). Indeed over the normal closure its index
+in GL2 is less than b. Elementary unipotents of order b act trivially
+on those cosets, and generate SL2. The remaining extension is solvable,
+so the perfect subgroup SL2 survives for b≥5. The cyclotomic determinant
+gives the reverse inclusion.
+
+For each distinct curve E keep the largest m_E occurring. Define B_E
+to be the traces t in F_b of pairs z,z^{-1} in the algebraic closure
+with z^a=1 for some odd 1≤a≤m_E. Over M_j all seed signs are 1.
+The Euler test fails precisely on these traces, since the powers in
+Sym^m run by twos from m to −m, even for a nonsemisimple matrix by
+triangularization. For b>m_E we have
+
+  |B_E| ≤ 1 + (1/2) ∑_{3≤d≤m_E, d odd} φ(d).
+
+Let P_b consist of primes splitting in M_1 with every test passing.
+Among primes split in M_j, Chebotarev counts a uniform joint group
+with each projection uniform on SL2, since each test is invariant
+under ambient conjugation. The count at trace t is b(b+χ(t²−4)),
+χ the quadratic character with χ(0)=0. Indeed with diagonal x,t−x
+there are b−1 off-diagonal pairs unless x(t−x)=1, when there are
+2b−1. Therefore the relative density is at least
+
+  1 − ∑_E ∑_{t∈B_E} (b+χ(t²−4))/(b²−1)
+  ≥ 1 − ∑_E |B_E|/(b−1).
+
+The first bound is exact for one curve. The union bound suffices
+for multiple curves without linear disjointness. It is positive
+uniformly in j once b is sufficiently large. Divide by [M_j:Q]
+for the corresponding absolute density bound. Splitting gives all
+the stated congruences and power residues. This completes the proof.

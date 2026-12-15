@@ -1,0 +1,135 @@
+#+title: C1649 · Determinant convention and the exact transition
+#+date: 2026-12-15
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a27ac6-fa76-744e-b188-0d1a8eaff3dc
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+The transition and the exact-support test work with arithmetic
+Frobenius and the determinant ratio of the first block to the
+second. One sentence before Graham–Shah Theorem 7.1 describes
+the twist of the representation with the opposite sign. Use
+their displayed tensor product and Proposition 7.5, which agree.
+
+Write \(y(h)=\det h_1/\det h_2\), and
+\(m(y)=\prod_p p^{v_p(y_p)}\). At every selected r label
+a component by the b-primary image of
+\[
+       m(y)y_r^{-1}\bmod r .
+\]
+Here b is odd and distinct from the selected primes. This
+kills rational scalars up to sign, which dies in the quotient.
+It ignores the real coordinate and kills the common adelic
+center. It is constant on the block levels below. An idele
+uniformizer q labels q off q and 1 at q. A unit u supported
+at r labels \(u^{-1}\) there. In particular, evaluating a
+group-ring basis element by its character gives exactly the
+Hecke character taking the Dirichlet value at arithmetic
+Frobenius away from the support.
+
+At trivial multiplier and the central point, the weight of
+Jiang–Sun–Tian (4.10) is \(\chi(y(h))\). Right block
+translation by \(h_0\) of the tested vector therefore
+multiplies the normalized functional by
+\(\chi(y(h_0))^{-1}=\chi(\nu(h_0))\), where
+\(\nu=y^{-1}\). This follows by substituting \(h h_0\)
+in the period or directly by Proposition 2.10(3). Precisely
+this equivariance makes it invariant on the tensor with
+\(\chi^{-1}\) pulled back along \(\nu\), as required by
+Graham–Shah. Their auxiliary first scalar acts trivially and
+the last scalar coordinate of the translates is 1. There is
+no inversion of the Euler variable.
+
+* Finite-level calculation
+:PROPERTIES:
+:ID: org:01a27ac6-fa76-744e-b188-0d193e215faf
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Keep the original ambient compact and a common maximal block
+compact. Use right translation, so the conjugated ambient
+compact is \(u_k K u_k^{-1}\). At q write \(X_k\) for
+\(\operatorname{diag}(I_k,0)\), with \(u_k\) upper unipotent
+of block \(X_k/q\). The intersection \(V_k\) consists of
+integral invertible pairs \((A,B)\) with \(AX_k=X_kB\bmod q\).
+Take \(V_{1,k}\) by imposing \(y=1\bmod q\), even at k zero.
+For k below n the determinant ratio surjects on residue units
+by varying the final diagonal entry of A. For k equal to n the
+ratio is trivial. Hence
+\[
+ I_k=[H(\mathbf Z_q):V_{1,k}]=
+ c_k\begin{cases}q-1&k<n,\\1&k=n,\end{cases}
+ \qquad c_k=[H(\mathbf Z_q):V_k].
+\]
+The extra scalar factor of Graham–Shah cancels from both
+indices. In particular \(I_0=q-1\).
+
+Let \(P_{\mathbf k,S}\) denote the unnormalized component
+sum at these refined levels with the ray labels above.
+For each character its value is the normalized global symbol
+on the translated vector multiplied by the fixed away index
+and \(\prod_{r\in S} I_{k_r}\), by (4.7) and the normalized
+integral following (4.14). This comparison assumes the fixed
+compact-support class representing the initial test. Any
+shrinking needed to compare representatives multiplies the
+fundamental-class evaluation by the covering degree and
+cancels in the normalized symbol. Keep the away level unchanged.
+
+Set \(d_{k,q}=(q-1)b_{k,q}/I_k\) with \(b_{k,q}\) as in
+Graham–Shah §7.6 and
+\(A_S=\sum_{\mathbf k}(\prod_{r\in S} d_{k_r,r})P_{\mathbf k,S}\).
+The coefficients are integral by Theorem 7.1(3). Deleting q,
+evaluate at a character on the remaining factors. Freeze the
+other translates. The normalized global symbol gives a
+possibly zero functional z on the local representation. Its
+character at q is unramified with value \(\chi([q])\), where
+\([q]\) is the arithmetic class on the remaining factors.
+The nonzero untwisted initial period supplies the separate
+hypothesis of distinction in Theorem 7.1. That theorem gives
+\[
+ \sum_k d_{k,q} I_k z(u_kv)
+   =q^{n^2} L_q(1/2,\sigma\otimes\chi_q)^{-1}z(v).
+\]
+The common indices and remaining weights pass through.
+Separation of characters over the complex numbers now gives
+\(\operatorname{pr}A_S=E_q([q])A_{S\setminus\{q\}}\), with
+\(E_q(X)=q^{n^2}\prod_i(1-\alpha_{i,q}X/\sqrt q)\)
+for unitary Satake roots. This equality precedes any
+coefficient projection. Lifting each q by coordinate 1
+at itself commutes with deletion of other primes.
+
+For a character nontrivial at q and \(k<n\), an element
+of \(V_k\) fixes \(u_kv\) and acts on z by a nontrivial
+scalar. Thus that term is zero even if the components are
+not transitively permuted by the determinant quotient. No
+ramified version of Theorem 7.1 is needed. At exact support
+only the full-rank term survives. Proposition 4.3 makes a
+vanishing central value force this term to vanish, since
+the normalized zeta factors are regular there. The converse
+is unnecessary. Apply any fixed algebraic-linear projection
+only after the complex equalities, extending its domain by
+the algebraic span of the fixed class coefficients. It
+commutes with character evaluation and the algebraic Euler
+coefficients. Nonzero projected evaluation therefore suffices.
+
+* Evidence and boundary
+:PROPERTIES:
+:ID: org:01a27ac6-fa76-744e-b188-0d18c884b39f
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Partial reads of cached PDF extractions. Graham–Shah
+arXiv:2001.07825v4, §7 opening pp. 30–32, Theorem 7.1,
+Propositions 7.4–5, Corollary 7.16, Theorem 7.20,
+Proposition 7.23 and §7.6 through (7.25)–(7.26), SHA-256
+28998bfbfe58747cb2dae01bd0b37ab447f453cfbb5cdb5df6bf25332a74bdd1.
+Jiang–Sun–Tian arXiv:1909.03476v3, Proposition 2.10,
+(4.7), Proposition 4.1, (4.10)–(4.15), Proposition 4.3,
+SHA-256 b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+Local targets at 89f0ec110, partial reads of C1648/method.org
+40–203 and C1648/2026-12-15-report.org 119–150.
+This checks the transition given the starting period and
+cohomological inputs. It does not audit the analytic existence
+of that period, the residual prime supply or priority.

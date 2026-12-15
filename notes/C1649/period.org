@@ -1,0 +1,137 @@
+#+title: C1649 · The fixed Sym⁵ period at all translated levels
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27ac6-fa67-71b6-a725-54d170ab06dc
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Zero of two sources read at full text. The cited statements
+suffice without an ordinary refinement or a conjectural period
+comparison. I assume the usual automorphy, local compatibility
+and symplectic-type inputs for the unitary non-CM symmetric fifth.
+The initial central nonzeros are hypotheses.
+
+* One fixed class per initial twist
+:PROPERTIES:
+:ID: org:01a27ac6-fa67-71b6-a725-54d0af8a78b8
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Let Π be the unitary fifth already twisted by one initial
+quadratic κ. It has trivial central character. At good primes
+the exterior square decomposes as 1 ⊕ Sym⁴ ⊕ Sym⁸, unchanged
+by κ. Thus the standard automorphy and nonvanishing at one
+inputs give the partial exterior-square pole. By [J, Prop. 2.5,
+Rem. 2.6], take the global Shalika functional with η=1.
+Fix the standard additive character of conductor Z_p at every
+finite p. Factor the functional as in [J, (4.1)–(4.4)],
+absorbing a single common scalar at infinity.
+
+At every good place choose the spherical v_p with λ_p(v_p)=1.
+[J, Lem. 2.9, Prop. 2.10(6)] give normalized local integral
+one for every unramified twisting character. At each remaining
+finite place apply Prop. 2.10(4) to the *trivial* character.
+It supplies a smooth vector with Z°(v_p,s,1)=1 for all s.
+No minimal level is required. For arbitrary finite translates
+and characters, parts (3) and (5) give equivariance and a
+Laurent polynomial in p^s, so these factors cannot cancel a
+central zero by a pole. One need not prove that the chosen
+bad-place vectors still have nonzero integrals after twisting.
+
+At the real place the parameter is the sum of the three
+two-dimensional inductions of angular powers 5,3,1. A quadratic
+sign does not alter these inductions. This is exactly [S, §5.1,
+(58)–(59)] for n=3 and ν=0. The coefficient system is trivial,
+the infinitesimal character is regular and the sole critical
+shift is j=0 by [J, Def. 2.19, Prop. 2.20]. All new characters
+are even, so χ_∞=1=sgn^j in [J, (3.10)]. Use [J, Thm. 3.11]
+to choose a degree-eleven class ξ with nonzero archimedean
+modular symbol. The phrase “Non-vanishing Hypothesis at Infinity”
+is the theorem's title. Its real case is explicitly referred
+to [S, Thm. 5.5] at the start of [J, §5.5]. In [S] take
+χ₁=χ₂=1 and w=w₁=w₂=0 in (60), (69), (70). The top degree
+is n²+n−1 and (68) splits it into the trivial and sign lines.
+The tangent action on each symmetric block has determinant
+(det g)^4 and the common positive scalar removed is trivial,
+so it is the positive line that contributes. One may simply
+choose any ξ detected by [J, Thm. 3.11].
+
+* The integral lattice and the index
+:PROPERTIES:
+:ID: org:01a27ac6-fa67-71b6-a725-54cf52db0aea
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+For v_f=⊗v_p, take the compactly supported class of ξ⊗v_f
+via [J, (4.8)]. Choose a neat finite level C representing it,
+spherical outside a fixed finite set. Enlarge the excluded set
+to allow the one fixed neatness condition. For a finite translate
+x supported outside the exclusions, transport this class to
+xCx⁻¹. Restrict to the block space at any sufficiently small
+L⊂H(A_f)∩xCx⁻¹ trivializing the weight χ(det h₁/det h₂).
+Use the same common positive scalar and connected compact at
+infinity on both spaces. Take the sum P(x,L,χ) of the component
+fundamental-class evaluations with these constant weights.
+
+By [J, (4.7)–(4.15), Prop. 4.3], for L inside a fixed maximal
+compact L_max the equality is
+
+  P(x,L,χ)/[L_max:L]
+    = c_∞ L(1/2,Π⊗χ) Z°(Π_f(x)v_f,1/2,χ_f),
+
+where c_∞≠0 is fixed, and L on the right denotes the complete
+L-function. The weighted section is (4.10) at j=0. The index
+is explicitly in the denominator on pp. 20–22. The maps on the
+direct limit agree at finite level because further pullback
+multiplies the unnormalized integral by the covering degree.
+The same argument compares any two representatives at a common
+refinement. The base period is nonzero and a nonzero new
+period forces a nonzero twisted value. The Haar functional for
+the local argument is the left side including division by the
+index. For integral congruences use the numerator only.
+
+Indeed at fixed C the compactly supported cohomology has an
+integral lattice spanning the complex space by finite type
+and coefficient change. Write the fixed class as ∑ z_i e_i
+with integral e_i. Proper pullback under block restriction
+[J, (4.9)], translation and evaluation on each oriented component
+preserve integrality. Thus every weighted numerator lies in
+∑ z_i Z[values of χ]. No lattice index for a sequence of new
+levels is introduced. On the algebraic-linear span of the z_i
+choose a functional sending the nonzero initial numerator to
+one. Its values on the finitely many z_i are integral away
+from finitely many rational primes. At a place above any other
+b each b-power weight reduces to one. This proves the uniform
+congruence for the numerators, also for integral combinations
+of levels. Localization creates no denominators depending on
+the number of new primes. Repeat independently for each κ.
+
+* Source passages
+:PROPERTIES:
+:ID: org:01a27ac6-fa67-71b6-a725-54cee165aa9d
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Both texts were accessed as shared lit-search cached PDF
+extractions. The comparison uses the stated theorems, without
+a recheck of their proofs.
+
+- [J] partial. Jiang, Sun and Tian,
+  [[https://arxiv.org/abs/1909.03476v3][Period relations for standard L-functions of symplectic type]],
+  arXiv:1909.03476 v3, cache SHA-256
+  b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+  Prop. 2.5 and Rem. 2.6, Lem. 2.9 and Prop. 2.10,
+  Def. 2.19 and Prop. 2.20, (2.29)–(2.30), (3.8)–(3.10),
+  Thm. 3.11 and §5.5 opening, §§4.1–4.3 definitions of
+  the global and cohomological integrals, Props. 4.1 and 4.3.
+  In particular extraction lines 465–552, 905–930, 1461–1490,
+  1544–1556, 1740–1800, 1847–1889, 1922–1968, 1981–2088,
+  2096–2201 and 3641–3649. Also checked layout pp. 20–21.
+- [S] partial. Sun,
+  [[https://arxiv.org/abs/1111.2636v3][Cohomologically induced distinguished representations and cohomological test vectors]],
+  arXiv:1111.2636 v3, cache SHA-256
+  26dadadfe317e06b56238de20e980a4c33a23b7a0056cd45d53472a2f76da180.
+  §5.1 through Thm. 5.1 and §5.3 through Thm. 5.5,
+  extraction lines 1494–1555 and 1867–1932.
