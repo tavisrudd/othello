@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1631
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Review the C1625 private extension for a cohesive revision of transvection-paths, with literature and editorial checks before drafting.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 21:12]
   Note: Tavis requested all upgrades and reviews from this hour.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 21:25]
+  Note: Reviewed and built transvection-paths. Clean local v0.2.0 verified. See release.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -40,13 +44,16 @@ transvection-paths — Integrate dyadic membership, counting and order separatio
 
 Private comparison and editorial planning in this card. After approval revise papers/transvection-paths under the paper and release rules.
 
-* STARTED transvection-paths — Integrate dyadic membership, counting and order separation
+* DONE transvection-paths — Integrate dyadic membership, counting and order separation
 :PROPERTIES:
 :ID: org:01a277dc-f6d1-760f-a2c3-c84d221c841c
 :ADDED: [2026-12-14 Mon 21:01]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 21:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 21:25] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

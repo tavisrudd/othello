@@ -6,3 +6,5 @@
 - [X] Validated title, matched abstract and README, ordered proofs, protected text and revised eleven-page PDF by clean update and byte comparison. No separate visual guide or numerical evidence is needed for the order table. Blind comparison with a formal journal submission version remains outside this release.
 
 Mystery ledger after EJ and TT. The first two precisions and eventual common slope are forced. No further restrictions survive varying rank, even fixing one entire object. Fixed-rank efficiency and optimal size of a block remain open. No incidental discovery requiring separate routing.
+
+- [X] Authority f6c5d3b76, guarded plan and audit clean, manifest ad0fe0733111c345efabbd04758074244838c691260c512b9e19055e757d551b verified. Compared all source and PDF bytes, mandatory disclosure in both places and release materials. Clean mirror make check. Local v0.2.0 at 1d40288a6d0d62fd68375d07dcac1255fa5561ee. Tavis handles publication.

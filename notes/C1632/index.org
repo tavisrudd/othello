@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1632
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Review the C1624 private extension for a cohesive revision of transversal-leakage-cost, with literature and editorial checks before drafting.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 21:12]
   Note: Tavis approved all upgrades. Implement and independently review the fixed-generator revision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 21:25]
+  Note: Reviewed and built transversal-leakage-cost. Clean local v0.2.0 verified. See release.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -40,13 +44,16 @@ transversal-leakage-cost — Integrate sharp mean and peak budgets with the fron
 
 Private comparison and editorial planning in this card. After approval revise papers/transversal-leakage-cost under the paper and release rules.
 
-* STARTED transversal-leakage-cost — Integrate sharp mean and peak budgets with the frontier proof
+* DONE transversal-leakage-cost — Integrate sharp mean and peak budgets with the frontier proof
 :PROPERTIES:
 :ID: org:01a277dc-f7ca-76b0-b62a-f3bca8c96576
 :ADDED: [2026-12-14 Mon 21:01]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 21:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 21:25] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

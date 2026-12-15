@@ -41,6 +41,9 @@
 - [2026-12-14 Mon 21:03] [[file:../C1622/index.org][C1622]] — Prescribed targets, lost dimensions and matching examples checked. Revision C1630.
 - [2026-12-14 Mon 21:03] [[file:../C1623/index.org][C1623]] — Sharp transfer and commuting estimates checked. Revision C1633.
 - [2026-12-14 Mon 21:03] [[file:../C1624/index.org][C1624]] — Mean, peak and fourth-order law checked. C1632 for the revision. C1627 for cycle powers.
+- [2026-12-14 Mon 21:25] [[file:../C1627/index.org][C1627]] — Reviewed and built cycle-power-cusps. Clean local v0.1.0 verified. See release.org.
+- [2026-12-14 Mon 21:25] [[file:../C1630/index.org][C1630]] — Reviewed and built transversal-survival. Clean local v0.3.0 verified. See release.org.
+- [2026-12-14 Mon 21:25] [[file:../C1632/index.org][C1632]] — Reviewed and built transversal-leakage-cost. Clean local v0.2.0 verified. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

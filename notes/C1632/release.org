@@ -2,3 +2,7 @@
 #+date: 2026-12-14
 
 See [[file:brief.org][scope and approval]], [[file:cold.org][independent review]] and [[file:revision.org][calibrated repair log]]. The distinction between twice the mean and 4/π times the optimal peak is material. The refined language preserves both normalizations.
+
+[[file:revision.org][Calibrated decisions, proof and style checks]].
+
+- [X] Authority f050013e1, guarded plan and audit clean, manifest b46d5f25e829fd02443b4ceecb4fe8ca2d3aff287612b76a39b6db751590e830 verified. Compared all source and PDF bytes, mandatory disclosure in both places and release materials. Clean mirror make check. Local v0.2.0 at 9b049654ec87e3e45110993d22d1fe63818ee72a. Tavis handles publication.

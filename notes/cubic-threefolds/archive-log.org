@@ -139,6 +139,8 @@
 - [2026-12-14 Mon 19:58] [[file:../C1620/index.org][C1620]] — Proof and review recorded on the linked reports. No further task-owned checks pending.
 - [2026-12-14 Mon 21:03] [[file:../C1625/index.org][C1625]] — Counting and membership at two, sharp level and independent order profiles checked. Revision C1631.
 - [2026-12-14 Mon 21:03] [[file:../C1626/index.org][C1626]] — Sharp joint depth and last layer, optimal word lengths checked. Revisions C1629 and C1634.
+- [2026-12-14 Mon 21:25] [[file:../C1629/index.org][C1629]] — Reviewed and built paired-division-fields. Clean local v0.2.0 verified. See release.org.
+- [2026-12-14 Mon 21:25] [[file:../C1631/index.org][C1631]] — Reviewed and built transvection-paths. Clean local v0.2.0 verified. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

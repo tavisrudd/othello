@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1627
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1624 leakage optimisation led to a graph-theory result with separate readers. Prioritize the exact exponents and constants, verify prior work, then seek a distinct deposit.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 20:57]
   Note: Verify cycle-power cusp proof and direct finite circle consequence, with priority and editorial scope separated from the leakage paper.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 21:25]
+  Note: Reviewed and built cycle-power-cusps. Clean local v0.1.0 verified. See release.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,13 +40,16 @@ Cycle powers and periodic Turán constants — prove, compare and prepare the tw
 
 Prepare papers/cycle-power-cusps and review under this card. Verify both exponents, constants, prior attribution and finite sampling before preparing a graph-theory manuscript. Keep quantum material in [[file:../C1624/index.org][C1624]].
 
-* STARTED Cycle powers and periodic Turán constants — prove, compare and prepare the two-sided rational cusp theorem
+* DONE Cycle powers and periodic Turán constants — prove, compare and prepare the two-sided rational cusp theorem
 :PROPERTIES:
 :ID: org:01a277d8-c227-717c-addb-d5b38963f9e1
 :ADDED: [2026-12-14 Mon 20:57]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 21:03] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 21:25] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:

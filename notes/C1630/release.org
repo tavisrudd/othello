@@ -2,3 +2,7 @@
 #+date: 2026-12-14
 
 See [[file:brief.org][scope and approval]] and [[file:cold.org][independent journal report]].
+
+[[file:revision.org][Calibrated decisions, proof and style checks]].
+
+- [X] Authority 940c66ccd, guarded plan and audit clean, manifest 2373ada4c44496803771bd796b6fb0c24a2a00caee84923525f7f7ce02a168aa verified. Compared all source and PDF bytes, mandatory disclosure in both places and release materials. Clean mirror make check. Local v0.3.0 at 224ae20d08d2e9f6610e0f355ee0f27cec98d14e. Tavis handles publication.

@@ -1,5 +1,7 @@
 # Rational Cusps of Lovász Theta for Powers of Cycles
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25221680-blue.svg)](https://doi.org/10.5281/zenodo.25221680) · Originally published 2026-12-15 ([10.5281/zenodo.25221681](https://doi.org/10.5281/zenodo.25221681))
+
 Tavis Rudd · December 2026
 
 [Read the paper](main.pdf) · [Source](main.tex)
