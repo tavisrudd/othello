@@ -1,0 +1,173 @@
+#+title: C1661 • Astra literary referee • odd-symmetric-nonvanishing • 2d202616c
+
+* Cold inference from title through introduction
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216e56fadddb
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+I read this as a specialist paper for arithmetic readers working on twists
+of automorphic L-functions. An elliptic-curve reader can enter through the
+fifth power. Can one choose abelian fields before learning which central
+nonzero one will be asked to preserve? Theorem =thm:common-tail= gives a
+single sequence for a fixed finite family of non-CM curves over Q. Each
+nonzero odd-power Dirichlet twist buys its own starting index, after which
+every finite-order character works. I would read on to learn why one may
+return infinitely often to the same order prime. Residual roots of order
+four handle all odd powers. A fresh period at each old twist permits finite
+character correction, then a diagonal construction. Counting asks more of
+the period when its local multiplier vanishes modulo p. The memorable
+payoff is that nearly the full logarithmic exponent is available for a
+moving tail, whereas even local cyclicity is expensive for a fixed one.
+Neither fixed-p positive proportion nor the corresponding fixed-tail
+obstruction for nonvanishing alone is asserted.
+
+* Coverage and limits
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216db5f7337b
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+I read the main TeX, all five included sections, README and refs.bib from
+papers/odd-symmetric-nonvanishing at 2d202616c. I checked page breaks
+throughout the 15-page PDF by text extraction and viewed reduced page
+images of pp. 1–2, 6 and 8–14 for layout. I used papers/style-guide.md.
+No venue was supplied. Charter, calibration, claim map and earlier reports
+were withheld. Audience comparison is deferred. I assume correctness
+provisionally and have not checked external sources or priority.
+
+* Summary, contribution, significance and scope
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216ca188a08a
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+The author uses the same indexed period in two ways. For the infinite
+sequence, a least-valuation coefficient gives finitely many places at
+which to correct the prescribed character simultaneously for all powers.
+For counting, killing the trivial character in each varying coordinate
+lets multiplication rank count successful assignments with full support.
+The first result is attractive for its order of quantifiers. The second
+explains how to recover much of what a unit-only count discards. The
+fixed-tail proposition makes the cost of changing those quantifiers
+concrete and gives this short paper a strong mathematical close.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216b941ef1a4
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+I found one scope question for the mathematical editor. At §6.1, p. 11,
+sections/count.tex line 45, “For one elliptic curve with trivial initial
+twist, only trace two fails” leaves the symmetric exponent free. The test
+just above allows a cubic root of unity different from one when the
+symmetric cube is present. Its inverse pair has trace minus one. Please
+verify the intended specialization and, if this is the elliptic L-function
+example, specify the single seed with a=1 and trivial character. High
+priority because this sets up a numerical comparison with Kriz–Nordentoft.
+Keep that restriction local to the example to preserve the general count.
+I see no structural reason for major revision.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216aed6e4328
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+Scores use 7 for good specialist work and 9 for exceptional writing.
+- Structure 9/10. Theorem on p. 1, quantitative question and obstruction
+  together on p. 2, obstruction discharged last.
+- Proof spine 8/10. The two uses of deletion are clear. The scale of the
+  gain from retaining failed primes emerges late in §6.4.
+- Clarity 8/10. The n=1 Hecke sum makes the rank decomposition readable.
+  The reason for measuring a free cover's kernel takes longer to emerge.
+- Elegance 9/10. Substitution X=-Z removes every lower rank at once.
+- Precision of expression 7/10. The theorem quantifiers are excellent.
+  The abstract and the §6.1 example each admit a stronger reading.
+- Surprise and delight 9/10. The same order-four condition works for
+  arbitrarily large odd powers. The passage from p-1 to p in §6.3 makes
+  a forbidden change of coordinates available.
+- Rhythm 8/10. The dense local comparison in §3.1 has a clear skip cue.
+  The turn from §6.2 to §6.3 is especially well paced.
+- Economy 9/10. The final proof gives both upper bounds in one argument.
+  No further roadmap or separate conclusion seems warranted.
+
+Protect the fifth-power opening, the two short sentences after
+=thm:common-tail= distinguishing sequence and index, and the end of
+§4.1 before =lem:correction=. That last passage explains exactly why the
+easy unit argument fails on returning to an order prime. Also keep the
+two coordinate lines versus q−1 other lines on p. 6 and the point in
+§6.4 that an upper bound for all exceptional primes suffices. They
+prevent real misunderstandings at very low cost.
+
+* Minor comments in priority order
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216947e753bc
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+1. Medium. The abstract and README say “preserves the nonzero value”.
+   This can suggest equality of complex numbers. Name nonvanishing as
+   the property preserved in both places. Keep the initial hypothesis
+   and the order of the quantifiers. Minimal risk.
+2. Medium. “A common tail” in both opening summaries briefly suggested
+   one index for all counted fields. Mark dependence on the field in
+   that phrase. Keep simultaneity across the finite list. Theorem
+   =thm:cyclic-count= and its setup already do this exactly.
+3. Low. In §6.3, proof of =lem:rank=, the purpose of the free cover
+   becomes clear only after the Tor estimate. Move the observation
+   about the monomial image fraction on a free module up to the
+   introduction of the cover. Leave the quantitative loss estimate
+   at the end. Avoid duplicating the computation.
+4. Low. At the end of §6.1 the reader can already appreciate the scale
+   of the gain. Consider anticipating that a proportion of order at
+   most 1/p of candidate primes each incurs a relative loss of order
+   at most 1/p in the rank estimate. Keep the separate range loss
+   rho in §6.4. Do not suggest independent local success probabilities.
+
+The README citation title differs from the title on the PDF and README
+heading at this revision. I flag the discrepancy for the author only.
+
+* Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-216834519bcb
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+Keep the concrete symmetric fifth and its single critical point, ask how
+large the extension may be, then ask whether it can be chosen in advance.
+Let the seed definition and theorem carry the quantifiers. The existing
+first paragraph already accomplishes this. I recommend minor revision
+for a specialist readership, subject to mathematical review of the
+trace example. The two opening ambiguities merit small repairs. The
+proof order and ending can stand.
+
+* Calibrated assessment
+:PROPERTIES:
+:ID: org:01a27b4e-eaf5-7464-ac04-2167d7970f68
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+Compared the frozen reading with C1659/brief.org, the three partial
+calibrations in C1652/evidence.org, C1659/all-powers.org §§1, 3–4
+(statements and obstruction) and C1657/rank.org. The inferred reader,
+question, order of choices and local qualification agree with the
+approved brief. The title earns “Universal” from the sequence chosen
+before the twists. The fifth power makes “Continuation” concrete.
+Venue fit remains provisional. I used the recorded comparisons and
+did not read those three papers independently.
+
+- Correctness-essential wording includes the exponent in the trace-two
+  example, the direction of detection by projection, and local cyclicity
+  in the fixed-index obstruction. Only the example needs clarification.
+- Audience-essential distinctions are visible. As in the Fearnley,
+  Kisilevsky and Kuwata calibration, the fixed-prime hypothesis is
+  separated from the large-prime conclusion. The Fischer–Nordentoft
+  comparison gives the finite correction problem its place before the
+  proof. The group-ring formulation works without a measure digression.
+  Keep the two small opening clarifications so a reader of the abstract
+  alone recovers both the predicate and the dependence on M.
+- Adjacent readers get the classical centre once, the indexed numerator
+  versus Haar period in §2 as suggested by the Jiang–Sun–Tian comparison,
+  and the GL₂ calculation before higher rank. No extra glossary needed.
+- The rank argument preserves the one overall factor 1/2, and §6.4
+  displays the two losses together. On calibration I would leave the
+  order of §6 intact. Minor comments 3–4 are optional. An extra defence
+  of the exponent or a second proof outline would dilute the argument.
+
+Minor revision remains my recommendation. No change to the approved
+scope or title. The editor reports the citation discrepancy resolved
+separately after this freeze.

@@ -1,0 +1,261 @@
+#+TITLE: Mathematical referee report on odd-symmetric-nonvanishing
+#+DATE: 2026-12-15
+
+* Cold inference from the opening, before examining the proofs
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b9de7030498
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+I read 2d202616c without a venue, brief, prior assessments or calibration.
+The title, abstract and first example address arithmetic specialists studying
+central twists of automorphic L-functions. The question is whether one can
+choose an abelian extension before knowing the odd symmetric power or the
+nonzero starting twist. The answer in thm:common-tail is a single sequence
+for a fixed finite family of non-CM curves over Q, with a seed-dependent
+cutoff. The introduction makes the local cyclicity and splitting assertions
+explicit. It explains why varying the period vector and choosing residual
+roots of order four let the construction continue. The paragraph on
+precedents identifies the conductor relation on an indexed linear period
+as the source of correction and counting.
+
+The second audience is interested in discriminant counts. In thm:cyclic-count
+a finite list of initial nonzeros is fixed, the order prime is sufficiently
+large and the cutoff may now depend on the field. The loss in logarithmic
+exponent is uniform in the degree exponent. The fixed-tail obstruction uses
+local cyclicity. The opening leaves both positive proportion and the analogous
+obstruction from nonvanishing alone open. I expect a deductive argument
+using imported automorphy, period and distribution results. The README
+explicitly excludes numerical certificates.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b9cb4e28bf6
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+I read odd_symmetric_nonvanishing.tex, all five section sources, refs.bib and
+README.md under papers/odd-symmetric-nonvanishing at the above revision.
+I checked the accompanying PDF by text extraction for pagination, theorem
+locations, unresolved references and selected wording. I did not inspect every
+glyph or rebuild. I used the supplied referee prompt and papers/style-guide.md.
+No claim map, further paper sources, calibration or evidence package entered
+this pass. My checks of imported results concern the use made of their stated
+content. I did not independently collate the cited editions or theorem numbers
+against originals. In particular this is neither a literature search nor a
+priority determination.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b9b9bc9bd6a
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+The paper derives a uniform continuation theorem from an indexed version of
+a linear period. There are two distinct gains. One may repeatedly use a given
+order prime even when the starting period has positive valuation. Also,
+one can count fields while spending only a small part of the density of primes
+where the transition fails to be a unit. The latter argument works by retaining
+the lowest surviving homogeneous part of a product in a group algebra and
+estimating its multiplication rank. The upper bound for a fixed tail explains
+a real restriction on the quantifiers in the count.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b9aea41a015
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+The first theorem is useful for varying the automorphic representation after
+constructing the extension. Its content includes arbitrary repeated prime
+powers and simultaneous local splitting. The arithmetic interest of the
+second theorem lies in recovering most of the loss incurred by a unit test.
+The rank estimate is particularly interesting independently of the period
+construction. The input central nonzeros, finite family and dependence of
+thresholds on the list are consequential restrictions and are visible.
+There is no assertion of positive proportion for fixed p.
+
+On the paper's account, Fischer and Nordentoft already develop the correction
+principle and suggest Shalika applications. The author credits this explicitly.
+The paper also relates the sum over ranks to Graham and Shah and distinguishes
+the valuation information in Kriz and Nordentoft. These comparisons identify
+what the argument contributes without making the entire method a priority
+claim. The accuracy of the bibliography's specific historical comparisons
+remains subject to source verification.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b997559e6da
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+1. In prop:indexed-period I checked the dimension by subtracting the common
+   scale, the reflection sign by counting the n−1 off-diagonal entries
+   changing sign, and the exterior square by pairing odd contractions with
+   even symmetric powers of degree divisible by four. The logarithmic
+   nonvanishing argument works because a zero for even b forces the coefficient
+   of the divergent prime sum in the square to be at most zero, while the
+   first moment and Cauchy–Schwarz force divergence. The odd character is
+   absorbed in a quadratic twist, preserving the multiplier. The argument
+   uses modularity, full symmetric power functoriality, the Shalika criterion,
+   the cohomological symbol and local and global period theorems as imports.
+   In particular JST's compactly supported realization, level normalization,
+   nonzero archimedean class and finite local test vectors must hold as cited.
+   Given them, level refinement scales both denominator and component sum by
+   the covering degree. Proper pullback and the finite integral span allow
+   one common linear projection per seed. The implication from its nonzero
+   image is in the correct direction. No rationality of arbitrary period
+   ratios is required.
+2. In prop:transition the rank-k map has source dimension n−e and target
+   dimension b. Its stabilizer count gives the two Gaussian factors and the
+   diagonal contributes z^(e−b), yielding z^(−k) after the shift. Matching
+   coefficients needs no division by a period. At X=−Z all lower ranks
+   vanish modulo the order prime by J_h(−1). The exponent a(2n+1−a)/2
+   is integral. For eq:allranks the exponent of q on the left is constant
+   after the proposed substitution, and on the right t=h−s occurs exactly
+   for 1≤s≤h. I checked the finite sums independently of the comparison
+   with GS. The full-rank index is the order of GL_n over the residue
+   field because the two reductions must coincide. This verifies the
+   normalization in eq:delete, including its arithmetic Frobenius direction.
+3. For eq:transition the label cancels a rational factor up to sign and
+   gives the inverse unit character. The projected coefficients before
+   character evaluation live in a fixed local field. Thus in lem:correction
+   taking the minimum over all finite levels is justified even though
+   character evaluation may later enlarge the field. Unit augmentation
+   survives powering, including the zero exponent. Reduction at the
+   prescribed character followed by characteristic-zero Fourier inversion
+   is sufficient. It makes no claim of Fourier inversion in characteristic p.
+4. In lem:supply the solvable quotient preserves the perfect determinant-one
+   subgroup, including at 5. Projective dependencies only identify simple
+   factors up to automorphism, which preserves order two. Each lift then
+   squares to −I. Splitting supplies both the determinant and the old
+   character conditions. The chosen exact-order prime survives correction
+   on disjoint support. The induction includes all earlier twists required
+   from each seed's own index. Eventual splitting makes even the unramified
+   local groups finite. The use of Chebotarev and the open image theorem
+   is standard here.
+5. In sec:count conditioning on old cyclotomic data gives uniform marginal
+   distributions by the same perfectness argument. No independence across
+   curves is needed. The trace bound and the positivity argument give the
+   advertised density estimates. The quotient by the cyclotomic polynomials
+   enforces nonzero column exponents. Reduction of the fixed values to one
+   permits deletion of all row primes before taking the leading part.
+   Restriction to chosen columns costs exactly the stated lower-bound factor
+   by filtering in the remaining variables. For unit powers, unramified
+   coefficients permit simultaneous cyclotomic conjugation. For p-divisible
+   powers, using only the reserved level avoids any inference from vanishing
+   local factors at omitted primes.
+6. In lem:rank the tensor augmentation complex identifies V as the initial
+   kernel by multiplication by all the variables. The terms through h
+   are free over A. There are h+1 shifts from Tor in degree one to degree
+   h+2, giving the binomial coefficient displayed. The bound on generators
+   of the minimal-cover kernel costs at most p^n in dimension. The exponential
+   saving follows for fixed large p since n−h≤1−5l/24. Passage to the
+   quotient loses at most that kernel's dimension.
+7. In the count the lower bound on l is (100/3)wβL against n≤2wβL.
+   The product of column moduli stays below the square root throughout
+   the row range. Brun–Titchmarsh bounds all exceptional classes together
+   before imposing any Frobenius condition. Conditioning at a selection
+   time leaves the unused Bernoulli choices independent, so the stated
+   union bound is valid. The product cutoff retains positive probability.
+   Appending the unique largest prime cancels the reciprocal product weight
+   and costs one log. The reserved prime costs at most r_0 squared since
+   (1−1/p^m)/(1−1/p)≤p/(p−1). Counting generators overcounts by at most
+   the stated totient. Mertens for Chebotarev sets and the prime counts are
+   imported. The loss estimate is uniform in m with p fixed before X grows.
+8. For prop:fixed-tail cyclicity bounds the local group by its exponent.
+   Nontrivial inertia then forces the Frobenius in each unramified cyclic
+   factor into the subgroup of p-th powers, even if M meets the tail.
+   The selected factors themselves are independent. Higher inertia costs
+   have exponent strictly above one, justifying the convergent sum for
+   some σ below one. This also gives the unrestricted upper estimate.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b987d35be77
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+The rank-one calculation before eq:flags is a good guide to the general
+normalization. The explicit contrast between varying the vector at old
+twists and keeping it fixed during conductor variation prevents a real
+misreading. The explanation for passing between exponents p−1 and p shows
+exactly why the tensor argument is needed. I would retain these passages.
+The progression from a single seed to the sequence and then the count is
+effective. The short explanation of the moving index before prop:fixed-tail
+is especially valuable.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b97c39021d2
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+No blocking defect or substantive gap found in the arguments I could check.
+The principal outstanding external dependency for an independent source
+audit is the package of JST inputs in prop:indexed-period identified above.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b960d79d527
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+1. M1 (minor mathematical ambiguity), sec:count, p. 11, paragraph beginning
+   “For one elliptic curve”. The trace-two assertion and exact value of wβ
+   concern the single seed with a=1 and trivial twist. A reader could keep
+   an arbitrary odd power fixed. For a=3, p>3, a determinant-one matrix
+   with characteristic polynomial X²+X+1 has trace −1 and roots of order
+   three. Its symmetric cube contains eigenvalue one, so the same assertion
+   fails in that reading. Specify a=1 in the comparison. The general density
+   bound already uses all odd exponents correctly.
+2. M2 (minor), abstract and README lede, “preserves the nonzero value”.
+   This could assert equality of complex numbers. The theorem proves
+   persistence of nonvanishing. Say “preserves nonvanishing”.
+3. M3 (minor, author attention only), README Citation lists “Simultaneous
+   Nonvanishing of Odd Symmetric Power L-Functions in Abelian Extensions”
+   while the PDF and README title refer to “Universal Continuation of
+   Nonvanishing for Odd Symmetric Power L-Functions”. The discrepancy may
+   affect identification of the paper. I report it to the author and leave
+   the protected block untouched.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b95b5cd5438
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+Minor revision. The two main results have substantial independent interest
+and the presented deductions support them on the stated imports. M1 affects
+the scope of an example used to compare estimates, and M2 affects the opening
+description of the theorem. Both admit local clarification. Neither requires
+a change to the proof or theorem. M3 is an author metadata matter.
+
+* Calibrated second pass
+:PROPERTIES:
+:ID: org:01a27b4e-eade-733a-bcf6-5b94ed4d3eee
+:ADDED: [2026-12-15 Tue 13:04]
+:END:
+After closing the cold assessment of 2d202616c, I compared it to the approved
+notes/C1659/brief.org, the partial calibration in notes/C1652/evidence.org,
+notes/C1659/all-powers.org and notes/C1657/rank.org. I also checked the
+three local wording changes in the working sources. This was a targeted
+follow-up, without a fresh review of a new PDF or independent verification
+of external papers.
+
+The intended reader and both quantifier tests came through in the cold read.
+The sequence precedes the seed and the tail follows it. The field count
+permits a cutoff depending on the field, and the fixed-index argument depends
+on local cyclicity. The period normalization and convention for Frobenius
+serve the adjacent reader. The Fourier argument keeps the correction set
+fixed during a step while allowing its character to vary. These distinctions
+match the three editorial examples. The earlier claim map includes broader
+results outside the approved scope. Their omission creates no proof gap.
+
+The count specializes the rank argument with a=wδ in the notation of
+rank.org. The factor one half occurs once per whole product. Restricting
+the bad rows and completing the conductor with one late unit prime retain
+the claimed exponent for every sufficiently large cutoff. The proof's
+constant probability of meeting the product bound suffices. The tower,
+enlarged seed list and independent degree-p splitting test agree with
+all-powers.org. No further assumption on the untwisted central value enters.
+
+M1 is resolved by “For the single seed (E,1,𝟙)”. Now a determinant-one
+matrix fails exactly when its characteristic polynomial has root 1,
+equivalently trace two. The double root x=1 in x(2−x)=1 contributes the
+extra p above p(p−1), giving p² failures and the printed fraction.
+M2 is resolved by “preserves nonvanishing” in both opening passages.
+The proposed order of choices is exact. For M3 I verified that the separately
+authorized citation now bears the manuscript title. No further mathematical
+changes required on these checks. The cold report's source limits stand.
