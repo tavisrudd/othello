@@ -455,3 +455,80 @@ run in this reduction.
 The central interval alone contains zero. The derivative
 excludes order four or higher and the sign excludes
 odd order.
+
+* Review boundary
+:PROPERTIES:
+:ID: org:01a2785e-7d25-7703-984d-f2a75312e9e3
+:ADDED: [2026-12-14 Mon 23:23]
+:END:
+
+The [[file:2026-12-14-astra-combined.org][cold journal report]] and [[file:combined-disposition.org][its disposition]]
+cover the section packet and five supplements at
+=c08a696d3=. No required correction to that conditional
+implication emerged. The [[file:even-directed.org][even reconstruction]],
+[[file:marked-directed.org][marked vertex]], [[file:odd-directed.org][odd invariance]] and [[file:fixed-directed.org][two fixed outputs]]
+received subsequent directed checks, with dispositions
+in their respective proof notes. Use distinguished
+\(\mathfrak p\)-torsion in the vertex computation,
+the two-twist interval for the odd weights and the
+Whittaker and Jacquet paths in the last report.
+These later checks are not a cold review of the entire
+new assembly. The real theorem of Paul was consulted
+through restatements. The primitive proof avoids it.
+
+Keep the quasi-split classification explicit. See
+[[file:classification-chain.org][the upstream chain]] and [[file:weighted-transfer.org][the mixed-characteristic reduction]].
+Waldspurger's weighted Theorem 3.8 was checked through
+the citations and erratum discussion, without access
+to the full primary text. The equal-characteristic
+weighted result and global stabilization are imports.
+One cannot infer that checking an application against
+the theorem statement verifies the classification proof.
+
+* Mystery ledger · ej and tt closeout
+:PROPERTIES:
+:ID: org:01a2785e-7d25-7703-984d-f2a6f18865bb
+:ADDED: [2026-12-14 Mon 23:23]
+:END:
+
+After checking the implication, I asked which unknowns
+are genuine and which disappear when testing one fixed
+class. The following are the outcomes of that pass.
+
+1. *Settled for this proof.* The moving multiplicities
+   need no formula. On the even side the detected image
+   suffices. On the odd side a determinant ratio, the
+   primitive compact type and seven scalar translates
+   force invariance. The local geometry computes the
+   needed row despite the v3 incidence errors. The
+   published wording of those formulas is a separate
+   bibliographic question.
+2. *Settled for the choice of precision.* The same
+   determinant controls both simple-root differences
+   and the incidence factor up to a unit. The scalar
+   perturbation prescribes the common depth on a
+   cofinal sequence. Neither the minimal period cost nor
+   the optimal adjoint cost has been computed. The proof
+   needs only fixed finite bounds.
+3. *Remaining research question.* Can the two global
+   classification calls be removed together? The new
+   [[file:hyperbolic-descent.org][hyperbolic descent argument]] tries Labesse 5.1 and
+   ordinary cohomology vanishing in degrees below 18.
+   This addresses the failure of automatic archimedean
+   isolation for trivial coefficients. Terra checked the
+   degree argument and Sol the auxiliary transfer,
+   including the correction to Frobenius semisimplification.
+   The exact gate is independent review of the separated
+   trace identity at the ramified places and its compatibility
+   with spherical and local twisted transfer. Use this
+   as the first check before adopting the alternative.
+4. *Still separate.* No argument here supplies Peng's
+   full comparison. No mystery remains about the numerical
+   test's reach. Even a much narrower enclosure containing
+   zero would leave exact vanishing to an arithmetic argument.
+
+The verification objective is met at the stated conditional
+level. Replacing the residual classification assumptions
+or integrating any private change into a manuscript is
+separate work. The reductions above were sought directly
+for this audit. There was no unrelated discovery to append.
