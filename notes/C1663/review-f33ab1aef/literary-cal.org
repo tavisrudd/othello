@@ -1,0 +1,25 @@
+#+title: C1663 · Astra literary calibration · papers/edit-robust-summaries
+
+* Fit
+:PROPERTIES:
+:ID: org:01a27bad-cf36-717c-aff7-218fb0422bbb
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The cold report on f33ab1aef stands independently. I subsequently read brief.org, audit.org lines 230–269 and the README. I used the reported exemplar readings without independently consulting the articles. No claim map or journal-specific requirements were supplied.
+
+My cold inference matched the audience and main theorem. I gave less emphasis to the one-edit formula than the approved paired lead does. The approved decisions and “Sharper lead now available” supersede the earlier score-first outline. Retain Theorems 1.1 and 1.2 together. If moving the path explanation, put it immediately after the pair, before introducing scores. The abstract and README agree in substance and give the pair first place. Keep the title.
+
+Gerbner et al. support the grid vocabulary, reversed fork gloss and row argument. The local term k-thin earns its place by extending to scores. The encoding exemplars support the named-input model, one uniform expression, and the separating query in Proposition 2.1. The limits of that analogy matter because the examples lack these updates. The manuscript assumes componentwise order, elementary generating functions, concentration and entropy. The proof gives enough detail to follow the transitions without a tutorial. The calibration supplies little evidence on the sharp asymptotics proof specifically.
+
+* Dispositions
+:PROPERTIES:
+:ID: org:01a27bad-cf36-717c-aff7-218ec88a6d45
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+- Correctness-essential explanation. Keep the exact update quantifier, object counted and distinct asymptotic regimes. Clarify the two domains before (2). The weight dominates one on the admissible family and stays positive on its enlargement.
+- Audience-essential explanation. Keep the one-time fork orientation, score convention, binary specialization and attribution of both merging and insertion encoding. Name the d-th root on p. 2. Retain the proposed clarification of Question 2, with the precise scaling left to the author.
+- Adjacent-reader help. Preserve the hidden point, worst-case bit interpretation and single skyband reference. “Effective entropy” is optional. The explicit definition already does the work. Omit a load-vector detour.
+- Redundant anticipatory defense. Add no query-time discussion, proof inventory or novelty claim. The brief records outstanding priority checks.
+- Discretionary polish. Split the related-work paragraph around the row charge and distinguish rounded entries in Table 1. The README gives useful computational detail without interrupting the proof.
+
+Minor revision remains my recommendation. Cold scores stand. The change of emphasis affects placement of a suggested transition only.

@@ -1,0 +1,9 @@
+#+title: Mathematical calibration for edit-robust-summaries, f33ab1aef
+
+Read C1663 brief, recorded approvals and audit lines 230–269, 582–607 and 647–681 after the cold report. No independent external source check. The recommendation remains minor revision.
+
+The inferred identity matches the December 15 decisions. The sharp planar law and exact one-edit formula lead, the uniform scored theorem is general, and the query example motivates a count for discrete mathematicians. Proposition prop:states transports that count to the top table, with named writes and free access to their list. The abstract and introduction stay within information bounds. The top-table equivalence does not require a query-time claim or a further data-structure discussion. The sparse-score asymptotic develops the same count. The separate test-list and hardness questions stay out.
+
+The approved lead supersedes the older placement sketch. The text correctly limits the elementary merging comparison to the binary plane order, reverses the (k+1)-fork convention explicitly and restricts the direct MacMahon comparison to the plane. The later audit supports Klazar–Marcus for the higher-dimensional method over the earlier withdrawn Gunby reference. Insertion encoding receives credit. No novelty sentence appeared. The audit's unresolved sources still bar one.
+
+M3 is confirmed by the audit at 591–598. The cited bounded-drop descent polynomials count ascents in the manuscript's class after value complementation. State that transformation once. M2 distinguishes the exact pole characterization in thm:fixed from decimal evaluation in the table. The proof establishes the former independently. M1 and M4 remain local scope clarifications. No new mathematical objection or disagreement with the approved charter.

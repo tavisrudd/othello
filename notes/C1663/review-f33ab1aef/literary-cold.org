@@ -1,0 +1,91 @@
+#+title: C1663 · Astra literary referee · Cold report · papers/edit-robust-summaries
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e480e5783a08
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Counting Grid Sets with Few Predecessors asks which information can matter after k common edits and how numerous the resulting states are. I took Theorem 1.1 to be the central result. On a square of side R the natural logarithm of the number of subsets with at most k predecessors per member is asymptotic to πR√(k/3) as k grows with k=o(R²). The most memorable consequence is that in the sparse planar regime each score level costs a whole binary grid's worth of information, even though scores at a cell are mutually exclusive.
+
+I read main.tex in full at f33ab1aef, including the abstract, all proofs, questions, computation note and bibliography. I inspected all ten pages of main.pdf as a grayscale contact sheet for flow and enlarged Figure 2 and its adjoining argument. This was a layout check, with close reading from the source. No charter, audience exemplars, venue, prior assessments, evidence files, README or external sources entered this judgment. Charter comparison is deferred.
+
+* Significance, scope and readership
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47f92b40e64
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The title and first theorem address enumerative combinatorialists, with readers studying information bounds on dominance queries a natural second audience. A query supplies the reason to count. The distinction between maximum size and logarithmic count matters here, since the latter retains the contribution from partially filled levels. Theorem 1.3 gives uniform order for fixed d≥2, positive n,S and 0≤k<n^d. Theorem 1.4 sharpens this for S√(k+1)/R tending to zero, including fixed k via c_k. The explicit π constant requires growing k. The model counts worst-case bits with named updates supplied alongside the query. No efficient decoding or online maintenance cost follows. I infer significance from the paper's internal argument only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47e23096517
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+I provisionally assume the mathematical claims. I did not verify priority, proof completeness, cited results or computations. One possible ambiguity for the mathematical editor is the scope of the inequality immediately before (2), discussed below. The valid family and the enlarged summation domain are distinguishable from context.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47d40629697
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The opening earns its picture. I wanted to continue to see why deleting one lower point can lead to a square root rather than a linear price in k. Proposition 2.1 gives the exact state, §3 explains the exponent, §4 earns the constant, §§5–6 treat fixed k, and §7 returns to the score problem. The shift to stars in §5 feels abrupt until §6 uses the same empty-row substitution and §7 uses the growth rate. The paper already has enough navigation. The most useful change would be earlier local emphasis on the path problem.
+
+The decisive idea is that the number of vertex constraints in which a cell occurs equals its hook length. The product in (2) then turns a shape into a word whose quadratic contribution is controlled by overlaps of intervals. The entropy identity on p. 7 brings back exactly the function f from the upper bound. This is the connection I would want another reader to see. The two figures and the table are close to their uses. The division of §8 across pp. 9–10 leaves the numerical question on the same page as its evidence.
+
+** Dimensions
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47c58661b3c
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+On a ten-point scale, 5 denotes competent work with substantial friction, 7 good specialist writing, 9 exceptional writing and 10 a rare benchmark. Scores concern expression alone.
+
+| Dimension | Score | Evidence |
+|-----------+-------+----------|
+| Structure | 8 | The question returns in §7. The special case intervenes early on p. 2. |
+| Spine | 8 | The visible part connects counting to queries. The path obstacle takes longer to emerge. |
+| Clarity | 9 | Figure 1 and the three directional proof headings in §2 make the equivalence easy to reconstruct. |
+| Elegance | 9 | Interval intersections explain positivity in a few lines. |
+| Precision of expression | 8 | The update model and limits are careful. The domain change at (2) is compressed. |
+| Surprise and delight | 9 | A hook length counts constraints. A partition density then recovers the same constant. |
+| Rhythm | 7 | Four theorems precede the explanation of the root. The numbered estimates in §4 have excellent pace. |
+| Economy | 8 | The short proof of Lemma 7.1 repays earlier uniformity. The related-work paragraph has several competing jobs. |
+
+** Passages worth protecting
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47b3fa2fc9c
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Keep the two data sets, including the deletion question, and the minimal difference argument at the end of Proposition 2.1. Together they show that one can actually exhibit the distinguishing edits. Keep the sentence about a crooked path after Proposition 4.1, the interval overlap explanation and the one-line entropy identity. Keep the independent binary grid interpretation after Theorem 1.4. Each lets the reader reconstruct a result without its notation.
+
+* Major comments in priority order
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47a3583ce6c
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Neither point calls for major revision.
+
+1. Moderate, pp. 1–2, after Theorem 1.1. The first thing I learn after the sharp asymptotic is a second formula with its own cubic root. By the time I read “The root has a simple source” I have met both ρ and the d-th root. Move the two sentences about the arbitrary boundary and its possible gain to follow Theorem 1.1, identifying the comparison as the diagonal band. Name the d-th root at the existing return to the band argument. The risk is implying exact optimality of a particular lattice path. Preserve the leading-order qualification. Leave the partition analogy with the density.
+2. Moderate, p. 6, before (2). “Multiplying ... ≥1 ... and summing over all subsets of D” invites the reader to apply the inequality to every subset. Make the two operations sequential. Weight the admissible sets having this path, then enlarge the sum using positivity of the weights. No new display is needed. Preserve the fixed path in the enlarged sum, since recomputing it for each subset would obscure the product.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e47934634a58
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+1. Low, p. 3, related work. The elementary row charge interrupts the passage from forbidden forks to block merging and back to scores. Give the size comparison its own paragraph beginning at “A uniform size bound” and end it before the plane partitions. This keeps the attribution beside the method. Moving the calculation into §3 risks suggesting it proves the general box lemma.
+2. Low, p. 9, Table 1. “Exact growth” leaves readers sorting exact denominators, a degree, and rounded constants. Distinguish rounded numerical columns in the caption while retaining exact symbolic provenance in the computation note. Avoid implying certified decimal enclosures.
+3. Low, p. 10, Question 2. Theorem 1.3 has several scaling regimes. A reader cannot tell which limit would answer the question. Name a first target, for example the binary growing-k sparse regime if intended, and leave the broader question open. Choosing a regime on the author's behalf would narrow the question.
+
+* Suggested opening architecture
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e4786a6f2dcb
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Retain the hidden-point experiment, ask the storage question, and name the thin sets as the binary states with the equivalence deferred to §2. State Theorem 1.1. Use the diagonal band's variable density and the challenge of bounding every crooked boundary to motivate the proof immediately. Then give the exact one-predecessor result and the score statements in their present relative order. Fund the change by moving material from the end of p. 2. A second roadmap would duplicate these signals.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27bad-cf43-7331-bf7d-e477655f954e
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Minor revision on literary grounds. I would clarify the summation at (2) and make the obstacle visible beside the leading theorem. The rest is discretionary. The existing examples, proof order and concise technical arguments justify preserving the manuscript's scale and voice. A general rewrite would risk losing the best feature of the paper, the speed with which an elementary picture becomes an exact counting argument.

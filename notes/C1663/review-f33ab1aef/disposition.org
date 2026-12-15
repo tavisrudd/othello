@@ -1,0 +1,60 @@
+#+title: edit-robust-summaries • editorial review • 2026-12-15
+
+* Snapshot and readers
+:PROPERTIES:
+:ID: org:01a27bad-cf26-74a6-ac9e-69472b7f813f
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+C1663, f33ab1aef8f98694c2e893b69c29c82b2f1f5bb7, papers/edit-robust-summaries.
+SHA-256 of main.tex and main.pdf respectively
+: 94e98314c73549d9ddad6be55aa827c9dbbc37dd17652b991bbcc1f04afecc42
+: a4680d8318cef48ba394f0f1318811bd64fc1b1a9f14c1bb0e4c31ab362626d5
+
+Two separate fresh Astra contexts applied the mathematical and literary prompts.
+The cold inputs were the manuscript and PDF, plus verification for mathematics.
+No venue supplied. Before calibration each reader returned an independent report.
+- [[file:math-cold.org][Mathematics]] and [[file:math-cal.org][second pass]]
+- [[file:literary-cold.org][Exposition]] and [[file:literary-cal.org][second pass]]
+For calibration use the approved decisions in [[file:../brief.org][brief]], the audience
+examples in [[file:../audit.org][audit]], the style guide and the evidence attached to the
+paper. No separate claim map supplied. Both identified the sharp planar law,
+the entropy argument and the intended discrete mathematics audience unaided.
+The motivation by future queries and the uniform scored theorem fit that purpose.
+No scope change. Minor revision, with no mathematical blocker.
+
+* Consolidated issue ledger and edit brief
+:PROPERTIES:
+:ID: org:01a27bad-cf26-74a6-ac9e-6946995bc644
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+All accepted changes below remain open for the manuscript owner. No shared
+manuscript or live card was edited in this pass. Retain the theorem statements,
+figures, free access to the later writes, examples, sparse-score hypothesis,
+computational boundary and protected material. Prefer replacements and moves.
+Report any net growth above 5 percent. Use the pinned PDF as the comparator.
+
+1. L2, substantive clarification at eq:weighted. Give weight at least one
+   to each admissible set with the fixed path. Only then enlarge the sum to all
+   subsets of D by positivity. Check that no inequality is asserted of the
+   added sets and that their hooks use the same fixed path.
+2. M3, minor attribution in sec:intro. Insert the value complement and
+   reversal of the descent variable in the bounded-drop comparison. Check
+   the k=0 increasing/decreasing case. See the separate search record.
+3. L1 and M1, minor. Keep thm:sharp and thm:one adjacent. Move the obstacle
+   about arbitrary boundaries next to that pair, before the scored result.
+   Identify the d-th root explicitly. Describe a density attaining the
+   leading term, without a claim of uniqueness. In the partition analogy
+   use positive depths. Verify the transition by reading pages 1 and 2.
+4. M2 and literary minor 2, minor. In tab:constants label the last two
+   columns rounded. The system is solved symbolically, the root evaluation
+   is numerical. Check against verification/transfer.py and the README.
+5. M4 and literary minor 3, minor. In sec:questions give the first binary
+   target for fixed d ≥ 3, growing k=o(n^d), natural log count divided by
+   n^(d−1) k^(1/d). Verify the normalization against d=2.
+6. Literary minor 1, preference. Paragraph break before the row-charge proof
+   if space permits. Defer otherwise.
+
+Rebuild and check the ten-page reading route, links and table after any edits.
+A material reorganization would call for a blind before/after comparison.
+No broad rewrite or additional claims recommended. Stop after these checks
+if the local changes introduce no new problems. This review is not release approval.

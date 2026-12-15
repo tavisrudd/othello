@@ -1,0 +1,66 @@
+#+title: Cold mathematical referee report for edit-robust-summaries, f33ab1aef
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bfcfedc3986
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+I read papers/edit-robust-summaries/main.tex including its abstract, checked the page sequence and the table in text extracted from main.pdf, and inspected and tested the two Python files in verification/. I checked the text of all mathematical proofs. I did not audit PDF typography, external sources, or priority. No target venue, author brief, evidence map, calibration or prior review informed this report.
+
+* Cold identity, summary and contribution
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bfbf8824347
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The title and first two abstract sentences address enumerative combinatorialists interested in forbidden subposets and pattern avoidance. How many subsets of a product of two chains have at most k strict predecessors per selected point? The first theorem on page 1 answers this on the logarithmic scale with constant π/√3 multiplying R√k when k tends to infinity and k=o(R²). The abstract gives the path weighting and random band, and lines 143–152 first identify the key obstacle of arbitrary boundary paths and the positive semidefinite estimate. The result controls the count up to subleading terms in the exponent.
+
+The opening example gives the adjacent reader a second question. What information must survive overwrites to answer a dominance maximum exactly? Lines 99–118 specify the update and query model and give uniform order in fixed dimension at least two. The summary has access to the eventual list of updates. This is an information bound with no running-time guarantee. Lines 130–138 give asymptotic additivity over score levels when S√(k+1)=o(R), including bounded k. The exact one-predecessor count and fixed-k rational series supply a complementary regime. The computation paragraph on page 10 distinguishes the small examples from the general proofs.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bfad290a5bc
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The most substantial advance is controlling all boundary shapes at the correct leading constant. Merely bounding cardinality and merging boxes loses this constant. Writing the boundary as a signed word turns the possible bulk gain into a quadratic form with a favorable sign, leaving only endpoint losses. The matching lower bound then explains why the integral for distinct partitions appears. The uniform scored result and sharp sparse-score consequence give the enumeration a useful second interpretation. These results merit consideration by a specialist combinatorics journal. I found no internal evidence that the cited extremal or permutation results already give the sharp theorem. Comparison with original publications and novelty remain unverified.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bf925a5960e
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+- I verified prop:states. The minimal threshold discrepancy forces the full predecessor sets to agree by the capped linear-extension observation. This supplies both a common distinguishing update list and different top tables, even with ties. Repeated writes cannot increase the number of distinct overwritten cells.
+- I checked thm:scores in both parameter regimes. In lem:boxes(2) the reversed score direction makes all earlier witnesses genuine predecessors with higher score. The line count and padding costs are uniform, including θ=n, and the geometric sum in case 1 uses d≥2.
+- I checked prop:upper. The hook corresponds to precisely j−i interior path vertices. The convex second-difference expansion gives a Gram representation. The linear and diagonal costs are bounded by 1/(2α²) and R ln(2)/4. Balancing the remaining two contributions yields the claimed factor. In lem:lower the intermediate squares restrict the union bound to polynomial size without requiring R itself to be polynomial in k. The entropy estimate loses at most ln(2)+δM² ln(2). The limit uses λ large depending on ε, then k large depending on λ. The Riemann-sum error for the first moment follows from bounded variation of u/(1+exp u). Standard Bernstein, Fekete and positive-real singularity results apply in the stated domains.
+- I checked the star factor including the excluded coincident centre, coefficient extraction, simple dominant pole and square asymptotic in thm:one. In thm:fixed a partially retained highest row is already closed, so ties at truncation do not require extra state. Transposition and supermultiplicativity justify use of the univariate specialization. In thm:sharpscores one may take m near the geometric mean of √(k+1) and R/S. Blocks of equal level are incomparable, and the score direction is correct.
+- I replayed transfer.py 3 with SymPy and checked the reported four constants, denominator degrees and exhaustive masks for 0≤m,n≤4 and 0≤k≤3. Independently I ran check_enumeration.table(1,18) and compared every entry for 0≤m,n≤18 with closed_one, recovering 2,12,82,580 on the first four positive squares. This is trusted local execution. The symbolic rational-function calculation is exact and the displayed decimal rates rely on numerical root finding. No theorem needs the small table. I did not use the modular fitting routine or assess its guesses.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bf8eec8f4e2
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+The hidden-point example makes the quantifiers on common updates tangible. The hook figure and the separation of the three sums are particularly successful. The latter identifies exactly where the arbitrary shape could have changed the leading constant. The main theorem is visible early, and the headings let readers skip to the sharp bound. The proof of uniformity in lem:ck is brief and enough for the varying-score application.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bf7597c027f
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+No blocking or substantive mathematical defect found.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bf6fa5717d0
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+- M1 (minor), lines 145–149. “The optimal density” can read as a claim about a uniquely optimal spatial profile or a typical random thin set. The proof establishes a matching construction. Scope the phrase to a density attaining the leading constant, or explicitly specify the constrained entropy problem for which it is optimal. The partition analogy applies at positive integer depths only.
+- M2 (minor), tab:constants and lines 668–673. “Exact growth” and the account of symbolic solution obscure which quantities were rounded. transfer.py uses nroots on the diagonal denominator. Identify the denominators as exact and the rates and differences as numerical approximations. No additional certified computation is needed for illustrative decimals.
+- M3 (minor), lines 175–178. Explain the convention in the comparison with bounded drop. Complementing values turns smaller entries to the left into larger ones and reverses the descent count from j to ℓ−1−j. For a permutation with drop at most k, an entry v has all smaller entries in positions at most v−1+k, and at most k larger entries can precede v. The converse follows from i−v bounded by the number of larger entries to the left. Already at length two and k=0 the original class is decreasing and the bounded-drop class increasing. Indicate the complementation and reversal to avoid suggesting equality of the raw polynomials. I have not checked the original cited text.
+- M4 (minor), lines 658–660. A uniform order bound across different parameter regimes has no single specified limiting constant. Give the intended limit, for example S=1, k tending to infinity, k=o(n^d), with normalization n^(d−1) k^(1/d), specifying the logarithm base. This would make the higher-dimensional question testable.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27bad-cf58-720b-9288-4bf5ef9c61a9
+:ADDED: [2026-12-15 Tue 14:48]
+:END:
+Minor revision. The sharp planar theorem and its scored consequence have convincing proofs and sufficient mathematical substance. The requested changes concern the scope of optimality, numerical precision, a permutation convention and the formulation of an open question. They require no change to the theorems or proof strategy.
