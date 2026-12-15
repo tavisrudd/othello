@@ -1,0 +1,226 @@
+#+title: Output-only verification of an AME encoder
+#+date: 2026-12-14
+
+* Model and conclusion
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e5a28ade28d
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+Take an isometry from one q-level system to N=2m−1 outputs, with
+q,m≥2, whose normalized Choi state is absolutely maximally entangled.
+Put h=m−1, P the rank-q output code projector. A setting is one
+binary effect on at most m+1 outputs, tensored with identity elsewhere,
+accepting the whole code with probability one. Joint entangled effects
+on the chosen outputs are allowed. Count distinct positive-probability
+settings in a classical mixture. There is no reference measurement,
+ancilla shared across settings or intermediate recovery.
+
+The best minimum rejection probability on the code complement is
+\[
+                        \nu_*=(m+1)/N.
+\]
+At m=2 test P on all three outputs. Otherwise a uniform choice of the
+m+1 outputs with the marginal support test attains the bound. This
+includes encoders without a stabilizer description. A setting on at most m
+outputs is trivial because that marginal is full rank. Perfect
+completeness makes the acceptance effect identity on the marginal
+support, so the support test is always strongest. We can merge repeated
+supports when minimizing the count.
+
+* Proof via error spaces
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e59578178ec
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+On any h outputs J, take tensor products of trace-orthogonal unitary
+bases containing identity. Applying these errors to the code gives
+orthogonal copies of the code by maximal mixing of reference plus J.
+They exhaust the physical space since \(q^{2h}q=q^N\).
+Let \(P_R\) project onto the sum with exact error support R, intrinsically
+the tensor of local traceless operator spaces on R applied to the code.
+Then \(P_\varnothing=P\), and distinct such projectors are orthogonal
+when the union of their labels has size at most h.
+
+For omitted T of size h−1, the strongest acceptance projector is
+\(Q_T=\sum_{R\subseteq T}P_R\). It accepts all these errors by locality.
+The selected marginal has rank \(q^{h}\) by complementarity on the
+Choi state, giving rank \(q^{2h-1}\) after extending by identity, exactly
+the dimension already accounted for. More generally for \(|T|\le h\)
+the error span projector is \(Q_T=q^{|T|}I_T\otimes{\rm Tr}_T P\)
+by the same flat spectrum and rank calculation.
+
+A traceless one-site unitary error is orthogonal to the code.
+Every setting missing that site accepts it. Averaging over the site
+proves the upper bound. Equality forces every tested support to have
+size m+1 and every site to be omitted with probability \((h-1)/N\).
+
+For sufficiency, sample J uniformly, then delete a uniformly chosen
+element to form T. On the code complement the conditional rejection
+operator is \(D_J/h\), with \(D_J=\sum_{R\subseteq J}|R|P_R\).
+We need \(\mathbb E D_J\ge\lambda I\), where
+\(\lambda=(m^2-1)/(2m-1)<m/2+1/4\).
+The following spectral count checks the argument in
+[[file:../C1586/bridges.org][C1586]] without assuming all the tests commute.
+
+Let \(b=\lfloor m/2\rfloor+1\). Sum the spectral tails of \(D_J\)
+from level 1 through b to get
+\[
+ bI-\sum_{R\subseteq J,\ 1\le |R|<b}(b-|R|)P_R .
+\]
+At level s>b add at least the projectors with \(1\le k=|R|<m/2\),
+\(R\not\subseteq J\), \(s\le m-k\). They are mutually orthogonal,
+and orthogonal to every weight below s in J because the union size
+is at most k+s−1≤h. Thus the averaged lower operator acts on each
+small R by
+\[
+ m-k-(m-2k)a_k,\qquad a_k=\binom hk/\binom Nk .
+\]
+For k=1 this equals λ. For k≥2 use \(a_k<1/4\) to get at least
+\(m/2+(m-2k)/4\ge m/2+1/4\). Off the small spaces the bound is
+b for odd m. For even m=2u≥4 it is
+\(bI-a_u\sum_{|R|=u}P_R\). The middle spaces through a fixed site
+are orthogonal by the union criterion and orthogonal to all small
+spaces. Counting over sites bounds their sum by \(NI/u\).
+The loss \(a_uN/u\) is 1/2 at u=2 and less than \(4/2^u\) for
+u≥3. This proves the bound, with strict slack off the singletons.
+
+In fact the entire slowest rejection eigenspace is the direct sum of
+the one-site error spaces. Every Q_T fixes each included error and
+annihilates a singleton error outside T by the union test. Thus the
+eigenvalue there is exactly \(\nu_*\), of multiplicity \(Nq(q^2-1)\).
+The cases m=2 and a nonuniform optimal design are excluded from this
+multiplicity statement.
+
+* Number of settings for additive stabilizers
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e581a02bfd4
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+For q=p^e, an additive stabilizer target and m≥3 the best gap with
+at most s≥1 settings is bounded by
+\[
+       \min\{(m+1)/N,\ \max(0,1-(h-1)/s)\}.
+\]
+Indeed the output stabilizer has dimension 2eh over the prime field
+by rank. Each maximal test checks a subgroup of dimension 2e by
+the marginal rank. The min(s,h−1) heaviest subgroups leave a nonzero
+annihilating character. Its simultaneous eigenspace has dimension q
+by tracing the character projector, and lies off the code. The total
+weight passed is at least min(1,(h−1)/s).
+
+For s≤2h use any s entries from the fixed-output list of
+[[file:../../papers/ame_lu/sections/05c-operational.tex][ame_lu, Output tests]] uniformly.
+Any h of these subgroups sum directly. In a relation the two family
+sums cancel on a support of size at most 1+h=m, hence vanish by
+maximal mixing. Within a family each term has a private coordinate
+and vanishing there forces the term to vanish. Thus any h span, so
+nontrivial characters pass at most h−1 tests. This proves the curve
+through N−1. For s<h the gap is zero.
+
+At least N settings are necessary for the optimum. Exactly N suffice
+iff one can select N maximal supports such that any h of their
+subgroups span the output stabilizer. Indeed equality forces uniform
+probabilities by the heaviest h−1 argument. If h fail to span, a
+nonzero character passes all h, a contradiction. The converse is
+the same simultaneous eigenspace proof. Consequently the exact minimum
+for a given additive target need not be inferred from the lower bound
+alone. These N supports must omit each site exactly h−1 times.
+
+** Two equality families
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e577ffa8cf1
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+For an extended generalized Reed–Solomon code of dimension h+1,
+length N+1, put the reference at infinity. The uniform CSS state
+is AME since any h+1 coordinates determine a word, as do the others.
+Both shortened summands have polynomial degree <h up to nonzero
+coordinate multipliers. For the dual this follows from Lagrange
+interpolation of a product of degree at most 2h=N−1. The finite dual
+multipliers are \(1/(v_xB'(x))\) for \(B=\prod_x(X-x)\), while the
+infinity multiplier is \(-1/v_\infty\), cancelling the leading term.
+The reference-zero condition kills the top coefficient in both.
+
+Omitting h−1 successive cyclic positions selects in both summands
+a line generated, before scaling, by the monic polynomial with those
+roots. It suffices that any h such polynomials are independent.
+
+- If \(N\mid q-1\), take the powers of α of exact order N. With
+  d=h−1 the ith polynomial is \(\alpha^{id}f_0(\alpha^{-i}X)\).
+  Its coefficient at \(X^{d-k}\) is the original one times
+  \(\alpha^{ik}\). The original coefficient is
+  \((-1)^k\alpha^{k(k-1)/2}\prod_{j=0}^{k-1}(1-\alpha^{d-j})/(1-\alpha^{j+1})\),
+  with the quotient taken inside the product. This follows by induction
+  using \(e_k(d)=e_k(d-1)+\alpha^{d-1}e_{k-1}(d-1)\).
+  No factor vanishes. The rows are a scaled Vandermonde matrix.
+- If N=p use the prime subfield in any extension. The polynomials are
+  translates \(f_0(X-i)\). Their coefficients at \(X^{d-k}\) have
+  degree k in i with leading coefficient \((-1)^k\binom dk\ne0\).
+  This triangular change of basis again gives Vandermonde independence.
+
+The full field lines span both shortened summands, hence give the
+required prime-field span. These targets attain the curve for every s,
+including its plateau from N on.
+
+* Beyond stabilizers · no repeated incidence columns
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e5629a52181
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+Suppose m≥4 and two outputs have the same omission pattern in an
+optimal design. Write A for that pair. On the exact pair-error space
+\(P_A\), settings omitting A already contribute the entire allowed
+acceptance \((h-1)/N\). Every other test must annihilate that space.
+Take one of their omitted sets T, necessarily disjoint from A.
+This is impossible even for the strongest such test. Indeed
+\[
+ {\rm Tr}(Q_AQ_T)=q^{h+1}{\rm Tr}(({\rm Tr}_{A\cup T}P)^2)=q^3.
+\]
+The first equality follows by tracing out the disjoint identity legs,
+the second by maximal mixing on the h remaining outputs. The code
+contributes q and the two singleton terms zero by the union test.
+Thus \({\rm Tr}(P_A Q_T)=q^3-q>0\).
+
+Consequently each site occurs in at least two omitted sets. If it
+occurred once, every other site omitted there would have the same
+pattern by equality of marginals. Hence \(s\ge\lceil2N/(h-1)\rceil\).
+For m=4 this gives seven. For m=3 singleton omissions already force
+five. These lower bounds are sharp across targets at those sizes
+by the two families above. For a particular arbitrary target,
+attainment at m=4 has the following exact finite test.
+
+** Seven-output decision
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e557c04ff7d
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+With seven settings every vertex of the simple graph of omitted
+pairs has degree two, by the incidence lower bound and degree sum.
+Thus only a 7-cycle or disjoint cycles of lengths 3 and 4 can occur.
+Each vertex has incident weight 2/7. On odd cycles all edge weights
+are 1/7. Around the 4-cycle alternate x and 2/7−x with 0<x<2/7.
+For every labelling of these two graphs test the matrix inequality
+\[
+                   \sum_{A\ {\rm edge}} w_A P_A\le (2/7)I .
+\]
+Here \(P_A\) is the exact pair-error projector. Indeed Q_A splits
+as P plus the two singleton terms plus \(P_A\). The singleton
+coefficients are fixed at 2/7 and all pair spaces are orthogonal
+to all singletons. Thus this test is necessary and sufficient.
+The 4-cycle case is a one-variable semidefinite feasibility problem.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2775b-a199-77bb-881f-8e5430a353d2
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+The middle-weight collision is resolved by counting projectors through
+a site. Strict slack identifies every slow mode. The two constructions
+and the exact N-setting criterion are settled. Sol independently checked
+the shortened summands and proposed the seven-output pair overlap.
+The general incidence argument above extends it to all m≥4.
+The additive character proof does not extend to noncommuting tests.
+No general exact count for an arbitrary target at m≥4 follows here.
+At m=4 the two-graph criterion leaves the existence of a successful
+labelling for every target unsettled. No
+incidental discovery outside this task. No manuscript changes.

@@ -1,0 +1,56 @@
+#+title: Output-only verification · bounded comparison
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a2775b-a1bb-7711-9bad-b76b4532b298
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+Zero new full texts. One partial primary read. This is a private
+comparison of hypotheses. Priority remains open. No publication proposal
+or firstness claim. The proof uses no external theorem.
+The internal comparison is [[file:../../papers/ame_lu/sections/05c-operational.tex][ame_lu, Output tests]] at b5575615a
+(partial, proposition and proof). Its fixed-output list already gives
+the N−1 setting guarantee for additive targets. The unrestricted
+calculation in [[file:proof.org][the proof]] optimizes over all subsets and covers
+nonstabilizer codes. The general additive support curve uses that list.
+
+* External evidence
+:PROPERTIES:
+:ID: org:01a2775b-a1bb-7711-9bad-b76a23273694
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+- [[https://arxiv.org/abs/2409.19699v2][Zheng, Yu, Zhang, Xu and Wang]], partial. Shared cache
+  =arXiv:2409.19699= v2, SHA-256
+  =4abddaff855a9f11ec8807cb276df965a5af7caeda80e0c0275fe1e37a7fc5dd=.
+  Title and byline, (7) and following optimality statement, CSS X/Z
+  optimality paragraph (text extraction lines 500–505). Their specified
+  measurement sets include individual stabilizer tests and the two global
+  X/Z choices for CSS codes. My comparison distinguishes those choices
+  from arbitrary joint binary support effects on m+1 outputs.
+- [[file:../2026-09-10-c1135-ame-lu-two-star-verification-audit-literature.md][C1135 evidence register]], partial, scope and comparison table
+  rows on constant gaps, minimal tests and the character method. See
+  its V1–V2 source locators for the partial reads there. I treat the
+  stabilizer character optimization as prior machinery. No inference
+  of priority from that register.
+
+* Reproducible screen
+:PROPERTIES:
+:ID: org:01a2775b-a1bb-7711-9bad-b7690e9e6997
+:ADDED: [2026-12-14 Mon 18:40]
+:END:
+Web search, short responses, 2026-12-14. Counts below are returned
+title/URL lines including duplicates, not distinct papers. Selected
+titles mechanically by =/verif|testab|parent hamilton/i= on the portion
+before the URL. Followed the stabilizer code-subspace title to the
+arXiv record, excluding figure pages and unrelated state targets.
+- 21 lines, 4 matches. ="quantum code subspace" verification optimal spectral gap stabilizer measurements=
+- 19 lines, 2 matches. ="absolutely maximally entangled" "verification" optimal spectral gap code subspace tests=
+- 18 lines, 0 matches. ="quantum MDS" "verification" support projectors spectral gap code subspace=
+- 1 lines, 1 matches. =site:arxiv.org "verification of stabilizer code subspaces" spectral gap=
+
+No citation-graph claim. MathSciNet, zbMATH, Scholar and forward
+graphs not covered. Before any public positioning check broader
+subspace verification, local parent spectra of quantum MDS codes,
+and cyclic support designs for Reed–Solomon codes. No existing
+priority verdict was changed.

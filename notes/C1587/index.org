@@ -2,13 +2,23 @@
 :PROPERTIES:
 :CARD_ID:  C1587
 :LANE:     ame-lu
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1586 directed portfolio review. Independently check the candidate proof for arbitrary AME encoders, then test the two Reed–Solomon equality families.
 :CREATED_BY: gpt-6.3-astra-high
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27629-d37b-702a-8b72-b23d927e2860
 :ADDED: [2026-12-14 Mon 13:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 18:36]
+  Note: Check optimal gap, equality and number of supports privately.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 18:40]
+  Note: Private proof check complete. Universal gap and two equality families verified. General minimum and priority remain open. See proof.org and sources.org.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1587 — ame_lu — verify the optimal output-only test gap and minimum setting count
 #+date: 2026-12-14
@@ -30,10 +40,15 @@ Read the [[file:../C1586/bridges.org][directed review, output-only proof and two
 
 Private proof check under =notes/C1587/= only. Require a proof or an explicit obstruction, then literature and priority review before any public proposal.
 
-* TODO ame_lu — verify the optimal output-only test gap and minimum setting count
+* DONE ame_lu — verify the optimal output-only test gap and minimum setting count
 :PROPERTIES:
 :ID: org:01a27629-d37b-702a-8b72-b23a6313b50f
 :ADDED: [2026-12-14 Mon 13:06]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 18:40] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 For perfectly complete binary tests on at most m+1 outputs, try to prove
@@ -41,3 +56,5 @@ the claimed optimal gap (m+1)/(2m−1). Check m=2, the middle weight,
 nonstabilizer targets and the precise measurement model. If it survives,
 determine the setting count and verify the Reed–Solomon constructions.
 Stop at the first failed implication, recording the surviving statement.
+
+[[file:proof.org][Gap, exact equality criterion and seven-output reduction]] · [[file:sources.org][Comparison and remaining priority checks]].
