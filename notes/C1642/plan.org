@@ -211,3 +211,43 @@ to groups for individual edits? Charge that assignment in part D.
 A concrete separation or an exact sufficiency criterion here would
 guide the choice of what the implementation must retain below a
 numerically unchanged parent.
+
+* Three observation times
+:PROPERTIES:
+:ID: org:01a27a9c-54d5-71c0-b8ac-51e3736e470b
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+Compare a terminal answer, a snapshot sufficient to continue under
+all admitted edits, and a record of answers at requested prefixes.
+Fix the observer's read schedule. If every prefix can be queried
+afterwards, state whether the original log is available and charge
+replay work. A compact continuation state need not reproduce prior
+decisions. For example, from two unit-load options worth 2 and 1,
+compare withdrawing the first and restoring it with leaving it
+available at both steps. The final source and all future answers
+agree. A read after the first step sees 1 versus 2 at budget one.
+Use idempotent availability assignments to equalize trace lengths.
+
+Draw the two routes explicitly. Summarize after applying an event
+to the source, or apply a proposed update to the prior summary.
+Require consistent readout and future transitions, including refusals
+and the legal event domain. For a failure return a pair of histories
+and a distinguishing continuation. Test whether the shortest such
+continuation admits a bound smaller than that from enumerating states.
+Allow a parent to retain its numerical state while a child stores the
+new source, witness or log position. Charge them separately.
+
+* Applicability and cost
+:PROPERTIES:
+:ID: org:01a27a9c-54d5-71c0-b8ac-51e267fe04a9
+:ADDED: [2026-12-15 Tue 09:49]
+:END:
+The no-free-lunch discussion in the private Ergodis notes C1178,
+C1180 and C1282 motivates a comparison discipline. It supplies no
+runtime bound. Prove validity on the stated domain independently of
+workload frequency. For cost, specify horizon, read frequency, edit
+distribution, preprocessing and evidence obligations. Compare direct
+evaluation and a fixed specialized summary, charging any search for
+a representation. A smaller quotient can lose on total work.
+C1181 is the existing negative control. C1061 probes 2, 3, 5 and 6
+are predecessors for event updates, evidence and snapshot refresh.
