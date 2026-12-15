@@ -1,0 +1,139 @@
+#+title: C1651 · Arbitrary support and prescribed local conditions
+#+date: 2026-12-15
+
+* Directed conclusion
+:PROPERTIES:
+:ID: org:01a27ae5-e75d-768d-8e3c-de852212fab6
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+One local source read at full text, zero external papers in full. Six preprints and
+five private files consulted. This is a bounded supplement to
+the earlier higher-rank screen. No change to public claims.
+
+The all-products conclusion already has an explicit GL2
+predecessor. Fearnley–Kisilevsky–Kuwata 3.5 and 3.6 iterate
+a modular-symbol congruence over the prime factors of the
+conductor. At good q the multiplier modulo b is \(a_q-2\).
+Theorems 3.7 and 3.9 explicitly allow *every* order-b character
+on an arbitrary finite support in a single positive-density
+set. The latter theorem starts from a nonzero central value
+and works for every sufficiently large b. For fixed q with
+\(q=1\bmod b\) the residual determinant is one and this is
+exactly the test for absence of eigenvalue one, up to sign.
+
+The full b-parts and simultaneous GL2 version have substantial
+precedent too. Fischer–Nordentoft 4.4 interpolates on the product
+of full prime-by-prime b-parts under its seven hypotheses.
+Section 4.1.1 treats sums of GL2 systems and Remark 4.1 points
+directly to cuspidal Shalika examples. Theorem 5.3 gives simultaneous
+central nonvanishing for every character of fields with specified
+finite abelian Galois group, counted by discriminant. Given unit
+augmentation, arbitrary products in the measure family already
+follow from Kriz–Nordentoft Proposition 2.2 by evaluating a unit.
+This implication does not require an estimate by conductor.
+Application of the axioms to individual higher-rank cuspidal inputs
+is a separate obligation.
+
+Even splitting conditions occur in the prior methods.
+Fischer–Nordentoft Lemma 5.2 uses identity Frobenius on a
+disjointly ramified abelian auxiliary field, together with a
+specified orderly residual class and cyclotomic condition.
+Mazur–Rubin 1.2 gives prescribed splitting in stable cyclic
+extensions. Ray likewise combines prescribed splitting and
+restriction of ramification to an auxiliary set with
+\(p\nmid\#E(\mathbf F_q)\). The latter two concern rational
+points or Selmer data. Distinguish prescribing splitting of
+fixed places *in the new extension* from prescribing the class
+of each *new ramified prime in a fixed extension*.
+
+I did not see the exact joint statement for mixed cuspidal
+odd symmetric powers and arbitrary fixed Frobenius class
+in the checked statements. The Frobenius freedom looks like
+a short deduction once the local test is available. Indeed
+for b large the fixed field and cyclotomic–radical tower are
+disjoint as in the local report. Conditioning on a class and
+identity on the tower gives uniform determinant-one marginals
+whenever the joint kernel projects onto each special linear
+group. Each excluded trace has mass at most \(1/(b-1)\).
+For a quadratic seed sign of either value reject roots satisfying
+\(a^h=\pm1\) with the indicated sign for odd h up to the largest
+power. Their total number is bounded independently of b and
+depth. A union bound suffices without disjointness of the
+elliptic systems. For a class with several lifts, average
+the bounds over lifts or select one and state its smaller
+absolute density. This is my inference. I would foreground
+the actual higher-rank period application and acknowledge
+the GL2 product and auxiliary-field constructions explicitly.
+
+* Access and read depths
+:PROPERTIES:
+:ID: org:01a27ae5-e75d-768d-8e3c-de849273284d
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Shared litcache PDF extractions text/arXiv_ID.txt. Each row gives
+the preprint version, passages in extraction lines and cached
+PDF SHA-256. No assertion about later journal versions.
+
+- arXiv:0711.1771v3 · partial · §3 introduction, 3.5–6, 3.7–9,
+  lines 178–198, 334–357, 572–615.
+  3193519121d4a1a2fea7c913498649d4b9841ed4494b2d78e9bb17b93f55d0e8
+- arXiv:2606.31646v1 · partial · §1.2, Theorem 4.4, §4.1.1,
+  Remark 4.1, Lemma 5.2, Theorem 5.3 and proof openings,
+  224–277, 1930–1995, 2246–2265, 2405–2427, 2520–2555,
+  2574–2608.
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339
+- arXiv:2310.20678v3 · partial · Proposition 2.2, 904–921.
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf
+- arXiv:1503.04642v3 · partial · title, Definition 1.1 and
+  Theorem 1.2, 1–8, 65–81.
+  3f84ac2a0f92592c68b15b1c35a51d15ee8ccb7b28094f8b2e4e20f8612363ce
+- arXiv:2109.00830v2 · partial · opening and construction using
+  Lemmas 4.10–13, 1–6, 805–825.
+  dbd35d4f3b64b4d59f14fc26f058664193f943ee020066bccf1ac2622ec1443d
+- arXiv:2001.03547v5 · abstract/metadata only · 1–11.
+  The abstract concerns heuristics on small nonzero values.
+  c5cfb5a457273e4d1442df24b4ab82006df0dc8db93ffca765fde42cb368afd0
+
+Local checkout 2bca2eb55, accessed directly.
+
+- notes/C1649/proof.org · partial · 1–28, 221–229.
+- notes/C1649/2026-12-15-report.org · partial · 31–53.
+- notes/C1648/2026-12-15-report.org · partial · 1–15 and 16–88,
+  used to identify comparison targets.
+- notes/C1648/search.org · full text · search records lines 1–32,
+  used to avoid duplicating the earlier questions.
+- notes/C1648/sources.org · partial · 1–14, version lookup.
+
+* Additional searches
+:PROPERTIES:
+:ID: org:01a27ae5-e75d-768d-8e3c-de83ab3fafab
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+2026-12-15 web.run search_query, short response per query.
+Numbers in brackets are returned rows containing the literal
+substring "(http", duplicates retained. Screened all 66 title
+or heading prefixes (up to 95 characters, occasional URL or
+snippet), for GL2 products with splitting constraints, orderly
+primes, tame horizontal congruences or extensions to Shalika
+periods. Q8 and Q9 explicitly returned empty search results.
+Only the promoted papers above are used for comparisons.
+No intended PDF remained inaccessible. Cache manifest contention
+during parallel ingestion was repaired by sequential registration
+of already fetched PDFs and rechecking the keys. No citation
+graph inference. No separate MathSciNet, zbMATH or Google
+Scholar coverage. Search headings are often fragmentary.
+
+#+begin_example
+1 [14] "diophantine stability" elliptic curves "split completely" cyclic extensions infinitely many primes modular twists Mazur Rubin
+2 [14] "nonvanishing" "twists" rank zero elliptic curves "split completely" congruences Mazur Rubin prime degree Dirichlet characters large primes modular symbols
+3 [6] site:arxiv.org "non-vanishing" "prescribed" local conditions Dirichlet characters nonvanishing twists order p modular elliptic Frobenius
+4 [5] site:arxiv.org "modular symbols" "horizontal" twists Chebotarev p-power order modular rank stability abelian varieties 2026
+5 [7] site:arxiv.org "non-vanishing" "Shalika" twists horizontal congruences GLn tame symmetric power 2026
+6 [10] site:arxiv.org Mazur Rubin Diophantine stability split completely ramified one prime abelian varieties
+7 [10] site:arxiv.org modular symbols cyclic degree prime ℓ twists L-values nonvanishing Delbourgo Fearnley Kisilevsky Kuwata conductors
+8 [0] site:arxiv.org "non-vanishing" "Dirichlet characters" elliptic curves "prime order" modular symbols Mazur Rubin valuations
+9 [0] site:arxiv.org "horizontal" "orderly primes" congruences products nonvanishing 2026 Kummer
+#+end_example

@@ -1,0 +1,202 @@
+#+title: Mixed abelian groups by a finite correction of tame characters
+#+date: 2026-12-15
+
+* Result and dependence
+:PROPERTIES:
+:ID: org:01a27ae5-e746-7691-82ee-78520d52c42b
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Use the finite list Π_i and central nonzero hypotheses of C1649/proof.org.
+Fix a conjugacy class C in a finite Galois extension F/Q, a finite set
+of primes to exclude and a finite set U of positive rationals. Enlarge F
+by the seed quadratic fields, choosing one lift of the class. For all
+nontrivial finite abelian G whose prime divisors exceed a threshold
+depending only on these starting data there exist infinitely many
+totally real abelian G-extensions K/Q in which
+
+- every ramified prime is tame, avoids the exclusions and |G|, and
+  has Frobenius C in F,
+- every character of K/Q kills U (exclude the support of U from
+  ramification, so primes included individually split completely),
+- L(1/2,Π_i⊗χ)≠0 simultaneously for every i and every χ of K/Q.
+
+Write p=min{l:l divides |G|}, w=|G[p]|−1 and a=p/(|G|(p−1)).
+Let δ>0 denote the absolute density of the eligible depth-one primes
+at p defined below. The number with |disc K|≤X is at least
+
+  ≫ X^a (log X)^{wδ−1}.
+
+The constant may depend on all fixed data including G. The assertion
+uses the standard effective Chebotarev theorem for a fixed extension
+only in the last logarithmic estimate. The qualitative assertion and
+the exponent with arbitrary ε loss use ordinary Chebotarev.
+
+This is a private proof candidate. Fischer–Nordentoft (FN) Theorems
+3.2 and 5.3 supply the finite correction and primary induction precedents
+for newforms. Here we use the indexed periods of C1649 and give the
+elementary nonzero-only correction proof. There is no claim that every
+choice of mixed-prime characters works without correction. C1649 retains
+that stronger conclusion for one sufficiently large prime.
+
+* A twisted transition using just full rank
+:PROPERTIES:
+:ID: org:01a27ae5-e746-7691-82ee-785170fce375
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Keep the period P of C1649/proof.org, including the level index. For
+squarefree support S use full-rank translates at every prime of S.
+At an additional good q with unramified character value z at q, the
+normalized local functional Λ transforms on diag(h_1,h_2) by
+z^{v_q(det h_2)−v_q(det h_1)} (C1649/transition.org). It may be zero.
+Let A=∑ λ_i X^i, J_h and u be as in C1649. Define Laurent polynomials
+D_k(Z) successively for k=0,...,n by matching coefficients through X^n in
+
+  A(X) = ∑_{k=0}^n D_k(Z) X^k J_{n−k}(X/Z) J_{n−k}(ZX).
+
+Only these first n+1 coefficients define them, and D_0=1. The triangular
+diagonal is 1. The same lattice count now gives, for every k,
+
+  [n,k]_q² |GL_k(F_q)| Λ(π(u(A_k/q))v) = z^k D_k(z) Λ(v).
+
+Indeed a flag pair of codimensions a,e contributes the extra multiplier
+z^{e−a}. After extracting X^k, write a=k+t, e=s. This leaves
+z^{s−t−k}. Thus the polynomial coefficient in the triangular system
+is z^{-k} times the indexed functional. No division by Λ(v) occurs.
+
+In fact the polynomial equality is exact. The Satake multiset is
+reciprocal with product one, so λ_{2n−i}=λ_i. Each term on the right
+is reciprocal about n by Gaussian symmetry and interchange of the two
+factors. Put E_q(Z)=Z^n D_n(Z). This full-rank transition differs in general from
+the inverse Euler factor of C1649/transition.org. For q≡1 mod l,
+
+  E_q(Z) ≡ (−1)^n A(−Z) ≡ (−1)^n ∏_j (1−β_j Z) mod l,
+
+by substitution X=−Z since J_h(−1)≡0 for h>0. Here β_j are the
+normalized elliptic monomials of C1649. All coefficients are l-integral
+by triangularity. In rank two, E_q(Z)=λ_1−Z−Z^{-1}, a sign check.
+
+* One primary step
+:PROPERTIES:
+:ID: org:01a27ae5-e746-7691-82ee-7850feb1baf2
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Handle the prime divisors l of |G| in decreasing order. Let H be
+the product already realized and η range over all its characters.
+Inductively for each i and η the indexed P at its exact conductor
+support T_η with weight η is nonzero. This holds initially by the
+untwisted global input. At l use the eligible primes q of C1649's
+prescribed-class argument at depth one. Thus q splits in
+Q(μ_l,U^{1/l}), has prescribed class in F and passes every original
+Euler test. Exclude all previous ramification, bad primes, divisors
+of |G|, support of U and the original exclusions. This Chebotarev set
+has positive absolute density independent of these finite deletions.
+For any m there is a positive-density subset with the same properties
+at depth m, replacing l by l^m in the splitting condition.
+
+Crucially E_q(η(q)) is a unit for every old character. Every prime
+factor of the order of η is >l, whereas the reduced β_j are
+in F_{l²}^× (determinant one and seed signs included). For odd l,
+l²−1 has no prime factor >l. An equality β_j η(q)=1 in the residue
+field would therefore force β_j=1, already excluded. No splitting
+in H's field is needed.
+
+Write B for the l-primary factor, of exponent l^m. Use a cyclic
+quotient Q_q of (Z/q)^× of order l^{d_q}, taking d_q=m when the
+depth-m condition holds and 1 otherwise. All these quotients kill U.
+Write Q=∏ Q_q over the eligible set. Each character factors through
+some finite subproduct. For finite S form a group-ring element with
+complex coefficients by sorting the components of the full-rank
+period at T_η ∪ S by their ray labels in Q_S and weighting by η.
+Evaluation at χ gives exactly P at that level with weight ηχ.
+Forgetting q∈S gives the element at S without q multiplied by
+
+  E_q(η(q)[q]),
+
+where [q] is the arithmetic Frobenius on the remaining factors.
+This follows by character separation from the twisted identity,
+including when the earlier functional vanishes. The index changes
+by |GL_n(F_q)|. All q in this step are disjoint from T_η.
+
+For each i,η choose a fixed algebraic-linear projection on the
+coefficient span taking its initial nonzero indexed period to 1.
+The coefficients belong to the span of finitely many integral-class
+coefficients over Z[values of η] before projection. After projection
+they lie in a fixed number field with uniformly bounded denominators.
+Use one completion above l for all i,η and multiply each system by
+a fixed nonzero scalar to clear its denominators. Its initial value
+remains nonzero but may be a nonunit. Now divide at S by the product
+over q∈S of the displayed factors with [q] lifted by 1 at q itself.
+Each is a group-ring unit because the augmentation is a unit over a
+complete local ring of residue characteristic l on a finite l-group
+(reduce modulo the maximal ideal and use nilpotence of the augmentation
+ideal). Lifts commute with deleting other primes. This yields a bounded
+integral measure ν_{i,η} on Q with ν_{i,η}(1)≠0. Nonzero evaluation
+at χ implies nonzero P at T_η ∪ supp χ by evaluating there. In
+particular we propagate the exact period needed for the next step.
+
+* Simultaneous correction
+:PROPERTIES:
+:ID: org:01a27ae5-e746-7691-82ee-784f0321071d
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Write B=∏_j Z/l^{m_j}. A homomorphism Q→B is a tuple of characters
+χ_j of the corresponding orders dividing l^{m_j}, with fixed primitive
+roots identifying the targets. The tuples are precisely the finite
+characters of R=∏_j Q/Q^{l^{m_j}}. For each ψ in the dual of B with
+coordinates a_j, push ν_{i,η} along Q→R, x↦(x^{a_j})_j. Multiply
+all these pushforwards by convolution over i,η,ψ. The result has
+nonzero augmentation. At a tuple it evaluates to the product of the
+values needed for all old and new characters.
+
+Here is the nonzero part of the finite correction principle (compare
+FN §3). Take a cylinder of minimum valuation among nonzero cylinder
+masses, possible by integrality and discrete valuation. Let A be the
+finite set of prime coordinates specifying this cylinder, refining to
+a single atom without increasing the minimum if necessary. Restrict
+to the atom and divide by its mass. This leaves an integral measure
+of total mass one on the complementary coordinates. Every finite tail
+character integrates there to a unit as all its values reduce to one.
+Expand the atom indicator by Fourier inversion in characteristic zero.
+At least one character on A must then give nonzero evaluation together
+with the prescribed tail. Thus *every* tail map has a correction on
+the same finite A making all the required periods nonzero.
+
+Choose distinct depth-m primes outside A, one for each cyclic factor,
+and map their generators to the standard generators of B. Every
+extension by further tail labels and the finite correction stays
+surjective. Combine with H by disjoint ramification and the Chinese
+remainder theorem. Continue the induction. The characters are even
+since G has odd order, so the infinity class never changes.
+
+* Counting at the last step
+:PROPERTIES:
+:ID: org:01a27ae5-e746-7691-82ee-784e7a1f6f90
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+At l=p keep the old field and the generator primes fixed. On any
+squarefree product n of further eligible primes outside the correction
+and fixed supports, assign each factor any nonzero image in G[p].
+This yields w^{ω(n)} choices. Choose one successful correction each.
+The maps are distinguished by their restrictions and at most |Aut G|
+surjections give the same field. By tame inertia the variable primes
+contribute n^{|G|(1−1/p)} to the absolute discriminant. All remaining
+factors are bounded by a fixed constant. It suffices to count n≤Y
+for Y a sufficiently small constant times X^a.
+
+For completeness take n=dq with d≤Y^{1/3} supported on eligible
+primes ≤Y^c for small fixed c<1/3. Take q eligible in (Y/(2d),Y/d].
+It is uniquely the largest prime and there are ≫Y/(d log Y) choices
+uniformly by Chebotarev. The full squarefree harmonic sum over the
+small primes is ∏(1+w/r) ≍ (log Y)^{wδ}, using the fixed-field
+Chebotarev Mertens estimate by partial summation. With weights
+w^{ω(d)}/d the mean log d is ∑ w log r/(r+w) ≤ 2wc log Y for
+large Y by the ordinary prime number theorem. Choose c<1/(12w).
+At least half the mass remains below the cutoff by Markov. This
+gives the claimed bound. Ordinary density alone replaces wδ by
+wδ−ε for any ε>0. The final exponent uses all order-p labels, even
+when B has several factors of higher exponent.

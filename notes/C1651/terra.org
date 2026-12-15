@@ -1,0 +1,173 @@
+#+title: C1651 · Mixed odd powers, signs and prescribed Frobenius
+#+date: 2026-12-15
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a27ae5-e750-70fa-9175-e1529e0e4719
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Two of five sources read at full text, both local. No blocking
+defect found in [P] or the extension in [R] under the listed
+imports. This is a directed check. In particular, the proof
+permits even n. Keep the orientation sign explicit. There is
+also a strengthening that forces all b-power characters at the
+selected primes to kill U, with a simple density formula below.
+
+* Stress tests
+:PROPERTIES:
+:ID: org:01a27ae5-e750-70fa-9175-e15187323fa9
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+1. For m=2n−1 and non-CM elliptic input, [N, Thm. A] supplies
+   cuspidality for m and the positive multiples of four needed
+   in the alternating square. On determinant-one parameters
+   the odd contraction indices 1,3,…,2n−1 give distinct powers
+   4n−4,4n−8,…,0. Only the last contributes a pole. For n=1
+   this is just the determinant. The quadratic seed twist does
+   not affect this test. The archimedean angular powers give
+   [S, §5.1] at zero highest weight. They are unchanged by a
+   sign. Use [J, Prop. 2.5 and Rem. 2.6] with multiplier one.
+2. With trivial coefficients, j=0 is balanced and critical
+   [J, Def. 2.19, Prop. 2.20]. Every new character is even.
+   At infinity [S, (68)–(70), Thm. 5.5] with w=w₁=w₂=0 and
+   χ₁=χ₂=1 gives the two signs in degree n²+n−1 and a
+   nonzero restriction. On a block reflection the tangent
+   determinant is (−1)^{n+1}, from Sym² on that block and
+   removal of the trivial common scalar. Thus the detected
+   cohomology sign is *negative* when n is even. Taking the
+   positive class for every n would fail already for n=2.
+   The instruction in [P] to take a detected class via
+   [J, Thm. 3.11] is correct. Keep connected real compact.
+3. [J, Prop. 2.10(4)–(6)] gives a fixed bad-place test at
+   trivial twist, spherical tests elsewhere and holomorphy
+   for all later translates. The index in [J, §4.2, Prop. 4.3]
+   divides the component sum when forming the normalized
+   symbol. The integral period therefore multiplies the
+   normalized period by that index. At q it contributes
+   |GL_n(F_q)|. The minuscule graph sum of [P] has the right
+   coefficient since [n,a][a,k]=[n,k][n−k,a−k] and
+   [n,e][n−e,k]=[n,k][n−k,e]. The two factors J_h(−1)
+   each vanish modulo q−1. Triangular inversion needs no
+   denominator. At n=1 the identity gives D₁=λ₁−2.
+   Only the alternating sum modulo b matters for nonvanishing.
+   A fixed finite family of complex coefficient lists has
+   only finitely many denominator exclusions after applying
+   its fixed algebraic-linear projections.
+4. For a prescribed class in a fixed extension, pass to a
+   fixed Galois field F containing all seed quadratics and
+   use a class C above the prescription. This may decrease
+   the density relative to the original class. Require
+   compatibility with any additional fixed splitting. For
+   b>[F:Q] unramified in F, the argument of [R] gives
+   F∩K_j=Q. Joint division-field independence is unnecessary.
+   Negative seed signs replace z by −z, because the exponents
+   are odd. The opposite-sign bad traces are disjoint for
+   odd b. For b>m the exact bad fraction per sign is
+
+     b/(b²−1)
+       + ½ ∑_{3≤d≤m, d odd, d|b−1} φ(d)/(b−1)
+       + ½ ∑_{3≤d≤m, d odd, d|b+1} φ(d)/(b+1).
+
+   Indeed a trace over F_b forces z^b=z or z⁻¹. For d>1
+   odd these are disjoint cases with discriminant a nonzero
+   square or nonsquare respectively. Pair inverse roots.
+   The trace 2 supplies the first term. This checks the upper
+   bounds in [R] even when order five never occurs. For each
+   sign use its own largest exponent, then add the fractions.
+   Across different curves the union bound remains valid.
+
+* Optional strengthening of the prime set
+:PROPERTIES:
+:ID: org:01a27ae5-e750-70fa-9175-e1505a98bdc8
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+These deductions are my own checks, conditional on the same
+large-b image and field inputs. Write K_j=Q(μ_{b^j},U^{1/b^j})
+and r=rank ⟨U⟩ in the positive rationals. Take the primes with
+Frobenius in C, splitting in K_j and satisfying v_b(q−1)=j,
+then keep those passing every Euler test. Finally take the
+union over j≥1. Every local b-power character at a retained
+prime kills U, with no order restriction beyond its local
+b-part. Wild units have pro-q order and q differs from b. This tightens [P], which correctly restricts the
+power-residue implication to orders dividing b^j.
+
+For b outside the support of U and the divisors of one nonzero
+rank-r minor of its valuation matrix, a multiplicative basis
+of ⟨U⟩ remains independent modulo b^j-th powers over the
+cyclotomic field. Indeed valuations over support primes are
+unchanged by the unramified extension, and the minor is a
+unit mod b^j. By Kummer theory
+
+  [K_j:Q]=φ(b^j)b^{jr}.
+
+For r=0 take the empty minor. Complex conjugation acts by
+inversion on the abelian b-group over the cyclotomic field,
+as one sees by choosing real roots. The commutators thus
+contain that entire group. The maximal abelian subfield is
+Q(μ_{b^j}), so adjoining μ_{b^{j+1}} increases the degree
+by b. Since F is disjoint from K_{j+1}, the exact valuation
+condition costs a factor 1−1/b over the previous split test.
+
+In fact the joint conditional success probability δ given
+(C,1) over F and Q(μ_b) is unchanged by all these extra
+conditions. Let A=F(μ_b,E_i[b] for all i).
+Over F(μ_b) its group projects onto every SL₂(F_b) by [P].
+Such a subdirect group admits no nontrivial b-group quotient.
+Induct on the number of factors by deleting the last. The
+kernel in the last factor is normal there by surjectivity.
+It is central or all of SL₂ by simplicity of PSL₂ and
+perfectness of SL₂. In either case its image in any b-group
+is trivial, proving the induction. But FK_{j+1}/F(μ_b) is
+a b-extension. Hence A and FK_{j+1} are linearly disjoint
+over F(μ_b). For each fixed element of C and compatible
+cyclotomic projection the residual lifts are uniform in
+the same coset. Averaging over C proves the assertion.
+
+The disjoint exact-depth union consequently has natural prime
+density
+
+   (|C|/[F:Q]) δ ∑_{j≥1} (1−1/b)/[K_j:Q]
+       = (|C|/[F:Q]) δ /(b^{r+1}−1).
+
+The tail j≥J lies in the progression 1 mod b^J and has
+upper density at most 1/φ(b^J). The density is positive by
+the marginal bounds. This calculation does not identify δ
+with a product of marginal probabilities.
+
+* Sources and boundary
+:PROPERTIES:
+:ID: org:01a27ae5-e750-70fa-9175-e14f09775e05
+:ADDED: [2026-12-15 Tue 11:10]
+:END:
+
+Only the two named local texts and targeted cached preprint
+passages were checked. No web, novelty, citation-graph or
+priority search. Standard modularity, image, Frobenius,
+Kummer, analytic nonvanishing at one and topological
+finiteness inputs were taken as imports. The checks concern
+the cited versions. All PDF hashes were recomputed.
+
+- [P] full text. notes/C1649/proof.org at 2bca2eb55ca3,
+  lines 1–230, all sections, direct local access.
+- [R] full text. notes/C1649/2026-12-15-report.org at
+  2bca2eb55ca3, lines 1–93, all sections, direct local access.
+- [N] partial. Newton and Thorne, [[https://arxiv.org/abs/2009.07180v2][Symmetric power functoriality
+  for holomorphic modular forms II]], cache arXiv:2009.07180 v2,
+  SHA-256 0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf.
+  Cached text lines 1–8 and 35–45, abstract and Theorem A.
+- [J] partial. Jiang, Sun and Tian, [[https://arxiv.org/abs/1909.03476v3][Period relations for
+  standard L-functions of symplectic type]], cache arXiv:1909.03476
+  v3, SHA-256 b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
+  Cached text lines 178–186, 415–427, 536–551, 913–929,
+  1546–1556, 2023–2054, 2167–2201. Theorem 1.1 opening,
+  Prop. 2.5 and Rem. 2.6, Prop. 2.10 final parts, Def. 2.19,
+  Prop. 2.20 opening, Theorem 3.11, §4.2 index, Prop. 4.3.
+- [S] partial. Sun, [[https://arxiv.org/abs/1111.2636v3][Cohomologically induced distinguished
+  representations and cohomological test vectors]], cache
+  arXiv:1111.2636 v3, SHA-256
+  26dadadfe317e06b56238de20e980a4c33a23b7a0056cd45d53472a2f76da180.
+  Cached text lines 1496–1515 and 1867–1924, §5.1 opening
+  and §5.3 through Theorem 5.5.
