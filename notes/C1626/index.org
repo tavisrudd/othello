@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1626
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a one-hour risk and ceiling pass on the six releases. Private proof and comparison first, repair public claims only if needed.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a277ab-81ff-7251-918b-b1ba8b085134
 :ADDED: [2026-12-14 Mon 20:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 20:14]
+  Note: Prove and test a sharp arity law for joint division fields by braid deletion.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1626 — paired-division-fields and strand-deletion-images — test proof edges and joint image extensions
 #+date: 2026-12-14
@@ -30,10 +36,16 @@ paired-division-fields and strand-deletion-images — test proof edges and joint
 
 Private work inside this card only. No manuscript edits. Resolve risky claims by proof or concrete obstruction. Compare any upgrade to the existing claim.
 
-* TODO paired-division-fields and strand-deletion-images — test proof edges and joint image extensions
+* STARTED paired-division-fields and strand-deletion-images — test proof edges and joint image extensions
 :PROPERTIES:
 :ID: org:01a277ab-81ff-7251-918b-b1b7a1f59f3c
 :ADDED: [2026-12-14 Mon 20:07]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 20:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
 Read the relevant current paper. Attack the least secure step. Record proof checks, worked extensions, scope and next gate in a linked report.
+[[file:arity.org][Sharp joint support size]].
