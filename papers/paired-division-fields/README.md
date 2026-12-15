@@ -4,9 +4,44 @@
 
 Tavis Rudd · December 2026
 
-[Read the paper](main.pdf) · [Source](main.tex)
+[Read the paper](main.pdf) · [Source](main.tex) · [Visual guide](visual_proof/guide.pdf)
 
 For n ≥ 3 pairs of branch points we consider the hyperelliptic Jacobians obtained by retaining any two or more pairs. The scales vary independently over ℂ and the ratios within pairs are fixed and different from 0, 1, −1. We prove that the simultaneous two-adic image over the function field of the scales is determined by its reduction modulo $2^{n+1}$, and that this exponent is least. The last step contributes n − 1 independent relative quadratic characters to the intersection of the full tower with the compositum of all proper towers, and one more when n = 4. The common field of any two or more distinct towers is already attained at four-torsion. We describe it by radicals. At fixed torsion level $2^m$, the compositum requires at most m + 1 pairs at a time, and this bound too is sharp for m ≥ 2.
+
+## Visual companion
+
+What can ten smaller towers see together that no two detect on their own? The [four-plate guide](visual_proof/guide.pdf) follows four pairs from the common-field calculation to the last relative quadratic characters. A boundary cycle that disappears on one curve returns when another pair is added.
+
+[![Cover. Six pairs of marks and four triples sit below the full set of four marks. Each edge adds one mark.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="150" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="150" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="150" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="150" alt="Go to proof plate 4"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 4 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. With one shared red and one shared blue mark, two different red additions cancel red parity. Two degree-eight fields meet in degree four.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. Retention signs bound support size at exponent m by m plus one. The old boundary survives when a further pair is added.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. Deleting a mark breaks a commutator path. Correcting support 12 can change only 12, 123, 124 and 1234.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. Fixing all proper towers at four marks excludes three diagonal directions and one contraction direction between sixteen and thirty-two torsion.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+</details>
 
 ## Why simultaneous information matters
 
@@ -44,6 +79,10 @@ makes no assertion about specialization to number fields.
 With Nix flakes enabled, run `make check` to rebuild in a temporary
 directory, check the log and compare the PDF byte for byte. Use
 `make update` to regenerate it. The proofs require no computation.
+
+Use `make visual-update` to regenerate the guide and its page images.
+Run `make visual-check` to rebuild in isolation and compare the PDF and
+complete set of PNGs byte for byte.
 
 ## AI assistance
 

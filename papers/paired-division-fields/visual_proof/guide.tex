@@ -1,0 +1,230 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Far Do the Towers Overlap?},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Intersections of Division Towers for Hyperelliptic Jacobians with Paired Branch Points}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/paired-division-fields}{\mono{github.com/tavisrudd/paired-division-fields}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\supports}[1]{%
+\foreach \i/\s in {1/12,2/13,3/14,4/23,5/24,6/34}
+ \coordinate (\s) at ({2*\i-1},.7);
+\foreach \i/\s in {1/123,2/124,3/134,4/234}
+ \coordinate (\s) at ({3*\i-1.5},2.8);
+\coordinate (1234) at (6,5);
+\foreach \i/\j in {12/123,12/124,13/123,13/134,14/124,14/134,23/123,23/234,24/124,24/234,34/134,34/234,123/1234,124/1234,134/1234,234/1234}
+ \draw[secondary!55] (\i)--(\j);
+#1
+\foreach \s in {12,13,14,23,24,34,123,124,134,234,1234}
+ \node[fill=white,text=blue,inner sep=4pt] at (\s) {\large$\s$};}
+\mono{VISUAL GUIDE / PAIRED BRANCH POINTS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How far do the\\towers overlap?\par}
+\vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}{\sizeat{13}{16}Intersections of Division Towers for Hyperelliptic\\Jacobians with Paired Branch Points\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1.1cm,y=1.35cm]
+\supports{}
+\draw[highlight] (1234) ellipse (.76 and .33);
+\end{tikzpicture}\par\vspace{12pt}
+\captionline{\argumentlabel{exact example} Keep at least two of four pairs of branch points. A line adds one pair. Each set gives a tower of division fields. How much of the circled tower can the other ten recover together?}
+\end{minipage}\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in four plates}
+
+\plate{1}{THE COMMON FIELD}{Two fields of degree eight. Are they the same?}
+{Work over $K=\mathbf C(a_1,\ldots,a_n)$ with independent scales. Mark $i$ gives two branch points $a_i,\lambda_i a_i$ with fixed $\lambda_i\in\mathbf C\setminus\{0,1,-1\}$.}
+\begin{panel}
+\sub{Compare two towers}{from the paper}
+Retain a set $R$ of at least two marks. Take the double cover of the line branched at their points. For its Jacobian $J_R$, write $L_R[m]=K(J_R[2^m])$ and $L_R=\bigcup_{m\ge2}L_R[m]$.
+\begin{fig}
+\foreach \x/\r in {2/123,10/124}{
+\node[blue] at (\x,5) {$L_{\r}$};
+\draw[solidline] (\x,4.55)--(\x,1.65);
+\foreach \y/\l in {4/4,3/3,2/2}{
+\fill[blue] (\x,\y) circle(2.5pt) node[above right=2pt] {$[\l]$};}}
+\draw[highlight] (2,2)--(6,.7)--(10,2);
+\node[red,fill=white] at (6,.7) {$L_{123}\cap L_{124}$};
+\node[align=center] at (6,3.35) {independent actions\\above four-torsion};
+\end{fig}
+\captionline{\argumentlabel{illustration} The links show containment. The numbers in brackets are exponents. Relative degrees are suppressed.}
+\vspace{10pt}
+Section 2 isolates the two kernels of reduction modulo four for any distinct supports. A common element must be fixed by both. Comparing each tower with one other gives, for any family of at least two distinct supports,
+\[
+ \bigcap_R L_R=\bigcap_R L_R[2].
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Count colours modulo two}{exact example}
+Colour by ratio up to inversion. Give marks $1,3,4$ the same red ratio and $2$ a blue one. Compare the two triples with their shared pair $D=12$. Use the radical rule of Sections 1 and 3.
+\begin{fig}
+\foreach \x/\s in {2/1,3.4/2,4.8/3,6.2/4}\node at (\x,5) {$\s$};
+\node at (8.3,5) {red, blue}; \node at (10.6,5) {radicand};
+\foreach \y/\s/\p/\b in {3.9/123/{0,1}/{b_B},2.6/124/{0,1}/{b_B},.9/12/{1,1}/{b_R b_B}}{
+\node at (.55,\y) {$\s$};
+\fill[red] (2,\y) circle(4pt);
+\draw[solidline] (3.4,\y) circle(4pt);
+\node at (8.3,\y) {$(\p)$};\node at (10.6,\y) {$\b$};}
+\fill[red] (4.8,3.9) circle(4pt) (6.2,2.6) circle(4pt);
+\draw[secondary!40] (.25,1.8)--(11.75,1.8);
+\end{fig}
+\captionline{The two solid dots cancel in each triple. The open dot survives. For the shared pair both colours survive.}
+\vspace{10pt}
+Here $b_R=(a_1-a_2)(\lambda_1a_1-a_2)$ and $b_B$ exchanges the indices. The six collision forms on $D$ give a common base $B_D$ of degree four by the colour rule. Adjoin the square root in the last column to that base. Distinct nonzero parity vectors give distinct quadratic extensions, so
+\[
+ (L_{123}\cap L_{124})\cap L_{12}=B_D.
+\]
+\end{panel}
+\takeaway{The common field and the four-division field on the shared marks each have degree eight. They meet in degree four.}
+
+\plate{2}{FIX THE TORSION ORDER}{How many marks must we keep?}
+{Fix $m\ge2$. To recover all $2^m$-division fields by compositum, test whether an action trivial on small sets is trivial everywhere.}
+\begin{panel}
+\sub{Every variable costs a factor of two}{local argument}
+Write $X_i=1$ to keep mark $i$ and $0$ to erase it. Section 5 expresses the compact identity tests as integer polynomials in the signs $1-2X_i$. Fix the anchor pair and the tested row and column marks.
+\begin{fig}
+\node at (6,4.65) {$ (1-2X_i)(1-2X_j)=1-2X_i-2X_j+{\color{red}4X_iX_j}$};
+\foreach \x/\s in {1.9/{fixed marks},6/{degree at most},10/{total at most}}
+\node at (\x,3.5) {\s};
+\foreach \y/\a/\b in {2.4/{\le2}/{m-1},1.1/3/{m-2}}{
+\node[blue] at (1.9,\y) {\large$\a$};
+\node at (6,\y) {\large$\b$};
+\node[red] at (10,\y) {\large$m+1$};}
+\draw[secondary!45] (.5,3)--(11.5,3);
+\end{fig}
+\captionline{A degree-$d$ term carries $2^d$. With three distinct fixed marks all entries used are off the diagonal, supplying one further factor of two.}
+\vspace{10pt}
+Reduce modulo $2^m$ and use $X_i^2=X_i$. Recover each coefficient by taking differences on subsets of its variables, with the rest zero. The table counts every mark needed for those evaluations. If the tests vanish on supports of size at most $m+1$, every coefficient vanishes.
+\end{panel}\hfill
+\begin{panel}
+\sub{A boundary comes back}{local argument}
+Before capping the double cover of a disc, let $u_i=e_{i+}-e_{i-}$ in the lattice of vectors with coordinate sum zero. Capping kills $b_T=\sum_{i\in T}u_i$. Enlarge $T=123$ by one mark and repeat.
+\begin{fig}
+\foreach \x/\i in {3/1,5/2,7/3,9/4}\node at (\x,4.85) {$u_{\i}$};
+\foreach \y/\t in {3.7/{b_{123}},2.3/{b_{1234}},.9/{b_{1234}-b_{123}}}{
+\node at (1,\y) {$\t$};}
+\foreach \x in {3,5,7}{\foreach \y in {3.7,2.3}\fill[blue] (\x-.38,\y-.24) rectangle ++(.76,.48);}
+\foreach \y in {2.3,.9}\draw[highlight] (8.62,\y-.24) rectangle ++(.76,.48);
+\draw[secondary] (2.2,1.6)--(9.8,1.6);
+\node[red] at (10.8,.9) {$u_4$};
+\end{fig}
+\captionline{Each mark contributes one block. On the larger compact curve the old boundary equals $-u_4$. Only the longer row is killed.}
+\vspace{10pt}
+For $|T|=m$ and $a\in T$, Section 5 constructs a word trivial if any mark of $T$ is missing. Its first possible increment, divided by $2^{m-1}$ modulo two, is
+$u_a\odot b_T$, where $x\odot y=x\otimes y+y\otimes x$.
+This vanishes on $T$ and survives on every strict enlargement, since the two vectors become independent.
+\end{panel}
+\takeaway{Sets of at most $m+1$ marks suffice at exponent $m$. Whenever $m+1$ marks are available, $m$ do not suffice.}
+
+\plate{3}{FIX THE NUMBER OF MARKS}{Correct the small sets first}
+{For $n\ge3$, let $G$ be the joint Galois image on the two-adic Tate modules. At what depth can we choose their actions independently?}
+\begin{panel}
+\sub{Break a path}{local argument}
+A loop around a collision acts by a squared transvection. Orient each ratio class consistently. Alternate point signs to give each edge its own collision loop, even for equal ratios. Take the nested commutator $[[g_1,g_2],g_3]$.
+\begin{fig}
+\foreach \y in {4,1.35}{
+\foreach \x/\i in {1.5/{1+},4.5/{2-},7.5/{3+},10.5/{4-}}
+\node[above=5pt] at (\x,\y) {$\i$};
+\draw[solidline] (7.5,\y)--(10.5,\y) node[midway,below=4pt] {$g_3$};
+\foreach \x in {1.5,7.5,10.5}\fill[blue] (\x,\y) circle(3pt);}
+\draw[solidline] (1.5,4)--(4.5,4) node[midway,below=4pt] {$g_1$}--(7.5,4) node[midway,below=4pt] {$g_2$};
+\fill[blue] (4.5,4) circle(3pt);
+\draw[highlight] (4.33,1.18)--(4.67,1.52) (4.33,1.52)--(4.67,1.18);
+\node[red] at (4.5,.6) {$[[1,1],g_3]=1$};
+\end{fig}
+\captionline{Erase mark $2$ and both incident loops disappear. Erase an end mark and a single identity entry still kills the nested commutator.}
+\vspace{10pt}
+At depth $j$ an action is $1+2^jX$. Its layer is $X$ modulo two. Bracketing adds depths as a lower bound. Here consecutive edge vectors pair to one modulo two and the others to zero. Section 5 obtains the mixed tensor of the two end edges at depth three.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which actions can change?}{from the paper}
+Section 6 combines such words before capping. For support $S$ it realizes every symplectic layer on $S$ at depth $\max(4,|S|+1)$, keeping that depth on every superset and acting trivially elsewhere.
+\begin{fig}
+\supports{\draw[highlight,line width=2pt] (123)--(12)--(124)--(1234)--(123);}
+\foreach \s in {12,123,124,1234}\draw[highlight] (\s) ellipse (.77 and .36);
+\end{fig}
+\captionline{Correct $12$. Only the circled supports contain it. The other five bottom entries and the two uncircled triples stay fixed.}
+\vspace{10pt}
+Squaring raises the depth by one while preserving the layer at these depths. Start at $n+1$, large enough for every support. Prescribe each layer in increasing order of support size. Repeat one digit deeper. Closedness of $G$ puts the limit in $G$.
+\end{panel}
+\takeaway{The joint image contains the product of all kernels of reduction modulo $2^{n+1}$. Can we start one digit earlier?}
+
+\plate{4}{THE LAST RELATIVE CHARACTERS}{What the other ten towers detect}
+{Put $N=\{1,\ldots,n\}$ and let $E$ be the compositum of all proper towers. Compare depth $n$ on $N$ alone with depth $n$ while fixing $E$.}
+\begin{panel}
+\sub{Read the diagonal}{from the paper}
+On the full curve, the binary homology $V$ has dimension $2n-2$. The pair vectors span a Lagrangian $U$ of dimension $n-1$. Choose a basis starting with $U$. On its own the full tower allows every symmetric tensor at depth $n$.
+\begin{fig}
+\foreach \o/\txt in {1/{alone},7/{fixing $E$}}{
+\foreach \i in {0,...,5}\foreach \j in {0,...,5}
+\fill[blue!12] (\o+.64*\i,1+.64*\j) rectangle ++(.59,.59);
+\foreach \i in {0,...,5}\fill[blue] (\o+.64*\i,4.2-.64*\i) rectangle ++(.59,.59);
+\node at (\o+1.89,.5) {\txt};}
+\foreach \i in {3,...,5}
+\fill[white] (7+.64*\i,4.2-.64*\i) rectangle ++(.59,.59) node[midway,red] {$0$};
+\end{fig}
+\captionline{Four marks give six coordinates. The diagonal $d$ must lie in $U$ when $E$ is fixed. The diagram shows just this test.}
+\vspace{9pt}
+Sections 7 and 8 prove necessity and attainment. At $n=4$ alone one further test survives. Subtract $d\otimes d$ from the tensor and contract the alternating remainder by $x\odot y\mapsto\langle x,y\rangle$. The result must vanish.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the missing directions}{local argument}
+The contraction takes value one on a symplectic pair. Thus at four marks its condition removes a direction even on tensors with zero diagonal. The other $n-1$ conditions come from the diagonal itself.
+\begin{fig}
+\foreach \x/\s in {1.7/{d_4},4.45/{d_5},7.2/{d_6},10/{\kappa}}
+{\node at (\x,4.7) {$\s$};
+\draw[secondary] (\x,3.8)--(\x-.65,2.65) (\x,3.8)--(\x+.65,2.65);
+\node[blue] at (\x-.65,2.3) {$0$};\node[red] at (\x+.65,2.3) {$1$};}
+\node at (6,.9) {\large$2\quad\times\quad 2\quad\times\quad 2\quad\times\quad 2\quad=\quad16$};
+\end{fig}
+\captionline{Four independent binary conditions give index sixteen at the step from $16$-torsion to $32$-torsion. Here $\kappa$ tests the remainder.}
+\vspace{9pt}
+The subgroup fixing $E$ fixes exactly $L_N\cap E$ in $L_N$. By plate 3 it contains the full kernel at depth $n+1$. Galois correspondence therefore gives
+\[
+ [L_N\cap E:L_N[n]\cap E]=2^{n-1+\mathbf1_{n=4}}.
+\]
+This extension is elementary abelian. Earlier layers require separate calculations.
+\end{panel}
+\takeaway{The least determining exponent is $n+1$. At four marks, the ten proper towers together detect four last bits.}
+\end{document}

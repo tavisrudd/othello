@@ -1,0 +1,16 @@
+#+title: paired-division-fields · visual guide
+#+date: 2026-12-14
+
+Tavis approved the visual guide round on C1636. Keep the audience, calibration, proof and release decisions of [[file:../C1629/brief.org][C1629]]. Authority at e9d1d9123, main.pdf, main.tex last changed eec922557. December preprint. GitHub URL matches local origin and returned HTTP 200. Arithmetic geometers and braid theorists want to decide when knowing all proper division fields stops giving new information. Four marks distinguish the pairwise and simultaneous questions. The decisive move is to keep the boundary vector until after enlarging a support. We can give the least exponent and last relative degree. Earlier layers remain unspecified.
+
+Plate plan
+1. Cover all eleven supports. Compare any two via isolated factors, then vary one colour parity to distinguish two degree-eight fields. What if one combines observations? thm:fields, prop:pair and Two ratios.
+2. Read powers of two from retention signs and bound how many pairs a test needs. Extend a boundary by one pair and see sharpness. How do we correct every support? sec:fan, sec:paths, lem:cut and thm:cutoff.
+3. Delete one endpoint from a bracket. Correct the support lattice upwards using the full-layer result (import eq:deep). Why does one step earlier fail? sec:paths and prop:deep.
+4. Read missing diagonal directions and the exceptional contraction from the precise layer imported from eq:obstruction and thm:last. Count the relative bits by Galois correspondence and return to four pairs. thm:joint.
+
+Presentation review 2026-12-14. Carry forward the linked checklist for all unaffected manuscript items including cold review, scope, approval and calibration.
+- [X] Proof route, title, claims and examples checked against the passages above. No new mathematical or computational results.
+- [X] Four plates plus cover. Inspected all final page renders in colour and grayscale at 1100 px, including alignment, type, contrast, labels, equations, page order, byline, footer fit and links. Distinct markers and direct labels survive grayscale.
+- [X] make visual-update visual-check check, visual_accordion.py and check_labels.py. Five A4 pages, eight panel labels, metadata and five repository annotations verified with PyMuPDF. Protected README tail unchanged.
+- [ ] Independent reader, responsive browser checks, export, mirror and tag disposition with C1636 coordinator.
