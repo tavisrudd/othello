@@ -28,6 +28,17 @@ b" is two to this power. The encoding question is the motivation and first corol
 The scored d-dimensional statement leads. The binary plane case R sqrt(k+1) is an example,
 since it is too close to known results to lead.
 
+* Sharper lead now available
+:PROPERTIES:
+:ID: org:01a27b72-0899-7205-b764-7a9c63beb232
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+[[file:enumeration.org][enumeration.org]] proves, for the plane with binary data, an exact count for one edit
+(formula by Astra), rationality of the generating function for every fixed k, and an exact
+storage constant: c_k R + o(R) bits with c_0 = 2 and c_1 = 3.01105.... Proposed lead: this exact
+theory for fixed k, together with the uniform scored order for growing k. It is unread and its
+prior work is unsearched, so it does not yet change the approved-scope question.
+
 * Why the results belong together
 :PROPERTIES:
 :ID: org:01a27b4f-248e-7287-b40a-aa1228a79d27
@@ -144,6 +155,10 @@ Finite controls cover small cases only and never the asymptotic orders. There is
 development. A paper that cites the controls must follow the reproducibility rules.
 
 * Audit status
+:PROPERTIES:
+:ID: org:01a27b72-0899-7205-b764-7a9badbfcfd4
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
 Done in [[file:audit.org][audit.org]], with calibration against five papers. The joint count was not located. Still
 owed before any novelty sentence: MathSciNet, which needs an institutional login, the paper on
 counting ordered graphs that avoid subgraphs, Cibulka on halving constants, and citing sets that
@@ -156,6 +171,6 @@ were screened by keyword only.
 :END:
 1. Split into two notes as recommended, or keep one paper with the common question in front?
 2. Discrete mathematics readers first, with the count as main theorem?
-3. Is a short note with one clean theorem enough, or should it wait for a sharper result? The natural
-   target is the leading constant of the binary plane count for fixed k.
+3. Lead with the exact fixed-k enumeration beside the uniform scored order, if both the proof read
+   and the literature check of enumeration.org succeed?
 4. Approval to draft Note 1. The new recursion has passed its proof read.

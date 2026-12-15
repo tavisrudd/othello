@@ -1,0 +1,148 @@
+#+title: C1663: exact enumeration for a fixed number of edits
+#+date: 2026-12-15
+
+* Status
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a0e2a2e7320
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+The one-edit formula was found by Astra. The proof, the rationality theorem and the
+constants below were written here. Not independently read. Prior work not searched. No
+priority claim.
+
+* Setting
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a0d6e7cddf9
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+Let T_k(m,n) count the subsets of an m by n grid in which each member has at most k strict
+predecessors in the subset, in the componentwise order. The origin is included, and the
+empty set counts. Put
+
+: G_k(x,y) = sum over m,n ≥ 0 of T_k(m,n) x^m y^n,   s = 1 - x - y,   p = xy.
+
+The storage problem omits the origin. Let T°_k be that count. Sets containing the origin
+correspond to origin-free sets with bound k - 1, so T°_k = T_k - T°_(k-1) for k ≥ 1, and
+T°_0(m,n) = C(m+n,m) - 1. The leading growth is unchanged.
+
+* One edit: closed form
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a0cf48ad56b
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+*Theorem 1.* G_1 = s / (s^2 - p(x+y)), and
+
+: T_1(m,n) = sum over j ≥ 0 of C(m+n-j, 2j) C(m+n-2j, m-j).
+
+On the R by R grid without the origin the number of one-edit classes is
+
+: 1 + sum over 1 ≤ j ≤ 2R/3 of C(2R-j, 2j) C(2R-2j, R-j).
+
+Proof. With at most one predecessor each, no member has a predecessor that itself has one. So the
+comparability graph consists of stars: a lower centre below an antichain of p ≥ 0 members. Cells in
+different components are incomparable, so one lies strictly northwest of the other. If a
+centre were on one side of a cell of another component and its upper member on the other side,
+the order would be violated. Thus the components form a sequence from northwest to southeast, using
+disjoint sets of rows and of columns.
+
+Mark occupied columns by u and occupied rows by v. A single cell has weight uv. For p ≥ 1 the upper
+antichain has weight (uv)^p. The centre is in the first upper column or in a new earlier one, and in the
+last upper row or a new lower one. This gives (uv)^p (1+u)(1+v), minus uv when p = 1, where the
+centre would coincide with the upper cell. One component therefore has the series
+
+: W = uv (1+u)(1+v) / (1 - uv),
+
+and sets with no empty row or column have the series 1/(1 - W). Empty rows and columns may be inserted
+freely, which replaces u by x/(1-x) and v by y/(1-y) and multiplies by 1/((1-x)(1-y)). With
+q = (1-x)(1-y) = s + p this gives
+
+: G_1 = (q - p) / (q^2 - pq - p) = s / (s^2 - p(1-s)) = s / (s^2 - p(x+y)).
+
+Expand in j: the sum of p^j (x+y)^j / s^(2j+1). The coefficient of x^(m-j) y^(n-j) in
+(x+y)^j (1-x-y)^(-2j-1) is C(m+n-j, 2j) C(m+n-2j, m-j). The j = 0 term is C(m+n,m), and removing the origin
+subtracts C(2R,R) - 1. ∎
+
+*Corollary 2.* Let ρ be the root in (0,1/2) of (1-ρ)^2 (1-2ρ) = ρ^2. The optimal storage for
+one edit is
+
+: -2R log2 ρ - (1/2) log2 R + O(1) = 3.01105...R - (1/2) log2 R + O(1) bits.
+
+Proof. C(2R-2j,R-j) is 4^(R-j) (π(R-j))^(-1/2) (1 + O(1/R)) uniformly for j ≤ 2R/3. The sum of
+C(n-j,2j) 4^(-j) is the coefficient of x^n in (1-x)/((1-x)^2 - x^3/4). With x = 2ρ its denominator is
+1 - 4ρ + 4ρ^2 - 2ρ^3, which is (1-ρ)^2(1-2ρ) - ρ^2. This cubic has one real root, at ρ = 0.35220..., and it is the
+unique pole of least modulus. So the sum has exact exponential order without a power of
+n, and the factor R^(-1/2) comes from the central binomial. Removing the origin does not change
+this. ∎
+
+* Every fixed number of edits
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a0b2c46c923
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+*Theorem 3.* For every fixed k the series G_k is a rational function of x and y, and it can be
+computed.
+
+Proof. As above it suffices to treat sets with no empty row or column, with u marking columns and v
+rows. Build the set column by column from the left. A cell added later at height h has as placed
+predecessors exactly the placed cells at height at most h. So once k + 1 cells are placed, later cells must lie
+strictly below the (k+1)-th lowest one. Remember only the heights, in order and with multiplicity,
+of the lowest min(k+1, number placed) cells, and for each gap that can still be used whether a new row
+will later be inserted there. There are finitely many such states. A new column is filled from the
+bottom. It has at least one cell and at most k + 1, since each has all lower ones in the column as
+predecessors. Each cell uses a remembered row or a new row in a marked gap, and each remaining
+part of the gap is marked or not. A step that leaves a marked gap above the usable height is
+forbidden. Hence there are finitely many steps from each state, with weights u v^j. Each set
+arises once, and the process ends when no gap is marked. The transfer matrix gives a
+rational series. ∎
+
+The same argument works with scores 0..S for fixed k and S: remember the k + 1 lowest cells of
+score at least t for each t. It does not extend to three dimensions, where the state is not finite.
+
+*Theorem 4.* For every k the limit c_k of log2 T_k(R,R) / R exists, and c_k = -2 log2 t_k, where t_k is the
+least positive pole of G_k(t,t). In particular 2^(c_k) is algebraic.
+
+Proof. Placing one set northwest of another gives T_k(m+m', n+n') ≥ T_k(m,n) T_k(m',n'). With the linear upper
+bound and Fekete's lemma, c_k exists and T_k(R,R) ≤ 2^(c_k R). By symmetry T_k(m,n)^2 = T_k(m,n) T_k(n,m) ≤
+T_k(m+n,m+n), so T_k(m,n) ≤ 2^(c_k (m+n)/2). The coefficient of t^N in G_k(t,t) is the sum over m + n = N.
+It is at most (N+1) 2^(c_k N/2), and for N = 2R it is at least T_k(R,R). So G_k(t,t) has radius of convergence 2^(-c_k/2).
+Its coefficients are positive and it is rational, so that radius is a pole. ∎
+
+So the exact space is c_k R + o(R) bits on the R by R grid, with or without the origin.
+
+* Computed cases
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a0a1da60c09
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+| k | Denominator of G_k                                   | t_k       | c_k     | c_k / sqrt(k+1) |
+|---+------------------------------------------------------+-----------+---------+-----------------|
+| 0 | s                                                    | 1/2       | 2       | 2               |
+| 1 | s^2 + ps - p                                         | 0.3522011 | 3.01106 | 2.129           |
+| 2 | s^4 + ps^3 - ps^2 - ps - p^2                         | 0.2675810 | 3.80390 | 2.196           |
+| 3 | total degree 10 in x and y, printed by the script    | 0.2117327 | 4.47937 | 2.240           |
+
+The first two rows are proved. For k = 2 the numerator is s (s^2 + ps - 2p). Rows k = 2 and 3 come from an
+overdetermined fit to exact counts. Theorem 3 says a rational form exists, but no degree bound
+has been worked out, so these two rows are computed and not proved. Running the transfer of
+Theorem 3 symbolically would prove them.
+
+* Control
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a09ee8a8c21
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+: nix shell nixpkgs#python3 --command python3 notes/C1663/check_enumeration.py
+: nix shell --impure --expr 'with import <nixpkgs> {}; python3.withPackages (p: [p.sympy])' --command python3 notes/C1663/generating_functions.py
+
+The counts come from a row transfer on capped prefix counts, checked against exhaustive search for
+m, n ≤ 4 and k ≤ 3. The closed form agrees for all m, n ≤ 18. Python is used for exact series and
+linear algebra on small tables. No Ergodis route was tried.
+
+* Open
+:PROPERTIES:
+:ID: org:01a27b72-088c-74af-8b12-8a088f5fe8e4
+:ADDED: [2026-12-15 Tue 13:43]
+:END:
+- Prove the k = 2 and 3 denominators by the symbolic transfer.
+- The limit of c_k / sqrt(k+1). Theorem 5 of C1647 shows it is bounded above and below by positive constants.
+- The form of the exact generating function in s and p for all k.
