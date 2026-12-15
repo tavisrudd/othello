@@ -14,6 +14,9 @@ characteristic zero. The bound on arithmetic first cohomology
 below concerns the relative lattice or its rationalization, not
 the full Selmer group of an individual fibre.
 
+The tests below are supplied by [[file:rank/report.org][the three certified rows]].
+The proof here uses those numerical results as inputs.
+
 Assume the supplied direct parabolic Frobenius polynomial at
 7 after twist three has simple roots 1 and -1 and no other
 roots of unity. I take the polynomial test as a separate

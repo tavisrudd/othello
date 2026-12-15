@@ -104,7 +104,7 @@ make the displayed tensor primitive. Thus the valuation
 of the norm is at most that of \(\Delta\), with equality
 exactly when the residual fixed space is one-dimensional.
 
-At any odd coefficient the residual fixed dimension is
+At any coefficient in the stated range the residual fixed dimension is
 **odd**. On the generalized 1-space modulo \(\ell\) the
 form is nondegenerate by orthogonality of distinct
 nonreciprocal primary parts. Its dimension is odd because
@@ -170,7 +170,7 @@ over the branch by the elliptic good models.
 In either coordinate \(729/5\) is an extra good point.
 At its preimage the other coordinate is 5, where the
 quadratic twist acquires good reduction on the cover.
-The minimal smooth elliptic open includes both branch
+The maximal smooth elliptic open includes both branch
 points and omits the preimages of the two cusps and
 \(-27\). Indeed the remaining bad fibres are unramified
 pullbacks, and the isogeny is prime to \(\ell\). Extension

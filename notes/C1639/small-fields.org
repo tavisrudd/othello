@@ -1,0 +1,146 @@
+#+title: C1639 · Uniform rigidity for fields of degree below one third of the coefficient
+#+date: 2026-12-15
+
+* Assertion
+:PROPERTIES:
+:ID: org:01a27a4e-5546-7653-ad9e-1d56c63fd7c5
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+For all sufficiently large primes \(\ell\), **simultaneously
+for every number field** \(L\) with
+\[
+                     [L:\mathbf Q]<(\ell-1)/3
+\]
+and all \(a\ge1\), the two divided classes are a basis of
+arithmetic \(H^1(U_L,\mathcal T/\ell^a)\) for the maximal
+smooth elliptic open of the reciprocal family. On the direct
+four-punctured open one divided class is a basis. The
+threshold is independent of L and a. One may use the
+undivided classes after enlarging it by the finite set of
+prime divisors of the content. There is no discriminant or
+ramification hypothesis on L. This is a statement about
+arithmetic cohomology of a fixed open. It gives neither
+a uniform Faltings exceptional set nor a Selmer upper
+bound on individual fibres.
+
+* Why a small orbit has uniformly bounded image
+:PROPERTIES:
+:ID: org:01a27a4e-5546-7653-ad9e-1d55e64d6fec
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+Use the direct parabolic space of [[file:norm.org][the norm proof]] reduced
+modulo \(\ell\), with twist three. Let v be any vector with
+orbit size \(d<(\ell-1)/3\). Its orbit spans a representation
+W of dimension at most ten whose finite image embeds in the
+permutation group of that orbit. The order is prime to \(\ell\).
+We first show that it is bounded by an absolute constant
+depending only on the family.
+
+The system is a subquotient of degree-six cohomology of one
+smooth projective variety, with twist three. In fact let
+\(X=R_U^5\) over the direct open, and fix a smooth projective
+compactification Y by resolution over the rationals. The map
+\(H_c^6(X)\to H^6(X)\) factors through \(H^6(Y)\).
+On X take the projected summand using inversion on each factor
+and signed permutations, all integral here. Properness of
+the relative elliptic product, Künneth and the Leray sequences
+with ordinary and compact supports identify the projected
+map with the compact-to-ordinary map in degree one on the
+base. This works over the residue field too, by the integral
+pairing calculation. One needs no extension of the projectors
+to Y. A summand of the image of a map factoring through
+\(H^6(Y)\) is a subquotient of the latter.
+
+At \(\ell\) large Y has smooth proper reduction. Use the
+tame inertia weights in [[https://arxiv.org/pdf/1303.3646#page=6][Zywina, Theorem 4.1 (Caruso)]],
+for the dual of untwisted degree-six mod-\(\ell\) cohomology,
+\(6<\ell-1\). For the dual of W, every eigencharacter of
+tame inertia is a power of a fundamental character of
+some level f with exponent
+\[
+             E=\sum_{i=0}^{f-1}(e_i-3)\ell^i,\qquad
+                       0\le e_i\le6 .
+\]
+Indeed the inverse third Tate twist subtracts three from
+each digit. The cyclotomic character is the product of
+the f conjugate fundamental characters. A nontrivial
+character has order at least
+\((\ell^f-1)/|E|\ge(\ell-1)/3\).
+Wild inertia is trivial by the order bound. A generator
+of the cyclic tame image permutes the d orbit vectors.
+Its eigenvalues on W occur in that permutation module,
+so each has order at most d, even if the permutation
+itself has larger order. Thus inertia acts trivially at
+\(\ell\).
+
+Outside \(2,3,5,\ell\) use [[file:upper.org][good tame base change]].
+At 2, 3 and 5 choose open inertia subgroups independent
+of \(\ell\) acting unipotently on rational degree-six
+cohomology of Y, using [[https://www2.rikkyo.ac.jp/web/geisser/dejong.pdf#page=10][the uniform local monodromy consequence of alterations]].
+This follows by taking a semistable alteration over a
+finite local extension and using pullback and trace
+on the generic fibre. The rational parabolic space is a
+subquotient by the same factorization. Unipotence passes
+to its stable integral lattice modulo \(\ell\) by the
+characteristic polynomial, then to W. The finite image
+on W has order prime to \(\ell\), so the specified inertia
+subgroups act trivially. Choose one fixed finite Galois
+field K over the rationals whose inertia groups lie in
+these subgroups, by taking an open normal subgroup of the
+absolute Galois group meeting each of the three inertia
+groups inside the prescribed neighborhood. Then the field
+of W composed with K is everywhere unramified at finite
+primes over K.
+
+Apply [[https://perso.univ-rennes1.fr/serge.cantat/Documents/breuillard-jordan-2023.pdf#page=5][Jordan's theorem in coprime characteristic, Theorem 2.3]]
+to the image over K. It has an abelian normal subgroup of
+bounded index. Its fixed field in the compositum is an
+extension of K unramified at finite places of bounded
+degree. Only finitely many such fields exist by the
+discriminant formula and Hermite–Minkowski. Over each,
+the remaining abelian extension is bounded by the narrow
+class number. This proves the uniform order bound. No
+choice of normal closure of L of bounded degree independent
+of \(\ell\) was assumed.
+
+* Conclude with the same three primes
+:PROPERTIES:
+:ID: org:01a27a4e-5546-7653-ad9e-1d549d7f6a8f
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+Let B bound these orders. For all sufficiently large
+\(\ell\), at each \(p=7,17,23\) the only eigenvalues
+of order at most B on the residual parabolic space are
+simple 1 and −1. Indeed exclude divisors of the nonzero
+resultants of the normalized octics in [[file:rank/report.org][the certificate]]
+with \(X^j-1\), \(1\le j\le B\), clearing denominators,
+and the two derivative exceptions for each test. Enlarge
+W by the known fixed line, which leaves the image order
+unchanged. At seven the enlarged space has dimension at
+most two. If there is a second direction, it gives a
+nonisotropic quadratic line. To see this, the known line
+has unit norm for large coefficients, the other eigenvalue
+at seven is a simple −1 and its eigenline is nondegenerate
+by orthogonality. This complement is stable under Galois.
+It is unramified at \(\ell\) by the argument above. At
+five the minus eigenline of the single length-five block
+is isotropic, so the quadratic line cannot ramify there.
+The block calculation persists modulo all large primes
+by the integral braid formula in [[file:upper.org][the collision proof]]:
+on the inner summand it is minus the restriction to
+\((T-1)W_{\rm fibre}\), with one block by the triangular
+pivots, and both Kummer and comparison arguments are at
+finite level. The putative character therefore has
+conductor dividing 24 and takes value −1 at all three
+test primes, impossible by their product modulo 24.
+
+Finally the two cusp boundary characters have orbit size
+at least \((\ell-1)/3\) for large coefficients. For the
+one with the quadratic factor use independence of the
+character of 5 from the cyclotomic extension at \(\ell\).
+Thus all fixed classes over L are parabolic already at
+level one. Apply the one-layer induction and the two deck
+descents of [[file:norm.org][the norm proof]]. This proves the assertion.

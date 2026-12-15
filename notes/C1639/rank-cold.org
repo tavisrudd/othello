@@ -1,0 +1,153 @@
+#+title: C1639 · Cold referee report on the symmetric fifth Frobenius certificates
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56dfa7f7b631
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The report computes the degree-ten parabolic Frobenius polynomials
+of the direct elliptic family at 7, 17 and 23. Its main argument
+determines the determinant independently of any cycle by exploiting
+the rational 3-isogeny. This saves the fifth point count at the two
+larger primes. At each prime exactly the two simple roots +1 and −1
+remain cyclotomic after normalization. The unnormalized derivatives
+at p³ have common prime support above 5 equal to {19}, with valuation
+one. I read rank/report.org, the attached scripts and certificate,
+the relevant C1416 counting routines, division.org, and the cited
+direct-family definitions and comparison in sym5-fano-family and
+sym5-griffiths-exceptional. I checked the six manifest hashes against
+the repository files. I did not rerun the point counter.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56de8915473d
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+One such prime bounds the rational invariant dimension by one.
+The other two primes matter for integral questions and for changing
+the counting prime when it equals the coefficient prime. The existing
+nonzero direct class supplies the matching lower bound once one
+passes from ordinary to parabolic cohomology as detailed below.
+This is a result about a fixed line in the family. It supplies no
+upper bound of one for the Selmer group of an individual fibre.
+Nor does a simple rational root settle divisibility of the original
+cycle. The report handles these distinctions responsibly.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56dded2bc440
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The model matches the counting kernel. Its discriminant is a unit
+times (t−5)^6 t (t+27)^2 away from 2 and 3. Minimal scaling at
+infinity gives discriminant order three. Outside 2, 3 and 5 the four
+sections stay disjoint, with types I₁, II, I₀* and I₃ in the order
+0, −27, 5, infinity. In the two nodal cubics the double roots are
+135 and 3, giving tangent squareclasses 405 and 9. The fifth power
+preserves the cusp signs. The type II exponents ±1, ±3, ±5 modulo
+six exclude invariants, as does −I at 5. The tame conductor sum is
+5+6+6+5=22. Subtracting 12 gives 10. Parabolic duality gives the
+stated orthogonal normalization.
+
+The local 3-torsion calculation works even if a residual Frobenius
+is nonsemisimple. The two characters determine its characteristic
+polynomial and those of its symmetric powers. The quadratic cover
+has two branch points and genus zero. Only the two omitted unramified
+points contribute to its compactly supported determinant. The
+numerator in the displayed congruence has top coefficient p^6,
+which is 1 modulo 3. The boundary denominator contributes (5/p).
+Thus the sign follows without assuming existence of a Tate class.
+The minus sign in the trace formula and the zero middle coefficient
+are correct. In fifth.gp the holdout at seven precedes overwriting
+the reflected coefficients. The field loop weights each orbit by its
+actual length and excludes three prime-field points. The exponent
+5040 covers all orders with totient at most eight. The GP gcd uses
+an exact remainder. The Python checks test Newton identities and
+factor support, with the dependence on GP for the general point
+counts and gcd clearly stated.
+
+The direct class construction in division.org is consistent with
+the cited sources. The edge maps extend over all of the marking
+cover, even though the explicit formulas are compared on a smaller
+open. Simultaneous inversion puts the unprojected difference in
+the first Leray filtration, so agreement on the degree-five sheaf
+suffices. Vanishing of geometric residual invariants makes restriction
+injective at every finite level and justifies arithmetic division by
+the geometric content. The resulting rational geometric class is
+nonzero and fixed. This check concerns the direct class only.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56dc7efbce37
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The determinant proof is the strongest expository feature. Keeping
+it separate from reconstruction makes the absence of circularity
+easy to verify. The report could give the following two comparisons
+in the same detail if used as a stand-alone rank argument.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56db0e4949af
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+1. For a stand-alone proof of good comparison, spell out the input
+   to tame base change. Over the strict local base at p distinct
+   from the coefficient, the four horizontal sections above form a
+   relative normal crossings boundary on the smooth proper line.
+   The elliptic family is smooth on the complement. At the nodal
+   sections the Tate parameter is a unit times the first or third
+   power of a local coordinate, respectively.
+   At the additive sections the sixth and quadratic root covers
+   respectively give good reduction. Thus the sheaf is relatively
+   tame with unchanged inertia invariants. Tame comparison for the
+   open pair and compatibility of the two invariant lines identify
+   the parabolic Frobenius action. The current reference to good
+   tame base change is adequate as a named input to a private
+   certificate. Make clear that a compatible polynomial at p=ℓ
+   does not identify an unramified Frobenius on the ℓ-adic space.
+
+2. If asserting equality of the rational invariant dimension with
+   one, include the boundary step. Write L=Sym⁵ R¹f_*Q_ℓ(3).
+   Leray embeds M(3) into H¹(Ū,L) with quotient mapping into the
+   sum of local H¹(I,L)=L_I(−1). Additive contributions vanish.
+   At a cusp the coinvariant of untwisted R¹ has eigenvalue ±p,
+   so after the fifth power and total twist 2 the boundary has
+   eigenvalue ±p³. Neither is 1. Thus the fixed geometric class
+   from division.org belongs to M(3). One good counting prime
+   unequal to ℓ gives the other inequality. This argument concerns
+   rational invariants. The certificate itself claims only the
+   Frobenius constraints, for which no lower bound is needed.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56da730809a5
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+- The conductor calculation would read more directly as 22−12=10.
+- Label m in the certificate as the symmetric exponent to distinguish
+  it from the content m of division.org.
+- In a derivative application at ℓ=7, 17 or 23 omit that counting
+  prime. The remaining supports still exclude the coefficient in
+  each case. At 19 a valuation of one alone does not show any
+  actual lattice defect.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a4e-5518-724a-8c96-56d98ee0c59b
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+Accept the private Frobenius certificate with minor clarifications.
+The arithmetic and implementation are consistent, the determinant
+argument is independent, and the verification boundary is explicit.
+For a journal presentation of the rank-one consequence, include
+both comparison steps above. I found no need for another point
+count or a change in the stated numerical conclusions.

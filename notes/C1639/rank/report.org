@@ -16,10 +16,10 @@ Take the direct root family \(R_t=S_t^{(t-5)}\) as in
 on the complement of \(0,-27,5,\infty\), with j the open
 embedding and f the elliptic family. Use geometric Frobenius
 and good tame base change at \(p\ne\ell\) outside \(2,3,5\).
-The cusp monodromies are one Jordan block on the six-
-dimensional space, and the two additive fibres have no
+On the rank-six space the cusp monodromies each have one
+Jordan block, and the two additive fibres have no
 invariants by their sixth-root and minus-identity actions.
-Thus the conductor formula gives rank \(12-2=10\), with
+Thus the conductor formula gives rank \(22-12=10\), with
 no global invariants. Parabolic duality gives an orthogonal
 form on \(M(3)\). The local signs at the two cusps are
 \((5/p)\) and 1 as in [[file:../../C1416/bundle/traces_p7.gp][the earlier trace method]],
@@ -127,7 +127,8 @@ byte counts are 7480, 731, 1721, 880, 2308, 554.
 
 [[file:fifth.json][The certificate]] stores by prime the rows
 \([d,q,\#\mathrm{good},\#\mathrm{orbits},m,\mathrm{trace}]\),
-then descending coefficients, derivative and distinct prime
+where m denotes the symmetric exponent, then descending
+coefficients, derivative and distinct prime
 divisors. [[file:check.py][The integer checks]] verify the Newton relations,
 reciprocity, both simple roots, factor support, weight-one
 control and agreement in weight seven at seven with

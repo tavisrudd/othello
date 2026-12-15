@@ -1,0 +1,222 @@
+#+title: C1639 · Cold referee report on the primitive norm and arithmetic ranks
+#+date: 2026-12-15
+
+Astra. Review of norm.org and upper.org at 9c6f03628, with
+rank/report.org and division.org as supporting texts. I checked
+the deductions from the reported polynomial data and the stated
+integral comparison. I did not replay the finite-field counts or
+independently construct the cycle.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b479f8d9b5e
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The direct parabolic lattice has rank ten. The primitive vector on
+its arithmetic line has self-pairing ideal (19) over Z[1/30].
+The direct arithmetic group over Q at every level modulo an ell
+power, ell at least seven, is free of rank one. The reciprocal
+family gives rank two. For rational coefficients the same ranks
+hold after every finite extension of the constant field. The latter
+conclusion needs both the global Frobenius tests and the local
+analysis at the collision prime five.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b4694a812c1
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The most informative distinction is between the prime in the
+primitive norm and a divisor of the content of the original
+class. The former does not force the latter. Even at 19 a single
+Frobenius confines the fixed vectors to a line modulo 19. The
+constant-field result eliminates an actual second finite-orbit
+direction without requiring semisimplicity of parabolic cohomology.
+These are useful restrictions on the source of specialization.
+They leave open the original content, ranks of individual fibre
+Selmer groups and finite-level generation after arbitrary extension
+of constants.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b458082b394
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+** Integral pairing and the derivative
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b44d3dec070
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+At the cusps the first superdiagonal entries are units for the
+allowed coefficients. Together with invertibility of monodromy
+minus one at the additive punctures this gives free boundary
+groups compatible with reduction. The relative-to-absolute map
+has saturated image by the boundary sequence. Under duality its
+annihilator description therefore holds integrally, giving precisely
+the perfect form needed for the primitive rank-one tensor. The
+twists agree with division.org. In particular, the cusp residue
+has geometric eigenvalue a sign times p cubed after twisting.
+
+For F orthogonal with simple eigenvalue one, the adjugate of
+1-F has trace the derivative of det(X-F) at one. Its image is
+the fixed line and its kernel the orthogonal complement. Thus
+the minimum valuation of its entries is the valuation of the
+derivative less that of the primitive norm. Reciprocal pairs
+reduce together at one, so the residual generalized one-space
+is odd-dimensional and nondegenerate. The skew-adjoint Cayley
+transform there has even rank. If the residual fixed dimension
+exceeded one, the rank-ten matrix 1-F would have at least two
+nonunit elementary divisors among the nine nonzero ones. Its
+adjugate trace would then be divisible by ell squared. This
+also explains why a mere congruence of eigenvalues at 19 would
+be insufficient.
+
+The derivative rescales by p to the power -27 on normalizing
+the polynomial, a unit at every coefficient used for that row.
+The supports reported in rank/report.org give the required
+minimum even after dropping the row at the coefficient prime.
+The residues 152, 171 and 209 are 8, 9 and 11 times 19 modulo
+361. Thus the stronger assertion for each of the three rows
+at 19 follows as well. Isotropy excludes a simple residual
+one-space, giving the stated lower bound on block length.
+
+** Integral arithmetic descent
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b4342ee1477
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The direct open agrees with sym5-griffiths-exceptional,
+setting.tex line 21. The geometric residual H^0 vanishes, so
+Hochschild–Serre gives the asserted arithmetic identification.
+The square of the cusp character rules out invariants except
+possibly at seven. There the quadratic field of the third
+cyclotomic power differs from both cusp splitting possibilities.
+The primitive arithmetic divide from division.org gives the
+lower bound at every level, and the exact coefficient sequences
+give the matching upper bound. No exactness of taking Galois
+invariants on a short exact sequence is being assumed.
+
+On the reciprocal cover the two descents use opposite deck
+linearizations as required by the odd power. Restoring the two
+branch points is essential for the finite-level result. At the
+extra good puncture restriction on geometric inertia is injective
+by index two. Over 5 in the direct coordinate the geometric
+inertia group already has zero first cohomology with these
+coefficients. The descended classes therefore extend exactly as
+claimed. For rational coefficients, the weight of a residue at
+any further smooth puncture is one, excluding invariants over
+every number field.
+
+** Purity and specialization at five
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b4282831e93
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The two applications of purity have the necessary hypotheses.
+First, the horizontal Kummer exponent 6 ell^n is invertible on
+the indicated base. Taking a root of a relative parameter leaves
+the strict local ring regular. The finite normalization has no
+codimension-one branch locus because the generic horizontal
+inertia is killed and the cover was already étale off the
+section. Excellence gives finiteness. Strict henselianity then
+trivializes the cover. The argument with simple constituents
+is important here. Only the order-six part needs averaging,
+and extension by zero from the smooth chart minus its smooth
+section is locally acyclic. Proper pushforward and the dual
+cup map thus give the necessary lisse parabolic variation.
+
+Second, the moving-branch calculation uses a basepoint outside
+the disk, fixing the quadratic factor there. The cut circle has
+acyclic coefficients because its operator is -T. Killing the
+cocycle at the moving point gives the five-dimensional image of
+T-1. Full twist acts by -T up to inversion and a coboundary.
+Consequently the square of horizontal monodromy minus identity,
+meaning g^2-1, has fifth power zero. This polynomial identity
+persists on any stable lattice. The binomial estimate gives
+the claimed exponent 2 ell^n, prime to five. The strict local
+surface now has just one missing divisor a=0. Its Kummer cover
+is regular with parameters 5 and x, so the second purity
+argument also applies. Both transverse traits have valuation
+one on a, which gives surjectivity to the same cyclic quotient
+at every level. The compactness argument controls the inverse
+limit. I see no need for a separate assumption about wild
+inertia or a limiting motive.
+
+** Constant fields and auxiliary coefficients
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b41e68918aa
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+Divisibility of finite-image characteristic polynomials is a
+closed conjugacy-invariant condition after transporting roots
+of unity. Compatibility at common good primes and Chebotarev
+suffice to transfer this condition. In particular finite factors
+are unramified even at the original coefficient prime outside
+2, 3 and 5. At seven the two simple roots of unity bound their
+total multiplicity by two. The known line and self-duality force
+any other factor to be a single quadratic character. If it
+occurs as a submodule, isotropy would duplicate it as a quotient.
+The unique negative inertia eigenline at five is isotropic, so
+this actual character must be unramified there. The three signs
+are then incompatible since the product of the three test primes
+is one modulo 24. The restriction to actual lines in this last
+argument is correct and should be preserved.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b402a90a779
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+The separate treatments of the norm and the rational rank make
+the different uses of Frobenius transparent. The longer local
+calculation in upper.org earns its place by explaining why the
+Jordan block matters. A direct link from its opening hypothesis
+to the verified rows in rank/report.org would help readers
+distinguish a conditional intermediate lemma from the assembled
+result.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b3fa4378ebb
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+No blocking mathematical issue found within the stated inputs.
+The numerical certificate and the original geometric nonvanishing
+remain separate inputs to this review.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b3e78afe46c
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+1. In norm.org line 173 replace “minimal smooth elliptic open”
+   with “maximal smooth elliptic open”, consistent with line 32.
+   The smooth locus of the minimal model may be what was intended.
+2. In norm.org line 107 restrict “any odd coefficient” to the
+   standing range ell at least seven. The parity argument requires
+   the perfect residual form established in that range.
+3. In upper.org lines 17–20 cite rank/report.org directly and
+   retain the division of responsibility for the numerical checks.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27a4e-5524-7016-b0fa-2b3d0f09a3a3
+:ADDED: [2026-12-15 Tue 08:24]
+:END:
+
+Accept after minor clarification as a private mathematical
+component. The integral norm and the exclusion of extra actual
+finite-orbit directions follow from the cited inputs. Neither
+claim needs an additional conjectural comparison. This verdict
+does not cover release readiness, priority or an independent
+computational audit.
