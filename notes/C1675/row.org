@@ -1,0 +1,117 @@
+#+title: C1675 · Integral image of the marked vertex tests in sym5-fano-selmer
+#+date: 2026-12-15
+
+Directed check. The row passes with the marked geometry, corrected
+incidence products, fixed spherical identifications and arithmetic
+edge comparison as inputs. The stronger span of the full rational
+bullet space in the manuscript is unnecessary here.
+
+* The image, including the content of the test
+:PROPERTIES:
+:ID: org:01a27bf0-4c12-7497-af89-392a85f0fc5c
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+Use the notation of [[file:../C1554/marked-vertex-row.org][the marked calculation]].
+After projection of the definite *functions* to the copy generated
+by the conjugate counting vector, the plane sums give
+\(a_++p a_-=d\) on a connected cube. Thus \(d,a\) have at most
+two free coordinates. In the kernel of this projection of \(d,a\),
+the shared-surface relation forces the sums of b over lines in any
+maximum to agree. Comparing maxima in reverse order gives
+\(p^{2(j-1)} b_{+j}=p^4 b_{-j}\). The reflection gives the ratio
+of absolute values \(p^{7-2j}\), whereas the count requires
+\(p^{6-2j}\) for nonzero entries. Thus b and then g vanish in
+that projection. This uses the shared surface once at each mark,
+the additive index \(p^2\), and unitarity of the inducing character.
+The projection commutes with the finite right-translate sums.
+No action at p on an arbitrary geometric input is needed.
+
+Write \(\mathfrak c=\lambda(D_0)\) for the content ideal in the
+DVR on the integral circle module. In fact on integral bullet
+classes V the image of \((\lambda L_1,\lambda L_2,t)\) is exactly
+\[
+ \left\{(x,y,G(Ix+u^2y)/(uD)):
+               (x,y)\in\mathfrak c\oplus\mathfrak c\right\}.
+\]
+Indeed the marked bound gives dimension at most two over the
+fraction field. Choose integral f with \(\lambda(f)\) generating
+\(\mathfrak c\). On the two columns applied to f the first two
+coordinates are that generator times
+\[
+ M=\begin{pmatrix}u^3&-uI\\-uI&I(2R+uT)\end{pmatrix},
+\]
+and the third is the generator times \((0,IG)\).
+Now \(\det M=u^2ID\) is a unit and
+\((I,u^2)M=(0,uID)\). This proves both inclusion and surjectivity
+since the first two integral outputs necessarily belong to
+\(\mathfrak c\). Torsion maps to zero. In particular
+\(t(V)=G\mathfrak c\). The same argument works after residual
+localization since adjunction makes evaluation factor through
+that summand. It gives no span assertion for the kernel of the
+tests. In the divisibility bound it suffices to forget the extra
+content, already reflected in the chosen period valuation.
+
+* Valuations and translates
+:PROPERTIES:
+:ID: org:01a27bf0-4c12-7497-af89-3929482ee499
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+In [[file:../C1554/translated-row.org][the translated test]] the derivative sign checks.
+For \(z=-p\) of residual order seven, differentiating
+\(-X^{-3}(X^7-1)/(X-1)\) and dividing by \(z^{-2}-1\)
+gives \(7z^{-2}/((z-1)^2(z+1))\). Hence \(I=7p^9\) and
+\(D/I=-z^{-3}\) residually. For the simple root r near 1
+in the squared even spectrum the vanishing pair factor equals
+\((p/r-p)(1-r/p^2)\). The second factor is a unit. The
+paired root \(p^2/r\) gives the same valuation in the determinant
+at \(p^2\). All remaining factors are units, so \(v(G)=L\)
+with no doubling.
+
+Apply H by finite étale pullback and trace on the contracted
+even extension. Residual localization on the full integral
+diagrams is enough. If its arithmetic restriction vanishes,
+the support sequence and vanishing of intersection degree
+three give the signed vertical row, hence a value in
+\(G\mathcal O\). The circle column cancels. The unshifted
+extension has only a bullet value. Counting adjunction moves
+\(T^{\circ\bullet}\) to \(T^{\bullet\circ}\), leaving the
+outer \(u\) and the relative \(u^2\) of the odd lift. The
+torsor trace takes one representative per component orbit.
+Thus the translated value, up to the common edge sign, is
+\[
+ \phi_0(H)\,uI\,\phi_1(T^\circ)
+                 \langle\delta,g_0\otimes f_1\rangle .
+\]
+The split adjoint includes the inverse double coset. The odd
+factor is \(p^{12}\prod_i(\beta_i-1)^2/\beta_i\), a unit
+by simplicity at 1. There is no flag degree, torsor order or
+Hecke averaging denominator. Consequently \(H_Sd=0\) implies
+\(v(\phi_0(H))\ge L-a'\), also for differences of abstract
+representatives. The argument never applies an independent
+even translate to the original paired graph.
+
+* Read depth and limits
+:PROPERTIES:
+:ID: org:01a27bf0-4c11-700e-b2ca-895f1cb2a5e9
+:ADDED: [2026-12-15 Tue 16:01]
+:END:
+
+Full text locally for the two linked C1554 notes at 87f987746
+and d676bdcff respectively. Partial local checks in C1554
+at the indicated revisions and lines, and in the manuscript.
+
+- odd-contraction.org bae681dd3 214–286 and vertical-support.org
+  b4c631bfd 88–120.
+- target-incidence.org 212eef57e 18–105 and rank-six-intersections.org
+  d676bdcff 218–272. This check takes the geometric columns as inputs.
+- 2026-12-14-direct-reduction.org 1c2dbc632 175–228,
+  exact-depth.org 9ec5a0b9b 68–112 and direct-coordinate.org
+  9089a25e8 50–95.
+- papers/sym5-fano-selmer/sections/06c-incidence.tex 003fbd078
+  118–end.
+- LTXZZ v3, partial via cached text arXiv:1912.11942, Definition
+  3.5.8, Theorem 5.11.5(3), pp. 111–112 matrix and Proposition
+  B.4.3, PDF SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
