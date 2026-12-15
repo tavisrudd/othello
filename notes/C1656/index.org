@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1656
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Approved by Tavis 2026-12-15 after C1642 closed. Outstanding literature audit before any manuscript decision.
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+:ID: org:01a27b23-7ec9-7207-ad81-17f8007152e5
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 12:17]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6
+:END:
+#+title: C1656 — Audit prior work for the k-edit storage and ordered-list results
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27b23-7ec9-7207-ad81-17f776fea2ca
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+[[file:../C1642/report.org][C1642]] recommends two headline results. Its [[file:../C1642/prior-work.org][first search]] located neither, with
+recorded gaps. This card closes those gaps before any manuscript decision. It also
+gets an independent read of the three additions made after the C1642 cold reads.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27b23-7ec9-7207-ad81-17f644fc8cbb
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+Own notes/C1656/ and card lifecycle paths. Corrections found by the proof read
+may be applied to notes/C1642/ and to the reports of C1645 and C1647. Deliver a
+verdict for each target under the [[file:../literature-audit-conventions.md][audit conventions]], with locators, reading depth,
+queries and remaining gaps, and one recommendation. No manuscript, no priority
+claim, no external correspondence.
+
+* TODO Audit prior work for the k-edit storage and ordered-list results
+:PROPERTIES:
+:ID: org:01a27b23-7ec9-7207-ad81-17f5a310dde1
+:ADDED: [2026-12-15 Tue 12:17]
+:END:
+
+1. Storage (C1647 Theorem 5, C1642 Theorems A and F). Open the shallow-cutting,
+   k-level, k-skyband and dominance-encoding literature. Ask whether the grid
+   size bound, the exact quotient or the bit bound is stated or follows.
+2. Ordered lists (C1645 Theorems 4 and 5). Complete forward citations of the two
+   nearest incremental-optimization papers and check chain and nested-test literature.
+3. Short pass on C1642 free combination in Theorem E, Theorem G and Theorem H.
+4. Independent proof read of the same three additions.
+
+Stop when each target is settled, partly covered with the exact remainder, or
+not located with the gaps listed. If a headline is pre-empted, run one bounded
+extraction pass and change the recommendation.
