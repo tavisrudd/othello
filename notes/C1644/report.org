@@ -1,0 +1,552 @@
+#+title: C1644: prior results on allocation summaries and update stability
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aecfb0d295da
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+This is a positioning comparison. It makes no priority claim. No source was
+read at full text. Most of the sources below were read in part, at the
+sections named in the register. The rest are abstracts or secondary reports.
+
+Target statements (a) to (e) come from the brief and were compared with
+[[file:../C1646/report.org][the C1646 report]], which was completed during this work.
+
+| Statement                                   | Nearest prior result                                       | Outcome                                                           |
+|---------------------------------------------+------------------------------------------------------------+-------------------------------------------------------------------|
+| (a) named edits, exact separating length    | Meliou et al., Definition 2.3; Moore, Theorem 6            | partly covered; the two-state formula was not located             |
+| (b) profile edits, counts                   | Counter abstraction, as described by Appold                | mechanism covered; exactness under refusal rules is ours to prove |
+| (b) jointly legal edits                     | van den Bos and Vaandrager, Definition 8                   | same relation; C1646 criterion needs a correction at score 0      |
+| (c) relation not transitive, so no quotient | Larrauri and Bloem, section on covering; same Definition 8 | settled in general; the allocation witness is a worked instance   |
+| (c) cause is failed cancellation            | none located                                               | true for whole-menu moves only, and only as a necessary condition |
+| (d) scheduled past reads                    | Demaine, Iacono and Langerman, Theorems 4 to 6             | cost question partly covered; information statement elementary    |
+| (e) stop when the whole table is unchanged  | Mokhov, Mitchell and Peyton Jones, sections 2.3, 3.6, 5    | settled                                                           |
+| Track 1, unrestricted attachments           | Jansen and Wulms, Proposition 6 and Theorem 7              | pattern covered                                                   |
+| Track 1, fixed catalogue                    | C980 deletion argument                                     | basic bound is a corollary; non-hereditary catalogues unresolved  |
+
+"Not located" describes the bounded search recorded below and nothing more.
+
+* Corrections found
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aece55725d6c
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+** Jointly legal profile edits at score zero
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aecddba79f7f
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+C1646 allows scores 0..S. Theorem 5, part 3 says that two count vectors agree
+forever exactly when they agree on all available profiles. That fails at
+score 0. Take one member. In x it is available with load 1 and score 0. In y
+it is withdrawn with load 1 and score 0. Every table is zero. No profile is
+occupied in both states, so no move is jointly legal, and they agree forever.
+Their available counts differ.
+
+Repair: compare counts on available profiles of /positive/ score. The stated
+proof then works, because the chosen threshold t can be taken to be the score
+of the differing profile, which is at least 1. The C1646 control ranges over
+positive scores only, so it could not see this. Control 1 of
+[[file:check_comparisons.py][check_comparisons.py]] confirms the failure and the repair on its domain.
+Parts 1 and 2 survive. If x and y differ only at zero-score available
+profiles, a reported refusal, or a silent one followed by a move to positive
+score, still separates them. The zero-score profiles must stay in the bound
+of part 2. The named-edit theorem is unaffected, since assigning a positive
+score exposes availability.
+
+** What cancellation does and does not explain
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aeccd67192c0
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Write v for the map from a multiset of menus to its table.
+
+1. /Whole-menu moves./ C1646 shows that x and y agree under jointly legal
+   moves exactly when v(d+) = v(d-), where d+ and d- are what remains after
+   removing common menus. If the tables that occur satisfy cancellation, this
+   is the same as v(x) = v(y), which is transitive. So failed cancellation is
+   necessary for the failure of transitivity.
+2. It is not sufficient. Use cap 2 and the catalogue {null, u}, where u has a
+   single option of load 2 and score 1. Then u+u = null+u after capping, while
+   u and null differ. With two menus the relation is equality, hence
+   transitive. A third state that shares no menu with either of the other two
+   is also needed.
+3. /Edits to options inside a menu./ Here cancellation is not the cause.
+   Withdraw options from these three labelled menus:
+
+   | State | Menu 1  | Menu 2   | Menu 3  |
+   |-------+---------+----------+---------|
+   | S     | 1, 2, 3 | 4, 8, 12 | none    |
+   | T     | 8       | 1        | 2, 4, 6 |
+   | U     | 1, 4, 5 | 2, 8, 10 | none    |
+
+   Entries are loads, and a skip is always available. Observe the number of
+   selections at each exact load. Each menu is a polynomial in x with integer
+   coefficients, and menus multiply. All three states give
+   (1+x)(1+x^2)(1+x^4)(1+x^8). The integers have no zero divisors, so this
+   product is cancellative. S and T share no option in any menu, nor do T and
+   U, so each pair agrees forever. S and U share the option of load 1 in menu
+   1. Withdrawing it leaves different products. The same states also work for
+   the best score when each score equals the load.
+
+The general cause is the partial edit domain. T can be matched to S and to U
+because it offers no edit in common with either.
+
+* Track 2: stability under edits
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aecb01f7fe8a
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+** (a) Named edits
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aeca54d5463d
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+*Moore 1956, Theorem 6.* Hypotheses: a finite machine with n states, total
+transitions, an output determined by the state, and all states
+distinguishable. Conclusion: any two states are distinguished by an experiment
+of length n-1. The machines D_n show that the bound is sharp. The proof builds the partition
+refinement used as the control in C1646.
+
+- Reduction: the labelled sources, total named edits and the table V form such
+  a machine. Finiteness and the refinement procedure are therefore imported.
+- What it does not give: here n is the number of sources, which is
+  exponential in the number of options. The linear bound uses the product
+  structure. Moore has no analogue of the exact formula.
+
+*Meliou, Gatterbauer, Moore and Suciu, Definitions 2.1 and 2.3.* For a
+Boolean query and a tuple l, a contingency set is a set of tuples whose removal
+leaves the query true but makes it depend on l. Responsibility is
+1/(1 + least size of such a set). *Freire, Gatterbauer, Immerman and Meliou,
+Definitions 2.1 and 2.6* define the decision versions and resilience, the
+least number of deletions that makes a query false.
+
+- Reduction: fix b and t. Let A be the available options with load at most b
+  and score at least t, and let the query say that A is nonempty. Its
+  resilience is |A|. The least contingency for l in A is A without l. When l
+  lies in the set for one source v and not in the set for the other source u,
+  the number of remaining edits in C1646 is exactly the contingency size of l
+  after adding l to the set for u. For this query the count is immediate.
+- Missing from the prior definitions: two sources, a minimum over thresholds,
+  and an edit that first exposes a hidden difference. Separating example: one
+  withdrawn option with score 1 in one source and 0 in the other. Both queries
+  are false, so there is no Why-So cause in either current database.
+  Their Why-No version allows insertions, again for a single database.
+  Restoring the option separates the sources in one edit.
+- Judgment: partly covered. The formula is a short consequence of combining
+  these ideas. Describe it as an exact calculation for this model.
+
+*Views.* Gray et al., section 6 says that MAX is distributive for SELECT and
+INSERT and holistic for DELETE. Gupta, Jagadish and Mumick, Definition 2.3
+fix self-maintenance for a modification type over all database states.
+Mumick, Quass and Mumick, section 3.1 say that MIN and MAX are not
+self-maintainable under deletion and that adding COUNT does not repair it.
+This settles the qualitative point that a best-score table alone cannot
+process withdrawals. It does not identify the minimal sufficient state.
+
+*Closest later work.* Yi et al. keep the top k' items, k' at least k, lowering k'
+when an item leaves and refilling when it falls below k (section 1 and the
+algorithm in section 3). With k = 1 and one budget, the number of competitors
+plays the same role as the number of edits before a stale source matters in
+Corollary 3 of C1646. That correspondence is our inference. Their analysis
+concerns expected refill cost for one ranking. It has no family of budgets
+and no comparison of two sources.
+
+** (b) Profile edits
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aec930e3b772
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+*Counter abstraction.* Appold, section 1, describes the method of generic
+representatives: for identical processes, a reduced global state is a vector
+with one counter per local state. Appold attributes it to earlier work that
+was not read here.
+
+- Reduction: members are processes, profiles are local states, and a profile
+  move is a symmetric transition. An observation invariant under renaming
+  factors through counts. This covers sufficiency.
+- Not supplied by that passage: that no coarser summary works. C1646 proves
+  this for its edit language. Example where extra hypotheses matter: if every
+  score is 0 and cannot change, values never differ, so counts are sufficient
+  but not minimal unless refusals are read.
+- A silent refusal makes the machine total, so Moore's setting applies. A
+  reported refusal adds an output and does the same.
+
+*Jointly legal comparison.* Van den Bos and Vaandrager, Definition 8, define
+two states as compatible when, after every input enabled in both, the
+successors are compatible and some common output also leads to compatible
+successors. The text notes immediately that the relation is reflexive and
+symmetric but not transitive.
+
+- Reduction: let each edit be an input, enabled only when legal. Encode the
+  table as the single output of a state, with a self-loop. The definition then
+  says: equal tables now, and compatibility after every jointly legal edit.
+  Its largest such relation is the C1646 relation.
+- What remains specific: the characterization by positive-score available
+  counts, with the correction above.
+
+** (c) No quotient for several menus
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aec8ae1846de
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Larrauri and Bloem, section "Reduction to a Covering Problem", call two
+states compatible when their outputs agree on every input word defined at
+both. They state that this is symmetric and reflexive but not necessarily
+transitive. Minimization then becomes the choice of a closed cover by sets of
+pairwise compatible states. They generalize the older theory for
+incompletely specified machines. Their bibliography attributes that theory to
+earlier authors, whose papers could not be opened here.
+
+- Reduction: use the same machine as in (b), with the table as output. The
+  general phenomenon is settled.
+- Consequence for wording: "no function of the state has this relation as its
+  equality" is correct. "No compact controller exists" would be wrong. A
+  closed cover may give a smaller implementation, which need not be canonical.
+- The catalogue in C1646 is a correct explicit instance. The cancellation
+  criterion was not found in these sources. It is elementary and is stated
+  here with its limits.
+
+Cancellation itself is studied for related operations. The abstract of
+Zagrodny's 1994 paper gives cancellation for inf-convolution of strictly
+convex, lower semicontinuous functions with superlinear growth on a reflexive
+Banach space. Rosenmann, Lehner and Peperko, Definition 2.4 and the text after
+it, recall that different max-plus polynomials can define the same function and
+that each class has one concave representative. These suggest concave,
+uncapped tables as a domain to test. They do not settle integer tables with a
+cap. Truncation alone can destroy cancellation: a unit-load option u worth 1
+at cap 1 has the concave table (0,1), and u+u = null+u after capping.
+
+** (d) Reads of past prefixes
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aec7457f3c28
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Demaine, Iacono and Langerman separate queries about the present from queries
+about the past (sections 2.1 and 2.2).
+
+- Theorem 1 logs changes and replays the last r operations, with cost
+  proportional to r times the operation cost. This is the replay option.
+- Theorem 4 gives a problem where present queries after past updates take
+  constant time while past queries need logarithmic time in the cell-probe
+  model. So the read schedule can change the cost.
+- Theorem 5 converts present-only structures using checkpoints, a stored
+  sequence of updates and replay between checkpoints.
+- Theorem 6 gives full retroactivity for decomposable searching problems with
+  at most a logarithmic factor in time and space.
+
+Reduction: for one family, "best score at load at most b" is decomposable,
+since the maximum over a union is the larger of the two maxima. Named edits
+are insertions and deletions of load-score items. Theorem 6 therefore applies
+to one family, including changes to the past. It does not apply directly to
+several menus. Combining their tables is not a constant-time operator on the
+two answers at the same budget.
+
+The statement that recorded answers and the current class are together exact
+is elementary. A past read is a fixed coordinate of the history, and the
+current class is by definition what later reads can see. Retaining the log
+replaces recorded answers by replay cost. The source makes a stronger demand,
+since it permits edits to the past. It is the right citation for costs and
+should not be cited for the information statement.
+
+** (e) Stopping numerical propagation
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aec61cee1511
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Mokhov, Mitchell and Peyton Jones, section 2.3, define early cutoff: if a task is
+executed and its result is unchanged, dependent tasks need not run.
+Section 3.6 defines correctness. Inputs in the result must equal inputs in the
+store, and each non-input must equal its recomputed task. Section 5.1 explains
+how to do this with dirty marks, and section 5.2 with recorded values or
+hashes. Acar, Blelloch and Harper, section on the modifiable interface, supply
+a comparison function used to avoid unnecessary propagation, with a correctness
+proof for change propagation.
+
+- Reduction: source families are inputs, tables are tasks, and an ancestor
+  table is a deterministic task depending only on child tables. An unchanged
+  whole table allows the stop. The correctness condition on inputs is exactly
+  the requirement to commit the local source change.
+- The exception for labels also fits. A chosen label depends on the source,
+  so it is a separate output with its own dependency.
+- Separating failure if the hypothesis is dropped: lower a losing score from
+  1 to 0, discard that change, then withdraw the winner. The stale answer is 1
+  and the correct answer is 0.
+- Judgment: settled. Cite it as an application.
+
+* Track 1: restricted attachments
+:PROPERTIES:
+:ID: org:01a27ac7-4a18-7238-9025-aec54a5548c1
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+** Unrestricted attachments
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0b136ed6b73
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Bodlaender et al., Definitions 2.5 and 2.8, compare boundaried graphs under
+every attachment, up to a constant shift, and define finite integer index as
+finitely many classes for each finite label set. Jansen and Wulms,
+Definition 5 and Proposition 6, give indicator graphs that force chosen
+boundary vertices out and thereby read a single entry of the boundary table
+for maximum independent set. Theorem 7 concludes that the table up to a
+constant is the exact invariant.
+
+- Reduction of pattern: a boundary subset corresponds to a residual budget.
+  Their indicator graph corresponds to optional jobs with enough reward to
+  behave as if forced. This is regime two in the C1642 plan.
+- Missing hypothesis for our question: their attachment is arbitrary, so the
+  indicator is always available. With fixed rewards it may not be. Take read
+  budget 2, tables V = (0,1,3) and W = (0,2,3), and unit jobs worth 1. The
+  answer is 3 for both, with any number of jobs. One unit job worth 2 gives 3
+  and 4.
+- They bound classes and representative graphs. They do not bound a smallest
+  separating test from a fixed catalogue.
+
+Garnero et al., Definition 8, bound the range of finite table entries and use that to
+limit the number of classes. This is nearest to a count of states under bounded scores. It
+again uses all attachments.
+
+** Representative sets
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0b0dd11db68
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Bodlaender, Cygan, Kratsch and Nederlof, Definition 3.4, say that A'
+represents A when both have the same optimum with every extension partition
+q. Lemma 3.6 preserves this under the listed dynamic-programming operations.
+Theorem 3.7 finds a representative subset of size at most 2^|U|.
+
+- This is a close formal relative of a class of permitted tests. The theorem
+  relies on a low-rank compatibility matrix for partitions.
+- It bounds retained partial solutions. It does not bound the jobs in one
+  separating test or the size of a test family. Restricting q to a catalogue
+  keeps sufficiency and may lose minimality.
+
+** Fixed catalogue: a direct bound
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0af9a0d6bdf
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+The following is our derivation, offered to C1645.
+
+Let V and W be nondecreasing tables on budgets 0..r with V(0) = W(0) = 0.
+Outside families have a skip, their other options have positive integral load,
+and any subcollection is permitted. The total is read at budget r.
+
+/Claim./ If some permitted collection separates V and W, one with at most r-1
+families does.
+
+Proof. Suppose the V side is larger. Choose an optimum on that side, with i
+units given to the component and outside reward s. Since W could use the same
+outside choice, V(i) > W(i), so i is at least 1. The outside choice uses at
+most r-i units, hence at most r-1 families. Delete the unused families. The
+chosen V total remains possible, while deletion cannot raise the W total. ∎
+
+The bound is attained. Let V(1) = 1, W(1) = 0 and V(b) = W(b) = 1 for b at
+least 2, and permit only unit jobs worth 3. With fewer than r-1 jobs the
+component keeps at least two units on either side, where the tables agree.
+With r-1 jobs, the largest total leaves one unit and the answers differ. For
+two resources use the total r = r_1 + r_2. The same proof applies to monotone
+tables and nonzero nonnegative loads.
+
+This is the restriction step of C980, lines 1122 to 1154, specialized to unused
+jobs: keep the witness for one state and remove options that can only help the
+other. It should be presented as a corollary. If every budget may be read, the
+empty attachment suffices. The argument stops working when a family cannot be
+deleted alone: prefixes, required groups and mandatory families.
+
+** Weighted automata and knapsack methods
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0ae644a3a13
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Mohri, section 6.3, reports that equivalence of arbitrary weighted automata
+over the tropical semiring is undecidable and credits Krob. This does not bear
+on one fixed finite catalogue, where enumeration decides the question. It does
+warn against quoting a general efficient equivalence test for repeated
+attachments. Krob's paper was not opened.
+
+The C980 audit already compares weighted tree automata, where contextual
+equivalence and minimal states are standard. That comparison was reused.
+Sinha and Zoltners on multiple-choice knapsack was reached only as an
+abstract. It solves instances and the abstract states no equivalence
+under attachments. Its dominance rules were not checked.
+
+* Local predecessors
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0ad6e81f3ed
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+| Local source                       | What transfers                                                                         | What does not                                            |
+|------------------------------------+----------------------------------------------------------------------------------------+----------------------------------------------------------|
+| C246, Theorems 1 and 2             | test only realizable inputs; a cheap outside option can mask a difference              | tunable padding helpers; a fixed catalogue may lack them |
+| C980, lines 973 to 998             | a restricted family yields a response vector, possibly coarser than entrywise equality | an explicit minimal family of tests                      |
+| C980, lines 1122 to 1154           | keep a witness, delete the unused part, obtain a short separator                       | permission to delete when catalogues are not hereditary  |
+| C233                               | finite control and additive weights are separate; timing is extra data                 | named edits                                              |
+| compositional-recovery             | labelled costs and bounded tests with explicit length                                  | fixed rewards and shared capacities                      |
+| repair-prices, Theorem thm:context | one boundary identification across all experiments                                     | scalar capacities; its data are spans and intersections  |
+
+Pooling two capacities loses information for the reason in control 2 of the
+C1642 plan. None of the local results treats edits after summarization.
+
+* Priority pass
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0acccbd2d3c
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+1. /Explain and generalize./ Partial legality gives the common mechanism for
+   (b) and (c). Compatibility specializes to the jointly legal relation. The
+   useful addition is the cancellation criterion for whole-menu moves with the
+   two limitations above. It is modest.
+2. /Sidestep./ The best remaining question is a fixed catalogue in which
+   unused jobs cannot always be removed. Ask for the exact cost of restoring
+   admissibility. The unrestricted sources assume that difficulty away.
+   Whether other restricted-context literature settles it remains unresolved.
+3. /Retire./ Do not headline finite contextual states, counts for symmetric
+   members, failure of transitivity in general, or stopping at an unchanged
+   value.
+
+No pre-emption closes C1645 or C1646, so the separate extraction procedure was
+not triggered.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0ab6cdadae2
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+All depths refer to this task. "Cache" is the shared literature cache key.
+
+| Source                                                      | Depth                  | Portions read                                                | Cache or access                          |
+|-------------------------------------------------------------+------------------------+--------------------------------------------------------------+------------------------------------------|
+| Moore, Gedanken-experiments, 1956 chapter                   | partial                | Theorems 6 to 8 with proof of 6; closing problems            | 10.1515/9781400882618-006                |
+| Meliou et al., causality and responsibility                 | partial                | Definitions 2.1 and 2.3 and surrounding text                 | arXiv:1009.2021, preprint                |
+| Freire et al., resilience                                   | partial                | Definitions 2.1 to 2.7 and nearby text                       | arXiv:1507.00674, preprint               |
+| Gray et al., Data Cube, 1997 report                         | partial                | section 6 on maintenance                                     | arXiv:cs/0701155                         |
+| Gupta, Jagadish, Mumick, Self-Maintainable Views            | partial                | chapter 5: definitions and section 3 to conclusion           | url:iai.uni-bonn.de/matView              |
+| Mumick, Quass, Mumick, Maintenance of Data Cubes            | partial                | section 3.1, as chapter 25 of the same volume                | url:iai.uni-bonn.de/matView              |
+| Yi et al., materialized top-k views, 2003                   | partial                | introduction, related work, section 3 algorithm              | 10.1109/ICDE.2003.1260792                |
+| Appold, symmetry reduction, 2010                            | partial                | section 1 on generic representatives; conclusion             | arXiv:1006.1416                          |
+| van den Bos, Vaandrager, state identification               | partial                | abstract; section 3.2, Definition 8                          | url:sws.cs.ru.nl/StateIdentification/adg |
+| Larrauri, Bloem, tail minimization, version 2               | partial                | restriction machine and covering reduction                   | arXiv:2105.10292                         |
+| Demaine, Iacono, Langerman, retroactive data structures     | partial                | sections 1.2 (end) to 4.2                                    | url:erikdemaine.org/Retroactive_TALG     |
+| Mokhov, Mitchell, Peyton Jones, build systems, 2020         | partial                | sections 2.3, 3.6, 5.1, 5.2                                  | 10.1017/S0956796820000088                |
+| Acar, Blelloch, Harper, adaptive functional programming     | partial                | interface and change-propagation description; proof not read | url:cs.cmu.edu/rwh/afp-popl02            |
+| Bodlaender et al., (Meta) Kernelization, version 3          | partial                | Definitions 2.3 to 2.8, Lemma 2.7                            | arXiv:0904.0727                          |
+| Jansen, Wulms, protrusion replacement                       | partial                | introduction in part; Definition 3 to Definition 10          | arXiv:1609.09304                         |
+| Garnero et al., explicit linear kernels, version 4          | partial                | Definition 8 and nearby text                                 | arXiv:1312.6585                          |
+| Bodlaender, Cygan, Kratsch, Nederlof, connectivity          | partial                | section 3.2; proofs not read                                 | arXiv:1211.1505                          |
+| Rosenmann, Lehner, Peperko, max-plus polynomials, version 2 | partial                | Definition 2.4 and following text                            | arXiv:1802.07373                         |
+| Mohri, Weighted Automata Algorithms                         | partial                | equivalence paragraph in section 6.3                         | 10.1007/978-3-642-01492-5_6              |
+| Krob, tropical equality problem                             | secondary only         | through Mohri, as above                                      | not obtained                             |
+| Zagrodny, cancellation for inf-convolution, 1994            | abstract/metadata only | abstract                                                     | https://eudml.org/doc/216114             |
+| Sinha, Zoltners, multiple-choice knapsack, 1979             | abstract/metadata only | abstract as reported by a search result                      | publisher listing                        |
+| Petrenko, Yevtushenko, partial machines, 2005               | abstract/metadata only | search result report that compatibility is not transitive    | not obtained                             |
+| Paull, Unger, incompletely specified machines, 1959         | secondary only         | Berkeley report ERL-95-12, introduction, read in part        | not obtained                             |
+| Ginsburg, superfluous states, 1959                          | abstract/metadata only | listing only                                                 | not obtained                             |
+| Karp, Held, finite-state processes, 1967                    | abstract/metadata only | listing only                                                 | not obtained                             |
+| Buchholz, lumpability, 1994                                 | abstract/metadata only | abstract as reported by a search result                      | not sought further                       |
+
+SHA-256 of the bytes read:
+
+#+begin_example
+f7ab2298953e8d5f7ce68e75920c91bc041c1c46468d3dbf1869e2cd02df1990  Moore
+336d8fa4a93d1e806e1373f6f3c654e4aeae255d2637215c3d8c529b3eb25ba3  Meliou et al.
+f321fe75308ab7151006eb0897198abc1c58fd8ce7b19d4cf6bc5fae1776fde6  Freire et al.
+04faf5bebadda5c4b80b299c788275e828823ebb143fb80ac5c9a80baadd46ad  Gray et al.
+d2e85dcf6b108e4c71d8bb2777c5ce2e7fbe4ca9a42cbb8b736a5a9164b52a52  Materialized Views volume
+fe8ad447527cdfab657705ac649f0fb702fb21cea855ca377328c4beffa23ebb  Yi et al.
+eda06b768ded4d5d92d2a3d4eebce2ca3f276747cbae61b4c8371f1215204474  Appold
+8b3fd4cb1d25b588258066123907ed0249286e60f5cce1506ad1cbdc7a4a832c  van den Bos, Vaandrager
+d91d43c70c22ded9ee12d7af50836abeeb3eeb675038fc11d4c12241db1d06ac  Larrauri, Bloem
+d048a701d8d0e486d4bed3990ea4dfd6a940c2ced406204230aa360fba254923  Demaine et al.
+45d7fcfdcfb9a114ec82f8cf732b5a7e32533693600c1b49f0d1b3b781805cdc  Mokhov et al.
+51f24772d1e9d63042a06595d8e9c8151f007667cd99d3e478801e418b9576cc  Acar et al.
+046ea4c3b7a10752f3e501f70c2d4e5abcbe09af5b6dca06608d2d25e601b385  Bodlaender et al., kernelization
+ea76e0c6bb3ed022c71eacd5980c1329d22aa9975cf8a1a5d3f49f4300aafba8  Jansen, Wulms
+1bee0b5716f76205c077b1c59bffd9fab39e00039a3514f348fe020cf569a26c  Garnero et al.
+26a214e72d440e11c83e8d062a22456bda5b6e8050e4321a5d2772c6b929065a  Bodlaender et al., connectivity
+a75574770bdc2cd3eb9bc7fb3dd71c56ebb8dab05a51c01610c8f6c6621840c2  Rosenmann et al.
+f7976bf3d934654c2f56af38637e11a526b8d3201803b8c77b9c53ad5472399d  Mohri
+#+end_example
+
+* Search limits and gaps
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0aa3e0ec3f6
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Searches used a general web search service and the shared cache. Topics were
+incompletely specified machines, partial automata, distinguishing experiments,
+symmetry reduction, self-maintainable and top-k views, query responsibility,
+early cutoff, retroactive structures, sufficient statistics, cancellation in
+convolution, boundaried graph equivalence, multiple-choice knapsack and
+separating knapsack contexts. The closest later works opened were Yi et al.,
+Larrauri and Bloem, Jansen and Wulms, and Garnero et al.
+
+Could not access, so these license no conclusion:
+
+- Paull and Unger; Ginsburg; Petrenko and Yevtushenko. They are needed before
+  assigning historical credit for non-transitive compatibility.
+- Karp and Held; Krob; Sinha and Zoltners; Zagrodny beyond its abstract.
+- Quass, Gupta, Mumick and Widom on auxiliary views, and Palpanas et al. on
+  MIN and MAX work areas. Both are known here only by citation.
+
+Not covered: MathSciNet, zbMATH, Google Scholar and complete forward-citation
+sets. No citing set was enumerated in OpenAlex, Crossref or Semantic Scholar.
+Any manuscript sentence about absence of prior work needs that further audit.
+The comparison with dynamic sufficient statistics stopped at search results.
+No primary statement was pinned, so it remains unresolved. Provenance was
+compared only through causality and responsibility. Nemhauser and Ullmann on
+Pareto enumeration was not pursued to a source.
+
+* Finite controls
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0a9f0c0b390
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+Run from the repository root:
+
+: nix shell nixpkgs#python3 --command python3 notes/C1644/check_comparisons.py
+
+It checks the score-zero correction, both limits of the cancellation
+explanation, and the r-1 family bound with its unit-job example. These are
+small domains and support the proofs above. The script is plain Python because
+it enumerates a partial pair relation. Its SHA-256 is
+187de9486568af1f3448e9027ea396576a1396009002a40c939066b5e733a0b1.
+There is no second independent implementation.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27ac7-4a17-7035-a79e-b0a856f8ddec
+:ADDED: [2026-12-15 Tue 10:36]
+:END:
+
+- /Settled:/ a cancellative observation does not guarantee transitivity once
+  edits reach inside a menu. The third state only needs to avoid common edits.
+- /Settled:/ the zero-score exception came from a finite control that omitted
+  that score.
+- /Open, C1645:/ the smallest separating test when families must be taken as a
+  prefix or in groups.
+- /Open, C1642:/ whether concave tables with a cap satisfy a usable restricted
+  cancellation law. The saturated example shows that some restriction is needed.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1644
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Private December 15–20 research sequence requested by Tavis for C1642. Keep separate from the Ergodis implementation and onboarding work.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -20,6 +20,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state TODO → STARTED [2026-12-15 Tue 10:26]
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6/agent:a0b39c6aad8b764ac
+- Card state STARTED → DONE [2026-12-15 Tue 10:36]
+  Note: Track comparisons complete in report.org with scope recommendation in the card. Jointly legal criterion in C1646 needs a positive-score correction; cancellation explains whole-menu moves only. No priority claim; inaccessible sources listed as gaps.
   Agent: opus-5.5-medium
   Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6/agent:a0b39c6aad8b764ac
 :END:
@@ -49,10 +53,15 @@ limits under the literature audit conventions. No paper edits.
 Stop after one comparison in each of the two tracks below plus
 a bounded check of the closest subsequent work. Mark gaps explicitly.
 
-* TODO Map prior results on allocation summaries and update stability
+* DONE Map prior results on allocation summaries and update stability
 :PROPERTIES:
 :ID: org:01a27ab1-5572-74ad-a9b2-5e049115f1a1
 :ADDED: [2026-12-15 Tue 10:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 10:36] \\
+  Agent: opus-5.5-medium
+  Session-ID: ae9151c1-9f11-4445-a507-3a551d6727a6/agent:a0b39c6aad8b764ac
 :END:
 
 Begin with the realizable-input and masked-output results in C246
