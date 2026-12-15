@@ -1,0 +1,49 @@
+#+title: strand-deletion-images · integrated referee and release record
+#+date: 2026-12-14
+
+* Two independent cold reads
+:PROPERTIES:
+:ID: org:01a27793-5b0b-74fd-8b14-5904b19102cf
+:ADDED: [2026-12-14 Mon 19:41]
+:END:
+Frozen a25db7317. Separate fresh Astra mathematical and literary journal reports, followed by disclosure of [[file:edition.org][the brief]], [[file:placement.org][scope and references]] and [[file:../C1584/decision.org][baseline calibration]]. Both independently inferred the intended primary braid group audience, common representative question, sharp congruence levels, three-bit membership and secondary algorithmic reader. Both recommended minor revision before reveal and confirmed those remedies afterwards. These were model reviews. No outside endorsement. Both read the whole manuscript and README, with selected rendered checks. Neither independently verified imported theorems.
+
+- Mathematics. Beyond the cited obstruction and finite-index results the third-letter congruence, intersection counts and dependence of translation residue on the free word carry weight. Checked integral commutators, layers in both directions, triangle, lifts, quotient orders, square maps, small graph counts, parsimonious reduction including unused inputs and doubling, availability of perpendicular pairs and the last central residue. No major comment. M1 in §5 matters because changing one slot alone can change a diagonal modulo four. I specified one lift per label, repeated on the diagonal. The existing proof already uses this. Separate directed check on §§3–6 confirmed the graph counts, pivot and boundary cases. Clarified §6 that both sides vanish modulo four for three labels by diagonal divisibility and evenness respectively.
+- Literary. Scores structure 8, spine 9, clarity 8, elegance 9, precision 8, surprise 9, rhythm 8, economy 8 out of ten. The five-strand characters and four-strand lattice pay off. Preserve the integral start, reversal, fourth vertex and triangle. Main issue was ambiguity about size alone determining intersections. I specified requests of the two relevant sizes, separated existence and counting, named the two meridian counts, moved the two-depth motivation before Theorem 6.1 and renamed §4.1 to encompass all successive quotients. No structural change requested.
+
+* Blind comparisons and disposition
+:PROPERTIES:
+:ID: org:01a27793-5b0b-74fd-8b14-5903637ff46f
+:ADDED: [2026-12-14 Mon 19:41]
+:END:
+Sol (primary) and Terra (adjacent) independently compared revised X (PDF SHA256 f1254b643ee2b3a2b0c8f1527e5198f5e4e9ca87667a502bb3b0fd6f74e51974) and Y (34cc9572f) without version labels. Sol chose Y for economy and earlier access to the four-strand solution. Terra chose X because the graph criterion and polynomial length words establish the decision and counting transition for actual inputs. Both missed Y's proof idea. I retained one paper because the same entry test gives both graph results. Added an explicit independent route to §8, a §5 to §7 shortcut, restored the endpoints of meridian words and the normalized increment in the abstract and included counting hardness. No change to hypotheses or proofs after those comparisons.
+
+Final 0890b545be5c2e3a958359f7a08002b2b18325e8. Same TeX lexical estimate (body and abstract, strip commands and math, exclude references and disclosure) 5256 → 7996 → 8039. Of the 2783 additional words, 2574 belong to the three new sections. Remaining growth covers the two new questions, graph preview and precision repairs. No redundant paper. The final edition adds under one percent to the reviewed version.
+
+* Evidence and metadata
+:PROPERTIES:
+:ID: org:01a27793-5b0b-74fd-8b14-5902804ef9e8
+:ADDED: [2026-12-14 Mon 19:41]
+:END:
+Use [[file:braid-sources.org][braid comparisons]], [[file:placement.org][complexity ledger]] and [[file:../C1584/sources.org][original sources]]. Additional web metadata checks on 14 December only, no extra theorem imports. Queries
+- site:dl.acm.org 226652 interactive proofs hardness approximating cliques Feige 1996
+- Paterson Razborov The set of minimal braids is co-NP-complete 1991 393 408 journal
+- site:dblp.org Feige Goldwasser Lovasz Safra Szegedy 10.1145/226643.226652 JACM 268
+- site:dblp.org Paterson Razborov Set of Minimal Braids 1991
+- "226643.226652" Feige 1996 cliques JACM 268-292 43
+
+[[https://dblp.org/rec/journals/jacm/FeigeGLSS96][FGLSS]] doi:10.1145/226643.226652 and [[https://doi.org/10.1016/0196-6774(91)90011-M][Paterson–Razborov]] support the bibliographic entries. No exhaustive novelty assertion. No numerical claims or Lean dependency.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27793-5b0b-74fd-8b14-590141837630
+:ADDED: [2026-12-14 Mon 19:41]
+:END:
+ej and tt. What information escapes the least level? Five characters already separate the 32 cosets. Why two graph counts? The first reduction leaves marks in the next kernel. Why does the first parity charge differ at four? The triangle equation imposes its own constraint there. Testing versus choosing survives succinctness objections through balanced commutators in ordinary letters. No remaining unexplained feature affects the stated results. Optimal algorithmic running time is outside the decision and counting theorem.
+
+* Release gate
+:PROPERTIES:
+:ID: org:01a27793-5b0a-736f-9a53-eaea14362132
+:ADDED: [2026-12-14 Mon 19:41]
+:END:
+Pinned make update and make check passed. Inspected 21-page renders and revised reader routes. Checked license, unchanged protected blocks against baseline and normalized disclosure text against the standard, metadata, inputs, citations, labels, local links and summary count and abstract link. Exporter plan and audit gave 18 files and zero findings. Standalone path absent. Summary patch applies over its own history. Final PDF SHA256 36a5b8bcdda5e0293432654c147dd33ca5bbd9a2add07c04958152af9e26fd2d.

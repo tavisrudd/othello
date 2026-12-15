@@ -114,4 +114,4 @@ Tavis agreed on 14 December to the [[file:placement.org][combined scope]]. Fresh
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
-Follow the [[file:placement.org][brief]] and arrange a fresh referee read before export.
+See [[file:edition.org][integrated brief]] and [[file:release.org][reviews and release checks]].
