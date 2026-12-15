@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1615
+:LANE:     priority
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1600 traversal comparison, Tavis requests contact cards for source errors. Private only.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2776e-e48f-7019-885d-bf9d533e80dd
+:ADDED: [2026-12-14 Mon 19:01]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 19:01]
+  Note: Check versions and prepare a private note only.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1615 — Check the locality hypothesis and tightness wording in Gharibian–Rudolph Section 5.3
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2776e-e48f-7019-885d-bf9ced674e2b
+:ADDED: [2026-12-14 Mon 19:01]
+:END:
+
+Check the locality hypothesis and tightness wording in Gharibian–Rudolph Section 5.3
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2776e-e48f-7019-885d-bf9b0502d59f
+:ADDED: [2026-12-14 Mon 19:01]
+:END:
+
+Private version check and optional note here. Tavis owns any external contact.
+
+* STARTED Check the locality hypothesis and tightness wording in Gharibian–Rudolph Section 5.3
+:PROPERTIES:
+:ID: org:01a2776e-e48f-7019-885d-bf9a13c2f1af
+:ADDED: [2026-12-14 Mon 19:01]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 19:01] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Compare the original two-local setting with the printed subspace traversal lemma and the sentence following it. See [[file:../C1600/index.org][C1600]].
