@@ -1,0 +1,372 @@
+#+title: C1624 — Independent check of the second mean term and peak reduction
+#+date: 2026-12-14
+
+* Scope and verdict
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad6346bb8bfb
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Directed proof check of [[file:report.org][report.org]] at 9ee55f38a53043f92f35127f86fe6788816e192d,
+primarily lines 371–817 and secondarily 145–369. I checked the model,
+location argument and dual sign conventions against
+=papers/transversal-leakage-cost/{main,laws,cost}.tex=. I use the
+realization theorem and ordinary polynomial inequalities as inputs.
+This review makes no priority judgment and covers fixed generators only.
+
+I find no mathematical blocker. For r=d−1→∞, N=floor(2L/π), h=2/N and
+w=rh→0, the full assertion survives the check,
+
+  A_d(L) = h κ_r − (11/12)w² + o(w²).
+
+The exact κ_r matters. Even a very accurate finite expansion for κ_r can
+leave an error bigger than w² when N grows arbitrarily fast. The two
+proofs below cover all sequences since a subsequence on which the
+normalized error stays away from zero has a further subsequence with
+rw bounded or rw→∞. I also obtain a stability statement and a higher
+order expansion of κ_r. Neither is needed for the verdict.
+
+* Tail limit and lower bound
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad6292d41050
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Order the large atoms u<v and label their tails 0 and 1 in that order.
+If P/w→1, the location argument gives v=u+h and u→0. Each tail mass
+e_b is ≤w/2+o(w) by e_b≤P and 2e_b(1−e_b)≤P. For y=r(x−u), let ν_b be
+the pushed tail divided by w.
+
+1. The cutoff with odd l nearest r/√T has degree 2(l−1), leaving
+   n/r→1−2/√T>0 for fixed T>4. Its absolute value on |y|>T is
+   ≤4r²/(l²T²). Thus for large fixed T the outside mass times
+   1−O(1/T) has limsup at most 1−(1−2ε)(1−2/√T). One must take the
+   joint limit at fixed T,ε before removing the cutoff.
+2. For n/r→t in (0,1] both translated Chebyshev tests fit the
+   interval. The zero and extremum choices give local limits sin(ty)
+   and cos(ty). Their differences at the main nodes divided by w
+   tend to t and zero. The extra term from unequal main masses in
+   the cosine test tends to zero because each scaled mass tends to
+   1/2. Indeed the bound in step 1 before discarding the outside
+   mass forces total scaled mass tending to one. Equivalently, use
+   the sine test at t=1 first, which forces the same saturation.
+3. For any joint weak limit, ν_0−ν_1 has transform it on [−1,1].
+   At t=1 its imaginary part forces the two measures onto the two
+   respective signs of sin y=±1. Orthogonality extracts the masses
+   (−1)^j/y_j² at y_j=π(j+1/2) for the difference. Parseval gives
+   1/3 in total squared mass and 1/6 in each sign by reflection.
+   For the discrete tails one has only an upper bound on squared
+   mass at this stage. Grouping in disjoint intervals around finitely
+   many atoms and then exhausting them justifies the bound.
+
+For the midpoint derivative test put D=p(v)−p(u)>0 and e=max e_b.
+With p oriented to maximize the derivative, trigonometric Bernstein
+on a fixed interior interval gives
+
+  D ≥ hκ_r−O(w³),
+  D ≤ e_0(1−p(u))+e_1(1+p(v)) ≤ e(2+D).
+
+The upper bound follows directly by moving the tail terms to
+the other side of the moment equation. This handles nonzero p at the
+midpoint and unequal masses simultaneously. Thus e≥hκ_r/2−w²/4+o(w²).
+For a mean minimizer the corresponding sector costs at least
+hκ_r−(1/2+1/4+1/6)w²+o(w²). This lower proof works in both regimes.
+
+* Rational damping and sparse support when rw grows
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad61f3e85a63
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+The two uses of rw→∞ in the analytic estimates are rσ→∞ and
+h/σ²→0 with σ=Aw. In z=exp(iθ) the rational weight has order-2m
+zeros at ±1 and order-m poles at ±b and ±1/b. The degree-r
+polynomial contributes possible poles of order r at zero and infinity.
+The Blaschke product J in the report cancels all interior poles.
+Reflection gives the exterior estimate since Q is real on the circle.
+
+On a disk of radius c/r centered on the circle, variation of log|J|
+is O(1+m/(rσ)). On the cσ disks at ±1 it is O(rσ+m). The choice of
+c and these bounds can be absolute because m/(rσ)→1. Cauchy on the
+first disks controls both terms of the angular second derivative.
+Division by the endpoint zero on the larger disks forces |sin θ_*|≥c'σ.
+This order of choices permits A to be increased to absorb the Taylor
+error C(w/sin θ_*)² by the deficit in the weight at the controlling
+node outside the middle. Inside it the error is O(w²).
+
+For the sharp derivative estimate the comparison cosine is the rational
+function (exp(iφ)J+exp(−iφ)/J)/2 times its amplitude. The pole count
+is 2r+4m, including zero and infinity. A matched point with strictly
+larger derivative magnitude for Q and the same sign lies strictly
+between extrema of the comparator. The neighboring extrema force two
+additional zeros in that interval, exceeding the count. The central
+phase increment in the derivative bound is O(mσ)=O_A(rw²). The inverse
+weight and change of variable cost less, so τ≤w+O_A(w³).
+
+Passing to N'≡1 mod 4 and even r' costs O(w/r+w/N)=o(w²) here.
+The resulting laws can be used at distance d by imposing just the
+original d-site parity flag in realization. With r'=2k the k odd
+constraints give a basic symmetric optimum on at most k added
+orbits. A nonzero signed annihilator needs r'+2 nodes, exhausting
+the bound and forcing alternation, with no added mass on the main
+nodes. Dual contact values therefore alternate on each side. On
+|x|≤T/r' the derivative estimate is ≤2r' eventually. This separates
+consecutive added nodes by at least 1/r', giving equality in the
+tail collision bound. Normalization gives e=τ/(2+τ) as required.
+
+* Contact construction when r²h is bounded
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad60347277a9
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+** Continuous extremizer
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5f4d9663cc
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+The face of the dual ball exposed by p has dimension at most r.
+Combining repeated nodes, fewer than r evaluations would force both
+Q'(u)=0 and Q(u)=0 for a polynomial with simple roots. Agreement on
+at least r contacts includes at least r−2 interior double zeros of
+the difference of any two extremizers. This ensures uniqueness for
+large r and permits differentiation of the maximum at the interior
+minimizer. In particular p''(u)=0.
+
+With r+1 nonzero coefficients the unique contact polynomial is ±T_r.
+All Lagrange coefficient signs persist locally, so the same polynomial
+would maximize the derivative nearby. The differentiated equation
+then gives a strict local maximum, impossible here. With r contacts,
+one missing endpoint would imply Q proportional to (x−b)p', whose
+derivative cannot vanish at u. The coefficients with both endpoints
+present have the signs of −Q(u)/Q'(t_j), in particular −,+ around u.
+
+In degree r the remaining critical point α=(1+u²)/(2u) lies outside
+the interval. After reflection α>1. Outward monotonicity followed by
+reversal supplies two distinct further roots of p²−1, both beyond α.
+The phase formula in the report follows by counting multiplicities
+and comparing leading coefficients. The ratio of the extreme speeds
+tends to one and their angular average is r−1. Hence the angular
+spacing is comparable to 1/r. Also p(u)→0 by the speed identity, so
+the two surrounding contacts stay at distances comparable to 1/r.
+Substituting the speed into p'' at interior contacts and p' at the
+ends gives comparable |Q'(t_j)|, including the endpoint factor two.
+The degree r−1 case uses the same estimates with constant speed.
+
+** Rounding, balancing and testing
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5ea3b1750e
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Write r²h≤C and J=floor(r^(1/8)) for the index of the movable contact.
+The gap l steps from an endpoint is at least c l/r² by angular
+spacing. Only O_C(1) gaps on either side need forced rounding and
+each costs at most 2h extra. The central insertion has the correct
+parity because the straddling signs are −,+.
+
+The discrepancy in the logarithmic derivative at the midpoint m is
+O_C(r²h) by the inverse-square sum. Each step of the movable node changes
+it with fixed sign and size comparable to r²h/J². A large C-dependent
+multiple of J² steps suffices and J²h=o(1/r). The residual discrepancy
+is O_C(r²h/J²), so |log R|=O_C(w²/J²+w³)=o(w²). There is no minimum
+size requirement on h.
+
+For the product comparison at an ordinary node, distant pairs cost
+O_C(hr² Σ_{n≥1} n^(−2))=O_C(1) in absolute log ratios. Pairs within
+O_C(h) are bounded in number and have old and new distances ≥c_C h.
+For the exceptional move the distance from its original node to any
+other is ≥c times their index difference divided by r, since it is in
+the middle. Thus even its own log product changes by O_C(J²w log r)=o(1).
+At the principal node the corresponding bound is O_C(w log r+Jw).
+This gives v_j≤C' h/(r|t_j−u|²) uniformly.
+
+For ordinary central contacts the summed testing loss is O_C(w³).
+For the moved contact it is O_C(J²w³) after its mass factor.
+For outer interior contacts use
+|cos θ−cos φ|=2|sin((θ+φ)/2) sin((θ−φ)/2)|. The first sine is
+≥c l/r even if the rounded node reaches an endpoint. Thus their
+summed loss is O_C((h/r)(hr²)²)=O_C(w³). Both endpoints together
+cost O_C(h²r)=O_C(w²/r). Each error is o(w²). Vanishing p''(u)
+controls translation of the midpoint by O(h), and R=1+o(w²) handles
+the other principal node. Consequently the total added mass is
+hκ_r+o(w²), equally split up to o(w²). Central spacing survives
+rounding and supplies the full 1/6 per sector as before.
+
+* Stability at the second term
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5d0abb58c2
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Suppose P=A_d(L)+o(w²). Both tails then satisfy
+
+  e_b=hκ_r/2−w²/4+o(w²),     Σ_{tail b} μ_b(j)²=(1/6+o(1))w².
+
+Indeed, the lower proof and monotonicity of 2e−e² force the displayed
+mass for the larger tail. For the midpoint test, p'≥r/2 throughout
+a fixed small multiple of 1/r about the midpoint by the second
+derivative bound and κ_r/r→1. Both 1−p(u) and 1+p(v) are bounded
+below by a positive constant by integration to either side. Since
+e(2+D)−D=o(w²), the smaller mass differs by o(w²). Each collision
+sum must now saturate its upper bound to attain the stated cost.
+Also the derivative norm at this midpoint is κ_r+o(rw) by the same
+test and symmetric Taylor estimate.
+
+For every fixed limiting atom and every sufficiently small fixed
+interval about it, a single grid node carries all but o(w) of the
+corresponding mass. Otherwise the squared mass in that interval
+would have a positive deficit on the w² scale by Σa_j²≤max a_j Σa_j.
+Grouping and exhausting the other intervals precludes compensation.
+Conversely the two mass asymptotics and this concentration imply the
+second-order cost, since the mass asymptotics already give P/w→1.
+This allows additional occupied nodes of negligible mass.
+
+* Parity check and a higher order consequence
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5cd8fefa2c
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Set k=r−1 and A=π/2. The reported κ_r=k for sufficiently large even
+r and κ_r=k+A²/(2k)+O(k^(−2)) for odd r both check out. In degree
+r the factors (α−x)/(β−x) and (α−x)/(γ−x) lie in (0,1), and each
+deficit is at most 2(1−D(x)/r). Logarithmic differentiation and the
+angular mean give D'=O(1/α), D''=O(1/α²). Thus D(u)=k+O(u²).
+The log derivative identity at u gives p(u)=O(|u|/r), so
+κ_r=k+ku²/2+O(u²+r u^4). For even r the odd part at zero proves
+the upper bound k and excludes nonzero u. For odd r take a critical
+point of cos(a)sin(ka) in (0,π/(2k)). At sin a the nodal polynomial
+(x²−1)T'_k has zero derivative. Thus derivative interpolation on the
+k+1 extrema of T_k is exact through degree k+1, with alternating
+coefficients, giving the stated upper bound. An extremizer of degree
+k would have to equal ±T_k. The identities Q'(u)=p''(u)=0 would
+give u=0, contrary to T'_k(0)=0 and p'(u)>0.
+Integration of D=k+O(1/k) then locates the positive choice of u at
+A/k+O(k^(−2)), using the upper bound to exclude later phase crossings.
+
+For odd r one can go further,
+
+  κ_r = k + A²/(2k) − 2A²/k² + ((13/2)A² + 5A⁴/24)/k³ + O(k^(−4)).
+
+In fact κ_r/r agrees with an analytic function of s=1/r up to
+O(r^(−c r)) for some c>0. The following argument supplies its defining
+equations. Write E for any error of that order, allowing c to decrease.
+
+** The two exterior crossings
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5b9ae87163
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Let p'(x)=C(x−α)∏_{j=2}^{r−1}(x−t_j), with 1<α<β<γ and α comparable
+to r by the location estimate. Then |C|≥κ_r/((α+1)2^(r−2)).
+Integration on [β,γ] gives
+
+  2=|p(γ)−p(β)| ≥ |C|(α−1)^(r−2)(γ−β)²/2.
+
+Hence γ−β=E. For B between β and γ, the function
+r(α−x)/(B−x) decreases in B. Its angular mean is
+r(1−(B−α)/√(B²−1)), by the tangent half-angle substitution.
+The mean of the exact D is bracketed by the two choices β and γ.
+Thus some B in that interval satisfies r(B−α)=√(B²−1). The speed
+and its first derivative on [−1,1] agree up to E with those of
+
+  D_0(x)=r−√(B²−1)/(B−x),
+
+by the explicit factorization and B−x≥α−1.
+
+** Two analytic equations
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5a7fd02561
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+Write u=sin a, t=cos a, θ=π/2−a and z=ra. Let ψ(θ) be the integral
+of √(B²−1)/(B−cos φ) from 0 to θ. Differentiation gives
+
+  cos ψ=(B u−1)/(B−u),     sin ψ=t q,     q=√(B²−1)/(B−u).
+
+Since (B−u)(r−q)=r(α−u)=r t²/(2u), putting δ=ψ−π/2 gives
+sin δ=u(1−2q/r) and cos δ=t q. With Φ the integral of the exact
+speed from 0 to θ, we have p(cos θ)=p(1)cos Φ and
+Φ=kπ/2−z−δ+E. At the minimizer p''(u)=0 gives
+
+  cot Φ = (t D'(u)/D(u)+u/t)/D(u)
+        = sin δ/(rt−cos δ)+E.
+
+Here D_0'(u)/D_0(u)=−2u q/(r t²). Since k is even and z→A, the
+branch is z+δ=A+arctan U+E for U=sin δ/(rt−cos δ). Therefore use
+the following exact analytic system near (s,z,δ)=(0,A,0),
+
+  a=sz,   t=cos a,   U=s sin δ/(t−s cos δ),
+  sin δ + 2s tan a cos δ = sin a,
+  z + δ = A + arctan U.
+
+The Jacobian in (z,δ) at s=0 has rows (0,1) and (1,1). The implicit
+function theorem gives a unique local analytic branch. The true
+(z,δ) differs by E from that branch by bounded local inversion. Thus
+on the branch
+
+  κ_r/r = (t−s cos δ)/(t²√(1+U²)) + E
+
+by |p'(u)|=D(u)|sin Φ|/t. This determines every fixed inverse power.
+For the displayed terms use δ=a−2a/r+O(k^(−4)) and
+U=a/k+O(k^(−3)). The second equation gives
+a=A/k−2A/k²+7A/k³+O(k^(−4)). Now q=1+2A²/k³+O(k^(−4)),
+so expanding (r−q)sec(a)/√(1+U²) yields the coefficients above.
+
+* Secondary check of the peak reduction
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad596687105f
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+I find the joint upper-budget criterion and π/2 endpoint valid.
+
+1. Necessity uses v−u=O(h) for P=O(w), without any centrality
+   assumption. The affine contraction keeps the arccos Taylor error
+   O_ε(n(x−u)²), reduced by the cutoff to O_ε(n/l²). The sector
+   shift costs O_ε(w²) after multiplying by the tail mass. Summing
+   the two sector inequalities cancels the factor two in the leakage
+   expansion. All 2kλ are admissible by within-sector periodicity.
+2. Drop the zero atom before smoothing. Cesàro averaging then gives
+   K≥m_ρ, so attenuating a positive cosine coefficient costs at most
+   the available slack. With the stated Fourier normalization the
+   signed multiplier has first sine coefficient 2/π. The triangle
+   transform vanishes at its support boundaries, including the
+   possible third-harmonic contribution at |ξ|=1. The derivative
+   identity therefore holds throughout the closed frequency band.
+3. For the correction LP, multiplying by (1−x²)^m keeps the
+   controlling sign. When m=ceil(Crw), the angular displacement at
+   a maximum is controlled because h s²/m²≤(s/r)²/C with s=r+2m.
+   Outside the center the sampled weight ≤8/9 absorbs the error.
+   The resulting uniform bounds on F,F' justify the compact Riemann
+   estimates. The binomial domination argument gives primal
+   feasibility for every preliminary sample, including at the main
+   nodes. Added mass perturbs both costs by at most a constant times
+   that mass.
+4. Frequencies reduce to [0,π/(2Δ)] by differences in 2ΔZ. On
+   this interval partial summation bounds the scaled high frequency
+   cosine sum by O_{R,T}(1/ξ), uniformly in the arbitrary phase shift.
+   This permits a limsup at fixed density and truncation, followed
+   by T→∞ and removal of smoothing. The cosine deficit series then
+   gives K≥π/2, with equality only for the uniform measure after
+   deleting any zero atom. The mean endpoint and MK=2 equality cases
+   follow from the sine support and nearest-multiple tests as stated.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277bf-2b70-7251-8dd2-ad5899932eaa
+:ADDED: [2026-12-14 Mon 20:29]
+:END:
+
+The ej + tt check asked whether equality forces a single node in each
+limiting tail cluster and whether the two exterior crossings supply
+independent algebraic corrections. Both questions are settled above.
+Concentration is asymptotic in mass. The exterior separation affects
+no fixed inverse power in the expansion. No unresolved proof defect
+remains in the checked claims. A priority assessment and a formula
+for the finite-r minimizer beyond the analytic approximation are
+separate questions.
