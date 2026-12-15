@@ -1,0 +1,159 @@
+#+title: C1654 | Counting simultaneous nonvanishing fields
+#+date: 2026-12-15
+
+0 full text. Eight external sources and the local draft read in part.
+Directed comparison only. The simultaneous field question already
+occurs for newforms. The log factor is standard field-counting mass.
+The mathematical distinction to emphasize is retaining every order-p
+inertia choice while ensuring simultaneous nonvanishing for all
+characters in higher degree. No general sharpness for all qualifying
+fields follows. This is supporting evidence, with no change to a
+novelty ledger or public wording.
+
+* Comparison and inference
+:PROPERTIES:
+:ID: org:01a27b1b-b3c3-7315-bc08-9aa902ad86f8
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+Partial, local working files papers/odd-symmetric-nonvanishing,
+odd_symmetric_nonvanishing.tex 135–168 SHA-256
+5233599c77f6aea09259fb9c35eea1b9bbd4cb032a9497d251da822f124cc744,
+sections/fields.tex 1–60
+31b66d261df7320d5ec26f7bb71371238146efc5a210f611dae6e8a2fc1a8f28,
+sections/measure.tex 115–134,141–160
+ea211e40715f0cdd41c2f18086cb1cd5c9862f19f8c233fedbc890a057c349a5.
+Here δ is absolute density, w=|G[p]|−1 and h=1/a=|G|(1−1/p).
+
+My observation. The lower bound has matching order *within the sieve*.
+Allow every G-field with order-p inertia confined to the chosen set P
+outside finitely many primes, with no L-value constraints. By the
+cyclotomic description, at each tame q the homomorphism on the local
+unit group has at most w choices of order p and at most |G| of greater
+order. Fixed exceptional primes contribute boundedly because the
+groups of local units modulo their |G|-th powers are finite.
+For f(d)=μ²(d)w^{ω(d)} supported on integers with prime factors in P,
+  ∑_{d≤Y} f(d) log d ≤ w ∑_{b≤Y} f(b) ∑_{q prime≤Y/b} log q
+                  ≪ Y ∑_{b≤Y} f(b)/b ≪ Y (log Y)^{wδ}.
+Use Chebyshev and the same Mertens product as the draft. Below √Y
+use √Y times the last harmonic sum. Thus the unweighted count is
+≪ Y(log Y)^{wδ−1}. For any product D of discriminant contributions
+q^{|G|(1−1/e)} of inertia e>p, use Y=(X/D)^a. The series of D^{-s}
+with assignment multiplicity converges for s=a−ε>0 small ε, since
+the finite set of possible exponents is strictly above h. Up to √X
+the log is comparable to log X. Beyond √X discard any negative log
+exponent using log(2Y) and save X^{-ε/2} in the D-sum. This gives the
+matching upper bound. Hence a positive lower proportion in this
+restricted family, even compared with allowing arbitrary larger tame
+inertia. For unrestricted order-p inertia δ=1/(p−1). The residual
+sieve may strictly reduce δ.
+
+* Primary comparisons
+:PROPERTIES:
+:ID: org:01a27b1b-b3c3-7315-bc08-9aa882cc470c
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+All external entries below have depth partial. Each identifier
+arXiv:IDvN gives cache key arXiv:ID, URL https://arxiv.org/pdf/ID,
+PDF SHA-256 and line numbers of its cached pdftotext. Comparison
+confined to these versions. Inferences on applicability are mine.
+
+- Partial. Fischer–Nordentoft arXiv:2606.31646v1
+  bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339.
+  Intro 34–109, §5 2438–2512, 2574–98, 2632–66, 2709–56.
+  Theorem 5.3 already has the all-characters simultaneous field
+  assertion for even-weight newforms under orderly-prime hypotheses
+  and nonzero central seeds, with X^a/(log X)^κ for some κ<1.
+  The final count varies one cyclic factor over a fixed old field.
+  Do not transfer numeric log formulas from (1.2)–(1.3) or Lemma 5.1
+  to the draft. The first display and §5 differ by one log power,
+  and largest cyclic order does not determine |G[p]|. On PDF p.25
+  (also checked via pdftotext -layout), Lemma 5.1 prints αb−1 in
+  the denominator. For G=C_p, α relative among q≡1 mod p,
+  the elementary calculation above gives exponent α−1 in the
+  numerator. The stated qualitative κ<1 target is consistent with
+  that correction.
+- Partial. Kriz–Nordentoft arXiv:2310.20678v3
+  327b7e0e0d4e24fe2f2a101de3528176b2e0345cc0e9a842b98374f718a93edf.
+  197–210 Theorem 1.2 simultaneous elliptic twists by conductor,
+  3962–4018 Lemma 5.7 and proof through (5.23), Euler weight h−1
+  with density among all primes. At prime order this gives the
+  same local multiplicity. Use Frobenian sets here, without relying
+  on Tauberian conclusions from mere natural density.
+- Partial. Ray arXiv:2109.00830v2
+  dbd35d4f3b64b4d59f14fc26f058664193f943ee020066bccf1ac2622ec1443d.
+  1–6, 52–79 Theorems A–C concern arithmetic stability and
+  Selmer growth for cyclic extensions. These formulations do
+  not give a simultaneous analytic discriminant count.
+- Partial. Frei–Loughran–Newton arXiv:1508.02518v4
+  dca00f7b78eeebc8a2f4329ff5e6f219dc3b71b006a7f8ca3ea77ededbf93018.
+  1–9, 215–258 (1.3), Theorem 1.7 and discussion. With all
+  conditions unrestricted this gives the benchmark polynomial
+  degree w/(p−1)−1 over Q. Condition (1.4) keeps all local types
+  with inertia dividing p almost everywhere, which can fail for P.
+- Partial. Tavernier arXiv:2407.14341v1
+  1cab803bcdb125c0a6d62224955c956d37d692f06368fb053c68a49201bf9ee3.
+  1–6, 43–60 conductor convention, 101–135 Theorem 1.3 and
+  discussion, 892–920 Proposition 3.6 and proof. Frobenian
+  conductor weights yield a mean of (|Hom(F_q^×,H)|−1)f(q).
+  For H=G[p] and the selected prime indicator this is exactly
+  wδ, without disjointness. Conductor ordering agrees after
+  taking the fixed power h for this elementary abelian group
+  away from wild primes. General G requires distinguishing
+  inertia orders. No positivity assumption imported.
+- Partial. Tavernier arXiv:2507.00448v1
+  81aeb55c28e6b1e229e6cd34083e65e4c871b2aff852a31d28c88acd221cee7b.
+  1–14, 70–104 Theorem 1.1 on maps with fixed allowable tame
+  inertia subset, minimal-weight orbit exponent. 239–272 Theorem
+  1.4 requires balanced height and continuity set. A restriction
+  on the primes allowing minimal inertia can have zero limiting
+  proportion. Such a ratio does not determine its log exponent.
+- Partial. Alberts–O'Dorney arXiv:2102.11223v2
+  8e4cdcc3655baf0c0168cf6e0fd608f2f37bf4e8f1770077baeea1a948a04697.
+  1–10, 50–168 Theorem 1.1 and Corollary 1.2(i), 1131–85
+  rightmost singularity discussion. Closely related general
+  counting machinery, Frobenian local conditions constant on
+  unramified cosets, including surjectivity. Theorem 1.1 calls
+  b an integer, whereas the restricted sieve mean may be fractional.
+  No reliance on this wording or verification of its dependencies.
+- Partial. He arXiv:2607.16079v2
+  9a671fcb64cdfafa7d87fb253f10c61e86c67d0453ada5f980204ec85f0f7350.
+  1–9, openings at 106 and 145, 266–293 Theorem 1.4. This
+  continuity-set comparison concerns averaged global function
+  field counts, outside the rational discriminant application.
+
+* Screen
+:PROPERTIES:
+:ID: org:01a27b1b-b3c3-7315-bc08-9aa7a860f990
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+2026-12-15 web.run search_query one q per call. Count of returned
+header lines containing literal “(http” before deduplication, then
+response_length and verbatim q. 170 hits including repeats. Screen
+on returned heading or page fragment and URL, with snippets for
+triage. Promote direct simultaneous field or character counts,
+nearby rational cyclic stability and abelian field statistics with
+Frobenian or ramification restrictions. KN and FN also targeted
+directly from the draft. Selected nearby results only. No citation
+graph inference. MathSciNet NOT COVERED (institutional), Google
+Scholar (automated access restrictions) and direct zbMATH searches
+not covered. No journal-version checks, no failure to access any
+targeted preprint, no exhaustive negative.
+
+- 13 short | "Diophantine rank stability" abelian extensions "discriminant" nonvanishing elliptic curves horizontal log power Fischer Nordentoft
+- 1 medium | "abelian extensions" "rank stability" elliptic curves counting lower bound cyclic primes discriminant site:arxiv.org
+- 3 medium | "simultaneous non-vanishing" "abelian" extensions discriminant Nordentoft rank zero site:arxiv.org
+- 10 medium | "abelian extensions" Frobenian primes ramification counting discriminant distribution Wright Wood site:arxiv.org
+- 10 medium | "abelian extensions" "ramification" restricted primes counting discriminant logarithmic Frei Loughran site:arxiv.org
+- 2 medium | "positive proportion" "rank stability" cyclic extensions elliptic curves nonvanishing twists modular forms conductor site:arxiv.org
+- 6 medium | "non-vanishing" "symmetric powers" horizontal abelian extensions twists ordering discriminant site:arxiv.org
+- 7 medium | "non-vanishing" twist "Fischer" Nordentoft abelian extensions count logarithm December 2026 site:arxiv.org
+- 18 medium | "counting" "abelian extensions" "frobenian" discriminant restricted ramification primes Tavernier Rome Wright
+- 19 medium | "abelian extensions" "frobenian" counting local restrictions discriminant arithmetic functions ramification Wright number field statistics
+- 18 medium | "non-vanishing" "horizontal" Nordentoft Krysenda logarithmic exponents twists modular forms
+- 24 medium | counting elliptic curves rank zero cyclic extensions Q lower bound densities primes discriminant Mazur Rubin Ray rank stability prime power
+- 19 short | "Abelian number fields with frobenian conditions" arxiv Tavernier
+- 18 medium | "abelian" "discriminant" "frobenian" counting local conditions Galois modules Alberts theorem ramification primes general number fields arxiv
+- 2 short | site:arxiv.org "Harmonic Analysis and Statistics of the First Galois Cohomology Group"

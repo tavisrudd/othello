@@ -1,0 +1,215 @@
+#+TITLE: C1654 — Abelian towers, local constraints and stable points
+#+DATE: 2026-12-15
+
+* Scope and conclusion
+:PROPERTIES:
+:ID: org:01a27b1b-b3cf-764c-98b6-a7b935143005
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+Full text count 0. Ten external works and two local files were read in part.
+This is a directed comparison for =odd-symmetric-nonvanishing=. The external
+claims below concern the indicated preprints. No graph inference, general
+absence claim or change of a priority verdict is intended.
+
+The field construction alone has close antecedents. [CF] already realizes
+the indicated product, even arbitrary countable products of finite solvable
+groups, with total reality, finite local degrees and Northcott. [KK] records
+the finite tame locally cyclic realization result, with inertia equal to
+decomposition at ramified primes. Do not transfer that last equality to
+every ramified prime of [L2]. A correction coordinate can have proper
+inertia in the cyclic factor.
+
+[MR] already constructs infinite extensions preserving all points with a
+prescribed finite splitting set. Its tower is cyclic over the preceding
+field, with strictly increasing order primes. [MRS] treats character
+criteria for infinite abelian extensions and includes a conjectural general
+picture. [FN] gives simultaneous nonvanishing for all characters of a
+prescribed finite abelian group. In degree two its proof supplies almost
+the entire analytic induction below. The comparison to foreground is the
+compatibility of all characters in a single extension, with the higher
+symmetric powers and the local conditions.
+
+* Deductions by this auditor
+:PROPERTIES:
+:ID: org:01a27b1b-b3cf-764c-98b6-a7b8b1220040
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+1. For the field properties alone one can take a single fresh conductor
+   prime per cyclic factor in [L2], omitting the analytic tests. Choose it
+   to split in the old cyclotomic field and the indicated radical field
+   while having class \(C\) in \(F\), using the intersection lemma there
+   and Chebotarev. Take the unique subfield of the new prime cyclotomic
+   field of degree \(\ell^m\). Old ramification splits in the new factor
+   by the power conditions. This already gives the order bound via
+   \(h\), the height exclusion and cyclic local groups, even equality
+   with inertia at ramified primes. Realizing all finite quotients here
+   means all finite abelian groups supported above the cutoff. The product
+   has no continuous quotient \(\mathbb Z_\ell\), since the dense direct
+   sum is torsion.
+
+2. [CF] §2 suggests an additional simultaneous constraint. Before each step
+   select a fresh finite block of primes split in the current finite field
+   with \(\sum 1/q\ge1\), possible by Chebotarev and partial summation.
+   Put these and all preceding blocks into every subsequent splitting set
+   \(V\). This preserves the proof in [L2] and makes the completely split
+   primes have divergent reciprocal sum, hence also the divergent sum in
+   [CF] (1.1). Their upper natural density among primes is still zero by
+   bounding it by the reciprocal degree of every finite stage.
+
+3. In weight two use the newforms associated to the quadratic twists.
+   At a finite stage take their twists by *all* old characters. Conductors
+   of old characters are coprime to the initial levels, and the old seed
+   values are nonzero. At each fresh conductor prime split in the old
+   field, the orderliness test [FN] Definition 2.1 reduces to that for
+   the initial forms. A positive-density supply with order at least \(m\)
+   follows from the local supply argument of [L2] in this case. Thus in
+   [FN] Theorem 5.3 one can enter after (5.7) without using the decreasing
+   order of the prime divisors. Use Theorem 4.4 on this sequence, multiply
+   the finitely many measures in one finite local coefficient extension,
+   and project each coordinate to order \(\ell^m\). The product has
+   nonzero augmentation. Theorem 3.2 corrects a full-order character on
+   a coordinate outside the finite correction support, simultaneously
+   for all powers. All the coordinates respect \(V\), including the
+   correction. This needs no uniform coefficient field across stages.
+   The finite counting theorem alone does not give nested choices.
+   This is an adaptation of the cited results, conditional on the local
+   supply argument, not an assertion that [FN] states the infinite theorem.
+
+4. [FN] Corollary 6.3 gives finiteness at each finite stage in the rational
+   weight-two case. [R] Corollary 2 gives a single finite torsion group over
+   the full cyclotomic extension containing the tower. Taking the bound
+   larger than its cardinality forces the action on each finite point set
+   to be trivial. The two split good primes in [L2] give a direct explicit
+   substitute. In particular the passage from finiteness to equality
+   needs no new torsion theorem.
+
+* Access and individual read depths
+:PROPERTIES:
+:ID: org:01a27b1b-b3cf-764c-98b6-a7b7d876051b
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+All external items were accessed 2026-12-15 from the shared litcache PDF
+text extractions under =/tmp/persistent/tavis/lit-search/text=. The key
+is the arXiv identifier in each link without its version suffix, with
+prefix =arXiv:=. Digests are PDF SHA-256. Line ranges refer to the cached
+extractions. Only the passages specified below are relied upon.
+
+- [CF] [[https://arxiv.org/abs/2005.10609v2][Checcoli and Fehm, On the Northcott property and local degrees]].
+  Read depth =partial=. §1 lines 50–65, 70–88, Theorems 1.1–1.2,
+  Corollary 1.3. §2 lines 230–249, 254–273, 279–312, Theorem 2.2,
+  Corollary 2.3, construction and remarks. The increasing splitting
+  cutoffs are explicit. SHA-256
+  =c22365a75fb28bb6d4e45432f6739c76a1f7b9d900265791e3efa70bf2a16624=.
+- [C] [[https://arxiv.org/abs/1708.09216v1][Checcoli, A note on Galois groups and local degrees]].
+  Read depth =partial=. Introduction, Theorem 1, lines 78–96.
+  Includes odd abelian factors and local bounds at a set of primes.
+  Distinguish bounds prime by prime from one bound independent of the prime.
+  SHA-256 =fd9ef0d61cbe63168ebf651aae3413b90a15c37dc179836d3a2863253892b03c=.
+- [W] [[https://arxiv.org/abs/2310.11337v1][Widmer, On the Northcott property for infinite extensions]].
+  Read depth =partial=. Discussion after Theorem 3, lines 147–154.
+  The finite exponent criterion there cannot be applied directly to
+  this product. SHA-256
+  =7af27af32881bc2742cca4dfcd6f03b068318e61e414c87c68635c29061aa40f=.
+- [KK] [[https://arxiv.org/abs/1911.08742v3][Kim and König, On Galois extensions with prescribed decomposition groups]].
+  Read depth =partial=. §5, Theorem 5.1, lines 543–550. The theorem
+  as recorded there is for finite solvable groups over number fields.
+  No independent check of the historical attribution. SHA-256
+  =17845410da583cf18a5611de7345f14331707146cf72fda56f109b18e1a1c8c3=.
+- [AK] [[https://arxiv.org/abs/2209.08293v2][Arias-de-Reyna and König, Locally cyclic extensions with Galois group GL2(p)]].
+  Read depth =partial=. Introduction lines 29–31, Theorem 1.1 lines
+  44–46. The displayed family has a different finite Galois group.
+  SHA-256 =157eda7c26f58fe2700b4db30581069663ad28c5f15b8d30bd183dbf4de16001=.
+- [MR] [[https://arxiv.org/abs/1503.04642v3][Mazur and Rubin, Diophantine stability]].
+  Read depth =partial=. §1 Definition 1.1 and Theorem 1.2, lines
+  66–80. §4 Theorem 4.1 and proof, lines 453–482, and following
+  applications through line 502. The finite splitting condition is
+  part of the infinite result. SHA-256
+  =3f84ac2a0f92592c68b15b1c35a51d15ee8ccb7b28094f8b2e4e20f8612363ce=.
+- [MRS] [[https://arxiv.org/abs/2208.09963v3][Mazur, Rubin and Shlapentokh, Existential definability and diophantine stability]].
+  Read depth =partial=. §1 lines 149–170, §16 lines 2791–2831 and
+  2843–2873. Lemmas 16.2 and 16.4 detect rank growth and finite
+  generation by characters. Theorem 16.5 includes cofinite individual
+  cyclic stability for non-CM elliptic curves. Conjectures 16.6–16.7
+  and Consequence 16.8 must be kept separate from that theorem.
+  SHA-256 =ffff534a6645e66fdc21c0a67323692792465912e1896d3e58862cf927ad560c=.
+- [Ray] [[https://arxiv.org/abs/2109.00830v2][Ray, Arithmetic statistics and diophantine stability for elliptic curves]].
+  Read depth =partial=. Introduction Theorems A–B, lines 52–68.
+  Rank-zero non-CM elliptic curves, density-one stability and a
+  refinement with nontrivial rational torsion in the stated cyclic
+  setting. SHA-256
+  =dbd35d4f3b64b4d59f14fc26f058664193f943ee020066bccf1ac2622ec1443d=.
+- [R] [[https://arxiv.org/abs/math/9803169v1][Ruppert, Torsion points of abelian varieties in abelian extensions]].
+  Read depth =partial=. Abstract and §1 theorem, Corollaries 1–2,
+  lines 1–31. Corollary 2 suffices for the cyclotomic torsion bound.
+  SHA-256 =11fa868b6f774a38e147bd937cebb7383c3bc8ad2f5e6c9b4eeece11b020bb88=.
+- [FN] [[https://arxiv.org/abs/2606.31646v1][Fischer and Nordentoft, Diophantine rank stability and non-vanishing of L-functions]].
+  Read depth =partial=. §1 Theorems 1.1, 1.3–1.4 and discussion,
+  lines 80–98, 182–198, 238–253, 350–363. §2 Definition 2.1 lines
+  384–393. §3 Theorem 3.2 lines 1396–1409. §4 Theorem 4.4 opening
+  and newform application lines 1942–1962, 2221–2257. §5 Theorem 5.3
+  through the correction and compositum, lines 2574–2726, Theorem
+  5.4 and Remark 5.1 lines 2756–2792. §6 Corollary 6.3 lines
+  2917–2942. SHA-256
+  =bc3e418d962cd04f6a1daab80bb03c64dc83ecf508bec7d56e8e3fb85cba7339=.
+- [L1] =papers/odd-symmetric-nonvanishing/odd_symmetric_nonvanishing.tex=.
+  Read depth =partial=. Local working tree at =8d6af48636aa=, lines
+  69–110, seed and tower statements. SHA-256
+  =5233599c77f6aea09259fb9c35eea1b9bbd4cb032a9497d251da822f124cc744=.
+- [L2] =papers/odd-symmetric-nonvanishing/sections/fields.tex=.
+  Read depth =partial=. Local working tree at =8d6af48636aa=, lines
+  72–187, intersection lemma, infinite construction and point
+  corollary. SHA-256
+  =31b66d261df7320d5ec26f7bb71371238146efc5a210f611dae6e8a2fc1a8f28=.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27b1b-b3cf-764c-98b6-a7b60ec7fa6b
+:ADDED: [2026-12-15 Tue 12:09]
+:END:
+
+2026-12-15. Shared cache seed via =litcache.py list= filtered by
+=rg -i 'Northcott|Diophantine stability|local degrees|diophantine rank stability|torsion.*abelian extension' | head -n 10=
+on key and title rows, two initial matches [MR], [FN]. A repeat after
+the additions displayed five hits, including [CF], [C] and [W].
+
+Web search via web.run, one medium-response query per line. Counts are
+URL-bearing result blocks returned / screened, splitting at runs of 30
+or more hyphens and retaining blocks containing =https://=. Screen
+the first five or fewer, first heading line up to 145 characters
+including any visible URL, duplicates retained, 198 blocks and 88
+screened. Manual promotion favored theorem-bearing preprints on
+product realizations, finite local degrees, locally cyclic inverse
+Galois problems, stable points and simultaneous twists or cyclotomic
+torsion. Skip unrelated group theory, software, computations for
+particular torsion structures, general heights and repeated links.
+The screen is targeted and selective. Exact query strings follow.
+
+#+begin_example
+1. [10/5] site:arxiv.org Northcott property infinite abelian extensions prescribed Galois group local degrees all primes splitting Widmer Checcoli
+2. [10/5] site:arxiv.org infinite Galois extensions prescribed local behavior finite local degrees direct product Checcoli
+3. [7/5] site:arxiv.org "locally cyclic" abelian extensions Q decomposition groups tame ramification all finite abelian groups
+4. [10/5] site:arxiv.org "Diophantine stability" infinite abelian extensions elliptic curves torsion fixed points prescribed splitting finite primes
+5. [10/5] site:arxiv.org "Northcott" "elliptic curves" torsion rank stable infinite abelian fields Mordell Weil
+6. [6/5] site:arxiv.org "locally cyclic" realization abelian solvable groups Q Kim Koenig tame splitting
+7. [22/5] number fields "locally cyclic" solvable groups Shafarevich extension Sonn König decomposition groups Galois realization
+8. [10/5] site:arxiv.org infinite abelian extension "Diophantine stability" abelian variety rank growth large abelian elliptic torsion cyclotomic
+9. [7/5] site:arxiv.org "Northcott" "splitting" infinite ramification local degrees Galois Checcoli properties prescribed splitting primes totally split
+10. [2/2] site:arxiv.org "On Galois extensions with prescribed decomposition groups" cyclic decomposition groups
+11. [10/5] site:arxiv.org elliptic curves rank zero infinite abelian extension "torsion" all cyclic degree primes modular symbols Mazur Rubin Larsen
+12. [1/1] site:arxiv.org "Diophantine rank stability" infinite abelian number field elliptic points Nordentoft
+13. [18/5] "infinite abelian extensions" "diophantine stability" elliptic curves rank Q nonvanishing Mazur Rubin Heuristics 2026
+14. [13/5] "elliptic curves" "infinite abelian" "finite rank" Mazur Rubin modular symbols 2026 elliptic curve
+15. [14/5] "abelian extensions" "Northcott" local degrees infinite Galois primes "diophantine stability" 2026
+16. [18/5] "infinite abelian" "non-vanishing" twists elliptic curves cyclic extensions Nordentoft stability 2026 rank zero
+17. [10/5] site:arxiv.org elliptic curves torsion trivial over abelian extensions large prime degrees E(Qab) Galois Mazur torsion finite
+18. [10/5] site:arxiv.org "elliptic curves" abelian fields "modular symbols" conjectures Mazur Rubin statistical arithmetic
+19. [10/5] site:arxiv.org "torsion" abelian extensions abelian varieties cyclotomic Ribet finiteness number fields
+#+end_example
+
+All ten promoted preprints were available. No check of other editions,
+of later citations or of unscreened results. MathSciNet, zbMATH Open
+and Google Scholar were NOT COVERED. These limits leave priority beyond
+the comparisons above open. No ledger or public surface changed.
