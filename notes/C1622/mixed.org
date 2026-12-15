@@ -1,0 +1,83 @@
+#+title: Sharp fraction of lost directions · one changing letter and local cleaning
+#+date: 2026-12-14
+
+* Joint statement
+:PROPERTIES:
+:ID: org:01a277d0-b8b6-7652-bbfb-d1db23f2bae5
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+For bounded qubit sites, check weights and incidences, fix a covering update family and a prescribed Pauli P with \(h=t_P>0\). Choose the logical Pauli witness Q commuting with \(\mathcal G_{h-1}\) and anticommuting with P. Suppose we can partition the sites into r≥2 classes with the following properties, with constants uniform along the family.
+
+1. Each of the first r−1 classes is correctable (every logical Pauli cleans off it).
+2. On the last class together with one allowed set J and at most \(\lfloor\lambda h\rfloor\) further sites, every supported Pauli has compression commuting with Q, for some fixed \(\lambda>0\).
+3. Each completed check block \(B_i\) can be partitioned into at most s correctable pieces, allowed to depend on i. They need not be restrictions of the first partition.
+
+For any fixed
+\[
+                    0<\beta<\min(2^{2-r},2^{1-s})
+\]
+there is \(c>0\) such that at all sufficiently large h some vertex has at least \(\lceil\beta N\rceil\) squared singular values at most \(e^{-ch}\), for logical dimension N. Equivalently one subspace of that dimension has exponentially small survival for all unit vectors at once. The estimate transfers to continuous product paths when the allowed changes are singletons. The common subspace is chosen at the bad vertex. For the examples below the supremum fraction \(2^{2-r}\) when \(s=r-1\) is sharp, for each \(r\ge3\). In fact the example with \(N=2^{r-1}\) loses exactly two dimensions.
+
+Here we use the local energy estimate of [[file:quantile-check.org][the local cleaning proof]] under hypothesis 3. Alternatively for \(d>qw\) one may omit hypothesis 3 and the \(2^{1-s}\) restriction, since energy already follows from a single good singular value. Without the local lemma, the argument in [[file:quantile.org][the first quantile proof]] suffices for \(\beta<1/(2\ell)\). In each case the consequence used below is that if fewer than \(\beta N\) singular values at a vertex are at most \(a=e^{-ch/2}\), then \(e(U)\le C' ch\).
+
+A common graph colouring satisfies the hypotheses at large h when every single site is detected. In a class with at most one site per check, supported centralizers split across sites. To ensure property 2 when J can be large, one should not simply charge all checks touching J to the small extra budget. For singleton updates the bound is immediate. Every last-class site away from the extra sites and their neighbouring checks, counting the singleton among the extras, is an individual centralizer in any surviving term. It is therefore removable. The remaining support is at most \((1+D)(1+\lfloor\lambda h\rfloor)\), which is less than h for small enough \(\lambda\) and large h. For larger updates use property 2 as stated or the weaker conclusion of [[file:quantile.org][the first argument]] with all colours removed.
+
+* Reference and mixed words
+:PROPERTIES:
+:ID: org:01a277d0-b8b6-7652-bbfb-d1daf0ba1ea1
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Suppose every vertex has fewer than \(\beta N\) singular values at most a. Use the parity relative to Q from [[file:quantile.org][the first argument]]. For adjacent vertices U,W start with
+\(Y=A(U),\ Z=A(W)\).
+At each colour take all children, with R running over all Hermitian logical Paulis represented off that colour,
+\[
+                  Y'=Y R Y^* R,\qquad Z'=Z R Y^* R .
+\]
+The same R is used in both words. At depth j the reference Y has \(p=2^j\) non-Pauli letters, all from U or its adjoint. The mixed Z differs only at its first letter. The underlying physical reference word is supported off all j colours by the product commutator rule. The underlying mixed one differs on the left by \(WU^*\), supported on J. Thus at depth r−1 the physical mixed word is supported on the last class and J.
+
+Every mixed leaf has minus part at most \(\delta=e^{-\gamma h}\) for some fixed \(\gamma>0\), provided c is sufficiently small. To spell out the slight change to [[file:../../papers/transversal-survival/relations.tex][the short-word lemma]], a compressed product with physical product H equals
+\(V^*\Pi_1\cdots\Pi_{k-1} H V\)
+with \(\Pi_j\) the code projectors conjugated by physical prefixes. Replace projectors from the LEFT, applying the adjoint of the partial approximation to V in the error estimate. The prefixes have energy at most a constant times ch by the triangle inequality and the energy bounds. The sum of the interpolation degrees times w is at most \(\lfloor\lambda h\rfloor\), using the paper's geometric schedule in reverse order and shrinking the initial proportionality constant. At the j-th step the preceding adjoint approximants applied to V have at most \(Dw\sum_{i<j} k_i\) failures. The suffix of exact projectors followed by H is a contraction. The same exponential estimates apply. Each fully replaced term is supported on the union allowed by property 2, hence commutes with Q upon compression. Replacing right to left without modification would wrongly assume that HV has few failures.
+
+If every mixed child of a pair has minus norm at most b, then
+\[
+                   \|Z_-\|\,\|Y_+\|_f\le b.
+\]
+Indeed as in the first quantile proof use R and QR up to phase to separate the two terms, giving \(\|Z_- R Y_+^*\|\le b\). Take adjoints and average squared norms on a maximizing vector of \(Z_-^*\). This uses the full logical Pauli twirl independently at each node. No lower singular bound at a mixed node is required.
+
+* No loss of rank at the changing letter
+:PROPERTIES:
+:ID: org:01a277d0-b8b6-7652-bbfb-d1d9f3cc0806
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Let \(p_*=2^{r-2}\), \(b_0=\sqrt{1-p_*\beta}>0\). Suppose the current reference root satisfies \(\|A(U)_-\|\le a^{p_*}/(2p_*)\). At every nonleaf reference node of length p, at least \((1-p\beta)N\) singular values are at least \(a^p\) by intersecting preimages under suffixes. Replacing the p non-Pauli letters by their plus parts changes the word by at most \(p a^{p_*}/(2p_*)\) in operator norm. The resulting word is even because the Pauli signs cancel. Therefore
+\[
+                    \|Y_+\|_f\ge b_0 a^p/2.
+\]
+There is no second rank discard. Descend from mixed leaves to the changing root. This gives
+\[
+       \|A(W)_-\|\le (2/b_0)^{r-1}a^{-(2p_*-1)}\delta
+                     < a^{p_*}/(2p_*)
+\]
+for all sufficiently large h after choosing c with \((3p_*-1)c/2<\gamma\). The hypothesis propagates from the identity through an arbitrary number of vertices. At P the norm is one. This proves the result. The mesh and singular-value argument is unchanged.
+
+* Sharpness with m+2 colours
+:PROPERTIES:
+:ID: org:01a277d0-b8b6-7652-bbfb-d1d80c4bf652
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+Use the FIRST construction of [[file:two.org][the repeated shares example]], with \(m=r-2\), \(r\ge3\), \(L\ge2r\). It has r−1 shares per row, each enlarged by the local parity isometry. For the global colouring, omit one colour per row and distribute all the others bijectively over the shares. Omit each colour on at least \(\lfloor L/r\rfloor\) rows. Each colour alone is detected. Its diagonal reductions are message independent by independence of the masks across rows and uniformity of a single share. An entirely missed row kills all cross reductions. Each colour plus one singleton and at most \(\lfloor h/(3r)\rfloor\) extra physical sites still misses a whole row for large L. Hence no supported Pauli can reverse the target bit, and the logical Z reading that bit is a valid Q. Here \(h=L-1\). This argument avoids any assertion that an unbroken column of shares in the first model is detected.
+
+For the local partition, each generator acts on at most two rows. On those rows group the physical sites by their original r−1 share indices, ignoring global colours. Each local piece is detected by exactly the same argument, since at least one row lies outside the check. Thus \(s=r-1\) regardless of the expanded share size. In this example \(\beta\) can approach \(2^{2-r}\) from below and \(N=2^{r-1}\), forcing at least two bad directions. The explicit path keeps the other N−2 singular values above a fixed constant. This proves sharpness of the supremum. Taking independent spectator copies with identity paths multiplies both dimensions by the same factor if desired.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a277d0-b8b6-7652-bbfb-d1d70adbaab2
+:ADDED: [2026-12-14 Mon 20:48]
+:END:
+
+A mixed word spends the rank budget only on unchanged letters and saves one factor of two. A different colouring for each check makes the repeated-share construction attain the resulting fraction. Constants uniform *at* the limiting fraction for unbounded N do not follow from the normalized Frobenius lower bound. Sharpness here refers to a supremum of guaranteed fractions. The general relation between the two partition sizes remains open outside the matched regime.

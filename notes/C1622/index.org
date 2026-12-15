@@ -53,3 +53,4 @@ Directed audit and proofs are in [[file:report.org][the 2026-12-14 report]].
 [[file:second.org][Independent check and removal of the distance hypothesis at high cost]].
 [[file:quantile.org][A common subspace of exponential loss at full target cost]].
 [[file:two.org][Optimal two-direction loss on repeated shares]].
+[[file:mixed.org][Sharp lost fraction from reference and mixed words]].
