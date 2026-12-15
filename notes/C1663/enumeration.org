@@ -185,6 +185,14 @@ Splitting by whether the set is permitted, this entropy is at most ln T_k(M,M) +
 So for two resources and binary data the order R sqrt(k+1) has the exact leading constant 2.6168 in
 bits. The profile ρ_z is the one for partitions into distinct parts, which explains the constant.
 
+* Scores in the sharp range
+*Theorem 6 (Astra).* Let C be the number of k-edit classes on the R by R grid with scores 0..S. Then
+log2 C ≤ c_k S R always, and log2 C = (1 + o(1)) c_k S R when S sqrt(k+1)/R → 0.
+
+The upper bound stores the kept set of each threshold. For the lower bound fill S consecutive
+antidiagonals of m by m blocks, sqrt(k+1) << m << R/S, with independent binary permitted sets, scores increasing
+with the level. The full proof is in papers/edit-robust-summaries/main.tex, =thm:sharpscores=.
+
 * Control
 :PROPERTIES:
 :ID: org:01a27b72-088c-74af-8b12-8a09ee8a8c21

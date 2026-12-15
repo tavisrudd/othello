@@ -566,3 +566,166 @@ generating function; V-free & grid.
 4. Petersen's two-sided Eulerian paper, Riordan and Stein, and Arratia were not opened.
 5. The OEIS entry A223764 was not read beyond name and terms.
 6. The weighting argument and the conjectured limit need a proof read.
+
+* Third audit, 2026-12-15: last pass for Note 1
+Compared text: [[file:enumeration.org][enumeration.org]] at commit 5a5b02d3e, Theorems 1 and 5. No source in this section was read in full except
+the OEIS entry. No priority statement is made. MathSciNet was NOT COVERED. "Auditor" marks derivations not independently read.
+
+| Question                                                | Verdict        | Reason                                                                    |
+|---------------------------------------------------------+----------------+---------------------------------------------------------------------------|
+| Permutations with at most k smaller entries to the left | settled        | exact count, k!(k+1)^(n-k), and the ascent distribution are known         |
+| Theorem 1, one predecessor                              | partly covered | one-sided version follows from Chung et al.; two-sided count not located  |
+| Theorem 5, sharp constant π/√3                          | not located    | no opened source implies it; the permutation growth rate k+1 does not     |
+| Ozsvárt 2016                                            | no access      | publisher copy refused the request; no other copy found                   |
+| Cibulka 2009                                            | partly covered | the author's 2013 thesis contains the theorem and its proof, read in part |
+
+*Correction to the first audit.* Gunby's arXiv:1609.06023 has been withdrawn. Its listing says that
+arXiv:1707.07809, with Pálvölgyi, replaces it. Corollary 7.2 of version 2, the count of d-dimensional matrices, was not found in the replacement.
+Note 1 should not rest on a withdrawn version. See the reference list below for what to cite instead.
+
+** The underlying permutation class is well studied
+*** Counts
+Gao and Kitaev, Theorem 2.2, p. 6 of the arXiv version, treat the pattern of size K in which one element lies above all the others, at any position. Kitaev and Pyatkin,
+Theorem 1, p. 2, restate it: the number of avoiders of length n ≥ K is (K-1)! (K-1)^(n-K+1). With K = k + 2 this is
+(k+1)! (k+1)^(n-k-1) = k! (k+1)^(n-k). So the growth rate of the class avoiding every pattern of length k + 2
+that ends in its maximum is exactly k + 1. Later papers call this a flat pattern.
+
+Chung, Claesson, Dukes and Graham study the same class after complementing values. Their set contains the permutations with i - π(i) ≤ k for all i, and their Lemma 1, p. 3, says
+this is the set sorted by k passes of bubble sort. A scratch check for n ≤ 7 and k ≤ 3 confirmed that the complements
+of our permutations are exactly this set, and that ascents go to descents.
+
+*** Distribution of ascents
+Their recurrence, Theorem 1, p. 5, and the display after Proposition 1, p. 7 (also p. 2), give a rational generating function for descents over this class, with denominator
+
+: 1 - sum over i = 1..k+1 of C(k+1,i) z^i (y-1)^(i-1).
+
+Chen and Chen, and Chen and Zhou, continue this with other statistics (abstracts and matched lines).
+
+*Consequence (auditor).* In the weighting of the second audit, merging columns only uses position ascents. So the number of k-bounded 0-1
+matrices with exactly one cell in every row and no empty column is obtained from their formula for every k. This is a one-sided
+analogue of Theorem 3, and its rational series is known. The grid count needs position ascents, value ascents and immediate
+successions jointly. No source with that joint distribution over this class was located. Work on two-sided descents found by search concerns all permutations or other classes.
+
+*** Comparison with Theorem 1
+For k = 1 the class has 2^(n-1) members. They are sums of components from northwest to southeast, the same structure as
+the stars in Theorem 1. The formula T_1(m,n) adds the two-sided merging and empty rows and columns. It is therefore a
+refinement of a very simple known class. The short proof in enumeration.org is appropriate, and the text should not suggest that the structure is difficult.
+
+** Does a known growth rate imply Theorem 5?
+No, by the routes tried (auditor).
+1. A permitted set with N cells has an associated permutation, so there are k!(k+1)^(N-k) permutations, and N ≤ R sqrt(2(k+1)).
+   The numbers of ways to choose row and column merges and empty lines are at most 2^(O(R + N)). This gives ln T_k(R,R) of
+   order at most R sqrt(k) ln k. It loses a factor ln k and gives no constant.
+2. In the other direction T_k fixes the side lengths and the permutation count fixes the number of entries. In dense bands nearly all adjacent
+   ascents are merged, so growth per entry k + 1 is not the relevant quantity.
+3. The permutation analogue of "c_k as k grows" is ln(k+1), known exactly. It has no square-root law and no π/√3.
+
+*Limit shapes and gridded permutations.*
+- Alshammari and Bevan, arXiv:2408.00607 (search summary and title), and Bevan's work on grid classes enumerate gridded permutations
+  for a fixed finite grid of monotone cells, with growth rates from a spectral radius or matching polynomial. Neither has a predecessor bound that grows.
+- Miner and Pak, arXiv:1303.7313 (title and search summary), treat shapes for patterns of length 3.
+- Claesson, Jelínek and Steingrímsson, arXiv:1111.5736, Lemma 12, p. 9, use the number of integer partitions of k, at most ρ^(sqrt k) with
+  ρ = exp(π sqrt(2/3)), to bound the growth of 1324-avoiders. This is the nearest use of a partition constant in this area. The constraint there is the total number of
+  inversions, the partitions are unrestricted, and the result is an upper bound for one fixed pattern. It does not imply Theorem 5.
+- The constant exp(π sqrt(k/3)) for partitions of k into distinct parts is classical, but no source opened here was read for it. A citation is still needed if Note 1
+  mentions this interpretation. In Theorem 5 the integral π²/12 is elementary and needs no citation.
+
+Nothing found weakens Theorem 5. Its proof has three familiar ingredients: an exponential weight, hook lengths of a lattice path, and Pólya's
+criterion. No source combining them for this count was located.
+
+** Cibulka and Ozsvárt
+- *Cibulka, PhD thesis 2013*, "Extremal combinatorics of matrices, sequences and sets of permutations", Charles University, open on the author's page. Chapter 2,
+  introduction (PDF p. 30): for a permutation matrix P with limit c_P, Klazar's argument gives |T_P(n)| ≤ 15^(c_P n), where T_P(n) is
+  the set of all n by n 0-1 matrices avoiding P. Theorem 2.1 (PDF p. 31): the number of avoiding permutation matrices grows at rate at most 2.88 c_P².
+  Section 2.2 (PDF pp. 32-35, read in part) proves this by the same merging, tracking how many cells each
+  block receives. So the first sentence is a clean locator for "size bound implies count", with explicit dependence on the size constant.
+  The thesis announces Theorem 2.1 with the content that Omar attributes to the 2009 paper. The 2009 paper itself was not seen.
+- *What this changes.* With explicit dependence on c_P, the uniform binary count in the plane is even closer to a corollary: insert the size bound
+  sqrt(2(k+1)) in place of c_P, after passing to a class closed under merging. It yields the order, not the constant of Theorem 5.
+- *Ozsvárt.* The publisher's copy is listed as free to read, but the direct PDF request returned 403. I did not try to work around that. OpenAlex lists no repository copy, and
+  two further searches found none. The content remains unknown beyond the title. A person with ordinary browser access can probably open it.
+
+** References for Note 1
+"Seen" means the locator was read in the version named. Published numbering was checked only where stated.
+
+1. *MacMahon's formula.* H. Cohn, M. Larsen, J. Propp, The shape of a typical boxed plane partition, New York Journal of Mathematics 4 (1998) 137-165,
+   arXiv:math/9801059. Seen, arXiv v3: section 1, p. 3, the product for an a by b by c box. They generalize it in their Theorem 2.2 (not read). The original is
+   P. A. MacMahon, Combinatory Analysis, Cambridge University Press, 1915-16, NOT SEEN, no section known.
+2. D. Gerbner, D. T. Nagy, B. Patkós, M. Vizer, Forbidden subposet problems in the grid, Discrete Mathematics 345 (2022) 112720,
+   doi 10.1016/j.disc.2021.112720, arXiv:2102.08297. Seen, arXiv v2: Theorem 1.5(i), p. 3; proof p. 6. Crossref gives issue 3. Published numbering not checked.
+3. M. Klazar, The Füredi-Hajnal conjecture implies the Stanley-Wilf conjecture, in Formal Power Series and Algebraic Combinatorics, Springer, 2000, pp. 250-255,
+   doi 10.1007/978-3-662-04166-6_22. Seen, author copy: Theorem 1 and proof, its p. 3.
+4. N. Alon, E. Friedgut, On the number of permutations avoiding a given pattern, Journal of Combinatorial Theory, Series A 89 (2000), no. 1, 133-140,
+   doi 10.1006/jcta.1999.3002. Seen, author copy: Theorem 1.2, p. 2; Lemmas 2.2 and 2.3, p. 3. They work with words and Davenport-Schinzel bounds,
+   not with 2 by 2 blocks. Klazar's abstract credits them with deriving a count from a size bound. Cite them for that idea and Klazar for the block merging.
+5. *Dimension d.* B. Gunby, D. Pálvölgyi, Asymptotics of pattern avoidance in the Klazar set partition and permutation-tuple settings, European Journal of Combinatorics 82 (2019)
+   102992, doi 10.1016/j.ejc.2019.07.003, arXiv:1707.07809. Seen, arXiv v1: Theorem 5.2, p. 7 (size bound for hypergraphs) and Lemma 7.1, p. 15 (a count of avoiding hypergraphs, proved by
+   reference to another paper). These are not the matrix statement. The matrix statement with block merging was seen only as Corollary 7.2, pp. 15-16, of Gunby's withdrawn
+   arXiv:1609.06023v2. Recommended: prove the halving step in the note, citing Klazar for d = 2 and, for merging in dimension d,
+   M. Klazar, A. Marcus, Extensions of the linear bound in the Füredi-Hajnal conjecture, Advances in Applied Mathematics 38 (2007) 258-266, doi 10.1016/j.aam.2006.05.002, arXiv:math/0507164.
+   Seen, arXiv: definition of contraction and observation 2 (contraction preserves avoidance), p. 7; Theorem 3.1, p. 7.
+6. M. H. Albert, S. Linton, N. Ruškuc, The insertion encoding of permutations, Electronic Journal of Combinatorics 12 (2005) R47, doi 10.37236/1944.
+   Seen, published version: Corollary 10, p. 11; Proposition 13, p. 12.
+7. C. Bean, É. Nadeau, J. Pantone, H. Ulfarsson, Permutations avoiding bipartite partially ordered patterns have a regular insertion encoding, Electronic Journal of Combinatorics 31(3) (2024) P3.3,
+   doi 10.37236/12686, arXiv:2312.07716. Seen: it is *Theorem 2*, p. 4, in the published version and Theorem 1.2 in arXiv v1. Earlier sections of this file use the arXiv number.
+8. D. Papadias, Y. Tao, G. Fu, B. Seeger, Progressive skyline computation in database systems, ACM Transactions on Database Systems 30 (2005), no. 1, 41-82, doi 10.1145/1061318.1061320.
+   Seen, author-site copy: section 4.6, PDF p. 26, so printed p. 66 if numbering is continuous from 41; the remark that a top-K result lies in the K-skyband, PDF p. 40. It defines the K-skyband as points
+   dominated by at most K points.
+9. OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, entry A099216, https://oeis.org/A099216, contributed by P. Barry, 2004. Seen in full, 2026-12-15:
+   a(n) = 4a(n-1) - 4a(n-2) + 2a(n-3), generating function (1-2x)/((1-2x)^2 - 2x^3).
+
+Add to the list:
+10. F. Chung, A. Claesson, M. Dukes, R. Graham, Descent polynomials for permutations with bounded drop size, European Journal of Combinatorics 31 (2010), no. 7, 1853-1867,
+    doi 10.1016/j.ejc.2010.01.011, arXiv:0908.2456. Seen, arXiv v2: |B_{n,k}| = k!(k+1)^(n-k), p. 2; Lemma 1, p. 3; descent recurrence, Theorem 1, p. 5; generating function, p. 2 and p. 7.
+11. A. L. L. Gao, S. Kitaev, On partially ordered patterns of length 4 and 5 in permutations, Electronic Journal of Combinatorics 26(3) (2019) P3.26, doi 10.37236/8605, arXiv:1903.08946. Seen, arXiv: Theorem 2.2, p. 6.
+12. Optional for the count with explicit constant: J. Cibulka, PhD thesis, Charles University, 2013, as above; J. Cibulka, On constants in the Füredi-Hajnal and the Stanley-Wilf conjecture,
+    Journal of Combinatorial Theory, Series A 116 (2009), no. 2, 290-302, doi 10.1016/j.jcta.2008.06.003, NOT SEEN.
+
+** Sources added
+All readings are partial.
+
+| Source                                  | Read                                                          | Cache key               | SHA-256, first 16 |
+|-----------------------------------------+---------------------------------------------------------------+-------------------------+-------------------|
+| Gao, Kitaev 2019, arXiv                 | part of introduction; Theorems 2.2, 2.4 statements            | arXiv:1903.08946        | 2e884143517135a0  |
+| Kitaev, Pyatkin 2023, published         | pp. 1-3 in part; Theorems 1, 2, 4; list of statements         | 10.37236/11199          | 0e0d029c72f7be32  |
+| Chung et al. 2010, arXiv v2             | introduction; list of statements; Lemma 1                     | arXiv:0908.2456         | 2a19b197e4db354b  |
+| Chen, Chen 2013, arXiv                  | abstract                                                      | arXiv:1306.5428         | 2cb5a20d171e40d9  |
+| Chen, Zhou 2021, arXiv                  | abstract; introduction in part; search for inverse statistics | arXiv:2101.06026        | 167dabff3bef5934  |
+| Cao, Gao, Kitaev, Li 2026, arXiv        | abstract; matched lines                                       | arXiv:2603.03474        | d8520921b8d79ae5  |
+| Bean et al. 2024, published             | numbering of statements; Theorem 2                            | 10.37236/12686          | 5e08d22d8b2e7955  |
+| Gunby, Pálvölgyi, arXiv v1              | sections 5 and 6 in part; Lemma 7.1; list of statements       | arXiv:1707.07809        | 73819f49c07ed26d  |
+| Alon, Friedgut 2000, author copy        | section 1 in part; section 2 to the proof of Theorem 1.2      | 10.1006/jcta.1999.3002  | 6fa0d3a1558ba1b5  |
+| Cibulka, thesis 2013                    | section 2.1 in part; end of section 2.2                       | thesis:cibulka-2013     | 647242f8abee79b9  |
+| Claesson, Jelínek, Steingrímsson, arXiv | matched lines around Lemma 12                                 | arXiv:1111.5736         | 1f9b532e130f4c51  |
+| Cohn, Larsen, Propp, arXiv v3           | abstract; section 1 around MacMahon's formula                 | arXiv:math/9801059      | e77aefffa5b0a054  |
+| Papadias et al. 2005, author-site copy  | section 4.6 in part; conclusion in part                       | 10.1145/1061318.1061320 | 25a10454ddf4f391  |
+
+** Queries
+Web search, first result page, standard mode unless marked:
+- Gao Kitaev "partially ordered patterns of length 4 and 5 in permutations" arXiv
+- Kitaev Pyatkin "partially ordered patterns" bipartite posets permutations avoiding arXiv 2023
+- Cibulka constants Füredi–Hajnal Stanley–Wilf conjecture JCTA 2009 preprint pdf kam.mff.cuni.cz author page
+- Ozsvárt László ordered graphs avoid certain subgraphs counting preprint pdf Elte OR Renyi OR repository
+- permutations bounded drop size k-bubble-sortable inversion table at most k descent polynomials Chung Claesson Dukes Graham generating function
+- growth rate permutation class limit shape skinny OR gridded band density "distinct parts" entropy pi/sqrt(3) permutations matrices each point bounded number of points southwest asymptotics k to infinity (extended)
+- gridded permutations staircase class growth rate Bevan "gridded permutations" domino entropy limit; number of 0-1 matrices avoiding identity pattern or increasing chains asymptotic logarithm
+- number of d-dimensional OR planar point sets low "at most k" dominated; asymptotic "\pi\sqrt{k/3}" OR "pi sqrt(k/3)" matrices OR permutations OR lattice growth constant bounded inversions each row
+- two-sided descent statistics permutations bounded maxdrop joint distribution descents and inverse descents k-bubble sortable juggling rational generating function
+- Cohn Larsen Propp "The shape of a typical boxed plane partition" New York Journal of Mathematics 4 1998 137-165
+- Gunby Pálvölgyi "Asymptotics of pattern avoidance in the Klazar set partition and permutation-tuple settings" arXiv 1707 corollary d-dimensional 0-1 matrices
+- Alon Friedgut "On the number of permutations avoiding a given pattern" pdf author page
+- Chung Claesson Dukes Graham "Descent polynomials for permutations with bounded drop size" European Journal of Combinatorics 31 2010 1853
+
+arXiv API, at most 20 results, status 200, totals in brackets, titles read: abs:"maximum drop" AND abs:permutations [4]; abs:"bubble sort" AND abs:permutations AND abs:descents [6];
+abs:"limit shape" AND abs:"permutation classes" [1]; abs:"limit shapes" AND abs:"permutations" AND abs:avoiding [3]; abs:"partially ordered patterns" [15];
+abs:"distinct parts" AND abs:permutations AND abs:"growth rate" [1]; abs:"gridded permutations" [3]; abs:"growth rate" AND abs:"permutation classes" AND abs:entropy [0]; abs:"bounded drop" [21, first 20 read].
+
+Crossref, by identifier or title, supplied volume, issue, pages and dates for items 2 to 8, 10 and 11. The New York Journal data for item 1 come from the web search results. OpenAlex
+was used for the two owed papers and reported no repository copy of either.
+
+** Remaining gaps
+1. Ozsvárt 2016 and the published Cibulka 2009 paper, by ordinary browser access.
+2. Forward citations of Chung et al. and of Gao and Kitaev were not enumerated. A joint distribution of ascents and inverse ascents over this class would cover Theorem 1 and part of Theorem 3.
+3. Work of Baltić on restricted permutations, cited by Cao et al., and Petersen's two-sided Eulerian paper were not opened.
+4. Published numbering for Gerbner et al., Gunby-Pálvölgyi, Klazar-Marcus and Chung et al.
+5. MathSciNet.

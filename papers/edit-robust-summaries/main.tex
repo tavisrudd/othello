@@ -1,0 +1,665 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Enumeration of subsets of a grid with bounded dominance},
+ pdfkeywords={forbidden subposets, plane partitions, pattern avoidance, dominance queries}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Nk}{N_k}
+\newcommand{\up}{\mathsf E}
+\newcommand{\dn}{\mathsf S}
+\title{Counting Grid Sets with Few Predecessors}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Call a subset of a grid \(k\)-thin if each member lies above at most \(k\)
+others in the componentwise order. We prove that the number of \(k\)-thin
+subsets of an \(R\times R\) grid is
+\(\exp\bigl((1+o(1))\,\pi R\sqrt{k/3}\,\bigr)\) as \(k\to\infty\) with
+\(k/R^2\to0\), and give a closed formula for \(k=1\). These sets are the
+states that a summary of the grid must distinguish if it is to answer every
+dominance query after \(k\) changes to the data. For scores \(0,\dots,S\) on a
+grid of side \(n\) in fixed dimension \(d\ge2\), such a summary needs
+\(\Theta\bigl(n^d\log(1+S(k+1)^{1/d}/n)\bigr)\) bits, uniformly in
+\(n\), \(S\) and \(k<n^d\). In the plane the space is asymptotic to
+\((\pi/(\sqrt3\ln2))\,SR\sqrt k\) bits when \(k\to\infty\) and
+\(S\sqrt k/R\to0\).
+\end{abstract}
+
+\section{A hidden point}\label{sec:intro}
+
+Put points on some cells of a grid. A query at a cell \(b\) asks whether there
+is a point at or below \(b\), that is, with both coordinates at most those of
+\(b\). Figure~\ref{fig:hidden} shows two data sets that answer every query
+alike, because the lower point hides the upper one. Remove the lower point
+from both, and the query at the upper cell tells them apart. A summary that
+must survive one change has to know about the hidden point. How much must it
+remember to survive \(k\) changes?
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.62]
+\foreach \s/\lab in {0/{first data set},6.5/{second data set}}{
+ \begin{scope}[xshift=\s cm]
+ \fill[black!12] (1,0) rectangle (4,4);
+ \fill[white] (1,0) rectangle (4,1);
+ \draw[black!45] (0,0) grid (4,4);
+ \fill (1.5,1.5) circle (.2);
+ \node[below] at (2,0) {\small\lab};
+ \end{scope}}
+\fill (2.5,3.5) circle (.2);
+\end{tikzpicture}
+\caption{Queries in the shaded cells find a point, in both data sets. Deleting
+the lower point leaves one point in the first data set and none in the
+second.}\label{fig:hidden}
+\end{figure}
+
+Write \([n]=\{0,\dots,n-1\}\) and order \([n]^d\) componentwise. For \(b<a\) we
+call \(b\) a \emph{predecessor} of \(a\). A set \(A\subseteq[n]^d\) is
+\emph{\(k\)-thin} if every member of \(A\) has at most \(k\) predecessors in
+\(A\). The \(0\)-thin sets are the antichains. Let \(\Nk(m,n)\) be the number
+of \(k\)-thin subsets of \([m]\times[n]\), the empty set included. Logarithms
+written \(\ln\) are natural.
+
+\begin{theorem}\label{thm:sharp}
+If \(k\to\infty\) and \(k/R^2\to0\), then
+\[
+ \ln \Nk(R,R)=(1+o(1))\,\pi R\sqrt{k/3}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:one}
+For all \(m,n\ge0\),
+\[
+ N_1(m,n)=\sum_{j\ge0}\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}.
+\]
+In particular
+\(\log_2N_1(R,R)=-2R\log_2\rho-\tfrac12\log_2R+O(1)\), where
+\(\rho=0.35220\ldots\) is the real root of \((1-\rho)^2(1-2\rho)=\rho^2\).
+\end{theorem}
+
+The general result allows scores. Let \(s\colon[n]^d\to\{0,\dots,S\}\), where
+the score \(0\) means that the cell is empty. The query at \(b\) returns the
+largest score at or below \(b\). An \emph{update} changes the score of one
+named cell to a given value. Two score functions are \emph{\(k\)-equivalent}
+if, after every common sequence of at most \(k\) updates, they give the same
+answer to every query. A summary is correct through \(k\) updates exactly when
+it distinguishes inequivalent functions, so the space needed in the worst case
+is the base-two logarithm of the number of classes, rounded up.
+
+\begin{theorem}\label{thm:scores}
+Fix \(d\ge2\). For \(n,S\ge1\) and \(0\le k<n^d\), the number \(C\) of
+\(k\)-equivalence classes satisfies
+\[
+ \log_2 C=\Theta_d\!\left(n^d\log_2\!\Bigl(1+\frac{S(k+1)^{1/d}}{n}\Bigr)\right).
+\]
+For \(S=1\) the number of classes is the number of \(k\)-thin subsets of
+\([n]^d\).
+\end{theorem}
+
+For \(k=0\) one records the answers themselves, a monotone table. For
+\(k=n^d-1\) one must record every score. Between the two, protection against
+\(k\) updates is paid for by the \(d\)-th root of \(k+1\). In the plane we also
+find the constant, as long as the scores are few. By Theorem~\ref{thm:fixed} the
+limit \(c_k=\lim_{R\to\infty}\frac1R\log_2\Nk(R,R)\) exists.
+
+\begin{theorem}\label{thm:sharpscores}
+Let \(C_{k,S}(R)\) be the number of \(k\)-equivalence classes on \([R]^2\) with
+scores \(0,\dots,S\). Then \(\log_2C_{k,S}(R)\le c_kSR\) for all \(k\), \(S\) and
+\(R\), and
+\[
+ \log_2C_{k,S}(R)=(1+o(1))\,c_kSR
+ \qquad\text{when } S\sqrt{k+1}/R\to0 .
+\]
+If also \(k\to\infty\), the right side is
+\((1+o(1))\,\frac{\pi}{\sqrt3\,\ln2}\,SR\sqrt k\).
+\end{theorem}
+
+The last constant is \(2.6167\ldots\). In this range each score level costs as much
+as a separate binary grid.
+
+The root has a simple source. The members of a \(k\)-thin set that share an
+upper boundary can fill a band below it. A point at depth \(h\) in a full band
+has about \(h^d\) predecessors, so the depth is about \(k^{1/d}\). The sharp
+constant comes from letting the density vary with depth. The optimal density
+at depth \(z\) is \(1/(1+\ee^{\mu z})\). This is also the probability that \(z\) is a
+part of a random partition into distinct parts, when a partition of \(N\) has weight
+proportional to \(\ee^{-\mu N}\). The difficulty in the upper bound is that the boundary is
+an arbitrary lattice path. We show that no path does better than a straight
+one, up to lower-order terms, because a certain quadratic form is positive
+semidefinite.
+
+\paragraph{Related work.}
+With the order reversed, \(k\)-thin sets are the sets that contain no
+\((k+1)\)-fork, one element below \(k+1\) others. Gerbner, Nagy, Patk\'os and
+Vizer~\cite[Theorem~1.5]{GNPV} determine the largest size of such a set in
+\([R]^2\) for fixed \(k\), to leading order in \(R\). Passing from a bound on
+size to a bound on number goes back to Alon and Friedgut~\cite{AF}, and
+Klazar~\cite[Theorem~1]{Klazar} does it for matrices by merging \(2\times2\)
+blocks. Klazar and Marcus~\cite{KM} use the same merging in dimension \(d\). Our upper bound in
+Theorem~\ref{thm:scores} is an argument of this kind, and its case \(S=1\),
+\(d=2\) is a short consequence of these ideas. For \(k=0\) and \(d=2\) the classes
+are plane partitions in an \(n\times n\times S\) box, counted by MacMahon's
+formula~\cite[Section~1]{CLP}. The points dominated by at most \(k\) others are known in
+databases as the \(k\)-skyband~\cite[Section~4.6]{Papadias}.
+
+Permutations in which each entry has at most \(k\) smaller entries to its left are
+well understood. For length \(\ell\ge k\) there are \(k!\,(k+1)^{\ell-k}\) of
+them~\cite[Theorem~2.2]{GK}, and Chung, Claesson, Dukes and
+Graham~\cite{CCDG} determine their descent polynomials. Theorem~\ref{thm:one} is a
+two-sided version for \(k=1\), in which rows and columns may hold several points
+or none. For fixed \(k\) the rationality proved in Section~\ref{sec:fixed} follows the
+insertion encoding of Albert, Linton and Ru\v{s}kuc~\cite{ALR}; see
+also~\cite[Theorem~2]{BNPU}.
+
+\section{What a summary must distinguish}\label{sec:states}
+
+Call a cell \(a\) with \(s(a)>0\) \emph{visible} if at most \(k\) predecessors
+\(b\) of \(a\) have \(s(b)\ge s(a)\). The \emph{visible part} \(v\) of \(s\)
+agrees with \(s\) on visible cells and is \(0\) elsewhere. For a score
+function \(s\) and a cell \(b\), list the \(k+1\) largest scores at or below
+\(b\), with multiplicity and padded by zeros. These lists form the
+\emph{top table} of \(s\).
+
+\begin{proposition}\label{prop:states}
+For two score functions the following are equivalent: they are
+\(k\)-equivalent, they have the same visible part, and they have the same top
+table. The functions that occur as visible parts are those whose positive
+cells are all visible.
+\end{proposition}
+
+We call the functions in the last sentence \emph{\(k\)-thin}. For \(S=1\) they
+are the indicators of \(k\)-thin sets.
+
+\begin{proof}
+For \(t\ge1\) let \(A_t=\{a:s(a)\ge t\}\), and let \(M_t\) be the set of members
+of \(A_t\) with at most \(k\) predecessors in \(A_t\). If \(a\in M_t\), then
+\(t\le s(a)\) and \(a\) also belongs to \(M_{s(a)}\), so it is visible. Hence
+\(v(a)\) is the largest \(t\) with \(a\in M_t\), or \(0\) if there is none, and
+the visible part determines and is determined by the sets \(M_t\) once we show
+that \(v\) determines them. We use one observation throughout:
+\begin{equation}\label{eq:first}
+\text{the first \(\min(k+1,|X|)\) elements of \(X=\{c\in A_t:c\le b\}\), in a
+linear extension, lie in \(M_t\).}
+\end{equation}
+The same holds with \(c<b\) in place of \(c\le b\).
+
+\emph{Visible part and top table.} By~\eqref{eq:first}, the number of cells
+\(c\le b\) with \(v(c)\ge t\) agrees with the number with \(s(c)\ge t\) after
+both are capped at \(k+1\). So \(v\) determines the capped counts
+\(C_t(b)=\min(k+1,|\{c\le b:s(c)\ge t\}|)\) for all \(b\) and \(t\), which is
+the same information as the top table. Conversely, fix \(a\) and \(t\). Let
+\(e_1,\dots,e_d\) be the coordinate vectors, and put \(C_t=0\) outside the grid.
+If some \(C_t(a-e_i)=k+1\), then \(a\) has more than \(k\) predecessors in
+\(A_t\). Otherwise none of the counts at \(a-\sum_{i\in I}e_i\),
+\(I\ne\varnothing\), is capped, and inclusion and exclusion gives the exact
+number \(p\) of predecessors of \(a\) in \(A_t\). If \(p\le k\), then \(C_t(a)\)
+is exact and equals \(p\) or \(p+1\), the latter when \(a\in A_t\). So the top
+table determines every \(M_t\), and hence \(v\).
+
+\emph{Equal visible parts imply equivalence.} After at most \(k\) updates let
+\(x\ge1\) be the answer at \(b\) for \(s\). If an updated cell attains it, both
+functions have that score there. Otherwise let \(a\le b\) be a minimal
+cell with score \(x\) among cells that were not updated. Every predecessor of
+\(a\) whose original score is at least \(x\) was updated, for otherwise its
+score would exceed \(x\) or contradict minimality. So \(a\) is visible in \(s\),
+and the other function also has score \(x\) at \(a\). By symmetry the answers
+agree.
+
+\emph{Equivalence implies equal visible parts.} If the visible parts of \(s\)
+and \(s'\) differ, then \(M_t\ne M'_t\) for some \(t\). Let \(a\) be a minimal
+cell of the symmetric difference, say \(a\in M_t\). Let \(P\) and \(P'\) be the
+sets of predecessors of \(a\) in \(A_t\) and \(A'_t\). Then \(|P|\le k\) and
+\(P\subseteq M_t\), so \(P\subseteq M'_t\) by minimality. The members of \(M'_t\)
+below \(a\) are likewise those of \(M_t\), which are the elements of \(P\).
+By~\eqref{eq:first} for \(s'\), at least \(\min(k+1,|P'|)\) elements of \(P'\)
+lie in \(M'_t\), so \(|P'|\le|P|\) and \(P'=P\). Since \(a\notin M'_t\) and
+\(|P'|\le k\), we get \(a\notin A'_t\). Set the scores on \(P\) to \(0\), which
+takes at most \(k\) updates. The query at \(a\) now returns at least \(t\) for
+\(s\) and less than \(t\) for \(s'\).
+
+Finally, passing from \(s\) to \(v\) removes scores, so every positive cell of
+\(v\) is visible in \(v\). Conversely a function whose positive cells are all
+visible is its own visible part.
+\end{proof}
+
+The top table consists of \(k+1\) monotone tables. For fixed \(k\) and \(d=2\),
+MacMahon's formula therefore already gives the order in
+Theorem~\ref{thm:scores}. The point of the theorem is the dependence on \(k\),
+which is far below the factor \(k+1\) that this argument gives.
+
+\section{The order of growth}\label{sec:order}
+
+We prove Theorem~\ref{thm:scores}. By Proposition~\ref{prop:states} we must
+count the \(k\)-thin functions on \([n]^d\). Constants \(c,C>0\) depend only on
+\(d\) and may change from line to line.
+
+\paragraph{Lower bound.}
+Let \(m=\lfloor(k+1)^{1/d}\rfloor\), so \(1\le m\le n\). Divide the levels
+\(x_1+\dots+x_d=0,1,\dots,d(n-1)\) into bands of \(m\) consecutive levels, the
+last possibly shorter. There are \(L\le Cn/(k+1)^{1/d}\) bands. If \(b<a\) lie
+in one band, the coordinates of \(a-b\) are nonnegative with sum less than
+\(m\), so \(a\) has at most \(m^d-1\le k\) predecessors in its band.
+
+If \(S\ge2L\), assign to the bands disjoint intervals of
+\(\lfloor S/L\rfloor\ge2\) scores, increasing with the level. Let each cell take
+any score in the interval of its band. Predecessors in lower bands have smaller
+scores, so all these functions are \(k\)-thin. Their number is
+\(\lfloor S/L\rfloor^{n^d}\). If \(S<2L\), take the \(\min(S,L)\) largest bands,
+number them \(1,2,\dots\) by increasing level, and let a cell of band \(i\) have
+score \(0\) or \(i\). Give all other cells score \(0\). These functions are again
+\(k\)-thin, and the logarithm of their number is at least
+\(n^d\min(S,L)/L\ge n^dS/(2L)\). In both cases the logarithm is at least
+\(c\,n^d\log_2(1+S/L)\).
+
+\paragraph{Upper bound.}
+Let \(t=\lceil(k+1)^{1/d}\rceil\le n\), and let \(N<2n\) be the least power of two
+with \(N\ge n\). Extend a \(k\)-thin function \(s\) by zero to \([N]^d\). It
+remains \(k\)-thin. We describe \(s\) first on a coarse grid and then on finer
+ones, recording at each step which parts of the occupied boxes are occupied.
+
+\emph{Case 1: \(S\le N/t\).} For a power of two \(p\) with \(t\le p\le N\), cut
+\([N]^d\) into \(p^d\) cubes. Call a pair of a cube and a score occupied if the
+cube contains a cell of that score. Fix a score, and group the cubes into
+blocks of \(t^d\), truncated at the edge. Consider a line of blocks in the
+direction \((1,\dots,1)\). Its highest block with an occupied cube has at
+most \(t^d\) of them. Every other occupied cube on the line contains a
+cell of the same score that precedes a chosen cell of the highest block, so
+there are at most \(k\) others. There are at most \(d\lceil p/t\rceil^{d-1}\)
+lines. Hence at most \(CSp^{d-1}t\) pairs are occupied.
+
+Start with the least admissible \(p\), which is below \(2t\). Recording its
+occupied pairs takes \(Sp^d\le CSn^{d-1}t\) bits. Passing from \(p\) to \(2p\)
+takes \(2^d\) bits for each occupied pair. Since \(d\ge2\), the sum over \(p\)
+is geometric, and the total is at most \(CSn^{d-1}t\) bits. At \(p=N\) the
+function is known. As \(St/n\le2\), this is at most
+\(Cn^d\log_2(1+St/n)\).
+
+\emph{Case 2: \(S>N/t\).} Let \(M\) be the power of two with
+\(N/t\le M<2N/t\), and divide \(\{1,\dots,S\}\) into \(M\) consecutive intervals,
+some possibly empty, of length at most \(\lceil S/M\rceil\). For
+\(m=1,2,4,\dots,M\) let \(p=mN/M\), and group the intervals into \(m\) classes
+of \(M/m\) consecutive ones. Since \(M\le N\), every \(p\) is a power of two
+at least \(1\). Cut \([N]^d\) into \(p^d\) cubes, and call a pair of a cube and a
+class occupied if the cube contains a cell with score in that class. We claim
+that at most \(Cp^d\) pairs are occupied.
+
+Group the cubes into blocks of \(t^d\) as before, with
+\(q=\lceil p/t\rceil\) blocks along each side. Follow lines on which the block
+moves by \((1,\dots,1)\) while the class falls by one. Each line starts at
+a block with a zero coordinate or at the highest class, so there are at most
+\(dq^{d-1}m+q^d\) lines. Since \(p/t\le m<2p/t\) and \(m\ge1\), we have
+\(q\le3p/t\), and the number of lines is at most \(C(p/t)^d\). On one line, the
+highest block with an occupied pair contributes at most \(t^d\). Every other
+occupied pair contains a cell that precedes a chosen cell of the
+highest block and lies in a higher class, so it has a larger score. There
+are at most \(k\) of these. This proves the claim.
+
+For \(m=1\) we have \(p\le t\), and a list of occupied pairs takes
+\(p^d\le Cn^d\) bits. Passing from \(m\) to \(2m\) takes \(2^{d+1}\) bits for each
+occupied pair. The sum is again geometric and at most \(Cn^d\). At \(m=M\) we
+have \(p=N\), so we know the positive cells and the interval of each score.
+Recording each score within its interval takes at most
+\(n^d\log_2\lceil S/M\rceil\) bits. Since \(St/n\ge1\) and \(S/M\le St/N\), the
+total is at most \(Cn^d\log_2(1+St/n)\).
+
+As \(t\le2(k+1)^{1/d}\), both cases give the upper bound, and with the lower bound
+this proves Theorem~\ref{thm:scores}. \qed
+
+\section{The sharp constant in the plane}\label{sec:sharp}
+
+Here we prove Theorem~\ref{thm:sharp}. Put \(f(z)=\ln(1+\ee^{-z})\). On
+\(z\ge0\) it is positive, decreasing and convex, and
+\[
+ \int_0^\infty f(z)\dd z=\sum_{r\ge1}\frac{(-1)^{r+1}}{r^2}=\frac{\pi^2}{12}.
+\]
+
+\begin{proposition}\label{prop:upper}
+There is an absolute constant \(C\) such that for all \(k\ge0\) and \(R\ge1\),
+\[
+ \ln\Nk(R,R)\le \pi R\sqrt{\frac{k+1}3}+\frac94R\ln2+C(k+1).
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(A\) be \(k\)-thin, and let \(D\) be the set of cells at or below a member
+of \(A\). Draw cell \((i,j)\) as a unit square with lower left corner \((i,j)\).
+The upper right boundary of \(D\) is a path from \((0,R)\) to
+\((R,0)\) with \(R\) east steps \(\up\) and \(R\) south steps \(\dn\)
+(Figure~\ref{fig:hook}). There are at most \(4^R\) paths. Fix one, write its
+steps as \(1,\dots,2R\), and let \(v_i\) be the vertex after step \(i\).
+
+A cell of \(D\) lies below an east step \(i\) and to the left of a south step
+\(j\) with \(i<j\), and every such pair gives a cell of \(D\). The vertices of the
+path strictly above and to the right of the cell's lower left corner are
+\(v_i,\dots,v_{j-1}\). Call their number \(h=j-i\) the \emph{hook length} of the
+cell.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.62]
+\fill[black!8] (0,0)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0)--cycle;
+\fill[black!30] (1,1) rectangle (2,2);
+\draw[black!35] (0,0) grid (6,6);
+\draw[very thick] (0,6)--(0,5)--(1,5)--(1,4)--(3,4)--(3,2)--(4,2)--(4,1)--(6,1)--(6,0);
+\foreach \x/\y in {2/4,3/4,3/3,3/2,4/2} \fill (\x,\y) circle (.13);
+\node at (1.5,4.35) {\small\(i\)};
+\node at (4.3,1.5) {\small\(j\)};
+\end{tikzpicture}
+\caption{A boundary path with \(R=6\). The dark cell lies below step \(i\) and
+left of step \(j\). Its hook length is the number of marked vertices,
+\(j-i=5\).}\label{fig:hook}
+\end{figure}
+
+For an interior vertex \(v=(x,y)\) consider the cells \((x',y')\) with
+\(x'<x\) and \(y'<y\). If there are any, the highest one, \((x-1,y-1)\), is in
+\(D\) and so lies at or below a member \(a\) of \(A\). Each of these cells that
+belongs to \(A\) is \(a\) or a predecessor of \(a\). So there are at most
+\(K=k+1\) members of \(A\) below \(v\). Let \(\alpha>0\). Multiplying
+\(\exp(\alpha(K-|\{\text{members below }v\}|))\ge1\) over the \(2R-1\) interior
+vertices and summing over all subsets of \(D\) bounds the number of \(k\)-thin
+sets with the given path by
+\begin{equation}\label{eq:weighted}
+ \ee^{\alpha K(2R-1)}\prod_{c\in D}\bigl(1+\ee^{-\alpha h(c)}\bigr).
+\end{equation}
+
+Let \(w_i=\tfrac12\) if step \(i\) is east and \(w_i=-\tfrac12\) if it is south,
+and write \(f_r=f(\alpha r)\). The logarithm of the product is
+\begin{align*}
+ \sum_{i<j}f_{j-i}\bigl(\tfrac12+w_i\bigr)\bigl(\tfrac12-w_j\bigr)
+ =\frac14\sum_{i<j}f_{j-i}
+ +\frac12\sum_{i<j}f_{j-i}(w_i-w_j)
+ -\sum_{i<j}f_{j-i}w_iw_j .
+\end{align*}
+We bound the three sums in turn.
+
+First, \(\sum_{r\ge1}f_r\le\pi^2/(12\alpha)\), so the first sum contributes at
+most \(\frac{2R}{4}\cdot\frac{\pi^2}{12\alpha}=\frac{\pi^2R}{24\alpha}\).
+
+Second, let \(F_q=\sum_{r=1}^q f_r\). The coefficient of \(w_i\) in the second
+term is \(\frac12(F_{2R-i}-F_{i-1})\), whose absolute value is at most
+\(\frac12\bigl((F_\infty-F_{2R-i})+(F_\infty-F_{i-1})\bigr)\). Since
+\(\sum_{q\ge0}(F_\infty-F_q)=\sum_{r\ge1}rf_r\), the second term is at most
+\(\frac12\sum_r rf_r\le C\alpha^{-2}\) when \(\alpha\) is bounded.
+
+Third, the matrix \((f_{|i-j|})\) is positive semidefinite. Indeed, a convex
+sequence that decreases to \(0\) is a nonnegative combination of the sequences
+\(\max(0,1-r/q)\), \(q\ge1\), and \(q\max(0,1-|i-j|/q)\) is the number of common
+elements of the intervals \(\{i+1,\dots,i+q\}\) and \(\{j+1,\dots,j+q\}\), an inner
+product. So the third term satisfies
+\[
+ -\sum_{i<j}f_{j-i}w_iw_j
+ =\frac12f_0\sum_iw_i^2-\frac12\sum_{i,j}f_{|i-j|}w_iw_j
+ \le\frac12\cdot\ln2\cdot\frac{2R}{4}=\frac{R\ln2}{4}.
+\]
+
+Take \(\alpha=\pi/\sqrt{48K}\). Then \(\frac{\pi^2R}{24\alpha}\) and
+\(2\alpha KR\) are both equal to \(\pi R\sqrt{K/12}\), and their sum is
+\(\pi R\sqrt{K/3}\). Adding \(R\ln4\) for the choice of path proves the
+proposition.
+\end{proof}
+
+The path entered only through the last two sums. The third is where a crooked
+path could have gained, and positive semidefiniteness says that it does not.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Since \(k/R^2\to0\), the last two terms of Proposition~\ref{prop:upper} are
+\(o(R\sqrt k)\). This gives the upper bound.
+
+For the lower bound, if \(A\subseteq[m]\times[n]\) and
+\(A'\subseteq[m']\times[n']\) are \(k\)-thin, place \(A\) to the upper left of
+\(A'\). No member of one precedes a member of the other, so
+\begin{equation}\label{eq:super}
+ \Nk(m+m',n+n')\ge\Nk(m,n)\,\Nk(m',n').
+\end{equation}
+Let \(B=\lfloor k^{3/4}\rfloor\). If \(R\ge B\), write \(R\) as a sum of integers
+in \([B,2B]\). Otherwise use \(R\) alone. By~\eqref{eq:super} it suffices to
+prove the lower bound for \(\Nk(M,M)\) when \(M\le2k^{3/4}\) and
+\(M/\sqrt k\to\infty\), uniformly in such \(M\).
+
+Choose \(\omega\to\infty\) with \(\omega=o(M/\sqrt k)\), and put
+\(Z=\lfloor\omega\sqrt k\rfloor\). Include each cell \((x,y)\) with
+\(x+y=M-1-z\) and \(0\le z\le Z\) independently with probability
+\(\rho_z=1/(1+\ee^{\mu z})\), and no other cell. At most \(z+1\) cells at depth
+\(z\) lie at or below a given cell, so the expected number of included
+predecessors is at most
+\[
+ \sum_{z\ge0}(z+1)\rho_z=\frac{\pi^2}{12\mu^2}+O\Bigl(\frac1\mu\Bigr).
+\]
+Choose \(\mu=\pi(12k)^{-1/2}(1+O(k^{-1/3}))\) so that this is at most
+\(k-k^{2/3}\). By Bernstein's inequality, a given cell has more than \(k\)
+included predecessors with probability at most \(\exp(-ck^{1/3})\). There are at
+most \(4k^{3/2}\) cells, so the random set is \(k\)-thin with probability
+\(1-\varepsilon\), where \(\varepsilon M^2\to0\).
+
+Let \(H(\rho)=-\rho\ln\rho-(1-\rho)\ln(1-\rho)\). Level \(M-1-z\) has \(M-z\)
+cells, so the entropy of the random set is at least
+\[
+ (M-Z)\sum_{z=0}^{Z}H(\rho_z)
+ =(1+o(1))\frac M\mu\int_0^\infty H\Bigl(\frac1{1+\ee^u}\Bigr)\dd u
+ =(1+o(1))\frac{\pi^2M}{6\mu}=(1+o(1))\,\pi M\sqrt{k/3}.
+\]
+The integral is \(\pi^2/6\) because
+\(H(1/(1+\ee^u))=f(u)+u/(1+\ee^u)\) and both terms have integral \(\pi^2/12\).
+On the other hand, conditioning on whether the set is \(k\)-thin bounds the
+entropy by \(\ln2+\ln\Nk(M,M)+\varepsilon M^2\ln2\). The lower bound follows.
+\end{proof}
+
+\section{One predecessor}\label{sec:one}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+Let \(A\) be \(1\)-thin. If \(b<a\) in \(A\), then \(b\) has no predecessor and
+\(b\) is the only predecessor of \(a\). So the comparable pairs form disjoint
+stars, each with a lower \emph{centre} below an antichain of \(p\ge0\) upper
+members. Two incomparable cells are ordered from upper left to lower right. If
+\(b<a\) and \(c\) is incomparable to both, then \(a\) and \(b\) lie on the same
+side of \(c\), since otherwise one coordinate of \(b\) would exceed that of
+\(a\). Thus the stars form a sequence from upper left to lower right, and
+distinct stars use disjoint sets of columns and disjoint sets of rows.
+
+Mark each column that contains a point by \(u\) and each such row by \(v\). A
+star with \(p=0\) has weight \(uv\). For \(p\ge1\) the upper members contribute
+\((uv)^p\). The centre lies in the first of their columns or in a new column to
+the left, and in the last of their rows or in a new row below. These choices
+contribute \((1+u)(1+v)\), except that for \(p=1\) the centre cannot use both
+the old column and the old row. The generating function of one star is therefore
+\[
+ W=uv+(1+u)(1+v)\frac{uv}{1-uv}-uv=\frac{uv(1+u)(1+v)}{1-uv},
+\]
+and \(1/(1-W)\) enumerates the \(1\)-thin sets with no empty row or column of the
+grid. Inserting empty columns and rows replaces \(u\) by \(x/(1-x)\) and \(v\) by
+\(y/(1-y)\) and multiplies by \(1/((1-x)(1-y))\). Put \(\sigma=1-x-y\) and
+\(q=(1-x)(1-y)=\sigma+xy\). Then
+\begin{equation}\label{eq:gf}
+ \sum_{m,n\ge0}N_1(m,n)x^my^n
+ =\frac{q-xy}{q^2-xyq-xy}=\frac{\sigma}{\sigma^2-xy(x+y)}
+ =\sum_{j\ge0}\frac{(xy)^j(x+y)^j}{(1-x-y)^{2j+1}} .
+\end{equation}
+In the \(j\)-th term the coefficient of \(x^my^n\) is the coefficient of
+\(x^{m-j}y^{n-j}\) in \((x+y)^j(1-x-y)^{-2j-1}\). It equals
+\(\binom{m+n-j}{2j}\binom{m+n-2j}{m-j}\).
+
+For the asymptotic statement let \(m=n=R\). The terms with \(j>2R/3\) vanish, and
+for the others \(\binom{2R-2j}{R-j}=4^{R-j}(\pi(R-j))^{-1/2}(1+O(1/R))\) with
+\(R/3\le R-j\le R\). So \(N_1(R,R)\) is of order
+\(4^RR^{-1/2}\sum_j\binom{2R-j}{2j}4^{-j}\). The last sum is the coefficient of
+\(x^{2R}\) in \((1-x)/((1-x)^2-x^3/4)\). With \(x=2\rho\) the denominator is
+\(1-4\rho+4\rho^2-2\rho^3=(1-\rho)^2(1-2\rho)-\rho^2\). Its derivative in
+\(\rho\) has negative discriminant, so it has one real root,
+\(\rho=0.35220\ldots\). The product of the three roots is \(\frac12\), so the other two have
+modulus \((2\rho)^{-1/2}>1\). The sum is thus of order \((2\rho)^{-2R}\).
+\end{proof}
+
+The values of \(N_1(R,R)\) for \(R=1,2,3,4\) are \(2,12,82,580\).
+
+\section{A fixed number of predecessors}\label{sec:fixed}
+
+Theorem~\ref{thm:one} is the first case of a general fact.
+
+\begin{theorem}\label{thm:fixed}
+For every fixed \(k\) the series \(G_k(x,y)=\sum_{m,n}\Nk(m,n)x^my^n\) is a
+rational function. The limit
+\(c_k=\lim_{R\to\infty}\frac1R\log_2\Nk(R,R)\) exists and equals
+\(-2\log_2t_k\), where \(t_k\) is the least positive pole of \(G_k(t,t)\).
+\end{theorem}
+
+\begin{proof}
+As in Section~\ref{sec:one}, it is enough to enumerate the \(k\)-thin sets that
+meet every row and column. Build such a set column by column from the
+left. The placed points that precede a later point are those in its row or
+below it. Once \(k+1\) points have been placed, later points must lie strictly
+below the \((k+1)\)-st lowest. It is therefore enough to remember how the lowest
+\(\min(k+1,\text{number placed})\) points are distributed among rows,
+and, for each gap between consecutive remembered rows that later points can
+still use, whether a new row will later be inserted in it. There are finitely
+many such states. A new column receives at least one point and at most
+\(k+1\), each in a remembered row or in a new row in a marked gap, and each
+part of a divided gap is marked or not. A step is forbidden if it leaves a marked gap
+where no later point can go. Every set arises once, and the process ends when no
+gap is marked. The steps have weights \(uv^r\), where \(r\) is the number of new
+rows, so the transfer-matrix method gives a rational series.
+
+By~\eqref{eq:super} and Proposition~\ref{prop:upper}, Fekete's lemma gives the
+limit \(c_k\), and \(\Nk(R,R)\le2^{c_kR}\). By symmetry and~\eqref{eq:super},
+\(\Nk(m,n)^2=\Nk(m,n)\Nk(n,m)\le\Nk(m+n,m+n)\), so
+\(\Nk(m,n)\le2^{c_k(m+n)/2}\). Hence the coefficient of \(t^{\ell}\) in
+\(G_k(t,t)\) is at most \((\ell+1)2^{c_k\ell/2}\), and for \(\ell=2R\) it is at
+least \(\Nk(R,R)\). The radius of convergence is therefore \(2^{-c_k/2}\). Since
+the coefficients are nonnegative and the function is rational, the radius is a
+pole.
+\end{proof}
+
+Proposition~\ref{prop:upper} and Theorem~\ref{thm:sharp} give
+\(c_k\ln2=(1+o(1))\pi\sqrt{k/3}\) as \(k\to\infty\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpscores}]
+By Proposition~\ref{prop:states} we count \(k\)-thin functions \(s\). In the
+notation of its proof, \(s\) is determined by the sets \(M_1,\dots,M_S\). Each
+\(M_t\) is \(k\)-thin, because its members have at most \(k\) predecessors in the
+larger set \(A_t\). Hence
+\(C_{k,S}(R)\le\Nk(R,R)^S\le2^{c_kSR}\).
+
+For the lower bound choose integers \(m\) with \(m/\sqrt{k+1}\to\infty\) and
+\(Sm/R\to0\). Put \(q=\lfloor R/m\rfloor\), divide \([qm]^2\) into \(m\times m\)
+blocks, and give block \((i,j)\) the level \(i+j\). For \(1\le r\le S\), fill each
+block of level \(q-S-1+r\) independently with a \(k\)-thin set whose points all get
+score \(r\). Leave all other cells empty. Cells in different blocks of one level are
+incomparable, and a point in a block of lower level has a smaller score. So the
+function is \(k\)-thin. Each of the \(S\) levels has at least \(q-S\) blocks, which
+gives
+\[
+ \log_2C_{k,S}(R)\ge S(q-S)\log_2\Nk(m,m).
+\]
+Here \((q-S)m=(1+o(1))R\). Also \(\log_2\Nk(m,m)=(1+o(1))c_km\) whenever
+\(m/\sqrt{k+1}\to\infty\): along a subsequence on which \(k\) is constant this is the
+definition of \(c_k\), and along one on which \(k\to\infty\) it is
+Theorem~\ref{thm:sharp}.
+\end{proof}
+
+\paragraph{Small values.}
+Solving the finite linear
+system of the proof in exact rational arithmetic gives
+Table~\ref{tab:constants}. The denominator for \(k=3\) has total degree ten.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccllc@{}}
+\toprule
+\(k\)&states&denominator of \(G_k\)&\(c_k\)&\(\pi\sqrt{(k+1)/3}-c_k\ln2\)\\
+\midrule
+0&2&\(\sigma\)&2&0.428\\
+1&6&\(\sigma^2+\sigma\tau-\tau\)&3.01106&0.478\\
+2&18&\(\sigma^4+\sigma^3\tau-\sigma^2\tau-\sigma\tau-\tau^2\)&3.80390&0.505\\
+3&54&degree ten in \(x,y\)&4.47937&0.523\\
+\bottomrule
+\end{tabular}
+\caption{Exact growth for small \(k\), with \(\sigma=1-x-y\) and
+\(\tau=xy\). The last column is the distance to the leading term of
+Proposition~\ref{prop:upper}.}\label{tab:constants}
+\end{table}
+
+\section{Questions}\label{sec:questions}
+
+\begin{enumerate}
+\item Does \(\pi\sqrt{(k+1)/3}-c_k\ln2\) converge as \(k\to\infty\)?
+ Proposition~\ref{prop:upper} bounds it below.
+\item What is the constant in Theorem~\ref{thm:scores} when \(d\ge3\), even for
+ \(S=1\)? The upper bound in Section~\ref{sec:sharp} uses the boundary as a word
+ in two letters, and a higher-dimensional boundary has no such description.
+\item What replaces \(c_kSR\) in Theorem~\ref{thm:sharpscores} when
+ \(S\sqrt{k+1}\) is comparable to \(R\)? For \(k=0\) the answer is contained in
+ MacMahon's formula.
+\end{enumerate}
+
+\section*{Computation}
+
+The entries of Table~\ref{tab:constants} were computed by an exact symbolic
+solution of the transfer system in the proof of Theorem~\ref{thm:fixed}. The
+resulting series agree with an exhaustive count of \(k\)-thin sets on all grids
+of side at most four. A separate row-by-row recursion confirms
+Theorem~\ref{thm:one} for \(m,n\le18\). The programs accompany the source. No other
+statement depends on them.
+
+\input{disclosure}
+
+\begin{thebibliography}{99}
+\bibitem{ALR}
+M.~H.~Albert, S.~Linton and N.~Ru\v{s}kuc, \emph{The insertion encoding of
+permutations}, \href{https://doi.org/10.37236/1944}{Electron. J. Combin.
+\textbf{12} (2005), R47}.
+\bibitem{AF}
+N.~Alon and E.~Friedgut, \emph{On the number of permutations avoiding a given
+pattern}, \href{https://doi.org/10.1006/jcta.1999.3002}{J. Combin. Theory Ser.~A
+\textbf{89} (2000), 133--140}.
+\bibitem{BNPU}
+C.~Bean, \'E.~Nadeau, J.~Pantone and H.~Ulfarsson, \emph{Permutations avoiding
+bipartite partially ordered patterns have a regular insertion encoding},
+\href{https://doi.org/10.37236/12686}{Electron. J. Combin. \textbf{31}(3) (2024),
+P3.3}.
+\bibitem{CCDG}
+F.~Chung, A.~Claesson, M.~Dukes and R.~Graham, \emph{Descent polynomials for
+permutations with bounded drop size},
+\href{https://doi.org/10.1016/j.ejc.2010.01.011}{European J. Combin.
+\textbf{31} (2010), 1853--1867}.
+\bibitem{CLP}
+H.~Cohn, M.~Larsen and J.~Propp, \emph{The shape of a typical boxed plane
+partition}, \href{https://arxiv.org/abs/math/9801059}{New York J. Math.
+\textbf{4} (1998), 137--165}.
+\bibitem{GK}
+A.~L.~L.~Gao and S.~Kitaev, \emph{On partially ordered patterns of length 4 and 5
+in permutations}, \href{https://doi.org/10.37236/8605}{Electron. J. Combin.
+\textbf{26}(3) (2019), P3.26}.
+\bibitem{GNPV}
+D.~Gerbner, D.~T.~Nagy, B.~Patk\'os and M.~Vizer, \emph{Forbidden subposet
+problems in the grid}, \href{https://doi.org/10.1016/j.disc.2021.112720}{Discrete
+Math. \textbf{345} (2022), 112720}.
+\bibitem{Klazar}
+M.~Klazar, \emph{The F\"uredi--Hajnal conjecture implies the Stanley--Wilf
+conjecture}, in: Formal Power Series and Algebraic Combinatorics,
+\href{https://doi.org/10.1007/978-3-662-04166-6_22}{Springer (2000), 250--255}.
+\bibitem{KM}
+M.~Klazar and A.~Marcus, \emph{Extensions of the linear bound in the
+F\"uredi--Hajnal conjecture}, \href{https://doi.org/10.1016/j.aam.2006.05.002}{Adv.
+in Appl. Math. \textbf{38} (2007), 258--266}.
+\bibitem{Papadias}
+D.~Papadias, Y.~Tao, G.~Fu and B.~Seeger, \emph{Progressive skyline computation
+in database systems}, \href{https://doi.org/10.1145/1061318.1061320}{ACM Trans.
+Database Syst. \textbf{30} (2005), 41--82}.
+\end{thebibliography}
+\end{document}
