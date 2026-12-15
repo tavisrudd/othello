@@ -64,10 +64,14 @@ GUIDE_HEADER = re.compile(
 )
 
 
+SUMMARY_SITE = "https://tavisrudd.github.io/math-papers-summary/"
+GUIDE_LINK = re.compile(r"\]\(([^) ]*(?:visual_proof|guides)/[^) ]+\.pdf)\)")
+
+
 def guide_header(index, total):
     """Count guides separately from their linked papers and the whole catalogue."""
-    entries = [line for line in index.splitlines() if "visual_proof/" in line]
-    guides = re.findall(r"\]\(([^) ]*visual_proof/[^) ]+\.pdf)\)", "\n".join(entries))
+    entries = [line for line in index.splitlines() if GUIDE_LINK.search(line)]
+    guides = GUIDE_LINK.findall("\n".join(entries))
     papers = set(re.findall(r"\[(?:Paper|Working notes)\]\(([^) ]+\.pdf)\)", "\n".join(entries)))
     return (f"*{len(guides)} visual guides · {len(papers)} distinct papers linked · "
             f"{total} preprints in the portfolio*")
@@ -75,18 +79,18 @@ def guide_header(index, total):
 
 def guide_errors(index, summary, sources):
     """Check coverage against the actual guide PDFs and their paired manuscripts."""
-    roots = {"": summary, **{f"https://github.com/tavisrudd/{repo}/blob/main/": root
-                            for repo, root in sources.items()}}
+    roots = {f"https://github.com/tavisrudd/{repo}/blob/main/": root
+             for repo, root in sources.items()}
     expected = {prefix + path.relative_to(root).as_posix(): prefix
                 for prefix, root in roots.items() for path in root.glob("visual_proof/**/*.pdf")}
-    listed = Counter(re.findall(r"\]\(([^) ]*visual_proof/[^) ]+\.pdf)\)", index))
+    expected.update({SUMMARY_SITE + path.relative_to(summary).as_posix(): None
+                     for path in summary.glob("guides/**/*.pdf")})
+    listed = Counter(GUIDE_LINK.findall(index))
     for url in sorted(expected.keys() | listed.keys()):
         if url not in expected or listed[url] != 1:
             yield f"guide index: {url} ({listed[url]} links, expected {int(url in expected)})"
     for line in index.splitlines():
-        if "visual_proof/" not in line:
-            continue
-        for url in re.findall(r"\]\(([^) ]*visual_proof/[^) ]+\.pdf)\)", line):
+        for url in GUIDE_LINK.findall(line):
             prefix = expected.get(url)
             if prefix:
                 pair = re.search(r"\[(?:Paper|Working notes)\]\(" + re.escape(prefix) + r"([^)]+\.pdf)\)", line)

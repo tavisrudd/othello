@@ -194,7 +194,6 @@ function resize(factor) {
   view.classList.toggle('fitted',zoom===1);
   view.scrollTo(x*sheet.offsetWidth-view.clientWidth/2,y*sheet.offsetHeight-view.clientHeight/2);
 }
-if (location.protocol === 'file:') el('pdf').href = '../atlas/atlas.pdf';
 el('plus').onclick = () => resize(zoom*1.6);
 el('minus').onclick = () => resize(zoom/1.6);
 el('fit').onclick = () => {
