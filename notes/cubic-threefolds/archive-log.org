@@ -148,6 +148,7 @@
 - [2026-12-15 Tue 08:33] [[file:../C1639/index.org][C1639]] — Integrated referee review resolved. Generic rank two and norm ideal (19). Conditional one-companion reduction with quantitative obstruction. First odd nonzero and comparison inputs remain open.
 - [2026-12-15 Tue 09:02] [[file:../C1640/index.org][C1640]] — Calibrated the local period module. Certified two nearby zeros for the original −3 twist and excluded ramified characters from the marked span. Exact central vanishing remains open.
 - [2026-12-15 Tue 09:24] [[file:../C1641/index.org][C1641]] — sym5-fano-family cofinite specialization and exact degree law. Reviewed, replayed, local v0.10.0 at 7856cf2.
+- [2026-12-15 Tue 09:58] [[file:../C1643/index.org][C1643]] — sym5-fano-rigidity generic rank, norm and joint growing-prime specialization together. Local v0.1.0 verified at 1cf8ad4.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

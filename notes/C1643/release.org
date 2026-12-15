@@ -69,3 +69,9 @@ the Y^14 error reaches H². Removing the final coefficient exceptions
 requires more fifth-power test primes individually or another local
 test. None is required by the stated theorem. No separate incidental
 discovery outside the intended rank and specialization questions.
+
+Local export of 4e5b573f3 verified after clean make release-check.
+Public surface e062332816e0e3a78411e0798177e4370beb2b5adaac5050d97358d29be95c29.
+PDF 981650d9a1ae908eb1a16f9dbf11c15b9d4a65af7e2d84d237eca2bb3e84fe15
+matches byte for byte. Local v0.1.0 at 1cf8ad48d5c7a7d8bc2cbe98b66a640cea07baf0.
+Portfolio mirror 0f66053 matches all three files. No push or deposit.
