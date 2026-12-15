@@ -1,0 +1,250 @@
+#+title: C1639 · Divide before specializing
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8c034879194
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+Fix **any** prime \(\ell\ge7\). Use the smooth common open of
+the reciprocal family in =sym5-fano-family= and its two cycle
+classes \(A_u,B_u\) with lattice
+\(T_u=\mathrm{Sym}^5 T_\ell(E_u)(-2)\). Let
+\(\eta=m\eta_0\) be the nonzero class and its primitive
+factorization over \(\mathbf Z[1/30]\) in
+[[file:../../papers/sym5-griffiths-exceptional/integral.tex::156][sym5-griffiths-exceptional]], and write \(s=v_\ell(m)\).
+The integer \(s\) is defined without knowing its value.
+
+Outside a finite ineffective set of rational parameters
+depending on \(\ell\), the following hold.
+
+1. The elliptic residual image is full. The two classes have
+   the same exact divisibility \(s\). Their divides by
+   \(\ell^s\) generate a saturated rank-two submodule of
+   \(H^1(\mathbf Q,T_u)\), contained in the inverse image
+   of the rational finite Selmer space. The two elementary
+   divisors for the original pair in its saturation are
+   \(\ell^s,\ell^s\).
+2. The divided pair has full joint residual affine image
+   \( (T_u/\ell)^2\rtimes\mathrm{GL}_2(\mathbf F_\ell)\)
+   with the elliptic action retained. In particular the
+   **original rational classes** are independent even when
+   both original reductions vanish.
+3. Thus \(\dim H^1_f(\mathbf Q,T_u[1/\ell])\ge2\) for every
+   fixed coefficient in this range, with the usual de Rham
+   and local comparison inputs below. This part uses no
+   central value or unitary transfer hypothesis.
+
+The normalization takes place in cohomology. It does not
+divide a Chow cycle integrally. Whether \(s=0\) remains
+a separate question for the original lattice generators.
+The result does not give a single exceptional set for all
+coefficients.
+
+* The integral arithmetic class and its content
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8bf054009fb
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+Use \(U\) for the direct parameter line in
+=sym5-griffiths-exceptional= and \(\mathcal T\) for the
+projected integral rank-six sheaf there. The relevant
+class is the half-trace of the signed difference under
+inversion, followed by the symmetric projector. Work with
+\(\mathbf Z/\ell^a\) for every \(a\ge1\) in the
+[[file:../../papers/sym5-griffiths-exceptional/torsor.tex::277][relative Leray construction]]. Here is the required
+all-powers extension of the statement given there modulo
+\(\ell\).
+
+- Take the same proper pushforwards, multiply by the
+  half-trace coefficients and apply the relative projector
+  \(P'\) using inversion on each elliptic factor to
+  split off degree one by
+  \((1-[-1]^*)/2\). The signed permutation average on
+  the five odd factors gives the ordinary symmetric
+  power. This induces the same operator as the polynomial
+  in multiplication-by-two pullbacks in
+  [[file:../../papers/sym5-griffiths-exceptional/integral.tex::48][the integral comparison]] on the fibre cohomology
+  sheaves. The original difference already has zero
+  unprojected geometric degree-six class by simultaneous
+  inversion. Hence it is only the action on the first
+  Leray edge that matters. No identification of the
+  two operators on a derived pushforward is required.
+  Künneth on the geometric fibres is free and
+  \(2,3,5\) are units. Thus the operator kills every
+  other fibre degree at every finite level. All these
+  correspondences, proper pushforwards, and changes of
+  coefficients commute with the required base changes.
+- The projected degree-six class has vanishing geometric
+  fibre class. Its first Leray edge lies in
+  \(H^1(U,\mathcal T/\ell^a)\), since no differential
+  enters bidegree \((1,5)\). This construction commutes
+  with specialization by the base-change maps on the
+  truncated complexes. On a field it gives the reduction
+  of the usual integral Abel–Jacobi class. Indeed the
+  first projector on a single elliptic curve equals
+  \((1-[-1]^*)/2\) in the Chow correspondence ring after
+  inverting two. The divisor identity is
+  \(\Delta+\Gamma_{[-1]}\sim 2(O\times E)+2(E\times O)\),
+  by the divisor of the difference of the two \(x\)
+  coordinates. Products and the signed permutation
+  average give the claimed projector. The finite and
+  continuous edges are compatible by naturality.
+- The geometric residual invariants vanish by
+  \(\mathrm{SL}_2(\mathbf F_\ell)\) and its central
+  minus identity. The same holds at every power by
+  the successive coefficient sequences. Thus there is
+  no inverse-limit correction from \(H^0\). The
+  compatible classes give \(c\in H^1(U,\mathcal T)\)
+  in continuous cohomology. The finite-level comparison
+  of pushforwards and of Leray filtrations identifies
+  its geometric restriction with a unit times
+  \(\eta\otimes1\). The trace ratios there are compatible
+  units for all powers. Cohomology of the complex open
+  is computed on a finite graph, hence passage from
+  \(\mathbf Z[1/30]\) to \(\mathbf Z_\ell\) gives the
+  asserted lattice. In particular the geometric content
+  is exactly \(\ell^s\).
+
+For every \(a\) the restriction
+\[
+ H^1(U,\mathcal T/\ell^a)\longrightarrow
+ H^1(U_{\overline{\mathbf Q}},\mathcal T/\ell^a)
+\]
+is injective by inflation–restriction and the vanishing
+of geometric invariants. Thus when \(s>0\) the arithmetic
+reduction modulo \(\ell^s\) is zero. The coefficient
+sequence gives \(c=\ell^s c_0\) integrally. Uniqueness
+follows from the absence of residual invariants. For
+\(s=0\) use \(c_0=c\). In either case the reduction of
+\(c_0\) is geometrically nonzero. In particular no
+specialization-dependent denominators have to be chosen.
+
+* Two transports and four punctures
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8beeae1bade
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+Pull \(c_0\) back by \(z=(5u^2-729)/(u^2-5)\) and
+\(w=729/z\). Use the [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::308][two transports]] there.
+Their degrees are units at \(\ell\). Upon shrinking
+equivariantly, both base maps are étale of degree two.
+Corestriction keeps the two geometric reductions nonzero.
+On the target sheaf identified through its equation over
+\(z\), the two classes have opposite deck signs because
+the factor \(3u/z\) changes sign. This holds already for
+the divided classes by functoriality. Hence they are
+independent over the geometric base.
+
+Apply [[file:../C1555/cofinite.org][the four-puncture argument]] with these two
+reductions. It requires nonvanishing and opposite signs,
+without any restriction on how the two classes were
+obtained. The four transvections give genus greater than
+one for the line quotient and all prime-to-\(\ell\)
+subgroup quotients. For every projective scalar pair the
+translation subgroup of its torsor is the full six-space,
+since otherwise the class factors through the special
+linear group with central minus identity. Each of the
+four affine inertia elements has order \(\ell\) and fixes
+at most \(\ell\) points. Thus for \(d=\ell^6\) the bound
+\(2g-2\ge-2d+4(d-\ell)(1-1/\ell)>0\) persists.
+Faltings on this finite list excludes every dependence
+and gives full elliptic image off a finite set. The
+central involution and absolute simplicity then give
+the joint translation assertion as in the linked proof.
+
+On such a fibre \(H^1(\mathbf Q,T_u)\) has no
+\(\ell\)-torsion. Reduction detects primitivity of every
+primitive combination of the divided pair, giving saturation
+by successively cancelling powers of \(\ell\). Multiplying
+both basis elements by \(\ell^s\) proves the elementary
+divisor statement for the original cycles.
+
+* The local condition even at bad reduction
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8bd8973d53b
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+Away from \(\ell\), pass to good reduction or split Tate
+reduction over a finite extension. Purity or the Tate line
+\(\mathbf Q_\ell(3)\) excludes invariants. The same holds
+for the dual twist by self-duality, so local duality and
+Euler characteristic give zero rational first cohomology.
+
+At \(\ell\) the projected cycle on \(E_u^5\) gives a
+de Rham extension by [[file:../C1554/open-complement.org][the open-complement argument]] in
+degrees five and six, twist three. Indeed represent the
+projected cycle by a sum with support of codimension at
+least three. Its geometric degree-six class vanishes.
+Pull back the complement sequence by its supported
+class and project the kernel to the symmetric summand.
+The comparison used there applies to smooth varieties
+over the local field, regardless of the reduction.
+Use the Bloch–Kato dimension formula as in
+[[file:../C1554/coefficient-geometry.org][the coefficient proof]]. It remains to exclude
+\(\varphi=1\) in \(D_{\rm cris}(T_u[1/\ell]^\vee(1))\).
+
+The determinant pairing makes the dual twist isomorphic
+to \(T_u[1/\ell]\). Crystalline periods inject on
+restriction to a finite extension, so work after good
+or split Tate reduction. At good reduction use purity
+of weight \(-1\). In the Tate case use the semistable
+module of \(0\to\mathbf Q_\ell(1)\to V_\ell E\to
+\mathbf Q_\ell\to0\). The monodromy is nonzero since
+the Tate parameter has nonzero valuation. It kills the
+Tate subline and sends a lift of a quotient generator
+to a nonzero multiple of that line. On the fifth power
+its kernel is exactly the fifth power of the line by
+the derivation formula. After twisting by \(-2\) the
+kernel is the module of \(\mathbf Q_\ell(3)\).
+On this crystalline line \(\varphi^f\) acts by
+\(\ell^{-3f}\) for residue degree \(f\), excluding a
+fixed vector. Thus the de Rham extension is finite.
+Division by a fixed scalar preserves this rational
+condition. The bad-reduction assertion uses the standard
+semistable comparison for the Tate curve. It does not
+extend the good-reduction hypothesis of the unitary
+comparison.
+
+* A concrete uniform coefficient
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8bcb898bc3c
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+At 17 both 3 and 5 are nonsquares, so the three forms in
+[[file:../C1358/report.org][the model]] are units for every primitive pair.
+Indeed the required affine squares would be \(729/5,5,27\),
+and no zero occurs at infinity. Thus 17 is good throughout.
+By [[file:coefficients.org][the repaired tests]] it is also an allowed coefficient
+for [[file:one-companion.org][the conditional vanishing argument]]. Fixing this one
+coefficient suffices on a cofinite set even though the
+undivided mod-17 geometric class has not been computed.
+
+* What existing specializations say about the content
+:PROPERTIES:
+:ID: org:01a27a3b-cb7a-72b9-97fc-e8bbd838f6ec
+:ADDED: [2026-12-15 Tue 08:04]
+:END:
+
+At seven the original comparison already gives \(s=0\).
+Under the [[file:../C1554/class29-audit.org][seed graph identification]] the direct half-trace
+on the seed is nonzero modulo 29 by [[file:../C1554/replay.org][the localization at 71]].
+Likewise the [[file:../C1555/graph/report.org][second direct half-trace]] is nonzero modulo 89
+at 257 on its stated comparison and arithmetic inputs.
+Either reduction would be zero if its coefficient divided
+\(m\), since an arithmetic multiple specializes to a
+multiple and the transports are integral. Thus both further
+coefficients are excluded from \(P_\eta\) on these inputs.
+
+It follows by deleting a finite union of exceptional sets
+that the **undivided** pair generates saturated rank two
+simultaneously at 7, 29 and 89 on a cofinite set. This
+uses no new numerical evaluation. The conclusion about
+saturation is generic in the parameter at each of those
+primes. It is not a second independent class computation
+on either of the two named fibres.
