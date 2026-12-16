@@ -1,0 +1,184 @@
+#+title: C1733 | The split theta test is one determinant character on the full compact
+#+date: 2026-12-16
+
+* Graph frame and unique first residue extension
+:PROPERTIES:
+:ID: org:01a27f3b-1750-7269-979b-ad0e7eeea858
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+At the chosen split pair put \(q=\pi=349,\ O=\mathbf Z_q,\ F=O/\pi\)
+and \(K=\mathrm{GL}_6(O)\). Write \(\chi\) for the order-29
+character on \(F^\times\) induced by the log on the chosen split
+branch, with the sign of [[file:../C1731/ternary.org][the triple formula]], so the local
+weight at \(k^{-1}t\) is \(\chi(\det k)^{-1}\).
+A change of additive origin multiplies the entire test by a root
+of unity. The determinant of the ambient representative x is
+weighted separately, as in that formula.
+
+Use split triples \((X,Y)\) with six-by-three columns X and
+three-by-six rows Y, Gram matrix YX, and action by \((gX,Yg^{-1})\).
+Choose the first frame of the unimodular graph lattice as
+\((e_i,(e_i+b_i)/\pi)\) in blocks and the opposite frame dual
+to it. Hence the reference triple of the b's has
+\[
+           X_0=\binom{-1_3}{\pi 1_3},\qquad
+           Y_0=(0,\pi^{-1}1_3).
+\]
+This convention moves the compact of [[file:../C1731/recipe.org][the recipe]] to K.
+Use standard additive Haar with unit lattice volume in these
+frames and additive character \(\psi\) of conductor O. Opposite
+determinants in the two frames cancel for joint additive volume.
+Take \(Z=\pi Y\). Define \(\phi(X,Y)\) to vanish unless X and Z
+are integral and their reductions give an exact sequence
+\[
+               0\to F^3\xrightarrow{\bar X}F^6
+                        \xrightarrow{\bar Z}F^3\to0 .
+\]
+There set \(\phi(X,Y)=\chi(\det[\bar X,W])\), using any right
+inverse W to \(\bar Z\). Adding columns of \(\bar X\) to W
+preserves the determinant. This gives the required value one at
+the reference triple since \(\chi(-1)=1\), and transformation by
+\(\chi(\det k)\) on applying k to a triple.
+
+On the Gram identity this is precisely the weighted orbit.
+Indeed choose an integral right inverse \(W_0\) to Z. Then
+\([ -X+\pi W_0,W_0]\) is integral invertible, carries \(X_0\)
+to X, and takes Z on its left to \((0,1_3)\). Conversely every
+orbit point has exact reductions. More strongly this is the
+unique extension with this equivariance supported on integral
+X,Z and depending there only on their reductions. If the image
+of \(\bar X\) does not contain the kernel of \(\bar Z\), scale a
+line of this kernel outside the image, choosing a complementary
+hyperplane containing the image. This stabilizes both matrices
+with arbitrary determinant, forcing zero. The remaining case
+is exact by dimensions, hence one orbit.
+
+* The mixed model
+:PROPERTIES:
+:ID: org:01a27f3b-1750-7269-979b-ad0d9350c41c
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+Let \(\psi_0(u)=\psi(\tilde u/\pi)\) on F and
+\(G(\eta)=\sum_{a\in F^\times}\eta(a)\psi_0(a)\).
+With the positive Fourier convention the exact formula is
+\[
+ \int\phi(X,Y)\psi(\operatorname{tr} YV)\,dY
+       =q^3 G(\chi^{-1})^3\,\mathbf1_K([X,V])\,
+                      \chi(\det [X,V]).                    \tag{1}
+\]
+In particular the inverse of the scalar involves only units
+at 29. To prove this, integration over the cosets of integral
+Y forces V integral and assigns each contributing coset mass
+one. Extend \(\bar X\) to a basis \([\bar X,W]\) and write
+\(\bar V=\bar X A+WB\). The allowed \(\bar Z\) take W to
+an arbitrary invertible matrix C. The remaining sum is
+\[
+ \chi(\det[\bar X,W])
+     \sum_{C\in\mathrm{GL}_3(F)}\chi^{-1}(\det C)
+                                \psi_0(\operatorname{tr} CB).
+\]
+Singular B permits right multiplication of C by a matrix of
+arbitrary determinant fixing the image of B pointwise. For
+invertible B change variables to CB. At B identity, average
+by left multiplication over upper unitriangular matrices.
+The average kills C with a nonzero entry below the diagonal.
+The three strict upper entries give the factor \(q^3\) and
+the three diagonal entries give the Gauss sums. Finally
+\(G(\chi^{-1})G(\chi)=q\), by grouping the double sum by
+the ratio of the two variables and summing over one of them.
+This proves the unit assertion. In fact
+\(G(\chi^{-1})\equiv-1\bmod(\zeta_{29}-1)\) because the
+complete nontrivial additive sum vanishes.
+
+The determinant character on K is the only such character
+line among functions on integral matrices depending on their
+first residues, by the same arbitrary-determinant stabilizer
+argument on the singular locus. Thus (1) singles out this
+line without a denominator from a character projector.
+
+* Measures and the local spherical test
+:PROPERTIES:
+:ID: org:01a27f3b-1750-7269-979b-ad0c3569622f
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+Write \(\nu_n=\prod_{i=1}^n(1-q^{-i})\). Multiplicative measure
+\(|\det g|^{-n}dg\) on the invertible n-by-n matrices, with
+unit additive lattice volume, gives the integral compact mass
+\(\nu_n\). Here \(v_{29}(\nu_n)=n\) for \(n\le6\) since
+\(q=1+12\cdot29\). In the graph frame the embedded surface group
+has matrices
+\[
+              \begin{pmatrix} h &(h-1)/\pi\\0&1\end{pmatrix}.
+\]
+Its intersection with K is principal of depth one. Thus on
+the surface this intersection has mass \(q^{-9}\) with the
+multiplicative measure just defined, or \(q^{-9}/\nu_3\) with
+integral compact mass one. Normalizing a sum over the actual
+intersection by the larger compact changes valuations.
+
+The squared norm of (1) with additive measure is \(q^9\nu_6\),
+since the squared absolute Gauss sum is q. This also follows
+on the original side. The full-rank X have volume
+\(\nu_6/\nu_3\), and for each there are \(q^9\nu_3\) choices
+of \(\bar Z\), each of Y-volume one. For example this squared
+norm times the square of the intersection volume with surface
+compact normalized to one is \(q^{-9}\nu_6/\nu_3^2\), a unit.
+
+For an input v fixed by K in an unramified representation
+\(\rho\) of \(\mathrm{GL}_6\), integrate (1) against
+\(|\det M|^s (\rho\otimes\chi^{-1})(M)v\) using multiplicative
+measure of K-mass one, where the character is extended via
+determinant. This is precisely \(q^3G(\chi^{-1})^3 v\) for
+every s. With the additive-induced multiplicative measure
+there is the additional factor \(\nu_6\). This integral
+identity on the spherical vector involves no assertion about
+integrality of a K-average on arbitrary vectors.
+
+Likewise in the left action on matrices given by
+\(F(M)\mapsto|\det g|^{-3}F(g^{-1}M)\), the matrix coefficient
+of (1) against itself for additive measure with linear first
+argument equals
+\[
+         q^9\nu_6\,\chi^{-1}(\det g)\,\mathbf1_K(g).
+\]
+Indeed the two supports are disjoint off K. Integrating it
+against the inverse character type with matching normalized
+spherical coefficient therefore gives \(q^9\nu_6\) for
+K-mass one. The matrix coefficient and the vector integral
+are different operations.
+
+* What is left on reduction
+:PROPERTIES:
+:ID: org:01a27f3b-1750-7269-979b-ad0be04c93d6
+:ADDED: [2026-12-16 Wed 07:21]
+:END:
+
+As a check, drop the twist and replace the indicator of K
+by the indicator of all integral matrices. With K-mass one
+the untwisted spherical integral on v equals
+\[
+            \prod_{i=1}^6(1-\alpha_i q^{5/2-s})^{-1} v ,
+\]
+where \(\alpha_i\) are the normalized Satake roots, using
+the corresponding induction convention. Indeed record the
+determinant degrees formally. Right cosets for integral
+invertible-over-the-field matrices are sublattices. Their
+upper triangular bases with diagonal \(\pi^{a_i}\) have
+one free entry modulo \(\pi^{a_i}\) for each column to the
+right of i in row i, by triangular column reduction. Thus
+their counts contribute \(q^{\sum(6-i)a_i}\).
+Evaluate the spherical section of normalized upper triangular
+induction at those bases. Its half modulus contributes
+\(q^{-\sum(7-2i)a_i/2}\), giving the claimed geometric series.
+This computes the spherical Hecke scalar degree by degree.
+At \(s=3\) the rational expression is a 29-unit by the
+acyclic split calculation of [[file:../C1731/square.org][C1731]], since the six factors
+\(\alpha_i q^{-1/2}\) are the untwisted elliptic fifth roots
+with integral norm-power adjustments and q is one modulo 29.
+Consequently the residual K indicator differs from the basic
+integral-matrix test by a unit on this spherical line. This
+does not replace the twisted test through quadratic order.
+The global twisted coefficient and its valuation remain open.
