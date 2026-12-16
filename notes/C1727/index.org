@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1727
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1723 still assumes a central lift acting by negation. Supply the compact lifting argument from thm:division-degree lines 1218–1222.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 22:22]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 22:44]
+  Note: Full Tate scalar lift derived and composed with division degree. Clean replay and named reviews passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,10 +46,15 @@ Derive the central minus-identity lift for sym5-fano-family from the residual Ta
 
 Own notes/C1727 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Derive the central minus-identity lift for sym5-fano-family from the residual Tate action
+* DONE Derive the central minus-identity lift for sym5-fano-family from the residual Tate action
 :PROPERTIES:
 :ID: org:01a27d3e-0f84-76f0-8047-9e7091261f35
 :ADDED: [2026-12-15 Tue 22:05]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 22:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 At sym5_fano_family.tex:1218–1222 discharge the central lift input
@@ -53,26 +62,28 @@ to [[file:../C1723/index.org][C1723]] using the odd-prime Tate representation. K
 full kernel throughout. Do not assume −I already belongs to the
 integral image or that reduction detects its kernel.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+- [X] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
   Work in TavisRudd.Papers.Sym5FanoFamily under the pinned package.
-- [ ] For a matrix X reducing to −I, prove X^(p^n) ≡ −I mod p^(n+1).
+- [X] For a matrix X reducing to −I, prove X^(p^n) ≡ −I mod p^(n+1).
   A possible route is to expand powers of F = −X = I + p^k A
   modulo p^(k+1) by induction. Keep multiplication order explicit.
   Check the unit and first-step cases and identify where oddness enters.
-- [ ] In a compact Galois group with continuous Tate action take the
+- [X] In a compact Galois group with continuous Tate action take the
   nested closed inverse images of −I at successive depths. Use
   IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
   and PadicInt.ker_toZModPow or separation by the reductions.
   Extract one element acting by −I on the entire Tate module.
-- [ ] Prove centrality in the full quotient and negation on the
+- [X] Prove centrality in the full quotient and negation on the
   residual representation via its compatibility with reduction
   and the odd symmetric power. State remaining arithmetic inputs.
   Compose with Overlattice.of_independent, avoiding a replacement
   assumption equivalent to the conclusion.
-- [ ] Guarded leaves, aggregate, trace and clean replay. PaperFacing
+- [X] Guarded leaves, aggregate, trace and clean replay. PaperFacing
   and Verification.AxiomAudit with exact signatures and axioms.
   Extend the division proof passage to the earlier lifting lines,
   test drift and apply notes/formal-annotation-conventions.md.
-- [ ] Sol and Terra review frozen proofs. Resolve and recheck.
+- [X] Sol and Terra review frozen proofs. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   evidence, dispositions, ej + tt, mystery ledger. c check and commit.
+
+[[file:2026-12-15-lift.org][Central lift and replay]].

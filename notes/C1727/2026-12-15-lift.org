@@ -1,0 +1,114 @@
+#+title: sym5-fano-family · lifting the residual minus identity
+#+date: 2026-12-15
+
+* Result and scope
+
+Compare papers/sym5-fano-family/sym5_fano_family.tex:79–89
+and 1218–1256 with
+=TavisRudd.Papers.Sym5FanoFamily.TateLift.of_residual=.
+The target is the same =Overlattice.Conclusion= as in [[file:../C1723/index.org][C1723]].
+For a finite-index extension M of the integral span in rational
+cohomology, write s for the index. One intermediate field of degree
+s⁶ realizes precisely M in the plane. Every competing field making
+M integral has degree divisible by s⁶.
+
+The new input is a continuous rank-two Tate action in a basis
+whose reduction contains −I. The full kernel C is used throughout.
+At the two coefficient levels assume spanning multilinear maps a
+on five inputs, with action law
+
+  det(D)² • ρ(g)(a(x)) = a(i ↦ D xᵢ).
+
+Here D is the full matrix or its reduction. The law expresses
+the inverse-square twist after clearing denominators. The comparison
+with the actual covariant Tate action, Weil pairing and fifth powers
+is external. No symmetry or compatibility between the two product
+maps is needed for these signs. The cocycle comparison on C and
+the other arithmetic inputs of C1723, including rank, irreducibility,
+fixed line and residual independence, remain explicit. For the
+number field quantifier take Ω to be an algebraic closure of ℚ.
+The theorem uses ordinary group cohomology and states continuity
+separately. It gives no additional local conditions.
+
+* Argument
+
+1. =MinusPower.initial= uses the reduction kernel entrywise.
+   If F = −X = I + P A, with P = p^(k+1), then
+   F^j = I + j P A + p P B. Multiplication on the right
+   replaces B by B F + j p^k A². Taking j = p gains one
+   digit. =powers= iterates, using oddness for the sign.
+2. =TateImage.lift= takes the preimage in G of each congruence
+   at depth n+1. It is closed by compactness of the matrix lattice,
+   nonempty by the powers of a single lift and nested by divisibility.
+   Compactness gives one z. Separation by all reductions gives
+   q(z) = −I. =central= proves commutation in the image only.
+   This proves the existence used in the paper without requiring
+   the chosen sequence to converge in the Galois group.
+3. =FifthAction.trivial= and =minus= compute the action on products
+   and extend by spanning. The determinant is one for both signs.
+   The first calculation supplies both full-kernel hypotheses and
+   the second the sign on residual coefficients. The terminal
+   applies =Overlattice.of_independent= with those proofs.
+
+* Review and verification
+
+Guarded leaf runs beginning 20261216- were 052521-7950c984,
+052640-c3832421, 052706-240bd7b9 and 052748-024ee4f6.
+The aggregate and trace passed in 052813-05d40826. Sol and Terra
+accepted the frozen proofs at 7500c1af8, including matrix order,
+compactness, centrality in the image, and the comparison assumptions.
+At b1a6fa775 the 108 earlier type and axiom pairs remain unchanged.
+Of 120 declarations the diagonal control uses no axioms. The other
+119 use exactly propext, Classical.choice and Quot.sound.
+
+Terra integrated the claim comparison at f00a59873. The division
+proof now begins at line 1218. The previous context became part
+of the selected passage, so the context hashes the empty string.
+The test suite rejects a newly inserted assumption before the
+passage, a change in the powers and substitution of density for
+closedness. Both thm:cofinite rows and the manuscript are unchanged.
+The manuscript SHA-256 is
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+
+Astra's independent cold journal review at f00a59873 recommended
+acceptance with no major comments. The sole optional clarification
+is already in verification/README.md at lines 35–42. The fixed-line
+argument is sufficient for the scalar endomorphism step where the
+paper invokes absolute simplicity and Schur's lemma. The formal
+argument does not yet prove absolute simplicity. All three named
+reviews were by source inspection.
+
+Clean replay 20261216-053045-f059e0d4 used git archive of f00a59873
+for the companion and TeX with no .lake directory. The guarded
+README command used --cache-mode require --foreground 45
+--quiet-wait 240 and queue await. Cache restoration, PaperInterface,
+Verification.AxiomAudit, aggregate trace, both comparison modes,
+all 37 test groups and three reader views passed. From the paper
+directory with AXIOM_LOG set to the audit stdout use
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+* Mystery ledger
+
+Post-acceptance ej + tt checked the prime boundary, whether the
+comparison assumes the desired sign and how to reduce the next
+image input.
+
+- Settled. The first digit gain uses P² = p P p^k even for k = 0.
+  Oddness matters for the negative sign. At p = 2 even the trivial
+  image contains residual −I but misses integral −I.
+- Settled. A spanning family of mixed products suffices for both
+  signs. No spanning hypothesis on pure powers enters. Conversely,
+  a multilinear product may vanish on all pure inputs, as illustrated
+  by det(x₁,x₂) det(x₃,x₄) x₅. This example illustrates the issue
+  with multilinearity alone and is not a rank-six counterexample.
+- Open. [[file:../C1730/index.org][C1730]] will use a nonzero pure product to start the six-vector
+  chain. A Weyl matrix w carrying e₁ to e₂ and e₂ to −e₁ both
+  returns the highest line to the starting line and supplies
+  residual −I via w². This can eliminate the separate residual
+  scalar input as well. The paper-specific comparison and arithmetic
+  specialization remain external. No further mystery within the
+  lift and no incidental discovery.
