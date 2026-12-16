@@ -1,0 +1,119 @@
+#+title: C1733 | Referee report on the joint relative trace
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-9136190e1eed
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+Astra, independent cold read of joint.org, linear-split.org and cubic.org
+at fa2c69211. I assume the C1731 geometric and arithmetic inputs and
+the one-group trace of projector.org as stated.
+
+The authors enlarge the source to both summands of the definite space.
+A successful period then detects at least one successful displacement of
+the original source. On the residual trace side this change kills the
+endpoint strata and replaces a matrix search by the three coefficients
+of a cubic followed by determinant classes and local weights.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-9135e4918334
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+The useful gain is that even the repeated-root strata now admit a
+description through Hermitian spaces and unweighted stabilizer class
+counts. The cost is real. Cancellation in the outer period leaves the
+original test undecided. The marked local unit alone supplies neither
+global normalization nor a successful trace. I assess the reduction
+only, with no priority judgment or independent audit of the mass formula.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-9134ca5c7f33
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+The outer compact at the mark has volume one. Above each c the paired
+compact has fibre a translate of the principal source group of volume
+one. The determinant ratio is trivial there because the reductions agree.
+The same diagonal change of frame fixes the graph, so integration over
+the inner variable gives the stated outer invariance. At the other places
+the two compact subgroups act separately. The finite class sum and
+termwise reduction therefore have no hidden factor divisible by 29.
+
+For the marked functional, the inverse half modulus of the (2,2,2)
+parabolic has exponents (-2,0,2) on the three block determinants.
+These give exactly the two inverse Borel moduli. The inverse argument
+in each rank-two functional cancels the frame correction. On coincident
+residue flags both frames can have identical reductions. All three
+graded lattices then have determinant valuation minus one, so the extra
+modulus is one. The probability of coincidence is the reciprocal of
+the flag count, accounting for a single denominator in the answer.
+
+On an endpoint stratum the proposed scalar belongs to a direct factor
+of the simultaneous stabilizer. Centrality permits descent through
+rational identifications. The pro-11 condition rules out a nonidentity
+rational point in the generated compact, and the scalar on just one
+summand cannot reduce into the matched graph. Thus the polynomial
+cancellation genuinely uses 29 distinct terms.
+
+In the interior, X and Y give the two required isometries. The dimensions
+in the quadratic representation argument start at five, and positivity
+rules out an isotropic solution with zero square coordinate. The trace
+description keeps the whole multiplicity space for each factor. The
+four determinants on the stabilizer coincide, so neither label depends
+on the choice inside a stabilizer fibre.
+
+The coefficient bounds and the parity restriction together give a
+finite global list. The square-free minimal polynomial is essential
+here even for repeated roots. At good places trace duality separates
+unimodular lattices and the invertible blocks reconstruct the integral
+orbit. At exceptional places the continuous local choices of isometries
+give sections on the closed orbit, enough to obtain compactness after
+quotienting by the stabilizer. I found no missing regularity hypothesis.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-9133d3bb019c
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+The separation between the global implication, the local evaluation
+and the residual trace is effective. The distinction between success
+and failure of the joint test deserves its present prominence.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-9132c3e96788
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+None under the specified inputs. An actual nonvanishing claim would
+require additional evidence beyond these three notes.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f61-0c39-70de-ae99-91310acec1a1
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+1. In cubic.org display the complementary minor identity
+   \(\det r_{BB}=\det(r)\overline{\det r_{AA}}\).
+   It makes the norm-one assertion and the label sign easy to check.
+2. For the parity restriction, mention that a change from a unimodular
+   lattice basis to the rational basis multiplies the determinant by a
+   local norm, of even valuation at an unramified inert place.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f61-0c38-70d0-915c-4d73a1922c74
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+Accept the conditional reduction with minor expository revisions.
+The measure and orbit arguments support the claimed implication and
+finite parametrization. The two suggested additions concern transparency
+and do not change the test.
