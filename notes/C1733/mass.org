@@ -1,0 +1,196 @@
+#+title: C1733 | Replace the trace-side class sets by masses
+#+date: 2026-12-16
+
+* The extra simplification
+:PROPERTIES:
+:ID: org:01a27f4f-22bc-733a-a3bb-e95f2e3d059d
+:ADDED: [2026-12-16 Wed 07:43]
+:END:
+
+[[file:divisors.org][Stabilizer cancellation]] deals with the relative Gram
+entries modulo 29. For the *ordinary* traces a different
+simplification is available. The centralizer class sets
+in [[file:separator.org][the tracer argument]] enter only by their size. Their
+stabilizers are trivial at the given neat level. Hence
+one can use the mass formula even on the diagonal of the
+trace array, without computing any such class representatives.
+The larger centralizers cost local integrals and zeta values.
+The tracer still reduces their dimensions when desired.
+
+Use [[https://arxiv.org/abs/1406.4247][Taïbi, §3.2.4, Theorem 3.2.8 and (3.2.8)]],
+cached SHA-256
+=ee10fae68b370dc1d845ba28a87050d2f6a75cde22a0f05edcf357c287c7c546=.
+In particular the Tamagawa number of a positive-rank unitary
+group for a quadratic field extension is two (p. 20).
+Real groups here are compact. We spell out a normalization
+by the trace metric to avoid ambiguity at non-hyperspecial
+levels.
+
+* Trace metric version
+:PROPERTIES:
+:ID: org:01a27f4f-22bc-733a-a3bb-e95efa571029
+:ADDED: [2026-12-16 Wed 07:43]
+:END:
+
+Take one centralizer factor of rank m over a CM extension
+\(E/D\), with D totally real of degree d. Write \(\epsilon\)
+for the quadratic character, \(\mathfrak f\) its conductor.
+Choose on its Lie algebra the D-bilinear form
+\(-\mathrm{tr}(XY)\) using the matrix trace over E, already
+D-valued. At each place in any global basis use the measure
+given by the invariant top differential in that basis times
+the square root of the absolute Gram determinant. This
+correction has product one. At finite places normalize
+additive integer volume to one.
+
+Let \(K_v\) be the chosen compact and
+\[
+ \nu_v=\prod_{j=1}^m(1-\epsilon^j(v)q_v^{-j}),\qquad
+              r_v=\operatorname{vol}(K_v)/\nu_v ,
+\]
+taking \(\epsilon^{2i}\) to be trivial even at ramified
+places. For good unimodular lattices \(r_v=1\): the trace
+lattice is perfect by étale descent from the matrix
+algebra, and the residue order divided by \(q_v^{m^2}\)
+is the displayed product, including at split places.
+At real places the volume for this metric is
+\((2\pi)^{m(m+1)/2}/\prod_{j=1}^m(j-1)!\).
+Indeed on the first-column unit sphere the off-axis
+\(2m-2\) tangent directions acquire length factor
+\(\sqrt2\), while the phase has unchanged length.
+Multiply the sphere volumes with these corrections
+inductively.
+
+Thus the mass for product level K is
+\[
+  \frac{2|\Delta_D|^{m^2/2}\prod_{j=1}^m L_D(j,\epsilon^j)}
+   { \left((2\pi)^{m(m+1)/2}/\prod_j(j-1)!\right)^d}
+                           \prod_v r_v^{-1}.                  \tag{M}
+\]
+Indeed in Tamagawa measure the discriminant factor is
+\(|\Delta_D|^{-m^2/2}\). The character group of the
+determinant torus supplies convergence factors
+\(L_v(1,\epsilon)\) divided globally by \(L_D(1,\epsilon)\),
+so only the absolutely convergent products for \(j>1\)
+need be taken after this correction. Dividing the
+Tamagawa number by the archimedean and compact volumes
+gives (M). Equivalently by the functional equations of
+the Dedekind zeta function and the quadratic L-function
+the prefactor before the local corrections is
+\[
+   2^{1-md}
+   (N\mathfrak f)^{-\sum_{1\le j\le m,\ j\ {\rm odd}}(j-1/2)}
+   \prod_{j=1}^m |L_D(1-j,\epsilon^j)|.
+\]
+The gamma factors have the matching parity at every
+embedding. Use the positive sign for the mass. This
+is the same volume change as in the cited formula.
+
+For a non-product compact of a product of centralizer
+factors, enclose it in a product compact by preserving
+lattices on the individual summands. Multiply the product
+of masses by the finite index. Indeed the mass scales by
+the index even when coarse stabilizers are nontrivial,
+by orbit-stabilizer on the fibre. At the final intersection
+level all stabilizers are trivial, since they inject into
+the original arithmetic stabilizers. This computes the
+required cardinality. The rank-zero product contributes one.
+
+For explicit local correction one can go arbitrarily deep
+without any smoothness assumption on a special fibre.
+Choose a preserved lattice and intersect the Lie algebra
+with its endomorphisms to give a lattice L. At depth n with
+\(n>v(\ell)/(\ell-1)\) for residue characteristic \(\ell\),
+matrix logarithm and exponential identify the principal
+kernel with \(\pi^n L\). Adjoint carries logarithm to
+minus itself for unitary matrices, and the reverse follows
+by exponentiation. Each deeper successive quotient
+is additive by multiplication modulo the next power.
+The limiting chart density at zero is the trace density,
+hence the principal volume is exactly
+\(q^{-nm^2}|\det(\langle\, ,\,\rangle_L)|^{1/2}\) by
+these indices. Take n large enough inside the specified
+compact and multiply by the actual finite index.
+
+* The full ambient dimension on one character
+:PROPERTIES:
+:ID: org:01a27f4f-22bc-733a-a3bb-e95d5bbf7dfe
+:ADDED: [2026-12-16 Wed 07:43]
+:END:
+
+For the pair of [[file:../C1731/recipe.org][the corrected specification]], let
+\[
+ D_2=\frac{\prod_{j=1}^6(4^j-1)}
+                {\big((4-1)(4^2-1)\big)^3},\qquad
+ D_{11}=(q^5+1)(q^2+1)(q^3+1)(q^2-1)^2(q+1)^2,\quad q=11 .
+\]
+With \(\epsilon\) for \(F/k\), the exact rank of V in
+separator.org is
+\[
+ \boxed{\displaystyle
+  N=\frac{730}{2^{12}}\,D_2
+       \left(D_{11}\frac{11^6-1}{11+1}\right)^2
+       \prod_{j=1}^{6} |L_k(1-j,\epsilon^j)| .}             \tag{D}
+\]
+These special values use \(\zeta(s)L(s,\chi_5)\) for
+even j and \(L(s,\chi_{-3})L(s,\chi_{-15})\) for odd j,
+so ordinary Bernoulli sums suffice. This dimension is
+for the unreduced character space and can be extremely
+far from the localized dimension.
+
+Indeed the conductor norm is 9. At the ramified place
+of residue size \(Q=9\) the unimodular lattice has split
+orthogonal reduction since the negative determinant is
+a square. Its integral Lie lattice is the skew part of
+dimension 15 and the symmetric part of dimension 21 times
+a trace-zero uniformizer, in coordinates with diagonal
+unit metric. The trace-density factor is \(Q^{-21/2}\).
+The reduction of the compact has order
+\(|O_6^+(\mathbf F_Q)|\) modulo the kernel of reduction
+by the ramified uniformizer. Orthogonal reflections lift,
+giving surjectivity. Between that kernel and the kernel
+modulo the base uniformizer there are \(Q^{21}\) elements
+by the Cayley transform, since 2 is a unit. It identifies
+the congruence kernel with skew-adjoint matrices of that
+depth and respects congruences. Thus the compact volume is
+\(Q^{-21/2}|O_6^+|Q^{-15}\). Using the split orthogonal
+order gives \(r_3=Q^{-21/2}2/(1+Q^{-3})\).
+In (M) this combines with \(9^{-15/2}\) to give
+\((9^3+1)/2\).
+
+At either nonsplit place over 11 the integral Lie lattice
+has ten off-block base coordinates, paired with a factor
+q from the last diagonal coefficient. Thus the density
+factor is \(q^{-5}\). Reduction on the two graded pieces
+is onto \(U_5\times U_1\) by block lifting. Its kernel
+modulo the principal kernel has \(q^{10}\) elements from
+the lower off-block maps, by the same Cayley argument
+since the off-block radical squares to zero on reduction.
+Consequently \(r_{11}=q^{-5}(1+q^{-1})/(1-q^{-6})\).
+Pass to the pro-unipotent Iwahori by the index \(D_{11}\):
+choose an isotropic line in the five-space, then in its
+three-dimensional perpendicular quotient, then retain
+the full residual torus index from both blocks.
+
+At 2 the flag index is \(D_2\). The kernel of the
+parahoric character gives a further factor six in the
+raw cardinality and each character takes one sixth
+because the action is free by neatness already at 11.
+No 349 displacement changes the ambient compact volume.
+
+* Use in the spectral criterion
+:PROPERTIES:
+:ID: org:01a27f4f-22bc-733a-a3bb-e95ce2eba718
+:ADDED: [2026-12-16 Wed 07:43]
+:END:
+
+One may consequently evaluate the trace of the actual
+partial projector in separator.org by polynomial traces
+modulo \(29^a>N\), with no reserved tracer. Apply (M)
+to each compact centralizer contribution, keeping the
+dyadic character weights. The integer in \([0,N]\)
+is the rank. One may use the same short-word solve
+with scalar functional ordinary trace. The class-set
+enumeration has disappeared, but the rational conjugacy
+and local orbital calculations remain. Formula (D)
+does not assert a tractable time bound.
