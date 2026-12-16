@@ -69,6 +69,7 @@
 - [2026-12-14 Mon 21:37] [[file:../C1637/index.org][C1637]] — Refreshed work-summary-results-snapshot.md to 75 preprints (28c950b88) and wrote portfolio commercial/IP review in notes/commercial-ip.org with cross-links to Aug-Sep 2026 commercial/patent notes.
 - [2026-12-15 Tue 15:56] [[file:../C1673/index.org][C1673]] — Two reviewed guides complete, local mirrors verified and tagged.
 - [2026-12-15 Tue 16:10] [[file:../C1676/index.org][C1676]] — Three guides reviewed, linked in the summary, locally verified and tagged.
+- [2026-12-16 Wed 10:36] [[file:../C1744/index.org][C1744]] — Recent records checked. Findings reported privately.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

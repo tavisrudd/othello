@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1745
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a parallel research pass on C1743.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 10:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 10:36]
+  Note: Endpoint face criterion, finite separation procedure, positive tie reduction and targeted source comparison complete.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,21 @@ Extend C1743 exact noisy-channel profile boundaries and audit precedents
 
 Private notes/C1745/ and lifecycle. Audit channel comparison and perfect separation antecedents. Seek and check an exact boundary or finite-length theorem.
 
-* TODO Extend C1743 exact noisy-channel profile boundaries and audit precedents
+* DONE Extend C1743 exact noisy-channel profile boundaries and audit precedents
 :PROPERTIES:
 :ID: org:01a27fe7-bba5-7785-a0a0-f3a1e2e2a300
 :ADDED: [2026-12-16 Wed 10:30]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 10:36] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 See [[file:audit.org][source audit]] and [[file:boundary.org][boundary results]].
+
+The endpoint tests suffice when no distinct comparable classes tie
+strictly inside the interval. The [[file:ties.org][positive tie reduction]] handles existence
+for one ordered pair. Multiple interior ties and arbitrary noisy
+separation remain open. Check the product coloring and layer argument
+independently before using them in a manuscript.
