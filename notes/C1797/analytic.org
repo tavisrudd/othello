@@ -13,10 +13,9 @@ Zero external full texts read. This check uses local records at
 Use \(M=\mathbf Q(\sqrt{-2})\), of discriminant \(-8\).
 Since \(89\equiv1\bmod8\), the coefficient prime splits. The
 argument needs the split case of transfer, and one nonzero finite
-class at 89. Restriction to M preserves nonvanishing by corestriction.
+class at 89. The implication in =transfer.org= acts on the rational group directly.
 If the rational central value were nonzero, so would be the product
-with the \(-8\) factor checked below. Transfer would kill that class
-over M. Hence \(L(3)=0\). The product is the full Artin factorization
+with the \(-8\) factor checked below. Transfer would kill that class over \(\mathbf Q\). Hence \(L(3)=0\). The product is the full Artin factorization
 at arithmetic centre 3. Odd degree commutes with quadratic twisting,
 also on local Weil–Deligne parameters before taking invariants.
 

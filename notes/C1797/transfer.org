@@ -77,7 +77,8 @@ If a nonzero rational finite class exists, scale into T. The closed
 sets of corrections into \(89^jT\) are nested in compact T. If all
 were inhabited, one correction would kill the cocycle by separation.
 Divide after maximal correction to obtain z with nonzero reduction.
-Division is continuous on the image. The scalar −I over F kills all
+Division is continuous on the image. The scalar −I over F acts by −1 on the odd fifth power and
+trivially on the determinant twist, hence kills all
 fixed vectors on \(T/89^n T\). If a restricted cocycle is principal,
 subtract the same coboundary globally. Comparing hg and
 \(g(g^{-1}hg)\) forces its values to be fixed by the normal subgroup.
@@ -145,16 +146,16 @@ The distinct inertia characters at t force zero monodromy.
 :ADDED: [2026-12-16 Wed 15:07]
 :END:
 
-Let \(\alpha\) be the Teichmüller lift of a, \(u=1+89^n\),
+Let \(\alpha\) be the Teichmüller lift of a, \(u_n=1+89^n\),
 \(n\ge1\). In the nontrivial coset of F/k prescribe
-\(u\operatorname{diag}(\alpha^3,\alpha^2)\bmod89^{n+1}\).
+\(u_n\operatorname{diag}(\alpha^3,\alpha^2)\bmod89^{n+1}\).
 This sign uses the class over the rationals. On the elliptic kernel
 over F at this depth the reduced cocycle surjects onto \(T/89^nT\).
 Indeed the finite image has zero first cohomology on the residual
 module by its central −I. The residual translation module is then
 nonzero and hence full by irreducibility. Apply Nakayama to its lift.
 On the monomial \(c^3/b^2\) for elliptic eigenvalues b,c, the
-prescribed element acts by u. Translation before squaring thus
+prescribed element acts by \(u_n\). Translation before squaring thus
 changes that coordinate by twice an arbitrary value modulo \(89^n\).
 Make it a generator and freeze this affine datum.
 
@@ -180,9 +181,9 @@ Take a degree-one Chebotarev place of k for the resulting finite
 conditions, avoiding all fixed exceptions. Its underlying p splits
 in k and is inert in M. At the selected place w over p with \(q=p^2\),
 the six arithmetic roots on T modulo \(89^{n+1}\) are
-\(u^2\alpha^{2i}\) for \(0\le i\le5\), and \(q=u^4\alpha^{10}\)
-to that precision. At the two extremes \(1-u^2\) and
-\(\alpha^{10}(u^4-u^2)\) have exact valuation n in 89-units.
+\(u_n^2\alpha^{2i}\) for \(0\le i\le5\), and \(q=u_n^4\alpha^{10}\)
+to that precision. At the two extremes \(1-u_n^2\) and
+\(\alpha^{10}(u_n^4-u_n^2)\) have exact valuation n in 89-units.
 All other differences in the two determinants are units.
 The unramified localization generates at depth n. Both \(a^2\)
 and \(a^{10}\) have order 44. Among six consecutive powers of
@@ -248,8 +249,13 @@ descent to k uses the split completions. Allen Theorem A(1) applies
 as in 06f with totally odd multiplier, \(\mu_{89}\not\subset F\),
 absolute irreducibility over \(F(\mu_{89})\) and \(89>2(6+1)\).
 This is a contradiction. For a depth \(j_0\) giving zero reduction
-and residual adjoint dimension d, the compatible injections on
-specialized matrices bound the generator count by d and each length
+and \(d=\dim_{\mathbf F_{89}}D_1\), use the injections from
+\(\operatorname{Hom}_{\mathcal O}(I/I^2,\mathcal O/89^j)\)
+into \(D_j\otimes_{\mathbf Z_{89}}\mathcal O\) of 06f:202–212.
+At depth one each cyclic summand of the conormal module contributes
+one socle dimension in the source, while the target has socle
+dimension d over the residue field. Thus at most d generators
+are needed. Compatibility with reduction bounds each length
 by \(ej_0-1\), since a larger summand admits projection to depth
 \(j_0\) nonzero modulo 89. Hence take \(h_0=d(ej_0-1)\).
 
