@@ -118,7 +118,7 @@ following details explicit.
 - The objection in review two to the analytic-order
   wording relies on a stale lane summary. The separate
   computer-assisted statement is explicitly in
-  sym5-fano-selmer, sections/01 introduction, theorem
+  sym5-fano-selmer, sections/01-introduction.tex, theorem
   labelled thm:analytic-order. Its proof in
   sections/06-analytic-order.tex from line 335 uses a
   central zero and three twist bounds in addition to
