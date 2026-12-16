@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1724
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested c new, go after the statistical connections of C1721. Prove sampling and classification results and audit closest prior work.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27d22-8d8e-7574-b338-6690cae772d2
+:ADDED: [2026-12-15 Tue 21:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 21:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1724 — Statistical learning, copulas and random shallow orthant traces
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d22-8d8e-7574-b338-668f4e83f91b
+:ADDED: [2026-12-15 Tue 21:35]
+:END:
+
+Statistical learning, copulas and random shallow orthant traces
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d22-8d8e-7574-b338-668e2f19160a
+:ADDED: [2026-12-15 Tue 21:35]
+:END:
+
+Private notes/C1724 and lifecycle paths only. Prioritize Bayesian optimization. Verify the exact quantity controlled in EHVI, sampling laws and classification, with a preliminary source ledger. No manuscript or software edits.
+
+* STARTED Statistical learning, copulas and random shallow orthant traces
+:PROPERTIES:
+:ID: org:01a27d22-8d8e-7574-b338-668dc3e5189b
+:ADDED: [2026-12-15 Tue 21:35]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-15 Tue 21:36] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+
+Prove the Bayesian and statistical consequences of [[file:../C1721/audit.org][C1721]] and separate direct transfers from new questions.
