@@ -3,7 +3,7 @@
   font:400 clamp(21px,1.8vw,27px)/1 'STIX Two Text',Georgia,serif;
   text-transform:none;letter-spacing:-.025em;
 }
-.brand span {padding:0 .25em .14em;border-bottom:1.5px solid var(--ink)}
+.brand span {padding:0 .25em .14em;border-bottom:1.5px solid var(--rust)}
 .brand em {padding:.16em .25em 0;font-style:normal}
 .brand:hover {text-decoration:none}
-.brand:hover span {box-shadow:inset 0 -1px currentColor}
+.brand:hover span {box-shadow:inset 0 -1px var(--rust)}
