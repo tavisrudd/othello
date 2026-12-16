@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1727
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   C1723 still assumes a central lift acting by negation. Supply the compact lifting argument from thm:division-degree lines 1218–1222.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,9 @@
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1723 [2026-12-15 Tue 22:06]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → NEXT [2026-12-15 Tue 22:21]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
