@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | A supplied nonzero residual combination cannot vanish on the kernel of the **full** elliptic Tate action. | The two-copy argument, closedness, integral lift and field-degree claim. |
+| 1.2, `thm:division-degree` | The two residual cocycles take every pair of values simultaneously on the kernel of the **full** elliptic Tate action. | Residual independence, the representation hypotheses, closedness, integral lift and field-degree claim. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -18,9 +18,27 @@ attained by a kernel element. This matters for transitivity.
 
 The two arguments share the scalar calculation in `Restriction`. We list
 its declarations once under Theorem 1.2. Theorem 1.1 uses them through
-`Translations`. A submodule of two copies can project onto each copy and
-still be proper, as the diagonal illustrates. Passing from the one-copy
-result to the joint image therefore needs an additional argument.
+`Translations`. For Theorem 1.2, start with
+`Joint.full_image_of_fixed_line`. Supply irreducibility of M and a group
+element whose fixed vectors form a specified line. An equivariant map
+acts by a scalar on that line. Its eigenspace is a nonzero submodule,
+so the same scalar works on all of M. This is
+`Separation.scalar_of_fixed_line`. The variant
+`Joint.full_image_of_independent` takes the scalar endomorphism condition
+directly. The paper uses absolute simplicity and Schur’s lemma. The
+single Jordan block of a transvection described before “A common divisor
+before specialization” motivates the fixed-line input. The companion
+does not construct this transvection or verify its Jordan form. The diagonal in
+`Separation.diagonal_obstruction` illustrates why showing that each
+projection is onto would leave a gap.
+
+On the chosen kernel write f = t and h = s. The class of t is nonzero,
+so the single-copy theorem gives surjectivity of f. The inclusion
+ker f ⊆ ker h would give an equivariant
+factorization and hence h = c f. The common restriction calculation then
+gives c • [t] = [s], contrary to independence. Without the inclusion,
+h(ker f) is the whole module by irreducibility. One can therefore change
+the h-value while leaving the f-value fixed.
 
 ## Read a comparison
 

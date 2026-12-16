@@ -15,7 +15,8 @@ import review_claim
 class Correspondence(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(audit.CLAIMS.read_text())
-        self.restriction, self.translations = audit.reviewer_sources(self.data)
+        self.restriction, self.translations, self.separation, self.joint = (
+            audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
         read = Path.read_text
@@ -75,6 +76,32 @@ class Correspondence(unittest.TestCase):
                 self.check({audit.CLAIMS: json.dumps(data)}, error=error)
         self.check({audit.GRAPH: ""}, error="stale dependency graph")
         self.check({audit.VERIFICATION_README: ""}, error="missing coverage snapshot")
+
+    def test_joint_registration(self):
+        data = json.loads(audit.CLAIMS.read_text())
+        data["claims"][1]["coverage"] = "complete"
+        self.check({audit.CLAIMS: json.dumps(data)}, error="proof fragment")
+        for part in ("Joint", "Separation"):
+            with self.subTest(module=part):
+                data = json.loads(audit.CLAIMS.read_text())
+                first, second = data["claims"]
+                names = second["declarations"]
+                name = next(n for n in names if f".{part}." in n)
+                names.remove(name)
+                self.check({audit.CLAIMS: json.dumps(data)}, error="terminal assignment")
+                first["declarations"].append(name)
+                self.check({audit.CLAIMS: json.dumps(data)}, error="terminal assignment")
+                types = audit.expected_types()
+                types[name] += " → False"
+                self.check({audit.EXPECTED_TYPES: json.dumps(types)}, error="terminal_digest")
+        self.check({self.joint: self.joint.read_text() + "\naxiom extra : True\n"},
+                   error="forbidden project axiom")
+        self.reject(self.separation, "/--", "/-", "non-doc comment")
+
+    def test_joint_hypotheses(self):
+        self.reject(self.joint, "![H1π A s, H1π A t]", "![H1π A t, H1π A t]", "terminal_digest")
+        self.reject(self.joint, "∀ g x, L (A.ρ g x)", "∀ g x, L (A.ρ g 0)", "terminal_digest")
+        self.reject(self.separation, "(hv : v ≠ 0)", "(hv : v = 0)", "terminal_digest")
 
     def test_sources(self):
         self.reject(self.restriction, "/--", "/-", "non-doc comment")

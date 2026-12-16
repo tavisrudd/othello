@@ -3,7 +3,9 @@
   "reviewer_module": "TavisRudd.Papers.Sym5FanoFamily.PaperInterface",
   "reviewer_modules": [
     "TavisRudd.Papers.Sym5FanoFamily.Cohomology.Restriction",
-    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Translations"
+    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Translations",
+    "TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.Separation",
+    "TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Joint"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoFamily.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoFamily",
@@ -40,20 +42,27 @@
         "thm:cofinite"
       ],
       "declarations": [
+        "TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line",
+        "TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent",
+        "TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation",
+        "TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_fixed_line",
+        "TavisRudd.Papers.Sym5FanoFamily.Separation.joint_surjective",
+        "TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_kernel_le",
+        "TavisRudd.Papers.Sym5FanoFamily.Separation.diagonal_obstruction",
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel",
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing",
         "TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree"
       ],
-      "objects": "Theorem 1.2, the argument for (b₁,b₂)(C) = T². Here C is the kernel of the action on the full elliptic Tate module. Use q from Gℚ to H = Gℚ/C, even though the coefficients of the combination are residual.",
-      "hypotheses": "Use the same fibres as thm:cofinite and the residual independence of the two basis classes. For a nonzero scalar combination take its nonzero class with coefficients in T/ℓT and a lift of −I in H. Lean takes a representation over a commutative ring, a cocycle t, a homomorphism q and an element z acting by a scalar a with a − 1 invertible and q(z) commuting with q(G).",
+      "objects": "Theorem 1.2, the residual step in the argument for (b₁,b₂)(C) = T². The paper takes C to be the kernel of the action on the full elliptic Tate module. Use q from Gℚ to H = Gℚ/C with the two cocycles s,t valued in M = T/ℓT.",
+      "hypotheses": "Use the fibres retained in the proof of thm:cofinite. Lean takes a representation over a prime field of odd characteristic. Assume ker q acts trivially, M is irreducible and the classes [s],[t] are linearly independent. Supply z acting by −1 with q(z) commuting with q(G). The first route takes u with a nonzero fixed vector v such that every vector fixed by u is a multiple of v. The other route directly assumes every equivariant linear endomorphism is scalar.",
       "conclusion": "The paper deduces the full integral image T². It then proves divisibility of the field degree by s⁶ and constructs a field of that degree realizing precisely the prescribed lattice of index s.",
-      "lean_conclusion": "If t vanishes on ker q, it is a coboundary. If its class is nonzero, some n in ker q has t(n) ≠ 0. This applies to a supplied residual combination one at a time. If the kernel acts trivially, two classes coincide exactly when their representatives agree on the kernel.",
-      "proof_route": "A proper residual image would supply a nonzero scalar combination vanishing on C. The paper rules this out by inflation. The same explicit primitive as in the first passage gives the contradiction directly. The restriction argument does not require q to be surjective or the action to be faithful.",
-      "cautions": "The lift of −I, nonvanishing of every residual combination, continuous comparison and the two-copy argument using semisimplicity and Schur’s lemma are external. Lean does not deduce surjectivity onto two copies from simplicity of a single copy. Closedness, the integral Nakayama step and the field-degree arguments also remain external.",
+      "lean_conclusion": "For every x,y in M there is one n in ker q with s(n) = x and t(n) = y. The fixed-line condition and irreducibility imply the scalar endomorphism condition. Under the scalar hypothesis on z, the restriction lemmas show that a cocycle vanishing on ker q is a coboundary and that two classes coincide exactly when their representatives agree on this kernel if the kernel acts trivially.",
+      "proof_route": "The paper separates a proper submodule of M² by a scalar combination using semisimplicity and Schur’s lemma. An equivariant map preserves the fixed line. Its scalar there extends to all of M by irreducibility. Lean takes the two restrictions in reverse order, f = t and h = s, with simultaneous equivariance by conjugation. The single-copy argument makes f surjective because [t] is nonzero. If ker f lies in ker h, then h factors through f by an equivariant endomorphism, hence h = c f. Agreement on the kernel forces c • [t] = [s], contradicting independence. Otherwise h(ker f) is nonzero and stable, hence all of M. This gives joint surjectivity. The diagonal illustrates why separate surjectivity does not suffice.",
+      "cautions": "The paper supplies absolute simplicity and a transvection acting by a single Jordan block. The construction of q, existence of the required lifts and fixed line, irreducibility, residual independence and comparison with continuous cohomology remain external. No simplicity of M² is assumed. Closedness, the integral Nakayama step to T² and the field-degree arguments remain external.",
       "statement_digest": "d35a7a0671627faa95149ea9d516a330eccd6e1f8e856c6dcca4d511ce20b6ca",
       "passage_digest": "10c96851b7b49a31a0adcde5d96ce26be8b06f8d1582b84631d972dcf903a6ee",
       "context_digest": "a3578b38c44127ecf0a0ed05ac63a7acc516992bc7fd424c0382c6b8e31eba6a",
-      "terminal_digest": "587a14a186b912d1257c4e155b7362bb1f718e0e52c8b3b86c750dff03b329b9"
+      "terminal_digest": "6d74b1ff3a8498fb18edc6f6480db8162dadebf6c1a1cfc2bfb9e6a92756478f"
     }
   ]
 }

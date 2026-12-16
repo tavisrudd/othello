@@ -112,7 +112,9 @@ def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
 def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
     """Resolve the declared section-level reviewer modules inside this package."""
     modules = manifest.get("reviewer_modules")
-    if modules != [NAMESPACE + ".Cohomology.Restriction", NAMESPACE + ".PaperFacing.Translations"]:
+    if modules != [NAMESPACE + "." + module for module in (
+            "Cohomology.Restriction", "PaperFacing.Translations",
+            "LinearAlgebra.Separation", "PaperFacing.Joint")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -307,8 +309,8 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     rows = manifest["claims"]
     if [r["manuscript_label"] for r in rows] != list(PASSAGES):
         fail("the two selected manuscript labels must each occur once, in order")
-    # Both passages use the same restriction argument. The full-image theorem
-    # only belongs to the single-copy passage.
+    # Register the shared restriction step once. Keep the one-copy
+    # translation theorem separate from the joint residual argument.
     for row in rows:
         label = row["manuscript_label"]
         if row["coverage"] != "fragment":
@@ -319,9 +321,11 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
             if not isinstance(row.get(field), str) or not row[field].strip():
                 fail(f"missing {field} for {label}")
         names = row.get("declarations", [])
-        prefix = "Translations." if label == "thm:cofinite" else "Restriction."
-        expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefix)}
-        if not expected or set(names) != expected or len(names) != len(expected):
+        prefixes = (("Translations.",) if label == "thm:cofinite" else
+                    ("Restriction.", "Separation.", "Joint."))
+        expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
+        if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
+                or set(names) != expected or len(names) != len(expected)):
             fail(f"terminal assignment mismatch for {label}")
         for field, value in digests(row, signatures).items():
             if row.get(field) != value:
