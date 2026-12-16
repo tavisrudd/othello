@@ -1,0 +1,155 @@
+#+title: C1705 | Referee report on the four-point argument
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-65a264314581
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+Astra, independent first reading. I reviewed =cycle.org= (blob
+=a9c4c96b=), =imaginary.org= (=4da4c3f2=) and =z-sign.org=
+(=f03c5930=), with the model, =thm:cofinite=, Fricke identification
+and =prop:root-number= of =sym5-fano-family= as inputs. The notes
+force both symmetric fifth signs on sets of positive lower density
+on the original parameter line. On the quadratic pullback for
+ℚ(√−3) they force both equal-sign patterns.
+A separate conditional argument converts the positive pair into
+a lower bound on central order for at least one orientation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-65a1b5b4898e
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+The interesting idea is to multiply four signs so that all
+uncontrolled cusp supports cancel exactly. A single local change
+then forces both signs. The imaginary case adds a second ingredient
+of independent interest, namely control of four radical characters
+by imposing exact square divisibility. These arguments avoid any
+mean-value estimate for parity. They give neither equidistribution
+nor a lower density in z-height for the imaginary pullback. I have
+assessed the deductions from the stated inputs, without a novelty
+search or a new audit of the automorphic comparison.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-65a0cc8b3649
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+1. The product constraint makes the trace of the two-step matrix
+   zero, so its square is scalar. Outside S, g preserves primitive
+   coordinates. A denominator in u causes no exception once T is
+   scaled by its inverse leading coefficient. Simultaneous singular
+   reductions of the two normalized T's would force a prime divisor
+   of 377²−135² = 242·512 outside S. There is none.
+   Thus the support cancellation works even for repeated factors.
+2. In the split basis the lower right entry of C is forced by
+   trace zero. Its unit determinant then forces both off-diagonal
+   entries to be units. For unit t the numerator of t' stays a
+   unit. A unit value of C′t−A gives valuation −e for t',
+   while a nonzero multiple of p gives a strictly smaller valuation.
+   The two choices at 19 exist since A ≡ −754/u₁ modulo 19
+   is nonzero and both displayed special determinants have valuation
+   one. Rotation at any other exceptional prime merely pulls back
+   an open disk by a rational projective automorphism.
+3. For the original family, removing S from the Jacobi denominator
+   only needs the fixed valuations, the odd unit modulo four and
+   the real sign. Local primitive rescaling multiplies the value by
+   a unit square. The descent argument for good reduction in
+   =z-sign.org= keeps the reduced equations and the descent maps
+   fixed over one extension. The other case uses a fixed splitting
+   character and the special Weil–Deligne representation. Both
+   arguments allow arbitrary shrinking at finitely many places.
+   The z-line computation correctly distinguishes radical from
+   multiplicity characters, including at the reciprocal cusp.
+4. In the imaginary case A = 3B(gv) and A(gv) = 243B(v).
+   Outside S the extra additive factors are a square times a unit
+   supported on S, or a sum of two squares whose prime divisors
+   are 1 modulo four. At S the limiting pairings cancel the product
+   of the eight small signs. At 29 the nonsquare −15 rules out
+   both cusp roots, and at most sixteen excluded residues leave
+   room for simultaneous good reduction. At 19 the character of
+   five is trivial, so changing the product of the f's preserves
+   every c. At the remaining exceptional primes each local product
+   of c's is positive by the generic choice. This gives exactly the
+   consistency condition for prescribing equal signs in every pair.
+5. Adjacent forms have distinct roots because g is no similitude.
+   The two possible opposite-step matrices have positive determinant
+   of odd 19-adic valuation, excluding the trace-zero similitude
+   class. Irreducibility now gives disjoint roots off the finite
+   resultant set. At each auxiliary prime the simple root lifts
+   to valuation exactly two while the other forms stay units.
+   Reciprocity fixes each total multiplicity character outside R
+   even across the 19-switch, since the removed power of 19 is
+   a square modulo five. Each auxiliary choice therefore reverses
+   just the desired radical character.
+6. The infinite sieve is justified. Differences of points in the
+   same root lattice belong to it, hence positive definiteness
+   separates distinct points by at least a fixed multiple of p.
+   The same bound from the origin cuts off the tail at p ≪ X.
+   Packing and summing give O(X²/Y) uniformly in X. This lets
+   one use the positive finite-prime densities and then send Y to
+   infinity. The bounded inverse multiplicities are four on the
+   original line and at most eight when either orientation can win.
+   A fixed height dilation and identifying opposite primitive pairs
+   leave positive lower proportions.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-659f45252529
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+The division into the local relation and the character prescription
+works well. The strongest point of the exposition is the explicit
+separation of the radical and multiplicity products. For a combined
+account I would place the unrestricted outside-S formulas before
+the special congruence at 27, since the imaginary argument uses
+only the former.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-659eda97b2d9
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+I found no blocking error in the sign or density proofs. Keep the
+logical dependence of the imaginary consequence explicit. The
+density estimate in =thm:zline= alone allows the entire pullback
+to be exceptional. The cofinite assertion of =z-affine.org= suffices
+since the map to z is finite-to-one. I took that assertion, the
+image result of =z-linear.org= and the conditional implication of
+=central.org= as separate inputs. None enters the sign counts.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-659df2a71e7e
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+- Cite =thm:cofinite= directly when discarding the finite union
+  of exceptional parameters for a fixed list of primes. Its
+  saturation statement also survives that deletion.
+- Before counting the winning orientation, recall that the Fricke
+  partner is rationally isogenous to the twist by δ, now
+  of square class −3, and that full image at 29 excludes CM.
+  Thus the two factors in the comparison are precisely the two
+  curves counted. The comparison does not specify which vanishes.
+- In =cycle.org= replace “the first equation of (1)” by “identity
+  (1)” and describe the scaling of C simply as a representative
+  in GL₂(ℤ_p).
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27cce-163b-76b4-bda2-659c6c591589
+:ADDED: [2026-12-15 Tue 20:03]
+:END:
+
+Accept the sign and density arguments with minor expository
+revisions. The local switch and the squarefree tail both withstand
+the exceptional-prime tests. Retain the analytic application as
+conditional on the specified comparison and its inputs, with no
+claim of exact order or simultaneous vanishing.
