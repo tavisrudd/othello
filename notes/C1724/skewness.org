@@ -51,7 +51,7 @@ The constrained Hessian is diagonal there with eigenvalues
 3(a−c) and −3(a−c), multiplicities |A|−1 and n−|A|−1.
 This follows by subtracting 3(a+c) from each raw diagonal entry.
 
-For a smooth cutoff χ equal to one near an isolated height and
+For a smooth cutoff χ equal to one near a height with one critical direction and
 zero near the others, stationary phase as in weighted-sphere-moments
 gives the leading term of E[χ(T) exp(itT)] at a unique direction,
 
@@ -154,3 +154,29 @@ summaries, weighted-sphere-moments main.tex definitions and Survival
 and Recovery statements, collisions.tex opening, skewness-distribution
 main.tex opening critical values and skewness-peaks main.tex abstract.
 The inversion is derived here. No priority judgment or paper change.
+
+* Moving the weights
+:PROPERTIES:
+:ID: org:01a27d2d-d541-7303-a675-2ba99cb9aab8
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+The compact finite-moment conclusion extends to unknown sorted
+weights at fixed n on the locus of distinct subset masses. Use
+a smooth local orthonormal frame of E varying with w to work on
+a fixed sphere. A moment tangent annihilating all polynomials
+annihilates smooth tests by uniform approximation of their first
+derivatives on a common compact interval followed by integration.
+The derivative functional is bounded in that norm since both
+the cubic and the angular density vary smoothly. At a singleton
+height, differentiating the localized oscillatory integral gives
+one new leading contribution from the phase, it times the height
+derivative times the previous leading term. Indeed differentiating
+under the integral inserts it times the derivative of the cubic
+and a smooth amplitude derivative. At a critical point the former
+derivative of the cubic equals the derivative of the critical
+value. Nonzero amplitude and nonzero h'(p) for the height as a
+function of mass force each weight derivative to vanish. Apply
+the fixed-weight argument to the remaining tangent and use the
+same compactness proof. This does not assert a bounded Fisher
+score when a singularity moves.

@@ -60,7 +60,9 @@ by the variance decomposition. The expected value for a randomized
 policy is distinct from optimizing a particular deterministic batch.
 
 For a fixed draw clip A below at the coordinate minima of Y, as
-no gain occurs outside. Cut its K boxes at the candidate coordinates.
+no gain occurs outside. Let K here denote the actual number of boxes,
+which may exceed the number of tips with ties. Cut at the candidate
+coordinates.
 On each cell the integrand is constant. At most K(L+1)^d cells
 suffice, with no enumeration of binom(L,m) batches. A direct
 coefficient recurrence costs O(Lm) per cell and differentiation

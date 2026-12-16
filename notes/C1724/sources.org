@@ -1,0 +1,103 @@
+#+title: C1724 • Preliminary source comparison • 2026-12-15 • private
+
+Zero external sources read end to end. Targeted partial reads
+and metadata only. The positive matches below identify the
+question and relevant cost models. No claim of absence, priority
+or forward-citation closure. Internal mathematical imports keep
+the source qualifications of C1715, C1717, C1719 and C1721.
+
+* What the sources establish
+:PROPERTIES:
+:ID: org:01a27d2d-d54d-71e1-b754-8235a79e100b
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+- [[https://doi.org/10.1007/s10898-019-00798-7][Yang, Emmerich, Deutz and Bäck, Efficient computation of expected
+  hypervolume improvement using box decomposition algorithms]].
+  Partial, published 2019 Springer HTML, introduction, §4 closing
+  complexity paragraph and conclusion opening. They explicitly
+  hypothesize equality of the number of hyperboxes with the number
+  of local lower bounds in dimensions ≥4. Distinguish an optimum
+  from a particular implementation. The proof in [[file:bayes.org][bayes.org]]
+  addresses the optimum for distinct coordinates and shows why
+  the interpretation matters. CORE mirror DNS failed, publisher
+  HTML succeeded, local snapshot yang.html SHA-256
+  c090c03fe7883a8c87283c52e7bfe6c501390283eab5af581bd6ad90947923a1.
+- [[https://arxiv.org/abs/2006.05078v3][Daulton, Balandat and Bakshy, parallel qEHVI]]. Partial, preprint
+  arXiv:2006.05078v3, partition setup, overlap formula and
+  complexity discussion immediately after (5). The box count
+  enters multiplicatively with draws and nonempty candidate
+  subsets. The authors flag the higher-dimensional box count.
+  f7dba66dae6c8e191c633e1e813938996652f9c515524ab9238e611989c8c25f
+- [[https://arxiv.org/abs/1510.01963v2][Lacour, Klamroth and Fonseca, hypervolume box decomposition]].
+  Partial, arXiv:1510.01963v2, §2.1 P1–P2 and (2), §2.4
+  Proposition 2.2 symbolic ordering. Their partition concerns
+  the dominated side. The second-pass example uses their box
+  formula and a legal symbolic order. Their attribution of that
+  formula to Kaplan et al. §3 is secondary only here.
+  a974e22668cea0a8d838f079b2729ef9a0e8d3ffd343c252b91e5aa96bb6b33c
+- [[https://arxiv.org/abs/1502.06111v3][Klamroth, Lacour and Vanderpooten, search region representation]].
+  Partial, arXiv:1502.06111v3, abstract and §2.3 opening. Search
+  zones cover the region. Disjoint integration needs another step.
+  c1a69091658ac384f1e1cf7191b4af5327d6e7111f05f96e78f10c8ea29788e6
+- [[https://botorch.readthedocs.io/en/stable/_modules/botorch/utils/multi_objective/box_decompositions/non_dominated.html][BoTorch stable module source]]. Partial, accessed 2026-12-15,
+  FastNondominatedPartitioning lines 420–454. Negated first
+  bounds feed the second minimization and get_partition_bounds.
+  No assertion about default selection or the tie order of a
+  release. Archived multi-objective documentation, partial, exact
+  box decomposition paragraph [[https://archive.botorch.org/docs/multi_objective][online]]. Stable snapshot bot.html
+  8046f255dadfe3cd20970375ba71652e15a8e4d2f140750091de0ab16c1f8003
+- [[https://arxiv.org/abs/1812.07692v2][Zhao, Arroyave and Qian, fast exact EHVI]]. Partial, preprint
+  arXiv:1812.07692v2, partitioning passages at extracted lines
+  85, 213, 260 and 415. Background on alternative integration
+  schemes. No lower bound for such algorithms is inferred.
+  fd7d203b6eca1369ff1372fa932fa61574f5a7d533bf1d98d86d7dbea9056c3f
+- [[https://arxiv.org/abs/1901.05621v1][Fill and Naiman, Generating Pareto records]]. Partial, preprint
+  arXiv:1901.05621v1, abstract, Definition 1.2, Theorem 7.6
+  and Remark 7.7(a). The generator expectation is their result.
+  a3b1aecfad4d0555f3f3724a31020578e7d82fdc178c01ab028d9e3e4870aa3f
+- [[https://pubmed.ncbi.nlm.nih.gov/24046539/][Wang and Gelfand, directional data analysis under the general
+  projected normal distribution]]. Abstract/metadata only via
+  PubMed, published record. Context for Bayesian directional
+  modeling. The scalar inverse proof is self-contained apart
+  from standard stationary phase.
+- [[https://drops.dagstuhl.de/storage/00lipics/lipics-vol077-socg2017/LIPIcs.SoCG.2017.38/LIPIcs.SoCG.2017.38.pdf][Shallow Packings, Semialgebraic Set Systems, Macbeath Regions,
+  and Polynomial Partitioning]]. Abstract/metadata only, SoCG 2017
+  search excerpt. Terminology only, no sharp two-trace comparison.
+
+Shared cache keys use arXiv: followed by the numeric identifier
+above without version. Version labels were checked in the extracted
+texts. HTML snapshots are under /tmp/persistent/tavis/C1724/.
+No local snapshot is sole evidence for a mathematical claim.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27d2d-d54d-71e1-b754-82340a2779fb
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+Web search, 2026-12-15. Targeted first results for each of these
+strings, screening titles and snippets before the accesses above.
+No database exhaustion. Still needed before any priority verdict
+are citation chains for the 2019 hypothesis and direct search-zone
+partitions, fixed-budget batch optimization, tensor rank and
+projected Gaussian identifiability from scalar statistics.
+
+1. site:botorch.readthedocs.io FastNondominatedPartitioning _get_partitioning fast partitioning compute_local_upper_bounds
+2. site:arxiv.org EHVI box decomposition Daulton parallel hypervolume improvement cells
+3. site:arxiv.org hypervolume Box decomposition Lacour Klamroth Fonseca local upper bounds
+4. Pareto record generators exact number worst case 5 dimensions Naiman Fill upper bound
+5. "shallow" "orthants" shallow packing lemma shallow cell complexity arxiv
+6. "non-dominated" "box decomposition" expected hypervolume improvement minimal number hypercells higher dimensions 2025 2026
+7. "expected hypervolume improvement" "local upper bounds" boxes partition nondominated space decomposition 2025
+8. "expected hypervolume improvement" inclusion exclusion closed form hyperrectangles expected improvement decomposition higher dimensions Hupkens Yang
+9. "number of hyperboxes" "local lower" EHVI hypothesis partition Yang exact proof 2026
+10. "non-dominated space" "hyperboxes" d ≥ 4 number box decomposition DKLV17 Yang EHVI exact conjecture
+11. "partition" "search region" disjoint local upper bounds multiobjective optimization Dächert boxes Kaplan empty orthants
+12. "sample skewness" correlated Gaussian observations covariance matrix identifiability projected normal weighted statistic angular central gaussian
+13. "projected normal" identifiability noncentral directional statistics covariance mean only scale projected normal Wang Gelfand
+14. "skewness" "singularities" distribution sample Gaussian weights recover covariance sample skewness singular support
+15. "expected hypervolume improvement" nonnegative rank product terms acquisition decomposition anchored hypervolume inclusion exclusion correlated objectives
+16. "batch Bayesian optimization" random batch "elementary symmetric" expected hypervolume improvement fixed cardinality sampling determinantal
+17. "local upper bounds" "disjoint" boxes non-dominated search region partition improved Dächert Klamroth 2025
+18. "sample skewness" "projected normal" Gaussian contrasts distribution anisotropic covariance weighted moments identifiability

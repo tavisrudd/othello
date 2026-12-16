@@ -134,7 +134,7 @@ By [[file:../C1721/window.org][C1721]] and the corner identity of [[file:../C171
   H_5(n)=2M(n+5,5)−6(n+5)+11=(35/36)n²+O(n).
 
 For 1≤n≤112 it is n²+3n+1−2 max(0,n−76). At n=113 subtract
-two more. Four objectives give (3/8)n²+O(n). For the direct
+two more. Four objectives give (3/8)n²+O(n). For generic P with the direct
 partition and the literal subset-by-sample qEHVI sum the number
 of candidate-subset box contributions is S(2^q−1)K for S draws,
 before pruning. This controls neither total optimization runtime
@@ -148,7 +148,7 @@ the realized nondominated count after reference filtering.
 :ADDED: [2026-12-15 Tue 21:39]
 :END:
 
-On deterministic outcomes y the improvement function is a sum
+Assume generic P throughout this section. On deterministic outcomes y the improvement function is a sum
 of K products of nonnegative univariate clipped ramps. Exactly
 K terms are necessary even if the factors are arbitrary nonnegative
 functions. Evaluate just below each u as above. Improvement is
@@ -167,3 +167,32 @@ into the term weight. The sum of weights equals the total tensor
 mass and is bounded. Compactness gives a limiting representation,
 contradicting the deterministic lower bound for k<K. This argument
 does not bound signed representations or a single fixed posterior.
+
+* Exact tied example, including rank
+:PROPERTIES:
+:ID: org:01a27d2d-d52d-75be-a728-ea47e77b1731
+:ADDED: [2026-12-15 Tue 21:48]
+:END:
+
+Return to the six-tip example in maximization coordinates. Seven
+boxes suffice. Allocate each outer tail by the first axis exceeding
+2. Inside the cube keep the first inner box, then split the second
+outside their overlap according as coordinate one is below 1, or
+above 1 with coordinate two below 1.
+
+Even the nonnegative product rank is seven. On the grid with
+entries 1/2, 3/2 and 5/2 the six coordinatewise minimal positive
+gain tuples correspond to the six tips, taking the next grid
+level above each entry. Any product positive at two would be
+positive at their meet, which has zero gain. If six terms suffice,
+one is assigned to each such tuple and can only be positive above
+it in the weak order, again by taking meets. Inside the cube only
+the two inner terms can contribute. Fix the first two coordinates
+at 3/2. Whenever the last two coordinates include a 1/2 the
+first inner term must alone equal (1/2)² z_3 z_4. The rank-one
+two-by-two identity forces this same value when both are 3/2.
+Swapping the two pairs gives the analogous contribution from the
+second inner term. Together these count the intersection twice,
+impossible. Gaussian closure on this very grid proves the same
+lower bound over all independent Gaussian predictive parameters.
+The seven-box partition gives the matching upper bound.
