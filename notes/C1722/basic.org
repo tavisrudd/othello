@@ -1,0 +1,207 @@
+#+title: C1722 | A definite correspondence at the good inert observation
+#+date: 2026-12-15
+
+* The test
+:PROPERTIES:
+:ID: org:01a27d38-cfe1-77de-8418-039a0f60cfb7
+:ADDED: [2026-12-15 Tue 22:00]
+:END:
+
+Fix the actual raised pair at w, a ray conductor j and an inert
+observation v of degree one over the rational prime P on the
+real side. Require the good paired models with hyperspecial
+levels at every place over P. Use the corrected fields of
+[[file:single-place.org][the one-place construction]], P distinct from the other support,
+and \(k_0=\mathbf F_{P^2}\). Work at finite 29-adic coefficients
+R, initially the residue field. The letter P here denotes the
+rational prime at the observation, not the norm operator. Let
+Y and Z be the even and odd varieties of dimensions five and six.
+The levels include all changes at w.
+
+Apply the basic correspondence at **v**, retaining the existing
+levels at w. Denote the resulting definite sets by \(S_6,S_7\).
+Their spaces at the finite places away from P are isometric to
+the **raised** ones. These are not automatically the original
+definite sets used to raise at w. Write
+\[
+ S_i\xleftarrow{\ \pi_i\ }B_i\xrightarrow{\ \iota_i\ }X_i,
+ \qquad \alpha_i=\iota_{i!}\pi_i^*,\quad (X_6,X_7)=(Y,Z).
+\]
+We suppress the common auxiliary torus index, justified below.
+Both maps \(\alpha_i\) take functions to absolute degree six
+with twist three. Use the away projections on the outputs,
+with the adjoint convention on tests. Write
+\(A=H^5(\bar Y,R(3))_{\rm loc}\) and \(\Phi\) for arithmetic
+Frobenius over \(k_0\). By concentration and finite-field
+cohomological dimension one the even projected map is
+\[
+               C_v:R[S_6]\longrightarrow A/(\Phi-1)A.
+\]
+It is an arithmetic cycle map. On the odd side geometric
+restriction identifies the projected absolute class with
+a \(\Phi\)-fixed vector since the degree-five group vanishes.
+
+Take f on \(S_7\) whose basic class is an allowed true odd row
+of [[file:../C1712/rank-test.org][the tensor test]]. It suffices to take a lift satisfying the
+exact adjoint equations specified below. Let a be any true
+even row at v. At the marked level use the special incidence
+set \(S_{\rm sp}(j)\) with maps
+\[
+      S_6\xleftarrow{\ d\ } S_{\rm sp}(j)
+                         \xrightarrow{\ u\ }S_7 .
+\]
+Here d forgets the mark and the choice of local incidence,
+u includes the prescribed odd translation at j. With the
+inverse-label convention in [[file:../C1712/inert.org][the signed observation]], let
+\(\ell\) be the corresponding additive determinant log on
+the source, including its choice of origin. Define
+\(D_j f=d_*(\ell\,u^*f)\), with unnormalized sums. Then
+up to the common convention for the edge sign the arithmetic
+graph entry is
+\[
+ \boxed{\quad H_j(a,\alpha_7 f)=a C_v D_j f
+       =\sum_{s\in S_{\rm sp}(j)} (C_v^\vee a)(d s)\,
+                                  \ell(s)\, f(u s).\quad}       \tag{1}
+\]
+If projections are needed on f, take it already in the
+adjoint localization. The actual invariant even rows evaluate
+coinvariants. The formula separates a single, j-independent
+even map from entirely definite tests. It avoids the cohomology
+of the product and the odd correspondence complex in
+[[file:trace.org][the cone test]] for these rows. It makes no claim that \(C_v\)
+is onto or even nonzero.
+
+* Inputs and proof
+:PROPERTIES:
+:ID: org:01a27d38-cfe1-77de-8418-0399a96cf004
+:ADDED: [2026-12-15 Tue 22:00]
+:END:
+
+Use [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu, §§3.5, 4.2–4.6]], abbreviated LTXZZ,
+cached PDF SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+These are the smooth reduction constructions. In particular
+both 61 and 1181 meet Definition 3.3.4 for our CM extension.
+Choose the CM type from the imaginary quadratic field of F,
+so its completion is unramified quadratic. Use the special
+level inclusion of Definition 3.1.11(3) with the refined
+even level \(K'=K_6\cap hK_7h^{-1}\) and the translated
+odd level \(hK_7h^{-1}\). The element h is away from P.
+Translate back on the odd target. These level changes need
+no inverses of their degrees.
+
+For clarity choose the auxiliary torus level maximal away
+from P and 11 and sufficiently deep principal at 11.
+Its torsor group has order prime to 29. Indeed in LTXZZ
+Definitions 3.5.1, 3.5.4 take an away idele x of the torus,
+so \(x\bar x\) is rational adelically. Modulo maximal
+compacts this rational idele is principal, by taking the
+product of the rational primes away from P with the indicated
+valuations. Moreover a power of x with exponent the class
+number of F has principal ideal with generator a unit above
+P. The corresponding power of \(x/\bar x\) is therefore
+principal modulo compact units in the torus, using the ratio
+of that generator and its conjugate. Multiply the two facts
+to handle \(x^2\). The class number is prime to 29 by
+[[file:../C1704/cost.org][the class calculation]]. At 11 the compact refinement has
+pro-11 kernel and residue units of orders dividing 120
+on each factor. This proves the claim. Thus constants on
+the auxiliary torsor split by normalized trace even on
+arithmetic cohomology. Equivalently do the calculation
+over a splitting residue extension of degree prime to 29
+and descend by restriction and normalized trace. For the
+cup-product calculation this means descending the whole
+identity, including the arithmetic \(H^1\) coordinate.
+
+For the good model the generic identification (4.2),
+Theorem 4.2.3, and smooth proper comparison identify
+the torus-constant part and specialize the graph as in
+Construction 4.6.1 and Theorem 4.6.2. Propositions 4.4.4
+and 4.5.9 identify the definite indexing sets and the
+two incidence maps over the same torus factor, with
+Galois acting only on that factor. At the observation
+the special definite level is the intersection in
+Notation 4.5.7. Before forgetting the mark the downward
+map has degree \(P+1\) by Lemma 4.5.2(2). All these
+choices are counted, even when their odd images coincide.
+
+The label extends on the smooth marked model because the
+anti-ray field splits at the observation. One may use the
+disjoint open and closed method of [[file:../C1699/specialization.org][the bad-place comparison]]:
+regular flat total space, so the generic pieces select
+unions of components. The pullback to the marked even
+basic correspondence is constant on each fibre of \(\pi_6\)
+by geometric irreducibility (Theorem 4.3.5). Its change
+under every away translation is the determinant log by
+functoriality, using common refinements. On the definite
+set this determines the function up to a constant. Indeed
+weak approximation via the Cayley chart moves all components
+above P into the prescribed local compact, so the remaining
+translations are away from P. The character is trivial at
+the observation by the anti-ray construction. The torsor
+translation acts trivially on the generic unitary factor.
+Thus the same origin can be used throughout. Its change adds
+an unweighted norm which vanishes on the true maps.
+
+At the marked level let \(m:Y'\to Z\) denote the translated
+map and \(p:Y'\to Y\) the forgetting map. The square of
+Proposition 4.5.5 is Cartesian for **even** n, here six.
+The inverse image of \(B_7\) is the basic correspondence
+of the marked even variety pulled back from its definite
+set to \(S_{\rm sp}(j)\) by Definition 4.5.3. Its fibres
+have dimension two, exactly the expected dimension
+\(5+3-6\), and are smooth by Theorem 4.3.5. Thus there
+is no excess term in pulling the codimension-three class
+back. Equivalently use the fundamental-class calculation
+in the proof of Theorem 4.6.2 before the final odd
+self-intersection. On the fibre product the pullback of
+f is \(u^*f\) and the label is \(\ell\). Pushing forward
+along p and the basic map commutes with summing along d.
+Indeed forgetting prime-to-P level on the basic correspondence
+is base change from its definite labels, since the P-isogeny
+identifies the away level structures. This yields
+\[
+             p_*(\ell\,m^*\alpha_7 f)=\alpha_6 D_j f
+\]
+in absolute cohomology. Apply the even localization and
+evaluate by a. The projection formula for the arithmetic
+lift of a gives (1). The lift on the odd side here is the
+actual absolute basic class. This proof uses no equality
+upgrade to the exponent inequality of LTXZZ Theorem 7.3.4.
+
+* Valid row choices and limitations
+:PROPERTIES:
+:ID: org:01a27d38-cfe1-77de-8418-0398daaec8dc
+:ADDED: [2026-12-15 Tue 22:00]
+:END:
+
+One sufficient odd choice is an integral f with the full
+exact good adjoint eigencharacter, both split and inert away
+from fixed omissions, imposing the matching equations on
+its image. The maps commute with away Hecke by the level
+functoriality. Assume that the six-block has no eigenvalue
+one at the observation, in the appropriate dual orientation.
+Then the characteristic-zero full finite part argument of
+[[file:../C1712/rank-test.org][the exact odd cut]] makes this a global invariant row.
+Intersect back integrally before reducing. To use merely a
+modular row one must check global invariance separately.
+LTXZZ Theorem 4.4.10 gives the odd incidence Gram operator.
+When it acts by a unit on the chosen tests, the odd class
+retains primitivity by applying the adjoint. Formula (1)
+itself uses neither a Gram inverse nor a dimension assertion.
+
+At 1181 an extreme finite coordinate permits the even
+identification of [[file:../C1712/rank-test.org][the trace cut]] at a compatible extreme w.
+At [[file:interior/2026-12-15-interior.org][61]] the same formula on true rows tests a negative finite
+line, but the extreme argument for recognizing all even
+rows is unavailable. At either place a nonzero (1) for
+true rows is sufficient by [[file:unramified.org][unramified descent]] and the
+one-fresh-mark argument. This use of the old mark only
+requires its projected norm and the usual compatible graph
+hypotheses. The unit edge is used at a fresh prime.
+
+In particular it would be incorrect to replace \(C_v^\vee a\)
+by an arbitrary nonzero definite eigenfunction. The arithmetic
+cycle map goes in a specified direction. Even a surjection
+onto the wanted local coordinate need not detect a particular
+weighted vector in its domain.
