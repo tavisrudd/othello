@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1763
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for framing and theory connections after C1762.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28018-6d24-7630-8dd5-2d770a52a476
+:ADDED: [2026-12-16 Wed 11:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1763 — Test the Blackwell interpretation of finite profile equalities
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28018-6d24-7630-8dd5-2d76cee7d191
+:ADDED: [2026-12-16 Wed 11:23]
+:END:
+
+Test the Blackwell interpretation of finite profile equalities
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28018-6d24-7630-8dd5-2d754816c493
+:ADDED: [2026-12-16 Wed 11:23]
+:END:
+
+Private C1763 and CLI lifecycle only. Check local stochastic simulations,
+exact scope, a separating example and consequences for C1761.
+
+* TODO Test the Blackwell interpretation of finite profile equalities
+:PROPERTIES:
+:ID: org:01a28018-6d24-7630-8dd5-2d74948088bd
+:ADDED: [2026-12-16 Wed 11:23]
+:END:
+
+Interpret finite ties in channel-information-profiles using statistical
+experiments. Keep the tagged release untouched.
