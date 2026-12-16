@@ -150,7 +150,9 @@ Explicit ej and tt closeout after the valuation reduction.
   give that alternative. The surprise is the drop
   from the naive conductor 871 to 86 and exactly three
   local directions. The weight calculation explains
-  both. The ordinary ideal class upper bound and unit
+  both. The order-seven sieve minimizes the residue
+  degree of contributing acyclic prime ideals by the six
+  consecutive weights. The ordinary ideal class upper bound and unit
   images are precisely the unresolved computation in
   C1737.
 
