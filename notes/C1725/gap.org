@@ -1,0 +1,128 @@
+#+title: C1725 • Ties separate three costs of expected hypervolume improvement • 2026-12-15 • private
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27d33-33bb-71c6-9588-f22ce951d773
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Maximize with reference zero. Fix integers b≥1 and r≥2. There
+is a Pareto front in d=2rb objectives with n=b 2^r points,
+using only levels 1 and 2, for which the following are exact.
+
+| quantity | value |
+| distinct local lower bounds | d+r^b |
+| minimum number of boxes in an exact disjoint partition | d+(2^r−1)^b |
+| nonnegative product rank of deterministic improvement | d+(2^r−1)^b |
+| nonnegative product rank for independent Gaussian predictions | d+(2^r−1)^b |
+
+Here a partition covers the improvement region up to null sets
+with pairwise interior-disjoint axis-aligned boxes. Rank is the
+fewest summands in a sum of products of nonnegative univariate
+functions, one per objective. For Gaussian predictions a factor
+may depend jointly on the mean and positive scale of its own
+coordinate. A single formula must hold for all such predictions.
+
+For r=2 one has n=d=4b. The excess factor grows as (3/2)^b.
+For b=1 the number of tips is only 3r, but the box count grows
+exponentially in r, with exponential baseline size in this case.
+For this family a factored formula evaluates exact independent
+EHVI with O(d) arithmetic after the marginal moments are supplied.
+
+* Front, tips and partition
+:PROPERTIES:
+:ID: org:01a27d33-33bb-71c6-9588-f22b3e8dd645
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Use b blocks of r disjoint coordinate pairs each. To form a
+baseline site choose one block, lower one coordinate of each
+of its pairs to 1 and leave everything else at 2. All choices
+give distinct incomparable sites since each has exactly r ones.
+Inside (0,2)^d, a point escapes every site precisely when every
+block has a successful pair, meaning both coordinates exceed 1.
+Indeed a failing block allows selection of a low coordinate in
+every pair. Outside the cube in the positive orthant one coordinate
+above 2 suffices. The minimal tips of the closure are therefore
+2e_i and all vectors marking one successful pair per block with
+ones and zeros elsewhere. These are mutually incomparable.
+This also gives the minimum overlapping upper-orthant cover.
+
+Partition the outer portion by the first coordinate exceeding 2.
+Within a block partition by the first successful pair. Each
+earlier failure splits into two disjoint possibilities according
+as the first coordinate is ≤1 or the first exceeds 1 but the
+second is ≤1. This uses ∑_{j=1}^r 2^{j−1}=2^r−1 boxes. Multiply
+across blocks. Each box gives one product of clipped lengths
+for deterministic improvement and one product of their means
+for independent predictions. These are the claimed upper bounds.
+
+* Lower bound
+:PROPERTIES:
+:ID: org:01a27d33-33bb-71c6-9588-f22a3d8ca0d0
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+For y positive write H(y) for the volume of the improvement
+region below y. Restrict each coordinate to 1/2 or 3/2. In one
+block let a_i,c_i be the first and second lengths of pair i.
+Put x_i=(a_i−1)_+/a_i and z_i=(c_i−1)_+/c_i. After division by
+the product of all lengths, the block volume is
+
+  1−∏_i (1−x_i z_i)
+    = ∑_{∅≠S⊆[r]} (−1)^{|S|+1} ∏_{i∈S} x_i ∏_{i∈S} z_i.
+
+Flatten into a matrix by putting first coordinates on rows,
+second on columns. The monomial evaluation matrix on {0,1/3}^r
+is invertible by inclusion triangularity, with a nonzero diagonal
+after scaling columns. Thus the displayed matrix has ordinary
+rank exactly 2^r−1. Row and column volume rescaling preserves
+rank. Across blocks take the Kronecker product, obtaining rank
+(2^r−1)^b. Every product summand has matrix rank at most one,
+even allowing signs.
+
+Add d test points having one entry 5/2 and the others 1/2.
+Each has positive improvement. Its meet with any other such
+point or with any inner-grid point has zero improvement. Indeed
+at most one coordinate can exceed 1 in that meet. A nonnegative
+product positive at two points is positive at their meet. Thus
+d additional summands are required, none contributing on the
+inner grid. Include the meets in the test set. This proves the
+deterministic claim and hence the partition lower bound.
+
+For the Gaussian statement complete the grid to all combinations
+of the three levels as predictive means. Let all standard deviations
+decrease to zero. The tensor converges entrywise by domination
+by a product of bounded shifts of absolute normal variates.
+Nonnegative rank at most k is closed on this finite grid, by
+normalizing each nonzero factor to unit sum and using compactness
+since total tensor mass bounds all weights. This proves the same
+lower bound. The inner matrix minor alone also forces exponentially
+many terms even allowing signed sums of products. No claim of
+the extra d for signed sums is needed.
+
+* Why this need not cost exponential time
+:PROPERTIES:
+:ID: org:01a27d33-33bb-71c6-9588-f22954500b01
+:ADDED: [2026-12-15 Tue 21:53]
+:END:
+
+Let independent coordinates Y_i have finite positive-part means.
+Put A_i=E(Y_i)_+, B_i=E min((Y_i)_+,2) and
+C_i=E min((Y_i−1)_+,1). For block g let P_g be the product
+of B_i over its coordinates. Then
+
+  EHVI = ∏_i A_i − ∏_i B_i
+         + ∏_g [P_g − ∏_{(i,j) in g}(B_i B_j−C_i C_j)].
+
+The first difference integrates the outer tails. The second
+term integrates the inner product of successful block regions
+by subtracting all-failure volumes within each block. Independence
+justifies each product. A subtraction-free variant accumulates
+the first tail and first successful pair by prefix and suffix
+products, using marginal interval integrals for low, high and
+outer pieces. Pair failure volume is the first-low contribution
+times the full second length plus the first-high contribution
+times the second-low length. The arithmetic remains linear.
+This separation concerns expanded representations versus shared
+or nested arithmetic. It is no lower bound on general algorithms.
