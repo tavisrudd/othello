@@ -179,3 +179,30 @@ and full stars. Combining with the cited lower bound gives
 25≤r≤46 and a graph density upper bound 45/92 in the v²
 normalization. This is smaller than 40/81 in the 1999 source.
 Comparison with subsequent work remains open.
+
+** Using the sign cut gives 36
+:PROPERTIES:
+:ID: org:01a27cf5-0cf3-7236-9de7-14b6ec596dca
+:ADDED: [2026-12-15 Tue 20:46]
+:END:
+
+There is a better encoding. If the sign split at x is 1+4,
+every winning set contains the singleton axis. Encode x by the
+full star on that axis. This contains every pair x wins and
+excludes every pair whose complementary triple x wins.
+
+For a 2+3 split let A be the two-element side and H the original
+winning pairs. Neither A nor its complement is a possible winning
+set, since both are monochromatic. Therefore both H and H∪{A}
+preserve the same required inclusions and exclusions. Choose the
+even-sized one. Every edge of H crosses the split and meets A.
+H is an intersecting subgraph of the complete bipartite graph
+with parts 2 and 3, so it has at most three edges. The chosen
+code is an intersecting family of zero, two or four pairs. Four
+intersecting pairs on five axes necessarily form a full star.
+
+As before each comparison separates the two codes. This leaves
+only 1+5·binom(4,2)+5=36 codes. Thus 25≤r≤36, the two-deletion
+coefficient is at most 35/72 and the five-objective coefficient
+is at most 35/36. This supersedes the 46 estimate. Both comparisons
+are to the specific 1999 theorem only.
