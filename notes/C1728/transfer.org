@@ -84,3 +84,47 @@ formula needed at least R−2 products. In contrast d products
 suffice for δ≥ρ^{2b}. Thus both precision regimes occur on an
 exponential scale in d, for fixed common noise. The optimal
 intermediate error curve is undetermined.
+
+* Statistical corollary with no exterior tails
+:PROPERTIES:
+:ID: org:01a27d48-d76b-722b-82d2-b42692244d30
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+The five-axis block alone gives a distinction for latent-variable
+models. Use b independent copies of the uniform distribution on
+the eight successful bit strings of that block. Indeed the
+allowed low sets are empty, five singletons and two edges.
+Code low as 0 and high as 1. Its probability mass tensor has
+nonnegative rank exactly 4^b by the interval certificate and
+the partition above, after normalization. Its joint cumulative
+distribution tensor has nonnegative rank exactly 3^b by the
+three-term expansion and flattening. Requiring each univariate
+factor to be a valid cumulative distribution, with nonnegative
+mixture weights, restores the 4^b count by differences. Thus
+the unrestricted rank saving comes from factors that are not
+themselves distribution functions. The standard interpretation
+of constrained factors and their differences is prior, as
+explained in [[file:sources.org][the literature comparison]].
+
+The same exact two counts hold for some everywhere positive
+real analytic densities on 5b real coordinates. Add independent
+N(0,s²) noise to every bit. The joint CDF is an expectation
+of the original step CDF at independently shifted arguments.
+The latter has a 3^b product decomposition using the binary
+CDF factors extended by zero below 0, the first value on [0,1)
+and the second value on [1,∞). Averaging preserves nonnegative
+products and that upper bound. Its flattening lower bound holds
+at any finite s>0 because the two univariate normal CDF translates
+are linearly independent and applying these two-column maps to
+the mass tensor preserves its ordinary flattening rank 3^b.
+The mixture of 4^b independent-coordinate laws survives smoothing
+as well. If fewer mixture components sufficed for arbitrarily
+small s, threshold each coordinate at 1/2. The finite mass tensors
+would have nonnegative rank ≤4^b−1 and converge to the original
+tensor. Closedness contradicts its rank. Hence for each b the
+two counts hold for all sufficiently small positive s. No uniform
+bandwidth is claimed. The minimum mixture size is equivalently
+the minimum number of latent states needed to make the coordinates
+conditionally independent. This is exact representation cost,
+not an estimation or learnability guarantee.
