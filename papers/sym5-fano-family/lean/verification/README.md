@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | Arithmetic and comparison inputs, the adapted basis and its index formula. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | Arithmetic and comparison inputs, including transport of the adapted basis to cocycles with independent reductions. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -60,6 +60,22 @@ Using the same kernel element in both coordinates gives every vector
 modulo ℓ in T². Finite generation of T over the ℓ-adic integers allows
 Nakayama’s lemma to give all of T².
 
+## Adapting the two lattice bases
+
+In `ElementaryDivisors.adapted`, N corresponds to Λ and M to Λ′. Give
+a basis of N with two elements, assume M is torsion-free over the
+ℓ-adic integers and assume the quotient M/N is finite. Multiplication
+by its order embeds M in N. This proves finite generation and equality
+of ranks, so one can apply Smith normal form. Absorb the unit factors
+into the basis of M to get bases y of N and z of M satisfying
+
+    yᵢ = ℓ^{aᵢ} zᵢ,    |M/N| = ℓ^(a₁ + a₂).
+
+Lean numbers the two coordinates 0 and 1. Either exponent can be zero.
+The adapted basis y can differ from the one supplied at the start.
+`AdaptedBasis.order` uses the same exponents for the two target
+quotients of the rank-six lattice. Their product has order |M/N|⁶.
+
 ## From the integral image to the degree bound
 
 Start with `Degree.degree_of_independent`. For a Galois extension Ω/ℚ
@@ -91,8 +107,9 @@ of W as (ℓ^(a₁ + a₂))^d. A zero exponent gives a trivial quotient in
 that coordinate. The index of the fixing subgroup equals [K : ℚ] by
 `IntermediateField.finrank_eq_fixingSubgroup_index`. With d = 6 this
 gives both divisibility and a lower bound once the paper’s lattice
-index s is identified with ℓ^(a₁ + a₂). The choice of adapted basis and
-this identification remain external.
+index s is identified with ℓ^(a₁ + a₂). The abstract basis calculation
+provides this equality. Applying the field theorem to that basis still
+requires arithmetic transport.
 
 ## Attaining the degree for the chosen pair
 
@@ -144,9 +161,11 @@ Conversely, continuous addition and scalar multiplication on T let the
 two scaled coefficients combine the divided representatives.
 `Combination.Integral` allows equality of classes in ordinary rational
 cohomology. `Witness.Pointwise` gives the stronger conclusion that the
-combination itself is the image of a continuous integral cocycle. The correspondence reaches the final proof sentence
-but still takes the arithmetic lattice and the adapted coordinates as
-inputs.
+combination itself is the image of a continuous integral cocycle.
+
+The comparison reaches the final proof sentence. The construction of
+the arithmetic lattice and the passage from y to integral cocycles
+with the stated residual independence remain external.
 
 ## Read a comparison
 

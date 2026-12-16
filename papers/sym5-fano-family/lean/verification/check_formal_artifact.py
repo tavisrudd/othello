@@ -121,7 +121,8 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "GroupTheory.IndexExample", "GroupTheory.Stabilizer",
             "Cohomology.ContinuousDivision", "PaperFacing.Realization", "PaperFacing.Sharp",
             "Arithmetic.Multiplier", "Cohomology.Combination", "Cohomology.Witness",
-            "PaperFacing.ExactLattice")]:
+            "PaperFacing.ExactLattice", "Arithmetic.ElementaryDivisors",
+            "PaperFacing.AdaptedBasis")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -281,7 +282,7 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
 # inside each named proof by unique boundaries, never by mutable line offsets.
 PASSAGES = {
     "thm:cofinite": (r"\emph{The two classes.}", "Simplicity now gives all translations."),
-    "thm:division-degree": (r"\(b_i\) for the \(y_i\). We claim", "contradicting the divisibility just proved."),
+    "thm:division-degree": (r"Choose a basis \(y_1,y_2\)", "contradicting the divisibility just proved."),
 }
 INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"]}
 
@@ -341,7 +342,8 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                     ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift.",
                      "RelativeIndex.", "PowerQuotient.", "Denominators.", "Division.", "Degree.",
                      "IndexExample.", "Stabilizer.", "ContinuousDivision.", "Realization.", "Sharp.",
-                     "Multiplier.", "Combination.", "Witness.", "ExactLattice."))
+                     "Multiplier.", "Combination.", "Witness.", "ExactLattice.",
+                     "ElementaryDivisors.", "AdaptedBasis."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):

@@ -19,7 +19,8 @@ class Correspondence(unittest.TestCase):
          self.integral_image, self.lift, self.relative_index, self.power_quotient,
          self.denominators, self.division, self.degree, self.control,
          self.stabilizer, self.continuous_division, self.realization, self.sharp,
-         self.multiplier, self.combination, self.witness, self.exact_lattice) = (
+         self.multiplier, self.combination, self.witness, self.exact_lattice,
+         self.elementary_divisors, self.adapted_basis) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -88,7 +89,8 @@ class Correspondence(unittest.TestCase):
         for part in ("Joint", "Separation", "IntegralImage", "Lift",
                      "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample",
                      "Stabilizer", "ContinuousDivision", "Realization", "Sharp",
-                     "Multiplier", "Combination", "Witness", "ExactLattice"):
+                     "Multiplier", "Combination", "Witness", "ExactLattice",
+                     "ElementaryDivisors", "AdaptedBasis"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -154,6 +156,29 @@ class Correspondence(unittest.TestCase):
                     "a lattice of equal", "passage_digest")
         self.reject(audit.MANUSCRIPT, "contradicting the divisibility just proved.",
                     "omitted conclusion.", "ambiguous passage")
+
+    def test_adapted_basis(self):
+        self.reject(audit.MANUSCRIPT, r"Choose a basis \(y_1,y_2\)",
+                    "Choose two elements", "ambiguous passage")
+        self.reject(audit.MANUSCRIPT, r"has basis \(\ell^{-a_i}y_i\)",
+                    r"has basis \(\ell^{a_i}y_i\)", "passage_digest")
+        for before, after in [
+                ("[Module.IsTorsionFree ℤ_[p] M]", "[Module.Free ℤ_[p] M]"),
+                ("[_root_.Finite (M ⧸ N)]", "[Module.Finite ℤ_[p] M]"),
+                ("(y i : M) =", "(y 0 : M) ="),
+                ("^ a i • z i", "^ a i • z 0"),
+                ("p ^ (a 0 + a 1)", "p ^ (a 0 + a 0)")]:
+            with self.subTest(adaptation=before):
+                self.reject(self.elementary_divisors, before, after, "terminal_digest")
+        self.reject(self.adapted_basis, "/--", "/-", "non-doc comment")
+        for before, after in [
+                ("Module.finrank ℤ_[p] T = 6", "Module.finrank ℤ_[p] T = 5"),
+                ("^ a i • z i", "^ a 0 • z i"),
+                ("Nat.card (M ⧸ N) = p ^ (a 0 + a 1)", "Nat.card (M ⧸ N) = p ^ (a 0 + a 0)"),
+                ("^ a 1) T", "^ a 0) T"),
+                ("Nat.card (M ⧸ N) ^ 6", "Nat.card (M ⧸ N) ^ 5")]:
+            with self.subTest(target_order=before):
+                self.reject(self.adapted_basis, before, after, "terminal_digest")
 
     def test_multiplier(self):
         self.reject(self.multiplier, "j (r • x) = (r : ℚ_[p]) • j x",
