@@ -1,0 +1,162 @@
+#+title: C1721 • Linear remainder and sparse parts in every fixed dimension • 2026-12-15 • private
+
+* Result
+:PROPERTIES:
+:ID: org:01a27d1c-14a9-739b-a2a1-84d7246a3048
+:ADDED: [2026-12-15 Tue 21:28]
+:END:
+
+Use the order criterion of [[file:../C1717/five.org][C1717]] and let r=r_d be the maximum
+signed clique in d orders. For fixed d≥4 and n≥r,
+
+  t_r(n)+n−r ≤ M(n,d) ≤ t_r(n)+O_d(n).
+
+More precisely there are ε>0 and D depending only on d such that
+minimum degree at least (1−1/r−ε)n in any such graph permits a
+partition into r parts of degeneracy at most D. Thus every subset
+of a part spans O_d(its size) edges. This improves [[file:../C1719/geometry.org][C1719]] for graphs.
+No equality between r and a flip graph bound is required.
+
+For the lower bound take the balanced signed block lift. Add a path
+in the common internal order of each block. Every other block beats
+that entire block somewhere. Inside it an outsider to consecutive
+vertices is earlier or later than both, so wins in one of the two
+directions used by the signs. All previous outsider tests persist.
+
+* Common neighborhoods
+:PROPERTIES:
+:ID: org:01a27d1c-14a9-739b-a2a1-84d6a089dadd
+:ADDED: [2026-12-15 Tue 21:28]
+:END:
+
+Fix orders realizing the graph and put J_xy={i:x beats y on i}.
+A profile of wins against clique vertices is intersecting when
+the outsider tests hold. Its pool consists of maximal intersecting
+families on [d] extending the profile. It admits a sign cut iff
+the pool has at least two members. Indeed both sides of a sign
+cut can separately be added, and any split on which completions
+disagree cuts all prescribed wins. Each pool is connected by
+single flips by [[file:../C1717/six.org][C1717]] (each step toward a target reduces
+the number of disagreements).
+
+Take a complete s-partite subgraph with t vertices per part, where
+s=r or r−1 and t is a sufficiently large constant. Let X be any
+subset of its common neighborhood. We claim
+
+  s=r implies |X|=O_d(1),
+  s=r−1 implies e(X)=O_d(|X|).
+
+Group X by all comparisons with the st anchors. There are at most
+2^{dst} types. For any one or two types we can choose two anchors
+per part so comparisons are constant between any two distinct
+parts and from each part to each of the chosen types. First
+pigeonhole comparisons with the types, then thin for each pair
+of parts. For q colors, to get a monochromatic b by b rectangle
+keep qb vertices on one side and b on the other with identical
+color vectors, possible from b q^{qb} vertices there. Then keep
+b coordinates of one color. Iteration over finitely many pairs
+suffices. Fix this choice throughout the argument for those types.
+
+Take one representative per part. Each representative can be signed
+against the other representatives and the selected types by its
+comparison with its twin. Indeed the outsider tests for both twins
+against each other's edge to a third vertex split their shared wins.
+Two distinct vertices of one type can serve as the final two
+members of an order realization of a clique with the representatives,
+even if their mutual edge is absent. Each representative beats
+both somewhere by sameness of type. All other tests use actual
+edges. In particular their common profile against representatives
+has two different completions, one including each side of their
+mutual comparison. For s=r this already signs one further vertex,
+impossible. For s=r−1 discard types of size one at linear cost.
+
+For each pair of remaining types (possibly equal), consider the
+edges between them, with the above representatives fixed. Orient
+each edge xy from an endpoint x whose profile pool restricted by
+requiring S=J_xy is a singleton. Such an endpoint exists, since
+otherwise we could sign all r+1 vertices. This same conclusion
+holds for a comparison between any two vertices of one type,
+including nonedges, by the preceding paragraph.
+
+Fix a head y. Two distinct tails x,z of the same type with the
+same S cannot occur. Indeed J_xz and its complement both meet S
+by the outsider tests on xy and zy. Let R be the side of this
+comparison restricting the common profile pool to a singleton.
+Since R meets S and both separately meet every profile win,
+the joint restriction has a completion. The two singletons
+therefore coincide. But this member has a neighbor in the original
+connected nonsingleton pool. Moving to the neighbor must change
+both the S and R splits, impossible since R splits S. Thus the
+indegree per type is bounded by 2^d. Summing over constantly many
+type pairs proves the claims.
+
+* From anchors to a partition
+:PROPERTIES:
+:ID: org:01a27d1c-14a9-739b-a2a1-84d583b0ec08
+:ADDED: [2026-12-15 Tue 21:28]
+:END:
+
+Here are details with constants chosen in order. Fix η=1/(20r).
+Take T much larger than t, then ε sufficiently small, then n large.
+All small-error assertions below can be made arbitrarily small
+in that order with r,t fixed.
+
+A complete r-partite anchor with T per part exists. Greedily choosing
+an ordered r-clique gives Ω_r(n^r) choices since after j choices
+at least n−j(1/r+ε)n candidates remain (count self as missing).
+A positive density of tuples contains a box of any fixed side T.
+Indeed a positive fraction of prefixes have a positive fraction
+of all possible last entries. Count T-subsets of those entries
+and average to obtain a common T-subset for a positive density
+of prefixes, then induct. Distinctness in each tuple keeps the
+resulting parts disjoint.
+
+Apart from O_{d,T}(1) vertices, each vertex has fewer than t
+neighbors in some anchor part, by the s=r claim applied to each
+choice of t per part. Assign it to one such part. Each class has
+size at most T(1/r+ε)n/(T−t), by counting missing incidences.
+There are at most (1+rε)Tn missing incidences altogether.
+Consequently at most 4(rε+t/T)n+O_{d,T}(1) assigned vertices
+miss at least T/4 in any other part, after charging T−t per
+assigned vertex. Set these aside too.
+
+The remaining classes B_i have sizes (1/r±o(1))n in the stated
+successive choice of constants. Every pair in B_i has at least
+T/2 common neighbors in each other anchor part. The s=r−1 claim
+over all fixed t-subanchors therefore gives O_{d,T}(n) internal
+edges. By the minimum degree bound the number of missing edges
+between distinct B_i is at most δ n² with δ arbitrarily small.
+Indeed subtract from the total number of missing pairs the sum
+of binom(|B_i|,2) less the internal edges.
+
+Finally any vertex with ≥ηn neighbors in every B_i belongs to
+a set of bounded size. Sample t vertices uniformly without
+replacement from each B_i. All are neighbors with probability
+at least (η/2)^{rt}. The probability of any missing cross edge
+is at most binom(r,2)t²(2r)²δ, which we choose smaller than half
+that positive bound. On a complete sample there are O_d(1)
+common neighbors. Taking expectations proves the assertion.
+
+Assign every other vertex afresh to an i where it has fewer than
+ηn neighbors in B_i. It misses at most 2ηn vertices outside B_i
+by minimum degree and |B_i|≥(1/r−η/2)n, ε≤η/2. For any subset
+Y assigned to i, sample as before in the other r−1 classes.
+Each edge of Y has at least ηn common neighbors per sampled
+class. It thus lies in the common neighborhood of a complete
+sample with probability bounded below as before. The expected
+number of such edges is O_d(|Y|) by the s=r−1 claim, counting
+zero on failed samples. This proves the hereditary edge bound.
+Reinsert boundedly many exceptions arbitrarily. Bounded average
+degree in every induced subgraph gives bounded degeneracy.
+
+* Removing the degree condition
+:PROPERTIES:
+:ID: org:01a27d1c-14a9-739b-a2a1-84d4435d04fd
+:ADDED: [2026-12-15 Tue 21:28]
+:END:
+
+Induct on n for the bound t_r(n)+Cn, enlarging C for small orders.
+The partition proves the high minimum degree case by balancing
+the sizes for the cross edges. Otherwise delete a minimum-degree
+vertex, since t_r(n)−t_r(n−1)=n−ceil(n/r) covers its degree for
+large n. This completes the proof.
