@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1717
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested ej and tt on the C1715 connections.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 20:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 20:58]
+  Note: Sharp signed thresholds 36 and 1298 with incidence-density and Betti transfers. Priority remains open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,18 @@ Extract structural consequences of the signed-order and parity reductions
 
 Private notes/C1717 and lifecycle paths. Test sharper bounds, structural consequences and transfers of the signed-order reduction. No manuscript changes.
 
-* TODO Extract structural consequences of the signed-order and parity reductions
+* DONE Extract structural consequences of the signed-order and parity reductions
 :PROPERTIES:
 :ID: org:01a27cf7-e327-700d-8816-04998ae273b3
 :ADDED: [2026-12-15 Tue 20:49]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:58] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Follow [[file:../C1715/audit.org][the connections audit]]. Record concrete gains, failed tests and unresolved questions.
+
+[[file:five.org][Five orders]] · [[file:six.org][Parity and six orders]] · [[file:consequences.org][Extremal Betti numbers]]
+· [[file:scalar.org][Scalar probes]] · [[file:audit.org][Claim ledger and source gaps]].

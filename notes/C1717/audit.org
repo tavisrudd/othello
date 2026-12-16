@@ -1,0 +1,174 @@
+#+title: C1717 • Orders, repeated classes and extremal counts • 2026-12-15 • private
+
+Zero papers read end to end in this pass. Three partial primary
+texts, three abstract/metadata records and one secondary attribution
+to one of those records. This is a comparison and proof record.
+Priority remains open. No public or manuscript changes.
+
+* Claim ledger and decision
+:PROPERTIES:
+:ID: org:01a27d00-933d-74dc-ac58-b5f6cd896221
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+- Five. [[file:five.org][Five orders]]. For the extremal incidence graph problem of
+  Agnarsson–Felsner–Trotter (AFT) we obtain the limiting coefficient
+  35/72, inside their interval [24/50,40/81]. Their construction
+  works for 25 parts, and their upper uses the ordinary 81-vertex
+  complete graph threshold. The largest number of arbitrarily large
+  parts in our argument is exactly 36. The difference between
+  individual vertices and whole parts is the second sign at each
+  vertex. This is the principal comparison to challenge.
+- Six. [[file:six.org][Maximal intersecting completions]]. The ordinary count 2646
+  is prior. We obtain exactly 1298 repeatable parts, hence edge
+  coefficient 1297/2596. A parity argument and a decision tree
+  attain the same count. Neither statement purports to determine
+  the maximum edge count for a given finite n.
+- Consequences. [[file:consequences.org][Betti numbers and oracle transfers]] applies
+  the known AFT formula for dimension five. In general the
+  [[file:../C1715/constant.org][finite optimization]] combined with Dehn–Sommerville
+  gives leading terms for each fixed-variable extremal Betti
+  number. Exact finite-size values and the middle coefficient
+  in six variables remain separate questions. Do not infer the
+  latter from an edge count.
+- Scalar. [[file:scalar.org][Elongated grids]] improves the transfer to unknown
+  scalar tables. In one arbitrarily long direction the costs of
+  finding thresholds and excluding extra generators add on the
+  same hard instances, with leading coefficient one on the
+  location term. The example at the end explains why the proof
+  does not cover several such directions. No new priority screen
+  of scalar identification here.
+- Recommendation. Put the graph theorem first for independent
+  attack. It is short, self-contained and independent of the
+  allocation application. Keep the five-variable consequence
+  nearby, then test the general algebraic-coefficient claim
+  separately. No decision to combine or publish the papers.
+
+* Source ledger
+:PROPERTIES:
+:ID: org:01a27d00-933d-74dc-ac58-b5f5de28da2f
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+- Partial. Agnarsson, Felsner and Trotter,
+  [[https://trotter.math.gatech.edu/papers/109.pdf][The maximum number of edges in a graph of bounded dimension,
+  with applications to ring theory]], published 1999 PDF. Cache
+  10.1016/S0012-365X(98)00309-4, SHA-256
+  fe161f70facba034a832990c905b693a9a1b181e8afa47e87850c7331ea2571d.
+  Cached text, in addition to [[file:../C1715/algebra.org][C1715]] and [[file:../C1715/audit.org][its ledger]], §4
+  paragraphs preceding Theorem 4.1, theorem, proof opening through
+  ordered subblocks and initial outsider checks, §5 Problem 5.3,
+  discussion through the Dehn–Sommerville reduction, equations
+  (7)–(8), Corollary 5.5, final remark and reference 9. This is
+  the direct baseline. The bounds are coefficients on n².
+- Partial. Bayer, Peeva and Sturmfels, [[https://arxiv.org/abs/alg-geom/9610012v1][Monomial Resolutions]],
+  preprint v1, key arXiv:alg-geom/9610012, SHA-256
+  c689a78b04a48ed9cb95f0fcf7ee5e2d6617313c175d5c3dd1b7cbb4b0e1ae65.
+  Cached text. In addition to C1715 passages, Corollary 5.3
+  statement and §6 opening problem and reduction through Lemma
+  6.1, Corollary 6.2 with proof and paragraph before Theorem 6.3.
+  We use the quotient indexing specified by Corollary 3.3 and
+  AFT §5, spelling out the number of vertices in a face.
+- Abstract/metadata only. Hoşten and Morris, [[https://doi.org/10.1016/S0012-365X(98)00315-X][The order dimension of
+  the complete graph]], 1999 journal record, web-indexed publisher
+  abstract and bibliographic fields. The ordinary criterion is
+  phrased there in terms of antichains. Secondary only for the
+  specific thresholds 81 and 2646 via AFT §4 above. No PDF fetched.
+  We count both again directly. No claim about the rest of that
+  article.
+- Partial. Isenmann, [[https://theses.hal.science/tel-02931761v1][From planar graphs to higher dimension]],
+  2019 dissertation, HAL v1, cache hal:tel-02931761v1, SHA-256
+  8d85e5aba50263f56dee41d5628c5238cefe6358f8aa9076114bff2add3ae473.
+  OpenAlex W7148766895 French abstract opening and cached PDF
+  text title and passage around Theorem 14, plus term search
+  for complete graphs and face counts. The passage discusses
+  the ordinary complete graph dimension and planarity.
+- Abstract/metadata only. [[https://doi.org/10.1016/j.disc.2007.09.001][On multipartite posets]], published
+  2008, web-indexed publisher record and abstract opening. Its
+  parameter is a partition of a poset with bounds in terms of
+  bipartite subposets. No PDF fetched.
+- Abstract/metadata only. [[https://doi.org/10.1016/j.ejc.2020.103110][Dushnik–Miller dimension of TD-Delaunay
+  complexes]], 2020 journal record, web-indexed publisher header
+  and opening abstract on geometric realizations. No PDF fetched.
+
+** Forward screen
+:PROPERTIES:
+:ID: org:01a27d00-933d-74dc-ac58-b5f4ac76716b
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+Supplement to the AFT and A02 screens in C1715. Seed the journal
+DOI directly. Only parsed HTTP 200 replies with the expected fields
+count. No failed query counted as an empty set. Crossref
+is-referenced-by-count 35, OpenAlex cited_by_count 58, meta.count
+56 and 56 returned, Semantic Scholar citationCount 48 and 48
+returned. The discrepancy of two within OpenAlex remains unresolved.
+: https://api.crossref.org/works/10.1016/S0012-365X(98)00315-X
+: https://api.openalex.org/works/https://doi.org/10.1016/S0012-365X(98)00315-X
+: https://api.openalex.org/works?filter=cites:W2090638798&per_page=200&select=id,doi,title
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/S0012-365X(98)00315-X?fields=title,citationCount,citations.title
+
+All titles screened with Python re.search and re.I, 24 OA and
+22 S2 matches. Checked titles for multipartite graph dimensions,
+higher-dimensional face counts and signed order representations.
+: dimension|multipartite|self.dual|intersecting|orderings|suitable|permutations|realizer
+
+** Web screen
+:PROPERTIES:
+:ID: org:01a27d00-933d-74dc-ac58-b5f3e0da37bf
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+Long web responses. Initial title or passage and URL prefixes,
+with selective abstract inspection. Screened/returned blocks,
+duplicates retained. Look for either numerical threshold, order
+dimension of arbitrarily large classes, improved extremal results
+and sources for the ordinary count. No absence claim.
+: 4/6 "35/72" "dimension" Agnarsson Trotter poset maximum edges dimension five 36 multipartite
+: 4/12 "36-partite" "dimension" poset graph Agnarsson Felsner five orders realizers
+: 4/11 "maximum number of edges" "dimension" Agnarsson Felsner "5" incidence graphs improvement monomial ideal maximum Betti number five variables
+: 4/16 "incidence poset" "dimension" 36 5 complete multipartite graphs dimension five suitable permutations extremal problem
+: 4/11 "complete multipartite graphs" "incidence posets" orders dimension 5 chromatic number 25 Felsner Trotter incidence dimension bound
+: 4/16 "every graph" "chromatic number at most 25" dimension Trotter 36 orders poset maximum number edges 5
+: 1/1 "Betti numbers" "5 variables" artinian monomial ideals "Upper Bound Problem" Trotter order dimension asymptotic maximum Agnarsson
+: 4/14 "five" "suitable permutations" dimension maximum edges Felsner graph dimension complete multipartite incidence dimension problem 5
+: 4/11 "order dimension of the complete graph" Morris Hosten 81 maximal intersecting families poset pdf
+: 4/15 "maximal intersecting families" complete multipartite order dimension powers incidence 5 chromatic 36
+: 4/17 "1298" "2646" incidence poset dimension six complete multipartite graph Hosten Morris graph
+: 4/10 "2646" "dimension" complete graph maximal intersecting families 6 orders self dual Boolean functions 1298
+: 4/12 "complete multipartite" graph dimension Hosten Morris self dual monotone boolean functions incidence posets dimension 6 extremal
+: 3/8 "From planar graphs to higher dimension" incidence posets graph dimension extremal dissertation
+: 3/12 "On multipartite posets" dimension 10.1016/j.disc.2007.09.001
+: 3/12 "Dushnik-Miller dimension of TD-Delaunay complexes" maximal faces order dimension
+
+MathSciNet NOT COVERED (institutional), Scholar NOT COVERED
+(automated access), zbMATH Open outside this pass. Search ranks
+beyond the small windows, alternate terminology for repeated
+classes and the full text of the ordinary threshold paper remain
+open. The source screen does not establish priority.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27d00-933c-77fd-8557-df3f2031e828
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+- Settled. The 36-code upper is attainable. The disjointness
+  graph of viable pairs leaves a free comparison on every branch.
+  Both readers checked the counts 8+6+4+18. The parity version
+  explains the choice of even families and carries over to six
+  orders. Sol supplied the general flip idea. Sol and Terra both
+  checked the six-axis construction and count. The tree must
+  exclude inconsistent branches, as recorded in six.org.
+- Settled. A mandatory corner in a stretched coordinate can be
+  informative only once per rank block. This gives additivity
+  with one long side. The multiaxis branching obstruction is real.
+- Open. The parity upper may have a gap in higher dimension.
+  The six-axis triple coefficient needs a hypergraph argument.
+  The excess over balanced complete multipartite graphs might
+  have a smaller order than the deletion estimate gives. No
+  claim of sharp remainder or of an exact finite extremizer.
+- Next gate. Fresh external-style proof challenge of five.org,
+  six.org and the Betti reduction, together with priority on
+  the multipartite parameter. No incidental discovery to log
+  outside the requested structural follow-up.
