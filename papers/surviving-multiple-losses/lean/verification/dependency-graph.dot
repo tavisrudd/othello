@@ -1,0 +1,4 @@
+digraph selected_passages {
+  rankdir=LR;
+  "lem:projection" [style=filled, fillcolor="#ffffff", tooltip="complete"];
+}

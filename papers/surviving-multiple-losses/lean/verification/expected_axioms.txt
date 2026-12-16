@@ -1,0 +1,8 @@
+TavisRudd.Papers.SurvivingMultipleLosses.Projection.blockSum: propext, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Projection.criterion: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Projection.project: propext, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Projection.survives: propext, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Resilience.empty_loss: propext, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Resilience.full_loss: propext, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Resilience.resilience: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.SurvivingMultipleLosses.Resilience.single_loss: propext, Classical.choice, Quot.sound

@@ -1,0 +1,36 @@
+{
+  "schema": "surviving-multiple-losses-lean-claims-v1",
+  "reviewer_module": "TavisRudd.Papers.SurvivingMultipleLosses.PaperInterface",
+  "reviewer_modules": [
+    "TavisRudd.Papers.SurvivingMultipleLosses.LinearAlgebra.Projection",
+    "TavisRudd.Papers.SurvivingMultipleLosses.PaperFacing.Resilience"
+  ],
+  "terminal_namespace": "TavisRudd.Papers.SurvivingMultipleLosses",
+  "axiom_audit_module": "TavisRudd.Papers.SurvivingMultipleLosses.Verification.AxiomAudit",
+  "claims": [
+    {
+      "manuscript_label": "lem:projection",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRudd.Papers.SurvivingMultipleLosses.Projection.blockSum",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Projection.survives",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Projection.project",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Projection.criterion",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Resilience.resilience",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Resilience.empty_loss",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Resilience.full_loss",
+        "TavisRudd.Papers.SurvivingMultipleLosses.Resilience.single_loss"
+      ],
+      "uses": [],
+      "objects": "For each purchase i the coefficient space E i contains all coordinates of its basis columns. The block map W i takes these coefficients to the corresponding combination. The sum of these maps applied to the respective coordinates is the concatenated matrix.",
+      "hypotheses": "The selected list is finite and spans the ambient vector space. Each permitted loss F consists of at most k distinct indices in the vulnerable set. Safe purchases are retained. The argument works over any field.",
+      "conclusion": "For a spanning list, survival of every permitted loss is equivalent to surjectivity of each kernel projection onto the entire lost coefficient space.",
+      "proof_route": "Extend a prescribed tuple by zeros and subtract a survivor representation of its image. This gives one relation with the prescribed projection. Conversely, start with an arbitrary representation and subtract a relation agreeing on the lost coordinates. The result represents the same target using only survivors.",
+      "cautions": "Coefficient spaces and block maps are given directly, so no matrix conversion algorithm is required. Empty and total loss and the single-block specialization are checked separately. The field-size estimate and optimization algorithm are outside this lemma.",
+      "statement_digest": "56a508322381adf63e9afba136ec214817ec0a0aa535de96609f0bccfdb368b5",
+      "passage_digest": "bd85f9f860dd012500e7dae52e02851aff0edcbb4ad68d9b6f36b79c1f75b42a",
+      "context_digest": "34557e09a7c954c8564cd15ad448e6e26bdc498559772eeabfb6258d52552272",
+      "terminal_digest": "dcc8a08311fac69a4c9127b87da6b2a6c217664dfcba7d65fb9b677bf86d64d2"
+    }
+  ]
+}
