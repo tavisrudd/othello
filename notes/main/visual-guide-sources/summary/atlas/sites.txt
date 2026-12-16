@@ -47,7 +47,7 @@ FG 45 78 522 Forgetful maps | m0n_forgetful_rigidity
 FG 46 181 546 Conic code | q13_passant_code
 FG 47 256 535 Symplectic graphs | symplectic_graph_reconstruction
 FG 48 160 452 Punctured cubes | punctured_conic_reconstruction
-QI 49 502 648 Local unitaries | ame_lu
+QI 49 502 648 Local unitaries @l | ame_lu
 QI 50 406 666 Transversal gates | mds_css_transversal_groups
 QI 51 329 623 Repair costs | compositional_recovery
 AR 52 868 272 Certificates | sym5_griffiths_certificates
@@ -67,4 +67,18 @@ QI 65 546 662 Limited independence | limited_independence_leakage
 QI 66 452 618 Transversal survival | transversal_survival
 QI 67 352 678 One subspace loss | surviving_block_loss
 QI 68 302 676 Multiple losses | surviving_multiple_losses
+AR 69 720 326 Odd symmetric powers | odd_symmetric_nonvanishing
+AR 70 696 292 Generic cohomology | sym5_fano_rigidity
+AR 71 804 142 Paired division towers | paired_division_fields
+FI 72 996 712 Strand deletion @l | strand_deletion_images
+FI 73 985 663 Transvection paths @l | transvection_paths
+GR 74 998 66 k-thin grid sets @l | edit_robust_summaries
+GR 75 1054 102 Adaptive lists @l | ordered_allocation_tests
+AS 76 132 134 Cycle-power cusps @l | cycle_power_cusps
+QI 77 464 678 CSS equivalence @r | css_local_equivalence
+QI 78 514 708 Leakage tradeoff @l | transversal_leakage_cost
+QI 79 396 600 Local circuits @l | local_circuit_traversal
+QI 80 382 634 Repair prices @r | repair_prices
+QI 81 406 710 Channel profiles @l | channel_information_profiles
+QI 82 566 696 AME verification @l | ame_verification
 E 00 150 712 Ergodis | ERG

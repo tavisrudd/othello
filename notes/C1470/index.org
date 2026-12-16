@@ -29,7 +29,8 @@ Tavis, 12 December 2026. Papers are the towns on the map. Objects and
 questions are journeys across it. Continue from 247ea613f (mirror 826c180).
 See the [[file:../C1469/editorial-brief.org][portfolio brief]] and [[file:../visual-proof-design.md][visual design guidance]].
 Keep the existing geography and the Papers view as the reader's bearings.
-[[file:2026-12-12-preview.org][Local preview, evidence and review notes]] · awaiting Tavis’s review.
+[[file:2026-12-12-preview.org][Local preview, evidence and review notes]] ·
+[[file:../C1597/2026-12-16-report.org][2026-12-16 · 82-paper / 36-view refresh and Firefox verification]] · awaiting Tavis’s review.
 
 * Scope and gate
 :PROPERTIES:

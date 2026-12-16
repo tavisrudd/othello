@@ -64,6 +64,10 @@ ISLAND_SEEDS = {
         (14, 142), (34, 90), (88, 74), (144, 92), (162, 148),
         (166, 208), (146, 256), (84, 268), (24, 244), (12, 194),
     ],
+    "grid": [
+        (956, 48), (986, 18), (1054, 20), (1086, 62),
+        (1084, 128), (1048, 162), (986, 154), (960, 108),
+    ],
     "ergodis": [
         (55, 730), (76, 670), (166, 638), (231, 662), (238, 699),
         (273, 760), (231, 802), (157, 812), (101, 792),
@@ -610,7 +614,7 @@ def run_render(destination, is_site):
 
     # Dynamic Map Key vertical rhythm.
     key_step = min(78, int(680 / len(order)))
-    key_y0 = 296 if len(order) > 8 else 305
+    key_y0 = 286 if len(order) > 10 else 296 if len(order) > 8 else 305
     key_crop_top = key_y0 - 32
     key_crop_height = len(order) * key_step
 
@@ -806,6 +810,7 @@ def run_render(destination, is_site):
         physics = isle(ISLAND_SEEDS["physics"])
         isle(ISLAND_SEEDS["ergodis"])
         approx = isle(ISLAND_SEEDS["approx"])
+        isle(ISLAND_SEEDS["grid"])
         for x, y, r in [(299, 784, 12), (590, 95, 9), (602, 748, 7), (1016, 347, 8), (18, 286, 6)]:
             isle([polar(x, y, r * R.uniform(0.7, 1.25), j * pi / 5) for j in range(10)], True)
         rivers(
@@ -890,7 +895,7 @@ def run_render(destination, is_site):
         woods(107, 688, 8)
         woods(325, 560, 4)
         woods(124, 142, 4)
-        compass(1038, 74)
+        compass(1038, 558)
 
     def roads(active=None):
         for u, v in intra_roads:
@@ -1027,6 +1032,14 @@ def run_render(destination, is_site):
             draw([(-12, -1), (-9, -7), (-4, -10), (4, -10), (9, -7), (12, -1)], c)
             draw([(-3, -10), (-3, -14), (3, -14), (3, -10)], land)
             draw([(-4, -14), (0, -18), (4, -14)], c)
+        elif a == "GR":
+            # Coffered grid-pavilion with stepped attic roof and 3x2 bay lattice.
+            draw([(-11, 9), (-11, -4), (11, -4), (11, 9)], land)
+            for u in [-4, 4]:
+                line([(u, -4), (u, 9)], stroke, 1.05)
+            line([(-11, 2.5), (11, 2.5)], stroke, 1.05)
+            draw([(-12, -4), (-12, -8), (-7, -8), (-7, -12), (7, -12), (7, -8), (12, -8), (12, -4)], c)
+            draw([(-4, -12), (0, -16), (4, -12)], c)
         elif a == "QI":
             wall(-11, -1, 22, 10)
             draw([(-12, 0), (-8, -8), (-3, -9), (1, 0)], c)
@@ -1159,14 +1172,19 @@ def run_render(destination, is_site):
             label, c = a_cfg["label"], a_cfg["color"]
             numbers = interval(keys(a))
             line([(1180, y - (24 if compact else 30)), (1558, y - (24 if compact else 30))], pale)
-            town(1193, y - 1, a, 0.80 if compact else 0.92)
-            num_z = 14 if compact else 16
-            lbl_z = 18.5 if compact else 21
-            sub_z = 17.5 if compact else 20
-            tx(1216, y, numbers, num_z, "D", c)
-            lbl_x = max(1278 if compact else 1283, 1216 + width(numbers, "D", num_z) + 10)
-            tx(lbl_x, y, label, lbl_z, "B", c)
-            tx(1216, y + (22 if compact else 26), a_cfg["subtitle"], sub_z, "T", grey)
+            town(1193, y - 1, a, 0.78 if len(order) > 10 else 0.80 if compact else 0.92)
+            num_z = 13 if len(order) > 10 else 14 if compact else 16
+            lbl_z = 18 if len(order) > 10 else 18.5 if compact else 21
+            sub_z = 16.5 if len(order) > 10 else 17.5 if compact else 20
+            if len(order) > 10:
+                tx(1216, y, label, lbl_z, "B", c)
+                tx(1558, y, numbers, num_z, "D", c, "r")
+                assert 1216 + width(label, "B", lbl_z) + 8 < 1558 - width(numbers, "D", num_z), (a, label, numbers)
+            else:
+                tx(1216, y, numbers, num_z, "D", c)
+                lbl_x = max(1278 if compact else 1283, 1216 + width(numbers, "D", num_z) + 10)
+                tx(lbl_x, y, label, lbl_z, "B", c)
+            tx(1216, y + (21 if len(order) > 10 else 22 if compact else 26), a_cfg["subtitle"], sub_z, "T", grey)
             link("field" + a, 1176, y - (23 if compact else 28), 384, key_step - 6)
             y += key_step
         line([(1180, y - (24 if compact else 30)), (1558, y - (24 if compact else 30))], pale)
@@ -1250,12 +1268,17 @@ def run_render(destination, is_site):
         side()
         tx(42, 779, "‹  All regions", 23, "B", blue)
         link("papers", 42, 750, 187, 42)
-        tab = max(108, max(width(interval(row), "D", 19 if len(chunks) > 2 else 20) for row in chunks) + 22)
-        for i, items in enumerate(chunks):
-            x = 738 - (tab + 8) * (len(chunks) - i)
-            rect(x, 745, tab, 46, blue if part == i else white, blue, 1)
-            tx(x + tab / 2, 775, interval(items), 19 if len(chunks) > 2 else 20, "D", white if part == i else blue, "c")
-            link(chapter(a, i), x, 745, tab, 46)
+        tab_z = 18 if len(chunks) > 2 else 20
+        tab_widths = [max(96, width(interval(row), "D", tab_z) + 20) for row in chunks]
+        x_cursor = 738
+        for i in range(len(chunks) - 1, -1, -1):
+            w_tab = tab_widths[i]
+            x = x_cursor - w_tab
+            rect(x, 745, w_tab, 46, blue if part == i else white, blue, 1)
+            tx(x + w_tab / 2, 775, interval(chunks[i]), tab_z, "D", white if part == i else blue, "c")
+            link(chapter(a, i), x, 745, w_tab, 46)
+            x_cursor = x - 8
+        assert x_cursor + 8 > 235, (a, tab_widths)
         q = next(i for i, item in enumerate(questions) if item["area"] == a)
         question = questions[q]
         if set(chunk).intersection(question["refs"]):

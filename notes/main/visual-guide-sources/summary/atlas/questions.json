@@ -60,7 +60,7 @@
         "id": "sym5_fano_selmer",
         "label": "Two cycles",
         "side": "below",
-        "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming a basis for the rank-two 7-adic Selmer lattice. Under either hypothesis set (P) or (D), the symmetric fifth L-function has a central double zero."
+        "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming an integral 7-adic Selmer basis, and one of them at 29 forces the symmetric fifth L-function to vanish to order two at the centre."
       },
       {
         "id": "sym5_fano_heights",
@@ -387,6 +387,42 @@
         "label": "Unknown ending",
         "side": "above",
         "text": "A related support gap appears in softmax attention. Keeping original key–value pairs eligible through an irreversible stream costs one extra block of moments over offline approximation, because a heavy final arrival can expose the normalizing sum."
+      }
+    ]
+  },
+  {
+    "area": "GR",
+    "title": "Few predecessors, few lists",
+    "question": "How many grid states survive edits, and when does adaptation save lists?",
+    "refs": [
+      "edit_robust_summaries",
+      "ordered_allocation_tests"
+    ],
+    "window": [
+      840,
+      0,
+      260
+    ],
+    "legs": [
+      [
+        1026,
+        62,
+        1044,
+        78
+      ]
+    ],
+    "stops": [
+      {
+        "id": "edit_robust_summaries",
+        "label": "k-thin sets",
+        "side": "left",
+        "text": "Call a subset of an R × R grid k-thin if each member lies above at most k others. Weighting boundary paths shows the logarithm of their count grows like πR times the square root of k/3, fixing the exact bit cost of dominance summaries after k edits."
+      },
+      {
+        "id": "ordered_allocation_tests",
+        "label": "Adaptive lists",
+        "side": "below",
+        "text": "On an unknown monotone two-resource completion table, append menus and read only the optimal total reward. Each failed comparison in a staircase search rules out a region of loads, so four adaptive lists suffice where fixed designs need at least n/4."
       }
     ]
   }

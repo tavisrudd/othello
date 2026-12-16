@@ -59,6 +59,19 @@
     "bounds": [635, 585, 795, 745]
   },
   {
+    "code": "GR",
+    "heading": "Grid Enumeration and Data Structures",
+    "label": "Grid data structures",
+    "map_label": "GRID STRUCTURES",
+    "subtitle": "Thin grid sets and adaptive lists",
+    "color": "#7A3548",
+    "label_pos": [1022, 138],
+    "lettering": [11.0, -3, 3],
+    "window": [760, 0, 340],
+    "island": "grid",
+    "bounds": [968, 30, 1076, 146]
+  },
+  {
     "code": "AS",
     "heading": "Approximation and Simulation",
     "label": "Approximation & simulation",
@@ -123,13 +136,14 @@
     "map_label": "QUANTUM INFORMATION",
     "subtitle": "Gates, leakage and resilient repair",
     "color": "#654F77",
-    "label_pos": [422, 725],
-    "lettering": [17.5, 7, 0],
+    "label_pos": [422, 742],
+    "lettering": [17.0, 6, 0],
     "window": [226, 511, 423],
     "island": "continent",
     "bounds": [270, 595, 585, 745],
     "secondary": {
-      "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?"
+      "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?",
+      "ame_verification": "Under a total site budget across four registers, how many allocations suffice to verify an AME state?"
     }
   },
   {

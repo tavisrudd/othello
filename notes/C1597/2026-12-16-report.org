@@ -1,0 +1,80 @@
+#+title: C1597 · C1470 · Portfolio Atlas Update (82 papers / 11 regions) and Firefox Verification
+#+date: 2026-12-16
+
+* Summary
+:PROPERTIES:
+:ID: org:01a280f0-8baf-74f6-bc02-7254378cab3a
+:ADDED: [2026-12-16 Wed 15:19]
+:END:
+
+Updated =Our map of mathematics= (=papers/summary/atlas/= and =papers/summary/docs/=)
+from 68 papers / 10 regions (2026-12-14, =4baf1650c=) to all **82 papers + Ergodis
+across 11 regions** (43 landscape A4 PDF pages, 36 interactive web views), refreshed
+all 5 papers whose abstracts changed since Dec 14, added 4 new Object journeys
+(=r9=–=r12=) and 1 new regional Question (=q10=), and ran full headless Firefox
+desktop/phone + independent PDF annotation verification (continuing [[file:../C1470/index.org][C1470]]).
+
+* What changed on the map
+:PROPERTIES:
+:ID: org:01a280f0-8baf-74f6-bc02-725313cba245
+:ADDED: [2026-12-16 Wed 15:19]
+:END:
+
+1. **New region =GR= (=Grid Enumeration and Data Structures=, sites 74–75):**
+   - Added NE island =grid= (=ISLAND_SEEDS["grid"]=), moved the compass rose cleanly
+     to the open eastern bay =(1038, 558)=, added a distinct coffered 3×2
+     grid-pavilion silhouette in deep claret (= #7A3548 =), and added regional
+     question =q10= ("Few predecessors, few lists").
+2. **Twelve new papers in existing regions (append-only sites 69–73, 76–82; existing 01–68 and 00 coordinates preserved):**
+   - =AR= (now 18, 3 pages 6+6+6): 69 =odd_symmetric_nonvanishing=, 70 =sym5_fano_rigidity=, 71 =paired_division_fields=.
+   - =FI= (now 5): 72 =strand_deletion_images=, 73 =transvection_paths=.
+   - =AS= (now 4): 76 =cycle_power_cusps=.
+   - =QI= (now 13, 3 pages 5+4+4): 77 =css_local_equivalence=, 78 =transversal_leakage_cost=,
+     79 =local_circuit_traversal=, 80 =repair_prices=, 81 =channel_information_profiles=,
+     82 =ame_verification= (plus 3rd-page secondary question on =ame_verification=).
+3. **Five existing papers refreshed after abstract updates:**
+   - =sym5_fano_selmer= (12): headline, =r4=, and =q1= updated to reflect the now-unconditional
+     central double zero of L(Sym⁵ E, s) and rank-two 7-adic Selmer basis.
+   - =sym5_fano_family= (14): headline updated to cofinite rational parameters for every prime ℓ ≥ 7
+     and positive lower proportion on X₀(3) with central order ≥ 2.
+   - =icosahedral_cubic_pencil= (38), =transversal_survival= (66), =compositional_recovery= (51):
+     headlines refreshed to match current abstracts.
+4. **Four new Object journeys (=r9=–=r12=, preserving =r0=–=r8= and =q0=–=q9= fragment IDs):**
+   - =r9= "Symplectic tests at finite precision" (=sunset_congruence= → =strand_deletion_images= → =transvection_paths=).
+   - =r10= "Fano cycles across a family" (=sym5_fano_selmer= → =sym5_fano_family= → =sym5_fano_rigidity=).
+   - =r11= "Sharp leakage and circuit transfer" (=limited_independence_leakage= → =transversal_leakage_cost= → =local_circuit_traversal=).
+   - =r12= "Repair ports to channel profiles" (=compositional_recovery= → =repair_prices= → =channel_information_profiles=).
+5. **Layout upgrades for 11+ regions and multi-range intervals:**
+   - Print Map Key (=atlas.py=): left-aligned region label + right-aligned catalogue numbers in
+     compact mode (>10 regions) with width non-overlap assertion.
+   - Regional pagination tabs (=atlas.py=): per-tab widths with clearance assertion against =‹ All regions=.
+   - Web Map Key (=atlas.js=, =atlas.css=): flex-wrap =.meta= row with unbroken =.number= range,
+     eliminating mid-range line breaks (=72–/73=) on desktop and phone.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a280f0-8baf-74f6-bc02-72522a6a80a9
+:ADDED: [2026-12-16 Wed 15:19]
+:END:
+
+- =make -C notes/main/visual-guide-sources/summary/atlas check= — PASS (reproducible PDF + PNGs + =data.js= diff clean).
+- =make -C notes/main/visual-guide-sources/summary/atlas drift= — PASS (82 papers + Ergodis across 11 regions).
+- =uv run --no-project --python '>=3.11' python -B -m unittest discover -s notes/main/visual-guide-sources/summary/atlas -p 'test_*.py' -v= — 4/4 PASS.
+- =uv run --no-project --python '>=3.11' python -B papers/scripts/check_summary.py= — PASS (82 preprints · 78 repositories · 10 areas).
+- Independent PDF annotation audit: 43 pages, 685 external links (79 distinct GitHub repo roots incl. Ergodis, 100% matching =papers/repositories.toml=), 730 internal links.
+- Headless Firefox 159.0.1 (geckodriver 0.37.1) at 1340×844 (desktop) and 390×844 (phone): all 36 views, 468 repo anchors per width, 0 horizontal overflow, all images loaded, all journey stop headlines match =headlines.json=, zoom/fit/tooltip/Escape verified.
+- Visual inspection of =map.png=, =docs/art/key.png=, colour & grayscale renders of overview, new/changed regional pages (=04=, =06=, =07=, =09=, =10=, =13=, =16=, =17=, =18=) and journey pages (=24=, =29=, =30=, =31=, =32=, =34=, =43=), plus Firefox desktop/phone screenshots (=papers=, =fieldGR=, =r12=, =q10=).
+- Foreign issue noted (not modified): =papers/scripts/visual_accordion.py papers/summary/README.md= fails with =unexpected guide count or format= (pre-existing from =811892903= adding the third guide accordion without updating =visual_accordion.py=).
+- SHA-256:
+  - =papers/summary/atlas/atlas.pdf=: =f06080718eef492a4fccf2d085df4dec01982c9fdb712513a73556d2c2981bce=
+  - =papers/summary/atlas/map.png=: =a58c5e82b5b88c276b8b2c7eb7738cbc6d505790800836831496e9142755de4e=
+
+* Pending decisions for Tavis
+:PROPERTIES:
+:ID: org:01a280f0-8baf-74f6-bc02-72515ee34248
+:ADDED: [2026-12-16 Wed 15:19]
+:END:
+
+1. **Validation gate:** wire =atlas.py --check-drift= into =papers/scripts/check_summary.py= as hard =FAIL= (recommended; without it, 14 papers + 1 area drifted in two days) or advisory warning?
+2. **Mirror sync:** propagate these validated =papers/summary/= updates to =~/src/math-papers/math-papers-summary= now?
+3. **Card closeout:** mark =C1597= and/or =C1470= =DONE= once preview and decisions above are approved?

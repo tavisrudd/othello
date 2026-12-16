@@ -30,7 +30,8 @@ Moments=, =Approximation and Simulation=) entered =papers/summary/ABSTRACTS.md=
 (68 papers across 9 areas), and 3 existing papers (=sym5_fano_selmer=,
 =sym5_fano_heights=, =ame_lu=) had substantive abstract/qualification updates.
 
-Report: [[file:2026-12-14-report.org][C1597 · Atlas update and low-friction maintenance workflow]].
+Report: [[file:2026-12-14-report.org][C1597 · Atlas update and low-friction maintenance workflow]] ·
+[[file:2026-12-16-report.org][2026-12-16 · 82-paper / 11-region update and Firefox verification]].
 
 * Scope and gate
 :PROPERTIES:
