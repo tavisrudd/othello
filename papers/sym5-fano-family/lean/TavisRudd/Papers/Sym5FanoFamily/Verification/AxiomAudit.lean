@@ -45,6 +45,19 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent
 #print axioms TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.zero_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.fiber_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.single
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.pair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.cosets
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Stabilizer.index
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.integral
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.power_embedding
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.closed
+#print axioms TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.exists_divided
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Realization.Divided
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree
 
 set_option pp.deepTerms true
 
@@ -86,3 +99,16 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Division.degree_dvd
 #check @TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent
 #check @TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.zero_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.fiber_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.single
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.pair
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.cosets
+#check @TavisRudd.Papers.Sym5FanoFamily.Stabilizer.index
+#check @TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.integral
+#check @TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.power_embedding
+#check @TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.closed
+#check @TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.exists_divided
+#check @TavisRudd.Papers.Sym5FanoFamily.Realization.Divided
+#check @TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field
+#check @TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree

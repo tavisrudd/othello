@@ -1,4 +1,8 @@
 # Fully qualified terminal: exact kernel-reported axiom list
+TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.closed: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.exists_divided: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.integral: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.ContinuousDivision.power_embedding: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Degree.degree_of_independent: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Denominators.IntegralOver: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Denominators.fixed_fraction: propext, Classical.choice, Quot.sound
@@ -21,6 +25,8 @@ TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image: propext, Classical.choice, 
 TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_pair: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.PowerQuotient.card_power: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Realization.Divided: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Realization.exists_field: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.card_dvd_index: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_dvd: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_join: propext, Classical.choice, Quot.sound
@@ -31,6 +37,13 @@ TavisRudd.Papers.Sym5FanoFamily.Separation.diagonal_obstruction: none
 TavisRudd.Papers.Sym5FanoFamily.Separation.joint_surjective: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_fixed_line: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_kernel_le: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Sharp.sharp_degree: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.cosets: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.fiber_iff: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.index: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.pair: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.single: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Stabilizer.zero_iff: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.full_image: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom: propext, Classical.choice, Quot.sound

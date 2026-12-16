@@ -52,8 +52,8 @@ at most [K : ℚ]. Here K is a finite intermediate field of a Galois
 extension of ℚ. The two divided restrictions must admit integral
 representatives in rational group cohomology. Forgetting continuity
 suffices for this implication. The arithmetic classes, the choice of
-basis and the index identity s = p^(a+d) remain inputs. The realizing
-field and equality of the prescribed lattice are separate questions.
+basis and the index identity s = p^(a+d) remain inputs. The converse for
+the chosen pair is proved in `Sharp.sharp_degree` below.
 
 A rational coboundary can have a witness with larger denominator
 than either power in the problem. The equivariant lattice spans
@@ -68,6 +68,29 @@ is normal, so the left cosets of its intersection with the field
 subgroup correspond to cosets of the field subgroup in their product.
 The index in that product divides the degree. See
 `GroupTheory/IndexExample.lean` for a point stabilizer in S₃.
+
+## Attaining the degree
+
+`Sharp.sharp_degree` in `PaperFacing/Sharp.lean` constructs a finite
+intermediate field K of degree s⁶. Both divided restrictions have
+continuous integral representatives there. Its degree divides that
+of every field of integrality for the pair. Identifying all the
+integral directions in the rational plane is a further step.
+
+For a cocycle b the difference b(y) − b(x) equals ρ(x)b(x⁻¹y).
+Thus b has the same residue at x and y precisely when x⁻¹y fixes
+zero under the reduced affine action. For two cocycles this identifies
+the left cosets of the simultaneous stabilizer with the product of
+division targets. Surjectivity on the ambient group suffices here.
+
+The continuous image of the compact Galois group under b is the
+whole lattice. Multiplication by p^a therefore embeds the lattice
+as a closed subspace. This gives both closedness of the stabilizer
+and continuity of the divided cocycle. Infinite Galois theory now
+recovers the stabilizer as the fixing subgroup of its fixed field.
+The positive index yields finite dimensionality.
+
+## Independence and the basis
 
 Two steps explain the independence input in this application. An
 invertible change of integral lattice basis stays invertible after
@@ -149,8 +172,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the thirty-eight declarations. The diagonal example uses no axioms.
-The other thirty-seven use only `propext`,
+each of the fifty-one declarations. The diagonal example uses no axioms.
+The other fifty use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
