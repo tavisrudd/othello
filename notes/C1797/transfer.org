@@ -1,0 +1,280 @@
+#+title: The one-companion implication at 89 on the fibre u = 3/2
+
+* Statement and proof inputs
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf0bab0ab5c6
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+Put \(E:y^2=x^3-3024x-26136\), \(M=\mathbf Q(\sqrt{-2})\),
+\(T=\operatorname{Sym}^5 T_{89}E(-2)\), and \(V=T[1/89]\).
+Write \(L_d\) for the arithmetic fifth-power function of the
+quadratic twist of discriminant d, including all local factors,
+and \(L_1\) for the original function. We prove the implication
+
+\[
+ L_1(3)L_{-8}(3)\ne0\quad\Longrightarrow\quad
+ H^1_f(\mathbf Q,V)=0.
+\]
+
+This is a specialization of the *proof* of sym5-fano-selmer
+v0.10.0, sections/06f-transfer.tex, through its reciprocity step.
+The theorem statement at 29 cannot be applied here. In particular
+E has multiplicative reduction at 29. We use the same imported
+theorems, proofs and normalization conventions with the following
+changes. References beginning 06 refer to sections of that version.
+The order-eleven variant below retains the full primitive type.
+See also notes/C1711/theorem.org and split.org for the general tests.
+We only need the rational input on E, so we stop before the second
+eigenspace argument. No finite Selmer group over the twist is assumed.
+
+* The elliptic representation and the auxiliary extension
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf0a3b355973
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+The displayed model has discriminant \(2^{10}3^{10}29^3\).
+At 29 there is a node with double root 15 and distinct tangent
+slopes whose squares are 16. Valuation three is minimal and coprime
+to 89. Thus the Tate curve supplies a transvection of order 89.
+The nonintegral j also excludes CM. At seven the equation becomes
+\(y^2=x^3+2\). The cube values 0,1,−1 have multiplicities 1,3,3,
+so there are eight affine points and the trace is −1. The Frobenius
+discriminant −27 is nonsquare modulo 89 since \(89\equiv2\bmod3\).
+Conjugating the transvection gives another with different fixed line.
+In the basis of these lines their powers give both elementary groups.
+The cyclotomic determinant completes the residual image.
+
+For any abelian extension unramified at 89 the full integral image
+persists. Indeed the closed derived group surjects onto residual
+SL₂. A lift of a standard elementary \(1+N\) has 89th power
+\(1+89N\bmod89^2\), by summing insertion terms of degree at most
+two in the position, as in 06f. Conjugates span the traceless
+first layer and successive powering gives every deeper layer.
+The determinant is onto by disjointness from the totally ramified
+cyclotomic tower. Over the cyclotomic residual extension SL₂ still
+acts absolutely irreducibly on the fifth power, since 5 < 89.
+The pairing uses only the invertibility of 5! here.
+
+Suppose the two central factors are nonzero. Use the common-tail
+theorem of odd-symmetric-nonvanishing with the original curve,
+exponent five and the two seeds 1 and \(\chi_{-8}\). Choose one
+sufficiently late cyclic real field k of degree 89 splitting
+2,3,29,89 completely. Put F=kM. The 178 character factors over
+F are nonzero. The character identity uses oddness of five and
+Artin formalism with inertia and monodromy retained. At 89, −2
+is a square since 89 is 1 modulo 8. All 178 completions are
+\(\mathbf Q_{89}\). The preceding image argument applies to F,
+so the elliptic tower is disjoint from F. An order-89 self-twist
+in rank six is excluded by determinants. A quadratic self-twist
+after the first base change would force zero trace at a good prime
+inert in F/k and trivial on E[89], impossible by trace six modulo
+89. The cuspidality, regularity, polarization and omission of bad
+factors in 06f:51–65 therefore apply.
+
+If a nonzero rational finite class exists, scale into T. The closed
+sets of corrections into \(89^jT\) are nested in compact T. If all
+were inhabited, one correction would kill the cocycle by separation.
+Divide after maximal correction to obtain z with nonzero reduction.
+Division is continuous on the image. The scalar −I over F kills all
+fixed vectors on \(T/89^n T\). If a restricted cocycle is principal,
+subtract the same coboundary globally. Comparing hg and
+\(g(g^{-1}hg)\) forces its values to be fixed by the normal subgroup.
+Thus restriction to F is injective at every finite level despite
+the factor 89 in the degree. The finite local conditions for the
+integral representative are the inverse images of the rational ones.
+
+* The fixed period
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf09c7490a5a
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+Use 06b-period, 06e and 06f:78–142. The only units of M are the
+two signs. Extend the quadratic character on rational 2-adic units
+to the local units of M through a finite quotient. Its value on
+−1 cancels the infinite sign. Take trivial unit characters elsewhere
+and extend over ideal classes, then pull back by the norm from F.
+This gives the required restriction to k by the norm identity for
+the quadratic extension. In particular the components over 89 are
+unramified and inverse in each pair. Use dual lattices there and
+the split formula of Ichino, Lemma 8.4 as in 06f. No assumption of
+a quadratic individual component is needed. Keep all these places
+hyperspecial. Include bad reduction, ramification, representatives
+of all ideal classes away from 89 and neatness data in fixed support.
+
+There are 89 real indices. The first descent has the 89 identical
+split coroot tests at the separate generic prime, with the common
+multiplier and M-line of 06e. Prescribe elliptic determinant one
+and diagonal generator and inverse there. The six exponents
+±1,±3,±5 are distinct modulo 88 and the residual residue size is
+one. Thus ratios avoid the forbidden values in each block. The
+adjoint factors are a transitive orbit. The Hamann–Lee ordinary
+lower bound is \(9\cdot89=801\), and the first cochains have degree
+at most nine per embedding. This forces all 89 degrees to be nine.
+The matching argument uses at least two real places. Keep one
+nonzero definite projection. Use the real vacuum and second index
+at every embedding.
+
+For explicit residues take \(a=3\bmod89\). Its powers at 8,11,22,44
+are 64,37,34,−1, respectively, proving order 88. Choose t > 1000
+split in F outside fixed support with elliptic Frobenius the scalar
+\(a^8\) on E[89]. Its determinant has order eleven too. Thus
+\(89\nmid t^6-1\). Impose the character of full order
+\(D=t^6-1\) in 06b-period:656–704 at each of the 89 places of k
+above t. Pairing the translates with fixed outside data surjects
+onto the irreducible tensor by nonvanishing. The local occurrence
+proof in the flag and row modules is in characteristic zero.
+All six inertial lines survive reduction and the scalar power
+\(D/(t-1)\) of the tame diagonal has order \(t-1\). Include every
+factor at t and 89 in the line multiplication, using the fixed
+ideal representatives for determinant corrections. The outside
+data, nonzero period and its valuation are fixed before depth or
+raising place. No averaging by the degree of k occurs.
+
+The labelled weights in 06f are independent of the prime. Starting
+with \(\{-1,0,1,3,4,5\}\), adding one at the chosen embedding and
+twisting by three gives \(\{-3,-2,-1,1,2,3\}\), with the same list
+at the conjugate label using the conjugate starting arguments.
+The distinct inertia characters at t force zero monodromy.
+
+* The two Frobenius choices
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf08f51a3f2d
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+Let \(\alpha\) be the Teichmüller lift of a, \(u=1+89^n\),
+\(n\ge1\). In the nontrivial coset of F/k prescribe
+\(u\operatorname{diag}(\alpha^3,\alpha^2)\bmod89^{n+1}\).
+This sign uses the class over the rationals. On the elliptic kernel
+over F at this depth the reduced cocycle surjects onto \(T/89^nT\).
+Indeed the finite image has zero first cohomology on the residual
+module by its central −I. The residual translation module is then
+nonzero and hence full by irreducibility. Apply Nakayama to its lift.
+On the monomial \(c^3/b^2\) for elliptic eigenvalues b,c, the
+prescribed element acts by u. Translation before squaring thus
+changes that coordinate by twice an arbitrary value modulo \(89^n\).
+Make it a generator and freeze this affine datum.
+
+In 06b-packets:40–125 the polarised square argument now avoids
+all 88 nonzero field elements. Each diagonal variable has exterior
+trace exponents between −1 and 1. With the discriminant the bound
+is 98 per direction. A collision on the cyclic subgroup gives
+\[
+  \sum_{i=0}^5 c_i t^i\equiv0\bmod D,\qquad |c_i|\le196.
+\]
+The absolute value is at most \(196D/(t-1)<D\). Successive reduction
+modulo t gives every coefficient zero. The block argument uses at
+most six letters and separable cycle polynomials of degree at most
+three. In the joint elliptic and affine kernel the tame generator
+is present by unramifiedness of z at t. A Frobenius lift raised to
+\(11\cdot89^j\) belongs to the kernel for large j since the remaining
+group after killing the scalar is an 89-group. This exponent is
+coprime to six. It therefore still cycles the six lines. The square
+lemma applies after freezing the translation, giving the odd six
+roots outside the prime field.
+
+Take a degree-one Chebotarev place of k for the resulting finite
+conditions, avoiding all fixed exceptions. Its underlying p splits
+in k and is inert in M. At the selected place w over p with \(q=p^2\),
+the six arithmetic roots on T modulo \(89^{n+1}\) are
+\(u^2\alpha^{2i}\) for \(0\le i\le5\), and \(q=u^4\alpha^{10}\)
+to that precision. At the two extremes \(1-u^2\) and
+\(\alpha^{10}(u^4-u^2)\) have exact valuation n in 89-units.
+All other differences in the two determinants are units.
+The unramified localization generates at depth n. Both \(a^2\)
+and \(a^{10}\) have order 44. Among six consecutive powers of
+\(a^2\) only the end over the beginning has ratio q. Thus
+\(q^i-1\) is a unit for \(1\le i\le7\) and so is \(p^i-(-1)^i\).
+The normalized even parameters \(a^{\pm1},a^{\pm3},a^{\pm5}\)
+omit ±1 and contain just the one pair \(p^{\pm1}\). On the odd
+side only the singleton can match. These are the incidence and
+tensor tests of 06b-packets and 06c-incidence.
+
+* Integral comparison and reciprocity
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf07921a1f6d
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+Use the actual packet comparison in 06b-packets. The generic split
+tests for the even system use the determinant-one prescription
+above, those for the odd system the tame generator at t. Its six
+nonidentity roots and the singleton are distinct at each block.
+The extra 88 compact pairs take the full selected kernel on both
+paths. At 89 the common multiplier with the M-line and split matrix
+blocks gives the reductive integral model with dual lattices.
+Use rational pullback and trace for crystalline comparison at every
+completion. At p the raised datum has reflex field F, already Galois.
+Only one lattice changes. The other 88 places retain good models
+by LTXZZ Remark 5.2.8 as used in 06f. For the invariant family one
+fibre at a torus index determines all the others by translation,
+so the trace counts the components there once. The modified local
+intersection, boundary and regulator calculations are in unchanged
+dimensions. At each added real place the trivial compact type forces
+signature (3,3) in 06c-odd, contributing positive determinant ratio.
+The labelled weight exclusion above and the seven translates apply.
+Here seven is the rank, independent of the scalar order eleven.
+
+For 06c-deformation the required section of the residual projective
+group is \(C_{89}\rtimes C_{11}\). Upper translations and a diagonal
+with entries \(a^8,a^{-8}\) realize it, since the ratio has order
+eleven. A Sylow 89-subgroup lifted to the torus normalizer centralizes
+the torus on at most six weights. A nontrivial central commutator
+would give an orbit of at least 89 eigenvalues. In the resulting
+abelian preimage seven distinct characters can be separated since
+\(\binom72<89\). Thus there are at most six and their permutation
+group has no element of order eleven. This gives the connected-image
+step. The weight coefficient interpolation has 88 available values
+for degree five. In the component test arrange ratio \(a^2\) for
+a square determinant and a for a nonsquare determinant by solving
+for the two diagonal entries. Orders 44 and 88 give six distinct
+roots with exactly one missing predecessor. No nonidentity scalar
+preserves them. This supplies the multiplicity and density tests of
+06c-deformation:152–215. The extreme-root and trace algebra arguments
+then give the relation \(Zx=0\) of 06f.
+
+For clarity about uniformity, let \(e=v_\varpi(89)\) for the chosen
+coefficient ring. After killing x only the fixed support remains.
+The finite adjoint groups of 06c-deformation test every place above
+89. Reduction preserves the conditions by pushout. If the maps to
+depth one were nonzero at every depth, finite branching would give
+an integral class with nonzero reduction. Scalar invariants lift,
+so it survives rationally. The adjoint interval [−5,5] has width
+ten below \((89-2)/2\). LTXZZ Lemma 2.2.6 gives crystallinity and
+descent to k uses the split completions. Allen Theorem A(1) applies
+as in 06f with totally odd multiplier, \(\mu_{89}\not\subset F\),
+absolute irreducibility over \(F(\mu_{89})\) and \(89>2(6+1)\).
+This is a contradiction. For a depth \(j_0\) giving zero reduction
+and residual adjoint dimension d, the compatible injections on
+specialized matrices bound the generator count by d and each length
+by \(ej_0-1\), since a larger summand admits projection to depth
+\(j_0\) nonzero modulo 89. Hence take \(h_0=d(ej_0-1)\).
+
+Kill the exceptional integral localizations away from 89 by \(89^b\)
+as in 06e. With fixed period valuation \(a'\) take \(en>a'+h_0+eb\).
+The singular coordinate from the integral reciprocity proof pairs
+with \(89^bz\) at w with valuation exactly \(a'+h_0+eb\).
+Choose one additive character of the finite coefficient quotient
+detecting this value and use it everywhere. LTXZZ Lemma 2.2.7
+over the base integers at 89 applies on [−3,2] at all completions.
+Unramified isotropy and the chosen annihilator kill every other
+term. Global reciprocity rules out the sole surviving invariant.
+This proves the implication under the same imported results.
+
+* Interface to the second fibre
+:PROPERTIES:
+:ID: org:01a280e5-cbce-763a-9572-cf06e599d4ed
+:ADDED: [2026-12-16 Wed 15:07]
+:END:
+
+A nonzero rational finite class at 89 now forces the product to
+vanish. A positive lower bound for \(L_{-8}(3)\) forces \(L_1(3)=0\).
+Evenness of the completed function forces the first derivative
+to vanish since the completing factor is regular and nonzero.
+Nonvanishing of the ordinary second derivative gives exact order
+two. Neither the height calculation nor a Selmer upper bound enters.
+The fixed good prime 257 used to obtain the class plays no role
+as the moving place w.
