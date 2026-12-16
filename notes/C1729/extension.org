@@ -1,0 +1,141 @@
+#+title: C1729 • One fewer clique vertex • 2026-12-15 • private
+
+* Loss at full clique number
+:PROPERTIES:
+:ID: org:01a27d59-336c-7149-bc4f-d481656031d0
+:ADDED: [2026-12-15 Tue 22:35]
+:END:
+
+Use the orders, L and r of [[file:coefficient.org][the coefficient proof]]. Write loss
+for the number of missing edges. If an L-clique is present and
+there are j further vertices, the loss is at least 2j−r.
+
+Each outside vertex misses at least one member. Among the s
+missing just one, no two can miss the same member. Indeed fix
+the other L−1 clique members. Their disjoint pools hold at
+least L−1 labels. At most two labels can serve the variable
+position. Indeed the original member still needs a label, so
+the total excess at the fixed positions is at most one. If all fixed pools are singletons only one label is
+left. Otherwise just one fixed pool can have size two, leaving
+only those two labels available. Distinct candidates, including
+the original member, require distinct labels by the outsider
+test against each other's edges to the fixed clique, as in
+[[file:../C1721/window.org][C1721]].
+
+Any clique among the s gives a matching of missing pairs against
+the original clique, so has size at most r by C1721. Thus at
+least s−r edges are absent among them. Adding s+2(j−s) proves
+the claim.
+
+* Matching lemma with one spare label
+:PROPERTIES:
+:ID: org:01a27d59-336c-7149-bc4f-d48070e271b1
+:ADDED: [2026-12-15 Tue 22:35]
+:END:
+
+Suppose the missing edges are p disjoint pairs and the clique
+number is L−1. Then p≤r+2. A position is a pair or a singleton.
+A transversal chooses one vertex per position. A witness for
+a pair ab is a third vertex z failing to beat both on a common
+axis, equivalently J_za and J_zb are disjoint.
+
+** Reservation rule
+:PROPERTIES:
+:ID: org:01a27d59-336c-7149-bc4f-d47fdc36a557
+:ADDED: [2026-12-15 Tue 22:35]
+:END:
+
+Freeze some positions to one representative each, omit others,
+and retain all other positions as unreserved, including any
+ordinary singletons. Suppose the frozen
+representatives have disjoint fixed sets of labels in their
+respective pools for every transversal of the retained positions.
+If the number of reserved labels plus the number of unreserved
+positions equals L, the number of unreserved pairs is at
+most r. Indeed each unreserved pool is a singleton. A switch
+at a paired position
+forces its label to change by adjoining the win against its
+mate as in C1721. Temporarily omitting that position leaves
+only one spare label, since the frozen pools retain all their
+reservations. Thus exactly one other unreserved position must
+take the vacated label. Its temporary pool has exactly two
+labels, adjacent by connectedness. The fixed-split and square
+argument of C1721 now applies verbatim to unreserved positions.
+The transposition partner can be an unreserved singleton. The square
+argument excludes every other paired position as partner.
+The distinct partners form the signed clique. The reserved
+vertices themselves can be added to this clique whenever each
+has at least two reserved labels, since a partner's two labels agree
+on all wins against them and each other partner. Two distinct
+extensions certify signability by a split on which they differ.
+
+** Witness counts
+:PROPERTIES:
+:ID: org:01a27d59-336c-7149-bc4f-d47e6d52b958
+:ADDED: [2026-12-15 Tue 22:35]
+:END:
+
+If some pair has at most one witness, remove that witness if
+present and add the edge. This is valid in the same orders.
+If the removed vertex was paired, the resulting clique number
+is L and p−2 pairs remain, giving p≤r+2. If it was a singleton,
+the clique number remains L−1, so this step alone says nothing.
+With no witness we get p−1≤r. Consequently for the needed
+bound p≤r+2 it remains to consider pairs with multiple witnesses
+or with a unique singleton witness.
+
+For a transversal omitting t positions, only 1+t labels beyond
+one per retained vertex are available. A retained vertex z
+witnessing k omitted pairs needs at least 2^k labels. Adjoin
+one win against a chosen endpoint of each of those pairs.
+The wins intersect pairwise by the outsider test, and changing
+any choice gives disjoint pools. Reservations for different
+retained vertices are disjoint.
+
+Two mates cannot both witness a third pair. Omit the two
+positions. Each mate requires two labels by choosing an endpoint
+of the witnessed pair and adjoining also the win against its
+own mate. This is consistent since that mate is adjacent to
+either chosen endpoint and every fixed vertex. The four labels
+are mutually distinct and excluded at all L−3 fixed vertices,
+impossible.
+
+Suppose a pair has two witnesses. Freeze them and omit that
+pair. The two witnesses exhaust the two spare labels. Neither
+can witness another pair among the other unreserved positions,
+since omitting that pair too leaves two omissions and three
+spare labels. This would require at least three
+extra labels at one and one at the other, exceeding three.
+Thus at each witness we can choose both reservations uniformly
+over the other positions. Include wins against every possible
+representative there, against the other witness and against
+one endpoint of the omitted pair. The only potential disjoint
+wins are against mates and have just been excluded. Apply the
+reservation rule with four labels and L−4 unreserved positions.
+At least p−3 pairs remain and both witnesses join the signed
+clique. Hence p≤r+1.
+
+Finally suppose each pair has a singleton witness. Distinct
+such witnesses, one per pair, give a signed clique immediately.
+At each witness use the two choices against its pair to obtain
+two extensions against all chosen singleton witnesses. If one
+singleton witnesses two pairs, freeze it and omit both pairs.
+Its four labels exhaust the three spare labels. It cannot
+witness a third pair since eight labels would exceed the
+capacity after three omissions. As before reserve its four
+labels uniformly. There are L−4 unreserved positions and p−2
+pairs. Adding the witness to the signed clique gives p≤r+1.
+
+* Exact new endpoint
+:PROPERTIES:
+:ID: org:01a27d59-336c-7149-bc4f-d47dcd24a588
+:ADDED: [2026-12-15 Tue 22:35]
+:END:
+
+At n=L+r+2 the minimum loss is r+4 for d=4,5,6. With an L-clique
+use the first bound. Otherwise the loss is at least r+3 by
+deleting one endpoint per missing edge. Equality would require
+a matching (two meeting edges save a deletion) with p=r+3
+and clique number L−1, just ruled out. Two paths on four
+vertices and r−2 paths on three in C1721 attain the result.
+The exact ranges now run through n=18,119,3946 respectively.

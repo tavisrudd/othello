@@ -1,0 +1,107 @@
+#+title: C1729 • Incidence dimension • targeted comparison • 2026-12-15 • private
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a27d59-f689-71a9-a5db-0903b1cacf64
+:ADDED: [2026-12-15 Tue 22:36]
+:END:
+
+The closest four-order lower bound already has exactly the
+linear term and constant achieved by the path construction.
+Credit that result to Agnarsson. The contribution to test for
+priority is the matching upper estimate up to bounded error,
+its structural consequence and the growing exact range in the
+other dimensions. In five orders the older comparison below
+already poses the extremum via Betti numbers. The coefficient
+35/72 falls strictly within its bracket. The new proof gives a
+second term and controls the bounded remainder too. I found
+no match to these upper estimates or the matching obstruction
+in this limited pass. No priority clearance or exact general
+four-order equality follows.
+
+* Texts and attribution
+:PROPERTIES:
+:ID: org:01a27d59-f689-71a9-a5db-0902de5697bc
+:ADDED: [2026-12-15 Tue 22:36]
+:END:
+
+- Partial. Agnarsson, Felsner and Trotter (AFT),
+  [[https://trotter.math.gatech.edu/papers/109.pdf][The maximum number of edges in a graph of bounded dimension,
+  with applications to ring theory]], published 1999 PDF, cache
+  10.1016/S0012-365X(98)00309-4, SHA-256
+  fe161f70facba034a832990c905b693a9a1b181e8afa47e87850c7331ea2571d.
+  Cached text, Theorem 1.3 (four-order limit 3/8), §4 preceding
+  discussion and Theorem 4.1 (five-order bounds 24/50 and
+  40/81), §5 Problem 5.3 and identities (5)–(8), with earlier
+  passage records in [[file:../C1715/algebra.org][C1715]] and [[file:../C1717/audit.org][C1717]]. The graph-to-algebra
+  reduction is theirs. Second-term substitutions are ours.
+- Secondary only. Hoşten and Morris, 10.1016/S0012-365X(98)00315-X,
+  ordinary thresholds 81 and 2646 via AFT §4 above. Publisher
+  abstract/metadata only in C1717. No inference about their
+  full argument. C1717 counts the labels independently.
+- Partial. Agnarsson, [[https://journals.msp.org/mscand/article/download/861/860][Extremal graphs of order dimension 4]],
+  published 2002 PDF, cache 10.7146/math.scand.a-14358, SHA-256
+  24df46c3778814632e3675e429f8651085530adbcfcff57b2ef9fe129799d34e.
+  Cached text Corollary 2.2 through closing §3 and reference 1.
+  Immediately after the corollary the strict lower inequality
+  e₄(n)>3n²/8+2n−13 for n≥8 gives t₄(n)+2n−12 by integrality.
+  Conversely substituting n=4a+b, 0≤b<4 in that corollary gives
+  the same bound. The closing paragraph suggests equality.
+  We prove this for 8≤n≤18 by substitution in the finite
+  results, with bounded additive uncertainty thereafter.
+- Partial. Felsner, [[https://arxiv.org/abs/math/0601767v1][Empty Rectangles and Graph Dimension]],
+  preprint arXiv:math/0601767v1, cache arXiv:math/0601767, SHA-256
+  f012fc02092e85f4e65622963cf1d686ef9661039ae5857805b3d3be3f606f48.
+  Cached text p. 7 Scarf discussion and start of the embedding
+  after Figure 2, plus [[file:../C1715/audit.org][earlier passages]]. It quotes the AFT
+  asymptotic there. The displayed planar construction pairs each
+  coordinate with its reverse, a restriction absent here.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27d59-f689-71a9-a5db-0901f8726d01
+:ADDED: [2026-12-15 Tue 22:36]
+:END:
+
+Reused the same-day [[file:../C1715/audit.org][C1715]] citation graph responses and request
+templates, including their validation and service disagreements.
+No new graph fetch. In Crossref / OpenAlex reported, total,
+returned / Semantic Scholar reported, returned order these are
+W2102173122 (AFT) 9 / 17,17,17 / 24,24 and W85644933 (Agnarsson)
+3 / 5,5,5 / 5,5. Rechecked the two OA and S2 title sets separately
+with the following filter and followed the Felsner lead above.
+: any(k in (x.get('title') or '').lower() for k in ['dimension','betti','scarf','edges','extremal','monomial'])
+The ordinary clique line has the more limited coverage of C1717.
+These are title screens, with no abstract or full-text exclusion
+of the remaining citing works.
+
+Web search, long mode, one literal query at a time. Counts below
+are inspected / returned lines containing "(https://", in service
+order including duplicates. Inspected first 142 characters of
+each selected heading for incidence order, extremal bounds,
+near cliques and the monomial formulation. Only the sources
+above and linked prior records enter the comparison.
+
+: 3/18 "extremal graphs of order dimension 4" maximum edges improved bound incidence posets linear term Agnarsson 2026
+: 3/19 "maximum number of edges in a graph of bounded dimension" Felsner Trotter dimension 4 sharp lower linear additive conjecture
+: 3/23 "Betti numbers" maximum monomial ideals 5 variables 4 variables Agnarsson extremal graph Scarf ring five variables solution
+: 3/22 "incidence posets" extremal number edges graphs dimension four 3/8 asymptotic 2025 2026 Felsner Trotter
+: 3/18 "extremal graphs of order dimension 4" "Agnarsson" conjecture 2p - 12 sharp order dimension 2026
+: 3/15 "maximum number" "outside corners" monomial ideals four variables 3n^2 Agnarsson exact conjecture five variables
+: 3/21 "order dimension" "Turán" graphs dimension 4 Agnarsson monomial extremal graphs 5 suitable permutations upper bound linear error
+: 3/26 maximum number of edges incidence poset dimension graph Schnyder 4 5 6 extremal Betti numbers Trotter maximum n 2026 arxiv
+: 3/22 "dimension of the complete graph" "matching" incidence poset complete graph minus matching dimension suitable permutations
+: 3/19 "maximum number of edges" "dimension" "Schnyder" 4 K12 graph Felsner rectangles 2026 extremal dimension 5 Scarf
+: 3/18 "Extremal graphs" "order dimension" Agnarsson conjecture Trotter 4 orders number maximal corners linear term related results
+: 3/15 "Betti numbers" "maximal" "five variables" monomial ideals 81 Agnarsson Bayer Peeva Sturmfels asymptotic neighborly
+: 3/19 "incidence dimension" Turán error "dimension" K13 order dimension clique number 81 complete multipartite Schnyder order linear bound graph
+: 3/5 "maximal Betti numbers" "Agnarsson" graph dimension edges 2026 exact resolution
+
+MathSciNet NOT COVERED (institutional authentication). Google
+Scholar NOT COVERED (automated access blocked). No independent
+zbMATH or exhaustive dissertation pass here. Before a priority
+sentence check the ordinary dimension paper in full, citing
+texts beyond title screening, recent preprints and independent
+index coverage, especially missing matchings, box counts and
+the algebra formulation. Keep the later finite endpoint in that
+check. Access gaps carry no negative weight.
