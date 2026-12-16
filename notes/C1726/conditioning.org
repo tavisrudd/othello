@@ -24,8 +24,8 @@ For ε>0 with the separation property it is nevertheless positive
 by [[file:stability.org][stability.org]]. The original independent Gaussian experiment
 has information ∑ w_i h_i² tending to 1/n. Thus the loss is from
 scalar observation and the near symmetry, even when weights,
-noise variance and covariance are all known. This is an upper
-bound on a small eigenvalue, without a matching lower bound.
+noise variance and covariance are all known. The matching
+lower bounds for distinct d are proved below.
 
 * Proof
 :PROPERTIES:
@@ -82,3 +82,80 @@ is O(ε^{2j}) for 1≤j≤n−1. In particular the determinant is
 O(ε^{n(n−1)}). This makes precise why a compact estimation
 guarantee need not be uniform as a design approaches equal weights.
 It is a local information statement, not a global minimax rate.
+
+* Sharpness by splitting a critical height
+:PROPERTIES:
+:ID: org:01a27d3e-28f1-7732-ae48-d0da2224ac6e
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+For distinct d_i the jth largest eigenvalue is in fact asymptotic
+to a strictly positive constant times ε^{2j} as ε decreases to
+zero, for every j=1,…,n−1. We do not need isolation of pair
+masses for this local result.
+
+Orthonormalize the powers of d in increasing order, starting
+with the constant vector. Write h_j for the vector from degree j.
+Let G_j(ε,x)=∑_i h_{j,i} g_i(w,x). The first possible term in
+this density derivative is ε^j H_j(x). We show that the H_j
+are linearly independent, even though the unperturbed mean
+score vanishes in every contrast direction.
+
+First remove the reporting convolution. The pre-noise Taylor
+coefficients are compactly supported distributions, obtained by
+differentiating the pairing with a smooth test function on a
+fixed sphere. Gaussian convolution is injective on these by
+the nonvanishing Fourier multiplier. For the unsmoothed degree-j
+coefficient take the test χ(T) exp(itT), with χ one near the
+equal-weight singleton height H=h(1/n), supported away from all
+other critical heights. Its pairing is 1/j! times the jth ε
+derivative at zero of
+
+  ∫ χ(T_w(u)) exp(itT_w(u)) A_j(w,u) du,
+
+where A_j is the derivative of the angular density along the
+mean direction h_j at zero mean. Here and below the sphere is
+identified in a common smooth orthonormal frame. At equal weights
+the phase has n nondegenerate maxima in this cutoff. At the ith
+maximum the derivative of the phase in ε equals h'(1/n)d_i,
+by differentiating the critical value along the corresponding
+singleton branch. Also A_j there is a common positive constant
+times h_{j,i}. Indeed differentiating the isotropic Gaussian
+ray integral at zero mean gives a positive multiple of the inner
+product of u with Π diag(√w) h_j. At equal weights the mean
+direction sums to zero, and the normalized singleton is proportional
+to the centered ith coordinate vector.
+
+The term of highest degree in t comes from differentiating the
+exponential at every step. Applying stationary phase at ε=0,
+the localized pairing is
+
+  exp(itH) t^{j−(n−2)/2}
+  × [c_j ∑_i h_{j,i} d_i^j + O(t^{−1})],
+
+with c_j nonzero. The common Hessian, signature and ray derivative
+give the same factor at each maximum. All other terms have at
+most j−1 powers of t, and derivatives of the cutoff give only
+nonstationary integrals. The sum is nonzero by Gram–Schmidt and
+the Vandermonde determinant. The highest j in any proposed
+relation therefore cannot cancel. This proves independence
+before and after convolution.
+
+Let p_ε denote the reported density at zero mean. The normalized
+columns ε^{−j}G_j(ε,·)/√p_ε converge in L² to H_j/√p_0 by
+the envelope in the upper bound. Thus in this orthonormal basis
+the information matrix is D_ε B_ε D_ε, where D_ε has diagonal
+ε,…,ε^{n−1} and B_ε tends to a positive definite Gram matrix B.
+Uniform comparison with D_ε² proves the matching orders. For
+the constants, the kth elementary symmetric function of the
+eigenvalues is the sum of principal k-minors. The leading one
+is uniquely the first k indices and equals asymptotically
+
+  ε^{k(k+1)} det B_{1:k,1:k}.
+
+By the separated orders this symmetric function is also asymptotic
+to the product of the largest k eigenvalues. Taking successive
+ratios gives the leading constants, with the empty determinant
+equal to one. In particular the condition number grows as a
+constant times ε^{−2(n−2)}. This is for the contrast mean block
+with covariance, weights and noise known, at zero mean.
