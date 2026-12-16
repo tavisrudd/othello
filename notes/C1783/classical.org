@@ -1,0 +1,175 @@
+#+title: C1783 — Classical product codes and multiplicative sharing
+#+date: 2026-12-16
+
+Zero full-text reads. Seven external works read in part. This is a
+comparison for the owning ledger, with no independent priority verdict.
+
+* Comparison
+Write m=t−1, r=d_Z−1 and h=k+r at equality. The comparison target is
+notes/C1776/2026-12-16-equality.org, partial, local Git
+0524454577c0f28415a1694a9ed328233fc536f5, lines 12–24, 56, 72–118.
+The following deductions are mine.
+
+- M Proposition 5.4 already gives the inverse step once Y=H^m has
+  distance r+1 and dim H^(m−1)=(m−1)(h−1)+1. The two factors then
+  attain the product distance bound and r+1>2. Its §6 many-factor
+  observation assumes product distance >m, leaving a gap for 3≤d_Z≤m.
+  The grouping argument depends on intermediate dimension equalities.
+  The input to establish is the distance of Y from privacy and equality.
+  In particular, an annihilator of dimension r alone need not be MDS.
+- I Theorems A and B require H MDS and square dimension 2h.
+  Here H being MDS is a conclusion and the square has dimension 2h−1.
+  The adjacent inverse problem is pertinent if examining slack separately.
+- A Definition 4.7 concerns coordinatewise secret multiplication and
+  reconstruction from subsets of shares. For k=1 the overlap is exact
+  at the parameter level. Take H as shares and H/S as a scalar secret.
+  Privacy holds on r shares. The nonzero descended t-linear form in
+  dimension one is scalar multiplication up to normalization. Fixing
+  its last input to a lift of 1 recovers the m-fold secret product
+  linearly from all share products. To omit any r coordinates, choose
+  the lift zero there using projection agreement. Thus the m-power
+  reconstructs from n−r=mr+1 shares, saturating A Proposition 4.8.
+  The latter gives the inequality. It does not specify the encoding
+  or weights. B Theorem 3 also treats the passage from three factors
+  to strong two-factor multiplication for scalar secrets.
+- For k>1 a tensor on H/S need not be coordinatewise multiplication.
+  Even in the split case with k nonzero diagonal coefficients, taking
+  one final lift per coordinate gives reconstruction on n−r shares,
+  whereas A's lower bound is mr+k. These differ by (m−1)(k−1).
+  This only compares the guaranteed parameters, without assuming the
+  reconstruction threshold is optimal. In particular the scalar
+  argument cannot establish the classification for arbitrary k.
+- F Lemma 5.2 gives evaluation modulo an irreducible polynomial for a
+  deterministic encoding of an extension-field element. Credit that
+  construction if motivating polynomial remainders. The hypotheses
+  omit a random masking subcode S. Construction alone supplies no
+  implication from equality to the simultaneous H,S,w formulas.
+
+* Direct overlap and the field case
+Z Proposition 2 explicitly reduces the one-logical cubic case to
+L Theorem 1.3 by the same masking argument. Its prime-field conclusion
+includes n≤p and the GRS row space. Attribute that translation to Z.
+L also states Theorem 1.5 for a degree-k finite field extension E/K.
+It says that every (3r+2k−1,r,2,2r+2k−1) arithmetic scheme for E over
+K is Shamir. Its proof invokes Proposition 3.15. As Z points out, the
+displayed systematic argument there treats information sets containing
+the secret. I have not used that proof as a black box.
+
+Here is my comparison with the extension statement. Assume the
+descended t-tensor on H/S is already identified, under a K-linear
+isomorphism with E, as Tr(c x_1⋯x_t), c nonzero. Denote the quotient
+map by ψ. Any m-fold share product determines the product of the
+secrets linearly. Indeed pairing against lifts of a basis of E gives
+the trace pairings with the secret product, and the trace pairing is
+perfect. Moreover the lifts can simultaneously be chosen to vanish
+on any prescribed r coordinates by privacy. Hence we have exactly L
+Definitions 3.3–3.7 with parameters (n,r,m,n−r). When t=3 these
+are the parameters of Theorem 1.5 for every k. This covers the
+extension-field subcase conditional on the tensor identification.
+One cannot assume field multiplication before proving it. Split and
+nonreduced quotient algebras have zero divisors.
+
+For all t the following adaptation of L Theorem 3.16 (780–792)
+already gives MDS in this field case. Fewer than h=k+r coordinates
+cannot reconstruct ψ. Discard up to r of them and restrict to words
+zero on the discarded coordinates. All k secret dimensions remain
+possible, with fewer than k other observations. Thus on each h−1
+positions some word vanishes with nonzero secret. If a word vanishes
+on h positions, multiply by m−1 such words on disjoint further
+(h−1)-sets. The product vanishes on m(h−1)+1=n−r positions, so
+its secret product vanishes. A field has no zero divisors, so the
+original secret was zero. Every h-set therefore reconstructs. Any
+dependent h-set would have a column basis of size ≤h−1 with the same
+reconstruction power, impossible. This bypasses Proposition 3.15 and
+makes clear why arbitrary logical tensors still require an argument.
+
+* Sources
+For M, I, A, B, F each identifier below is a shared litcache key. Versions refer to the
+arXiv PDF at https://arxiv.org/pdf/ followed by the numeric part of the
+key. Access via cached pdftotext, line numbers below. SHA-256 checked
+on the PDFs. No claim about other versions.
+
+- M, arXiv:1501.06419 v2, partial, §5 PMDS definition and Proposition
+  5.4 statement and proof opening (708–713,736–740), §6 tuple
+  observation (895–906).
+  217fc7cb38604fc372ce96acf59101008c2eb7c8558e5e43a246e026fd437566
+- I, arXiv:2612.22790 v2, partial, abstract and introduction Theorems
+  A and B, §2 field convention (1–11,170–198).
+  15b3c650b475f1e7788662a5f68698f1e5e6440eb78fae1bea8d8a51f9ccab67
+- A, arXiv:1207.2936 v2, partial, §4 Definitions 4.3–4.4, 4.7 and
+  Proposition 4.8 (1049–1063,1083–1094,1100–1107).
+  6abfb4c3e2fbf283505493f9e88ffa4aa265f45d78ef9d6a55da79c038ab6df7
+- B, arXiv:0812.2518 v1, partial, Definition 3 and Theorem 3 statement
+  and proof opening (348–364,520–522).
+  6816ab84356e053148145d41e045d8165553e392f05074c9619df7466d26b625
+- F, arXiv:1508.00603 v3, partial, §5 Definition 3, Lemmas 5.1 and
+  5.2 through opening of evaluation construction (466–504).
+  af9adcd58156ddd755633ae8669769f676ee4d3832dab55b92b919ac0a2eedf3
+
+- L, Mark A. Abspoel, Shamir’s scheme is the only strongly multiplicative
+  LSSS with maximal adversary, Leiden MSc thesis, defense 15 September
+  2016, partial. https://math.leidenuniv.nl/scripties/MasterAbspoel.pdf
+  cached as leiden:MasterAbspoel. pdftotext lines 1–14,166–173,195–197,
+  548–590,747–778,780–792,1194–1199,1252–1271,1393–1399 (Theorems
+  1.3 and 1.5, Definitions 3.3–3.7, Proposition 3.15, Theorem 3.16
+  opening proof, Lemma 6.5 and Theorem 1.5 opening proof, conclusion).
+  a89417a839e94c63fec1356f294b8d5c17b0458ab4d52ddc80a35eebbb436849
+- Z, 10.5281/zenodo.24961661, v5, partial. Zenodo record metadata via
+  https://zenodo.org/api/records/24961661 and cached PDF extraction,
+  key 10.5281/zenodo.24961661, Proposition 2 lines 108–139. No review
+  of the separate repair in this slice.
+  b169746ddc78c3f3bdd41f32b9a62f54e2129c2233cba669781368476eb990f3
+
+* Screen
+Web search, one query per call, medium results, 399 result entries
+with repetitions including different pages of one paper. Counted
+result headers with search or academia IDs. Screened abbreviated
+headings and selected snippets for inverse product-distance results,
+small Schur squares, multiplicative threshold uniqueness, and the
+definitions or bounds needed to compare the models. Promoted a
+bounded selection above. The table gives raw entry counts by query.
+- Q1 (18) "multiplicative secret sharing" "Reed-Solomon" optimal characterization Shamir threshold uniqueness multiplication
+- Q2 (18) "arithmetic secret sharing" optimal "Reed-Solomon" threshold bound powers codes characterization
+- Q3 (12) "multiplication-friendly" codes "Singleton bound" optimal characterization Reed-Solomon
+- Q4 (18) "Schur powers" codes "Reed-Solomon" minimum dimension characterization optimal code distance product
+- Q5 (19) "strongly multiplicative" secret sharing extremal classification threshold schemes Shamir uniqueness MDS
+- Q6 (24) "multiplication" linear secret sharing packed optimal rate Reed Solomon uniqueness characterization MDS code privacy
+- Q7 (20) "product Singleton" optimal powers codes "Reed-Solomon" PMDS tuple t-MDS Schur power Randriambololona
+- Q8 (19) "multiplication friendly" pairs optimal length codes classified Reed-Solomon "multiplication" characterization
+- Q9 (18) "arithmetic secret sharing" optimality "strong multiplication" codes share size bound Reed Solomon packing
+- Q10 (18) "multiplicative" "secret sharing" "uniqueness" Shamir strongly multiplicative threshold characterization ideal linear secret sharing Reed Solomon
+- Q11 (18) "inverse theorems" "MDS" "small Schur squares" arxiv 2612.22790
+- Q12 (6) "Schur products" "PMDS" tuple codes powers classification product singleton bound indecomposable
+- Q13 (7) site:arxiv.org "arithmetic secret sharing" threshold gap asymptotic powers multiplicative secret-sharing Shamir
+- Q14 (1) site:arxiv.org "multiplicative secret sharing" "Reed-Solomon" threshold linear codes bounds t privacy
+- Q15 (1) site:arxiv.org "multiplication-friendly" "Reed-Solomon" pair length bounds Singleton codes field extension
+- Q16 (3) site:arxiv.org "Schur" "power" "Reed-Solomon" product Singleton theorem optimal code classification critical pairs
+- Q17 (17) "3t+1" "strongly multiplicative" Shamir uniqueness MDS threshold LSSS codes
+- Q18 (18) "ideal" "multiplicative" Shamir linear secret sharing "MDS" scheme characterization 2t+1 strongly multiplication Reed Solomon uniqueness
+- Q19 (18) "optimal" "arithmetic secret sharing" threshold "Shamir" equality Reed Solomon rigidity
+
+- Q20 (19) Abspoel Shamir uniqueness thesis 2016 Leiden strongly multiplicative secret sharing characterization
+- Q21 (18) "Abspoel" "Shamir" uniqueness characterization strongly multiplicative secret sharing optimality generalization
+- Q22 (18) "Abspoel" Shamir scheme uniqueness secret sharing threshold Reed Solomon extension packed arithmetic secret sharing
+- Q23 (0) "Mark Abspoel" master thesis 2016 Leiden site:universiteitleiden.nl
+- Q24 (18) "Abspoel" "Leiden" MSc thesis Mark Abspoel 2016 cryptography mathematics master thesis pdf
+- Q25 (18) "Mark Abspoel" thesis website papers personal 2016 MSc
+- Q26 (12) "Shamir’s scheme is the only" "Abspoel" maximal adversary LSSS arithmetic secret sharing
+- Q27 (11) "maximal adversary" "Shamir" secret sharing codex multiplication  "Abspoel" arithmetic
+- Q28 (12) "Abspoel" "codex" arithmetic secret sharing "Reed-Solomon" uniqueness extension field schemes
+
+Q20–Q28 followed the direct lead Z supplied by the coordinating audit.
+Q23 returned an explicit empty-result notice. For Q24–25 shortlisted
+titles matched /Abspoel|Leiden|sharing|MSc/i, inspecting at most the
+first seven hits per query. Q27 included the Leiden thesis listing.
+Local litcache.py list, 2714 displayed rows at first lookup, two
+matches on lowercased display lines using
+=secret shar|multiplication.friendly|arithmetic secret|schur power|product singleton=.
+Display titles truncate, so this was only a discovery aid.
+
+Coverage excludes citation enumeration, MathSciNet, Google Scholar,
+zbMATH and systematic ePrint or thesis coverage. All seven selected
+PDFs available. In particular Q12–Q16 provide thin keyword coverage,
+and heading screening can miss statements inside articles with
+unrelated titles. Unread material supplies no exclusion. No published
+ledger or public surface changed.

@@ -1,0 +1,135 @@
+#+title: C1782 — Clifford product cuts and cancellation, 2026-12-16
+
+Zero full text reads. Three partial preprint reads and two abstract/metadata
+only records. This is evidence for the owning ledger. The main overlap is
+Haug's explicit uniqueness theorem for qubits. Its input is a pure state
+without Pauli stabilizers and its output includes the irreducible
+symplectic subspaces themselves. The cubic problem uses a prime at least
+five and asks which subspaces occur in terms of the original polynomial.
+These distinctions matter even though both projectors form Boolean algebras.
+
+* Scope comparison and source pins
+All arXiv keys below refer to the shared litcache PDF, read via its
+pdftotext extraction. The appended v-number identifies the PDF, outside
+the cache key. Line numbers refer to that extraction. Conclusions concern
+only the indicated versions and passages.
+
+- Haug, Efficient Learning of Clifford-Scrambled Product States,
+  arXiv:2609.27128 v1, partial. SHA-256
+  a9c893a41073fdb527d74ec26f7382096dbd408fe4f412110a6c22d8c1b56d81.
+  Introduction 77–86, binary labels 146–154, Theorem 1 and proof sketch
+  273–291 and 295–308, supplementary C around (C17), 1383–1399.
+  The arXiv abstract page submission history showed v1 only. The theorem
+  identifies all hidden cuts via quadratic Bell constraints on qubits,
+  with unique finest symplectic blocks once Pauli stabilizers are removed.
+  Its mechanism also supports learning. Do not present Boolean compatibility
+  or canonical recovery as an unprecedented phenomenon. The prime-field
+  cubic centroid gives a direct test on coefficients, with no sampling.
+- Borda Kuhlmann and Rincón, arXiv:2607.18400 v1, partial.
+  SHA-256 8b8b21a24e1fad808a3f890db0fd09a11d01a64e6f316d154bae07df629be416.
+  Section II, definition lines 181 and 188 and Proposition II.1 with proof
+  199–214. Vanishing optimized entanglement detects existence of a product
+  in the qubit Clifford orbit for a fixed bipartition. That proposition
+  does not specify the simultaneous subspaces.
+- Fux et al., arXiv:2410.09001 v3, partial. SHA-256
+  18989f0d48b8115daf88bf6d1d13a61e69ba0878fbc0861d45622330cf982cd0.
+  Theorem 1 and opening of proof, 139–156. A Pauli rotation of a qubit
+  Clifford encoding with spare stabilizer qubits admits a factorization
+  when the rotating Pauli is not logical. This is a constructive sufficient
+  condition for a particular input.
+- Limits of Clifford Disentangling in Tensor Network States,
+  arXiv:2602.15942 v2, abstract/metadata only, lines 18–31.
+  SHA-256 ec572bd96d4a937667c2c6fb9c1996da92ff359072050c2fe47b501ed80aa83e.
+  The stated universal-disentangler obstruction concerns arbitrary
+  non-Clifford rotations. It does not by itself test an individual state.
+- Feng and Luo, DOI 10.1007/s10773-025-05992-w, abstract/metadata only,
+  2025 journal record via EurekaMag 094790811 summary in web results.
+  Composite-dimensional systems split according to prime factorization
+  of the dimension. No PDF fetched, no cache key or hash, no inference
+  about further results in the article.
+
+* Independent deduction for positioning
+The following argument is an inference here, not an attribution. It
+separates the general structural question from the explicit cubic criterion.
+
+For a pure state over prime-dimensional sites with trivial Pauli ray
+stabilizer let S be the support of its Weyl expectation function. S spans
+the entire symplectic label space. Indeed any label orthogonal to S commutes
+with the Weyl expansion of the rank-one projector and hence fixes the ray.
+
+For each Clifford product cut, write a in S as b+c along the two
+symplectically orthogonal blocks. Both children belong to S and the
+expectation moduli multiply. Every nonzero supported label has modulus
+strictly below one. Whenever both children are nonzero each has strictly
+larger modulus than the parent. Recursively split by any cut which has
+two nonzero children, allowing different cuts at successive nodes. The
+finite set of moduli forces termination. Each leaf lies entirely on one
+side of every cut. Such leaves span because every supported label is a
+sum of leaves. Consequently all the symplectic projections commute on
+a spanning set, hence everywhere.
+
+Their joint eigenspaces are mutually orthogonal and symplectic by
+nondegeneracy. They are genuine product factors. In simultaneous symplectic
+coordinates each cut becomes a partition of ordinary tensor factors.
+For two cuts, trace out one side of the first in the product density
+matrix for the second. The retained pure state factors on the two
+intersections. Repeating on both sides and across cuts gives the full
+refinement. Conversely every grouping is a cut. This proves only the
+exact decomposition statement, with no efficiency or Bell-kernel claim.
+
+For a nontrivial Pauli ray stabilizer K, choose Clifford coordinates
+carrying its isotropic generators to single-site Z labels and normalize
+eigenvalues by Paulis. This splits off dim K pure stabilizer sites. The
+remaining pure state has trivial stabilizer. Its Clifford orbit is
+well-defined since two decoders differ by a Clifford preserving the
+fixed stabilizer subspace, acting on logical Paulis by the induced map
+on K^perp/K. Thus residual block orbits with multiplicity and dim K
+classify the pure state up to Clifford. An equivalence permutes the finest
+blocks, then acts locally since their Pauli matrix algebras are preserved
+and each restriction maps Paulis to Paulis up to phase. Tensor products
+add these data, since product stabilizers split and the input product cut
+is among all cuts. Hence an arbitrary identical pure ancilla cancels for
+exact Clifford-unitary equivalence. This argument excludes measurements,
+discarding, approximate transformations and mixed catalysts. It does
+not identify the cubic coordinate subspaces or recover the cubic form.
+A separate search would be needed to position this deduction itself.
+
+* Search record
+Web search, 2026-12-16. Each line gives the number examined then the exact
+query. Screened the first ten returned title fields or all if fewer,
+retaining duplicates, truncated to 112 characters, using leading snippets
+where a title was missing. Inspected further snippets for promising hits.
+Selected direct Clifford-orbit product tests, canonical irreducibility,
+disentanglers and possible tensor-cancellation results. Excluded generic
+gate synthesis, ordinary local tensor equivalence, rank expansions and
+listings without a relevant identifiable result. Date syntax records the
+literal query and is not a guarantee of indexing up to the search date.
+No citation graph enumeration. MathSciNet, Google Scholar and zbMATH
+NOT COVERED in this slice. Web indexing lag, uninspected versions, titles
+outside the screen and cancellation under more general operations remain
+gaps. No access failure is counted as an empty search.
+
+- 10 | "Clifford" "unique factorization" magic states tensor products stabilizer decomposition
+- 10 | "Clifford disentangling" magic states stabilizer irreducible products 2026
+- 10 | Clifford equivalence tensor cancellation magic states "Clifford" catalyst 2026
+- 10 | "Clifford" "irreducible" "magic states" decomposition Clifford orbits factorization Clifford separable states
+- 1 | site:arxiv.org "Clifford" "disentanglable" Clifford separability product cut Pauli distributions state 2026
+- 10 | site:arxiv.org "unique factorization" quantum states local Clifford stabilizer 2026
+- 6 | site:arxiv.org "Clifford" magic "cancellation" catalysis Clifford unitary 2026
+- 10 | site:arxiv.org "Clifford" product decomposition magic states irreducible entanglement Clifford orbits 2026
+- 10 | "Clifford" "irreducible" factorization magic orbit quantum stabilizer "catalysis" unique decomposition 2026
+- 10 | "Clifford" "prime factorization" magic state OR states Clifford equivalence quantum product
+- 10 | "Clifford" "disentanglement" "magic" Pauli product decomposition stabilizer separability November December 2026
+- 10 | "Clifford" "Clifford-separable" Pauli separability stabilizer magic arbitrary states factorization
+- 10 | "Clifford" "Krull-Schmidt" magic states stabilizer decompositions quantum states 2026
+- 10 | "Clifford-scrambled" "qudits" "product" Haug decomposition odd prime dimension Clifford irreducible
+- 10 | "Clifford" "irreducible blocks" Bell samples quantum Clifford cuts odd-dimensional qudit Clifford disentangling
+- 2 | "Clifford" "product cuts" "Haug" Pauli symplectic stabilizer uniqueness qudits 2026
+- 3 | site:arxiv.org "Clifford" "catalysis" magic state Clifford equivalence catalyst cancellation "unitaries" 2026 December
+- 10 | "Clifford" "product structure" "Pauli" irreducible stabilizer free qudit quantum product decomposition after:2026-09-22
+- 10 | "Clifford" "disentangling magic states" prime qudits separability stabilizer operations product disentanglers
+- 10 | "Clifford" "unique" "qudits" "stabilizer" hidden product cuts Clifford-scrambled "Bell" after:2026-10-01
+- 10 | "Clifford" "tensor cancellation" state quantum "stabilizer" magic Werner Clifford magic states multiplicative
+- 10 | "2609.27128" "qudits" Clifford-scrambled stabilizer Haug disentangling tensor factors
+- 10 | "Haug" "Pauli" "Clifford-scrambled product states" generalization cancellation qudits stabilizer arxiv December 2026
+- 10 | "Clifford equivalence" catalytic "magic" states stabilizer operations extraction catalyst Clifford unitary no-go

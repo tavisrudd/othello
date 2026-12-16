@@ -1,0 +1,80 @@
+#+title: C1783 — Earlier MDS conductors and the equality weights
+#+date: 2026-12-16
+
+Zero full-text reads. Targeted comparison for the ledger. All mathematical
+comparisons below are my deductions from the indicated passages.
+
+* What the earlier result gives
+The first release of mds_css_transversal_groups (3 August 2026) states
+the multiplier-line lemma for two half-rate MDS codes. The 7 September
+release states it for any two MDS codes with identical parameters.
+For E,F of this kind, any nonzero coordinatewise map E→F is invertible
+on all sites and the maps form at most a line. Indeed rank on a support
+of size a is min(a,dim E), whereas the dimension of F shortened to that
+support is max(0,dim F+a−n). Proper nonempty support is impossible.
+Two independent witnesses could cancel one coordinate. Treat this as
+a standard lemma, with no first-discovery claim.
+
+Here is the exact use. Put h=dim H, r=dim R and Y=H^(t−1).
+He Theorem 2 yields S=R, wR=Y^⊥ and both R and Y^⊥ MDS with the same
+parameters. Hence for this fixed labelled pair (S,H) all permissible
+weights form one line with zero removed by the September Proposition
+3.1 applied to E=S and F=Y^⊥. This statement concerns the linear
+condition wS⊆Y^⊥ with nonzero weights. It is already a consequence
+of the two results together.
+
+The direction of dependence matters. He proves the needed MDS property
+via a minimum word and growth on its support. The multiplier argument
+for intermediate powers uses indecomposability before MDS is available.
+The September lemma assumes MDS. Nor is the August half-rate hypothesis
+on H met. For k=h−r>0 and r≥2, equality gives n=h+r<2h when t=2 and
+n=(t−1)(h−1)+r+1>2h when t≥3. Fugsukjit Proposition 2 gives n=3d−2,
+h=d, hence half-rate only at d=2. Its classification involves the
+secret coordinate. The diagonal multiplier line does not supply that
+classification. These comparisons give no basis for a missing-credit
+allegation.
+
+In the GRS slack question let δ=dim Y^⊥−r. At δ>0 the dimensions of
+R and Y^⊥ differ. The earlier equal-parameter lemma cannot identify
+the reduced rational function J/G, force R to be the subcode cut out
+by G, or determine the allowed degrees. The GRS observation in the
+August and September passages invokes the duality formula for diagonal
+equivalence of a half-rate code to its own dual. At δ=0 the weight
+line above should be separated from any assertion about the shapes of
+the two codes or the formula for its generator.
+
+* Source pins
+Access on 2026-12-16. Entries below give litcache key, PDF SHA-256,
+version and partial pdftotext line ranges. Zenodo release metadata from
+https://zenodo.org/api/records/ followed by the numeric ID for 21766798,
+22647559, 24798578, 24961661. Dates use publication_date. The endpoint
+21766798/versions returned nine version records. Screened dates and
+version labels to select the first release and the conductor revision.
+This is a version check, not a citation graph.
+
+- mds_css_transversal_groups, 10.5281/zenodo.21766798, v0.1.0,
+  2026-08-03, partial. Theorem 1.1 opening 39–55, Proposition 3.1 and
+  proof opening 251–267, GRS note 341–344.
+  08ddf7ec515c8c4d3f437f2315719a44b122a7f6031ba0934fc272fe8492c186
+- mds_css_transversal_groups, 10.5281/zenodo.22647559, v0.5.0,
+  2026-09-07, partial. Proposition 3.1 lines 326–335 and GRS note
+  503–506. PDF extracted from the deposit ZIP, matched Zenodo MD5
+  00eb28713b55989a7db438c3ff74ae73 on the ZIP.
+  e0be2b3fc223111bb614be9497c5b335419ff40172c2c84e2d9eb1eee69c2d44
+- mds_css_transversal_groups, 10.5281/zenodo.24599842, v0.6.0,
+  2026-11-27, partial. Proposition 3.1 lines 344–354.
+  64c53cb29b5c1db313435572a0cb741ffa19d6d078ae55438d490214bade69f3
+- Zixuan He, 10.5281/zenodo.24798578, 1.0, 2026-12-03, partial.
+  Theorem 2 lines 252–293, proof 351–368 and 371–384.
+  0b33ee3c88786f823468f358073cf8c83f065c8e7181adc93c494c7693d8ce11
+- Vichien Fugsukjit, 10.5281/zenodo.24961661, 5.0, 2026-12-08,
+  partial. Proposition 2 lines 108–139. Date is for v5 only.
+  b169746ddc78c3f3bdd41f32b9a62f54e2129c2233cba669781368476eb990f3
+
+Local mds_css_transversal_groups sources, partial. In the standalone
+Git mirror, sections/03-diagonal-isoduality.tex proposition heading
+and parameter line 4,7 still state half rate for tags v0.1.0 through
+v0.4.0 (15a9bf3, d2e54cb, c5f6cec, f46ec7f). Lines 14–29 at v0.5.0
+(6bd7cb8) give arbitrary equal parameters. Current monorepo f6b826c29,
+README lines 1–12 and the same section lines 4–39 for terminology.
+No claim about unrelated literature or every passage of each release.
