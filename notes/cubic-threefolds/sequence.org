@@ -25,8 +25,9 @@ The original [[file:../C1679/index.org][C1679]] order predates the direct proof 
 
 1. =sym5-fano-selmer= · [[file:../C1750/index.org][C1750]]. Start [[file:../C1751/index.org][the coefficient map]] and connect
    [[file:../C1752/index.org][reciprocity and factor isolation]]. [[file:../C1757/index.org][Restriction through degree 58]]
-   serves quadratic transfer. [[file:../C1753/index.org][The discrete quotient]] and [[file:../C1754/index.org][saturation at 29]]
-   are independent starts. Preserve the distinction from the open
+   serves quadratic transfer. Next check [[file:../C1754/index.org][saturation at 29]] to pin down
+   the two detector normalizations. Finish with [[file:../C1753/index.org][the discrete quotient]]
+   at seven. These last two steps are independent. Neither supplies the open
    [[file:../C1737/index.org][ordinary upper certificate]].
 2. =sym5-fano-family= · after [[file:../C1730/index.org][the quintic chain]], take [[file:../C1736/index.org][affine inertia]].
    [[file:../C1758/index.org][Count reciprocal pairs]] separately with the new transfer input.
