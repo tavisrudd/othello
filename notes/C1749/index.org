@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1749
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued the C1745 general noisy separation question.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ff2-14b6-7773-8a21-43991d52d00e
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1749 — Decide perfect separation for noisy observations beyond equivalence overlap
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ff2-14b6-7773-8a21-4398c226fca3
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Decide perfect separation for noisy observations beyond equivalence overlap
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ff2-14b6-7773-8a21-43977db2e5af
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Private notes/C1749/ and lifecycle. Seek a general decision procedure or give rigorous new criteria, explicit stress tests and a delimited residual problem.
+
+* TODO Decide perfect separation for noisy observations beyond equivalence overlap
+:PROPERTIES:
+:ID: org:01a27ff2-14b6-7773-8a21-43965c9c2708
+:ADDED: [2026-12-16 Wed 10:41]
+:END:
+
+Start from [[file:../C1745/boundary.org][the endpoint criterion]]. See [[file:report.org][noisy separation]].
