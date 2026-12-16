@@ -1,0 +1,126 @@
+#+title: C1731 | Astra's cold referee report on the benign converse
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d334fe7f921a
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+I reviewed converse.org (blob fb3d90714) and ray-pairing.org
+(3bb4bd12f) as a conditional theorem. The authors replace a search
+for either kind of global witness by definite periods with at most
+two acyclic labels. The key gain is a converse when the ordinary
+class vanishes. One column of a freely variable reciprocity matrix
+forces a nonzero linear coefficient. A second column detects that
+coefficient through the quadratic moment at the very same prime.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d333cddaffb0
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+The separation of the two columns removes an apparent circularity
+in choosing the prime. The argument supplies neither an effective
+search cutoff nor a witness for a particular surface. It requires
+the actual comparison, projectors, norm identities and both branch
+edges in the linked setup. I assessed the deduction from these
+inputs, without certifying their availability on a new inner form
+or assessing priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d33268fd7693
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+1. In (1) the two differential terms cancel. Locally the boundary
+   of the product of t with a primitive of y removes the t term,
+   leaving the displayed plus sign in the Frobenius expression.
+   At the conjugate branch the anti-ray and the bounding cochain
+   both change sign, with the local invariant transported. In the
+   dual-number case taking the linear coefficient introduces the
+   required sign even though both lifts are positive. A change of
+   global primitive could translate the matrix. Surjectivity uses
+   a single fixed bilinear choice throughout and survives translation.
+2. On the elliptic kernel both evaluations are additive for ordinary
+   coefficients. Restricting further to the kernel of the fixed ray
+   keeps the full joint reduction, since a lost quotient would have
+   central minus one acting both trivially and by negation. Inertia
+   subtraction then gives all linear parts with zero reduction.
+   The commutator can therefore isolate one matrix entry, including
+   a pure linear against a constant vector for dual numbers.
+   The splitting fields used here are abelian over the cyclotomic
+   base. Solvability alone would not justify the commutator step.
+3. The obstruction for Y and the error in its local conditions are
+   distinct. The former pairs with the strict negative kernel and
+   the latter with the negative finite group. At the split places
+   the linear copy has the opposite sign, and at the conductor the
+   filtration has acyclic factors. Both obstructions thus disappear
+   under the indicated vanishing. The linear term at w of either
+   positive lift vanishes in cohomology. The constant term of X also
+   vanishes there, leaving only the mixed coefficient against A.
+4. Killing the constant cochain in the singleton case uses an actual
+   lifted coboundary. This preserves the local split coefficients in
+   cohomology. The truncated exponential puts half the square in
+   degree two, an invertible factor. Preselecting the ramification
+   set for a whole basis covers the resulting variable class.
+5. For (3), after restriction the trace in j commutes with the
+   derivative in i. Injectivity identifies the constant term. At i
+   the j character is zero on the decomposition group, so each
+   local coefficient is an ordinary class there. The negative
+   projection followed by a linear j weight has positive sign.
+   The two branch edge maps reverse sign under interchange, so the
+   input of that weighted edge is precisely the linear coefficient
+   of the positive j table. The conjugate invariants add. Pairing
+   with r removes w. These checks require no global mixed descent.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d33120810edf
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+I found no blocking defect. The point most vulnerable to a change
+of hypotheses is the order of the marks. C1712/geometry.org initially
+chooses the comparison prime last. Its strict-trait argument, however,
+uses horizontal closures of generic cycles on the fixed smooth proper
+target, including their specialization multiplicities. C1722/direct.org
+uses a common lift and translates it for the retained labels. Under
+the fixed correspondence and projector assumptions this permits the
+order in converse.org. Keep the paragraph explaining this restriction.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d330c241b98d
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+The split into ordinary and singleton cases is effective. The brief
+matrix lemma is best read before the second case. Equation (3) is the
+main place where a reader must reconstruct the sign convention.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d32f1c51bf73
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+- State explicitly that the good normalizing scalars lie in the prime
+  field by the residual fifth polynomial. This explains why taking a
+  fixed additive coordinate commutes with normalization.
+- In (3) specify a common orientation of j for every retained table.
+  Reversing it throughout is harmless. A separate reversal for each
+  i would require tracking the corresponding edge signs.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d81-d1f1-76ba-8b27-d32eead1d949
+:ADDED: [2026-12-15 Tue 23:19]
+:END:
+
+Accept as a private conditional result with minor clarifications.
+The proof treats both cases and controls the simultaneous choices.
+An unconditional arithmetic application would still require the
+comparison inputs and a nonzero test.
