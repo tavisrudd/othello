@@ -1,0 +1,331 @@
+#+title: C1690 | Definite inputs after untwisting, and the ray labels over a tail field
+
+* What follows from the companion construction
+:PROPERTIES:
+:ID: org:01a27c5b-0f45-7430-a33e-7f2def300bf5
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+
+Use [[file:06e-companions.tex][the companion argument]] through construction of the definite
+data, before testing a class. Fix a finite cyclic real layer k of
+prime degree \(r\ge5,\ r\ne29\) in the common tail. One may take
+a sufficiently large allowed prime by open image and the continuation
+theorem used there. Require complete splitting of \(2,3,11,29\)
+and any further *fixed* finite list by passing the corresponding
+thresholds first. Put \(M=\mathbf Q(\sqrt{-11})\) or
+\(\mathbf Q(\sqrt{-33})\), \(F'=kM\), \(F_0=\mathbf Q(\sqrt3,\sqrt{-11})\)
+and let c denote complex conjugation. Throughout, the target is the
+*original* rational curve E. We obtain the definite types required
+in [[file:two-place.org][the mixed moment criterion]] without a nonvanishing assumption
+on E. The nonvanishing of the mixed moment is a separate question.
+
+Indeed the standard representation for \(E'=E^{(3)}\) over \(F'\)
+is \(\Pi'_0=\Pi_0\epsilon\) with
+\(\epsilon=\chi_3\circ N_{F'/\mathbf Q}\). Its central value is
+nonzero by the rational twists \(\chi_3\psi,\chi_3\chi_M\psi\)
+for \(\psi\in\widehat{\operatorname{Gal}(k/\mathbf Q)}\). The
+latter companion character before \(\psi\) is respectively
+\(\chi_{-33},\chi_{-11}\). Use the whole period construction on
+\(E'\), including its splitting character, old support, matched
+definite spaces \(V_6,V_7=V_6\perp1\), and simultaneous type at
+every place over t split in \(kF_0\) with the elliptic scalar of
+order seven. Denote its factors by \(\pi'_0,\pi_1\) and its
+integral adjoint vectors by \(g',f_1\). Use a new symbol x for
+the definite argument, to distinguish the even vector from any
+local translating matrix. All auxiliary data on the odd side,
+including the six-block \(R\) and singleton 1, remain as constructed.
+
+For \(D=U(1)_{F'/k}\) define a quadratic character by
+\[
+        \nu(a/a^c)=\epsilon(a).
+\]
+Local Hilbert 90 gives this surjection on adeles (unit preimages
+at unramified places) with kernel the ideles of k. Their norms
+are squares. Global Hilbert 90 and the product formula give
+triviality on \(D(k)\). The local quotient maps are open and
+the character is trivial on unit ratios outside finitely many
+places. It is continuous, and trivial at infinity since complex
+norms are positive. Set
+\[
+  \pi_0=\pi'_0\otimes(\nu\circ\det_6),\qquad
+  g(x)=\nu(\det x)g'(x).
+\]
+This is an automorphic twist with inverse itself. It commutes
+with taking contragredients in this sense, so the counting
+adjoint has precisely the required twist. The real type is
+unchanged. At a split place identify the first branch with
+\(\mathrm{GL}_6\) and take \(a=(u,1)\). Then \(\nu(u)\) is
+the first branch of \(\epsilon\). Changing branch gives the
+same quadratic correction. At every good inert place the local
+\(\epsilon\) is trivial by even residue degree. Thus the split
+operators and good spherical standard data are those of
+\(\Pi_0\), and no local packet identification at a bad place
+is needed for this conclusion. At t the correction is trivial.
+At 29 it is trivial for the inert case and unramified for the
+split case. At every good inert raising place it is trivial.
+
+Replace the old odd compact by
+\(K_7^*=K_7\cap\ker(\nu\circ\det_7)\), with the finite character
+evaluated on the compact. Since the added line is fixed, intersection
+with the even group gives exactly
+\(K_6^*=K_6\cap\ker(\nu\circ\det_6)\). Componentwise kernels
+also work. These are neat sublevels if the original levels were
+neat. The change is supported over 2 and 3 and is prime to 29
+in index. Both vectors are fixed, and pullback keeps any
+primitive vector primitive by surjectivity on double cosets.
+The indicator of the level on the other PEL factor need not change.
+If changing vectors at bad places take sufficiently small common
+sublevels there and clear each vector's denominators once.
+
+Keep the \(M\)-line, selected real pairs and reflex field \(F'\)
+of the companion construction. No cocharacter or coefficient
+system changes. The twist is a function on the definite set.
+The spectral input it selects on the even side uses the restored
+split polynomial. The odd full finite projection and every
+archimedean parity test are unchanged. At new compact real places
+the signature test is still \((3,3)\). At 29 retain the paired
+hyperspecials and at w retain the same incidence and inertia
+laws, with the other degree-one places good. The ordinary and
+special-fibre arguments use the same good levels away from fixed
+support. In particular no division by r or by a class number
+enters here. Twisting the odd determinant by the same character
+would replace the odd singleton 1 by \(\epsilon\) in the split
+polynomial. One cannot then use the unchanged fixed functional
+to obtain the untwisted coefficient.
+
+The elliptic image over \(kF_0\) remains full as in the companion
+argument, hence also over \(F'\). On the target take the original
+T. The residual image at t and the order-seven scalar are unchanged.
+The fixed adjoint representation is identical under quadratic
+twist (including the action on endomorphisms of an extension by
+scalars). Alternatively apply the same fixed adjoint argument
+to the untwisted representation, with residual special linear
+image over \(F'(\mu_{29})\), regular Hodge weights, totally odd
+polarization and unramified field at 29. Allow its fixed bound
+\(h_0\) for the chosen support. The even polynomial, adjoint
+bound and odd functional are the inputs downstream of the
+ordinary period. One must substitute the mixed moment for
+the ordinary period *before* requiring a nonzero valuation.
+
+* Ray labels with class group and prescribed local splitting
+:PROPERTIES:
+:ID: org:01a27c5b-0f45-7430-a33e-7f2c33665717
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+
+Here is the field correction to the auxiliary-fields section
+of [[file:two-place.org][the criterion]]. Write \(d=29^n\).
+Fix a c-stable set S of finite places of \(F'\) containing all
+places over 29 and optionally all fixed bad places. For each
+class in \(\mathrm{Cl}_S(F')[d]\) choose a representative I
+and \(a_I\) such that \(I^d=(a_I)\) as S-ideals. Take generators
+of the S-unit group including torsion. Require each auxiliary
+rational Q to split completely in the normal closure of
+\[
+  kF_0\bigl(\mu_d,\sqrt[d]{a_I},\sqrt[d]{u}
+           \text{ for all chosen I and S-unit generators }u\bigr)
+\]
+and avoid the finite supports of the data and S. This extension
+is solvable over the rationals since the base is abelian and
+over the cyclotomic base adjoining all conjugate radicals is
+abelian. Using S-ideals absorbs the relations among primes over
+29, even if they have classes of order divisible by 29.
+
+For a marked conjugate pair over Q put
+\(A=(\mathcal O_{F'}/\mathfrak q\mathfrak q^c)^\times\).
+The ray class group C with this modulus modulo the classes
+of S sits in the exact sequence
+\[
+  \mathcal O_{F',S}^\times\longrightarrow A\longrightarrow
+  C\longrightarrow\mathrm{Cl}_S(F')\longrightarrow1 .
+\]
+Then \(A/A^d\to C/C^d\) is injective. Indeed if the image of
+a residue equals \(b^d\), the underlying S-class of b is one
+of the chosen classes. Subtract its ray representative I.
+The remaining class comes from residues, and the discrepancy
+from \(I^d\) is the residue of \(a_I\) or its inverse. This is
+a d-th power, as are all S-unit residues, proving injectivity.
+The same proof works with the inverse Artin convention.
+
+Choose a surjective log of the ratio of residues to
+\(\mathbf Z/d\). It extends to \(C/C^d\) by self-injectivity
+of \(\mathbf Z/d\) (or extend to \(\mathbf Q/\mathbf Z\)
+and use the exponent). Antisymmetrize by \((1-c)/2\).
+This preserves the log and kills k-ideles. Descend along
+\(a\mapsto a/a^c\) to D. The character is trivial at every
+place of S, on the local compacts away from the pair, and
+at infinity. At a ramified compact, the square of a norm-one
+unit is a ratio of units, which suffices by odd order.
+Thus the labels are defined at the refined levels with the
+same determinant stabilizer condition at the marked place.
+In particular the CM reciprocity action on these labels is
+unchanged. The new twist of the vector does not modify the
+determinant map or Galois action on the underlying sets.
+
+The corresponding cyclic fields are independent by their
+individual inertia and split at S. An inert raising place splits
+in them since conjugation acts by inversion and the square of
+a lift in the nontrivial coset commutes with that lift, hence
+has order dividing two. No mutual splitting of the marked
+primes is required for the derivative norm argument. The
+additional solvable splitting requirement is compatible with
+the elliptic unipotent prescription. The special linear subgroup
+over \(\mathbf Z/29^n\) is perfect (elementary generators are
+commutators with a diagonal unit), so every solvable quotient
+kills it. The same observation applies to an order-five element
+of determinant one and to simultaneous special linear tests at
+7 and 29 when the two images contain the product. For the latter
+one can also use Goursat on the derived images, whose nonabelian
+simple factors are the distinct projective special linear groups.
+For affine tests with full translation kernel the commutator
+with the central scalar \(-1\) gives every translation since
+two is invertible on the odd symmetric power. These observations
+do not permit prescribing an arbitrary determinant in a field
+already required to split cyclotomically.
+
+* Fixed support and the changed threshold
+:PROPERTIES:
+:ID: org:01a27c5b-0f45-7430-a33e-7f2bdddb53e7
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+
+Use the original positive sign for testing a rational class over
+k. Restriction to \(F'\) keeps the primitive class primitive by
+corestriction since \(2r\) is prime to 29. More generally one
+can use residual inflation--restriction and absence of invariants.
+Use the same affine prime choice at the good inert w as in the
+companion proof, with the *original* elliptic roots. Over the
+chosen k the class is unramified at t and the surviving tame
+generator and its orbit on the odd block are unchanged. The
+extra ray extensions require no condition on w beyond avoiding
+their ramification and being inert. At each marked rational
+prime a zero localization over the rationals gives zero at all
+places above it. At 29 use the same torsion crystalline tests.
+
+Let \(29^b\) kill the exceptional integral localizations of the
+rational finite classes over \(F'\) at the fixed support away
+from 29. Such a uniform b exists by rational vanishing there
+and the finite torsion subgroup of local \(H^1\), as in the
+companion proof. One may bound this cost already over the
+rationals by restricting the killed classes. For the conclusion
+of (1) in [[file:two-place.org][the criterion]] use
+\[
+        d_* = h_0+v_\varpi(B_{12})+eb < en .
+\]
+Indeed multiply the tested class by \(29^b\) in the reciprocity
+pairing. The valuation at w for a class of divisibility j is
+then \(ej+d_*\) below precision. Thus the kernel lies in
+\(29^{n-\lfloor d_*/e\rfloor}S_{\rm Sel}\). This statement
+retains the labelled geometric and norm hypotheses of that
+criterion, in particular any required comparison at each marked
+place. The new field and fixed levels alone imply no control
+on the valuation of the moment.
+
+* Local cancellation and a conditional way around it
+:PROPERTIES:
+:ID: org:01a27c5b-0f45-7430-a33e-7f2a0f2a756a
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+
+Suppose at some old place the old common level contains h
+with \(\nu(\det h)=-1\). In the sums with the pulled-back old
+vectors, right translation by h preserves each label since
+the ray character is trivial on the old compact. It permutes
+the refined level classes by normality at that place, preserves
+the untouched odd factor and flips the even factor. All the
+sums then vanish integrally. Passing to a finer level while
+keeping those vectors cannot repair this. More generally with
+S containing the bad places, each complex Fourier coefficient
+of the family of labelled sums is, up to measure, a diagonal
+period with a determinant character trivial there. If some
+bad local pair has zero diagonal Hom then all these coefficients
+vanish by freezing the other local factors. Fourier inversion
+in characteristic zero gives zero for every label. In contrast
+the original period supplies a nonzero local functional on the
+*original* pair by exactly this freezing argument. Changing
+vectors at bad places is allowed when looking for a moment.
+
+For \(M=\mathbf Q(\sqrt{-11})\), 3 is split and 2 is inert.
+At 2 the ramified \(\chi_3\) stays ramified on the unramified
+quadratic extension, by surjectivity of the norm on units.
+The old period alone therefore gives no local identification.
+For \(M=\mathbf Q(\sqrt{-33})\) one gets a sharper option.
+At 3 the completion is \(\mathbf Q_3(\sqrt3)\) since \(-11\)
+is a square, so \(\nu_3=1\). At 11 the character \(\chi_3\)
+itself is trivial. At 2 the completion is \(L=\mathbf Q_2(i)\)
+since 33 is a square. The product of \(\chi_3\) and \(\chi_{-1}\)
+is the unramified quadratic on \(\mathbf Q_2\). Thus \(\epsilon_2\)
+on L is the unramified quadratic \(\delta\). Its descent to D
+may still be nontrivial on the compact D, via the ratio of a
+uniformizer and its conjugate.
+
+Here is an elementary conditional local criterion for this
+second M. Use the normalized elliptic calculation in
+=papers/sym5-fano-selmer/sections/06-analytic-order.tex=,
+lines 82--112. The normalized tame cubic two-dimensional
+parameter for the \(-1\)-twisted curve restricts to an
+irreducible \(\rho\) over L, with Frobenius exchanging the
+two distinct tame lines, determinant one. Twisting by
+\(\delta\) fixes \(\rho\), by changing the sign on one line.
+The normalized symmetric fifth of \(E^{(3)}\) over L is
+\[
+        2\rho\oplus\psi\oplus\psi^{-1},
+       \qquad\psi\text{ unramified},\quad
+       \psi(\operatorname{Frob}_L)=i .
+\]
+Indeed this is the displayed induced decomposition there
+restricted to L, since its residue degree is one and the
+extra quadratic twist interchanges the two singletons.
+In particular the standard parameter is unchanged by
+\(\delta\). This last equality by itself does *not* prove
+an isomorphism of local unitary representations.
+
+More precisely suppose that the local even group is quasi-split
+and that the old even local type is a constituent of normalized
+induction from the Levi \(\mathrm{GL}_2(L)\times L^\times\)
+of \(\tau_\rho\otimes\psi\), where the supercuspidal
+\(\tau_\rho\) is conjugate self-dual and fixed by
+\(\delta\circ\det\). Then this local type is fixed by the
+determinant twist. Indeed the twist of the whole induction
+is Weyl conjugate via inversion of the rank-one block, so
+has the same semisimplification. The inducing representation
+has Weyl stabilizer of order two since only the rank-two
+block can be inverted without change. By the geometric lemma
+and Frobenius reciprocity the endomorphism algebra has
+dimension at most two, and tempered unitary induction is
+semisimple. Thus there are at most two irreducible constituents.
+For a fixed Whittaker datum exactly one is generic, by
+inheritance and uniqueness. Determinant twist is trivial on
+the maximal unipotent, hence fixes that constituent and also
+the other if present. This would transport local distinction
+from the old pair at 2, allowing adjustment of the vectors.
+The precise local induction hypothesis at 2 requires more
+than the weak transfer used for the global argument. It is
+left as a separate sufficient condition here. Even if supplied,
+it does not establish the mixed moment.
+
+* Field choice and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c5b-0f45-7430-a33e-7f29d9df4c62
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+
+For \(k=\mathbf Q(\sqrt3)\) and the original biquadratic
+\(F_0\), any rational quadratic seed d gives the four factors
+indexed by \(d,3d,-11d,-33d\). These form one coset of the
+four-element subgroup. Either the coset contains the untwisted
+zero or it contains none of the three certified nonzero seeds.
+Also the character used above is already trivial on \(F_0\).
+Thus those certificates do not give the required alternative
+starting period over this k. This does not exclude unrelated
+new seed values.
+
+The definite types, adjoint normalization, fixed levels and
+ray class correction over a tail field follow as above.
+The additional check at 2 isolates a conditional local remedy
+for the second M. The remaining quantitative question is
+whether some admissible vectors and prime pair yield a mixed
+moment below the changed threshold. An untwisted global
+ordinary period is neither constructed nor required. This
+record addresses the change of inputs, without resolving the
+separate integral geometry gates in the mixed moment argument.
