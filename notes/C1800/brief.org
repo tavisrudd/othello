@@ -1,0 +1,26 @@
+#+title: sym5-fano-heights · 16 December 2026 · Tavis Rudd
+
+* Approved revision
+:PROPERTIES:
+:ID: org:01a280fd-f98d-7426-80cb-e35201aed5f8
+:ADDED: [2026-12-16 Wed 15:34]
+:END:
+Tavis approved proceeding after the proposal to integrate C1352 here
+for DOI priority. Retain title, audience and existing consolidation
+plan (C1650). Baseline 7e496fff8, PDF SHA-256
+2d03415a6e8b4370174769dd56d3b036a048c1a2205f3c67b3f9e6cbbd78935c.
+
+- Arithmetic geometers working on cycle heights and leading terms,
+  specialist journal provisional. Keep the target determinant first.
+  A reader familiar with correspondences should be able to check
+  nonvanishing before confronting the height bound or Taylor transport.
+- Use the self-reciprocal fibre and the already computed primitive
+  to measure the elliptic projection. Separate the finite sign, absolute
+  size and rational proportionality. Keep the long reconstruction
+  together after the main comparison. No new paper or novelty claim.
+- Follow the question in the opening of sym5-fano-heights, the explicit
+  fibre conventions of its anchor and the staged graph proof in
+  sym5-fano-selmer §3. Give a map from each numerical input to its use.
+- [[file:../C1352/report.org][Graph and normalization]], [[file:../C1352/report--graph-sum.org][separation]], public replay
+  and checked rank references. Neither higher component, exact order
+  three, target rationality nor the Bloch–Kato formula follows.
