@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1693
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1681 timebox. Close the reusable no-false-negative lemma needed for the class number denominator bound.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-15 Tue 17:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 17:36]
+  Note: Reviewed full proof of lem:directed-fp for arbitrary real thresholds with exact boundary handling. See 2026-12-15-search.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -40,21 +44,28 @@ Prove completeness of the directed Fincke–Pohst recursion in sym5-fano-selmer
 Own notes/C1693 and corresponding lean/ modules in sym5-fano-selmer.
 C1687 owns the manuscript annotations. No computation or release.
 
-* TODO Prove completeness of the directed Fincke–Pohst recursion in sym5-fano-selmer
+* DONE Prove completeness of the directed Fincke–Pohst recursion in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27c3b-26c7-7531-8a7d-99b545d5b113
 :ADDED: [2026-12-15 Tue 17:23]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 17:36] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-- [ ] Apply AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
+- [X] Apply AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
   expert routing, annotation conventions and [[file:../C1681/index.org][C1681]].
-- [ ] Prove the inverse-Gram box, integer rounding estimate, suffix
+- [X] Prove the inverse-Gram box, integer rounding estimate, suffix
   pruning bound and completeness of the descending search. Preserve
   equality at the boundary. Separate general result from the arithmetic
   realization and verification of the dimension-48 enumeration.
-- [ ] Check leaves, aggregate and exact terminal audit under the guards.
+- [X] Check leaves, aggregate and exact terminal audit under the guards.
   Obtain named directed review of a frozen revision and record issues,
   disposition and recheck before recording digests. For a cold read use
   fresh Astra or Fable and the journal brief on C1681.
-- [ ] Review the owned closure, document replay, trust, ej + tt,
+- [X] Review the owned closure, document replay, trust, ej + tt,
   mystery ledger and the first remaining input. No export.
+
+[[file:2026-12-15-search.org][Rational bounds, real cutoff and integer search]].

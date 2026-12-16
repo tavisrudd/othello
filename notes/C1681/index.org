@@ -74,7 +74,7 @@ C1687 alone owns the approved annotation changes. No release or mirror work.
 - [X] [[file:../C1686/index.org][C1686]] composes all five on one module and exposes every premise.
 - [X] [[file:../C1688/index.org][C1688]] checks the equations behind the two coordinate changes.
 - [X] [[file:../C1691/index.org][C1691]] derives the unit index bound from projected logs.
-- [ ] [[file:../C1693/index.org][C1693]] proves the directed search cannot lose a short vector.
+- [X] [[file:../C1693/index.org][C1693]] proves the directed search cannot lose a short vector.
 - [ ] [[file:../C1694/index.org][C1694]] checks rounding, sign symmetry and the packing estimate.
 - [ ] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [ ] Cross-check the terminal inventory and replay instructions against
