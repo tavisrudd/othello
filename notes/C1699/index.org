@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1699
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1690 direct Bloch–Kato follow-up after the quadratic base and determinant correction
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27c79-c9df-760f-85f3-d51954d5de3f
 :ADDED: [2026-12-15 Tue 18:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 18:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1699 — Compare determinant labels under specialization and both partial norms for the rank-two test at 29
 #+date: 2026-12-15
