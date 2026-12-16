@@ -1,0 +1,73 @@
+#+title: C1770 — Private claim and evidence ledger, 2026-12-16
+
+Zero full-text reads. The positive comparison uses the specific theorem
+statements, proof and open question below. No general priority clearance.
+
+* Claim, proof and positioning
+- Equality in P Theorem 3.4, t=3, k>0, d_Z≥3 forces generalized
+  Reed–Solomon H. [[file:2026-12-16-equality.org][Proof]] under Rigidity. P §6 explicitly leaves the MDS
+  step open. M supplies the product classification. Our step forces
+  product distance by projecting to supports of radical words. To our
+  knowledge within this bounded screen no direct answer surfaced. Keep
+  this private pending a wider check before any publication claim.
+- The same proof gives the exact nested pair, weight line, logical
+  algebra and its linear decomposition. P §4 supplies two families.
+  Our comparison is a necessity and converse result for all cubic
+  equality witnesses with d_Z≥3. The length-12 example separates the
+  family from those two affine constructions. No separate priority
+  verdict on the interpolation method, logical algebra or example.
+- P owns the bound. The loss identity here is a refinement of its proof.
+  M owns the product-code inverse theorem. C provides a parameter check.
+  No earlier manuscript, ledger, snapshot or public summary verdict
+  is being changed. No general Clifford extraction claim.
+
+* Search and gaps
+On 2026-12-16 the submission history at https://arxiv.org/abs/2612.00424
+listed only v1, 30 Nov 2026 22:00:24 UTC (metadata checked directly).
+Web search screen of first six returned title lines or leading fragments
+per query, except 10 and 11 with three and one respectively, 64 positions
+including duplicates. Selected direct responses to the equality question,
+inverse results at minimal product dimension and closely matching cubic
+equality families. Queries as sent:
+- 1. "transversal Singleton bound" equality Reed-Solomon Prakash codes non-Clifford rigidity
+- 2. "2612.00424" "MDS" codes transversal gates equality characterization
+- 3. "transversal" "Singleton" quantum codes Schur powers equality "Prakash" CSS-T distance bounds extremal
+- 4. "product Singleton" codes power MDS inverse theorem square Reed Solomon Schur product minimal distance
+- 5. "transversal" "Reed-Solomon" qudits GRS CSS-T cubic gates optimal codes characterization weights
+- 6. "Schur" "transversal" CSS-T asymptotic distance bounds qudit code equality radical
+- 7. "transversal" "Reed-Solomon" CCZ addressable multiplication friendly trilinear codes algebraic geometry punctured diagonal tensor
+- 8. "transversal" qudit "Singleton bound" non-Clifford gates extremal GRS classification equality CSS codes 2612.00424
+- 9. "Reed-Solomon" "multiplication friendly" reverse multiplication friendly embedding polynomial quotient multiplication codes
+- 10. "transversal Singleton bound" codes "equality" Shiroman Prakash site:arxiv.org
+- 11. "codes with transversal non-Clifford gates" "Prakash" Singleton equality site:arxiv.org 2612
+- 12. "Reed-Solomon codes" "transversal" "logical" punctured multiplication algebra phase gates divisible CSS codes Prakash 2026
+
+Queries 1–3, 7, 10 and 11 targeted responses. None of those screened
+titles identified a resolution. This is a weak negative with many
+duplicates. No citation graph enumeration, no systematic adjacent-field
+survey. MathSciNet not covered (institutional access), Google Scholar not
+covered (automated access barrier), zbMATH not searched. Unpinned web
+results including potentially later-dated results are leads only.
+No selected primary PDF was inaccessible. No verdict on other versions.
+
+* Source register
+Partial reads via the shared cache PDF text extractions. Numbers refer to
+extracted lines. The following hashes pin those preprints.
+- P, Shiroman Prakash, arXiv:2612.00424v1, partial. §§2.1–2.2 notation
+  and distance (220–263), Definition 2.1 and radical (309–333),
+  Proposition 2.2 opening (364–370), §3 Lemmas 3.1–3.3 and Theorem 3.4
+  including proof and equality conclusion (462–578), §4 Propositions
+  4.1–4.2 statements and opening proof passages (581–648), §6 open
+  questions (1108–1117, 1158–1167). SHA-256
+  93c88c7b9e122c36152ac32a61e9b31113aea0d27075ebb45e2809dcd99c8f71
+- M, Diego Mirandola and Gilles Zémor, arXiv:1501.06419v2, partial.
+  §2 evaluation conventions (159–166), §4 Corollary 4.6 and opening
+  Remark 4.7 (626–638), §5 Theorem 5.1, PMDS definition, Proposition
+  5.4 statement and proof opening (647–657, 708–714, 736–743). SHA-256
+  217fc7cb38604fc372ce96acf59101008c2eb7c8558e5e43a246e026fd437566
+- C, Shiroman Prakash, arXiv:2610.08012v2, partial. Distance convention
+  (248–251) and §4.2 Proposition 14 statement (820–834). SHA-256
+  df1f0205ef43ae1b6eedf0a33a7e0f8b5d10ff723948fd71ce23abb2cb2e538e
+- Internal C1373 report, partial, Git c12d6bd0b, example checks and
+  extraction. Used as a proof cross-check and for the d_Z=2 boundary.
+  Its local finite inputs are documented in the linked C1373 audit.

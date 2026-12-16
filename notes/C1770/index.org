@@ -48,3 +48,5 @@ argument, diagonal self-duality after deletion and the application of
 Mirandola–Zémor Corollary 4.6. Check subsequent versions and responses
 to §6. Record a verdict or the first failed implication. Keep d_Z=2 as
 a boundary counterexample and higher degrees outside this task.
+
+[[file:2026-12-16-equality.org][Equality proof, converse and logical factors]] · [[file:2026-12-16-audit.org][Private ledger and audit]].

@@ -1,0 +1,179 @@
+#+title: C1770 — Cubic equality, a missing divisor and the logical tensor
+#+date: 2026-12-16
+
+* Result and boundaries
+Private proof. [[file:2026-12-16-audit.org][Audit and claim ledger]] (zero full-text reads) defines P, M and C.
+We answer P §6 for t=3 and d_Z≥3 under Definition 2.1. In fact every
+equality witness is determined by evaluation points, column multipliers
+and one homogeneous polynomial G without zeros at the evaluation points.
+The zeros of G away from those points control the logical tensor.
+
+Let H⊆F_q^n, S⊆H, w a vector of weights, and
+  T(x,y,z)=Σ w_i x_i y_i z_i,   R={x∈H : T(x,H,H)=0}.
+Assume S⊆R, k=dim H−dim R>0, d=d_Z=min wt(S^⊥ ∖ H^⊥)≥2.
+Here k counts active dimensions. Products of codes denote linear spans.
+We allow zero weights for the inequality. P assumes all weights nonzero.
+This is multilinear in every characteristic. A single-block cubic
+polynomial phase is interpreted via polarization only for p>3, with
+field trace for nonprime q (scale a free test vector and use the
+nondegenerate trace pairing). No assertion about arbitrary local unitaries.
+
+* pj — retain all losses in P's proof
+The projection of H onto any <d positions equals that of S, since
+otherwise a separating functional there extends to a forbidden check.
+Conversely this property implies the distance lower bound. If U⊊V
+are nested, a basis of dim U+1 columns for the generator of U augmented
+by one row in V∖U witnesses a projection difference (P Lemma 3.1).
+
+Discard coordinates with w_i=0 or H_i=0. The tensor factors through the
+projection, and its radical is the inverse image of the projected radical.
+Thus k is unchanged and the projection agreement still holds.
+Split the projected square into its indecomposable coordinate blocks
+as in P Lemma 3.2. On block i write H_i for the projection, h_i for its
+dimension, R_i for its local radical, r_i=dim R_i and k_i=h_i−r_i.
+The local square is the projection of the global square. By the direct
+sum decomposition a word is radical exactly when all its projections
+are locally radical. Thus k≤Σ k_i and S projects into each R_i.
+
+Sum only over the m blocks with k_i>0. Write b for the number of
+coordinates discarded or in inactive blocks. On each active block put
+  e_i = dim H_i² − (2h_i−1),
+  f_i = n_i − dim H_i² − r_i,
+  g_i = r_i − (d−1).
+These are nonnegative by the product dimension inequality for an
+indecomposable square (P Lemma 3.3), injection of w_i R_i into the
+square dual, and projection agreement followed by the augmented-row
+argument above. Here w_i denotes the restricted vector. Exact subtraction gives
+  n+1−2k−3(d−1)
+    = b + (m−1)(3(d−1)−1) + 2(Σ k_i−k) + Σ(e_i+f_i+3g_i).
+This recovers P Theorem 3.4 at t=3 with its original constants even on
+the active support. For instance appending an idle coordinate with H
+arbitrary there and S containing that free coordinate, weight zero,
+costs one and cannot be hidden in equality. Slack one also forces a
+single active block with r_i=d−1. No stability classification is assumed.
+
+* Rigidity
+Equality forces one block, no deletions, and
+  r=dim R=d−1, h=dim H=k+r, n=2h+r−1, dim H²=2h−1, wR=(H²)^⊥.
+In fact dim S≥d−1 by the augmented-row argument, hence S=R.
+
+If rank R_A<r on any set A, then H_A=R_A. Indeed r independent H
+columns there would contradict projection agreement. Choose a column
+basis of H_A of size <r and apply agreement there. These positions
+determine the whole projection.
+
+Fix 0≠a∈R with zero set F and support B. Thus H_F=R_F. Every H word
+supported on F belongs to R, since when testing T against it one can
+match a second argument on F by a radical word. Hence the kernels of
+projection onto B in H and R coincide. The projected dimensions still
+differ by k>0. By the previous paragraph R_B has rank r, so H_B has
+rank h. But H_B is totally isotropic for the nonsingular diagonal
+pairing with coefficients w_i a_i on B. Thus |B|≥2h=n−r+1.
+This proves R MDS and also works at d=2.
+
+Consequently H²=(wR)^⊥ is MDS of distance r+1=n−2h+2. This is precisely
+the product Singleton equality of M §5. If d≥3, M Proposition 5.4 applies
+to (H,H) since h≥2 and the product distance exceeds two. Thus H is
+generalized Reed–Solomon on distinct points of the projective line and
+n≤q+1. This route imports the classification only after proving the
+missing metric hypothesis. Alternatively the disjoint-basis proof in
+[[file:../C1373/2026-12-16-report.org][C1373]] proves H MDS first, and M Corollary 4.6 applies since
+h≤(n−1)/2. At d=2 neither upgrade applies. The two non-MDS examples
+checked in C1373 show the boundary is real.
+
+* Every witness, in both directions (d≥3)
+Write V_j for binary forms homogeneous of degree j. Choose nonzero
+lifts P_i=(X_i,Y_i) of the distinct points and multipliers u_i≠0 so
+H=u ev V_{h−1}. Put λ_i=1/∏_{j≠i} det(P_i,P_j).
+Then Σ λ_i f(P_i)=0 for f∈V_{n−2}. In an affine chart (x,1) this
+is the leading coefficient in Lagrange interpolation. Rescaling lifts
+or changing common coordinates changes the sum only by a common factor.
+A chart avoiding all points exists over a field extension, proving the
+identity also for the full rational line. Products span the required
+degrees by factoring monomials. Thus
+  H²=u² ev V_{2h−2},   (H²)^⊥=(λ/u²) ev V_{r−1}
+by dimension and injectivity of evaluation below degree n.
+
+Let t_i=λ_i/(w_i u_i³). Inclusion R⊆H lifts the vectors
+t ev(X^{r−1−j}Y^j) to unique F_j∈V_{h−1}. Since h<n, YF_j=XF_{j+1}
+as polynomials. Iterating and using coprimality of X,Y forces
+F_j=X^{r−1−j}Y^j G for a single G∈V_k. At each point one monomial
+is nonzero, so G(P_i)=t_i. Hence
+  S=R=u ev(G V_{r−1}),    w_i=λ_i/(u_i³ G(P_i)).
+Conversely choose any such data with r≥2, k≥1, h=r+k, n=2h+r−1
+and G nonvanishing at all P_i. The displayed dual gives exactly R=S.
+Both codes are MDS. Minimum words of S^⊥ lie outside H^⊥ and minimum
+words of H lie outside S by their strictly smaller distances. Therefore
+  d_Z=r+1, d_X=n−h+1=h+r, K=k, d_X+d_Z=n−k+2.
+In particular all logical dimensions are active. For this fixed pair
+the entire space of compatible weights is one line, even allowing
+zeros, since SH²=u³ ev(G V_{n−2}) has dimension n−1.
+
+* ej + tt — what the missing points measure
+Choose an evaluation position as infinity, so g(x)=G(x,1) has degree k.
+Reduction modulo g identifies H/S with A=F_q[x]/(g) by polynomial
+division. The physical sum on products of three degree ≤h−1 polynomials
+factors through this quotient. Indeed a multiple of g of degree ≤3h−3
+homogenizes to G times a form of degree 3h−3−k=n−2, which λ kills.
+Thus the logical tensor is ℓ(abc) for a linear functional ℓ on A.
+The pairing ℓ(ab) is perfect since a vector annihilating all b would
+be radical for the logical tensor.
+
+A decomposition into mutually uncoupled summands is exactly a product
+decomposition of A. Cross terms imply ab=0 across summands by perfect
+pairing. Multiplying by the components of 1 then gives orthogonal
+idempotents acting as identities on their summands. Conversely a product
+has zero cross terms. By the Chinese remainder theorem each distinct
+irreducible factor gives one indecomposable local algebra (in a local
+ring one of e,1−e is a unit for any idempotent e). Thus the number
+of isolated one-dimensional factors obtainable by an invertible common
+linear change is the number of simple rational roots. Full diagonalization
+is equivalent to k distinct rational roots, all off the evaluation set.
+In fact the algebra is recoverable from the tensor, even under independent
+linear changes in the three slots. Its centroid consists of triples of
+endomorphisms (U,V,W) giving the same tensor when applied in their
+respective slots. Perfect pairing gives U(a)b=aV(b) for all a,b, and
+likewise for W. Setting a or b equal to 1 shows that all three maps are
+multiplication by one common element. Conversely these triples work.
+Composition therefore recovers A as an algebra. Independent changes
+conjugate the three maps separately and preserve the algebra. Any direct
+sum decomposition gives projection idempotents in the centroid, so even
+this larger equivalence cannot split a local factor. This counts nonzero
+weighted terms. It says nothing about normalizing cube classes, general
+Clifford circuits or arbitrary gate extraction.
+
+Consequences and stress tests:
+- Existence is exact. For n≤q use a kth power of a missing linear factor.
+  At n=q+1 equality is possible exactly for k≥2, using a homogenized
+  irreducible degree k polynomial (a generator of F_{q^k} over F_q
+  has degree k). Thus k=1 forces n≤q. For diagonalizability the sharp
+  criterion is n+k≤q+1, by choosing k unused distinct points.
+- For q=11, r=3, k=2, h=5, take all 12 rational points and G=X²+Y².
+  Since −1 is nonsquare the code has (K,d_Z,d_X)=(2,4,8) and an
+  indecomposable quadratic field as logical algebra. This exceeds the
+  affine length of both P §4 constructions. All weights can be made one
+  by choosing u_i³=λ_i/G(P_i), since 3 is coprime to 10.
+- P Proposition 4.1 at cubic equality and d≥3 takes all affine points,
+  u=1, G=−Y^k since λ=−1. Its repeated root gives one local algebra.
+  Proposition 4.2 in this regime deletes k affine points D. Now λ_i
+  equals minus the product of x_i−a over a∈D, so G=−∏(X−aY) gives
+  unit weights and the shortened stabilizer. These logical factors
+  split completely. For non-equality in Proposition 4.1 only the
+  original degree argument is needed: products have degree ≤q−2,
+  dual MDS distances give d_Z=a+2. We do not claim the general t case.
+- C Proposition 14 with p=7 in construction B gives length 7, one
+  logical dimension and distance three. For the single-qudit active
+  cubic setting, 2+3(3−1)=7+1. This parameter check alone does not
+  identify the particular cyclic realization.
+
+* Mystery ledger
+- Settled the rank loss on a radical support. The projection kernels
+  agree because a second tensor argument can be replaced locally.
+- Settled the apparent freedom in weights and the exceptional length.
+  A fixed pair has one weight line. A missing divisor need not be
+  rationally split, even when weights are all one.
+- Settled linear splitting, even with independent slot changes. P §6 also asks about Clifford
+  extraction. Mixing X and Z is outside the linear-coordinate proof.
+  No claim of a solution in that model. No mathematical gap remains
+  for the cubic classification under the stated hypotheses. Audit
+  limitations and the scope of any priority claim are recorded separately.
