@@ -1,0 +1,22 @@
+{
+  "title": "When Adaptation Saves Lists in Two-Resource Allocation",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "An observer appends menus of jobs to lists and sees only the optimal total reward after each append. How many lists identify the unknown binary feasibility table for the resources left over? For two resources with smaller capacity s and rewards spaced 1/q apart starting at one, the minimum worst-case number of lists for deterministic adaptive strategies is s/(q(q+1)) up to an additive constant. Fixed designs require order 1+s/q lists. We show how a staircase search can use earlier failures to control the effect of offers that remain available throughout a list.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "combinatorial search",
+    "adaptive queries",
+    "resource allocation",
+    "monotone tables",
+    "discrete optimization"
+  ]
+}

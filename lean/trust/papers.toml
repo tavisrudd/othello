@@ -691,3 +691,9 @@ id = "edit_robust_summaries"
 dir = "papers/edit-robust-summaries"
 main = "main.tex"
 lane = "complete-ports"
+
+[[paper]]
+id = "ordered_allocation_tests"
+dir = "papers/ordered-allocation-tests"
+main = "main.tex"
+lane = "complete-ports"
