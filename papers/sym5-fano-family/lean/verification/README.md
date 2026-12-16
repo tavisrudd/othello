@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem and selector | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | The arithmetic identification of the lattice and the input cocycles, including the initial residual independence. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Specialization, the arithmetic identification of the input cocycles, residual independence and comparison with continuous cohomology. |
 | 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
 
 The third selector points to the same theorem as the first. The
@@ -189,9 +189,38 @@ two scaled coefficients combine the divided representatives.
 cohomology. `Witness.Pointwise` gives the stronger conclusion that the
 combination itself is the image of a continuous integral cocycle.
 
-The comparison reaches the final proof sentence. The construction of
-the arithmetic lattice and the identification of the original cocycles
-with the specified classes remain external.
+## The lattice inside rational cohomology
+
+Let X,Y be the rational classes of b,c, let P be their rational plane and
+let Λ be their ℤ_ℓ-span. Start with an ℤ_ℓ-submodule M in H¹(G,V)
+containing Λ and set N = Λ.submoduleOf M. The index s is the cardinality
+of M/N. Finiteness of this quotient forces M into P, since s times any
+element of M belongs to Λ.
+
+Use `Overlattice.of_independent` for the combined result. It first
+derives joint attainment on the kernel. `Overlattice.of_joint` then
+uses the independence proved by `Saturation.of_joint` to construct a
+basis of N over the ℓ-adic integers. `PlaneClasses.represents` identifies the class of
+B(n) with n in H¹(G,V) for every n in N. This turns the coordinate
+criterion into an assertion about membership in M itself.
+
+`FieldRestriction.res` is the map on H¹ induced by subgroup inclusion.
+At the subgroup fixing L, `FieldRestriction.IntegralAt` means that
+the restricted class lies in the image of ordinary integral H¹.
+`FieldRestriction.res_class` computes restriction on cocycles.
+
+Every finite intermediate field L over which each class in M becomes
+integral has degree divisible by s⁶. There is a single field K of that
+degree for which every class x in P satisfies the equivalence
+
+    x restricts to an integral class over K  ↔  x ∈ M.
+
+For every x in M, `FieldRestriction.ContinuousAt` also provides a continuous
+integral cocycle representing the restriction of x over K. The equalities
+of classes are in ordinary group cohomology.
+
+The comparison reaches the final proof sentence. Identifying the input
+cocycles with the normalized Abel–Jacobi classes remains external.
 
 ## Saturation on the original group
 

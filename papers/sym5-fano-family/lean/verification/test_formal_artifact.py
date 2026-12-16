@@ -22,7 +22,8 @@ class Correspondence(unittest.TestCase):
          self.stabilizer, self.continuous_division, self.realization, self.sharp,
          self.multiplier, self.combination, self.witness, self.exact_lattice,
          self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport,
-         self.global_classes, self.kernel_test, self.saturation) = (
+         self.global_classes, self.kernel_test, self.saturation,
+         self.plane, self.plane_classes, self.field_restriction, self.overlattice) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -148,6 +149,61 @@ class Correspondence(unittest.TestCase):
             with self.subTest(test=before):
                 self.reject(self.saturation, before, after, "terminal_digest changed for thm:cofinite/saturation")
 
+    def test_actual_plane_and_lattice(self):
+        for path, before, after in [
+                (self.plane, "((E i : M) : A) = X i", "((E i : M) : A) = X 0"),
+                (self.plane, "(M : Set A) ⊆", "(M : Set A) ⊇"),
+                (self.plane, "s • (w 1 : A) ∈ M ↔", "s • (w 1 : A) ∈ M →"),
+                (self.plane_classes, "Submodule.span ℤ_[p]", "Submodule.span ℚ_[p]"),
+                (self.plane_classes, "Submodule.span ℚ_[p]", "Submodule.span ℤ_[p]"),
+                (self.plane_classes, "family E b c n", "family E b c 0"),
+                (self.plane_classes, "= ((n : M) : H1 V)", "= 0")]:
+            with self.subTest(term=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_restriction_and_continuity(self):
+        for before, after in [
+                ("groupCohomology.map (A := V) H.subtype", "groupCohomology.map (A := V) (MonoidHom.id G)"),
+                ("res H V x ∈ (onH1", "res H V 0 ∈ (onH1"),
+                ("(restrict H b))", "(restrict H 0))"),
+                ("^ a)⁻¹ • rationalClass", "^ a) • rationalClass"),
+                ("Combination.Integral H j hj b c α β", "Combination.Integral H j hj b c β α"),
+                ("Continuous (fun g : H => (u g : T))", "True"),
+                ("res H V x = H1π", "res H V 0 = H1π")]:
+            with self.subTest(term=before):
+                self.reject(self.field_restriction, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_single_field_and_all_competitors(self):
+        for before, after in [
+                ("(M : Set (H1 V)) ⊆ plane", "(M : Set (H1 V)) ⊇ plane"),
+                ("∃ K : IntermediateField ℚ Ω", "∀ K : IntermediateField ℚ Ω"),
+                ("FiniteDimensional ℚ K ∧", "True ∧"),
+                ("Module.finrank ℚ K = Nat.card", "Module.finrank ℚ K ≤ Nat.card"),
+                ("Nat.card (M ⧸ (lattice j hj b c).submoduleOf M) ^ 6 ∧", "Nat.card M ^ 6 ∧"),
+                ("∀ x : H1 V, x ∈ plane j hj b c →", "∀ x : H1 V, x ∈ M →"),
+                ("IntegralAt K.fixingSubgroup j hj x ↔ x ∈ M", "IntegralAt K.fixingSubgroup j hj x → x ∈ M"),
+                ("x ∈ M → ContinuousAt K.fixingSubgroup", "x ∈ M → IntegralAt K.fixingSubgroup"),
+                ("∀ L : IntermediateField ℚ Ω", "∃ L : IntermediateField ℚ Ω"),
+                ("∀ x : H1 V, x ∈ M → IntegralAt L.fixingSubgroup", "∀ x : H1 V, x ∈ M → ContinuousAt L.fixingSubgroup"),
+                ("^ 6 ∣ Module.finrank ℚ L", "^ 5 ∣ Module.finrank ℚ L"),
+                ("^ 6 ∣ Module.finrank ℚ L", "^ 6 ≤ Module.finrank ℚ L")]:
+            with self.subTest(term=before):
+                self.reject(self.overlattice, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_overlattice_inputs(self):
+        signatures = audit.source_signatures((self.overlattice,))
+        self.assertNotIn("LinearIndependent", signatures["Overlattice.of_joint"])
+        self.assertEqual(signatures["Overlattice.of_independent"].count("LinearIndependent"), 1)
+        head, body = self.overlattice.read_text().split("theorem of_independent")
+        for before, after in [
+                ("(h : lattice j hj b c ≤ M)", "(h : lattice j hj b c = M)"),
+                ("[Finite (M ⧸ (lattice j hj b c).submoduleOf M)]", "[Finite M]"),
+                ("Conclusion j hj b c M", "Conclusion j hj b c (lattice j hj b c)")]:
+            with self.subTest(term=before):
+                self.assertIn(before, body)
+                text = head + "theorem of_independent" + body.replace(before, after, 1)
+                self.check({self.overlattice: text}, error="terminal_digest changed for thm:division-degree")
+
     def test_scope(self):
         for field, value, error in [
                 ("coverage", "complete", "proof fragment"), ("declarations", [], "terminal assignment"),
@@ -168,7 +224,8 @@ class Correspondence(unittest.TestCase):
                      "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample",
                      "Stabilizer", "ContinuousDivision", "Realization", "Sharp",
                      "Multiplier", "Combination", "Witness", "ExactLattice",
-                     "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport"):
+                     "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport",
+                     "Plane", "PlaneClasses", "FieldRestriction", "Overlattice"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"][:2]
