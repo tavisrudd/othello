@@ -1,0 +1,155 @@
+#+title: When equal information forces local simulation
+#+date: 2026-12-16
+
+* Proposed framing for channel-information-profiles
+:PROPERTIES:
+:ID: org:01a2801a-25d4-742d-85e4-a48985e72561
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+The less noisy order describes the closure. On an equality face it has
+a second role. A single numerical equality forces equivalence of the
+statistical experiments that the input law exposes. This explains why
+attaining a boundary point can be harder than approaching it. Below,
+“simulation” means producing the specified law by stochastic processing,
+without communication or shared randomness. No manuscript change.
+
+* One prior suffices under the order
+:PROPERTIES:
+:ID: org:01a2801a-25d4-742d-85e4-a488bec18443
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+Let M≤N be finite channels on a state space S in the less noisy order.
+For one full-support prior π suppose I_π(S;M)=I_π(S;N). Then M and N
+are Blackwell equivalent. This remains true on the support if π has zeros.
+
+Indeed f(r)=I_r(S;N)−I_r(S;M) is concave by the order (it differs from
+the entropy difference by an affine function) and nonnegative. At an
+interior zero it vanishes everywhere, since π is a positive mixture of
+any given prior and a suitable other prior.
+
+Here is a direct reconstruction. For each nonzero column c put w=πc
+and h=c/w. The weights w give a probability law on normalized columns.
+For any tangent row z of sum zero, differentiating twice at π+tz gives
+the same rational function for both channels, up to a common factor,
+\[
+ \sum_c w\,\frac{(zh)^2}{1+tzh}.
+\]
+Choose z separating the distinct h from both lists including the
+constant vector 1. Such a z exists since differences of distinct vectors
+normalized by π cannot be constant, and finitely many proper hyperplanes
+cannot fill the tangent space. The one-state case is immediate. Distinct
+nonzero values zh yield distinct poles. Their residues determine the
+total weight at each h, and the weight at 1 follows by subtraction.
+Thus the normalized column laws coincide. Given an output, read its h,
+then sample a target column with that h proportionally to its weight.
+This simulates every target row. The reverse operation works as well.
+
+* A fixed cut — two linear programs
+:PROPERTIES:
+:ID: org:01a2801a-25d4-742d-85e4-a4879d4bd3b4
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+For a fixed input law Q on words Y,Z write A_L,A_R,B_L,B_R for the
+corresponding tensor channels and Q_CD=C_L^t Q D_R for the observed
+joint table (t denotes transpose). Assume A≤B and fresh independent
+noise. The following are equivalent.
+
+1. I(A(Y);A(Z))=I(B(Y);B(Z)).
+2. There are row stochastic K,L solving the two separate linear systems
+   \[
+     K^t Q_{AB}=Q_{BB},\qquad Q_{BA}L=Q_{BB}.
+   \]
+3. The two observed pairs can simulate each other by independent local
+   maps.
+4. The A pair alone can simulate the B pair by independent local maps.
+
+For 1⇒2 take the state to be B(Z) on its positive support. Its conditional
+laws of Y form a prefix channel. Composing with A_L or B_L preserves
+less noisy order by tensorization and precomposition. The mutual
+informations agree by the sandwich through Q_AB. Apply the one-prior
+lemma. It gives K and a reverse map. Interchange sides for L and its
+reverse. In particular this is equivalence for every decision problem
+about the opposite B observation, with every prior on its support.
+
+For 2⇒4, A≤B implies ker_left B ⊆ ker_left A by normalizing the two
+parts of a nonzero kernel vector and using a fair selector. Hence
+A=B T for a real matrix T, and similarly on each block. Multiplying
+the first system on the right by the right block factor gives
+K^t Q_AA=Q_BA. Therefore K^t Q_AA L=Q_BB. All implemented maps are
+stochastic. The real factor only transfers a linear identity.
+For 4⇒1 data processing reverses the original comparison. Applying
+the reverse maps from 1 to Q_BB gives Q_AA by the same factor argument,
+so 1⇒3. Finally 3⇒4 is immediate.
+
+Thus equality at a given law is linear feasibility for explicit rational
+tables under the order promise. It avoids comparing logarithms and
+replaces the apparent bilinear search for two simulators. No efficiency
+in a succinct description of the word law is claimed.
+
+* Consequences
+:PROPERTIES:
+:ID: org:01a2801a-25d4-742d-85e4-a486158fdfdc
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+- At a tie every functional of the joint law monotone under independent
+  local processing agrees, including maximal correlation and every
+  f-divergence from the product of marginals. The latter follows by
+  ordinary data processing applied to both laws. Equality of one such
+  other functional alone is not asserted to force an information tie.
+- The same K works against any opposite channel whose columns lie in
+  the span of the opposite B block, in particular every channel below
+  that block in less noisy order. With full row rank B this includes the
+  raw opposite input. This is a statement about separate experiments.
+- For [[file:../C1761/report.org][C1761]], replace “admissible segment” by the existence of a single
+  stochastic matrix K satisfying pAK=pB and qAK=qB. Necessity follows
+  from the one-prior lemma for the selecting bit. Sufficiency follows
+  from the order and simulation at every prior on that bit. Consequently
+  the two witnesses for prescribed interior ties need only quadratic
+  constraints (separate K allowed). No entropy or polynomial identity
+  in a mixing parameter is needed. P asks whether an informative binary
+  experiment survives the comparison unchanged. L asks whether one
+  that survives it has lost information relative to the input.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a2801a-25d4-742d-85e4-a485e75d1c00
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+- Why does one entropy equality reveal every decision problem? The
+  nonnegative concave gap has an interior minimum. Its vanishing for
+  all priors identifies the whole distribution of likelihood vectors.
+  Sol independently checked the hybrid and posterior argument and
+  suggested simultaneous opposite experiments. The column argument
+  extends this to all experiments in the stated span.
+- Can the simulators always preserve the raw opposite state? No. Take
+  independent fair U,V and Y=(U,V,0), Z=(U,0,V). Let A keep only the
+  first coordinate and B the first two. J=2 and the tied fraction is
+  1/2. From A(Y)=U no local map can reproduce the second coordinate
+  of B(Y) jointly with raw Z, whose last coordinate is V.
+- Can all profile faces now be classified? The LPs assume a fixed law.
+  Existence of a single law for multiple prescribed ties and additional
+  coordinates is still separate. The one-bit test concerns one tied
+  interval. Neither a uniform stability estimate for approximate ties
+  nor a priority result follows. Before a manuscript revision, check
+  the equality literature and retain the order and support assumptions.
+
+* Attribution for a future revision
+:PROPERTIES:
+:ID: org:01a2801a-5dcd-71f1-a6ad-81744135d32b
+:ADDED: [2026-12-16 Wed 11:25]
+:END:
+
+Use van Dijk via [[https://arxiv.org/abs/1609.06877][Makur and Polyanskiy]], Proposition 2, partial,
+arXiv:1609.06877 SHA-256 656369b245fe22b43efcf6e7db23676ab36aaffa11dc4b0afc9d92c431147b04,
+for the less noisy concavity criterion. For equivalence by equality of
+posterior measures see [[https://doi.org/10.3390/e20050343][Nasser]], Proposition 2, partial publisher HTML
+checked by Terra. The normalized column h above corresponds to the
+posterior with entries π_i h_i. At a uniform prior this is the usual
+Blackwell measure convention. See also [[https://pmc.ncbi.nlm.nih.gov/articles/PMC7512849/][Nasser on channel parameters]],
+section on equivalence between channels, partial. Keep the reconstruction
+from mutual information explicit. No novelty assessment of this step.
