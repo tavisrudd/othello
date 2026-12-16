@@ -1,0 +1,206 @@
+#+title: C1745 · Finite realization on faces with prescribed zeros and ones
+#+date: 2026-12-16
+
+* Endpoint constraints
+:PROPERTIES:
+:ID: org:01a27feb-2ab8-71c0-8f39-af6a058117f5
+:ADDED: [2026-12-16 Wed 10:34]
+:END:
+
+Use the finite channels, normalized cut profile x, pins 0 and 1,
+less-noisy order and order polytope P of [[file:../C1743/report.org][C1743]]. Row vectors
+are laws. Two letters overlap at A if their A rows share a positive
+coordinate. This includes identical letters. Write D(A,B) if two
+probability laws on words of the same positive finite length have
+disjoint A-output supports and identical B-output laws. Channel noise
+is independent as in C1743. No constraint links input positions.
+
+Theorem. Fix x in P. The following conditions are necessary for finite
+realization. They suffice if no distinct comparable classes have equal
+values strictly between zero and one.
+
+1. For x_A=1 and x_B=0 require D(A,B).
+2. For x_A=1 and x_B<1 require two letters disjoint at A that overlap at B.
+3. For x_A>0 and x_B=0 require a signed row c with cB=0 and cA nonzero.
+
+In fact, for any fixed feasible pins specifying all zeros and ones,
+the relative interior of the resulting face occurs in full or is
+missed in full. Smaller faces can lose a failed test if a new
+one or zero is prescribed.
+
+Proof of necessity. C1743's vertex extraction uses just the one and
+zero in question, so gives the first condition without any assumption
+on the other values. For the second suppose every B overlap implies
+an A overlap, hence also on words. At x_A=1, data processing gives
+I(Y;Z | A(Y))=0 and I(Y;Z | A(Z))=0. On the support, the conditional
+law of Z given Y is constant on A-overlapping pairs of Y words and
+therefore can be read from B(Y). Likewise the reverse conditional law
+can be read from B(Z). Thus I(B(Y);Z)=J and I(B(Y);Z | B(Z))=0
+by conditioning the reverse law through the independent B noise.
+This forces x_B=1. For the third, failure implies A=BT for a real
+matrix T by linear algebra. Applying its tensor powers to the
+independent B-output law preserves factorization, forcing x_A=0.
+
+Proof of sufficiency. Use C1743's upper sets for the positive-length
+level intervals, always containing the prescribed ones and omitting
+the zeros. For each authorized A and unauthorized B build a binary
+encoder as follows. A must recover the bit exactly when pinned at one,
+otherwise with uniformly vanishing error. B must see identical laws
+when pinned at zero, otherwise laws with vanishing total variation.
+
+- Both pinned. Use D(A,B).
+- Only A pinned. Split the bit uniformly into k bits of that parity.
+  Send each by the letter pair of test 2. If the two B rows are p,q,
+  the output difference is 2^(1−k) (p−q)^{⊗k}. Hence total variation
+  is TV(p,q)^k, tending to zero. A reads every bit.
+- Only B pinned. Normalize the positive and negative parts of c from
+  test 3. They have equal positive mass because B is stochastic.
+  Repeat the chosen law independently k times. The A laws differ
+  on one event whose empirical frequency distinguishes the bit with
+  vanishing error by the law of large numbers. B sees identical laws.
+- Neither pinned. Use the pair construction of C1743 since A is
+  not below B.
+
+Use all pairs, with a fresh uniform parity splitting of the same
+secret in each authorized row and independent encoder randomness.
+Each authorized channel uses its own row. At a given unauthorized B,
+replace its slot in each row by a fixed one of the two conditional
+output laws. This costs at most the sum of the corresponding TV
+errors for either secret value, and leaves a law independent of the
+secret because the remaining shares in each row are uniform.
+Thus exact requirements survive, with the other errors uniformly
+small. Two independently randomized copies given the secret yield
+raw cross information exactly H(secret) because the identity is
+pinned at one. Every pinned one attains this too and every pinned
+zero gives independence.
+
+Now use independent blocks with secret entropies the level weights,
+including zero weights, as in C1743. Fix the finite list of upper sets
+compatible with the pins. The sum of the entropies is one. The
+resulting profile depends continuously on the point of the pinned
+face via the inverse binary entropy. C1743's error estimates apply
+uniformly, so the map stays in that face and approaches its identity
+uniformly. A closed relative ball about the target fits there because
+all unpinned comparisons are strict. For sufficiently small error
+the map u ↦ x+u−profile(u) preserves the ball. Brouwer gives the
+required law, also trivially in dimension zero.
+
+* Finite decision for D with deterministic A and arbitrary B
+:PROPERTIES:
+:ID: org:01a27feb-2ab8-71c0-8f39-af69c0440d83
+:ADDED: [2026-12-16 Wed 10:34]
+:END:
+
+The same proof works if overlap at A is an equivalence relation.
+Color each letter by its class. Disjointness of output supports of two
+words means precisely that their color words differ.
+
+Start with the entire input alphabet. On the remaining alphabet seek
+a real column h for which Bh is nonnegative and nonzero and supported
+on one color. If found, remove all letters where Bh is positive and
+repeat. Then D holds iff a nonempty alphabet remains when no such h
+exists. These are finite linear tests, with sum of entries fixed at
+one to remove scaling. Exact rational tables allow an effective word
+bound as well.
+
+Necessity of deletion. Use a witness of minimum length. If either law
+uses a removed letter at some position, contract equality of B laws
+against h at that position. This weights input words by the corresponding
+entry of Bh, with equal positive total mass on both sides. Delete that
+position and normalize. The surviving words had a common color there,
+so opposite color words remain distinct after deletion. This shortens
+the witness, impossible (at length zero disjointness is impossible).
+Thus each deletion preserves existence.
+
+Suppose q colors remain. Necessarily q≥2 by the constant functional.
+We first reduce to a bit by coloring the q-ary words of length 2m red
+and blue so that from either color alone the following rule fills
+the whole array in at most two rounds. Fill a point if all other
+points on some axis line through it are filled.
+
+Take m large enough that
+\[
+ 2 q^{2m} [(q-1)(1-2^{1-q})^m]^m < 1 .
+\]
+Color independently and fairly. For one target and desired color,
+consider each of the last m axes. Each of its q−1 neighbors is
+fillable in round one from the first m axes except with probability
+at most (1−2^{1−q})^m, since the lines with their center removed are
+disjoint. By a union bound that last axis fails to supply all neighbors
+with probability at most (q−1) times this bound. Different last axes
+use disjoint sets of last-m coordinate tuples for the neighbors and
+their first-round tests. Thus the m failures are independent.
+Union over targets and colors gives the displayed bound. This also
+provides a finite exhaustive construction. For q=2 one can simply
+keep the original bit.
+
+Put C=B^{⊗2m} on remaining words (or B for the original bit).
+Every nonnegative Ch vanishing on one bit class vanishes everywhere.
+Indeed if all other colors on one axis line of color words are known
+zero, fix letters realizing the other coordinates. Varying the free
+letter yields a nonnegative B functional supported on one color,
+hence zero. This works for every choice of the fixed letters, so the
+filling rule propagates vanishing.
+
+Let V_i be the span of C rows in bit class i. Project the class-i
+rows to the quotient by V_{1−i}. Their convex hull has zero in
+its relative interior, since otherwise separation supplies a
+functional nonnegative on class i, positive somewhere and zero on
+the opposite class. (If zero lies outside the hull use strict
+separation.) Hence there is a convex mixture p_i using every row
+of class i with positive weight and belonging to both spans.
+Indeed for each projected row one can balance a small positive
+multiple by a point of the hull, then average the mixtures.
+
+If p_0=p_1 we are done. Otherwise for each i we can also realize
+(1−δ)p_i+δp_{1−i} within its own class for some common δ in (0,1/2).
+Express the opposite point in that class's span. Coefficients sum
+to one by stochasticity and small δ keeps the perturbed weights
+positive. We can thus simulate exactly the C1743 controllable binary
+flip example, followed by the channel with rows p_0,p_1. A reads the
+class bit exactly. Taking l=ceil(1/δ)−2 and thinning the flips to
+1/(l+2), the two middle layers of C1743 give a witness of length
+at most 2m(2l+1) in original letters (replace 2m by one if applicable).
+For rational data all mixtures and perturbations can be chosen
+rationally by linear feasibility and elementary arithmetic.
+
+Consequently the endpoint theorem is decidable whenever all pinned
+ones have equivalence-relation overlap. Even with arbitrary noisy
+ones, if the only zero is the constant class, tests 1 and 2 for that
+zero just ask for disjoint A rows.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27feb-2ab8-71c0-8f39-af681c81c651
+:ADDED: [2026-12-16 Wed 10:34]
+:END:
+
+- Settled. Exact constraints at opposite ends propagate differently.
+  Overlap controls preservation of all information, and real linear
+  span controls independence. Parity and repetition make each
+  one-sided condition sufficient for its corresponding pair task.
+  Using all pairs avoids losing pinned requirements at nonextremal
+  channels.
+- Settled. The two-round coloring eliminates dependence of the
+  preliminary block size on B. Numerical conditioning enters later,
+  through δ. C1743 already shows why a uniform final bound fails.
+- Stress test. For general noisy A the deletion proof still permits
+  deleting positive support contained in a clique of the overlap
+  graph. Its converse fails. Suppose the only unordered disjoint
+  pair is i,j. Then D holds exactly when B_i=B_j. If different,
+  choose a real column h with B_i h=0 and B_j h=1 by independence
+  of the distinct stochastic rows. Map each B row b to the signed
+  bit row (1−bh,bh), linearly on measures using total mass for the
+  first constant. Its tensor powers preserve equality. Every pair
+  across opposite input supports differs by i,j somewhere, so the
+  transformed measures have disjoint supports even allowing signs.
+  Both have mass one, impossible. For a concrete failure take A rows
+  deterministic 0 and 1 at i,j and fair elsewhere. Let B probabilities
+  of 1 at i,j and two additional letters be 1/3,2/3,0,1 respectively.
+  Every nonzero nonnegative B functional on these letters is positive
+  at both interior rows. Thus no clique deletion starts.
+- Open. The general noisy D decision still needs an argument beyond
+  clique deletion and signed transformations. Interior ties between
+  distinct comparable channels have the [[file:ties.org][single-pair test]]. Prescribed
+  tied values and simultaneous ties require further analysis.
+  No claim of a shortest-length algorithm in the undecided cases.

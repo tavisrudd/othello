@@ -1,0 +1,204 @@
+#+title: C1746 · When skewness and kurtosis give the angular decision
+#+date: 2026-12-16
+
+* Experiments and results
+:PROPERTIES:
+:ID: org:01a27fea-b8d2-766f-b126-e13bae51ba21
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+
+Use the fresh random Gaussian design of [[file:../C1741/report.org][C1741]], conditioning on the proposal,
+n≥3, 0<k<n, integer h≥1, strength a>0. Write U for the centered unit
+direction, σ for uniform measure there, P_j for ∑U_i^j and f for its
+alternative density. The results also hold conditional on the centered
+length L at any fixed positive value. In both versions discard R and q.
+The private comparison in [[file:../C1742/audit.org][C1742]] already identifies the scalar
+kernel. The question here concerns the uniform subset mixture.
+
+1. Equal-prior reflection decision, f(U) versus f(−U). Balanced k or
+   h=2 gives a tie everywhere. Otherwise the following list is exact
+   for Bayes optimality using P₃ alone at every strength.
+   - n=3,4 at all h.
+   - n≥5 at h=4, and also at h=6 precisely when
+     12k(n−k)=n(n+5).
+   In these cases choose f for negative (n−2k)P₃ if h>2, reversing
+   at h=1. Outside the list P₃ loses strictly at every sufficiently
+   small strength and except possibly at isolated positive strengths.
+   For h=6 the failure outside the list holds at every strength.
+   The reflection can be realized marginally by matched complementary
+   counts under the positivity condition in C1741. Conditional on L
+   the same matching works since the kernel's argument still matches.
+   Priors here are on the two orientations, independently of the
+   uniform within-orientation choice of the flip set.
+
+2. Balanced k versus uniform. At h=1,3 the laws coincide. At h=5
+   lower P₄ is optimal at every size. At every other h and each
+   positive strength P₄ loses information. Some prior odds give a
+   strict Bayes risk gap even allowing arbitrary functions of P₄.
+   Equivalently it cannot support most powerful tests at every size.
+   For unbalanced k the same negative conclusion follows immediately
+   from reflection asymmetry whenever established in part 1, since
+   P₄ is even. The balanced classification is the claim here.
+
+These decisions have distinct hypotheses. In particular part 1 does
+not imply likelihood ratio sufficiency for arbitrary prior odds.
+
+* Kernel and derivative signs
+:PROPERTIES:
+:ID: org:01a27fea-b8d2-766f-b126-e13aed3d3e20
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+
+Set B=1+4a²k²/n, t=∑_{i∈S} U_i, λ=4a²/B, p=n−1. Up to a common
+positive factor independent of U, C1741 gives the subset average of
+E exp(−√λ RLt−λL²t²/2), using independent null χ_h and χ_p radii
+(or holding L fixed). Its even part is H(t), its odd part is a
+strictly negative constant times F(t), where
+\[
+ H(t)={}_2F_1((1-h)/2,p/2;1/2;-λt²),\qquad
+ F(t)=t\,{}_2F_1(1-h/2,(p+1)/2;3/2;-λt²).
+\]
+For fixed L replace each Gauss series by the Kummer series
+{}_1F_1 with its second upper parameter removed and argument −λL²t²/2.
+Indeed expanding the linear exponential first and integrating R
+gives the Kummer series with first upper parameters h/2,(h+1)/2
+and positive argument, multiplied by exp(−λL²t²/2), with an extra
+−√λ L E R t for the odd term. Kummer transformation gives the formulas.
+Integration of L multiplies degree j in L²/2 by (p/2)_j or, after
+extracting E L, ((p+1)/2)_j. These expansions apply locally at zero
+and continue along the positive strength axis by analyticity.
+For the integral this follows from positive definiteness of
+(R+√λ Lt)²+L² for real √λ and locally uniform Gaussian domination.
+
+Below let J(A,C;x) denote either hypergeometric function in this
+display at argument −x, keeping track of the positive second upper
+parameter b in the Gauss case. Differentiation increments A,C
+and b if present, with multiplier −A/C times b if present.
+For C≥A and C>0 the function is positive on x≥0. Pfaff transformation
+gives (1+x)^{−b} times the series with upper parameters C−A,b at
+x/(1+x). Kummer transformation gives exp(−x) times the series with
+upper parameter C−A at x. Both series have nonnegative coefficients.
+Write c=λ or λL²/2 as appropriate.
+
+* Skewness
+:PROPERTIES:
+:ID: org:01a27fea-b8d2-766f-b126-e1393442fb85
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+
+For n=3,4 it suffices by complement symmetry to treat k=1.
+F'(t)=J(1−h/2,1/2;ct²) by termwise cancellation. Hence F is
+strictly convex on positive inputs for h>2 and strictly concave for
+h=1, by the derivative rule and positivity. At h=2 it is linear.
+The positive and absolute negative entries each sum to the same
+number. If one side is a singleton it dominates the other by convexity
+and F(0)=0. For two against two the larger maximum gives the larger
+convex sum, by differentiating F(x)+F(s−x) for s/2≤x≤s. Cubes have
+the same strict convex ordering. This proves the rule including ties.
+
+For n≥5 take k<n/2 by complementation. Write M_j=E_S t^j.
+C1741 gives M₁=0, M₃=c₃P₃ with c₃>0. Put
+\[
+ α=\frac{\binom{n-5}{k-1}-\binom{n-5}{k-4}}{\binom nk},\quad
+ β=\frac{\binom{n-5}{k-2}-\binom{n-5}{k-3}}{\binom nk}
+\]
+with zero out of range. Then
+\[
+ M₅=(α−11β)P₅+10βP₃.
+\]
+Indeed symmetric homogeneous degree five on the centered space is
+spanned by P₅ and P₂P₃. Restrict to five coordinates, where these
+remain independent by Newton identities. Odd sums there reduce to
+α times the singleton sum and β times the pair sum by complementation
+inside those coordinates. Expanding the pair sum gives −11P₅+10P₂P₃.
+Writing K=k(n−k), the common factor K(n−2k)/(n)_5 with falling
+factorial removed from α,β leaves n²−K−6n+11 and K−n+1 respectively.
+Thus β≥0 and α−11β vanishes exactly as stated. For h=4,6 every
+nonzero coefficient of F through its terminating degree h−1 is
+positive. This proves the positive cases.
+
+For necessity take five entries given by the roots of
+z(z²−u²)(z²−v²)−δ with distinct positive u,v, u²+v²=1/2 and
+sufficiently small nonzero δ. They remain distinct and real.
+Pad by zeros. Newton identities give P₁=P₃=0, P₂=1, P₅=5δ and
+P₇=7P₅/10. This is a regular point of P₃ on the sphere since the
+entries satisfy no common monic quadratic. If α=11β then β>0 and
+\[
+ M₇=(α−59β)P₇+21βP₅=−(63/5)βP₅
+\]
+by the same pair expansion on these five sites (the P₃P₄ term vanishes). Hence the first
+surviving term in E_S F is degree five or seven in t, with nonzero
+coefficient for every remaining h by the displayed series. The
+value is nonzero for small c and, by analyticity, outside a discrete
+set of c. For h=6 with α≠11β the fifth term stands alone here.
+At the reflected point the decision is opposite. By regularity,
+both neighborhoods project with positive density onto an interval
+around zero. Every P₃-only decision therefore loses strictly, even
+after optimizing on that statistic (integrate the smaller of the two
+positive weighted densities on a compact subinterval).
+
+* Kurtosis
+:PROPERTIES:
+:ID: org:01a27fea-b8d2-766f-b126-e138ad84ceb0
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+
+The tie and h=5 cases follow from C1741. Suppose first n≥6.
+Use two triples A=(r,r,−2r), B'=(s,s,−2s) with 6(r²+s²)=1,
+s small and positive, and zeros elsewhere. Reflect B' alone.
+P₄ stays fixed. In the difference of subset averages of H only
+subsets hitting each triple in one or two sites contribute. Their
+difference equals
+\[
+ 2\frac{\binom{n-6}{k-2}-\binom{n-6}{k-3}}{\binom nk}
+ \sum_{i,j}(H(A_i+B'_j)-H(A_i-B'_j)).
+\]
+Indeed taking two sites reverses the omitted singleton, and balance
+equates the weights for two singles and two doubles. The prefactor
+is nonzero since the second binomial is central. The sum equals
+−2s³(2H'''(r)−H'''(2r))+O(s⁵). Differentiating twice cancels
+a lower parameter shift, giving H'' proportional to
+J((3−h)/2,1/2;ct²) with b increased by one when present.
+Thus H'''(t)/t is a nonzero multiple of J((5−h)/2,3/2;ct²)
+with b increased by two. Its derivative in t² has constant strict
+sign by positivity since h≥2 and h≠3,5. The cubic coefficient stays
+nonzero as s tends to zero. Both points are regular for P₄ since
+they have at least four distinct entries, precluding a common cubic.
+
+At n=4 the coordinates x=(U₁+U₂,U₁+U₃,U₁+U₄) give an isometry
+of the centered space onto three-space. Set y_i=x_i². Then ∑y_i=1,
+P₄=(3−2∑y_i²)/4 by expansion and the density is proportional to
+∑H(√y_i). On distinct positive y_i, vary their product while fixing
+their first two elementary functions, using the roots of the resulting
+cubic. The derivative of this sum in the product is
+∑g'(y_i)/∏_{j≠i}(y_i−y_j) with g(y)=H(√y). This is a second divided
+difference, nonzero since g''' has strict constant sign by the kernel
+rule for h outside 1,3,5. These are regular P₄ points as the y_i
+are distinct in the open simplex.
+
+In either construction pick a likelihood threshold strictly between
+the two values. The regular-neighborhood argument for skewness applies
+again, now with prior odds giving that threshold. A size-preserving
+P₄ test matching the threshold test's power would also match its
+Bayes risk, which is impossible.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27fea-b8d2-766f-b126-e13732562d2c
+:ADDED: [2026-12-16 Wed 10:33]
+:END:
+
+- Settled. The sixth-row exception recurs infinitely often. Put
+  m=n−2k. The equation becomes (4n−5)²−24m²=25. From (n,m)=(27,21)
+  multiply 4n−5+m√24 by 5+√24. This sends (n,m) to
+  (5n−5+6m,4n−5+5m), preserving parity agreement, positivity and
+  m<n. Every iterate gives an admissible example.
+- Settled. A fifth-order cancellation cannot extend the universal
+  rule to higher rows. The same five sites expose the seventh term.
+  The kurtosis obstruction holds pointwise in strength, including
+  nonterminating kernels. Both proofs survive conditioning on L.
+- Open. For n≥5 and h outside 2,4,6, isolated positive strengths
+  could annul the skewness witness. A pointwise classification needs
+  simultaneous vanishing on the entire regular zero set and the
+  correct sign away from it. The universal classification needs neither.
+  No priority assessment or end-to-end validation claim is made.
