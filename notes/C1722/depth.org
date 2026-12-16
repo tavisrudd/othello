@@ -1,0 +1,404 @@
+#+title: C1722 | The odd level with even hyperspecial symmetry at t
+#+date: 2026-12-15
+
+* Sharp depth and the local pairing test
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d966dea7049
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+At either split type place use \(O=\mathbf Z_t\), uniformizer t,
+\(K_r=\mathrm{GL}_r(O)\), \(K_r(d)=1+t^d M_r(O)\) for \(d\ge1\),
+and \(H=\mathrm{GL}_6(\mathbf Q_t)\) in the first block.
+Write \(K_{1,r}(m)\) for the stabilizer of the last row covector
+modulo \(t^m\) in \(K_r\), with \(K_{1,r}(0)=K_r\). Put
+\[
+                J_d=K_6 K_7(d),\qquad h_d=\operatorname{diag}(t^d I_6,1).
+\]
+Use the characteristic-zero representations of [[file:../C1712/type.org][the type calculation]]
+for =sym5-fano-selmer=. Then
+\[
+ \pi_7^{J_1}=\pi_7^{J_2}=0,\qquad \dim\pi_7^{J_3}=1,
+ \qquad \pi_7^{J_d}=\pi_7(h_d)\pi_7^{K_{1,7}(2d)}.
+\]
+In particular the minimum odd principal congruence depth compatible
+with a vector fixed by the even maximal compact is three.
+
+Indeed conjugating \(K_{1,7}(2d)\) by \(h_d\) gives upper-left
+block in \(K_6\), both off-diagonal blocks divisible by \(t^d\)
+and last entry in \(1+t^{2d}O\). Adjoin central \(1+t^dO\)
+to get precisely \(J_d\). The central character is trivial on
+these units by depth zero. This proves the last equality for all
+\(d\ge1\). For a diagonal H-invariant pairing \(\mathcal P\),
+an even spherical vector a and an odd newvector b, one therefore
+has the explicit test
+\[
+ \mathcal P(a,\pi_7(h_3)b)
+                  =\omega_6(t^3)^{-1}\mathcal P(a,b).
+\]
+This is an equivalence of nonzero tests. The newvector integral
+itself is a separate input. The proof below derives the sharp
+depth without assuming the newform conductor formula.
+
+* Local induction and its two parabolic orbits
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d95c0b2d654
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+The split open-rank argument of =C1712/type.org= gives the odd
+representation, up to duality, as a quotient of normalized
+induction from the hyperplane stabilizer P of a depth-zero
+supercuspidal \(\tau\) in rank six and an unramified character
+in rank one. Either dual choice works below. Both data are
+unitary here. In the frame calculation the right and left
+moduli \(7/2,-7/2\) cancel on contraction, leaving the unitary
+splitting characters. The source is unitary as a cuspidal
+automorphic representation. The line has trivial modulus and
+unitary character. The induced representation is irreducible
+in this case, as follows.
+
+Write \(\rho\) for the inducing data including the normalizing
+factor on P and I for the induction. Evaluation at the identity
+embeds the endomorphisms of I into \(\operatorname{Hom}_P(I,\rho)\).
+Upon restriction to P the quotient by sections supported on the
+open orbit is the single closed fibre \(\rho\). Indeed P acts
+transitively on all other hyperplanes, by their intersection
+with the first six-space and the remaining affine coordinate.
+The open sections are compact induction to P from
+\(Q=P\cap w^{-1}Pw\), for w interchanging coordinates six and
+seven. The inducing fibre is \(\rho^w\). For the abelian radical
+N of P, \(Q\cap N\) consists of entries \((i,7)\), \(1\le i\le5\).
+It acts trivially on the target \(\rho\), whereas on \(\rho^w\)
+it acts by the full (5,1) radical of the supercuspidal. The
+latter coinvariants vanish.
+
+To see explicitly why this kills the open term, generate open
+sections by averaging compactly supported locally constant
+\(\rho^w\)-valued functions f on P via
+\[
+       f\longmapsto \int_Q \rho^w(u)^{-1} f(u\,\cdot\,)\,d_ru
+\]
+with right Haar measure. This is onto by taking a finite
+partition into compact-open right cosets modulo Q and normalizing
+by the volumes of their compact stabilizers in Q. Any map to
+\(\rho\) after this averaging kills right N-differences and
+therefore left N-differences too. For the latter assertion
+average on the right over a compact subgroup of N containing
+\(g^{-1}ng\) for all g in the support of f and fixed \(n\in N\).
+This makes f and \(f(n\,\cdot\,)\) identical after averaging,
+by normality and commutativity of N. For \(n\in Q\cap N\)
+a left shift inside the integral amounts to applying
+\(\rho^w(n)\) to the input values, by change of variables
+(the modular character is trivial on the unipotent subgroup).
+This proves the claim by the vanishing coinvariants.
+
+Schur's lemma now gives scalar endomorphisms. Normalized
+induction of the unitary data has its invariant Hilbert norm.
+Its compact-open invariants are finite dimensional by the compact
+picture and admissibility of the inducing data. Any invariant
+smooth subspace therefore contains the smooth vectors in its
+closure, by compact averaging into those finite-dimensional
+spaces. Orthogonal projection onto a proper nonzero closure
+would give a nonscalar smooth endomorphism. This proves
+irreducibility.
+
+* The compact-induction computation in rank six
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d94d1f4b7eb
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+We prove directly
+\[
+    \tau^{K_{1,6}(m)}=0\quad(0\le m<6),\qquad
+                    \dim\tau^{K_{1,6}(6)}=1.                      \tag{1}
+\]
+The argument works in rank \(r=6\) with either finite cuspidal
+type D or its dual. By the construction of =sym5-fano-selmer=,
+=06b-period.tex:757–783=, \(\tau\) is compact induction from
+centre times \(K_r\) of the inflation of D with its central
+extension. By restriction to double cosets a representative g
+contributes exactly the fixed space in D of the reduction of
+\[
+                    K_r\cap g K_{1,r}(m)g^{-1}.
+\]
+The centre introduces no extra condition in this intersection,
+by determinant valuation.
+
+** A flag constraint from the finite cuspidal type
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d93f8fac685
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+For any hyperplane L in \(V=\mathbf F_t^r\), let the mirabolic
+fix a covector with kernel L. The restriction of D to it is
+induction from a nondegenerate character of a maximal upper
+unitriangular group in a basis adapted to L. Here is a short
+justification including multiplicity. Decompose by characters
+of the last column radical. The trivial character is excluded
+by cuspidality. The other characters are transitive under
+\(\mathrm{GL}_{r-1}\), so the representation is induced from
+the fibre at a character on entry \((r-1,r)\) and the smaller
+mirabolic stabilizing it. Repeat down the columns. At step j
+a trivial projection on the new column would give invariance
+under all entries in the rectangle of rows \(1,\ldots,j-1\)
+and columns \(j,\ldots,r\), using the preceding characters on
+the later columns. This is impossible by cuspidality. Thus
+one obtains copies of the claimed induction, with multiplicity
+the dimension of the nondegenerate character space in D.
+
+For completeness this multiplicity is one. With U the full
+upper unitriangular group normalize the character to the same
+nontrivial additive character on all simple entries. The
+convolution algebra for this character is commutative by
+reflection in the antidiagonal, an anti-involution preserving
+U and the character. Indeed by Bruhat decomposition consider
+a monomial representative of a supporting U-double coset,
+sending \(e_i\) to \(c_i e_{w(i)}\). If \(w(i)<w(i+1)\),
+conjugation of the simple entry \((i,i+1)\) forces
+\(w(i+1)=w(i)+1\) and \(c_i=c_{i+1}\) by compatibility of
+the two characters. Thus consecutive increasing runs map to
+intervals in reversed block order, each with constant scalar.
+Each such monomial is fixed by the reflection. Every bi-character
+function is consequently fixed, proving commutativity and
+multiplicity one by semisimplicity.
+
+Suppose \(0=V_0\subset V_1\subset\cdots\subset V_b=V\)
+is a flag and \(W_i\subseteq V_i\) are nested with
+\(\dim V_i-\dim W_i\le1\). For
+\[
+             S=\{h\in\mathrm{GL}(V):(h-1)V_i\subset W_i
+                                      \text{ for all }i\},
+\]
+nonzero \(D^S\) requires *every block of the flag to have
+size one*. Indeed \(W_b=V\) would allow the entire last
+column radical in a basis adapted to the flag. Otherwise S
+lies in the mirabolic with kernel \(W_b\). The induced
+description and the double-coset formula give a complete
+flag F with \(F_{r-1}=W_b\) and a nondegenerate character
+trivial on \(S\cap U_F\).
+
+Here are the linear details. Put
+\(\mathcal J=\{X:X V_i\subset W_i\}\) and let \(\mathfrak u_F\)
+denote the strictly upper triangular matrices in that basis.
+The linear functional defining the character on simple entries
+vanishes on \(\mathcal J\cap\mathfrak u_F\), since the latter
+is a vector space and \(S\cap U_F=1+(\mathcal J\cap\mathfrak u_F)\).
+Extend it to vanish on \(\mathcal J\) and represent the extension
+as \(\operatorname{tr}(ZX)\). Then \(Z W_i\subset V_{i-1}\)
+by testing rank-one matrices with image in \(W_i\) killing
+\(V_{i-1}\). In the F basis Z has nonzero entries on its
+first subdiagonal and zeros below that. It is injective on
+\(F_{r-1}\), as seen in the last \(r-1\) rows of its first
+\(r-1\) columns. Thus
+\[
+             \dim V_i-1\le\dim W_i\le\dim V_{i-1},
+\]
+as claimed.
+
+** The lattice and the covector
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d9205481239
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+By elementary divisors choose \(g=D_a k\) modulo the inducing
+group on the left, with \(k\in K_r\),
+\(D_a=\operatorname{diag}(t^{a_j})\), \(0=a_1\le\cdots\le a_r\).
+Write \(u=e_r^* k^{-1}\), a primitive row. Group the equal
+exponents into consecutive blocks and let \(V_i\) be the
+coordinate flag ending at block i. For exponent a in this
+block let \(W_i\) consist of reductions of all columns v with
+\[
+           v\in O^r,\qquad t^a D_a^{-1}v\in O^r,\qquad
+                      t^a uD_a^{-1}v\in t^m O .                  \tag{2}
+\]
+These are nested. The first two conditions define a lattice
+reducing onto \(V_i\). The last condition has cyclic quotient
+on that lattice and hence costs at most one dimension after
+reduction. The intersection subgroup above reduces to *exactly*
+S for these spaces: apply (2) to column j of \(h-1\) with
+\(a=a_j\). The columns lift independently. Invertibility modulo
+t gives integral invertibility of h and of its integral
+conjugate by \(D_a\), by equality of determinants.
+
+The flag argument makes all \(a_j\) distinct. Further, for
+each \(j\ge2\), \(W_j\) cannot contain \(V_{j-1}\), since S
+would then contain the full rectangular radical across that
+cut. Put
+\[
+        r_j=\min_{i\le j}\big(v_t(u_i)+a_j-a_i\big)
+             \qquad (v_t(0)=+\infty).
+\]
+The minimum over \(i<j\) is \(r_{j-1}+a_j-a_{j-1}\).
+If this were at least m, all earlier basis vectors would
+satisfy (2). If it exceeded \(v_t(u_j)\), each such basis
+vector could be corrected by a multiple of \(t e_j\) to
+satisfy (2). Both cases are excluded. Consequently
+\[
+              r_j=r_{j-1}+a_j-a_{j-1}<m,\qquad
+                    m>r_r\ge a_r\ge r-1 .
+\]
+This proves the lower bound, including absence at full maximal
+level.
+
+For \(m=r\) all gaps are one, \(u_1\) is a unit and
+\(v_t(u_j)\ge j-1\). The row \(uD_a^{-1}\) is then integral
+with unit first entry. Choose an upper triangular integral
+invertible l with this first row. Left multiplication by l
+preserves the lattice \(D_a O^r\) and changes u to \(e_1^*\)
+in the new representative. Two k with the same row differ
+on the right by a last-row stabilizer. There is therefore
+only one possible double coset. It exists by choosing k a
+permutation with \(e_r^* k^{-1}=e_1^*\). Formula (2) gives
+\(W_j=\langle e_2,\ldots,e_j\rangle\) and
+\(S=\operatorname{diag}(1,B_{r-1})\) with upper triangular B.
+
+Here \(D^S\) is one-dimensional. Use the mirabolic description
+with first covector fixed and put that coordinate last.
+Restriction to the complementary general linear group gives
+induction from its nondegenerate upper unitriangular character,
+since the full last-column radical was already in the inducing
+group. The B-invariants have dimension one: on complete flags
+only the reverse Bruhat cell has stabilizer missing every
+simple root group, and that stabilizer is trivial. This proves
+(1) and describes the inducing vector by one cell and a
+one-dimensional finite fixed space.
+
+* Odd compact orbits and the unique section
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d9174af17e9
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+Use the compact picture of the (6,1) induction. The quotient
+by \(K_7(d)\) on hyperplanes is the space of primitive normal
+rows over \(O/t^d\), modulo units. The fibre is
+\(\tau^{K_6(d)}\) in an integral basis of the hyperplane,
+since the line character is unramified. To take \(J_d\)-invariants
+choose a \(K_6\)-orbit and then invariants of its stabilizer
+on that fibre. This follows by restriction to double cosets:
+the compact parabolic maps onto its reduction and the fibre
+congruence subgroup maps onto \(K_6(d)\) on the six-block.
+Let e be the last covector in rank six.
+
+- If the final coordinate of the normal is a unit, the row
+  is equivalent to \((t^r e,1)\), \(0\le r\le d\), by
+  elementary row operations on its first six coordinates.
+  On the graph with last coordinate \(-t^r e(x)\), the
+  stabilizer acts by \(K_{1,6}(d-r)\) on x. These orbits
+  contribute nothing for \(d\le3\).
+- Otherwise the row is equivalent to \((e,t^s)\),
+  \(1\le s\le d\), where \(s=d\) denotes the zero final
+  coordinate. A stabilizer in rank six has bottom row
+  \((0,D)\) modulo \(t^d\), with \(D=1\bmod t^{d-s}\)
+  a unit, and arbitrary upper blocks \(A,B\) with A
+  invertible. On the hyperplane coordinates
+  \((v,-t^s z,z)\) it acts by
+  \((v,z)\mapsto(Av-t^s Bz,z)\) modulo \(t^d\).
+  Thus the full group for fibre invariants has upper-left
+  block in \(K_5\), upper-right divisible by \(t^s\),
+  lower-left divisible by \(t^d\), and last entry in
+  \(1+t^d O\). Conjugation by \(\operatorname{diag}(t^{-s}I_5,1)\)
+  gives \(K_{1,6}(d+s)\) enlarged by central \(1+t^dO\).
+  The latter units act trivially.
+
+By (1) only \(d=3,s=3\) contributes for \(d\le3\).
+Take the vector of (1) in the six-space with coordinates
+\(1,\ldots,5,7\), translated by \(\operatorname{diag}(t^3 I_5,1)\)
+in that space. Prescribe this fibre at the hyperplane with
+sixth coordinate zero. Extend by \(K_6\)-equivariance over its
+orbit and by zero elsewhere. This is the required section,
+unique up to scalar. For hyperspecial odd level the compact
+picture would require a \(K_6\)-fixed vector in \(\tau\),
+already excluded by (1).
+
+* The two type places and normalization
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d90298af878
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+At each type place \(J_d\cap H=K_6\), also for the enlarged
+levels below, by inspection of integral matrices. Thus
+replacing only those odd factors is compatible with the paired
+intersection in =06b-period.tex:904–917=. Keep the neatness
+condition elsewhere. The index at one place is
+\[
+    [K_7:J_d]
+       =\frac{|\mathrm{GL}_7(O/t^d)|}{|\mathrm{GL}_6(O/t^d)|}
+       =t^{13d-7}(t^7-1).
+\]
+At d = 3 this saves a factor \(t^3\) relative to \(K_{1,7}(6)\).
+More precisely \(h_3 K_{1,7}(6) h_3^{-1}\) has index \(t^3\)
+in \(J_3\) by the central calculation. Enlarge \(J_3\) further
+by central \(1+tO\), gaining another \(t^2\) with no change
+in invariants. With all central units and their character one
+recovers the conjugate of the projective-row level of exponent
+six. The additional index from the preceding subgroup is \(t-1\).
+All these relative indices are units at 29 since t has order
+seven modulo 29. The index from maximal compact includes
+\(t^7-1\), divisible by 29. The two type places give the
+product of their respective factors. The character variant
+requires working on that character summand, not taking ordinary
+invariants of the enlarged group.
+
+For the period itself the measure of the even level is unchanged.
+On a neat definite pair, integration of the diagonal product
+equals that measure times the unweighted counting sum, with
+the same measure before and after translation. Under the right
+translation convention reindexing by \(h_d\) in the diagonal
+variable replaces the even argument by its translate by
+\(t^{-d}I_6\). This gives exactly the central factor in the first
+section, a 29-unit on the fixed algebraic data (the unramified
+central character here has finite order). Indeed the centre acts
+on the finite definite set by permutations, and an eigencharacter
+on that space factors through this finite image. For two places
+multiply the two scalars. There is no odd index multiplier in this counting
+comparison. If one instead uses a trace from a refinement of
+levels, the pullback followed by trace multiplies by the relative
+degree. The unit index statements refer only to the indicated
+central refinements.
+
+In determinant labels this substitution changes the local
+determinant by \(t^{-6d}\). The quadratic sign is unchanged,
+since this is a square. A remote additive ray log changes by
+a constant, zero when the label splits there. For a projected
+singleton the constant multiplies the unweighted sum, killed
+by the active norm. With two mutually splitting labels all
+the lower terms disappear under the corresponding norm
+hypotheses. This comparison uses translation in the diagonal
+variable, with the mark translations at other places unchanged.
+It does not assert that an arbitrary unprojected arithmetic
+matrix is independent of log origins.
+
+One can also preserve the dimension calculation on reduction
+of a stable admissible lattice in the given representation.
+Every finite quotient of \(J_d\) has order prime to 29, since
+its kernel of reduction is pro-t and the residue group is
+\(\mathrm{GL}_6(\mathbf F_t)\). Its order has only factors t
+and divisors of \(t^i-1\) for \(1\le i\le6\). Thus compact
+averaging of a smooth lift is integral and reduction commutes
+with \(J_d\)-invariants. In particular the rank-one lattice at
+depth three reduces to a line, and the smaller depths stay
+empty. This applies to that lattice and gives no exclusion of
+other congruent systems in a larger cohomology group.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d29-c8ce-7277-88e1-3d8f39de0cd2
+:ADDED: [2026-12-15 Tue 21:43]
+:END:
+
+The factor two between conductor and depth comes from balancing
+the upper-right and lower-left blocks by an even central element.
+The hyperplane supporting the first section is the one containing
+the final axis. A graph with unit last normal entry could not
+give this depth. The compact calculation identifies the precise
+line on which the newvector pairing has to be checked. Neither
+a nonzero characteristic-zero pairing nor a unit change of
+level would establish that the projected arithmetic graph has
+a nonzero residual value. This last step still needs the actual
+observation of [[file:../C1712/inert.org][the arithmetic trace test]] or an equivalent witness.
