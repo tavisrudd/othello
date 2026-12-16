@@ -88,7 +88,12 @@ fixes 28 nonzero twisted vectors. The absolute discriminant is
 Use the conductor of the action on 840 nonzero twisted
 vectors. At 29 use [[file:../C1733/ray.org][total tame ramification]]. At
 11 tame transvection inertia has 28 fixed points and
-28 orbits of length 29. At 2 use the local calculation
+28 orbits of length 29. Indeed the model of [[file:frames.org][frames.org]]
+has c4 = 16 · 232 and discriminant −2^8 · 11^3. Thus
+reduction is multiplicative and the Tate parameter has
+valuation three even after the unramified splitting
+extension. Its 29th root gives nontrivial tame inertia.
+At 2 use the local calculation
 in sym5-fano-selmer, sections/06-analytic-order.tex,
 lines 82–102. The tame cubic and the wild quadratic
 survive reduction since the orders are prime to 29.
