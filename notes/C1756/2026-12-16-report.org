@@ -1,0 +1,68 @@
+#+title: Strict readings on an adaptive path
+#+date: 2026-12-16
+
+* Result
+
+=ordered-allocation-tests=, manuscript 5adc287ac. Reindex the box by
+the load z, so F(z) = V(B−z). The empty reading uses V(B), which is
+F(0). Positive weights m below s+r include the entire paper range.
+For m ≤ s ≤ r the weight-m loads in the box are exactly L_m.
+
+=Combinatorics.Readings= treats the maximum in eq:reading by upper
+bounds and attainment. If an unchanged entry ties the changed one
+at the old maximum, deletion preserves the reading. Hence an actual
+witness has both strict inequalities of eq:witness. The empty prefix
+can witness only the least load. Reusing an optimal selection at its
+own load precludes a strict subload.
+
+=PaperFacing.Adaptive= proves admissibility of both layer tables,
+agreement at the free reading and induction through the stopping
+decision. The output and path agree if all answers on the first
+trace agree. In run_gap the reference path is fixed before quantifying
+over l. A different path for each deleted table is allowed. Distinct
+outputs force a distinguishing query on the reference trace, giving
+eq:gap. No single list is required to handle every rival.
+
+This selected fragment of lem:run abstracts from the job model. Supply
+a state tracking histories, a legal prefix query type, exact optima,
+a deterministic transition and finite correct runs. For lem:axes the
+numerical contradiction is checked. Deriving the premises requires
+persistence and the following packing step. Positive unit-load optima
+use a single option since jobs use nonzero integral loads. If the
+options share a job, the second option was already available at the
+first prefix. Otherwise both fit and pay at least the second optimum
+plus one. No claim about thm:precision or the constructions.
+
+* Named review and evidence
+
+Frozen proof ea9c2a4b9, fresh directed source review by gpt-6.3-astra,
+thread 01a28039-a61a-7b20-b90b-e86d4e3ce1bd and turn
+01a28039-a683-7701-9b57-a9f9850b82c3 from the execution record.
+Accepted the trace induction and order of quantifiers. No major
+defect. Requested explicit bounds on coverage of prefix semantics,
+selection reuse and menu assumptions. Included in 9ada74a7c.
+Guarded builds 20261216-185740-be3d4a73 (Readings passed, Adaptive
+required the finite-order import and elimination of unequal sum tags),
+20261216-185826-fbfcc4de (Adaptive passed) and
+20261216-185944-bc5e90a5 (interface and audit passed). The viewer
+locates main.tex lines 253 and 261. The scoped entry hashes the
+statement, proof, preceding context and declaration signatures. No
+manuscript changes. Of 17 declarations six use no axioms, one uses
+propext and Quot.sound, ten also use Classical.choice.
+
+The same reviewer's recheck 01a2803a-6730-7311-a414-c66d75a35a4c
+confirmed the qualifications. Added the exact layer range and unit
+payoff floor in b649750e3. Rechecked against the formal hypotheses.
+Clean replay of 9ada74a7c from git archive (lean/ and main.tex),
+20261216-190035-ebd98935, passed the guarded trace gate, source and
+captured-log checks and all four drift tests per lean/README.md.
+
+* Mystery ledger
+
+ej + tt. The apparent need for one universal list disappears when
+one fixes the reference input before quantifying over deleted entries.
+Agreement on that path proves identical stopping decisions even for
+unequal candidate trace lengths. The empty observation is useful only
+at the least load for fixed witnesses. These points are settled. The
+explicit menu reduction described above remains outside the interface.
+No other mystery or incidental discovery.
