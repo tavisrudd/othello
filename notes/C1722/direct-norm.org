@@ -1,0 +1,156 @@
+#+title: C1722 | A determinant-labelled cycle on the even variety alone
+#+date: 2026-12-15
+
+* Change of test
+:PROPERTIES:
+:ID: org:01a27d3d-ed9d-73e4-ac4d-e0c48e4c0f7d
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+Here is a second test prompted by the pullback in [[file:basic.org][the basic calculation]].
+It uses codimension-three special cycles directly on the
+fivefold Y of signature \((5,1)\). Use \(H=U(W)\) of signature
+\((2,1)\) for a nondegenerate three-space W in the six-space,
+acting trivially on its orthogonal complement, with both groups
+compact at the other real place. Use the proper pushforward of
+the entire Shimura variety for H at the actual intersection
+level, with component multiplicities. See [[file:direct-level.org][the level choice]].
+
+This is an alternative witness for the same rank conclusion.
+No identification with the original weighted graph is required
+or asserted. In particular its label belongs on the smaller
+source. A translate inside the even group alone would leave
+central units in the original graph stabilizer. Their sixth
+powers still surject on the order-29 determinant label.
+
+Special-cycle Euler systems and variation by components are
+established themes. See [[https://arxiv.org/abs/2410.08419v1][Disegni, §1.2, Theorem 2.3.3 and §§2.4, 3.2]]
+(cached PDF SHA-256
+=95e9ca4d48519bb202fe06a0ab302c7b0d4654547b3cb338d0f0923272ea2d57=)
+for the theta-cycle construction via trilinear forms. Here the
+needed identity is in the group of actual cycles modulo the
+chosen precision, before any automorphic projection. We prove
+it by counting lattices. No comparison of priority is intended.
+
+* Split mark and statement
+:PROPERTIES:
+:ID: org:01a27d3d-ed9d-73e4-ac4d-e0c33167bc44
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+Write \(q=29^n,\ R=\mathbf Z/q\) and let an oriented completely
+split place over Q satisfy \(Q\equiv1\bmod q\). Use
+\(O=\mathbf Z_Q\), \(\pi=Q\), field of residues \(\kappa\).
+At this factor write the standard lattice as \(A\oplus B\),
+each free of rank r, with H acting by \(\mathrm{GL}(A)\) and
+trivially on B. Here \(r=3\), but we keep r in the count.
+Use a fixed isomorphism \(\bar B\simeq\bar A\) on reductions.
+At the new mark choose the target lattice
+\[
+             L_*=\pi^{-1}\{(x,y)\in A\oplus B:
+                                  \bar x=\bar y\}.
+\]
+The intersection level on H is exactly \(1+\pi M_r(O)\).
+Indeed the intersection with the first subspace is A,
+and preservation then requires fixing every residue vector.
+Its determinant is trivial on the order-q label. Use the
+anti-ray label via the determinant, as in [[file:../C1699/norm.org][the common-level argument]].
+Use primes mutually split in the other label fields for the
+basic identity. The Galois norm forgets the new label while
+keeping this new level.
+
+Use positive minuscule \(U_m\) in rank \(2r\) in the pullback
+convention of =sym5-fano-selmer= and let
+\[
+ H_Q(X)=\sum_{m=0}^{2r}(-1)^m Q^{\binom m2} U_m X^{2r-m}.
+\]
+For any retained labels \(\beta\), denote the smaller cycle
+by \(Z(\beta)\) and the new one by \(Z_*(1,\beta)\). Then
+as cycles with R coefficients
+\[
+                  N_Q Z_*(1,\beta)=(-1)^r H_Q(1)Z(\beta).
+                                                        \tag{D}
+\]
+All labels index open and closed pieces and all sums include
+degrees. This equation needs no odd test, spherical eigenvector,
+trace-algebra hypothesis or primitive type.
+
+* Proof and the exact multiplicities
+:PROPERTIES:
+:ID: org:01a27d3d-ed9d-73e4-ac4d-e0c24b31cede
+:ADDED: [2026-12-15 Tue 22:05]
+:END:
+
+In the old frame pullback by the positive minuscule and trace
+to the endpoint gives the superlattices
+\[
+  L_U=\pi^{-1}\{z\in A\oplus B:\bar z\in U\},
+          \qquad U\subset\bar A\oplus\bar B,\quad\dim U=m .
+\]
+Indeed the old lattice in the endpoint frame has elementary
+divisors with m ones. The same generic finite étale
+base change as in [[file:../C1699/norm.org][the graph count]] gives one source per
+\(\mathrm{GL}(A)\)-orbit of U, initially at the stabilizer
+of both old and new lattices. This uses the entire source
+and does not require the cycle map to be injective.
+
+Put
+\[
+ D=U\cap\bar A,\quad C=\operatorname{pr}_{\bar B}U,\quad
+ d=\dim D,\quad b=\dim C,\qquad
+ f:C\longrightarrow\bar A/D,\quad N=\ker f,\quad s=b-\dim N .
+\]
+Thus \(m=b+d\). The orbit is specified by \(C,N,d\).
+Indeed the first general linear group is transitive on D and
+then on injections of \(C/N\) in the quotient. For fixed C,N
+choose the image in the first s coordinates of A and take D on
+the last d axes. The permitted d range is \(0\le d\le r-s\).
+The lattice is obtained from the d=0 representative by
+\(h_d\in H(\mathbf Q_Q)\) scaling the last d coordinates by
+\(\pi^{-1}\). Thus all these choices give the same endpoint
+cycle after changing variables in the source and forgetting
+the old lattice. Mutual splitting keeps every retained label.
+
+The degree of this final forgetting is
+\[
+                              {r-s\brack d}_Q .           \tag{2}
+\]
+To see this put \(A'=L_U\cap (A\otimes\mathbf Q_Q)\),
+which is A enlarged on the last d axes. The full H-stabilizer
+of the endpoint preserves \(A'\). Modulo \(\pi\) relative to
+\(A'\) it is exactly the pointwise stabilizer of the first
+s vectors. Indeed lifting C into the superlattice specifies
+the first-coordinate classes modulo \(A'\), which span this
+space in \(\pi^{-1}A'/A'\), and H fixes B pointwise.
+Preserving the old lattice as well means preserving
+\(A/\pi A'\), an \((r-d)\)-space in \(A'/\pi A'\)
+containing the s vectors. The pointwise stabilizer acts
+through the full general linear group on the quotient by
+their span. Counting these spaces gives (2).
+
+Thus for fixed C,N the coefficient in \(H_Q(1)\) is
+\[
+ (-1)^b Q^{\binom b2}
+ \sum_{d=0}^{r-s} (-1)^d Q^{bd+\binom d2}{r-s\brack d}_Q
+ =(-1)^b Q^{\binom b2}\prod_{i=0}^{r-s-1}(1-Q^{b+i}).
+\]
+The last equality is the finite Gaussian binomial identity,
+or follows by induction splitting subspaces with respect
+to a hyperplane. Modulo q only \(s=r\) survives. This
+forces \(C=\bar B,\ N=0,\ d=0\). The graph of an isomorphism
+is a single orbit, exactly the marked cycle with its full
+intersection level, with sign \((-1)^r\). This proves (D).
+
+If retained labels do not split, the same formula has
+\(Q^{b+i}\) multiplied by the shift for determinant
+\(\pi^{-1}\), since changing x to \(xh_d\) shifts the
+endpoint label by its d-th power. Those terms cannot
+simply be discarded. We use (D) only with mutual splitting.
+
+At \(Q=7309\) the index of the marked level in the old H
+level is
+\((Q^3-1)(Q^3-Q)(Q^3-Q^2)\), of order \(Q^9\).
+It counts the full source cover, not the cohomology of Y.
+One determinant piece is one twenty-ninth of its degree
+over each old source component. There is no division by
+29 in (D).
