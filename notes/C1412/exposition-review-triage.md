@@ -1,7 +1,7 @@
 # C1412: triage of the exposition review (Strogatz-reader brief, mirror v0.16.2 / 66710a4)
 
 Date: 2026-12-11. Source: an exposition review written for Tavis by a chat-app Opus reader
-(B−, items R1–R28 plus repetition cuts and a citation check list). Scope set by Tavis: targeted
+(items R1–R28 plus repetition cuts and a citation check list). Scope set by Tavis: targeted
 exposition tightening only; push back where a suggestion hurts clarity. Judged against
 `paper-brief.md`, `spine-plan.md` revision 2 and `papers/style-guide.md`. Line numbers below are
 the reviewer's (body.tex at 66710a4).

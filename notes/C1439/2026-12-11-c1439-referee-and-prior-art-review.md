@@ -2,7 +2,7 @@
 
 **11 December 2026 · cubic-threefolds · reviewed snapshot 204898f83**
 
-**Recommendation.** Major revision. The explicit marked construction has A− specialist-paper significance, with A potential if the modular argument and descent to the quotient are completed. A fresh Astra referee examined the proof. The full bundle replay regenerated all 16 certificates byte-for-byte. The literature review used targeted passages and citation screening, with zero external papers read end to end. Priority remains open.
+**Recommendation.** Major revision. The explicit marked construction would be stronger with the modular argument and descent to the quotient completed. A fresh Astra referee examined the proof. The full bundle replay regenerated all 16 certificates byte-for-byte. The literature review used targeted passages and citation screening, with zero external papers read end to end. Priority remains open.
 
 ## Contribution and closest predecessor
 

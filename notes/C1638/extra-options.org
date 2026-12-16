@@ -13,15 +13,12 @@ the other three [[file:article-options.org][options]] separate. These are propos
 and outlines within the 15 December request, pending scope approval.
 See the [[file:brief.org][charter]], [[file:extras.pdf][24-page proof supplement]] and [[file:records.pdf][original records]].
 
-On a scale with S reserved for Annals, my provisional assessments are
-A− for the specialist companion and A− for B with a plausible A if
-the general containment result survives a broader literature review.
 For A the sharp example and matching positive theorem carry the case,
 but the freedom to vary outer codes and the exclusion of local points
 in the target limit generality. For B the problem can be stated in
 one sentence and has a sharp answer with partial information. The
-endpoints and much of the method have close precedents. Neither case
-yet supports S. These are editorial judgments, without venue forecasts.
+endpoints and much of the method have close precedents. A broader
+literature review should test the general containment result.
 
 * A · How Many Linear Codes Have the Same Repair Prices?
 :PROPERTIES:
