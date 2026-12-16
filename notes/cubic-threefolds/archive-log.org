@@ -221,6 +221,7 @@
 - [2026-12-16 Wed 15:02] [[file:../C1796/index.org][C1796]] — Separate latent Bloch–Kato approaches from stamped results
 - [2026-12-16 Wed 15:12] [[file:../C1797/index.org][C1797]] — Establish the second-fibre order-two argument on explicit finite inputs
 - [2026-12-16 Wed 15:27] [[file:../C1798/index.org][C1798]] — Prepare sym5-fano-second-fibre v0.5.0 and verify both local releases
+- [2026-12-16 Wed 15:45] [[file:../C1800/index.org][C1800]] — Prepare sym5-fano-heights v0.23.0 with the exact elliptic CM projection and clean local replay
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

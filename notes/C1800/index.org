@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1800
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the C1352 component revision after C1798
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 15:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 15:45]
+  Note: Prepare sym5-fano-heights v0.23.0 with the exact elliptic CM projection and clean local replay
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,13 +39,20 @@ Verify and integrate the CM height component into sym5-fano-heights for DOI
 
 Own notes/C1800, papers/sym5-fano-heights, matching portfolio entries and local exports. Verify C1352 before publication.
 
-* TODO Verify and integrate the CM height component into sym5-fano-heights for DOI
+* DONE Verify and integrate the CM height component into sym5-fano-heights for DOI
 :PROPERTIES:
 :ID: org:01a280fb-ddf8-75f7-90d4-79efb877e55e
 :ADDED: [2026-12-16 Wed 15:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 15:45] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Integrate the C1352 calculation as an application of the existing
 continuation in sym5-fano-heights. Verify graph, periods, evidence and
 scope, obtain an independent review and prepare the local release.
 See [[file:brief.org][editorial brief]], [[file:rank.org][rank inputs]] and [[file:review.org][review disposition]].
+
+[[file:2026-12-16-report.org][Proof boundaries, referee disposition and clean replay]].
