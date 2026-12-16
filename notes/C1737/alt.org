@@ -1,0 +1,84 @@
+#+title: C1737 | Alternative attacks and the scale of a useful path
+#+date: 2026-12-16
+
+* Alternative attacks
+:PROPERTIES:
+:ID: org:01a27fe1-fa79-748e-871b-80abebf86d84
+:ADDED: [2026-12-16 Wed 10:24]
+:END:
+
+1. Changing the global test. The [[file:../C1731/square.org][square test]] still needs
+   an automorphic evaluation. The [[file:../C1733/count.org][ambient dimension]]
+   already has 34 base-29 digits before localization.
+   [[file:../C1690/upper.org][Finite twists]] need a length estimate, and the
+   [[file:factors.org][analytic alternative]] needs both certified L-values
+   and saturated primitive units. No cheaper evaluation
+   of these inputs emerged here.
+2. Separating local and strict kernels. This clarifies
+   the outstanding arithmetic and does not remove it.
+   Under surjectivity of the two detectors on S, put
+   t equal to their rank on the strict-at-29 kernel
+   of dimension a. Let h be the dimension after
+   imposing all three vanishings. Then
+   \[
+     \dim S-2=h+(1-r+t),\qquad h=a-t.
+   \]
+   Indeed the second term is the dimension of the
+   29-local image of the kernel of the two detectors
+   by [[file:three.org][the dimension identity]]. Even full r forces t=2
+   and still leaves h to control.
+3. Prescribing overlap. For an earlier candidate
+   \(x_i\) and private factor \(W_i\) from [[file:mixed.org][mixed.org]],
+   \(\mathfrak p_i=(W_i,x_i)\) has quotient
+   \(\mathbf Z/W_i\). At each prime power the simple
+   factor gives exactly one place of local degree
+   one, with the full prescribed valuation. The
+   other places contribute nothing. For integral y,
+   reduction modulo this ideal can be obtained as
+   \[
+   \frac{\partial_s N(x_i+s y)|_{s=0}}
+        {\partial_s N(x_i+s)|_{s=0}}\pmod {W_i}.
+   \]
+   In the local product over the places only the
+   derivative of the single vanishing factor survives
+   modulo that prime power, and the remaining product
+   is a unit. This avoids factoring the large modulus.
+   Imposing this congruence alone gives no bound on
+   the cofactor. We used a smaller exact instance of
+   prescribed overlap, the common place over 13 of
+   [[file:paths.org][the chord pencil]], with a new source of local labels.
+
+* What the height screen says
+:PROPERTIES:
+:ID: org:01a27fe1-fa79-748e-871b-80aae7a94aab
+:ADDED: [2026-12-16 Wed 10:24]
+:END:
+
+There is an important distinction between one edge
+and small multiplicative height. The [[file:paths.org][354 endpoints]]
+give paths of length one with genuine cancellation
+at Q. However each retains at least 12073 bits of
+private norm. For two distinct endpoints their ratio
+has denominator norm at least the entire private
+part on the denominator side. No prime of that part
+occurs in the numerator. Hence even after canceling
+all common ideals these edges exceed the smallest
+integer height cutoff above C of [[file:cycles.org][cycles.org]].
+Indeed even the crude bounds \(11<16,29<32\) give
+\(C<2^{4226}\). Likewise the [[file:extra_edge.org][extra edge]] has its
+private part on the numerator side. A place dividing
+both D and the extra element would divide E away
+from 13, and so would divide all old endpoints.
+Thus none of that private part cancels against the
+additional power of D. Use \(H(x)=H(1/x)\).
+
+For a general search with \(x\mathfrak a=\mathfrak b\),
+test the remaining numerator and denominator norms
+first. If one exceeds the desired height, skip the
+edge. To search within the minimal graph it is
+preferable to start with small ideals and enumerate
+elements in the inverse ideal using archimedean
+bounds, instead of increasing the trace coefficients.
+T-equivalent endpoints and a nonzero label are still
+required. This comparison does not establish a
+practical cost for the 840-dimensional lattice search.
