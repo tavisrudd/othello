@@ -1,0 +1,221 @@
+#+title: C1705 · Directed check of the marked paths and finite Hecke quotient
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d61a49157161
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+I find the proposed derived passage in =model.org= (version
+=6aa9f28df=) valid with its stated inputs. The essential input
+from lines 250–354 is the *formal* expression of (6) in marked
+relations, equivariant away from p, linear in the adjoint test.
+A numerical equality on lifted classes or even an equality on
+all finite cohomology would leave an obstruction. I have checked
+the use of that expression, not independently rederived the
+principal series generation and Bruhat calculation supplying it.
+This audit also takes the concentration, model and trace-lattice
+inputs of C1699 and =sym5-fano-selmer= as given.
+
+* Use a smaller cone
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d6192499e38f
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+Use complexes with the finite coefficients and twists of
+=model.org=. Put S = K_C ⊕ K_D and L = Cone(S → T), using the
+sum of the two forget-support maps. Then there is a natural triangle
+
+  K_Y[1] → L → RΓ(U) → K_Y[2].
+
+Indeed the supports triangle is K_Y → S → K_Z → K_Y[1],
+with opposite signs on the first pair, and the open complex
+is the cone of K_Z → T. Take the cones for the composite
+S → K_Z → T. This can be done on the actual support square,
+so the comparison is natural for étale restriction and finite
+étale trace. In degree six its outer terms are H³(Y,R(1))
+and H⁴(Y,R(1)) by codimension-two purity. The former is zero
+and the latter misses residual Frobenius one by LTXZZ 5.6.2
+and the return convention. Hence
+
+  H⁶(L)_1 → H⁶(U,R(3))_1
+
+is a canonical isomorphism, before Hecke localization. Primary
+parts are exact here by the finite-module Fitting decomposition.
+In particular build the functional on L with the specified two
+paths and transport it on degree-six primary cohomology. This
+bypasses the extension of paths in =model.org:535–564= entirely.
+The original lifting argument gives the same result, since any
+extension on the larger support restricts to this functional
+on L. No equivariance of a chosen primitive under Frobenius is
+required.
+
+* Why the paths give an actual functional
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d61868433cf0
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+With S and T represented by cochains, a cocycle j on T of
+degree six in the functional convention and a primitive b on
+S satisfying b d_S = j i give the map
+(t,s) ↦ j(t)+b(s) on L⁶ = T⁶ ⊕ S⁷. Here
+d_L(t,s) = (d_T t+i s,−d_S s). This checks the relative sign.
+Replacing j by j+a d_T entails replacing b by b+a i up to
+a coboundary. Thus naturality requires the same endpoint path
+for j in both places. The ambiguity after fixing j is dual
+to H⁷(S), since R is self-injective. Its D summand can matter.
+
+The following are the checks I used to control that ambiguity.
+
+- On C the possible ambiguity vanishes by H⁵(C)=0. The top
+  integrals defining j on each marked threefold have no path
+  ambiguity, since its degree seven vanishes. The same holds
+  for the degree-six circle integrals on projective space.
+  Thus identify the functionals on T through the paths on
+  those pieces, retaining their induced endpoint corrections.
+- For a smooth divisor V of the regular model the sheaf map
+  i_*R → R(1)[2] lies in the supported mapping complex by
+  adjunction. Purity normalizes it by the local parameter, and
+  its path ambiguity is H¹_V(X,R(1))=0. The relative Kummer
+  map for the canonical section gives the same supported
+  class. Restricting to a piece inside V, precomposition by
+  R → i_*R becomes the identity there. Thus one gets the
+  ordinary Chern class of the pulled-back line bundle.
+  For transverse pullback keep support on the pulled-back
+  divisor. This identifies its map with the divisor Gysin
+  morphism before using trace. These identifications commute
+  with étale base change.
+- Use the fixed trivialization of O(C+D) by the uniformizer
+  to obtain the actual comparison path on a piece of D.
+  The Kummer boundary sends isomorphisms of line bundles to
+  paths, so this step uses more than the equality in H².
+  With this convention C contributes positively on a D
+  support input and D contributes the negative sum of planes.
+  This is minus (6) as required. On a marked threefold the
+  planes are disjoint multiplicity-one divisors. One can first
+  use their supported Kummer classes and then integrate over
+  each plane. The trace comparison after Gysin has unique
+  path on a surface. A potential arbitrary path chosen on
+  the ambient D would lack this property.
+- The resulting circle relations live on the Fermat fourfold
+  with H⁵=0. The determinant identity on a threefold is a
+  divisor identity (=06c-incidence.tex:335–403=), so applies
+  to finite coefficients without lifting a class. Use
+  differences at two maxima, or choose a common representative
+  of the determinant term. For differences, choose paths for
+  ordered pairs on the standard piece, then average over
+  each stabilizer and transport. Equivalently use one choice
+  per maximum with the common term. To avoid any dependence
+  on decomposing a difference in several ways, keep the
+  particular linear combination of formal errors used to
+  obtain (6) at all levels. Different choices need not define
+  the same functional. Path classes form an affine module,
+  so stabilizer averaging means adding to a chosen point
+  the mean displacement of its orbit. The finite frame group
+  has unit order since p has order 28 modulo 29 and no
+  p^i−(−1)^i for 1≤i≤6 vanishes. Scalar similitudes add
+  only factors prime to 29. No averaging over a level index
+  is justified or needed.
+
+* Checking actual marked transport
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d61765f367b7
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+LTXZZ Definition 5.2.1 makes the away datum an orbit of
+isometries. For a refinement inside a neat level, choices
+above a point form the finite set of refined orbits. In
+a marked diagram all other away structures are determined
+by transport of that choice through the modifying isogenies.
+See Definition 5.5.1(c) for links and 5.7.1(d) for pairs.
+Right translation changes the reference frame first, which
+reduces the other projection of a Hecke span to this case.
+Thus the lifts of a configuration are indexed by the
+refinements at one vertex, without independent multiplicities
+for its other vertices. This argument uses the separated
+marks, including the isogeny, even if two endpoints coincide.
+
+Theorem 5.4.4(4) describes the fibre by images and inverse
+images of the Hodge subbundles. Changing only the away datum
+preserves this flag in the same p-frame. A change of the
+representative identifies the frames by the polarized
+isomorphism on p-divisible data. On the common surface the
+description is by the quotient flags in 5.7.7(1), on an
+actual component of the fibre product. Its two composites
+to D therefore agree, with degree one on the identified
+surface. See =06c-incidence.tex:423–449= for the line and
+lattice identification. The marked plane is likewise the
+same link in the two descriptions. Taking the trace on each
+surface has unique path there, even when several marked maps
+have identical image.
+
+Under precomposition by finite étale trace each term becomes
+the sum of its lifted terms by base change. Under precomposition
+by restriction the lifted coefficients sum down. The same
+rules hold for the paths, since the divisor data pull back,
+the fibre maps above are frame identifications and each
+chosen local relation uses the same transported path.
+In particular common endpoints can be fixed on the marked
+pieces before adding relations. The linear combination in
+(6) must commute with these two rules. A right inverse to an
+incidence matrix chosen separately at each level would fail
+this check. The stated construction uses operations at p
+on the test, commuting with the two away projections.
+
+* Finite Hecke descent
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d616737e9a12
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+Call the functional transported from L to the primary part
+F_g. For an away span H the two rules give
+F_g(H z) = F_{H^* g}(z) with counting adjoint and the same
+normalizations on both sides. R-linearity on reduced tests
+follows by adding the formal coefficients times fixed local
+paths. The cone formula shows this additivity on cohomology
+even with changes of representatives. Thus a target adjoint
+test gives an eigenfunctional for every retained generator.
+This argument uses equality of functionals on cohomology
+for individual spans. Products follow by composition. It
+requires no coherent choice for paths of products. Restrict
+to the localized summand, where concentration identifies
+the primary group with C_*.
+
+For precision, take the abstract polynomial algebra on the
+retained normalized split traces as in C1677
+=compression.org:33–61=. Its target ideal is generated by
+the differences from the target values. The finite integral
+joint image with the target contains all trace tuples by
+density and closedness. Projection of the joint target
+kernel to the detected algebra is exactly the ideal of
+these differences by polynomial subtraction. In particular
+the compressed inertia entry, zero on the unramified target,
+lies in that ideal by the common matrix construction. Reduction
+modulo the precision ideal preserves the quotient by right
+exactness. On the complementary summand Φ−q is invertible
+modulo the maximal ideal and hence integrally. On the detected
+summand the single inertia entry gives U_w/(x,ϖ^m)U_w.
+It follows that F_g factors through P_w as claimed. This
+does not identify fixed classes after reduction with reductions
+of fixed classes. The Tor calculation (3) then gives a
+consistency check, since the resulting row on E kills that
+connecting image.
+
+* Evidence boundary
+:PROPERTIES:
+:ID: org:01a27cb4-e21b-710e-a7dd-d6153ffa2ddd
+:ADDED: [2026-12-15 Tue 19:35]
+:END:
+
+Partial source check of cached LTXZZ arXiv:1912.11942v3,
+SHA-256 =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+(rehashed), Definitions 5.2.1, 5.5.1, 5.7.1, Theorem 5.4.4(4),
+Construction 5.4.6, Lemma 5.6.2 and Theorem 5.7.7(1).
+The cone argument is an internal deduction. The source does
+not assert this finite Hecke conclusion. No nonzero definite
+mixed evaluation or density result follows from the audit.
