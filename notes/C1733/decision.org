@@ -11,6 +11,9 @@ Use [[file:bound.org][the finite split list]] at \(b=1\), with first
 minuscule operators \(T_i\). Use the dimension N from
 [[file:count.org][the count]], the target values \(\alpha_i\) from the
 elliptic curve and the unramified O of [[file:separator.org][the partial test]].
+The listed generators even generate S integrally, since
+their O-subalgebra surjects modulo 29 and its quotient
+in S vanishes by Nakayama.
 Write \(T^a\) for the word with multiplicities a and
 \(|a|\) for its total length. Request exactly the following
 two types of scalars on one dyadic character.
