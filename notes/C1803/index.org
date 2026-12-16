@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1803
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1801 and C1802 cleared the private transfer and family audits. Await Tavis approval for revisions.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a28132-f2ee-741c-bfba-7aa31b43399d
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+#+title: C1803 — Integrate variable-prime transfer and the fixed-field application in the two existing papers
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28132-f2ee-741c-bfba-7aa2e58201c2
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+Integrate variable-prime transfer and the fixed-field application in the two existing papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28132-f2ee-741c-bfba-7aa16627ef43
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+After approval, notes/C1803, sym5-fano-selmer and sym5-fano-family with corresponding summary entries and guarded local mirrors. No remote action.
+
+* TODO Integrate variable-prime transfer and the fixed-field application in the two existing papers
+:PROPERTIES:
+:ID: org:01a28132-f2ee-741c-bfba-7aa0c4dc7f5f
+:ADDED: [2026-12-16 Wed 16:32]
+:END:
+
+Record approval and editorial briefs before drafting. First integrate
+[[file:../C1802/range.org][one sufficient range]] into sym5-fano-selmer, preserving the 29
+specialization and using [[file:../C1802/transfer.org][the checked proof]] with its supporting notes.
+Then use the resulting theorem for [[file:../C1801/family.org][the fixed-field application]]
+in sym5-fano-family. Keep the quantitative full-line theorem separate
+from the within-slice counts. Neither rational rank two on nonsquare
+slices nor cofinite untwisted vanishing follows. Avoid a separate
+paper. Require cold manuscript reads, scoped evidence and annotation
+checks, clean builds and local release checks. Reserve remote actions
+and DOI versions for Tavis.
