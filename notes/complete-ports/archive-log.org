@@ -48,6 +48,7 @@
 - [2026-12-16 Wed 11:25] [[file:../C1763/index.org][C1763]] — One-prior comparison and two linear tests for local equivalence. Private report, priority open.
 - [2026-12-16 Wed 11:36] [[file:../C1764/index.org][C1764]] — Both results integrated, cold reviewed and exported to verified local v0.2.0 at 59cb71e. Cross-paper derivations in connections.org.
 - [2026-12-16 Wed 11:43] [[file:../C1769/index.org][C1769]] — Private derivations and directed checks complete. Strongest candidate is all-budget AME verification with exact least favorable experiment. No priority verdict.
+- [2026-12-16 Wed 11:52] [[file:../C1755/index.org][C1755]] — Proved lem:clique in full, reviewed and cleanly replayed all six declarations.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports
