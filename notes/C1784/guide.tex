@@ -1,0 +1,251 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Infinitely many block lengths. Three sums.},pdfauthor={Tavis Rudd},pdflang={en},
+ pdfsubject={Finite information tests in response to the multi-user channel capacity announcement}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/math-papers-summary}{\mono{github.com/tavisrudd/math-papers-summary}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/4}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+
+\newcommand{\pip}[3]{\fill[#3] (#1,#2) circle (3pt);}
+\newcommand{\ring}[3]{\draw[#3,fill=white,line width=1.2pt] (#1,#2) circle (3pt);}
+\newcommand{\boxat}[4]{\node[draw=#3,fill=#3!6,line width=1pt,minimum width=1.65cm,minimum height=.83cm] at (#1,#2) {#4};}
+\newcommand{\seg}[5]{\draw[#5,line width=1.25pt] (#1,#2)--(#3,#4);}
+\newcommand{\tri}{\fill[blue!7] (3,.4)--(3,4.9)--(7.5,4.9)--cycle;
+\draw[axis] (3,.4)--(8.3,.4) node[right] {$x_A$};
+\draw[axis] (3,.4)--(3,5.2) node[left] {$x_B$};
+\draw[solidline] (3,.4)--(3,4.9)--(7.5,4.9);
+\draw[highlight] (3,.4)--(7.5,4.9);
+\node[left] at (3,.4){$0$};\node[below] at (7.5,.4){$1$};\node[left] at (3,4.9){$1$};}
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\paperlink}[2]{\href{https://github.com/tavisrudd/#1}{\textcolor{blue}{#2}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\anadim}[2]{\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/#1}{\textcolor{blue}{#2}}}
+\newcommand{\channels}[1]{\paperlink{channel-information-profiles/blob/main/main.pdf}{#1}}
+\mono{VISUAL GUIDE / INFORMATION THEORY}\par
+\vspace{11pt}{\sizeat{16}{19}\color{blue}A response to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s announcement on multi-user capacity}\par}
+\vspace{12pt}\hr\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Infinitely many\\block lengths.\\Three sums.\par}
+\vspace{17pt}
+{\sizeat{15}{19}Can three sums certify that a one-letter optimum stays optimal at every block length?\par}
+\vspace{20pt}
+{\sizeat{13}{16}For a weighted sum of output entropies, the \channels{information profiles} of two ordered noisy receivers give a sharp test for splitting a block.\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\sub{Can cutting a block ever lower its score?}{exact example}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\v/\w in {2.3/{\rm input}/{+1},5.1/B/{+1},7.9/A/{-2}}{
+\node at (\x,6.65){$\v$};\node[blue] at (\x,5.95){\large$\w$};}
+\draw[secondary] (1.1,5.4)--(11.65,5.4);
+\foreach \y/\n/\v in {4.6/0/1,3.2/1/2,1.8/2/0}{
+\foreach \i in {0,1,2}{\pgfmathsetmacro{\x}{2.3+2.8*\i}
+\ifnum\i>\n\ring{\x}{\y}{secondary}\else\pip{\x}{\y}{blue}\fi}
+\draw[blue,line width=1pt] (1.43,\y-.44) rectangle ({3.17+2.8*\n},\y+.44);
+\node at (10.65,\y){\Large$=\v$};}
+\node[red] at (6.2,.68){The smallest sum is zero.};
+\end{tikzpicture}
+\end{center}
+\captionline{Add the weights over the filled dots. For two strictly ordered noisy observations $A<B$ between constant and identity, these are all the sums to check. A nonnegative minimum guarantees that independent repetition is optimal.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in four plates}
+
+\plate{1}{THE ANNOUNCEMENT}{Two questions about long messages}
+{Capacity asks how many bits per use can be sent reliably as the allowed block length grows. The word ``every'' matters twice.}
+\begin{panel}
+\sub{A guarantee over growing alphabets}{from the paper}
+\anadim{multi-user-channels/paper/paper.tex}{The announced manuscript} reports that no single algorithm can estimate certain capacities on every finite rational table, for any fixed positive error tolerance in bits per use.
+\begin{fig}
+\foreach \d/\n in {0/2,3/3,7/5}{
+\begin{scope}[shift={(\d+.36,1.15)},scale=.77]
+\foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{
+\ifnum\i=\j\fill[blue!22] (\i-1,\j-1) rectangle ++(1,1);\fi
+\draw[blue] (\i-1,\j-1) rectangle ++(1,1);}}
+\node[below] at (.5*\n,-.2){$\n\times\n$};
+\end{scope}}
+\end{fig}
+\captionline{\argumentlabel{illustration} Finite tables can grow without a common bound. The grids stand for sizes only. They are not instances of the reduction.}
+\vspace{7pt}
+Reported examples include the private-message sum capacity of the two-receiver broadcast channel and the single-message relay capacity. A restricted family may still admit a reliable algorithm.
+\nextpanel
+\sub{A guarantee over all word lengths}{local argument}
+Fix memoryless channels on one finite input alphabet. Score an input law by $F_n=\sum_C a_C H(C(X^n))$, including the input itself via the identity channel. Our question is whether making two parts of an input word independent can ever lower this score.
+\begin{fig}
+\foreach \i in {0,...,7}{
+\pgfmathsetmacro{\x}{1.1+1.4*\i}
+\ifnum\i<3\def\col{blue}\else\def\col{gold}\fi
+\node[draw=\col,fill=\col!8,minimum size=.95cm] at (\x,3.65){$X_{\the\numexpr\i+1\relax}$};}
+\draw[red,dashed,thick] (4.6,2.15)--(4.6,4.85);
+\draw[solidline] (.62,2.7)--(4.38,2.7) node[midway,below]{$Y$};
+\draw[other] (4.82,2.7)--(11.38,2.7) node[midway,below]{$Z$};
+\node at (6,.98){$P(Y,Z)\quad\longrightarrow\quad P(Y)\,P(Z)$};
+\end{fig}
+\captionline{Split here, or anywhere. The distribution within either block is unchanged. The dependence between blocks is removed.}
+\vspace{7pt}
+The same project gives a \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{finite test for coordinate projections}. We ask what happens if receivers see noisy readings instead.
+\end{panel}
+\takeaway{The announcement concerns capacity. The test below decides when every split preserves or raises an entropy score.}
+
+\plate{2}{THE DIRECT CONNECTION}{What does the cut remove?}
+{Write $J=I(Y;Z)>0$ for the shared information. An observation $A$ applied independently at every position keeps a fraction $x_A$.}
+\begin{panel}
+\sub{Subtract the two entropy bills}{visual proof}
+Denote the two observed blocks by $U=A(Y)$ and $V=A(Z)$. Then $x_A=I(U;V)/J$. Their separate entropies stay fixed.
+\begin{fig}
+\foreach \y/\a in {4.12/before,2.4/after}{\node[left] at (2,\y){\a};}
+\fill[blue!12] (2.15,3.58) rectangle (8.15,4.66);
+\draw[solidline] (2.15,3.58) rectangle (8.15,4.66);
+\node at (5.15,4.12){$H(U,V)$};
+\draw[solidline] (2.15,1.86) rectangle (6,2.94);
+\draw[solidline] (6,1.86) rectangle (10.45,2.94);
+\node at (4.07,2.4){$H(U)$};\node at (7.14,2.4){$H(V)$};
+\draw[red,dashed] (8.15,3.46)--(8.15,1.14) (10.45,2.94)--(10.45,1.14);
+\draw[highlight,<->] (8.15,1.14)--(10.45,1.14) node[midway,below]{$I(U;V)$};
+\end{fig}
+\captionline{\argumentlabel{illustration} Bar lengths illustrate the entropy identity. After the cut the joint entropy is the sum because the two outputs are independent.}
+\vspace{7pt}
+The gain is $H(U)+H(V)-H(U,V)=Jx_A$. Weight and add these gains. Since the cut preserves each letter's law, any additive per-letter reward cancels.
+\[
+  \frac{F_n(\text{after})-F_n(\text{before})}{J}=\sum_C a_Cx_C .
+\]
+\nextpanel
+\sub{The original projection test}{from the paper}
+For a full product of coordinate alphabets, reading more coordinates cannot decrease the shared information. A threshold therefore selects an upward closed set.
+\begin{fig}
+\foreach \x/\y in {3/1.25,9/1.25}{\draw[solidline,->] (\x,\y+.53)--(6+.29*\x-1.74,3.84);}
+\boxat{6}{4.32}{blue}{$1,2$}
+\boxat{3}{1.25}{blue}{$1$}\boxat{9}{1.25}{secondary}{$2$}
+\pip{4.75}{4.32}{red}\pip{1.75}{1.25}{red}
+\node[right] at (7.13,4.32){both coordinates};
+\node[left] at (3.85,2.85){also selected};
+\end{fig}
+\captionline{The dots pick one upper set. Selecting coordinate 1 forces the pair. Add their weights, $a_{\{1\}}+a_{\{1,2\}}$. Repeat for each upper set.}
+\vspace{7pt}
+The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set cut theorem} tests these sums in polynomial time for rational weights. With at least two symbols in each coordinate, sharing one secret realizes each nonempty upper set exactly.
+\end{panel}
+\takeaway{For projections, a negative sum gives a losing cut. Can noisy receivers still realize these patterns?}
+
+\plate{3}{OUR EXTENSION}{Replace inclusion by the less noisy order}
+{Write $A\le B$ if $B$ gives at least as much information about every hidden variable encoded in a letter. This order persists across independent uses, so $0\le x_A\le x_B\le1$.}
+\begin{panel}
+\sub{The three sums on the cover}{local argument}
+Give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entropy weight $-2$. Read the gain per bit at each corner.
+\begin{fig}
+\tri
+\foreach \x/\y/\v in {3/.4/1,3/4.9/2,7.5/4.9/0}{\pip{\x}{\y}{blue}}
+\node[left] at (2.62,1){$1$};
+\node[above right] at (3.15,4.93){$1+1=2$};
+\node[right] at (7.68,4.9){$1+1-2=0$};
+\node[right] at (6.1,2.12){$1+x_B-2x_A$};
+\draw[secondary,->] (2.44,.92)--(2.92,.5);
+\end{fig}
+\captionline{In order of scores $1,2,0$, every point is a mixture of the three vertices with weights $1-x_B$, $x_B-x_A$, $x_A$. So its score is at least zero.}
+\vspace{7pt}
+\channels{Which Information Profiles Can Finite Channels Realize?} proves that every point of the triangle can be approached for a strict pair between constant and identity. Here zero requires $x_A=x_B=1$. A tie below one still gives positive gain.
+\nextpanel
+\sub{How close can we get to zero?}{exact example}
+Take binary erasure channels. $A$ erases half the time and $B$ a quarter. Extra erasures turn $B$ into $A$. Repeat the same fair bit in both blocks, $m$ times in each. Then $J=1$.
+\begin{fig}
+\foreach \x/\b in {1/1,2/1,3/1,4/1,7/1,8/1,9/1,10/1}{
+\node[draw=blue,minimum size=.78cm] at (\x,4.6){$b$};}
+\draw[red,dashed] (5.5,1.4)--(5.5,5.2);
+\foreach \x/\b in {1/?,2/b,3/?,4/?,7/?,8/?,9/b,10/b}{
+\draw[secondary,->] (\x,4.06)--(\x,3.13);
+\node[draw=blue,fill=blue!7,minimum size=.78cm] at (\x,2.58){$\b$};}
+\node at (2.5,1.48){bit visible};\node at (8.5,1.48){bit visible};
+\node at (5.5,.48){$\Pr(\text{both blocks reveal }b)=(1-e^m)^2$};
+\end{fig}
+\captionline{One possible pattern for $m=4$. Each letter is erased independently with probability $e$. Condition on the two patterns. The outputs share one bit if both blocks reveal it and zero otherwise.}
+\vspace{7pt}
+Thus $x_A=(1-2^{-m})^2$ and $x_B=(1-4^{-m})^2$. Both approach one. At any finite length even the whole first block can vanish, independently of the input. That prevents $A$ from retaining all of $J>0$ for any input law.
+\end{panel}
+\takeaway{Every dependent cut in this erasure example gains strictly. Yet no positive lower bound per shared bit works.}
+
+\plate{4}{THE ALGORITHM}{From one minimum cut to all block lengths}
+{Fix any finite list of channels on a common alphabet of at least two letters. Include the identity and a constant with weight zero if absent.}
+\begin{panel}
+\sub{Select an upper set}{from the paper}
+Group channels equivalent in the less noisy order and add their weights. Select the identity, exclude the constant and follow every upward arrow. Minimize the sum of the selected weights.
+\begin{fig}
+\foreach \y/\lab/\c in {4.65/input/1,2.95/B/1,1.25/A/-2}{
+\node[draw=blue,fill=blue!5,minimum width=2cm,minimum height=.8cm] at (5.7,\y){$\mathrm{\lab}$};}
+\draw[solidline,->] (5.7,1.7)--(5.7,2.5) node[midway,right]{$M$};
+\draw[solidline,->] (5.7,3.4)--(5.7,4.2) node[midway,right]{$M$};
+\boxat{1.1}{2.95}{secondary}{source}\boxat{10.65}{2.95}{secondary}{sink}
+\draw[axis] (2,3.25)--(4.65,4.6) node[midway,above]{$M$};
+\draw[axis] (2,2.65)--(4.65,1.25) node[midway,below]{$2$};
+\draw[axis] (6.75,4.65)--(9.75,3.25) node[midway,above]{$1$};
+\draw[axis] (6.75,2.95)--(9.75,2.95) node[midway,below]{$1$};
+\draw[red,dashed,thick] (8,5.2)--(8,.7);
+\node at (5.7,.25){all three selected};
+\end{fig}
+\captionline{Cover example with $M>4$. Omit the excluded constant. The dashed cut costs $1+1=2$. Subtract the total magnitude of negative weights, here $2$, to recover the selected sum of zero.}
+\vspace{6pt}
+For rational tables, real quantifier elimination decides the order. Given that order and rational weights, one network minimum cut suffices. Connect negative terms to the source as shown and positive ones to the sink, using absolute weights. Force implications and memberships with $M>\sum_C|a_C|$.
+\nextpanel
+\sub{Split off one letter at a time}{local argument}
+The \href{https://github.com/tavisrudd/channel-information-profiles/blob/main/main.tex\#L266-L316}{\textcolor{blue}{cut corollary}} identifies the minimum sum with the infimum of gain per shared bit. Thresholding a profile gives upper sets, and every allowed upper-set indicator can be approached. This makes the bound sharp.
+\begin{fig}
+\foreach \i in {0,1,2}{
+\pgfmathsetmacro{\yy}{4.6-1.7*\i}
+\foreach \j in {0,...,4}{
+\pgfmathsetmacro{\xx}{1.4+1.27*\j}
+\node at (\xx,\yy){$X_{\the\numexpr\j+1\relax}$};
+\ifnum\j<\i\draw[blue] (\xx-.51,\yy-.48) rectangle (\xx+.51,\yy+.48);\fi}
+\draw[blue] (.89+1.27*\i,\yy-.48) rectangle (6.99,\yy+.48);
+\ifnum\i<2\draw[red,dashed,thick] (2.035+1.27*\i,\yy-.68)--(2.035+1.27*\i,\yy+.68);\fi}
+\node at (9.6,4.6){$F_5$};
+\node at (9.6,2.9){$F_1+F_4$};
+\node at (9.6,1.2){$F_1+F_1+F_3$};
+\end{fig}
+\captionline{Read downwards. Separate boxes are independent. If the minimum is nonnegative, each split preserves or increases the score. Each term uses its own marginal law.}
+\vspace{7pt}
+After all splits, every letter scores at most the one-letter maximum. Independent copies of an optimal letter attain that bound. Hence
+\[
+\max_{P_{X^n}} F_n=n\max_{P_X} F_1.
+\]
+\end{panel}
+\takeaway{A negative sum proves that some cut loses score. It leaves open whether a product law is optimal.}
+\end{document}

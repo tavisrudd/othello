@@ -22,3 +22,39 @@ They do not establish formal verification of the cut theorem. The AME
 editor confirmed the new verification draft is private. No new claim in
 either area is needed. Independent directed checks of the mathematics
 and of the new material informed these scope decisions.
+
+* Claim checks
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/paper/paper.tex#L76-L89][Announcement manuscript]], also lines 139 and 286. Growing alphabets,
+  finite rational tables, fixed additive tolerance. Private-message BC
+  sum capacity and single-message relay capacity. Attribution only.
+  No claim to have checked the reductions or their formalization.
+- [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83][Projection theorem 1]] uses the full product and at least two symbols
+  in each coordinate. Its polynomial bound applies to explicit rational
+  weights on projections. The noisy comparison step can be expensive.
+- [[https://github.com/tavisrudd/channel-information-profiles/blob/main/main.tex#L72-L77][Profile theorem]] and [[https://github.com/tavisrudd/channel-information-profiles/blob/main/main.tex#L266-L316][cut corollary and algorithm]]. The public TeX matched
+  the local manuscript byte for byte. Nonnegativity is necessary and
+  sufficient for never losing on a split. It suffices for the stated
+  optimum. A negative sum alone does not decide the optimum.
+- For erasure probability e the mask is independent. Given both masks,
+  common-bit repetition shares one bit exactly when both blocks reveal
+  it. For an arbitrary dependent cut of lengths k and l, data processing
+  bounds the observed fraction by (1-e^k)(1-e^l) < 1, since an entirely
+  erased side contributes zero. Thus 1-x_A + x_B-x_A is positive for
+  the example and the repeated-bit family approaches zero.
+
+* Draft reply
+I followed your up-set test for coordinate projections into noisy channels.
+For weighted output entropies, once the less noisy order is known, one
+min-cut decides whether splitting can ever hurt. If it can’t, a one-letter
+optimum repeats optimally at every length.
+
+* Delivery
+The original summary Pages PDF matches C1760. Its linked channel guide
+and the channel paper's own Pages PDF returned 404 on 16 December.
+Use the [[https://github.com/tavisrudd/channel-information-profiles/blob/main/main.pdf][GitHub paper PDF]] or attach the review PDF after approval.
+
+From papers/channel-information-profiles run
+=nix develop .#manuscript --command make -C ../../notes/C1784 update check=.
+The two builds matched byte for byte. Inspected all five pages in
+colour and grayscale, numbering, metadata and all six link targets
+(HTTP 200). The visual label checker passed eight panels.

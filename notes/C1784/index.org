@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1784
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a fresh look after this morning’s guide
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 13:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → WAITING [2026-12-16 Wed 13:34]
+  Note: Private four-plate PDF ready for Tavis to review before publication. See review.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
