@@ -1,0 +1,17 @@
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.Box: none
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.agreement: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.axis_obstruction: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.follows: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.layer: none
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.layer_tables: propext, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.run_gap: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Adaptive.weight: none
+TavisRudd.Papers.OrderedAllocationTests.Readings.admissible: none
+TavisRudd.Papers.OrderedAllocationTests.Readings.empty_prefix: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Readings.erase: none
+TavisRudd.Papers.OrderedAllocationTests.Readings.exact_load: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Readings.fixed_gap: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Readings.fixed_tables: none
+TavisRudd.Papers.OrderedAllocationTests.Readings.reads: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Readings.strict: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.OrderedAllocationTests.Readings.term: propext, Classical.choice, Quot.sound

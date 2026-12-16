@@ -1,0 +1,2 @@
+import TavisRudd.Papers.OrderedAllocationTests.Combinatorics.Readings
+import TavisRudd.Papers.OrderedAllocationTests.PaperFacing.Adaptive
