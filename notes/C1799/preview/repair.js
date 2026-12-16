@@ -5,11 +5,11 @@
   if (!root) return;
   const story = document.querySelector('#repair .story');
   const caption = document.querySelector('#repair figcaption');
-  const [heading,lead,task,why,answer] = story.querySelectorAll('h2, :scope > p, summary, details p');
+  const [lead,task,why,answer] = story.querySelectorAll('.setup, .task, summary, details p');
   const contexts = [
     {
       label:'Storage', prefix:'D', noun:'drive', unit:'', roles:['Copy','Copy','Data','Parity'],
-      text:[heading,lead,task,why,answer,caption].map(el=>el.textContent),
+      text:[lead,task,why,answer,caption].map(el=>el.textContent),
       a:11, b:5, y:6, other:3, reference:'data block', mixed:'Parity',
       goal:'Find the bitwise XOR of two missing blocks. Only parity and the companion data block remain at each station.',
       same:'Both parity blocks use the same companion. Its two contributions cancel, leaving the XOR of the missing blocks.',
@@ -17,8 +17,7 @@
     },
     {
       label:'Parcel scales', prefix:'S', noun:'scale', unit:' kg', roles:['Net','Net','Crate','Gross'],
-      text:['How heavy is the parcel without its crate?',
-        'Two scales weigh a parcel before packing. A third records the empty crate, and a fourth weighs the loaded crate. All readings are in kilograms.',
+      text:['Two scales weigh a parcel before packing. A third records the empty crate, and a fourth weighs the loaded crate. All readings are in kilograms.',
         'Take both net scales offline. Which two readings still give the parcel’s weight? Switch to storage to see the same pattern of failures.',
         'Why subtraction works',
         'The gross weight includes the parcel and the crate. Subtract the empty crate’s weight to isolate the parcel.',
@@ -30,8 +29,7 @@
     },
     {
       label:'Visitor counters', prefix:'C', noun:'counter', unit:'', roles:['Public','Public','Staff','Total'],
-      text:['How many visitors entered the museum?',
-        'Two counters track visitors at the public entrance. Another counts staff. The final counter records everyone entering the building.',
+      text:['Two counters track visitors at the public entrance. Another counts staff. The final counter records everyone entering the building.',
         'Turn off the two public counters. Can you still count visitors? Then take the staff counter offline and see what information is lost.',
         'Why the total alone falls short',
         'Everyone enters exactly once, as a visitor or a staff member. Subtracting staff from the total gives the visitor count.',
@@ -53,7 +51,7 @@
   menu.setAttribute('role','group');
   menu.setAttribute('aria-label','Choose a setting');
   menu.innerHTML = contexts.map(c=>`<button>${c.label}</button>`).join('');
-  heading.before(menu);
+  lead.before(menu);
   const same = document.createElement('input');
   same.type = 'checkbox';
   same.checked = true;
@@ -183,7 +181,7 @@
   }
   function select(index) {
     context = contexts[index];
-    [heading,lead,task,why,answer,caption].forEach((el,i)=>el.textContent=context.text[i]);
+    [lead,task,why,answer,caption].forEach((el,i)=>el.textContent=context.text[i]);
     for (const group of [menu,mirror]) {
       [...group.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
     }

@@ -47,19 +47,22 @@ def generate(root, out, page, papers, paper_titles):
     # Entries come from the README in its original order. Keep the three
     # experiments separate from the three further reading suggestions.
     experiments = [
-        (1, 'clocks', 'Ten clocks', 'Where will ten noisy clocks spend their time?',
+        (1, 'clocks', 'Metastability without barriers', 'Metastability without energy barriers',
+         'Thirty arcs have exactly the same minimum energy. Yet under weak noise, ten coupled clocks spend nearly all their time near just six states, switching slowly between them.',
          'Nine clocks sit on a grid. Clocks in the same row or column attract one another. The others repel. A tenth clock attracts all nine.',
-         'Turn the hands together with the slider. Every position along this path has the same energy. What changes is how strongly the clocks resist a small push away from the path.',
+         'Move the slider between two of the six states. Every position along this path has the same energy. What changes is how strongly the clocks resist a small push away from the path.',
          'Why noise favours the junctions',
-         'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. Across the whole network, thirty arcs meet at six such junctions. As the noise weakens, the clocks spend nearly all their time close to those six states.',
+         'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. That extra room gives the junctions more statistical weight. Reducing the noise diffusivity by a factor of four makes the characteristic switching time about eight times longer in the weak-noise limit.',
          'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
-        (2, 'absence', 'Twelve missing points', 'Which words are hardest to correct?',
-         'A word has six positions, A to F, each holding a number from 0 to 10. Three checks on the word give its syndrome. Each point in the chart represents one nonzero syndrome direction.',
+        (2, 'absence', 'Identifying a code from deep holes', 'The hardest errors identify the Clebsch code',
+         'In the projective plane modulo 11, the fifteen lines joining the six vertices miss exactly twelve points. Those points form a conic that identifies the code up to reordering and rescaling its coordinates.',
+         'The code uses six positions, A to F, with arithmetic modulo 11. Three checks on the word give its syndrome. Each point in the chart represents one nonzero syndrome direction.',
          'One change reaches a labelled point. Two changes can reach any other point on a line joining a pair. Draw all fifteen lines with the slider. The twelve points still circled in rust need three changes. Words that far from the code are called deep holes.',
          'Why the last twelve matter',
-         'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
+         'The twelve points satisfy XZ = Y² modulo 11. Start with any six points in this plane, no three on a line. If all the points their lines miss lie on a conic, the original six must be a projective copy of the Clebsch hexagon.',
          'The hexagon labels pairs only. The grid shows coordinates modulo 11, with the points at infinity in the strip.'),
-        (3, 'repair', 'Recovery & composition', 'Can you recover a block after both replicas fail?',
+        (3, 'repair', 'Two-block repair tests', 'Two-block tests predict repair costs in larger codes',
+         'For one locally recoverable symbol, testing just two blocks tells us how cheaply a repair can use outside help and how cheaply it can depend on that help. The prediction holds for any finite number of blocks.',
          'A drive has failed. The missing block is 1011. Two other drives each hold a copy. Drive 3 holds a different block, and drive 4 holds parity, a bit-by-bit comparison of the two blocks.',
          'Take drives 1 and 2 offline. Can the cluster still serve a read? Now take drive 3 offline too. Bring the drives back one at a time and watch how many readers the cluster can serve at once.',
          'How XOR rebuilds the block',
@@ -77,7 +80,7 @@ def generate(root, out, page, papers, paper_titles):
         source = f'<a class="paper-source" href="{overview}">{title}</a>'
         return source + markdown(links.replace('[Paper]', '[PDF]'))
 
-    for n, (index,key,short,title,lead,task,why,answer,note) in enumerate(experiments, 1):
+    for n, (index,key,short,title,finding,lead,task,why,answer,note) in enumerate(experiments, 1):
         field, links, _, _ = items[index]
         inset = ''
         if key == 'absence':
@@ -96,7 +99,8 @@ def generate(root, out, page, papers, paper_titles):
             lead, inset = define_terms(lead), define_terms(inset)
         html.append(f'''<section class="exhibit" id="{key}">
 <div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
-<h2>{title}</h2><p>{lead}</p><p>{task}</p>{inset}
+<h2>{title}</h2><p class="finding"><strong>{escape(finding)}</strong></p>
+<p class="setup">{lead}</p><p class="task">{task}</p>{inset}
 <details><summary>{why}</summary><p>{answer}</p></details>
 <div class="dest">{destinations(links)}</div></div>
 <figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>
@@ -104,7 +108,7 @@ def generate(root, out, page, papers, paper_titles):
         if key == 'repair':
             html.append("""<section id="compose" class="switching">
 <div class="eyebrow">Composition · two stations</div>
-<h3>Can we skip a step by working together?</h3>
+<h3>Combining measurements can halve the work</h3>
 <div id="composition"></div>
 <details><summary>What must each station tell the other?</summary>
 <p>A cost alone leaves out what a reading measures. Each station can say which
