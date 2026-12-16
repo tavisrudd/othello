@@ -1,0 +1,376 @@
+#+title: C1705 · A dual descent and a supersingular test at 29
+#+date: 2026-12-15
+
+* What the test gives
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc89b3f18088
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+For 176c2 put p = 29, k = F_p, V = E[p], ε = det V,
+T = Sym⁵ T_p(E)(−2), W = T/p. Use the full residual image and
+the saturated two-class lower bound from [[file:../C1690/2026-12-15-detector.org][C1690]].
+The question here is the algebraic upper bound at 29 for
+=sym5-fano-selmer=. This attack bypasses moving levels. It gives
+no comparison for v_w and no new analytic vanishing theorem.
+
+Here are sufficient certificates in priority order.
+
+1. Find two principal divisor relations in the field N below whose
+   projections at p to one of three specified two-dimensional spaces
+   are independent. Ordinary units work. There is a larger class of
+   permitted relations. This proves the image of the integral Selmer
+   lattice modulo p at p has dimension at most two, regardless of
+   class groups. One relation with a nonisotropic projection suffices.
+2. Exclude strict classes, for instance by the projected ideal
+   generation and rank test below on the *same field*. Together
+   these imply rank two, and A,B give a basis of the integral
+   Bloch–Kato lattice. This does not assert a bound for the finite
+   quotient of the divisible-coefficient Selmer group.
+3. A complementary direct test on a different field M uses at most
+   one generic completely split prime for the global moment in the
+   small candidate case. It requires more unit information.
+
+No unit witness or class certificate has been obtained. The
+second step looks particularly expensive. A local success alone
+would isolate a strict obstruction.
+
+* The three local planes
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc883941c60e
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Reduction of y² = x³ − x² − 77x + 289 gives x³ − x² + 10x − 1
+on the right. By inspection against the nonzero squares
+±1, ±4, ±5, ±6, ±7, ±9, ±13, the nonzero-square abscissae are
+0,1,2,5,6,8,10,−1,−2,−3,−4,−6,−7,−14 and the only root is 4.
+There are 30 points including infinity, so a_p = 0.
+
+At 2, potential good reduction and nontrivial wild inertia give
+−1 in inertia. At 11 split multiplicative reduction with Tate
+parameter valuation three gives a full transvection and Frobenius
+11³ ≠ 1 on the W-invariant line. These use the curve data in
+[[file:../C1308/report--seven-adic-selmer-descent.org][the seven-descent]]. Thus at both places H⁰(W) = H¹(W) = 0,
+by W ≃ W*(1), local duality and Euler characteristic. Away from
+2,11,p the integral Selmer lattice reduces into unramified
+cohomology since inertia acts trivially and T is torsion free.
+Take the lattice to be the inverse image of the rational finite
+group. It is saturated and its reduction injects in global H¹(W).
+Write R for global H¹(W) unramified outside 2,11,p. Localization
+at p of R is totally isotropic by reciprocity for the symmetric
+local Tate form (alternating coefficients and odd cohomological
+degree). Its dimension is at most three by local duality and the
+six-dimensional local calculation below. In fact it equals three
+by Poitou–Tate, applying exactness with only the p-condition
+changed from zero to unrestricted and using mutual annihilation
+of these conditions. The upper bound suffices.
+
+In the crystalline module of T_p(E) over Q_p with p inverted,
+choose a generator x of the exceptional filtration line and put
+y = φx. Since φ² is a scalar of odd valuation, x,y form a basis.
+In the fifth symmetric power, twisted as above, the three spans
+of monomials indexed by {i,5−i}, i = 0,1,2, split both φ and the
+filtration. Their filtered projections lift by crystalline full
+faithfulness. Each rational summand has one negative and one
+nonnegative Hodge–Tate weight in the convention wt(ε) = −1.
+The invariant pairing pairs complementary monomials.
+
+By Serre's supersingular inertia theorem (1972, §1,
+in the [[https://static1.squarespace.com/static/57bf2a6de3df281593b7f57d/t/600db4f1676f6519410f71e9/1611511026377/serre_1972_translation.pdf#page=21][English translation]], height-two case), inertia on V is
+the full nonsplit Cartan C of order 840. Its characters are the
+fundamental character and its 29th power. On W the exponents are
+5 + 28i − 60, hence the three distinct Frobenius pairs
+(−55,85), (−27,57), (1,29) modulo 840. The rational projections
+preserve T. Indeed a lift of a generator of C has characteristic
+polynomials on the summands integral by stability of their
+intersection lattices, pairwise coprime modulo p by distinctness,
+and the Chinese remainder projectors preserve T. Each summand
+must reduce to one Frobenius pair. Their precise order is irrelevant.
+
+Thus H¹(Q_p,W) is an orthogonal sum of three nonsingular planes
+P_i, of dimension two by the local Euler formula and absence of
+invariants. The reduction of the local integral finite condition
+is the sum of one isotropic line in each. Indeed the Bloch–Kato
+dimension formula gives one for each rational factor, reduction
+is injective modulo p on its saturated lattice, and finite
+conditions annihilate each other under Tate duality. Denote the
+resulting maximal isotropic three-space by L.
+
+If a subspace of H¹(Q_p,W) orthogonal to loc R projects onto a
+whole P_i, then loc R cannot equal L. Otherwise every element of
+that subspace lies in L = L^⊥. A single projected vector of
+nonzero self-pairing gives the same contradiction. Consequently
+dim(loc R ∩ L) ≤ 2. The test avoids identifying any of the three
+finite lines.
+
+* One field for both tests
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc872b6915f7
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Take the degree-30 line field K and write a for the character on
+the line, b = ε/a. Put χ = a⁻⁵ ε³ = a⁻² b³, θ = ε/χ = a³ b⁻².
+Each has order 28. Write N/K for the cyclic extension cut out by
+χ and Δ for its Galois group. N has degree 840 over Q. The
+convention for eigenspaces is σu = χ(σ)u in additive notation.
+Set I = Ind χ from K to Q. As in [[file:../C1704/cost.org][C1704]], homogeneous functions
+of degree five with determinant twist ε³ give an exact sequence
+
+  0 → W → I → U = Sym²³ V ⊗ ε³ → 0,
+
+the last map summing f(v)v²³ over nonzero vectors v. Summing
+degree-28 monomials gives zero, and Vandermonde gives surjectivity.
+U is absolutely simple with no invariants, so H¹(W) embeds in H¹(I)
+globally. The dual twisted map I*(1) → W is surjective.
+
+A strict class in R has zero localization at p. Its Shapiro image
+in H¹(K,χ) restricts to an everywhere unramified additive
+character on N with f(σD) = χ(σ)f(D) on ideal classes D. Restriction
+is injective since 28 is invertible. In particular the strict
+kernel injects into the dual of (Cl(N)/p)_χ. No ray modulus is
+needed for this step.
+
+On the other side H¹(Q,I*(1)) = H¹(K,θ) is the χ-part of
+N×/N×ᵖ by Kummer and prime-to-p descent. Map such a class to
+H¹(Q,W). A χ-unit gives a global class unramified outside 2,11,p.
+Thus its localization is orthogonal to loc R. More generally use
+a χ-projected principal divisor whose resulting W-class is
+unramified away from 2,11,p. One can test this on valuations alone
+at every other prime ℓ by applying the dual induced map on singular
+cohomology. This admits arbitrary support at primes where Frobenius
+has no eigenvalue one on W, since there H¹(Q_ℓ,W) vanishes.
+
+* Local implementation without a global Galois closure
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc869d6fbf5b
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Put D = Q_p(E[p]). The decomposition group is the Cartan normalizer
+of size 1680 since Frobenius acts by the 29th power on C. The
+Cartan acts freely and transitively on embeddings of N, since
+its intersection with a line stabilizer is scalar and χ(zI) = z.
+Thus N has a unique p-place, totally tamely ramified of degree
+840. The local extension D/N_p is unramified quadratic. Its
+Galois group H is generated by a reflection. Restricting to the
+decomposition group identifies I*(1) with induction of ε from H.
+
+Use D×/D×ᵖ as a k-vector space and let e_i project onto a pair
+of C-characters with exponents (−55,85), (−27,57) or (1,29).
+For two χ-elements from N, restrict their Kummer images to D.
+The rank over k of their e_i projections equals their rank in
+the corresponding P_i after the dual induced map. To see this,
+the three pairs are irreducible representations of the normalizer
+and remain irreducible over the algebraic closure (the reflection
+exchanges distinct characters). Each occurs once in I*(1), by
+restriction to C, so the dual map identifies the matching summand
+with that of W. Under Shapiro and restriction the cohomology is
+read as H-invariants in D×/D×ᵖ, by taking the identity coset in
+the induced representation. More explicitly the C-coordinates
+of a restricted class are the C-translates of its identity
+coordinate, after factoring off ε to put the coefficient μ_p in
+Kummer theory. Projecting the coefficient to exponents j therefore
+picks out Kummer exponents 30−j. Each displayed pair is fixed
+as a set by this operation. Equivalently use
+(H¹(D,μ_p) ⊗ I*(1)(−1))^Gal(D/Q_p) and evaluation at the identity.
+This also explains why using a raw unit coefficient before
+projection could give a false positive.
+
+For a depth implementation use the usual tame fundamental character
+on a uniformizer. Principal units in D have nonzero graded pieces
+modulo pth powers for 1 ≤ d < 870 with 29 ∤ d, each with residue
+space F_{29²}, and possibly a last piece at 870. Indeed on depth
+r the p-power map starts at min(29r,840+r), with bijective leading
+map except at r = 30, and log/exp applies above 30. Valuations
+and the last piece have exponents 0 and 30, irrelevant here.
+On depth d the exponents are d,29d modulo 840 after scalar
+extension. The three projected pairs therefore have depth sets
+
+  (785,85), (813,57), (1,869).
+
+In the last pair 29 itself is eliminated by the p-power map.
+Use both graded pieces, or compute dependence in the filtered
+quotient directly. For H-fixed vectors each graded piece has
+dimension one over k by unramified descent (a semilinear
+involution on F_{29²}). In particular different nonzero leading
+depths within one projected pair suffice.
+
+* Shared relation matrix
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc8554ac3f33
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Let B be a finite set of rational primes outside 2,11,p, enlarged
+to contain the good support of every principal divisor used.
+At each ℓ in B take the image of the unramified map
+
+  W/(F_ℓ−1)W → I/(F_ℓ−1)I.
+
+It need not be injective. Identify the target by local Shapiro
+and restriction as χ-equivariant functions on N-primes above ℓ.
+Indeed on each K-prime a nontrivial χ on Frobenius leaves zero
+coinvariants, and a split prime gives one free orbit of Δ.
+Let X be the direct sum of the images. At 2 and 11 a strict
+class has zero values, as at p. For a row α in (N×/N×ᵖ)_χ take
+its principal divisor modulo p at B, viewed as a functional on X
+by summing valuations times function values. Use a common
+normalization on every orbit, for example sum over all N-primes
+and divide by 28. Allow arbitrary support at 2,11,p.
+
+- If the rows span X*, all evaluations of strict classes on B
+  vanish by the principal ideal relation. If the projected classes
+  of primes over B and 2,11,p generate (Cl(N)/p)_χ, the strict
+  kernel is zero. More economically one only needs generation
+  modulo classes already known to be killed by strict characters.
+  A relation rank without generation is insufficient.
+- Every linear dependence of rows in X* supplies an allowed
+  Kummer combination for the local test, even if its actual
+  divisor is nonzero. Indeed at each ℓ in B it annihilates every
+  unramified W-class. Restriction/corestriction, Shapiro and
+  the Kummer valuation pairing identify this with local duality
+  against the image in H¹(W), up to the same invertible factor.
+  Unramified conditions are their own annihilators at good ℓ.
+  Thus this combination works unconditionally without generation.
+  A computed relation matrix should retain its left kernel.
+
+For example if F_ℓ = 1 the 30 line values must lie in a
+six-dimensional polynomial evaluation space. One may discard
+24 conditions per such prime in a search for admissible
+divisors. At a more frequent simple split Frobenius with exactly
+one line satisfying χ = 1 there need be no saving on that line.
+In particular a random small element of N is unlikely to be a
+witness just because its principal divisor is known.
+
+* Size and feasibility
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc84a765e210
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+The signature of N is (28,406). Complex conjugation fixes two
+lines and acts trivially on just one χ-fibre. Its absolute
+discriminant is
+
+  2^1680 · 11^784 · 29^839.
+
+At 2 every nonidentity inertia element acts freely on the 840
+cosets. Indeed inertia embeds in SL₂(k) with order prime to 29,
+and a fixed coset would require a⁻⁵ = 1, hence a = 1 and the
+element is trivial. The same fixed-space proportion holds for
+V at every nontrivial ramification group. Thus the Artin
+conductor is 840/2 times the elliptic exponent four. At 11
+there are 28 fixed points and 28 orbits of length 29. At p
+use tame total ramification. Likewise the induction to Q of a
+faithful complex character of Δ has conductor
+2^60 · 11^28 · 29^30. At 2 its invariants at each nontrivial
+ramification group vanish, at 11 it has two inertia orbits
+with trivial stabilizer character, and at p the scalars rule
+out invariants.
+
+At 29 the class-number factor of interest in the rational
+product is the faithful part of
+
+  h(N) h(N₂) / (h(N₁₄) h(N₄)),
+
+where N_j has degree j over K. This follows by restriction and
+norm at degrees prime to 29 and inclusion-exclusion on character
+orders. A zero 29-valuation suffices. Unlike the sextic case
+in [[file:../C1308/report--relative-class-number.org][C1308]], this groups twelve primitive characters. Each has
+unit multiplicity 15 (14 complex places of K and one of its
+two real places). Even one primitive Hecke conductor has square
+root above 10^45 before archimedean normalization. This makes
+an analytic replay an unattractive first experiment.
+
+For scale only, a hypothetical generation cutoff 12 log²|disc N|
+would reach about 410 million. No assertion of unconditional
+generation at this bound is made. Work directly over K wherever
+possible. Only primes split completely in N/K contribute free
+Δ-orbits and the expected fraction among K-primes is 1/28 by
+Chebotarev. The projected test saves a factor 28 in columns on
+each free orbit but even a conditional generation proof can
+remain large. First try local witnesses with no cutoff obligation.
+Keep conditional generation distinct from a proof.
+
+* Complementary approach and the one-prime lemma
+:PROPERTIES:
+:ID: org:01a27cb1-03ad-7775-8669-dc83a4bf0883
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+Let M instead be the field cut out by θ over K. Then H¹(Q,I)
+is described by θ-Kummer classes on M. It is again totally
+ramified at p by the scalar calculation. Candidates unramified
+off p in H¹(K,χ) are bounded by the space of elements of M×/M×ᵖ
+whose valuations vanish modulo p away from p, in the θ-part.
+It has dimension 15 + δ where δ = dim Cl(M)[p]_θ. The p-place
+is fixed by Δ_M = Gal(M/K), so contributes no θ-direction.
+There is no μ_p in M since ε does not factor through θ on
+the Borel. The unit dimension is as above. The two bad places
+cause no issue for global W-classes by local vanishing.
+
+Let r be the rank on this candidate space of the global moment
+to H¹(Q,U). At any prime totally split in Q(E[p]), outside
+ramification, evaluate its 30 Kummer symbols in a common basis
+and apply the 24-row moment. Conditional on complete splitting,
+the resulting matrix on a basis modulo the moment kernel has
+the rank distribution of a uniform 24 by r matrix over k.
+
+Indeed restriction to the elliptic kernel is injective on
+H¹(Q,U) by central −1 acting by −1. The joint image on that
+kernel is a submodule of U^r. Absolute simplicity and independence
+give the full module by Schur's lemma. Apply Chebotarev to
+this finite image together with the elliptic image, observing
+that the rank event is conjugacy invariant. Thus for r ≤ 24
+the full-rank density is ∏_{i=0}^{r−1}(1−29^{i−24}).
+When δ = 0, r ≤ 12 since R has dimension at least three.
+One split prime then achieves the actual rank with relative
+density exceeding 1−29^{−12}/28. The prime is a witness only
+for the measured rank, never for an unproved candidate bound.
+
+A cheaper choice uses Frobenius g conjugate to diag(1,−1),
+i.e. ℓ ≡ −1 with trace zero modulo 29. The prime density
+is 1/784 by the diagonal centralizer, compared with 1/682080
+for complete splitting. On W, I, U the coinvariant dimensions
+are respectively 3,15,12 by the monomial bases and exactness
+for the involution. There are fourteen quadratic line-field
+places and two rational ones, only one of the latter having
+trivial χ on Frobenius. For the symbols use the local Shapiro
+coordinates (evaluate on the appropriate power of Frobenius,
+then invert the coinvariant Shapiro map). The same proof gives
+a uniform 12 by r rank law. Indeed vary a fixed lift of g by
+the elliptic kernel, then project the translated tuple to
+coinvariants. For δ = 0 the full-rank density exceeds 27/28.
+This is the first choice for a direct moment test.
+
+If δ = 0 and the measured rank is 12, the remaining three
+classes equal the image of R by dimension. Here the rank
+argument only needs containment of R in the moment kernel.
+Check whether their local images project onto a full plane P_i,
+using the same tame calculation for I in place of I*(1)
+(the map is now injection of W). This proves the last cut.
+This direct route requires a complete candidate bound and
+enough global units before the local test, unlike the dual test.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27cb1-03ac-7371-b87d-fb420037ef96
+:ADDED: [2026-12-15 Tue 19:31]
+:END:
+
+- The local plane test uses the coincidence a_p = 0 and
+  multiplicity-free tame inertia. The apparently missing depth
+  29 is accounted for by depth 869. Which projections of actual
+  global relations survive remains unmeasured.
+- The same principal divisor matrix handles both strict classes
+  and the local obstruction. Quotienting by rational Frobenius
+  relations explains why searching only for honest units is
+  unnecessarily restrictive. It does not settle generation.
+- The strict obstruction cannot be seen by local rank alone.
+  The next discriminating experiment is a small relation set
+  with local images at depths 1 and 869 or either other pair,
+  retaining all divisor dependencies. No class-group vanishing,
+  density of surviving graphs or new Bloch–Kato equality follows
+  from these reductions alone.
