@@ -1,0 +1,202 @@
+#+title: C1731 | The split auxiliary graph admits a quadratic local functional
+#+date: 2026-12-15
+
+* Local assertion
+:PROPERTIES:
+:ID: org:01a27d7c-eb1c-7583-adec-919d7a87a775
+:ADDED: [2026-12-15 Tue 23:14]
+:END:
+
+At a split place with residue cardinality \(Q=1\bmod 29\), write
+\(K\) for the local field, \(O\) for its integers and \(\pi\) for a
+uniformizer. Take \(G=\mathrm{GL}(A\oplus B)\) with both summands of
+dimension three and \(H=\mathrm{GL}(A)\) fixing B pointwise. Use the
+standard integral frames, identifying their reductions. Let \(g_*\)
+carry the standard lattice to
+\[
+     \pi^{-1}\{(x,y)\in O^3\oplus O^3:\bar x=\bar y\}.
+\]
+Let M be a stable lattice in a characteristic-zero irreducible
+spherical representation with primitive spherical vector v. Assume
+the six Satake roots are units with pairwise distinct residues. Allow
+finite coefficient extension with residue field k of characteristic
+29. Write \(\bar M\) for reduction modulo the coefficient prime.
+
+Choose a tame character \(\chi:K^\times\to C_{29}=\langle\sigma\rangle\)
+surjective on units, and put \(R=k[C_{29}],\ I=(\sigma-1)\).
+There is an H-equivariant linear map
+\[
+      \bar M\longrightarrow I^2\subset R
+\]
+for the action by \(\chi\circ\det\), carrying \(g_*v\) to a generator
+of \(I^2\). Indeed the coefficient square moment on
+\((\sigma-1)^2\) equals 2 and kills \(I^3\) by third differences.
+This tests whether a quadratic period is possible locally. It supplies
+no nonvanishing assertion about the actual global period.
+
+* From an arbitrary stable lattice to induction
+:PROPERTIES:
+:ID: org:01a27d7c-eb1c-7583-adec-919ca528d1c8
+:ADDED: [2026-12-15 Tue 23:14]
+:END:
+
+Use the ordered basis alternating A and B, upper triangular Borel
+with unipotent radical N, and Iwahori J upper triangular on reduction.
+The class of v in the N-coinvariants of M is primitive. Otherwise
+in \(\bar M\) averaging v by \(a^{-n}N(O)a^n\) would give zero for
+some n, with \(a=\mathrm{diag}(\pi^5,\pi^4,\ldots,1)\). Indeed these
+groups exhaust N and each is compact pro-residue-characteristic.
+Conjugating gives \(e_{N(O)}a^nv=0\) modulo the coefficient prime.
+By Iwahori factorization this average is the sum operator for
+\(Ja^nJ/J\) on v divided by its cardinality, a power of Q. The
+upper unipotent representatives suffice because the lower and diagonal
+parts lie in the stabilizer. But the sum operator is invertible on
+\(M^J\). In the Iwahori presentation its reduced-word factors are
+length-zero elements or simple operators satisfying
+\((T+1)(T-Q)=0\). These identities of sums on fixed vectors hold
+integrally by restriction from characteristic zero. This would make
+v divisible in M.
+
+Taking coinvariants embeds \(M_N\) in the characteristic-zero
+Jacquet module by the same compact averaging. As in
+[[file:local-w.org][the inert calculation]], the Bruhat filtration on a principal
+series gives torus characters indexed by permutations of the Satake
+roots, up to modulus factors. The irreducible spherical subquotient
+retains a subset. All have multiplicity one and separate modulo the
+coefficient prime since the modulus contributes only common factors
+in each coordinate. Integral polynomials in the torus translations
+therefore project to each line. Some projection of v stays primitive
+and generates the projected lattice, since it lies on a line.
+Normalize its coordinate to one. Its reduction gives a functional
+\(\ell\) transforming by an unramified Borel character. Thus
+\[
+        m\mapsto [g\mapsto\ell(g^{-1}m)]
+\]
+maps \(\bar M\) equivariantly to smooth functions with right Borel
+character the inverse of that character. It sends v to the spherical
+section taking value one at the identity. Denote the six character
+values on the coordinate uniformizers in consecutive pairs by
+\((\alpha_i,\beta_i)\). In particular \(\alpha_i\ne\beta_i\).
+
+* A rank-two computation
+:PROPERTIES:
+:ID: org:01a27d7c-eb1c-7583-adec-919b93de9cc1
+:ADDED: [2026-12-15 Tue 23:14]
+:END:
+
+Work in \(R'=R/I^{27}\), identified with \(I^2\) by multiplication
+by \((\sigma-1)^2\). For one pair use right upper triangular
+equivariance by
+\(\alpha^{\mathrm{val}(b_{11})}\beta^{\mathrm{val}(b_{22})}\).
+Put
+\[
+ x^\natural=\begin{pmatrix}x&0\\1&1\end{pmatrix},\qquad
+ D(f)=\int_{K^\times}\chi(x) f(x^\natural)\,d^\times x
+\]
+with volume one on \(1+\pi O\), summing by valuation annuli.
+The integral of the character on units is zero since
+\[
+           \tfrac{Q-1}{29}\sum_{a=0}^{28}\sigma^a
+                =\tfrac{Q-1}{29}(\sigma-1)^{28}=0
+                     \quad\text{in }R'.
+\]
+Each sufficiently remote annulus contributes zero. Near zero write
+the columns as \(((x,1),(1,0))\) followed by an upper triangular
+change whose diagonal is \((1,-x)\). Near infinity use columns
+\(((1,1/x),(0,1))\) and diagonal \((x,1)\). Local constancy gives
+independence of the unit part in either tail. Translation on the left
+by \(\mathrm{diag}(t,1)\) acting on functions by inverse argument
+therefore scales D by \(\chi(t)\).
+
+D kills the spherical section and its translates to any split lattice,
+by independence of the unit part. On the elementary graph use
+\(g=\left(\begin{smallmatrix}\pi^{-1}&0\\\pi^{-1}&1\end{smallmatrix}\right)\).
+The first column of \(g^{-1}x^\natural\) is \((\pi x,1-x)\)
+and the determinant is \(\pi x\). Hence the translated spherical
+section has value
+\[
+     \alpha^m\beta^{1+\mathrm{val}(x)-m},\qquad
+     m=\min(1+\mathrm{val}(x),\mathrm{val}(1-x)).
+\]
+Only the unit annulus contributes. Its value is \(\beta\) except
+on \(1+\pi O\) where it is \(\alpha\), so D gives \(\alpha-\beta\).
+
+* Pairing the flags
+:PROPERTIES:
+:ID: org:01a27d7c-eb1c-7583-adec-919a3311fb1c
+:ADDED: [2026-12-15 Tue 23:14]
+:END:
+
+Keep the standard flag in B. For a full flag in A choose an adapted
+frame h, viewed as a matrix on A with B fixed. Given a section f
+above, apply the three D's to
+\[
+     (g_1,g_2,g_3)\mapsto f(h\,\mathrm{diag}(g_1,g_2,g_3)).
+\]
+Here the blocks refer to the alternating basis. This is tensor
+evaluation, well defined since restriction to the product of the three
+compact groups is locally constant, hence a finite sum of pure tensors.
+Multiply the result by \(\chi(\det h)\). Changing frame on the right
+by an upper triangular A-matrix introduces inverse diagonal characters
+from the three D's. The strict block upper part can be moved right
+through all three blocks and acts trivially. Thus the corrected
+expression is independent of frame.
+
+Average this locally constant function of the flag with the invariant
+k-valued probability. To see invariance, the usual compact integral
+probability gives equal weights on flags modulo every \(\pi^m\),
+with denominators
+\((Q+1)(Q^2+Q+1)Q^{3(m-1)}\), units modulo 29. In the lower
+unipotent chart around an integral frame the probability is constant
+density for additive measure on three coordinates, the same at every
+frame by compact invariance. Any fixed A-translation in source and
+target charts multiplies volumes on sufficiently small balls by
+absolute Jacobians, powers of Q and hence one after reduction.
+Indeed the coordinate map is rational and invertible on these
+charts near each point, so on small enough balls its image is the
+translate of the image ball under its differential by the inverse
+function theorem. Compactness suffices for a finite partition.
+This proves invariance modulo 29. The determinant correction therefore
+gives the required H-character on the average.
+
+For the translated spherical vector evaluate using integral frames h.
+The restriction to the three blocks is the product of spherical
+sections translated to the three graded lattices of \(h^{-1}g_*\)
+in the standard paired flag. Indeed choose a lattice basis adapted
+to intersections with successive paired subspaces. Its matrix is
+block upper triangular with precisely those diagonal lattice bases,
+and the strictly upper factor moves through the argument into the
+right Borel. Equivalently grade the original graph lattice in the
+moving frame.
+
+In the common residue three-space let \(U_i\) be the intersection of
+the reduced i-planes of the two flags. In grade i the enlargement of
+the integral plane has residue subspace \(U_i/U_{i-1}\), mapped by
+the two projections to the graded lines. This follows by lifting the
+two residue representatives separately inside their integral
+i-planes. For a nonzero contribution every such subspace must be
+a nonaxis line, since all other possibilities give split lattices.
+Thus \(\dim U_i=i\) for each i, precisely coincidence of the flags
+on reduction. On that residue cell choose h congruent to the identity,
+so each graded lattice is the elementary graph and the correction is
+one. The resulting average is
+\[
+       \frac{1}{6}\prod_{i=1}^3(\alpha_i-\beta_i)\ne0 .
+\]
+This is a unit even before taking its image in \(I^2\).
+
+* Root check for 349
+:PROPERTIES:
+:ID: org:01a27d7c-eb1c-7583-adec-919972babac6
+:ADDED: [2026-12-15 Tue 23:14]
+:END:
+
+By the point-order argument of [[file:square.org][the square test]] the elliptic
+trace is 14 and determinant one modulo 29. Write the roots as
+\(u,u^{-1}\). Coincidence among \(u^{\pm1},u^{\pm3},u^{\pm5}\)
+would give order dividing one of \(2,4,6,8,10\). For orders
+\(1,2,3,4,6\) the trace belongs to \(0,\pm1,\pm2\). Order eight
+requires trace square 2. Orders five and ten require
+\(t^2\pm t-1=0\). But \(14^2=22\bmod29\) and
+\(22\pm14-1=6,7\bmod29\). This checks distinctness, unchanged
+by a common normalization or inversion.
