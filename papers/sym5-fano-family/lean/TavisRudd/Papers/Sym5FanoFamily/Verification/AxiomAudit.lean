@@ -73,6 +73,15 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.scalar_card
 #print axioms TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.adapted
 #print axioms TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order
+#print axioms TavisRudd.Papers.Sym5FanoFamily.BasisTransport.family
+#print axioms TavisRudd.Papers.Sym5FanoFamily.BasisTransport.realizes
+#print axioms TavisRudd.Papers.Sym5FanoFamily.BasisTransport.joint
+#print axioms TavisRudd.Papers.Sym5FanoFamily.BasisTransport.continuous
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.Coordinates
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.coordinates_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.Realizes
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.of_joint
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent
 
 set_option pp.deepTerms true
 
@@ -142,3 +151,12 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.scalar_card
 #check @TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.adapted
 #check @TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order
+#check @TavisRudd.Papers.Sym5FanoFamily.BasisTransport.family
+#check @TavisRudd.Papers.Sym5FanoFamily.BasisTransport.realizes
+#check @TavisRudd.Papers.Sym5FanoFamily.BasisTransport.joint
+#check @TavisRudd.Papers.Sym5FanoFamily.BasisTransport.continuous
+#check @TavisRudd.Papers.Sym5FanoFamily.Transport.Coordinates
+#check @TavisRudd.Papers.Sym5FanoFamily.Transport.coordinates_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.Transport.Realizes
+#check @TavisRudd.Papers.Sym5FanoFamily.Transport.of_joint
+#check @TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent

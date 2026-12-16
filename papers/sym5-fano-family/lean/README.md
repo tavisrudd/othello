@@ -20,6 +20,14 @@ For the integral image, see `Lift.integral_image` in
 residual and topological hypotheses below, for every pair x,y in T
 there is one n in ker q with b(n) = x and c(n) = y.
 
+For the prescribed inclusion N ⊆ M, start with
+`Transport.of_independent` in `PaperFacing/Transport.lean`. It takes
+the initial integral basis and two continuous cocycles with independent
+residual classes. It produces adapted bases, the index formula, and
+one number field of degree |M/N|⁶ realizing exactly M in the resulting
+coordinates. Its degree divides that of every finite intermediate
+field where the divided pair is integral.
+
 Of 2 selected proof passages, 2 are fragments. The companion concerns
 the algebraic steps in the proofs of `thm:cofinite` and
 `thm:division-degree`. Neither conclusion is formalized in full.
@@ -94,8 +102,8 @@ The positive index yields finite dimensionality.
 ## Which combinations become integral?
 
 Use `ExactLattice.exact_of_independent` in
-`PaperFacing/ExactLattice.lean`. Write α, β in the **original**
-integral basis, before dividing the two directions. The integral
+`PaperFacing/ExactLattice.lean`. Write α, β in the **undivided**
+basis of the two directions supplied to this result. The integral
 classes over the constructed field are exactly those with
 
     ‖α p^a‖ ≤ 1     and     ‖β p^d‖ ≤ 1.
@@ -129,12 +137,29 @@ z of M with yᵢ = p^(aᵢ) zᵢ after absorbing the units into z.
 The same diagonal entries give s = |M/N| = p^(a₀+a₁), including unit
 entries. For a free rank-six lattice the two division targets therefore
 have product order s⁶. This supplies the numerical identity used above.
-Transporting the arithmetic cocycles and joint image to the resulting
-basis is a separate step.
+The next step uses these same bases for the cocycles.
+
+## Changing the cocycles
+
+Write E for the initial basis of N. Extend the two original cocycles
+linearly to a family B on N. For any linear map L from N to T, choose
+a single g in the full kernel realizing L(E₀) and L(E₁). Evaluation
+at g is linear and agrees with L on E, so B(n)(g) = L(n) for all n.
+Now prescribe L on the adapted basis y. This proves joint attainment
+for B(y₀), B(y₁). Each is a continuous integral linear combination of
+the original cocycles. See `BasisTransport.realizes` and
+`BasisTransport.joint` in `Cohomology/BasisTransport.lean`.
+
+In `Transport.Realizes`, α and β are coefficients on **y**. The
+predicate `Transport.Coordinates` asks for an element of M with
+coordinates (α p^a₀, β p^a₁) on the larger basis z, called w in Lean.
+The same field works for every α and β. The arithmetic identification
+of the initial pair with E in the paper’s rational plane remains an
+input to this comparison.
 
 ## Independence and the basis
 
-Two steps explain the independence input in this application. An
+The combined theorem uses residual independence only on E. An
 invertible change of integral lattice basis stays invertible after
 reduction, so it preserves residual independence. Forgetting continuity
 also preserves independence in degree one. If a combination of
@@ -215,8 +240,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the sixty-six declarations. The diagonal example uses no axioms.
-The other sixty-five use only `propext`,
+each of the seventy-five declarations. The diagonal example uses no axioms.
+The other seventy-four use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 

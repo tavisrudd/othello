@@ -1,5 +1,9 @@
 # Fully qualified terminal: exact kernel-reported axiom list
 TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.BasisTransport.continuous: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.BasisTransport.family: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.BasisTransport.joint: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.BasisTransport.realizes: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Combination.InLattice: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Combination.Integral: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Combination.necessary: propext, Classical.choice, Quot.sound
@@ -62,6 +66,11 @@ TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom: propext, Classical.choic
 TavisRudd.Papers.Sym5FanoFamily.Translations.kernelImage: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.mem_kernelImage: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Translations.stable: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Transport.Coordinates: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Transport.Realizes: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Transport.coordinates_iff: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Transport.of_joint: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Witness.Pointwise: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Witness.integral: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Witness.sufficient: propext, Classical.choice, Quot.sound

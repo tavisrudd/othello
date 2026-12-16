@@ -20,3 +20,5 @@ import TavisRudd.Papers.Sym5FanoFamily.Cohomology.Witness
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.ExactLattice
 import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.ElementaryDivisors
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.AdaptedBasis
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.BasisTransport
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Transport

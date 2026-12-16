@@ -43,7 +43,7 @@ variable {Ω : Type} [Field Ω] [Algebra ℚ Ω]
   {T : Rep ℤ_[p] (Ω ≃ₐ[ℚ] Ω)} [TopologicalSpace T]
   {V : Rep ℚ_[p] (Ω ≃ₐ[ℚ] Ω)}
 
-/-- A single finite field attains the degree bound for the adapted
+/-- A single number field attains the degree bound for the adapted
 pair. Every competing degree is divisible by the sixth power of the
 index. The criterion covers all rational combinations at once. -/
 def Realizes (w : Module.Basis (Fin 2) ℤ_[p] M) (a : Fin 2 → ℕ) (index : ℕ)
