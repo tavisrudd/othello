@@ -1,0 +1,102 @@
+#+title: C1732 • Excluding a three-vertex path • 2026-12-15
+
+Use [[file:matching.org][the tight matching lemma]]. A tight missing graph cannot
+have a component y−x−z on three vertices. Delete vertices
+of missing degree two elsewhere until everything else is
+a matching. Deleting x would leave the tight matching on
+twelve sites, y,z both singletons. Call it the base.
+
+* No unbalanced comparison
+:PROPERTIES:
+:ID: org:01a27d71-0c95-7646-b12f-6f1c6a7222fb
+:ADDED: [2026-12-15 Tue 23:01]
+:END:
+
+All comparisons from x to exterior vertices are balanced and
+good. If x,y compare one against three on axis i, both beat
+every exterior vertex on i. Indeed the singleton winner must
+escape all edges from the other endpoint to exterior vertices,
+then balance gives identical comparisons to the exterior.
+But there is a base transversal with all four star labels
+on exterior vertices. Whenever y or z is a witness, switch
+its pair to put the star on its endpoint. In that transversal
+the exterior S_i beats y on i, impossible. Likewise for x,z.
+
+* At least one active endpoint
+:PROPERTIES:
+:ID: org:01a27d71-0c95-7646-b12f-6f1b759bcb73
+:ADDED: [2026-12-15 Tue 23:01]
+:END:
+
+Suppose neither y nor z witnesses a base pair. Take the base
+transversal with four star representatives. Remove y,z, leaving
+six exterior sites. Each star representative of index i beats
+x on i. For a twin this follows from the singleton comparison
+since x is adjacent to both. For a witness w its wins against
+the three other stars contain i and include at least two
+distinct pairs. The win against x must meet each (outsider
+on the corresponding exterior edge to x). If there are three
+distinct wins this forces i. If there are two, the remaining
+split is the free split at w when its own pair is omitted.
+Indeed its two label options agree on the two used splits.
+The win against x must also meet both opposite wins against
+its own pair, excluding the free split. Again i is forced.
+
+The pool for x against the six sites therefore contains no
+star, hence is a single triangle by cube connectivity. Each
+of the wins against y and z can separately be adjoined to
+this pool's constraints because y and z are adjacent to all
+six sites. Thus both wins belong to the triangle. Moreover
+the six sites retain their original labels or compatible
+alternatives in their pools against one another. The triangle
+at x cannot be one of their six original labels by opposite
+comparisons, nor either original label of y,z by the adjoined
+wins. Indeed the four exterior stars force each original
+triangle by their comparisons. The win of y against x must
+meet all wins of y against those stars by goodness of the
+exterior edges to x, so belongs to that triangle. Likewise
+for z. This exhausts eight labels, impossible.
+
+* Moving the witness
+:PROPERTIES:
+:ID: org:01a27d71-0c95-7646-b12f-6f1a0cc46a3d
+:ADDED: [2026-12-15 Tue 23:01]
+:END:
+
+Say y witnesses exterior ab. This witness remains unique in
+the thirteen-site configuration. Otherwise x also witnesses
+ab. Then any witness of xy is below the join of a,b and
+distinct from both endpoints, since the join of x,y is
+strictly below that of a,b on every axis. That gives a third
+witness of ab, impossible. Here xy is balanced and missing,
+so has a witness.
+
+Delete y and add ab. This preserves tightness by the loss
+count. The new matching contains xz and all old pairs
+except ab. In particular z could not have witnessed any
+other old pair, as it would now be a paired witness.
+The balanced pair xz has a unique singleton witness t.
+
+In fact y cannot witness xz. Otherwise it lies between x and
+z in every order. A witness of xy cannot be z. Being exterior
+it lies between x and y by balance, so y obstructs its edge
+to z, impossible. Hence t is unique even before deleting y.
+
+If t is outside a,b, it was an unpaired exterior vertex.
+Delete t and add xz in the original configuration. The
+resulting tight matching has y paired with x but witnessing
+ab, impossible.
+
+Finally suppose t=a by symmetry. Then a lies between x,z,
+while y lies between a,b. Write E=J_xa and D=J_ay. Neither
+J_xy nor J_zy can equal D or its complement, since y would
+then obstruct an edge from x or z to a or b. This includes
+the case where E and D are on the same split: one of x,z
+beats a on D and hence beats y there, impossible.
+
+For different splits use the elementary three-site rule.
+In a balanced triple with J_uv and J_vw on different splits,
+J_uw equals one of those two sets. It must include their
+intersection and avoid the outside of their union. Apply
+this to x,a,y and z,a,y. Excluding D forces J_xy=E and
+J_zy its complement. Thus y witnesses xz, already excluded.

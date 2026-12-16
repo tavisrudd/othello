@@ -1,0 +1,156 @@
+#+title: C1732 • Balanced edges and equality on a missing matching • 2026-12-15
+
+* Normalization
+:PROPERTIES:
+:ID: org:01a27d70-4cde-7128-87f3-a857e90fe767
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+Use the strict orders and outsider test of [[file:../C1729/coefficient.org][C1729]] in dimension
+four. A good pair has no outsider below its coordinatewise
+maximum. Write B(N) for the maximum number of good balanced
+pairs (two wins each) in an antichain of N sites. Then
+
+  M(N+4,4) = 4N+6+B(N).
+
+Indeed use the four pure powers of [[file:../C1715/algebra.org][C1715]], lowering the other
+coordinates of successive maxima. Conversely one can add the
+four pure powers to any interior configuration. Break zero ties
+arbitrarily below all interior ranks. For interior y the edge
+to pure i is absent exactly if some x wins against y only on
+i. Of these x exactly the lowest on i gives a good pair with
+y, since an obstruction would have to be another such x lower
+on i. These cancellations give the identity. All pairs of
+pure vertices are good.
+
+On interior sites let F be the missing graph for good balanced
+pairs, including every unbalanced comparison. Write D=e(F).
+By [[file:../C1729/matching.org][C1729]] we have D≥2N−20. Call equality tight. Even
+with arbitrary extra missing pairs the inequality holds.
+In a tight instance no good balanced pair may have been
+omitted. Maximum missing degree is at most two by deletion.
+Deleting any vertex of missing degree two preserves tightness.
+
+* Tight matchings
+:PROPERTIES:
+:ID: org:01a27d70-4cde-7128-87f3-a85636bd0285
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+Claim. If F is a matching in a tight instance then N=12 and
+F has four edges. Each balanced missing pair has exactly one
+witness (a third site below its join). These witnesses are
+distinct singleton positions, one for each such pair.
+
+For an unbalanced pair xy with x winning only i, both endpoints
+have identical comparisons to each other site by balance and
+monotonicity on the other three axes. Both beat all other sites
+on i by goodness of the edges from y. Call this a twin pair of
+index i. Different twin pairs have different indices. Thus the
+lift with four pure powers also has just a matching missing.
+Each twin pair becomes an edge, replaced in the missing graph
+by the pair y,pure i witnessed by the singleton x. Other
+missing pairs are unchanged. The lift is tight for 2n−28.
+
+Use the marked induction of C1729 on this lifted matching.
+In its notation equality reads p+|F_mark|=4+2A. Every step
+must preserve equality. Consequently unwitnessed pairs and
+the two-witness reduction are impossible whenever applicable.
+No vertex can witness three or more pairs by the strict slack
+drop. Nor can it witness two. Indeed the reduction would mark
+it with four labels, one for each independent choice of the
+two endpoints. Finish the induction, retaining this mark.
+Here a singleton source already gives strict inequality, losing
+one on the left against a drop of two on the right.
+At equality the terminal signed clique has size four, including
+all marks (in the no-pair case all four are marks).
+
+Here are the label details. The twelve maximal intersecting
+families consist of four principal labels, four stars S_i
+and four triangles T_i. Without a singleton element one must
+take all triples and one side of each complementary split of
+pairs. The resulting three pairs either contain i throughout
+or avoid i throughout, giving S_i and T_i respectively. A
+principal label comprises all sets containing its axis.
+Each single flip joins a star to a nonstar. Every signed
+vertex has a connected pool (all labels extending its wins
+against the other clique vertices) with at least two labels by
+[[file:../C1717/six.org][C1717]]. So each of four signed vertices has just one star
+in its pool and every other label in that pool is adjacent
+to the star. One of the two disjoint wins against the first
+omitted pair is absent in the star. At most one neighbor can
+add this specified set. Yet two reserved labels contain it,
+a contradiction.
+
+Thus every missing pair in the lift has exactly one witness
+and no vertex witnesses two pairs. A pair witnessed by a
+singleton can be removed, marking that singleton with two
+labels as in C1729. This preserves equality and leaves the
+slack unchanged. Consequently neither endpoint can witness
+another pair, which would become unwitnessed.
+
+Draw an arrow from each paired position that supplies a witness
+to its target pair. Each such source must itself have a paired
+predecessor. If there is any arrow there is a directed cycle.
+A cycle of length at least four is impossible. Remove the
+witness in the first position and add the edge at the second.
+This preserves equality by C1729. The third position now has
+a singleton witness, but supplies the witness for the fourth.
+A two-cycle with x in (x,a) witnessing (y,b) and y witnessing
+(x,a) is impossible. Where x beats b it lies below y and
+hence below a, contradicting the outsider test at ab.
+
+In a three-cycle let x,y,z in (x,a),(y,b),(z,c) witness the
+next pair cyclically. Goodness of bc supplies an axis on
+which x beats both. No pair here contains a pure vertex
+since its witness would be a singleton. On an axis where x
+beats b,c one has a>z>y>x>b,c. The two rotations give distinct
+further axes. On these three axes x beats y just once, as do
+y against z and z against x. All comparisons are balanced
+between different interior positions. The fourth axis would
+have to orient a directed cycle. Thus no paired witness exists.
+
+There are now p distinct singleton witnesses forming a signed
+clique by the two endpoint choices, so p≤4. Equality in the
+matching inequality forces p=4 and zero slack. As p=2N−20
+this proves the claim.
+
+* Reading a tight matching
+:PROPERTIES:
+:ID: org:01a27d70-4cde-7128-87f3-a8556207bc4a
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+An interior transversal selects one endpoint per missing pair
+and all singletons. Its eight sites form a balanced clique.
+The three balanced splits give a cube of eight star and triangle
+labels. Each site has exactly one compatible label by disjointness
+and exhaustion. Each win belongs to its label and the opposite
+win to the other label.
+
+A twin representative has label S_i (all wins contain i).
+For each balanced missing pair ab, its singleton witness w
+has opposite wins against a,b because both comparisons are
+balanced. Switching a to b changes the label of w. Removing
+the position leaves just one extra label among the seven
+disjoint pools. Thus w has exactly two options, differing by
+one split (free choices on a cube). The other six labels are
+fixed, so the paired position takes the opposite option. The
+split is the one separating w's two wins, and the options
+are a star and a triangle. The two endpoints have fixed,
+opposite labels regardless of other choices: the options at
+w cannot change on switching a different pair, whose own
+witness absorbs the only spare label. Also w lies between a,b
+in every order by the opposite wins.
+
+Choose the transversal making all such witnesses stars.
+Together with twin representatives these are the four star
+representatives. Remaining unused singleton positions are
+triangles. The star indices can be read from the comparisons
+among the four representatives: each wins its own axis and
+loses the opponent's, so the intersection of the three wins
+is exactly its own index. A triangle T_i against S_j with
+j≠i wins the complement of {i,j}. Its index is determined
+even by comparisons against three distinct stars, since the
+union of those wins avoids i and cannot have size two
+(a common pair would have to avoid three star indices).
