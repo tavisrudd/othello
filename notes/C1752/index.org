@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1752
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -18,6 +18,9 @@
 - Card state TODO → NEXT [2026-12-16 Wed 11:20]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-16 Wed 11:37]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1752 — Formalize the one-place reciprocity obstruction and rational factor in sym5-fano-selmer
 #+date: 2026-12-16
