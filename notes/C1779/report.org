@@ -1,0 +1,100 @@
+#+title: C1779 · Verification under a total site budget
+#+date: 2026-12-16
+
+Zero full external reads. Ten distinct preprints in part across the
+three screens, plus two metadata or abstract records. The sampling and
+adversarial screens share one preprint. No priority or absence verdict.
+See [[file:adversarial.org][adversarial verification]], [[file:sampling.org][quantum sampling]] and [[file:inspection.org][inspection games]]
+for primary passages, read depths, searches and coverage gaps.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a28068-4adf-7418-9ec0-aad0a3af6f08
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+
+Proposed working title · Two allocations suffice for verifying absolutely
+maximally entangled states under a total site budget.
+
+Audience · Quantum information researchers interested in verification
+with limited access to correlated systems. A site is charged when a
+measurement effect acts there, with the budget imposed on each leaf.
+No claim about the number of gates, measurement bases or copies consumed.
+
+Open with the four-copy example in [[file:extension.org][the supplement]]. Even when every
+alternative has zero overlap with the null, the optimal verifier sometimes
+needs to vary how it uses nine sites. Explain what the verifier is
+promised about the number of bad copies. Then give the general theorem
+and proof in this order.
+
+1. On one AME copy, circular tests attain the same tradeoff forced by
+   a single mixture of errors. Prove directly from maximal mixing.
+2. Match every joint measurement against a classical game on error
+   patterns. One alternative works against all outcome effects. State
+   the exact transcript kernel and the density convention.
+3. For count promises use uniformly permuted allocations. Introduce
+   the symmetric means as finite-population sampling. Prove simultaneous
+   reduction to two patterns and show the sharp example.
+4. Close with the switch for known counts and the different consequences
+   of independence, a tail bound and a mean bound. Keep the general
+   cone comparison and stabilizer code extensions out of the main line.
+
+The source of the first two steps is the private AME proof chain in
+C1774 and the supplement here. The remaining steps use C1778/counts.org
+at c52e6b11a with this card's clarifications. All three local reports
+were read in relevant part. No theorem needs an external preprint.
+The proposal leaves ame_lu unchanged. No draft or approval implied.
+
+* Attribution and review
+:PROPERTIES:
+:ID: org:01a28068-4adf-7418-9ec0-aacffa64642b
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+
+Use A1 and A2 of adversarial.org explicitly. The identical tests with
+one untouched copy already give the corresponding special miss formula.
+Realizability of every exchangeable binary law is also established.
+The partial read of A2 includes my own check at extraction lines
+2447–2466. Neither familiar step should be sold separately. The new
+question here concerns a global decision under a site cap, whereas
+those comparisons target inference about a retained system. Compare
+the supported-effects converse and allocation theorem directly. No
+attempt to solve the prior works' full conditional inference problem.
+
+See [[file:review.org][the fresh referee report and directed recheck]]. The referee
+found no mathematical defect. Resolved all comments on the private
+card. The corrected continuous version uses a density with respect
+to the trace measure. Cite the support condition whenever mentioning
+continuous or adaptive measurements. No public edit or ledger change.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28068-4adf-7418-9ec0-aaceaf7090aa
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+
+- Does the need for two patterns depend on admitting a null component?
+  Settled negatively by the four-copy example, independently rechecked.
+- Does the quantum converse need exchangeability? No. The tuple lemma
+  applies before permutation. Homogeneity and a count promise enter
+  later in the two-pattern reduction.
+- Is the sampling distribution itself the contribution? The identical
+  special case and permutation method have direct precedents. The
+  additional allocation and joint-effect arguments are identified above.
+  A literature absence verdict remains outside the evidence. The
+  narrower question of publication scope awaits the author's decision.
+- No further proof gap identified within the stated model. These were
+  assigned questions. No incidental discovery to transfer.
+
+* Coordination
+:PROPERTIES:
+:ID: org:01a28068-4adf-7418-9ec0-aacdf8627b5f
+:ADDED: [2026-12-16 Wed 12:50]
+:END:
+
+Notified both active quantum-related threads. Work here is restricted
+to C1779 and its lane status. No ownership overlap with the phase-state
+or pencil work, the Clebsch guide, public summary entries or mirrors.
+Concurrent literature-cache indexing lost one earlier key for the
+postselection preprint in C1778. Restored from the identical local PDF
+and verified the recorded hash. Other audit keys checked by their owners.

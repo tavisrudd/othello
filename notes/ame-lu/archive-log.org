@@ -48,6 +48,7 @@
 - [2026-12-14 Mon 21:42] [[file:../C1635/index.org][C1635]] — Visual guides, print and browser review, catalogue and local mirror checks complete. Public releases stay with Tavis.
 - [2026-12-16 Wed 12:25] [[file:../C1774/index.org][C1774]] — Self-contained proof route and directed audit recorded. No public change or novelty verdict.
 - [2026-12-16 Wed 12:38] [[file:../C1778/index.org][C1778]] — Repositioned general criterion and proved two allocations suffice for correlated error-count promises. Private comparison only.
+- [2026-12-16 Wed 12:50] [[file:../C1779/index.org][C1779]] — Fresh referee and directed recheck complete. Two patterns necessary even at zero overlap. Private scope proposal only.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
