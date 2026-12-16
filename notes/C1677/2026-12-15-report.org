@@ -1,0 +1,208 @@
+#+title: C1677 · The central zero for 176c2 and the companion Selmer groups
+#+date: 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27c29-f3c9-7678-a958-95fff527be28
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+The private assembly gate passes on the stated theorem and
+computer-assisted inputs. For \(E=176c2\) the result is
+\[
+  \operatorname{ord}_{s=3}L(\mathrm{Sym}^5 E,s)=2
+    =\dim_{\mathbf Q_7}H^1_f(\mathbf Q,
+       \mathrm{Sym}^5 V_7 E(-2)).
+\]
+The new step is the central zero. The basis, the seven-primary
+discrete quotient calculation, the root number and the nonzero
+second derivative belong to =sym5-fano-selmer=. One primitive
+29-adic class suffices for the analytic argument. This gives
+no matching upper bound at 29 for the untwisted example.
+The rationality and value of the regulator quotient remain
+open. The new zero makes the second derivative a leading term.
+
+I recommend one integrated revision of =sym5-fano-selmer=.
+Lead with this equality. State the companion theorem as an
+application. Keep the additional finite-character estimates
+in the private file until deciding how much fits. There is
+no immediate reason to split a paper or issue a release.
+No manuscript, mirror or claim-map change here.
+
+* The short proof map
+:PROPERTIES:
+:ID: org:01a27c29-f3c9-7678-a958-95fec39df542
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+Read [[file:assembly.org][the assembly]] first. It governs replacements in older
+proofs. The exact computations and limits of the rerun are
+in [[file:2026-12-15-replay.org][the replay report]].
+
+1. Pull the detected class to the biquadratic field F. Its
+   reductions have exact order \(29^n\) by absence of residual
+   invariants. Assume central nonvanishing over F.
+2. Before choosing n, obtain one integral diagonal period
+   of valuation a′ and one polarized adjoint length h₀
+   in uniformizer units. Use Labesse 5.1 by matching and
+   separation with designated spherical variables. The
+   [[file:holomorphic.org][first real index]] uses the ordinary cohomology lower
+   bound. [[file:doubling.org][Equal-rank doubling]] and the [[file:local.org][paired local choices]]
+   make the period a norm square before final extraction.
+   The second real index supplies the sign for 5.3 including
+   the ramified split comparison. Keep the odd projection
+   on a full finite isotype with nonzero fixed lift as in
+   [[file:odd-occurrence.org][the nonsplit residue and conservation argument]].
+3. For each n choose one place w. In [[file:dual.org][the finite dual test]]
+   the class localizes primitively and the determinant
+   valuation is exactly \(L=en\). Here \(e=v_\varpi(29)\).
+   [[file:one-arrow.org][One tame entry]] and [[file:compression.org][six translates]] suffice. On the
+   geometric side apply the integral edge, corrected
+   marked intersections and graph normalization in exactly
+   the order of the assembly. On the representation side
+   [[file:adjoint.org][the fixed cotangent estimate]] and polarization give
+   [[file:law.org][the integral period identity]]. Its single needed entry
+   is the period multiplied by \(\varpi^{h_0}\) modulo
+   \(\varpi^L\), up to a unit.
+4. For \(en>a'+h_0\) the primitive class detects this
+   entry by the local pairing. Choose one additive character
+   globally. The other pairings vanish by purity, the four
+   local tests and [[file:good-reduction.org][finite orthogonality at 29]]. This
+   contradicts reciprocity. The three nonzero companion
+   factors isolate the rational zero. The sign and the
+   second derivative give order exactly two.
+
+* Conventions at the two kinds of primes
+:PROPERTIES:
+:ID: org:01a27c2a-8cb1-747d-882d-35ea95073946
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+| Object | Convention | Check |
+|--------+------------+-------|
+| Elliptic lattice | arithmetic Tate module | determinant cyclotomic |
+| T | fifth power twisted by −2 | equals fifth power of étale H¹ twisted by 3 |
+| Good split prime above P | geometric Frobenius, pullback operators | first trace P⁻³ U₁ on retained simple systems |
+| Moving place w above p | arithmetic Φ over F | norm q=p², tame conjugation by q |
+| Unit u in the marked row | p+1 | independent of the depth perturbation 1+29ⁿ |
+| Line with residual root 1 | last pure monomial on T | unramified localization of the test class |
+| Line with residual root q | first pure monomial on T | singular graph coordinate after Tate shift |
+| Adjoint coefficient | endomorphisms of untwisted fifth cohomology | twisting both arguments cancels |
+| Normalizations | unitary 1/2 and motivic 3 | the same central point |
+
+The change of Frobenius is legitimate because the joint trace
+algebra contains trace tuples at *every* Galois element by
+closedness and density. It never equates the two traces at
+the same prime. The Weil pairing between the pure powers
+is a unit and its multiplier on T is cyclotomic. At w the
+singular coordinate has a further inverse cyclotomic factor
+from evaluating on tame inertia. This explains both the
+Frobenius quotient \(b_5/q\) and why the opposite extreme
+detects this coordinate. In the symmetric-power substitution
+at depth n the perturbation has exponent 2 on the squared
+representation and 4 on q. This difference is a unit at 29.
+
+* What else follows from the same proof
+:PROPERTIES:
+:ID: org:01a27c29-f3c9-7678-a958-95fd460086b6
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+Use the three certified companion values and the common-tail
+theorem of =odd-symmetric-nonvanishing=. Use the same curve
+twisted by 3 for both imaginary quadratic fields. The two
+descent pairs overlap in 3 and exhaust 3, −11 and −33.
+
+- [[file:tower.org][Rank-zero equality]] for every companion times every
+  finite character of one common tail, at 29, including
+  layers of degree divisible by 29. All the integral
+  Selmer lattice over each biquadratic enlargement comes
+  from the real layer. The analytic orders agree between
+  those fields. The untwisted rank over the real layers
+  can still vary.
+- [[file:annihilator.org][Exponent bound]] for the finite companion groups.
+  By a simultaneous prime choice the extra local cost
+  disappears from \(ej\le a'+h_0\). Neither remaining cost
+  is evaluated or claimed uniform in the layer.
+- [[file:control.org][Exact discrete restriction]] at 7 and 29. On the pro-7
+  subproduct the untwisted dual has exactly two generators.
+  Every finite character satisfies
+  \(r_\psi+\dim_{\kappa}\mathrm{Sha}^{\rm BK}_\psi[\pi]=2\)
+  with propagated local conditions. This uses the existing
+  basis and discrete quotient inputs independently of the
+  new central zero.
+- [[file:propagation.org][Weighted rank propagation]]. The length of the finite
+  quotient bounds the weighted number of orders at which
+  the rank can rise on any independent cyclic factor.
+  The minimum rank must recur at unbounded orders.
+
+* Review and source boundary
+:PROPERTIES:
+:ID: org:01a27c29-f3c9-7678-a958-95fc032dc914
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+The [[file:combined-referee.org][first combined review]] led to the stronger transfer
+and geometry checks. The [[file:final-referee.org][fresh final review]] found no
+additional conjectural hypothesis in the assembled proof
+and requested substantial exposition work for publication.
+The [[file:tail-referee.org][separate extension review]] accepted the finite-layer
+implication with minor clarifications. The fixed support,
+signs, exact-depth choices, row and normalization pointers
+are updated. Sol also checked the finite restriction,
+annihilator and propagation arguments as directed questions.
+These are private reviews. No referee independently rebuilt
+every cited result, computation or geometric convention.
+
+For the apparent shortcut see [[https://dspace.mit.edu/entities/publication/e6ae5604-5e5a-48e4-aea3-10fadd467cb0][Peng's MIT thesis]], partial
+primary check of Hypothesis 3.2.0.3 and Proposition 3.2.0.4,
+cache PENG:thesis-MIT-2026, PDF SHA-256
+d97feea2784c39c386c86c0acd558ce4bb7bfa8a39cc3a052238bca391906896.
+The proof sends the relevant higher-rank case over a
+nonrational real base to a sequel. We use no such comparison.
+For [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] Definition 3.3.4 read the degree-one test
+on the real reflex subfield. The moving prime is even very
+special inert. Its full reflex completion is quadratic.
+This clarifies C1675. The remaining primary checks and
+reading limits are attached to the modules and reviews.
+No priority assessment or unconditional guarantee about
+the imported literature is made here.
+
+* Mystery ledger · ej, tt and degrees of freedom
+:PROPERTIES:
+:ID: org:01a27c29-f3c9-7678-a958-95fb4367ddce
+:ADDED: [2026-12-15 Tue 17:04]
+:END:
+
+After the direct proof and the two review gates, the
+closeout tested which choices carry arithmetic information.
+
+1. Why does a torsion detector at 71 survive a zero rational
+   localization? It tests primitivity before rationalization.
+   Global residual invariants are zero. Settled.
+2. Why can a single inert place do everything? One elliptic
+   digit fixes both extreme depths, the primitive ratio
+   leaves exactly one tame entry, and the affine kernel
+   retains both the inertia generator and the six-cycle.
+   Settled without joint residual independence.
+3. Which losses are forced? The local loss can be removed
+   for a suitable tail. The model evaluation obstruction in
+   law.org can exceed what the graph sees. No equality of
+   those losses was proved. Computing a minimal period and
+   the polarized adjoint lengths would be needed to test
+   whether the companion groups actually vanish integrally.
+4. Why does the number two persist at seven? The two
+   residual directions are fixed by exact control while
+   divisible and finite contributions trade dimension.
+   The weighted orbit bound is the closeout improvement.
+   A genuine rank drop would need a nonzero specialized
+   relation or an independent upper bound below two.
+   No individual drop is asserted.
+5. Which risks deserve the next pass? Consolidate the
+   two Labesse applications and the integral model argument
+   in a single convention throughout. Require a fresh
+   source-level referee on that text, especially the
+   transition from actual cohomology to the singular line.
+   Do not replace that check with a numerical fit of the
+   regulator. All results above arose in the directed
+   investigation. No incidental discovery entry is needed.
