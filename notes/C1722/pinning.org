@@ -1,0 +1,172 @@
+#+title: C1722 | Which maps can detect the ordinary surface?
+#+date: 2026-12-15
+
+* The constraint
+:PROPERTIES:
+:ID: org:01a27d49-0de1-72fd-8c01-5cd371ae70a9
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+Use the two fresh edge comparisons of [[file:direct.org][the special-cycle proof]]
+over \(R=\mathbf Z/p^n\), \(p=29\). The same reasoning
+works for the original ordinary graph with the invertible
+map changes in [[file:../C1712/edge.org][C1712]]. Keep one exceptional inert place w
+where the entire local group is positive and the finite
+part cyclic. Its length can be **less** than n. Elsewhere
+require the usual finite orthogonality and local vanishing.
+Write \(S^\pm\) for the two finite groups, and embed the
+finite local group at w into R to write its coordinate L.
+On the known free plane \(Y=R A+R B\) the ordinary pushout
+b satisfies
+\[
+                  b^-=0,\qquad
+                  b\in R\big(L(B)A-L(A)B\big).               \tag{P}
+\]
+In particular b is finite and vanishes at w. If b has order
+\(p^{n-d}>1\) then
+\[
+ L(S^+)=L(Y),\qquad p^d(S^+/Y)=0,\qquad p^d S^-=0.          \tag{Q}
+\]
+No prior assumption of visibility or freeness of the local
+line enters (P). A zero row on Y forces the entire ordinary
+image zero.
+
+* Affine interpolation with dependencies
+:PROPERTIES:
+:ID: org:01a27d49-0de1-72fd-8c01-5cd2416448be
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+For a finite R-submodule D of global cohomology at this
+depth, one may prescribe any R-linear map \(D\to R\) as
+the finite row at a fresh transvection. Indeed on the
+elliptic kernel simultaneous evaluation takes values in
+\(\operatorname{Hom}_R(D,M_n)\), a sum of six copies of
+\(D^\vee\). The image is an R-submodule stable by the full
+matrix algebra, hence consists of six copies of some
+\(C\subset D^\vee\) by matrix units. Its annihilator in D
+is zero by the central minus one inflation argument. The
+duality of finite R-modules is perfect (check on cyclic
+summands), so \(C=D^\vee\). Thus a lift of a prescribed
+transvection can be adjusted to give the required row.
+The adjustment is to coinvariants, where the initial row
+is linear on classes, independent of coboundaries.
+
+Take the affine image using cocycles for a finite list
+of generators. On the elliptic kernel their relations hold
+literally. The inverse image of the special linear group
+remains perfect since a lift of minus one acts by negation
+on the translation kernel. Hence all the solvable splitting
+conditions in [[file:../C1712/shortcut.org][the fresh-prime argument]] are compatible.
+Chebotarev with an oriented representative gives the row
+up to the harmless choice of generator of the local line.
+This proves interpolation even when D is not free.
+
+* Two applications of reciprocity
+:PROPERTIES:
+:ID: org:01a27d49-0de1-72fd-8c01-5cd1bdbd7266
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+There is a primitive \(u\in Y\) in the kernel of L. Over a
+chain ring eliminate the smaller ideal entry by a multiple
+of the larger, obtaining a basis \(u,v\) with \(L(u)=0\).
+The element u has order q and its entire localization at w
+is zero. The same statements about localization hold for
+any full-order finite positive class in the kernel of L.
+
+If \(b^-\ne0\), prescribe a first fresh row detecting it
+and u to their full orders. The signs give a direct sum.
+Pair the resulting positive singleton with u. The w term
+is zero and the two equal terms at the fresh pair give a
+nonzero value, impossible. Likewise pair a negative
+singleton arising from \(b^+\) with any negative finite y.
+Such y always vanishes at w. Full-order evaluations give
+\(p^d y=0\) when b has order \(p^{n-d}\).
+
+Next take any full-order \(u'\in S^+\) vanishing at w.
+If \(b=b^+\notin Ru'\), choose a linear functional on
+\(Rb+Ru'\) killing \(u'\) and detecting b, by duality
+of the quotient. This argument allows b still to be
+ramified at w. Realize it by the first fresh mark j.
+Its negative singleton has nonzero tame value by the first
+edge. Choose the second fresh mark i testing this singleton
+and \(u'\) to their full orders. Pair the resulting positive
+double with \(u'\). Both w and j give zero, while the two
+i terms add to a nonzero value. This contradiction proves
+\[
+             b\in Ru'\quad\text{for every such }u'.          \tag{1}
+\]
+In particular b is already finite. In the graph version
+precompose first by the inverse j-unit and then by the
+inverse i-unit so the two edges test these very classes.
+The comparison and local conditions are required on those
+maps as well.
+
+* Ring calculation
+:PROPERTIES:
+:ID: org:01a27d49-0de1-72fd-8c01-5cd03231ef59
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+Write \(b=r u\), \(a=L(v)\). Extend the two basis coordinates
+to l,m on \(S^+\) by self-injectivity of R. For any
+\(h\in\ker L\cap\ker l\), the vector \(u+h\) still has
+l-coordinate one. Comparing (1) on u and \(u+h\) gives
+\(rh=0\). Apply this to \(h=t v\) whenever \(ta=0\).
+Thus \(\operatorname{ann}(a)\subset\operatorname{ann}(r)\),
+so \(r\in aR\). This proves (P), as changing the basis
+of Y scales its contraction by a unit.
+
+For \(r\ne0\) and \(z\in\ker l\cap\ker m\) one has
+\(a\mid L(z)\). Otherwise write \(a=cL(z)\) and apply the
+previous annihilation to \(h=v-cz\), with m-coordinate one.
+That would give \(r=0\). Write \(L(z)=a c\). Now take
+\(h=z-cv\). Its annihilation first gives \(rc=0\) by m,
+then \(rz=0\). This proves the two remaining claims of (Q).
+The ring argument is checked in [[file:OrdinaryLine.lean][OrdinaryLine.lean]].
+Its hypotheses are total divisibility and the double
+annihilator implication above. It does not formalize
+the geometric or arithmetic inputs.
+
+* A sharp restriction at the two numerical places
+:PROPERTIES:
+:ID: org:01a27d49-0de0-710b-9a98-31e310f30277
+:ADDED: [2026-12-15 Tue 22:17]
+:END:
+
+In [[file:two-primes.org][the alternate field]] the finite local group at either
+71 or 971 has length exactly one at **every** depth.
+Indeed the elliptic unit root reducing to 1 has difference
+from 1 of valuation exactly one, since the group orders
+87 and 957 are divisible by 29 exactly once, and the
+other elliptic root is not one. This elliptic eigenvalue
+itself occurs on the twisted fifth (the product of the
+two eigenvalues is P). Squaring preserves the valuation
+and all other squared roots miss 1. The finite local
+condition here is the full unramified subgroup, since
+the rational finite group is zero and the torsion
+unramified subgroup comes from local invariants of the
+divisible module. The negative local group still vanishes
+by dévissage.
+
+It follows from (P) that **all** ordinary values pushed
+out at depth n are in \(p^{n-1}Y\). In particular, if a
+residual map lifts equivariantly on the same integral
+localization to depth two, it detects zero. The ordinary
+integral class is the same at both depths by construction.
+The surviving row must therefore fail to lift to modulus
+841. For \(D_n=\operatorname{Hom}_{R[G_F]}
+(\mathcal A/p^n\mathcal A,M_n)\), with R at depth n,
+the entire residual test factors through
+\[
+                         D_1/\operatorname{im}(D_2).
+\]
+This is an exclusion, not a converse. It singles out a
+specific congruence to test before computing the cycle.
+In a finite multiplicity presentation by a module U
+with \(D_i=\operatorname{Hom}(U,\mathbf Z/p^i)\) and
+compatible reductions, the dimension left is precisely
+the number of length-one elementary divisors over
+\(\mathbf Z_p\), by cyclic decomposition. Precision here
+is p-adic, not the uniformizer of a ramified extension.
