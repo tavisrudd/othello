@@ -4,9 +4,10 @@ import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Lift
 /-!
 # Saturation of the global cohomology plane
 
-Under joint attainment on the full linear kernel, the rational
-plane meets the image of integral cohomology in exactly the integral
-span. Every allowed combination admits a continuous representative.
+Suppose a subgroup fixes the lattice and the cocycles attain every
+pair of lattice values on it. The rational plane then meets the image
+of integral cohomology in exactly the integral span. Every allowed
+combination admits a continuous representative.
 The hypotheses on the image replace the paper's argument by clearing
 denominators. Local Selmer conditions are separate.
 -/
