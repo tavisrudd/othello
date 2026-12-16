@@ -1,0 +1,75 @@
+#+title: sym5-fano-selmer · what the integral basis proof establishes
+#+date: 2026-12-15
+
+* Reading the proof
+
+This group carries out the first path of [[file:../C1679/2026-12-15-dependencies.org][the dependency review]].
+Use the paper at 4a58ecfe0. The names below are relative to
+=TavisRudd.Papers.Sym5FanoSelmer=. In the paper directory run
+
+#+begin_src sh
+python3 -B lean/verification/review_claim.py thm:selmer-basis --types
+#+end_src
+
+The introduction at sections/01-introduction.tex:49 names A and B in
+that order. The detached proof in sections/05-integral-basis.tex:3–14
+uses four inputs. Each has a different status.
+
+| Input | Lean result | Missing step for this paper |
+|-------+-------------+-----------------------------|
+| cor:cycles-in-selmer | Membership supplied | Construct both classes and verify the local conditions |
+| lem:torsion-free | Finite free module and comparison supplied | Identify the inverse image in restricted cohomology, prove freeness and identify the rational extension |
+| cor:independence | Two rows force independence | Derive the geometric evaluations on these two classes |
+| thm:upper-bound | Injection into a kernel plus index data gives the bound | Build the arithmetic injection and justify the group, valuation and analytic inputs |
+
+=SelmerComparison.basis_of_ambient_classes= follows this paragraph.
+The two reductions in ambient cohomology pull back to independent
+elements of the actual submodule. The ordered basis maps to the two
+original elements. The dimension of the rational comparison target
+is two. See [[file:../C1697/2026-12-15-comparison.org][C1697]] for the exact scope.
+
+=SelmerBasis.basis_of_detector_and_unit_logs= is the longer argument.
+It derives the lower bound using the two detector rows and the upper
+bound on the same residue tensor using a linear injection. Paired
+lifts of two log tables and their translates imply a finite index
+prime to seven. The bound 22,776,299 and the separation of the two
+enclosures force the ratio to be one. This kills a dimension defect
+bounded by the numerator valuation. The comparison of the class group
+with that defect remains external. The proof needs no assignment of
+individual units to the cycles.
+
+* Coverage and review
+
+The [[file:../C1687/2026-12-15-audit.org][claim audit]] and [[file:../C1695/2026-12-15-migration.org][migration record]] give the exact inventory, named
+review dispositions and replay commands. The machine-readable lists
+are lean/verification/claims.json, elaborated_types.json and
+expected_axioms.txt. Only lem:models and lem:directed-fp have complete
+coverage. In particular the latter proves a mathematical search
+property. It does not certify the concrete arithmetic run. See
+[[file:../C1694/2026-12-15-packing.org][the packing boundary]]. The analytic order theorem has no coverage.
+
+The paper has its own pinned Mathlib project. No cross-paper package,
+new axiom, publication, release or mirror operation was needed.
+New paper defaults are in lean/AGENTS.md and
+notes/formal-annotation-conventions.md. Earlier reports retain the
+names used at their own commits.
+
+* Mystery ledger
+
+The ej + tt pass asked which implications survive without the strongest
+arithmetic hypotheses. The residue argument uses independence of the
+images alone. The index criterion needs just a one-sided bound on the
+defect and can use the larger subgroup directly. The exact unit-plane
+result is equality of spans. Neither image has a distinguished
+coordinate assignment. These questions are settled for the abstract
+argument. The four gaps above are the remaining arithmetic work.
+No new incidental discovery.
+
+The most direct improvement to this paper would certify the bridge
+from the marked geometric inputs to the two detector evaluations.
+In particular thm:graph-functional needs a general argument identifying
+the specialized map with the reduced chord formula beyond the checked
+markings. For reuse across the series prioritize [[file:../C1698/index.org][C1698]] in
+sym5-fano-family. The scalar can be central only in the quotient and
+the relevant kernel is that of the paper's monodromy map. A theorem
+requiring centrality upstairs would miss the application.

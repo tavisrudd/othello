@@ -52,3 +52,9 @@ are tracked in [[file:2026-12-15-audit.org][the audit record]]. The model calcul
 and the coverage change at 2fbc6a192 received separate directed review.
 The request covers metadata and formal code. Refreshing paper README
 prose and visible manuscript navigation remains an editorial decision.
+
+The final correspondence and Fable's review disposition are in
+[[file:2026-12-15-audit.org][the December 15 audit]]. The frozen paper snapshot for the final
+source check is 4a58ecfe0. The editor has linked the audit. Both
+proof and claim comparisons retain the fragment boundary. No
+release, mirror sync, disclosure change or new arithmetic run.

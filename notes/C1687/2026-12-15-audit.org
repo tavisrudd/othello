@@ -69,3 +69,81 @@ and 06b-packet-comparison. All three old labels were subsequently
 back in the live sources. At ff7b73583 the additional bibliography
 entries left the current gate green. Future mathematical changes need
 a fresh correspondence review. Do not refresh the hashes blindly.
+
+* Final correspondence at 4a58ecfe0
+
+The previous sections give the history of the initial edition.
+The December manuscript developed during this work. The README now
+links the claim audit. Later edits by the paper editor include the
+revised calibration at de5ed158f. It is still absent in Lean. The
+arithmetic comparison issue at sections/03-independence.tex:160–170
+remains recorded in thm:graph-functional. This is a request for an
+argument about the common open in general, not a reported failure of
+the twelve checks.
+
+There are 60 annotated claims. The two complete rows are lem:models
+and lem:directed-fp. Eleven are fragments and 47 absent. No row is
+classified as conditional_deduction. The graph records 51 source
+registry entries and 16 computational evidence bundles in the
+accompanying registries. They are references, not 67 formal proofs.
+The 20 Lean modules expose 125 audited declarations. Seven are
+auxiliary. All others occur once in the thirteen assigned claims.
+Four need no axioms, 31 use propext and Quot.sound, and 90 also use
+Classical.choice. No imported project axioms were needed.
+
+** Reader and reviewer disposition
+
+- Fable's fresh journal-style review of 204b7aee0 recommended acceptance
+  with minor revisions. Fable checked the abstract criterion, both
+  complete rows and the packing boundary. The review distinguished
+  the ratio and index argument for the larger subgroup from the
+  paper's divisibility route. It did not replay the arithmetic.
+- The review asked for the proof in §5, separate manuscript and Lean
+  conclusions, exact pins and a repeatable route to the logged check.
+  See 40a227059 and c90a2b60f. Each covered row now has both conclusions.
+  The section hash detects changes to a proof with the same statement.
+  Sol rechecked all thirteen comparisons. Terra rechecked the links,
+  commands and assumptions at c90a2b60f. See [[file:../C1697/2026-12-15-comparison.org][the ambient criterion]].
+- Sol identified commented queries and errors in otherwise complete
+  logs. The negative tests at 4a59c1cdd exercise both failures.
+  The checker verifies captured output. Independent provenance and
+  successful completion of the build must be checked separately.
+- The reader view at 4a58ecfe0 shows direct proof dependencies in
+  paper order, distinct from statement references and external inputs.
+  Terra checked these edges against the graph. All ten test groups,
+  source and log checks pass. Reader changes do not alter the Lean
+  closure. C1312's independent comparator remains a separate pilot.
+
+** Anchors and reproducibility
+
+From a git archive of 4a58ecfe0:papers/sym5-fano-selmer, run the commands
+in lean/README.md and then the following from that paper's root, with
+AXIOM_LOG the absolute filename of complete successful audit stdout.
+
+#+begin_src sh
+make check formal-audit AXIOM_LOG="$AXIOM_LOG"
+(cd verification && sha256sum --quiet -c SHA256SUMS)
+sha256sum sym5_fano_selmer.pdf verification/SHA256SUMS
+python3 -B lean/verification/review_claim.py thm:selmer-basis --types
+#+end_src
+
+Fresh paper replay passed with the log from 20261216-011202-df457d67.
+The rebuilt PDF matched the archived bytes
+=130416eefca57edcbe476759067f47313d22f1f8c7b9cb8cb1fb34d95894786a=.
+The computational manifest
+=887ca6c6283bfc34092cecbf895440f386a7ce389c53112a3933909799113bd8=
+also matched, including verification of every listed file. It moved
+during editorial work. No formal metadata is included in that manifest.
+The tag on thm:selmer-basis changed only the terminal list. The
+immediate parent PDF and manifest at integration matched byte for
+byte. This check does not reexecute the underlying computations.
+
+** Mystery ledger
+
+The ej + tt question was why a proved basis criterion still appears
+as a fragment. The new direct-premise view makes the answer checkable.
+Membership and the lattice lemma are absent, independence and the
+upper bound are fragments. None identifies the abstract comparison
+with actual arithmetic objects. These are concrete mathematical gaps.
+The specialization justification above remains open on the paper
+side. No new incidental observation or priority claim.

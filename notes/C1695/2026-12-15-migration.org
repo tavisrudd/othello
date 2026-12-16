@@ -24,7 +24,7 @@ overestimate the set. Whole-source comparison guards the substitution.
 | Module | Signatures | Proofs or values | References |
 |--------+------------+------------------+------------|
 | DirectedEnumeration | 3 | 7 | DescendingSearch, DirectedRounding, EllipsoidBox |
-| PackingSearch | 5 | 6 | DirectedRounding, PackingEstimate, RealLevel, SignedSearch |
+| PackingSearch | 3 | 2 | DirectedRounding, PackingEstimate |
 | RealLevel | 2 | 7 | DescendingSearch, DirectedEnumeration, DirectedRounding, EllipsoidBox |
 | SelmerBasis | 7 | 10 | DetectorRows, RationalSeparation, ResidualPair, SevenAdic, UnitIndex, UnitKernel |
 | SevenAdic | 0 | 1 | IntegralPair |
@@ -38,3 +38,60 @@ new module trees, =lakefile.toml=, README and verification scripts,
 snapshots, graph and claims. The only additional manuscript edit
 needed is the coverage and terminal metadata on lem:packing. Commit
 the changes together once the new names pass the guarded replay.
+
+* Canonicalization check and reading guidance
+
+At 808bd78f0 the packing transfer was factored at the rational level
+inequality. Its final references are the three header names and two
+proof references above. Checked the actual qualified tree against
+808bd78f0. Removing the author prefix and the three directory labels
+from local imports recovered all 17 mathematical files byte for byte.
+The original 107 declaration digests still match after the same
+canonicalization, including all seven auxiliary declarations. No old
+name aliases were introduced. The paper's original labels keep their
+semantic names, and the macros use relative terminal names.
+
+The December 3 review on [[file:../C1312/report--lean-artifact-practices.org][C1312]] was a proposal. The reader-facing
+view here is its first part. It derives each comparison from the claim
+row plus live source locations. The selected pilot on the independent
+statement for lem:dvr-rank-one in cubic-stabilization-m1 belongs to a
+different paper. No independent comparator result is claimed here.
+
+* Frozen review
+
+Sol checked the rename, references and exact inventories at 204b7aee0.
+Terra checked 116 assigned declarations and seven auxiliary ones at
+that revision. Sol found two weaknesses in the source and log parsers.
+4a59c1cdd excludes commented commands from both inventories and rejects
+error-bearing logs, including location-prefixed diagnostics. Sol
+rechecked the changes. Fable's journal report and the reader changes
+are recorded in [[file:../C1687/2026-12-15-audit.org][the correspondence audit]].
+
+The seventeen math files from 808bd78f0 still compare byte for byte
+with c90a2b60f after stripping the qualified prefix and import path
+components. All 107 former axiom lists survive. The elaborated type
+inventory starts at 204b7aee0. Every one of its 123 types and lists
+is unchanged at c90a2b60f after integrating the two additional results
+from C1697. None of the actual Lean sources or pins changed between
+c90a2b60f and the 4a58ecfe0 paper replay.
+
+* Reproducing the pre-migration comparison
+
+Use the package pins from 808bd78f0. The old audit queried axioms only.
+For the additional comparison take its Sym5FanoSelmer math files and
+lakefile.toml in a private replay checkout. Generate only the two
+reviewer files from their 204b7aee0 counterparts. Remove the literal
+=TavisRudd.Papers.= prefix, then in the imports after Sym5FanoSelmer.
+remove the intermediate Arithmetic., Enumeration. and PaperFacing.
+components. This includes the packing leaves and gives exactly 17
+imports and 123 checks. Preserve Verification.AxiomAudit.
+
+Use lean/scripts/lean-build-queue.py build with the explicit replay
+root, --cores 20-23 --profile single --threads 1 --cache-mode off
+and the target Sym5FanoSelmer.Verification.AxiomAudit against the
+restored Mathlib cache. Parse the complete output using observed_types
+with the old namespace, and observed_axioms, from check_formal_artifact.py.
+Compare the resulting dictionaries with the 204b7aee0 files removing
+only the literal author prefix from keys and values. The purpose is to
+detect changed inferred parameters and proof dependencies under the
+rename. This is a comparison with the same mathematical source.
