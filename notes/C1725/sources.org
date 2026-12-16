@@ -1,0 +1,146 @@
+#+title: C1725 • EHVI priority evidence • 2026-12-15 • private
+
+Zero full-text reads. Targeted primary passages and a forward
+metadata screen. This is a bounded audit with explicit gaps.
+For the previous version-specific accesses, see [[file:../C1724/sources.org][C1724 sources]].
+The priority decisions here are internal triage. No manuscript
+claim or paper novelty ledger is being created or altered.
+
+* Source comparison
+:PROPERTIES:
+:ID: org:01a27d34-fb71-766f-827b-e9cafcf5a2e4
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+- [[https://www.math.tau.ac.il/~haimk/papers/krsv-soda07.pdf][Kaplan, Rubin, Sharir and Verbin, Counting Colors in Boxes]].
+  Partial, author-hosted SODA version, decomposition preceding
+  Lemma 2.1, lemma statement, shift count and end discussion of
+  the matrix multiplication comparison. The lemma states the
+  dominated partition and omits its proof in this version.
+  Shared cache SODA07:krsv
+  bae7c37e979facf10dd5f5f9d1d4aa8b0d3d878b37826455e6e08a9378d3d25c.
+  [[https://doi.org/10.1137/070684483][SIAM journal article]] abstract/metadata only via publisher search
+  result and the LKF bibliography. A direct PDF request returned
+  challenge HTML. No theorem numbering transferred between versions.
+- [[https://arxiv.org/abs/1510.01963v2][Lacour, Klamroth and Fonseca]]. Partial, arXiv:1510.01963v2,
+  §2.1 equation (2), §2.4 Proposition 2.2 and conclusion through
+  future dynamic updates. The formula and symbolic order support
+  the sweep argument. Incremental maintenance is a separate issue.
+  a974e22668cea0a8d838f079b2729ef9a0e8d3ffd343c252b91e5aa96bb6b33c
+- [[https://doi.org/10.1007/s10898-019-00798-7][Yang et al.]]. Partial, publisher HTML introduction, §4 closing
+  complexity paragraph and conclusion opening as logged in C1724.
+  The hypothesis associates the box count with local lower bounds.
+  It does not specify a minimum over all partitions in that
+  paragraph. We address that interpretation and an explicit
+  symbolic sweep order separately. No claim that every order or
+  an identified production implementation fails.
+  c090c03fe7883a8c87283c52e7bfe6c501390283eab5af581bd6ad90947923a1
+- [[https://arxiv.org/abs/2006.05078v3][Daulton et al.]]. Partial, arXiv:2006.05078v3, box setup and
+  complexity after (5) via C1724. The literal workload includes
+  the partition size. The exponential gap is about that parameter.
+  f7dba66dae6c8e191c633e1e813938996652f9c515524ab9238e611989c8c25f
+- [[https://doi.org/10.1609/aaai.v39i15.33781][Deng, Sun, Zhang and Li, Expected Hypervolume Improvement Is a
+  Particular Hypervolume Improvement]]. Partial, AAAI publisher
+  PDF, Theorem 1 and independence step, Theorem 2 opening and
+  experimental comparison of QHV-II and decomposition. Theorem 1
+  already transforms the independent Gaussian acquisition to HVI
+  using marginal expected improvements. Competing directly on
+  generic box-free integration would need to address this result.
+  Our formulas instead compare representation sizes on the same
+  front. Cache 10.1609/aaai.v39i15.33781
+  b7f6e8d5567468492fcbe1a33dcfb59f7f183a9ec2127c4321406d1612bc3113
+- [[https://arxiv.org/abs/2606.30530v5][Emmerich, Computing the Integral R2 Indicator by Perspective
+  Mapping and Box Decomposition]]. Partial, arXiv:2606.30530v5,
+  abstract opening, Theorem 2 and preceding partition assumption.
+  The output-sensitive three-objective statement assumes a supplied
+  decomposition for a different indicator.
+  fa6294154903fcf657ed10f6dcd73b27a0bc2bdff0bdd35207884d0e60de0f96
+
+* Forward check of the published hypothesis
+:PROPERTIES:
+:ID: org:01a27d34-fb71-766f-827b-e9c9fa3b36b2
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+Seed DOI 10.1007/s10898-019-00798-7. All three services returned
+HTTP 200 and the correct title. Counts were read from parsed
+cited_by_count, message.is-referenced-by-count and citationCount,
+respectively. A missing field, non-JSON or failed request is an
+error, never a zero. Snapshot files in /tmp/persistent/tavis/C1725.
+
+| service | reported | records available in screen |
+| OpenAlex W2941114335 | 146 | 139 |
+| Crossref | 100 | count only |
+| Semantic Scholar 196aee40aee77528187494190198ebdc014e732a | 123 | 123 |
+
+The largest service returned meta.count=139 and 139 distinct IDs
+in the actual cites filter, repeated without select and again
+sorted. This leaves a seven-record discrepancy with its headline,
+not seven known missing titles. Screened all 139 titles and 105
+available reconstructed abstracts and all 123 Semantic Scholar
+titles. Literal case-insensitive regex on title, space, abstract
+(empty when absent), reconstructing by token position, was
+
+: partition|decompos|hyper.?box|local (upper|lower) bound|exact (computation|calculation)|cell decom|non.?negative rank|orthant
+
+Nine and five rows respectively passed. Manual title triage
+advanced the qEHVI and integral R2 works above. Other hits concerned
+applications, dimension two, other criteria, or ordering cones.
+No full-text exclusion is inferred from this metadata. Verbatim GETs
+
+: https://api.openalex.org/works/https://doi.org/10.1007/s10898-019-00798-7
+: https://api.crossref.org/works/10.1007/s10898-019-00798-7
+: https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s10898-019-00798-7?fields=title,citationCount,citations.title,citations.externalIds
+: https://api.openalex.org/works?filter=cites:W2941114335&per_page=200&select=id,title,doi,abstract_inverted_index
+: https://api.openalex.org/works?filter=cites:W2941114335&per_page=200
+: https://api.openalex.org/works?filter=cites:W2941114335&per_page=200&select=id,title,doi,abstract_inverted_index&sort=publication_date:desc
+
+* Web title screening
+:PROPERTIES:
+:ID: org:01a27d34-fb71-766f-827b-e9c89c3a978c
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+Search service, long responses, date above. Bracketed counts
+are returned heading lines containing “(https://”, including
+duplicate pages. Keep first heading per URL stripped of page
+fragment, 239 keys. The case-insensitive filter on heading text
+
+: box decompos|[hH]ypervolume [iI]mprov|[hH]yperboxes|[eE]mpty orthant|disjoint box|[sS]earch [rR]egion|[nN]on-dominated space|[lL]ocal [uUlL]
+
+retained 22. This was a retrieval aid. The primary geometry
+reference was also followed directly from LKF. A separate lookup
+for the first publisher PDF used the string
+="Expected Hypervolume Improvement Is a Particular Hypervolume Improvement" abstract=.
+
+1. [18] Kaplan Rubin Efficient Colored orthogonal range counting pdf maximal empty orthants boxes partition
+2. [18] "upper bounds" "disjoint boxes" non-dominated decomposition hypervolume improvement Yang 2026 box decomposition exact
+3. [18] "local upper bounds" "disjoint" search zones partition non dominated objective space Dächert boxes
+4. [28] monomial ideal generic irreducible decomposition box partition standard monomials disjoint boxes socle
+5. [18] "maximal empty orthants" disjoint boxes decomposition staircase polyhedron orthants Kaplan partition
+6. [18] "staircase" "orthants" partition boxes upper bound vertices Klee measure Kaplan decomposition dominance complement
+7. [7] "local lower bounds" "hyperboxes" non-dominated EHVI exact number Yang 2025
+8. [19] "non-dominated region" box decomposition "expected hypervolume" high dimensions algorithm PDF
+9. [18] "nonnegative rank" hypervolume improvement Gaussian acquisition functions product separable tensor rank boxes
+10. [18] "disjoint" "hypervolume" box decomposition minimal number lower bound Klee measure tensor rank non-dominated space tied
+11. [26] monotone boolean functions disjoint DNF exponential rectangle partition rank set disjointness number of terms unambiguous DNF
+12. [24] "expected hypervolume improvement" inclusion exclusion correlated objectives analytic exact formula subset posterior moments general distribution
+13. [17] "disjoint" "maximal empty orthants" complement union positive orthants staircase Kaplan Klamroth EHVI
+14. [18] "local upper bounds" "disjoint" Lacour hypervolume non-dominated space partition mutually disjoint zones
+15. [14] "hypervolume improvement" "box decomposition" non-dominated "ties" Yang hypercells 2025 exact qEHVI
+16. [12] "tensor rank" "hypervolume indicator" nondominated partition counting hyperrectangles expected improvement
+
+* Limits
+:PROPERTIES:
+:ID: org:01a27d34-fb71-766f-827b-e9c787a05dda
+:ADDED: [2026-12-15 Tue 21:55]
+:END:
+
+MathSciNet NOT COVERED (institutional), Google Scholar NOT COVERED,
+zbMATH not queried. The SIAM PDF was blocked. Citation screening
+is limited to the Yang seed and does not cover all publications
+on disjoint Boolean formulas, tensor factorizations, database
+provenance or weighted model counting. The generic lift is a
+positive prior reduction. This screen cannot establish first
+publication for the tied family, the rank interpretation or the
+arbitrary-law oracle. No general algorithmic lower bound follows.
