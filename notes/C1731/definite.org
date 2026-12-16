@@ -1,0 +1,227 @@
+#+title: C1731 | Definite occurrence for the two-prime test
+#+date: 2026-12-15
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c3346458ed16
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Let \(k=\mathbf Q(\sqrt5)\), \(F=k(\sqrt{-3})\), \(E=176{\rm c}2\),
+\(d=3-14\sqrt5\), and \(w=(d)\) over 971. Take
+\(V^\circ=\langle1,1,1,1,1,1\rangle\) and
+\(V'=\langle1,1,1,1,1,d\rangle\). On the definite side take
+the standard lattice stabilizers except at 2 and both places
+over 11. There use exactly [[file:../C1722/split-two.org][the dyadic character kernel
+and pro-unipotent Iwahoris]]. Keep the full lattice stabilizer
+at the ramified place over 3. Then the definite Shimura set
+supports the target system of
+\(\Pi=\mathrm{BC}_{F/\mathbf Q}(\mathrm{Sym}^5 E)\)
+in unitary normalization, even on the designated dyadic
+character summand. This gives the definite nontriviality
+in Theorem 6.3.5(d) of [L] whenever using these levels or
+any refinement away from the raising prime. It does not
+by itself prove that theorem applies, that the raised
+localization is nonempty, or that any surface has nonzero
+arithmetic projection.
+
+The cited inputs below are [L] Liu–Tian–Xiao–Zhang–Zhu,
+[[https://arxiv.org/abs/1912.11942v3][arXiv:1912.11942v3]], [K] Kaletha–Mínguez–Shin–White,
+[[https://arxiv.org/abs/1409.3731v3][arXiv:1409.3731v3]], and [C] Chen–Zou,
+[[https://arxiv.org/abs/2008.01771v2][arXiv:2008.01771v2]]. Local calculations for E and the
+global base change argument are from =sym5-fano-selmer=,
+=sections/06-analytic-order.tex:53–109= and
+=sections/06b-packet-comparison.tex:23–88= respectively.
+These are imports. No general compatibility of arbitrary
+level integral cohomology with automorphic transfer is used.
+
+* Integral matching
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c333b7f7b878
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+At every finite place other than w, d is a unit since
+\(N_{k/\mathbf Q}d=-971\). It is the norm of a local unit
+at the split and unramified places. At the only ramified
+place of \(F/k\), over 3, the residue field of k is
+\(\mathbf F_9\). The residue of d is \(\sqrt5\), of order
+four, hence a square. Lift the square root over k by Hensel.
+Thus d is again a unit norm. This calculation works for
+−1 as well, so \(V^\circ\) is quasi-split at every finite
+place by pairing coordinates. Use multiplication on the
+last coordinate by a unit of norm \(d^{-1}\) to identify
+the lattices away from 971, transporting the two exceptional
+levels by this identification. In particular use the
+transported Borels at 11 and the chosen split frame at 2.
+At w the new lattice has dual quotient of length one and
+at the sibling it is self-dual. At the real embedding with
+positive \(\sqrt5\) the new signature is (5,1). This gives
+the datum in [L] Definition 5.2.6.
+
+* Relevance and actual bad factors
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c332822e4fbb
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Start with the Newton–Thorne cuspidal symmetric fifth and
+use cyclic base change through k to F as in the cited paper.
+The residual image over F is full. Indeed the special linear
+subgroup survives abelian restriction and the determinant
+remains surjective since F is unramified at 29. Hence in
+each quadratic step there is a Chebotarev class in the
+nontrivial coset acting trivially on the residual elliptic
+module. The untwisted, unnormalized fifth trace there is
+6 modulo 29. A self-twist would force zero. The same proof
+therefore gives cuspidality in both steps. The lift is
+conjugate self-dual by the good factors, and both infinite
+parameters have argument exponents \(5,3,1,-1,-3,-5\).
+These are precisely [L] Definition 1.1.3.
+
+By [L] Proposition 3.2.4 the lift is tempered and the
+attached Galois representation has local compatibility
+including monodromy. In the normalization with the twist
+\(|\det|^{-5/2}\) this representation is
+\(\mathrm{Sym}^5 H^1(E_{\overline{\mathbf Q}},\mathbf Q_{29})|_{G_F}\)
+after scalar extension by good-place comparison, Chebotarev
+and semisimplicity. Thus for 2, 3 and 11 one may compute
+the actual local parameters on E, then take the fifth
+power and remove the weight. No bad-prime compatibility
+assumption on the original symmetric-power transfer is
+needed in this step.
+
+* Local choices
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c33177585c0c
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+At split places use the specified GL factor. At 2 the
+unramified quadratic \(k_2/\mathbf Q_2\) splits the tame
+induction of the untwisted elliptic factor. On units the
+normalized fifth has the common quadratic factor
+\(\chi_{-1}\circ N\) and the three tame characters
+\(\xi,1,\xi^{-1}\) twice each. The six inducing characters
+are unitary. Their GL principal series is irreducible
+since no ratio is the absolute value or its inverse.
+Order the two copies in each block together. In the compact
+picture support on the Borel times the (2,2,2) parahoric
+gives a vector transforming on the right by the stated
+character, since the characters agree on the intersection.
+One can use the inverse character by reversing the ordering.
+The image has order six, a unit at 29.
+
+At nonsplit finite places away from 11 the local parameter
+of \(\Pi\) consists of three pairs of reciprocal unramified
+unitary characters. This includes the place over 3 because
+E has good reduction there. Choose one character of each
+pair and use normalized Borel induction on the quasi-split
+unitary group. Successive tempered induction, by [C]
+Theorems 2.5.3 and 2.5.1(7), gives precisely the desired
+base change for every constituent. An invariant vector
+for the full lattice stabilizer exists even at 3. Use the
+section supported on the Borel times this compact, as the
+Borel character and modulus are trivial on their compact
+intersection. Take an irreducible constituent containing
+a fixed vector by exactness of compact invariants. This
+argument at 3 needs no hyperspecial structure.
+
+At both places over 11 the split multiplicative elliptic
+parameter gives the untwisted rank-six Steinberg after
+taking the fifth and restricting to the unramified
+quadratic extension. On the unitary side take Steinberg.
+It has an Iwahori-fixed vector, hence also a fixed vector
+for the prescribed smaller compact. For example in the
+unnormalized flag induction the Iwahori invariants give
+functions on the relative Weyl group. Alternating sum
+kills the functions pulled back from all proper partial
+flags and survives on a single cell.
+
+* A normalization check at 11
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c3307a3efecd
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Here is a proof of the local base change assertion avoiding
+a choice of sign in the Steinberg parameter. Write L for
+the quadratic local field and \(\nu=|\cdot|_L\). In the
+unnormalized induction I of the trivial character of the
+Borel of quasi-split \(U_6\), the trivial representation is
+a subrepresentation and Steinberg a quotient. Their
+Plancherel measures against \(\nu^s\) in \(U_8\) coincide
+up to a nonzero constant. To see this, induce
+\(\nu^s\boxtimes I\) by normalized induction. For generic
+s the endomorphism ring is scalar. Indeed this is Borel
+induction with regular character, having exponents
+\(s,-5/2,-3/2,-1/2\) up to ordering, so the inducing
+character occurs only once in the Jacquet filtration by
+Bruhat cells. Apply Frobenius reciprocity. The two opposite
+standard intertwining integrals compose to a scalar there.
+Both integrals are natural on the subrepresentation and
+quotient by their definitions in the respective convergence
+regions and then by meromorphic continuation. This proves
+the assertion using the same Haar measures.
+
+By [C] Theorems 2.5.3 and 2.5.1(4), cancel the common
+Asai factors. The products
+\[
+         \gamma(s,\phi^\vee,\psi_L)
+         \gamma(-s,\phi,\psi_L^{-1})
+\]
+agree up to a nonzero constant. For the trivial representation
+the parameter by (8) consists of the powers of \(\nu\)
+of exponents \(\pm1/2,\pm3/2,\pm5/2\). Thus the product
+has a pole at \(s=7/2\) from \(L(1-s,\phi)\), with no
+denominator pole. For Steinberg its parameter is tempered
+by (2). Each irreducible Weil summand tensored with the
+dimension-a irreducible of \(\mathrm{SL}_2\) contributes
+an L-factor only for an unramified Weil character, then
+with shift \((a-1)/2\) and unitary phase. A pole at 7/2
+requires \(a=6\) and phase one. This exhausts the dimension,
+giving exactly untwisted Steinberg over L.
+
+* Global assembly and integral occurrence
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c32ffd9a0195
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Choose trivial representations at both compact real places
+as in [L] Proposition C.3.1(3–4). The restricted tensor
+product of the local choices has multiplicity one by
+C.3.1(1). The scope qualification after [K] Theorem*
+1.7.1 matters. This is the generic case of a single relevant
+cuspidal base change, and the hermitian form gives a pure
+inner twist by choosing an isometry over an algebraic closure
+and taking its unitary descent cocycle.
+
+Consequently the degree-zero lattice of functions on the
+definite Shimura set supports the system. Over a sufficiently
+large coefficient DVR take an eigenfunction in its fraction
+field by scalar extension of the finite simultaneous linear
+equations. Scale to integral values with a unit value. Its
+reduction is nonzero and has the residual Hecke character.
+Use the inverse local character when passing to the adjoint
+convention. For the free module on the set one can equally
+identify a point with its indicator, using neatness for
+the counting correspondence. The dyadic character projector
+is integral. If transferability in [L] Definition D.2.1
+is missing at a nonsplit exceptional place, shrinking there
+as in Lemma D.2.2(3) preserves the definite vector. This
+does not justify descent of a raised class to the original
+level.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d5f-d0c8-73d8-9fa5-c32e31418e91
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+The sign in the inert Steinberg base change is fixed by the
+pole. The ramification at 3 requires no new level for the
+definite vector. Transferability, rigidity and arithmetic
+nonvanishing are separate gates. The local choice of a
+fixed vector supplies no information about its period on
+the special surface.
