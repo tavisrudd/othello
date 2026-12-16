@@ -1,0 +1,120 @@
+#+title: C1699 · Two marked primes, one quadratic coefficient
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27c91-c4da-7707-a85a-2ea40f325b80
+:ADDED: [2026-12-15 Tue 18:57]
+:END:
+
+Use the fixed packet, paired levels, auxiliary prime conditions
+and moving-place hypotheses of [[file:../C1690/two-place.org][the criterion]], with the fields,
+determinant correction and local zeros of [[file:../C1690/quadratic-base.org][the quadratic base]].
+The following is a private proof under those inputs for
+=sym5-fano-selmer=. Write \(p=29,\ m=en,\ R=\mathcal O/\varpi^m\)
+and \(H=\varpi^{h_0}\) for the cost of the common map.
+
+1. [[file:specialization.org][Specialization]] gives the simultaneous singular row
+   \(u_w H B_{J,\gamma}\) on every label. The mask is on
+   the even input before incidence. One nonzero row suffices
+   for the retained-block argument when the old period vanishes.
+2. [[file:norm.org][The common-level calculation]] counts intermediate lattices
+   by stabilizer index. It gives both partial norms with
+   the surviving determinant shift, even without mutual
+   splitting. There is no division by the label order.
+3. [[file:split.org][The local split argument]] supplies the scalar compatibility
+   required at the end of that calculation. It replaces
+   spreading out at fixed level by separation at each good
+   marked prime. The residual Jordan block then determines
+   all six Hecke coefficients on the detected part. This
+   is a new local argument beyond the cofinite statement
+   of the published comparison, not independently refereed.
+
+Thus the derivative descends by the calculation in the
+criterion. Purity and the crystalline argument apply on the
+original target as there. The [[file:../C1690/finite-moment.org][finite Selmer bound]] now needs
+the single inequality \(d=h_0+v_\varpi(B_{12})<m\) for
+admissible fixed data, with b zero here. It would yield
+corank two and kill the quotient by the divisible subgroup
+by \(29^{\lfloor d/e\rfloor}\). Neither conclusion is asserted
+unconditionally.
+
+* After the comparison · ej and tt
+:PROPERTIES:
+:ID: org:01a27c91-c4da-7707-a85a-2ea3d387a269
+:ADDED: [2026-12-15 Tue 18:57]
+:END:
+
+Can the missing coefficient be read without keeping two
+labels? Yes for the period test, though the proof still
+uses both partial norms. Put
+\[
+ A_J=\sum_{\gamma}H B_{J,\gamma}[\gamma]\in R[\Gamma_J].
+\]
+Use compatible origins, allowing unit multiples or monomial
+shifts in comparisons. Write \(I_j=(\sigma_j-1)\) in the
+single group ring and I for the full augmentation ideal.
+
+First \(A_j\in I_j^2\). Its augmentation vanishes by the
+singleton norm and specialization. Its linear coefficient
+is the singular value up to a unit of the descended single
+derivative. If nonzero, the one-place argument of the
+criterion would give rank at most one. Explicitly the
+single cyclic evaluation on the free rank-two Fano span
+has a primitive kernel vector modulo \(29^n\) by Smith
+reduction. Choose w detecting that vector, split in both
+ray fields. Reciprocity kills its pairing with the
+derivative away from w and forces the linear coefficient
+to vanish. This uses the same fixed H for the singleton
+and the pair. A change of origin adds only the augmentation.
+
+Next project \(A_{\{1,2\}}\) by forgetting i. Applying
+the singular coordinate to the norm identity at every
+remaining translate gives the convolution of \(A_j\)
+with the norm polynomial, up to conventions on inverses
+and units. Indeed the norm sums the fibre once at each
+surviving label. The polynomial has zero augmentation,
+so the projection is in \(I_j^3\). Thus with
+\(X=\sigma_1-1,\ Y=\sigma_2-1\),
+\[
+ A_{\{1,2\}}\equiv H B_{12}XY\pmod{I^3}.
+\]
+There are no hidden relations in degrees at most two:
+the linear and quadratic coefficients of \((1+X)^{29^n}-1\)
+vanish in R, and likewise for Y. In particular both pure
+squares vanish even when the surviving Frobenius is nontrivial.
+
+Push both generators to the same cyclic generator. For
+\(a(x)=\log_1\gamma_1(x)+\log_2\gamma_2(x)\bmod 29^n\),
+the quadratic coefficient is exactly
+\[
+    H\sum_{x\text{ at }K'}\binom{a(x)}2\,g(x)f(\iota(x)g')
+     = H B_{12}\quad\text{in }R.
+\]
+The binomial is well-defined since 2 is invertible. One
+may instead use \(a(x)^2/2\). No subtraction of two
+one-place experiments or compatible choice of origins
+is required. More generally weights r,s on the two logs
+give rs times this coefficient, providing exact controls
+for any future evaluation. This simplification does not
+provide a one-place substitute for descent.
+
+* Mystery ledger and handoff
+:PROPERTIES:
+:ID: org:01a27c91-c4da-7707-a85a-2ea2ca1ecb4f
+:ADDED: [2026-12-15 Tue 18:57]
+:END:
+
+- Settled the common degrees, the residual shift, the
+  zero ordinary input and the quantifier on marked primes.
+- The apparent three quadratic coefficients reduce to one.
+  The pure terms vanish by rank two from below and the
+  extra augmentation factor in the partial norm.
+- Open in [[file:../C1703/index.org][C1703]] is whether the signed quadratic sum survives
+  H. First test any forced cancellation from the determinant
+  correction and local symmetries before attempting an
+  evaluation. No size bound for H or nonzero coefficient
+  is inferred from a complex twisted period. The known
+  evaluations at 71 and 971 give independence only.
+- The gains above were directed checks. No incidental
+  discovery to add to the lane log. No public changes.

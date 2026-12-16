@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1699
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1690 direct Bloch–Kato follow-up after the quadratic base and determinant correction
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 18:50]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 18:57]
+  Note: Label and norm comparisons established under fixed hypotheses. Quadratic nonvanishing passes to C1703.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -37,10 +41,15 @@ Private work in notes/C1699. Use [[file:../C1690/2026-12-15-closeout.org][the ha
 [[file:../C1690/quadratic-base.org][the field choice]], [[file:../C1690/two-place.org][the determinant criterion]] and
 [[file:../C1690/finite-moment.org][the exact finite bound]]. No paper edits or release.
 
-* TODO Compare determinant labels under specialization and both partial norms for the rank-two test at 29
+* DONE Compare determinant labels under specialization and both partial norms for the rank-two test at 29
 :PROPERTIES:
 :ID: org:01a27c79-c9de-72d9-b74c-a1855a1c53c3
 :ADDED: [2026-12-15 Tue 18:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:57] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Track each translated graph through specialization at the moving
@@ -48,3 +57,5 @@ place and check each partial norm with the true common-level
 multiplicity. Give a proof or a concrete obstruction identifying
 the missing map. Distinguish this from the nonzero mixed moment.
 Record the result and the next test in a dated report.
+
+[[file:2026-12-15-report.org][Comparison, quadratic reduction and remaining test]].
