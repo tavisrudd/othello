@@ -1,0 +1,145 @@
+#+title: C1703 · What determines the signed quadratic moment?
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27c98-c448-77ef-b11c-cfc638c01d91
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+
+Fix the admissible marked pair and global data of
+[[file:../C1699/2026-12-15-report.org][the simultaneous comparison]]. Write \(q=29^n\), let
+\(R=\mathcal O/\varpi^{en}\), and charge the fixed
+\(H=\varpi^{h_0}\) once. The signed table A contains the
+costed singular values up to a common unit and changes of
+label origin and generators. Its first possibly nonzero term is
+\[
+ A=MXY\bmod (X,Y)^3,\qquad X=\sigma_1-1,\quad Y=\sigma_2-1.
+\]
+Here \(M=HB_{12}\) is the diagonal quadratic coefficient.
+The signs are those in [[file:../C1690/quadratic-base.org][the quadratic correction]].
+
+- [[file:local.org][Local calculation]]. It suffices to use the single basic orbit
+  \((1,\ldots,6;1,\ldots,7)\) at both places. Every admissible
+  translate gives a multiple of its M at the same cost. This
+  uses a triangular basis after killing both norm sums, not
+  division by their orders. In that quotient specializing the
+  spherical algebra leaves one generator. The homogeneous change
+  by a multiple of XY lifts integrally, so even the local spherical
+  relations and fixed marginals leave the basic value free.
+- [[file:global.org][Global checks]]. Simultaneous inversion preserves XY. The
+  odd test line is not invariant under CM conjugation. When
+  both marks also split in the quadratic sign extension, a
+  level-normalizing translation cannot exchange the halves.
+  This extra splitting can be imposed in the solvable field
+  prescription. It is not needed for the local calculation.
+  The affine matrix test there applies to any actual permutation
+  of the weighted data. It does not exhaust all such permutations.
+- At the level of sign tables one can even fix the unsigned
+  table at every label. For the local spherical extension of
+  this observation, leave the unsigned eigenfunctional unchanged
+  and add only to the signed one as in the local calculation.
+  Recover the halves by half-sum and half-difference. This respects
+  the two eigencharacter equations in the sign basis, including
+  any sign on a uniformizer. The rectangle below is XY times
+  a group-ring factor, so can equally be used at the basic orbit.
+  This argument does not match the two tables by a single pair
+  of global eigenvectors. That is precisely the limitation.
+
+Thus a nonzero original period, exact local recurrences, and even
+knowledge of both sign marginals do not supply the missing global
+functional. No assertion that all possible tables are realized by
+automorphic forms or satisfy every global reciprocity constraint is
+made. In particular the Smith obstruction of [[file:../C1690/finite-moment.org][the finite bound]]
+still applies to an actual pair.
+
+* Formal obstruction
+:PROPERTIES:
+:ID: org:01a27c98-c448-77ef-b11c-cfc51e2d5cd0
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+
+The private module =QuadraticMoment= in [[file:QuadraticMoment.lean][QuadraticMoment.lean]]
+proves the following over every finite commutative ring with a
+chosen half h. For sign tables P,N and scalar t set
+\[
+ B(x,y)=h^3t(1_{x=1}-1_{x=-1})(1_{y=1}-1_{y=-1}).
+\]
+Replacing P,N by \(P+B,N-B\) preserves their sum pointwise
+and each marginal. It respects simultaneous inversion and exchange
+if those symmetries held initially. The signed moment with weight
+\(\binom{a+rx+sy}2\) changes by exactly rst for every a,r,s.
+Thus pure terms are unchanged and the diagonal change can be
+arbitrary. Before charging H the freedom is t, afterwards Ht.
+The zero table and a rectangle already distinguish the alternatives
+when H survives. The same perturbation works about nonzero tables.
+
+The exact declarations are =QuadraticMoment.symmetries=,
+=QuadraticMoment.rectangle=, =QuadraticMoment.shift= and
+=QuadraticMoment.redistribute=. For literal labels specialize
+to \(\mathbf Z/q\). For a larger coefficient ring use its
+canonical copy of these labels and extend the perturbation by
+zero. The four supporting labels lie in this copy, so restriction
+gives the same formula for any t in R. This last identification
+and the application to eigenfunctionals are on paper.
+
+Replay from the repository root with
+=lean/scripts/guarded-lean "$PWD/notes/C1703/QuadraticMoment.lean"=.
+Single-file elaboration passed at 56b0de5b6. All four printed
+axiom lists are exactly =propext, Classical.choice, Quot.sound=.
+The source has no placeholders or native evaluations. This is
+a private algebra check against the installed Mathlib dependencies,
+not a paper package build or verification of the geometry.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c98-c448-77ef-b11c-cfc4b995dbc4
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+
+Can one recognize a unit coefficient from the size of the orbit
+without computing any weighted moment? There is an exact gap.
+Reduce A to the residue field k of characteristic 29. Identify
+the label algebra with
+\(U=k[X,Y]/(X^q,Y^q)\). Let r be the dimension of the span
+of the translates of this reduced table, equivalently the rank
+of multiplication by A. Then
+\[
+ \bar M\ne0\ \Longleftrightarrow\ r=(q-1)^2,\qquad
+ \bar M=0\ \Longrightarrow\ r\le(q-1)(q-2).
+\]
+Indeed, if the initial form is a nonzero multiple of XY then
+multiplying by all \(X^iY^j\) with \(0\le i,j\le q-2\)
+gives independent results by lowest total degree. Conversely
+the inputs through degree \(q-3\) contribute at most
+\((q-2)(q-1)/2\). The remaining outputs start in degree
+q if A starts in degree two, and \(q+1\) if it starts in
+degree three. Reflecting the monomial square about its centre
+bounds their dimensions by \(q(q-1)/2\) and
+\((q-2)(q-1)/2\), respectively. Both bounds are attained
+in the abstract algebra, by XY and \(X^2Y\).
+
+At depth one the alternatives are 784 and at most 756.
+The rank here is that of the singular table. Its realization
+as the local image of a graph orbit gives a lower bound on
+the dimension of that orbit in cohomology in the unit case.
+A large orbit upstairs need not survive localization. Another
+equivalent test pushes both generators to the same cyclic
+generator. Multiplication by the result in \(k[T]/T^q\) has
+rank \(q-2\) in the unit case and at most \(q-3\) otherwise.
+This follows by factoring off the first nonzero power of T.
+It measures the span of only 29 translates at depth one.
+
+These residue tests are insensitive to positive valuations.
+If \(h_0>0\) they are vacuous on the costed table. In general
+one can project each label modulo \(29^j\), with
+\(j=\lceil(en-h_0)/e\rceil\) when \(h_0<en\), before taking
+the uncosted quadratic sum modulo \(\varpi^{en-h_0}\).
+Indeed each change by \(29^j\) leaves its binomial weight
+unchanged at that precision. No assertion about smaller
+conductor graph levels is needed.
+
+The surviving uncertainty is the actual integral value on the
+one basic generator and the projector cost. [[file:../C1704/index.org][C1704]] asks for
+the global integral input. All observations arose from the
+directed obstruction and orbit tests. No incidental lead to log.

@@ -1,0 +1,43 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1704
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1703 leaves one free local coefficient. Seek global input via the integral span of the restricted graph and the fixed projector cost.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27c97-dc86-7240-9727-1e6c2c1c3f47
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+#+title: C1704 — Determine the integral functional measuring the basic marked graph at 29
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c97-dc86-7240-9727-1e6b5ad01d7f
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+
+Determine the integral functional measuring the basic marked graph at 29
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c97-dc86-7240-9727-1e6a922bea31
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+
+Private notes/C1704 only. Start with [[file:../C1703/2026-12-15-report.org][the obstruction and orbit test]] and [[file:../C1703/local.org][the basic generator]]. No paper edits.
+
+* TODO Determine the integral functional measuring the basic marked graph at 29
+:PROPERTIES:
+:ID: org:01a27c97-dc86-7240-9727-1e69c657004e
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+
+Identify the integral image of the basic marked graph against the
+allowed global eigenvectors. Seek a nonzero projection surviving
+the fixed cost, or isolate the precise global lattice or congruence
+obstruction. Distinguish the unit test from positive valuation.
+Record a dated result and the next concrete test.

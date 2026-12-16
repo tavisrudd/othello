@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1703
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1699 reduces the two-label criterion to one quadratic coefficient after the fixed denominator.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 18:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 19:05]
+  Note: Local generator and exact finite obstruction established. Global integral image passes to C1704.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -36,10 +40,15 @@ Test nonvanishing of the diagonal quadratic determinant moment at 29
 Private notes/C1703 only. Use [[file:../C1699/2026-12-15-report.org][the quadratic reduction]],
 [[file:../C1690/quadratic-base.org][the signed determinant data]] and [[file:../C1690/finite-moment.org][the finite bound]]. No paper edits.
 
-* TODO Test nonvanishing of the diagonal quadratic determinant moment at 29
+* DONE Test nonvanishing of the diagonal quadratic determinant moment at 29
 :PROPERTIES:
 :ID: org:01a27c90-f82a-718d-8ec6-a38fcc310ec1
 :ADDED: [2026-12-15 Tue 18:56]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 19:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Determine what the local and global symmetries force on the
@@ -48,3 +57,6 @@ nonzero value surviving the fixed cost, or isolate a precise
 obstruction and the next concrete test. Check the pure terms
 and the dependence on both log weights. Record the scope of
 any negative result in a dated report.
+
+[[file:2026-12-15-report.org][Obstruction and orbit test]]. Private module =QuadraticMoment=,
+=QuadraticMoment.redistribute=, verifies the finite table perturbation.
