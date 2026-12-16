@@ -33,7 +33,7 @@ Prepare sym5-fano-second-fibre order-two revision and local DOI release
 :ADDED: [2026-12-16 Wed 15:13]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Own notes/C1798, papers/sym5-fano-second-fibre, matching summary entry and guarded local exports. No push.
 
 * TODO Prepare sym5-fano-second-fibre order-two revision and local DOI release
 :PROPERTIES:
@@ -41,9 +41,4 @@ Define allowed paths and acceptance evidence before implementation.
 :ADDED: [2026-12-16 Wed 15:13]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Prepare the approved [[file:brief.org][revision]], review, validate and export locally.

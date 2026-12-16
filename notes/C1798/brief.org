@@ -1,0 +1,37 @@
+#+title: sym5-fano-second-fibre · 16 December 2026 · Tavis Rudd
+
+* Approved revision
+:PROPERTIES:
+:ID: org:01a280eb-b7f3-70b0-a152-b0ac2ae1c97b
+:ADDED: [2026-12-16 Wed 15:14]
+:END:
+
+- [X] C1798, authority 74b4a1e25, v0.4.2 plus presentation changes.
+  Baseline PDF SHA-256 d185aeaa1726704bcf1fd3e7b36f7317c1971fabbe678ba0719961acec933e40.
+  See [[file:../C1797/2026-12-16-report.org][math and evidence]], [[file:../C1366/brief.org][prior brief]].
+- [X] Retain arithmetic geometers studying higher cycles and special
+  values as the primary readers. Specialist arithmetic geometry journal
+  after consolidation with sym5-fano-heights at C1650, venue provisional.
+  Assume Selmer and local parameter terminology. For numerical readers
+  distinguish the obstruction forcing the zero from the test for the
+  order. Give the unitary shift and explain why 29 is unavailable.
+- [X] Lead with thm:order at u = 3/2. Detect one primitive class at
+  89, transfer over one imaginary field, separate the twist, apply
+  evenness and a nonzero second derivative, compare heights separately.
+  The hard point is the change of coefficient and period data. No
+  Selmer upper bound or exact rationality. Preserve thm:comparison,
+  cor:refined and prop:criterion as independently usable comparisons.
+- [X] Calibration by partial local reads, provisional for journal.
+  Tavis Rudd 2026, [[https://github.com/tavisrudd/sym5-fano-selmer/tree/v0.10.0][Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve]],
+  quadratic transfer, separates the fixed period and moving prime.
+  [[https://github.com/tavisrudd/sym5-fano-family/tree/v0.11.0][Selmer Rank in a Symmetric Fifth-Power Family]], A fibre outside the
+  progression, distinguishes the two markings and the common model.
+  [[https://github.com/tavisrudd/odd-symmetric-nonvanishing/tree/v0.3.0][Universal Continuation of Nonvanishing for Odd Symmetric Power L-Functions]],
+  common-tail theorem, states seed normalization before changing fields.
+  Use each convention where the arguments meet.
+- [X] Keep title, author, disclosures, citations, licenses, journal plan.
+  Bring analytic order ahead of the arithmetic search. Keep compact
+  replay separate from full evidence. Omit alternate twists and older
+  field choices. No new visual companion.
+- [X] Tavis approved the order-two DOI revision in this existing paper
+  by “do it” after C1797. No change of audience or journal split.
