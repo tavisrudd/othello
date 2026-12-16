@@ -1,0 +1,107 @@
+#+title: C1722 | Smaller type primes without the scalar requirement
+#+date: 2026-12-15
+
+* Results
+:PROPERTIES:
+:ID: org:01a27d2b-7af7-7317-a510-6a5c1f27c171
+:ADDED: [2026-12-15 Tue 21:45]
+:END:
+
+Use F = Q(√5,√−33), called F′ in [[file:../../C1690/quadratic-base.org][the quadratic base]], and
+L = F(√3). Write E for y² = x³ − x² − 77x + 289, and
+T = Sym⁵ E[29](−2). Each entry is the least rational prime t
+strictly above the bound, split in the given field, with the
+specified order of t modulo 29 and no fixed vector on T. The
+two extra columns impose further restrictions within order seven.
+
+| Field | Bound | Order 7 | + cycle | + repeated | Order 14 | Order 28 |
+|-------+-------+---------+---------+------------+----------+----------|
+| F     |    21 |     139 |     571 |        571 |      149 |       79 |
+| F     |    77 |     139 |     571 |        571 |      149 |       79 |
+| F     |  1000 |    1051 |    3719 |       3851 |     1021 |     1229 |
+| L     |    21 |     661 |     719 |       3851 |      179 |      251 |
+| L     |    77 |     661 |     719 |       3851 |      179 |      251 |
+| L     |  1000 |    1321 |    3719 |       3851 |     1021 |     1439 |
+
+In particular no tested variant works between 22 and 77.
+The repeated test asks for characteristic polynomial (X−λ)² with
+λ of order seven. At 571 the trace is −44 and λ = 7. At 3851
+the trace is −105 and λ = 20. This permits both scalar and
+nonsemisimple action. Their 7·29^j powers kill the residual
+elliptic action for j ≥ 1 while retaining a six-cycle.
+
+The cycle test allows any order on E[29] coprime to six. The
+most economical L choice in this column is 719, with trace −45,
+elliptic order 35 and det(1−Frob | T) = 2 mod 29. For a bound
+of 1000 one can take 3719 with trace −51, order 35 and determinant
+6. Multiplying 35 by a sufficiently large power of 29 kills the
+remaining higher and affine 29-groups without disrupting cycling.
+The full type has t⁶−1 prime to 29. At t > 77 the degree-six
+interpolation proof with Laurent exponents bounded by 38 still
+works since 76(1+t+⋯+t⁵) < t⁶−1. These tests concern that
+specific powering step. The two L minima 661 and 1321 for order
+seven alone have elliptic order 14. Determinant order 14 or 28
+already forces even elliptic order, so these columns are exploratory.
+
+Only the L rows require the quadratic twist by 3 to be locally
+trivial. The F rows use E. For example 79 and 1229 fail the
+fixed-vector test after twisting by 3. The certificate records
+the twisted determinant as well. None of these searches establishes
+a level, period or graph value or checks any unspecified exclusions.
+
+* Exact tests and independent checks
+:PROPERTIES:
+:ID: org:01a27d2b-7af7-7317-a510-6a5b509aceef
+:ADDED: [2026-12-15 Tue 21:45]
+:END:
+
+The Rust consumer uses the Ergodis prime sieve, Jacobi symbols and
+trace workspace. It scans primes 21 < t < 50000 other than 29
+in increasing order and stops when all 30 minima have been found,
+at 3851. Splitting requires symbols +1 for 5 and −33, and for
+3 as well in the L case. All scanned primes have good reduction.
+The repeated test uses λ = t⁴ mod 29 for t of order seven.
+
+For elliptic roots x,y with sum s and product t write S_j=x^j+y^j.
+The three pairs of eigenvalues on T have product t and traces
+s, S₃/t, S₅/t². Thus the determinant is the product of one plus t
+minus each trace. The program checks this independently by a direct
+6 by 6 determinant on binary quintics for the companion matrix,
+also after changing s to −s when the twist is nontrivial. This
+depends only on eigenvalues even for repeated roots. All traces
+used after the splitting and order filters are independently
+checked by direct Jacobi sums of the original cubic. Both routes
+trust Ergodis field arithmetic and the initial sieve.
+
+The exponent column gives the order of X modulo X²−sX+t over
+the field of 29 elements. It is computed by multiplying up to
+29·840 times, enough by splitting over the quadratic extension
+and the possible unipotent part of order 29. This equals the
+matrix order unless Frobenius is scalar, when an extra factor
+29 occurs. Coprimality with six is therefore exact in all cases.
+
+[[file:relaxed.csv][The certificate]] lists the winning prime p = t, trace, determinant,
+twisted determinant and exponent for each field, bound, order
+and test. The lambda column is zero outside the repeated criterion.
+No random choices or new Ergodis kernels are involved.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27d2b-7af7-7317-a510-6a5a7cfb8b4a
+:ADDED: [2026-12-15 Tue 21:45]
+:END:
+
+From the othello root run
+
+  bash notes/C1722/relaxed/replay.sh --check
+
+This verifies SHA256SUMS, regenerates the CSV in scratch storage
+and compares it byte for byte. Use --generate to replace the lock,
+CSV and checksums. The offline build needs cached Cargo dependencies
+and the sibling revisions ~/src/ergodis at
+80d88df0acfc1c7cdf00d32c707ef18b4d72895a and ~/src/ergodis-private at
+7bbc1b16d00bc5d9284235797adc0fbd04427041. Verification used Rust
+and Cargo 1.100.0 and CARGO_TARGET_DIR=/tmp/persistent/tavis/c1711/obs.qW0ELs/target.
+Upstream deprecation warnings are expected. SHA256SUMS covers
+relaxed.rs (4046 bytes), relaxed.csv (1013), relaxed.lock (17653)
+and replay.sh (1327).
