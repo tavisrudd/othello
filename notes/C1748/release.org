@@ -61,3 +61,56 @@ and hash verified. The summary check passes.
   and captured audit comparison passed against 20261216-145748-f25da4bc
   (137 terminals, three fragments). No Lean rebuild or analytic coverage.
   See family-brief.org for the added length required by the count.
+
+* Local release identities
+:PROPERTIES:
+:ID: org:01a28016-0df6-754f-94c8-3af523adf2ee
+:ADDED: [2026-12-16 Wed 11:20]
+:END:
+
+- sym5-fano-selmer v0.10.0 at 263d985c330cec2e0a3d1120db76141d30205bad.
+  Content 27beb49d810de5f79edde36af9c376c5e0247be7bd9cb329b3b6ac8e5cd7a167.
+  Standalone make check, SHA-256 checks and primary detector replay
+  passed. The authority --full replay also matched byte for byte,
+  including the independent Sage enumeration (36 min 38 s total).
+- sym5-fano-family v0.11.0 at ab92bf1e5385a1ff763368c0e209584818ecdb5b.
+  Content 828aa60cb6ae70eec1f05f5ef70cab181514a072863ab21f0e486f4dd1872bf2.
+  Standalone pinned release-check, source tests and comparison with
+  the C1730 clean axiom log passed.
+- Both mirrors verified before and after checks, with clean working
+  trees, equal content hashes and byte-identical PDFs. Both lightweight
+  tags resolve to their verified commits. Catalogue update a6687cc
+  remains in the summary history. Nothing pushed or deposited.
+
+* Release descriptions
+:PROPERTIES:
+:ID: org:01a28016-0df6-754f-94c8-3af4455e73e8
+:ADDED: [2026-12-16 Wed 11:20]
+:END:
+
+1. sym5-fano-selmer. Two graph evaluations at 71 and 971 certify a
+   saturated rank-two summand at 29 for 176c2. Theorem 6.19 proves
+   rational and integral Selmer vanishing over imaginary quadratic
+   fields unramified at 29 from two nonzero central values, for non-CM
+   elliptic curves over the rationals with good reduction and full
+   residual image at 29. The upper bound at 29 remains open.
+2. sym5-fano-family. A positive lower proportion of rational parameters
+   on the full modular curve by height have fifth-power root number +1,
+   central order at least two and a nonzero 29-adic Selmer class.
+   The included Lean companion covers portions of the algebraic
+   argument about cocycles and division degrees. The analytic argument
+   uses quadratic transfer from sym5-fano-selmer v0.10.0.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28016-0df6-754f-94c8-3af3bbcda6b2
+:ADDED: [2026-12-16 Wed 11:20]
+:END:
+
+The ej and tt pass preserves two useful separations. The analytic
+proof needs just one class at 71. The second prime certifies a plane
+without giving a rank upper bound. The rank question stays with the
+existing research programme. The paired sign argument needs no choice
+of the vanishing orientation. Determining that orientation would require
+another input beyond the product identity. Neither is a release gap.
+No incidental discovery arose in this editorial task.
