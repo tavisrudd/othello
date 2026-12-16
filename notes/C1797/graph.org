@@ -1,0 +1,185 @@
+#+title: The direct class at 89 on the fibre u = 3/2
+#+date: 2026-12-16
+
+* Result
+:PROPERTIES:
+:ID: org:01a280e6-de35-71f1-bb30-3a775be64cfa
+:ADDED: [2026-12-16 Wed 15:09]
+:END:
+
+Let E be y² = x³ − 3024x − 26136, T = Sym⁵ T₈₉(E)(−2) and V = T[1/89].
+Use the direct half-trace A of =sym5-fano-family=, with the signed
+projector on the difference of the surface and its inverse.
+Then AJ(A) lies in H¹_f(ℚ,T). Its graph evaluation at 257 modulo 89
+is the Kummer class of (191,211). In particular the integral class
+is primitive, the rational class is nonzero and remains so over
+F = ℚ(√6,√−3). For the full trace convention of
+=sym5-fano-second-fibre= double the point. This proves one lower
+bound at 89. No vanishing of an L-value enters.
+
+* Proof with the geometric and regulator inputs of the published articles
+:PROPERTIES:
+:ID: org:01a280e6-de35-71f1-bb30-3a768ebf325d
+:ADDED: [2026-12-16 Wed 15:09]
+:END:
+
+The marking parameter z = 261 has square roots over ℚ(√29).
+The short model has discriminant 2¹⁰·3¹⁰·29³ and c₄ = 2⁸·3⁴·7.
+In particular it is good at 89 and 257. The smooth direct markings
+are those of the second fibre in =sym5-fano-family=, prop:second-fibre.
+The edge maps, proper pushforward along the normalized three-isogeny,
+averaging over the two markings and the projector on the five elliptic
+factors give a rational cycle with 89-integral coefficients. The denominators
+2 and 120 are invertible. The projector selects only degree five in
+geometric cohomology and, with twist three, selects T there. Indeed
+H¹ of the curve with these coefficients is T₈₉(E)(−1), and the permutation
+sign cancels the Koszul sign. Thus the Hochschild–Serre edge gives a class
+in H¹(ℚ,T), as in =sym5-fano-selmer=, prop:sym5-projector.
+
+For the local condition at 89 take the cycle closure on the fifth power
+of the smooth projective elliptic model over ℤ₈₉. Reapply the relative
+projector rationally. It preserves the generic projected class and kills
+geometric degree six. The good-reduction regulator theorem used in
+=sym5-fano-selmer=, thm:fano-class-29 (Nizioł, Theorem 3.2 at i = 3),
+applies here to this model. It yields the crystalline condition after
+passing to the summand. Good reduction of the auxiliary threefold at 89
+is unnecessary. Away from 89 use =sym5-fano-family=, lem:away, for
+this prime and E. After semistable reduction the good eigenvalues have
+absolute value √q, and the split multiplicative inertia invariants form
+the line ℚ₈₉(3). In either case there are no invariants. The twisted fifth
+is Tate self-dual, so local duality and Euler characteristic give zero
+rational H¹ at finite places away from 89. At infinity use averaging.
+The integral finite condition is the inverse image of the rational one.
+
+At q = 257 both roots s reduce to ±2, simple roots of s² = z. The
+[[file:../C1555/geometry/report.org][marked geometry tests]] give smooth cubics, nonsingular root
+and chord curves and a nonempty incidence chart for each sign. The
+two discriminants 29 and 89 are units at 257. The smooth relative Fano
+schemes map to the good elliptic models by Néron extension, agreeing with
+the chord formula by separatedness on the incidence chart. Thus smooth
+proper base change, projector functoriality and proper pushforward identify
+the special-fibre degree-five edge with unramified localization, exactly
+as in =sym5-fano-selmer=, thm:graph-functional, Step 1. Only now intersect
+with the two Frobenius graphs. The resulting degree-zero divisor has
+Kummer class given by its elliptic sum. This is a linear test on reduction
+of the global integral class.
+
+Both elliptic groups have order 267 = 3·89. The eigenvalues 1,q modulo 89
+are distinct and q has order 44. Only the monomial with two q slots
+survives in the twisted fifth coinvariants. The two ordered contractions
+on its ten placements give (q−1)²/10 = 21 modulo 89. This is a test
+for the one-dimensional line. Do not multiply the measured graph by
+21 a second time.
+
+Here are the coefficient checks for reusing the two-trace argument of
+thm:fano-class-29. The deleted six-point representation is absolutely
+simple by double transitivity, semisimplicity and 89 ∤ 60. The calibration
+lemma applies over characteristic zero at each smooth marking. The
+intersection degree 16 specializes and gives cup scale four. The star
+determinant (6γ⁵)² with γ² = 4 and the exterior-square index two are units.
+The central projector removes the trivial and deleted constituents.
+After applying it on both legs there is no geometric degree-three
+Künneth summand, so the arithmetic lift of the inverse cup tensor is
+unique. Triangle constants vanish in the odd-order elliptic group.
+The based-star correction cancels by the two equal cross terms for
+distinct indices, cohomological dimension one and H¹(𝔽₂₅₇,μ₈₉) = 0.
+The polynomial identity checked on all 300 conjugation and 100 exterior
+coordinates specializes with 5q² + 6q + 5 = 0 modulo 89. Thus the
+oriented graph is minus the measured tensor. Including the cup scale
+and subtraction of the inverse gives −8.
+
+For each sign, permutations 013254 and 120534 in zero-based image
+notation give 69495 and 63552 fixed lines, respectively. The descent
+basis has row[g(i)] = row[i]^q, so these are the hF fixed loci, with
+simple points since Frobenius has zero differential. On the root model
+with coefficients (52,172), the two slots 2 and 0 give logs 65 and 53
+relative to G = (1,15) of order 89. The evaluator doubles edges, then
+takes the log of three times the total and divides by six modulo 89.
+This recovers the primary component of the original sum because three
+kills its prime-to-89 part. Equivalently the primary projector is [90].
+The graph log is −8(65+53) = 35 modulo 89 for each marking, hence also
+for their mean.
+
+The isogeny has kernel abscissa 3(z−5)(z+27). Its degree contributes a
+factor of three in each contracted pair, since it commutes with Frobenius
+and its dual composite is [3]. Apply [9] after the normalized isogeny
+on the last factor, with quotient coefficients (146,209), then divide
+coordinates by 96² and 96³ to obtain E. This sends G to (235,73) and
+[35]G to (191,211), nonzero of order 89. Since 89² ∤ 267 the point
+survives in E(𝔽₂₅₇)/89. The Kummer test therefore excludes divisibility
+of the global class by 89.
+
+At 7 the equation reduces to y² = x³ + 2 with nine points. Frobenius
+has trace −1 and discriminant −27, a nonsquare modulo 89 since
+89 ≡ 2 modulo three. Thus the residual elliptic representation is
+irreducible. The 29-adic valuation of c₄ is zero and of the discriminant
+is three, giving multiplicative reduction and a nontrivial transvection
+on E[89] by Tate uniformization. The possible unramified quadratic twist
+does not change inertia. Irreducibility gives a conjugate with distinct
+fixed line. Their powers generate both elementary subgroups in the basis
+of those lines, hence SL₂(𝔽₈₉). The cyclotomic determinant is surjective.
+Over F the commutator survives since F is abelian, and the determinant
+stays surjective since F is unramified at 89. In particular −I acts as
+−1 on T/89, killing invariants. An invariant of V/T would give one of
+order 89. Thus H¹(ℚ,T) injects into H¹(ℚ,V), so the class survives
+rationally. Corestriction after restriction multiplies by four and
+restriction preserves the finite conditions. The same proof of survival
+applies to the full trace.
+
+* Evidence and read depth
+:PROPERTIES:
+:ID: org:01a280e6-de35-71f1-bb30-3a7570394584
+:ADDED: [2026-12-16 Wed 15:09]
+:END:
+
+Zero external full texts. No new literature search or priority verdict.
+The regulator theorem is an imported input through the published proof,
+secondary only here. Partial local TeX readings of =sym5-fano-selmer=
+v0.10.0, sections 02–03 (projector, specialization, calibration and
+arithmetic diagonal) and 06a (first proof), =sym5-fano-family= v0.11.0
+(lines 403–427, 455–483, lem:away and prop:second-fibre), and
+=sym5-fano-second-fibre= v0.4.2 (height conventions lines 219–230).
+Partial local reads of [[file:../C1555/screen/report.org][screen]] (coefficient 89), [[file:../C1555/geometry/report.org][geometry]] (marked reductions,
+tensor and replay) and [[file:../C1555/graph/report.org][measurement]] (logs, transport and replay).
+
+The committed C1555 bundles through 0d66a1cc7 are unchanged. From the
+repository root I replayed the following checks on 16 December 2026.
+
+#+begin_src sh
+set -eo pipefail
+d=notes/C1555
+bash "$d/graph/manifest.sh" | cmp - "$d/graph/manifest.txt"
+sha256sum -c --quiet "$d/geometry/SHA256SUMS"
+nix shell nixpkgs#pari nixpkgs#singular -c python3 "$d/geometry/preflight.py" --rpc ~/.cache/ergodis/target/ergodis/release/ergodis-rpc --check
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#sage -c bash "$d/graph/run.sh"
+nix shell nixpkgs#pari -c python3 "$d/graph/transport.py" | cmp - "$d/graph/transport.json"
+#+end_src
+
+All passed, including the full deterministic four-job enumeration.
+The [[file:../C1555/graph/manifest.txt][graph manifest]] (2776 bytes, SHA-256
+=c9cb251de634a0b3fddbcfcc1ce5fa244d17ab251658ed7850c201e3c611dca5=)
+and [[file:../C1555/geometry/SHA256SUMS][geometry manifest]] (634 bytes, SHA-256
+=4608779f108b21910b9b7af2c8f7a04c77388005a8de8f85fb3f9902de2b08dc=)
+pin the programs and certificates. Geometry byte counts and original
+versions are in the linked report. The native elliptic trace used the
+current Ergodis RPC (779040 bytes, SHA-256
+=be613d73927c962a0f18f95cda1ca465398e7e6464f7e84142ad9100cda01307=),
+different from the earlier build. The output agrees. The native trace
+and Evolve do not cover the scheme tests, twisted lines, incidence or
+isogeny comparison. The inherited Singular, Sage, C and PARI routines
+supply these. The count check compares the exterior-square trace formula.
+There is one chord check per orbit and an independent PARI comparison
+on all 88 nonzero multiples of G. This repeats the enumeration with its
+original code, without an independent second enumerator.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a280e6-de35-71f1-bb30-3a74827658b8
+:ADDED: [2026-12-16 Wed 15:09]
+:END:
+
+The two signs agree before averaging, so no cancellation or factor of
+two is missing. The exceptional tensor coefficient vanishes at this pair,
+which explains why two measurements suffice. The test does not compare
+the global marked cycles or establish the second direction at 89.
+No unexplained normalization remains in this argument.
