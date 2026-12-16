@@ -1,0 +1,150 @@
+#+title: C1712 | The common norm primitive and the remaining arithmetic test
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27d19-a094-7197-ac23-7428bcb1f2bb
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+The common norm primitive for the actual graph has a written
+comparison under the standing graph, concentration, level and
+local hypotheses of =sym5-fano-selmer= and C1699. The resulting
+proof of the upper bound needs at most two fresh transvections.
+The comparison itself supplies no nonzero projection. Exact
+Selmer rank two for 176c2, and the vanishing of the 29-primary
+finite quotient, remain open. The already established analytic
+order two and two independent 29-adic classes are separate inputs.
+There is no leading-term formula in these notes.
+
+* Shortest proof map
+:PROPERTIES:
+:ID: org:01a27d19-a094-7197-ac23-74274a8bf143
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+1. [[file:geometry.org][Specialize]] the difference of two lifts on the complement
+   of the cycles. All translates on the new inertia row
+   specialize identically. The other lift contributes a
+   Frobenius difference of the smaller graph. The absolute
+   difference, and only that difference, receives the
+   coefficient map. This answers the common-primitive question.
+2. [[file:edge.org][Delete the shared root]] of the reciprocal resultant before
+   specializing. The remaining fifth power sends the finite
+   line isomorphically to the tame line after an invertible
+   change of coefficient map. Frobenius inversion contributes
+   two cancelling signs. Reversing the tame log changes the
+   sign space. The two formulas hold on the full map table.
+3. [[file:shortcut.org][One negative singleton]] of order at least \(29^{n-d}\)
+   for \(d<n\) suffices. Add a fresh transvection testing it
+   and an arbitrary positive class with zero old and w rows.
+   Reciprocity gives annihilation of that kernel by \(29^d\).
+   Two coordinates and the known plane give the same exponent
+   bound on the entire finite quotient. A positive ordinary
+   class of the indicated order also suffices.
+4. [[file:pivot.org][If starting with the singular value]], kill every dual test
+   at one new prime while retaining the singular order. Duality
+   supplies a transverse class with unit value at w. Subtract
+   it and apply the preceding test with one more prime. The
+   old marks may precede the moving level and need not split
+   each other for the strict version. [[file:support.org][Old exceptions]] can be
+   charged by the exponent of a local quotient.
+
+These are sufficient hypotheses on actual coefficients. No
+dimension argument here manufactures the coefficient. For
+two mutually splitting marks at residual depth and w visible,
+[[file:propagation.org][the normalized determinant formula]] isolates the remaining
+functional. In negative rank zero it is the ordinary graph
+coefficient. In negative rank two the ordinary graph is zero,
+and a finite negative singleton supplies the test. The
+[[file:plane.org][semisimple fixed-plane alternative]] cannot replace the two
+transvections under the stated additional inputs.
+
+* Concrete discriminator for C1722
+:PROPERTIES:
+:ID: org:01a27d19-a094-7197-ac23-7426767ff790
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+- [[file:observation.org][The two old detectors]] at 71 and 971 see the ordinary
+  graph through its simultaneous quintic quotient, assuming
+  good models. They have interior fixed roots.
+- [[file:inert.org][One negative observation]] isolates the signed singleton
+  without a comparison of two special fibres. At 1181 the
+  elliptic sign is negative and the degree is two. Use the
+  arithmetic trace of the determinant log times the pulled
+  back dual classes over the quadratic residue field. All
+  labels split automatically. For the positive observation
+  try 359. See [[file:extreme/2026-12-15-extreme.org][the native arithmetic certificate]] for
+  the exact small-prime search, replay and limits. Neither a
+  good raised model nor the odd test was computed there.
+- [[file:rank-test.org][The one-fibre inequality]] accounts for upper spaces larger
+  than the known true rows. [[file:joint.org][The joint criterion]] can use many
+  j at the same observation. The second test requires the
+  same observing product and the same lower spaces. At the
+  type prime retain the [[file:type.org][deeper odd level]]. No point counts
+  of the elliptic curve can decide the arithmetic graph entry.
+
+* Validation and review
+:PROPERTIES:
+:ID: org:01a27d19-a094-7197-ac23-7425841ced90
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+Independent journal-style reads accepted as conditional private
+results with minor clarifications. See [[file:referee.org][the comparison]],
+[[file:shortcut-referee.org][the depth test]], [[file:pivot-referee.org][the transverse correction]] and
+[[file:observation-referee.org][the observations]]. The sign convention, precision,
+residual variants and observation quantifiers were clarified.
+These reads do not independently verify every inherited theorem.
+The extra type restriction, joint linear test and old-support
+extension are supplementary arguments outside the four cold
+reads. No priority assessment is claimed.
+
+Run =lean/scripts/guarded-lean "$PWD/notes/C1712/STEM.lean"=
+from the repository root for each stem. The following checks
+passed with printed axioms contained in propext, Classical.choice
+and Quot.sound.
+
+- [[file:FrobeniusEdge.lean][FrobeniusEdge]] checks the cofactor and inverse signs.
+- [[file:TwoCoordinates.lean][TwoCoordinates]] checks elimination over a ring with total
+  divisibility and annihilation off a split plane.
+- [[file:TransverseSwitch.lean][TransverseSwitch]] checks the cardinality, unit and
+  subtraction steps of the local correction.
+- [[file:ObservationRank.lean][ObservationRank]] checks the missing-row rank inequality.
+
+The arithmetic hypotheses, comparison on complements and
+global duality are not formalized. All task files are private.
+Keep these arguments with =sym5-fano-selmer= if integrated.
+Lead with the two-prime proof. Keep the older deformation
+argument as a private independent check for now.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27d19-a094-7197-ac23-7424d953e283
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+- Settled. A vanishing norm in cohomology does not pick a local
+  primitive. A common geometric difference does. The two sign
+  changes from inverse Frobenius cancel. The inverted ray label
+  accounts for the remaining sign.
+- Settled. A visible w and invertibility of a preselected pair
+  of marked rows are unnecessary for the exponent implication.
+  Changing the dual local condition at one fresh mark supplies
+  the missing unit, without a factorial loss or a fixed list of
+  benign variables.
+- Settled. A fixed negative observation is available in principle.
+  In negative rank two one must still test the negative finite
+  row there. Several deficient upper spaces at one observation
+  can be compared by their common zero rectangles.
+- Open. The edge does not normalize the actual graph to a
+  nonzero scalar. Even the simultaneous Galois quotient being
+  nonzero would not give a nonzero image for this class. The
+  exact calculation is the arithmetic extension or the trace
+  in (I), with true row membership or a sufficient rank bound.
+  [[file:../C1722/index.org][C1722]] owns the compatible levels and this test.
+- Open. No argument yet produces those witnesses across a
+  family. The family central-zero implication of C1711 runs
+  in the opposite direction. No additional incidental lead
+  outside these directed tests was identified.
