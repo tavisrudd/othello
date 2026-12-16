@@ -165,3 +165,52 @@ terms, when k=h the axes split into pairs for even d and into pairs
 and one triple for odd d. This statement uses distinct coordinate
 ranks. It is a structural constraint on individual faces, without
 claiming the whole extremal configuration has a single partition.
+
+* Finite bounds converging to the constant
+
+There is also an effective approximation with no asymptotic rate
+assumed for the original extremum. Write ρ for the limit of
+F_{d,k}(v)/binom(v,k), 2≤k≤h. For t≥k optimize over d orders of
+t mutually incomparable vertices, assigning each vertex a sign in
+each order. Count only good k-sets in which each member owns private
+axes of both signs. Let B(t) be the maximum count divided by binom(t,k).
+Then
+
+  B(t) · t(t−1)…(t−k+1)/t^k ≤ ρ ≤ B(t).
+
+For the lower bound replace each vertex by an equal-size block in
+each order, sorting within the block by its sign. Give vertices
+unused by counted sets both signs somewhere. Different blocks stay
+incomparable and two clones of one vertex are incomparable. Every
+transversal of a counted set is good. Outsiders in other blocks
+are separated as before, and an unselected clone outranks its
+chosen twin on one of the twin's private axes. Let block size grow.
+
+For the upper bound consider an extremizing sequence on v vertices.
+A random ordered sample of t distinct vertices has finitely many
+types, recording all restricted orders and marking those k-sets
+that were good before restriction. Pass to a subsequence on which
+all type frequencies converge. Their limiting average marked
+density is ρ by sampling. Some type with positive limiting frequency
+therefore has marked density at least ρ.
+
+For large v there are two choices of each of the t sampled vertices
+such that all 2^t transversals have that type. Indeed a positive
+density subset of a t-fold product of v-element sets contains
+such a product of pairs. Induct on t. If the density is δ, the
+average over ordered distinct last-coordinate pairs of their common
+fiber density in the first t−1 coordinates is at least
+δ(δv−1)/(v−1), by summing b(b−1) over fibers of sizes b and using
+convexity. Apply induction to a pair with positive bounded density.
+The initial one-coordinate case is immediate. Here the pairs are
+also disjoint across positions, since all transversals are injective.
+
+Use the two representatives' relative order at each position for its
+sign in each axis. A marked edge must work with either twin chosen,
+while the other twin is an outsider in the original configuration.
+To exceed every selected vertex, it must win on a private axis of
+that position, since inter-position comparisons are constant over
+the transversals. Both signs are therefore required. This proves
+the upper bound. Exhaustive finite optimization gives an additive
+error ≤binom(k,2)/t for ρ, by the union bound for a repeated draw.
+This is a computability result. No claim of practical running time.
