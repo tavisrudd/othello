@@ -47,15 +47,8 @@ On H the restriction of \(D_r W\) is supported on UK with
 value \(\psi(u)\) at uk. To check this, right K-invariance
 and the simple root characters force any relevant diagonal
 \(\mu\) to be dominant. The right cosets in the j-th sum
-are represented by \(u a_{-1_I}\), with \(|I|=j\) and free
-entries \(u_{ik}\in t^{-1}O/O\) for \(i\in I,\ k\notin I,\ i<k\),
-all other off-diagonal entries zero. Indeed these are the
-subspaces of \(t^{-1}O^6/O^6\) obtained from column echelon
-form, with pivots in rows **outside** I if applied to the
-annihilator.
-
-Correction to the parametrization is important for the sign
-of the powers. A superlattice has columns
+are represented by \(u a_{-1_I}\), with \(|I|=j\). Indeed a
+superlattice in column echelon form has columns
 \(t^{-1}(e_k+\sum x_{ik}e_i)\) at pivots \(k\in I\), and
 ordinary columns elsewhere. Thus for the negative sum the
 actual representatives \(u a_{-1_I}\) have
