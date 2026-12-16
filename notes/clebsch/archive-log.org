@@ -26,6 +26,7 @@
 - [2026-12-16 Wed 11:50] [[file:../C1770/index.org][C1770]] — 0ed886c75 proves cubic equality forces GRS, classifies weights and identifies the logical algebra. Priority screen bounded.
 - [2026-12-16 Wed 12:33] [[file:../C1775/index.org][C1775]] — Clifford orbits and cuts reduce to linear equivalence and direct sums for p≥5. F7 has no product cut. Placement C1777, priority screen bounded.
 - [2026-12-16 Wed 12:35] [[file:../C1773/index.org][C1773]] — 0b3f9f84c signed periods and one-prime reconstruction, lookup replay, reviewed local mirror v0.3.0 e019f51.
+- [2026-12-16 Wed 12:55] [[file:../C1776/index.org][C1776]] — For t≥3, d_Z≥3 equality forces GRS and one divisor gives every weight witness. At d_Z=2 chains give unbounded length. Scope decision C1777.
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch
