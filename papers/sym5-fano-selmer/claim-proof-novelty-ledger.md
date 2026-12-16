@@ -712,6 +712,19 @@ replaces that remark with the proof recorded in B17–B20.
 - **Proof.** The connecting map away from seven and the saturated ordinary quotient at seven place every class of order seven in the two-dimensional kernel already certified in B9–B13. The rational Selmer image is divisible of corank two, so the discrete quotient has no elements of order seven. Three integral swaps compute the real component quotient. At eleven the entire order-seven group is unramified. The integral self-duality at seven, the two primitive comparison bases, good crystalline reduction at seven and the local factors account for its predicted valuation.
 - **Imports and scope.** Bloch–Kato, §5, and Dummigan–Watkins, §§2–4, specify the conditions and factors. The rationality and unit assertion assumes the motivic comparison and nondegeneracy in the positive-rank leading-term conjecture. The discrete quotient and component factor are unconditional consequences in the conventions stated. The argument inherits the computational inputs of B1–B13. The companion sym5-fano-heights encloses the determinant numerically. The exact leading-term identity remains open. No priority claim.
 
+### B22 Saturation at 29 and quadratic transfer
+
+- For 176c2 the two graph rows in thm:saturated-29 have determinant 12
+  modulo 29. The proof transports the marked sums before taking the
+  half-trace. The independent enumeration covers both cycles at 71 and
+  the second at 971. No upper bound at 29 follows.
+- In thm:quadratic-transfer a real cyclic layer of degree 29 supplies
+  auxiliary factors. Vanishing of residual invariants preserves primitivity
+  on restriction. The reciprocity contradiction applies in each quadratic
+  eigenspace. The conclusion concerns the rational and lattice Selmer
+  groups under the stated good reduction, image and field hypotheses.
+  Both additions are outside the Lean proofs.
+
 ## Novelty
 
 Search depth for every row: `literature-audit.md` (3 December 2026): arXiv

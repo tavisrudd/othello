@@ -673,3 +673,14 @@ them, identify the common cocharacter at a fixed embedding for a
 group-valued Hodge–Tate representation. The manuscript inverts their
 grading to give the cyclotomic character weight −1. This is a partial
 read of the published text. [Infinitesimal characters in arithmetic families](https://doi.org/10.1007/s00029-025-01045-6).
+
+### Fixed-place comparison, 16 December 2026
+
+Partial reads of Peng, arXiv:2509.18615v1, Theorems A and B,
+Definition 5.1.6 and Lemma 5.1.7, and Corato-Zanarella,
+arXiv:2602.09831v1, Theorem 1.1.2 and conditions (L5)–(L6) before
+Remark 7.2.2. Both fixed-place formulations require admissibility.
+The conditions include rigidity and cohomological genericity. The
+cofinite qualification in Peng's elliptic application leaves open
+any specified prime. The comparison concerns the inputs needed at 29.
+No claim of priority follows from these readings.
