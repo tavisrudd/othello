@@ -1,0 +1,177 @@
+#+title: C1712 | Cold referee report on the common norm primitive and propagation
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20c2dcad590e
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+I read geometry.org, edge.org and propagation.org at 51a2494cd as a
+single argument for the gate in index.org. The authors identify a
+primitive attached to an actual projected graph by moving the norm
+identity to the cohomology of complements. A divided resultant then
+turns the surviving finite coordinate into a tame coordinate. A
+reciprocity calculation reduces detection for a family of maps to one
+negative singleton, and in ordinary negative rank zero to the bottom
+graph. The most useful feature is that the map need only be additive
+and Galois equivariant. There is a cost in the quantifier on the map.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20c1b4ad7dca
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+This resolves a genuine ambiguity in using a vanishing norm class.
+One needs the relative position of the lifts in the row, which a list
+of locally trivial cohomology classes cannot recover. The formula
+identifies it for the basic orbit with fixed raised levels followed by
+admissible marks. The reader should retain the residual localizations,
+the split and purity inputs of sym5-fano-selmer, the generic cycle
+count of C1699, and the local, image and auxiliary hypotheses of C1705.
+I checked their interfaces here, including the fine correspondence
+calculation and first-order argument. I have not independently
+refereed all upstream theorems or audited priority or formal coverage.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20c024943fac
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+** Specialization
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20bf5de0101b
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+The fine path count in 06b-packets.tex uses pullback in the same
+direction as the common-level count in C1699/norm.org. The possible
+loss of information in a rational trace is real. Here the reverse
+isogeny bounds target fibres as well, so composition over the middle
+space has dimension at most the dimension of a factor on each fibre.
+Refined intersection on the intersection support lands in its top
+cycle group on the special fibre. Thus cancellation of the degree of
+the cover occurs integrally before passage to residual coefficients.
+The torus correction disappears on composing with the forgetful
+pullback, including the powers of the zeroth correspondence.
+
+For the product, support in codimension six first contributes in
+degree twelve. Removing the deeper strata therefore preserves the
+degree needed for the boundary even on the regular total space.
+Finite projections keep all omitted sets small enough under
+composition. Equality on the resulting limit follows by excision and
+the supported cycle class rules. On a strict trait it is the absolute
+groups that compare by smooth proper base change. After definition
+of the geometric components, a lift of the horizontal cycle exists
+because the absolute obstruction restricts to zero. The possible
+difference lies in absolute degree eleven, which compares bijectively.
+This also proves compatibility after ramified extension. The argument
+avoids assuming smooth base change for a varying open complement.
+
+** Cocycles and branches
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20bec5afb774
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+With one lift L, translation by the inverse label gives precisely
+the conjugates in C1705/marks.org because the label lifts fix M.
+The difference defining m'_b is absolute by the cycle identity.
+Changing L adds p equal terms after projection and changing J_b
+adds a term killed by the projected norm. The projected primitive
+is unique by absence of invariants. After specialization the inertia
+translates coincide and only the singleton term remains. At this
+step mutual splitting ensures that the Frobenius difference of the
+singleton lift is absolute. Factorwise equivariance of the away
+projector suffices. No action of the projector as an idempotent on
+the open cohomology or of the terminal map on open lifts is required.
+
+Inversion of total Frobenius gives two minus signs, from the fifth
+power and the inverse cocycle rule. The residual sixth inverse power
+acts trivially on the invariant image. Only inversion of the ray log
+changes the relative sign of the two branches. Transport is on the
+target after applying the map. No extension of an arbitrary map to
+the larger Galois group is required.
+
+** Coefficients and propagation
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20bd567dd9c3
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+The scalar inertia power removes the odd block on every quotient
+seen by a map. On the surviving quotient, varying that scalar in
+front of a fixed g excludes any eigenvalue other than one.
+This uses more than six
+distinct scalars. The isolated odd root therefore acts as the
+lift b, even with nilpotent Hecke operators. Independence with map
+coefficients follows by simultaneous surjection onto the copies of
+the absolutely simple target. This is what licenses replacing the
+even polynomial on the map space. The deleted product contributes
+the unit b to power minus 36 times G(b) to power six, up to the
+original spherical unit. Division takes place universally.
+
+The reversal of the first-order auxiliary argument works because
+the test class in the kernel vanishes at w, the two signs are
+opposite, and the varying cochain paired with the test gives an
+invariant cup. The contradiction only needs independence of the
+two nonzero classes there. The two-place result for a surviving
+mixed value still requires the stronger auxiliary theorem.
+The determinant signs in (3) agree under interchange. In rank
+zero the symmetry of the local pairing forces skew reciprocity
+between the two normalized tame classes. In rank two the skew
+factor comes directly from the ordinary basis. The common fresh
+mark connects eligible indices even when the old pair is
+incompatible. Commuting inverse operators normalize the entire
+table. Holding that normalization fixed on auxiliary extensions
+is essential to this application.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20bc6aeb45bf
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+I found no blocking gap for the stated reduction. The stronger
+claim of actual nonvanishing would require new evidence. At a
+visible w the normalized functional must be nonzero on some
+allowed map. For a prescribed pair and map one needs both
+determinants nonzero and evaluation on the transformed map
+nonzero. In negative rank two the bottom graph gives no such
+test. A blind w and uniform comparison for preassigned marks as
+the raised level changes remain outside the result.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27cfe-1136-70e4-ad7a-20bbc162d8ec
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+1. Distinguish the two divided products explicitly. With the
+   representative obtained by deleting the pair, G1 uses
+   D_geom = -D_edge because its divisor is XY minus one.
+   With inverse translates for singletons as well as doubles,
+   the minus in G2 gives the positive D_edge on both edges.
+   The freedom of an overall sign in the coordinate absorbs
+   this, but writing the conversion would aid reproducibility.
+2. Update the ledger of propagation.org when assembling the
+   notes. The other two parts supply the operator edges and the
+   fresh choices under the stated hypotheses. The scalar version
+   for an arbitrary fixed projection remains conditional.
+3. In the introduction distinguish arbitrary Galois pushouts
+   from maps covered by any particular definite comparison.
+   The table argument does not identify those two sets.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27cfe-1135-7758-9e74-7cba9579c98f
+:ADDED: [2026-12-15 Tue 20:55]
+:END:
+
+Accept the private reduction after minor clarification. The proof
+isolates a concrete missing graph value and handles the two most
+serious potential ambiguities, specialization on complements and
+the change of coefficient map. The evidence supports that scope.
+A claim of a detected nonzero graph would exceed it.
