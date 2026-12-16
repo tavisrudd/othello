@@ -1,0 +1,78 @@
+#+title: C1737 | Three logarithmic coefficients test the unit image
+#+date: 2026-12-16
+
+* Use a scalar eigenparameter
+:PROPERTIES:
+:ID: org:01a27fad-2a5d-709a-9fca-ef19ab322ac3
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+Let \(\sigma=2I\), let c be the Teichmüller lift of 2
+and take \(A_1\) from [[file:frames.org][the trace generator]]. In the
+completion of U define
+\[
+  t=28^{-1}\sum_{k=0}^{27}c^{-k}\sigma^k A_1 .
+\]
+The leading term is unchanged, since scalar 2 acts on
+the formal parameter by 2. Thus t is a uniformizer and
+\(\sigma t=c t\). We have
+\(\mathcal O/P^{86}=\mathbf F_{29}[t]/t^{86}\)
+since the absolute ramification index is 840.
+
+For an element x of the local multiplicative group
+take f to be the truncation of \(x/t^{v_P(x)}\).
+Compute the following vector over the prime field:
+\[
+  L(x)_j=[t^j]\frac{t f'(t)}{f(t)},\qquad j=1,57,85 .
+\]
+This formula is independent of the choice of lift
+of the truncation. The Euler derivation preserves
+the truncation ideal. Thus L is additive on products
+and kills 29th powers. Replacing x by \(\sigma x\)
+multiplies each component by 2 because the extra
+constant from the removed valuation differentiates
+to zero. On units L therefore factors through the
+desired projected quotient D and gives an isomorphism.
+Indeed the columns from \(1+t^j\) are triangular
+with nonzero diagonal \(1,-1,-2\). For arbitrary
+valuations the pure uniformizer contributes zero on
+the projected mod-p quotient, since its conjugates
+differ from it by roots of unity of order prime to p.
+
+* Consequences for actual candidates
+:PROPERTIES:
+:ID: org:01a27fad-2a5d-709a-9fca-ef18c2b50ee5
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+The units of [[file:cones.org][the collision construction]] have
+\[
+ L(u_v)=(1-2^{14})(1-2^4)L(w_v)
+       =L(x_k)-L(x_j).
+\]
+The multiplier is minus one. The fifteen columns
+after [[file:divide.org][single-prime saturation]] give the entire local
+image of global units by definition. A single nonzero
+entry before saturation already proves rank at least
+one for that image and hence for r. Zero on all
+columns before saturation does not imply rank zero.
+For example replacing all the initial cone units by
+their 29th powers preserves their signs and rational
+independence while killing every local column.
+
+There is an exact exclusion for standard torsion
+expressions. Any element sent to itself up to sign by
+the central involution has L zero, because L is odd
+and kills signs. The involution fixes the cyclotomic
+coordinate and x-coordinates and negates y-coordinates.
+This excludes products and quotients of x-coordinate
+differences, individual y-coordinates and their
+same-parity combinations, also after norms into U
+when the involution commutes with the conjugations.
+It does not exclude arbitrary sums of opposite parities.
+For products of normed candidates this shortcut requires
+the stated parity on each input or on its norm.
+The three mixed-parity local candidates \(1+A_j\) in
+frames.org have nonzero pivot coefficients j times
+their leading coefficients, but have no certified
+global unit status.
