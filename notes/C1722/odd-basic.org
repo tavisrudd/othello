@@ -1,0 +1,241 @@
+#+title: C1722 | Odd definite tests at the basic fibre
+#+date: 2026-12-15
+
+* Claim and dependencies
+:PROPERTIES:
+:ID: org:01a27d3b-003a-76ed-a13c-a18d12fcf686
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+Use the conditional global odd input of =sym5-fano-selmer=,
+=06b-packets.tex= and =06c-odd.tex=, including the pole,
+real-type calculation, conservation and seven translates
+there. Take \(P=1181\) subject to good reduction, split in
+the real quadratic base and inert above the chosen real-field
+prime, disjoint from the raising prime w and all exceptional
+levels. Use the actual raised sevenfold-rank group (variety
+of dimension six) with hyperspecial level at P. Use an
+original compact definite packet whose infinity type is
+trivial. Match finite factors in the orientation of the
+adjoint row, conjugating the original packet if needed.
+At one type place this requires the separate one-place
+global input, not just an elliptic Frobenius check.
+
+The original packet supplies explicit functions on the new
+definite set \(S_7\). Their basic Gysin images are global
+invariant rows, possibly zero. This globality requires no
+root avoidance at P, even in characteristic zero. The
+calculation below distinguishes this from injectivity or
+saturation of basic Gysin. References to numbered statements
+of LTXZZ here use the local text of arXiv:1912.11942,
+Definitions 4.4.1 and 5.2.6, Construction 4.4.9, Theorem
+4.4.10, Notation 4.5.7, Construction 5.4.6, Definition
+5.8.1 and Proposition B.4.3. No result from their global
+classification or dimension calculation in §6 is needed.
+
+* Identifying the definite level
+:PROPERTIES:
+:ID: org:01a27d3b-003a-76ed-a13c-a18caa59a986
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+Write \(V^\circ\) for the original definite hermitian
+space, \(V^0\) for its raised indefinite space and \(V^*\)
+for the definite uniformization space at P for \(V^0\).
+At every finite place away from w and the distinguished
+P-place use the prescribed isometries in succession.
+This includes their siblings, with the self-dual levels
+matched by local choices. At w the lattice on \(V^*\)
+has \(\Lambda\subset\Lambda^\vee\) of colength one,
+transported from \(V^0\). At P the basic odd lattice has
+\(\Lambda^\vee=P\Lambda\).
+
+The positive scalar \(\lambda=\det(V^\circ)/\det(V^*)\)
+in the real field, in any fixed bases, gives an isometry
+\(\lambda V^*\simeq V^\circ\) by the hermitian Hasse
+principle. Determinants agree modulo norms since seven is
+odd. Away from the two changes \(\lambda\) is a local
+norm. Multiply the prescribed local isometry by a scalar
+of norm \(\lambda\) to identify \(\lambda V^*\) with
+\(V^\circ\). Conjugation on groups is unchanged even if
+that scalar has valuation or the local level is ramified.
+At w use the scalar on forms \(\varpi_w^{-1}\) instead,
+and at P use P, up to local norms in each case by the
+determinant parities. At P this gives a self-dual lattice.
+At w it gives
+\[
+ \varpi_w\Lambda\subset\Lambda^{\vee,\mathrm{new}}
+      =\varpi_w\Lambda^{\vee,\mathrm{old}},\qquad
+ \operatorname{length}(\Lambda^{\vee,\mathrm{new}}/
+                         \varpi_w\Lambda)=1.
+\]
+This is exactly the bullet vertex of Construction 5.4.6.
+Indeed one can choose a circle inside by taking the inverse
+image of a maximal isotropic three-space in the six-dimensional
+nondegenerate quotient of \(\Lambda/\varpi_w\Lambda\)
+for the reduced scaled integral form
+\(\varpi_w h_{\rm new}\). Its inverse image in \(\Lambda\)
+has index length three, is integral for \(h_{\rm new}\)
+and self-dual by determinants. Map that circle to the
+original one by an isometry of self-dual lattices. The
+choice just selects an incident bullet. The comparison
+between the desired local maps and the single global map
+is an adelic unitary element, integral almost everywhere.
+Right translation implements the level identifications on
+the quotient. No global element of prescribed valuations
+supported on just two primes is required.
+
+Thus use \(f=T^{\bullet\circ}_w f^\circ\), transported as
+above, where the operator sums circle values over incident
+circles, without averaging. The reverse sum composed with
+this is \(I^\circ_w\), a unit on the prescribed spherical
+packet by B.4.3(1) and the w-condition in =06c-odd.tex:221–239=.
+It follows that primitive definite inputs remain primitive
+on \(S_7\), using the reverse sum on the same character.
+The action at the type place is unchanged, so [[file:trace.org][the integral
+transport]] applies there as well. No identification of the
+even definite forms through this similarity is asserted.
+The pullback square uses the actual paired maps of Notation
+4.5.7, with all chosen translations retained.
+
+* A local spherical lemma
+:PROPERTIES:
+:ID: org:01a27d3b-003a-76ed-a13c-a18b034371b7
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+At an unramified nonsplit place of odd residual characteristic
+let X have skew rank seven and maximal isotropic flag of
+length three. Every irreducible hyperspecial-spherical complex
+representation of \(U(X)\) is a quotient of the oscillator
+representation for split hermitian rank six, restricted to
+\(U(X)\) with trivial splitting character. Here is a direct
+argument. Use the ordinary unramified principal-series
+description of spherical representations (spherical
+Langlands quotient in a suitable ordering). It suffices to
+map to each such principal series with the normalized
+spherical vector in the image.
+
+In the polarization by a half of the split six-space the
+model on the first group is \(\mathcal S(X^3)\) with
+\(g\phi(x)=\phi(g^{-1}x)\). Indeed the group acts through
+the polarization Levi and the trivial character on that
+determinant, with unit modulus. Use an integral Witt basis
+adapted to the hyperspecial, with \(e_1,e_2,e_3\) spanning
+the flag. On triples \(x_j=\sum_{i\le j}a_{ij}e_i\)
+integrate the restriction of \(\phi\) using additive Haar
+on entries above the diagonal and
+\[
+         \prod_{i=1}^3 (1-z_i)\,z_i^{v(a_{ii})}\,d^\times a_{ii}
+\]
+on nonzero diagonal entries. Normalize integral additive
+entries and multiplicative units to measure one. The integral
+starts at \(0<|z_i|<1\). It extends to a Laurent polynomial
+on the torus since compact open rectangles span the test
+space and each diagonal geometric tail is cancelled.
+The characteristic function of the self-dual lattice cubed
+has value one for this functional at every parameter.
+
+Write \(\ell_z\) for the functional. For the flag Borel b
+with diagonal coordinates \(d_i\), change variables by left
+multiplication on triangular matrices. This gives
+\[
+ \ell_z(b\phi)=
+       \left(\prod_i |d_i|_F^{3-i} z_i^{v(d_i)}\right)\ell_z(\phi),
+\]
+where the absolute value is on the quadratic local field.
+The compact one-dimensional unitary factor acts trivially.
+These characters exhaust the unramified inducing characters
+including the half modulus. Thus \(g\mapsto\ell_z(g\phi)\)
+gives the claimed equivariant map, and the spherical quotient
+does not kill the spherical vector by compact averaging in
+characteristic zero. This proves occurrence, including at
+singular parameters. By conservation, any six-space supplying
+the same spherical representation with this splitting must
+be split. Indeed the two first-occurrence dimensions would
+otherwise sum to 16 although both are at most six, exactly
+as in =06c-odd.tex:446–462=.
+
+* Comparing with the compact occurrence
+:PROPERTIES:
+:ID: org:01a27d3b-003a-76ed-a13c-a18a7188403b
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+Take any full finite constituent of the geometric odd middle
+cohomology agreeing with the adjoint definite packet away
+from P, with spherical P-component. In particular this applies
+to every nonzero projection of \(\operatorname{inc}_{P,!} f\)
+by the away equivariance of the basic construction, including
+at w. Here one uses the full away Hecke action at the level,
+not merely the split traces. At w the input is a vector in
+the original irreducible finite factor by the explicit sum.
+Take the basic cycle with the auxiliary components descended
+as in the packet comparison. Smooth proper comparison takes
+its geometric class into the generic cohomology. Projections
+to full finite types are in characteristic zero.
+
+Run the odd doubled residue argument of =06c-odd.tex:278–445=
+on each automorphic occurrence and also on the original
+compact representation, in the same orientation. Both
+quotients are compact and both sources anisotropic. The good
+Euler factors agree outside a finite set including P and w.
+In particular the needed agreement includes inert places.
+Adding P to the exceptional set uses the same nonvanishing
+of the omitted factors at one and the local compact-open
+section, with no identification of the automorphic parameter
+there. The coherent residue gives a global hermitian six-space
+for each occurrence, with local oscillator occurrence at
+each finite nonsplit place and the requisite real types.
+The compact occurrence has the trivial archimedean types at
+both real places, so its two signatures are \((3,3)\).
+
+At finite places away from P compare the two skew sources by
+local similarity implementing the indicated group maps.
+Scaling a skew source by c is equivalent on the tensor space
+to scaling the hermitian partner by c. The determinant of
+the latter changes by the norm \(c^6\), so the six-space
+class is unchanged. This comparison respects the chosen
+splittings by using the same additive character and the
+trivial character on the doubled Siegel Levi, then restricting
+to the first group. Thus conservation gives identical local
+six-space classes. At P use the spherical lemma on both
+sides. Split places introduce no determinant constraint.
+Global reciprocity now gives the same signature parity at
+the distinguished real place, since the other is compact.
+The primitive compact-type calculation of =06c-odd.tex:488–522=
+therefore forces bidegree \((3,3)\) for every occurrence.
+
+After twisting by three all these weights are zero. The
+split Cayley-Hamilton identity extends to every Galois element
+by density outside the enlarged finite set. The seven translates
+argument in =06c-odd.tex:524–577= eliminates all nontrivial
+weights and all extensions, so Galois acts trivially on this
+full constituent. Here the compact comparison has replaced
+the step using a fixed Frobenius eigenvector to choose between
+the two weight alternatives. Integral globality on the
+localized lattice follows by torsion freeness. In particular
+this applies to the saturated image as well as the raw classes.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d3b-003a-76ed-a13c-a189ce5f1026
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+For the raw basic inputs, Theorem 4.4.10 and B.4.3(2) give
+the Gram scalar
+\[
+          P^{12}\prod_{i=1}^3(\beta_i+\beta_i^{-1}-2)
+\]
+for the original unramified odd six off-centre parameters
+at P. If a unit this gives a retraction and preserves
+primitivity. If merely nonzero it gives rational injectivity.
+Neither test is required to use the raw weighted trace as
+a sufficient nonzero test on global rows. A zero scalar
+does not by itself prove the image zero. Moreover saturation
+need not commute with the proposed integral basic pullback
+formula. The unresolved input is the weighted arithmetic
+value, or separate evidence that these basic rows survive
+reduction if one seeks a dimension guarantee. The elliptic
+data at 1181 alone impose no such odd Gram test here.
