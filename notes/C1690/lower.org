@@ -1,0 +1,545 @@
+#+title: C1690 · A dihedral parity test for a second 29-adic dimension
+#+date: 2026-12-15
+
+* What one new nonzero would buy
+:PROPERTIES:
+:ID: org:01a27c3d-a278-7277-9832-4ce169b58a5c
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Let \(M=\mathbf Q(\sqrt{-11})\), \(k=\mathbf Q(\sqrt3)\),
+\(F=kM\), \(p=29\), \(T=\mathrm{Sym}^5 T_p(176c2)(-2)\),
+\(V=T[1/p]\) and \(r=\dim H^1_f(\mathbf Q,V)\). Keep the
+theorem inputs and local conventions of [[file:../C1677/assembly.org][C1677]]. They give
+\(r\ge1\) and [[file:../C1677/tower.org][companion vanishing]] for the twist by −11.
+We can reduce the improvement \(r\ge2\) to a different central
+value. No ordinary or cyclotomic Iwasawa hypothesis enters.
+
+Take a nontrivial order-p ring-class character ξ of M of
+squarefree conductor supported on rational primes q as follows.
+
+- q splits completely in F, \(q\equiv1\bmod p\), away from
+  2,3,11,p. Neither residual Frobenius on T nor its Tate
+  dual has a fixed vector there.
+- Such primes exist. Prescribe −I on E[p] over F by the full
+  image and Chebotarev. Its determinant is one and −I acts as
+  −1 on the fifth power. A single q suffices for the character.
+  Indeed M has class number one and only the two rational
+  units. The ring-class quotient for a split q is thus
+  \((\mathcal O_M/q)^\times/(\mathbf Z/q)^\times
+      \simeq\mathbf F_q^\times\)
+  via the ratio of the two coordinates. This follows directly
+  by taking a principal generator for each prime-to-q ideal
+  and reducing modulo q up to a rational unit.
+- In particular \(\xi^c=\xi^{-1}\). At 29 ξ is unramified
+  and trivial, since the prime is inert and its ideal is
+  principal with rational generator. Put \(\xi_F=\xi\circ
+  N_{F/M}\). Its order is p by coprimality with two.
+  It is trivial on the ideles of k and at infinity.
+
+We first prove
+\[
+       r\equiv\dim_{\mathbf Q_p(\zeta_p)}
+           H^1_f(M,V\otimes\xi)\pmod2.
+\]
+Here and below realize ξ over \(\mathbf Q_p(\zeta_p)\)
+and use compatible complex values. The twisted right side
+is zero if the direct argument of C1677 applies to
+\[
+                  L(1/2,\Pi_0\otimes\xi_F)\ne0,
+\]
+where \(\Pi_0\) is its unitary base change of the symmetric
+fifth to F. The changes needed in that argument are given
+below. This central nonzero is *not* among the three existing
+certificates. Even a proof of even twisted rank would suffice.
+The conclusion concerns dimension only. It does not identify
+a second class or show independence of the named Fano classes.
+
+* Integral parity without a comparison of root numbers
+:PROPERTIES:
+:ID: org:01a27c3d-a278-7277-9832-4ce085962006
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Write \(D=\mathbf Q_p(\zeta_p)\), O its integers, λ a
+uniformizer, and κ its residue field. On the two-dimensional
+induced lattice \(U_\xi=\mathrm{Ind}_{G_M}^{G_\mathbf Q}\mathcal
+O(\xi)\), \(G_M\) acts by \(\xi,\xi^{-1}\), and complex
+conjugation exchanges the two basis vectors. The symmetric
+form with off-diagonal entries one and diagonal entries zero
+is perfect. Use the same model \(U_1\) for the trivial character.
+For \(i=1,\xi\) put
+\[
+  L_i=T\otimes_{\mathbf Z_p} U_i,\quad W_i=L_i[1/p],
+       \quad A_i=W_i/L_i .
+\]
+The symmetrized Weil form on T is perfect alternating since
+\(5!\) is a unit, with multiplier cyclotomic after the twist.
+Thus \(L_i\) is self-dual for an O-bilinear alternating form
+to \(\mathcal O(1)\). Take its trace after multiplication by
+a generator of the inverse different for an integral perfect
+\(\mathbf Z_p\)-pairing. Scalar action by O is self-adjoint
+for this pairing. The form is bilinear even on the induced
+factor, with no involution on O.
+
+Decorate \(W_i\) with Bloch–Kato finite conditions, \(A_i\)
+with their images, and \(L_i\) with their inverse images.
+Write S for the resulting discrete Selmer group. Then
+\[
+ \dim_\kappa S(A_i)[\lambda]\equiv\dim_D H^1_f(\mathbf Q,W_i)
+                  \pmod2 .
+\]
+Here are the details of the pairing argument.
+
+1. The finite subspaces are their own orthogonal complements
+   by Bloch–Kato local duality and the perfect pairing.
+   Away from p these subspaces vanish. At good places use
+   weight, at bad places pass to potential good or split
+   multiplicative reduction, killing the finite-order twists.
+   In the latter case the inertia-fixed line on the fifth
+   power has Frobenius equal to the cube of the norm. There
+   are no rational invariants. Local Euler characteristic and
+   duality give zero rational H¹ away from p. At infinity use
+   odd p. In particular the conditions are unramified outside
+   a finite set.
+2. Apply [[https://arxiv.org/abs/2103.08530v3][Morgan–Smith v3]], Definition 4.5, §4.2,
+   Proposition 4.11, Example 4.12 and opening of §5.2,
+   to \(0\to L_i\to W_i\to A_i\to0\) over the rationals.
+   These are acceptable modules with the displayed vector
+   subspaces on W and propagated conditions. At good primes
+   the integral unramified classes are exactly the inverse
+   image of the rational condition by torsion-freeness of
+   inertia homomorphisms. Unramified discrete classes vanish
+   since Frobenius minus one is surjective on A. This is the
+   finite-exception setting required in Definition 4.5.
+   The pairing on S has kernel the rational image and is
+   antisymmetric, hence alternating for p odd. Naturality for
+   multiplication by each element of O makes the pairing
+   balanced over O.
+3. Global invariants of \(A_i\) vanish. Indeed modulo λ the
+   two induced representations coincide, and restricting to
+   M gives two copies of the absolutely irreducible residual
+   fifth power. Thus discrete λ-torsion lifts uniquely to
+   \(H^1(\mathbf Q,L_i/\lambda)\) and the Selmer part has
+   finite support, giving finiteness by Hermite–Minkowski.
+   As in [[file:../C1677/control.org][the inverse limit argument]], the Tate module of S
+   identifies with the inverse-image integral lattice. In
+   detail, a compatible division chain gives an integral
+   class by unique lifts and inverse limits, and its local
+   images modulo the finite subspaces lie in every λ-power
+   multiple of the projected local integral lattice, hence
+   vanish. Conversely divide an integral finite class by
+   \(\lambda^j\) and project. Thus the rational image is the
+   maximal divisible subgroup, of corank the rational rank.
+4. The quotient by that image is finite with perfect balanced
+   alternating pairing. Its elementary divisors occur in
+   pairs. Indeed choose x of maximal λ-exponent m. Perfectness
+   gives y pairing nontrivially with \(\lambda^{m-1}x\).
+   Alternation and balance make each cyclic summand isotropic,
+   since two is invertible. Hence x and y generate a direct
+   sum of two length-m modules with a perfect pairing, which
+   splits off orthogonally. Induct. Taking λ-torsion is right
+   exact across the divisible subgroup, proving the formula.
+
+The global residual modules coincide in the specified bases.
+We check their propagated residual conditions.
+
+- At p the lattices and rational representations agree since
+  ξ is trivial there. At 2,3,11 all residual H¹ vanish by
+  local duality, Euler characteristic and the absence of
+  residual invariants even over F ([[file:../C1677/exponent.org][the four local tests]]).
+  At each q the same is true by choice.
+- Elsewhere the residual condition is exactly unramified.
+  Indeed locally it is the kernel of passage to discrete
+  H¹, since the rational finite subspace is zero. This
+  kernel is unramified by the boundary map from invariants
+  of the unramified discrete module. Conversely every
+  unramified class dies by divisibility of that module
+  and invertibility of Frobenius minus one rationally.
+
+Thus \(S(A_1)[\lambda]=S(A_\xi)[\lambda]\) under the
+residual identification. Over D the trivial induction
+splits as \(1\oplus\chi_{-11}\), and Shapiro identifies
+the other rank with the rank over M. For finite conditions
+one can equally restrict to M and take invariants, using
+restriction and corestriction on inertia and on crystalline
+period coefficients. The companion vanishing now proves
+the claimed parity. In particular an odd untwisted rank
+would force *positive odd rank for every such ξ*.
+
+* Why the companion nonzeros alone do not give this comparison
+:PROPERTIES:
+:ID: org:01a27c3d-a278-7277-9832-4cdfe2634e4a
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+The residual elliptic image remains full over the original
+biquadratic field. No one of the three quadratic companion
+twists is residually isomorphic to T itself. Indeed on the
+kernel of the elliptic residual action one can still prescribe
+each nontrivial quadratic sign. It acts trivially on T and
+by −1 on the corresponding twist. Thus the direct comparison
+in [[https://arxiv.org/abs/2611.08316v1][Garai–Jha–Shekhar v1]], Theorem 1.4, fails the residual
+hypothesis even before the Panchishkin, cyclotomic torsion
+and μ conditions are considered. On the enlarged induction
+the comparison above avoids all three latter conditions.
+
+The two marked computations at 71 in [[file:../C1554/class29-audit.org][the first detector]]
+give the same point for branch A, in the same one-dimensional
+unramified residual quotient. They cannot by themselves
+give a second row.
+
+* Twisting the direct argument
+:PROPERTIES:
+:ID: org:01a27c3d-a278-7277-9832-4cde4720441a
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Here is a proof of the implication from the displayed
+nonvanishing on the inputs of C1677. The extension F is
+unchanged throughout. No transfer through a dihedral extension
+is required.
+
+** Fixed data
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e83e6258d3
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Start with the cuspidal \(\Pi_0\) already obtained over F by
+the two cyclic lifts. Twist there by \(\xi_F\). This preserves
+cuspidality and temperedness, the real parameters, and
+conjugate self-duality with the same polarization, since
+\(\xi_F^c=\xi_F^{-1}\). Include all q in the fixed exceptional
+support. The automorphic input is known at every unramified
+place by twisting, and agrees with the old one at 29. The
+hypothesis is the standard central value of this cusp.
+Equivalently the partial Euler product factors over M as
+the twists by ξ and by \(\xi\chi_3|_{G_M}\) of the fifth
+power on M. Use the same good-factor comparison and omitted
+tempered factors as in [[file:../C1677/start.org][the starting argument]]. Thus a central
+nonzero on M for ξ alone is insufficient for this proof.
+
+The first descent may even be obtained by twisting the old
+hyperbolic descent using the determinant. Indeed on the
+norm-one torus define \(\nu(x/\bar x)=\xi_F(x)\).
+Hilbert 90 locally and globally, triviality on k-ideles
+and on principal ideles give a well-defined automorphic
+character. Its local sections are continuous and integral
+lifts exist on units at unramified places. It is trivial at
+infinity and 29. At split places twisting the old cusp by
+\(\nu^{-1}\circ\det\) gives on the first projection the
+inverse character required for the dual parameter. At
+unramified inert places the local norm-one group is compact,
+hence ν is trivial there and so is \(\xi_F\) by triviality
+on k-ideles. Equivalently repeat the matched descent with
+the enlarged exceptional set. Thus no prescribed ramified
+local member is required.
+
+Use [[file:../C1677/doubling.org][the same doubling integral]] on this cusp. The two
+diagonal inputs are conjugates and no central character
+survives on their diagonal, even when the individual
+characters have changed. The unramified split calculation
+keeps both standard factors, one for each projection.
+The finite exceptional chart tests at the new primes are
+permitted without a local parameter computation. Keep
+the indicators elsewhere. The [[file:../C1677/local.org][two split Green tests]]
+and the return transfer require only unramified tempered
+input at t, chosen outside the new exceptions. The new odd
+cusp and period can depend on ξ, and must be fixed before
+the depth. The local support calculation on the even lift
+keeps a chosen projection at a split prime and its inverse
+at the other projection. At an inert prime all even roots
+are unchanged. Thus the new target's standard parameters
+at good places are those of \(\Pi_0\otimes\xi_F\) with the
+corresponding dual convention.
+
+** Actual lattice and polarization
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e7b2cd46ab
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Throughout, an inverse character at *all* places together
+is harmless. The two central values agree by complex
+conjugation on F as a field automorphism, and the two
+twisted Selmer groups over F are isomorphic by transport.
+Fix the orientation of [[file:../C1677/compression.org][the first traces]] once. Denote the
+character in the resulting cohomological target by
+\(\rho=\xi_F^{\pm1}\). In particular at a split place
+do not drop the character by appealing to inversion
+symmetry of the bare elliptic roots. Inversion sends the
+list to the list at the conjugate place, and the counting
+adjoint must use that label when needed. The arithmetic
+target is \(T\otimes\mathcal O(\rho)\), tested against the
+opposite twist. The coefficient ring \(\mathcal O\)
+contains O and the fixed period data.
+
+The target is congruent modulo the maximal ideal to the
+old one. The generic prime and residual concentration
+conditions are unchanged. In [[file:../C1554/even-without-transfer.org][even reconstruction]] only the
+*residual* system is required to extend from the rationals.
+At good absolute degree-one primes take both projections
+as there. After removing the Tate twist the polarized
+trace relation stays
+\[
+       t(g^c)=\varepsilon(g)^{-5}t(g^{-1}),
+\]
+since \(\rho^c=\rho^{-1}\). At every inert raising prime
+the new character is locally trivial. In fact for any
+\(s\in G_k\setminus G_F\), conjugation by s inverts ρ
+and fixes \(s^2\), so \(\rho(s^2)=1\) by odd order.
+The Hensel lines, the one-entry inertia relation and the
+marked model row at that prime are unchanged. The odd
+residue and concentration argument uses the same Green
+types, real weights and singleton for the new odd cusp.
+
+The fixed adjoint estimate survives. Enlarge Σ by the
+chosen q and keep the scalar summand. The endomorphisms
+and their extension to k are unchanged because the
+polarized scalar twist cancels under conjugate duality.
+In the dual-number proof of [[file:../C1677/adjoint.org][the cotangent bound]] untwist
+the lift by the fixed inverse of ρ before taking integral
+basis coordinates. This preserves all support conditions
+and all tests at 29 where ρ is trivial. The estimate now
+uses exactly the old polarized module with larger Σ.
+[[file:../C1554/allen-adjoint.org][Allen A(1)]] there requires no finite condition at these
+new places. Thus the adjoint loss remains fixed. The
+scalar-vanishing refinement for the original Σ is unused.
+
+** A residual sign suffices
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e6fe30cbbe
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Suppose a nonzero rational Selmer class exists over M for
+\(V\otimes\xi\). Restriction to F is injective by trace
+and preserves finite conditions. Transport by c if needed,
+so there is a class over F on the inverse twist of the
+chosen target. Take an integral representative z on
+\(T\otimes O(\rho^{-1})\) with nonzero reduction modulo λ.
+Here we use bounded denominators and the saturated inverse
+image of the rational finite condition, as in C1677. The
+absence of residual invariants gives the required
+torsion-freeness and primitivity. The residual coefficient
+field of O is exactly \(\mathbf F_{29}\).
+
+The twisted lattice need not extend to k. Only \(\bar z\)
+is split by \((1\pm c)/2\), on the untwisted residual
+representation. Select a surviving sign η. For each n use
+[[file:../C1677/dual.org][the extra digit]] outside \(G_F\), prescribing
+\[
+   \eta(1+29^n)\operatorname{diag}(\alpha^3,\alpha^2)
+                                     \pmod {29^{n+1}}
+\]
+on the elliptic module, with α a Teichmüller generator.
+Over the elliptic kernel at this precision, the surviving
+residual sign cocycle surjects onto \(T/29\) by the central
+involution and absolute irreducibility. Each residual sign
+class extends over k after its quadratic twist. On the
+last line the η-signed cocycle evaluated at the square
+is twice its value before squaring, while the other
+sign gives zero. Translating by the elliptic kernel
+therefore makes the full \(\bar z(s^2)\) primitive on
+that line. Changes by a coboundary disappear there.
+Freeze only these residual evaluations and the elliptic
+precision. The [[file:../C1677/affine.org][affine fibre]] contains the tame generator
+and the required six-cycle as before. Indeed both residual
+cocycles are unramified at t, and the kernel over the
+residual elliptic image is a 29-group. Apply the same
+square test and Chebotarev. At the resulting place ξ is
+trivial after base change, and primitivity of z on the
+unramified quotient modulo \(29^n\) follows already from
+the λ-test. No integral involution on z was used.
+
+** Reciprocity
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e54250c62f
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Apply the [[file:../C1677/law.org][period identity]] at depth \(en\), with
+\(e=v_\varpi(29)\) in \(\mathcal O\). The Weil form pairs
+the two opposite twists into \(\mathcal O(1)\). Evaluating
+on z detects the period entry multiplied by the fixed
+adjoint factor and a unit. For sufficiently large n this
+is nonzero modulo \(29^n\). Choose an additive character
+on \(\mathcal O/29^n\) detecting that value. Compose with
+the pairing against the O-lattice of z to obtain a global
+map to the ordinary finite Tate dual over \(\mathbf Z_p\).
+This avoids an integral trace normalization. At 29 these
+lattices and their finite Tate duals are copies of the
+original module over \(\mathbf Z_p\), since the character
+is trivial there. Finite pushout and orthogonality in
+[−3,2] therefore work exactly as in [[file:../C1677/exponent.org][the exponent argument]].
+At q local H¹ for both targets vanishes at all depths by
+the residual test and dévissage. At 2,3,11,t the same
+reason applies. All remaining places except the selected
+one are unramified on both classes by the original purity
+argument. Reciprocity gives a contradiction.
+
+Thus on the stated theorem inputs a single nonzero for
+one such ξ gives even rank, hence \(r\ge2\).
+
+* Stronger form over k · one split pair suffices
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e498456ad1
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+The comparison is more flexible over k. Take *any* order-p
+character ϑ on F inverted by c, locally trivial above p,
+unramified outside split pairs of the acyclic q above. It
+need not descend from M. Then
+\[
+ r\equiv\dim_D H^1_f(F,V\otimes\vartheta)\pmod2 .
+\]
+Indeed repeat the induction argument over k with \(F/k\).
+For the trivial character the resulting Selmer rank is the
+rank over F, equal to r by all three companion vanishings.
+The full residual image over F and the four-prime tests
+are unchanged. At any good place over q, even one where
+ϑ is unramified, the same residual acyclicity holds.
+All preceding changes to the direct proof use only the
+stated properties of ϑ over F. Replace \(\xi_F\) by ϑ and
+begin with a class over F directly. In particular
+\[
+   L(1/2,\Pi_0\otimes\vartheta)\ne0\quad\Longrightarrow\quad
+   r\ge2 .
+\]
+A character ramified at only one pair of primes over q
+contributes \(q^{12}\) to the norm of the conductor of
+this twist, whereas a pullback from M contributes
+\(q^{24}\). Indeed each ramified place contributes exponent
+six by tame scalar ramification and no invariants.
+The assertion concerns the ratio of the new conductor
+factors, leaving the fixed field discriminant and old
+bad factors alone.
+
+** Construction with a single pair
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e399610e35
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+Use the class group calculation in [[file:../C1677/adjoint.org][C1677]]. Its exponent
+divides two by the Minkowski bound and the principal
+squares above 2,3,11. Let \(\mathfrak p,\bar{\mathfrak p}\)
+be the two places of F over p and choose
+\(a\) with \((a)=\mathfrak p^2\). Require q to split
+completely in the normal closure of
+\[
+             F(\mu_p,(a/\bar a)^{1/p})
+\]
+and to have elliptic Frobenius −I. These conditions hold
+for infinitely many q. The first field after normal closure
+is solvable by Kummer theory, so the elliptic image over
+it still contains \(\mathrm{SL}_2(\mathbf F_p)\) by
+perfectness. Apply Chebotarev in the compositum.
+
+Choose one prime \(\mathfrak q\) over q and its conjugate.
+The residue map
+\[
+ (\mathcal O_F/\mathfrak q\bar{\mathfrak q})^\times
+        \longrightarrow \mu_p,\qquad
+ x\longmapsto\beta(x/\bar x\bmod\mathfrak q)
+\]
+uses any order-p character β of \(\mathbf F_q^\times\).
+It kills global units, since for a unit the ratio is an
+algebraic integer with every complex absolute value one,
+hence a root of unity of order prime to p. By the ray class
+sequence this gives a character on the kernel of the map
+to the ordinary class group. It extends uniquely as a
+p-primary character to the whole ray class group because
+the class number is prime to p. Its order is p, it is
+inverted by c and trivial on k-ideles, and it ramifies
+at both indicated primes and nowhere else. At
+\(\mathfrak p\) its Frobenius value squared is trivial
+by the splitting condition on \(a/\bar a\). Thus the local
+character is trivial there and at the conjugate prime.
+The other split pair over q is unramified, so this
+character cannot be the pullback of a character of M.
+
+** Sign and growth checks
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e29742a0d9
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+The construction introduces no forced sign minus. At
+nonsplit places an unramified anticyclotomic character
+of odd order is trivial since the local prime is fixed
+by c. At a split pair the two underlying representations
+are the same self-dual system and the character values
+are inverse, so their twisted local representations are
+dual. With identical trace additive characters the two
+central epsilon factors multiply to the determinant at
+−1 by local functional equation. This is unchanged
+since the twisting character has odd order. Infinity
+is unchanged. The original sign over F is positive by
+the product over four rational twists. In particular if
+r were odd the argument would force a central zero of
+even order for *every* character just constructed.
+
+Choose any d independent such characters with disjoint
+ramification sets, and let L be the compositum of their
+cyclic fields over F. The parity calculation applies to
+every nontrivial product of their powers. Therefore if
+r is odd then
+\[
+             \dim_{\mathbf Q_p}H^1_f(L,V)\ \ge\ r+p^d-1 .
+\]
+Independence follows by inertia at one ramified place of
+each field. Use character decomposition over D and
+restriction/corestriction for the finite conditions.
+This gives the alternative of even r or at least one
+dimension per character on every such compositum.
+
+* Remaining gate and sources
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e115f7c0f2
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+The missing step is a nonzero central value for one
+admissible twist, or an independent demonstration of even
+rank on one twist. No fresh computation was undertaken.
+The common-tail result in =odd-symmetric-nonvanishing=
+propagates nonzero Dirichlet seeds. A character of odd
+order inverted by c is outside that norm-pullback family.
+[[https://arxiv.org/abs/1708.04026v4][Eischen v4]], Theorems 1.1–1.2, even granting the
+interpolation hypotheses, permits a preliminary character
+shift. The first theorem allows exceptions in the
+cyclotomic variable before varying the anticyclotomic
+one. Neither assertion supplies the unshifted tame family
+used here. No conclusion about the absence of other results
+is intended.
+
+Partial primary checks of the sources cited above used
+the literature cache with these PDF SHA-256 values.
+
+- Morgan–Smith, arXiv:2103.08530 v3, pp. 22–25 on the
+  continuous category and pairing, and §5.2 opening.
+  af05dc6b94929ef2ec3a39922937ca899194e6e0c38642defc194a199d597c68
+- Garai–Jha–Shekhar, arXiv:2611.08316 v1, Theorem 1.4
+  and §6.1 opening. The relative theorem is not used.
+  fd24277a0b7e7beb76a5a68387052539c1b8ae14cd7c4ab3a3ab699300298496
+- Eischen, arXiv:1708.04026 v4, introduction pp. 3–4 only.
+  7dde02bd7984be1666fd9be34a85166393a431993d74105b246f67914c612c7d
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c3d-a277-777b-8952-55e0c0ea8096
+:ADDED: [2026-12-15 Tue 17:25]
+:END:
+
+The relative parity theorem seemed to require control over
+a cyclotomic tower. Here the comparison can be made on
+exact residual Selmer groups by arranging acyclic
+ramification. The coefficient different does not change
+the number of elementary divisors, since balance is
+preserved. Only the residual class has to split by signs.
+The single-pair choice eliminates half the new conductor
+exponent. Nonvanishing is the remaining analytic issue,
+and the 29-adic rank upper bound is independent of it.
