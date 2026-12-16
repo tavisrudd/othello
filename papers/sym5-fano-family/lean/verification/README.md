@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree for dividing the selected pair. | Arithmetic and comparison inputs, identification of the lattice index and the exclusion of additional integral directions. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | Arithmetic and comparison inputs, the adapted basis and its index formula. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -116,10 +116,37 @@ stabilizer closed and gives a continuous inverse on each power image.
 
 The fixed field of the stabilizer has degree s⁶ in rank six. The predicate
 `Realization.Divided` records both a continuous integral cocycle with the
-pointwise division identity and equality in rational cohomology. The audited passage ends at “gives
-integral cocycles there.” The next sentence on the same line excludes
-additional integral directions. That final step remains outside the
-correspondence.
+pointwise division identity and equality in rational cohomology.
+
+## Testing the exact lattice
+
+Start with `ExactLattice.exact_of_independent`. Over the field it
+constructs, take α and β in the **original** basis. The criterion for
+integrality is ‖α ℓ^{a₁}‖ ≤ 1 and ‖β ℓ^{a₂}‖ ≤ 1. These are the
+conditions on the coefficients of the divided basis. The separate
+`ExactLattice.criterion` takes the joint image on C, the stabilizer and
+the divided witnesses as inputs. It does not require Ω/ℚ to be Galois.
+
+The manuscript rules out additional integral directions by applying
+the degree bound to a larger lattice. Lean tests the two coordinates
+directly. Choose an element of the full kernel C giving the integral
+pair (ℓ^{a₁} x, 0) for an arbitrary x in T. It belongs to the common
+stabilizer. The analogous choice (0, ℓ^{a₂} x) isolates the other
+coordinate. Coboundaries vanish on these elements, so integrality
+forces each scaled coefficient to preserve the lattice.
+
+Here j must respect multiplication by ℓ-adic integers. If a multiplier
+preserving the lattice had norm greater than one, its inverse would
+have norm less than one. Applying the inverse to a lattice preimage of
+the multiple of a basis vector forces one coordinate times that inverse
+to equal one, which is impossible. This is `Multiplier.norm_le_one`.
+Conversely, continuous addition and scalar multiplication on T let the
+two scaled coefficients combine the divided representatives.
+`Combination.Integral` allows equality of classes in ordinary rational
+cohomology. `Witness.Pointwise` gives the stronger conclusion that the
+combination itself is the image of a continuous integral cocycle. The correspondence reaches the final proof sentence
+but still takes the arithmetic lattice and the adapted coordinates as
+inputs.
 
 ## Read a comparison
 

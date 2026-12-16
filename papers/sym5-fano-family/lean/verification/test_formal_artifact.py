@@ -18,7 +18,8 @@ class Correspondence(unittest.TestCase):
         (self.restriction, self.translations, self.separation, self.joint,
          self.integral_image, self.lift, self.relative_index, self.power_quotient,
          self.denominators, self.division, self.degree, self.control,
-         self.stabilizer, self.continuous_division, self.realization, self.sharp) = (
+         self.stabilizer, self.continuous_division, self.realization, self.sharp,
+         self.multiplier, self.combination, self.witness, self.exact_lattice) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -86,7 +87,8 @@ class Correspondence(unittest.TestCase):
         self.check({audit.CLAIMS: json.dumps(data)}, error="proof fragment")
         for part in ("Joint", "Separation", "IntegralImage", "Lift",
                      "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample",
-                     "Stabilizer", "ContinuousDivision", "Realization", "Sharp"):
+                     "Stabilizer", "ContinuousDivision", "Realization", "Sharp",
+                     "Multiplier", "Combination", "Witness", "ExactLattice"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -145,12 +147,47 @@ class Correspondence(unittest.TestCase):
         self.reject(audit.MANUSCRIPT, r"The translations from \(C\) act transitively.",
                     "The translations may have several orbits.", "passage_digest")
         self.reject(audit.MANUSCRIPT, "gives integral cocycles there.",
-                    "gives rational cocycles there.", "ambiguous passage")
-        # The proof continues on the very same line, outside this correspondence.
-        marker = "gives integral cocycles there. Any additional integral direction"
-        text = audit.MANUSCRIPT.read_text()
-        self.assertIn(marker, text)
-        self.check({audit.MANUSCRIPT: text.replace(marker, "gives integral cocycles there. Outside")})
+                    "gives rational cocycles there.", "passage_digest")
+        self.reject(audit.MANUSCRIPT, "Any additional integral direction",
+                    "One extra direction", "passage_digest")
+        self.reject(audit.MANUSCRIPT, "a lattice of strictly larger",
+                    "a lattice of equal", "passage_digest")
+        self.reject(audit.MANUSCRIPT, "contradicting the divisibility just proved.",
+                    "omitted conclusion.", "ambiguous passage")
+
+    def test_multiplier(self):
+        self.reject(self.multiplier, "j (r • x) = (r : ℚ_[p]) • j x",
+                    "j (r • x) = j x", "terminal_digest")
+        self.reject(self.multiplier, "‖γ‖ ≤ 1", "‖γ‖ < 1", "terminal_digest")
+        self.reject(self.multiplier, "n + 1", "n", "terminal_digest")
+
+    def test_combination_coordinates(self):
+        for before, after in [
+                ("α • includeValues", "β • includeValues"),
+                ("β • includeValues H j hj (restrict H c)", "β • includeValues H j hj (restrict H b)"),
+                ("‖α * (p : ℚ_[p]) ^ a‖ ≤ 1", "‖α * (p : ℚ_[p]) ^ d‖ ≤ 1"),
+                ("‖β * (p : ℚ_[p]) ^ d‖ ≤ 1", "‖α * (p : ℚ_[p]) ^ d‖ ≤ 1"),
+                ("∧ ‖β *", "∨ ‖β *")]:
+            with self.subTest(coordinate=before):
+                self.reject(self.combination, before, after, "terminal_digest")
+
+    def test_exact_lattice(self):
+        types = audit.expected_types()
+        prefix = audit.NAMESPACE + ".ExactLattice."
+        self.assertNotIn("IsGalois", types[prefix + "criterion"])
+        self.assertIn("IsGalois", types[prefix + "exact_of_independent"])
+        for before, after in [
+                ("[ContinuousAdd T]", "[T1Space T]"),
+                ("j (r • x) = (r : ℚ_[p]) • j x", "j (r • x) = j x"),
+                ("(hH : H = Stabilizer.pair", "(hH : H ≤ Stabilizer.pair"),
+                ("∀ α β : ℚ_[p]", "∃ α β : ℚ_[p]"),
+                ("Integral K.fixingSubgroup j hj b c α β ↔", "Integral K.fixingSubgroup j hj b c α β →"),
+                ("Pointwise K.fixingSubgroup j hj b c α β", "Integral K.fixingSubgroup j hj b c α β")]:
+            with self.subTest(condition=before):
+                self.reject(self.exact_lattice, before, after, "terminal_digest")
+        self.reject(self.witness, "Continuous (fun g : H => (u g : T)) ∧", "True ∧", "terminal_digest")
+        self.reject(self.witness, "rational H j hj b c α β = includeValues",
+                    "rational H j hj b c α α = includeValues", "terminal_digest")
 
     def test_degree_continuity(self):
         self.reject(self.degree, "(hb : Continuous b)", "(hb : True)", "terminal_digest")
