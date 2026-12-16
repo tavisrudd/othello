@@ -74,7 +74,8 @@ The index in that product divides the degree. See
 `Sharp.sharp_degree` in `PaperFacing/Sharp.lean` constructs a finite
 intermediate field K of degree s⁶. Both divided restrictions have
 continuous integral representatives there. Its degree divides that
-of every field of integrality for the pair. Identifying all the
+of every finite intermediate field of Ω over which both classes are
+integral. Identifying all the
 integral directions in the rational plane is a further step.
 
 For a cocycle b the difference b(y) − b(x) equals ρ(x)b(x⁻¹y).
