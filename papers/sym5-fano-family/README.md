@@ -50,6 +50,8 @@ At the sign $`-1`$ fibre $`u=9/5`$ (curve $`y^2=x^3-72x-36`$, conductor 6480) th
 
 ## Reproducing the results
 
+The [Lean companion](lean/README.md) covers parts of the argument about cocycles and division degrees. The analytic result on the full modular curve is outside its scope.
+
 From this directory, with GNU Make and Nix available, run:
 
 ```sh
