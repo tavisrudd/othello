@@ -1551,6 +1551,98 @@ and kills the quotient by the divisible subgroup by \(p^d\),
 using the two-generator argument of C1690. This conclusion
 is conditional on that value and the comparison inputs above.
 
+* Old-place correction for the single-w theorem
+:PROPERTIES:
+:ID: org:01a27ccd-3f4f-728f-b2f2-13d1b8560704
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+Use E and the image conditions of the earlier varying-curve
+discussion. The following version of (18) uses the independent
+auxiliary variables throughout. It does not require a residual
+vanishing or a self-dual local condition at E. Keep the other
+inputs, in particular the full elliptic image, affine independence,
+raising conditions, torsion crystalline pairing at p and primitive
+odd avoidance at the good type prime t. E is fixed, outside p,
+w and all active or correcting conductors. Require each *new*
+auxiliary character to split at E, including those used to
+choose the fixed X-direction and to carry out the commutator.
+This follows by adjoining the extra splitting radicals when
+the auxiliary prescription above is available. Original ray
+characters need not split there for the unrestricted estimate.
+
+Here are the choices of information about the graph.
+
+1. With no old local control take
+   \(C_n=\bigoplus_{v\mid E} H^1(F_v,M_n)\).
+2. More precisely take any c-stable product of local submodules \(C_n\)
+   containing the old localizations of *all coefficients*
+   of the normalized graphs in the proof of (18). These are
+   the classes over F after the leading active coefficients
+   have been taken, with the fresh variables split locally.
+   Form them at depth n before reducing to j, allowing all
+   finite fresh choices, the shifted inverses and the relevant
+   projections by c. If the original and correcting labels
+   also split at E, one can use any known common local bound
+   on all corresponding translated graph classes before those
+   linear combinations. Control of the original scalar alone
+   need not control the extra coefficients. If only a joint
+   bound is given, use the product of its local projections.
+
+For the ordinary marked kernel B over k let \(B^0\) consist of
+classes whose restrictions annihilate \(C_n\) under the sum
+of local invariants. This is the earlier \(B_n^0\) with C given
+by corestriction of \(C_n\). Only the plus component of \(C_n\)
+tests these base classes, since the other sign pairs to zero.
+The analogous projection applies to tests in the opposite twist.
+With the unrestricted choice, perfect duality and restriction
+of degree prime to p give precisely the strict kernel at E.
+Then the conclusion at this w is
+\[
+                      p^d B^0=0,\qquad p^{d+b}B=0,
+         \qquad b=\min\{a\ge0:p^a(B/B^0)=0\}.                \tag{19}
+\]
+Under the rational local vanishing condition already stated,
+b is at most the largest p-exponent of
+\(H^0(k_u,V/T)/p^n\) for \(u\in E\). Thus \(d+b<n\)
+suffices for the two-generator argument with exponent bound
+\(d+b\), or one can use any available upper bound on b.
+Nothing in (19) forces the graph value to vanish if this
+sufficient precision fails.
+
+For the proof, let \(y_n\in B^0\) have order \(p^j\) with \(j>d\)
+and pull it back to its primitive class \(y_j\). At E impose
+on the test side the product subspace
+\[
+            \mathcal L_{E,j}=(\operatorname{red}_j C_n)^\perp
+                    \subset\bigoplus_{v\mid E} H^1(F_v,M_j).
+\]
+This contains the old localization of \(y_j\). Indeed under
+the invariant maps into \(\mathbf Q/\mathbf Z\),
+pairing the coefficient injection of \(y_j\) with a depth-n
+class equals pairing \(y_j\) with its reduction. The coefficient
+injection multiplies a lift by \(p^{n-j}\), exactly compensating
+the change of denominator. Even in the unrestricted case one
+cannot simply infer that \(y_j\) is locally zero from local
+vanishing of its injected class. Local invariants can obstruct
+injectivity on H¹.
+
+Use \(\mathcal L_{E,j}\) coefficient by coefficient for all
+test deformations. At E the new variables split, so the local
+deformations are direct sums on these coordinates and the
+coefficient pairings in (14) vanish at each place of E.
+The fixed-direction pigeonhole lift has zero local correction
+at E. In (16) use the indicated condition on T and its local
+annihilator on u. Then \(Y_X\cup u\) vanishes locally at E
+by the same coefficient check, including for the extra test
+\(u_*\) by the choice of \(C_n\). All global primitives needed
+there still exist. At E the varying character is locally zero
+and the lift pairs trivially with \(u_*\), so the unit test is
+unchanged. This proves (19) by the same iteration. The
+place-by-place vanishing here explains why the earlier, possibly
+sharper joint cost for the simple density test does not
+automatically carry over to the controlled lifts.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a27cb3-afd7-772c-90dd-10a71244478f
