@@ -1,0 +1,103 @@
+#+title: C1737 | Referee report on cones.org and divide.org
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee669787e1f6
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+Fresh cold read of both notes at 12bb479b000c58349558f5fc84e774de767a0ed9.
+The local rollout records session 01a27fac-82e3-7c20-a672-d5673b5e8b50
+and model gpt-6.3-astra in turn 01a27fac-82f8-70f2-8f6a-123e4a5f8f58.
+
+The notes construct a full rational family of primitive units and give
+an exact procedure to enlarge its span at each prime above 29. Their
+strongest practical simplification is that a single prime suffices for
+the scalar character used in the local image test.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee65ec6317a1
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+This closes a logical dependency on knowing fundamental units. The
+archimedean construction is a finiteness argument with enormous bounds.
+It supplies neither evaluated units nor a local rank, class group
+certificate or rational rank bound. I assessed the two arguments with
+their stated field and lattice inputs, without auditing the surrounding
+arithmetic or priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee64fa72db4f
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+Complex conjugation on the twisted vector space has eigenvalues +1
+and -1. The two fixed projective lines give respectively 28 real
+places and 14 paired places. The other 28 lines pair to give fourteen
+free orbits. A real embedding also rules out torsion beyond signs.
+
+For the collision argument the ideal count follows from
+ζ_U(2) ≤ ζ(2)^840 < 2^840. Removing one weighted coordinate and bounding
+the product of the others loses the factor (839/840)^839 > 1/3.
+The resulting strict contraction holds even for consecutive indices.
+The omitted paired orbit forces strict column dominance. This step
+avoids the sum-zero dependence that would spoil the full log matrix.
+Among divisors of 28 only 28 divides neither 14 nor 4. On its characters
+the two factors stay nonzero modulo 29 since the roots retain order 28.
+Thus the projected independent rank is 15 times 12.
+
+The relative norm computation gives (9−8i)/(2+i) = 2−5i.
+Evaluation at 2 identifies the right prime for the scalar action in
+C1733/lines.org. Multiplication by the complementary product tests
+divisibility because saturation places the extracted root in M, where
+the cyclotomic relation holds. Reducing the polynomial before applying
+it is therefore safe even though that relation need not hold on E.
+Each pivot enlarges the span by index 29. Independence ensures its
+annihilator modulo the old span is precisely the chosen prime ideal.
+This descent terminates without assuming a global free basis of M.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee6339d9b749
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+The two notes separate existence, independence and exact division
+cleanly. Read cones.org first for motivation, then divide.org for the
+integral argument. Defining M briefly in the former would remove a
+round trip between files.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee629adb20c5
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+No blocking defect in the stated conditional construction. A stronger
+conclusion about the three rows would require actual local images.
+Independence and even saturation leave that question open.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee619e2d090f
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+Give the one-line complex conjugation count above, and specify that
+weighted logs count a complex place twice. In divide.org say explicitly
+to repeat the relation test at the same prime after each replacement
+until the kernel is zero. A single index drop need not exhaust a prime.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fad-79ce-70ef-958c-ee604b01a5ab
+:ADDED: [2026-12-16 Wed 09:26]
+:END:
+
+Accept as supporting lemmas with minor exposition edits. Both proofs
+survive the checks above. A standalone arithmetic conclusion would
+need evidence beyond these notes.
