@@ -1,0 +1,143 @@
+#+title: C1742 · Independent mathematical review of the angular tests in C1741
+#+date: 2026-12-16
+
+First read of notes/C1741/report.org, Git blob
+=beb4350393f8b3a93855159305d0139472f9a7c7=. Model =gpt-6.3-astra=
+verified from the rollout turn_context, session
+=01a27fdc-9f0a-7973-b359-0660cf1b475e=, turn
+=01a27fdc-9f34-74a3-a7ff-a3b0f62e46a0=. Mathematical review only.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5b004490629f
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+The report studies the direction of centred signed design projections
+onto a fresh validation residual. A Gaussian integral over the residual
+length selects one parity of the angular density. Four rows leave exactly
+a cubic in the odd part. Complement symmetry converts the even part into
+the full density for balanced flips, giving uniformity at one and three
+rows and an exact fourth-moment test at five.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5aff5953d4ce
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+The strongest feature is the finite-signal decision rule obtained without
+reconstructing the whole density. Reflection separates two orientations,
+whereas testing against uniformity generally also involves the even part.
+The validation design, the conditioning on the proposed sign vector and
+the uniform mixture over error sets are essential to the stated experiment.
+The analysis gives no guarantee for adaptive reuse of design rows. I did
+not assess priority or operational performance.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5afef458621a
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+1. Given the residual and the projections under the null, each column
+   retains independent standard Gaussian noise orthogonal to the residual.
+   The sum over k columns has perpendicular variance k, giving the factor
+   D^{-d/2}, including the empty perpendicular space at h=1. Under the
+   null q contributes variance k²/n to z_S. Integrating q gives exactly
+   B^{-1/2} exp((1−1/B)R²/2) times the displayed conditional kernel.
+   Rescaling R by √B contributes B^{h/2} in the radial integral. Thus
+   the marginal prefactor (B/D)^{d/2} and both occurrences of √B in
+   the rescaled linear term and parameter matching are consistent.
+
+2. Writing p_j for inclusion probabilities, the second moment is p₁−p₂
+   and the third coefficient is p₁−3p₂+2p₃. The first two orders are
+   constant on the sphere. Normalization therefore preserves the cubic
+   since its spherical mean vanishes. The small-a and small-L expansions
+   correctly give different exceptional radii. Compactness supplies the
+   required uniform Taylor bounds for fixed remaining parameters.
+
+3. The null radial integral has denominator E|G|^d/2 in Gaussian units.
+   Combining the two reflected half-lines cancels the factor two in the
+   parity projection. Equivalently the numerator after combining is the
+   d-th moment of √B G−2aLt_S, since kq is independent Gaussian.
+   For d=1,3 the linear terms average to zero. For d=0,2,4 the only
+   possibly varying term is (2aL)^4 E_S t_S^4 at d=4. Complementation
+   removes the uncomputed odd part at balance. The quartic expansion gives
+   constant 3(p₂−2p₃+p₄) and slope p₁−7p₂+12p₃−6p₄. Substitution at
+   balance gives the claimed negative slope. At the boundary n=4,k=2
+   it is −2/3, with E_S t_S^4 equal to 1/3 on a balanced direction and
+   1/6 on a normalized two-site difference. The denominator is 3D².
+   At fixed positive L the extra conditional normalizer is positive and
+   independent of direction. The low-P₄ rejection order follows for
+   every strength. A nonconstant polynomial on this connected sphere
+   has null level sets of measure zero, so all sizes are attainable.
+
+4. The reflection total variation distance is |A| E_σ|P₃|. The
+   equal-prior success probability follows immediately. Matching a/√B
+   amounts to equating a^{-2}+4k²/n across the two counts, giving the
+   stated reciprocal-strength condition with its positivity restriction.
+   Gaussian pairing simplifies the numerator for E_σ P₃² to
+   6(n−1)(n−2)/n. Division by the sixth radial moment yields the stated
+   variance, positive even at n=3. The derivative of a/√D is D^{-3/2}.
+   Identification by the population mean follows for known unbalanced k.
+
+5. Conditional on the residual and S, the centred exceptional direction
+   has squared projection length k(1−k/n) before normalization of the
+   centred indicator. The resulting variance B/D and squared mean in
+   the report follow. Even when the conditional second moment agrees
+   with the null, the variance deficit of L² is 2(1−B/D)²>0. The two
+   continuous density ratios at the radius cutoff can therefore be
+   strictly ordered across a pair of small neighborhoods, validating
+   the equal-mass exchange for every interior size. Separately, at
+   almost every R the nonzero cubic Taylor coefficient precludes an
+   identically zero conditional mean as L varies. Isolated zeros and
+   Fubini suffice. The bounded randomized score then gives precisely
+   the conditional improvement claimed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5afded63ccee
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+The progression from a joint likelihood to the conditional kernel and
+then the marginal density makes the integrations checkable. The complement
+matching argument in the ledger would be useful next to the sign decision.
+It explains when that decision compares two actual angular experiments.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5afcfa395d63
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+None. I found no counterexample within the stated hypotheses. In particular
+the two power comparisons keep their respective size constraints separate.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5afb861b6cff
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+- Specify that S is uniform conditional on s. This excludes dependence
+  on a random proposal that would change the mixture weights.
+- Qualify “indistinguishable” explicitly by “from U”. For example, matched
+  k=1 and 2 at n=3 with a=1/4 and a'=1/√12 have D=5/4 and 5/3, so
+  their respective residual radii have different laws. With strengths
+  varying across hypotheses, the comparison is between induced laws of
+  U computed with the corresponding design strength.
+- For the last randomized test repeat 0<α<1. At fixed L the polynomial
+  identity concerns the joint ratio until division by its spherical mean.
+  Retain this distinction when extracting any standalone corollary.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fdd-c10f-76b7-b856-5afa3c5319b7
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+Accept as a private mathematical result with minor clarifications. The
+proof supports the exact angular decisions and the limited power gains.
+Any publication decision requires a separate assessment of prior work.
