@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1757
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1747 update for C1748 and thm:quadratic-transfer. The restriction-corestriction composite is zero mod 29.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -15,6 +15,9 @@
 - GROUPS (none) → C1750 [2026-12-16 Wed 10:48]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-16 Wed 12:07]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1757 — Prove primitivity under restriction through degree 58 for sym5-fano-selmer
 #+date: 2026-12-16
