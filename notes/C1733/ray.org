@@ -62,7 +62,9 @@ power is
 This fills the fixed plane. Hence the I-cocycle on the
 fifteenth power is nonzero for some lift. Apply Chebotarev
 in the finite quotient given by the elliptic action and
-the I-cocycle, avoiding all ramification. At least one
+the I-cocycle, avoiding all ramification. Conjugation on
+the fifteenth-power value is linear since the fifteenth
+power acts trivially on I. At least one
 line evaluation is nonzero. The line has orbit length
 15 and the fifteenth power fixes the twisted vector,
 so this is a Frobenius evaluation at an actual prime
@@ -160,7 +162,7 @@ To sharpen this and prove sufficiency, restrict to W.
 Its group over the rationals locally has order prime to
 29. Hence local cohomology identifies with equivariant
 homomorphisms from \(W^\times/W^{\times29}\) to M by
-class field theory. The uniformizer part has no image.
+class field theory. The valuation quotient splits equivariantly by the prime-to-p order and has no image.
 On the ith principal unit grade the two inertia weights
 are \(i,29i\) modulo 840 via the same fundamental
 character. On M the weights are

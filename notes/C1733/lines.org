@@ -131,8 +131,12 @@ group is the known plane. Indeed the two local finite
 lines and the independent values \( (3,0),(6,4)\) in
 [[file:../C1690/2026-12-15-detector.org][the detector calculation]] give an
 isomorphism on that plane. Here the columns are the
-two classes and rows the two primes. Apply the usual
-coefficient argument to get rational rank two and
+two classes A and B and rows the two primes. The Frobenius
+eigenvalues at each are powers of q with exponents from
+minus two through three. Since q reduces to 13 and 14
+respectively, only one exponent gives a fixed line.
+Apply the propagated finite conditions and the usual
+coefficient argument of [[file:../C1712/shortcut.org][the residual test]] to get rational rank two and
 vanishing of the finite quotient at 29. Alternatively,
 without imposing strictness, dimension at most two
 already suffices. This tests the rational target only.
