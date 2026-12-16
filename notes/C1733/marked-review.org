@@ -1,0 +1,119 @@
+#+title: C1733 | Astra cold referee report on the marked local calculation
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-284bcf0e914d
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+I read [[file:marked.org][the marked calculation]] at 2ee7657e4 taking the
+interior orbit description, finiteness, mass and character conventions
+of [[file:cubic.org][the cubic test]] and its prerequisites as hypotheses. The note
+turns the local weighted orbit sum modulo 29 into a convolution over
+single copies and gives a complete list for linear factors.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-284a4b29a2be
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+The useful step is the replacement of an index by a count of fixed
+points. It handles multiplicity without a uniqueness theorem for
+decompositions. This solves the split local input. Larger field
+factors retain their own lattice problems. Neither the other places
+nor the nonvanishing of the global test are certified by this review.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-28498ef3277f
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+The images of the diagonal and the kernel of the row \((t,1-t)\)
+are complementary with transition determinant \(-1\) per coordinate.
+In the graph criterion, both injections have full dimension since the
+quotient is killed by the uniformizer and has length three. After
+splitting a lattice, every constituent must attain its dimension bound
+for each decomposition separately.
+
+The projected span is equivariant under J, so two normalized points in
+a J-orbit differ by an element of \(J_0\). The stabilizer lies inside
+that compact. Replacing the reference compact by the stabilizer thus
+multiplies the class count by the stated index under the retained
+free action at 11. On each finite orbit the log is constant. Its
+multiplicity modulo 29 counts points fixed by the entire diagonal
+29-group. Distinct coordinate characters separate the pairs over O,
+also for ramified factors. In normalized coordinates each surviving
+tuple occupies specified slots. The remaining one-copy orbit sizes
+are exactly the unit indices. There is no permutation denominator.
+
+For the scalar test the intersection determinant relative to the
+displayed lattice basis has valuation \(2n-a-b-(n-1)\). Length one
+therefore gives \(a+b=n\). For positive n the only possible failure
+after \(v(t)\ge n\) is cancellation at equality. For negative n,
+\(b=0\) requires \(v(t)=0\) and \(v(1-t)+n\ge0\), again excluding
+cancellation at equality. At n zero and residue different from one,
+a pole forces negative b. At residue one choose the representative
+one, giving \(b=\min(0,1+v(t))\), which equals minus one precisely
+for the stated double pole.
+
+With generators in the f and s directions scaled by x and y, the
+first coordinate cancellation reads \(x(u-1)+yD=0\) to the required
+precision. Thus \(u x/y\) gives the claimed ratio modulo principal
+units. At the double pole the second coordinate instead gives
+\(x=ty\) to relative precision one, also as claimed.
+
+The companion [[file:reflection.org][moment calculation]] makes evenness intrinsic and
+bounds the nonsplit search. The span there acts on every admissible
+lattice. The matrix units force its maximal-order enlargement to be
+a pair of equal ideals, so after scaling, the conductor bound gives
+both inclusions. Counting that whole finite interval subject to the
+tests correctly retains the unit weights.
+
+For positive valuation of t the two endpoints give reciprocal ratios
+up to principal units. For positive valuation of \(1-t\) the two
+endpoint maps each omit exactly minus one among residue units.
+Intermediate rows contribute zero modulo 29 in the indicated degrees.
+For two units the discriminant is
+\(\bar t^2(1-z)^2+4z\bar t\), with one root at a zero discriminant.
+These give all stated counts and moments, including the double pole.
+The factorial normalization then gives the fourth moment of the sum.
+
+* Major comment and disposition
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-2848d3fbe072
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+In the first reading of reflection.org at 6436e4772 the transition
+matrix M was also used as the exchange, although its square has
+lower left entry \(1-t\). I reported this and checked the replacement
+\(S=M\operatorname{diag}(t,1)=p+p'-1\). Its square is t times the
+identity and \(SM=\operatorname{diag}(1,t)\). The revised frame
+pair therefore gives exactly the inverse transported matrix, whose
+complementary minors reverse the log. Centralizer equivariance
+preserves weights even with repeated factors. This resolves the issue.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-284754475e48
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+The progression from normalization through one-copy tables to moments
+is effective. Mentioning explicitly that the cancellation coordinates
+use the displayed lattice basis would ease the slope computation.
+The transition matrix and exchange should keep distinct names.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f65-a982-7536-af77-284606d34eee
+:ADDED: [2026-12-16 Wed 08:08]
+:END:
+
+Accept the corrected local argument as a private research reduction.
+The correction restores the symmetry proof in every degree and the
+remaining suggestions are expository. This report makes no priority
+claim or recommendation on publication of a larger argument.
