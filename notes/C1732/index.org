@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1732
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis go on Agnarsson equality after C1729
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27d60-0e33-73cc-ae20-2a5e563a30c8
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 22:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1732 — Four-order equality beyond twenty vertices
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d60-0e33-73cc-ae20-2a5d11328852
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Four-order equality beyond twenty vertices
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d60-0e33-73cc-ae20-2a5cc6e4d117
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+
+Private notes/C1732 and card lifecycle. Seek the all-size upper bound or a verified extension and precise obstruction.
+
+* STARTED Four-order equality beyond twenty vertices
+:PROPERTIES:
+:ID: org:01a27d60-0e32-77dc-9f7a-c089e24938eb
+:ADDED: [2026-12-15 Tue 22:42]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-15 Tue 22:43] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+
+Start from [[file:../C1729/report.org][the bounded error and exact initial range]]. Test n=21, then generalize.
