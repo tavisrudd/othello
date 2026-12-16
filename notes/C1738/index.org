@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1738
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests independent adversarial audits before further research.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 08:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 08:41]
+  Note: Both hostile reads complete. Direct criterion survived with upper certificate outstanding. Period comparison conditional.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,17 @@ Freeze the C1733 proof and dependencies at 9e9fca4b41412f92240f7ad580d3ac8e5dc22
 
 Private notes/C1738 only. Two fresh, isolated journal reports and a severity-ranked disposition. No progress on C1737 until the audits are assessed.
 
-* TODO Two isolated hostile reviews of the 176c2 rank argument
+* DONE Two isolated hostile reviews of the 176c2 rank argument
 :PROPERTIES:
 :ID: org:01a27f7a-8b53-7200-8749-1f2056f714b7
 :ADDED: [2026-12-16 Wed 08:31]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 08:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Test the direct ray argument, the common detector inputs and the period route for hidden dependencies, unjustified equivalences and false computations. State what survived and what remains unchecked.
+
+See [[file:2026-12-16-report.org][the dated report]] for evidence, limits and disposition.
