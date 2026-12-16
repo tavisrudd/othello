@@ -1,0 +1,93 @@
+#+title: C1719 • Which covering property the graph thresholds measure • 2026-12-15 • private
+
+* A precise prior version
+:PROPERTIES:
+:ID: org:01a27d09-4104-743a-a051-a92e843e33f7
+:ADDED: [2026-12-15 Tue 21:08]
+:END:
+
+Write R_m for the incidence poset of the complete graph, m≥3. Dong
+and Wang, [[https://arxiv.org/abs/2609.31441v1][The Kelly–Trotter conjecture and dimension of poset products]],
+Lemma 2.3, already state the colored-order condition of C1717 with
+an arbitrary number of colors. Their number of colors r=2 gives
+exactly the signed clique hypothesis. Here colors refer to each
+vertex's local axes. They are distinct from a graph coloring by
+the parts of a blown-up clique.
+
+In the terminology of their Definition 2.1, an (r,d)-covering can
+be expressed by embedding in d chains with colored levels. For each
+comparable pair a≤b and each color, the two images agree on some
+coordinate at a level of that color. Their lemma gives this
+property from orders by mapping an edge to the axiswise maxima of
+its endpoints. Their Proposition 4.3 also uses the first differing
+membership bit to compare families. Credit these mechanisms directly.
+The C1717 rule reserves a compatible unasked split on each path.
+
+* What is equivalent
+:PROPERTIES:
+:ID: org:01a27d09-4104-743a-a051-a92d57614d80
+:ADDED: [2026-12-15 Tue 21:08]
+:END:
+
+Require in addition that on each axis all singleton vertices have
+distinct levels. For R_m, such a covering exists if and only if
+the colored orders of Lemma 2.3 exist. The forward direction is
+immediate from restriction. An outsider to an edge must exceed
+both its endpoints somewhere. For x in xy, every level witnessing
+equality of x and xy in a prescribed color puts y strictly below x
+by singleton injectivity. This is precisely the private-axis test.
+The converse is their explicit rank construction.
+
+Thus 36 and 1298 are exact maxima for these injective two-color
+coverings in five and six axes. They give sufficient examples for
+ordinary coverings. By Felsner–Mütze–Wittmann Theorem 21,
+
+  dim(P × R_36) ≤ dim(P)+3,
+  dim(P × R_1298) ≤ dim(P)+4
+
+for every finite P of dimension at least two. Their second factors
+have dimension five and six respectively, by the ordinary clique
+thresholds 12, 81 and 2646 reported in AFT §4. These are product
+upper bounds, with no claim of equality. The same construction works
+after restricting to smaller complete graphs.
+
+If two endpoint levels coincide with the edge, one coordinate may
+certify both incidences in one color. Breaking that tie loses one
+of the two certificates. The argument therefore supplies no upper
+bound on m for general coverings. Dong–Wang Theorem 5.6 concerns
+general coverings. No converse product bound is inferred. In
+particular two colors do not give a violation of the product lower
+bound studied there.
+
+* A small three-color control
+:PROPERTIES:
+:ID: org:01a27d09-4104-743a-a051-a92c6e014c48
+:ADDED: [2026-12-15 Tue 21:08]
+:END:
+
+For six axes the analogous injective three-color threshold is
+exactly 16. On any pair each endpoint needs at least three winning
+axes, so the split is 3 versus 3 and every local color occurs
+exactly twice among the six axes. For a fixed vertex every winning
+triple chooses one axis from each of its three color classes.
+There are four complementary pairs of such triples. The intersecting
+condition permits at most one side of each.
+
+Encode that vertex by all strings of choices on the ten complementary
+triple pairs consistent with its winning triples. Each code has at
+least 2^6 strings. Distinct vertices have disjoint codes by their
+comparison, giving at most 2^10/2^6=16. For equality fix the three
+color pairs globally. Use all sixteen strings of choices on the
+four transversal splits. Compare strings at the first difference,
+ordering the two blocks by membership of each axis in the chosen
+triple. Distinct, noncomplementary triples intersect, and each
+triple sees all three colors. This also follows by specialization
+of Dong–Wang Lemma 3.1. This control illustrates the cost of the
+additional color and the difference between a sufficient matrix
+construction and an upper bound allowing vertex-dependent colors.
+
+The same argument gives exactly 2^{2^{r−1}} vertices for r colors
+on 2r axes, r≥2. There are binom(2r,r)/2 split coordinates, and
+each vertex constrains at most 2^{r−1} of them. The lower tree
+uses every transversal split for one fixed pairing of the axes.
+This concerns the injective property only.
