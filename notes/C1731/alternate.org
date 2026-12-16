@@ -1,0 +1,271 @@
+#+title: C1731 | The two places over 11
+#+date: 2026-12-15
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27d6a-e9ff-76c4-9bd2-19a9f071ed72
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+Keep \(k=\mathbf Q(\sqrt5)\), \(d=3-14\sqrt5\),
+\(w=(d)\) over 971, the other observation at 71 and
+\(E=176\mathrm c2\). If the desired local representation
+requires the other inner form at both places over 11,
+retain \(F=k(\sqrt{-3})\) and take
+\[
+   V^\circ=\langle1^5,11\rangle,\qquad
+   V'=\langle1^5,11d\rangle.                           \tag{A}
+\]
+Use the last three coordinates for the source in each case.
+The two forms already used on the lane have final coefficients
+1 and d. Below we check the admissibility of (A) for
+occurrence. Local theta distinction and a nonzero period
+are separate questions.
+
+The field \(k(\sqrt{-19})\) gives a second construction
+splitting both places over 11 with the requested residual
+checks, but its two imaginary twists have negative sign.
+That makes it a poor choice for [[file:../C1722/two-primes.org][the ordinary witness]],
+which would force the finite-condition groups of both
+twists to vanish. This comparison is conjectural on the
+Selmer side. The sign alone gives no contradiction to
+vanishing of the Selmer groups without a parity input.
+
+* Changing the two local forms
+:PROPERTIES:
+:ID: org:01a27d6a-e9ff-76c4-9bd2-19a885238c07
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+Use [L] [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu on Rankin–Selberg motives]],
+[D] [[https://arxiv.org/abs/2108.06998v1][their deformation paper]] and [C] [[https://arxiv.org/abs/2008.01771v2][Chen–Zou]].
+
+The multiplier 11 is positive at the two real places
+and a unit norm everywhere finite away from 11. At the
+ramified CM place over 3 this follows because −1 is a
+square in the residue field of order nine, then by Hensel.
+Thus outside 11 we can transport all original lattice and
+flag calculations by diagonal unit isometries, including
+the dyadic character and the integral uniformization
+at w. The change introduces no new ramification place.
+The transition between the two forms in (A) away from
+w is the same as in [[file:definite.org][the definite construction]], since
+the ratio is still d. In particular d is a unit norm at
+both places over 11. At each the original determinant
+is a norm, and the new one is not, since the CM extension
+is unramified quadratic. The two rank-six groups there
+now have Witt index two. The first five unit coordinates
+contain two integral hyperbolic planes, and the remaining
+binary form has determinant of odd valuation. The rank-three
+source has Witt index one there, with its first two units
+forming a hyperbolic plane. The added three lines in the
+inclusion are unchanged everywhere.
+
+The standards of [L] Definition 3.2.1 are conditions at
+infinity. In [L] §6.1 keep both places over 11 in
+\(\Sigma^+_{\min}\), and use the same sets as in
+[[file:rigidity.org][the rigidity argument]]. The self-dual lattice conditions
+away from that set still hold for the definite form.
+The raised form differs at w with the prescribed dual
+defect one. Likewise [D] §3.6 immediately before
+Theorem 3.6.3 imposes no self-duality or special maximal
+level at either minimal place over 11. Transferability
+if needed can be achieved by deep normal levels, with
+the same prime-to-29 descent. The field and the Galois
+representation have not changed. In particular the
+rigidity, acyclicity and twist signs from [[file:../C1722/split-two.org][C1722]] remain
+unchanged. The four signs for discriminants 1,5,−3,−15
+are all positive.
+
+* Actual compact subgroups and the local lift for (A)
+:PROPERTIES:
+:ID: org:01a27d6a-e9ff-76c4-9bd2-19a742fe1252
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+At each 11 take the stabilizer K of the indicated lattice
+L. It is the special maximal stabilizer of [L] Lemma C.2.4.
+Its reduction on the two nondegenerate spaces
+\[
+        L/11L^\vee,\qquad L^\vee/L
+\]
+has target \(U_5\times U_1\) over the residue field.
+Use the original pairing on the first and 11 times the
+pairing on the second. The map is onto by lifting on
+the orthogonal blocks of dimensions five and one.
+The kernel is pro-11. Indeed on L/11L it is upper
+unitriangular with respect to the radical filtration
+and the remaining principal kernel is pro-11.
+Choose a complete isotropic flag of dimensions 1,2 on
+the first space, the Iwahori given by its stabilizer
+and the pro-unipotent Iwahori given by the inverse image
+of the unipotent radical of this Borel, trivial on the
+second factor. Transport these choices by the unit
+isometry for d. Take the latter compact at both places.
+Its eigenvalues all reduce to one. In each six-dimensional
+realization over the unramified quadratic field a
+nontrivial eigenvalue has distance from one of valuation
+at least 1/6. The bound survives products and inverses,
+and exceeds 1/10. This excludes torsion and gives the
+same neatness argument as before.
+
+For clarity the usual Steinberg vector works in these
+flags. The local minimal parabolic stabilizes a lifted
+isotropic flag of dimensions 1,2. Intersecting any
+rational flag with L and reducing gives such a flag
+on the five-space. No primitive isotropic vector can
+reduce into the radical of L/11L since its norm would
+have valuation one. A primitive totally isotropic plane
+splits off two hyperbolic pairs by unimodularity on
+its pairing with suitable dual vectors, leaving the
+same anisotropic lattice (unit line and 11 times a
+unit line). Thus K acts transitively, and the integral
+stabilizer of the lifted flag surjects on the stabilizer
+in residue. For the latter assertion lift the diagonal
+scalars of the flag and the unitary elements of the two
+remaining lines. Upper unipotent blocks in a Witt basis
+lift by choosing the maps to the middle unit line and
+the skew-hermitian part freely, completing the hermitian
+part by half the required Gram matrix, acting trivially
+on the 11-line. Consequently functions on flags fixed
+by the Iwahori are functions on the relative Weyl
+group. The alternating sum kills functions from proper
+partial flags and survives on the identity cell.
+Exactness of compact invariants in characteristic zero
+gives the desired Steinberg vector.
+
+Here is the adjustment of [[file:definite.org][the Plancherel proof]].
+Replace Borel induction there by unnormalized induction
+from the minimal parabolic with Levi
+\(\mathrm{GL}_1^2\times U_2^{\rm an}\), where the
+linear factors are over the quadratic local extension.
+In normalized convention the trivial inducing datum
+has exponents −5/2 and −3/2 with the trivial compact
+binary representation. These exponents follow from
+the modulus on a unitary line parabolic in dimensions
+six and four respectively. In dimension m the vector
+radical modulo its centre has quadratic-field dimension
+m−2 and the centre contributes one more absolute value.
+The Jacquet filtration argument for the opposite
+intertwining integrals still works. The binary datum
+is supercuspidal since the group has no proper parabolic,
+and for generic s the three exponents
+\(s,-5/2,-3/2\) have distinct signed Weyl translates.
+Thus the scalar composition agrees on the trivial
+subrepresentation and Steinberg quotient of the
+unnormalized minimal induction as in definite.org.
+
+Use [C] Theorem 2.5.1(2),(4),(8) on this inner form.
+The trivial representation has parameter with four
+characters of exponents ±5/2, ±3/2 and the tempered
+binary parameter. This follows by dualizing the
+trivial subrepresentation, or by the positive
+Langlands quotient. The binary term cannot cancel
+the pole at 7/2 of the product of the two standard
+gamma factors after cancelling Asai factors. Its
+tempered shifts are at most 1/2 in dimension two.
+On the tempered Steinberg side the pole therefore
+forces a size-six block of unit phase one, exhausting
+the dimension. This recovers precisely the prescribed
+untwisted Steinberg base change at both 11 places.
+The generic pure-inner global argument of definite.org
+is unchanged.
+
+* Splitting 11 instead
+:PROPERTIES:
+:ID: org:01a27d6a-e9ff-76c4-9bd2-19a6b3ce5c11
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+Take \(F'=k(\sqrt{-19})\). Since −19 is 5 modulo 8,
+the quadratic field is the unramified quadratic at 2
+and splits over the completion of k there. At 11 the
+residue 3 is a square. At the primes 71 and 971 use
+\((-19/P)=(P/19)\). The residues 14 and 2 are
+nonsquares. At 29 the residue 10 is a nonsquare and
+the extension is unramified. The same CM type from the
+imaginary quadratic field works at 29 and at observation
+with imaginary multiplier \(\sqrt{-19}\). The discriminant
+of the biquadratic field is \(95^2\), and the Minkowski
+bound \((4/\pi)^2(4!/4^4)95\) is less than 15.
+The smallest nontrivial ideal norm is four. Of primes
+at most 13, only 2,3,5,11 supply ideals of norm below
+15 since 7 and 13 are inert in k. They supply at most
+2,2,2,4 prime ideals respectively. Hence the class
+number is at most eleven, prime to 29. The determinant
+and abelian restriction arguments are unchanged.
+
+Keep the original raised form \(\langle1^5,d\rangle\).
+The original identity definite partner would fail at
+the two ramified places above 19. Indeed \(\sqrt5\)
+reduces to ±9 and d to 10 and 15, both nonsquares.
+Instead take definite \(\langle1^5,2\rangle\) and
+again the last three coordinates in both ranks.
+The ratios d/2 reduce to squares at 19, hence are
+unit norms by Hensel. At 2 transport the original
+raised lattice by an isometry using the split norm
+on the last coordinate, with local pair (d/2,1).
+Elsewhere outside w these ratios are unit norms.
+Both forms are quasi-split at the two places over 19.
+Indeed the unit part can be paired into hyperbolic
+planes after checking that the negative determinant
+is a square modulo 19, by the classification of
+nondegenerate forms over the finite field and Hensel
+lifting. At 19 use the lattice stabilizer on the
+quasi-split group and the unramified character induction
+argument of definite.org. At both 11 places use the
+split GL Steinberg and the inverse image of upper
+unitriangular matrices in the split frame, with the
+same neatness proof.
+
+For the new bad set take all places over 2,5,11,19.
+At 2 nothing changes. At 5 the CM place is split,
+so Q is 5. At 19 it is ramified with Q equal to 19.
+Both primes are good for E, with traces −3 and −8
+respectively by [[file:../C1705/duality.org][the good trace check]] and the
+[[file:../C1722/tiny/2026-12-15-tiny.org][certified row at 19]]. The elliptic discriminants
+−11 and −12 are nonsquares modulo 29. Each ratio of
+eigenvalues of the fifth has order dividing 30, so cannot
+equal Q of order 14 and 28 respectively. Furthermore
+none of the twisted fifth eigenvalues can be one. If
+one were one, its conjugate would be one as well,
+but their product is Q modulo 29. At split 11 the
+sole inertial invariant has arithmetic eigenvalue
+\(11^3\equiv-3\). Regular unipotence of the tame
+image remains valid and 11 has order 28 since its
+square reduces to 5. Thus all acyclicity and all-lifts
+arguments of rigidity.org apply, with split minimality
+on the linear groups at 11. The residue general linear
+groups at 5,11,19 have order prime to 29. Above 29
+good crystalline comparison is unchanged.
+
+* Sign obstruction and mystery ledger
+:PROPERTIES:
+:ID: org:01a27d6a-e9ff-76c4-9bd2-19a5a377a1d8
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+For any fundamental discriminant D prime to 11 the
+root number of the quadratic twist of this symmetric
+fifth is
+\[
+                         \chi_D(-1)\chi_D(11).
+\]
+Indeed use =sym5-fano-selmer=, =sections/06-analytic-order.tex:37–140=.
+At infinity the three induced pairs are unchanged.
+At 11 the factor is \(-\chi_D(11)\). At 2 the two
+copies of the twisted determinant-one pair contribute
+one in product, while the remaining dual character
+pair contributes \(-\chi_{D,2}(-1)\). At a new odd
+ramified prime the six unramified factors contribute
+\(\chi_{D,v}(-1)^3\) by duality. The product of the
+finite values on −1 is the real sign by global reciprocity.
+For D equal to 1,5,−19,−95 the signs are +,+,−,−.
+This affects every imaginary quadratic replacement
+splitting 11, even with dyadic ramification. The
+comparison explains the preference for (A).
+
+Both constructions preserve the elliptic observation
+data. Only (A) keeps the original four positive signs.
+The period on the proposed local and global test
+vectors and the actual arithmetic image remain open.
