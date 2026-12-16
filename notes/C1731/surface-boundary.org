@@ -248,7 +248,11 @@ The marked rank-three curve is the projective line of
 right orthogonal is the kernel of the surjection from
 the trivial rank-two bundle to \(\mathcal O(p)\)
 given by the p-th powers of the two coordinates in a
-hermitian basis. By L Theorem 5.4.4(5) its degree is
+hermitian basis. L Theorem 5.4.4(2) and (5) differ in
+their printed Lie notation. Use the proof of (4–2) on p. 67
+after the tangent diagram and (5.8), which identifies
+the quotient by the dual Hodge subspace directly with
+\(H_1^a/H_2\). Thus the degree in part (5) is
 \(-p\). The clean excess formula therefore gives
 \[
      -pu\sum_{t\in S_3^\bullet}\sum_H (Pg)(t_H)

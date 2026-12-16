@@ -122,7 +122,11 @@ definite eigenfunction g of the target gives a nonzero
 functional there. Indeed it annihilates the target
 differences modulo the uniformizer, and evaluation on
 a projected delta at any unit entry is a unit. Such g
-exists by [[file:definite.org][definite occurrence]]. Therefore for any model
+exists by [[file:definite.org][definite occurrence]]. The eigenline
+descends to the fraction field of O by the rational
+target values, the dyadic character values and the
+simultaneous linear equations. Scale there using an
+entry of least valuation. Therefore for any model
 class as above
 \[
   \text{nonzero projected singular value}

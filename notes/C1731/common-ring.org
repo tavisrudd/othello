@@ -101,11 +101,11 @@ localization have no further residual character choices.
 Put \(P=971,\ Q=P^2\). In D Definition 3.5.1 impose both
 the unramified and ramified conditions on the same global
 deformation problem. Denote the representing ring of
-this intersection by H. There are canonical surjections
+this intersection by H. There are canonical isomorphisms
 \[
                 S_0/(G)\simeq H\simeq S_1/(a).
 \]
-More precisely these are isomorphisms. Here on the definite
+Here on the definite
 side \(G=\det(Q-x)\) on the degree-six representation
 after twist, x arithmetic Frobenius at w. On the raised
 side a is the tame inertia entry between its distinguished

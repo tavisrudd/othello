@@ -67,7 +67,7 @@ is \((u^3,-u I^\circ)^t\) as operators. On both columns
  \binom{\lambda L_1}{\lambda L_2}j
  =
  \begin{pmatrix}u^3&-uI\\-uI&I(D+I)/u\end{pmatrix}
- \binom{\lambda}{\lambda},
+ \binom{\lambda(f)}{\lambda(f')},
 \]
 where the last notation means applying \(\lambda\) separately
 to the two arguments. The unit statements hold here because
