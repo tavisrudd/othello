@@ -9,7 +9,7 @@
 Separate independent fresh Astra journal reads of 8b8651d91. Both read the whole manuscript, five-page PDF and README. Both inferred local group and monodromy readers, exact generation rather than sufficient depth, forced paths and projection to dependent lists. Minor revision from each. Revealed [[file:brief.org][brief]] and [[file:comparison.org][comparison]] afterwards. Both found the fixes sufficient. These are model reports and neither certified priority.
 
 - Mathematics. No major issue. Checked chord inequality, forward multiplicity and reverse symmetry, depth one and deeper lifting at two, subtraction of layers, signs, compact reduction, Cayley map and counting. M1 rightly warned that even linearly independent lists can have collisions. I generalized the warning and included the single nonprimitive direction with increment divisible by eight. The mathematical referee checked the revised text.
-- Literary. Structure 8, spine 9, clarity 9, elegance 9, precision 8, delight 9, rhythm 8, economy 9. Preserve the two ranks of behaviour at the same index, the tied chord and the hyperbolic lift. I qualified the existence of a level by openness, named the finite question modulo that level and reflowed the choice of B. Kept the opening order. Blind Terra comparison chose revised X over baseline Y on scope and the direction of the level question. Estimated TeX prose stripping commands and math, 1502 to 1520.
+- Literary. Structure 8, spine 9, clarity 9, elegance 9, precision 8, delight 9, rhythm 8, economy 9. Preserve the two ranks of behaviour at the same index, the tied chord and the hyperbolic lift. I qualified the existence of a level by openness, named the finite question modulo that level and reflowed the choice of B. Kept the opening order. Blind Astra (terra20compare) comparison chose revised X over baseline Y on scope and the direction of the level question. Estimated TeX prose stripping commands and math, 1502 to 1520.
 
 * Mystery ledger
 :PROPERTIES:
@@ -28,3 +28,12 @@ Source f5f315d8ad76a7ba8fbe26cb2614f231c0389fea. PDF SHA256 1e51257fc491292bfc14
 Local v0.1.0 f401e10f7522126d1cd5c36e2843f3449cb5fb09. All 11 files matched, pinned standalone check, clean tree and exporter verification passed. Summary 7a54e0d.
 
 Zenodo record and versions API verified concept 10.5281/zenodo.25219893 and sole first version 10.5281/zenodo.25219894 dated 2026-12-15 for v0.1.0. Badge-only local v0.1.1 b02ef4c. Summary ea911d3. Export verification and portfolio checks passed.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra20compare=, run =01a277a1-c606-7dd2-a81b-2e1a18d04f42=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

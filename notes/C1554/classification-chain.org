@@ -196,8 +196,8 @@ not an additional conjecture about the curve.
 :ADDED: [2026-12-14 Mon 22:20]
 :END:
 
-Partial primary reads. Sol checked the JEMS reduction and
-Terra the split localization. Source hashes for HD, Li and the
+Partial primary reads. Astra (sol) checked the JEMS reduction and
+Astra (terra) the split localization. Source hashes for HD, Li and the
 characteristic step are in [[file:weighted-transfer.org][the transfer record]].
 - [[https://arxiv.org/pdf/1206.0882v5][Mok v5]] (2.2.11), pp. 29, 33–35, §8.2 opening.
   =48be19203a9dc55ffc6df58f68e391490c8411afb0af6d72aa7edb8c5d6136df=.
@@ -210,3 +210,13 @@ characteristic step are in [[file:weighted-transfer.org][the transfer record]].
 - [[https://arxiv.org/pdf/2410.13504v3][Atobe et al. v3]], introduction, §§0.1–2, 0.4,
   1.8–10 cited statements and bibliography [W4].
   =7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23=.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

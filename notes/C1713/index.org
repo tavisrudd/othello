@@ -73,7 +73,7 @@ Leave the exclusion of additional directions to the next step.
   and Verification.AxiomAudit, compare each type and axiom list, apply
   notes/formal-annotation-conventions.md and test passage drift.
   Keep thm:division-degree a fragment with explicit inputs.
-- [X] Sol and Terra review frozen math. Resolve and recheck. Fresh
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review frozen math. Resolve and recheck. Fresh
   Astra or Fable for cold journal reports per C1681. Record replay
   evidence, dispositions, ej + tt and mystery ledger. c check and commit.
 

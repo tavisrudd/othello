@@ -244,8 +244,18 @@ for a different sufficient condition.
 :ADDED: [2026-12-14 Mon 14:00]
 :END:
 Astra independently checked the projector, polar factor, continuity
-and extensions. Terra checked the coherent word argument and exact
-descent. Sol checked independence and concentration. The three
+and extensions. Astra (terra_words) checked the coherent word argument and exact
+descent. Astra (sol_conflict) checked independence and concentration. The three
 clarifications are the induced logical frame, the budget of at least
 two in the intermediate lemma and taking real parts in descent.
 No fatal gap found. None of this is external review.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_conflict=, run =01a27657-eeb5-7d00-a072-292c256fae04=. It inherited its parent's conversation.
+- =/root/terra_words=, run =01a27657-df7f-76d2-bb39-28c7430109c5=. It inherited its parent's conversation. It also committed files for this card (7c4191bd9).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

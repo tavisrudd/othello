@@ -23,7 +23,7 @@ finite lists of twists, with a common tail that can depend on the field.
 :END:
 
 The [[file:../C1659/brief.org][approved scope]] and [[file:../C1661/2026-12-15-report.org][review dispositions]] carry forward.
-Terra checked the revisions at 53df34b61 against both reports, including
+Astra (terra) checked the revisions at 53df34b61 against both reports, including
 the optional changes. No unresolved referee request. The independent
 source audit is recorded in C1653 and C1659. The manuscript and README
 disclosures match sym5-fano-rigidity. The original protected text is
@@ -59,3 +59,12 @@ Tavis retains the author attestation, push, release and deposit. Confirm
 the GitHub–Zenodo connection before publishing v0.1.0. Publish the paper
 before the summary so the new links resolve. Once deposited, verify the
 concept DOI, original version DOI and date before adding permanent links.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

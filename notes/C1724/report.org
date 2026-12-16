@@ -35,8 +35,8 @@ only. No novelty or software timing claim. No manuscript edits.
    the extreme quadratic box coefficient. Independent coordinates
    yield polylogarithmic mean in the raw sample size.
 
-Sol checked the box and call proofs and supplied the tied rank
-argument. Terra checked the Gaussian contrast inversion and
+Astra (sol1707) checked the box and call proofs and supplied the tied rank
+argument. Astra (terra1707) checked the Gaussian contrast inversion and
 extended the local moment argument. The scope fixes on generic
 inputs and unique critical directions are applied. These were
 directed internal checks, not cold referee reads. No numerical
@@ -70,3 +70,13 @@ experiments or new external publication actions.
 - Gate. The December 13 search, skewness comparison and Bayesian
   extensions are all requested work. No incidental log entry.
   A full priority review and fresh reads precede publication.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -10,7 +10,7 @@
 The [[file:plan.org][plan]] follows the [[file:../C1659/brief.org][approved brief]] and the published proof.
 The two mixed twists lead to the finite induction. The separate
 count ends by comparing moving and fixed starting indices. The rank
-lemma and prime supply are explicitly imported. Sol's directed reading
+lemma and prime supply are explicitly imported. Astra (sol)'s directed reading
 identified the need to specify roots of unity before reduction on
 plate 3 and distinguish fixed seed twists from new weights on plate 5.
 Both changes are incorporated. The rank counts certified tuples only.
@@ -39,3 +39,12 @@ for all 29 tracked files. Manuscript unchanged from v0.1.0.
 Guide SHA-256 bf39d6c01b25df9a5d090a165c7d3b315c327fc2f7611172fdaf752d5a41c860.
 Export SHA-256 aed41a74cacd61b1739f3bc3fddc38b7deca2f0ba8825b4b068ab59209f38b79.
 Tavis controls pushes and publication. No new research claims or incidental leads.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

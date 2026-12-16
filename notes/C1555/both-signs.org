@@ -135,7 +135,16 @@ the integral inverse image of this zero Selmer space
 is zero. No vanishing for the residual Selmer group
 is implied.
 
-Sol checked the sign and descent for a single selected
+Astra (sol) checked the sign and descent for a single selected
 eigenspace. The simultaneous construction above fixes
 the period before the sign is known. For a rational
 input alone the positive auxiliary choice suffices.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

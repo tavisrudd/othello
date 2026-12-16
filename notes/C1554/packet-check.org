@@ -1,8 +1,8 @@
 #+title: What the two packet comparisons must detect · sym5-fano-selmer
 #+date: 2026-12-13
 
-Directed audit after [[file:adjoint-check.org][the split descent]]. Terra checked the even
-reconstruction and normalization. Sol suggested separating the
+Directed audit after [[file:adjoint-check.org][the split descent]]. Astra (terra1554) checked the even
+reconstruction and normalization. Astra (sol1554) suggested separating the
 odd block with tame and wild inertia. The last section uses the
 image lattice before applying the even operator. This changes
 which packet information is needed for the direct argument.
@@ -221,3 +221,13 @@ and [[file:reconstruction.org][reconstruction.org]]. [[https://arxiv.org/abs/260
 4145–4184, [[https://arxiv.org/abs/2408.01348v3][I v3]] 7213–7229,
 [[https://arxiv.org/abs/1610.07794v1][Atobe]] 4870–4934, [[https://arxiv.org/abs/2103.07956v3][Chen–Zou]] 549–590.
 Local data in sym5-fano-selmer §6b and C1555 field.org.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

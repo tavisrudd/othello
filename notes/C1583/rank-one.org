@@ -146,6 +146,15 @@ threefold commutator image and a full-rank contribution from the
 unipotent kernel do not remove it. The rank-one projection loses at
 most a finite index in describing the image by its full preimage.
 The exact radical lattice is a separate refinement. The proof above
-does not give that finite multiplier. Sol independently checked the
+does not give that finite multiplier. Astra (sol1577) separately checked the
 commutator identities and suggested using the radical. A directed check passed the integrated projection argument. See
 [[file:radical.org][the separate radical calculation]] for the remaining multipliers.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1577=, run =01a275d9-6451-79b0-9adc-3a427656860b=. It started without the parent's conversation. It also committed files for this card (73bdc8bb9).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

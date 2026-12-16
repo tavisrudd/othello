@@ -116,7 +116,7 @@ factor p⁻². The relation ΦXΦ⁻¹=p²X fixes the direction of X.
 :ADDED: [2026-12-13 Sun 22:07]
 :END:
 
-Zero full external reads here. Directed check with Terra.
+Zero full external reads here. Directed check with Astra (terra1554).
 
 - partial · [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]], cached text 435–466, 583–592,
   882–902, 2336–54. SHA-256
@@ -148,3 +148,12 @@ testing the full residual polynomial first. Neither simplification
 verifies the upstream classification itself. In particular this
 does not certify the compact induction references at 13 or the
 primary proof of the finite local doubling unit.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

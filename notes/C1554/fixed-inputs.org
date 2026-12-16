@@ -4,8 +4,8 @@
 Private audit of the arithmetic input to the fixed denominator,
 v0.7.0 §6.8.5. The application of Newton–Thorne 5.2 checks out.
 Here is a verification using the same residual image as the
-reconstruction. Sol independently found the projector proof
-and the good/Tate argument. Terra checked the coefficient place
+reconstruction. Astra (sol) separately found the projector proof
+and the good/Tate argument. Astra (terra) checked the coefficient place
 and the crystalline limit. These are directed internal checks.
 
 * The adjoint and the exact theorem
@@ -162,3 +162,16 @@ conditions are resolved under the specified inputs. The
 projectors even span integrally. This alone says nothing
 about vanishing of the residual adjoint Selmer group or
 a zero denominator cost. Keep the integral bound separate.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation.
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

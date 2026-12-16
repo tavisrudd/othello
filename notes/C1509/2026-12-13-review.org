@@ -159,9 +159,9 @@ No changed proof or release. Full release review remains open.
 :ID: org:01a270f6-accd-77e8-99fc-5452dc05aaee
 :ADDED: [2026-12-13 Sun 12:52]
 :END:
-Sol checked the abstract against the deterministic and randomized
+Astra (sol_schedule) checked the abstract against the deterministic and randomized
 hypotheses. State deterministic streaming in the abstract. Keep
-the randomized success conditions in the theorem. Terra checked
+the randomized success conditions in the theorem. Astra (terra_threshold) checked
 the finite guide. It covers the seven-token result, including
 random order. The general support bounds require separate treatment.
 
@@ -298,3 +298,13 @@ the proof if used to force survival. The new paired grid figure
 shows why composing the two tests would also exceed the query
 budget in that construction. The earlier [[*Mystery ledger][mystery ledger]] stands.
 No incidental lead outside the directed review.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_schedule=, run =01a270e8-5fe9-7981-820c-089c4a787f29=. It inherited its parent's conversation. It also committed files for this card (2603672c0).
+- =/root/terra_threshold=, run =01a270e8-6cf8-73d2-a69a-7d011b7c1f0d=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

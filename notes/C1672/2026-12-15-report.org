@@ -16,7 +16,7 @@ below it. Equation (13) and the two torus counts justify the formula
 to the novelty ledger, no formal or computational claim and no
 countermodel in public files.
 
-Sol checked both underlying arguments and then the actual revision.
+Astra (sol) checked both underlying arguments and then the actual revision.
 Clarified the conductor exclusion, prescribed p-power weights, dependence
 on the finite exclusions and the fixed-character multiplier. The
 relative discriminant is stated as ideal divisibility before taking
@@ -109,3 +109,12 @@ central values. The fixed-p positive-proportion problem remains
 open. The next useful test is the average over one large new prime
 in [[file:../C1671/2026-12-15-report.org][C1671]], allowing even vanishing old twists. The separate fixed-tail
 problem is unchanged. No incidental research lead.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

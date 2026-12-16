@@ -16,15 +16,15 @@ no priority verdict and no proposal to split off a second article.
 
 - [[file:two-windows.org][Full range]] at 33f5263a6. Use small columns to test combinations with
   a large row and large columns to test the remaining combinations.
-  Terra independently checked the two conditioning arguments, constants
+  Astra (terra) separately checked the two conditioning arguments, constants
   and uniform Chebotarev input. The proof preserves arbitrary finite
   exclusions, every fixed m, all listed seeds and the moving common tail.
 - [[file:exponent.org][Exact exponent]] at b6077e5b7. Only the odd powers and twist orders
   are required. For one untwisted elliptic seed the loss is 2/(p²−1).
-- [[file:ceiling.org][Two obstructions]] at 513b48c9e. Terra identified the Jordan bound
-  and Sol supplied the two-slope construction. The marked-prime argument
+- [[file:ceiling.org][Two obstructions]] at 513b48c9e. Astra (terra) identified the Jordan bound
+  and Astra (sol) supplied the two-slope construction. The marked-prime argument
   upgrades a probabilistic obstruction to matching order for all large
-  cutoffs in prime degree, with a single integral family. Terra checked
+  cutoffs in prime degree, with a single integral family. Astra (terra) checked
   the growing-degree estimate, conditioning and summability. Higher
   degrees have a zero-density obstruction without a matching-order claim.
 
@@ -90,3 +90,13 @@ These were directed checks. No incidental discovery entry. Recommend
 integrating the full-range argument and explicit formula in
 odd-symmetric-nonvanishing after targeted review and a literature check.
 Keep the countermodel private unless the scope is expanded.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

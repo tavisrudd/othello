@@ -38,8 +38,8 @@ dependency. Partial primary-source checks remain partial.
    readers why every later Pauli remains available and move the budget
    paragraph below both proofs. Retain the opening order after calibration.
    All required changes in 85a06be8c.
-4. Blind comparisons on PDFs A=80e1b82b4 and B=85a06be8c. Sol specialist
-   B first, Terra adjacent A first. Both preferred B for the separation
+4. Blind comparisons on PDFs A=80e1b82b4 and B=85a06be8c. Astra (sol17compare) specialist
+   B first, Astra (terra17compare) adjacent A first. Both preferred B for the separation
    of prescribed from free targets. Both asked for an example where
    generation beats direct support. Added two disjoint copies, each
    requiring its own d sites by the product stabilizer. Restated the
@@ -93,3 +93,13 @@ The first verify excluded the new untracked finite.tex. Compared all
 and tree verification passed before and after the forward commit.
 Standalone make check passed, identical PDF, tag at clean HEAD.
 No remote operation. Portfolio refresh paired with C1618.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol17compare=, run =01a27783-dedd-7c02-af07-bf3a1316c62b=. It started without the parent's conversation.
+- =/root/terra17compare=, run =01a27784-7eda-7670-aa3f-aa3eb7a25917=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -99,11 +99,11 @@ distinction between discrete objectives and unknown dense coordinates.
 
 - Settled. The cover count survives informative positive answers
   because a support in every larger box beats a sufficiently close
-  insertion. Terra supplied the objective comparison and the reverse
-  construction. Sol independently checked both directions against
+  insertion. Astra (terra1707) supplied the objective comparison and the reverse
+  construction. Astra (sol1707) separately checked both directions against
   KLV. A jump can save one or even both empty calls on a singleton.
   The countable insertion argument handles zero-error random tapes
-  with consistent ties. Sol also checked the finite-height construction.
+  with consistent ties. Astra (sol1707) also checked the finite-height construction.
 - Open. For families failing (L), exact savings on a specified
   nonsingleton front require a separate optimization over which
   successful calls certify which empty regions. The criterion settles
@@ -113,3 +113,13 @@ distinction between discrete objectives and unknown dense coordinates.
   including oracle lower bounds with positive weighted sums and any
   published use of a one-sided limit at a support. Keep a paper
   decision behind that check. No incidental discovery outside scope.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

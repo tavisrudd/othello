@@ -56,8 +56,8 @@ unchanged. Of 88 declarations the diagonal control uses no axioms and
 the other 87 use exactly propext, Classical.choice and Quot.sound.
 There are no new project axioms.
 
-Sol and Terra reviewed c046e3457 independently and accepted the
-mathematics. Terra integrated the third selector at 9dbea2757. The
+Two Astra runs (sol and terra) reviewed c046e3457 separately and accepted the
+mathematics. Astra (terra) integrated the third selector at 9dbea2757. The
 semantic label remains =thm:cofinite=, with a distinct passage key
 =thm:cofinite/saturation=. Both previous claim rows are unchanged.
 The graph still has one node per theorem. The 30 test groups, both
@@ -77,7 +77,7 @@ python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
 
 The fresh Astra journal review accepted the mathematics at 9dbea2757.
 Its one suggestion was to make the general subgroup hypothesis more
-visible. Sol, Terra and Astra reviewed by inspection.
+visible. Astra (sol), Astra (terra) and Astra reviewed by inspection.
 
 Clean replay 20261216-043201-5b671e82 started with git archive of
 9dbea2757 for the companion and manuscript, with no .lake directory.
@@ -108,3 +108,13 @@ and the choice of subgroup actually enter.
   identification of finite-index extensions in this very plane with
   the lattices used for the field construction. No further mystery
   within the saturation implication and no incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (9dbea2757).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -10,7 +10,18 @@ Tavis approved guides. Carry [[file:../C1627/brief.org][the charter and review]]
 
 Presentation sign-off · 2026-12-14
 
-Sol reproduced the tail integral, the signed exponents and the rival bound. The ruler stops at the next ring. The five-point closed sample is complete, handled outside the nontrivial fraction range.
+Astra (sol) reproduced the tail integral, the signed exponents and the rival bound. The ruler stops at the next ring. The five-point closed sample is complete, handled outside the nontrivial fraction range.
 - [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
 - [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
 - [X] Authority b892e8eb267ef8ba4f75da2a8c2a19287cba8e6d, local v0.2.0 at b004bfac375e1823c77a44c3cddac6aaffc08d78. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol_guides=, run =01a277f9-ef59-7673-80aa-814f9ceadb03=. It started without the parent's conversation. It also committed files for this card (106519816, 5bbe1d9b1).
+- =/root/sol_cost=, run =01a277fa-15e1-7a63-a494-4de73f499b4e=. It started without the parent's conversation. It also committed files for this card (b892e8eb2).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

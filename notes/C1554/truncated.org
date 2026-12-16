@@ -1,7 +1,7 @@
 #+title: A boundary functional without the old-form rank comparison · sym5-fano-selmer
 #+date: 2026-12-13
 
-Directed alternative to [[file:review-passages.org][Passage 1]]. Sol proposed restricting
+Directed alternative to [[file:review-passages.org][Passage 1]]. Astra (sol1554) proposed restricting
 Liu's calculation to the actual boundary and extending its
 scalar by divisibility. Keep [[file:strata.org][the N2 proof]] as a cross-check.
 This is a proposed conditional proof for review. The critical
@@ -189,7 +189,7 @@ diagram and integral descent of (1a) without even freeness.
 Keep the previous route live until both are checked.
 
 Do not conflate characteristic polynomial matching with
-spectral containment. Terra's check gives a useful weaker
+spectral containment. Astra (terra1554)'s check gives a useful weaker
 input for raised comparison. If an entire characteristic-zero
 Hecke fibre has the characteristic polynomials of copies
 of the irreducible six-dimensional system, Brauer–Nesbitt
@@ -208,4 +208,14 @@ and [[file:containment.org][containment.org]]. [[https://arxiv.org/abs/1511.0826
 (2.18), (2.20) and the final square. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 8730–8829,
 12081–12170, 12955–13158, 13285–13438, 13445–13557, 13796–13891 and
 13903–13964. [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]] §6.1.1
-4444–4460 (Terra's directed check).
+4444–4460 (directed check by Astra, run terra1554).
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

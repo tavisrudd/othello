@@ -56,7 +56,7 @@ There are no numerical, formal or certificate-dependent claims.
 
 0/3 external calibration papers read in full. Partial readings of the
 shared cached arXiv PDF extractions. File hashes and further locators
-in [[file:../C1651/sol.org][Sol’s source record]], [[file:../C1651/terra.org][Terra’s source record]] and [[file:../C1651/search.org][the comparison record]].
+in [[file:../C1651/sol.org][Astra (sol)’s source record]], [[file:../C1651/terra.org][Astra (terra)’s source record]] and [[file:../C1651/search.org][the comparison record]].
 These are editorial choices. There is no journal-specific requirement.
 
 1. Jack Fearnley, Hershy Kisilevsky and Masato Kuwata,
@@ -92,8 +92,8 @@ These are editorial choices. There is no journal-specific requirement.
 
 The [[file:../C1651/referee.org][private referee]] read the theorem package before this charter,
 preferring the infinite extension and a separate counting statement.
-The minor clarifications are resolved in [[file:../C1651/2026-12-15-report.org][C1651]]. Sol preferred the
-one-prime twist theorem for automorphic readers. Terra checked that
+The minor clarifications are resolved in [[file:../C1651/2026-12-15-report.org][C1651]]. Astra (sol) preferred the
+one-prime twist theorem for automorphic readers. Astra (terra) checked that
 one twisted calculation serves both proofs. The proposal takes the
 single-critical-point example as the question and the one extension
 as the answer. A field-count opening would hide the first mechanism.
@@ -112,3 +112,13 @@ reader distinguishes the two product quantifiers and the two uses of
 the prime supply. Request a separate source check of the analytic
 imports and the fixed-field prime estimate. Preserve the referee’s
 distinction between a proof under imports and a source verification.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

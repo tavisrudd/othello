@@ -37,7 +37,7 @@ and sharp laws are cited from the paper at the points where proofs are abbreviat
 :ID: org:01a27bb6-cf34-7409-8214-ef0dcf443da4
 :ADDED: [2026-12-15 Tue 14:58]
 :END:
-Sol and Terra read the draft independently. The final guide keeps the cover
+Two Astra runs (sol and terra) read the draft separately. The final guide keeps the cover
 question together, separates the vertex from the disk on plate 4 and explains
 why the positive weights permit a larger sum on plate 5. The manuscript edits
 through d7115901b leave these arguments and theorem references intact.
@@ -73,3 +73,13 @@ the reviewed images only the footer pixels changed. Inspected each changed
 region in colour and grayscale. PyMuPDF confirmed each URI. The panel checker
 and visual_accordion.py passed. Firefox on the integrated GFM preview at 390
 and 1200 pixels checked image loading, both sets of page targets and returns.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation.
+
+See [[file:../../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

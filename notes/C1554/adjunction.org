@@ -155,7 +155,7 @@ to extracted lines. No claim about unexamined published versions.
   11394–11497 (also PDF p.102), 11934–12066, 12197–12215,
   12897–12928, 14269–14298, 14377–14408, 14663–14735,
   14855–15026, 15890–15955, 16028–16058, 17963–18010,
-  19119–19143, 19609–19657. Sol checked p.124 directly.
+  19119–19143, 19609–19657. Astra (sol1554) checked p.124 directly.
   Theorem 7.2.8(3) writes the same ideals on both sides.
   Its inner product shorthand is insufficient to infer that
   each split double coset is self-adjoint.
@@ -164,7 +164,7 @@ to extracted lines. No claim about unexamined published versions.
   951–1035, 2510–2601, 2909–2933, 2999–3041, 3065–3098,
   3220–3263. Proposition 3.7.8 and (3.7) compare exponents.
   This repair does not need equality of the two period valuations.
-- Nekovář and Nizioł, =partial=, Terra checked [[https://msp.org/ant/2016/10-8/ant-v10-n8-p04-p.pdf#page=87][published §5B]]
+- Nekovář and Nizioł, =partial=, Astra (terra1554) checked [[https://msp.org/ant/2016/10-8/ant-v10-n8-p04-p.pdf#page=87][published §5B]]
   pp.1778–79, lines 7915–8048, cache 10.2140/ant.2016.10.1695,
   SHA-256 f14f7b7f929c7d79d299b215bcbccfbe4a5b1fdfae61dd8587f3aefbdcf6415b.
   Also =partial=, [[https://arxiv.org/abs/1309.7620v5][preprint]] arXiv:1309.7620 v5, lines 7730–7799,
@@ -182,3 +182,13 @@ The two potential sources of a denominator, dualization and
 coefficient extension, require only a fixed linear system or
 a rational de Rham argument. Neither removes the outstanding
 integral comparison and packet checks in [[file:audit.org][the audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -305,8 +305,8 @@ The controlling primes here are the places outside a finite
 set in a global application. This does not address the small
 residue characteristic local packet assertions directly.
 
-Sol checked the orbit count, Jacobian and common scaling.
-Terra checked the generator quantifier and uniform finite
+Astra (sol) checked the orbit count, Jacobian and common scaling.
+Astra (terra) checked the generator quantifier and uniform finite
 fibre summation. Their checks concern this reduction, not
 the proofs of the imported vanishing or integration theorems.
 
@@ -330,3 +330,13 @@ Partial reads of these PDFs, with SHA-256.
   references 13–15. Li explicitly includes the erratum in
   the direction of the index quotient.
   =ab3cd5d4f16550644e5cb54faef81d932b5fa55db3a704dc2ed45999d4790ef9=.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

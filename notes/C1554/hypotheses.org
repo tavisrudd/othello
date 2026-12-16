@@ -266,7 +266,7 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-Directed checks by Sol, Terra and the parent, with isolated
+Directed checks by Astra (sol), Astra (terra) and the parent, with isolated
 read-only Astra xhigh checks. These are local model reviews.
 They do not referee the full paper or prove the imported
 classification. The [[file:one-factor-review.org][first review]] granted the
@@ -309,3 +309,16 @@ form and is not a consequence of the geometric fibre type.
 The major unsettled items are the external classification chain
 and the identified internal comparisons. The review does not
 license promotion of the conditional central zero.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation.
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

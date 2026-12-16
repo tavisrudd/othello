@@ -34,5 +34,15 @@ From the repository root the guarded replay is
 lean/scripts/lean-build-queue.py build --lean-root papers/sym5-fano-selmer/lean --cores 20-23 Sym5FanoSelmer.PaperInterface Sym5FanoSelmer.Verification.AxiomAudit
 #+end_src
 
-Sol checked the gap at c5866a4cf. Terra checked the expanded real endpoints and revised arithmetic disclosure at c061e9b2e.
+Astra (sol) checked the gap at c5866a4cf. Astra (terra) checked the expanded real endpoints and revised arithmetic disclosure at c061e9b2e.
 Directed review only. No outstanding blocker or incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

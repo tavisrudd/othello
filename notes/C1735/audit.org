@@ -92,10 +92,10 @@ verdict or manuscript changed.
   Archived [[https://web.archive.org/web/20160326102343/http://cams.ehess.fr/pom/langen/biblio.html][English]] and [[https://web.archive.org/web/20160326092125/http://cams.ehess.fr/pom/langfr/biblio.html][French]] CAMS bibliographies, DOI lookup,
   link only to the DOI. The 2017 profile points to Scholar.
   Live CAMS profile URLs gave 404 and Wayback CDX timed out.
-  KAM-DIMATIA title index screened by Sol with
+  KAM-DIMATIA title index screened by Astra (solmax) with
   universal.*dimension|dimension.*homomorph|homomorph.*dimension|de mendez.*dimension
   case-insensitively. No census size recorded, so no negative
-  inference. Ancillary name screens by Terra in the 2019
+  inference. Ancillary name screens by Astra (terra_max) in the 2019
   Isenmann thesis and Trotter–Wang v1 (partial, keys and hashes
   as linked in C1734) for Rosenstiehl and Homomorphism and
   Dimension, also dimension universelle in the thesis. No
@@ -129,3 +129,13 @@ Zero-result searches have no weight.
 
 Metadata and snippets are discovery aids only. There is no
 claim to have screened the text of a closed article.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/solmax=, run =01a27d75-4396-7f51-95b7-91f88068a54a=. It inherited its parent's conversation.
+- =/root/terra_max=, run =01a27d75-5da0-75e3-88b9-93228956b4d9=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

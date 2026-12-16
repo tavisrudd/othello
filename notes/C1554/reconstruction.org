@@ -203,7 +203,7 @@ orientation. It does not establish Peng's two-block assertion.
 :END:
 
 Zero full external reads. Partial primary preprints, cached
-extract lines, 2026-12-13. Sol independently checked the
+extract lines, 2026-12-13. Astra (sol1554) separately checked the
 abstract argument and interpolation, sharing possible model
 blind spots. No priority verdict.
 
@@ -221,3 +221,12 @@ blind spots. No priority verdict.
   SHA-256 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
 - [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], 217–230, 1829–1877, 1913–1938.
   SHA-256 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

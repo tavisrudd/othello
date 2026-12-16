@@ -71,7 +71,7 @@ The level $2^k$ kernel is a surface group of genus $1+240\cdot 2^{10(k-1)}$ by �
 
 ## 6. No congruence level separates the nine groups
 
-Here is a stronger argument from the three-reflection test suggested by Terra. We give the finite-group step directly. There is no need to classify all the finite images.
+Here is a stronger argument from the three-reflection test suggested by Astra (terra). We give the finite-group step directly. There is no need to classify all the finite images.
 
 **Claim.** For each of the nine quotients $\rho:\Gamma\to S_3$, the kernel has the same image as the even-word subgroup $\Gamma^+$ at every modulus. In particular these nine surface groups are noncongruence, even within $\Gamma^+$.
 
@@ -158,9 +158,19 @@ Equivalently, the principal congruence kernels of $\Gamma^+$ map **onto every fi
 
 ## Checks and Mystery ledger · ej + tt
 
-- Three independent targeted hand checks of §§1–5, §6 and §7 passed. Clarified the sign at two and the ambient plane order at 103. Sol also checked the ideal boundary folding. The cover and compactness deduction in §8 is the final author-side argument here and needs a separate cold read. These are research notes. There has been no priority audit for the hyperbolic geometry, the congruence results or abstract analogues for other thin groups.
+- Three independent targeted hand checks of §§1–5, §6 and §7 passed. Clarified the sign at two and the ambient plane order at 103. Astra (sol) also checked the ideal boundary folding. The cover and compactness deduction in §8 is the final author-side argument here and needs a separate cold read. These are research notes. There has been no priority audit for the hyperbolic geometry, the congruence results or abstract analogues for other thin groups.
 - Settled. The twelve walls imply compact convex core. The presentation supplies nine minimal-index normal surface groups and a whole tower. There is no inference of a preserved hyperbolic plane. The representation is Zariski dense.
 - Settled. The level-two hexagon determines the first layer. The two different plane traces seed the first and second lifts, so the 2-adic image has exactly the sign constraint.
 - Settled. Invisibility at two persists at **all** moduli by two triple tests. Even the full separating 3-tower has this property. This does not say that every finite quotient is invisible or that the integral groups fail to be residually congruence. The two systems of finite quotients separate independently.
 - Open. What is the full adelic closure at seven, including local images at odd primes and dependencies between primes? The section exclusions here do not compute it. How does the mechanism generalize beyond this representation? The proof uses the particular three directions twice.
-- Geometric lead from Sol, unverified. For adjacent normals $n,m$ try the projective quadrilateral with vertices $x,x+n,x+n+m,x+m$, then glue translates using the wall rules to build an embedded polygonal representative of the surface group. Check gluing, links and global embeddedness before claiming it. No embedded-surface statement is needed above.
+- Geometric lead from Astra (sol), unverified. For adjacent normals $n,m$ try the projective quadrilateral with vertices $x,x+n,x+n+m,x+m$, then glue translates using the wall rules to build an embedded polygonal representative of the surface group. Check gluing, links and global embeddedness before claiming it. No embedded-surface statement is needed above.
+
+## Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI `gpt-6.3-astra`.
+The launch prompts used the names.
+
+- Sol, run `01a2690c-7794-7820-9765-e02eeea6bea6`. It started without the parent's conversation.
+- Terra, run `01a2690c-77b0-74f1-8f66-01cc88f061b9`. It started without the parent's conversation.
+
+See [the attribution audit](../2026-12-16-sol-terra-attribution-audit.org).

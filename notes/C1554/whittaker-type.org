@@ -137,9 +137,19 @@ pairing \(\sigma_{1,q_i}\) is consequently \(\tau_1^\vee\),
 by compact Frobenius reciprocity. The calculation applies
 at each of the two places.
 
-Terra supplied the open-orbit argument and flag descent.
-Sol independently checked covariance, stabilizer and compact
+Astra (terra) supplied the open-orbit argument and flag descent.
+Astra (sol) separately checked covariance, stabilizer and compact
 restriction. The cached PDFs of Li and Gan–Gross–Prasad
 have SHA-256 respectively
 =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
 and =97c28b21ece4cec640a43dc8c7136ec925001d46e9555e413df1b3f9865daae7=.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

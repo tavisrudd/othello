@@ -407,7 +407,7 @@ restriction to two CSS codes is essential to this argument.
 :ADDED: [2026-12-14 Mon 11:54]
 :END:
 
-Sol checked the prime-field proof at =caeabff33= with access to the
+Astra (sol1577) checked the prime-field proof at =caeabff33= with access to the
 derivation. The projector reduction, exceptional block split, removal
 of phases and final diagonal replacement passed this directed check.
 In particular the four mask summands have disjoint coordinate supports,
@@ -441,3 +441,12 @@ neither a cold review nor a priority assessment.
 - See =notes/C1577/timeline.org= for the dated search and ledger
   pointers. That search did not test this prime-field extension as
   a separate claim. No manuscript, ledger or public wording changed.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1577=, run =01a275d9-6451-79b0-9adc-3a427656860b=. It started without the parent's conversation. It also committed files for this card (63a359309, 37dcba6e9, 9b630e2f9).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

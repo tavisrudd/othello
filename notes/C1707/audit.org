@@ -70,8 +70,8 @@ Second, price short coordinates by slicing and try to attain that
 price in three dimensions. A single staircase stops scaling when
 the middle side runs out. Stacking slabs fixes this. A proposed AB
 upper bound fails because a vertical line may keep improving.
-Sol checked the final slab argument and Terra checked the binary
-construction independently. No computations or new cards required.
+Astra (sol1707) checked the final slab argument and Astra (terra1707) checked the binary
+construction separately. No computations or new cards required.
 
 ** Mystery ledger after ej and tt
 :PROPERTIES:
@@ -125,3 +125,13 @@ closure inferred. The March report may have separate citations.
 Journal text behind subscription. MathSciNet NOT COVERED (institutional),
 Scholar NOT COVERED (automated access), zbMATH Open outside this pass.
 See the linked records for all prior gaps. No change to public material.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

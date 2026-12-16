@@ -106,8 +106,8 @@ Provisional calibration from specific passages in the cached preprints.
 
 [[file:../C1656/prior-work.org][C1656]] and [[file:../C1663/audit.org][C1663]] cover the fixed-order comparison in part. Before a
 priority judgment, check adaptive identification, exact value queries,
-choice menus and reward precision directly. No novelty claim. Sol and
-Terra checked the adaptive and price arguments during development.
+choice menus and reward precision directly. No novelty claim. Astra (sol) and
+Astra (terra) checked the adaptive and price arguments during development.
 Obtain a fresh check of the combined theorem before drafting.
 No manuscript cold read yet. After approval, protect mandatory blocks
 verbatim and obtain separate fresh mathematical and literary reads with
@@ -124,3 +124,13 @@ unit threshold comes from the unpaid skip. A fixed number of price
 levels interpolating between these models is the strongest open follow-up.
 It needs matching bounds as a function of that number. Keep it out of
 the present note unless the exact-reading model proves unsuitable.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

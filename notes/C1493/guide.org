@@ -161,7 +161,7 @@ records could occur.
 [[file:astra-guide.org][Astra at 2b14a0660]] read the guide frozen at 2e6ca56ec unaided
 and calibrated it against the private proof. Minor revision.
 The worked screen, construction and first-exit argument survived.
-Terra checked the following changes against the cited records.
+Astra (terra) checked the following changes against the cited records.
 
 - Plate 2 imports [[file:proof.org::*Posterior alone][Posterior alone]] in a separately labelled passage.
   For each event allow either within-block equality or proportional
@@ -225,3 +225,12 @@ Open here. The general smaller-cap optimum and simultaneous
 attainment for multiple words remain outside this argument. The
 [[file:brief.org][earlier ledger]] and the existing one-tick literature comparison still
 apply. No novelty or performance conclusion follows.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It also committed files for this card (143125b3e).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

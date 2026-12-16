@@ -10,7 +10,7 @@
 Private derivation for [[file:index.org][C1578]]. Credit Lupini Theorem 1.1 for the
 level-four obstruction and finite index. See [[file:../C1584/layers.org][C1584]] for the reverse
 inclusion and exact indices for every deletion count. The [[file:audit.org][audit]]
-records sources and claims. Sol checked the obstruction and contributed the level
+records sources and claims. Astra (sol1577) checked the obstruction and contributed the level
 sixteen calculation for one edge and the positive commutator bound.
 A separate directed check passed the graph proof conditional on the cited
 inputs. External review remains open. All groups below are discrete.
@@ -243,3 +243,12 @@ For k=2 they are not subgroups of Γ[4].
 - The [[file:../C1584/layers.org][higher layers]] require more than the single-edge reduction.
   No assertion for n=3,4. Check the graph argument independently before
   releasing it or sending [[file:../C1579/index.org][the proposed correspondence]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1577=, run =01a275d9-6451-79b0-9adc-3a427656860b=. It started without the parent's conversation. It also committed files for this card (03db465a8).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

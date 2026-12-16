@@ -237,12 +237,12 @@ SHA-256 values below precede Org heading stamps.
 - [[file:endpoint-check.org][Astra on endpoints and signs]]. Choose the imitated prime
   after projecting the class, even with both types fixed.
   =64859fc37e0f64b930a57967c9bd47da0c518e017a0d8baf989c804bbff05bf5=
-- [[file:cofinite-check.org][Terra on specialization]]. Retain the prime-to-\(\ell\)
+- [[file:cofinite-check.org][Astra (terra) on specialization]]. Retain the prime-to-\(\ell\)
   quotient bound \(2g-2\ge d(2-4/\ell)\) alongside the
   line bound. Impose the unit condition before quantifying
   over parameters.
   =e7281572cd4e9ae143e7e2126097f6b6461ef716adc0c6f0e832e0b7bec977fe=
-- [[file:parity-check.org][Sol on signs]]. Use the local product above and apply
+- [[file:parity-check.org][Astra (sol) on signs]]. Use the local product above and apply
   the sieve separately to the individual values. The edge
   polynomials occur twice. The assertion is positive lower
   density, without an asymptotic constant.
@@ -286,3 +286,13 @@ No manuscript, release or precedence decision follows.
    every such allocation. The two numerical examples supply
    the former only at their respective data. The lower bound
    on Selmer rank provides no reverse implication here.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

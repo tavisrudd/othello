@@ -81,7 +81,7 @@ realizing field is separate.
   and axiom list. Follow notes/formal-annotation-conventions.md.
   Extend the scoped passage boundary through the divisibility proof
   and test the nonnormal case. Keep the theorem a fragment.
-- [X] Sol and Terra review the frozen revision. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review the frozen revision. Resolve and recheck.
   Cold reads require fresh Astra or Fable and the full C1681 journal
   brief. Record evidence, ej + tt, mystery ledger and disposition.
   Run c check and commit.

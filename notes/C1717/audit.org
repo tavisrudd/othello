@@ -157,7 +157,7 @@ open. The source screen does not establish priority.
   graph of viable pairs leaves a free comparison on every branch.
   Both readers checked the counts 8+6+4+18. The parity version
   explains the choice of even families and carries over to six
-  orders. Sol supplied the general flip idea. Sol and Terra both
+  orders. Astra (sol1707) supplied the general flip idea. Two Astra runs (sol1707 and terra1707) both
   checked the six-axis construction and count. The tree must
   exclude inconsistent branches, as recorded in six.org.
 - Settled. A mandatory corner in a stretched coordinate can be
@@ -172,3 +172,13 @@ open. The source screen does not establish priority.
   six.org and the Betti reduction, together with priority on
   the multipartite parameter. No incidental discovery to log
   outside the requested structural follow-up.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -1,8 +1,8 @@
 #+title: From the period to a global coordinate · sym5-fano-selmer
 #+date: 2026-12-13
 
-Directed follow-up to [[file:review-passages.org][both passages]]. Sol checked the last three
-geometric cancellations. Terra supplied the injection argument.
+Directed follow-up to [[file:review-passages.org][both passages]]. Astra (sol1554) checked the last three
+geometric cancellations. Astra (terra1554) supplied the injection argument.
 The deductions here are conditional on the inputs specified below.
 
 * The join between the two passages
@@ -151,3 +151,13 @@ Partial source reads, hashes as in [[file:coinvariants.org][the scalar audit]].
 and 14994–15024. [[https://arxiv.org/abs/1511.08268v2][Liu v2]] 611–637. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 1628–1653,
 2286–2307 and 2364–2374. This is a directed check of the
 reduction, with the cited geometric identities imported.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -163,9 +163,18 @@ in the sign comparison. GQT Theorem 11.4 and a converse
 local-global criterion are unnecessary. The cached GQT
 v3 PDF SHA-256 is
 =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=.
-Sol separately checked that [[https://arxiv.org/pdf/2104.11954v2][Wu 2.3(1)]] remains available
+Astra (sol) separately checked that [[https://arxiv.org/pdf/2104.11954v2][Wu 2.3(1)]] remains available
 directly. The pole here is rightmost by the explicit
 Euler factors. The analytic implication through
 [[https://arxiv.org/pdf/1409.0767v3][Jiang–Wu §§2–4]] uses this pole, independently of their
 application to Arthur parameters in §5. Use the corrected
 theta test and normalization on Wu p. 9.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

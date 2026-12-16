@@ -8,7 +8,7 @@
 :END:
 
 This replaces the first reduction in [[file:reconstruction.org][packet reconstruction]].
-Terra suggested testing the weak transfer directly. It works
+Astra (terra1554) suggested testing the weak transfer directly. It works
 for the two fixed fibres and needs only one place per contributor.
 Keep the [[file:integral.org][integral comparison]] as a separate question.
 
@@ -80,7 +80,7 @@ arguments still need their stated classification inputs.
 :ADDED: [2026-12-13 Sun 19:09]
 :END:
 
-Sol checked Peng 5.1.5 against the construction. For the
+Astra (sol1554) checked Peng 5.1.5 against the construction. For the
 conditional application of 5.1.8, Definition 5.1.6 tests only
 the even representation. For a proof using the reconstructed
 comparison one must also check the auxiliary construction.
@@ -128,3 +128,13 @@ extract 388–466 and 548–590. [[https://arxiv.org/abs/2509.18615v1][Peng v1]]
 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664,
 1003–1045, 3907–3919, 3964–3988, 4037–4081, 4127–4176,
 4310–4321. Directed agent checks are internal.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

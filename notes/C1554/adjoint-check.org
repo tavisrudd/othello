@@ -163,7 +163,7 @@ at the chosen p. L can vary with p.
 :ADDED: [2026-12-13 Sun 20:24]
 :END:
 
-Terra's check highlights a necessary convention. Form J from
+Astra (terra1554)'s check highlights a necessary convention. Form J from
 the images of $t-\phi_0(t)$ for t in the abstract split
 algebra, together with $\varpi^m$. Never assume $\phi_0$
 is defined on S. Each generator has its trace or spherical
@@ -195,7 +195,7 @@ extra loss.
 :END:
 
 The nonsplit-place concern is resolved by using actual polarized
-lifts and the local crystalline limit. Sol independently suggested
+lifts and the local crystalline limit. Astra (sol1554) separately suggested
 a reserve route by totally real quadratic base change splitting
 the fixed support over the new real field. It would require a
 separate restriction and descent check and is unnecessary here.
@@ -217,3 +217,13 @@ extracts in [[file:trace-action.org][trace-action.org]]. [[https://www.numdam.or
 extract 23–39, SHA-256
 ecc6310bf65dc53ee043878631a450403d8e78631dbf40d3f79ec1ad27f2218a.
 The limit theorem is imported from its statement.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

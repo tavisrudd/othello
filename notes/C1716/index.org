@@ -77,7 +77,7 @@ integral rank-two lattice. Supply the coordinate data for
   Verification.AxiomAudit with exact types and axiom lists. Follow
   notes/formal-annotation-conventions.md. Extend the passage start
   and test drift. State which arithmetic identifications remain.
-- [X] Sol and Terra review the frozen proof. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review the frozen proof. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   replay, review dispositions, ej + tt, mystery ledger. c check and commit.
 

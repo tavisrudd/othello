@@ -193,9 +193,18 @@ hypotheses. The structural simplification is the local
 three-pair description at two and the single-block rigidity
 elsewhere. Keep the transfer input for now. The next check
 is the actual product-stratum comparison, including the
-odd transport. Sol independently traced the hidden torsion
+odd transport. Astra (sol1554) separately traced the hidden torsion
 dependency. No outside review.
 
 Partial reads, LTXZZ rank-zero v3, hash in [[file:integral.org][integral.org]].
 Extract 8581–8769, 12897–12991, 13330–13439, 13893–14075,
 14430–14459, 14868–14896, 21648–21850 and 21952–21991.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

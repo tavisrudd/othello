@@ -81,11 +81,11 @@ interpret the degree and exactness assertions inside that plane.
 - [X] Guarded leaves, aggregate, trace and clean replay. PaperFacing,
   Verification.AxiomAudit, exact types and axioms, scoped claim
   digests and drift tests per notes/formal-annotation-conventions.md.
-- [X] Sol and Terra review frozen proofs. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review frozen proofs. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   evidence, dispositions, ej + tt, mystery ledger. c check and commit.
 
-Pinned route from Sol's review
+Pinned route from Astra (sol)'s review
 
 - Module.IsTorsionFree.trans_faithfulSMul supplies torsion-freeness
   by restriction from the field. Work under open scoped ModuleCat.Algebra.

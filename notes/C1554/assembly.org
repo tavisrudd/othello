@@ -364,8 +364,8 @@ or second-fibre comparison is being proved here.
 :ADDED: [2026-12-13 Sun 21:00]
 :END:
 
-The extra split condition survived directed checks by Sol
-(finite type) and Terra (levels). The stabilizer orbit is
+The extra split condition survived directed checks by Astra (sol1554)
+(finite type) and Astra (terra1554, levels). The stabilizer orbit is
 orthogonal, so the simple averaging proof suffices. The
 resulting order of inference avoids deducing a ramified local
 label from a weak transfer. The scalar calculation uses the
@@ -383,3 +383,13 @@ specification above postdate that review. For every sufficiently large m the pla
 change. The constants and reference module stay fixed.
 The source dependencies in the opening list remain explicit.
 No external referee has reviewed this assembly.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

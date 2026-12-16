@@ -14,12 +14,12 @@ class testing to a unit even when the global period has
 positive valuation. Keep this distinction in the direct
 proof of [[file:../C1674/2026-12-15-report.org][C1674]]. No public edit.
 
-1. [[file:edge.org][Sol's edge check]] localizes the finite-coefficient spectral
+1. [[file:edge.org][Astra (sol)'s edge check]] localizes the finite-coefficient spectral
    sequence directly. Contract by the global odd functional.
    On restriction to the strict trait, the odd model lift
    gives the same arithmetic class via pullback along the
    paired map. Only then apply independent even operators.
-2. [[file:row.org][Terra's marked-row check]] gives the entire image of the
+2. [[file:row.org][Astra (terra)'s marked-row check]] gives the entire image of the
    vertical row, including the content of the counting test.
    For primitive g₀ it is precisely (G). The graph value
    is the fixed period times a unit. Consequently for every
@@ -29,7 +29,7 @@ proof of [[file:../C1674/2026-12-15-report.org][C1674]]. No public edit.
    involving the torsor order enters.
 3. [[file:quotient.org][The second column]] gives the stronger local conclusion
    \(S_*/(J,Z)=\mathcal O/(G)\) canonically as O-algebras.
-   Sol checked both bounds and the degree-u normalization.
+   Astra (sol) checked both bounds and the degree-u normalization.
    This uses the detected trace comparison. The preceding
    geometric surjection needs only the even inputs.
 4. Retain the [[file:../C1554/direct-coordinate.org][coordinate argument]] for the global class.
@@ -118,3 +118,13 @@ uniform adjoint estimate. It does not use Peng 3.2.3.
   set of local data satisfies all of them. This is the
   recommended next task before a full review. No incidental
   discovery outside the intended specialization question.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (c9a846089).
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. It also committed files for this card (7bb80cd5d).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

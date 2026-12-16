@@ -47,7 +47,7 @@ The [[file:brief.org][revision brief]] keeps the main numerical conclusion. See
 :ADDED: [2026-12-14 Mon 10:40]
 :END:
 
-Sol audited dependencies in the sections. Terra checked public
+Astra (sol_heights) audited dependencies in the sections. Astra (terra_heights) checked public
 summaries, scripts and documentation. Two isolated local Astra
 xhigh readers compared the baseline and assembled corrected paper,
 without the brief or prior discussion, under separate mathematical
@@ -115,3 +115,13 @@ conditional interpretation. Both supported the correction.
 
 Reviewed the lane discovery track. The dependency checks above
 were the questions assigned. No incidental lead emerged.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_heights=, run =01a2759b-1fad-7b13-9e7c-eaf4043c8742=. It inherited its parent's conversation.
+- =/root/terra_heights=, run =01a2759b-2d54-7e10-8733-83ea32158d58=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

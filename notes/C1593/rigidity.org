@@ -51,4 +51,13 @@ Take horizontal Z rows. B acts on all horizontal edges by traceless Hermitian un
 :ID: org:01a2766d-1263-73a0-83d5-541abacea8e3
 :ADDED: [2026-12-14 Mon 14:19]
 :END:
-The supplied ChatGPT proof survived independent checks by Astra and Terra. The [[file:geometry.org][array proof]] records the extension, the even equality argument uses Astra's local test. The missing representative at even m is recoverable by the order statistic. The exact optimum forces simultaneous vanishing even though the original upper bound discarded one row. Open questions are [[file:../C1594/index.org][the general distance scale]] and the [[file:audit.org][priority gaps]]. Proposed placement in [[file:../C1592/comparison.org][C1592]] keeps the physical endpoint refinement and equality analysis subordinate to the general theorems.
+The supplied ChatGPT proof survived checks by Astra and Astra (terra_toric). The [[file:geometry.org][array proof]] records the extension, the even equality argument uses Astra's local test. The missing representative at even m is recoverable by the order statistic. The exact optimum forces simultaneous vanishing even though the original upper bound discarded one row. Open questions are [[file:../C1594/index.org][the general distance scale]] and the [[file:audit.org][priority gaps]]. Proposed placement in [[file:../C1592/comparison.org][C1592]] keeps the physical endpoint refinement and equality analysis subordinate to the general theorems.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_toric=, run =01a27667-43bc-7a60-ab4c-3075609deb01=. It inherited its parent's conversation. It also committed files for this card (ce4e861e6).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

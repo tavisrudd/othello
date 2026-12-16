@@ -308,7 +308,7 @@ An isolated Astra xhigh directed audit checked the argument at
 \(q\) and the torsion-free kernel above. I checked those steps
 against the fixed annihilator lemma and adopted them, retained
 the precise place class, and added the geometric descent proof.
-Terra separately checked the rank-six frame against §§5.2–5.6.
+Astra (terra) separately checked the rank-six frame against §§5.2–5.6.
 The directed review used the statement of 5.6.2(3). It did
 not review the new descent proof. These are model reviews.
 
@@ -333,3 +333,14 @@ SHA-256 for packet manifest, prompt and original report, respectively.
   and the integral comparison on the actual model. No claim
   of removing the classification or proving an unconditional
   central zero is made.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

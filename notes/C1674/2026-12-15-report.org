@@ -22,7 +22,7 @@ is claimed. No change to the release.
 Use the hypothesis list and order of proof of
 [[file:../C1554/2026-12-14-direct-reduction.org][the 176c2 dependency map]] with these changes.
 
-1. For the fixed spherical system use [[file:labesse.org][Sol's first transfer]]
+1. For the fixed spherical system use [[file:labesse.org][Astra (sol)'s first transfer]]
    and [[file:../C1555/descent-disposition.org][the reviewed cohomological descent]].
    Keep the two new inert places as good variables there.
    Use the second transfer with the gap-two real tuple and
@@ -84,16 +84,16 @@ no upper bound on the 29-adic Selmer dimension.
 :ADDED: [2026-12-15 Tue 15:54]
 :END:
 
-[[file:peng.org][Terra's fixed-prime check]] reduces one packet comparison to
+[[file:peng.org][Astra (terra)'s fixed-prime check]] reduces one packet comparison to
 a single finite part and permits a bounded loss on a fixed
 split injection. It does not prove Peng 3.2.3 at 29. In
 particular control of a chosen pair of blocks does not
 control every congruent simple seven-dimensional lift at
 3.5.2. Do not use that route to certify the direct one.
 
-Sol reviewed the local proof and trace application. The
+Astra (sol) reviewed the local proof and trace application. The
 proper transfer citations were corrected to 4.3 and 4.9(i).
-Terra reviewed the downstream substitutions. These were
+Astra (terra) reviewed the downstream substitutions. These were
 directed checks. No full cold review of the new assembly or
 transitive verification of all cited results was performed.
 All findings were sought in the task. No incidental entry.
@@ -134,3 +134,13 @@ All findings were sought in the task. No incidental entry.
   period and descent imports in one assembled proof. An
   unchecked theorem application leaves a verification gap. It gives no
   evidence of a false theorem.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (18b80bc37).
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. It also committed files for this card (a38b1a638).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

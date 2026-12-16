@@ -8,13 +8,13 @@
 
 1. [[file:linear.org][Linear error]]. For fixed d≥4 the graph excess over t_{r_d} is
    Θ_d(n). Near the Turán minimum degree one can partition into
-   r_d parts of bounded degeneracy. Sol supplied the anchor and
+   r_d parts of bounded degeneracy. Astra (sol1707) supplied the anchor and
    degree arguments and checked the generalization bypassing parity.
    Two safeguards matter. Thin separately for a fixed pair of types,
    and use a missing edge only for two vertices of identical type.
    The representative then beats both simultaneously.
 2. [[file:covering.org][Tied levels]]. The exact two-color maxima are 8 and 52 on four
-   and five axes. Terra supplied the tied tree idea and checked
+   and five axes. Astra (terra1707) supplied the tied tree idea and checked
    the deficit count. The five-axis tree totals 11+8+6+4+18=47
    before the five singleton upgrades. A charge group with two
    clients forces exactly one tied axis. This is why allowing
@@ -61,3 +61,13 @@ the saturated clique interval, and general colored coverings.
   at the finite and asymptotic scales. Keep the tied result as a
   distinct product-poset candidate pending priority checks.
   All findings were sought under this card. No incidental entry.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

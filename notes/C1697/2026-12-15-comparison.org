@@ -36,7 +36,7 @@ No analytic conclusion follows. The audit therefore retains fragment.
 * Acceptance
 
 Guarded leaf 20261216-010857-6ac4a7d2 after deleting a redundant rfl.
-Sol and Terra independently checked the frozen proof 6967493b5 and
+Two Astra runs (sol and terra) separately checked the frozen proof 6967493b5 and
 agreed on order, rows, scope and remaining registration work. The
 interface and audit passed in 20261216-011202-df457d67. All preceding
 123 types and axiom lists were unchanged. The two new checks report
@@ -54,3 +54,13 @@ any linear map, independence of the images implies independence of
 the inputs. There is no new theorem here about exactness of tensoring.
 The arithmetic identification remains necessary even with this
 simplification. No further mystery or incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

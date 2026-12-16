@@ -54,14 +54,14 @@ separately. It gives no additional local conditions.
 
 Guarded leaf runs beginning 20261216- were 052521-7950c984,
 052640-c3832421, 052706-240bd7b9 and 052748-024ee4f6.
-The aggregate and trace passed in 052813-05d40826. Sol and Terra
+The aggregate and trace passed in 052813-05d40826. Two Astra runs (sol and terra)
 accepted the frozen proofs at 7500c1af8, including matrix order,
 compactness, centrality in the image, and the comparison assumptions.
 At b1a6fa775 the 108 earlier type and axiom pairs remain unchanged.
 Of 120 declarations the diagonal control uses no axioms. The other
 119 use exactly propext, Classical.choice and Quot.sound.
 
-Terra integrated the claim comparison at f00a59873. The division
+Astra (terra) integrated the claim comparison at f00a59873. The division
 proof now begins at line 1218. The previous context became part
 of the selected passage, so the context hashes the empty string.
 The test suite rejects a newly inserted assumption before the
@@ -112,3 +112,13 @@ image input.
   scalar input as well. The paper-specific comparison and arithmetic
   specialization remain external. No further mystery within the
   lift and no incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (f00a59873).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

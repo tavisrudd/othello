@@ -180,8 +180,8 @@ product. Take for example \(c'=c/(2\varphi(120))\).
 :ADDED: [2026-12-15 Tue 08:32]
 :END:
 
-Sol and Terra checked the coordinate and the box estimates
-independently. The prime count above incorporates Sol's
+Two Astra runs (sol and terra) checked the coordinate and the box estimates
+separately. The prime count above incorporates Astra (sol)'s
 logarithmic saving. The full conclusion uses every
 projective direction at every coefficient. For just the
 exponential threshold there is a sharper bound
@@ -207,3 +207,13 @@ An estimate for the first twist in terms of a fixed
 power of the conductor would be more than sufficient,
 since the model has polynomial height and conductor.
 This last analytic input remains open.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

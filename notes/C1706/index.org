@@ -82,7 +82,7 @@ lattice conclusions come later.
 - [X] Guarded leaf and aggregate builds, per-terminal types and
   axioms, negative controls, updated claim comparison and clean replay.
   Preserve the fragment label for thm:division-degree.
-- [X] Sol and Terra check the frozen mathematical comparison. Resolve
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] check the frozen mathematical comparison. Resolve
   and recheck findings. Cold reads use fresh Astra or Fable with
   the C1681 journal brief. Record replay, ej + tt, mystery ledger and
   named dispositions. Run c check and commit.

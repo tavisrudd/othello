@@ -239,8 +239,8 @@ outputs is required.
 :ADDED: [2026-12-14 Mon 23:21]
 :END:
 
-Terra identified the bad hypotheses in using 5.4–5.
-Sol supplied the separate auxiliary transfer and local
+Astra (terra) identified the bad hypotheses in using 5.4–5.
+Astra (sol) supplied the separate auxiliary transfer and local
 parity argument. The hyperbolic ordinary cohomology
 test above addresses the first descent, which those
 two observations alone leave open. The highest-value
@@ -253,3 +253,13 @@ check the finite twisted-character normalization for
 level. It does not reprove Labesse's stabilization or
 the local LLC, and it has not been folded into the
 reviewed route.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

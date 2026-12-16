@@ -152,7 +152,7 @@ and requested substantial exposition work for publication.
 The [[file:tail-referee.org][separate extension review]] accepted the finite-layer
 implication with minor clarifications. The fixed support,
 signs, exact-depth choices, row and normalization pointers
-are updated. Sol also checked the finite restriction,
+are updated. Astra (sol) also checked the finite restriction,
 annihilator and propagation arguments as directed questions.
 These are private reviews. No referee independently rebuilt
 every cited result, computation or geometric convention.
@@ -210,3 +210,12 @@ closeout tested which choices carry arithmetic information.
    Do not replace that check with a numerical fit of the
    regulator. All results above arose in the directed
    investigation. No incidental discovery entry is needed.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (92d5429ce, 1cf6d1b21, 1f3b3621d, 7897e665e).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

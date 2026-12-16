@@ -472,11 +472,21 @@ SHA-256 =cb756b878b44e8a10ef41a76a7d781ed544e196cb2f971964f5a468671657d14=.
 - The key quantifier in the trace argument is density
   for each *fixed* moving level. We need no uniform good
   set of Frobenius elements across all levels.
-- Sol and Terra independently checked the component and
-  weight mechanisms. Sol supplied the commutator lift
-  and Terra the dense regular-prime reduction. This
+- Two Astra runs (sol and terra) separately checked the component and
+  weight mechanisms. Astra (sol) supplied the commutator lift
+  and Astra (terra) the dense regular-prime reduction. This
   private argument still uses the split polynomial,
   integral concentration, definite packet inputs, the odd
   comparison, the fixed adjoint and the geometric
   reciprocity machinery. No conclusion about an
   unconditional central zero follows here.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

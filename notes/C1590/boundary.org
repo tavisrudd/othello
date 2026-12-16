@@ -133,7 +133,7 @@ to k-uniform quantum subspaces. Matching distance also requires a
 first distinguishing moment or another witness. The distance-five
 upper construction supplies one. Optimizing arbitrary path geometry,
 including logical transitions beyond diagonal flags, is open.
-Terra independently checked the five-moment construction and
+Astra (terra_qubit) separately checked the five-moment construction and
 the coupling bound including an arbitrary reference. The entropy
 refinement below is a further internal deduction.
 
@@ -157,3 +157,12 @@ chain rule bounds the relative entropy from uniform by
 \(u(u+1)/(2(n-u)^2)\). Pinsker's inequality and the previous
 reference argument bound the trace-norm error by
 \(2b+\sqrt{k(k+1)}/(n-k)\). This still tends to zero.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_qubit=, run =01a2764e-87da-7620-a3cd-ab7b17da70da=. It started without the parent's conversation. It also committed files for this card (3f63a240e, ccf197f3d).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

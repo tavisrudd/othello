@@ -37,7 +37,7 @@ elementary argument privately as an alternative.
 :END:
 
 - Astra checked the C1655 weighted grid, overcount, prime-power
-  interpolation and partial summation. Terra checked the analytic
+  interpolation and partial summation. Astra (terra) checked the analytic
   transition and controls. Two clarifications to C1655/escape.org
   apply throughout its prime-power extension. The multiplicity is
   at most φ(p^m), and a safe A in the large-prime interval is the
@@ -45,8 +45,8 @@ elementary argument privately as an alternative.
   formulas in the first part of that file apply literally for m=1.
   Both changes only affect fixed constants. For partial summation
   use the harmonic lower bound with a strictly smaller epsilon.
-- Sol identified the good-coordinate norm quotient and tensor
-  resolution. Terra independently checked the adaptive row estimates.
+- Astra (sol) identified the good-coordinate norm quotient and tensor
+  resolution. Astra (terra) separately checked the adaptive row estimates.
   A separate fresh Astra check of both C1657 files accepted the
   filtration, the h+2 Tor shift, grid and probability arguments.
   Row ranks and spans of the symbol vectors may be computed over
@@ -124,3 +124,13 @@ lower bound while imposing all of the following.
 Reviewed the discovery track. These are directed second-order
 consequences with no incidental entry. The next gate is a targeted
 comparison of the new bound and approval of the revised theorem set.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

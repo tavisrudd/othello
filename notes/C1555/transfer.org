@@ -199,10 +199,10 @@ Zero full external reads. Partial primary preprint checks on
   Extract 132–188, 836–885, 908–945, 1049–1087, 1398–1419,
   1809–1847, 2144–2151, 2599–2645, 2732–2902, 2925–2954,
   3964–3987, 4030–4184, 4300–4408, 5047–5099. Includes
-  directed checks by Terra. [[https://arxiv.org/abs/2509.18615][arXiv metadata]] showed v1.
+  directed checks by Astra (terra1554). [[https://arxiv.org/abs/2509.18615][arXiv metadata]] showed v1.
 - [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], cache arXiv:1912.11942, SHA-256
   84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
-  Terra partial, extract 1159–1210, polarization and square.
+  Astra (terra1554) partial, extract 1159–1210, polarization and square.
 - KSZ author PDF above, cache arXiv:2110.05381, SHA-256
   a4e2bc7d54d339075556b75dda02a13aaf1b76706a8496367c64e0dd4393612b.
   Abstract and extract 414–457. [[https://yhzhumath.github.io/][Zhu listing]] lines 55–66
@@ -264,3 +264,12 @@ unindexed sequels and newer versions.
   - Report: The Chowla and twin primes conjectures over Fq[T] in characteristic 2 (https://hexagonmath.org/pdf/2612.01091v1#page=9)
   - Glasgow Mathematical Journal (2026), 1–34 (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F65AFB5CD021DAA142DB3CA3852F622F/S0017089526101074a.pdf/liouville_function_von_mangoldt_function_and_norm_forms_at_random_binary_forms.pdf#page=1)
   - # SIGN CHANGES OF THE LIOUVILLE FUNCTION ON QUADRATICS (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C214BDE96173BE939BB043C1DC6A83EB/S0008439500003209a.pdf/div-class-title-sign-changes-of-the-liouville-function-on-quadratics-div.pdf#page=1)
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (385957c7a, 0f90dfa55).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

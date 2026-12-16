@@ -7,7 +7,7 @@
 :END:
 
 Astra, fresh independent review of [[file-rev:c2050deb4:~/src/othello/notes/C1487/proof.org][proof.org at c2050deb4]]
-alone, communicated to Sol on 13 December. Condensed report. No
+alone, communicated to Astra (sol) on 13 December. Condensed report. No
 manuscript, calibrated literary read, priority verdict or release review.
 
 - Reader and question inferred. Approximation algorithms and recurrence
@@ -41,7 +41,7 @@ manuscript, calibrated literary read, priority verdict or release review.
 :END:
 
 All three are distinct minor clarifications on c2050deb4, accepted and
-checked by Sol in the accompanying [[file:proof.org][revision]]. No hypothesis changes.
+checked by Astra (sol) in the accompanying [[file:proof.org][revision]]. No hypothesis changes.
 
 - W1, lines 194–197. Make the n=3 endpoint explicit. The nonconstant
   product is at least 6, so integrality gives H≥2. Keep the D_*≥8
@@ -83,12 +83,12 @@ W1 follow-up from Astra on c2050deb4, substantive qualification
 of the auxiliary finite-ratio argument. At n=3 take (1,1,2)/4 and B=0.
 Only the original vector can result. The grand mean fails, and
 i+2j=2 has (2,0),(0,1) in [0,2] × [0,1]. Thus D_*=6, q=2, H=2 and
-S=1, disproving D_*≥8 without n≥4. Sol restricted the claim in
+S=1, disproving D_*≥8 without n≥4. Astra (sol) restricted the claim in
 36cd4e11c and here makes exact search explicit before the finite bound.
 The five partitions are three singletons, the three choices of a pair,
 and one triple. The large-n scheme already uses exact search there.
 
-Independent checks for nearby endpoints by Sol. At n=3 one distinct
+Separate checks for nearby endpoints by Astra (sol). At n=3 one distinct
 mean gives H=2. Three distinct means give D=8. Two means attain the
 exceptional two-by-three concentration precisely when the lone length
 is twice the repeated length, as above. At n=4 take (1,1,1,3)/6
@@ -117,3 +117,12 @@ Thus the middle level supplies a bound while the actual target mass
 decides which points count. This is why plates 2 and 4 use separate
 marks. No additional mathematical gap found. Binary membership and
 strong hardness remain open as above.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It also committed files for this card (c2050deb4, 36cd4e11c, 42ee448c1, 7a093b41a and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

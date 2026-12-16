@@ -56,7 +56,7 @@ of the same entry test. No change to the hypotheses or headline.
 - L3, preference. Keep the local commutator convention for readers
   entering at the low ranks. The explicit example now follows the
   matrix test, while the abstract and opening retain the general claim.
-- Additional result cor:early-quotients. Sol independently derived the
+- Additional result cor:early-quotients. Astra (sol_braid_sources) separately derived the
   groups. After the cold read the mathematical referee checked the
   new proof including both square kernels and the five characters.
   The literary reader assessed placement. This is a consequence of
@@ -99,3 +99,12 @@ of the same entry test. No change to the hypotheses or headline.
   The general normal-closure and code questions are outside this
   paper, as in the brief. These deductions were sought. The original
   incidental lead is already recorded under C1578.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol_braid_sources=, run =01a2762e-dd91-7603-8255-03f263512558=. It started without the parent's conversation. It also committed files for this card (0630bac2c).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

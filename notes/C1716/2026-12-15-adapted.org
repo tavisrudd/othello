@@ -38,8 +38,8 @@ PaperInterface and Verification.AxiomAudit including the final trace.
 At dbec9e5cd the 62 earlier signatures and axiom lists remain unchanged.
 The 66 recorded pairs include one axiom-free diagonal control. The other
 65 use exactly propext, Classical.choice and Quot.sound.
-Sol and Terra independently accepted the frozen math at 32a5a5187.
-Terra extended only the second claim at 54de23d97. Both comparison
+Two Astra runs (sol and terra) separately accepted the frozen math at 32a5a5187.
+Astra (terra) extended only the second claim at 54de23d97. Both comparison
 modes, both reader views and all 22 test groups passed against the
 local aggregate. Controls include changing the sign of an exponent
 in the paper and substituting the first exponent for the second in
@@ -99,3 +99,13 @@ gives a trivial target and degree one without a separate hypothesis.
   extension implies scalar stability by the congruence argument above.
 - Open. The initial cocycles need to be expressed in the resulting
   basis. [[file:../C1718/index.org][C1718]] owns that transport. No new independent research lead.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (54de23d97).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

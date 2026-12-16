@@ -167,6 +167,15 @@ testing. This comparison alone cannot establish priority.
 The one-dimensional proof used disjoint decision cells. Averaging
 tests replaces packing by volume, removing the possible loss in
 higher dimensions. Equal selected mass resolves normalization at
-faces and corners. Sol checked the proposed argument and constants.
+faces and corners. Astra (sol) checked the proposed argument and constants.
 See the [[file:2026-12-13-transition.org][fixed-error transition]]. The support cost of a finite
 menu in several dimensions remains separate. No timing claim.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It also committed files for this card (7b2188c45, 1e7c8c3b1, 148d4319d, c641456fd and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

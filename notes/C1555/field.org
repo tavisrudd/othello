@@ -153,7 +153,7 @@ is assumed. Other inputs and checks in the linked reports.
 :ADDED: [2026-12-13 Sun 19:00]
 :END:
 
-Terra checked the local argument separately. The descent
+Astra (terra1554) checked the local argument separately. The descent
 involution need only permute the six cosets in (A.1).
 Definition 3.3.3 gives two very good inert places. Proposition
 5.1.5 allows both places in the prescribed set and has no
@@ -169,3 +169,12 @@ This does not check every imported theorem.
 Same Peng v1 as above, partial, including Definition 3.8.1
 opening, extracts 1154–1165, 3964–3988, 4037–4061,
 4139–4238, 4250–4385, 4898–4950, 4983–5042 and 5050–5069.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (385957c7a, 0f90dfa55).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

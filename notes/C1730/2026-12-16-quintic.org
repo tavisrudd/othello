@@ -63,8 +63,8 @@ control uses no axioms. ProductDifference.scalar, Quintic.upper and
 Quintic.weyl use propext and Quot.sound. The other 133 add only
 Classical.choice. No project axiom was introduced.
 
-Sol and Terra accepted the frozen proof sources at 7d2c3f7f4.
-Terra integrated the comparison at ddc43d401. Only the terminal
+Two Astra runs (sol and terra) accepted the frozen proof sources at 7d2c3f7f4.
+Astra (terra) integrated the comparison at ddc43d401. Only the terminal
 digest for thm:division-degree changed among the passage, context,
 statement and terminal checks. Both thm:cofinite rows remain
 unchanged. Manuscript SHA-256
@@ -124,3 +124,13 @@ The review credited to Fable came from OpenAI =gpt-6.3-astra=.
 =/root/fable_quintic_1730= was the Codex task path. This is one Astra review.
 Run =01a27f5c-2153-7472-8b37-40f40ade3025=.
 See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (ddc43d401).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

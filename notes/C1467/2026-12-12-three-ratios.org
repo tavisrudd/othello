@@ -2,9 +2,9 @@
 #+date: 2026-12-12
 
 Private theorem. Assumptions and notation as in [[file:2026-12-12-kummer-codes.org][the code construction]].
-Terra independently checked the [[file:kummer-review.org][distance-two criterion]] and the
+Astra (terra) independently checked the [[file:kummer-review.org][distance-two criterion]] and the
 [[file:2026-12-12-factor-signs.org][factor law]], and derived the rational classification below.
-We give a shorter torsion test. Sol independently checked the descent
+We give a shorter torsion test. Astra (sol) independently checked the descent
 and matching bound at a32801af3. The list of odd-u residues below
 includes the correction for v congruent to two modulo four. No priority claim.
 
@@ -142,3 +142,13 @@ binary products, with no claim about unrestricted extensions.
 The ranks give the complete rational finiteness criterion. In the
 three exceptional ratios the finitely many deficient j still need
 to be determined. Over other number fields both twists can matter.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The launch prompts used the names.
+
+- Sol, run =01a26d87-b6b1-7f80-89f3-4881f05d850e=. It started without the parent's conversation.
+- Terra, run =01a26d83-5848-75e1-a618-465c622776dd=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -53,7 +53,7 @@ is flat. Under (3.23) it is a module over
 $R_{\rm ram}/(x)=R_{\rm unr}/(s-p^{-6})$. With the fixed
 definite comparison this is exactly the required action of
 the definite algebra modulo g. The extension in truncated.org
-now applies with the same losses. Sol and Terra independently
+now applies with the same losses. Two Astra runs (sol1554 and terra1554) separately
 identified this reduction.
 
 * There need not be a raised point of the requested length
@@ -250,3 +250,13 @@ SHA-256 8a495edca1791edcbdf94783e799616b837d6f88c77847f3ab93f8bf541d53c5,
 extracts 74–109, 214–253, 737–842, 905–1058, 1558–1570,
 2925–2944 and 3013–3026. The local Liu theorem is imported
 through their proof, not independently audited here.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

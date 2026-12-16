@@ -10,7 +10,7 @@
 0/10 distinct external preprints read in full across this pass (including
 the reused local comparison source). See search.org, sol.org and terra.org
 for individual read depths, hashes, counts and access limits. The
-three full reads reported by Sol and Terra were local files. The
+three full reads reported by two Astra runs (sol and terra) were local files. The
 directed checks and the separate private referee read concern deductions
 under the analytic imports. No public novelty verdict.
 
@@ -74,7 +74,7 @@ conductors. Both use the same period proof. No separate task for either.
 - Is the infinite group compatible with small completions? Yes, by
   stagewise splitting and the cyclotomic intersection calculation.
   Every decomposition group can be cyclic. A finite exclusion at
-  each step gives Northcott. Terra's exact-depth refinement in
+  each step gives Northcott. Astra (terra)'s exact-depth refinement in
   terra.org additionally controls all local b-parts in the single
   prime construction.
 - The log exponent wδ−1 is a lower bound from the eligible primes.
@@ -104,3 +104,13 @@ in terra.org. Added continuity of homomorphisms, defined total mass
 at the trivial character, and made the sum over nonzero rank-two graphs
 explicit. Preserve the two scope distinctions in the major comments.
 A manuscript would require its own review.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

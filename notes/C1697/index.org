@@ -59,7 +59,7 @@ Only notes/C1697 and papers/sym5-fano-selmer/lean plus the existing introduction
   upper bound and rational comparison explicit.
 - [X] Check the leaf, interface, aggregate and exact axiom and type
   lists. Use the existing M1 mapping and digest check for the fragment.
-- [X] Sol and Terra review the frozen change independently. Resolve
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review the frozen change separately. Resolve
   findings before signoff. Fresh Astra or Fable journal protocol for
   cold reads. Document assumptions, replay, ej + tt and mysteries.
 

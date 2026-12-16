@@ -28,8 +28,8 @@ the joint law after averaging. No software change or timing claim.
 
 [[file:multi-sources.org][Attribution and locators]] · Zero of thirteen works read at full
 text depth. Thirteen partial. For the added author names I checked
-the six indicated cached first-page bylines. Sol checked Asoodeh
-v1 lines 1317–1332, 1473–1496 and 1527–1538. Terra checked Zhang
+the six indicated cached first-page bylines. Astra (sol_schedule) checked Asoodeh
+v1 lines 1317–1332, 1473–1496 and 1527–1538. Astra (terra_threshold) checked Zhang
 after Lemma 6 and Dytso Theorem 2 and Lemma 4. No priority verdict.
 
 * Referees and dispositions
@@ -139,3 +139,13 @@ guide description and internal footers before regenerating. Repeat
 release reads, disclosure diff, visual checks and mirror validation.
 The two private reviews give no external priority or publication
 clearance. No public manuscript or mirror has changed in C1510.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_schedule=, run =01a270e8-5fe9-7981-820c-089c4a787f29=. It inherited its parent's conversation. It also committed files for this card (8b116e58b, 14684327c, 371dae767, 34032e976 and others).
+- =/root/terra_threshold=, run =01a270e8-6cf8-73d2-a69a-7d011b7c1f0d=. It inherited its parent's conversation. It also committed files for this card (dd5cf5236, 7d6415954, 0b8918cd3, 73d91189c).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

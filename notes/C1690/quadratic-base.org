@@ -265,7 +265,7 @@ No independent implementation of the full analytic sum was run.
 The obstruction at 2 is removed by the real quadratic extension.
 The global determinant issue it creates is genuine, since L is a
 nontrivial unramified extension. The two-source pairing argument
-settles the choice of coset. Sol checked that argument separately.
+settles the choice of coset. Astra (sol) checked that argument separately.
 Keep 29 outside B in the correction since the character there
 is unramified and nontrivial. The first moment at one cyclic
 marked place cannot give a shallow rank bound against the two
@@ -273,3 +273,12 @@ known classes. The question left by the balance of the two
 determinant classes is whether their mixed weighted sums differ
 enough to survive the denominator. The labelled comparisons
 and that inequality remain the precise gates of [[file:finite-moment.org][the finite test]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (0ca5796f6, dc30cbc87, ff359a145, 0d67e03be and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

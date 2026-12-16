@@ -2,8 +2,8 @@
 #+date: 2026-12-13
 
 Continue [[file:coordinate.org][the coordinate argument]] and [[file:review-passages.org][Passage 1]]. This directed audit
-concerns both coefficient primes. Sol checked degeneration and
-supports, Terra checked the eigenvalue exclusions. The following
+concerns both coefficient primes. Astra (sol1554) checked degeneration and
+supports, Astra (terra1554) checked the eigenvalue exclusions. The following
 first-page version avoids identifying the integral filtration on
 the blow-up with the tensor filtration.
 
@@ -234,3 +234,13 @@ Partial primary reads with hashes in [[file:integral.org][integral.org]],
 13676–13723, 13796–13826, 13876–13891, 14037–14075 and 14377–14640. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 1419–1466,
 1628–1729, 1940–2011, 2286–2307 and 2364–2384.
 [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]] 1158–1166 and 2531–2590, p. 28.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

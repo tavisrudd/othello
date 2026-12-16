@@ -253,7 +253,7 @@ part of the output.
   discrete cusp spectrum, admissibility and local Howe duality.
   The two definite projections are on compact quotients.
   The projection on \(G\) takes place only after cuspidality.
-  Sol and Terra checked the finite-type argument independently.
+  Two Astra runs (sol and terra) checked the finite-type argument separately.
 
 * Mystery ledger
 :PROPERTIES:
@@ -312,3 +312,16 @@ The reader did not referee the separate
 | Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
 |------+-------------------------+----------------+--------------------|
 | [[file:period-directed.md][period-directed]] | =c24860ff18422c5742ad713e8af129ac7d15c347bbb5fa3714c277061309fe98= | =0542b569aabfe7a58c4738c6721a5d510c8d6e69b2f2f4732750d956f9ff1f1b= | =be7e137e89a661e2c1eea204c930845d8dd7e405b7b3ae077a07e00f89a09bd5= |
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation.
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

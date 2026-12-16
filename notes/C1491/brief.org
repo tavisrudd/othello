@@ -118,7 +118,7 @@ Novelty and submission fit remain unassessed.
 
 Astra's [[file:astra-review.org][technical report db2ca414e]] on =18b46f184= inferred the intended
 reader, rates and mechanisms. No major defect. Calibration against the
-earlier prefix note left the recommendation unchanged. Sol accepted
+earlier prefix note left the recommendation unchanged. Astra (sol) accepted
 the three distinct minor clarifications, verified at =cf7891718=.
 
 - R1, lines 334–336. The convex hull contains a compatible true
@@ -142,11 +142,11 @@ require separate arguments.
 
 The example and [[file:guide.org][guide plan]] postdate the cold proof review.
 Astra independently checked the six-node example at =475e969f5= and
-found no major issue. Sol accepted E1, restricting common day scaling
+found no major issue. Astra (sol) accepted E1, restricting common day scaling
 to positive integers, and E2, separating a threshold flag from the
 accuracy flag. The final section of [[file:example.org][the example]] adds Astra’s
 one-sided polynomial. Expanding its square and summing the absolute
-coefficients gives 161/64 as verified by Sol. The local test passes
+coefficients gives 161/64 as verified by Astra (sol). The local test passes
 even under the globally insufficient 11-bit design.
 No assembled manuscript, calibrated literary pass or public approval.
 A new cold manuscript review is required before any first release.
@@ -301,3 +301,12 @@ assembled manuscript gates of the checklist.
   sample acquisition costs, finite-precision computation and efficient
   construction of a compatible positive output require new guarantees.
   No such extension is needed for the deterministic theorem.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It also committed files for this card (249b884b4, 18b46f184, cf7891718, 475e969f5 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

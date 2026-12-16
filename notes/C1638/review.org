@@ -62,7 +62,7 @@ under fixed parameters, compatible with the general reliability separation.
 Second pass accepted 02515a3c9, including the unbounded operational
 comparison, small k, zero lift and infinite cases. The optional suggestion
 to spell out the replacement count is implicit in the adjacent inequality.
-No open correctness finding. Sol independently checked the short-test
+No open correctness finding. Astra (sol) separately checked the short-test
 argument and strengthened the averaging step.
 
 * Checklist for this content round
@@ -114,7 +114,7 @@ argument and strengthened the averaging step.
 :ID: org:01a27923-3c1e-70fb-ab22-bd6941240c87
 :ADDED: [2026-12-15 Tue 02:58]
 :END:
-Sol checked the construction independently, including base field size
+Astra (sol) checked the construction separately, including base field size
 two. Astra directed re-read of the new proposition, README and row
 accepted the argument. Incorporated the full equation costs and the
 zero-coefficient distinction suggested there. This is a targeted check,
@@ -147,7 +147,7 @@ Same sharpness question, same reader. Generalized the plane example
 in place to every target dimension at least two. The proof deletes
 p−1 active blocks and uses independence over the extension field in the
 equality case. Retained the plane family including its longer tests.
-Sol checked the argument and Astra checked the final statement,
+Astra (sol) checked the argument and Astra checked the final statement,
 claims row and proof in directed review. Clarified that the construction
 for the last equation term costs at most that term, since local
 coefficients can cancel. Also explained spanning after a point deletion.
@@ -174,14 +174,24 @@ This is the final local paper version for this session. No push or deposit.
 :ID: org:01a27930-2f05-73eb-a0b9-e68ec7519e70
 :ADDED: [2026-12-15 Tue 03:12]
 :END:
-Sol reviewed P1–P4 including the path argument and arbitrary ranks up to
+Astra (sol) reviewed P1–P4 including the path argument and arbitrary ranks up to
 the unscaled circuit test. The final unequal-multiplier refinement is a
-direct deduction by the primary session. Terra checked the geometric
+direct deduction by the primary session. Astra (terra) checked the geometric
 arguments and the original shortening proof, then strengthened the bounds.
 The primary session checked the operator rows, punctured conic argument,
-shortening inequalities and change-of-signature cases. Sol checked the
+shortening inequalities and change-of-signature cases. Astra (sol) checked the
 prescribed-target algorithm and the purchase and design arguments.
 The final common-zero-row and degree k+1 deductions are by the primary
 session. The directed checks are not a cold review of a separate paper.
 The reading copy combines internal proof records. Before first release
 obtain the separate charter decision and a fresh journal-style cold read.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation. It also committed files for this card (22bd9bf9f, 9730b9b17, b99c674de, 68d96ef07).
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation. It also committed files for this card (2bd9ffb8c, 9d15fb733, f8de46f0c, 83fc50345 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

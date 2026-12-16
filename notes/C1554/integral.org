@@ -114,7 +114,7 @@ here proves the full reciprocity theorem.
 :ADDED: [2026-12-13 Sun 18:47]
 :END:
 
-Zero full external reads. Terra and the coordinator inspected
+Zero full external reads. Astra (terra1554) and the coordinator inspected
 the following cached primary preprints in part.
 
 - [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], SHA-256
@@ -136,3 +136,12 @@ the deformation level hypotheses, singular quotient, equality
 of ranks and potential map. A human specialist should review
 the one-sided reconstruction and the separate moving-window
 estimate. No outside review has been obtained.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

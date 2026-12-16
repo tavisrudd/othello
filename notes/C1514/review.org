@@ -26,7 +26,7 @@ the compression method. The article proves the needed reduction.
 :ADDED: [2026-12-13 Sun 16:36]
 :END:
 
-- thm:algorithm · [[file:algorithm.org][Terra's audit]] and [[file:../../papers/surviving-block-loss/selection.tex][selection proof]].
+- thm:algorithm · [[file:algorithm.org][Astra (terra_threshold)'s audit]] and [[file:../../papers/surviving-block-loss/selection.tex][selection proof]].
   Enumerate the intersection and a quotient map, checking the
   remaining sum. At fixed cut and row count, wedge against any
   successful suffix. A nonzero value must survive on a retained
@@ -214,15 +214,15 @@ argument separate. Give the general result priority over the
 binary specialization. No separate manuscript recommended.
 
 - Settled · The first uncovered rank at width five was twenty
-  or twenty-one. Terra and Sol identified the lost unit in the
-  integer bound. Minimality makes twenty impossible. Terra's
-  affine construction attains twenty-one. Sol's lift of the
+  or twenty-one. Astra (terra_threshold) and Astra (sol_schedule) identified the lost unit in the
+  integer bound. Minimality makes twenty impossible. Astra (terra_threshold)'s
+  affine construction attains twenty-one. Astra (sol_schedule)'s lift of the
   three pairs extends every starting construction, even from
   a vertical plane. Exact thresholds follow in all residues.
 - Settled · Does freely choosing the order save a dimension?
   Only at rank four in this class in the worst case. The
-  intersection graph argument from Terra and the matching
-  observation from Sol separate every-order forcing from
+  intersection graph argument from Astra (terra_threshold) and the matching
+  observation from Astra (sol_schedule) separate every-order forcing from
   one bad order. Astra independently checked the proof, all
   four residues, rank table and boundary at eed6fd963.
 - Extra check · The algorithm cannot see the optimal list before
@@ -256,7 +256,7 @@ Ergodis or its demonstrations.
 :END:
 
 - Settled · [[file:frontier.org][Boundary states and connected example]] and
-  [[file:coordinates.org][Sol's local coordinates]] at d159267be and ecb90c3d7.
+  [[file:coordinates.org][Astra (sol_schedule)'s local coordinates]] at d159267be and ecb90c3d7.
   Independent derivations of the quotient rule agreed. Retain
   the span available to the other side and quotient by the cut
   before exterior elimination. Both skip and purchase update
@@ -290,7 +290,7 @@ Ergodis or its demonstrations.
 :ADDED: [2026-12-13 Sun 16:56]
 :END:
 
-- Settled · [[file:tiles.org][Terra's multiplicative construction and lift]] at
+- Settled · [[file:tiles.org][Astra (terra_threshold)'s multiplicative construction and lift]] at
   41829f38f and [[file:stability.org][stability and exact transfer]] at d159267be.
   The lift first proves periodicity for covers. Near the rank
   bound the critical restriction must contain a complete space
@@ -336,3 +336,13 @@ comparison supports independent interest. Its general result
 would be eventual periodicity and quantitative stability, with
 binary thresholds as the complete example. Scope, split and
 new cold reviews precede any release change.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_schedule=, run =01a270e8-5fe9-7981-820c-089c4a787f29=. It inherited its parent's conversation. It also committed files for this card (7e412e987, 45fc048ce, 723933d23, ecb90c3d7).
+- =/root/terra_threshold=, run =01a270e8-6cf8-73d2-a69a-7d011b7c1f0d=. It inherited its parent's conversation. It also committed files for this card (7273e9285, 41829f38f).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

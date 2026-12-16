@@ -60,8 +60,8 @@ older type and axiom pairs persisted. The inventory has 62 declarations.
 Only the diagonal obstruction is axiom-free. The other 61 use exactly
 propext, Classical.choice and Quot.sound. No project axioms.
 
-Sol and Terra passed the four leaves at e3ef58c28 with the IsGalois
-change committed in bb8ea65d2. Terra integrated the second passage
+Two Astra runs (sol and terra) passed the four leaves at e3ef58c28 with the IsGalois
+change committed in bb8ea65d2. Astra (terra) integrated the second passage
 and controls at cd00bc8a0. Astra's fresh journal review recommended
 acceptance with one optional clarification, applied to the README
 at e4dd65b27. The transvection acts originally in dimension two.
@@ -109,3 +109,13 @@ The review credited to Fable came from OpenAI =gpt-6.3-astra=.
 =/root/fable_exact= was the Codex task path. This is one Astra review.
 Run =01a27cf4-5b77-7832-a316-74b0a7eed476=.
 See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (cd00bc8a0).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

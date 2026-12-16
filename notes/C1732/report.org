@@ -114,10 +114,10 @@ The first attack classified tight normalized missing graphs
 for D=2N−20. The [[file:matching.org][matching]], [[file:path.org][path]] and [[file:cycles.org][cycle]] arguments
 give structural restrictions in this exact regime, including
 a separate proof at n=21. They are unnecessary for the direct
-argument. Sol and Terra developed and checked the witness
-and normalization arguments, then independently checked the
-short proof. Sol supplied the direct lexicographic construction
-and Terra supplied the five-order obstruction.
+argument. Two Astra runs (sol and terra1732) developed and checked the witness
+and normalization arguments, then separately checked the
+short proof. Astra (sol) supplied the direct lexicographic construction
+and Astra (terra1732) supplied the five-order obstruction.
 
 Fresh Astra internal referee dispositions on the longer route
 were accept with minor revisions. The matching reader checked
@@ -154,3 +154,16 @@ are now explicit.
 - Open. Before a manuscript decision audit the exact equality
   and the maximizing-clique method independently of earlier
   asymptotic searches. No incidental cross-lane leads.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+It credits both names with part of the work.
+
+- =/root/sol1732=, run =01a27d60-1c57-7810-8931-51d401314c52=. It inherited its parent's conversation.
+- =/root/sol5=, run =01a27d72-1f42-7ae0-ba15-414dd4cc74aa=. It inherited its parent's conversation.
+- =/root/terra1732=, run =01a27d60-2d10-7730-9300-39e5a690c881=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -34,7 +34,7 @@ about the first adaptive advantage. The result is self-contained.
 :END:
 - Partial. Cappelle, Foulds and Longo, [[https://doi.org/10.3390/a15010010][Searching Monotone Arrays: A Survey]],
   published PDF §4.1 up to Algorithm 8 and §4 diagonal partition around
-  Fig. 4b, published HTML §8 opening additionally checked by Sol.
+  Fig. 4b, published HTML §8 opening additionally checked by Astra (sol).
   Cache 10.3390/a15010010, SHA-256
   c3053396054eacbe5d79805ab3babb4c5f65ad176ffc52c5d6d8d4de5b7856b8.
   The corner comparison discards a row or column and the diagonal pivot
@@ -199,3 +199,12 @@ snippets. Survey HTML searches for Saddleback Search, diagonal, all occurrences.
 : 17 "monotone Boolean functions" "two middle" membership queries optimal chain borderline vectors minimal true maximal false adaptive
 : 12 "monotone Boolean function" "two chains" query complexity partial orders "product" optimal reconstruction generalized membership queries
 : 11 "number of resets" "adaptive" "state identification" characterizing sets minimal adaptive reset query strategy minimum number reset distinguishing sequence FSM
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

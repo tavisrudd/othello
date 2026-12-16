@@ -73,7 +73,7 @@
 - [X] The reader revision in the brief supersedes the earlier
   deferral of the guide. Astra checked the first-reading route.
   Distinguish the uncompleted derivative and point to the actual
-  rational separation corollary. Sol and Terra compared alternate
+  rational separation corollary. Two Astra runs (sol and terra1690) compared alternate
   proofs. A fresh Astra reader checked the lattice argument and
   reduced it to adjacent-edge pairings. See the [[file:fable-short.org][second cold report]]
   and disposition. No change in theorem scope.
@@ -118,3 +118,13 @@
   PDFs returned HTTP 200 as application/pdf and matched the two hashes
   above. Zenodo lists v0.9.0 as record 25263800 under concept 24802771
   with the revised abstract.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (0ca5796f6, dc30cbc87, ff359a145, 0d67e03be and others).
+- =/root/terra1690=, run =01a27c30-0674-7d03-93c9-0ea0125ea04a=. It inherited its parent's conversation. It also committed files for this card (e4a55b951, 5c8311bfe, 5df421896, 85f87279a and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

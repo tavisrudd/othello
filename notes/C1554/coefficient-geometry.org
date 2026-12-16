@@ -179,7 +179,7 @@ LTXZZ Definitions 2.2.4–5 and Lemma 2.2.7 apply over
 \(\mathbf Z_{29}\) with \(5\le(29-2)/2\) and trivial
 different. Naturality gives zero after every \(u\), hence
 zero in \(A_m\). This avoids a different ideal even if the
-splitting coefficient ring is highly ramified. Terra checked
+splitting coefficient ring is highly ramified. Astra (terra) checked
 the comparison hypotheses and supplied these simplifications.
 
 * Sources and boundary
@@ -215,3 +215,12 @@ same product works at 29 and at the unrelated completely
 split test primes. The change of coefficient field introduces
 no loss at the final pairing. There is no remaining local
 precision mystery in this reduction.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

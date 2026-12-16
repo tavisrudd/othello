@@ -16,7 +16,7 @@ Frozen a25db7317. Separate fresh Astra mathematical and literary journal reports
 :ID: org:01a27793-5b0b-74fd-8b14-5903637ff46f
 :ADDED: [2026-12-14 Mon 19:41]
 :END:
-Sol (primary) and Terra (adjacent) independently compared revised X (PDF SHA256 f1254b643ee2b3a2b0c8f1527e5198f5e4e9ca87667a502bb3b0fd6f74e51974) and Y (34cc9572f) without version labels. Sol chose Y for economy and earlier access to the four-strand solution. Terra chose X because the graph criterion and polynomial length words establish the decision and counting transition for actual inputs. Both missed Y's proof idea. I retained one paper because the same entry test gives both graph results. Added an explicit independent route to §8, a §5 to §7 shortcut, restored the endpoints of meridian words and the normalized increment in the abstract and included counting hardness. No change to hypotheses or proofs after those comparisons.
+Astra (sol89, primary) and Astra (terra89, adjacent) independently compared revised X (PDF SHA256 f1254b643ee2b3a2b0c8f1527e5198f5e4e9ca87667a502bb3b0fd6f74e51974) and Y (34cc9572f) without version labels. Astra (sol89) chose Y for economy and earlier access to the four-strand solution. Astra (terra89) chose X because the graph criterion and polynomial length words establish the decision and counting transition for actual inputs. Both missed Y's proof idea. I retained one paper because the same entry test gives both graph results. Added an explicit independent route to §8, a §5 to §7 shortcut, restored the endpoints of meridian words and the normalized increment in the abstract and included counting hardness. No change to hypotheses or proofs after those comparisons.
 
 Final 0890b545be5c2e3a958359f7a08002b2b18325e8. Same TeX lexical estimate (body and abstract, strip commands and math, exclude references and disclosure) 5256 → 7996 → 8039. Of the 2783 additional words, 2574 belong to the three new sections. Remaining growth covers the two new questions, graph preview and precision repairs. No redundant paper. The final edition adds under one percent to the reviewed version.
 
@@ -49,3 +49,13 @@ ej and tt. What information escapes the least level? Five characters already sep
 Pinned make update and make check passed. Inspected 21-page renders and revised reader routes. Checked license, unchanged protected blocks against baseline and normalized disclosure text against the standard, metadata, inputs, citations, labels, local links and summary count and abstract link. Exporter plan and audit gave 18 files and zero findings. Standalone path absent. Summary patch applies over its own history. Final PDF SHA256 36a5b8bcdda5e0293432654c147dd33ca5bbd9a2add07c04958152af9e26fd2d.
 
 Local v0.1.0 = 6a0892b6211e92c6c7403414d52cfdc23431cbcc. Exporter refused an existing destination when a local shell variable shadowed the intended output. Scoped that variable and materialized into the absent standalone path. Verified before and after the standalone check, all 18 authority files byte-identical, clean tree. Summary forward commit 63934ca, retaining its pre-existing atlas differences. No publication action. Discovery review found only task-owned results.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol89=, run =01a27791-500f-7db2-9d35-39e83a742f24=. It started without the parent's conversation.
+- =/root/terra89=, run =01a27791-68b9-71f1-906e-3489995a2d84=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

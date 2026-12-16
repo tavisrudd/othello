@@ -5,8 +5,8 @@ The [[file:split-orientation.org][14 December calculation on functions]] superse
 the orientation and sign verdict below. See also
 [[file:packet-forcing.org][the period-specific improvement to the packet counts]].
 
-Directed audit for [[file:packet-check.org][the reduced packet argument]]. Terra checked
-the local conventions and Sol the inner-form scope. Both
+Directed audit for [[file:packet-check.org][the reduced packet argument]]. Astra (terra1554) checked
+the local conventions and Astra (sol1554) the inner-form scope. Both
 fibres use the same calculation with ℓ equal to 29 or 89.
 
 * Read the center before choosing double cosets
@@ -170,3 +170,13 @@ Atobe v1 4057–4074 and 4870–4938.
 7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23.
 [[https://arxiv.org/abs/2611.26750v1][Halleck-Dubé v1]] 1–18 and 990–1030, SHA-256
 c02813f2fa918d3256c7032d4e903f56e5612eaf16266b742e95334bff4b4aed.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

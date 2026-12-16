@@ -32,7 +32,7 @@ statement about every transitive dependency of those results.
 :ADDED: [2026-12-15 Tue 07:26]
 :END:
 
-Adopt [[file:descent-transfer.org][Sol's finite-place argument]]. In
+Adopt [[file:descent-transfer.org][Astra (sol)'s finite-place argument]]. In
 [[https://webusers.imj-prg.fr/~michael.harris/CBCM.pdf][Labesse 5.1, proof on pp. 41–42]], keep the chosen principal
 twisted functions at the bad places, using 4.1, 4.9 and
 4.12. Take an involution-stable compact open with nonzero
@@ -86,7 +86,7 @@ argument of 5.4–5.
 :ADDED: [2026-12-15 Tue 07:26]
 :END:
 
-Adopt [[file:descent-real.org][Terra's real and level check]]. For the hyperbolic
+Adopt [[file:descent-real.org][Astra (terra)'s real and level check]]. For the hyperbolic
 PEL product the auxiliary imaginary quadratic line has
 field \(D\) and the product has reflex field \(D\).
 The two balanced signatures contribute no further reflex
@@ -168,3 +168,13 @@ SHA-256 before Org stamping
 - Cold report =84e381ab437853ccabdc94fdfa4601355977dad1e7b88d588d4924cbdaefb0c9=
 - Finite check =8bbcc6d363c30af737d22e44cc9588ca650d56e615c1f328e1f3e45f0c1249ed=
 - Real check =792cf4208bed04e175c90a49262662100b221ccec285102d1e783b496c42cf33=
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

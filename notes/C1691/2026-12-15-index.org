@@ -44,13 +44,13 @@ is a natural further improvement. No incidental discovery.
 
 * Review and replay
 
-At e3ecb3f29 Sol and Terra independently compared all entries with
+At e3ecb3f29 two Astra runs (sol and terra) separately compared all entries with
 sections/04, the checked-in unit certificate and weighting convention.
 The four places over 65731 use the lines P₁+iP₂ for 0 ≤ i ≤ 3.
 Both tables represent negatives since the unnormalized sum gives
 6 times the projection. For natural reduction lift the negatives
 of both the units and their translates. The companion guide records
-the conventions. Terra verified c0ad4af8f against cor:delta-zero
+the conventions. Astra (terra) verified c0ad4af8f against cor:delta-zero
 and thm:selmer-basis. Both remain fragments. No correctness issue.
 
 Use the command in [[file:../C1686/2026-12-15-assembly.org][the assembly report]] with the new leaf
@@ -62,3 +62,13 @@ for all 83 declarations. Three used no axioms, 30 used propext and
 Quot.sound, 50 also used Classical.choice. No project axioms. An
 isolated make check passed all eight groups and preserved the PDF
 and manifest. The next search leaves are excluded from this baseline.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

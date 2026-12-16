@@ -94,7 +94,7 @@ handled separately. No changes to predecessor cards.
 3. [[file:coefficient.org][Coefficient]]. Minor clarifications applied to definitions,
    notation and dependence on the additive tolerance. No
    gap in twin probabilities, charging or the quadratic
-   imbalance estimate. Sol independently checked the count
+   imbalance estimate. Astra (sol1707) separately checked the count
    and the extension from parity to a general cover.
 4. [[file:extension.org][One spare label]]. Accept with minor clarifications, applied.
    The fixed-label budget includes the variable member.
@@ -103,7 +103,7 @@ handled separately. No changes to predecessor cards.
 5. [[file:matching.org][Arbitrary deficit]]. Accept with minor clarifications, applied.
    The reader checked every slack change, preservation of
    reservations, strict dominance excluding mates and the
-   deletion argument. Sol checked the witness reductions
+   deletion argument. Astra (sol1707) checked the witness reductions
    during development. No transposition result is needed.
 
 * Mystery ledger • ej + tt
@@ -135,3 +135,12 @@ handled separately. No changes to predecessor cards.
 - Open. The cover hypothesis and attaining constructions beyond
   six require separate work. The priority gaps are in the audit.
   No incidental findings outside this card's intended questions.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

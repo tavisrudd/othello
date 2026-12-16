@@ -76,7 +76,7 @@ residual independence assumption after the Smith decomposition.
 - [X] Guarded leaves, aggregate and clean replay. PaperFacing and
   Verification.AxiomAudit, exact types, claim hashes and negative
   controls per notes/formal-annotation-conventions.md.
-- [X] Sol and Terra review frozen evidence. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review frozen evidence. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681.
   Record replay, dispositions, ej + tt, mystery ledger. c check and commit.
 

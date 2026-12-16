@@ -51,7 +51,7 @@ condition on \(p+1\) is satisfied.
 :ADDED: [2026-12-14 Mon 09:21]
 :END:
 
-Sol independently checked the rank-two case and supplied the
+Astra (sol_boundary) separately checked the rank-two case and supplied the
 following geometric test. I checked the dual equation and
 intersection dimensions. These are internal checks.
 
@@ -111,3 +111,12 @@ tensor frame excludes for the actual circle model. Checking
 the final journal text remains the gate for outreach. The
 [[https://dspace.mit.edu/entities/publication/1ae47e0c-5d5f-4538-9432-5637db7d0578][MIT repository record]] labels its copy as the author's final
 manuscript. It cannot settle the publisher's wording.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

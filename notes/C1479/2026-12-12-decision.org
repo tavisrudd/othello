@@ -33,7 +33,17 @@ It needs its own demo scope.
   explicit home, with proof, demonstration and disclosure decisions.
   Do not silently discard them or imply the three papers exhaust the work.
 
-Sol tested the merger and Terra compared the structural and algorithmic
+Astra (sol) tested the merger and Astra (terra) compared the structural and algorithmic
 leads. These were editorial comparisons. Each assembled paper still needs
 a fresh referee. Calibration entries use earlier audits provisionally.
 No scope approval follows from the planning exercise.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation.
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -278,7 +278,7 @@ from the desired nonvanishing.
   apparent missing degree in (5.20) comes from using the global
   rank parameter on a smaller intersection. The two insertions
   are distinct even for \(d=1\), where they give \(q+1,-q\).
-- Independent check. Terra checked the flag integral and Sol
+- Separate check. Astra (terra) checked the flag integral and Astra (sol)
   checked the lattice argument and spherical expansion by hand.
   In increasing powers of \(q\), both calculations of \(T_3/u^2\)
   give \((0,-1,2,-4,6,-7,8,-8,6,-3)\).
@@ -295,3 +295,13 @@ from the desired nonvanishing.
   the indicated geometric structure theorems and the basic Satake
   transform. It neither checks every lemma behind them nor uses
   an author response as evidence.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

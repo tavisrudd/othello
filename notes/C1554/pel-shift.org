@@ -243,7 +243,17 @@ Partial reads of the following versions, with PDF SHA-256.
 The degree of the torus set and the possible 29-part of a
 level index impose no division. The two-factor wild test
 uses a single inertia element with the two local prescriptions
-transported together. Sol checked the product datum and Terra
+transported together. Astra (sol) checked the product datum and Astra (terra)
 checked the type A hypotheses. The remaining reliance on a
 generic vanishing theorem is explicit. Neither reduction proves
 the global packet count or the central vanishing.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

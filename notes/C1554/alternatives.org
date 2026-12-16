@@ -98,11 +98,20 @@ these particular local types without a supercuspidal place.
 This bounded comparison gives no answer to that question.
 Prioritize the existing [[file:odd-minimum.org][one-prime route]] in the meantime.
 
-Partial cached sources. Terra checked Corato-Zanarella v1
+Partial cached sources. Astra (terra1554) checked Corato-Zanarella v1
 SHA-256 3311b2290eb5b040cc9fcfd0168861722e50b493ae8b387addd3565743eec962,
 extracts 120–175, 4215–16, 6153–93, 6276–6335, 6450–70.
 Additional direct checks 98–175, 4211–19, 6153–97, 6205–6262
 and 6276–6335. LTXZZ rank-zero v3 168–194, 217–239, hash
-in [[file:integral.org][integral.org]]. Terra checked arXiv:2005.04786v2 opening
+in [[file:integral.org][integral.org]]. Astra (terra1554) checked arXiv:2005.04786v2 opening
 1–15, SHA-256 8378bb3f0532e11ace72dd4b5be7ae641a3218dfcf85017a40321651f1b1244e.
 Narrow comparison only, no absence or priority claim.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

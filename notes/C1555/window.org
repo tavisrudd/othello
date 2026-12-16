@@ -217,7 +217,7 @@ coboundary is zero on translations.
 :ADDED: [2026-12-13 Sun 18:17]
 :END:
 
-Terra's independent check uses [[https://arxiv.org/abs/math/0206203v2][SGA 1]], partial,
+Astra (terra1554)'s separate check uses [[https://arxiv.org/abs/math/0206203v2][SGA 1]], partial,
 arXiv:math/0206203 v2, SHA-256
 8e64218d356456c534eebf996940f0f957e43b54f1a080241debe12cbaf60d3c.
 Exposé XIII 2.9–2.10, lines 14182–14277, also 2.3(b), 5.2,
@@ -250,3 +250,12 @@ were outside that check. The estimate is asymptotic, ineffective
 as stated, and applies to the height box before removing repeats
 in j. Nonconstant j of bounded degree still gives infinitely many
 distinct j. No result here settles the published single-fibre audit.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (385957c7a, 0f90dfa55).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -32,13 +32,13 @@ explicit finite search. No computation of a specific lattice is claimed.
 
 * Mystery ledger
 
-Sol and Terra at 2d34f0824 both caught that R=707 is covered but
+Two Astra runs (sol and terra) at 2d34f0824 both caught that R=707 is covered but
 the manuscript does not restrict R to rational values. The ej + tt
 question was whether an irrational cutoff forces inexact comparisons.
 Settled. Use the attained rational Q(y) for both estimates with the
 integer box from the actual R. Then increase the level using positivity.
 =Sym5FanoSelmer.RealLevel.spent_iff= proves the exact equivalence with
-a floored integer budget at every node, including ties. Sol approved
+a floored integer budget at every node, including ties. Astra (sol) approved
 the recheck at 16c5a3c61. The search accepts a superset. This gives no
 count of exact short vectors, machine overflow bound or guarantee for
 the compiled certificate procedure. [[file:../C1694/index.org][C1694]] owns sign and input
@@ -60,3 +60,13 @@ matched in both modes. In the isolated paper at 16c5a3c61 with the
 SHA-256 ad9b3c42c01ee2519020dcad6fe1a5c6a0696634a036bc45eaec6a8dd1cddfd2.
 The simultaneous C1690 revision changes the printed mathematics. Its
 own PDF digest is handled separately by C1687.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

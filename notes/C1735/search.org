@@ -11,7 +11,7 @@ and access outcomes in [[file:audit.org][the ledger]].
 :ADDED: [2026-12-16 Wed 07:47]
 :END:
 
-Sol, prefixes of 110–130 characters.
+Astra (solmax), prefixes of 110–130 characters.
 : 18/18 Patrice Ossona de Mendez publications web page personal download papers
 : 11/11 "Homomorphism and Dimension" "Rosenstiehl" ps.gz OR postscript OR "universal dimension" pdf
 : 0/0 "bicolourable" "Rosenstiehl" universal dimension graph incidence orders "realizer"
@@ -32,7 +32,7 @@ Sol, prefixes of 110–130 characters.
 :ADDED: [2026-12-16 Wed 07:47]
 :END:
 
-Terra, first ten searches all headings (first six up to 84
+Astra (terra_max), first ten searches all headings (first six up to 84
 characters, then 58), last five first four up to 150 characters.
 : 5/5 "dimension universelle" graphes "Rosenstiehl" dimension graphe biparti homomorphisme
 : 1/1 "dimension universelle" "Ossona" graphe homomorphismes dimension thèse coloration
@@ -49,3 +49,13 @@ characters, then 58), last five first four up to 150 characters.
 : 2/2 "Boundedness for proper conflict-free and odd colorings" "Rosenstiehl" dimension universal homomorphisms
 : 1/1 "Homomorphisms" "bicolourable" "Rosenstiehl" graph "dimension" -site:cambridge.org
 : 4/19 "Boundedness for proper conflict-free and odd colorings" arXiv
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/solmax=, run =01a27d75-4396-7f51-95b7-91f88068a54a=. It inherited its parent's conversation.
+- =/root/terra_max=, run =01a27d75-5da0-75e3-88b9-93228956b4d9=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

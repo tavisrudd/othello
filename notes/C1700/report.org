@@ -504,9 +504,9 @@ its verifier can omit supplied bounds. No measurements here.
 :ID: org:01a27c87-7f18-70f8-bc5a-e01d8378f2bd
 :ADDED: [2026-12-15 Tue 18:46]
 :END:
-Sol independently checked the fixed face counts, small K adaptive
+Astra (sol) separately checked the fixed face counts, small K adaptive
 construction, sparse score lower bound, choice-order decoder and
-minimum-load obstruction. Terra checked the interval against the
+minimum-load obstruction. Astra (terra) checked the interval against the
 existing query path, challenged the tied-score claim, supplied the
 offline certificate refinement and checked the dense-band and
 rectangle arguments. A separate mathematical reader checked the
@@ -540,3 +540,16 @@ initial range. The following questions remain.
 - Actual Ergodis savings require the matched batch experiment in
   C1710 once its prerequisites are met. No release, public proposal
   or new solver follows from the proofs alone.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation.
+- =/root/sol_witness=, run =01a27c7c-c852-79a0-b060-607ac77ff7f5=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation.
+- =/root/terra_intervals=, run =01a27c7c-e3e5-7b62-867b-3d9007b5f169=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

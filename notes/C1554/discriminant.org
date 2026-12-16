@@ -204,7 +204,7 @@ does not establish the other hypotheses for a second fibre.
 
 - The apparent loss of multiplicities is settled under the
   stated inputs. A virtual discriminant detects regular
-  elements in every open subgroup. Sol checked the earlier
+  elements in every open subgroup. Astra (sol) checked the earlier
   interpolation proof and suggested the shorter coset proof
   above. One trace pairing suffices.
 - The possible component character is excluded by a short
@@ -218,3 +218,14 @@ does not establish the other hypotheses for a second fibre.
   Keep the older general lemma if only a subgroup inclusion
   is known. Unverified external inputs in [[file:hypotheses.org][the scope audit]]
   remain independent of this deduction.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

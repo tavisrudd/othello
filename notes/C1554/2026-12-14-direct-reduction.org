@@ -515,8 +515,8 @@ class. The following are the outcomes of that pass.
    [[file:hyperbolic-descent.org][hyperbolic descent argument]] tries Labesse 5.1 and
    ordinary cohomology vanishing in degrees below 18.
    This addresses the failure of automatic archimedean
-   isolation for trivial coefficients. Terra checked the
-   degree argument and Sol the auxiliary transfer,
+   isolation for trivial coefficients. Astra (terra) checked the
+   degree argument and Astra (sol) the auxiliary transfer,
    including the correction to Frobenius semisimplification.
    The exact gate is independent review of the separated
    trace identity at the ramified places and its compatibility
@@ -532,3 +532,13 @@ level. Replacing the residual classification assumptions
 or integrating any private change into a manuscript is
 separate work. The reductions above were sought directly
 for this audit. There was no unrelated discovery to append.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

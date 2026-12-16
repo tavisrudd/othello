@@ -103,9 +103,19 @@ change the answer. No claim for a prescribed finite price alphabet.
 :ID: org:01a27bf2-ea3c-7743-9751-6525692f44f0
 :ADDED: [2026-12-15 Tue 16:04]
 :END:
-Sol identified the two-list construction. Terra checked both sides of
+Astra (sol) identified the two-list construction. Astra (terra) checked both sides of
 the unit threshold, the unit vertical price including ties, the smallest
 box and the adaptive lower bounds. The swapped-axis denominator above
 incorporates the requested clarification. No experiment or claim about
 running time independent of precision. The example in arguments.org
 illustrates why the single-option proof does not extend to menus.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

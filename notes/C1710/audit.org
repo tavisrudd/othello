@@ -186,11 +186,11 @@ reported remain open. No public priority language authorized.
   test gives the exact instance formula in two dimensions for one
   fixed objective. Countably many discontinuous objectives leave
   generic fronts unchanged. The reservoir proof settles the exact
-  extra call when n is hidden. Sol supplied the reservoir refinement,
-  Terra the two-dimensional isolation proof.
+  extra call when n is hidden. Astra (sol1707) supplied the reservoir refinement,
+  Astra (terra1707) the two-dimensional isolation proof.
 - Settled. Equality filters and overflows survive the lower examples.
-  Terra checked the paired construction and supplied the median split
-  and SQ perturbation argument. Sol independently challenged the
+  Astra (terra1707) checked the paired construction and supplied the median split
+  and SQ perturbation argument. Astra (sol1707) separately challenged the
   complete skyline proof and simplified the variable-k argument.
 - Open. The joint SQ dependence on varying k and n still needs a
   sharper estimate. The results here fix k for SQ at prescribed n.
@@ -198,3 +198,13 @@ reported remain open. No public priority language authorized.
   for the stated orders. The technical report comparison warrants
   a fresh independent check, including the journal typography and
   later literature, before any public discussion of an error.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

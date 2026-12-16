@@ -55,13 +55,13 @@ submodule. See C1716 for the additive-subgroup reading.
 
 Guarded leaf runs beginning 20261216- were 045453-7d6a7f47,
 045547-6f19d469, 045625-6d3b6dae and 050001-d284ec5c. The final
-aggregate and trace passed in 050054-abbe2b16. Sol and Terra accepted
+aggregate and trace passed in 050054-abbe2b16. Two Astra runs (sol and terra) accepted
 the frozen sources at 98c74daeb. At b37ad8ae3 the original 88 exact
 type and axiom pairs remain unchanged. Of the 108 declarations, the
 diagonal control has no axioms. The other 107 use precisely propext,
 Classical.choice and Quot.sound. No project axioms were needed.
 
-Terra integrated the comparison at a5c330352. Both thm:cofinite
+Astra (terra) integrated the comparison at a5c330352. Both thm:cofinite
 rows are unchanged. The division passage remains 1224–1256. Only
 its terminal digest changed among the four digests. The manuscript
 SHA-256 is
@@ -111,3 +111,13 @@ The review credited to Fable came from OpenAI =gpt-6.3-astra=.
 =/root/fable_overlattice= was the Codex task path. This is one Astra review.
 Run =01a27d3f-b79e-7f60-a3f0-b97dd515072f=.
 See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (a5c330352).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

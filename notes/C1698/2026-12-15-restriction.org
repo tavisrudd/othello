@@ -54,12 +54,12 @@ fragments. No classical import or project axiom was required.
 
 * Review and verification
 
-The routing entry for C907 is unrelated to this proof. Sol checked
-the API and both kernels, then Sol and Terra checked a2849513f and
+The routing entry for C907 is unrelated to this proof. Astra (sol) checked
+the API and both kernels, then two Astra runs (sol and terra) checked a2849513f and
 the new bundled restriction at 787dd07de. The first version only
 used additivity internally. The revision exposes the homomorphism
 and its range. Both reviewers accepted the scalar sign, class
-argument and prime-field step. Terra compared the source and types
+argument and prime-field step. Astra (terra) compared the source and types
 and recorded the two digests and their dependencies at dde0c4b36.
 
 Fresh Astra gave a cold journal report at c07325958. Recommendation
@@ -127,3 +127,13 @@ from the nine Lean declarations.
   [[file:../C1701/index.org][C1701]] owns separation of the joint image. The integral lift and
   geometry remain beyond that step. No unresolved mystery within the
   selected implications and no incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (dde0c4b36).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

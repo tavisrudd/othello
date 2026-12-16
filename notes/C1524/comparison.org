@@ -21,7 +21,7 @@ and (1−x_i)/(1−b_i), respectively.
    The new weights are proportional to b_i/e_{m−1}(w excluding i),
    hence w_i b_i/x_i. This is (1,0). It solves one draw immediately.
    The 1994 attribution to Chen, Dempster and Liu is secondary here.
-   Sol also checked the discussion following (17) p. 885 and p. 891.
+   Astra (sol) also checked the discussion following (17) p. 885 and p. 891.
    Regression convergence examples do not establish a global rate
    for (11). Publisher PDF. No DOI or arXiv key identified for 1997.
 2. [[https://doi.org/10.1016/j.mex.2025.103780][Philippe Aubry, On the implementation of maximum entropy sampling with unequal probabilities and without replacement]], MethodsX 16
@@ -36,7 +36,7 @@ and (1−x_i)/(1−b_i), respectively.
    initialization and neither test is a reproduction of the empirical
    grid (sample sizes 2–20 and populations 100–1000). Algorithm 16
    line 20 is additive, a different algorithm preferred in the paper.
-   Terra checked the PDF and the parent rechecked (40), (42) and
+   Astra (terra) checked the PDF and the parent rechecked (40), (42) and
    Algorithm 15 from the cache. Do not report a software failure.
 3. [[https://doi.org/10.1111/j.1467-9469.2006.00497.x][Bondesson, Traat and Lundqvist (2006)]], metadata on Wiley.
    Aubry attributes the iterative rule to p. 706. Secondary only
@@ -60,12 +60,12 @@ selecting direct weight updates for prescribed inclusion rates.
 - 18 entries
   - ="Pareto Sampling Versus Sampford and Conditional Poisson Sampling" 706 iterative odds weights algorithm inclusion probabilities rescaling=
 
-Terra's parallel search also used
+Astra (terra)'s parallel search also used
 - ="On the implementation of maximum entropy sampling with unequal probabilities and without replacement" iterative algorithm sampling R=
 - ="103780" "entropy" site:pmc.ncbi.nlm.nih.gov MethodsX implementation sampling=
 - ="Pareto Sampling versus Sampford and Conditional Poisson Sampling" 706 pdf conditional odds=.
 
-Sol checked the nominated 1997 publisher article directly. The prior
+Astra (sol) checked the nominated 1997 publisher article directly. The prior
 [[file:2026-12-13-fit.org][code comparison]] records the additive method and initial fitting searches.
 This pass does not trace citations exhaustively. Keep the iteration's
 ancestry explicit. Before a priority claim, check the 1994 and 2006
@@ -73,3 +73,13 @@ originals, damped scaling over marginals and complements, and the
 independent box projection literature. Compare the better method
 for the particular input, including additive updates and a direct
 one-draw solution. The half-step guarantee does not settle timings.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It also committed files for this card (d5b383562).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It also committed files for this card (8f84546cd, 3a283d3ed, 08917b39e, d28384fbd).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

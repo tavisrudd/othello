@@ -157,9 +157,19 @@ inside \(I_{k-1}\), with no claim about removing that hypothesis.
 :ID: org:01a27640-ae87-710b-a2e3-6f0d38245a19
 :ADDED: [2026-12-14 Mon 13:31]
 :END:
-Sol independently verified both constructions in [[file:selection.org][the selection proof]],
+Astra (sol_braid_sources) separately verified both constructions in [[file:selection.org][the selection proof]],
 including the minimum-cover bound for the counting reduction. Astra
 checked that proof and the simultaneous quotient and pointed out the
-extension to k=3,4. Terra checked the family count independently.
+extension to k=3,4. Astra (terra_index) checked the family count separately.
 See [[file:families.org][the unrestricted index for mixed requests]] and [[file:braid-sources.org][the source comparison]].
 These are internal checks.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol_braid_sources=, run =01a2762e-dd91-7603-8255-03f263512558=. It started without the parent's conversation. It also committed files for this card (2e6b48ee0).
+- =/root/terra_index=, run =01a27643-1b3f-7020-907d-522823e52015=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

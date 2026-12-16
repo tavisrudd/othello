@@ -425,7 +425,7 @@ the required split translates with the original cost.
   binary curve and the negative normal degree. This is
   distinct from the \(p^2\) additive index at a marked
   neighbouring bullet.
-- Sol checked the divisor and Borel calculations. Terra
+- Astra (sol) checked the divisor and Borel calculations. Astra (terra)
   checked the marked lattice interpretation, the shared
   surfaces and all three formulas in (7). This alternative
   retains the clean intersection inputs, the fixed period
@@ -449,3 +449,13 @@ by \(p\) multiplies by a local unit. Use (5.14) directly in
 is principal, so there is no one-dimensional radical to add.
 The needed inequality is \(j\le\operatorname{rank}H_2=2\).
 In particular \(j=2\) remains possible.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

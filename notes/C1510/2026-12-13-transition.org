@@ -180,10 +180,20 @@ The saving is additive at fixed error. No runtime comparison.
 :END:
 
 The common floor costs probability mass even when it has negligible
-average overlap. Sol checked the finite row formula and floor qualification.
-Terra located the precedents in Appendices B.4 and C.1. At the optimum its limiting mass
+average overlap. Astra (sol) checked the finite row formula and floor qualification.
+Astra (terra) located the precedents in Appendices B.4 and C.1. At the optimum its limiting mass
 is the requested error itself. Boundary protection costs vanishing
 mass on the full closed simplex. The formula does not determine
 finite sample slack, growing-alphabet behavior or efficient
 sampling costs. The separate vanishing-overlap proof is needed
 when L tends to zero. No new external sources.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a26df0-7128-7541-ba1c-07f73a9b6326=. It inherited its parent's conversation. It also committed files for this card (7b2188c45, 1e7c8c3b1, 148d4319d, c641456fd and others).
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It also committed files for this card (304947802, 0a78880b8).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

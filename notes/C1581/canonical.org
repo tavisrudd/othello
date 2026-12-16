@@ -18,10 +18,10 @@ Input consists of independent X and Z checks on n labelled sites over
 \(D\perp E\). Treat labels as columns when applying a local symplectic
 matrix. Work modulo Pauli corrections until the last step. The only
 quantum input to canonization is the [[file:../C1577/css-bridge.org][CSS conversion argument]],
-independently rechecked by Terra. That argument replaces a product
+independently rechecked by Astra (terra1581). That argument replaces a product
 unitary between CSS projectors by a product of Fourier transforms,
 scalings and Paulis. It need not retain the original logical action.
-Sol checked the normalization separately. All checks here are proofs.
+Astra (sol1581) checked the normalization separately. All checks here are proofs.
 The earlier script tests pairwise recognition and examples only.
 
 * A canonical code and a transporter
@@ -366,10 +366,20 @@ refutes an extension of LU-to-LC.
   code need not have a unique transporter.
 - Odd characteristic changes both the number of shear layers and
   the generated subgroup. The determinant parameter ad and the
-  torus quotient account for the two effects separately. Sol checked
+  torus quotient account for the two effects separately. Astra (sol1581) checked
   the two branches, the quotient and the sharp lengths independently.
 - Permutations with bounded common components are settled above.
   Unbounded components and extension-field arbitrary LU remain open
   here. Neither is needed for the fixed-label prime-field result.
   The degenerate singleton and nonzero support examples close the
   overstatement in the original review. No unrelated lead arose.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1581=, run =01a2773a-a3c7-79c3-bc51-d108ec284041=. It started without the parent's conversation.
+- =/root/terra1581=, run =01a2773a-b4cb-72e0-9444-7bb2717eb909=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

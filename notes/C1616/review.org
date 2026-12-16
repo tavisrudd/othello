@@ -47,7 +47,7 @@ No optimality claim for the soundness dependence.
 :ID: org:01a27777-6b92-77d0-a269-697054594933
 :ADDED: [2026-12-14 Mon 19:10]
 :END:
-Sol (complexity, Y then X) and Terra (adjacent, X then Y) independently
+Astra (sol16, complexity, Y then X) and Astra (terra16, adjacent, X then Y) independently
 selected X, the repaired PDF. Both identified Y's error and checked
 both parities in X. Same five pages, pdftotext -layout word counts
 2101 to 2227 including formula tokens. Extra length pays for the join.
@@ -83,3 +83,13 @@ standalone make check. SSH origin configured locally. Summary 6b25a6a,
 70 preprints, 66 repositories, nine areas. Abstracts and guides match.
 The existing atlas download and alt text differences in the summary
 mirror are outside the release delta. No push or DOI.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol16=, run =01a27776-7e98-73d1-82d0-9e63d0341e5f=. It started without the parent's conversation.
+- =/root/terra16=, run =01a27776-9657-7fd3-aa56-cc3577cb3bc8=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

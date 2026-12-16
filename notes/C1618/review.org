@@ -42,7 +42,7 @@ source register distinguishes primary passages from deductions.
    9/9/9/9/8/9/8/9. Keep title with exact Z scope in the first sentence.
    Leave both asymptotic regimes together. Add the reason for the
    quadratic and exhibit reflection at d=2, even N at least four.
-   Sol (approximation, Y first) and Terra (QEC, X first) independently
+   Astra (sol18compare, approximation, Y first) and Astra (terra18compare, QEC, X first) independently
    preferred X=29d9662dd over Y=80e0997d7. Both asked to restore the
    kappa-two calculation. Restored and checked with the second referee.
 
@@ -91,3 +91,13 @@ the transversal-survival refresh, preserving the two existing atlas
 differences at README lines 170 and 172. No public action.
 
 Zenodo record and versions API confirmed concept 10.5281/zenodo.25219786, sole first record 10.5281/zenodo.25219787 dated 2026-12-15, corresponding to v0.1.0. Badge-only verified forward sync 15afafe v0.1.1, summary eb615e0. Catalogue checker passed after registered transvection-paths entered the catalogue.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol18compare=, run =01a27788-6c35-71e0-81d3-fbeae169e92c=. It started without the parent's conversation.
+- =/root/terra18compare=, run =01a27789-0ef7-7a21-90a4-47080489ab46=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

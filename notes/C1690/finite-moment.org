@@ -165,9 +165,18 @@ mixed moment.
 The factor three is exact for the distinguished root. Three
 reciprocal pairs contribute the same length at a transvection.
 The finite-class argument settles the loss in the exponent, with
-one rounding and no second factor of two. Sol checked the local lift,
-depth mismatch and finite group argument independently. The missing
+one rounding and no second factor of two. Astra (sol) checked the local lift,
+depth mismatch and finite group argument separately. The missing
 input remains a shallow mixed moment in suitable local types with
 the labelled geometric and norm compatibilities. Neither the
 ordinary period nor the two independent evaluations provide it.
 No implication here establishes a leading coefficient formula.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. It also committed files for this card (0ca5796f6, dc30cbc87, ff359a145, 0d67e03be and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

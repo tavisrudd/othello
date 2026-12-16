@@ -182,10 +182,10 @@ uniform hypergraphs, Betti tables and realizers before publication.
 
 - Settled. A redundant member of a trace is possible even on an
   antichain. Both readers caught this. Reconstructing from the other
-  members bounds the loss by binom(v,k−1). Sol supplied the sampling
-  and signed optimization reductions, Terra independently checked
+  members bounds the loss by binom(v,k−1). Astra (sol1707) supplied the sampling
+  and signed optimization reductions, Astra (terra1707) separately checked
   them, supplied the algebra comparison and sharpened the five-axis
-  code. Sol checked the 36 bound independently. Terra checked the
+  code. Astra (sol1707) checked the 36 bound separately. Astra (terra1707) checked the
   overflow transfer and exact endpoint.
 - Settled. The parity factor is the multiplicity of the central
   coefficient of a symmetric face polynomial. Almost every leading
@@ -200,3 +200,13 @@ uniform hypergraphs, Betti tables and realizers before publication.
 - Recommendation. Challenge constant.org first. The cross-paper
   applications can stand even if the extremal theorem has a direct
   precedent. No incidental finding outside the requested audit.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1707=, run =01a27ca2-2503-7732-a5e4-85ea2e46fb43=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra1707=, run =01a27ca2-5ae8-75c2-b77f-51248494963c=. It inherited its parent's conversation. This record also credits it with part of the work.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

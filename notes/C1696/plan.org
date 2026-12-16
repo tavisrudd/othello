@@ -38,7 +38,7 @@ turn directly. Import the uniform list bounds from thm:precision.
 :ID: org:01a27c62-ae97-71c5-a276-dc8732f0f4a1
 :ADDED: [2026-12-15 Tue 18:06]
 :END:
-Sol reconstructed the plate 2 switch and threshold unaided. His
+Astra (sol1696) reconstructed the plate 2 switch and threshold unaided. His
 review and the print pass found the grid overlap. Reserved taller
 figures and checked both instructions again. Added the explicit
 s/2+s/2 job bound on plate 3. Checked all four pages in colour and
@@ -69,3 +69,12 @@ Local Firefox README at 390 and 1200 pixels passed all seven image
 targets and three return links. Reviewed thumbnails and full plate
 order. Pages serves the exact manuscript. Guide URL awaits push and
 deployment. The Downloads copy matches the release guide.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol1696=, run =01a27c61-1521-7340-8a22-5911d3dcc1fa=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

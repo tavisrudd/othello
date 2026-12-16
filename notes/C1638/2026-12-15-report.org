@@ -91,8 +91,8 @@ publication, deposit, remote synchronization or attestation change.
 :ADDED: [2026-12-15 Tue 03:12]
 :END:
 Read the full compositional-recovery source and sections, the requested
-five-file papers/summary collection (Sol), the complete results snapshot
-(Terra) and the recent advances note. In the snapshot distinguish the
+five-file papers/summary collection (Astra, run sol), the complete results snapshot
+(Astra, run terra) and the recent advances note. In the snapshot distinguish the
 historical examples at 2780–84 and the gauge warning at 3290–97 from
 claims in the current paper. A scalar cost is a syndrome weight. Raw
 coefficient values do not establish a bandwidth result.
@@ -205,7 +205,7 @@ ledgers. No earlier public verdict was changed.
   an independent objective per R1. Its bounded extraction gives a
   quantitative alternative, including the sharp subgroup example.
   The selection algorithm needs its own weighted-algorithms comparison.
-- [[file:reductions.org][Proof supplements]]. Sol supplied the purchase comparison. Terra
+- [[file:reductions.org][Proof supplements]]. Astra (sol) supplied the purchase comparison. Astra (terra)
   supplied the conic comparison and checked R2, R3 and the component
   reduction of R4. The final group procedure and the count of requests
   in R2 are primary-session deductions following that check. No claim
@@ -282,8 +282,8 @@ approval and independent review.
 :ID: org:01a27a3e-4bd5-7299-aad9-d8bafc2749ec
 :ADDED: [2026-12-15 Tue 08:07]
 :END:
-Sol checked the independence argument and both bounds for the decision
-count without partial coordinates. Terra checked the tag threshold
+Astra (sol) checked the independence argument and both bounds for the decision
+count without partial coordinates. Astra (terra) checked the tag threshold
 and compared the closest subspace precedents. The exact maximum family,
 joint example, partial-coordinate version and corollaries were added
 during the pass. None of these directed checks is a cold referee read.
@@ -457,3 +457,13 @@ v0.2.1 tag. The published v0.1.0 remains at 3a087b0.
 Portfolio 44eceea matches the authority. Summary, disclosure and
 export checks passed. Mandatory citation text preserved. No push.
 Await author release of the expanded manuscript under the same concept.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27905-df8a-7ff0-8740-0167330174d2=. It inherited its parent's conversation. It also committed files for this card (22bd9bf9f, 9730b9b17, b99c674de, 68d96ef07).
+- =/root/terra=, run =01a27905-ed8b-7353-8f34-7fb73e066484=. It inherited its parent's conversation. It also committed files for this card (2bd9ffb8c, 9d15fb733, f8de46f0c, 83fc50345 and others).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

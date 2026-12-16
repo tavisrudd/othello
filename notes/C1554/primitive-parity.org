@@ -133,8 +133,17 @@ distinguished embedding by the product formula.
 The Hodge–Tate separation and the Galois argument follow
 unchanged.
 
-Terra independently obtained the primitive-kernel
+Astra (terra) separately obtained the primitive-kernel
 calculation and checked the oscillator signs. The use of
 degree-four vanishing matters. On the full exterior tensor
 before contraction, the lower Pieri summands have zero
 entries, so the same counting argument need not apply.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

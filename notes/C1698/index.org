@@ -82,7 +82,7 @@ integral lift. Keep those consequences separate.
 - [X] Use the cubic-stabilization-m1 claim map, digests, dependencies,
   source and log modes. Compare assumptions, proof route and actual
   conclusions as in C1312. No complete label from a conditional lemma.
-- [X] Freeze, have Sol and Terra check kernel, quantifiers and paper
+- [X] Freeze, have [[file:../2026-12-16-sol-terra-attribution-audit.org][two Astra runs (sol and terra)]] check kernel, quantifiers and paper
   match, resolve and recheck. Cold reviews use fresh Astra or Fable
   with the full journal brief in C1681. Record evidence, ej + tt,
   mystery ledger and remaining gaps. Run c check and commit.

@@ -177,8 +177,8 @@ and =97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0=.
   the chosen geometric operators. The cover removes all
   transfer comparisons. Any denominator from its degree
   appears only in the rational local test.
-- Sol and Terra independently suggested the common cover and
-  checked the cone sign. Terra located Remark 4.12. These are
+- Two Astra runs (sol and terra) separately suggested the common cover and
+  checked the cone sign. Astra (terra) located Remark 4.12. These are
   directed model checks. The earlier isolated review of the
   graph route did not cover this alternative.
 - The precise specialist question is compatibility of the
@@ -187,3 +187,16 @@ and =97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0=.
   The [[file:open-complement.org][open-complement proof]] only needs ordinary cohomological
   comparison and remains a fallback. The global arithmetic
   pullback makes no assertion of algebraicity for \(\bar\kappa\).
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/sol_boundary=, run =01a274fe-20df-7982-b96d-5fe0e6c22f90=. It inherited its parent's conversation.
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

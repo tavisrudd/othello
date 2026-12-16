@@ -115,7 +115,7 @@ be taken to be \(\varpi^k s\) itself. No factor
 fixed trace cost and the integral period test are still
 necessary in this argument.
 
-Terra checked the perturbation independently. Each
+Astra (terra) checked the perturbation separately. Each
 reciprocal pair gives
 \((p^2-p\alpha)(p^2-p/\alpha)=-p^3 x_i\).
 Hence on the fixed target
@@ -125,3 +125,12 @@ Hence on the fixed target
 \]
 Keep the \(L\ge m\) proof for the assertion at every
 precision, including those outside the multiples of \(e\).
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

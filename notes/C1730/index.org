@@ -79,7 +79,7 @@ for division degree. Distinguish ordinary and absolute simplicity.
 - [X] Guarded leaves, PaperFacing, PaperInterface, Verification.AxiomAudit,
   exact signatures and axioms, passage hashes and drift tests per
   notes/formal-annotation-conventions.md, aggregate and clean replay.
-- [X] Sol and Terra review frozen proofs. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review frozen proofs. Resolve and recheck.
   Fresh Astra or Fable cold journal report per C1681. Record
   evidence, dispositions, ej + tt and mystery ledger. c check and commit.
 

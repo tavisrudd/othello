@@ -75,7 +75,7 @@ as input and spell out the difference from the paper's index proof.
   Verification.AxiomAudit, exact types and axiom lists. Apply
   notes/formal-annotation-conventions.md and test passage drift.
   Retain fragment status and document the arithmetic inputs.
-- [X] Sol and Terra review the frozen proofs. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review the frozen proofs. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681.
   Document validation, review dispositions, ej + tt and mystery
   ledger. c check and commit.

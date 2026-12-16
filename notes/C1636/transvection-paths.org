@@ -9,7 +9,18 @@ Tavis approved guides. Carry [[file:../C1631/brief.org][the charter and review]]
 
 Presentation sign-off · 2026-12-14
 
-Sol reproduced the compulsory-letter argument, the mixed difference in the alternating quotient and the reversed order gap. Made the vertex and edge charges explicit.
+Astra (sol) reproduced the compulsory-letter argument, the mixed difference in the alternating quotient and the reversed order gap. Made the vertex and edge charges explicit.
 - [X] Approved scope carried forward. No manuscript, citation or disclosure change. Read captions against the proof. Inspected all plates in colour and grayscale, panel labels, metadata, numbering and live PDF annotations.
 - [X] Final README accordion checked in Firefox at 1120 and 390 pixels including closed and open jumps and returns. Disclosure matched the standard. Pinned rebuild, page comparison, export audit and verification, clean mirror replay and tag test passed.
 - [X] Authority 256cfcb1b803ba7957e99421b86161c643e01895, local v0.3.0 at 22823c4ec9281fe2b37cc17ab3cbec9cc594c18f. Catalogue 835b5e152 and local summary 8fab7e5. No push. No new research claims or incidental leads.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/sol_guides=, run =01a277f9-ef59-7673-80aa-814f9ceadb03=. It started without the parent's conversation.
+- =/root/sol_cost=, run =01a277fa-15e1-7a63-a494-4de73f499b4e=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

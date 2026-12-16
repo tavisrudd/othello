@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 13:49]
 :END:
 
-Terra, private mathematical check. No priority assessment or external
+Astra (terra_qubit), private mathematical check. No priority assessment or external
 reading. I use [[file:review.org][the review]] and [[file:extensions.org][its extensions]]. A pure distance-d encoder V has
 scalar compression given by normalized trace on fewer than d sites,
 and some weight-d operator has nonscalar compression. Survival at U
@@ -195,3 +195,12 @@ simultaneous barrier even for a logical Z endpoint. The fourth moment
 test rules out a possible degeneracy issue at distance four. The
 distance-four construction makes no stabilizer claim. The optimal
 asymptotic rate remains open as in extensions.org.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_qubit=, run =01a2764e-87da-7620-a3cd-ab7b17da70da=. It started without the parent's conversation. It also committed files for this card (3f63a240e, ccf197f3d).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

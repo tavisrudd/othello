@@ -33,10 +33,10 @@ edge maps and the difference between transported rows and literal
 minors. The register includes the Néron extension, local conditions
 and normalization of the discrete Selmer quotient.
 
-- At 80b13baa2 Terra checked the nine fragments, all 61 public names,
+- At 80b13baa2 Astra (terra) checked the nine fragments, all 61 public names,
   the seven auxiliary assignments, the two registries and acyclicity.
   Clarified the graph's direction and the boundary of mechanical checks.
-- At the same revision Sol found that theorem titles, a prefixed Lean
+- At the same revision Astra (sol) found that theorem titles, a prefixed Lean
   declaration, a later non-doc comment, extra commands and disallowed
   axioms substituted into both lists could escape. At 2fbc6a192 the
   checker rejects those cases and a wrong manifest or misplaced proof
@@ -52,7 +52,7 @@ and normalization of the discrete Selmer quotient.
   from elaboration. The recommendation was based on a source read.
   It covers the original nine fragments and excludes later additions.
 - Paper README lines 204–205 still describe the pre-companion edition.
-  Terra and Astra recommend a visible pointer. Leave it to the paper
+  Astra (terra) and Astra recommend a visible pointer. Leave it to the paper
   editor with the mandatory material unchanged.
 
 * Open source questions
@@ -102,15 +102,15 @@ Classical.choice. No imported project axioms were needed.
   conclusions, exact pins and a repeatable route to the logged check.
   See 40a227059 and c90a2b60f. Each covered row now has both conclusions.
   The section hash detects changes to a proof with the same statement.
-  Sol rechecked all thirteen comparisons. Terra rechecked the links,
+  Astra (sol) rechecked all thirteen comparisons. Astra (terra) rechecked the links,
   commands and assumptions at c90a2b60f. See [[file:../C1697/2026-12-15-comparison.org][the ambient criterion]].
-- Sol identified commented queries and errors in otherwise complete
+- Astra (sol) identified commented queries and errors in otherwise complete
   logs. The negative tests at 4a59c1cdd exercise both failures.
   The checker verifies captured output. Independent provenance and
   successful completion of the build must be checked separately.
 - The reader view at 4a58ecfe0 shows direct proof dependencies in
   paper order, distinct from statement references and external inputs.
-  Terra checked these edges against the graph. All ten test groups,
+  Astra (terra) checked these edges against the graph. All ten test groups,
   source and log checks pass. Reader changes do not alter the Lean
   closure. C1312's independent comparator remains a separate pilot.
 
@@ -168,3 +168,13 @@ The review credited to Fable came from OpenAI =gpt-6.3-astra=.
 =/root/fable= was the Codex task path. This is one Astra review.
 Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
 See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation. It also committed files for this card (3da4e4180).
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation. It also committed files for this card (2812963f4).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

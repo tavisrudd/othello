@@ -81,7 +81,7 @@ on the kernel of the full Tate action. The integral lift remains separate.
   update the scoped correspondence and its negative controls.
   Keep thm:division-degree a fragment until the remaining arithmetic
   steps are proved. Identify assumptions at the paper-facing theorem.
-- [X] Sol and Terra review the frozen revision. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review the frozen revision. Resolve and recheck.
   Cold reviews require fresh Astra or Fable and a complete journal
   brief as in C1681. Record evidence, ej + tt and mystery ledger.
   Run c check and commit.

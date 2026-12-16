@@ -40,14 +40,14 @@ The following module suffixes and declarations refer to that namespace.
 
 * Directed review and residual inputs
 
-Terra at 552a51ca1 and Sol at e41d9b269 and 808bd78f0 checked the
+Astra (terra) at 552a51ca1 and Astra (sol) at e41d9b269 and 808bd78f0 checked the
 orientation, correction, transfer and integer endpoint against the
 paper and the supplied programs. In hecke_unit_shell.c the leaf counter
 precedes the filters. The C program restricts its lower endpoint when
 the suffix vanishes. Filtering the full interval is equivalent for
 membership. Its transposed slope indexing agrees with the displayed
 mathematical formula. The overgroup and determinant normalization
-match the paper. Sol's request for a two-sided estimate and clearer
+match the paper. Astra (sol)'s request for a two-sided estimate and clearer
 naming of D was addressed by beee0a14d and rechecked.
 
 The proof remains a fragment of lem:packing. It assumes the arithmetic
@@ -61,7 +61,7 @@ run, export, axiomatization or stronger paper claim was made.
 
 At 204b7aee0 the guarded interface and Verification.AxiomAudit run
 20261216-005246-94ed6386 and the source and log comparison include
-the packing declarations in the 123 checked terminals. Terra's
+the packing declarations in the 123 checked terminals. Astra (terra)'s
 directed comparison and Astra's cold read at that revision accepted
 the fragment boundary. The later aggregate replay is recorded on C1687.
 
@@ -81,3 +81,13 @@ The review credited to Fable came from OpenAI =gpt-6.3-astra=.
 =/root/fable= was the Codex task path. This is one Astra review.
 Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
 See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -168,8 +168,17 @@ additional bits. This proves the pair formula.
   The latter changes nothing. Replace it by 1236 and the leading
   graph loses edge 45, decreasing a by one. For k=2 a singleton
   outside the pair removes just its depth-one bit.
-- Terra independently checked the previous family count, mixed
+- Astra (terra_index) independently checked the previous family count, mixed
   extension and pair half-degree rule. The singleton exception and
   derivation of \(G_2\) containment are the author's checks here.
   No cold review yet. The parity exception at four comes from the
   extra bit of the fan test. No unexplained count remains.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_index=, run =01a27643-1b3f-7020-907d-522823e52015=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -13,7 +13,7 @@ $r=bN_t/(N_b-1/2)-t$ exactly when the points of a vector
 $t$-space can be partitioned into unions of two $b$-spaces
 meeting in exactly one projective point. The individual spaces
 in different pairs must be disjoint on points. In fact the original dual list itself
-has this form, as Terra observed in the independent check. At $t\ge b+2$ it applies to the least
+has this form, as Astra (terra_threshold) observed in a separate check. At $t\ge b+2$ it applies to the least
 rank forcing width at least $t$ in every order as well. Indeed
 the rank bound is strictly increasing above $b$ and transport
 then forces $w=\tau$.
@@ -79,3 +79,12 @@ $4$ dividing $t$ since $2^2=-1$ modulo five. The four-space
 construction therefore gives all cases of exact equality for
 these parameters. Rounding the bound up can lead to a different
 attainment problem. Neither direction settles those ranks.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_threshold=, run =01a270e8-6cf8-73d2-a69a-7d011b7c1f0d=. It inherited its parent's conversation. It also committed files for this card (7273e9285, 41829f38f).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -47,10 +47,10 @@ previous pairs still match. The diagonal control has no axioms and
 the remaining 50 use precisely propext, Classical.choice and Quot.sound.
 No project axiom was needed.
 
-Sol and Terra both passed the frozen mathematics at 325e8d754.
-Sol's clarification in the docstring of Divided was rechecked with
+Two Astra runs (sol and terra) both passed the frozen mathematics at 325e8d754.
+Astra (sol)'s clarification in the docstring of Divided was rechecked with
 both affected leaves and both reviewer targets in 032901-0505f789.
-Terra checked the coset orientation, index, continuity and same-line
+Astra (terra) checked the coset orientation, index, continuity and same-line
 boundary in the comparison suite. Fresh Astra recommended acceptance
 of b9e21b9f3 with an optional wording improvement on competing fields,
 now applied in lean/README.md at 8d5aea7c6. Reviews were by inspection.
@@ -90,3 +90,13 @@ more topology is required.
   coordinate on the intersection with the full kernel. The arithmetic
   inputs and choice of elementary-divisor coordinates remain external.
   No other unresolved issue or incidental discovery for this step.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

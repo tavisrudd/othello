@@ -29,7 +29,7 @@ other sources see search.org and worker records.
   standard L-functions of symplectic type, arXiv:1909.03476v3, 2 Feb 2024,
   b2181cec16c427774ca68d2e0b71bbeb68e42dc67291cd71b480f4829ff9deaa.
   Partial 1–7, 1546–53 Thm 3.11, 1853–64 (4.7) index. Additional
-  primary period comparisons by Terra, see separate record.
+  primary period comparisons by Astra (terra), see separate record.
 
 Local target partial at 671a1ceeb under notes/C1639, tame.org 9–232,
 cycles.org 1–18 and 21–150, tame-cold.org 127–145, sol-local.org
@@ -45,3 +45,12 @@ Follow-up primary checks, same cache and conventions.
   d68cfecd299491f93c0e16cef77340ba420d994dbfb61ed71df237c04ea51da5.
   Partial 3358–71, 3425–40, 3462–79. Theorem 4.8, (78), proof
   using another critical point, Corollary 4.10 and adjacent remarks.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

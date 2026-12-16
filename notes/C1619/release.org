@@ -10,7 +10,7 @@ Two fresh independent Astra journal reads of d422eff38 (entire TeX, README and P
 
 Mathematical read. No major issue. Checked even-subset pairing, squared twists, simultaneous collisions, two-star argument including repeated index, lifting, nested cancellation, outside parity, small intersections, Kummer independence, all realizations, connected monodromy and count 4370 < 6399. M1 and M2 scope matter. I stated the exclusion of −1 and explained the coalescing opposite edges. The abstract and README restrict the quadratic choices to parity vectors. M3 replaced manual numbering and added a corollary label.
 
-Literary read. Structure 9, spine 9, clarity 8, elegance 9, precision 7, surprise 9, rhythm 8, economy 9. No major revision. I separated the common-field question from the comparison with the shared curve, qualified the README example with the colour pattern, motivated the collision labels and the cubic specialization. Kept the two stars, parity absorption and final count. Blind Sol comparison of d422eff38 (X) and final (Y) preferred Y for the scope and opening. TeX body and abstract prose estimate 2514 to 2568 after stripping commands and math. Proof text retained.
+Literary read. Structure 9, spine 9, clarity 8, elegance 9, precision 7, surprise 9, rhythm 8, economy 9. No major revision. I separated the common-field question from the comparison with the shared curve, qualified the README example with the colour pattern, motivated the collision labels and the cubic specialization. Kept the two stars, parity absorption and final count. Blind Astra (sol19compare) comparison of d422eff38 (X) and final (Y) preferred Y for the scope and opening. TeX body and abstract prose estimate 2514 to 2568 after stripping commands and math. Proof text retained.
 
 * Mystery ledger
 :PROPERTIES:
@@ -27,3 +27,12 @@ ej and tt. Colouring showed that two equal ranks can hide incomparable fields. E
 Source 3a2a869b80f9e277aaa1b5001c865dba60ff0e9d. PDF 1504467b022d904ebb6421fe1e6446e16bb8595842fa4877dbf928ae8c725298. Pinned make update and check passed. Inspected seven rendered pages, headers and breaks. Verified protected template and disclosure in both places, license, metadata, labels, citations, inputs and links. No computational dependency. Portfolio check passed. Plan and audit 12 source files and zero findings. Absent mirror and clean applicable summary patch.
 
 Local v0.1.0 8398da24fd7beee3c968f28e49ef86502070d2cd. All 12 files matched, standalone pinned check and export verification passed. Summary 90d7f75. Zenodo concept 10.5281/zenodo.25219847 and only version 10.5281/zenodo.25219848, v0.1.0 dated 2026-12-15, verified via the record and versions API. Badge-only followup ce9f407 v0.1.1, verified, summary ac9c62c.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Sol came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/sol19compare=, run =01a2779c-eb60-7260-a77b-33489fa49679=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

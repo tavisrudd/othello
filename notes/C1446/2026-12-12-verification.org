@@ -64,7 +64,7 @@ Write $a_3=\beta t^2(t-1)^2$. The equation is $y^2+txy+a_3y=x^3$.
 The flex at $(0,0)$ has order three by the tangent $y=0$.
 The discriminant $a_3^3(t^3-27a_3)$ gives IV* at zero and infinity,
 $I_6$ at one and two simple nodal fibres for $0<z<1$.
-Terra independently checked the transport. Choose entry $z_0=1-\epsilon$
+Astra (terra) separately checked the transport. Choose entry $z_0=1-\epsilon$
 and a single $r>1$ with $z_0(r+2+1/r)<4$ for both real legs.
 The removed disc at one has radius below $r-1$. Keep the infinity
 section in the projective fibres. The moving roots stay near $-1$ on
@@ -107,3 +107,12 @@ rounded bounds in the replay suffice since $8R$ lies strictly between
 No mystery remains for the stated density. An explicit isomorphism and
 an optimal denominator estimate are unnecessary. No incidental lead
 arose outside the task.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a26df0-a766-7f30-83f6-2142a4370245=. It inherited its parent's conversation. It also committed files for this card (cdf2c67cb).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -337,11 +337,11 @@ Directed reads, with SHA-256 of the cached editions.
 - Bergeron–Millson–Mœglin v2, §3.2,
   =203729ed63b120a1a53d484e48d077da7066455b278a5561e1d448e7cb8c6288=.
 
-Sol checked the real calculation and Galois separation.
-Terra checked lowest occurrence, the coherent enlargement
+Astra (sol) checked the real calculation and Galois separation.
+Astra (terra) checked lowest occurrence, the coherent enlargement
 and parity. The almost equal rank result of Paul was
 checked in the explicit restatements. The original AMS
-PDF was inaccessible to Sol. The pole theorem is used as
+PDF was inaccessible to Astra (sol). The pole theorem is used as
 stated by Wu, without a full audit of Jiang–Wu.
 
 * Mystery ledger · ej and tt
@@ -393,3 +393,13 @@ label twice for the trivial splitting. Only the unordered
 pair and the sum on p. 10 enter. In the real proof only
 BMM (3.2.1–2) were used, avoiding the adjacent misprint
 identified in the directed check.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

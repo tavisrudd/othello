@@ -82,7 +82,7 @@ integral image or that reduction detects its kernel.
   and Verification.AxiomAudit with exact signatures and axioms.
   Extend the division proof passage to the earlier lifting lines,
   test drift and apply notes/formal-annotation-conventions.md.
-- [X] Sol and Terra review frozen proofs. Resolve and recheck.
+- [X] [[file:../2026-12-16-sol-terra-attribution-audit.org][Two Astra runs (sol and terra)]] review frozen proofs. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   evidence, dispositions, ej + tt, mystery ledger. c check and commit.
 

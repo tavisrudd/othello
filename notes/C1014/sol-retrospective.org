@@ -122,7 +122,7 @@ recovering an odd determinant character from an even-weight construction.
 The [[file:../clebsch-tasks/c1013-gram-discriminant-classicality-audit.md][C1013 comparison]] concerns the Wronskian and its norm. Neither
 decision disposes of the local arithmetic. Keep both decisions intact.
 The snapshot's extrapolation from sampled moments at eight to higher m
-is unsupported. Terra checked the distinction against the Hasse census
+is unsupported. Astra (terra) checked the distinction against the Hasse census
 report lines 455–461, 484–490, 630–634 and 676.
 
 Source check against Dokchitser, Dokchitser, Maistret and Morgan,
@@ -155,3 +155,12 @@ first multiple collision with the marked point, and compare the exact
 conductor difference with Theorem 11.3 before committing to that aim.
 Use the local comparison as the first test of a tower-specific rule.
 Keep C1014 open for the remaining threads and keep this result private.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra=, run =01a27b08-202a-7a33-b8a0-e90910754e62=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

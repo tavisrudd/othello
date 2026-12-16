@@ -1,7 +1,7 @@
 #+title: Auxiliary period and levels · sym5-fano-selmer
 #+date: 2026-12-13
 
-Partial directed audit. Sol checked the theta inputs and Terra
+Partial directed audit. Astra (sol1554) checked the theta inputs and Astra (terra1554)
 the fixed levels. The follow-up below separates the local
 normalizations from the global packet assumptions. No change to the public manuscript.
 
@@ -236,7 +236,7 @@ later column characters vanish on its other entries. Cuspidality
 excludes this. Hence one can choose the character using (j−1,j)
 at each step. This gives a nonzero ψ-vector v.
 
-Sol's simplification uses an invariant Hermitian form on D.
+Astra (sol1554)'s simplification uses an invariant Hermitian form on D.
 For 1≠h in H take the last row i differing from the identity.
 Then h=diag(hᵢ,I_{6−i}). It normalizes the group in column
 i+1 and moves its character, since the last row of hᵢ⁻¹ is
@@ -334,3 +334,13 @@ hashes in [[file:reconstruction.org][reconstruction.org]]. [[https://arxiv.org/a
 338–402, SHA-256 1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e,
 type-II support calculation. Springer and ScienceDirect did not
 supply the Yamana and Xue PDFs in this pass.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

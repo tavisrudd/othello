@@ -12,8 +12,8 @@ They narrow the claims of [[file:../../papers/sym5-fano-selmer/sections/06c-inte
 The shortcut targets the scalar lower bound alone. It neither
 asserts Peng's isomorphisms nor changes the fixed-place route.
 No manuscript changes. Fable's note prompted this check.
-Sol checked the commutative square and Terra the local finite
-passage independently within the team. No human review yet.
+Astra (sol1554) checked the commutative square and Astra (terra1554) the local finite
+passage separately within the team. No human review yet.
 
 * The proposed tensor lemma
 :PROPERTIES:
@@ -142,3 +142,13 @@ extract 665–735, 732–980, 1196–1272, 1341–1379,
 [[https://arxiv.org/abs/1309.7620v5][Nekovář–Nizioł v5]] 7730–7864, 7880–7896 and prior
 published check in adjunction.org. Bloch–Kato dimension
 formula imported as in §6c, no fresh source audit.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

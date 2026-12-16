@@ -61,11 +61,11 @@ algebraic argument at 7.
 
 1. The fibre degree and projective bundle triviality assertions
    in LTXZZ 5.11.3 are unsafe. We rederived the normal lines
-   and signed outputs of both exceptional sources with Sol.
+   and signed outputs of both exceptional sources with Astra (sol1554).
    The [[file:filtered-check.org][edge computation]] and [[file:strata.org][integral splittings]] use
    sections and fibre integration on the actual bundle.
    [[file:../C1557/contact.org][C1557]] now includes the ruled surface test.
-2. With Terra, separated [[file:automorphic-inputs.org][the classification inputs]], put
+2. With Astra (terra1554), separated [[file:automorphic-inputs.org][the classification inputs]], put
    the shift (d−N)/2 before the Galois normalization and
    distinguished unramifiedness, semisimplification and
    full monodromy. The upstream status was omitted from
@@ -157,3 +157,13 @@ Read the entire assembly first, then follow its mathematical dependencies in the
 
 Check dependencies at their actual use sites, including quantifiers, categories and normalizations. For every serious concern give exact file and line or theorem references, the inference at issue, whether it breaks the claimed conditional conclusion, and a minimal repair or precise outstanding test where possible. Distinguish a counterexample, an invalid inference, a missing proof, and an unchecked citation. State explicitly what you verified independently and which material you did not check. Use the included primary source texts and PDFs in sources/ named by arXiv number, checking mangled formulas against PDFs where necessary. Use bounded local reads. This is a closed-packet review. Do not look up the authors, reach out, access anything outside /work except standard tools, or delegate. Do not edit files. Return the full self-contained report as your final answer.
 #+end_example
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

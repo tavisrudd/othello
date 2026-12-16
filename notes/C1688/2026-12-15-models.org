@@ -24,10 +24,10 @@ schemes, degree-three isogeny, point functor or cohomological transport.
 
 * Evidence and directed review
 
-Sol and Terra at bba905577 independently checked both curves, target,
+Two Astra runs (sol and terra) at bba905577 separately checked both curves, target,
 scale, domains and the direction of the transforms against sections/02
 lines 91–132 and Mathlib VariableChange.lean at 571b8a8e54. Both
-support complete coverage. Terra's clarification of inverse directions
+support complete coverage. Astra (terra)'s clarification of inverse directions
 is in 664dae211 and passed recheck. The row at 2fbc6a192 includes all
 12 public declarations, including definitions of the signed scale and
 each admissible change. Those are essential to interpreting the maps.
@@ -51,3 +51,13 @@ identity still holds at singular specializations with defined
 denominators. This explains why those two exclusions suffice for it.
 No unresolved mystery in the lemma. The isogeny is separate work.
 These observations were sought in the review, with no incidental lead.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a27c00-88c6-7540-b323-c18d75475101=. It inherited its parent's conversation.
+- =/root/terra=, run =01a27c00-969b-7ae0-9971-0549433182cd=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

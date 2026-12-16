@@ -310,9 +310,19 @@ is there a request to project an integral cycle by \(e\).
   Mere set containment allows repeated Jordan blocks.
   The real-label argument in [[file:discriminant.org][the original reconstruction]]
   remains an alternative with a weaker split input.
-- Sol and Terra independently checked the component,
-  residual and integral arguments. Sol supplied the
-  degree-five unipotent polynomial proof. Terra checked
+- Two Astra runs (sol and terra) separately checked the component,
+  residual and integral arguments. Astra (sol) supplied the
+  degree-five unipotent polynomial proof. Astra (terra) checked
   that no idempotent on the model is necessary. This is a
   private proof with stated imports. It does not prove
   classification or the odd contribution.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol=, run =01a2780c-8373-7c91-a5f7-59e06f867211=. It inherited its parent's conversation. This record also credits it with part of the work.
+- =/root/terra=, run =01a2780c-8fa5-73b0-a56e-b870a64b9cc4=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

@@ -240,7 +240,7 @@ not follow that \(r_\pi^c\simeq r_\pi\) on a raised branch.
 - [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation]] 2.3.2–3, lines 394–431, SHA-256
   fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
 
-Terra flagged the two inversions. An isolated Astra xhigh
+Astra (terra) flagged the two inversions. An isolated Astra xhigh
 directed read accepted the point and function calculation
 and the orientation-independent descent with the named
 actions. The reader proposed the one-twist proof above
@@ -250,3 +250,14 @@ and the blockwise citation repair followed that read.
 | Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
 |------+-------------------------+----------------+--------------------|
 | [[file:torus-directed.md][torus-directed]] | =0c059c69e814cd8469528d87e0ff214979df75c09228b836b9b8a4bd676d3667= | =3da2c17b3d97d51752ff8cbbb83b37206bf5efbc9e32546d97ae4e22e2a42737= | =69c4b31522736d5cf3137f50c13885bb54e35708fd34ed678bbad625f6d6bd93= |
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+Where two runs share a name, the record does not say which did each check.
+
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+- =/root/terra_boundary=, run =01a274fe-35b4-7c21-abd2-31406128a5ce=. It inherited its parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

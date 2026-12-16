@@ -92,9 +92,18 @@ bits and test its matrix. The counting reduction remains parsimonious.
 - The twin construction was introduced to enforce parity. It also
   supplies perpendicular chain pairs, so the graph lifts additively.
   There is no appeal to compressed braid words or a distortion theorem.
-- Terra checked the shifts, the fourth power, both signs and the
+- Astra (terra_index) checked the shifts, the fourth power, both signs and the
   recursion independently. Its handle check fails for indices 3 and 7
   at n=10. Padding avoids this issue. Optimal word length is immaterial.
 - Distinct physical questions remain. Testing the supplied braid
   directly and minimizing its length concern different quantifiers.
   Here different feasible sets may choose different representatives.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credit to Terra came from OpenAI =gpt-6.3-astra=.
+The name was a Codex task label.
+
+- =/root/terra_index=, run =01a27643-1b3f-7020-907d-522823e52015=. It started without the parent's conversation.
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].

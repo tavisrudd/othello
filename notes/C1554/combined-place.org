@@ -271,8 +271,8 @@ For the second, distinctness on the arithmetic lift itself
 is unnecessary. The fixed reference tower and extra split
 test are independent of this reduction.
 
-Terra proposed combining the places and checked the two
-arithmetic specializations. Sol proposed the finite character
+Astra (terra1554) proposed combining the places and checked the two
+arithmetic specializations. Astra (sol1554) proposed the finite character
 argument. The general fixed-point condition and the single
 unit formula above extend those checks. The [[file:astra-avoidance.md][isolated review]]
 accepted the local argument and requested revisions, including
@@ -280,3 +280,13 @@ the sign and source comparisons now supplied. Source scope is
 Peng v1 Definition 3.3.3, 5.1.5, proof of 5.1.8, Appendix
 A.1, cached lines 1154–1165, 3964–3988, 4144–4176,
 4350–4375, 4978–5069 and [[file:source-repairs.org][the source correction]].
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credits to Sol and Terra came from OpenAI =gpt-6.3-astra=.
+The names were Codex task labels.
+
+- =/root/sol1554=, run =01a27217-d31d-7ed1-919c-91f3f4389975=. It inherited its parent's conversation. It also committed files for this card (fba59f482, 32ebaa257, c49b64d04, 5eafed959).
+- =/root/terra1554=, run =01a27217-e2a8-74b0-8a12-46ff614d9727=. It inherited its parent's conversation. It also committed files for this card (492471b06, cc1159a3d, 95ff98bfb, 6c283fa40).
+
+See [[file:../2026-12-16-sol-terra-attribution-audit.org][the attribution audit]].
