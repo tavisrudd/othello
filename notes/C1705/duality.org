@@ -1188,6 +1188,269 @@ single-place statement under the indicated higher-depth
 hypotheses. It does not identify the graph with the full
 space of permitted classes.
 
+* Improving the last loss by controlled lifts
+:PROPERTIES:
+:ID: org:01a27cc5-1e9e-725b-889f-a2acfb438bff
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+There is a sharper version of (11). At the same single w,
+\[
+            p^{\,d+\lfloor d/28\rfloor} S_{{\rm tr},n}^+=0.    \tag{12}
+\]
+It suffices for the rank and finite quotient test to use the
+ordinary subgroup with zero marked evaluations here. In particular
+there is no extra d when \(d<28\). This is an argument with
+class-valued families, not an estimate of the definite scalar.
+
+** Reduce to a primitive test and keep all auxiliary coefficients
+:PROPERTIES:
+:ID: org:01a27cc5-1e9e-725b-889f-a2ab22d25ce8
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+Suppose y has order \(p^j\) in the indicated group, \(j>d\).
+Work for the rest of the argument over \(L=\mathbf Z/p^j\).
+Reduce z to this depth, retaining singular value of valuation d.
+Pull y back to the primitive \(M_j\)-class under multiplication
+by \(p^{n-j}\). This is possible and unique by vanishing of
+global invariants. The local unramified conditions pull back
+by restriction to inertia. The transverse conditions pull back
+because the marked coinvariants are free at full depth, so
+the maps on the Frobenius coordinates are injective by Smith
+reduction. At p use the propagated condition, equivalently the
+inverse image of the finite condition on \(V/T\) as in C1690.
+Thus the primitive y is a legitimate test. In unramified
+coordinates at w write \(\lambda_0=y_w\). Reciprocity gives
+\[
+                          v_p(\lambda_0)\ge j-d .              \tag{13}
+\]
+Here and below the valuation of zero at this depth is j.
+
+Use any finite number of independent auxiliary directions
+\(\xi_i\), each a primitive combination of disjoint fresh
+characters as above. They may be kept at the original ray
+depth n and reduced on coefficients. Put
+\[
+ C=L[x_1,\ldots,x_a]/(x_1^2,\ldots,x_a^2),\qquad
+       \rho_C(g)=\prod_i(1+x_i\xi_i(g)).
+\]
+Let \(V_C^\pm=M_j\otimes C\) with respective twists by
+\(\rho_C^{\pm1}\). Negate every variable under c. Retain the
+coherent normalized positive graph class in \(V_C^+\), furnished
+by [[file:independent.org][the independent construction]] over L. Its singular row at
+w is \(S\in C\), with constant \(s_0\) of valuation d.
+The truncations are ring maps because the cyclic orders
+are multiples of \(p^j\). Consider any positive class Y for
+\(V_C^-\) with constant y, locally finite at p, transverse
+at the active places, unramified at w and other good places,
+with acyclic places permitted. The initial data with \(a=0\)
+are such a pair. Write \(\Lambda\in C\) for the unramified
+row of Y at w. By coefficientwise reciprocity,
+\[
+                             S\Lambda=0 .                     \tag{14}
+\]
+Indeed use the full C-valued pairing, in which the two twists
+cancel. Away from w all local subspaces pair to zero. At w
+the twists split and the two free lines pair by a unit.
+
+** Two further variables
+:PROPERTIES:
+:ID: org:01a27cc5-1e9e-725b-889f-a2aa5a5d204f
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+For every such pair one can add two more independent variables
+X and Y' with square zero, extending both classes, so that
+the new unramified row has the form
+\[
+                     \Lambda_{\rm new}=\Lambda+XY' U,\qquad
+                                  U\in C^\times.               \tag{15}
+\]
+The graph singular row specializes to S on setting X and Y'
+to zero. Only (15) requires proof.
+
+For X use a fixed new character \(\delta\) by the pigeonhole
+construction, now over \(V_C^-\). All new places are acyclic
+by filtration. Thus the same finite H² and local discrepancy
+arguments give a lift \(Y_X\) for the inverse twist by
+\(1+X\delta\), whose X-component is locally zero in cohomology
+at every previous place of interest including w. Fix this
+lift before choosing the next direction. Write \(B=V_{C[X]/X^2}^-\)
+and \(B'=V_{C[X]/X^2}^+\). For the perfect scalar duality
+between them extract the coefficient of \(X\prod x_i\)
+in their extended pairing. Under c this adds the sign
+\((-1)^{a+1}\).
+
+For the last direction seek an anti-invariant character
+\(\psi\) split at all previous places of interest and a cochain
+T for B with
+\[
+                         dT=\psi\cup Y_X .
+\]
+It will give \(Y_X+Y'T\) for the inverse twist by \(1+Y'\psi\).
+At previous places impose the same finite, transverse and
+unramified conditions on T, except that at w impose the
+smaller subspace
+\[
+             \mathcal L_w=X\,H^1_{\rm ur}(F_w,M_j)\otimes C .
+\]
+In particular the Y'-component alone contributes zero at w.
+Write \(\mathcal L_v\) for this family of subspaces on the
+old finite set. The dual Selmer test classes u in B' have
+the orthogonal conditions. At w their constant-in-X part
+is unramified, since it pairs with all of \(\mathcal L_w\)
+by the perfect coefficient pairing on C. Thus on tame inertia
+h one has \(u(h)\in XB'\).
+
+** The lifting obstruction as a local invariant
+:PROPERTIES:
+:ID: org:01a27cc5-1e9e-725b-889f-a2a92a3ce1d9
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+Use a fixed finite set containing all currently specified
+places, with the usual modified cohomology at infinity.
+The dual Selmer test group is finite. For each u choose
+\[
+                         d a_u=Y_X\cup u .
+\]
+Such a primitive exists by Brauer injectivity. Local pairings
+are zero away from w by the conditions, and then at w by
+global reciprocity. Work on the two c-signs separately and
+give each primitive the sign of its differential. Include
+all their extra ramification among the places where \(\psi\)
+must split. Use unramified conditions at these extra good
+places, so this does not change the test group.
+
+For clarity the compact-support Poitou--Tate test for T is
+as follows. Enlarge the finite set by the fresh conductor
+pairs of \(\psi\). Local H¹ and H² there vanish, so the dual
+test group is unchanged. Put \(P=\psi\cup Y_X\) and take
+local primitives \(T_v\) of P, zero on the old set and
+arbitrary at the new places. The obstruction to the stated
+lift vanishes if and only if
+\[
+          \sum_v\operatorname{inv}_v
+                    (T_v\cup u+\psi\cup a_u)=0                \tag{16}
+\]
+for every dual test u. Indeed \((P,(T_v))\) is a compact-support
+two-cocycle in the cone of global to local cochains shifted
+by minus one. Vanishing of this class after adjusting the
+local components by the allowed local classes is exactly
+existence of T, by the cone differential. Its dual under
+compact-support duality is global H¹ of B'. The annihilator
+of the adjustments is precisely the dual test group.
+Pairing with u gives the local invariant formula (16):
+the global component \(P\cup u\) has primitive
+\(-\psi\cup a_u\), so subtract its differential in the cone.
+This leaves the displayed local components. This is the
+compact-support pairing of the same Poitou--Tate duality
+used above. Project a solution to the negative sign since
+\(\psi\) is negative and \(Y_X\) positive.
+
+** Cancel all obstructions but force a unit
+:PROPERTIES:
+:ID: org:01a27cc5-1e9e-725b-889f-a2a8909c7153
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+We use two fresh pairs with \(\psi\) the difference of their
+normalized characters. Only these pairs contribute to (16).
+As in (6) each invariant is the signed common unit times
+the adjusted primitive value
+\[
+        a_u(g)+[Y_X(g),g(g-1)^{-1}u(g)]                       \tag{17}
+\]
+on the chosen Frobenius. Here brackets use the extracted
+scalar pairing. Include also the extra test
+\[
+                         u_*=(\prod x_i)\,z_X
+\]
+in B', where \(z_X\) is the coherent positive deformation of z
+in the single X-direction. Multiplication by the old top
+monomial kills the old twists. Its constant-in-X singular
+value is \((\prod x_i)s_0\), so this is generally outside
+the dual conditions at w. Its cup with \(Y_X\) is still
+locally zero: away from w the same local conditions hold,
+and at w \(Y_X\) has zero X-component while the X-component
+of the positive \(z_X\) has negative sign and hence zero
+localization. Choose \(a_*\) as above. Its sign is negative
+since the coefficient sign is \((-1)^{a+1}\) and the sign
+of \(u_*\) is \((-1)^a\).
+
+Let H be the joint kernel of the elliptic action at level n
+and all previous characters including \(\delta\). It fixes
+the three coefficient modules and \(\mu_{p^n}\). Let h be
+an inertia generator at w as in (11). We have \(Y_X(h)=0\).
+Find \(b\in H\) whose ordinary y-value pairs by a unit
+with the primitive direction of \(z(h)/p^d\). This is
+possible since y at depth j is primitive and passing from
+the elliptic kernel to the joint kernel loses only a
+quotient with trivial conjugation action. Let l be inertia
+at one of the X-conductors mapping to 1 under \(\delta\)
+and trivially under the old characters and elliptic action.
+Put \(b'=[l,b]\in H\). Then
+\[
+                     Y_X(b')=-X Y_X(b).
+\]
+Put \(d_0=[h,b']\). All cocycles on H vanish on this
+commutator. For every dual u its primitive value on
+\(d_0\) is zero: the only potentially nonzero product
+uses \(Y_X(b')\) and \(u(h)\), both divisible by X.
+For \(u_*\) the corresponding product is \(p^d\) times
+a unit, because the old top monomial extracts the
+ordinary y-value and the X-factor extracts \(z(h)\).
+
+Choose g and \(d_0g\) as Frobenius prescriptions just as in
+the first commutator test, imposing all the stated Kummer
+splittings. All finite cochains are fixed before these
+choices. The commutator fixes every prescribed radical and
+all previous linear actions. At the old t-prime the actions
+on the deformations are unramified and local cohomology
+is zero by filtration, so the power-of-inertia adjustment
+for the odd roots preserves all these cochains. Thus (17)
+agrees at the two chosen representatives for every dual u.
+The same is true at their conjugates by the sign choices.
+Their contributions cancel in (16), proving existence of T.
+For \(u_*\), (17) instead changes by \(p^d\) times a unit.
+The contributions at the conjugate places add because
+\(\psi\) and \(a_*\) are both negative.
+
+Apply ordinary global reciprocity to
+\(T\cup u_*+\psi\cup a_*\). The only contribution outside
+the fresh pairs is at w. Up to a unit it is \(s_0\) times
+the constant-in-old-variables coefficient of the X-term
+of T on the unramified row. The fresh contribution has
+valuation exactly d, and \(d<j\). This coefficient of T
+must therefore be a unit, proving (15).
+
+** Iteration
+:PROPERTIES:
+:ID: org:01a27cc5-1e9d-758d-b3b6-a3dc3e3085b7
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+For every pair of coherent graph and test as above,
+\(S\in\Lambda^k C\) for \(0\le k\le28\). Induct simultaneously
+over all finite sets of variables, starting at zero. For
+the enlarged pair of (15) write
+\(S_{\rm new}=(\Lambda+XY'U)^k F\) by the induction hypothesis.
+Let \(F_0,F_{11}\) denote its factor F in degrees zero and
+\(XY'\) in the two new variables. Then \(S=\Lambda^kF_0\).
+Taking the \(XY'\) coefficient of
+\(S_{\rm new}\Lambda_{\rm new}=0\) gives
+\[
+                 (k+1)US+\Lambda^{k+1}F_{11}=0.
+\]
+The two multipliers of S are units up to \(k+1=28\).
+For the initial pair this gives \(s_0\in\lambda_0^{28}L\).
+Since \(d<j\), (13) implies \(d\ge28(j-d)\), proving (12).
+This argument stops at 28 because the next multiplier is p.
+In particular the single-w rank criterion now requires only
+\(d+\lfloor d/28\rfloor<n\) and gives that same upper bound
+on the p-exponent of the finite quotient.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a27cb3-afd7-772c-90dd-10a71244478f
@@ -1217,6 +1480,7 @@ space of permitted classes.
   the self-dual and lifting checks used above. No residual
   Selmer dimension, alternating scalar or surviving projected
   value has been computed here.
-- At higher depth an independent fixed character can be chosen
-  to remove the lifting loss. The remaining extra d in (11)
-  comes only from the unramified coordinate of y at w.
+- At higher depth an independent fixed character removes
+  the lifting loss. Controlling the second coefficient at w
+  reduces the extra d in (11) to \(\lfloor d/28\rfloor\).
+  The next iteration in (12) has a nonunit multiplier.
