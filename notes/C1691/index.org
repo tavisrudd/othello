@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1691
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1681 timebox, remove the abstract prime-to-seven premise by reducing the arithmetic input to mod-seven projection data
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-15 Tue 17:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 17:29]
+  Note: Proved finite prime-to-seven index from the two log matrices and derived the denominator conditions directly. See 2026-12-15-index.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -41,21 +45,28 @@ Own notes/C1691 and sym5-fano-selmer/lean/Sym5FanoSelmer/UnitIndex.lean,
 related companion declarations, interface and audit. C1687 owns
 annotation alignment. No mathematical manuscript changes.
 
-* TODO Deduce the prime-to-seven unit index from both log matrices in sym5-fano-selmer
+* DONE Deduce the prime-to-seven unit index from both log matrices in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27c35-aa9b-76a7-b842-55ef483336ac
 :ADDED: [2026-12-15 Tue 17:17]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 17:29] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-- [ ] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md, the
+- [X] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md, the
   expert routing entry, annotation conventions and [[file:../C1681/index.org][C1681]].
-- [ ] Check both four by four log matrices, signs and determinant
+- [X] Check both four by four log matrices, signs and determinant
   residues. Show how distinct eigenvalues recover both projections.
-- [ ] Deduce finite index prime to seven in a finitely generated
+- [X] Deduce finite index prime to seven in a finitely generated
   integral module. Expose the exact arithmetic inputs still needed.
-- [ ] Guarded leaf and aggregate checks, exact axiom audit and
+- [X] Guarded leaf and aggregate checks, exact axiom audit and
   source correspondence. Obtain named directed review of a frozen
   revision, record issues, disposition and recheck. Use fresh Astra
   or Fable and the journal brief from C1681 for a cold read.
-- [ ] Review the entire owned closure. Run ej + tt and record the
+- [X] Review the entire owned closure. Run ej + tt and record the
   mystery ledger, trust boundary, replay and next gate. No export.
+
+[[file:2026-12-15-index.org][Two projections, finite quotient and stronger basis criterion]].

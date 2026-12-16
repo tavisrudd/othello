@@ -63,14 +63,14 @@ C1687 alone owns the approved annotation changes. No release or mirror work.
 :ADDED: [2026-12-15 Tue 16:28]
 :END:
 
-- [ ] [[file:../C1680/index.org][C1680]] establishes the package and two-functional test.
-- [ ] [[file:../C1682/index.org][C1682]] reconstructs the detector rows from marked inputs.
-- [ ] [[file:../C1683/index.org][C1683]] lifts the specified pair from the residue field.
-- [ ] [[file:../C1684/index.org][C1684]] proves the unit kernel and dimension bound with δ.
-- [ ] [[file:../C1685/index.org][C1685]] proves rational separation for the class-number ratio.
-- [ ] [[file:../C1686/index.org][C1686]] composes all five on one module and exposes every premise.
-- [ ] [[file:../C1688/index.org][C1688]] checks the equations behind the two coordinate changes.
-- [ ] [[file:../C1691/index.org][C1691]] derives the unit index bound from projected logs.
+- [X] [[file:../C1680/index.org][C1680]] establishes the package and two-functional test.
+- [X] [[file:../C1682/index.org][C1682]] reconstructs the detector rows from marked inputs.
+- [X] [[file:../C1683/index.org][C1683]] lifts the specified pair from the residue field.
+- [X] [[file:../C1684/index.org][C1684]] proves the unit kernel and dimension bound with δ.
+- [X] [[file:../C1685/index.org][C1685]] proves rational separation for the class-number ratio.
+- [X] [[file:../C1686/index.org][C1686]] composes all five on one module and exposes every premise.
+- [X] [[file:../C1688/index.org][C1688]] checks the equations behind the two coordinate changes.
+- [X] [[file:../C1691/index.org][C1691]] derives the unit index bound from projected logs.
 - [ ] [[file:../C1693/index.org][C1693]] proves the directed search cannot lose a short vector.
 - [ ] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [ ] Cross-check the terminal inventory and replay instructions against

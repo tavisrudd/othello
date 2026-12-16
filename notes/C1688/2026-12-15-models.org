@@ -1,0 +1,53 @@
+#+title: Two rational coordinate changes in sym5-fano-selmer
+#+date: 2026-12-15
+
+* Scope and proof
+
+The companion module =Sym5FanoSelmer.ReciprocalModels= at bba905577
+(with documentation clarified in 664dae211) covers lem:models.
+=Sym5FanoSelmer.ReciprocalModels.reciprocal_coefficients= proves the
+identity of Weierstrass equations over a field with z nonzero and
+different from five. Coefficients from the two definitions are
+multiplied by the square and cube of the indicated rational function.
+=Sym5FanoSelmer.ReciprocalModels.reciprocal_specialization= fixes both
+the reciprocal parameter and the square at −11.
+
+=Sym5FanoSelmer.ReciprocalModels.quotient_to_target= and
+=Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient= give actual
+elements of the group of admissible changes of variables transforming
+the actual equations. In Mathlib the change substitutes X = u²X′+r,
+Y = u³Y′ in these cases. Solving gives the paper's point maps.
+=Sym5FanoSelmer.ReciprocalModels.elliptic_models= proves ellipticity
+of all three rational models. The lemma needs these isomorphisms of
+equations. There is no additional assertion of a bundled morphism of
+schemes, degree-three isogeny, point functor or cohomological transport.
+
+* Evidence and directed review
+
+Sol and Terra at bba905577 independently checked both curves, target,
+scale, domains and the direction of the transforms against sections/02
+lines 91–132 and Mathlib VariableChange.lean at 571b8a8e54. Both
+support complete coverage. Terra's clarification of inverse directions
+is in 664dae211 and passed recheck. The row at 2fbc6a192 includes all
+12 public declarations, including definitions of the signed scale and
+each admissible change. Those are essential to interpreting the maps.
+
+Guarded leaf runs 20261216-000622-1d52bcc2 and 20261216-002123-98fa7911
+passed. Aggregate 20261216-001214-2ddb38e5 passed the trace gate and
+the 73-name audit, then 20261216-002510-72e14b01 passed with the revised
+comments and 83 declarations. Replay from the repository root with
+the guarded queue as in [[file:../C1686/2026-12-15-assembly.org][the assembly report]], selecting
+=Sym5FanoSelmer.ReciprocalModels= before the interface and axiom audit.
+The C1687 correspondence check and paper build preserved the printed
+PDF. No temporary axioms, new computations or exports.
+
+* Mystery ledger
+
+The ej + tt pass asked which parts of the maps the equations fail to
+distinguish. Reversing c fixes the transformed coefficients but negates
+the ordinate. Settled by including the scale value in the digest and
+testing reversal as a negative control. The more general equation
+identity still holds at singular specializations with defined
+denominators. This explains why those two exclusions suffice for it.
+No unresolved mystery in the lemma. The isogeny is separate work.
+These observations were sought in the review, with no incidental lead.

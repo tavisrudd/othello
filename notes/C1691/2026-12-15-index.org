@@ -1,0 +1,64 @@
+#+title: Two logarithm matrices and the integral index in sym5-fano-selmer
+#+date: 2026-12-15
+
+* Proof and coverage
+
+=Sym5FanoSelmer.UnitIndex= at e3ecb3f29 checks the two matrices with
+=Sym5FanoSelmer.UnitIndex.direct_det= and
+=Sym5FanoSelmer.UnitIndex.inverse_det=. The four rows have independent
+images by determinants 3 and 4 in the field with seven elements.
+=Sym5FanoSelmer.UnitIndex.span_of_logs= upgrades this to spanning in
+dimension four. =Sym5FanoSelmer.UnitIndex.projections= uses 2 + 4σ to
+recover the first summand, since 2+4·5 = 1 and 2+4·3 = 0 modulo seven.
+Subtract for the second. =Sym5FanoSelmer.UnitIndex.full_image= combines
+them. For any finitely generated abelian C and subgroup G admitting
+the stipulated lifts, the image of G fills the reduction. Only the
+inclusion of the kernel in 7C is assumed.
+
+=Sym5FanoSelmer.UnitIndex.index_of_logs= deduces surjectivity of
+multiplication by seven on C/G by subtracting a lift in G.
+=Sym5FanoSelmer.UnitIndex.finite_coprime= applies the determinant trick
+over ℤ to produce an annihilator congruent to 1 modulo seven. Hence the
+quotient is finite. Cauchy's theorem rules out seven dividing its order.
+Both steps apply to the actual quotient type. This is a fragment of
+lem:index-prime. The first determinant and the span implication also
+contribute to prop:unit-kernel.
+
+* Mystery ledger
+
+The ej + tt question was whether the index of the original subgroup
+needed to occur at all in the basis criterion. No. Every overgroup
+inherits the lifts. At c0ad4af8f the new theorem
+=Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs= in module
+=Sym5FanoSelmer.SelmerBasis= takes G to be the denominator subgroup
+𝒢′ itself. Finiteness, positivity and coprimality are derived. Use
+the same index in both slots of the shorter criterion and reflexive
+divisibility. The ratio and packing bound still concern the specific
+overgroup. They do not extend to all overgroups. The evidence gap
+is arithmetic. Relative units modulo signs, finite generation, the
+reduction and dimensions, both tables as evaluations, the lifts,
+the ratio, bound, enclosures and class-group comparison remain inputs.
+The first character space has not been identified with the embedding
+of the four units in the Selmer dimension bound. That identification
+is a natural further improvement. No incidental discovery.
+
+* Review and replay
+
+At e3ecb3f29 Sol and Terra independently compared all entries with
+sections/04, the checked-in unit certificate and weighting convention.
+The four places over 65731 use the lines P₁+iP₂ for 0 ≤ i ≤ 3.
+Both tables represent negatives since the unnormalized sum gives
+6 times the projection. For natural reduction lift the negatives
+of both the units and their translates. The companion guide records
+the conventions. Terra verified c0ad4af8f against cor:delta-zero
+and thm:selmer-basis. Both remain fragments. No correctness issue.
+
+Use the command in [[file:../C1686/2026-12-15-assembly.org][the assembly report]] with the new leaf
+=Sym5FanoSelmer.UnitIndex= before =Sym5FanoSelmer.SelmerBasis=.
+Guarded 20261216-002111-d6035b23, 20261216-002222-c01d4136 and
+20261216-002510-72e14b01 passed leaf, composed basis, interface,
+audit and trace validation. At 72a0c209a the log comparison passed
+for all 83 declarations. Three used no axioms, 30 used propext and
+Quot.sound, 50 also used Classical.choice. No project axioms. An
+isolated make check passed all eight groups and preserved the PDF
+and manifest. The next search leaves are excluded from this baseline.
