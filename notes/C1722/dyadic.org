@@ -1,0 +1,153 @@
+#+title: C1722 | The first dyadic test and its 105 flags
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27d4d-db7b-742b-9fa6-7b2aebcf28ee
+:ADDED: [2026-12-15 Tue 22:23]
+:END:
+
+Take the \(F=k(\sqrt{-3})\) variant of [[file:two-primes.org][the 71 test]] with
+the local characters of [[file:split-two.org][the split prime above 2]]. Write
+\(O=\mathbf Z_2[\zeta_3]\), \(\mathbf f=O/2=\mathbf F_4\),
+\(K=\mathrm{GL}_6(O)\), and
+\(H=\mathrm{GL}_3(\operatorname{Frac} O)\) acting on A in
+\(A\oplus B=O^3\oplus O^3\), with B fixed. Here A denotes
+the last three coordinates of the hermitian model. Work
+over a splitting residue field of characteristic 29, or
+an integral coefficient extension. Let J be the inverse
+image of a flag parabolic of block sizes \((2,2,2)\).
+Take the character
+\[
+   \theta=\chi\circ\det\ \cdot
+    (\xi\circ\det_1)(1\circ\det_2)(\xi^{-1}\circ\det_3)
+\]
+of J, with \(\xi\) of order three on \(\mathbf f^\times\)
+and \(\chi=\chi_{-1}\circ N\) on O-units. Put \(K'=\ker\theta\).
+The inverse character convention works with the corresponding
+inversions throughout. We make a statement about this chosen
+coefficient space. It supplies neither a classification of
+residual systems nor an assertion of automorphic occurrence.
+
+For translates with a fixed lattice L, the \(\theta\)-part
+of the formal local surface tests is computed by stabilizer
+coinvariants of the character induction from J to K, in a
+frame for L. Indeed changing the frame on the right by K
+and then quotienting by \(K'\) records a flag with its
+character fibre. A change by an H-element preserving L
+is a reparametrization of the same surface. This follows
+on the actual Shimura sources by right translation, with
+their full intersection levels. Thus any arithmetic test
+factors through these formal relations. The K-quotients
+in use have order prime to 29 since 4 has order 14 modulo
+29 and the kernel is pro-2. In particular character
+projections, averaging and passage between invariants
+and coinvariants cause no loss. Our count gives an upper
+bound before global relations.
+
+* Minimum lattice displacement
+:PROPERTIES:
+:ID: org:01a27d4d-db7b-742b-9fa6-7b29277f2491
+:ADDED: [2026-12-15 Tue 22:23]
+:END:
+
+Normalize \(L\cap A_{\rm frac}=A\) by H and fix its projection
+onto \(B_{\rm frac}\) as B (or use any basis of that projected
+lattice). Then L is determined by a map
+\(B\to A_{\rm frac}/A\), up to the integral left action.
+Use elementary divisors \(\lambda_i\ge0\) of its finite image,
+including zeros. If any \(\lambda_i=0\), scale the unused
+axis in A by a unit \(1+2t\) with
+\(\operatorname{Tr}_{\mathbf f/\mathbf F_2}\bar t=1\).
+This acts trivially on \(L/2L\), but its determinant has
+\(\chi=-1\) by the norm modulo four. Thus every flag fibre
+is killed. In particular all integral translates of the
+standard source give zero. This obstruction is specific
+to the stated character.
+
+The minimum remaining length is three. Then all exponents
+are one and, after choosing frames, L is the superlattice
+\[
+         L=\{(x,y)\in(2^{-1}A)\oplus(2^{-1}B):
+                                                  x-y\in A\}.
+\]
+Use the pure A vectors and half-diagonal vectors
+\(g_i=(e_i,e_i)/2\) as basis, writing
+\(L/2L=A_{\rm pure}\oplus G_0\) for their reductions in this order.
+The H-stabilizer is \(1+2M_3(O)\). Its reduction on L
+takes \(1+2X\) to
+\[
+               u_{\bar X}=\begin{pmatrix}1&\bar X\\0&1\end{pmatrix},
+             \qquad
+  \chi(\det(1+2X))=(-1)^{\operatorname{Tr}_{\mathbf f/\mathbf F_2}
+                                            \operatorname{tr}\bar X}.
+\]
+The latter formula follows by expanding determinant and norm
+modulo four. The action therefore reduces to a full-rank
+additive character of the abelian group of upper blocks.
+The kernel at this stage acts trivially.
+
+* The surviving flags
+:PROPERTIES:
+:ID: org:01a27d4d-db7b-742b-9fa6-7b28d7e4e21e
+:ADDED: [2026-12-15 Tue 22:23]
+:END:
+
+Let \(0=F_0\subset F_1\subset F_2\subset F_3=L/2L\)
+have increments two. Put \(A_i=F_i\cap A_{\rm pure}\) and
+\(B_i=\operatorname{pr}_{G_0}F_i\), using subscripts 1
+through 3 here and setting the initial flag terms to zero.
+Identify the two ambient three-spaces by the displayed bases.
+The upper blocks act transitively on flags with fixed two
+induced filtrations. Indeed choose a basis of the projection
+adapted to its filtration and lift each new vector at its
+first occurrence. Changing the lifts is precisely one upper
+block. The stabilizer consists of X with \(X B_i\subset A_i\)
+for every i. Its action on the three successive quotients
+is unipotent and all tame determinant characters there are
+trivial.
+
+Consequently this orbit contributes one dimension just when
+\[
+                   A_i\subset B_{i-1}\quad (1\le i\le3),
+                  \qquad B_0=0.                 \tag{F}
+\]
+Indeed on a basis vector first entering the projection at
+step i the image under X can be any vector in \(A_i\).
+The corresponding diagonal coefficient must vanish for all
+those choices, since multiplication by arbitrary field scalars
+and nondegeneracy of the trace pairing detect any nonzero
+coefficient. Running over the steps at or after i gives (F),
+and conversely (F) makes the matrix strictly triangular.
+
+Thus \(A_1=0,\ \dim B_1=2,\ B_2=G_0,\ \dim A_2=1\)
+and \(A_2\subset B_1\). These are exactly the complete
+flags in the common three-space. There are
+\[
+                   (4^2+4+1)(4+1)=105
+\]
+of them. Explicitly choose a basis adapted to the line and
+plane and take \(F_1=\langle g_1,g_2\rangle\),
+\(F_2=\langle g_1,g_2,g_3,e_1\rangle\). The allowed upper
+block in its stabilizer has just entry \((1,3)\) free,
+and trace zero. Taking the superlattice alone without the
+flag check would miss the character obstruction.
+At this flag the index in the original H compact is
+\(\#\mathrm{GL}_3(\mathbf f)\,4^8\), since the allowed
+upper blocks are a line in dimension nine.
+
+There is also a representation description. The simultaneous
+diagonal \(\mathrm{GL}_3(O)\) preserving the graph normalizes
+the stabilizer calculation and preserves the trace character.
+On the displayed flag the upper triangular subgroup acts
+by the three characters \((\xi,1,\xi^{-1})\) of the diagonal:
+the first quotient uses entries one and two, the last uses
+two and three, and the common wild factor sees a square.
+Thus the formal quotient is the finite principal series
+induced from that Borel character, up to dual convention.
+Its intertwining algebra has dimension one by the Bruhat
+decomposition, since the characters are distinct. It is
+irreducible by semisimplicity. This is a local calculation.
+The full group need not act on the result of global arithmetic
+evaluation. Do not replace the 105 inputs by a single global
+nonvanishing claim.
