@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1695
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved TavisRudd.Papers for the per-paper Lean package and requested the cubic-stabilization-m1 claim-audit method
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c4e-b841-70e0-b9d8-02970e1b8d52
+:ADDED: [2026-12-15 Tue 17:44]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 17:44]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 17:44]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1695 — Adopt TavisRudd.Papers.Sym5FanoSelmer and pin elaborated reviewer types
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c4e-b841-70e0-b9d8-029648f4b7fc
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+Adopt TavisRudd.Papers.Sym5FanoSelmer and pin elaborated reviewer types
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c4e-b841-70e0-b9d8-02956cad3755
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+Own the namespace, local module paths, package configuration, audit
+and reviewer inventory in sym5-fano-selmer/lean. C1687 owns the
+correspondence with existing relative TeX labels.
+
+* TODO Adopt TavisRudd.Papers.Sym5FanoSelmer and pin elaborated reviewer types
+:PROPERTIES:
+:ID: org:01a27c4e-b841-70e0-b9d8-0294fd1543ed
+:ADDED: [2026-12-15 Tue 17:44]
+:END:
+
+- [ ] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md and
+  notes/formal-annotation-conventions.md. Use [[file:../C1681/index.org][the group standards]].
+- [ ] Verify each old declaration and its references before moving.
+  Preserve per-paper ownership, pins and relative macros. Compare
+  source, elaborated type and transitive axioms across the rename.
+- [ ] Rebuild all leaves in dependency order under the guarded queue,
+  then check interface, audit, exact correspondence and mutation tests.
+- [ ] Pin the named directed review, disposition and recheck. A cold
+  read requires fresh Astra or Fable with the journal brief. Record
+  ej + tt and remaining gates. No export or release.
