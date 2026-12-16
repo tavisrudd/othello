@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1764
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author approved proceeding with C1761 and C1763 and asked for connections to skewness.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 11:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 11:36]
+  Note: Both results integrated, cold reviewed and exported to verified local v0.2.0 at 59cb71e. Cross-paper derivations in connections.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -37,11 +41,19 @@ Private C1764, CLI lifecycle, channel-information-profiles sources,
 metadata, PDF and matching summary and local mirrors. Freeze the new
 proofs for cold reads. Require validation before export.
 
-* TODO Integrate prescribed ties and local simulation into channel-information-profiles
+* DONE Integrate prescribed ties and local simulation into channel-information-profiles
 :PROPERTIES:
 :ID: org:01a2801c-964b-728a-a6a1-7b7217548820
 :ADDED: [2026-12-16 Wed 11:28]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:36] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Integrate [[file:../C1761/report.org][prescribed ties]] and [[file:../C1763/report.org][local simulation]]. Check connections
 separately. See [[file:brief.org][approved scope]].
+
+[[file:checks.org][Verification and review disposition]], [[file:sources.org][source checks]],
+[[file:connections.org][cross-paper derivations for C1760]]. Local v0.2.0 at 59cb71e.

@@ -46,6 +46,7 @@
 - [2026-12-16 Wed 11:14] [[file:../C1761/index.org][C1761]] — Prescribed ties characterized by two one-letter tests. Every realizable two-channel profile allows arbitrary positive input information. Private proof in report.org.
 - [2026-12-16 Wed 11:23] [[file:../C1762/index.org][C1762]] — Seven review points addressed. Local v0.1.1 at ab02b09, verified. No publication.
 - [2026-12-16 Wed 11:25] [[file:../C1763/index.org][C1763]] — One-prior comparison and two linear tests for local equivalence. Private report, priority open.
+- [2026-12-16 Wed 11:36] [[file:../C1764/index.org][C1764]] — Both results integrated, cold reviewed and exported to verified local v0.2.0 at 59cb71e. Cross-paper derivations in connections.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

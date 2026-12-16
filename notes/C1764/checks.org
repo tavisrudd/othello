@@ -129,3 +129,26 @@ Both disclosure blocks equal repair-prices. Original citation and license
 preserved. Abstract matches README, Zenodo description and portfolio.
 Portfolio checker passed. Unchanged ten public paths, zero exporter
 findings. Author controls all pushes, site activation and deposits.
+
+Local paper mirror 59cb71e, lightweight v0.2.0. Export verify passed
+with 14 tracked files. Clean mirror pinned make check and PDF byte
+comparison passed. Summary 2a15ab2, README and abstracts byte checked.
+Pages preview still reports would-enable. No remote updates.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28024-50bf-7291-9e04-7d5e728b6b98
+:ADDED: [2026-12-16 Wed 11:36]
+:END:
+
+The binary-input consequence settles why a confidence bit can improve
+every finite cut while leaving equal-prior classification unchanged.
+In two dimensions two distinct laws already span the input space.
+The [[file:connections.org][cross-paper deductions]] also identify the risk curvature from the
+skewness periods, encode normalized weights in one finite experiment
+and read the entire repair invariant using one law. These were requested
+connections. No separate incidental lead. A general length bound for
+arbitrary noisy separation and simultaneous ties with other prescribed
+coordinates remain outside these results. The two linear systems
+assume the input law is given. Neither the literature comparison nor
+the directed reads warrant a priority claim.
