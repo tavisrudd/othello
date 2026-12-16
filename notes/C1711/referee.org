@@ -1,0 +1,231 @@
+#+title: C1711 | Referee report on the degree-29 transfer
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f07405e9b124
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Cold mathematical read of base.org, period.org, geometry.org, odd.org and
+denominator.org at 6e5026453. I take the intended audience to be specialists
+in automorphic forms and Selmer groups. The question is whether a nonzero
+finite rational 29-adic class for the critically twisted symmetric fifth
+forces a central zero after imaginary quadratic base change.
+
+More precisely, for non-CM E over Q with good reduction and full mod-29
+image and for every imaginary quadratic M inert at 29, the conclusion is
+
+  L(3,Sym⁵ E) L(3,Sym⁵ E ⊗ χ_M) = 0
+
+in classical normalization if H¹_f(Q,Sym⁵ V₂₉(E)(−2)) is nonzero.
+Here V₂₉ is the rational Tate module. The contribution is to transfer the
+integral reciprocity proof in =sym5-fano-selmer= to a real cyclic layer
+of degree equal to the coefficient prime, with an inert coefficient place
+downstairs. A separate compactness argument bounds the loss in the
+coefficient map using two finite depths.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f073fd925cb9
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+The result would apply one fibre at a time. It separates a question about
+two analytic values from the construction of a Selmer class. If the first
+value is nonzero, every allowed companion vanishes. The result alone
+neither selects a vanishing factor in general nor counts fibres. The
+costs in the proof can vary with the fibre, the companion and the chosen
+layer. This distinction is useful in applications where a single constant
+across a family would be difficult to justify.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f072abe01b7a
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+I found no additional conjectural hypothesis in the transfer. This
+judgment takes the cited theorems and the indicated arguments of
+=sym5-fano-selmer= as inputs. It includes the common-tail theorem of
+=odd-symmetric-nonvanishing=, whose statement I checked for both seeds.
+It does not certify those two works independently. In particular the
+first descent uses the matching argument in the proof of Labesse 5.1,
+and the even incidence calculation uses the direct count in the manuscript.
+Neither can be replaced simply by quoting the nearest theorem statement.
+
+** Choice of field, test vectors and primes
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f071377cbeed
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Take the larger threshold of the two seeds and the eventual splitting
+threshold of the finite list. Degree 29 occurs arbitrarily late. The
+determinant remains unrestricted by unramifiedness at 29, and abelian
+restriction preserves the commutator. This gives both the self-twist
+test and the freedom to prescribe the elliptic part outside G_F over k.
+Primitivity over Q survives restriction since −I kills invariants at
+every depth. This also supplies a cocycle over k for the square test.
+The odd adjustment through the joint kernel preserves its translation.
+The power 7·29^j is coprime to six, and 28·29^j is coprime to three.
+These are the two distinct permutation requirements in base.org.
+
+The principal term in the first descent is kept while varying the
+spherical tests, including the 29-adic tests. Labesse's degree condition
+is met. In the noncompact application the ordinary lower bound is 261,
+equal to the sum of the 29 upper bounds. In the compact applications
+properness gives both bounds. In each case the split testing prime has
+local degrees one. The torus constants inject even if evaluation fails
+to give an equivariant retraction. The inert oscillator calculation has
+strictly positive exponent (m−3−h)/2 for h≤2 in both ranks. The open
+stratum gives the reciprocal pairs, twisted in odd rank by a locally
+quadratic character. Thus the coefficient places can stay hyperspecial.
+
+One t must serve every conjugate in the odd genericity test. The use of
+the external tensor over all 29 places above t supplies exactly this.
+Keeping a single rank-six vector while translating the other member of
+the dual pair preserves the period identity and its rank-six level.
+Taking the product of that level with a deep normal subgroup in rank
+seven gives equality of intersection. Conjugate both test vectors for
+the bilinear counting convention before fixing integral multiples.
+There is now a fixed coefficient DVR and a finite period valuation a′.
+
+** Odd invariance and graph
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f070c72e3b38
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+There is no circular use of the odd functional. First use concentration,
+the split polynomial and the local incidence lift. Compare occurrences
+within each full finite Hecke module receiving the lift. Equivariance
+away from the moving prime identifies the good factors for doubling.
+For conservation even the finite components at the changed level agree
+within that module. The 28 compact factors all require signature (3,3).
+The product formula therefore compares the determinant signs at the
+single remaining place. Allen 2.1.2 supplies the labelled weights.
+The first list shifted by 1−3 and the conjugate list shifted by −3
+both omit zero. The scalar of order t−1 separates the two summands,
+and testing its first seven powers removes extensions on the remaining
+one. Only now contract the arithmetic graph globally.
+
+At the modified place the reflexive closure is F and the residue
+degree is two. Taking all components at one auxiliary index is exact
+on transported families. The degree-eleven row therefore survives
+integrally. On the strict trait the base filtration stops at one,
+so contraction on that row is by the geometric odd functional.
+The extension to the model uses the actual lift. This distinction
+preserves the torsion on which the valuation estimate depends.
+With exactly one vanishing residual x_i, the surviving product in D
+is multiplied by a unit. The estimate concerns annihilators of d,
+which is sufficient for the subsequent quotient argument.
+
+** Uniformity and reciprocity
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f06f666beb82
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Fix Σ before n, including all fixed omitted places and their conjugates.
+LTXZZ Remark 5.2.8 covers the other 28 places above the moving rational
+prime. Killing x removes the last new inertia. The exceptional sets
+for polynomial identities may change with the level since only density
+at each individual level is used. They do not enlarge Σ.
+
+Reduction maps on the finite D_j suffice. If primitive classes existed
+at arbitrarily great depth, finite branching would give a compatible
+primitive system. Scalar invariants lift, so its integral class survives
+rationalization. The local extension test and index-two descent then
+contradict Allen A(1). Its geometric kernel tests at the places above
+29 and the adequate-image criterion is available over F(μ₂₉).
+
+For the tangent injection, a finite specialization need only be a
+quotient of finitely many copies of the joint lattice reduced to finite
+precision. The target coefficient algebra is finite as a module via
+the specialization. Taking coordinates in a fixed integral basis
+commutes with reduction. Thus a cyclic factor of length at least eJ₀
+would give a homomorphism still nonzero modulo 29, while the socle
+at the first depth bounds the number of factors by r. Both r and J₀
+depend only on the fixed problem. This proves the required bound
+r(eJ₀−1) even for a ramified coefficient DVR.
+
+The zero intersection in U/xU permits the annihilator estimate to
+pass to the target quotient. For m=en greater than a′+h₀+eb the
+nonzero singular pairing survives. A single detecting character
+works globally, with the local finite pairing tested over Z₂₉.
+The widths ten and five occur in different applications of LTXZZ.
+No inverse different loss at 29 remains. This supplies the contradiction
+for the two initial nonvanishing assumptions.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f06efa0dcf60
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+The strongest passages are the distinction between the two torus
+constructions and the use of reduction in the tangent bound. The five
+documents are readable as an audit alongside the earlier proof. A reader
+attempting to reconstruct a single argument has to reorder geometry.org
+and odd.org and infer when the fixed choices end.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f06dfdc84d46
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+No blocking defect found for this private transfer. For a manuscript
+give one ordered proof with explicit references for the inherited
+calculations. In particular distinguish the fixed period and Σ from
+the level-dependent split exclusions and place the local incidence
+construction before the proof of global odd invariance. This is the
+main organizational revision I recommend.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f06c950f1097
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+1. Spell out both symmetric-fifth values in the opening of base.org.
+   The phrase about central values for E could suggest the degree-two
+   L-function. Use inertness in the assembled statement, reserving
+   unramifiedness for the initial reduction.
+2. Keep the primitive class chosen over Q throughout. The observation
+   about making it primitive over F in geometry.org is unnecessary
+   and in isolation leaves the origin of the affine action over k unclear.
+3. Use separate letters for 29 and the moving prime throughout, and
+   retain the distinction between depths n and en.
+
+* Editorial recommendation and evidence boundary
+:PROPERTIES:
+:ID: org:01a27cf1-6931-7755-8ce8-f06bfb058132
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Accept the transfer for use in the private mathematical argument, with
+minor clarifications. The independence of the denominator and the
+compatibility of the local and global uses of the odd class justify this
+recommendation. This report concerns the transfer only. A submission
+would require reading the assembled proof including its inherited parts.
+
+I checked selected passages of =sym5-fano-selmer= on the two descents,
+type and level, inert oscillator, square choice, dual test convention,
+boundary, spectral reconstruction, trace algebra and coefficient map.
+I used cached primary text excerpts for the following checks, with
+PDF hashes matching the corresponding entries in period.org,
+geometry.org and odd.org.
+
+- =Labesse-CBCM-2011=, §5.1 through Corollary 5.3.
+- =arXiv:2309.08705=, Assumptions 1.8, 1.15, Remarks 1.9, 1.16,
+  Theorem 5.2.
+- =arXiv:1912.11942=, Definitions 2.2.4–5, Lemmas 2.2.6–7,
+  Definitions 3.3.2–4 and 3.5.4, Remark 5.2.8, opening of 5.11.5.
+- =arXiv:1411.7661=, Theorem A and the polarization and weight
+  conventions through Theorem 2.1.2.
+
+I did not independently rederive the local incidence products, the
+doubling integrals, the geometric split correspondence or the imported
+classification results. I made no priority assessment.
