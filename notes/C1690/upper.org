@@ -1,0 +1,355 @@
+#+title: C1690 · Recovering the rank at 29 from nontrivial finite twists
+#+date: 2026-12-15
+
+* Two upper tests
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0d02499f853
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+Put \(p=29,\ T=\mathrm{Sym}^5 T_p(176c2)(-2),\ V=T[1/p]\),
+\(F=\mathbf Q(\sqrt 3,\sqrt{-11})\) and \(k=\mathbf Q(\sqrt 3)\).
+Use the discrete Selmer group S of [[file:../C1677/control.org][C1677]], with the local
+images from rational Bloch–Kato conditions. Denote the quotient
+by the maximal divisible subgroup by Ш. Write
+\(r=\dim H^1_f(\mathbf Q,V)\). The three companion vanishings
+give the same rank over F. They leave the size of \(S(F)[p]\)
+open. The following are conditional tests for the missing upper
+bound. There is no new numerical input here.
+
+1. In the anticyclotomic family of [[file:lower.org][the lower test]], take
+   any nontrivial character θ of order a power of p over F.
+   Write \(\mathcal O=\mathbf Z_p[\theta]\), π for a uniformizer,
+   and \(S_\theta\) for the corresponding discrete group over F.
+   With \(n_\pm=\dim_{\mathbf F_p}S(F)[p]^{c=\pm1}\) for
+   \(c\in\mathrm{Gal}(F/k)\) nontrivial,
+   \[
+     2r\ \le\ 2\max(n_+,n_-)
+        \ \le\ \ell_{\mathcal O} S_\theta[\pi^2].
+   \]
+   In particular one θ of rank zero with length at most six at
+   depth two proves \(r=2\). Indeed the lower test gives even
+   parity and the Fano class gives positivity. With length at
+   most four the upper bound two holds without knowing the
+   twist rank. This tests the number of elementary divisors and
+   how many survive to a second step. A bound on the largest
+   elementary divisor alone does not supply the test.
+2. For every \(b,m,d\ge1\), put \(H=(\mathbf Z/p^m)^d\).
+   Arbitrarily far out in the 29-primary part of the common
+   abelian tail there is a quotient H with field L such that
+   simultaneously for the untwisted system and all three
+   quadratic companions D,
+   \[
+     S_D(L)[p^b]\ \simeq\
+       S_D(\mathbf Q)[p^b]\otimes_{\mathbf Z/p^b}
+                         (\mathbf Z/p^b)[H].
+   \]
+   These are H-module isomorphisms. Every character ψ on this
+   quotient satisfies
+   \[
+     S_{D,\psi}[p^b]\ \simeq\
+         S_D(\mathbf Q)[p^b]\otimes_{\mathbf Z_p}\mathcal O_\psi
+   \]
+   over the integers of its own value field. The same assertions
+   hold with base F and the family of the first test. The quotient
+   depends on the depth b. This extends the residual character
+   identity of C1677 to arbitrary p-power depth on selected
+   quotients, including the integral group ring at that depth.
+
+Thus, for a companion already known to have rank zero on the
+common tail, nonzero bottom torsion would survive there to its
+*full* exponent on arbitrarily large quotients. Conversely take
+just \(m=d=1\), keep D trivial, choose such a quotient at every
+depth b and take *any* nontrivial character \(\psi_b\) on it.
+With \(e=p-1\) we have
+\[
+ r_{\psi_b}+\frac{\ell_{\mathcal O_{\psi_b}}
+                     Ш_{\psi_b}[p^b]}{eb}
+       =r+\frac{\ell_{\mathbf Z_p}Ш(\mathbf Q)[p^b]}{b}
+       \longrightarrow r .
+\]
+Over F replace the last Ш by Ш(F), retaining r. A uniform
+upper bound two for the left side on even a subsequence suffices.
+More precisely an upper bound strictly below three for its
+liminf suffices. Rank-zero twists selected at growing depths
+would have to carry at least \(ebr\) units of torsion length.
+These are consequences of divisibility and finiteness of the
+quotient as in C1677. The individual isomorphisms above need
+no rational vanishing.
+
+* The residual lifting obstruction
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0cf74b6cf37
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+Take base \(K=\mathbf Q\) with any one of the four twists built
+into T, or K=F with the original T. Let Σ comprise infinity,
+places above \(2,3,11,p\) and the ramified primes of any finite
+quotient under consideration. Use exactly the order-four tail
+of [[file:../C1677/control.org][the integral control proof]] in the rational case, and the
+acyclic split pairs from [[file:lower.org][the anticyclotomic construction]] over F.
+Each varying character is trivial at all p-adic places.
+Write \(M=T/p\). Global invariants vanish. All finite places in
+Σ outside p have zero residual local cohomology by the four
+local tests in [[file:../C1677/exponent.org][C1677]], restriction to F of degree prime to p
+for the quadratic twists, and the choice of new primes.
+Use modified cohomology at infinity, which vanishes here.
+
+Let \(n=\dim S(K)[p]\). For \(v\mid p\), call \(B_v\) the
+inverse image of the finite subspace in \(H^1(K_v,T)\), and
+\(U_v\) its image in \(H^1(K_v,M)\). The latter is self-dual.
+Indeed Bloch–Kato duality and the alternating polarization give
+isotropy by reduction. The rank of \(B_v\) is half the rational
+local dimension, and it contains all integral torsion. Its
+quotient in integral cohomology is free. The p-torsion of
+integral H¹ has dimension
+\(\dim H^0(K_v,M)-\dim H^0(K_v,V)\) by the multiplication
+sequence. Local Euler characteristic and self-duality now give
+half the residual dimension for \(U_v\).
+
+Write
+\[
+  a=\dim\ker\left(H^2(G_{K,\Sigma},M)\to
+                            \bigoplus_{v\in\Sigma}H^2(K_v,M)\right),
+\quad
+  u=\dim\operatorname{coker}\left(H^1(G_{K,\Sigma},M)\to
+             \bigoplus_{v\mid p} H^1(K_v,M)/U_v\right).
+\]
+Then \(a+u=n\). In fact the kernel defining a is dual to
+the strict residual Selmer group, and the cokernel defining u
+is dual to the image of localization of the residual Selmer
+group inside \(\bigoplus U_v\). Both follow from
+[[https://www.numdam.org/item/AST_2006__310__R1_0.pdf#page=123][Nekovář, Selmer complexes, §§5.1.4 and 5.1.6]] by duality of the
+localization maps and orthogonality. Explicitly, the annihilator
+of global H¹ in the direct sum of local H¹ is the image of the
+dual global H¹. Intersect with the local finite subspaces to
+obtain the second assertion. Over F take Σ stable under c.
+These equalities hold separately in each sign, since the
+pairings are invariant for the action of c. Use conjugation
+on cohomology and the given extension of M over k.
+
+Here is the precise coefficient functor used below. For G any
+of the finite abelian p-quotients, set \(R=(\mathbf Z/p^b)[G]\).
+For a finite R-module P give \(T\otimes P\) the diagonal
+action via the quotient on P (tensor over \(\mathbf Z_p\)).
+Define \(\mathcal S(P)\) inside global H¹ of \(G_{K,\Sigma}\)
+by the local images of \(B_v\otimes P\) above p. There is no
+further condition in Σ. A composition series with trivial
+residual factors and dévissage show that global H⁰ and the
+acyclic local terms still vanish.
+
+For \(P=\mathcal O_\psi/p^b\) with character action, this is
+the discrete Selmer group killed by \(p^b\). Indeed global
+lifting from torsion is unique by vanishing of invariants.
+Locally at p, if the discrete image of a finite class is the
+projection of a rational finite class z, then \(p^b z\) lifts
+integrally to a finite class. Subtract its reduction. The
+remaining discrepancy comes from a discrete invariant by the
+multiplication sequence, hence from integral H¹ torsion by
+the connecting map for lattice, vector space and quotient.
+This proves the image description, also with any power of
+a uniformizer instead of \(p^b\). At good places outside Σ
+the condition is unramified by the weight and divisibility
+argument of [[file:lower.org][the lower test]]. Thus \(\mathcal S(\mathbf F_p)\)
+is the claimed socle. For the regular P=R use Shapiro, with
+split completions at p, to get \(S(L)[p^b]\) for the field
+cut out by G. Either convention for the regular action gives
+the same conclusion by inversion.
+
+The functor \(\mathcal S\) is left exact. To see the local
+point, the quotient of \(H^1(K_v,T\otimes P)\) by the indicated
+image is an extension of
+\(\operatorname{Tor}^{\mathbf Z_p}_1(H^2(K_v,T),P)\) by
+\((H^1(K_v,T)/B_v)\otimes P\). This follows from a finite
+free resolution of P over \(\mathbf Z_p\), since the local
+action on P is trivial. Both outside functors preserve injections
+by global dimension one and freeness respectively. The global
+H¹ functor is left exact by vanishing of H⁰. Taking the kernel
+of localization gives the assertion.
+
+For a small extension \(0\to J\to P'\to P\to0\) with J
+killed by the maximal ideal of R, lifting \(s\in\mathcal S(P)\)
+has two successive obstructions.
+
+- The global connecting class in H² with coefficients \(M\otimes J\)
+  vanishes locally since finite local classes lift by definition.
+  It lies in the a-dimensional kernel tensored with J.
+- If the first obstruction vanishes choose a global lift.
+  Its singular local components descend uniquely to components
+  for J by the local injection just proved and the long exact
+  sequence, after subtracting finite local lifts. Their class in
+  the u-dimensional cokernel tensored with J is independent of
+  the global lift. Vanishing permits adjustment by global H¹ of
+  \(M\otimes J\), giving a Selmer lift.
+
+These obstructions are linear on their successive domains and
+natural for pushout of J.
+
+* The second step for one anticyclotomic character
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0ceaa6bd6b2
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+Work over F. Use \(P'=\mathcal O/\pi^2\) with action θ,
+\(P=\mathbf F_p\), \(J=(\pi)/(\pi^2)\). The ramification
+index is at least two. Let c act on the coefficients by
+\(\zeta\mapsto\zeta^{-1}\), compatible with inversion in the
+Galois group. Thus it acts positively on P and negatively on J.
+The two lifting obstructions for a positive class live in the
+*negative* parts of the two original spaces, with combined
+dimension \(n_-\), and conversely. The image of reduction to
+the socle has dimension at least \(|n_+-n_-|\). Its kernel
+has dimension \(n_++n_-\) by left exactness, proving the bound.
+No assertion about nondegeneracy of the resulting pairing
+between opposite signs is needed.
+
+* Uniform relation bound
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0cddb8e6c79
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+The key point for the second test is a bound independent of
+the number of ramified primes. There is a presentation functorial
+in P in the following sense. For a fixed G and b there is an
+R-module X with at most n generators and n relations such that
+\[
+                  \mathcal S(P)=\operatorname{Hom}_R(X,P)
+\]
+up to natural isomorphism. Indeed R is self-injective, by the
+perfect pairing taking the identity coefficient of a product
+into \(\mathbf Z/p^b\), then into \(\mathbf Q_p/\mathbf Z_p\).
+Finite R-modules therefore embed in finite free modules by
+dualizing a free cover of the dual. Take
+\(X=\operatorname{Hom}_R(\mathcal S(R),R)\), finite by
+global cohomology finiteness. Double duality gives the formula
+on free modules naturally for every matrix. Apply left exactness
+to an embedding followed by an embedding of its cokernel to
+obtain it on arbitrary P. Maps between P's extend to the free
+modules by injectivity, giving naturality.
+
+Let \(\mathfrak m\) be the maximal ideal. Reduction to the
+residue field now gives n minimal generators. Write \(D_0\)
+for the kernel of a minimal cover \(R^n\to X\), and set
+\(J=D_0/\mathfrak m D_0\). Apply the two lifting obstructions
+to the identity of X for
+\[
+               0\to J\to R^n/\mathfrak m D_0\to X\to0.
+\]
+The first obstruction cuts out a subspace of \(J^\vee\) of
+codimension at most a by contraction. Equivalently quotient J
+by the span of its at most a coefficient vectors. On this
+quotient the second obstruction removes at most u more vectors.
+If \(\dim J>a+u\), some nonzero functional on J would push
+the extension to a split one, since lifting the identity means
+a section. But such a splitting would extend that functional
+to \(R^n\to\mathbf F_p\), impossible as \(D_0\subset
+\mathfrak m R^n\). Thus at most n relations suffice by Nakayama.
+
+* Selecting the quotient at full depth
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0cc7c218eba
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+Take \(G=(\mathbf Z/p^m)^{dN}\) from disjoint factors of
+the given tail, divided into d consecutive blocks. Larger
+cyclic factors may first be quotiented to the prescribed order.
+Use one presentation matrix for each system required, padding
+with zeros to \(n\times n\) for its own n. Write
+\(w=\sum n^2,\ h=|H|,\ D=b(1+d(p^m-1))-1\).
+It suffices to take
+\[
+                     N>D\,w\,h\,(p^b-1).
+\]
+
+Construct \(G\twoheadrightarrow H\) one block at a time,
+sending unassigned blocks to zero. In block j send generator
+i to \(h_j^{x_i}\), where \(h_j\) generates the j-th cyclic
+factor and \(x_i\) ranges from 0 to \(p-1\). Require that
+every matrix entry stay unchanged from before this step in
+\(R_H=(\mathbf Z/p^b)[H]\). The change is a function
+\(f:\mathbf F_p^N\to A=(R_H)^w\) with \(f(0)=0\).
+It is a sum of functions each involving at most D variables.
+Indeed expand each group monomial by writing
+\(h_j^{u_i x_i}=1+(h_j^{u_i x_i}-1)\). The augmentation
+ideal of \(R_H\) has power \(D+1\) zero, since modulo p
+it is generated by d commuting elements whose \(p^m\)-th
+powers vanish. Thus all terms using more variables vanish.
+
+For clarity, in \(\mathbf F_p[A]\) write the basis element
+\([f(x)]\) as a product of \(1+([f_I(x)]-1)\) over the
+summands just obtained. The additive group A is a product
+of wh copies of \(\mathbf Z/p^b\), so any product of more
+than \(wh(p^b-1)\) augmentation factors is zero by the same
+argument. Every surviving term misses a variable. Summing over
+all x now gives zero in this group algebra. The coefficient of
+\([0]\) says that the number of solutions of \(f(x)=0\) is
+divisible by p. One is zero, so take a nonzero one. At least
+one exponent is a unit, and the j-th factor is covered.
+This completes the induction.
+
+After all d steps the matrices over \(R_H\) are their scalar
+augmentations, which present the functors at the bottom.
+The kernels obtained by applying Hom to the presentations
+therefore extend by scalars for every coefficient module free
+over \(\mathbf Z/p^b\) with action through H. Apply this to
+the regular module and to each character ring modulo \(p^b\)
+to prove the assertions. Extra primes of Σ with trivial action
+do not affect the bottom or intermediate groups by acyclicity.
+
+* Why rank vanishing and restriction alone cannot close the gap
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0cb1da54c11
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+Consider an algebraic control model on a countable product of
+cyclic p-groups with chosen generators \(g_j,\ j\ge1\).
+For every finite quotient G put \(R_G=\mathbf Z_p[G]\) and
+\[
+  \delta=\sum_{j\ge1}p^{2j}(g_j+g_j^{-1}-2),\qquad
+  X_G=(R_G/\delta R_G)^{2s}.
+\]
+Each finite quotient sees finitely many summands. These modules
+commute with coinvariants, so their discrete duals have exact
+restriction control. Augmentation gives free rank \(2s\), with
+s arbitrary. Every nontrivial character has rank zero. Indeed
+a nonzero summand of the evaluation has p-valuation
+\(2j+2/\varphi(\operatorname{ord}\psi(g_j))\), so the first
+nonzero term wins. This works even if one asks for inversion
+symmetry and paired elementary divisors. All three companion
+systems can independently be zero. Alternatively use
+\((R_G/p^a)^{2t}\) for any one companion to retain finite
+torsion with rank zero everywhere. These are algebraic models
+of the indicated constraints only. They make no assertion of
+Galois or geometric realization.
+
+In particular even adjoining hypothetical rank-zero results
+for *all* nontrivial characters to the three actual companion
+vanishings would still leave the size of the trivial block
+undetermined by these constraints.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c49-c6c5-762e-b64b-e0cac75b1bd1
+:ADDED: [2026-12-15 Tue 17:38]
+:END:
+
+- Settled why arbitrary depth is compatible with noncongruent
+  character values. One only has to freeze finitely many
+  presentation entries. The number of relations is bounded
+  even as ramification grows by the residual lifting calculation.
+- Settled why the anticyclotomic second step sees twice the
+  larger sign. Conjugation reverses the sign of the coefficient
+  kernel and the two obstruction spaces have complementary
+  dimensions by global duality.
+- Open numerical gate. No estimate here evaluates the two-step
+  Selmer length on one dihedral twist or bounds the normalized
+  torsion of the selected characters. The existing period cost
+  controls exponent under its own hypotheses. Upgrading that
+  cost to a small length, or independently determining the
+  relevant finite Selmer groups, remains necessary for these
+  routes. The very large selection bound is existential.
