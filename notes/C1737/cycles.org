@@ -1,0 +1,112 @@
+#+title: C1737 | The unit image as three edge labels on a finite graph
+#+date: 2026-12-16
+
+* A direct test that bypasses saturation
+:PROPERTIES:
+:ID: org:01a27fae-1ce7-7428-a5d7-32821fb1d87f
+:ADDED: [2026-12-16 Wed 09:27]
+:END:
+
+Use n=840, s=406 complex places and
+\[
+              C=(2/\pi)^s\sqrt{|\Delta_U|}
+\]
+with the absolute field discriminant of [[file:ordinary.org][ordinary.org]].
+Take an integer \(D>C\), for example the next integer.
+This D is a height bound only. Use the multiplicative
+height H of [[file:bounded.org][bounded.org]], without roots.
+
+Take as vertices integral ideals of norm at most D.
+Join a to b by an edge x whenever
+\[
+              (x)\mathfrak a=\mathfrak b,\qquad H(x)\le D.
+\]
+Allow parallel edges and loops, and reverse edges by
+inversion. This is finite by the denominator and
+archimedean bounds. Label the edge by the three
+coefficients \(L(x)\) of [[file:dlog.org][the local test]]. Then
+
+- cycle sums in the component of the unit ideal
+  give exactly the local image of all global units,
+- the same equality holds using all components,
+- a cycle with a nonzero label already certifies a
+  witness, even within a partial graph.
+
+In particular the exact rank can be found by a spanning
+forest and three columns. Assign to each vertex the
+sum along its tree path from the root. Take each edge
+label plus the potential at its source minus that at
+its target. The span of these vectors is the answer.
+Annihilating linear combinations of the three columns
+are precisely those scalar labels that admit a
+consistent potential. The calculation uses no division
+in the global unit lattice.
+
+* Proof with a single height bound
+:PROPERTIES:
+:ID: org:01a27fae-1ce7-7428-a5d7-32814a5f85ec
+:ADDED: [2026-12-16 Wed 09:27]
+:END:
+
+A product around a cycle is a unit by telescoping.
+Conversely fix any unit u. Vary t on the segment
+from zero to the vector \((\log|\sigma u|)_\sigma\)
+on the n embeddings with conjugate entries equal.
+Its coordinate sum is zero. At each t the open box
+\[
+                 |\sigma x|<D^{1/n}e^{t_\sigma}
+\]
+contains a nonzero integral x. Its volume is
+\(2^{n-2s}\pi^s D\), strictly greater than \(2^n\)
+times the covolume \(2^{-s}\sqrt{|\Delta_U|}\).
+Every such x gives a vertex \((x)\).
+The choices x=1 and x=u are available at the endpoints.
+
+Open sets where each choice works cover the segment.
+By compactness and connectedness take a finite chain
+of overlapping sets from 1 to u. For adjacent choices
+x,y at a common t,
+\[
+ H(y/x)\le |N x|
+       \prod_\sigma\frac{\max(|\sigma x|,|\sigma y|)}
+                             {|\sigma x|}<D .
+\]
+Indeed the denominator ideal divides \((x)\).
+Thus these ratios form a cycle at the unit ideal
+with product u, proving both inclusions. In contrast
+to the full principal-relation problem, no step
+multiplying an ideal by a large prime is needed here.
+
+* Scalar compression and early exits
+:PROPERTIES:
+:ID: org:01a27fae-1ce7-7428-a5d7-3280d2a7c1e0
+:ADDED: [2026-12-16 Wed 09:27]
+:END:
+
+The graph is stable under the scalar generator
+\(\sigma=2I\). If a scalar-projected local functional
+admits a potential, averaging with its character
+gives one transforming by 2 under \(\sigma\).
+Explicitly average \(2^{-j}f(\sigma^j\mathfrak a)\)
+over j modulo 28. The averaged function has the
+same coboundary since edge labels transform by 2.
+Thus one unknown per free vertex orbit suffices.
+All other vertex potentials can be set to zero
+for this equivariant test.
+
+More directly, write \(T=(1-\sigma^{14})(1-\sigma^4)\)
+in the group ring. Every proper orbit length divides
+14 or 4, so T kills any vertex with nontrivial scalar
+stabilizer in the additive ideal group. If x is the
+product along any path between two such vertices,
+\(T x\) in multiplicative group-ring notation is a
+global primitive unit with \(L(T x)=-L(x)\). More
+generally it is enough that the endpoints have the
+same T-image. This yields a short witness criterion
+without closing a cycle or constructing all fifteen
+unit orbits.
+
+The bound is still enormous. The result gives an
+exact smaller search for the unit contribution alone.
+A zero rank here would leave the more general
+principal witnesses of [[file:relations.org][relations.org]] open.
