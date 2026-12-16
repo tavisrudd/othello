@@ -1,0 +1,240 @@
+#+title: C1722 | Bounds on the two row spaces at one type place
+#+date: 2026-12-15
+
+* Scope and parameters
+:PROPERTIES:
+:ID: org:01a27d31-d770-751b-863e-bfd8101a4d4f
+:ADDED: [2026-12-15 Tue 21:52]
+:END:
+
+Take the provisional choice \(F=\mathbf Q(\sqrt5,\sqrt{-33})\),
+one split type place over [[file:relaxed/2026-12-15-relaxed.org][139]] and ordinary hyperspecial
+level at the other. This is conditional on the global input
+at those places. It is not the two-place scalar construction.
+Let Y and Z be the raised compact smooth Shimura varieties
+of dimensions 5 and 6. Use the definite circle space X in
+rank seven before raising. Fix all other levels, including
+the actual bad and neat levels, the raising place w and its
+paired level, and the retained split operators. Keep a
+specified finite list of omitted places. Use [[file:../C1712/inert.org][1181]] only
+under the good observation and extreme-root hypotheses there.
+
+The counts below refer to the residue-field tensor test of
+[[file:../C1712/rank-test.org][rank-test.org]]. We can choose the odd true rows to be
+the saturated incidence rows of the fixed packet. Bounds for
+that choice need not bound all experimental odd rows.
+Let \(R\) be the coefficient residue field and use a sufficiently
+large coefficient DVR. Ranks descend unchanged on extending
+scalars. Neither the actual bad level indices nor the raised
+variety's Euler number are supplied by the elliptic prime lists.
+
+* Odd rows from the definite space
+:PROPERTIES:
+:ID: org:01a27d31-d770-751b-863e-bfd79725ef13
+:ADDED: [2026-12-15 Tue 21:52]
+:END:
+
+Take \(L=\mathrm{GL}_7(\mathbf Z_t)\), its principal kernel
+\(L^1\) and the (6,1) parahoric J of [[file:trace.org][trace.org]] at the one
+type place. Put \(h=\# X_L\), counting the whole definite
+double quotient with the other levels unchanged. Let D be
+the finite cuspidal six-type, extended across the parabolic
+as in trace.org. Define
+\[
+  m=\dim\operatorname{Hom}_{J/L^1}
+       (D,\operatorname{Fun}(X_{L^1},\overline{\mathbf Q}_{29})).
+\]
+Use the dual type instead if dictated by the row convention.
+Write \(m_{\rm ex}\) for the dimension on keeping just the
+chosen exact finite packet, including any further required
+Hecke conditions. Then for its saturated incidence subspace
+\[
+       \dim D_1=m_{\rm ex}\le m\le h\,
+       (1+t+\cdots+t^6)\prod_{i=1}^5(t^i-1),\qquad t=139.       \tag{1}
+\]
+Indeed each orbit of \(J/L^1\) contributes the dimension of
+the stabilizer invariants in the dual type, at most \(\dim D\),
+by evaluation at a representative. There are at most
+\([L:J]h\) orbits. If the level away from t kills stabilizers
+the last inequality is equality for m. More generally this
+gives a finite exact formula even with stabilizers.
+For fixed coarser definite levels with count \(h_*\), one
+can replace h by \(h_*\prod_v[K_{*,v}:K_v]\) for the actual
+refinements away from t. This counts local cosets once, with
+no extra factor for primes merely omitted from equations.
+At w the circle count uses the original hyperspecial if
+unchanged. There is no ray-field factor for the single
+common observing product.
+
+To see the first equality, the parabolic type multiplicity
+in each indicated odd factor is one by the U-invariant
+calculation of trace.org. Transport to \(K_{1,7}(6)\) there
+and trivially at the ordinary sibling. The incidence map
+of =sym5-fano-selmer=, =06c-odd.tex:155–249=, is injective
+on this space over characteristic zero. Its composite with
+its adjoint is \(u^2 I_1^\circ T_1^\circ\), a nonzero scalar
+on that packet under the raising conditions. This argument
+uses the adjoint in the ambient space, without requiring the
+pairing restricted to one character to be perfect. Pass to
+the intersection of the rational image with the integral
+row lattice. Its reduction has that rank by saturation.
+The same count holds on transporting the rows back by the
+inverse in trace.org, provided the actual row representation
+belongs to those factors, as ensured for the incidence image
+by equivariance away from w. No avoidance condition at 1181
+is needed for this lower choice of global rows. Computing an
+upper space by all finite invariants instead requires a
+separate defect bound or the exact identification there.
+
+The integral qualification matters. \(L^1\) is pro-t and
+\(J/L^1\) has order prime to 29, so the local-system descent
+and its type idempotent are integral. On geometric cohomology
+one uses the actual neat finite covers, or checks level
+descent independently. The full \(L/L^1\) has nonunit
+order. Formula (1) uses L for counting only. It neither
+averages over L nor projects a lattice to a characteristic-zero
+packet by dividing by the order of that group. At the
+ordinary sibling use the space at ordinary level directly.
+Do not infer integral descent from principal level there by
+a normalized GL7 average.
+
+* Even rows and Euler correction
+:PROPERTIES:
+:ID: org:01a27d31-d770-751b-863e-bfd6e7ff185d
+:ADDED: [2026-12-15 Tue 21:52]
+:END:
+
+Choose a finite split list \(\mathcal S\) containing a
+concentration test in rank six, with its full local spherical
+equations. Use =06b-packets.tex:267–292=, including the split
+genericity conditions in both factors. Adjoin any finite
+retained equations desired. Let \(r_{\mathcal S}\) be the
+characteristic-zero rank in the block reducing to the chosen
+residual characters, combining all congruent systems. Then
+\[
+ \dim D_0\ \le\ \lfloor r_{\mathcal S}/6\rfloor
+            \ \le\ \lfloor b_5(Y)/6\rfloor .                  \tag{2}
+\]
+In fact the true projected maps factor through the full
+localized quotient, and k independent maps onto the absolutely
+simple six-dimensional M give a quotient \(M^k\) by simplicity
+and Schur's lemma. The extreme evaluation is injective on
+the space of maps. The finite list block contains the full
+localized block. Concentration modulo the uniformizer gives
+middle freeness and base change, so its residual dimension
+is precisely \(r_{\mathcal S}\). With the full trace cut and
+the detected lattice of rank-test.org, one can use the
+smaller bound \(\operatorname{rank}_{\mathcal O}(U)\) for
+the detected tensor \(V\otimes_S U\) with V free of rank six
+over S. The exact count is \(\dim_R U/\mathfrak m_S U\);
+no freeness of U over S follows. A second independent bound
+is the algebraic multiplicity of the root one of observation
+Frobenius modulo the uniformizer on the dual finite block.
+For an experimental invariant space with incomplete trace
+equations, use that latter bound without dividing by six.
+
+Here is a coarse bound requiring only geometry. Let \(c_i\)
+be cell counts of a finite CW model of the complex Y. Put
+\[
+ b_5(Y)\le\min(c_5,\ -\chi(Y)+2c_4).
+\]
+Indeed duality gives \(b_5=-\chi+2(b_4-b_3+b_2-b_1+b_0)\),
+and the parenthesis is \(c_4-\operatorname{rank}\partial_5\).
+In particular concentration after localization does not
+justify replacing \(b_5\) by \(-\chi(Y)\). For a neat
+coarser base in the same group, multiply the base counts
+and Euler characteristic by the covering index, the product
+of the actual local indices. Keep w in the base parameters
+if changing w changes the inner form. For the analogous
+odd parahoric test with local-system rank \(\dim D\), use
+\(\dim D\cdot\min(c_6,\chi+2c_5)\) on the parahoric
+base. Duality here uses the equality of Betti numbers for
+the finite-image system and its dual by complex conjugation.
+For reduction of the full experimental test one needs
+concentration on the actual block as above, or use the
+cell bound directly over R without the duality improvement.
+
+If only volume and a systole bound are known, use complex
+ball metrics of holomorphic curvature \(-4\). In dimension d
+write \(V_d(s)\) for the volume of a radius s ball in the
+universal cover. Take \(4s\) smaller than the shortest closed
+geodesic in any component. For total volume W use
+\[
+ c_i\le {W\over V_d(s/2)}
+  \binom{\lfloor V_d(5s/2)/V_d(s/2)\rfloor-1}{i}/(i+1).
+\]
+Indeed a maximal s-separated set gives an open s-ball cover.
+Each nonempty intersection lifts to a convex intersection,
+since relative lifts of any two intersecting balls are unique
+once one lift is fixed. Use its nerve. Disjoint half-balls
+bound the number of centres globally, and those within \(2s\)
+of each centre by packing inside the \(5s/2\)-ball. This
+bound also works for a coarser neat base followed by lifts
+of its cells. It is a parameter bound, not a computed volume.
+
+* A finite exact Euler calculation without row construction
+:PROPERTIES:
+:ID: org:01a27d31-d770-751b-863e-bfd506420f58
+:ADDED: [2026-12-15 Tue 21:52]
+:END:
+
+One can obtain \(r_{\mathcal S}\) by intersections on Y
+alone. This also specifies exactly what part of (2) requires
+more than volume. Write \(B\ge\sum b_i\) for any integer
+bound, e.g. the sum of the cell bounds. Take \(B\ge1\).
+Use the commuting integral operators \(H_i\) on the finite
+list with targets \(a_i\in R\), \(0\le i<m\). All eigenvalues
+on characteristic-zero cohomology are integral by the
+torsion-free quotient lattice. Their residues belong to
+the extension of R of degree \(\operatorname{lcm}(1,\ldots,B)\)
+by the characteristic polynomials. Choose an unramified
+scalar \(\xi\) with residue of degree at least m over that
+field, and put
+\[
+              T=1+\sum_i \xi^i(H_i-\widetilde a_i).
+\]
+On simultaneous triangularization a diagonal value of T
+reduces to one precisely on the requested block. This
+device can use formal scalar combinations of intersections.
+
+For \(1\le j\le2B\) take the intersection number \(s_j\)
+of the correspondence \(T^j\) with the diagonal. Include
+self-intersections with their intersection-theoretic
+multiplicities. By the cycle class, Künneth and duality
+this is the alternating trace. In characteristic zero form
+\[
+ \exp\left(-\sum_{j=1}^{2B}s_j z^j/j\right)
+  \equiv\prod_i\det(1-zT\mid H^i)^{(-1)^i}
+                 \pmod {z^{2B+1}} .
+\]
+The rational function on the right is uniquely determined,
+since numerator and denominator have degrees at most B and
+constant terms one. Cross multiplication proves uniqueness.
+Cancel common factors and normalize to constant one.
+The remaining factors are integral by integrality of the
+eigenvalues. In the reduced denominator modulo the uniformizer,
+the multiplicity of \(1-z\) is exactly \(r_{\mathcal S}\).
+Indeed even cohomology contributes no such root by concentration,
+so none was cancelled. In even middle degree use the numerator.
+This argument divides only in characteristic zero and needs no
+integral exact-packet projector. The diagonal intersections
+are numerical, unlike the weighted arithmetic graph extension.
+Even their exact values would generally give an upper bound
+for the residual multiplicity, since \(U/\mathfrak m_S U\)
+is sensitive to the lattice.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d31-d770-751b-863e-bfd444c357ed
+:ADDED: [2026-12-15 Tue 21:52]
+:END:
+
+The nonunit hyperspecial index does not obstruct (1) and
+the Euler correction explains why total volume alone cannot
+be substituted in (2) by simple localization. Missing inputs
+are the actual bad levels, definite classes or exact packet
+multiplicity, and either raised geometric bounds or Hecke
+intersection data. The bound on the saturated incidence choice
+does not identify its reduction among all proposed odd rows.
+None of these numerical bounds determines the graph extension
+of trace.org or certifies a nonzero at 1181.
