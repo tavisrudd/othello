@@ -52,7 +52,7 @@ This group follows [[file:../C1681/index.org][C1681]]. Compare the direct versio
 at b926dddb9 and the current source before work. This is work order.
 Only the five Selmer cards gate this group. Serialize builds.
 
-- [ ] [[file:../C1751/index.org][C1751]] Preserve a detector through the torsion quotient with fixed
+- [X] [[file:../C1751/index.org][C1751]] Preserve a detector through the torsion quotient with fixed
   loss. The coefficient map serves 176c2, companions and quadratic transfer.
 - [ ] [[file:../C1752/index.org][C1752]] Turn one-place reciprocity into the contradiction, then
   obtain the rational factor via nonzero twists. Start conditionally at

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1751
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-16 Wed 11:01]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 11:20]
+  Note: Fixed-loss coefficient map after descent, eight auxiliary results audited, clean replay passed. Arithmetic comparisons remain inputs.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,10 +46,15 @@ Prove the fixed-loss coefficient map on the torsion quotient in sym5-fano-selmer
 
 Own notes/C1751 and papers/sym5-fano-selmer/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
 
-* TODO Prove the fixed-loss coefficient map on the torsion quotient in sym5-fano-selmer
+* DONE Prove the fixed-loss coefficient map on the torsion quotient in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27ff6-61eb-7253-9843-c414d27a822f
 :ADDED: [2026-12-16 Wed 10:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:20] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
@@ -53,15 +62,15 @@ From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
 Read sections/06c-coordinate.tex:4–40 with lem:fixed-annihilator,
 lem:test-boundary and prop:integral-reciprocity.
 
-- [ ] Over a commutative operator algebra take C = U/xU. Prove
+- [X] Over a commutative operator algebra take C = U/xU. Prove
   ker Z ∩ ZC = 0 on C from Zx = 0 and ker Z³ ⊆ ker Z on U.
   Derive the latter from the reduced rational algebra acting
   faithfully on the appropriate torsion-free lattice, or state the
   precise remaining operator comparison. Never assume C torsion-free.
-- [ ] With Zd = 0, sJC = 0, show π^k d ∈ JC + ZC forces π^k s d = 0.
+- [X] With Zd = 0, sJC = 0, show π^k d ∈ JC + ZC forces π^k s d = 0.
   Use the boundary implication at π^k s to get k+h₀ ≥ m−a′.
   Test the necessity of the kernel condition on a nilpotent block.
-- [ ] Over O/(π^m) with the actual chain of ideals, prove the
+- [X] Over O/(π^m) with the actual chain of ideals, prove the
   annihilator containment needed to send d to π^h₀ P. Prove the
   extension from its cyclic span using the ideal criterion. Separate
   the Hensel identification of P_m, geometry and crystalline descent.
@@ -69,25 +78,27 @@ lem:test-boundary and prop:integral-reciprocity.
 
 Verification checklist
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Coefficient map, review and clean replay]].

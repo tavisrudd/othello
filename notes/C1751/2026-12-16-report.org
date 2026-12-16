@@ -1,0 +1,104 @@
+#+title: Fixed-loss coefficient map in sym5-fano-selmer
+#+date: 2026-12-16
+
+* Result
+
+[[file:index.org][C1751]] stops at the prescribed linear functional in
+=sections/06c-coordinate.tex= lines 6–34. Against b926dddb9, the proof
+of =prop:integral-reciprocity= has a separate marker at line 92. The
+statement at =sections/06c-integral-reciprocity.tex:15= remains absent.
+No manuscript or macro changes. The claim viewer points to
+=lean/verification/README.md=. All eight new auxiliary results have
+individual digests, line comparisons, printed types and axiom records.
+
+In =TavisRudd.Papers.Sym5FanoSelmer= the three modules are
+
+1. =Arithmetic.TorsionQuotient= (685d8e3e3). Injective additive
+   coordinates diagonalizing Z imply ker Z³ ⊆ ker Z. Lift v in U/xU.
+   If Z²v dies then its lift under Z² lies in xU, hence dies under Z.
+   Apply the kernel test upstairs. Thus ker Z ∩ ZC vanishes even on
+   a torsion quotient. Multiplication by 2 on ℤ/4 shows the obstruction.
+   If π^k d dies modulo JC + ZC, multiplying by s puts it in the
+   intersection. The supplied boundary implication yields m ≤ k+h₀+a′.
+2. =Arithmetic.PrincipalExtension= (32070e811). An ideal downstairs
+   lifts to (a) with modulus t = ab. Its generator's image is killed
+   by b, so a divides any lift of the image by cancellation in the
+   domain. Multiplication gives the extension. Apply Baer's criterion
+   to the quotient by the kernel of the cyclic parametrization.
+3. =PaperFacing.CoefficientMap= (a73d90172, wording 5b3d11184).
+   Any nonzero lift in the DVR is a unit times a power. Strip the unit
+   and apply the killing bound. Hence the annihilator lies in
+   (π^(m−a′−h₀)) with truncated subtraction. Divisibility of P by π^a′
+   suffices to send dₘ to π^h₀ P, even when this value is zero.
+
+The arithmetic application still owes the lattice embedding, Zx = 0,
+Zd = 0, fixed annihilator, boundary input, Hensel specialization on
+the orbit, and period identification. No geometric, crystalline or
+global conclusion follows without its own comparison. [[file:../C1752/index.org][C1752]] needs
+uniform losses and a strict valuation gap before choosing a character.
+
+* Named directed review
+
+Fresh-context Codex =gpt-6.3-astra= thread
+=01a2800a-97ee-7143-ba46-a2cf375c9977=. Execution records confirm the
+model and both turns. Same-model review. Read-only, scoped to the
+frozen algebra at a73d90172. No full manuscript referee verdict.
+
+- Initial turn =01a2800a-98f2-77f1-a18b-bf0f69592811=. Summary and
+  significance were the torsion argument and stronger PID extension.
+  Correctness review checked lifting, commutation, unit cancellation,
+  the zero-value edge case and complementary factor cancellation.
+  Major comments concerned the external arithmetic inputs above.
+  Organization judged clear. Recommendation to accept this fragment
+  with a minor clarification on the scope of the kernel condition.
+- Recheck =01a2800b-9baa-74e1-8ffb-8481420bbb62= confirmed 5b3d11184
+  distinguishes global hsep from orbit-only descend. The audit text
+  at f43fb97b9 overstated the need for exact valuation. In ed8a0cb4d
+  I gave the sufficient upper bound vπ(P) ≤ a and m > a+h₀. Direct
+  check by adding h₀ to the valuation. No change to the theorem.
+- Reviewer sanity example, checked on paper only. Use U = R = O × O,
+  x = (π^m,0), Z = (0,1), C = Aₘ × O, JC = 0 × O, d = (π^a,0),
+  s = (π^h₀,0), p = (π,π). Projection to Aₘ works with P = π^a.
+  Multiplication by π^h₀ gives a nonzero value for m > a+h₀.
+  The first killing exponent for sd is then exactly m−a−h₀.
+
+* Verification
+
+Guarded runs under =/cache/tavis/othello-lean-build/run-=, suffixes
+180200-1c04ae5f, 180410-32514e4a and 180744-51fa96aa prefixed with
+20261216-. The initial simplification failure at 180636-9359b0a4
+was fixed by grouping the inverse and unit before simplifying.
+Interface and audit run 20261216-180819-cf3bf356 passed its trace
+gate. All previous 125 types and axiom lists compared unchanged.
+133 declarations, 15 auxiliary, 4 axiom-free, 32 with propext
+and Quot.sound, 97 also using Classical.choice. No project axioms.
+Source and log checks, drift tests and the prop:integral-reciprocity
+reader view passed. Coverage stays 49 absent, 11 fragments and 2 complete.
+
+Clean replay from =git archive 5b3d11184:papers/sym5-fano-selmer=
+into a fresh directory, run 20261216-180929-1edee200. From the
+repository root, with s the extracted paper and ns the namespace
+TavisRudd.Papers.Sym5FanoSelmer, use
+
+#+begin_src sh
+lean/scripts/lean-build-queue.py build --lean-root "$s/lean" --cores 20-23 --profile single --threads 1 --foreground 45 --quiet-wait 240 --error-lines 8 --cache-mode require "$ns.PaperInterface" "$ns.Verification.AxiomAudit"
+# Set r to the printed run directory
+lean/scripts/lean-build-queue.py await "$r" --timeout 3000 --error-lines 4
+logs=("$r"/logs/"$ns.Verification.AxiomAudit.quiet"/*/*/stdout.log)
+~/.claude/bin/run-quiet "make -C $s formal formal-audit AXIOM_LOG=${logs[0]}"
+#+end_src
+
+Passed with exact trace. Rechecked the same clean output against
+the current checkout after the README-only clarification, also passed.
+
+* Mystery ledger
+
+ej + tt after replay. Why does torsion cause no loss here? The lift
+needs only ker Z³ ⊆ ker Z upstairs. The mod-four example excludes an
+unconditional quotient argument. Why does the extension require no
+extra loss? The complementary factor argument works over any PID with
+nonzero modulus. Both questions are settled in the stated scope.
+The product example separates the order of d from that of sd. No
+claim of sharpness for every projected d. The arithmetic inputs above
+remain explicit, with survival and the one-place argument next on
+C1752. No further algebraic mystery or incidental discovery to log.
