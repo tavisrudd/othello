@@ -25,8 +25,9 @@ the covers and deducing geometric connectedness are separate steps.
 
 In the division argument q records the action on the **full** Tate
 module, even when the coefficients of the cocycle have been reduced.
-The group acting faithfully on those coefficients can have a larger
-kernel. Detecting a class only on that larger kernel would not suffice.
+The kernel of the residual action of the absolute Galois group can
+strictly contain the full Tate-module kernel. Detecting a class only
+on that larger kernel would not suffice.
 Apply `Restriction.exists_nonzero_on_kernel` to a nonzero combination
 of the two residual classes. This excludes vanishing on the full
 Tate-module kernel. The two-copy argument also needs separation by
