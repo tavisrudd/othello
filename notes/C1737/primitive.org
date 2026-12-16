@@ -1,0 +1,169 @@
+#+title: C1737 | A fifteen-unit alternative for the ordinary upper bound
+#+date: 2026-12-16
+
+* Separate the primitive part
+:PROPERTIES:
+:ID: org:01a27fa4-d456-7103-8dcb-6dc63aaa1a3e
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+Put \(U_d\subset U\) of degree d over K, for
+\(d=2,4,14,28\). Write \(h_d,R_d\) for class number
+and regulator, with complex logs doubled. Let
+\(H_d=h_d R_d\) be obtained independently by the analytic
+class number formula, i.e. from the residue of the
+Dedekind zeta function multiplied by the square root
+of the absolute discriminant and the number of roots
+of unity, divided by \(2^{r_1}(2\pi)^{r_2}\) for that
+field. No numerical residue enclosure is claimed here.
+
+Let \(\Delta=\operatorname{Gal}(U/K)\) and \(e_d\)
+average the subgroup fixing \(U_d\). Set
+\(e_*=1-e_{14}-e_4+e_2\), the projector on characters
+of exact order 28. Then
+\[
+ v_{29}\left(\frac{h_{28}h_2}{h_{14}h_4}\right)
+       =\log_{29}|e_*\mathrm{Cl}(U)[29^\infty]|
+       \ \ge\ a .
+\]
+Indeed on 29-primary classes extension from each
+subfield identifies its group with subgroup invariants
+by norm and extension in both orders. Inclusion and
+exclusion gives the identity. The incidence cokernel
+is a quotient of one faithful component. Thus this
+test may overestimate a.
+
+* Regulator from fifteen orbits
+:PROPERTIES:
+:ID: org:01a27fa4-d456-7103-8dcb-6dc5d2f69705
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+Use the real Euclidean space of weighted archimedean
+logs of U. Let L be its unit lattice in the sum-zero
+hyperplane. Write \(L_d\) for the embedded subfield
+unit log lattice. Put \(s_d=r_1(U_d)+r_2(U_d)\).
+If \(T_d\) sends a subfield log to all places above it
+multiplying by local archimedean degrees, define
+\[
+ g_d=\sqrt{\det(F_d^t T_d^t T_d F_d)}
+\]
+where the columns of \(F_d\) are the first \(s_d-1\)
+coordinate vectors minus the last. Then
+\(\operatorname{vol}L_d=g_d R_d\), by deleting the
+last row in the regulator determinant.
+
+Pick fifteen units of U. Project their log vectors
+by \(e_*\) and use powers 0 through 11 of a fixed
+generator of Delta on each. Let the resulting lattice
+be \(\Gamma\), and V its 180-dimensional volume.
+Require full rank. Indeed every faithful character
+occurs fifteen times by the same archimedean count
+as in [[file:mirror.org][mirror.org]], and the cyclotomic polynomial
+of order 28 has degree twelve. Such choices exist by
+taking a basis over the rational cyclotomic field
+in the projected rational unit module and clearing
+denominators. The orbit lattice is stable under Delta.
+
+The real expression
+\[
+ X=\frac{g_{28}H_{28}\,g_2H_2}
+         {g_{14}H_{14}\,g_4H_4\, V}
+\]
+is rational. More precisely
+\[
+ v_{29}(X)+v_{29}([e_*L:\Gamma])
+      =\log_{29}|e_*\mathrm{Cl}(U)[29^\infty]|.
+\]
+To see this, split L by the four mutually orthogonal
+projections \(e_2,e_4-e_2,e_{14}-e_2,e_*\).
+For each d the lattice \(L_d\) lies in the direct
+sum of the projections of L belonging to \(e_d\).
+The index \(b_d\) divides \(28^{s_d-1}\) since 28
+times each such projection is an integral combination
+of norms into subfields of \(U_d\). Orthogonality
+uses the permutation action on the archimedean places.
+Cancel the volumes of the first three summands to get
+\[
+ X=\frac{h_{28}h_2}{h_{14}h_4}
+       \frac{b_{28}b_2}{b_{14}b_4}
+       \frac{1}{[e_*L:\Gamma]} .
+\]
+In particular omitting the unknown unit index without
+checking saturation would give the wrong direction.
+
+* A finite saturation check
+:PROPERTIES:
+:ID: org:01a27fa4-d456-7103-8dcb-6dc411871460
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+It suffices for each of the twelve faithful characters
+over the prime field to prove independence of the
+fifteen corresponding unit projections modulo 29th
+powers. The group algebra splits at 29 and these are
+exactly the ranks needed for the index to be prime
+to 29. There is no 29-torsion in the units since
+the local residue field has size 29 and U does not
+contain the cyclotomic field (determinant on H is
+onto). The latter global observation alone suffices.
+
+For instance use reduction at primes with residue
+size m congruent to one modulo 29, raising to
+\((m-1)/29\) and taking logs in the order-29 group.
+Use all scalar conjugates for the projections.
+A full rank minor for each character suffices. These
+tests detect independence in principle by Kummer
+theory and Chebotarev after adjoining the roots of
+unity, since the base change has degree prime to 29.
+One can include the local Kummer classes at 29 as
+extra rows. A failed minor alone is inconclusive.
+
+* Making rational recognition rigorous
+:PROPERTIES:
+:ID: org:01a27fa4-d456-7103-8dcb-6dc33bcf62e4
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+Here is a deliberately crude termination argument,
+separate from practicality. Upper bound \(h_{14},h_4\)
+by counting integral ideals up to their Minkowski
+bounds. Even \(2^m B_d^2\) suffices for degree m
+and bound \(B_d\), by bounding the ideal series at
+two by \(\zeta(2)^m\). For the remaining denominator
+let n=840. Any nonzero unit log vector has length
+at least \(\delta=5^{-n^2}/8\). Indeed for length
+below \(1/4\), all conjugates have modulus less
+than two. Choose one of modulus different from one
+and form the algebraic integer
+\(\beta=\sigma(u)\overline{\sigma(u)}-1\).
+Its degree is at most \(n^2\), its conjugates have
+modulus at most five and its absolute norm is at
+least one. The mean value bound on the exponential
+gives \(|\beta|\le8\|\log u\|\). This proves the claim.
+As \(28 e_*L\subset L\), packing a cube of side
+\(\delta/(28\sqrt{180})\) inside the injective ball
+of the projected lattice gives a volume lower bound
+equal to the 180th power of that side. Hence an
+upper enclosure for V bounds the index by division.
+Together these bounds give a denominator bound Q
+for X from the exact formula. An interval containing
+X of width less than \(1/Q^2\) admits at most one
+such rational. Numerical agreement without a certified
+denominator and error bound is insufficient.
+
+* Gate
+:PROPERTIES:
+:ID: org:01a27fa4-d456-7103-8dcb-6dc271b7b757
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+With saturation verified, \(v_{29}(X)\le m\) and
+m+1 independent local witnesses of [[file:relations.org][relations.org]]
+suffice. The same fifteen units may supply the
+witnesses by projection to the designated character
+and reduction at depth 86. No enumeration of the
+prime range of [[file:bounded.org][the direct test]] is required for this
+route. Finding the units and tight rigorous analytic
+intervals remains open. The elementary denominator
+bound is much too large for a casual approximation.
