@@ -1,0 +1,130 @@
+#+title: C1722 | Referee report on local levels, periods and arithmetic transport
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14bf03fcd09e
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+I read depth.org, newvector.org, integral.org and trace.org at
+=b5d42fe9e=. The authors identify the first balanced congruence
+level at the split type places. They show that a fixed spherical
+even vector tests the whole odd period ideal on the conductor
+line, then give a second realization of that line using a finite
+cuspidal coefficient system. Finally they describe a Frobenius
+extension whose off-diagonal action measures the arithmetic pairing.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14be0197da8e
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+The useful step beyond a characteristic-zero test is the control
+of arbitrary stable lattices within the indicated rational packet.
+A nonunit index between compact levels would otherwise leave room
+for an undetected factor of 29. This matters especially for the
+proposed use on two type factors simultaneously. The smaller input
+does not bound the cost of the correspondence or give a nonzero
+arithmetic value. I assessed the arguments with the stated local
+type, Whittaker formula, dimension theorem and invariant pairing
+as inputs. This report does not independently validate those sources
+or the global construction of the packet.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14bd18092f58
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+1. The flag argument uses injectivity on the penultimate space
+   of the Whittaker flag. All the W_i lie in that space by
+   nesting. This justifies the strict exponent gaps, and the
+   primitive covector then forces the unique double coset at
+   six. In the second odd orbit the conjugated bottom-left
+   depth is d+s, so only d=s=3 survives at the first level.
+   The central enlargement and the inverse even central factor
+   agree with right translation.
+2. The oldform matrix uses leading minors for the negative
+   sums and trailing minors for the positive evaluations.
+   The two triangular orders within a weight may be opposite.
+   Their separate invertibility suffices. For the compact
+   dual test the two pivot counts are t^l and 1, including
+   l=5. They give exactly the proposed recurrence. The measure
+   factor t^(5b) against the two newvector values gives t^(-b).
+   The projector e extracts the coefficient by dividing the
+   pairing by beta, so multiplying e by beta in the recovery
+   operator is correct. Adjointness uses inversion of a whole
+   double coset with equal volumes. No coset count is inverted
+   in recovering the period ideal.
+3. In trace.org, the residual row condition gives a fraction
+   t^5(t-1)/(t^6-1) before the extra fifteen divisibilities
+   and the five vanishing entries modulo t. Combining these
+   gives the displayed u. The leading five-block gives the
+   inverse flag count times t^(-10) for u'. The pairing ratio
+   is (t + ... + t^6) u^2 t^15 u', recovering the asserted
+   t^(-24) factor and a unit. The use of volume one on the
+   first congruence kernel is important here.
+4. The degree-five and degree-six vanishings give the stated
+   short exact sequence. In the arithmetic cone the image of
+   (b,c) after boundary subtraction has second component
+   Fc - (Phi-1)h, the negative of the extension convention.
+   This sign has no effect on rank. On the pulled-back and
+   pushed-out extension both ends are fixed, so the rank is
+   indeed that of the off-diagonal map.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14bc7f5e36de
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+The order from depth through the lattice calculation to the
+arithmetic map works well. In trace.org the letters H and K
+change meaning. A short reminder at the first diagonal averaging
+formula would help readers comparing the two period arguments.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14bb6c63cfeb
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+I found no blocking defect within the stated hypotheses. Retain
+the distinction between transporting the saturated packet and
+determining actual geometric rows. Even exact knowledge of the
+two fixed ends cannot supply the off-diagonal Frobenius action.
+At 1181 the correspondence with its arithmetic structure, good
+models or suitable closures, and the row identifications or defect
+bounds remain substantive conditions.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14ba2ad303ea
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+1. In newvector.org explicitly pass from an original odd test
+   vector to its average over the even compact at both places.
+   Diagonal invariance and sphericality preserve the value.
+   The compact has pro-order prime to 29, so the same operation
+   preserves the lattice.
+2. In integral.org clarify descent of the evaluation matrix.
+   Additive character values need not belong to a fixed finite
+   coefficient field. In a rational model, apply the displayed
+   recovery operator to each oldform from a rational generator
+   of the new line. The scalar on that generator is the matrix
+   entry, so it lies in the coefficient field. Integrality
+   checked after adjoining the character values then descends.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d2e-e118-7584-9c64-14b9076371d8
+:ADDED: [2026-12-15 Tue 21:49]
+:END:
+
+Accept the local argument with minor clarifications. The operator
+proof addresses the main integral risk and the final reduction
+identifies a precise missing arithmetic calculation. A claim of
+detection would require further evidence beyond these four notes.
