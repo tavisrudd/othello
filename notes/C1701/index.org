@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1701
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1698 establishes detection on the full Tate kernel for one combination. Address the two-copy step of thm:division-degree before the integral lift.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → NEXT [2026-12-15 Tue 18:58]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-15 Tue 19:09]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
