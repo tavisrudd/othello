@@ -1,0 +1,140 @@
+\subsubsection{Contracting the graph}\label{subsubsec:boundary}
+
+The model class \(\kappa\) has two uses. Its geometric generic
+restriction defines the global functional of
+Lemma~\ref{lem:odd-functional}. Pulling back the actual model
+class lets us test the ramification of the contracted graph
+on the even variety alone.
+
+\paragraph{The arithmetic edge.}
+Work first with \(\Lambda=\mathcal O/\varpi^r\).
+Localize the arithmetic Hochschild--Serre sequence of the
+generic product with twist six at the two split residual
+characters outside \(\Sigma(p)\). This is exact localization
+at the abstract Hecke ideal. On the second page it takes
+Galois cohomology of the selected geometric summand, since
+the finite geometric Hecke image decomposes by equivariant
+idempotents. There is no finiteness assumption here on
+global arithmetic cohomology.
+
+Only the geometric row of degree eleven remains. Indeed
+the separate localizations are free and concentrated in
+degrees five and six by Theorem~\ref{thm:actual-packet-comparison}
+and the coefficient sequence. At one auxiliary index the
+relative product is the product of the two fibres at that
+index. K\"unneth has no Tor term on these summands and
+commutes with translation and Galois transport. Restoring
+the invariant family gives precisely
+\((A\otimes_{\mathcal O} B)\otimes_{\mathcal O}\Lambda\).
+The arithmetic graph in degree twelve thus gives a canonical
+class in degree one. Restriction and reduction commute
+with the construction. Passing to the limit and contracting
+gives
+\[
+ \begin{aligned}
+ b_{\rm gr}&\in H^1(F,A\otimes_{\mathcal O} B),\\
+ b&=(1\otimes\ell)_*b_{\rm gr}\in H^1(F,A),\qquad
+ d=b|_{I_w}\in H^1(I_w,A)^{\Phi=1}.
+ \end{aligned}
+\]
+The degree-zero invariants at each finite stage are finite,
+so the inverse limits give continuous degree-one cohomology.
+
+\begin{lemma}\label{lem:test-boundary}\coverage{absent}\uses{thm:actual-packet-comparison,lem:odd-functional,lem:vertex-scalar}\imports{analytic-models,analytic-boundary}
+For any integral combination \(H\) of split Hecke operators
+outside \(\Sigma(p)\), writing \(H_S\) for its action on \(A\),
+\[
+ H_Sd=0\quad\Longrightarrow\quad
+             v_\varpi(\phi_0(H))\ge m-a' .
+\]
+\end{lemma}
+
+\begin{proof}
+\paragraph{Restriction to the strict trait.}
+Over the fraction field of the strict henselization,
+\(I_w\) has \(29\)-cohomological dimension one and finite
+cohomology on finite \(29\)-primary modules. Indeed the
+kernel of its pro-\(29\) tame quotient has exact invariants
+on these modules, leaving the procyclic complex.
+For finite coefficients the local arithmetic groups are
+therefore finite. Use the simultaneous commutative away
+Hecke image on these groups and the restriction diagrams,
+including the adjoint action on the odd lift, to realize
+the localizations by idempotents \(e_0,e_1\).
+
+Let \(\kappa_\eta\) be the arithmetic generic restriction
+of \(\kappa\). For the two projections of the product write
+\[
+ C_\nu(z)=\operatorname{pr}_{0!}
+    (z\cup\operatorname{pr}_1^*\nu).
+\]
+Finite étale adjunction and the projection formula give
+\[
+ C_{\kappa_\eta}(e_0e_1 z)
+         =e_0 C_{e_1^*\kappa_\eta}(z)=e_0 C_{\kappa_\eta}(z),
+\]
+since equivariance of the fixed lift puts \(\kappa_\eta\)
+itself in the adjoint localization. Apply this to the
+arithmetic graph class. The smooth generic graph formula
+gives \(e_0\iota_\eta^*\kappa_\eta\). This extends to
+\[
+           \xi=e_0\iota^*\kappa\in H^6(\mathcal X_0,\mathcal O(3))
+\]
+in the limit. On the model first pull back the actual lift,
+then project in the even restriction diagram. Pullback of
+the constant coefficient complex is constant and commutes
+with restriction by composition. In particular the component
+values are the projections of
+\((0,\iota_\bullet^*\kappa_\bullet)\).
+
+On the other hand the doubly localized graph has filtration
+one. Cup product and relative trace preserve the base
+filtration and together change geometric degree by \(6-12\)
+and twist by \(3-6\). Filtration two vanishes over this
+field, so only the geometric part of \(\kappa_\eta\) acts
+on the edge, by \(1\otimes\ell\) reduced to finite coefficients.
+The even geometric degree six vanishes after localization.
+Hence the edge identifies the entire arithmetic restriction
+of \(\xi\) with \(d\), up to the ordering sign.
+Inverse limits are exact on the finite local systems,
+including the kernels and images in these diagrams. The
+identification thus retains torsion in \(H^1(I_w,A)\).
+
+\paragraph{Vertical and horizontal values.}
+Apply \(H\) on the even model. Pullback and trace at a
+common away level commute with restriction, Gysin and the
+incidences at \(w^+\). If \(H_Sd=0\), localization for
+supports makes \(H\xi\) a class supported on the special
+fibre. Closed-support Mayer--Vietoris and purity give it
+from the component groups of degree four with twist two.
+The next term is degree three on the intersection, zero
+by \cite[Lemma~5.6.2(1)]{LTXZZ}. Its restrictions to the
+components are therefore \(-\partial_!\partial v\)
+for a pair \(v\) in those groups. The cross terms are
+transverse intersections and the diagonal terms have
+opposite sign because the sum of the two divisors is
+principal. By Lemma~\ref{lem:vertex-scalar} the vertex
+row on \(H\xi\) belongs to \(G\mathcal O\).
+
+The row on \(\xi\) may be evaluated before projection,
+since \(g_0\) is in the adjoint localization. By counting
+adjunction and the projection formula on the smooth bullet,
+its value is
+\[
+ \begin{aligned}
+ &u\int_{X_{0,\bullet}}
+   \operatorname{inc}_{0,\bullet!}(T_0^{\bullet\circ}g_0)
+              \cup\iota_\bullet^*\kappa_\bullet\\
+ &\hspace{12mm}=
+     u\,\phi_0(I_0^\circ)\phi_1(T_1^\circ)
+                  \langle\delta,g_0\otimes f_1\rangle .
+ \end{aligned}
+\]
+Indeed after inserting the two terms of \(\kappa_\bullet\)
+with relative factor \(u^2\), this is \(u\) times
+\cite[Theorem~5.11.5(3)]{LTXZZ}, with trace at one auxiliary
+index. Both spherical factors are units by the even and odd
+calculations above. The row has valuation \(a'\). Applying
+\(H\) multiplies it by \(\phi_0(H)\) by adjunction, so
+\eqref{eq:incidence-value} gives the claimed bound.
+\uses{thm:actual-packet-comparison,lem:odd-functional,lem:vertex-scalar}\end{proof}
