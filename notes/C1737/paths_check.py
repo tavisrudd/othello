@@ -1,4 +1,4 @@
-"""Direct specialization at two primes and independent pairwise support checks."""
+"""Direct specialization at two primes and a toy example for shared gcds."""
 from paths import *
 
 def verify():

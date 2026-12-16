@@ -10,8 +10,7 @@
 The alternative attack here prescribes overlap instead
 of seeking it after computing the norms. All 354
 endpoints below share one oriented degree-one prime
-over 13. The local
-degree-57 coordinate takes all 29 values. Every
+over 13. The local degree-57 coordinate takes all 29 values. Every
 endpoint nevertheless retains a private degree-one
 obstruction. No product of these endpoints and their
 scalar conjugates yields a nonzero incidence witness.
@@ -110,11 +109,10 @@ Indeed D contributes zero by parity. For the residual
 factor \(1+(b/a)w\) only the cubic logarithm term
 contributes at 57. At degree 85 the linear
 term needs separate analysis. In the displayed ratio above
-the relative corrections from cubic l in D and
-quartic l in E start at 42 and 48. They need
-not have weight 19. Consequently the argument
-through degree 57 alone suffices and we leave the
-other label unrestricted.
+the corrections from cubic l in D and quartic l in E
+have relative valuations at least 42 and 48 before
+trace cancellation. See [[file:chord.org][the next calculation]] for the
+exact relative valuation 66 in both cases.
 
 * Oriented path and exact screen
 :PROPERTIES:
@@ -207,6 +205,6 @@ Byte counts of source, inputs and output
  3155 notes/C1737/trace_test.py
  4196 notes/C1737/mixed.py
  5243 notes/C1737/paths.py
-  868 notes/C1737/paths_check.py
+ 862 notes/C1737/paths_check.py
 54674 notes/C1737/paths.json
 #+end_example
