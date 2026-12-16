@@ -28,6 +28,7 @@
 - [2026-12-16 Wed 12:35] [[file:../C1773/index.org][C1773]] — 0b3f9f84c signed periods and one-prime reconstruction, lookup replay, reviewed local mirror v0.3.0 e019f51.
 - [2026-12-16 Wed 12:55] [[file:../C1776/index.org][C1776]] — For t≥3, d_Z≥3 equality forces GRS and one divisor gives every weight witness. At d_Z=2 chains give unbounded length. Scope decision C1777.
 - [2026-12-16 Wed 13:00] [[file:../C1780/index.org][C1780]] — Pencil plates 5–6 and series plate 8 validated and mirrored locally. See validation.org.
+- [2026-12-16 Wed 13:01] [[file:../C1777/index.org][C1777]] — Proposed separate charters and verified connections in afe0c9e35. Tavis approval pending before drafting.
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

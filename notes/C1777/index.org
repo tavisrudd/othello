@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1777
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-16 asked for framing, audience, connections and coordination after C1373 and C1770
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 12:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 13:01]
+  Note: Proposed separate charters and verified connections in afe0c9e35. Tavis approval pending before drafting.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -37,10 +41,15 @@ connections. No publication or manuscript choice has been approved.
 
 Private work under notes/C1777/ only. No paper, mirror or release edits.
 
-* TODO Decide scope and positioning of a transversal Singleton equality paper
+* DONE Decide scope and positioning of a transversal Singleton equality paper
 :PROPERTIES:
 :ID: org:01a28053-b127-70ad-845a-7dc4f78b75e7
 :ADDED: [2026-12-16 Wed 12:28]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:01] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 After the higher-degree test, compare the cubic-only and general
