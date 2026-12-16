@@ -1,0 +1,150 @@
+#+title: C1715 • The leading coefficient is a finite optimization • 2026-12-15 • private
+
+* A stronger conclusion than convergence
+:PROPERTIES:
+:ID: org:01a27cf3-99b8-72a4-bf76-d689a7629063
+:ADDED: [2026-12-15 Tue 20:44]
+:END:
+
+Use the d orders and good k-sets in [[file:parity.org][the parity argument]], with
+2≤k≤floor(d/2). Put B=2^{2^{d−1}}. On at most B vertices consider
+d orders giving pairwise incomparable rank vectors. Give each
+vertex a sign on each axis. An admissible edge is a good k-set in
+which each member has private axes of both signs, using its own
+signs. Maximize over these finite choices and over real weights
+w_i≥0 with sum one the polynomial
+
+  ∑_{admissible E} ∏_{i∈E} w_i.
+
+Call the result c. Then c is positive and algebraic and
+
+  F_{d,k}(v) = c v^k + O_{d,k}(v^{k−δ}),   δ=1/2^d.
+
+The same holds for D_{d,k}. For k=floor(d/2), replace c by γ_d c
+to obtain the Pareto cost P_d. This uses the normalization by v^k,
+so c=ρ/k! in parity.org. No numerical optimization is needed for
+the assertion. B is a crude bound, not a practical search size.
+
+* Why a bounded number of vertices suffices
+:PROPERTIES:
+:ID: org:01a27cf3-99b8-72a4-bf76-d6885c759eb7
+:ADDED: [2026-12-15 Tue 20:44]
+:END:
+
+First permit arbitrarily many vertices. For any fixed system take
+a maximizing vector of minimum positive support, which exists by
+compactness and finiteness. Every two support vertices occur together
+in some admissible edge on that support. Otherwise the polynomial
+is affine when their combined mass is redistributed, and an endpoint
+removes a vertex without lowering the value. Restrict to the support,
+which preserves the old edges and may create others.
+
+Every pair on that support is good. Indeed take an edge containing
+both. An outsider to the pair is either outside the edge, or has
+its own private maximum within the edge. Thus there cannot be
+three support vertices whose same middle vertex lies between the
+other two in every order. List vertices by the first order. In each
+successive order restrict to a monotone subsequence. More than
+2^{2^{d−1}} starting vertices leave at least three, a contradiction.
+Here the elementary subsequence bound follows because the pair of
+longest increasing and decreasing lengths ending at a position
+distinguishes all positions. Thus the supremum is attained among
+the bounded systems in the statement. Algebraicity follows from
+real quantifier elimination for polynomial inequalities with rational
+coefficients, applied to the set of attainable values on these
+simplices. Positivity follows by allocating one pair of private
+axes per vertex of a single k-edge.
+
+The lower bound c v^k−O_{d,k}(v^{k−1}) follows by replacing support
+vertices with blocks of sizes v w_i rounded to integers summing to v.
+Order clones by their axis signs as in parity.org. A positive optimum
+of minimum support has no unused positive vertex. Thus the resulting
+configuration is an antichain and every transversal of an old edge
+is good. Expanding the rounded products gives the error.
+
+* Local obstruction to choosing signs
+:PROPERTIES:
+:ID: org:01a27cf3-99b8-72a4-bf76-d6878581c500
+:ADDED: [2026-12-15 Tue 20:44]
+:END:
+
+Start with any v-point rank antichain. Let d_x(J) be the number of
+good k-sets containing x whose axes of private maximum for x are
+exactly J⊆[d]. For a family G of t nonempty axis sets admitting no
+two-coloring making every member bichromatic, one has
+
+  ∑_x ∏_{J∈G} d_x(J) ≤ binom(v,k−1)^t.
+
+Indeed the product counts tuples of partner sets T_J, each of size
+k−1. The same tuple cannot work for two centers x and y. Neither
+center belongs to any T_J. For every J the outsider x must exceed
+all of T_J and y somewhere. Since x is privately maximal exactly
+on J in its own edge, that axis belongs to J. Likewise y must beat
+x somewhere in J. Coloring by the order of x versus y would split
+every J, a contradiction.
+
+For each x let λ_x be the maximum over these forbidden families of
+the minimum of d_x(J) over that family. The patterns with counts
+strictly greater than λ_x admit a simultaneous two-coloring at x.
+Choose those signs and discard every edge using a count ≤λ_x at
+any vertex. At most 2^d ∑_x λ_x edges are lost. For each fixed G,
+write b_x=min_{J∈G} d_x(J). The inequality gives
+∑_x b_x^t ≤ binom(v,k−1)^t. Hölder gives
+∑_x b_x ≤ v^{1−1/t} binom(v,k−1). Sum over the finitely many
+families, using t≤2^d. This yields the claimed error. The surviving
+edge count is at most c v^k by taking uniform weights in the
+unbounded optimization, now known to have the same optimum.
+
+At d=2k discard first the O_d(v^{k−1}) edges with any singly owned
+vertex as in parity.org. Remaining private sets are all pairs, so
+the only obstructions needed are odd cycles on d axes. Their length
+is at most d−1. This improves δ to 1/(d−1) in even critical dimension.
+
+* A concrete consequence in dimension five
+:PROPERTIES:
+:ID: org:01a27cf3-99b8-72a4-bf76-d68608ed826f
+:ADDED: [2026-12-15 Tue 20:44]
+:END:
+
+For k=2 the minimal-support graph is complete. On r vertices the
+maximum is (1−1/r)/2 by the sum of squares inequality. Hence the
+five-dimensional two-deletion coefficient has this form for the
+largest signed clique size r, and the five-objective Pareto coefficient
+is 1−1/r. The bounds in Agnarsson–Felsner–Trotter Theorem 4.1,
+transferred in parity.org, give 25≤r≤81. The exact r and the
+literature status of that finite problem remain unchecked here.
+The signed upper proof and support argument apply to every fixed
+dimension with k=2. At k≥3 the polynomial need not be quadratic.
+
+* Recovering the four-order coefficient directly
+:PROPERTIES:
+:ID: org:01a27cf4-0400-73b5-acf9-00eef0da0cce
+:ADDED: [2026-12-15 Tue 20:44]
+:END:
+
+For k=2 order the optimal signed clique by axis 1. Color each pair
+i<j by the axes on which i beats j. Each endpoint needs two axes,
+so this is a subset of {2,…,d} of size between 2 and d−2. No color
+can both enter and leave a vertex. A monochromatic path of length
+two would have the same middle in all orders. Thus the incoming
+color sets distinguish all vertices, even if each unused color at
+each vertex is freely declared incoming or outgoing. This observation
+also applies to any pair-covered support for k≥2. It gives the
+smaller bound 2^(2^(d−1)−d−1), since there are 2^(d−1)−d−1 colors.
+
+When d=4 there are three colors, the pairs from {2,3,4}. At a given
+vertex the owned axes against each neighbor are the color itself
+for an outgoing edge and its complement for an incoming one.
+All these pairs must cross the vertex's sign cut. If all three
+colors occur, zero or two incoming colors would make the three
+owned pairs a triangle, impossible. If any color is absent, fill
+in missing directions to give an odd number of incoming colors.
+The resulting odd subsets are distinct by the color of each joining
+edge. There are only four such subsets. The support size is at
+most four. To attain four, use orders 1234,4321,3412,2143 with
+signs positive in the first two and negative in the last two at
+every vertex. The reversals give both signs per pair, and the
+middle of each triple in the first order differs from the middle
+in the third. This proves c=3/8 directly, recovering the leading
+coefficient of the prior four-order theorem. It makes no assertion
+of priority for this proof.
