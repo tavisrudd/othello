@@ -1,0 +1,101 @@
+#+title: C1705 | Full residual image on the rational z-line
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27cc0-c923-72ce-931c-35bf3a12df03
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Fix any prime ℓ ≥ 11. For all but finitely many rational z the curve
+of =sym5-fano-family= §1, taken over the z-line itself with d = z−5,
+has image GL₂(F_ℓ) on ℓ-torsion over Q. The exception set may depend
+on ℓ. One can take a finite list at once. The same conclusion holds
+for the SL₂ image over Q(μ_ℓ), which stays full after any further
+abelian extension there by perfectness. Quadratic twisting over Q
+preserves the conclusion by first restricting to the twist field
+over Q(μ_ℓ), then using the cyclotomic determinant over Q.
+
+* Three inertia tests
+:PROPERTIES:
+:ID: org:01a27cc0-c923-72ce-931c-35bed56c4b18
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Use the argument of the four multiplicative fibres lemma in
+=sym5-fano-family=, stopping before the degree-two pullback.
+At zero and infinity the widths are three and one, giving nontrivial
+transvections in geometric monodromy. A geometric invariant line
+would factor the degree-four j-map through the degree-(ℓ+1) map
+from X₀(ℓ). Thus conjugates of a transvection give both elementary
+groups, and the Weil pairing gives geometric image G = SL₂(F_ℓ).
+
+At −27 the short coefficients have orders one and one and the
+discriminant order two, directly from the model. Over the geometric
+local field put z+27 = s⁶ and x = s²X, y = s³Y. The special fibre
+is smooth of the form Y² = X³ + b with b nonzero. Descent for
+s ↦ ζ₆s acts by the corresponding scalings of weights two and three
+(up to inverse), of order six. Good reduction identifies the
+ℓ-torsion with that of this fibre. The square of the automorphism
+has order three there since its fixed points on the curve are
+infinity and the two points with X = 0. Thus inertia contains an
+element of trace −1 and order three in G.
+
+* Genus without subgroup classification
+:PROPERTIES:
+:ID: org:01a27cc0-c923-72ce-931c-35bdb8cdeab2
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+Work over K = Q(μ_ℓ) and fix the Weil pairing of a frame. The frame
+torsor is geometrically connected with group G. If the image over K
+at a rational smooth parameter is proper, it lies in a proper H < G.
+The frame quotient by H then has a K-point over this parameter.
+Consider smooth projective completions of these covers.
+
+If ℓ divides |H|, H contains a transvection. It preserves the fixed
+line of that transvection since two distinct such lines would give G.
+It suffices to take the line cover of degree ℓ+1. Each transvection
+contributes ℓ−1 to the ramification there, and an order-three element
+fixes at most two lines. Riemann–Hurwitz gives
+\[
+  2g-2 \ge -2(\ell+1)+2(\ell-1)+2(\ell-1)/3 > 0 .
+\]
+
+Otherwise put m = [G:H]. Each transvection contributes m(1−1/ℓ).
+An order-three element moves at least m/2 cosets. Indeed put
+\[
+ A=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+ B=A^{-1}\begin{pmatrix}-1&2\\0&-1\end{pmatrix}.
+\]
+Both have trace −1 and determinant one. All such elements are
+conjugate in G since their common separable characteristic polynomial
+determines the GL₂ class and the determinant on the centralizer
+is the surjective norm from the associated quadratic étale algebra.
+Their fixed sets are disjoint since (AB)² is a nontrivial transvection
+and no point stabilizer has order divisible by ℓ. Hence
+\[
+  2g-2 \ge -2m+2m(1-1/\ell)+m/3 > 0 .
+\]
+In both bounds an inertia subgroup suffices for a lower bound since
+the full inertia has at most as many orbits. Faltings over the fixed
+K on finitely many curves now suffices. The cyclotomic determinant
+over Q gives GL₂.
+
+* Limits
+:PROPERTIES:
+:ID: org:01a27cc0-c923-72ce-931c-35bcb7c9584f
+:ADDED: [2026-12-15 Tue 19:48]
+:END:
+
+At seven the line bound reaches zero and the line curve actually has
+genus one. Both order-three eigenlines are rational mod seven, the
+remaining inertia at five is scalar by quadratic twisting from good
+reduction, and there are no other bad fibres. The prime-to-seven
+case still has strictly positive bound.
+
+Good reduction at a chosen coefficient prime does not follow on this
+base. Simultaneously impose v_ℓ(z) = 1 at each prime of any finite
+list ≥ 11 by the Chinese remainder theorem. Then
+j = (z+27)(z+243)³/z³ has negative valuation at all of them, for
+infinitely many such rational z. No quadratic twist fixes this.
