@@ -1,0 +1,140 @@
+#+title: C1722 | Referee report on one type place and unramified descent
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-2947e9f5ec8f
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+I read single-place.org, unramified.org and marks/2026-12-15-marks.org
+as a proposed reduction of the arithmetic graph test for
+=sym5-fano-selmer=. The authors separate the group used to permute
+eigenlines from the kernel preserving the affine prescription.
+Independently they descend the local extension at 29 by induction.
+Together these arguments make a single type place over 139 and an
+order-29 ray at 7309 available for a direct residual comparison.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-2946d9297b22
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+The two reductions remove substantial costs at different stages.
+The first leaves a hyperspecial factor at the second place. The
+second lets one use a much smaller conductor than 67287889. The
+contribution is a conditional reduction of the inputs. The notes
+give neither a graph value nor a numerical realization of the packet.
+I take the earlier theta, transfer and crystalline graph inputs as
+hypotheses. I compared the marked arithmetic with marks.csv and
+inspected the method, without rerunning the full prime search.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-2945c5a8a0ba
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+The local translation span at v suffices for the pairing surjection.
+After the corrected determinant step, ordinary lattice indicators at
+v' are compatible with approximation. One finite cuspidal type kills
+each proper constant term. The delicate point is simultaneous
+genericity. The two inertia elements act on complementary factors
+of the pair of residual representations because the other local
+factor is unramified. Their product works even if the two elements
+do not commute in the absolute group. CM duality preserves the
+distinctness and exclusion of one at the two remaining branches.
+
+Normality of the kernel puts all the larger group's required
+conjugates in the smaller image. Interpolation therefore extends
+vanishing with the right coset unchanged. Dividing the collision
+bound by the geometric sum gives exactly 76 < t−1. The quotient
+of the permutation images has order dividing 6!, so the normal
+29-kernel and then the elementary generators of SL₂ die. In the
+resulting determinant quotient the order-seven Frobenius dies
+too. Its cycle survives in the smaller permutation group. The
+quotient order divides gcd(28,720) = 4. Since inverse transpose
+has the same block permutation, the polarized square puts the
+square of the extra coset in this quotient. Its order thus divides
+eight, excluding a nontrivial coset represented by two triples.
+
+At 139 the norm 23 has order seven. It excludes eigenvalue one
+after powering by six or by six times a power of 29. The ratios
+have norm one, whereas 23 has norm 23² different from one.
+The argument comparing translation actions only uses the pair
+related by CM conjugation. The swapped k-place need not have
+scalar sixth power. The distinction is essential.
+
+For descent, the induction unit is injective on underlying modules
+and exact induction preserves a lattice presentation. The ratio of
+the two maximal unramified degrees is the whole extension degree,
+giving the required crystalline dimension. Restriction of scalars
+on filtered de Rham modules retains the common interval. Submodules
+and quotients of lattice subquotients remain in the same class.
+This justifies the Baer operations and the use of the entire finite
+middle term after global descent, even for degree divisible by 29.
+There is no need for a trace splitting. The prior orthogonality
+argument still uses width eleven downstairs.
+
+At 359 the roots reduce to 27 and 9 and sum to 36 modulo 841.
+The squared extreme differs from one by 116 modulo 841. Pairing
+and uniqueness of its residual line give both valuation tests.
+For each conductor the count excludes the identity among unipotents.
+The two quadratic divisors supply twice the sum and twice the
+difference of the two Frobenius classes in the anti quotient.
+The determinant of this change of coordinates is a unit at 29.
+Testing the ratios is therefore exact. The shared nonidentity scalar
+at 67287889 illustrates why testing the generators would lose it.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-2944051ce692
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+Present the two reductions separately before listing numerical
+inputs. An explicit distinction between the CM involution and the
+automorphism swapping the k-places would help at the first use of
+the product of inertia elements. Retain the separate discussion of
+the companion period and compact levels after untwisting.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-294320d40229
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+1. Make the dependency on the direct argument conspicuous. The
+   descent proof does not supply a trivial ray action on auxiliary
+   local spaces. Reusing those spaces would require a separate proof.
+2. Keep 359 as a raising candidate, 1181 as a negative observation
+   candidate and 7309 as a single residual mark. Both conductors have
+   valuation one in j−1. Neither supplies higher ray depth. Splitting
+   at the inert primes is automatic, while odd spectral avoidance,
+   actual old support, relevant maps and a nonzero observation remain
+   independent checks. These limitations preclude a detection claim.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-2942dd9a3ab7
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+Use “eigenvalues of the twisted fifth symmetric power” in place of
+“twisted fifth roots”. Spell out that the square of the permutation
+coset has order dividing four, so the coset itself has order dividing
+eight. Give the 139 example first when discussing the translation
+test, leaving the other primes as alternatives with limited checks.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d35-4bf8-7326-8288-294156776dd9
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+Minor revision for inclusion as a conditional technical argument.
+The local and group-theoretic reductions are sound on the stipulated
+inputs. The outstanding issues concern the visibility of hypotheses
+and the scope of the numerical examples. A claim of an actual graph
+detection would require further mathematical evidence.
