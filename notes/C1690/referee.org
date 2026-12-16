@@ -1,0 +1,186 @@
+#+title: Referee report · sym5-fano-selmer · 176c2 and the companion characters
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d350def4195
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+I read the argument organized in notes/C1677/assembly.org and tower.org
+at bba905577, including selected proof dependencies. The principal result
+identifies the analytic order at 3 with the dimension of the rational
+7-adic finite Selmer group, both two. The analytic lower bound comes
+from the obstruction at 29 to a nonzero central value after biquadratic
+base change. The upper bound comes from a separate derivative certificate.
+The Selmer dimension at seven is an independent computer-assisted input.
+
+The most substantial application in my view is the use of this obstruction
+in the other direction. A single quadratic twist and two choices of CM
+extension remove all three companion eigenspaces at 29 at every finite
+layer of a common real tail. The input from odd-symmetric-nonvanishing
+applies independently of the untwisted zero. Over the biquadratic
+enlargement even the inverse-image Selmer lattice descends.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d34f9072ff9
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+An exact central zero of this order is a strong result even with a
+computer-assisted upper bound. The second argument tests whether the
+proposed implication has content beyond an impossible antecedent on the
+original field. In particular, layers of degree divisible by the coefficient
+prime are a meaningful feature. The two results warrant joint presentation.
+The proof gives no equality at 29 for the untwisted rational rank, no
+control theorem in an infinite extension, and no leading-term comparison.
+I did not investigate priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d3327b515d6
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+I found no counterexample or invalid deduction in the following checks.
+My strongest confidence is in the arithmetic after the geometric inputs.
+
+1. The local image proof uses the nonsplit polynomial at 3 to move the
+   Tate line at 11. The two resulting integral lines form a basis. The
+   abelian intersection argument still works when the field degree has
+   a 29-part because the cyclotomic tower is totally ramified. The trace
+   witness for each cyclic lift is a characteristic-zero nonzero trace,
+   including at cyclic degree 29.
+2. Labesse 4.1 supplies the two directions at finite places. The proof of
+   5.1 allows the indicated fixed principal matches and uses degree at
+   least two. Separation must precede variation at designated primes.
+   The sign required for 5.3 is on the return journey. Here the exterior
+   coefficient gives all the one-forms by the perfect three-dimensional
+   pairing. The closedness calculation kills every lower cochain.
+   Corollary 5.3 includes ramified split primes. The Green type therefore
+   has the requisite transfer at t. Hamann–Lee 5.2 gives the ordinary
+   lower bound on the initial noncompact variety. Compactness supplies
+   both bounds on the two raised varieties. The local tests compare
+   roots within each split GL factor, so repeated spectra across the
+   real embeddings cause no violation of genericity.
+3. The finite fibre in affine.org survives the extra digit in dual.org.
+   In particular the power of Frobenius killing the elliptic and translation
+   data remains coprime to six. In square.org the discriminant and 28
+   nonzero values give degree bound 38 in either direction, well within
+   the interpolation range. The exception of two 3-cycles would force
+   a quotient of order three contradicted by conjugation by the six-cycle.
+   The argument needs seven distinct scalar powers on the odd side.
+   A scalar of exact order seven is unnecessary.
+4. In the detected rational reconstruction the bound on the minimal
+   polynomial also controls Jordan blocks when six roots occur. Simple
+   spectrum on a dense set recovers traces. Extending mere containment
+   of spectra to traces without this intermediate step would be unsafe.
+   In compression.org the determinant of the moment matrix is a unit,
+   giving an actual integral idempotent by the two rectangular maps.
+   The only surviving tame entry goes from 1 to q since the squared
+   ratio has order 14. Polarization applies to the square of the chosen
+   lift. It gives the product q, and the tame relation then kills the
+   entry by the shifted extreme root.
+5. Allen A(1) uses the symmetric pairing for conjugate duality, supplied
+   by composing the alternating pairing with complex conjugation. The
+   scalar endomorphisms have minus sign. The residual image over the
+   cyclotomic extension contains SL₂ and 29 exceeds 2(6+1). The theorem
+   imposes only the de Rham test at coefficient places. Restriction and
+   corestriction after tensoring with the period ring work also in the
+   inert case. The widths 10 in the inverse limit and 5 in local duality
+   satisfy the different bounds of LTXZZ 2.2.6 and 2.2.7. The latter gives
+   zero over the base coefficient ring. Its statement over a ramified
+   coefficient field allows an inverse different, so the additive
+   character step matters.
+6. The identity C[Z] intersect ZC = 0 uses generic reducedness on the
+   original lattice. It survives possible nilpotents after killing x by
+   lifting the relation first. Extension of the scaled evaluation to the
+   multiplicity quotient uses self-injectivity over the truncated DVR.
+   These arguments in law.org avoid a flatness assumption on U.
+7. The twist products and the common-tail quantifiers agree with
+   odd-symmetric-nonvanishing, theorem on the common tail and
+   sections/tower.tex. Rational restriction detects the finite character
+   summands even when 29 divides the layer degree. Integral descent uses
+   only the group of order four and the absence of lattice cohomology
+   torsion. The rational local converse holds after restricting to the
+   smaller inertia group or tensoring with the crystalline period ring.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d328b0a8c62
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+1. Make the quantitative reciprocity statement a named input to the
+   companion proof. The existence of some nonzero coordinate in
+   assembly.org would allow a coordinate killed by 29. The stronger
+   law.org supplies a particular coordinate whose valuation before
+   clearing the exceptional places is a′+h₀. Pairing against the primitive
+   local class multiplied by 29^b gives valuation a′+h₀+eb, strictly
+   below en. Choose the additive character after this multiplication.
+   This resolves the issue in the linked proof. The order of the steps
+   must survive integration.
+2. State the geometric hypotheses of that law together, especially the
+   actual split polynomial on cohomology, the global invariance of the
+   odd restriction, and the integral marked row for all translated
+   extensions. A proof only of a dimension count, a Frobenius-fixed
+   vector at w, or a mod-29 row would leave a gap. The current assembly
+   crosses several older versions of those statements. Include the
+   derivative unit calculation for the new ratio in the same place as
+   the corrected incidence formulas. State precisely which arguments
+   supply the polynomial and the vertical image at the new level.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d318ec9e199
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+Lead with the fixed-field implication with fixed exceptional set and
+losses. Follow it with the two applications, distinguishing the differing
+roles of the class at 29, the three nonzeros and the computation at seven.
+A short dictionary giving the twists at successive uses of arithmetic
+and geometric Frobenius would help a reader check the proof.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d30f33a6687
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+- For the analytic order over totally real k, justify the finite omitted
+  factors explicitly. LTXZZ on deformation 2.3.3 is stated in the CM
+  setting. It suffices to cite the strict local exponent bound below 1/2
+  for generic unitary GL representations, or give the cyclic local
+  transfer argument. The CM applications themselves meet the field
+  hypothesis.
+- State that characters of the tail are continuous. Keep the base field
+  of degree one in the descent argument, outside the use of Labesse.
+- In the residue argument retain the nonsplit Fourier-support proof.
+  It makes clear why the wording about split images is immaterial.
+
+* Reading boundary and recommendation
+:PROPERTIES:
+:ID: org:01a27c32-6b03-766b-a2fc-7d2f8c11f40a
+:ADDED: [2026-12-15 Tue 17:13]
+:END:
+
+I checked selected primary passages in the shared cache, specifically
+Labesse-CBCM-2011 §§4.1, 5.1–5.3, arXiv:2309.08705 v6 Assumptions
+1.8 and 1.15, Remark 1.16 and Theorem 5.2, arXiv:1912.11942 v3
+2.2.6–7, 3.2.1, 3.3.4, §5.1, 5.2.5 and 5.2.8, arXiv:2108.06998
+v1 Proposition 2.3.3, arXiv:1411.7661 v2 Theorem A with the preceding
+pairing conventions and following adequacy bound, and web:niziol-imagereg
+Theorem 3.2. These were directed checks. I used the numerical replay
+record and the seven-adic result as imported evidence. I did not replay
+them or independently rederive all local doubling integrals, the split
+correspondence cycle multiplicities, or all marked intersection numbers.
+This report concerns the proof maps and does not certify a later manuscript.
+
+I recommend revision before acceptance. The conclusions are significant,
+the source hypotheses examined fit, and the arithmetic argument survives
+the difficult degree and precision tests. My reservation concerns the
+ability to verify the geometric inputs and the precise stronger law in
+one consistent version of the text. I see no reason in this review to
+weaken either rank statement as formulated.
