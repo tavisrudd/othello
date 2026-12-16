@@ -86,6 +86,12 @@ a basis and evaluation recovers its coordinates integrally.
 :ADDED: [2026-12-15 Tue 21:46]
 :END:
 
+With v held fixed, averaging the original odd argument over K
+leaves the period unchanged by diagonal invariance. This average
+also preserves a stable lattice at 29 when t has order seven
+modulo 29, since the finite reductive quotient has order prime
+to 29 and the kernel is pro-t.
+
 Any smooth K-fixed vector is fixed by some \(J_d\).
 Translate back by \(h_d\) to apply the preceding basis at
 \(m=2d\). The translation moves across the pairing as an

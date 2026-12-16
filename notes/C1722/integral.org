@@ -124,6 +124,12 @@ and the number of distinct cosets is
 Thus the change of evaluations is triangular within each
 weight with unit diagonal entries. Its product with the
 evaluation matrix in [[file:newvector.org][the oldform proof]] is invertible over
+the valuation ring after adjoining any character values needed
+for the finite sums. The product entries already lie in the
+coefficient field. Indeed apply the recovery operators above to
+the oldforms from a rational generator of the new line. Each
+entry is the scalar on that generator and integrality descends.
+The inverse matrix therefore has entries in
 the integers of the coefficient field. Inverting recovers
 each coefficient times W inside L by integral operators.
 For multiplicities this recovers the entire coefficient
