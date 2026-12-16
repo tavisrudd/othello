@@ -1,0 +1,203 @@
+#+title: C1735 • Universal dimension, finite witnesses and common neighbors • 2026-12-16 • private
+
+* A finite test for the existing invariant
+:PROPERTIES:
+:ID: org:01a27f50-2b91-7357-af4e-b9aa7745542b
+:ADDED: [2026-12-16 Wed 07:44]
+:END:
+
+For finite nonempty simple G write dim G for incidence dimension and udim G for the maximum
+of dim H over finite simple graphs H admitting a homomorphism to
+G. Credit the parameter to Ossona de Mendez and Rosenstiehl
+([[file:audit.org][source limits]]). The arguments here are direct deductions. No
+priority claim is made for the test, signing or any threshold.
+
+Let d≥2. Write L for the number of maximal intersecting families
+of nonempty subsets of [d], equivalently the largest ordinary
+clique in d orders by [[file:../C1717/six.org][C1717]]. Use the strict rank orders,
+antichain, and [[file:../C1717/five.org][outsider test]]. For edge uv every other x must
+beat u and v together somewhere. Write J_xy for the axes on
+which x beats y. A signing cuts the axes into two nonempty parts
+at each vertex x, meeting every J_xy for its neighbors y on both
+sides. Cuts are local. For a finite nonempty G write G[t] for
+the graph replacing each vertex by t independent copies, with
+all edges across each original edge. Then
+
+  udim G ≤ d  iff  dim G[L+1] ≤ d  iff  G has a signed d-order realization.
+
+The maximum exists by the block argument below. Two orders
+per vertex placing it last, one in each half of a common cut,
+always give a finite signed realization.
+
+The first implication uses the map back to G. The key to the
+second is this observation in any d-order realization. In any
+set U of L+1 vertices there are x,z,w distinct in U with
+J_xz and J_xw disjoint. Otherwise at each x all its wins within
+U extend to a maximal intersecting family. Those extensions
+would all be different by opposite comparisons. For every
+common neighbor y outside U, the win J_xy meets both disjoint
+sets by the outsider tests on zy and wy. Thus x and the cut
+J_xz against its complement work simultaneously for every y.
+Select such an x independently in each fiber of G[L+1].
+The restricted orders realize G and the selected cuts sign it.
+
+Conversely order copies in blocks in each order. Within a block
+use one fixed order on one side of its cut and the reverse
+order on the other. This preserves the antichain. An outsider
+in a third block uses the original test. In an endpoint block
+one of the two sides beats the other endpoint and orders the
+outsider above its own block's endpoint. This realizes every
+G[t]. Each H mapping to G embeds as a subgraph for large t.
+Restriction proves the converse.
+
+In particular udim of the complete graph K_s is the maximum
+incidence dimension among s-colorable graphs. With r the largest
+signed clique order, udim K_s≤d exactly when s≤r. Thus the
+[[file:../C1717/six.org][thresholds]] at d=4,5,6 are 4,36,1298. In particular
+
+  udim K_s = 5 for 5≤s≤36, and 6 for 37≤s≤1298.
+
+This also gives a finite certificate for failure at each next s.
+It does not bound the chromatic number of individual graphs of
+dimension four. The quantifiers go in opposite directions.
+
+* Common neighborhoods without repeated thinning
+:PROPERTIES:
+:ID: org:01a27f50-2b91-7357-af4e-b9a94e38929d
+:ADDED: [2026-12-16 Wed 07:44]
+:END:
+
+In a d-order graph take s mutually completely joined parts
+of at least L+1 vertices each. Let X consist of vertices outside
+the parts adjacent to all their vertices. Choose representatives
+A by the observation above. Each has a fixed cut signing all
+its wins against other representatives and the whole of X.
+
+At a member of a clique its pool consists of the labels
+(maximal intersecting families) extending all its wins in
+that clique. The pools are nonempty and disjoint. A vertex
+is signable there if and only if its pool has at least two
+labels. Indeed adjoin either side of the cut, or use a split
+on which two labels disagree. Pools are connected under
+single flips by [[file:../C1717/six.org][C1717]], each step reducing the number of
+disagreements with the target. For a common neighbor x of a clique
+C, refer to the pool of x in C plus x as its pool against C.
+
+Singleton pools against the same C have distinct labels even
+for nonadjacent x,z. The win J_xz can be adjoined at x since
+it meets J_xu for each u in C by goodness of zu. Thus it occurs
+in x's unique label, and the opposite win occurs in z's.
+
+For s=r, every x in X has singleton pool against A. Otherwise
+A plus x would be signed. Hence |X|≤L. For s=r−1, in each
+clique A plus an edge xy of X at least one endpoint has
+singleton pool. Orient the edge from such an endpoint.
+For a fixed head y the tails have distinct singleton labels
+against A plus y. Thus indegree is at most L and
+e(X)≤L|X|. This proves both local estimates used in
+[[file:../C1721/linear.org][C1721]] with explicit constants, including on all subsets of X.
+
+* Sharp bounds when r labels cover the flips
+:PROPERTIES:
+:ID: org:01a27f50-2b91-7357-af4e-b9a8174ec648
+:ADDED: [2026-12-16 Wed 07:44]
+:END:
+
+Suppose a set S of r labels meets every single-flip edge.
+This holds for d=4,5,6 by taking the smaller parity class.
+Put q=L−2r. Then
+
+  s=r     implies  |X|≤q,
+  s=r−1   implies  e(X)≤(q+1)|X|.
+
+Here is the reservation argument. At an anchor with a unique
+S-label in its pool, the fixed cut forces a fixed label outside
+S as well. Indeed the pool is a star centered at the S-label,
+by connectivity and independence of the other labels. Adjoining
+the side of the cut absent from the center forces the unique
+neighbor obtained by flipping that split. No other flip can
+introduce the absent side. Both labels persist
+in any smaller pool in which the same cut still signs the
+anchor. This uses the cut on each individual enlarged clique,
+without assuming joint compatibility of wins against nonedges.
+
+When s=r the anchor pools on A each contain exactly one S-label.
+They reserve r fixed labels outside S on every extension by
+one x. The distinct labels of X avoid S and the reservations.
+There are at most L−2r left.
+
+When s=r−1 orient each edge xy from an endpoint avoiding S in
+the clique A plus x,y. Such an endpoint exists since the anchors
+use at least r−1 elements of S. Its pool is a singleton.
+Fix the head y and first inspect the clique A plus y.
+If y has an S-label, all r−1 anchors have unique S-labels
+and reserve r−1 fixed labels outside S. If y has none, its
+own singleton label persists under every extension, and at
+least r−2 anchors have unique S-labels. In either case at
+least r−1 distinct outside labels are unavailable to every
+incoming tail. Thus indegree is at most L−r−(r−1)=q+1.
+
+| d | L+1 | r | maximum common neighbors at r | sharp uniform edge coefficient at r−1 |
+| 4 | 13 | 4 | 4 | 5 |
+| 5 | 82 | 36 | 9 | 10 |
+| 6 | 2647 | 1298 | 50 | 51 |
+
+For these rows the join construction of [[file:../C1721/window.org][C1721]] attains q
+with all r paths as the parts. With only r−1 paths as parts
+the common neighbors include the q universal vertices and
+the remaining path of arbitrary size m. On these vertices
+there are binom(q,2)+qm+m−1 edges, so no smaller uniform
+linear coefficient works. No best additive term is asserted.
+
+* What holds without a cover
+:PROPERTIES:
+:ID: org:01a27f51-88f6-73dd-a455-98cf0a6b11e3
+:ADDED: [2026-12-16 Wed 07:46]
+:END:
+
+For d≥4 the same bounds hold with q and q+2 respectively
+without a cover hypothesis. The point is that a maximum
+signed clique cannot permit an extra copy of any member.
+
+In any signed clique let P be the pool at v. If two disjoint
+flip edges lie in P, there is a complementary split B separating
+them, with each edge constant on that split and the two choices
+opposite. Indeed cube edges specify every bit but one, and if
+the common specified bits agree, a common cube vertex exists.
+Replace v by two consecutive copies on each axis, putting the
+first above the second on B and below it on the complement.
+Their wins against other vertices are unchanged. At each copy
+the two labels on its selected edge still extend every win,
+including the comparison with the other copy. Thus the new
+vertex orders satisfy the outsider test by pairwise intersection
+of wins and both copies are signable. Other vertices keep their
+signings. The operation can be done simultaneously at different
+members since comparisons between blocks remain unchanged.
+
+It follows that in a signed clique of size r every pool is a
+star (possibly just an edge). Indeed its edges pairwise meet,
+the cube has no triangle and the pool is connected. In a signed
+clique of size r−1 at most one pool can fail to be a star.
+A fixed signing cut in a star pool forces one particular edge
+to survive in every restriction still admitting that cut.
+Connectivity provides a flip on that split and only one such
+edge occurs in a star.
+
+For s=r this reserves two fixed labels per anchor, giving
+|X|≤L−2r. For s=r−1 separate the vertices Z in X with singleton
+pool against A. At least r−2 anchors have star pools on A
+and retain two fixed labels each on adjoining any one member
+of Z. Hence |Z|≤q+4 by distinctness. Orient edges inside Z
+by a tournament of maximum indegree ceil((|Z|−1)/2)≤q+2
+when Z is nonempty (use cyclic order, breaking antipodal ties).
+Orient edges out of Z to the rest. All other edges can be
+oriented from a singleton endpoint pool on the enlarged clique
+as before. For each head y outside Z, A plus y is a maximum
+signed clique. All anchors now reserve fixed pairs against
+each individual incoming neighbor, leaving at most q+2 labels
+for those tails. Thus e(X)≤(q+2)|X|.
+
+In particular no deduction of a label for the head in this last
+step is automatic. The head need not have compatible wins against
+all its incoming neighbors. The cover argument above saves the
+extra unit without any such assumption.
