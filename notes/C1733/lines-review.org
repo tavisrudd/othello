@@ -1,0 +1,115 @@
+#+title: C1733 | Referee report on the small-field reduction
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f203a17ad17c
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+I read [[file:lines.org][lines.org]] at e3e2f554c. The author embeds global
+cohomology into character-valued cohomology over a line field.
+For the rational quintic target a ray group over a degree-840 field
+then gives a computable upper bound. Each completely split prime
+supplies a test for whether an induced class comes from a quintic.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f20216a1b757
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+The useful feature is that a single character calculation serves both
+the upper bound and the compatibility tests. The exact all-primes
+criterion explains why testing further primes might improve the bound.
+The cost of the ray computation and its success remain open. This
+review covers the reduction and the implications of the cited detector
+data. It does not independently replay those data or assess priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f2010eb03963
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+The homogeneous function sequence has dimensions 6, 30, 24 for the
+quintic. The bracket map gains determinant power 23 and has no
+invariant quotient vectors by the stated transitivity argument.
+Evaluation at the fixed vector gives the stated character. With
+the covariant Tate module, the change from the twist −2 to exponent
+3 is correct. The exponent −25 agrees with 3 modulo 28. On scalars
+the character is the scalar itself, giving the claimed degree.
+
+The conjugation law in (1) and transporter factor in (2) agree.
+Indeed inverse argument contributes the inverse transporter action
+on the vector and the determinant twist contributes the inverse
+cube when applying the inverse transporter. The outside cube cancels
+it. The conductor depth exceeds e + e/28, enough to divide logarithms
+by 29 and exponentiate. The all-primes converse uses a finite quotient
+through which both the cocycle and elliptic action factor. Every element
+of its elliptic kernel is represented up to conjugacy by a split
+Frobenius. Central minus one acts by minus one on the entire induced
+module, so the final inflation argument works.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f2005aa6b6f0
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+1. The upper bound has the right direction. A strict global class
+   vanishes after every conjugate local restriction, hence kills the
+   specified prime classes. A nonzero ray candidate alone would give
+   no lower bound for the finite Selmer group. Even with all split
+   tests, the finite condition at 29 requires separate attention.
+2. The [[file:../C1690/2026-12-15-detector.org][detector table]] and
+   [[file:../C1690/specialize.org][Local consequence]] justify the local step.
+   Frobenius on V has distinct roots 1 and q modulo 29 at both primes.
+   For q congruent to 13 or 14 the powers with exponents −2 through 3
+   give exactly one fixed direction. The unramified coinvariants
+   therefore have dimension one each. The rows (3,0) and (6,4) in
+   columns A,B have determinant 12. They prove surjectivity on the
+   plane. Injectivity on the full group still needs the strict bound.
+3. Please name the coefficient convention at the endpoint, for example
+   by citing [[file:../C1690/upper.org][the coefficient argument]]. For
+   the local conditions pulled back from the discrete quotient,
+   residual Selmer identifies with discrete Selmer killed by 29
+   because there are no global residual invariants. The saturated
+   rank-two summand already gives two divisible directions. If the
+   residual dimension is two, these exhaust the corank and leave no
+   29-torsion in the finite quotient, which must then vanish. This
+   is a conditional statement about the 29-adic Selmer rank.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f1ff7bfdd23e
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+The separation of the finite stopping criterion from the all-primes
+converse is effective. The last paragraph of the numerical section
+would benefit most from expanding the coefficient step and linking
+directly to the local proof.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f1fe680d21d6
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+Use an explicit two-row matrix with A and B as column headings.
+Specify that the 24 equations are independent on the ambient tuple
+space. Their rank on the ray candidates may be smaller. Clarify that
+“ordinary prime” means any good split prime outside the exceptions,
+so the density argument has no unstated ordinarity restriction.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f69-e039-738a-ad83-f1fd03c6ba89
+:ADDED: [2026-12-16 Wed 08:12]
+:END:
+
+Accept as a private reduction after minor clarification. The algebra
+and the sufficient criterion are sound under the cited hypotheses.
+An unconditional rank assertion would require new evidence that the
+candidate dimension or strict kernel meets the proposed bound.
