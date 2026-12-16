@@ -1,0 +1,116 @@
+#+title: C1737 | Referee report on chord paths
+#+date: 2026-12-16
+
+Fresh read of paths.org and its arithmetic bundle at d2de2afea.
+The session metadata and turn context for run
+01a27fdc-fd91-7143-bf87-da5587b41514 identify gpt-6.3-astra,
+turn 01a27fdc-fda6-7960-9f3c-4390975c7d9f.
+No drafting context or earlier reviews were used.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b421ad00286
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+Two traces on the division field give a pencil with a cubic law
+for the degree-57 Euler coordinate. A congruence forces a common
+oriented place above 13 while retaining all values of this coordinate.
+The arithmetic screen exhibits a private obstruction for each of
+354 endpoints. Consequently products built from these endpoints,
+including scalar translates, cannot supply a nonzero incidence witness.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b41ac1240f7
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+This is a useful negative experiment. It separates an engineered
+overlap from the cancellation needed across all places. Its scope is
+the stated finite family. The result leaves open larger searches,
+other generators, and the ordinary class quotient.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b40f56728f0
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+The shifted cubic and Laurent recursion give the displayed residues.
+Dividing to obtain the chord needs x through degree 16 and y through
+15 for the degree-17 term. A coordinate error of order 21 affects a
+simple pole only from degree 19 and a sixth-order pole from degree
+14, sufficient for the two leading terms. The congruences for the
+trace select 17 and 6 respectively, with nonzero coefficients.
+Reindexing by the scalar gives weights 2-11 and 4-22 modulo 28.
+The quotient has precision at least 19+42, sufficient through 57.
+Only the cube contributes there, with Euler factor 57/3. Parity
+kills the odd coordinates of D after removing its valuation.
+
+The slope identity gives integrality wherever the point coordinates
+are integral. The simple root in the squared ratio stays simple at
+3 modulo 13. Primitivity forces a to be a unit there. Thus all
+members have the same vanishing place. At a private prime two
+vanishing embeddings would annihilate the derivative. The single
+embedding forces local degree one and a trivial scalar stabilizer.
+The fifth-power test in relations.org detects that singleton even
+after incidence projection. This proves independence for one column
+per endpoint. The same character acts on the local labels, so scalar
+combinations do not evade the obstruction.
+
+I checked the division recurrence, slope normalization by y, pairing
+of signs, interpolation degree, centered reconstruction bound and
+homogeneous derivative recurrence in paths.py and mixed.py.
+The product tree computes the gcd with all other norms and repeated
+division removes whole primary parts. The coefficient bound has
+ample margin with 604 reconstruction primes. I verified paths.sha256,
+inspected the 354 distinct parameter pairs, bit extrema and negative
+power flags in paths.json, and ran paths_check.py successfully.
+This checks direct specializations and trace derivatives at two primes
+using shared point arithmetic. I did not regenerate the full CRT.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b3fc3ebcf7a
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+The progression from local control to the global obstruction is clear.
+The links to frames.org, dlog.org and mixed.org carry essential
+hypotheses. Keep these references with the argument.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b3ed07387f4
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+None for the stated finite exclusion. The evidence would be inadequate
+for any claim of exhausting the ideal graph or bounding the class group.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b3d12633123
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+1. In “Cubic local dependence” replace “start at 42 and 48” with
+   “have relative valuations at least 42 and 48 before trace
+   cancellation”. These are crude pole bounds. The cubic term in
+   the first trace requires 3-5i divisible by 28 and the quartic in
+   the second requires 4-5i divisible by 28. Neither leading pole
+   survives. This correction leaves the degree-57 result intact.
+2. The paths_check.py docstring suggests independent pairwise support
+   checks. The code tests the shared gcd routine on seven toy inputs.
+   The replay section describes this accurately. Align the docstring.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fde-38cc-741c-a1ca-2b3c74f82dca
+:ADDED: [2026-12-16 Wed 10:19]
+:END:
+
+Accept as a private bounded result after minor clarification. The
+precision wording affects only the discussion beyond the proved label,
+and the arithmetic check has the limited scope stated in the report.
