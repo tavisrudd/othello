@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1771
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a sub on the full C1769 follow-up including verification, survival, CSS, and the quantum counterexample.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a2802c-2e1a-754f-9821-f4b720a41198
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1771 — Audit the quantum consequences of finite information profiles
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2802c-2e1a-754f-9821-f4b6e710cf84
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+Audit the quantum consequences of finite information profiles
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2802c-2e1a-754f-9821-f4b5f33ef9a2
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+Only notes/C1771/. Check every branch of [[file:../C1769/report.org][C1769]] by independent derivation, including the
+design bound and imported hypotheses. Record a bounded primary-source comparison
+and a private disposition. No publication, grading or priority decision.
+
+* TODO Audit the quantum consequences of finite information profiles
+:PROPERTIES:
+:ID: org:01a2802c-2e1a-754f-9821-f4b4558ea585
+:ADDED: [2026-12-16 Wed 11:45]
+:END:
+
+Stop after the proof checks, source comparison and explicit limits in
+[[file:report.org][the dated audit]]. Lifecycle changes belong to the coordinating session.

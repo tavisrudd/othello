@@ -1,0 +1,299 @@
+#+title: C1771 · Directed audit of the quantum information profiles
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd3a75c9ee5f
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+The full private input was notes/C1769/report.org at 34a642207c8967c4d4e3bfa340faf907e4b5705a.
+Zero external sources read at full text. Targeted passages below support
+positive comparisons only. This is a directed mathematical check, with
+reviewer model unverified and no model-specific or cold review gate met.
+
+Keep the all-budget AME theorem and the common least favorable experiment
+together for possible later review by the owners of ame_lu. The strongest
+distinction is the same adversary against every finite transcript and
+every false-alarm level. Keep the other branches as applications and a
+boundary example. No public change or novelty decision follows.
+
+* Independent check of the AME claims
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd393e1e318e
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+Write P_T for the projector onto operators on T applied to the target.
+For |T|≤m this map from matrices with normalized trace inner product is
+isometric by maximal mixing. Its image equals the range of the support
+test on the complement because the Schmidt vectors there have rank
+q^{|T|} and all matrix units on T are available. For disjoint T,U with
+combined size ≤m, the traceless parts are orthogonal by trace factorization.
+
+Here is a direct proof using pass probabilities. On the target's orthogonal
+complement choose any unit x. Expand it separately in the two half-system
+product error bases. Let J,K denote the two resulting weight laws, each
+supported on 1 through m. No joint measurement is used. For each j from 1
+through m−1 the low-weight spans at cutoffs j,m−j are orthogonal by the
+same trace argument, so
+  Pr(J≤j)+Pr(K≤m−j) ≤ 1.
+Equivalently J dominates m+1−K stochastically. Couple their quantiles on
+one uniform variate to get J+K≥m+1 almost surely.
+
+For r=k−m positive, an error of weight j in a half passes the corresponding
+random test with probability f(j)=choose(m−j,r)/choose(m,r).
+The projectors are diagonal within this half by the P_T identity, hence
+the split pass probability is E[f(J)+f(K)]/2. The chance of missing all j
+sites is at most (m−j)/m times (m−r)/(m−1), by bounding each sampling
+factor after the first by its value at j=1. For r=1 the bound is exact.
+For 1<r<m it is strict at all interior j, including zero numerator cases.
+Thus the pass probability is at most (m−r)/(2m). Averaging splits gives
+uniform k-sets. At r=m only the target passes.
+
+For interior r equality forces (J,K) to be supported on (1,m),(m,1).
+The two weight-one projections are orthogonal and their squared norms on
+x sum to one, proving exact membership in their sum. Conversely a weight-one
+vector on either half has full weight on the other, hence attains the
+bound. The common kernel of all split deficits survives averaging and
+has dimension 2m(q²−1). For mixed orthogonal minimizers the support must
+lie there by positivity. For r=1 one can still test equality by saturation
+of every low-weight inequality for every split used. No assertion of
+weight-one necessity at that endpoint is required.
+
+For k≤m a positive rejection effect of zero target expectation with that
+support vanishes by full rank. For k>m the upper bound follows even for
+outcome-dependent supports from the argument below. A one-site traceless
+unitary gives an orthogonal state by maximal mixing and is invisible on
+every support missing the site. In uniform testing it already reaches the
+ceiling on average, so every containing support detects it with certainty.
+Only this calibrated fixed error is needed for the labelled erasure claim.
+
+* Binary comparison and composition
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd38848791b4
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+For each leaf effect E_y supported on S_y, choose the alternative mixing
+the target with probability 1−δ and an equal mixture of n fixed one-site
+unitary errors with probability δ. The fidelity is exactly 1−δ. Positivity
+after retaining just untouched terms gives
+  P₁(y) ≥ (1−δ|S_y|/n)P₀(y) ≥ (1−δk/n)P₀(y).
+Thus P₁ is (1−p)P₀+pR with R a law for p=δk/n>0. This is a stochastic
+simulation including all setting labels. At p=0 the laws coincide. The
+opposite simulation uses the gap operator bound on any density matrix,
+including coherences, and thins true detections with a probability that
+may depend on the alternative. Below threshold (I−ψψ*)/(q^n−1) has the
+target reductions, so take p=0 even for δ=1. This relies on allowing
+mixed alternatives. The zero-gap endpoint has no informative worst case.
+
+The ROC follows by taking the postprocessed detection probabilities on
+0 and 1 at most α and one, respectively, then attaining those choices.
+Equal-prior risk minimizes at α=0. For N independent copies retain the
+terms missing every leaf support. Their weight is at least (1−p)^N even
+for a joint effect, since its support is fixed once the leaf is specified.
+Below threshold product reductions coincide. OR attains the matching
+bound. No claim extends to coherent access beyond the leaf condition.
+
+Tensor each stochastic simulation conditional on the label words. Local
+data processing on the two independent output blocks gives the claimed
+fraction for any positive input mutual information. The Bernoulli table
+follows by mixing a point mass at 00 with two independent Bernoulli(p)
+draws. For 0<k/n<1 above threshold the labelled fixed-error test reveals
+the bit exactly on a hit, otherwise reveals nothing. Suppressing the
+label merges a certified zero with an erasure. For dependent words,
+choose two positive-mass left words with distinct conditional right laws.
+The right unlabelled Z channel is injective on laws by invertibility of
+its tensor matrix. Take the left all-accept transcript and condition on each
+set of revealed zeros, with all other letters erased. If discarding the
+labels lost no information, the right law conditional on each such event
+would be constant. The indicators of containing a specified zero-set
+span all functions of the left word by inclusion-exclusion. Constancy
+would imply independence, a contradiction. This argument needs only
+independent settings per use. The uniform least favorable mixture instead
+has constant hit probability δk/n given each setting.
+
+* Survival and erasure
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd37bf7a6363
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+On a success block use any contraction B, send lost trace to the flag
+and dephase across the two blocks. This CPTP map composes contractions by
+multiplication, including for entangled inputs by linearity. With
+B=A/√b after √b I, or B=√a A^{-1} after A, the respective products are
+A and √a I. Singular endpoints use the all-erase map. This proves both
+directions with a single success Kraus operator, which matters for the
+inverse. Filippov's construction below already supplies the postprocessing
+rule and upper comparison. The inverse case follows by substitution.
+
+For independent erasures the two survival flags are independent and
+conditioning on both leaves information only on double survival. The
+entropy chain rule gives exactly the product of survival probabilities
+times the input mutual information. Local data processing sandwiches
+the flagged outputs. Divide only for positive input information.
+Identical paths on two encoded systems at the same instant give b², hence
+exp(−2cd) under the full transversal-survival hypotheses (bounded qubits
+per site, check weight and incidence, continuous transversal path,
+distinct logical endpoint actions, sufficiently large distance).
+For limited-independence-leakage the relative physical endpoint must be
+nonscalar. Squaring gives the stated strict exp(−k_e/32) and even
+min(10^{-4},exp(−2k_e/7)) for k≥30. The distance-four family has a→1
+uniformly, giving the squeeze. Squared singular values are survival
+probabilities on right singular vectors, including zeros. Neither a
+fixed-input time mean nor one state trajectory implies the requisite
+uniform peak control. Preserving failures coherently can retain all
+information by unitary invariance.
+
+* CSS and quantum-output boundary
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd364276bed1
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+For a phase-labelled CSS projector the computational diagonal kills every
+nonzero shift. The remaining character sum is constant on one affine
+coset of E⊥ and zero elsewhere. Fourier conjugation swaps the roles, up
+to a harmless sign. Thus a shift is invisible exactly inside the relevant
+orthogonal space. Else the cosets are disjoint. This requires both sides
+to use the same chosen readout on fresh states. Mutual information adds
+over independent slots and binary entropy realizes every specified weight
+in bits. Projective representatives suffice because membership is homogeneous.
+The scaled integer can equal 2^N−1, unambiguously the all-ones N-bit word.
+Recovered spaces omit phases, removable by Pauli shifts since linear
+functionals extend. Exact fractions assume exact laws and calibrated
+coordinates. No efficient estimator follows.
+
+On the encoded qudit of mds_css_transversal_groups use the same symbol
+on both copies with the same gate. Each nonidentity Weyl operator has
+zero trace and distinct Pauli lines meet only at zero, so the trace of
+two eigenprojectors on distinct lines is 1/q by character expansion.
+Matching lines give identical deterministic permutations. The kernel on
+lines fixes the two axes and their sum line, hence is scalar, giving ±I
+in determinant one. Counting the nonzero first columns and q admissible
+second columns yields q(q²−1)/2 tables in the full branch and (q−1)/2
+in the split branch. The axis exchange requires and follows from the full
+branch under the fixed-coordinate odd-prime MDS hypotheses.
+
+The transpose preserves all cq ensemble entropies and acts as a global
+transpose on each classical-cut output. The right flags lie outside the
+signal block. Right measurement after any putative product simulation
+gives a stochastic matrix on the three occupied input flags. Positivity
+and purity force disjoint nonempty predecessor sets for each target ray,
+hence singleton sets. Distinct masses fix the permutation. In a dilation
+of the remaining left map the environment overlaps have modulus one
+because no signal overlap vanishes and their moduli are unchanged.
+The cyclic Gram product is therefore invariant, contradicting its change
+from (1+i)/4 to (1−i)/4. Equivalently use the pure-state criterion below.
+Shared randomness can prepare this separable target directly. Only
+independent local maps are excluded. No conclusion about quantum auxiliaries.
+
+* Search record · 2026-12-16
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd3553b15e11
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+Web search, short responses. Counts are citation markers per query,
+including repeats. Screened just the first seven result heading or
+URL excerpts per query (63 positions, truncated to 130 characters),
+with a supplementary arXiv URL scan for the first five queries. Selected
+direct statements about verification, channel simulation, CSS equivalence,
+Pauli measurements and pure-state transformations. No inference from
+omissions, no citing-set enumeration. Queries and counts follow.
+- 18 · "absolutely maximally entangled" verification marginal support spectral gap k-local AME states verification
+- 19 · "generalized erasure" polarization dependent losses degradable channel Filippov erasure comparison
+- 18 · quantum statistical comparison complex conjugate transpose less noisy pure states Blackwell noncommuting channels
+- 22 · quantum state verification optimal locality k-local verification adversarial spectral gap parent Hamiltonian marginal projectors
+- 22 · CSS code stabilizer tomography computational Fourier basis learning CSS arxiv
+- 10 · site:arxiv.org transformations pure states Gram matrices Chefles Jozsa Winter
+- 10 · site:arxiv.org verification k-body marginals locality quantum states optimal support locality gap AME Rudd
+- 10 · site:arxiv.org quantum state verification hypothesis testing worst-case type II error maximally entangled minimax locality
+- 10 · site:arxiv.org mutually unbiased bases Pauli lines prime operators Wootters
+
+** Source register
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd345c460560
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+External access by shared litcache PDF text extraction. Keys specify
+preprints, followed by versions and SHA-256. All comparisons to C1769
+are this audit's inferences. No published-version extrapolation.
+
+- arXiv:1709.03353 v3 · partial · Pallister, Linden and Montanaro,
+  Eq. (6) and following eigenvalue argument. Verification as spectral
+  optimization already appears for the Bell example. This differs from
+  a cap on support size with arbitrary joint measurement within it.
+  3fe2a8ea8d87495601130b8e5a56cf1430a9d44a4354105d0c97e67b59b95fab
+- arXiv:2109.10805 v2 · partial · Yu, Shang and Gühne, Eq. (13) and
+  surrounding lines. The worst-case perfect-completeness pass probability
+  1−εν is standard. C1769 also compares entire experiments.
+  d297c64219c5a98b1e755fd47ea77dbc1ae20b157a2d65cb839e3e156fab1eab
+- arXiv:2101.05686 v3 · partial · Filippov, Propositions 3–4 and proofs,
+  especially Eq. (15), plus statements of 9–10. Direct precedent for
+  generalized erasure composition and the maximum-survival upper simulation
+  in a capacity argument. The minimum-survival comparison above uses the
+  same rule. The two-sided mutual information formula follows by flags.
+  84b852a8134d7a5c2655fc8bebc8a7ec6941648ec0aad6dc9acda3e023dd948a
+- arXiv:1511.08893 v2 · partial · Buscemi, Corollary 1. Equivalence
+  with guessing comparison there assumes commuting simulated outputs.
+  The conjugate rays violate commutation and the Holevo test differs.
+  35a38f68d11a8b3b3eef59cde546b479cf4c0432829f861b414b516e1cbff66e
+- arXiv:quant-ph/0307227 v1 · partial · Chefles, Jozsa and Winter,
+  Theorem 2 criterion and Corollary 1(a,b). A transformation to conjugate
+  rays would conjugate back by conjugating all Kraus operators, forcing
+  unitary equivalence by the corollary. The flags turn this obstruction
+  into one for a single pair of joint states.
+  2993708a7725a40bee50cb9efd19a13cb78fca3834b1e87c2c61cdfd63dfbb8a
+- arXiv:2612.11944 v1 · abstract/metadata only · Wang, title and first
+  abstract lines. CSS equivalence is an existing classification question.
+  The applied labelled prime-dimensional theorem is the local one below.
+  babb2c71caf9be856204ffef5b07597691f8376b491f58d54f56e00eeb32ac54
+- arXiv:quant-ph/0104012 v2 · abstract/metadata only · Lawrence,
+  Brukner and Zeilinger, title page. Qubit scope, no reliance for odd q.
+  8af75f32e366a261d7e8bfd73e431661fb1b6afe6945ef7e1b138b7b06cb539a
+- arXiv:quant-ph/0308142 · abstract/metadata only · web result title,
+  arXiv PDF HTTP 500. Version unresolved. Odd-prime claim proved directly.
+
+Local access at 313c53528d05ccc0764d4dddc3847916ecd8730f under papers/.
+Each entry is partial, statements only.
+- ame_lu · partial · sections/03a-marginal-verification.tex lines 25–40
+  and sections/C-marginal-verification.tex lines 72–84. Arbitrary AME
+  at m+1 already covered, including a weighted inequality.
+- transversal-survival · partial · transversal_survival.tex, thm:distance.
+- limited-independence-leakage · partial · main.tex, thm:threshold.
+- css-local-equivalence · partial · main.tex, thm:classification opening.
+- mds_css_transversal_groups · partial · sections/01-introduction.tex,
+  thm:diagonal-isodual-transversal-group and interpretation.
+- transversal-leakage-cost · partial · README.md opening mean-cost summary.
+- local-circuit-traversal · partial · README.md opening transfer summary.
+
+Coverage is limited to these comparisons. MathSciNet, zbMATH, Scholar,
+citation graphs, broader searches on optimal designs, and the imported
+proofs remain outside the check. No change to any priority claim or
+ledger. Further positioning of AME and the flagged example remains open.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28030-c9c1-777c-b2fa-cd3318f57457
+:ADDED: [2026-12-16 Wed 11:50]
+:END:
+- Settled the design question in part. Let t=n−k>0. Every optimal
+  distribution of fixed supports must omit each site with probability
+  t/n since each omission probability is at most t/n and their sum is
+  at least t. Thus every support has size k, each weight is at most t/n,
+  and at least ceil(n/t) settings are needed.
+- Conversely for canonical projectors, if any two omitted t-sets have
+  union of size ≤m, balance is sufficient. Use one fixed tensor error
+  basis on the sites. Distinct basis strings supported inside omitted
+  sets give orthogonal vectors by maximal mixing on the union. The
+  average pass operator on the target complement is diagonal there,
+  zero elsewhere, and has eigenvalues Pr(F⊆T) for each nonempty exact
+  footprint F contained in some omitted T. The maximum is precisely
+  the largest one-site omission probability. This proves the partition
+  construction and minimality when t divides n and 2t≤m. In general
+  with 2t≤m, partition into blocks of size g=gcd(n,t) around a circle.
+  Uniformly omit t/g consecutive blocks. This uses n/g settings.
+  The exact minimum beyond divisible cases needs a separate design
+  argument. The weight-one equality statement for the uniform law
+  does not extend automatically to block designs.
+- The noncommuting two-half calculation reduces to an ordinary coupling
+  of two weight laws. The transpose obstruction reduces to a Gram phase.
+  No further unexplained effect within the tested claims. All observations
+  address the assigned audit directly.
