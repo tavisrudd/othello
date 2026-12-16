@@ -47,3 +47,31 @@ coefficient at 971. Prove the order is two or isolate the
 first uncontrolled integral factor. Complex nonvanishing
 alone does not meet the arithmetic target. Retain the
 relative class at 71 as an independent route.
+
+** Input check at 971
+:PROPERTIES:
+:ID: org:01a27d92-3d08-7270-8e1b-99b1fd59ad2b
+:ADDED: [2026-12-15 Tue 23:37]
+:END:
+
+For the residual triple sum the coefficient of every
+admissible integral triple simplifies to I. Indeed P reduces
+to 14, its square to 22, cube to 18 and fifth to 19. Hence
+\(N_1,N_2,N_3\) reduce to 15,24,16. By the trivial residual
+Satake character in [[file:../C1731/local-w.org][the local calculation]], counting all
+two-step paths gives \(I=N_3^2=24\). Also
+\(n_3=N_3-(P^3+1)N_2=24\), proving the cancellation.
+For an injective residue map the complete coefficient
+\((1-P)I{\bf1}_{d=3}+P n(T)\) in [[file:../C1731/ternary.org][the triple formula]] is
+
+| d | nonsingular D | singular D |
+|---+---------------+------------|
+| 0 |            14 | impossible |
+| 1 |             7 |         22 |
+| 2 |            −1 |         10 |
+| 3 |            24 | impossible |
+
+Noninjective maps have coefficient zero. These hand
+reductions remove the incidence eigenvalue from the
+residual inputs only. They are insufficient for exact
+higher-order valuation calculations.
