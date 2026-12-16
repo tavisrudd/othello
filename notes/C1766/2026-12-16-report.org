@@ -1,0 +1,57 @@
+#+title: Middle layers and opposite tails
+#+date: 2026-12-16
+
+* Target and interpretation
+
+=channel-information-profiles=, finite.tex revision c76f68307.
+The selected comparison concerns lem:layers lines 16–47. It binds
+the labelled statement, adjacent proof and channel convention above
+them. The six declarations leave the manuscript unchanged.
+
+=Combinatorics.Layers= derives ℓ+2 = ⌈1/δ⌉, length 2ℓ+1, the feasible
+rate d and equality of (1−d)^(ℓ+1) with (ℓ+1)d(1−d)^ℓ. On the layer
+containing a specified word, equality of the two constant sums allows
+cancellation of the positive cardinality. The argument is vacuous
+on empty layers and never divides by their size.
+
+=PaperFacing.MiddleLayers= applies the cancellation to each middle
+layer. For the first experiment add the mass of g below ℓ and for
+the second add the mass of f above ℓ+1. Each correction appears at both
+receivers. The cut preserves disjoint A supports and B equality holds
+pointwise. Summing gives equal total masses. Each is at least one.
+The construction is conditional on initial laws, the four binomial
+mass formulas, within-layer symmetry and the support restrictions.
+Supplying those from the actual channel, implementing the switch and
+proving the logarithmic lower bound remain separate obligations.
+
+* Evidence
+
+Guarded runs 20261216-191102-b3a22994, 20261216-191404-3a178e43
+and 20261216-191505-c8362c21. Replaced a deprecated import and
+normalized via multiplication by the inverse after the division
+rewrite was unavailable. Both final leaves passed.
+
+Fresh directed source review at c99fdd9c6 by gpt-6.3-astra. Verified
+thread 01a28049-1953-7070-8581-12bf992088d3 and turn
+01a28049-1ab8-7bf3-8a71-7322561a2837. Accepted the fragment including
+orientation of the two tails, equality per word and normalization.
+No major issue. The explicit weight cut belongs to the construction.
+As requested the recorded conclusion states pointwise disjointness.
+I rechecked the final two conjuncts against that description.
+
+The 20261216-191635-d26aad52 aggregate and audit and clean replay
+20261216-192233-e18622a0 of 9280e8a9c passed. The foreground process
+exited during the wait for another build. Queue await confirmed final
+success for the same run. Replay per lean/README.md with lean/ and
+finite.tex from git archive. Source, four drift tests, reader and
+captured-log gates passed. Each of the six declarations uses propext,
+Classical.choice and Quot.sound.
+
+* Mystery ledger
+
+ej + tt. Only the central masses and support restrictions matter
+after the initial symmetry reduction. No estimates on either tail
+are needed. Pointwise equality forces the two added masses to agree,
+so normalization is automatic. Those questions are settled. The
+upstream channel inputs remain the precise gap, with no additional
+incidental discovery.
