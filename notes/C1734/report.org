@@ -1,0 +1,102 @@
+#+title: C1734 • four-order-edges • 2026-12-16 • private review record
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27f43-8fcb-749e-b5f8-5ad5e4b96502
+:ADDED: [2026-12-16 Wed 07:31]
+:END:
+
+[[file:brief.org][Approved charter and checklist]], [[file:audit.org][claim and source ledger]],
+[[file:algebra.org][algebra]] and [[file:geometry.org][geometry]]. The audit uses partial reads
+and no complete paper reads. No priority assertion in the article.
+The four-page manuscript is at [[file:../../papers/four-order-edges/main.pdf][main.pdf]].
+Baseline f95b838fb SHA-256
+36284167f151842f7c73895fa70356fcc5a7704cadea1d3965148f475362d5ad.
+Revised 9fa11603f SHA-256
+82a11dfcf657831f6486488db9066de242be793ba431e1990ad864f8eff12035.
+
+* Cold referee dispositions
+:PROPERTIES:
+:ID: org:01a27f43-8fcb-749e-b5f8-5ad459ef8f51
+:ADDED: [2026-12-16 Wed 07:31]
+:END:
+
+Two independent fresh Astra readers at f95b838fb, with the
+charter and prior reports withheld. Both inferred a short
+extremal graph and order paper from the title and abstract,
+the all-size maximum from Section 1 and the triangle argument
+as its decisive mechanism. Both identified the weaker realizer
+convention and quotient application. After reading the charter,
+calibration and ledger separately neither found a scope mismatch.
+
+- Mathematical report. No required changes. Checked the full
+  source and README, sampled the PDF text and compared all
+  three cited texts. Accepted the cancellation, clique pruning,
+  nonadjacent neighbors, rounding, construction, and degree-one
+  step. Verified the imported equation against the source,
+  without reproving it. No major comments or priority clearance.
+- Literary report. Accept after minor revision. Source, README
+  and all four renders. Correctness assumed. Structure, spine,
+  elegance, surprise and economy 9/10. Clarity, precision and
+  rhythm 8/10. Retain singleton cancellation, explicit nonedge
+  argument and the three increasing-axis sets. No major comments.
+
+* Revision ledger
+:PROPERTIES:
+:ID: org:01a27f43-8fcb-749e-b5f8-5ad3e11ea0fc
+:ADDED: [2026-12-16 Wed 07:31]
+:END:
+
+I accepted these local changes with the charter, main proof
+and protected passages fixed. All closed in 9fa11603f unless
+otherwise noted.
+
+- M1 optional. Section 2 now states Felsner's connectivity and
+  size restrictions before applying the more general reduction.
+  Checked against the paragraph after (*) in §3 of the preprint.
+- L1 minor. The first render separated Lemma 3 from its proof.
+  The folio was below the inequality in text extraction. Kept
+  statement and proof together and gave each section a page.
+- L2 minor. Section 1 identifies the vertices outside both
+  exceptional sets in the incidence count.
+- L3 minor. Proposition 4 uses nearly equal for part sizes,
+  reserving balanced for comparisons.
+- C1 minor. Corrected the direction of domination in the private
+  audit in the closing revision. The proof had it right.
+
+Compared all four pages before and after, including title,
+display breaks, labels, proof joins and references. Abstract
+and README agree. No diagrams or visual companion in scope.
+Prose proxy 1283 to 1303 alphabetic tokens from abstract through
+last proof, removing inline and displayed math and TeX commands.
+No alteration to mathematical substance. No substantial
+reorganization requiring a blind version comparison for this
+draft. Before submission revisit author approval and the
+submission-specific checks. No export, mirror, tag or DOI.
+
+From papers/four-order-edges run =make update= then =make check=.
+Each uses the pinned flake with a fresh build directory. The
+byte check passed, with no TeX warnings. Nix warns that the
+pinned TeX distribution attribute will be retired in a later
+nixpkgs release. Author, license and disclosure copied unchanged
+from ordered-allocation-tests. This is not author sign-off.
+
+* Mystery ledger • ej + tt
+:PROPERTIES:
+:ID: org:01a27f43-8fcb-749e-b5f8-5ad2ebe89b21
+:ADDED: [2026-12-16 Wed 07:31]
+:END:
+
+- Settled. The four lexicographic orders already occur in AFT,
+  Theorem 3.1. Keeping the path edges and adding pure vertices
+  recovers the known lower value. The upper argument carries
+  the paper.
+- Settled. Felsner Problem 2 has the sharp coefficient 2.
+  For every smaller coefficient the linear deficit eventually
+  exceeds the fixed constant and rounding error. The reversed
+  pair in Problem 1 imposes another restriction and is untreated.
+- Open. The direct text of Homomorphism and Dimension is the
+  highest-value remaining prior-art check, particularly for
+  the separate higher-dimensional work. See the incidental
+  lead in [[file:../complete-ports-discovery-track.md][the discovery track]]. Other access gaps are in
+  the ledger. No proof gap remains from this review.

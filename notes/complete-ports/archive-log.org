@@ -34,6 +34,7 @@
 - [2026-12-15 Tue 22:20] [[file:../C1728/index.org][C1728]] — Identified Boolean and monotone CDF precedents. Exact three-way gap and fixed-scale Gaussian precision theorem checked. Priority remains open.
 - [2026-12-15 Tue 22:39] [[file:../C1729/index.org][C1729]] — Sharp linear terms with bounded error in dimensions 4–6 and exact ranges through 20, 153, 5242. Independent reads passed. Priority open.
 - [2026-12-15 Tue 23:08] [[file:../C1732/index.org][C1732]] — Four-order exact equality for all sizes, self-contained proof and exact four-objective transfers. Cold read passed. Priority open.
+- [2026-12-16 Wed 07:31] [[file:../C1734/index.org][C1734]] — Audited and drafted four-order-edges. Independent cold reviews and reproducible build passed. No priority assertion or export.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

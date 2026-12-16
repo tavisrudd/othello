@@ -19,7 +19,7 @@ The ledger concerns the exact graph result only.
   Agnarsson's lower bound and implies Felsner's requested
   estimate with C=2. The elementary geometric route and the
   exact uniform coefficient both matter. For the outsider-only
-  convention a vertex dominated by another has degree at most
+  convention if u is below v on every axis then v has degree at most
   one, so delete degree-zero and degree-one vertices by induction.
 - lem:balance. Pure sites are standard in the algebraic reduction.
   Prove cancellation directly. Make no originality claim.
