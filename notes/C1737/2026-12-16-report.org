@@ -73,3 +73,55 @@ Even complete success on the three local witnesses
 would only yield dimension a. A finite relation search
 without a generation bound cannot settle the upper
 certificate. These are the planned C1737 questions.
+
+* Ordinary generation follow-up
+:PROPERTIES:
+:ID: org:01a27fa7-39ad-712f-87d9-862ace333085
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+[[file:generators.org][The trace and degree table]] gives an unconditional spanning
+range under the field inputs. [[file:bounded.org][The bounded presentation]]
+also bounds the principal relations needed to certify
+the exact quotient. Neither number is practical. In
+particular a small prime in the reflected field may
+map to primes beyond the cutoff. One reduction of
+the entire image ideal cures this issue.
+
+[[file:primitive.org][The alternative certificate]] requires fifteen independent
+unit orbits, twelve saturation checks, certified
+rational recognition and separate depth-86 witnesses.
+[[file:factors.org][The analytic normalization]] reduces the residual calculation
+to six degree-30 L-values and a single orbit volume.
+The faithful class-number bound can still exceed the
+dimension of the ordinary incidence quotient.
+
+[[file:relations-review.org][Witness review]], [[file:bounded-review.org][generation review]] and [[file:primitive-review.org][primitive review]]
+accepted the reductions with clarifications, now made.
+The final analytic and metric factors in factors.org
+are a subsequent hand derivation outside those reviews.
+No class-number, residue, or saturation data were
+computed. C1737 stays open.
+
+** Mystery ledger update
+:PROPERTIES:
+:ID: org:01a27fa7-39ad-712f-87d9-86297012eef4
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+The ej pass eliminated the separate subfield regulators
+and reduced the remaining metric ratio to a power of
+two and seven. The tt challenge tested the direction
+of the unit index and whether a complete ordinary
+calculation requires an unbounded unit search. Missing
+29-saturation can artificially depress the analytic
+answer. The exact index identity and the independent
+bounded presentation resolve those two logical issues.
+
+The arithmetic obstacle remains. First seek a source
+of genuine primitive units with a nonzero depth-86
+projection. Even one such witness would give a new
+lower bound on r. Before investing in full analytic
+evaluation, test the cost of the required precision
+against the conductor and the denominator bound.
+No unrelated discovery arose.

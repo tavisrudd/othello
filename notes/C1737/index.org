@@ -47,3 +47,7 @@ Test the local unit image, possible reflection and smaller field reductions. See
 [[file:2026-12-16-report.org][Finite norm criterion, review dispositions and remaining arithmetic]].
 Next seek certified ordinary generation modulo A, with
 [[file:relations.org][primewise checks]] for principal witnesses.
+
+[[file:bounded.org][Bounded generation]] and [[file:primitive.org][primitive unit alternative]].
+See [[file:2026-12-16-report.org][the follow-up and review dispositions]]. Seek genuine
+primitive units and test their depth-86 projection.
