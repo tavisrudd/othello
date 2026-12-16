@@ -88,6 +88,16 @@
   Note: Portfolio cover and slides distinguish the positive projection test from the announced impossibility results. Downloads copy updated.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state WAITING → NEXT [2026-12-16 Wed 14:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state NEXT → STARTED [2026-12-16 Wed 14:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → WAITING [2026-12-16 Wed 14:17]
+  Note: Second cold read and visual inspection recommend minor revisions. See review-two.org. PDF unchanged.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1784 — Refresh information-at-the-cut for the public channel reply
 #+date: 2026-12-16
@@ -118,3 +128,5 @@ Private C1784 only. Check pinned sources, live links, layout, replay and relevan
 Compare the original nine plates with a four-plate reply. See [[file:review.org][scope and factual review]].
 
 See [[file:red-team.org][pre-posting red team and proposed corrections]] for the portfolio at 6db260996.
+
+See [[file:review-two.org][second referee and visual review of f83e28e33]].

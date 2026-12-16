@@ -1,0 +1,83 @@
+#+title: Portfolio guide | second review | 16 December 2026
+
+* Decision and scope
+
+Minor revision before posting. Reviewed f83e28e33419e64a4b502ded07cc4a8c74254077,
+PDF SHA-256 59aac35c54189263f41644b45babb393234143d15c5709ea75618a7e41a993eb,
+identical to the Downloads copy. Plate numbers exclude the cover.
+
+* Summary, contribution and significance
+
+The guide now identifies the project's positive theorem immediately.
+The entropy inequality, the impossibility of a general capacity algorithm,
+and the separate examples about index coding and Gaussian detection have
+distinct scopes. The extension earns attention because the receivers can
+approach the permitted information patterns simultaneously. The added
+proof sketch explains the role of the shares. Keep the skip to plate 13.
+The optional section occupies seven plates. No further restructuring needed.
+
+* Correctness
+
+The referee checked the entropy identity, decomposition, min-cut signs,
+concavity direction, conditional Gaussian reversal, minimax intersection
+and privacy lower bound. No material error found. Imported theorems were
+not reproved. The first review's high-priority issues remain resolved.
+
+** Most important mathematical clarification
+
+Plate 3, PDF 4. State which poset. The pinned projection theorem uses
+nonempty coordinate subsets. A nonempty upper set of those subsets
+contains the full projection. If the empty projection were admitted,
+the whole lattice would be an upper set, yet a constant receiver cannot
+recover a secret. This is ambiguity, not a counterexample to the source.
+Suggested wording, “With at least two symbols per coordinate, one shared
+secret realizes every upper set containing the full projection and
+excluding the empty projection.” Keep the separate empty-family and
+empty-projection conventions distinct.
+
+Plate 4, PDF 5. Close the normalization step. “Given the fair bit, the
+blocks are independent, so they share at most one bit. Both decode it
+with vanishing error, so their mutual information tends to one.”
+See channel-information-profiles/main.tex 210–224. This explains why
+almost no leakage also means a vanishing fraction.
+
+* Exposition and visual inspection
+
+I viewed all 15 rendered PDF pages, phone-width previews of PDF pages
+1, 5, 9 and 15, and enlarged diagram details. Two directed readers also
+inspected the corresponding PNGs at desktop and phone widths. No page
+clipping or overlapping hyperlink rectangles. The three bookmarks and
+the jumps, footer targets and number sequence check out. The same three
+label-check notices apply to the contents-only slides, PDF 2, 6 and 13.
+All 25 external targets returned HTTP 200.
+
+1. Plate 11, PDF 12, right graph. The fraction slash in 3/20 crosses
+   the horizontal axis at the arrowhead. The initial m of “miss
+   probability” nearly touches the vertical axis. Raise the fraction
+   about 5 pt and inset the title about 6 pt. Preserve the endpoints.
+2. Plate 4, PDF 5, left graph. The gain 1 at the origin looks like
+   another tick beside 0. Label all three corner values g=1, g=2, g=0
+   and put the expression for g in a clear callout or above the plot.
+   The triangle itself is correct. Remove the stranded word “guide.”
+3. Plate 9, PDF 10. The ten sign patterns are correct. The dots read
+   as a lattice at small scale. Reduce each ring's radius in place or
+   group each sextet with a light outline.
+4. Plate 14, PDF 15. The middle row asks about an interior tie and
+   answers only with a theorem number. Link to the criterion and name
+   its two tests, or omit the row.
+5. Plate 2, PDF 3. Unshaded grids would avoid implying an anti-diagonal
+   structure in the capacity reduction. The present caption correctly
+   calls the grids illustrative.
+6. The cover headline and branches survive a 390 px preview. The
+   distinction from uncomputability is in roughly 6 px body text there.
+   Put that distinction in the post itself. The landscape PDF is readable
+   at desktop width. Avoid asking a reader to parse a full slide in a feed.
+
+* Review provenance
+
+One fresh cold referee, gpt-6.3-astra, 01a280b5-b1c2-7fe0-819c-e60394eb5176.
+Two directed visual checks, gpt-6.3-astra, 01a280b5-e3c2-7762-bbd6-beaa8779c702
+and 01a280b5-f5bb-7123-aad3-274620485264. Model and run IDs verified
+from session_meta and turn_context. Same model, separate sessions.
+The findings above combine those reports and my direct checks.
+No guide edits made in this pass.
