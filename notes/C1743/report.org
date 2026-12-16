@@ -1,0 +1,250 @@
+#+title: C1743 · Which information profiles can finite channels realize across a cut?
+#+date: 2026-12-16
+
+* Result and provenance
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbc43fad82f9
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+Private research record. Theorem 1 of [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83][anadim, universal single-letter test]]
+gives a sharp upper-set test for coordinate projections of a full
+product. Credit that statement, its layer argument and secret-sharing
+construction to the authors. Partial read of §1, raw GitHub at afdd40a,
+shared cache github/anadim-information-theory/afdd40a1ec3bff310383716546e023a02926839b/
+multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md,
+SHA-256 5989637e16da2b7a88d302daf55add5791784d708d32bb000f5c6b87d4286e88.
+See also [[file:../recent-advances-in-math.org::#anadim-information-theory][source record]].
+
+Replace projections by any finite collection of memoryless channels from
+one finite alphabet. Less-noisy comparison replaces inclusion. The
+closed set of normalized mutual information profiles is the entire
+order polytope, with the constant and identity pinned. Every relative
+interior point occurs at finite length. Deterministic observations
+give the entire polytope at finite length, including on a constrained
+one-letter alphabet. We prove the statements directly.
+
+Standard ingredients include less-noisy tensorization, the positive
+secrecy criterion and the matrix test for channel order. See Makur and
+Polyanskiy, [[https://people.lids.mit.edu/yp/homepage/data/isit17_lessnoisy.pdf][Less Noisy Domination by Symmetric Channels]] (partial, indexed
+paragraph relating comparison to secrecy capacity) and [[https://people.lids.mit.edu/yp/homepage/data/symch_dom.pdf][Comparison of
+channels]] (abstract/metadata only, indexed contents §§II-A and IV-B).
+These are context pointers. No field-wide priority assessment here.
+
+* Order and cut
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbc348d2198f
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+Let X have at least two symbols. Include the identity 1 and constant 0
+in the list of channels on X. Write A≤B if for every finite auxiliary V
+and law on (V,X), I(V;A(X))≤I(V;B(X)). Identify ties. For two input
+blocks Y,Z of arbitrary positive lengths and mutual information J>0 set
+\[
+ x_A=I(A(Y);A(Z))/J .
+\]
+Each occurrence applies the channel independently at each position,
+with independent noise across the cut. The input law is arbitrary.
+All logarithms are base two.
+
+We have x₀=0, x₁=1 and x_A≤x_B for A≤B. To see the last assertion replace
+one coordinate at a time, holding the opposite observed block as V.
+Condition on all other observations on the side being changed. The joint
+law of these and V is unchanged. The chain rule reduces the difference
+to the defining comparison under each conditional law, since fresh
+channel noise remains independent. Repeat on the opposite side.
+These inequalities specify our order polytope P.
+
+* Separating two channels with one bit
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbc2b049b647
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+If A is not ≤ B there are V,X with I(V;A)>I(V;B), writing the channel
+names for their outputs. A randomized encoder can send a bit to A with
+error tending to zero while the two output laws at B approach one another
+in total variation. Both statements hold separately for the two bit values,
+so any prior can subsequently be used.
+
+Proof. Choose I(V;B)<R<I(V;A) and δ>0 smaller than both slacks.
+Draw two independent lists of M=ceil(2^{nR}) words iid from P_V^n.
+For the desired bit choose a uniform entry of its list and pass through
+the memoryless prefix P_{X|V}. At A look for a unique entry among both
+lists with information density above n(I(V;A)−δ). Under the true pair
+the miss probability vanishes by the law of large numbers. For every
+other random word the chance of crossing the threshold is at most
+2^{-n(I(V;A)−δ)} by averaging the likelihood ratio under independence.
+The union bound proves vanishing expected error for each bit.
+
+At B take Q=P_B^n and for a random entry v write
+L_v(b)=P(b|v)/Q(b) on its support. Its mean over entries is 1 at each b.
+Clip by setting L_v to zero above K=2^{n(I(V;B)+δ)}. The expected Q-mass
+removed is the joint probability of exceeding that threshold and tends
+to zero. At each b the clipped empirical average has variance at most
+K/M since the clipped second moment is at most K. Its expected absolute
+deviation from its mean is at most √(K/M). Integrate and add twice the
+removed mass for the bias and discarded part. The expected L¹ distance
+of each list's output from Q vanishes. A realization with small sum of
+both errors and both distances exists. This proves the separation.
+
+* From pairwise separation to arbitrary upper sets
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbc19cdfda89
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+Take an upper set U containing 1 and excluding 0. Partition the channels
+into authorized and unauthorized according to U. For each minimal
+authorized A and maximal unauthorized B we have A not ≤ B.
+For each such A independently split a common bit S into as many XOR
+shares as there are maximal B, uniformly subject to their parity S.
+Send the share indexed by B using the (A,B) encoder above in its own
+slot. All random choices are fresh given the shares.
+
+Each minimal A recovers S with vanishing error by reading its slots.
+At a maximal B replace the output in the B slot of each row by the same
+law for either input bit. The total variation cost is bounded by the sum
+of the pairwise errors in privacy. The remaining shares in each row
+have uniform law independent of S, jointly across rows. Hence the
+two output laws for B approach one another. Equivalently couple them
+via their common part: a flag independent of S of probability equal to
+their total variation is enough to mark the exceptional component.
+Consequently I(S;output)≤TV·H(S), uniformly in the prior.
+
+Make two independent encodings Y,Z given S. Each authorized minimum
+has observed cross information at least H(S)−2h₂(ε), by the binary
+decoding error bound on both sides and conditional independence.
+Here ε bounds each side's error and h₂ is binary entropy. Each
+unauthorized maximum has cross information at most TV·H(S) by data
+processing. The other coordinates follow by the order argument.
+For fair S the raw J tends to 1 as the identity is authorized, and
+cannot exceed 1. This realizes every upper-set indicator in the closure.
+
+For deterministic observations each pair needs just two letters
+u,v with B(u)=B(v) and A(u)≠A(v). Otherwise A factors through B,
+contrary to A not ≤ B. This gives exact decoding and privacy in one
+slot. In particular any per-letter feasibility constraint is allowed
+by taking its feasible set for X, even when it is not a product.
+Constraints linking different time positions are outside the proof.
+
+* Filling the polytope and the sharp test
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbc087436cc9
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+For any x in P, the level sets U_t={A:x_A≥t} for 0<t≤1 give a convex
+combination of indicators with weights equal to the lengths of their
+level intervals. These weights are continuous in x (the weight of U is
+the positive part of min inside minus max outside). Use independent
+constructions on disjoint blocks for every U, giving its bit the
+specified entropy via the continuous inverse of h₂ on [0,1/2]. Cross
+informations add. Before normalization every coordinate approximates
+x_A uniformly in x by the preceding estimates, including J approaching
+1. For sufficiently accurate fixed finite codes this gives a continuous
+map F:P→P uniformly close to the identity. Deterministic channels give
+F equal to the identity exactly. For any point y in the relative
+interior choose a closed ball around it in the affine hull inside P.
+Once the uniform Euclidean error is smaller than the radius, the map
+x↦y+x−F(x) sends this ball into itself. A Brouwer fixed point gives
+F(x)=y. Thus even a prescribed interior profile needs only finite blocks.
+
+For the objective ∑ a_A H(A(input block)) plus any additive one-letter
+reward the gain upon making the two input blocks independent with
+unchanged marginals is J∑ a_A x_A. Consequently the infimum gain per
+bit J is exactly the minimum weight of an upper set containing 1 and
+excluding 0. The worst loss clipped at zero is the negative part of this
+minimum. A negative upper set gives an actual finite violation by
+approximation. Otherwise repeated cutting proves that the block maximum
+is the length times the one-letter maximum, achieved by independent
+repetitions. Failure of this cut test alone says nothing about whether
+a different product law could reach the maximum.
+
+For rational tables, compute the order by testing concavity of
+H(pB)−H(pA) in the input law p for A≤B. Its Jensen gap is precisely
+I(V;B)−I(V;A). In the simplex interior omit zero output columns.
+For all tangent vectors z (sum zero), require
+\[
+ \sum_j (zB)_j^2/(pB)_j \ \ge\ \sum_j (zA)_j^2/(pA)_j .
+\]
+This is the second derivative test, with boundary values by continuity.
+Clearing denominators gives a real polynomial decision problem. Once
+the order is known the remaining minimum is an ordinary closure cut:
+attach source edges of capacity −a for negative weights and sink edges
+of capacity a for positive weights. Force 1 in, 0 out and each upward
+implication with capacity greater than the sum of absolute weights.
+The cut cost differs from the selected weight by a fixed constant.
+Only the closure step has a polynomial time claim here. For deterministic
+maps, comparison is just testing refinement on the feasible alphabet.
+Full products with nontrivial coordinates give the subset order, hence
+the coordinate theorem directly.
+
+* Mystery ledger · ej + tt after the closure proof
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbbfe1e2198c
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+** Exactly which vertices occur?
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbbec0494f15
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+An indicator is attained at finite length iff for every authorized A and
+unauthorized B some two distributions on equal-length input words have
+disjoint A-output supports and identical B-output laws. Sufficiency is
+the preceding XOR construction without errors (use all pairs if needed).
+Necessity actually supplies a single pair of laws per B good for all A.
+
+Write Δ=P_{YZ}−p_Y p_Zᵀ. This is nonzero and has zero row and column
+sums. Write B_Y,B_Z for row-stochastic block matrices. Independence
+at B gives B_Yᵀ Δ B_Z=0. If Δ B_Z is nonzero, let c be any nonzero
+column of it. Then B_Yᵀ c=0. If it vanishes choose a nonzero column
+of Δᵀ instead, so B_Zᵀ c=0. In either case c sums to zero. Normalize
+its positive and negative parts to probability laws. They agree at B.
+
+For the first case, on the support of Y the ratio c(y)/p_Y(y) depends
+only on the conditional law of Z given y. Equality of observed and raw
+information at A forces I(Y;Z | A(Y))=0 by the chain rule. Thus any
+two supported y with a common possible A output have identical conditional
+laws, so they cannot have opposite signs. The second case exchanges
+Y and Z. This proves disjointness simultaneously for every authorized A.
+
+Consequences. A full-row-rank unauthorized B prevents exact attainment,
+since tensor powers preserve that rank. An authorized A whose every two
+rows overlap prevents it too, since all word pairs still overlap.
+For a single binary symmetric channel with crossover strictly between
+0 and 1/2, these obstructions exclude both endpoints. All intermediate
+values occur exactly. Thus even one noisy observation requires taking
+the closure for the sharp constant.
+
+** Transfer to linear recovery
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbbda5821d71
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+Let observations be linear lists on the entire latent vector space.
+Comparison is row-space inclusion by the two-letter argument. A separating
+vector in ker B outside ker A is the same certificate used for failed
+repair in [[file:../C1740/report.org][C1740]]. This turns containment data into a sharp entropy
+inequality for every dependent input-block law. A chain of redundant
+observations or coincident spans must be collapsed before testing.
+
+Example. On independent coordinates in the sense of the alphabet
+F₂² (input probabilities free), observe u, v, u+v and the whole pair.
+Assign weights −1 to each scalar and +2 to the pair. Commonly copying
+one nonzero vector times a random bit only activates two scalars.
+Instead encode S by the two successive letters (S,0),(0,S) on each
+side. All three scalars recover S and the joint observation costs one
+bit across the cut. The gain is −1, exactly the worst possible per bit.
+At length one on each side this profile cannot occur: equality at all
+three scalars requires different conditional-law classes to differ in
+all three observations, impossible for any two binary pairs.
+
+** Remaining gates
+:PROPERTIES:
+:ID: org:01a27fe0-86d1-7559-a431-dbbcc170f05e
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+The finite vertex criterion quantifies over word lengths. A one-letter
+test or effective word bound for perfect pair separation is open here.
+Likewise the exact nonvertex boundary for noisy channels is unclassified.
+Compare with secret sharing over noisy channels, less-noisy comparison,
+and information regions before any novelty claim. No contribution to
+the numerical deletion bounds or undecidability proofs is inferred.
