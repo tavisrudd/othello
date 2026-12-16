@@ -1,0 +1,167 @@
+#+title: C1715 • Why two inverse problems have a parity law • 2026-12-15 • private
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27cf1-abda-73bb-98d9-c32ade52e1cb
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Fix d≥4 and h=floor(d/2). Compare worst deterministic costs on
+instances of size v. The algorithms must also work at other sizes.
+
+- P_d(v) learns v hidden nondominated points by strict lower-box
+  optimization in the real oracle of [[file:../C1708/report.org][C1708]] under condition (L).
+- D_{d,k}(v) learns the binary k-edit state with v visible rows by
+  the temporary deletion experiment in [[file:allocation.org][allocation.org]]. Each call
+  starts from the original grid, deletes ≤k named cells and reads
+  one priority menu with its initial top bit. Grids may grow with v.
+
+Then with γ_d=1 for even d and 2 for odd d,
+
+  P_d(v) = γ_d D_{d,h}(v) + O_d(v^{h−1}).
+
+Both costs have positive finite limiting coefficients on dividing by
+v^h. The relation still holds if the second oracle returns the whole
+post-deletion dominance table. In dimension four both coefficients
+are 3/8. Dimension five gives a ratio of two even without knowing the
+exact limiting coefficient. The comparison is between worst cases.
+There is no simulation of the two answers on the same hidden object.
+
+* The intermediate extremum
+:PROPERTIES:
+:ID: org:01a27cf1-abda-73bb-98d9-c3295ecc4c9e
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+For k≥2 put F_{d,k}(v) equal to the maximum, over v-point antichains
+in d coordinates with no coordinate ties, of the number of k-subsets
+E satisfying both conditions
+
+1. No outside point lies weakly below the coordinatewise join of E.
+2. Every member is the unique maximum of E in some coordinate.
+
+These conditions mean exactly that no other subset has the same
+join. Coordinates can be ranks. The following bound applies even
+away from k=h.
+
+  F_{d,k}(v) ≤ D_{d,k}(v)
+  ≤ F_{d,k}(v) + v + ∑_{i=0}^{k−1} binom(v,i) + binom(v,k−1).
+
+For the first inequality insert one extra row at the join of E.
+The join is strictly above every member by incomparability and k≥2.
+Its predecessors are exactly E. Even to see a single changed entry
+in the post-deletion dominance table one must delete all of E.
+Every E forces a different call on the original antichain.
+
+For the second inequality pay at most v successes and one failure
+per distinct trace of size ≤k, by the priority search. A trace E
+of size k is exactly the set of visible rows below its join, since
+that join lies below the original trace budget. If a member is
+redundant in the join, E is reconstructed by taking all visible
+rows below the join of the remaining k−1 members. Thus there are
+at most binom(v,k−1) such traces.
+
+This exception matters even on an antichain. For (1,3),(2,2),(3,1)
+the middle point is redundant. Extra constant coordinates may be
+appended. Every nonredundant trace consists entirely of globally
+minimal visible rows, since a predecessor would also be in the
+trace and would be redundant. Each member has a private strict
+maximum. Break coordinate ties on the minima arbitrarily. This
+keeps every private maximum and every outsider separation. Pad to
+v points if needed by putting new points above all old points on
+one axis and below all on another, in opposite orders. The retained
+traces satisfy both conditions. This proves the stated bounds.
+
+For 2≤k≤h the quotient F_{d,k}(v)/binom(v,k) is nonincreasing for
+v≥k. Restrict to a uniformly random smaller subset. Every surviving
+good k-set is still good, so averaging proves the assertion. Its
+limit is positive. Use k balanced groups each on a private pair of
+axes as in allocation.org without chain padding. One point per
+group gives a good set after tie breaking. Thus F≥floor(v/k)^k
+in the sense of a balanced product lower bound. This proves existence
+of leading coefficients also for subcritical k≥2. For k>h the
+O(v^{k−1}) remainder cannot establish the leading term.
+
+* Why parity enters
+:PROPERTIES:
+:ID: org:01a27cf1-abda-73bb-98d9-c3286b5b5e1e
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+Use the completed monomial ideal of [[file:algebra.org][algebra.org]] for any v-point
+antichain with distinct coordinate ranks. The k-subsets above are
+exactly the Scarf faces on k mixed vertices. A pure power cannot
+divide a mixed join. The other faces of that size number at most
+d binom(v+d−1,k−1). By Bayer–Peeva–Sturmfels Corollaries 3.3 and
+4.5 the complex triangulates a (d−1)-simplex. Its facets count the
+top quotient Betti number, the maximal empty boxes of this front.
+The only boundary vertices are the pure powers, since all mixed
+exponents are positive. Equivalently a proper subset of the pure
+powers is a face, and these faces form the boundary. Close the ball
+by one extra simplex on those d vertices, for v≥1.
+
+For the resulting simplicial sphere write f_{i−1} for its number
+of i-vertex faces, with f_{−1}=1, and define a_j by
+
+  ∑_{j=0}^d a_j t^{d−j} = ∑_{i=0}^d f_{i−1}(t−1)^{d−i}.
+
+Dehn–Sommerville gives a_j=a_{d−j}. The coefficient a_h equals
+f_{h−1}+O_d(v^{h−1}) and all earlier coefficients are O_d(v^{h−1}),
+by the trivial face counts. Evaluating at t=1 counts the facets.
+There is one middle coefficient for even d and two equal middle
+coefficients for odd d. Subtract the extra closing facet. Thus for
+each such antichain the number of maximal empty boxes is γ_d times
+its good h-set count up to O_d(v^{h−1}), uniformly.
+
+Ties cannot increase the maximum box count by the perturbation
+argument in algebra.org. Taking maxima, adding v successful calls
+and applying the two bounds for D proves the statement. For d=5
+Agnarsson–Felsner–Trotter equation (8) gives the more precise
+P_5(v)=v+2M(v+5,5)−6(v+5)+11. Their Theorem 4.1 puts the
+D_{5,2} coefficient in [24/50,40/81]. This records their bounds
+without claiming they are the latest. The case d=4 has the exact
+graph comparison in [[file:transfer.org][transfer.org]].
+
+* Back to budgets
+:PROPERTIES:
+:ID: org:01a27cf1-abda-73bb-98d9-c32778c63f04
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+On d−1 resources with each capacity at least K=v, the witness
+minimax cost of C1702 differs from P_d(v) by O_d(v^{h−1}).
+For the lower comparison rank-compress v−2 sites with spaced scores
+as in algebra.org. For the upper use the ranked sweep on ≤v−1
+generators. The maxima of good h-set counts change by O_d(v^{h−1})
+on removing two sites, by restricting and losing at most the incident
+h-sets. Padding gives monotonicity. The free origin and v successful
+calls fit in the error. For scalar queries the leading ratio is
+unchanged when log(grid volume)=o(v^{h−1}), by the separate descent
+charge. This gives three cost interpretations of the same extremum.
+
+* Two further descriptions of the coefficient
+:PROPERTIES:
+:ID: org:01a27cf1-ec49-7385-9ea1-d63f233d98a3
+:ADDED: [2026-12-15 Tue 20:42]
+:END:
+
+F_{d,k}(v) is exactly the largest number of k-element faces of a
+simplicial complex on v vertices whose face poset has order dimension
+at most d. From a realizer take vertex ranks in each order. Every
+outside vertex exceeds the face, hence all its vertices, somewhere.
+For a vertex in the face apply this to the face with that vertex
+removed. Conversely take all good sets and their subfaces. The two
+conditions pass to subsets, since each removed member has its own
+private maximum. Send each nonempty face to its join and the empty
+face to zero. This embeds the face order into d chains by outsider
+separation. For k=2 this recovers the graph invariant exactly.
+
+Moreover at most d binom(v,k−1) good sets have any vertex owning
+just one private axis. Remove such a vertex and record the remaining
+set T and that axis j. Among all outsiders below the join of T in
+the other axes, the removed vertex must be first on j. Any earlier
+one would lie under the original join. Thus, except for lower-order
+terms, when k=h the axes split into pairs for even d and into pairs
+and one triple for odd d. This statement uses distinct coordinate
+ranks. It is a structural constraint on individual faces, without
+claiming the whole extremal configuration has a single partition.
