@@ -1,0 +1,185 @@
+#+title: C1731 | The benign quadratic tests detect every existing witness
+#+date: 2026-12-15
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27d80-3e9b-74b4-badd-cfb18bf364b5
+:ADDED: [2026-12-15 Tue 23:18]
+:END:
+
+Use [[file:square.org][the square setup]]. Fix an ordinary surface, row and
+prime-field output coordinate. At fresh split primes with
+elliptic order seven in \(\mathrm{SL}_2\), or at 349, require
+the row to have the prescribed good spherical character.
+We use only marks outside the projector support, and the
+actual full intersection source at every displacement.
+Write b for the projected ordinary class and \(z_i\) for
+its negative singleton at a fresh transvection i.
+
+1. If \(b\ne0\), fix one benign mark d, for instance 349
+   when available. For some further benign j the definite
+   mixed moment \(\sum_s\ell_d(s)\ell_j(s)W_g(s)\) is nonzero.
+2. If \(b=0\) but some \(z_i\ne0\), already the one-variable
+   square moment is nonzero for some benign j.
+3. Conversely, if b and every fresh \(z_i\) vanish, all
+   the one- and two-variable moments here vanish.
+
+Only mutually split sets are needed. In particular with d
+fixed, varying just one further prime and taking squares
+of linear combinations suffices in both directions. These
+are equivalences of existence. They give no small bound on
+the varying prime.
+
+* Transport and the first two coefficients
+:PROPERTIES:
+:ID: org:01a27d80-3e9b-74b4-badd-cfb001ebc598
+:ADDED: [2026-12-15 Tue 23:18]
+:END:
+
+Call a new benign label \(\psi\) and choose its generator.
+Divide its table of classes by the good scalar
+\(-H_j(1)\ne0\), also when other labels are held. The scalar
+is a unit because none of the six roots is one. By
+[[file:../C1722/direct-norm.org][the actual norm equality]] forgetting any benign label now
+recovers the previous table, including in the presence of
+a transvection. This proves part 3 from the final paragraph
+of square.org. Indeed the displaced ordinary surface and all
+its mutually split fresh negative singletons have the old
+values up to these units. Only such fresh i are needed there.
+
+For the converse use Shapiro with the regular coefficients
+as in [[file:../C1705/independent.org][the coefficient calculation]]. Choose variables with
+\(\sigma\mapsto 1+U+U^2/2\bmod U^3\), orienting the character
+so the twist is by \(1+\psi U+\psi^2U^2/2\). At a split
+place the coefficients are the sums of the labelled classes
+with weights \(1,a,a^2/2\), up to reversing the index.
+Use conjugation acting by inversion of all labels. At w
+choose the fixed branch, so even weights after positive
+projection have exactly the original singular values. Use
+this origin throughout. The first singular moment vanishes
+even when b is nonzero. Indeed the negative projection of
+the ordinary class vanishes by pinning, so the linear term
+of the negative table descends positively and pairs with A.
+The positive table has negative linear term at w. This also
+gives origin independence of the mixed moment by forgetting
+a label.
+
+At 29 all labels split by [[file:../C1722/split-two.org][inertness]], and the coefficients
+are finite sums of crystalline classes. At good places off
+the conductors and w the Shapiro classes are unramified,
+including after coefficient reduction, by the direct purity
+argument. One can use any representatives there since the
+coefficient module is unramified. The fixed exceptional
+acyclic places cause no pairings.
+
+* Ordinary detection
+:PROPERTIES:
+:ID: org:01a27d80-3e9a-7194-bbd9-6b64bc3835d9
+:ADDED: [2026-12-15 Tue 23:18]
+:END:
+
+Suppose \(b\ne0\). By [[file:../C1722/pinning.org][pinning]] it spans the line of
+\(r=2A-3B\), vanishes locally at w and \(S^-=0\).
+For the fixed benign character \(\delta\) at d, take the
+normalized positive table to first order as a class X for
+\(V_+\) in [[file:ray-pairing.org][the dual-number calculation]], reducing to b.
+It vanishes at w since the linear term is negative there.
+
+Lift \(y=A\) to a positive Y for the opposite deformation
+\(V_-\), unramified at w and the other good places off d
+and 29, finite at 29. Here are details of the duality step,
+using [[file:../C1705/duality.org][the first-order lifting argument]]. The obstruction has
+negative sign in degree two for M, and is locally zero.
+At d use acyclicity, at 29 and w splitting, at other good
+places unramified lifts by cohomological dimension one,
+and at the fixed bad places acyclicity. Work with a finite
+ramification set containing these exceptions. By strict
+kernel duality the obstruction is dual to a quotient of
+the negative everywhere locally trivial degree-one group,
+zero since it lies in \(S^-\). After lifting, the required
+adjustment to the chosen local conditions lies in the local
+quotients for the negative copy of M. Its obstruction is
+dual to the negative finite group by localization duality
+and self-annihilation of the finite conditions, hence zero.
+Average for the positive sign. At w the linear term is zero
+in cohomology. In particular X and Y pair trivially everywhere.
+
+Take a varying j as in the dual-number calculation. Truncate
+both variables of the positive normalized double table at
+degree one, retaining the product. Its cocycle has form
+\(X+V L\), V the j variable, with X fixed as cochain by
+lifting a correcting coboundary. Then \(t=-L\) satisfies
+\(dt=\psi\cup X\). Apply (1) of ray-pairing.org to Y.
+At d use acyclicity by filtration. At 29 the two coefficients
+pair finitely. The only exceptional contribution left is
+at w. There the coefficient pairing uses the mixed term
+against A, as the linear term of Y is zero locally. Its
+value is the mixed singular moment times a unit since
+\(L_w(A)=6\). The commutator makes it nonzero because b
+and A are independent. This proves part 1.
+
+* Singleton detection
+:PROPERTIES:
+:ID: org:01a27d80-3e9a-7194-bbd9-6b633c792a61
+:ADDED: [2026-12-15 Tue 23:18]
+:END:
+
+Suppose \(b=0\). Then \(z_i\in S^-\) for every fresh i by
+the tame edge and the positive local group at w. Choose a
+finite list of such i whose rows \(A_i\) separate \(S^-\),
+including one with \(z_i\ne0\). This uses affine interpolation.
+Choose the new benign j mutually split with the list.
+In its normalized positive table the constant class vanishes.
+Kill the constant cochain by a lifted coboundary. The linear
+term now gives \(u_j\in S^-\), since j is acyclic and w
+positive. The negative of the quadratic coefficient has
+differential \(\psi\cup u_j\). By (1) paired with A,
+\[
+       \text{square moment}\ne0
+                   \quad\Longleftrightarrow\quad h_j(u_j,A)\ne0.       \tag{2}
+\]
+Here and below the exceptional primes used in prescribing
+j include ramification of the bounding cochains for a full
+basis of \(S^-\) against r and A. Thus the rule applies even
+to \(u_j\) selected after j.
+
+We claim for each i on the list
+\[
+      e_i A_i(r) A_i(u_j)=m_j h_j(z_i,r),                              \tag{3}
+\]
+where \(e_i\ne0\) is fixed and \(m_j\ne0\) is common to i.
+Indeed descend the i derivative of the double table over
+the j-field by the i norm, with the same normalization at j.
+Take its negative projection. Its corestriction is \(z_i\):
+restrict to the compositum and use commutation of the sums
+and injectivity of restriction. Take the resulting Shapiro
+class to first order at j. The negative of its linear term
+has differential \(\psi\cup z_i\). Pair with r in (1).
+At w r is zero. At i, split in the j-field, this linear
+term is the weighted sum of tame values of the i derivative,
+so the retained-label edge gives \(A_i(u_j)\) times the
+fixed edge unit up to sign. Conjugate terms agree. This
+is (3), absorbing signs and the factor two. No descent of
+a mixed derivative over F is used.
+
+For clarity the order of choices here is legitimate. Only
+the target fivefold, the fine comparison cover, the i
+correspondences and fixed away projector occur in the
+spreading step of [[file:../C1712/geometry.org][the support calculation]]. The new source
+enters at i just through cycles on that same generic target.
+Horizontal closures, strict-trait lifts and specialization
+there work for arbitrary such cycles by purity and flatness
+of their horizontal components. The determinant labels use
+canonical reciprocity and the i norm holds on the generic
+fibre. There is no need for good reduction of a varying
+source model at a previously chosen i.
+
+Now \(A_i(r)=0\) implies \(z_i=0\) by [[file:mixed.org][the fresh comparison]]
+(or directly by (3) and variation). Choose the separating
+list with \(A_i(r)\ne0\) throughout, possible by opposite
+signs. By [[file:ray-pairing.org][independent variation]] prescribe the column
+\(h_j(-,r)\) nonzero on the indicated nonzero singleton.
+Equation (3) determines \(u_j/m_j\) uniquely from this
+column, and makes it nonzero. The independent column
+\(h_j(-,A)\) can therefore be prescribed nonzero on that
+vector. Equation (2) proves part 2.
