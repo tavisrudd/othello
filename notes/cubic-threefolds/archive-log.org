@@ -172,6 +172,7 @@
 - [2026-12-15 Tue 16:48] [[file:../C1684/index.org][C1684]] — Four-unit kernel and two-plus-delta bound passed directed review and the guarded aggregate at e4e35a33e.
 - [2026-12-15 Tue 16:48] [[file:../C1685/index.org][C1685]] — Real enclosure to exact rational index equality passed directed review and the guarded aggregate at e4e35a33e.
 - [2026-12-15 Tue 16:54] [[file:../C1686/index.org][C1686]] — Integral basis, rational dimension and unit plane for abstract data. All 61 audit entries matched. Arithmetic realization remains open.
+- [2026-12-15 Tue 17:05] [[file:../C1677/index.org][C1677]] — Direct private proof passed on the cited theorem and computational inputs. Replays and two reviews recorded. Companion rank, control and propagation in the report.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

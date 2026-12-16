@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1677
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests one hour straight at Bloch–Kato after C1675
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 16:06]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 17:05]
+  Note: Direct private proof passed on the cited theorem and computational inputs. Replays and two reviews recorded. Companion rank, control and propagation in the report.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,10 +39,23 @@ Assemble the nonzero period and audit the direct Bloch–Kato implication for 17
 
 Private notes/C1677 only. Assemble the revised direct argument under C1674 and C1675 and test remaining conjectural inputs. Require explicit verification or precise gaps.
 
-* TODO Assemble the nonzero period and audit the direct Bloch–Kato implication for 176c2
+* DONE Assemble the nonzero period and audit the direct Bloch–Kato implication for 176c2
 :PROPERTIES:
 :ID: org:01a27bf5-20a7-7216-b479-21d1c9ed2a60
 :ADDED: [2026-12-15 Tue 16:06]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 17:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
 Verify one common set of period data, and test the proof chain to rational central vanishing for 176c2.
+
+The [[file:2026-12-15-report.org][decision and mystery ledger]] give the dependency order,
+review disposition and remaining boundaries. Start with
+[[file:assembly.org][the direct argument]] and [[file:2026-12-15-replay.org][the reproducibility record]].
+The [[file:final-referee.org][direct]] and [[file:tail-referee.org][finite-layer]] reviews cover separate claims.
+Follow [[file:tower.org][the companion theorem]], [[file:annihilator.org][the exponent bound]],
+[[file:control.org][exact control]] and [[file:propagation.org][rank propagation]] for the extensions.
+Private proof only. No release or drafting decision.
