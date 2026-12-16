@@ -1,0 +1,94 @@
+#+title: sym5-fano-family · restriction to the chosen monodromy kernel
+#+date: 2026-12-15
+
+* Result and scope
+
+At c07325958 the two selected passages in sym5_fano_family.tex are
+lines 1183–1192 (thm:cofinite) and 1226–1237 with the kernel defined
+at 1218–1220 (thm:division-degree). The manuscript SHA-256 is
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+The project is papers/sym5-fano-family/lean/. The namespace below
+is =TavisRudd.Papers.Sym5FanoFamily=. Source locations, proof
+comparisons, selected inputs, headers and exact printed types are in
+the gated reader views. No manuscript or mirror changes. The audit
+uses the existing labels and detached proof passages. This is a
+two-passage baseline, not a complete TeX annotation pass.
+
+** Cohomology/Restriction.lean
+
+- =Restriction.coboundary_of_vanishing=. Write q for the monodromy
+  map. Only q(z) must centralize the image. If t vanishes on ker q,
+  it vanishes at (zg)⁻¹(gz), so t(gz) = t(zg). The cocycle identity
+  gives ρ(g)t(z) − t(z) = (a−1)t(g). This is Mathlib's sign for the
+  differential. A left inverse b of a−1 gives the primitive b t(z).
+  The paper's scalar −1 gives −t(z)/2. The calculation needs neither
+  surjectivity nor trivial kernel action.
+- =Restriction.exists_nonzero_on_kernel= proves the contrapositive in
+  Mathlib's groupCohomology.H1 using H1π_eq_zero_iff.
+- =Restriction.class_eq_iff_agree= gives the corresponding equivalence
+  for two representatives when the kernel acts trivially.
+
+** PaperFacing/Translations.lean
+
+- =Translations.kernelHom= restricts the cocycle as an additive
+  homomorphism. The underlying kernel need not commute.
+  =Translations.kernelImage= is its range and
+  =Translations.mem_kernelImage= identifies membership with actual
+  attainment, without passing to the span.
+- =Translations.stable= compares the cocycle on (gng⁻¹)g and gn.
+  This gives stability under the whole acting group.
+- =Translations.full_image= uses the prime-field submodule structure
+  on the additive subgroup and irreducibility. A nonzero translation
+  rules out the bottom subrepresentation. =Translations.full_image_of_neg_one=
+  specializes to the odd-prime scalar −1.
+
+For the first use take geometric elliptic monodromy. The application
+must identify the image to apply simplicity for that group. For the
+second use take the quotient by the kernel of the action on the full
+elliptic Tate module. The coefficients may be residual, while the
+kernel remains integral. The proof distinguishes one nonzero residual
+combination on that kernel. It leaves content, geometric connectedness,
+continuous cohomology, the scalar lifts, joint surjectivity, integral
+lifting and the field-degree conclusion external. Both rows are
+fragments. No classical import or project axiom was required.
+
+* Review and verification
+
+The routing entry for C907 is unrelated to this proof. Sol checked
+the API and both kernels, then Sol and Terra checked a2849513f and
+the new bundled restriction at 787dd07de. The first version only
+used additivity internally. The revision exposes the homomorphism
+and its range. Both reviewers accepted the scalar sign, class
+argument and prime-field step. Terra compared the source and types
+and recorded the two digests and their dependencies at dde0c4b36.
+
+Fresh Astra gave a cold journal report at c07325958. Recommendation
+to accept with a minor clarification. The proof and scope agreed
+with the cited passages. The phrase about a faithful action was
+ambiguous. At 843231a01 the reader now explicitly says the kernel
+of the residual action can strictly contain the full Tate kernel.
+Astra's review was by source comparison. The builds below are separate.
+
+Guarded runs under lean/scripts/lean-build-queue.py build with the
+explicit package root, cores 20-23, profile single and one thread
+include 20261216-014206-c133697b for Restriction and
+20261216-014446-cb038023 for Translations. The two targets
+PaperInterface and Verification.AxiomAudit passed together in
+20261216-014510-b7b7fd96. Each of the nine declarations uses precisely
+propext, Classical.choice and Quot.sound. The audit checks every type
+and list against the captured output. It cannot certify that a logged
+type matches an independently specified target.
+
+For the exact commands see lean/README.md. From the paper root use
+
+#+begin_src sh
+make -C lean formal
+make -C lean formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:cofinite --types
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+The two Make targets at c3c81fe38 passed. Missing log input failed
+as intended. Five test groups include changed statement, changed
+kernel in preceding proof context, an invalid complete label,
+declaration drift, an unapproved axiom and an error-bearing log.
