@@ -4,9 +4,9 @@ Selected claim lem:run · fragment · 17 declarations.
 
 For every boundary load there is a strict gap at a prefix on the reference run. A rival may have a different path. The fixed witness inequalities also force every maximizing selection to use the full target load.
 
-An exact reading bounds every attainable term and attains equality at some load. The reference and deleted tables have finite correct runs of the same deterministic strategy from the same initial state. Their free readings agree. The abstraction permits any legal prefix as a query.
+For 0 < m < s+r the boundary consists of loads l with |l| = m. An exact reading bounds every attainable term and attains equality at some load. The reference and deleted tables have finite correct runs of the same deterministic strategy from the same initial state. Their free readings agree. The abstraction permits any legal prefix as a query.
 
-The strategy interface takes the query type, exact readings and correct termination as inputs. It abstracts from constructing job menus, legal appends and the maximizing selection. Exact load uses feasibility at the selection’s own load. For lem:axes one needs persistence of the earlier reward and the fact that the later unit option was available earlier or that options from distinct jobs fit together. No precision or list construction bound is claimed.
+The strategy interface takes the query type, exact readings and correct termination as inputs. It abstracts from constructing job menus, legal appends and the maximizing selection. Exact load uses feasibility at the selection’s own load. For lem:axes one needs persistence of the earlier reward and the fact that the later unit option was available earlier or that options from distinct jobs fit together and the earlier option pays at least one. No precision or list construction bound is claimed.
 
 The import-only entry point is TavisRudd.Papers.OrderedAllocationTests.PaperInterface.
 Verification.AxiomAudit prints every public type and axiom list.

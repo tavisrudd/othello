@@ -6,7 +6,7 @@ Loads lie in the rectangular box. Reindex a supplier table by F(z) = V(B−z). A
 
 A tie with an unchanged term preserves the optimum. The fixed table pair gives eq:witness and rules out strict subloads, including the empty prefix case. Induction on the reference trace forces identical choices and outputs under agreement. On the rectangular box deletion of one boundary entry preserves admissibility. Comparing with full load and each other boundary load gives eq:gap. The two-axis consequence separates the numeric contradiction from menu packing.
 
-The strategy interface takes the query type, exact readings and correct termination as inputs. It abstracts from constructing job menus, legal appends and the maximizing selection. Exact load uses feasibility at the selection’s own load. For lem:axes one needs persistence of the earlier reward and the fact that the later unit option was available earlier or that options from distinct jobs fit together. No precision or list construction bound is claimed.
+The strategy interface takes the query type, exact readings and correct termination as inputs. It abstracts from constructing job menus, legal appends and the maximizing selection. Exact load uses feasibility at the selection’s own load. For lem:axes one needs persistence of the earlier reward and the fact that the later unit option was available earlier or that options from distinct jobs fit together and the earlier option pays at least one. No precision or list construction bound is claimed.
 
 Run from the Lean package.
 
