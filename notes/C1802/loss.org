@@ -1,0 +1,202 @@
+#+title: The fixed adjoint obstruction and the single local invariant
+#+date: 2026-12-16
+
+* Data fixed before raising
+:PROPERTIES:
+:ID: org:01a2812f-7d5c-7260-9863-edb5e37e9391
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Use the notation of sym5-fano-selmer v0.10.0, §§6b–6f with coefficient
+prime ℓ as in [[file:../C1801/order-thirteen.org][the progression]]. Let k/Q be totally real cyclic of degree ℓ,
+M/Q imaginary quadratic unramified at ℓ and F=kM. The places over ℓ
+have degree one or two since k splits there. Fix the curve, fields,
+outside support, type prime and definite tensor. In particular fix
+the coefficient DVR O, its uniformizer ϖ, e=v_ϖ(ℓ), and the counting
+sum of valuation a′ as in 06b-period lines 918–932. Splitting a
+moving spectrum for an argument over an algebraic closure does not
+change O in the finite descent. Fix conjugation-stable Σ over a
+finite set of k containing ℓ, the bad and ramified places, the
+auxiliary places, neat level and all fixed support. Do not include
+the variable raising place w in the definition of the adjoint groups.
+
+* Allen and finite precision
+:PROPERTIES:
+:ID: org:01a2812f-7d5c-7260-9863-edb46990676c
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Put W=Sym⁵ H¹(E over Qbar,Z_ℓ), ρ its action, B=End(W).
+On F use the restriction of ρ. Its alternating pairing J has
+multiplier ε⁻⁵ in geometric H¹ convention. Since ρ(c) is an
+involution of multiplier −1, P=ρ(c)J⁻¹ is symmetric and
+ρ(g)ᵗ P⁻¹ ρ(cgc)=ε(g)⁻⁵ P⁻¹. Use the action
+X ↦ −PXᵗP⁻¹ for c on B, including the scalar direction.
+
+Allen's Theorem A(1) applies with his F=F, F⁺=k, L=F, d=6.
+The regular algebraic polarizable cuspidal transfer Π₀ of the
+period argument realizes ρ over F. At good places the unitary
+normalization is converted by rec^T = rec after twisting by
+|det|^{(1−6)/2}, giving exactly the degree-five geometric weights.
+Use Allen Theorem 2.1.2(3) and equality on a dense set, with
+absolute irreducibility from the residual symmetric fifth.
+Unramifiedness at ℓ excludes ζ_ℓ. Over F(μ_ℓ) the elliptic
+image contains SL₂(F_ℓ), by the commutator argument, and Sym⁵
+remains absolutely irreducible since 5<ℓ. Thus adequacy follows
+from ℓ>2(6+1) by the bound after Theorem A. Its geometric kernel
+tests only above ℓ. The separate §2.2 auxiliary unitary group
+hypotheses (all places over ℓ split, finite unramifiedness,
+4 dividing 6[k:Q]) cannot be imposed here and are not hypotheses
+of Theorem A.
+
+For j≥1 let D_j be the c-fixed subgroup of H¹(G_{F,Σ},B/ℓʲ)
+whose extensions of Z_ℓ are crystalline in the sense of LTXZZ
+Definitions 2.2.4–5 at every place above ℓ, with interval [−5,5].
+This means every finite reduction of the middle term is a quotient
+of stable lattices of those weights. At finite precision submodules
+and quotients are allowed by taking preimages between the lattices.
+Reduction D_{j+1}→D_j is pushout, preserving this condition. The
+groups are finite by Hermite–Minkowski on the bounded-degree affine
+extensions. Some reduction D_{j₀}→D₁ is zero. Otherwise finite
+branching supplies a compatible sequence nonzero at depth one.
+The inverse limit is an integral class by the finite invariants
+condition. The residual matrices span the full matrix algebra by
+absolute irreducibility, hence the integral matrices span it by
+Nakayama. Thus all finite invariants are scalar and lift. The
+integral class survives rationalization. Its extension reduced
+modulo ℓʲ equals the corresponding reduction of the j-th extension.
+Since B is a lattice in a crystalline representation with weights
+in [−5,5] by good reduction, LTXZZ Lemma 2.2.6 applies to B,
+with 10≤ℓ−2. Thus the local classes are rationally crystalline.
+The global class descends to k by index two. It is de Rham there
+by restriction and corestriction on the de Rham coefficient
+groups. Allen now forces zero, a contradiction.
+
+* Why the same groups work at every level
+:PROPERTIES:
+:ID: org:01a2812f-7d5c-7260-9863-edb394b582ab
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Use the six translates and joint trace lattice of 06c-deformation.
+At w the unique ratio q and tame relation leave xE_{50} and
+Zx=0 for Z=b₅−q. Put D_* = im(S⁺→S/xS × O), θ its O-projection,
+I=ker θ, L_*=I/I². The untwisted free representation over D_*
+is unramified outside Σ. Killing x removes inertia at w. The
+other ℓ−1 places over the moving prime have good models. The
+spectrum and D_* vary, but the residual target W, support Σ and
+adjoint action defining every D_j are fixed.
+
+For any O-linear λ:L_*→O/ℓʲ the specialization
+b ↦ θ(b)+ε′λ(b−θ(b)), ε′²=0, gives a first order cocycle.
+Its trace derivative on the generating traces recovers λ,
+and vanishes on coboundaries. Equality of the conjugate-dual
+traces with multiplier ε⁻⁵ conjugates the two specializations
+by the common six-translate basis. Modulo ε′ the conjugator is
+scalar and can be normalized to the identity. This gives c-fixity.
+
+At ℓ before specialization the untwisted joint lattice sits
+in crystalline representations with weights [0,5], by degree-five
+smooth proper comparison and good reduction on the target.
+One can embed via the common bases into the product of all
+coefficient conjugates. A finite specialization is a quotient
+of copies of a reduction of that joint lattice, by choosing
+generators of the finite target algebra as module. In its
+self-extension pull back the quotient along the coefficient
+unit, push out the submodule to each Z_ℓ-coordinate of O,
+tensor with the free W-dual and pull back along the invariant
+identity. These operations give the adjoint coordinates, with
+weights [−5,5]. For the pullback to Z_ℓ, each reduction is a
+subquotient after adjoining a trivial cyclic summand of sufficient
+length. Concretely use the fibre product with Z/ℓ^r for r≥j
+and at least the required reduction depth, then reduce. These
+constructions commute on the represented cocycles with reduction
+in j, so the resulting injections
+\[
+ \operatorname{Hom}_O(L_*,O/\ell^j)\longrightarrow D_j\otimes_{\mathbf Z_\ell}O
+\]
+use the same reduction maps for each level separately.
+
+At j=1 compare socles over O. At most d=dim_{F_ℓ}D₁ elementary
+generators occur. At j=j₀ a free factor or one of length at
+least ej₀ would map onto O/ℓ^{j₀} with nonzero reduction mod ℓ.
+Thus length(L_*)≤h₀=d(ej₀−1). This argument uses reductions only.
+The determinant trick of 06c-deformation, lines 450–461, lifts
+an annihilator with θ-value ϖ^{h₀}, giving sJ_Hecke ⊂ xS.
+In particular h₀ is fixed before choosing n,w. There is no
+bound asserted as F, ℓ or the elliptic curve varies.
+
+* The finite pairing
+:PROPERTIES:
+:ID: org:01a2812f-7d5c-7260-9863-edb20b5f17a9
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+For a place over ℓ the smooth projective covers are over an
+unramified complete DVR with perfect residue field. BMS 14.6(i)
+applies to their completions. Use rational trace on generic
+fibres for the crystalline direct summands, with the filtration
+in cohomological degrees five and six. In 06c-coordinate the
+localized degree-eleven product has zero localized degree twelve.
+Apply the rational Hecke projector to the graph and pull back
+to the product cover. The resulting combinations have zero
+geometric class. The relation space is defined over Q by Betti
+comparison, so apply Nizioł 3.2 separately to rational relations
+on the model, taking closures, with i=6 and 2i−1=11. The
+special-fibre vanishing also follows by auxiliary smooth proper
+comparison. Rational trace divided by the cover degree descends
+the finite condition. This is the only place a nonunit degree
+is inverted in this local test. Contract with the invariant odd
+functional. The existing integral extension is a lattice in
+the resulting crystalline extension of weights [−3,2].
+The finite pushout is a quotient of this extension plus the
+finite target and satisfies the lattice-pair condition at each
+depth. The original primitive cocycle has the same local condition
+by Lemma 2.2.6 applied to T=W(3).
+
+Write m=en. The boundary estimate and 06c-coordinate lines 1–49
+give a singular coordinate of valuation a′+h₀ for m>a′+h₀.
+The intersection C_w[Z]∩ZC_w=0 follows from Zx=0 and semisimplicity
+on the torsion-free multiplicity lattice. The map from the cyclic
+span of the boundary extends over the finite quotient since O/ϖ^m
+is self-injective. Choose b killing the fixed bad localizations of
+the integral primitive class away from ℓ. After potential good
+reduction there is no rational fixed vector by purity, and on
+a Tate curve the inertia-fixed line has Frobenius root the cube
+of the residue size. Local duality and Euler characteristic then
+give vanishing of rational H¹ there. Choose en>a′+h₀+eb. The two
+extreme lines pair perfectly, since factorials through five are
+units, and the valuation of the invariant at w is a′+h₀+eb.
+
+Choose a single additive character O/ℓⁿ→Q_ℓ/Z_ℓ detecting this
+invariant and compose the scalar pairing with it at every place.
+It is Z_ℓ-linear and the resulting map goes into the Tate dual
+of T/ℓⁿ. Both finite classes over ℓ now satisfy Definition 2.2.5
+over Z_ℓ. Lemma 2.2.7 has a<0≤b and width 5≤(ℓ−2)/2, and its
+inverse different modulo Z_ℓ is zero. There is no such automatic
+conclusion over a ramified O. Lemma 2.2.3 gives isotropy at
+unramified places. Global reciprocity rules out the one remaining
+nonzero value. The same calculation works for either local
+splitting of M at ℓ, with no division by [k:Q].
+
+* Source record
+:PROPERTIES:
+:ID: org:01a2812f-7d5c-7260-9863-edb1f447c034
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Partial primary reads, no full-paper reads. The exact cached versions,
+SHA-256 and passages consulted follow. The proof uses these theorems
+as imports and the joint lattice and boundary arguments of the base
+manuscript. No independent reproof of the imports is claimed.
+
+- [[https://arxiv.org/abs/1411.7661v2][Allen v2]], opening of Theorem A and (1), adequacy paragraph,
+  reciprocity normalization, Theorem 2.1.2 and start of §2.2,
+  =3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879=.
+- [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu v3]], §2 opening and §2.2, Notation
+  2.2.1, Lemma 2.2.3 through Lemma 2.2.7 including proof of 2.2.7,
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł]], p. 375 and Theorem 3.2 on p. 395 including its proof,
+  =f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846=.
+- [[https://arxiv.org/abs/1602.03148v3][Bhatt–Morrow–Scholze v3]], Theorem 14.6(i) and hypotheses,
+  =285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a=.
