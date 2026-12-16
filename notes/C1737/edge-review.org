@@ -1,0 +1,99 @@
+#+title: C1737 | Referee report on the chord pencil and extra edge
+#+date: 2026-12-16
+
+Fresh cold read of chord.org and extra_edge.org at 2bc012cc0, taking
+paths.org as input. The rollout session_meta and turn_context identify
+run 01a27fe0-bac4-73d2-8fc4-794eff6cc643 and model gpt-6.3-astra.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-136419c2e8dc
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+The degree-85 term separates two local coordinates of the pencil.
+A further edge fills the remaining coordinate. Its own prime obstruction
+still forces its coefficient to vanish in every projected relation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-1363ece6dc73
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+This cleanly separates an inadequate local span from a failure of
+ideal cancellation. It settles the enlarged test family only. The
+ordinary quotient and the global unit image remain open.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-1362e2c33f9d
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+I get 978/450 = 13 modulo 29 for the recurrence at 22. The differences
+of scalar powers at 17 and 23 are 9 and -3, giving 24 and 8 in the
+slope. Cubing gives 18 at both 6 and 12 (the integer sum at 12 is
+5499). The degree-26 coordinate suffices even for the pole of order
+six, where relative precision 26 retains absolute exponents below 20.
+The weighted sums therefore start at 47, 113 and 66, 132 respectively
+for D and E. Subtraction in the quotient leaves 1/12 - 1/18 = 1/36.
+The omitted cyclotomic terms start at least at 144, beyond both
+required precisions. Scalar reindexing gives weight 2 - 11 = 19
+modulo 28 for the leading quotient, excluding cancellation at 85.
+
+The Euler derivative multiplies the cubic coefficient at 57 by 57
+and at 85 by 85. The three permutations of (19,19,47) cancel the
+denominator 3 there. Even powers miss both indices. Thus the stated
+rows follow, and valuation 330 - 329 gives the extra first coordinate.
+The coprime valuation argument for primitivity and the multiplicativity
+of polynomial content also check out.
+
+Pairing signs gives the stated polynomial and derivative. The trace
+formula uses the coefficient of degree 419 for the monic degree-420
+algebra. The size bound covers differentiation by the product rule
+since 840 < 1024. I inspected extra_edge.py, verified extra_edge.sha256
+and ran extra_edge_check.py successfully at 1152921504606847309 and
+1152921504610351321. I did not repeat the full CRT. The bit counts
+and power test rely on the supplied certificate and reconstruction.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-13611ccf5db6
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+Separating the local calculation from the global screen works well.
+The scope statement in extra_edge.org should travel with the rank claim.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-13602b9eefc4
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+No blocking issue. In particular a private simple factor for the new
+column suffices. Restrict a relation to that orbit first, where degree
+one implies trivial stabilizer and the exponent survives modulo 29.
+Only then restrict to the old rows. Their privacy need not persist
+against the new endpoint.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-135f68fcd8b1
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+For clarity one could give the last scalar reindexing exponent explicitly
+and call the logarithm in the row calculation a truncated expansion in
+cw. Only powers through four enter, so division by 29 never arises.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fe1-c326-72dc-b07d-135ede889556
+:ADDED: [2026-12-16 Wed 10:23]
+:END:
+
+Accept the two notes for the stated finite search. The first correction
+and the triangular independence argument withstand scrutiny. Neither
+step licenses extrapolation to all paths.
