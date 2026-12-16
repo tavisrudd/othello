@@ -1,0 +1,131 @@
+#+title: channel-information-profiles · prescribed ties and simulation
+#+date: 2026-12-16
+
+* Scope of this revision
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd60cae5c9a8
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+Planning checks carry forward [[file:../C1759/checks.org][C1759]], [[file:../C1762/review.org][C1762]] and the revised
+[[file:brief.org][brief]] at 6dfcf7f70. Baseline 67a25ebfc. Tavis approved both results.
+No change to title, audience, responsibility, citation or license.
+No companion or diagrams in the export. The visual item below is
+inapplicable here and belongs to C1760.
+
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd5f682806a5
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd5ebb8766f4
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [X] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd5ddc46cc45
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+- [X] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+* Review and disposition at bcf687e17
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd5c9fd76382
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+The editor commissioned fresh context gpt-6.3-astra readers explicitly
+by model for /root/astramath1764 and /root/astralit1764. The readers
+could not themselves inspect their runtime identity. The [[file:math.org][mathematical]]
+and [[file:literary.org][literary]] reports cover 74829c7b3 with distinct second passes after
+disclosure of both briefs. Earlier work, audience and report withheld
+on first pass. The external literature checks in [[file:sources.org][sources]] are partial.
+LSS import unchanged from baseline. No priority, computation or formal
+proof claim. No separate blind preference test for the revision.
+The new proofs have no counterpart to compare in the earlier version.
+
+Editor disposition, all addressed in main.tex except the section title.
+
+- L1 substantive at thm:local. The reader could mistake kernel inclusion
+  for degradation. Inserted the normalized two-part proof from order
+  before introducing T. Referee follow-up confirmed the argument.
+- L2 scope at thm:ends. Replaced the introduction inventory with the
+  comparable-class exception and two-channel consequence. Mathematical
+  follow-up M1 requested x in P. Included, with only that line changing
+  on page 2 of the final rendering.
+- L3 transition moved below cor:binary-input. Explained which halves of
+  the necessity proof use positivity and loss, including the endpoint
+  needed for this corollary. Mathematical follow-up checked.
+- L4 heading clarified in rank.tex. Deletion criterion and stopping
+  rule together on page 13. No space adjustments needed.
+- Preserved the coupling, four-letter quantifier example, minimal
+  subset argument, posterior product support argument and tail copying.
+  Section 4 replaces the weaker existence result. The two new proofs
+  and their consequences expand 14 pages to 18. Estimated prose from
+  5312 to 6799 words with the same command and math stripping heuristic
+  on all files before appendix and disclosure. Removed the old separate
+  affinity test and its repeated discussion.
+
+* Release checks
+:PROPERTIES:
+:ID: org:01a28023-c8b7-7052-b719-bd5b1763cedc
+:ADDED: [2026-12-16 Wed 11:35]
+:END:
+
+Authority bcf687e17. Full layout reviewed on rendered thumbnails, text
+and links checked separately. Final page 2 reinspected and 17 identical
+renders. Pinned make check, SHA-256
+e5f7bd8bdd30310dd1508e83e906b3676489f353af996ee31fb00ccdc5eb274e.
+Both disclosure blocks equal repair-prices. Original citation and license
+preserved. Abstract matches README, Zenodo description and portfolio.
+Portfolio checker passed. Unchanged ten public paths, zero exporter
+findings. Author controls all pushes, site activation and deposits.
