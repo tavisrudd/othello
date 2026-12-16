@@ -11,8 +11,12 @@ present contents of changed card Org, Markdown, TeX, lane Org and
 paper TeX and README files for Bayes or Bayesian. The two scoped
 lists covered 1761 and 938 paths before filtering existing files.
 The local asg project listing ended December 8. Its date-bounded
-user and agent search returned no hits. Later conversation coverage
-is incomplete. No other repository was searched.
+user and agent search returned no hits. A direct date and project
+filter on locally available session records recovered three user
+requests on Dec 13 (Bayesian speedups, report and EV). The replies
+pointed to C1521, its fixed-size follow-up and sensor selection.
+Only user and assistant text was queried, with later sessions in
+other repositories excluded.
 
 - [[file:../C1521/bayes.org][C1521]] is the direct lead. It separates fixed-size sets with a
   differentiable objective, repeated hidden-state likelihoods
@@ -158,3 +162,45 @@ generic perturbation followed by knot coalescence yields the same
 inclusion-exclusion expansion. Thus replace K by H_d(n) for the
 worst case. These are anchored expectation calls, a different
 primitive from the disjoint integration boxes of [[file:bayes.org][the first result]].
+
+* Two further transfers from the December 13 discussion
+:PROPERTIES:
+:ID: org:01a27d2b-b2fb-73ac-85d6-f6b7ed772577
+:ADDED: [2026-12-15 Tue 21:45]
+:END:
+
+The earlier information comparison was sharpened in C1536 to
+99.85% for its stated uniform 64-of-4096 diagnostic regime. Do
+not carry that percentage over to hypervolume. Here is a direct
+utility bound. Suppose exactly b of L deterministic candidate
+gains are active uniformly without replacement, 1≤b,m≤L. Observing a
+candidate only reveals its own status. A success adds its fixed
+improvement region, a failure nothing. Rank by individual volumes
+and test the top m. This batch earns at least
+
+  [1−binom(L−b,m)/binom(L,m)]/(m b/L)
+
+of optimal adaptive expected union volume, for positive optimum.
+Indeed for additive gain an adaptive choice cannot improve on
+the top m volumes. Conditional on the remaining active count,
+a first choice earns its volume times the remaining proportion.
+By induction the future top m−1 remaining volumes earn in
+expectation that same proportion, by the tower property. The
+additive optimum bounds adaptive union gain above. In the fixed
+batch, a point covered by j regions is gained with probability
+1−binom(L−b,j)/binom(L,j). Its increments decrease with j
+(the next success after j failures has unconditional probability
+(b/L) times the probability that j specified other positions
+all fail given that success). Thus its ratio to j b/L is least
+at j=m. Integrate over the region. For m=1 or b=1 the bound
+is exact. For b=L adaptivity is unnecessary even though this
+particular ranking can be poor.
+
+The Gaussian noise panels of C1521 §3 offer a different guarantee.
+If a scalar hyperparameter log likelihood is approximated uniformly
+within δ up to an additive constant, every nonnegative conditional
+EHVI averaged over its posterior is preserved within factors
+exp(±2δ), by the normalized density bound there. Optimizing that
+approximation retains at least exp(−4δ) of optimum. This even
+covers rare positive contributions. It requires exact conditional
+utilities and a common posterior approximation bound over designs.
