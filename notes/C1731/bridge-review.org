@@ -1,0 +1,134 @@
+#+title: C1731 | Astra referee report on the change of inner form
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b746372d84f7
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+I read the private comparison through square.org at d798cc0bf.
+Changing the last coefficient of each space by 11 gives two new
+local Steinberg tests while keeping the incidence problem at 971.
+The proposed application asks whether one quadratic moment of a
+definite function detects the positive Selmer plane. The strongest
+part of the argument is the use of the same integral incidence
+identity for occurrence and saturation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b745e8a4488c
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+A conditional test on finite sets would separate two difficult
+issues, constructing the residual map and evaluating a cycle under it.
+The local unit calculation cannot settle the latter. This review
+checks inheritance of the comparison, taking the original vertical
+identity, clean intersection, Galois reconstruction and direct edges
+as inputs. It does not independently certify those inputs or evaluate
+a moment. I checked the hypotheses below against cached arXiv:1912.11942
+(L) and arXiv:2108.06998 (D).
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b744c75771f0
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+1. For (A) of alternate.org the diagonal unit isometries away from
+   11 respect the source and fix each added line. At 11 one still has
+   the diagonal identification between partners by a unit norm for d.
+   It preserves the ordered flags when they are transported together.
+   L Definitions 3.2.1 and 5.2.6 require exactly the signatures, away
+   isometry and lattices at the raising prime used here. The changed
+   spaces meet those conditions. The same construction works at each
+   intermediate rank in surface-boundary.org.
+
+2. L Proposition C.3.1 requires the actual local base change at both
+   changed places. The elliptic character argument of inner-eleven.org
+   addresses the classification used by that proposition separately
+   from the Plancherel argument. The one-block and trace checks in
+   local-lines.org still force the same parameter for every congruent
+   characteristic-zero contributor. In taking pro-unipotent invariants
+   replace the hyperspecial principal kernel there by the kernel of
+   reduction to the five-space and line in alternate.org. The line
+   factor fixes every residual flag. The unipotent orbits on the
+   five-space flags are the Borel cells since each Weyl representative
+   flag is torus fixed. The partial-flag relations therefore still
+   leave precisely the alternating line. This verifies the dimension
+   needed on both sides, beyond mere existence of a vector.
+
+3. D §3.6 before Theorem 3.6.3 imposes the special maximal condition
+   at the raising set and self-duality off the raising and minimal
+   sets. Both 11 places remain minimal. Rigidity concerns the same
+   polarized Galois problem. The concentration argument still uses a
+   fresh split place and compactness at the other real place. For
+   occurrence one reruns transfer.org on the new definite function
+   and the new finite sets. All local moves in that proof occur at w.
+   No identification of global Hecke modules across the change is
+   justified or needed. With D giving freeness anew, the projected
+   ranks remain one and six. The common quotient then gives equal
+   lengths in saturation.org, and its surjection from the model image
+   is again an isomorphism.
+
+4. The full source intersection away from w only changes the indexing
+   sets of the clean pullback. The excess line, the u circles per
+   bullet and the coefficient −971 stay fixed. The determinant
+   character at 349 is trivial on compact determinants at 11, so
+   these levels introduce no ambiguity in the label beyond the
+   existing choice of origin. I find no extra inner-form hypothesis
+   required to apply the conditional implication in square.org.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b743b97573ec
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+Place a single specification of the translated source before (S).
+At present the reader must combine three different local choices
+and discard the old hyperspecial flag argument at 11. Distinguish
+the ambient level, the vector stabilizer and the source level.
+
+* Major comment
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b742d2198572
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+The sole displacement explicitly prescribed in square.org is at
+349. If all other positions are integral, the test is identically
+zero. The dyadic reparametrization of C1722/split-two.org has
+character −1 and preserves each label separately, since its determinant
+is a unit away from the ray conductor. It therefore kills even the
+square-weighted projection. Specify the denominator-four graph at
+2 in the transported split frame for a candidate evaluation. Its
+intersection imposes identity modulo four on the source and removes
+this particular obstruction. This issue affects usefulness, leaving
+the implication from a nonzero sum valid.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b741aaa4faa3
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+- Use the second hyperbolic pair at both 11 places. Keep H intersected
+  with the pro-unipotent Iwahori for the cycle count. The larger
+  I_H in inner-eleven.org normalizes Haar measure. Their index is a
+  29-unit since the quotient embeds in the residual torus.
+- State explicitly that the target adjoint function is chosen afresh
+  on the corrected definite set. The unit period on a cyclic local
+  lattice gives no primitivity statement for a global restriction.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d87-b82c-74bb-a94f-b740ede92d10
+:ADDED: [2026-12-15 Tue 23:26]
+:END:
+
+Minor revision for the conditional comparison. The new local forms
+pass the inheritance checks under the stated imports. Specify the
+dyadic placement before treating (S) as a candidate for evaluation.
+A claim of actual detection still requires the global sum.
