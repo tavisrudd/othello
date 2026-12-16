@@ -1,0 +1,51 @@
+#+title: C1735 • Additional public copy and citation searches • 2026-12-16
+
+Web long mode. Counts inspected / returned headings containing
+"(https://" including duplicates. No inference from empty sets.
+Manual author, thesis, archive and citation leads. Read depths
+and access outcomes in [[file:audit.org][the ledger]].
+
+* Author copies
+:PROPERTIES:
+:ID: org:01a27f52-f2a3-70ff-b282-174d15578396
+:ADDED: [2026-12-16 Wed 07:47]
+:END:
+
+Sol, prefixes of 110–130 characters.
+: 18/18 Patrice Ossona de Mendez publications web page personal download papers
+: 11/11 "Homomorphism and Dimension" "Rosenstiehl" ps.gz OR postscript OR "universal dimension" pdf
+: 0/0 "bicolourable" "Rosenstiehl" universal dimension graph incidence orders "realizer"
+: 6/19 "Patrice Ossona de Mendez" homepage personal "ehess" pom publications ~
+: 1/1 "homomorphismes" "dimension universelle" "Rosenstiehl" graphes Ossona Mendez
+: 6/9 "universal dimension" graph dimension "de Mendez" thesis realizer filetype:pdf -cambridge
+: 16/16 "Homomorphism and Dimension" "Rosenstiehl" site:edu OR site:fr OR site:cz OR site:org -cambridge.org
+: 1/1 "pom" "dimension universelle" "Ossona de Mendez" filetype:pdf
+: 3/3 "Ossona de Mendez" "cams.ehess.fr/pom/" .pdf or publi or homepage
+: 6/6 "Universal dimension" "incidence poset" extremal results graph chromatic citations open de Mendez conjecture -site:cambridge.org
+: 6/18 "Ossona" "Rosenstiehl" "dimension" habilitation diriger recherches Patrice mathématiques graphes ordres
+: 5/5 "homomorphism and dimension" "Ossona" papers site:hal.science OR site:renyi.hu OR site:mff.cuni.cz
+: 0/0 "Ossona de Mendez" "homomorphism and dimension" bibliographie site:manualzilla.com OR site:ehess.fr OR filetype:ps
+
+* Citation and thesis leads
+:PROPERTIES:
+:ID: org:01a27f52-f2a3-70ff-b282-174c8cb6b9cf
+:ADDED: [2026-12-16 Wed 07:47]
+:END:
+
+Terra, first ten searches all headings (first six up to 84
+characters, then 58), last five first four up to 150 characters.
+: 5/5 "dimension universelle" graphes "Rosenstiehl" dimension graphe biparti homomorphisme
+: 1/1 "dimension universelle" "Ossona" graphe homomorphismes dimension thèse coloration
+: 1/1 "Homomorphism and Dimension" "Rosenstiehl" thèse pdf graphes dimension site:theses.hal.science OR site:hal.science OR site:theses.fr
+: 9/9 "universal dimension" "Ossona" graphs planar bicolourable dimension chromatic number pdf
+: 12/12 "Homomorphism and Dimension" graphs "universal dimension" bicolorable realizer bipartite graph dimension 3 4 conjecture
+: 8/8 "universal dimension" "Rosenstiehl" maximum edges complete graph suitable permutations theorem
+: 15/15 "dimension of graphs" "Homomorphism and Dimension" Rosenstiehl graph "dimension" filetype:pdf
+: 18/18 "homomorphism and dimension" "Rosenstiehl" graph realizer -cambridge -researchgate -dblp -springer -sciencedirect
+: 0/0 "réaliseur" "bicolorable" dimension "Ossona" théorème
+: 8/8 "universal dimension" "realizer" graph "homomorphism" Ossona bicolourable dimension of graph graph planar Felsner
+: 4/15 "On the dimension theory of partially ordered sets and graph coloring" thesis homomorphism
+: 4/18 "Three-Coloring Three-Dimensional Uniform Hypergraphs" homomorphism Mendez 4
+: 2/2 "Boundedness for proper conflict-free and odd colorings" "Rosenstiehl" dimension universal homomorphisms
+: 1/1 "Homomorphisms" "bicolourable" "Rosenstiehl" graph "dimension" -site:cambridge.org
+: 4/19 "Boundedness for proper conflict-free and odd colorings" arXiv

@@ -1,0 +1,131 @@
+#+title: C1735 • Homomorphism and Dimension • access and overlap • 2026-12-16
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27f52-8c48-7307-a30a-cc9cbd4f949d
+:ADDED: [2026-12-16 Wed 07:47]
+:END:
+
+Zero complete text reads of papers. The original is available
+here at abstract/metadata and review depth, plus specific
+secondary attributions. The gap in [[file:../C1734/audit.org][C1734]] remains open.
+The graph draft already avoids priority claims. No public
+verdict or manuscript changed.
+
+1. The universal parameter is theirs. The complete-graph
+   specialization exactly matches the inverse of the signed
+   thresholds by [[file:transfer.org][direct proof]]. Treat the bicoloration
+   characterization as a likely predecessor until their
+   quantifiers can be checked. Cite it in any such manuscript.
+2. Secondary sources specifically establish a priority signal
+   for unbounded chromatic number at incidence dimension four.
+   This concerns individual graphs, whereas udim K_s concerns
+   all graphs admitting an s-coloring. No contradiction.
+3. The reported refutation of structural conjectures alone
+   gives no conclusion about the numerical maximum. Even a
+   graph outside a proposed extremal family could tie its size.
+   No finding here verifies or excludes the exact upper bound,
+   a linear error, the numbers 36 or 1298, or the explicit
+   finite test and common-neighbor bounds in the original.
+4. On obtaining the twelve pages, inspect the definition of
+   realizer and balanced bicoloration, blow-up size, complete
+   graph specializations and the application on coloring
+   numbers. Check all formulas for growth, lower examples,
+   asymptotic versus finite upper bounds, and constructions
+   disproving the two conjectures. Reconcile directly with
+   [[file:../C1734/audit.org][the claim ledger]] before changing the draft.
+
+* Access, original and independent witnesses
+:PROPERTIES:
+:ID: org:01a27f52-8c48-7307-a30a-cc9b2facd6ce
+:ADDED: [2026-12-16 Wed 07:47]
+:END:
+
+- Abstract/metadata only. Patrice Ossona de Mendez and Pierre
+  Rosenstiehl, [[https://doi.org/10.1017/S0963548305007145][Homomorphism and Dimension]], 2005 journal article
+  pp. 861–872. Publisher abstract identifies universal dimension
+  via homomorphisms, balanced bicoloration, extremal applications
+  and the two disproofs. Cambridge citation_pdf_url returned
+  HTML with an access prompt. Cache miss for the DOI. No PDF
+  ingested. [[https://hal.science/hal-00011203v1][HAL]] has a pointer rather than a local file.
+  HAL API q=halId_s:hal-00011203 with fields linkExtUrl_s,uri_s,
+  files_s,abstract_s led to ISTEX ark:/67375/6GQ-6L49DLSV-D.
+  Its fulltext.pdf?sid=hal showed institutional selection.
+  [[https://api.istex.fr/document/E1FBD448CBB56F4E3CCA6596EBB9DF5161FD356E][ISTEX metadata]] marks closed and supplies keywords and
+  bibliography, neither used to infer theorems. Semantic Scholar
+  /graph/v1/paper/DOI:10.1017/S0963548305007145?fields=title,openAccessPdf,externalIds
+  returned CLOSED. OpenAlex W1968271761 reports no open full
+  text. No filename match in Downloads for Homomorph, Rosenstiehl
+  or 0963548305007145. MathSciNet NOT COVERED (institutional).
+  No automated Google Scholar access.
+- Review only. Gerd Wegner [[https://zbmath.org/1083.06004][Zbl 1083.06004]], via the C1734
+  cached API response hom/zb.json. It identifies a bicolourable
+  graph realizer, the range from dim G to dim G plus two, and
+  an application to hereditary graph properties. No version
+  of the original theorem inferred beyond the review.
+- Secondary only on the structural disproof. Felsner and
+  Trotter 2005, partial, closing remark §5 and ref. 7.
+  Felsner 2006 v1, partial, paragraph preceding Problem 1
+  and ref. 4. Titles, access, keys and hashes in [[file:../C1734/audit.org][C1734]].
+- Secondary only on chromatic attribution, using these three
+  partial reads of original citing sources. Yetim, 2014 MSc
+  thesis, [[https://avesis.sdu.edu.tr/file?id=587cc568-6d41-4315-a94d-939b01e9f544][SDU Turkish PDF]], cache openalex:W7240910853,
+  SHA-256 21908f961313bef4d4ef4f2993f98b076b3171f45d4cc09a007df629801896af.
+  Title, §4.6 Theorems 4.6.8–9 and discussion, bibliography
+  entry. Theorem 4.6.9 attributes arbitrary chromatic number
+  with incidence dimension at most four to the 2005 article.
+  Biniaz et al., [[https://cglab.ca/~biniaz/papers/3Coloring-3Dposet-CCCG.pdf][Three-Coloring Three-Dimensional Uniform
+  Hypergraphs]], CCCG 2019, key CCCG19:3color, SHA-256
+  4ae08b0082a9cae3659f965b5e65b11d7bd668d1a15b2645ecf072e34458c247.
+  Title, abstract opening, §3 through Corollary 5 proof opening,
+  references 12 and 14. Explicit earlier credit and later
+  rediscovery by Trotter and Wang. Jiménez et al.,
+  [[https://arxiv.org/abs/2308.00170v4][Boundedness for proper conflict-free and odd colorings]],
+  preprint v4, key arXiv:2308.00170, SHA-256
+  a2566be6501e2c84c71edf57ed6c6d0bb2ad6c09243b76552c573405c0c25056.
+  Header, paragraph after Proposition 1.8 and references
+  26,34, joint citation. No transfer to journal version.
+- Partial HTML transcript only. [[https://manualzilla.com/doc/6386710/notice-des-titres-and-travaux---cams][Notice des Titres et Travaux]],
+  lines 2265–70 and 2371–75. Mentions universal dimension and
+  possible simplicial extensions. No attribution from transcript.
+- Metadata only. [[https://cv.hal.science/pom][Author profile]] points to the HAL record.
+  Archived [[https://web.archive.org/web/20160326102343/http://cams.ehess.fr/pom/langen/biblio.html][English]] and [[https://web.archive.org/web/20160326092125/http://cams.ehess.fr/pom/langfr/biblio.html][French]] CAMS bibliographies, DOI lookup,
+  link only to the DOI. The 2017 profile points to Scholar.
+  Live CAMS profile URLs gave 404 and Wayback CDX timed out.
+  KAM-DIMATIA title index screened by Sol with
+  universal.*dimension|dimension.*homomorph|homomorph.*dimension|de mendez.*dimension
+  case-insensitively. No census size recorded, so no negative
+  inference. Ancillary name screens by Terra in the 2019
+  Isenmann thesis and Trotter–Wang v1 (partial, keys and hashes
+  as linked in C1734) for Rosenstiehl and Homomorphism and
+  Dimension, also dimension universelle in the thesis. No
+  inference from text misses.
+
+* Search scope
+:PROPERTIES:
+:ID: org:01a27f52-8c48-7307-a30a-cc9aa59c99e1
+:ADDED: [2026-12-16 Wed 07:47]
+:END:
+
+Reused C1734 graph template for DOI 10.1017/S0963548305007145.
+Crossref 1, OpenAlex cited 6 / meta 4 / returned 4, S2 7/7.
+All 11 OA and S2 title rows screened for attribution, graph
+coloring, incidence and extremal results. Differences unresolved.
+No fresh enumeration claim. See [[file:search.org][queries]] for parallel search.
+Web long mode, one query at a time, literal lines containing
+"(https://" including repeats, first 92 characters of first
+five headings screened for direct publishable sources, archive
+or thesis leads. First query also checked remaining headings.
+Zero-result searches have no weight.
+
+: 5/12 "Homomorphism and Dimension" "universal dimension" PDF graphs -cambridge.org -researchgate.net
+: 5/12 "dimension universelle" "Rosenstiehl" graphes homomorphismes coloration graphes réalisateurs
+: 0/0 "bicolourable graph realizer" "dimension" udim G chromatic number pdf
+: 5/12 "Homomorphism and Dimension" "861" de Mendez author pdf 2005 download "universal"
+: 4/4 "universal dimension" "complete graph" realizer extremal graphs "Rosenstiehl" chromatic dimension graph udim K5
+: 5/17 "Homomorphism and dimension" "Felsner" extremal graphs 4 outerplanar conjecture Rosenstiehl dimension title theorem
+: 0/0 "udim" "graph realizer" graph dimension "Mendez" extremal homomorphism problem solved
+: 5/18 "Homomorphism and Dimension" conference abstracts Eurocomb "Rosenstiehl" universal dimension French cams archives
+
+Metadata and snippets are discovery aids only. There is no
+claim to have screened the text of a closed article.
