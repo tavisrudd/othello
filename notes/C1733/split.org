@@ -182,3 +182,27 @@ Consequently the residual K indicator differs from the basic
 integral-matrix test by a unit on this spherical line. This
 does not replace the twisted test through quadratic order.
 The global twisted coefficient and its valuation remain open.
+
+* No singular correction through quadratic order
+:PROPERTIES:
+:ID: org:01a27f3b-6b0a-77fd-8aac-4d807ba65bab
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+Adjoin the additive qth roots of unity by unramified extension
+at 29. Reduce modulo 29, and allow the character values in
+\(R=\kappa[t]/t^{28}\) by sending \(\zeta_{29}\) to \(1+t\).
+Indeed the cyclotomic polynomial becomes \(t^{28}\).
+Equation (1) remains valid throughout this ring by reduction
+of the exact characteristic-zero identity, including its
+vanishing on singular matrices. Arguing by a nontrivial
+stabilizer character directly over R would be invalid since
+\(t\) is a zero divisor. Over the full group ring with
+\(t^{29}=0\) the norm \(t^{28}\) could survive instead.
+
+In particular the scalar in (1) has constant term −1.
+For any R-linear evaluation whose terms of orders zero and
+one vanish, the quadratic coefficient therefore changes
+only by this sign when one strips off the Gauss scalar.
+This observation requires an integral evaluation, or an
+independent denominator bound before reduction.
