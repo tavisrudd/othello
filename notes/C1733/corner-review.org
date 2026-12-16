@@ -1,0 +1,133 @@
+#+title: C1733 | Referee report on the integral corner and the two flag averages
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-835b551284bf
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+I reviewed idempotent.org, torus.org and orbit-bound.org through 9ab1abef7.
+The first note recovers the localized rank from traces of single prime
+operators. A primitive matrix idempotent supplies coefficient one on each
+selected system. Its corner maps onto the entire integral local order.
+The other two notes lower the precision for the ambient dimension from
+34 to 26 digits at 29 while preserving the localized module.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-835a1e5e6c1b
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+These two reductions address different costs. The first replaces products
+in the rank formula by group multiplication. The second controls the
+number of ambient systems even in the presence of stabilizers. Together
+they give a useful finite reduction. The universal extension may still
+be prohibitive. The notes give neither the value of the rank nor a
+successful period test. I took bound.org, count.org and localized
+freeness as inputs. I did not audit the external results behind them.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-83598b5c0792
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+The simple factor survives residue extension because it is split. In six
+dimensions a single occurrence consumes the whole reduction. On all other
+components the exactness of applying an idempotent handles nonsplit
+extensions. Lifting in A then gives the exact ranks componentwise, so
+the trace identity holds before reduction in S. This order of operations
+is essential. It avoids the loss of precision possible in passing back
+from a product of integer rings.
+
+The Gram matrix of the proposed column and row generators reduces to
+the corner identity on every selected lattice. Its error vanishes on
+the remaining factors. Compactness therefore puts the inverse back
+in the matrix order. Cyclic trace gives every projected generator,
+and multiplicativity in the rank-one corner proves surjectivity.
+The ordinary trace on V consequently counts each selected dimension
+once, including any multiplicity.
+
+At 11 the average fixes the entire local module by the idempotent
+criterion in its local endomorphism ring. The stabilizer estimate
+uses only one Iwahori. A nontrivial orbit under the power −11
+uses paired slots, and an order above 30 requires at least four
+characters. The fixed characters of order twelve require two slots
+even when one of the slots is paired, since the pair then repeats
+a character. This verifies the product bound 32400 for the coarse
+stabilizers as well.
+
+For the flag average the coarse mass is the fine count divided by
+the two torus orders. The six global scalars have weight one.
+For a nontrivial tame ratio, the three positions of the exceptional
+line have equal counts and weights summing to zero. For ratio −1
+the wild factor sees norm one, so even unipotent reduction cannot
+subtract from the lower bound. Injectivity bounds these latter
+terms by six.
+
+For multiplicities 4 and 1 the ratio of flag counts simplifies to
+12/161052. The first torus gives at most 6(144+240) possibilities.
+The remaining cases exhaust the orthogonal decomposition since each
+non-norm-one pair consumes at least two dimensions. In the pair of
+planes case the annihilator is unique, giving the stated mixed
+count. The two error terms are respectively below 0.172 and 0.040.
+
+I checked the hand estimates against the factored K and N/K².
+In billions the second factor of K is below 21.35, and
+377 × 21.35 = 8048.95. The numerator in N/K² is below
+16,354,000 × 4891 < 550000 × 145800. Thus the upper bound
+3.57 × 10^49 follows. Even the rougher 4.34 × 10^49 divided
+by 132710400 lies below 29 × (700000)^7. For the tighter
+estimate the lower endpoint exceeds 3.7 × 10^37, whereas
+29 × (800000)^6 is below 8 × 10^36. The upper endpoint
+is below 1.02 × 10^38, and 707000² > 499 × 10^9 with
+841 × 499³ > 102 × 10^6 verifies the last strict comparison.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-8358eb509457
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+The progression from a uniform stabilizer bound to an average is
+effective. Keep the coarse bound even when quoting only the final
+precision, since the error estimate still needs it. If assembled,
+introduce the torus projection first, then apply the corner theorem
+to that projected space with its own ambient upper bound.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-8357ce50df49
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+I found no substantive gap conditional on the stated inputs.
+Keep the distinction between an effective finite prescription and
+an evaluated rank prominent in any application.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-8356ed2d2f33
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+- Distinguish the torus average and the primitive group algebra
+  idempotent typographically when using them together.
+- In the multiplication-table example specify that equality in the
+  image uses the first Hecke operators. The scalar trace formula
+  alone need not separate elements of a nonreduced residual order.
+- The final comparison can be made transparent with the square
+  estimate above.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f5f-6265-712f-aac3-8355f47513bc
+:ADDED: [2026-12-16 Wed 08:01]
+:END:
+
+Accept the arguments for use in the conditional reduction with minor
+expository revisions. The integral trace identity and the two-sided
+estimate both withstand scrutiny. A claim of practical evaluation
+would require further evidence.
