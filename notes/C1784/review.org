@@ -1,0 +1,24 @@
+#+title: Information at the cut | 16 December 2026
+* Editorial brief
+Tavis requested a review before posting in response to the announcement.
+Keep the published C1760 portfolio intact. Prepare a private short version
+for information theorists asking which all-length problems admit a finite
+test. Use the approved C1760 design and the published cut corollary.
+The projection test is the bridge. The announcement supplies context.
+The intended claim is a sharp entropy inequality with a sufficient
+condition for an additive optimum. No capacity algorithm follows.
+
+* Comparison
+C1760 plates 1–3 connect directly. The original plate 3 changes from
+zero gain to an interior tie, which is a different equality question.
+Replace that detour with erasures and a fourth plate on the algorithm.
+Save plates 4–8 for the portfolio. Repair with side information differs
+from the private-message broadcast model, and the statistical and quantum
+applications answer other questions. Plate 9 concerns perfect privacy
+for a different pair. It belongs in a follow-up on exact endpoints.
+
+Since b16480099 the local Lean additions cover selected statements.
+They do not establish formal verification of the cut theorem. The AME
+editor confirmed the new verification draft is private. No new claim in
+either area is needed. Independent directed checks of the mathematics
+and of the new material informed these scope decisions.
