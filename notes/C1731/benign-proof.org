@@ -1,0 +1,170 @@
+#+title: C1731 | Rank two from benign rays alone
+#+date: 2026-12-15
+
+* A replacement for the two geometric edges at residual depth
+:PROPERTIES:
+:ID: org:01a27d8b-39ff-73eb-a854-236f0b0fc55e
+:ADDED: [2026-12-15 Tue 23:30]
+:END:
+
+Use the field, module and saturated comparison of [[file:recipe.org][the corrected
+levels]]. For the upper bound we use only the following.
+
+1. The positive Fano plane has independent classes r and A
+   with \(r_w=0\), \(L_w(A)=6\), and the entire local group
+   at w is positive with finite and singular lines.
+2. For each fixed ordinary surface, including any fixed
+   displacement, the projected arithmetic class and tables
+   on benign rays satisfy the local conditions of
+   [[file:converse.org][the coefficient calculation]]. Use the arithmetic edge of
+   the codimension-three cycle, purity upstairs and the
+   crystalline condition of [[file:../C1722/direct.org][the direct proof]]. At 29 all
+   labels split. At 2,3,5,11 and benign conductors the
+   module is acyclic, including successive extensions of
+   copies of M at those places. Allow full cohomology at w.
+3. For fresh split rays with elliptic Frobenius of order
+   seven, forgetting the label multiplies by the nonzero
+   prime-field scalar \(-H_j(1)\) by [[file:../C1722/direct-norm.org][generic cycle counting]]
+   and the good Hecke character of the row. Use at most
+   two such rays at once, mutually split, allowing any
+   finite additional splitting prescriptions as in
+   [[file:ray-pairing.org][the cochain variation]]. Divide the tables by these scalars.
+   All Shapiro projections below thus recover the old
+   classes. Conjugation inverts every variable.
+
+Then a nonzero square in [[file:square.org][the one-mark test]] implies
+\(S^+=\langle r,A\rangle\). The only geometric comparison
+for the numerical period is at w. We do not use a tame
+edge, transvection, special-fibre Hecke polynomial identity
+at a moving prime, or joint norm primitive. In particular
+the fresh ray argument does not use the two-edge theorem
+as an input. The proof of the ordinary part adapts the
+[[file:../C1705/unmarked.org][unmarked commutator proof]] to direct surfaces.
+
+* Ordinary part
+:PROPERTIES:
+:ID: org:01a27d8b-39ff-73eb-a854-236e3badf8b8
+:ADDED: [2026-12-15 Tue 23:30]
+:END:
+
+Let \(K=\ker(L_w:S^+\to\mathbf F_{29})\), containing r.
+Suppose \(\dim S^+>2\), so \(\dim K\ge2\). Take any
+ordinary class b. Pairing with A forces its singular
+coordinate to vanish. Thus b is finite.
+
+For a normalized fresh table with constant x a sign
+projection of b, the negative linear coefficient t
+satisfies \(dt=\psi\cup x\). This follows from the
+Shapiro expansion in converse.org. For \(x=b^-\) use
+\(y=r\) in (1) of ray-pairing.org. Every exceptional
+term is zero, including w because r vanishes there.
+If x were nonzero the fresh invariant could be made
+nonzero, a contradiction. Thus \(b^-=0\). For \(x=b^+\)
+pair instead with any negative finite y, which always
+vanishes at w. The same argument with signs interchanged
+gives \(S^-=0\) if b is nonzero.
+
+In that case take a fixed split benign ray and a positive
+first-order lift X of b supplied by its normalized table.
+Choose \(y\in K\) independent of b. Lift y to Y for the
+opposite dual-number twist as in the ordinary part of
+converse.org. The inputs for that lift are exactly
+\(S^-=0\), the acyclic conductor, splitting at 29 and w,
+and ordinary finite duality. The coefficient pairing of
+X and Y is locally zero. At w the whole class Y vanishes,
+since its constant vanishes and its linear term is negative.
+Here X need not vanish at w. Use a further split benign
+ray and expand the normalized double table in this new
+variable. Its negative linear coefficient has differential
+the new character cupped with X. Pair with Y as in
+ray-pairing.org. Again all exceptional contributions are
+zero and the dual-number commutator forces a nonzero one
+at the new pair. This contradiction proves \(b=0\) for
+every fixed ordinary surface under the assumed failure.
+
+* Two independent kernel vectors kill all first coefficients
+:PROPERTIES:
+:ID: org:01a27d8b-39ff-73eb-a854-236dcaeab939
+:ADDED: [2026-12-15 Tue 23:30]
+:END:
+
+Work first with fresh benign rays j satisfying the fixed
+splittings needed for (1) of ray-pairing.org on bases of
+\(S^-\) and K. The constant term b vanishes. Choose the
+positive table and kill the constant cochain by a lifted
+coboundary. Its linear term is a well-defined class
+\(u_j\in S^-\). Uniqueness uses \(H^0(F,M)=0\). Finiteness
+at w follows from the sign. Denote by \(H_j(x,y)\) the
+fresh local pairing in (1), including its nonzero tame
+multiplier. For two mutually split such rays, expand the
+normalized double after killing its constant cochain.
+The negative mixed coefficient t satisfies
+\[
+     dt=\psi_i\cup u_j+\psi_j\cup u_i .
+\]
+Here and below cohomology classes in the formula stand
+for their actual first-order cocycles. To use the fixed
+representatives adjust t by the corresponding products
+of characters with zero-cochains. Pair with any \(y\in K\).
+Use (1) with the sum of the two correcting terms. There
+is no contribution at w. Thus
+\[
+                 H_i(u_j,y)+H_j(u_i,y)=0 .                      (*)
+\]
+This calculation uses only mutually split pairs. In
+particular no compatibility of sections of a cochain
+complex over three or more rays is required.
+
+Choose \(r'\in K\) independent of r.
+
+- If \(H_j(-,r)=0\), then \(u_j=0\). Indeed vary i
+  mutually split with j in (*) at r. The i-column
+  separates every nonzero member of \(S^-\).
+- For any fixed i now choose j mutually split with i,
+  with \(H_j(-,r)=0\) and \(H_j(-,r')\) nonzero on
+  \(u_i\) if the latter is nonzero. The first step gives
+  \(u_j=0\), so (*) at \(r'\) excludes this possibility.
+  Hence all \(u_i\) vanish.
+
+These two uses of independent variation only prescribe
+zeros and nonzeros, so a common tame multiplier on a
+column causes no difficulty.
+
+* Return to one fixed mark
+:PROPERTIES:
+:ID: org:01a27d8b-39ff-73eb-a854-236ca138b98f
+:ADDED: [2026-12-15 Tue 23:30]
+:END:
+
+Take the actual displaced level at d over 349. No
+reciprocity conditions on the d-character beyond those
+in square.org are needed, and no norm at d is used.
+The constant of its table is the ordinary class for this
+displaced surface and is zero. Let u be its negative
+linear class from the positive table. For each fresh
+benign j split with d, add j to this surface and use the
+fresh norm only at j. Forgetting d simply retains the
+displaced level. Thus the j coefficient is zero in
+cohomology by the preceding argument applied to that
+ordinary surface. Kill its representative by a lifted
+coboundary starting in the j variable. The negative
+mixed coefficient now has differential \(\psi_j\cup u\).
+Pair with r. The acyclic d-pair contributes zero because
+the new character splits there. Vary j to conclude
+\(u=0\). This argument avoids imposing the extra splitting
+conditions for bounding cochains on 349 itself.
+
+With both lower terms of the positive d-table killed,
+the quadratic coefficient descends as a cocycle and
+pairs with A. Only its w singular term could contribute,
+so it vanishes. This is half the square moment up to
+the fixed nonzero normalization. The negative table
+has zero constant and its linear coefficient pairs with
+A in the same way, proving origin independence as in
+square.org. We have contradicted any nonzero test.
+
+Finally the passage from the residual plane to rational
+rank two and trivial finite quotient at 29 uses only
+the saturated Fano plane and the coefficient exact
+sequences of [[file:../C1712/shortcut.org][the residual argument]]. This proof says
+nothing about higher-depth derivative bounds.
