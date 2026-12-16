@@ -7,7 +7,7 @@ import Mathlib.Topology.Algebra.Module.Basic
 # Lifting a compact additive image over the p-adic integers
 
 First use density of the ordinary integers to get closure under
-p-adic scalars. Nakayama then applies to the ambient finite module.
+p-adic scalars. Nakayama then applies to the ambient finitely generated module.
 No module structure or commutativity is needed on the source group.
 -/
 
@@ -50,7 +50,7 @@ theorem full_of_mod [Module.Finite ℤ_[p] M] (S : AddSubgroup M)
   exact top_unique fun _ _ => full Submodule.mem_top
 
 /-- A continuous homomorphism from a compact group is onto as soon as
-its image covers all residue classes in a finite Hausdorff module. -/
+its image covers all residue classes in a finitely generated Hausdorff module. -/
 theorem full_of_compact [Module.Finite ℤ_[p] M] [T2Space M]
     {D : Type*} [AddGroup D] [TopologicalSpace D] [CompactSpace D]
     (f : D →+ M) (hf : Continuous f)
