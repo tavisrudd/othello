@@ -1,0 +1,34 @@
+{
+  "schema": "four-order-edges-lean-claims-v1",
+  "reviewer_module": "TavisRudd.Papers.FourOrderEdges.PaperInterface",
+  "reviewer_modules": [
+    "TavisRudd.Papers.FourOrderEdges.Combinatorics.Triangles",
+    "TavisRudd.Papers.FourOrderEdges.PaperFacing.Clique"
+  ],
+  "terminal_namespace": "TavisRudd.Papers.FourOrderEdges",
+  "axiom_audit_module": "TavisRudd.Papers.FourOrderEdges.Verification.AxiomAudit",
+  "claims": [
+    {
+      "manuscript_label": "lem:clique",
+      "coverage": "complete",
+      "declarations": [
+        "TavisRudd.Papers.FourOrderEdges.Triangles.classify",
+        "TavisRudd.Papers.FourOrderEdges.Triangles.star",
+        "TavisRudd.Papers.FourOrderEdges.Clique.wins",
+        "TavisRudd.Papers.FourOrderEdges.Clique.edge",
+        "TavisRudd.Papers.FourOrderEdges.Clique.representatives",
+        "TavisRudd.Papers.FourOrderEdges.Clique.complement_bound"
+      ],
+      "uses": [],
+      "objects": "The vertices have four natural-valued ranks. Wins are strict. A good balanced edge has two wins in each direction and every outsider beats both endpoints somewhere.",
+      "hypotheses": "The vertex type is finite and nonempty. Every set of distinct nonneighbors of any vertex has size at most Δ. Taking the entire set gives the usual degree bound. Ties are allowed, so four strict orders on an antichain specialize directly.",
+      "conclusion": "The good balanced graph satisfies N ≤ 4Δ + 8.",
+      "proof_route": "Maximize the sum over four mutually compatible representatives. Replacing a single slot proves that each representative attains its maximum. Common neighbors yield intersecting pairs with empty core. Their supports are triangles. Equal triangles would force each edge to have opposite colors under the strict comparison of the two neighbors. The contradiction needs no adjacency between them. Count four indexed sets of nonneighbors even if representatives repeat. The star illustrates why an empty core is required.",
+      "cautions": "The count uses 4Δ directly and bypasses the intermediate bound |K|Δ. The reduction in lem:balance, deletion induction, construction and Betti application lie outside this comparison.",
+      "statement_digest": "203d1738562e7e1cd1470fdd5b6e961e1842a8a62edb91f23e3280a360334093",
+      "passage_digest": "1a5821cf23cef5a327e980a6eba5c21431ba1917a3f24690354e38a1c69e8ff1",
+      "context_digest": "8712ca22c2727801a77864a0597615453b189b85586092144e126327a3e752b3",
+      "terminal_digest": "9d3de61cc483dfa0b28435c03426e0a445bdeea8336e96f6215e09217f1d59e1"
+    }
+  ]
+}

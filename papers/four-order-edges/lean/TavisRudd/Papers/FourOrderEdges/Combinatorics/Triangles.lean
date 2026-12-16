@@ -85,9 +85,9 @@ theorem classify [Nonempty ι] (F : ι → Finset α) (size : ∀ i, (F i).card 
 /-- The three distinct spokes of a star meet pairwise but have support
 of size four. They all contain zero. -/
 theorem star :
-    let F : Fin 3 → Finset (Fin 4) := fun i => {0, i.succ}
-    (∀ i, (F i).card = 2) ∧ (∀ i, 0 ∈ F i) ∧
-      (∀ a : Fin 4, ∃ i, a ∈ F i) := by
+    (∀ i : Fin 3, ({0, i.succ} : Finset (Fin 4)).card = 2) ∧
+    (∀ i : Fin 3, 0 ∈ ({0, i.succ} : Finset (Fin 4))) ∧
+    (∀ a : Fin 4, ∃ i : Fin 3, a ∈ ({0, i.succ} : Finset (Fin 4))) := by
   decide
 
 end TavisRudd.Papers.FourOrderEdges.Triangles

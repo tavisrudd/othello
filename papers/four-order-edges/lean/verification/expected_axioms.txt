@@ -1,0 +1,6 @@
+TavisRudd.Papers.FourOrderEdges.Clique.complement_bound: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.FourOrderEdges.Clique.edge: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.FourOrderEdges.Clique.representatives: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.FourOrderEdges.Clique.wins: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.FourOrderEdges.Triangles.classify: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.FourOrderEdges.Triangles.star: propext, Quot.sound

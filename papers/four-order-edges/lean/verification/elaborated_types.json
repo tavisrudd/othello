@@ -1,0 +1,8 @@
+{
+  "TavisRudd.Papers.FourOrderEdges.Clique.complement_bound": "∀ {V : Type u_1} (r : Fin 4 → V → ℕ) [inst : Fintype V] [Nonempty V] (Δ : ℕ), (∀ (u : V) (S : Finset V), (∀ x ∈ S, x ≠ u ∧ ¬TavisRudd.Papers.FourOrderEdges.Clique.edge r x u) → S.card ≤ Δ) → Fintype.card V ≤ 4 * Δ + 8",
+  "TavisRudd.Papers.FourOrderEdges.Clique.edge": "{V : Type u_1} → (Fin 4 → V → ℕ) → V → V → Prop",
+  "TavisRudd.Papers.FourOrderEdges.Clique.representatives": "∀ {V : Type u_1} (r : Fin 4 → V → ℕ) [Fintype V] [Nonempty V], ∃ k, (∀ (i j : Fin 4), k i = k j ∨ TavisRudd.Papers.FourOrderEdges.Clique.edge r (k i) (k j)) ∧ ∀ (x : V), (∀ (j : Fin 4), x = k j ∨ TavisRudd.Papers.FourOrderEdges.Clique.edge r x (k j)) → ∀ (i : Fin 4), r i x ≤ r i (k i)",
+  "TavisRudd.Papers.FourOrderEdges.Clique.wins": "{V : Type u_1} → (Fin 4 → V → ℕ) → V → V → Finset (Fin 4)",
+  "TavisRudd.Papers.FourOrderEdges.Triangles.classify": "∀ {α : Type u_1} {ι : Type u_2} [DecidableEq α] [Nonempty ι] (F : ι → Finset α), (∀ (i : ι), (F i).card = 2) → (∀ (i j : ι), ∃ a ∈ F i, a ∈ F j) → (∀ (a : α), ∃ i, a ∉ F i) → ∃ T, T.card = 3 ∧ ∀ (s : Finset α), (∃ i, F i = s) ↔ s.card = 2 ∧ s ⊆ T",
+  "TavisRudd.Papers.FourOrderEdges.Triangles.star": "(∀ (i : Fin 3), {0, i.succ}.card = 2) ∧ (∀ (i : Fin 3), 0 ∈ {0, i.succ}) ∧ ∀ (a : Fin 4), ∃ i, a ∈ {0, i.succ}"
+}
