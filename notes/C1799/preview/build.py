@@ -105,10 +105,10 @@ def diagram():
             shapes += '</g>'
         x,y = 50+39*sin(i*pi/5),50-39*cos(i*pi/5)
         parts.append(f'<button class="split" style="left:{x}%;top:{y}%" data-red="{red[0]+1}{red[1]+1}{red[2]+1}" aria-label="Red and blue groups: {label}" aria-pressed="{str(i==0).lower()}"><svg viewBox="0 0 100 100">{shapes}</svg></button>')
-    return f'''<figure><div class="wheel">{''.join(parts)}
+    return f'''<figure><div class="eyebrow">Worked example</div><div class="wheel">{''.join(parts)}
 <div class="middle"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>
 </div></div>
-<figcaption><span class="eyebrow">Fig. 01</span> <strong>What changes the skewness?</strong>
+<figcaption><strong>What changes the skewness?</strong>
 <p>Choose a split. Red starts at +1, blue at −1. Raise reading 2 and lower reading 3 by the same amount.</p>
 <div class="experiment"><div>
 <label for="shift">Shift <output id="amount" for="shift"></output></label>
