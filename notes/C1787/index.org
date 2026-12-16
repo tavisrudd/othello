@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1787
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved publication and supplied concept DOI 10.5281/zenodo.25306415.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28098-0138-7631-a2d0-e42212afc8ef
+:ADDED: [2026-12-16 Wed 13:42]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 13:43]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1787 — Register the ame-verification concept DOI and verify the first release
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28098-0138-7631-a2d0-e4215e6420d8
+:ADDED: [2026-12-16 Wed 13:42]
+:END:
+
+Register the ame-verification concept DOI and verify the first release
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28098-0138-7631-a2d0-e420b9961e48
+:ADDED: [2026-12-16 Wed 13:42]
+:END:
+
+C1787, lane tracking, ame-verification README and the corresponding portfolio and local mirror entries. Verify Zenodo versions and preserve v0.1.0.
+
+* TODO Register the ame-verification concept DOI and verify the first release
+:PROPERTIES:
+:ID: org:01a28098-0138-7631-a2d0-e41fa0f017b1
+:ADDED: [2026-12-16 Wed 13:42]
+:END:
+
+Apply the concept badge and first-release link. Carry forward [[file:../C1781/review.org][the draft review]] and [[file:../C1785/release.org][release checks]]. No manuscript or remote change.
