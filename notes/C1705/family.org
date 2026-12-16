@@ -1,0 +1,84 @@
+#+title: C1705 | A cofinite central-value dichotomy for the Fano family
+#+date: 2026-12-15
+
+* Uniformity in the companion
+:PROPERTIES:
+:ID: org:01a27cbf-5964-717e-8bdf-458d4b200842
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+Use the rational u-line and the open U of =sym5-fano-family=.
+Write \(L_{u,d}(s)=L(\mathrm{Sym}^5 E_u\otimes\chi_d,s)\) in
+arithmetic normalization with \(d\) a square class. Subject to
+the imports and comparison of [[file:vary-prime.org][the coefficient-prime argument]],
+for all but finitely many \(u\in U(\mathbf Q)\) one has
+\[
+       L_{u,1}(3)L_{u,d}(3)=0
+       \quad\text{for every imaginary quadratic d unramified at 43.}
+\]
+More generally let P be any fixed finite nonempty set of primes
+\(\ell\equiv43\bmod420\). Outside a finite set depending only on P,
+the same conclusion holds simultaneously for all imaginary d
+unramified at *some* member of P. In particular for each fixed
+integer \(b\ge0\) the conclusion holds cofinitely and simultaneously
+for all negative fundamental discriminants with at most b distinct
+prime factors. Choose \(b+1\) primes in the progression by Dirichlet.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27cbf-5964-717e-8bdf-458cbb278aed
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+Write \(u=a/b'\) in lowest terms, and put
+\[
+ D=a^2-5b'^2,\quad N=5a^2-729b'^2,\quad P_0=a^2-27b'^2 .
+\]
+At every prime in the progression both 5 and 3 are nonsquares,
+by quadratic reciprocity. If \(b'\) is a unit, the three roots
+would require respectively \(5,729/5,27\) to be squares. If
+\(\ell\mid b'\), all three expressions are units as well. Apply
+the change of variables in Lemma =lem:local= of =sym5-fano-family=
+with \(b'\) in place of b. Then \(z=N/D,\ z+27=32P_0/D\),
+and the new twisting parameter is \(-704/D\). The integral model
+has discriminant
+\[
+       2^{12}3^{12}z^3(z+27)^2(-704/D)^6 ,
+\]
+a unit. This includes parameters with arbitrarily large denominator
+valuation. The congruence progression is convenient. All that is
+used is nonsquareness of 3 and 5, avoidance of \(2,3,5,11\) and
+the numerical hypotheses on the coefficient prime. At 43 the order
+test gives \(42/\gcd(42,10)=21>7\).
+
+For each such fixed prime apply Theorem =thm:cofinite= and its
+linear-image proof. Away from a finite set the residual elliptic
+image is full and two rational Selmer classes are independent.
+The full image excludes CM (or use the finite list of rational
+CM j-invariants and the nonconstant j-map). The coefficient-prime
+implication needs just one nonzero class. Its exceptional choices
+of automorphic levels and moving depths can depend on d. No
+exceptional u is introduced by d. Take the finite union of the
+geometric exceptions over the chosen primes.
+
+* What the dichotomy measures
+:PROPERTIES:
+:ID: org:01a27cbf-5964-717e-8bdf-458bec2b0e33
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+If \(L_{u,1}(3)\ne0\), every imaginary nonvanishing seed must
+ramify at *all* usable primes. Along any sequence of distinct
+such fibres, the minimum number of ramified primes of an imaginary
+seed tends to infinity, with the empty minimum interpreted as
+infinity. Even an infinite subsequence of exceptions admitting
+seeds of bounded ramification count is impossible.
+
+A single admissible nonzero imaginary value therefore gives the
+untwisted central zero. When the untwisted sign is positive, its
+order is then at least two. A companion of negative functional
+equation sign supplies no information. This proof supplies neither
+a nonvanishing seed on every fibre nor an upper bound on the
+order. In particular, no exchange of a countable union with
+a finite exceptional set is justified. The finite sets from
+the geometric argument are ineffective.
