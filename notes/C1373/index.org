@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1373
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Astra cross-paper synergy brainstorm item 2, re-derived by Fable in Ergodis C1630, 2026-12-06
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 247275a5-9dc5-4e68-bfe6-51229c4fab0c
 :ID: org:01a24c2a-bd86-70f0-ba93-037d49c2ea10
 :ADDED: [2026-12-06 Sun 09:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:37]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 #+title: C1373 — Prove that half-rate MDS ambient codes admit no transversal cubic phase at distance three
 #+date: 2026-12-06
