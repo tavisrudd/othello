@@ -1,0 +1,72 @@
+#+title: C1712 | Small observation primes for the two signs
+#+date: 2026-12-15
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27d10-e4be-7476-a691-d9220ef82aeb
+:ADDED: [2026-12-15 Tue 21:16]
+:END:
+
+For the curve \(y^2=x^3-x^2-77x+289\) of C1690 the primes in
+[[file:extreme.csv][the complete output]] have the indicated split or inert behavior
+and an extreme simple fixed root on the twisted fifth power
+after passing to F. In particular try 359 for the ordinary
+positive test and 1181 for the negative singleton test.
+There are six rows. Three have negative sign, at 1181, 1291
+and 2591. These are arithmetic candidates only. We did not
+check the marked levels, good models of the actual varieties,
+the odd spectrum, or any Abel–Jacobi value at these primes.
+The sign here is the action on one finite line, not a global
+functional equation sign.
+
+* Exact domain
+:PROPERTIES:
+:ID: org:01a27d10-e4be-7476-a691-d92106424d61
+:ADDED: [2026-12-15 Tue 21:16]
+:END:
+
+Scan rational primes \(5<P<4096\) other than 11 and 29
+splitting in \(\mathbf Q(\sqrt5)\). Let f be the residue
+degree in \(F=\mathbf Q(\sqrt5,\sqrt{-33})\), by the two
+quadratic symbols. In \(\mathbf F_{29}\) take the unique
+\(a^5=P\), possible since 5 is coprime to 28. For f=1
+test order 14 or 28 and sign +. For f=2 test order 28
+and both signs. Keep exactly those for which
+\[
+                 a_P\equiv e(a^3+a^2)\pmod {29}
+\]
+for that sign e. The two distinct roots on E are \(ea^3,ea^2\).
+The code checks the determinant and all six twisted roots
+\(ea^j\), \(0\le j\le5\), and that only the first becomes one
+after f-th powers. No search of other orders or larger primes
+is claimed.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27d10-e4be-7476-a691-d920af7dbc30
+:ADDED: [2026-12-15 Tue 21:16]
+:END:
+
+From the othello root run
+=bash notes/C1712/extreme/replay.sh --check=.
+This verifies SHA256SUMS, builds the consumer with the pinned
+lockfile in a fresh directory with two Cargo jobs, regenerates
+the CSV and compares every byte. It expects the local cached
+Cargo dependencies and sibling path dependencies
+=~/src/ergodis= at 80d88df0acfc1c7cdf00d32c707ef18b4d72895a
+and =~/src/ergodis-private= at 7bbc1b16d00bc5d9284235797adc0fbd04427041.
+Used Rust and Cargo 1.100.0. The verified replay set
+=CARGO_TARGET_DIR=/tmp/persistent/tavis/c1711/obs.qW0ELs/target=
+to reuse build products. The script also supports a fresh cache.
+
+Native Ergodis supplies the sieve, Jacobi symbols, curve,
+short-model trace and independent direct point count on the
+long model for every retained row. No stochastic input or Evolve
+search is involved. Trust the prime sieve, symbols and native
+trace routine for rejection of other candidates. The retained
+point counts are checked against direct enumeration including
+infinity. The consumer checks all stated root identities.
+The replay emitted deprecation warnings in upstream Rust code.
+
+Hashes in SHA256SUMS cover extreme.rs (2032 bytes), extreme.lock
+(17659 bytes), replay.sh (962 bytes) and extreme.csv (233 bytes).
