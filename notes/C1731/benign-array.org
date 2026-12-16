@@ -1,0 +1,107 @@
+#+title: C1731 | Off-diagonal interpolation using benign primes only
+#+date: 2026-12-15
+
+* The same rank with no transvection in the finite sum
+:PROPERTIES:
+:ID: org:01a27d86-5f35-76bb-99ad-268f67e337a3
+:ADDED: [2026-12-15 Tue 23:24]
+:END:
+
+Keep the hypotheses and prime-field coordinate of [[file:converse.org][the converse]].
+Use mutually split benign marks with the actual graph lattices,
+and divide each variable by its good norm scalar. Work in the
+singular coordinate at w, normalizing the weight of a repeated
+variable to be the square (twice the quadratic coefficient).
+For any finite list take all moments on its common displaced
+source. Forgetting unused variables recovers the same moments
+by the norm identity. One may also work on separate one- and
+two-mark sources. We allow a fixed finite list of exclusions
+and splitting conditions as in [[file:ray-pairing.org][the variation argument]].
+
+If b vanishes, the resulting symmetric matrices have maximum
+rank \(2e\), using e from [[file:array.org][the transvection array]]. Impose the
+fixed splitting conditions there for a separating list of
+transvections, including splitting at all the extra ramification
+of the chosen bounding cochains. If b is nonzero, one may
+specify the off-diagonal entries of a symmetric matrix of any
+finite size arbitrarily. No diagonal prescription is asserted
+in the latter case.
+
+* The finite-rank formula
+:PROPERTIES:
+:ID: org:01a27d86-5f35-76bb-99ad-268ebb2efce3
+:ADDED: [2026-12-15 Tue 23:24]
+:END:
+
+Write \(H_j(x,y)=m_j h_j(x,y)\) with the common local multiplier
+of the reciprocity calculation, absorbing the sign of the
+weight convention. Set \(R_j=H_j(-,r)\) and \(T_j=H_j(-,A/6)\).
+For b zero the linear class is \(u_j=\pm B R_j\), with one
+common sign. The ij entry is up to a common sign
+\[
+                  T_i(BR_j)+T_j(BR_i).                         \tag{4}
+\]
+Indeed kill the constant cochain of the positive table before
+taking coefficients. The negative mixed coefficient has
+differential
+\(\psi_i\cup u_j+\psi_j\cup u_i\) by expanding the two twists.
+Apply (1) of ray-pairing.org with the sum of the two correcting
+terms, pairing with \(A/6\). Mutual splitting isolates each
+local invariant. On the diagonal the same expression follows
+from doubling the coefficient of degree two. No choice of
+primitive changes these local pairings at w, since all labels
+split there. Thus the formula factors through the same rank
+\(2e\) pairing as in array.org. Each pair of columns can be
+prescribed up to common nonzero scale even after imposing
+mutual splitting with all earlier choices. Hence disjoint
+row and column lists attain rank \(2e\).
+
+* Arbitrary off-diagonal values
+:PROPERTIES:
+:ID: org:01a27d86-5f35-76bb-99ad-268d49fa749b
+:ADDED: [2026-12-15 Tue 23:24]
+:END:
+
+Let b be nonzero. Fix any previous list of independent
+mutually split benign rays \(\delta_i\) and their normalized
+classes \(X_i,Y_i\) of the dual-number proof in converse.org.
+All reduce to b and A respectively. Choose a common pair
+of reduction cocycles by correcting coboundaries. Take the
+new j split in all the old fields and its character split
+at all the old exceptions and all extra ramification of the
+bounding cochains. For each i the ith new entry is then a
+common nonzero multiple of the fresh local invariant from
+the dual-number calculation with \(X_i,Y_i\). Normalize
+the new character using the same chosen generator of
+\(\mu_{29}\) and the tame power residue symbol in the
+chosen embedding for every prescription, so this scalar
+is fixed. In particular the tame versus unramified pairing
+is evaluation of the unramified Kummer character on a
+unit with the prescribed residue symbol, up to a fixed
+reciprocity sign.
+
+Here is the joint commutator argument needed to prescribe
+these entries. On the elliptic kernel intersected with all
+the old ray kernels, the common reductions surject to
+\(M\oplus M\) by the central minus-one argument. Inertia
+at i in the elliptic kernel surjects on its own label
+and fixes the others. Conjugating an evaluation by that
+inertia and subtracting therefore gives arbitrary pure
+first-order coordinates in the ith pair, zero in all
+others. Choose h on this intersection with pure first-order
+X coordinate v at i, and u with common Y reduction w
+pairing nontrivially with v. Their commutator has zero
+evaluations in all modules. It changes only the ith
+bounding cochain, by the negative pairing of v and w.
+Indeed the cochain equation on this intersection uses
+the coefficient of the dual-number pairing, and h has
+zero Y values everywhere. All the solvable prescriptions
+survive as in ray-pairing.org. Multiplying a Frobenius lift
+by products of these commutators realizes every new column.
+Induction gives the assertion.
+
+In particular, conditioned on nonzero b, a fixed admissible
+benign mark such as 349 has nonzero pairing with a fraction
+\(28/29\) of uniform oriented fresh Frobenius lifts under
+these prescriptions. This statement about a mixed entry
+makes no prediction for the square at 349 alone.
