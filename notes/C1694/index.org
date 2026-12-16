@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1694
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1693 completeness proof and C1691 denominator criterion. Reduce lem:packing to explicit geometric and certificate inputs within the C1681 timebox.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -20,6 +20,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-15 Tue 17:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 18:09]
+  Note: At 204b7aee0 the signed search, perturbation and index implication pass. Execution and geometry remain external. See 2026-12-15-packing.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -44,23 +48,30 @@ Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
 Own notes/C1694 and the corresponding sym5-fano-selmer/lean modules,
 interface and audit. C1687 owns the manuscript annotations.
 
-* TODO Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
+* DONE Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27c44-5595-7727-9cb7-ec23e61b8ff0
 :ADDED: [2026-12-15 Tue 17:33]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:09] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-- [ ] Apply AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
+- [X] Apply AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
   expert routing, annotation conventions and [[file:../C1681/index.org][C1681]].
-- [ ] Prove that subtracting 25 on the diagonal absorbs 48 by 48
+- [X] Prove that subtracting 25 on the diagonal absorbs 48 by 48
   entrywise rounding errors of at most 0.51, that a last-nonzero
   sign convention with reflection preserves completeness, and that
   the stated volume and determinant bounds imply the numerical
   denominator bound given the geometric packing inequality.
-- [ ] Check leaves, interface, aggregate and exact terminal audit
+- [X] Check leaves, interface, aggregate and exact terminal audit
   with the guards. Named directed review on a frozen revision.
   Resolve findings and recheck, then record correspondence. A cold
   read requires fresh Astra or Fable with the C1681 journal brief.
-- [ ] Separate assumptions from verified deductions, including
+- [X] Separate assumptions from verified deductions, including
   certificate data, arithmetic safety and volume comparison. Record
   replay, ej + tt and mystery ledger. No export or new numerical run.
+
+[[file:2026-12-15-packing.org][Search, packing and review]].

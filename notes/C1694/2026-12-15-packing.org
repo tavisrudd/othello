@@ -1,0 +1,76 @@
+#+title: What the rounded search and packing inequality certify
+#+date: 2026-12-15
+
+* Theorem chain in sym5-fano-selmer
+
+The common declaration namespace is =TavisRudd.Papers.Sym5FanoSelmer=.
+The following module suffixes and declarations refer to that namespace.
+
+1. In =PaperFacing.PackingEstimate= the theorem
+   =TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.absolute_error=
+   bounds the effect of any entrywise error ε by n ε times the square
+   norm. The inequality 2|ab| ≤ a²+b² replaces Gershgorin. At dimension
+   48, 48·0.51 = 24.48. Subtracting 25 times the identity therefore
+   gives a lower bound for the scaled Minkowski form. The resulting
+   =TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.corrected_le=
+   checks the integer threshold 707·2²⁰.
+2. In =PaperFacing.PackingSearch=,
+   =TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound=
+   applies the equality G(Uy) = 2²⁰ Q(y) to the inverse image of x
+   under the integral equivalence U. Its conclusion is the rational
+   point bound required by the directed enumeration theorem. The
+   transfer stops at that bound. A single specialized membership proof
+   unfolded the concrete dimension-48 search during elaboration. Factoring
+   at the mathematical inequality avoids evaluating the finite set.
+3. In =Enumeration.SignedSearch=,
+   =TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.reflected_of_bounds=
+   takes the box and suffix inequalities from
+   =TavisRudd.Papers.Sym5FanoSelmer.RealLevel.reaches_ellipsoid=.
+   Before any nonzero coordinate the sign test requires a nonnegative
+   digit. After that the entire interval is allowed. Reflection gives
+   coverage with both signs. The theorem
+   =TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.norm_test_neg=
+   checks invariance of the product of two additive evaluations.
+4. The theorem =TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.index_bound=
+   accepts the geometric packing inequality, the stated lower bound on
+   volume and the conservative upper bound 1882169407600799 on the
+   squared absolute determinant. It divides by the enlargement index
+   290709 once. The result d ≤ 22776299 supplies the numeric index
+   hypothesis of the ordered basis criterion.
+
+* Directed review and residual inputs
+
+Terra at 552a51ca1 and Sol at e41d9b269 and 808bd78f0 checked the
+orientation, correction, transfer and integer endpoint against the
+paper and the supplied programs. In hecke_unit_shell.c the leaf counter
+precedes the filters. The C program restricts its lower endpoint when
+the suffix vanishes. Filtering the full interval is equivalent for
+membership. Its transposed slope indexing agrees with the displayed
+mathematical formula. The overgroup and determinant normalization
+match the paper. Sol's request for a two-sided estimate and clearer
+naming of D was addressed by beee0a14d and rechecked.
+
+The proof remains a fragment of lem:packing. It assumes the arithmetic
+data, integral coordinate equivalence, positive definiteness and actual
+rounding inequalities. It does not verify the C implementation or
+overflow, the 41368797 visits, the modular evaluations and reconstruction
+of ±1, the volume computation or the geometric inequality. No numerical
+run, export, axiomatization or stronger paper claim was made.
+
+* Acceptance and mystery ledger
+
+At 204b7aee0 the guarded interface and Verification.AxiomAudit run
+20261216-005246-94ed6386 and the source and log comparison include
+the packing declarations in the 123 checked terminals. Terra's
+directed comparison and Fable's cold read at that revision accepted
+the fragment boundary. The later aggregate replay is recorded on C1687.
+
+The ej + tt pass asked whether the two-sided error bound was needed,
+and whether the search orientation conceals a lost endpoint. The lower
+comparison only needs one side. The absolute estimate is reusable and
+explains the slack 25 − 24.48. Reflection keeps the endpoint and the
+zero suffix case as above. No other mystery remains within the
+inequalities. A faithful run still needs a checked link from the input
+matrices to the search and its actual finite arithmetic, plus the
+geometric premise. Those are external evidence, not consequences of
+the search lemma. No incidental discovery.
