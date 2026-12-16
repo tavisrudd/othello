@@ -1,0 +1,38 @@
+#+title: 2026-12-16 | Three presentations of one cubic
+Approved by Tavis for both guides after C1773, same audience and decisions
+as ../C1773/brief.org. Public-source snapshot e019f5134105e3adce016483985be3c794905192
+from 0b3f9f84c, Tavis Rudd, December 2026. Extend the four-plate visual
+argument. No changes to the paper or mandatory blocks. Inspected the
+Clebsch I layout and noise example. Repository landing pages both HTTP 200.
+https://tavisrudd.github.io/icosahedral-cubic-pencil/visual_proof/guide.pdf
+https://tavisrudd.github.io/math-papers-summary/guides/clebsch-series/guide.pdf
+
+For an algebraic geometer reading across into arithmetic, begin with
+how many matrices give one member. Then reverse the question. Can a
+single count pick that member out of a finite rational list? The fold
+shows what is lost by dropping the sign. No least prime or full proof
+of Chebotarev on a plate. Label imported theorems locally.
+
+- Cover. Three horizontal intersections motivate the two directions.
+- 1. Pair six indices to see a cubic. Two invariant copies yield the
+  pencil by the imported character calculation, thm:pfaffian.
+- 2. Slice the map and merge two roots. Branch values are singular,
+  thm:pfaffian. What permutes a smooth triple?
+- 3. Label and permute three roots to read the sign. Geometry of the
+  torsor is imported from thm:torsor and lem:fixed-instantons.
+- 4. Exchange elliptic endpoints and compare kernel characters by
+  prop:hauptmodul, thm:torsor, thm:klein and prop:fermat. Which
+  marking still remembers a sign?
+- 5. Permute the three nonzero binary vectors. Compare a rotation
+  and a swap on golden slopes, then count four lines times two
+  orientations. Compare degrees as in thm:marked-period, drawing
+  only a generic fibre. Separately name outer and Fricke actions.
+- 6. Given the exact triple from verification/modular/reconstruct.json,
+  reflect counts around 5220. Identify identical distances, explain
+  the common twist sign at two and quote the finite-list theorem
+  thm:one-prime with its hypotheses and lem:fricke-only.
+
+Build from root with python3 notes/main/visual-guide-sources/render.py
+update icosahedral-cubic-pencil, then check in place of update.
+Use python3 papers/scripts/visual_accordion.py papers/icosahedral-cubic-pencil/README.md
+and python3 papers/scripts/check_summary.py for navigation.
