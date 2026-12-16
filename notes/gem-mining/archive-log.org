@@ -10,6 +10,7 @@
 - [2026-12-09 Wed 12:33] [[file:../C1413/index.org][C1413]] — Triage closed: archive packet (option 3). Math re-verified; serial-schedule safety pre-empted by Agievich ePrint 2026/1881. Spin-offs for Tavis: half-delta divsteps (1140->900, ~21%/inversion) on BoringSSL CL 107008; variable-time wNAF for u2*Q in verify (~6-12%, also P-256) as a separate upstream suggestion. Cross-curve census cancelled. Report notes/C1413/report--triage.org.
 - [2026-12-09 Wed 19:00] [[file:../C1429/index.org][C1429]] — Report notes/C1429/report.md: six openings; card 1 allocated as C1430 (cubic-threefolds); cards 2-6 await Tavis
 - [2026-12-13 Sun 03:27] [[file:../C1502/index.org][C1502]] — Verified uniform repair, precision lifting, adaptive probe separation and guide. Approval on C1480. Feasibility on Ergodis C1688.
+- [2026-12-16 Wed 11:32] [[file:../C1447/index.org][C1447]] — Original stopping rule met by the symplectic case, including dimension two in characteristic two. See 2026-12-12-c1447-symplectic-rigidity-proof.md. Broader recognition in 2026-12-12-intrinsic-recognition.org remains separate and private.
 * COMMENT meta
 :PROPERTIES:
 :LANE: gem-mining

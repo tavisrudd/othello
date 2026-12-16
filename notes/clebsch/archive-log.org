@@ -19,6 +19,8 @@
 - [2026-12-09 Wed 22:15] [[file:../C1422/index.org][C1422]] — Paper VI icosahedral-cubic-pencil released v0.1.0/v0.1.1 (concept DOI 10.5281/zenodo.25031479); Theorems A, B (torsor, +-kappa(P2)), C; two cold reads; exported; successors C1428, C1431-C1436
 - [2026-12-12 Sat 22:50] [[file:../C1446/index.org][C1446]] — Verified the exact five-observation density under recorded imports. Corrected marking and valuation proof plus strict separation force R=1. See 2026-12-12-verification.org.
 - [2026-12-13 Sun 00:32] [[file:../C1478/index.org][C1478]] — Private skewness-k3-five, replay, two reports, blind comparison and corrected guide complete. Export remains with Tavis.
+- [2026-12-16 Wed 11:32] [[file:../C903/index.org][C903]] — Series identity delivered and four builds checked in notes/clebsch-tasks/c903-clebsch-series-identity.md. Handoff retires this scope. Later six-paper map belongs to C1420.
+- [2026-12-16 Wed 11:32] [[file:../C1102/index.org][C1102]] — Writing, review and export delivered per notes/clebsch-tasks/c1102-cubic-phase-codes-companion-note.md. clebsch-cubic-phase published as 10.5281/zenodo.22666173. No claim about a separate blind comparison.
 * COMMENT meta
 :PROPERTIES:
 :LANE: clebsch

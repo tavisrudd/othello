@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1447
 :LANE:     gem-mining
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1444 ceiling pass 2026-12-12: lever 1 (extend Lemma P/Theorem C beyond PG; polar-space rank-3 test first)
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-12 Sat 00:34]
   Agent: opus-5.5-medium
   Session-ID: d8d555a6-b321-4e9d-a7ef-e5f22be69f4e
+- Card state STARTED → DONE [2026-12-16 Wed 11:32]
+  Note: Original stopping rule met by the symplectic case, including dimension two in characteristic two. See 2026-12-12-c1447-symplectic-rigidity-proof.md. Broader recognition in 2026-12-12-intrinsic-recognition.org remains separate and private.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1447 — Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
 #+date: 2026-12-12
@@ -48,18 +52,18 @@ Acceptance: a computed table for at least one rank-3 polar type at $q \in \{2,3\
 
 Stop: a counterexample (dimension > 1), or a written proof for one non-type-A family.
 
-* TODO Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
+* DONE Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^2(G(F_q), adjoint)=1
 :PROPERTIES:
 :ID: org:01a2692b-1bb9-76c8-a4f2-6d6dd83c69d9
 :ADDED: [2026-12-12 Sat 00:32]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Original stopping rule met by the symplectic case, including dimension two in characteristic two. See 2026-12-12-c1447-symplectic-rigidity-proof.md. Broader recognition in 2026-12-12-intrinsic-recognition.org remains separate and private.
 
 *** 2026-12-12 stage 2b: form-carry complex
 :PROPERTIES:

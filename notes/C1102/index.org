@@ -2,12 +2,18 @@
 :PROPERTIES:
 :CARD_ID: C1102
 :LANE: clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE: LEGACY
 :SOURCE: notes/2026-07-07-codex-task-queue.md
 :ORIGIN: Migrated from legacy Markdown queue (2026-11-26)
 :ID: org:01a21a11-3ab2-768e-ad77-b278cea7001b
 :ADDED: [2026-11-26 Thu 15:54]
+:END:
+:LOGBOOK:
+- Card state STARTED → DONE [2026-12-16 Wed 11:32]
+  Note: Writing, review and export delivered per notes/clebsch-tasks/c1102-cubic-phase-codes-companion-note.md. clebsch-cubic-phase published as 10.5281/zenodo.22666173. No claim about a separate blind comparison.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1102 — standalone unnumbered companion note on strength-two trades, transversal cubic gates…
 #+date: 2026-11-26
@@ -33,14 +39,17 @@ standalone unnumbered companion note on strength-two trades, transversal cubic g
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-Review the lane handoff and any linked dated reports for detailed allowed paths,
-prerequisites, and acceptance gates before starting or closing this card.
+Scope is the historical deliverable identified in Context. Use the linked task report and release record for acceptance.
 
-* STARTED standalone unnumbered companion note on strength-two trades, transversal cubic gates…
+* DONE standalone unnumbered companion note on strength-two trades, transversal cubic gates…
 :PROPERTIES:
 :ID: org:01a21a11-3ab2-768e-ad77-b275d58dedc2
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-16 Wed 11:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
-Continue work according to the Context and lane handoff above; refine this
-task outline as needed.
+Writing, review and export delivered per notes/clebsch-tasks/c1102-cubic-phase-codes-companion-note.md. clebsch-cubic-phase published as 10.5281/zenodo.22666173. No claim about a separate blind comparison.

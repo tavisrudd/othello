@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1472
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a separate number-theory follow-up to C1467 and a ranking in notes/main/sequence.org.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -17,6 +17,10 @@
 - Card state NEXT → STARTED [2026-12-12 Sat 21:08]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-16 Wed 11:32]
+  Note: All three checks and review complete. See checklist.org and projective-nine-signs v0.1.0, DOI 10.5281/zenodo.25144047.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1472 — Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
 #+date: 2026-12-12
@@ -50,10 +54,15 @@ Draft under =papers/projective-nine-signs/= with private records in =notes/C1472
 =sym5-griffiths-certificates= and from the point calculations.
 See the [[file:../main/sequence.org][deposit order]] and the verified first deposit below.
 
-* TODO Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
+* DONE Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
 :PROPERTIES:
 :ID: org:01a26d8d-c851-7101-ae04-2d020dc169bd
 :ADDED: [2026-12-12 Sat 20:58]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 1. Audit prior work on specialization of covers, Kummer extensions of

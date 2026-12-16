@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1473
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested an Astra high review of other papers for results of interest or use to number theorists, following C1472.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-12 Sat 21:00]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-16 Wed 11:32]
+  Note: Portfolio review delivered with ranked tests, negatives and 52-manuscript coverage. See 2026-12-12-number-theory.org and coverage.org.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1473 — Review the published portfolio for applications to number theory
 #+date: 2026-12-12
@@ -39,10 +43,15 @@ paper sources. Distinguish pending releases from public deposits.
 [[file:../C1472/index.org][C1472]] is the motivating example and already has its own card.
 Write a private Org report and coverage table under =notes/C1473/= only.
 
-* TODO Review the published portfolio for applications to number theory
+* DONE Review the published portfolio for applications to number theory
 :PROPERTIES:
 :ID: org:01a26d8e-acb9-762d-a9b4-c2eac85fbece
 :ADDED: [2026-12-12 Sat 20:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Which number-theory questions can these papers answer or advance?

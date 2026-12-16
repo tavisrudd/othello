@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1467
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author request 2026-12-12 following the OpenAI portfolio comparison. Check the fixed-field resolvent route and the explicit primes in C1391.
 :CREATED_BY: gpt-6.3-astra-high
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-12 Sat 19:07]
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-16 Wed 11:32]
+  Note: Reviewed conditional effective exclusions, assuming Theorem A. See 2026-12-12-effective-griffiths.org and 2026-12-12-companion-release.org. No enumeration of actual exceptions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1467 — sym5-griffiths-exceptional and sym5-griffiths-level3 — effective exceptional sets via the claimed effective Vojta inequality
 #+date: 2026-12-12
@@ -42,10 +46,15 @@ theorem with a checkable proof and effective inputs, or isolate the first
 unresolved step precisely. Separate a computable superset from an actual
 list of exceptions and from feasible enumeration. No publication changes.
 
-* TODO Determine whether the rational j exceptional set admits an effective bound
+* DONE Determine whether the rational j exceptional set admits an effective bound
 :PROPERTIES:
 :ID: org:01a26d27-374c-72b3-af85-5a6764e67885
 :ADDED: [2026-12-12 Sat 19:06]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Check the curve specialization, the level-three targets, and the
