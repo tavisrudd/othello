@@ -11,8 +11,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\tf}{t_4}
-\title{The Maximum Number of Edges in a Graph
-of Incidence Dimension at Most Four}
+\title{The Maximum Number of Edges in a Graph\texorpdfstring{\\}{ }of Incidence Dimension at Most Four}
 \author{Tavis Rudd}
 \date{December 2026}
 \begin{document}
@@ -49,8 +48,7 @@ For \(1\le n<8\), \(M(n,4)=\binom n2\).
 
 The main step is a local bound. In an auxiliary graph on \(N=n-4\)
 vertices we find at most four vertices whose common neighborhood
-has size at most four. Every other vertex must miss an edge to
-one of the chosen vertices. This gives a vertex of small enough
+has size at most four. Each vertex outside both sets must miss an edge to a chosen vertex. This gives a vertex of small enough
 degree to prove the exact bound by deletion.
 
 Agnarsson, Felsner and Trotter \cite[Theorem~1.3]{aft} proved
@@ -65,6 +63,7 @@ Felsner \cite[Problem~2]{felsner} asked for a bound of the form
 Theorem~\ref{thm:maximum} gives the smallest possible \(C\), namely
 \(2\). We address the convention on orders in that question below.
 
+\newpage
 \section{Four orders}
 
 Represent each vertex by its ranks in four linear orders of the
@@ -92,8 +91,9 @@ coordinate ties by a common linear extension now gives four
 orders realizing the poset.
 
 Felsner's condition \((*)\) in \cite[Section~3]{felsner} requires
-only that edges be good. The same maximum holds under this
-condition alone. If \(u\) lies below \(v\) on every axis, then
+only that edges be good. He considers connected graphs on at least
+three vertices. Even without these restrictions the same maximum
+holds under this condition alone. If \(u\) lies below \(v\) on every axis, then
 \(v\) has no possible neighbor other than \(u\), since \(u\)
 cannot escape any other edge at \(v\). Delete \(v\) and induct
 on the number of vertices, using that the stated maximum
@@ -143,11 +143,13 @@ Every good unbalanced pair occurs once, by its unique singleton
 win. Counting all good pairs proves the identity.
 \end{proof}
 
+\newpage
 \section{Four possible triangles}
 
-On the interior antichain form the graph whose edges are exactly
-the good balanced pairs. We choose a clique so that the axes
-on which a common neighbor wins cannot all have one axis in common.
+Form the graph of good balanced pairs on the interior antichain.
+We seek a small clique with few common neighbors. The choice of
+clique will force each common neighbor to lose on every axis
+against at least one member of the clique.
 
 \begin{lemma}\label{lem:clique}
 In this graph on \(N\ge1\) vertices, let \(\Delta\) be the maximum
@@ -198,10 +200,11 @@ Summing from \(B(4)\le6\) gives \(B(N)\le\tf(N)+N-4\) for
 \(\tf(N+4)=\tf(N)+3N+6\).
 \end{proof}
 
+\newpage
 \section{Attainment and Betti numbers}
 
 \begin{proposition}\label{prop:attainment}
-For \(N\ge4\), all edges between four balanced parts and a path
+For \(N\ge4\), all edges between four nearly equal parts and a path
 within each part can be realized as good balanced pairs.
 \end{proposition}
 
