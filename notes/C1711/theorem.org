@@ -1,0 +1,141 @@
+#+title: C1711 | Rank zero over an imaginary quadratic field for a rational curve
+#+date: 2026-12-15
+
+* Assertion and scope
+:PROPERTIES:
+:ID: org:01a27cf4-33ce-75ff-ac2c-31cd6d58b9b1
+:ADDED: [2026-12-15 Tue 20:45]
+:END:
+
+Let E over the rationals be non-CM, good at 29 with full residual
+image, and let M be imaginary quadratic and unramified at 29.
+Use the classical centre and \(T=\operatorname{Sym}^5 T_{29}E(-2)\),
+\(V=T[1/29]\). Then
+\[
+ L(M,\operatorname{Sym}^5 E,3)\ne0
+ \quad\Longrightarrow\quad H^1_f(M,V)=H^1_f(M,T)=0 .
+\]
+Here the left side is the product of
+\(L(\mathbf Q,\operatorname{Sym}^5 E,3)\) and
+\(L(\mathbf Q,\operatorname{Sym}^5 E\otimes\chi_M,3)\).
+Neither the finite Selmer group for V/T nor a leading coefficient
+is determined. This argument uses the proofs and imported results
+of =sym5-fano-selmer= and =odd-symmetric-nonvanishing=. The following
+are the substitutions needed in the former. The fixed-curve
+statement by itself does not suffice.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27cf4-33ce-75ff-ac2c-31cc36a1331c
+:ADDED: [2026-12-15 Tue 20:45]
+:END:
+
+1. Suppose the rational finite group for V contains a nonzero
+   vector. Clear denominators and take the primitive rational
+   lattice class. In [[file:base.org][the field argument]] the common-tail theorem
+   gives a real cyclic degree-29 layer k splitting the bad places,
+   29 and the ramification of M. All 58 factors over F=kM are
+   nonzero. Restrict the same primitive class to F. Full image
+   over F makes restriction injective modulo 29 even at this
+   degree. In particular, no division over F is needed.
+2. Use [[file:period.org][the definite period]] on k with a single nonzero projection,
+   the same outside data and the primitive type at every place
+   over the auxiliary prime t. Fix these choices before varying
+   either the depth n or the raising place w. The product of local
+   tests, the irreducible tensor argument and the concentration
+   prime use no character projector for the degree-29 group.
+3. Choose w by the affine and packet arguments of base.org and
+   =06b-packets.tex=. The residue degrees at the moving place
+   are one and two. Apply [[file:geometry.org][the integral comparison]] including
+   the good models at the other places over the same rational
+   prime. For split M at 29 apply [[file:split.org][the split local check]].
+   In [[file:odd.org][the odd projection]] use Allen, Theorem 2.1.2(2),(3),
+   for the actual labelled weights. The deformation weight range
+   alone would not exclude the unwanted weight.
+4. Use [[file:denominator.org][the fixed loss]] with reduction of finite adjoint classes.
+   Write \(\varpi\) for a coefficient uniformizer, e for its
+   ramification index above 29, and use n for the exponent of 29.
+   The fixed loss \(h_0\), period valuation \(a'\) and fixed
+   bad-place cost b give a local pairing of valuation
+   \(a'+h_0+eb<en\) for large n. Detect this value by one
+   additive character at all places. Orthogonality over the
+   rational integer ring at 29, unramified isotropy and the
+   fixed bad-place annihilator leave exactly one nonzero
+   invariant. Reciprocity rules out the rational vector.
+5. Apply the same rational implication to the quadratic twist.
+   The two central factors exchange since the power is odd.
+   Unramified twisting preserves good reduction. The image on
+   the kernel of the quadratic character contains the derived
+   group \(\mathrm{SL}_2(\mathbf F_{29})\), and the determinant
+   on the full group is unchanged. Thus the twist has full
+   image. Restriction and the two idempotents for M identify
+   the rational groups for E and its twist with the two finite
+   eigenspaces over M. Indeed restriction and corestriction
+   preserve the local finite conditions, by unramified
+   restriction away from 29 and functoriality of the crystalline
+   kernel at 29. Their composite is multiplication by two on
+   the appropriate summand. Both vanish. Finally the residual
+   central scalar acting by minus one kills invariants of V/T
+   over M, so the lattice group injects.
+
+* Variable prime check
+:PROPERTIES:
+:ID: org:01a27cf4-33ce-75ff-ac2c-31cb2de6bed7
+:ADDED: [2026-12-15 Tue 20:45]
+:END:
+
+A sufficient range for this proof is a prime \(\ell\ge29\) with
+\((\ell-1)/\gcd(\ell-1,10)>7\) and \(r\mid\ell-1\) for
+\(r=7\) or 11. Replace the good reduction, full image and
+unramified hypotheses accordingly. Use the field and local
+calculations of [[file:../C1705/vary-prime.org][the variable prime audit]] with the following
+simplifications.
+
+- Use k of degree \(\ell\). At the auxiliary split t prescribe an
+  elliptic scalar of order r. Its determinant still has order r.
+  Thus \(\ell\nmid t^6-1\), all six inertia projectors survive,
+  and their product-power scalar has order \(t-1\). Take
+  \(t>\max(1000,2\ell(\ell+9)+1)\) to cover interpolation
+  even with exponents up to \(\ell+9\). Use the full Sylow
+  proof of =06b-packets.tex:90–114= when \(3\mid\ell-1\).
+- The projective subgroup contains \(C_\ell\rtimes C_r\)
+  by the square torus. Its nontrivial translation characters
+  have orbits of size r greater than six. The six consecutive
+  powers in the multiplicity test have step order at least
+  \((\ell-1)/2>10\), so only their initial member lacks a
+  predecessor. The q-ratio has order
+  \((\ell-1)/\gcd(\ell-1,10)>7\). In particular at 43 both
+  orders are 21. All the required small differences are units.
+- The vanishing threshold in geometry.org scales to \(9\ell\).
+  The labelled weights, dimensions of local factors and
+  Fontaine–Laffaille widths stay fixed. The real compact factors
+  now number \(\ell-1\). The reduction argument for the
+  annihilator is fibrewise throughout.
+
+This range avoids the modified type of the variable prime audit.
+For any fixed negative squarefree D one can in addition impose
+\((5D/\ell)=(3D/\ell)=-1\) for infinitely many such primes.
+The biquadratic field generated by the two square roots has
+third quadratic field of discriminant class 15. It cannot
+contain both \(\sqrt{-7}\) and \(\sqrt{-11}\), since their
+product gives class 77. Take r with the corresponding quadratic
+field absent. The intersection with the r-th cyclotomic field
+is trivial by cyclicity and exponent two. Chebotarev now gives
+simultaneous negation and complete cyclotomic splitting, avoiding
+any finite exceptional set. This removes a possible obstruction
+to insisting on order seven for every D.
+
+* Review boundary
+:PROPERTIES:
+:ID: org:01a27cf4-33ce-75ff-ac2c-31cafee49ec4
+:ADDED: [2026-12-15 Tue 20:45]
+:END:
+
+[[file:referee.org][The independent report]] covers the degree-29 inert transfer.
+Its clarifications on the two inputs, primitivity and
+coefficient notation are incorporated above. The split case,
+the twist deduction and the variable range are additional
+arguments. The checks at 43 cover period, geometry and odd
+projection. The order-eleven substitution is a further deduction
+here. No assertion of priority or independent reconstruction of
+all inherited theorems is intended.
