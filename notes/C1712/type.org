@@ -97,21 +97,15 @@ stabilizers act on the inducing fibre respectively by
 3. restriction to the stabilizer of a nonzero covector.
 
 The first and third have no fixed vector by cuspidality, using
-the last column radical for the third. For the second, decompose
-under the last column radical. The zero character is absent.
-The upper left general linear group is transitive on the
-remaining characters, with covector stabilizer. Repeat in that
-stabilizer down the columns as in the paper. At each stage a
-zero character would fix a vector under the entire rectangular
-radical by the preceding character choices. Induction on the
-transitive character spaces therefore identifies the restriction
-to the mirabolic with a multiple of the induction of a
-nondegenerate character from the upper unitriangular subgroup.
-Restricting further to \(\mathrm{GL}_5\) gives a multiple of
-the corresponding Gelfand–Graev module, since the mirabolic
-is the product of that general linear group and the last
-column subgroup. This has no trivial quotient or submodule by
-reciprocity against the nontrivial character. Thus all three
+the last column radical for the third. A vector fixed by the
+upper left general linear group in the second would have
+a nonzero character projection on the last column radical,
+since the trivial projection vanishes. Move the character to
+the entry (5,6). The projected vector is fixed by its stabilizer
+in the rank-five group, hence by entries (i,5) for i at most
+four. Its character is trivial on entries (i,6) for i at most
+four. Together these give the whole radical of shape (4,2),
+contrary to cuspidality. Thus all three
 orbits have zero invariants. Averaging over H is integral at
 29 because t has order seven modulo 29. Consequently the same
 absence holds on reductions of stable lattices in this finite
@@ -125,7 +119,18 @@ representation and their H-subquotients.
 
 For perspective one can say exactly which complete-flag types
 could pair in the finite induction. Write \(\Gamma_r\) for
-the finite Gelfand–Graev representation. The orbit calculation
+the finite Gelfand–Graev representation. For this finer claim
+decompose the cuspidal type under the last column radical, then
+under the next column inside the selected character stabilizer,
+down to size two. The trivial character at any stage is excluded
+by exactly the rectangular radical argument above. Each set of
+nonzero characters is transitive under the next general linear
+group. Inducing from successive stabilizers identifies the
+mirabolic restriction with copies of induction from a
+nondegenerate upper unitriangular character. Restriction to
+the upper left general linear group gives copies of its
+Gelfand–Graev module by the product decomposition with the last
+column radical. The orbit calculation
 gives the direct sum of \(D_6\), copies of
 \(\operatorname{Ind}_{P_{5,1}}^H(\Gamma_5\boxtimes1)\)
 and copies of \(\Gamma_6\). Multiplicities are immaterial here.
