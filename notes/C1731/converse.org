@@ -39,7 +39,9 @@ the varying prime.
 Call a new benign label \(\psi\) and choose its generator.
 Divide its table of classes by the good scalar
 \(-H_j(1)\ne0\), also when other labels are held. The scalar
-is a unit because none of the six roots is one. By
+lies in the prime field by the elliptic characteristic
+polynomial and is nonzero because none of the six roots is one.
+It therefore commutes with the chosen additive coordinate. By
 [[file:../C1722/direct-norm.org][the actual norm equality]] forgetting any benign label now
 recovers the previous table, including in the presence of
 a transvection. This proves part 3 from the final paragraph
@@ -150,7 +152,10 @@ We claim for each i on the list
 where \(e_i\ne0\) is fixed and \(m_j\ne0\) is common to i.
 Indeed descend the i derivative of the double table over
 the j-field by the i norm, with the same normalization at j.
-Take its negative projection. Its corestriction is \(z_i\):
+Use the same regular basis in both j tables, matching
+all translates by the very same label generator. Take the
+negative projection after the i derivative, equivalently
+the positive projection before it by inversion of i. Its corestriction is \(z_i\):
 restrict to the compositum and use commutation of the sums
 and injectivity of restriction. Take the resulting Shapiro
 class to first order at j. The negative of its linear term

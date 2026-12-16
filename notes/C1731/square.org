@@ -78,7 +78,8 @@ of label zero over the cyclic field, \(\sigma\) for a generator,
    N=\sum_a\sigma^{-a},\quad D=\sum_a a\sigma^{-a},\quad
    Q=\sum_a a^2\sigma^{-a} \quad (a\in\mathbf F_{29}).
 \]
-Then \(NC=0\) by restriction of the ordinary class. Since
+Then \(NC=0\) by restriction of the ordinary class. This replaces
+the old transvection Hecke hypothesis at j. Since
 \((\sigma-1)D=N\), DC descends. All descents here are unique
 by absence of coefficient invariants over abelian extensions.
 Conjugation inverts the label, so \(DC^+=(DC)^-\) where the
@@ -135,7 +136,8 @@ after centering. This completes the contrapositive.
 
 This works equally for any cyclic combination of independent
 anti-ray logs supported at acyclic good places away from 29.
-Retain the full source level. Choose i split in all the fields
+Retain the full source level, determinant labels and
+comparison on that common source. Choose i split in all the fields
 and its label split at all the conductors. Polarization gives
 vanishing of the entire quadratic form under rank failure.
 In fact it suffices that the ordinary class and every negative
