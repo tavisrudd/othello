@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1747
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a fresh comparison with C1679, including smaller recent papers and the new Selmer results.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 10:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 10:55]
+  Note: Reconciled C1679 with both companions and C1748. Added C1750–C1758. First C1751.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -35,17 +39,24 @@ Reassess Lean priorities after the Selmer and family builds and the latest short
 
 Own notes/C1747, scoped successor cards and the Lean paragraph of notes/cubic-threefolds/sequence.org. Compare the cross-lane paper inventory read-only. No change to research order, proofs, audit gates, manuscripts or mirrors.
 
-* TODO Reassess Lean priorities after the Selmer and family builds and the latest short papers
+* DONE Reassess Lean priorities after the Selmer and family builds and the latest short papers
 :PROPERTIES:
 :ID: org:01a27ff1-72bc-73de-b2a9-9a60c6d86d89
 :ADDED: [2026-12-16 Wed 10:40]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 10:55] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
 Compare [[file:../C1679/2026-12-15-dependencies.org][C1679]] with the December paper set through 9bfdd6fc5.
 
-- [ ] Check the last Lean card, distinguish reviewed claims from scaffolding.
-- [ ] Check the newer Selmer, family and smaller papers, including
+- [X] Check the last Lean card, distinguish reviewed claims from scaffolding.
+- [X] Check the newer Selmer, family and smaller papers, including
   adjacent papers absent from the previous review. Name the first
   theorem, its dependencies and the evidence still missing.
-- [ ] Update the work list, preserve existing ownership and record
+- [X] Update the work list, preserve existing ownership and record
   the reasoning and directed checks. Validate links and c check.
+
+[[file:2026-12-16-priorities.org][December review and priorities]].

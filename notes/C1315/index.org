@@ -28,7 +28,7 @@ Scaffold paper-local Lean companions for the elliptic integral Hodge and Sym^5 F
 :ADDED: [2026-12-02 Wed 19:17]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Own notes/C1315 and the remaining elliptic-integral-hodge companion under its paper directory. Preserve existing package pins and manuscript gates.
 
 Lean standard (binding; same as the other cubic papers). Read completely
 before any planning, Lean edit, generator run or build:
@@ -94,9 +94,17 @@ computer-assisted. This Lean work targets v2 and does not gate v1.
 :ADDED: [2026-12-02 Wed 19:17]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Refresh from [[file:../C1747/index.org][C1747]].
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+- [X] The sym5-fano-selmer scaffold and conditional basis already exist.
+  See [[file:../C1681/2026-12-15-basis.org][C1681]] and [[file:../C1317/2026-12-16-plan.org][the updated claim plan]]. Do not recreate that package.
+- [ ] Use [[file:../C1316/index.org][C1316]] for the elliptic-integral-hodge proof plan. Preserve
+  the independent cm-divisor-threshold content question. Identify
+  ownership before starting another package.
+- [ ] Follow lean/AGENTS.md for the pinned per-paper package, current
+  TavisRudd.Papers namespace, PaperFacing, import-only PaperInterface,
+  Verification.AxiomAudit, macro mapping and both hashed audit modes.
+  Validate a first mathematical leaf and replay the closure cleanly.
+  Record model and run ID for the frozen directed and cold reviews.
+  Follow the full journal brief for fresh Astra or Fable cold reads.
+  No release or mirror work here.
