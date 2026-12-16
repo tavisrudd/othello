@@ -1,0 +1,191 @@
+#+title: Which product maps are genuinely new?
+#+date: 2026-12-15
+
+* A finite-level splitting principle
+:PROPERTIES:
+:ID: org:01a27cae-f34f-77e7-a369-3b52ee194fa1
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+Keep the product representation and hypotheses of
+[[file:resultant.org][the resultant proof]]. Use the corrected support of
+[[file:../C1704/cost.org][the adjoint calculation]] over
+\(F=\mathbf Q(\sqrt5,\sqrt{-33})\). In particular choose
+the class representatives with elliptic scalar of order
+seven. Write \(R_j=\mathcal O/\varpi^j\), \(m=en\).
+The lattice A is even cohomology and B is odd cohomology.
+Let \(B_G=B/\langle(g-1)B:g\in G_F\rangle\); denote
+coinvariants by this subscript only in this note.
+
+Every \(G_F\)-map
+\[
+       \lambda:A\otimes B\longrightarrow T_{R_m}
+\]
+factors through \(A\otimes B_G\). This is special to the
+localizations and support. It does not assert that B has
+a trivial direct summand integrally.
+
+To prove it let C be the image of B under
+\(b\mapsto(a\mapsto\lambda(a\otimes b))\) with the
+usual conjugation action on Hom. Let h be a power of the
+inertia element at t used for the seven translates in
+[[file:../../papers/sym5-fano-selmer/sections/06c-odd.tex][the odd calculation]].
+Take the original exponent \((t^6-1)/(t-1)\), then an
+additional sufficiently large power of p. The residual
+elliptic system is unramified there, so on the localized
+even lattice the original inertia element acts residually
+unipotently by the split polynomial and density. The
+extra power kills it on \(A/\varpi^m\) by the congruence
+filtration. It fixes T. Thus h acts identically on C.
+On the residual odd six-block it is still a scalar
+\(\zeta\) of order \(t-1>6\) since \(t\bmod29\) has
+order seven.
+
+On each residual Hecke graded piece, for each g, the polynomial
+\((X-1)\det(X-\bar R(g))\) annihilates g. Here \(\bar R\)
+denotes the residual auxiliary six-block in the orientation
+of the localization. This uses the localized spherical
+polynomial at good primes, with care about nilpotents:
+the residual Hecke algebra need not act by its character
+on the whole reduction. The precise assertion used below
+is on each graded piece of the filtration by its residual
+maximal ideal, where the coefficients do act by scalars.
+There it follows by Chebotarev and continuity from the
+split polynomial. Filter B first by powers of \(\varpi\),
+then by powers of that maximal ideal on each reduction,
+and pass the filtration to C. The graded subquotients
+inherit the annihilator. On each apply it to \(h^j g\)
+for \(0\le j\le6\). Since h acts trivially, each time it
+is the same matrix g. The seven degree-six polynomials
+\(\det(X-\zeta^j\bar R(g))\) have gcd one, since a common
+root would give seven distinct nonzero roots for a
+degree-six polynomial. Thus g acts trivially on each
+graded subquotient. On the even side above the analogous
+filtration proves the asserted unipotence, with no need
+for a scalar residual action on the whole lattice.
+
+There is no nontrivial iterated extension of trivial
+composition factors in C in the sense of Galois *action*.
+Here is a check that also covers a possible action on
+a cyclic mixed-characteristic quotient. Let I denote the
+augmentation ideal acting on C. We know that I is nilpotent.
+If \(IC\ne0\), then \(IC/(I^2C+\varpi IC)\ne0\).
+Choose \(b\in C\) and a residual linear functional on this
+quotient detecting some \((g-1)b\). The resulting rule
+on g is a nonzero additive character. Away from p its only
+possible ramification is in the old support or at the
+moving place by local unramifiedness of B. All these
+residue norms are different from one modulo p by the
+support choice and the raising prescription. Thus even
+there tame ramification is impossible.
+
+At places over p this character is torsion crystalline.
+Indeed take the quotient by \(I^2C+\varpi IC\), pull the
+resulting extension of \(C/IC\) back along the map
+\(\mathbf Z/p^a\to C/IC\) sending one to b modulo IC
+for any sufficiently large a, and push the kernel to
+the residue field by the chosen linear functional. These
+are subquotients of finite direct sums of reductions of
+the crystalline lattice B and trivial cyclic modules.
+This gives the extension test at all finite depths in
+\([-3,3]\), including smaller depths by reduction in the
+quotient coordinate. Use residue-field coordinates over
+\(\mathbf F_p\). Pairing with the Kummer classes of units
+as in [[file:../C1677/adjoint.org][the scalar argument]] gives unramifiedness at p
+by local reciprocity. Thus we have a nontrivial everywhere
+unramified character, excluded by the class-group check
+in the corrected support note. This proves \(IC=0\), and
+hence the claimed factorization.
+
+* The correct precision on both sides
+:PROPERTIES:
+:ID: org:01a27cae-f34f-77e7-a369-3b5164658c9b
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+Let \(P_m=U/(J,\varpi^m)U\) be the multiplicity quotient
+of [[file:../C1677/law.org][the simultaneous law]] at exact raising depth m.
+In the empty detected case take zero. In the preceding
+factorization, for every b the associated map on A is a
+Galois map. The same fixed Frobenius projection, common
+basis and trace generators identify the full Hom module
+with
+\[
+ \operatorname{Hom}_{R_m}
+       (P_m\otimes_{R_m}(B_G/\varpi^m),R_m).
+\]
+For clarity, on A the distinguished residual eigenline
+of T forces the coefficient on its matching summand U to
+kill JU. Conversely every such row gives a Galois map
+by the detected quotient. The row determines the full map
+since the translates of the target row span its dual.
+All identifications are linear and compatible with b.
+Only this coefficient statement uses the detected-system
+argument. The resultant norm itself does not.
+
+In particular choose Smith coordinates on both modules.
+If their cyclic factors have lengths a and b, their
+tensor has length \(j=\min(a,b)\). An optimal map on
+that pair takes the coefficient of each at depth j,
+multiplies in \(R_j\), then includes the result into
+\(R_m\) by multiplication by \(\varpi^{m-j}\).
+Summing over pairs gives all maps. Mapping each factor
+separately into \(R_m\) before multiplying could instead
+charge \(2m-a-b\), losing \(m-\max(a,b)\) extra digits.
+For example at length two with both factors of length
+one the latter product is always zero. The correct map
+has image \(\varpi R_2\). The choice of Smith bases is
+inessential to this conclusion.
+
+This is the analogue of the primitive normalization issue
+in [[file:../../papers/elliptic-integral-hodge/sections/03-balancing.tex][elliptic-integral-hodge, balancing lemma]]. That lemma
+changes rows of a rational multiplicity matrix to realize
+a primitive Hodge class on a product of isogenous elliptic
+curves. It gives no theorem about the existence of a
+primitive Galois class in this tensor. Here the proof is
+the displayed module calculation. In particular torsion
+directions in the odd coinvariants may be used without
+first lifting a global invariant odd vector, since the
+integral extension before pushout is on the product.
+
+* Consequences for the marked tests
+:PROPERTIES:
+:ID: org:01a27cae-f34f-77e7-a369-3b5031f3f80e
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+For any \(\lambda\) as above and at any chosen depth,
+the odd polynomial at 1 kills the odd argument of
+\(\lambda\) at an admissible split mark. Indeed the map
+from B to C is Galois invariant, and the odd split
+identity proves the assertion. On the even side keep
+the full target Frobenius. Each fixed b gives an even
+Galois map, so the two-row Taylor argument of the
+resultant note applies. This removes the separated-map
+restriction in its last section under the support
+conditions here.
+
+For a transvection mark at residual depth, a useful
+stronger order holds. Introduce a Laurent variable z
+multiplying each even root (or its inverse according to
+the shift convention). In the norm formula the weight
+of an even tuple is exactly the sum of its exponents,
+so this is the variable for the surviving shift.
+Modulo the odd equation \(H_1(1)=0\), the shifted
+reciprocal resultant is divisible by
+\(\prod_i(1-z\alpha_i)\) by division of the odd polynomial
+by \(X-1\). On each even map into the residual symmetric
+fifth power, the even coefficients act by the standard
+ones. Indeed the target Frobenius is cyclic by its single
+Jordan block. For any source vector apply the relation
+to all its Galois translates; linear combinations of the
+target matrices give every matrix by absolute irreducibility.
+Inserting a matrix that sends one coordinate to a cyclic
+vector and kills the remaining coordinates determines that
+coordinate of every coefficient by uniqueness of the
+degree-six relation on the cyclic vector. Thus the
+displayed product acts by \((1-z)^6\) on such maps.
+The conclusion also holds over \(\mathcal O/29\) by
+Nakayama and the elliptic residual formula. This high
+order concerns transvection marks only. It does not
+follow for a semisimple fixed plane from cyclicity.
