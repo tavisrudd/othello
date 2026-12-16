@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1734
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis audit then draft after C1732
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27f37-c775-776d-93dc-8e8c3a5be274
+:ADDED: [2026-12-16 Wed 07:18]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 07:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1734 — Audit the exact four-order theorem and prepare the manuscript brief
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27f37-c775-776d-93dc-8e8b827e0fda
+:ADDED: [2026-12-16 Wed 07:18]
+:END:
+
+Audit the exact four-order theorem and prepare the manuscript brief
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27f37-c775-776d-93dc-8e8a1b7fac66
+:ADDED: [2026-12-16 Wed 07:18]
+:END:
+
+Private notes/C1734 and lifecycle. Exact priority pass and editorial charter. Manuscript after approval.
+
+* STARTED Audit the exact four-order theorem and prepare the manuscript brief
+:PROPERTIES:
+:ID: org:01a27f37-c775-776d-93dc-8e8911237a69
+:ADDED: [2026-12-16 Wed 07:18]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-16 Wed 07:18] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+
+Audit [[file:../C1732/exact.org][the four-order proof]] across graph theory, algebra and geometry.
