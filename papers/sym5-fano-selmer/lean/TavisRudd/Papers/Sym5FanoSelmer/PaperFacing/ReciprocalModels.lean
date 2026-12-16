@@ -19,7 +19,7 @@ identities use symbolic polynomial arithmetic or exact rational arithmetic
 checked by the kernel. The degree-three isogeny is outside this calculation.
 -/
 
-namespace Sym5FanoSelmer.ReciprocalModels
+namespace TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels
 
 open WeierstrassCurve
 
@@ -100,4 +100,4 @@ theorem elliptic_models :
   rw [← inv_smul_smul reciprocalChange (root (-729 / 11 : ℚ)), reciprocal_to_quotient]
   infer_instance
 
-end Sym5FanoSelmer.ReciprocalModels
+end TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels

@@ -12,7 +12,7 @@ itself then permits a lift of the two specified elements to a basis.
 No identification with arithmetic cohomology is assumed.
 -/
 
-namespace Sym5FanoSelmer.IntegralPair
+namespace TavisRudd.Papers.Sym5FanoSelmer.IntegralPair
 
 open IsLocalRing TensorProduct
 
@@ -51,4 +51,4 @@ theorem basis_of_residual_pair {U : Type*} [AddCommGroup U] [Module κ U]
     (Module.Flat.rTensor_preserves_injective_linearMap
       (maximalIdeal R).subtype Subtype.val_injective)
 
-end Sym5FanoSelmer.IntegralPair
+end TavisRudd.Papers.Sym5FanoSelmer.IntegralPair

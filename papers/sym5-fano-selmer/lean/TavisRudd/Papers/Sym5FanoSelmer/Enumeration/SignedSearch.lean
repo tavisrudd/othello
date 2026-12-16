@@ -1,4 +1,4 @@
-import Sym5FanoSelmer.RealLevel
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.RealLevel
 
 /-!
 # Sign symmetry of the descending search
@@ -13,11 +13,11 @@ The result concerns sets of vectors before any modular filters. It makes
 no assertion about the number of calls in a particular implementation.
 -/
 
-namespace Sym5FanoSelmer.SignedSearch
+namespace TavisRudd.Papers.Sym5FanoSelmer.SignedSearch
 
-open Sym5FanoSelmer.DirectedRounding
-open Sym5FanoSelmer.RealLevel
-open Sym5FanoSelmer.DescendingSearch
+open TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding
+open TavisRudd.Papers.Sym5FanoSelmer.RealLevel
+open TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch
 
 variable {n : ℕ}
 
@@ -108,4 +108,4 @@ theorem norm_test_neg {K : Type*} [CommRing K] (f g : (Fin n → ℤ) →+ K)
     (y : Fin n → ℤ) : f (-y) * g (-y) = f y * g y := by
   rw [map_neg, map_neg, neg_mul_neg]
 
-end Sym5FanoSelmer.SignedSearch
+end TavisRudd.Papers.Sym5FanoSelmer.SignedSearch

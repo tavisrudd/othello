@@ -13,7 +13,7 @@ Kernel reduction checks the stated minors and the simultaneous vanishing
 test on all 49 replacements of the two distinguished entries modulo seven.
 -/
 
-namespace Sym5FanoSelmer.ResidualPair
+namespace TavisRudd.Papers.Sym5FanoSelmer.ResidualPair
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 
@@ -88,4 +88,4 @@ theorem independent_of_two_rows {W : Type*} [AddCommGroup W] [Module (ZMod 7) W]
   rw [h₀, h₁, h₂, h₃, three_minors.1]
   decide
 
-end Sym5FanoSelmer.ResidualPair
+end TavisRudd.Papers.Sym5FanoSelmer.ResidualPair

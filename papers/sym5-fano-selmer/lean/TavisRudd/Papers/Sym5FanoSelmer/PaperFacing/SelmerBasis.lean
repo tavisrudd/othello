@@ -1,9 +1,9 @@
-import Sym5FanoSelmer.ResidualPair
-import Sym5FanoSelmer.DetectorRows
-import Sym5FanoSelmer.RationalSeparation
-import Sym5FanoSelmer.UnitKernel
-import Sym5FanoSelmer.UnitIndex
-import Sym5FanoSelmer.SevenAdic
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.ResidualPair
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.DetectorRows
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.RationalSeparation
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.UnitKernel
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.UnitIndex
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenAdic
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-!
@@ -24,10 +24,10 @@ are inputs. The computations of the detector rows use kernel reduction
 on supplied logarithms. The enclosure comparison uses exact arithmetic.
 -/
 
-namespace Sym5FanoSelmer.SelmerBasis
+namespace TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis
 
 open IsLocalRing TensorProduct
-open Sym5FanoSelmer
+open TavisRudd.Papers.Sym5FanoSelmer
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 local notation "F" => ZMod 7
@@ -208,4 +208,4 @@ theorem basis_of_detector_and_unit_logs
   exact basis_of_detector_and_index_data v a b ha hb u f hu hf i hi n
     (Nat.card (C ⧸ G)) _ Nat.card_pos hbound dvd_rfl hprime hδ H B heq hl hh bl bu
 
-end Sym5FanoSelmer.SelmerBasis
+end TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis

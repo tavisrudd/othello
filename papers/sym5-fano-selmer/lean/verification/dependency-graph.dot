@@ -29,7 +29,7 @@ digraph manuscript {
   "lem:odd-functional" [fillcolor="#ffffff", tooltip="absent"];
   "lem:ordinary" [fillcolor="#ffffff", tooltip="absent"];
   "lem:overgroup" [fillcolor="#ffffff", tooltip="absent"];
-  "lem:packing" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:packing" [fillcolor="#fde8c8", tooltip="fragment"];
   "lem:prime-tail" [fillcolor="#ffffff", tooltip="absent"];
   "lem:smoothness" [fillcolor="#ffffff", tooltip="absent"];
   "lem:spectral-reconstruction" [fillcolor="#ffffff", tooltip="absent"];

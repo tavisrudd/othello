@@ -16,7 +16,7 @@ real inequalities below propagate the supplied enclosures without
 recomputing the analytic quantities.
 -/
 
-namespace Sym5FanoSelmer.RationalSeparation
+namespace TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation
 
 /-- A rational number with denominator d between 1 and D that lies
 strictly within 1/D of one has numerator equal to d. Neither integrality
@@ -80,4 +80,4 @@ theorem index_eq_of_real_bounds (n d : ℤ) (hd : 0 < d) (hb : d ≤ 22_776_299)
       linarith
     exact_mod_cast high
 
-end Sym5FanoSelmer.RationalSeparation
+end TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation

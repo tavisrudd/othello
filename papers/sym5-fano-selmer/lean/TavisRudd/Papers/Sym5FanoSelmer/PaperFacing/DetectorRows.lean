@@ -17,7 +17,7 @@ transports. The invariance under changing a detector by a multiple of the
 relation holds symbolically for every vector satisfying the relation.
 -/
 
-namespace Sym5FanoSelmer.DetectorRows
+namespace TavisRudd.Papers.Sym5FanoSelmer.DetectorRows
 
 /-- Ordered coordinates over the field of seven elements for a detector or a raw logarithm. -/
 abbrev Five := ZMod 7 × ZMod 7 × ZMod 7 × ZMod 7 × ZMod 7
@@ -136,4 +136,4 @@ theorem changed_transport :
     row23.1 * alt.2 - row23.2 * alt.1 ≠ 0 := by
   decide
 
-end Sym5FanoSelmer.DetectorRows
+end TavisRudd.Papers.Sym5FanoSelmer.DetectorRows

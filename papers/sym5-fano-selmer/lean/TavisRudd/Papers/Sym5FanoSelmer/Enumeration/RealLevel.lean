@@ -1,4 +1,4 @@
-import Sym5FanoSelmer.DirectedEnumeration
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DirectedEnumeration
 
 /-!
 # Integer search at a real level
@@ -11,11 +11,11 @@ estimates at the attained value of the form and then increases the
 level to the specified real cutoff.
 -/
 
-namespace Sym5FanoSelmer.RealLevel
+namespace TavisRudd.Papers.Sym5FanoSelmer.RealLevel
 
 open Matrix
-open Sym5FanoSelmer.DirectedRounding
-open Sym5FanoSelmer.DescendingSearch
+open TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding
+open TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch
 
 variable {n : ℕ}
 
@@ -48,7 +48,7 @@ theorem spent_iff (B : ℝ) (S : ℤ) (s : Fin n → Fin n → ℤ) (δ w : Fin 
 theorem spent_suffix (S : ℤ) (s : Fin n → Fin n → ℤ) (δ w : Fin n → ℤ)
     (i : Fin n) (z y : Fin n → ℤ) (h : ∀ j, i ≤ j → z j = y j) :
     spent S s δ w i z = spent S s δ w i y := by
-  have hc := Sym5FanoSelmer.DirectedEnumeration.charge_suffix S s δ w i z y h
+  have hc := TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.charge_suffix S s δ w i z y h
   unfold spent
   rw [hc i le_rfl]
   exact congrArg (_ + ·) (Finset.sum_congr rfl fun j hj => hc j (Finset.mem_Ioi.mp hj).le)
@@ -74,7 +74,7 @@ theorem reaches_ellipsoid (A : Matrix (Fin n) (Fin n) ℚ) (hA : A.PosDef)
   let q := ∑ i, d i * shifted u y i ^ 2
   have hb : ∀ i, |y i| ≤ width A R i := by
     intro i
-    have hsq := Sym5FanoSelmer.EllipsoidBox.coordinate_sq A hA q
+    have hsq := TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox.coordinate_sq A hA q
       (fun j => (y j : ℚ)) (hgram y).le i
     have hd : (0 : ℝ) < (A⁻¹ i i : ℝ) := by exact_mod_cast (hA.inv.diag_pos (i := i))
     have ht : (y i : ℝ)^2 ≤ (q : ℝ) * (A⁻¹ i i : ℝ) := by exact_mod_cast hsq
@@ -96,4 +96,4 @@ theorem reaches_ellipsoid (A : Matrix (Fin n) (Fin n) ℚ) (hA : A.PosDef)
   rw [spent_suffix S s δ w i z y hz, spent_iff]
   exact ht i
 
-end Sym5FanoSelmer.RealLevel
+end TavisRudd.Papers.Sym5FanoSelmer.RealLevel

@@ -1,46 +1,50 @@
 {
   "schema": "sym5-fano-selmer-lean-claims-v1",
-  "reviewer_module": "Sym5FanoSelmer.PaperInterface",
+  "reviewer_module": "TavisRudd.Papers.Sym5FanoSelmer.PaperInterface",
   "reviewer_modules": [
-    "Sym5FanoSelmer.ResidualPair",
-    "Sym5FanoSelmer.DetectorRows",
-    "Sym5FanoSelmer.IntegralPair",
-    "Sym5FanoSelmer.UnitKernel",
-    "Sym5FanoSelmer.UnitIndex",
-    "Sym5FanoSelmer.RationalSeparation",
-    "Sym5FanoSelmer.SevenAdic",
-    "Sym5FanoSelmer.SelmerBasis",
-    "Sym5FanoSelmer.ReciprocalModels",
-    "Sym5FanoSelmer.EllipsoidBox",
-    "Sym5FanoSelmer.DirectedRounding",
-    "Sym5FanoSelmer.DescendingSearch",
-    "Sym5FanoSelmer.DirectedEnumeration",
-    "Sym5FanoSelmer.RealLevel"
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.ResidualPair",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.IntegralPair",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenAdic",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.RationalSeparation",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.EllipsoidBox",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DirectedRounding",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DescendingSearch",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DirectedEnumeration",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.RealLevel",
+    "TavisRudd.Papers.Sym5FanoSelmer.Enumeration.SignedSearch",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.DetectorRows",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.UnitKernel",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.UnitIndex",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.ReciprocalModels",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerBasis",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingEstimate",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingSearch"
   ],
-  "axiom_audit_module": "Sym5FanoSelmer.Verification.AxiomAudit",
-  "terminal_namespace": "Sym5FanoSelmer",
+  "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
+  "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
   "claims": [
     {
       "manuscript_label": "thm:selmer-basis",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.IntegralPair.spans_of_independent_image",
-        "Sym5FanoSelmer.IntegralPair.basis_of_residual_pair",
-        "Sym5FanoSelmer.SevenAdic.Reduction",
-        "Sym5FanoSelmer.SevenAdic.residueScalars",
-        "Sym5FanoSelmer.SevenAdic.finrank_reduction",
-        "Sym5FanoSelmer.SevenAdic.basis_of_reduction",
-        "Sym5FanoSelmer.SelmerBasis.reduced",
-        "Sym5FanoSelmer.SelmerBasis.rational_dimension",
-        "Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data",
-        "Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs"
+        "TavisRudd.Papers.Sym5FanoSelmer.IntegralPair.spans_of_independent_image",
+        "TavisRudd.Papers.Sym5FanoSelmer.IntegralPair.basis_of_residual_pair",
+        "TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.Reduction",
+        "TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.residueScalars",
+        "TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.finrank_reduction",
+        "TavisRudd.Papers.Sym5FanoSelmer.SevenAdic.basis_of_reduction",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.reduced",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.rational_dimension",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_unit_logs"
       ],
       "objects": "Two elements of a finite free seven-adic module S and their images in its residue tensor. The intended module is the integral Selmer lattice for 176c2.",
       "hypotheses": "Two evaluations give the rows at 23 and 97. The residue tensor embeds in the kernel of the forms extending the unit rows. The dimension defect is bounded by the seven-adic valuation of the numerator. Supply the ratio identity, denominator bound and two enclosures. The first criterion assumes the positive denominator divides an index prime to seven. The second derives positivity and coprimality for the quotient by a subgroup with lifts of both projected tables and their translates, under the reduction and evaluation hypotheses of lem:index-prime.",
       "conclusion": "The specified ordered elements form a basis of S over ℤ₇. Its scalar extension to ℚ₇ has dimension two.",
       "cautions": "Lean does not construct the Selmer lattice or the Abel–Jacobi classes, show membership or freeness, identify the scalar extension with rational Selmer cohomology, or verify the arithmetic inputs.",
       "statement_digest": "c21a2122cc99aa17c0676415ee8f11612c46e745807475183331d4d0e7202ffe",
-      "terminal_digest": "45b8126607ef3812eb0cec7847258278aa5d563502862945238f80b9c02afeb0"
+      "terminal_digest": "2261949eb31cf56ab7cdd48cdbd020a97c73173112de9b84fb247be51c427da6",
+      "proof_route": "The paper constructs the Selmer classes. The Lean criterion starts with two elements of a finite free lattice. It applies the projected log calculation directly to the larger denominator subgroup, avoiding the separate divisibility argument."
     },
     {
       "manuscript_label": "thm:analytic-order",
@@ -66,25 +70,26 @@
       "manuscript_label": "lem:models",
       "coverage": "complete",
       "declarations": [
-        "Sym5FanoSelmer.ReciprocalModels.root",
-        "Sym5FanoSelmer.ReciprocalModels.quotient",
-        "Sym5FanoSelmer.ReciprocalModels.multiplier",
-        "Sym5FanoSelmer.ReciprocalModels.reciprocal_coefficients",
-        "Sym5FanoSelmer.ReciprocalModels.target",
-        "Sym5FanoSelmer.ReciprocalModels.scale",
-        "Sym5FanoSelmer.ReciprocalModels.reciprocal_specialization",
-        "Sym5FanoSelmer.ReciprocalModels.targetChange",
-        "Sym5FanoSelmer.ReciprocalModels.reciprocalChange",
-        "Sym5FanoSelmer.ReciprocalModels.quotient_to_target",
-        "Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient",
-        "Sym5FanoSelmer.ReciprocalModels.elliptic_models"
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.root",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.quotient",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.multiplier",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.reciprocal_coefficients",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.target",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.scale",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.reciprocal_specialization",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.targetChange",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.reciprocalChange",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.quotient_to_target",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.reciprocal_to_quotient",
+        "TavisRudd.Papers.Sym5FanoSelmer.ReciprocalModels.elliptic_models"
       ],
       "objects": "The models E_z and R_{729/z}, the fixed curve E and the maps κ₀ and κ_w.",
       "hypotheses": "For the equation identity take any field with z ≠ 0, 5. For the two isomorphisms take z = −11 and w = −729/11 over ℚ.",
       "conclusion": "κ₀ identifies E_{−11} with E. The reciprocal equation scales the linear and constant coefficients by δ² and δ³, where δ = 9(5z−729)/(z²(z−5)). At −11, δ = (−21/11)² and κ_w identifies R_w with E_z.",
       "cautions": "The isomorphisms are invertible Weierstrass substitutions. Solving for the new coordinates gives the stated maps, with c = −21/11 fixing the ordinate sign. The lemma gives no general square root. The degree-three isogeny and any functorial action on cohomology are outside this claim.",
       "statement_digest": "2f7ae468fad4fe7424b3f970fdbfe4f51b32bebd90bedad1edb88cadfad03ebe",
-      "terminal_digest": "d96c7895a01873574f8d85d111999a149bf627a4dcd7afdf042465a522b5ee97"
+      "terminal_digest": "2b315ea1a94ac8e4335ea2dcb436ac5d02a7e1bb6614aba882abe2342c0c7314",
+      "proof_route": "Lean verifies the two changes in the group of Weierstrass transformations and proves the twist identity symbolically. The paper gives an external rational-function check."
     },
     {
       "manuscript_label": "def:edge-maps",
@@ -220,67 +225,70 @@
       "manuscript_label": "lem:detector",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.DetectorRows.Five",
-        "Sym5FanoSelmer.DetectorRows.Markings",
-        "Sym5FanoSelmer.DetectorRows.h2",
-        "Sym5FanoSelmer.DetectorRows.h6",
-        "Sym5FanoSelmer.DetectorRows.relation",
-        "Sym5FanoSelmer.DetectorRows.dot",
-        "Sym5FanoSelmer.DetectorRows.detector_invariant",
-        "Sym5FanoSelmer.DetectorRows.satisfiesRelation",
-        "Sym5FanoSelmer.DetectorRows.relation_checks"
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.Five",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.Markings",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.h2",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.h6",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.relation",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.dot",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.detector_invariant",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.satisfiesRelation",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.relation_checks"
       ],
       "objects": "The linear forms on ℒ and five raw logarithms for the four specified nonidentity conjugacy classes of A₅.",
       "hypotheses": "Use the fixed-line setting and the class representatives in the stated order, with p congruent to two or six modulo seven.",
       "conclusion": "The target is in the span of dimension two or three respectively. The centralizer shapes reduce the logarithm to eight times the pairing with (5,5,2,0,1) or (0,2,2,5,3). For residue two the relation (1,3,3,3,0) annihilates the raw vector and accounts for the row ambiguity.",
       "cautions": "Lean checks the eight residue-two inputs and invariance under changes along the relation vector, using the detector coefficients as data. This does not establish the span, centralizer shapes or the relation for arbitrary members.",
       "statement_digest": "c8d6913acf212b08369f4713bb72d92ab318b083da58b3dc645665aecd2ce0b2",
-      "terminal_digest": "a266bc79b70363b8b97f4e2f840b635ab9f072b14fd1b39e969e834db4ca46cb"
+      "terminal_digest": "0b2ad3dbff317dbf2de97a01e89f9f0490a050839f3b26c29098bf2e08f4b44c",
+      "proof_route": "Lean takes the coefficients as data and checks descent along the specified relation. The geometric construction of the detector precedes that calculation."
     },
     {
       "manuscript_label": "prop:independence",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.DetectorRows.z23",
-        "Sym5FanoSelmer.DetectorRows.w23",
-        "Sym5FanoSelmer.DetectorRows.z97",
-        "Sym5FanoSelmer.DetectorRows.w97",
-        "Sym5FanoSelmer.DetectorRows.z653",
-        "Sym5FanoSelmer.DetectorRows.w653",
-        "Sym5FanoSelmer.DetectorRows.marked",
-        "Sym5FanoSelmer.DetectorRows.marked_values",
-        "Sym5FanoSelmer.DetectorRows.rootLog",
-        "Sym5FanoSelmer.DetectorRows.half_sums",
-        "Sym5FanoSelmer.DetectorRows.transport",
-        "Sym5FanoSelmer.DetectorRows.row23",
-        "Sym5FanoSelmer.DetectorRows.row97",
-        "Sym5FanoSelmer.DetectorRows.row653",
-        "Sym5FanoSelmer.DetectorRows.row23_eq",
-        "Sym5FanoSelmer.DetectorRows.row97_eq",
-        "Sym5FanoSelmer.DetectorRows.row653_eq",
-        "Sym5FanoSelmer.ResidualPair.three_minors"
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.z23",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.w23",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.z97",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.w97",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.z653",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.w653",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.marked",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.marked_values",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.rootLog",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.half_sums",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.transport",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row23",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row97",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row653",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row23_eq",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row97_eq",
+        "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.row653_eq",
+        "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.three_minors"
       ],
       "objects": "The values of Λ_p on the two specified classes in source order A,B at 23, 97 and 653.",
       "hypotheses": "Use the first affine generators of order seven in lexicographic order, respectively (0,6), (10,15), (42,103).",
       "conclusion": "The pairs are (O,(0,6)), ((60,2),O), ((262,644),(262,9)). Their logarithms are (0,1), (3,0), (5,2) and their pairwise minors in that order are 4,2,6 modulo seven.",
       "cautions": "The two markings are averaged on each root curve. Lean computes the six transported logarithms from the twelve raw vectors and the supplied multipliers (9μ for z and μ for w). It checks the three minors separately on the resulting numerical pairs. It does not verify the enumerations, reductions, discrete logarithms or isogeny multipliers.",
       "statement_digest": "75f6f8e79257bfa98f2a987ebed1acf036d8ef80ca2e2cc8d9f4df62c37624e3",
-      "terminal_digest": "018a2bb1c385e6bf33dca5b5896b41c25bda348a0c39e327a32528ca2febd88d"
+      "terminal_digest": "730ed05dd7b75c2beb333f2411e0af53dcd1c54bfe416ce8a8525defe674e9cc",
+      "proof_route": "Lean starts at the twelve tabulated vectors, then applies the two linear forms, averages and transport factors. It does not enumerate lines or compute discrete logarithms."
     },
     {
       "manuscript_label": "cor:independence",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.ResidualPair.independent_of_minor",
-        "Sym5FanoSelmer.ResidualPair.independent_of_two_rows",
-        "Sym5FanoSelmer.SelmerBasis.independent_of_transport"
+        "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.independent_of_minor",
+        "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.independent_of_two_rows",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.independent_of_transport"
       ],
       "objects": "The reductions of cl(A) and cl(B) in H¹(ℚ,T) ⊗ F₇.",
       "hypotheses": "Use two graph evaluations with an invertible minor on the classes.",
       "conclusion": "The two reduced classes are linearly independent.",
       "cautions": "This proves a lower bound. A basis in the integral Selmer lattice also needs membership and the upper bound. Lean works in an arbitrary vector space over the field of seven elements with given evaluation maps and values. It does not construct the cohomology classes or these maps.",
       "statement_digest": "2bc568ff5de500171da97468d3366c10ffa5d95eaa8f94c1da6e74ee3376f612",
-      "terminal_digest": "1c394d0f76351ec58a9cc7e6ef0a77d8814707df4c39156a17331158e229e7ba"
+      "terminal_digest": "c5bbd0e8cfdfd8284becd636bd3ceb4c3acba2365e7b7f9e52b902e1fca84fcb",
+      "proof_route": "The first two rows suffice. The third prime supplies a separate check of the lower bound."
     },
     {
       "manuscript_label": "prop:local-conditions",
@@ -366,53 +374,56 @@
       "manuscript_label": "prop:unit-kernel",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.UnitKernel.Coordinates",
-        "Sym5FanoSelmer.UnitKernel.rows",
-        "Sym5FanoSelmer.UnitKernel.rows_surjective",
-        "Sym5FanoSelmer.UnitKernel.mem_ker_rows_iff",
-        "Sym5FanoSelmer.UnitKernel.finrank_ker_rows",
-        "Sym5FanoSelmer.UnitIndex.directLogs",
-        "Sym5FanoSelmer.UnitIndex.direct_det",
-        "Sym5FanoSelmer.UnitIndex.span_of_logs"
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.Coordinates",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.rows",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.rows_surjective",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.mem_ker_rows_iff",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.finrank_ker_rows",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.directLogs",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.direct_det",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.span_of_logs"
       ],
       "objects": "The four relative units u₁,…,u₄, loc₇ and the moment at 65731 in the specified torsion basis.",
       "hypotheses": "Use θ(σ) = 5 and the given marked places and local coordinates. The representatives used to evaluate the forms are the negatives of the projected classes.",
       "conclusion": "The units have norm one to both intermediate fields and their projections form a basis of 𝒦ᵤ. The two nonzero rows (0,2,4,4) and (4,4,1,4) are independent with kernel basis (1,0,6,1), (0,1,3,0). The first moment coordinate vanishes.",
       "cautions": "Lean verifies the first log determinant, spanning from linear evaluations in dimension four, joint surjectivity and the exact kernel of the two local rows on four coordinates. Both rows use negative projected units. Common negation preserves the kernel. Norm conditions, dimensions, arithmetic evaluations and the first moment coordinate remain external.",
       "statement_digest": "cbd2c7a55d9a917dc4a5bca0c8775d3cd3dbe3b46ad2032350256d263441c078",
-      "terminal_digest": "504c590e696c87bbc519f99d40c3d88b5d38b38629f49e695c3f55f2cff429fb"
+      "terminal_digest": "f1b285ca62d3acbd8555039676d6dc1487ec9d1e35c0e0b4da442826bb3a7812",
+      "proof_route": "A nonzero determinant gives spanning in a supplied four-dimensional space. Direct elimination gives the kernel plane in the coordinates of the negative projections."
     },
     {
       "manuscript_label": "cor:two-plus-delta",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add",
-        "Sym5FanoSelmer.UnitKernel.finrank_le_two_add"
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.finrank_ker_eq_two_add",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitKernel.finrank_le_two_add"
       ],
       "objects": "The common kernel of loc₇ and mom₂ on 𝒦₀ and δ = dim Cl(M)[7]^(θ).",
       "hypotheses": "The two functionals are jointly surjective on 𝒦ᵤ and vanish on the reduced Selmer image.",
       "conclusion": "The common kernel has dimension 2 + δ and contains that image. Thus rank Sel(T) ≤ 2 + δ.",
       "cautions": "Lean takes a linear embedding of the four unit directions with the specified restriction and quotient dimension, and an injection into the joint kernel. Arithmetic identifications are inputs. Control of the unit kernel alone leaves δ undetermined.",
       "statement_digest": "34e548d328995e0be965054bb1382c695e3cbff0214a300e33357be37824f72d",
-      "terminal_digest": "e1c8dae481a5f54dd3013c4d6558206659ea2b9539fac0a156b85a02173bca1f"
+      "terminal_digest": "edee8f473b3e466d7b522b1f65c9e5317a71d01f4a171311300b700fadc09543",
+      "proof_route": "Rank-nullity is applied to an ambient vector space with a four-dimensional subspace and an abstract injection into the common kernel."
     },
     {
       "manuscript_label": "lem:index-prime",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.UnitIndex.inverseLogs",
-        "Sym5FanoSelmer.UnitIndex.inverse_det",
-        "Sym5FanoSelmer.UnitIndex.projections",
-        "Sym5FanoSelmer.UnitIndex.full_image",
-        "Sym5FanoSelmer.UnitIndex.finite_coprime",
-        "Sym5FanoSelmer.UnitIndex.index_of_logs"
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.inverseLogs",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.inverse_det",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.projections",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.full_image",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.finite_coprime",
+        "TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.index_of_logs"
       ],
       "objects": "The relative units 𝒞 of M and subgroup 𝒢 generated by uⱼ and σuⱼ.",
       "hypotheses": "The paper uses the relative units modulo signs, with θ(σ) = 5 and θ⁻¹(σ) = 3. Lean assumes a finitely generated abelian group, a reduction with kernel contained in seven times the group, two four-dimensional spaces, linear evaluations giving both tables and subgroup lifts of the paired classes and translates.",
       "conclusion": "The index [𝒞:𝒢] is finite and prime to seven.",
       "cautions": "The literal determinants 3 and 4, projector 2 + 4σ, full residual image and finite prime-to-seven index follow in Lean. Both tables use negative projections. The arithmetic groups, reduction, dimensions, actions, lifts and logarithm evaluations remain external.",
       "statement_digest": "4a6d473d6bdc130a6525e0f843a62ab3394d8f963d678153ff2c6492af7e9843",
-      "terminal_digest": "e65b60fe873ce4abe2d3b33f6fb4f4fd2269fdd020c0ef723fe4436294af48ab"
+      "terminal_digest": "21e693a024db91c6ad9d59b4fca630efb4d3515c9453009a6adaf646cc8f391b",
+      "proof_route": "The paper works over the seven-adic integers. Lean works on the quotient of a finitely generated abelian group and uses an annihilator congruent to one modulo seven to prove finiteness before invoking Cauchy’s theorem."
     },
     {
       "manuscript_label": "lem:integrality",
@@ -448,47 +459,67 @@
       "manuscript_label": "lem:directed-fp",
       "coverage": "complete",
       "declarations": [
-        "Sym5FanoSelmer.EllipsoidBox.radius",
-        "Sym5FanoSelmer.EllipsoidBox.coordinate_sq",
-        "Sym5FanoSelmer.EllipsoidBox.mem_box",
-        "Sym5FanoSelmer.DirectedRounding.shifted",
-        "Sym5FanoSelmer.DirectedRounding.excess",
-        "Sym5FanoSelmer.DirectedRounding.charge",
-        "Sym5FanoSelmer.DirectedRounding.excess_le",
-        "Sym5FanoSelmer.DirectedRounding.charge_le",
-        "Sym5FanoSelmer.DirectedRounding.suffix_bound",
-        "Sym5FanoSelmer.DescendingSearch.extend",
-        "Sym5FanoSelmer.DescendingSearch.candidates",
-        "Sym5FanoSelmer.DescendingSearch.suffix_reached",
-        "Sym5FanoSelmer.DescendingSearch.reached",
-        "Sym5FanoSelmer.DirectedEnumeration.passes",
-        "Sym5FanoSelmer.DirectedEnumeration.enumeration",
-        "Sym5FanoSelmer.DirectedEnumeration.charge_suffix",
-        "Sym5FanoSelmer.DirectedEnumeration.passes_suffix",
-        "Sym5FanoSelmer.DirectedEnumeration.reaches_ellipsoid",
-        "Sym5FanoSelmer.RealLevel.width",
-        "Sym5FanoSelmer.RealLevel.spent",
-        "Sym5FanoSelmer.RealLevel.search",
-        "Sym5FanoSelmer.RealLevel.spent_iff",
-        "Sym5FanoSelmer.RealLevel.spent_suffix",
-        "Sym5FanoSelmer.RealLevel.reaches_ellipsoid"
+        "TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox.radius",
+        "TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox.coordinate_sq",
+        "TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox.mem_box",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.shifted",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.excess",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.charge",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.excess_le",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.charge_le",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding.suffix_bound",
+        "TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.extend",
+        "TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.candidates",
+        "TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.suffix_reached",
+        "TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.reached",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.passes",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.enumeration",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.charge_suffix",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.passes_suffix",
+        "TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration.reaches_ellipsoid",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.width",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.spent",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.search",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.spent_iff",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.spent_suffix",
+        "TavisRudd.Papers.Sym5FanoSelmer.RealLevel.reaches_ellipsoid"
       ],
       "objects": "A rational positive definite quadratic form in triangular coordinates and the descending integer enumeration.",
       "hypotheses": "Use R > 0, inverse-Gram coordinate bounds Lᵢ, integer scales S,V ≥ 1, rounded slopes with error at most 1/2, δᵢ ≥ (∑_{j>i} Lⱼ)/2 and positive integer weights d′ᵢ ≤ Vdᵢ.",
       "conclusion": "Every integer vector with Q(y) ≤ R lies in the box and satisfies every partial cost inequality ∑_{j≥i} κⱼ(y) ≤ RVS². Thus the pruned recursion reaches every such vector.",
       "cautions": "The proof checks the inverse-Gram box, one-sided rounding and the executable descending recursion. At a real cutoff, supplying the integer part of the total budget preserves all ties. The proof assumes the Gram expansion on integer inputs. Survivors may lie outside the ellipsoid. Application to a particular finite-precision program requires separate verification.",
       "statement_digest": "cc090e83cf9010238616a2d67a2304056b96efae6674e98ba0d4d9a05b07cc4c",
-      "terminal_digest": "bf0a37bc48bfe0ac9c1d3b3648b24f0c54043c58ec9936b474431013100d5c50"
+      "terminal_digest": "48b58c3a9847775c5a5f2518afef09842fa0c2bf36795281020b66bef7572cc1",
+      "proof_route": "Lean completes the square using an inverse Gram column and tracks a reachable suffix by induction. At a real cutoff it first estimates the attained rational value, then floors the total budget exactly."
     },
     {
       "manuscript_label": "lem:packing",
-      "coverage": "absent",
-      "declarations": [],
+      "coverage": "fragment",
+      "declarations": [
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.allowed",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.either_sign",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.spent_neg",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.representatives",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.reflected",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.representative_mem",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.reflected_mem",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.reflected_of_bounds",
+        "TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.norm_test_neg",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.value",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.error_le",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.absolute_error",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.corrected",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.corrected_le",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.index_bound",
+        "TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound"
+      ],
       "objects": "The index of the eight-generator subgroup 𝒢′ in the relative units 𝒞.",
       "hypotheses": "Use the degree-48 integral model, directed enumeration at trace threshold 707 and the relative logarithmic covolume.",
       "conclusion": "The index [𝒞:𝒢′] is at most 22,776,299.",
-      "cautions": "Two modular norm tests are necessary filters. The certificate reconstructs the survivors ±1, and the volume argument uses the eight-dimensional logarithmic body.",
-      "statement_digest": "634a6afffffa61408d97703efc7dcfee845495e1f4811e8def48373b076b710c"
+      "cautions": "Lean checks the error allowance 25, transfers the level across a supplied integral equivalence, verifies sign pruning and invariance of norm-test products, and bounds the integer index from the packing inequality, volume lower bound and squared determinant upper endpoint. The actual matrices, rounded inputs, positive definiteness, executable implementation, overflow bounds, visit count, reconstruction of ±1, volume and geometric packing inequality remain external.",
+      "statement_digest": "634a6afffffa61408d97703efc7dcfee845495e1f4811e8def48373b076b710c",
+      "proof_route": "A direct two-variable inequality replaces the Gershgorin estimate. The integer search is specified by sets of partial vectors. A separate calculation uses an upper bound for the squared determinant rounded up to the next integer.",
+      "terminal_digest": "aa0fcd460fa13ecab33f38e47670afe57af9d8d9cbb7829d57ff400255156af6"
     },
     {
       "manuscript_label": "lem:trapezoid",
@@ -524,45 +555,48 @@
       "manuscript_label": "cor:delta-zero",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.RationalSeparation.eq_of_gap",
-        "Sym5FanoSelmer.RationalSeparation.endpoint_bounds",
-        "Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure",
-        "Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds",
-        "Sym5FanoSelmer.SelmerBasis.defect_eq_zero"
+        "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.eq_of_gap",
+        "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.endpoint_bounds",
+        "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.index_eq_of_enclosure",
+        "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.index_eq_of_real_bounds",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.defect_eq_zero"
       ],
       "objects": "The integer N, the index [𝒞:𝒢′] and the faithful class-group components.",
       "hypotheses": "Use the identity ℋ/H₀ = N/[𝒞:𝒢′], the certified enclosures and the denominator bound 22,776,299.",
       "conclusion": "N equals [𝒞:𝒢′], is prime to seven and both θ and θ⁻¹ components of Cl(M)[7] vanish.",
       "cautions": "Lean derives equality of the two integers from the real enclosures and forces any defect bounded by the numerator valuation to vanish. The identity of the ratio, divisibility, prime-to-seven input for [𝒞:𝒢], enclosures and comparison with class-group lengths are assumed.",
       "statement_digest": "2fe92d019736ef3308c62889886811735fc4db68ec46d5eb5275c95351cc0e7f",
-      "terminal_digest": "e592481450436e13c2d21a4666dd9b82726ecfba01990cfaa983e41dfc81b508"
+      "terminal_digest": "35c39c4ffaa4cf1ab13d73bbf0ef4374fb43d76463bec3fbe4ae286918c1a6da",
+      "proof_route": "The proof compares two integers by a strict gap and uses a one-sided bound on the dimension defect. It does not compute either ideal class group."
     },
     {
       "manuscript_label": "thm:upper-bound",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.SelmerBasis.residual_bound",
-        "Sym5FanoSelmer.SelmerBasis.unit_plane"
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.residual_bound",
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.unit_plane"
       ],
       "objects": "The integral Selmer lattice of T, its residual image in 𝒦 and the rational finite cohomology of V.",
       "hypotheses": "Use the Kummer injection, the two necessary equations and vanishing of the θ-part of Cl(M)[7].",
       "conclusion": "The reduced Selmer image lies in the two-dimensional unit kernel of loc₇ and mom₂. The rational Selmer dimension equals the integral rank and is at most two.",
       "cautions": "Lean derives the dimension bound for an abstract injection into the kernel of the specified forms when the quotient dimension vanishes. Identifying the injection, arithmetic kernel and rational Selmer group requires the Kummer and lattice comparisons.",
       "statement_digest": "e3de6da6086107927ae08218b41595e0c68b53c688c54f86e89e131ff6778593",
-      "terminal_digest": "24bb43764de60b89b89be15d0eb6edbd94a93d6c42b0fad0d974fba3d6facaf5"
+      "terminal_digest": "7d488876a8bac8cbdc05e7a5afa3172e482609fcbba7c093acc9ca17fe2ab909",
+      "proof_route": "The linear injection and zero quotient dimension are supplied to a rank-nullity argument. The arithmetic construction of the injection remains separate."
     },
     {
       "manuscript_label": "cor:cycles-units",
       "coverage": "fragment",
       "declarations": [
-        "Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane"
+        "TavisRudd.Papers.Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane"
       ],
       "objects": "The image of the ordered pair in a joint kernel and the plane in four negative projected unit coordinates.",
       "hypotheses": "A linear injection carries the reduced pair into the kernel. The two detector evaluations are supplied, the forms restrict to the given rows and the four unit coordinates embed with codimension zero.",
       "conclusion": "The image spans the plane generated by the coordinate vectors (1,0,6,1) and (0,1,3,0) after applying the coordinate map.",
       "cautions": "The sign change on both generators preserves their span. No particular image is identified with either generator. The arithmetic injection and its interpretation are inputs.",
       "statement_digest": "1ef63ce3a4105d0bdfa9a7146b98fcaaa158c6c24baf859c6ce85f9aea8bf3eb",
-      "terminal_digest": "09a0f6334a14a1f5eeb805fd683b467eebf0bf46cb83f0e63c8b6cbd16f882c4"
+      "terminal_digest": "3fe66ad1699ffa130fbd5f0d757a75bcf70acc84dbbeb9b1d740c7c2f7904b4f",
+      "proof_route": "The image of the reduced basis fills the two-dimensional plane by equality of dimensions. This gives equality of spans without fixing the two individual images."
     },
     {
       "manuscript_label": "prop:griffiths",
@@ -747,39 +781,39 @@
   ],
   "machinery": [
     {
-      "declaration": "Sym5FanoSelmer.ResidualPair.rescale_minor_iff",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.rescale_minor_iff",
       "reason": "Changes of the two logarithm generators preserve the rank test in the remark on the two zeros.",
-      "terminal_digest": "eef600d41ddcf9c1541e5b336851d8e46985fe508362985f43fbaa1b374237f2"
+      "terminal_digest": "56329ee3b337eee6193db4dbf6b05f045dbe2e75c2fd0edaed83b7f88c57589b"
     },
     {
-      "declaration": "Sym5FanoSelmer.ResidualPair.change_columns_iff",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.change_columns_iff",
       "reason": "This is a general change-of-basis test for the detector calculation.",
-      "terminal_digest": "84a1666d486d03a26931c834bf293b114c08324291a9d29635f675437afb606a"
+      "terminal_digest": "35219d3dee62a329293ff618c137da113f04879863ccaeee3c381d28e1e7a76f"
     },
     {
-      "declaration": "Sym5FanoSelmer.ResidualPair.proportional_minor",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.proportional_minor",
       "reason": "Proportional rows provide a negative control for the minor test.",
-      "terminal_digest": "f4adb920cd24d34c92cec12ee19433fb7eb874f2b772ae09408ae308833afaf9"
+      "terminal_digest": "014c92dd833e643be78b97de3626275d3350cc46a40117e4de40634d42a4c88a"
     },
     {
-      "declaration": "Sym5FanoSelmer.ResidualPair.simultaneous_vanishing",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.simultaneous_vanishing",
       "reason": "This checks all replacements in the remark on the two zeros, outside the theorem inventory.",
-      "terminal_digest": "4747aef01638096d7950743d955714cdfa6ee7700505ce615fbbdc0dfeb423b3"
+      "terminal_digest": "73c908d8dc0a9fa06a9f2d55a0fa7e65686c452b46e9a65243776ec8341aacc9"
     },
     {
-      "declaration": "Sym5FanoSelmer.ResidualPair.family_minors",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.ResidualPair.family_minors",
       "reason": "These are separate examples on two other fibres, outside the 176c2 calculation.",
-      "terminal_digest": "da92009772866aec619b73281ca761a3d66b06f74f8a74bc48117f033e411d72"
+      "terminal_digest": "2b999f2013371a134e40bc95019f271933347d3ec0fefbb86909c741f4a08975"
     },
     {
-      "declaration": "Sym5FanoSelmer.DetectorRows.changed_transport",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.DetectorRows.changed_transport",
       "reason": "An altered transport multiplier gives a control for the distinction between exact evaluation and rank.",
-      "terminal_digest": "fdf6c5a534b36958bded9761f80da0de94366b4ca6e598b0beb4316b0805c934"
+      "terminal_digest": "07d2c708e3ec9550a0793cd8b8040009c0047792d740c9b9f0ee4d87fd759f10"
     },
     {
-      "declaration": "Sym5FanoSelmer.RationalSeparation.boundary_example",
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.boundary_example",
       "reason": "This example tests strictness at the separation threshold.",
-      "terminal_digest": "30a9f11de99b4b1d5625db5896130e69dc8ae4ffc22ef199e04ad9f69c52db36"
+      "terminal_digest": "cd9b206f3a86b12f309e2cff2060a7ff63982c10829d5c20c0ddfa601b4a880d"
     }
   ]
 }

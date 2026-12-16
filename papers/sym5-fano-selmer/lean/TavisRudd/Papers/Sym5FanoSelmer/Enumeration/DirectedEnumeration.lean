@@ -1,6 +1,6 @@
-import Sym5FanoSelmer.EllipsoidBox
-import Sym5FanoSelmer.DescendingSearch
-import Sym5FanoSelmer.DirectedRounding
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.EllipsoidBox
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DescendingSearch
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DirectedRounding
 
 /-!
 # Completeness of directed Fincke–Pohst enumeration
@@ -17,12 +17,12 @@ and whether another implementation avoids machine overflow, are separate
 verification questions. A surviving vector can lie outside the ellipsoid.
 -/
 
-namespace Sym5FanoSelmer.DirectedEnumeration
+namespace TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration
 
 open Matrix
-open Sym5FanoSelmer.DirectedRounding
-open Sym5FanoSelmer.EllipsoidBox
-open Sym5FanoSelmer.DescendingSearch
+open TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding
+open TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox
+open TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch
 
 variable {n : ℕ}
 
@@ -90,4 +90,4 @@ theorem reaches_ellipsoid (A : Matrix (Fin n) (Fin n) ℚ) (hA : A.PosDef)
   rw [passes_suffix S V R s δ w i z y hz]
   exact decide_eq_true (ht i)
 
-end Sym5FanoSelmer.DirectedEnumeration
+end TavisRudd.Papers.Sym5FanoSelmer.DirectedEnumeration

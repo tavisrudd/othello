@@ -13,8 +13,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = ROOT / "Sym5FanoSelmer"
+NAMESPACE = "TavisRudd.Papers.Sym5FanoSelmer"
+SOURCE_ROOT = ROOT / NAMESPACE.replace(".", "/")
 CLAIMS = ROOT / "verification" / "claims.json"
+EXPECTED_TYPES = ROOT / "verification" / "elaborated_types.json"
 EXPECTED_AXIOMS = ROOT / "verification" / "expected_axioms.txt"
 MANUSCRIPT_ROOT = ROOT.parent
 SECTION_DIRS = (MANUSCRIPT_ROOT / "sections",)
@@ -165,7 +167,7 @@ PUBLIC_DECLARATION = re.compile(
 )
 
 
-def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
+def source_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
     """Read the declarations exported by the single-namespace modules.
 
     Include ambient variables and local notation. A theorem ends at its
@@ -175,8 +177,8 @@ def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
     signatures: dict[str, str] = {}
     for source in interface_sources:
         text = source.read_text(encoding="utf-8")
-        prefix = source.relative_to(SOURCE_ROOT).with_suffix("").as_posix().replace("/", ".")
-        if re.findall(r"(?m)^namespace\s+(\S+)", text) != [f"Sym5FanoSelmer.{prefix}"]:
+        prefix = source.stem
+        if re.findall(r"(?m)^namespace\s+(\S+)", text) != [f"TavisRudd.Papers.Sym5FanoSelmer.{prefix}"]:
             fail(f"unexpected namespace in {source.name}")
         text = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
         text = re.sub(r"(?m)--.*$", "", text)
@@ -214,6 +216,16 @@ def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
                 head = chunk
             signatures[key] = " ".join(" ".join([*context, head]).split())
     return signatures
+
+
+def terminal_signatures(interface_sources: tuple[Path, ...]) -> dict[str, str]:
+    """Bind each source header and definition to its elaborated reviewer type."""
+    headers = source_signatures(interface_sources)
+    types = expected_types()
+    if set(types) != {NAMESPACE + "." + name for name in headers}:
+        fail("elaborated type inventory differs from the source declarations")
+    return {name: header + "\n" + types[NAMESPACE + "." + name]
+            for name, header in headers.items()}
 
 
 def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
@@ -432,6 +444,42 @@ def expected_axioms() -> dict[str, tuple[str, ...]]:
     return result
 
 
+def observed_types(path: Path, namespace: str) -> dict[str, str]:
+    """Read wrapped #check output from either the build log or Lean stdout."""
+    text = re.sub(r"(?m)^info: [^\n]*?AxiomAudit\.lean:\d+:\d+: ", "",
+                  path.read_text(encoding="utf-8"))
+    lines: dict[str, list[str]] = {}
+    active = None
+    prefix = re.compile(r"^@?(" + re.escape(namespace) + r"\.[\w.]+)\s*:\s*(.*)$")
+    for line in text.splitlines():
+        match = prefix.match(line)
+        if match:
+            active, first = match.groups()
+            if active in lines:
+                fail(f"repeated elaborated type for {active}")
+            lines[active] = [first]
+        elif active and line.startswith(" "):
+            lines[active].append(line)
+        else:
+            active = None
+    return {name: " ".join(" ".join(parts).split()) for name, parts in lines.items()}
+
+
+def expected_types() -> dict[str, str]:
+    def unique(pairs):
+        values = dict(pairs)
+        if len(values) != len(pairs):
+            fail("duplicate entry in elaborated type inventory")
+        return values
+
+    types = json.loads(EXPECTED_TYPES.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    if not isinstance(types, dict) or not all(
+        isinstance(value, str) and value.strip() for value in types.values()
+    ):
+        fail("invalid elaborated type inventory")
+    return types
+
+
 def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
     text = path.read_text(encoding="utf-8")
     result: dict[str, tuple[str, ...]] = {}
@@ -449,12 +497,12 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
     return result
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--source-only", action="store_true")
     mode.add_argument("--axiom-log", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     manifest = json.loads(CLAIMS.read_text(encoding="utf-8"))
     if manifest.get("schema") != "sym5-fano-selmer-lean-claims-v1":
@@ -464,7 +512,7 @@ def main() -> None:
     sources = sorted(SOURCE_ROOT.rglob("*.lean"))
     if not sources:
         fail("no Lean sources found")
-    namespace = "Sym5FanoSelmer"
+    namespace = NAMESPACE
     for source in sources:
         text = source.read_text(encoding="utf-8")
         for label, pattern in FORBIDDEN.items():
@@ -474,9 +522,9 @@ def main() -> None:
 
     signatures = terminal_signatures(interface_sources)
     terminals = {f"{namespace}.{name}" for name in signatures}
-    if manifest.get("axiom_audit_module") != "Sym5FanoSelmer.Verification.AxiomAudit":
+    if manifest.get("axiom_audit_module") != "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit":
         fail("unexpected axiom audit module")
-    if manifest.get("reviewer_module") != "Sym5FanoSelmer.PaperInterface":
+    if manifest.get("reviewer_module") != "TavisRudd.Papers.Sym5FanoSelmer.PaperInterface":
         fail("unexpected interface module")
     if manifest.get("terminal_namespace") != namespace:
         fail("unexpected terminal namespace")
@@ -489,11 +537,14 @@ def main() -> None:
     audit_text = AXIOM_AUDIT.read_text(encoding="utf-8")
     if len(audited) != len(re.findall(r"(?m)^#print axioms\s+", audit_text)):
         fail("repeated axiom query")
-    if audit_text.splitlines()[0] != "import Sym5FanoSelmer.PaperInterface":
+    if audit_text.splitlines()[0] != "import TavisRudd.Papers.Sym5FanoSelmer.PaperInterface":
         fail("axiom audit does not import the reviewer interface")
     queries = re.sub(r"/-!.*?-/", "", audit_text, flags=re.DOTALL).splitlines()[1:]
-    if any(line.strip() and not re.fullmatch(r"#print axioms [\w.]+", line) for line in queries):
+    if any(line.strip() and not re.fullmatch(r"(?:#print axioms |#check @)[\w.]+", line) for line in queries):
         fail("unexpected command or terminal mismatch in axiom audit")
+    typed = re.findall(r"(?m)^#check @([\w.]+)$", audit_text)
+    if set(typed) != terminals or len(typed) != len(terminals):
+        fail("type audit terminal mismatch")
     if audited != terminals:
         fail(
             "axiom audit terminal mismatch: "
@@ -571,6 +622,8 @@ def main() -> None:
             fail(f"absent claim {label} registers declarations")
         if coverage != "absent" and not declarations:
             fail(f"covered claim {label} registers no declarations")
+        if declarations and not str(claim.get("proof_route") or "").strip():
+            fail(f"{label} has no proof comparison")
         for declaration in declarations:
             if declaration not in terminals:
                 fail(f"unresolved declaration {declaration}")
@@ -627,6 +680,12 @@ def main() -> None:
                 "axiom output mismatch: "
                 f"expected={expected} observed={observed}"
             )
+        printed = observed_types(args.axiom_log, namespace)
+        reference = expected_types()
+        if printed != reference:
+            changed = sorted(name for name in printed.keys() | reference.keys()
+                             if printed.get(name) != reference.get(name))
+            fail(f"elaborated type mismatch for {changed[:5]}")
     generator: dict[str, object] = {"__file__": str(GRAPH_GENERATOR), "__name__": "dependency_graph"}
     exec(compile(GRAPH_GENERATOR.read_text(encoding="utf-8"), str(GRAPH_GENERATOR), "exec"),
          generator)

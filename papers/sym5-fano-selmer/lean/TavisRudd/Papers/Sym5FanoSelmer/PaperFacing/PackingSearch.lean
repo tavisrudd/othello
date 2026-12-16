@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.PosDef
-import Sym5FanoSelmer.PackingEstimate
-import Sym5FanoSelmer.DirectedRounding
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingEstimate
+import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.DirectedRounding
 
 /-!
 # From the original norm bound to the signed search
@@ -13,11 +13,11 @@ the enumeration theorem. Applying that theorem also requires positive
 definiteness and the rounding bounds on the triangular data.
 -/
 
-namespace Sym5FanoSelmer.PackingSearch
+namespace TavisRudd.Papers.Sym5FanoSelmer.PackingSearch
 
 open Matrix
-open Sym5FanoSelmer.DirectedRounding
-open Sym5FanoSelmer.PackingEstimate
+open TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding
+open TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate
 
 /-- Transfer the norm bound to the exact triangular expansion in
 dimension 48. The equivalence sends reduced coordinates to original ones.
@@ -42,4 +42,4 @@ theorem reduced_bound (M : Fin 48 → Fin 48 → ℝ) (B : Fin 48 → Fin 48 →
   rw [h] at hle
   linarith only [hle]
 
-end Sym5FanoSelmer.PackingSearch
+end TavisRudd.Papers.Sym5FanoSelmer.PackingSearch

@@ -21,7 +21,7 @@ direction of division and the passage to an integer bound. It does
 not compute any embeddings, volumes, regulators or lattice indices.
 -/
 
-namespace Sym5FanoSelmer.PackingEstimate
+namespace TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate
 
 variable {n : ℕ}
 
@@ -109,4 +109,4 @@ theorem index_bound (d : ℕ) (D vol : ℝ) (hD : D ≤ 1882169407600799)
   have hnat : d < 22_776_300 := by exact_mod_cast hlt
   omega
 
-end Sym5FanoSelmer.PackingEstimate
+end TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate

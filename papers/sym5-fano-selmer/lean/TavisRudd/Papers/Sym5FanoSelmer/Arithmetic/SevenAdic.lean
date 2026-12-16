@@ -1,4 +1,4 @@
-import Sym5FanoSelmer.IntegralPair
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.IntegralPair
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.Algebra.Field.ZMod
 
@@ -12,7 +12,7 @@ rows with the one in the local basis criterion. Scalar transport applies to any
 module. The basis criterion assumes that the module is finite free.
 -/
 
-namespace Sym5FanoSelmer.SevenAdic
+namespace TavisRudd.Papers.Sym5FanoSelmer.SevenAdic
 
 open IsLocalRing TensorProduct
 
@@ -62,4 +62,4 @@ theorem basis_of_reduction (v : Fin 2 → S)
   refine IntegralPair.basis_of_residual_pair v (LinearMap.id (R := κ)) h ?_
   exact (finrank_reduction S).le.trans hd
 
-end Sym5FanoSelmer.SevenAdic
+end TavisRudd.Papers.Sym5FanoSelmer.SevenAdic

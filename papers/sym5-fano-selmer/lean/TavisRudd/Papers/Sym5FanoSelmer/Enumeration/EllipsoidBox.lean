@@ -12,7 +12,7 @@ lattice point we can round the bound down. No approximation of a square
 root enters the result.
 -/
 
-namespace Sym5FanoSelmer.EllipsoidBox
+namespace TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox
 
 open Matrix
 
@@ -59,4 +59,4 @@ theorem mem_box (A : Matrix (Fin n) (Fin n) ℚ) (hA : A.PosDef)
   have hr : (z i : ℝ)^2 ≤ ((R * A⁻¹ i i : ℚ) : ℝ) := by exact_mod_cast hsq
   exact Int.le_floor.mpr (by simpa only [Int.cast_abs] using Real.abs_le_sqrt hr)
 
-end Sym5FanoSelmer.EllipsoidBox
+end TavisRudd.Papers.Sym5FanoSelmer.EllipsoidBox

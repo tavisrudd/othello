@@ -16,7 +16,7 @@ passes the test regardless of the unassigned prefix. The search itself
 uses only integer intervals and the given test.
 -/
 
-namespace Sym5FanoSelmer.DescendingSearch
+namespace TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch
 
 variable {n : ℕ} (L : Fin n → ℤ) (ok : Fin n → (Fin n → ℤ) → Prop)
   [∀ i, DecidablePred (ok i)]
@@ -75,4 +75,4 @@ theorem reached (y : Fin n → ℤ) (hbox : ∀ i, |y i| ≤ L i)
   have hxy : x = y := funext fun j => he j (by omega)
   exact hxy ▸ hx
 
-end Sym5FanoSelmer.DescendingSearch
+end TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch

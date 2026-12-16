@@ -26,7 +26,7 @@ eigenvectors. The identification of the character spaces, the reduction
 map and the evaluation of the arithmetic logarithms remain hypotheses.
 -/
 
-namespace Sym5FanoSelmer.UnitIndex
+namespace TavisRudd.Papers.Sym5FanoSelmer.UnitIndex
 
 local notation "F" => ZMod 7
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
@@ -166,4 +166,4 @@ theorem index_of_logs (G : Submodule ℤ C) (ρ : C →+ V × W)
   change (7 : ℤ) • G.mkQ y = G.mkQ x
   rw [← map_smul, hy, map_sub, ha0, sub_zero]
 
-end Sym5FanoSelmer.UnitIndex
+end TavisRudd.Papers.Sym5FanoSelmer.UnitIndex

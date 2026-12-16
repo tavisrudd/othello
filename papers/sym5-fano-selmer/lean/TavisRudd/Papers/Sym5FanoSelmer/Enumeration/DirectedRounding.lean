@@ -22,7 +22,7 @@ uniform in the dimension. The choice of the form, box and rounding data
 for a particular lattice is separate.
 -/
 
-namespace Sym5FanoSelmer.DirectedRounding
+namespace TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding
 
 variable {n : ℕ}
 
@@ -114,4 +114,4 @@ theorem suffix_bound (S V : ℤ) (R : ℚ)
       exact mul_le_mul_of_nonneg_left hQ (mul_nonneg hV' (sq_nonneg _))
     _ = _ := by ring
 
-end Sym5FanoSelmer.DirectedRounding
+end TavisRudd.Papers.Sym5FanoSelmer.DirectedRounding

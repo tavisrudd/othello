@@ -1,7 +1,13 @@
 # Claim audit
 
-Of 60 claims, 48 are absent, 10 are fragments, 0 are conditional deductions
-and 2 are complete. Of 107 reviewer terminals, 7 are auxiliary results.
+Of 60 claims, 47 are absent, 11 are fragments, 0 are conditional deductions
+and 2 are complete. Of 123 reviewer terminals, 7 are auxiliary results.
+
+Run `python3 -B lean/verification/review_claim.py lem:models --types`
+from the paper root to read a statement comparison. The view derives
+from the same data used by the gate. The statement revision is the
+SHA-256 digest of the normalized statement, including its title.
+Proof locations are computed from the current sources.
 
 The labels in `claims.json` cover the numbered definitions, lemmas,
 propositions, theorems and corollaries. Each row restates the mathematical
@@ -46,10 +52,17 @@ python3 -B lean/verification/dependency_graph.py lean/verification/dependency-gr
 
 After reviewing a changed statement together with its Lean counterparts,
 pass that label to `lean/verification/refresh_claim_digests.py` with
-Python 3. The source digest includes each statement title and normalized
-text. For Lean it includes declaration headers, ambient variables,
-local notation and definition bodies. Changes to proofs and intervening
-prose require separate review. Textual agreement cannot establish
-semantic equivalence or detect every change in elaboration. For the independent axiom comparison, follow the
-build instructions in `lean/README.md`, then run
+Python 3. For Lean the digest covers declaration headers, ambient
+variables, local notation, definition bodies and the recorded types
+printed by Lean. Changes to proofs and intervening prose need separate
+review. Keep the proof comparison in the claim map current even if
+the signatures are unchanged.
+
+For the type and axiom comparison, follow the build instructions in
+`lean/README.md`, then run
 `make formal-audit AXIOM_LOG=AXIOM_AUDIT_STDOUT` from the paper root.
+The audit checks the exact types printed by `#check` with implicit
+arguments exposed and layout normalized. It compares each kernel
+axiom list separately. These reference types come from the reviewed
+solution. A comparison against an independently authored mathematical
+statement would require a separate target and adapter.

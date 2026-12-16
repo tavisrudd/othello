@@ -19,7 +19,7 @@ Only the linear algebra is proved here. The primality of seven and the character
 are checked by kernel reduction.
 -/
 
-namespace Sym5FanoSelmer.UnitKernel
+namespace TavisRudd.Papers.Sym5FanoSelmer.UnitKernel
 
 open Module
 
@@ -115,4 +115,4 @@ theorem finrank_le_two_add (units : Coordinates →ₗ[𝕜] V) (f : V →ₗ[�
   (LinearMap.finrank_le_finrank_of_injective hi).trans_eq
     (finrank_ker_eq_two_add units f hu hf δ hδ)
 
-end Sym5FanoSelmer.UnitKernel
+end TavisRudd.Papers.Sym5FanoSelmer.UnitKernel
