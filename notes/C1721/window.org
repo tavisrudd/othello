@@ -143,8 +143,7 @@ This proves disjointness. Choose the j distinct exchange partners
 as representatives of a smaller clique. All are singleton positions
 by disjointness. When its paired position switches, the partner
 keeps its representative and changes label. Thus its wins against
-the other partners
-belong to both labels, as required. Hence j≤r.
+the other partners belong to both labels, as required. Hence j≤r.
 
 At n=L+r+1 the missing-edge count is therefore at least r+2.
 One path of size four and all others of size three attain it.

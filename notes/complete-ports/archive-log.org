@@ -27,6 +27,7 @@
 - [2026-12-15 Tue 20:47] [[file:../C1715/index.org][C1715]] — Cross-paper reductions and parity law recorded. Check finite optimization, five-order bound and prior work before publication.
 - [2026-12-15 Tue 20:58] [[file:../C1717/index.org][C1717]] — Sharp signed thresholds 36 and 1298 with incidence-density and Betti transfers. Priority remains open.
 - [2026-12-15 Tue 21:09] [[file:../C1719/index.org][C1719]] — Both cold checks passed after a range correction. Stronger geometric bound and prior colored-order criterion recorded. Priority open.
+- [2026-12-15 Tue 21:32] [[file:../C1721/index.org][C1721]] — Linear graph excess, exact saturated intervals and tied two-color thresholds 8 and 52. Independent review and priority open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

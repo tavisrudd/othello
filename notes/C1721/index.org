@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1721
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested tt ej2 after C1719.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 21:21]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 21:32]
+  Note: Linear graph excess, exact saturated intervals and tied two-color thresholds 8 and 52. Independent review and priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,18 @@ Second-order structural tests for signed orders and tied coverings
 
 Private notes/C1721 and lifecycle paths. Test tied levels, remainder terms and structural extensions, recording counterexamples and honest limits. No manuscript changes.
 
-* TODO Second-order structural tests for signed orders and tied coverings
+* DONE Second-order structural tests for signed orders and tied coverings
 :PROPERTIES:
 :ID: org:01a27d15-c095-74f4-9c2c-41c302656be4
 :ADDED: [2026-12-15 Tue 21:21]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 21:32] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Push the structural consequences of [[file:../C1719/audit.org][the signed order review]] one level further.
+
+See [[file:audit.org][results and mystery ledger]], [[file:linear.org][graph remainder]],
+[[file:window.org][exact interval]] and [[file:covering.org][tied levels]].

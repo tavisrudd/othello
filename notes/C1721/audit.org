@@ -1,0 +1,63 @@
+#+title: C1721 • Second-order structural tests • 2026-12-15 • private
+
+* Findings and checks
+:PROPERTIES:
+:ID: org:01a27d1f-3af4-77ad-b87f-edc60c1d5845
+:ADDED: [2026-12-15 Tue 21:32]
+:END:
+
+1. [[file:linear.org][Linear error]]. For fixed d≥4 the graph excess over t_{r_d} is
+   Θ_d(n). Near the Turán minimum degree one can partition into
+   r_d parts of bounded degeneracy. Sol supplied the anchor and
+   degree arguments and checked the generalization bypassing parity.
+   Two safeguards matter. Thin separately for a fixed pair of types,
+   and use a missing edge only for two vertices of identical type.
+   The representative then beats both simultaneously.
+2. [[file:covering.org][Tied levels]]. The exact two-color maxima are 8 and 52 on four
+   and five axes. Terra supplied the tied tree idea and checked
+   the deficit count. The five-axis tree totals 11+8+6+4+18=47
+   before the five singleton upgrades. A charge group with two
+   clients forces exactly one tied axis. This is why allowing
+   even very sparse coincidences changes the covering problem.
+3. [[file:window.org][Finite interval]]. Keeping the families discarded by the parity
+   construction pays a linear dividend. The exchange argument
+   locates the first failure of the elementary clique deletion
+   bound at 17, 118 and 3945 vertices respectively. In particular
+   the first loss beyond the five-axis interval is 38 missing
+   edges at n=118. This argument has had an internal check only.
+
+These are direct deductions and constructions. No enumeration or
+new external premise is used. For prior results and source access
+see [[file:../C1719/audit.org][C1719]] and the linked C1717 and C1715 records. The earlier cold
+reports do not cover these proofs. Before any publication claim
+run fresh proof reads and targeted priority checks on linear error,
+the saturated clique interval, and general colored coverings.
+
+* Mystery ledger and ej + tt closeout
+:PROPERTIES:
+:ID: org:01a27d1f-3af4-77ad-b87f-edc58ea9a5e4
+:ADDED: [2026-12-15 Tue 21:32]
+:END:
+
+- Settled. The power saving in the graph proof hid the true scale.
+  Two tails of the same type would isolate one completion by two
+  different flips. Connectivity rules this out. The conclusion
+  persists even without knowing the signed threshold numerically.
+- Settled. The linear lower bound costs no loss of complete cross
+  edges. Restoring omitted singleton branches recovers all L
+  clique vertices, and a further r vertices at one missing edge
+  each. Testing equality forced disjoint exchanges. The endpoint
+  is controlled by the same signed invariant as the large-n limit.
+- Settled. Tie breaking fails even with only one tied axis per
+  affected vertex. The five-axis deficit comes from twenty
+  three-spoke stars competing for fifteen partners.
+- Open. Does (M−t_r)/n converge, and is its limit 1+(L−2r)/r
+  in these three dimensions? The degeneracy bound does not give
+  a sharp coefficient. It also gives no linear error for triples.
+- Open. Six axes with ties still need a construction and matching
+  bound. The general charge argument gives at most 1764 versus
+  the injective lower bound of 1298. No extrapolation to equality.
+- Recommendation. Center the graph brief on the common invariant
+  at the finite and asymptotic scales. Keep the tied result as a
+  distinct product-poset candidate pending priority checks.
+  All findings were sought under this card. No incidental entry.
