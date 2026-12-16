@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1691
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1681 timebox, remove the abstract prime-to-seven premise by reducing the arithmetic input to mod-seven projection data
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c35-aa9b-76a7-b842-55f2fedc98c4
+:ADDED: [2026-12-15 Tue 17:17]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 17:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 17:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1691 — Deduce the prime-to-seven unit index from both log matrices in sym5-fano-selmer
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c35-aa9b-76a7-b842-55f1e62723d2
+:ADDED: [2026-12-15 Tue 17:17]
+:END:
+
+Deduce the prime-to-seven unit index from both log matrices in sym5-fano-selmer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c35-aa9b-76a7-b842-55f0678236ff
+:ADDED: [2026-12-15 Tue 17:17]
+:END:
+
+Own notes/C1691 and sym5-fano-selmer/lean/Sym5FanoSelmer/UnitIndex.lean,
+related companion declarations, interface and audit. C1687 owns
+annotation alignment. No mathematical manuscript changes.
+
+* TODO Deduce the prime-to-seven unit index from both log matrices in sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27c35-aa9b-76a7-b842-55ef483336ac
+:ADDED: [2026-12-15 Tue 17:17]
+:END:
+
+- [ ] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md, the
+  expert routing entry, annotation conventions and [[file:../C1681/index.org][C1681]].
+- [ ] Check both four by four log matrices, signs and determinant
+  residues. Show how distinct eigenvalues recover both projections.
+- [ ] Deduce finite index prime to seven in a finitely generated
+  integral module. Expose the exact arithmetic inputs still needed.
+- [ ] Guarded leaf and aggregate checks, exact axiom audit and
+  source correspondence. Obtain named directed review of a frozen
+  revision, record issues, disposition and recheck. Use fresh Astra
+  or Fable and the journal brief from C1681 for a cold read.
+- [ ] Review the entire owned closure. Run ej + tt and record the
+  mystery ledger, trust boundary, replay and next gate. No export.
