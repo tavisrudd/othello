@@ -1,0 +1,82 @@
+#+title: C1737 | Why formal seven-line cancellations give no local witness
+#+date: 2026-12-16
+
+* The two maps have the same formal relations in one direction
+:PROPERTIES:
+:ID: org:01a27fd1-7b09-7488-b153-591302ce565c
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+Use the groups of [[file:incidence.org][incidence.org]] and write
+\(P=e\mathbf F_p[G/H]\), \(P'=e\mathbf F_p[G/H']\)
+with scalar projection as in [[file:relations.org][the geometric orbit test]].
+The formal incidence map \(A_0:P'\to P\) has cokernel
+\(M^*\). This is the transpose bracket map followed
+by restriction to the polynomials in the line module.
+For the identity coset the formula before projection is
+\[
+           H'\longmapsto\sum_{t} n(t)w^{-1}H
+\]
+and extend by left G-action.
+
+Fix any element z of L of valuation zero everywhere
+above 29. Evaluate a coset hH by
+\[
+                 N_{L/U}(h^{-1}z)
+\]
+and similarly on the other side. Extend linearly with
+multiplicative groups written additively modulo pth
+powers. This is well-defined on cosets hH since right
+multiplication of h by an element of H preserves the norm.
+The scalar convention is inverse right translation
+on embeddings, since evaluation on \(h c^{-1}H\)
+for central c is c applied to the value at hH.
+
+These evaluations carry \(A_0\) to the arithmetic A.
+Indeed at the identity coset the product is
+\[
+ \prod_t N_{L/U}(w n(-t)z)
+ =N_{J/U}\left(\prod_t N_{L/J}(w n(-t)z)\right)
+ =N_{J/U}(wN_{L/U'}z).
+\]
+The last equality uses the disjoint union of the sets
+\(T w n(-t)\) making up \(wH'\). For hH' replace z by
+\(h^{-1}z\). No division by the order of H occurs.
+
+On the projected depth-86 local quotient the arithmetic
+A is zero by [[file:three.org][the reverse local isomorphism]] and AB=p.
+Therefore for every fixed z the local label of the
+evaluated product factors through the same six-dimensional
+space \(M^*\). In particular a formal linear combination
+of seven line evaluations annihilating all fifth powers
+also kills the local label when implemented by these
+norms of a common z. This statement only needs containment
+of the formal kernel in the label kernel. The reverse
+containment is impossible by dimension.
+
+* Implication for constructing witnesses
+:PROPERTIES:
+:ID: org:01a27fd1-7b09-7488-b153-5912921a9622
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+Suppose z has a prime q splitting completely in L,
+where its valuations are zero modulo p except for
+one nonzero coefficient. Label the embeddings using
+that prime. Then the q-block of the divisor of each
+norm above is the corresponding geometric coset times
+that coefficient, up to a common relabelling. Indeed
+the prime of L labelled by the identity is moved by
+\(h^{-1}\) and then contracted to U with residue
+degree one. Thus passing the ideal test at q already
+forces the formal relation and hence zero local label.
+
+More generally, for a given z only six coordinates
+of formal coefficients can matter. One needs arithmetic
+relations among its actual valuations that permit
+a nonzero class in that six-space, or coincidences
+between different inputs. This excludes an automatic
+construction by linear recombination of norm translates
+alone. It says nothing about taking a global root
+before reduction, or about a choice of z with special
+divisor support.
