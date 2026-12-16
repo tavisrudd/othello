@@ -177,3 +177,18 @@ length and minimum maximum block length by explicit reductions. No
 further editorial mystery remains. The paper leaves general exact
 interior ties and arbitrary noisy separation open. C1749 describes
 the exceptional matching question. These limits are unchanged.
+
+* First deposit · 2026-12-16
+:PROPERTIES:
+:ID: org:01a2801b-e2f6-7548-a6aa-c125081eb939
+:ADDED: [2026-12-16 Wed 11:27]
+:END:
+
+Zenodo API record 25303121 and versions?size=25 verified one release,
+v0.1.1, dated 2026-12-16, title and GitHub tag match. Concept DOI
+10.5281/zenodo.25303120. First release DOI 10.5281/zenodo.25303121.
+Metadata only, after [[file:../C1762/review.org][C1762]]. Authority 67a25ebfc, local mirror 28af8b7
+tagged v0.1.2, summary ee9792c. Disclosures checked against repair-prices.
+Exporter audit and verify, pinned make check, unchanged PDF and summary
+byte comparisons passed. Pages preview would-enable, PDF HTTP 404.
+Public activation and pushes remain with Tavis. C1760 is unblocked.

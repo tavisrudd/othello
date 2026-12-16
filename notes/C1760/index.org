@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1760
 :LANE:     complete-ports
-:TODO_STATE: WAITING
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a separate cross-paper visual guide after C1759 publication, including C1470.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,9 @@
 :LOGBOOK:
 - Card state TODO → WAITING [2026-12-16 Wed 10:54]
   Note: Tavis requested the separate guide after publication of C1759.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state WAITING → NEXT [2026-12-16 Wed 11:26]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
