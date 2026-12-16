@@ -117,4 +117,47 @@ theorem controls :
     bits 71 70 65 (bits 71 70 65 (some (0,17)) 10 2) 10 3 ≠ some (20,32) := by
   decide +kernel
 
+/-- Membership in the affine chart with the specified coefficients. -/
+def onChart (p b a c x y : ℕ) : Prop :=
+  y^2 % p = (x^3+b*x^2+a*x+c) % p
+
+/-- For a claimed root group order n, multiply by n and by n divided
+by each distinct prime factor. The only factors are 3, 29 and, for
+the second prime, 11. This tests the supplied generators. -/
+def full (p a c x y n : ℕ) : Prop :=
+  onChart p 0 a c x y ∧
+  bits p 0 a (some (x,y)) 10 n = none ∧
+  bits p 0 a (some (x,y)) 10 (n/3) ≠ none ∧
+  bits p 0 a (some (x,y)) 10 (n/29) ≠ none ∧
+  (n = 957 → bits p 0 a (some (x,y)) 10 (n/11) ≠ none)
+
+/-- Each generator lies on its own root chart and passes the full-order
+test. The nonzero projected points also satisfy their root equations. -/
+theorem generators :
+    full 71 5 21 1 13 87 ∧ full 71 26 20 0 34 87 ∧
+    full 971 155 394 1 39 957 ∧ full 971 820 897 1 135 957 ∧
+    onChart 71 0 5 21 18 11 ∧ onChart 971 0 155 394 669 703 ∧
+    onChart 971 0 820 897 552 383 := by
+  unfold full onChart
+  decide +kernel
+
+/-- The constant coefficient in the normalized Vélu quotient. -/
+def constantTerm (p a c : ℕ) : ℕ :=
+  let r := sub p 0 768
+  sub p c (14*(5*r^3+3*a*r+2*c))
+
+/-- Both intermediate isogeny values and the transported values lie
+on the quotient equations. Target points use y² = x³ − x² − 77x + 289. -/
+theorem charts :
+    onChart 71 0 (linear 71 5) (constantTerm 71 5 21) 57 23 ∧
+    onChart 71 0 (linear 71 5) (constantTerm 71 5 21) 39 38 ∧
+    onChart 971 0 (linear 971 155) (constantTerm 971 155 394) 896 536 ∧
+    onChart 971 0 (linear 971 155) (constantTerm 971 155 394) 907 298 ∧
+    onChart 971 0 (linear 971 155) (constantTerm 971 155 394) 812 439 ∧
+    onChart 71 70 65 289 0 17 ∧ onChart 71 70 65 289 20 32 ∧
+    onChart 971 970 894 289 187 62 ∧ onChart 971 970 894 289 216 643 ∧
+    onChart 971 970 894 289 966 175 := by
+  unfold onChart
+  decide +kernel
+
 end TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints
