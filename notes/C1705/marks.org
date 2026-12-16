@@ -1,0 +1,141 @@
+#+title: C1705 | The two marked primes can be chosen one at a time
+#+date: 2026-12-15
+
+* Exact obstruction in the choice of marks
+:PROPERTIES:
+:ID: org:01a27cd3-e235-7692-911f-718419c93d67
+:ADDED: [2026-12-15 Tue 20:09]
+:END:
+
+Use the self-dual residual setting and acyclic old support of
+[[file:duality.org][the pointwise argument]]. Write \(s_\pm=\dim S_f^\pm\).
+We know \(s_+\ge2\). At two transvection marks the following
+conditions are equivalent.
+
+1. Some such pair has \(S_{\rm tr}^+=S_{\rm tr}^-=0\).
+2. One has \(s_+=2\) and \(s_-\in\{0,2\}\).
+
+Use split degree-one marked primes of F with the Kummer
+conditions for splitting at p. One may impose mutual splitting
+successively as below. Count oriented places, requiring the
+stated linear and solvable splitting conditions at each step.
+In the second case the iterated relative frequency of successful
+pairs is
+\[
+          (1-p^{-2})^{1+\mathbf1_{s_-=2}}(1-p^{-1})^2,
+                      \qquad p=29 .
+\]
+This is an iterated frequency, taking the second prime limit for
+each fixed first prime. It concerns the cohomological obstruction.
+There is no assertion of this frequency for graph survival.
+
+Indeed change from finite to transverse at a new mark in a single
+sign, keeping all earlier transverse conditions. The relaxed local
+image is a maximal isotropic line for the split symmetric plane
+by Poitou–Tate as in the alternating-matrix proof. If evaluation
+on the old space is nonzero its dimension drops by one, and
+otherwise it increases by one. These are the only two isotropic
+lines. The decision uses no choice of Frobenius lift: changing
+by tame inertia adds an invariant vector, zero in coinvariants
+for a full length-six block. This proves necessity.
+
+At any stage take a basis of each current group and combine them
+over F. Their union is independent by signs. For the next
+transvection their evaluations are uniformly distributed over
+all ordered row entries. The proof in [[file:../C1690/two-place.org][the affine prescription]]
+works for this entire finite list. On the elliptic kernel a
+missing translation would give a nonzero linear combination
+inflated from the linear image, impossible by central minus one.
+The translations with the special linear group form a perfect
+group surviving the solvable splitting conditions. Project to
+the one-dimensional coinvariant quotient and use Chebotarev.
+We need only the event of a nonzero row in each sign, invariant
+under simultaneous conjugation over F. Degree-one places of F
+are of density one among its prime ideals. The second prime can
+split in the first ray extension and in the radicals of generators
+for powers of the first pair of places, as well as those above p.
+This imposes both directions of mutual splitting by the principal
+idele argument of the auxiliary construction. All prescriptions
+are solvable over F. Avoid the finite ramification of the test
+classes. Thus a current dimension h drops with probability
+\(1-p^{-h}\), independently across signs. Starting at two it
+must drop twice. Starting at zero it rises and then must drop.
+This proves the formula.
+
+In particular the obstruction cannot be evaded by merely changing
+marks when the plus rank is too large. If \(s_-=0\), the second
+prime can explicitly test the unique negative class generated
+after changing the first condition. A pair passing both tests
+allows an abstract generating singular vector at every admissible
+positive w by (1) and the socle argument of =duality.org=. A
+geometric realization is extra.
+
+* One fixed tame row in place of a mixed singular test
+:PROPERTIES:
+:ID: org:01a27cd3-e235-7692-911f-7183bdbbaa14
+:ADDED: [2026-12-15 Tue 20:09]
+:END:
+
+Choose the two marks so the evaluations of the known rational
+plane have rank two. Choose its basis \(y_1,y_2\) dual to the
+two finite coordinates, including any fixed local pairing units.
+These requirements only use the two known classes. Work first
+with any w detecting \(y_1\) on its finite line. Let z be the
+descended mixed derivative with either sign included and \(z^+\)
+its positive projection. Write \(s_w\) for its singular value
+and \(v_i^+\) for the positive tame coordinates at the marks.
+Then
+\[
+              v_i^+ = u_i\,s_w\,\operatorname{ev}_w(y_i),
+                    \qquad u_i\in\kappa^\times ,
+\]
+in fixed compatible bases. Indeed pair \(z^+\) with \(y_i\).
+Only w and the i-th pair contribute, and the two conjugate
+places contribute equally. The other mark has zero finite
+evaluation by construction. This proves the formula by local
+duality, including the unit factor two. Consequently the first
+tame row alone tests survival at such a w. If w sees only the
+other basis vector interchange the marks.
+
+Here is an expression using just one logarithmic weight. Use
+mutually splitting labels, \(G_Z\) the subgroup for the ray
+field, \(\tau\) tame inertia at the first mark mapping to
+\(\sigma_1\), and \(\gamma_b\) lifts of \(\sigma_2^b\) acting
+trivially on M. Such lifts exist by full elliptic image over Z.
+Let \(\beta\) be an actual pushed-out cocycle upstairs, unramified
+at the marks, with the two norm-zero identities in cohomology.
+Choose \(h\in G_Z\) acting as minus one on M. Use the convention
+where the restriction of z is represented up to coboundary by
+\[
+ \sum_{a,b\in\kappa}ab\,
+   \beta(\gamma_b\tau^a(\,\cdot\,)\tau^{-a}\gamma_b^{-1}) .
+\]
+This is the ordinary mixed derivative by translation invariance
+of its class and the norm relations. Inverting both label
+conventions does not change the product. Then
+\[
+  2 z(\tau)=-\sum_{b\in\kappa} b
+      \sum_{a\in\kappa}
+      \beta(\gamma_b\tau^a h\tau^{-a}\gamma_b^{-1}).             \tag{*}
+\]
+To see this, evaluate the restriction on
+\([\tau,h]=\tau h\tau^{-1}h^{-1}\). It lies in the elliptic
+coefficient kernel and in \(G_Z\), so all coboundaries there
+are zero. The left hand side follows from the cocycle rule.
+Inside the sum one gets the forward difference of the two
+successive h-values, since both h-conjugates act by minus one.
+There is no end term: \(\tau^p\in G_Z\) acts trivially on M,
+and its conjugate by \(\gamma_b\) has zero cocycle value by
+unramifiedness at the corresponding place. Cyclic summation by
+parts yields (*). Project the answer to the plus part by taking
+the same expression for the conjugate tame generator and
+transporting back. The calculation is valid for the same
+pushout on the entire ray field.
+
+The inner sum is a norm *primitive* calculation. Even a norm
+class equal to zero can be represented by a nonzero coboundary
+on an element acting as minus one. Arbitrarily replacing each
+summand by an independent local cohomology representative loses
+the information. A realization must use one common global
+cocycle or an equivalent comparison of trivializations. Thus
+(*) relocates the witness requirement without proving it.
