@@ -1,0 +1,131 @@
+#+title: C1737 | Local rank two in the chord pencil, three after one additional edge
+#+date: 2026-12-16
+
+* The first correction really occurs
+:PROPERTIES:
+:ID: org:01a27fde-6da2-750e-81c1-a80ee0a3d954
+:ADDED: [2026-12-16 Wed 10:20]
+:END:
+
+Keep D,E,w,z,l of [[file:paths.org][the chord search]], extending the
+truncation of the formal coordinate through degree 26
+and that of the cyclotomic logarithm through degree
+four. Write \(D_i,E_i\) for terms of degree i in l,
+i.e. \(l^i/i!\) times the sum with weights \(d^i\).
+Through valuation 132 only \(D_1,D_3,E_2,E_4\)
+are needed since the omitted terms have valuation
+at least \(150-6\). The opposite parities cancel.
+
+In \(D_3\) the first surviving power of z in the
+slope sum has exponent 23, and in \(E_4\) the
+first in the cube sum has exponent 12. These solve
+\(5i=3,4\bmod28\) above the respective pole cutoffs.
+Here are the leading coefficients modulo 29.
+
+- The recurrence of paths.org gives
+  \(w_{22}=6(2\cdot23\cdot3+5^2)/(22\cdot21-12)=13\).
+  At powers 17 and 23 the slope coefficients are
+  \(-w_{i-1}(3^i-2^i-1)/i\), giving 24 and 8.
+- The coefficient of \(x(R)-x(2R)\) at 16 is
+  \(3(1-2^{16})=15\). The coefficient of its cube at
+  12 is \(3\cdot8^2\cdot15+6\cdot8\cdot3\cdot18+3^3=18\),
+  equal to that at 6.
+
+All these calculations require only the integral
+low-degree truncations, since 29 is larger than the
+indices of integration and division. Thus \(D_3,E_4\)
+begin at 113 and 132. Both corrections have relative
+valuation 66. Their difference does not cancel:
+\[
+ E_4/E_2-D_3/D_1
+ \equiv l^2 z^6\left(\frac{18}{12\cdot18}
+                    -\frac{8}{6\cdot24}\right)
+ = l^2z^6/36 \pmod{v>66}.
+\]
+Consequently w differs from \(E_2/D_1\) first at
+valuation 85, with nonzero coefficient there.
+
+The quotient \(E_2/D_1\) has scalar weight 19 through
+degree 85 by the same reindexing as in paths.org.
+This calculation may be made in the local elliptic
+field. Its residue field is fixed by scalar inertia,
+so the eigenparameter t of [[file:dlog.org][dlog.org]] still distinguishes
+exponents modulo 28 there. Hence
+\[
+         w=h t^{19}+k t^{47}+m t^{75}+n t^{85}
+                    \pmod {t^{86}},\qquad hn\ne0 .
+\]
+In particular the nonzero 85 term cannot be absorbed
+in a change between scalar eigenparameters.
+
+* What the local labels actually span
+:PROPERTIES:
+:ID: org:01a27fde-6da2-750e-81c1-a80d8916e5c6
+:ADDED: [2026-12-16 Wed 10:20]
+:END:
+
+For \(c=b/a\bmod29\) the three rows on \(aD+bE\)
+are
+\[
+            (0,\ 19 h^3 c^3,\ 85(n c+h^2 k c^3)).
+\]
+Use parity to drop the even powers in the logarithm
+of \(1+cw\). The fifth power already starts above
+85. The labels span exactly the last two coordinates
+because c and its cube are independent functions on
+the prime field. The same holds for paths between
+the endpoints since the set includes c=0. Thus the
+negative incidence result survives a genuine two-
+dimensional local supply.
+
+* A third direction under the same forced overlap
+:PROPERTIES:
+:ID: org:01a27fde-6da2-750e-81c1-a80c38dc3d36
+:ADDED: [2026-12-16 Wed 10:20]
+:END:
+
+The element \(E^5/D^7\) has valuation \(330-329=1\).
+Accordingly
+\[
+                 Y=D^7+13 E^5
+\]
+has a nonzero first label, since D itself has zero
+label and the unit factor has a nonzero linear term.
+For the prime Q selected in paths.org, both E and D
+are Q-units. To retain exactly the common overlap,
+take an existing endpoint X and use the new endpoint
+\[
+                 X'=X D^7+13 E^5 D .
+\]
+It vanishes at Q. Its ratio to \(XD^7\) differs
+from one by \(13 E^5/(X D^6)\), of valuation one
+at 29. The two endpoints have the same valuation
+376 there. Thus the extended path labels span all
+three local coordinates. This is a construction of
+local directions. Neither the remaining divisors of
+this extra edge nor its height have been tested.
+
+* A field equation at no additional search cost
+:PROPERTIES:
+:ID: org:01a27fde-6da2-750e-81c1-a80b021c712d
+:ADDED: [2026-12-16 Wed 10:20]
+:END:
+
+The valuation 19 is coprime to 840, hence w generates
+U over the rationals and its full completion at 29.
+In particular the homogeneous form computed in
+paths.org gives the monic minimal polynomial directly:
+\[
+            N(ZD-E)/N(D)= Z^{840}P(Z^{-2})/P(0).
+\]
+This uses the convention \(N(aD+bE)=a^{840}P(b^2/a^2)\).
+One may also recover the denominator ideal norm of w
+as \(|P(0)|/\operatorname{content}(P)\). Indeed at
+each prime of U remove the minimum of the D- and
+E-valuations. For every embedding over a rational
+prime at least one normalized coefficient is then
+a unit. The product of their reduced linear forms
+is nonzero in the residue polynomial ring. Equivalently
+the Gauss norm of a product is multiplicative. Thus
+the content accounts for exactly the norm of the
+common ideal, with no factorization assumption.
