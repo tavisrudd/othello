@@ -1,0 +1,22 @@
+#+title: sym5-fano-selmer · Quadratic transfer supplement
+#+date: 2026-12-16
+
+Tavis Rudd approved the coordinated revision on December 16 per
+[[file:index.org][C1748]]. Baseline 5bbd1746c5cec603f8aca85a35d914eb27261604,
+sym5_fano_selmer.pdf. Keep the title, Bloch–Kato readership, specialist
+venue class, calibration and Fano introduction of [[file:../C1690/brief.org][C1690]] and
+its linked briefs. Keep the protected text. Review, rendering, literature
+and release checks belong to the combined revision.
+
+After the three companions, state =thm:quadratic-transfer= for a non-CM
+rational elliptic curve good with full image mod 29 and an imaginary
+quadratic field unramified there. Both central factors nonzero force
+rational and lattice Selmer vanishing over that field. For the adjacent
+automorphic reader explain why primitivity survives degree 58. Choose a
+common cyclic layer, restrict before testing, adapt the definite period
+and moving graph, bound the adjoint loss, then descend both signs by
+twisting. Make the split local and extra unit cases explicit. Use
+[[file:../C1711/theorem.org][C1711 and the linked proofs]], including the weight comparison and
+finite-depth argument. The application to reciprocal parameters belongs
+in sym5-fano-family. Exclude other coefficient primes, torsion-quotient
+vanishing, leading coefficients and rank upper bounds.
