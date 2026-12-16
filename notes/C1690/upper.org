@@ -77,6 +77,11 @@ These are consequences of divisibility and finiteness of the
 quotient as in C1677. The individual isomorphisms above need
 no rational vanishing.
 
+One can choose a *single* infinite quotient on which these
+formulas hold to arbitrarily high precision as one passes to
+successive tails. This gives a rank and exponent alternative
+below.
+
 * The residual lifting obstruction
 :PROPERTIES:
 :ID: org:01a27c49-c6c5-762e-b64b-e0cf74b6cf37
@@ -300,6 +305,80 @@ the regular module and to each character ring modulo \(p^b\)
 to prove the assertions. Extra primes of Σ with trivial action
 do not affect the bottom or intermediate groups by acyclicity.
 
+* A single quotient with increasing precision
+:PROPERTIES:
+:ID: org:01a27c4a-f104-7117-a2ed-4ba9ecdc8623
+:ADDED: [2026-12-15 Tue 17:40]
+:END:
+
+Prescribe any sequence of positive integers \(m_j\), for
+example with every value repeated infinitely. There is one
+quotient
+\[
+                    \prod_{j\ge1} C_{p^{m_j}}
+\]
+such that *every* finite quotient of the product starting at
+index i satisfies the two module identities above with \(b=i\).
+Here and below finite quotients are continuous. This works
+separately for either original tail, and simultaneously for
+the four systems on the abelian one.
+
+Construct the j-th cyclic quotient on a fresh block, retaining
+all earlier choices. Use the displacement argument with \(b=j\)
+and target \(H_j=\prod_{t\le j}C_{p^{m_t}}\). In the bound on
+N replace h by \(|H_j|\) and D by
+\(j(1+\sum_{t\le j}(p^{m_t}-1))-1\), using the same proof
+with unequal orders. The finite group G for the presentation
+can be taken to be the previous quotient times the fresh block.
+Seek a new surjection on the block for which the specialized
+matrices are unchanged from the map killing this block and
+keeping the previous quotient. The one-block argument gives
+exactly that. Disjoint supports give the product quotient.
+
+To see why changes of presentation at successive stages are
+harmless, let P be any module for \(H_j\) killed by \(p^i\)
+on which the first \(i-1\) factors act trivially. The matrix
+identity at step j identifies its Selmer group with the
+Selmer group on the same underlying module after trivializing
+the j-th action. This comparison holds as modules for the
+original commuting endomorphisms of P. Now apply step \(j-1\)
+to this latter functor, ignoring the extra acyclic primes.
+Continue down through step i. Thus the final functor is the
+bottom one with trivial coefficient action. Taking P regular
+for any finite quotient supported on \([i,j]\), or taking
+a character ring at depth i, proves the assertion.
+
+Here is the resulting alternative. Let \(p^a\) kill the bottom
+Ш and let \(i>a\). Write the bottom rank as R and let ψ be
+*any* character of this quotient supported at indices at
+least i. Then
+\[
+ r_\psi\le R,\qquad
+ \#\{\text{elementary divisors of }Ш_\psi
+             \text{ of length at least }i e_\psi\}=R-r_\psi ,
+ \qquad e_\psi=v_{\pi_\psi}(p).
+\]
+The shorter elementary divisors are exactly those obtained
+from bottom Ш by scalar extension. Indeed modulo \(p^i\)
+the full-length summands on the bottom come only from the
+divisible part. Compare invariant factors on the two sides.
+In particular on the three companions the entire finite
+quotient agrees with scalar extension for every sufficiently
+remote twist, *without* assuming any uniform exponent bound.
+The same comparison for the regular module counts long
+elementary divisors over a field L as
+\([L:K]R-r_L\).
+
+For the untwisted system, uniform boundedness of the exponents
+of Ш on this quotient would force exact rank R at all sufficiently
+remote characters. Conversely, failure of rank persistence on
+every tail forces arbitrarily large torsion exponents there,
+even upon restricting the construction to \(m_j=1\) if the
+failure persists on that quotient. Over F the parity result
+forces every loss to have even size. Thus at a remote dihedral
+rank-zero twist there must be at least two such long elementary
+divisors, using positivity and parity.
+
 * Why rank vanishing and restriction alone cannot close the gap
 :PROPERTIES:
 :ID: org:01a27c49-c6c5-762e-b64b-e0cb1da54c11
@@ -342,6 +421,8 @@ undetermined by these constraints.
   character values. One only has to freeze finitely many
   presentation entries. The number of relations is bounded
   even as ramification grows by the residual lifting calculation.
+  Freezing one new cyclic factor at a time retains all earlier
+  depths and gives a single infinite quotient.
 - Settled why the anticyclotomic second step sees twice the
   larger sign. Conjugation reverses the sign of the coefficient
   kernel and the two obstruction spaces have complementary
