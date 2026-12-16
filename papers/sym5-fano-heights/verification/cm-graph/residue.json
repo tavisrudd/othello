@@ -1,0 +1,236 @@
+{
+  "cm_point": [
+    28,
+    70
+  ],
+  "coefficient_idempotent": 36,
+  "coefficient_mod_7": 6,
+  "degree3_scale": 18,
+  "ell": 7,
+  "frobenius_point": [
+    39,
+    34
+  ],
+  "markings": [
+    {
+      "classes": [
+        {
+          "chord_checks": 4101,
+          "closed_points": {
+            "1": 71,
+            "2": 4030
+          },
+          "count": 8131,
+          "logs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "chord_checks": 1882,
+          "closed_points": {
+            "5": 1882
+          },
+          "count": 9410,
+          "logs": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            2,
+            4,
+            1,
+            5,
+            3
+          ]
+        },
+        {
+          "chord_checks": 1882,
+          "closed_points": {
+            "5": 1882
+          },
+          "count": 9410,
+          "logs": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            4,
+            5,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "chord_checks": 3627,
+          "closed_points": {
+            "3": 3627
+          },
+          "count": 10881,
+          "logs": [
+            3,
+            3,
+            3,
+            0,
+            0
+          ],
+          "permutation": [
+            1,
+            2,
+            0,
+            5,
+            3,
+            4
+          ]
+        }
+      ],
+      "mark": 30,
+      "raw": [
+        0,
+        0,
+        5,
+        3,
+        3
+      ],
+      "root_log": 6
+    },
+    {
+      "classes": [
+        {
+          "chord_checks": 4101,
+          "closed_points": {
+            "1": 71,
+            "2": 4030
+          },
+          "count": 8131,
+          "logs": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "chord_checks": 1882,
+          "closed_points": {
+            "5": 1882
+          },
+          "count": 9410,
+          "logs": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            2,
+            4,
+            1,
+            5,
+            3
+          ]
+        },
+        {
+          "chord_checks": 1882,
+          "closed_points": {
+            "5": 1882
+          },
+          "count": 9410,
+          "logs": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "permutation": [
+            0,
+            4,
+            5,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "chord_checks": 3627,
+          "closed_points": {
+            "3": 3627
+          },
+          "count": 10881,
+          "logs": [
+            3,
+            3,
+            3,
+            0,
+            0
+          ],
+          "permutation": [
+            1,
+            2,
+            0,
+            5,
+            3,
+            4
+          ]
+        }
+      ],
+      "mark": 67,
+      "raw": [
+        0,
+        0,
+        4,
+        2,
+        3
+      ],
+      "root_log": 6
+    }
+  ],
+  "p": 97,
+  "projected_P": [
+    28,
+    27
+  ],
+  "root_generator": [
+    46,
+    12
+  ],
+  "weights": [
+    0,
+    2,
+    2,
+    5,
+    3
+  ]
+}

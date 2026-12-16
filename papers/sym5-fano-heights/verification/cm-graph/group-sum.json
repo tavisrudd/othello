@@ -1,0 +1,14 @@
+{
+  "coordinate_bits": [
+    187108,
+    187093,
+    280661,
+    280639
+  ],
+  "multiplier": 216,
+  "point_mod_97": [
+    28,
+    70
+  ],
+  "sha256_signed_hex_lines": "01080c49b9883bd6dad3881b78142eac4bf7b73abd5569f7e8acf3dcdcdc5475"
+}

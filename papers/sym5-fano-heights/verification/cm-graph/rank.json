@@ -1,0 +1,13 @@
+{
+  "conductor": 4356,
+  "generator": [
+    "209/4",
+    "1089/8"
+  ],
+  "j": 54000,
+  "rank": 1,
+  "torsion_generator": [
+    -22,
+    0
+  ]
+}

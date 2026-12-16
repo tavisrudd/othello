@@ -1,0 +1,15 @@
+{
+  "degree_product": 2865392406009,
+  "edge_coordinate_leaves": [
+    1464,
+    3039
+  ],
+  "generator_eight_x_bits": 257,
+  "graph_degree_bound": 188083,
+  "image_height_upper": 113845545606484523171486958,
+  "image_x_leaves": 5862,
+  "joint_coefficient_height_upper": 1129626498,
+  "line_height_upper": 19420939202743862703108,
+  "multiplier_abs_lt": 1000000000000000000000000000000,
+  "sum_length_upper": 34384708872108000
+}
