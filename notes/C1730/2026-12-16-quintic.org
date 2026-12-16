@@ -1,0 +1,119 @@
+#+title: sym5-fano-family · the residual quintic chain and division degree
+#+date: 2026-12-16
+
+* Result and comparison
+
+Compare papers/sym5-fano-family/sym5_fano_family.tex:79–89
+and 1218–1256 with
+=TavisRudd.Papers.Sym5FanoFamily.QuinticDegree.of_quintic=.
+The target is the same =Overlattice.Conclusion= as in [[file:../C1723/index.org][C1723]].
+For every finite-index enlargement M of the integral span in
+rational H¹, a single field of degree [M:Λ]⁶ realizes exactly M
+in the plane. That degree divides every competing degree. Use
+an algebraic closure of ℚ for all number fields up to embedding.
+The comparison is conditional, in ordinary cohomology with the
+specified continuity witnesses. It does not address local conditions.
+
+The representation argument at 1076–1085 motivates this proof.
+The paper invokes absolute simplicity and Schur's lemma. Lean uses
+irreducibility over the prime field and a fixed line, sufficient to
+force every commuting endomorphism to be scalar. There is no claim
+here of simplicity after arbitrary scalar extension.
+
+For p ≥ 7 assume that in one basis the reduction of the full Tate
+action contains U fixing e₁ and sending e₂ to e₁ + e₂, and w sending
+e₁ to e₂ and e₂ to −e₁. Assume a nonzero product v of five copies
+of e₂. Retain the integral and residual action laws, integral
+generation, rank six, the additive comparison modulo p, class
+independence, lattice maps and cocycle data of [[file:../C1727/index.org][C1727]].
+The full Tate kernel remains the subgroup used for restriction.
+Construction of the arithmetic data is external.
+
+* Argument
+
+1. =ProductDifference.top= expands along the line t y + x.
+   A subset of j inputs contributes a term of degree j. After d
+   differences of a d-linear product, the full subset contributes
+   d! times the product on y and every other subset contributes zero.
+   =orbit= identifies forward differences with powers of U − I.
+2. Write N = ρ(U) − I. For the quintic, N⁵v is 5! times the
+   product on e₁ and N⁶v = 0. Both matrices have determinant one.
+   Applying ρ(w) to N⁵v gives 5! v, nonzero since p > 5. Squaring
+   w gives residual −I, enough for the integral lift of C1727.
+3. =QuinticDegree.dimension= counts residue classes to deduce
+   dimension six using only the additive equivalence. For any
+   subspace S containing the chain, each inclusion of S ∩ ker Nⁱ
+   into S ∩ ker Nⁱ⁺¹ is strict for i from zero through five,
+   witnessed by N^(5−i)v. Hence S is the whole module. Taking S
+   to be the ambient space gives dim ker N = 1 and N⁶ = 0.
+4. =ChainAction.simple= descends from a nonzero vector in a stable
+   subspace to a nonzero vector on the kernel line. Thus N⁵v
+   belongs to the subspace. Applying w recovers v up to a unit.
+   Independently the full chain lies in the span of products by
+   the translation formula, which proves residual generation.
+
+* Review and replay
+
+Guarded leaf runs beginning 20261216- were 144946-00614bad,
+145204-d924f239, 145245-7ad4c163, 145349-572e8e5d,
+145420-df579f5b and 145504-6ccc1e4c. The aggregate and trace
+passed in 145529-6c852842. At 0410fc53f the 120 earlier signature
+and axiom pairs remain unchanged. Of 137 declarations the diagonal
+control uses no axioms. ProductDifference.scalar, Quintic.upper and
+Quintic.weyl use propext and Quot.sound. The other 133 add only
+Classical.choice. No project axiom was introduced.
+
+Sol and Terra accepted the frozen proof sources at 7d2c3f7f4.
+Terra integrated the comparison at ddc43d401. Only the terminal
+digest for thm:division-degree changed among the passage, context,
+statement and terminal checks. Both thm:cofinite rows remain
+unchanged. Manuscript SHA-256
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+
+Fresh Fable recommended acceptance at ddc43d401. There were no
+major comments. The two minor clarifications at cb03296b1 distinguish
+the Galois element from its residual matrix and identify the generator
+in ChainAction.simple separately from the rank calculation. All
+three reviews were by source inspection.
+
+Clean replay 20261216-145748-f25da4bc used git archive of ddc43d401
+for the companion and TeX with no .lake directory. The guarded README
+command used --cache-mode require --foreground 45 --quiet-wait 240
+and queue await. Cache restoration, both targets, aggregate trace,
+both comparison modes, all 39 tests and three reader views passed.
+Only verification/README.md changed in the package after the archive.
+Both Make targets passed against the fresh log. From the paper
+directory with AXIOM_LOG set to the audit stdout use
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+* Mystery ledger
+
+The post-acceptance ej + tt pass tested the endpoint and whether
+generation and the product law could replace pure nonvanishing.
+
+- Settled. At p = 7, 5! = 120 ≡ 1. The return is exact even before
+  rescaling. At p = 5 the coefficient vanishes.
+- Settled by a hand counterexample to the weaker representation
+  hypotheses. Put E = K², take V = E ⊕ E ⊕ E with the diagonal
+  natural action, and write [ij] = det(xᵢ,xⱼ). Consider the tuple
+
+  ([12][34] x₅, [12][35] x₄, [13][24] x₅).
+
+  This five-linear map satisfies the determinant-square law because
+  each bracket contributes one determinant. All diagonal products
+  vanish. Yet its mixed products span V. In basis-index notation
+  12121, 12112 and 11221 give e₁ in just the first, second and
+  third summands respectively. Interchanging 1 and 2 gives the
+  other three basis vectors. The same formulas work integrally.
+  Thus even six dimensions, generation and both matrix actions
+  do not force a nonzero pure product without more structure.
+  This tests the abstract hypotheses only. The actual symmetric
+  power has nonzero e₂⁵. Its arithmetic identification remains
+  external. No further mystery within the chain argument.
+- Open. [[file:../C1736/index.org][C1736]] owns the affine inertia order and fixed point
+  bound, including the four coordinate comparisons and p = 7.
+  No incidental discovery beyond the hypothesis check.

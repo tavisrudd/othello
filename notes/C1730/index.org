@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1730
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1727 leaves two representation hypotheses. Prove both via the transvection chain and Weyl element at sym5_fano_family.tex:1076–1085.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-16 Wed 07:48]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 08:06]
+  Note: Quintic chain supplies irreducibility, fixed line, generation and residual minus identity for division. Clean replay and reviews passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,34 +46,41 @@ Derive the fixed line and irreducibility from the residual quintic action in sym
 
 Own notes/C1730 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Derive the fixed line and irreducibility from the residual quintic action in sym5-fano-family
+* DONE Derive the fixed line and irreducibility from the residual quintic action in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27d53-816b-7583-857f-7672bdc4c55b
 :ADDED: [2026-12-15 Tue 22:29]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 08:06] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 Build on [[file:../C1727/index.org][C1727]] and TateLift.of_residual. Use the transvection at
 sym5_fano_family.tex:1076–1085 to obtain the two missing inputs
 for division degree. Distinguish ordinary and absolute simplicity.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md. Check named expert routing.
+- [X] Apply AGENTS.md and lean/AGENTS.md. Check named expert routing.
   Retain the per-paper package and TavisRudd.Papers.Sym5FanoFamily.
-- [ ] For N = ρ(U) − 1 in dimension six, derive the single fixed
+- [X] For N = ρ(U) − 1 in dimension six, derive the single fixed
   line and irreducibility from a cyclic chain with N⁶v = 0,
   N⁵v ≠ 0 and a group element carrying N⁵v to a unit times v.
   Every nonzero stable subspace meets ker N, hence contains v.
-- [ ] Supply the chain for p ≥ 7 using determinant-one U fixing e₁
+- [X] Supply the chain for p ≥ 7 using determinant-one U fixing e₁
   and sending e₂ to e₁ + e₂, and w sending e₁ to e₂ and e₂ to −e₁.
   Take v = aA(e₂,…,e₂) ≠ 0. Prove N⁵v = 5! aA(e₁,…,e₁)
   and N⁶v = 0 by multilinearity or finite differences. State
   nonvanishing separately unless proved. Derive residual −I
   via w² and remove both representation inputs from the terminal.
-- [ ] Preserve the full Tate kernel. Record exactly which image,
+- [X] Preserve the full Tate kernel. Record exactly which image,
   dimension and comparison inputs remain. No new project axioms
   for these steps. Keep arithmetic assumptions explicit.
-- [ ] Guarded leaves, PaperFacing, PaperInterface, Verification.AxiomAudit,
+- [X] Guarded leaves, PaperFacing, PaperInterface, Verification.AxiomAudit,
   exact signatures and axioms, passage hashes and drift tests per
   notes/formal-annotation-conventions.md, aggregate and clean replay.
-- [ ] Sol and Terra review frozen proofs. Resolve and recheck.
+- [X] Sol and Terra review frozen proofs. Resolve and recheck.
   Fresh Astra or Fable cold journal report per C1681. Record
   evidence, dispositions, ej + tt and mystery ledger. c check and commit.
+
+[[file:2026-12-16-quintic.org][Residual quintic chain and replay]].
