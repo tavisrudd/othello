@@ -1,0 +1,158 @@
+#+title: C1733 | A two-sided dimension bound after torus projection
+#+date: 2026-12-16
+
+* Claim
+:PROPERTIES:
+:ID: org:01a27f5d-1640-7150-be7d-6684878da183
+:ADDED: [2026-12-16 Wed 07:58]
+:END:
+
+Use the exact dimension N in [[file:count.org][the count]] and the projector e
+and torus size \(t=2073600\) of [[file:torus.org][the level change]]. Then
+\[
+       5.78\,N/t^2\ \le\ \dim eV\ \le\ 12.22\,N/t^2,
+              \qquad 29^{25}<\dim eV<29^{26}.
+\]
+In particular the projection preserves the target block and
+26 digits suffice in the ambient trace bound. No new global
+trace evaluation enters this estimate.
+
+* Two flag averages
+:PROPERTIES:
+:ID: org:01a27f5d-1640-7150-be7d-66831e71c52a
+:ADDED: [2026-12-16 Wed 07:58]
+:END:
+
+At one place over 11 retain the full Iwahori. At the other
+enlarge to the defect-one lattice stabilizer. At 2 enlarge to
+the maximal lattice stabilizer. Keep all other levels unchanged.
+For each class at these coarse levels let \(\Gamma\) be its
+finite global stabilizer. The proof in torus.org uses only
+one Iwahori to embed the group into the residual torus and
+bound it by 32400. Hence this applies unchanged. In particular
+the exponent divides 120. Its reduction at the second 11
+injects into \(U_5\times U_1\) by the pro-11 kernel.
+
+Write A for the set of flags in the second residual five-space,
+a totally isotropic line inside a totally isotropic plane. Write
+B for the set of dyadic flags of block sizes \((2,2,2)\).
+By the compact double-coset description the contribution of
+this coarse class to the dimension is
+\[
+ \frac{|A||B|}{|\Gamma|}\sum_{\gamma\in\Gamma}p(\gamma)d(\gamma).
+\]
+Here p is the fixed fraction on A. The function d is the
+trace on the dyadic character induction divided by \(|B|\).
+Thus \(|d|\le1\), since it is a sum over fixed flags weighted
+by roots of unity, divided by the full size. This is the
+ordinary finite-group projector trace over characteristic
+zero, using any complex embedding. The sum over coarse classes
+of the prefactors is \(N/t^2\). Indeed refinement to the two
+pro-unipotent Iwahoris and the dyadic parahoric has fibre of
+size \(t^2|A||B|\) before dividing by \(\Gamma\), acting freely
+already at either pro-unipotent level. This finer count is N.
+
+* Scalar contribution
+:PROPERTIES:
+:ID: org:01a27f5d-1640-7150-be7d-6682629292dd
+:ADDED: [2026-12-16 Wed 07:58]
+:END:
+
+If the five-block is scalar, the original six eigenvalues are
+\(\lambda\) five times and \(\mu\) once. Indeed prime-to-11
+roots preserve multiplicities on reduction. Both roots lie
+in F by uniqueness of the multiplicities, including the case
+of all six equal. The roots of unity of F are \(\mu_6\).
+Each ordered pair occurs at most once by injectivity into the
+two residual blocks, including the scalar five-block.
+
+If \(\mu/\lambda\) has order 3 or 6, the two eigenspaces
+split integrally at 2 because the difference is a unit.
+The fixed dyadic flags place the exceptional eigenline in
+one of three successive quotients. The three counts agree
+by the equal flag counts on the five-space with successive
+increments a permutation of \(1,2,2\). The common wild
+determinant factor is independent of the flag. The tame
+weights after factoring out the scalar part are
+\(\xi(\mu/\lambda),1,\xi^{-1}(\mu/\lambda)\) using the
+residue cubic character of [[file:../C1722/dyadic.org][the dyadic test]]. Their sum is
+zero. If \(\mu/\lambda=-1\), any fixed flag sees only the
+common residue eigenvalue, even for nonsemisimple reduction.
+The common wild character on the determinant is trivial
+since the determinant is −1 of local norm one. Hence d
+is nonnegative. Finally the six global scalar roots belong
+to every coarse stabilizer, act trivially on both flags and
+have dyadic character one. Thus the entire scalar five-block
+contribution is between 6 and 12.
+
+* Other fixed fractions
+:PROPERTIES:
+:ID: org:01a27f5d-1640-7150-be7d-66818e7f0706
+:ADDED: [2026-12-16 Wed 07:58]
+:END:
+
+Write q for 11. The total number of flags in A is
+\((q^5+1)(q^2+1)(q^3+1)\) by the isotropic line counts
+in [[file:mass.org][the mass calculation]]. An element fixing a flag has
+split characteristic polynomial over the quadratic residue
+field, by the flag, its dual and the remaining line. Its action
+is semisimple there. Norm-one eigenvalues give nondegenerate
+orthogonal eigenspaces. Other eigenvalues occur in dual pairs
+of opposite totally isotropic eigenspaces of the same dimension.
+This follows immediately from invariance of the pairing.
+
+For eigenvalue multiplicities 4 and 1 in the five-block,
+both eigenvalues are norm one. The flags must lie entirely
+inside the four-space. Their number is
+\((q^2+1)(q^3+1)(q+1)\) by counting the first isotropic line
+and extending it. The fraction is \(1/13421\). There are at
+most 2304 such elements. The repeated eigenvalue occurs
+at least four times globally, so it lies in \(\mu_6\).
+In the first torus its occurrence in either paired slot
+fills that whole pair, since inversion after the eleventh
+power fixes it. Thus either both paired slots coincide
+with it, leaving at most \(12^2\) singleton choices, or
+one pair and both singletons coincide with it, leaving
+at most \(2\cdot120\) choices. Multiply by six.
+
+In all remaining nonscalar cases the number of fixed flags
+is at most \(2(q^3+1)(q+1)\), as follows.
+
+- With norm-one eigenvalues only, multiplicities 3 and 2
+  give exactly this count by taking one isotropic line from
+  each and ordering them. Multiplicities 2,2,1 give at most
+  \(2(q+1)^2\), and other remaining patterns give zero.
+- One reciprocal pair of lines leaves a nondegenerate
+  three-space. The flag requires one of those two lines and
+  an isotropic eigenline in the three-space, in either
+  order. This gives at most \(4(q^3+1)\).
+- Two distinct reciprocal pairs of lines give at most
+  eight flags. A reciprocal pair of planes gives at most
+  \(4(q^2+1)\). One may choose either entire plane and
+  then a line, or a line in one plane and its annihilator
+  in the other, in either order.
+
+Therefore the total absolute error in the scalar contribution
+is at most
+\[
+        2304/13421+32400\cdot24/(161052\cdot122)<0.22 .
+\]
+This proves the claimed bounds after summing the coarse classes.
+
+* Numerical threshold by hand
+:PROPERTIES:
+:ID: org:01a27f5d-1640-7150-be7d-668091f7928b
+:ADDED: [2026-12-16 Wed 07:58]
+:END:
+
+In the notation of count.org the two factors of K are less
+than \(377\cdot10^9\) and \(21.35\cdot10^9\), so
+\(K<8.05\cdot10^{21}\). Also \(N/K^2<550000\) directly from
+the displayed ratio there. Hence
+\(2.8\cdot10^{49}<N<3.57\cdot10^{49}\).
+Using \(4.29\cdot10^{12}<t^2<4.31\cdot10^{12}\) yields
+\[
+  29(8\cdot10^5)^6<5.78N/t^2,\qquad
+  12.22N/t^2<1.02\cdot10^{38}<841(707000)^6 .
+\]
+Since \(707000<29^4<800000\), the asserted threshold follows.
