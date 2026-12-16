@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1743
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested extra juice beyond C1740 and C1741.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 10:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 10:26]
+  Note: Noisy cut theorem and finite binary separation in report.org. C1740 retraction in comparison.org. Priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,15 @@ Extract further independent results from the anadim information theory compariso
 
 Private notes/C1743/ and lifecycle. Extend the cut criterion beyond full products, with independent proof, and check the C1740 comparison.
 
-* TODO Extract further independent results from the anadim information theory comparison
+* DONE Extract further independent results from the anadim information theory comparison
 :PROPERTIES:
 :ID: org:01a27fdc-59fc-73ed-b015-05963f9ad8e6
 :ADDED: [2026-12-16 Wed 10:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 10:26] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Evidence in [[file:report.org][report]] and [[file:comparison.org][comparison]].
