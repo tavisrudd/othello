@@ -68,15 +68,17 @@ vertices and r−j on two. Exactly j edges are absent. Conversely,
 deleting one endpoint per missing edge leaves a clique of size
 at least n minus the number missing. Equality above L requires
 the missing edges to be a matching, since two meeting edges can
-share a deletion. Whether a larger matching is possible at full
-clique number is a separate question.
+share a deletion. The next section rules out a larger matching at full
+clique number.
 
 Thus the exact formula in [[file:../C1717/consequences.org][C1717]] determines all five-variable
-Betti maxima through n=117 (use its small-n clause), and the
-five-objective oracle maximum through v=112 under (L). In the
-latter formula substituting n=v+5 gives
+Betti maxima through n=118 (use its small-n clause), and the
+five-objective oracle maximum through v=113 under (L). In the
+latter formula substituting n=v+5 gives, through v=112,
 
   P_5(v) = v²+4v+1−2 max(0,v−76).
+
+At v=113 subtract a further two.
 
 For large n the graph remainder O_d(n) transfers directly to all
 five-variable Betti maxima and to β_2 in six variables. Likewise
@@ -84,3 +86,65 @@ the two-deletion costs in dimensions five and six have linear
 errors by [[file:../C1715/transfer.org][C1715]]. The five-objective formula gives (35/36)v²+O(v).
 These conclusions use the same hypotheses and literature ledger
 as the cited cards. Higher uniformities retain their previous bound.
+
+* Why the interval ends there
+:PROPERTIES:
+:ID: org:01a27d1e-b098-7319-bf7c-327767ce41b6
+:ADDED: [2026-12-15 Tue 21:31]
+:END:
+
+In any dimension suppose a graph on L+j vertices missing only j
+disjoint pairs is realized. Call the pairs and remaining singleton
+vertices positions. Select a representative from each position.
+These L vertices form a clique. Their disjoint nonempty completion
+pools exhaust the L maximal families, one per position. Call the
+resulting labels F_i. Change the representative at a paired
+position i from x to y.
+
+The label at i must change. Indeed J_xy meets every win of x
+against the other representatives by the outsider tests on edges
+incident to y. Hence it belongs to the old label by uniqueness.
+Likewise the new label contains the disjoint J_yx. Remove position
+i temporarily. The remaining L−1 pools still contain their old
+labels and are disjoint. Thus at most one can change label, and
+only to the vacated one. Consequently the change is a transposition
+of i with another position k. The pool at k upon removal has
+exactly two labels, adjacent by connectedness. They differ on
+precisely the split J_xy versus J_yx. In particular the split
+flipped at i is fixed independently of all other selections.
+Also, writing z for the representative at k, J_xz=J_xy and
+J_yz=J_yx. Indeed the comparison of two adjacent labels must
+be on their unique differing split. So z lies strictly between
+x and y on every axis.
+
+No two paired positions i,j can use intersecting transpositions
+at the same selection. Here are all cases, following the two
+orders of changing their representatives. Given the current label
+of a position about to change, its new label is determined by
+its fixed split, and its exchange partner is the current holder
+of that new label.
+
+- If both exchange with a third position k then after changing i,
+  j exchanges with i. The final label at k is the original label
+  of i. In the other order it is the original label of j.
+- If i exchanges with j and j with a third k, change j first.
+  Then i exchanges with k, leaving j with the original label of
+  k. In the reverse order j would have to get this same label
+  by flipping its fixed split starting from the original label
+  of i instead of its own. A fixed flip is injective.
+- If each exchanges with the other then the two labels simply
+  alternate at the four selections. The two comparisons of x
+  against the two representatives of j are opposite on every
+  axis. Thus x is between them on each axis, whereas the same
+  applies to y, and the representative of j must also lie between
+  x and y for either choice. Strict orders forbid this.
+
+This proves disjointness. Choose the j distinct exchange partners
+as representatives of a smaller clique. All are singleton positions
+by disjointness. When its paired position switches, the partner
+keeps its representative and changes label. Thus its wins against
+the other partners
+belong to both labels, as required. Hence j≤r.
+
+At n=L+r+1 the missing-edge count is therefore at least r+2.
+One path of size four and all others of size three attain it.
