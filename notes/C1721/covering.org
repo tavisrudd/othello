@@ -1,0 +1,145 @@
+#+title: C1721 • Exact two-color coverings with shared levels • 2026-12-15 • private
+
+* The separation
+:PROPERTIES:
+:ID: org:01a27d1b-2950-724b-8ff4-338642f65d8c
+:ADDED: [2026-12-15 Tue 21:27]
+:END:
+
+In the terminology and with the source checks of [[file:../C1719/covering.org][C1719]], the largest
+m for which the vertex-edge incidence poset R_m of the complete
+graph admits a (2,d)-covering is 8 for d=4 and 52 for d=5.
+Requiring distinct singleton ranks on every axis gives 4 and 36.
+The lower constructions need only a matching of tied pairs, each
+on a single axis. By the product implication cited there, for
+dim P≥2 this gives dim(P × R_52) ≤ dim P + 3. The converse to
+that implication is not needed here.
+
+Use weak orders of the vertices with one color per level per axis.
+Write J_xy for the axes where x strictly beats y. For each x the
+sets J_xy must be nonempty and pairwise intersecting, since x must
+escape every edge yz. For each ordered pair x,y the axes where x
+weakly beats y must include both colors at x. These tests are
+necessary by restricting a covering and sufficient by assigning
+edges the coordinatewise maxima. Incomparability follows from the
+strict tests, including for two edges by using a nonshared endpoint.
+Both colors also occur at every edge via either incidence.
+
+* Packing upper bound
+:PROPERTIES:
+:ID: org:01a27d1b-2950-724b-8ff4-3385d286fe35
+:ADDED: [2026-12-15 Tue 21:27]
+:END:
+
+Use the maximal intersecting families on [d] of [[file:../C1717/six.org][C1717]]. The pool
+at x consists of all such families containing every J_xy. Pools
+are nonempty and disjoint because J_xy and J_yx are disjoint.
+For a pool of size at least two retain two adjacent members, i.e.
+differing on one complementary split, by the flip argument there.
+
+Suppose the pool is just F. One of x's two color classes belongs
+to F. Take a minimal member W inside it. Flipping W to its
+complement gives a maximal family U, since the only member of F
+disjoint from the complement is W itself. Here W is proper.
+In particular W must occur as J_xy, or U would be in x's pool.
+Charge x to U. This family is in no pool. Indeed for z distinct
+from x with U in its pool, J_xz and J_zx are disjoint members of
+F and U respectively. Hence they must be W and its complement,
+leaving no tie to give x its second color against z.
+
+For two clients x,y of U with respective flips W,V, J_xy and
+J_yx must equal W,V. Here is the detail. At least one comparison
+is outside U, say J_xy=W. Then J_yx is a proper subset of the
+complement of W by the color requirement. That complement is
+minimal in U by reversibility of the flip. Thus J_yx is outside
+U too, forcing J_yx=V. The flips are therefore pairwise disjoint,
+with some axis left over for each pair.
+
+If a flip is a singleton a, its client is the unique family of
+all sets containing a. In U the only other minimal members are
+the pairs containing a. Other clients must therefore flip in
+(d−2)-sets avoiding a, at most one for d=4,5. Without a singleton
+there are at most two clients by size. Thus each used group costs
+two families for one vertex or three for two. On four axes there
+are four singleton families and eight choices on the three middle
+splits, giving at most eight vertices.
+
+On five axes there are five singleton families. Each other family
+is encoded by its intersecting graph of winning pairs. Triples are
+decided by complements, and all four-sets win. Conversely every
+intersecting pair graph works. Counts by type are
+
+| empty | one pair | two spokes | three spokes | triangle | four spokes |
+|     1 |       10 |         30 |           20 |       10 |           5 |
+
+Consider the twenty three-spoke families. In a group of three
+none can be the center U. Its possible client flips are the
+missing spoke or complements of present spokes, all containing
+the missing outer vertex. As client it can come from a four-spoke
+center only with a singleton partner (the other spoke complements
+intersect). From a two-spoke center ab,ac it adds ad, and the
+only possible disjoint partner adds bc, closing a triangle.
+Indeed complements of ab or ac already contain d. These exhaust
+the neighbors in the flip graph. Thus at most 5+10 of the twenty
+occur in groups of three. Each remaining one costs at least one
+unit of 2·81−3m, as an adjacent pair contains at most one such
+family and an unused family costs two units. Hence 3m≤157, m≤52.
+
+* Trees attaining the bounds
+:PROPERTIES:
+:ID: org:01a27d1b-2950-724b-8ff4-33849b5509cf
+:ADDED: [2026-12-15 Tue 21:27]
+:END:
+
+Use the first differing test of [[file:../C1717/five.org][C1717]]. Testing a pair B puts YES
+later on B and NO later on its complement, with strict separation
+of blocks throughout. At a terminal node we may put two vertices
+with disjoint strict winning sets W,V and tie on the remaining
+axis. Color W red at the first, V red at the second, all other
+axes blue there. Thus the tied level is consistently blue.
+It suffices that every earlier winning set on that path meet both
+W and V. This ensures intersection with both new comparisons
+and gives both colors on all earlier comparisons.
+
+On four axes test 12 and 13 in every branch. Each path has two
+winning pairs meeting in a. Use W={a} and V the other two axes
+of their union. This gives eight.
+
+On five axes start with all ten pairs viable. NO removes the pair,
+YES removes it and all disjoint pairs. Earlier wins intersect by
+the test rule. Each viable pair meets all earlier wins. In the
+graph of disjointness on viable pairs use the following endings.
+
+- A single remaining pair A gives one vertex colored by A versus
+  its complement. Every earlier win meets A and differs from it,
+  and none is contained in A.
+- A remaining edge gives two vertices by the tied rule.
+- Upgrade a single remaining pair ab when the YES pairs are the
+  other three spokes at a and no NO contains a. Take W={a} and
+  V the complement of ab. All earlier wins meet both.
+
+Here is the complete count before upgrades. P_j denotes a path,
+I an isolate. Ask 51,52,53,54 up to the first YES. The five
+successive outcomes leave C_6, P_5, P_3+I, 3I, 3K_2. Indeed the
+first YES leaves the two rows of other incident pairs with
+disjointness a six-cycle, missing respectively 0,1,2,3 vertices
+of one row. Four NOs leave the complementary pairs on four axes.
+
+| graph | test | NO | YES | total |
+| P_3 | endpoint | edge | I | 3 |
+| P_5 | center | two edges | 2I | 8 |
+| C_6 | any | P_5 | P_3 | 11 |
+| P_3+I | isolate | P_3 | P_3 | 6 |
+| 3I | isolate | 2I | 2I | 4 |
+| 3K_2 | resolve two edges | | | 18 |
+
+For isolated vertices test all but one. For disjoint edges resolve
+all but one, with three choices per resolved edge (neither or one
+of its two ends). Thus the total is 47. Each of the five full
+stars reaches a single-pair ending on its own membership path.
+Indeed after the first YES it needs an independent triple in the
+residual graph. In P_5 it takes the center and both isolates,
+in C_6 it either proceeds to P_5 or takes the independent two
+ends of P_3, in P_3+I it takes the isolate and both ends, and
+in 3I it takes everything. Thus three spokes were accepted and
+the last is reserved. These five distinct upgrades give 52.
