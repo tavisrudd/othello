@@ -8,6 +8,13 @@ element z acts by −1 and q(z) commutes with the image of q, every
 representative of a nonzero first cohomology class takes **every**
 vector as a value on ker q.
 
+For two independent classes, `Joint.full_image_of_independent` in
+`TavisRudd/Papers/Sym5FanoFamily/PaperFacing/Joint.lean` gives a single
+element of ker q realizing both prescribed values in order. It assumes
+that every linear endomorphism commuting with the group acts by a
+scalar. The variant `Joint.full_image_of_fixed_line` derives this
+condition from an element whose entire fixed space is one line.
+
 Of 2 selected proof passages, 2 are fragments. The companion concerns
 the algebraic steps in the proofs of `thm:cofinite` and
 `thm:division-degree`. Neither conclusion is formalized in full.
@@ -28,12 +35,12 @@ module, even when the coefficients of the cocycle have been reduced.
 The kernel of the residual action of the absolute Galois group can
 strictly contain the full Tate-module kernel. Detecting a class only
 on that larger kernel would not suffice.
-Apply `Restriction.exists_nonzero_on_kernel` to a nonzero combination
-of the two residual classes. This excludes vanishing on the full
-Tate-module kernel. The two-copy argument also needs separation by
-a scalar combination and the integral lifting step. These remain
-outside this proof. The Lean statements use ordinary group cohomology.
-They do not construct the continuous Galois representations or cocycles.
+Lean proves the joint **residual** assertion of the division argument.
+Applying it requires the image and scalar lift, irreducibility and
+residual independence for the chosen basis. The Lean statements use
+ordinary group cohomology. Constructing the continuous representations
+and classes, lifting the joint image to the integral lattice and
+proving the field-degree conclusions remain separate.
 
 ## Proof and conventions
 
@@ -58,12 +65,36 @@ space as soon as it contains one nonzero vector. Over an extension
 of the field with p elements, additivity alone would only give a
 prime-field subspace.
 
+## Why the two translations occur together
+
+The diagonal projects onto both factors but misses every pair of
+unequal values. This obstruction is checked in
+`Separation.diagonal_obstruction`. The proof therefore tracks a single
+kernel element throughout. For two cocycles s and t, conjugation sends
+their values to the two transformed values simultaneously.
+
+First project onto t. Its image is full by the one-class theorem.
+Now consider the values of s on those kernel elements where t is zero.
+These form a stable subspace. If it is the whole space, we can correct
+the value of s while leaving t fixed. If it is zero, s factors through
+t by a linear map. Simultaneous stability implies that this map
+commutes with the action. Hence s equals a scalar multiple of t on the
+kernel, and `Restriction.class_eq_iff_agree` contradicts independence
+in first cohomology.
+
+The paper uses absolute simplicity and Schur's lemma. Alternatively,
+a commuting map preserves the fixed line of a transvection, so it
+acts there by some scalar. Its eigenspace for that scalar is stable
+and nonzero, hence the entire space. The existence and fixed space of
+the transvection in the symmetric fifth representation are inputs.
+
 ## Verification
 
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the nine declarations. All nine use only `propext`,
+each of the sixteen declarations. The diagonal example uses no axioms.
+The other fifteen use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
