@@ -1,0 +1,193 @@
+#+title: channel-information-profiles — cold literary referee report
+#+date: 2026-12-16
+
+* First reading and contribution
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e448e5899ab
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+I infer an information theorist interested in channel comparison, secrecy
+or single-letter bounds, with an adjacent reader from combinatorics.
+Can a single dependent pair of input blocks realize prescribed fractions
+of mutual information after the same observation on each side? The
+less noisy order describes the closure. Every relative interior point
+is attained, as is the whole polytope for deterministic observations.
+
+The decisive idea is to keep the encoders fixed while changing the
+entropy of each shared bit. Pairwise secrecy supplies the slots of an
+upper set. A row recovers the bit, a column hides it. The level sets
+supply continuous entropy weights and a fixed point corrects the small
+errors. Exact endpoints require different slots. The three tests in
+=thm:ends= suffice in the absence of intermediate ties between distinct
+comparable classes. With both endpoints required, even four letters can
+force exponentially long blocks. This is the consequence I would
+remember. A general decision for prescribed ties or arbitrary noisy
+receivers remains outside the claim.
+
+* Coverage and provenance
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e43146e658e
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+Cold read, gpt-6.3-astra, verified from turn_context in session
+01a28002-f47f-76f3-9116-aed0f7ed2408, turn
+01a28002-f4c2-78e1-a1fb-d25f30f0e7ca. Inspected main.tex, finite.tex,
+rank.tex and README.md in full at 0d9605338a60024bfe794312ee73492ce5e81d58
+and the layout of all thirteen pages of main.pdf at thumbnail scale.
+No charter, calibration, review history or venue supplied. No independent
+proof or reference audit, print-size typography check or rebuild.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e42f79aa3d7
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+The simultaneous question gives a reason to care about a whole polytope
+even for a reader seeking one sharp cut bound. The distinction between
+small leakage and independence then generates a second, concrete
+problem. The adjustable noise example earns the space devoted to that
+problem by showing how expensive exactness can be. The cited background
+is short enough to let that question lead. I make no priority judgment.
+
+* Correctness as communicated
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e4128c8dae0
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+I provisionally accept the mathematical claims. Two local phrases give
+different expectations from the formulas that follow. The first is
+visible immediately, and the second changes the apparent scope of the
+answer on ties. I refer both to the editor below. I saw no reason in
+this reading to change a theorem statement.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e409a1a15fd
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+The theorem lands on page one. The binary symmetric channel makes the
+boundary matter before the proof begins. Section 2.1 gives a compact
+routine coding argument with an explicit reason for uniformity in the
+prior. Protect the instruction to keep even the zero-entropy slots in
+§2.3. It makes continuity concrete. Also protect the signed column
+extraction in §3 and the noise-off copying of the tails in §4.1. The
+latter turns a calculation on two layers into a complete construction
+in a few lines. It is the passage most likely to keep me reading.
+
+The late change of language to graphs and complex vectors is substantial.
+The appendix explains why ranks matter before invoking analysis, and
+the closing star probability repays the detour. The README accurately
+guides readers to the branches. The page layout looked orderly at the
+scale inspected. The main difficulty on a quick read is recovering how
+the later two-law statements answer the original question about cuts.
+
+* Major comments in priority order
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e3f213c284b
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+1. §3.1, first two sentences and =prop:tie=. An intermediate tie would
+   mean a common value in (0,1). “Its existence” promises precisely
+   this, but the proposition allows one. For example, two copies of the
+   identity satisfy the positive tie statement and can only tie at one.
+   This matters even to a reader who knows that equivalent channels
+   are identified, since the proposition allows equality of classes.
+   Introduce the weaker positive-tie question directly. Keep the final
+   warning about prescribed values. Do not strengthen the proposition
+   without a separate argument.
+2. §4.1, immediately after =lem:layers=. The abstract's exponential
+   length claim concerns profiles, while the displayed bounds concern
+   witnesses to D. The missing reminder costs a trip back to the
+   choice of a column on either side in §3. For the profile (1,0),
+   identify the shortest witness length with the least possible maximum
+   of the two block lengths. Extraction uses one side and two independent
+   encodings of a common fair bit attain the converse. A short link here
+   would secure the headline consequence. Avoid implying a lower bound
+   on both lengths separately.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a28004-434b-7419-b707-7e3e2ee1d671
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+1. Opening sentence, p. 1. “Visible twice and invisible a third time”
+   made me expect (1,1,0). The example gives (0,0,1). Delete the
+   sentence or align the count with the example. Keep the construction
+   and its order of coordinates.
+2. Abstract and README lede. “Distinct comparable channels” precedes
+   the quotient convention. Specify distinct classes in the less noisy
+   order in both places so readers do not exclude equivalent tables.
+3. §4.2 before =lem:grid=. If space permits, move the idea of marking
+   a color word when the functional vanishes there to the introduction
+   of the filling rule. That gives the probabilistic detour a concrete
+   purpose. Leave the tensor contraction in the proof. This is optional.
+
+* Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a28004-434a-75cf-ad48-a0e201ece166
+:ADDED: [2026-12-16 Wed 11:01]
+:END:
+
+Retain the parity construction as the first paragraph, with its correct
+visibility count. Use the displayed fractions to ask for simultaneous
+attainment, then keep the definition, order and theorem together on
+page one. The existing explanation of upper sets and the boundary
+example can carry the rest. No additional overview is needed.
+
+I recommend minor revision on literary grounds. The two scope and
+length clarifications and the opening correction are local. The paper
+already gives both the specialist and the adjacent reader a convincing
+reason to proceed from the order theorem to exact privacy. I would
+preserve that sequence and stop after the targeted changes.
+
+* Calibrated follow-up
+:PROPERTIES:
+:ID: org:01a28004-d12b-7385-9433-d480ccae8356
+:ADDED: [2026-12-16 Wed 11:02]
+:END:
+
+Same reader and frozen text. Follow-up turn 01a28004-7380-7bf2-a0e5-f41db9d13c75
+(gpt-6.3-astra per turn_context). Compared against brief.org and the
+three passage summaries there. I did not independently check the cited
+preprints. This continues the same review.
+
+The cold reading recovered both intended audiences, the simultaneous
+question, the continuous choice of entropy, the emphasis on exact
+endpoints, and the exponential example. The title earns its breadth
+because the abstract immediately defines the fraction and distinguishes
+closure from exact attainment. The early theorem, binary construction
+before the deletion test, and placement of the generic result all serve
+the approved order. The abstract's restriction to deterministic receivers
+is conservative. The README already points readers to the larger class.
+
+The three comparisons in the brief explain why the prose works for the
+intended information theory reader. The displayed order in §1 fixes the
+direction before the concavity argument in §2.4, as in the Makur and
+Polyanskiy calibration. The separate row and column obligations in §2.2
+serve the purpose identified in Zou et al. A rate discussion would
+distract here. The attribution just after =thm:ends= identifies the
+Rassouli and Gündüz kernel test and draws the distinction between some
+information and exact recovery where it first matters. Row notation,
+conditional channel comparisons and the pace of the coding proof fit
+the stated background.
+
+- Essential for precision. Correct the opening count and the scope of
+  the tie introduction. The brief explicitly excludes a general answer
+  for prescribed intermediate ties. The cold concern applies even to
+  the narrower existential question.
+- Essential for the primary reader. Connect the witness bound to profile
+  length in §4.1. Use classes in the abstract and matching README lede
+  to carry the intended quotient convention into standalone summaries.
+- Adjacent-reader help. The first paragraph of §5 already distinguishes
+  disjointness edges from overlap edges. Only the placement of the grid
+  interpretation remains an optional improvement.
+- Unnecessary defense. No additional warnings about capacity, historical
+  priority or arbitrary noisy receivers are needed. The existing local
+  qualifications suffice. No change to the recommendation or architecture.
