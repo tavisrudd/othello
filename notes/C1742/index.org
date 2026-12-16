@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1742
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested delegated literature audit and proof review of the Gaussian lead.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27fdb-5c36-7311-8b20-5a167f0c2622
+:ADDED: [2026-12-16 Wed 10:16]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1742 — Audit prior work and independently check the C1741 angular tests
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27fdb-5b6a-76f9-8186-366446700838
+:ADDED: [2026-12-16 Wed 10:16]
+:END:
+
+Audit prior work and independently check the C1741 angular tests
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27fdb-5b10-7497-a4dd-8d172af0916e
+:ADDED: [2026-12-16 Wed 10:16]
+:END:
+
+Private notes/C1742/ and lifecycle. Compare prior work and independently check all angular formulas and decision claims.
+
+* TODO Audit prior work and independently check the C1741 angular tests
+:PROPERTIES:
+:ID: org:01a27fdb-5a4d-71bd-bc36-7eb0d3a3c0fe
+:ADDED: [2026-12-16 Wed 10:16]
+:END:
+
+Evidence in [[file:audit.org][audit]] and [[file:review.org][review]].
