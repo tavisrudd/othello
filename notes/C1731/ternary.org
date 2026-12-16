@@ -1,0 +1,146 @@
+#+title: C1731 | A ternary theta coefficient with no incidence enumeration
+#+date: 2026-12-15
+
+* Reindex the period
+:PROPERTIES:
+:ID: org:01a27d8e-f723-73f0-9f85-81fc2ac7f97d
+:ADDED: [2026-12-15 Tue 23:34]
+:END:
+
+Use [[file:recipe.org][the corrected test]]. Write \(G\) for the definite group
+and H for the pointwise stabilizer of the ordered standard
+triple t in the first three coordinates. Triples T below have
+Gram matrix \(1_3\). Put \(P=971\) and let g be the primitive
+adjoint function on the circle set. Denote its eigenvalue for
+circle to bullet to circle by I. Use the anti-ray log l on the
+determinant torus giving the actual labels at 349.
+
+Conjugate the away level by the source translation, transporting
+g and all indexing sets by right translation. Thus the inclusion
+is unshifted and the away compact K is the translated one.
+At a circle representative x, sum over rational triples T with
+the following conditions away from w:
+\[
+             x_v^{-1}T=k_v^{-1}t,\qquad k_v\in K_v .
+\]
+Use the weight
+\[
+        a(x,T)=l(\det x)-l(\det k),
+\]
+where k collects these elements away from w and is one at w.
+No choice enters since alternative k differ on the left by
+elements of the full H intersection compact, on which the label
+is trivial. At w we can ignore every determinant because the
+ray splits. At each x the triple set with the denominator bound
+below is finite by positive definiteness at both real places.
+
+At w work in the unimodular lattice L of x. Retain only triples
+with \(PT\subset L\), interpreting T as a matrix of columns
+over the unramified quadratic integers O. Define
+\[
+ R=\operatorname{im}(PT\bmod PL),\quad
+ D=\{u\in O^3:T u\in L\}/PO^3,\quad d=\dim D.
+\]
+Thus R has dimension \(3-d\) and is totally isotropic. The map
+\[
+                D\longrightarrow R^\perp/R,\quad
+                         u\longmapsto T u
+\]
+on residue spaces is well defined, since the Gram is the
+identity. If it has a kernel put \(n(T)=0\). Otherwise let m
+be the number of isotropic lines of D for the restriction of
+the standard residual form. Put
+\[
+       N_d=\prod_{i=1}^d(P^{2i-1}+1),\quad N_0=1,\qquad
+       n(T)=N_d-m N_{d-1}
+\]
+with the subtraction omitted at \(d=0\). For \(d=1\) the
+value of m is zero or one according as the line is anisotropic
+or isotropic. For \(d=2\) it is \(P+1\) or one according as
+the plane is nonsingular or singular. For \(d=3\) it is
+\(P^3+1\).
+
+Then up to the common label origin the square test is
+\[
+ \boxed{\displaystyle
+ \sum_x g(x)\sum_T a(x,T)^2
+          \left((1-P)I\,{\bf1}_{d=3}+P\,n(T)\right).}           \tag{T}
+\]
+Thus neither the source cover at 349 nor the ambient neighbor
+sets at 971 have to be materialized. This is an identity of
+finite sums. It does not bound the number of ambient classes
+or show that enumerating the triples is cheap.
+
+* Why the coefficients are exact
+:PROPERTIES:
+:ID: org:01a27d8e-f723-73f0-9f85-81fbeb4f082f
+:ADDED: [2026-12-15 Tue 23:34]
+:END:
+
+Use the transverse form of [[file:surface-boundary.org][the bracket]]. For the first
+term a triple in L of Gram identity splits off an orthogonal
+unimodular summand. The complement is unimodular of rank
+three, hence isometric to the standard one over this
+unramified odd local ring by reduction and lifting. Thus
+integrality at w is exactly the orbit condition for the
+circle compact. The first coefficient follows by the
+eigenvalue equation.
+
+For the transverse term the circle stabilizer in H acts
+transitively on transverse maxima. Indeed they are graphs of
+anti-isometries, and reduction of this stabilizer gives the
+full unitary group of the residual three-space. The stabilizer
+of one such graph is the principal kernel. Let \(L_b\) be
+the incident bullet lattice obtained by adjoining this graph
+divided by P. It is unimodular for the form multiplied by P.
+Its intersection with each three-space is the original
+lattice, so \(H\cap\operatorname{Stab}(L_b)\) is precisely
+that same graph stabilizer. Passing from circles with a
+chosen transverse graph to this H level therefore introduces
+no volume factor.
+
+On a bullet the orbit condition for t is precisely that the
+triple lie in the bullet lattice and be independent modulo P
+there. This holds for the standard triple by transversality.
+For the converse its scaled Gram is \(P1_3\). In the scaled
+unimodular lattice choose partners with cross pairing \(1_3\)
+by primitivity. The six columns form a basis by reduction.
+The Gram of the partners can be made zero. If it is C,
+add to the partners the triple times \(-C/2\), then
+renormalize the cross pairing by the inverse of
+\(1-PC/2\). The new partner Gram is divisible by P times
+the square of the old content ideal. Iteration converges.
+This gives a common basis Gram and proves transitivity.
+
+For either compact the count of the H set over a given
+ambient class x is exactly the count of rational triples
+meeting these conditions. In detail write \(T=\gamma t\)
+by Witt extension over F/k. The orbit conditions are
+equivalent to \(x=\gamma h k\) for a finite adelic h in H
+and k in the chosen compact, now including w. This gives
+the determinant formula since rational determinants have
+zero label. Changing \(\gamma\) on the right by rational H
+or k on the left by compact H preserves the source class.
+Conversely the only further identifications come from the
+ambient arithmetic stabilizer, trivial by neatness. At the
+bullet we use the same argument with the bullet compact.
+No cardinality is divided by 29.
+
+Finally move counting adjacency from g to the bullet sum.
+An incident bullet \(L_M=L+P^{-1}\widetilde M\) corresponds
+to a maximal isotropic M modulo P. It contains T exactly
+when \(PT\subset L\) and \(R\subset M\). Independence of
+T modulo \(PL_M\) means there is no nonzero \(u\in D\)
+with \(Tu\bmod PL\in M\), proving the zero rule for a kernel.
+Otherwise \(M/R\) must be disjoint from the displayed copy
+of D in the nonsingular \(2d\)-space. There are \(N_d\)
+maxima, obtained by counting isotropic lines and passing
+to their perpendicular quotients. Explicitly the number
+of isotropic lines in dimension n is
+\((P^n-(-1)^n)(P^{n-1}-(-1)^{n-1})/(P^2-1)\) by counting
+the fibres of the finite-field norm. Divide the line count
+for \(2d\) by the number of lines in a d-plane to get the
+successive factor. A totally isotropic intersection inside
+the standard three-space has dimension at most one. Thus
+the m excluded families each have size \(N_{d-1}\) and are
+disjoint. This proves (T).
