@@ -1,0 +1,118 @@
+#+title: C1752 · Conditional analytic order at three in sym5-fano-selmer
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a2804e-0972-73fb-946a-17c711c47174
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+
+At 741b083b8 the module
+=TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.AnalyticOrder= proves
+=TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two=.
+Its conclusion is L(3) = 0 and analyticOrderAt L 3 = 2 for a complex
+analytic germ. The function and the arithmetic inputs are parameters.
+The theorem neither assumes nor proves a Selmer dimension. No full
+manuscript claim changes coverage. Sixteen auxiliary declarations are
+registered, with proof locations and limits in
+[[file:../../papers/sym5-fano-selmer/lean/verification/README.md][the public comparison]].
+The TeX, release files, policy and package pin are unchanged.
+
+The corrected coordinate must be supplied up to a unit. A separate
+comparison must identify the actual global class and its local properties.
+C1751's =TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap=,
+=TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend=, gives a prescribed
+linear value under algebraic assumptions. It supplies neither the global
+class nor its local duality evaluation. C1750 owns composition on common
+data. Both companion fields can use the obstruction separately with
+their own periods, classes and local comparisons.
+
+* Verification and review
+:PROPERTIES:
+:ID: org:01a2804e-0972-73fb-946a-17c6421e14ee
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+
+All runs use the guarded queue, single profile, one thread and cores
+20–23. Directory suffixes below follow run-20261216- under
+=~/.cache/othello-lean-build/=. Separate leaf runs 183838-6f5afd30,
+184154-58454668, 184115-0c7c7ecc and 184157-0143df2f passed.
+The first depth run was refused for a foreign process. At
+184423-65628a79, reassociation of products with unit coercions failed.
+Ring normalization succeeded at 185235-eeada055 with both dependants.
+185543-a31ba761 verified the initial aggregate. 185824-75cc7d0a
+verified the local assembly. 185935-785fd1af built the revised terminal,
+interface and axiom audit and passed its aggregate trace. The source
+checker also flagged an English use of a reserved tactic word. The
+docstring now says “cannot satisfy”. No checker change.
+
+The seven-source cold snapshot had manifest SHA-256
+99cd18f813006249a115888537f9c1101e4dfe6ff5592582d5caf6d43bbc93fe.
+The directed journal report and follow-ups came from gpt-6.3-astra
+session 01a2802f-f096-7df3-a67f-f45799d8b993. Verified session path
+and turn context. Independent context, same model. Source review only.
+
+- Summary and significance. The order of choices, one character and
+  actual analytic order distinguish this proof from a formal parity
+  implication. The reviewer found the structure effective and no
+  mathematical blocker under the explicit hypotheses.
+- Major qualification. The initial nonvanishing implication produced
+  the whole impossible family of invariants. Although correct, this
+  bundled the major arithmetic inputs. I separated graph production
+  from universal pairing laws and proved the uniform finite maximum.
+- Minor revision. Clarified the untwisted L-function, separate analytic
+  germs, threshold and unit hypotheses. The reviewer accepted 3b533b432
+  and then checked the stronger pair of modules at hashes 02171578 and
+  b04dbd94. Moved the unit into the coordinate and specified characters
+  killed by the exponent. Final targeted recheck accepted. These are
+  follow-ups to the same read.
+- The actual models of Galois cohomology, support and duality identities,
+  good-factor comparison, Artin product, strict numerical bounds and
+  functional equation still require external mathematics. The same
+  character works globally once the input laws are given. No verification
+  of raw numerical data or imported arithmetic is implied.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2804e-0972-73fb-946a-17c57155474a
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+
+The ej and tt pass asks what can vary without breaking the argument.
+In =TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.LocalConditions=,
+=TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble= takes
+the maximum of individual exceptional bounds on a finite set before
+choosing precision. The empty set costs zero. This resolves the apparent
+need for a supplied common exponent. The place and the unit may depend
+on depth, and the finite support can even depend on the character.
+In =TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.Truncation=,
+=TavisRudd.Papers.Sym5FanoSelmer.Truncation.survives= shows equality
+kills the value. No mystery remains in these deductions. Whether the
+arithmetic hypotheses hold in the intended model is the explicit
+comparison obligation above. No incidental discovery arose.
+
+* Clean replay
+:PROPERTIES:
+:ID: org:01a2804e-0972-73fb-946a-17c4ef4eebac
+:ADDED: [2026-12-16 Wed 12:22]
+:END:
+
+At =741b083b8=, run =20261216-190641-972bfeca= passed both targets and
+the aggregate trace. Both formal modes and the drift suite passed.
+From the repository root, supply a fresh disk-backed directory in
+=s= and set =run= to the emitted run directory before the last step.
+
+#+begin_src sh
+git archive 741b083b8:papers/sym5-fano-selmer | tar -x -C "$s"
+lean/scripts/lean-build-queue.py build --lean-root "$s/lean" \
+  --cores 20-23 --profile single --threads 1 --quiet-wait 150 \
+  --foreground 1800 --error-lines 8 --cache-mode require \
+  TavisRudd.Papers.Sym5FanoSelmer.PaperInterface \
+  TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit
+log=$(echo "$run"/logs/*Verification.AxiomAudit.quiet/*/*/stdout.log)
+~/.claude/bin/run-quiet "make -C $s formal formal-audit AXIOM_LOG=$log"
+#+end_src
+
+All 133 earlier signatures and axiom lists agree. Of 149 declarations,
+four use no axioms, one uses propext alone, 33 add Quot.sound and
+111 also use Classical.choice. All 16 additions are auxiliary.
+The reader view for thm:analytic-order still assigns no theorem.
