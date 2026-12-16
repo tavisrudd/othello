@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1688
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Time-boxed C1681 formalization, replacing the model identities upstream of the transport rows in lem:models
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c2a-d245-71eb-8b5d-cf4e1047fc23
+:ADDED: [2026-12-15 Tue 17:05]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 17:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 17:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1688 — Verify the reciprocal twist and both Weierstrass changes in sym5-fano-selmer
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c2a-d245-71eb-8b5d-cf4da2e4763e
+:ADDED: [2026-12-15 Tue 17:05]
+:END:
+
+Verify the reciprocal twist and both Weierstrass changes in sym5-fano-selmer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c2a-d245-71eb-8b5d-cf4ca0813bb5
+:ADDED: [2026-12-15 Tue 17:05]
+:END:
+
+Own notes/C1688, Sym5FanoSelmer/ReciprocalModels.lean, the package interface and axiom audit. Coordinate the lem:models row with C1687. No mathematical manuscript edits.
+
+* TODO Verify the reciprocal twist and both Weierstrass changes in sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27c2a-d245-71eb-8b5d-cf4b66a11b4e
+:ADDED: [2026-12-15 Tue 17:05]
+:END:
+
+- [ ] Follow AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
+  expert routing, and the standards and reviewer protocol of [[file:../C1681/index.org][C1681]].
+- [ ] Define both actual models and the target equation. Check the
+  reciprocal identity over a field on the denominator domain, the
+  specified rational square and both invertible coordinate changes.
+  Distinguish the coordinate directions explicitly.
+- [ ] Guarded leaf, import-only gate and exact axiom audit. Review every
+  declaration, scope and mapping before digesting. Pin directed review,
+  issues and rechecks. For a cold read use fresh Astra or Fable with
+  journal brief and no drafting history. No export.
+- [ ] Record an ej + tt pass and mystery ledger. Keep transport and
+  isogeny claims outside this calculation.

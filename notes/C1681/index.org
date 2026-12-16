@@ -9,7 +9,7 @@
 :SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :ID: org:01a27c09-69ca-7493-a3da-0ed91c44e713
 :ADDED: [2026-12-15 Tue 16:28]
-:DEPENDS_ON: C1686 C1687
+:DEPENDS_ON: C1686 C1687 C1688
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1686 [2026-12-15 Tue 16:28]
@@ -19,6 +19,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - DEPENDS_ON C1686 → C1686 C1687 [2026-12-15 Tue 16:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- DEPENDS_ON C1686 C1687 → C1686 C1687 C1688 [2026-12-15 Tue 17:05]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -60,6 +63,7 @@ C1687 alone owns the approved annotation changes. No release or mirror work.
 - [ ] [[file:../C1684/index.org][C1684]] proves the unit kernel and dimension bound with δ.
 - [ ] [[file:../C1685/index.org][C1685]] proves rational separation for the class-number ratio.
 - [ ] [[file:../C1686/index.org][C1686]] composes all five on one module and exposes every premise.
+- [ ] [[file:../C1688/index.org][C1688]] checks the equations behind the two coordinate changes.
 - [ ] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [ ] Cross-check the terminal inventory and replay instructions against
   the audited closure. Record review disposition and remaining imports.
