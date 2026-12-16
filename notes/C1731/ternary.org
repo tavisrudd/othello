@@ -127,6 +127,13 @@ bullet we use the same argument with the bullet compact.
 No cardinality is divided by 29.
 
 Finally move counting adjacency from g to the bullet sum.
+Count pairs consisting of an incident edge and a triple
+at the bullet end. Over either endpoint the edges are the
+actual local neighbors since both endpoint stabilizers are
+trivial rationally. A change of rational representative
+transports the triple by that same isometry and preserves
+the away condition and label by the determinant formula.
+Thus repeated endpoints contribute with full multiplicity.
 An incident bullet \(L_M=L+P^{-1}\widetilde M\) corresponds
 to a maximal isotropic M modulo P. It contains T exactly
 when \(PT\subset L\) and \(R\subset M\). Independence of
