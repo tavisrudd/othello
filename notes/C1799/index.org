@@ -120,3 +120,42 @@ Do not export the preview tree. The existing atlas has larger text and
 portfolio links but still uses its light palette. Confirm the production
 architecture, check external destinations and validate the authority before
 any mirror sync. No publication or mirror writes so far.
+
+* Release review · 2026-12-16
+:PROPERTIES:
+:ID: org:01a2812f-d572-76b7-a0ea-bb40c46df93c
+:ADDED: [2026-12-16 Wed 16:28]
+:END:
+
+Tavis requested publication after reviewing the local site and approving the
+chapter layout. This carries forward the existing portfolio scope and public
+papers. The website introduces the programme to curious readers, with routes
+to expert material. See [[file:../C1469/editorial-brief.org][the portfolio brief]] for context. Its separate editorial
+review and the C1597 gate proposal remain independent. This release includes
+the 82-paper atlas shown in the preview ([[file:../C1597/2026-12-16-report.org][atlas checks]]).
+
+- [X] Presentation review of =papers/summary/= at =8e6f30ef11dd18b9617f299971dbf6d9e9f206af=.
+  No manuscript or mathematical scope changes. First-paper review, new
+  editorial charter, manuscript builds and new research claims are inapplicable.
+  Existing PDF and guide sources are unchanged by this card. Compared the
+  README Contact and Disclosure section byte for byte with the prior mirror.
+- [X] Checked the 82 paper pages, 58 guide links, 10 subject routes and
+  Discover's three exhibits. Chromium checks covered desktop and phone widths.
+  Direct checks used all 1,500 recorded switching samples, 133 syndrome
+  directions and 15 pairings, the recovery controls and all settings.
+  Technical checks only. No model-specific reviewer credit or cold read.
+- [X] =python3 papers/scripts/check_summary.py= passed. Checked the empty
+  tracked root .nojekyll and the public asset allowlist, including vendor
+  licences copied verbatim. Upstream licence whitespace preserved.
+  99 pages passed the local link check, 708 local paths responded. All 136
+  sibling PDF links returned application/pdf and a PDF signature. Checked
+  public summary root, four thematic PDFs and atlas for availability.
+  Sibling images checked against local mirrors with a sample over HTTPS.
+  External DOI and repository destinations were not exhaustively fetched.
+- [X] =uv run --with markdown python -B notes/C1799/preview/release.py --install=
+  installs only generated public files in the authority from an isolated
+  build, using the tracked assets. Repeat without =--install= to check drift
+  (104 generated files, 0 stale). The earlier preview-only instructions
+  do not apply to the public tree. Rebuild after catalogue changes.
+- [ ] Record downstream identity and public deployment separately. The
+  portfolio has no local release tags or paper export registry entry.
