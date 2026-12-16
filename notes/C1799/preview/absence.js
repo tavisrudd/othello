@@ -168,11 +168,14 @@
     const reason = count===1 ? 'A labelled point. One change suffices.' :
       count===2 ? `On line ${pairName(support)}, away from the six vertices. Two changes suffice and one cannot.` :
       'Deep hole. No pair spans this point, so even the closest codeword differs in three places.';
+    const options = mark.lines.flatMap((hit,i) => hit ? [pairName(chords[i].ends)] : []);
+    const alternatives = count === 2 && options.length > 1
+      ? ' You can correct this word on any of these pairs — '+options.join(', ')+'.' : '';
     const cells = word.map((n,i) => `<div class="${n?'changed':''}"><span>${letters[i]}</span>
       <b>${n}</b><span>${n?'↓':'·'}</span>0</div>`).join('');
     witness.innerHTML = `<div class="syndrome"><button type="button" class="term">Syndrome</button> [${mark.p.join(':')}]</div>
       <div class="word" aria-label="Received word ${word.join(' ')}. A nearest codeword is all zeros.">${cells}</div>
-      <p>${reason}</p>`;
+      <p>${reason}${alternatives}</p>`;
     bindTerms(witness);
   }
   svg.setAttribute('aria-label','Syndrome directions. Select a point to see a nearest codeword, or use the distance buttons below.');
@@ -225,4 +228,65 @@
   next.onclick = () => draw(slider.valueAsNumber + 1);
   jump.onclick = () => draw(slider.valueAsNumber === 15 ? 0 : 15);
   draw(15,marks.find(m => distance(m)===3));
+
+  // Dye's definition, clebsch-rigidity, § The Clebsch hexagon.
+  // The incidence test uses the same finite plane as the syndrome chart.
+  // SVG positions below are schematic, chosen separately for each triple.
+  const meetings = document.querySelector('.meetings');
+  const sketch = meetings.querySelector('svg');
+  const list = meetings.querySelector('.pair-list');
+  const locate = meetings.querySelector('.show-point');
+  const groups = [[],[]];
+  function pairUp(remaining, indices) {
+    if (!remaining.length) {
+      const common = marks.find(m => indices.every(i => m.lines[i]));
+      const pairs = indices.map(i => pairName(chords[i].ends));
+      groups[common ? 0 : 1].push({pairs,common});
+      return;
+    }
+    const first = remaining[0];
+    for (const second of remaining.slice(1)) {
+      const index = chords.findIndex(({ends:[a,b]})=>a===first && b===second);
+      pairUp(remaining.filter(i=>i!==first && i!==second), [...indices,index]);
+    }
+  }
+  pairUp(vertices.map((_,i)=>i), []);
+  function showMeeting(button, {pairs,common}) {
+    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    // Diagonals meet at (175, 95). The third line either passes through
+    // this point or cuts the diagonals at two distinct points.
+    const y = common ? 95 : 155;
+    const segments = [[85,23,305,199],[265,23,45,199],[26,y,324,y]];
+    const labels = (x,y,name) => `<circle cx="${x}" cy="${y}" r="16" fill="var(--ink)"/>
+      <text x="${x}" y="${y+6}" fill="var(--paper)" text-anchor="middle">${name}</text>`;
+    const intersections = common ? [[175,95]] : [[175,95],[100,155],[250,155]];
+    const names = pairs.join(', ');
+    sketch.setAttribute('aria-label',names + (common ? ' meet at one point' : ' meet at three distinct points'));
+    sketch.innerHTML = segments.map(([x1,y1,x2,y2], i) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--blue)" stroke-width="2"/>
+       ${labels(x1,y1,pairs[i][0])}${labels(x2,y2,pairs[i][1])}`).join('') +
+      intersections.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--rust)" stroke="var(--paper)" stroke-width="2"/>`).join('');
+    locate.hidden = !common;
+    locate.onclick = () => {
+      draw(15, common);
+      choices[1].focus({preventScroll:true});
+      host.scrollIntoView({block:'center'});
+    };
+    meetings.querySelector('[role=status]').textContent = common
+      ? `${names} meet at [${common.p.join(':')}] in the plane modulo 11. The same syndrome direction admits three different two-symbol corrections.`
+      : `${names} meet in pairs at three different points. No single syndrome direction lies on all three lines.`;
+  }
+  groups.forEach((items,i) => {
+    const heading = document.createElement('h4');
+    heading.textContent = i ? 'Five with three separate intersections' : 'Ten with a common point';
+    const buttons = document.createElement('div');
+    list.append(heading,buttons);
+    for (const item of items) {
+      const choice = document.createElement('button');
+      choice.textContent = item.pairs.join(' ');
+      choice.onclick = ()=>showMeeting(choice,item);
+      buttons.append(choice);
+    }
+  });
+  list.querySelector('button').click();
 })();

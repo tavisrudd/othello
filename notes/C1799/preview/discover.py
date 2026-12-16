@@ -55,7 +55,7 @@ def generate(root, out, page, papers, paper_titles):
          'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. That extra room gives the junctions more statistical weight. Reducing the noise diffusivity by a factor of four makes the characteristic switching time about eight times longer in the weak-noise limit.',
          'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
         (2, 'absence', 'Identifying a code from deep holes', 'The hardest errors identify the Clebsch code',
-         'In the projective plane modulo 11, the fifteen lines joining the six vertices miss exactly twelve points. Those points form a conic that identifies the code up to reordering and rescaling its coordinates.',
+         'In the projective plane modulo 11, the fifteen lines joining the vertices of a Clebsch hexagon miss exactly twelve points. Those points form a conic that identifies the code up to reordering and rescaling its coordinates.',
          'The code uses six positions, A to F, with arithmetic modulo 11. Three checks on the word give its syndrome. Each point in the chart represents one nonzero syndrome direction.',
          'One change reaches a labelled point. Two changes can reach any other point on a line joining a pair. Draw all fifteen lines with the slider. The twelve points still circled in rust need three changes. Words that far from the code are called deep holes.',
          'Why the last twelve matter',
@@ -82,7 +82,7 @@ def generate(root, out, page, papers, paper_titles):
 
     for n, (index,key,short,title,finding,lead,task,why,answer,note) in enumerate(experiments, 1):
         field, links, _, _ = items[index]
-        inset = ''
+        inset = definition = ''
         if key == 'absence':
             inset = """<p>Pick a point to see a received word above a nearest codeword.
             The arrows show a shortest way to correct it. Each example uses the all-zero codeword.</p>
@@ -97,14 +97,31 @@ def generate(root, out, page, papers, paper_titles):
             def define_terms(text):
                 return re.sub(r'\bsyndromes?\b', r'<button class="term" type="button">\g<0></button>', text)
             lead, inset = define_terms(lead), define_terms(inset)
+            definition = ('<p>A <a href="discover/#clebsch-hexagon">Clebsch hexagon</a> consists of six points, '
+                          'no three on a line. Away from the vertices, there are exactly ten points where '
+                          'three joining lines meet.</p>')
         html.append(f'''<section class="exhibit" id="{key}">
 <div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
-<h2>{title}</h2><p class="finding"><strong>{escape(finding)}</strong></p>
+<h2>{title}</h2><p class="finding"><strong>{escape(finding)}</strong></p>{definition}
 <p class="setup">{lead}</p><p class="task">{task}</p>{inset}
 <details><summary>{why}</summary><p>{answer}</p></details>
 <div class="dest">{destinations(links)}</div></div>
 <figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>
 </section>''')
+        if key == 'absence':
+            html.append("""<section class="switching" id="clebsch-hexagon">
+<div class="eyebrow">Geometry · visual definition</div>
+<h3>What makes a hexagon a Clebsch hexagon?</h3>
+<p>Pair the six vertices A–F and draw a line through each pair. There are fifteen ways to do this.
+For a Clebsch hexagon, <strong>exactly ten pairings give a single meeting point</strong>.
+Each is called a Brianchon point.</p>
+<div class="meetings">
+<figure><svg viewBox="0 0 350 240" role="img"></svg>
+<figcaption>Schematic drawing. The labels move to show where the selected lines meet. The coordinates come from the plane modulo 11.</figcaption></figure>
+<div><div class="pair-list"></div><p role="status"></p><button class="show-point">Show this point in the decoder ↑</button></div></div>
+<p>Each of the ten Brianchon points lies on three of the fifteen lines. The twelve deep-hole directions lie on none of them.
+<a href="discover/#absence">Return to the decoding diagram ↑</a></p>
+</section>""")
         if key == 'repair':
             html.append("""<section id="compose" class="switching">
 <div class="eyebrow">Composition · two stations</div>
