@@ -1,0 +1,140 @@
+#+title: C1734 • Four objectives and orthogonal surfaces • 2026-12-16 • private
+
+* Scope and inference
+:PROPERTIES:
+:ID: org:01a27f3a-37c6-74cc-9d84-84889aee28b0
+:ADDED: [2026-12-16 Wed 07:20]
+:END:
+
+Zero sources read at full text. This geometry and multiobjective
+optimization slice uses six partial reads and one indirect journal
+reference. The target in [[file:../C1732/report.org][C1732]] is the worst number of maximal
+empty lower boxes for v sites in four coordinates, namely
+floor(3v²/8)+4v−3 for v≥4. Sign reversal and reference conventions
+matter when comparing upper bounds of a search region.
+
+The closest optimization passages located here give the growth
+order in arbitrary dimension and exact counts in dimensions two
+and three. In particular the word “tight” in the heading of §5.1
+below denotes matching asymptotic orders for four objectives.
+The orthogonal surface passage gives the graph leading term.
+I found no exact four-objective upper formula in the passages
+checked. This is a limited text comparison, with no inference of
+overall priority. The pre-existing graph lower construction and
+its consequences are tracked separately in [[file:../C1729/audit.org][C1729]].
+
+* Source ledger
+:PROPERTIES:
+:ID: org:01a27f3a-37c6-74cc-9d84-8487ac7e3cb5
+:ADDED: [2026-12-16 Wed 07:20]
+:END:
+
+The following six reads use cached PDF text. Versions, keys and
+SHA-256 identify the copies. No conclusions about unexamined
+versions.
+
+- Partial. Klamroth, Lacour and Vanderpooten,
+  [[https://arxiv.org/abs/1502.06111v3][On the representation of the search region in multi-objective optimization]],
+  preprint arXiv:1502.06111v3, key arXiv:1502.06111,
+  c1a69091658ac384f1e1cf7191b4af5327d6e7111f05f96e78f10c8ea29788e6.
+  Title block, §5 introduction, §5.1 on p. 18, journal reference
+  for the range-counting work. They identify local upper bounds
+  with maximal empty orthants and cite O(v^floor(p/2)) and a
+  construction of matching order. The quadratic specialization
+  alone leaves the target constant undetermined.
+- Partial. Dächert, Fleuren and Klamroth,
+  [[https://doi.org/10.1007/s00186-023-00841-0][A simple, efficient and versatile objective space algorithm for multiobjective integer programming]],
+  2024 published version via EconStor, key 10.1007/s00186-023-00841-0,
+  751ab8d969cfabba83448555e21b95b873b06adbddc5777daca6c5bf0dad1e47.
+  Cover, equation (3) and adjoining discussion from the worst-case
+  bound through p=3, range-counting bibliography entry. Again
+  order of growth generally, exact v+1 and generic 2v+1 for
+  two and three criteria respectively. This is a direct reader
+  motivation for spelling out the p=4 corollary.
+- Partial. Kaplan, Rubin, Sharir and Verbin,
+  [[https://www.math.tau.ac.il/~haimk/papers/krsv-soda07.pdf][Counting Colors in Boxes]], author-hosted SODA version,
+  key SODA07:krsv,
+  bae7c37e979facf10dd5f5f9d1d4aa8b0d3d878b37826455e6e08a9378d3d25c.
+  Theorem 2.1 statement and ensuing remark, last shift-count
+  paragraph through first lines on output-sensitive construction.
+  The statement bounds a disjoint decomposition. The proof
+  passage also bounds maximal empty orthants by order of growth.
+- Secondary only for the 2008 journal result,
+  [[https://doi.org/10.1137/070684483][Efficient Colored Orthogonal Range Counting]]. Via §5.1 and
+  references in the partial Klamroth et al. read above. Publisher
+  title and DOI also seen as metadata only in search 20.
+  Journal PDF unavailable in the cache. The earlier direct
+  request met challenge HTML per [[file:../C1725/sources.org][C1725]] and no alternative
+  full copy appeared in the five headings inspected in search
+  20. Do not transfer theorem numbers or exclude refinements.
+- Partial. Felsner, [[https://arxiv.org/abs/math/0601767v1][Empty Rectangles and Graph Dimension]],
+  preprint arXiv:math/0601767v1, key arXiv:math/0601767,
+  f012fc02092e85f4e65622963cf1d686ef9661039ae5857805b3d3be3f606f48.
+  Title block and p. 7 discussion of neighborly 4-polytopes
+  and the quoted incidence graph edge estimate. The quoted
+  3v²/8+o(v²) estimate does not fix finite values.
+- Partial. Björner, [[https://doi.org/10.1007/s004540010026][Face Numbers of Scarf Complexes]], published
+  2000 PDF, key 10.1007/s004540010026,
+  9936a2d1e7ec1cee95f655daf3dcc3279941c1d224d23d6b44f60b001343ed9c.
+  Title and abstract through the M-sequence description. The
+  face counts here are orbit counts for an infinite periodic
+  complex arising from a matrix, a distinct input class.
+- Partial. [[https://arxiv.org/abs/2612.01636v2][On the Arithmetic Complexity of Hypervolume Indicator Computation and Klee’s Measure Problem]],
+  revised technical report arXiv:2612.01636v2, key arXiv:2612.01636,
+  121a22550dd5cdb17b2c2058c04a6a72786cbec902c9181cc064edef4b01f7d3.
+  Abstract opening through the definition of the two volume
+  problems and extracted four-dimensional limitation line
+  (text line 1406). Runtime for exact union volume is a
+  different metric from the number of local upper bounds.
+
+* Screen record
+:PROPERTIES:
+:ID: org:01a27f3a-37c5-757f-9236-2f223af307ee
+:ADDED: [2026-12-16 Wed 07:20]
+:END:
+
+Web search long mode on 2026-12-16, one query per request,
+no time filters. Inspected / returned lines containing "(https://"
+in service order with duplicates. Inspected prefixes up to
+78 characters before the URL for 1–12, first 85 characters
+of the line for 13–19 and first 175 for 20. Also checked up to
+100 URL characters for 3,4,6,10. The screen included some
+excerpt fragments. Manual selection for extremal counts,
+orthogonal surfaces and search-region bounds, supplemented
+by existing cache titles. Query 12 gave no parseable result
+lines and carries no evidentiary weight.
+
+: 1. 5/18 "local upper bounds" "four" maximum number nondominated points search region complexity tight multiobjective
+: 2. 5/19 "search region" "number of local upper bounds" improved four objectives exact bounds hypervolume 2026
+: 3. 5/13 "orthogonal surfaces" "Agnarsson" dimension 4 maximum number edges Scarf complex upper bound
+: 4. 5/20 "orthogonal surfaces" 4 dimensional "3/8" Agnarsson edges degree polytopes
+: 5. 5/18 "maximal empty" anchored boxes four dimensions upper bound origin dominance tight orthants
+: 6. 5/18 "maximal empty orthants" local upper bounds size complexity four dimensions 2026
+: 7. 5/19 "local upper bounds" exact cardinality p=4 "Klamroth" complexity 2026 multiobjective search region upper bound
+: 8. 5/18 "3/8" "local upper bounds" four objectives orthants cardinality hypervolume
+: 9. 5/15 "empty boxes" "Agnarsson" origin 4 dimension largest number Scarf complexes
+: 10. 5/18 "orthogonal surfaces" "dimension four" edges graph upper bound Scarf 2026 number facets extremal
+: 11. 5/18 "nondominated points" local upper bounds "four objectives" bounds search zones 2026
+: 12. 0/0 "maximal empty orthants" hypervolume "four objectives" upper bound Kaplan Klamroth exact
+: 13. 5/12 "maximum number of local upper bounds" cardinality multiobjective optimization p > 3 "upper bound" four
+: 14. 5/10 "local upper bounds" "tight" upper bound number p=4 algorithm "Kaplan" non-dominated size four objectives 2025
+: 15. 5/16 "maximal empty orthants" "four" complexity upper bound 4d tight constructions 2026
+: 16. 5/18 "orthogonal surfaces" "Scarf" f-vector number tight extremal graph maximum edges dimension four Felsner
+: 17. 5/18 "vertices" "union of orthants" 4-dimensional worst-case number maxima tight 4D hypervolume
+: 18. 5/13 "number of local upper bounds" "four objectives" exact hypervolume upper bound 2026
+: 19. 5/12 "Agnarsson" "Orthogonal surfaces" Scarf 4-polytope f-vector extremal bound dimension 2025
+: 20. 5/19 “Efficient Colored Orthogonal Range Counting” "Kaplan" orthants pdf SIAM 070684483
+
+Supplementary cache discovery, 5 matching list rows (limit 15),
+title and key prefixes (135 characters), then first 17 matching
+rows (125 characters), respectively, with these literal rg -i
+patterns. The cache serves as a source locator only.
+: Orthogonal Surfaces|Local upper bound|search region|hypervolume|Empty Orthants|Empty Boxes|Scarf complex
+: objective|bounds.*set|search region|optimization|Scarf|rectangle|polytope
+
+No citing set claim. MathSciNet NOT COVERED (institutional
+authentication), Google Scholar NOT COVERED (automation limits),
+zbMATH and independent indexing services outside this slice.
+Most web matches, including dissertation and algorithm leads,
+were screened only as headings. The journal text gap above
+remains open. No manuscript or other novelty surface changed.
