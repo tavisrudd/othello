@@ -1,0 +1,124 @@
+#+title: C1745 · Source comparison for exact information profiles
+#+date: 2026-12-16
+
+* What survives this pass
+:PROPERTIES:
+:ID: org:01a27fed-08d6-7774-b23a-5906abfae8fc
+:ADDED: [2026-12-16 Wed 10:36]
+:END:
+Zero full external reads. Targeted partial checks, with two abstract or
+metadata leads below. No field-wide priority verdict. The internal targets
+are the full [[file:../C1743/report.org][C1743 proof]] at 338c1f5fd and the full [[file:boundary.org][endpoint]] and
+[[file:ties.org][positive tie]] arguments at 64e43c5fa. The comparisons below are ours.
+
+Do not lead with the order test for two channels, its tensorization,
+the existence of perfect secret sharing, or converting an access
+structure to a family of legitimate receivers and eavesdroppers.
+Even the single-eavesdropper positivity criterion has a direct public
+antecedent. The distinctive questions to test further concern exact
+attainment with fixed observation channels. The overlap and signed
+linear tests have to hold simultaneously with the pairwise perfect
+separation tests. The latter require equality of probability laws,
+which is stronger than leaving at least two possible messages.
+The deletion of letters supported on one color, the two-round
+coloring of a product and the unbounded binary lengths are the
+proofs to compare first. No cited source here supplies a needed
+lemma beyond the elementary arguments already written.
+
+* Sources read
+:PROPERTIES:
+:ID: org:01a27fed-08d6-7774-b23a-5905dd76f0f2
+:ADDED: [2026-12-16 Wed 10:36]
+:END:
+- anadim, universal single-letter test, partial, §1 through the
+  upper-set proof and cut algorithm, pinned raw source and SHA-256
+  in [[file:../C1743/report.org][C1743]]. Its coordinate theorem and its construction are the
+  direct inspiration. The effective comparison of fixed noisy
+  channels is a separate issue from solving a closure cut.
+- Makur and Polyanskiy, Comparison of Channels, partial, preprint
+  arXiv:1609.06877v3, extracted lines 284, 617–621, 1265–1316,
+  Theorem 1 and (32)–(35). These cover tensorization as a known
+  fact, the chi-square characterization and its matrix form.
+  The rational tangent quadratic test in C1743 should be credited
+  accordingly. Tensorization alone does not analyze equality with
+  strictly positive information in both noisy observations.
+- Secret Sharing and Shared Information, partial, [[https://www.mdpi.com/1099-4300/19/11/601][publisher HTML]]
+  served on audit date, Theorem 1 and its proof, lines 191–197.
+  Arbitrary access structures and prescribed entropy are available
+  with freely designed shares. With fixed observations the issue is
+  implementing these shares through the same alphabet and channels.
+- An Information Theoretic Approach to Secret Sharing, partial,
+  arXiv:1404.6474v1, opening lines 10–11 and introduction 78–88.
+  The virtual receiver and eavesdropper construction assigns one
+  channel per coalition and asks for reliable transmission with
+  negligible leakage. This is direct precedent for the interpretation.
+- Compound Wiretap Channels, abstract/metadata only, [[https://link.springer.com/article/10.1155/2009/142374][Springer indexed summary]],
+  DOI 10.1155/2009/142374, multicast interpretation and special cases.
+  No inference on the detailed positivity criterion from this snippet.
+- [[https://www.gokhanmergen.com/agentic-information-theory/problems/multi-receiver-wiretap-channel.html][Agentic Information Theory, multi-receiver problem]], partial, public HTML
+  lines 43–48, especially the unrefereed 2026-12-06 entry. Reports
+  positivity iff each individual receiver has positive secrecy capacity
+  with a common eavesdropper, including a harmonic lower bound. Credit
+  the overlap even though we need only a bit and prove the coding step.
+  [[https://www.gokhanmergen.com/agentic-information-theory/problems/wiretap-channel-compound-secrecy.html][Compound problem page]], abstract/metadata only, page title and opening
+  status plus heading at line 739. No verification of either project.
+- Liu and Li, One-Shot Information Hiding and Compound Wiretap Channels,
+  partial, arXiv:2609.22439v1, abstract and opening of Theorem 5,
+  lines 9–22 and 668–679. A one-shot achievability bound with a penalty
+  on leakage need not decide the zero-error, identical-laws case.
+- Wiese et al., Secure Estimation and Zero-Error Secrecy Capacity,
+  partial, arXiv:1612.05552v2, contributions paragraph lines 81–88.
+  Their uncertainty criterion there keeps multiple messages possible.
+  C1745 requires exact equality of stochastic output laws.
+- Rassouli and Gündüz, On Perfect Privacy, partial, arXiv:1712.08500v8,
+  Definition 1, lines 193–199. Dependence on useful data with independence
+  from private data is related to test 3. Exact decoding additionally
+  requires disjoint supports. No inference about their other theorems.
+
+Preprints were retrieved from https://arxiv.org/pdf/ with the identifier
+after the colon, and read by shared cache text extraction. Cache keys
+and SHA-256 of PDFs follow. HTML and indexed passages were accessed via
+the browser outside the PDF cache.
+#+begin_example
+arXiv:1609.06877 656369b245fe22b43efcf6e7db23676ab36aaffa11dc4b0afc9d92c431147b04
+arXiv:1404.6474 bcabb59d7ff9ddd06b415f944a5ea705a82b3d02cf360b58e430c6e5219f76a0
+arXiv:2609.22439 710666a3ee7e1a46fc9c23c2e5fc094f550bafa0b412edf9fd009bb4b4ded7a2
+arXiv:1612.05552 c344cff61ab9e99bd7d36384013ad346ddd46d933d1b757f0684e33dabee4891
+arXiv:1712.08500 24dcc6a7ae92b050776b74ab2d24746e1ffc3908ce81498df5287f2c5a4235af
+#+end_example
+
+* Search coverage
+:PROPERTIES:
+:ID: org:01a27fed-08d6-7774-b23a-590466be2d39
+:ADDED: [2026-12-16 Wed 10:36]
+:END:
+Web search on the report date, short response, one literal query at a time.
+Screened the first line (sometimes a fragment) of the first five result
+blocks per query, 65 positions including duplicates. Followed selected
+snippets or pages based on direct matches to the observation order,
+access structure coding, secrecy with zero errors, privacy independence
+and positivity under channel families. All queries returned five blocks
+or more. The last two web pages of the agentic project were checked
+with the terms positive, pairwise and harmonic. All selected passages
+were accessible. No citation graph counts or exhaustive claims.
+MathSciNet NOT COVERED (institutional), Google Scholar NOT COVERED
+(automation restrictions), zbMATH and citation indexes outside this pass.
+Specific gaps include zero-error stochastic encoders, tensor powers of
+ordered linear spaces, perfect privacy under repeated sampling and
+equality in strict channel orders. Recheck primary sources before drafting.
+
+#+begin_example
+"less noisy" mutual information region channels preorder tensorization Makur Polyanskiy arxiv
+compound wiretap channel positive secrecy capacity pairwise less noisy multiple receivers eavesdroppers secret sharing
+"zero error" "perfect secrecy" wiretap channel finite block length secure channel coding noisy alphabets
+mutual information vectors entropy region multiple channels order polytope upper sets less noisy
+secret sharing channels access structures broadcast confidential messages arbitrary receiver sets pairwise wiretap
+"wiretap" "zero-error" graph compound channel combinatorial perfect secrecy private capacity noncommutative graph
+site:arxiv.org secret sharing compound wiretap channels Lai access structures
+"positivity" "compound wiretap channel" secrecy capacity less noisy pairwise positive secrecy rate
+"zero-error" "perfect secrecy" wiretap "channel" stochastic encoder zero leakage distributions private capacity
+site:arxiv.org finite alphabet channels perfect privacy zero error private information disclosure conditional independence null space
+"strictly less noisy" tensorization equality discrete memoryless channel mutual information
+"zero error" "perfect secrecy" wiretap channel secrecy capacity probability distributions non-confusable graph Wiese
+"secret sharing" entropy cone upward closed families mutual information profile access structure entropic region
+#+end_example
