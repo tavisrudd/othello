@@ -1,0 +1,116 @@
+#+title: C1737 | Referee report on the principal-ideal witness test
+#+date: 2026-12-16
+
+Fresh read of relations.org (aac27d4f5) and supporting arguments in
+incidence.org, three.org and C1733/lines.org. Run record turn_context
+identifies gpt-6.3-astra, thread 01a27f9d-bcd2-79b3-bf48-1fce6286cb96,
+turn 01a27f9d-bd37-71b1-9753-726541c529a4.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e29266dbac10
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+The note computes the local rank in the ray quotient from principal
+divisors in the original field. Its useful advance is that membership
+in the incidence image requires only six polynomial evaluations per
+good rational prime, even at Frobenius elements of order divisible by 29.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e29140cddecf
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+This gives a finite test for each proposed witness and permits cancellation
+between candidates. The ordinary cokernel still requires global control.
+No numerical upper bound or independence of the proposed frames follows.
+I assess the reduction conditional on the stated residual image, local
+Selmer comparison and duality inputs. I have not audited the geometric
+lower bound or performed a class group calculation.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e290af6409a3
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+The kernel calculation survives two potential losses of information.
+First, passing to the residue quotient modulo p is legitimate only after
+mapping to the ray cokernel killed by AB. A lift mapping to zero differs
+from a member of Y by a ray principal element, so the kernel is exactly
+rho(Y). Second, a reflected ideal b need not be principal. Applying B
+gives divisor p b regardless of its class, and applying A back kills the
+result modulo p. Comparing 3+a-dim rho(Y) with 3+a-r gives equality of
+the dimensions. Injectivity on residues follows from the local B
+isomorphism of three.org. Its rank argument uses the splitting over the
+local group of order 1680 and the three-dimensional finite kernel.
+
+I checked the transpose convention. A scalar z sends a prime label to
+the inverse right translate, so evaluation in the dual transforms by z
+for this field action. On the left geometric action it transforms by
+the inverse scalar. The preimages of H' give vectors -(t,1), contributing
+a minus sign in degree five, exactly the bracket (-1)^23. Norm on
+geometric orbit sums counts residue degree. There is no division by the
+length of an orbit.
+
+For semisimple g exactness gives the stated cokernel since the kernel of
+the forward bracket consists of degree-five forms. For a Jordan block
+with scalar different from one the inverse scalar excludes fixed vectors.
+For the pure unipotent the moving orbit sum evaluates to zero on every
+monomial by the power sums of degrees 0 through 5. It is nonzero on the
+function module and equals the negative transpose image of the fixed
+evaluation. The fixed evaluation takes value one on the first coordinate
+to the fifth power. These exhaust both invariant basis directions.
+Only the kernel statement is needed here, so failure of exactness of
+invariants in general creates no gap.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e28fa7dab5e4
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+The two successive treatments of the good primes leave the reader with
+a superseded algorithm midway through the note. State the uniform test
+first and present the two cases as its proof. For implementation specify
+that coefficients weight sums over distinct orbit members.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e28e1f144c57
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+No blocking mathematical issue within the stated scope. Preserve the
+distinction between finding witnesses and bounding the ordinary cokernel.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e28d8ce56c59
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+Give a direct check of the inertia inputs. The model in frames.org has
+discriminant -2^8 times 11^3 and c4 equal to 16 times 232. The valuation
+three at 11 is prime to 29, so multiplicative reduction gives the full
+unipotent inertia group. At 2 the conductor exponent four forces wild
+inertia, which survives reduction since the congruence kernel is pro-29.
+Its nontrivial 2-group image in SL2 contains the unique involution -I.
+At 11 the fourth and seventh powers given in the text check out, so
+neither signed multiplier can fix a nonzero parameter.
+
+Replace “p-unit locally at p” by “element of valuation zero at the
+unique prime over p” to avoid the alternative S-unit reading.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f9f-4223-7390-a7b8-e28c24463f26
+:ADDED: [2026-12-16 Wed 09:11]
+:END:
+
+Accept the reduction as a lemma with minor expository revisions.
+The orbit argument closes the potentially serious modular exception.
+The missing global ideal bound limits the result's independent interest
+as a journal submission.
