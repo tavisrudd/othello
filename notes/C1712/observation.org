@@ -1,0 +1,284 @@
+#+title: C1712 | Two finite observations of the ordinary graph
+#+date: 2026-12-15
+
+* What the observations certify
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fcaadf7f9e12
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+Use the hypotheses on the unmarked graph of
+[[file:../C1705/unmarked.org][the ordinary calculation]], including its coherent auxiliary
+graphs. Fix one admissible positive moving place w. Here
+\(k=\mathbf Q(\sqrt5), F=k(\sqrt{-33})\),
+\(E=176{\rm c}2,\ p=29,\ \kappa=\mathbf F_p\) and
+\(M=\operatorname{Sym}^5 E[p](-2)\). Let X be the product of the
+two actual unitary varieties over F at the chosen levels, of
+dimensions five and six. Use the finite coefficient ring
+\(R=\mathcal O/p\) and the retained localized summand
+\[
+      W\subset H^{11}(X_{\bar F},R(6)),\qquad
+      W=A\otimes_R B
+\]
+of [[file:../C1705/resultant.org][the product construction]]. The ordinary graph gives
+\(b_W\in H^1(F,W)\) by the arithmetic edge. The question is
+whether some \(\kappa\)-linear \(G_F\)-map from W to M gives
+a nonzero ordinary class. Take
+\[
+       I=\operatorname{Ann}_{\kappa[G_F]} M,\qquad V=W/IW.
+\]
+One may use the finite joint image on W and M in this formula.
+
+Choose one place v of F over each of 71 and 971. Assume that
+both have good reduction for the actual product, with smooth
+proper models at the chosen places. For the observations take
+the image of the local unramified edge in
+\[
+            V/(\Phi_v-1)V,\qquad \Phi_v\text{ arithmetic Frobenius}.
+                                                               \tag{O}
+\]
+Some ordinary pushout is nonzero **if and only if** at least one
+of these observations is nonzero. Below we give the special-fibre
+trace pairing for exactly this test. It is a finite criterion
+given the indicated quotient. It does not assert that the
+quotient is known from a list of Satake parameters or that either
+observed value is nonzero.
+
+* Detector arithmetic
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fca9a5a998c7
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+Both rational primes Q are 1 modulo 5 and 2 modulo 3, so
+\((5/Q)=1,\ (-3/Q)=-1\). Both are 3 modulo 4 and their
+residues at 11 are 5 and 3, respectively, both squares.
+Thus \((11/Q)=-(Q/11)=-1\), giving \((-33/Q)=1\).
+Both primes split completely in F. They are good for E,
+whose conductor is 176. The moving prime is inert over k
+and the type prime is larger than 1000, so these do not
+coincide with either detector. Avoid them also in choosing
+the remaining exceptional support. Good reduction of E
+alone would not prove the model hypothesis on X.
+
+Use the group orders 87 and 957 in [[file:../C1690/2026-12-15-detector.org][the C1690 detector record]].
+Each is divisible by 29, so on \(E[29]\) the roots of arithmetic
+Frobenius are \(1,Q\). Modulo 29 the residues are 13 and 14.
+We have \(13^2=-5,\ 13^4=-4,\ 13^7=-1\), hence order 14.
+Also \(14^2=-7,\ 14^4=20,\ 14^7=12,\ 14^{14}=-1\),
+hence order 28. The roots on M are the six distinct powers
+\(Q^{-2},Q^{-1},1,Q,Q^2,Q^3\). This gives one finite
+coordinate in each case without any transvection assumption.
+The normalized row values of the two rational Fano classes
+\(y_A,y_B\) are
+\[
+                 \begin{pmatrix}3&0\\6&4\end{pmatrix}.
+\]
+Here we use the recorded evaluations and
+[[file:../C1690/specialize.org][their specialization argument]], with no new computation.
+Passing to F at a degree-one place changes neither the local
+field nor the Frobenius test. Conjugating the embedding or
+changing the local generator merely transports each row, up
+to the same nonzero multiplier on both entries of that row.
+The determinant 12 is a unit.
+
+* The quotient records all pushouts at once
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fca806751ee3
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+The full residual elliptic image over F acts absolutely
+irreducibly on M. Hence the image of the group algebra on
+M is \(\operatorname{End}_\kappa M\) by density. With
+\(J=\operatorname{Hom}_{G_F}(M,V)\) we have canonically
+\[
+           M\otimes_\kappa J \xrightarrow{\ \sim\ } V
+\]
+by evaluation, since every module over a full matrix ring
+is a sum of its column modules. In particular all maps from
+W to M are exactly the functionals on J after passage to V.
+Their common kernel is IW, without a semisimplicity assumption
+on W.
+
+The image of \(b_W\) in \(H^1(F,V)=H^1(F,M)\otimes J\)
+has the form
+\[
+                       y_A\otimes h_A+y_B\otimes h_B.           \tag{1}
+\]
+Indeed by the ordinary calculation every projection is positive
+and finite. If one is nonzero then \(S_f^+\) has dimension two
+and is spanned by these rational classes, and all projections
+lie in the kernel of the finite evaluation \(L_w\) on this plane.
+If every projection is zero, the image in V-cohomology is zero
+by the displayed matrix-ring decomposition. This proves (1)
+and also gives \(\dim\langle h_A,h_B\rangle\le1\).
+
+In the detector bases (O) now reads \(3h_A,\ 6h_A+4h_B\).
+This proves the equivalence. If \(L_w\) is nonzero on the known
+plane, a single detector with row independent of \(L_w\)
+suffices, since it is injective on the kernel line. If \(L_w\)
+vanishes on that plane, the ordinary calculation already
+excludes any nonzero pushout. Thus a successful observation
+would give the ordinary witness in [[file:shortcut.org][the two-coordinate test]].
+Zero observations concern this ordinary graph at this w,
+without deciding the negative singleton test.
+
+* Arithmetic specialization and dual trace test
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fca7863c48ab
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+Here is a way to measure (O) without knowing a basis of
+the maps to M. Keep the quotient condition on the tests.
+Choose a single away-Hecke combination e acting on geometric
+degree eleven by the projection onto W and on degree twelve
+by zero. Concentration gives the latter vanishing on the
+localization. The finite simultaneous Hecke image has the
+required idempotent, representable by a finite combination
+of generic spans. Apply it to the unmarked graph cycle to
+obtain \(\Gamma\) with coefficients in R. Its geometric class
+is zero in degree twelve. The generic arithmetic edge projected
+to W is \(b_W\), by naturality and the identity of e there.
+At a detector close up this *cycle* over the trait and take
+its special fibre \(\Gamma_s\) with multiplicities. No division
+by a refinement degree in finite cohomology is used.
+
+Write \(\mathbb F_Q\) for the residue field,
+\(H=H^{11}(X_{\overline{\mathbb F}_Q},R(6))\), identifying
+geometric cohomology by smooth proper base change. Let
+\(\pi:H\to V\) be the transported projection to W followed
+by the quotient. The arithmetic class of \(\Gamma_s\) lies
+in the kernel of restriction to geometric cohomology by
+specialization of the supported class. Its edge
+\[
+          u_v\in H^1(\mathbb F_Q,H)=H/(\Phi_v-1)H
+\]
+maps under \(\pi\) to (O). Indeed the closure class lives
+over the henselian trait. The smooth proper cohomology
+sheaves are locally constant there and their cohomology is
+the residue-field cohomology. The arithmetic Leray sequence
+has only columns zero and one for these coefficients.
+Restriction of its degree-one edge to the local generic field
+is inflation, injective by the unramified sequence.
+Special-fibre restriction identifies this same edge with
+\(u_v\). Thus the arithmetic computation is valid even when
+the individual generic spans defining e were not supplied
+with finite integral models at Q.
+
+Equivalently choose in \(H^{11}\) of the geometric complement
+of the support of \(\Gamma_s\) a lift of its codimension-six
+cycle with the prescribed boundary. Existence follows from
+geometric vanishing. The Frobenius difference of this lift
+is an absolute class by the localization sequence and purity.
+It gives \(u_v\) modulo \(\Phi_v-1\), up to the common boundary
+sign, by the same edge calculation as in [[file:geometry.org][the comparison proof]].
+This describes what information beyond the Frobenius roots
+is required.
+
+For a scalar dual test choose a \(\kappa\)-linear
+\(\psi:R\to\kappa\) nonzero on the socle. Every nonzero
+ideal contains that socle, so the multiplication pairing
+followed by \(\psi\) is perfect over \(\kappa\). No use of a
+possibly degenerate reduction of the integral field trace
+is intended. By Poincaré duality \(H^\vee\) is
+\(H^{11}(X_{\overline{\mathbb F}_Q},R(5))\) via cup,
+geometric trace and \(\psi\). Equivalently use ordinary
+\(\kappa\)-duality and the preceding pairing on coefficients.
+The twists sum to the dimension eleven. Test all
+\[
+    d\in H^{11}(X_{\overline{\mathbb F}_Q},R(5))^{\Phi_v=1}
+                   \cap(\ker\pi)^\perp .                       \tag{2}
+\]
+These conditions take the dual of (O) exactly. They impose
+both the adjoint summand and annihilation of IW. Merely
+taking the Frobenius-fixed adjoint summand may detect a
+class killed on passage to V.
+
+Lift d to any arithmetic \(\widetilde d\) in degree eleven
+over \(\mathbb F_Q\), possible by cohomological dimension
+one. The scalar test is
+\[
+          \psi\,\operatorname{Tr}_{\mathbb F_Q}
+                 \big(\operatorname{cl}(\Gamma_s)\cup
+                                           \widetilde d\big).
+\]
+The trace means proper push to \(H^1(\mathbb F_Q,R)\) from
+degree 23 and twist eleven, then evaluation on arithmetic
+Frobenius. The ambiguity in the lift is in filtration one,
+and its product with the graph class is in filtration two,
+hence zero. Multiplicativity of the edge and compatibility
+with trace identify the answer with the geometric dual
+pairing of \(u_v\) and d, up to the edge convention. By
+perfectness some answer is nonzero exactly when (O) is
+nonzero. In contrast the triangular Frobenius extension
+with off-diagonal \(u_v\) has the same characteristic
+polynomial and traces of every power as its split version.
+Eigenvalue or point-count data alone do not perform this
+extension test.
+
+* When the common quotient is nonzero
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fca6a292d3a7
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+Here is one conditional source of maps, distinct from the
+observation. Assume the split surjection in
+[[file:../C1705/model.org][the moving model calculation, lines 573–648]] with all of its
+comparison inputs, including the required Hecke naturality
+of the bounding relation. Assume the fixed even test lattice
+has positive rank a and the exact odd test lattice of
+[[file:../C1704/odd.org][the odd saturation argument]] has positive rank d. Use a
+common coefficient DVR and compatible levels and characters.
+One may restrict both arguments to a common smaller precision,
+in particular R when the available precision is at least
+\(v_\varpi(29)\).
+
+The even detected summand projects onto
+\((M\otimes_\kappa R)\otimes_R P_w\) by
+[[file:../C1677/law.org][the common-basis formula]], since the representation modulo
+the trace differences is the target and the multiplicity
+module maps onto \(P_w\). In the common basis this is a
+quotient in each of six coordinates. Compose with the
+surjection \(P_w\to R^a\) from the model rows. On the odd
+side the integral exact tests give an inclusion of their
+rank-d lattice into the dual of the odd middle lattice,
+with invariant image. It is saturated by the adjoint incidence
+identity with unit scalar. Dualizing over the DVR and then
+reducing gives a Galois-equivariant surjection
+\(B\to R^d\) with trivial target action. Tensor over R to get
+\[
+                 W\twoheadrightarrow M\otimes_\kappa R^{ad}.
+\]
+In particular \(\dim_\kappa J\ge ad\dim_\kappa R\) under
+these assumptions. Nothing here asserts an equivariant
+splitting of the cohomology, or uses a perfect pairing on
+an individual characteristic-zero eigenspace.
+
+Existence of such a quotient says nothing by itself about
+the edge of the graph in that quotient. Conversely the
+equivalence using (O) does not need this particular proposed
+construction of maps. For instance, given any independent
+guarantee of one nonzero map, there is a stronger sufficient
+test without determining IW. If some Galois-equivariant
+Hecke translates of \(u_v\) span the W-coinvariants after
+projection, their images under that map span the nonzero
+finite line by right exactness. Some precomposition then
+detects the graph. Failure of this stronger span test has
+no converse implication.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d0c-bc4a-711a-82a0-fca5e2d710d2
+:ADDED: [2026-12-15 Tue 21:11]
+:END:
+
+The finite observation is exact because the global ordinary
+pushouts, if nonzero, lie in the known two-dimensional plane.
+This is specific to the ordinary graph. Specialization uses
+the arithmetic degree-twelve class and not just geometric
+Frobenius eigenvalues. The unresolved task is to realize
+the quotient tests and find a nonzero arithmetic trace.
+No new cycle evaluation or numerical witness is supplied.
