@@ -1,0 +1,86 @@
+#+title: C1728 • A dictionary for binary Pareto fronts • 2026-12-15 • private
+
+* Two different tensors
+:PROPERTIES:
+:ID: org:01a27d47-f18a-759d-931f-36a53382905f
+:ADDED: [2026-12-15 Tue 22:16]
+:END:
+
+For a nonconstant increasing Boolean function f with no singleton
+success, take one site per maximal zero, replacing bits 0,1 by
+levels 1,2 respectively. Inside (0,2)^d the improvement indicator
+is f of the high bits. Write Zf(S)=∑_{U⊆S} f(U), and use
+nonnegative tensor rank with one factor per bit. Then
+
+| quantity | value after subtracting d |
+| local tips | number of minimal ones |
+| disjoint boxes | minimum disjoint partition of ones by subcubes |
+| deterministic nonnegative product rank | nonnegative tensor rank of Zf |
+| deterministic nonnegative nondecreasing product rank | nonnegative tensor rank of f |
+
+Here H(y) integrates the improvement indicator on the positive
+orthant below y. A tip is a minimal point of the closure, the
+lower corner of an open upper orthant. The extra d terms are
+the exterior tails. The partition and tip arguments are exactly
+the grid and meet tests of [[file:separation.org][the construction]].
+
+On the knot grid y_i∈{1,2} the gain is Zf. Extra points with
+one 3 and the rest 1 need d additional terms by the same meet
+test, since no singleton succeeds. Conversely extend each factor
+of a nonnegative decomposition of Zf by linear interpolation
+between 1 and 2, setting its value at 0 to zero and interpolating
+also on [0,1]. Clip inputs to [0,2]. The sum is multiaffine on
+each cell and agrees with the inner integral at every vertex.
+Add the d positive tail products. For monotone products use
+unit-cell mixed differences to recover f and the tail witnesses,
+as in [[file:gaussian.org][the rank proof]]. Conversely integrate each product for f
+by taking the corresponding nonnegative linear combination
+of low and high lengths on each axis. These factors are
+nondecreasing. The same two rank equalities hold for formulas
+valid simultaneously for all positive independent Gaussian
+scales, by taking scales to zero on the finite grids and
+integrating the deterministic representations. For monotone
+factors the differences are taken before passage to the limit.
+Fixed scales require an additional argument, supplied for our
+particular family only.
+
+Z is invertible and separable, so ordinary flattening ranks of
+f and Zf agree. The inverse has negative entries. This distinction
+permits the exact drop from four to three on the five-axis
+inner block. It also explains why the proof gives no separation
+between binary and nonnegative matrix ranks of a common matrix.
+
+* A quantitative precision check
+:PROPERTIES:
+:ID: org:01a27d47-f18a-759d-931f-36a4268997ef
+:ADDED: [2026-12-15 Tue 22:16]
+:END:
+
+For the [[file:separation.org][9b-axis family]] at common fixed Gaussian scale, uniform
+relative error exp(−O(d)) with sufficiently large exponent
+constant still forces exponentially many product terms, even
+signed. Here is an explicit sufficient condition. Select three
+finite means giving an invertible evaluation matrix V of 1,l,j
+from [[file:gaussian.org][gaussian.org]]. Write L=max(1,‖V^{-1}‖_∞) in the maximum row
+sum norm. Evaluate on the product grid and normalize by ∏A_i.
+The resulting tensor is between zero and one. A relative error
+δ therefore gives coefficient errors at most δ L^d after the
+inverse basis transformation. In each block take any invertible
+3-by-3 minor of the Boolean flattening on nonempty high row and
+column sets. In A take both singleton sets and the doubleton.
+In B use the minor specified in gaussian.org. Denote by D≥1
+the maximum inverse row sum norm of these two minors and 1.
+
+The inner coefficient submatrix is the Kronecker product of the
+selected minors, size R=9^b and inverse norm ≤D^{2b}. The signed
+tail contributions can be added back exactly at a cost of two
+products. If
+
+  δ < 1/(R D^{2b} L^d),
+
+the error submatrix has norm below the reciprocal inverse norm.
+The corrected submatrix is invertible, hence the approximating
+formula needed at least R−2 products. In contrast d products
+suffice for δ≥ρ^{2b}. Thus both precision regimes occur on an
+exponential scale in d, for fixed common noise. The optimal
+intermediate error curve is undetermined.

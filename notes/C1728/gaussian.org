@@ -104,7 +104,9 @@ j_i j_k times all other u factors, and
 j_i j_k≤C(t_i+t_k)/2≤C(1−u_i u_k). The two resulting bounds
 sum to at most C times the probability of one or more failures
 in independent tests with success rates u_i u_k per pair and
-u_5 for the extra coordinate if present. This proves the claim.
+u_5 for the extra coordinate if present. The two disjoint events
+are first pair fails and second passes, and the reverse, with
+the extra coordinate passing in both. This proves the claim.
 
 The relative error is ∏G/(1−∏U+∏G). Substitute the upper
 bound for every G. Holding the other U fixed, the resulting

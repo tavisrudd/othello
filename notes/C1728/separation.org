@@ -9,7 +9,8 @@
 Maximize with reference zero. For any positive integer b there is
 a two-level Pareto front with d=9b coordinates and n=12b points.
 The following counts are exact, writing H(y) for the volume gained
-by adding y and EHVI for E H(Y).
+by adding y and EHVI for E H(Y). Here H integrates the improvement indicator on the
+positive orthant below y. Tips are minimal points of the closure.
 
 | Quantity | Minimum |
 | local lower bounds (also overlapping upper orthants) | d+6^b |
