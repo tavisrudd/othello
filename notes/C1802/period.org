@@ -1,7 +1,7 @@
 #+title: Period inputs for the order-thirteen substitution
 #+date: 2026-12-16
 
-Full-text count 0. Thirteen external sources checked at partial depth.
+Thirteen full texts consulted at selected passages, none cover to cover.
 The changed degree, splitting of the coefficient prime and auxiliary
 scalar pass the checks below. This is an applicability check of the
 period portion of [[file:../C1801/order-thirteen.org][the proposed implication]]. It retains the proofs

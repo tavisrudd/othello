@@ -81,7 +81,8 @@ matrix u diag(α³,α²) modulo ℓ^{n+1}. On the elliptic kernel over
 F the translations of z fill T/ℓⁿ. Otherwise modulo ℓ the class
 inflates from a group whose central −I kills H¹, using absolute
 simplicity to exclude every proper nonzero image. Apply Nakayama.
-The prescribed action on the last monomial is u, one mod ℓⁿ,
+For elliptic eigenvalues b,c the last twisted monomial has value
+c³/b², here u, one mod ℓⁿ,
 so varying the lift changes its squared cocycle coordinate by
 twice an arbitrary value. Prescribe a generator. Freeze both
 actions using the joint kernel normal over k.
@@ -101,7 +102,7 @@ the kernel to make the six odd roots distinct outside F_ℓ.
 
 Chebotarev over k supplies a degree-one place above a rational
 prime p split in k and inert in M, off the fixed support.
-At the place w of F, q=p². On T the prescribed roots modulo
+At the place w of F, q=p². On T the arithmetic Frobenius roots modulo
 ℓ^{n+1} are u²α^{2i}, 0≤i≤5, and q reduces at that precision
 to u⁴α¹⁰. Both extreme determinant valuations are m since
 u²−1 and u⁴−u² have ℓ-valuation n. The unramified coordinate
