@@ -22,14 +22,17 @@ An unknown monotone binary table tells whether the resources left
 after selecting jobs suffice to finish a task. We append immutable
 menus to lists and observe only the optimal total reward after each
 append, including one unit for finishing. How many fresh lists are
-needed to identify the table? For two resources with smaller capacity
-$s$ and rewards $1+j/q$ for nonnegative integers $j$, we prove that
-adaptive strategies need $s/(q(q+1))+O(1)$ lists in the worst case.
+needed to identify the table?
+Let $s$ be the smaller of the two capacities and let rewards range
+over $1+j/q$ for a given positive integer $q$ and all integers
+$j\ge0$. We prove that deterministic adaptive strategies need
+$s/(q(q+1))+O(1)$ lists in the worst case.
 Fixed designs need $\Theta(1+s/q)$ lists. On a square of capacity
 $n^2$ per resource with $q=n$, four adaptive lists suffice while
-every fixed design needs at least $n/4$. A staircase search works
-despite the accumulation of old offers because each earlier failure
-limits what those offers can earn together.
+every fixed design needs at least $n/4$. Each failed comparison
+in a staircase
+search rules out a region of loads, limiting the effect of old offers
+on later readings.
 \end{abstract}
 
 \section{What a prefix tells us}
@@ -76,7 +79,6 @@ and the menu as deterministic functions of all previous answers.
 It must stop after finitely many steps and identify $V$ on every input.
 The cost is the maximum number of lists opened on any input.
 We do not charge for reoptimization time.
-
 
 Write $F(z)=V(B-z)$ for the table in load coordinates.
 It is nonincreasing, with $F(B)=0$. We say a load $z$ succeeds
@@ -126,8 +128,8 @@ $A_q=D_q=2$ for $q\ge s-1$. We also isolate the effects of
 displacement, menus and the option to skip.
 
 \begin{theorem}\label{thm:lists}
-In each case below the fixed and adaptive minima agree.
-For freely chosen rewards in the indicated ranges it is given below.
+For rewards freely chosen in each indicated range, the fixed
+and adaptive minima agree as shown below.
 A fitting list consists of single-option jobs whose total load fits in $B$.
 \begin{center}
 \begin{tabular}{@{}llc@{}}
@@ -146,8 +148,8 @@ Arbitrary menus & Rationals at least $\rho$, fixed $0<\rho<1$ & $1$\\
 
 Two freedoms account for the savings. Displacement lets one list visit
 two columns of loads. Offering mutually exclusive alternatives at
-slightly different rewards lets the value of an optimum tell us which
-alternative succeeded. The distinction between the last two rows
+slightly different rewards lets the value of an optimum tell us the last
+successful alternative. The distinction between the last two rows
 comes from the option to skip the menu. The construction uses a number
 of reward levels that can grow with $s$.
 
@@ -175,14 +177,13 @@ of offsets to identify a position. In our problem the cost counts
 how many lists generate the measurements. One list can supply
 arbitrarily many readings.
 
-
 The distinction between counting experiments and counting their
 total length also arises in state-machine testing. T\"urker,
 Hierons and Jourdan~\cite{sets} consider both objectives for sets
 of input sequences. Here each additional reading requires an
 append to a list. Our adaptive construction uses the diagonal
 partition and corner walk familiar from monotone array search
-\cite[Section~4.1]{arrays}. We must implement each comparison
+\cite[Section~4]{arrays}. We must implement each comparison
 using the optimum over all offers made on that list.
 
 \section{What fixed lists must cover}\label{sec:fixed}
@@ -224,10 +225,10 @@ at each of the chosen prefixes with this support. The chosen rewards
 therefore lie in $(W-1,W]$. They are distinct. Indeed, for any two
 different loads one fails to dominate the other, and its selection
 was available at the other's prefix. Equality would contradict
-\eqref{eq:witness}. The interval contains only $q$ reward levels.
+\eqref{eq:witness}. The interval contains only $q$ possible totals on the reward grid.
 Counting proves the fixed lower bound of Theorem~\ref{thm:precision}.
 It gives $D_q\ge s/(4q)$ for $b>0$, since the numerator is at least
-$(a+1)b$ and $a+b\le2b$. For $b=0$ even one list gives this bound.
+$(a+1)b$ and $a+b\le2b$. For $b=0$ Lemma~\ref{lem:axes} suffices.
 
 The witness pairs depend on $l$. An adaptive strategy may separate
 them on different runs. To constrain a single run we need a different
@@ -288,7 +289,6 @@ If they belong to the same job, both were available at $T$. Then
 contrary to the ranking at $T$.
 \end{proof}
 
-
 \paragraph{Accumulating the losses.}
 Let $d$ be the least nonnegative integer for which
 \begin{equation}\label{eq:offset}
@@ -335,13 +335,15 @@ Indeed a suboptimal outside selection loses at least one, and the
 table can contribute at most one. Ties in the combined optimum
 therefore cause no ambiguity.
 
+With fractional rewards we can read several cells at once.
 For $s=3$, consider a menu paying $1.1,1.2,1.3$
 for loads $(1,0),(2,0),(3,0)$. If the first two leave enough
 resources to finish the task and the third does not, the combined
 optimum is $2.2$. From this number we learn the entire pattern
 of success among the three options. If all three fail, we see
 $1.3$ whether or not skipping the menu would allow success.
-This last ambiguity explains the second list.
+The empty reading supplies the skip value in row zero. In later
+rows we will use a separate list to resolve this ambiguity.
 
 \begin{lemma}\label{lem:row}
 Fix a block of columns $[l,u]$ and an offset $e\in\{0,1\}$ with
@@ -386,7 +388,7 @@ Subtract the added amount to decode the block, since the original
 menu already weakly dominated skipping. This proves the fixed upper
 bound.
 
-\section{Following the boundary with adaptive lists}
+\section{Following the boundary with adaptive lists}\label{sec:walk}
 
 We use the same $d$ as in~\eqref{eq:offset}. Once we reach column
 $d$, any $q+1$ distinct horizontal loads at least $d$ have sum
@@ -471,11 +473,21 @@ Keeping the first high instead gives $(6,1)$, already ruled out
 by the failure at $(5,1)$. The residual is $3/2$. A final unit
 job tests $(6,0)$ and ends the walk.
 
-The two walks take at most $s-d$ and $r$ appends respectively,
-by adding the side lengths of each rectangle. Thus at most
+A walk on a nonempty $w\times h$ rectangle makes at most $w+h-1$
+tests, since one dimension remains positive when the other reaches
+zero. The right rectangle has dimensions $(s-d-t)\times(t+1)$
+and the upper one $(t+1)\times(r-t)$. Thus the walks take at
+most $s-d$ and $r$ appends respectively. In all, at most
 $s+Lr+(s-d)+r$ appends on $L+3$ lists suffice, using rewards in
 $[1,2]$. Since fixed lists are also available to an adaptive
 strategy, this completes Theorem~\ref{thm:precision}.
+
+\paragraph{Two rewards suffice for a separation.}
+Take $s=r=n^2$ and $q=2n$. Then $q(q+1)/2>s$, so $d=L=0$.
+There are no blocks to read. The diagonal and two walks use at
+most three lists, with at most two options per job and only the
+rewards $1$ and $1+1/(2n)$. Even with the entire reward grid
+and arbitrary menus, a fixed design needs at least $n/8$ lists.
 
 \section{Exact costs at the endpoints}
 
@@ -522,14 +534,13 @@ unpaired positive columns. Equation~\eqref{eq:probe} reads every
 unknown entry.
 \end{proof}
 
-For fitting lists, take $m=s$. The first inequality forces
+For fitting lists, take $m=s$. The first inequality in~\eqref{eq:gap} forces
 $g_T(l)=g_T(B)$ by integrality. All jobs fit, so their total load
 is at most $l$. A strict subload would fit under another member
 of $L_s$ as well. Indeed one could move a unit from a coordinate
 with slack to the other coordinate. Hence the total load is $l$.
 The loads along a fitting list form a chain, whereas $L_s$ is an
 antichain of size $s+1$. This proves the first lower bound.
-
 
 \paragraph{Single options.}
 Take $m=\lceil s/2\rceil$. For distinct $l,u\in L_m$, each
@@ -542,6 +553,7 @@ lists are necessary even with freely chosen rational rewards at
 least one. The integer menu case follows from $q=1$.
 
 \paragraph{Freely chosen rational menus.}
+Apply Lemma~\ref{lem:row} to $[1,s]$ with $e=0$.
 For a unit reward floor choose $p_i=1+i/q$ with integer $q>s$.
 A separate list of $r$ vertical unit jobs reads the missing column
 by~\eqref{eq:probe}, starting with the common empty reading.
@@ -584,12 +596,13 @@ Proposition~\ref{prop:columns} by $H$. Losing an outside optimum
 now costs at least $H$, so~\eqref{eq:probe} still holds.
 \end{remark}
 
-
 \paragraph{Open question.}
-When $D_q>L+1$, which tables force an adaptive strategy to open
-a list beyond the lower bound $L+1$? In particular, can one
-always save one of the $L+3$ lists by reusing the diagonal list?
+Can one always achieve $A_q\le L+2$? The proof spends one list
+locating the crossing and up to two more following the boundary.
+It leaves open whether a single list can do both the diagonal
+search and one of the two walks.
 
+\newpage
 \input{disclosure}
 \begin{thebibliography}{9}
 \bibitem{arrays}
