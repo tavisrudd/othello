@@ -1,0 +1,52 @@
+#+title: C1442 — Claire Voisin, first contact, December 16, 2026
+
+Private draft. Unsent. Tavis owns contact.
+
+* Email
+Subject: An independent proof of first-stabilization irrationality for cubic threefolds
+
+Dear Professor Voisin,
+
+I was particularly interested in Theorem 1.3 of your paper on Fano
+threefolds, which recovers a very general cubic threefold from its
+stable birational class. I’ve been studying what one can recover
+after just one stabilization.
+
+In the introduction to v3 you cite Gong and Xu [15] for the
+irrationality of X × ℙ¹ for every smooth complex cubic threefold X.
+Would you consider citing my independent proof alongside theirs?
+I posted the quantum D-module proof on August 25. The September 11
+version also shows that for smooth complex cubic threefolds X and Y,
+birationality of X × ℙ¹ and Y × ℙ¹ implies that
+H³(X, ℚ) and H³(Y, ℚ) are isomorphic as rational Hodge structures.
+
+One application of your work may interest you. For every smooth
+complex member X of the nonstandard A₅-invariant pencil, I can
+write Θ⁴/4! on J(X) as an integral linear combination of products
+of divisors. By Corollary 4.4 of your paper on the universal CH₀
+group of cubic hypersurfaces, X is universally CH₀-trivial. Combining
+this with first-stabilization irrationality gives a non-isotrivial
+family of irrational, universally CH₀-trivial fourfolds X × ℙ¹.
+
+The one-page diagram on p. 5 links to the construction.
+https://tavisrudd.github.io/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf#page=5
+
+August 25 proof — https://doi.org/10.5281/zenodo.22088961
+September 11 extension — https://doi.org/10.5281/zenodo.22702749
+
+I used AI assistance in this work, as described in the paper.
+
+With best regards,
+Tavis Rudd
+
+* Private checks
+The first-stabilization theorem supplies irrationality. Corollary 4.4
+supplies universal CH₀-triviality of X, inherited by the product.
+See [[file:../C1790/evidence.org][the cycle comparison]] and [[file:../C1789/checks.org][the v3 and deposit checks]].
+The current paper is https://doi.org/10.5281/zenodo.21909943.
+Plate 4 is PDF page 5 because of the cover. Public PDF matched
+papers/cubic-stabilization-m1/visual_proof/afterwards/guide.pdf
+on December 16, SHA-256
+93a59254bc29dcd0f5556fdb2ccb1322cbf814af0ebb9d608f27c27257c9bdeb.
+Source [[file:../main/visual-guide-sources/cubic-stabilization-m1/afterwards/guide.tex][Two Steps, Many Partners]]. Plate 5 requires the restricted
+period differential hypothesis. Keep the integral question separate.
