@@ -177,3 +177,104 @@ using it. Optimize the game value over those families. The least
 favorable pair can depend on the chosen family. For the unrestricted
 size-k family on any AME, the C1769 one-site mixture already works
 uniformly for k>m. For k≤m the normalized complement is indistinguishable.
+
+* One adversary even when the budget moves between copies
+:PROPERTIES:
+:ID: org:01a2804e-d8c9-7349-8f34-3f24e99aa5cd
+:ADDED: [2026-12-16 Wed 12:23]
+:END:
+
+Strengthen the AME conclusion above. Write ρ=|ψ⟩⟨ψ| and fix one traceless
+unitary per site (a cyclic shift suffices). Write τ for the uniform mixture
+of the n one-site error states and σ₀=(1−δ)ρ+δτ. This ONE alternative
+works for all budgets simultaneously. In fact for h=|S| the reductions obey
+\[
+ (\sigma_0)_S\ge(1-\delta\,v(h))\rho_S,\qquad
+ v(h)=\begin{cases}0& h\le m,\\ h/n& h>m.\end{cases}
+\]
+Above half, keep just the untouched terms. At or below half even a hit
+leaves the maximally mixed reduction unchanged. This replaces the
+separate small-budget alternative used in C1769 and C1771. It also
+strengthens the last paragraph of comparison.org. The error law before
+mixing does not depend on δ.
+
+Consider N independent copies of the same null or of the same unknown
+alternative with infidelity at least δ. Each outcome effect is supported
+on a subset of the Nn sites of size at most B, 0≤B≤Nn integral. The
+subset may vary with the leaf. If the copy sizes on that leaf are h_i,
+the preceding inequalities tensor. Every alternative transcript for the
+fixed σ₀ dominates the corresponding null transcript pointwise with factor
+\[
+ L(B)=\min_{\sum h_i\le B}\prod_i(1-\delta v(h_i)).
+\]
+Thus Z(1−L(B)) simulates the full transcript on the fixed pair. Conversely
+choose any minimizing allocation, run the single-copy optimal tests and
+report any detection. This detects every permitted alternative with
+probability ≥1−L(B) and never rejects the null. Independent copies are
+essential. Joint measurements within the support condition and changing
+the allocation along a classical branch cannot improve the minimax ROC,
+which is 1−(1−α)L(B).
+
+There are at most two candidate allocations. Set B=an+b, 0≤b<n.
+The first uses a full copies. The second uses exactly a+1 active copies,
+each between m+1 and n sites, and spends all B. Include it only if
+a+1≤N and (a+1)(m+1)≤B. Start that list full and remove n−b sites
+from the last slots, taking up to m−1 from each in turn.
+
+Proof. Zero all sizes at most m. If at most a active slots remain,
+filling a slots gives a product no larger. With at least a+1 active
+slots, first shrink the smallest to m+1 by transferring its excess
+to larger slots, then redistribute the remaining m+1 as well whenever
+there are more than a+1 active slots. There is room because the remaining
+slots have total capacity at least (a+1)n. Each transfer from a smaller
+to a larger slot reduces or preserves the affine product, by multiplying
+the two factors. Use the affine continuation through subthreshold
+intermediate values during the transfer. The endpoints are feasible.
+With a+1 left, spend the remaining budget, then concentrate by the same
+transfers, preserving the lower bound m+1. This gives the stated list.
+
+Thus if b≥m+1 simply test one additional b-slot. For 2≤b≤m and a≥1
+compare a full tests with a−1 full and two sizes m+1,m+b−1. The latter
+is weakly better for δ≤nb/((m+1)(m+b−1)), the former weakly better
+above it, by expanding the last two factors. At b=1 the second choice
+requires a≥2 and uses a−2 full plus n−1,m+1,m+1. For example m=2,
+N=3,B=9 compares (4,4,0) with (3,3,3). Their miss bounds are
+(1−δ)² and (1−3δ/4)³. Spreading wins for sufficiently small positive
+δ by the linear terms, whereas concentrating wins at δ=1. Thus a
+single least favorable error ensemble does not imply one best allocation
+for every infidelity threshold.
+
+* Why the halves matter
+:PROPERTIES:
+:ID: org:01a2804e-d8c9-7349-8f34-3f23f94fbcf7
+:ADDED: [2026-12-16 Wed 12:23]
+:END:
+
+For any stabilizer target and canonical tests on arbitrary supports,
+the pass norm off target is the maximum total weight of a subfamily whose
+local stabilizers together generate a proper subgroup of the stabilizer.
+Indeed these and only these families admit a common nontrivial annihilating
+character. The same statement works off a stabilizer code. The two-half
+formula replaces this rank calculation by incidence alone.
+
+Terra's obstruction to doing that in general is already visible on six
+sites. Over F₇ use the uniform state on the evaluations of quadratics
+(degree ≤2) at ±1,±2,±3. Any three positions determine a polynomial,
+so tracing the other three gives identity divided by 7³. X shifts by
+the code and Z phases by its dual stabilize this state. The two generator
+matrices have columns proportional to (1,x,x²) in their respective
+bases. Indeed multiply the second set of columns by
+\(u_x=1/\prod_{y\ne x}(x-y)\). The sum of u_x x^j vanishes for
+0≤j≤4 by comparing degree-five coefficients in Lagrange interpolation.
+This proves duality by orthogonality and dimension.
+
+Omit one of three disjoint pairs uniformly. Passing the test omitting
+a pair means that both syndrome functionals vanish on stabilizers
+zero there. In coordinates each functional must belong to the span
+of those two columns, by the annihilator of a kernel. Thus three
+concurrent projective chords allow a nonzero syndrome passing everything.
+Otherwise the pass norm is 2/3 since any two lines meet. The opposite
+pairs give parallel chords y=1,4,2 in the affine (x,y) chart, concurrent
+at infinity. Replace the first two pairs by (1,2) and (−1,−2). Their
+lines y=±3x−2 meet off y=2. The gap changes from zero to 1/3 on the
+same state with the same abstract incidence pattern.
