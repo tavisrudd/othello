@@ -1,0 +1,235 @@
+#+title: C1699 | Two traces of the labelled graph at common levels
+#+date: 2026-12-15
+
+* Result and conventions
+:PROPERTIES:
+:ID: org:01a27c8d-ad7e-76b7-8396-e9287cf3060e
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+This proves the two partial norm formulas of
+[[file:../C1690/two-place.org][the determinant criterion]] at the generic levels, including
+the degrees. It uses the generic determinant action, and for
+the final scalar formulas the same spherical comparison as
+that criterion. It does not require a specialization of the
+labels at the moving place. The result is an equality of
+cycles before taking classes.
+
+Write F for the working CM field, H for the indefinite six-group,
+G for the seven-group. Use the neat paired levels of
+=papers/sym5-fano-selmer/sections/06c-odd.tex=, including the
+same raised level at w throughout. At a selected split factor i
+over \(Q_i\) write \(H_i=\mathrm{GL}_6(K)\),
+\(G_i=\mathrm{GL}_7(K)\), \(K=\mathbf Q_{Q_i}\),
+\(O=\mathbf Z_{Q_i}\). The embedding is on the first six
+coordinates. Both levels there are standard maximal compact.
+Nothing changes at the other factors over the same rational prime.
+
+For \(J\subset\{1,2\}\) let \(z_J\) have odd translation \(z_j\)
+at the marked factors j and identity elsewhere. Its graph source
+has level
+\[
+       U_J=K_H\cap z_J K_G z_J^{-1}
+\]
+under the embedding in G. The graph sends the finite coordinate x
+to \((x,xz_J)\) at the original target levels. Use these
+actual intersection levels, even if the maps to the product
+are not injective. A cycle always means the proper pushforward
+of the fundamental cycle with all its multiplicities.
+
+Use the determinant labels of [[file:../C1690/untwist.org][the ray construction]].
+Write \(Z_J(\beta)\) for the graph from the open and closed part
+where \((\chi_j(\det x))_{j\in J}=\beta\). This is insensitive to
+\(U_J\) by the marked determinant condition and triviality on all
+other local compacts. Use the canonical model action on the even
+determinant, indexing each \(\Gamma_j\) so \(\gamma Z_J(\beta)=
+Z_J(\gamma\beta)\). Indeed the determinant of the unitary
+cocharacter uses the one noncompact embedding with exponent
+one up to sign. Its reflex norm is the ratio of an idele to
+its conjugate up to inversion. This convention absorbs the
+Artin sign. The two cyclic fields are independent by inertia.
+Work over their compositum L, including for cycles defined
+over smaller fields.
+
+* Forgetting a coordinate
+:PROPERTIES:
+:ID: org:01a27c8d-ad7e-76b7-8396-e927a038e120
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Fix \(i\in J\), let \(R=J\setminus\{i\}\), and write
+\(\delta=(\chi_j(\pi))_{j\in R}\) with \(\pi=Q_i\) in
+the chosen first split branch of the local determinant torus
+and identity away from i. Thus a local matrix of determinant
+valuation d shifts the retained label by \(\delta^d\).
+The usual empty product conventions apply.
+
+For any orbit X of lattice pairs \((A,B)\) under \(H_i\)
+take representatives \(A=O^6,\ B=zO^7\). Use the graph with
+odd translate z at i and \(z_R\) elsewhere, keeping just the
+R-label \(\beta\). Denote this cycle by \(Z_X^R(\beta)\).
+The level at i is the stabilizer \(J_X\) of the pair in \(H_i\).
+A new normalized representative changes the parametrization
+by an integral even matrix, so the label and cycle do not
+change. In particular the diagonal orbit \(D_0\) gives
+\(Z_R(\beta)\). The marked orbit \(X_i\) gives
+\[
+    N_i Z_J(1)=Z_{X_i}^R(1),\qquad
+       N_i=\sum_{\gamma\in\Gamma_i}\gamma .                 \tag{1}
+\]
+This forgets a label, not a level. The disjoint union of
+the pieces with retained label 1 is precisely the right-hand
+source, still with the full pair stabilizer at i.
+
+* The common-level count
+:PROPERTIES:
+:ID: org:01a27c8d-ad7e-76b7-8396-e92662b714f2
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Write \(b^\vee=(-b_7,\ldots,-b_1)\) for the reversed negative
+tuple and \(s(a)=\sum a_j\). Use Hecke operators \(T_a\) on H
+and \(T_{b^\vee}\) on G acting by pullback at the changed
+right coset and trace to the original one. In the span
+\(p_1,p_2\), \(p_1\) records the endpoint, \(p_2\) the old
+pair. Thus the action is \(p_{1*}p_2^*\). The common level
+for a representative h of the product coset is
+\(K_{\rm prod}\cap h K_{\rm prod}h^{-1}\), with the second
+map given by right translation by h. Put
+\(T_{a,b}=T_a\boxtimes T_{b^\vee}\).
+For the multiplicity
+\[
+ c_{a,b}(X)=\#\{ C:\operatorname{inv}(C:A)=a,\
+           \operatorname{inv}(B:C\oplus O)=b\}
+\]
+of (2) in the determinant criterion, the precise identity is
+\[
+ T_{a,b} Z_R(\beta)
+   =\sum_X c_{a,b}(X) Z_X^R(\beta\delta^{-s(a)}).            \tag{2}
+\]
+
+Indeed pull the Hecke span back along the source of \(Z_R\)
+on the \(p_2\) side. Flat base change for cycles applies since
+the generic level maps are finite étale. At i the old pair is
+\((C,C\oplus O)\), the endpoint is \((A,B)\), and the two
+relative positions are exactly the displayed ones. In particular
+the old odd lattice in a B-frame has tuple \(b^\vee\).
+There is no marking of a basis of C, since each projection
+records a coset modulo its own level.
+
+Here is the decomposition of this pullback. Fix the old
+standard pair first. The endpoint choices form the finite set
+of cosets for the fibre of \(p_2\), with the old even compact
+acting diagonally. Each orbit gives one source with the old
+level intersected with the stabilizer of that endpoint. To
+see this directly, in complex uniformization represent the
+old point by its domain coordinate and finite coordinate x.
+The fibre over it consists of the endpoint choices in the
+x-frame. Changing x on the right by the old source level
+acts on the choices by this compact action. Fixing one
+choice thus replaces that level by its stabilizer. Rational
+left action changes the frame and the point together. There
+are no residual stabilizer weights, since at neat level the
+intersection with a rational stabilizer compact at infinity
+is finite and torsion-free. For the unitary datum the centre
+is compact at infinity too. This describes a disjoint union
+of covers, without requiring that any cover be connected.
+
+Equivalently the orbits are \(H_i\)-orbits of triples
+\((A,B,C)\) as above, since \(H_i\) is transitive on old
+lattices C. Now fix the endpoint representative \(A=O^6\),
+\(B=zO^7\). Over X the triples are indexed by the
+\(J_X\)-orbits of C. Write \(C=uO^6\) in this endpoint frame.
+The old even argument is \(xu\) for endpoint argument x.
+Its retained label is the endpoint label times
+\(\delta^{s(a)}\). Thus the old condition \(\beta\) pulls
+back from the same endpoint condition for every such C.
+Forgetting C is the ordinary projection with i-level
+\[
+       J_X\cap u\mathrm{GL}_6(O)u^{-1}\ \longrightarrow\ J_X .
+\]
+It has degree the index of the left group in the right, also
+over the indicated open and closed part. Summing the indices
+gives the cardinality of the set of C, precisely \(c_{a,b}(X)\).
+The final map from the endpoint is the graph for X. This proves
+(2), including any degree already present in the endpoint
+pushforward. Counting the orbit of B again would be incorrect.
+
+The calculation over complex points identifies the algebraic
+pushforward cycles: on each source it describes the finite
+étale covers and their maps over the target, hence the generic
+degrees on each image. Equality descends to L since base
+change on the free group of cycles is injective. Equivalently
+one can do this at each auxiliary PEL index. Both translations
+are in the unitary factors and leave the line level and index
+unchanged. On the relative product the two independent choices
+of coset are in that same fibre. The finite degrees computed
+above apply in each fibre, and the identities commute with
+translation of the index. Passing to the invariant family by
+evaluation at one index introduces no torus order.
+
+* Both identities and the arithmetic edge
+:PROPERTIES:
+:ID: org:01a27c8d-ad7e-76b7-8396-e9259556df7e
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Use the integral triangular inversion in the relative spherical
+calculation of [[file:../C1690/two-place.org][the criterion]]. Write the marked indicator
+as \(\sum_{a,b} n_{a,b}\,c_{a,b}\), with finite integral support.
+Equations (1) and (2) give
+\[
+ N_i Z_J(1)
+    =\sum_{a,b}n_{a,b}\,\delta^{s(a)} T_{a,b} Z_R(1).          \tag{3}
+\]
+Here \(\delta\) acts by Galois translation in the retained
+coordinates. Thus the correction has the *positive* exponent
+for our old-to-endpoint convention. Opposite reciprocity
+reverses the group-ring indexing. Comparing (2) also gives
+a direct check by setting \(a\) central and \(b=0\), when
+\(C=\pi^{a_1}A\) is unique. No assumption on splitting
+between the two ray fields at the other marked prime enters.
+
+Apply the arithmetic cycle class, localization and degree-one
+edge of =papers/sym5-fano-selmer/sections/06c-boundary.tex= over
+L. These maps commute with the two Hecke actions by proper
+trace, étale pullback and functoriality of the base filtration.
+They commute with Galois transport and restriction, so (3)
+holds on the classes restricted from their label fields.
+Use the same odd functional and the same even coefficient
+map for every label. Suppose they intertwine these spherical
+operators with the prescribed characters \(\phi_1,\phi_0\)
+on the respective cohomologies modulo \(\varpi^m\). Define
+\[
+ P_{i,J}=\sum_{a,b} n_{a,b}\,
+          \phi_0(T_a)\phi_1(T_{b^\vee})\delta^{s(a)} .
+\]
+Then on the contracted classes in \(H^1(L,T_m)\)
+\[
+ N_1 b_{12}=P_{1,12} b_2,\qquad
+ N_2 b_{12}=P_{2,12} b_1,\qquad N_i b_i=0 .
+\]
+Indeed each augmentation is the unweighted marked polynomial.
+It vanishes by (4) of the criterion: both root lists have root
+one modulo the precision, a property invariant under reversing
+a coset. For the weaker elliptic prescription use
+[[file:../C1690/finite-moment.org][the determinant test]]. In the singleton relation the retained
+group is trivial, so the polynomial itself is zero. The two
+orders of iterated norm agree and give zero.
+
+* Scope and remaining check
+:PROPERTIES:
+:ID: org:01a27c8d-ad7e-76b7-8396-e924b562364a
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+This proves the common-level assertion independently of the
+row on the special fibre. For any fixed finite list of moving
+places one may use the cofinite comparison of the criterion,
+choosing both marked primes beyond the combined omissions.
+For preassigned primes the generic cycle identity (3) is
+unconditional on that comparison. Its scalar specialization
+still needs the actual intertwining at those primes. In
+particular the count does not establish uniform split
+polynomial compatibility in the moving level. Nor does it
+decide the nonvanishing of the mixed moment.
