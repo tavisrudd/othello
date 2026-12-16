@@ -1,0 +1,21 @@
+{
+  "given_central_zero": {
+    "cutoff": 14600000000,
+    "ordinary_second_derivative": [
+      "19.92975911145",
+      "19.92975914633"
+    ],
+    "relative_error_upper_bound_with_heights": "9e-10"
+  },
+  "twist_minus_eight": {
+    "conductor": 4960922981584896,
+    "cutoff": 990000000,
+    "good_prime_count": 50364706,
+    "lower_bound": "0.50497",
+    "tail_upper_bound": "0.000264",
+    "truncated_interval": [
+      "0.50523797",
+      "0.50523798"
+    ]
+  }
+}
