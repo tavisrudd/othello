@@ -1,0 +1,125 @@
+#+title: C1797 · A second order-two fibre by a single companion
+
+* Result and proof map
+:PROPERTIES:
+:ID: org:01a280ea-07cb-749d-8e28-b9163271bd2b
+:ADDED: [2026-12-16 Wed 15:12]
+:END:
+
+For u = 3/2 and \(E:y^2=x^3-3024x-26136\), the computer-assisted
+argument gives
+\[
+       \operatorname{ord}_{s=3} L(\operatorname{Sym}^5 E,s)=2
+\]
+on the following explicit evidence. Use the geometric, regulator,
+automorphic and reciprocity inputs of the cited proofs, the
+finite graph counts, the truncated −8 twist sum of C1555 and
+the two truncated enclosures for \(D_M,L_M\) in H2 of
+=sym5-fano-second-fibre= v0.4.2. The local proof supplies H3
+with the local compatibility imports. H1 is unnecessary. The new
+tail proofs replace the native tail estimates. No estimate for
+how close the untwisted central value is to zero enters.
+
+1. [[file:transfer.org][The 89-adic implication]]. A nonzero product of the two
+   central factors for 1 and −8 forces the rational finite group
+   at 89 to vanish. This uses the proof of quadratic transfer in
+   =sym5-fano-selmer=, with a full order-eleven scalar test,
+   a split coefficient place and a real cyclic layer of degree 89.
+2. [[file:graph.org][The class]]. The direct half-trace evaluates at 257 to
+   (191,211) of order 89. The full trace doubles it. Thus a
+   primitive finite class survives rationally. This forces a zero
+   of the product before evaluating either factor.
+3. [[file:analytic.org][The single twist]]. The truncated −8 value exceeds 0.50523.
+   Even the elementary two-arm bound 1/8 leaves a positive value,
+   so \(L_1(3)=0\). The even completed equation then kills the
+   linear term. Ordinary differentiation and the truncated direct
+   sums give \(19.92975911145<L_1''(3)<19.92975914633\).
+
+The analytic order is therefore the dimension of the subspace
+exhibited at seven in =sym5-fano-family= v0.11.0, prop:second-fibre.
+That proposition gives a lower bound. The full Selmer dimension is
+still unbounded above by this argument at either coefficient prime.
+The graph at 89 supplies one direction. There is no second Bloch–Kato
+rank equality here.
+
+* Validation and limitations
+:PROPERTIES:
+:ID: org:01a280ea-07cb-749d-8e28-b915db697421
+:ADDED: [2026-12-16 Wed 15:12]
+:END:
+
+At 798b79331 the two input reports give exact commands, fingerprints,
+versions, assumptions and independent controls. Full geometric preflight,
+four deterministic enumerations and independent elliptic transport
+passed. There is no second implementation of the full enumeration.
+The compact analytic block at SHA-256
+32cda9b579ef5c7dbce9e749848ac448f9cb04bb0a20bdbc5277875d8818e7a2
+was also extracted again and passed, including the public bounded
+checks and the rational tail and interval assertions. The proof retains
+the finite sums as computational inputs. It does not turn trace checks
+into independent verification of every kernel evaluation or accumulation.
+The original twist executable was unavailable at its recorded path.
+The bounded spot check used the separately hashed executable recorded
+in analytic.org. No new billion-term summation was run.
+
+Zero external full-text reads. Newton and Thorne, Symmetric power
+functoriality for holomorphic modular forms, II, partial, arXiv:2009.07180
+v2, cached text lines 25–40, SHA-256
+0f08214ebe03344c2e2851be76c49213dc4adf7928ff561610b674c423a2a6bf.
+The definition before Theorem A includes every place, and non-CM
+holds by multiplicative reduction. Remaining imports use the named
+local proofs, secondary only here. Partial reads of =sym5-fano-selmer=
+06b–06f at the comparisons in transfer.org, the common-tail statement
+of =odd-symmetric-nonvanishing=, the second fibre and analytic sections
+cited above, and the internal calculations linked in the three notes.
+No novelty verdict or full reconstruction of the imported theorems.
+
+* Referee disposition
+:PROPERTIES:
+:ID: org:01a280ea-07cb-749d-8e28-b914e3a69da2
+:ADDED: [2026-12-16 Wed 15:12]
+:END:
+
+Verified session metadata and turn contexts. Independent cold contexts,
+both gpt-6.3-astra, no model diversity. These are research reads.
+
+- Transfer at cd87cc0f2, 01a280e5-e8d5-7053-99f3-351ee006024e.
+  Accept with minor clarifications. The reviewer checked the
+  prime-dependent steps including interpolation, the six-cycle and
+  component argument, and found no further dependence on seven or
+  29. The proof depends on the cited parent argument for exposition.
+  Distinguished the perturbation from u, made the scalar action
+  explicit and added the socle bound on the conormal generators.
+- Combined argument at 20ec2f0df, 01a280e7-65a5-7f20-ba50-5152b2c5d138.
+  Minor revision. The reviewer accepted the graph and analytic
+  interfaces and highlighted the finite computation boundary.
+  Retained it in the statement above. Replaced the obsolete
+  biquadratic aside with the actual degree-178 field and inserted
+  the arithmetic shift before continuation. The same reviewer
+  accepted the revised passages at 798b79331, including the
+  elementary tail. Neither read substitutes for review of an
+  assembled manuscript and its evidence.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a280ea-07cb-749d-8e28-b913822ea859
+:ADDED: [2026-12-16 Wed 15:12]
+:END:
+
+The ej and tt pass explains the three apparent extra requirements.
+The old three twist values were an artifact of a biquadratic choice.
+The degree-89 real layer only needs one imaginary companion because
+continuation propagates both seeds. The order-seven scalar merely
+has to defeat permutations of six letters while preserving a cycle
+of length six. Eleven does both. Finally the central zero removes
+the unknown scalar term from the moment formula, leaving the finite
+correction \(-C L_M\). This dispenses with the separate 20-billion
+scalar evaluation. The short zeta bound additionally checks the sign
+of the companion without fine tail arithmetic.
+
+With H1 the conditional quotient agrees with \(405/29^3\) to relative
+error below \(9\cdot10^{-10}\). Its exact value and the arithmetic
+rank upper bound remain open. No unrelated discovery arose. For DOI
+preparation recommend one revision of =sym5-fano-second-fibre=,
+with the comparison proof and portable evidence attached. No paper,
+mirror, tag or DOI changed on this card.

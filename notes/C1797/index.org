@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1797
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1796 first recommendation for sym5-fano-second-fibre
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 15:04]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 15:12]
+  Note: Establish the second-fibre order-two argument on explicit finite inputs
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,15 +39,17 @@ Specialize reciprocity to 89 and isolate the central order at u=3/2
 
 Own notes/C1797 only. Check the 89 comparison, graph class and twist evidence independently. No paper or mirror edits.
 
-* TODO Specialize reciprocity to 89 and isolate the central order at u=3/2
+* DONE Specialize reciprocity to 89 and isolate the central order at u=3/2
 :PROPERTIES:
 :ID: org:01a280e2-4fb0-75c1-b3ce-d85476a6cd05
 :ADDED: [2026-12-16 Wed 15:04]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 15:12] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+Check the rational 89 implication, primitive graph and twist. Require combined review and an explicit numerical trust boundary.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+[[file:2026-12-16-report.org][Proof map, evidence and referee disposition]].
