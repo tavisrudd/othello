@@ -22,9 +22,9 @@ pdftitle={Which Information Profiles Can Finite Channels Realize?}]{hyperref}
 Two dependent input blocks pass through independent copies of the same
 channel. What fraction of their mutual information survives? We ask
 which fractions a single input law can realize simultaneously for a
-finite list of channels. We prove that the less noisy order gives all
-constraints in the closure and that every relative interior point
-occurs at finite block length. The proof combines secret sharing with
+finite list of channels. We prove that the closure of the attainable
+profiles is the polytope cut out by the less noisy order. Every point
+in its relative interior occurs at finite block length. The proof combines secret sharing with
 a continuous choice of the entropy of each secret. For profiles with
 no intermediate ties between distinct comparable classes in this order,
 we give exact tests for finite realization. These tests yield a decision
@@ -95,6 +95,9 @@ Theorem~\ref{thm:ends} separates exact requirements at zero and one
 from intermediate values. Requiring both endpoints brings in the
 following problem. Can one transmit a bit with zero error to one
 observation while giving another exactly the same law for either bit?
+Wiese et al.~\cite[Eq.~(2)]{Wiese} require each possible output at the
+second receiver to be compatible with at least two messages. For a bit
+this means equal supports. Here we require equal probabilities as well.
 We give a finite decision in the deterministic receiving case,
 quantify the length required for binary observations, and treat
 a class of noisy receivers in Section~\ref{sec:rank-two}.
@@ -105,8 +108,9 @@ for generic tables.
 The coordinate projection problem comes from the upper-set cut
 criterion of \cite[Theorem~1]{cut}. That criterion and its secret
 sharing argument motivate our question for fixed noisy channels.
-The order and its tensorization are classical
-\cite[Proposition~2 and the discussion following it]{MP}.
+K\"orner and Marton \cite{KM} introduced the less noisy order.
+For tensorization see Makur and Polyanskiy
+\cite[discussion following Proposition~2]{MP}.
 Rauh \cite[Theorem~1]{Rauh} records the availability of arbitrary
 access structures with prescribed secret entropy when the shares
 can be designed freely. Zou, Liang, Lai and Shamai \cite[discussion before Theorem~1]{Zou}
@@ -127,11 +131,11 @@ fresh. Repeat on both sides. In particular equivalent channels
 always give the same coordinate.
 
 \subsection{Separating a pair}
-We give the one-bit argument behind the construction. It is the
-usual random coding and output approximation argument for a wiretap
-channel, as in the resolvability approach of Bloch and Laneman
-\cite{BL}. The uniformity in the prior will allow the bit entropy
-to vary continuously.
+Csisz\'ar and K\"orner \cite[Corollary~3]{CK} identified $A\not\le B$
+as the condition for positive secrecy capacity with receiver $A$ and
+eavesdropper $B$. We need only one bit, with a total variation bound
+that holds as its prior varies. We give the argument using channel
+resolvability as in Bloch and Laneman \cite{BL}.
 
 \begin{lemma}\label{lem:pair}
 If $A\not\le B$, a randomized encoder of a bit can make both conditional
@@ -169,6 +173,13 @@ distances.
 \end{proof}
 
 \subsection{From a pair to an upper set}\label{sec:share}
+For several receivers and one eavesdropper, Agentic Information Theory
+\cite[Claims~1--2]{AIT} reports that positive secrecy capacity for each
+pair suffices for positive common secrecy capacity under weak secrecy.
+We use the same
+idea of encoding one message independently for each receiver. To
+handle several eavesdroppers, we also split the message within each row.
+
 Let $U$ be upward closed, containing $\mathbf1$ and excluding $\mathbf0$.
 Call its members authorized. For each authorized $A$ make a row
 of slots, one for each unauthorized $B$. In that row split a bit $S$
@@ -276,7 +287,8 @@ this recovers the subset criterion of \cite{cut}.
 For rational channel tables one can determine the order effectively.
 The comparison $A\le B$ means that $p\mapsto H(pB)-H(pA)$ is concave,
 since a Jensen gap is exactly the difference of the two informations.
-This is the van Dijk criterion in \cite[Proposition~2]{MP} up to
+This is the criterion of van Dijk \cite{vD}, as stated in
+\cite[Proposition~2]{MP}, up to
 an affine function. Equivalently, for every interior input law $p$
 and every row $z$ of sum zero,
 \[
@@ -433,6 +445,10 @@ arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
 
 \begin{thebibliography}{99}
+\bibitem{AIT}
+Agentic Information Theory,
+\href{https://www.gokhanmergen.com/agentic-information-theory/problems/multi-receiver-wiretap-channel.html}{\emph{Secrecy Capacity of the Multi-Receiver Discrete Memoryless Wiretap Channel}},
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/75c57d65418cb33e3afd7747dd1a2a4d792df3d8/attempts/multi-receiver-wiretap-channel/2026-12-06-gemini-4-neon-ceg-sharp-gap-and-positivity.md}{unrefereed note of 6 December 2026}.
 \bibitem{cut}
 anadim, \emph{Polynomial-Time Up-Set Cut Test for Single-Letter
 Optimality and Exact Refinement-Chain Caps},
@@ -440,6 +456,13 @@ Optimality and Exact Refinement-Chain Caps},
 \bibitem{BL}
 M. R. Bloch and J. N. Laneman, \emph{Strong Secrecy from Channel Resolvability},
 \href{https://arxiv.org/abs/1105.5419v3}{arXiv:1105.5419v3}.
+\bibitem{CK}
+I. Csisz\'ar and J. K\"orner,
+\href{https://doi.org/10.1109/TIT.1978.1055892}{\emph{Broadcast Channels with Confidential Messages}},
+IEEE Trans. Inform. Theory 24 (1978), 339--348.
+\bibitem{KM}
+J. K\"orner and K. Marton, \emph{Comparison of Two Noisy Channels},
+in Topics in Information Theory, North-Holland, Amsterdam, 1977, 411--423.
 \bibitem{LSS}
 L. Lov\'asz, M. Saks and A. Schrijver,
 \href{https://ir.cwi.nl/pub/53/0053D.pdf}{\emph{A correction: Orthogonal representations and connectivity of graphs}},
@@ -455,6 +478,15 @@ Entropy 19 (2017), 601.
 B. Rassouli and D. G\"und\"uz,
 \emph{On Perfect Privacy},
 \href{https://arxiv.org/abs/1712.08500v8}{arXiv:1712.08500v8}.
+\bibitem{vD}
+M. van Dijk,
+\href{https://doi.org/10.1109/18.556128}{\emph{On a Special Class of Broadcast Channels with Confidential Messages}},
+IEEE Trans. Inform. Theory 43 (1997), 712--714.
+\bibitem{Wiese}
+M. Wiese, T. J. Oechtering, K. H. Johansson, P. Papadimitratos,
+H. Sandberg and M. Skoglund,
+\emph{Secure Estimation and Zero-Error Secrecy Capacity},
+\href{https://arxiv.org/abs/1612.05552v2}{arXiv:1612.05552v2}.
 \bibitem{Zou}
 S. Zou, Y. Liang, L. Lai and S. Shamai (Shitz),
 \emph{An Information Theoretic Approach to Secret Sharing},

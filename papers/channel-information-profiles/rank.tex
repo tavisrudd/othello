@@ -3,18 +3,18 @@
 Suppose the rows of $B$ are distinct and have linear rank two.
 They lie on a line, since they have mass one. We identify each letter
 with the affine coordinate of its row. Call two words separated if at
-some position their letters form an edge of $H$, the graph of disjoint
-$A$-supports. Write $G$ for its complement, the overlap graph.
+some position their letters form an edge of $\overline G$, where $G$
+joins letters whose $A$-supports overlap.
 
 \begin{theorem}\label{thm:rank-two}
-Under these assumptions, let $v$ have at least two neighbors in $H$.
+Under these assumptions, let $v$ have at least two neighbors in $\overline G$.
 Then $D(A,B)$ fails exactly when $v$ is an endpoint of the convex hull
-of the rows of $B$ and every edge of $H$ meets $v$.
+of the rows of $B$ and every edge of $\overline G$ meets $v$.
 \end{theorem}
 
 In particular, adding an isolated vertex beyond the center of a star
 can make perfect separation possible. If no vertex has two neighbors,
-$H$ is a matching with possible isolated vertices. In that case
+$\overline G$ is a matching with possible isolated vertices. In that case
 Theorem~\ref{thm:signed} rules out perfect separation for almost every
 choice of the row coordinates.
 
@@ -127,7 +127,7 @@ This gives $W_0$ and completes the construction.
 Allow each of the two input distributions in $D(A,B)$ to have signed
 real weights summing to one. Keep the separation requirement on their
 supports and the equality of their output laws at $B$. A biclique in
-$H$ consists of disjoint nonempty sets $X,Y$ with all cross edges present.
+$\overline G$ consists of disjoint nonempty sets $X,Y$ with all cross edges present.
 
 Write $m=|\mathcal X|$ and $r=\operatorname{rank} B$. Call the rows
 \emph{generic} if in some linear coordinates on their span with mass
@@ -140,13 +140,13 @@ nonzero polynomials.
 
 \begin{theorem}\label{thm:signed}
 For generic rows, signed separation at some finite length is equivalent
-to a biclique in $H$ with $|X|+|Y|>r$. In that case one use suffices.
+to a biclique in $\overline G$ with $|X|+|Y|>r$. In that case one use suffices.
 Otherwise at every length the two spans of $B$-output rows for any
 two separated word sets intersect only at zero.
 \end{theorem}
 
 For the obstruction, we will replace the real rows by complex vectors
-orthogonal on $H$ while preserving the ranks of every family of word
+orthogonal on $\overline G$ while preserving the ranks of every family of word
 tensors. The theorem of Lov\'asz, Saks and Schrijver
 \cite[Theorem~1]{LSS} supplies an initial real representation. The
 freedom to vary a complex vector and its conjugate independently
@@ -166,11 +166,11 @@ Now suppose there is no such biclique. If $r=m$, independence of
 the rows gives independence of all word tensors of each fixed length.
 Otherwise $G$ is $(m-r)$-vertex-connected. Indeed, deleting fewer
 than $m-r$ vertices and splitting the remaining components into two
-nonempty groups would give a forbidden biclique in $H$.
+nonempty groups would give a forbidden biclique in $\overline G$.
 
 We seek $z_i\in\mathbb C^r$ with all $mr$ entries algebraically
 independent over $\mathbb Q$ and $z_i^*z_j=0$ on each edge $ij$ of
-$H$. To see why this suffices, divide each vector by its first entry.
+$\overline G$. To see why this suffices, divide each vector by its first entry.
 All the remaining ratios together are algebraically independent.
 Clearing denominators in a putative polynomial relation gives a
 nonzero polynomial in the original entries, as specialization of
@@ -185,7 +185,7 @@ substitution. A common output of mass one would contradict it.
 
 To construct the vectors, apply (i) implies (iii) of
 \cite[Theorem~1]{LSS} to $G$ in dimension $r$. We obtain real unit
-vectors $u_i$ orthogonal across $H$ such that the $H$-neighbors of
+vectors $u_i$ orthogonal across $\overline G$ such that the $\overline G$-neighbors of
 each vertex have linearly independent vectors. Near $u$ impose only
 the orthogonality equations, allowing lengths to vary. Write
 $z_i=a_i+\mathrm{i}b'_i$ in real coordinates and impose the real
@@ -197,7 +197,7 @@ real polynomial equations and make the invertible linear change
 Taking the real-part equation plus or minus $\mathrm{i}$ times the
 imaginary-part equation gives the two orientations of each edge,
 \[
- y_i^{\mathsf T}x_j=0\qquad (j\text{ a neighbor of }i\text{ in }H).
+ y_i^{\mathsf T}x_j=0\qquad (j\text{ a neighbor of }i\text{ in }\overline G).
 \]
 At $x=y=u$ the derivative in $y$ alone is onto. Its block at $i$
 has the independent rows $u_j^{\mathsf T}$ for those neighbors.

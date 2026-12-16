@@ -53,7 +53,7 @@ Conversely, use a common fair bit to choose the witness law and draw
 the two words independently from it. The bit is recoverable at $A$
 on both sides, and the two $B$ outputs are independent.
 
-Taking $\delta=2^{-k}$ for $k\ge3$ gives $N=\Theta(2^k)$ with a
+Taking $\delta=2^{-k}$ for $k\ge2$ gives $N=\Theta(2^k)$ with a
 four-letter alphabet and a rational table of $O(k)$ bits.
 More generally, the two classes of input letters can allow different
 ranges of noise. A change of coordinates reduces both ranges to one
@@ -61,7 +61,7 @@ parameter.
 
 \begin{theorem}[Binary observations]\label{thm:binary}
 Let $A$ be a nonconstant deterministic bit and $B$ have binary output.
-For $i=0,1$ let $P_i$ be the convex hull of the probabilities
+For $i=0,1$ let $I_i$ be the convex hull of the probabilities
 $B(1\mid x)$ over $x\in\mathcal X$ with $A(x)=i$.
 If the intervals intersect, the shortest witness length is one.
 If they are disjoint and either is a singleton, $D(A,B)$ fails.
