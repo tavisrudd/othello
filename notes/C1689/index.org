@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1689
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis accepted the recommended bounded precision pass before DOI for ordered-allocation-tests.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27c2d-77a0-70d5-900f-41210eafd6eb
+:ADDED: [2026-12-15 Tue 17:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 17:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1689 — Determine the list count for rational rewards on a fixed grid
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c2d-77a0-70d5-900f-4120ffbb48c9
+:ADDED: [2026-12-15 Tue 17:08]
+:END:
+
+Determine the list count for rational rewards on a fixed grid
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c2d-77a0-70d5-900f-411f90c2dbe2
+:ADDED: [2026-12-15 Tue 17:08]
+:END:
+
+Own notes/C1689/ and lifecycle paths. Private analysis of the fixed denominator
+question in [[file:../../papers/ordered-allocation-tests/main.tex][ordered-allocation-tests]] at d77304b6b.
+Preserve exact observations, positive rewards in (1/q) Z at least one,
+free skips, immutable menus and independent fresh lists.
+
+* TODO Determine the list count for rational rewards on a fixed grid
+:PROPERTIES:
+:ID: org:01a27c2d-77a0-70d5-900f-411e68280a9f
+:ADDED: [2026-12-15 Tue 17:08]
+:END:
+
+Derive matching bounds or record the best proved ranges and obstruction,
+with independent checks and a recommendation before DOI. No release.
