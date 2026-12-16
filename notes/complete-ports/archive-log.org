@@ -54,6 +54,7 @@
 - [2026-12-16 Wed 12:05] [[file:../C1760/index.org][C1760]] — Nine plates and five linked routes checked. Local summary mirror 5d261b0. Deployment remains with Tavis.
 - [2026-12-16 Wed 12:10] [[file:../C1756/index.org][C1756]] — Proved strict witnesses and the adaptive run gap under exact query semantics. Clean replay passed.
 - [2026-12-16 Wed 12:34] [[file:../C1766/index.org][C1766]] — Middle layers, opposite tails and normalization checked on supplied marginals. Clean replay passed.
+- [2026-12-16 Wed 12:53] [[file:../C1767/index.org][C1767]] — Proved the whole-block projection criterion for a spanning list and the one-loss specialization. Clean replay passed.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports
