@@ -165,7 +165,10 @@ All transforms and reciprocals have height \(O(X)\) and bounded
 multiplicity. After finitely many exceptions, [[file:z-affine.org][both classes]]
 and [[file:z-linear.org][the full image]] are available at 29. On a positive frame
 apply [[file:central.org][the single-companion argument]] with K. This uses its
-extra-unit construction at 3. One of the two positive-sign
+extra-unit construction at 3. Full image excludes CM, and
+=prop:zline-fricke= of =sym5-fano-family= identifies the
+reciprocal curve up to rational isogeny with the twist of
+the direct curve by −3. One of the two positive-sign
 factors must have order at least two. Both are parameterized
 by this same t-line. Counting either orientation as in the
 four-point argument proves the result. We do not identify the

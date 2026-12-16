@@ -18,6 +18,9 @@ independent Selmer classes at every prime in any prescribed
 finite list of primes at least seven. On those fibres the
 Bloch–Kato prediction is order at least three. We do not
 deduce the predicted third order.
+Indeed remove the finite union of exceptional sets of
+=thm:cofinite= there. This also retains the saturation of
+the planes after division by the family integer.
 
 * A relation for two binary forms
 :PROPERTIES:
@@ -89,7 +92,7 @@ when \(v_p(t)=0\) or \(-e\). Denote it by R(t).
 
 In these coordinates let
 \(C=gT(u_2)g=\left(\begin{smallmatrix}A&B'\\C'&-A\lambda\end{smallmatrix}\right)\),
-after a p-integral unit-determinant-in-valuation normalization.
+using a representative in \(\mathrm{GL}_2(\mathbf Z_p)\).
 The bottom right entry follows from trace zero. Both off-diagonal
 entries are units by the determinant. The corresponding ratio
 on \(gv_2\) is
@@ -161,5 +164,5 @@ of \(1-p^{-2}\) outside the modulus. Heights of all transforms
 are \(O(X)\) after clearing the fixed matrices. Each has degree
 one, so any output arises from at most four projective starting
 points. Dropping finitely many exceptions and rescaling X proves
-the claim. The first equation of (1) is the reason this requires
+the claim. Identity (1) is the reason this requires
 no control of the average of a quartic parity function.

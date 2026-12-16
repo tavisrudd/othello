@@ -150,3 +150,40 @@ argument. Both parameters occur in this same line. The finite
 set of fixed rational projective transformations has bounded
 height distortion and bounded multiplicity. This proves the
 lower-proportion assertion for the direct orientation.
+
+* Cofinite base-change zero before counting signs
+:PROPERTIES:
+:ID: org:01a27cd0-d7bb-734b-8477-d67394d0f252
+:ADDED: [2026-12-15 Tue 20:06]
+:END:
+
+For every fixed negative D there is also a *cofinite* lower
+bound of one on the central order over \(\mathbf Q(\sqrt D)\),
+under the variable-prime comparison hypotheses. Choose a single
+large coefficient prime outside S for which \(5D\) and \(3D\)
+are both nonsquares. This is possible by the biquadratic
+Frobenius prescription, since the two negative square classes
+are nontrivial and their product has square class 15.
+For every primitive pair the three values \(A,B,27b^2-Da^2\)
+are then units. Indeed the required ratios for a root have
+square classes \(5D,5D,3D\), respectively. The twist \(z-5\)
+is \(704 b^2/B\), so rescaling by b as in [[file:family.org][the original line]]
+leaves an integral good model even if the denominator of t
+vanishes modulo that prime. Apply the cofinite class and
+image conclusions at that one prime. The imaginary companion
+is fixed and unramified. Hence the product vanishes cofinitely
+on this line, and wherever its sign is positive the order is
+at least two. The cycle calculation is needed to ensure that
+both signs of the rational factors are positive frequently.
+
+Even the union of imaginary fibres on the full z-line admits
+a density statement. On \(5<z<729/5\) order the reduced fractions
+by z-height. Outside a set of relative density zero,
+\(L(\mathrm{Sym}^5 E_z,3)L(\mathrm{Sym}^5 E_{729/z},3)=0\).
+For any sufficiently large fixed coefficient prime the argument
+works away from the finite geometric exceptions and the five
+residue classes \(0,\infty,5,-27,729/5\) modulo that prime.
+Those classes have relative density \(5/(\ell+1)\) in this
+interval by primitive lattice counting. Let the auxiliary
+prime grow after taking upper density. This does not prove
+a cofinite statement on the full interval.
