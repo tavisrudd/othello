@@ -165,8 +165,20 @@ and √D χ_h. Even a uniform U need not mean the raw data lack information.
   over the compact sphere. Exchange equal small null masses just
   below and above the threshold at high and low joint ratios respectively.
   This strictly improves power using the same validation rows.
-- Open. This comparison uses L as well as R. An improvement due solely
-  to skewness at a prescribed size after conditioning on both, or an
-  end-to-end gain after charging for the holdout, needs a separate test.
+- Settled. Even after fixing R,L, skewness alone can improve on a
+  size-α random coin for any fixed a>0 and unbalanced k, at almost
+  every positive R,L. Let m(R,L) be the conditional alternative mean
+  of P₃. Expand the exact conditional ratio in L at zero with
+  y=R/√B. The coefficient of L³ in m is
+  (−2a/√B)³(y³−3y)c₃ E_σ P₃²/6. It is nonzero except at R=√(3B)
+  among positive R. For each other R the numerator of m is analytic
+  in L by compactness and its denominator positive. Hence its zeros
+  are isolated. Reject with probability α+δ sign(m)P₃, where
+  0<δ≤min(α,1−α). This is valid since |P₃|≤1, with conditional
+  size α and power α+δ|m|. It requires the alternative parameters.
+  This shows information beyond the radii under conditional size
+  control. It does not compare with unrestricted testing on the radii.
+- Open. Is there a simple sign formula for m at all positive radii?
   Compare the exact k=1 mixture with its cubic approximation first.
+  End-to-end gains after charging for validation rows remain untested.
   Audit projected normal laws and invariant tests before any priority claim.

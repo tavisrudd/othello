@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1741
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis 2026-12-16. Independent Gaussian follow-up to the anadim comparison and C1724, including cancellation regimes.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 10:10]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 10:15]
+  Note: Angular parity, four-row matched sign test, five-row balanced test and conditional gains proved in report.org. Private, priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -36,10 +40,15 @@ Derive Bayesian Gaussian validation scores on the centred sphere
 Private notes/C1741/ and card lifecycle. Derive the angular likelihood, check cancellations and prove a finite-signal decision rule with explicit conditioning.
 Use no theorem from the external preprints. Preserve attribution in the report.
 
-* TODO Derive Bayesian Gaussian validation scores on the centred sphere
+* DONE Derive Bayesian Gaussian validation scores on the centred sphere
 :PROPERTIES:
 :ID: org:01a27fd5-87ec-7706-a751-6f3dc83faba2
 :ADDED: [2026-12-16 Wed 10:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 10:15] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 See [[file:report.org][proofs, scope and remaining questions]] and the [[file:../recent-advances-in-math.org::#anadim-information-theory][original comparison]].
