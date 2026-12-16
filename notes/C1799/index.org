@@ -62,7 +62,7 @@ Preview feedback from Tavis (2026-12-16) — “a bit barren and off style.
 fonts too small etc.” Review both the landing page and interactive atlas.
 
 - Give the first screen a mathematical subject. Pair a prominent title and
-  short introduction with a real, captioned figure from the portfolio.
+  README opening with a real, captioned figure from the portfolio.
   Show clear routes into papers, guides and the map alongside it.
 - Replace the landing page's Georgia styling. Verify the actual fonts loaded
   in Chromium. Try 20–22px prose with 1.5 line spacing and larger navigation,
@@ -70,3 +70,19 @@ fonts too small etc.” Review both the landing page and interactive atlas.
   phone, especially the current atlas's 13–14px secondary text.
 - Compare the first screen side by side with the Ergodis reference and a
   White Atlas cover before extending the design across the catalogue.
+
+Tavis wants a full website with the README introduction (2026-12-16).
+
+- Open the homepage with the portfolio title and the full four paragraphs
+  of =papers/summary/README.md= under Intro, in Tavis’s own words. Keep
+  the emphasis and working Ergodis link. Integrate the opening visual guide,
+  its plates and the portfolio map into the reading flow. Check the rendered
+  text against the source and derive current counts from the same data.
+- Make Discover, Explore and Investigate navigable destinations with
+  persistent site navigation, shareable URLs and clear return paths.
+  Let readers start with “Six places to start”, browse subjects, read a
+  paper summary and follow related guides or research software within the
+  site. Link out directly for PDFs, DOIs and repositories.
+- Preview a complete reader journey from the homepage through a subject
+  to a paper and back. Check it on mobile and desktop without requiring
+  a trip to GitHub to understand the work.
