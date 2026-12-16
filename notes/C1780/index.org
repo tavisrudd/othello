@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1780
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the two visual updates following C1773
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 12:47]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → DONE [2026-12-16 Wed 13:00]
+  Note: Pencil plates 5–6 and series plate 8 validated and mirrored locally. See validation.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
@@ -35,13 +39,17 @@ Show golden gluing and one-prime reconstruction in both Clebsch guides
 
 Own the two private visual-guide source directories for icosahedral-cubic-pencil and summary/clebsch-series, their public guide assets and README blocks, C1780 and corresponding local mirrors. Validate both guides and full paper replay. No manuscript, Lean or other guide changes.
 
-* TODO Show golden gluing and one-prime reconstruction in both Clebsch guides
+* DONE Show golden gluing and one-prime reconstruction in both Clebsch guides
 :PROPERTIES:
 :ID: org:01a28065-7616-75a9-8439-8fa5790fbfea
 :ADDED: [2026-12-16 Wed 12:47]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:00] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+:END:
 
 See [[file:plan.org][plate plan]], [[file:series.org][series plan]] and [[file:../C1773/brief.org][approved mathematical scope]].
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+See [[file:validation.org][review disposition and local mirror checks]].

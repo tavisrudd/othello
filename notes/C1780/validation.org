@@ -19,3 +19,15 @@ The label checker covered 38 panels across 18 pages. Firefox navigation
 via [[file:check_navigation.py][the local check]] passed at 375 and 1250 pixels for both READMEs.
 The accordion check, summary check, pencil make check and protected
 text comparison passed. Public deployment remains with Tavis.
+
+Firefox also checked all seven private anchor targets and all six selector
+states. Counts 4965, 5475 and 5730 select 729, 1 and 9. Hiding the sign
+gives 729 or 1 at distance 255 and only 9 at distance 510.
+
+* Local mirrors
+- icosahedral-cubic-pencil from 0a5c81e3b to e4debf0 (v0.4.0).
+  Audit clean, standalone make check passed, verified before and after.
+  Content SHA-256 8797ca9cfb9cea5bdc9cbef1e666d78509002c1da866e051af865dda2f5ca002.
+- summary from 0e27c3e65 to math-papers-summary 7dc47c2.
+- Both READMEs, both guides and all 18 page images byte-identical across
+  the corresponding trees. No push. No incidental research findings.
