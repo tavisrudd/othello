@@ -1,0 +1,169 @@
+#+title: C1724 • The minimum number of integration boxes for expected hypervolume improvement • 2026-12-15 • private
+
+* The question and answer
+:PROPERTIES:
+:ID: org:01a27d26-527a-75c9-9674-96fb55610ecf
+:ADDED: [2026-12-15 Tue 21:39]
+:END:
+
+See [[file:sources.org][the preliminary literature ledger]] for the hypotheses of Yang
+and coauthors and the workload of Daulton and coauthors. Minimize
+d objectives with reference R. Let P consist of n≥1 Pareto points
+strictly below R. Write A for the region below R that P does not
+dominate. Ignore null faces in volume statements. Let U consist
+of maximal u≤R such that no p in P is strictly below u on every
+axis. Put K=|U|. These are local bounds, reflected for maximization.
+
+If no two points agree on any coordinate, the minimum number of
+axis-aligned integration boxes is exactly K in every dimension.
+This is an instance statement. For arbitrary fronts with ties the
+maximum of that minimum over n-point fronts is still H_d(n) of
+[[file:../C1715/algebra.org][C1715]], although the instance statement can fail.
+
+For a posterior batch Y of q candidate objective vectors the
+expected hypervolume improvement is
+
+  ∫_A Pr{some Y_j≤z} dz.
+
+Indeed the new dominated region is the union of the candidate
+upper orthants intersected with A. Interchange the nonnegative
+indicator and expectation. No independence or Gaussian assumption
+is needed. Assume finite expectation when evaluating differences.
+For q=1 and independent objective predictions the integral on
+(l,u) is the product over i of
+
+  E[(u_i−Y_i)_+] − E[(l_i−Y_i)_+],
+
+with the lower term zero at minus infinity. Gaussian marginals use
+the usual univariate normal truncated moment. For q>1 and independent
+objective blocks one can additionally use inclusion-exclusion on
+candidate subsets, taking the coordinatewise maximum in each subset.
+Arbitrary within-block dependence across candidates is allowed.
+
+* Direct partition from first-pass supports
+:PROPERTIES:
+:ID: org:01a27d26-527a-75c9-9674-96fa0f9a4521
+:ADDED: [2026-12-15 Tue 21:39]
+:END:
+
+For every u and each i with u_i<R_i there exists a support p^i
+with p^i_i=u_i and p^i_j<u_j elsewhere. Otherwise increase u_i.
+It is unique under the distinctness assumption. Ignore reference
+coordinates in all support maxima. Take
+
+  l_j(u)=max_{i<j} p^i_j,  max ∅=−∞.
+
+Use the box (l(u),u), of strictly positive width in every axis.
+To verify the partition, take a generic z in A and increase its
+coordinates one by one to the largest strictly empty thresholds,
+keeping earlier coordinates fixed at their new values. A threshold
+once blocked remains blocked, since later steps only increase.
+The result is maximal. At step i, if stopped below R_i, its unique
+support has all later coordinates below the original z. Hence z
+belongs to the indicated box. Conversely if z is in that box and
+the earlier axes have reached the prescribed u, emptiness permits
+raising axis i to u_i. Its support or the wall stops any further
+increase. Induction proves uniqueness. Coordinate-level exceptions
+have volume zero. This uses O(d²K) elementary operations from
+the supported corners, excluding the cost of obtaining them.
+
+For minimality choose an interior test point just below each u.
+The join of any two different maximal corners strictly covers
+some p, by maximality. Finiteness permits small open neighborhoods
+of all test points such that any two from different neighborhoods
+still have this property. No box lying in A up to null sets can
+cover positive volume in two neighborhoods, since the join of two
+interior points would then be an interior forbidden point. Thus
+even overlapping box covers need K.
+
+For ties perturb toward generic configurations preserving all
+strict inequalities. Box endpoints lie among levels, walls and
+minus infinity. Along a subsequence the finite endpoint choices
+stabilize by index, with at most H_d(n) boxes. The limiting boxes
+partition A off the limiting coordinate planes, dropping zero
+widths. Generic instances attain the maximum of K by C1715.
+
+* Two distinct failure modes
+:PROPERTIES:
+:ID: org:01a27d26-527a-75c9-9674-96f98aed3403
+:ADDED: [2026-12-15 Tue 21:39]
+:END:
+
+1. Tied input. In reflected maximization coordinates with reference
+   zero take the four points formed by choosing one coordinate
+   in each of {1,2} and {3,4} to equal 1, the other two equal 2.
+   Inside (0,2)^4 the improvement region consists of two upper
+   boxes requiring either both first or both last coordinates >1.
+   In the full positive orthant there are also four individual
+   tails z_i>2. Thus K=6. A six-box partition would give one
+   box to each minimal tip. For the first inner tip the points
+   arbitrarily close to (1,1,0,0) from above and those close to
+   (2,2,2,1) and (2,2,1,2) from inside its exclusive region can
+   only be covered by its own box. Indeed each box must have
+   lower corner equal to its assigned tip by closure and minimality.
+   So that box reaches 2 in all coordinates. The other inner box
+   must do the same, forcing overlap. This also works with a
+   generic continuous posterior of positive density.
+2. Generic input, second pass. Take maximization points (2,2,1,1)
+   and (1,1,2,2), reference zero. The eight lower tips are 2e_i
+   and e_i+e_j with i in {1,2}, j in {3,4}. Applying a dominated
+   partition to these tips creates ties even here. In the
+   first-coordinate sweep implicit in LKF equation (2), among
+   tips below a generic integration point the owner is the one
+   with least first coordinate, with ties symbolically ordered.
+   Indeed the first support is below the point and any earlier
+   tip below it would violate strict emptiness of the indexing
+   corner. Equivalently apply this argument to perturbed tips
+   and pass to the limit off coordinate planes. Break first-axis
+   ties with e_2+e_3 first and 2e_4 second. The latter owns
+   z_4>2 except where z_2 and z_3 both exceed 1. This is not
+   one box. Every other tip owns an open neighborhood just above
+   itself. Thus this legal symbolic order needs at least nine
+   positive boxes, while the direct construction uses eight.
+   This concerns the sweep with this tie order. It is not a
+   measured output of any specific software release.
+
+* Sharp workload in five objectives
+:PROPERTIES:
+:ID: org:01a27d26-527a-75c9-9674-96f8ffa804b9
+:ADDED: [2026-12-15 Tue 21:39]
+:END:
+
+By [[file:../C1721/window.org][C1721]] and the corner identity of [[file:../C1715/parity.org][C1715]],
+
+  H_5(n)=2M(n+5,5)−6(n+5)+11=(35/36)n²+O(n).
+
+For 1≤n≤112 it is n²+3n+1−2 max(0,n−76). At n=113 subtract
+two more. Four objectives give (3/8)n²+O(n). For the direct
+partition and the literal subset-by-sample qEHVI sum the number
+of candidate-subset box contributions is S(2^q−1)K for S draws,
+before pruning. This controls neither total optimization runtime
+nor a lower bound for unrestricted algorithms. For a random
+baseline front apply the result conditionally per draw, using
+the realized nondominated count after reference filtering.
+
+* A representation lower bound for independent predictions
+:PROPERTIES:
+:ID: org:01a27d26-5279-7267-acc5-3a545c96346d
+:ADDED: [2026-12-15 Tue 21:39]
+:END:
+
+On deterministic outcomes y the improvement function is a sum
+of K products of nonnegative univariate clipped ramps. Exactly
+K terms are necessary even if the factors are arbitrary nonnegative
+functions. Evaluate just below each u as above. Improvement is
+positive there, but zero at every pairwise join. A product positive
+at two points would be positive at their join.
+
+The same count holds for nonnegative sums of products of functions
+of the individual Gaussian predictive parameters, valid for every
+independent Gaussian with arbitrarily small positive scales. For
+the lower bound use a common scale tending to zero and a finite
+grid of all combinations of the chosen coordinates. The expectation
+converges pointwise to deterministic improvement by Gaussian moment
+domination. Nonnegative rank ≤k is closed on this finite grid.
+Normalize each nonzero factor to sum one, absorbing all scales
+into the term weight. The sum of weights equals the total tensor
+mass and is bounded. Compactness gives a limiting representation,
+contradicting the deterministic lower bound for k<K. This argument
+does not bound signed representations or a single fixed posterior.
