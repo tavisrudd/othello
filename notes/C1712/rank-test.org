@@ -1,0 +1,229 @@
+#+title: C1712 | One split special fibre and a rank certificate
+#+date: 2026-12-15
+
+* What can be certified without any chosen global map
+:PROPERTIES:
+:ID: org:01a27d0c-eeda-7728-9fa6-3def907da7ce
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+Keep the ordinary graph and the positive raising place w. Use
+a residual coefficient field K of characteristic 29 large enough
+for the characters. Here reduction means modulo a uniformizer.
+This is a sufficient test inside the larger space of additive
+maps on \(\mathcal O/29\), which can detect more. Put
+\[
+ A=H^5(3)_{\rm loc},\quad B=H^6(3)_{\rm loc},\quad
+ M=\operatorname{Sym}^5E[29](-2)\otimes K
+\]
+with coefficients K, on the even and odd raised varieties in
+the counting convention. At a good split prime P of F over a
+completely split rational prime, suppose the unramified quotient
+of M has dimension one. Fix a nonzero invariant row \(\rho\)
+on M for the local Frobenius x. Take subspaces
+\[
+    E_0\subset(A^\vee)^{x=1},\qquad E_1\subset(B^\vee)^{x=1}
+\]
+specified, for example, by finitely many retained commuting
+Hecke equations. They must contain the following true subspaces.
+
+- \(D_0\) consists of the rows \(\rho\mu\) for global Galois
+  maps \(\mu:A\to M\). For imposing experimental equations
+  it also suffices to retain a specified subspace of these.
+- \(D_1\) consists of reductions of integral global invariant
+  odd rows with the prescribed exact good spherical character.
+  One can use the smaller subspace from the saturated exact
+  incidence construction.
+
+Let \(m_i\le\dim D_i\) be certified lower bounds. Evaluate the
+unmarked arithmetic graph class over the residue field against
+the tensor of the two rows. Equivalently take the finite
+Frobenius coordinate \(u\in(A\otimes B)/(x-1)\) and form
+\[
+                  H(a,b)=(a\otimes b)u,\qquad (a,b)\in E_0\times E_1.
+\]
+This is well defined even for nonsemisimple x. The only
+observation needed for the following sufficient test is
+\[
+                 \operatorname{rank}H >
+                 (\dim E_0-m_0)+(\dim E_1-m_1).                 \tag{R}
+\]
+
+Indeed restricting a bilinear form to two subspaces costs at
+most the sum of the codimensions, by deleting the complementary
+rows and columns. Thus H is nonzero on \(D_0\times D_1\).
+For a nonzero entry there the corresponding tensor map is
+global, and its projected ordinary class has nonzero finite
+coordinate at P. By [[file:../C1705/unmarked.org][the ordinary argument]] this class is positive.
+Alternatively at residual precision its negative part is excluded
+by the last paragraph of [[file:pivot.org][the fresh comparison]], since the known
+positive plane has a nonzero vector vanishing at w. Take a
+base-field coefficient detecting the value and use
+[[file:shortcut.org][the two-coordinate argument]] to conclude exact rank two and
+zero finite quotient at 29. Condition (R) involves no Galois
+transport between two observation primes. In particular no
+matrix of a global Galois generator is needed as input to H.
+
+* Inputs and stop rule
+:PROPERTIES:
+:ID: org:01a27d0c-eeda-7728-9fa6-3dee02b350ab
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+A positive lower bound for the odd rows comes from
+[[file:../C1704/odd.org][the saturated incidence pairing]]. The unit formula for
+\(J_w^*J_w\) gives \(m_1\) at least the rank of the chosen
+saturated exact lattice. For the even rows the map
+\(\mu\mapsto\rho\mu\) is injective by absolute simplicity.
+Under the additional assumptions in [[file:../C1705/model.org][the model comparison]],
+its split surjection on the multiplicity quotient gives
+\(m_0\) at least the rank of the corresponding definite test
+lattice. This is a use of the surjection, independent of
+the value of the definite mixed sum. Below there is another
+way to certify \(m_0\ge1\) without this model input.
+
+At fixed P one may begin with both entire invariant spaces
+and intersect with kernels of more available Hecke relations.
+On the even side use the normalized first traces at the retained
+simple-spectrum primes of =sym5-fano-selmer=,
+=06c-deformation.tex:201–233=, on the odd side the linear
+equations of the exact good character with the test adjoint.
+Choose correspondences extending at P or establish the indicated
+action by another comparison. At each stage compute H on the
+smaller spaces. Once (R) holds the proof is complete. Indeed the
+left side minus the two defects cannot decrease upon shrinking
+by valid equations, by the same row and column argument.
+One need not certify generation of either entire Hecke algebra
+to use this stopping rule. For example at \(m_0=m_1=1\),
+one nonzero entry suffices if both test spaces have dimension
+one. If both have dimension two the inequality is impossible
+until an upper bound improves or a lower bound increases.
+A failure to reach (R) has no converse.
+
+* Choosing an observation with no missing even constituent
+:PROPERTIES:
+:ID: org:01a27d0c-eeda-7728-9fa6-3ded75c79c26
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+This P is an observation place, not a new ray conductor.
+Choose an arithmetic elliptic matrix modulo 29
+\(\operatorname{diag}(a^3,a^2)\), with a a generator of
+\(\mathbf F_{29}^\times\). Its determinant is \(a^5\)
+and the six twisted roots are \(1,a,\ldots,a^5\).
+Using geometric Frobenius inverts them all. In either case
+1 is an extreme root. To match the square-determinant
+proof in the paper one can instead take a of order 14,
+the square of a generator. Use this latter choice below.
+The six roots are still distinct and 1 is extreme.
+The affine prescription over F can simultaneously prescribe
+the two Fano evaluations arbitrarily. Restrict their joint
+action to the kernel of E[29]. Full translation follows by
+simplicity and the central minus identity. To avoid one on
+the residual odd six-block multiply by a power of the scalar
+from t-inertia of order \(t-1>6\). This fixes the evaluations
+and the elliptic matrix. Apply Chebotarev with the desired
+orientation, avoiding all fixed omissions. Unlike the fresh
+transvection calculation, no solvable radical conditions are
+needed at this observation. At visible w prescribe the
+finite row on the known plane to be independent of \(L_w\).
+It then detects the ordinary line if that line occurs.
+
+For this P, let \(\mathcal A\) be the even integral lattice
+and take the trace-lattice decomposition of
+=06c-deformation.tex:240–297= at w. Its complement misses
+the residual root 1 at P as well. To check this last point,
+repeat the extreme-root test for a rational constituent
+having eigenvalue reducing to 1 here. With \(a=c^2\) the
+elliptic diagonal equals \(c^5\operatorname{diag}(c,c^{-1})\).
+The residual scalar acts by that scalar. Thus the same
+determinant-one test gives an extremal weight \(c^{\pm5}\).
+The six-weight argument and component argument yield the
+same six-dimensional systems reducing to M. Every such
+system sees the extreme at w and belongs to the detected
+summand. This applies to either Frobenius convention. It
+would be invalid to infer this merely from a simple
+*interior* fixed root.
+
+Consequently at this P the following identity holds for the
+full list of retained trace equations:
+\[
+ \{a_0\in(A^\vee)^{x=1}:a_0 H=\phi_0(H)a_0
+             \text{ for every retained first trace }H\}=D_0 .
+\]
+Indeed the complementary summand has x minus one invertible.
+On the detected summand the integral model is \(V\otimes_S U\),
+with V free of rank six over the local trace algebra S. The
+equations and residue reduction give tensor product with the
+residue field of S because the first traces generate it over
+the coefficient DVR. The resulting module is M tensored
+with \(U/\mathfrak m_S U\) over the residue field, after
+extension to K as needed, by the joint trace identification.
+Its local invariant rows are exactly the fixed row on M
+tensored with arbitrary multiplicity rows. Conversely all
+global maps factor through that reduction. Indeed the
+complement has no map to M by the missing root, and on
+the summand the projected coefficient row kills trace
+differences by the trace-lattice argument of
+[[file:../C1705/tensor.org][the coefficient calculation]]. This proves the identity.
+
+In particular any nonzero Frobenius-fixed row on A at this
+extreme observation proves U is nonzero. Nakayama then gives
+\(m_0\ge1\) independently of the model surjection, even
+before any trace rows have been cut out. For practical use
+one may impose just the certified equations in the stopping
+rule. Exact identification is a mathematical eventual
+statement. It gives no effective bound on the number of
+relations needed.
+
+* Optional exact odd cut
+:PROPERTIES:
+:ID: org:01a27d0c-eeda-7728-9fa6-3dec964cb16c
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+Use the dual odd lattice in the adjoint convention. Intersect
+the integral Frobenius-fixed rows at P with the full exact
+spherical equations at good places where the standard
+factors are prescribed, including inert ones. Do this before
+residue reduction. If the residual odd six-block avoids one
+at P, this intersection consists precisely of the integral
+global invariant rows with those equations. This uses the
+odd proof of =sym5-fano-selmer= with its full automorphic
+and Hodge inputs. In characteristic zero project to each
+full finite isotypic summand, including the moving level.
+The equations identify the good standard factors for the
+residue calculation. The conservation step compares occurrences
+within that *same* full finite part. Thus each contributing
+summand has either all or none of its distinguished weights
+zero. Its x-fixed vector gives a root one, absent on the
+odd six-block at P. The seven translates of =06c-odd.tex=
+exclude all nontrivial summands and extensions in this case.
+These steps use the fixed Frobenius only at the final
+separation, where x works as well as the original w.
+Intersecting back with the lattice proves the claim. Reduction
+of this saturated intersection preserves its rank. It does
+not identify all invariant rows which exist only after
+reduction.
+
+For a finite preliminary upper space it is safe to impose
+just finitely many of the good equations modulo the uniformizer.
+This can admit extra rows and is accounted for by the two
+defects in (R).
+
+* What must actually be computed
+:PROPERTIES:
+:ID: org:01a27d0c-eeda-7728-9fa6-3deb383c06a4
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+The arithmetic edge giving u can be calculated as a Frobenius
+difference of a lift over the complement of the graph, as in
+[[file:geometry.org][the specialization argument]], with the fixed localizing
+operator and no ray label. One may instead use the arithmetic
+trace pairing. Ordinary point counts or traces of powers of
+Frobenius on the extension cannot detect this difference.
+Upper triangular extensions and their split sums have the
+same traces. No value of H, or small dimension for either
+upper space, is proved here. The test uses one finite fibre
+but that fibre can be very large.
