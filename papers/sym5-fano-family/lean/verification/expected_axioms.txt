@@ -1,0 +1,10 @@
+# Fully qualified terminal: exact kernel-reported axiom list
+TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.full_image: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.kernelHom: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.kernelImage: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.mem_kernelImage: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Translations.stable: propext, Classical.choice, Quot.sound
