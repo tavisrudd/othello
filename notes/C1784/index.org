@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1784
 :LANE:     complete-ports
-:TODO_STATE: WAITING
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a fresh look after this morning’s guide
 :CREATED_BY: gpt-6.3-astra-medium
@@ -108,6 +108,16 @@
   Note: Second-review fixes incorporated. Updated portfolio PDF in Downloads for Tavis. All 26 targets live.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state WAITING → NEXT [2026-12-16 Wed 14:21]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state NEXT → STARTED [2026-12-16 Wed 14:21]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → DONE [2026-12-16 Wed 14:24]
+  Note: Approved portfolio exported in 811892903 and local math-papers-summary 38c994f. Both galleries checked. Deployment remains with Tavis.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1784 — Refresh information-at-the-cut for the public channel reply
 #+date: 2026-12-16
@@ -129,10 +139,15 @@ Refresh information-at-the-cut for the public channel reply
 
 Private C1784 only. Check pinned sources, live links, layout, replay and relevance. Tavis reviews before any public changes.
 
-* TODO Refresh information-at-the-cut for the public channel reply
+* DONE Refresh information-at-the-cut for the public channel reply
 :PROPERTIES:
 :ID: org:01a2808c-b3c1-70f1-b9b6-b5ff43f466cd
 :ADDED: [2026-12-16 Wed 13:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:24] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 
 Compare the original nine plates with a four-plate reply. See [[file:review.org][scope and factual review]].

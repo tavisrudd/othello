@@ -57,6 +57,7 @@
 - [2026-12-16 Wed 12:53] [[file:../C1767/index.org][C1767]] — Proved the whole-block projection criterion for a spanning list and the one-loss specialization. Clean replay passed.
 - [2026-12-16 Wed 13:15] [[file:../C1768/index.org][C1768]] — Proved the threshold state characterization with legal sequences and thin image. Clean replay passed.
 - [2026-12-16 Wed 13:15] [[file:../C1765/index.org][C1765]] — Five first proof targets completed in author order. Three full selected statements, two fragments, 55 audited declarations.
+- [2026-12-16 Wed 14:24] [[file:../C1784/index.org][C1784]] — Approved portfolio exported in 811892903 and local math-papers-summary 38c994f. Both galleries checked. Deployment remains with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

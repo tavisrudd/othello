@@ -96,3 +96,14 @@ enlarged the two graph details. All 26 external targets returned
 HTTP 200. The internal routes and the new tie-test link passed.
 The same three navigation-only pages received label audit notices.
 The Downloads copy matches the private portfolio. No public edits.
+
+* Approved local export
+Tavis approved the portfolio edition. Exported the approved 15-page
+PDF, all corresponding images and navigation in authority 811892903
+and local math-papers-summary 38c994f. The short edition remains private.
+The 19 committed files agree byte for byte. PDF SHA-256
+09b591652842c35bb7cae91ead5e992ea72c6baf736e73d5051325bed1e2be49.
+The summary disclosure matched before and after. check_summary.py passed.
+Firefox exercised both generated galleries at 1250 and 375 px, including
+all image targets, collapse and return links. At export, Pages still
+served the previous ten-page PDF. No push. No incidental research leads.
