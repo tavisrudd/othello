@@ -51,3 +51,7 @@ Next seek certified ordinary generation modulo A, with
 [[file:bounded.org][Bounded generation]] and [[file:primitive.org][primitive unit alternative]].
 See [[file:2026-12-16-report.org][the follow-up and review dispositions]]. Seek genuine
 primitive units and test their depth-86 projection.
+
+[[file:2026-12-16-report.org][Primitive unit follow-up and review dispositions]].
+[[file:trace_test.org][Single-candidate obstruction]] · [[file:cycles.org][unit cycles]] · [[file:divide.org][saturation]].
+Next seek mixed relations with nonzero local label.

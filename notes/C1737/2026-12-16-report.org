@@ -125,3 +125,57 @@ lower bound on r. Before investing in full analytic
 evaluation, test the cost of the required precision
 against the conductor and the denominator bound.
 No unrelated discovery arose.
+
+* Primitive unit follow-up
+:PROPERTIES:
+:ID: org:01a27fb1-7bb8-76b3-8182-25dec63d09a5
+:ADDED: [2026-12-16 Wed 09:31]
+:END:
+
+[[file:cones.org][A finite construction]] gives fifteen independent primitive
+unit orbits by ideal collisions. [[file:divide.org][The three-term scalar prime]]
+allows saturation one index-29 step at a time. No
+collision from that large construction was evaluated.
+[[file:dlog.org][Three Euler coefficients]] test the desired image.
+[[file:cycles.org][The cycle criterion]] gives the full unit image in
+principle with one height bound and no regulator.
+
+The concrete search [[file:trace_test.org][tested 84 scaled trace candidates]].
+All have nonzero local pivots and all fail the necessary
+global seventh-power condition. The obstruction rules
+out extracting a primitive unit from the scalar orbit
+of any one of them. No global unit with certified
+nonzero projection has been found. The value of r
+and the ordinary upper bound remain open.
+
+[[file:factors-review.org][The analytic normalization review]] and [[file:cones-review.org][the unit review]]
+accepted the stated reductions with minor edits, now
+made. They do not cover the Euler coefficient, graph or
+trace-test arguments. The latter has a checked evidence
+bundle. No paper or release was changed.
+
+** Mystery ledger update
+:PROPERTIES:
+:ID: org:01a27fb1-7bb8-76b3-8182-25dd30b3777e
+:ADDED: [2026-12-16 Wed 09:31]
+:END:
+
+The ej pass identified the elementary prime
+\(1+s^4+s^7\) and the multiplier minus one on the
+three local coefficients. The tt challenge separated
+rational independence from saturation and from nonzero
+localization. Taking 29th powers preserves the first
+while annihilating the last. The apparent abundance of
+explicit local pivots is explained in part by a genuine
+global obstruction, not by an error in the local test.
+
+Next target mixed relations. For inputs x use the
+divisors of Tx with \(T=(1-\sigma^{14})(1-\sigma^4)\).
+An integral dependence gives a unit, whose local
+column is minus the same combination of input columns.
+Shared support can be tested by ideal gcd and exact
+division without fully factoring the norms. If only
+the weaker incidence condition is needed, retain the
+unprojected divisors and apply relations.org instead.
+The trace test says nothing about that weaker condition.
+No unrelated observation arose.
