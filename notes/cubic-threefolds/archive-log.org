@@ -176,8 +176,16 @@
 - [2026-12-15 Tue 17:29] [[file:../C1688/index.org][C1688]] — The kernel checks both admissible changes and the reciprocal identity. Sol and Terra reviewed lem:models. See 2026-12-15-models.org.
 - [2026-12-15 Tue 17:29] [[file:../C1691/index.org][C1691]] — Proved finite prime-to-seven index from the two log matrices and derived the denominator conditions directly. See 2026-12-15-index.org.
 - [2026-12-15 Tue 17:36] [[file:../C1693/index.org][C1693]] — Reviewed full proof of lem:directed-fp for arbitrary real thresholds with exact boundary handling. See 2026-12-15-search.org.
+- [2026-12-15 Tue 18:09] [[file:../C1694/index.org][C1694]] — At 204b7aee0 the signed search, perturbation and index implication pass. Execution and geometry remain external. See 2026-12-15-packing.org.
+- [2026-12-15 Tue 18:16] [[file:../C1697/index.org][C1697]] — Both ambient criteria reviewed at 6967493b5 and registered at c90a2b60f. Fragment. See 2026-12-15-comparison.org.
+- [2026-12-15 Tue 18:24] [[file:../C1687/index.org][C1687]] — The 4a58ecfe0 paper replay and clean guarded c90a2b60f Lean closure agree. See 2026-12-15-audit.org for scope and named review.
+- [2026-12-15 Tue 18:29] [[file:../C1695/index.org][C1695]] — All 123 pre-rename comparisons agree. The clean 125-declaration package passes. See 2026-12-15-migration.org.
 - [2026-12-15 Tue 18:29] [[file:../C1681/index.org][C1681]] — All thirteen members complete. See 2026-12-15-basis.org for the exact conditional result, four remaining arithmetic inputs and C1698.
+- [2026-12-15 Tue 18:31] [[file:../C1690/index.org][C1690]] — Revised and refereed sym5-fano-selmer and guide. Proved two independent directions at 29 privately. C1699 owns labelled comparison.
+- [2026-12-15 Tue 18:57] [[file:../C1699/index.org][C1699]] — Label and norm comparisons established under fixed hypotheses. Quadratic nonvanishing passes to C1703.
 - [2026-12-15 Tue 18:58] [[file:../C1698/index.org][C1698]] — Nine exact declarations, clean guarded replay and two fragment rows. Named reviews and scope in 2026-12-15-restriction.org.
+- [2026-12-15 Tue 19:05] [[file:../C1703/index.org][C1703]] — Local generator and exact finite obstruction established. Global integral image passes to C1704.
+- [2026-12-15 Tue 19:15] [[file:../C1704/index.org][C1704]] — Integral content and optimal projected test identified. C1705 asks for actual survival on a Frobenius family.
 - [2026-12-15 Tue 19:22] [[file:../C1701/index.org][C1701]] — The ordered pair theorem, fixed-line alternative, 16 exact audits and clean replay passed. See 2026-12-15-joint.org. Integral lifting belongs to C1706.
 - [2026-12-15 Tue 19:55] [[file:../C1706/index.org][C1706]] — The conditional integral image passed clean replay and named reviews. See 2026-12-15-integral.org. Degree divisibility follows on C1709.
 - [2026-12-15 Tue 20:12] [[file:../C1705/index.org][C1705]] — Common quotient and single-value criterion in notes/C1705/2026-12-15-report.org. Actual graph survival open.
@@ -199,6 +207,7 @@
 - [2026-12-16 Wed 10:55] [[file:../C1317/index.org][C1317]] — Mapped B1–B20 and the current package. C1750 owns the next implementation.
 - [2026-12-16 Wed 10:55] [[file:../C1747/index.org][C1747]] — Reconciled C1679 with both companions and C1748. Added C1750–C1758. First C1751.
 - [2026-12-16 Wed 11:20] [[file:../C1751/index.org][C1751]] — Fixed-loss coefficient map after descent, eight auxiliary results audited, clean replay passed. Arithmetic comparisons remain inputs.
+- [2026-12-16 Wed 11:21] [[file:../C1748/index.org][C1748]] — Both existing articles revised and reviewed, local tags v0.10.0 and v0.11.0 verified. See release.org. Publication remains with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
