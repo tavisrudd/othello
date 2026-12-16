@@ -1,0 +1,198 @@
+#+title: C1791 • Reciprocal attribution in the two stabilization papers
+#+date: 2026-12-16
+
+Zero full text reads. Ten primary PDF witnesses read in part, plus
+specific package passages and one historical title record. This is a
+targeted attribution check. No paper or claim ledger has been changed.
+The chief issue is the difference between the credit visible to readers
+of the whole release and to readers of its standalone article.
+
+* Dispositions for Tavis
+
+1. cubic-stabilization-m1. Recommend adding both parallel proofs in the
+   article itself at Theorem 1.1. Gong–Xu Theorem 1.1 states exactly this
+   result. Their Theorem 3.6 supplies analytic comparison on admissible
+   domains. The October paper by Carazolli, Cavenaghi, Katzarkov,
+   Kontsevich and Martins, §5.3, Proposition 5.5 and the paragraph after
+   it, gives both the cubic and ordinary Gushel–Mukai products. It
+   explicitly credits Gong–Xu. The latter application also overlaps the
+   genus-six part of our classification. Credit all five authors even
+   though only two are in the correspondence. The older four-author
+   KKPY paper and the October five-author paper are distinct.
+   Our PDF has neither later reference. The README and comparison
+   guides already give Gong–Xu substantial credit. Preserve it. In
+   README line 339 compare public dates only. The August 25 theorem
+   and proof and the September 11 classification and Hodge statement
+   are directly verified below. Dates of public copies do not establish
+   when independent work began. A neutral chronology answers the
+   reciprocal question even if no one changes a citation.
+2. Add Voisin v3 Theorem 1.3(a,b) beside Corollary 8.1. For the very
+   general cubic and quartic comparison this reaches arbitrary
+   stabilization. Our Theorem 1.3 concerns a single stabilization for
+   all smooth members of nine families. It identifies rational H³
+   without an integral or polarization claim. Keep the older Torelli
+   reference used in the proof. It serves a different purpose. README
+   line 185 already cites v2 for cubics. Update that link at revision.
+   The cited conclusion persists in v3. Neither the v2 reference nor
+   the older Voisin papers amount to a v3 reference in the article.
+3. Guéré's October solo paper merits a related-work comparison if
+   discussing integral refinements. Its blowup compatibility and the
+   integral fourfold applications concern different structures from
+   our rational H³ statement. Avoid suggesting a theorem for the
+   integral H³ of arbitrary first stabilizations. The other Guéré work
+   cited in the PDF has different titles and identifiers. The
+   attribution to KKPY Example 6.21 for unstabilized cubics is apt.
+   The October paper explicitly distinguishes its cyclic-factor data
+   from invariants of Hodge atoms. In C1790 retain the question about
+   a lattice, with no assumption that the factors are identical.
+4. cubic-stabilization-irrationality. Its lower-bound paragraph cites
+   the actual proof it uses, [7]. Add the parallel references in item
+   1 for the cubic lower bound at the next revision. This concerns
+   background attribution. N2 assigns the lower bound to the companion
+   and N3 uses the companion's Hodge theorem. The two alternative
+   irrationality arguments do not by themselves supply N3. Do not
+   present N1–N3 as claims of priority for one-step irrationality.
+   Neither a second KKPY citation for an unused input nor Voisin's
+   very-general theorem for this special arithmetic pencil is necessary.
+5. Tschinkel–Zhang are already credited in both articles. Their bound
+   eleven and the pre-existing type I₀ upper bound two are identified
+   in cubic-stabilization-irrationality. Its §7 explicitly attributes
+   the examples and explains the improvement. Correct one reciprocal
+   locator before pointing out the authors' own cross-reference.
+   After Corollary 7.3 our [17, p. 13] should be pp. 13–14 or p. 14.
+   The paragraph begins on p. 13 but the A¹ question is on p. 14 of v2.
+   In cubic-stabilization-m1 [25] is a genuine earlier companion title
+   without a version pin. At revision identify the current title and
+   DOI or pin the historical one. Distinguish also [26] and [27],
+   which are separate works by the same authors.
+6. No change to a priority verdict is proposed here. If Tavis adopts
+   these suggestions, coordinate the PDF and README of
+   cubic-stabilization-m1 with its two existing comparison guides,
+   and the lower-bound paragraph and §7 locator in
+   cubic-stabilization-irrationality with LITERATURE.md N1–N3.
+   The checked comparisons do not call for changing the substance
+   of those three claims. No statement about uninspected portfolio
+   pages or release copies.
+
+* The mixed-product observation
+
+Attribute the product argument expressly to Gong–Xu Corollaries
+1.2–1.3 and their proofs. Their proof chooses a largest irrational
+stabilization and pools the projective factors of a self-product.
+Corollary 5.1 already identifies the resulting cubic × ℙ¹ geometry.
+The additional input is the separated pencil of
+cubic-stabilization-irrationality Theorem 1.3. For positive squarefree n
+prime to six let Y_n = X_n × ℙ¹. The Y_n are pairwise nonbirational and
+irrational over ℂ. For s ≥ 2, over ℚ replace the s projective lines by
+ℙ^s birationally, then absorb ℙ² with the first cubic to obtain ℙ⁵.
+The pool grows from s to s+3. Induction gives ℙ^(4s) for any ordered
+product, including repetitions. This is a direct adaptation with
+different factors and a ground field specified by the pencil. Phrase
+as a consequence in the exchange. No standalone originality assertion.
+The symmetric-square claim in their corollary is separate.
+
+* Version and passage register
+
+Partial for each of the following ten PDFs. Shared litcache keys,
+PDF SHA-256 and pdftotext lines. Original Zenodo archives were fetched
+through /api/records/{id} and their recorded MD5 checked before PDF
+extraction. The /versions/latest endpoints still returned the two
+December records. The six arXiv /abs/{id} submission histories were
+checked directly by web on December 16. These are preprint comparisons,
+with no inference about unexamined journal versions.
+
+- cubic-stabilization-m1 10.5281/zenodo.25256491 v0.25.1 Dec 15,
+  c74c3514586f9b396f15b3da997913f474baacb17bf8f7176b777855c9269a06.
+  Introduction 23–35,45–82,98–124, Corollary 8.1 at 1368–1383,
+  Appendix B 1584–1596, bibliography 2134,2147,2160,2166–67,
+  2176–82,2197. Package c53cadf, archive SHA-256
+  efa98a39b3f5aab8b1ab8a0fb08955834819ee72858060adf2ed8188f647b93d.
+  Partial package reads of README.md 139–143,185,219,339 and
+  visual_proof/comparison/guide.pdf 8,12–38
+  (a627d3fe875258094f9f2cb45937512d6a040f30cd5bcda0a9fedd42d6f63def)
+  and visual_proof/stabilization/guide.pdf 118,133,168–169,199,322,327
+  (5be5fdb33ce3ae4060367db1bdf8f694308b8dc59be9f9cdf85c481364701a72).
+- cubic-stabilization-irrationality 10.5281/zenodo.25259508 v0.15.0 Dec 16,
+  4486e2c688b440213165db52de68ccc2a6ac752db0b3f61c1f7482834f1efa7e.
+  Theorems 1.2–1.3 and positioning 48–103, §7 lines 914,934–960,
+  bibliography 1577–78,1596–97. Package f621ed7, archive SHA-256
+  83d0665a7a2b6849336055eef006a9b2c7382b924270d6c4c79ba4313550ef6c.
+  Partial package reads of LITERATURE.md rows N1–N3 lines 12–14 and
+  references/one-stabilization-september-2026.pdf Theorems 1.1 and
+  1.3 (6d22e150d28926981792e02bf30fe3bdf950b33bdb636b1f48676c9bd5a8bc6e).
+  The bundled copy and 22702749 differ in four title capitals and
+  title-page month only in a whitespace-token comparison of pdftotext
+  output (16,339 tokens each). Theorem statements match. Use deposit
+  dates for chronology.
+- cubic-stabilization-m1 10.5281/zenodo.22088961 v0.15.0 Aug 25,
+  a57e85cdc3522d484585e11fb8a8b2ff31eb272abad6dace60e6b611b1a0c6c8.
+  Theorem 1.1 and opening strategy 25–30, proof 745–749. This checks
+  the presence of the formal argument, not its correctness.
+- cubic-stabilization-m1 10.5281/zenodo.22702749 v0.20.0 Sep 11,
+  f771e0242accac52f69a24ef140a5aed75fceb937cc413fc93464d376557f15a.
+  Title page and Theorems 1.1–1.3, lines 1–4,29–30,45–65.
+- Gong–Xu arXiv:2609.21642 v1 Sep 18,
+  e9e7e390524950b10d2627efefd8d48a9bc471e0d0bf1943af1c54e3bcce787f.
+  Theorem 1.1, Corollaries 1.2–1.3 and introduction 12–42,
+  Theorem 3.6 opening 1261–69, Corollary 3.7 opening 1562–64,
+  product proofs, Corollary 5.1 and Remark 5.2 at 1803–1855.
+- Carazolli et al. arXiv:2610.06669v1 Oct 5,
+  7e4acd27444323c440bc3079c0fd00e48dcdb19f1833882eda828ff8bbf9cb20.
+  Introduction 1–10,169–185,206–215 and §5.3 lines 2082–2101.
+- KKPY arXiv:2508.05105 v2 Mar 6,
+  2c5c9f0a2f9eaf230605eaf844c3b7d08e0181e6dbc921153156a071d616ff64.
+  Theorem 4.5 statement 3554–61, §5.2.6.2 lines 4482–4518 and
+  Example 6.21 lines 6720–6738.
+- Tschinkel–Zhang arXiv:2608.20029v2 Aug 28,
+  4856b5b45325b56917df9c6d8c4a9341f13d7b9bf2628562c9fda0784ca07453.
+  Theorems 1.1 and 1.3, Corollary 1.2 opening 21–31,92–96,
+  §4 end 686–704, checked the page break directly in the extraction.
+- Voisin arXiv:2611.14417v3 Dec 13,
+  0490c66b989a03b4a5fe840977a3f09db301bc2808ba7981a3cb317262d16844.
+  Introduction 16–31, Theorem 1.3 lines 71–76, reference [15] line 868.
+- Guéré arXiv:2610.40811 v1 Oct 29,
+  aa2c1d072cbe9a6fbdf5718e4dcdd877cb314c23e6b396c58909d0281df7e541.
+  Abstract 8–14, introductory statements 97–104, Proposition 24
+  lines 1407–1418 and Proposition 25 opening 1581–1589.
+
+Historical title only, abstract/metadata only via Zenodo API record
+22667523, cubic-stabilization-irrationality v0.11.0 Sep 8. No PDF
+retrieved for this title check. The exact revision meant by [25]
+remains unspecified.
+
+* Screen and gaps
+
+Two principal December PDF extractions, casefolded and whitespace
+collapsed. Literal checks for =gong=, =2609.21642=, =carazolli=,
+=2610.06669=, =quantum connection approach=, =2610.40811=,
+=integral hodge structures and atoms=, =2611.14417=,
+=stable birational type of fano=, =2508.05105=, =2608.20029= and
+=mixed products=. The first nine and last gave zero in each PDF.
+2508.05105 occurs once in cubic-stabilization-m1 only. 2608.20029
+occurs once and twice respectively. The two hits in the second
+bibliographic entry are the arXiv number and its DOI.
+
+Supplementary screen of the December archives, respectively 36 and 11
+.tex, .md or .bib entries outside generated, archive, build and .git
+paths. Case-insensitive after whitespace normalization, patterns
+=Gong|2609.21642=, =Carazolli|2610.06669|quantum connection approach=,
+=2611.14417|stable birational type of Fano=,
+=2610.40811|integral Hodge structures and atoms=. The first and third
+matched only the first paper's README. Additional PDF check of six and
+two auxiliary PDF entries respectively on individual extracted lines
+with =Gong=, =Carazolli|2610.06669=, =Voisin=, =2610.40811|Gu.r.=,
+=Tschinkel= and =KKPY=. Inspected the identified comparison guides above.
+These screens can miss alternate names or non-extractable references.
+
+Web search, December 16, first ten titles or leading snippets up to
+112 characters, fewer where fewer returned. Counts per query include
+duplicates. Selected direct links to product constructions, cubic
+stabilization or recent quantum and Hodge comparisons for individual
+checking. No inference of priority from result order or indexing.
+- 10 | "Gong" "Xu" "mixed products" irrational Fano fourfolds cubic threefolds rational stabilization 2026
+- 7 | site:arxiv.org irrational Fano fourfolds pairwise nonbirational rational products cubic threefolds stabilization "Gong" 2026
+- 8 | site:arxiv.org "cubic threefolds" stabilization quantum connection irrational Fano Voisin after:2026-10-01
+- 7 | site:arxiv.org "Hodge structures" "stabilization" Guéré Gong cubic birational Fano threefolds 2026
+No citation-graph enumeration, journal-wide search, MathSciNet, zbMATH
+or Google Scholar coverage. No novelty or no-predecessor conclusion
+for the mixed-product deduction.

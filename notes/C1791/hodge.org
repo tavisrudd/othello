@@ -1,0 +1,157 @@
+#+title: C1791 — Hodge classes, cubic powers and reciprocal credit
+#+date: 2026-12-16
+
+Zero full-text reads. Targeted priority and citation review. No changes
+to any published ledger, manuscript, snapshot or summary. No proof
+audit of the new private deduction.
+
+* Comparison for the owning ledger
+Within the statements checked below, no recipient result was located
+that already proves the all-degree assertions on the indicated special
+powers, the ramification criterion, or the private Griffiths consequence.
+This is a limited screen of recipient work. It cannot establish priority
+against the wider literature.
+
+1. Version-sensitive citation. In elliptic-integral-hodge, [EdGFS25]
+   currently gives an unversioned arXiv number. Pin v4 at the next
+   revision. E §1.6 explicitly describes a descent gap in the earlier
+   argument and reports a repair. The cited conclusions remain present
+   in v4. Its Theorem 1.1 gives evenness for a very general principally
+   polarized abelian variety in dimension at least four in codimensions
+   2 through g−1. Its Theorem 1.3 concerns the very general cubic.
+   The introduction and Remark 11.6 credit these comparisons. No
+   dependency on the discarded proof was identified in those passages.
+2. cm-divisor-threshold already pins E v4 and cites Theorem 1.1 and
+   Corollary 1.2 for the exact index two in full fourfold moduli. Its
+   question is about a special real-multiplication locus. A failure
+   of ordinary divisor products to generate all classes does not by
+   itself put a specified minimal class outside the ring, still less
+   prove it nonalgebraic. Keep the inquiry as a question. D concerns
+   divisibility of algebraic multiples in full moduli. Its introduction
+   relies on earlier matroid results and E's bibliography describes
+   a forthcoming revision of D. The live D record still lists only v1.
+   Do not import D as support for a special-locus claim.
+3. cubic-stabilization-m1 already stated the six-axis result in its
+   first public tag on August 12. The present companion credits V
+   Corollary 4.4 for universal CH₀-triviality. V Theorem 1.7 itself
+   also supplies positive loci in cubic moduli. Preserve the explicit
+   nonseparation caveat at the end of the companion's divisor-products
+   section. A useful addition to its introduction would be E v4
+   Theorem 1.3 and Corollary 1.4, already cited in substance in
+   elliptic-integral-hodge. E uses the full ten-parameter deformation
+   of the Segre cubic. The six-axis result applies to every smooth
+   member of one special pencil and gives an integral combination of
+   products of divisors, without asserting an effective minimal curve.
+   E v1 predates the pencil release. This is contextual credit, not
+   an input to the pencil construction.
+4. On all powers, elliptic-integral-hodge Remarks 11.5–11.6 already
+   credit V Theorems 1.6 and 1.7 and identify the separate gluing input.
+   Universal CH₀-triviality gives a Chow decomposition, hence a
+   cohomological one, and V Theorem 1.6 then gives the universal cycle.
+   W Theorem 1.15 is an optional direct citation for exactly this
+   implication. Algebraicity in all degrees on Jⁿ is the further input.
+   W Theorem 1.4 also gives a clean corollary if desired. Since the
+   principal polarization identifies J with its dual, the assertion
+   on J² implies J is a direct summand of a product of Jacobians as
+   an abelian variety, without a polarization claim. Credit W directly.
+   V26 Proposition 1.6 assumes the absence of a cohomological
+   decomposition, which fails on the smooth pencil. It cannot replace
+   the geometric argument or yield the all-powers conclusion.
+5. The C1790 Griffiths argument concerns the kernel modulo algebraic
+   equivalence on powers, with rational coefficients. E controls the
+   image of a cycle map, not that kernel. V26 concerns stable birational
+   pairs. P concerns square-zero divisor classes on very general
+   abelian varieties and Jacobians in genus four. No such comparison
+   licenses presenting the C1790 deduction as a published result.
+   Keep its rational-motive splitting, field and exception qualifiers,
+   and source attribution from C1790. The separate Hodge transfer
+   uses an integral cohomology correspondence and does not establish
+   the required rational Chow splitting.
+
+* Source register
+Partial unless explicitly marked otherwise. External PDF pins use the
+shared litcache key, SHA-256 and pdftotext lines. Checked submission
+histories at https://arxiv.org/abs/ followed by the stated identifier
+on December 16. Each listed arXiv version was the latest displayed.
+No verdict transferred from preprint to uninspected publication.
+
+- E, Engel, de Gaay Fortman and Schreieder, arXiv:2507.15704v4
+  (v1 July 21 2025, v4 December 1 2026), partial. Theorem 1.1 through
+  Corollary 1.4 (67–103), Remark 1.13 and historical comments
+  (345–351,357–382), proof of Theorem 1.3 (3191–3206), bibliography
+  (3408–3411).
+  0b22fe30fa822e27c5baaa1b6573ee2647fc453fc2cf412d3e512bc9b48eb478
+- D, Engel and Schreieder, arXiv:2606.31894 v1 (June 30 2026), partial.
+  Abstract and Theorem 1.1 (1–11,20–30) and references to dependencies
+  in introduction (39,105,107,112,129).
+  99579bcf72df658a91a05496e0554c420b0dbad5612c0c4584075105e4e52ef4
+- V, Voisin, published JEMS 2017, 10.4171/jems/702, partial.
+  Theorems 1.6 and 1.7 and Corollary 4.4 (183–190,205–207,1655–1660).
+  238ece97986c61507ba65234e5a47c398c7fdf069226e92f27df5c7e1b5c37b7
+  Also arXiv:1407.7261 v2 (September 19 2015), partial, same Theorem
+  1.6 and Corollary 4.4 (170–180,1452–1457).
+  514e5634d920f4b8e9c6797f3de5ad34afea65624ba23cc764d329ebcdd2c4e4
+- W, Voisin, arXiv:2212.03046 v4 (July 6 2023), partial, Theorems
+  1.4 and 1.15 and surrounding text (41–49,179–193).
+  f61faf4c9b4e9a75ab8a99c749c04df93d858ca29a7057b895ecf56c87c83b43
+- V26, Voisin, arXiv:2611.14417v3 (December 13 2026), partial.
+  Proposition 1.6 and diagonal criteria (115–127,149–163).
+  0490c66b989a03b4a5fe840977a3f09db301bc2808ba7981a3cb317262d16844
+- P, Voisin, arXiv:2607.07053v4 (November 7 2026), abstract/metadata
+  only via arXiv abstract listing and submission history. No PDF.
+- elliptic-integral-hodge, 10.5281/zenodo.24801002, v0.4.0 December
+  3 2026, partial, cached release PDF. Abstract, Theorems 1.1–1.2,
+  prior work and Remark 5.3 (1–20,35–40,54–63,157–168,796–804),
+  Remarks 11.5–11.6 and bibliography (3040–3069,3218–3221,3281–3284).
+  66af886130a67b2953fbcd6f9d3853d4be921a21a1769ef52a00e675abe28966
+- cm-divisor-threshold, 10.5281/zenodo.24884925 v0.4.0 December 6
+  2026, partial, local mirror tag 45457515e8ae. sections/applications.tex
+  249–273 and refs.bib 97–102. Local README lines 15–19 for scope.
+- cubic-stabilization-m1, partial, local mirror tags. v0.1.0 August 12
+  2026, 10.5281/zenodo.21909944, f42dc28c448e, sections/03-minimal-class.tex
+  237–245 and 265–274. v0.25.1 December 15 2026, 10.5281/zenodo.25256491,
+  c53cadf89a83, companions/six-axis-cubic-pencil/sections/03-divisor-products.tex
+  373–384 and 410–427, bibliography in six_axis_cubic_pencil.tex
+  (name screen for Engel, Fortman, Schreieder and Voisin). Local
+  sections/01-introduction.tex 30–38 and sections/03-divisor-products.tex
+  822–832. Release metadata via Zenodo /api/records/{id}/versions
+  for seeds 21909944, 24785810 and 24770028. No byte comparison for
+  the mirror-tag checks. Local references use Git 7fd0e5960c72401c1e7c18a865c6fe39d95905da.
+- C1790 private notes/C1790/evidence.org at that revision, partial
+  lines 1–78 and source register 101–142. Used for the statement
+  and distinctions, without rechecking its motive or arithmetic inputs.
+
+* Search and gaps
+16 web searches, medium results, 216 result headings with repetitions.
+Screened abbreviated headings and selected snippets for named-author
+connections to integral minimal classes, products of elliptic curves,
+cubic powers or Griffiths groups. Counts are headings containing an
+HTTP link followed by a web citation marker. Also checked publication
+listing excerpts at https://olivierfortman.github.io/ and
+https://www.iag.uni-hannover.de/en/schreieder for the named works.
+- Q1 (4) "Olivier de Gaay Fortman" "integral Hodge" elliptic products fourfolds 2026 site:arxiv.org
+- Q2 (6) "Stefan Schreieder" "integral Hodge" curves abelian varieties Jacobian Engel 2026 site:arxiv.org
+- Q3 (10) "Voisin" integral Hodge conjecture cubic threefold products powers minimal class 2026 site:arxiv.org
+- Q4 (21) "integral Hodge conjecture" "elliptic curves" product powers new 2026 cubic threefolds all powers
+- Q5 (18) "Griffiths group" "cubic threefolds" Voisin 2026 powers A5 integral Hodge conjecture
+- Q6 (23) "Philip Engel" "abelian varieties" 2026 integral Hodge Hilbert modular real multiplication arxiv minimal class
+- Q7 (8) site:olivierfortman.github.io 2026 arxiv abelian curves publications
+- Q8 (18) site:iag.uni-hannover.de Schreieder publications integral Hodge conjecture abelian varieties new 2026 Engel
+- Q9 (9) site:philip-engel.github.io publications 2026 integral Hodge conjecture
+- Q10 (2) site:arxiv.org "Claire Voisin" "2026" cubic threefolds Griffiths groups abelian varieties powers isogeny stable birational type
+- Q11 (18) "A5" "cubic threefolds" universal CH0 all powers integral Hodge minimal class Voisin divisor products
+- Q12 (12) "Griffiths groups" "powers" "cubic threefolds" elliptic curves symmetric fifth powers infinite rank
+- Q13 (8) "Griffiths" "Voisin" powers elliptic curve threefold product infinite dimensional Griffiths group site:arxiv.org
+- Q14 (19) "de Gaay Fortman" "Schreieder" 2026 integral Hodge cubic threefold products odd cycles "minimal class" kappa
+- Q15 (24) "Voisin" "integral Hodge" intermediate Jacobian powers cubic threefold 2026 all powers cycles Jacobians decomposition diagonal
+- Q16 (16) "Schreieder" "real multiplication" abelian varieties Hilbert modular Hodge cycles Engel powers 2026 Picard number
+
+No complete author bibliography, citation graph, MathSciNet, Google
+Scholar or zbMATH review. A search hit for an order-three automorphism
+on the separate Hexagon service did not resolve at its abstract URL
+https://hexagonmath.org/abs/2612.00468 (Q4 result, abstract/metadata
+only via the Hexagon v2 search snippet, distinct from arXiv IDs).
+It was not used. This screen cannot adjudicate unrelated recent
+special-locus results, unindexed papers, or versions beyond the records
+above. No change of verdict or correction proposed to existing public
+claims.

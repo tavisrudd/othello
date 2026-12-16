@@ -1,0 +1,81 @@
+#+title: C1791 — Editorial disposition, December 16, 2026
+
+Private audit for [[file:../C1789/index.org][C1789]] and [[file:../C1790/index.org][C1790]]. No new full-text reads.
+Read depths and pins in [[file:stabilization.org][stabilization]], [[file:hodge.org][Hodge]] and [[file:cycles.org][cycles and heights]].
+Tavis wants the results stated at full strength and a mathematical
+comparison in the PDF. Keep deposit dates and correspondence outside
+the mathematical exposition. No change to authorship, public files,
+claim ledgers or approved theorem statements.
+
+* Highest priority
+Keep the full theorem statements and proof attribution. The new
+references are independent comparisons. The lower bound used in
+cubic-stabilization-irrationality still comes from the companion.
+The standalone PDF is the surface where a reader currently lacks
+the comparison. Preserve the formal argument and the actual dependency
+for rational H³, including for the special arithmetic examples.
+
+** Proposed wording for the next revision, subject to author review
+cubic-stabilization-m1, adjoining the first theorem. With normal
+bibliography references to the indicated results, two sentences suffice.
+
+#+begin_quote
+Gong and Xu also prove the cubic case by analytic comparison
+(Theorem 1.1). Carazolli, Cavenaghi, Katzarkov, Kontsevich and Martins
+use cyclic factors to prove first-stabilization irrationality for
+smooth cubic and smooth ordinary Gushel–Mukai threefolds (§5.3).
+#+end_quote
+
+At Corollary 8.1, retain the existing generic Torelli citation in
+the proof. Add one sentence after the corollary.
+
+#+begin_quote
+For very general cubic and quartic threefolds, Voisin's Theorem 1.3(a,b)
+gives the same conclusion under arbitrary stabilization.
+#+end_quote
+
+cubic-stabilization-irrationality, after the existing lower-bound source.
+Use one parenthetical cross-reference to the same two works.
+
+#+begin_quote
+For other proofs of the cubic lower bound, see Gong–Xu, Theorem 1.1,
+and Carazolli et al., §5.3.
+#+end_quote
+
+After Corollary 7.3 change the location of the Tschinkel–Zhang
+question to pp. 13–14 of v2. Retain the exact stabilization levels,
+the separated pencil and the ground fields. The mixed-product observation
+in C1790 is a direct application of Gong–Xu's product argument to that
+pencil. Say so if using it.
+
+* Other decisions
+- In elliptic-integral-hodge pin [EdGFS25] to v4. Retain the two
+  hypotheses in Remark 11.5 and the companion dependency of 11.6.
+  A direct Voisin Theorem 1.15 reference is optional. In the six-axis
+  companion contrast the integral minimal class with the very-general
+  parity result if the introduction needs it. No effective-curve claim.
+- At the next related-work pass for sym3-griffiths-cofinite verify
+  Long's proof or cite as a preprint statement. Keep Theorems 1.1
+  and 1.2 exactly. A neutral sentence would be “Long's Theorem 1.1
+  treats j-invariants with a pole at an odd finite place and separates
+  the Galois constituents of the resulting 2-adic classes.”
+- Retain the height papers' existing credit. No other change proposed
+  to the recipients' correspondence. No public priority contest.
+
+* Private chronology and limits
+Deposited formal cubic proof Aug 25, classification and H³ theorem
+Sep 11. Public arXiv submissions by Gong–Xu Sep 18, Carazolli et al.
+Oct 5, Voisin Nov 10. Use submission dates alone when comparing public
+records. A date does not establish when another author began work.
+The December 7 cofinite statement predates the December 16 Hexagon
+posting. No retroactive dependency inferred. No blanket firstness
+verdict. Review scope was the mathematical overlaps in C1789 and
+C1790, not an audit of the entire bibliography of each programme.
+
+* Mystery ledger — ej and tt
+The apparent Hodge overlap separates by quantifiers, and the two
+minimal-class conclusions separate by locus. The new elliptic-cube
+theorem, if verified, would remove uncertainty at the specific
+reciprocal pair used in the proposed Voisin follow-up. The calculation
+and its limits are in cycles.org. The general finite exceptional sets
+remain ineffective. No headline was pre-empted in these comparisons.

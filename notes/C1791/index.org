@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1791
+:LANE:     priority
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks whether recipients’ recent work changes our own priority or citation obligations.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a280bc-ef5a-77ad-8bf6-01e4a91fdcfe
+:ADDED: [2026-12-16 Wed 14:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 14:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 14:30]
+  Note: Reciprocal references and neutral wording proposed in disposition.org. Preserve theorem scopes. No public changes.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+#+title: C1791 — Audit reciprocal priority and attribution exposure in C1789 and C1790 correspondence
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a280bc-ef5a-77ad-8bf6-01e390d807fe
+:ADDED: [2026-12-16 Wed 14:23]
+:END:
+
+Tavis requested preservation of our full claims and a non-defensive PDF.
+[[file:disposition.org][Private decision and proposed sentences]], [[file:stabilization.org][stabilization]],
+[[file:hodge.org][Hodge classes]], [[file:cycles.org][Griffiths groups and heights]]. Follow-up to
+[[file:../C1789/index.org][C1789]] and [[file:../C1790/index.org][C1790]]. No contact or publication.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a280bc-ef5a-77ad-8bf6-01e2602896cd
+:ADDED: [2026-12-16 Wed 14:23]
+:END:
+
+Private notes/C1791 only. Compare proof scopes and released references.
+
+* DONE Audit reciprocal priority and attribution exposure in C1789 and C1790 correspondence
+:PROPERTIES:
+:ID: org:01a280bc-ef5a-77ad-8bf6-01e11eb5536e
+:ADDED: [2026-12-16 Wed 14:23]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:30] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+
+Public versions and claim comparisons checked as recorded above.
+Paper edits belong to the manuscript owners at revision.

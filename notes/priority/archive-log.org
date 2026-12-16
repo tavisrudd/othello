@@ -13,6 +13,7 @@
 - [2026-12-14 Mon 15:41] [[file:../C1596/index.org][C1596]] — Verified clean on priority (ordinate, link integral, exact absolute period normalization) and all 12 imported statements (zero math errors); found uncited Mukai 1988 and Brandhorst-Hashimoto 2021 precedents for S' plus 5 published DOIs for optional future v0.2.0 in cubic-threefolds. Report: notes/C1596/audit.org.
 - [2026-12-16 Wed 14:16] [[file:../C1789/index.org][C1789]] — Refreshed author drafts and version checks. Voisin v3 attribution still open. C1442 and C1628 track contact decisions. Nothing sent.
 - [2026-12-16 Wed 14:22] [[file:../C1790/index.org][C1790]] — Optional additions and checks for C1789. Private deduction on Griffiths groups of cubic powers. Contact stays with Tavis.
+- [2026-12-16 Wed 14:30] [[file:../C1791/index.org][C1791]] — Reciprocal references and neutral wording proposed in disposition.org. Preserve theorem scopes. No public changes.
 * COMMENT meta
 :PROPERTIES:
 :LANE: priority

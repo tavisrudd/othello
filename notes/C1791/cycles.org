@@ -1,0 +1,138 @@
+#+title: C1791 — Griffiths groups and height comparisons, December 16, 2026
+
+Zero full-text reads. Partial reads and metadata below. These are
+comparisons of statements and credit, without certifying proofs.
+
+* What actually overlaps
+1. Preserve sym3-griffiths-cofinite Theorems 1.1 and 1.2 in full.
+   I checked both Dec 7 deposits. The PDFs are byte-identical. For
+   each d, all j of degree at most d outside a finite ineffective
+   set are covered. In particular this includes all but finitely many
+   integral j in each bounded degree. The explicit 2353³/(3²·7⁴)
+   example is also in the first PDF.
+2. The closest new comparison is Christopher D. Long's Dec 16
+   Hexagon preprint. Theorem 1.1 states infinite rational Griffiths
+   rank on the geometric cube whenever j has a pole at some odd
+   finite place. It gives disjoint constituent sets of Galois spans
+   of 2-adic Abel–Jacobi images and imposes no bounded-degree cutoff.
+   The displayed example in our Theorem 1.2 is among these cases.
+   His hypothesis excludes integral j and dyadic denominators alone.
+   Our finite exceptional set does not decide every given j with a
+   pole. Neither general result subsumes the other. His prior-work
+   paragraph credits Shnidman–Sweeting. A case-insensitive search of
+   the extracted text for Rudd, 2495677[23], 24956929, cofinite and
+   bounded degree found no identifiable citation to our result.
+   No inference of reliance or allegation. A reasonable exchange of
+   references if contact is wanted. The record describes no human
+   verification. Do not use the result unconditionally as an input.
+3. Both sym3-griffiths-cofinite and sym5-griffiths-exceptional already
+   credit Shnidman–Sweeting. Preserve their Theorem 13.2 for a
+   Legendre family under three hypotheses and the isogeny method.
+   Density in Legendre parameters is distinct from cofiniteness in j.
+   The Sym⁵ projection matters, so do not present ordinary infinitude
+   on E⁵ as the contribution of sym5-griffiths-exceptional.
+4. The [[file:../C1790/evidence.org][private C1790 deduction]] uses the elliptic motive in the cubic.
+   Describe as a consequence with the stated inputs. Lange's Dec 8
+   Theorem 1.2 gives a rationally connected fivefold with nonzero
+   Griff³ modulo 2. He also explicitly recalls the blowup route to
+   examples. Our consequence concerns Griff⁵ with rational coefficients
+   on a ninefold X³ and a specific family of cubic products. It says
+   nothing about first examples for rationally connected varieties,
+   mod-two nondivisibility or a stable birational obstruction. For
+   a future discussion of rational connectedness, cite this context.
+5. Gubler and Gu. sym5-fano-heights uses Gu's adelic identity and
+   the Gubler–Rabinoff–Werner multiplicity formula, and explicitly
+   cites Burgos Gil–Gubler–Künnemann. sym5-fano-second-fibre also
+   cites Gu and the tropical formula. Keep the distinction between
+   general machinery and the signed local evaluation for specified
+   Fano cycles. Retain the stated hypotheses at 29. No correction
+   to those attributions follows from the passages checked.
+
+* Extra comparison for the private follow-up
+Assuming Long's theorem, C1790 gives a test on individual fibres where
+cofiniteness alone is silent. The [[file:../C1308/report--guere-and-reciprocal-partners.org][C1308 pair]] at u=7
+(lines 22–27, partial) uses E=176c2 with j = −199794688/1331,
+a pole at 11. Equivalently, the norm-axis formula of
+cubic-gluing-resolvent has J(−11)=8192/11 and
+J(−729/11)=−199794688/1331. Both have a pole at 11.
+Thus the elliptic cube condition in C1790 would hold there, also for
+the isogenous reciprocal partner by rational isogeny invariance.
+The rational Chow retraction then gives infinite rational Griff⁵ on
+both cubic cubes. This is conditional on the external proof, no
+change to the earlier independent cofinite argument. See C1790
+for the motivic proof and C1308 for the marked pair.
+
+* Individual sources
+Litcache PDF keys and pdftotext lines. All partial. Hashes SHA-256.
+- sym3-griffiths-cofinite, 10.5281/zenodo.24956773 and
+  10.5281/zenodo.24956929, Dec 7 v0.1.0 and v0.1.1. Lines 42–80.
+  Extracted sym3_griffiths_cofinite.pdf from each version's sole
+  Zenodo API file, ZIP MD5 checked, identical PDF digest
+  52259ebab518723141c99a86fa464ea1be02650d6f457f27d79b17584c6a56cd.
+- Long, Independent Ceresa classes on a fixed elliptic cube,
+  hexagon:2612.02699 v1, https://hexagonmath.org/2612.02699v1
+  (release page Dec 16). Lines 1–14,38–53,85–101.
+  2b4d363d80f8da16cf1a708f22d91e2387c8f21d947d6d683a30c3e10b7939b8.
+  aiXiv:2612.05714 abstract/metadata only, title and source link.
+  Distinct namespace from arXiv:2612.05714v1. The latter was
+  initially fetched in error, rejected at title screen (lines 1–7,
+  partial) and cache title corrected against unchanged PDF
+  e8a25f5115f534903cf21c73d51c753c4e14df5ed9392bb8534c7585a275b347.
+- Shnidman and Sweeting arXiv:2612.00336v1, 4690–4708 and 4837,
+  422184f994994963a13cd7c9dd5c55b2289dd7beb99fdad3389819569cef7ee7.
+  arXiv:2612.00332v1 lines 9–13,51–55, Corollary C,
+  38ce5dd7ca02d87b6ce5e0bc361ec6a70ca15c9bbff83b5111071c9fc264c291.
+  Both Nov 30. Compare sym5-griffiths-exceptional main TeX
+  lines 218–235, refs.bib 212–225, and sym3-griffiths-cofinite
+  main TeX 60–86,1281–84. Local passages at 7fd0e5960.
+- Lange arXiv:2612.13540v1, lines 1–39 and 57–76,
+  554d1bd2c1552669448ce500725c51cdd12972613830b405681463adcbcbffb8.
+- Gu arXiv:2609.33223v2, Theorem 1.3 lines 67–77,
+  e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73.
+  Burgos Gil, Gubler and Künnemann arXiv:2512.07431v1, Theorem F
+  lines 300–318,
+  5033155a5cdf53d8178b97366425db31bcb3dbab8a85aeff6bd2cdb4d431b018.
+  Gubler–Rabinoff–Werner arXiv:1404.7044v3 metadata only, formula
+  secondary only via sym5-fano-heights Proposition 4.43. [[file:../C1790/evidence.org][C1790 pins]],
+  also lines 87–91 and 7041,7083 in 10.5281/zenodo.25258750.
+  sym5-fano-second-fibre main TeX 205–215, 231–245, same local revision.
+
+* Bounded search record
+Dec 16. Author, topic and version checks, no citing-set or absence
+claim. Live histories https://arxiv.org/abs/{id} for 2612.00332,
+2612.00336,2609.33223,1404.7044 and 2507.15704. Zenodo API direct
+/records/{id} for both Dec 7 releases. Recipient comparison and
+related recent statements only. No journal-wide search.
+
+ArXiv export API /api/query?search_query=...&sortBy=submittedDate&sortOrder=descending&max_results=30.
+Returned/total positions. Mechanical title + abstract flag across
+each result set, case insensitive, regular expression
+=elliptic cube|symmetric fifth|fano surface|cubic threefold|triple products|local heights|rationally connected|griffiths group=.
+Prioritize recent hits since Dec 2025. Also inspected up to six most
+recent title lines per query in that date range, and the single motive
+title. Repeats retained. Metadata only unless individually pinned.
+- 26/26 au:"Walter Gubler"
+- 30/71 au:"Claire Voisin"
+- 10/10 ti:"Griffiths groups" OR ti:"Griffiths group" OR ti:"Griffiths non-vanishing"
+- 30/60 ti:"Beilinson-Bloch" OR ti:"Ceresa" OR ti:"height pairing"
+- 1/1 all:"cubic threefolds" AND (all:"Griffiths group" OR all:"Chow motive")
+- 9/9 au:"Kaiyuan Gu"
+Additional title/abstract-only leads in these sets, no conclusion
+taken from them. 2607.07053v4 (Voisin), 2610.30574v1 and 1602.06403v1.
+
+Web search, first four short-response title/URL headings each,
+16 including repeats. Select direct overlap with fixed elliptic cubes,
+cubic products or signed local heights. Unverified mirrors discarded.
+- "Griffiths group" "elliptic curve" infinite-dimensional 2026 Shnidman Sweeting j-invariant cofinite
+- "cubic threefold" "Griffiths group" rationally connected self-products "Lange" 2026
+- "Gubler" local heights "Fano" Ceresa cycle crossing formula 2026 weights
+- "Griffiths" "Fano cycles" symmetric fifth arxiv 2026 Rudd
+
+Zenodo API /records?q=...&size=25, all 6,1,5 titles respectively,
+same discriminator, including own deposits.
+- "Griffiths group" AND "elliptic"
+- "cubic threefold" AND "stabilization"
+- "Beilinson" AND "Fano"
+Hexagon /search?q= queries Griffiths, cubic threefold, Beilinson and
+Ceresa returned 403. Individual Long record and PDF retrieved directly.
+No inference about the rest of that index.
