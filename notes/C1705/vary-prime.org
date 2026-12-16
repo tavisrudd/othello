@@ -1,0 +1,344 @@
+#+title: C1705 | Varying the coefficient prime in the central-zero argument
+#+date: 2026-12-15
+
+* Statement and thresholds
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345f4b6a5728
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+This is a directed dependency check of [[file:central.org][the single companion argument]]
+and the proof in =sym5-fano-selmer=, conditional on the same
+comparison and imported results. It uses the published fixed
+annihilator, independently of the new proposal in [[file:model.org][the model note]].
+
+Let E be a non-CM elliptic curve over the rationals, M an imaginary
+quadratic field with character \(\chi_M\), and \(\ell\) a prime
+such that
+\[
+ \ell\ge29,\qquad (\ell-1)/\gcd(\ell-1,10)>7,\qquad
+ \ell\nmid N_E\,\mathrm{disc}(M),\qquad
+ \bar\rho_{E,\ell}(G_{\mathbf Q})=\mathrm{GL}_2(\mathbf F_\ell).
+\]
+Thus every \(\ell>71\) passes the numerical inequalities. Among
+primes from 29 through 71 they exclude just \(31,41,61,71\).
+In particular the requested progression \(29\bmod140\) works.
+No necessity is asserted for these thresholds. Put
+\(T=\operatorname{Sym}^5T_\ell(E)(-2), V=T[1/\ell]\). Then
+\[
+ H^1_f(\mathbf Q,V)\ne0
+ \ \Longrightarrow\
+ L(\operatorname{Sym}^5 E,3)\,
+ L(\operatorname{Sym}^5 E\otimes\chi_M,3)=0.
+\]
+The proof can choose the real layer, level, auxiliary automorphic
+types and all constants separately for each triple. There is no
+effectivity or uniform threshold here for the full-image
+hypothesis as E varies. For fixed E, M only finitely many
+coefficient primes fail the displayed hypotheses by open image.
+
+* Fields and image
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345ed528c57f
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+Assume both factors nonzero. Apply Theorem 1.1 of
+=odd-symmetric-nonvanishing= (the common-tail theorem in
+=odd_symmetric_nonvanishing.tex=) to these two seeds. Its
+admissibility condition is full residual image and order prime
+at least five. In particular choose a sufficiently late real
+cyclic field k of degree \(\ell\) splitting the primes over
+\(2\ell N_E\mathrm{disc}(M)\), with nonvanishing for all its
+characters. One can also use a different sufficiently large
+admissible prime degree. Set \(F=kM\). The base-changed value
+is nonzero by the abelian factorization with these two sets of
+characters. The local omission argument of
+=sections/06e-companions.tex= uses temperedness, unchanged here.
+
+Full residual image gives full integral image by the proof
+of [[file:central.org][the single companion argument]] with 29 replaced by \(\ell\).
+In detail, in the closed derived group lift an elementary
+transvection \(I+N\), \(N^2=0\) in the standard integral lift.
+Its \(\ell\)-th power is \(I+\ell N\bmod\ell^2\): the single
+correction terms sum polynomials of degrees at most two over
+\(\mathbf F_\ell\). Conjugates span the trace-zero layer
+and successive \(\ell\)-th powers give every deeper layer.
+Thus this derived group contains the integral special linear
+group. The cyclotomic determinant completes the image. Over
+F the special linear group survives by abelian restriction,
+and the determinant by unramifiedness at \(\ell\). The same
+holds at intermediate fields. In particular the elliptic
+division fields are disjoint from F at all these depths, and
+the Frobenius argument by trace 6 excluding a self-twist
+through a prime cyclic step works also for degree \(\ell\).
+Residual absolute irreducibility over \(F(\mu_\ell)\) follows
+from the elementary degree-five representation of the
+special linear group. The perfect pairing uses only that
+\(5!\) is a unit.
+
+Use the splitting character, support enlargement, real indices
+and M-line exactly as in =06e-companions.tex= and =central.org=.
+At least two real embeddings are present. At the coefficient
+place all the unitary data are unramified, also when M is inert.
+The class representatives are chosen away from \(\ell\).
+Neatness and shrinking for the old supports may use an auxiliary
+odd prime away from \(\ell\), with its full support admitted.
+No local vanishing modulo \(\ell\) at that fixed support is needed.
+
+* Removing the order-seven constraint at the type prime
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345d6ca65fc1
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+In =06b-period.tex= the type is selected over characteristic
+zero. We modify only the choice at the auxiliary split rational
+prime t. Take
+\[
+ t>\max(1000,\,2\ell(\ell+9)+1),\qquad
+ \rho_{E,\ell}(\operatorname{Frob}_t)\equiv
+                (1+\ell)I\bmod\ell^2
+\]
+with t split completely in F and outside every fixed exception.
+This is Chebotarev by the preceding disjointness. Then
+\(t\equiv1+2\ell\bmod\ell^2\), and
+\(v_\ell(t^6-1)=v_\ell(t-1)=1\).
+
+One may keep the primitive character of
+\(\mathbf F_{t^6}^\times\) in characteristic zero. Its
+reduction has order
+\[
+                      D=(t^6-1)/\ell .
+\]
+Alternatively take an order-D character from the outset.
+In either case \(D>t^5-1\), so the Frobenius orbit has
+length six before and after reduction. Impose the type at
+every place above t. The finite cuspidality argument, column
+characters, compact projection, construction of the period
+and local induction via the split place use a regular
+six-orbit in characteristic zero. In particular compact
+averaging there is over the complex numbers, before the
+fixed integral multiples are chosen. The lines on the odd
+Galois six-block are still integral direct summands since
+the six inertia eigenvalues have pairwise unit differences.
+Indeed use Lagrange projectors in the tame matrix. No average
+over a group of order \(t^6-1\) modulo \(\ell\) is required.
+Possible coefficient denominators of the period are fixed
+before the moving depth is chosen.
+
+Raising the tame matrix to \(1+t+\cdots+t^5\) still gives
+a scalar, of residual order \((t-1)/\ell>6\). Its order
+in characteristic zero is at least as large, as required
+by the seven translates in =06c-odd.tex=. The primitive
+tame action at all conjugate split places still supplies
+the odd generic split test for cohomological concentration.
+For the exact progression \(\ell\equiv29\bmod140\) one
+can instead retain the scalar of order seven, impose the
+same lower bound on t and leave all those choices as in
+the paper.
+
+There is a gain in the affine argument with the modified t.
+For a fixed Selmer class at depth n the kernel of the joint
+elliptic and translation action over F contains tame inertia
+at t since the curve has good reduction and the class is
+unramified there. Integral unramifiedness follows from the
+rational condition since inertia homomorphisms to T are
+torsion-free. A Frobenius lift at t belongs to the kernel
+after raising to a sufficiently large \(\ell\)-power:
+its residual elliptic matrix is the identity, and all
+remaining finite layers, including translations, are
+\(\ell\)-groups. This power still cycles the six lines.
+Thus the two generators used for the square lemma in
+=06b-packets.tex= remain available. At t the target
+Frobenius acts by \(1+\ell\bmod\ell^2\), since on the
+normalized fifth power a scalar acts by itself.
+Consequently the integral unramified local group there
+is killed by \(\ell\). The proof permits this fixed cost
+and needs no absence of residual invariants at t.
+
+* Interpolation and the moving arithmetic Frobenius
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345c5f96f4f0
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+In the square lemma replace the avoided field by
+\(\mathbf F_\ell\). Each individual torus variable in an
+exterior trace has exponents from \(-1\) through 1.
+The discriminant has coefficient degree at most ten.
+After including the \(\ell-1\) evaluations the exponents
+are bounded in absolute value by \(\ell+9\). A collision
+on the powers of the reduced inertia matrix therefore
+requires
+\[
+     \sum_{i=0}^5 c_i t^i=0\bmod D,\qquad |c_i|\le2(\ell+9).
+\]
+The absolute value is at most
+\(2(\ell+9)(t^6-1)/(t-1)<D\). The sum vanishes over the
+integers, and reduction successively modulo t gives zero
+coefficients. The cyclic order D is prime to \(\ell\).
+Interpolation on each conjugate torus follows. The connected
+block and permutation argument involves at most six lines
+and the final cycle polynomials have degree at most three
+in each block, separable in this characteristic. Nothing
+there requires \(7\mid\ell-1\).
+
+Take \(a\) a generator of \(\mathbf F_\ell^\times\), \(\alpha\)
+its Teichmüller lift, \(u_n=1+\ell^n\). Use the positive
+rational sign, prescribing
+\(u_n\operatorname{diag}(\alpha^3,\alpha^2)\) outside
+\(G_F\) over k modulo \(\ell^{n+1}\).
+The translation argument uses the scalar \(-1\), which
+acts as minus one on T. By the central-element argument
+the nonzero primitive reduction does not die on the
+elliptic kernel. Its values there span the irreducible
+residual representation, so Nakayama supplies the full
+finite translation module. Squaring doubles the desired
+coordinate, a unit operation. Freeze this affine action,
+then use the square lemma and Chebotarev as in the paper.
+The resulting degree-one inert raising place above p has
+\(p\equiv a^5\bmod\ell\), \(q=p^2\), with roots
+\(u_n^2\alpha^{2i}\), \(0\le i\le5\), modulo
+\(\ell^{n+1}\) on T and \(q\equiv u_n^4\alpha^{10}\).
+The two extreme determinant valuations are exactly n
+in \(\ell\)-units, by the nonzero coefficient 2 in the
+first-order differences.
+
+Now \(y=a^2\) has order \((\ell-1)/2>10\), so the
+only ratio equal to \(q=y^5\) is the last over the first
+among \(1,y,\ldots,y^5\). The order of q is
+\((\ell-1)/\gcd(\ell-1,10)>7\), so every
+\(q^j-1\) for \(1\le j\le7\) is a unit. In particular
+the needed \(p^j-(-1)^j\) are units as well.
+The even parameters are \(a^{\pm1},a^{\pm3},a^{\pm5}\),
+avoiding both signs of one, with exactly one pair
+\(p^{\pm1}\). This gives the same incidence units I,D
+by =06c-incidence.tex=. The six noncentral odd roots
+avoid the whole prime field, giving both odd units and
+only the singleton match in the tensor. The associated
+generic auxiliary split prescriptions in ranks six and
+seven are unchanged: use determinant-one diagonal with
+generator a for the former, and the tame generator for
+the latter. They give six distinct roots, respectively
+six distinct nonidentity roots and 1. At the first
+descent use the same diagonal prescription in every
+split factor. Neither the ordinary concentration test
+nor the product with the CM line divides by the real
+degree or the order of a torus class group.
+
+* Connected image without seven dividing the group order
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345b8f3c59bf
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+The second use of an order-seven element is independent
+of t. In the extreme-roots proof in =06c-deformation.tex=
+replace the forbidden section by
+\[
+          C_\ell\rtimes C_h,\qquad h=(\ell-1)/2,
+\]
+with faithful action. If the connected preimage fails
+to contain the full residual special linear group, its
+intersection with that special linear group is central
+by simplicity of the projective group and perfectness.
+The component quotient then has a section isomorphic to
+the Borel of \(\operatorname{PSL}_2(\mathbf F_\ell)\),
+exactly the displayed group.
+
+To exclude the section use the same reductive normalizer
+as in the paper. In a subgroup surjecting onto this
+section take a Sylow \(\ell\)-subgroup of the inverse
+image of \(C_\ell\). Its normalizer surjects onto \(C_h\)
+by Sylow conjugacy, acting on the cyclic quotient by the
+specified faithful action. Its own preimage in the torus
+normalizer (the preimage of the Sylow subgroup) centralizes
+the torus, since \(\ell>6\) and there are at most six
+torus weights. It is therefore nilpotent. A nontrivial
+central commutator in its last lower central term would
+have \(\ell\)-power order, since an \(\ell\)-power of
+the first argument is central. On a nontrivial eigenspace
+it forces an orbit of at least \(\ell\) eigenvalues,
+impossible. The preimage is thus abelian and diagonalizable.
+It has at most six characters: among any seven the collision
+sets of pairs agreeing on the torus cover at most
+\(\binom72/\ell<1\) of the components, while a generic
+torus translate separates the other pairs. The normalizer
+acts faithfully modulo its centralizer by permutations
+on these at most six characters. Hence its induced action
+on the cyclic quotient cannot contain an element of order
+h, since the largest order in \(\mathfrak S_6\) is six.
+This works also for composite h.
+
+The remaining weight calculation needs distinct exponents
+\(\pm1,\pm3,\pm5\) and the impossibility of a positive
+shift \(5+2j,\ 1\le j\le5\), returning to this list
+modulo \(\ell-1\). These hold since \(\ell-1>20\).
+There are \(\ell-1>5\) interpolation values in the
+unipotent identity. The rank-six Gram determinant
+\((5!)^6\) is a unit and Newton identities only divide
+by integers through six. The unique residual ratio above
+gives the one-entry inertia calculation unchanged. All
+subsequent integral trace arguments use these unit tests,
+rather than a bound on multiplicities.
+
+* Fixed losses and exact scope
+:PROPERTIES:
+:ID: org:01a27cb6-5732-72e4-a113-345a72264550
+:ADDED: [2026-12-15 Tue 19:37]
+:END:
+
+In =06c-deformation.tex= retain the full relaxed group of
+the fixed annihilator argument at the new support. Its
+finiteness follows by the same compactness argument and
+Allen Theorem A(1) used there. In particular:
+
+- The multiplier \(\varepsilon^{-5}\) is totally odd,
+  F does not contain \(\mu_\ell\), and residual absolute
+  irreducibility over \(F(\mu_\ell)\) together with
+  \(\ell>2(6+1)\) supplies the same adequacy bound.
+  The adjoint is for the single fixed even transfer.
+  The scalar direction is permitted and no residual
+  adjoint vanishing is assumed.
+- The local base at \(\ell\) is unramified. The interval
+  \([-5,5]\) for the adjoint has width ten, below
+  \((\ell-2)/2\), and the final orthogonality test on
+  \([-3,2]\) has width five. The good crystalline comparison
+  at that place uses the same smooth projective covers
+  and rational pullback and trace. The finite specializations
+  and local subquotients are exactly those in the paper.
+- The actual graph
+  contraction and the marked incidence calculation are
+  used at the *moving* good prime p with the unit checks
+  above. Nothing about the order of t modulo \(\ell\)
+  enters those moving incidence degrees. In particular
+  t may admit additional ramified residual deformations,
+  which can affect the fixed bound but not its finiteness.
+
+A nonzero rational class restricts nontrivially by rational
+corestriction. Take its primitive integral multiple over F.
+The sign is positive since the rational line was obtained
+by restriction and integral degree-one cohomology is
+torsion-free by absence of residual invariants. At every
+fixed exceptional place away from \(\ell\) one fixed
+\(\ell^b\) kills the integral localizations of this class
+by the potential good or Tate argument of
+=06c-coordinate.tex=. Use \(e=v_\varpi(\ell)\), let
+\(a'\) be the actual integral period valuation and let
+\(h_0\) be the fixed bound with this support. All are
+fixed before n. Taking \(en>a'+h_0+eb\) gives the one
+nonzero local invariant contradiction of the published
+argument. This proves the displayed implication.
+
+This extension concerns central vanishing, with no
+uniform claim on valuations, conductor or required
+moving depth. The t prescription with identity reduction
+does not supply the zero local cost or the independent
+two-log density test of the other private arguments.
+No statement on a precise analytic order follows without
+the sign and a separate derivative test. A family argument
+may use a different sufficiently large coefficient prime
+on every fibre if its geometric Selmer input is available
+there. Nothing in this calculation guarantees such a
+geometric input, or a nonzero imaginary seed.
