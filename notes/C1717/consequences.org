@@ -1,0 +1,112 @@
+#+title: C1717 • What the five-order count determines • 2026-12-15 • private
+
+* Five variables
+:PROPERTIES:
+:ID: org:01a27cfc-d1cb-77fb-a9da-9f7648038045
+:ADDED: [2026-12-15 Tue 20:54]
+:END:
+
+Use quotient indexing throughout. Let β_i(d,n) maximize the ith
+total Betti number of R/I over monomial ideals with n minimal
+generators in d variables over any fixed field. Agnarsson–Felsner–
+Trotter (AFT) §5 equation (8) gives for d=5, with M=M(n,5),
+
+  (β_1,β_2,β_3,β_4,β_5)
+  = (n, M, 4M−10n+20, 5M−15n+30, 2M−6n+11).
+
+Thus [[file:five.org][the 36-part construction and upper bound]] yield simultaneous
+leading terms for the last four maxima, in units of n²/72,
+
+  35, 140, 175, 70.
+
+The errors are O(n^{19/10}). One family suffices for these leading
+terms. Use a balanced blow-up and the pure-power completion in
+[[file:../C1715/algebra.org][C1715]], or take n−5 mixed sites and adjoin five outer powers.
+This answers the leading-order question. Exact finite maxima still
+require M(n,5).
+
+* A version in every fixed dimension
+:PROPERTIES:
+:ID: org:01a27cfc-d1cb-77fb-a9da-9f7555853ef1
+:ADDED: [2026-12-15 Tue 20:54]
+:END:
+
+The end of AFT §5 explains why the edge count alone does not give
+the whole face vector from dimension six onwards. At leading order
+one can still give finite optimizations for every entry. This is a
+consequence of the signed reduction, not an assertion about the
+priority of the upper-bound problem.
+
+Take d≥4 fixed, h=floor(d/2), 2≤i≤d, j=min(i,h). Write c_{d,j}
+for the positive algebraic optimum in [[file:../C1715/constant.org][C1715]]. Then
+
+  β_i(d,n) = b_{d,i} c_{d,j} n^j + O_d(n^{j−δ}),
+  δ=2^(−d),
+
+where b_{d,i}=1 for i≤h and otherwise
+
+  b_{d,i} = binom(d−h,i−h)
+            + 1{d odd} binom(d−h−1,i−h−1).
+
+Within i≥h a single family attains all leading coefficients. We
+make no simultaneous assertion for the smaller indices.
+
+Indeed use Bayer–Peeva–Sturmfels (BPS) §5 Corollary 5.3, §6 Lemma
+6.1 and the reduction around Corollary 6.2 to maximize on generic
+Artinian ideals. Generic means distinct nonzero exponents in each
+variable. By BPS Corollary 3.3 the index i for the quotient counts
+faces with i vertices. One may ensure that the n−d mixed generators
+have all coordinates positive with no ties. In each coordinate
+replace the zero entries of mixed generators by small distinct
+positive ranks below all previously positive ranks, preserving
+the order of positive entries and keeping zeros on pure powers.
+No old strict comparison is lost. Minimality survives. Each old
+Scarf face with at least two vertices had a private strict maximum
+at each member and every outsider strictly exceeded its join on
+some axis. Both properties persist, so no old face is lost.
+
+For i≤h count mixed faces by F_{d,i}(n−d) in [[file:../C1715/parity.org][the parity proof]],
+with O_d(n^{i−1}) possible additional faces meeting a pure power.
+Conversely complete any extremizing positive rank configuration
+by d pure powers. This proves the first range. For larger i use
+the same proof's closed simplicial sphere and its coefficients a_l.
+Inverting the displayed face polynomial there gives
+
+  f_{i−1}=∑_{l=0}^i binom(d−l,i−l) a_l.
+
+Only l=h and, for odd d, l=h+1 contribute above O_d(n^{h−1}).
+These central terms coincide and equal the number of good mixed
+h-sets up to that error. The extra closing facet changes only the
+last count, by one. The multiplier is positive, giving both the upper
+bound and the simultaneous construction by maximizing that middle
+count. Inserting the signed estimate proves the formula.
+
+* Back to discovery
+:PROPERTIES:
+:ID: org:01a27cfc-d1cb-77fb-a9da-9f74e2a71a2f
+:ADDED: [2026-12-15 Tue 20:54]
+:END:
+
+Let v be the parameter of [[file:../C1715/parity.org][the parity proof]]. The following are
+separate worst-case statements. None gives a transformation between
+individual oracle responses.
+
+- Five objectives, v front points, condition (L) and unknown
+  coordinates. P_5(v)=v+2M(v+5,5)−6(v+5)+11, hence
+  (35/36)v²+O(v^{19/10}) calls. The exact input-dependent search
+  uses one call per point and empty corner.
+- Five resources, v visible cells, at most two temporary deletions
+  per reset and one priority reading. The cost is
+  (35/72)v²+O(v^{19/10}), even for a full edited table in the lower
+  bound. This access was introduced in C1715 and differs from
+  ordinary ordered lists.
+- Four resources, K permitted winners including skip and all capacities
+  at least K. The witness count is (35/36)K²+O(K^{19/10}).
+  With all but one side polynomially bounded, scalar cost is
+  (35/36)K²+K log₂ N+O(K^{19/10}+log N), where N counts budgets.
+  This uses [[file:scalar.org][the additive lower bound]] on the same input family.
+  In particular for log₂ N ∼ λK with λ>0, witnesses save a factor
+  tending to 1+36λ/35.
+
+The formulas depend on the dense-coordinate or wide-grid promises.
+Known small finite coordinate alphabets can change both counts.
