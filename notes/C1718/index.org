@@ -64,3 +64,20 @@ residual independence assumption after the Smith decomposition.
 - [ ] Sol and Terra review frozen evidence. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681.
   Record replay, dispositions, ej + tt, mystery ledger. c check and commit.
+
+Implementation route from the pinned Mathlib review
+
+- LinearAlgebra/Basis/Defs.lean has Basis.sum_repr at 260, Basis.ext
+  at 317 and Basis.constr_basis at 541. For a fixed g let evaluation
+  take n to B(n)(g). The cocycle module operations are pointwise, so
+  evaluation is linear. Prove that for every linear L from N to T a
+  single g in C makes evaluation equal L. This statement is independent
+  of basis. Specialize it once to the adapted basis via Basis.constr.
+- Use Lift.integral_image only on the original pair. After transport
+  use Realization.exists_field with ambient surjectivity and retain
+  the stronger image on C for Division.degree_dvd and
+  ExactLattice.criterion. The latter accepts a stabilizer equality
+  and both Divided witnesses. This avoids introducing a second
+  residual representation or assuming residual independence twice.
+- Test the field quantifier before the rational pair, and mutate
+  one of the two evaluation witnesses to ensure the same g is used.
