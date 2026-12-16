@@ -62,7 +62,7 @@ propext, Classical.choice and Quot.sound. No project axioms.
 
 Sol and Terra passed the four leaves at e3ef58c28 with the IsGalois
 change committed in bb8ea65d2. Terra integrated the second passage
-and controls at cd00bc8a0. Fable's fresh journal review recommended
+and controls at cd00bc8a0. Astra's fresh journal review recommended
 acceptance with one optional clarification, applied to the README
 at e4dd65b27. The transvection acts originally in dimension two.
 Its symmetric fifth action has the required fixed line. These reviews
@@ -102,3 +102,10 @@ quantifier order after acceptance.
   of a linear family of cocycles on the two bases. The arithmetic
   construction of the family remains external. No further mystery
   within the coordinate proof and no incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_exact= was the Codex task path. This is one Astra review.
+Run =01a27cf4-5b77-7832-a316-74b0a7eed476=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

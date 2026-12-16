@@ -93,8 +93,8 @@ Classical.choice. No imported project axioms were needed.
 
 ** Reader and reviewer disposition
 
-- Fable's fresh journal-style review of 204b7aee0 recommended acceptance
-  with minor revisions. Fable checked the abstract criterion, both
+- Astra's fresh journal-style review of 204b7aee0 recommended acceptance
+  with minor revisions. Astra checked the abstract criterion, both
   complete rows and the packing boundary. The review distinguished
   the ratio and index argument for the larger subgroup from the
   paper's divisibility route. It did not replay the arithmetic.
@@ -161,3 +161,10 @@ matched. The source tree at 4a58ecfe0 with the newer paper metadata
 also passed against that fresh stdout. As checked by git diff, all
 Lean code, pins, elaborated types and expected axiom lists are identical
 at those two commits. No evidence from a refused gate was needed.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable= was the Codex task path. This is one Astra review.
+Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

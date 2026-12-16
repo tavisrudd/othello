@@ -53,8 +53,15 @@ and the coverage change at 2fbc6a192 received separate directed review.
 The request covers metadata and formal code. Refreshing paper README
 prose and visible manuscript navigation remains an editorial decision.
 
-The final correspondence and Fable's review disposition are in
+The final correspondence and Astra's review disposition are in
 [[file:2026-12-15-audit.org][the December 15 audit]]. The frozen paper snapshot for the final
 source check is 4a58ecfe0. The editor has linked the audit. Both
 proof and claim comparisons retain the fragment boundary. No
 release, mirror sync, disclosure change or new arithmetic run.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable= was the Codex task path. This is one Astra review.
+Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

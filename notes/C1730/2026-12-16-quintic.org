@@ -70,7 +70,7 @@ statement and terminal checks. Both thm:cofinite rows remain
 unchanged. Manuscript SHA-256
 =b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
 
-Fresh Fable recommended acceptance at ddc43d401. There were no
+A fresh Astra reviewer recommended acceptance at ddc43d401. There were no
 major comments. The two minor clarifications at cb03296b1 distinguish
 the Galois element from its residual matrix and identify the generator
 in ChainAction.simple separately from the rank calculation. All
@@ -117,3 +117,10 @@ generation and the product law could replace pure nonvanishing.
 - Open. [[file:../C1736/index.org][C1736]] owns the affine inertia order and fixed point
   bound, including the four coordinate comparisons and p = 7.
   No incidental discovery beyond the hypothesis check.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_quintic_1730= was the Codex task path. This is one Astra review.
+Run =01a27f5c-2153-7472-8b37-40f40ade3025=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

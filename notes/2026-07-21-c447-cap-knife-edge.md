@@ -4,6 +4,12 @@
 
 **Date:** 2026-07-21
 
+**Review correction, 2026-12-16.** The archived Fable signoff is withdrawn.
+One Codex worker running `gpt-5.6-sol` with inherited context reviewed the
+initial bundle and both revisions. The mathematical verdict below is the
+original verdict. The Fable-specific review requirement remains unmet.
+See 2026-07-21-c447-cap-knife-edge-fable-review.md for the run ID.
+
 **Verdict:** `SHARP NEGATIVE FOR THE GOLDEN SINGLETON PAIR; GREEN TYPE-CORRECT REPAIR VIA THE 66 SHARED-EDGE CROSS-SHEET PAIRS`
 
 ## Result

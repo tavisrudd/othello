@@ -62,7 +62,7 @@ run, export, axiomatization or stronger paper claim was made.
 At 204b7aee0 the guarded interface and Verification.AxiomAudit run
 20261216-005246-94ed6386 and the source and log comparison include
 the packing declarations in the 123 checked terminals. Terra's
-directed comparison and Fable's cold read at that revision accepted
+directed comparison and Astra's cold read at that revision accepted
 the fragment boundary. The later aggregate replay is recorded on C1687.
 
 The ej + tt pass asked whether the two-sided error bound was needed,
@@ -74,3 +74,10 @@ inequalities. A faithful run still needs a checked link from the input
 matrices to the search and its actual finite arithmetic, plus the
 geometric premise. Those are external evidence, not consequences of
 the search lemma. No incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable= was the Codex task path. This is one Astra review.
+Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

@@ -41,7 +41,7 @@ python3 -B lean/verification/review_claim.py thm:division-degree --types
 Sol and Terra independently checked the mathematics through d72fc31a1.
 Sol requested the precise name of the linear kernel and rechecked
 the correction and nonnormal example at 01e783023. Terra integrated
-the comparison and regression suite at e9ed6d7d2. Fable's fresh
+the comparison and regression suite at e9ed6d7d2. Astra's fresh
 journal review of e9ed6d7d2 found no major issue and recommended
 acceptance of the fragment. The verification guide now specifies
 finite intermediate field (63b4d0b11). All reviews were by inspection.
@@ -83,3 +83,10 @@ of denominator bounds after acceptance.
 - The converse remains with [[file:../C1713/index.org][C1713]]. Exactness inside the plane and
   the arithmetic inputs remain outside this fragment. No further
   unexplained step or incidental discovery in the lower bound.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_divisibility= was the Codex task path. This is one Astra review.
+Run =01a27cda-5d98-74a2-a042-0e86404e7b45=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

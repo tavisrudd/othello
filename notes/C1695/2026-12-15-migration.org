@@ -64,7 +64,7 @@ Terra checked 116 assigned declarations and seven auxiliary ones at
 that revision. Sol found two weaknesses in the source and log parsers.
 4a59c1cdd excludes commented commands from both inventories and rejects
 error-bearing logs, including location-prefixed diagnostics. Sol
-rechecked the changes. Fable's journal report and the reader changes
+rechecked the changes. Astra's journal report and the reader changes
 are recorded in [[file:../C1687/2026-12-15-audit.org][the correspondence audit]].
 
 The seventeen math files from 808bd78f0 still compare byte for byte
@@ -146,3 +146,10 @@ settles both at the level of printed types and exact axiom lists for
 these pins. It cannot establish independent agreement with an informal
 statement. The arithmetic boundary is documented separately on C1687
 and C1697. No additional mystery or incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable= was the Codex task path. This is one Astra review.
+Run =01a27c5e-b782-7ed3-95cf-495eeac6bd0f=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

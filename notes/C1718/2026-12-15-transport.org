@@ -56,7 +56,7 @@ propext, Classical.choice and Quot.sound. At 31a143d47 Terra updated
 the terminal digest for thm:division-degree only. Both comparisons,
 both reader views and all 25 test groups passed locally.
 
-Fresh Fable accepted the fragment at 31a143d47 after a journal
+A fresh Astra reviewer accepted the fragment at 31a143d47 after a journal
 review. The one clarification in lean/verification/README.md at
 113bead96 states exactly where agreement is required. The residual
 cocycle values need agree with the reductions only on ker q.
@@ -92,3 +92,10 @@ The post-replay ej + tt pass checked the quantifiers and basis choice.
   next gap. [[file:../C1720/index.org][C1720]] uses the same kernel to test the rational
   coefficients before field extension. No unresolved issue in the
   change of basis itself and no incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_transport= was the Codex task path. This is one Astra review.
+Run =01a27d0d-9bcc-7e10-9ed4-a0aed27321a1=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

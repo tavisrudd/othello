@@ -67,7 +67,7 @@ its terminal digest changed among the four digests. The manuscript
 SHA-256 is
 =b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
 
-Fresh Fable accepted the scoped correspondence at a5c330352 and
+A fresh Astra reviewer accepted the scoped correspondence at a5c330352 and
 suggested making the field quantifier explicit. The verification
 guide at fb0408aa0 clarifies that taking Ω to be an algebraic closure
 of ℚ covers every number field up to embedding. The reviews were
@@ -104,3 +104,10 @@ rational containment and the degree-one edge case.
   arithmetic and local inputs are outside the conditional result.
   No further mystery within the over-lattice argument and no
   incidental discovery.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_overlattice= was the Codex task path. This is one Astra review.
+Run =01a27d3f-b79e-7f60-a3f0-b97dd515072f=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

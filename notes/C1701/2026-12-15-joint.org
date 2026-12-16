@@ -63,7 +63,7 @@ Only thm:division-degree changed. The manuscript is unchanged.
 Sol and Terra reviewed af7525bfe against the paper. Both accepted
 the projection order, kernel, scalar criterion and limitations.
 Terra checked and refreshed the division row at a7292e388. Fresh
-Fable's cold journal report at a7292e388 recommended acceptance
+Astra's cold journal report at a7292e388 recommended acceptance
 as scoped, with no major comments. The suggested explanation of
 basis change and forgetting continuity was added at 4a21db1a1.
 These comparisons remain outside Lean. They are valid because
@@ -125,3 +125,10 @@ No unresolved mystery within this residual argument. The next
 mathematical gate is [[file:../C1706/index.org][C1706]] for closedness and integral lifting.
 The example tested the planned hypothesis directly. No incidental
 discovery or manuscript change.
+
+* Reviewer attribution correction · 2026-12-16
+
+The review credited to Fable came from OpenAI =gpt-6.3-astra=.
+=/root/fable_joint= was the Codex task path. This is one Astra review.
+Run =01a27ca1-1d39-7692-bb88-dc4a91760b80=.
+See [[file:../2026-12-16-fable-attribution-audit.org][the attribution audit]].

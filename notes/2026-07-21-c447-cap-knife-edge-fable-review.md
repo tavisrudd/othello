@@ -1,8 +1,16 @@
-# C447 Fable review — cap knife edge
+# C447 Codex review — cap knife edge
 
 **Lane:** `crowns`
 
 **Date:** 2026-07-21
+
+**Attribution correction, 2026-12-16.** The initial review, re-review and
+addendum came from the same OpenAI Codex worker, `gpt-5.6-sol`, in run
+`019f8684-407b-77d2-8598-b24405ce3dad`. The original filename preserves
+the task label for existing links. The worker inherited the parent context.
+The frozen archive's “FABLE GATE GREEN” attribution is withdrawn. This
+report supplies no evidence of a Claude Fable review or a fresh cold read.
+See notes/2026-12-16-fable-attribution-audit.org.
 
 **Reviewed commits:** initial bundle `66d87e37`; class-equivalence strengthening `16b33902`;
 gate fix `e345e2d1`; shared-edge repair HEAD `33c775b0`
