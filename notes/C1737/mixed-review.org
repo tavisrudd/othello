@@ -1,0 +1,104 @@
+#+title: C1737 | Referee report on private degree-one places
+#+date: 2026-12-16
+
+Cold read of mixed.org and associated computation at bef831f6f.
+Run 01a27fd0-77f5-7e20-95bc-5cffe8007e79, model gpt-6.3-astra,
+verified from rollout session_meta and turn_context.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb1623e8c6c8
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+The report rules out mixed products of all 28 translates of each of
+84 trace candidates as sources of a nonzero local label satisfying
+the incidence condition. A norm derivative singles out one embedding
+at a private rational prime. This upgrades the individual tests to a
+simultaneous obstruction with no bound on integer exponents.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb1550ca746a
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+The result closes a concrete search space, including cancellation
+among scalar translates. It leaves open products involving other
+families, including the second construction in frames.org. It supplies
+neither an ordinary class rank estimate nor a decision on the whole
+ray quotient.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb145632fe5f
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+I accept the argument given the imported field and incidence data.
+Integrality from frames.org makes reduction of every factor legitimate.
+A unique vanishing factor counts embeddings with multiplicity ef even
+for a nonnormal field. Its prime has trivial scalar stabilizer because
+an automorphism fixing it acts on a completion equal to the base field.
+The isolated valuation survives modulo 29 by the power test. At each
+private q the singleton orbit evaluates nontrivially on a fifth power.
+Hence incidence forces the scalar-weighted exponent sum to vanish for
+each candidate separately. The same character in dlog.org annihilates
+the proposed label. The six-line interpolation argument is valid,
+including the point at infinity.
+
+I checked the division recurrence and affine addition against the
+given model, the trace exponents, the height estimate and the sign
+of the derivative. Indeed cF'/2F sums 1 minus the inverse paired
+factor at each root. The CRT merges preserve all residues and the
+centered reconstruction has ample modulus. Each successive gcd
+retains all still-present primes of the previous gcd, so the loops
+strip the entire unwanted support.
+
+I verified mixed.sha256 from the repository root, ran mixed.bound(),
+counted 7059 primes and ran mixed_check.py under python-flint 0.9.0.
+Both endpoints agreed on all 84 pairs. The JSON reports 78 shared
+parts above one, clean lengths 13560 through 228401, no derivative
+exclusions and no successful power tests. I did not rerun the full
+CRT. The hashes alone cannot verify the large integer gcd or power
+tests. The endpoint interpolation shares torsion arithmetic and
+resultants, as disclosed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb1346bef834
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+The lemma separates the mathematical criterion from the expensive
+reconstruction effectively. The closing discussion explains why
+pairwise overlap has limited predictive value.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb12c186cca5
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+None for this bounded exclusion. Keep the distinction between full
+divisor independence and projected rank explicit in any reuse.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb11d9761649
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+Replace “derivative argument alone” with “derivative criterion with
+the 29th-power test” to avoid suggesting that coprimality controls
+valuation modulo 29. A simple root modulo q can lift to valuation 29.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fd1-713b-7644-aa89-cb104eb11f10
+:ADDED: [2026-12-16 Wed 10:06]
+:END:
+
+Accept as a private computational lemma with that wording clarification.
+The proof isolates exactly the obstruction needed and the replay
+instructions disclose the dependencies of the cross-check.
