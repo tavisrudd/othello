@@ -1,0 +1,135 @@
+#+title: C1710 • The final extra call and disjunctive exclusion • private • 2026-12-15
+
+Zero sources read at full text. Two partial readings and two older
+papers seen through their abstracts and later accounts. The strongest
+positive match is the description of disjunctive search in T below.
+Treat the n+1 upper bound as a transfer of that principle. This is a
+bounded comparison and makes no novelty or forward-citation claim.
+
+* The transfer
+:PROPERTIES:
+:ID: org:01a27cc6-81e0-7217-b3ed-c44125ecfba2
+:ADDED: [2026-12-15 Tue 19:55]
+:END:
+
+For minimization let R be the points already found. The next outcome
+x must satisfy
+
+  ∀r∈R  ∃i  x_i < r_i.
+
+This excludes exactly ↑R. In the integer-programming account T, each
+optimization over this residual problem yields one new point until a
+final infeasible program. Our deduction is that the very same exclusion
+fits one full-box call in the adaptive strongly increasing model. Choose
+a fixed strictly increasing h with 0<h<1, for instance an affine
+rescaling of the coordinate sum on the open bounded box, and request
+
+  g_R(x) = h(x) + 1{x∈↑R}.
+
+The indicator is nondecreasing. Every residual point outranks every
+excluded one and h breaks comparable pairs strictly. If the residual is
+empty, the call on a nonempty hidden front repeats a known point, which
+certifies exhaustion. Thus the count is n+1 for n hidden points. No
+extra constraint is exposed to the oracle. This counts calls irrespective
+of the cost of representing or optimizing the growing disjunction.
+
+The continuous case differs already at the interface. A strict separation
+of all residual points from an excluded r by a continuous strongly
+increasing objective is impossible at a supported face with slack.
+Approach a point strictly above r in one axis while staying just below
+it in another, with R={r}. The adaptive penalty permits this separation.
+A comparison with explicit optimization programs supplies no oracle
+lower bound. In particular it does not settle the final extra call
+when a strategy may choose arbitrary real-valued objectives, the front
+size is unknown, and the only data returned are single minimizers.
+
+* Sources and access
+:PROPERTIES:
+:ID: org:01a27cc6-81e0-7217-b3ed-c440570e1131
+:ADDED: [2026-12-15 Tue 19:55]
+:END:
+
+- T. Partial. Satya Tamby and Daniel Vanderpooten, [[https://doi.org/10.1287/ijoc.2020.0953][Enumeration of the
+  Nondominated Set of Multiobjective Discrete Optimization Problems]].
+  Articles in Advance copy, 2020, [[https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/Rapport_HCERES/portfolio/pole1/NonDominatedMODO.pdf][LAMSADE PDF]] via cache
+  10.1287/ijoc.2020.0953, SHA-256
+  c6af0f838686040e511942ab68425bdfc731e90cd2a7954b2500ab89b66480de.
+  Read title and imprint, §1 opening and pp.2–3 paragraphs comparing
+  the biobjective iteration, the first disjunctive approach, zone
+  search and subsequent decompositions, and two bibliography entries.
+  The direct evidence for the count is §1 p.2, paragraph beginning
+  “In the first type of approach”. This is their account of prior
+  methods, distinct from their own algorithm.
+- B. Partial. Tolga Bektaş, [[https://livrepository.liverpool.ac.uk/3027317/1/moip_paper_final.pdf][Disjunctive Programming for Multiobjective
+  Discrete Optimisation]], Liverpool repository manuscript
+  JOC-2016-08-OA-180.R1. Cache 10.1287/ijoc.2017.0804, SHA-256
+  265a2504047b25b0d88d9f1812c74b9c7b68453d45dd5b5e33505375bdc32378.
+  Read title and abstract opening, introductory assumptions and historical
+  paragraph, p.6 end of Proposition 1 proof and following historical
+  comparison, lead-in to and text of Algorithm 1 p.10. B describes
+  disjunctive cuts in the two earlier methods. His own Algorithm 1 can
+  check several systems for feasibility, so a count of optimizations
+  per successful iteration alone would miss feasibility work.
+  Southampton /394482/1/MOIP.pdf returned HTML. The read is confined
+  to the Liverpool manuscript, with no transfer to journal text.
+- Abstract/metadata only. Dieter Klein and Edward Hannan, [[https://doi.org/10.1016/0377-2217(82)90182-5][An algorithm
+  for the multiple objective integer linear programming problem]],
+  1982 journal article. [[https://www.sciencedirect.com/science/article/pii/0377221782901825][ScienceDirect]] search-index abstract and
+  bibliographic preview. The abstract concerns integer programming
+  for some or all efficient solutions. Secondary only for the
+  disjunctive formulation and count via T §1 p.2 and implementation
+  via B p.6, both partial as above. No PDF cached.
+- Abstract/metadata only. John Sylva and Alejandro Crema, [[https://doi.org/10.1016/S0377-2217(03)00255-8][A method for
+  finding the set of non-dominated vectors for multiple objective
+  integer linear programs]], 2004 journal article. [[https://www.sciencedirect.com/science/article/abs/pii/S0377221703002558][ScienceDirect]]
+  search-index abstract and bibliographic preview. The abstract says
+  each increasingly constrained program generates a fresh solution.
+  Secondary only for the final infeasible step via T §1 p.2 and
+  the binary-variable implementation via B p.6, both partial.
+  No PDF cached.
+
+* Screen and gaps
+:PROPERTIES:
+:ID: org:01a27cc6-81e0-7217-b3ed-c43fff4ca072
+:ADDED: [2026-12-15 Tue 19:55]
+:END:
+
+Web search 2026-12-15, medium responses. Inspected the first six
+result headings and visible URLs per query with snippets selectively,
+90 occurrences counting duplicates. Sought exact enumeration by
+one solve per point, residual exclusions encoded by objectives or
+constraints, and black-box lower bounds for adaptive scalarizations.
+Prioritized explicit comparisons of the cost unit. Approximation,
+solution subsets, single reference-point projections, general software
+and decision-space exclusions alone were out of scope. IDs below are
+local. Each row gives ID, number screened and verbatim query.
+
+: 20 6 multiobjective enumeration "nondominated" "one" scalarization exclusion known Pareto points "number of" integer programming n+1
+: 21 6 Pareto front enumeration "number of nondominated points" "plus one" scalarizations disjunctive optimization
+: 22 6 "nondominated" "one more" optimization "number of" scalarizations Pareto points integer programming cuts method
+: 23 6 "Klein" "Hannan" multiple objective integer algorithm 1982 pdf cutting plane
+: 24 6 "A method for finding the set" "Crema" nondominated vectors 2004 pdf
+: 25 6 Pareto set enumeration "achievement scalarizing" "all" nondominated points arbitrary oracle search scalarization exclusively
+: 26 6 multiobjective optimization enumeration of nondominated points penalty functions dominated region exclusion scalarization penalize known points
+: 27 6 Pareto SMT enumeration blocking clause nondominated optimization Z3 exclude previously dominated areas algorithms single optimization iteration Pareto front
+: 28 6 multiobjective optimization "penalty" "dominated region" Pareto front enumeration nondominated exact reference set max min scalarizing excluding
+: 29 6 Pareto set enumeration black box "oracle" adaptive lower bound Pareto front scalarization objective exclusion optimal solver calls
+: 30 6 multiobjective integer programming "disjunctive" "nondominated points" number of models minimum Klein Sylva algorithm proof cuts open access pdf iterative
+: 31 6 Pareto front enumeration "scalarizing function" all nondominated points "min-max" reference sets multiple reference points known nondominated exact oracle
+: 32 6 Pareto enumeration "oracle calls" "Pareto points" lower bounds black box optimizing scalarizations minimizer complete set
+: 33 6 Pareto "hypervolume improvement" "all nondominated" find all solutions exact enumeration optimize one point at a time min max existing Pareto solutions
+: 34 6 Pareto enumeration "exclude" "objective function" penalty indicator dominated points disjunctive method exact nondominated integer programming
+
+Crossref title lookup, first two title and DOI pairs, exact match
+for B. OpenAlex single-record location checks for PDF access only.
+: https://api.crossref.org/works?query.title=Disjunctive%20Programming%20for%20Multiobjective%20Discrete%20Optimisation&rows=2&select=title,DOI
+: https://api.openalex.org/works/https://doi.org/10.1287/ijoc.2017.0804
+: https://api.openalex.org/works/https://doi.org/10.1016/0377-2217(82)90182-5
+: https://api.openalex.org/works/https://doi.org/10.1016/S0377-2217(03)00255-8
+
+The two older originals remain open at full-text depth. Their publisher
+previews and OpenAlex records gave no accessible full PDF in this pass.
+The achievement and min-max screens produced no promoted exact oracle
+match, with no general exclusion inferred. No citation graph, MathSciNet
+(institutional), Google Scholar (automation) or zbMATH coverage here.
+No public or ledger changes.

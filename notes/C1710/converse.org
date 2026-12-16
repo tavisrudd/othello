@@ -1,0 +1,145 @@
+#+title: C1710 • Objective-space counts and the converse • private • 2026-12-15
+
+Zero papers read end to end here. Four partial primary texts.
+The closest comparison for the count is KLV Algorithm 1. The
+closest comparison for which later calls become redundant is TV
+Proposition 8. Read the distinction below as our model comparison.
+No priority verdict or change to any novelty surface.
+
+* What the assertions quantify over
+:PROPERTIES:
+:ID: org:01a27cc7-a835-71c9-89e8-71821568f890
+:ADDED: [2026-12-15 Tue 19:56]
+:END:
+
+C1708 treats an unknown nonempty finite antichain in an open real
+product. A query restricts every coordinate by a strict threshold
+and obtains EMPTY or one minimizing point for the chosen real
+strictly increasing objective. Clause (L) controls what can be
+inferred from such a point even when later queries use other
+objectives. The necessity claim quantifies over every transcript
+of every correct strategy on every front, given those restrictions.
+
+- KLV §2.5 counts exactly one call per nondominated point plus one
+  per final local upper bound for its exploration loop. The routine
+  may return any nondominated point in the chosen zone. Minimizing
+  a strongly increasing function there implements this contract.
+  The counting proof tracks the loop's decisions to solve programs.
+  It gives the matching strategy for C1708. To infer that other
+  strategies face the same count requires a separate argument about
+  what their transcripts exclude. In particular, one cannot simply
+  invoke that count for a method with explicit feasible data.
+- TV §3.2 Proposition 8 gives a precise positive predecessor for
+  covering several zones from an earlier success. Optimize criterion
+  k first, restricting the other coordinates by v. A result with
+  kth coordinate r rules out every C(u) with u_{−k}≤v_{−k} and
+  u_k≤r. Indeed every point there would be feasible for the earlier
+  projected problem and strictly better in criterion k. Proposition
+  7 is the child case. Proposition 9 and the following discussion
+  use equality u_k=r for the relevant maximal bounds. This is the
+  primary-coordinate case of the certificate mechanism in C1710.
+  The projected problem omits the kth constraint, so it can return
+  an old point even when the intended strict zone is empty.
+  Counts of infeasible solver models and counts of empty strict
+  zones can consequently differ even on the same front.
+- TV §3.1 and DFK §2 show why a weighted formula can be misleading
+  here. A two-stage optimum fixes the best primary value before
+  breaking ties. On integer images a sufficiently large finite
+  primary weight also enforces this priority. That argument spends
+  a known unit gap. On the full real product any fixed positive
+  finite weights permit a sufficiently small primary loss to be
+  offset by a strict gain elsewhere. Every such weighted sum
+  satisfies (L), even if the algorithm changes weights between
+  calls. Lexicographic priority has a different implication at
+  the face, where every interior point improves the primary axis.
+  TV's ideal-point exclusion also uses information outside C1708.
+- DFK Theorems 2 and 3 give two ways to ensure the relevant child
+  really appears and can be discarded on a success. This strengthens
+  the utility of the exclusion rule. Their Theorem 1 counts iterations
+  in a specified decomposition. The DK tricriteria bounds likewise
+  use a prescribed decomposition and an initial ideal point. Even
+  a sharp example attaining that algorithm's bound gives no universal
+  call lower bound for other access models.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a27cc7-a835-71c9-89e8-71819c6cb316
+:ADDED: [2026-12-15 Tue 19:56]
+:END:
+
+All accessed as cached PDFs via their shared pdftotext extractions.
+SHA-256 values recomputed from the PDFs. References to versions
+below apply only to those bytes.
+
+- KLV. Partial. Klamroth, Lacour and Vanderpooten, On the representation
+  of the search region in multi-objective optimization, preprint
+  [[https://arxiv.org/abs/1502.06111v3][arXiv:1502.06111v3]], key arXiv:1502.06111,
+  c1a69091658ac384f1e1cf7191b4af5327d6e7111f05f96e78f10c8ea29788e6.
+  §2.1 model and order, §2.2 Definition 2.1, §2.3 Definition 2.3
+  and Proposition 2.4, §2.5 program and Algorithm 1 through its
+  exact count, §5.1 tight bound paragraph. Includes passages read
+  in the preceding C1707 and C1708 checks.
+- TV. Partial. Tamby and Vanderpooten, Enumeration of the Nondominated
+  Set of Multiobjective Discrete Optimization Problems, 2020 Articles
+  in Advance PDF with LAMSADE wrapper, key [[https://doi.org/10.1287/ijoc.2020.0953][10.1287/ijoc.2020.0953]],
+  c6af0f838686040e511942ab68425bdfc731e90cd2a7954b2500ab89b66480de.
+  Wrapper and publication header, introduction on programs versus
+  zones, §3.1 Propositions 3 and 4 and Corollary 1 statement,
+  two-stage explanation and Direct Approach weight discussion,
+  Corollary 2, §3.2 reduction rules, Propositions 7 and 8 with
+  proofs, Proposition 9 proof and ensuing list rule, §3.3 opening,
+  experimental metric paragraph on p.11. The two-column extraction
+  interleaves Proposition 9's statement. Used the proof and the
+  authors' subsequent equality rule for that detail.
+- DFK. Partial. Dächert, Fleuren and Klamroth, A simple, efficient
+  and versatile objective space algorithm for multiobjective integer
+  programming, published PDF via EconStor, key [[https://doi.org/10.1007/s00186-023-00841-0][10.1007/s00186-023-00841-0]],
+  751ab8d969cfabba83448555e21b95b873b06adbddc5777daca6c5bf0dad1e47.
+  Cover, Theorem 1 statement and proof passages on timing of
+  empty-zone detection, §2 Lemma 1 proof and following paragraph,
+  two-stage and augmented programs through opening of Remark 1,
+  §3 Theorems 2 and 3 statements and proof openings, reduction
+  following Theorem 2.
+- DK. Partial. Dächert and Klamroth, A linear bound on the number
+  of scalarizations needed to solve discrete tricriteria optimization
+  problems, preprint [[https://arxiv.org/abs/1305.5266v3][arXiv:1305.5266v3]], key arXiv:1305.5266,
+  e123e65d8f4707bf8374af0da624afa3c7343a23c31165d55105c9ce200ebf09.
+  Title/version, Theorem 3.15 and proof, §3 closing example, §4
+  opening and pp.33–34 argument from the two outcomes of (21)
+  to the minimum-component choice and bound. Theorem 3.15 gives
+  at most 3n−2 after initialization, §4 gives at most 2n−1 with
+  the stated selection and ε-constraint rule.
+
+* Screen and limits
+:PROPERTIES:
+:ID: org:01a27cc7-a835-71c9-89e8-7180350cf3c0
+:ADDED: [2026-12-15 Tue 19:56]
+:END:
+
+Web search on 2026-12-15 via web.run, single-query medium responses,
+plus the direct leads in C1708 and C1707. Counts are screened over
+returned heading/URL rows, duplicates retained. Rows were lines
+containing the literal string “(https://”. Screened the first eight
+or all when fewer, using the first 91 characters of each heading
+or indexed passage. Additionally checked the URL of row four and
+the full heading of row eight in query seven. Selected exact
+nondominated enumeration, analytic solver counts and elimination
+rules for boxes. Focused reading on the four direct leads. Queries
+reproduced verbatim.
+
+: 8/19 "infeasible" "number of solver calls" Pareto objective space Tamby lower bound scalarization
+: 8/18 "lower bound" "number of scalarizations" epsilon constraint method enumeration efficient solutions Pareto oracle complexity
+: 8/19 "infeasible subproblems" multiobjective optimization lower bound number of scalarizations search region nondominated points
+: 8/12 "number of calls" "Tamby" "nondominated" pruning zones lower bound lexicographic optimization
+: 8/19 "lower bound" "number of problems" generation nondominated points objective space method optimality Kirlik Sayin Pareto enumeration
+: 8/22 "oracle" Pareto front enumeration black box lower bound adaptive scalarizations exact Pareto objective space weighted sums
+: 8/18 "number of infeasible" "nondominated points" search zones reduction rules Tamby Dächert enumeration algorithms 2025
+: 8/18 "unnecessary scalarizations" objective space enumeration Pareto optimization minimum number local upper bounds
+: 6/6 "Enumeration of the Nondominated Set" "reduction rules" number programs Pareto 2026 Dächert local upper bounds
+
+All four targeted versions available. Remaining hits and unexamined
+sections remain open. Later versions of the two preprints and bound
+issue counterpart of the advance article were outside this pass.
+No graph enumeration, database closure or independent priority
+claim. MathSciNet NOT COVERED (institutional authentication).
+Google Scholar and zbMATH Open outside this bounded screen.
