@@ -224,3 +224,49 @@ the endpoints and compare the three Euler coefficients
 before investing in a full unit system. The problem
 of finding such a path with nonzero label is open.
 No unrelated discovery arose.
+
+* Alternative attacks and prescribed paths
+:PROPERTIES:
+:ID: org:01a27fe2-5615-7172-9f0a-5e8e05129b78
+:ADDED: [2026-12-16 Wed 10:24]
+:END:
+
+[[file:alt.org][The alternative comparison]] found no cheaper global
+bound and supplied a way to prescribe overlap. The
+[[file:paths.org][354 chord endpoints]] and [[file:extra_edge.org][extra endpoint]] share an
+oriented prime over 13. Their path labels span the
+three-dimensional local space before incidence and
+give zero in the incidence kernel. This is a finite
+negative result. The one-edge paths exceed the small
+height threshold even after canceling common ideals.
+They do not exhaust the height-limited graph.
+
+The original family was fully replayed. The extra
+calculation also regenerates the original certificate
+and was checked separately by interpolation at two
+primes. [[file:paths-review.org][First report]] and [[file:edge-review.org][extension report]] accepted
+the tested results. The reviewers did not rerun the
+whole CRT. Their precision and scope clarifications
+are included. No manuscript changes were made.
+
+** Mystery ledger update
+:PROPERTIES:
+:ID: org:01a27fe2-5615-7172-9f0a-5e8d8293705b
+:ADDED: [2026-12-16 Wed 10:24]
+:END:
+
+The ej pass found the valuation-one ratio and the
+primitive field equation in [[file:chord.org][the local calculation]].
+The tt challenge was whether the apparent cubic
+dependence made the second local coordinate redundant.
+Both trace corrections first occur at relative depth
+66 and their difference has coefficient 1/36.
+This proves the first two nontrivial rows independent.
+A third edge reaches the remaining direction. The
+failure is global even after forcing a common place.
+The unresolved issue is the height of an actual
+relation with nonzero label and ultimately the
+ordinary bound. Next seek an explicit small integral
+lattice in U for an inverse-ideal search. Do not
+increase the pencil coefficient box as a substitute.
+No incidental discovery arose.

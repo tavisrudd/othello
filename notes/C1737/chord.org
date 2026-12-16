@@ -47,6 +47,8 @@ valuation 85, with nonzero coefficient there.
 
 The quotient \(E_2/D_1\) has scalar weight 19 through
 degree 85 by the same reindexing as in paths.org.
+The difference of the exponents is
+\((4-22)-(2-11)=-9=19\bmod28\).
 This calculation may be made in the local elliptic
 field. Its residue field is fixed by scalar inertia,
 so the eigenparameter t of [[file:dlog.org][dlog.org]] still distinguishes
@@ -69,8 +71,8 @@ are
 \[
             (0,\ 19 h^3 c^3,\ 85(n c+h^2 k c^3)).
 \]
-Use parity to drop the even powers in the logarithm
-of \(1+cw\). The fifth power already starts above
+Use parity to drop the even powers in the truncated logarithm
+of \(1+cw\) through the fourth power. The fifth power already starts above
 85. The labels span exactly the last two coordinates
 because c and its cube are independent functions on
 the prime field. The same holds for paths between
