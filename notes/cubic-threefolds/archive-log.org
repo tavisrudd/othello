@@ -176,8 +176,16 @@
 - [2026-12-15 Tue 17:29] [[file:../C1688/index.org][C1688]] — The kernel checks both admissible changes and the reciprocal identity. Sol and Terra reviewed lem:models. See 2026-12-15-models.org.
 - [2026-12-15 Tue 17:29] [[file:../C1691/index.org][C1691]] — Proved finite prime-to-seven index from the two log matrices and derived the denominator conditions directly. See 2026-12-15-index.org.
 - [2026-12-15 Tue 17:36] [[file:../C1693/index.org][C1693]] — Reviewed full proof of lem:directed-fp for arbitrary real thresholds with exact boundary handling. See 2026-12-15-search.org.
+- [2026-12-15 Tue 18:29] [[file:../C1681/index.org][C1681]] — All thirteen members complete. See 2026-12-15-basis.org for the exact conditional result, four remaining arithmetic inputs and C1698.
+- [2026-12-15 Tue 18:58] [[file:../C1698/index.org][C1698]] — Nine exact declarations, clean guarded replay and two fragment rows. Named reviews and scope in 2026-12-15-restriction.org.
+- [2026-12-15 Tue 19:22] [[file:../C1701/index.org][C1701]] — The ordered pair theorem, fixed-line alternative, 16 exact audits and clean replay passed. See 2026-12-15-joint.org. Integral lifting belongs to C1706.
+- [2026-12-15 Tue 19:55] [[file:../C1706/index.org][C1706]] — The conditional integral image passed clean replay and named reviews. See 2026-12-15-integral.org. Degree divisibility follows on C1709.
 - [2026-12-15 Tue 20:12] [[file:../C1705/index.org][C1705]] — Common quotient and single-value criterion in notes/C1705/2026-12-15-report.org. Actual graph survival open.
+- [2026-12-15 Tue 20:25] [[file:../C1709/index.org][C1709]] — Conditional degree divisibility, 38 declarations, clean replay and named reviews passed.
+- [2026-12-15 Tue 20:39] [[file:../C1713/index.org][C1713]] — Constructed the field and continuous divisions. Clean replay, 51 exact inventories and named reviews passed.
 - [2026-12-15 Tue 20:47] [[file:../C1711/index.org][C1711]] — Record the reviewed comparison and its family consequences
+- [2026-12-15 Tue 20:54] [[file:../C1714/index.org][C1714]] — One field realizes precisely the given lattice in adapted coordinates. Clean replay, 62 signatures and named reviews passed.
+- [2026-12-15 Tue 21:07] [[file:../C1716/index.org][C1716]] — Smith basis and index verified, 66 declarations, 22 test groups and named reviews passed.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
