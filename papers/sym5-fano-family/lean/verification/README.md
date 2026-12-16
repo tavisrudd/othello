@@ -79,9 +79,10 @@ quotients of the rank-six lattice. Their product has order |M/N|⁶.
 ## Changing the cocycle basis
 
 Start with `Transport.of_independent`. The original basis E of N
-carries the supplied cocycles b,c. Their
-independent reductions enter only here. Extend this pair linearly to
-a family B on N. For each fixed n, B(n) is a continuous cocycle by
+carries the supplied cocycles b,c. The independent residual classes
+need only agree with their reductions on ker q under the given
+comparison map. Extend b,c linearly to a family B on N. For each
+fixed n, B(n) is a continuous cocycle by
 expanding n in the two basis vectors.
 
 `BasisTransport.realizes` proves that for every linear map L from N to T,
