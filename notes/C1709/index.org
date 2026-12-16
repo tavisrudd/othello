@@ -1,0 +1,72 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1709
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1706 proves integral attainment. Prove the lower bound at thm:division-degree without normality of the field subgroup.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27cbc-b7a0-71d7-9352-3b7092b3fb8e
+:ADDED: [2026-12-15 Tue 19:44]
+:DEPENDS_ON: C1706
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1706 [2026-12-15 Tue 19:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1709 — Deduce degree divisibility from the joint image on the full Tate kernel in sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cbc-b7a0-71d7-9352-3b6f8cc1d37e
+:ADDED: [2026-12-15 Tue 19:44]
+:END:
+
+Deduce degree divisibility from the joint image on the full Tate kernel in sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cbc-b7a0-71d7-9352-3b6e728a9d72
+:ADDED: [2026-12-15 Tue 19:44]
+:END:
+
+Own notes/C1709 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Deduce degree divisibility from the joint image on the full Tate kernel in sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27cbc-b7a0-71d7-9352-3b6d8ef87b13
+:ADDED: [2026-12-15 Tue 19:44]
+:END:
+
+At sym5_fano_family.tex:1239–1248 deduce the index divisibility
+from [[file:../C1706/index.org][C1706]] and the vanishing of both reductions on C ∩ G_K.
+The field need not be Galois. The converse construction of the
+realizing field is separate.
+
+- [ ] Read AGENTS.md and lean/AGENTS.md. Check the named expert route.
+  Use the pinned TavisRudd.Papers.Sym5FanoFamily companion.
+- [ ] For C normal in G and H any finite-index subgroup, map C onto
+  a finite group W with kernel containing H ∩ C. Prove |W| divides
+  [G:H]. Compare C/(H ∩ C) with (C ⊔ H)/H as coset spaces.
+  Check Mathlib/GroupTheory/Index.lean and the normality direction.
+  Subgroup.relIndex_dvd_index_of_normal assumes normality of the
+  subgroup whose index is on the right, which need not hold for H.
+  Do not assume H normal or C of finite index.
+- [ ] Restrict the integral pair to C and use the actual quotient
+  maps at the two powers of ℓ. Explain how coboundaries vanish on
+  C ∩ H using trivial action on the whole torsion target. Identify
+  any coefficient-sequence and field-index comparison inputs.
+- [ ] For a free lattice of rank six compute the two quotient orders
+  and recover s⁶ with s = ℓ^(a₁+a₂). Include zero exponents.
+- [ ] Guarded leaf then aggregate and clean replay. Pin every type
+  and axiom list. Follow notes/formal-annotation-conventions.md.
+  Extend the scoped passage boundary through the divisibility proof
+  and test the nonnormal case. Keep the theorem a fragment.
+- [ ] Sol and Terra review the frozen revision. Resolve and recheck.
+  Cold reads require fresh Astra or Fable and the full C1681 journal
+  brief. Record evidence, ej + tt, mystery ledger and disposition.
+  Run c check and commit.
