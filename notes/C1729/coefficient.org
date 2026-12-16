@@ -1,0 +1,158 @@
+#+title: C1729 • The linear coefficient with bounded error • 2026-12-15 • private
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27d50-a69b-76e9-a9f8-dfd6800826b5
+:ADDED: [2026-12-15 Tue 22:26]
+:END:
+
+Write L for the number of maximal intersecting families on [d],
+r for the signed clique threshold, and t_r(n) for the balanced
+Turán edge count. Suppose the smaller flip parity class has
+size r. Then
+
+  M(n,d) ≤ t_r(n)+(L/r−1)n+O_d(1).
+
+Together with the sibling constructions of [[file:../C1721/window.org][C1721]] this gives
+
+| d | L | r | linear coefficient |
+| 4 | 12 | 4 | 2 |
+| 5 | 81 | 36 | 5/4 |
+| 6 | 2646 | 1298 | 674/649 |
+
+The bounded error is relative to t_r(n) plus the indicated linear
+term. The proof below requires no classification of the coordinate
+orders in large multipartite graphs. For the parity counts and
+sign criterion see [[file:../C1717/six.org][C1717]]. Use the bounded degeneracy theorem
+of [[file:../C1721/linear.org][C1721]] only to find parts with O_d(n) internal edges.
+
+* A capacity bound on a sampled clique
+:PROPERTIES:
+:ID: org:01a27d50-a69b-76e9-a9f8-dfd5f44fa1f7
+:ADDED: [2026-12-15 Tue 22:26]
+:END:
+
+Fix d orders realizing the graph. For a vertex x write J_xy for
+the set of axes on which x follows y. For any clique C, let the
+pool of a common neighbor x consist of all maximal intersecting
+families extending its wins J_xv for v in C. It is nonempty
+because x escapes each edge of C. Call x counted if its pool
+contains no minority label, where a label is one maximal family.
+A counted pool is a singleton of the other parity by connectedness
+under single flips. Moreover different counted neighbors have
+different labels. Even if x and y are nonadjacent, J_xy meets
+every J_xv by the outsider test on yv, so it belongs to the
+unique extension at x. Likewise J_yx belongs at y. Thus
+
+  number of counted neighbors of C ≤ L−r.
+
+Two ways to force contributions will be used. Call a representative
+signable within a clique if its wins against the rest can be cut
+by one bipartition meeting each win on both sides. This guarantees
+a minority label in its own pool. Pools at members of a clique
+are disjoint by opposite comparisons.
+
+1. If C has r representatives, all signable in C∪{x}, a common
+   neighbor x is counted. The representatives consume all r
+   minority labels.
+2. If C' has r−1 representatives and C'∪{x,y} is a clique with
+   all representatives signable there, at most one minority label
+   is available to the two endpoints together. Thus either x
+   is counted at C'∪{y} or y at C'∪{x}, possibly both. We do
+   not require signability of either endpoint.
+
+* Sampling and the missing-edge budget
+:PROPERTIES:
+:ID: org:01a27d50-a69b-76e9-a9f8-dfd46a24a9fe
+:ADDED: [2026-12-15 Tue 22:26]
+:END:
+
+It suffices to prove the upper bound when the minimum degree is
+at least t_r(n)−t_r(n−1)=n−ceil(n/r). Otherwise induction by
+deletion works, since the linear coefficient is positive. Small
+n are absorbed into the constant. Assume at least t_r(n) edges.
+By C1721 take r parts with O_d(n) internal edges. Balancing the
+complete cross count shows both that only O_d(n) cross edges
+are missing and that all part sizes are n/r+O_d(√n).
+
+Remove from the parts the set H of vertices of internal degree
+at least n/(10r). Its size h is bounded. Write B_i for the
+remaining parts, N=n−h, m and M for their smallest and largest
+sizes. Put Δ=max_i ||B_i|−N/r|. Let I count the internal edges
+remaining, X the missing cross edges among the B_i. For x in
+B_i let a_x count missing neighbors in other remaining parts.
+For z in H let a_z count all missing neighbors in the B_i.
+Thus ∑_{x outside H}a_x=2X.
+
+Draw independent uniform representatives v_i from B_i. Let Z
+count the above counted neighbors of the sampled transversal,
+setting Z=0 when it is not complete. Always Z≤L−r.
+
+For a fixed z in H take all r draws. For a fixed remaining
+internal edge xy of B_i take only the other r−1 draws. The
+probability that two drawn representatives are nonadjacent
+is at most X/m²=O_d(1/n) by a union bound. The chance that
+one of the fixed vertices misses a representative is at most
+a_z/m or (a_x+a_y)/m respectively.
+
+There is an additional O_d(1/n) failure probability for signability.
+For each drawn part condition on the other draws and fix the
+one or two specified vertices. Among vertices in that part
+adjacent to all these targets, group by the comparison patterns
+against them. At most 2^{d(r+1)} vertices are alone in a group.
+On success of all adjacency tests any representative with another
+vertex in its group is signable. The comparison with this twin
+splits every win against a target, by applying the outsider
+criterion to each twin against the other's edge to that target.
+No twin edge or simultaneous choice of mutually adjacent twins
+is required. Union bound over the drawn parts.
+
+Now z contributes in expectation at least 1−a_z/m−O_d(1/n).
+For xy, on success of the external draws, the second capacity
+test gives at least one choice of v_i from {x,y} counting the
+opposite endpoint. This event has conditional probability at
+least 1/|B_i|. No overlap is charged twice: for fixed draws
+each counted light vertex specifies its unique within-part edge
+to the representative. Consequently
+
+  M(L−r) ≥ M E Z
+           ≥ I − (1/m) ∑_{xy internal}(a_x+a_y)
+             + hM − (M/m)∑_{z in H}a_z − O_d(1).
+
+Here use M/|B_i|≥1 on the actual nonnegative success probability
+before applying the union bound. The O(1/n) errors are summed
+over O(n) internal edges and boundedly many heavy vertices
+with weight M. The internal loss is at most 2X n/(10rm)≤X/2
+for large n. Also (M/m−1)∑_{z in H}a_z=O_d(Δ), since h is
+bounded. Thus
+
+  I−∑_{z in H}a_z ≤ M(L−r−h)+X/2+O_d(1+Δ).
+
+* Closing the estimate
+:PROPERTIES:
+:ID: org:01a27d50-a69b-76e9-a9f8-dfd3a6346e18
+:ADDED: [2026-12-15 Tue 22:26]
+:END:
+
+The complete cross count on the remaining parts is at most
+(1−1/r)N²/2−Δ²/2. Add I−X, the heavy-to-light contribution
+hN−∑_{z in H}a_z, and O_d(1) heavy edges. Using M=N/r+O(Δ)
+gives
+
+  e ≤ t_r(n)+(L−r)n/r − X/2 − Δ²/2 + O_d(1+Δ).
+
+Indeed replacing N by n−h in the quadratic and adding hN gives
+a net linear increment hn/r, canceled by −hM. Absorb the linear
+imbalance into its negative square. This proves the bound.
+
+For any graph in the high minimum degree regime within O_d(1)
+of the displayed main terms, the same proof gives X=O_d(1)
+and Δ=O_d(1). Deleting H and endpoints of remaining missing
+cross edges leaves boundedly imbalanced parts with all cross
+edges present. Within parts the previous degeneracy bound holds.
+For an arbitrary graph within fixed additive distance of the
+main terms, repeatedly delete low-degree vertices as above.
+Each deletion reduces the deficit by at least L/r−1, and the
+proved upper bound bounds the deficit below uniformly. Thus
+only boundedly many deletions are possible and the structural
+conclusion still holds.
