@@ -17,10 +17,11 @@ open Equiv MulAction
 /-- The normality hypothesis on the translation subgroup suffices even
 for the nonnormal point stabilizer in the symmetric group on three letters. -/
 theorem nonnormal_stabilizer :
-    let H := stabilizer (Perm (Fin 3)) (0 : Fin 3)
-    let C := (Perm.sign : Perm (Fin 3) →* ℤˣ).ker
-    ¬ H.Normal ∧ H.index = 3 ∧ H.relIndex C = 3 := by
-  intro H C
+    ¬ (stabilizer (Perm (Fin 3)) (0 : Fin 3)).Normal ∧
+    (stabilizer (Perm (Fin 3)) (0 : Fin 3)).index = 3 ∧
+    (stabilizer (Perm (Fin 3)) (0 : Fin 3)).relIndex Perm.sign.ker = 3 := by
+  let H := stabilizer (Perm (Fin 3)) (0 : Fin 3)
+  let C := (Perm.sign : Perm (Fin 3) →* ℤˣ).ker
   let a : Perm (Fin 3) := swap 0 1
   let b : Perm (Fin 3) := swap 1 2
   have hb : b ∈ H := by
