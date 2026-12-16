@@ -41,3 +41,8 @@ import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrimaryLift
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenQuotient
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Discrete
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.LatticeImage
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SevenComparison
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.GraphProjection
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.DetectorDepth
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.DirectOrder

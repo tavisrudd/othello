@@ -226,6 +226,13 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.finish
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.upper
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.LatticeImage.coordinates
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.indexData
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.basis_and_quotient
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.inputs
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.graphs
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.DetectorDepth.full
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.DirectOrder.order_two
 
 /-!
 # Elaborated types
@@ -446,3 +453,10 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.finish
 #check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.upper
 #check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient
+#check @TavisRudd.Papers.Sym5FanoSelmer.LatticeImage.coordinates
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.indexData
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.basis_and_quotient
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.inputs
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.graphs
+#check @TavisRudd.Papers.Sym5FanoSelmer.DetectorDepth.full
+#check @TavisRudd.Papers.Sym5FanoSelmer.DirectOrder.order_two

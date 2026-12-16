@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 212 reviewer terminals, 94 are auxiliary results.
+and 2 are complete. Of 219 reviewer terminals, 101 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -292,3 +292,76 @@ the rational representation called V in the paper.
 of S, the global and local comparisons, Kummer injection, unit data
 and basis comparison remain inputs. The argument needs no analytic
 order or height comparison and makes no assertion at 29.
+
+## How the deductions fit together
+
+The two arguments below use distinct primes and distinct Selmer
+groups. The hypotheses in the displayed Lean types are part of each
+result. The manuscript coverage labels have stayed unchanged.
+
+### Seven
+
+`SevenComparison.basis_and_quotient` takes a finite free integral
+lattice T, a discrete group S and a map r from the scalar extension
+of T to S. It uses one unit map, one pair of forms and one set of
+index bounds (`SevenComparison.indexData`). The two injections into
+the joint kernel have different domains, the reduction of T and
+S[7]. No identification between their images is required for the
+dimension bounds.
+
+The detector rows at 23 and 97 and the defect estimate give the
+specified basis of T. In that basis `LatticeImage.coordinates`
+projects each rational coordinate modulo ℤ₇. This map is onto
+(ℚ₇/ℤ₇)² and its kernel consists exactly of integral tensors.
+Assuming r has that same kernel, the first isomorphism theorem
+identifies its range. This supplies the equivalence used by
+`Discrete.quotient`. The final statement gives the basis, rational
+dimension two, 49 elements of S[7], surjectivity of r and a trivial
+quotient.
+
+The application requires the actual classes and detector evaluations,
+freeness, the scalar-extension and kernel comparisons, the residual
+injections, the unit and index calculations and the local conditions.
+In particular saturation of the ordinary lattice T⁺ is an input to
+the local argument at seven.
+
+### Direct analytic argument at 29
+
+1. `DetectorDepth.full` starts from the original residual test value
+   3 at 71. Corestriction after restriction multiplies this class by
+   four. Its restriction cannot vanish since 4·3 ≠ 0 modulo 29.
+   At level n+1 the supplied coefficient injection takes the restricted
+   class to 29ⁿ times the level class. Together with annihilation by
+   29ⁿ⁺¹ this gives exact order 29ⁿ⁺¹. The action on the elliptic
+   representation, the coefficient injections and their compatibility
+   with these particular classes remain external.
+2. `DirectOrder.order_two` requires a production theorem under
+   automorphic nonvanishing and this order condition. It must provide
+   a period P of valuation a and loss h fixed before varying n.
+   `GraphProjection.inputs` spells out the remaining per-depth data
+   at m = en. These include the primitive place, separation, descent,
+   the boundary test and the rule for pushing out **any** coefficient
+   functional, including its finite and unramified conditions.
+3. `GraphProjection.graphs` chooses the functional by
+   `CoefficientMap.extend`, then applies the pushout rule. The
+   resulting singular coordinate is πʰP times one unit. The period
+   multiple is derived here. The exceptional clearing exponent comes
+   from the independent local pairing laws. A detecting character
+   can now be chosen for the resulting class.
+4. `AnalyticOrder.order_two` excludes a nonzero base-change value.
+   The Artin product and three strict twist enclosures isolate the
+   rational factor. Reflection with a nonvanishing completion factor
+   and the second derivative enclosure give order exactly two at 3.
+
+The production and pairing hypotheses still require the same
+arithmetic realization. Lean does not construct the places, Hecke
+modules, compatible levels and lattices, periods, graph classes,
+local duality or reciprocity maps. The analytic comparison,
+factorization, holomorphy, reflection and numerical bounds also need
+independent justification for the paper's functions.
+
+The direct argument uses one class. The split pair at 29 gives no
+upper bound. The separate quadratic transfer uses degree 58, which
+is zero modulo 29. Its primitivity argument uses residual invariants
+and a corrected class. It cannot use the degree-four calculation
+by changing the multiplier.

@@ -44,7 +44,12 @@
     "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrimaryLift",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenQuotient",
-    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Discrete"
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Discrete",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.LatticeImage",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SevenComparison",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.GraphProjection",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.DetectorDepth",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.DirectOrder"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
@@ -69,7 +74,7 @@
       "objects": "Two elements of a finite free seven-adic module S and their images in its residue tensor. The intended module is the integral Selmer lattice for 176c2.",
       "hypotheses": "For the section 5 argument take a finite free submodule S of an ambient ℤ₇-module H. Supply membership of the ordered pair in S, independence in the reduction of H, the upper bound two on the dimension of the reduction of S, and a linear equivalence from the rational extension of S to a space D. The detector variant derives independence from the two ambient rows. The separate criteria for an abstract lattice require the following inputs. Two evaluations give the rows at 23 and 97. The residue tensor embeds in the kernel of the forms extending the unit rows. The dimension defect is bounded by the seven-adic valuation of the numerator. Supply the ratio identity, denominator bound and two enclosures. The first criterion assumes the positive denominator divides an index prime to seven. The second derives positivity and coprimality for the quotient by a subgroup with lifts of both projected tables and their translates, under the reduction and evaluation hypotheses of lem:index-prime.",
       "conclusion": "The seven-adic étale Abel–Jacobi classes of A and B form a basis of Sel(T) over ℤ₇. In particular H¹_f(ℚ,V) has dimension two over ℚ₇.",
-      "cautions": "Lean does not construct the Selmer lattice or the Abel–Jacobi classes, show membership or freeness, identify the scalar extension with rational Selmer cohomology, or verify the arithmetic inputs. The passage from the inverse image in H¹(G_{ℚ,Σ},T) to an ambient submodule in H¹(ℚ,T) also requires an external identification.",
+      "cautions": "Lean does not construct the Selmer lattice or the Abel–Jacobi classes, show membership or freeness, identify the scalar extension with rational Selmer cohomology, or verify the arithmetic inputs. The passage from the inverse image in H¹(G_{ℚ,Σ},T) to an ambient submodule in H¹(ℚ,T) also requires an external identification. SevenComparison.basis_and_quotient reuses the same unit data for the discrete bound.",
       "statement_digest": "c21a2122cc99aa17c0676415ee8f11612c46e745807475183331d4d0e7202ffe",
       "terminal_digest": "179f19b9674b980748e68da2f1ae3f109935d22c454194f302d34a25ed6c5697",
       "proof_route": "Section 5 cites injectivity on the entire reduction. Lean tensors the inclusion and pulls back independence of just the two images. It then lifts the basis and transports dimension along the given comparison. The separate criterion using unit logs applies the log calculation directly to the larger denominator subgroup, avoiding the intermediate divisibility argument.",
@@ -82,7 +87,7 @@
       "objects": "Symmetric fifth of 176c2 at three.",
       "hypotheses": "Use the functional equation, derivative enclosure, companion certificates and direct integral reciprocity.",
       "conclusion": "Entire with symmetric completion, second derivative in (40.146611,40.146971) and exact order two, equal to the seven-adic rank.",
-      "cautions": "The lower bound at 29 obstructs a nonzero value over F. Three other factors must be separated. The auxiliary AnalyticOrder.order_two in lean/verification/README.md concerns arbitrary analytic germs under graph production, independent pairing laws, comparisons and numerical bounds. It does not identify the actual L-function or prove the rank equality.",
+      "cautions": "The lower bound at 29 obstructs a nonzero value over F. Three other factors must be separated. The auxiliary AnalyticOrder.order_two in lean/verification/README.md concerns arbitrary analytic germs under graph production, independent pairing laws, comparisons and numerical bounds. It does not identify the actual L-function or prove the rank equality. DirectOrder.order_two further derives the detector depth and prescribed coordinate from the comparisons in lean/verification/README.md.",
       "statement_digest": "f50481bdd399bfa8167632c955904352ef7db3e0107bce5992a3a35ef0878ffe"
     },
     {
@@ -706,7 +711,7 @@
       "objects": "Tate module over the biquadratic field and its normalized fifth power.",
       "hypotheses": "Use the trace −1 at 3, the Tate parameter of valuation three at 11 and the nonzero reduction at 71.",
       "conclusion": "The image on T₂₉(E) over F is GL₂(ℤ₂₉). T[1] remains absolutely irreducible over F(μ₂₉). The class z has order 29ⁿ in H¹(F,T[n]) for every n ≥ 1.",
-      "cautions": "The cohomology assertion concerns the Fano class.",
+      "cautions": "The cohomology assertion concerns the Fano class. DetectorDepth.full treats only the order assertion under explicit cohomological comparisons.",
       "statement_digest": "020e6f70e771fcd9f2843f96e60f61ab0355cf9396668fdf4297b7d039f89928"
     },
     {
@@ -786,7 +791,7 @@
       "objects": "Graph class in the finite even representation.",
       "hypotheses": "Nonzero central value over F and m greater than the period valuation plus the fixed loss.",
       "conclusion": "The graph class in H¹(F,Tₘ) has singular coordinate at w equal up to a unit to the period times the uniformizer to a fixed power h₀ independent of n and w. It is unramified outside w and a fixed finite set and satisfies the torsion crystalline condition in [−3,2] at 29.",
-      "cautions": "A nonzero coordinate alone would not suffice. See lean/verification/README.md for the auxiliary coefficient map after descent. The geometric class, specialization and local conditions remain open.",
+      "cautions": "A nonzero coordinate alone would not suffice. See lean/verification/README.md for the auxiliary coefficient map after descent. The geometric class, specialization and local conditions remain open. GraphProjection.graphs derives the desired coordinate assuming the arbitrary-functional pushout rule and boundary data.",
       "statement_digest": "52f19133759b1252a986902f5a57755cb9adc75d613490ad12737d4e3c27a603"
     },
     {
@@ -796,7 +801,7 @@
       "objects": "The discrete Bloch–Kato Selmer quotient at seven for V/T.",
       "hypotheses": "Use the local finite conditions, residual descent with δ=0 and the integral rank-two Selmer basis.",
       "conclusion": "The quotient by the image of the rational Selmer group is zero.",
-      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the analytic order and height comparison. See lean/verification/README.md for the conditional discrete quotient criterion. The arithmetic comparisons, local conditions and identification of the rational image remain external.",
+      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the analytic order and height comparison. See lean/verification/README.md for the conditional discrete quotient criterion. The arithmetic comparisons, local conditions and identification of the rational image remain external. SevenComparison.basis_and_quotient derives the rational image description from the basis and an exact kernel comparison.",
       "statement_digest": "a1252f64285545f178fa30506642514b3b5f935cb88e44cdba8e18a285ad0c33"
     },
     {
@@ -1310,6 +1315,41 @@
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient",
       "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 19–64. Conditional discrete quotient criterion. The global comparison lands in residual classes A. Away from seven the local conditions give the valuation test for the Kummer map into the residual space V. At seven the ordinary condition kills the first form. For the second form it suffices that the moment vanish on the subgroup away. The basis comparison identifies the rational image B separately from the discrete group S.",
       "terminal_digest": "48c337f5253dc3907cc4f80c4ca9dafc29db2bd16d6083fe7d65131df77f025e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.indexData",
+      "reason": "Auxiliary to thm:selmer-basis and thm:sha-seven, sections/05-integral-basis.tex lines 3–14 and sections/06d-leading-term.tex lines 48–58. Shared numerical hypotheses for the defect bound.",
+      "terminal_digest": "aff41830e247bfc0b19138ea0328d02940bc7bcf7cdc9b09424461ff125e1257"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.LatticeImage.coordinates",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–58. In the rationalized rank-two lattice the coordinate projection has the integral kernel, identifying the range of any comparison with that same kernel.",
+      "terminal_digest": "1c38237d9884ef9d4c2c4ff20802a8abc01d52cc3da4f85c4fcacab8dfb57dcc"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenComparison.basis_and_quotient",
+      "reason": "Auxiliary to thm:selmer-basis and thm:sha-seven, sections/05-integral-basis.tex lines 3–14 and sections/06d-leading-term.tex lines 19–64. Use the same unit rows and defect estimate to construct the basis and exhaust the discrete group under explicit arithmetic comparisons.",
+      "terminal_digest": "13ad8e495afba16c86e8710566fec762327554ac8e06a32065ad3047dfb5474f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.inputs",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 4–92. Per-depth hypotheses include descent, the boundary estimate and the local pushout rule for every functional.",
+      "terminal_digest": "7735cbcc43894f2b6b2cd8081b5e53549c926d72cc9d4ac1195dcee4a4b43376"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphProjection.graphs",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 19–48. Apply coefficient extension before pushout to obtain the prescribed singular coordinate, with the loss fixed across depths.",
+      "terminal_digest": "d7da06a3de5f28661b2c91a0f19dcb143fad72d45caa7cd8fa518df103e93dcb"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.DetectorDepth.full",
+      "reason": "Auxiliary to lem:elliptic-image-29, sections/06b-packet-comparison.tex lines 24–29 and 49–53. Deduce full order at level n+1 from the original test at 71, degree four and compatible injective coefficient maps.",
+      "terminal_digest": "1ef43e44ff5af8bafcb174ca860bf6ae2d3203d0d801e981828275903e8a0d74"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.DirectOrder.order_two",
+      "reason": "Auxiliary to thm:analytic-order, sections/06-analytic-order.tex lines 335–379. Combine detector depth, graph projection, reciprocity and rational factor isolation under the specified arithmetic and analytic hypotheses.",
+      "terminal_digest": "617fbee6878e02c78a9606c81670727ad85e9ca07e6cbf493b820d1db8e44f93"
     }
   ]
 }
