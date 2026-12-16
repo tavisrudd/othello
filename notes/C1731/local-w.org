@@ -262,3 +262,68 @@ characteristic-zero period. In particular it supplies
 neither nonvanishing of the definite mixed sum nor its
 valuation. It rules out an automatic vanishing of that
 vector in the local residual H-coinvariants at w.
+
+* Strengthening to a characteristic-zero local period
+:PROPERTIES:
+:ID: org:01a27d70-472e-76f3-9b9d-f77c9bdae280
+:ADDED: [2026-12-15 Tue 23:00]
+:END:
+
+In fact the functional above can be obtained by reduction
+of an integral-valued H-functional in characteristic zero.
+Use the same character projectors on \(\ell_0\).
+The averaging polynomial used to produce \(\ell_1\)
+reduces on Jacquet characters to the indicator of the
+character reducing to one. Hence such a character χ occurs
+and is unique by separation. Its projector on \(\ell_0\)
+gives an integral form l with
+\[
+         l(bm)=\chi(b)l(m),\qquad l(gv)\equiv1
+                    \pmod{\mathfrak m_O}\quad(g\in G,b\in B).
+\]
+Normalize l by its unit value on v. Choose an integral
+Witt basis adapted to B and \(g_0\in K\) sending the base
+flag to x, with first three columns the graph columns.
+The graph summand is primitive, and the inverse
+Gram pairing gives a complementary dual basis that can
+be made isotropic by subtracting half its Gram matrix.
+Use the test function \(F_m(g)=l(g^{-1}m)\), integrating
+\(F_m(hg_0)\) over the same balls in H.
+
+To check the modification write \(h g_0=k b\) by Iwasawa,
+and choose the torus generators \(t_i\) to insert p in
+the i-th flag diagonal position, with the corresponding
+dual adjustment. Put \(c_i=\chi(t_i)\equiv1\).
+In the shell computation above the absolute values of
+the first three successive Plücker norms are
+\(p^r,p^n,p^n\), with
+\(r=\max(0,n-v_p(x_1))\). These norms are those of
+the successive diagonal products of b, since k is
+integral invertible. Consequently
+\[
+                  F_m(hg_0)=c_1^r c_2^{n-r} F_m(k).
+\]
+The restriction to K is an ordinary locally constant
+function of the flag, by triviality of χ on the
+compact Borel. Use reduction depth m' for this function.
+
+On cells with \(v_p(x_1)<m'\) the shell average for
+large n is a constant times \(c_1^n\). On the other
+cells and in the range \(m'\le t=v_p(x_1)\le n-m'\)
+the flag value again stays fixed, the multiplier is
+\(c_1^n(c_2/c_1)^t\) and the Haar weight is a constant
+times \(p^{-2t}\). This geometric sum gives a linear
+combination of \(c_1^n\) and \((p^{-2}c_2)^n\) with
+integral coefficients because
+\(1-p^{-2}c_2/c_1\) is a unit. In the remaining region
+the substitution above makes r bounded and independent
+of n as a function of the new variable. Thus its
+contribution is a fixed multiple of \((p^{-2}c_2)^n\).
+The two shell bases after volume multiplication are now
+\(p^4c_1,p^2c_2\), still distinct and different from one
+on reduction. It follows that the constant-term procedure
+and translation argument work over O and commute with
+reduction. The resulting H-period on π takes integral
+values on M and a unit on (1). Neither the full local
+period space nor any distinguished global combination
+of these periods is thereby identified.
