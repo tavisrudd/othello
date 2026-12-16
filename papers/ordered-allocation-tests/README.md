@@ -1,10 +1,10 @@
-# How Many Lists Identify a Two-Resource Allocation Table?
+# When Adaptation Saves Lists in Two-Resource Allocation
 
 Tavis Rudd · December 2026
 
 [Manuscript (PDF) ↗](https://tavisrudd.github.io/ordered-allocation-tests/main.pdf) · [TeX source](main.tex)
 
-An unknown nondecreasing binary table, zero at the origin, gives the value of the resources left after selecting jobs. We append jobs to lists and observe the exact optimal total after each append. For two resources with smaller capacity *s* and positive integer rewards, we prove that the minimum is *s* + 1 lists when all jobs have one option and must fit together. Allowing displacement gives a minimum of ⌈*s*/2⌉ + 1, even with menus of alternatives. With freely chosen rational rewards at least one, single options retain this minimum while menus need exactly two lists. For any fixed positive reward floor below one, a menu can reveal an entire row in one reading and one list suffices. Choosing each append adaptively leaves all five minima unchanged.
+An unknown monotone binary table tells whether the resources left after selecting jobs suffice to finish a task. We append immutable menus to lists and observe only the optimal total reward after each append, including one unit for finishing. How many fresh lists are needed to identify the table? For two resources with smaller capacity $s$ and rewards $1+j/q$ for nonnegative integers $j$, we prove that adaptive strategies need $s/(q(q+1))+O(1)$ lists in the worst case. Fixed designs need $\Theta(1+s/q)$ lists. On a square of capacity $n^2$ per resource with $q=n$, four adaptive lists suffice while every fixed design needs at least $n/4$. A staircase search works despite the accumulation of old offers because each earlier failure limits what those offers can earn together.
 
 ## Build
 
