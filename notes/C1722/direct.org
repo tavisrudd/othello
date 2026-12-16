@@ -1,0 +1,226 @@
+#+title: C1722 | A one-variety criterion for the 29-primary upper bound
+#+date: 2026-12-15
+
+* Criterion
+:PROPERTIES:
+:ID: org:01a27d3f-6cc9-74d8-aceb-bfd541826898
+:ADDED: [2026-12-15 Tue 22:07]
+:END:
+
+Use the corrected fields and 176c2, \(p=29\),
+\(q=p^n,\ R=\mathbf Z/q,\ M_n=T/qT\),
+\(T=\operatorname{Sym}^5T_p(E)(-2)\).
+Take the raised fivefold Y and a surface source as in
+[[file:direct-level.org][the explicit levels]]. Use the even middle localization
+\(A=H^5(\bar Y,\mathcal O(3))_{\rm loc}\) at the untwisted
+system. We require the rank-six inputs of =sym5-fano-selmer=:
+concentration and freeness, good reduction, the split
+correspondence calculation at all sufficiently large good
+split primes, and the crystalline comparison at p. The
+localization is allowed to be zero. Fix a Galois map
+\[
+                    \mu:A/qA\longrightarrow M_n
+\]
+over R. Residue-field rows followed by an additive coefficient
+coordinate suffice at depth one. Include the following data.
+
+1. A single positive inert exceptional place w with the free
+   local lines of [[file:../C1712/shortcut.org][the two-coordinate proof]]. At depth one
+   one can take [[file:marks/2026-12-15-marks.org][359]]. No assumption that w sees a Fano
+   class is made.
+2. The direct cycles and labels of [[file:direct-norm.org][the norm calculation]].
+   For an old mark j use a split transvection at the desired
+   precision with free finite line, e.g. 7309 at depth one.
+   Require \(\mu H_j(1)=0\). This follows from the split
+   relation at j on A, or one can impose this single equation
+   on the map. It is automatic on a row with the prescribed
+   residual good spherical character there at depth one.
+   There is no good-fibre specialization argument at j in
+   the singleton proof.
+3. At fresh transvections choose the mutually splitting and
+   good spreading conditions below. The old and fresh ray
+   fields need only be unramified above p. All fixed bad
+   places other than w have the local vanishing or unramified
+   control of the corrected calculation. The branch at w
+   other than the modified place stays good.
+
+Let b be the projected ordinary arithmetic class of the
+unmarked surface, and \(z_j\) the descended inverse-label
+derivative for a marked surface at j. For either
+\[
+                  b^+\quad\text{or}\quad z_j^-
+\]
+of order at least \(p^{n-d}\), \(0\le d<n\), the positive
+finite-condition group at this depth modulo the free Fano
+plane is killed by \(p^d\). Consequently the rational Selmer
+rank is two and the finite quotient at 29 has exponent
+dividing \(p^d\). At residual depth this quotient vanishes.
+
+This implication uses no odd cohomology, odd packet, theta
+nonvanishing, type place, independent odd avoidance or
+mixed definite period. It is conditional on an actual
+nonzero projected cycle. It does not produce that cycle's
+nonzero image from the local norm.
+
+* Integral classes and finite conditions
+:PROPERTIES:
+:ID: org:01a27d3f-6cc9-74d8-aceb-bfd45a7d2946
+:ADDED: [2026-12-15 Tue 22:07]
+:END:
+
+The cycle has codimension three. The geometric degree six
+in its localization vanishes. Thus the integral arithmetic
+edge gives a class with coefficients in A over each ray
+field, since degree five is the only geometric row. Reduce
+and apply \(\mu\). This is compatible with restriction,
+corestriction and the away operators on the input. At a
+good place away from p, including a ramified ray conductor
+over the ray field, purity of weight minus one and freeness
+kill the inertia value **before** reduction, as in
+=06c-coordinate.tex:47–55=. Descending only introduces
+possible new ramification at the active marks. At a place
+unramified in the ray field inertia is unchanged.
+
+For the condition at p apply the same closure argument as
+=06c-coordinate.tex:57–91= to the surface on Y itself.
+Represent the rational localizing projector on degrees five
+and six by finitely many away Hecke correspondences. The
+projected combination is geometrically null and has the
+prescribed arithmetic edge. Rational Betti relations span
+the relations over the coefficient field. Pull back to the
+smooth projective cover above p, use the crystalline cycle
+theorem there on the closure and descend rationally by trace.
+There is now just one factor with weight interval \([-3,2]\).
+The integral extension is a lattice in the rational one,
+and reduction, pushout and sums give torsion crystalline
+subquotients. Apply [[file:unramified.org][unramified descent]] to the descended
+derivatives over each completion. The finite pairing
+argument in [[file:../C1705/resultant.org][the product proof]] applies with the smaller interval.
+This is all the orthogonality at p needed in reciprocity.
+
+* The norm and the common primitive
+:PROPERTIES:
+:ID: org:01a27d3f-6cc9-74d8-aceb-bfd3de2fffd5
+:ADDED: [2026-12-15 Tue 22:07]
+:END:
+
+Always take fresh i after fixing the level, old data, and
+projector representatives. Enlarge the finite exclusions to
+spread the fixed correspondences. Choose the affine elliptic
+prescriptions of [[file:../C1712/shortcut.org][the direct argument]], including the fresh
+matrix \(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)
+on \(E[q]\). This also makes \(Q_i=1\bmod q\). Require mutual
+splitting with the old mark by the abelian ray and solvable
+radical conditions there. The perfect affine subgroup survives.
+There is no odd avoidance condition. Use each new local
+surface translate from [[file:direct-norm.org][(D)]] independently at its own factor.
+
+For a fresh i set \(H=H_{Q_i}\), \(P=-H(1)\), write X for
+geometric Frobenius at the chosen branch, and use inverse
+geometric Frobenius at its conjugate in the same split
+coordinates. Denote its action on \(M_n\) by x. The single
+factor split relation gives \(H(X)=0\) and
+\[
+             \mu H(Z)=(Z-1)^6\mu                            \tag{1}
+\]
+coefficient by coefficient as maps. Indeed apply \(\mu\) to
+\(H(X)=0\) and subtract \((x-1)^6\mu=0\). The six maps
+multiplying powers through degree five are Galois-equivariant.
+Precomposition by the group and R-linear combinations allow
+every matrix on \(M_n\) between these powers and the maps,
+by absolute simplicity and Nakayama. Send one coordinate
+to a cyclic vector and the others to zero. The six powers
+on that vector form a basis by the fifth finite difference
+and \(5!\in R^\times\). Every coefficient is zero. This also
+proves the old norm equation when the split relation holds
+there with a cyclic transvection. In particular \(\mu P=0\).
+
+Use the actual common norm equality of cycles (D) for each
+retained label. The projected singleton norms vanish. For
+a double derivative applying the remaining derivative to
+either norm still gives zero after projection, since there
+are no retained shifts. Thus the derivatives are invariant
+by \((\sigma-1)\sum a\sigma^a=-N\) over R, up to reversing
+the generator. They descend uniquely by inflation-restriction
+since the image over the abelian ray fields still contains
+the special linear group and has no coefficient invariants.
+
+The geometric lift calculation of [[file:../C1712/geometry.org][C1712]] now takes place
+on Y, with degrees 5 and 6 replacing 11 and 12. More
+explicitly take the limit of degree-five cohomology with
+twist three on complements of closed subsets of dimension
+at most two. The localization sequence has absolute degree
+five on the left, the free module of codimension-three
+cycles next after this limit, and absolute degree six on
+the right, by purity. The same argument on a strict trait
+uses closures and support in codimension three. Finiteness
+of the split spans on both sides and the integral cycle
+proof of the split relation in C1712 apply separately in
+rank six. Thus on the special open limit
+\[
+             P=(X-1)D(X),\qquad D(Z)=\frac{H(Z)-H(1)}{Z-1}.
+\]
+This polynomial division takes place before specialization.
+
+For each retained label b lift its projected cycle to \(J_b\)
+in the limit, and lift the doubly marked cycle with that label
+and new label zero to L. Here projection on cycles means one
+fixed away Hecke representative acting as the localization
+on absolute degrees five and six. The difference
+\[
+                    \sum_{a=0}^{q-1}\tau^{-a}L-P J_b
+\]
+is absolute by (D), for \(\tau\) the fresh tame generator.
+Its projected cocycle is the norm cocycle since \(\mu P=0\).
+On specialization all the first terms coincide and their
+sum vanishes. The remainder is \(-D(X)(X-1)J_b\).
+Now \((X-1)J_b\) is absolute by splitting of the retained
+label. Its class is the finite value of that cycle. Apply
+(1) to obtain \(\mu D(X)=(x-1)^5\mu\). These statements
+use the uniqueness of the norm primitive and the tame
+telescoping calculation of C1712, including that the wrap
+term on \(\tau^q\) is zero by unramifiedness upstairs.
+
+Consequently the first edge on taking the weighted b-sum,
+and the edge with no retained mark, give in dual line
+coordinates
+\[
+ v_i(z_{ij}^+)=c_i A_i(z_j^-),\qquad
+ v_i(z_i^-)=c_i A_i(b^+),\qquad c_i\in R^\times .
+\]
+Indeed the fifth difference is an isomorphism from the
+finite to the tame line. On the opposite branch
+\((x^{-1}-1)^5(-x^{-1}a)=(x-1)^5a\) since \((x-1)^6=0\).
+The tame label is inverted, leaving one sign reversal.
+The same overall edge convention works on both branches.
+
+* Conclusion and observation
+:PROPERTIES:
+:ID: org:01a27d3f-6cc6-71f7-b7c7-b497e0abff5e
+:ADDED: [2026-12-15 Tue 22:07]
+:END:
+
+For a positive finite y vanishing at j and w, choose i so
+that both \(A_i(y)\) and \(A_i(z_j^-)\) have their full
+orders by the signed affine prescription. Reciprocity with
+the positive double derivative gives
+\(2c_i A_i(y) A_i(z_j^-)=0\).
+Thus \(p^d y=0\). The two-coordinate elimination and
+infinite-depth passage in [[file:../C1712/shortcut.org][C1712]] now give the assertion.
+For a positive b choose j fresh detecting it first and use
+the second edge. For an old singleton one does not need
+an edge at j, even in the double derivative.
+
+To test the singleton take the signed inert observation
+at [[file:interior/2026-12-15-interior.org][61]] or [[file:../C1712/inert.org][1181]]. All labels split. Take the closures of the
+marked surfaces with their actual multiplicities. With
+\(\gamma\) the chosen label generator the input is
+\[
+                \sum_{b=0}^{28} b\,\gamma^{-b}Z_*(1).
+\]
+Its localized arithmetic class in degree six is the desired
+unramified coordinate after applying \(\mu\). The positive
+part is invisible at either place. This is one degree-five
+extension on the even variety. The fivefold has no odd
+level to choose. A nonzero evaluation suffices, and a zero
+at this observation alone is inconclusive.
