@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1681
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a group organizing the C1679 implementation path beginning with C1680
 :CREATED_BY: gpt-6.3-astra-medium
@@ -39,6 +39,13 @@
 - DEPENDS_ON C1686 C1687 C1688 C1691 C1693 C1694 C1695 → C1686 C1687 C1688 C1691 C1693 C1694 C1695 C1697 [2026-12-15 Tue 18:05]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state NEXT → STARTED [2026-12-15 Tue 18:29]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 18:29]
+  Note: All thirteen members complete. See 2026-12-15-basis.org for the exact conditional result, four remaining arithmetic inputs and C1698.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 #+title: C1681 — Lean epic for the conditional integral Selmer basis of 176c2
 #+date: 2026-12-15
@@ -66,10 +73,15 @@ inventories per paper. Revisit extraction when a second consumer exists.
 Private notes/C1681 and the owned part of =papers/sym5-fano-selmer/lean/=.
 C1687 alone owns the approved annotation changes. No release or mirror work.
 
-* TODO Lean epic for the conditional integral Selmer basis of 176c2
+* DONE Lean epic for the conditional integral Selmer basis of 176c2
 :PROPERTIES:
 :ID: org:01a27c09-69ca-7493-a3da-0ed64811738e
 :ADDED: [2026-12-15 Tue 16:28]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:29] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 - [X] [[file:../C1680/index.org][C1680]] establishes the package and two-functional test.
@@ -82,7 +94,7 @@ C1687 alone owns the approved annotation changes. No release or mirror work.
 - [X] [[file:../C1691/index.org][C1691]] derives the unit index bound from projected logs.
 - [X] [[file:../C1693/index.org][C1693]] proves the directed search cannot lose a short vector.
 - [X] [[file:../C1694/index.org][C1694]] checks rounding, sign symmetry and the packing estimate.
-- [ ] [[file:../C1695/index.org][C1695]] moves to TavisRudd.Papers and checks elaborated types.
+- [X] [[file:../C1695/index.org][C1695]] moves to TavisRudd.Papers and checks elaborated types.
 - [X] [[file:../C1697/index.org][C1697]] matches ambient classes and rational comparison in §5.
 - [X] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [X] Cross-check the terminal inventory and replay instructions against
@@ -110,7 +122,9 @@ Standards and review
   covering contribution, significance and scope, correctness, exposition
   and organization, major and minor comments and reasoned recommendation.
   A directed check cannot replace a cold read.
-- [ ] Review the whole owned closure before claiming coverage. Apply
+- [X] Review the whole owned closure before claiming coverage. Apply
   =notes/formal-annotation-conventions.md= before annotation changes.
   Record exact modules, declarations, replay and remaining gaps in a
   dated report, run ej + tt, review incidental findings, check and commit.
+
+[[file:2026-12-15-basis.org][Complete the conditional integral basis epic]].
