@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1737
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1733 gives a strict residual ray class test at conductor exponent 86. Test this finite alternative to square detection with the 71 and 971 detectors and acyclic prime classes.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27f6c-06ff-755f-970e-39db679f4d75
+:ADDED: [2026-12-16 Wed 08:15]
+:END:
+#+title: C1737 — Certify the degree-840 ray quotient for the rational rank-two upper bound
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27f6c-06ff-755f-970e-39da1c58ad82
+:ADDED: [2026-12-16 Wed 08:15]
+:END:
+
+Read [[file:../C1733/lines.org][the induction]], [[file:../C1733/ray.org][the exact sieve]], [[file:../C1733/budget.org][the three local dimensions]] and
+[[file:../C1733/2026-12-16-report.org][the disposition]]. Verify the arithmetic inputs before claiming an upper bound.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27f6c-06ff-755f-970e-39d9d89f2d30
+:ADDED: [2026-12-16 Wed 08:15]
+:END:
+
+Private notes/C1737 only. Seek an unconditional upper certificate on the character quotient. First exploit the small local budget, class group reflection and the degree-30 line field before attempting any large computation. Separate conditional class group heuristics from a proved spanning bound. Record exact remaining assumptions if blocked. No paper changes.
+
+* TODO Certify the degree-840 ray quotient for the rational rank-two upper bound
+:PROPERTIES:
+:ID: org:01a27f6c-06ff-755f-970e-39d89ca7c903
+:ADDED: [2026-12-16 Wed 08:15]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
