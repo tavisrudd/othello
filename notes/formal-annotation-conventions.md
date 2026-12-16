@@ -174,6 +174,29 @@ published paths. The paper's `make check` runs the source gate. Compare
 the captured Lean audit output separately. The earlier examples in this
 guide use the established paths of `cubic-stabilization-m1`.
 
+### Reader comparison
+
+Follow the December 3 review in `notes/C1312/report--lean-artifact-practices.org`.
+For each covered headline, record the argument used in Lean and where
+it differs from the manuscript in the claim row itself. Generate the
+reader view from the map. Show the semantic label, revision of the
+statement, mathematical objects, hypotheses, conclusion, limitations
+and exact public declarations with proof locations. A route can change
+without changing a statement digest. Review it explicitly when the
+proof changes. The `sym5-fano-selmer` companion implements this with
+`lean/verification/review_claim.py` and a `proof_route` field.
+
+Keep three results separate in review records. State what the paper
+and Lean have in common, what the kernel and any independent comparator
+actually checked, and which pinned package passed a clean replay. When
+piloting a comparator, keep the independently reviewed target and any
+challenge placeholders outside the solution imports. Pin the target
+digest, adapter, permitted axioms, versions and replay result. Test
+weakening the solution alone, adding a transitive hole and changing both
+sides together. The last case needs a fresh comparison with the paper
+even when the two Lean types still agree. The December pilot proposal
+names `lem:dvr-rank-one` in `cubic-stabilization-m1`.
+
 The standalone export copies a paper's directory, so every file the manuscript or
 its gate needs must live inside it. Copy `formal-annotations.tex`, the checker,
 the graph generator, the digest refresher, and both registries into the new

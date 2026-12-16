@@ -40,6 +40,15 @@ receive identical guidance.
   computational supplement pinned by the paper. Test both source-only and
   captured-log modes and include negative controls. A passing source check
   alone says nothing about kernel elaboration.
+- Give readers a statement and proof comparison derived from that same
+  map. Show the statement revision, semantic label, exact public names,
+  proof locations, changed assumptions, differences in argument and
+  remaining gaps. See the December review in
+  `../notes/C1312/report--lean-artifact-practices.org`. Its independent
+  comparator is a separate pilot. Report a comparison only for the exact
+  targets replayed, with independently reviewed statements, versioned
+  checker settings and an axiom allowlist. A signature snapshot from
+  the solution cannot establish independence.
 - Prefer explicit hypotheses for external inputs. Tavis permits a temporary
   imported classical theorem as an axiom when the Lean ecosystem lacks it.
   Isolate it, cite the precise source and hypotheses, list each dependent
