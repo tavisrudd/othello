@@ -63,7 +63,7 @@ Nakayama’s lemma to give all of T².
 ## From the integral image to the degree bound
 
 Start with `Degree.degree_of_independent`. For a Galois extension Ω/ℚ
-and an intermediate field K, the Lean argument takes H to be the subgroup
+and a finite intermediate field K, the Lean argument takes H to be the subgroup
 fixing K. The manuscript writes H for Gℚ/C, where C is the kernel of the
 full elliptic Tate action. The extension K/ℚ need not be Galois.
 
