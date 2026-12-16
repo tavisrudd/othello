@@ -11,11 +11,14 @@ The common norm primitive for the actual graph has a written
 comparison under the standing graph, concentration, level and
 local hypotheses of =sym5-fano-selmer= and C1699. The resulting
 proof of the upper bound needs at most two fresh transvections.
-The comparison itself supplies no nonzero projection. Exact
-Selmer rank two for 176c2, and the vanishing of the 29-primary
-finite quotient, remain open. The already established analytic
-order two and two independent 29-adic classes are separate inputs.
-There is no leading-term formula in these notes.
+The comparison itself supplies no nonzero projection. At 29
+the upper bound of two for 176c2 and vanishing of the 29-primary
+finite quotient remain open. Two independent 29-adic classes
+are already available. The [[file:../../papers/sym5-fano-selmer/README.md][existing result]] gives exact rank
+two at 7, vanishing of the 7-primary finite quotient and
+analytic order two. Repeating the conclusion at 29 would test
+a different method on the same curve. The exact ratio involving
+the normalized height determinant remains open at either prime.
 
 * Shortest proof map
 :PROPERTIES:
