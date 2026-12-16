@@ -1,0 +1,290 @@
+#+title: C1704 | A finite residual test for zero fixed cost
+#+date: 2026-12-15
+
+* Conclusion
+:PROPERTIES:
+:ID: org:01a27c9e-64e9-755f-b560-6d33aed43085
+:ADDED: [2026-12-15 Tue 19:11]
+:END:
+
+Use the local conditions of the fixed annihilator lemma of
+=sym5-fano-selmer=, file =sections/06c-deformation.tex=, on
+\(k=\mathbf Q(\sqrt5)\), \(F=k(\sqrt{-33})\) as in
+[[file:../C1690/quadratic-base.org][the signed construction]]. Write \(p=29\), \(\kappa=\mathbf F_p\).
+One choice of auxiliary support matters. Choose the class
+representatives there with residual elliptic scalar of order
+*seven*, just like t. The proposed scalar minus one instead
+creates a positive contribution to the paper's upper bound
+for every such rational prime actually admitted to the support.
+
+With this change the paper's bound
+\(h_0=e\,\operatorname{length}_{\mathbf Z_p}D_\infty\)
+is zero precisely when the ten finite tests below have zero
+kernel. The tests only use degree 420 fields for their global
+candidate spaces. The local test uses finite cohomology at p
+with the specified crystalline subspace. This is a reduction,
+not a computation of those spaces. A nonzero \(D_1\) need
+not occur on the geometric cotangent. The direction of the
+inequality is important.
+
+* Support and scalar direction
+:PROPERTIES:
+:ID: org:01a27c9e-64e9-755f-b560-6d32fba977c5
+:ADDED: [2026-12-15 Tue 19:11]
+:END:
+
+Use [[file:../C1677/adjoint.org][the fixed adjoint calculation]], replacing the two fields.
+The residual adjoint on F is \(M=\operatorname{End}_\kappa
+(\operatorname{Sym}^5 E[p])\), unchanged by dualizing the
+elliptic factor with a determinant twist. At each admitted
+place away from p the sufficient condition to force
+cohomological unramifiedness is \(H^0(F_v,M(1))=0\).
+Indeed trace duality kills local degree two. Tame inertia
+cohomology in degree one is finite after taking invariants
+of the prime-to-p kernel, and its Frobenius coinvariants
+give degree two. Thus its invariants vanish too. The same
+argument applies at all finite depths by filtration.
+
+- At 2 the completion has residue degree two. The tame cubic
+  model after quadratic twist has Frobenius interchanging its
+  two opposite inertia lines. Its square acts by a scalar,
+  and an F-Frobenius differs from the square by inertia.
+  The remaining inertia on F still contains the cubic part
+  since the ramification index is two. On its centralizer
+  the twist contributes 4.
+- At 3 and 5 the residue degree is two. The rational elliptic
+  traces are \(-1,-3\) respectively, by the cubic modulo 3
+  (values \(1,2,1\)) and the calculation in the signed note.
+  Both discriminants are \(-11\), a nonsquare modulo p.
+  The ratios of eigenvalues are in the norm-one group of
+  order 30. The twists 9 and 25 are not, since neither is
+  \(\pm1\) modulo p.
+- At 11 the residue degree is one and the Tate unipotent
+  remains nontrivial after ramification of index two. As
+  in the linked calculation the twisted centralizer has
+  eigenvalues \(11^j,\ 1\le j\le6\), none one modulo p.
+- For t and the class representatives choose complete
+  splitting in F with scalar \(\lambda\) of order seven.
+  The conjugation action is trivial and the twist is
+  \(\lambda^2\ne1\). This prescription uses the same
+  disjointness from the Hilbert class field as in the signed
+  construction. Its solvable intersection with the elliptic
+  field is cyclotomic and unramified at p, hence trivial.
+  The image of the prescribed class in the sign extension
+  is trivial. The scalar also acts by \(\lambda\ne1\)
+  on the original fifth target, preserving the local zero
+  used for the finite Selmer test.
+
+The scalar projection by trace divided by six contributes
+nothing. At p its finite condition makes it unramified by
+the dual unit pairing in the linked calculation. There is
+no p-part in the class group of F. Indeed the three
+quadratic subfields suffice by group averaging at odd p.
+For the real field the quadratic Minkowski bound is below
+two. For \(-33,-165\) the bounds are below 8 and 17. Apart
+from ramified primes and inert principal ideals, the only
+possibilities are respectively 7 and 13. The primes above
+them have squares principal by
+\(4^2+33=7^2,\ 2^2+165=13^2\), since the respective elements
+are not multiples of the rational prime.
+
+In contrast, at a completely split rational prime with
+scalar minus one we have \(Q\equiv1\bmod p\). Either pair
+of conjugate primes supports a nonzero anti-invariant ray
+character modulo p, as the log of the ratio of residues
+kills units (a CM unit divided by its conjugate is a root
+of unity, of order prime to p), and the class group has
+order prime to p. The two characters are independent by
+inertia, unramified above p and hence finite there.
+On scalar matrices the additional action of c is minus,
+so both are in \(D_1\). This lower bound concerns the
+*relaxed bound* only. Changing representatives avoids it
+without changing the argument for principal correction.
+
+* Ten tests
+:PROPERTIES:
+:ID: org:01a27c9e-64e9-755f-b560-6d312842606e
+:ADDED: [2026-12-15 Tue 19:11]
+:END:
+
+Write \(\varepsilon\) for the mod-p cyclotomic character,
+\(V=E[p]\). As in the linked integral Clebsch--Gordan
+argument, the residual trace-free adjoint splits over k
+into the degrees \(2r,\ 1\le r\le5\), with conjugation sign
+\((-1)^{r+1}\) relative to ordinary conjugation. The integral
+splitting is available because the factorials through ten
+are units. Descending through the Klein four group gives
+ten rational modules
+\[
+  W=\operatorname{Sym}^{2r} V\otimes\varepsilon^{-r}\psi,
+  \qquad
+ \psi=\begin{cases}
+  1,\chi_5 &r\ \text{odd},\\
+  \chi_{-33},\chi_{-165} &r\ \text{even}.
+ \end{cases}
+\]
+In each case impose unramified cohomology away from p
+and the same torsion crystalline condition at p. This gives
+exactly the summands of \(D_1\). Indeed restriction across
+the field changes of degree dividing four is injective on
+inertia cohomology by transfer, and p splits completely.
+At omitted good primes the original coefficients are
+unramified, so classes trivial on inertia factor through
+the required quotient. The only quadratic ramification
+introduced is already in the fixed support.
+
+For each W take the degree 30 line field K of V, \(\eta\)
+the character on its chosen line and
+\[
+       \chi=\eta^{-2r}\varepsilon^r\psi|_{G_K}.
+\]
+Let I be the functions homogeneous of degree \(2r\) on
+\(V\setminus0\) with action twisted by \(\varepsilon^r\psi\).
+Evaluation on a line generator identifies it with
+\(\operatorname{Ind}_{G_K}^{G_{\mathbf Q}}\chi\).
+The method of Section 4 of the paper gives
+\[
+ 0\longrightarrow W\longrightarrow I
+  \xrightarrow{\ m\ }
+  \operatorname{Sym}^{28-2r} V\otimes\varepsilon^r\psi
+  \longrightarrow0,\qquad
+     m(f)=\sum_{v\ne0}f(v)v^{28-2r}.
+\]
+The first map uses the Weil pairing and is injective by
+degree. The composite vanishes by summing monomials of
+degree 28 in two variables over the plane. The last map
+is onto by functions supported on single lines and
+Vandermonde. Dimensions give exactness. The last module
+has no global invariants since its positive degree is
+below 29 and the special linear group survives quadratic
+restriction. Thus Shapiro embeds degree one for W into
+\(H^1(K,\kappa(\chi))\). Its image is the kernel of the
+induced moment map.
+
+Candidate spaces are the classes unramified in cohomology
+away from p in this last character group. They suffice
+because evaluation and restriction preserve this condition.
+The following are two presentations with the same field
+degree. Here restrictions of \(\psi\) are implicit.
+
+- For odd r cut out \(M_r/K\) by
+  \(\theta=\varepsilon\chi^{-1}
+    =\eta^{2r}\varepsilon^{1-r}\psi\).
+  This has order 14 since \(\eta,\varepsilon\) vary
+  independently and \(r=1,3,5\). The quadratic twist is
+  independent if nontrivial by abelianization and
+  unramifiedness at p of that quadratic field. Use the
+  \(\theta\)-part of Kummer classes
+  \(M_r^\times/M_r^{\times p}\) with valuations zero
+  modulo p off p. This is the extension of the corresponding
+  p-inverted class group p-torsion by the p-unit quotient,
+  taking eigenspaces throughout.
+- For even r cut out \(M_r/K\) by \(\chi\) itself. Its
+  order is 14, since for r=2 the untwisted order is 14,
+  for r=4 it is seven, and the independent quadratic
+  twist is nontrivial in both cases. Use additive ray
+  characters to \(\kappa\) with
+  \(f(\tau x)=\chi(\tau)f(x)\) on ray classes. Use the
+  product over \(v\mid p\) of
+  \(\mathfrak p_v^{\,1+\lfloor p e_v/(p-1)\rfloor}\),
+  with absolute ramification indices \(e_v\). Higher
+  principal units are p-th powers by log and exp on
+  depths strictly above \(e_v/(p-1)\), so this suffices.
+
+Both descriptions follow by restriction of index 14,
+taking invariants and applying Kummer or class field theory.
+Unramifiedness descends across that degree by the same
+inertia argument. Each candidate space therefore involves
+a field of degree \(30\cdot14=420\). Testing the moment
+and the local conditions can use larger finite Galois
+closures.
+
+Take the kernel of \(m_*\), then its unique cohomological
+preimage in \(H^1(\mathbf Q,W)\). These are finite linear
+tests. For example the Shapiro cocycles from a basis and
+the coefficient representations factor through a common
+finite Galois group by taking normal closures. Being a
+coboundary in the quotient is a linear equation on that
+group. Subtract the coboundary of any lift of a solution
+in I. The remaining cocycle is W-valued. Check separately
+its inertia restrictions away from p at all ramification
+of the finite data, since a preimage may acquire a local
+class invisible in I. No local injectivity of evaluation
+is assumed.
+
+* The last local test and the annihilator
+:PROPERTIES:
+:ID: org:01a27c9e-64e9-755f-b560-6d30ce5bf05f
+:ADDED: [2026-12-15 Tue 19:11]
+:END:
+
+At p take the local extension on \(\kappa\oplus W\) given by
+the remaining cocycle. Its torsion crystalline condition in
+\([-5,5]\) suffices at depth one. The reductions of the
+extension with quotient \(\mathbf Z_p\) at every higher
+depth are the fibre products with \(\mathbf Z/p^j\) over
+\(\kappa\). These are submodules of direct sums with trivial
+cyclic modules. This uses exactly the lattice-subquotient
+condition of the paper.
+
+There is also a dimension certificate for this subspace.
+Let T be the integral lift of W by the displayed symmetric
+power formula, \(T'=T^\vee(1)\). At p both are crystalline,
+with weight intervals \([-5,5]\) and \([-6,4]\). Write
+\(L(T)\) for the preimage of rational finite cohomology in
+local \(H^1(\mathbf Q_p,T)\), and bar for reduction in
+residual degree one. Then the required local space is
+\(\overline{L(T)}\), of dimension
+\[
+                r+\dim H^0(\mathbf Q_p,W).
+\]
+Indeed a rationally crystalline integral extension gives a
+crystalline lattice, so this subspace passes the test.
+Reduction has kernel \(pL(T)\) by saturation. The rational
+finite dimension is \(r+\dim H^0(\mathbf Q_p,T[1/p])\)
+by the crystalline dimension formula, since the weights
+run once from \(-r\) through r. The number of torsion
+generators to add is
+\(\dim H^0(\mathbf Q_p,W)-\operatorname{rank}H^0(\mathbf Q_p,T)\)
+by the coefficient sequence. For the dual one similarly
+gets \(r+1+\dim H^0(\mathbf Q_p,W^\vee(1))\). These two
+dimensions sum to the full local degree-one dimension by
+local Euler characteristic. Every class passing the torsion
+test pairs trivially with the dual finite reductions by
+LTXZZ 2.2.6--7 in the range used in the paper
+(unramified base and width ten). Perfect local duality
+therefore gives equality. In particular a basis of dual
+finite witnesses of the stated dimension certifies the
+local equations by cup product. Merely counting the
+dimension without identifying the subspace would not
+suffice. This record supplies neither local witness bases
+nor the large-field unit and class data.
+
+The simultaneous kernel of these tests is exactly \(D_1\).
+Since \(D_1=D_\infty[p]\), trivial kernel is equivalent
+to zero length in the paper's bound. One can see the
+zero-cost implication directly. Every residual cotangent
+functional gives a class in this group by the trace
+derivative argument of the fixed annihilator lemma (take
+residue-field coordinates over \(\kappa\)). Thus the
+augmentation ideal I of each joint deformation quotient
+satisfies \(I/(I^2+\varpi I)=0\). Nakayama gives \(I=0\)
+in that local algebra, so the identity operator works at
+every moving place. No bound for the length in positive
+depth follows just from the number of residual generators.
+
+* Scope and next certificate
+:PROPERTIES:
+:ID: org:01a27c9e-64e9-755f-b560-6d2f3056a477
+:ADDED: [2026-12-15 Tue 19:11]
+:END:
+
+The support choice and degree reduction are unconditional
+within the stated arithmetic setup. A first exact test for
+the chosen support would be to give the ten candidate bases
+and their moment ranks, followed by local witness equations
+only on surviving classes. A proved nonzero residual
+kernel would obstruct this particular zero-cost certificate,
+without proving an automorphic congruence. In the other
+direction even a zero bound does not evaluate the global
+basic marked graph of [[file:../C1703/local.org][the local reduction]].
