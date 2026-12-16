@@ -1,0 +1,78 @@
+#+title: C1704 · Integral graph content and the moving-prime obstruction
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27ca1-be42-728d-bce4-8b5449c9d1ce
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+
+The calculation is private for =sym5-fano-selmer=. It uses
+the hypotheses and labelled comparison of [[file:../C1699/2026-12-15-report.org][C1699]] and the
+basic local orbit of [[file:../C1703/2026-12-15-report.org][C1703]]. Two distinct tests result.
+
+1. [[file:functional.org][Definite content]]. The image ideal for the prescribed
+   law is the content of the signed mixed graph matrix on
+   the two saturated exact test lattices times the fixed
+   cost. On a subfamily with ray splitting at the old
+   exceptional places and on a distinguished pair of
+   irreducible copies, a pair attaining the primitive
+   unsigned companion period optimizes every signed label
+   and every moment simultaneously. No search over old
+   vectors remains on that pair. Different copies and
+   their integral gluing have to be treated separately.
+2. [[file:density.org][Projected graph]]. Without any estimate on the fixed
+   cost, the exact scalar ideal at w for the detected
+   pushouts is determined by the exponent of the mixed
+   vector in the target multiplicity quotient. This test
+   permits different odd vectors and different global
+   coefficient functionals at different w. It still uses
+   one common map on every label and both partial norms
+   at each w.
+
+The [[file:odd.org][odd incidence proof]] incurs no further loss on exact
+tests. The weaker congruence version needs integral global
+lifts. In [[file:cost.org][the even cost calculation]] take order-seven
+elliptic scalars for any added class representatives.
+This changes an auxiliary choice in the quadratic-base
+proposal. The old minus identity would introduce two
+residual scalar directions per such prime in the relaxed
+bound. The corrected zero-cost certificate reduces to
+ten tests with global candidates over degree-420 fields.
+Neither the candidates nor their local ranks were computed.
+A nonzero relaxed group need not be realized geometrically.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27ca1-be42-728d-bce4-8b53f0be446e
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+
+- The simultaneous old-vector optimum uses local
+  multiplicity one only on the old factors. It determines
+  proportionality, not the signed scalar. The valuation
+  of that scalar in an actual distinguished pair is open.
+- A full denominator bound is avoidable in a density
+  criterion. Put \(p=29\), \(m=en\), \(D=\lfloor d/e\rfloor\)
+  for a required singular valuation at most \(d<m\).
+  Inside any fixed admissible linear Frobenius family,
+  survival has relative upper density at most
+  \(1/|p^D B|\), where B is the kernel on the finite
+  Selmer group at level n of the two fixed evaluations.
+  Strictly more than \(p^{-(n-D)}\) gives corank two.
+  Strictly more than \(1/p\) also kills the finite
+  quotient by \(p^D\). At unit depth the latter implies
+  that the finite quotient vanishes.
+- The stronger independence check explains why refining
+  both linear Frobenius conditions cannot bias the Selmer
+  evaluations. At the type prime, the sixth power is
+  residually scalar on the odd block but acts by a
+  nontrivial seventh root on the elliptic fifth target.
+  The resulting coprime actions exclude a common affine
+  quotient even at higher precision.
+- [[file:../C1705/index.org][C1705]] needs an actual survival argument. The projected
+  vector might depend on the moving global cohomology in
+  ways invisible to both linear representations. One
+  surviving place by itself would not suffice. No
+  unconditional upper bound follows. All gains were
+  directed tests, with no incidental lead to transfer.
