@@ -128,6 +128,15 @@ On this block S equals the full retained image used in
 [[file:../C1731/saturation.org][saturation]]. Here are details since matching reduced
 systems alone would not identify the block algebra.
 
+For every honest U constituent in this block take its own
+base change and Galois representation by LTXZZ Proposition
+3.2.8 and Remark 3.2.9. Its semisimplification agrees
+with the representation above by split trace density
+and characteristic-zero Brauer–Nesbitt. This uses no claim
+that agreement just at completely split primes establishes
+the definition of automorphic base change. Use the honest
+U base change in the following argument.
+
 All constituent systems here have residual geometric traces
 equal to the given elliptic fifth on a dense set. Newton
 through degree six and Brauer–Nesbitt give absolute residual
