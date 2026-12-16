@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1782
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved C1777 split and requested priority audit with pj on conflict
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a28087-3418-75b1-b44b-bed4fd5fd48f
+:ADDED: [2026-12-16 Wed 13:24]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 13:24]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+#+title: C1782 — Audit priority of cubic phase Clifford equivalence and product cuts
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28087-3418-75b1-b44b-bed33ec465ca
+:ADDED: [2026-12-16 Wed 13:24]
+:END:
+
+[[file:../C1777/2026-12-16-clifford.org][Approved scope]] and [[file:../C1775/2026-12-16-audit.org][earlier evidence and claim boundaries]].
+Tavis requested a priority audit with pj on a clash, 2026-12-16.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28087-3418-75b1-b44b-bed2394ec875
+:ADDED: [2026-12-16 Wed 13:24]
+:END:
+
+Private audit in notes/C1782/ and approval record in notes/C1777/. No manuscript or release edits.
+
+* TODO Audit priority of cubic phase Clifford equivalence and product cuts
+:PROPERTIES:
+:ID: org:01a28087-3417-7070-869b-043413f3a192
+:ADDED: [2026-12-16 Wed 13:24]
+:END:
+
+Check exact implications against primary sources, record partial
+overlaps and access gaps, and state the defensible scope by claim.
+Keep publication language subject to author review.

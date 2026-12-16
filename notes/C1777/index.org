@@ -31,7 +31,7 @@
 
 [[file:2026-12-16-positioning.org][Decision brief and coordination record]]. Inputs [[file:../C1373/index.org][C1373]], [[file:../C1770/index.org][C1770]],
 [[file:../C1775/index.org][C1775]] and [[file:../C1776/index.org][C1776]]. Tavis asked for positioning, audience and
-connections. No publication or manuscript choice has been approved.
+connections. See the decision receipt below.
 
 * Scope and gate
 :PROPERTIES:
@@ -60,4 +60,15 @@ published-paper changes and any future cross-lane work separately owned.
 
 Decision packet at [[file:2026-12-16-positioning.org][positioning and coordination]] and [[file:2026-12-16-connections.org][verified connections]].
 Proposed charters and review dispositions for [[file:2026-12-16-singleton.org][transversal-singleton-equality]]
-and [[file:2026-12-16-clifford.org][cubic-phase-clifford-orbits]]. No authorization to draft yet.
+and [[file:2026-12-16-clifford.org][cubic-phase-clifford-orbits]]. See the decision receipt below.
+
+* Decision receipt, 2026-12-16
+:PROPERTIES:
+:ID: org:01a28088-4e54-71d1-8241-b847c4dea997
+:ADDED: [2026-12-16 Wed 13:25]
+:END:
+Following the split discussion Tavis answered “ok and do the priority
+audit (with pj if there's a clash)” in thread 01a28024-c15a-7753-8f73-4e91873ab2a7.
+This approves the two scopes at afe0c9e35 and drafting in the proposed
+order. First run [[file:../C1783/index.org][C1783]] for transversal-singleton-equality and
+[[file:../C1782/index.org][C1782]] for cubic-phase-clifford-orbits. No publication decision.

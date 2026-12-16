@@ -1,10 +1,10 @@
 #+title: C1777 — Decision brief after the higher-degree test
 #+date: 2026-12-16
 
-* Proposed decision for Tavis
-Approve two independent papers, in this order. Both scopes are proposals.
-There is no manuscript, baseline PDF, author approval or cold review for
-either. No change to an existing release is requested. The earlier
+* Decision after the split discussion
+Tavis approved both scopes and drafting in this order on 2026-12-16
+([[file:index.org][decision receipt]]). Priority audits precede drafting. There is no manuscript,
+baseline PDF or cold review for either. No change to an existing release is requested. The earlier
 cubic-only positioning is preserved at e9fd63905 and 8a19bd42a.
 
 1. [[file:2026-12-16-singleton.org][Equality in the Transversal Singleton Bound]]. Lead with t≥3 and

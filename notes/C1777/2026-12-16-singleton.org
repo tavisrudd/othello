@@ -1,9 +1,9 @@
-#+title: Proposed charter — Equality in the Transversal Singleton Bound
+#+title: Approved charter — Equality in the Transversal Singleton Bound
 #+date: 2026-12-16
 
-Author and decision owner Tavis Rudd. Proposed alias transversal-singleton-equality.
+Author and decision owner Tavis Rudd. Working alias transversal-singleton-equality.
 Source 38692917a, [[file:../C1776/2026-12-16-equality.org][private proof]] and [[file:../C1776/2026-12-16-audit.org][ledger]]. No baseline manuscript or
-PDF. Approval pending. Current review disposition is at the end.
+PDF. Scope approved on 2026-12-16. See [[file:index.org][C1777 receipt]]. Current review disposition is at the end.
 
 * Reader and question
 Quantum coding theorists working on transversal gates and distillation
@@ -63,14 +63,14 @@ with the additional introduction passages identified here.
 
 * Review disposition
 No assembled manuscript, cold read or export yet. No review credit from
-technical checks. Pending author approval of split, scope, audience and
-drafting. Before publication widen the screen as specified in the ledger.
+technical checks. Tavis approved the two-paper split and drafting,
+Singleton first. [[file:../C1783/index.org][Priority audit]] precedes drafting.
 
 * Editorial checklist
 Checked items refer to 38692917a and the sections above. Item 1 uses
 the opening record, item 2 Reader and question, items 3 and 5 Principal
 claims and placement. Calibration remains provisional, with selected
-passages read. Approval, review and export are outstanding.
+passages read. Review and export are outstanding.
 ** Before drafting or substantial revision
 
 - [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
@@ -86,7 +86,7 @@ passages read. Approval, review and export are outstanding.
   Keep priority evidence in the owning ledger.
 - [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 ** Review and revision
