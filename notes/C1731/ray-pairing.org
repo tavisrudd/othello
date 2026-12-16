@@ -1,0 +1,97 @@
+#+title: C1731 | Prescribing all cross-sign pairings at one benign ray
+#+date: 2026-12-15
+
+* Reciprocity with one conductor
+:PROPERTIES:
+:ID: org:01a27d7e-b55d-724e-a82f-1cccdd6c13bb
+:ADDED: [2026-12-15 Tue 23:16]
+:END:
+
+Use [[file:square.org][the square setup]] over the prime field. We adapt the
+single-pair argument of [[file:../C1705/independent.org][C1705]], retaining the contribution at w.
+
+For \(x\in S^-,y\in S^+\) in the two finite Selmer groups fix
+linear cocycle representatives and bilinear continuous cochains
+\(da=x\cup y\) using the alternating pairing to \(\mu_{29}\).
+Indeed the cups vanish locally by finite isotropy and globally
+by Brauer injectivity. Use a lift of conjugation of order two
+and average to give the prescribed signs, negative for a.
+
+Take an order-29 anti-ray \(\psi\) at one new split pair j.
+Require elliptic Frobenius of order seven in \(\mathrm{SL}_2\),
+so the fifth has six distinct roots and no fixed vector. Require
+\(\psi\) split at all fixed exceptions, including all extra
+ramification of the finite list of cochains, and avoid these
+places at j. Additional mutual splitting with finitely many
+fixed rays is allowed. For g a Frobenius at the chosen branch set
+\[
+ h_j(x,y)=a(g)+\langle x(g),g(g-1)^{-1}y(g)\rangle .
+\]
+This is the unramified value of \(a+x\cup b_j\), where
+\(db_j=y\) locally by acyclicity. Use one identification
+of the roots of unity with the prime field at this branch.
+
+If \(dt=\psi\cup x\), the product rule gives the two-cocycle
+\[
+                   t\cup y+\psi\cup a .                         \tag{1}
+\]
+At j it is cohomologous to \(\psi\cup(a+x\cup b_j)\). The
+conjugate contribution agrees by the two negative signs.
+At fixed exceptions it reduces to the pairing of t and y.
+Elsewhere require t to factor through the unramified quotient.
+Thus the sum of exceptional pairings is a nonzero multiple
+of \(h_j(x,y)\) by tame versus unramified duality, with one
+common multiplier depending on the choice of generator and
+orientation. Changing the cocycle for x adjusts t by the
+product of \(\psi\) with a zero-cochain, zero at split places.
+
+* Independent variation
+:PROPERTIES:
+:ID: org:01a27d7e-b55d-724e-a82f-1ccbf3817a1f
+:ADDED: [2026-12-15 Tue 23:16]
+:END:
+
+For independent lists \(x_a,y_b\) in the respective signs,
+the matrix \(h_j(x_a,y_b)\) takes every value. On the elliptic
+kernel H joint evaluation surjects onto the product of copies
+of M by [[file:../C1722/pinning.org][affine interpolation]]. Choose h,u in H evaluating only
+on \(x_a,y_b\) respectively, with vectors of nonzero pairing.
+The commutator \([h,u]\) has zero evaluations and changes only
+the ab entry of a by the negative of this pairing by the
+cochain equation. Left multiplication of g by it therefore
+translates just that entry. Products give every translation.
+
+Lift the order-seven prescription fixing the old ray fields
+and Kummer radicals for the zero symbols. Their normal
+compositum with the cyclotomic field is solvable over F,
+and the special linear group perfect. Use prime generators
+as in [[file:../C1722/split-two.org][the field check]]. All the commutators above still fix
+these fields, which are abelian over the cyclotomic base.
+Apply Chebotarev to the common finite normal closure, taking
+oriented degree-one representatives.
+
+* Dual numbers
+:PROPERTIES:
+:ID: org:01a27d7e-b55d-724e-a82f-1ccaee607545
+:ADDED: [2026-12-15 Tue 23:16]
+:END:
+
+The same argument gives a nonzero value for
+\(V_\pm=M[\epsilon]/\epsilon^2\) twisted by
+\(1\pm\epsilon\delta\) respectively, for a fixed acyclic
+anti-ray \(\delta\). Conjugation negates \(\epsilon\).
+Pair by the coefficient of \(\epsilon\) in the extended
+pairing, giving one extra negative sign. Take x and y
+positive in the respective modules with independent
+reductions and local cups zero. Then a is again negative.
+Impose mutual splitting at the two conductors.
+
+On \(H\cap\ker\delta\) the reductions still evaluate onto
+\(M^2\). The possible lost quotient is trivial under the
+elliptic group, whereas central minus one acts negatively.
+Conjugate by inertia with \(\delta=1\) in H and subtract.
+This supplies every \((\epsilon v,-\epsilon u)\), so the
+full joint evaluation is onto. Choose a commutator with
+nonzero coefficient pairing as above. It changes the value
+while fixing all splitting data. Equation (1) works unchanged
+since the two twists cancel in the pairing.
