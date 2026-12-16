@@ -148,3 +148,34 @@ middle of each triple in the first order differs from the middle
 in the third. This proves c=3/8 directly, recovering the leading
 coefficient of the prior four-order theorem. It makes no assertion
 of priority for this proof.
+
+* Five axes, a smaller finite window
+:PROPERTIES:
+:ID: org:01a27cf4-96d1-7298-ac82-967aa777f1b3
+:ADDED: [2026-12-15 Tue 20:45]
+:END:
+
+In fact the signed clique bound above improves to r≤46 in dimension
+five. For each vertex x record all two-axis sets on which x wins
+against some other vertex, counting a set only if it is the complete
+set of winning axes against that vertex. Every comparison has two
+axes on one side and three on the other. All winning sets of x
+are pairwise intersecting, since x must outrank any other two
+vertices simultaneously somewhere. Its recorded pairs are therefore
+an intersecting graph. They cross the sign cut at x, so no triangle
+is possible. Hence they form a star, allowing also zero or one edge.
+
+If three spokes are present, fill in the fourth. This preserves
+the following distinction. If x wins a pair against y, the record
+at y excludes that pair. Indeed y wins the complementary triple,
+which forbids the pair by intersection. Nor can the pair be added
+by completion at y. If it were the missing spoke, its complement
+would be the three existing leaves, all of the same sign at y,
+so y could not win that comparison on a set with both signs.
+
+Every comparison thus separates the completed signatures. There
+are at most 1+10+5·binom(4,2)+5=46, for empty, single, two-spoke
+and full stars. Combining with the cited lower bound gives
+25≤r≤46 and a graph density upper bound 45/92 in the v²
+normalization. This is smaller than 40/81 in the 1999 source.
+Comparison with subsequent work remains open.
