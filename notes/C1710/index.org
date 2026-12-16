@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1710
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested ej on the C1708 converse.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 19:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 20:02]
+  Note: Private oracle extension, skyline bounds and literature challenge. Check the prior counting step independently before public discussion.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,18 @@ Count Pareto oracle savings for a specified front
 
 Private notes/C1710 and lifecycle paths. Exact savings, structural tests, then literature audit. No public edits.
 
-* TODO Count Pareto oracle savings for a specified front
+* DONE Count Pareto oracle savings for a specified front
 :PROPERTIES:
 :ID: org:01a27cc1-7c6c-76ad-af55-ad3f7a136e9e
 :ADDED: [2026-12-15 Tue 19:49]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:02] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Extend [[file:../C1708/report.org][C1708]] to a specified front. Test consequences and challenge priority of the oracle converse.
+
+[[file:report.org][Oracle certificates and objective families]] · [[file:skyline.org][Sharp skyline orders]]
+· [[file:audit.org][Claim ledger and challenges]] · [[file:converse.org][Scalarizations]] · [[file:adaptive.org][Disjunctive exclusion]].

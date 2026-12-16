@@ -1,0 +1,200 @@
+#+title: C1710 • Pareto and skyline comparison • 2026-12-15 • private
+
+Zero full texts read end to end. Nine distinct partial primary texts
+counting the skyline preprint and published versions separately
+(five distinct across the two delegated records and four here).
+Four further abstract or metadata records, with secondary attribution
+as marked. No priority clearance. Keep both lines private.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35da3501f11
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+- P. [[file:../C1708/report.org][The real objective-family criterion]] and
+  [[file:report.org][its transcript version]] withstand the comparisons below. The KLV
+  count itself is prior. The strongest overlap in [[file:converse.org][the direct comparison]]
+  is TV Proposition 8, which certifies emptiness by projection using
+  the primary objective optimum. That criterion is available under
+  different information. A continuously weighted sum cannot enforce
+  the primary axis on all unknown real inputs. The finite transcript
+  test, necessity for arbitrary permitted objectives and countable
+  exceptional levels are the sharper targets. No claim on running
+  time, public data or unrestricted optimization programs.
+- A. Treat the n+1 strategy as a transfer of disjunctive exclusion,
+  as detailed in [[file:adaptive.org][the historical comparison]]. The matching reservoir
+  adversary and the separation between countable and unrestricted
+  menus concern a hidden front of unknown size. Avoid any claim to
+  originating one-new-point-per-call search.
+- S. [[file:skyline.org][The skyline orders]] combine a known upper-bound mechanism
+  with a lower construction for a stronger interface. KLV supplies
+  the exploration count, and numeric rank-shrink already supplies
+  the crawl order. The candidate contribution is the simultaneous
+  lower bound with equality, overflow and known sum ranking, and
+  the SQ/RQ distinction even for all-minimal data. I would prioritize
+  a direct independent comparison of this result for a database
+  audience. Keep P separate unless a common exposition is approved.
+
+** What conflicts with what
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35cfb114ec4
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+The published SQ Theorem 1 phrases a lower bound with big O and
+points to a technical report. The report also uses O in the conclusion.
+Do not silently change this to Ω. The report explicitly counts at
+least binomial(s,p) witnesses after discussing selections of p−1
+tuples. Its first observation already fails on the example in
+skyline.org. On a discrete grid its two conditions require a maximal
+point outside the upsets of existing tuples. In three attributes
+there are at most 2s+1 such points. Even replacing p with p−1 in
+the binomial would not resolve that conflict. The KLV algorithm
+using only SQ predicates rules out a universal necessity of order
+s^p for fixed p≥2. The claim of exponential dependence on dimension
+alone is a different issue. Our comparison leaves correctness of
+their named algorithms alone. Their RQ complexity is an upper bound
+for a particular traversal, consistent with the improved order here.
+
+* Sources specific to this comparison
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35b7ed59b72
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+All PDF passages via cached text, with a separate layout extraction
+of the technical report for the count. The cache key beginning urn
+below is a local label. The linked PDF is the retrieval identifier.
+
+- Partial. Asudeh, Thirumuruganathan, Zhang and Das, [[https://www.vldb.org/pvldb/vol9/p600-asudeh.pdf][Discovering the
+  Skyline of Web Databases]], published PVLDB PDF. Key
+  10.14778/2904483.2904491, SHA-256
+  f7f24546fde416637f35a5edf27f94cbd8835b75a5fb77de5d8392b8862013ff.
+  In addition to [[file:../C1702/database.org][the earlier record]], §3 Theorem 1 and reference
+  [2], SQ cost discussion, §4 Theorem 3 and proof, RQ traversal
+  discussion and internal-node count through the query upper bound.
+- Partial. Same title, technical report [[https://arxiv.org/abs/1512.02138v3][arXiv:1512.02138v3]],
+  key arXiv:1512.02138, SHA-256
+  7be91e0ed67088bc952f3b893d76b983a4be420f91d5c8a52243647424305052.
+  Title/version, §2 interface, dominance ranking, tuple uniqueness,
+  precision footnote, predicate taxonomy, problem definition, §3
+  Theorem 1, proposition and proof including both observations and
+  displayed binomial on p.4, §4 opening, Theorem 3 and internal
+  node analysis. SQ includes equality. Unique value combinations
+  allow ties in individual coordinates. Our lower examples omit
+  filtering attributes and do not require query-dependent rankings.
+- Partial. David Könen, [[https://elekpub.bib.uni-wuppertal.de/ubwhs/download/pdf/8124886][Multi-Objective Combinatorial Optimization:
+  Supportedness, Representations, and Integer Network Flows]],
+  Wuppertal dissertation PDF, key urn:wuppertal:8124886, SHA-256
+  129adb6518f32cda77b56c753597d167a79e4acb756437880df4256802bd74be.
+  Title, §3.5 discussion of Algorithm 3, 2n+1 accounting, alternating
+  ε-constraints giving n+1, opening of §3.5.1.3 through (3.12).
+  Further positive evidence for the prior algorithm counts.
+- Partial. Sheng, Tao, Zhang and Jin, [[https://www.cse.cuhk.edu.hk/~taoyf/paper/vldb12-crawl.pdf][Optimal Algorithms for Crawling
+  a Hidden Database in the Web]], author-hosted PDF, key
+  url:vldb12-crawl, SHA-256
+  f74becf33eb9d860d8f86d4cb551ab074ee1b9d7a446e52f57d67890e96be42f.
+  Title, numeric bound in Theorem 1, Lemma 2 and opening of proof.
+  The O(dn/k) crawl is prior. No claim about other versions.
+- Abstract/metadata only. [[https://doi.org/10.1007/978-3-030-30952-7_58][Research and Implementation of a Skyline
+  Query Method for Hidden Web Database]], Springer chapter. OpenAlex
+  W2973838417 and publisher abstract from the PDF link's HTML
+  response. It mentions a decomposition and mixed attributes.
+  Full text closed, no PDF cached. The theoretical analysis remains
+  a direct gap.
+- Abstract/metadata only. Georges Adam, [[https://qspace.qu.edu.qa/handle/10576/11366][Efficient Skyline System
+  Development for Normal and Hidden Databases]], Qatar master's
+  project, January 2018, indexed PDF abstract through the real-world
+  application description. Direct legacy bitstream returned DSpace
+  HTML with and without query parameters. No PDF cached, no inference
+  on complexity.
+
+* Citation screen
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35a39df1548
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+OpenAlex, Crossref, Semantic Scholar, 2026-12-15. Only parsed HTTP
+200 replies with expected fields count. 404 and 429 are gaps.
+Counts are independent. Crossref uses is-referenced-by-count.
+OpenAlex shows cited_by_count / meta.count / returned. Semantic
+Scholar shows citationCount / returned. DOI and W below are the
+literal substitutions in these query templates.
+
+: https://api.crossref.org/works/{DOI}
+: https://api.openalex.org/works/https://doi.org/{DOI}
+: https://api.openalex.org/works?filter=cites:{W}&per_page=200&select=id,doi,title
+: https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount,citations.title
+: https://api.semanticscholar.org/graph/v1/paper/ARXIV:1512.02138?fields=title,citationCount,citations.title
+
+| DOI | W | CR | OA | S2 |
+| 10.48550/arXiv.1512.02138 | W2193968147 | 404 | 31/30/30 | 404, arXiv retry 429 |
+| 10.1287/ijoc.2020.0953 | W3033062339 | 37 | 51/51/51 | 51/51 |
+
+OpenAlex mapped the preprint to the published record in
+[[file:../C1702/search.org][the earlier screen]]. The one-count discrepancy remains. On all
+returned titles separately, Python re.search with re.I gave 11 OA
+skyline, 4 OA TV and 3 S2 TV matches. Inspected these titles for
+direct oracle counts or competing hidden-database algorithms. No
+deduplication or claim of closure.
+: skyline|query cost|hidden database|oracle|lower bound|scalarization|solver calls|objective space|nondominated set|number of subproblems|black.box|pareto front enumeration
+
+* Web screen and gaps
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35984b7419e
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+Web search, long responses, 2026-12-15. First four or fewer block
+titles and visible URL prefixes, selective snippets for direct
+matches, duplicates retained. Screened/returned. Promote exact
+query bounds, same interface, direct antecedents for either upper
+bound and two hidden-database forward leads.
+: 4/14 "skyline" "hidden database" top-1 optimal query lower bound Pareto point queries SQ-DB-SKY ranking closed
+: 4/11 "pareto" oracle lower bounds "enumeration" black box multiobjective optimization dominance query cardinality weighted sums
+: 4/11 "enumeration" "Pareto" epsilon constraint solver calls lower bound "black box" computing pareto set query complexity output sensitive
+: 4/20 query complexity "Pareto" hidden set queries finding all minima rank aggregator monotone unknown finite set instance optimal search oracle
+: 4/16 "nondominated" "2n+1" number of subproblems enumeration bicriteria optimization infeasible calls tricriteria
+: 4/11 "Pareto" "oracle calls" bicriteria enumeration lexicographic epsilon "lower bound" optimal number calls
+: 4/7 "complete Pareto front" enumeration Ehlers "lower bound" oracle membership function algorithm multiobjective
+: 4/9 "Pareto front" "query complexity" epsilon constraints "oracle" exact Pareto enumeration hidden database
+: 1/1 site:arxiv.org "Discovering the Skyline of Web Databases" Asudeh technical report
+: 4/7 "SQ-DB-SKY" improvement query optimal skyline lower bound single ended problem proved query cost upper bounds
+: 4/14 "Discovering the Skyline of Web Databases" correction error lower bound algorithm queries database hidden dominance skyline upper bound
+: 3/3 "SQ-DB" "skyline discovery" complexity query lower bound "skyline" Asudeh follow-up query cost 2026
+: 4/12 "skyline discovery" "hidden" database "lower bound" Asudeh oracle 2019 2020 range Pareto skyline dominator
+: 4/13 "hidden database" "n/k" numeric attributes query optimal crawling Cheng Tao rank shrink
+: 4/6 "skyline" "RQ-DB-SKY" query cost upper bound queries "n/k" database
+: 4/9 "Research and Implementation of a Skyline Query Method for Hidden Web Database" complexity algorithm efficiency
+: 1/1 "efficient skyline system development" hidden databases flights algorithm complexity
+
+See the two linked records for their independent screens and gaps.
+MathSciNet NOT COVERED (institutional), Scholar NOT COVERED (automated
+access), zbMATH Open outside this pass. Search ranks beyond those
+reported remain open. No public priority language authorized.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27ccd-3f30-7375-abb5-d35804aa5e21
+:ADDED: [2026-12-15 Tue 20:02]
+:END:
+
+- Settled. A finite transcript cannot piece together an exclusion
+  from partial objective inequalities near a corner. The one-call
+  test gives the exact instance formula in two dimensions for one
+  fixed objective. Countably many discontinuous objectives leave
+  generic fronts unchanged. The reservoir proof settles the exact
+  extra call when n is hidden. Sol supplied the reservoir refinement,
+  Terra the two-dimensional isolation proof.
+- Settled. Equality filters and overflows survive the lower examples.
+  Terra checked the paired construction and supplied the median split
+  and SQ perturbation argument. Sol independently challenged the
+  complete skyline proof and simplified the variable-k argument.
+- Open. The joint SQ dependence on varying k and n still needs a
+  sharper estimate. The results here fix k for SQ at prescribed n.
+  The two-sided estimate is uniform. No open proof issue identified
+  for the stated orders. The technical report comparison warrants
+  a fresh independent check, including the journal typography and
+  later literature, before any public discussion of an error.
