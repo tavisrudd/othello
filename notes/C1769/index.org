@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1769
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for quantum connections to C1764.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28025-34c0-75a4-bd92-42924aa94553
+:ADDED: [2026-12-16 Wed 11:37]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:37]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1769 — Test finite information profiles against the quantum papers
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28025-34c0-75a4-bd92-42916fe3d0da
+:ADDED: [2026-12-16 Wed 11:37]
+:END:
+
+Test finite information profiles against the quantum papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28025-34c0-75a4-bd92-429058e9d100
+:ADDED: [2026-12-16 Wed 11:37]
+:END:
+
+Private C1769 and lifecycle only. Verify concrete consequences against
+public statements and distinguish classical measurements from quantum
+channels. Record proofs, limitations and directed checks.
+
+* TODO Test finite information profiles against the quantum papers
+:PROPERTIES:
+:ID: org:01a28025-34be-73ad-85ab-798bef5cb8a0
+:ADDED: [2026-12-16 Wed 11:37]
+:END:
+
+Check the published AME, CSS and leakage results against C1764.
+Do not change their source trees.
