@@ -1,0 +1,190 @@
+#+title: C1737 | Private degree-one places from norm derivatives
+#+date: 2026-12-16
+
+* Result
+:PROPERTIES:
+:ID: org:01a27fd0-609f-7596-8ada-8fe43ed80985
+:ADDED: [2026-12-16 Wed 10:04]
+:END:
+
+All 84 trace candidates have private degree-one
+obstructions. The projected divisor columns have rank
+84 in the incidence quotient. The 2352 individual
+scalar translates have independent divisors modulo
+29 before projection. No mixed product of their
+powers supplies a nonzero depth-86 witness, even
+under the weaker incidence condition. This includes
+all integral exponents, with no coefficient cutoff.
+
+Of the 84 norms, 78 have at least one rational prime
+in common with another norm. After removing the
+shared part, all 84 remaining parts are coprime to
+their respective derivatives. Their bit lengths
+range from 13560 to 228401 and none is a 29th power.
+The separate seventh-power test on those private
+parts also rejects all 84. The derivative argument
+alone suffices for the stronger conclusion.
+
+* A factorization-free obstruction
+:PROPERTIES:
+:ID: org:01a27fd0-609f-7596-8ada-8fe3cbbb5a5b
+:ADDED: [2026-12-16 Wed 10:04]
+:END:
+
+Let \(x_i=1+c_i a_i\) with \(a_i\) integral in U
+and \(c_i\) rational integers. Use the field norm
+polynomial \(F_i(t)=N_{U/\mathbf Q}(1+t a_i)\), and
+suppose all \(N_i=F_i(c_i)\) are nonzero. From
+\(|N_i|\) remove every prime power whose prime divides
+\[
+                    F_i'(c_i)\prod_{k\ne i}N_k.
+\]
+Call the remaining positive integer \(W_i\).
+This removal needs just repeated gcd and division.
+Assume \(W_i\) is not a 29th power.
+
+There exists a prime q of \(W_i\) with valuation
+nonzero modulo 29. In the product over the 840
+embeddings exactly one linear factor vanishes modulo
+a fixed place over q. At least one must vanish and
+two would kill the derivative. A prime of U dividing
+\(x_i\) over q contributes e times f such embeddings
+by the local degree formula. Thus exactly one prime
+occurs and e=f=1. Its valuation is the valuation of
+\(N_i\) since f=1. The prime cannot occur in any
+other candidate's divisor, even after scalar conjugation.
+The scalar stabilizer is trivial by local degree one.
+In this field q cannot be 2 or 11 by [[file:relations.org][the bad-prime
+calculation]], or 29 by total ramification.
+
+For each successful i we obtain two conclusions.
+
+1. The 28 scalar translates have an isolated diagonal
+   minor in the full divisor matrix, nonzero modulo 29.
+   No nonzero integer combination of these columns can
+   be made a unit by any other candidates in the list.
+2. After projection to the selected scalar character
+   and quotient by the incidence image, the original
+   column remains nonzero at q. Indeed a single
+   degree-one prime there restricts to a nonzero
+   evaluation on the fifth powers by [[file:relations.org][the orbit test]].
+   Take the fifth power of any linear form nonzero
+   at its vector. All other candidates vanish in this
+   block. Scalar translates multiply the column and
+   its [[file:dlog.org][local label]] by the same scalar character.
+
+Consequently if all indices succeed, any product of
+arbitrary integral powers of all translates meeting
+the incidence condition has zero local label. This
+is a statement in the ideal quotient before taking
+principal relations. It gives no lower bound on the
+ordinary class quotient, where all these columns die.
+
+* Exact arithmetic
+:PROPERTIES:
+:ID: org:01a27fd0-609f-7596-8ada-8fe23f890252
+:ADDED: [2026-12-16 Wed 10:04]
+:END:
+
+Apply the test to the 84 pairs of [[file:trace_test.org][the earlier test]],
+\(a_i=A_j\) for \(j=1,57,85\) and \(1\le c_i\le28\).
+The integer division polynomial of the displayed
+model has degree 420 with leading coefficient 29.
+The checker verifies that coefficient k below the top
+has absolute value at most \(29\cdot1024^{420-k}\).
+The geometric series bound gives \(|x(R)|<2048\)
+for every nonzero 29-torsion point over the complex
+numbers. The curve equation gives \(|y(R)|<2^{17}\).
+The 28 summands in the trace give
+\[
+ |A_j|<2^{5+3+43\cdot11+17}=2^{498}.
+\]
+Hence \(|1+cA_j|<2^{504}\), and both the 840-factor
+product and its derivative are below \(2^{840\cdot504+10}\)
+in absolute value. This is a priori, not a check for
+empirical stabilization.
+
+At primes q congruent to 1 modulo 29 use the paired
+description of trace_test.org. Let h be the monic
+division polynomial modulo q and s the square of the
+trace as a polynomial in the point x-coordinate X.
+For \(a=1-c^2s\) we have \(F(c)=\mathrm{Res}(h,a)\).
+All a used for CRT are checked invertible modulo h.
+For \(z=a^{-1}\bmod h\), logarithmic differentiation
+and Lagrange interpolation give
+\[
+ F'(c)=\frac{2F(c)}{c}
+    \left(420-[X^{419}](h'z\bmod h)\right).
+\]
+Indeed the extracted coefficient is the sum of z
+over the 420 roots. This avoids factoring h or the
+large integers.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a27fd0-609f-7596-8ada-8fe14173e108
+:ADDED: [2026-12-16 Wed 10:04]
+:END:
+
+Run from the repository root. The computation uses
+the same card-local FLINT fallback as trace_test.org
+for the unavailable elliptic trace kernel. The added
+operations are polynomial inversion, CRT and exact
+integer arithmetic. No random choices are made.
+
+#+begin_src sh
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/mixed.py --check
+uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/mixed_check.py
+sha256sum -c notes/C1737/mixed.sha256
+#+end_src
+
+For regeneration omit --check and redirect the first
+command to notes/C1737/mixed.json. The script uses
+ten workers. It takes the first 7059 primes above
+\(2^{60}\) congruent to 1 modulo 58, reserving the
+last for verification. The centered CRT checks the
+full modulus against twice the proved bound, then
+checks the withheld residue and every earlier norm
+certificate. The separate checker interpolates all
+421 values needed for the degree-420 polynomial in
+\(c^2\) at the first and withheld primes with another
+primitive root. This cross-check of differentiation
+uses the same torsion arithmetic and FLINT resultants.
+
+The certificate records bit lengths, SHA-256 of the
+signed decimal integers without trailing whitespace,
+the removed shared part, the additional derivative
+part, and perfect-power flags. The seventh-power flag
+uses the private part before removing derivative
+primes. The 29th-power flag uses the final part.
+
+* What kind of overlap could help
+:PROPERTIES:
+:ID: org:01a27fd0-609f-7596-8ada-8fe0e65debd1
+:ADDED: [2026-12-16 Wed 10:04]
+:END:
+
+At any good rational prime away from 29, first sum
+all valuation contributions on each geometric line
+with their scalar weights as in relations.org.
+A nontrivial dependence between the remaining
+evaluations needs at least seven distinct lines.
+Indeed for at most six lines, isolate one by taking
+a product of linear forms vanishing on each other
+line and raising the total degree to five using
+a form nonzero on the chosen line. This gives an
+invertible diagonal evaluation test. Any seven
+distinct lines do have a one-dimensional relation
+since the dimension is six. This last statement is
+geometric. The coefficients still have to come
+from actual principal divisors.
+
+Thus sharing a few rational prime factors is a weak
+selection criterion. A candidate family should force
+cancellation within scalar orbits or produce enough
+distinct evaluations at every surviving prime.
+ 3155 notes/C1737/trace_test.py
+ 1758 notes/C1737/trace_test.json
+ 4196 notes/C1737/mixed.py
+ 1022 notes/C1737/mixed_check.py
+27229 notes/C1737/mixed.json
