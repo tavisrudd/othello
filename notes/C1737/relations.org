@@ -121,3 +121,36 @@ use the two 30-dimensional invariant spaces and solve
 the restricted map directly. This shortcut requires
 consistent labels within q for a mixed relation,
 with no common choices across different q.
+
+* Removing the last exceptions
+:PROPERTIES:
+:ID: org:01a27f93-e6ee-7483-a55f-9515dd09b4a4
+:ADDED: [2026-12-16 Wed 08:58]
+:END:
+
+The same six-monomial test works even when p divides
+the order. Conjugate g to a scalar times n(1). For a
+nonidentity scalar all three invariant spaces vanish
+by the inverse scalar character and unipotence. For
+n(1) the target of the restricted transpose has two
+basis vectors, evaluation at the fixed line and the
+sum of evaluations over (t,1). The latter lies in
+the image by applying the transpose to the fixed
+evaluation on the other side. The former restricts
+nontrivially to M by the fifth power of the first
+coordinate. Thus the kernel of restriction is exactly
+the image, without any averaging by p.
+
+At 2 the inertia scalar minus one kills the projected
+prime space. At 11 inertia is N. On nonzero twisted
+vectors its orbits are parametrized by the nonzero
+coordinate on the fixed line for fixed vectors and
+the nonzero quotient coordinate for moving orbits.
+Frobenius acts on these parameters by the two
+multipliers \(\pm11^6,\pm11^5\) from the Tate curve
+and twist. Neither is one since 11 has order 28
+modulo 29 (its fourth power is -4 and seventh power
+12). Each decomposition orbit therefore has nontrivial
+scalar stabilizer. The faithful projected prime space
+of U vanishes here as well. This accounts for every
+prime in a proposed witness away from p.
