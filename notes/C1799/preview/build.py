@@ -1,0 +1,124 @@
+"""Render into a private preview directory outside the repository."""
+from pathlib import Path
+from html import escape
+from itertools import combinations
+from math import cos, sin, pi
+import re
+import sys
+
+from markdown import markdown
+import catalogue
+import discover
+
+here = Path(__file__).resolve().parent
+root = here.parents[2] / "papers/summary"
+out = Path(sys.argv[1]).resolve()
+assert (out / 'assets/fonts.css').exists()
+maps = out / 'docs'
+assert not maps.is_symlink()
+maps.mkdir(exist_ok=True)
+for folder in ['docs/art', 'guides', 'atlas', 'figures']:
+    dest = out / folder
+    if not dest.exists():
+        dest.symlink_to(root / folder, target_is_directory=True)
+
+banner = 'The Hidden Structure Behind Hard Problems'
+routes = ['Discover', 'Explore', 'Investigate', 'Ergodis']
+(out / 'site.css').write_text((here/'site.css').read_text() + discover.CSS)
+(out / 'site.js').write_text((here/'site.js').read_text())
+
+
+papers = {}
+
+
+def page(path, title, body):
+    if path.startswith('paper/'):
+        for pdf in re.findall(r'href="([^"]+\.pdf)"',body):
+            papers[pdf] = path + '/'
+    dest = out / path
+    dest.mkdir(parents=True, exist_ok=True)
+    base = '../' * len(Path(path).parts) or './'
+    nav = ''
+    for label in routes:
+        active = 'aria-current="page"' if label.lower() == path else ''
+        nav += f'<a {active} href="{label.lower()}/">{label}</a>'
+    html = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><base href="{base}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} · Tavis Rudd</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/package/dist/katex.min.css">
+<script defer src="assets/package/dist/katex.min.js"></script>
+<script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
+<script src="site.js"></script></head>
+<body><header><div class="bar"><a class="brand" href="./">Tavis Rudd</a>
+<nav>{nav}<a href="docs/">Atlas ↗</a></nav>
+<button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>
+<main>{body}</main>
+<footer><a href="./">Tavis Rudd · Mathematics</a>
+<a href="https://github.com/tavisrudd/math-papers-summary">GitHub ↗</a></footer></body></html>'''
+    (dest / 'index.html').write_text(html)
+
+
+def diagram():
+    points = [(50+44*sin(i*pi/3),50-44*cos(i*pi/3)) for i in range(6)]
+    parts = []
+    for i, pair in enumerate(combinations(range(1,6),2)):
+        red = (0,*pair)
+        blue = tuple(j for j in range(6) if j not in red)
+        label = ' / '.join(' '.join(str(j+1) for j in group) for group in (red, blue))
+        shapes = '<circle cx="50" cy="50" r="44" fill="none" stroke="var(--rule)"/>'
+        for group, color in [(blue,'blue'), (red,'rust')]:
+            coords = ' '.join('%.3f,%.3f'%points[j] for j in group)
+            shapes += f'<g stroke="var(--{color})" fill="var(--{color})" stroke-width="2"><polygon fill-opacity=".09" points="{coords}"/>'
+            for j in group:
+                x,y = points[j]
+                shapes += f'<circle cx="{x}" cy="{y}" r="3.6"/>'
+            shapes += '</g>'
+        x,y = 50+39*sin(i*pi/5),50-39*cos(i*pi/5)
+        parts.append(f'<button class="split" style="left:{x}%;top:{y}%" aria-label="{label}" aria-pressed="{str(i==0).lower()}"><svg viewBox="0 0 100 100">{shapes}</svg></button>')
+    return f'''<figure><div class="wheel">{''.join(parts)}
+<div class="middle"><svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+<output></output></div></div><figcaption><span class="eyebrow">Fig. 01</span>
+Six readings, two triples. Count clockwise from the top. Select a partition to see both groups.</figcaption></figure>'''
+
+
+subjects = catalogue.generate(root, out, page)
+discover.generate(root, out, page, papers)
+rows = ''.join(f'<a class="row" href="{url}">{escape(name)} <small>{n}</small></a>' for name,url,n in subjects)
+page('explore','Explore',f'''<div class="eyebrow">Explore</div><h1>Fields of research</h1>
+<p><a href="docs/">Open the interactive atlas ↗</a> &nbsp; <a href="atlas/atlas.pdf">Atlas PDF</a></p>
+<div class="listing">{rows}</div>''')
+source = (root/'README.md').read_text()
+intro = source.split('## Intro\n')[1].split('<a name="visual-guides"')[0].strip().replace('#research-software-ergodis','ergodis/')
+lead, rest = intro.split('\n\n',1)
+plates = sorted((root/'guides/research-programme/pages').glob('page-*.png'), key=lambda p:int(p.stem[5:]))
+thumbs = ''
+for i,plate in enumerate(plates,1):
+    src = plate.relative_to(root)
+    match = re.search(f'src="{src}"[^>]*alt="([^"]+)"',source)
+    alt = match[1] if match else f'Research programme, plate {i}'
+    thumbs += f'<a href="guides/research-programme/guide.pdf#page={i}"><img src="{src}" loading="lazy" alt="{alt}"></a>'
+page('',banner,f'''<section class="hero"><div><div class="eyebrow">Mathematics &amp; computation</div>
+<h1>The Hidden Structure <em>Behind Hard Problems</em></h1>
+{markdown(lead)}<div class="actions"><a href="discover/">Six places to start →</a>
+<a href="investigate/">All {sum(s[2] for s in subjects)} papers →</a></div></div>{diagram()}</section>
+<section class="essay"><aside class="eyebrow">Research programme</aside><div>{markdown(rest)}</div></section>
+<section><h2>From six readings to the Segre cubic</h2>
+<p><a href="guides/research-programme/guide.pdf">Read the illustrated guide ↗</a> · <a href="docs/">Explore the portfolio map →</a></p>
+<div class="plates">{thumbs}</div></section>''')
+
+# Preserve atlas hash navigation and the original map geometry.
+for asset in ['atlas.js', 'data.js', 'atlas.css']:
+    (maps/asset).write_bytes((root/'docs'/asset).read_bytes())
+atlas = (root/'docs/index.html').read_text()
+atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/main/ABSTRACTS.md', '../investigate/')
+atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
+atlas = atlas.replace('</head>', """<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+body {font-size:21px;line-height:1.42;background:#f2eee3}
+.imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
+#sheet {background:white}
+small {font-size:17px}
+</style></head>""")
+(maps/'index.html').write_text(atlas)
