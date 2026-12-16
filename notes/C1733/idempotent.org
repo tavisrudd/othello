@@ -184,7 +184,10 @@ e on both sides. Thus the corner assertion follows.
 For example \(e\sigma e\) maps to a spanning family, and
 the multiplication table on this family can be tested
 by expanding \(e\sigma e\sigma' e\) in the group basis.
-The same applies after reduction to \(\kappa\).
+This is an identity of operators. Applying the ordinary
+scalar trace on V alone need not detect relations, in
+particular when products lie in a residual nilpotent ideal.
+The same operator identities hold over \(\kappa\).
 
 The construction removes long Hecke words and the
 ambient-dimensional spectral pencil of [[file:decision.org][the decision rule]].
@@ -209,6 +212,10 @@ Here is an elementary trace lifting argument.
 
 Lift the same primitive idempotent construction to
 \(e_1=\sum a_d d\in O[\Gamma_1]\) by completeness.
+This \(e_1\) uses the finite group at precision one
+and coefficients in the complete DVR. The earlier e
+uses the group at precision b with coefficients modulo
+\(29^b\). No compatibility of the two choices is needed.
 For each d choose a geometric Frobenius above a labelled
 split prime representing d, and write \(A_d\in A\) for
 the corresponding matrix tuple. Put \(p=29\). For each
@@ -276,13 +283,30 @@ of exponent at most \(1+(b-1)m\). An alternative uses
 one power \(p^{b-1}\) of \(A_{d'}\) for the unique
 \(d'\) in the cyclic group of d with \(d'^{p^{b-1}}=d\).
 The same commuting-ratio argument gives B(d) modulo
-\(p^b\). Take the cheaper of the two supports. Each
+\(p^b\). Here the exponent \(29^{33}\) works even with
+ramified eigenvalue fields. The ratio belongs to
+\(1+29A\), since the field prescription uses \(A/29A\).
+The binomial theorem improves this to \(1+29^{i+1}A\)
+after raising to \(29^i\). Congruence merely modulo
+a uniformizer of a ramified field would not justify
+that exponent. Take the cheaper of the two supports. Each
 power trace is a polynomial in the six elementary
 Hecke operators at its own labelled prime by Newton
 recursion, using unit norm normalizations. The prime
 may be large, but the kernel has only one varying
-place. If using the smaller-centralizer device of
-separator.org, the extra tracer still needs its own
-precision justification. Formula (2) alone does not
-supply a precision-b identity tracer from a single
-precision-one first minuscule operator.
+place.
+
+To keep the smaller centralizers of separator.org using
+only the extension at precision one, choose b fresh
+distinct split primes representing the identity there,
+also of norm 1 modulo 29. Write \(V_j\) for their third
+minuscule operators divided by 20. By the same trace
+and Newton calculation as in bound.org each belongs to
+\(1+29S\). Insert
+\[
+                1-\prod_{j=1}^b(1-V_j)\equiv1\bmod29^b S
+\]
+in the ordinary trace. The constant terms cancel, so
+every expanded term has an unpowered third minuscule
+at a fresh place. This requires up to \(2^b-1\) terms
+and supplies no estimate of computational feasibility.
