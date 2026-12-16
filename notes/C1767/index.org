@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1767
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested the five-paper Lean order after C1747 on December 16.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-16 Wed 12:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-16 Wed 12:53]
+  Note: Proved the whole-block projection criterion for a spanning list and the one-loss specialization. Clean replay passed.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,41 +46,48 @@ Lean 4/5 in [[file:../C1765/index.org][C1765]] · [[file:../complete-ports/seque
 
 Own notes/C1767 and papers/surviving-multiple-losses/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
 
-* TODO Formalize kernel projection and resilience in surviving-multiple-losses
+* DONE Formalize kernel projection and resilience in surviving-multiple-losses
 :PROPERTIES:
 :ID: org:01a28020-6f29-714d-85c1-328c1df5848d
 :ADDED: [2026-12-16 Wed 11:32]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 12:53] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
 Read main.tex, lem:projection and the permitted loss model.
 
-- [ ] Model the block sum W and projection to a permitted set F.
+- [X] Model the block sum W and projection to a permitted set F.
   Prove both directions between unchanged range after loss and
   surjectivity of the projection of ker W by extending relations.
-- [ ] Include empty loss and all-lost checks. State the specialization
+- [X] Include empty loss and all-lost checks. State the specialization
   to surviving-block-loss. Stop before the field-size construction.
 
 Verification checklist
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.SurvivingMultipleLosses use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.SurvivingMultipleLosses use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Proof, comparison and replay]].

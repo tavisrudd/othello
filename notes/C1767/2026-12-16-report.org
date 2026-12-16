@@ -1,0 +1,52 @@
+#+title: Joint projection for a spanning list
+#+date: 2026-12-16
+
+* Statement and limits
+
+=surviving-multiple-losses= at 74daae051, main.tex lines 36–44 and
+111–126. =lem:projection= is fully covered. For each selected purchase
+use its coordinate space on the basis columns as E i and its column
+matrix as W i. The concatenated map is their sum on the product.
+A representation by survivors is a tuple zero on the lost blocks.
+A simultaneous assignment is a member of the full dependent product
+over the lost indices. The subtraction proof works over any field and
+does not identify purchases with equal column spaces.
+
+=Resilience.resilience= keeps the upper bound k and arbitrary vulnerable
+set. For =surviving-block-loss= let every selected index be vulnerable.
+With the standing spanning condition, =single_loss= supplies the criterion
+for each individual index. The coefficients may be prescribed arbitrarily,
+with a different relation for each choice. The empty and all-lost tests
+recover original spanning and a trivial ambient space respectively.
+No field-size construction, price optimization or algorithm claim is made.
+
+* Review and replay
+
+Fresh directed gpt-6.3-astra source comparison of c10dde932, thread
+01a2805d-f9e2-78e1-9987-c75389c4b164, turn
+01a2805d-fb9e-7cb1-bea5-f7b8ba888e50 verified in the run record.
+Accepted full coverage. No major issue. The reviewer stressed that
+a projection to no coordinates is automatically onto. I checked that
+the spanning assumption appears both in the theorem and conclusion of
+the comparison, and that the all-index specialization is distinct from
+the general vulnerable subset. No manuscript edits. Selected hashes
+bind the standing assumption via the preceding context.
+
+Leaf build 20261216-193434-0ce32b96 and interface and audit
+20261216-193927-ea6df8ad passed. Five declarations use propext and
+Quot.sound, three also use Classical.choice. No additional axioms.
+
+Clean replay of 3c278330a (git archive of lean/ and main.tex),
+20261216-194115-443bf1a3 passed the guarded aggregate trace. The
+source and captured-log checks, reader and four drift tests passed
+per lean/README.md.
+
+* Mystery ledger
+
+ej + tt. The same cancellation handles any number of simultaneous
+failures. The crucial quantifier is over entire tuples. With two
+identical nonzero one-dimensional columns, each singleton projection
+is onto while the pair projection hits only the relation line.
+This settles why the separate tests cannot replace the joint one.
+The empty-loss test explains why spanning is required. No open
+mystery or incidental discovery within this criterion.
