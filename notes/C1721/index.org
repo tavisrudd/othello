@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1721
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested tt ej2 after C1719.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27d15-c095-74f4-9c2c-41c6b99d6c89
+:ADDED: [2026-12-15 Tue 21:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 21:21]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1721 — Second-order structural tests for signed orders and tied coverings
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d15-c095-74f4-9c2c-41c557c9f67c
+:ADDED: [2026-12-15 Tue 21:21]
+:END:
+
+Second-order structural tests for signed orders and tied coverings
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d15-c095-74f4-9c2c-41c474e240c3
+:ADDED: [2026-12-15 Tue 21:21]
+:END:
+
+Private notes/C1721 and lifecycle paths. Test tied levels, remainder terms and structural extensions, recording counterexamples and honest limits. No manuscript changes.
+
+* TODO Second-order structural tests for signed orders and tied coverings
+:PROPERTIES:
+:ID: org:01a27d15-c095-74f4-9c2c-41c302656be4
+:ADDED: [2026-12-15 Tue 21:21]
+:END:
+
+Push the structural consequences of [[file:../C1719/audit.org][the signed order review]] one level further.
