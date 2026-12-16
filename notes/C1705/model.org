@@ -1,0 +1,683 @@
+#+title: C1705 | Finite coefficients, the middle extension and a natural bounding relation
+#+date: 2026-12-15
+
+* Claim and scope
+:PROPERTIES:
+:ID: org:01a27caf-2002-71e9-b476-f20aba83fe09
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+Here is a proposed way to remove the annihilator cost for a
+*prescribed* mixed evaluation. It compares a quotient of the
+graph images as the raising place moves. It gives no lower bound
+without a global definite nonzero. The new step requiring
+independent review is the passage from marked relations to a
+natural nullhomotopy in the last part. The middle-extension
+criterion below works independently of that step.
+
+Use the hypotheses on the geometry, the concentration and detected
+system, the labelled graphs and the split compatibility in
+[[file:../C1699/2026-12-15-report.org][C1699]]. References to sections below are to
+=papers/sym5-fano-selmer/sections=, in particular
+=06c-incidence.tex= (the marked flag identities),
+=06c-boundary.tex= (the strict trait and the contraction)
+and =06c-deformation.tex= (the detected system). At the raising
+place write p for the residue prime of the real field, \(q=p^2\),
+\(u=p+1\). The coefficient prime is always 29. Use
+\(R=\mathcal O/\varpi^m,\ m=en\), or any smaller positive precision.
+We may extend the finite coefficient DVR and then descend an
+existence assertion about a linear functional by taking the first
+coordinate in a basis containing 1. The precision ideal extends
+with the ramification index. Use triples of unramified Satake
+parameters and exact integral spherical adjoint tests g at the
+even definite level, as in the cited incidence calculation. In
+particular the residual pairs at p have exponents \(1,3,5\)
+up to inversion on a generator of order 28, with p of exponent
+5 up to sign. Write N for the odd exact test lattice.
+
+Let M be the fixed saturated lattice of even tests, all with the
+same required characters. For the fixed marked pair let
+\(B:N\to M^\vee\otimes R\) be the uncosted definite mixed
+matrix of [[file:../C1704/functional.org][the fixed test]]. Write \(P_w\) and
+\(v_w:N\to P_w\) as in [[file:../C1704/density.org][the projected graph test]] at
+this precision. The target of the proposed comparison is
+\[
+              \lambda_w:P_w\longrightarrow M^\vee\otimes R,
+    \qquad \lambda_w v_w=B                                   \tag{1}
+\]
+after rescaling the common unit at w. In fact the same map
+works on each label separately. Thus \(v_w(N)\) surjects
+onto the fixed finite image of B. Neither equality of the
+whole moving receivers nor a converse to survival follows.
+
+* The exact obstruction at a given precision
+:PROPERTIES:
+:ID: org:01a27caf-2002-71e9-b476-f2092849bdfc
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+All cohomology in this section uses R. Work at one auxiliary
+index as in the paper and keep the translated family. Denote
+the regular strict model by X, its smooth circle and bullet
+divisors by C and D, their intersection by Y, and their union
+by Z. The open generic fibre U is over the fraction field
+of the strict trait. A subscript 1 means the generalized
+primary block at residual Frobenius 1, not the fixed part.
+Use the even residual Hecke localization of the paper.
+Write \(A_R=H^5(U_{\rm geom},R(3))_{\rm loc}\).
+
+There is an exact sequence of finite Hecke modules
+\[
+ 0\longrightarrow E\longrightarrow
+     C_* = H^1(I_w,A_R)_1\longrightarrow
+     Q=H^5(D,R(2))_{\rm loc,1}\longrightarrow0,                 \tag{2}
+\]
+where E is model degree six with twist three modulo the
+signed vertical image from degree four of C and D, in
+the indicated primary block. Indeed \(H^6(U,R(3))_{\rm loc}\)
+is the inertia group in degree one by concentration.
+Mayer--Vietoris and proper base change identify model degree six
+with \(H^6(D,R(3))\), because \(H^5(Y)=0\) and degree six
+on C restricts isomorphically to Y. Restriction to D is also
+injective on model degree seven. Purity for supports gives the
+stated vertical image since \(H^3(Y)=0\). In degree seven
+with supports the C term vanishes, the preceding Y term
+is zero and the following term \(H^4(Y,R(1))\) has only
+the eigenvalue \(q^{-1}\ne1\) on reduction. Thus the
+primary part is exactly Q. Its map to model degree seven
+is zero since restriction to D is self-intersection by
+\(-Y\), factoring through \(H^5(Y)=0\). This proves (2)
+without a lifting assertion on torsion classes. The Y facts
+are LTXZZ Lemma 5.6.2 and the return convention of the paper.
+
+Write \(\mathscr H\) for the commuting retained split Hecke
+algebra over R with target evaluation \(\phi_0\), and
+\(J=\ker\phi_0\). Here one may take the abstract algebra
+before mapping to the actual operators. Then
+\(P_w=C_*/JC_*\). Indeed the complementary summand misses
+the residual q-root, the detected column gives
+\(C_*=U_w/(x,\varpi^m)U_w\) for the multiplicity lattice
+\(U_w\), and x dies modulo the target differences. This
+uses the common trace algebra, with the same conventions
+as [[file:../C1677/law.org][the integral law]]. Right exactness on tame
+coinvariants suffices. In particular
+\[
+ \ker(E/JE\longrightarrow P_w)=
+  \operatorname{im}\bigl(\operatorname{Tor}_1^{\mathscr H}
+                (R_{\phi_0},Q)\longrightarrow E/JE\bigr).     \tag{3}
+\]
+One can compute the right side as sums
+\(\sum (H_i-\phi_0(H_i))\tilde q_i\) for relations of
+this form in Q and any lifts to \(C_*\), modulo JE.
+
+Consequently a Hecke eigenrow on E needs to kill only (3)
+to extend to an eigenrow on \(C_*\). This is exact by
+self-injectivity of R. For (1) alone intersect (3) with
+the R-span in E/JE of the actual mixed restrictions.
+For an output scalar multiple of the row one need only
+annihilate its values on this intersection. In particular
+if those values generate \((\varpi^t)\), \(0\le t\le m\),
+the least additional valuation for that prescription is
+\(m-t\). Take the ideal of all coordinates for a matrix
+prescription. These criteria require neither freeness of
+\(H^5(D)\) nor absence of unramified branches. They differ
+from taking the fixed part first and then reducing.
+
+* Integral projection at the moving prime
+:PROPERTIES:
+:ID: org:01a27caf-2002-71e9-b476-f20842bc33c6
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+We show that the marked row is already an eigenrow on E at
+finite precision, including on classes with no integral lift.
+We will need its expression as a *formal* combination of
+marked relations. Write \(P=T^{\bullet\circ}\),
+\(C'=T^{\circ\bullet}\), \(I^\circ=C'P\) on the definite tower
+and I for its scalar. Normalize Haar volume of the circle
+maximal compact to one.
+
+Let \(G=U(3,3)\) in its unramified hyperbolic model at p.
+Choose upper triangular Borel in Witt order, hyperspecial
+K and upper Iwahori J' at the standard circle. Write
+\(t_j^0=\lambda_j(p^{-1})\) for the diagonal scaling \(e_j,f_j\)
+by \(p^{-1},p\). Choose an unramified inducing character
+\(\chi\), ordered and inverted so that
+\[
+ \chi_3=\chi(t_3^0)\equiv p^{-1}\bmod\varpi^m,\qquad
+ t_j=\delta_{\rm Bor}^{1/2}(t_j^0)\chi(t_j^0)
+       =p^{2(3-j)+1}\chi_j .
+\]
+This is possible since the target determinant at q has
+valuation at least m, with a single vanishing linear
+factor. In particular \(t_3=1\) in R. All character
+values are units. For the bilinear counting adjoint
+use the opposite inducing character on the input g.
+
+Here is the lattice point in this choice of orientation.
+The K-spherical vector of value one generates the full
+integral function lattice of the normalized induction
+\(I(\chi^{-1})\) by translations. We give details since
+semisimple projection in characteristic 29 would be unsafe.
+Write \(\zeta=\chi^{-1}\). For diagonal t contracting the
+upper unipotent N' let \(U_t\) sum over \(J'tJ'/J'\).
+On Iwahori vectors, evaluation at 1 is a left eigenvector
+with value \(\delta_{\rm Bor}^{-1/2}(t)\zeta(t)\), by
+upper integral unipotent representatives. Composing with
+the unnormalized standard intertwiner for w in the Weyl
+group gives the other left eigenvectors with \(w\zeta\).
+They form a basis in characteristic zero: the characters
+are distinct, the dimension is the Weyl order by Bruhat,
+and the functionals are nonzero on the spherical vector.
+
+For precision, with root-group integer volumes one, the
+intertwiner on the spherical vector has value
+\[
+      \prod_{\alpha>0,\ w\alpha<0}
+       \frac{1-q_\alpha^{-1}\zeta(\alpha^\vee(p))}
+            {1-\zeta(\alpha^\vee(p))}.
+\]
+Use the convention for w giving this inversion set. This
+calculation follows by composing the simple integrals along
+a reduced word. Each adjacent swap has the rank-one
+calculation over the unramified quadratic field and the
+last reflection the split rank-one calculation over the
+ground field. In either case the unit ball gives 1, the
+shell of radius \(q_\alpha^j\), \(j>0\), contributes
+\((1-q_\alpha^{-1})\zeta(\alpha^\vee(p))^j\) by triangular
+factorization. Geometric summation gives the displayed
+factor. The same factorization on a locally constant
+section leaves a geometric tail since the compact factor
+tends to the identity modulo the integral torus. Thus
+the intertwining identities from the convergent region
+continue as rational identities, valid here. For the long
+roots \(q_\alpha=p\) and the arguments are \(\chi_j\).
+In particular the exceptional argument is \(p^{-1}\)
+on reduction, not p. For the short roots \(q_\alpha=p^2\)
+and the arguments are products or ratios of distinct
+\(\chi_j\). Their possible residual exponents up to sign
+are \(2,4,6,8\), avoiding 0 and 10 modulo 28.
+Every displayed numerator and denominator is a unit.
+
+The joint left eigencharacters remain distinct on reduction,
+since the six entries are distinct and contracting elements
+generate the translation lattice as a group. For each other
+character choose one separating t. Products of linear
+interpolation factors in these \(U_t\)'s give an integral
+projector to the longest Weyl eigenline. Its right vector
+is the characteristic section of the longest Bruhat cell
+on K with value one at the longest representative. Indeed
+its support \(B_{\rm Bor}w_0N'(O_p)\) is preserved under
+the indicated sums since t contracts \(N'(O_p)\), and
+the longest intertwiner evaluated at 1 takes value one
+on this section by the integral over \(N'(O_p)\).
+Here \(O_p\) denotes the local integers in the root
+coordinates. The projected spherical section is a unit
+times this vector by the product above. Right translations
+give the indicators up to units of all translates in this
+patch of \(tN'(O_p)t^{-1}\), by using strictly contracting
+powers. These are a basis of compact opens. Translates of
+the patch cover the flag variety, so subdivision into
+clopen cells proves generation of the whole lattice.
+
+Over characteristic zero the spherical summand of this
+induction maps to the local copy generated by g, sending
+the spherical section to g, by the unitary splitting used
+in the paper. Equivalently first take the intertwining map
+over the complex numbers. On the integral lattice its values
+are defined over the chosen coefficient field and integral
+by the generation just proved, since g and all its translates
+are integral. Pairing with this map gives an equivariant
+projection of arbitrary R-valued marked functions to
+\(I(\chi)_R\), with value at 1 on circle functions d equal
+to \(\lambda(d)=\langle d,g\rangle\). Indeed the pairing
+of opposite principal series is integration on K. It
+identifies the smooth dual integrally: on a finite quotient
+by an open normal subgroup of K it pairs cell indicators
+with unit volumes, and averaging gives the assertion at
+each level. The definite tower uses counting times compact
+volume. All these volumes are units since the reductive
+quotient of K has order a p-power times
+\(\prod_{j=1}^6(p^j-(-1)^j)\), prime to 29, and any other
+compact open is commensurable with K with indices prime
+to 29 here (equivalently use the adjacent hyperspecials
+and their subgroups for the configurations below).
+The construction uses only finite sums of translates of
+g to evaluate any fixed cell. In particular it commutes
+with changes at other primes and works with values in
+any finite free R-module by linearity.
+
+* The missing equation in the residual flag calculation
+:PROPERTIES:
+:ID: org:01a27caf-2002-71e9-b476-f20701466558
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+Use precisely the four marked integral functionals \(d,a,b,g_\Lambda\)
+of =06c-incidence.tex= on degree four of D. To avoid conflicts
+write h for \(g_\Lambda\). Thus d integrates against \(\xi^2\)
+on a Fermat fourfold, a integrates over an incident plane,
+b over a marked surface, and h against e on a marked threefold.
+At a circle the sum of a through a rational isotropic two-space
+equals d. At a bullet and any rational maximum U,
+\[
+ h=u\sum_{l\subset U}b_l+
+              \sum_M n(M/p\Lambda,U)a_{\Lambda,M}.             \tag{4}
+\]
+Indices are marked before counting. The b-value depends only
+on the common lattice mark, not the incident bullet.
+
+The following calculation may be made on *formal* symbols for
+these functionals. Project the marked functions by the preceding
+construction, carrying the error of each circle and bullet
+equation along as a new symbol. More explicitly, at any fixed
+level take the finite free R-module on the marked symbols as
+coefficient module, forming the tautological function whose
+entry at each mark is the corresponding basis element. The
+symbols already identify the two descriptions of a plane and
+the descriptions of a common surface. First write the equations
+modulo their errors.
+
+At the standard circle use the eight cells with coordinate
+maxima choosing \(e_j\) or \(f_j\) in each pair. The projected
+plane values satisfy \(a_++p a_-=d\) on each edge of this
+cube. Thus at a maximum with k negative choices they are
+\(d/u+(-1/p)^k A\), where A is the all-positive deviation.
+Use the standard bullet \(\Lambda=p^{-1}\langle e_i\rangle+
+\langle f_i\rangle\) in lattice notation. For its coordinate
+maximum with positive choices on the subset S, the incident
+circle has basis changed by \(\prod_{j\in S}t_j^0\) from the
+standard circle. In the changed frame the mark back to
+\(\Lambda\) has exactly S as negative choices. Hence the
+projected a-value at that bullet is
+\[
+             \prod_{j\in S}t_j\,\bigl(d/u+(-1/p)^{|S|} A\bigr).
+\]
+All these are evaluations at the identity for the indicated
+fixed configurations. Relations among the functions are
+transported by right translation before evaluation.
+
+Write \(c_l=\sum_{M:\,l\subset M/p\Lambda}a_{\Lambda,M}\).
+Compare (4) for the all-positive maximum with that obtained
+by switching the third coordinate. Lines ending in the first
+two positions contribute equally. Each of the two last
+positions accounts for \(p^4\) lines in its Borel orbit,
+so \(u(b_{+3}-b_{-3})+c_{+3}-c_{-3}=0\). The reflection
+of the common surface mark gives \(b_{+3}=t_3 b_{-3}\)
+as in the paper. Since \(t_3=1\), the b-terms cancel.
+The maxima containing the last specified line are those
+of a binary-pair quotient, with Borel orbit sizes
+\(1,p,p^3,p^4\) for \(++,+-,-+,--\) on the first
+two indices. These counts follow by the last-coordinate
+Bruhat decomposition, or by counting the p negative
+complements on a binary plane and the \(p^4\) graphs
+of skew-Hermitian two by two matrices. Therefore
+\[
+   0=c_{+3}-c_{-3}
+      =(-1/p-1)(p^3-t_1/p)(p-t_2/p)A .                        \tag{5}
+\]
+Both remaining factors after the first are units since
+\(\chi_1,\chi_2\) avoid \(p^{-1}\) on reduction. Thus
+\(A=0\). This use of the cokernel equation is essential.
+The reflection equations for the b-values alone have
+a kernel at this parameter.
+
+In particular a is d divided by u on every incident
+mark after projection. Hence \(s_\Lambda=\sum_{M\sim\Lambda}
+a_{\Lambda,M}\) projects to \(Pd/u\). The vertical row
+on D from the paper,
+\[
+                     \lambda(-I^\circ d+u C's),              \tag{6}
+\]
+vanishes. On C its vanishing was the identity \(C'P=I^\circ\).
+This proves an eigenrow on E with all finite coefficients
+without supposing that residual degree-four classes lift.
+
+We need a little more than this vanishing. In the computation
+retain the error terms, with their signs, instead of discarding
+them. On the cube use a fixed path from the all-positive
+choice to each vertex to express a in terms of d, A and
+the corresponding edge errors. Equation (5) now expresses
+A as a linear combination of the two projected (4) errors
+and these edge errors. Substitute back on each cell. The
+difference from d divided by u on flags is determined by
+these cell values, since the normalized induced function
+is determined by its finite Borel cells at the flag compact.
+Thus the sum giving (6) is an explicit R-linear combination
+of the original marked relations, as an identity in the
+free module on the symbols. In this argument the coefficients
+on the relations are obtained from g by linear combinations
+of right translations and compact averages at p alone.
+They commute with away-level pullback and trace. No choice
+of an inverse to a global incidence matrix or of a splitting
+of a nonsemisimple finite representation occurs.
+
+* A natural lift of the bounding relation
+:PROPERTIES:
+:ID: org:01a27caf-2002-71e9-b476-f2067c6469b8
+:ADDED: [2026-12-15 Tue 19:29]
+:END:
+
+Here is the stronger proposed comparison. We detail the
+homotopy issue since a cohomological zero on the model
+alone does not imply Hecke descent. All geometric complexes
+in this paragraph are over the strict trait or its geometric
+special fibre. Use the unlocalized complexes first and
+restrict at the end. We require the usual prime-to-p
+finite étale changes of level, including the two projections
+of each Hecke span, with the marked diagrams of the paper.
+In these diagrams the auxiliary circle, Fermat, flag and
+surface pieces pull back by lifting their marks. Maps from
+a lifted piece to the original one are isomorphisms in the
+prime-to-p Hom frame. In particular the frame changes of a
+marked threefold act through its finite unitary group, or
+similitude group if scalar changes are allowed. This is the
+tower description of LTXZZ 5.3--5.5 and 5.7 used in the
+marked calculation. Only the separate unitary factor at
+one auxiliary index is being varied.
+
+For a complex K write functionals in degree j as maps
+\(K\to R[-j]\). Work with maps together with homotopies
+modulo homotopy of homotopies. These conventions amount to
+using the fundamental groupoid of the derived mapping
+space. They have the following elementary rules.
+
+1. A functional zero on degree j admits a nullhomotopy,
+   and the classes of such nullhomotopies form a torsor
+   under \(\operatorname{Hom}_R(H^{j+1}K,R)\). Indeed R
+   is self-injective, so the mapping complex to \(R[-j]\)
+   has these groups in degrees zero and minus one. These
+   rules are also obtained by mapping an ordinary cochain
+   cone to \(R[-j]\).
+2. A functional on T and a nullhomotopy of its restriction
+   along \(K\to T\) give a functional on the cone, naturally
+   for maps of diagrams. In using this rule the square of
+   maps must come with its natural homotopy. A commuting
+   square only in cohomology would not suffice. One may
+   take cochain representatives in functorial resolutions,
+   or use derived pullbacks and composition throughout.
+   The path groups are additive, so a formal relation
+   with specified paths can be added with R-coefficients.
+   Changing a representative of a term using a path changes
+   the bounding paths by the same endpoint correction.
+3. For restriction along a map of marked pieces followed
+   by a trace over a smooth proper d-dimensional piece,
+   the top trace and its compatibilities have no path
+   ambiguity on that piece since degree \(2d+1\) is zero.
+   This applies also to a proper surface mapping to a
+   threefold if one takes the trace on the surface.
+
+Let \(T=R\Gamma(X,R(3))\), \(K_Z=R\Gamma_Z(X,R(3))\) and
+\(K_C,K_D,K_Y\) the corresponding support complexes. Use
+the actual row on T,
+\[
+   j_g=\lambda\bigl(I^\circ\operatorname{inc}_\circ^*
+                 +uC'\operatorname{inc}_\bullet^*\bigr),
+\]
+as a degree-six functional. On the circle its terms are
+hyperplane-square integrals on the projective spaces, and
+on the bullet they are top traces on the marked threefolds.
+They are the restrictions to these pieces followed by
+the indicated functionals. On projective space the
+degree-seven ambiguity also vanishes.
+
+First bound the composite on \(K_C\oplus K_D\). Under
+purity these are maps of degree four on C and D with
+twist two. We specify why the paths in the vertical
+calculation can be taken naturally under away pullbacks.
+
+- For a regular divisor V in X, its Gysin morphism of
+  sheaves \(i_*R(-1)[-2]\to R\) represents the relative
+  Kummer class of \(\mathcal O(V)\) with canonical
+  trivialization off V. This is the normalization by a
+  local parameter in purity. Agreement here gives an
+  unambiguous path with supports, since the ambiguity
+  group is \(H^1_V(X,R(1))=0\) by purity. On a piece
+  mapping into V, restriction of this map is cup with
+  the Kummer class of the pulled-back line bundle.
+  Concretely compose first with the unit \(R\to i_*R\)
+  before forgetting the support. On the piece the unit
+  pulls back to the identity. The same description gives
+  transverse pullback with support on the intersection
+  divisor. These operations commute with étale pullback.
+- For self-intersection use the isomorphism trivializing
+  \(\mathcal O(C+D)\) given by one fixed uniformizer.
+  At the level of maps this supplies the path identifying
+  one restricted Chern class with the negative of the
+  other. Indeed the Kummer connecting map takes line
+  bundles and isomorphisms to degree-two classes and
+  paths. Choosing just the equality of Chern classes
+  without its isomorphism would leave a possible degree-one
+  ambiguity. On each auxiliary threefold the transverse
+  divisor is the sum of its marked planes, with their
+  actual multiplicities one. On a circle it is the Fermat
+  hypersurface. Thus the self-intersection comparison
+  uses the same marked trace terms as the cross comparison.
+  Projection formula for a smooth divisor identifies cup
+  and integration with the trace on that divisor. This
+  identification may be made with support first, using
+  purity there and top trace on the divisor.
+- It follows that the composite on \(K_D\) is connected
+  naturally to the negative of (6) as a combination of
+  functionals. Indeed the D support class has positive
+  restriction on C and negative self-intersection on D,
+  opposite to the signed operator in (6).
+  In (6) one first restricts from D to the Fermat
+  fourfolds for d, or to the actual marked planes for a.
+  The paths involving the Fermat functionals are unique
+  on those fourfolds since \(H^5(Y)=0\). On \(K_C\) the
+  composite is zero with unique path since \(H^5(C)=0\).
+
+For (6) itself, take the bounding paths of its formal
+relations as follows.
+
+- Each circle relation is a degree-four identity on its
+  Fermat fourfold by the linear section calculation.
+  It has a unique path there since degree five vanishes.
+- On a marked threefold each (4) holds by the divisor
+  identity proved in the paper. Choose a bounding path
+  for its degree-four functionals on the standard
+  threefold, equivariantly for the chosen maximum.
+  This is possible even if degree five does not vanish.
+  The set of path classes is an affine R-space under
+  the indicated Hom module. Average a choice over the
+  stabilizer of the maximum in the finite frame group,
+  whose order is a unit by the same order test as above.
+  Transport to every frame and maximum. Equivalently the
+  determinant section realizing that divisor gives the
+  Kummer relation. No vanishing on the ambient bullet
+  has been used.
+- Both appearances of any given plane in these formulas
+  use its same map into D. Both descriptions of a common
+  surface use the common map of the marked intersection.
+  This is the geometric assertion used to identify
+  \(b_{\Lambda,l}\) in the paper. Hence the paths pull
+  back along those restrictions with matching endpoints.
+  The top trace on each such surface has no path ambiguity.
+  Compose the chosen paths with the actual restrictions
+  from D and add them with the formal coefficients above.
+
+This specifies a class of nullhomotopies of the composite
+on the two support terms. It uses local choices on marked
+pieces, never a choice of a primitive on the ambient bullet.
+In particular the construction is natural *as paths* for
+the sum over lifts of a mark under an away cover. To clarify
+the required compatibilities, for a finite étale change
+\(h:X'\to X\), pulling a functional back by precomposing
+with cohomological trace replaces each marked term by the
+sum of the lifted terms. Precomposing instead with pullback
+sums the coefficients down to the lower level. These
+statements hold for the associated restrictions with support
+by étale base change. On the lifted auxiliary pieces trace
+is just addition after the frame identifications. The same
+two rules apply to the chosen paths: the relative Kummer
+class and uniformizer isomorphism pull back, the remaining
+paths are transported from the same standard pieces, and
+the coefficients in the formal relation commute with
+the two changes of level. This verifies naturality using
+only maps for the individual spans. No assertion of
+exactness of invariants for a group of away deck
+transformations is needed.
+
+For clarity, these choices can be made using only differences
+of (4) for maxima at one bullet. In (5) both h terms are the
+same projected value on that bullet. Thus only differences
+of actual surface sums on each marked threefold have to be
+bounded there. No coherent choice of a representative for
+the Chern class e is necessary. Likewise for any path
+involving a sum of d or a, one may choose the marked trace
+functionals first. A different representative of the trace
+itself is related by its unique path on the surface or
+Fermat piece, and the same correction occurs in the two
+terms being compared. This is why the homotopies are chosen
+on the pieces, not after pushing the cycles to D.
+
+Now pass to \(K_Z\) without any primary projection on
+complexes. The map \(K_C\oplus K_D\to K_Z\) is surjective
+on degree six and injective on degree seven by \(H^3(Y)=0\).
+Thus the composite on \(K_Z\) admits a bounding path, and
+we may insist that its restriction be exactly the specified
+path class on the two terms. Indeed the translation group
+for paths maps onto the translation group there by the
+degree-seven injection and self-injectivity of R. The
+remaining ambiguity acts via
+\[
+ H^7(K_Z)\big/\operatorname{im}H^7(K_C\oplus K_D)
+                         \ \hookrightarrow\ H^4(Y,R(1)).
+\]
+Apply the cone rule to \(K_Z\to T\) to obtain an extension
+of \(j_g\) to degree six on the open generic fibre. Two
+choices differ by evaluating this ambiguity on the
+connecting image in \(H^7(K_Z)\), as seen immediately by
+subtracting their cochain cone formulas. It disappears
+on the residual-one primary group in degree six, since
+the connecting map is Frobenius equivariant and
+\(q^{-1}\ne1\) on reduction. In particular the required
+naturality is now only naturality on this degree-six
+group. For either projection of an away span compare the
+transported extension with the one constructed for the
+transported test vector. Their defining model terms
+are identified by adjunction, and the paths agree on
+\(K_C\oplus K_D\) by the preceding calculation. Hence
+their degree-six restrictions agree on that primary group.
+No primary idempotent on cochains or coherent homotopy
+for a product of many Hecke operators is required.
+
+Restrict to the residual localization on cohomology. The
+row on the model is unchanged there when evaluated on
+localized inputs. For inputs followed by localization one
+may evaluate before projection, since g belongs to the
+adjoint localization. In particular this gives the required
+eigenfunctional on \(C_*\), hence kills (3) on E.
+
+* Return to the graph and checks of scope
+:PROPERTIES:
+:ID: org:01a27cb1-bafb-779d-b46d-054407086cbc
+:ADDED: [2026-12-15 Tue 19:32]
+:END:
+
+There is no new complementary torsion contribution in (2).
+The integral geometric localization is concentrated, with A
+free, so the localized geometric degree five at this precision
+is \(A/\varpi^m\) and degree six vanishes. The geometric
+complement to the six-translate summand is cut out by the
+integral idempotent \(1-HC^{-1}B_*\) of the trace-lattice
+lemma (here H and C use the notation of that lemma). It
+still misses q on reduction. Tame degree one is a right
+exact coinvariant quotient with Frobenius divided by q.
+In particular the complementary part has zero residual-one
+primary image even over R, by the polynomial inverse of
+\(\Phi-q\). On the selected summand the one inertia entry
+maps the source line to the q-line by x, so the primary
+quotient at this precision is exactly \(U_w/(x,\varpi^m)U_w\).
+This argument also works when the selected block is zero.
+It uses no identification of reduction of *fixed* classes
+with the fixed classes of the reduction.
+
+Therefore the extended eigenfunctional descends to \(P_w\).
+Apply the labelled contraction of [[file:../C1699/specialization.org][the specialization calculation]]
+to every graph with this same functional. Its strict-trait
+restriction extends from the model and its inertia class is
+Frobenius fixed. The model row is itself invariant on
+cohomology by the marked label return and algebraic traces,
+so primary projection of the extension makes no difference.
+Its value on each labelled restriction is the old definite
+sum times the unit \(u I\phi_1(T_1^\circ)\), with one common
+ordering sign and with the agreed origins. Use one basis of
+M and remove these units. This gives (1), including at residual
+precision, and gives the same formula on every retained label.
+By the detected construction each resulting coordinate on
+\(P_w\) comes from a global coefficient map, as needed
+for the two partial norms.
+
+In fact \(P_w\to M^\vee\otimes R\) from these model rows
+is split surjective under the stated inputs. Apply the
+second incidence column of [[file:../C1675/quotient.org][the model calculation]].
+The class on D lifts uniquely in model cohomology and maps
+to the prescribed counting functional times \(ID\), with D
+here the unit of the incidence determinant calculation.
+Any functional on M is realized by an integral circle
+function by saturation and the unimodular counting pairing.
+Thus a basis has preimages, after correcting the common
+unit. This does not identify the remaining summand of
+\(P_w\), which could detect other global graph values.
+
+For a fixed precision and fixed marked pair the exponent of
+the image of B now bounds the exponent of \(v_w(N)\)
+from below uniformly in w (use the largest elementary
+divisor of the image, rather than its cardinality).
+For example if B has a unit entry on the chosen integral
+tests, the projected test is primitive on the entire
+admissible family. Positive valuation c below m gives
+the uniform singular valuation at most c. If B vanishes
+the argument gives no nonzero. Thus the unresolved input
+for this fixed quotient is a genuine definite mixed sum,
+not an isomorphism between the different moving Hecke
+modules. The hypotheses at the moving place used in the
+additional row argument are distinct regular Weyl entries,
+unit compact volumes and interpolation factors, one
+exceptional inducing ratio to the requested precision,
+and the other two factors of (5) invertible. The full
+prescribed Frobenius conjugacy class is not used again
+in this step. The other geometric and global uses of
+that prescription are separate.
+
+* Verification boundaries
+:PROPERTIES:
+:ID: org:01a27cb1-bafb-779d-b46d-0543ec59381a
+:ADDED: [2026-12-15 Tue 19:32]
+:END:
+
+The strongest claim (1) uses naturality of the bounding
+relation, beyond the cohomological identity (6). The two
+points to audit independently are the comparison of
+the supported divisor paths with the uniformizer
+trivialization, and the transport of the finite-frame
+threefold paths under the actual changes of level. The
+argument for the latter uses the definition of tame level
+as a compact orbit of prime-to-p isometries (LTXZZ 5.2.1).
+Refining the orbit chooses a point of a finite étale
+fibre. The marks use modifications at p, which transport
+the same prime-to-p level, so choices lift the marks
+with this fibre. The subbundle description in 5.4.4(4)
+then leaves the fibrewise flag unchanged, up to its
+Hermitian frame identification. A prime-to-p change
+in trivialization induces an isometry there, or a
+similitude up to a scalar which acts trivially on flags.
+The projective finite frame group still has order prime
+to 29. These are assertions about the actual marked
+pieces, not merely their counting functions.
+If these path compatibilities are withheld, (2)--(6)
+and the exact ideal test still apply, but they alone
+do not extend the eigenrow to \(C_*\).
+
+Source check in addition to the local paper and linked proof
+records: LTXZZ arXiv:1912.11942v3, cached as =arXiv:1912.11942=,
+SHA-256 =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+Read in part, directed checks at Definition 5.2.1,
+Theorem 5.4.4(4), Construction 5.4.6 and Lemma 5.6.2,
+and comparison with Proposition 6.3.1, Remark 6.3.3
+and the proof of Theorem 6.3.5. The last three results
+are not assumed. The integral projection and natural lift
+above are proposed direct arguments, not statements
+attributed to that source.
