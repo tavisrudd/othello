@@ -1,0 +1,248 @@
+#+title: C1431 | The integral period curve of icosahedral-cubic-pencil
+#+date: 2026-12-16
+
+* Answer and conventions
+
+Fix the action of the abstract A5. In a symplectic basis of the homology
+of the six-axis elliptic curve with the 3-line first, the centralizer is
+
+  Γ = {g in SL₂(Z) : c = 0 mod 3, sign(g mod 2) = +1}.
+
+Sign refers to the action on the three nonzero vectors. The index is
+two in Γ₀(3) and eight in SL₂(Z). The marked compactified period map
+P¹_t → X(Γ) has degree one. It does not descend through z = 9/t².
+Allowing the outer automorphism gives a degree-one map P¹_z → X₀(3).
+These statements concern coarse curves, with the central ±I ineffective.
+
+Inputs at dcb797330599c6f403e2466075aeb5e52e1555d5, read as mathematical
+results, with no new claim of formal coverage:
+
+- papers/cubic-stabilization-m1/companions/six-axis-cubic-pencil/sections/02-six-axis-polarization.tex,
+  lem:relative-six-axis and prop:principal-gluing-packet, including the
+  selection of an exotic graph on the nonstandard component.
+- papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex,
+  prop:singular, eq:Rz, prop:hauptmodul, prop:isogeny, prop:equivariant-siegel,
+  prop:z-determined, prop:cm-table and thm:klein.
+
+* Integral certificate
+
+Write Λ = Z⁶/Z1 with form κ = 6I−J, M = H₁ of the axis elliptic
+curve, N = Λ ⊗ M. Transport by the six-axis isogeny, so
+N ⊂ L ⊂ N^∨ = Λ^∨ ⊗ M. In five coordinates κ has determinant 6⁴
+and inverse (I+J)/6. Thus only 2 and 3 enter, each to exponent one
+in the discriminant group. The rational symplectic commutant acts
+as 1 ⊗ g with det g = 1 by absolute irreducibility.
+
+There is no hidden rational change of lattice enlarging the group.
+For any coordinate axis e, κ(e,e)=5 and κ(e,e')=−1 on another axis.
+Pairing the first factor with −e' sends L into M and takes e ⊗ m
+to m. Applying this to g(e ⊗ m) proves gM ⊂ M, hence equality.
+In particular the lattice M itself can be recovered by this contraction.
+
+Now g preserves N and its dual, so preserving L is equivalent to preserving
+L/N. At 3 this is H₃ ⊗ ℓ, for a line ℓ in M/3M. Choose ℓ = <(1,0)>
+by an integral symplectic basis change. This gives precisely 3 | c.
+At 2 the subgroup is {(x,ωx)} with x in the coefficient heart H₂ and
+ω²+ω+1=0 in its commutant F₄ (either root). For g with rows (a,b),(c,d)
+the necessary and sufficient equation is
+
+  c+dω = ω(a+bω),   equivalently   c=b, d=a+b  mod 2.
+
+The nonzero pairs (a,b) give I, [0 1 / 1 1], [1 1 / 1 0].
+These are the even permutations. The shear [1 1 / 0 1] is an explicit
+counterexample in Γ₀(3). Reduction is onto by elementary matrices and
+CRT. Of 6·24 classes mod 6, 6·6 preserve the 3-line and 3·6 preserve
+both packets. The index also rules out conjugacy with Γ₀(3) by area.
+
+The odd axis normalizer acts by Frobenius on F₄ and preserves the
+scalar 3-packet. Pair it with any odd reduction in Γ₀(3) to preserve L.
+Conversely any normalizer acts, modulo this chosen outer action and A5,
+through the centralizer. Thus the effective group allowing relabeling
+is the image of Γ₀(3). The extra coset has nothing to do with Fricke.
+
+* Which period map has degree one?
+
+Use the elliptic family R_z with its kernel line. In the convention
+j(R_z)=j(3τ), its source-first basis may differ by Fricke from the
+τ convention of prop:hauptmodul. Both describe the same moduli problem
+after dualizing the isogeny. In source-first coordinates the sign cover
+of X₀(3) orders the nonzero 2-torsion up to even permutation. Its function
+field is obtained by adjoining the Vandermonde of the roots of the
+Weierstrass cubic. The discriminant has square class z over C(z), also
+seen from
+
+  j(R_z)−1728 = (z²+18z−27)²/z.
+
+Consequently this connected cover is C(z,√z)=C(t). The period of R
+with line and orientation identifies the compactified t-line with X(Γ).
+Indeed on the open without elliptic points and cusps this is exactly
+the moduli cover for the sign kernel, and normalization gives the assertion.
+Its projective monodromy is all of the image of Γ: delete the elliptic
+points and any additional finitely many bad values, lift paths between
+a base lift and its translates in the connected punctured half-plane.
+Quadratic twisting does not affect projective monodromy.
+
+One must still compare the actual Jacobian period. The axis elliptic
+curve need not be identified with either named Weierstrass model.
+On a common nonempty open of the signed pencil the rational multiplicity
+variation Hom_A5(Λ_Q,H₁(J,Q)) is the axis variation by the six-axis
+isogeny. It is isomorphic over Q to H₁(R,Q) as a variation: compose
+one axis inclusion with the relative isogeny J → R⁵ and a nonzero
+coordinate projection (use a multiple of an inverse if necessary).
+The generic isogeny over the signed function field in prop:isogeny
+spreads over this open. The composition is a nonzero elliptic isogeny.
+Equivalently one can evaluate the multiplicity variation on a fixed
+axis before composing. Hence the lifted periods differ by a fixed
+positive rational fractional linear transformation P, taken from R
+to the axis, since the complex orientation is preserved.
+
+Projectively PΓP⁻¹ ⊂ Γ by integral A5-monodromy of J. Both sides
+have the same finite hyperbolic area, so equality holds. Thus P induces
+an isomorphism of the two modular curves, proving degree one for the
+actual period. Equality extends over all smooth members and to the
+compactified curves. No assumption on a preferred axis j was used.
+The odd relabeling takes t to −t, proving the quotient assertion.
+In particular a rational section lifting z to the marked period would
+split the nontrivial quadratic extension.
+
+Strict equivariant isomorphism is equivalent to t=t' (also by the
+projective centralizer and perfection of A5). Up to automorphism of A5
+it is equivalent to z=z'. For completely unmarked isomorphism z suffices
+but is not necessary. Clemens–Griffiths Torelli identifies this issue
+with forgetting the action on the polarized Jacobian. The two Klein
+values 5±8√−11 coincide there, and prop:z-determined gives necessity
+under the single conjugacy class hypothesis. Conjugation acts by
+t ↦ conjugate(t), z ↦ conjugate(z). It agrees with Fricke on |z|=27
+only, and Fricke fixes just ±27, of which −27 is singular. Fricke can
+also send a smooth point to the deleted chordal value. No exhaustive
+classification of unmarked exceptional automorphism groups is needed.
+
+* The arithmetic shadow
+
+For smooth signed members over a number field K the counts at almost
+all finite places of norm q are 1+q+q²+q³−5q a_v(R_z). This follows
+from weak Lefschetz, the Fano surface incidence identification of H³
+with H¹(J)(−1) for cubic threefolds, the trace formula and prop:isogeny.
+Thus equality on a density-one set is equivalent to K-isogeny of the
+elliptic curves by Chebotarev, semisimplicity and Faltings. This does
+not assert a uniform finite test. A fixed finite set of good reductions
+cannot suffice for unrestricted rational t, by varying t in the same
+residue classes.
+
+Over a sufficiently large common number field even the Fricke orbit
+need not be recovered. In the CM table, 27, −3 and −243 share CM field
+Q(√−3), so their elliptic curves become isogenous over a finite extension
+containing the signed parameters and the isogenies. The first is Fricke
+fixed and the other two are exchanged. The two conjugate pairs separately
+give the fields of discriminants −11 and −8. Distinct CM fields preclude
+geometric isogeny. Exclude the singular row −27 throughout.
+
+** Stronger conclusion for t rational
+
+For the pencil as given over Q, equality at almost all primes is equivalent
+to z=z'. In particular it determines the rational cubic up to isomorphism,
+since the odd axis permutation is rational. Here z must be a nonzero
+rational square. The proof below would not apply to arbitrary rational
+points of the unsigned modular line or arbitrary twists.
+
+Use the rational cyclic isogeny classification as recorded in Á. Lozano-
+Robledo, On the field of definition of p-torsion points on elliptic curves
+over the rationals, Theorem 9.5 and Table 4, pp. 17 and 20 of
+https://alozano-clas.media.uconn.edu/wp-content/uploads/sites/490/2021/04/lozano-robledo_torsion_bounds_v13.pdf
+The only allowed multiples of 3 are 3,6,9,12,15,21,27.
+The two j's here are rational, hence CM would put both in the class
+number one table, which has no rational square z. In particular all
+isogenous vertices are non-CM.
+
+1. Choose a rational isogeny of least degree between the two R curves.
+   Its kernel is cyclic since a noncyclic kernel contains full p-torsion
+   and allows division by [p]. Odd isogenies preserve the 2-torsion
+   module. At each endpoint the discriminant is square, so existence of
+   a rational 2-line implies full rational 2-torsion (an even permutation
+   fixing a letter is trivial). If the degree is even, factor out the
+   cyclic 2-power path first. Both ends of that path have full rational
+   2-torsion by the odd remainder. Extend at both ends by a different
+   2-edge, avoiding backtracking. This gives a cyclic path of degree
+   divisible by 8, since a noncyclic kernel would contain full 2-torsion
+   and force a dual step. Transport the original 3-line along the first
+   extension and combine coprime kernels to get degree 24, impossible.
+2. A prime factor p≥5 would give degree 3p by combining kernels, hence
+   15 or 21. Table 4 gives reduced denominator exponents at 2 of
+   1,3,5,15 and 3,1,21,7 respectively. Thus j−1728 has odd valuation,
+   contradicting its being a square.
+3. No vertex on an odd path here admits two rational 3-lines. Write
+   one as the kernel of R_w, up to twist, using the source-first
+   Hauptmodul. Then w is square by j−1728, with j≠0,1728. Put S=w+27.
+   Substituting x=3(w−5)(S+u) into the 3-division polynomial and
+   removing 3(3(w−5))⁴u leaves
+
+      u³ + 4S(u²+36u+432).
+
+   A second rational line gives a rational root (the two generators
+   have equal x, and twisting only scales x). Hence w u³=S(u+36)³,
+   and 729/w + 27 = (3u/(u+36))³. This would give a rational point
+   with nonzero Y on Y²=U³−27.
+
+   Here is a descent certificate. Translate U=X+3 to get
+   X(X²+9X+27), with 2-isogenous partner X(X²−18X−27).
+   In the standard 2-isogeny descent the images are square classes
+   of X, with the origin of the group mapping to 1 and (0,0) to
+   the linear coefficient. Only signed squarefree divisors of that
+   coefficient occur. The first image is {1,3} by positivity.
+   The second contains {1,−3}. Class −1 requires coprime M,e with
+   N²=−M⁴−18M²e²+27e⁴. Modulo 3 forces 3|M, then the right side
+   has valuation 3. This excludes −1 and hence 3. The image sizes
+   multiply to 4=4·2^rank. Reduction at 5 and 7 gives orders 6 and
+   12 (cube bijection at 5, cubes 0,±1 at 7). The 3-division
+   polynomial 3U(U³−108) gives no rational 3-torsion since U=0
+   would require Y²=−27. Only infinity and (3,0) remain.
+
+   Thus a cyclic 9-path is impossible at its middle vertex. The only
+   possible degrees are 1 and 3. Uniqueness of the line identifies
+   the first with w'=w and the second with reversal of the edge.
+4. Reversal would require R_(729/z) to be Q-isomorphic to E_z.
+   In the displayed short models their A,B coefficients differ by
+   D²,D³ respectively, where
+
+      D = (3/z)² (5z−729)/(z−5).
+
+   But (5z−729)/(z−5) = 5−704/(z−5). For a 2-adic square z,
+   v₂(z−5) ≤ 2 (odd squares are 1 mod 8). Thus the ratio is 5 mod 8,
+   a nonsquare. Since j≠0,1728 this excludes the isomorphism.
+
+* Exact replay
+
+From notes/C1431 run =sha256sum -c SHA256SUMS= and
+=python3 check.py --check= (Python 3.13.18, standard library).
+Regenerate with =python3 check.py > certificate.json=. Sizes are 2234
+and 294 bytes for script and certificate respectively. Deterministic,
+no seeds or external inputs. The native Ergodis finite-domain CLI and
+Evolve shortcut discovery do not supply a rational polynomial identity
+checker. This small independent audit uses exact fractions and the full
+mod-6 residue box. The hand proof above independently derives the
+counts by CRT and the identities by substitution. The checker evaluates
+both twists and the division and j identities at 13 consecutive z and
+5 consecutive u values. After cancelling (z−5) and clearing z⁶ in
+the twist test, degrees are at most 12 in z and 4 in u, so interpolation
+is exact. It does not certify the geometric inputs, classification tables
+or descent theorem.
+
+* Mystery ledger | ej + tt
+
+- Settled. Why is the sign parameter invisible in j? The same character
+  permutes the two golden graphs and changes the Vandermonde sign.
+  As a further check, the cusp widths 1,3 downstairs become 2,6
+  since each odd power of a primitive translation has odd reduction.
+  The order-three stabilizer reduces evenly, so the elliptic point
+  splits in two, precisely the five-cusp pair. Riemann–Hurwitz with
+  just the two cusp branch points gives genus zero.
+- Settled. Why can isogeny data recover a member over Q? The square
+  discriminant limits the rational isogeny graph and the forced
+  2-adic twist distinguishes its two orientations. Over extensions
+  the CM examples show exactly why a field-independent claim fails.
+- No remaining mystery for the stated degree and count tests. The
+  comparison by area does not identify a preferred source or target
+  model for the axis itself. That finer identification would require
+  tracking the integral image of an axis in the named elliptic factors.
+  The completely unmarked question already has a counterexample.
+  No incidental lead outside these task questions was used.
