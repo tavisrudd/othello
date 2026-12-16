@@ -1,0 +1,167 @@
+#+title: C1737 | A reflected test with 27 local coordinates
+#+date: 2026-12-16
+
+* The other twist
+:PROPERTIES:
+:ID: org:01a27f8b-d235-7354-84e4-51d6ca592ab8
+:ADDED: [2026-12-16 Wed 08:49]
+:END:
+
+Use [[file:../C1733/lines.org][the Borel notation]] over the degree-30
+field K. In addition to \(U=K_\theta\) take
+\[
+ \theta'=D/\theta=a^5 D^{-2}=(aD^{-6})^5,\qquad
+ U'=K_{\theta'}.
+\]
+This is the field fixing a nonzero vector in \(E[29](-6)\).
+Each character is surjective on scalars. The two
+characters together give all diagonal characters since
+the exponent matrix in a,b has determinant minus five,
+a unit modulo 28. In particular \(UU'=K(\mu_{29},R)\)
+where R generates the chosen elliptic line. Both
+extensions are cyclic of degree 28 over K, and neither
+contains \(\mu_{29}\). The latter follows from the
+surjective determinant on either kernel.
+
+Write \(V'\) for the \(\theta'\) part of the group of
+29-virtual units of \(U'\) (valuations everywhere
+divisible by 29, modulo 29th powers). There is a
+canonical correspondence up to a scalar choice
+\[
+  H^1(K,\theta)_{\mathrm{ur\ outside}\ 29}\simeq V'.
+\]
+Indeed on restriction to \(U'\) the coefficients become
+\(\mu_{29}\) times the trivialized inverse of \(\theta'\).
+Taking invariants gives exactly the positive \(\theta'\)
+eigenspace in Kummer theory since the index is prime to
+29. At every finite prime off 29, vanishing on inertia
+can be checked after either prime-to-29 extension by
+restriction and corestriction on inertia. For Kummer
+this says that the valuation is divisible by 29. At
+the unique prime above 29 the valuation map is invariant,
+so the same condition holds automatically on this
+component. The analogous invariants at infinity cost
+nothing.
+
+Write \(b'=\dim e_{\theta'}(\mathrm{Cl}(U')/29)\).
+Then
+\[
+                     \dim V'=15+b'.
+\]
+Indeed K has two real places and 14 complex ones by
+the two fixed projective lines of complex conjugation.
+At the two real places the characters on complex
+conjugation are respectively 1 and minus one in some
+order. Thus the permutation representation on the
+infinite places of U' contributes 14 regular orbits
+from the complex places and one further regular orbit
+to this character. The remaining orbit has stabilizer
+of order two. Dirichlet's unit theorem gives multiplicity
+15 since the augmentation is trivial on this nontrivial
+character. Take a Teichmüller lift and reduce the
+idempotent on the integral unit lattice. There is no
+29-torsion. Now use the exact sequence of [[file:dual.org][virtual units]].
+
+* Local proof of the jump
+:PROPERTIES:
+:ID: org:01a27f8b-d235-7354-84e4-51d532e1c047
+:ADDED: [2026-12-16 Wed 08:49]
+:END:
+
+Use W from [[file:../C1733/ray.org][the local analysis]]. The twist exponent
+\(1-6\cdot30=-179\) is coprime to 840. Thus \(U'\)
+again has one prime P' at 29, of absolute ramification
+index 840 and residue degree one. W is unramified
+quadratic over its completion and also over the completion
+of U. Write \(F_i\) for the image of \(1+P'^i\) in
+the local multiplicative group modulo 29th powers.
+On the character component \(e_{\theta'}\) the nonzero
+unit grades are exactly
+\[
+   1\le i<870,\qquad i\equiv1\bmod 28,\qquad 29\nmid i .
+\]
+Indeed the scalar subgroup acts on the leading term of
+a local uniformizer by the scalar itself, as seen after
+unramified extension to W using the elliptic formal
+parameter. This is also its \(\theta'\)-value. Grades
+are one-dimensional over the prime field. A pth power
+of a principal unit of depth d starts at \(29d\) for
+\(d<30\), and at \(840+d\) for \(d>30\), by binomial
+expansion. At equality it starts at least at 870,
+a grade of the wrong character. Beyond depth 870 all
+units are powers by logarithm and exponential. Thus
+of 32 positions exactly 29 and 841 are lost. This gives
+30 local coordinates.
+
+For a nonzero local component of maximal depth i in
+this list, extension to W preserves that depth by the
+same leading-term test. Choose representative x and
+let \(y^{29}=x\). In W valuation scaled to give 29
+valuation 840, the element \(y-1\) has valuation
+\(i/29\) by the binomial equation since \(i<870\).
+The extension is totally ramified cyclic of degree 29.
+In its own normalized valuation, \(y-1\) has value i.
+Take \(1\le a_0<29\) and integer c with \(a_0 i+29c=1\).
+For any nonidentity automorphism the ratio of its
+action on the uniformizer \((y-1)^{a_0}\pi_W^c\) to
+that uniformizer differs from 1 in valuation
+\[
+                    29\cdot30-i=870-i .
+\]
+Indeed the difference on y is a primitive-root
+difference times y and \(a_0\) is prime to 29. This
+is the unique lower and upper break. Thus the
+conductor exponent is \(871-i\), unchanged by the
+unramified quadratic comparison with the character
+over U. This last comparison uses that restriction
+to W is the norm on local reciprocity groups, onto
+each unit depth.
+
+* Two matrix ranks and the exact global cost
+:PROPERTIES:
+:ID: org:01a27f8b-d235-7354-84e4-51d4b5be7d9c
+:ADDED: [2026-12-16 Wed 08:49]
+:END:
+
+Let \(r_j\) be the rank of localization of \(V'\)
+modulo \(F_j\), on this character component. All
+homomorphisms are linear over the prime field. Before
+any prime sieve, the dimension of the ordinary candidate
+group of U and that of the conductor-86 candidate
+group are respectively
+\[
+                 b=15+b'-r_{871},\qquad
+                 c=15+b'-r_{785}.
+\]
+Indeed unramified local characters over U in that
+component are zero since the valuation is invariant.
+The conductor test retains just the grades 785,813,869.
+Hence \(r_{785}\) uses 27 coordinates and \(r_{871}\)
+uses 30. Equivalently the dimension of true global
+principal relations in the original three local
+coordinates, including 29th-power ideal relations,
+is \(3-r_{871}+r_{785}\) by the ray sequence.
+
+For a finite sieve add rows of local restriction on
+the reflected side, imposing zero at all primes above
+the chosen rational primes. For the acyclic types and
+detectors in [[file:../C1733/ray.org][the exact test]] this corresponds to
+the original vanishing conditions, since the local
+class over K is unramified there and zero can be
+checked after either prime-to-29 extension. Kummer
+at such a place is a residue power test after removing
+a valuation divisible by 29.
+
+In particular, without the two detectors, a certified
+upper bound B on the remaining ordinary contribution
+on the reflected side and \(13+B\) independent
+localized columns suffice, where one may take
+\(B\ge b'\) before any sieve. If bounding only the
+contribution *after* imposing the equations, the rank
+subtraction must be done on the corresponding preimage
+of that bounded ordinary subspace. Using global units
+alone as columns always satisfies that restriction.
+With both detectors killed replace 13 by 15.
+This criterion still requires an upper bound on unseen
+ideal classes. No such small bound is supplied by the
+dimension identity.
