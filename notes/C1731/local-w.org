@@ -1,0 +1,264 @@
+#+title: C1731 | The surface vector survives local coinvariants at 971
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27d6f-a1b8-77ff-8b79-8401f02d56b3
+:ADDED: [2026-12-15 Tue 22:59]
+:END:
+
+Let \(p=971\), L the unramified quadratic extension of
+\(\mathbf Q_p\), and \(G=U(W\oplus U)\) with two
+unimodular three-spaces as in [[file:surface-boundary.org][the vertex calculation]].
+Write \(H=U(W)\) acting trivially on U, K the full
+hyperspecial lattice stabilizer and \(K_H=K\cap H\).
+Work over a splitting DVR O finite over \(\mathbf Z_{29}\)
+with residue field k. An unramified coefficient enlargement
+for residue-field eigenvalues is harmless.
+
+Let π be an irreducible spherical constituent of a normalized
+unramified principal series whose Satake multiset reduces to
+\[
+                  p^{\pm1},p^{\pm3},p^{\pm5}.
+\]
+Take any G-stable O-module M spanning π such that
+\(M^K=O v\) for a nonzero vector v. Then in the smooth
+H-coinvariants of \(\bar M=M\otimes_O k\), the reduction
+of the following vector is nonzero:
+\[
+                    b=I^\circ v-p\sum_{D\in\mathcal D}
+                                      (Pv)_D .                \tag{1}
+\]
+Here P sends the circle vector to the sum over circles
+incident to the neighboring bullet, and \((Pv)_D\)
+is this vector at the bullet of the maximum D. Thus each
+summand is a sum of G-translates of v. The set
+\(\mathcal D\) consists of the maximal isotropic planes of
+dimension three meeting both residue summands in lines.
+The full sum over all maxima is \(I^\circ v\).
+In fact there is an H-invariant k-linear functional on
+\(\bar M\) taking value one on **every** G-translate of
+v. This tests the vector even in an enlarged stable lattice.
+It is not a statement about a specific automorphic period.
+
+* From a spherical line to ordinary flag functions
+:PROPERTIES:
+:ID: org:01a27d6f-a1b8-77ff-8b79-84002a908d96
+:ADDED: [2026-12-15 Tue 22:59]
+:END:
+
+The order of p modulo 29 is 28. Hence K has pro-order
+prime to 29 by the factors \(p^i-(-1)^i\) for \(1\le i\le6\).
+Write e for K-averaging and \(e(m)=\ell(m)v\). Then
+\[
+                         \ell(gv)\equiv1\pmod{\mathfrak m_O}
+                              \quad(g\in G).
+\]
+Indeed the residual Satake multiset is exactly that of
+the trivial representation. The half-modulus on the
+diagonal torus in a Witt frame uses the powers 5,3,1 of
+p up to common inversion. The integral Satake formula
+therefore gives the index \([K:K\cap gKg^{-1}]\) modulo
+the maximal ideal for the characteristic function of KgK,
+with volume K equal to one. Divide by that unit index.
+
+Let B be a Borel with unipotent radical N and diagonal
+torus T. Choose a torus element a contracting N. Take a
+cluster point \(\ell_0\) of \(m\mapsto\ell(a^n m)\)
+in the compact product \(O^M\) as n tends to infinity.
+This linear form is invariant by N and the compact torus
+\(T\cap K\). Its evaluations on the orbit of v remain
+one modulo the maximal ideal. It extends over the fraction
+field and factors through the unnormalized N-coinvariants.
+
+Here we use the standard Bruhat filtration for a principal
+series. Its ordinary Jacquet characters are the Weyl
+translates of the normalized inducing character multiplied
+by the half-modulus. Indeed each cell gives its character
+by integrating on the unipotent quotient of that cell,
+the Jacobian giving the modulus correction. Taking
+N-coinvariants is exact in characteristic zero by exhaustion
+by compact opens. Hence on π the characters form a subset
+of this list. The six residual roots are distinct, so the
+signed permutations on the three torus coordinates give
+distinct characters even after reduction. In particular
+the Jacquet action is semisimple. The ordinary characters
+are integral units on T, trivial on its compact subgroup,
+and on any torus generator their residues have order
+dividing 28. This argument needs no assertion about
+semisimplicity of the reduction of π.
+
+Let \(t_1,t_2,t_3\) be generators modulo the compact
+torus. Apply to \(\ell_0\) by precomposition the operator
+\[
+             \prod_{i=1}^3\left(\frac1{28}
+                     \sum_{j=0}^{27}t_i^j\right).
+\]
+The result \(\ell_1\) is still integral and is one modulo
+the maximal ideal on all translates of v. For each i the
+operator obtained by multiplying this operator by
+\(t_i-1\) acts by scalars in the maximal ideal on every
+Jacquet character. This implies integral divisibility
+on the evaluations as well. To see this, for each character
+project onto it by multiplying linear factors in the
+\(t_i\), one per other character using a separating
+coordinate and dividing by the corresponding unit
+difference. These polynomials preserve integral-valued
+forms. Thus \(\bar\ell_1\) is B-invariant and
+\[
+           m\longmapsto\big[gB\mapsto\bar\ell_1(g^{-1}m)\big]
+                 \quad:\quad \bar M\to C^\infty(G/B,k)
+\]
+is G-equivariant and sends v to the constant one.
+It remains to distinguish constants by H. Simply passing
+from the trivial submodule to coinvariants without that
+check would not suffice.
+
+* A regularized H-orbit integral
+:PROPERTIES:
+:ID: org:01a27d6f-a1b8-77ff-8b79-83fff92d18fc
+:ADDED: [2026-12-15 Tue 22:59]
+:END:
+
+Choose an integral anti-isometry \(j:U\to W\) and
+an orthonormal basis \(u_1,u_2,u_3\) of U. Let x be the
+complete flag in the graph of j obtained from the first
+one, two and three basis vectors. For a locally constant
+function f on the flag variety consider
+\[
+               B_N(f)=\int_{\|h\|\le p^N} f(hx)\,dh ,
+\]
+using matrix sup norm in an integral Witt basis of W,
+with \(|p|=1/p\), and Haar volume of \(K_H\) one.
+Compact open integrations make sense in k by the same
+unit-order argument. We show that eventually
+\[
+                B_N(f)=c(f)+a(f)p^{4N}+b(f)p^{2N}.
+\]
+The three exponential sequences are independent over k
+by Vandermonde on any three consecutive integers.
+The coefficient c is H-invariant and nonzero on constants.
+This is coefficient extraction on finite sums, requiring
+no convergence of an infinite k-valued series.
+
+Write \(a_n=\operatorname{diag}(p^{-n},1,p^n)\)
+in the Witt basis. The Cartan shells are
+\(K_Ha_n K_H\) for \(n\ge0\). For \(n>0\) the volume is
+\[
+                    (p^3+1)p^{4n-3}.
+\]
+Indeed \(K_H\cap a_n K_H a_n^{-1}\) stabilizes the
+expanding line on reduction. Its index within that
+parabolic preimage is obtained on the lower unipotent
+cell. The middle coordinate z of the normalized first
+column must belong to \(p^n O_L\) and the bottom one
+to \(p^{2n} O_L\). The latter has trace determined by
+the norm of z, so its trace-zero coordinate supplies
+\(p^{2n-1}\) choices and z supplies \(p^{2(n-1)}\).
+These conditions suffice by orthogonality of the second
+column to the first. The initial line count is \(p^3+1\),
+by the same affine parametrization and the opposite point.
+
+For \(k_1,k_2\in K_H\) average
+\(f(k_1a_n k_2 x)\) over the second variable. Uniformly
+for the first variable the answer is eventually of the form
+\[
+                         A(k_1)+p^{-2n}B(k_1).              \tag{2}
+\]
+Here are the details of the only degeneracy in this claim.
+The function f factors through reduction of primitive
+Plücker lines modulo \(p^m\) for some fixed positive m
+by compactness. Write \(x_i,y_i,z_i\) for the Witt
+coordinates of \(k_2ju_i\), and denote the Witt basis by
+\(e_+,e_0,e_-\). The graph columns before applying
+\(k_1\) are
+\[
+           u_i+p^{-n}x_i e_+ + y_i e_0+p^n z_i e_- .
+\]
+At least one of \(x_1,x_2\) is a unit. Otherwise the
+nondegenerate plane of the first two columns on the W
+side would reduce into the degenerate plane
+\(e_+^\perp\). The two-fold and three-fold wedges
+multiplied by \(p^n\) are primitive, as witnessed by
+the coordinates containing \(e_+\) and only U vectors
+beside it. Their reductions modulo \(p^m\) are therefore
+independent of n for \(n\ge m\), determined by \(k_2\)
+modulo \(p^m\). The first line reduces to the expanding
+line when \(v_p(x_1)\le n-m\). Substituting this line
+gives the constant part A. If necessary extend f
+arbitrarily to the finite set of tuples of reduced
+Plücker lines, so the substitution is always defined.
+
+Partition \(k_2\) by its residue modulo \(p^m\).
+For \(n\ge2m\) a correction occurs only on cells
+with \(x_1=0\bmod p^m\), and within these only for
+\(x_1\in p^{n-m+1}O_L\). On each such cell the
+distribution of \(x_1\) is uniform on \(p^mO_L\).
+Indeed the first W vector has unit norm and its middle
+coordinate is a unit on the cell. In the unit-norm
+equation the trace derivative in that middle coordinate
+is surjective, so either residue digit of the expanding
+coordinate can be prescribed freely at every stage.
+More explicitly the congruence kernel at step r acts
+on the next digit by the skew-hermitian Lie algebra.
+Applied to a unit-norm vector this fills its norm
+tangent space, by completing it to an orthogonal basis
+and prescribing the first column of a skew-hermitian
+matrix. Such infinitesimal actions lift by the Cayley
+transform since p is odd. Thus every digit occurs with
+equal multiplicity, even conditional on the previous
+matrix digits. Substitute \(x_1=p^{n-m+1}t\).
+The conditional volume of the correction region is
+\(p^{-2(n-2m+1)}\). The first line now has representative
+\[
+             u_1+p^{1-m}t e_++y_1 e_0+p^n z_1 e_-.
+\]
+After making it primitive its reduction depends only
+on t and the fixed residue cell. All terms involving
+\(p^n\) disappear. The integral of the correction on
+each cell is therefore a fixed multiple of \(p^{-2n}\),
+as claimed. These arguments also apply after multiplying
+by any fixed locally constant weight in \(k_1\).
+
+Multiplying (2) by the shell volumes and summing gives
+the asserted expression for \(B_N\), since neither
+\(p^2\) nor \(p^4\) is one in k. For invariance under
+a fixed \(g\in H\), compare the integrals on the original
+ball and its left translate. On large shells
+\[
+                \|g k_1 a_n k_2\|=p^n\|g k_1 e_+\|,
+\]
+uniformly, by the bounded inverse of g and the isometry
+of \(k_2\) for the sup norm. The cutoff differs only
+on boundedly many shells \(n=N+j\), each weighted
+by a locally constant function of \(k_1\) independent
+of N. By (2) the difference has zero constant term.
+Finally
+\[
+         c(1)=1+\frac{(p^3+1)p}{1-p^4}
+              =\frac{1+p}{1-p^4}\ne0 .
+\]
+Dividing c by this number and composing with the flag
+map proves the asserted functional.
+
+* Scalar and limits
+:PROPERTIES:
+:ID: org:01a27d6f-a1b8-77ff-8b79-83fe8f33b79c
+:ADDED: [2026-12-15 Tue 22:59]
+:END:
+
+Set \(A_3=(p+1)(p^3+1)(p^5+1)\), the number of neighbors
+in either direction. There are \((p^3+1)^2(p+1)\)
+nontransverse maxima by choosing two lines and the
+anti-isometry on the two remaining one-spaces.
+The functional on (1) is therefore
+\[
+ A_3^2-p A_3(p^3+1)^2(p+1)
+       =A_3(p+1)(p^3+1)(p-1)(p^4-1),
+\]
+a unit. This is a residual local result. The functional
+constructed here need not be the reduction of a particular
+characteristic-zero period. In particular it supplies
+neither nonvanishing of the definite mixed sum nor its
+valuation. It rules out an automatic vanishing of that
+vector in the local residual H-coinvariants at w.
