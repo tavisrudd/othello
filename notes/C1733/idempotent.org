@@ -24,6 +24,14 @@ Use the geometric Frobenius convention there. For
 \(\sigma\in\Gamma\) choose a first minuscule operator
 \(T_\sigma\) by its labelled prime prescription.
 
+When using [[file:torus.org][the two-torus reduction]], denote its averaging
+idempotent by \(\varepsilon_{11}\). First restrict V to
+\(\varepsilon_{11}V\), and form S, A and the group bound
+for that space. The entire target block survives. Replace
+N by any proved dimension bound there and b by any positive
+integer with \(29^b>N\). The primitive group algebra
+idempotent below is separate from this level average.
+
 There is an explicitly specifiable idempotent
 \(e=\sum_\sigma a_\sigma\sigma\) in \(O_b[\Gamma]\)
 such that
@@ -357,4 +365,6 @@ coefficients of X are obtained by traces through degree
 six with unit denominators. Thus \(Q^{-3}e_3(Y)/20\)
 is already one modulo \(29^2S\). The preceding product
 argument applies with seventeen instead of thirty-four
-factors and the same unpowered local supports.
+factors and the same unpowered local supports. More
+generally the count is \(\lceil b/2\rceil\) after any
+improvement of the precision bound.
