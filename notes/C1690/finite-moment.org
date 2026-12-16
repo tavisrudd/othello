@@ -1,0 +1,173 @@
+#+title: C1690 · A finite Selmer bound from a mixed determinant moment
+#+date: 2026-12-15
+
+* Statement and exact scope
+:PROPERTIES:
+:ID: org:01a27c64-57a3-7351-bab1-58a8bf0a9833
+:ADDED: [2026-12-15 Tue 18:08]
+:END:
+
+This is a conditional private strengthening for =sym5-fano-selmer=.
+Use \(p=29\), \(T=\mathrm{Sym}^5T_pE(-2)\) for 176c2, \(V=T[1/p]\),
+\(A=V/T\), \(T_n=T/p^n\) and \(S=H^1_f(\mathbf Q,A)\) with image
+conditions. Write \(X=S/S_{\rm div}\). The [[file:2026-12-15-detector.org][two independent classes]]
+give corank at least two. We have no upper bound of two yet.
+
+Fix the two ray labels, the levels and the coefficient ring as in
+[[file:two-place.org][the two-place criterion]], with the [[file:untwist.org][corrected fields and types]] if used.
+Require its hypotheses giving the descended graph for every needed
+moving w with the stated local conditions and a common upper bound
+\(d\) on the valuation of the singular coordinate at w. In the
+moment formulation \(d=h_0+v_\varpi(B_{12})\). Let \(e=v_\varpi(p)\).
+For the fixed exceptional rational primes away from p choose b so
+that \(p^b\) kills all their \(H^0(\mathbf Q_v,A)\). Then
+\[
+  d_* = d+eb < en,\qquad D=\lfloor d_*/e\rfloor
+  \quad\Longrightarrow\quad
+  \operatorname{corank} S=2,\qquad p^D X=0 .
+\]
+The same conclusion holds for the single rank-two local test of
+[[file:two-place.org][the last variant]] whenever its stronger comparison assumptions hold.
+No unit assumption on the two evaluations of the Fano classes at the
+marked primes is needed. If \(D=0\), evaluation is an isomorphism
+at depth n and X vanishes. A bound on the exponent permits arbitrarily
+many short cyclic factors when \(D>0\).
+
+* A cheaper hypothesis on the marked primes
+:PROPERTIES:
+:ID: org:01a27c64-57a2-7736-a859-aa65589b6aed
+:ADDED: [2026-12-15 Tue 18:08]
+:END:
+
+Keep splitting in the specified solvable field, \(s=v_p(Q-1)\ge n\),
+and nonidentity unipotent elliptic Frobenius modulo p. Put
+\(r=v_p(\#E(\mathbf F_Q))\). For the two cyclic tests it suffices that
+\[
+                          r\ge\lceil n/3\rceil .
+\]
+Here and below we retain the actual geometric and Hecke comparison
+hypotheses at these primes. This relaxation concerns the norm root
+and the number of local generators.
+
+Indeed with \(u=\min(s,r)\), each of the three factors of
+\(\det(1-\mathrm{Frob}_Q\mid T)\) in [[file:unipotent.org][the full local length calculation]]
+is congruent to \(j^2\#E(\mathbf F_Q)\) modulo \(p^{2u}\), for
+\(j=1,3,5\). All three are divisible by \(p^u\), and have valuation
+exactly r when \(r\le s\). Thus for fixed \(s\ge n\) the displayed
+threshold is necessary and sufficient for the even polynomial to
+vanish at one modulo \(p^n\). A change to reciprocal roots or a
+power-of-Q normalization leaves that test unchanged. The odd
+singleton gives the same root. The integral norm argument uses just
+the polynomial evaluations. It requires no common choice of lifted
+eigenvectors. The residual Jordan block on the fifth power has
+length six. Thus the unramified quotient at depth n is cyclic, now
+necessarily free of length n, and the residual cyclicity used in
+the comparison is unchanged.
+
+For \(r=\lceil n/3\rceil\) use the determinant-one matrix
+\(\left(\begin{smallmatrix}1&1\\p^r u'&1+p^r u'\end{smallmatrix}\right)\)
+with \(u'\) a unit, prescribed through \(p^{n+1}\), in the joint
+affine image of [[file:unipotent.org][the simultaneous-prime proof]]. This also permits
+prescribing the two residual evaluation rows. For fixed determinant
+one modulo \(p^n\) and fixed upper transvection modulo p the lift
+count improves by \(p^{n-\lceil n/3\rceil}\) for the weak inequality
+relative to \(r\ge n\). Indeed the upper-left and upper-right entries
+are units, the determinant fixes the lower-right entry and the trace
+varies bijectively with the lower-left entry in its residue class.
+This count is conditional on those linear constraints. It says
+nothing about distribution of moments. The elliptic graph calculation
+at such a prime may stop at depth r even when the norm works at 3r.
+
+* Why a finite class costs no more than an integral one
+:PROPERTIES:
+:ID: org:01a27c64-57a2-7736-a859-aa6441451ccd
+:ADDED: [2026-12-15 Tue 18:08]
+:END:
+
+Global invariants of A vanish by residual irreducibility, so
+\(S[p^n]\) sits canonically in \(H^1(\mathbf Q,T_n)\) via
+\(A[p^n]\simeq T_n\). At p, the local preimage of the finite
+condition is the reduction of integral finite cohomology. Indeed
+lift the discrete image to a finite rational class, multiply by
+\(p^n\), and lift integrally. Its reduction has the required image.
+The discrepancy comes from \(H^0(A)/p^n\) locally and lifts to
+integral torsion by the connecting map. This is the local argument
+of [[file:upper.org][the coefficient calculation]]. Restrict integral lifts upstairs.
+The torsion crystalline pairing at p therefore vanishes under
+the same pushout and local hypotheses as in the criterion.
+
+At \(v\nmid p\) finite, rational cohomology in degree one vanishes
+by the weight and Tate-curve checks, self-duality and local Euler
+characteristic of [[file:../C1677/exponent.org][the exponent argument]]. Hence a finite localization
+at depth n comes from \(H^0(\mathbf Q_v,A)/p^n\), finite since there
+are no rational invariants. At good places it is unramified by the
+connecting map. At the fixed exceptions the common b above suffices
+already over the rationals. In particular one need not pay for all
+of \(H^1(\mathbf Q_v,T_n)\). Residually acyclic places cost zero.
+Real places cost zero since p is odd.
+
+Let y in the kernel of the two unramified evaluations of \(S[p^n]\)
+have exact order \(p^j\), \(1\le j\le n\). It comes uniquely from
+a primitive \(T_j\) class z by the same invariants argument. In the
+coefficient injection to \(T_n\) the multiplier is \(p^{n-j}\).
+Choose w as in [[file:../C1677/exponent.org][the positive-sign affine argument]] for z, prescribing
+the elliptic matrix through \(p^{n+1}\) at depth n. The affine
+translation need only be frozen through \(p^j\). Its residual
+image on the deeper elliptic kernel is still full by the central
+involution and irreducibility, hence full through j by Nakayama.
+Restriction to the field in the criterion preserves primitivity
+by its prime-to-p degree. The surviving unramified coordinate of
+z at w is a generator, so that of y has valuation \(e(n-j)\).
+
+Pair the descended graph with \(p^b y\), using the actual depth n
+class. No local assertions on a division of the graph are needed.
+At every place over a marked prime the evaluation vanishes since y
+is rational and unramified there with zero value. Elsewhere away
+from w the preceding conditions and unramified orthogonality apply.
+At w the invariant has valuation at most
+\[
+                         e(n-j)+d_* .
+\]
+This means it is nonzero whenever this expression is below en, by
+the perfect pairing on the two selected lines. Reciprocity therefore
+forces \(j\le D\).
+
+* From the kernel to the exponent
+:PROPERTIES:
+:ID: org:01a27c64-57a2-7736-a859-aa630479721a
+:ADDED: [2026-12-15 Tue 18:08]
+:END:
+
+The image of evaluation surjects onto \(p^D S[p^n]\), by sending
+the value of y to \(p^D y\). The image lies in two cyclic factors
+and so has at most two generators. Write
+\(S\simeq(\mathbf Q_p/\mathbf Z_p)^a\oplus X\) noncanonically by
+cofinite generation (finite residual cohomology with fixed
+ramification and dual Nakayama). The first summand contributes a
+generators since \(D<n\). The independent classes give \(a\ge2\).
+Thus \(a=2\) and \(p^D X[p^n]=0\), equivalent to \(p^D X=0\).
+For \(D=0\) both sides of evaluation have order \(p^{2n}\).
+
+More precisely the two elementary divisor valuations of evaluation
+on the saturated Fano summand are at most D. Reduce its matrix to
+Smith form modulo \(p^n\) and apply the kernel bound to each axis.
+For unit determinant the restriction to that summand is an
+isomorphism, so the kernel is isomorphic to \(X[p^n]\). This gives
+a falsification test for any proposed small denominator or large
+mixed moment.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c64-57a2-7736-a859-aa62a57bbc4c
+:ADDED: [2026-12-15 Tue 18:08]
+:END:
+
+The factor three is exact for the distinguished root. Three
+reciprocal pairs contribute the same length at a transvection.
+The finite-class argument settles the loss in the exponent, with
+one rounding and no second factor of two. Sol checked the local lift,
+depth mismatch and finite group argument independently. The missing
+input remains a shallow mixed moment in suitable local types with
+the labelled geometric and norm compatibilities. Neither the
+ordinary period nor the two independent evaluations provide it.
+No implication here establishes a leading coefficient formula.
