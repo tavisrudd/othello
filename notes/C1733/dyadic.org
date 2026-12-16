@@ -1,0 +1,133 @@
+#+title: C1733 | The adapted dyadic triple becomes a compact average of a single vector
+#+date: 2026-12-16
+
+* The test in graph coordinates
+:PROPERTIES:
+:ID: org:01a27f3e-10a4-76d3-bedf-f05404fab931
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+Use the flag of [[file:../C1731/recipe.org][the repaired test]] with the lattice
+basis first ordered \(e_1,e_2,e_3,g_1,g_2,g_3\).
+Write \(O=\mathbf Z_2[\zeta_3]\), \(q=4\), \(K=\mathrm{GL}_6(O)\),
+and J for the flag parahoric in this frame. Let \(\theta\)
+be the character of the actual input function g under right
+translation by J. It is one of the two conventions of
+[[file:../C1722/dyadic.org][the dyadic calculation]]. Put \(J'= \ker\theta\).
+In either convention
+\[
+   \theta(1+2D)=(-1)^{\mathrm{Tr}_{\mathbf F_4/\mathbf F_2}
+                             \mathrm{tr}\bar D}.
+\]
+Use the split triple notation of [[file:split.org][the split calculation]],
+\(Z=2Y\) and
+\[
+      X_0=\binom{-1_3}{2\,1_3},\qquad Z_0=(0,1_3),\qquad
+      V_0=\binom{0}{1_3}.
+\]
+The determinant anti-ray character at 2 is unramified.
+
+Use the Schwartz function on integral X,Z with value
+\(\theta(k)\) if
+\[
+         (X,Z)\equiv(kX_0,Z_0k^{-1})\pmod4,\qquad k\in J ,
+\]
+and zero otherwise. Indeed the stabilizer modulo four in K
+consists of blocks \((1+2b,b;0,1)\). These lift to identical
+block formulas over O for arbitrary b lifting the residue.
+Membership in J forces \(\bar b\) supported at (1,3) by
+the flag calculation. Hence \(\theta\) is trivial there.
+
+On Gram identity this gives exactly the weighted J orbit.
+For a lift in that orbit modulo four, take W congruent to
+\(k V_0\) modulo four with \(ZW=1\), correcting by
+\((ZkV_0)^{-1}\). Then \([-X+2W,W]\) is congruent to k,
+transports \(X_0\) to X and satisfies the required identity
+on Z. When summing against g this test gives \([J:J']\)
+times the original orbit of \(J'\). Indeed its translates
+are disjoint because of the stabilizer, and the two right
+translation characters cancel after changing variables.
+This index is a 29-unit. Use its inverse for exact counting.
+
+* Explicit transform
+:PROPERTIES:
+:ID: org:01a27f3e-10a4-76d3-bedf-f0531da70c89
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+Take an additive character \(\psi\) of conductor O obtained
+by trace from the rational character (or its negative).
+Use unit volume of the integral Y lattice. For \(V'=2V\) put
+\(m=[-X+2V',V']\). Write
+\(H_0=\{(1+2b,b;0,1):b\in M_3(O)\}\) in block notation.
+Set \(F(jh)=\theta(j)\) for \(j\in J,h\in H_0\), zero off
+\(JH_0\). The intersection calculation makes it well defined.
+Then
+\[
+ \int\phi(X,Y)\psi(\mathrm{tr}(YV))\,dY
+   = q^{-9}\psi(3/4)\,F(m).                 \tag{1}
+\]
+In particular every nonzero matrix argument \([X,V]\) has
+determinant valuation exactly −3.
+
+Here is the calculation. Periodicity in \(2M_{3,6}(O)\)
+forces \(V'\) integral. Each Z class modulo four has Y mass
+\(q^{-18}\). For fixed X group the contributing Z's by
+their reduction \(\bar Z\). This is a surjection with
+kernel the image of \(\bar X\). In one such group the
+possible Z classes are \(Z+2C Z\) for arbitrary three by
+three residue matrices C, since the differences kill
+\(\bar X\). All occur. Use a left action \(1+2D\) with
+\(D\bar X=0,\ \bar Z D=-C\bar Z\), which belongs to J.
+Its character is the residue trace character of C as
+its trace is minus the trace on the displayed quotient
+matrix C. The additive factor changes by the residue
+trace character of \(C\bar Z\bar V'\). Orthogonality forces
+\(\bar Z\bar V'=1\), leaving at most one group since the
+columns of \([\bar X,\bar V']\) must now be a basis.
+
+In that group m is invertible. The matrix \(Z^*=Z_0m^{-1}\)
+has the required reduction, \(Z^*X=2I,\ Z^*V'=I\). Hence
+it is among the contributing Z classes by the preceding
+description. Evaluating the character there gives F(m):
+for any contributing k for this class, \(m^{-1}k\) is
+a stabilizer modulo four, so lifts modulo four to an element
+of \(H_0\). Conversely if m belongs to \(JH_0\) this class
+contributes. Its phase is \(\psi(3/4)\). There are \(q^9\)
+equal terms in the surviving group. This proves (1).
+
+* The remaining local vector
+:PROPERTIES:
+:ID: org:01a27f3e-10a4-76d3-bedf-f0523ce3ccf7
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+Write \(M=[X,V]\), \(A=(-1,0;4,2)\) in scalar blocks, so
+\(m=MA\). For any unramified determinant twist \(\eta\)
+and a vector v transforming by \(\theta\) on J, integrate
+the right side of (1) against
+\[
+          |\det M|^3\eta^{-1}(\det M)\pi(M^{-1})v
+\]
+with multiplicative K mass one. The answer is
+\[
+ \psi(3/4)\eta(\det A)\operatorname{vol}(J)
+           \pi(A)\sum_{h\in(J\cap H_0)\backslash H_0}
+                               \pi(h^{-1})v .                  \tag{2}
+\]
+Indeed \(|\det M|^3=q^9\) on support, and J acts by the
+cancelling character. The sum has \(q^8\) terms as the
+free shear entry is one-dimensional. All measures above
+are units at 29 since 4 has order 14 modulo 29. The
+determinant twist changes only a common scalar, also when
+the adapted flags vary by the simultaneous integral
+change of three-frame. For that variation transport the
+parahoric and the vector together.
+
+The sum before \(\pi(A)\) maps to \(q^8 v\) in coinvariants
+of the embedded surface group. Thus [[file:../C1731/dyadic-period.org][the local functional]]
+makes it primitive on the compact-picture lattice, stable
+under A since the inducing character values and the modulus
+factors are 29-units. This last conclusion concerns that
+specific lattice. The transfer of its normalization to a
+global automorphic form is a separate question.
