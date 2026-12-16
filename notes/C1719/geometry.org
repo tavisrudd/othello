@@ -1,0 +1,84 @@
+#+title: C1719 • A geometric proof with smaller error • 2026-12-15 • private
+
+* One sign cut from two nearby witnesses
+:PROPERTIES:
+:ID: org:01a27d06-d334-7389-9870-86ca7ae94a15
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+Use n vertices ranked in d orders, giving distinct integers 1,…,n
+on each axis. The ranks form an antichain. An edge E of size k≥2
+has the outsider property if each z outside E beats all members
+on some axis. At x in E the private axes are those where x beats
+all other members. We will sign the axes at every vertex so that,
+apart from O_d(n^{k−1/(d−1)}) edges, all vertices of every edge
+have private axes of both signs. Here d≥3 is fixed and k≤d.
+Apply this to an incidence realizer with k=2 or all the good
+k-sets of [[file:../C1715/constant.org][C1715]]. The argument does not require prior private
+maxima for the edges to be tested.
+
+For distinct x,z put S_x(z)={i:z_i>x_i}. Define r_x as the smallest
+integer r for which two other points z,w within rank distance r
+in the maximum norm have disjoint S_x(z) and S_x(w). If none
+exist put r_x=n. Give the former axes one sign and the latter
+the other, assigning unused axes arbitrarily. Both sets are
+nonempty by incomparability. At exceptional vertices use any
+proper sign cut.
+
+Discard an edge if at any x in it some other member y differs
+by at most r_x from x in even one coordinate. This removes all
+edges at the exceptional vertices. Otherwise neither z nor w
+can lie in the edge. On an axis where z beats the whole edge,
+it beats x by at most r_x. Every other member must therefore be
+strictly below x there. This is a private axis of the first sign.
+Use w for the second sign. This sign cut works simultaneously for
+all surviving edges, regardless of size.
+
+* The rank-distance estimate
+:PROPERTIES:
+:ID: org:01a27d06-d334-7389-9870-86c9ebd1cfcb
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+Fix an integer b from 1 to n and break each order into successive
+blocks of length b, allowing a shorter last block. The number of
+occupied product cells is at most d ceil(n/b)^{d−1}. Indeed each
+diagonal in direction (1,…,1) has at most one occupied cell, by
+incomparability. Its initial cell has some first block index.
+
+Within one cell the vertices x with r_x≥b are at most a constant
+depending on d. For any two other such vertices z,w their positive
+supports at x must intersect, since all distances are <b. Thus
+the restricted orders reversed realize the complete incidence graph
+in the sense of [[file:../C1717/five.org][C1717]] on these vertices. More directly, a triple
+monotone in every axis would have a middle vertex with disjoint
+positive supports. Iterating the monotone subsequence bound leaves
+at most 2^{2^{d−1}} vertices. The ordinary complete graph counts
+in [[file:../C1717/six.org][six.org]] give 81 and 2646 for d=5,6.
+
+Consequently the number of vertices with r_x≥b is at most
+min{n,O_d((n/b)^{d−1})}. Sum this bound over b, splitting at
+n^{(d−2)/(d−1)}. For d≥3 the tail is bounded by a convergent
+power integral, giving ∑ r_x=O_d(n^{2−1/(d−1)}). For a fixed x
+at most 2d r_x vertices can trigger its discard rule. Each pair
+is in at most binom(n−2,k−2) edges. This proves the estimate.
+
+* Consequences
+:PROPERTIES:
+:ID: org:01a27d06-d334-7389-9870-86c87098639e
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+Keep balanced block constructions, the support compression and
+weight rounding of C1715 unchanged. This proof replaces only the
+obstruction counting. In the notation of C1717 the graph bounds are
+
+  t_36(n) ≤ M(n,5) ≤ t_36(n)+O(n^{7/4}),
+  t_1298(n) ≤ M(n,6) ≤ t_1298(n)+O(n^{9/5}).
+
+For all fixed d≥4 the general Betti leading terms and the D and P
+comparisons permit δ=1/(d−1) in place of 2^(−d). In particular the
+five-variable and five-objective residual bounds become O(n^{7/4}).
+The scalar error on four resources with one long axis becomes
+O(K^{7/4}+log N). The stronger error requires no change to the
+leading coefficients or the directed lower arguments.

@@ -1,0 +1,77 @@
+#+title: C1719 • The matching version of orientation covering • 2026-12-15 • private
+
+* What the earlier coloring method gives
+:PROPERTIES:
+:ID: org:01a27d07-2d1c-77cb-a41f-5208732d54ee
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+Janzer, [[https://arxiv.org/abs/2010.04450v1][A note on the orientation covering number]], Lemma 4 and
+Theorem 3, uses maximal intersecting completions to color vertices.
+Theorem 3 identifies the chromatic capacity with the number of
+maximal families on the orientation indices. The following is a
+deduction for a stricter variant inspired by [[file:../C1717/six.org][C1717]]. It separates
+the effect of a local two-color requirement from the further
+restriction to orders.
+
+For d≥2 let Q_d have all maximal intersecting families on [d] as
+vertices. Adjacency means reversing one complementary choice while
+keeping all others fixed. It is bipartite by parity. Let ν_d be
+its matching number.
+
+On a finite simple graph G ask for d edge orientations. For each
+vertex x and neighbor y let S(x,y) be the indices orienting xy out
+of x. At each x require these sets to be pairwise intersecting
+and to admit one sign cut splitting every set at x. The cut can
+depend on x. No requirement of transitivity is imposed.
+
+Such orientations exist if and only if χ(G)≤ν_d.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27d07-2d1c-77cb-a41f-520756e2ed1d
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+The winning sets at x extend to two adjacent maximal families by
+the two-completion and flip argument in six.org. At adjacent vertices
+the completions are disjoint as collections of choices of a maximal
+family, since one must contain S(x,y) and the other its complement.
+A vertex cover of Q_d therefore colors G by choosing a covered endpoint
+of the edge assigned to x. A maximum matching in a bipartite graph
+has an equally large vertex cover. Indeed traverse alternating paths
+from the unmatched left vertices, using unmatched edges to go right
+and matched edges to go left. No unmatched right vertex is reached.
+The unreached left and reached right vertices cover every edge and
+select exactly one endpoint per matched edge. Thus χ(G)≤ν_d.
+
+Conversely assign a distinct matching edge to each color of G.
+The two endpoint families agree everywhere except their split.
+Their intersection is an intersecting collection, and both sides
+of the split meet every common member. The only maximal families
+containing this common collection are the two endpoints, since
+all other choices are fixed. Thus the common collections at the
+ends of a graph edge cannot have intersecting union, or a maximal
+extension would be shared. Choose disjoint members A,B, one from
+each. Orient out of the first vertex on A and out of the second
+on the complement. The latter contains B, hence lies in both
+families at the second vertex by upward closure. This realizes
+all requirements independently edge by edge.
+
+* What transfers to orders
+:PROPERTIES:
+:ID: org:01a27d07-2d1c-77cb-a41f-5206df76e07d
+:ADDED: [2026-12-15 Tue 21:05]
+:END:
+
+Every signed clique in d orders yields these orientations by
+directing each pair from later to earlier in each order. Hence
+
+  r_d ≤ ν_d ≤ size of the smaller parity class.
+
+For d=4,5,6 the order constructions attain the upper end. Thus
+ν_d and r_d both equal 4,36,1298 respectively. For larger d an
+arbitrary matching need not prescribe transitive comparisons.
+No equality or separation is asserted there. For general G the
+outgoing-pair condition concerns two neighbors of a vertex, unlike
+the incidence test against an edge between two other vertices.
