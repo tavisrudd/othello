@@ -30,6 +30,7 @@
 - [2026-12-15 Tue 21:32] [[file:../C1721/index.org][C1721]] — Linear graph excess, exact saturated intervals and tied two-color thresholds 8 and 52. Independent review and priority open.
 - [2026-12-15 Tue 21:48] [[file:../C1724/index.org][C1724]] — Exact generic EHVI partition and product rank, tied obstruction, Gaussian contrast inversion, batch transfers and sampling laws. Priority open.
 - [2026-12-15 Tue 21:56] [[file:../C1725/index.org][C1725]] — Both readers recommended minor revision. Generic lift from earlier geometry, exact exponential tied-front separation and linear factored formula. Surviving priority open.
+- [2026-12-15 Tue 22:09] [[file:../C1726/index.org][C1726]] — Gaussian skewness inversion reviewed and strengthened. Sharp near-symmetry information spectrum and optimal leading mean design. Priority open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

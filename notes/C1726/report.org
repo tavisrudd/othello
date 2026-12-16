@@ -1,0 +1,96 @@
+#+title: C1726 • What one skewness law retains • 2026-12-15 • private
+
+Zero external full-text reads. [[file:sources.org][The literature audit]] records partial
+primary comparisons, metadata screens, source hashes and coverage
+gaps. Two independent cold reviews of the prior argument recommended
+minor revision. Follow-up checks are distinguished below. No
+manuscript, publication claim or software change.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27d41-9d80-7010-bab8-c04a7bef119a
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+One statistical question ties the results together. How much
+can a deliberately asymmetric statistic tell us about a labeled
+Gaussian vector, and how quickly does the information disappear
+as that asymmetry shrinks? Use the scalar inversion and Fisher
+spectrum as the two main results if a brief is commissioned.
+
+1. [[file:inverse.org][Identification]]. From the signed weighted skewness law recover
+   n, weights and the Gaussian law on contrasts up to permutation
+   and positive common scale. Only singleton and pair masses need
+   isolation. Given weights, p ratios of critical amplitudes
+   recover the p normalized Gaussian parameters. A classical
+   Sidon construction gives optimal mass spacing order.
+2. [[file:stability.org][Noise and finite measurements]]. Unknown independent additive
+   Gaussian reporting noise including its bias is identifiable.
+   For D parameters almost every tuple of 2D+1 bounded frequency
+   tests suffices, with compact-set stability and sampling bounds.
+   This uses a known finite selection principle. For known weights
+   on a fixed compact set with noiseless reports, p+1 polynomial
+   averages suffice, with uncontrolled degree.
+3. [[file:conditioning.org][Sharp local cost]]. The mean information eigenvalues at zero
+   mean have orders ε² through ε^{2(n−1)} with positive leading
+   constants, at fixed positive reporting variance and distinct
+   weight offsets. This even holds for fixed independent unit
+   variance readings. The leading determinant selects interval
+   Fekete nodes. A smaller perturbation preserves near-optimality
+   while removing their reflected-pair collisions.
+
+* Independent reports and disposition
+:PROPERTIES:
+:ID: org:01a27d41-9d80-7010-bab8-c0491b3c8af3
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+- Fresh Astra Gaussian referee. Summary and significance: recovery
+  of general noncentral anisotropic contrasts is compelling because
+  the statistic is scalar. Correctness: phase, projection, Hessian,
+  normalization, polarization and n=3 all checked. Major comment:
+  distinguish visible singleton masses from possibly canceled
+  higher collisions. Minor comments: state the singular support
+  criterion, scale convention and compact-set dependence. Minor
+  revision recommended. Applied in inverse.org. Subsequent directed
+  checks confirmed the p ratios, spacing design, determinant and
+  maximizing nodes. The reader supplied the smooth divisibility
+  strengthening.
+- Fresh Astra moments referee. Summary and significance: exact
+  law inversion and compact finite moments are useful, with no
+  automatic uniform cutoff. Correctness: fixed and moving tangent
+  arguments and finite-cover compactness pass. Major comment:
+  recover unknown weights under the weaker isolation condition.
+  Minor comments: combine the two tangent arguments, explain
+  the cutoff derivative and limit Fisher regularity at moving
+  singularities. Minor revision recommended. Applied in the
+  revised scope. Directed checks confirmed the reporting-noise
+  and probe results, the Taylor envelope and the matching spectrum
+  via singleton stationary phase. Both reviews concern internal
+  mathematics. Neither is a cold review of a future paper.
+
+* Mystery ledger and ej + tt closeout
+:PROPERTIES:
+:ID: org:01a27d41-9d80-7010-bab8-c048612cdac8
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+- Settled. Larger subset collisions need no visibility proof.
+  Greedy recovery subtracts every generated sum. The number
+  of amplitude ratios meets the continuous dimension bound.
+- Settled. Offsets approaching equality cause genuine statistical
+  ill-conditioning. Symmetry forces the upper orders. Splitting
+  the singleton peak transmits every order even after projection
+  to one noisy scalar. A squared Vandermonde factor explains
+  the design. The classical nodes themselves violate the generic
+  inversion hypothesis for n≥4, resolved by a smaller perturbation.
+- Open. The 2D+1 measurements are generic. The compact lower
+  Lipschitz constant and ordinary moment cutoff are not explicit.
+  Fixed positive smoothing is essential to the current Fisher
+  estimates. Joint limits with vanishing noise, joint covariance
+  design and unknown bias efficiency are separate questions.
+- Gate. Related orbit-recovery scaling is already in the literature.
+  Before a paper priority verdict check the remaining projected
+  normal and symmetric estimation literature. No incidental entry
+  outside the assigned inverse and conditioning tests. Return to
+  step 2 of [[file:../complete-ports/sequence.org][the lane order]] for the next private investigation.
