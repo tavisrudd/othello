@@ -57,3 +57,28 @@ of unit entries. The formula persists under any nonzero
 rescaling of E. The target difference is four. Dropping
 the minimum would require separate congruence control.
 A complex nonvanishing result alone is insufficient.
+
+* A residual correlation using the primitive projector
+:PROPERTIES:
+:ID: org:01a27d90-cba2-76f4-b711-86f998ce3bd0
+:ADDED: [2026-12-15 Tue 23:36]
+:END:
+
+Clear the common scalar of E until all entries are integral
+and at least one is a unit. Write J for its reduction.
+Its entries have the form
+\(J_{xy}=c\,g_{\rm red}(x)\overline{g_{\rm red}(y)}\).
+Write \(f_i\) for the row of inner sums with weights
+\(a^i\) over the residue field, taking \(f_0\) unweighted.
+The fourth difference moment
+\[
+       \sum_{i=0}^4(-1)^i\binom4i f_{4-i}J\overline{f_i}^{\,t}
+\]
+is nonzero exactly for detection. Indeed the terms other
+than \(i=2\) vanish by the two forced moments. What remains
+is six times c times the finite-field norm of the square
+moment, since 29 acts by inversion on the cube roots.
+This formulation uses only label differences and tolerates
+any common origin. If a theta pairing is supplied as a
+correlation, there is no need to split it into two
+individual periods.
