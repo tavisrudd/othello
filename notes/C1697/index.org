@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1697
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1681 fidelity check requested by Tavis. Add the precise section 5 linear implication, distinguishing membership and the two cohomology spaces.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-15 Tue 18:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 18:16]
+  Note: Both ambient criteria reviewed at 6967493b5 and registered at c90a2b60f. Fragment. See 2026-12-15-comparison.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -39,17 +43,24 @@ Match the integral basis proof to the ambient classes and rational comparison in
 
 Only notes/C1697 and papers/sym5-fano-selmer/lean plus the existing introduction mapping. No changes to mathematical prose.
 
-* TODO Match the integral basis proof to the ambient classes and rational comparison in sym5-fano-selmer
+* DONE Match the integral basis proof to the ambient classes and rational comparison in sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27c60-19b4-77fd-b3a0-42409c7ef515
 :ADDED: [2026-12-15 Tue 18:03]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
 
-- [ ] Follow lean/AGENTS.md and C1681. Prove the section 5 implication
+- [X] Follow lean/AGENTS.md and C1681. Prove the section 5 implication
   for an actual submodule, with membership, ambient independence, the
   upper bound and rational comparison explicit.
-- [ ] Check the leaf, interface, aggregate and exact axiom and type
+- [X] Check the leaf, interface, aggregate and exact axiom and type
   lists. Use the existing M1 mapping and digest check for the fragment.
-- [ ] Sol and Terra review the frozen change independently. Resolve
+- [X] Sol and Terra review the frozen change independently. Resolve
   findings before signoff. Fresh Astra or Fable journal protocol for
   cold reads. Document assumptions, replay, ej + tt and mysteries.
+
+[[file:2026-12-15-comparison.org][Check the ordered Selmer implication against section 5]].

@@ -1,0 +1,56 @@
+#+title: Fidelity of the integral basis implication in sym5-fano-selmer
+#+date: 2026-12-15
+
+* Frozen comparison
+
+At c90a2b60f use sections/01-introduction.tex lines 36–58 and
+sections/05-integral-basis.tex lines 3–14. In the paper run
+
+#+begin_src sh
+python3 -B lean/verification/review_claim.py thm:selmer-basis --types
+#+end_src
+
+The common namespace is =TavisRudd.Papers.Sym5FanoSelmer=.
+PaperFacing/SelmerComparison.lean gives these two entry points.
+
+1. =SelmerComparison.basis_of_ambient_classes= takes H, a submodule S,
+   c : Fin 2 → H and membership. In the application these are ambient
+   cohomology, the integral Selmer lattice and the ordered Abel–Jacobi
+   classes of A and B. Supplying the membership proofs defines the
+   same ordered pair in S. Tensor the inclusion with the residue field.
+   The induced map sends the two reductions to the original reductions
+   in H. Their independence there suffices for independence in S.
+2. =SelmerComparison.basis_of_ambient_detectors= starts a step earlier,
+   with evaluations (0,1) at 23 and (3,0) at 97 on those ambient
+   reductions. The second conclusion in both results transfers
+   dimension two along a supplied rational equivalence with D.
+
+The proof assumes S finite free and the upper bound on the dimension
+of its reduction. Separate =SelmerBasis= criteria use the unit kernel,
+index calculation and separation to get the bound given further data.
+The theorem does not construct T, the Bloch–Kato local conditions,
+the inverse image in restricted Galois cohomology, its identification
+in H¹(ℚ,T), the two cycles, or the comparison with D = H¹_f(ℚ,V).
+No analytic conclusion follows. The audit therefore retains fragment.
+
+* Acceptance
+
+Guarded leaf 20261216-010857-6ac4a7d2 after deleting a redundant rfl.
+Sol and Terra independently checked the frozen proof 6967493b5 and
+agreed on order, rows, scope and remaining registration work. The
+interface and audit passed in 20261216-011202-df457d67. All preceding
+123 types and axiom lists were unchanged. The two new checks report
+propext, Classical.choice and Quot.sound. The c90a2b60f registration,
+types, summaries, link and cautions were rechecked by both reviewers.
+The source and logged modes, ten test groups, paper build and complete
+computational manifest check passed. PDF and manifest match the parent.
+See [[file:../C1687/2026-12-15-audit.org][the whole-paper record]] for the independent checkout.
+
+* Mystery ledger
+
+The ej + tt question was whether the paper's injectivity result had
+to be imported to make the §5 proof about the same classes. No. For
+any linear map, independence of the images implies independence of
+the inputs. There is no new theorem here about exactness of tensoring.
+The arithmetic identification remains necessary even with this
+simplification. No further mystery or incidental discovery.
