@@ -1,0 +1,101 @@
+#+title: C1790 — Optional paragraphs for the December 16 correspondence
+
+Private, unsent. [[file:../C1789/index.org][Current letters]] and [[file:evidence.org][checks and deductions]].
+Choose one point per message. No change to the historical threads.
+
+* Claire Voisin
+Insert after the September 11 sentence in the first-contact note.
+This is a direct consequence of her work and gives a mathematical
+reason to open the paper. Leave the reciprocal question for later.
+
+#+begin_quote
+Your criterion in Corollary 4.4 of “On the universal CH₀ group of
+cubic hypersurfaces” also gave me a useful test family. For every
+smooth member X of the icosahedral pencil I can write Θ⁴/4! on J(X)
+as an integral combination of products of divisors. Thus X is
+universally CH₀-trivial, while X × ℙ¹ is irrational.
+#+end_quote
+
+Optional later note if the conversation turns to cycles. This combines
+results across papers. The final assertion is a deduction written out
+in the evidence note. Do not attribute it to the September paper.
+
+#+begin_quote
+There’s a further feature of this pencil I thought you might like.
+The argument in Remarks 11.5–11.6 of my elliptic-products paper,
+using your universal codimension-two cycle, gives the integral Hodge
+conjecture on every power of X once one inputs the gluing calculation
+for J(X). Yet for all but finitely many rational parameters the
+Griffiths group of codimension-five cycles on the complex variety
+X³ has infinite dimension over ℚ after tensoring with ℚ. Here the parameter is the coordinate
+T on X₀(3). The link is that the elliptic curve in the
+description of J(X) contributes its motive with one Tate twist to X.
+
+https://doi.org/10.5281/zenodo.24801002
+https://doi.org/10.5281/zenodo.24956929
+#+end_quote
+
+* Olivier de Gaay Fortman
+I would use this as an alternative to the ten-factor question if the
+objective is a conversation about cubics. The two projects ask different
+questions. The original real-multiplication question is now printed
+in cm-divisor-threshold, but is a third topic.
+
+#+begin_quote
+I was struck by the contrast with Theorem 1.3 of your paper with
+Engel and Schreieder. For a very general cubic threefold, every
+curve on the intermediate Jacobian has class an even multiple of
+Θ⁴/4!. On the nonstandard A₅ pencil I get Θ⁴/4! itself as an
+integral combination of divisor products for every smooth member.
+The calculation uses the gluing at 2 and 3. Is there a way to see
+in your degeneration picture where the parity obstruction disappears
+on this special locus?
+
+https://tavisrudd.github.io/cubic-stabilization-m1/companions/six-axis-cubic-pencil/six_axis_cubic_pencil.pdf
+#+end_quote
+
+* Walter Gubler
+Replace the secondary question about Gu if inviting a comparison.
+Keep the original question on the signs and multiplicities at 11.
+
+#+begin_quote
+I now have a second test at 29. Both Tate parameters have valuation
+three, but in the second example the computation gives a contribution
+of −(3040/9) log 29 to the reciprocal diagonal in the chosen frame.
+I have no proof of that coefficient. Could the multiplicity formula
+in your work with Rabinoff and Werner help check the local indices
+in both examples?
+
+https://doi.org/10.5281/zenodo.25256584
+#+end_quote
+
+* Ting Gong and Shitan Xu
+For the existing exchange. This stands on its own if the formal
+comparison has already been discussed. Also usable with Tschinkel
+and Zhang, explicitly crediting Gong–Xu for the motivating question.
+
+#+begin_quote
+Your Corollary 1.3 prompted a useful observation about the squarefree
+pencil. It gives infinitely many irrational Fano fourfolds
+Yₙ = Xₙ × ℙ¹, pairwise nonbirational over ℂ, for which even mixed
+products of any two or more members are rational over ℚ. The first
+two copies of ℙ¹ give Xₘ × ℙ² ∼ ℙ⁵, leaving enough projective
+space to repeat the argument with each remaining cubic.
+
+https://doi.org/10.5281/zenodo.25259508
+#+end_quote
+
+* Ludmil Katzarkov and Maxim Kontsevich
+For the October paper in the existing correspondence. Save for a
+technical exchange following the citation request.
+
+#+begin_quote
+There’s a test case for comparing our two choices of residue data.
+For the index-two Fano threefolds of degrees one and three after
+one stabilization, the rank-two blocks give the same unordered
+exponent classes modulo ℤ. Their canonical modified lattices give
+discriminants 16/9 and 4/9 respectively. Can your description by
+cyclic factors recover this distinction if one keeps the lattice?
+
+https://doi.org/10.5281/zenodo.25256491
+#+end_quote

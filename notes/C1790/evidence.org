@@ -1,0 +1,141 @@
+#+title: C1790 — Why these additions, December 16, 2026
+
+Private comparison. Zero new full-text reads. Partial source checks
+below. No claim of priority or independent verification of the inputs.
+The proposed additions are optional. No outreach or manuscript edit.
+
+* One pencil, three different cycle questions
+Take a smooth complex cubic X in the nonstandard A₅ pencil. Write J
+for the intermediate Jacobian and E for its elliptic norm axis.
+
+1. The minimal class Θ⁴/4! is an integral linear combination of divisor
+   products. By Voisin's Corollary 4.4, X is universally CH₀-trivial.
+   Her more recent Proposition 1.6 does not apply here. The first
+   stabilization is irrational by cubic-stabilization-m1. This is the
+   cleanest connection to mention during the attribution request.
+2. The application to every power in elliptic-integral-hodge,
+   Remarks 11.5–11.6, explicitly uses the six-axis companion. The
+   local reason is that only 2 and 3 occur in the gluing. At 3 the
+   graph has one slope. At 2 it splits into two directions after
+   unramified quadratic extension. The central lattice and at most
+   two distinct neighbours lie on a path. Repeating slots for Jⁿ
+   adds no directions. Use Proposition 7.2 and Remark 7.4 for the
+   non-CM case and the CM argument identified by Remark 11.6.
+   The universal codimension-two cycle from Voisin's criterion
+   then transfers the integral Hodge statement to Xⁿ. This uses
+   the indicated integral gluing input, not invariance of integral
+   Hodge classes under isogeny. The correspondence here is a
+   cohomological statement. No integral Chow splitting is required.
+3. A further deduction concerns the kernel of the cycle class map
+   modulo algebraic equivalence. It uses *rational* Chow motives,
+   independently of the all-powers integral assertion.
+
+** Explicit deduction and field check
+Use codimension superscripts for Griffiths groups throughout. For
+each fixed d, outside a finite set of smooth parameters T of degree
+at most d over ℚ,
+  dim_ℚ Griff⁵(X³)_ℚ = ∞ over ℂ.
+For all but finitely many rational T one also obtains an infinite
+symmetric-fifth contribution to Griff⁸(X⁵)_ℚ over ℂ.
+
+Indeed, cubic-gluing-resolvent gives J isogenous to E⁵ and
+  j(E)=(T+27)(T+3)³/T,  T=81t².
+Thus the degree of j is ≤d and the inverse image of a finite exceptional
+set is finite. Choose a model for E over a number field using j.
+By sym3-griffiths-cofinite, Griff² of E³ over the algebraic closure
+of ℚ is infinite-dimensional over ℚ. The paper uses one-cycle indices.
+This lower bound survives passage to ℂ. If a fixed rational linear
+combination becomes algebraically trivial, clear denominators and spread
+the finitely many witnessing families over a variety over the algebraic
+closure of ℚ. Shrink to keep the connected smooth parameter curves,
+marked points and flat cycles, and specialize at a closed point there.
+This realizes the same algebraic equivalence over the smaller field.
+For E⁵ use sym5-griffiths-exceptional directly over ℂ at rational j.
+
+The rational Chow motive of X is
+  1 ⊕ L ⊕ (h¹(E) ⊗ L)^{⊕5} ⊕ L² ⊕ L³
+by Gorchinskiy–Guletskiĭ Theorem 8, rational representability of
+zero-cycles here, the Betti numbers of a cubic and the isogeny.
+Here L is the Lefschetz motive. In particular h(E) ⊗ L is a
+direct summand, using one copy of h¹(E) ⊗ L and the two adjacent
+Tate summands. Taking tensor powers gives a split injection
+  Griffᶜ(Eʳ)_ℚ → Griff^(c+r)(Xʳ)_ℚ.
+Algebraic correspondences act on both equivalence relations and
+the retraction composes to the identity. Use (c,r)=(2,3),(3,5).
+This makes no claim of infinite-dimensional cycles over ℚ itself.
+The T here is the modular parameter, not the squarefree pencil in
+cubic-stabilization-irrationality. No named fibre follows merely from
+an ineffective finite exceptional set.
+
+** Mystery ledger — ej and tt
+Why does diagonal decomposition leave so much room? The split
+elliptic piece carries a Lefschetz twist. Its tensor powers contribute
+in positive codimension while the Hodge theorem is about the image
+of the cycle map. The apparent conflict disappears. The fifth power
+also has a distinct symmetric-fifth contribution. Infinitude there
+alone already follows by adding Tate factors to the cube. The precise
+exceptional parameters remain ineffective in the quoted general
+results. No new open problem or priority claim is needed for the email.
+
+* Recipient checks
+- de Gaay Fortman. Theorem 1.3 below concerns a very general cubic.
+  The pencil is special. A signed sum of curves is not an effective
+  minimal curve. The private real-multiplication offer in C1318 is
+  unnecessary. The question now appears publicly in cm-divisor-threshold,
+  sections/applications.tex 249–273, v0.4.0, doi:10.5281/zenodo.24884925.
+- Gubler. The local index in sym5-fano-heights counts inseparable
+  degree. His joint multiplicity theorem is already used there. Ask
+  whether the hypotheses can be checked again at 29. The full BB
+  finite term in the chosen second frame is 384 log 3 − (3040/9) log 29.
+  Its 29 part is an unproved input. A change of frame shifts finite
+  and real terms. No independent regulator verification of this term.
+- Gong–Xu. Put Yₙ=Xₙ×ℙ¹ in the squarefree pencil. The separated
+  first stabilizations theorem gives pairwise geometric
+  nonbirationality. For s≥2, start with s cubic factors and s
+  projective lines. After absorbing ℙ² into the first cubic, the
+  available projective dimension rises from s to s+3. Induct on
+  the remaining factors, including repetitions. This uses actual
+  birational maps over ℚ, not division in a Grothendieck ring.
+  The Fano assertion follows from products and the original factors.
+- Katzarkov and Kontsevich. The canonical modified-lattice
+  discriminants distinguish the two degrees despite equality of
+  the unordered exponent classes mod ℤ. No identification of their
+  analytic factors with our formal blocks, or descent to Hodge atoms,
+  is presumed. This is a question for the authors.
+
+* Pins
+Every source below is partial unless identified otherwise. Shared
+litcache key, version, extracted lines and PDF SHA-256 for external
+reads. The linked prior registers document the reused reads.
+- Voisin arXiv:1407.7261v2, 170–176 and 1452–55, Theorem 1.6
+  and Corollary 4.4.
+  514e5634d920f4b8e9c6797f3de5ad34afea65624ba23cc764d329ebcdd2c4e4
+  Voisin arXiv:2611.14417v3, also lines 149–163, [[file:../C1789/checks.org][prior pins]].
+- Gorchinskiy and Guletskiĭ arXiv:0806.0173v3 lines 769–781,
+  Theorem 8. See also [[file:../C1308/report--guere-and-reciprocal-partners.org][C1308]] lines 47–55.
+  4b6f0ddf962a05eb88864ea5d6c03b10e3b3229069aad5a9cf46590c1caf6f10
+- Engel, de Gaay Fortman, Schreieder arXiv:2507.15704v4, Dec 1,
+  Theorems 1.1 and 1.3, lines 67–71,80–97.
+  0b22fe30fa822e27c5baaa1b6573ee2647fc453fc2cf412d3e512bc9b48eb478
+- [[file:../C1789/geometry.org][C1789 geometry pins]] for elliptic-integral-hodge v0.4.0,
+  additionally lines 731–740,1286–1297,1343–1346,3036–3069,
+  and sym5-fano-heights v0.22.1, also Proposition 4.43 lines
+  5258,5350–5372. Gubler–Rabinoff–Werner arXiv:1404.7044v3
+  abstract/metadata only. Theorem 8.4 and (8.4.3) secondary only
+  via that proposition.
+- [[file:../C1789/checks.org][C1789 cubic pins]] for arXiv:2609.21642v1, also lines
+  1823–1850, and arXiv:2610.06669v1, also lines 169–185.
+- Local passages at bb7532007 under papers/. Version DOI suffixes
+  below use 10.5281/zenodo. Zenodo /api/records/{id}/versions/latest
+  metadata on Dec 16, seeds 24956773,24942645,22051121,24886284,
+  24785810. Release metadata and local sources, no fresh byte-level
+  comparison or computational replay.
+  - sym3-griffiths-cofinite 24956929, main paper abstract 37–54.
+  - sym5-griffiths-exceptional 25258755, abstract 43–49.
+  - cubic-gluing-resolvent 24991781, programme input 79–95,
+    cubic–modular resolvent 109–119.
+  - sym5-fano-second-fibre 25256584, 81–82,116–118,147–155,231–245.
+  - cubic-stabilization-m1 25256491, sections/04-motivic.tex 54–84,
+    six-axis-cubic-pencil sections/03-divisor-products.tex 323–335,
+    373–425. cubic-stabilization-irrationality 25259508,
+    separated first stabilizations 123–154.
