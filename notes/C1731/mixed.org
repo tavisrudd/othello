@@ -1,0 +1,141 @@
+#+title: C1731 | When a definite double sum detects the global class
+#+date: 2026-12-15
+
+* The finite test
+:PROPERTIES:
+:ID: org:01a27d6a-8933-70e9-9a12-5821f16583ee
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+Keep one fixed level, the projected map of [[file:saturation.org][the integral
+comparison]] and a fixed ordinary direct surface. Use the
+two-edge assumptions in [[file:../C1722/direct.org][the direct proof]]. This argument
+can also be used after changing the inner forms away from
+971, provided the same comparison has been supplied. Work
+modulo 29, with coefficients extended as needed. Let w
+be the modified place over 971, and put
+\[
+ Y=\langle A,B\rangle,\qquad L=L_w|_Y,\qquad
+ r=2A-3B \quad(\ker L=\langle r\rangle).
+\]
+Use two fresh, mutually splitting, oriented transvection
+marks i,j at the fixed level. Here "fresh" includes the
+split cycle relation, common projector and all spreading
+conditions of the direct proof. Use the full source level
+and lattice change of [[file:../C1722/direct-norm.org][the norm identity]] at each mark.
+Let g be a primitive exact adjoint definite function from
+saturation.org. For each definite source circle s put
+\[
+  W_g(s)=(I^\circ g)(i_0(s))-
+        P\sum_{M\in\mathcal M_s}(P_{\bullet\circ}g)(i_0(s)_M),
+\]
+using [[file:surface-boundary.org][the clean pullback formula]], \(P=971\),
+\(P_{\bullet\circ}\) its counting adjacency and \(i_0\)
+the definite inclusion with away translations. In particular
+each maximum in the inner sum meets the two rank-three
+summands in lines. Take the two determinant logs \(l_i,l_j\)
+at the actual labels. Then
+\[
+             D_{ij}=\sum_s l_i(s)l_j(s) W_g(s)
+\]
+modulo the coefficient prime equals the singular coordinate
+of the positive double derivative at w up to a nonzero
+scalar. This is an ordinary sum on definite sets, including
+all incidence multiplicities.
+
+Indeed the ray fields split at w by inversion under CM
+conjugation. The two derivative sums thus specialize over
+the original local field. The singular part is already
+positive, and the direct edge classes are descended over
+the global field by the norm identity. Restricting them
+back at w simply computes their weighted sum on the
+chosen branch. Apply saturation.org, then the actual
+component calculation. The coefficient of an inverse
+translate is its index with a fixed sign and additive
+origin. A common shift in either log introduces terms
+with one or two unweighted sums. Each of these contains
+an entire norm at one mark, which dies after projection
+by mutual splitting and the Hecke polynomial. This proves
+independence of the origin even though the individual
+definite labels are defined only up to translation.
+
+* A criterion with a converse
+:PROPERTIES:
+:ID: org:01a27d6a-8933-70e9-9a12-58203bb7b227
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+Write \(z_i,z_j\) for the negative singletons, b for
+the ordinary class and \(A_i,A_j\) for the oriented finite
+coordinates on classes unramified at the respective marks.
+For \(y\in Y\), reciprocity gives
+\[
+    L(y)s_{ij}
+       +2c_i A_i(y)A_i(z_j)+2c_j A_j(y)A_j(z_i)=0,              \tag{1}
+\]
+where \(s_{ij}\) is the singular coordinate and the
+\(c\)'s are units from the fresh edge. The two conjugate
+places at each mark account for 2. Thus any nonzero
+\(D_{ij}\) gives a nonzero negative singleton, hence
+rank two and trivial finite quotient at 29 by the
+two-coordinate proof. The assertion does not presume a
+nonzero b.
+
+In fact for a fixed eligible j with \(A_j(r)\ne0\),
+\[
+             z_j\ne0 \iff D_{ij}\ne0
+                   \ \text{for some fresh compatible }i .      \tag{2}
+\]
+First, if \(A_j(r)=0\), then \(z_j=0\). Indeed if \(z_j\ne0\), take
+i with both \(A_i(z_j)\) and \(A_i(r)\) nonzero and apply
+(1) to r. This argument also works at any other eligible
+mark. If \(A_j(r)=0\) and \(A_j|_Y\) is a nonzero multiple
+of L, the vanishing of \(z_j\) alone does not yet force
+\(s_{ij}=0\). This is why (2) includes a condition on j.
+
+For \(A_j(r)\ne0\) choose \(y_j\in Y\) with \(L(y_j)=1\),
+\(A_j(y_j)=0\). Then
+\[
+                     s_{ij}=-2c_i A_i(y_j)A_i(z_j).           \tag{3}
+\]
+This proves (2) for such j, by the signed affine prescription.
+For a fixed nonzero singleton one may take a nonzero
+prime-field coefficient of it. Its class and \(y_j\)
+have opposite signs, so both evaluations can be prescribed
+arbitrarily over the prime field, subject to the solvable
+splitting conditions. In particular for a fixed such j
+the relative proportion of eligible i giving a nonzero
+test is at least \((28/29)^2\) among the corresponding
+degree-one transvection primes. This uses Chebotarev in
+the finite joint affine extension as in [[file:../C1705/marks.org][the mark count]],
+conditional on this fixed singleton being nonzero.
+
+For unrestricted j use the following formulation instead:
+some pair gives a nonzero double sum if and only if some
+eligible negative singleton is nonzero. The forward
+direction follows from (1) and the reverse follows since
+a nonzero singleton necessarily has \(A_j(r)\ne0\).
+No canonical ordering of the two marks is required.
+
+* What this says about the ordinary test
+:PROPERTIES:
+:ID: org:01a27d6a-8933-70e9-9a12-581feb93dcd1
+:ADDED: [2026-12-15 Tue 22:54]
+:END:
+
+If b is nonzero, it is a nonzero multiple of r by
+[[file:../C1722/two-primes.org][the Fano calculation]]. For every eligible j with
+\(A_j(r)\ne0\) the first tame edge therefore gives
+\(z_j\ne0\). There are such j by affine interpolation.
+This proves that nonzero ordinary detection implies
+nonzero definite double detection. Conversely if the
+finite negative group is zero, a nonzero singleton has
+a nonzero tame value since the entire w-group is positive.
+Its first edge forces \(b\ne0\). Without that extra
+vanishing hypothesis the double test is sufficient in
+its own right.
+
+In particular vanishing of all the indicated definite
+periods for representation-theoretic reasons excludes
+ordinary detection as well. No equidistribution statement
+about automorphic period values is needed.
