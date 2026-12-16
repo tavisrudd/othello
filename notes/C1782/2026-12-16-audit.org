@@ -1,0 +1,72 @@
+#+title: C1782 — Clifford orbits and products, private priority ledger
+#+date: 2026-12-16
+
+Zero full-text reads. [[file:../C1783/2026-12-16-search.org][Search register]], [[file:products.org][product comparison and proof]],
+[[file:clebsch-precedence.org][dated release comparison]], [[file:../C1775/2026-12-16-audit.org][prior search and source pins]].
+These records supply depths, versions and locators for the named
+comparisons below. Scope is [[file:../C1775/2026-12-16-proof.org][C1775]] at 8a19bd42a.
+
+* Claim dispositions
+1. Keep the exact dictionary for homogeneous cubic flat states over
+   prime fields p≥5. Unitary Clifford equivalence iff GL equivalence.
+   Every prescribed tuple of product sizes is achievable iff the form
+   splits accordingly, even with arbitrary pure target factors of
+   unspecified identity. No antecedent located for either equivalence
+   in the screened results. No exhaustive priority or learning claim.
+2. Credit clebsch-cubic-phase v0.1.0 (R, partial), Theorem 2.1 and
+   Corollary 2.4 for the Pauli formula and particular exclusions. Its
+   unresolved six-site example gives a concrete test of the new result.
+   The September 8 release predates Haug (A, partial, September 22).
+   A's qubit recovery theorem already gives unique symplectic blocks
+   without Pauli stabilizers. R does not establish A's theorem and A
+   does not identify the factors of a polynomial. Avoid a headline
+   claiming novelty of unique Clifford factors in general.
+3. [[file:products.org][The pure-state argument]] extends the uniqueness mechanism across
+   prime dimensions and yields cancellation of identical pure ancillas
+   after removing stabilizer factors. Keep as a private strengthening
+   pending its own comparison. No claim to A's learning guarantees.
+4. [[file:../C1783/2026-12-16-audit.org][C1783]] records the stronger earlier-work citation issue on the CSS
+   side. The six later PDF searches in the release comparison have no
+   identifiable R citation. This is not evidence of dependence.
+
+* Priority judo and Mystery ledger (ej + tt)
+- Why do counts of cubic characters matter even with arbitrary
+  entangling Cliffords? For a diagonal sum Σa_i x_i³ with a_i≠0,
+  quotient out the unused variables (the polar radical). Contraction
+  has rank equal to the number of nonzero coordinates. Thus the
+  rank-one lines are exactly the axes. Equivalence permutes and scales
+  them, multiplying coefficients by cubes. Dimension and the multiset
+  of cube classes are complete. Fourier transforms convert computational
+  ancillas to flat ones. This recovers the one-site Alltop distinction
+  (arXiv:1407.2713v3 §5 (30), partial, prior pins) and explains the
+  product labels in Z below without restricting the Clifford.
+- What changes for a trace cubic Tr(a x³), a≠0 in K=F_(p^s)?
+  For Tr(a xyz), a centroid map T obeys (Tx)y=x(Ty) by nondegeneracy
+  against all z. Taking y=1 identifies the centroid with K, hence
+  no nontrivial splitting idempotent. An equivalence conjugates the
+  multiplication fields, so sends x to c σ(x) for a field automorphism
+  σ and c≠0. Trace invariance and testing against every x give
+  σ(a)=b c³, also sufficient. Thus cube classes modulo Frobenius
+  suffice. At s=2 this gives three orbits for p≡1 mod 3 and two for
+  p≡2 mod 3. He counts four and two Schmidt classes respectively in
+  his setting. Fixed-cut LU spectra ask a different question. Matching
+  counts alone imply no identification. No remaining algebraic mystery
+  in these two tests. Independent priority of the trace corollary and
+  the cancellation statement remains unassessed.
+
+* Additional source pins
+Shared litcache PDF by key, SHA-256 and pdftotext lines. All partial.
+- Z, Zhu, Mao and Yi, arXiv:2410.13575v1, 420–433 and §IX
+  4024–4064 (198–199), cubic products and basis ancillas.
+  5aafe0d1709f2bc82cfd847713555712225ae023728b85aae67b417d4ab7c533
+- Damski et al., arXiv:2603.15550v1, 764–801, 823–836, trace
+  construction. No comparison asserted for later versions.
+  73b4700b01d94e1b05e5ac5c1e9c0d48661c42e03db0b56832000db492dbf1e7
+- Zixuan He, Exact Schmidt classes of two-qudit cubic phase fiducials,
+  10.5281/zenodo.25030464 v1.0, 1–16 and 301–310.
+  2314c33be1bc33ae600a8291c072fe47d99aaaaca3152bf5b2b02d61dfb39620
+
+* Surfaces
+Keep the C1775 verdict with these qualifications. C1777 updated.
+No cubic-phase-clifford-orbits manuscript, release snapshot or public
+summary entry. No change to the released clebsch-cubic-phase claims.

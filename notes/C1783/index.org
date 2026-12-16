@@ -45,3 +45,5 @@ Private audit in notes/C1783/ and approval record in notes/C1777/. No manuscript
 Check exact implications against primary sources, record partial
 overlaps and access gaps, and state the defensible scope by claim.
 Keep publication language subject to author review.
+
+[[file:2026-12-16-audit.org][Verdicts, source pins and Mystery ledger]]. See [[file:../C1777/2026-12-16-positioning.org][updated placement]].

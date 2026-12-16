@@ -1,6 +1,10 @@
 #+title: Approved charter — Equality in the Transversal Singleton Bound
 #+date: 2026-12-16
 
+Audit update of 2026-12-16. Hold drafting. [[file:../C1783/2026-12-16-audit.org][C1783]] found that He Theorem 2 already proves
+the rigidity result by the same method. The approval below is historical.
+[[file:../C1786/index.org][C1786]] tests a possible replacement and does not authorize a new scope.
+
 Author and decision owner Tavis Rudd. Working alias transversal-singleton-equality.
 Source 38692917a, [[file:../C1776/2026-12-16-equality.org][private proof]] and [[file:../C1776/2026-12-16-audit.org][ledger]]. No baseline manuscript or
 PDF. Scope approved on 2026-12-16. See [[file:index.org][C1777 receipt]]. Current review disposition is at the end.

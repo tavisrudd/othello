@@ -1,6 +1,9 @@
 #+title: Approved charter — Clifford Equivalence and Product Decompositions of Cubic Phase States
 #+date: 2026-12-16
 
+Audit update of 2026-12-16. [[file:../C1782/2026-12-16-audit.org][C1782]] retains both cubic criteria after a bounded search.
+Credit prior product and single-site results as recorded there.
+
 Author and decision owner Tavis Rudd. Working alias cubic-phase-clifford-orbits.
 Source 8a19bd42a, [[file:../C1775/2026-12-16-proof.org][private proof]] and [[file:../C1775/2026-12-16-audit.org][ledger]]. No baseline manuscript or
 PDF. Scope approved on 2026-12-16. See [[file:index.org][C1777 receipt]]. Current review disposition is at the end.

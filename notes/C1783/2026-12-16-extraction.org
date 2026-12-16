@@ -1,0 +1,134 @@
+#+title: C1783 — One bounded extraction after the rigidity clash
+#+date: 2026-12-16
+
+One full-text source in this pass, He 10.5281/zenodo.24798578, especially
+Theorems 1 and 2. [[file:2026-12-16-audit.org][Source register, comparisons and verdicts]]. Private
+deductions to test, with no independent priority claim.
+
+* Decision
+Retire the C1776 rigidity headline and its proof as a novelty target.
+He used the same mechanism. His final section treats the degree-two
+exception. His references include weighted and addressable evaluation
+constructions. There is no list of open problems there. The targeted
+primary and citing checks in the ledger motivate three possible directions.
+1. Classify every compatible weight on a given projective GRS ambient
+   code at every degree budget. Test whether the logical tensor, rather
+   than the existence of the code, can be prescribed.
+2. At distance two describe the unbounded-length boundary in terms of
+   the earlier signed trades. Test whether separated logical tensors
+   remain possible over fixed alphabets.
+3. Classify all non-GRS codes attaining the joint X-distance bound away
+   from equality. Set aside: neither product rigidity nor this pass
+   justifies that classification. No search for more directions.
+
+* Test 1 — a rational function at arbitrary slack
+Use He Theorem 2 as input when equality forces GRS. Otherwise impose
+GRS explicitly. Take any t≥2, m=t−1, H=u ev V_e of dimension h=e+1≥2
+on n distinct projective points, with V_j the binary forms of degree j.
+Use the same lifts and Lagrange multipliers λ as in C1776. Assume w is
+nowhere zero, S⊆R, d_Z≥2 and k=h−r>0 for r=dim R, where
+  R={a∈H : wa ⟂ H^m}.
+S, hence R, has full support since projection agreement holds on single
+coordinates. H^m=u^m ev V_(me) by products of monomials. If me≥n−1
+interpolation gives the whole space, impossible. Thus b=n−me−2≥0.
+GRS duality gives (H^m)^⊥=(λ/u^m) ev V_b. The same duality follows by
+affine Lagrange interpolation after a change of chart over an extension.
+
+For every f with u ev f∈R, let J_f∈V_b be the unique interpolant with
+  J_f(P_i)=(w_i u_i^t/λ_i) f(P_i).
+Then f J_g=g J_f as polynomials: the degree e+b=n−(t−2)e−2 is <n.
+Reduce a nonzero ratio J_f/f by its homogeneous gcd to J/G. For every
+other g in this space, G divides g and J_g=J(g/G). Neither G nor J
+vanishes at a sample, since for each sample some g is nonzero there.
+Conversely all G times forms of degree e−deg G work. Therefore
+  deg G=k,  deg J=δ=b−r+1,  gcd(J,G)=1,
+  R=u ev(G V_(r−1)),    w_i=λ_i J(P_i)/(u_i^t G(P_i)).
+The pair is unique up to simultaneous scalar for fixed w and fixed
+lifts. Conversely these data give exactly this radical: any extra
+interpolant satisfies J_f G=J f by the same degree bound, hence G|f.
+This is a parametrization of weights and radicals. It leaves the choice
+of a smaller S inside R separate.
+
+The slack δ=n+t−2−(t−1)k−tr is measured using r. It agrees with the
+observed Singleton slack if r=d_Z−1. Taking S=R gives d_Z=r+1 and
+d_X=n−h+1 by the two MDS distance comparisons. A smaller S forces
+d_Z≤dim S+1≤r. Multipliers carrying R into the power dual form a
+space of dimension δ+1: SH^m for S=R has dimension me+r=n−δ−1.
+The permissible weights with radical exactly R are the coprime,
+sample-avoiding numerators. At δ=0 recover the weight line of
+[[file:mds-precedence.org][mds_css_transversal_groups]] once both codes are known MDS.
+
+** Recovering the predecessors and separating the new question
+He Theorem 1 chooses n<q, affine samples, u=1, r=d_Z−1, G=Y^k and
+J=(X−βY)^δ for an unused β. The formula reproduces his weights and
+both distances for every tuple in that theorem, including t=2. Its
+universal upper bounds remain imported. At δ=0 and d_Z≥3, t≥3,
+He Theorem 2 supplies H, so the formulas recover every C1776 equality
+witness. For d_Z=2, or slack >0, this proof classifies only GRS ambients.
+
+Fix n=m(h−1)+r+1+δ, k,r≥1, δ≥0. For n≤q−1 use powers of two
+different unused linear factors. For n=q the only impossible pair
+of degrees (k,δ) is (1,1). For n=q+1 either degree equal to one
+is impossible. Indeed linear forms each consume a distinct unused
+rational point. In all other cases take constants in degree zero,
+the available linear factor in degree one, and irreducibles for higher
+degrees, distinct if degrees agree. For equal degrees j≥2, q≥3 in
+these cases and at least two such irreducibles exist: generators of
+the field extension have orbits of size j and the elements in proper
+subfields number at most Σ_{i=1}^{floor(j/2)}q^i, leaving at least 2j.
+These are exact existence tests within the prescribed model, with S=R.
+At equality t≥3, d_Z≥3 they are unrestricted by He. For a split G
+one needs k distinct unused rational points, plus another if δ=1.
+
+** What the numerator controls
+Put a sample at infinity and g=G(X,1), j=J(X,1). Then deg g=k.
+H/R identifies with A=F_q[X]/(g). The t-tensor there is
+  ℓ₀(j a_1⋯a_t),
+where ℓ₀ acts on forms Q of degree n−2+k by Σ_i λ_i Q(P_i)/G(P_i).
+This descends modulo g by homogenization and Lagrange annihilation
+of V_(n−2), and t e+δ=n−2+k. The pairing ℓ₀(ab) is perfect. If a
+representative of degree <k annihilates all b, homogenize it to degree
+k and test against every form of degree n−2. Its evaluation divided
+by G must be constant by the one-dimensional dual. Since k<n the
+representative is proportional to G and vanishes in A. Thus every
+functional giving a perfect pairing is ℓ₀(j ·) for a unique unit j.
+
+If δ≥k+1 every such functional occurs with the same sample set, H and
+R. Lift j to J₀ of degree δ. All lifts are J₀+GQ, Q∈V_(δ−k).
+Avoiding zeros excludes n affine hyperplanes in Q, pairwise nonparallel
+as δ−k≥1. At n≤q they cannot cover by counting and intersection. At
+n=q+1 a cover would require the last q hyperplanes to partition the
+complement of the first by size. Hence every intersection of two of
+the last q lies in the first. All pair intersections are then the same
+codimension-two flat (intersect each with a fixed second hyperplane).
+This would give one lift vanishing on every sample, impossible since
+δ<n and j is a unit. At δ=k, n<q union counting suffices.
+
+For t≥3, two resulting t-linear tensors ℓ(∏a_i) and ℓ'(∏a'_i) are
+linearly equivalent under a common change iff there are an algebra
+isomorphism σ:A→A' and a unit c∈A' with ℓ(a)=ℓ'(c^t σ(a)).
+Moving an endomorphism between two slots and testing against arbitrary
+third entries forces U(a)b=aU(b) by perfect pairing, so the center
+is exactly multiplication by A. An equivalence conjugates the centers,
+inducing σ, and is therefore a↦cσ(a) with c the image of 1. Conversely
+substitution proves sufficiency. This does not settle Clifford orbits
+for higher degrees. The derivation needs independent verification
+and comparison with arbitrary GRS intersections and tensor literature.
+
+* Test 2 — the earlier trade as the boundary
+See [[file:../C1782/clebsch-precedence.org][release comparison]] and the distance-two section of [[file:../C1776/2026-12-16-equality.org][C1776]].
+With S=⟨1⟩ and affine H, membership in (H^m)^⊥ is precisely moment
+cancellation through degree m. A single full-support relation makes
+R=S. Hence the signed trades from clebsch-cubic-phase are the t=3
+case of the criterion, and the chain on k successive affine lines
+gives n=(t−1)k+2 at fixed q>t. Each line's t+1 interpolation weights
+cancel lower moments. Rescale consecutively to cancel at junctions.
+The t-linear form becomes the sum of nonzero multiples of the separate
+slope products. This lies outside He's d_Z≥3 rigidity and his q>n
+attainment regime for long chains. Preserve as a supporting example.
+No independent geometric novelty claim or second allocation.
+
+* Disposition
+[[file:../C1786/index.org][C1786]] owns adversarial verification and comparison for test 1.
+No change in manuscript scope without a new author decision. This
+exhausts the bounded extraction for the failed rigidity target.

@@ -1,6 +1,12 @@
 #+title: C1777 — Decision brief after the higher-degree test
 #+date: 2026-12-16
 
+Audit update of 2026-12-16. Hold drafting. [[file:../C1783/2026-12-16-audit.org][C1783]] found that He Theorem 2 already proves
+the rigidity result by the same method. The approval below is historical.
+[[file:../C1786/index.org][C1786]] tests a possible replacement and does not authorize a new scope.
+[[file:../C1782/2026-12-16-audit.org][C1782]] retains both cubic criteria after a bounded search.
+Credit prior product and single-site results as recorded there.
+
 * Decision after the split discussion
 Tavis approved both scopes and drafting in this order on 2026-12-16
 ([[file:index.org][decision receipt]]). Priority audits precede drafting. There is no manuscript,

@@ -1,0 +1,140 @@
+#+title: C1782 and C1783 — Query register, 2026-12-16
+
+Metadata screen only, zero full-text reads here. The two audit ledgers
+and their linked specialist records carry individual source depths.
+Counts are returned positions screened, with duplicates. Screen titles
+or opening fragments for (A) an orbit or factor criterion for Clifford
+actions on cubic phases or odd-prime Weyl states, or (B) a classification
+at the transversal Singleton bound, GRS intersections or arbitrary
+evaluation weights. Inspect candidate abstracts and promote relevant
+primary claims to the ledgers. No strength is assigned to bare zeros.
+Web search can mix dates. No later-dated record is used as prior art.
+
+* Web search A
+First eight headers or fewer, short response, literal searches.
+- 8 | "cubic phase" "Clifford orbits" multiqudit states finite field cubic polynomial equivalence Alltop orbit Clifford group
+- 0 | "Clifford equivalence" "phase states" magic states qudits cubic phase polynomial equivalence invariants site:arxiv.org
+- 8 | "Clifford" "cubic forms" quantum states equivalence ternary cubic Hessian magic Wigner functions prime dimension
+- 8 | "Clifford" "Alltop" multiqudit orbits Alltop functions finite fields equivalence classification MUB EA-equivalence
+- 8 | "magic states" Clifford equivalence polynomial Clifford transformations invariant classification higher dimensional qudit cubic forms Pauli orbit
+- 8 | "Clifford-scrambled" "product states" qudits factorization symplectic decomposition unique magic Clifford equivalence
+- 8 | "Clifford equivalence" "magic states" efficient testing Clifford orbits stabilizer group algorithm arXiv
+- 8 | "Clifford orbits" "cubic" magic states homogeneous polynomial "qudits" Zhu classification -moment
+- 7 | "Clifford equivalence" "Alltop" planar functions EA équivalence MUB Clifford group planar sets CCZ equivalence
+- 8 | "qudit" "cubic phase states" Clifford characterization cubic functions polynomial third level gates diagonal qudits Pauli
+
+* Web search B
+Same field and cap. The first searches illustrate why this alone missed
+the decisive source. Use the repository searches below.
+- 8 | "2612.00424" "Prakash" equality transversal codes -troller -unionpdf -scirate
+- 8 | "transversal Singleton bound" codes -Prakash -troller
+- 8 | "transversal Singleton" non-Clifford gates equality Reed Solomon conjecture stabilizer response Prakash -troller
+- 8 | "Prakash" "non-Clifford gates" "Schur" equality Reed-Solomon quantum codes CSS-T Saha 2026 -troller
+- 8 | "transversal" "Singleton" "Saha" CSS-T qudit codes Schur powers degree t Ktau bound
+- 0 | "Vichien Fugsukjit" qudit triorthogonal "codes" equality d≥3 multiple logical Reed-Solomon codes
+- 4 | "transversal" codes "Abspoel" Prakash Shamir secret sharing optimal codes classification qudit quantum
+- 0 | "Prakash" "transversal" "equality" site:zenodo.org qudit codes 3d-2 Reed Solomon
+- 8 | "Qudit CSS-T codes" "Saha" qudit triorthogonal CSS-T quantum codes transversal gates
+- 0 | site:zenodo.org "transversal Singleton" code Prakash distance equality
+- 8 | intersection of generalized Reed Solomon codes same evaluation set arbitrary multipliers dimension Euclidean hull rational functions GRS kernel gcd
+- 8 | "intersection" "GRS codes" same evaluation vector dimension hull Goppa rational functions subcodes
+- 8 | transversal Reed Solomon gates arbitrary weights multiplication friendly embedding quotient polynomial logical algebra addressable transversal gates diagonal CSS-T
+- 8 | "weighted transversal codes" "logical" Reed Solomon divisors polynomial equality algebra non-Clifford codes rational function Zenodo
+- 8 | transversal quantum codes "distance two" qudit high rate logical diagonal gates optimal length chain CSS triorthogonal codes
+- 8 | "The Intersection of Two Generalized Reed-Solomon Codes" pdf doi authors GRS codes
+- 8 | "intersection" "generalized Reed-Solomon codes" "LCP" arbitrary same evaluation sets hull GRS codes Goppa intersection arxiv
+
+* arXiv
+https://export.arxiv.org/api/query?search_query=QUERY&max_results=40,
+percent-encoded query, all returned titles available. For the fifth
+set, screen titles containing Clifford and abstracts with “cubic”;
+for others titles and selected abstract fragments. No result total
+exceeded the cap. First five queries A, rest B.
+- 7 | abs:"Clifford equivalence" AND (abs:magic OR abs:qudit OR abs:phase)
+- 10 | abs:"Clifford orbits" AND (abs:magic OR abs:qudit)
+- 3 | abs:"cubic phase" AND abs:Clifford AND (abs:qudit OR abs:finite)
+- 2 | abs:Alltop AND (abs:Clifford OR abs:equivalence)
+- 30 | abs:"Clifford" AND (abs:"irreducible" OR abs:"factorization") AND abs:"magic states"
+- 1 | abs:"transversal" AND abs:"Singleton bound" AND (abs:Clifford OR abs:CSS)
+- 8 | abs:"triorthogonal" AND (abs:qudit OR abs:prime)
+- 1 | abs:"multiplicative secret sharing" AND (abs:optimal OR abs:Shamir)
+- 2 | abs:"Reed-Solomon" AND abs:transversal AND abs:"non-Clifford"
+Also all:"transversal Singleton" with max_results=10 returned one title.
+
+* Zenodo
+https://zenodo.org/api/records?q=QUERY&size=LIMIT. Exact query followed
+by the service's relevance order. Screen titles as above. Initial queries
+used size 20. The next sets used size 25. The title-specific series
+returned HTTP 400 at size 50 and succeeded at 25. The author query was
+broad and only its first 25 titles were considered. No exhaustive
+author-coverage inference.
+
+- 1 of 1 | "transversal Singleton"
+- 0 of 0 | "Vichien Fugsukjit" AND (qudit OR quantum OR codes)
+- 1 of 1 | "cubic phase" AND "Clifford" AND qudit
+- 1 of 1 | "Clifford equivalence" AND "magic states"
+- 1 of 1 | "transversal Singleton bound"
+- 0 of 0 | "Prakash" AND "Reed-Solomon"
+- 3 of 3 | "triorthogonal" AND "qudit"
+- 3 of 3 | "weighted transversal"
+- 5 of 5 | "Clifford" AND "cubic phase"
+- 1 of 1 | "Clifford equivalence" AND "cubic"
+- 0 of 0 | "magic states" AND "factorization"
+- 3 of 3 | "Clifford" AND "Alltop"
+- 18 of 18 | "Clifford" AND "Weyl" AND "cubic"
+- 0 of 0 | "addressable" AND "transversal" AND "Reed-Solomon"
+- 0 of 0 | "2612.00424"
+- 0 of 0 | "Clifford" AND "disentangling" AND "product states"
+- 25 of 877 | creators.name:"He, Zixuan" AND (transversal OR Clifford OR Singleton)
+- 4 of 4 | "Clifford" AND "magic states" AND ("equivalence" OR "Clifford-scrambled")
+- 5 of 5 | "2612.00424" OR "transversal Singleton" OR "cubic phase states"
+- 1 of 1 | title:"Clifford" AND title:"cubic"
+- 10 of 10 | title:"transversal" AND title:"code"
+- 2 of 2 | title:"Clifford" AND title:"equivalence"
+- 1 of 1 | title:"Clifford" AND title:"orbits"
+- 1 of 1 | title:"cubic phase" AND (qudit OR Clifford)
+- 3 of 3 | title:"magic" AND title:"Clifford"
+- 3 of 3 | title:"Clifford" AND title:"product"
+- 2 of 2 | title:"transversal" AND title:"equality"
+
+* Limited reference graph checks for B
+Numbers are independent readings. No database absence is taken to
+exclude a response. Only matched identifiers and successful JSON
+responses with a count were treated as counts.
+
+Seed P, arXiv:2612.00424, DOI 10.48550/arXiv.2612.00424.
+- OpenAlex GET /works/https://doi.org/10.48550/arXiv.2612.00424
+  resolved W7242030090, cited_by_count 3. GET /works?filter=cites:W7242030090&per_page=25
+  and the same with per_page=100 returned 4. All four titles and relevant
+  passages were checked. The Zenodo concept 10.5281/zenodo.24328880
+  resolved to v5 24961661. The other three are arXiv:2612.00419,
+  2612.16341 and 2612.16818. See the ledger for read depths.
+- Crossref GET /works/10.48550/arXiv.2612.00424 returned 404 (not covered).
+- Semantic Scholar GET /graph/v1/paper/ARXIV:2612.00424?fields=title,citationCount,citations.title,citations.externalIds
+  and the shorter fields=title,citationCount returned HTTP 429 including
+  a retry. DOI:10.48550/arXiv.2612.00424 with the shorter fields returned
+  HTTP 404. Count unavailable.
+- DataCite GET /dois/10.48550/arxiv.2612.00424 returned citationCount 0,
+  in contrast to OpenAlex. Direct Zenodo search found He outside that set.
+
+Seed He, DOI 10.5281/zenodo.24798578.
+- OpenAlex GET /works/https://doi.org/10.5281/zenodo.24798578 resolved
+  W7242465888, cited_by_count 0. GET /works?filter=cites:W7242465888&per_page=25
+  returned meta.count 0. No entries to screen.
+- Crossref GET /works/10.5281/zenodo.24798578 and Semantic Scholar
+  GET /graph/v1/paper/DOI:10.5281/zenodo.24798578?fields=title,citationCount
+  both returned HTTP 404, so neither count is known.
+- DataCite GET /dois/10.5281/zenodo.24798578 returned citationCount 0.
+- Base hosts respectively api.openalex.org, api.crossref.org,
+  api.semanticscholar.org and api.datacite.org. Neither seed has
+  three-graph closure. No equivalent graph claim for A.
+
+* Coverage
+zbMATH api.zbmath.org/v1/document/_search?search_string=ti:"Clifford orbits"
+returned three titles, including the third-moment paper. The title query
+ti:"A Singleton bound for codes with transversal" returned an explicit
+no-results JSON status with 404. The earlier arXiv:2612.00424 query
+also gave HTTP 404, not used to infer absence. MathSciNet not covered
+(institutional login), Google Scholar not covered (automation barrier).
+The detailed authority for the earlier release comparison is the
+per-source archive record, not a hit on an author name.

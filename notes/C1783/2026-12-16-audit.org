@@ -1,0 +1,113 @@
+#+title: C1783 — Transversal Singleton equality, private priority ledger
+#+date: 2026-12-16
+
+One full-text read, H. [[file:2026-12-16-search.org][Queries and graph coverage]],
+[[file:classical.org][classical comparisons]], [[file:mds-precedence.org][MDS releases]],
+[[file:../C1782/clebsch-precedence.org][archived cubic release and primary pins]].
+The linked comparisons give individual depths, locations and hashes.
+[[file:../C1776/2026-12-16-equality.org][C1776]] at 38692917a is the comparison target.
+
+* Claim dispositions
+1. Retire the equality rigidity claim and proof as a publication lead.
+   Zixuan He, Sharp joint distances and equality rigidity in weighted
+   transversal codes, 10.5281/zenodo.24798578, 1.0, December 3, 2026.
+   Full text, all nine pages including references, shared litcache PDF
+   via pdftotext, SHA-256
+   0b33ee3c88786f823468f358073cf8c83f065c8e7181adc93c494c7693d8ce11.
+   Checked /api/records/24798578/versions/latest at Zenodo.
+   §3 Theorem 2 pp. 5–8 (252–383) already gives S=R, MDS for S,H
+   and the power, wR=(H^(t−1))^⊥ and maximal d_X for weighted (Gt)
+   over finite fields, positive active dimension and d_Z≥3, t≥2.
+   For t≥3 it forces projective GRS and n≤q+1. See also Example 3
+   for t=2. The same minimum word (via wR), projection kernel rank,
+   indecomposable power growth and two-factor inverse step occur in
+   both proofs. Credit Mirandola–Zémor Proposition 5.4 (partial, M
+   in classical.org) for that last input. No independent proof pitch.
+2. H §2 Theorem 1 already gives d_X≤n+2−Kτ−d_Z and joint attainment
+   for feasible tuples when q>n. Import the bounds. Fugsukjit (F,
+   partial) Proposition 2 already gives prime cubic k=1, d≥2,
+   n=3d−2 iff p≥n with GRS necessity. Credit the reduction and
+   repair in F and the earlier arithmetic secret-sharing results of
+   Abspoel (partial, L, Theorems 1.3 and 1.5). The field quotient
+   hypothesis matters for the latter. See classical.org for the proof
+   caveat. B (partial) Theorem 2 also treats single-logical slack
+   relative to d+2r. Do not equate its r with the radical in general.
+3. The weight line for a fixed equality pair follows from H and
+   mds_css_transversal_groups v0.5.0, September 7, Proposition 3.1
+   (partial, 10.5281/zenodo.22647559). Apply the conductor lemma to
+   S and the power dual. Its MDS hypothesis is a conclusion of H.
+   No basis to claim H needed this earlier result.
+4. Keep the distance-two boundary with explicit provenance. R,
+   clebsch-cubic-phase v0.1.0 September 8, Theorem 1.1 already gives
+   the prime cubic zero-correction case of Prakash (P) Proposition
+   2.2(i–ii), including mixed terms, and allows sparse weights.
+   P goes further in degree, trace fields and corrections and calls
+   the cubic converse elementary, citing Saha (secondary only).
+   D Theorem 2 uses the sufficient direction at p≥5. Credit D for
+   doubling. R Propositions 1.2–1.3 yield equality in P Theorem 3.4
+   at n=2p, Kτ=p−1, d_Z=2. The translation example is non-MDS.
+   This interpretation is a deduction from R. It explains the need
+   for H's threshold. R does not give the general bound or rigidity.
+   P, R, D partial, dates and proof in the archived comparison.
+5. [[file:2026-12-16-extraction.org][One bounded extraction]] completed. The candidate at arbitrary
+   intrinsic slack classifies all full-support weights on a specified
+   projective GRS ambient via a reduced homogeneous fraction J/G.
+   It recovers H's construction and, using H, the equality witnesses
+   for t≥3 and d_Z≥3. No assertion that positive slack forces GRS.
+   Hold for [[file:../C1786/index.org][C1786]]. No approval inferred for a different paper.
+
+* Search limits and earlier credit
+Direct Zenodo phrase search found H outside the four returned OpenAlex
+citations to P. The earlier negative screen missed it. Neither graph
+was closed. For A,P,H,F,D,B as pinned in the archived comparison plus
+arXiv:2612.00419 below, case-insensitive line search on cached extracts
+=tavis|rudd|clebsch|strength.two trade|2176679[78]|2264755[89]|2266617[23]|diagonal isoduality|exact transversal logical groups=
+gave zero matches in each. See also the whitespace-normalized check
+there. The strongest related citation to suggest is R alongside P
+Proposition 2.2. This establishes neither prior awareness nor reliance.
+No external contact.
+
+* Additional pins
+Shared litcache keys, partial PDF reads using pdftotext lines and
+SHA-256. For P also 1171,1416. Unpublished Saha material unverified.
+- F, 10.5281/zenodo.24961661 v5, December 8, 8–45, 108–139,
+  391–392 plus q12_codes_v5/extremal/MDS_step_for_prop_class.md
+  (i–v) in the same deposit. ZIP MD5 6186cb10104704c0eb27997ba26a6daa,
+  SHA-256 54dd11f911b658a1f99f11d3024b66752ed281cabc691547c91831239f02daac.
+  PDF q12_codes_v5/paper/q12_paper.pdf hash in mds-precedence.org.
+  B 10.5281/zenodo.25245327 v2 additionally 242–265. D
+  10.5281/zenodo.25143543 v1.0 §2.3, 310–319. B,D hashes in the
+  archived comparison. No backdating claims to earlier versions.
+- arXiv:2612.00419v1, 75, 1381–85, 1570–77, subrank and extraction.
+  43b3711bd2d059baf5e3976221dfbfe53e436403d473a5fe29b54a82241060ea
+- arXiv:2612.16341v1, 499–510, 615–16, binary transversal T bound.
+  9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af
+- arXiv:2612.16818v1, 1384–92, 1501–02, conditional CSS bound.
+  12edb82bb536611e30ca8eddf9970dbbf435bde5e1ab98eab2844d147fb39bdc
+- Huang, Liu and Yu, 10.3934/math.2024661, published 2024, 9–14,
+  55–88, Theorem 1.1, polynomial division for Euclidean hulls.
+  553ce09e1c523df2e51bf8f559e1a2660643e24a125ac8c695de57901547fb78
+- Jingge Liu and Bocong Chen, 10.1109/TIT.2025.3591269,
+  abstract/metadata only, OpenAlex /works/https://doi.org/10.1109/TIT.2025.3591269
+  and Crossref /works/10.1109/TIT.2025.3591269. IEEE document 11087638
+  returned 202 without text. The abstract describes a direct sum of
+  GRS-like codes and a criterion for a GRS intersection. Essential
+  unresolved comparison since R=H ∩ w^(-1)(H^(t−1))^⊥.
+
+* Mystery ledger (ej + tt)
+The apparent freedom in equality weights disappears by the earlier
+conductor lemma. The distance jump is real by R. At positive intrinsic
+slack the numerator parametrizes functionals on the quotient. The
+extraction gives sharp sample constraints and a sufficient interpolation
+threshold δ≥k+1. C1786 owns independent proof checks and whether the
+intersection literature already gives the parametrization. No claim
+that the interpolation threshold is optimal.
+
+* Closing checklist
+This ledger supersedes the negative screens of [[file:../C1770/2026-12-16-audit.org][C1770]] and
+[[file:../C1776/2026-12-16-audit.org][C1776]]. Their historical ledgers and proofs remain unchanged.
+C1777 decision brief, card and Singleton charter flagged. No
+transversal-singleton-equality manuscript directory, release snapshot
+or public summary. Neither proposed alias occurs in papers/summary/README.md,
+papers/clebsch-cubic-phase/README.md or notes/main/sequence.org.
+No public change and no reopening of C1373.

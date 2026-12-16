@@ -72,3 +72,14 @@ audit (with pj if there's a clash)” in thread 01a28024-c15a-7753-8f73-4e91873a
 This approves the two scopes at afe0c9e35 and drafting in the proposed
 order. First run [[file:../C1783/index.org][C1783]] for transversal-singleton-equality and
 [[file:../C1782/index.org][C1782]] for cubic-phase-clifford-orbits. No publication decision.
+
+* Priority disposition after the approval
+:PROPERTIES:
+:ID: org:01a28096-61fb-7697-a46c-03074cd365aa
+:ADDED: [2026-12-16 Wed 13:41]
+:END:
+Hold drafting. [[file:../C1783/2026-12-16-audit.org][C1783]] found that He Theorem 2 already proves
+the rigidity result by the same method. The approval above is historical.
+[[file:../C1786/index.org][C1786]] tests a possible replacement and does not authorize a new scope.
+[[file:../C1782/2026-12-16-audit.org][C1782]] retains both cubic criteria after a bounded search.
+Credit prior product and single-site results as recorded there.
