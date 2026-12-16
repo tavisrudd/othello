@@ -113,4 +113,8 @@
 - [X] Portfolio check passed. README and ABSTRACTS match math-papers-summary
   2e611199428396b44df066fe7ffffa4e8fe9216d. A note dates the earlier
   prediction in the separate portfolio guide relative to this proof.
-- [ ] Push, publication and live deployment remain with Tavis.
+- [X] Tavis pushed both repositories. Verified the GitHub release and tag
+  v0.9.0 at c27fd8f and the portfolio main at 2e61119. Both live Pages
+  PDFs returned HTTP 200 as application/pdf and matched the two hashes
+  above. Zenodo lists v0.9.0 as record 25263800 under concept 24802771
+  with the revised abstract.
