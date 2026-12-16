@@ -544,3 +544,12 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Why it may matter.** This supplies a candidate for the arithmetic comparison left open in the earlier packet. Combined with that packet's limiting polynomial it bounds the actual finite-orbit subspace by one. It does not produce a cycle or change the earlier decision on a seed campaign.
 **Evidence.** Reasoned from the odd-exponent proof. The private cold review focused on the fifth.
 **Status.** Open lead.
+
+### 2026-12-15 — Radical parity on a pair of quadratics with a projective involution
+
+**Provenance.** C1705, notes/C1705/cycle.org, identity (1) and the split-coordinate disk at 19, and notes/C1705/all-conics.org, the two-step resultant test.
+**Was I looking for this?** No. The target was a pair of symmetric fifth functional equation signs on the Fricke family.
+**Observed.** For the unweighted prime-support parity of two quadratic forms exchanged by a projective involution, a four-step product can cancel every prime outside a finite determinant set exactly. The local switch uses the distinction between a prime occurring once and twice. Multiplicity parity would miss it.
+**Why it may matter.** For other pairs related by a rational involution this predicts two positive lower sign densities without an average-value theorem. The first discriminator is whether the trace-zero closing condition admits a nondegenerate rational solution with a determinant prime splitting the quadratic form and with nonzero top-left entry in the split basis.
+**Evidence.** Checked for the Fricke forms. Open outside that calculation.
+**Status.** Open lead.
