@@ -14,6 +14,9 @@ basis. Use the fifteen free orbits of the scalar group
 on archimedean places of U. Fourteen come from the
 complex places of K and one from its split real place.
 The remaining orbit has stabilizer of order two.
+Indeed complex conjugation has eigenvalues 1 and
+minus one, and \(\theta=a^{-2}b^3\) takes opposite
+signs on the two orderings. Weight complex logs twice.
 Choose one place v in each free orbit.
 
 Here is a formula by finite minima for a unit \(w_v\).

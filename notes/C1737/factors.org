@@ -28,7 +28,9 @@ quotient of the elliptic group factors through the
 determinant (elementary unipotents are commutators),
 and H surjects on determinants. At infinity the two
 real places of K give complex conjugation elements
-1 and minus one in Delta. Thus \(U_d\) has \(2d\)
+1 and minus one in Delta, since \(\theta=a^{-2}b^3\)
+takes values -1 and 1 on the ordered pairs
+\((1,-1)\) and \((-1,1)\). Thus \(U_d\) has \(2d\)
 real places if \(28/d\) is even and d otherwise.
 In the signed ratio the real count is zero and
 the complex count is 180. This gives the archimedean
@@ -46,7 +48,7 @@ has the following exponents using [[file:ordinary.org][the local inputs]].
   gives 30 plus 30.
 - At 11 the tame unipotent has a fixed line and
   one moving orbit. The stabilizer on the fixed
-  line acts trivially, giving two invariants and
+  line acts trivially on its inducing fibre, giving two invariants and
   exponent 28.
 - At 29 tame inertia is transitive on the lines,
   with stabilizer the scalars acting faithfully.
@@ -75,7 +77,8 @@ so the determinant lemma gives
 Each \(c_i=28/d\) except for real places becoming
 complex, where it doubles. There are d exceptions
 for d=2,14 and zero for d=4,28 by the two real
-places calculation. In order 28,2,14,4 the squares are
+places calculation. With \(r=28/d\) and k exceptions
+the square is \(r^{s_d-1}2^k(s_d-k/2)\). In order 28,2,14,4 the squares are
 \[
  434,\qquad 14^{31}\cdot4\cdot31,\qquad
  2^{237}\cdot217,\qquad 7^{61}\cdot62 .

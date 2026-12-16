@@ -92,7 +92,8 @@ The new span contains N and its quotient by N is
 exactly \(O/(\lambda)\), since the old units are
 independent and the pivot coefficient is one.
 Thus the lattice volume decreases by exactly 29.
-Other prime localizations are unchanged. This terminates
+Other prime localizations are unchanged. Repeat at the
+same prime until no nonzero relation survives. This terminates
 by the finite index in M, leaving fifteen units whose
 orbit lattice is saturated at 29. No freeness assumption
 on the ambient module is required.
