@@ -1,0 +1,187 @@
+#+title: C1677 · The discrete companion exponent and its local cost
+#+date: 2026-12-15
+
+* Finite statement
+:PROPERTIES:
+:ID: org:01a27c25-f8d2-7755-b9f1-21b984039375
+:ADDED: [2026-12-15 Tue 16:59]
+:END:
+
+Fix a finite real layer k of degree greater than one in
+[[file:tower.org][the companion theorem]]. For each of the two choices of M
+put \(F=kM\), \(A'=T'[1/29]/T'\), where T′ is the same
+twist by 3. Take a fixed exceptional support as there.
+Use the integral period valuation a′, polarized cotangent
+bound h₀ and ramification index e for this F. Set
+\[
+ c_F=\max_{v\ {\rm exceptional},\ v\nmid29}
+      \min\{b\ge0:29^b H^0(F_v,A')=0\},
+ \qquad B_F=c_F+\lfloor(a'+h_0)/e\rfloor .
+\]
+Use zero for an empty maximum. Then
+\[
+                      29^{B_F} S(F,A')=0,
+\]
+with S as in [[file:control.org][the restriction result]]. This is a bound by fixed
+data, with no uniformity claim as F varies. The groups
+defining the local cost are finite by absence of rational
+invariants and local finiteness. The formula can also be
+read using the 29-primary exponent of the cokernel on
+lattices of the simultaneous equations \((g-1)x=0\)
+for local generators g. Finitely many equations suffice
+since their rows span a submodule of a finite free module.
+
+* The local cost sees invariants alone
+:PROPERTIES:
+:ID: org:01a27c25-f8d2-7755-b9f1-21b89f397671
+:ADDED: [2026-12-15 Tue 16:59]
+:END:
+
+Let a discrete class have exact order \(29^j>1\).
+It lifts uniquely to \(H^1(F,T'/29^j)\) by the global
+invariant test. Its reduction modulo 29 is nonzero since
+it maps to the multiple by \(29^{j-1}\) of the original
+class. Choose a conjugation sign on which this remains
+true. The discrete conditions are invariant under this
+projection.
+
+Away from 29 the rational finite subspace is zero by the
+weight and Tate tests in the companion proof. Thus the
+local lift belongs to the boundary image of
+\(H^0(F_v,A')/29^j\). This is unramified wherever T′
+is unramified, and killed by \(29^{c_F}\) at every fixed
+exception. This is sharper than clearing arbitrary classes
+by the sum of two cohomology exponents in [[file:exponent.org][the general bound]].
+
+At 29 choose a rational finite preimage x of the local
+discrete class. Then \(29^j x\) lifts to an integral finite
+class y. Under \(t\mapsto t/29^j\) its reduction maps to
+the given discrete class. Any discrepancy between the
+reduction and the chosen local lift lies in the same
+boundary image as above. Every such boundary is the
+reduction of an integral torsion class, obtained by taking
+the coboundary of a rational lift of the invariant.
+Consequently the chosen lift is itself the reduction of
+an integral finite class, and is torsion crystalline in
+[−3,2] by the same lattice argument as in [[file:assembly.org][the direct proof]].
+
+Apply the [[file:dual.org][exact-depth test]] to this *unmultiplied* sign
+class. The scalar at t kills the local class and all the
+affine arguments of the companion proof apply. They only
+need primitivity at depth j. The law at \(L=ej\) detects
+the primitive localization with order at least
+\(ej-a'-h_0\) in uniformizer units whenever positive.
+Now multiply the class by \(29^{c_F}\). If \(j>B_F\)
+the pairing at the selected place is still nonzero, even
+after choosing the final additive character to detect the
+multiplied value. All others vanish by local clearing,
+unramifiedness and crystalline orthogonality. This is
+impossible by reciprocity.
+
+At places over 2,3,11 the local contribution is zero.
+Pass to \(kF_0\) where T′ becomes T and the completions
+are the original biquadratic ones by complete splitting
+in k. The four-prime calculation in [[file:exponent.org][the local tests]]
+excludes residual invariants there. At t use the
+nonidentity scalar directly. A further exceptional prime
+contributes nothing whenever its residual invariants vanish.
+
+* Descent
+:PROPERTIES:
+:ID: org:01a27c25-f8d2-7755-b9f1-21b7e2bc7c19
+:ADDED: [2026-12-15 Tue 16:59]
+:END:
+
+Quadratic restriction followed by trace is multiplication
+by two. The two signs for each F therefore give an exponent
+bound over k for d=3 and for the product of 3 with the square class defining M.
+Take the smaller bound for 3. The same bounds hold over
+any subfield of k, including the rationals, by [[file:control.org][exact restriction]].
+They also hold for twists over the rationals by any character
+factoring through k. Restriction to k on global cohomology
+is injective by absence of invariants there, trivializes the
+character, and preserves the discrete finite conditions.
+Tensor with its coefficient integers, using freeness.
+
+The bounds control exponents, not orders. In particular a
+vanishing verdict for a particular discrete group would
+follow from \(B_F=0\) for a covering F. The period and
+adjoint valuations have not been evaluated.
+
+* Removing the local cost by choosing the tail
+:PROPERTIES:
+:ID: org:01a27c26-ef3a-732c-888a-7c846c638ee1
+:ADDED: [2026-12-15 Tue 17:00]
+:END:
+
+We may arrange \(c_F=0\) for the support needed for
+reciprocity, simultaneously for every k and both M. This is
+an existence refinement of the tower construction. It need
+not hold for arbitrary fixed choices of exceptional level.
+
+1. In the prime supply in =odd-symmetric-nonvanishing=
+   impose trace zero and determinant one on E[29] as well,
+   even for steps of order prime to 29. Over the solvable
+   auxiliary field D first adjoin the 29th roots of unity.
+   For the singleton curve E both individual images over
+   this enlarged solvable field are special linear by
+   perfectness and determinant. For \(\ell\ne29\) the
+   simultaneous image is their product. Indeed each
+   nontrivial quotient of either special linear group
+   has its projective simple group as a composition factor
+   and the two simple orders differ. Apply Goursat.
+   For \(\ell=29\) use just one copy. Prescribe the same
+   determinant-one order-four matrix in each factor and
+   apply Chebotarev as before. The infinite supply used
+   for finite correction is intact. In particular every
+   prime ramifying in k has order-four roots modulo 29.
+   Its residue degrees in F divide twice an odd number.
+   The residual eigenvalues on T′ over the rationals
+   have order four, also after the quadratic sign. Raising
+   them to any of these residue degrees never gives one.
+   This handles all prolongations, even in the mixed tower.
+
+2. To make the integers of F principal after localization,
+   choose representatives of every ideal class among primes
+   of F of absolute degree one where \(E'[29]\) has
+   Frobenius −I. Indeed the Hilbert class field intersects
+   the residual field trivially over F. The intersection
+   is abelian, so lies in the cyclotomic determinant field,
+   totally ramified at 29 over F and with no nontrivial
+   unramified subextension. Use Chebotarev over F with
+   the prescribed ideal class and scalar. Degree greater
+   than one has density zero. Avoid all previously chosen
+   rational primes and ramification. The rational prime
+   splits completely in F by normality. At every conjugate
+   prime the scalar is the same since E′ is rational.
+   On the twisted fifth power −I still acts by −1.
+   Add all prolongations of these rational primes to B.
+
+3. It suffices to take for B those primes together with
+   2,3,11 and ramification of k. Keep t separate. At every
+   other prime the original rational representation has
+   the good unramified factor. At each unramified cyclic
+   step the norm lift of the unitary spherical principal
+   series gives the good factor as in [[file:start.org][the strong lift]].
+   The splitting character has no other conductor.
+   The [[file:period-extension.org][first descent]] retains the unramified tests,
+   including at the finitely many proper-twist exceptions
+   by treating them as designated spherical variables.
+   Principal correction now works with this B, all good
+   lattice indicators survive outside B and t, and one
+   place over two suffices for neatness. Thus the even
+   levels in the graph need no further exceptions.
+   Exclusions used only for weak transfer, the density
+   tests or the adjoint bound need not be removed from
+   the good reduction argument. At those primes the even
+   graph class is unramified by the same local PEL proof
+   as in [[file:tower.org][the support argument]]. Its integral restriction
+   to inertia vanishes by purity and torsion-freeness.
+   This uses the contracted class on the even factor,
+   independently of a description of the odd transfer
+   at that prime.
+
+Together with the original four tests this leaves only
+\(a'+h_0\) in the inequality \(ej\le a'+h_0\).
+This does not assert that adding class representatives
+leaves either global cost unchanged.
