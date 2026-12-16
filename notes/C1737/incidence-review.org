@@ -1,0 +1,108 @@
+#+title: C1737 | Referee report on the incidence norm
+#+date: 2026-12-16
+
+Fresh read of incidence.org, Git blob e87a8194177a46f56025d39386fe89682e887c3b.
+The session record gives gpt-6.3-astra in turn_context and
+01a27f8f-86de-7771-be2c-6661c979932f in session_meta.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f90-904d-73bb-97b5-ef048605f7ca
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+The note identifies the annihilator of the desired ray characters
+with a single image of an extension and norm correspondence. It also
+separates the reflected virtual-unit kernel into a unit image and an
+ordinary class kernel.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f90-904d-73bb-97b5-ef03e0e9c183
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+The equality gives a finite target even before imposing the two
+detectors. In particular the unbounded choice of auxiliary primes can
+be eliminated without a generation assumption. Computing the class
+kernel or certifying generation remains necessary for a numerical
+bound. I assessed the deduction conditional on the local comparison
+in C1733/ray.org. This read does not certify its crystalline inputs
+or assess priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f90-904d-73bb-97b5-ef0287ec2bca
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+The intersection of H with the opposite stabilizer is T. For
+diag(a,1/a) the scalar modulo the reflected torus is a^5, since
+theta' is a^5 on this diagonal and is the identity on scalars.
+The original torus gives a^(-5). Both character sums vanish over
+the integral coefficient ring. The two Weyl conjugations of n(s)
+are identical, so the same lower left entry works in both products.
+
+For a prime of the source field over the base of a norm, every prime
+above it appears in the product of conjugates with multiplicity e f,
+where e and f are the relative indices in the source over that base.
+Extension to L contributes the remaining ramification factor. This
+justifies the identity even away from unramified primes. At 29 the
+two exponents are coprime to 840, so the relative ramification indices
+in J are one on both sides. Equal ray depths work in both directions.
+
+For transfer take the lower representatives h_t = w n(t) w^(-1).
+Then h_t^(-1) w = w n(-t), differing from (n(t) w)^(-1) by -I.
+Its conjugation changes the character value by a minus sign, matching
+the bracket to the odd power 23. Kummer transport instead uses the
+actual matrices n(t)w of determinant one, yielding minus the log of
+Ax. The two signs are consistent.
+
+The scalar convention pairs the projected class groups with the
+characters satisfying positive equivariance. AB=p ensures that the
+quotient is already killed by p. Equality of annihilators therefore
+gives precisely the asserted image modulo p. Restriction detects the
+induced classes by the central involution and detects the transferred
+character since the torus kills N-coinvariants. For Kummer descent,
+the invariants in Hom(N,mu_p) vanish by the indicated weight mismatch.
+Finally, division by p takes place on the torsion-free unit lattice.
+Applied on the opposite side this gives exactly the correction needed
+to lift a class kernel element. No division in a class group is used.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f90-904c-754c-bdc9-5d86befc5868
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+The progression from integral identities to the two dual descriptions
+is effective. The transfer paragraph is the one place where a reader
+must reconstruct a coset convention to check a sensitive sign.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f90-904c-754c-bdc9-5d8554924ee8
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+None under the stated local hypotheses.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f90-904c-754c-bdc9-5d8436798bed
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+Give h_t and h_t^(-1) w explicitly in the transfer paragraph. Mention
+theta' and theta on diag(a,1/a) when computing the two sums. These
+additions would make the choice of opposite line easier to audit.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f90-904c-754c-bdc9-5d83f75344e8
+:ADDED: [2026-12-16 Wed 08:55]
+:END:
+
+Accept as a conditional reduction with minor expository polish. The
+integral identities and the exact kernel calculation support this
+use independently of any proposed arithmetic computation.
