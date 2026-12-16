@@ -1,0 +1,77 @@
+#+title: sym5-fano-second-fibre · editorial disposition, 16 December 2026
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a280f7-194e-7662-8852-386c93ddcc8d
+:ADDED: [2026-12-16 Wed 15:26]
+:END:
+
+- [X] Frozen f4479e248 with PDF, both evidence bundles, checks and
+  maps. Both journal-style reports were cold with no earlier reports,
+  audience or brief. See [[file:brief.org][approved revision]] for baseline and scope.
+- [X] Verified gpt-6.3-astra in turn_context and path in session_meta,
+  01a280f2-7558-7be1-ba57-1feb0b7a6f32 (math) and
+  01a280f2-8b1e-78f0-8749-2343c18c7778 (reader). Independent contexts,
+  same model. Each inferred arithmetic geometers, order two by one
+  class and a twist, then a conditional height comparison. Each
+  recommended minor revision. Neither repeated the summations.
+- [X] Calibrated follow-ups to both with the brief. Reader found no
+  mismatch with the charter or exemplars. Mathematical referee approved
+  the revisions in 3d197cac9. No outstanding blocker.
+- [X] Kept the title, journal plan and period normalization. Checked
+  the new lede against thm:order, the graph and the finite moment proof.
+  Approximate prose counts 3385 to 6275 from abstract through main
+  body using the same alphabetic-word filter excluding inline and
+  displayed math, tables, commands and appendices. Growth comes from
+  the proofs at 89, both local calculations and the torsion repair.
+  Kept the standalone numerical comparison as a separate inference.
+- [X] No visual companion. Rendered 18 pages, inspected the contact
+  sheet, opening theorem, dependency table, graph and uniform bound.
+  PDF build reports no unresolved citations, references or overfull lines.
+- [X] Verified original references against local tagged comparison
+  PDFs, corrected family Proposition 8.1 and height references, and
+  checked cited conventions. For imported results use the companion
+  proofs and C1797 record. No new priority verdict.
+
+* Issues owned by this revision
+:PROPERTIES:
+:ID: org:01a280f7-194e-7662-8852-386bddafc980
+:ADDED: [2026-12-16 Wed 15:26]
+:END:
+
+- M1 · prop:criterion, substantive. Assuming values of local factors
+  did not justify the global dyadic torsion bound. Used the inertia
+  computation at three and the two exchanged cubic weight lines on
+  both lattices. The referee rechecked the proof. Closed.
+- M2 and L2 · prop:transfer, substantive. Named the weight-zero odd
+  representation, polarised coset, conormal ideal and singular
+  coordinate map. Added a short proof map. Closed on source recheck.
+- M3 and L1 · thm:order, substantive. Counts alone do not determine
+  the logarithms. Specified both, distinguished retained sums from
+  portable verification, and located geometry and enumeration checks.
+  Both evidence bundles passed. Closed.
+- L3 · introduction, graph and calibration. Explained why a positive
+  derivative leaves two possibilities, clarified multiplication by
+  nine, removed the inference about sharpness from midpoint agreement.
+  Corrected the direct relative bound, row reference and the
+  independence of the local factor identity at 29. Closed.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a280f7-194e-7662-8852-386a9c6f55d0
+:ADDED: [2026-12-16 Wed 15:26]
+:END:
+
+- [X] Approval and review recorded on C1798. Revised authority
+  3d197cac9. Portable checks, claim correspondence and clean PDF match
+  passed with make release-check. Graph geometry and full line replay
+  used the public scripts, reproducing both markings. Twist corruption
+  tests passed. No new billion-term summations. The new claim is
+  computer-assisted and has no Lean coverage. No rank upper bound.
+- [X] Standard disclosure matched sym5-fano-selmer after whitespace
+  normalization. The baseline author, license, citation, disclosures
+  and DOI fields match. The Zenodo versions endpoint confirmed
+  24886283 as concept, 24886284 as initial and v0.4.2 as latest.
+  Existing Pages navigation retained. All new checksum paths tracked.
+  Export plan 83 files, audit zero findings. Summary check passed
+  at fbb17d158. Local replay, commit and tag recorded after sync.

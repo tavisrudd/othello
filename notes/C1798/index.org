@@ -42,3 +42,5 @@ Own notes/C1798, papers/sym5-fano-second-fibre, matching summary entry and guard
 :END:
 
 Prepare the approved [[file:brief.org][revision]], review, validate and export locally.
+
+[[file:review.org][Checks and referee disposition]].
