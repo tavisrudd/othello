@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1719
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued from C1717 proof and priority recommendation.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 20:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 21:09]
+  Note: Both cold checks passed after a range correction. Stronger geometric bound and prior colored-order criterion recorded. Priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,19 @@ Adversarial review of the five- and six-order thresholds and Betti transfer
 
 Private notes/C1719, corrections to the reviewed private C1717 records and lifecycle paths. Independent referee checks and targeted priority comparison. No manuscript edits.
 
-* TODO Adversarial review of the five- and six-order thresholds and Betti transfer
+* DONE Adversarial review of the five- and six-order thresholds and Betti transfer
 :PROPERTIES:
 :ID: org:01a27d01-a7f3-7308-997d-bcd5699524c3
 :ADDED: [2026-12-15 Tue 20:59]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 21:09] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Review [[file:../C1717/five.org][five.org]], six.org and consequences.org, challenge all logical dependencies, and record the priority gaps.
+
+[[file:audit.org][Review disposition and priority ledger]] · [[file:graph.org][Graph referee]]
+· [[file:betti.org][Betti referee]] · [[file:orders-lit.org][Order literature]] · [[file:geometry.org][Sharper error]]
+· [[file:orientation.org][Matching criterion]] · [[file:covering.org][Colored orders and poset products]].

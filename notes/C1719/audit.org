@@ -1,0 +1,194 @@
+#+title: C1719 • Independent review and priority disposition • 2026-12-15 • private
+
+One full external preprint read, six partial primary texts and
+one secondary-only attribution in this pass. Previous C1715 and
+C1717 records retain their own coverage. Two fresh referees read
+the research arguments separately. Both recommend acceptance with
+minor revisions within their respective scopes. Priority is open.
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27d0a-582f-779d-8040-e8c8906e6079
+:ADDED: [2026-12-15 Tue 21:09]
+:END:
+
+- [[file:graph.org][Graph report]]. Both thresholds survived reconstruction.
+  Clarified simple graphs, incidence order, strict comparisons,
+  proper sign cuts and the AFT citation in C1717/five.org. The
+  combined presentation should give the two-completion test before
+  the trees and suppress forced branches. No manuscript drafted.
+- [[file:betti.org][Betti report]]. The finite identity in C1717/consequences.org
+  needed n≥5. The n=4 contradiction is real. Corrected the range,
+  supplied the smaller values, and separated preprint and publication
+  numbering. The asymptotic conclusions and simultaneous attainment
+  survived. The referee assumed the graph result and imported algebra,
+  and did not review the scalar experiment. Review changes at 4b2e9cc1b.
+- The two reports were cold reads. Subsequent directed questions on
+  the geometric argument were separate and do not constitute a
+  third cold read.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27d0a-582f-779d-8040-e8c784ade8ec
+:ADDED: [2026-12-15 Tue 21:09]
+:END:
+
+1. Graph density. Keep the exact numbers of repeatable classes,
+   36 and 1298, and their extremal consequences as the headline
+   candidates. The AFT bounds and ordinary clique counts are prior.
+   See [[file:../C1717/audit.org][the earlier ledger]] and [[file:orders-lit.org][independent orders search]].
+   No matched statement of these two sharp thresholds in the inspected
+   passages. This is a bounded assessment. The argument for extending
+   intersecting families must explicitly credit Janzer.
+2. Colored orders. Dong–Wang Lemma 2.3 already uses precisely this
+   sufficient condition at two colors. Their Proposition 4.3 uses
+   first-difference membership orders. Do not claim either device.
+   [[file:covering.org][The restricted converse]] makes the thresholds exact for
+   injective singleton levels. It gives a uniform answer for r colors
+   and 2r axes. It does not establish necessity for arbitrary
+   coverings or settle any remaining product-dimension conjecture.
+3. [[file:geometry.org][Geometric proof]]. The local bracketing argument reduces
+   the error to O_d(n^{k−1/(d−1)}). For graph edges use exponents
+   7/4 and 9/5 respectively. This proof can replace the earlier
+   counting argument, which remains correct. Both readers checked
+   the radius method. The graph reader also supplied the disjoint
+   positive supports refinement.
+4. [[file:orientation.org][Orientations]]. Janzer Theorem 3 handles one maximal
+   family per color. A sign cut allows a flip edge per color,
+   yielding the matching criterion by the bipartite cover theorem.
+   This is a deduction for a stronger variant. General orientations
+   need not give orders. Beyond six axes it remains to compare the
+   signed order maximum to this matching upper bound.
+5. Betti maxima. The deformation and face-vector reduction are prior.
+   The five-variable coefficients follow from the graph result and
+   AFT (8). The leading-order finite optimization in arbitrary fixed
+   dimension is a distinct candidate. Keep it separable from the
+   graph proof. The central formula does not turn the graph coefficient
+   into a six-variable top coefficient. No current priority clearance.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a27d0a-582f-779d-8040-e8c621f3d523
+:ADDED: [2026-12-15 Tue 21:09]
+:END:
+
+The following supplements the version and hash ledger in
+[[file:orders-lit.org][the independent search]]. All PDF reads used shared-cache text.
+All conclusions on the new results are our own deductions.
+
+- Full text. Janzer, [[https://arxiv.org/abs/2010.04450v1][A note on the orientation covering number]],
+  arXiv:2010.04450v1, all three pages including Lemma 4 and
+  Theorem 3 proof. Hash in orders-lit.org. This upgrades the parent
+  assessment only. The journal DOI below seeds the graph check,
+  with no transfer of theorem numbering to that version.
+- Partial. AFT published 1999 and Incidence Posets and Cover Graphs
+  v1, two PDFs with exact passages, keys and SHA-256 in orders-lit.org.
+  Hoşten–Morris 1999 thresholds secondary only through AFT §4 in
+  that record. The earlier journal abstract access in C1717 stands.
+- Partial. Bayer, Peeva and Sturmfels, [[https://doi.org/10.4310/mrl.1998.v5.n1.a3][Monomial Resolutions]],
+  published 1998 PDF, key 10.4310/mrl.1998.v5.n1.a3, SHA-256
+  89f8747392c7a10e0487dd876c22464afae2a5553161b2403d2f8d9ee3751973.
+  Header and opening, Corollary 3.3, proof ending before Corollary
+  4.4 and statement, Corollary 5.5 with proof, §6 through Lemma 6.1
+  and Corollary 6.2 with proof. Cite Corollary 3.3 for quotient
+  indexing. The preprint's deformation and triangulation numbers
+  changed. See C1717 for the earlier preprint read.
+- Partial. Björner, [[https://doi.org/10.1007/s004540010026][Face Numbers of Scarf Complexes]],
+  published 2000 PDF, key 10.1007/s004540010026, SHA-256
+  9936a2d1e7ec1cee95f655daf3dcc3279941c1d224d23d6b44f60b001343ed9c.
+  Title, abstract through the f-vector relations, term screen for
+  upper bounds and lattice ideals. The input here is a lattice
+  construction with orbit counts. No full comparison inferred.
+- Partial. Dong and Wang, [[https://arxiv.org/abs/2609.31441v1][The Kelly–Trotter conjecture and dimension
+  of poset products]], arXiv:2609.31441v1, SHA-256
+  caa1f50b2185fa31dbf7e3a6140860604cf3867e2448edaf089ddaadd111ef70.
+  Introduction on Theorem 4.6, §2 Definition 2.1 through Lemma 2.4
+  including the linear-order proof, §3 opening and Lemma 3.1 with
+  lexicographic construction, §4 dimension comparison and opening
+  of §4.2 including Proposition 4.3 membership-order passage,
+  Theorem 5.6 and proof opening, references 10,12,13,18.
+- Partial. Felsner, Mütze and Wittmann, [[https://doi.org/10.1007/s11083-025-09710-3][Order Dimension, Grids,
+  and Products]], published 2025 PDF, key 10.1007/s11083-025-09710-3,
+  SHA-256 e1facceeb72062803dc9f1e10e4c5aad446de72dd65a305c03ac19d49669a640.
+  Title and abstract opening, Definition 20, Theorem 21 statement
+  and proof opening. Used the stated product inequality.
+
+* Search and graph checks
+:PROPERTIES:
+:ID: org:01a27d0a-582f-779d-8040-e8c57ee4a5c3
+:ADDED: [2026-12-15 Tue 21:09]
+:END:
+
+Crossref title lookups. First three titles and DOIs per query.
+Select exact titles to retrieve the author-matched journal record.
+: https://api.crossref.org/works?query.title=Monomial%20resolutions&query.author=Bayer%20Peeva%20Sturmfels&rows=3&select=title,DOI
+: https://api.crossref.org/works?query.title=A%20note%20on%20the%20orientation%20covering%20number&query.author=Janzer&rows=3&select=title,DOI
+
+DOI and W substitutions below. Crossref is-referenced-by-count,
+OpenAlex cited_by_count / meta.count / number returned, Semantic
+Scholar citationCount / number returned. Only successful HTTP replies
+with the expected parsed fields counted, including CR zero. Graphs
+disagree and OA header discrepancies remain. No closure inferred.
+: https://api.crossref.org/works/{DOI}
+: https://api.openalex.org/works/https://doi.org/{DOI}
+: https://api.openalex.org/works?filter=cites:{W}&per_page=200&select=id,doi,title
+: https://api.openalex.org/works?filter=cites:W3037745584&per_page=200&select=id,doi,title&page=2
+: https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount,citations.title
+
+| DOI | W | CR | OA | S2 |
+| 10.4310/mrl.1998.v5.n1.a3 | W3037745584 | 121 | 253/238/238 | 235/235 |
+| 10.1016/j.dam.2021.08.006 | W3092517483 | 0 | 2/1/1 | 1/1 |
+
+For Janzer both returned titles were Dong–Wang. For BPS all returned
+titles screened by Python re.search, re.I, 28 OA and 24 S2 hits.
+Lowercase, delete [^a-z0-9] for display deduplication. Inspect for
+general fixed-generator upper bounds and directly related geometry.
+: extrem|upper bound|maximum|maximal|scarf|betti number|orthogonal surface|outer corner|bounded dimension|incidence poset|order dimension
+
+Web, long responses. Initial title/URL prefixes with selective
+snippets, screened/returned blocks including duplicates. Look for
+the same extremum, numerical formula or direct supporting sources.
+: 4/13 "upper bound problem" "monomial ideals" maximal Betti numbers fixed number generators Bayer Peeva Sturmfels Agnarsson
+: 4/15 "Betti numbers" "Agnarsson" monomial ideals extremal upper bounds Scarf complexes five variables asymptotic maximum vertices
+: 4/14 "maximum number of edges" "bounded dimension" maximum number of faces minimal free resolutions 5-variables maximal Betti monomial ideal number generators
+: 4/13 "maximal Betti numbers" "Scarf" ideals generator n variables upper bound generic ideals order dimension
+: 6/13 "Face numbers of Scarf complexes" monomial ideals extremal upper bound dimension
+: 4/13 "orthogonal surfaces" Scarf "number of edges" 5 dimension maximal face numbers Betti monomial
+: 4/13 "Orthogonal Surfaces" 5 "upper bound" face numbers incidence graph dimension Felsner Kappes
+: 4/17 "Upper Bound Problem" monomial ideals number generators resolution maximum dimension five Agnarsson first syzygies minimal generating sets 2025
+: 3/7 "The Kelly--Trotter conjecture" orientation covering number Janzer Hosten Morris product
+: 4/12 "order dimension, grids, and products" Felsner covering property dimension linear orders arxiv
+: 4/7 "covering property" "incidence poset" Kelly Trotter Rm dimension coloring Dong Wang 2026 Lemma 2.3
+: 4/8 "The Kelly-Trotter conjecture" incidence posets (r,s)-covering colorings maximal families 2026
+: 4/7 "covering property" "incidence poset" complete graph Reuter colored linear orders singleton injective vertex covering product dimensions 2026 1298
+: 4/14 "covering property" Kelly Trotter poset "colorings" orders incidence dimension product Reuter graph sharp threshold arxiv Janzer
+: 4/14 "orientation covering" maximal intersecting families graph matching Janzer edge orientations flip graph complementary pairs two colors
+: 4/7 "The Kelly–Trotter conjecture" Dong Wang products 2026 order dimensions "covering" extremal incidence posets improvement
+
+Earlier screens and omissions in C1715 and C1717 stand. MathSciNet
+NOT COVERED (institutional), Google Scholar NOT COVERED (automated
+access), zbMATH Open outside this pass. The most important unresolved
+screen is covering properties with injective singleton levels under
+different terminology. The exact later status of the signed matching
+problem is also open.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27d0a-582f-779d-8040-e8c4cb6c1213
+:ADDED: [2026-12-15 Tue 21:09]
+:END:
+
+- Settled. The exponents in the original purge were artifacts of
+  counting every obstruction separately. Neighboring rank witnesses
+  with disjoint supports give a stronger bound without enumerating
+  obstruction families. No assertion that this error is sharp.
+- Settled. The matching criterion explains the parity bound and
+  isolates the extra transitivity needed in the order construction.
+  It also identifies a direct overlap in the covering literature.
+- Open. Does a maximum matching admit a transitive construction in
+  higher dimensions? Do tied levels increase the two-color covering
+  thresholds? Neither is required for 36 or 1298.
+- Recommendation. A private editorial brief centered on the two
+  graph thresholds is now justified. Before manuscript priority
+  language, check the remaining product and orientation literature
+  with the new terminology. No incidental discovery outside scope.
