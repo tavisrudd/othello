@@ -178,7 +178,7 @@ coordinates of \(k_2ju_i\), and denote the Witt basis by
 At least one of \(x_1,x_2\) is a unit. Otherwise the
 nondegenerate plane of the first two columns on the W
 side would reduce into the degenerate plane
-\(e_+^\perp\). The two-fold and three-fold wedges
+\(e_-^\perp\). The two-fold and three-fold wedges
 multiplied by \(p^n\) are primitive, as witnessed by
 the coordinates containing \(e_+\) and only U vectors
 beside it. Their reductions modulo \(p^m\) are therefore

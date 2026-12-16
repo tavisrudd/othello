@@ -16,7 +16,7 @@ label fields. Write \(N_i=\sum_a\sigma_i^{-a}\),
 \((\sigma_i^a-1)D_i=aN_i\). Take the ordinary cycle Z
 and determinant-zero marked cycles \(Z_i,Z_j,Z_{ij}\).
 
-Let \(S_i=\sigma_j^{c_i}\) be the permutation of j-labels
+Let \(S_i=\sigma_j^{t_i}\) be the permutation of j-labels
 by geometric Frobenius \(X_i\) on the selected branch.
 Inverse geometric Frobenius on the conjugate gives the
 same permutation. Scaling an active axis by \(\pi^{-1}\)
@@ -30,7 +30,10 @@ The two paths on auxiliary torus constants give \(f^*=U_1\).
 On the zero-dimensional unitary set these act on point
 classes by geometric Frobenius and inverse uniformizer
 translation respectively, the latter by pullback.
-The determinant has exactly this target datum.
+The determinant has exactly this target datum. Use canonical
+determinant reciprocity at every level. The rank-one calculation
+checks the convention, without needing a uniform spreading bound
+for a varying torus.
 
 For the positive polynomial \(H_i(T)\) put
 \(P_i(T)=-T^{-3}H_i(T)\), \(P_i=P_i(1), P'_i=P'_i(1)\).
@@ -41,7 +44,7 @@ so cancellation holds with the common factor
 \(S_i^{6-b}\). The survivor has b=3 and sign minus.
 Thus
 \[
- N_i D_j Z_{ij}=P_i D_j Z_j+c_i P'_i P_j Z,\qquad
+ N_i D_j Z_{ij}=P_i D_j Z_j+t_i P'_i P_j Z,\qquad
  N_i N_j Z_{ij}=P_iP_j Z .                                  \tag{1}
 \]
 The square of the augmentation kills \(D_j\), so just
@@ -61,8 +64,8 @@ on cycles let K lift eZ, \(J_i\) lift \(eD_i Z_i\),
 \(J_j\) lift \(eD_j Z_j\), L lift \(eD_iD_j Z_{ij}\).
 They exist by concentration. Put
 \[
-    B_i=P_i J_j+c_iP'_iP_jK,\qquad
-    B_j=P_j J_i+c_jP'_jP_iK,\qquad B=P_iP_jK .
+    B_i=P_i J_j+t_iP'_iP_jK,\qquad
+    B_j=P_j J_i+t_jP'_jP_iK,\qquad B=P_iP_jK .
 \]
 For g of label exponents a,b the expressions
 \[
@@ -72,7 +75,7 @@ For g of label exponents a,b the expressions
 are absolute by (1) and become cocycles after projection.
 Indeed \((g-1)K\) is absolute and
 \[
-   (g-1)B_i-bB=P_i E_j(g)+c_i P'_iP_j(g-1)K
+   (g-1)B_i-bB=P_i E_j(g)+t_i P'_iP_j(g-1)K
 \]
 is absolute and killed. The cross terms of ab cancel
 the two B contributions in the cocycle identity.
@@ -96,14 +99,14 @@ Write \(X=X_i\) and
 with polynomial division before evaluation. The actual
 split correspondence identity gives \(P_i=(X-1)D(X)\)
 on that limit. Use the local Frobenius lift in \(E_j\),
-so its j-exponent is \(c_i\). Then
+so its j-exponent is \(t_i\). Then
 \[
- B_i=D(X)E_j(X)+c_i(D(X)+P'_i)P_jK .
+ B_i=D(X)E_j(X)+t_i(D(X)+P'_i)P_jK .
 \]
 But \(P'_i=3H_i(1)-H'_i(1)\) and \(D(1)=H'_i(1)\),
 so the second term equals
 \[
-   c_i P_j\left((D(X)-D(1))/(X-1)-3D(X)\right)(X-1)K .
+   t_i P_j\left((D(X)-D(1))/(X-1)-3D(X)\right)(X-1)K .
 \]
 This term is killed by \(\mu\) because \((X-1)K\)
 is absolute and all the displayed operators commute.
