@@ -69,7 +69,8 @@ def generate(root, out, page, papers, paper_titles):
          'A parity bit is 1 where the two blocks differ and 0 where they agree. Start with 0110 from drive 3. Flip each bit where drive 4 shows a 1. This gives 1011. The operation is called exclusive OR (XOR).',
          'Each drive can serve one read per round. Each reader needs an independent recovery, with no caching or sharing. The paper’s one-bit example runs in parallel across four bits.'),
     ]
-    jumps = ''.join(f'<a href="discover/#{key}">{n:02}　{short}</a>'
+    numerals = ('I', 'II', 'III')
+    jumps = ''.join(f'<a href="discover/#{key}"><span>{numerals[n-1]}</span>{short}</a>'
                     for n, (_,key,short,*_) in enumerate(experiments, 1))
     html = [f'''<div class="discovery"><h1>Discover</h1><div class="jump-list">{jumps}</div>''']
 
@@ -101,8 +102,10 @@ def generate(root, out, page, papers, paper_titles):
                           'no three on a line. Away from the vertices, there are exactly ten points where '
                           'three joining lines meet.</p>')
         html.append(f'''<section class="exhibit" id="{key}">
-<div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
-<h2>{title}</h2><p class="finding"><strong>{escape(finding)}</strong></p>{definition}
+<div class="chapter-opening">
+<div class="chapter-label"><span>{numerals[n-1]}</span><div class="eyebrow">{escape(field)}</div></div>
+<h2>{title}</h2></div>
+<div class="story"><p class="finding"><strong>{escape(finding)}</strong></p>{definition}
 <p class="setup">{lead}</p><p class="task">{task}</p>{inset}
 <details><summary>{why}</summary><p>{answer}</p></details>
 <div class="dest">{destinations(links)}</div></div>
