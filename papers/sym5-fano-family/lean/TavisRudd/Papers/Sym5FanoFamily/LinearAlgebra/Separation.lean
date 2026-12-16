@@ -95,4 +95,30 @@ theorem diagonal_obstruction [Nontrivial M] (f : N →+ M) (hf : Function.Surjec
   obtain ⟨n, hn⟩ := h (x, y)
   exact hxy ((congrArg Prod.fst hn).symm.trans (congrArg Prod.snd hn))
 
+/-- A single element with a fixed line determines the commutant.
+An equivariant endomorphism acts by a scalar on that line, hence
+on the whole irreducible representation. -/
+theorem scalar_of_fixed_line (ρ : Representation (ZMod p) G M)
+    [Representation.IsIrreducible ρ] (u : G) (v : M) (hv : v ≠ 0)
+    (hu : ρ u v = v) (hline : ∀ x, ρ u x = x → ∃ a : ZMod p, x = a • v)
+    (L : M →ₗ[ZMod p] M) (hc : ∀ g x, L (ρ g x) = ρ g (L x)) :
+    ∃ a : ZMod p, ∀ x, L x = a • x := by
+  obtain ⟨a, ha⟩ := hline (L v) (by rw [← hc, hu])
+  let W : Subrepresentation ρ :=
+    { toSubmodule := LinearMap.ker (L - a • LinearMap.id)
+      apply_mem_toSubmodule := by
+        intro g x hx
+        change L x - a • x = 0 at hx
+        change L (ρ g x) - a • ρ g x = 0
+        rw [hc, sub_eq_zero.mp hx, map_smul, sub_self] }
+  have h : v ∈ W.toSubmodule := sub_eq_zero.mpr ha
+  rcases eq_bot_or_eq_top W with hw | hw
+  · rw [hw] at h
+    exact (hv h).elim
+  · refine ⟨a, fun x => ?_⟩
+    have hx : x ∈ W.toSubmodule := by
+      rw [hw]
+      exact Submodule.mem_top
+    exact sub_eq_zero.mp hx
+
 end TavisRudd.Papers.Sym5FanoFamily.Separation
