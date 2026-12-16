@@ -40,7 +40,7 @@ of N span \(\mathfrak{sl}_2\). Taking p-th powers gives every deeper
 congruence quotient. Closedness and the cyclotomic determinant give
 the full integral image. Over F the commutator subgroup survives
 by abelian restriction. The cyclotomic determinant is unrestricted
-since F is unramified at p. Thus F is disjoint from the entire elliptic
+since F is unramified at p. Thus F is disjoint from the entire p-power elliptic
 division tower. Over \(F(\mu_p)\) the residual special linear image
 still acts absolutely irreducibly on the fifth symmetric power, by
 the two elementary groups on binary quintics.

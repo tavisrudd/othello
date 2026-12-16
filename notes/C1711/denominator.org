@@ -107,7 +107,7 @@ torsion crystalline (reduce the extension at the corresponding
 level). Apply LTXZZ Lemma 2.2.6 to the free endomorphism lattice,
 with width \(10\le27\) and unramified local base. The rational
 class is crystalline there. It descends to k and is de Rham
-there, using index two both globally and on the local de Rham
+there, using global index two and local degree one or two on the de Rham
 coefficient groups.
 
 This contradicts [[https://arxiv.org/abs/1411.7661v2][Allen, Theorem A(1)]]. Here L in that theorem
