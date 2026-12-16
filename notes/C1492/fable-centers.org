@@ -1,4 +1,6 @@
-#+title: C1492 · Fable referee report on the centers construction, 2026-12-13
+#+title: C1492 · Astra referee report on the centers construction, 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_centers=.
 
 * Independent report at b2818a70f
 :PROPERTIES:

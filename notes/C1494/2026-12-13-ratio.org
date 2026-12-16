@@ -16,7 +16,7 @@ row proportions and the first offset mean. Then
 \]
 The factor is attained even for full rows of the same length with
 strictly positive coefficients. For two rows this is the factor
-three proved in [[file:fable-degree.org][Fable's calibration]], which motivated the question.
+three proved in [[file:fable-degree.org][Astra's calibration]], which motivated the question.
 [[file:controls.org::*G · Unbounded separation on the same two rows][Example G]] already makes M/D unbounded for r=2. The comparison
 leaves the token count for approximate attention outside its scope.
 
@@ -115,7 +115,7 @@ infinity. This proves sharpness.
 :ADDED: [2026-12-13 Sun 01:22]
 :END:
 
-Fable's example takes $P=(1+z)(1+2z)^2$,
+Astra's example takes $P=(1+z)(1+2z)^2$,
 $Q=(1+z)^2(1+2z)$, $b=1/\sqrt2$. The determinant W equals
 \[
  (1+z)^2(1+2z)^2[b+(3b-1)z+2bz^2].

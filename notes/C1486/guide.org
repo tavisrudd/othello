@@ -145,7 +145,8 @@ PDF SHA-256 =8507ed75c8b95b627293ed5110faea8e2ec05caca4299df295fe105ed3db6154=.
   seven corresponding images in order, and both directions of every
   jump with the accordion initially closed and initially open. This
   checks browser navigation locally. No public destination exists.
-- Independent guide-only read by Fable at 3f92ee1c4. Accept. The
+- Independent guide-only read by Astra at 3f92ee1c4
+  (=gpt-6.3-astra=, task =/root/fable_attention_guide=). Accept. The
   reader recovered the finite-grid theorem and the role of the uniform
   argument in A–B, including the normalized limit −q⁴/24, the four
   detecting sites and the six-node triangular array. Plate 6 gave

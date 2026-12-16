@@ -267,21 +267,21 @@ Both recommended minor revision. The coordinating editor accepted
 the following changes within the charter. Terra applied them at
 =2e89caec7= without changing any theorem or mathematical argument.
 
-- Astra M1, minor. State normalized K3 period in the abstract and
+- Mathematical M1, minor. State normalized K3 period in the abstract and
   README. Indeed the real period equals 120T = 6π²d₅ by §2.
-- Astra M2 and Fable 2, same minor issue. The fifteen samples are
+- Mathematical M2 and literary 2, same minor issue. The fifteen samples are
   values of J. Each uses two means and the target uses a separate
   mean. Changed page 1 and the role in the evidence registry after
   comparing the Appendix A formula against both branches of =sample=.
   Verified both evidence references resolve. =make verify= passes.
-- Fable 1, moderate. At §4 start motivate the family by its 19
+- Literary 1, moderate. At §4 start motivate the family by its 19
   independent classes. The additional direction at two parameters
   is a goal here. The actual lattice comparison and classification
   remain in §5.2. Shorten the opening of §5 accordingly.
-- Fable 3, minor. Page 1 now specifies invariance of the quotient
+- Literary 3, minor. Page 1 now specifies invariance of the quotient
   under every Galois automorphism. The proof of =prop:rational=
   still applies conjugation only to algebraic data.
-- Fable 4, optional. Flag the quotient when introducing the twisted
+- Literary 4, optional. Flag the quotient when introducing the twisted
   action. Ordinary orderings in §2.1 and the sign check in §2.2 stay.
 
 Eleven pages, revised SHA-256

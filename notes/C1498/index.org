@@ -88,7 +88,7 @@ public release is assumed. No packet scripts supplied evidence here.
 :ADDED: [2026-12-13 Sun 01:56]
 :END:
 
-- [[file:fable-review.org][Fable at 1793c0bda]] accepted the private proof at 7e636d2d6 and
+- [[file:fable-review.org][Astra at 1793c0bda]] accepted the private proof at 7e636d2d6 and
   controls at 661cac11d. Adopted the interval correction in H at
   c6cc80e98. Gaussian nodes and chosen representatives can lie in the
   enclosing intervals [0,K] and [0,U]. The derivative estimate on

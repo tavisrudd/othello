@@ -61,7 +61,7 @@ Each entry gives the input, operation, inference and next question.
 Compared 908adb24d with 232d7af3a. Section B now names symmetric
 powers, D writes −t B(−t), I identifies the first-coordinate kernel,
 and E proves the order-one start at n=4. The proof of Y matches
-Fable's separate check including the even middle and n=1. No change
+Astra's separate check including the even middle and n=1. No change
 to the theorem or the independent report. Sections A through Y
 were read in full. The published dependency remains the partial
 source identified and hashed in A, taken here as an import.
@@ -125,7 +125,7 @@ conjugacy and apparent pole locations retain the evidence gaps in
 :ADDED: [2026-12-13 Sun 02:25]
 :END:
 
-[[file:fable-guide.org][Fable's independent read]] at 4c4218948 accepted the private
+[[file:fable-guide.org][Astra's independent read]] at 4c4218948 accepted the private
 guide and recovered both resonance tests unaided, including the two
 independent first coefficients at four slots. Plate 1 now includes
 n≥1, plate 3 locates the log gauge in section A, plate 6 identifies

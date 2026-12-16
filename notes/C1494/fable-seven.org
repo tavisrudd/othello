@@ -1,5 +1,7 @@
-#+title: Fable referee report on Six memories and one late token
+#+title: Astra referee report on Six memories and one late token
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_seven=.
 
 * Independent reading at d777d4543
 :PROPERTIES:

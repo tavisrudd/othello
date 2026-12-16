@@ -6,7 +6,7 @@
 :ADDED: [2026-12-13 Sun 00:33]
 :END:
 
-Fable_width, fresh independent review of [[file-rev:c2050deb4:~/src/othello/notes/C1487/proof.org][proof.org at c2050deb4]]
+Astra, fresh independent review of [[file-rev:c2050deb4:~/src/othello/notes/C1487/proof.org][proof.org at c2050deb4]]
 alone, communicated to Sol on 13 December. Condensed report. No
 manuscript, calibrated literary read, priority verdict or release review.
 
@@ -63,7 +63,7 @@ checked by Sol in the accompanying [[file:proof.org][revision]]. No hypothesis c
 - Settled. A mixed radical certificate might have appeared to need an
   irrational input threshold. The exact 1/J distortion grid in the last
   paragraph of [[file:proof.org::#exclusion][B]] permits rounding upward with strict separation.
-  Both rational endpoint tests and zero cases were checked by Fable.
+  Both rational endpoint tests and zero cases were checked by Astra.
 - Settled. Optimizing without an evaluation oracle is consistent on both
   sides. A concentration bound suffices for large n. At high precision
   the reduction decodes a witness directly from any near-optimal output.
@@ -79,7 +79,7 @@ checked by Sol in the accompanying [[file:proof.org][revision]]. No hypothesis c
 :ADDED: [2026-12-13 Sun 00:33]
 :END:
 
-W1 follow-up from Fable_width on c2050deb4, substantive qualification
+W1 follow-up from Astra on c2050deb4, substantive qualification
 of the auxiliary finite-ratio argument. At n=3 take (1,1,2)/4 and B=0.
 Only the original vector can result. The grand mean fails, and
 i+2j=2 has (2,0),(0,1) in [0,2] × [0,1]. Thus D_*=6, q=2, H=2 and
@@ -103,7 +103,7 @@ Equal means must be merged in both tests. These are direct hand checks.
 :ADDED: [2026-12-13 Sun 02:09]
 :END:
 
-Rechecked [[file:fable-review.org][Fable's disposition]] against [[file:proof.org][42ee448c1]]. W1 uses exact
+Rechecked [[file:fable-review.org][Astra's disposition]] against [[file:proof.org][42ee448c1]]. W1 uses exact
 search at n=3 and restricts D_*≥8 to the n≥4 nonconstant case.
 W2 compares with the smallest m-set before exchanging. W3 uses
 625/18 < 35 for leakage. All three survive in the proof record.

@@ -8,8 +8,10 @@
 
 The two fresh readers received only separately randomized PDF pairs
 X and Y from the indicated commits. No review dialogue, earlier scores,
-charter, Git history or source edits. Astra considered specialist
-confidence and Fable read from an adjacent field. Each was asked for
+charter, Git history or source edits. Both readers used Astra. One assessed specialist
+confidence and the other read from an adjacent field. The adjacent
+reader used =gpt-6.3-astra= under the task path =/root/fable_blind=.
+Each was asked for
 a journal-style comparison of the main results, proof route and difficult
 passages. Their judgments below are condensed after unblinding.
 The pair labels and commits reproduce the comparison inputs with
@@ -25,9 +27,9 @@ implementation performance. No blocking findings on the compared pages.
 
 [[file:../C1481/index.org][C1481]] · Both readers saw X =81da8a001= and Y =4b1fb2499=.
 Both chose Y and recommended acceptance. High specialist confidence
-and high accessibility. Astra checked the two gradients in (5)–(7),
+and high accessibility. The specialist checked the two gradients in (5)–(7),
 signed lift in Lemma 3.1, repeated evaluation points and lifted division
-in Theorem 1.3. Fable found that Y gives the missing probability
+in Theorem 1.3. The adjacent reader found that Y gives the missing probability
 model, distinguishes the scalar loss from the conditional means and
 grounds the prime obstruction in the admissible range. No new changes.
 
@@ -37,11 +39,11 @@ grounds the prime obstruction in the admissible range. No new changes.
 :ADDED: [2026-12-13 Sun 00:07]
 :END:
 
-[[file:../C1482/index.org][C1482]] · Astra chose X =5a7b4171c= over Y =c67a40c4c=.
-Fable chose Y =5a7b4171c= over X =c67a40c4c=. Both recommend acceptance.
+[[file:../C1482/index.org][C1482]] · The specialist chose X =5a7b4171c= over Y =c67a40c4c=.
+The adjacent reader chose Y =5a7b4171c= over X =c67a40c4c=. Both recommend acceptance.
 High specialist confidence. High accessibility for the result, moderate
-for the proof. Astra checked absence of the zero atom, elimination of
-flat remainders, the commutators and the indicial argument. Fable found
+for the proof. The specialist checked absence of the zero atom, elimination of
+flat remainders, the commutators and the indicial argument. The adjacent reader found
 the motivation for the rational row before the kernel the largest gain.
 The clarified output indices remove a possible off-by-one reading.
 The page break in the commutator argument causes no loss. Sol verified
@@ -54,12 +56,12 @@ the new Verrill Example 15 pinpoint in [[file:../C1482/review.org][the editorial
 :END:
 
 [[file:../C1483/index.org][C1483]] · Both chose X =09c2bdcd7= over Y =cf14c9b8d=.
-Astra recommends acceptance, high confidence in preference and
-moderately high in correctness. Fable rates accessibility moderate
+The specialist recommends acceptance, high confidence in preference and
+moderately high in correctness. The adjacent reader rates accessibility moderate
 and suggests one optional polish. Both judge the extra page worthwhile.
-Astra checked the three rotated bases, nonvanishing transfer,
+The specialist checked the three rotated bases, nonvanishing transfer,
 endpoint at zero exponent, parity image and strictly negative powers.
-Fable singled out the variable n, the ray overview, unnormalized
+The adjacent reader singled out the variable n, the ray overview, unnormalized
 precisions and the derivation of the triangular map. Page 2 says
 balanced occupations can give a singularity. As Theorem 1.1 states,
 whenever present they do. This weaker phrasing is true. Retain the

@@ -82,5 +82,5 @@ existing objective. Their specific extremal bounds are not used.
 
 The comparison covers a special case with constant event rate and
 irreversible exit. It does not give the same bound for an arbitrary
-conditioned process. Fable_filter independently checked the cut sum
+conditioned process. The Astra referee independently checked the cut sum
 and the cycle with the q=1 case in a directed follow-up.

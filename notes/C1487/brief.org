@@ -98,7 +98,7 @@ Hashes identify the PDF bytes in the shared literature cache.
 :ADDED: [2026-12-13 Sun 00:35]
 :END:
 
-[[file:fable-review.org][Fable's report at 7e566162c]] inferred both algorithms and recurrence
+[[file:fable-review.org][Astra's report at 7e566162c]] inferred both algorithms and recurrence
 readers and the intended accuracy separation. This charter proposes
 the former as primary. [[file:review.org][Disposition]] records the n=3 qualification and
 other checks. The hand example and [[file:guide.org][private guide]] postdate that review.

@@ -73,7 +73,7 @@ nor a physical query interval follows. This review assesses the
 selection proof only. The separate support, quadrature, application
 and editorial work remains outside its scope.
 
-[[file:fable-ties.org][Fable's calibration]] gives the same least-set and strict derivative
+[[file:fable-ties.org][The separate Astra calibration]] gives the same least-set and strict derivative
 arguments, with L denoting the selection note's I. The note preserves
 the crucial change from prescribed linear motions to actual analytic
 peaks. Their first velocities suffice to select the winning cost.

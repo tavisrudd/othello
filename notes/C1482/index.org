@@ -65,7 +65,7 @@ Private first round · 12 December. [[file:../../papers/phasor-recurrences/main.
 [[file:visual-plan.org][Plate plan]] · [[file:demo.org][Ergodis demonstration]] · [[file:review.org][Review, calibration, evidence and open gates]].
 The [[file:../C1479/phasor-recurrences.org][private brief]] governs the first draft. Release remains with Tavis.
 
-13 December · [[file:astra-review.org][Astra]] and [[file:fable-review.org][Fable]] recommended local clarifications.
+13 December · The [[file:astra-review.org][mathematical]] and [[file:fable-review.org][literary]] Astra reviewers recommended local clarifications.
 All six applied under the [[file:edit-brief.org][revision brief]]. [[file:review.org::*13 December · Local revision and freeze][Disposition and checks]]
 cover the preserved baseline =c67a40c4c= and revision =5a7b4171c=.
 Private review scope only. No export.

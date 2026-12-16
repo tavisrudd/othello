@@ -75,7 +75,7 @@ a precise comparison task. Withhold performance and priority claims.
 at 8c20f5249 · [[file:opus.org][Opus example and comparison task]] at f27d6d822 with a
 subsequent reflection identity. No manuscript, implementation or export.
 
-Fable found no major issue. Adopted all four clarifications in the
+Astra found no major issue. Adopted all four clarifications in the
 reviewed proof. F1 in §D separates additional bits per integer from
 those in the full list. F2 in §A encodes fractions as binary pairs.
 F3 in §C bounds the tag parameter length. F4 in §E gives the exact
@@ -124,6 +124,6 @@ consequences remain separate imports.
 [[file:README.md][Private guide and navigation]] · [[file:visual_proof/quarter.pdf][Seven plates]] · [[file:guide.org::*Rendered scope and checks · 2026-12-13][Scope and checks]]
 at b32be902d. A guide review does not substitute for manuscript review.
 
-[[file:fable-guide.org][Fable's guide review]] · [[file:guide.org::*Reader disposition · 2026-12-13][Disposition and revised plate checks]].
+[[file:fable-guide.org][Astra's guide review]] · [[file:guide.org::*Reader disposition · 2026-12-13][Disposition and revised plate checks]].
 The input domain is distinct positive rationals encoded as binary
 integer pairs, with no dyadic restriction.

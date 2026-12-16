@@ -30,7 +30,7 @@ destination, approved split or approval to draft. The published
 [[file:../../papers/sunset-order/README.md][sunset-order]] has its own scope. Leave it intact. Source revision
 4277627ea, with [[file:proof.org][technical record]], [[file:controls.org][inputs, evidence and Opus controls]]
 and [[file:astra-review.org][independent review]] at 7da88dfab of 95df68859 and b9058c9d8.
-The separate [[file:adaptive.org][adaptive supplement]] and [[file:log-grid.org][grid corollary]] were accepted in [[file:fable-adaptive.org][Fable’s review]].
+The separate [[file:adaptive.org][adaptive supplement]] and [[file:log-grid.org][grid corollary]] were accepted in [[file:fable-adaptive.org][Astra’s review]].
 
 The primary reader works in certified numerical analysis. A numerical
 mathematics journal is plausible if comparison establishes sufficient

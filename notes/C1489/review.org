@@ -1,7 +1,7 @@
 #+title: C1489 · Technical review and disposition
 #+date: 2026-12-13
 
-[[file:fable-review.org][Independent cold reader Fable]], mathematical report on proof.org at
+[[file:fable-review.org][Independent cold reader Astra]], mathematical report on proof.org at
 908adb24d. Recommendation to accept the private proof with optional
 copyedits. No major comments. This was a technical read. A separate
 manuscript, author approval, calibration and literary review are pending.
@@ -11,7 +11,7 @@ manuscript, author approval, calibration and literary review are pending.
 :ID: org:01a26e5a-595c-7243-9dfb-0a9bd31619e1
 :ADDED: [2026-12-13 Sun 00:42]
 :END:
-Fable inferred differential-equation and period researchers as readers.
+The referee inferred differential-equation and period researchers as readers.
 The question was which individual local classes survive scalar projection
 under collisions and at infinity. The identified contributions were
 order D−b, a b-dimensional polynomial kernel, finite variation ranks
@@ -20,13 +20,13 @@ survival of a longest chain. The distinction between separate local
 classes and the actual germ was visible in the large family in X. The
 reader inferred no claim of priority or simultaneous conjugacy.
 
-Fable checked the article excerpt and hash in A, including the pullback
+The referee checked the article excerpt and hash in A, including the pullback
 and one-slot edge case. The reader upheld the count by residues plus
 one extra constant, generic scalar surjectivity, the flip compression,
 the sign of the dual substitution, the pole exclusion and the terminal
 primal recurrence even at n=2. The x² term in the shear and nonvanishing
 of ℓ on each relevant kernel-image intersection gave the claimed ranks.
-Fable checked X, including the base-36 moment separation. The exposition
+The referee checked X, including the base-36 moment separation. The exposition
 was judged clear from full system through projection to examples.
 
 * Dispositions
@@ -43,7 +43,7 @@ frozen equations. Owner Astra, status resolved. No theorem change in T–X.
   equation after differentiating with respect to t.
 - I, line 289. Identify the first-coordinate kernel from section B so
   the reader cannot mistake B for the level polynomial.
-- Subsequent guide calibration, plate 5. Fable identified a possible
+- Subsequent guide calibration, plate 5. The referee identified a possible
   misleading drawing. At n=4 the constant terms vanish. E now derives
   the injective first-coefficient map and the plan puts those first
   coefficients in the 1-eigenspace of S. Accepted and checked by the
@@ -56,7 +56,7 @@ frozen equations. Owner Astra, status resolved. No theorem change in T–X.
 :END:
 After acceptance, ask what the entire local table determines if the
 length list and even n are withheld. Y settles the multiplicity profile.
-Fable checked this corollary separately after the cold report, including
+The referee checked this corollary separately after the cold report, including
 the invisible middle coefficient for even n, the redundant D step for
 odd n, the one-slot case and downward subtraction of strict multiples.
 The counterexamples in X still agree at all separate classes, with

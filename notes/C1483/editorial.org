@@ -229,8 +229,8 @@ Unchecked entries are outstanding or only partly complete.
 :END:
 
 Terra applied the [[file:edit-brief.org][coordinated brief]] after the separate calibration
-passes. [[file:fable-review.org][Fable]] recovered the intended reader and argument, with a
-request for orientation at the three-ray lemma. [[file:astra-review.org][Astra]] found no
+passes. The [[file:fable-review.org][Astra literary referee]] recovered the intended reader and argument, with a
+request for orientation at the three-ray lemma. The [[file:astra-review.org][Astra mathematical referee]] found no
 correctness blocker. Compare =cf14c9b8d= with =09c2bdcd7=, PDF SHA-256
 =b99085be5f4f2da1912fc5f60b42bf8e5f784b1d5aee5e5d8d5ef885853ee6a4=.
 

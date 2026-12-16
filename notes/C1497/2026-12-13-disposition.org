@@ -34,11 +34,11 @@ queries, and what large order actually obstructs.
   at 98b457858 now gives an exact deterministic adaptive
   equality. Half-plane positivity permits all completions after the
   queries. A convex-hull argument preserves one target with at most
-  m+1 atoms. Fable checked the full argument.
+  m+1 atoms. Astra checked the full argument.
 - The log-length bound left a constant unexplained. The [[file:log-grid.org][grid proof]]
   at d087201e3 integrates the exact residual potential and matches
   it by bounded padding. It gives 1/π² in the joint limit under
-  exact data. Fable checked both limiting directions. The stable finite-precision
+  exact data. Astra checked both limiting directions. The stable finite-precision
   panels are a different upper bound. Sharp finite-precision costs
   require a specified response-error and precision-cost model.
 - The expensive closed dimension is accounted for by the operator
@@ -56,7 +56,7 @@ queries, and what large order actually obstructs.
 :ADDED: [2026-12-13 Sun 01:50]
 :END:
 
-[[file:fable-adaptive.org][Fable's second report]] at f3b29416a accepts both supplements,
+[[file:fable-adaptive.org][The second Astra reader’s report]] at f3b29416a accepts both supplements,
 including the imported sharp upper rule. The revised oracle states
 that E is known before acquisition, the goal is simultaneous accuracy
 and a singleton takes one value. The count range is 0<ε≤1/2. The

@@ -6,20 +6,21 @@
 :ADDED: [2026-12-13 Sun 00:32]
 :END:
 
-Two fresh readers each received two anonymous rendered manuscripts and
+Two fresh Astra readers each received two anonymous rendered manuscripts and
 no brief, initial reports, source diff or review dialogue. The commits
 below identify the exact inputs in papers/skewness-k3-five/main.pdf.
 
 - X · 2e89caec7 · d61e906eb4aa9704c30be726405705af7c55c5b376686f4e36dc257e01d9350a
 - Y · 6de443245 · 019074f53ec16b5f0e001e280003740947b856745871f896f08704db38330afe
 
-Astra, specialist, preferred X with high confidence (9/10). Accept.
+The specialist preferred X with high confidence (9/10). Accept.
 The reader followed the coarea factor, quotient, intersection pairing,
 descent, both local valuation arguments and the numerical appendix.
 Keep X's explicit normalization of the period, conjugation statement,
 sign and quadrature accounting.
 
-Fable, adjacent reader, preferred Y with moderate confidence while
+The adjacent reader (=gpt-6.3-astra=, task =/root/fable_five_blind=)
+preferred Y with moderate confidence while
 specifically endorsing those corrections in X. In §§4–5 the reader
 needed to see why an integral index might still be missing and why
 one length relates the two specializations to the real period.

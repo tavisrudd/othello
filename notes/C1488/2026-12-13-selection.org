@@ -19,7 +19,7 @@ at time T is unique up to order. Even at a tie the subcritical
 radius therefore extends analytically across zero. The saturated
 branch for $\epsilon\le0$ stays constant.
 
-The observation arose in Fable's calibration of the all-band argument.
+The observation arose in Astra's calibration of the all-band argument.
 The proof below keeps the finite separation test for the unused
 moments, avoiding any assumption of strict slack at the original tie.
 

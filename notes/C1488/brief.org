@@ -92,7 +92,7 @@ selection, sharp thresholds and the onset result remains open.
 - [[file:astra-onset.org][Astra on 156bf4fc8]]. Accept. At d66a67d6f distinguished the
   subcritical continuation from the actual supercritical constant,
   renamed the normalization step and proved endpoint pair uniqueness.
-- [[file:fable-ties.org][Fable on 001a7b933]]. Accept. Made the derivative one-sided and
+- [[file:fable-ties.org][Astra on 001a7b933]]. Accept. Made the derivative one-sided and
   specified the restricted signed functional. The finite binomial
   and exponent-raising argument removes the need for a mixture.
 - [[file:astra-selection.org][Astra on 0cf80687f]]. Accept. At 7d41d804e made the selected

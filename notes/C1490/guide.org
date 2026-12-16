@@ -125,7 +125,7 @@ A fresh guide read is separate from the earlier proof report.
 :ADDED: [2026-12-13 Sun 02:19]
 :END:
 
-[[file:fable-guide.org][Fable's unaided report]] at 4c4218948 covers b32be902d. The reader
+[[file:fable-guide.org][Astra's unaided report]] at 4c4218948 covers b32be902d. The reader
 recovered the four aligned contributions and both directions of the tag
 map. Accepted all clarifications. Plate 3 gives the reduced matrix
 explicitly. Plate 4 explains why 15 leaves room for the pads. Plate 5

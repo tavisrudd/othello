@@ -1,5 +1,7 @@
-#+title: C1498 · Fable referee report on the nine-state example
+#+title: C1498 · Astra referee report on the nine-state example
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_nine=.
 
 * Cold reading and inferred scope
 :PROPERTIES:

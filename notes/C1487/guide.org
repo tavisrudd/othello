@@ -145,7 +145,7 @@ URL anew. No public URL is assigned. The PDF has private footers.
 :ADDED: [2026-12-13 Sun 02:20]
 :END:
 
-[[file:fable-guide.org][Fable's unaided read and calibration]] at 4c4218948 accepted the
+[[file:fable-guide.org][Astra's unaided read and calibration]] at 4c4218948 accepted the
 private companion. The reader recovered the seven-link reversal,
 both accuracy regimes, the arithmetic obstructions and the crossing.
 Terra adopted all three clarifications. Plate 03 specifies rational

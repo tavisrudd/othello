@@ -1,5 +1,7 @@
-#+title: Fable · Cold visual review of Which Frequencies Can the Recorder See?
+#+title: Astra · Cold visual review of Which Frequencies Can the Recorder See?
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_visual=.
 
 * Unaided reading of spectrum.pdf
 :PROPERTIES:

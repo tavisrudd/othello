@@ -4,8 +4,8 @@
 Owner Tavis Rudd. Private report alias =cubic-moment-recovery=
 proposed. [[file:proof.org][Proof]] at c6cc80e98, [[file:opus.org][controls]] at 661cac11d,
 [[file:sharp.org][sharp bounds]] at cb19a2369. No manuscript, baseline PDF, approved
-alias, venue, release scope or destination. [[file:fable-review.org][Fable]] and [[file:astra-sharp.org][Astra]] assessed
-the mathematical inputs independently. See [[file:index.org][the card]] for dispositions.
+alias, venue, release scope or destination. Separate Astra readers assessed
+[[file:fable-review.org][the proof]] and [[file:astra-sharp.org][the sharp bounds]] independently. See [[file:index.org][the card]] for dispositions.
 
 * Decision and reader
 :PROPERTIES:

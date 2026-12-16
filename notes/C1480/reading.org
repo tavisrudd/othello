@@ -36,7 +36,7 @@ run together and what the end-to-end comparison must include.
    [[file:../C1495/astra-review.org][Review]] and [[file:../C1495/sources.org][source comparisons]] constrain any claim about earlier methods.
 5. [[file:../C1496/proof.org][C1496 · calibration]] maps to Ergodis C1686. Match [[file:../C1496/opus.org][the sensor example]]
    to the assumptions in [[file:../C1496/fable-review.org][the review]]. Check the [[file:../C1496/certificate.org][extra certificate]]
-   separately. Fable checked it at c763314a7. The limiting separation
+   separately. Astra checked it at c763314a7. The limiting separation
    statement fixes the mixture weights.
 6. [[file:../C1488/visual_proof/spectrum.pdf][C1488 · seven plates on vibration spectra]] leads to [[file:../C1488/2026-12-13-selection.org][the tie proof]]
    and [[file:../C1488/2026-12-13-half-cycle.org][the first useful extra measurement]]. Keep the noise theorem

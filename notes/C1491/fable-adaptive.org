@@ -1,4 +1,6 @@
-#+title: C1491 · Fable referee report on adaptive precision and the retention example · 13 December 2026
+#+title: C1491 · Astra referee report on adaptive precision and the retention example · 13 December 2026
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_adaptive=.
 
 * Cold referee report
 :PROPERTIES:

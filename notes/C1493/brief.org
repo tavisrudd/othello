@@ -121,7 +121,7 @@ comparisons have their own access and depth record in [[file:memory.org][memory.
 :ADDED: [2026-12-13 Sun 01:13]
 :END:
 
-[[file:fable-review.org][Fable's independent technical report at 3e01e1bda]] accepted the
+[[file:fable-review.org][Astra's independent technical report at 3e01e1bda]] accepted the
 private result. The proof was frozen at =e41ac593a= and the parcel
 case at =731ec3d82=. The quantitative extension received a separate
 directed check. Sol accepted all three minor issues at =e0dd74bb7=.

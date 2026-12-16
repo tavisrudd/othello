@@ -1,5 +1,7 @@
-#+title: C1490 · Fable mathematical referee
+#+title: C1490 · Astra mathematical referee
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_fixed=.
 
 * Cold read
 :PROPERTIES:

@@ -1,5 +1,7 @@
-#+title: C1492 · Fable mathematical referee report on count partition search
+#+title: C1492 · Astra mathematical referee report on count partition search
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_search=.
 
 * Cold reading and contribution
 :PROPERTIES:

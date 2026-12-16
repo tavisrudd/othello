@@ -1,5 +1,7 @@
-#+title: C1497 · Fable referee report on adaptive recovery and the long-interval count
+#+title: C1497 · Astra referee report on adaptive recovery and the long-interval count
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_chain_bounds=.
 
 * Cold report
 :PROPERTIES:

@@ -66,7 +66,7 @@ a precise comparison task. Withhold performance and priority claims.
 [[file:proof.org][Proof T–X]] frozen at 908adb24d for independent technical review.
 [[file:controls.org][Exact controls for C1677 and private visual plan]] at 0b1e016fc.
 [[file:brief.org][Proposed charter, dependency map, checklist and review status]].
-[[file:fable-review.org][Fable’s full referee report]] and [[file:review.org][disposition]] accepted the proof with minor edits.
+[[file:fable-review.org][Astra’s full referee report]] and [[file:review.org][disposition]] accepted the proof with minor edits.
 Post-review Y passed a separate check. C1480 retains coordination.
 No author approval to draft.
 
@@ -90,6 +90,6 @@ multiplicity information can be extracted before assigning lengths.
 :END:
 [[file:README.md][Navigation]] · [[file:visual_proof/loops.pdf][Eight plates]] ·
 [[file:guide.org][Scope, mathematical checks, visual ledger and review]].
-[[file:fable-guide.org][Fable’s independent retelling]] at bfceabda5 accepted the guide.
+[[file:fable-guide.org][Astra’s independent retelling]] at bfceabda5 accepted the guide.
 [[file:guide.org::*Retelling and final private checks][All four clarifications verified]]. The proposed alias
 and manuscript remain unapproved. No publication or Ergodis change.

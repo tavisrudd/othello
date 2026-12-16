@@ -7,7 +7,7 @@
 :ADDED: [2026-12-13 Sun 02:32]
 :END:
 
-[[file:fable-guide.org][Fable's unaided report]] at 409cbb9c6 covers the [[file:visual_proof/peaks.pdf][six-plate guide]]
+[[file:fable-guide.org][Astra's unaided report]] at 409cbb9c6 covers the [[file:visual_proof/peaks.pdf][six-plate guide]]
 frozen at 3366a4967. The reader recovered the matching argument,
 joint comparison, rate crossing, role of ties and distinction between
 the sample requirements of the ranking rule and uniqueness. They

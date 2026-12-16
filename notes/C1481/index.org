@@ -65,7 +65,7 @@ pages. Link the review record, outstanding issues and demonstration.
 - [[file:visual_proof/agreement.pdf][When do two batches agree? · six plates]] · [[file:visual_proof/agreement.tex][TeX]]
 - [[file:opus.org][Opus · exact values, interaction, baseline and timing checks]]
 - [[file:README.md][Private cover, thumbnails and all six plates]] · [[file:astra-review.org][Astra proof review]]
-- [[file:fable-review.org][Fable literary report]] · [[file:2026-12-12-review.org::*Revision and validation][final disposition]]
+- [[file:fable-review.org][Astra literary report]] · [[file:2026-12-12-review.org::*Revision and validation][final disposition]]
 
 13 December · [[file:../C1480/2026-12-13-validation.org::*phasor-moments][Both fresh readers chose the revision]].
 Private development complete. Tavis retains release and attestation.

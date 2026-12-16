@@ -128,7 +128,7 @@ rates. No solver, runtime or working-precision claim.
 :ADDED: [2026-12-13 Sun 00:59]
 :END:
 
-Fable's independent check of =475e969f5= suggested this additional
+Astra's independent check of =475e969f5= suggested this additional
 certificate. With 11 bits at each lag, P's guaranteed interval here is
 (17408 ± 4898)/1048576 and straddles 1/80. At 12 bits per lag it is
 (34816 ± 6946)/2097152 and clears 1/80. These are uniform radius

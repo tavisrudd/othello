@@ -175,22 +175,22 @@ preserves the first PDF in Git. For independent comparison use
 The revised eight-page PDF has SHA-256
 =e220e7aadc541c303161bdcb891b6a87d2b62ec01c0db6f2e87f2b1506e48ef9=.
 
-- Fable 1, §3.2. Identify the coefficient vector for the regular product
+- Literary 1, §3.2. Identify the coefficient vector for the regular product
   before defining V_b. Differentiating a rational row against the
   fundamental matrix again gives a rational row times that matrix.
   One nonzero vector suffices for the later loop argument. The proof
   of =prop:modes= still supplies the full-space conclusion.
-- Fable 2, §1. Identify the Bessel product directly.
-- Fable 3, §2. The first scalar row reads the coefficient at 2m+2.
+- Literary 2, §1. Identify the Bessel product directly.
+- Literary 3, §2. The first scalar row reads the coefficient at 2m+2.
   The r+1 indices now run from m+1 through m+r+1, agreeing with the
   normalization before the eventual shift translation.
-- Astra AR1, =lem:separation=. Divide by the highest remaining power.
+- Mathematical AR1, =lem:separation=. Divide by the highest remaining power.
   The lower terms have an extra inverse power, so the normalized
   exponential sum tends to zero before averaging on [T,2T].
-- Astra AR2, same lemma. The fixed closed kernel contains each
+- Mathematical AR2, same lemma. The fixed closed kernel contains each
   frequency component by the distance estimate. The finite phase sum
   belongs to that space by linearity for every real u.
-- Astra AR3 and Fable calibration, §1. Credit Verrill Example 15.
+- Mathematical AR3 and literary calibration, §1. Credit Verrill Example 15.
   Checked the primary extraction of arXiv math/0407327 at lines
   1535–1545 against the registered PDF hash. At zero signed sum the
   specialization of (32) ends at index n−3. No minimality attributed.

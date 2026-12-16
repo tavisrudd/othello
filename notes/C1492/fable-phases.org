@@ -1,5 +1,7 @@
-#+title: Fable · Referee report on the normal radius transitions
+#+title: Astra · Referee report on the normal radius transitions
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_phases=.
 
 * Independent assessment
 :PROPERTIES:

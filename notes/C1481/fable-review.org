@@ -1,4 +1,6 @@
-#+title: phasor-moments · C1481 · Fable literary referee · 13 December 2026
+#+title: phasor-moments · C1481 · Astra literary referee · 13 December 2026
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_moments=.
 
 * Cold literary referee report
 :PROPERTIES:

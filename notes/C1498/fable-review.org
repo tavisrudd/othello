@@ -1,5 +1,7 @@
-#+title: C1498 · Fable independent mathematical referee report
+#+title: C1498 · Astra independent mathematical referee report
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_digits=.
 
 Private review of proof.org at 7e636d2d6 and opus.org at 661cac11d.
 I read the arguments and checked the controls by hand. The first pass

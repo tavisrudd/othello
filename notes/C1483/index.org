@@ -67,7 +67,7 @@ Private drafting authorized on 12 December under the
 [[file:visual_proof/survival.pdf][guide PDF]] · [[file:demo.org][demo cases and feasibility gates]] ·
 [[file:editorial.org][editorial checklist and validation]] ·
 [[file:astra-review.org][Astra mathematical referee report]].
-[[file:fable-review.org][Fable literary review]] and [[file:edit-brief.org][calibrated edit brief]] led to =09c2bdcd7=.
+[[file:fable-review.org][Astra literary review]] and [[file:edit-brief.org][calibrated edit brief]] led to =09c2bdcd7=.
 [[file:editorial.org::*13 December 2026 revision][Revision checks and dispositions]] include Astra P1.
 Keep private until coordinated release.
 

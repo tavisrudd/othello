@@ -1,5 +1,7 @@
-#+title: Fable · Cold visual review of Which Retention Readings Should We Buy?
+#+title: Astra · Cold visual review of Which Retention Readings Should We Buy?
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_visual=.
 
 * Unaided reading of retention.pdf
 :PROPERTIES:

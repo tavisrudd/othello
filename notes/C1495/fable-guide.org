@@ -1,5 +1,7 @@
-#+TITLE: C1495 | Fable cold referee report on Which difference peaks survive?
+#+TITLE: C1495 | Astra cold referee report on Which difference peaks survive?
 #+DATE: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_peaks=.
 
 * First reading of the rendered guide
 :PROPERTIES:

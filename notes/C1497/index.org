@@ -76,7 +76,7 @@ controls and a reason to stop if the use case fails.
 - [[file:brief.org][Proposed charter, calibration, visual plan and checklist]]. Approval
   pending. No manuscript or release.
 - [[file:adaptive.org][Adaptive transcript]] · [[file:log-grid.org][Sharp long-interval constant]]. Separate
-  supplements accepted in [[file:fable-adaptive.org][Fable’s technical review]].
+  supplements accepted in [[file:fable-adaptive.org][Astra’s technical review]].
 - [[file:guide.org][Separate oracle proposal, checklist and visual checks]] ·
   [[file:README.md][Private navigation]] · [[file:visual_proof/recovery.pdf][Eight-plate guide]].
   [[file:astra-guide.org][Independent retelling]] at b755d1940.

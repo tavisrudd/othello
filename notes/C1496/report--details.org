@@ -15,19 +15,19 @@ test]] at a3ad57fce. [[file:fable-review.org][Independent mathematical review an
 at 43025dbbf. [[file:brief.org][Proposed charter, calibration and checklist]] and [[file:guide.org][plate plan]]
 at d8819d572, with the pair-law qualification in cd03390bf. The
 [[file:certificate.org][data-dependent certificate]] at cd03390bf is a separate closeout
-supplement. Fable checked it separately at c763314a7. Specified fixed
+supplement. Astra checked it separately at c763314a7. Specified fixed
 weights for the limiting separation statement as suggested.
 
 [[file:README.md][Private visual companion]] · [[file:visual_proof/sensors.pdf][Revised seven plates]] · [[file:guide.org::#validation][Rendered checks]].
 The seventh plate pairs the perturbation with the abstaining certificate.
 [[file:astra-guide.org][Astra’s independent retell]] · [[file:guide.org::#disposition][Disposition and revised checks]]. The manuscript hold remains.
 
-Fable found no major defect. The review checked the published
+Astra found no major defect. The review checked the published
 intersection inputs as assumptions, the all-simplex deduction, the
 sampling bounds, all four controls and the zero/tie perturbation.
 Adopted the minor changes to A at 032753402. The finite fit takes
 a supplied lower gain bound, the estimator specifies its failure and
-tie decisions, and the collision example is linked. Fable verified
+tie decisions, and the collision example is linked. Astra verified
 these edits. The brief now says at most two joint laws, since
 endpoint feasibility can exclude a global reversal.
 

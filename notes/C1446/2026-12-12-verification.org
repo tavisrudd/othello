@@ -51,7 +51,8 @@ The eta-product L-value is unnecessary.
 
 * Review disposition
 
-Fable's fresh whole-proof referee read accepted the period result with
+The fresh Astra referee (=gpt-6.3-astra=, task =/root/fable=)
+reviewed the whole proof and accepted the period result with
 minor revisions for the density statement. The referee checked the chamber
 count, quotient norm, discriminant group, real axis, two markings, conjugation
 and bad-prime estimates, assuming the strict enclosure. The missing statistical

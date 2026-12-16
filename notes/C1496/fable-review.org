@@ -1,5 +1,7 @@
-#+title: C1496 · Fable independent mathematical referee report
+#+title: C1496 · Astra independent mathematical referee report
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_sensor=.
 
 * Cold report on proof.org at f494c08f8
 :PROPERTIES:

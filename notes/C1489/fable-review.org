@@ -1,5 +1,8 @@
-#+title: C1489 · Fable independent mathematical review
+#+title: C1489 · Astra independent mathematical review
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_scalar=.
+“Fable” in the verbatim report below is the historical task label.
 
 * Cold report
 :PROPERTIES:

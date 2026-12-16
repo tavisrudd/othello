@@ -1,5 +1,7 @@
-#+title: weighted-sphere-moments · Fable literary referee report
+#+title: weighted-sphere-moments · Astra literary referee report
 #+date: 2026-12-12
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_sphere=.
 
 * Cold literary referee report for =weighted-sphere-moments= at =cf14c9b8d=
 :PROPERTIES:

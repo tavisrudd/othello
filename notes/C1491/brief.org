@@ -141,10 +141,10 @@ measurement rules, stochastic errors and efficient positive recovery
 require separate arguments.
 
 The example and [[file:guide.org][guide plan]] postdate the cold proof review.
-Fable independently checked the six-node example at =475e969f5= and
+Astra independently checked the six-node example at =475e969f5= and
 found no major issue. Sol accepted E1, restricting common day scaling
 to positive integers, and E2, separating a threshold flag from the
-accuracy flag. The final section of [[file:example.org][the example]] adds Fable’s
+accuracy flag. The final section of [[file:example.org][the example]] adds Astra’s
 one-sided polynomial. Expanding its square and summing the absolute
 coefficients gives 161/64 as verified by Sol. The local test passes
 even under the globally insufficient 11-bit design.
@@ -277,7 +277,7 @@ has to force a search even against arbitrarily precise observations.
    the standalone fixed-accuracy shortcut and the finite examples
    to supporting material when they compete with the central proof.
 
-[[file:fable-adaptive.org][Fable on the adaptive center and retention controls]] and
+[[file:fable-adaptive.org][Astra on the adaptive center and retention controls]] and
 [[file:astra-variable.org][Astra on variable accuracy, exact queries and positive output]]
 found no substantive gap. Clarified the empty filter, query domain,
 direct fallback, sector majorant and the use of legal completions.

@@ -33,7 +33,7 @@ Keep the contour as a proof step. Put finite compression and the
 grid corollary after the main theorem. Omit the operator and bit
 theorems from this story. No manuscript prose exists to protect.
 Tavis would decide scope and whether to pursue this question alone.
-Astra and Fable reviewed the mathematical record, not a manuscript.
+Two Astra readers reviewed only the mathematical record.
 The independent retelling is a visual check only.
 
 Calibration is provisional. Reuse the Moussa passage and hash in

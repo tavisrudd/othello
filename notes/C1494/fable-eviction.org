@@ -1,5 +1,7 @@
-#+title: Fable · Cold referee report on irreversible eviction
+#+title: Astra · Cold referee report on irreversible eviction
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_eviction=.
 
 I read 2026-12-13-eviction.org at 2fe24b544 and checked the imports in
 2026-12-13-support.org and compression.org. The verdict below precedes

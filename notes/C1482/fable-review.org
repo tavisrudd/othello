@@ -1,5 +1,7 @@
-#+title: phasor-recurrences · Fable literary referee report
+#+title: phasor-recurrences · Astra literary referee report
 #+date: 2026-12-12
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_recurrences=.
 
 * Cold report
 :PROPERTIES:

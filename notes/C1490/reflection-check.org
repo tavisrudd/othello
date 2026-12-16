@@ -8,7 +8,7 @@
 :END:
 
 Accept [[file:opus.org::*Why the match is exact · 2026-12-13][the reflection extension]] at 591159291 as an exact private
-control under its stated hypotheses. This check supplements the Fable
+control under its stated hypotheses. This check supplements the Astra
 review of the reductions, which predates the extension. No width or
 monodromy theorem is rechecked here. Their consequences remain conditional
 on the separate inputs in [[file:proof.org::*E. Independent analytic inputs and where they enter][§E]]. They are unnecessary for the guide.

@@ -21,7 +21,7 @@ These entries preserve the working record. Use the card for current scope.
 at 3366a4967. This draft addresses strict peak ranking under exact
 sampling, with the adversarial model treated separately.
 
-[[file:fable-guide.org][Fable's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
+[[file:fable-guide.org][Astra's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
 Revised guide at 6d7585c9f. The separate translation check responds
 to the reader's scope question and postdates the review.
 

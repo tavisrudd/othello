@@ -1,5 +1,7 @@
-#+title: Fable · C1490 · A quarter of the power
+#+title: Astra · C1490 · A quarter of the power
 #+date: 2026-12-13
+
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_cubic_guides=.
 
 * Summary and contribution
 :PROPERTIES:

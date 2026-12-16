@@ -1,5 +1,8 @@
 #+title: C1487 · Independent mathematical referee report · 13 December 2026
 
+Reviewer model =gpt-6.3-astra=. Historical task path =/root/fable_width=.
+“Fable” in the verbatim report below is the historical task label.
+
 * Original cold read
 :PROPERTIES:
 :ID: org:01a26e52-c9be-7673-98ec-db1cbcc91b6d
