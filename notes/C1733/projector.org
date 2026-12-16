@@ -1,0 +1,307 @@
+#+title: C1733 | The projector test as a rank-three relative trace and a local algebra rank
+#+date: 2026-12-16
+
+* Result and inputs
+:PROPERTIES:
+:ID: org:01a27f3c-25d9-76b8-91dc-14a53229cdb7
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+Keep [[file:../C1731/recipe.org][the corrected levels]], [[file:../C1731/valuation.org][the valuation convention]] and
+the inputs of [[file:../C1731/saturation.org][saturation]]. Write O for the unramified DVR
+with cube roots, \(\kappa=O/29\), and S for the definite
+localized integral Hecke image on one dyadic character,
+using the adjoint character where appropriate. Let
+\(\alpha:S\to O\) be the exact target. Fix
+\[
+        n=\operatorname{rank}_O S,\quad
+        \mathfrak a=\ker\alpha,\quad
+        c=\operatorname{length}_O O/\alpha(\operatorname{Ann}_S\mathfrak a).
+\]
+The definite module on this block is free of rank one
+over S. This is the essential arithmetic input. Both n
+and c can equivalently be asked of the definite deformation
+ring by [[file:../C1731/common-ring.org][the ring comparison]].
+
+Here are two scalar-data tests. They avoid a choice of
+unit coordinate of the exact vector g.
+
+- In characteristic zero take the two-period correlation
+  with the exact projector onto g. Its required 29-adic
+  valuation is \(1/7-c\), using \(v_{29}(29)=1\).
+- In characteristic 29 use a fourth power of the difference
+  of two labels in the same correlation. With t varying
+  over Hecke operators the resulting linear functional
+  \(\mathcal L(t)\) gives an associative pairing
+  \((t,u)\mapsto\mathcal L(tu)\). The required rank on
+  the residual local block is exactly n. This version
+  needs no exact projector and no c.
+
+For both tests every kernel evaluation before spectral
+projection unfolds using rational \(3\times3\) matrices,
+local conditions, and definite class sets in dimensions
+at most three. The full definite six-dimensional class
+set need not be listed. The results are conditional on
+isolating the indicated Hecke block. No separating support,
+size n, congruence length c or successful rank computation
+is claimed here.
+
+* Exact denominator and cotangent bound
+:PROPERTIES:
+:ID: org:01a27f3c-25d9-76b8-91dc-14a4379a0a30
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+View the exact orthogonal projector E as a rational Hecke
+operator, including the dyadic idempotent. Indeed the
+commuting adjoint-closed away algebra on the finite set
+is simultaneously diagonalizable in characteristic zero
+by positivity over the complex numbers. The target line
+is the full joint eigenspace by the chosen character and
+multiplicity one. Its factor is defined over the ground
+field by its eigenvalues. Put \(D_g=\sum_x g(x)\overline{g(x)}\)
+with g primitive as in valuation.org. On the full lattice
+\(a E\) is integral for \(a\in O\) exactly when
+\(a\in D_g O\), by a diagonal entry at a unit coordinate.
+Here conjugation preserves the valuation. On the localized
+lattice this same integrality is equivalent to
+\(a E\in S\) by freeness, evaluating on a basis. The
+local block is an integral direct summand and E vanishes
+on the other blocks. In the generic algebra
+\(\operatorname{Ann}\mathfrak a\) is precisely the target
+factor. Hence
+\[
+             D_g O=\alpha(\operatorname{Ann}_S\mathfrak a),
+               \qquad v_{29}(D_g)=c .
+\]
+For f the exact twisted row, \(f E\bar f^t\) is the norm
+product of the twisted sum divided by \(D_g\). Its order
+is at least \(4/28-c\), with equality exactly for
+detection. Conjugation here also inverts the 29th roots.
+
+Even an upper bound on c is useful. One has
+\[
+                 c\le \operatorname{length}_O
+                        (\mathfrak a/\mathfrak a^2).
+\]
+For a direct proof choose generators \(x_1,\ldots,x_m\)
+of \(\mathfrak a\). Every O-relation on their classes
+in the cotangent module lifts to an S-relation on the
+generators themselves by subtracting coefficients in
+\(\mathfrak a\). For m such rows the matrix determinant
+annihilates all \(x_i\) by the adjugate identity. Its
+augmentation is the determinant of the original rows.
+Thus the zeroth Fitting ideal of the cotangent module is
+contained in the congruence ideal, giving the inequality
+by elementary divisors over O. The cotangent module is
+torsion by generic semisimplicity. If an upper bound C
+is used, exhibiting valuation \(1/7-C\) proves detection
+and sharpness simultaneously.
+
+* Residual rank criterion
+:PROPERTIES:
+:ID: org:01a27f3c-25d9-76b8-91dc-14a3052a6615
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+The exact row used here is defined by the actual bracket
+of [[file:../C1731/surface-boundary.org][the vertex calculation]], prior to replacing the incidence
+operator by its scalar on g. Let \(F_i\) be this row with
+label weights \(a^i\), taking \(F_0\) unweighted. Reduce
+its integral entries modulo 29. For the block
+\(R=S/29S\), extending operators by zero on the other
+blocks, put
+\[
+ \mathcal L(t)=\sum_{i=0}^4(-1)^i\binom4i
+                      F_{4-i}t\,\overline{F_i}^{\,t}.
+\]
+The forced vanishings in valuation.org apply after
+evaluation on g. In particular \(\mathcal L(J)\ne0\)
+is precisely square detection for the reduction J of
+\(29^c E\). This follows from the single surviving
+term with \(i=2\). No claim that the lower rows vanish
+on the whole residual block is needed.
+
+Here J generates the socle of R. Indeed operators in the
+socle annihilate the maximal ideal and, acting on its
+free rank-one module B, factor through the one-dimensional
+quotient B modulo that ideal. To see also that the possible
+images form a line, use the perfect counting pairing reduced
+modulo 29 on the full set. Its hermitian adjoint maps the
+character block and local idempotent to themselves. For
+the character this follows from inversion and conjugation,
+and for the local idempotent from
+\(\alpha(t^\dagger)=\overline{\alpha(t)}\), first on the
+exact line and then modulo 29. Thus B is perfectly paired
+and its subspace annihilated by the maximal ideal is the
+orthogonal of the maximal ideal times B. This is a line.
+Since \(29^c E\) is primitive and the maximal ideal acts
+through multiples of 29 on its image before reduction,
+J spans that line in the regular module.
+
+The radical of the associative pairing is an ideal.
+Every nonzero ideal in the finite local algebra meets
+the socle by multiplying by successive powers of the
+maximal ideal. Hence the pairing is perfect exactly when
+\(\mathcal L(J)\ne0\). Equivalently, given an upper bound
+N on n, any nonzero N-rowed minor on that block proves
+detection. For example one may use Hecke words for the
+rows and columns. One may instead use a known nilpotence
+bound \(\mathfrak m_R^{b+1}=0\) and a single nonzero
+value of the functional on \(\mathfrak m_R^b\).
+
+One way to localize is to certify finitely many retained
+operators \(t_i\) whose joint residual values isolate the
+target maximal ideal in the chosen character. On the full
+character space use
+\[
+       e=\prod_i(1-(t_i-\bar\alpha(t_i))^{q^m-1})^{q^m},
+                    \qquad q=\#\kappa .
+\]
+Take m divisible by all residual field degrees and
+\(q^m\) at least the dimension of that space. Over each
+residual field the inner expression is one or zero and
+the outer power kills the nilpotent error. A crude dimension
+upper bound suffices, using its factorial for m. Then
+\(\mathcal L(e\,t_i' t_j')\) for any test words \(t_i',t_j'\)
+computes the pairing. The finite algebra implies existence
+of a separating family. Certifying one independently of a
+full enumeration remains a real requirement. An arbitrary
+unlocalized nonzero minor does not prove detection.
+
+* Kernel evaluation with counting normalizations
+:PROPERTIES:
+:ID: org:01a27f3c-25d9-76b8-91dc-14a2c15803fc
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+Write G for the definite group over k, H for the pointwise
+stabilizer of the ordered triple b of the first three standard
+vectors. As in [[file:../C1731/ternary.org][the triple calculation]], conjugate the away
+compact K by the fixed translate, and set \(D=K\cap H\).
+Write \(G_f,H_f\) for the finite adelic groups over k.
+Let \(\ell(h)\) be the anti-ray log of the determinant of h.
+Both G and H are compact at infinity. On each finite adelic
+group separately choose Haar measure with K and D respectively
+of volume one. Rational quotients use counting on rational
+points. Neatness makes the resulting double quotients counting
+sets.
+
+Let W be the compactly supported function on \(G_f\), left
+D-invariant and right K-invariant, giving the vertex bracket
+by
+\[
+          (A u)(h)=\int_{G_f} W(z)u(hz)\,dz .
+\]
+Away from w take the indicator of K. At w assign to each
+circle endpoint its signed number of paths from the base
+circle via a bullet, with path coefficient 1 minus 971 times
+the indicator that the intermediate maximum is nontransverse.
+The compact D preserves the two summands and thus the
+weights. All paths reaching one local endpoint add.
+This construction uses the whole bracket as an operator,
+so it also works before localization.
+
+Represent t by a compact bi-K kernel U, using right
+convolution. Include the dyadic character projector as
+needed. Set \(W^\dagger(z)=\overline{W(z^{-1})}\) and
+\(B=W*U*W^\dagger\). Only the G measure occurs in these
+convolutions. With \(P(a)=\zeta^a\) for the exact test or
+\(P(a)=a^4\) in the residue field for the rank test,
+both desired correlations are
+\[
+ \sum_{h,h'\in H(k)\backslash H_f/D}
+ P(\ell(h)-\ell(h'))
+ \sum_{\gamma\in G(k)}
+                 B(h^{-1}\gamma h').                           \tag{1}
+\]
+Indeed the entries of A are sums of \(W(h^{-1}\gamma x)\)
+over rational \(\gamma\), and similarly for t. Multiplying
+the matrices unfolds the intermediate counting sums over
+\(G(k)\backslash G_f/K\) to Haar convolutions because
+each coset has volume one and the stabilizers are trivial.
+The expression is independent of representatives after the
+rational sum. In characteristic 29 perform the finite coset
+sums before reduction.
+
+At 349 the group D is principal congruence on the three-space.
+In the old maximal source compact the new D has index
+\(\#\mathrm{GL}_3(\mathbf F_{349})\), of 29-order three
+since \(349-1=12\cdot29\) and the first three cyclotomic
+power differences each have order one. A probability
+normalization on the old compact would require multiplying
+the two source integrals by the square of this index.
+There is no such factor in (1). At each place over 11
+use the full intersection with the pro-unipotent Iwahori.
+The index in the intersection with the Iwahori is a 29-unit
+by the residual torus, whose factors have orders dividing
+120 or 12. At 2 the character projector has unit denominator
+since the quotient by its kernel has order dividing six.
+These conventions entail no division by a possibly vanishing
+residual compact volume.
+
+* Only relative orbits and smaller class sets
+:PROPERTIES:
+:ID: org:01a27f3c-25d9-76b8-91dc-14a1819e3b27
+:ADDED: [2026-12-16 Wed 07:22]
+:END:
+
+The rational H double orbits of \(\gamma\) are indexed by
+the matrix \(C=b^\ast\gamma b\) in \(M_3(F)\), with star
+the Hermitian adjoint. Precisely require a completion Z in
+the last three-space satisfying
+\[
+                      Z^\ast Z=1-C^\ast C .
+\]
+Indeed the triple \(b C+Z\) extends by Witt extension, and
+two completions with the same Gram are H-conjugate. For the
+latter assertion their relation spaces are the common
+kernel of the Gram by definiteness, so the isometry of
+spans is well defined. The stabilizer J of \(\gamma\)
+in \(H\times H\) acting by left and inverse right translation
+identifies on the left with the unitary group of the
+orthogonal complement of the span of Z in the last
+three-space. Its dimension as a Hermitian space is
+\(3-\operatorname{rank} Z\). The right component is obtained
+by conjugation by \(\gamma^{-1}\). Both components have
+the same determinant.
+
+Only finitely many C can enter (1). Their archimedean
+components are contractions, and the finite components
+belong to the compact image \(b^\ast\operatorname{supp}(B)b\)
+since H fixes b. This gives a bounded fractional-ideal
+search in nine entries. For each contributing C choose
+one rational completion and extension. Put \(D_2=D^2\).
+Take representatives
+\[
+ z=(z_1,z_2)\in J_f\backslash H_f^2/D_2,\qquad
+                  z_1^{-1}\gamma z_2\in\operatorname{supp}(B).
+\]
+For each such representative include the summand
+\[
+  P(\ell(z_1)-\ell(z_2)) B(z_1^{-1}\gamma z_2)\,
+   \#\left(J(k)\backslash J_f/
+                    (J_f\cap zD_2 z^{-1})\right).              \tag{2}
+\]
+Indeed unfolding the rational orbit in (1) gives
+\(J(k)\backslash H_f^2/D_2\), without multiplicities
+because rational stabilizers on the original two H sets
+are trivial. The weight is invariant under \(J_f\) by
+determinant cancellation. Grouping by \(J_f\)-orbits
+gives exactly (2), via the displayed class set as fibre.
+The sum is finite already from (1), by compact support,
+definiteness and discreteness of rational points. The
+adelic orbits can be sorted locally since all compact
+conditions are products for a pure tensor B, extending by
+linearity. Neither the fibre count nor the orbit grouping
+requires dividing by an automorphism order.
+
+Thus the free global indices are rational contraction
+matrices and class sets of Hermitian rank at most three.
+Full-rank completions have trivial J and fibre size one.
+Large local orbits and large Hecke supports may still
+make the test expensive. The remaining spectral inputs
+are a projector or certified separator, together with
+a bound on the appropriate definite local algebra invariant.
+The smaller-class formula alone supplies none of those
+inputs and proves no value of the global period.
