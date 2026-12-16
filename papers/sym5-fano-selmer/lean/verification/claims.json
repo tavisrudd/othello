@@ -22,7 +22,15 @@
     "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.TorsionQuotient",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrincipalExtension",
-    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap"
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SeparatingCharacter",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.Truncation",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.OnePlace",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Reciprocity",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.RationalFactor",
+    "TavisRudd.Papers.Sym5FanoSelmer.Analysis.CentralOrder",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.AnalyticOrder",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.LocalConditions"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
@@ -60,7 +68,7 @@
       "objects": "Symmetric fifth of 176c2 at three.",
       "hypotheses": "Use the functional equation, derivative enclosure, companion certificates and direct integral reciprocity.",
       "conclusion": "Entire with symmetric completion, second derivative in (40.146611,40.146971) and exact order two, equal to the seven-adic rank.",
-      "cautions": "The lower bound at 29 obstructs a nonzero value over F. Three other factors must be separated.",
+      "cautions": "The lower bound at 29 obstructs a nonzero value over F. Three other factors must be separated. The auxiliary AnalyticOrder.order_two in lean/verification/README.md concerns arbitrary analytic germs under graph production, independent pairing laws, comparisons and numerical bounds. It does not identify the actual L-function or prove the rank equality.",
       "statement_digest": "f50481bdd399bfa8167632c955904352ef7db3e0107bce5992a3a35ef0878ffe"
     },
     {
@@ -893,6 +901,86 @@
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend",
       "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 19–34. Prescribe the period multiple after descent, conditional on the kernel comparison, boundary test and period divisibility.",
       "terminal_digest": "4dd1ef9653403d894b4c42934b3c7628e011ae5e0f3be61102564c513a54ce4f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.exists_detecting",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:116–121. Separate a nonzero coefficient by one character of the whole additive group.",
+      "terminal_digest": "fe15bcc31e40c05be738b910d31db1e181f9e04c9d715835624e2aaed286cdcc"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.annihilates_values",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:116–124. The fixed exponent killing the source kills every character value.",
+      "terminal_digest": "25b2f3a8e2a2135932d8e597131de34f312b7ea80a54f60bd7c4f643aa8b3dc4"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Truncation.survives",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:108–116. The image of a power times a unit is nonzero exactly below the precision.",
+      "terminal_digest": "35a011460b91b6a4c4ff3ea89a5d264e57a7f3dbc3f9a7fe803d87fec7c7185a"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Truncation.pairing_unit",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:108–115. Multiply the prescribed coordinate, the exceptional-place multiplier and a local unit before reduction.",
+      "terminal_digest": "397484deb39b8615b4daf10452f8982896aa37d6f8176121dd12ccfda6a9db44"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Truncation.depth",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:97–109. Choose depth above a threshold after fixing all three losses.",
+      "terminal_digest": "4f62da443115511c636afd355fcac8ca900ed47429d1fede038031fc4cda0da2"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.OnePlace.killed",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:116–124. At precision en the coefficient group is killed by 29^n.",
+      "terminal_digest": "14a99534b737d5d93009bd262e43215825911a6c18bf492aef91d9f786b270cd"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.OnePlace.zero",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:116–132. The same character at every place detects a lone nonzero invariant even for character-dependent supports.",
+      "terminal_digest": "65c90c39d156533e872326dcaebd5757f5048c3fadf1d7327b3e60f91cc4b901"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.tests",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:97–132. Quantifier order for local invariants at varying places, including local comparisons and global reciprocity as assumptions.",
+      "terminal_digest": "2f6a1b3d3fac2e97f49646a60acebc768fe9a6a68af273b50eaa586cff315c2e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.exclude",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:97–132 and 06e-companions:162–171. Fixed losses and exact period valuation contradict the tests at large depth.",
+      "terminal_digest": "e3b08e7cab0f02f80e2263f005b23f2b16152911ed6bb9e99ac18b5b28e3c800"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.nonzero",
+      "reason": "Auxiliary to thm:analytic-order, sections/06-analytic-order:350–359. A positive lower endpoint for the real part forces nonvanishing.",
+      "terminal_digest": "60154a9ba20e3b03fa47635e143e48a2dee07c6bd6a4971b132efebe8717cbdd"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.isolate",
+      "reason": "Auxiliary to thm:analytic-order, sections/06-analytic-order:342–373. The Artin product and three strict enclosures isolate the rational zero.",
+      "terminal_digest": "44bbe11da5d08f10d851aaec33553494b1de53e94b680695aa0dd305e7514ce1"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.CentralOrder.order_two",
+      "reason": "Auxiliary to thm:analytic-order, sections/06-analytic-order:336–339,372–375. Differentiate reflection of the analytic completion and remove the factor at a zero to compute the order.",
+      "terminal_digest": "20de337a9ef51b8b3c391f16dde502250e95cf7abe79c19442baa61b627eccbf"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two",
+      "reason": "Auxiliary to thm:analytic-order, sections/06-analytic-order:333–379. Combine the conditional one-place obstruction, product identity, enclosures and analytic germ. No proof of the arithmetic inputs or the Selmer rank comparison.",
+      "terminal_digest": "3d2784fb6acf51b573197b71d871426d3a065dff50bb70501401dd30fd4065d9"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.graphs",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-integral-reciprocity:15–28 and 06c-coordinate:108–115. A family of global classes with primitive test places, finite and unramified conditions and the prescribed singular coordinate.",
+      "terminal_digest": "b39d7137b1905d615260d88dee9f175e2e81f94a634ac04b4890f9ef12ea4c05"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.laws",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:97–132. Separate global sum and local evaluation rules for arbitrary classes, including exceptional thresholds uniform in depth.",
+      "terminal_digest": "57f040e2d76455d8999622fe480798a22e866e42606834c7fbcf4ad1e15e9f7d"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble",
+      "reason": "Auxiliary to thm:analytic-order, sections/06c-coordinate:97–132. Take the maximum exceptional threshold, classify places and combine local evaluations with the sum formula.",
+      "terminal_digest": "992eef8bfa0942c2b81b7eb9cb80853077d2f38ba41e2a471c96d56c90feefc3"
     }
   ]
 }

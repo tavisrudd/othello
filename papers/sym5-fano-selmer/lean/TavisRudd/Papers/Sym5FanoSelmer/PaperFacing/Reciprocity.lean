@@ -17,8 +17,8 @@ namespace TavisRudd.Papers.Sym5FanoSelmer.Reciprocity
 variable {O : Type*} [CommRing O]
 
 /-- Beyond some threshold, for each n with a + h < en a place w of V
-and a unit v
-are chosen before the character. For every character taking values in
+and a unit v are chosen before the character.
+For every character taking values in
 the 29^n-torsion of ℚ/ℤ, the local invariants have finite support and
 sum to zero. Away from w they vanish. At w they evaluate the prescribed
 coordinate π^h P after multiplication by 29^b and the local unit.
@@ -38,7 +38,7 @@ def tests (V : Type*) (π P : O) (e a h b : ℕ) : Prop :=
 
 /-- In a domain let π be a nonzero nonunit, and let 29 be a unit
 times π^e with e positive. A period P which is a unit times π^a
-cannot admit the one-place tests with fixed losses h and b.
+cannot satisfy the one-place tests with fixed losses h and b.
 The obstruction applies independently of the curve or base field. -/
 theorem exclude [IsDomain O] {V : Type*} {π P : O} {e a h b : ℕ}
     (hπ : π ≠ 0) (hn : ¬ IsUnit π) (he : 0 < e)

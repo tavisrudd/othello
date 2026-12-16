@@ -19,3 +19,11 @@ import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.TorsionQuotient
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrincipalExtension
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SeparatingCharacter
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.Truncation
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.OnePlace
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Reciprocity
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.RationalFactor
+import TavisRudd.Papers.Sym5FanoSelmer.Analysis.CentralOrder
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.LocalConditions
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.AnalyticOrder

@@ -1,7 +1,7 @@
 import TavisRudd.Papers.Sym5FanoSelmer.PaperInterface
 
 /-!
-# Axiom dependencies of the arithmetic and linear algebra declarations
+# Axiom dependencies of the arithmetic, linear algebra and analytic declarations
 
 Each query lists the transitive axioms of the named declaration. Numerical
 input values are definitions. The audit of a proof about these values does
@@ -147,6 +147,22 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.exists_detecting
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.annihilates_values
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Truncation.survives
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Truncation.pairing_unit
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Truncation.depth
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.OnePlace.killed
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.OnePlace.zero
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.tests
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.exclude
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.nonzero
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.isolate
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.CentralOrder.order_two
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.graphs
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.laws
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two
 
 /-!
 # Elaborated types
@@ -288,3 +304,19 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe
 #check @TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator
 #check @TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend
+#check @TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.exists_detecting
+#check @TavisRudd.Papers.Sym5FanoSelmer.SeparatingCharacter.annihilates_values
+#check @TavisRudd.Papers.Sym5FanoSelmer.Truncation.survives
+#check @TavisRudd.Papers.Sym5FanoSelmer.Truncation.pairing_unit
+#check @TavisRudd.Papers.Sym5FanoSelmer.Truncation.depth
+#check @TavisRudd.Papers.Sym5FanoSelmer.OnePlace.killed
+#check @TavisRudd.Papers.Sym5FanoSelmer.OnePlace.zero
+#check @TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.tests
+#check @TavisRudd.Papers.Sym5FanoSelmer.Reciprocity.exclude
+#check @TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.nonzero
+#check @TavisRudd.Papers.Sym5FanoSelmer.RationalFactor.isolate
+#check @TavisRudd.Papers.Sym5FanoSelmer.CentralOrder.order_two
+#check @TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.graphs
+#check @TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.laws
+#check @TavisRudd.Papers.Sym5FanoSelmer.LocalConditions.assemble
+#check @TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two

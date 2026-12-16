@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 133 reviewer terminals, 15 are auxiliary results.
+and 2 are complete. Of 149 reviewer terminals, 31 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -102,3 +102,64 @@ Divisibility by π^a suffices to construct the functional. For example,
 vπ(P) ≤ a and m > a + h₀ ensure a nonzero value. Uniformity in the place
 and exponent, geometric realization, Galois equivariance and crystalline
 descent remain separate. The full proposition retains its absent status.
+
+## The one-place argument
+
+Read `AnalyticOrder.order_two` under the namespace
+`TavisRudd.Papers.Sym5FanoSelmer`. Its hypotheses distinguish the
+base-change value B, the automorphic value C and the function
+L of the complex variable s (the untwisted L-function in the application).
+The names below are relative to the same namespace. All sixteen
+declarations are auxiliary. Their types and signature digests are in
+`elaborated_types.json` and the machinery list of `claims.json`.
+
+* In `sections/06c-coordinate.tex`, lines 97–115, the period, uniform
+  loss and clearing exponent are fixed before the precision. In
+  `Reciprocity.tests` a threshold and the losses are independent of n.
+  The place and the local unit may vary with n. The singular coordinate
+  is π^h P times a unit, allowing the primitive pairing normalization
+  to be absorbed in the coordinate. The evaluation law multiplies it
+  by 29^b before applying the character.
+  In `LocalConditions.graphs` the input from nonvanishing consists
+  of global classes with the prescribed coordinate at a primitive
+  place, the finite condition above 29 and unramifiedness elsewhere
+  outside the exceptional set and the test place. No sum identity
+  occurs in graph production.
+* `LocalConditions.laws` supplies the sum formula and the four local
+  rules for arbitrary global classes. `LocalConditions.assemble`
+  takes the maximum of the individual thresholds over the finite
+  exceptional set, zero if empty. It splits the other places into
+  those over 29, exceptional places away from 29 and unramified
+  places. This gives the common b before n is chosen.
+* `Truncation.depth` chooses en strictly greater than a+h+eb.
+  `Truncation.pairing_unit` collects the units before reduction and
+  `Truncation.survives` proves an equivalence. At equality the reduced
+  value is zero. An upper bound on divisibility alone would require
+  a corresponding inequality argument in place of the exact unit
+  factorization used here.
+* At lines 116–132, `OnePlace.killed` gives the exponent bound on the
+  additive quotient. `SeparatingCharacter.exists_detecting` supplies
+  a character into ℚ/ℤ and `SeparatingCharacter.annihilates_values`
+  bounds its image. For **every** character killed by 29^n the
+  hypothesis gives a finite support, local invariants summing to zero,
+  the distinguished evaluation, and vanishing elsewhere. The comparison
+  with ℚ₂₉/ℤ₂₉, Tate twist, integral duality, finite condition above 29,
+  unramified and exceptional-place arguments are external.
+  `OnePlace.zero` uses the same detecting character at all places.
+  `Reciprocity.exclude` contradicts survival. This part also applies to
+  either field of `sections/06e-companions.tex`, lines 162–171, once
+  its own arithmetic inputs are provided.
+* In `sections/06-analytic-order.tex`, lines 333–379, the good-factor
+  comparison gives B ≠ 0 → C ≠ 0. Graph production from C ≠ 0
+  is an arithmetic hypothesis. Artin factorization and the
+  enclosures of the twists by 3, −11 and −33 feed `RationalFactor.isolate`.
+  `RationalFactor.nonzero` uses just the positive lower endpoint for
+  the real part, also for the second derivative bound at line 230.
+  `CentralOrder.order_two` differentiates the reflection of gL near
+  three. Since L vanishes there and g does not, the first derivative
+  of L vanishes. The iterated derivative criterion gives exact order two.
+
+No companion rank or dimension equality is assumed or derived. The
+interval calculations, the identification of the analytic functions
+and the arithmetic comparisons remain outside this deduction. The
+full statement of `thm:analytic-order` retains absent coverage.

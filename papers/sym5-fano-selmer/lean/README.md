@@ -27,7 +27,24 @@ are intended to be the Abel–Jacobi classes of the two cycles. Identifying
 these objects, proving membership and freeness, and comparing rational
 Selmer cohomology with the scalar extension are outside the formal proof.
 The manuscript's integral basis theorem therefore has **fragment** coverage.
-The companion makes no assertion about the analytic order.
+## A conditional double zero
+
+See `TavisRudd.Papers.Sym5FanoSelmer.AnalyticOrder.order_two` in
+`TavisRudd/Papers/Sym5FanoSelmer/PaperFacing/AnalyticOrder.lean`.
+This theorem proves a central zero and computes its analytic order
+for a complex function under explicit hypotheses. A putative nonzero
+automorphic value must supply a period and global classes with
+prescribed local properties. The local pairing laws and global sum
+formula apply separately to all classes. From the individual clearing
+bounds the proof chooses one exponent for all depths, then a depth,
+then a single detecting character. It isolates the rational zero by
+three strict bounds and differentiates the reflection identity for
+the completed function.
+
+The argument takes the arithmetic realization, numerical enclosures
+and analytic comparisons as inputs. It neither constructs the actual
+L-function nor uses a rank formula. See the [proof comparison](verification/README.md#the-one-place-argument)
+for the exact scope.
 
 ## Reading the assumptions
 
@@ -122,12 +139,12 @@ in the same tree. The public namespace is
 ## Verification
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 133 reviewer terminals, 15 are auxiliary results.
+and 2 are complete. Of 149 reviewer terminals, 31 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `TavisRudd.Papers.Sym5FanoSelmer.PaperInterface`. The audit module
-is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 133 declarations, four
-use no axioms, 32 use propext and Quot.sound, and 97 also use
+is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 149 declarations, four
+use no axioms, one uses only propext, 33 use propext and Quot.sound, and 111 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 
