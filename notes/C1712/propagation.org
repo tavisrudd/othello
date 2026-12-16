@@ -296,7 +296,8 @@ The sign and basis checks settle why the two orders of propagation
 agree. The extra determinant in (3) makes the resulting tensor
 symmetric in the labels. The two ordinary negative ranks give
 different initial data even though the same formula propagates
-both. The remaining gates are the geometric edge identities on
-the actual maps, the fresh-mark prescription with their linear
-hypotheses, and a nonzero ordinary or singleton entry as appropriate.
+both. Under their hypotheses [[file:geometry.org][specialization]] and [[file:edge.org][the divided product]]
+supply the operator identities and eligible fresh marks. A scalar
+identity on a prescribed additive projection would require more.
+An actual nonzero ordinary or singleton entry remains open.
 Blind w require comparison across raising places or a separate test.
