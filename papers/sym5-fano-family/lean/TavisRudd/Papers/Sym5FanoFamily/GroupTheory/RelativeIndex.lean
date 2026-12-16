@@ -3,7 +3,7 @@ import Mathlib.GroupTheory.Index
 /-!
 # Counting translations with an arbitrary field subgroup
 
-The normal subgroup is the translation kernel C of the linear
+The normal subgroup C is the kernel of the linear
 representation. The subgroup H corresponding to a field need not
 be normal. We use only a bijection of coset spaces.
 -/
