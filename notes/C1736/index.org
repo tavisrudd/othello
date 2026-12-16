@@ -45,7 +45,7 @@ Own notes/C1736 and papers/sym5-fano-family/lean/. No manuscript, mirror or rele
 :ADDED: [2026-12-16 Wed 07:57]
 :END:
 
-Build on [[file:../C1730/index.org][C1730]]. Compare sym5_fano_family.tex:1194–1200,
+Build on [[file:../C1730/index.org][C1730]]. At eba21536d compare sym5_fano_family.tex:1228–1234,
 the inertia calculation in the proof of thm:cofinite.
 
 - [ ] Apply AGENTS.md and lean/AGENTS.md. Check named expert routing.

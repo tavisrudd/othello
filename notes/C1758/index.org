@@ -37,21 +37,25 @@ Own notes/C1758 and papers/sym5-fano-family/lean/. Coordinate with C1748 before 
 :END:
 
 From [[file:../C1747/index.org][C1747]], [[file:../C1748/family-brief.org][C1748]] and [[file:../C1705/z-density.org][the counting argument]].
-Work against the approved source of thm:central-proportion when
-integrated. Use the finite argument independently of any audit changes.
+Use the revised argument in eba21536d, sym5_fano_family.tex:180–188,
+1952–2000, thm:central-proportion. The older square in C1705
+is background only. The actual domain need not be swap-stable.
 
-- [ ] For a finite swap-stable set of good pairs let P mean success
-  in the first orientation. From P(x,y) or P(y,x) derive twice the
-  number of direct successes ≥ the size of the set. Include fixed
-  points, ties and a counterexample to choosing a prescribed factor.
-- [ ] Prove injectivity for primitive positive pairs under 27x/y,
-  exchange by 729/z and the common height bound 54X. Account for
-  exceptional sets in both orientations before counting.
-- [ ] State the exact loss from the restricted square to a lower
-  proportion on the z-line. Do not transfer a constant to all
-  rational points, the double cover or an exact analytic order.
-  Mark Hilbert estimates, sign sieve, nonzero class, quadratic transfer
-  and the functional equation as inputs where unproved.
+- [ ] Take r = p₁p₂ < p₃ < 2r and the prescribed coprime t,y
+  with t,y ≡ 1 modulo h r p₃. From eq:paired-signs show exactly
+  one choice x = rt or p₃t gives two positive signs. Treat the
+  sign at 27 as unknown. Check 1/2 ≤ x/y ≤ 4.
+- [ ] Recover the multiplier by divisibility in the reduced fraction.
+  Deduce injectivity of (t,y) ↦ 27x/y and height ≤ 108rX in
+  both orientations. Account for exclusions at either parameter.
+- [ ] For each remaining input choose a successful endpoint among
+  z and 729/z using the product zero and parity. Prove every output
+  has at most two preimages, including fixed points and ties. Obtain
+  the lower count with X = H/(108r), preserving the nonzero rational
+  class in both orientations. No choice of a fixed factor, exact
+  density, exact order or conclusion on the double cover follows.
+  Keep the squarefree sieve, Hilbert estimates, sign law, class,
+  quadratic transfer and functional equation explicit where unproved.
 
 - [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md

@@ -60,10 +60,15 @@ thm:fano-class-29. Only the public calculation belongs in this map.
   at 71 cannot erase an integral detector.
 - [ ] Cross-check against private C1690, where 3 is the final log
   against (0,17). Compare 8 and 3 only after the stated transport.
-- [ ] When C1748 integrates the second row, check the exact data
-  and both generator choices separately. At 71,971 the rows
+- [ ] At a71614063, lines 153–207, thm:saturated-29, check the exact data
+  and both generator choices separately. Compute d mod 29 as 11,9
+  and d⁻¹ Hᵗr from the five logs for each marking. Compare the
+  intermediate pairs (8,0),(28,6) before transport and half-trace.
+  Separate the polynomial identities from enumerator completeness.
+  At 71,971 the rows
   (3,0),(6,4) have minor 12. Use ResidualPair.independent_of_minor
-  and lift to saturation of their own plane with the correct
+  and extend the specified pair to a basis of a finite free module
+  of any rank ≥ 2. Exhibit a saturated direct summand with the correct
   comparison maps. No upper bound or 29-primary quotient vanishing
   follows. Keep private evidence out of the public claim map.
 
