@@ -26,7 +26,7 @@ Then \(R(\F_p)[7]\) is cyclic of order seven, \(F\) acts on
 \(\log_G\colon R(\F_p)\to\kk\) for the projection to the seven-primary
 part followed by the discrete logarithm.
 
-\begin{definition}[Graph functional]\label{def:graph-functional}
+\begin{definition}[Graph functional]\label{def:graph-functional}\coverage{absent}
 Let \(R\) be eligible, let \(\Gamma_F\subset R\times R\) be the graph
 \(\{(P,F(P))\}\), and let \(\Gamma^{12}\), \(\Gamma^{34}\) be its
 pullbacks to \(R^5\) along the projections to the factors \((1,2)\) and
@@ -88,7 +88,7 @@ is the sign of the shuffle.  The form \(I_0\) is nondegenerate modulo
 seven by Step~3 below.
 
 \begin{theorem}[The graph functional; evaluation by fixed lines]
-\label{thm:graph-functional}
+\label{thm:graph-functional}\coverage{absent}\uses{def:graph-functional,def:fano-cycle,prop:edge-maps,prop:sym5-projector,lem:fano-cohomology,lem:arithmetic-diagonal,prop:local-conditions,lem:smoothness}\imports{arith-fano-relative,arith-neron,arith-specialization}
 \leavevmode
 \begin{enumerate}
 \item \emph{A functional of the class.}  Let \(E'\) be an elliptic curve
@@ -230,7 +230,7 @@ classes of the \(t_{ij}\),
 \(W_y\) under \(A_5\)-equivariant maps, on which \(F^*\) acts by \(1\)
 and by \(p\).
 
-\begin{lemma}[Calibration; computer-assisted]\label{lem:calibration}
+\begin{lemma}[Calibration; computer-assisted]\label{lem:calibration}\coverage{absent}\uses{def:edge-maps}\imports{arith-fano-relative,arith-neron,arith-intersection}\evidence{arith-calibration}
 Let \(k'\) be a field of characteristic zero and \(s\in k'\) with
 \(X_s\) smooth and \(D\), \(R_z\) nonsingular.  The zero-cycle
 \(f_{45}^*[0]\cdot f_{23}^*[0]\) on \(S_s\) has degree \(16\).  In
@@ -344,10 +344,10 @@ So the degree is \(16\) at every point of \(U\).  A member over a
 field \(k'\) of characteristic zero is the base change of the fibre at
 the image of \(s\) in \(U\), and intersection numbers do not change
 under extension of the base field.
-\end{proof}
+\uses{prop:edge-maps}\end{proof}
 
 \begin{lemma}[Cohomology of the Fano surface modulo seven]
-\label{lem:fano-cohomology}
+\label{lem:fano-cohomology}\coverage{absent}\uses{def:edge-maps}\imports{arith-fano-class,arith-homology,arith-cup-index}
 \begin{enumerate}
 \item \(H^1(\overline S,\kk)\) has the basis
   \(\overline x_0,\dots,\overline x_4,\overline y_0,\dots,\overline y_4\).
@@ -403,7 +403,7 @@ seven, and \(\mathcal E\) is unimodular on \(H^1(S,\Z_7)\).  So the
 \(H^2(\overline S,\kk)=H^2(\overline S,\Z_7)\otimes\kk\), and (2)
 follows.  The cup form on \(H^2(\overline S,\kk)\) is perfect by
 Poincar\'e duality, so \(4I_0\) is nondegenerate.
-\end{proof}
+\uses{prop:edge-maps,lem:calibration}\end{proof}
 
 \paragraph{Step 4: the arithmetic diagonal.}
 Let \(Q=4I_0\) be the Gram matrix of the cup form in the basis
@@ -422,7 +422,7 @@ Define
 \]
 both in \(H^4(S\times S,\kk(2))\), where \(c^*=\sum_hc_h\,h^*\).
 
-\begin{lemma}[Arithmetic diagonal]\label{lem:arithmetic-diagonal}
+\begin{lemma}[Arithmetic diagonal]\label{lem:arithmetic-diagonal}\coverage{absent}\uses{lem:fano-cohomology}
 \(\delta=\delta'\) in \(H^4(S\times S,\kk(2))\).
 \end{lemma}
 
@@ -455,7 +455,7 @@ where we used Step~2 to pass the invariants inside.  Now
 a sum of copies of the self-dual representation \(W\), and
 \(cH^2(\overline S)\) contains no copy of \(W\).  By Schur's lemma the
 diagonal invariants vanish.
-\end{proof}
+\uses{lem:fano-cohomology}\end{proof}
 
 A statement about geometric classes alone would leave the term in
 \(H^1(k,H^3)\) undetermined.  It is the absence of \(W\) from
@@ -643,7 +643,7 @@ order of \(E(\F_p)\) is \(21\), \(105\), \(651\) respectively; each is
 divisible by seven exactly once, and \(p\equiv2,6,2\) modulo
 seven.
 
-\begin{lemma}[Smoothness; computer-assisted]\label{lem:smoothness}
+\begin{lemma}[Smoothness; computer-assisted]\label{lem:smoothness}\coverage{absent}\uses{def:edge-maps}\evidence{arith-incidence,arith-marked}
 For \(p\in\{23,97,653\}\) and each of the residues
 \begin{align*}
  s&\equiv\pm9,& r&\equiv\pm3&&\pmod{23},\\
@@ -657,7 +657,7 @@ open subset of the Fano surface, where it agrees with an independent
 evaluation of the chord through the two incidence points.
 \end{lemma}
 
-\begin{lemma}[Detector rows; computer-assisted]\label{lem:detector}
+\begin{lemma}[Detector rows; computer-assisted]\label{lem:detector}\coverage{fragment}\lean{DetectorRows.Five,DetectorRows.Markings,DetectorRows.h2,DetectorRows.h6,DetectorRows.relation,DetectorRows.dot,DetectorRows.detector_invariant,DetectorRows.satisfiesRelation,DetectorRows.relation_checks}\uses{thm:graph-functional}\evidence{arith-detector,arith-marked,arith-incidence}
 For \(p\equiv2\) and for \(p\equiv6\) modulo seven, the form
 \(\tfrac{(p-1)^2}{10}\mathsf D\) lies in the span of the forms
 \(m_{g,i}\) on \(\mathcal L\).  The forms \(m_{g,i}\) span a space of
@@ -724,7 +724,7 @@ markings of each source agree in the last column.}
 \end{table}
 
 \begin{proposition}[The three rows; computer-assisted]
-\label{prop:independence}
+\label{prop:independence}\coverage{fragment}\lean{DetectorRows.z23,DetectorRows.w23,DetectorRows.z97,DetectorRows.w97,DetectorRows.z653,DetectorRows.w653,DetectorRows.marked,DetectorRows.marked_values,DetectorRows.rootLog,DetectorRows.half_sums,DetectorRows.transport,DetectorRows.row23,DetectorRows.row97,DetectorRows.row653,DetectorRows.row23_eq,DetectorRows.row97_eq,DetectorRows.row653_eq,ResidualPair.three_minors}\uses{def:cycles-AB,thm:graph-functional}\evidence{arith-incidence,arith-marked,arith-transport}
 Let \(G_{23}=(0,6)\), \(G_{97}=(10,15)\), \(G_{653}=(42,103)\) be the
 lexicographically first affine points of order seven of \(E\) over
 \(\F_p\).  Then
@@ -764,7 +764,7 @@ Table~\ref{tab:raw}; its image is \(\ell_R\,\tau(T_1)\), where \(\tau\)
 is \(\kappa_0\phi_z\) or \(\kappa_0\kappa_w\), and
 \(\log_{G_p}\) of the image is \(9\mu\ell_R\) or \(\mu\ell_R\) with
 \(\mu=\log_{G_p}\tau(T_1)\).
-\end{proof}
+\uses{prop:reciprocal-pair,thm:graph-functional,lem:smoothness,lem:detector,lem:models}\end{proof}
 
 \begin{table}[ht]
 \centering
@@ -792,7 +792,7 @@ use the reductions of \(\phi_z\), \(\kappa_0\) and of \(c=-21/11\).}
 \label{tab:transport}
 \end{table}
 
-\begin{corollary}[Independence modulo seven]\label{cor:independence}
+\begin{corollary}[Independence modulo seven]\label{cor:independence}\coverage{fragment}\lean{ResidualPair.independent_of_minor,ResidualPair.independent_of_two_rows,SelmerBasis.independent_of_transport}\uses{prop:reciprocal-pair}
 The images of \(\cl(A)\) and \(\cl(B)\) in \(H^1(\Q,T)\otimes\kk\) are
 linearly independent.
 \end{corollary}
@@ -801,7 +801,7 @@ linearly independent.
 A relation \(a\,\cl(A)+b\,\cl(B)\in7H^1(\Q,T)\) with \(a,b\in\Z_7\)
 gives \(a\Lambda_p(\cl A)+b\Lambda_p(\cl B)=0\) for each \(p\).  Two
 rows with nonzero minor force \(a\equiv b\equiv0\) modulo seven.
-\end{proof}
+\uses{thm:graph-functional,prop:independence}\end{proof}
 
 \begin{remark}[The two zeros]\label{rem:zeros}
 A different choice of \(G_p\) multiplies a row by a unit,

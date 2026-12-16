@@ -1,0 +1,81 @@
+# A seven-adic integral basis from two evaluations and an index bound
+
+The Lean companion checks algebra used in *Fano Surfaces of Cubic Threefolds
+and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic
+Curve*. Start with the proof of
+`Sym5FanoSelmer.SelmerBasis.basis_of_detector_and_index_data` in
+`Sym5FanoSelmer/SelmerBasis.lean`. It uses one residue tensor for both
+bounds. Two linear forms distinguish an ordered pair, while an injection
+into the kernel of two other forms bounds the dimension by two. The same
+two elements form an integral basis. Extension of scalars to the seven-adic
+numbers gives dimension two.
+
+The lattice in Lean is an arbitrary finite free module over the seven-adic
+integers. In the application it is the integral Selmer lattice. The elements
+are intended to be the Abel–Jacobi classes of the two cycles. Identifying
+these objects, proving membership and freeness, and comparing rational
+Selmer cohomology with the scalar extension are outside the formal proof.
+The manuscript's integral basis theorem therefore has **fragment** coverage.
+The companion makes no assertion about the analytic order.
+
+## Reading the assumptions
+
+1. `Sym5FanoSelmer.DetectorRows` evaluates both markings of each source at
+   23, 97 and 653, averages them and transports the logarithms. The input
+   vectors and multipliers come from the manuscript tables. Kernel reduction
+   checks the arithmetic. The fixed-line enumeration, detector derivation,
+   discrete logarithms and identification with cohomological evaluations
+   remain external. A changed multiplier at 97 can preserve rank.
+2. `Sym5FanoSelmer.ResidualPair` checks the minors of the stated numerical
+   rows and proves the independence criterion over any field. The basis
+   theorem uses only 23 and 97. It assumes the two linear forms evaluate
+   to the computed rows on the given pair.
+3. `Sym5FanoSelmer.UnitKernel` uses the **negative** projected units as
+   coordinates. The two rows cut out the plane of vectors
+   (a,b,6a+3b,a). In an ambient extension of codimension δ the kernel
+   has dimension 2+δ. Its interpretation requires the arithmetic unit
+   basis, evaluations, embedding and residual injection.
+4. `Sym5FanoSelmer.RationalSeparation` propagates the supplied real
+   enclosures of the squared absolute Hecke value and its reference
+   quantity. With the ratio identity and positive denominator at most
+   22,776,299, the integers coincide. In `Sym5FanoSelmer.SelmerBasis`
+   the denominator divides an index prime to seven. The class-group
+   comparison enters through the bound of δ by the numerator valuation.
+   The class-number identity, enclosures and index data are inputs.
+5. `Sym5FanoSelmer.IntegralPair` lifts the two specified elements over
+   a local ring. `Sym5FanoSelmer.SevenAdic` transports the scalar action
+   through the residue field isomorphism. The separate theorem
+   `Sym5FanoSelmer.SelmerBasis.image_spans_unit_plane` identifies the
+   image plane under the stated injection, without assigning a particular
+   unit to either cycle.
+
+## Verification
+
+Of 57 claims, 48 are absent, 9 are fragments, 0 are conditional deductions
+and 0 are complete. Of 61 reviewer terminals, 7 are auxiliary results.
+
+Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
+The import-only module is `Sym5FanoSelmer.PaperInterface`. The audit module
+is `Sym5FanoSelmer.Verification.AxiomAudit`. Of 61 declarations, three
+use no axioms, 26 use propext and Quot.sound, and 32 also use
+Classical.choice. There are no project axioms or native decisions.
+A clean kernel audit does not check the truth of a theorem's hypotheses.
+
+From the paper root, use Python 3 to check the annotation correspondence.
+
+```sh
+python3 lean/verification/check_formal_artifact.py --source-only
+```
+
+For the kernel check, build the interface and the audit module with the
+pinned package, then elaborate the audit source against the built interface
+and save the complete standard output. Check it from the paper root with
+
+```sh
+python3 lean/verification/check_formal_artifact.py --axiom-log AXIOM_AUDIT_STDOUT
+```
+
+The source check alone never elaborates Lean. The audit compares each
+observed axiom list with `verification/expected_axioms.txt`. The correspondence
+in `verification/claims.json` partitions the reviewer declarations among
+manuscript labels and explicitly identified auxiliary results.

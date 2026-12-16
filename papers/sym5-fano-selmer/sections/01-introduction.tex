@@ -46,7 +46,7 @@ to be nonzero? We use one cycle at \(29\) for that question.
 At seven the two cycles give a basis theorem independent of
 the analytic argument.
 
-\begin{theorem}[Selmer basis; computer-assisted]\label{thm:selmer-basis}
+\begin{theorem}[Selmer basis; computer-assisted]\label{thm:selmer-basis}\coverage{fragment}\lean{IntegralPair.spans_of_independent_image,IntegralPair.basis_of_residual_pair,SevenAdic.Reduction,SevenAdic.residueScalars,SevenAdic.finrank_reduction,SevenAdic.basis_of_reduction,SelmerBasis.reduced,SelmerBasis.rational_dimension,SelmerBasis.basis_of_detector_and_index_data}\uses{def:cycles-AB,prop:reciprocal-pair}
 The seven-adic \'etale Abel--Jacobi classes \(\cl(A)\) and \(\cl(B)\) of
 the two Fano cycles form a \(\Z_7\)-basis of the integral Selmer lattice
 \(\Sel(T)\).  In particular
@@ -102,7 +102,7 @@ six, as a rational number whose denominator is at most
 within \(8.4\cdot10^{-9}\) of one, so it must equal one
 (Propositions~\ref{prop:class-number} and~\ref{prop:hecke-value}).
 
-\begin{theorem}[Analytic order, computer-assisted]\label{thm:analytic-order}
+\begin{theorem}[Analytic order, computer-assisted]\label{thm:analytic-order}\coverage{absent}\uses{thm:selmer-basis}\imports{analytic-peng,analytic-concentration,analytic-inert}\evidence{analytic-local,analytic-twists,analytic-derivative}
 The \(L\)-function \(L(\Sym^5E,s)\) is entire, its completed form is
 invariant under \(s\mapsto6-s\), and
 \[

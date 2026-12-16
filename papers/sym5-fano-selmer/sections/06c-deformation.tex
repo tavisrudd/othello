@@ -38,7 +38,7 @@ for \(\rho^c\). Write \(e_6\in\{1,c\}\) for the orientation in
 the cohomological comparison, so \(r^{e_6}\) denotes \(r\) or
 its conjugate.
 
-\begin{lemma}[Descent by traces]\label{lem:trace-lattice}
+\begin{lemma}[Descent by traces]\label{lem:trace-lattice}\coverage{absent}\uses{lem:even-rigidity-29,thm:actual-packet-comparison}
 Let \(S\) be a finite flat reduced local \(\mathcal O\)-algebra
 with residue field \(\kappa\). Suppose its characteristic-zero
 points carry six-dimensional Galois representations lifting
@@ -97,7 +97,7 @@ by the same residual basis argument. Its kernel annihilates
 \(A\) after inverting \(\varpi\), hence integrally. The matrix
 units give the asserted factorization, without any flatness
 condition on \(U\) over \(S\).
-\end{proof}
+\uses{thm:actual-packet-comparison}\end{proof}
 
 For the even systems of (D) we use two consequences of
 \cite[Notation~2.3.1 and Proposition~2.3.3(2b,c)]{LTXZZDeformation}.
@@ -114,7 +114,7 @@ conditions by the elliptic pairing and good reduction.
 In the application \(x\) will be the sole possible nonzero
 entry of a tame inertia generator minus the identity.
 
-\begin{lemma}[Fixed annihilator]\label{lem:fixed-annihilator}
+\begin{lemma}[Fixed annihilator]\label{lem:fixed-annihilator}\coverage{absent}\uses{lem:trace-lattice,thm:actual-packet-comparison,lem:even-rigidity-29}\imports{analytic-adjoint,analytic-realization,analytic-breuil}
 There is an integer \(h_0\ge0\) with the following property.
 Let \(S\) be a split Hecke image as in Lemma~\ref{lem:trace-lattice}
 with the Frobenius normalization and the two conditions above.
@@ -330,4 +330,4 @@ operator and take its image \(s\) on \(S\) before reducing
 modulo \(x\). Each joint split value minus its period value
 lies in \(I\), so \(sJ\subset xS\). This does not require
 \(\phi_0\) to factor through \(S\).
-\end{proof}
+\uses{lem:trace-lattice}\end{proof}

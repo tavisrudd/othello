@@ -34,7 +34,7 @@ The root number \(w_v\) is the local constant of
 Since \(\sigma_v\) has dimension two and trivial determinant,
 \(\sigma_v\cong\sigma_v^\vee\) and \(V_v\cong V_v^\vee\).
 
-\begin{lemma}[Local factors]\label{lem:sym5-local}
+\begin{lemma}[Local factors]\label{lem:sym5-local}\coverage{absent}\imports{analytic-tate}
 \begin{enumerate}
 \item At \(11\) the Euler factor of \(L\) is \((1-11^{-s})^{-1}\),
   \(a(V_{11})=5\) and \(w_{11}=-1\).
@@ -145,7 +145,7 @@ Section~\ref{sec:computational-checks}.
 
 \subsection{Continuation and functional equation}
 
-\begin{lemma}\label{lem:sym5-analytic}
+\begin{lemma}\label{lem:sym5-analytic}\coverage{absent}\uses{lem:sym5-local}\imports{analytic-automorphy,analytic-carayol,analytic-henniart,analytic-cogdell,analytic-jpss,analytic-standard}
 The function
 \(\Lambda(s)=N_5^{s/2}\,\Gamma_\C(s)\Gamma_\C(s-1)\Gamma_\C(s-2)\,L(s)\)
 extends to an entire function, bounded in every vertical strip of
@@ -215,7 +215,7 @@ Lemma~\ref{lem:sym5-local}, \(\varepsilon(s,\Pi\times1)
 Since \(L(s,\Pi\times1)=\Gamma_\C(s+\tfrac52)\Gamma_\C(s+\tfrac32)
 \Gamma_\C(s+\tfrac12)L(s+\tfrac52)\), the substitution
 \(s\mapsto s-\tfrac52\) gives the lemma.
-\end{proof}
+\uses{lem:sym5-local}\end{proof}
 
 \subsection{The central derivative}
 
@@ -226,7 +226,7 @@ Put
  Q=\frac{\sqrt{N_5}}{(2\pi)^3}.
 \]
 
-\begin{lemma}[Central derivative; computer-assisted]\label{lem:central-derivative}
+\begin{lemma}[Central derivative; computer-assisted]\label{lem:central-derivative}\coverage{absent}\uses{lem:sym5-analytic}\evidence{analytic-derivative}
 One has \(40.146611<L''(3)<40.146971\).
 \end{lemma}
 \begin{proof}
@@ -303,7 +303,7 @@ From the rounded entries of the table alone one obtains the wider
 interval \(40.146577<L''(3)<40.147006\), which suffices.  Since \(\Phi\)
 is even, \(L\) vanishes to even order at \(s=3\), and \(L''(3)\ne0\)
 excludes order four or more.
-\end{proof}
+\uses{lem:sym5-analytic,lem:sym5-local,lem:trapezoid}\end{proof}
 
 \begin{table}[ht]
 \centering
@@ -376,4 +376,4 @@ excludes order four or higher. In fact \(L''(3)=[z^2]\Phi\) now gives
              20.073395 < L''(3)/2! < 20.0733965 .
 \]
 The dimension assertion follows from Theorem~\ref{thm:selmer-basis}.
-\end{proof}
+\proves{thm:analytic-order}\uses{lem:sym5-analytic,lem:central-derivative,thm:fano-class-29,lem:even-rigidity-29,prop:integral-reciprocity,thm:selmer-basis}\end{proof}

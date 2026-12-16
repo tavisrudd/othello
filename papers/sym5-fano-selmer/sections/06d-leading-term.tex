@@ -16,7 +16,7 @@ Put
 \]
 These are the image conditions of \cite[\S2]{DummiganWatkins}.
 
-\begin{theorem}[Discrete Selmer quotient (computer-assisted)]\label{thm:sha-seven}
+\begin{theorem}[Discrete Selmer quotient (computer-assisted)]\label{thm:sha-seven}\coverage{absent}\uses{thm:selmer-basis,cor:delta-zero}\imports{analytic-discrete}
 \(\operatorname{Sha}^{\mathrm{BK}}_7=0\).
 \end{theorem}
 
@@ -62,7 +62,7 @@ Theorem~\ref{thm:selmer-basis}. Divisibility gives an exact sequence
 \]
 Since \(S_0[7]\) has dimension two, \((S/S_0)[7]=0\). The quotient is
 seven-primary torsion, so it vanishes.
-\end{proof}
+\uses{prop:image,prop:local-conditions,cor:kummer,prop:kummer-space,lem:ordinary,cor:delta-zero,prop:unit-kernel,thm:selmer-basis}\end{proof}
 
 For \(p\ne7\), write \(c_{p,7}\) for the order of
 \(H^1_f(\Q_p,T)/H^1_{\mathrm{ur}}(\Q_p,T)\), with the integral finite
