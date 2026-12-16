@@ -205,3 +205,28 @@ probe the union of positive class minima and subtop class maxima.
 Lower or raise an omitted boundary point by one. These probes also
 suffice by monotonicity. This is an offline certificate, without a
 claim that a single online strategy always attains it.
+
+* Closeout checks
+:PROPERTIES:
+:ID: org:01a27cbf-2283-75d8-9217-30620e256e58
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+The permitted family matters even on a singleton. In the same unit
+square use x+y+3·1{x≥1/2 and y≥1/2}. The singleton answer to the
+full-box call now excludes both strips, so one call suffices with
+the same universal fallback.
+
+The real-box lower bound under (L) also holds almost surely for a
+zero-error randomized algorithm with almost surely finite runs,
+for each fixed P and a fixed consistent tie rule such as lexicographic
+choice. For each final corner u fix in advance a countable sequence
+of interior points tending to u strictly from below. Discard any
+initial terms comparable to P. On every finite run missing C(u), all
+sufficiently late insertions in that sequence preserve the answers
+by the strict inequalities in the proof. Use the same random tape
+on all these inputs. With probability one the algorithm is correct
+and terminates on this countable family simultaneously. A missed
+box is impossible there. Include also the finitely many deletion
+tests or singleton replacement in this family. This avoids choosing
+an alternative input after seeing the random tape.

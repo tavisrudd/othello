@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1708
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested pj on C1707.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 19:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 19:47]
+  Note: Exact criterion for when every Pareto search pays the classical zone count. Finite-length comparison proved. Priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,17 @@ Generalize the finite-box comparison to monotone identification and empty orthan
 
 Private notes/C1708 and lifecycle paths. Pin exact quantifiers, prove the transfer or record its obstruction. No manuscript edits.
 
-* TODO Generalize the finite-box comparison to monotone identification and empty orthants
+* DONE Generalize the finite-box comparison to monotone identification and empty orthants
 :PROPERTIES:
 :ID: org:01a27cb7-4868-7703-8be7-f89ee22b28ca
 :ADDED: [2026-12-15 Tue 19:38]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 19:47] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Compare [[file:../C1707/audit.org][C1707]] with the original boundary and enumeration results. Test an arbitrary finite chain for rewards and check which bounds are recovered.
+
+[[file:report.org][Exact objective-family criterion]] · [[file:grid.org][Finite chains]] · [[file:audit.org][Ledger and priority gate]].

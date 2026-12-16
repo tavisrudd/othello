@@ -1,0 +1,115 @@
+#+title: C1708 • Comparison and decision • 2026-12-15 • private
+
+Zero full texts read end to end. Four partial primary sources, plus
+bounded web title screens. This pass tests implications. No claim
+of priority is cleared. See [[file:report.org][the oracle proof]] and [[file:grid.org][finite lengths]].
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27cbf-228f-77a0-b7ce-ed7954bf2646
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+- P. The exact count in KLV Algorithm 1 is prior. The ideal search
+  recovers the loop count with its original unpruned rule and any
+  valid exploration order. The stronger candidate is a converse for
+  *every* adaptive algorithm given only a minimizer or infeasibility.
+  Condition (L) characterizes the permitted families that force the
+  same count on every front. It applies to all positive weighted sums
+  simultaneously. It needs no general-position assumption. The
+  explicit-input running time in KLV is outside this converse.
+- B. Bioch Lemma 4 and Theorems 5 and 6 follow on any finite poset,
+  with the dichotomy valid even for estimates outside his envelope
+  class. The polynomial implementation on stable functions remains
+  separate. Ehlers Lemma 6 follows for membership. Returning a minimal
+  witness changes which negatives are compulsory. The abstract rule
+  recovers the exact answer for arbitrary witnesses. These results
+  explain the interfaces, with limited independent priority weight.
+- G. The unrestricted orthant exponents are prior. The finite-length
+  estimates through four axes retain the two short-axis obstructions
+  dropped by a bound in terms of n alone. They generalize the
+  three-budget construction of [[file:../C1707/boxes.org][C1707]] to a finite score chain.
+  Priority open. Keep this independent of P unless the applications
+  require both. No change to the released allocation papers.
+
+* Source ledger
+:PROPERTIES:
+:ID: org:01a27cbf-228f-77a0-b7ce-ed78a26c0a9b
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+Versions, PDF access, cache identifiers and SHA-256 values are those
+in [[file:../C1707/optimization.org][the optimization record]], [[file:../C1707/learning.org][the learning record]] and
+[[file:../C1702/audit.org][the earlier Ehlers record]]. Reused the cached text extractions.
+All interpretations above are ours.
+
+- Partial. Klamroth, Lacour and Vanderpooten, arXiv:1502.06111v3,
+  §§2.1–2.3 model, search region, strict boxes, Definition 2.3,
+  §2.5 program through Algorithm 1 count and §5.1 bound as inspected
+  in C1707. No transfer of the converse to arbitrary access to X,f.
+- Partial. Dächert, Fleuren and Klamroth, published version
+  10.1007/s00186-023-00841-0, Theorem 2 statement and opening of
+  proof, plus the C1707 passages. Their selection and ε-constraint
+  assumptions certify a child as empty. Known integer spacing or
+  lexicographic information can invalidate near-corner insertion.
+  Do not assume their programs satisfy (L) on an unknown real front.
+- Partial. Bioch, March report hdl:1765/757, §5 and §5.1 equations
+  (42)–(43), Lemma 4, Theorem 5 with proof and Theorem 6, plus
+  C1707 passages. Journal version unverified (subscription).
+- Partial. Ehlers, arXiv:1512.05207v1, Lemma 6 and proof plus
+  passages specified in C1702. His negative-probe argument concerns
+  Boolean answers. A single minimal witness can imply many negatives.
+
+* Search screen
+:PROPERTIES:
+:ID: org:01a27cbf-228f-77a0-b7ce-ed77fd833ced
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+Web search, long responses on 2026-12-15. Screened initial title
+and visible URL prefixes, duplicates retained. Counts screened over
+returned blocks. Manual discriminator was an exact oracle count,
+infeasible subproblem savings, minimal witnesses, or finite-axis
+extremal bounds. Promoted the direct comparisons above. This small
+screen does not close any of the three priority questions.
+: 4/16 "Pareto" "number of scalarizations" optimal calls lower bound empty zones oracle nondominated points enumerate
+: 4/14 "Pareto front" "oracle calls" monotone enumeration optimal co-Pareto lower bound minimal points membership
+: 4/20 "dualization" minimal elements oracle maximal false points queries instance optimal arbitrary posets enumeration antichain
+: 4/10 "maximal empty orthants" grid integer finite bounds number local upper bounds Pareto
+: 4/12 "enumeration" "minimal elements" oracle "maximal" false monotone dualization membership query witness minimal true point
+: 4/8 "Pareto" "enumeration" "oracle" "instance optimal" non-dominated points exact enumeration lower bounds multiobjective optimization
+: 4/16 "minimal" "infeasible" sets enumeration "oracle calls" MARCO MUS MSS lower bound minimal witnesses antichain
+: 4/5 "monotone DNF" "membership queries" "minterm" oracle learning maximal false points query number dualization
+: 5/14 "scalarizations" "lower bound" "nondominated" number of calls discrete front weighted sum epsilon constraint worst case
+: 5/16 "infeasible" "number of calls" nondominated points enumeration minimal number of subproblems scalarization Pareto multiobjective integer
+: 5/8 "solver calls" "minimal" nondominated points enumeration oracle optimality weighted sums axis aligned boxes
+
+No forward-set negative. No new graph enumeration. Earlier graph
+limitations in [[file:../C1702/search.org][C1702]] and [[file:../C1707/audit.org][C1707]] stand. MathSciNet NOT COVERED
+(institutional), Scholar NOT COVERED (automated access), zbMATH
+Open outside this pass. A search targeting the converse must still
+address general black-box multicriteria enumeration and the
+distinction between discrete objectives and unknown dense coordinates.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27cbf-228f-77a0-b7ce-ed7666ebe315
+:ADDED: [2026-12-15 Tue 19:47]
+:END:
+
+- Settled. The cover count survives informative positive answers
+  because a support in every larger box beats a sufficiently close
+  insertion. Terra supplied the objective comparison and the reverse
+  construction. Sol independently checked both directions against
+  KLV. A jump can save one or even both empty calls on a singleton.
+  The countable insertion argument handles zero-error random tapes
+  with consistent ties. Sol also checked the finite-height construction.
+- Open. For families failing (L), exact savings on a specified
+  nonsingleton front require a separate optimization over which
+  successful calls certify which empty regions. The criterion settles
+  universality without claiming that finer result. No unexplained
+  gap remains in the stated deterministic equivalence.
+- Highest value next check is a dedicated prior-art challenge of P,
+  including oracle lower bounds with positive weighted sums and any
+  published use of a one-sided limit at a support. Keep a paper
+  decision behind that check. No incidental discovery outside scope.
