@@ -25,14 +25,33 @@ satisfies the torsion crystalline condition in \([-3,2]\)
 at \(29\).
 \end{proposition}
 
-The three geometric inputs have different roles.
-The odd incidence class gives a global functional on the
-generic fibre. On the model the same class tests every
-split translate of the graph against the vertical components.
-The split polynomial on actual cohomology then lets us
-transport the resulting congruence to the elliptic lattice.
-We work integrally on the model and construct the projection
-only on the generic fibre.
+\emph{How much of the graph must survive?}
+Write \(a'=v_\varpi(P(g_0\otimes f_1))\). To prescribe the
+displayed coordinate, the image of the graph on inertia must
+generate a cyclic module of length at least \(m-a'-h_0\).
+In other words, any power \(\varpi^k\) killing it must satisfy
+\[
+                         k+h_0\ge m-a'.
+\]
+Mere nonvanishing would allow \(k=1\) at every depth.
+
+There are two steps. First work before projection.
+The odd incidence class gives a functional on the generic fibre
+(Section~\ref{subsec:fixed-odd-lattice}). On the model the same
+class tests split Hecke translates against the vertical components
+(Section~\ref{subsubsec:vertex-test}). If an operator kills the
+contracted graph on inertia, its value on the definite side must
+therefore be divisible by \(\varpi^{m-a'}\)
+(Lemma~\ref{lem:test-boundary}).
+
+Now pass to the elliptic lattice. The extreme Frobenius roots
+identify the required representation
+(Section~\ref{subsubsec:detected}). Lemma~\ref{lem:fixed-annihilator}
+supplies an operator of value \(\varpi^{h_0}\), with \(h_0\)
+independent of the place. Section~\ref{subsubsec:coordinate}
+shows that if \(\varpi^k\) kills the image after projection,
+then \(\varpi^k\) times this operator kills the class before
+projection. The first step gives exactly the inequality above.
 
 \input{sections/06c-odd}
 \input{sections/06c-incidence}
