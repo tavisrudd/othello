@@ -1,0 +1,104 @@
+#+title: C1733 | A smaller ambient space with the same entire localized module
+#+date: 2026-12-16
+
+* An integral projection
+:PROPERTIES:
+:ID: org:01a27f5b-022f-74dc-b603-b466b53eda32
+:ADDED: [2026-12-16 Wed 07:56]
+:END:
+
+Keep the original pro-unipotent levels and counting
+normalizations in all the formulas. At each place over 11
+write T for the quotient of the Iwahori by its pro-unipotent
+radical. In the inner form it has order
+\[
+                  t=120^2\,12^2=2073600
+\]
+from the two hyperbolic pairs and two residual norm-one
+lines. Average over \(T\times T\) with denominator \(t^2\),
+a 29-unit. Denote this self-adjoint idempotent by e.
+
+One can replace V by eV everywhere in [[file:decision.org][the two tables]],
+inserting e into both scalar contractions. Indeed e
+commutes with all retained Hecke operators and fixes the
+exact g by the Steinberg calculation of [[file:../C1731/recipe.org][the specification]].
+On the full localized PV the endomorphism e is therefore
+a nonzero idempotent of a local ring by rank-one freeness.
+It is the identity. This argument controls congruent
+systems as well without repeating their local analysis.
+On the full space, the torus average only inserts
+translations at 11 in the existing kernels, leaving the
+marked stabilizer cancellation intact.
+
+* A bound without new traces
+:PROPERTIES:
+:ID: org:01a27f5b-022e-73f7-b39b-7f1ad3c98cc4
+:ADDED: [2026-12-16 Wed 07:56]
+:END:
+
+The dimension satisfies
+\[
+    \dim eV\ \le\ \left\lfloor N\,\frac{32400}{t^2}\right\rfloor
+                 =\left\lfloor N/132710400\right\rfloor
+                 < 29^{29}.
+\]
+Here use the upper bound of [[file:count.org][the count]], for instance
+\(29^{29}>29(7\cdot10^5)^7\). The dimension itself can
+be obtained by the trace of e with dyadic projection
+modulo \(29^{29}\), including a fresh third factor if
+desired. Alternatively pad the pencil by zero operators
+to the bound, which adds only zero linear forms. To
+distinguish the target from these one may append a
+first minuscule operator of target residue six by
+Chebotarev. Use the smaller bound also when constructing
+the list in [[file:bound.org][the trace order proof]], applied to eV.
+
+For the dimension estimate begin with the set at the
+dyadic parahoric, before taking the character line over
+each point. This set has cardinality N by freeness at
+the other places, and the character space has one
+coordinate per point. The invariants of a monomial
+action contribute at most one per orbit. A stabilizer
+in \(T\times T\) identifies with the finite rational
+automorphism group D for the lattice and flags at the
+enlarged level, by triviality of the original stabilizers.
+Projection to *either* T is injective. A finite subgroup
+of the pro-11 radical is trivial since the local field
+is unramified and an element of order eleven would
+require dimension at least ten. In particular D is
+abelian of exponent dividing 120.
+
+At one 11 the six eigencharacters of D, identified by
+reduction of prime-to-11 roots, have the form
+\[
+        x,x^{-11},y,y^{-11},z,w,\qquad z^{12}=w^{12}=1.
+\]
+This follows from the two graded spaces of dimensions
+five and one and the isotropic flag, including the dual
+action on the opposite graded pieces. It is a statement
+about simultaneous characters since the representation
+of D reduces semisimply. Over F the multiset is invariant
+under the absolute Galois group. Each orbit of characters
+of order m has size \([F(\mu_m):F]\). One representative
+per orbit generates the character group by faithfulness.
+
+For clarity count slots in the display, two paired and
+two single. The involution on characters given by the
+power \(-11\) is Galois over F on \(\mu_{120}\) since
+it fixes \(\mu_3\) and \(\sqrt5\). For an orbit fixed
+pointwise by this power the order divides 12. Orders
+dividing six cost at most six per slot. Order twelve
+needs two distinct characters, hence at least two slots,
+and \(12\le6^2\). Otherwise only paired slots can occur.
+If m divides 120 and does not divide 12, the cyclotomic
+degrees are at least two. For \(m>30\) the only possibilities
+are 40,60,120, of degrees 8,4,8 respectively, by
+\(F=\mathbf Q(\mu_3,\sqrt5)\). Thus one paired slot
+costs at most 30, two at most \(30^2\). Multiplying the
+orders of orbit representatives bounds
+\(|D|\le30^2\,6^2=32400\), as required.
+
+This is still an enormous space. The benefit of e is
+exact preservation of the local algebra, with a bound
+that requires no assumption of freeness after enlarging
+the level.
