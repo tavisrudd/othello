@@ -1,0 +1,159 @@
+#+title: C1733 | The order-two test and a direct ray class route
+#+date: 2026-12-16
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d96deec4c1
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+The reduced valuation gate of [[file:index.org][C1733]] is met.
+The square at 349 is unevaluated. The upper bound for
+the rational Bloch–Kato rank and the vanishing of the
+29-primary finite quotient are still open. All evidence
+here is private. Nothing was changed in a manuscript
+or release.
+
+**Highest-value next step.** [[file:../C1737/index.org][C1737]] should first test
+the ordinary character quotient and global unit images
+of [[file:budget.org][the three-dimensional calculation]]. This is a
+different sufficient route to the rational conclusion.
+It does not claim a nonzero surface or settle the
+positive group after real quadratic base change.
+
+* Direct route
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d82ffdc50c
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+1. [[file:lines.org][Evaluation on 30 lines]] puts the rational
+   residual group in the character part of a single
+   degree-840 ray problem. A split Frobenius gives
+   24 equations. The detector normalization is the
+   one from C1690.
+2. [[file:ray.org][Acyclic primes]] replace all these equations by
+   quotienting by ordinary prime classes. Either the
+   order-15 type of 349 or the order-seven type in the
+   special linear group suffices when all such primes
+   are used. Any finite selection gives a rigorous
+   upper test. The conductor is \(P^{86}\) by the
+   supersingular calculation, the crystalline bound
+   and the propagated conditions. Killing the primes
+   over 71 and 971 tests the strict kernel.
+3. [[file:budget.org][Only three local directions]] survive. Without
+   the two detector primes, one more independent
+   principal relation than the residual ordinary
+   character dimension suffices. With the two primes,
+   kill the ordinary part and all three local directions.
+   A certified upper bound on the ordinary quotient
+   remains essential.
+
+* The original surface test
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d778bec767
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+Keep all inputs and levels of [[file:../C1731/recipe.org][C1731]] unless
+an explicit variant is named. There are three ways
+to use the same local algebra.
+
+- [[file:projector.org][The socle criterion]] gives exact cyclotomic order
+  two iff the fourth-difference associative pairing is
+  perfect on the target block. [[file:separator.org][Partial filters]] can
+  certify success sooner. [[file:divisors.org][Stabilizer cancellation]]
+  removes all positive-rank fibres in the relative sum.
+- [[file:decision.org][The two multiplicities]] give a terminating
+  two-sided criterion. [[file:lift.org][The lift]], [[file:packets.org][the full packet input]]
+  and [[file:bound.org][the trace order]] give a finite generating
+  list without dropping nilpotents. [[file:idempotent.org][The matrix corner]]
+  even realizes the localized products by single-prime
+  trace expansions. The auxiliary extension is enormous.
+- [[file:mass.org][The mass formula]] and [[file:count.org][its evaluation]] give
+  the ambient precision 34. [[file:torus.org][Averaging at 11]]
+  and [[file:orbit-bound.org][the flag bounds]] lower that precision to 26
+  while preserving the localized module. The ambient
+  rank is still above \(29^{25}\). No trace table has
+  been evaluated.
+
+[[file:PeriodTest.lean][PeriodTest.lean]] checks the nilpotent descent
+to the socle, detection with tests covering the algebra,
+and the fourth-difference evaluation with the two lower
+moments zero on each side. Replayed by
+=lean/scripts/guarded-lean "$PWD/notes/C1733/PeriodTest.lean"=,
+exit zero. In the application the tests include linear
+combinations of words. The file assumes the socle and
+nilpotence hypotheses. It proves no arithmetic inputs.
+
+* Geometry and optional extra integration
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d68610bbf2
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+[[file:split.org][The graph transform]], [[file:dyadic.org][the dyadic calculation]] and
+[[file:inert.org][the inert comparison]] lead to [[file:line.org][a single theta line]]
+and [[file:profile.org][the common profile]] under their imported inputs.
+Varying the 105 original flags cannot produce arbitrary
+independent arithmetic witnesses. The untwisted period
+is zero using the analytic input of =sym5-fano-selmer=.
+
+[[file:joint.org][The joint test]] trades a possible cancellation
+for [[file:cubic.org][three real-field coefficients]] with finite extra
+determinant data and centralizer masses. Use
+[[file:linear-two.org][the complementary flag]], [[file:linear-eleven.org][the Steinberg tests]],
+[[file:linear-split.org][the graph unit]] and [[file:linear-inert.org][the nonunique inert ratio]].
+[[file:marked.org][Sylow fixed lattices]] and [[file:reflection.org][reflection]] solve
+the split scalar contributions and bound the remaining
+field-factor searches. This test is sufficient only.
+
+* Review disposition
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d5a688e408
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+The private reports [[file:fourier-review.org][Fourier]], [[file:inert-review.org][inert]],
+[[file:line-review.org][theta line]], [[file:linear-review.org][local periods]], [[file:divisor-review.org][divisors]],
+[[file:mass-review.org][mass]], [[file:tables-review.org][tables]], [[file:corner-review.org][corner]],
+[[file:joint-review.org][joint]], [[file:marked-review.org][marked]], [[file:lines-review.org][lines]]
+and [[file:ray-review.org][ray]] were used for corrections and checks.
+In particular the transition matrix in the original
+reflection proof was not itself the exchange. The
+replacement \(p+p'-1\) squares to t and was rechecked.
+Separate honest unitary base change from split trace
+density, and scalar rank traces from operator identities.
+These are private mathematical reviews, not publication
+or independent numerical certification.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27f6e-02f8-7126-984d-f3d4a4bce2ea
+:ADDED: [2026-12-16 Wed 08:17]
+:END:
+
+Explicit ej and tt closeout after the valuation reduction.
+
+- Why so many flags but so little variation? Settled
+  conditionally by the theta line. The primitive global
+  profile and its valuation are unknown.
+- Is a marked prime index hiding the moment? Settled
+  for the joint normalization. Taking both factors
+  principal would insert three powers of 29. No global
+  unit follows from the local units.
+- Is a single-prime trace blind to congruences? The
+  corner argument retains them. The scale of the
+  universal extension blocks a practical replay.
+- Can one dispense with the period for the rational
+  bound? The independent induction and acyclic sieve
+  give that alternative. The surprise is the drop
+  from the naive conductor 871 to 86 and exactly three
+  local directions. The weight calculation explains
+  both. The ordinary ideal class upper bound and unit
+  images are precisely the unresolved computation in
+  C1737.
+
+The discovery-track check yielded no unrelated lead.
+The alternative descent was sought specifically for
+the rank and tangent problems. It belongs here.
