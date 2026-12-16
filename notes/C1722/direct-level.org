@@ -96,6 +96,10 @@ level. The same holds for matrices stabilizing any specified
 intermediate marked lattice only if their determinant
 condition is checked separately.
 
+At depth n take \(j\equiv1\bmod 29^n\) and the surjective
+residue logarithm to \(\mathbf Z/29^n\), with the same
+prime-to-29 unit and class-group argument. The numerical
+choice 7309 is only for depth one.
 Let \(\chi\) be the order-29 character of the norm-one
 torus from the oriented ray construction in the cited note.
 More explicitly take the residue ratio on the conjugate

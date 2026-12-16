@@ -139,9 +139,9 @@ Use the actual common norm equality of cycles (D) for each
 retained label. The projected singleton norms vanish. For
 a double derivative applying the remaining derivative to
 either norm still gives zero after projection, since there
-are no retained shifts. Thus the derivatives are invariant
-by \((\sigma-1)\sum a\sigma^a=-N\) over R, up to reversing
-the generator. They descend uniquely by inflation-restriction
+are no retained shifts. Thus the derivatives are invariant.
+Indeed \((\sigma-1)\sum a\sigma^a=-N\) over R, whereas
+\((\sigma-1)\sum a\sigma^{-a}=N\) for our inverse convention. They descend uniquely by inflation-restriction
 since the image over the abelian ray fields still contains
 the special linear group and has no coefficient invariants.
 
@@ -163,15 +163,24 @@ rank six. Thus on the special open limit
 This polynomial division takes place before specialization.
 
 For each retained label b lift its projected cycle to \(J_b\)
-in the limit, and lift the doubly marked cycle with that label
-and new label zero to L. Here projection on cycles means one
+in the limit, and use \(L_b=\gamma^{-b}L_0\) for the doubly marked
+cycle with that label and new label zero. Here \(L_0\)
+is one common lift and the lift of the retained generator
+\(\gamma\) acts trivially on \(M_n\) and the fresh field.
+Indeed the two label fields are independent by ramification
+and disjoint from the elliptic extension since their inertia
+generators act trivially on \(M_n\). The fresh tame lift
+\(\tau\) also fixes \(M_n\). Extend \(\mu\) by zero off
+the localized summand. Here projection on cycles means one
 fixed away Hecke representative acting as the localization
 on absolute degrees five and six. The difference
 \[
-                    \sum_{a=0}^{q-1}\tau^{-a}L-P J_b
+                    \sum_{a=0}^{q-1}\tau^{-a}L_b-P J_b
 \]
 is absolute by (D), for \(\tau\) the fresh tame generator.
 Its projected cocycle is the norm cocycle since \(\mu P=0\).
+Changing the common lift by an absolute element adds q
+copies of its translated projected value, hence zero.
 On specialization all the first terms coincide and their
 sum vanishes. The remainder is \(-D(X)(X-1)J_b\).
 Now \((X-1)J_b\) is absolute by splitting of the retained
