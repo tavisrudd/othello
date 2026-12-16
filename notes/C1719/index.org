@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1719
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued from C1717 proof and priority recommendation.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27d01-a7f3-7308-997d-bcd85adba927
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 20:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1719 — Adversarial review of the five- and six-order thresholds and Betti transfer
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d01-a7f3-7308-997d-bcd7bb592d84
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Adversarial review of the five- and six-order thresholds and Betti transfer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d01-a7f3-7308-997d-bcd68f6d89f1
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Private notes/C1719 and lifecycle paths. Independent referee checks and targeted priority comparison. No manuscript edits.
+
+* TODO Adversarial review of the five- and six-order thresholds and Betti transfer
+:PROPERTIES:
+:ID: org:01a27d01-a7f3-7308-997d-bcd5699524c3
+:ADDED: [2026-12-15 Tue 20:59]
+:END:
+
+Review [[file:../C1717/five.org][five.org]], six.org and consequences.org, challenge all logical dependencies, and record the priority gaps.
