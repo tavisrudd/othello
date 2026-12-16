@@ -20,7 +20,12 @@ For the integral image, see `Lift.integral_image` in
 residual and topological hypotheses below, for every pair x,y in T
 there is one n in ker q with b(n) = x and c(n) = y.
 
-For the prescribed inclusion N ⊆ M, start with
+For the field degree and exact integrality locus, start with
+`Overlattice.of_independent` in `PaperFacing/Overlattice.lean`. It
+takes a finite-index extension of the original integral span inside
+global rational H¹. The conclusion refers to that submodule itself.
+
+For the intermediate calculation with an abstract inclusion N ⊆ M, see
 `Transport.of_independent` in `PaperFacing/Transport.lean`. It takes
 the initial integral basis and two continuous cocycles with independent
 residual classes. It produces adapted bases, the index formula, and
@@ -59,6 +64,36 @@ the arithmetic construction of the classes, the finite exceptional set
 and the local Selmer conditions outside Lean. The reader selector
 `thm:cofinite/saturation` distinguishes this passage from the earlier
 restriction argument under the same theorem label.
+
+## Realizing a submodule of global cohomology
+
+Let Λ be the ℤₚ-span of X,Y and P their ℚₚ-span. Suppose M is a
+ℤₚ-submodule of H¹(G,V) containing Λ with finite index s = |M/Λ|.
+The quotient order sends M into Λ, so M lies in P. The formal
+statement uses `Λ.submoduleOf M` to form the quotient inside M.
+
+One finite intermediate field K of the ambient Galois extension Ω/ℚ
+has degree s⁶ and satisfies, simultaneously for every x in P,
+
+    restriction of x to K lies in the integral image  ↔  x belongs to M.
+
+Each member of M has a continuous integral representative after
+restriction. If all members of M become integral over a finite
+intermediate field L, then s⁶ divides [L : ℚ].
+
+`PlaneClasses.represents` identifies the rational class represented
+by each member of the cocycle family with the original element of Λ.
+The adapted basis of M stays independent over the fraction field.
+Thus `Plane.mem_iff` converts its rational coordinates into actual
+membership. `FieldRestriction.res` uses Mathlib’s map on group
+cohomology for the inclusion of the fixing subgroup, which can be
+nonnormal. For the lower bound it suffices to apply integrality on M
+to the two adapted generators. For exactness, the adapted basis of Λ
+spans the entire rational plane.
+
+This is an assertion in ordinary H¹. The arithmetic origin of the
+classes, passage to continuous Galois cohomology and local Selmer
+conditions remain external.
 
 ## Where the kernel matters
 
@@ -268,8 +303,8 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the eighty-eight declarations. The diagonal example uses no axioms.
-The other eighty-seven use only `propext`,
+each of the 108 declarations. The diagonal example uses no axioms.
+The other 107 use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 

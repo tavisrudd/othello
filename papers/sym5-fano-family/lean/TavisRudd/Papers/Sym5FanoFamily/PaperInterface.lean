@@ -25,3 +25,7 @@ import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Transport
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.GlobalClasses
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.KernelTest
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Saturation
+import TavisRudd.Papers.Sym5FanoFamily.LinearAlgebra.Plane
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.PlaneClasses
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.FieldRestriction
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Overlattice

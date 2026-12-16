@@ -95,6 +95,26 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.sufficient
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.of_joint
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Plane.initial
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Plane.contained
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Plane.expand
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Plane.mem_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.pair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.lattice
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.plane
+#print axioms TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.represents
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.IntegralAt
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_class
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.divided_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_pair
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.pair_iff
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.ContinuousAt
+#print axioms TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.of_pointwise
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.Conclusion
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.from_adapted
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_joint
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_independent
 
 set_option pp.deepTerms true
 
@@ -186,3 +206,23 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Saturation.sufficient
 #check @TavisRudd.Papers.Sym5FanoFamily.Saturation.of_joint
 #check @TavisRudd.Papers.Sym5FanoFamily.Saturation.of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.Plane.initial
+#check @TavisRudd.Papers.Sym5FanoFamily.Plane.contained
+#check @TavisRudd.Papers.Sym5FanoFamily.Plane.expand
+#check @TavisRudd.Papers.Sym5FanoFamily.Plane.mem_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.pair
+#check @TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.lattice
+#check @TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.plane
+#check @TavisRudd.Papers.Sym5FanoFamily.PlaneClasses.represents
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.IntegralAt
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_class
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.divided_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.res_pair
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.pair_iff
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.ContinuousAt
+#check @TavisRudd.Papers.Sym5FanoFamily.FieldRestriction.of_pointwise
+#check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.Conclusion
+#check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.from_adapted
+#check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_joint
+#check @TavisRudd.Papers.Sym5FanoFamily.Overlattice.of_independent
