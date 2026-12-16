@@ -1,0 +1,40 @@
+#+title: Public Lean namespace and type audit for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Scope and authorization
+
+Tavis approved =TavisRudd.Papers.Sym5FanoSelmer= and requested the
+paper-facing layout and the same axiom audit namespace as the earlier
+companion. Keep the package name, dependency graph and manifest.
+The public reviewer imports =TavisRudd.Papers.Sym5FanoSelmer.PaperInterface=.
+Its peer =TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit= queries
+each fully qualified declaration through that entry point. The leaf
+modules are grouped by subject. TeX terminal suffixes remain stable.
+
+* Prior reference inventory
+
+All sources declare in a single local namespace per file. The 107
+declarations up to 95f68562d have reviewed rows and exact kernel
+lists. Before moving any source we checked each name against all other
+modules with an explicit match on the qualifier or an opened namespace.
+Numbers below count distinct cross-module references in signatures and
+proofs or values, respectively. Local names from opened namespaces can
+overestimate the set. Whole-source comparison guards the substitution.
+
+| Module | Signatures | Proofs or values | References |
+|--------+------------+------------------+------------|
+| DirectedEnumeration | 3 | 7 | DescendingSearch, DirectedRounding, EllipsoidBox |
+| PackingSearch | 5 | 6 | DirectedRounding, PackingEstimate, RealLevel, SignedSearch |
+| RealLevel | 2 | 7 | DescendingSearch, DirectedEnumeration, DirectedRounding, EllipsoidBox |
+| SelmerBasis | 7 | 10 | DetectorRows, RationalSeparation, ResidualPair, SevenAdic, UnitIndex, UnitKernel |
+| SevenAdic | 0 | 1 | IntegralPair |
+| SignedSearch | 2 | 7 | DescendingSearch, DirectedRounding, RealLevel |
+
+The remaining math leaves have no cross-module reference in the
+inventory. The import-only root and the separate audit explicitly
+enumerate the modules and declarations. At the migration boundary
+owned changes in =papers/sym5-fano-selmer/lean/= are the old and
+new module trees, =lakefile.toml=, README and verification scripts,
+snapshots, graph and claims. The only additional manuscript edit
+needed is the coverage and terminal metadata on lem:packing. Commit
+the changes together once the new names pass the guarded replay.
