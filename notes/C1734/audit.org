@@ -1,0 +1,165 @@
+#+title: C1734 • Exact four-order edges • graph audit and claim ledger • 2026-12-16
+
+* Claim ledger for four-order-edges
+:PROPERTIES:
+:ID: org:01a27f3e-c581-7369-b00d-47717ca0bf9f
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+Zero complete paper reads. The graph pass uses original passages,
+one review and indirect evidence as specified below. See also
+[[file:algebra.org][the algebra screen]] and [[file:geometry.org][the geometry screen]], both partial.
+The ledger concerns the exact graph result only.
+
+- thm:maximum, lem:clique. [[file:../C1732/exact.org][Proof at 48580ef5a]].
+  No earlier matching upper bound or maximizing-clique proof
+  identified in the passages and searches recorded here. This
+  is limited negative evidence. Do not claim priority or say
+  the problem was still open. State that the formula attains
+  Agnarsson's lower bound and implies Felsner's requested
+  estimate with C=2. The elementary geometric route and the
+  exact uniform coefficient both matter. For the outsider-only
+  convention a vertex dominated by another has degree at most
+  one, so delete degree-zero and degree-one vertices by induction.
+- lem:balance. Pure sites are standard in the algebraic reduction.
+  Prove cancellation directly. Make no originality claim.
+- prop:attainment. Lower value already Agnarsson's. The orders
+  in C1732 are precisely those in AFT Theorem 3.1 in axis order
+  1,4,3,2 with the local order used as their L. Count internal
+  consecutive pairs explicitly and then add four pure vertices.
+- cor:betti. Substitute into AFT (6) using quotient indexing.
+  Credit their reduction. No independent novelty sentence.
+
+No previous public claim for this new paper changes. No manuscript,
+README, snapshot or public summary was used to seed a priority claim.
+
+* Original texts
+:PROPERTIES:
+:ID: org:01a27f3e-c581-7369-b00d-4770f6e8e7ae
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+- Partial. [[https://journals.msp.org/mscand/article/download/861/860][Agnarsson, Extremal graphs of order dimension 4]],
+  published 2002. Cache 10.7146/math.scand.a-14358, SHA-256
+  24df46c3778814632e3675e429f8651085530adbcfcff57b2ef9fe129799d34e.
+  Cached header and abstract, Theorem 2.1 residue cases and
+  construction opening, Corollary 2.2 and closing paragraphs
+  of §3. At n=4q+b expand (n²+5n−24)/2−(q+1)(n−2q)
+  to get floor(3n²/8)+2n−12. Equality is suggested. The
+  formulation as a formal conjecture would overstate the text.
+  Review only in addition, Gerd Wegner Zbl 1017.05052 via
+  zbMATH Open. Use the original for rounding.
+- Partial. [[https://trotter.math.gatech.edu/papers/109.pdf][Agnarsson, Felsner and Trotter, The maximum number
+  of edges in a graph of bounded dimension, with applications
+  to ring theory]], published 1999. Cache 10.1016/S0012-365X(98)00309-4,
+  SHA-256 fe161f70facba034a832990c905b693a9a1b181e8afa47e87850c7331ea2571d.
+  Header, Theorem 1.3, §3 opening through Lemma 3.4 and proof
+  opening, §5 pp. 16–17 Scarf and Dehn–Sommerville passages
+  and (6), reference 2. Together with [[file:../C1729/audit.org][previous checks]].
+  The remark after Corollary 3.3 already credits the lower
+  bound to Agnarsson (1998 report RH-02-98, secondary only).
+- Partial. [[https://arxiv.org/abs/math/0601767v1][Felsner, Empty Rectangles and Graph Dimension]],
+  preprint arXiv:math/0601767v1, cache arXiv:math/0601767,
+  SHA-256 f012fc02092e85f4e65622963cf1d686ef9661039ae5857805b3d3be3f606f48.
+  Header, Theorem 1, §3 realizer definition, restricted classes,
+  Proposition 2, Corollary 1, Theorem 4 and Problems 1–2 and
+  reference 4. Problem 2 is exactly the linear-error question.
+  Problem 1 has a reversed pair of orders and a different
+  coefficient. Do not conflate them.
+- Partial. Felsner and Trotter, [[https://trotter.math.gatech.edu/papers/118.pdf][Posets and Planar Graphs]],
+  published 2005, cache 10.1002/jgt.20081, SHA-256
+  d0a0d07f23fd449d09940a4db1d3a3e3b8b1c3e24fdf6962d78c9b1ab2123d46.
+  Title, abstract opening, §5 motivation and Theorems 5.2–5.3
+  through proof opening, closing remark and reference 7. The
+  disproof noted there concerns proposed structure. No inference
+  against the numerical equality.
+- Abstract/metadata only plus review only. [[https://doi.org/10.1017/S0963548305007145][Ossona de Mendez and
+  Rosenstiehl, Homomorphism and Dimension]], Cambridge journal
+  abstract (2005) and Gerd Wegner Zbl 1083.06004, plus secondary
+  only via the preceding §5 remark. HAL hal-00011203 lists no
+  fileMain_s and /document returned missing-resource HTML.
+  The universal-dimension and bicolourable-realizer overlap with
+  the separate higher-order signed-clique work requires a direct
+  check before any claim there. The exact statements of their
+  extremal results remain a priority gap here.
+- Partial. [[https://arxiv.org/abs/1212.6756v1][Basavaraju et al., Pairwise Suitable Family of
+  Permutations and Boxicity]], preprint arXiv:1212.6756v1, cache
+  arXiv:1212.6756 SHA-256
+  51491a5397d13b923fac34d4b94bfc6afdba1aeacf4bc419749a6458a799a657.
+  Header, abstract opening, references 4–5. Separation concerns
+  two disjoint edges. No exclusion of results elsewhere.
+- Partial. Incidence Posets and Cover Graphs, arXiv:1308.2471v1,
+  cached key arXiv:1308.2471 and hash in [[file:../C1719/orders-lit.org][C1719]], Question 2
+  through Theorem 2.2 and following comparison. Chromatic bounds.
+- Partial. Agnarsson and Epstein (2018 preprint v2), cached
+  introduction pp. 2–3, key and hash in [[file:algebra.org][algebra.org]]. The
+  authors discuss exact values as unknown then. For Isenmann
+  (2019 thesis, HAL v1) see [[file:../C1717/audit.org][C1717]] key and hash. Additional
+  metadata-level term check of cached text for Agnarsson,
+  dimension 4 and maximum number of edges.
+
+* Forward and search record
+:PROPERTIES:
+:ID: org:01a27f3e-c581-7369-b00d-476f2128c5b9
+:ADDED: [2026-12-16 Wed 07:25]
+:END:
+
+Reused the [[file:../C1715/audit.org][C1715]] responses for the first two seeds with the
+same literal request templates and ran those templates for
+the next two on 2026-12-16, changing the S2 path on the last
+to /graph/v1/paper/ARXIV:math/0601767?fields=title,citationCount,citations.title.
+Counts in order CR, OA cited/meta/returned, S2 count/returned.
+Parsed result arrays with the named fields. No error counts as zero.
+
+| DOI | OA | CR | OA counts | S2 |
+| 10.7146/math.scand.a-14358 | W85644933 | 3 | 5/5/5 | 5/5 |
+| 10.1016/S0012-365X(98)00309-4 | W2102173122 | 9 | 17/17/17 | 24/24 |
+| 10.1017/S0963548305007145 | W1968271761 | 1 | 6/4/4 | 7/7 |
+| 10.48550/arXiv.math/0601767 | W2127159840 | HTTP 404 | 10/9/9 | 11/11 |
+
+Inspected all returned titles manually, exact-string duplicates
+collapsed for seeds 1,2,4 (6,25,13 titles), 11 rows for seed 3.
+Looked for edge extrema, unrestricted incidence orders, planar or
+orthogonal representations, clique or Scarf formulations. Promotion
+to individual checks above or in companion ledgers is selective.
+No exhaustive citing-text claim. Raw responses in
+/tmp/persistent/tavis/C1715 and /tmp/persistent/tavis/C1734/{hom,fel}.
+zbMATH https://api.zbmath.org/v1/document/_search parameter
+search_string=doi:{DOI} returned pinned reviews for seeds 1 and 3,
+404 on seed 2, no review inference there.
+
+Web search one literal query per request. Lines containing
+"(https://" counted including duplicates. Medium mode, first
+four title/URL prefixes (100 characters) plus further titles
+(72 characters) matching the following case-insensitive pattern.
+: incidence poset|schnyder|order dimension|agnarsson|maximum number of edges|orthogonal surfaces|scarf|betti|posets and planar|felsner|extremal graphs
+: 18 "Extremal graphs of order dimension 4" Agnarsson upper bound conjecture solution 2026
+: 19 "The maximum number of edges in a graph of bounded dimension" incidence posets 4 "Agnarsson" 2025 2026
+: 19 "order dimension" "3/8" Schnyder number of edges upper bound extremal graph 4
+: 18 "incidence poset" "maximum number of edges" dimension at most four Trotter 4 dimensional graph improved
+: 18 "dimension 4" "Agnarsson" Turán 4-dimensional graph 2n-12 lower bound tight Betti 4 variables
+: 18 "3n²/8" "2n" order dimension 4 edge count graph 12 conjecture
+: 6 "maximal" "4-dimensional" graphs Schnyder incidence orders Agnarsson sharp bound site:arxiv.org
+: 12 "order dimension" complete graph "clique" four permutations extremal incidence "Agnarsson" Schnyder maximal join balanced edges
+: 14 "incidence dimension" "maximum number" edges 4 orders extremal Kříž Felsner triangulations
+: 19 "four permutations" "edges" "dimension" graph maximum edges Agnarsson maximum degree common neighbors triangle
+: 18 "Extremal graphs of order dimension 4" zbmath review citing
+: 13 "Agnarsson" "Scarf" maximum edges orthogonal surfaces graph 4 clique upper bound Betti equality conjecture 2026
+Long mode, first six title prefixes of 80 characters.
+: 3 "Empty Rectangles and Graph Dimension" Felsner "Problem 2" linear error four realizer improved bound "3/8"
+: 3 "Felsner" "rectangle graphs" realizer graph "reasonable constant" 4 dimension number of edges solution
+: 0 "bicolourable" "graph realizer" universal dimension homomorphism Mendez graphs extremal properties
+: 25 "Felsner" empty rectangles graph dimension improved bound many edges graph dimension 4 maximum arxiv 2026
+: 19 "upper bound" "Felsner" dimension [3↑4] maximum number edges 4 realizer graphs 3/8 Turan
+: 0 "incidence poset" "dimension at most four" extremal edges order Agnarsson 2026 site:arxiv.org
+Additional leads (manual heading/snippet screen, same topics).
+: First snippet, short mode, "homomorphism and dimension" de Mendez Rosenstiehl extremal dimension 4 maximum edges pdf "outerplanar"
+: 10/18 long mode "Homomorphism and Dimension" "Rosenstiehl" graphs pdf dimension extremal graphs conjecture
+: 1/1 medium mode Patrice Ossona de Mendez publications 2005 homepage "Homomorphism and dimension" universal dimension graph dimension site:ehess.fr OR site:cnrs.fr OR site:kam.mff.cuni.cz OR site:ossonademendez.fr
+: 7/22 medium mode Stefan Felsner Empty Rectangles and Graph Dimension journal DOI Empty rectangles graphs four dimension linear error problem
+Felsner TU Berlin publication list, find "Empty Rectangles",
+item 44, metadata only. No transfer to another version.
+
+MathSciNet NOT COVERED (institutional access). Scholar NOT COVERED
+(automated access blocked). Journal and full-text gaps in the
+two companion screens remain. No inference from access failures.

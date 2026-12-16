@@ -1,0 +1,129 @@
+#+title: C1734 • four-order-edges • editorial charter • 2026-12-16
+
+* Approved scope
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5ce40b7906b7
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+Tavis Rudd, source [[file:../C1732/exact.org][48580ef5a]], new article, no prior manuscript PDF.
+Tavis replied “y” on 2026-12-16 to recommended option 1. Short
+discrete mathematics article on the exact edge count, with a
+brief Betti corollary. No priority assertion. The alias
+=four-order-edges= is local. Authorized paths include this
+card, lifecycle and papers/four-order-edges.
+
+Primary readers are graph and order theorists who know linear
+extensions and extremal counting. A short research article
+in a Discrete Mathematics or Order class journal fits the
+problem and length. No venue selected. Use incidence poset
+and at most four throughout, with the permutation definition
+explained for readers coming from discrete geometry. Give
+algebraists the quotient indexing and original reduction once.
+
+* Shape
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5ce368149c31
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+The Maximum Number of Edges in a Graph of Incidence Dimension
+at Most Four. Lead with thm:maximum and the role of four
+possible triangles. The question is whether Agnarsson's lower
+construction ever loses an edge to a denser graph.
+1. Restrict to ranks and complete the four coordinate maxima.
+2. Cancel exactly the imbalanced pairs against missing edges.
+3. Maximize the sum of coordinate maxima over balanced cliques.
+4. Count the common neighbors using the three pairs 12,13,23.
+   Emphasize why two nonadjacent neighbors cannot share them.
+5. Sum the deletion bound and sharpen the old four-order
+   construction by counting all consecutive pairs.
+6. Close with cor:betti. State the outsider-only estimate near
+   the theorem. Its proof is the degree-one reduction.
+
+First page gives the exact formula, mechanism and nearest
+sources. The construction completes the main argument.
+Omit higher dimensions, the case proof at 21, experimental
+work, box integration, oracle counts and research history.
+Keep the mandatory disclosure, author and license verbatim.
+The source boundary is [[file:audit.org][the claim ledger]]. All graph arguments
+are internal. Equation (6) of AFT supplies the algebra.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5ce2f08b43d0
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+Read depths, versions and URLs in [[file:audit.org][audit.org]].
+- AFT (1999), introduction Theorem 1.3 and Theorem 3.1.
+  Use M(n,4) and expose the block orders, including their
+  internal directions, so that reuse is checkable.
+- Agnarsson (2002), Theorem 2.1, Corollary 2.2 and end of §3.
+  State the single rounded formula instead of four residue
+  classes. Attribute the suggested equality precisely.
+- Felsner (2006 v1), §3 condition (*) and Problem 2. Explain
+  the outsider distinction locally and give the sharp C.
+- Felsner and Trotter (2005), §5 Theorems 5.2–5.3 and remark.
+  Keep dimension restrictions explicit and separate numerical
+  equality from questions about all extremizers.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5ce191365b6b
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5ce031a15f1d
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a27f3f-49fd-7348-a4aa-5cdff66f6779
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
