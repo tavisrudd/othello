@@ -1,0 +1,298 @@
+#+title: What a winning load tells us • 2026-12-15 • private working results
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59b078ae9089
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+This extends the question in =ordered-allocation-tests= (5adc287ac).
+Keep two experiments separate. Varying the budget on a fixed source
+is the natural experiment for Ergodis. Appending jobs at a fixed budget
+is the experiment in the paper. Their costs and even the meanings of a
+witness differ. No priority claim or measured speedup. No release change.
+
+The strongest result is for varying budgets. In two dimensions, on
+N budgets with at most K different winners including skip, the worst
+case for recovering the same score table takes
+
+- Θ(K) adaptive queries with the winning load,
+- Θ(K log(1+N/K)) adaptive queries with only the score.
+
+The exact fixed costs in every dimension differ by one layer of the
+box. In two dimensions with four possible winners, five adaptive
+queries with loads suffice where a fixed design needs every nonzero
+budget. The sharp five requires at least two units on each axis.
+
+* Oracle and target
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59af2f953cf9
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Take a product of integer intervals [0,B] with positive side capacities
+and N points. There is a free skip of load zero and score zero. Unknown
+finitely many alternatives have nonzero loads in the box and positive
+integer scores. A budget admits all alternatives whose loads it dominates.
+Highest score wins. A fixed known total order breaks ties, preferring
+a strict subload, then resolving any remaining ties consistently across
+budgets. For example minimize total load, then use a stable identifier.
+If the tie rule needs an identifier, include it in a full answer.
+Option labels do not encode hidden information. The oracle has no
+public menu-size field or list of possible winners.
+
+A score query returns the optimal score. A witness query adds the actual
+winning load. For comparisons of equal scores the load priority is taken
+to be known from the load, e.g. total load then lexicographic load.
+If an additional identifier affects comparisons of different loads use
+the full answer. The common target is the score at every budget. The
+witness algorithms also recover every winning load (and identifier if
+reported). Fixed means all budgets chosen before any answers. Adaptive
+means deterministic sequential queries. Computation is free. Assume
+2 ≤ K ≤ N is a known upper bound on distinct winners, including skip.
+For K=1 no queries are needed. The origin is always known.
+
+Any finite allocation problem with a fixed order on feasible selections
+can be flattened to alternatives for this interpretation if its loads
+and scores satisfy the assumptions. Lower bounds already hold for one
+arbitrary menu. No lower bound for a known factored input or for time
+follows. For signed or zero-load choices see the separate interval
+argument below.
+
+* Fixed queries in any dimension
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59ae39724ce1
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Call a coordinate open at b if b_i < B_i. Let H_j consist of nonzero
+budgets with at most j open coordinates. Its size is the sum over sets
+I of at most j coordinates of the product of B_i over I, less one if j
+includes the entire coordinate set. The empty product is one.
+
+** With witnesses the exact minimum is |H_{K−2}|
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59ad16a0c655
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+For each nonempty winner w take a maximal budget b where it wins.
+Every upper unit neighbor elects a strictly preferred winner. Two such
+neighbors cannot elect the same winner, since their meet is b, where
+that winner would also fit. Counting w and skip gives at most K−2
+open coordinates. Thus the queries see every nonempty winner. The
+maximum score among returned loads that fit, together with zero,
+recovers the score everywhere.
+
+Conversely, for any b in this set put a higher-scoring blocker at
+each upper unit neighbor. Compare this menu to the same menu with
+one lower-scoring positive choice at b. Both obey the promise and
+differ in their answers only at b. Fixed queries must include b.
+
+** With scores alone the exact minimum is |H_{K−1}|
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59ac32666c8e
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Work down from the top. If b has at least K open coordinates, its
+score equals the least score at an upper unit neighbor. Otherwise
+all those neighbors beat b strictly and require distinct nonempty
+winners by the same meet argument. This would exceed the promise.
+
+To force b in H_{K−1}, give every upper unit neighbor an option of
+score one. Compare with a menu consisting solely of a score-one
+option at b. The score changes only at b. This also covers the top
+budget, where the first menu is empty. Equal scores are allowed.
+Witness replies would distinguish these menus above b.
+
+Thus on a two-dimensional box the two fixed costs for K=2 are
+1 versus s+r+1, for K=3 they are s+r+1 versus N−1, and from K=4
+on both are N−1. No fixed design saves a single nonzero budget
+in that last range, even if the oracle returns the full allocation.
+
+* Adaptive witness queries on a rectangle
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59abeb8848cc
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Write B=(s,r), 1 ≤ s ≤ r. Maintain the downset of unassigned budgets.
+Query each maximal point once, caching answers while the point
+remains maximal. Among these answers take the highest ranked winner.
+Every remaining feasible alternative fits at some remaining maximum,
+so none outranks it. Assign that winner throughout the remaining
+upper cone of its load and remove the cone. If the best is skip,
+finish. Also finish as soon as K−1 distinct nonempty winners have
+been observed anywhere. All possible winners are then known.
+
+Removing the cone above (x,y) creates at most two new maxima.
+Each new maximum had an upper unit neighbor in the old downset
+that was removed, so lies on the line with first coordinate x−1
+or second coordinate y−1. Each line is totally ordered. Old maxima
+that survive require no new query. The first budget costs one and
+at most K−2 nonempty removals can require further queries. This
+gives min(N−1,2K−3). A menu realizing K winners gives a general
+lower bound K−1. Take K−1 nonzero loads with distinct positive
+scores increasing along dominance. Each wins at its own load.
+An unseen winner could be deleted without disturbing the transcript.
+
+** Exact 2K−3 for 2 ≤ K ≤ s+2
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59aabf980591
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Put t=K−2. For t=0 compare skip alone with a single option at B.
+Otherwise take options (i,t+1−i) with reward 2i, 1 ≤ i ≤ t.
+The winning regions have 2t+1 distinct maximal points in total.
+
+- Option i<t has sole maximum (i,r), option t has B.
+- Skip has maxima (0,r), (j,t−j) for 1 ≤ j < t, and (s,0).
+
+At each of these nonzero maxima b separately insert an additional
+option there paying one above the current winning score at b.
+All strictly larger budgets already pay at least two more, and
+elsewhere the new option does not fit. All replies off b, even full
+witnesses, are unchanged. Each modified menu has at most K winners.
+The original run must visit every such b. This proves exactness for
+the common score target. For s=r=2 and K=4 the five required probes
+on this run are (1,2), (2,2), (0,2), (1,1), (2,0).
+
+** Extension by alternating columns
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59a93f8a01a4
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+For 2 ≤ s ≤ r an additional exact range is
+t ≤ sum over i=0,...,floor(s/2)−1 of 2(floor(r/2)−i).
+Use any prefix of this many loads, in decreasing reward order with
+gaps two and last reward two. Block i uses the indicated even number
+of rows, descending from r by ones. Alternate columns s−2i and
+s−2i−1, starting on the right. Each load removes an upper cone.
+
+To check the count, write h=s−2i for the high column. At the start
+of the block, the available heights in both columns are r. Columns
+to the left are untouched. The available height immediately to
+the right, when present, is strictly below this block's last row
+minus one, because successive block lengths decrease by two.
+On a right step at height y the surviving column h has height y−1,
+and column h−1 has strictly greater height (r or y). On a left
+step both columns fall to y−1 and h−2 still has height r. In each
+case the right end of each of these two steps in the new boundary
+is a fresh maximum. The two points are nonzero, even at the last
+row, since a left step leaves column h−2 at height r. Old maxima
+that disappear belong to the winner just assigned. Finish with
+skip. Exactly 1+2t different maxima were queried or exposed. The
+same insertion forces all of them. Resetting both columns to a
+full block length each time would lose the strict drop on the right.
+
+* Adaptive scores without loads
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59a82aa991ee
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Logarithms here have base two. An intrinsic parameter H is one plus
+the number of nonzero sites where the score strictly exceeds every
+strict subbudget score. Each such site requires its own winning load,
+so H ≤ K. Conversely any score surface is the maximum of its values
+at these sites and zero, restricted to loads that fit. Under the
+strict-subload preference every actual nonempty winner wins at its own
+load and has strictly higher score than at every strict subbudget,
+since otherwise an equally good lighter choice would beat it. Thus
+H is exactly the true winner count including skip. A budget with
+duplicate optimal options of the same load still has just one winner.
+
+** Upper bound without knowing H
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59a719c5856f
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+Use the same maximal budgets and downset as before, with only scores.
+Stop if their maximum is zero. Choose a maximal b attaining the best
+remaining score v. From b minimize the first coordinate while keeping
+v, then minimize the second. Monotonicity preserves minimality in the
+first coordinate when the second falls. The resulting load p must
+be a genuine generating site, since every strict subbudget has lower
+score. Assign v to the remaining upper cone of p. It cannot exceed v
+there by the maximal queries, and cannot fall below v by monotonicity.
+
+The maximal probes cost at most 1+2(H−1). To find each coordinate
+boundary, step back 1,2,4,... from the initial value, clipping at
+zero. Stop at zero or the first failure and bisect the bracket.
+For a decrease u this costs O(1+log(1+u)) comparisons, including
+the immediate-failure case. Thus each successful peel costs additionally
+O(1+log A), where A=(b_1−p_1+1)(b_2−p_2+1). The entire rectangle
+[p,b] still belongs to the downset and leaves at this peel.
+These rectangles are disjoint, so their areas sum to at most N.
+Concavity of log gives O(H log(1+N/H)), including the all-zero case.
+This increases with H, hence gives the asserted bound in K.
+Unknown H costs no extra asymptotic factor.
+
+** Matching lower bound, including dense surfaces
+:PROPERTIES:
+:ID: org:01a27c82-f110-7343-9414-59a6d3adefb8
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+First take K−1 ≤ s. Use loads (i,y_i) paying i, for 1 ≤ i ≤ K−1.
+Even i have y_i=0. Each odd i independently chooses y_i in [0,r].
+A query sees at most one bit. At the last eligible horizontal index
+the option is either always feasible or falls back to its immediate
+even predecessor (skip for index one). All settings give different
+score tables. At least K/4 independent thresholds have r+1 possibilities
+each. Since N ≤ (r+1)^2 this costs Ω(K log(1+N/K)) queries.
+
+For K−1 > s partition rows 1 through r into
+t=floor((K−1)/(s+1)) nonempty consecutive bands as evenly as possible.
+In band j starting at row a place an option at each even column x
+including zero, at load (x,a). Each odd column independently places
+its option in any row of the band or leaves it absent. Pay
+(j−1)(s+1)+x+1 in column x of band j, numbered from one.
+There are at most t(s+1) ≤ K−1 nonempty options.
+
+In any queried band the baseline at column zero beats all preceding
+bands. Later bands cannot fit. An even column therefore gives a fixed
+reply. An odd column gives its own reward if its threshold is reached,
+or that of the preceding even column. Row zero always returns zero.
+Again each query gives at most one bit, and each threshold can be
+recovered from its column within the band, including absence.
+
+There are t ceil(s/2) ≥ K/16 independent thresholds since
+t ≥ (K−1)/(2(s+1)). Each admits at least 1+floor(r/t) ≥ 1+N/(4K)
+settings. The binary decision tree must have at least the product
+of these numbers of leaves. This proves the matching bound.
+The largest gain from returning loads is Θ(log N), already at K=2.
+
+* An exact certificate when scores tie
+:PROPERTIES:
+:ID: org:01a27c82-f10f-772f-9ec5-bf555dc1d285
+:ADDED: [2026-12-15 Tue 18:41]
+:END:
+For the full winner target, drop the K promise. Assume stable labels,
+the strict-subload preference and arbitrary insertion of positive
+rational rewards. A certificate is a set of actual queries whose
+answers force the table among all such menus. Let T consist of all
+nonzero maximal points of the separate constant-score sets.
+
+An optimal certificate consists of T and one representative of each
+nonempty winner absent from the replies on T. Each b in T is mandatory.
+Insert a new option at b strictly above its score and below every
+strictly larger budget's score, using density. Removing a winner
+unseen by all probes also changes the map undetectably. This proves
+necessity. The known zero needs no probe.
+
+For sufficiency, every true winner is known and can be used wherever
+it fits. A rival menu agreeing with the certificate cannot raise the
+score anywhere, since each budget is bounded above by a queried
+maximum of the same score or is the known origin. Suppose some extra
+option at load z beats the known answer at a budget b ≥ z by a tie.
+Its score must already equal the score at z by monotonicity and the
+upper bound there. The known winner at z must use exactly z, else
+the strict-subload preference defeats the new option. A preferred
+option with the identical load would also win over this known winner
+at its queried representative. This is impossible.
+
+Consequently even the stronger certificate need not query every
+maximal point of every winner region. On B=(4,2) use (3,0) and (0,2)
+paying one, and (4,1) paying two. Minimize total load on ties.
+The maxima by winner are (2,1) for skip, (4,0) and (3,1) for the
+first choice, (3,2) for the second, and (4,2) for the third.
+Point (3,1) can be omitted since (3,2) gives the same score above it.
+This is an offline statement. Finding the certificate can cost more.
+With distinct scores between winners, the cached maximal walk already
+queries precisely these mandatory points. Indeed each queried maximum
+survives until its winner is removed, and each global maximal point of
+that winner's region is maximal in the residual downset at removal.
