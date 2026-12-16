@@ -1,0 +1,132 @@
+#+title: C1703 · Global symmetries of the signed quadratic coefficient
+#+date: 2026-12-15
+
+* A criterion for cancellation
+:PROPERTIES:
+:ID: org:01a27c97-8bba-738c-8d38-2c91bc6d6132
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+
+Use [[file:../C1699/2026-12-15-report.org][the quadratic reduction]] and [[file:../C1690/quadratic-base.org][the companion data]] for
+=sym5-fano-selmer=. Write \(s(x)=\nu(\det x)\), \(a_i(x)=\log_i\gamma_i(x)\),
+\(W(x)=g_{\rm comp}(x)f(\iota(x)g')\) before the quadratic correction.
+The measure on the definite set at \(K'\) has weights \(HsW\) in
+\(R=\mathcal O/\varpi^{en}\). Its moments of orders zero and one and its
+two pure squares vanish in R. Its moment on \(a_1a_2\) is \(M=HB_{12}\).
+These statements retain H throughout.
+
+Suppose a permutation P of this set satisfies
+\[
+ s(Px)=\epsilon s(x),\quad W(Px)=u W(x),\quad
+ a(Px)=Da(x)+b
+\]
+with constant sign, scalar and affine transformation. A change of
+variable in the second moment matrix gives
+\[
+ M J=\epsilon u M D J D^t,\qquad
+ J=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Thus if M survives, modulo the residue field D must be diagonal
+or antidiagonal, and the product of the two nonzero entries times
+\(\epsilon u\) must be one. Indeed cancel M modulo its annihilator,
+then reduce. The two diagonal equations kill each row product and
+the off-diagonal equation forces invertibility. Conversely a unit
+discrepancy forces \(M=0\) in R. This includes a sign swap preserving
+the unsigned weights and both labels up to translations. With weights
+r,s on the two logarithms the quadratic moment divided by two is
+\(rsM\), including either zero control. None of this uses an inverse
+to a label group order.
+
+* Right translations and the determinant
+:PROPERTIES:
+:ID: org:01a27c97-8bba-738c-8d38-2c905000d361
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+
+The two determinant halves each meet every label. At a split place
+where the unramified sign is nontrivial choose a diagonal uniformizer
+in one coordinate. It flips the sign. Such places exist by the
+quadratic-base argument. At either chosen conductor place a diagonal
+unit varies its own label transitively without changing the sign or
+the other label. This proves surjectivity on the definite set since
+the characters descend. It says nothing about the weights.
+
+In particular these diagonal elements need not act on the finite
+set by right translation. Every scalar in rank six has positive sign
+by the sixth power. Moreover any finite adelic element normalizing
+the original even level has positive sign. By neutrality the only
+places to check are split good places. There the normalizer of the
+lattice stabilizer is the scalar group times the stabilizer. Indeed
+every lattice invariant under the full integral linear group is
+homothetic to the standard one by elementary divisors and coordinate
+permutations. The determinant valuation is therefore divisible by six.
+This argument also works for the intersection level \(K'\) whenever
+both marks split in \(L=F'(\sqrt3)\), a permissible extra solvable
+splitting condition. In that subfamily all sign-sensitive factors
+of \(K'\) are unchanged. Without this extra condition the argument
+for \(K'\) alone leaves the marked factors to check. Rational left
+changes have trivial character by construction.
+
+Even a direct identification of the even representation with its
+sign twist fails modulo 29. At the split prime in the quadratic-base
+argument with residual elliptic Frobenius identity and negative sign,
+the first spherical eigenvalue is a unit (trace \(-6\) up to a unit)
+and twisting negates it. This excludes a Hecke-equivariant identification.
+
+* Conjugation
+:PROPERTIES:
+:ID: org:01a27c97-8bba-738c-8d38-2c8fed23d177
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+
+Diagonalize the Hermitian pair over \(F'/k\) in compatible bases
+and take entrywise CM conjugation c. On the norm-one determinant
+this is inversion. Thus \(\epsilon=1,\ D=-1_2\) for the character
+transformation. This fixes the quadratic weight. It does not by
+itself give a permutation preserving the level and tests. The other
+nontrivial field automorphisms over the rationals that move k
+exchange the two places over each marked rational prime. The
+conjugated characters then ramify at the sibling places, outside the
+span of the two old characters, as is seen on local units.
+
+In fact c cannot preserve the odd test line by a coefficient-linear
+operation even with an inner correction and right translation.
+Use the prescribed split type at either place over t in the
+spherical globalization argument. Its central character on units
+has order at least \((t-1)/2\). Indeed the determinant of the six inertia characters
+is the primitive character raised to \(1+t+\cdots+t^5\), and the
+extra line is trivial. Equivalently use the determinant of
+\(\Xi\otimes\mu^{-1}\boxplus1\) at this split place. Almost-everywhere
+parameter comparison suffices for this central-character calculation.
+Pull back the automorphic central character along \(x\mapsto x/\bar x\).
+At good split places it agrees with the transfer determinant up to
+the fixed dual convention. At good inert places the pullback is
+trivial, since units map into the compact and a uniformizer from k
+maps to one. The transfer determinant there is unramified and
+conjugate self-dual, hence has square one. Thus the two squared
+characters agree almost everywhere and therefore everywhere by weak
+approximation over F'. This proves the stated lower bound, since at
+t the squared determinant has order \((t-1)/2\) on units.
+
+Since t has order seven modulo 29, the order \((t-1)/2>2\) of the square survives
+reduction. On this center c inverts units. Inner changes and right
+translations leave the central character unchanged. The two
+characters differ even on a primitive residual vector, ruling out
+the proposed scalar action. Conjugating the coefficients as well
+is a different operation. A semilinear relation would involve the
+conjugate moment and does not alone give the linear cancellation test.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c97-8bba-738c-8d38-2c8e28b2dcdc
+:ADDED: [2026-12-15 Tue 19:03]
+:END:
+
+The apparent sign swap from a uniformizer fails the normalizer test
+on the split subfamily. The odd central character also rules out
+literal invariance of the full test line under CM conjugation.
+Neither argument excludes an accidental relation on the restricted
+product W, or equality of the two weighted mixed sums. The next
+test is the displayed matrix identity on any proposed permutation
+of the actual restricted data. No nonzero evaluation or bound for H
+has been deduced.
