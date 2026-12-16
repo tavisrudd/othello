@@ -213,6 +213,8 @@ the split calculation. A nontrivial Arthur string would
 produce nonunitary Satake parameters there: in a string
 of length at least two the two endpoint absolute values
 of any one root differ by at least the residue cardinality.
+Use Mok §2.4, (2.4.21)–(2.4.22), and §2.5, pp. 33–34, for
+localization and the singleton packet at a split place.
 This contradicts temperedness, independently of bounds on
 the individual inducing roots. Hence the quasi-split
 multiplicity statement applies. This step uses the

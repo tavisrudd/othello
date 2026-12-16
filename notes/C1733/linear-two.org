@@ -57,7 +57,9 @@ The parameter is self-dual, and the first and third tame
 characters are inverse. All six normalized uniformizer
 values are equal up to the same common choice of twist
 since Frobenius squared is scalar on the elliptic parameter.
-Only reciprocity of the pairs and the common wild character
+Frobenius exchanges the two distinct elliptic tame lines,
+so its square is scalar. Equality of uniformizer values,
+reciprocity of the pairs and the common wild character
 are needed. Take the translated parahoric character vector
 v normalized to one at \(X_0=(g_1,e_1,g_2,e_2,g_3,e_3)\).
 The relative flag positions agree with the displayed order.
@@ -159,7 +161,9 @@ and the other \(v_2(t)-m\). Both inducing characters on
 units are the same wild quadratic. Including the density
 \(|t|^{-2}\), the absolute-value factor is
 \(|t|^{1/2}q^m\). The unramified factors depend only on
-these two valuations and equal one for \(v_2(t)=0\) by
+these two valuations and equal one for \(v_2(t)=0\) by equality of the final
+two uniformizer values, since the exponents are opposite.
+This uses scalar Frobenius in addition to
 reciprocity. For \(v_2(t)\ne0\) the wild unit average
 vanishes. For units t the contribution off \(1+2O\) is
 zero, on \(1+4O\) the character is trivial, and the sum
