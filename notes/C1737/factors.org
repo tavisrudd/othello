@@ -1,0 +1,59 @@
+#+title: C1737 | Six analytic factors for the primitive certificate
+#+date: 2026-12-16
+
+* Exact normalization
+:PROPERTIES:
+:ID: org:01a27fa6-4daa-7054-87be-c0a4cb4836ca
+:ADDED: [2026-12-16 Wed 09:18]
+:END:
+
+In [[file:primitive.org][the fifteen-unit test]], the analytic input simplifies to
+\[
+ \frac{H_{28}H_2}{H_{14}H_4}
+   =\frac{(2^{60}11^{28}29^{30})^6}{(2\pi)^{180}}
+     \prod_{j\in\{1,3,5,9,11,13\}}
+          |L_K(1,\psi^j)|^2 ,
+\]
+where \(\psi\) is any generator of
+the complex character group of \(\Delta\). Use the Artin L-functions
+over the degree-30 line field, equivalently abelian
+Hecke L-functions. The formula needs no individual
+residues from the large fields.
+
+For the zeta ratio, factor over K by the cyclic group.
+Inclusion and exclusion leaves exactly the faithful
+characters and they pair by conjugation. Every field
+here has just two roots of unity. Indeed any abelian
+quotient of the elliptic group factors through the
+determinant (elementary unipotents are commutators),
+and H surjects on determinants. At infinity the two
+real places of K give complex conjugation elements
+1 and minus one in Delta. Thus \(U_d\) has \(2d\)
+real places if \(28/d\) is even and d otherwise.
+In the signed ratio the real count is zero and
+the complex count is 180. This gives the archimedean
+factor by the class number formula.
+
+For discriminants one can compute the Artin conductor
+of the same virtual permutation representation over
+the rationals. It is the direct sum of the twelve
+degree-30 inductions of faithful characters. Each
+has the following exponents using [[file:ordinary.org][the local inputs]].
+
+- At 2 the central involution acts by minus one.
+  Inertia has no invariants, and the positive upper
+  groups through break one have none either. This
+  gives 30 plus 30.
+- At 11 the tame unipotent has a fixed line and
+  one moving orbit. The stabilizer on the fixed
+  line acts trivially, giving two invariants and
+  exponent 28.
+- At 29 tame inertia is transitive on the lines,
+  with stabilizer the scalars acting faithfully.
+  This gives exponent 30.
+
+The conductor-discriminant formula and square root
+give the stated power six. As a check the exponents
+180 and six count complex places and conjugate
+pairs respectively. No analytic evaluation or
+small-conductor approximation is implied.
