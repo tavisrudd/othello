@@ -1,0 +1,97 @@
+#+title: C1733 | The two-group period at the marked prime
+#+date: 2026-12-16
+
+* A local unit at 349
+:PROPERTIES:
+:ID: org:01a27f57-c6bb-7372-8dc4-2e391a695611
+:ADDED: [2026-12-16 Wed 07:53]
+:END:
+
+Put \(q=349\) and use the label character \(\chi\) or its
+inverse. It is tame of exact order 29 on units. Use left
+action by inverse argument, right triangular transformation
+by the normalized character including \(\delta^{-1/2}\),
+and the spherical section with value one at the identity.
+Use the paired ordering of [[file:../C1731/local-349.org][the one-group test]] with
+reciprocal parameters in each pair. This is possible
+since the unitary normalization of the fifth is self-dual.
+The normalized principal series realizes the spherical
+representation since no root ratio is \(q^{\pm1}\), by
+temperedness. Choose a coefficient field also containing
+the square root of q and the parameters. The compact-picture
+integral lattice uses values integral at the chosen place
+over 29. The two factors \(H,C\) act on A and B respectively.
+
+On the jth paired block put
+\[
+   D_j(f)=\int_{K^\times}\chi(x)
+         f\left(\begin{smallmatrix}x&0\\1&1\end{smallmatrix}\right)
+                              d^\times x ,
+   \qquad \operatorname{vol}(1+\pi O_K)=1 .
+\]
+Here K is the local field. Sum by annuli. The proof in
+local-349.org works in characteristic zero because every
+remote annulus has integral zero by the nontrivial unit
+character. Every finite refinement of an individual unit
+coset uses q-power denominators. These are integral
+functionals. The central character of each normalized
+two-dimensional block is trivial. Thus diagonal translation
+by \((a,b)\) acts through \(\chi(a/b)\).
+
+For integral frames h,c of two full flags restrict the
+section to \((h,c)\operatorname{diag}(g_1,g_2,g_3)\) in
+paired coordinates. Apply the tensor product of the three
+functionals and multiply by \(\chi(\det h/\det c)\).
+Integrate the result over the two flags with compact
+probabilities. In fact for general frames, right triangular
+change by \(b_H,b_C\) scales the corrected expression by
+\[
+             \delta_{B_H}^{-1}(b_H)
+             \delta_{B_C}^{-1}(b_C).
+\]
+The strictly block upper factor moves through the paired
+argument to the right. On separating normalized induction
+in each block the remaining modulus is the inverse square
+root for the parabolic of type (2,2,2), giving exactly
+these exponents. The three diagonal characters from
+changing argument cancel the frame correction. Hence
+compact integration is the invariant flag integral by
+Iwasawa, giving the character
+\(\chi(\det h/\det c)\) for left action. All flag
+denominators divide powers of q times powers of
+\((q+1)(q^2+q+1)\), a unit. Local constancy permits finite
+partitions, including for the initial restrictions since
+the two compact frame groups act smoothly.
+
+* Value
+:PROPERTIES:
+:ID: org:01a27f57-c6bb-7372-8dc4-2e38ca8c202e
+:ADDED: [2026-12-16 Wed 07:53]
+:END:
+
+Write \(\alpha_j,\beta_j\) for the triangular values on
+the two uniformizers *including* the normalized GL2
+modulus. The value on the elementary graph is
+\(\alpha_j-\beta_j\) by the calculation of the first
+column in local-349.org. In particular this is a unit.
+Indeed the two unnormalized root residues are distinct
+and the ratio of modulus corrections is a power of q,
+which reduces to one. A split lattice gives zero.
+
+For integral h,c take associated graded lattices of the
+three-step paired flag, as in local-349.org. The extra
+parabolic modulus is a unit, constant on the contributing
+cell. Only flags equal on reduction contribute, by the
+intersection dimensions there. In that case take their
+frames congruent on reduction so all graded lattices are
+elementary graphs, with trivial frame correction. The
+three graded changes of lattice have equal determinant
+valuation, hence parabolic modulus one. The result is
+\[
+                 \frac{\prod_j(\alpha_j-\beta_j)}
+                      {(q+1)(q^2+q+1)}
+                     \in\mathcal O_{29}^\times .
+\]
+This evaluates one local functional. It gives no comparison
+of the primitive global lattice with a restricted tensor
+product of local lattices.
