@@ -42,3 +42,10 @@ Private notes/C1742/ and lifecycle. Compare prior work and independently check a
 :END:
 
 Evidence in [[file:audit.org][audit]] and [[file:review.org][review]].
+
+The [[file:../C1741/report.org][analytic report]] passed proof review. Clarified conditioning on the
+proposal, strength-specific angular observations and interior test sizes.
+The fixed-L distinction was already explicit. Credit the K-prime component
+and standard Pfaff transformation. Retain subset averaging and matched
+decision laws as candidates pending deeper literature review. No release
+or ledger verdict.

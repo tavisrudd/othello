@@ -22,7 +22,8 @@ No literature or priority verdict.
 Take n≥3 signs, h≥1 fresh rows, H an h by n matrix and w an h-vector
 with all entries independent standard normals. Fix s independently of
 these rows. Observe y=aHx+w, a>0. Under the null x=s. Under the alternative
-flip s on a uniform k-subset S independent of the fresh sample, 1≤k<n.
+conditional on s, flip s on a uniform k-subset S independent of the fresh
+sample, 1≤k<n.
 We condition on s throughout. Define
 \[
  r=y-aHs,\quad R=\|r\|,\quad Z=\operatorname{diag}(s)H^\top r/R,\qquad
@@ -139,9 +140,11 @@ and √D χ_h. Even a uniform U need not mean the raw data lack information.
   choose k and n−k at strengths a,a' satisfying
   1/(a')²=1/a²+4(2k−n)>0. Then a/√B and D/B match because
   D/B=1+4(a²/B)k(n−k)/n. The angular laws are reflections by taking
-  complements. Two rows make this pair indistinguishable and four
+  complements. From U alone two rows make this pair indistinguishable and four
   yield the exact sign test above for unequal counts. Equal strengths
-  generally fail this matching condition.
+  generally fail this matching condition. Each law of U is induced
+  using its own design strength. The raw experiments may be separated
+  by the different residual scales.
 - Settled. Four rows calibrate every bounded odd score g by
   E_alt g(U)=−A E_σ[g(U)P₃]. For example
   E_σ P₃²=6(n−2)/(n(n+1)(n+3)). To verify, let Y=LU under the null.
@@ -173,7 +176,7 @@ and √D χ_h. Even a uniform U need not mean the raw data lack information.
   (−2a/√B)³(y³−3y)c₃ E_σ P₃²/6. It is nonzero except at R=√(3B)
   among positive R. For each other R the numerator of m is analytic
   in L by compactness and its denominator positive. Hence its zeros
-  are isolated. Reject with probability α+δ sign(m)P₃, where
+  are isolated. For 0<α<1 reject with probability α+δ sign(m)P₃, where
   0<δ≤min(α,1−α). This is valid since |P₃|≤1, with conditional
   size α and power α+δ|m|. It requires the alternative parameters.
   This shows information beyond the radii under conditional size
