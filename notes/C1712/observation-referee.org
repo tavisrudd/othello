@@ -1,0 +1,129 @@
+#+title: C1712 | Referee report on the finite observations
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d13-991a-71e7-88da-b2bc2cf4e50c
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+I read observation.org, rank-test.org and inert.org at cbdaa71ca
+as a proposed conditional reduction. The first identifies two
+ordinary observations that jointly detect every ordinary witness.
+The second gives a sufficient matrix test on one fibre. The third
+selects the negative sign by passing to a quadratic residue extension
+and applying the same test to a weighted graph.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d13-991a-71e7-88da-b2bb5a6fd988
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+The useful advance is separating two costs. One can pay for a global
+quotient once and then obtain an equivalence for the ordinary graph,
+or use certified dimension bounds and a local pairing to prove
+existence. The second route avoids identifying individual global maps.
+Neither route presently supplies an arithmetic graph value. My review
+takes the cited global comparisons, Selmer statements, joint image
+hypotheses and recorded elliptic counts as inputs.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d13-991a-71e7-88da-b2ba5a67d656
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+- The residues at 11 are 5 and 3 for 71 and 971. Quadratic
+  reciprocity gives splitting in both quadratic fields. The recorded
+  orders are 3 and 33 times 29. The roots 13 and 14 have orders 14
+  and 28 respectively, so the fixed coordinate is simple in both
+  cases. The two rows have determinant 12. One needs the imported
+  theorem about *every* ordinary projection for the two rows to
+  suffice. The argument uses that theorem correctly, including the
+  zero case. Absolute simplicity makes the quotient by IW a module
+  over the full matrix algebra even when W has extensions.
+- The cycle closure over a good trait retains multiplicities. Its
+  arithmetic edge specializes by the two-column filtration and
+  inflates injectively at the generic point. The geometric boundary
+  lift requires vanishing after projection. In the dual calculation
+  the socle functional supplies a perfect coefficient pairing even
+  for ramified coefficients. Degrees 12 and 11 and twists 6 and 5
+  give degree one and twist zero after proper push. Filtration two
+  kills the ambiguity. Orthogonality to the whole kernel of the
+  transported quotient is essential.
+- Deleting complementary rows and columns loses at most the sum of
+  their counts. Strict inequality is necessary for this inference.
+  For example the two by two exchange matrix has rank two and
+  vanishes on the product of the first coordinate lines. The
+  fixed-row map is injective because a nonzero global map surjects
+  onto M. The extreme-root comparison works in the required direction
+  since a fixed root stays fixed under squaring. The optional odd cut
+  uses the weight alternative within a full finite summand and the
+  last separation in sym5-fano-selmer, sections/06c-odd.tex, lines
+  536–578. A finite list of residual equations alone gives no such
+  exact identification.
+- At 1181 the residues modulo 5, 3, 4 and 11 are 1, 2, 1 and 4.
+  Thus k splits and the quadratic step is inert. The recorded trace
+  30 and determinant 21 modulo 29 give roots 14 and 16. Their ratio
+  a = 19 satisfies a² = 13, a³ = 15 and a⁷ = 12, hence has order
+  28. The twisted roots are −a^h. Squaring fixes only h = 0 and x
+  acts by −1 on the finite line. Conjugation fixes the generator x².
+  The ray splitting follows from the dihedral hypothesis. Pairing
+  labels b and −b gives weighted differences, with no symmetry
+  assumption on their graph values.
+- In negative rank zero the two conjugate marked terms have equal
+  pairings because both signs reverse. There is one term at v, giving
+  the factor −2 in dual units. In rank two evaluation of
+  B_{j,2} f_1 − B_{j,1} f_2 gives the stated determinant, including
+  its zero-row exceptions. The frequency requires both nonzero linear
+  tests on independent uniform rows under the stated joint prescription.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d13-991a-71e7-88da-b2b9cb0a19aa
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+Read observation.org first to fix the coefficient ring and edge, then
+rank-test.org for the smaller tensor test, then inert.org for the change
+of cycle and Frobenius. This order keeps the two graphs distinct.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d13-991a-71e7-88da-b2b8cba260cb
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+No blocking defect in the stated reduction. Keep the quantifiers
+explicit in any use of it. The simultaneous quotient at one inert
+fibre detects exactly the projected values present there. A zero
+there cannot exclude a global negative singleton. In particular the
+fixed-observation converse varies j and requires the propagation
+hypotheses and a nonzero common functional. The existence statement
+for a given nonzero singleton instead varies the observation prime.
+Neither statement certifies detection at 1181 for a specified j.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d13-9919-73bc-a7a9-a10f352b58b2
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+Give a = 19 next to the proposed inert prime. State near (R) that
+shrinking the upper spaces must preserve the subspaces witnessing
+the lower bounds. Distinguish the residue field of coefficients from
+the field of the special fibre whenever both occur in one formula.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d13-9919-73bc-a7a9-a10e43a51817
+:ADDED: [2026-12-15 Tue 21:19]
+:END:
+
+Accept as a private conditional reduction with minor clarifications.
+The separation of local pairing from global map identification is
+useful and the tests respect their different logical strengths.
+A claim of actual detection would require good models at the chosen
+levels, certified test spaces or quotient, and a nonzero arithmetic
+observation with the indicated rank or projection.
