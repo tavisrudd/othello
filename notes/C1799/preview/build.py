@@ -179,12 +179,16 @@ atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary/blob/mai
 atlas = atlas.replace('https://github.com/tavisrudd/math-papers-summary', '../')
 atlas = atlas.replace('<a href="../">Tavis Rudd</a>　/　A field guide to the papers',
                       f'<a class="brand" aria-label="Hard Problems over Hidden Structure" href="../">{wordmark}</a>　<a href="../visual-guides/">Visual Guides</a>')
-atlas = atlas.replace('</head>', """<link rel="stylesheet" href="../assets/fonts.css">
+# Refresh our stylesheet on repeated renders of an already branded atlas.
+atlas = re.sub(r'<!-- Portfolio style -->.*?<!-- End portfolio style -->\n?', '', atlas, flags=re.S)
+atlas = atlas.replace('</head>', """<!-- Portfolio style -->
+<link rel="stylesheet" href="../assets/fonts.css">
 <style>
 body {font-size:21px;line-height:1.42;background:#f2eee3}
 .imprint,.kicker,footer,.number,.label,.related .kicker,.field .number {font-size:16px}
 #sheet {background:white}
 small {font-size:17px}
-</style></head>""")
+</style><!-- End portfolio style -->
+</head>""")
 brand_css = (here/'brand.css').read_text()
 (maps/'index.html').write_text(atlas.replace('</style>', brand_css + '</style>'))
