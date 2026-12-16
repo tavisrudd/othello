@@ -1,0 +1,225 @@
+#+title: C1712 | Two new transvections remove the visibility condition
+#+date: 2026-12-15
+
+* Theorem
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cfadb445216
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+Use the graph, local and finite-depth hypotheses of
+[[file:shortcut.org][the two-coordinate argument]]. Let J be a fixed finite set of
+active ray labels of order \(q=29^n\). Each active mark is over
+a different rational prime. Assume the cycle norms, the free
+local quotient test giving projected norm zero, splitting at 29
+and the comparison hypotheses for adjoining at most two new
+transvections. Let \(z_J^+\) be an actual descended positive
+derivative for one map. Suppose its singular value at w is
+\(s=29^d u\), \(d<n\), u a unit in \(L=\mathbf Z/q\).
+
+Let \(S^\pm\) be the two finite Selmer groups for \(M_n\)
+over F with **zero** localization at the old marked pairs J.
+They are finite at w. Then
+\[
+                            29^d S^\pm=0.                       \tag{P}
+\]
+There is no visibility condition at w. The old marks may precede
+the raising level, and need not split each other. We need the
+geometric comparison on complements only at the two new primes,
+chosen after all the old data. In particular two old transvection
+marks with free finite lines give (S) of shortcut.org by the
+same two-coordinate argument and hence the rank and exponent
+conclusions there. For mutually splitting J one can replace
+zero at J throughout by the transverse condition there.
+
+This removes the need for the independent auxiliary variables
+of [[file:../C1705/finite-check.org][the earlier exponent proof]] for this statement.
+The input is still a nonzero singular value.
+
+* What the two new marks supply
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cf99620fa71
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+Here are the precise extension requirements. Use the full map
+space at the fixed level and the same projected graph for all
+subsets. Require the old norms to kill every such map after
+augmentation, even after precomposition by the other Hecke terms.
+This follows from [[file:../C1705/resultant.org][the reciprocal resultant]] for a free local
+coinvariant quotient. At every fresh mark use an exact
+transvection and the odd avoidance of [[file:edge.org][the edge calculation]].
+Each new label splits at all earlier marks, and its prime
+splits in all earlier label fields.
+
+1. The product derivative descends for every subset, even for
+   mutually nonsplit old labels. Indeed, on forgetting one old
+   label, the other derivatives applied to the partial norm are
+   invariant by induction, for every precomposed coefficient
+   map. Thus every translation disappears and the unshifted
+   norm kills the resulting map. The identity
+   \((\sigma-1)\sum a\sigma^a=-N\) over L gives invariance.
+   The residual elliptic image over any of these ray fields
+   is full. Restriction is an isomorphism onto invariants by
+   the absence of coefficient invariants. The same induction
+   works over a field of retained fresh labels, since their
+   shifts in old norms are trivial.
+2. At a fresh mark k, formula G2 of [[file:geometry.org][the specialization proof]]
+   works with the remaining indices a tuple and the product of
+   their log weights. The k-norm has no shift. In the proof,
+   sum over the k-row first, with one common lift for every
+   translate, and then take the other weights. The remaining
+   labels split at k. Thus after projection the finite value
+   is exactly the localization of the descended derivative on
+   the other labels. Reindexing by another origin translates
+   its derivative class, which is invariant by step 1.
+   As in [[file:shortcut.org][the depth argument]], invert the new unit on the
+   coefficient maps. Normalize separately at each addition.
+   Denote the resulting successive classes by z, r and t.
+   With the signs indicated they satisfy
+   \[
+      z=z_J^+,\qquad r=z_{Jk}^-,\qquad t=z_{Jkl}^+,\qquad
+      v_k(r)=A_k(z),\quad v_l(t)=A_l(r).                         \tag{E}
+   \]
+   Here A and v use dual finite and tame coordinates and absorb
+   the fixed units. The second normalization uses the first
+   normalized map. Lower classes in the same equation must use
+   that prescribed map.
+3. At a fresh mark k the descended classes containing k are
+   transverse there. To see this first differentiate and descend
+   all the other labels over the k-field. Its k-norm is zero by
+   the unshifted k-norm and injective restriction. Shapiro and
+   the absence of invariants give the lift to the augmentation
+   ideal, identified by multiplication by X with \(L[X]/(N)\)
+   for \(X=\sigma-1,\ N=((1+X)^q-1)/X\). The original derivative
+   is its constant coefficient up to the fixed sign. For a
+   Frobenius lift in the ray kernel the tame relation in this
+   module is \(X x=(\phi-1)v\) for the Frobenius and inertia
+   values x,v. Indeed the sum of \(Q_k\) consecutive powers of
+   \(\sigma\) acts as one. In Frobenius coinvariants x is
+   annihilated by X, hence is a multiple of \(N/X\), whose
+   constant coefficient \(\binom q2\) is zero. This gives
+   transversality. This proof works over L since the norm
+   polynomial is monic and the fresh coinvariants are free.
+   For mutually splitting old marks the same proof applies
+   there, with the same local Frobenius throughout.
+4. The conditions at all other places are those of shortcut.org.
+   In particular the negative localization at w is zero since
+   both local lines are positive. All classes used to prescribe
+   a new mark are unramified at the auxiliary type prime.
+
+* A finite prescription killing an entire group
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cf8a5746e60
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+Write R for the positive group with the **dual** old conditions
+to those of \(S^+\), finite also at w. Thus it is relaxed at J
+in the strict version, and transverse there in the transverse
+version. We may impose simultaneously
+\[
+                    A_k(R)=0,\qquad A_k(z)=s                     \tag{K}
+\]
+in fixed unit coordinates. Here and below a change of unit on s
+does not affect the proof.
+
+Take generators of R with z and form their joint affine action.
+Normalize each cocycle to vanish on the same lift h of elliptic
+minus one by subtracting a coboundary. Let D be the joint image
+on the elliptic kernel. Every value tuple at g lies in D, since
+hg and gh have the same elliptic matrix and the difference of
+their cocycle values is minus twice the tuple at g. Thus the
+joint image contains every prescribed elliptic matrix with zero
+translation, even if these cocycles have relations. The translations
+are stable under all matrices by absolute simplicity and Nakayama.
+At w the coefficient module is unramified and inertia gives a
+tuple zero on R and equal on z to s times a primitive vector.
+Indeed the singular line is a simple free Frobenius summand in
+tame cohomology. Apply a matrix to get any desired multiple of s
+in the fresh coinvariant line. This proves the affine prescription.
+
+The perfect subgroup and tame adjustment of shortcut.org preserve
+these choices through the solvable mutual splitting requirements
+and the odd avoidance. The same proof works with finitely many
+old places, with q-th powers of type inertia if a splitting
+radical is supported there. In particular no statistical
+independence of w from the Selmer group is used.
+
+* The extra transverse class
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cf72e95148d
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+At the new pair k, let U and V be the finite and transverse lines
+in the positive sign. Their pairing is the split symmetric form
+on \(L^2\), up to the common unit from the two branches. Use the
+conditions of \(S^+\) elsewhere, and relax at k. Poitou–Tate
+identifies the image in \(U\oplus V\) with the annihilator of
+the corresponding relaxed image for the dual conditions elsewhere.
+Taking the positive part commutes with this calculation because
+two is a unit. The dual relaxed image intersects U trivially by
+(K), since an element landing in U comes from R.
+
+In the strict version the dual relaxed image need not be isotropic.
+The following extra step is therefore essential. The original
+relaxed image is contained in the dual relaxed image, since the
+original old conditions are smaller. Both images meet U trivially,
+so each has size at most q by projection to V. Their sizes multiply
+to \(q^2\) by perfect duality. Consequently the images coincide,
+are self-annihilating and project isomorphically onto V. Their
+graph \(a\mapsto(ca,a)\) has \(2c=0\) by isotropy. Hence c is
+zero. This proves existence of a class e with the conditions of
+\(S^+\) away from k and unit transverse coordinate there.
+
+Pair e with z. At the old marks e is zero, or both are transverse.
+All terms except k and w vanish. Thus in dual coordinates
+\[
+                       s\, L_w(e)=-2 A_k(z) v_k(e).
+\]
+Both factors after the 2 have product of exact valuation d by
+(K). Therefore \(L_w(e)\) is a unit. This implication uses only
+\(d<n\), without dividing by s in L.
+
+* Eliminate w without losing an exponent
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cf663947539
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+For arbitrary \(y\in S^+\) the local class at k is zero by (K)
+since \(S^+\subset R\). Form
+\[
+                y_0=y-L_w(y)L_w(e)^{-1}e .
+\]
+It is transverse at k, zero at w and has precisely the order of y.
+Indeed the map \(y\mapsto y_0\) is linear and injective by the
+unit tame coordinate of e. The negative class r in (E) has order
+at least \(29^{n-d}\) by (K). Choose l detecting r and \(y_0\)
+to their full orders by the opposite-sign prescription of
+shortcut.org. Pair t with \(y_0\). At k both are transverse,
+and at w the test vanishes. Only l remains, giving
+\[
+                          2 A_l(r) A_l(y_0)=0.
+\]
+This proves (P) in the positive sign. In the negative sign choose
+a new k for each negative y, detecting y and z to full order,
+and pair r with y. The same argument at k works at once because
+the negative part at w is zero.
+
+* Residual variants
+:PROPERTIES:
+:ID: org:01a27d05-b146-7768-9a29-3cf561091d65
+:ADDED: [2026-12-15 Tue 21:04]
+:END:
+
+For \(d=0,n=1\) the last argument already excludes an opposite
+sign class whenever the actual projected derivative is nonzero
+and the opposite test vanishes at w. If z is positive and finite
+at w, any independent positive transverse y vanishing at w can
+be excluded as well. Choose k killing y and detecting z by
+independence over the field, then apply (E) at l with y itself.
+These are precisely the independent-class tests used in
+[[file:propagation.org][the propagation proof]]. No assertion about a commutator on a
+diagonal pair of dependent classes is needed.
