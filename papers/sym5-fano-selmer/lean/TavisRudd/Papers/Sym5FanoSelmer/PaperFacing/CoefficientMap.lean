@@ -41,8 +41,9 @@ theorem annihilator (hπ : Irreducible π) (d : M) (n : ℕ)
   rw [map_mul, map_pow]
   exact dvd_mul_of_dvd_right (pow_dvd_pow _ hk) _
 
-/-- Prescribe π^h₀ times the period P on the descended class. The kernel
-comparison is needed only on the uniformizer orbit. Here p acts upstairs
+/-- Prescribe π^h₀ times the period P on the descended class. The descent
+comparison descend concerns only the uniformizer orbit. Separation hsep holds
+throughout C. Here p acts upstairs
 as π, a bounds the period loss and J denotes the image of the ideal on C. -/
 theorem extend (hπ : Irreducible π) (dₘ : M)
     (P : O ⧸ Ideal.span {π ^ m}) (a h₀ : ℕ)
