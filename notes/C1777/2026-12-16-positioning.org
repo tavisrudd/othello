@@ -1,0 +1,65 @@
+#+title: C1777 — Where the extremal codes and Clifford cuts belong
+#+date: 2026-12-16
+
+* Decision requested later
+Recommend a standalone paper on equality in the transversal Singleton
+bound. Test [[file:../C1776/index.org][C1776]] before fixing its headline. The verified cubic case in
+[[file:../C1770/2026-12-16-equality.org][C1770]] already has its own question, proof and converse. A general
+classification would make the cubic theorem a specialization. Neither
+scope nor drafting has author approval. Private research framing only.
+
+Lead with the quantum question. Which CSS codes attain the optimal
+active rate versus Z-distance tradeoff, and what logical tensors can
+they carry? Primary readers work on quantum error correction, magic
+distillation and fault-tolerant gates. Give algebraic coding theorists
+a self-contained route through Schur products and inverse theorems.
+Potential venues for discussion are Quantum and IEEE Transactions on
+Information Theory, especially the latter for a general classification.
+
+* Mathematical spine and attribution
+- [[file:../C1373/2026-12-16-report.org][C1373]] proves the physical half-rate MDS obstruction, including
+  initially sparse weights. Its logical budget overlaps the proof of
+  Prakash Theorem 3.4. Keep credit there. The two examples have non-MDS
+  ambient codes and attain the general bound at distance two.
+- [[file:../C1770/2026-12-16-audit.org][C1770 ledger]] pins sources and limits the priority verdict. For cubic
+  equality and d_Z≥3, supports of radical words force product distance.
+  The imported product classification gives generalized Reed–Solomon H.
+  One missing divisor specifies the nested pair and weight line.
+  The quotient algebra recovers the linear tensor factors. Compare
+  the two affine constructions and the length-12 example over F_11.
+- [[file:../C1775/index.org][C1775]] asks whether the algebra also controls Clifford cuts of phase
+  states, including the unresolved example in clebsch-cubic-phase.
+  Decide separately between an update there and a general theorem here
+  with a cross-reference. Keep state factorization distinct from gate
+  extraction under arbitrary circuits.
+
+* Connections to check before use
+1. clebsch-cubic-phase ([[file:../C1102/index.org][C1102]]) supplies the rank formula, signed
+   trade mechanism and fixed normal forms. A distance-two boundary and
+   six-qudit application fit its construction and magic focus. Do not
+   duplicate the entire classification there.
+2. mds_css_transversal_groups ([[file:../C1224/index.org][C1224]], [[file:../C1240/index.org][C1240]]) starts with MDS.
+   Here MDS is forced. Delete d_Z−2 positions from H at cubic equality.
+   A radical word vanishing exactly there supplies the nonzero diagonal
+   conductor of the remaining half-rate projection. Apply the odd-prime
+   group theorem only to its associated construction, never automatically
+   to the original CSS pair.
+3. ame_lu concerns the stabilizer perfect tensor from this projected
+   MDS code. The unmodified homogeneous phase state is a different
+   object. See [[file:../C1773/2026-12-16-connections.org][C1773]] on its AME obstruction and quadratic phases.
+4. css-local-equivalence suggests classifying equivalent labelled prime
+   CSS pairs within the family. Its equivalence criterion alone does
+   not classify pairs equipped with a particular gate.
+5. limited-independence-leakage is a candidate application at d_Z≥5.
+   Check purity from the two stabilizer distances 2h and h+1, then the
+   site and endpoint hypotheses. transversal-survival has an LDPC
+   regime and transversal-leakage-cost a fixed generator regime. Neither
+   is automatic for this family. Treat these as context until verified.
+
+* Coordination
+On 2026-12-16 Codex thread 01a28022-ad9c-7462-a441-22a322ebfeec
+confirmed C1773 owns icosahedral-cubic-pencil and its summary, and
+left Clifford splitting and Singleton work here. [[file:../C1434/index.org][C1434]] concerns
+pencil point counts. Thread 01a27905-6e47-7f22-b75a-cbf52910600f
+confirmed no overlap from [[file:../C1769/index.org][C1769]], [[file:../C1771/index.org][C1771]] or [[file:../C1774/index.org][C1774]] (information
+profiles and AME verification). No joint edits or parallel drafts.

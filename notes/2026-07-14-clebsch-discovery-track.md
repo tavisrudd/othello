@@ -2083,3 +2083,9 @@ This addresses the inconclusive six-qudit entropy test. It also lifts
 C1770's prime-field logical algebra splitting criterion to Clifford
 product cuts of the phase state, without claiming gate extraction.
 **Evidence:** REASONED, no independent literature audit. **Status:** open lead.
+
+### 2026-12-16 — Promotion receipts
+
+Minimal dual support (2615b117e) graduated -> C1776.
+Clifford cuts from pure shifts (29394634d) graduated -> C1775.
+Placement and connections are recorded in C1777.

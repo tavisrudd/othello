@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1775
+:LANE:     clebsch
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-16, continue the C1770 and C1102 connection identified at 29394634d
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a28053-35cd-77b8-b5e5-db46ac89bb75
+:ADDED: [2026-12-16 Wed 12:27]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 12:28]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+#+title: C1775 — Classify Clifford product cuts of cubic phase states and settle the six-qudit case
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28053-35cd-77b8-b5e5-db45c4459199
+:ADDED: [2026-12-16 Wed 12:27]
+:END:
+
+[[file:../C1102/index.org][C1102]] published clebsch-cubic-phase. Its entropy test leaves the
+six-qudit F_7 case undecided. See 29394634d, [[file:../2026-07-14-clebsch-discovery-track.md][discovery track]],
+and [[file:../C1770/2026-12-16-equality.org][C1770]] on the logical algebra. [[file:../C1777/index.org][C1777]] owns placement, [[file:../C1776/index.org][C1776]]
+higher-degree equality. [[file:../C1434/index.org][C1434]] point counts are separate.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28053-35cd-77b8-b5e5-db44f434d080
+:ADDED: [2026-12-16 Wed 12:27]
+:END:
+
+Private work under notes/C1775/ only. No paper, mirror or release edits.
+
+* TODO Classify Clifford product cuts of cubic phase states and settle the six-qudit case
+:PROPERTIES:
+:ID: org:01a28053-35cd-77b8-b5e5-db439d651ed0
+:ADDED: [2026-12-16 Wed 12:27]
+:END:
+
+Prove both implications for every prime p≥5 and every cut size.
+Check projected shifts, vanishing expectations, radical and stabilizer
+factors. Apply to the stated six- and ten-qudit normal forms, and to
+C1770. Check prior work on Clifford product cuts and cubic direct sums.
+Distinguish states, labelled cuts and conversion of gates. Record any gap.
