@@ -703,3 +703,9 @@ id = "ordered_allocation_tests"
 dir = "papers/ordered-allocation-tests"
 main = "main.tex"
 lane = "complete-ports"
+
+[[paper]]
+id = "ame_verification"
+dir = "papers/ame-verification"
+main = "main.tex"
+lane = "ame-lu"

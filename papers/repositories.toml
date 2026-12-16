@@ -1277,3 +1277,11 @@ release_output_policy = "immutable-source"
 source = "papers/ordered-allocation-tests"
 paper_ids = ["ordered_allocation_tests"]
 disposition = "active"
+
+[[repository]]
+name = "ame-verification"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
+source = "papers/ame-verification"
+paper_ids = ["ame_verification"]
+disposition = "active"
