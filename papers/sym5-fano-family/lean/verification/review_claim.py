@@ -10,12 +10,14 @@ import json
 import check_formal_artifact as audit
 
 
-def render(label: str, show_types: bool) -> str:
+def render(selector: str, show_types: bool) -> str:
     manifest = json.loads(audit.CLAIMS.read_text(encoding="utf-8"))
-    row = next(r for r in manifest["claims"] if r["manuscript_label"] == label)
-    _, fragment, line, start, _ = audit.passage(label)
+    audit.check_selectors(manifest["claims"])
+    row = next(r for r in manifest["claims"] if audit.passage_key(r) == selector)
+    _, fragment, line, start, _ = audit.passage(selector)
     lines = [
-        f"# {label} · {row['coverage']}", "",
+        f"# {selector} · {row['coverage']}", "",
+        f"Manuscript label  {row['manuscript_label']}",
         f"Statement  {audit.MANUSCRIPT.name}:{line}",
         f"Proof passage  {audit.MANUSCRIPT.name}:{start}–{start + fragment.count(chr(10))}",
         f"Manuscript SHA-256  {hashlib.sha256(audit.MANUSCRIPT.read_bytes()).hexdigest()}",
@@ -29,7 +31,8 @@ def render(label: str, show_types: bool) -> str:
                        ("proof_route", "Lean argument and comparison with the paper"),
                        ("cautions", "Scope and limitations")]:
         lines.extend([f"## {title}", "", row[key], ""])
-    lines.extend(["## Manuscript inputs", "", *("- " + src for src in row["uses"]), "",
+    inputs = ["- " + src for src in row["uses"]] or ["No additional labelled input in this passage."]
+    lines.extend(["## Manuscript inputs", "", *inputs, "",
                   "## Lean declarations", "", f"Import {manifest['reviewer_module']}", ""])
     sources = {p.stem: p for p in audit.reviewer_sources(manifest)}
     types = audit.expected_types()
@@ -48,12 +51,12 @@ def render(label: str, show_types: bool) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("label", choices=audit.PASSAGES)
+    parser.add_argument("selector", choices=audit.PASSAGES)
     parser.add_argument("--types", action="store_true", help="show recorded types and axiom lists")
     args = parser.parse_args()
     with redirect_stdout(StringIO()):
         audit.main(["--source-only"])
-    print(render(args.label, args.types))
+    print(render(args.selector, args.types))
 
 
 if __name__ == "__main__":

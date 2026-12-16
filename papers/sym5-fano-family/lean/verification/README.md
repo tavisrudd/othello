@@ -1,14 +1,20 @@
-# Two uses of restriction to a monodromy kernel
+# Restriction to a monodromy kernel
 
-Of 2 selected proof passages, 2 are fragments. The labels refer to the
+Of 3 selected proof passages, 3 are fragments. The labels refer to the
 parent theorems in `sym5_fano_family.tex`. This inventory covers only the
 selected arguments. It makes no coverage assessment of the remaining
 manuscript.
 
-| Parent theorem | Selected argument | What remains outside Lean |
+| Parent theorem and selector | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
 | 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The two power quotients give the sharp field degree. A coordinate test determines the integral combinations over the attaining field. | The arithmetic identification of the lattice and the input cocycles, including the initial residual independence. |
+| 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
+
+The third selector points to the same theorem as the first. The
+`manuscript_label` field records the TeX label. A separate `passage_key`
+selects the saturation argument. The original two passages keep their
+labels as selectors.
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -16,7 +22,7 @@ into the additive group of the coefficient module. By
 `Translations.mem_kernelImage`, every element of the stable image is
 attained by a kernel element. This matters for transitivity.
 
-The two arguments share the scalar calculation in `Restriction`. We list
+The first two arguments share the scalar calculation in `Restriction`. We list
 its declarations once under Theorem 1.2. Theorem 1.1 uses them through
 `Translations`. For the integral step of Theorem 1.2, see `Lift.integral_image`.
 This combines joint residual surjectivity and the integral lifting
@@ -187,6 +193,30 @@ The comparison reaches the final proof sentence. The construction of
 the arithmetic lattice and the identification of the original cocycles
 with the specified classes remain external.
 
+## Saturation on the original group
+
+The third passage ends at “nonzero residual relation.” The next sentence
+begins the local argument. The paper deduces torsion-freeness of integral
+cohomology and clears a minimal denominator. Lean instead uses the full
+joint image on a subgroup C acting trivially on T. This stronger input
+lets us test both coefficients separately.
+
+`GlobalClasses.onH1` is the additive map on ordinary group cohomology
+induced by the coefficient inclusion. The proof works with its image
+and needs no injectivity on cohomology. Rational coboundaries vanish on
+C. Thus the values (x,0) and (0,x) test independence and force both
+coefficients of an integral class to carry every lattice vector back
+into the lattice. The norm bound of `Multiplier.norm_le_one` applies
+to each coefficient. Conversely, coefficients of norm at most one
+give a continuous integral combination of the two cocycles.
+
+`Saturation.of_joint` proves the intersection equality for a finite
+free lattice of any positive rank. In rank six, `Saturation.of_independent`
+uses `Lift.integral_image` to supply that joint image from independent
+residual classes with the representation and comparison hypotheses
+above. These are conditional statements in ordinary group cohomology.
+The continuous witnesses do not establish the Bloch–Kato local conditions.
+
 ## Read a comparison
 
 Run from the paper root with Python 3.11 or later.
@@ -194,6 +224,7 @@ Run from the paper root with Python 3.11 or later.
 ```sh
 python3 -B lean/verification/review_claim.py thm:cofinite --types
 python3 -B lean/verification/review_claim.py thm:division-degree --types
+python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
 ```
 
 The reader checks the sources before showing the paper and Lean conclusions,
@@ -202,13 +233,15 @@ of the TeX file and each Lean declaration's location. Omit `--types` for
 a shorter view. The optional types and axiom lists are recorded outputs.
 
 The TeX source has no formal annotations. The checker uses the existing
-labels and named detached proofs, with the paragraph boundaries recorded
+labels and named detached proofs, with the passage boundaries recorded
 in `check_formal_artifact.py`. The claim map records the logical inputs for
 these passages. In `dependency-graph.dot`, the edge from `lem:content`
 records the independence input to the first argument. The second edge
 records the use of residual independence on the fibres retained in the
 proof of Theorem 1.1. It does not assert that the first Lean fragment
-proves this input. These two abstract arguments call for no separate
+proves this input. The graph has one node per theorem. The saturation
+passage uses independence from earlier in the same proof and has no
+additional labelled input. These abstract arguments call for no separate
 literature or computation registry entries. The external arithmetic and
 geometric inputs are described in the rows.
 
@@ -246,11 +279,11 @@ comments and normalize whitespace. The declaration digest
 includes the source headers and variable context, definition bodies and
 recorded Lean types. Review proof changes even when these digests are
 unchanged. Only after rechecking the comparison, refresh the affected
-label, regenerate the graph if its inputs changed and repeat both checks.
+passage selector, regenerate the graph if its inputs changed and repeat both checks.
 
 ```sh
-python3 -B lean/verification/refresh_claim_digests.py thm:cofinite
+python3 -B lean/verification/refresh_claim_digests.py thm:cofinite/saturation
 python3 -B lean/verification/dependency_graph.py lean/verification/dependency-graph.dot
 ```
 
-Use `--all` in place of the label only when establishing a reviewed baseline.
+Use `--all` in place of the selector only when establishing a reviewed baseline.

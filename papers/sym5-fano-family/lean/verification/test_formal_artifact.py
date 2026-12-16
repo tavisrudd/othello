@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import check_formal_artifact as audit
 import review_claim
+import refresh_claim_digests
 
 
 class Correspondence(unittest.TestCase):
@@ -20,7 +21,8 @@ class Correspondence(unittest.TestCase):
          self.denominators, self.division, self.degree, self.control,
          self.stabilizer, self.continuous_division, self.realization, self.sharp,
          self.multiplier, self.combination, self.witness, self.exact_lattice,
-         self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport) = (
+         self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport,
+         self.global_classes, self.kernel_test, self.saturation) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -53,7 +55,8 @@ class Correspondence(unittest.TestCase):
     def test_checked_sources(self):
         self.check()
         for row in self.data["claims"]:
-            view = review_claim.render(row["manuscript_label"], True)
+            view = review_claim.render(audit.passage_key(row), True)
+            self.assertIn(f"Manuscript label  {row['manuscript_label']}", view)
             for key in ("statement_digest", "passage_digest", "lean_conclusion", "proof_route"):
                 self.assertIn(row[key], view)
             for name in row["declarations"]:
@@ -69,6 +72,81 @@ class Correspondence(unittest.TestCase):
         self.reject(audit.MANUSCRIPT, "a nonzero scalar combination of the two projections",
                     "some combination", "passage_digest")
         self.reject(audit.MANUSCRIPT, r"\emph{The two classes.}", "Moved", "ambiguous passage")
+
+    def test_distinct_passages_on_same_theorem(self):
+        first, _, third = self.data["claims"]
+        self.assertEqual(first["statement_digest"], third["statement_digest"])
+        for field in ("context_digest", "passage_digest", "terminal_digest"):
+            self.assertNotEqual(first[field], third[field])
+        key = "thm:cofinite/saturation"
+        self.assertEqual(audit.passage_key(third), key)
+        text = audit.passage(key)[1]
+        self.assertTrue(text.startswith("There are no residual invariants"))
+        self.assertTrue(" ".join(text.split()).endswith("nonzero residual relation."))
+        self.reject(audit.MANUSCRIPT, "gives saturation, since", "fails saturation, since",
+                    "passage_digest changed for " + key)
+        self.reject(audit.MANUSCRIPT, "Discarding their finitely many images", "Retaining all fibres",
+                    "context_digest changed for " + key)
+        source = audit.MANUSCRIPT.read_text()
+        self.assertIn("relation. The local conditions", source)
+        self.check({audit.MANUSCRIPT: source.replace("relation. The local conditions",
+                                                   "relation. Changed local conditions", 1)})
+
+    def test_single_passage_selection(self):
+        for key in ("thm:cofinite", "thm:cofinite/saturation"):
+            with self.subTest(key=key), patch("sys.argv", ["refresh_claim_digests.py", key]), \
+                    patch.object(audit, "digests", return_value={"passage_digest": "mocked"}) as digest, \
+                    patch.object(Path, "write_text") as write:
+                refresh_claim_digests.main()
+                digest.assert_called_once()
+                self.assertEqual(audit.passage_key(digest.call_args.args[0]), key)
+                rows = json.loads(write.call_args.args[0])["claims"]
+                for row, original in zip(rows, self.data["claims"], strict=True):
+                    if audit.passage_key(row) == key:
+                        self.assertEqual(row["passage_digest"], "mocked")
+                    else:
+                        self.assertEqual(row, original)
+
+    def test_saturation_registration(self):
+        for field, value, error in [
+                ("coverage", "complete", "proof fragment"), ("uses", ["thm:cofinite"], "proof dependencies"),
+                ("passage_key", "thm:cofinite", "passage selector"),
+                ("manuscript_label", "thm:division-degree", "passage selector"),
+                ("declarations", self.data["claims"][0]["declarations"], "terminal assignment")]:
+            with self.subTest(field=field):
+                data = json.loads(audit.CLAIMS.read_text())
+                data["claims"][2][field] = value
+                self.check({audit.CLAIMS: json.dumps(data)}, error=error)
+        for part in ("GlobalClasses", "KernelTest", "Saturation"):
+            with self.subTest(part=part):
+                data = json.loads(audit.CLAIMS.read_text())
+                names = data["claims"][2]["declarations"]
+                names.remove(next(n for n in names if f".{part}." in n))
+                self.check({audit.CLAIMS: json.dumps(data)}, error="terminal assignment")
+
+    def test_integral_image_and_coordinate_tests(self):
+        for before, after in [
+                ("H1 T →+ H1 V", "H1 T → H1 V"),
+                ("x ∈ (onH1 j hj).range ↔", "x ∈ (onH1 j hj).range →")]:
+            with self.subTest(image=before):
+                self.reject(self.global_classes, before, after, "terminal_digest changed for thm:cofinite/saturation")
+        for before, after in [
+                ("∀ x y : T, ∃ g ∈ C", "∃ g ∈ C, ∀ x y : T"),
+                ("Function.Injective j", "Function.Surjective j"),
+                ("‖α‖ ≤ 1 ∧ ‖β‖ ≤ 1", "‖α‖ ≤ 1 ∨ ‖β‖ ≤ 1")]:
+            with self.subTest(test=before):
+                self.reject(self.kernel_test, before, after, "terminal_digest changed for thm:cofinite/saturation")
+
+    def test_saturation_equality_and_witnesses(self):
+        for before, after in [
+                ("LinearIndependent ℚ_[p] ![X, Y]", "X ≠ Y"),
+                ("((onH1 j hj).range : Set (H1 V)) =", "((onH1 j hj).range : Set (H1 V)) ⊆"),
+                ("Submodule.span ℤ_[p]", "Submodule.span ℚ_[p]"),
+                ("Continuous u ∧", "True ∧"),
+                ("LinearIndependent (ZMod p) ![H1π A s, H1π A t]", "H1π A s ≠ H1π A t"),
+                ("e (Submodule.Quotient.mk (c n)) = t n", "e (Submodule.Quotient.mk (b n)) = t n")]:
+            with self.subTest(test=before):
+                self.reject(self.saturation, before, after, "terminal_digest changed for thm:cofinite/saturation")
 
     def test_scope(self):
         for field, value, error in [
@@ -93,7 +171,7 @@ class Correspondence(unittest.TestCase):
                      "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
-                first, second = data["claims"]
+                first, second = data["claims"][:2]
                 names = second["declarations"]
                 name = next(n for n in names if f".{part}." in n)
                 names.remove(name)

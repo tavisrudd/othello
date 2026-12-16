@@ -122,7 +122,8 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "Cohomology.ContinuousDivision", "PaperFacing.Realization", "PaperFacing.Sharp",
             "Arithmetic.Multiplier", "Cohomology.Combination", "Cohomology.Witness",
             "PaperFacing.ExactLattice", "Arithmetic.ElementaryDivisors",
-            "PaperFacing.AdaptedBasis", "Cohomology.BasisTransport", "PaperFacing.Transport")]:
+            "PaperFacing.AdaptedBasis", "Cohomology.BasisTransport", "PaperFacing.Transport",
+            "Cohomology.GlobalClasses", "Cohomology.KernelTest", "PaperFacing.Saturation")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -283,8 +284,21 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
 PASSAGES = {
     "thm:cofinite": (r"\emph{The two classes.}", "Simplicity now gives all translations."),
     "thm:division-degree": (r"Choose a basis \(y_1,y_2\)", "contradicting the divisibility just proved."),
+    "thm:cofinite/saturation": ("There are no residual invariants on the remaining fibres", "relation."),
 }
-INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"]}
+INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"],
+          "thm:cofinite/saturation": []}
+
+
+def passage_key(row: dict) -> str:
+    """The original two passages use their TeX labels as selectors."""
+    return row.get("passage_key", row["manuscript_label"])
+
+
+def check_selectors(rows: list[dict]) -> None:
+    if [(passage_key(r), r["manuscript_label"]) for r in rows] != [
+            (key, key.partition("/")[0]) for key in PASSAGES]:
+        fail("expected each passage selector once, in order, with its manuscript label")
 
 
 def unique_match(text: str, pattern: str, what: str) -> re.Match:
@@ -294,8 +308,9 @@ def unique_match(text: str, pattern: str, what: str) -> re.Match:
     return matches[0]
 
 
-def passage(label: str) -> tuple[str, str, int, int, str]:
+def passage(key: str) -> tuple[str, str, int, int, str]:
     """Return statement, proof passage, line numbers and preceding proof context."""
+    label = key.partition("/")[0]
     raw = MANUSCRIPT.read_text(encoding="utf-8")
     text = re.sub(r"(?m)(?<!\\)%.*$", "", raw)
     stmt = unique_match(text, re.escape(r"\begin{theorem}\label{" + label + "}") +
@@ -303,9 +318,9 @@ def passage(label: str) -> tuple[str, str, int, int, str]:
     proof = unique_match(text, re.escape(r"\begin{proof}[Proof of Theorem~\ref{" + label + "}]") +
                          r"(.*?)\\end\{proof\}", f"proof of {label}")
     part = proof[1]
-    start, end = PASSAGES[label]
+    start, end = PASSAGES[key]
     if part.count(start) != 1 or part.count(end) != 1 or part.index(start) >= part.index(end):
-        fail(f"missing or ambiguous passage in {label}")
+        fail(f"missing or ambiguous passage in {key}")
     at = part.index(start)
     return (stmt[1], part[at:part.index(end) + len(end)],
             text.count("\n", 0, stmt.start()) + 1, text.count("\n", 0, proof.start(1) + at) + 1,
@@ -316,7 +331,7 @@ def digests(row: dict, signatures: dict[str, str]) -> dict[str, str]:
     def digest(text: str) -> str:
         return hashlib.sha256(" ".join(text.split()).encode("utf-8")).hexdigest()
 
-    statement, proof, _, _, context = passage(row["manuscript_label"])
+    statement, proof, _, _, context = passage(passage_key(row))
     return {"statement_digest": digest(statement), "passage_digest": digest(proof),
             "context_digest": digest(context),
             "terminal_digest": terminal_digest(row["declarations"], signatures, NAMESPACE)}
@@ -324,21 +339,21 @@ def digests(row: dict, signatures: dict[str, str]) -> dict[str, str]:
 
 def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     rows = manifest["claims"]
-    if [r["manuscript_label"] for r in rows] != list(PASSAGES):
-        fail("the two selected manuscript labels must each occur once, in order")
+    check_selectors(rows)
     # Register the shared restriction step once. Keep the one-copy
     # translation theorem separate from the joint image, degree and exact lattice arguments.
     for row in rows:
-        label = row["manuscript_label"]
+        key = passage_key(row)
         if row["coverage"] != "fragment":
-            fail(f"{label} covers only a proof fragment")
-        if row.get("uses") != INPUTS[label]:
-            fail(f"wrong proof dependencies for {label}")
+            fail(f"{key} covers only a proof fragment")
+        if row.get("uses") != INPUTS[key]:
+            fail(f"wrong proof dependencies for {key}")
         for field in ("objects", "hypotheses", "conclusion", "lean_conclusion", "proof_route", "cautions"):
             if not isinstance(row.get(field), str) or not row[field].strip():
-                fail(f"missing {field} for {label}")
+                fail(f"missing {field} for {key}")
         names = row.get("declarations", [])
-        prefixes = (("Translations.",) if label == "thm:cofinite" else
+        prefixes = (("Translations.",) if key == "thm:cofinite" else
+                    ("GlobalClasses.", "KernelTest.", "Saturation.") if key == "thm:cofinite/saturation" else
                     ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift.",
                      "RelativeIndex.", "PowerQuotient.", "Denominators.", "Division.", "Degree.",
                      "IndexExample.", "Stabilizer.", "ContinuousDivision.", "Realization.", "Sharp.",
@@ -347,10 +362,10 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):
-            fail(f"terminal assignment mismatch for {label}")
+            fail(f"terminal assignment mismatch for {key}")
         for field, value in digests(row, signatures).items():
             if row.get(field) != value:
-                fail(f"{field} changed for {label} — review the correspondence")
+                fail(f"{field} changed for {key} — review the correspondence")
     text = re.sub(r"(?m)(?<!\\)%.*$", "", MANUSCRIPT.read_text(encoding="utf-8"))
     unique_match(text, re.escape(r"\begin{lemma}\label{lem:content}"), "lem:content")
     if r"\ref{lem:content}" not in passage("thm:cofinite")[1]:
@@ -358,7 +373,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     if dependency_graph.emit(manifest) != GRAPH.read_text(encoding="utf-8"):
         fail("stale dependency graph")
     for path in (LEAN_README, VERIFICATION_README):
-        if "Of 2 selected proof passages, 2 are fragments." not in " ".join(path.read_text().split()):
+        if "Of 3 selected proof passages, 3 are fragments." not in " ".join(path.read_text().split()):
             fail(f"missing coverage snapshot in {path.relative_to(ROOT)}")
 
 
@@ -443,7 +458,7 @@ def main(argv: list[str] | None = None) -> None:
             fail(f"elaborated type mismatch for {changed[:5]}")
     check_rows(manifest, signatures)
     mode = "axiom-log" if args.axiom_log is not None else "source-only"
-    print(f"PASS mode={mode} terminals={len(terminals)} selected_passages=2 fragments=2")
+    print(f"PASS mode={mode} terminals={len(terminals)} selected_passages=3 fragments=3")
 
 
 if __name__ == "__main__":
