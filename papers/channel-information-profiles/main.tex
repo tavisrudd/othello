@@ -22,16 +22,18 @@ pdftitle={Which Information Profiles Can Finite Channels Realize?}]{hyperref}
 Two dependent input blocks pass through independent copies of the same
 channel. What fraction of their mutual information survives? We ask
 which fractions a single input law can realize simultaneously for a
-finite list of channels. We prove that the closure of the attainable
-profiles is the polytope cut out by the less noisy order. Every point
-in its relative interior occurs at finite block length. The proof combines secret sharing with
-a continuous choice of the entropy of each secret. For profiles with
-no intermediate ties between distinct comparable classes in this order,
-we give exact tests for finite realization. These tests yield a decision
-procedure for rational tables when the observations required to retain
-all information are deterministic. Even with four input letters and
-binary outputs, the least block length can grow exponentially in the
-bit length of the channel description.
+finite list of channels. The closure of the attainable profiles is the
+polytope cut out by the less noisy order. Every point in its relative
+interior occurs at finite block length. For two ordered channels,
+equality of the fractions forces the observed pairs to simulate each
+other by independent local processing. If any common value strictly
+between zero and one occurs, every such value occurs. Two tests on
+single uses of the channels decide this question for rational tables.
+Together with conditions for exact recovery and privacy, this
+characterizes all finite profiles for two channels. At opposite
+endpoints the conditions can still involve arbitrarily long words.
+Even for four input letters and binary outputs, the shortest witness
+can grow exponentially in the bit length of the channel description.
 \end{abstract}
 
 \section{One input law for several observations}
@@ -90,6 +92,14 @@ strictly positive, so every two input words can give a common output.
 Preserving all the information would then force the conditional law
 of one input given the other to be constant, as we show in
 Section~\ref{sec:ends}.
+
+Equality between observations brings a different constraint. Suppose
+$A\le B$ and the two fractions agree. Then from the two $A$ outputs
+we can reproduce the joint law of the two $B$ outputs, processing
+each side independently. The reverse is also possible
+(Theorem~\ref{thm:local}). This gives two linear tests for a fixed
+law. When we can choose the law, Theorem~\ref{thm:ties} decides
+whether the observations can tie at any given interior value.
 
 Theorem~\ref{thm:ends} separates exact requirements at zero and one
 from intermediate values. Requiring both endpoints brings in the
@@ -391,47 +401,294 @@ comparable. The target therefore lies in the relative interior of
 this face. Apply the same ball argument within its affine hull.
 \end{proof}
 
-\subsection{When can two observations tie?}
-Theorem~\ref{thm:ends} leaves open ties at prescribed intermediate
-values. For one ordered pair we can decide a weaker question.
-Can the channels tie at some positive value, possibly one?
+\section{When two observations tie}\label{sec:ties}
 
-\begin{proposition}\label{prop:tie}
-For $A\le B$, some finite profile satisfies $x_A=x_B>0$ if and only
-if there are input laws $p,q$ with $pA\ne qA$ such that
-$H(rB)-H(rA)$ is affine on the segment $[p,q]$ in $r$.
-One letter on each side then suffices.
-\end{proposition}
+Fix $A\le B$. There are two different questions. For a given input
+law, how can we tell whether the two observations retain the same
+information? If we can choose the law and the block lengths, which
+common values can we realize?
+
+\subsection{Testing a given law}
+
+To simulate a channel $N$ from $M$ is to find a stochastic matrix
+$K$ with $MK=N$. Channels that can simulate each other are
+\emph{Blackwell equivalent}. They give the same optimal risk in every
+decision problem about their input. For our application the input
+to such a decision problem will itself be an observation on the
+opposite side of the cut.
+
+\begin{lemma}\label{lem:prior}
+Let $M\le N$ be channels on a finite state space. If they give the
+same mutual information about the state at one prior of full support,
+they are Blackwell equivalent.
+\end{lemma}
 \begin{proof}
-Fix $V=A(Z)$. Replacing the left observations by $B$ cannot increase
-information with $V$ because the comparison on both sides is an
-equality. Choose a minimal subset of the left $A$ observations
-retaining the full positive information with $V$. Removing any one
-now causes a strict loss, even if the original list contained
-duplicates. Replacing it by $B$ preserves information by sandwiching
-between the original total and the all-$B$ total. Condition on the
-other observations in the subset. Each conditional comparison has
-the same weak sign, and some conditional information is positive.
-Hence a single-letter comparison is an equality at positive information.
+The difference $f(r)=I_r(X;N(X))-I_r(X;M(X))$ is nonnegative.
+It is concave by the less noisy order, since it differs from
+$H(rN)-H(rM)$ by an affine function. A zero at an interior prior
+$\pi$ forces $f$ to vanish everywhere. Indeed, $\pi$ is a mixture
+giving positive weight to any specified prior.
 
-There is thus Jensen equality for the mixture of input laws given
-the auxiliary. Two positive-weight components have different $A$
-outputs. Grouping them first forces equality at an interior point
-of their chord, hence affinity on their segment by concavity.
-Conversely, conditional on a fair bit, take the two inputs independently
-from $p$ or both independently from $q$. Given either observation
-on the opposite side, each conditional law stays on this segment.
-Affinity gives equality when changing one channel at a time.
-The two $A$ outputs are dependent, since the indicators of an event
-with different probabilities have covariance one quarter of the
-squared difference.
+We recover the distribution of the posterior, which characterizes
+equivalence \cite[Proposition~2]{Nasser}. In either channel discard
+zero columns. For a column $c$ put $w=\pi c$ and $h=c/w$. This output
+has probability $w$ and posterior entries $\pi_i h_i$. Twice
+differentiating along $\pi+tz$ for a row $z$ of sum zero shows that
+the two channels give the same rational function
+\cite[cf. Proposition~8]{MP}
+\[
+ \sum_c w\,\frac{(zh)^2}{1+tzh}.
+\]
+Choose $z$ separating the distinct $h$ from both lists, including
+the all-ones vector in the comparison. This excludes only finitely
+many proper hyperplanes in the space of such rows, since a nonzero
+difference of normalized columns cannot be constant. At the pole
+$-1/(zh)$ for $zh\ne0$, the residue is $zh$ times the total weight
+of that $h$. The remaining weight follows by subtraction. Thus the
+two weight distributions agree. Given an output, keep its $h$ and
+sample a column of the other channel with this $h$ proportionally to
+its weight. This reproduces the required law in every state.
 \end{proof}
 
-This test specifies neither the tied value nor the other coordinates.
-For rational data one can check affinity by setting $r=(1-t)p+tq$
-and $z=q-p$ in the second derivative test. On $0<t<1$ each denominator
-is positive or identically zero. Split on the supports and equate
-coefficients after clearing denominators.
+Write $Q_{CD}$ for the joint probability table of $C(Y),D(Z)$,
+with rows indexed by the left output. In particular $Q_{AB}$ and
+$Q_{BA}$ use a different observation on each side.
+
+\begin{theorem}[Local simulation]\label{thm:local}
+For a fixed input law and $A\le B$ the following are equivalent.
+\begin{enumerate}
+\item $x_A=x_B$.
+\item The following two linear systems have row stochastic solutions
+      $K$ and $L$, respectively:
+      \[
+          K^{\mathsf T}Q_{AB}=Q_{BB},\qquad Q_{BA}L=Q_{BB}.
+      \]
+\item The pairs with laws $Q_{AA}$ and $Q_{BB}$ can simulate each
+      other by processing each side separately with independent
+      randomness.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At a tie all four tables have the same mutual information by the
+order. Take $B(Z)$ as state, restricted to its support. Draw $Y$
+conditionally on the state, then observe it through $A$ or $B$.
+These channels from the state are still ordered, by tensorization
+and the common first step. Lemma~\ref{lem:prior} gives $K$ and a
+reverse simulation. Interchanging sides gives $L$ and its reverse.
+
+Why can the two separately computed maps be used together?
+As in Theorem~\ref{thm:ends}, every row annihilating $B$ annihilates
+$A$, so $A=BT$ for a real matrix $T$. Write $T_R$ for its tensor
+power on the right. Multiplication of the first system by $T_R$
+gives $K^{\mathsf T}Q_{AA}=Q_{BA}$. Hence
+$K^{\mathsf T}Q_{AA}L=Q_{BB}$. Only $K,L$ are used for simulation.
+Data processing gives $x_B\le x_A$, so the two systems imply a tie.
+At a tie the reverse maps obtained above take $Q_{BB}$ to $Q_{AA}$
+by the same multiplication argument. Finally mutual simulation
+implies equality by data processing.
+\end{proof}
+
+At a tie any measure of dependence monotone under independent local
+processing also agrees. Examples include maximal correlation and
+every $f$-divergence from the product of the marginals. The simulated
+law concerns the observed pair. For instance let $U,V$ be independent
+fair bits, $Y=(U,V,0)$ and $Z=(U,0,V)$. Let $A$ keep the first entry
+and $B$ the first two. Both fractions are $1/2$, but from $A(Y)$
+alone one cannot reproduce $B(Y)$ jointly with the raw $Z$.
+
+\subsection{Prescribing the common value}
+
+Let a fair sign $S$ select an input letter $X$ from law $p$ or $q$.
+Call the pair $p,q$ \emph{admissible} if a single stochastic matrix
+$K$ satisfies
+\[
+             pAK=pB,\qquad qAK=qB.
+\]
+Equivalently $F(r)=H(rB)-H(rA)$ is affine on $[p,q]$. Indeed affinity
+gives equal information about $S$ by Jensen equality, so
+Lemma~\ref{lem:prior} gives $K$. Conversely the simulation and the
+order give equality for every prior on $S$.
+
+\begin{theorem}[Prescribed ties]\label{thm:ties}
+Let $A\le B$. The following two tests are necessary and sufficient
+to realize $x_A=x_B=s$ for any specified $0<s<1$.
+\begin{enumerate}
+\item Some admissible pair has $pA\ne qA$.
+\item Some admissible pair has
+      $p_iq_j\ne p_jq_i$ for two letters $i,j$ that overlap at $B$.
+\end{enumerate}
+The pairs may differ. If one interior value occurs, every interior
+value occurs, with any prescribed $J>0$.
+\end{theorem}
+
+For rational tables these are feasibility tests over the reals
+with constraints of degree at most two. The first asks whether
+$A$ still carries information about the sign. The second asks
+whether $B$ has lost some of the information in $X$ about the sign.
+Indeed the posterior mean at $i$ is $(p_i-q_i)/(p_i+q_i)$ on the
+support. Loss occurs exactly when two different means can lead to
+the same $B$ output.
+
+\paragraph{Why two pairs?}
+On four letters let $B$ report $0,1,2,2$ respectively. Let $A$ keep
+$0,1$ and replace $2$ by a fresh fair bit. The first two letters
+witness the first test and the last two witness the second.
+If the symbol $2$ occurs, preserving information about the sign
+through this last randomization forces its posterior at every used
+symbol to agree with that at $2$. Thus no single pair passes both
+tests. Here one can simply concatenate a visible shared bit of
+entropy $s$ and an invisible one of entropy $1-s$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ties}]
+We first extract the two witnesses from a finite cut.
+
+\paragraph{Positive information.}
+Fix $V=A(Z)$. Choose a minimal subset of the left $A$ observations
+retaining their full positive information with $V$. Dropping a
+site now decreases information strictly. Switching it to $B$ gives
+no increase, by comparison with the all-$B$ observation on the
+whole left side. Condition on the other retained observations.
+Every conditional comparison has the same weak sign, so some
+conditional experiment gives single-letter equality at positive
+information. The input laws given the values of $V$ give Jensen
+equality for $F$. Grouping any two positive-weight components first
+forces affinity on their segment. Two have distinct $A$ laws, as
+required.
+
+\paragraph{Loss of information.}
+Suppose the second test fails. At one site we claim
+\[
+ I(V;A(X))=I(V;B(X))\quad\Longrightarrow\quad I(V;B(X))=I(V;X).
+\]
+Again any two conditional input laws given $V$ form an admissible
+pair. If $B$ lost information, two inputs sharing a possible output
+would have different posteriors of $V$. Their columns in the joint
+table of $V,X$ would have a nonzero two-row minor. Normalizing
+these rows gives the missing witness. Also $B$ has full row rank.
+Otherwise the two normalized parts of a nonzero left null vector
+give distinct laws indistinguishable at $B$ and hence at $A$,
+contradicting the implication for the sign selecting them.
+
+We show that the implication holds for words. Write $X$ now for
+a word of length $n$ and $D=B(X)$. Under equality, switching just
+site $i$ of $D$ to $A$ preserves the information by sandwiching.
+Condition on $D_{-i}$. All comparisons have the same sign, so the
+one-site implication and independent channel noise give
+$I(V;X_i\mid D)=0$ for every $i$.
+
+Separate conditional independences need not imply joint independence.
+Fix a positive-mass word $x$. On the product support of outputs $d$
+reachable from $x$, the posterior $R(d)=P(V=\cdot\mid D=d)$ equals
+\[
+          P(V=\cdot\mid X_i=x_i,D_{-i}=d_{-i})
+\]
+by the preceding independence and the channel law. Thus changing
+one output at a time leaves the posterior constant throughout this
+product. Denote its value by $R_x$. For each $v$,
+\[
+ \big[P(X=x,V=v)-P(X=x)R_x(v)\big]_x B^{\otimes n}=0.
+\]
+Indeed every $x$ contributing to column $d$ has $R_x=R(d)$, and
+zero-mass words contribute zero. Full row rank now gives
+$P(V=\cdot\mid X=x)=R_x$. Hence $I(V;D)=I(V;X)$.
+
+Apply the word implication on the left with $V=A(Z)$ and then
+$V=B(Z)$. All four observed informations agree, so both
+$I(Y;A(Z))$ and $I(Y;B(Z))$ equal the tied total. Applying it on
+the right with $V=Y$ gives $J$, contrary to $s<1$.
+
+\paragraph{Constructing ties.}
+Give each site a sign selecting its law from an admissible pair.
+The signs may have any joint law. Draw the letters independently
+given the signs. Every such construction gives equal observed
+informations, since each site's $A$ output can simulate its $B$
+output conditionally on either sign. We build two families, one
+approaching full retention and one approaching zero.
+
+\paragraph{High retention by repetition.}
+Take two fair signs $U,V$ with joint law a mixture of independent
+signs and identical signs, giving weight $t\in[0,1]$ to the latter.
+Use the first witness $n$ times on each side with the respective
+sign. Thresholding the frequency of an event distinguishing $pA$
+and $qA$ estimates the sign with error $e_n\to0$. Uniformly in $t$,
+\[
+ I(U;V)-2h_2(e_n)\le I(A(Y);A(Z))\le J\le I(U;V),
+\]
+where $h_2$ is binary entropy. For the first bound adjoin the signs
+and bound their two conditional entropies. For fixed $n$, $J$
+increases continuously and strictly from zero to a maximum tending
+to one as $n$ grows. Indeed the joint input law moves linearly away
+from its fixed product of marginals, and relative entropy is strictly
+convex along this nonconstant line.
+
+\paragraph{Low retention by parity.}
+For the second witness put $g_W=E[S\mid W(X)]$ and
+$\rho_W=E[g_W^2]$ under the fair single-site experiment, for
+$W=B,\mathbf1$. By conditional variance and the unequal posterior
+means, $0\le\rho_B<\rho_{\mathbf1}\le1$.
+On $2n$ signs split equally across the cut use density
+$1+a\prod_i S_i$ relative to independent fair signs, with
+$0\le a\le1/2$. Each side retains its product law. After observing
+through $W$, the density relative to the product of the two marginals
+is $1+u$ with
+\[
+ u=a\prod_i g_W(w_i).
+\]
+This follows by conditioning the density on the outputs under the
+independent law. Under that law $E[u]=0$ and
+$E[u^2]=a^2\rho_W^{2n}$. Since
+$u^2/3\le(1+u)\ln(1+u)-u\le u^2$ for $|u|\le1/2$ by the second
+derivative, for $a>0$ we have
+\[
+          x_A=x_B\le3(\rho_B/\rho_{\mathbf1})^{2n}.
+\]
+Again $J$ increases continuously and strictly from zero to a positive
+maximum as $a$ increases, by strict convexity.
+
+\paragraph{Hitting the target.}
+Fix $J=T>0$ and choose an integer $m>T$. Take the repetition length
+large enough that the maximum input information exceeds $T/m$ and
+$2m h_2(e_n)<(1-s)T$. Separately take the parity length large enough
+that its ratio bound is below $s$. Choose $k$ so that $k$ times its
+maximum input information exceeds $T$.
+
+For $b\in[0,1]$ concatenate independently $m$ repetition blocks each
+with input information $bT/m$ and $k$ parity blocks each with input
+information $(1-b)T/k$. The parameters vary continuously by strict
+monotonicity. Information adds, so $J=T$ throughout. The common
+observed total moves continuously from below $sT$ to above $sT$.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+For two channels, Theorems~\ref{thm:ends} and~\ref{thm:ties}
+characterize all finite profiles in $P$. Every attainable profile
+can be realized with any prescribed $J>0$.
+\end{corollary}
+\begin{proof}
+The only case left by Theorem~\ref{thm:ends} is an interior tie
+between distinct comparable classes. For the other cases, to set
+$J=T$ use $m\ge T$ independent bits per upper set $U$, each of
+entropy $Tw_U(x)/m$. The endpoint requirements persist. There are
+finitely many bits, so the uniform error in the sum can be made
+arbitrarily small even after division by $T$. The same fixed point
+argument applies.
+\end{proof}
+
+This characterization still involves $D(A,B)$ at opposite endpoints.
+We turn to its length requirement in Section~\ref{sec:finite}.
+
+\begin{corollary}\label{cor:binary-input}
+On a binary input alphabet, if $A\le B$ and $A$ is nonconstant,
+then either the channels are Blackwell equivalent or $x_A<x_B$
+at every finite cut.
+\end{corollary}
+\begin{proof}
+The two distinct rows of $A$ are linearly independent, so the
+tensor channels reflect independence and $x_A>0$. A tie would give
+the first witness in the proof of Theorem~\ref{thm:ties}. Since
+$p,q$ are then linearly independent, the two simulation equations
+give $AK=B$. The order and Lemma~\ref{lem:prior} imply equivalence.
+\end{proof}
 
 \input{finite}
 \input{rank}
@@ -471,6 +728,10 @@ Linear Algebra Appl. 313 (2000), 101--105.
 A. Makur and Y. Polyanskiy,
 \emph{Comparison of Channels: Criteria for Domination by a Symmetric Channel},
 \href{https://arxiv.org/abs/1609.06877v3}{arXiv:1609.06877v3}.
+\bibitem{Nasser}
+R. Nasser,
+\href{https://doi.org/10.3390/e20050343}{\emph{Topological Structures on DMC Spaces}},
+Entropy 20 (2018), 343.
 \bibitem{Rauh}
 J. Rauh, \href{https://doi.org/10.3390/e19110601}{\emph{Secret Sharing and Shared Information}},
 Entropy 19 (2017), 601.
