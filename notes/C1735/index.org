@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1735
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis go after C1734 priority gap
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27f4a-0bc0-7787-bdb4-569bbde7bf81
+:ADDED: [2026-12-16 Wed 07:38]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 07:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1735 — Check Homomorphism and Dimension against four-order and signed clique results
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27f4a-0bc0-7787-bdb4-569a67e1db32
+:ADDED: [2026-12-16 Wed 07:38]
+:END:
+
+Check Homomorphism and Dimension against four-order and signed clique results
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27f4a-0bc0-7787-bdb4-56990145e567
+:ADDED: [2026-12-16 Wed 07:38]
+:END:
+
+Private notes/C1735 and lifecycle. Retrieve source, verify bounds and map any overlaps or document inaccessible passages.
+
+* STARTED Check Homomorphism and Dimension against four-order and signed clique results
+:PROPERTIES:
+:ID: org:01a27f4a-0bc0-7787-bdb4-5698276cba2a
+:ADDED: [2026-12-16 Wed 07:38]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-16 Wed 07:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+
+Check the [[file:../C1734/audit.org][open comparison]] including universal dimension.
