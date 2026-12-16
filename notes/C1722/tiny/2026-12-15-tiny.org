@@ -1,0 +1,88 @@
+#+title: C1722 | Small split type primes at a prescribed raising place
+#+date: 2026-12-15
+
+* Arithmetic screen
+:PROPERTIES:
+:ID: org:01a27d3b-2a8b-76a9-9e74-ab637a26c12f
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+The least qualifying prime is 19. Take F = Q(√5,√−33),
+E given by y² = x³ − x² − 77x + 289 and M = Sym⁵ E[29](−2).
+Scan every rational prime t < 139 outside 2,3,5,11,29,61
+split completely in F and of order d > 6 modulo 29. Write g
+for arithmetic Frobenius on M and χ = (3/t) = (−11/t), the
+equality holding because (−33/t) = 1. The columns D, B, C
+are det(1−g), det(1+g), det(1−χg). The adjoint column is
+the dimension of H⁰(F_v, End(M)(1)) at any v over t.
+All residues use representatives from 0 through 28.
+
+|  t  | trace on E |  d | χ  |  D |  B |  C | adjoint | t⁶−1 |
+|-----+------------+----+----+----+----+----+---------+------|
+|  19 |         −8 | 28 | −1 | 24 | 11 | 11 |       0 |   21 |
+|  71 |        −15 | 14 | +1 |  0 | 11 |  0 |       5 |   19 |
+|  79 |         −2 | 28 | −1 | 15 |  0 |  0 |       3 |   12 |
+| 101 |         18 | 28 | −1 |  5 | 19 | 19 |       0 |    4 |
+
+At 19 the curve has 28 points. Its elliptic discriminant
+for Frobenius is 64−76 = −12, nonsquare modulo 29. For the
+two roots x,y the quotient r = x/y has norm one over the
+prime field. Its powers cannot equal t since t² ≠ 1.
+This already proves adjoint vanishing. A quadratic twist
+leaves the adjoint unchanged. Both M and its twist have
+zero invariants, hence are acyclic by self-duality into the
+cyclotomic line, local duality and Euler characteristic.
+The separate adjoint test is the unramifiedness criterion
+of [[file:../../C1704/cost.org][the cost calculation]].
+
+Neither 19 nor 101 splits completely in F(√3). These are
+conditional choices for a direct test where that additional
+splitting and the large-t spectral-square interpolation are
+dispensable. The computation does not show either simplification,
+supply the odd spectrum, produce a definite period or evaluate
+a graph.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a27d3b-2a8b-76a9-9e74-ab62c1d68b89
+:ADDED: [2026-12-15 Tue 22:02]
+:END:
+
+The native Ergodis consumer uses the prime sieve, Jacobi
+symbols, curve and trace workspace. Splitting requires the
+symbols for 5 and −33 to be positive. Every retained trace
+is independently checked by direct enumeration on the
+original cubic including infinity. For trace s, calculate
+the three pair sums on M as
+
+  s, (s³−3ts)/t, (s⁵−5ts³+5t²s)/t².
+
+Each pair has product t. Multiplying the three factors
+1+t minus the signed pair sum gives the stated determinants.
+A second calculation in the quadratic field obtained by
+adjoining √2 to the field of 29 elements uses all six roots
+z_i = x^i y^(5−i)/t². The adjoint dimension counts ordered
+pairs z_j = t z_i. For distinct elliptic roots this follows
+by diagonalization. For repeated roots the only adjoint
+eigenvalue after twisting is t ≠ 1. Independently, put
+u = s²/t−2 = r+r⁻¹. Generate r^h+r^(−h) by the recurrence
+with coefficients u,−1, starting at 2,u. For each h from
+one to five where the result equals t+t⁻¹ add 6−h, since
+exactly one orientation gives t. These counts agree.
+
+From the othello root run
+
+  bash notes/C1722/tiny/replay.sh --check
+
+The script verifies the pinned sibling revisions, checks
+SHA256SUMS, rebuilds offline and compares [[file:tiny.csv][the certificate]]
+byte for byte. Use --generate to refresh the lock, CSV and
+checksums. The verification used Rust and Cargo 1.100.0,
+cached dependencies, ~/src/ergodis at
+80d88df0acfc1c7cdf00d32c707ef18b4d72895a and ~/src/ergodis-private
+at 7bbc1b16d00bc5d9284235797adc0fbd04427041, with
+CARGO_TARGET_DIR=/tmp/persistent/tavis/c1711/obs.qW0ELs/target.
+Upstream deprecation warnings are expected. The exclusions
+trust the native sieve and symbols. There is no randomness
+or new Ergodis kernel. SHA256SUMS covers tiny.rs (3302 bytes),
+tiny.lock (17650), tiny.csv (169) and replay.sh (1285).
