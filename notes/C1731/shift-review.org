@@ -1,0 +1,132 @@
+#+title: C1731 | Astra directed referee report on the shifted edge
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-487031c53336
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+I reviewed shifted-edge.org and mixed.org at df5f6975f against the
+direct cycle and level conventions in C1722. The correction for a
+retained label occurs twice, first in the norm, then in the finite
+coordinate of the descended singleton. These contributions cancel
+after projection. Thus the double test retains its meaning when the
+two independent labels have nontrivial cross Frobenius.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486f96d6a695
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+This removes a pairwise restriction on the primes used in a finite
+test. The converse detects the existence of a negative singleton.
+An implication back to the ordinary class uses the extra finite
+negative vanishing assumption in mixed.org. No nonzero period has
+been exhibited here. This directed review assumes the geometric
+comparison in saturation.org and surface-boundary.org, the C1722
+direct inputs and the signed affine prescription.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486eeab2d8c2
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+1. In the distinguished split coordinate the negative line contributes
+   \(\bar z/z\) to the unitary determinant. With geometric reciprocity
+   this gives the inverse uniformizer on the selected factor.
+   The rank-one check in =sym5-fano-selmer=, section file
+   =06b-packets.tex= lines 242–268 and 318–438, agrees. At rank one
+   the unique connected branch is Frobenius, while pullback on a
+   point class takes the preimage under positive translation.
+   In direct-norm.org the endpoint has representative \(xh_d\),
+   giving the same inverse uniformizer per enlarged axis. Taking
+   inverse geometric Frobenius on the conjugate gives the same
+   shift by anti-invariance. No further inversion is needed for the
+   derivative, which already uses inverse translates.
+2. The shift exponent \(6-b-d+d\) is constant across each Gaussian
+   sum. The survivor of the weighted polynomial is minus the marked
+   norm translated by \(S_i^3\), as the graph has dimension three
+   and \(Q_i=1\) in the residue field. Undoing this translation
+   gives precisely the Laurent normalization used in shifted-edge.org.
+   For any integer k one has \(S_i^kD_j=D_j+kc_iN_j\). This checks
+   the derivative sign even for the negative powers.
+3. The common projector and independence hypotheses matter. The
+   mixed boundary of L has coefficient \(ab\) because the two norms
+   commute. The coboundary from \(ab\) on a pair of elements is
+   cancelled by the two crossed terms from the B lifts. The
+   remaining errors have an absolute argument and a left factor
+   killed by the projected polynomial identity. On the joint kernel
+   one recovers the ordinary connecting cocycle, so uniqueness
+   follows from absence of invariants.
+4. At the fresh prime, specialization first kills the inertia
+   difference in the open limit. Only the absolute class can then
+   be evaluated by the projected row. Specifically the error beside
+   \(D(X)E_j(X)\) contains
+   \(D(X)-D(1)+3H_i(1)\), hence the displayed factorization through
+   \((X-1)K\) by the special correspondence identity. This argument
+   needs no annihilation statement on relative lifts. The conjugate
+   finite value changes by \(-x^{-1}\) on replacing X by its inverse.
+   The fifth difference contributes \(-x^{-5}\), and \(x^{-6}\)
+   acts trivially after the difference. The inverted tame generator
+   therefore supplies the single remaining minus sign. This yields
+   the claimed change of eigensign.
+5. At w both exponents vanish on the decomposition group. Shifting
+   one log adds a norm times the other derivative, killed by (1)
+   on arithmetic classes after applying the row. Shifting both also
+   adds the double norm, killed for the same reason. This requires a
+   common origin shift across the source, as in surface-boundary.org.
+   Reciprocity against positive y adds the conjugate contributions
+   at each mark. The row \((6,4)\) kills \(2A-3B\). If the j-row
+   kills this vector, the i-term alone would contradict simultaneous
+   nonzero evaluations for a nonzero negative singleton. Otherwise
+   the normalized kernel vector \(y_j\) isolates the i-term.
+   Prescribing one nonzero prime-field coordinate of the singleton
+   and the opposite-sign class \(y_j\) yields the stated conditional
+   lower bound among eligible degree-one primes.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486d9be53ae3
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+The separation of norm, explicit descent and specialization makes
+the sign verifiable. Cross-link the initial mutually splitting version
+of the finite test to the extension so that readers know which parts
+of the argument depend on that restriction.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486c65ece34c
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+No blocking issue under the stated direct and comparison hypotheses.
+In particular, both marks must admit the fresh edge when using both
+terms of mixed.org (1). The weaker old-mark equation alone in
+C1722/direct.org would leave the second edge unjustified.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486b377344aa
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+Use distinct names for the shift exponents and edge units. In the
+mutually splitting case the former are zero and the latter are units.
+Treat rank one as a check of the canonical determinant reciprocity
+convention. A spreading argument at a single fixed torus level by
+itself would give no uniform exceptional set over varying ray levels.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d71-8983-7132-91bb-486a8ca73a12
+:ADDED: [2026-12-15 Tue 23:02]
+:END:
+
+Accept the conditional argument with minor clarifications. The
+projection removes the correction with the claimed sign, and the
+converse is correctly restricted to the appropriate detecting row.
