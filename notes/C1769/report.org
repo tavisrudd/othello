@@ -1,0 +1,377 @@
+#+title: Exact information guarantees from quantum measurements
+#+date: 2026-12-16
+
+* Scope
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393c6d34b02e
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Follow-up to [[file:../C1764/checks.org][channel-information-profiles]]. The binary input below
+labels state preparations. Once a measurement is fixed its outcome is
+a classical channel. The quantum system is fresh at each use. The
+operator proofs preceding the measurement are separate. All derivations
+are private, with no claim of priority and no change to a released paper.
+
+* Every support budget for an arbitrary even-party AME target
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393b6cd5bb0e
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Let ψ be AME(2m,q), m≥2, q≥2, meaning that every m-party reduction
+is maximally mixed. Put n=2m. Access is to at most k distinct parties
+of one copy. Arbitrary joint measurements inside a support are allowed.
+This does not bound the number of laboratory settings. For a binary
+verification test the target passes with certainty. Its gap is the
+minimum rejection probability on states orthogonal to ψ.
+
+The optimal gap is
+\[
+ \nu_k=\begin{cases}
+ 0&0\le k\le m,\\
+ k/(2m)&m<k\le 2m.
+ \end{cases}
+\]
+Above the threshold, uniform sampling of a k-set followed by projection
+onto the support of the target marginal attains it. A smaller design
+uses either of two fixed complementary halves, augmented as below.
+No stabilizer assumption is needed.
+
+** Reduction to the two stars
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393a2802e318
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Use [[file:../../papers/ame_lu/sections/03a-marginal-verification.tex][ame-lu, complementary marginal tests]] and in particular
+[[file:../../papers/ame_lu/sections/C-marginal-verification.tex][prop:universal-marginal-verification and its proof]]. That result
+treats k=m+1. Split the sites as B,C of size m. The B error basis is
+obtained by applying tensor products of an orthonormal unitary operator
+basis on B to ψ, including identity at each site. Its orthonormality
+follows by maximal mixing. Let A count the sites with nonidentity
+errors in this basis, and D the analogous count using C. On ψ⊥,
+each spectrum lies in 1 through m, and A+D≥(m+1)I. For clarity,
+the low spectral subspaces A≤j and D≤m−j are orthogonal since the
+combined errors have support at most m and trace zero. Summing the
+inequalities of their projectors for j=1,...,m−1 gives the stated bound.
+
+Take k=m+r with 1≤r≤m. With probability one half test C together
+with r uniformly chosen sites of B, and otherwise exchange B and C.
+For a choice R⊆B the support projector on C∪R, extended by identity,
+fixes all B errors that are identity on R. These constitute its range:
+both dimensions equal \(q^{2(m-r)}\) by maximal mixing of B minus R
+and Schmidt decomposition. Thus the average rejection operator is
+\[
+ H_r=\tfrac12(g_r(A)+g_r(D)),\qquad
+ g_r(j)=1-\binom{m-j}{r}/\binom mr .
+\]
+The increments \(\binom{m-j-1}{r-1}/\binom mr\) decrease weakly, with
+out-of-range binomials zero. On 1 through m the chord from r/m to 1
+therefore minorizes g_r. Apply it to each operator separately. On ψ⊥,
+\[
+ H_r\ge \frac rm I+\frac{1-r/m}{2(m-1)}(A+D-2I)
+       \ge\frac{m+r}{2m}I .
+\]
+This uses no commutation between the stars. Averaging over the split
+gives uniform sampling of all k-sets with the same guarantee.
+
+For the upper bound take a traceless unitary error at one uniformly
+random site. Every resulting state is orthogonal to ψ. When the site
+is missed the reduced state is unchanged, so rejection averages at
+most k/n. For k≤m all target marginals are full rank, forcing every
+perfectly complete test to accept everything. The next argument even
+covers arbitrary transcript measurements and nonzero false alarms.
+
+** Which errors make the optimum tight?
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-39392da46fa1
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+For 1<r<m the eigenspace of H_r at its gap is exactly the span of
+one-site traceless errors applied to ψ. Dimension \(2m(q^2-1)\).
+Indeed the chord inequality is strict at every interior integer.
+Equality forces support on the endpoint eigenspaces of both A and D.
+The A=1 subspace lies in D=m by low-space orthogonality, and conversely
+D=1 lies in A=m. These are mutually orthogonal gap eigenspaces.
+After removing them a remaining equality vector would have A=D=m,
+giving rejection one. This also proves the assertion for the uniform
+k-set average, since every split has the same equality space. The
+argument excludes r=1 and r=m. At r=m all orthogonal states minimize.
+
+* A least favorable binary experiment
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393811552133
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Fix infidelity threshold 0≤δ≤1. Input 0 prepares ψ, input 1 prepares
+an unknown but fixed density operator σ with
+\(1-\langle\psi|\sigma|\psi\rangle\ge\delta\).
+Let Z(p) always give 0 for input 0 and give 1 with probability p for
+input 1. Write ≼ for simulation by stochastic postprocessing.
+There is a test M* and a single alternative σ* such that, for every
+allowed finite-output test M and every allowed σ,
+\[
+ W(M,\sigma_*)\preceq Z(\delta\nu_k)
+ \preceq W(M_*,\sigma).
+\]
+Here W records the full classical observation, optionally including
+settings. In the middle, M* needs only its binary verdict. The
+simulation on the right can depend on σ. The test does not.
+
+For k>m take M* above and σ* the mixture of the target with weight
+1−δ and the uniform one-site error ensemble with weight δ. M* has
+no false positives and detection probability at least δν_k, so thinning
+its detections suffices. For any POVM with every outcome effect supported
+on at most k parties, let P_0,P_1 denote its distributions for this
+least favorable pair. For each outcome y, errors outside its support
+contribute the exact target probability, so
+\(P_1(y)\ge(1-\delta k/n)P_0(y)\).
+The residual mass is a nonnegative measure of total δk/n. Normalizing
+it gives the row to use after output 1 of Z, and P_0 is used after 0.
+Zero residual needs no second row constraint. The same proof works for
+a refined transcript with a different support on each leaf and then
+arbitrary classical postprocessing. For k≤m take σ* uniform on ψ⊥.
+It has the same k-site marginals as ψ by maximal mixing. Use a constant
+M*. This covers adaptive choices by classical branches when each leaf
+effect has the required support. No coherent query model assumed.
+
+** Operational consequences
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393789f15422
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+- The best worst-case detection probability at false-alarm level α is
+  \(\alpha+(1-\alpha)\delta\nu_k\), attained by sometimes declaring a
+  detection even on acceptance. At equal priors the minimax error is
+  \((1-\delta\nu_k)/2\). This is stronger than the perfect-completeness
+  statement. It uses the mixed-state alternative class.
+- For any fixed dependent pair of binary label words, apply M afresh
+  at each letter on each side. The maximum over tests of the minimum
+  over alternatives of the retained fraction is exactly the fraction
+  of Z(δν_k), by data processing. The same two strategies work for
+  all such laws, all lengths, and every performance measure increasing
+  under Blackwell order. For a shared Bernoulli(t) label the joint
+  probabilities of 11,10,01,00 are \(tp^2,tp(1-p),tp(1-p),1-2tp+tp^2\)
+  respectively, with p=δν_k. This gives the value by ordinary entropy.
+- With N copies prepared independently given one common hypothesis,
+  and k sites per copy, replace p by \(1-(1-\delta\nu_k)^N\).
+  The attaining test uses OR. For the converse, on each transcript
+  leaf all errors miss its per-copy supports with probability at least
+  \((1-\delta\nu_k)^N\) under σ* tensor power when k>m. This includes
+  joint effects on the accessible sites across copies. For k≤m use
+  the identical marginal construction. Correlated alternatives and
+  a budget only in expectation are different problems.
+- At a fixed one-site error, recording the tested support is genuinely
+  valuable for m<k<n. For the uniform test the error is invisible on
+  every omitted support and rejected certainly on every containing
+  support, by equality in the average cap. Recording the support gives
+  an erasure experiment with revelation probability k/n. Dropping it
+  gives Z(k/n). These differ for a fair label since an acceptance
+  with the support known sometimes certifies input 0. Thus the binary
+  corollary in channel-information-profiles gives strict improvement
+  on every dependent finite label cut. For the mixed least favorable
+  state the uniform support label instead carries no extra information:
+  the conditional detection probability is δk/n at each setting.
+
+* Survival controls quantum mutual information after a code test
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-3936c09c654e
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Here the two inputs may themselves be quantum, including entangled.
+For a code isometry V and physical unitary U put \(A=V^*UV\).
+Test membership in the original code, decode on success, and erase
+the entire failed output into a single orthogonal flag. This defines
+\[
+ \Phi_A(\rho)=A\rho A^*\oplus\operatorname{Tr}[(I-A^*A)\rho]\,|e\rangle\langle e|.
+\]
+Put \(a=\lambda_{\min}(A^*A)\), \(b=\lambda_{\max}(A^*A)\), and let
+\(\mathcal E_p\) be quantum erasure with *survival* probability p.
+Then in order of physical postprocessing,
+\[
+ \mathcal E_a\preceq\Phi_A\preceq\mathcal E_b.
+\]
+After survival through the rightmost channel apply the contraction
+\(A/\sqrt b\) as a successful Kraus operator, erasing failures. On
+the other side apply \(\sqrt a A^{-1}\) to successful outputs of
+\(\Phi_A\), erasing on failure again. Both maps preserve an existing
+erasure. When b=0 or a=0 the corresponding comparison is immediate.
+
+For a bipartite input ρ use independent channels with compressions A,D,
+one per subsystem. The output quantum mutual information satisfies
+\[
+ a_Aa_D I(L;R)_\rho
+ \le I(L';R')_{(\Phi_A\otimes\Phi_D)(\rho)}
+ \le b_A b_D I(L;R)_\rho .
+\]
+For two independent erasures the survival flags are independent of
+the input and each other. The direct-sum entropy formula leaves just
+the probability of both surviving times the original mutual information.
+Quantum data processing gives the bounds. Scalar multiples of unitaries
+give equality. The estimate applies also with an untouched reference
+by taking D=I. It concerns unconditional information including the flag.
+Keeping the full failed quantum output, conditioning on double success
+or allowing many redundant uses changes the question.
+
+- [[file:../../papers/transversal-survival/transversal_survival.tex][transversal-survival]], thm:distance. For stabilizer codes under the
+  bounded site size, check weight and incidence assumptions, at the
+  common time supplied by the theorem the two-sided ratio is at most
+  \(\exp(-2cd)\) for sufficiently large distance d. This holds for every
+  joint encoded input. Both sides use that same path time.
+- [[file:../../papers/limited-independence-leakage/main.tex][limited-independence-leakage]], thm:threshold. For the specified
+  k-uniform codes, k≥4, continuous product path and nonscalar relative
+  exact endpoints, the corresponding bound is strictly below
+  \(\exp(-k_e/32)\) for positive initial information,
+  \(k_e=2\lfloor k/2\rfloor\). Pure distance d≥5 allows k=d−1.
+  The distance-four construction with uniformly vanishing worst-input
+  leakage gives ratios tending uniformly to one by the lower bound.
+- For a classical readout, send right singular vectors and read left
+  singular labels on success. Label i survives with probability equal
+  to its squared singular value. This was Sol's initial observation.
+  The Kraus comparison removes any need to select an encoding basis.
+- [[file:../../papers/transversal-leakage-cost/README.md][transversal-leakage-cost]] concerns a worst-input mean. For a
+  uniform worst-input *peak* bound ℓ, the lower bound is \((1-\ell)^2\)
+  throughout. A mean on fixed inputs does not supply this pointwise
+  minimum. [[file:../../papers/local-circuit-traversal/README.md][local-circuit-traversal]] controls occupancy along a specified
+  state path. It gives no uniform upper bound b by itself. These two
+  connections are weaker.
+
+* Two finite readouts for CSS codes
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393555b7ca46
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+** The check spaces in two fractions
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-3934ae066101
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+In [[file:../../papers/css-local-equivalence/main.tex][css-local-equivalence]] take labelled prime-dimensional sites,
+X checks D and Z checks E. Use the maximally mixed code state.
+Observation A measures every site in the computational basis, giving
+a uniform affine translate of \(E^\perp\). B measures instead in
+the Fourier basis, giving a uniform affine translate of \(D^\perp\).
+Indeed the common eigenspace projector is the character-weighted
+group average of the checks. In either basis only the diagonal subgroup
+survives on the diagonal, imposing just the stated linear conditions.
+
+A channel input is a chosen Pauli displacement \((u,v)\) with X shift u
+and Z shift v, applied before measurement on a fresh copy. For a shared
+bit choosing identity or \((u,v)\), the two conditional A laws are
+identical if \(u\in E^\perp\) and disjoint otherwise. Likewise B uses
+\(v\in D^\perp\). Therefore each cut fraction is exactly zero or one.
+List one representative w_j per line in the ambient coordinate space,
+j=1 through N. On slot j use (w_j,w_j) versus identity with shared
+bit entropy \(2^{j-1}/(2^N-1)\). Concatenate independently as in
+[[file:../C1764/connections.org][the repair-prices construction]]. Two exact fractions now encode both
+orthogonal spaces by reading the zero bits of the scaled integers.
+Taking duals recovers D and E in the chosen coordinates. The normal
+form in css-local-equivalence then tests labelled LU equivalence.
+This probes the code using calibrated shifts and measurements. The
+fractions themselves need not be invariant under local basis changes.
+The compression costs N slots and precision up to N bits.
+
+** Logical axes and the conductor
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-39336471ded8
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+Use [[file:../../papers/mds_css_transversal_groups/sections/01-introduction.tex][mds-css-transversal-groups]], thm:diagonal-isodual-transversal-group,
+for a linear [2m,m,m+1] MDS code at odd prime q and m≥2. For each
+input Pauli line L prepare the eigenstate of a generator indexed by a
+shared uniform symbol. Apply a fixed exact transversal logical gate,
+then read in the eigenbasis of line M. If the logical symplectic
+action is S, this cut has fraction one for M=SL and zero otherwise.
+Indeed the gate takes the eigenbasis to that of SL up to phases and
+permutation. Distinct Pauli lines have mutually unbiased bases:
+expand the rank-one spectral projectors in powers of their generators
+and take the trace of their product. Only the identity term contributes,
+giving 1/q. For each (L,M) this is an experiment with a common alphabet
+of q eigenvalue labels.
+
+The complete table is the permutation matrix of the projective action.
+The possible tables form the split torus modulo ±I or PSL₂(q),
+respectively, hence number \((q-1)/2\) or \(q(q^2-1)/2\).
+A scalar preserving every line in dimension two and of determinant
+one is ±I. Pauli translations and this central sign are invisible.
+In particular a perfect X-to-Z transfer by some such gate occurs
+exactly in the nonzero conductor case. This repackages the logical
+group theorem and does not identify the full gate from its table.
+
+* Where the classical equality proof stops
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-39329d84ee78
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+A small counterexample separates arbitrary quantum outputs from the
+fixed measurement results. Use an alphabet with three signal symbols
+and three flag symbols. A prepares respectively the qubit rays
+\(|0\rangle,|+\rangle,|{+i}\rangle\) and three orthogonal classical
+flags in a separate summand. B prepares their matrix transposes in
+the chosen basis. For every classical auxiliary, output entropies of
+all mixtures coincide, so the two channels are ordered both ways in
+the classical-auxiliary Holevo comparison. All observed pairs for
+classical label cuts are related by global transpose and tie.
+
+Take a shared index of three distinct positive probabilities. Send
+its signal on the left and flag on the right. No independent local
+quantum channels take the resulting A pair to the B pair. Measure
+the simulated right flag. Each conditional left state must be a pure
+target ray. Every contributing input must therefore give that same
+ray. With three inputs and three different target rays this forces
+a permutation, and distinct masses force identity. A left channel
+would have to send each ray to its conjugate. In an isometric dilation
+each image factors as that pure vector times an environment vector.
+All pairwise overlaps are nonzero and their absolute values are
+preserved, forcing the environment rays to coincide. The cyclic product
+of the three inner products would then be unchanged. In fact it is
+\((1+i)/4\) and is conjugated, a contradiction. This concerns classical
+auxiliaries only and does not address comparison with quantum side
+information.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a28029-b8a3-7371-90c4-393185505511
+:ADDED: [2026-12-16 Wed 11:42]
+:END:
+
+- Why the discontinuity at half the sites? All smaller reductions are
+  maximally mixed. One additional site allows the two-star construction.
+  Sol independently checked the chord argument, canonical projector
+  identity and equality space. Terra checked the fixed-support and
+  classical adaptive converse. The leaf-effect proof gives the stated
+  extension to joint measurements with a support cap per copy.
+- Cheap design improvement. For m<k<n put t=n−k. If t divides n and
+  2t≤m, partition into n/t omitted t-sets and test their complements
+  uniformly. On ψ⊥ the acceptance spaces are pairwise orthogonal:
+  traceless errors on distinct blocks have zero inner product by maximal
+  mixing on their union. Hence rejection is at least 1−t/n. For a
+  design sampling fixed supports with perfect completeness and optimal
+  gap, each site must be omitted with probability exactly t/n by the
+  one-site argument. Equality in the average bound forces every setting
+  of positive weight to use exactly k sites. Each omits t sites and has weight at
+  most t/n. Thus this number is minimal in that regime. The general
+  minimum number of settings is not settled here.
+- The channel contraction on survival requires erasure of failures.
+  A full unitary on each side leaves mutual information unchanged.
+  The transpose example rules out an unrestricted switch to quantum
+  outputs in the classical local simulation theorem.
+- These deductions arose from the requested comparison. No incidental
+  lead to promote. No novelty verdict. The all-budget theorem and the
+  binary experiment need a focused primary literature check and fresh
+  proof review before proposing a public amendment to ame-lu.
+
+Directed final checks covered the Kraus comparison, gap equality
+space and design bound (Sol), and the joint transcript argument,
+CSS measurements and transpose counterexample (Terra). Neither was
+a cold referee report. Scope checks used the indicated theorem
+statements and local arguments, without auditing the full papers.
