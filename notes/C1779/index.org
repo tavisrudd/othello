@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1779
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis continued C1778 with cross-thread coordination and no ame_lu changes.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28064-28e8-739b-a161-ebc9d3aad9cf
+:ADDED: [2026-12-16 Wed 12:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 12:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1779 — Check correlated AME verification against adversarial sampling and review the two allocations
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28064-28e8-739b-a161-ebc88d159506
+:ADDED: [2026-12-16 Wed 12:46]
+:END:
+
+Check correlated AME verification against adversarial sampling and review the two allocations
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28064-28e8-739b-a161-ebc7d6882462
+:ADDED: [2026-12-16 Wed 12:46]
+:END:
+
+Only notes/C1779 and status tracking. No paper changes. Check the full C1778 count argument including crossover.
+
+* TODO Check correlated AME verification against adversarial sampling and review the two allocations
+:PROPERTIES:
+:ID: org:01a28064-28e7-7468-9f89-889d1ab5c766
+:ADDED: [2026-12-16 Wed 12:46]
+:END:
+
+Fresh Astra proof review, Sol on adversarial verification and Terra on
+quantum sampling. Identify close comparisons, check the model assumptions
+and record any surviving proof or attribution gaps. See [[file:../C1778/counts.org][count theorem]].
