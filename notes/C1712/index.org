@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1712
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1705 replaces the density requirement by one nonzero value. Test the identity in marks.org against actual arithmetic graph data.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27cd4-26b2-76ec-825b-dc555fa1438d
+:ADDED: [2026-12-15 Tue 20:10]
+:END:
+#+title: C1712 — Detect one projected graph by a common norm primitive at a transvection mark
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cd4-26b1-779b-8844-3f95bf7ace9d
+:ADDED: [2026-12-15 Tue 20:10]
+:END:
+
+Detect one projected graph by a common norm primitive at a transvection mark
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cd4-26b1-779b-8844-3f94da5ccb15
+:ADDED: [2026-12-15 Tue 20:10]
+:END:
+
+Private notes/C1712 only. Use [[file:../C1705/marks.org][the marked test]], [[file:../C1705/duality.org][the single-place proof]] and [[file:../C1705/model.org][the common quotient]]. No manuscript or export changes.
+
+* TODO Detect one projected graph by a common norm primitive at a transvection mark
+:PROPERTIES:
+:ID: org:01a27cd4-26b1-779b-8844-3f9393a5501b
+:ADDED: [2026-12-15 Tue 20:10]
+:END:
+
+Fix two mutually splitting transvections with invertible Fano rows.
+At one positive raising place detecting the first dual class, identify
+the weighted norm primitive of the actual graph via a common cocycle
+or a comparison of trivializations. Seek nonzero positive tame value
+or isolate the exact unavailable geometric input in a dated proof.
+A formal class allowed by duality or a separately normalized local
+coboundary does not certify graph survival.
