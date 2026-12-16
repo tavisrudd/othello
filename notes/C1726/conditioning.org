@@ -256,3 +256,21 @@ perturbations is zero by symmetry. Thus uniformly
 Taking the design offsets (1−ε²)d_*+ε²e instead gives pair
 splitting of order ε³ in the weights and retains a fraction
 1−O(ε²) of the true maximum determinant as ε decreases to zero.
+
+* Unknown symmetric nuisance parameters
+:PROPERTIES:
+:ID: org:01a27d41-219b-71ba-85a0-033d542fa6ee
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+When reporting bias is fixed, covariance, weight and reporting
+variance nuisance scores are even in the bias-centered report
+at zero contrast mean. The mean scores are odd. Indeed reversing
+the Gaussian vector negates T and reverses its mean while leaving
+the other parameters unchanged, and the reporting noise is
+symmetric. Differentiation gives the asserted parity. Thus the
+mean scores are orthogonal to those nuisance scores in the
+Fisher inner product. The same mean block is efficient against
+these regular nuisance directions, in fixed mean coordinates
+and a fixed scale convention. This argument does not apply to
+unknown reporting bias, whose score is also odd.

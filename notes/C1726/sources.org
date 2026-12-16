@@ -162,3 +162,38 @@ smoothing. The original generic scalar identification, its noisy
 extension and the near-symmetric Fisher spectrum require separate
 priority checks before a paper claim. No previously published
 claim is changed.
+
+* Follow-up comparison prompted by the conditioning proof
+:PROPERTIES:
+:ID: org:01a27d41-21b4-75a2-9602-e26cc2f6799a
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+[[https://arxiv.org/abs/2004.00041v4][Fan, Sun, Wang and Wu]]. Partial, preprint arXiv:2004.00041v4,
+abstract opening, introduction (1.8) and symmetric-group example,
+Theorem 4.23 statement. Cache SHA-256
+9b1f3b4674bd64cd19365fdff6fc64a544ed02bf061d6cc6cebd7bdcab10cf10.
+For a randomly permuted vector signal with high isotropic Gaussian
+noise they give successive Fisher eigenvalue orders σ^{−2l},
+l=1,…,n, for the permutation group at a generic signal. This
+is close enough that a staircase of exponents alone should
+not be presented as the contribution. In unit-noise coordinates
+with true signal εd, ε=1/σ, information for the rescaled signal
+gains σ² by the chain rule. Discard the common-location direction
+and the orders match ours. This rescaling is our comparison.
+
+Their input parameter is the permuted signal. Here a fixed
+design approaches symmetry, the Gaussian mean is the inferred
+parameter at zero, and a single noisy cubic is observed. The
+lower bound must show that this scalar transmits every order.
+The localized singleton peak and the determinant coefficients
+are the points to test in a fuller comparison.
+
+Additional heading screens (first three headings of each long web
+response inspected, numeral gives total returned heading lines).
+The last query selected the discrete permutation source by title.
+
+: [20] "Fisher information" "eigenvalues" orbit recovery high noise permutation group Gaussian mixtures invariant polynomials scaling
+: [17] "Fisher information" "Vandermonde" nearly coincident mixture weights Fisher spectra Gaussian symmetry eigenvalue
+: [27] "Fisher information" eigenvalues near permutation symmetry singular parametric models skewness weights statistic Gaussian scaling group orbit
+: [8] site:arxiv.org "Fisher information" discrete orbit recovery high noise Fan eigenvalues symmetric group invariant polynomials
