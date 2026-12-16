@@ -1,0 +1,124 @@
+#+title: C1705 | The seven companion characters of 176c2
+#+date: 2026-12-15
+
+* Two missing factors
+:PROPERTIES:
+:ID: org:01a27cc4-fefb-76cb-b944-963b99829e18
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+In the arithmetic normalization of =sym5-fano-selmer=, for E = 176c2,
+\(L_d(s)=L(\mathrm{Sym}^5 E\otimes\chi_d,s)\), the new bounds are
+\[
+       8.54954<L_5(3)<8.54957,\qquad
+       0.09855<L_{-165}(3)<0.09857 .
+\]
+The bounds contain both smoothing enclosures separately. With
+=sections/06-analytic-order.tex:349–366= for 3, −11, −33 and
+[[file:../C1690/quadratic-base.org][the two earlier checks]] for 15, −55, this gives nonvanishing
+on the entire complement of the identity in the character group of
+\[
+    B=\mathbf Q(\sqrt3,\sqrt5,\sqrt{-11}) .
+\]
+The absolute central order over B is consequently two by the
+rational theorem. No numerical test of a small positive central
+value was used to infer a zero.
+
+* Exact replay
+:PROPERTIES:
+:ID: org:01a27cc4-fefb-76cb-b944-963ab5b2e211
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+From the othello root run
+
+#+begin_src sh
+bash notes/C1705/companion/verify.sh
+#+end_src
+
+The [[file:companion/SHA256SUMS][manifest]] covers the scripts, input files and compact evidence.
+It pins the evaluator through =compute.sh= at ergodis-private
+4bcf861ebed2f772cd3d71dac10997b20f417271 and its sibling ergodis
+e1d218352eefe190d701155501e55fa79b0f7b60. Use those checkouts
+in ~/src, cached dependencies, Rust 1.100.0, the FLINT-enabled
+build and Nix PARI 2.17.3. The raw sweep is regenerated in a
+temporary directory. Only timings are removed from replay files.
+
+The [[file:companion/local.gp][PARI script]] supplies the minimal models and the arithmetic
+inputs absent from the evaluator. The gamma shifts are
+\((-2,-1,-1,0,0,1)\), both signs +1, the conductors
+10307264000000 and 322866992250000 respectively. They agree
+with multiplication of the untwisted and −33 conductors by
+\(5^6\) at a new good prime. The twist is unramified quadratic
+at 2 and trivial at 11. Its sign correction for coprime quadratic
+twisting is trivial since the 2 and 3 exponents are even and
+\((5/11)=1\). At 5 the ramified scalar kills inertia invariants.
+See [[file:companion/local.out][the full local polynomials]].
+
+The computations are fixed sums in Ergodis. No Evolve rule is
+needed. At 5 the native value command used 60 million terms.
+The checker reproduced the 640-byte certificate and checked
+64 mesh samples and the prime traces. At −165 the cutoff was
+330 million. The native bad-root check accepts only constant
+and linear bad factors. [[file:companion/m165.rs][The consumer]] checks the exact one extra
+case \(1+32X^2\) at 2 as in C1690. Its two reciprocal roots
+have modulus \(2^{5/2}\), degree two is at most six, and the
+unchanged polynomial enters every inverse series and the native
+evaluator. The independent point-order verification covered the
+full prime interval through the cutoff. Both native smoothings
+1 and 9/8 agree within their bounds for [[file:companion/5.value][5]] and [[file:companion/m165.value][−165]].
+A fresh locked build of the consumer and replay of both runs
+reproduced the retained files byte for byte, including the
+[[file:companion/5.replay][first check]] and [[file:companion/m165.replay][second trace test]]. The kernel, local data
+and analytic inputs are trusted. Both smoothings use the same
+implementation and no independent full Mellin evaluation was run.
+
+* A common tail and restriction
+:PROPERTIES:
+:ID: org:01a27cc4-fefb-76cb-b944-96390f78aa89
+:ADDED: [2026-12-15 Tue 19:53]
+:END:
+
+Under the comparison and imported inputs of =sym5-fano-selmer=,
+=sections/06e-companions.tex=, one may replace its biquadratic
+field by B, with all seven nonidentity characters in its corollary.
+In particular for every finite k in a suitable totally real tail
+containing independent cyclic fields of every 29-power degree,
+\[
+ H^1_f(k,T_{29})\ \xrightarrow{\sim}\ H^1_f(kB,T_{29}),
+ \qquad
+ \operatorname{ord}_3 L(\mathrm{Sym}^5 E/k)
+   =\operatorname{ord}_3 L(\mathrm{Sym}^5 E/kB).
+\]
+
+Indeed take a common tail in =odd-symmetric-nonvanishing=
+for the seven seeds, splitting 2,3,5,11,29. For nontrivial k
+apply the arbitrary-class test of =06e-companions.tex= to the
+following four choices of twist e and imaginary square class D:
+\[
+ (3,-11),\quad (5,-11),\quad (15,-11),\quad (3,-33).
+\]
+The two rational characters at each step have indices e and eD.
+Together they cover all seven. For each pair use the curve
+\(E^{(e)}\) over \(k(\sqrt D)\). Quadratic twisting preserves
+the residual special linear image by perfectness and preserves
+the determinant. The extra ramification at 5 goes into the fixed
+support. The fields are unramified at 29. Thus precisely the
+same primitive-class argument kills both rational Selmer
+summands over k. For the rational base descend from a nontrivial
+layer. The seven extra Artin factors are all nonzero by the
+common tail, including every finite-order character twist from k.
+The eight idempotents over k are integral since the degrees of
+the real layers are odd and 8 is a unit at 29. The full residual
+image over kB excludes integral torsion, so rational vanishing
+of the seven summands suffices for integral restriction as in
+the cited proof.
+
+The same argument applies separately at each prime satisfying
+[[file:vary-prime.org][the variable-prime tests]] for E outside 2,3,5,11, after
+choosing a sufficiently late tail for that prime. In particular
+the layers need not be uniform in the coefficient prime.
+Restriction here concerns lattice coefficients. It does not
+kill a finite Selmer group with divisible coefficients, prove
+residual vanishing for the minus twists, or establish a rank
+upper bound for the identity character.
