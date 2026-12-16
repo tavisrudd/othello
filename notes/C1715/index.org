@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1715
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested nontrivial cross-paper and external theory audit after C1710.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 20:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 20:47]
+  Note: Cross-paper reductions and parity law recorded. Check finite optimization, five-order bound and prior work before publication.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,19 @@ Audit structural connections of skyline and Pareto results to our papers and oth
 
 Private notes/C1715 and lifecycle paths. Test concrete implications from C1708 and C1710, distinguishing transfers from analogies. No manuscript edits.
 
-* TODO Audit structural connections of skyline and Pareto results to our papers and other theory
+* DONE Audit structural connections of skyline and Pareto results to our papers and other theory
 :PROPERTIES:
 :ID: org:01a27ce7-0355-7602-bc1a-40563cc8fc35
 :ADDED: [2026-12-15 Tue 20:30]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 20:47] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Check own papers and external theory for reductions, useful separations and new consequences of [[file:../C1710/audit.org][the skyline and Pareto results]].
+
+[[file:audit.org][Decision, ledger and evidence]] · [[file:parity.org][Parity law]] · [[file:constant.org][Finite optimization]]
+· [[file:algebra.org][Algebra]] · [[file:transfer.org][Pair traces]] · [[file:bands.org][Ranked pages]]
+· [[file:allocation.org][Priority menus]] · [[file:ports.org][Repair ports]].

@@ -1,0 +1,202 @@
+#+title: C1715 • Cross-paper audit and decision • 2026-12-15 • private
+
+Zero external papers read end to end. Five partial external primary
+texts across this record and [[file:algebra.org][the algebra source ledger]], plus
+one secondary-only attribution there. This is a structural audit.
+Priority for the new implications and bounds remains open. All
+claims below about transfers are deductions, not source attributions.
+
+* Decision and claim ledger
+:PROPERTIES:
+:ID: org:01a27cf6-93f7-74e5-97db-d9eae5ac0a46
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+1. [[file:parity.org][Parity law]] and [[file:constant.org][finite optimization]]. Highest value.
+   For d≥4, h=floor(d/2), the leading worst costs for d-objective
+   hidden Pareto search, (d−1)-resource witnesses and h temporary
+   deletions reduce to a single extremal problem. The first two
+   have the same coefficient. They exceed the third by a factor
+   of two in odd dimensions and agree in even dimensions. The
+   optimization and its power-saving error make sense independently
+   for extremal face counts. In dimension five the signed comparison
+   yields 25≤r≤36, hence ≤35/72 for graph edges over v², below
+   40/81 in the 1999 source. Prioritize a fresh adversarial check
+   against later order-dimension results before any public claim.
+2. [[file:transfer.org][Four axes]]. Known order dimension and monomial results give
+   3/8 directly. The signed proof also recovers it independently.
+   The contribution to test is the general reduction, rather than
+   the number in isolation. The earlier two-pair construction
+   stopped at 1/4. The paired-orders calculation below explains why.
+3. [[file:bands.org][Ranked pages]]. For fixed ranking and anchored boxes, q rows
+   encode exactly the binary (q−1)-edit state. Overflow adds a
+   level until saturation. The count and bit constant are inherited
+   from =edit-robust-summaries=. The depth-uniform query cost and
+   one-versus-two-query endpoint are independent checks on the model.
+4. [[file:allocation.org][Menu reading]]. The new cost counts appends. It does not settle
+   the number of lists in =ordered-allocation-tests=. Temporary
+   edits with reset are extra access. The distinction is necessary
+   for the parity theorem. Ordinary lists alone cannot elicit the
+   full edit state.
+5. [[file:ports.org][Ports]]. The separating functional in =compositional-recovery=
+   describes exactly the maximal failures in the single-block
+   spanning problem of =repair-prices=. A price experiment with
+   unrestricted positive weights can force one call per basis even
+   over a common large field. A general lower bound by port size
+   fails under a linear promise. Treat this as a model comparison.
+   The path construction and uniform-minus-one-basis adversary are
+   standard mechanisms, with no priority claim here.
+
+The private argument order is bands and allocation for interfaces,
+algebra, transfer, parity and constant for geometry, ports separately.
+No paper source, mirror, disclosure or release changed.
+
+* An exact control case from empty rectangles
+:PROPERTIES:
+:ID: org:01a27cf6-93f7-74e5-97db-d9e92158e3ca
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+Felsner's paired coordinate embedding sends a generic planar set X
+of v≥2 points to (x,y,M−x,M−y) in a positive box. The pair graph
+is exactly the graph of empty rectangles, since a third point lies
+below the join just when it lies in the rectangle. Theorem 1 gives
+maximum edge count floor(v²/4)+v−2. Proposition 7 counts another
+4v+6 edges involving the suspension vertices. Hence the maximal
+empty box count for that front is span2(X)+3v+1 by the tetrahedral
+identity. The exact maximum of the C1708 (L) count on these inputs
+is floor(v²/4)+5v−1. Two-deletion experiments on these inputs
+cost v²/4+O(v) in the worst case, by the pair proof. These are
+costs on this subfamily among algorithms valid for all inputs.
+Promising the paired structure to the algorithm would invalidate
+the join-insertion lower bound. Both results use generic planar
+coordinates. Giving up the reversal pairing is consequential.
+
+* Source and coverage record
+:PROPERTIES:
+:ID: org:01a27cf6-93f7-74e5-97db-d9e89624b63c
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+Own work, partial. Checked the abstracts and catalogue in
+papers/summary/ABSTRACTS.md and the mechanisms in THREADS.md.
+The grid and menu statements are pinned in allocation.org to
+=edit-robust-summaries= main.tex at d7115901b and
+=ordered-allocation-tests= main.tex at 5adc287ac. Checked README
+definitions and scope of =repair-prices= and =compositional-recovery=
+and the summary abstracts. The price experiment is defined afresh
+and does not rely on a particular internal table of either paper.
+Targeted searches of the snapshot and recent-advances index
+did not replace direct source checks. No exhaustive corpus claim.
+
+External partial reads supplementing algebra.org, which supplies
+the three algebra papers' exact versions, sections and hashes.
+For AFT also checked Theorem 1.3, Theorem 4.1 lead-in, Problem 5.3,
+equations (7)–(8), Corollary 5.5 and ensuing remark. For BPS also
+checked Definition 1.3 and Corollaries 3.3 and 4.5 directly. The
+Dehn–Sommerville identities and generic ideal correspondence are
+imported. We supplied the leading-order comparison and obstruction
+argument. No upper bound for arbitrary abstract triangulations
+is being transferred to realizable faces in reverse.
+
+- Partial. Asudeh et al., Discovering the Skyline of Web Databases,
+  technical report arXiv:1512.02138v3, cache and SHA-256 as in
+  [[file:../C1710/audit.org][C1710]]. Cached PDF text §2 skyband definition, §7 SQ top-one
+  obstruction and discussion of pruning with more results. The
+  discussion concerns whether a dominated tuple can be returned.
+  We consider the additional inference possible from a flag.
+- Partial. Stefan Felsner, [[https://arxiv.org/abs/math/0601767v1][Empty Rectangles and Graph Dimension]],
+  preprint arXiv:math/0601767v1. Cache arXiv:math/0601767,
+  SHA-256 f012fc02092e85f4e65622963cf1d686ef9661039ae5857805b3d3be3f606f48.
+  PDF text title, abstract, rectangle definition and Theorem 1,
+  Proposition 2 with proof, Theorem 5 and ensuing Scarf discussion,
+  coordinate embedding and Proposition 7. Only this version assessed.
+
+** Forward checks
+:PROPERTIES:
+:ID: org:01a27cf6-93f7-74e5-97db-d9e7e352e70a
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+Services queried by the following literal templates with the table
+entries substituted. Counts are Crossref is-referenced-by-count,
+OpenAlex cited_by_count / meta.count / returned and Semantic Scholar
+citationCount / returned. All parsed from HTTP 200 with expected
+fields. No failed query counted as empty. Counts differ.
+: https://api.crossref.org/works/{DOI}
+: https://api.openalex.org/works/https://doi.org/{DOI}
+: https://api.openalex.org/works?filter=cites:{W}&per_page=200&select=id,doi,title
+: https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount,citations.title
+
+| DOI | W | CR | OA | S2 |
+| 10.1016/S0012-365X(98)00309-4 | W2102173122 | 9 | 17/17/17 | 24/24 |
+| 10.7146/math.scand.a-14358 | W85644933 | 3 | 5/5/5 | 5/5 |
+
+Screened all OA and S2 titles separately by Python re.search with
+re.I. Hits 10 and 10 for AFT, 4 and 3 for A02. Inspect matches
+for transfer of the order extremum, dimension five or Scarf counts.
+: dimension|scarf|betti|monomial|edges|face number|realizer|suitable|extremal
+
+** Additional web screen
+:PROPERTIES:
+:ID: org:01a27cf6-93f6-756c-aa21-66b4c5b7ec9e
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+Web search, long responses, initial title/URL prefixes and selected
+snippets. Screened/returned blocks, duplicates retained. Looked for
+direct finite-grid identification, representability barriers and
+extremal face counts. Only promoted sources above carry weight.
+: 3/3 "skyband" "hidden databases" top-k web discovery queries k-skyband single ended
+: 4/12 "skyband" "top-k" query answers all monotone functions skyband exact set recovery
+: 4/28 "matroid" learning bases queries independence sparse paving matroids lower bound representable uniform matroid oracle
+: 4/18 "arbitrary" access structures secret sharing Benaloh Leichter monotone formula linear secret sharing construction
+: 4/18 extremal graphs of order dimension four Agnarsson Felsner Trotter 3/8 conjecture improved proof maximum edges linear term
+: 4/14 "order dimension" "3/8" graph four exact maximum edges 2024 monomial ideals incidence posets
+: 4/17 k shallow point dominance sets orthant ranges union complexity counting Clarkson Shor Delaunay pairs incidence dimension 4
+: 4/24 "uniform matroid" "independence oracle" except one basis query complexity lower bound recognize uniform represented field
+: 4/10 "skyband" "overflow" top k ranked queries dominance oracle exact recovery hidden skyline database skyband computation
+: 4/16 "dominance" "skyband" top k orthogonal range counting skyline reporting threshold efficient optimal
+: 4/13 "maximum number of edges" "dimension 5" Agnarsson Felsner Trotter 5 orders extremal graphs 24/50 density
+: 1/1 "incidence poset" "40/81" graphs dimension five maximum number edges extremal 5 suitable permutations
+: 4/14 "dimension" graphs bounded dimension Agnarsson "5" 5-dimensional monomial ideals maximal Betti number Trotter Morić
+: 4/15 "Scarf" "extremal" "Betti numbers" asymptotic polynomial Lagrangian monomial ideals maximum fixed variables upper bound problem
+: 4/20 "incidence poset" simplicial complexes maximum number of faces order dimension Scarf upper bound asymptotic Betti number
+: 4/15 "maximum number of edges" "bounded dimension" Trotter dimension poset graphs Turan limit clique graph product 5 orders asymptotic
+: 4/6 "24/50" "40/81" Felsner "dimension" extremal edges 5 Trotter graphs ring theory posets
+: 4/5 "incidence" "dimension 5" "Agnarsson" complete multipartite maximum edges poset 25 graph density
+: 4/14 "maximum number of edges in a graph of bounded dimension" "5" Felsner extremal Betti dimension five citing improved upper bound
+
+MathSciNet NOT COVERED (institutional), Scholar NOT COVERED
+(automated access), zbMATH Open outside this comparison. The
+secondary source and version gaps in algebra.org remain. No
+negative or exhaustion claim for later work. In particular search
+the extremal problem in the languages of permutation families,
+uniform hypergraphs, Betti tables and realizers before publication.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a27cf6-93f6-756c-aa21-66b3b84fa59b
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+- Settled. A redundant member of a trace is possible even on an
+  antichain. Both readers caught this. Reconstructing from the other
+  members bounds the loss by binom(v,k−1). Sol supplied the sampling
+  and signed optimization reductions, Terra independently checked
+  them, supplied the algebra comparison and sharpened the five-axis
+  code. Sol checked the 36 bound independently. Terra checked the
+  overflow transfer and exact endpoint.
+- Settled. The parity factor is the multiplicity of the central
+  coefficient of a symmetric face polynomial. Almost every leading
+  configuration assigns two private axes per vertex, with one extra
+  in odd dimension. No inference about a common global partition.
+- Open. Determine the largest five-order signed clique and test
+  the finite reduction against later work. The program proves
+  algebraicity, not a tractable optimizer. For k>floor(d/2)
+  the lower-order errors no longer identify the leading constant.
+  The price theorem uses a sufficiently large common field. A
+  bounded-field analogue needs its own lower construction.
+- Recommendation. Challenge constant.org first. The cross-paper
+  applications can stand even if the extremal theorem has a direct
+  precedent. No incidental finding outside the requested audit.

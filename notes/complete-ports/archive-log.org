@@ -24,6 +24,7 @@
 - [2026-12-15 Tue 19:32] [[file:../C1707/index.org][C1707]] — Two prior algorithms recover the wide-grid upper bounds. Finite-box proof and priority gaps recorded privately.
 - [2026-12-15 Tue 19:47] [[file:../C1708/index.org][C1708]] — Exact criterion for when every Pareto search pays the classical zone count. Finite-length comparison proved. Priority open.
 - [2026-12-15 Tue 20:02] [[file:../C1710/index.org][C1710]] — Private oracle extension, skyline bounds and literature challenge. Check the prior counting step independently before public discussion.
+- [2026-12-15 Tue 20:47] [[file:../C1715/index.org][C1715]] — Cross-paper reductions and parity law recorded. Check finite optimization, five-order bound and prior work before publication.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports
