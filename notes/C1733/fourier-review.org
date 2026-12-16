@@ -1,0 +1,103 @@
+#+title: C1733 | Astra referee report on the two split-place Fourier tests
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d025aa00b1af
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+I read split.org and dyadic.org at d453c4288, taking C1731 as
+given. The notes construct Schwartz extensions of the weighted
+Gram-one orbits and compute their partial transforms. At 349 a
+determinant character survives on the full compact. At 2 the
+surviving vector is a translate of a finite sum of surface
+translates of the original vector.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d024a3388f56
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+The first result removes a potential character-projector denominator
+at precisely the prime where compact volumes cost powers of 29.
+The second supplies an integral local primitivity check despite
+the flag dependence. Neither calculation controls the global
+functional or licenses division of a global congruence by a
+nonunit volume. I assess these as local lemmas only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d023dbe109a6
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+At 349 the choice of right inverse contributes the inverse
+determinant of C. Replacing C by CB therefore supplies the
+positive character on B, consistent with the inverse character
+on the original inverse orbit representative. Each residue of
+Z indexes a whole integral Y coset. This gives the three free
+upper entries and three ordinary Gauss sums with no further
+measure factor. The squared absolute scalar is q^9. With additive
+matrix measure the remaining compact contributes ν₆. The
+surface depth-one group has additive volume q^(-9) and unit
+determinant norm, hence normalized volume q^(-9)/ν₃. The two
+surface factors in the example cancel all six powers of 29.
+The reduction via the cyclotomic quotient correctly avoids
+cancelling a zero divisor.
+
+At 2 a residue of Z modulo four indexes a coset of twice the
+integral Y lattice. Its mass q^(-18) times q^9 surviving lifts
+gives q^(-9). The trace pairing forces the identity on the
+quotient, and evaluating at the canonical lift gives the phase
+ψ(3/4). Since det A has valuation three, the weight cancels this
+mass exactly. Right invariance of multiplicative Haar introduces
+no Jacobian for A. On each Jh the action of j inverse cancels the
+test character. The left cosets of the intersection inside the
+shear group count q^8, a unit. Passing to surface coinvariants
+before applying A is essential and is done in the correct order.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d0222ffbd8de
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+The separation of vector integrals from matrix coefficients is
+especially helpful. The explicit residue calculations make both
+the sign and the different lattice masses recoverable without
+an implicit self-duality convention.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d0214c8ebcdf
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+None within the local scope. Any use of the quadratic coefficient
+still requires integral evaluation as stipulated at the end of
+split.org.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d0208bddc271
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+1. In dyadic.org after (1), qualify the determinant valuation by
+   saying that the transform is nonzero at the argument. Nonzero
+   matrices outside the support need not have that valuation.
+2. In split.org make the specialization from general spherical
+   input to the C1731 elliptic parameters explicit before the
+   unit assertion at s = 3. The formal product has wider validity.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f3f-5189-714b-b61c-d01f61d05898
+:ADDED: [2026-12-16 Wed 07:26]
+:END:
+
+Accept the local calculations with minor clarifications. The two
+wording points leave the constants and arithmetic conclusions
+unchanged. Global nonvanishing remains outside this recommendation.
