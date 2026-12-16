@@ -71,7 +71,7 @@ The companion makes no assertion about the analytic order.
 
 ## Verification
 
-Of 57 claims, 46 are absent, 10 are fragments, 0 are conditional deductions
+Of 60 claims, 49 are absent, 10 are fragments, 0 are conditional deductions
 and 1 is complete. Of 83 reviewer terminals, 7 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.

@@ -124,22 +124,18 @@ invariant coset has a representative \(v\in V^{I}\), and the cocycle
 \begin{proof}
 By Proposition~\ref{prop:local-conditions}(1) the conditions at
 \(p\ne7\) are empty, and \(H^1(\mathbf R,V)=0\).  At \(7\) we use
-\cite[Theorem~3.2]{Niziol}, whose hypotheses are: \(\mathcal X\) is a
-smooth projective scheme over a complete discrete valuation ring \(\mathcal
-V\) whose fraction field \(L\) has characteristic zero and whose residue
-field is perfect of characteristic \(p\).  Its conclusion is that the
-cycle class map on cycles of codimension \(i\) on \(\mathcal X_L\) that
-are homologically trivial, with rational coefficients, takes values in
-\(H^1_f(G_L,H^{2i-1}(\mathcal X_{\overline L},\Q_p(i)))\).  We apply it
-with \(\mathcal V=\Z_7\), \(\mathcal X\) the fifth power of the abelian
-scheme over \(\Z_7\) with generic fibre \(E\), which exists because
-\(E\) has good reduction at \(7\), and \(i=3\).  The restriction of
-\(\cl(A)\) to \(G_{\Q_7}\) is the class of \(A\) over \(\Q_7\), and
-\(A\) is homologically trivial, so this restriction lies in \(H^1_f\)
-of \(H^5(\overline{E}{}^5,\Q_7(3))\).  The correspondence \(\Pi\) is
-defined over \(\Z_7\) and \(\Pi A=A\); since \(H^1_f\) is functorial for
-maps of crystalline representations, the class lies in
-\(H^1_f(\Q_7,\Pi H^5)=H^1_f(\Q_7,V)\).  The same holds for \(B\).
+\cite[Theorem~3.2]{Niziol} on the fifth power of the abelian
+scheme over \(\Z_7\) with generic fibre \(E\), which exists by
+good reduction. This model is smooth and projective over a
+complete discrete valuation ring of mixed characteristic
+with perfect residue field. Take the closure of a representative
+of \(A\) and apply the relative projector \(\Pi\) with rational
+coefficients. It kills geometric degree six and preserves \(A\)
+on the generic fibre. Thus the theorem for codimension three
+puts the restriction of \(\cl(A)\) in the finite part of
+\(H^1(\Q_7,H^5(\overline{E}{}^5,\Q_7(3)))\). By functoriality
+for the crystalline summand cut out by \(\Pi\), it lies in
+\(H^1_f(\Q_7,V)\). The same holds for \(B\).
 \uses{prop:local-conditions,prop:reciprocal-pair,prop:sym5-projector}\end{proof}
 
 \begin{lemma}[Freeness and reduction]\label{lem:torsion-free}\coverage{absent}\uses{prop:image}

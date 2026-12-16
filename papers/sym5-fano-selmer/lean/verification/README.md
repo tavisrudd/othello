@@ -1,6 +1,6 @@
 # Claim audit
 
-Of 57 claims, 46 are absent, 10 are fragments, 0 are conditional deductions
+Of 60 claims, 49 are absent, 10 are fragments, 0 are conditional deductions
 and 1 is complete. Of 83 reviewer terminals, 7 are auxiliary results.
 
 The labels in `claims.json` cover the numbered definitions, lemmas,
@@ -17,9 +17,9 @@ of the stated result.
 The macros in `formal-annotations.tex` produce no printed text. Each
 label records its coverage and the Lean declarations assigned to it,
 its internal prerequisites, external inputs and computational evidence.
-The proof markers include the two deferred arguments. Five definitions
+The proof markers include the three deferred arguments. Five definitions
 have no proof. The arguments for `thm:graph-functional`, `lem:smoothness`,
-`lem:detector` and `prop:integral-reciprocity` use running text.
+and `lem:detector` use running text.
 The convention for ψ lies outside this inventory.
 
 The edges in `dependency-graph.dot` record mathematical dependencies

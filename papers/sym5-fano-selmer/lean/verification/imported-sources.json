@@ -180,7 +180,7 @@
         {
           "aspect": "coefficients and projection",
           "requirement": "A homologically trivial codimension-i cycle with rational coefficients gives a finite class in H¹ of H^{2i−1}(i).",
-          "matched": "Apply to A and B with i = 3 after rationalization, then project H⁵(3) to V by Π and use the inverse-image definition for integral Selmer membership."
+          "matched": "Take closures of A and B and use the relative projector in codimension three with rational coefficients, then project H⁵(3) to V by Π and use the inverse-image definition for integral Selmer membership."
         }
       ]
     },
@@ -365,125 +365,6 @@
         }
       ]
     },
-    "analytic-rigidity": {
-      "citation": "Peng",
-      "pinpoint": "(3.1), Definition 3.6.1",
-      "used": "The rigid polarized residual system for the even rank.",
-      "conventions": [
-        {
-          "aspect": "domain",
-          "requirement": "Use the specified omitted places and minimal local conditions.",
-          "matched": "The bad set lies over 2,3,11, the auxiliary set is empty and the coefficient place is 29."
-        },
-        {
-          "aspect": "normalization",
-          "requirement": "Check regular Fontaine–Laffaille at the coefficient place.",
-          "matched": "The untwisted crystalline weights span five over unramified quadratic completions."
-        }
-      ]
-    },
-    "analytic-minimal": {
-      "citation": "LTXZZDeformation",
-      "pinpoint": "Proof of Proposition 4.1.1",
-      "used": "Inequalities for minimal ramification of the rank-six residual representation.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Control auxiliary extension degrees, residue orders and possible eigenvalue ratios.",
-          "matched": "The auxiliary degrees are below 29, the residue orders 14,28,28 exceed six and the local tests use supersingular, good and split multiplicative reduction respectively."
-        }
-      ]
-    },
-    "analytic-peng": {
-      "citation": "Peng",
-      "pinpoint": "(3.1), Definitions 3.2.5 and 5.1.6, Lemma 2.3.4, Theorem B, Theorem 5.1.8 and proof of Corollary 5.1.9",
-      "used": "Symmetric-fifth base change and, on route (P), the assumed fixed-prime implication used contrapositively to give a central zero over F.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Identify the even realization and its central point.",
-          "matched": "The twist is r=3, so the restricted twisted fifth power corresponds to ρ_{Π₀,29}(3) and the automorphic centre 1/2 to motivic 3."
-        },
-        {
-          "aspect": "hypothesis",
-          "requirement": "Admissibility must hold at the actual coefficient prime.",
-          "matched": "The table checks Λ1–Λ6 at 29 using the inert class of 13, rigidity and the split class of 23."
-        },
-        {
-          "aspect": "scope",
-          "requirement": "Include classification, Hypothesis 3.2.3 and the terminal comparison required by the implication.",
-          "matched": "Route (P) explicitly assumes these in ranks six and seven including the almost cuspidal odd transfer. Route (D) supplies a separate argument."
-        }
-      ]
-    },
-    "analytic-inert": {
-      "citation": "LTXZZ",
-      "pinpoint": "Notation 2.6.2",
-      "used": "The squared operator for the inert-element condition.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Take the square of the inert Frobenius in the polarized system.",
-          "matched": "At 13 its six residues include a simple 1 and omit −13 modulo 29, with 13² ≠ 1."
-        }
-      ]
-    },
-    "analytic-period-peng": {
-      "citation": "Peng",
-      "pinpoint": "§5.1, p. 36, Theorem 4.2.1(1), Propositions 4.3.1(3), 4.4.1 and 5.1.5(c), Lemma 5.1.4, pp. 42–43",
-      "used": "Bessel members, real types, reversal of theta lifts and the seesaw relating the two periods.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Integrate the theta kernel against the conjugate of the input.",
-          "matched": "The odd definite lift takes the conjugate of σ₁ as input. The prescribed local representations of σ₁ are dual to the selected types."
-        },
-        {
-          "aspect": "domain",
-          "requirement": "Use the real lowest types compatible with the definite outputs.",
-          "matched": "The even lowest type is det₁³det₂⁻³ and the line vacuum contributes det₁ to give the odd type."
-        },
-        {
-          "aspect": "scope",
-          "requirement": "Existence alone does not impose the fixed spherical requirement.",
-          "matched": "The evaluation argument includes the places over 29 in the prescribed data."
-        }
-      ]
-    },
-    "analytic-classification": {
-      "citation": "ChenZou",
-      "pinpoint": "Theorems 2.1 and 2.6, §§2.2–2.3, 3.4, (2.4), Remarks 2.3(2) and 6.1, proof of Lemma 6.14, Proposition 7.3",
-      "used": "Assumed weak transfer, quasi-split localization, generic pure-inner multiplicities, parameter decomposition and cuspidality in the simple generic case.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Retain the quasi-split classification hypotheses.",
-          "matched": "Route (D) assumes this input, including localization at the specified split place. The discussion of twisted weighted fundamental lemmas does not remove it."
-        },
-        {
-          "aspect": "sign",
-          "requirement": "Compare labels on actual pure inner forms with a common reference.",
-          "matched": "The comparison uses only conjugate self-dual blocks of the required sign, a common Whittaker datum and the full product of coordinate labels."
-        },
-        {
-          "aspect": "domain",
-          "requirement": "Apply the generic multiplicity formula only after excluding longer Arthur strings.",
-          "matched": "The simple even parameter is generic. The split tests in the two transfers exclude a pair of roots in ratio the residue cardinality."
-        }
-      ]
-    },
-    "analytic-local-packet": {
-      "citation": "KMSW",
-      "pinpoint": "Theorem 1.6.1",
-      "used": "Local packet description for the prescribed members in the definite period construction.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Choose members of the specified generic unitary parameter on the required forms.",
-          "matched": "The split skew six-space has signatures (3,3) at both real places, with holomorphic members and spherical members at unramified places."
-        }
-      ]
-    },
     "analytic-ichino": {
       "citation": "IchinoTheta",
       "pinpoint": "§§2.1–2.2, 4.1, Lemma 7.10 and §8.1.3, Lemma 8.4",
@@ -569,42 +450,6 @@
         }
       ]
     },
-    "analytic-gan": {
-      "citation": "GanIchino",
-      "pinpoint": "Theorem 4.1(iii–v), Theorem 4.4(i), §§5.1–5.2",
-      "used": "Local theta labels, irreducibility of the tempered big lift and the seesaw via maximal isotypic quotients.",
-      "conventions": [
-        {
-          "aspect": "sign",
-          "requirement": "Use compatible directions for the theta correspondence and Bessel pair.",
-          "matched": "The forward labeling has trivial even splittings. Reversing the oscillator exchanges factors with reciprocal trace-zero scalings, and σ₁ carries the dual type."
-        }
-      ]
-    },
-    "analytic-supercuspidal": {
-      "citation": "MoeglinRenard",
-      "pinpoint": "§3.5, Corollaire",
-      "used": "Supercuspidality of the local member τ₁ at the two inert places.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Check discreteness and the no-hole and alternating-character conditions.",
-          "matched": "The parameter has a single block of Deligne size one, making both further tests empty."
-        }
-      ]
-    },
-    "analytic-types": {
-      "citation": "Stevens",
-      "pinpoint": "Theorem 7.14",
-      "used": "Compact induction of the local supercuspidal representation.",
-      "conventions": [
-        {
-          "aspect": "domain",
-          "requirement": "Use odd residue characteristic and compactness modulo the center.",
-          "matched": "The two inert tests have odd residue characteristic and compact unitary center, so induction is from a compact open subgroup."
-        }
-      ]
-    },
     "analytic-oscillator": {
       "citation": "MossTrias",
       "pinpoint": "§1.3",
@@ -614,158 +459,6 @@
           "aspect": "coordinates",
           "requirement": "Apply duality to the raw right action.",
           "matched": "The raw support is ρ∨|det|⁻³, whose dual combined with the left modulus gives ρ."
-        }
-      ]
-    },
-    "analytic-multiplicity": {
-      "citation": "Ramakrishnan",
-      "pinpoint": "Theorem A",
-      "used": "Identification of unitary isobaric transfers from degree-one places.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Compare almost all degree-one places over the base of the extension.",
-          "matched": "F/F⁺ is quadratic. The split places give both projections by conjugate duality and the transfers have unitary cuspidal constituents."
-        }
-      ]
-    },
-    "analytic-local-transfer": {
-      "citation": "ChenZouLocal",
-      "pinpoint": "§2.2 and Theorem 2.5.1",
-      "used": "Local packet identifications at nonsplit finite places and the uniqueness test for the original even member.",
-      "conventions": [
-        {
-          "aspect": "domain",
-          "requirement": "Use compatible labels on the actual inner forms and the prescribed local parameter.",
-          "matched": "The test on the original definite rank-six space uses the stated reductions 4^{±1,±3,±5} at the inert raising place."
-        }
-      ]
-    },
-    "analytic-concentration": {
-      "citation": "YangZhu",
-      "pinpoint": "§1.1, Example 1.3 and Theorem 1.5",
-      "used": "Complementary bounds for ordinary and compactly supported mod-29 cohomology giving concentration by properness.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Use a split generic parameter and coefficient prime larger than the Coxeter numbers.",
-          "matched": "Both split factors have rank six or seven. The 23 test excludes 1 and 23^{±1} for rank six. For (D) the auxiliary split primes are 1 modulo 29 with distinct roots."
-        },
-        {
-          "aspect": "level",
-          "requirement": "Ensure neatness away from the test prime and descent from a prime-to-29 refinement.",
-          "matched": "A second split prime of suitable order gives the refinement and trace gives injection. Compactness at the other real place gives properness of the indicated abelian-type datum."
-        }
-      ]
-    },
-    "analytic-split": {
-      "citation": "DHKZII",
-      "pinpoint": "Definition 5.3.3, Lemma 5.3.4, §5.5.1, Theorem 5.5.7, §5.5.9, Theorem 5.5.10 and Corollary 6.1.2",
-      "used": "Containment of irreducible split Weil subquotients in the representation of the local parameter defined by the Hodge cocharacter.",
-      "conventions": [
-        {
-          "aspect": "level",
-          "requirement": "Use acceptable level, connected center, constant coefficients and hyperspecial level at the test place.",
-          "matched": "Shrink away from the split prime P while retaining the finite part and specialize at its central character."
-        },
-        {
-          "aspect": "twist",
-          "requirement": "Apply the subquotient statement with the local half-degree twist.",
-          "matched": "The comparison uses W(π_f)(d/2) and restores geometric Frobenius by P^{d/2}. It subsequently distinguishes the orientation."
-        }
-      ]
-    },
-    "analytic-split-weight": {
-      "citation": "DHKZI",
-      "pinpoint": "Proposition 9.1",
-      "used": "The representation of the dual group defined by the Hodge cocharacter at a split place.",
-      "conventions": [
-        {
-          "aspect": "coordinates",
-          "requirement": "Separate the distinguished factor from the other real embedding.",
-          "matched": "The highest weight has a single signed coordinate on the distinguished factor and zero on the other. The group is split."
-        }
-      ]
-    },
-    "analytic-parameters": {
-      "citation": "FarguesScholze",
-      "pinpoint": "Theorems I.9.6 and IX.7.4",
-      "used": "Compatibility of the semisimple parameters with the usual general linear parameters at split places.",
-      "conventions": [
-        {
-          "aspect": "domain",
-          "requirement": "Identify both general linear factors at the split place.",
-          "matched": "The proof works on GL_N × GL_N and keeps track of inverse Satake roots under the change of translation convention."
-        }
-      ]
-    },
-    "analytic-reciprocity": {
-      "citation": "MilneShimura",
-      "pinpoint": "§§13.6–13.8 and equations (51)–(54), (56)",
-      "used": "Canonical-model functoriality for the determinant and the torus reflex norm used to orient the split roots.",
-      "conventions": [
-        {
-          "aspect": "sign",
-          "requirement": "Match geometric reciprocity and the action on functions.",
-          "matched": "The determinant map has distinguished Deligne character z̄/z. Geometric Frobenius sends a point x to x t_P⁻¹ for t_P with entries P,P⁻¹ at w,wᶜ."
-        }
-      ]
-    },
-    "analytic-packet-level": {
-      "citation": "LTXZZ",
-      "pinpoint": "Construction 3.1.8(2), Definition 5.2.6, (5.13)",
-      "used": "Split normalization and comparison levels, including the compact type on the definite group.",
-      "conventions": [
-        {
-          "aspect": "coordinates",
-          "requirement": "Fix one projection and translation convention throughout.",
-          "matched": "Use pullback by right translation and projection at w, with e_N=c only for the opposite naming convention."
-        },
-        {
-          "aspect": "level",
-          "requirement": "Match the groups off p and keep the other place over p hyperspecial.",
-          "matched": "The definite targets are spherical at both places over p. The raised indefinite group may have different level at w⁺."
-        }
-      ]
-    },
-    "analytic-real-labels": {
-      "citation": "Atobe",
-      "pinpoint": "Theorem A.4",
-      "used": "Real packet labels distinguishing the possible Hodge lines of a fixed finite part.",
-      "conventions": [
-        {
-          "aspect": "sign",
-          "requirement": "Order infinitesimal coordinates and compare labels in one normalization.",
-          "matched": "In decreasing order, moving the negative coordinate flips two signs. The fixed reference character cancels in comparison, and the odd singleton occupies slot four."
-        }
-      ]
-    },
-    "analytic-adjoint": {
-      "citation": "NewtonThorneAdjoint",
-      "pinpoint": "§1, Definition 2.27 and Theorem 5.2",
-      "used": "Vanishing of the rational adjoint finite Selmer group for the fixed even transfer.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Use the regular algebraic conjugate self-dual cuspidal representation and check enormous image.",
-          "matched": "Π₀ has these properties. Over the cyclotomic extension, conjugates of the highest eigenprojector span the full endomorphism space by the two Vandermonde tests."
-        },
-        {
-          "aspect": "sign",
-          "requirement": "Use the polarized adjoint over F⁺, including its action on scalars.",
-          "matched": "Complex conjugation acts by X ↦ −BXᵗB⁻¹ with the symmetric polarization from the alternating elliptic pairing."
-        }
-      ]
-    },
-    "analytic-breuil": {
-      "citation": "Breuil99",
-      "pinpoint": "Proposition 6",
-      "used": "Crystallinity of the limiting rational self-extension.",
-      "conventions": [
-        {
-          "aspect": "hypothesis",
-          "requirement": "Crystalline lattice conditions at every precision in the unramified small-weight range.",
-          "matched": "The field over 29 is unramified. After forgetting the coefficient action and a common twist, width five is at most 29−2 and all reductions are obtained from the stabilized specializations."
         }
       ]
     },
@@ -788,45 +481,55 @@
     },
     "analytic-incidence": {
       "citation": "LTXZZ",
-      "pinpoint": "Theorem 5.7.8, Propositions 5.6.4 and 5.8.8–9, (5.20), Lemma 5.9.3(2,7), Construction 5.11.7, Proposition A.2.4(2), Lemmas B.2.4, B.3.2, B.3.6 and Propositions B.3.5, C.2.1(2)",
-      "used": "Even incidence operators, Hecke expansions, intersection rows and the primitive compact type bound.",
+      "pinpoint": "Corollary 5.3.5, Theorems 5.4.4 and 5.5.3, Construction 5.5.5, Definitions 5.7.1 and 5.7.6, Lemmas 5.7.3–4, Theorems 5.7.7–8, Construction 5.8.3, Definition 5.8.7, (5.19), Construction 5.11.7, Definition A.2.1, Proposition A.2.2, Lemmas B.1.3(1) and B.2.6, Notation B.2.1",
+      "used": "Marked strata, clean intersections and tangent cokernels on the even components. Spherical expansion of exterior characters.",
       "conventions": [
         {
           "aspect": "sign",
-          "requirement": "Match the restriction and Gysin differences.",
-          "matched": "Both use bullet minus circle. The row is evaluated against the adjoint type g₀."
+          "requirement": "Match the restriction and Gysin differences with the Lie line convention.",
+          "matched": "Both differences use bullet minus circle. The bullet boundary restricts to −(p+1)ξ and the Lie line to ξ on the fourfold. The row uses the adjoint test."
         },
         {
           "aspect": "normalization",
-          "requirement": "Use the component count in both colors.",
-          "matched": "The manuscript derives the factor p³+1 for d ≥ 2 in place of the printed p+3 and q+3 and checks the spherical expansions."
+          "requirement": "Use the quadratic residue field, and count components and flags before forgetting their markings.",
+          "matched": "A maximal isotropic count gives the factor p³+1 in place of p+3 in Proposition 5.8.8. The shared surface is compared with quasi-isogeny marked, and the marked cosets are summed without averaging."
         },
         {
           "aspect": "degree",
-          "requirement": "Account for the Lie line in the excess intersection.",
-          "matched": "For a component of dimension d=3−j the manuscript uses c_{d−1} together with c₁ of the line in place of the printed c_{r−1}."
+          "requirement": "Use the actual rank of the tangent cokernel with a Lie insertion.",
+          "matched": "In dimension d=3−j use c_{d−1} with c₁ of the line in place of the constant index in (5.20). The text derives the intersection degrees and the spherical derivative independently."
+        },
+        {
+          "aspect": "hypothesis",
+          "requirement": "The spherical character enters only on a fixed unramified representation.",
+          "matched": "Project the definite functions to the one tempered copy generated by the conjugate of the counting test. The mixed row uses a bound on three evaluations and no global comparison of other definite constituents."
         }
       ]
     },
     "analytic-boundary": {
       "citation": "LTXZZ",
-      "pinpoint": "Proposition 4.4.4, Definition 5.3.1, Constructions 5.3.6, 5.4.6, 5.6.1 and 5.8.3, Lemmas 5.6.2 and 5.9.2(3), Theorem 5.11.5(3), Proposition B.4.3(2)",
-      "used": "Odd strata and incidence, integral boundary restrictions and geometric reciprocity for the period row.",
+      "pinpoint": "Proposition 4.4.4, Definition 5.3.1, Constructions 5.3.6, 5.4.6, 5.6.1 and 5.8.3, Lemma 5.6.2, Proposition 5.8.6, Lemma 5.9.2(3), Theorem 5.11.5(3), Proposition B.4.3 and Lemma B.4.4",
+      "used": "Odd incidence pairing and Frobenius-fixed lift on the strict model, boundary restrictions and geometric reciprocity for the graph.",
       "conventions": [
         {
+          "aspect": "coordinates",
+          "requirement": "Identify the rational frame at the auxiliary index before reading Frobenius on the double locus.",
+          "matched": "Simultaneous transport of the auxiliary factor and its tensor power preserves the relative Hom frame. The hyperplane equation descends over the quadratic residue field."
+        },
+        {
           "aspect": "sign",
-          "requirement": "Relate the component-supported class to the two signed differences.",
-          "matched": "Transverse cross terms and the principal sum of the two divisors give −∂!∂ on the even components."
+          "requirement": "Relate component supports to the signed restriction and Gysin differences.",
+          "matched": "Transverse intersections and the principal sum of the two divisors give −∂!∂ on the even components."
         },
         {
           "aspect": "normalization",
-          "requirement": "Evaluate on the chosen adjoint vectors with the auxiliary trace convention.",
-          "matched": "The row gives the diagonal test times p+1 and two spherical units. The odd central root is simple on reduction."
+          "requirement": "Use the incidence multiplicities and the auxiliary trace convention for the chosen dual tests.",
+          "matched": "The relative factor (p+1)² cancels restriction on the odd lift. Trace at one index in the paired product gives the diagonal period times p+1 and two spherical units."
         },
         {
           "aspect": "level",
-          "requirement": "Preserve the prime-to-p action on the odd lift.",
-          "matched": "Pullback and trace at a common sublevel commute with incidence and Frobenius, including the old omitted places and those over 29."
+          "requirement": "Preserve the full prime-to-p action on the separate odd tower.",
+          "matched": "The two changes at the moving place commute with pullback and trace at a common away level and with Frobenius. The full finite projection includes the primes over p when comparing two occurrences."
         }
       ]
     },
@@ -847,71 +550,6 @@
         }
       ]
     },
-    "analytic-open-comparison": {
-      "citation": "NekovarNiziol",
-      "pinpoint": "Theorem 4.3, de Rham comparison",
-      "used": "De Rham property of the cohomology of the smooth open used to represent the graph extension.",
-      "conventions": [
-        {
-          "aspect": "domain",
-          "requirement": "Apply the comparison on the smooth open with rational coefficients.",
-          "matched": "The extension embeds into the sum of degree-eleven cohomology of the open and a trivial line. The subsequent projections and pushouts use de Rham targets."
-        }
-      ]
-    },
-    "analytic-level-choice": {
-      "citation": "Peng",
-      "pinpoint": "Setup 3.7.2, (PI1)–(PI5)",
-      "used": "Local tests and primed construction at the moving inert place.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Relate unitary parameters to arithmetic Frobenius.",
-          "matched": "The squared even eigenvalues are p times the inverse parameters. A simple fixed line gives parameter p and the odd central root +1 is simple."
-        },
-        {
-          "aspect": "scope",
-          "requirement": "Separate local tests from additional level conditions in the setup.",
-          "matched": "The manuscript checks the listed local conditions but uses the paired LTXZZ models directly without adding even hyperspecial level at old omitted places."
-        }
-      ]
-    },
-    "analytic-period-level": {
-      "citation": "Matringe",
-      "pinpoint": "Equation (4)",
-      "used": "Nonzero spherical value of the split Rankin integral preserving the period over 29.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Match the split pair, characters and evaluation point.",
-          "matched": "Take GL₇ and GL₆ with opposite Whittaker characters of conductor the integers. At s=1/2 the determinant exponent is zero and temperedness gives a finite nonzero factor."
-        }
-      ]
-    },
-    "analytic-adjoints": {
-      "citation": "LTXZZ",
-      "pinpoint": "Notation B.2.1",
-      "used": "Inversion of inert spherical double cosets in the period pairing.",
-      "conventions": [
-        {
-          "aspect": "normalization",
-          "requirement": "Use inverse double cosets for the transpose.",
-          "matched": "Pullback by right translation and bilinear counting on neat levels give the inverse coset. Reversing hyperbolic pairs fixes spherical cosets at good inert places."
-        }
-      ]
-    },
-    "analytic-inertia": {
-      "citation": "LTXZZ",
-      "pinpoint": "5.2.7, 5.9.1 and Lemma 5.9.3(1)",
-      "used": "First page of the weight spectral sequence for the raised even degree-five lattice.",
-      "conventions": [
-        {
-          "aspect": "twist",
-          "requirement": "Track the Tate twists of the three contributing terms under arithmetic Frobenius.",
-          "matched": "The two intersection groups in degree four have twists two and three. Their roots are 1 and p², with the middle degree-five term of twist three having roots of absolute value p."
-        }
-      ]
-    },
     "analytic-discrete": {
       "citation": "DummiganWatkins",
       "pinpoint": "§2",
@@ -921,6 +559,209 @@
           "aspect": "local finite condition",
           "requirement": "Use the image of finite cohomology of the rational representation in cohomology of the discrete quotient.",
           "matched": "For D = V/T each finite subgroup is defined by the map from H¹_f(ℚᵥ,V) to H¹(ℚᵥ,D). The global quotient divides by the image from H¹_f(ℚ,V)."
+        }
+      ]
+    },
+    "analytic-dalal": {
+      "citation": "DalalIndex",
+      "pinpoint": "§§2.1.1–2.1.2",
+      "used": "Individual discrete-series pseudocoefficients and standard character expansion.",
+      "conventions": [
+        {
+          "aspect": "normalization",
+          "requirement": "Trace one on the specified discrete series and zero on other tempered representations.",
+          "matched": "Use one holomorphic discrete series at each real place, then compute traces on the unitary dual by the exterior cochain index at its infinitesimal character."
+        }
+      ]
+    },
+    "analytic-labesse": {
+      "citation": "LabesseCBCM",
+      "pinpoint": "§4, especially 4.1–4.4, 4.6–4.12, Theorem 5.1 with proof, Corollary 5.3 and pp. 41–45",
+      "used": "Matching and separation for the first descent, base change including split ramification for the return.",
+      "conventions": [
+        {
+          "aspect": "domain",
+          "requirement": "CM extension of a totally real field of degree at least two, quasi-split group, individual discrete-series pseudocoefficients at infinity.",
+          "matched": "Use the rank-six hyperbolic unitary group and both real places of Q(√3). The application uses higher degree real bases with the same hypotheses."
+        },
+        {
+          "aspect": "hypothesis",
+          "requirement": "The return direction needs the same sign for nonzero real product traces.",
+          "matched": "The third exterior power index isolates the holomorphic tuple on the unitary dual and gives trace one."
+        },
+        {
+          "aspect": "normalization",
+          "requirement": "The principal transfer is untwisted. Separate proper terms before reading off designated unramified eigenvalues.",
+          "matched": "At fixed bad places invert the principal intertwiner on the finite Hecke module. Put proper transfer twist exceptions outside those places into the designated spherical variables."
+        }
+      ]
+    },
+    "analytic-hamann-lee": {
+      "citation": "HamannLee",
+      "pinpoint": "Definition 1.1, Table (1), Assumptions 1.8 and 1.15, Remark 1.16, §2.1.1, Theorem 5.2",
+      "used": "Lower bound for ordinary cohomological degrees at a generic spherical maximal ideal.",
+      "conventions": [
+        {
+          "aspect": "domain",
+          "requirement": "PEL type A with permitted common-similitude blocks and boundary condition.",
+          "matched": "Take the product with a CM torus. The adjoint group is Q-simple and the split factors have sizes six and one."
+        },
+        {
+          "aspect": "hypothesis",
+          "requirement": "Generic localized parameter at a good split prime distinct from the coefficient prime.",
+          "matched": "P is one modulo 29 and both rank-six factors have distinct exponents ±1,±3,±5 modulo 28. No coroot comes from the line."
+        }
+      ]
+    },
+    "analytic-bernstein-lapid": {
+      "citation": "BernsteinLapid",
+      "pinpoint": "§§2.2–3.1, §7.1 and corollary at the end of §8",
+      "used": "Meromorphic continuation with common moderate growth for the Laurent expansion of Eisenstein series.",
+      "conventions": [
+        {
+          "aspect": "domain",
+          "requirement": "Fixed compact-finite inducing datum varied by a spectral character, continuous testing in the growth space.",
+          "matched": "Use flat Siegel sections and the cusp product on the two-source subgroup. The concatenated isotropic flags bound the restricted growth by powers of the two heights."
+        }
+      ]
+    },
+    "analytic-mieda": {
+      "citation": "MiedaDepth",
+      "pinpoint": "Definition 5.1 and Theorem 5.3",
+      "used": "Compact induction and the depth-zero local Langlands parameter.",
+      "conventions": [
+        {
+          "aspect": "normalization",
+          "requirement": "Regular residue character of the degree-six unramified extension, with the prescribed central extension of the finite cuspidal type.",
+          "matched": "A generator has orbit six. Extend using the actual scalar uniformizer action. The rectifying character is unramified and does not affect the inertia orbit."
+        }
+      ]
+    },
+    "analytic-odd-residue": {
+      "citation": "JiangWuOdd",
+      "pinpoint": "Propositions 2.7, 3.4(1),(3),(5) and 4.2",
+      "used": "Simplicity and square integrability for the odd doubled residue and local oscillator images in the socle of the opposite induction.",
+      "conventions": [
+        {
+          "aspect": "normalization",
+          "requirement": "Use normalized Siegel induction at s=(n−ℓ)/2 and match the splitting character.",
+          "matched": "For U(7,7) the exponent is s+7/2. The source character is trivial, εχ=0, j=3 and ℓ=2j=6, giving s=1/2."
+        },
+        {
+          "aspect": "hypothesis",
+          "requirement": "Use compact-finite sections for square integrability and the socle at negative s.",
+          "matched": "Polynomial data in the orthogonal projection give compact-finite real sections. A discrete residue constituent is a quotient at 1/2, hence by unitarity and duality embeds locally at −1/2."
+        },
+        {
+          "aspect": "domain",
+          "requirement": "The local realization depends on the quadratic algebra and on the signature.",
+          "matched": "Use just the nonsplit finite and real clauses, allowing every signature in dimension six. A rational degree-six Gram quotient from a Fourier coefficient gives coherence, with a unique class at split places."
+        }
+      ]
+    },
+    "analytic-odd-conservation": {
+      "citation": "SunZhuOdd",
+      "pinpoint": "Proposition 1.6, Theorem 1.10, (34)–(37), Lemma 3.14(ii), §4, (39), Definition 4.5 and Corollary 4.8",
+      "used": "Equality of the local classes of the six-spaces attached to two occurrences of the same full finite type.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Conservation compares first occurrences for the same irreducible source representation and enhanced towers differing by the anti-split class.",
+          "matched": "At each nonsplit finite place the common representation is a quotient of each local oscillator. The enhanced characters agree and different Witt classes would differ by the anti-split class."
+        },
+        {
+          "aspect": "normalization",
+          "requirement": "Remove the absolute determinant factor to read the Kudla character and keep the same additive character.",
+          "matched": "In dimension six the doubled functional transforms by |det|³ without a remaining character. Restriction to the first source preserves the anti-split difference. Two bounds of six contradict the required sum 16."
+        }
+      ]
+    },
+    "analytic-odd-globalization": {
+      "citation": "BernsteinKrotz",
+      "pinpoint": "Theorem 10.6",
+      "used": "Identify the two smooth realizations of the real oscillator image in the Fourier support argument.",
+      "conventions": [
+        {
+          "aspect": "domain",
+          "requirement": "Compare smooth admissible Fréchet globalizations of moderate growth of the same Harish-Chandra module.",
+          "matched": "Use the closed smooth realization in Siegel induction and the smooth vectors of the unitary discrete constituent. Compact projection and Fock density identify the compact-finite modules. Local Sobolev evaluation on compact representatives gives continuity in the latter realization."
+        }
+      ]
+    },
+    "analytic-odd-nonvanishing": {
+      "citation": "BrumleyEdge",
+      "pinpoint": "Theorem 5 and §1, especially (1)–(2)",
+      "used": "Nonvanishing at one of the standard function of the cuspidal six-block in the odd residue.",
+      "conventions": [
+        {
+          "aspect": "domain",
+          "requirement": "Use unitary cuspidal representations over a number field with central characters trivial on positive archimedean scalars, not contragredient to one another.",
+          "matched": "Take the six-block or its dual over F and the trivial GL₁ character. Their degrees differ and the infinity types are angular."
+        },
+        {
+          "aspect": "normalization",
+          "requirement": "Pass from the finite standard function at 1+it to the partial function at one.",
+          "matched": "Take t=0. Each omitted finite local factor is regular and nonzero there by the unitary generic local bounds."
+        }
+      ]
+    },
+    "analytic-base-change": {
+      "citation": "ACBase",
+      "pinpoint": "III, Theorems 4.2(a), 5.1 and I, Theorem 6.2, pp. 52–53",
+      "used": "Cyclic base change and local compatibility.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Cuspidality requires excluding the corresponding self-twists.",
+          "matched": "Apply in prime degree steps using absolute irreducibility on restriction and compare local parameters by restriction."
+        }
+      ]
+    },
+    "analytic-pel": {
+      "citation": "MPCompact",
+      "pinpoint": "Corollary 4.1.7 and §§4.3.2–3",
+      "used": "Smooth projective good reduction after refinement.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Use an integral Hodge embedding and compact Shimura datum.",
+          "matched": "The CM line supplies the similitude and the compact real factor excludes rational unipotents."
+        }
+      ]
+    },
+    "analytic-crystalline": {
+      "citation": "BMSIntegral",
+      "pinpoint": "Theorem 14.6(i)",
+      "used": "Crystalline comparison.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Smooth proper model at 29.",
+          "matched": "Apply after refinement and pass to rational summands by trace."
+        }
+      ]
+    },
+    "analytic-allen": {
+      "citation": "AllenAdjoint",
+      "pinpoint": "Theorem A(1)",
+      "used": "Adjoint Selmer vanishing.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Polarized regular automorphic system with adequate residual restriction.",
+          "matched": "Use the even symmetric fifth system with full residual special linear image on the elliptic module."
+        }
+      ]
+    },
+    "analytic-continuation": {
+      "citation": "RuddContinuation",
+      "pinpoint": "Theorem 1.1",
+      "used": "Simultaneous nonvanishing along a common abelian tail.",
+      "conventions": [
+        {
+          "aspect": "hypothesis",
+          "requirement": "Initial nonzero twisted central values.",
+          "matched": "Use the three certified twists and exclude the prescribed bad places."
         }
       ]
     }

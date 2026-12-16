@@ -57,12 +57,24 @@ The proof assumes no Riemann hypothesis.  It depends on the certified
 computations of Table~\ref{tab:computations}.
 \end{theorem}
 
+\begin{theorem}[Analytic order, computer-assisted]\label{thm:analytic-order}\coverage{absent}\uses{thm:selmer-basis}\evidence{analytic-local,analytic-twists,analytic-derivative}
+The \(L\)-function \(L(\Sym^5E,s)\) is entire, its completed form is
+invariant under \(s\mapsto6-s\), and
+\[
+ 40.146611<L''(\Sym^5E,3)<40.146971 .
+\]
+The central order equals the Selmer dimension,
+\[
+ \ord_{s=3}L(\Sym^5E,s)=\dim_{\Q_7}H^1_f(\Q,V)=2 .
+\]
+\end{theorem}
+
 The residual descent also bounds the seven-torsion of the discrete Selmer
 group with local conditions propagated from \(V\). It implies that the
 seven-primary Bloch--Kato Shafarevich--Tate group vanishes
 (Section~\ref{subsec:leading-term-seven}).
 
-The two inequalities are proved by different means.
+The lower and upper bounds on the Selmer rank use different features of seven.
 
 \emph{Lower bound.}  At a prime \(p\) of good reduction, intersect the
 reduction of a cycle on \(E^5\) with the graph of Frobenius on the first
@@ -102,40 +114,26 @@ six, as a rational number whose denominator is at most
 within \(8.4\cdot10^{-9}\) of one, so it must equal one
 (Propositions~\ref{prop:class-number} and~\ref{prop:hecke-value}).
 
-\begin{theorem}[Analytic order, computer-assisted]\label{thm:analytic-order}\coverage{absent}\uses{thm:selmer-basis}\imports{analytic-peng,analytic-concentration,analytic-inert}\evidence{analytic-local,analytic-twists,analytic-derivative}
-The \(L\)-function \(L(\Sym^5E,s)\) is entire, its completed form is
-invariant under \(s\mapsto6-s\), and
-\[
- 40.146611<L''(\Sym^5E,3)<40.146971 .
-\]
-Its order at \(s=3\) is zero or two. Assuming either (P) or (D)
-of Section~\ref{subsec:conditional-zero}, the order is two. Thus
-under either assumption
-\[
- \ord_{s=3}L(\Sym^5E,s)=\dim_{\Q_7}H^1_f(\Q,V)=2 .
-\]
-\end{theorem}
+\emph{Central vanishing.}
+The sign permits a nonzero central value. A second
+specialization of \(A\), this time at \(71\), gives a point
+of order \(29\). The resulting cohomology class remains
+primitive over \(F=\Q(\sqrt3,\sqrt{-11})\). A nonzero
+central value over \(F\) would give a nonzero period on
+two definite unitary groups. At an auxiliary place chosen
+for each depth \(n\), we recover this period from the
+ramification of a graph on two indefinite unitary varieties.
+The loss of precision is bounded independently of \(n\).
+Thus at large depth the Fano class detects the graph by
+local duality at exactly one place. Global reciprocity
+rules this out.
 
-The analytic equality uses a second specialization of \(A\).
-At \(71\), two twisted traces of lines recover a point of order \(29\),
-giving a nonzero rational \(29\)-adic class over
-\(F=\Q(\sqrt3,\sqrt{-11})\). Under (P) the contrapositive of
-Peng's fixed-prime theorem gives a central zero over \(F\).
-We verify admissibility at \(29\) and retain the cohomological
-comparison used in that theorem as a hypothesis.
-Under (D) we give a separate argument. A nonzero central value
-over \(F\) would give a unitary period. The associated diagonal
-cycle would pair nontrivially with the Fano class at one prime
-and trivially everywhere else, contradicting global reciprocity.
-We pull a class from the rank-seven variety back along the
-diagonal. This reduces detection of the pairing to a single
-intersection number on the rank-six variety. The point is to
-show that the class it detects survives passage to the
-symmetric fifth power at finite precision.
-
-The three companion quadratic twists have
-nonzero central values, so the zero over \(F\) belongs to the rational
-factor. Its nonzero second derivative determines its multiplicity.
+Three nonzero quadratic twists locate the zero on the rational
+factor. The second derivative determines its multiplicity.
+The same reciprocity argument gives rank zero at \(29\) for the
+three twists through a common family of abelian extensions
+(Corollary~\ref{cor:companion-rank}). The rank equality for
+\(E\) itself uses the upper bound at seven.
 
 \subsection*{What is proved in the text and what is computed}
 
@@ -173,7 +171,7 @@ Step & Proved in the text & Computed\\
     formula and error bounds for \(L''(\Sym^5E,3)\)
     (Section~\ref{sec:analytic})
   & Derivative enclosure from \(320000\) Dirichlet coefficients\\
-7 & Nonzero class at \(29\), conditional vanishing over \(F\),
+7 & Nonzero class at \(29\), central vanishing over \(F\),
     biquadratic factorization
   & Two trace sums at \(71\), signed graph tensor, and three strict
     twist enclosures\\
@@ -181,7 +179,7 @@ Step & Proved in the text & Computed\\
 \end{tabular}
 \caption{The steps of the two theorems.  Steps 1 to 5 prove
 Theorem~\ref{thm:selmer-basis}. Step 6 bounds the derivative.
-Step 7 uses (P) or (D) for the equality in
+Step 7 proves the equality in
 Theorem~\ref{thm:analytic-order}.}
 \label{tab:computations}
 \end{table}
@@ -228,7 +226,11 @@ zero, and rank one when the class of a diagonal cycle is nonzero
 analytic rank zero, vanishing for all but finitely many \(\ell\) of the
 Selmer groups of odd symmetric powers of a modular non-CM elliptic curve
 over a totally real field other than \(\Q\), after base change to a CM
-quadratic extension \cite[Theorem~A]{Peng};
+quadratic extension \cite[Theorem~A]{Peng}. We use the
+period construction of that work and the integral models of
+\cite{LTXZZ}. At the specified prime \(29\) we recover the
+needed Galois summand from a split Frobenius polynomial and
+two extreme roots at the place of level raising.
 Loeffler and Zerbes treat the symmetric cube of a level-one form in
 analytic rank zero \cite{LoefflerZerbesSym3}; and Mundy constructs, under
 consequences of Arthur's conjectures, a nonzero Selmer class for the

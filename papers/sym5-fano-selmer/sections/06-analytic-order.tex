@@ -2,8 +2,8 @@
 
 The second derivative can be bounded independently of central vanishing.
 We first give that calculation. We then detect a Fano class at \(29\),
-give two conditional arguments for vanishing over a biquadratic
-field, and identify the factor that must then vanish.
+prove vanishing over a biquadratic field by reciprocity
+and isolate the rational zero.
 
 Let \(L(s)=L(\Sym^5E,s)\) be the \(L\)-function of the symmetric fifth
 power of \(H^1(E)\), in the arithmetic normalization, with Dirichlet
@@ -335,7 +335,7 @@ of \(\Phi(0)=2L(3)\) is that of \(L(3)\), rounded outward.}
 \begin{proof}[Proof of Theorem~\ref{thm:analytic-order}]
 The completed function is even about its centre. Its archimedean
 factor is nonzero there. Since \(L''(3)>0\), the order is either
-zero or two. We now assume (P) or (D).
+zero or two.
 Write \(L_\delta(s)=L(\Sym^5 E^{(\delta)},s)\). All four factors are
 holomorphic at \(3\) by the same automorphy and functional-equation
 theorems as in Lemma~\ref{lem:sym5-analytic}. The regular representation
@@ -345,9 +345,9 @@ Artin formalism, including the factors on inertia invariants, gives
 \[
  L(\Sym^5 E/F,s)= L_1(s)L_3(s)L_{-11}(s)L_{-33}(s).
 \]
-The left side vanishes at \(3\) under (P) by
-Section~\ref{subsec:conditional-zero}, or under (D) by
-Proposition~\ref{prop:integral-reciprocity}. The companion
+The left side vanishes at \(3\) by
+Section~\ref{subsubsec:local-conditions} and the good-factor
+comparison in Section~\ref{subsec:conditional-zero}. The companion
 factors satisfy the following strict bounds.
 \[
 \begin{array}{r|r|r|c}
@@ -376,4 +376,4 @@ excludes order four or higher. In fact \(L''(3)=[z^2]\Phi\) now gives
              20.073395 < L''(3)/2! < 20.0733965 .
 \]
 The dimension assertion follows from Theorem~\ref{thm:selmer-basis}.
-\proves{thm:analytic-order}\uses{lem:sym5-analytic,lem:central-derivative,thm:fano-class-29,lem:even-rigidity-29,prop:integral-reciprocity,thm:selmer-basis}\end{proof}
+\proves{thm:analytic-order}\uses{lem:sym5-analytic,lem:central-derivative,thm:fano-class-29,lem:elliptic-image-29,lem:spectral-square,prop:integral-reciprocity,thm:selmer-basis}\end{proof}

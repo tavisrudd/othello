@@ -67,7 +67,7 @@ class Correspondence(unittest.TestCase):
     def test_model_and_statement_scope(self):
         sections = audit.MANUSCRIPT_ROOT / "sections"
         self.reject(sections / "06c-integral-reciprocity.tex",
-                    "Integral reciprocity under (D)", "Integral reciprocity under (P)",
+                    "The period and the singular coordinate", "The period alone",
                     "statement of prop:integral-reciprocity")
         self.reject(audit.SOURCE_ROOT / "ReciprocalModels.lean", "ℚ := -21 / 11",
                     "ℚ := 21 / 11", "terminals of lem:models")

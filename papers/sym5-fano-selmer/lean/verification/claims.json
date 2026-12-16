@@ -41,11 +41,11 @@
       "manuscript_label": "thm:analytic-order",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The symmetric fifth L-function of 176c2 and its completion at the centre s = 3.",
-      "hypotheses": "The order dichotomy uses the functional equation and derivative enclosure. The conclusion of exact order two assumes either (P) or (D).",
-      "conclusion": "The L-function is entire and its completion is symmetric about three. The second derivative is between 40.146611 and 40.146971. The central order is zero or two. Under either assumption the order equals the rational Selmer dimension, two.",
-      "cautions": "The proof edges include both alternative routes to vanishing. They are disjunctive. A rank-two basis alone implies no analytic vanishing.",
-      "statement_digest": "379879bc357de31fbf9b446fd350d19eebadcd7c1f92023f4fdad3a2b6c68e87"
+      "objects": "Symmetric fifth of 176c2 at three.",
+      "hypotheses": "Use the functional equation, derivative enclosure, companion certificates and direct integral reciprocity.",
+      "conclusion": "Entire with symmetric completion, second derivative in (40.146611,40.146971) and exact order two, equal to the seven-adic rank.",
+      "cautions": "The lower bound at 29 obstructs a nonzero value over F. Three other factors must be separated.",
+      "statement_digest": "f50481bdd399bfa8167632c955904352ef7db3e0107bce5992a3a35ef0878ffe"
     },
     {
       "manuscript_label": "lem:marking-swap",
@@ -584,94 +584,94 @@
       "statement_digest": "1044204b73887a5a2a99a2a0f11f80865329ae116a0e3640a0af1c16f2bb4d99"
     },
     {
-      "manuscript_label": "lem:even-rigidity-29",
+      "manuscript_label": "lem:elliptic-image-29",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The polarized residual rank-six system over F at 29.",
-      "hypotheses": "Use the minimal local conditions over 2, 3, 11, no auxiliary places and the unramified completions above 29.",
-      "conclusion": "The system is rigid in Peng’s sense and absolutely irreducible on G_{F(μ₂₉)}.",
-      "cautions": "Rigidity is one part of admissibility. The split-prime concentration and inert-element checks are separate.",
-      "statement_digest": "7dd917cfe5bd9878157c8b83c668eb079238b35897e32f4865a698cea37d0243"
+      "objects": "Tate module over the biquadratic field and its normalized fifth power.",
+      "hypotheses": "The Tate parameter at eleven and the nonzero reduction at 71.",
+      "conclusion": "Full GL₂ image, absolute residual irreducibility over the cyclotomic extension of degree 28 and exact order at each depth.",
+      "cautions": "The cohomology assertion concerns the Fano class.",
+      "statement_digest": "020e6f70e771fcd9f2843f96e60f61ab0355cf9396668fdf4297b7d039f89928"
     },
     {
       "manuscript_label": "lem:spectral-reconstruction",
       "coverage": "absent",
       "declarations": [],
-      "objects": "Continuous n-dimensional representations W and D of G_F over a finite extension of ℚℓ.",
-      "hypotheses": "2 ≤ n < ℓ, W de Rham with distinct weights at one embedding, residual D a character twist of Symⁿ⁻¹ of a two-dimensional image containing SL₂(𝔽ℓ), and pointwise set containment Spec W(g) ⊆ Spec D(g).",
-      "conclusion": "W and D are isomorphic over the algebraic closure of ℚℓ.",
-      "cautions": "The hypothesis compares sets of roots without multiplicity. The proof uses both regularity and the residual image.",
-      "statement_digest": "dc063b77682f971b2a4aa9adb394bdfe09b0548612fbac320127e386a9156047"
+      "objects": "Rational even summand W at the auxiliary Frobenius.",
+      "hypotheses": "One of the two extreme roots occurs residually.",
+      "conclusion": "Copies of a six-dimensional lift with a complement missing both roots.",
+      "cautions": "Only the indicated roots are tested.",
+      "statement_digest": "d93c1da41320ea344898b06aac67874e3c6a6bf71411a7780a158e52003568e7"
     },
     {
       "manuscript_label": "thm:actual-packet-comparison",
       "coverage": "absent",
       "declarations": [],
-      "objects": "Degree d=N−1 cohomology of the indefinite unitary varieties in ranks N=6,7 and comparison with the definite representations.",
-      "hypotheses": "Assume the stated transfer, packet, realization and cohomology inputs with neat levels and the indicated residual localizations. For the comparisons use the prescribed split-in-F⁺, inert-in-F/F⁺ raising place away from 29 and the fixed exceptions. In rank seven impose the six roots outside 𝔽₂₉ and the full finite part away from p of π₁ or its dual. For the definite even conclusion impose the six reductions 4^{±1,±3,±5} at the raising place.",
-      "conclusion": "Integral cohomology is free and concentrated in degree d after any finite enlargement of omissions. Rank-six contributors have cuspidal transfer and W(π_f)(3) ≅ r_π^{e₆}(3), including at raised level. The specified rank-seven contributors give one trivial line after twist and invariant pairings. The definite even constituents with the specified infinite and split types have transfer Π₀ and the prescribed local member.",
-      "cautions": "The trivial-line assertion applies only to the specified finite parts. The split Weil theorem supplies spectral containment, with orientation determined separately.",
-      "statement_digest": "b96fccc0c697a98cbb357a4a1f159538a56c5d27ce2f05c09c96828f62e7fa03"
+      "objects": "Localized cohomology in both ranks.",
+      "hypotheses": "Specified levels and residual characters with finite omissions.",
+      "conclusion": "Free middle degree, split Frobenius polynomial, crystallinity, good-place purity and unramifiedness as stated.",
+      "cautions": "Polynomial annihilation does not identify every automorphic summand.",
+      "statement_digest": "996f4dc7708d2b714a29b67b2858b281e55e0fc875184ce8bc98ae14def232bd"
     },
     {
       "manuscript_label": "lem:spherical-globalization-29",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The skew six-space W, cusp form σ₁ and its definite lift π₁ from the conjugate of σ₁.",
-      "hypotheses": "Assume the period inputs of (D), L(1/2,Π₀) ≠ 0 and the chosen local data for σ₀, q₁, q₂ and t.",
-      "conclusion": "A cuspidal σ₁ with nonzero Fourier–Jacobi period has the prescribed dual members at qᵢ, is supercuspidal at t and spherical over 29. The lifts have nonzero diagonal period, trivial infinite types and spherical level at 29. Their transfers are Π₀ and Π₁ = (BC of the conjugate of σ₁ twisted by μ⁻¹) ⊞ 1 with cuspidal six-block of parameter B at both qᵢ.",
-      "cautions": "The evaluation argument imposes the spherical requirement at the fixed prime. The classification and period inputs are conditional.",
-      "statement_digest": "e6f7ae392297918b56cfad9124f6a1960afc9ad1f432d359799eb07198506216"
+      "objects": "Definite unitary groups in ranks six and seven.",
+      "hypotheses": "Nonzero central value over F and the stated base change.",
+      "conclusion": "A nonzero diagonal period at compatible levels with primitive tame six-block at t.",
+      "cautions": "The tame prescription is imposed at both places.",
+      "statement_digest": "c5a53b5096e30192c574bd789dfd1611e6da91d15fb6373b126821fbe69e4ccc"
     },
     {
       "manuscript_label": "lem:test-boundary",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The inertia restriction d of the graph class contracted by the odd functional, and the even period character φ₀.",
-      "hypotheses": "Use the paired semistable models and the chosen raising place. H is an integral combination of split Hecke operators outside Σ(p) whose action H_S kills d.",
-      "conclusion": "φ₀(H) is divisible by ϖ^{L−a}, with a the fixed cost of the period.",
-      "cautions": "Invariance of the odd functional uses the prescribed prime-to-p type. This tests a particular class.",
-      "statement_digest": "cb4a346e21c3a5917b3d7a8a7016370331b6e14b3d510a736665d6bc48dbd349"
+      "objects": "Contracted graph and split Hecke operators.",
+      "hypotheses": "The integral operator away from the omitted set kills the contracted class.",
+      "conclusion": "The scalar has valuation at least m − a′.",
+      "cautions": "Use the arithmetic restriction of the model class.",
+      "statement_digest": "ee0e51cf4d207c52f15e16848221dc8e61a096837ef7d193ab439dbe19ed878f"
     },
     {
       "manuscript_label": "lem:trace-lattice",
       "coverage": "absent",
       "declarations": [],
-      "objects": "Six-dimensional lifts of the absolutely irreducible residual representation over a finite flat reduced local 𝒪-algebra S and commuting lattices A.",
-      "hypotheses": "All characteristic-zero factors lift the same residual representation, with joint split Frobenius traces in S outside finitely many places. A is finite free over 𝒪 and has the specified rational constituents with matching S-characters.",
-      "conclusion": "The lifts descend to a free representation r_S. Free lifts of equal trace over any local coefficient quotient are conjugate. A ≅ r_S^{e₆}(3) ⊗_S e₁₁A with Galois action on the first factor.",
-      "cautions": "The proof uses the residual image calculation in the comparison. Conjugacy includes nonreduced quotients and no freeness over S is assumed for the multiplicity module.",
-      "statement_digest": "d85b11fd921b562430e80a24010cf93b74ba5b098a1c28a56713f1d10aa07aa2"
+      "objects": "Joint trace algebra and integral even lattice.",
+      "hypotheses": "Extreme root reconstruction and the specified primary part.",
+      "conclusion": "Free rank-six descent and equivariant summand with complement invisible in fixed inertia cohomology.",
+      "cautions": "Trace descent precedes extension to the acting algebra.",
+      "statement_digest": "7e2a3c633bd2e2f974da68091b545c019c06964d3db651f8fbbff174a87a8d2b"
     },
     {
       "manuscript_label": "lem:fixed-annihilator",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The even Hecke image S, difference ideal J against φ₀ and the multiplicity module U.",
-      "hypotheses": "Use trace descent, normalized split Frobenius, polarization and crystallinity of weights 0 to 5. For x in the maximal ideal, r_S modulo x is unramified outside Σ.",
-      "conclusion": "One exponent h₀ works for every such system. An integral split operator of value ϖ^{h₀} has image s with sJ ⊆ xS and sJ(U/xU) = 0.",
-      "cautions": "Uniformity concerns the exponent. The operator may change with the level and the finite omissions.",
-      "statement_digest": "7d59a968dde0a1c507034faad8b0868327cae642554a55d63d6d2634697548b3"
+      "objects": "Split operator and augmentation ideal J.",
+      "hypotheses": "Joint trace lattice and vanishing of the adjoint tangent space.",
+      "conclusion": "An operator of fixed valuation h₀ sends J into xS.",
+      "cautions": "The bound must be independent of auxiliary place and depth.",
+      "statement_digest": "db90b9534ba4243e5ffec69d22c56796e93f627f64bbb6e0e2359ab4670ef3f4"
     },
     {
       "manuscript_label": "lem:vertex-scalar",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The even incidence row J_{g₀} applied after restriction and Gysin on the two components.",
-      "hypotheses": "Take integral degree-four classes of twist two in the specified localization at the chosen raising place. Set L to the valuation of φ₀(g), finite and at least m.",
-      "conclusion": "J_{g₀} ∂! ∂ takes values in ϖᴸ𝒪 on these classes.",
-      "cautions": "The multiplicity argument uses the definite even local member. The row identity is proved over the fraction field before evaluating on integral classes.",
-      "statement_digest": "3b9823fdaf6102361e98e5c5a7a4cf1b9ec39528763ae04f1d2722d82d61cc28"
+      "objects": "Even incidence diagram and vertex pairing.",
+      "hypotheses": "Integral degree-four component classes with twist two.",
+      "conclusion": "The tested composite is divisible by G.",
+      "cautions": "Integral divisibility is needed before taking any limits.",
+      "statement_digest": "e3bf9e0c672bd850554b15fd18fe6dd1cbed42e61aeb0201f644374f1ec28220"
     },
     {
       "manuscript_label": "prop:integral-reciprocity",
       "coverage": "absent",
       "declarations": [],
-      "objects": "The 29-adic Fano class over F, its reduction modulo ϖᵐ and classes with coefficients in the Tate dual T_m^D.",
-      "hypotheses": "Assume (D) and, for contradiction, nonvanishing of the base-change central value. Allow one fixed multiplication of z.",
-      "conclusion": "For each m > a+h₀+c an inert degree-one place of F⁺ and a dual class give a local pairing there of exponent at least m−a−h₀−c, zero elsewhere. Global reciprocity forces the base-change central value to vanish.",
-      "cautions": "The exponent measures annihilation by the uniformizer. The comparison inputs of (D) are assumed. The proof runs across the period, level, boundary and coordinate arguments.",
-      "statement_digest": "4d635730938bad9419fdba9779ff41488576840cbbe014484fd3b7be82c37f54"
+      "objects": "Graph class in the finite even representation.",
+      "hypotheses": "Nonzero central value over F and m greater than the period valuation plus the fixed loss.",
+      "conclusion": "Singular coordinate equal up to a unit to the period times the fixed power of the uniformizer, with stated local conditions.",
+      "cautions": "A nonzero coordinate alone would not suffice.",
+      "statement_digest": "52f19133759b1252a986902f5a57755cb9adc75d613490ad12737d4e3c27a603"
     },
     {
       "manuscript_label": "thm:sha-seven",
@@ -680,8 +680,38 @@
       "objects": "The discrete Bloch–Kato Selmer quotient at seven for V/T.",
       "hypotheses": "Use the local finite conditions, residual descent with δ=0 and the integral rank-two Selmer basis.",
       "conclusion": "The quotient by the image of the rational Selmer group is zero.",
-      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the conditional analytic order and height comparison.",
+      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the analytic order and height comparison.",
       "statement_digest": "a1252f64285545f178fa30506642514b3b5f935cb88e44cdba8e18a285ad0c33"
+    },
+    {
+      "manuscript_label": "lem:spectral-square",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Finite group of matrices in dimension six in characteristic 29.",
+      "hypotheses": "Contains the specified diagonal and cycle and is stable under the polarized involution.",
+      "conclusion": "A scaled coset square has simple spectrum avoiding the prime field.",
+      "cautions": "The scalar is fixed before choosing the element.",
+      "statement_digest": "a41ad3b73fb0b8e3e090c64bd05ec42ef9930d94da55ef830d35eac2c6fbf37e"
+    },
+    {
+      "manuscript_label": "lem:odd-functional",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Adjoint localized odd incidence class.",
+      "hypotheses": "Definite period data and middle-degree comparison.",
+      "conclusion": "Galois invariance and an integral equivariant test functional.",
+      "cautions": "Use the whole finite representation before collecting projections.",
+      "statement_digest": "c550797189c7af19ee930fbcf140c6653ee613453f259e782a3104e51c86289e"
+    },
+    {
+      "manuscript_label": "cor:companion-rank",
+      "coverage": "absent",
+      "declarations": [],
+      "objects": "Three companion twists and a common totally real abelian tail.",
+      "hypotheses": "Certified nonvanishing, continuation and reciprocity over the indicated base fields.",
+      "conclusion": "Zero central orders and rational 29-adic ranks for all tail characters and the indicated integral restriction isomorphism.",
+      "cautions": "No upper bound for the untwisted rank at 29 follows.",
+      "statement_digest": "55076698fa1949ba389dea6d1072d1ff219f00f44d80d78bca2593d429fdb43d"
     }
   ],
   "machinery": [
