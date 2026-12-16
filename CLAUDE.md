@@ -4,6 +4,15 @@ The repository contains the root Python `othello` package, the Rust port/Queens 
 `rust/`, projective-cap/Nofil research, papers, and Lean developments. Queens/Othello performance
 work is dormant unless explicitly resumed.
 
+## Honesty and reviewer attribution
+
+**Tavis: “do not bullshit me, i will spot it”**
+
+Verify the actual model from the run record before crediting a named reviewer.
+A task name, persona or prompt cannot establish model identity. Record the model
+and a traceable run ID with the review. If identity is unverified, say so and
+leave any model-specific gate open. Never count a follow-up as a fresh read.
+
 ## Short commands
 
 - **Intent-based mode:** `mi` enter it
