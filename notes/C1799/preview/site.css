@@ -158,3 +158,12 @@ nav a {white-space:nowrap}
 .word span {font-size:15px;color:var(--muted)}
 .word .changed {background:color-mix(in srgb,var(--rust) 9%,transparent)}
 .word .changed b,.word .changed span {color:var(--rust)}
+#absence .term {
+  color:inherit;font:inherit;display:inline;padding:0;border:0;cursor:help;
+  text-decoration:underline dotted var(--blue);text-underline-offset:.17em
+}
+#syndrome-definition {
+  position:fixed;z-index:12;width:min(360px,calc(100% - 24px));padding:14px 18px;
+  border:1px solid var(--muted);border-top:3px solid var(--blue);
+  background:var(--paper);color:var(--ink);font-size:18px;line-height:1.35;
+}

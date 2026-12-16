@@ -54,7 +54,7 @@ def generate(root, out, page, papers, paper_titles):
          'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. Across the whole network, thirty arcs meet at six such junctions. As the noise weakens, the clocks spend nearly all their time close to those six states.',
          'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
         (2, 'absence', 'Twelve missing points', 'Which words are hardest to correct?',
-         'A word has six positions, A to F, each holding a number from 0 to 10. A parity check gives zero for a valid word. Otherwise it gives a syndrome, a clue to which symbols need changing. Each point in the chart represents one syndrome direction.',
+         'A word has six positions, A to F, each holding a number from 0 to 10. Three checks on the word give its syndrome. Each point in the chart represents one nonzero syndrome direction.',
          'One change reaches a labelled point. Two changes can reach any other point on a line joining a pair. Draw all fifteen lines with the slider. The twelve points still circled in rust need three changes. Words that far from the code are called deep holes.',
          'Why the last twelve matter',
          'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
@@ -91,6 +91,9 @@ def generate(root, out, page, papers, paper_titles):
             <p>Multiplying a nonzero syndrome by any nonzero scalar leaves the minimum
             number of changes intact. Each dot represents ten such syndromes.
             Any three columns span the whole space, so three changes always suffice.</p></details>"""
+            def define_terms(text):
+                return re.sub(r'\bsyndromes?\b', r'<button class="term" type="button">\g<0></button>', text)
+            lead, inset = define_terms(lead), define_terms(inset)
         html.append(f'''<section class="exhibit" id="{key}">
 <div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
 <h2>{title}</h2><p>{lead}</p><p>{task}</p>{inset}

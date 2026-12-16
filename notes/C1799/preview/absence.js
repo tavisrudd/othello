@@ -66,6 +66,41 @@
       <button type="button" style="padding:0 10px"></button>
     </div>
     <div role="status" aria-live="polite" aria-atomic="true" style="margin-top:10px"></div>`;
+  const tip = document.createElement('div');
+  tip.id = 'syndrome-definition';
+  tip.setAttribute('role','tooltip');
+  tip.hidden = true;
+  tip.textContent = 'A syndrome is the result of checking a received word against the code’s rules. Here it’s three numbers. All zeros mean the word is valid. Otherwise, the numbers tell us which changes could fix it.';
+  document.body.append(tip);
+  let activeTerm;
+  function hideTerm() {
+    tip.hidden = true;
+    activeTerm = null;
+  }
+  function showTerm(button) {
+    activeTerm = button;
+    tip.hidden = false;
+    const box = button.getBoundingClientRect();
+    const left = box.left + (box.width-tip.offsetWidth)/2;
+    tip.style.left = Math.max(12,Math.min(left,document.documentElement.clientWidth-tip.offsetWidth-12))+'px';
+    tip.style.top = (box.top > tip.offsetHeight+10 ? box.top-tip.offsetHeight-8 : box.bottom+8)+'px';
+  }
+  function bindTerms(container) {
+    for (const button of container.querySelectorAll('.term')) {
+      button.setAttribute('aria-describedby',tip.id);
+      button.onpointerenter = e => { if (e.pointerType==='mouse') showTerm(button); };
+      button.onpointerleave = e => { if (e.pointerType==='mouse' && activeTerm===button) hideTerm(); };
+      button.onfocus = () => { if (button.matches(':focus-visible')) showTerm(button); };
+      button.onblur = () => { if (activeTerm===button) hideTerm(); };
+      button.onclick = () => showTerm(button);
+    }
+  }
+  bindTerms(home);
+  document.addEventListener('keydown', e => { if (e.key==='Escape') hideTerm(); });
+  document.addEventListener('pointerdown', e => { if (e.target!==activeTerm) hideTerm(); }, {passive:true});
+  window.addEventListener('scroll',hideTerm,{passive:true});
+  window.addEventListener('resize',hideTerm);
+
   const svg = host.querySelector('svg');
   const slider = host.querySelector('input');
   const [prev,next,jump] = host.querySelectorAll('button');
@@ -122,6 +157,7 @@
   });
 
   function showWord(mark, solution) {
+    hideTerm();
     choices.forEach((button,i) => button.setAttribute('aria-pressed', String(!!mark && distance(mark)===i+1)));
     if (!mark) {
       witness.innerHTML = '<p>Pick a point or choose a distance to see a word. Decoding uses all 15 lines.</p>';
@@ -129,14 +165,15 @@
     }
     const {support,word} = solution;
     const count = support.length;
-    const reason = count===1 ? 'A labelled point. One symbol accounts for the syndrome.' :
+    const reason = count===1 ? 'A labelled point. One change suffices.' :
       count===2 ? `On line ${pairName(support)}, away from the six vertices. Two changes suffice and one cannot.` :
       'Deep hole. No pair spans this point, so even the closest codeword differs in three places.';
     const cells = word.map((n,i) => `<div class="${n?'changed':''}"><span>${letters[i]}</span>
       <b>${n}</b><span>${n?'↓':'·'}</span>0</div>`).join('');
-    witness.innerHTML = `<div class="syndrome">Syndrome [${mark.p.join(':')}]</div>
+    witness.innerHTML = `<div class="syndrome"><button type="button" class="term">Syndrome</button> [${mark.p.join(':')}]</div>
       <div class="word" aria-label="Received word ${word.join(' ')}. A nearest codeword is all zeros.">${cells}</div>
       <p>${reason}</p>`;
+    bindTerms(witness);
   }
   svg.setAttribute('aria-label','Syndrome directions. Select a point to see a nearest codeword, or use the distance buttons below.');
   svg.addEventListener('click', event => {
