@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1713
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1709 proves the lower bound. Continue thm:division-degree at the converse construction, through the two integral cocycles.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27cd9-60af-7712-8ab7-d9f3177a13fe
+:ADDED: [2026-12-15 Tue 20:15]
+:DEPENDS_ON: C1709
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1709 [2026-12-15 Tue 20:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1713 — Realize the sharp division degree by a stabilizer field in sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cd9-60af-7712-8ab7-d9f2fa2b6011
+:ADDED: [2026-12-15 Tue 20:15]
+:END:
+
+Realize the sharp division degree by a stabilizer field in sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cd9-60af-7712-8ab7-d9f133e327ee
+:ADDED: [2026-12-15 Tue 20:15]
+:END:
+
+Own notes/C1713 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Realize the sharp division degree by a stabilizer field in sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27cd9-60af-7712-8ab7-d9f06e7886dd
+:ADDED: [2026-12-15 Tue 20:15]
+:END:
+
+At sym5_fano_family.tex:1250–1254 prove attainment for the two
+chosen directions under the arithmetic inputs of [[file:../C1709/index.org][C1709]].
+Leave the exclusion of additional directions to the next step.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+  Reuse TavisRudd.Papers.Sym5FanoFamily and the existing pinned package.
+- [ ] Define the affine zero stabilizer for both reductions. Identify
+  its left cosets with pairs of residue classes using the cocycle law
+  and joint surjectivity. Do not assume a normal stabilizer.
+- [ ] Prove closedness and construct an actual finite intermediate
+  field of degree s⁶, including zero exponents. Show that dividing
+  gives continuous integral cocycles and the C1709 class equalities.
+- [ ] Guarded leaves, aggregate and clean replay. Extend PaperFacing
+  and Verification.AxiomAudit, compare each type and axiom list, apply
+  notes/formal-annotation-conventions.md and test passage drift.
+  Keep thm:division-degree a fragment with explicit inputs.
+- [ ] Sol and Terra review frozen math. Resolve and recheck. Fresh
+  Astra or Fable for cold journal reports per C1681. Record replay
+  evidence, dispositions, ej + tt and mystery ledger. c check and commit.
