@@ -1,0 +1,165 @@
+#+title: C1742 · Angular testing and scalar K-prime laws
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27fdf-db0e-70cb-a218-9cd6b6acccf2
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+0 of 5 external sources read at full text. All five are partial reads
+with locations below. Internal target read in full, notes/C1741/report.org
+at 568340d46. This is a targeted comparison for a private research decision.
+No public novelty verdict, ledger change or forward-citation claim.
+
+The strongest overlap is an exact distributional reduction. Even the
+finite polynomial of one parity before subset averaging is accessible
+from a published density by a standard transformation. Treat it as a
+consequence. The candidate contribution to check further is the effect
+of the subset average on that polynomial, with its decision consequences.
+I found no statement of the mixed four-row sign or balanced five-row
+ordering in the passages checked. This leaves priority open.
+
+* Scalar comparison
+:PROPERTIES:
+:ID: org:01a27fdf-db0e-70cb-a218-9cd5341bd06e
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+The following identification and transformation are the auditor's
+inferences from C1741 and sources L and D. They do not attribute the
+validation experiment or the truncation observation to either source.
+
+For a fixed subset S let m²=k(1−k/n), e=−(1_S−k1/n)/m, u=e·U,
+p=n−1 and v=B/D. Conditional on R and S, C1741's centred Gaussian
+has mean 2amR/D along e with variance v there. Perpendicular coordinates
+in the centred subspace are independent standard normals. Thus
+\[
+ X=\sqrt{(p-1)/v}\,u/\sqrt{1-u^2}
+ \quad\text{has law}\quad K'_{h,p-1}(2am\sqrt{h/B},1).
+\]
+Indeed given R/√D distributed as χ_h, this is a noncentral t with p−1
+degrees of freedom and noncentrality (2am/√B)(R/√D), exactly L §2.2(3).
+The remaining direction is uniform by axial symmetry. This is an exact
+description of a component, with S still latent in the actual test.
+
+As a check on scope, put b=4a²m²/B, w=1+bu², z=bu²/w. In L §2.5 use
+q=h, r=p−1 and noncentrality parameter √(hb). Change density from
+X to u, divide by the uniform coordinate density proportional to
+(1−u²)^((p−3)/2), and split the series at j=2i+ε. Up to constants
+independent of u for each ε in {0,1}, the resulting terms are
+\[
+ u^\epsilon w^{-(p+\epsilon)/2}
+ {}_2F_1((h+\epsilon)/2,(p+\epsilon)/2;1/2+\epsilon;z).
+\]
+Here r+X²=r w/(1−u²) and the two gamma factors in the series supply
+the two upper parameters. D cancels the w power and replaces the
+first parameter by (1+ε−h)/2 and the argument by −bu². For ε of the
+parity of h−1 this terminates, giving degree at most h−1 in u.
+This comparison integrates out L, the sample length in C1741.
+
+Averaging the axes is essential. Their first moment vanishes and their
+second moment is isotropic. For h=2 this kills the odd part and for
+h=4 it leaves a multiple of P₃. For balanced k the axes are antipodal,
+so h=1,3 give a uniform law and h=5 requires the fourth subset moment
+and its sign. The four-row decision compares reflections, including
+the strength-matched complementary pair. It is no general optimality
+claim for skewness against a uniform null. The five-row ordering is
+for the balanced angular experiment. Neither conclusion follows from
+a local score result alone.
+
+* Read depths and provenance
+:PROPERTIES:
+:ID: org:01a27fdf-db0e-70cb-a218-9cd414b970f5
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+PDF access via shared lit-search cache, pdftotext extracts. Cache keys
+and SHA-256 below. No claims about unread editions.
+
+- L · partial · B. Lecoutre, Two useful distributions for Bayesian
+  predictive procedures under normal models, published 1999. Read
+  §2.1 opening, §2.2 characterizations (1)–(3), p.97 displayed
+  representations and §2.5 opening density and proof setup. Checked
+  the density against the PDF page image p.98. Retrieved from
+  https://eris62.eu/telechargements/1999Lecoutre-TwousefuldistributionsforBayesianpredictiveproceduresundernormalmodels.pdf
+  Key 10.1016/S0378-3758(98)00231-6
+  553787e8b25d9270c35529da4fbd0a05820baa8e35382d1720147dc54ba3d38f
+- D · partial · NIST DLMF, online HTML as served on audit date,
+  §15.8(i) principal values and equation 15.8.1, second transformed
+  expression. Same lower parameter on each side, so normalization
+  cancels. Browser access https://dlmf.nist.gov/15.8#E1
+  (HTML reference, outside the PDF cache).
+- T · partial · A. Takemura, M. Matsui and S. Kuriki, Skewness and
+  kurtosis as locally best invariant tests of normality. Preprint v1,
+  iid setup and positive scale action, Corollary 1 with following
+  fixed-n remark and opening discussion of negative scales. Source
+  https://arxiv.org/pdf/math/0608499
+  Key arXiv:math/0608499
+  7bd14b2f0a35235b0de4da10be38a36d132711ecbbed02b105340180ac84f8a9
+  Under regularity conditions, cubic and even quartic scores yield
+  locally best invariant skewness and kurtosis tests respectively.
+  Fixed sample size does not remove locality. C1741 mixes dependent
+  coordinates and its sign test requires oriented observations.
+  Allowing negative scales would identify the two orientations.
+- A · partial · A. Azzalini and G. Regoli, Some properties of
+  skew-symmetric distributions, published version, Proposition 3
+  clauses (a)–(e). Source
+  https://www.ism.ac.jp/editsec/aism/pdf/10463_2011_Article_338.pdf
+  Key 10.1007/s10463-011-0338-5
+  79e31812094d7ebabff6e6e10733cf87fcb9bb5ba81769415525fee6aabf07a8
+  Common symmetrization and equality in law of even transforms
+  are linked for Euclidean densities. The analogous observation
+  on the sphere follows by pairing antipodes. Identifying the odd
+  component as a particular cubic requires more.
+- P · partial · D. Herrera-Esposito and J. Burge, Projected Normal
+  Distribution: Moment Approximations and Generalizations. Preprint
+  v1, opening definition of radial projection. Source
+  https://arxiv.org/pdf/2506.17461
+  Key arXiv:2506.17461
+  828febc7514c669879d36a964eb1e2152176b992b1fc13ccae6b52a4b525a9a8
+  This definition applies conditionally on R,S in centred coordinates.
+  Integrating over R and S creates a mixture. No inference about
+  its decision properties from the definition.
+
+* Search and coverage
+:PROPERTIES:
+:ID: org:01a27fdf-db0e-70cb-a218-9cd3bab87f5b
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+Web search on 2026-12-16, one query per short response, no domain or
+recency filters beyond the literal queries. Re-screened the first eight
+result header lines per response containing “(https://” (160 entries
+including repeats), using titles and URLs, selected snippets for leads.
+Manual discriminator for promotion was a direct match to projected
+Gaussian definition, antipodal invariance, skewness or kurtosis
+optimality, an explicit normal plus chi over chi representation or
+the exact transformation needed for its density. Favoured a primary
+formula or theorem per comparison. No inference from individual omitted
+hits or from engine counts. All queries returned headers. No citation
+graph enumeration. MathSciNet NOT COVERED (institutional access),
+Google Scholar NOT COVERED (automation restrictions), zbMATH and
+citation services outside this pass. All five selected sources reached.
+The main residual gaps are follow-up work on K-prime transformations,
+exact finite group mixtures and the literature outside the ranked
+window. No exclusion of independent derivations under other names.
+
+#+begin_example
+Q0 locally best invariant tests skewness kurtosis Takemura
+Q1 projected normal distribution skew normal projected directional chi skew normal multivariate
+Q2 selection distributions perturbation symmetry skew symmetric densities odd parts Azzalini
+Q3 exact most powerful skewness kurtosis test normal mixture finite sample invariant
+Q4 "chi" "skew-normal" chi mixing normal half-normal chi distribution convolution skew normal chi-normal
+Q5 skewness kurtosis normality test "uniformly most powerful" finite mixture alternative outliers sample kurtosis
+Q6 projected skew normal angular directional distribution hypersphere skewness symmetry projected skew-normal
+Q7 gaussian mixture random subset sign skewness kurtosis optimal test matched filter MIMO validation residual
+Q8 Azzalini Regoli Some properties skew symmetric arxiv doi
+Q9 projected normal distribution density radial integral multivariate arxiv directional Wang Gelfand doi
+Q10 "mean mixtures" normal chi distribution skew-normal chi degrees freedom arxiv
+Q11 noncentral t density even odd hypergeometric finite polynomial integers parity
+Q12 projected normal density even odd part parity polynomial angular gaussian antipodal moments
+Q13 "chi" normal mean mixture "chi distribution" normal skew chi normal convolution integer closed form
+Q14 K prime Lecoutre K-prime distribution chi normal pdf even odd hypergeometric
+Q15 K-prime distribution density Lecoutre hypergeometric K prime chi square ratio conditional normal arxiv
+Q16 lambda prime distribution K prime distribution density pdf hypergeometric skewness moments
+Q17 "K-prime" distribution angular symmetry parity polynomial finite sums probability density Lecoutre
+Q18 "K-prime" distribution skewness invariant tests samples kurtosis MIMO projection
+Q19 site:dlmf.nist.gov Pfaff transformation 15.8.1
+#+end_example

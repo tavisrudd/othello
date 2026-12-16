@@ -1,0 +1,187 @@
+#+title: C1743 · Finite confusion graphs and the C1740 deletion argument
+#+date: 2026-12-16
+
+* Scope and verdict
+:PROPERTIES:
+:ID: org:01a27fdf-e9f0-76d4-92e0-fc0fe296361f
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+
+One internal record read at full text. Zero of five external papers read at
+full text. This is a directed check of the mathematical argument and selected
+antecedents. No priority verdict, cold read, model credit or release clearance.
+Run record and model unverified.
+
+- Internal target, depth =full text=. Local notes/C1740/report.org, ebc868a04,
+  blob 76996865e5b60733ced198b68ce9f5ae83af7718, all sections. I checked the
+  claims for represented columns as stated, taking the cited port identity and
+  reconstruction input as hypotheses. I did not verify those imports or the
+  external provenance of the baseline. The descriptions of the model below
+  follow C1740.
+- The finite one-bundle result and deletion seeds hold. A linear retraction
+  sharpens the success argument below. The external comparisons concern the
+  specific statements inspected. They leave priority open.
+
+* Checks
+:PROPERTIES:
+:ID: org:01a27fdf-e9f0-76d4-92e0-fc0e45960993
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+
+- The fundamental circuit uses only basis labels aside from its demand.
+  Thus an off-basis share can be left free even if its siblings refer to
+  unknown mains. Those siblings are fixed as symbols. With an intact encoder,
+  the m independent differences have disjoint nonempty share supports, giving
+  surjectivity together with the independent parities. The success count uses
+  uniform assignments and joint correctness.
+- For lost main f, C minus f contains i and extends to a basis. Every surviving
+  helper for that request is already fixed. After i is decoded the ordinary
+  basis order works. For a main missing a share the main is itself immediately
+  decodable. For a missing sibling, extending C minus i excludes i. Off-basis
+  labels other than i need no help from i, so the second free sibling becomes
+  decodable before i. The one-symbol penalty survives redesign in all cases.
+  For the last ledger bullet on main losses, keep the restriction to removed
+  circuit mains. Sending a basis of affected demands recovers each affected
+  main via the parities, enough to use the intact difference and siblings.
+- For the one-bundle lower bound i belongs to B. No outside decoder used
+  by the order needs an i-share. This disjointness is about broadcast sets
+  on assignments, independent of the encoder. For the masked upper bound
+  the alphabet need only have a cyclic labeling, since a single vertex
+  already forces Q values. At zero error the conditional-error argument
+  should simply use the exact result, avoiding division by zero in Markov.
+  A bundle with no vertices is excluded by the circuit hypothesis.
+
+* Strengthening from the check
+:PROPERTIES:
+:ID: org:01a27fdf-e9f0-76d4-92e0-fc0df4a6c17c
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+
+Here is my deduction. Let I be an independent set of changed labels. Replace
+only their sibling graphs, with H the disjoint union of the replacements.
+Write D for its vertex count and b=2m−r−|I|. Join N=Q^b copies of the confusion
+graph of H, putting every possible edge between distinct copies. A confusion
+edge means two words agree on one receiver's side information and disagree
+on its demand. The join is a linear retract of the full instance's confusion
+graph in the following coordinates.
+
+Take as copy index the parities and differences at labels outside I. Inside
+a copy use the changed shares, translating just the first share at each
+i in I by adding Z_i. Call this linear map F. A confusing pair with different
+indices maps to an edge. With equal indices, outside receivers are resolved
+by their original decoders. A confused main in I has identical shares there,
+so the translated first coordinate differs and all its within-bundle helpers
+agree. For a confused share in I the circuit mains and parities determine
+the same Z_i, hence translating preserves its confusion. This proves edge
+preservation. Arbitrary edges of side information across changed bundles
+would invalidate this argument.
+
+Extend I to B. Fix the ordinary basis seed with no shares fixed at I.
+Each slice is a copy of the join under F. Indeed the fixed seed and index
+determine all mains and outside shares by fundamental decoding. Counting
+the b free outside symbols makes this a bijection onto indices, and the
+translations are invertible. For distinct indices, the first unequal
+outside variable in decoding order has identical receiver information
+on both words, proving adjacency. Within an index the outside variables
+are fixed, so adjacency is precisely H confusion. Composing F with the
+inverse on the zero-seed slice gives a linear retraction.
+
+Let a(k) be the maximum number of vertices inducing a k-colorable subgraph
+of the H confusion graph, with a(0)=0. For budget M, optimal uniform joint
+success equals
+\[
+  (N Q^D)^{-1} \max_{k_j\ge0,\ \sum_{j=1}^N k_j\le M}
+                         \sum_{j=1}^N a(k_j)
+\]
+with integral budgets. Correct words admit the broadcast coloring and any
+partial coloring gives consistent decoders on its domain. A join requires
+disjoint palettes. Restrict to each seed slice for the upper bound, then
+pull back an optimal partial coloring along F for equality since all slices
+are bijective. No concavity assumption is needed. This also recovers the
+zero-error formula with K_H for the whole disjoint union. It does not
+factor K_H into the individual costs.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27fdf-e9f0-76d4-92e0-fc0cbd185834
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+
+Web search, 2026-12-16. The six substantive queries were
+
+#+begin_example
+site:arxiv.org index coding critical graphs edge deletion unicast
+site:arxiv.org index coding generalized lexicographic product confusion graphs capacity
+site:arxiv.org index coding groupcast multiple unicast reduction Maleki shares
+site:arxiv.org "index coding" "groupcast" unicast equivalence nonlinear reduction 2026
+site:arxiv.org "index coding" "confusion graph" lexicographic product chromatic number finite length
+site:arxiv.org "index coding" critical side information arcs MAIS symmetric rate critical graph
+#+end_example
+
+I inspected the first three arXiv link headings or fragments per query in
+the first three searches and the first five per query in the last three
+(24 positions including duplicates). Hand selection by title or fragment
+for criticality, lexicographic capacity, groupcast equivalence, fractional
+graph methods or nonlinear unicast. Supplementary discovery queries, with
+no independent weight, were
+
+#+begin_example
+"Critical Graphs in Index Coding" arxiv
+"Generalized Lexicographic Product" index coding arxiv Arbabjolfaei
+"Index coding" Maleki Jafar groupcast arxiv interference alignment
+#+end_example
+
+No citing sets counted. No access failures among the five selected PDFs.
+MathSciNet, Google Scholar, zbMATH and citation graphs NOT COVERED. Further
+reductions, alternate versions, other terminology and later work remain
+open. No novelty statement or change to a ledger verdict.
+
+* Sources and comparisons
+:PROPERTIES:
+:ID: org:01a27fdf-e9f0-76d4-92e0-fc0bdce6cdb0
+:ADDED: [2026-12-16 Wed 10:21]
+:END:
+
+All five are arXiv preprints fetched as PDFs from https://arxiv.org/pdf/
+with the numeric ID appended, ingested in the shared cache and inspected
+via its text extractions. Line references are to those extractions. The
+application to C1740 in each comparison is my inference.
+
+- Critical Graphs in Index Coding, depth =partial=, arXiv:1312.0132v2,
+  key arXiv:1312.0132, SHA-256
+  b875d5af1e9da664b72d391bf82b981e8dabca493f1c16a5f27366e4397079c0.
+  Definition 5, Theorem 4 statement, Theorems 5–7 statements
+  (157–165, 334–336, 341–361, 381–385). The U consequence is symmetric
+  rate criticality, with an explicit cost increment. Theorem 6(b) replaces
+  vertices by cliques with uniform external neighborhoods. Distinct circuit
+  shares at i see different external mains. Theorem 7(a) gives a necessary
+  structural condition for groupcast criticality in the indicated regimes.
+- Generalized Lexicographic Products and the Index Coding Capacity,
+  depth =partial=, arXiv:1608.03689v2, key arXiv:1608.03689, SHA-256
+  b21df8edc75c1a0abd817b8eca83ac7c550197c4339a12749d6544a9e40024e5.
+  Definition at 230–237 and Theorem 1 at 302–311. Capacity-region
+  composition uses all-or-none edges between components. The partition
+  taking the changed bundle as a single component fails this condition
+  whenever two different circuits occur there.
+- Structural Properties of Index Coding Capacity Using Fractional Graph
+  Theory, depth =partial=, arXiv:1504.06761v1, key arXiv:1504.06761,
+  SHA-256 574eef2c4c943a54607573b94f0502b4b8a81e5023eb889f388b3c7dbd57027f.
+  Theorem 2 opening and proof at 465–471, 505–522. A complete one-way
+  cut gives a lexicographic confusion graph in the proof. A join of copies
+  is itself the special case with complete first factor. Here each seed
+  slice has that product structure although the original side information
+  crosses the bundle boundary in both directions.
+- Index Coding – An Interference Alignment Perspective, depth =partial=,
+  arXiv:1205.1483v1, key arXiv:1205.1483, SHA-256
+  fe95e91012add75b10f6d5397a8ce63b94e48d264a7d9ad8713f4e3faa90f13a.
+  Construction 1 opening and formula fragment (1014–1018, 1042–1050),
+  Theorem 2 properties (1069–1087). The stated general implication
+  uses complementary auxiliary rates, with equivalence for linear coding.
+  This does not directly give the equal-alphabet arbitrary-encoder converse.
+- Broadcast Rate Requires Nonlinear Coding in a Unicast Index Coding
+  Instance of Size 36, depth =partial=, arXiv:2102.01526v2,
+  key arXiv:2102.01526, SHA-256
+  9603d1c71c66a9fb7920e78384728e36a3d4ee393cf29aefb0b879e060259952.
+  Introduction, lines 54–69 only. It explicitly flags the asymmetry
+  of an earlier conversion. This is contextual evidence only. I draw
+  no conclusion about the paper's constructions from this paragraph.
