@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1723
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Combine C1720 saturation and C1718 basis transport for actual submodules of rational H¹ with finite quotient.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27d1e-bb4e-71b2-8dd3-40f7b16b9bc2
+:ADDED: [2026-12-15 Tue 21:31]
+:DEPENDS_ON: C1720
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1720 [2026-12-15 Tue 21:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1723 — Realize actual finite-index extensions in the cohomology plane of sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d1e-bb4e-71b2-8dd3-40f66be0efe8
+:ADDED: [2026-12-15 Tue 21:31]
+:END:
+
+Realize actual finite-index extensions in the cohomology plane of sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d1e-bb4e-71b2-8dd3-40f5c20c685a
+:ADDED: [2026-12-15 Tue 21:31]
+:END:
+
+Own notes/C1723 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Realize actual finite-index extensions in the cohomology plane of sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27d1e-bb4e-71b2-8dd3-40f49e4c7d4c
+:ADDED: [2026-12-15 Tue 21:31]
+:END:
+
+Connect [[file:../C1720/index.org][C1720]] and [[file:../C1718/index.org][C1718]]. Start with X,Y the actual rational H¹
+classes of the initial integral cocycles. For Λ their p-adic integer
+span and M a larger submodule in rational H¹ with finite quotient,
+interpret the degree and exactness assertions inside that plane.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+  Use TavisRudd.Papers.Sym5FanoFamily, the existing pinned package.
+- [ ] Under ModuleCat.Algebra take N = Λ.submoduleOf M. For the two
+  independent classes, restrict scalars, use Module.Basis.span and
+  map the basis via (Submodule.submoduleOfEquivOfLe h).symm. Identify
+  its values with X,Y. Finite quotient forces M into the rational plane
+  by multiplying by the quotient order.
+- [ ] Show rationalClass j hj (family E b c n) is the actual image of
+  n in H¹ for every n in N. Use E.sum_repr and scalar compatibility.
+  Derive exact M membership from the adapted bases, retaining one
+  field and the actual index. Avoid assuming the conclusion as a
+  coordinate comparison hypothesis.
+- [ ] Relate the restricted cocycles to restriction of global classes
+  and quantify integrality over the given lattice. State any gap in
+  that comparison explicitly. Separate ordinary and continuous H¹,
+  Selmer conditions, exceptional parameters and arithmetic inputs.
+- [ ] Guarded leaves, aggregate, trace and clean replay. PaperFacing,
+  Verification.AxiomAudit, exact types and axioms, scoped claim
+  digests and drift tests per notes/formal-annotation-conventions.md.
+- [ ] Sol and Terra review frozen proofs. Resolve and recheck.
+  Fresh Astra or Fable for cold journal reports per C1681. Record
+  evidence, dispositions, ej + tt, mystery ledger. c check and commit.
