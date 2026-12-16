@@ -1,0 +1,208 @@
+#+title: The integral functional on the old levels
+#+date: 2026-12-15
+
+* Fixed data
+:PROPERTIES:
+:ID: org:01a27c9d-ec22-74a8-9d96-acafc53eb6d8
+:ADDED: [2026-12-15 Tue 19:10]
+:END:
+
+Use the definite groups and neat paired levels of
+[[file:../C1690/quadratic-base.org][the quadratic correction]]. Write \(D_i\) for the free counting
+lattices on the two old sets, with \(i=0,1\) denoting ranks
+six and seven. Use the adjoint eigencharacters of
+[[file:../../papers/sym5-fano-selmer/sections/06c-odd.tex][the counting convention]]. On the even side we can label
+a vector by its companion \(g'\), since \(g=\nu(\det)g'\)
+is an integral isomorphism. In those coordinates the table
+of a marked graph carries the sign explicitly.
+
+Take the saturated exact test lattices \(M_i\subset D_i\)
+in the selected characteristic-zero spaces. At a minimum
+one may take the intersections with the chosen full finite
+copies of the construction. For the larger exact spaces use
+all fixed good adjoint eigenconditions, including inert ones
+at prospective moving places, and retain every additional
+hypothesis used on that side. The even vertex evaluation
+uses only the scalar spherical action at the moving place,
+the retained split equations and the indicated localization.
+The odd fixed-vector argument has a separate Galois condition.
+Nothing here asserts that congruence eigenvectors appearing
+only modulo a power lift to these lattices.
+
+* The exact quotient without a multiplicity assumption
+:PROPERTIES:
+:ID: org:01a27c9d-ec22-74a8-9d96-acae60ca1726
+:ADDED: [2026-12-15 Tue 19:10]
+:END:
+
+For each definite class x on the common marked level write
+\(y(x),z(x)\) for its two images at the original levels.
+Take the basic pair of [[file:../C1703/local.org][the local calculation]]. Define
+\[
+ C_\gamma=\sum_{\gamma(x)=\gamma}
+       \nu(\det x)[y(x)]\otimes[z(x)]\in D_0\otimes D_1 .
+\]
+At fixed levels these are ordinary integer matrices. No
+inverse group order occurs. For the mixed matrix C sum
+them with coefficients \(\log_1\gamma_1\log_2\gamma_2\)
+modulo \(\varpi^m\), \(m=en\). One can use arbitrary integer
+lifts of these coefficients. Use the binomial of the sum
+in place of their product only after the lower terms have
+been killed at the specified cost.
+
+Put \(L_i=M_i^\perp\) in the integral counting lattice.
+For a kernel of simultaneous adjoint equations, this is
+exactly the saturation of the sum of the images of the
+transpose equations. Indeed over the fraction field the
+annihilator of an intersection of kernels is the sum of
+the row spaces. Only finitely many rows are needed by
+finite dimension. Saturating takes the integral intersection.
+Restriction \(D_i\to M_i^*\) is onto since \(D_i/M_i\)
+is free. Consequently the exact universal quotient is
+\[
+ W=(D_0/L_0)\otimes(D_1/L_1)=M_0^*\otimes M_1^*.
+\]
+Reduction of this free quotient, rather than the possibly
+larger kernel of the equations after reduction, tests the
+chosen lifts. Equivalently the entire discarded space is
+\(L_0\otimes D_1+D_0\otimes L_1\), already saturated.
+
+In \(R=\mathcal O/\varpi^m\) the attainable mixed values
+form the content ideal of the image of C in \(W_R\).
+Indeed in any bases the entry of least valuation is
+attained by a pair of basis vectors, and scaling one vector
+gives every multiple. Optimizing over primitive vectors
+still gives that minimum. If A,B are the column matrices
+of integral bases of the two sublattices in the old sets,
+the test is the least entry valuation of \(A^t C B\).
+Write it as c, capped at m. At the guaranteed cost \(h_0\)
+the surviving ideal is exactly \((\varpi^{\min(m,h_0+c)})\).
+Thus a unit test uses reduction of the saturated bases,
+and a positive valuation test needs only their images
+through precision \(m-h_0\) when this is positive. The
+fixed cost is a sufficient price for the prescribed law,
+not a claim of optimality for arbitrary coefficient maps.
+
+* One old test pair for a whole family of marked primes
+:PROPERTIES:
+:ID: org:01a27c9d-ec22-74a8-9d96-acade748c244
+:ADDED: [2026-12-15 Tue 19:10]
+:END:
+
+There is a stronger reduction which avoids building these
+matrices on each fixed pair of irreducible copies. Let S be
+the finite set of finite k-places where the two fixed levels
+or vectors need not be spherical, including all level
+refinements and the support of the old construction. In
+the quadratic-base choice the sign character is trivial on
+the entire local group at these places. Keep 29 spherical.
+Require both ray characters trivial on the *whole* determinant
+group at S. This is an additional restriction on the marked
+primes, not an implication of unramifiedness.
+
+Such a subfamily remains available with the prescribed two
+elliptic rows. In the solvable field prescription of
+[[file:../C1690/two-place.org][the auxiliary fields]] add generators of principal prime-to-29
+powers of all primes over S and their conjugates to the
+finite radical list. This kills the ray labels of the
+uniformizers as well as the units. The full affine perfect
+subgroup survives the solvable restriction. One can include
+the sign extension too. This gives no assertion of moment
+nonvanishing on the smaller family.
+
+Fix one embedded irreducible automorphic copy on each
+side in the companion coordinates. Allow every fixed-level
+vector in these copies. Let P be their old unmarked *unsigned*
+counting period. For every marked label, the signed counting
+form \(C_\gamma\) on the two spaces is proportional to P
+provided P is not identically zero there. This is true in
+characteristic zero before taking a moment or reducing.
+
+Indeed, fix the spherical vectors outside S, translating
+the odd vector at the marks as prescribed. Write each
+counting sum as the corresponding adelic integral times
+a constant fixed by the level. Neatness makes the coset
+volumes equal, and the real vectors are trivial. This
+rewriting is used only over characteristic zero. The mask
+and sign are invariant under right translation by
+\(\prod_{v\in S}U(V_6)(k_v)\). The translations at the
+marks commute with this group. Varying arbitrary smooth
+vectors at S now gives a diagonal invariant bilinear form,
+including for P with no mask, sign or marked translation.
+
+For each factor the space of these forms has dimension
+at most one by Aizenbud, Gourevitch, Rallis and Schiffmann,
+[[https://arxiv.org/abs/0709.4215][Multiplicity one Theorems]], Theorems 1 and 1′
+(nonarchimedean characteristic zero, split general linear
+pair or Hermitian pair of consecutive dimensions). Apply
+the Hom statement with the smooth contragredient on the
+smaller group. The image lies in the smooth dual since a
+vector on the larger group is fixed by an open subgroup.
+Freezing all but one pair of factors in turn proves the
+product bound. The vectors outside S are fixed up to
+scalars by spherical uniqueness. This proves the claim.
+The source was checked in the shared cache, arXiv:0709.4215v1,
+SHA-256 =3f197be72e37579768c85bbe87e65c5ffd5da7346c862afcb5bb546edfa9cf58=.
+
+Work in algebraic copies over a sufficiently large coefficient
+field, as in the definite construction. Proportionality
+descends by the vanishing of two-by-two minors of flattened
+coefficient arrays. If needed, obtain algebraic copies by
+splitting the finite-dimensional image of the rational
+full level Hecke algebra over an algebraic closure. It is
+semisimple in characteristic zero by the counting adjoint,
+and each simple summand on fixed vectors generates its
+corresponding irreducible copy in the tower. A nonzero
+original period selects at least one pair with P nonzero
+by expansion in these copies.
+
+Take a pair \(g_*,f_*\) attaining the least valuation of P
+on the two copy lattices, by the entry argument above. Put
+\(P_*=P(g_*,f_*)\). Then
+\[
+ C_\gamma(g',f)=
+    \frac{P(g',f)}{P_*}\,C_\gamma(g_*,f_*) .
+\]
+The ratio is integral for every pair. Equivalently this is
+the cross-product identity with \(P_*\) cleared in
+characteristic zero and P normalized to primitive content
+before any reduction. It does not divide a modular sum by
+a nonunit. The same pair therefore gives the optimum for
+every label, every linear combination of labels and every
+admissible marked pair in this subfamily. The primitive
+form \(P/P_*\) need not have matrix rank one. It is the
+*space of forms* that has dimension one. Even on a block
+where P vanishes, the space of marked forms has dimension
+at most one by the same Hom argument, but P cannot then
+serve as its reference.
+
+* What congruences can change
+:PROPERTIES:
+:ID: org:01a27c9d-ec22-74a8-9d96-acacb45d8b5a
+:ADDED: [2026-12-15 Tue 19:10]
+:END:
+
+Let \(M_i'\) be the direct sum of intersections with a
+chosen decomposition of the exact space into copies. Put
+\(a_i=\min\{a:\varpi^a M_i\subset M_i'\}\). For the
+uncapped minimal valuations on the combined lattices and
+on the separated copies, respectively, one has
+\[
+ c\le c'\le c+a_0+a_1.
+\]
+Apply the bilinear form to the inclusions and to a pair
+attaining the minimum. At finite depth truncate the upper
+bound at m. In separated bases let U,V be the inclusion
+matrices into the full bases. Then the separated matrix
+is \(U^t(A^t C B)V\). To recover the full one use inverse
+matrices over the fraction field on integral lifted data,
+or work to extra precision \(a_0+a_1\) before division.
+One must use coherent lifts of the *same* C. Working
+directly on the saturated bases avoids this extra precision.
+
+This identifies two separate possible improvements, a
+more primitive old period vector within a copy and gluing
+across copies. On a single distinguished pair the former
+is exhausted by the old unsigned optimum. It cannot remove
+a zero of the remaining signed scalar. Neither the unsigned
+mass nor local uniqueness evaluates that scalar.
