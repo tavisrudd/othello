@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1757
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1747 update for C1748 and thm:quadratic-transfer. The restriction-corestriction composite is zero mod 29.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state TODO → STARTED [2026-12-16 Wed 12:07]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 13:05]
+  Note: Verify primitive restriction and audit full detector statements
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -39,53 +43,60 @@ Prove primitivity under restriction through degree 58 for sym5-fano-selmer
 
 Own notes/C1757 and papers/sym5-fano-selmer/lean/. Coordinate with C1748 before touching shared files. No release, manuscript, policy or mirror edits.
 
-* TODO Prove primitivity under restriction through degree 58 for sym5-fano-selmer
+* DONE Prove primitivity under restriction through degree 58 for sym5-fano-selmer
 :PROPERTIES:
 :ID: org:01a27ff8-10c3-733c-9056-ddd5bcdc8c68
 :ADDED: [2026-12-16 Wed 10:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 From [[file:../C1747/index.org][C1747]], [[file:../C1748/transfer-brief.org][the coordinated brief]] and 00fa3e600,
 sections/06f-transfer.tex:66–76, 227–239. Start with the restriction
 lemma independently. Check the integrated revision before claim changes.
 
-- [ ] For H normal in G, suppose A has no H-invariants. Subtract
+- [X] For H normal in G, suppose A has no H-invariants. Subtract
   the global principal cocycle with the same correcting vector as
   the restricted one. Compare t(hg) with t(g(g⁻¹hg)) to force all
   values H-fixed and zero. Deduce injectivity of restriction on H¹.
   Test against H trivial in C₂₉ with trivial F₂₉ coefficients.
-- [ ] Give the finite-level version on T/29ⁿT from −I in the subgroup
+- [X] Give the finite-level version on T/29ⁿT from −I in the subgroup
   image and invertibility of two. Preserve a nonzero reduction
   through degree 58 despite the composite being zero mod 29.
   Keep normality, image, torsion-free lattice and continuity explicit.
   Separate the compactness argument choosing a primitive class.
-- [ ] For the two-sign descent, prove vanishing from both eigenspaces
+- [X] For the two-sign descent, prove vanishing from both eigenspaces
   using the projectors at odd p. Preserve twisting, period, local
   conditions, restriction comparisons and the V/T invariant argument
   as separate obligations. Do not infer transfer from the fixed example.
-- [ ] Compare with sym5-fano-family Restriction.coboundary_of_vanishing.
+- [X] Compare with sym5-fano-family Restriction.coboundary_of_vanishing.
   There the kernel acts trivially, here its fixed module vanishes.
   Do not introduce a package dependency.
 
-- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+- [X] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
   and matching dossiers before proof work. Follow papers/style-guide.md
   for manuscript work and notes/formal-annotation-conventions.md
   before touching any map or macro. Preserve the per-paper pin.
-- [ ] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
+- [X] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
   import-only PaperInterface and Verification.AxiomAudit. Give public
   statements docstrings with exact conventions, evidence and limits.
   Prefer explicit hypotheses. For a missing classical theorem only,
   isolate any interim import with pinpoint citation, dependent terminals,
   exact axioms and removal plan. No unchecked data or project conclusions.
-- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+- [X] Guarded leaf builds then aggregate and exact trace. Compare
   elaborated types and every declaration's printed axiom list. Map
   statements and proofs to the same semantic labels via the approved
   macros and hashed claims. Keep assumptions, method and gaps visible.
   Exercise drift tests, source and captured-log modes and reader views.
   Separate certificate correctness from semantics and completeness.
-- [ ] Freeze for named directed review. Verify actual model and run ID
+- [X] Freeze for named directed review. Verify actual model and run ID
   from execution records. Record findings, fixes and recheck. For cold
   review use a fresh verified Astra or Fable with full journal brief
   per AGENTS.md. Keep independent contexts distinct from model diversity.
-- [ ] Review owned closure, clean guarded replay, dated report with
+- [X] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+[[file:2026-12-16-report.org][Proof boundaries, referee disposition and clean replay]].

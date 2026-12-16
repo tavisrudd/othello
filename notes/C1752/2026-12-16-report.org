@@ -116,3 +116,12 @@ All 133 earlier signatures and axiom lists agree. Of 149 declarations,
 four use no axioms, one uses propext alone, 33 add Quot.sound and
 111 also use Classical.choice. All 16 additions are auxiliary.
 The reader view for thm:analytic-order still assigns no theorem.
+
+Subsequent audit correction (C1757, =bd9b2a1f0=). The agreement
+reported above used the then-current reader. Comparing complete Lean
+messages against all 149 entries from 190641-972bfeca revealed one
+older truncated signature, =DetectorRows.changed_transport=. The reader
+stopped after the local definition. All 16 additions here matched in
+full. The corrected reader, full recorded conclusion, refreshed digest
+and drift regression are in the later revision. The Lean proof and
+axioms were unaffected. See [[file:../C1757/2026-12-16-report.org][C1757]].

@@ -211,6 +211,7 @@
 - [2026-12-16 Wed 11:32] [[file:../C1467/index.org][C1467]] — Reviewed conditional effective exclusions, assuming Theorem A. See 2026-12-12-effective-griffiths.org and 2026-12-12-companion-release.org. No enumeration of actual exceptions.
 - [2026-12-16 Wed 11:32] [[file:../C1472/index.org][C1472]] — All three checks and review complete. See checklist.org and projective-nine-signs v0.1.0, DOI 10.5281/zenodo.25144047.
 - [2026-12-16 Wed 12:22] [[file:../C1752/index.org][C1752]] — Verify conditional order two and uniform local assembly
+- [2026-12-16 Wed 13:05] [[file:../C1757/index.org][C1757]] — Verify primitive restriction and audit full detector statements
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

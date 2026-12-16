@@ -1,0 +1,182 @@
+#+title: C1757 · Preserving primitivity in sym5-fano-selmer
+
+* What the degree can and cannot do
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be4e0212745c
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+All names below are relative to =TavisRudd.Papers.Sym5FanoSelmer=.
+The comparison is to =sections/06f-transfer.tex=, lines 67–76 and
+227–238. All results are auxiliary. The arithmetic claim
+=thm:quadratic-transfer= stays absent from Lean coverage.
+
+- In =Cohomology.Restriction=, =Restriction.fixed= compares the two
+  expressions for hg after the restricted coboundary has been removed.
+  =Restriction.correct= uses *one* correcting vector globally.
+  =Restriction.injective= proves injectivity of the Mathlib H¹ map with
+  identity coefficient map. Normality transports h back into H.
+- In =Cohomology.OddTorsion=, =OddTorsion.zero= uses an odd annihilator
+  for a self-negative element. =OddTorsion.injective= applies to any
+  coefficient module killed by 29^n, including the intended quotient
+  given the subgroup action by negation. =OddTorsion.index_kills=
+  explains why multiplication by 58 cannot detect the residual class.
+  In =Cohomology.TrivialRestriction=, =TrivialRestriction.kernel=
+  supplies an actual nonzero kernel element for the trivial subgroup
+  of C₂₉ with trivial F₂₉ coefficients. It is the additive identity
+  function viewed as a cocycle. No principal cocycle takes value 1.
+- The argument in =sym5-fano-family=,
+  =TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing=,
+  uses an element central modulo the kernel acting by a scalar whose
+  difference from one is a unit to construct a correction.
+  The intended kernel acts trivially. The Lean lemma only needs the
+  cocycle to vanish there, since the comparison uses a right factor.
+  Here the zero fixed module alone kills the corrected values. No
+  dependency links the packages.
+- In =Topology.PrimitiveCorrection=, =PrimitiveCorrection.exists_primitive=
+  intersects closed sets of possible corrections in compact Hausdorff
+  T. Separation and nonprincipality force finite maximal depth.
+  Continuity survives division since multiplication embeds compact T.
+  In =PaperFacing.PrimitiveRestriction=, =PrimitiveRestriction.survives=
+  uses a continuous equivariant surjection with kernel 29T. Lifting
+  a principal correction modulo 29 contradicts maximal depth. The
+  continuous reduced cocycle therefore remains nonprincipal on H even
+  in abstract cohomology. No comparison theorem for continuous H¹
+  is needed. Scaling into T, the model of the quotient, separation,
+  29-injectivity, continuity and the scalar action require justification
+  in the intended arithmetic setting.
+- In =Arithmetic.QuadraticSigns=,
+  =QuadraticSigns.vanish_of_two_restrictions= assumes each eigenspace
+  is covered by a vanishing source. Projectors give rational vanishing.
+  Integral vanishing additionally uses a supplied injection. Twisting,
+  periods, the two rational vanishings, preservation of crystalline
+  and inertia conditions, restriction comparisons and the argument
+  via (V/T) invariants remain separate arithmetic obligations.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be4d569ae4cd
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+All run directory suffixes below follow =run-20261216-= in
+=~/.cache/othello-lean-build/=. Single profile, one thread, cores 20–23.
+The first restriction build left a universe constraint unresolved.
+Aligning the representation universe with the coefficient ring and group
+gave both leaf passes at 192016-12bc1570. The first counterexample
+attempt left typeclass inference for the value 1 stuck. The proof now
+decides the concrete inequality in ZMod 29. The sign proof built
+at 190812-7686f683 and its trace passed at 191352-f4da4336 after
+a foreign build interrupted the first gate.
+The counterexample passed at 192121-0adc3f74, compactness at
+193228-79c2f5ba and the integrated theorem at 193259-75167298.
+The interface built at 193511-ba3bdc46 before another Lean build
+triggered the guard. Increased the queue wait for the audit.
+
+* Directed cold review
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be4c313b1ea5
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+The six files at =aee347ea7= matched the frozen manifest, SHA-256
+ebeb4e526f47f3f7eb6a2e2868b7765c96693fd67b6cf9bb5399deec1d3cab5d.
+Verified =session_meta= and =turn_context= for gpt-6.3-astra,
+run 01a28059-2964-72b3-96ab-350e3361d76d. Independent context,
+same model. Referee recommendation was acceptance for the conditional
+scope. Source review only.
+
+- Contribution and significance. A continuous integral representative
+  survives at level one without division by the index. General
+  restriction applies at all levels given the corresponding action.
+- Correctness and organization. The referee checked the common
+  correction before quantification over group elements, continuity via
+  closed embedding and the lifting obstruction. The separate modules
+  made the two branches independently auditable.
+- Major comments. No blocker. Full arithmetic coverage would overstate
+  the result. All gaps remain visible above and in the reader guide.
+- Minor comment. The integral maps only need multiplicativity among
+  group action laws. Clarified in the guide. The same referee rechecked
+  both new sections and accepted the clarification. Applied both
+  follow-up suggestions on continuity and the unit hypothesis and
+  checked against the two theorem signatures.
+
+* Full-type audit correction
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be4b773cd748
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+The first aggregate at 193937-9801ce44 passed, but inspection of the
+captured type for =TrivialRestriction.kernel= revealed a truncated local
+definition. The reader treated a return to column zero as end of type.
+An independent split at Lean message headers found one older instance
+in =DetectorRows.changed_transport=, reproduced against the C1752 clean
+run. Its omitted body says the alternative row equals (6,0), differs
+from the actual row, and *both* determinants are nonzero. Checked the
+full result against the unchanged Lean source and refreshed the digest.
+The earlier audit established agreement only for the captured prefix.
+
+The new reader retains the entire continuation. The counterexample
+now spells out the trivial representation in the statement and uses
+local names inside the proof. The referee rechecked the proposition,
+reader, regression and guide. Both stale records noted at that recheck
+were then replaced from run 194215-9dfae3ae. It passed the revised
+leaf, interface, axiom audit and aggregate. Direct splitting on each
+AxiomAudit info header, removing the Lake footer and normalizing
+whitespace, agreed with all 159 entries. A regression exercises both
+log forms and another changes the first equality after the semicolon
+of the actual detector type to an inequality. The gate rejects it.
+
+The ten additions are auxiliary. All earlier axiom lists matched.
+Four results use no axioms, three use propext alone, 34 use propext
+and Quot.sound, and 118 also use Classical.choice. The claim reader
+exposes the caveat and assigns no declaration to the arithmetic claim.
+The manuscript inventory remains 49 absent, 11 fragments and two
+complete. No change to the pin, claim policy, paper or mirrors.
+
+
+* Clean replay
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be4a26fd42f8
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+At =bd9b2a1f0=, run =20261216-195231-247d92d0= passed both targets and
+the aggregate trace. Both formal modes and the drift suite passed.
+From the repository root, supply a fresh disk-backed directory in
+=s= and set =run= to the emitted run directory before the last step.
+
+#+begin_src sh
+git archive bd9b2a1f0:papers/sym5-fano-selmer | tar -x -C "$s"
+lean/scripts/lean-build-queue.py build --lean-root "$s/lean" \
+  --cores 20-23 --profile single --threads 1 --quiet-wait 600 \
+  --foreground 1800 --error-lines 8 --cache-mode require \
+  TavisRudd.Papers.Sym5FanoSelmer.PaperInterface \
+  TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit
+log=$(echo "$run"/logs/*Verification.AxiomAudit.quiet/*/*/stdout.log)
+~/.claude/bin/run-quiet "make -C $s formal formal-audit AXIOM_LOG=$log"
+#+end_src
+
+Independent whole-message comparison again gave 159 matches.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28076-08ba-71b7-9ae1-be49f4fb1d01
+:ADDED: [2026-12-16 Wed 13:05]
+:END:
+
+The ej + tt pass isolates the role of the index. It disappears
+entirely from restriction. The obstruction lives in the subgroup
+fixed module after correction. A single negating element suffices
+on any odd torsion group, even with element-dependent annihilators.
+For signs the proof needs only coverage of each eigenspace. Neither
+uniqueness of lifts nor a comparison isomorphism enters. Finally,
+compactness supplies continuity of division, so it need not be
+postulated. These weakenings are in the verified statements.
+
+No mystery remains in these implications. Establishing the actual
+image and quotient, as well as the two Selmer comparisons and lattice
+injection, remains external to the transfer formalization. The audit
+reader defect is recorded above and resolved. No incidental mathematical
+lead for the discovery track.
