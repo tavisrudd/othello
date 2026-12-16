@@ -1,0 +1,63 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1694
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1693 completeness proof and C1691 denominator criterion. Reduce lem:packing to explicit geometric and certificate inputs within the C1681 timebox.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c44-5595-7727-9cb7-ec2634df155f
+:ADDED: [2026-12-15 Tue 17:33]
+:GROUPS: C1681
+:DEPENDS_ON: C1693
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 17:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- DEPENDS_ON (none) → C1693 [2026-12-15 Tue 17:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1694 — Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c44-5595-7727-9cb7-ec259d50590d
+:ADDED: [2026-12-15 Tue 17:33]
+:END:
+
+Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c44-5595-7727-9cb7-ec24da307717
+:ADDED: [2026-12-15 Tue 17:33]
+:END:
+
+Own notes/C1694 and the corresponding sym5-fano-selmer/lean modules,
+interface and audit. C1687 owns the manuscript annotations.
+
+* TODO Connect rounded search, sign symmetry and the index estimate in sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27c44-5595-7727-9cb7-ec23e61b8ff0
+:ADDED: [2026-12-15 Tue 17:33]
+:END:
+
+- [ ] Apply AGENTS.md, lean/AGENTS.md, papers/style-guide.md, named
+  expert routing, annotation conventions and [[file:../C1681/index.org][C1681]].
+- [ ] Prove that subtracting 25 on the diagonal absorbs 48 by 48
+  entrywise rounding errors of at most 0.51, that a last-nonzero
+  sign convention with reflection preserves completeness, and that
+  the stated volume and determinant bounds imply the numerical
+  denominator bound given the geometric packing inequality.
+- [ ] Check leaves, interface, aggregate and exact terminal audit
+  with the guards. Named directed review on a frozen revision.
+  Resolve findings and recheck, then record correspondence. A cold
+  read requires fresh Astra or Fable with the C1681 journal brief.
+- [ ] Separate assumptions from verified deductions, including
+  certificate data, arithmetic safety and volume comparison. Record
+  replay, ej + tt and mystery ledger. No export or new numerical run.
