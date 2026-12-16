@@ -1,0 +1,302 @@
+#+title: C1712 | Propagation from a singleton and the determinant of the two marked rows
+#+date: 2026-12-15
+
+* Scope and the edge hypothesis
+:PROPERTIES:
+:ID: org:01a27cf9-e49d-772b-b416-4eb381eab30a
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+Use [[file:../C1705/duality.org][the residual comparison and auxiliary hypotheses]] at 29, with
+mutual splitting of the marked transvection pairs and one fixed
+positive raising place w. Fix the coefficient map for every subset
+of marks. Write \(b,z_j,z_{ij}\) for the ordinary graph, the
+descended singleton derivative and the descended mixed derivative.
+Distinct labels commute, so \(z_{ij}=z_{ji}\) with the product
+log convention. Write \(s_{ij}\) for the singular coordinate at w.
+Use \(S_J^\pm\) for the groups with transverse conditions at J and
+finite conditions elsewhere, including w. Denote the ordinary
+dimensions by \(s_\pm\).
+
+Write \(A_i(x)\) for the finite coordinate at the chosen branch
+of i and \(v_i(x)\) for the tame coordinate. Choose the two
+coordinates dually so that pairing against a finite test y
+contributes \(v_i(x)A_i(y)\). At w use the corresponding
+\(s(x)L(y)\). In one sign the conjugate pair contributes twice
+the chosen term. Use the conjugate of the chosen inertia element
+for the second branch when comparing signs. Its ray log is negative.
+
+The additional hypothesis for propagation is the following
+positive projection of the finite-to-singular relation.
+\[
+           v_i(z_{ij}^{+})=C_i A_i(z_j^{-}),\qquad C_i\ne0.       \tag{E}
+\]
+For the bottom reduction also assume
+\[
+           v_i(z_i^{-})=C_i A_i(b^{+}).                            \tag{B}
+\]
+The same scalar in both formulas is needed for the exact
+normalization below. This is an input about the actual cycles and
+the chosen map. Separate norm relations do not supply it. In
+particular a unit *operator* before an additive projection need
+not be a scalar after projection.
+
+For the sign check, suppose the two branch comparisons have the
+same residual polynomial factor in transported coordinates,
+and switching branches inverts Frobenius. On the length-six block
+the finite-to-invariant map uses \((\Phi-1)^5\), up to a scalar.
+Replacing \(\Phi\) by its inverse contributes \(-1\), since
+\(-\Phi^{-5}\) acts by \(-1\) on invariants. Evaluating a cocycle
+on inverse Frobenius contributes another \(-1\) in coinvariants.
+The inverse tame label then gives the single uncancelled minus.
+Equivalently the two branch scalar formulas are \(C_i,-C_i\)
+in conjugately transported bases. Taking their half sum or
+difference gives (E) or (B). If a convention changes the sign
+of one log, it changes the corresponding \(C_i\) on both edges.
+This check presupposes equality of the other polynomial factors.
+
+* What follows before any edge comparison
+:PROPERTIES:
+:ID: org:01a27cf9-e49d-772b-b416-4eb2e5db36ad
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+Put \(Y=\langle e_1,e_2\rangle\) for the known positive Fano plane.
+A singleton derivative is transverse at its own mark, by the
+full divided module calculation of [[file:../C1705/duality.org][the first-order proof]]. Its
+negative projection lies in \(S_j^-\), since the whole local
+group at w is positive. The same holds at two marks. In particular
+the negative mixed derivative vanishes if \(S_{ij}^-=0\).
+
+If \(z_j^-\ne0\), then
+\[
+               L:S_j^+\longrightarrow\kappa
+                   \quad\text{is injective}.                     \tag{1}
+\]
+Indeed use the first auxiliary argument (4) there with signs
+reversed. For a nonzero positive y in the kernel, both y and the
+negative derivative vanish locally at w. Their cup product has a
+negative primitive, and the varying first-order difference is
+positive and transverse at j. The two local auxiliary contributions
+therefore still add over conjugate places. The independent opposite
+sign classes give the same nonzero central commutator. This only
+uses the normalized fresh graphs, also available for a singleton
+by [[file:../C1705/independent.org][independent division]].
+
+The kernel of \(A_j\) on Y is contained in \(S_j^+\). Thus (1)
+forces a nonzero row there, and \(S_j^+=\ker(A_j|_Y)\) is a line
+detected at w. The one-place drop in [[file:../C1705/marks.org][the marked calculation]]
+gives \(s_+=2\). In particular L and \(A_j\) are independent on Y.
+
+If a mixed singular value survives, the two-space theorem of
+=duality.org= gives \(S_{ij}^+=S_{ij}^-=0\). Thus \(s_+=2\),
+\(s_-\in\{0,2\}\), and both singleton transverse groups at
+each mark have dimension one in each sign. In this situation
+\(z_i^+=z_j^+=0\) globally. Indeed a nonzero positive singleton
+would contradict (4) against the opposite singleton transverse
+line, whose localization at w is zero. These vanishing statements
+use coherent benign changes of conductor. They need neither
+(E) nor (B).
+
+* One singleton suffices
+:PROPERTIES:
+:ID: org:01a27cf9-e49d-772b-b416-4eb1a3ef31aa
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+Assume (E). If \(z_j^-\ne0\), choose a new mark i detecting
+both the line in (1) and \(z_j^-\). Require mutual splitting and
+the stated edge hypotheses at the new mark. This choice uses the
+affine prescription of =marks.org= for two independent classes.
+More precisely one needs a nonempty admissible linear prescription
+compatible with the solvable splitting data, and full translations
+after it. For the odd images one uses [[file:../C1704/density.org][the separation argument]]:
+the \(6p\)-th power of Frobenius at t acts on the translation
+space by an order-seven scalar and by conjugation of p-power
+order on the two odd kernels' images, with t chosen as there.
+The solvable data alone do not cut the perfect affine group.
+For clarity, after imposing a normal solvable extension the kernel
+still contains \(\mathrm{SL}_2\) and the translations in the
+affine image. On its intersection with the elliptic kernel the
+translations are still full. A quotient lost on further imposing
+the odd kernels would be a quotient of a subgroup of the odd
+images, stable under that same Frobenius power, which is impossible
+by the two actions. Thus the two nonzero tests have combined
+relative frequency \((1-1/p)^2\) for fixed admissible linear and
+splitting data. This frequency assumes (E) throughout that family.
+
+The two positive rows are independent. Let \(y_i,y_j\) be their
+dual basis in Y. Pairing \(z_{ij}^+\) with \(y_i\) gives
+\[
+              s_{ij}L(y_i)=-2C_i A_i(z_j^-).                    \tag{2}
+\]
+Here \(y_i\) spans the line in (1). Hence the mixed value survives.
+In fact for this fixed nonzero singleton the two nonzero tests
+are necessary as well, by the two-space theorem and (2).
+Only the edge adding i is needed for sufficiency.
+
+Conversely, if \(L|_Y\ne0\), any surviving pair has independent
+positive rows, and at least one of \(L(y_i),L(y_j)\) is nonzero.
+By (2) some negative singleton is nonzero. Thus for a visible w
+existence of a surviving pair is equivalent to existence of a
+nonzero negative singleton under the fresh-mark hypothesis.
+If \(L|_Y=0\), every negative singleton vanishes by (1).
+The two equations (2) then have zero on both sides. They give
+no vanishing theorem for the mixed singular value at this w.
+A common definite comparison valid across w could instead be
+tested at a visible w. This does not transport an arbitrary
+moving Galois map.
+
+* All pairs for one fixed map
+:PROPERTIES:
+:ID: org:01a27cf9-e49d-772b-b416-4eb0cf4d0aae
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+Suppose \(L|_Y\ne0\), and assume (E) with the same \(C_i\) at i
+for every partner, including admissible common fresh partners as
+above. If \(s_+\ne2\) or \(s_-\notin\{0,2\}\), all the mixed
+singular values and negative singletons vanish by the preceding
+argument. Otherwise put
+\[
+ A_i=(A_i(e_1),A_i(e_2)),\quad L=(L(e_1),L(e_2)),\quad
+ \Delta_{ij}=\det(A_i,A_j),\qquad d_j=\det(L,A_j).
+\]
+For independent rows \(L(y_i)=d_j/\Delta_{ij}\).
+
+Define negative classes \(n_j\) and scalars \(c_{ij}\) as follows.
+
+- For \(s_-=0\) take the unique negative class transverse at j,
+  finite elsewhere, with tame value one at j. This exists by
+  the one-place rise and the zero ordinary group. Set
+  \(c_{ij}=A_i(n_j)\). Reciprocity between \(n_i,n_j\) gives
+  \(c_{ij}=-c_{ji}\). The negative two-place group is zero
+  exactly when \(c_{ij}\ne0\), by the second one-place test.
+- For \(s_-=2\) choose an ordinary negative basis \(f_1,f_2\),
+  write \(B_j=(A_j(f_1),A_j(f_2))\) and take
+  \(n_j=B_{j,2} f_1-B_{j,1} f_2\). Now
+  \(c_{ij}=A_i(n_j)=\det(B_i,B_j)\). The negative two-place
+  group is zero exactly when \(c_{ij}\ne0\). A zero \(B_j\)
+  precludes a nonzero negative singleton, since it would
+  propagate to a successful pair despite a three-dimensional
+  negative group at j.
+
+There is a *single* scalar \(\beta\) for this map and w such that
+\[
+ \boxed{\quad z_j^-=-\beta C_j d_j n_j,\qquad
+ s_{ij}=2\beta C_i C_j\Delta_{ij}c_{ij}.\quad}                    \tag{3}
+\]
+To prove this, a singleton with \(d_j=0\) vanishes by (1).
+For \(d_j\ne0\) and \(n_j\ne0\) the negative singleton group is
+the line of \(n_j\), so write the first equation with a scalar
+\(\beta_j\). On every pair with \(\Delta_{ij}c_{ij}\ne0\)
+and \(d_j\ne0\), (2) gives the second equation with that same
+scalar. Exchanging the indices exchanges both alternating signs.
+Thus \(\beta_i=\beta_j\) when both are defined on such a pair.
+
+Any two indices where the scalars are defined can be connected
+through one fresh mark h. Require \(A_h\) nonparallel to L
+and to each of the two positive rows. Require also
+\(A_h(n_i),A_h(n_j)\ne0\). At most three lines in the positive
+dual plane and two hyperplanes on the negative side are excluded.
+The classes may be dependent within either sign. Apply the affine
+prescription to bases of the two spans, imposing splitting in
+both directions at each old mark. This works even if the old
+marks do not split each other. It proves constancy. Finally
+\(\Delta_{ij}c_{ij}=0\) rules out survival by the two-space
+theorem. For a remaining pair at least one d is nonzero, so
+(2) proves (3) without division by a zero coordinate.
+
+Hence a single nonzero negative singleton forces survival on
+*every* mutually splitting pair passing the two transverse tests
+in this family. The alternating factor in the negative sign
+is essential. Replacing it by a symmetric one would manufacture
+a sign contradiction.
+
+* Bottom graph and the remaining input
+:PROPERTIES:
+:ID: org:01a27cf9-e49d-772b-b416-4eaf502caa7a
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+By [[file:../C1705/unmarked.org][the ordinary argument]] \(b=b^+\), and a nonzero b forces
+\(s_-=0\), \(s_+=2\), and \(L|_Y\ne0\). Write
+\(b=\beta_0(L(e_2)e_1-L(e_1)e_2)\) at such a visible w,
+allowing \(\beta_0=0\) for the zero graph. Then
+\(A_j(b)=-\beta_0 d_j\). If \(s_-=0\), (B) identifies
+\(\beta=\beta_0\) by tame normalization of \(n_j\).
+In particular a nonzero b suffices. Choose j with
+\(A_j(b)\ne0\) and apply the single-edge argument. Conversely
+at a visible w with \(s_-=0\) a nonzero mixed value forces
+a nonzero b. For \(s_-=2\) the ordinary graph is zero and
+the negative singleton line, when eligible, is finite at j.
+Equation (B) is then vacuous on that line. Requiring nonzero b
+in this branch would discard the entire possible contribution.
+
+These implications reduce a geometric test. No lower bound on
+the scalar in (3) follows from the calculation. If only (E)
+is available, the reduction to one negative singleton and (3)
+still hold. If the two edges operate on different coefficient
+maps, the individual reciprocity identity (2) must instead use
+the singleton with its actual incoming map, and the fixed-map
+propagation needs a separate compatibility argument.
+
+* Commuting units on tables of projections
+:PROPERTIES:
+:ID: org:01a27cfa-5e92-746a-8d05-02775bcc5767
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+The scalar hypothesis can be weakened without losing any of the
+formulas. Let V be the full finite \(\kappa\)-space of allowed
+\(G_F\)-maps to M, including additive projections, and let \(T_i\) be commuting
+automorphisms of V. Suppose the actual edge statements read
+\[
+ v_i(z_{ij}^{\mu,+})=A_i(z_j^{T_i\mu,-}),\qquad
+ v_i(z_i^{\mu,-})=A_i(b^{T_i\mu,+})\qquad(\mu\in V).
+\]
+For instance one can use precomposition with commuting invertible
+Hecke operators preserving V, or multiplication before additive
+projection by units in a common coefficient algebra when all the
+resulting maps are allowed. Normalize each subset J by evaluating
+its entire table on
+\[
+                     \left(\prod_{i\in J} T_i^{-1}\right)\mu .
+\]
+Then both formulas hold with \(C_i=1\), including equality after
+either order of forgetting two marks. The pointwise and auxiliary
+theorems apply to each normalized entry because they need just
+one fixed map on the underlying graph and its benign extensions.
+In particular normalize only by the original active set when
+using auxiliary extensions of an entry. This never requires
+dividing an active norm operator.
+
+Consequently (3) holds for the normalized tables with
+\(\beta\in V^\vee\), by linearity and evaluation at one successful
+pair or eligible singleton. The zero case uses the zero functional.
+For instance the original mixed table is
+\[
+           s_{ij}^{\mu}=2\Delta_{ij}c_{ij}\,\beta(T_iT_j\mu).
+\]
+A nonzero negative singleton for one map thus suffices for mixed
+survival for *some* map after adding i. Explicitly use
+\(T_i^{-1}\mu\) on the pair if \(\mu\) was the original singleton
+map. Nonvanishing at the identical additive projection is a
+stronger assertion. An operator failing to preserve the allowed
+space, or a choice depending on the other mark without these
+commuting transitions, is outside this argument.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27cfa-5e92-746a-8d05-02763513bc58
+:ADDED: [2026-12-15 Tue 20:51]
+:END:
+
+The sign and basis checks settle why the two orders of propagation
+agree. The extra determinant in (3) makes the resulting tensor
+symmetric in the labels. The two ordinary negative ranks give
+different initial data even though the same formula propagates
+both. The remaining gates are the geometric edge identities on
+the actual maps, the fresh-mark prescription with their linear
+hypotheses, and a nonzero ordinary or singleton entry as appropriate.
+Blind w require comparison across raising places or a separate test.
