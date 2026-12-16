@@ -1,0 +1,71 @@
+#+title: Correspondence audit for sym5-fano-selmer
+#+date: 2026-12-15
+
+* Edition and inventory
+
+The formal audit covers the edition pinned at 8b3edc414. Its printed
+PDF and computational manifest have SHA-256 digests
+=714618aefb6d5cf257b3ccc72e84ee229a544bf31f8813c7a1555b88acd8c215=
+and =8348af02b3d532f61b4fbf84b14228b65eb32aab10f0f205c988d9630f7e4f2f=.
+Stripping the six macros and one preamble input restored the original
+TeX byte for byte. The manuscript edition includes 57 statements and
+48 proof blocks. Five definitions have no proofs. Four arguments in
+running text are identified in the companion. The two deferred proofs
+name their claims explicitly. The convention for ψ is a convention,
+outside the five audited environment kinds.
+
+The metadata brief is [[file:brief.org][here]]. Apply the cubic-stabilization-m1 method.
+The registries have 64 source roles and 17 evidence bundles. Each
+source records the reference and convention matches. The evidence
+records commands and points to the original supplement hash list.
+This pass checks what the paper attributes and depends on. It makes
+no claim of independent verification of cited papers, geometric
+realizations, numerical computations or their analytic error bounds.
+
+* Review record
+
+The preliminary reviews of sections 02–04 and 06 are preserved in
+[[file:arithmetic.json][arithmetic]] and [[file:analytic.json][analytic]]. The public rows supersede these working notes.
+The comparison included both statements in section 01 and both
+corollaries in 05. Preserve the disjunction (P) or (D) and entireness
+in thm:analytic-order, the known two-torsion qualification for the
+edge maps and the difference between transported rows and literal
+minors. The register includes the Néron extension, local conditions
+and normalization of the discrete Selmer quotient.
+
+- At 80b13baa2 Terra checked the nine fragments, all 61 public names,
+  the seven auxiliary assignments, the two registries and acyclicity.
+  Clarified the graph's direction and the boundary of mechanical checks.
+- At the same revision Sol found that theorem titles, a prefixed Lean
+  declaration, a later non-doc comment, extra commands and disallowed
+  axioms substituted into both lists could escape. At 2fbc6a192 the
+  checker rejects those cases and a wrong manifest or misplaced proof
+  marker. We checked the titles, verified all 57 previous body digests
+  independently of them and updated the 49 affected rows by label.
+  A regression flips (D) to (P) in prop:integral-reciprocity.
+- Fresh Astra gave a cold journal report on 80b13baa2. The shared
+  reduction and the ordered lift are the contribution. The reader
+  can trace the two bounds. The twelve raw vectors, six multipliers,
+  strict and weak real endpoints, bound and plane agree. No major
+  objection in scope. Recommendation to accept with minor changes.
+  Added the lem:integrality pointer and distinguished source hashing
+  from elaboration. The recommendation was based on a source read.
+  It covers the original nine fragments and excludes later additions.
+- Paper README lines 204–205 still describe the pre-companion edition.
+  Terra and Astra recommend a visible pointer. Leave it to the paper
+  editor with the mandatory material unchanged.
+
+* Open source questions
+
+At sections/03-independence.tex lines 160–170 the Néron mapping
+property gives specialization but a separate justification is needed
+to identify the reduced chord formula in the general statement.
+The cited lem:smoothness checks twelve marked cases at 23, 97 and
+653. The check at 71 is separate. The row thm:graph-functional records
+the issue. No assertion here that the formula fails.
+
+The live checker detected a concurrent draft in sections/06b-packets
+and 06b-packet-comparison. All three old labels were subsequently
+back in the live sources. At ff7b73583 the additional bibliography
+entries left the current gate green. Future mathematical changes need
+a fresh correspondence review. Do not refresh the hashes blindly.

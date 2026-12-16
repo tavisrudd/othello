@@ -37,3 +37,18 @@ and =verification/dependency_graph.py=. The in-place manuscript build
 preserved the PDF byte for byte. An alternate output directory changed
 only the PDF trailer ID. The printed computational manifest has a pinned
 hash. Keep the original files of the computational supplement intact.
+
+* Review disposition and scope fixed on 2026-12-15
+
+The preceding inventory is historical. At 80b13baa2 the reviewed
+registries, documentation and graph moved under =lean/verification/=
+with author approval. The external supplement at =verification/=
+is intact. Its manifest hash is printed in the paper. =Makefile=
+now checks the formal sources and offers separate log validation.
+
+The directed readings by Sol and Terra and the fresh journal-style
+Astra review refer to 80b13baa2. Review findings and their tests
+are tracked in [[file:2026-12-15-audit.org][the audit record]]. The model calculation at bba905577
+and the coverage change at 2fbc6a192 received separate directed review.
+The request covers metadata and formal code. Refreshing paper README
+prose and visible manuscript navigation remains an editorial decision.
