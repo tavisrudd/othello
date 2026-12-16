@@ -1,0 +1,149 @@
+#+title: C1705 | From density to one projected value at 29
+#+date: 2026-12-15
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27cd6-3e46-75f7-b2a9-905fc981ff07
+:ADDED: [2026-12-15 Tue 20:12]
+:END:
+
+Private results for =sym5-fano-selmer= and =sym5-fano-family=.
+The original comparison question has a conditional common quotient
+and a pointwise obstruction. No surviving projected graph was found.
+The multiple-family extension has independent geometric and sign
+results. Its analytic application still needs the fibrewise transfer
+audit. The notes are proof records, with no public changes.
+
+* One moving place
+:PROPERTIES:
+:ID: org:01a27cd6-3e46-75f7-b2a9-905ea5029a37
+:ADDED: [2026-12-15 Tue 20:12]
+:END:
+
+Fix 176c2, \(p=29,\ k=\mathbf Q(\sqrt5),\
+F=k(\sqrt{-33}),\ T=\mathrm{Sym}^5 T_p(E)(-2)\). Start from
+[[file:../C1704/density.org][the detected projected vector]] at a positive raising place w,
+with two transvection marks and the corrected acyclic support.
+Assume the graph, integral comparison, local and auxiliary
+hypotheses of [[file:duality.org][the pointwise proof]], including coherent labelled
+graphs over every required finite set of extra conductors.
+
+If a common coefficient map yields singular value of p-content
+\(d<n\) at depth n, the marked kernel on the finite-condition
+Selmer group over k at this depth is killed by \(p^d\).
+For a value of uniformizer valuation a in \(\mathcal O/p^n\),
+take \(d=\lfloor a/e\rfloor\). The two independent classes of
+[[file:../C1690/2026-12-15-detector.org][C1690]] then force rational Selmer dimension two over
+the rationals, and the quotient by the divisible subgroup is
+killed by \(p^d\). The twist by 5 also has no divisible part.
+A residual witness gives zero finite quotient. With an old
+local cost b the bound becomes \(d+b\) and requires \(d+b<n\).
+See (18) and (19). The older density implication remains valid.
+
+** Proof map
+:PROPERTIES:
+:ID: org:01a27cd6-3e46-75f7-b2a9-905db5814869
+:ADDED: [2026-12-15 Tue 20:12]
+:END:
+
+1. [[file:resultant.org][Reciprocal resultant]] and [[file:tensor.org][joint maps]] give the active
+   norm identities and permit one pushout throughout. A cyclic
+   even block gives a double zero at the shift, even without six
+   exact coincident roots. [[file:independent.org][Two independent variables]] allow
+   auxiliary Euler factors to be inverted before taking the
+   derivative. No independent division of scalar answers is used.
+2. At residue depth the two commutators exclude the opposite
+   transverse group and then the same-sign group. See the
+   [[file:duality-check.org][directed check]]. At higher depth the controlled cochain lift
+   makes each new pair add a unit cross coefficient at w.
+   Normalizing the final scalar rows is triangular. Summing
+   coefficients on subsets of \(p^r-1\) pairs preserves every
+   needed valuation through multiples of p. See [[file:finite-check.org][the finite check]].
+3. [[file:marks.org][Choice of marks]] characterizes the unobstructed residual case
+   and computes its iterated relative frequency. At two invertible
+   Fano rows, one tame evaluation, in a detectable w-direction,
+   replaces the singular test. Its commutator expression uses
+   just one logarithmic weight. A shared norm primitive is still
+   needed. [[file:unmarked.org][The unmarked variant]] eliminates ordinary singular
+   corrections. Even a finite nonzero ordinary global projection
+   would severely constrain the group.
+4. [[file:model.org][The integral model row]] and [[file:model-check.org][its review]] give a common split
+   quotient under the specified principal-series and geometric
+   inputs. A fixed nonzero definite mixed sum projects nontrivially
+   for the whole admissible family at that precision. If all those
+   tests vanish, another summand of the moving module can still
+   detect the graph. The multiplicity relations and marked vector
+   there have no common presentation from the linear Frobenius
+   data alone. Abstract cohomological realizability is measured
+   by (1)–(2) of =duality.org=. Actual survival has no established
+   positive lower bound. This is the unresolved part of the
+   moving-level comparison.
+
+* Beyond the single curve
+:PROPERTIES:
+:ID: org:01a27cd6-3e46-75f7-b2a9-905c6e25e366
+:ADDED: [2026-12-15 Tue 20:12]
+:END:
+
+- [[file:z-affine.org][Direct specialization]] gives cofinite nonzero classes and,
+  after common division, saturated planes over the Fricke
+  quadratic field on the full modular curve. The scalar inertia
+  lost on the u-line supplies genus downstairs. [[file:z-linear.org][Linear image]]
+  holds cofinitely for every fixed coefficient prime at least 11.
+- [[file:cycle.org][The four-point relation]] forces both signs with positive lower
+  density on the original rational u-line. The determinant-prime
+  switch uses radical support, so no quartic parity conjecture is
+  needed. [[file:imaginary.org][The fixed −3 example]] and [[file:all-conics.org][the general calculation]]
+  give all four ordered signs on every nonsquare quadratic slice.
+  The [[file:cycle-referee.org][cycle review]] checked the original and −3 arguments.
+  The all-D extension received a directed algebra check.
+- [[file:central.org][The single imaginary companion]] and [[file:vary-prime.org][varying coefficient prime]]
+  isolate the comparison required on other fibres. Assuming it,
+  [[file:family.org][the u-line]] has a cofinite central product dichotomy using
+  43. The implication alone does not prove the untwisted zero.
+  On the [[file:z-density.org][full z-line]] one gets \(\gg H^2\) rational parameters
+  of height at most H with positive sign and order at least two.
+  The reciprocal curve supplies the other factor. At least one
+  orientation vanishes, and the square counts both. The proof
+  needs only 29 inert and was [[file:z-referee.org][reviewed under that assumption]].
+  On each fixed imaginary slice the product vanishes cofinitely
+  under the variable-prime comparison. A positive lower proportion
+  of t has rational order at least two. These are different height
+  counts. Neither proves an analytic upper bound.
+- [[file:seven.org][The seven companion characters]] complete the missing 5 and
+  −165 values, with reproducible intervals and exact local inputs.
+  The companion argument gives equality of lattice Selmer groups
+  on adjoining the triquadratic field to suitable real layers.
+  This covers more than the old biquadratic comparison and does
+  not compute a finite quotient.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27cd6-3e46-75f7-b2a9-905b09142bad
+:ADDED: [2026-12-15 Tue 20:12]
+:END:
+
+- Settled. The need to beat a proportion of primes came from
+  taking only the base reciprocity pairing. Coherent auxiliary
+  graphs give a stronger test at one place. The factorial loss
+  was caused by multiplying congruences before testing valuations.
+  The subset recurrence removes it.
+- Settled. Vanishing of a norm as a class need not make the
+  common primitive zero. The expression (*) of =marks.org=
+  makes the remaining datum explicit. Open: an actual nonzero
+  geometric primitive or an independent definite moment,
+  [[file:../C1712/index.org][C1712]]. No proof here of rank two at 29.
+- Settled. Neither the fixed prime seven on the original line
+  nor quartic cancellation is essential for the sign results.
+  Ordered mixed signs separate the nonsquare slices from D=1.
+  Open: sign equidistribution and nonvanishing seeds on the
+  original u-line. Neither is needed for the z-line count.
+- Open. The comparison has to apply to the varying bad support
+  and field, even with all fixed losses allowed. [[file:../C1711/index.org][C1711]]
+  is the recommended first check before considering manuscript
+  placement. The fixed-curve corollary by itself is insufficient.
+- [[file:transfer.org][Hodge, theta and recent-advance checks]], [[file:ledger.org][the ledger audit]]
+  and [[file:bridges.org][the class-field alternative]] separate integral normalization
+  from the missing extension. A strict-class certificate remains
+  necessary on the alternate descent route. The incidental
+  involution observation was recorded in the lane discovery log.
