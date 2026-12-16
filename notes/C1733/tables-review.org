@@ -1,0 +1,122 @@
+#+title: C1733 | Referee report on the two finite tables
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8ea1dfccd65a
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+Astra, independent cold read of lift.org, packets.org, bound.org
+and decision.org at 5af44c56f. I take the dimension input, C1731
+localization results and projector.org socle criterion as given.
+
+The reduction compares two multiplicities of a specified linear
+factor. The ordinary characteristic polynomial measures the length
+of the target block. The second polynomial measures how much of that
+length the relative moments retain. Equality decides exact order two.
+The main arithmetic step is finding a finite list that controls the
+integral Hecke image through congruences.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8ea06d10d674
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+The advance is a stopping rule for either answer, even if all tested
+moments vanish. In particular the use of lengths handles a failure
+that a test for presence of a residual eigencharacter could miss.
+The field enumeration is far beyond a practical evaluation. Neither
+a value of the period nor a rank conclusion results at this stage.
+I make no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8e9f8d1fe4aa
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+The unit multiplier argument gives the claimed injection. Extension
+by zero and projection supply a single constituent for simultaneous
+comparison. Central units preserve the coset representatives. This
+uses no multiplicity-one assertion on restriction. The hypotheses and
+conclusions in [[https://math.berkeley.edu/~swshin/BCofU.pdf][Shin, Theorem 1.1]] match the lift, including the inner
+form and the discrete factors. The auxiliary character's residue sign
+cancels the cube on the six units. On passing to cuspidal occurrences
+the shift fixes parity at every embedding and combines with the twist
+in [[https://www.kwlan.org/articles/rigcoh.pdf][Harris–Lan–Taylor–Thorne, Theorem A]] to give exponent −5/2.
+Exactness of compact invariants gives the required simultaneous
+unramifiedness. The first and third cosets have exponents 5/2 and
+9/2, giving the claimed correction by the inverse cube for the third.
+
+In bound.org counting each distinct system once is essential for
+the regular trace. The sum over components is integral, the pairing
+is nondegenerate in characteristic zero, and the inverse Gram matrix
+bounds all coordinates in one lattice. Tuple trace therefore controls
+congruence in the order itself. Taking normal closures permits the
+label to be chosen by prolongation. The discriminant estimate and
+primitive element grid give finite enumeration. The much larger
+normal closure degree need never enter the original degree bound.
+
+The exponential formula loses at most 33 powers in individual
+exponent coefficients. Each positive power in the error exponential
+still vanishes modulo 29 after factorial division. On the relative
+side the two bases of the pairing quotient can differ. Left
+multiplication by the inverse minor gives exactly the column-basis
+matrix. Decomposition by idempotents makes different blocks orthogonal
+for this associative pairing. Rank-one freeness on the target alone
+then identifies its original length with n, so no assumption about
+other blocks is missing.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8e9e342bf71f
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+The division between constructing representations, bounding the
+image and comparing lengths works well. The order argument is the
+key to understanding why characteristic-zero witnesses suffice for
+a test sensitive to nilpotents. Give it prominence in any summary.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8e9db5f7f156
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+No blocking mathematical defect. One logical transition deserves
+explicit treatment in the last section of bound.org. In
+[[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu]], Definition 3.2.3 requires local agreement
+almost everywhere. The completely split calculation in packets.org
+alone does not assert this for the similitude transfer. Use the
+original U constituent and its own base change by Proposition 3.2.8
+and Remark 3.2.9, as in the cited proof of Lemma 6.1.10. Its Galois
+representation agrees with R by equality of traces at almost all
+completely split labels and density in G_F. Apply the irreducibility
+argument and Proposition C.3.1(2) to this U base change. This also
+works separately for every constituent sharing the split system.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8e9cd0fd9faf
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+In decision.org state explicitly that the reductions of the selected
+generators suffice even for the integral algebra by Nakayama applied
+to the quotient by their O-subalgebra. This makes the passage from
+the finite list to the target idempotent particularly transparent.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27f58-c9f0-731b-b0be-8e9b34110c67
+:ADDED: [2026-12-16 Wed 07:54]
+:END:
+
+Accept the private reduction with minor clarifications. Its two
+multiplicities test precisely the desired local perfection under
+the stated hypotheses. The distinction between the two uses of base
+change can be made explicit using the already cited source. The
+evaluation of either table remains separate work.
