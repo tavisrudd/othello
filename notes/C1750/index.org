@@ -28,8 +28,9 @@
 :ID: org:01a27ff6-6014-7324-9dd5-791f328de43d
 :ADDED: [2026-12-16 Wed 10:46]
 :END:
-
 Lean epic for the direct order-two argument and discrete quotient in sym5-fano-selmer
+Priority order C1751 → C1752 → C1757 → C1754 → C1753. See the checklist
+and [[file:../C1747/2026-12-16-priorities.org][December comparison]]. Independent starts can proceed when an input stalls.
 
 * Scope and gate
 :PROPERTIES:
@@ -48,14 +49,22 @@ Own notes/C1750 and papers/sym5-fano-selmer/lean/. No manuscript, release, mirro
 From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
 
 This group follows [[file:../C1681/index.org][C1681]]. Compare the direct version of the manuscript
-at 9bfdd6fc5 and the current source before work. Parallel mathematical
-inputs do not imply simultaneous builds.
+at b926dddb9 and the current source before work. This is work order.
+Only the five Selmer cards gate this group. Serialize builds.
 
-- [ ] [[file:../C1751/index.org][C1751]] quotient obstruction, cyclic map and extension.
-- [ ] [[file:../C1752/index.org][C1752]] uniform reciprocity contradiction and rational factor.
-- [ ] [[file:../C1753/index.org][C1753]] discrete seven-primary vanishing criterion, independent.
-- [ ] [[file:../C1754/index.org][C1754]] public mod-29 detector, independent.
-- [ ] [[file:../C1757/index.org][C1757]] primitivity through degree 58 and both signs in C1748.
+- [ ] [[file:../C1751/index.org][C1751]] Preserve a detector through the torsion quotient with fixed
+  loss. The coefficient map serves 176c2, companions and quadratic transfer.
+- [ ] [[file:../C1752/index.org][C1752]] Turn one-place reciprocity into the contradiction, then
+  obtain the rational factor via nonzero twists. Start conditionally at
+  prop:integral-reciprocity. Fix b, a′ and h₀ before varying the exponent
+  and global character so the loss stays uniform.
+- [ ] [[file:../C1757/index.org][C1757]] Check both signs in thm:quadratic-transfer. Degree 58 is
+  zero mod 29, so primitivity needs the residual invariants argument.
+- [ ] [[file:../C1754/index.org][C1754]] At 71 and 971 the rows (3,0), (6,4) give determinant 12
+  and detect saturation mod 29. Keep the upper bound separate and flag
+  B22's missing independent recount of A at 971.
+- [ ] [[file:../C1753/index.org][C1753]] Fastest independent finish. Combine the kernel bound
+  and seven-divisibility for the discrete seven-primary quotient.
 - [ ] Compose matching terminals on the same data. List remaining
   geometry, local conditions, level and lattice comparisons, periods,
   analytic estimates and computational inputs. Neither private C1737
@@ -87,3 +96,23 @@ Verification checklist
   per AGENTS.md. Keep independent contexts distinct from model diversity.
 - [ ] Review owned closure, clean guarded replay, dated report with
   ej + tt and mystery ledger, discovery check, c check and scoped commits.
+
+Related priorities outside this group's dependencies
+
+1. =sym5-fano-family= [[file:../C1736/index.org][C1736]] finishes the affine inertia bound at p = 7.
+   Then [[file:../C1758/index.org][C1758]] bounds preimages by two for the two multipliers in
+   thm:central-proportion. A zero product alone cannot select a factor.
+2. [[file:../C1755/index.org][C1755]] =four-order-edges= first among small papers. Four
+   triangles bound common neighbors and yield N ≤ 4Δ + 8 with little setup.
+3. [[file:../C1756/index.org][C1756]] =ordered-allocation-tests= next. Prove transcript agreement
+   for the adaptive witness on the actual run before axis packing.
+4. =channel-information-profiles= next candidate, added at 0d9605338
+   after the [[file:../C1747/2026-12-16-inventory.org][December screen]] (43 of 54 additions outside sym5).
+   In finite.tex:16–47, lem:layers, first show equal zero and one flip
+   masses, then use symmetry within each middle layer and copy opposite
+   tails with noise off. This gives a finite upper witness independently
+   of entropy theory. Equality per word and disjoint input supports take
+   more setup than the two preceding starts. Lower bound remains separate.
+   Follow with surviving-multiple-losses (projection reuse) and
+   edit-robust-summaries (state bound). For independent arithmetic,
+   optimal-selmer-fields has the cleanest orbit-counting start.
