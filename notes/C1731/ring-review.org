@@ -1,0 +1,138 @@
+#+title: C1731 | Astra review of rank and saturation
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-acd4c55ec0f2
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+I reviewed common-ring.org, saturation.org, transfer.org, definite.org,
+local-lines.org, rigidity.org and omission.org at 537d85198, with the
+reconstruction and quotient arguments of C1722. The key step is to use
+the incidence identity twice. A single primitive adjoint test proves
+occurrence before patching. Testing against the whole rational definite
+space then gives an integral surjection from the image of model classes.
+The common deformation quotient supplies the exact length needed for
+saturation.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-acd380641746
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+The result gives one residual singular coordinate and one good-fibre
+row per selected dyadic character over the splitting residue field.
+It identifies the full integral singular module with the image of the
+specified model classes. The comparison itself takes no ordinary surface
+to the observation at 71. Pinning at 971 and an unevaluated ordinary
+trace at 71 are compatible with this result.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-acd2370b8114
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+I checked the hypotheses against the cached deformation paper
+(arXiv:2108.06998v1, Definitions 3.5.1 and 3.6.1, Theorem 3.6.3),
+the model and incidence setup in arXiv:1912.11942v3 §§5.2, 5.6, 5.8,
+and the row formulas in sym5-fano-selmer, sections/06c-incidence.tex.
+I use the stated classification, local compatibility, concentration,
+split correspondence and marked-flag results as imports. This review
+checks their use and the deductions, without independently proving
+these inputs.
+
+- D allows the same enlarged omitted set on both sides. The deformation
+  conditions at the sibling remain unramified. D4 quantifies over all
+  sublevels, including those shrinking at 29. Choosing the auxiliary
+  split prime after the enlarged omission set and using the product
+  with the line torus addresses this quantifier. Constant functions on
+  a nonempty finite set give an injection even in characteristic 29.
+- At 3 and 5 no ratio of residual eigenvalues has the requisite order
+  14 or 7. At 2 the scalar residual Frobenius after restriction and the
+  finite character splitting exclude additional tame action. At 11
+  the triangular relations on the characteristic coefficients of A−1
+  force them all to vanish even over nonreduced rings. The cyclic
+  basis then gives the regular nilpotent orbit. This addresses the
+  all-lifts quantifier in D3.
+- The distinguished roots occur simply. D's mixed condition explicitly
+  imposes trivial inertia on the complement. Other consecutive ratios
+  therefore present no obstruction. On the unramified side the two
+  twisted roots have product Q by polarization and Hensel uniqueness,
+  so det(Q−x) generates precisely the intersection ideal. On the
+  ramified side the single entry a generates it by the stated local
+  compatibility on the reduced flat image. This computation does not
+  infer the support of inertia from residual ratios alone.
+- The dyadic ordered partitions give one line per matching character.
+  At 3 the full stabilizer acts transitively on integral adapted flags.
+  At 11 the unipotent orbits give the Bruhat cells and the Steinberg
+  quotient leaves the sign line. Together with special maximal
+  uniqueness at w and the simple generic multiplicity formula these
+  give dimensions 1 and 6. The trace algebra recovery makes the
+  dyadic projections linear over the local Hecke rings. Projectivity
+  over those rings gives freeness, so rational dimensions determine
+  integral ranks. The six-translate argument of C1722, including the
+  converse in extreme-rows.org, handles Galois maps without an extra
+  Hecke-linearity assumption.
+- Pairing the lifted column against the first test column gives zero
+  by cancellation of u³I with −u³I. The second gives
+  −uI² + uI(D+I) = uID before the vertex factor u. The vertical row
+  identity on all adjoint eigenvectors is an identity in the rational
+  definite space by perfect pairing. The denominator uD is invertible
+  on the integral localization and that lattice is torsion free. Thus
+  the row descends integrally modulo G. Its image contains the image
+  of the automorphism u²ID of B. The inequalities
+  length(B/GB) ≤ length(C_mod) ≤ length(C) are equalities because both
+  outer terms have length length(H). This proves saturation without
+  any assertion of perfect integral duality on the bullet.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-acd1e2c70f93
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+The dependency order is easiest to follow from definite occurrence
+through the single adjoint test, then the two R=T applications, local
+dimensions and simultaneous tests. Earlier limitations in transfer.org
+and local-lines.org describe intermediate results. A forward reference
+to saturation.org would clarify which limitations remain.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-acd089fd1095
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+No blocking defect found within the stated imports. Preserve the
+distinction between an incidence calculation on the model and an
+arithmetic evaluation on the global cycle. Dropping the all-sublevels
+concentration input or the special maximal local packet assertion
+would leave the length comparison unsupported.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-accfb55410f9
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+In transfer.org write the column of input functionals explicitly as
+(λ(f),λ(f′)) in the matrix display. In common-ring.org label the two
+maps from the quotient rings to H as isomorphisms from the outset.
+For the reduction of the primitive definite functional, the one
+dimensional target eigenspace descends to Frac(O) by the integral
+Hecke eigenvalues and the chosen dyadic roots of unity. Scaling a
+basis vector there suffices.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d66-e3c0-70b4-b1a8-accea2cd9f49
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+Accept as a private conditional comparison with minor clarifications.
+The length argument closes the integral issue and the local counts
+explain exactly which projection gives one line. The remaining
+ordinary arithmetic value requires separate evidence.
