@@ -1,0 +1,114 @@
+#+title: C1737 | Referee report on the fifteen-unit reduction
+#+date: 2026-12-16
+
+Fresh read of primitive.org at 19afd3f625eb27fc63218a1088ff770ed8bb9c23.
+The session metadata and turn context verify run
+01a27fa5-95f0-7e50-ab63-4658ce51231a and model gpt-6.3-astra.
+Only the conditional argument in this file was under review.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27fa6-7180-776b-94bb-d889b803f4f8
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+The note bounds a selected class group quotient by retaining all
+faithful characters in a cyclic extension. It replaces a full regulator
+calculation by a relative volume in dimension 180, a saturation test
+and a certified analytic ratio. It supplies an elementary denominator
+bound for the final rational reconstruction.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27fa6-7180-776b-94bb-d8882d7d29d6
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+The saving in unit generators is real. The price includes all eleven
+other faithful components, any of which could make the bound useless
+even with exact residues. The argument gives a sufficient test. Neither
+its computational feasibility nor its success for this field follows.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27fa6-7180-776b-94bb-d887a9329d70
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+I found no fatal error under the stated and imported hypotheses.
+The four subgroup averages commute and their product rule gives
+e_4 e_14 = e_2. Extension and norm split on the 29-primary groups
+because all subgroup orders divide 28. This proves the length identity.
+
+The vulnerable point is the direction of the volume correction. Writing
+P_d for the indicated orthogonal sum of projected lattices, one has
+28 P_d contained in L_d contained in P_d. Thus vol(L_d) is b_d times
+vol(P_d), while V is the unit index times vol(e_*L). Cancellation
+gives precisely the displayed inverse index. Weighted complex logs
+require the local degree in T_d even at real places becoming complex.
+The stated Gram determinant accounts for this.
+
+The twelve distinct primitive roots modulo 29 give an invertible
+Vandermonde matrix for powers zero through eleven. Hence each projected
+generator contributes one column per character, and the twelve rank
+tests together detect saturation. The torsion hypothesis permits passage
+from unit classes to the log lattice. Restriction followed by norm
+multiplies by a unit modulo 29 after adjoining roots of unity.
+
+The elementary height argument survives the possible collision of
+conjugates. The norm and Bezout step forces a collision to produce an
+impossible cyclotomic subfield. A shared root would make the two monic
+irreducible polynomials equal, contradicting the maximal modulus.
+Divisibility holds in the ring of integers and descends to the rational
+resultant. The resulting lower bound for log Mahler measure exceeds
+log(2)/(2(8n+1)). The sum of positive weighted log coordinates dominates
+that measure in logarithmic form and is at most sqrt(n) times the norm.
+The cube fits up to a boundary of measure zero. The product
+h_14 h_4 b_14 b_4 [e_*L : Gamma] bounds the reduced denominator, so
+the rational separation threshold is valid.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27fa6-717f-768f-8c68-49cb1afdc8fe
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+The sequence from class lengths to volumes to saturation makes the sign
+of the correction easy to audit. The closing gate would be easier to
+reuse with a short list of inputs imported from the companion notes.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27fa6-717f-768f-8c68-49ca0dd1bdfd
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+Keep the hypotheses on the incidence quotient, faithful multiplicity,
+absence of 29-torsion and depth-86 witness criterion explicit. I took
+these as inputs and did not independently verify their application to
+the field. In particular, independence in the global unit group gives
+no automatic independence at the designated local place. The last
+paragraph correctly requires separate witnesses. No major revision is
+needed for the conditional statement.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27fa6-717f-768f-8c68-49c9ea5efb60
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+Define b_d explicitly as [P_d : L_d]. Mention irreducibility in the
+disjointness argument and state that the witness count m+1 uses a
+nonnegative integer m unrelated to the earlier degree and residue size.
+A full rank saturation certificate already implies rational full rank.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27fa6-717f-768f-8c68-49c8cd46df91
+:ADDED: [2026-12-16 Wed 09:19]
+:END:
+
+Accept as a private conditional reduction with minor clarifications.
+For a claim of an actual upper bound I would require the unit data,
+twelve rank certificates, rigorous rational recognition and the local
+witnesses. The note correctly leaves execution open.
