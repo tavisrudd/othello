@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1710
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested ej on the C1708 converse.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27cc1-7c6d-748e-b7ac-99d678669c0f
+:ADDED: [2026-12-15 Tue 19:49]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 19:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1710 — Count Pareto oracle savings for a specified front
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cc1-7c6d-748e-b7ac-99d570c6fd84
+:ADDED: [2026-12-15 Tue 19:49]
+:END:
+
+Count Pareto oracle savings for a specified front
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cc1-7c6d-748e-b7ac-99d498eb2c13
+:ADDED: [2026-12-15 Tue 19:49]
+:END:
+
+Private notes/C1710 and lifecycle paths. Exact savings, structural tests, then literature audit. No public edits.
+
+* TODO Count Pareto oracle savings for a specified front
+:PROPERTIES:
+:ID: org:01a27cc1-7c6c-76ad-af55-ad3f7a136e9e
+:ADDED: [2026-12-15 Tue 19:49]
+:END:
+
+Extend [[file:../C1708/report.org][C1708]] to a specified front. Test consequences and challenge priority of the oracle converse.
