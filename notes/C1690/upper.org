@@ -369,6 +369,49 @@ The same comparison for the regular module counts long
 elementary divisors over a field L as
 \([L:K]R-r_L\).
 
+** Integral continuation from the bottom alone
+:PROPERTIES:
+:ID: org:01a27c4b-6b18-72cb-b272-547ac2801ea9
+:ADDED: [2026-12-15 Tue 17:40]
+:END:
+
+In fact whenever \(R=0\), the formula forces \(r_L=0\)
+and no long elementary divisors. Thus \(p^i\) kills the
+entire discrete group over L and the truncated identity gives
+\[
+     S(L)\simeq S(K)\otimes_{\mathbf Z_p}\mathbf Z_p[H]
+\]
+as H-modules. This uses *only* bottom rank zero. For the
+three companions on the selected 29-primary quotient the
+arithmetic continuation therefore needs no period argument
+over the higher layers. The analytic statement and the
+vanishing on the full original tail have different scope.
+
+Write Γ for the product starting beyond the bottom exponent
+threshold. Under restriction, the Pontryagin dual of the
+direct limit of the discrete groups is noncanonically
+\[
+             S(K)^\vee\otimes_{\mathbf Z_p}\mathbf Z_p[[\Gamma]] .
+\]
+Indeed the finite duals have this form on each finite quotient,
+and transition maps identify the lower module with coinvariants
+by [[file:../C1677/control.org][exact control]]. Over F the same control proof applies, since
+the new ramification is acyclic, completions above p split,
+and global invariants vanish by dévissage for a p-extension.
+At the fixed acyclic primes the local terms remain zero by
+the same argument. Take a cofinal chain of finite initial
+products. The finite nonempty sets of module isomorphisms
+map down by coinvariants. Compactness gives a compatible
+choice, since a choice at the top of any finite chain induces
+all lower ones. Pass to limits, using that the bottom dual
+is finite.
+
+** The positive rank alternative
+:PROPERTIES:
+:ID: org:01a27c4b-6b18-72cb-b272-54797b15eaf8
+:ADDED: [2026-12-15 Tue 17:40]
+:END:
+
 For the untwisted system, uniform boundedness of the exponents
 of Ш on this quotient would force exact rank R at all sufficiently
 remote characters. Conversely, failure of rank persistence on
