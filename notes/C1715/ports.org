@@ -1,0 +1,116 @@
+#+title: C1715 • The repair-port connection and its limits • 2026-12-15 • private
+
+* From maximal failures to hyperplanes
+:PROPERTIES:
+:ID: org:01a27cee-f9ea-74f7-aacf-5db4886510ce
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+Take the minimal spanning sets of =repair-prices= on a labelled
+column list spanning an r-dimensional space W. Fix a nonzero
+target subspace T≤W. Consider a separate elicitation experiment.
+A query names any subset and asks for one inclusion-minimal repair
+inside it, or a failure. We want the whole port, with unknown
+columns. This differs from identifying a target on a known list
+and from the external price tables of the paper.
+
+Apply [[file:../C1708/report.org][the ideal theorem]] on the Boolean lattice. The left boundary
+is the port P. The right boundary consists exactly of the full sets
+of columns lying in hyperplanes of W spanned by columns and missing
+at least one direction of T. Indeed for a failed subset choose
+t∈T outside its span, extend a basis of that span together with t
+to a basis of W by adding columns, and omit t. This produces a
+spanned hyperplane avoiding t. Include all labels lying inside it.
+Any further column spans W with that hyperplane. This is the
+separating-functional test of =compositional-recovery= with the
+kernel made maximal. Two distinct spanned hyperplanes have distinct
+label sets.
+
+Consequently a universal algorithm uses one call per minimal repair
+plus one per such hyperplane whose label set lies in no minimal
+repair. A repair is independent and has size ≤r. A failed hyperplane
+is skipped precisely if its label set is an independent (r−1)-set
+extending to a basis minimal for T. This follows from the ranks and
+strict containment. No maximal failure with redundant labels is
+skipped by that rule.
+
+The count is exact among algorithms required to handle arbitrary
+monotone ports, with arbitrary minimal replies. It is also exact
+when labels may supply whole groups of vectors, ambient dimension
+unbounded, and the target is a line. Indeed realize each nonempty
+minimal set F independently. Give its labels the successive
+differences along a path from zero to the same target vector e,
+using |F|−1 fresh independent internal basis vectors per path.
+In any linear combination yielding e the coefficients on each path
+must agree, by cancellation at its private internal vertices.
+Hence at least one path must be complete. Conversely a complete
+path sums to e. Each label supplies all its vectors. This is the
+usual monotone span construction for an OR of ANDs. To include the
+empty port allow an unreachable target. The Boolean bottom cannot
+repair a nonzero target, so an empty-set negative needs no call.
+The ideal theorem's deletion/addition tests now apply to every
+nonempty set, with the stated allowance for unreachable targets.
+This argument cannot impose one vector per label.
+
+* One vector per label, even a scalar price can cost every basis
+:PROPERTIES:
+:ID: org:01a27cee-f9ea-74f7-aacf-5db3d8555de8
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+In a second experiment allow positive integer label weights and
+return only the minimum total cost of a repair. We may encode any
+subset of allowed labels by giving them distinct powers of two
+and every forbidden label weight above the sum. Thus an exact
+number decodes one minimal repair or signals failure on that subset.
+This realizes the previous upper algorithm with unrestricted
+precision. A single price need not be an arbitrary minimal answer.
+
+For 2≤r<m labels in dimension r, there exists a single-column
+instance on which exactly binom(m,r) price queries are necessary
+and sufficient to learn the port, even among representable systems
+with known ambient dimension and fixed target line over a sufficiently
+large common finite field. The same lower bound holds if the chosen
+minimum is identified, with a consistent tie rule. Computation and
+weight bit length are free.
+
+Take m columns with every r independent and choose a target line
+avoiding every span of r−1. All r-sets and only they are minimal.
+For each r-subset F an alternative can remove exactly F from the
+port. Place its first r−1 vectors independently, then their sum
+as the last. Every r−1 are independent. Add remaining columns one
+at a time outside all spans of r−1 existing columns. Choose the
+target line avoiding all final spans of r−1. The one dependent
+r-set also misses the target. Every larger set contains another
+r-set. In the base instance start instead with a basis. A field
+of size greater than binom(m,r−1) suffices by a union bound, and
+a change of basis makes the line the same in every realization.
+
+A price answer on the base input can eliminate at most one of
+these alternatives. If its selected minimizer survives, the same
+minimum and tie choice persist. Thus all binom(m,r) tests are
+required, even if prices adapt. Conversely test each r-set with
+the encoding above. On the base every decoded minimum uses all
+r members. Every smaller subset is therefore a failure and every
+larger subset a success. Use exhaustive fallback off this transcript.
+This is exact on the base among universally correct algorithms.
+Even learning just all labelled subset ranks costs that much here.
+Every label remains visible in every alternative and rank changes
+at F, so this is consistent with the port-to-rank theorem.
+
+* Why the promise matters
+:PROPERTIES:
+:ID: org:01a27cee-f9ea-74f7-aacf-5db2b3534cda
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+Linearity can invalidate the universal lower bound on other inputs.
+Take W=T of dimension two and a public promise that all columns
+are nonzero. With two parallel classes of size m/2 each, the port
+has m²/4 pairs. Yet select a pivot and test each pair involving
+it. If all nonpivot-class labels lie in a single parallel class,
+one additional failure on that whole group certifies this. Otherwise
+fall back to general search. This uses at most m calls on the
+two-class inputs. Transitivity of parallelism forbids deleting
+just one cross pair. Thus counting all port members as mandatory
+under a linear promise would give a false theorem.

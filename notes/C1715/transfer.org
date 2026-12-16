@@ -1,0 +1,83 @@
+#+title: C1715 • Two experiments governed by one graph extremum • 2026-12-15 • private
+
+* Pair traces
+:PROPERTIES:
+:ID: org:01a27cee-f9c5-72c2-95f5-9118d7764f17
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+Use [[file:allocation.org][the temporary deletion experiment]] with at most two deletions
+and d≥2 axes. Let D_d(v) be its worst optimal deterministic cost at
+v visible cells, allowing grids large enough and without giving v
+to the algorithm. Let M(v,d) maximize the edges of a graph on v
+vertices whose vertex-edge incidence poset has dimension at most d.
+Equivalently use the d orders in [[file:algebra.org][the algebra comparison]]. Then
+
+  max{v,M(v,d)} ≤ D_d(v) ≤ M(v,d)+3v+1.
+
+The M lower bound holds even if the entire edited dominance table
+is returned each time. For the upper bound a single high-precision
+reading and the free top bit per experiment suffice.
+
+Take a realizer and put the v vertex rank vectors into the grid.
+They are an antichain. The coordinatewise join of each edge's ends
+is an absent cell with exactly those two predecessors. Adding it
+changes the visible set. Both ends must be deleted simultaneously
+for this change to affect even one entry of the edited existence
+table. Each edge thus forces its own experiment on this same input.
+
+Conversely, use the discovery algorithm of allocation.org. It pays
+at most v successes and one failure per distinct trace of the visible
+set of size at most two. Put an edge on every two-element trace.
+For each outsider to an edge, some coordinate is strictly larger
+than both endpoints there. Break ties arbitrarily in the d orders.
+As proved in algebra.org, discarding vertices of degree at most one
+loses ≤v edges and gives the full incidence condition on the rest.
+The extremum is nondecreasing in v, since isolated vertices may be
+adjoined at opposite ends in two orders. The remaining empty and
+singleton traces count at most v+1. The linear lower bound for the
+single-reading experiment is the deletion argument of allocation.org.
+
+* Four axes and the cancellation
+:PROPERTIES:
+:ID: org:01a27cee-f9c5-72c2-95f5-91177c6e9afa
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+Let P_4(v) count worst-case calls on v points in the real four-objective
+oracle under (L), in [[file:../C1708/report.org][C1708]]. The prior graph-corner identity gives
+
+  P_4(v) = v + H_4(v) = M(v+4,4) − 5.
+
+Adding four vertices increases the graph extremum by at most 4v+6
+edges, by restricting an extremal realizer. Therefore
+
+  D_4(v) = P_4(v) + O(v) = (3/8+o(1))v².
+
+The same comparison to O(v) holds for three-resource worst witness
+queries with cap K=v including skip and capacities at least v.
+Use H_4(v−2)−1 below and the ranked frontier bound above. The
+scalar leading constant follows for log(volume)=o(v). An O(v)
+comparison for scalar queries does not follow from these estimates.
+
+This explains the gap in the two-pair construction. Its complete
+bipartite graph gives only v²/4. Four realizing orders permit a
+balanced complete four-partite graph and attain the sharp leading
+term. The transfers use the graph theorem already established in
+the literature. No new estimate for M is asserted.
+
+* Uniform improvement to the sampling bound
+:PROPERTIES:
+:ID: org:01a27cee-f9c4-7681-83c3-fe9089449077
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+For variable k the trace argument in allocation.org can avoid the
+factor 2^k. For k≥1 sample each point with probability 1/(k+1).
+The chance to omit a given trace of size ≤k and retain the ≤d
+designated successor witnesses is at least
+(1−1/(k+1))^k (k+1)^{−d} ≥ e^{−1}(k+1)^{−d}.
+For h=floor(d/2), the h-th moment of one plus sample size has
+order at most O_d((1+v/(k+1))^h), by expanding in falling factorials.
+Thus for 1≤k≤v there are at most O_d(v^h(k+1)^{d−h}) such traces.
+This is a sampling upper bound, without a matching variable-k claim.

@@ -106,3 +106,25 @@ analogous obstruction with overflow uses q+1 predecessors. This
 pinpoints the role of metadata in the top-one discussion of §7 of
 the skyline technical report. A tuple that cannot be returned can
 still be detected by overflow.
+
+* Identical information need not cost identical calls
+:PROPERTIES:
+:ID: org:01a27cef-35dd-754e-850e-44d77dc2f1e2
+:ADDED: [2026-12-15 Tue 20:39]
+:END:
+
+For R≥2, d≥2 the same state V_{N−1} takes one page of length
+N−1 without overflow and exactly two pages of length N−2 with
+overflow. In the first case query the top. If anything is omitted
+the database is full and the omitted top is invisible. In the
+second case query the top too. If it overflows, the two grid cells
+unreported must be the top and another cell x. The top ranks last
+if present. Query ↓x to resolve x, since this prefix has size at
+most N−R^{d−1}≤N−2. If x is absent, the top must be present and
+visible. If x is present, the top would be invisible if present.
+
+One call must query the top, by empty versus singleton. With
+N−2 rows and overflow this fails on the two inputs consisting
+of the first N−2 grid cells in rank order plus either the penultimate
+cell or the last one. Both overflow identically and both databases
+are their own V_{N−1}. This separation holds even for public order.
