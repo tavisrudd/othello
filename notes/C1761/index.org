@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1761
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested extra results after the channel-information-profiles v0.1.0 export. Private proof only.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a2800c-4d74-7633-b82a-9071b8ef40c1
+:ADDED: [2026-12-16 Wed 11:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1761 — Decide prescribed positive ties in finite channel profiles
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2800c-4d74-7633-b82a-9070ce0349fa
+:ADDED: [2026-12-16 Wed 11:10]
+:END:
+
+Decide prescribed positive ties in finite channel profiles
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2800c-4d74-7633-b82a-906f792db0e7
+:ADDED: [2026-12-16 Wed 11:10]
+:END:
+
+Private C1761 files and CLI lifecycle only. Prove both directions for all
+interior tie values and check compatibility with one bit of input information.
+
+* TODO Decide prescribed positive ties in finite channel profiles
+:PROPERTIES:
+:ID: org:01a2800c-4d74-7633-b82a-906ef69c713c
+:ADDED: [2026-12-16 Wed 11:10]
+:END:
+
+Extend [[file:../C1745/ties.org][C1745]] for channel-information-profiles. Check tensor equality,
+attainment, and the two-observation consequence. Leave the release intact.
