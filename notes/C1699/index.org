@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1699
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1690 direct Bloch–Kato follow-up after the quadratic base and determinant correction
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27c79-c9df-760f-85f3-d51954d5de3f
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+#+title: C1699 — Compare determinant labels under specialization and both partial norms for the rank-two test at 29
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c79-c9df-760f-85f3-d518af9fe5ca
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+Compare determinant labels under specialization and both partial norms for the rank-two test at 29
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c79-c9df-760f-85f3-d5175612d2a2
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+Private work in notes/C1699. Use [[file:../C1690/2026-12-15-closeout.org][the handoff]],
+[[file:../C1690/quadratic-base.org][the field choice]], [[file:../C1690/two-place.org][the determinant criterion]] and
+[[file:../C1690/finite-moment.org][the exact finite bound]]. No paper edits or release.
+
+* TODO Compare determinant labels under specialization and both partial norms for the rank-two test at 29
+:PROPERTIES:
+:ID: org:01a27c79-c9de-72d9-b74c-a1855a1c53c3
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+Track each translated graph through specialization at the moving
+place and check each partial norm with the true common-level
+multiplicity. Give a proof or a concrete obstruction identifying
+the missing map. Distinguish this from the nonzero mixed moment.
+Record the result and the next test in a dated report.

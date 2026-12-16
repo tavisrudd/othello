@@ -1,0 +1,77 @@
+#+title: C1690 · 2026-12-15 closeout · The basis, the analytic order and the next prime
+#+date: 2026-12-15
+
+* What is in sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27c7a-204b-739a-a710-b957634f0596
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+At 5f2046bf4 the geometric integral basis at seven and analytic
+order two are the headline. The 29-adic argument in the paper
+uses the class detected at 71. No assertion of an upper bound
+at 29 for the original curve has been added. See the [[file:brief.org][brief]],
+[[file:checklist.org][validation and review disposition]], [[file:fable.org][first referee report]] and
+[[file:fable-short.org][second referee report]]. The visual guide and the main text agree.
+The proof map is on pages 3–4. Appendix A starts on page 90.
+
+The most difficult transition is still the comparison of the
+graph on the model with the elliptic lattice. The reader now
+knows the required annihilator before the construction starts.
+The global odd functional excludes a nonsplit extension. The
+even argument gives the two-column conclusion before the rank
+proof. The spectral comparison uses one split test for each
+component and determinant. The next refinements, if needed,
+are a single spherical integral calculation shared between
+the ranks and a shorter packing-volume estimate. The latter
+would trade the sharp index for a weaker sufficient bound.
+Keep the existing certified bound so that both independent
+quadratures, the guide and the formal fragments stay aligned.
+
+* Private progress towards Bloch–Kato at 29
+:PROPERTIES:
+:ID: org:01a27c7a-204b-739a-a710-b956c7794547
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+- [[file:2026-12-15-detector.org][Independent rows]] at 71 and 971 prove that the two Fano
+  classes generate a saturated rank-two summand. The two
+  rows are (3,0) and (6,4), with determinant 12 modulo 29.
+  [[file:specialize.org][Specialization]] and [[file:2026-12-15-pencil.org][the Frobenius calculation]] explain the test.
+- [[file:unipotent.org][Simultaneous unipotent tests]] and the exact length of the
+  local group give a choice of two cyclic marked places.
+  [[file:upper.org][The upper approach]] and [[file:lower.org][the complementary test]] describe
+  what parity and abelian extensions do and do not force.
+- [[file:two-place.org][Two determinant derivatives]], [[file:untwist.org][untwisting]], [[file:finite-moment.org][the finite
+  refinement]] and [[file:quadratic-base.org][the quadratic real field]] reduce the proposed
+  upper argument to a comparison with labels and a quantitative
+  nonvanishing. The new field avoids the local packet problem
+  at 2 and leaves a global difference of two weighted sums.
+  The first check should be that determinant labels survive
+  specialization and the two partial norm correspondences with
+  their actual multiplicities. Any candidate mixed value should
+  be tested against the elementary divisor obstruction first.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c7a-204b-739a-a710-b955947daa72
+:ADDED: [2026-12-15 Tue 18:31]
+:END:
+
+- Settled the geometric scale without the auxiliary witness.
+  Each of two adjacent-edge pairings is divisible by four,
+  and the two orthogonal factors multiply to sixteen.
+- The two graphs have separate jobs. The Fano graph detects
+  a primitive class. The unitary graph would make the only
+  nonzero local term under the nonvanishing hypothesis.
+  Keeping costs fixed while depth grows is decisive.
+- The kernel calculation bounds the exponent of the finite
+  quotient under the same strict inequality as the rank bound.
+  The marked elliptic order needs only one third of the
+  depth, rounded up. These are conditional improvements.
+- The two independent classes at 29 leave the strict Selmer
+  group unmeasured. The ordinary period cancels between the
+  determinant classes. No nonzero mixed difference is known.
+  The exact leading coefficient remains open too. No new
+  paper, mirror or release. All findings were deliberate targets,
+  with no incidental observation to promote at handoff.

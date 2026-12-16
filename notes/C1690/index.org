@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1690
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved focused revision, cold mathematical review and further research after C1677
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 17:10]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-15 Tue 18:31]
+  Note: Revised and refereed sym5-fano-selmer and guide. Proved two independent directions at 29 privately. C1699 owns labelled comparison.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -39,10 +43,15 @@ Use the named reciprocity estimate and a cold mathematical
 review, preserve the rank focus and validate the manuscript.
 Keep the later rank-at-29 work private pending its evidence gate.
 
-* TODO Integrate and referee the 176c2 rank equality in sym5-fano-selmer and advance Bloch–Kato
+* DONE Integrate and referee the 176c2 rank equality in sym5-fano-selmer and advance Bloch–Kato
 :PROPERTIES:
 :ID: org:01a27c2f-3092-703d-bb77-2fc6214e15d0
 :ADDED: [2026-12-15 Tue 17:09]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 18:31] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 See [[file:brief.org][the approved scope]] and [[file:checklist.org][review dispositions and checks]].
@@ -56,3 +65,6 @@ the twisted cubic line scheme and the elliptic correspondence
 over its extension fields. Use card-local exact arithmetic
 with the paper's Sage reference and independent graph identities.
 The 29-adic upper bound remains a separate problem.
+
+See [[file:2026-12-15-closeout.org][the dated closeout and mystery ledger]]. Continue the
+labelled comparison in [[file:../C1699/index.org][C1699]].
