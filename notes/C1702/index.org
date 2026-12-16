@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1702
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the C1700 targeted literature audit. Keep the work private.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27c8e-59d6-726c-9f8e-e0361cca95c6
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 18:54]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1702 — Audit priority of budget queries with and without winning loads
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c8e-59d6-726c-9f8e-e0353176febd
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Audit priority of budget queries with and without winning loads
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c8e-59d6-726c-9f8e-e034450d1b5f
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Own notes/C1702 and lifecycle paths. Compare the oracle, target and bounds against the closest located results. Record depth and limits. No paper edits.
+
+* TODO Audit priority of budget queries with and without winning loads
+:PROPERTIES:
+:ID: org:01a27c8e-59d6-726c-9f8e-e0337ff39d91
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Check [[file:../C1700/report.org][C1700]] score and witness bounds, fixed layers and tie
+certificates. Test reductions to multiobjective optimization, membership
+learning and database queries before judging the remaining contribution.
