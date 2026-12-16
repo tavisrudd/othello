@@ -1,0 +1,66 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1718
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Connect C1716 adapted coordinates to the actual continuous pair used in C1714 by changing the integral basis once.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27cfe-fed0-735e-837b-74fb12ea32c9
+:ADDED: [2026-12-15 Tue 20:56]
+:DEPENDS_ON: C1716
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1716 [2026-12-15 Tue 20:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1718 — Transport joint attainment to the adapted lattice basis in sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27cfe-fed0-735e-837b-74fa6302fccd
+:ADDED: [2026-12-15 Tue 20:56]
+:END:
+
+Transport joint attainment to the adapted lattice basis in sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27cfe-fed0-735e-837b-74f935343a0c
+:ADDED: [2026-12-15 Tue 20:56]
+:END:
+
+Own notes/C1718 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Transport joint attainment to the adapted lattice basis in sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27cfe-fed0-735e-837b-74f8e214174d
+:ADDED: [2026-12-15 Tue 20:56]
+:END:
+
+Connect [[file:../C1716/index.org][C1716]] and [[file:../C1714/index.org][C1714]] inside thm:division-degree. Transport
+the integral image itself to the new basis. Avoid requiring a fresh
+residual independence assumption after the Smith decomposition.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+  Use the pinned TavisRudd.Papers.Sym5FanoFamily companion.
+- [ ] Extend the initial pair of cocycles to a linear family B on N
+  via Basis.constr. Derive continuity for all values by Basis.sum_repr.
+- [ ] For target values x,y use the linear map L on N taking the
+  adapted basis to x,y. Joint attainment on C for the original basis
+  gives g realizing L on that basis. Apply Basis.ext to evaluation
+  of B at g and L. Preserve the full kernel and a single witness.
+- [ ] Combine with the adapted basis and index formula, exact
+  criterion and lower bound. Explicitly identify the original and
+  adapted coordinates and residual comparison inputs. Retain
+  fragment status until the arithmetic specialization is proved.
+- [ ] Guarded leaves, aggregate and clean replay. PaperFacing and
+  Verification.AxiomAudit, exact types, claim hashes and negative
+  controls per notes/formal-annotation-conventions.md.
+- [ ] Sol and Terra review frozen evidence. Resolve and recheck.
+  Fresh Astra or Fable for cold journal reports per C1681.
+  Record replay, dispositions, ej + tt, mystery ledger. c check and commit.
