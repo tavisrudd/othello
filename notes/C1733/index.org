@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1733
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1731 gives a definite triple count equivalent to a square moment at 349. The residual rank argument needs one nonzero moment.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a27d8f-f3d3-7704-90f8-2109c9b0fa06
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+#+title: C1733 — Test the corrected ternary period at exact cyclotomic order two
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d8f-f3d3-7704-90f8-21086fbd441c
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Read [[file:../C1731/recipe.org][the corrected levels]], [[file:../C1731/ternary.org][the triple formula]], [[file:../C1731/valuation.org][the exact order]]
+and [[file:../C1731/benign-proof.org][the conditional rank implication]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d8f-f3d3-7704-90f8-2107dd49b557
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Private notes/C1733 only. Target a nonzero square moment,
+a proved vanishing obstruction or a rigorously reduced valuation
+test with explicit local normalizations. No paper edits.
+
+* TODO Test the corrected ternary period at exact cyclotomic order two
+:PROPERTIES:
+:ID: org:01a27d8f-f3d3-7704-90f8-2106e286fb8d
+:ADDED: [2026-12-15 Tue 23:35]
+:END:
+
+Test whether the weighted Gram coefficient can be computed
+by integral theta transfer or via the normalized projector
+without listing the degree-six definite set. Track 29-adic
+volumes at 349 and both 11 places and the relative incidence
+coefficient at 971. Prove the order is two or isolate the
+first uncontrolled integral factor. Complex nonvanishing
+alone does not meet the arithmetic target. Retain the
+relative class at 71 as an independent route.
