@@ -118,3 +118,15 @@ matches the reviewed bytes above. Export digest
 Mirror main 7a87821 and lightweight v0.1.0 agree. Summary check passed
 with 80 preprints. Summary mirror 7bd68bc matches the three updated files.
 Push, Pages deployment, public release and DOI remain with Tavis.
+
+* Deposit metadata • 2026-12-15 local
+:PROPERTIES:
+:ID: org:01a27c5b-20b1-72c2-9a2f-7a42d33a6a33
+:ADDED: [2026-12-15 Tue 17:57]
+:END:
+Zenodo API and versions list verified concept 10.5281/zenodo.25262602,
+one release v0.1.0 dated 2026-12-16, record 10.5281/zenodo.25262603.
+82fa15115 updates badge and catalogue only. Both disclosure comparisons,
+catalogue check, audit, manifest verification and clean builds passed.
+PDF unchanged. Local mirror 10f3f64 tagged v0.1.1 retains 7a87821 as
+v0.1.0. Summary mirror 40fffe4. Pages preview would-enable, PDF 404.
