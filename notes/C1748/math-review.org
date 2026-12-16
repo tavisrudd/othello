@@ -1,0 +1,223 @@
+#+title: C1748 | Mathematical referee report | 2026-12-16
+
+* Read and attribution
+:PROPERTIES:
+:ID: org:01a27ffc-6a7d-710e-aabf-f42ca8202333
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+Fresh cold pass, gpt-6.3-astra. Local session record session_meta
+01a27ff9-8b29-78a2-a2a0-78999a2717c7 and turn_context
+01a27ff9-8c3e-76b3-86fb-d957cfb1e859 identify the run and model.
+Working TeX, SHA-256 in reading scope
+
+- sym5-fano-selmer sections/06a-fano-class-29.tex 3d74f75f736db3825653cb4ba8ced372c151d1425e93305b0fc0a480be3fd3ed
+- sym5-fano-selmer sections/06f-transfer.tex 82c5620cef9d5aac272b6e57ece0500b1a402c924f2e25ac8360937d174cb1e0
+- sym5-fano-family sym5_fano_family.tex 45b2f2cba62b5fa673d064ee4180e0bcb1a2120e73ab70956a84c252b4b85040
+
+I read the three new proofs, both README openings, relevant introductory
+and supporting passages, the companion proof and selected upstream arguments
+on periods, prime prescription, odd projection, deformation and reciprocity.
+I checked the detector manifest and inspected the certificate and program
+sources. I did no builds, numerical replay, rendered review or independent
+audit of the older proofs as a whole. I had no prior reviews or briefs.
+
+* Cold assessment
+:PROPERTIES:
+:ID: org:01a27ffc-6a7d-710e-aabf-f42bea4a75b1
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a27ffc-6a7d-710e-aabf-f42a417525ac
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+The opening of sym5-fano-selmer distinguishes an exact integral basis
+at seven from what can be recovered at 29. The paragraph on the single
+class at 29 announces both refinements. Can another test prime certify
+two primitive directions, and what does the reciprocity argument imply
+for other curves? The answers are a saturated rank-two summand on 176c2
+and a rank-zero implication for arbitrary curves meeting explicit local
+and image conditions. The latter needs both central values.
+
+The opening theorem of sym5-fano-family concerns two cycles on a double
+cover. The transition to thm:central-proportion poses a different question
+on the base. The Fricke partner realizes precisely the missing quadratic
+twist. Arranging two positive signs makes the unknown choice of vanishing
+factor harmless. This yields a positive lower proportion by parameter
+height with order at least two and rational Selmer dimension at least
+one at 29. It gives neither an exact order nor a count by conductor.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a27ffc-6a7d-710e-aabf-f429b63b6afa
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+For arithmetic geometers interested in Bloch–Kato and symmetric powers,
+the most consequential advance is the connection of a general rank-zero
+criterion with a family in which its contrapositive counts even zeros.
+The new saturation test gives stronger arithmetic information at a single
+curve independently. Martin–Watkins supplies useful numerical context
+with a different denominator. I did no literature priority search.
+
+** Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a142a443d8fd
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+*** sym5-fano-selmer, thm:saturated-29
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a14101de58a1
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+The graph calculation at 71 carries the specialization argument. Its
+re-use requires good marked models at 971, prime-to-29 transport,
+a one-dimensional coinvariant and a nonzero detector denominator.
+I checked how star.py calls check_smooth and quotient_chart, including
+the latter's separability and constant-term checks, and how pencil.gp
+tests the raw projection and the oriented graph equality on all coordinates.
+The two residues of q are 13 and 14. Neither has order at most three,
+and d has residues 11 and 9. Dividing the sum by 60d retains the
+factor eight. The generator changes, degree-three contraction twice
+and half-sum agree with star.py. The manifest passed sha256sum and
+check29.json has the stated logs, target generators and rows. The
+determinant 12 is a unit. A relation divisible by 29 in the integral
+Selmer group would vanish in both rows. Finite generation and absence
+of residual invariants then suffice. This checks the deduction from
+trusted enumeration. The partial second replay explicitly omits the
+first surface at 971, as the detector README records.
+
+*** sym5-fano-selmer, thm:quadratic-transfer
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a140460b05ca
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+- I checked thm:common-tail in the local odd-symmetric-nonvanishing.
+  Two thresholds and finitely many split primes can be satisfied
+  simultaneously at degree 29. The 58 factors include the two seeds.
+  The congruence argument gives the integral special linear group and
+  unramifiedness preserves the determinant. The inert Frobenius test
+  and the rank-six central character exclude both self-twists.
+- The delicate restriction has degree divisible by 29. Inflation and
+  restriction at finite level use zero invariants, so residual primitivity
+  survives. The affine kernel still supplies all translations by the
+  central scalar, irreducibility and Nakayama. The power of Frobenius
+  at t remains prime to six. The construction over k needs only a
+  degree-one raising prime there and changes a single lattice.
+- The unit prescriptions also handle the two imaginary quadratic
+  fields with extra roots of unity. I checked Labesse 5.1 and Remark
+  5.2 for the real degree threshold, Hamann–Lee 1.8, 1.15–16 and
+  5.2 for the ordinary lower bound, and Allen 2.1.1–2 and Theorem A
+  for the signs, weights and adjoint test (cache Labesse-CBCM-2011,
+  arXiv:2309.08705 and arXiv:1411.7661). The extra factors at the
+  split generic prime add no cross-block coroot. At the conjugate
+  embedding the untwisted set is 0,1,2,4,5,6. At the selected one
+  the rank-one character shifts by one to this same set. Twisting by
+  three excludes weight zero at both labels.
+- For the fixed bound, compatible reductions nonzero at depth one
+  would contradict adjoint vanishing. The socle of D_1 tensored with
+  the coefficient ring has residue dimension d even in the ramified
+  case. A factor of length at least e j_0 would give a homomorphism
+  with nonzero reduction. Thus d(e j_0 − 1) suffices. Choosing n
+  after all costs, and the additive character after the local invariant,
+  avoids losing a different factor. The final twist preserves the
+  hypotheses, exchanges the factors and supplies the other eigenspace.
+  The scalar argument gives the stated lattice conclusion.
+- I accept the underlying theta correspondence, geometric comparison,
+  spectral-square lemma, integral reciprocity construction and local
+  crystalline duality as inputs for this revision. The preceding checks
+  concern their application and the changes of field. I did not reprove
+  their full source theorems or independently reconstruct the integral
+  models and all local test vectors.
+
+*** sym5-fano-family, thm:central-proportion
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a13f940fa46a
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+The primitive class on the cover descends after taking half the
+corestriction because multiplication by m is injective there.
+Full specialization of the joint finite image preserves its residual
+class by inflation, and the scalar removes integral torsion. This
+only needs one direction of lem:content. I accept the cited quantitative
+Hilbert estimate and the earlier local sign rules.
+
+I checked the bad-prime partition and the Jacobi simplification. At
+a divisor of a the square class of minus c6 reduces to 5, at a divisor
+of b to 1. The specified congruences make the parts of C,D supported
+on S exactly 22,54. The good models after extension at 27 can use
+the same changes of variable nearby, including descent, so a fixed
+modulus suffices. Switching the two multipliers changes exactly one
+Möbius sign. The sieve tail follows by counting multiples in the
+positive boxes. The height 108rX covers both orientations, coprimality
+recovers the multiplier, and the involution loses at most two. Thus
+discarding both exceptional sets costs lower order. The residue 2
+is nonsquare at 29 and both curves have good reduction. Restriction
+to the imaginary field is injective rationally. Transfer forces a
+zero in the pair and both signs give even parity. No use of the
+saturation computation is required here.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a13e31382d7a
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+Keep the initial distinction of coefficient primes and the sign-switch
+argument. The first prevents an unjustified rank equality. The second
+explains why neither evaluation of the fixed sign nor identification
+of the vanishing orientation is necessary.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a13d442e536c
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+No blocking or substantive finding in these revisions. No required
+minor correction. One optional observation for the author concerns
+lem:content. The identification of A at u=7 with the primitive cycle
+at 29 would itself exclude 29 as a divisor of m. The present descent
+already works without using that fact. I would keep the proof independent.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a13caf3cba72
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+No further required changes to the three deductions. On the stated
+computer-assisted and imported foundations, the conclusions have the
+right strength and the cross-paper implication uses exactly the
+hypotheses supplied. This recommendation is limited to the revision
+scope above.
+
+* Calibration after cold assessment
+:PROPERTIES:
+:ID: org:01a27ffc-6a7c-7559-ab69-a13b714f17b0
+:ADDED: [2026-12-16 Wed 10:52]
+:END:
+
+I then read only the three C1748 briefs (selmer, family, transfer).
+The specialist readership, retained principal results and allocation
+of the three additions agree with the cold reading. The explanation
+of primitivity addresses the adjacent automorphic reader. The split
+local construction and exceptional unit groups are explicit. The
+bounded loss and the order in which the depth and additive character
+are chosen are visible. The application uses solely the rational
+claim over the imaginary quadratic field. Neither a discrete torsion
+conclusion nor a rank upper bound at 29 enters. The parameter height
+and double-cover boundary are clear. I would retain the independent
+common-division argument in line with the brief. No change to the
+recommendation and no new calibration issue.
+
+Follow-up only. Relative to the cold hashes above, transfer 6865271901bc
+clarifies the heading on eigenspaces. Family 5ed84332d2f3 clarifies
+the open image and rational points and adds the theorem number, which
+matches the current sym5-fano-selmer auxiliary label 6.19. The inferences
+are unchanged.
