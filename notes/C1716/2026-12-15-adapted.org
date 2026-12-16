@@ -1,0 +1,98 @@
+#+title: sym5-fano-family · extracting the adapted basis and index
+#+date: 2026-12-15
+
+* Mathematical result
+
+At 32a5a5187 compare sym5_fano_family.tex:1224–1226 and 1246
+with =TavisRudd.Papers.Sym5FanoFamily.AdaptedBasis.order=. Fix a
+torsion-free module M over the p-adic integers, a rank-two submodule
+N with a supplied basis and a finite quotient M/N. Write s for its
+actual cardinality. The theorem returns bases y of N and z of M,
+and exponents a₀,a₁, satisfying all three conditions simultaneously.
+
+1. yᵢ = p^(aᵢ) zᵢ inside M.
+2. s = p^(a₀+a₁).
+3. For any finite free rank-six T the product of T/p^(aᵢ)T has
+   order s⁶.
+
+=ElementaryDivisors.finite_rank= multiplies by s and restricts
+the codomain to N. The finite quotient is annihilated by its order.
+The resulting injection gives finite generation and equal rank.
+Freeness follows over a PID. =scalar_card= removes one unit and
+counts using reduction to ZMod. =adapted= absorbs each unit into
+the *larger* basis and applies quotientEquivPiSpan with the same
+Smith data. These are the exponents passed to the power quotient
+calculation. Neither exponent needs to be positive or come first.
+
+This gives the adapted basis and numerical input to the argument.
+C1714 proves its criterion for a supplied pair. Instantiating that
+criterion for this basis still requires the cocycle transport in
+[[file:../C1718/index.org][C1718]]. The arithmetic data, including identifications with the
+actual classes in the plane, remain external.
+
+* Checks
+
+Guarded runs 20261216-035525-fd7d576c and 20261216-035608-4829e863
+passed for the two leaves. 20261216-035643-c22b90ba passed for
+PaperInterface and Verification.AxiomAudit including the final trace.
+At dbec9e5cd the 62 earlier signatures and axiom lists remain unchanged.
+The 66 recorded pairs include one axiom-free diagonal control. The other
+65 use exactly propext, Classical.choice and Quot.sound.
+Sol and Terra independently accepted the frozen math at 32a5a5187.
+Terra extended only the second claim at 54de23d97. Both comparison
+modes, both reader views and all 22 test groups passed against the
+local aggregate. Controls include changing the sign of an exponent
+in the paper and substituting the first exponent for the second in
+Lean. The selected passages now cover 1183–1192 and 1224–1256.
+Both remain fragments. Manuscript SHA-256
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+
+Fresh Astra accepted the scoped claim at 54de23d97. Astra noted
+that the manuscript may also be read as assuming only an additive
+finite-index extension. Lean takes M to be a p-adic integer module.
+The justification in the additive reading is short. If s is the
+index then sM lies in N. For x in M and r a p-adic integer choose an
+ordinary integer k congruent to r modulo s in the p-adic integers.
+Such k exists by reduction modulo the p-part of s. Then
+r x = k x + ((r−k)/s)(s x) belongs to M, since N is a module.
+This justification is external. No manuscript change was made.
+
+* Clean replay handoff
+
+An archive of 54de23d97 was extracted with only the companion and
+the TeX manuscript. There was no .lake directory. Guarded build
+20261216-035807-200ec92d used the command from lean/README.md with
+--cache-mode require --foreground 45 --quiet-wait 240. The local
+results above are independent of this outstanding gate. Resume the
+existing queue before considering any new build. From the repository
+root after reading lean/AGENTS.md, use the following in Bash.
+
+#+begin_src bash
+set -eo pipefail
+r=/cache/tavis/othello-lean-build/run-20261216-035807-200ec92d
+s="$HOME/.cache/othello-lean-build/family-replay-54de23d97"
+lean/scripts/lean-build-queue.py await "$r" --timeout 1600 --error-lines 4 2>&1 | sed -n '1,8p' | cut -c1-160
+logs=("$r"/logs/TavisRudd.Papers.Sym5FanoFamily.Verification.AxiomAudit.quiet/*/*/stdout.log)
+test "${#logs[@]}" -eq 1
+rg -n 'warning: .*Sym5FanoFamily/' "$r/logs" -g stdout.log --no-filename | head -4 | cut -c1-166 || true
+test -s "${logs[0]}"
+cd "$s"
+python3 -B lean/verification/check_formal_artifact.py --source-only
+python3 -B lean/verification/check_formal_artifact.py --axiom-log "${logs[0]}"
+python3 -B lean/verification/test_formal_artifact.py 2>&1 | tail -5 | cut -c1-170
+for label in thm:cofinite thm:division-degree; do
+  python3 -B lean/verification/review_claim.py "$label" --types | sed -n '1,5p' | cut -c1-145
+done
+#+end_src
+
+* Mystery ledger
+
+Interim ej + tt following the local checks. Repeat after clean acceptance.
+
+- Settled. The diagonal factors count the actual quotient because
+  the identical coefficients enter both the basis identity and the
+  quotient equivalence. A zero exponent gives a trivial factor.
+- Settled at the paper level only. The additive reading of the
+  extension implies scalar stability by the congruence argument above.
+- Open. The initial cocycles need to be expressed in the resulting
+  basis. [[file:../C1718/index.org][C1718]] owns that transport. No new independent research lead.

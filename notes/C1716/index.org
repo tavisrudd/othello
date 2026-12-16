@@ -53,15 +53,15 @@ sym5_fano_family.tex:1224–1226 for finite-index extensions of an
 integral rank-two lattice. Supply the coordinate data for
 [[file:../C1714/index.org][C1714]]. Keep arithmetic basis transport separate.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md and check the named expert
+- [X] Apply AGENTS.md and lean/AGENTS.md and check the named expert
   route. Work in TavisRudd.Papers.Sym5FanoFamily.
-- [ ] Start with a torsion-free p-adic integer module M, a submodule
+- [X] Start with a torsion-free p-adic integer module M, a submodule
   N with a Fin 2 basis and finite M/N. Derive finiteness, freeness and
   equal rank using multiplication by the quotient order into N.
-- [ ] Use Submodule.smithNormalFormBotBasis and the matching top
+- [X] Use Submodule.smithNormalFormBotBasis and the matching top
   basis. Absorb PadicInt.unitCoeff into the top basis. Produce
   yᵢ = p^aᵢ zᵢ in M, including zero exponents.
-- [ ] Use N.quotientEquivPiSpan with those same coefficients and
+- [X] Use N.quotientEquivPiSpan with those same coefficients and
   PadicInt.ker_toZModPow. Prove Nat.card (M ⧸ N) = p^(a₀+a₁).
   Connect this to the numerical input of the degree theorem.
 - [ ] Guarded leaves, aggregate and clean replay. PaperFacing and
@@ -71,3 +71,8 @@ integral rank-two lattice. Supply the coordinate data for
 - [ ] Sol and Terra review the frozen proof. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   replay, review dispositions, ej + tt, mystery ledger. c check and commit.
+
+[[file:2026-12-15-adapted.org][Proof, reviews and replay commands]]. Local aggregate and 22 test
+groups passed. Clean run 20261216-035807-200ec92d at 54de23d97
+was submitted. Verify its final trace and captured stdout before
+closing. Keep [[file:../C1718/index.org][C1718]] dependent until then.
