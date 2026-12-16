@@ -59,12 +59,12 @@ def generate(root, out, page, papers, paper_titles):
          'Why the last twelve matter',
          'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
          'The hexagon labels pairs only. The grid shows coordinates modulo 11, with the points at infinity in the strip.'),
-        (3, 'repair', 'A backup repair', 'Why keep a more expensive repair?',
-         'You need one missing bit, u. Two helpers each store a copy. A third stores another bit, v. The fourth stores the sum u + v, where adding a bit to itself gives zero.',
-         'Switch off both copies of u. Can you still recover it? Now try serving three requests at once, using each helper only once.',
-         'What the cheapest price leaves out',
-         'Read v and u + v together. The two copies of v cancel, leaving u. This two-read repair survives when both single reads fail. With all helpers available, it also lets a third request run alongside the two cheap repairs.',
-         'Each helper can answer one request at a time. All sums are modulo two.'),
+        (3, 'repair', 'A failed drive', 'Can you recover a block after both replicas fail?',
+         'A drive has failed. The missing block is 1011. Two other drives each hold a copy. Drive 3 holds a different block, and drive 4 holds parity, a bit-by-bit comparison of the two blocks.',
+         'Take drives 1 and 2 offline. Can the cluster still serve a read? Now take drive 3 offline too. Bring the drives back one at a time and watch how many readers the cluster can serve at once.',
+         'How XOR rebuilds the block',
+         'A parity bit is 1 where the two blocks differ and 0 where they agree. Start with 0110 from drive 3. Flip each bit where drive 4 shows a 1. This gives 1011. The operation is called exclusive OR (XOR).',
+         'Each drive can serve one read per round. Each reader needs an independent recovery, with no caching or sharing. The paper’s one-bit example runs in parallel across four bits.'),
     ]
     jumps = ''.join(f'<a href="discover/#{key}">{n:02}　{short}</a>'
                     for n, (_,key,short,*_) in enumerate(experiments, 1))
