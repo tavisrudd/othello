@@ -1,0 +1,222 @@
+#+title: C1705 · Directed check of the auxiliary conductor argument
+#+date: 2026-12-15
+
+* Decision and sharper statement
+:PROPERTIES:
+:ID: org:01a27cb8-60e9-7396-9639-ddbab217d605
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+I found no fatal error in =duality.org= at =1ad3be9a0=,
+conditional on its norm, product, local and marking hypotheses.
+In particular, the last section gives a stronger conclusion
+than (4). All statements here are residual at p=29. Keep the
+same w, original product pushout and additive projection. Use
+the positive raising sign and either of the two stated marking
+configurations. Write Z_s for the corrected global derivative
+in (3) at the prescribed slopes. In the two-transvection case
+there is a single transverse condition, and Z_s=z under the
+sixth-power input of =tensor.org:151ff=.
+
+For each sign ε, one has
+
+  Z_s^ε ≠ 0  ⇒  ker(S_tr^(−ε)(s) → H¹_f(F_w,M)) = 0.
+
+Here the hypothesis is on the global class. In particular
+
+  S_tr^−(s) ≠ 0  ⇒  Z_s^+ = 0,
+  S_tr^−(s) = 0  ⇒  Z_s^− = 0.
+
+Indeed at w the positive unramified line pairs perfectly with
+the singular quotient, so the latter is also positive by
+local duality and invariance of the local invariant map.
+As 2 is invertible the full H¹ is positive. Thus every minus
+class vanishes locally there. The augmentation calculation
+at the original marks puts Z_s in the transverse condition,
+and its minus projection therefore belongs to S_tr^−(s).
+This proves the second implication. The first follows from
+the cochain argument below. A derivative with nonzero singular
+coordinate must consequently be purely positive. Conversely
+a nonzero negative derivative would require dim S_tr^+ ≤ 1,
+with injective evaluation at w.
+
+* Cochain and reciprocity checks
+:PROPERTIES:
+:ID: org:01a27cb8-60e9-7396-9639-ddb9b4c605f9
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+I checked =duality.org:509–700= with the following refinements.
+
+1. The argument needs the same global class for two auxiliary
+   choices. Equality after restriction to the compositum is
+   enough by zero invariants on M there. A common singular
+   coordinate alone would not identify the two degree-zero
+   cocycles. The combined norms vanish by forgetting both
+   conductors of a label. The shifts of its active operator
+   disappear by mutual splitting at the original pair.
+   Acyclic auxiliary places need no mutual splitting among
+   themselves. Dividing by the product of the odd variables
+   U_i identifies the norm kernel with R/(N_i), with a sign
+   change under c when the number is odd. The result can be
+   projected using ordinary inversion on that quotient because
+   one needs only a class with the specified signed augmentation.
+   No sign assumption on the initial graph is necessary.
+
+2. Fix the degree-zero representative x=Z_s^ε. Changing
+   the lifted coboundary to obtain x preserves the finite
+   and unramified class conditions. At an active place φ
+   is in the kernel of all local labels after fixing the
+   slopes. In the tame relation the sum of Q consecutive
+   powers is 1+((Q−1)/p)N_j=1. On taking M-coinvariants
+   the φ-value is killed by X_j, hence is divisible by
+   X_j^(p−2). This remains valid with several variables,
+   since the other truncated variables form a coefficient
+   space over the field. It kills the constant and every
+   linear coefficient there. Truncating to first order
+   before this argument would lose the linear conclusion.
+
+3. Take nonzero y of opposite sign, transverse at the
+   active places, finite elsewhere and zero locally at w.
+   The two linear coefficients differ by t satisfying
+   d t=ψ∪x, of sign −ε after projection. As ψ is negative
+   and x∪y is negative, choose a of negative sign with
+   d a=x∪y. The global primitive exists by local isotropy,
+   y_w=0 and Brauer injectivity. The two terms of
+   t∪y+ψ∪a have positive sign and their differentials
+   cancel. At w, ψ splits and y_w=0. This is the only
+   local use of w in this argument. A nonzero singular
+   value of x is unnecessary.
+
+4. At a fresh conductor write y=d b locally, unique by
+   local acyclicity. Then d(t∪b)=d t∪b−t∪y, giving the
+   positive sign in ψ∪(a+x∪b). Also d(x∪b)=−x∪y.
+   This last unramified factor has the value in (6) on
+   Frobenius. Normalizing tame characters by the p-th
+   power residue symbol gives the same nonzero comparison
+   factor at each fresh conductor, since their norms are
+   1 modulo p. Conjugate places add by invariance, giving
+   the invertible factor two. At the other fixed auxiliary
+   pair ψ splits and its M-cohomology is zero. At any
+   extra ramification of a require ψ to split before
+   choosing the fresh pair. Elsewhere t kills inertia and
+   its differential is inflated from the unramified quotient,
+   so the entire class is unramified and contributes zero.
+
+5. Independence of x,y comes from their opposite signs.
+   Over the elliptic kernel the two evaluations therefore
+   surject onto M² by absolute simplicity and central −1.
+   For the ordered vectors in =duality.org:666ff= the
+   commutator changes a by −⟨v,u⟩ without changing x,y or
+   the elliptic action. It fixes the Kummer radicals because
+   both elements already fix μ_p. The odd avoidance operation
+   at t by p-th powers still fixes all these data. For this
+   step it suffices that x,y vanish on inertia and the
+   elliptic action there be trivial, since a then restricts
+   to a homomorphism. Exact class representatives do vanish
+   on this inertia by unramified coefficients and acyclicity.
+   Choosing Frobenius representatives in a common finite
+   normal closure also fixes the residue-symbol convention.
+   The two local invariants now cannot cancel. This proves
+   the claimed signed implication.
+
+* Norm and auxiliary hypotheses
+:PROPERTIES:
+:ID: org:01a27cb8-60e9-7396-9639-ddb82da5c678
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+For (3) the important check is that every retained shifted
+operator can be absorbed in the product map. Inverses of
+the auxiliary basic operators require their residual units
+on that same localized product at w. At the auxiliary prime
+the order-seven elliptic matrix gives the six nontrivial
+seventh roots, avoiding the trivial odd root. The separate
+odd avoidance in =duality.org:313–332= deals with the six
+remaining odd roots. The degree count for the forbidden
+polynomials uses t−1>6. The old t has order-seven scalar
+determinant data, so p does not divide t⁶−1. The Kummer
+conditions at the active pairs are independent by valuations
+of the anti-ratios. Splitting needs imposing only once per
+conjugate pair, and at inert unramified places it is automatic.
+The class number bound in =duality.org:289–308= suffices.
+Changing the conductor therefore need not change w or any
+old Hecke projection.
+
+In the two-mark expansion the contribution using the two
+old weights is z. Each old singleton has zero augmentation
+after any allowed operator, so the pair has no term of total
+degree below two after pushout. The two cross terms contribute
+−ab each times the double derivative of the unmarked operator.
+For the fresh-fresh weights the two old constant terms vanish
+after pushout, leaving exactly ab times that derivative.
+This verifies the coefficient −ab. To replace Z_s by z here
+one needs the extra shifted derivative input. The unshifted
+vanishing of =resultant.org:90–146= alone is insufficient.
+For two transvections the sixth-power input kills the
+correction. The signed implications above then apply to
+the original derivative at every w. A nonzero transverse
+minus group kills the full positive class. If also the
+positive transverse group has a nonzero class vanishing
+at w, both projections vanish.
+
+* One semisimple plane
+:PROPERTIES:
+:ID: org:01a27cb8-60e9-7396-9639-ddb72bf05384
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+Use s=d_A1 as the slope, including its transport sign.
+Set C=b₀^(λP′₁) for the ordinary correction. Equation (3)
+reads Z_s=z+s C in H¹(F,M) for every s in the residue
+field. All slopes are available even if w misses every
+ordinary finite evaluation. In particular s=0 uses two
+fresh choices splitting at the original marks. Survival
+at any w requires S_tr^−(0)=0. The transverse dimension
+calculation in =duality.org:57–110,343–358= now gives the
+following exhaustive alternatives.
+
+- If b_−>0 or r_−=1, the transverse minus space is nonzero
+  at every slope. Hence z^+=C^+=0 by taking two slopes.
+  Survival is impossible at every w.
+- If S_f^−=0, there is exactly one exceptional slope s*
+  with nonzero transverse minus space. The positive class
+  at that slope is zero. At every other slope the negative
+  class is zero. Two distinct such slopes suffice to give
+  z^−=C^−=0. Consequently
+
+    z = −s* C   and   Z_s = (s−s*) C
+
+  as global classes. Moreover C is finite at the original
+  marked pair, being unmarked, and a nonzero scalar multiple
+  satisfies the transverse condition there at another slope.
+  Hence C is strict there. When s*=0 or the correction is
+  known to vanish, survival is impossible. In the remaining
+  case its singular value is entirely ordinary. It vanishes
+  whenever w detects a finite class over k by reciprocity.
+  The bound 1/29² in the ledger still applies with the two
+  independent rational classes and affine hypotheses.
+- If b_−=0 and r_−=2, all transverse minus spaces vanish.
+  The affine family is purely positive. This says nothing
+  about whether any projected value survives.
+
+These cases use that the relaxed image is maximal isotropic
+with the local symmetric form. When r_−=0 the alternating
+two-by-two matrix varies by a nondegenerate alternating
+shear. When r_−=1 its remaining one-by-one alternating
+matrix is zero. This argument does not import cyclicity
+of a semisimple fixed plane from the transvection case.
+
+* Boundary of this check
+:PROPERTIES:
+:ID: org:01a27cb8-60e9-7396-9639-ddb601807e4a
+:ADDED: [2026-12-15 Tue 19:39]
+:END:
+
+I checked the implications of the indicated residual inputs
+and the auxiliary construction. I did not reprove the integral
+graph, the product splitting theorem, or the density theorem.
+No value of S_f^−, an exceptional slope or a projected moment
+is inferred. The sign argument uses the acyclic old support
+and the positive moving place. With other old conditions
+the orthogonal subspaces must be checked separately.
