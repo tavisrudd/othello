@@ -1,0 +1,146 @@
+#+title: C1711 | A primitive rational class over the auxiliary field
+#+date: 2026-12-15
+
+* Reduction
+:PROPERTIES:
+:ID: org:01a27cea-68c4-732b-85e8-4eaedda7897b
+:ADDED: [2026-12-15 Tue 20:34]
+:END:
+
+Let E be a non-CM elliptic curve over \(\mathbf Q\) with good reduction
+and full residual image at \(p=29\), and M an imaginary quadratic
+field unramified at p. Put \(T=\mathrm{Sym}^5 T_p(E)(-2)\),
+\(T_n=T/p^nT\). Suppose both rational central values for E and its
+quadratic twist by M are nonzero. We reduce the simultaneous presence
+of a nonzero rational finite Selmer class to the integral comparison
+over a field of degree 58. The geometric checks are separate.
+
+Apply =odd-symmetric-nonvanishing=, Theorem =thm:common-tail=,
+to the singleton family and the two seeds \((E,5,1),(E,5,\chi_M)\).
+The order prime p is admissible. Take a sufficiently late totally real
+cyclic degree-p factor k splitting \(2pN_E\operatorname{disc}(M)\).
+The theorem permits an arbitrary further fixed finite list before
+choosing k. In \(F=kM\) all \(2p\) factors are nonzero. This includes
+the original two, with no change in the meaning of a trivial twist.
+Use Artin formalism on the elliptic Weil–Deligne parameters. All
+subsequent constants can depend on E, M and k.
+
+* Image and base change
+:PROPERTIES:
+:ID: org:01a27cea-68c4-732b-85e8-4ead962b75ce
+:ADDED: [2026-12-15 Tue 20:34]
+:END:
+
+The closed commutator subgroup of the elliptic image surjects onto
+\(\mathrm{SL}_2(\mathbf F_p)\). A lift of \(1+N\), with N a standard
+elementary nilpotent matrix, has p-th power \(1+pN\bmod p^2\).
+Indeed the single error insertions have sums of polynomials of
+degree at most two in the insertion index modulo p. The conjugates
+of N span \(\mathfrak{sl}_2\). Taking p-th powers gives every deeper
+congruence quotient. Closedness and the cyclotomic determinant give
+the full integral image. Over F the commutator subgroup survives
+by abelian restriction. The cyclotomic determinant is unrestricted
+since F is unramified at p. Thus F is disjoint from the entire elliptic
+division tower. Over \(F(\mu_p)\) the residual special linear image
+still acts absolutely irreducibly on the fifth symmetric power, by
+the two elementary groups on binary quintics.
+
+For the first cyclic base change there is an immediate test. An
+order-29 self-twist of a representation of rank six is impossible
+by the central character, since its sixth power would be trivial.
+For the quadratic step choose a good Frobenius over k outside
+\(G_F\) with trivial residual elliptic action, by disjointness and
+Chebotarev. Avoid every exceptional place of weak lifting. The
+arithmetic trace on the fifth symmetric power is 6 modulo p,
+hence the unitary trace is nonzero too. A quadratic self-twist
+would negate it. Both lifts are therefore cuspidal.
+
+The inputs are [[https://arxiv.org/abs/2009.07180v2][Newton–Thorne, Theorem A]] (non-CM modular
+representation, n = 5) and [[https://www.claymath.org/library/cw/arthur/pdf/30.pdf][Arthur–Clozel, III §§1, 4–5]],
+Theorems 4.2(a), 5.1, successively in prime degrees 29 and 2.
+For unramified places use III (1.1), the unramified local lift and
+the split diagonal rule. In particular p is unramified in F and
+E has good reduction there. The archimedean parameters restrict
+to exponents \(\pm1,\pm3,\pm5\) on the complex argument. The lift
+\(\Pi_0\) is regular algebraic conjugate self-dual by the parameters
+and strong multiplicity one. Apply [[https://arxiv.org/abs/2108.06998v1][Liu–Tian–Xiao–Zhang–Zhu,
+Definition 2.3.2 and Proposition 2.3.3]] for temperedness and
+Galois compatibility. The semisimple Galois representation in the
+normalization \(|\det|^{-5/2}\) is
+\(\mathrm{Sym}^5 H^1(E_{\overline{\mathbf Q}},\mathbf Q_p)|_{G_F}\)
+by comparison at good primes. Omitting the finitely many bad local
+factors does not change the central order, by temperedness and the
+potentially good or Tate descriptions. Thus \(L(1/2,\Pi_0)\ne0\).
+
+* Primitivity does not require division after restriction
+:PROPERTIES:
+:ID: org:01a27cea-68c4-732b-85e8-4eace0a79453
+:ADDED: [2026-12-15 Tue 20:34]
+:END:
+
+Take a primitive integral multiple of the rational class *over the
+rationals*. A continuous cocycle has bounded image. If a nonzero
+integral representative could be divided by every power after
+subtracting coboundaries, the corresponding nested closed sets
+of correcting vectors in compact T would have a common element,
+making it zero. A greatest divisibility therefore exists. The
+rational finite condition is unaffected by scaling.
+
+For each n the restriction to F on \(H^1(-,T_n)\) is injective,
+since \(T_n^{G_F}=0\) by the scalar −1. Explicitly, subtract a
+coboundary making a restricted cocycle zero. For \(h\in G_F\)
+compare its values on \(hg=g(g^{-1}hg)\). Every remaining value
+is fixed by \(G_F\). This avoids division by \([F:\mathbf Q]\).
+In particular the primitive residual class remains nonzero even
+though p divides that degree. No averaging over the order-p group
+is performed.
+
+* A shorter square choice
+:PROPERTIES:
+:ID: org:01a27cea-68c4-732b-85e8-4eabb5cb4d1e
+:ADDED: [2026-12-15 Tue 20:34]
+:END:
+
+Use the type prime t split in F with elliptic scalar of order
+seven as in =sym5-fano-selmer=, =06b-packets.tex=. For each depth
+fix the prescribed lift s over k outside \(G_F\), acting on
+\(E[p^{n+1}]\) by \(u_n\mathrm{diag}(\alpha^3,\alpha^2)\).
+Translations on the kernel of that elliptic action over F fill
+\(T_n\). Otherwise the nonzero reduction would inflate from the
+finite elliptic image. Its central −1 kills first cohomology:
+commute it past an arbitrary element and divide by two. Simplicity
+and Nakayama give the assertion. Thus the square can be made to
+evaluate primitively on the last monomial, since s acts there by
+one modulo \(p^n\), and the square adds twice the translation.
+Normality of the joint kernel \(K_n\) over k uses the original
+cocycle over k, available by restriction.
+
+At t inertia acts trivially on the affine data by good reduction
+and unramifiedness of the class. A Frobenius raised to
+\(7\cdot29^j\) for j sufficiently large still cycles all six lines
+of the odd block and belongs to \(K_n\). The interpolation and Lie
+algebra steps of =lem:spectral-square= therefore apply without
+change. In its final permutation argument one can avoid the
+Sylow calculation in this application. Indeed
+\[
+        s^N\in K_n,\qquad N=28\cdot29^j\quad(j\text{ large}).
+\]
+The elliptic part has residual order dividing 28 and the higher
+and affine kernels are p-groups. The even exponent also returns
+to F. On blocks the matrix \(r(s^2)=cAA^{-{\rm t}}\) acts as
+\(\pi^2\), where \(\pi\) is the permutation of A. Consequently
+\(\pi^N\in P\), the permutation image of \(r(K_n)\).
+If \(\pi\notin P\), the fixed-point-free element of \(P\pi\)
+constructed by the cyclic shift cannot consist of two three-cycles:
+its cube would give \(\pi^3\in P\) and \(\gcd(N,3)=1\).
+This argument uses the affine order, so it simplifies only the
+application and leaves the stronger abstract lemma intact.
+
+After the odd adjustment and Chebotarev, the degree-one place
+of k is above a rational prime split in k since k is Galois.
+The local residue degree in F is two. The determinant valuations,
+incidence units and detection line of =06b-packets.tex:175–196=
+are exactly the original ones, since the matrices and the two
+residue degrees are unchanged. The number of other places above
+that rational prime has changed, and their good-model check is
+essential.
