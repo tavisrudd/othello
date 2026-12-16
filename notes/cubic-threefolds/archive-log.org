@@ -196,6 +196,8 @@
 - [2026-12-16 Wed 08:06] [[file:../C1730/index.org][C1730]] — Quintic chain supplies irreducibility, fixed line, generation and residual minus identity for division. Clean replay and reviews passed.
 - [2026-12-16 Wed 08:18] [[file:../C1733/index.org][C1733]] — Reduced valuation gate met. Square unevaluated. C1737 takes the strict ray quotient.
 - [2026-12-16 Wed 08:41] [[file:../C1738/index.org][C1738]] — Both hostile reads complete. Direct criterion survived with upper certificate outstanding. Period comparison conditional.
+- [2026-12-16 Wed 10:55] [[file:../C1317/index.org][C1317]] — Mapped B1–B20 and the current package. C1750 owns the next implementation.
+- [2026-12-16 Wed 10:55] [[file:../C1747/index.org][C1747]] — Reconciled C1679 with both companions and C1748. Added C1750–C1758. First C1751.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
