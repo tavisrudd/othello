@@ -1,0 +1,81 @@
+#+title: C1764 — Sources for the one-prior comparison in C1763
+#+date: 2026-12-16
+
+* Evidence boundary
+:PROPERTIES:
+:ID: org:01a2801f-1d4a-7282-b6b7-68a87cadf3c2
+:ADDED: [2026-12-16 Wed 11:30]
+:END:
+
+Zero sources read at full text. Two primary preprints checked in part and two
+earlier references identified through those preprints. Use the citations below
+for the component results. Retain the reconstruction proof in
+channel-information-profiles. This is a positive citation check only. It
+supplies no priority verdict for reconstruction, the one-prior implication
+or the fixed-cut application.
+
+* Source checks
+:PROPERTIES:
+:ID: org:01a2801f-1d4a-7282-b6b7-68a73aeb263a
+:ADDED: [2026-12-16 Wed 11:30]
+:END:
+
+- Makur and Polyanskiy, Comparison of Channels: Criteria for Domination by a
+  Symmetric Channel. Depth =partial=. Shared cache, arXiv:1609.06877v3
+  (preprint), https://arxiv.org/pdf/1609.06877v3, SHA-256
+  =656369b245fe22b43efcf6e7db23676ab36aaffa11dc4b0afc9d92c431147b04=.
+  Checked Proposition 2, Proposition 8 items 1 and 2, the Hessian calculation
+  in its proof and reference [12]. Proposition 2 gives concavity of the
+  difference of the two mutual informations exactly under the less noisy
+  order. Proposition 8 compares W diag(pW)^{-1} W^t in Löwner order at
+  every strictly positive prior, allowing distinct output alphabets.
+- M. van Dijk, On a special class of broadcast channels with confidential
+  messages. Depth =secondary only= via Makur and Polyanskiy (partial, above),
+  Proposition 2 and [12], attributing the concavity criterion to Theorem 2.
+- Nasser, Topological Structures on DMC Spaces. Depth =partial=. Shared
+  cache, arXiv:1701.04467v2 (preprint), https://arxiv.org/pdf/1701.04467v2,
+  SHA-256 =58146b1adc9aafb44dbb29dfaff8c4ac0a6e4394ddf000623ce9f275a0905ecd=.
+  Checked the paragraph before Proposition 2, its statement and proof
+  pointer, Corollaries 1–2 and [15]. Proposition 2 states equivalence iff
+  the Blackwell measures agree, for arbitrary finite channels with common
+  input alphabet. Appendix A was not checked.
+- E. Torgersen, Comparison of Statistical Experiments. Depth =secondary only=
+  via Nasser (partial, above), Proposition 2 and [15]. Nasser attributes
+  the measure criterion there. No book theorem number verified.
+
+* Application to the local argument
+:PROPERTIES:
+:ID: org:01a2801f-1d4a-7282-b6b7-68a60adc9447
+:ADDED: [2026-12-16 Wed 11:30]
+:END:
+
+Our inference from these statements is that an interior zero of the
+nonnegative concave difference forces agreement for every prior. On a
+proper support face first restrict both channels and delete identically
+zero output columns. This also makes the inverse diagonal matrices valid.
+Equality of the Hessians along a generic tangent line now gives the rational
+function of C1763. Retain the pole argument to recover the mass on each
+normalized column, including subtraction for the constant column. The
+result is a posterior law after multiplying coordinates by the prior.
+One may choose the uniform prior after obtaining agreement for all priors,
+matching Nasser's convention directly. The two cited propositions alone
+leave the step from equal Hessians to equal measures to the author.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a2801f-1d4a-7282-b6b7-68a51c8e1bf9
+:ADDED: [2026-12-16 Wed 11:30]
+:END:
+
+The load-bearing locators came from notes/C1763/report.org and web search
+on 2026-12-16 for =site:arxiv.org Nasser equivalent channels Blackwell measure topologies=
+and =site:arxiv.org "less noisy" Makur Polyanskiy characterization Hessian=.
+Exploratory web title and snippet queries also covered equivalence under
+the more capable order, equality for all priors, sufficiency and mixture
+entropy. Examples include
+="Blackwell equivalence" "mutual information" "all priors"= and
+="entropy of mixtures" determines distributions entropy of convex combinations equivalence likelihood ratio identification Shannon entropy function=.
+These were lead searches only. No absence inference uses search rankings
+or citing sets. Original sources behind [12] and [15], journal versions,
+MathSciNet, zbMATH, Google Scholar and citation graphs remain outside this
+check. No conclusion here rules out an earlier proof under another name.

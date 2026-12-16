@@ -1,0 +1,148 @@
+#+title: What an exact tie says about our other experiments
+#+date: 2026-12-16
+
+* Scope for the separate guide
+:PROPERTIES:
+:ID: org:01a28021-56bc-7701-afdb-3e1e91201c76
+:ADDED: [2026-12-16 Wed 11:33]
+:END:
+
+These are derived applications, private with [[file:index.org][C1764]]. Public sources supply
+the skewness laws, moment inverse and repair invariant. [[file:../C1741/report.org][C1741]] and
+[[file:../C1746/decisions.org][C1746]] supply private decision models. For a public example without
+the latter use the synthetic tilt below and credit the public density
+formulas. No claims about a practical detector or data. Sol suggested
+the confidence bit, the threshold inversion and the moment readout.
+
+* The same decision at every observation can hide strict loss at every cut
+:PROPERTIES:
+:ID: org:01a28021-56bc-7701-afdb-3e1dfe035303
+:ADDED: [2026-12-16 Wed 11:33]
+:END:
+
+Take the marginal orientation experiment of C1741 at h=4, strength
+a>0, 1≤k<n and 2k≠n, n≥3, with a fresh random Gaussian design.
+Against uniform centered unit direction σ, the two densities are
+\(g\pm cX\) where g is even, X is unadjusted signed skewness oriented
+to favor the plus state on X>0, and \(c=|A|/\sqrt n>0\) for the A
+in C1741, since unadjusted skewness is \(\sqrt n P_3\). The two densities
+are continuous and strictly positive by the Gaussian integral in C1746.
+The null law of X is symmetric with density d from
+[[file:../../papers/skewness-distribution/main.tex][skewness-distribution]]. The same proof below works for g=1 and any
+bounded symmetric skewness under a tilt with \(0<c\|X\|_\infty<1\).
+
+Use the binary orientation as input. Channel A reports sign X. B also
+reports whether \(|X|\le r\). At equal priors the sign alone is Bayes
+optimal even given the full direction. Yet in the positive sign cell
+the posterior mean of the orientation sign is \(cE_\sigma|X|\), since
+the marginal density is g. In the low positive cell it is at most
+\(cr/\min g\). Choose \(0<r<\min g\,E_\sigma|X|\) small enough that
+both magnitudes occur with positive probability. Then the posteriors
+differ. Strict concavity of binary entropy gives strictly more
+information at B, ruling out Blackwell equivalence.
+
+The binary-input corollary of channel-information-profiles now gives
+\(0<x_A<x_B<1\) at every finite cut of positive input information,
+for arbitrary dependent orientation words with fresh draws at each
+site. The strict upper bound follows because both B rows give positive
+mass to every used bin. The conclusion concerns repeated channels
+from the orientation, not dependence between two coarsenings of a
+single sky of directions. The two experiments have identical equal-prior
+decision accuracy. With changed prior odds the two posterior confidence
+levels can lead to different decisions.
+
+* A K3 period measures the cost of discarding ambiguous signs
+:PROPERTIES:
+:ID: org:01a28021-56bc-7701-afdb-3e1c08b10757
+:ADDED: [2026-12-16 Wed 11:33]
+:END:
+
+Instead erase the sign for \(|X|\le r\), retaining it otherwise. With
+equal priors the middle bin is a tie. The Bayes error R obeys exactly
+\[
+ R(r)-R(0)=c\int_0^r t\,d(t)\,dt,\qquad
+ d(r)=R'(r)/(cr)
+\]
+at positive continuity points for the derivative. Indeed the erased
+region loses half its integrated absolute advantage over chance, with
+odd part cX and symmetric null. The even nuisance g cancels. Thus a
+family of three-output channels encodes the density, including its
+singularities away from zero. The coefficient c is fixed across r.
+
+- For five samples [[file:../../papers/skewness-k3-five/main.tex][skewness-k3-five]], thm:d5, gives
+  \(R''(0+)=c\Gamma(1/8)\Gamma(3/8)/(6\pi\Gamma(5/8)\Gamma(7/8))\).
+- For six samples [[file:../../papers/skewness-k3/main.tex][skewness-k3]], thm:central-density and cor:corner, give
+  \[
+  R(r)-R(0)=c\left(\tfrac12 D r^2-\tfrac5{36}r^3+O(r^4)\right),
+  \qquad D=f_G(0).
+  \]
+  The quadratic coefficient is a K3 period up to scale. The cubic
+  correction detects the corner. An even smooth density would have
+  no cubic correction.
+- Under the synthetic tilt of the weighted statistic T, the survival
+  theorem in [[file:../../papers/weighted-sphere-moments/main.tex][weighted-sphere-moments]] identifies all positive
+  singularities of R. Integration cannot remove a failure of smoothness
+  at a positive value because differentiation and division by cr
+  would then give a smooth density there. Zero needs separate analysis.
+
+* One finite statistical experiment identifies the precision multiset
+:PROPERTIES:
+:ID: org:01a28021-56bc-7701-afdb-3e1ba8e3c309
+:ADDED: [2026-12-16 Wed 11:33]
+:END:
+
+Use precisely the weighted sphere and positive normalized precisions
+of weighted-sphere-moments, n known. Take a known scale λ>0 common
+to the experiments being compared, with \(Z=\lambda T\) and
+\(\|Z\|_\infty<1\). This restricts the allowed weights at a fixed λ.
+Use the synthetic tilt \(1+sZ\) for input sign s. Draw j uniformly
+from 1 through n−1 independently and output j and a randomized sign
+whose conditional mean given j,Z is \(Z^{2j-1}\). By symmetry,
+\[
+ P(j,b\mid s)=\frac{1+sb\,r_j}{2(n-1)},\qquad
+ r_j=E[Z^{2j}].
+\]
+The reliabilities decrease strictly and are positive. The posterior
+means under a fair prior are precisely \(\pm r_j\). Therefore even
+up to Blackwell equivalence, the output identifies the ordered list
+of moments by sorting absolute posterior means. Divide by λ^{2j}
+and use thm:recovery to obtain the monic polynomial with the n weights
+as roots. The converse follows by permutation symmetry. Consequently
+distinct precision multisets in this class give strictly different
+fractions on every finite cut whenever the two channels are ordered.
+No general comparability is assumed. Exact channel laws are needed,
+and the inverse theorem by itself gives no sampling guarantee.
+
+* One cut reads the entire subspace invariant of repair-prices
+:PROPERTIES:
+:ID: org:01a28021-56bc-7701-afdb-3e1aa8f414ef
+:ADDED: [2026-12-16 Wed 11:33]
+:END:
+
+Use [[file:../../papers/repair-prices/order.tex][repair-prices]], observation \(\mathsf H=(T\cap V_A)_A\), with a
+fixed identification of a nonzero target T in L over a finite field.
+A letter is a linear functional on L. Observation A evaluates it on
+the selected columns, equivalently restricting it to their span V_A.
+
+For each line ℓ in T, choose a generator and a shared bit encoded by
+two different values there. Independently on each side draw a uniform
+extension of this functional on ℓ to all of L. Raw mutual information
+is exactly the entropy of the bit. A recovers it if ℓ lies in V_A.
+Otherwise the restriction to V_A is uniform regardless of the bit
+because ℓ and V_A sum directly, so the observed sides are independent.
+
+Fix an ordered list of the N lines. Concatenate independently, taking
+the bit on line j to have entropy \(2^{j-1}/(2^N-1)\) for 1≤j≤N.
+Then J=1 and
+\[
+ (2^N-1)x_A=\sum_{j:\ell_j\subseteq V_A}2^{j-1}.
+\]
+The integer on the left gives every line of \(T\cap V_A\), hence the
+whole subspace. Conversely the invariant with the same line indexing
+gives every coordinate. For nested selections equality on this one
+law means equality of the supplied subspaces. By [[file:../../papers/repair-prices/contexts.tex][thm:context]] this
+recovers the observations of all attachments at the stated budget
+s≥k, modulo one common target identification. No cost advantage is
+claimed. The profile uses N letters per side, exact probabilities
+and up to N bits of precision in each coordinate. This is a constrained
+linear construction with a known decoding rule.
