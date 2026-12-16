@@ -1,0 +1,131 @@
+#+title: C1717 • Corners and binary search costs add on elongated grids • 2026-12-15 • private
+
+The high-corner comparison in [[file:../C1715/parity.org][C1715, Back to budgets]] extends through
+the transition where one side is exponentially long. The lower bound
+comes from a single family. Almost all its compulsory probes are unary
+nodes in the decision tree restricted to that family.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27cfb-63b4-7038-95e6-0ce66c14ba5c
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Use the hidden menu and unknown actual winner count of [[file:../C1700/report.org][C1700]].
+Write d≥3 for the number of resources and p=d+1, h=floor(p/2).
+Let K≥3 count the permitted winners including skip. Each integer
+capacity B_i is at least K. Let N=∏(B_i+1). Write S for the scalar
+worst deterministic adaptive query cost of recovering the entire
+score table. Use H_p(v) from [[file:../C1715/algebra.org][C1715, The exact object]] for the maximum
+number of maximal empty boxes of v incomparable points in p axes.
+
+If all sides except the first are at most K^C for a fixed C, then
+
+  S = H_p(K) + K log₂ N
+      + O_{d,C}(K^{h−1}+K log K+log N).
+
+Thus the ratio to the sum of the two main terms tends to one
+uniformly in the first capacity. In particular if log₂ N/K^{h−1}
+tends to λ finite, the scalar coefficient of K^h equals the witness
+coefficient plus λ. In three resources it equals 3/8+λ.
+
+More generally put v=K−2 and choose 1≤r≤d axes to stretch, say the
+first r. Let L_i=floor(B_i/v) for these axes. Then
+
+  S ≥ H_p(v)−1−rv + v log_{r+1}(∏_{i≤r} L_i).
+
+Taking the maximum over the choice of axes is permitted. The base
+r+1 matters for multiple axes.
+
+* One family forces both charges
+:PROPERTIES:
+:ID: org:01a27cfb-63b4-7038-95e6-0ce5bee4cddd
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Take a maximizing v-point antichain for H_p(v) with distinct ranks
+1,…,v on every axis, as permitted by the perturbation argument of
+C1715. Interpret the first d coordinates as loads and rank t on
+the last axis as score 2(v+1−t). On stretched axis i replace rank
+a independently by any integer in [(a−1)L_i+1,aL_i]. Every other
+load coordinate keeps its rank. The orders and all strict separations
+are unchanged. In particular every generator still wins at its load.
+Every generator is the unique smallest budget attaining its own
+score, so the (∏ L_i)^v menus give distinct tables.
+
+If F is the resulting optimal score, the last coordinate of the
+highest empty grid point over budget b equals v−F(b)/2, with last
+chain 0,…,v. Indeed each feasible generator excludes every height at
+or above its last rank. This highest point is maximal empty precisely
+when every immediate budget successor strictly improves F. The
+correspondence between strict empty boxes and grid maxima subtracts
+one from each threshold, using B_i+1 for a sentinel. Gaps between
+rank blocks introduce no new possibilities, since every nonsentinel
+threshold needs a supporting point. Hence the count is H_p(v) even
+after stretching. At most one such budget is the free origin.
+
+Each nonzero such budget b must be queried on its actual input by
+the insertion test of [[file:../C1707/boxes.org][C1707]]. Add an option at b scoring F(b)+1.
+The scores are even and a winner slot is spare. Only b changes.
+This alternative need not be in the stretched family.
+
+* Why branching does not pay for the corners
+:PROPERTIES:
+:ID: org:01a27cfb-63b4-7038-95e6-0ce4e2e7ea71
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Restrict a correct decision tree to the stretched family. At any query
+b, one coordinate threshold can split at most one rank block on its
+axis. Consequently at most r generators have uncertain feasibility.
+The remaining feasible generators supply a fixed fallback including
+skip. Thus there are at most r+1 replies. Some path contains at least
+v log_{r+1}(∏ L_i) branching nodes, by suppressing unary nodes.
+
+Fix that path and its actual menu. At a mandatory corner b, each
+stretched axis i short of its cap has a unique supporting generator
+whose i-coordinate is exactly b_i+1, which wins at b+e_i and beats
+F(b). Every other coordinate of that generator is at most the
+corresponding threshold of b throughout the family. Indeed on
+another stretched axis j short of its cap the supporting block for
+j contains b_j+1. The support for i must be in a strictly earlier
+block on j, since it fits at b+e_i and the ranks there are distinct.
+Capped and unstretched axes give the assertion directly.
+
+The observed score at b therefore certifies that the i-coordinate
+in this support block is at least b_i+1. This is its actual value.
+In particular this same block on this axis can never again split
+the surviving family at an actual corner. A corner cutting the block
+would again have to use the threshold one below that actual value.
+Every branching corner must cut at least one previously uncertified
+block. Charge it to one such axis and block. There are at most rv.
+Thus all but at most rv of the H_p(v)−1 compulsory probes are extra
+to the branching count. This proves the lower bound.
+
+* Upper bound and scope
+:PROPERTIES:
+:ID: org:01a27cfb-63b4-7038-95e6-0ce3c1935df7
+:ADDED: [2026-12-15 Tue 20:52]
+:END:
+
+Use the lower approximation search of [[file:../C1707/learning.org][C1707]] with cached equality
+checks and ordinary binary descent on each coordinate. Each strict
+discrepancy adds a positive generator, so there are at most K−1
+such discrepancies. Each takes one probe and at most
+∑_i ceil(log₂(B_i+1)) further probes to locate its generator.
+Equality checks cost at most the final number of corners. That
+number is bounded by H_p(K)+O_d(K^{h−1}) by [[file:../C1715/parity.org][C1715]], uniformly
+for menus with fewer than K positive generators, using the
+nondecreasing good-face maximum. The constant-zero table costs at
+most the initial probe. Also H_p(K−2)=H_p(K)+O_d(K^{h−1}) by the
+same argument. For r=1 the loss in replacing log₂ L_1 by log₂ N
+is O_{d,C}(log K) under the stated side restriction. Replacing v by K
+in its multiplier costs O(log N). Since H_p(K)=Θ_d(K^h) and h≥2,
+the displayed error is lower order uniformly.
+
+A two-axis query can have three replies. Take positive generators
+with independent loads (a,1),(1,b), where a,b∈{2,3}, and scores
+4 and 2 respectively. At budget (2,2) all of 4,2,0 are possible.
+Additional load coordinates can all be 1. Thus the binary branching
+argument alone would not give the same leading constant when several
+axes have exponentially many levels. No such extension is assumed.
