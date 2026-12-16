@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1749
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued the C1745 general noisy separation question.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 10:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 10:48]
+  Note: New criteria and constructions for noisy separation, including rank-two branching and generic signed classification. General case remains open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,20 @@ Decide perfect separation for noisy observations beyond equivalence overlap
 
 Private notes/C1749/ and lifecycle. Seek a general decision procedure or give rigorous new criteria, explicit stress tests and a delimited residual problem.
 
-* TODO Decide perfect separation for noisy observations beyond equivalence overlap
+* DONE Decide perfect separation for noisy observations beyond equivalence overlap
 :PROPERTIES:
 :ID: org:01a27ff2-14b6-7773-8a21-43965c9c2708
 :ADDED: [2026-12-16 Wed 10:41]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 10:48] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Start from [[file:../C1745/boundary.org][the endpoint criterion]]. See [[file:report.org][noisy separation]].
+
+The general decision remains open. See the [[file:generic.org][generic signed result]]
+and [[file:stress.org][small-nullity checks]]. Distinct rank-two rows with a branching
+disjointness graph are settled by the construction. The next specific
+test is a four-letter matching with positive rational cross-ratio.
