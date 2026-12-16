@@ -187,6 +187,7 @@
 - [2026-12-15 Tue 20:54] [[file:../C1714/index.org][C1714]] — One field realizes precisely the given lattice in adapted coordinates. Clean replay, 62 signatures and named reviews passed.
 - [2026-12-15 Tue 21:07] [[file:../C1716/index.org][C1716]] — Smith basis and index verified, 66 declarations, 22 test groups and named reviews passed.
 - [2026-12-15 Tue 21:22] [[file:../C1718/index.org][C1718]] — Transport and the combined conditional degree theorem passed clean replay with 75 audited declarations and 25 test groups.
+- [2026-12-15 Tue 21:26] [[file:../C1712/index.org][C1712]] — Identify the common primitive and isolate the missing arithmetic value
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
