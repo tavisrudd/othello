@@ -1,0 +1,393 @@
+#+title: C1711 · The integral graph comparison on a degree-29 real layer
+#+date: 2026-12-15
+
+* Scope and conclusion
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d758b8f3cc
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+For [[file:../C1705/central.org][the one-companion argument]] let k be totally real cyclic
+of degree 29, with 29 and the prescribed old primes split, M
+imaginary quadratic inert at 29, F=kM. Let E be any rational
+curve good at 29 with full residual image. In =sym5-fano-selmer=
+use E in place of the companion curve in =06e-companions.tex=.
+Write p for the rational raising prime, q for its square and
+P for an unrelated completely split rational prime. The
+coefficient prime is always 29.
+
+The field change preserves the comparison in =06b-packets.tex=,
+the integral incidence and graph argument of =06c-incidence.tex=
+and =06c-boundary.tex=, and the good-model and crystalline steps
+of =06c-coordinate.tex=. The following is a transfer proof using
+the manuscript's local calculations and the primary results
+identified below. It takes as inputs the definite pair with a
+nonzero period, compatible spherical levels and global types,
+and the global invariance argument for the odd lift. It does
+not prove the analytic construction of that pair, the adjoint
+bound or the proposed parameter count.
+
+Take the definite seven-space to be the six-space plus a line
+of norm one. Use the neat level intersection on the six-space,
+paired self-dual vertex lattices at good places including 29,
+and the prescribed primitive odd six-block at *every* k-place
+over t, where t splits completely in F and has order seven
+modulo 29. The fixed exceptions may include all bad primes,
+field ramification, old levels and auxiliary class representatives.
+Any additional omission required only for a characteristic-zero
+identity at almost all split primes may depend on the moving
+level. The places where purity or smooth reduction are required
+cannot be handled by a moving finite-exception argument.
+
+* Concentration with one common multiplier
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d61eb2322c
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+At the distinguished real place the Deligne map of LTXZZ
+Definition 3.2.1 and the paragraph following it acts by
+\(\bar z/z\) on the negative line, trivially elsewhere.
+Fix the embeddings above one embedding of M. With U the
+restriction of scalars of the isometry group, J the group of
+similitudes with one rational multiplier, and
+\(T=\operatorname{Res}_{M/\mathbf Q}\mathbf G_m\), use
+\[
+ U\times T\longrightarrow J\times_{\mathbf G_m} T,\qquad
+                     (g,s)\longmapsto(sg,s).
+\]
+The map on T in the fibre product is norm. Its inverse divides
+the first coordinate by s. The algebra on the sum of the
+Hermitian space and the M-line is \(F\times M\). The two
+idempotents prohibit off-diagonal maps, and varying the scalar
+in each trace alternating form recovers the Hermitian similitude
+equation with the *same* multiplier. Choose the imaginary
+scalars for positivity. The line action by z changes the
+weights to the Lie multiplicities \((N-1,1)\) once, \((N,0)\)
+28 times and \((1,0)\) on the M-line. The stabilizer of
+the distinguished pair and the line embedding fixes F.
+This is a product of Shimura data over the common reflex field.
+At product levels the canonical models give the product,
+by the maps of data and the complex double quotients. The
+finite torus factor contributes its constant function
+equivariantly, with integral injection on geometric cohomology
+by evaluation at any point. Evaluation need not be a Galois
+equivariant retraction. No averaging is needed.
+
+Hamann–Lee §2.1.1, pp. 13–14, explicitly permits a product
+of involution-stable division algebras, product orders and
+the split type A factors here. At the testing prime P take
+maximal local orders and self-dual lattices. The split group
+has a single multiplier and 29 copies of \(\mathrm{GL}_N\)
+and one \(\mathrm{GL}_1\). In Assumption 1.8, Table (1),
+the coprimality is with each *local* degree, here one.
+All factors use the split row, \(s(G)=0\), and P can be
+odd and different from 29. No condition of coprimality with
+the number of factors occurs. In particular this theorem
+is not being applied with testing prime 29.
+
+Use P congruent to one modulo 29, outside any finite list.
+For rank six prescribe elliptic residual diagonal
+\(a,a^{-1}\) for a generator a of the residue units modulo
+29. The six exponents \(\pm1,\pm3,\pm5\) are distinct.
+Restriction over F preserves full image by abelianization
+and unramifiedness at 29. For rank seven prescribe the tame
+generator at t in the normal closure of the residual systems.
+It fixes F and the cyclotomic field. On each conjugate it
+is a tame generator at the corresponding place above t.
+The six roots of order \(t^6-1\) form a length-six orbit,
+prime to 29 and disjoint from the singleton. The Galois
+input is LTXZZ deformation Proposition 2.3.3(1),(2) on
+the RACSDC rank-six source, followed by the manuscript's
+algebraic character and twist. Frobenius semisimplification
+suffices since inertia has distinct characters and commuting
+nilpotent monodromy is zero. Thus Chebotarev supplies such
+a P separately at each rank. The same choices work on
+the adjoint characters. The raising-place affine proof
+likewise needs just one t-place with the primitive orbit
+and full elliptic image. If the initial rational class is
+used over F, nonzero rational restriction follows by transfer,
+and the integral class can be made primitive over F before
+the affine test.
+
+Extend the spherical character by the torus constants.
+Coroot ratios compare two entries within one matrix block.
+They avoid \(1,P,P^{-1}\) modulo 29, so the unramified
+and tame rows of Weil cohomology vanish, giving Definition
+1.1 of Hamann–Lee. The extra torus supplies no coroot.
+A definite real place excludes rational unipotents.
+Assumption 1.15 follows from compactness by Remark 1.16.
+Theorem 5.2 puts the ordinary and compactly supported
+cohomologies on opposite sides of \(N-1\), hence in that
+degree by properness. Restrict to torus constants and
+localize further at the split system. The coefficient
+sequence and finite generation give integral concentration
+by Nakayama, and vanishing one degree below gives middle
+freeness. In the separate hyperbolic application in
+=06b-period.tex=, use \((3,3)\) at all 29 real places.
+Its adjoint is rationally simple by transitivity on the
+absolute factors. Remark 1.16 applies in dimension 261.
+The ordinary lower bound alone forces every one of the
+29 degrees bounded above by nine to equal nine.
+
+* Good places and the polynomial
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d573351e2e
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+At each fixed odd rational place of unramified hyperspecial
+data apply Madapusi Pera §4.3.2, Theorem 4.3.3 and Corollary
+4.1.7 to the augmented group. At 29 the quadratic algebra
+at each real-field place is the unramified quadratic field.
+Choose self-dual Hermitian lattices and the unit line.
+Imaginary trace multipliers can be units with prescribed
+archimedean signs by weak approximation. At split factors
+use dual lattices. The orders are étale locally at this
+prime, so trace duality gives alternating self-duality.
+One may choose the rational lattice with these completions
+by intersection over the localized integers, and extend
+a symplectic basis to give a principally polarized lattice
+over the integers. The order preserving the latter can be
+taken by intersection with the endomorphisms, maximal at
+the test prime and stable under involution by duality.
+The closed centralizer in symplectic similitudes becomes
+the split common-multiplier group after unramified extension,
+hence is reductive by descent. This verifies the integral
+closed immersion and hyperspecial assumptions. Compactness
+of an adjoint real factor gives projectivity as above.
+
+After shrinking levels away from the place in question,
+rational pullback and trace on the generic fibres suffice.
+Smooth proper comparison gives purity and unramifiedness
+away from 29. At 29 apply Bhatt–Morrow–Scholze Theorem
+14.6(i) to the completed model over the local DVR. Its
+residue field is perfect. This gives crystallinity over
+the indicated local field, and the usual Hodge filtration
+bounds in degrees five and six. No assertion of integral
+splitting by the covering degree is required. The free
+localized lattices inherit unramified action at good
+places from the rational result. At the moving rational
+prime p the 28 siblings of the modified place are handled
+instead by LTXZZ Remark 5.2.8. Thus the required bad support
+stays fixed as the moving prime varies.
+
+For the polynomial use the split correspondence proof of
+=06b-packets.tex= at a fixed level. Hamann–Lee §2.1.1 specifies
+the moduli space and identifies the canonical model with
+a union of components. No identification with the entire
+similitude moduli space is necessary. The marked principal
+level and separation argument works with the finite set
+of order generators and generic components for this field.
+Every complex component contains the diagonal CM point
+with that finite representative. The commuting rational
+CM idempotents split into height-one factors at split P,
+so specialization gives an ordinary point on every
+geometric component by smooth proper specialization.
+There is only one conjugate factor G of dimension one
+and height N. The other 28 pairs and the line have
+multiplicative selected and étale conjugate factors.
+Combining the even or odd minuscule operator of degree i
+with \((P^{-1},1)\) on T puts the full selected kernel
+on each extra pair. On G the branch is an i-space and
+on its dual the annihilator. The finite horizontal closure
+and length count therefore involve G alone. At an ordinary
+point the étale i-space has multiplicity \(P^i\), by the
+choices of lifts across a kernel line. The mixed branch
+over an \((i-1)\)-space has multiplicity one. The two paths
+in the manuscript take the same full kernels twice at
+every extra pair. Thus the cancellation still uses
+\(P^{\binom i2}P^i=P^{\binom{i+1}2}\), with no extra power
+from the number of embeddings. On torus constants this
+gives the stated degree-N polynomial. Only this almost-all
+split-prime argument uses spreading out at fixed level.
+
+* Modified place and integral component comparison
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d42342056e
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+The choice of p is unramified, odd, split in k and inert
+in M. In LTXZZ Definitions 3.3.2 and 3.3.4, Remark 3.3.3
+and Notation 3.3.6(4), the reflexive closure is F since F
+is Galois. Its real part is k. The selected k-place is
+very special inert and the local base for §5 is unramified
+quadratic over \(\mathbf Q_p\). For §5.1 take the CM type
+above the chosen embedding of M, the rank-one *F*-module
+with skew trace form of that type, principal at p, and a
+neat auxiliary level away from p. This F-module is distinct
+from the M-line used for the Hodge embedding. The prescribed
+totally positive element of valuation one at the selected
+place and zero at its siblings exists by weak approximation.
+
+Use Definition 5.2.6 to change just the selected lattice to
+dual quotient length one and one real signature to \((5,1)\).
+At rank seven apply Notation 5.10.1, adding the unit line
+to the entire rank-six datum including the isometries.
+Definition 3.1.11(3) only requires containment of the
+smaller level in the intersection, so equality suffices.
+In the definite space choose a hyperbolic integral basis
+at the selected place. Enlarge the circle lattice by
+\(p^{-1}\) times the first three isotropic basis vectors.
+Its dual is p times this bullet lattice. Adding the unit
+line leaves dual quotient by p of length one in rank seven.
+This also gives the two inclusions of Notation 5.10.13
+and Construction 5.4.6. Theorem 5.2.5 gives the strict
+semistable model and smooth vertex unions, with projectivity
+by the generic compactness above. The paired maps are those
+of (5.21)–(5.23).
+
+Use exactly the open and closed torus scheme of Definition
+3.5.4. Its Galois group over the indicated base is
+\(T_0(\mathbf A^{\infty,p})/(T_0(\mathbf Z_{(p)})K_0^p)\).
+The torus family on the strict trait is freely and transitively
+indexed by this finite group. Hence a translated invariant
+family is uniquely specified by the full fibre at one index,
+and taking such families is exact even for coefficients killed
+by 29. A component has a unique index, so an element fixing
+it fixes the index and is trivial. This verifies the freeness
+needed for Definition 3.5.8. The trace sums over all components
+at one index. It does not multiply by the index count.
+Keep the entire family for descent, including the return
+translation under Frobenius. Formula (5.2) and Lemma 5.2.7
+are equivariant at these levels. The coefficient convention
+in LTXZZ §1.3 allows finite rings with p invertible and
+continuous cohomology for integers of a finite 29-adic field.
+
+The circle and bullet definite labels are fixed by Frobenius
+by Constructions 5.3.6 and 5.4.6. On the circle frame in
+Construction 5.6.1 use the tensor of the auxiliary abelian
+variety with the projective lattice for the label, as in
+=06c-odd.tex=. Its local Hom frame at the selected prime
+is preserved under changing the auxiliary object because
+the map on the tensor product is the given isogeny tensored
+with identity. The de Rham summand is a line tensored with
+the selected lattice factor. Theorem 5.3.4 thus gives the
+same returned Hermitian equation over \(\mathbf F_q\). No
+other embedding acts on this factor. The Fermat trace
+calculation there yields arithmetic spectra 1 on the even
+intersection in degree four with twist two and \(-p\)
+on the odd one in degree five with twist three. Lemma
+5.6.2(1)–(3) gives the required vanishing in even-rank
+degree three, integral freeness and the even middle action.
+Since \(p+1\) is a unit, the odd lift ambiguity is killed
+by the polynomial inverse of Frobenius minus one, including
+on stable images. This gives the same unique local lift.
+
+* Incidence, contraction and the valuation
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d30b6fec29
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+For odd rank use Construction 5.8.3, Proposition 5.8.6,
+Lemma 5.9.2(3) and Appendix B, Proposition B.4.3 and
+Lemma B.4.4. With \(u=p+1\) the two terms of the bullet
+class have relative coefficient \(u^2\). They kill the
+intersection restriction by \(-u^2I+u^2CP=0\), where
+P and C in this formula are opposite incidence operators.
+The norm of the lift as a map has \(J^*J=u^2I_1^\circ
+T_1^\circ\). The odd factors have products of terms
+\(\beta+\beta^{-1}+p+p^{-1}\) and
+\(\beta+\beta^{-1}-2\) times p-units. Their vanishing
+would put an off-centre root in the prime field, excluded
+by the raising choice.
+
+For even rank retain the two direct products in
+=06c-incidence.tex=. The local assumptions of Theorems
+5.4.4, 5.5.3, 5.7.7 and 5.7.8 and Lemma 5.7.4 are
+unchanged over the geometric residue field. In particular
+use the component count in Theorem 5.7.8. The arXiv v3
+formula in Proposition 5.8.8 prints \(p+3\) where that
+count gives \(p^3+1\) for the second factor. Keep the
+excess rank \(3-j-1\) in the Chern integration at relative
+position j. The local flag argument uses the rank-six
+unramified tempered spherical representation at this one
+place. The other factors only index the functions to which
+the coset identities apply. Neatness gives actual coset
+counts. For \(x_i=\alpha_i+\alpha_i^{-1}-p-p^{-1}\) the
+same calculation gives
+\[
+ G=-p^9\prod_i x_i,\quad I=p^9\prod_i(\alpha_i+\alpha_i^{-1}+2),
+ \quad D=G+u(p^8-p^{10})\sum_j\prod_{i\ne j}x_i .
+\]
+Exactly one residual \(x_i\) vanishes. There is no root
+\(-1\), and \(p^2-1\) is a unit. The top minor \(u^2ID\)
+is therefore a unit. The manuscript's rational rank bound
+on the three rows gives the integral relation
+\[
+ t_{\rm row}=G(I\lambda L_1+u^2\lambda L_2)/(uD).
+\]
+This transfers the full vertical divisibility, with
+\(v_\varpi(G)=m\), without a field-degree factor.
+
+At each finite coefficient depth the two localized geometric
+complexes are free in degrees five and six. At one index
+the relative product of Notation 5.11.1 has precisely their
+tensor product in degree eleven. Restore the whole invariant
+family. The localized arithmetic graph in degree twelve
+therefore has its canonical degree-one edge. Passing to the
+limit uses finiteness of degree-zero invariants. Over the
+strict trait inertia has 29-cohomological dimension one.
+The unique odd model lift is in the adjoint localization,
+so the projection formula extends the contracted inertia
+class by the projected pullback of that lift. A relation
+killing the inertia class gives a vertical class by localization
+for supports and purity. The obstruction on the double
+locus in degree three is zero as checked above. Thus the
+row on the relation lies in \(G\mathcal O\). On the actual
+extension Theorem 5.11.5(3) gives
+\[
+       u\,\phi_0(I_0^\circ)\phi_1(T_1^\circ)
+                   \langle\delta,g_0\otimes f_1\rangle
+\]
+with the trace at one auxiliary index. Moving a split Hecke
+operator across the counting pairing multiplies this by
+its test eigenvalue. Consequently the same bound \(m-a'\)
+on the valuation of an annihilating eigenvalue holds.
+
+At 29 use the smooth projective covers above for the
+projected graph, as in [[file:../C1677/good-reduction.org][the good-reduction proof]].
+After the rational projector the degree-twelve geometric
+class vanishes. Rational Betti relations span the relations
+after extending coefficients. Take closures on the product
+of the two models and apply Nizioł Theorem 3.2 in codimension
+six, then descend the rational finite condition by trace.
+The completion of F is unramified quadratic, with perfect
+residue field. The actual integral edge and contracted
+extension already exist. Their lattice-quotient argument
+uses no integral inverse of the cover degree.
+
+* Primary checks and mystery ledger
+:PROPERTIES:
+:ID: org:01a27cea-f47f-7792-8d52-50d2118ef1a4
+:ADDED: [2026-12-15 Tue 20:35]
+:END:
+
+The following are targeted checks of the indicated statements
+in cached primary texts, with PDF SHA-256 for reproducibility.
+
+- [[https://arxiv.org/abs/2309.08705v6][Hamann–Lee v6]], Definition 1.1, Table (1), Assumptions
+  1.8 and 1.15, Remarks 1.9 and 1.16, §2.1.1, Theorem 5.2.
+  =54fb40cf47d84c83da2dcf81766c10796ba036de3504e5450bec9b6d2ffc2450=.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], coefficient convention, §§3.1–3.5 and §5,
+  Appendix B.4, with locators above.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], Proposition 2.3.3.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+- [[https://arxiv.org/abs/1211.1731v6][Madapusi Pera v6]], Corollary 4.1.7, §4.3.2, Theorem 4.3.3.
+  =837b3cf0f903126f08057ada808e031d101f2fab49d7837619a14ad05d00d155=.
+- [[https://arxiv.org/abs/1602.03148v3][Bhatt–Morrow–Scholze v3]], Theorem 14.6(i).
+  =285f7d2088607688365ca92222dcf44c0acd6c4788dd872fe6a6191b9c4e072a=.
+- [[https://webusers.imj-prg.fr/~wieslawa.niziol/imagereg.pdf][Nizioł, On the image of p-adic regulators]], opening
+  assumptions and Theorem 3.2, pp. 394–395.
+  =f1a8c7e8585c36e071cb6bd349598a7a0ed7b6c58ae90428d20dbcbeb5ede846=.
+
+The degree-29 issue is settled separately at the split
+genericity prime, the inert coefficient prime and the
+auxiliary trace. The PEL line and the torsor use different
+fields. No residual averaging or uniformity in the fibre is
+needed. The remaining inputs are precisely the definite
+packet, the global odd functional and the fixed denominator
+from the other parts of this audit. No incidental discovery.
