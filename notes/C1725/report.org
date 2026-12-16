@@ -1,0 +1,68 @@
+#+title: C1725 • Bayesian optimization audit and review disposition • 2026-12-15 • private
+
+Zero external works read end to end. See [[file:sources.org][partial primary reads,
+metadata screen and access gaps]]. Two fresh independent mathematical
+referees recommended minor revision. Their findings and scope
+corrections are in [[file:reviews.org][reviews.org]]. The follow-up check of the
+exponential construction was directed. The perturbation corollary
+is internally checked only.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27d35-b0ef-7539-943d-a34c10ea2a2f
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+Lead any next brief with [[file:gap.org][the exact tied-front separation]].
+On 4b sites in 4b objectives the tip count is 4b+2^b, whereas
+optimal disjoint partition size and nonnegative Gaussian product
+rank are both 4b+3^b. An independent single-candidate formula
+needs only linear arithmetic with marginal moments supplied.
+The signed inner rank lower bound is 3^b. A near-tie version
+preserves exponential partition cost while allowing an explicit
+uniform additive approximation. There is no benchmark claim.
+
+Treat the distinct-coordinate partition as a consequence of the
+earlier geometry lemma, using the one-axis lift in reviews.org
+and the short minimality argument. The 2019 hypothesis motivates
+this comparison. Its wording does not justify claiming a refutation
+of a specific implementation. The independent Gaussian reduction
+of Deng et al. is a necessary comparison for any algorithmic claim.
+Keep the unusual anchored posterior oracle in a separate note.
+The five-objective worst-case coefficient remains conditional
+on the separate graph results.
+
+* Bounded extraction and mystery ledger
+:PROPERTIES:
+:ID: org:01a27d35-b0ef-7539-943d-a34ba3f39c62
+:ADDED: [2026-12-15 Tue 21:56]
+:END:
+
+- Settled by prior reduction. The partition formula loses its
+  standalone priority case. The underlying geometry treats the
+  dominated side. A lifted sentinel gives the complementary boxes
+  without any new decomposition theorem. The geometry source's
+  closing complexity comparison, LKF's incremental future work
+  and the forward screen in sources.org provided context.
+- First adjacent test, passed. Does allowing ties merely cost
+  one extra box? The product construction forces an exponential
+  ratio. Its grid minor is an ordinary inclusion-exclusion rank
+  calculation. The question for a further literature check is
+  the joint Pareto realization and exact rank, not that technique.
+- Second adjacent test, passed. Does exponential product rank
+  imply expensive acquisition evaluation? A linear nested formula
+  disproves that inference. No change to the cited algorithms
+  or a production implementation was made.
+- Closeout. Moving off ties retains the box lower bound and forces
+  the tip count to jump. A finite-grid closedness argument suffices
+  for existence. A quantitative rank radius, tight approximation
+  under relative loss, and equality of partition count and rank
+  for general tied fronts remain open. The last question needs
+  either a general conversion or a counterexample.
+- Gate. No new allocation or manuscript. Priority of the surviving
+  package remains open, particularly in Boolean representations
+  and weighted counting. The prior audit concerned explicit task
+  questions throughout, so no incidental log entry. C1724 was
+  preliminary and remains historical. No owning manuscript,
+  paper claim ledger, public summary or snapshot wording exists
+  for this candidate. No release surface was changed.

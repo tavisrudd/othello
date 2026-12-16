@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1725
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis go after C1724. Audit EHVI partitions and lower bounds.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 21:51]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 21:56]
+  Note: Both readers recommended minor revision. Generic lift from earlier geometry, exact exponential tied-front separation and linear factored formula. Surviving priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,7 +39,7 @@ Bayesian optimization priority audit and independent proof review
 
 Private notes/C1725 and lifecycle paths. Record evidence on EHVI partition priority and independent dispositions. No paper edits.
 
-* STARTED Bayesian optimization priority audit and independent proof review
+* DONE Bayesian optimization priority audit and independent proof review
 :PROPERTIES:
 :ID: org:01a27d30-82c0-76be-82f8-b7f68347c894
 :ADDED: [2026-12-15 Tue 21:51]
@@ -44,6 +48,12 @@ Private notes/C1725 and lifecycle paths. Record evidence on EHVI partition prior
 - State "STARTED"       from "TODO" [2026-12-15 Tue 21:51] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- State "DONE"       from "STARTED" [2026-12-15 Tue 21:56] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Check the partition, tied examples, Gaussian rank and anchored model in [[file:../C1724/report.org][C1724]].
+
+See [[file:report.org][decision and mystery ledger]], [[file:gap.org][exponential separation]],
+[[file:sources.org][priority evidence]] and [[file:reviews.org][referee dispositions]].
