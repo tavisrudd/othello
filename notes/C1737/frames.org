@@ -1,0 +1,103 @@
+#+title: C1737 | Explicit primitive field and three ray coordinates
+#+date: 2026-12-16
+
+* A generator with controlled local index
+:PROPERTIES:
+:ID: org:01a27f89-f428-7153-9589-6ad08858617a
+:ADDED: [2026-12-16 Wed 08:47]
+:END:
+
+Use the model \(y^2=x^3-x^2-77x+289\) and a nonzero
+29-torsion point R on the chosen line. Fix a primitive
+29th root \(\zeta\). In the field \(B_0=\mathbf Q(R,\zeta)\)
+the subgroup over U has order 28. It acts by
+\(R\mapsto[d^{-5}]R,\ \zeta\mapsto\zeta^d\) as d ranges
+over the nonzero residues. Indeed the subgroup of the
+full division group fixing R and \(\zeta\) is N in
+[[file:ordinary.org][the Borel calculation]]. For \(j=1,57,85\) put
+\[
+ m=90-j,\qquad
+ A_j=\operatorname{Tr}_{B_0/U}
+       \left((\zeta-1)^3 x(R)^{(m-3)/2}y(R)\right).
+\]
+The exponents on x are 43, 15 and 1. Then
+\[
+         A_j\in O_U,\qquad v_P(A_j)=j,\qquad
+         U=\mathbf Q(A_1),\qquad O_{U_P}=\mathbf Z_{29}[A_1].
+\]
+
+Indeed away from 29 the kernel of reduction of the
+Weierstrass group at infinity is a formal group on which
+29 is invertible. Thus every nonzero point used here
+has integral affine coordinates, also at bad reduction.
+At P normalize valuation by \(v_P(29)=840\) and extend
+it to the division field. The formal parameter
+\(z=-x/y\) has valuation one by [[file:../C1733/ray.org][the height calculation]].
+The leading terms of x,y are \(z^{-2},-z^{-3}\).
+Also \(v_P(\zeta-1)=30\). Every summand has valuation
+\(90-m\). Relative to the identity summand its leading
+coefficient is \(d^{3+5m}=1\) since m is 5 modulo 28.
+There are 28 summands, so the valuation is exact. It
+follows that the first trace has local degree at least
+840 by its valuation, hence full degree globally and
+Eisenstein polynomial at 29. The powers through degree
+839 are a local integral basis by distinct valuations
+modulo 840. This supplies a generator by a finite
+algebraic formula without a global power-basis claim.
+
+* Coordinates one can actually test
+:PROPERTIES:
+:ID: org:01a27f89-f428-7153-9589-6acf4adc5796
+:ADDED: [2026-12-16 Wed 08:47]
+:END:
+
+Take the projected classes of \(1+A_j\) in the local
+unit group modulo \(P^{86}\) and 29th powers. These
+are a basis of the character space D in
+[[file:../C1733/budget.org][the budget]]. Indeed the leading grade j of
+\(A_j\) is already of character \(\theta\) because
+\(j\equiv1\bmod28\) and the scalar group acts on z by
+its tautological character. Projection therefore leaves
+that leading grade unchanged. No 29th power starts on
+any of these three grades. A relation with a first
+nonzero coefficient would have that same leading grade.
+
+For a second construction replace \(1+A_j\) by
+\[
+ \operatorname{Norm}_{B_0/U}
+ \left(1+(\zeta-1)^3 x(R)^{(m-3)/2}y(R)\right).
+\]
+All higher terms of the norm have depth at least \(2j\).
+The same leading-grade proof applies. These representatives
+are local units. Their principal ideals need not be
+trivial in the group of ideals modulo 29th powers and
+the permitted prime support. Using them as *global*
+unit relations without checking that extra condition
+would falsely prove too much.
+
+* Smallest-pole representative by itself
+:PROPERTIES:
+:ID: org:01a27f89-f428-7153-9589-6ace1570d9e4
+:ADDED: [2026-12-16 Wed 08:47]
+:END:
+
+For the depth-85 choice one can test prime support
+instead in the ordinary point field \(\mathbf Q(R)\).
+Write \(u=x(R)y(R)\) and form the integral element
+\[
+          F(u)=\prod_{d=1}^{28}(1+u(\zeta^d-1)^3).
+\]
+The coefficients are rational integers, and every prime
+away from 29 dividing the norm representative in U
+lies above a rational divisor of
+\(N_{\mathbf Q(R)/\mathbf Q} F(u)\) by transitivity.
+Conversely every such rational prime occurs. The point
+field has the same degree as U but is specified by the
+ordinary division equation. At any rational prime of
+good reduction outside 29 where the Frobenius has no
+fixed vector on M, the unramified localization of every
+genuine M-class is zero. Thus one may also kill primes
+of those types, with no need to restrict to the two
+sufficient conjugacy families. This last shortcut applies
+to bounding genuine Selmer classes, not to the unrestricted
+ray space.
