@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1700
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved private investigation of the witness-information extension to ordered-allocation-tests.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27c7c-a02d-7290-a17a-85e923842324
+:ADDED: [2026-12-15 Tue 18:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 18:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1700 — Determine what an allocation witness reveals about the hidden table
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c7c-a02d-7290-a17a-85e8cbd81f03
+:ADDED: [2026-12-15 Tue 18:34]
+:END:
+
+Determine what an allocation witness reveals about the hidden table
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c7c-a02d-7290-a17a-85e766a59698
+:ADDED: [2026-12-15 Tue 18:34]
+:END:
+
+Private notes/C1700 and lifecycle paths. Separate budget queries from the fixed-capacity prefix model. Require proofs, boundary cases and an independent challenge.
+
+* TODO Determine what an allocation witness reveals about the hidden table
+:PROPERTIES:
+:ID: org:01a27c7c-a02d-7290-a17a-85e6a986d09b
+:ADDED: [2026-12-15 Tue 18:34]
+:END:
+
+Test whether returning a maximizing load or canonical selection changes
+list complexity, and which comparisons remain valid after an edit.
+Use the released ordered-allocation-tests model. No manuscript edits.
