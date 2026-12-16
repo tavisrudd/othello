@@ -1,0 +1,94 @@
+#+title: sym5-fano-family · joint attainment in the adapted basis
+#+date: 2026-12-15
+
+* Result and comparison
+
+At 31a143d47 compare papers/sym5-fano-family/sym5_fano_family.tex
+79–89 and 1224–1256. The combined entry point is
+=TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent=.
+N corresponds to the initial lattice Λ, M to the larger lattice Λ′.
+Give a basis E of N, a torsion-free p-adic integer module M with
+finite quotient M/N and the two initial continuous integral cocycles.
+Supply the representation and comparison data of C1706, with
+residual independence for those initial cocycles only.
+
+1. =BasisTransport.family= sends E₀,E₁ to b,c. Given any linear map
+   L from N to T, =realizes= chooses g in the full linear kernel C
+   giving L(E₀),L(E₁) simultaneously. Evaluation at g is linear.
+   Equality on E gives B(n)(g) = L(n) for all n with that same g.
+2. =joint= prescribes L on the new basis y. The two cocycles
+   B(y₀),B(y₁) retain the full joint image. =continuous= expands an
+   arbitrary n on E to prove continuity, using continuous addition
+   and scalar multiplication. This replaces an extra appeal to
+   residual independence after the basis change.
+3. =Transport.of_joint= uses the Smith bases y,w and their two
+   exponents from C1716. It uses ambient attainment for construction
+   and full-kernel attainment for exactness and the lower bound.
+   =Realizes= puts the field quantifier before both coefficients.
+   One finite intermediate field of degree |M/N|⁶ realizes exactly
+   the combinations belonging to M. This degree divides that of
+   every finite intermediate field admitting the two divisions.
+4. In =Coordinates= the coefficients α,β are on y, before division.
+   There must exist m in M with coordinates α p^a₀, β p^a₁ in w.
+   =coordinates_iff= proves equivalence to the two norm bounds.
+   Thus the same basis and exponents govern the membership test
+   and the degree. The test admits arbitrary rational coboundaries
+   and gives continuous witnesses for allowed classes.
+
+The arithmetic plane, the identification of E with its initial
+classes, the monodromy and residual comparison inputs and the
+exceptional set remain external. The criterion uses ordinary rational
+H¹. It does not construct a Selmer group. Both selected passages
+remain fragments. The manuscript SHA-256 is
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+
+* Evidence
+
+Guarded runs with prefix 20261216- were 040837-6d5e3b1d for
+BasisTransport, 041003-25539f48 for Transport and 041023-17ea1a0d
+for the first aggregate. Sol and Terra reviewed bafc909c2. They
+accepted the mathematics and both caught the wording “finite field”
+in a docstring. It now says “number field”. The recheck runs
+041051-9fe0d886 and 041147-edbee005 passed. At 25fb92044 all 66
+prior signature and axiom pairs are preserved. Of 75 declarations,
+the diagonal control uses no axioms and the other 74 use exactly
+propext, Classical.choice and Quot.sound. At 31a143d47 Terra updated
+the terminal digest for thm:division-degree only. Both comparisons,
+both reader views and all 25 test groups passed locally.
+
+Fresh Fable accepted the fragment at 31a143d47 after a journal
+review. The one clarification in lean/verification/README.md at
+113bead96 states exactly where agreement is required. The residual
+cocycle values need agree with the reductions only on ker q.
+The reviews were by inspection.
+
+Clean replay 20261216-041248-65bcdaea used git archive of 31a143d47
+(companion and TeX, no .lake). The guarded README command used
+--foreground 45 --quiet-wait 240, required cache restoration and queue
+await. Both targets, final trace, both comparison modes, all 25 test
+groups and both reader views passed. Only the guide changed in the
+package after this archive. The following Make targets passed again
+with the clean log. From the paper directory use
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:division-degree --types
+#+end_src
+
+* Mystery ledger
+
+The post-replay ej + tt pass checked the quantifiers and basis choice.
+
+- Settled. Having one witness per vector would be insufficient.
+  Evaluation realizes an entire linear map at one g. The mutation
+  interchanging ∃ g and ∀ n is rejected by the audit. This also
+  explains why changing the integral basis requires no second
+  application of the residual argument.
+- Settled. The adapted exponents can agree or vanish. No uniqueness
+  of the resulting bases or field is needed. The field works for
+  all combinations in a single coordinate system. Switching one
+  coordinate to the other or weakening the equivalence is tested.
+- The global cohomology plane and its saturated lattice are the
+  next gap. [[file:../C1720/index.org][C1720]] uses the same kernel to test the rational
+  coefficients before field extension. No unresolved issue in the
+  change of basis itself and no incidental discovery.
