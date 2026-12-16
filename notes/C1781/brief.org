@@ -1,0 +1,126 @@
+#+title: Editorial charter · Two allocations suffice for verifying absolutely maximally entangled states under a total site budget
+#+date: 2026-12-16
+
+Proposed for Tavis Rudd · ame-lu · proposed alias =ame-verification=.
+Approval pending. Research baseline 5497441fb. No manuscript or baseline
+PDF exists. Keep =ame_lu=, the other quantum papers, guides and summary
+unchanged. A standalone companion can prove every ingredient directly.
+
+* Reader and decision
+:PROPERTIES:
+:ID: org:01a28072-5d4c-768c-aafb-a758e793391b
+:ADDED: [2026-12-16 Wed 13:01]
+:END:
+
+Write for specialists in quantum state verification and adversarial
+testing, in the style of a full quantum information theory article.
+The reader knows density operators, support projectors, POVMs and
+hypothesis testing. Their question is what guarantee survives if a
+verifier pays for sites across copies and the source can entangle them.
+A finite exact decision curve lets them compare an implementable
+strategy with the strongest allowed joint measurement.
+
+For a statistical decision theorist, explain once why a bound on every
+reduced density matrix gives a bound on every observation, even when
+different observations involve different sites. Use null acceptance,
+miss probability, false-alarm level α and worst-case detection.
+Distinguish the ideal number j of orthogonal copies from observed
+failures. The decision concerns the whole input. No retained register
+is being certified.
+
+* Principal result and scope
+:PROPERTIES:
+:ID: org:01a28072-5d4c-768c-aafb-a75702b6c998
+:ADDED: [2026-12-16 Wed 13:01]
+:END:
+
+=thm:two-allocations= · [[file:../C1778/counts.org][C1778, The experiment and Proof]] at c52e6b11a with
+[[file:../C1779/extension.org][C1779, Model and referee clarifications]] at dbd923c75. The labels here
+are proposed semantic identifiers for a future source.
+
+For N copies of a specified pure AME on n=2m sites, q,m≥2, the null
+is the target product. Admit every joint state whose error-count law
+lies in a specified nonempty compact convex set. Each leaf uses at most
+B sites across all copies. Enforce support on the POVM density almost
+everywhere for continuous outcomes. Costs concern the operator support
+of each leaf, without a bound on circuit complexity or the union of
+sites used across branches.
+
+For B=an+b, 0≤b<n, use either a full copies or a+1 active copies
+when feasible. In the second pattern spend B, concentrating as much
+as possible subject to at least m+1 per active copy. Uniformly permute.
+If V is the two-row minimax miss at zero false alarm, the optimal
+detection probability is 1−(1−α)V. A common alternative at each fixed
+budget bounds every permitted transcript. No assumption of independent
+errors. No claim for promises that constrain additional features of the
+joint state unless the matching witness remains admissible.
+
+* Opening and proof spine
+:PROPERTIES:
+:ID: org:01a28072-5d4c-768c-aafb-a7564d115cb3
+:ADDED: [2026-12-16 Wed 13:01]
+:END:
+
+Use one instance throughout. Four four-site copies and nine sites.
+A concrete target is the equal superposition of (x,y,x+y,x−y) over
+the field of three elements. Any two forms determine x,y, as do their
+complements, giving maximal mixing by partial trace.
+
+| Uniformly permuted sizes | Miss at j=1 | j=2 | j=3 |
+|--------------------------+-------------+-----+-----|
+| 4,4,0,0                  |         1/2 | 1/6 |   0 |
+| 3,3,3,0                  |        7/16 | 5/32 | 13/256 |
+
+Start with the reversal from two errors to three. If these are the only
+possible counts, the smaller one is worst for both rows and spreading
+still wins. Return after the theorem to the promise that actually forces
+mixing. Preserve the global orthogonality of the example.
+
+1. =lem:one-copy= · [[file:../C1774/report.org][C1774, lines 23–101, 340–382]] at 3c43d9856.
+   Maximal mixing gives orthogonal low-weight error spaces on opposite
+   halves. Integrate the complementary spectral tails and count circular
+   intervals. This proves the optimal single-copy response, zero through
+   m sites and h/n above m, without assuming a stabilizer target.
+2. =lem:patterns= · C1779 extension, The underlying allocation game.
+   Match those tests by a uniform mixture of one-site errors. Tensor
+   operator bounds before taking expectations. Explain why positivity
+   controls arbitrary joint leaf effects and coherences. This is the
+   bottleneck. Give the binary simulation explicitly.
+3. Uniformly permute the copies. Count sectors now carry scalar miss
+   bounds. Credit the earlier permutation method at this transition.
+   Show the normalized elementary symmetric sum and its interpretation
+   as sampling without replacement.
+4. Transfer sites between two active slots. Holding their total fixed
+   lowers every count's miss simultaneously under concentration. Explain
+   the temporary affine continuation. This leaves only two allocations.
+   Separate the compact payoff set from the upper orthant to get one
+   adversarial law for all leaves.
+5. =ex:orthogonal= · C1779 extension, Strict necessity. Close the opening
+   example. Then =cor:switch= · C1778, A single switch, gives the
+   known-count boundary. Contrast a binomial tail with a mean guarantee.
+
+* Placement and limits
+:PROPERTIES:
+:ID: org:01a28072-5d4c-768c-aafb-a7557cc5f6f6
+:ADDED: [2026-12-16 Wed 13:01]
+:END:
+
+Title and abstract should foreground two allocations, arbitrary
+correlations under a count promise, and the joint-measurement converse.
+State the support convention beside the theorem. Use the short
+two-half construction in the main proof. Move the cubic crossover
+coefficient details to the end. Use the same symbols and example in the
+opening and the conclusion. The exact fractions come from elementary
+counts. No simulation, formal proof or computation is claimed.
+
+Cut the general cone criterion, code-space setting tradeoff, skewness,
+channel-capacity discussion and broad portfolio analogies. The general
+pattern game is an enabling lemma. It gets no second headline.
+Preserve the continuous-outcome qualification and the distinction
+between needing two support patterns and needing an external random
+coin. There is no protected manuscript prose yet. Existing mandatory
+author blocks remain governed by the repository rules.
+
+See [[file:calibration.org][evidence and calibration]], [[file:../C1779/review.org][research referee disposition]] and
+[[file:checklist.org][approval and revision record]]. No priority claim. The author must still
+decide the standalone scope, audience and lead before drafting.
