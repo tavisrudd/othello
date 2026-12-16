@@ -1,0 +1,96 @@
+#+title: C1785 · ame-verification local release · 2026-12-16
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a28093-6d9a-7672-bdf6-386558512d05
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+Local first release prepared. No GitHub, SSH, push, Pages, DOI or
+deposit action. The author's instruction to prepare for release covers
+the local export. It is not a separate attestation of personal review.
+
+- Approved scope, calibration and cold review disposition carried forward
+  from [[file:../C1781/review.org][C1781]], charter 7e90e72b8 and approval receipt 052445457.
+  The coordinating session verified the run metadata for the fresh
+  gpt-6.3-astra mathematical and literary reads on 6ffc298d6,
+  01a2808b-b233-7171-92bb-6e25fd2f9497 and
+  01a2808b-c8df-7d43-a61b-5184d621394c. Follow-up passes are not
+  independent reviews. That record separately covers blind preference,
+  issue disposition, rendering and final checks after minor revisions.
+- Final eight-page manuscript 5fce08f90. All seven original tracked
+  files unchanged. Added .zenodo.json using the existing title, author,
+  license and README lede, plus paper and repository identities at
+  0257dbba43baaa9509664470b4947d368d4e2f44. The parent owns the
+  portfolio entries. No new formal artifact or manuscript claim.
+
+* Editorial and style checks
+:PROPERTIES:
+:ID: org:01a28093-6d9a-7672-bdf6-386421774be3
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+- Reader, stylistic model, governing principles and layering. The
+  quantum verification problem opens with four registers and nine
+  sites. The example separates observed tests from the hidden count.
+  The charter, calibration and completed revision ledger remain private.
+- Introduction, abstract, README and title. The lede agrees with the
+  abstract and states the scope for correlated inputs. The theorem
+  appears on page two. Title and month agree. Standalone presentation.
+  Plain-text README lede, source and future Pages path checked. No DOI.
+- Theorem and proof architecture. Semantic label thm:two-allocations.
+  The one-register argument, reduction to allocations, two-row proof
+  and promise comparisons have separate sections. Notation, paragraph
+  discipline and proof transitions retain the reviewed final text.
+- Literature, evidence and tone. The five partial source comparisons
+  with their actual locators are recorded in C1781. No formal or
+  computational proof dependency and no priority conclusion.
+- Tables, conclusion and review. C1781 records the rendered tables,
+  page comparisons and final changed pages. No figure supplement.
+  The final paragraph revisits the nine-site example under marginal
+  guarantees and independence. No submission or venue decision here.
+- Protected text. Compared the TeX disclosure immediately before the
+  bibliography and README block immediately before Citation word for
+  word after whitespace normalization against the standard in the
+  sym5-griffiths-density README. Both match. Process-term search found
+  only the word drafting in the mandatory disclosure. No mandatory
+  block changed.
+
+* Checks and identity
+:PROPERTIES:
+:ID: org:01a28093-6d9a-7672-bdf6-386320cc281b
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+- In the authority and clean mirror, =nix develop .#manuscript --command make check=
+  passed the warning check and isolated PDF rebuild comparison.
+  PDF SHA-256 6af68449868cef79b22f886c6c24f283ef689cdb7176108ff561ef5df2354937.
+- =python3 papers/scripts/check_summary.py= passed. Exporter plan and
+  audit at 0257dbba4 for ame-verification found zero private references.
+  Reviewed eight public inputs only. LICENSE, README.md, .zenodo.json,
+  main.tex, main.pdf, Makefile, flake.nix and flake.lock.
+- =papers/scripts/export-paper-repos.py materialize= to the previously
+  absent ~/src/math-papers/ame-verification. New Git main branch with
+  origin git@github.com:tavisrudd/ame-verification.git. No SSH connection.
+  Exporter verify passed for 12 tracked files, including .gitignore,
+  empty .nojekyll, PROVENANCE.md and export-manifest.json. Verified the
+  marker in the manifest and all eight inputs byte for byte against
+  the committed authority. Exported-content SHA-256
+  829fc31714b632fc35627d762350420f7384ad1cabde194446a5ae493b39902c.
+- Mirror clean after replay. Verified lightweight unsigned v0.1.0
+  and main both name d35a7e2dee6d52acb9e4cd9afeee5cb9968cf114.
+
+* First public push handoff
+:PROPERTIES:
+:ID: org:01a28093-6d9a-7672-bdf6-3862506d0fd3
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+- Tavis controls repository creation, publication of main and v0.1.0,
+  GitHub release and Zenodo integration. The planned landing page is
+  https://github.com/tavisrudd/ame-verification.
+- After main is public, preview from the monorepo with
+  =python3 papers/scripts/paper-pages.py ame-verification=.
+  If it says would-enable, Tavis can use
+  =python3 papers/scripts/paper-pages.py --apply ame-verification=
+  or select Pages from main at the root.
+- After deployment run
+  =python3 papers/scripts/paper-pages.py --check ame-verification=
+  and compare https://tavisrudd.github.io/ame-verification/main.pdf
+  against the PDF hash above. Live checks and activation remain pending.
