@@ -1,0 +1,278 @@
+#+title: C1689 • Precision separates fixed and adaptive allocation tests • 2026-12-15
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b1cdc450319
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+Hold the first DOI for [[file:../../papers/ordered-allocation-tests/main.tex][ordered-allocation-tests]] pending a change of
+emphasis. The five exact comparisons at d77304b6b stand. Their common
+feature, equality of the two costs, fails between the endpoints. The
+intermediate regime gives an unbounded advantage for adaptation. This
+is private proof work. No priority claim or manuscript change.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b1b7a5bf376
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+Use the paper's model. B=(s,r) with integers 1≤s≤r. Write F(x,y)
+for V(B−(x,y)). Thus F is binary and nonincreasing with F(B)=0.
+A job is one immutable finite menu with free skip and at most one
+selected option. Loads are nonzero integral vectors in [0,B].
+A prefix returns the exact maximum of total outside reward plus F
+of total load. F(0,0) is known. Count fresh lists, allowing arbitrary
+finite length and interleaving. For a positive integer q, all rewards
+are freely chosen from {1,1+1/q,1+2/q,...}. Let A and D denote the
+minimum worst-case costs for deterministic adaptive and fixed designs,
+respectively. Put
+: d = max(0,floor(s/(q+1)−q/2)+1),   a = floor(s/2),   b = floor(r/2).
+: L = ceil(d/q) = floor(s/(q(q+1))+1/2).
+Then
+: max(2,L+1) ≤ A ≤ min(D,L+3),
+: D ≤ 1 + ceil((s+q−1)/(2q)),
+: D ≥ ((a+1)(b+1)−1)/(q(a+b))   if a+b>0.
+In particular, uniformly in both capacities and the denominator,
+: A = s/(q(q+1)) + O(1) = Θ(1+s/q²),
+: D = Θ(1+s/q).
+The step size matters even though no bound is placed on the largest
+reward. The adaptive construction uses only rewards in [1,2].
+For fixed q and r/s tending to infinity with s growing, D is asymptotic
+to s/(2q). The same conclusion holds if s/q tends to infinity and
+r/s tends to infinity. The rectangle bound is at least s/(4q) since
+b≥a and (a+1)(b+1)−1 ≥ (a+1)b.
+
+** Consequences
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b1ad9b2b663
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+- On a square of side capacity n² with q=n≥2, at most four adaptive
+  lists suffice, while fixed designs need at least n/4. More generally
+  the ratio D/A is Θ(1+min(q,s/q)). Its largest order over q is √s.
+- Even half-integer rewards separate the costs. With (s,r,q)=(60,600,2)
+  the adaptive upper bound is 13 and the fixed lower bound is
+  ceil(9330/660)=15. These are inequalities, not exact minima.
+- With q=1 the exact answer remains ceil(s/2)+1. For q≥s−1 and q≥1
+  the fixed upper bound gives two and the unit-axis argument forces two.
+  The unit-axis argument is Lemma lem:axes in the cited draft and uses
+  the unit reward floor alone.
+
+* Adaptive lower bound • accumulate the loss
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b196eac4442
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+For d=0 use the two-axis bound. Otherwise take m=d+q−1 and the
+outside frontier L_m={(t,m−t):0≤t≤m}. Use F(z)=[|z|≤m], where
+|z| is the coordinate sum. Each frontier value can be deleted alone.
+On the run for F, every such deletion must make a difference at some
+prefix, since otherwise that input has identical answers and decisions.
+Writing g_T for the best outside reward at prefix T, a prefix serving
+load l must have
+: g_T(l)+1 > g_T(B),   g_T(l)>g_T(u) for every other u in L_m.
+This is exactly the common-run argument of lem:run. No prefix can
+serve two distinct frontier loads.
+
+Suppose one list serves q+1 distinct loads l_0,...,l_q in this order.
+Let P_i be an outside selection earning v_i=g_{T_i}(l_i) within l_i
+and S_i its set of jobs. Since d>0, s≥q(q+1)/2 and m≤s. The q+1 loads
+have distinct first and distinct second coordinates, each at most m.
+Their sum fits in B since each coordinate sum is at most
+(q+1)m−q(q+1)/2≤s. In particular, consecutive selections fit in aggregate.
+A job in S_i missing from S_{i+1} could be added to P_{i+1}, gaining
+at least one, a contradiction. Thus the S_i are nested.
+
+Restrict P_{i+1} to S_i. All these options were already available
+at T_i and fit under l_{i+1}. Their reward is at most v_i−1/q
+by the strict ranking there. Therefore the jobs of S_{i+1} outside
+S_i earn at least v_{i+1}−v_i+1/q in P_{i+1}.
+Take each job with its option at its first appearance among these
+selections. These disjoint increments fit under the sum of the loads
+and earn at least v_0+(v_q−v_0)+q/q=v_q+1 at T_q, impossible.
+Thus the m+1 loads require at least ceil((m+1)/q)=L+1 lists.
+For q=1 this is the exact integer obstruction.
+
+* Adaptive upper bound • trace the two sides of a shifted diagonal
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b18b9bf9be5
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+** Learn a low strip and locate the crossing
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b1744fd78fa
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+Start a list with d copies of (1,0) worth one. Here 0≤d≤s. For d=0 start at the common empty reading. Continue
+with s−d copies of (1,1) worth one. Since they all fit, subtracting
+the number of jobs gives F at the current total load. This determines
+F(x,0) for 0≤x≤d and F(d+i,i) for 0≤i≤s−d.
+
+If d>0 cover x=0,...,d−1 by L blocks of at most q consecutive columns each.
+For a block [l,u] use one fresh list. Its first menu offers (x,1)
+paying 1+(x−l)/q for l≤x≤u. Append r−1 vertical unit jobs worth one.
+At row y≥1 all y−1 vertical jobs can be taken in an optimum because
+dropping one costs at least the whole possible table gain. Subtract
+y−1. The result is at most the largest menu reward if no x succeeds,
+and otherwise is one plus the reward of the largest successful x.
+The spread is less than one and skipping gives at most one. This
+determines the block by monotonicity. The offset by one in the second
+coordinate makes even the option at x=0 legal. The initial list
+already supplied row zero.
+
+If F(d,0)=0 we are done. Otherwise let t be the last successful
+diagonal index. For x≥d the rectangle x≤d+t, y≤t succeeds. The
+rectangle x≥d+t+1, y≥t+1 fails, by the next diagonal value or
+vacuously if d+t=s. Only two rectangles remain.
+
+** Two scans
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b1665ef1902
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+Use at most one fresh list for each nonempty rectangle. Scan by
+testing one cell at a time. Each menu has a fallback and one high
+option. Both the fallback and all single-option steps pay one.
+The high option pays 1+1/q.
+
+- Right rectangle. Start at (d+t+1,t). On success increase x by one
+  by appending a horizontal unit job. On failure decrease y by one
+  by appending the next menu. At y=t−j, j=0,...,t, the menu has
+  fallback (1,0) and high option (d+t+1−j,t−j).
+- Upper rectangle. Start at (d+t,t+1). On success increase y by one
+  by appending a vertical unit job. On failure decrease x by one
+  by appending the next menu. At x=d+t−j, j=0,...,t, the menu has
+  fallback (0,1) and high option (d+t−j,t+1−j).
+
+In each scan append menu zero to make the first test. Stop before a
+step would leave the rectangle. A success fills all points behind the
+current position on the increasing coordinate, including those still
+to be scanned at smaller values of the decreasing coordinate. A failure
+rules out the remainder of the current line in the increasing direction.
+These implications justify every step including termination at the edge.
+
+** What a scan actually reads
+:PROPERTIES:
+:ID: org:01a27c35-50d2-7697-95c6-9b155ebd23b9
+:ADDED: [2026-12-15 Tue 17:16]
+:END:
+At a test with j earlier menus and h single-option steps, taking the
+newest high and all earlier fallbacks with all h steps gives the target
+load. These are respectively (d+t+1+h,t−j) and (d+t−j,t+1+h).
+In either scan the horizontal loads of the high options are distinct
+and at least d. Even if d=0, a high of horizontal load zero in the
+upper scan has positive vertical load. At most q highs fit since
+(q+1)d+q(q+1)/2>s.
+
+Subtract the number of jobs from the reading. A selection skipping
+any job has residual at most −1+q/q+1=1. Taking all jobs without a
+high also gives at most one. If all jobs are taken and an older high
+is used, its decreasing coordinate is strictly larger than the current
+one. Its increasing coordinate, with all other fallbacks and steps,
+is at least the current one. Replacing any other fallback by a high
+can only increase both coordinates weakly. That older line was left
+on a failure at an increasing coordinate no larger than the current
+one. Thus the table contributes zero, and the residual is at most one.
+The only remaining possibility for a residual above one is the newest
+high alone with all other jobs taken at base reward. This gives exactly
+1+1/q on success. Thus the scan is implementable from the scalar alone.
+
+There are L strip lists, one diagonal list and at most two scans. The
+total number of appends is at most s+Lr+(s+1)+(r+1). For the last
+two terms together, the right scan has at most s−d−t+t steps counting
+its first test, and the upper scan at most r−t+t. Empty rectangles
+cost nothing. The construction uses O(s+r+Lr) readings.
+
+* Fixed lower bound • charge the selected jobs
+:PROPERTIES:
+:ID: org:01a27c35-d6d4-7250-a2d8-d5bc4c1e3cb8
+:ADDED: [2026-12-15 Tue 17:17]
+:END:
+To read a nonzero load l≠B critically means to distinguish F supported
+on the complement of the strict upper set of l from the result of
+deleting l there. Both inputs are allowed since l≠B and l is maximal
+in the first support. For fixed lists every such pair must be served.
+A serving prefix T satisfies
+: g_T(l)+1>g_T(B),    g_T(l)>g_T(z) whenever z is not ≥l.
+Indeed the positive terms other than l survive deletion, as does the
+zero-score option allowing the entire outside capacity. Here F is
+expressed in load coordinates. This condition makes every maximizing
+selection under l use exactly l, as a strict subload would violate
+the second inequality.
+
+Restrict to nonzero loads in [0,a]×[0,b]. Choose one serving prefix
+and a selection for each. Any two loads fit in aggregate. Along a
+list, job supports are nested by the same add-a-missing-job argument,
+including equality if two loads use the same prefix. Each support is
+nonempty and has size at most a+b. Hence there are at most a+b distinct
+supports on this list.
+
+For one support S, take the largest reward W attainable by selecting
+one option from each of its jobs under B. These jobs and all their
+alternatives are available at every prefix in the group. For each
+load l assigned to it the selected value lies in (W−1,W]. Two such
+loads cannot have equal selected values. One is not ≥ the other,
+and its selection was available at the other's prefix, violating
+strictness. Thus at most q loads use S. Counting proves the bound.
+The simultaneous requirement over all critical pairs is specific to
+fixed designs. Applying it to one adaptive run would be invalid.
+
+A sharper version restricts to loads of coordinate sum at most h≤a+b.
+For one support the loads form a chain, since incomparable loads each
+demand strictly higher reward than the other. If the support size is p,
+the sums are distinct integers from p to h. Thus a list covers at most
+: sum_{p=1}^h min(q,h−p+1)
+such loads. For b≤h≤a+b the numerator is
+: (a+1)(b+1)−1−binom(a+b−h+1,2).
+For square boxes with q=o(s), taking h near √2 a gives the leading
+lower bound (1−1/√2−o(1))s/q. This still leaves a constant gap.
+
+* Fixed upper bound • put the large loads before the last block
+:PROPERTIES:
+:ID: org:01a27c35-d6d4-7250-a2d8-d5bbd56ce95d
+:ADDED: [2026-12-15 Tue 17:17]
+:END:
+Put n=ceil((s+q−1)/(2q)), c=min(s,nq). Read x=0 with a vertical
+unit list. Split x=1,...,c into n consecutive blocks of width q
+except possibly the last. For each block [l,u] use one menu offering
+(x,0) for rewards 1+(x−l)/q followed by r vertical unit jobs.
+The same decoder as before works starting at row zero.
+
+If c<s, prepend every load (x,y) with c<x≤s and 0≤y≤r to the last
+block's list, one job apiece in any order, with strictly increasing
+positive integer rewards starting at one. All these loads have x>s/2
+so each prefix selects its last job in the outside optimum. Also
+: (c+1)+((n−1)q+1)=(2n−1)q+2>s.
+Hence every prepended job conflicts with every option of the final
+menu. Add the largest prepended reward plus one to all its rewards.
+The menu beats every prepended job even allowing for a table gain of
+one, and can take all vertical jobs. Subtract the added constant when
+decoding. This proves the fixed bound, including q=1.
+
+* Review and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c36-d2fc-726d-86b4-363c926268ac
+:ADDED: [2026-12-15 Tue 17:18]
+:END:
+The directed independent review of this proof passed all four bounds,
+the rank refinement, arithmetic and boundary cases. At d=0 the final
+menu of a nonempty scan offers the fallback load at two rewards. This
+is legal. Keeping only the more valuable choice gives the same reading.
+No experiment or external theorem is used beyond the earlier elementary
+unit-axis obstruction. The preliminary C1678 literature search did not
+target this separation. Its priority remains unassessed.
+
+The extra-value pass settled the coefficient for adaptive lists by
+using distinct horizontal loads twice. The smallest q+1 distinct
+coordinates starting at d exceed the capacity in sum, while the largest
+q+1 ending at d+q−1 fit. This accounts for the half-unit rounding.
+The shifted diagonal replaces separate restarts at successive scales.
+The q=2 example shows that the phenomenon already occurs with one
+fractional bit. The order gap is largest near q=√s.
+
+The remaining two lists in the adaptive bounds and the leading constant
+for fixed square grids need stronger lower bounds or cheaper designs.
+Do not describe the intermediate counts as exact. Recommend a revised
+charter with the adaptive separation as principal theorem, the exact
+endpoints as context, and a targeted comparison with adaptive query
+designs before drafting. Keep the present manuscript frozen for now.

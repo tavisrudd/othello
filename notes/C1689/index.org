@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1689
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis accepted the recommended bounded precision pass before DOI for ordered-allocation-tests.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 17:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 17:18]
+  Note: Uniform fixed and adaptive orders differ. Sharp adaptive leading term within two lists. See report.org before DOI.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -38,11 +42,19 @@ question in [[file:../../papers/ordered-allocation-tests/main.tex][ordered-alloc
 Preserve exact observations, positive rewards in (1/q) Z at least one,
 free skips, immutable menus and independent fresh lists.
 
-* TODO Determine the list count for rational rewards on a fixed grid
+* DONE Determine the list count for rational rewards on a fixed grid
 :PROPERTIES:
 :ID: org:01a27c2d-77a0-70d5-900f-411e68280a9f
 :ADDED: [2026-12-15 Tue 17:08]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 17:18] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Derive matching bounds or record the best proved ranges and obstruction,
 with independent checks and a recommendation before DOI. No release.
+
+[[file:report.org][Uniform orders, adaptive estimate within two lists, and independent review]].
+Recommendation to change the lead awaits Tavis. No manuscript changes.
