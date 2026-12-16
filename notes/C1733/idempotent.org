@@ -310,3 +310,51 @@ in the ordinary trace. The constant terms cancel, so
 every expanded term has an unpowered third minuscule
 at a fresh place. This requires up to \(2^b-1\) terms
 and supplies no estimate of computational feasibility.
+
+* Halving the auxiliary tracer count
+:PROPERTIES:
+:ID: org:01a27f61-2031-71fe-8ac0-b1f1bb32b3f8
+:ADDED: [2026-12-16 Wed 08:03]
+:END:
+
+For \(b=34\) seventeen tracers suffice, with
+\(2^{17}-1\) nonconstant terms. Require also that their
+rational primes Q be 1 modulo \(29^2\), a cyclotomic
+splitting already available in the universal precision-one
+construction since the relative degree is at most
+\(28\cdot29<d_1\). Let Y be the corresponding tuple,
+so \(Y=1+29X\) in A. By the split normalization of
+[[file:../C1731/omission.org][the Hecke calculation]], \(\det Y/Q^{15}\) is a central
+translation. This operator is exactly one.
+
+Indeed the central translation has order prime to 29.
+The centre is the norm-one torus. At the chosen split
+place use a generator of the prime ideal in F, possible
+by [[file:../C1731/square.org][class number one]], divided by its conjugate, or the
+inverse according to orientation. Removing this rational
+central element leaves only local units. The full lattice
+levels contain these, including the translated full
+compact at 349. At 2 the character kernel costs at most
+six on scalar units. At each inert place over 11 the
+scalar reduction has order dividing twelve and its
+kernel lies in the pro-unipotent Iwahori. Thus the
+claimed order bound holds for the whole circle action.
+The central translation also belongs to \(1+29S\) by
+Newton identities and the choice of Q. A prime-to-29
+power equal to one forces the element itself to be one
+by factoring the difference of powers.
+
+Consequently
+\[
+ \begin{split}
+    1&\equiv\det(Y)\equiv1+29\tau(X),\\
+    e_3(Y)&\equiv20+10\cdot29\tau(X)\equiv20
+                                      \pmod {29^2S}.
+ \end{split}
+\]
+The expansions are integral in S since all elementary
+coefficients of X are obtained by traces through degree
+six with unit denominators. Thus \(Q^{-3}e_3(Y)/20\)
+is already one modulo \(29^2S\). The preceding product
+argument applies with seventeen instead of thirty-four
+factors and the same unpowered local supports.
