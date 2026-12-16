@@ -32,6 +32,7 @@
 - [2026-12-15 Tue 21:56] [[file:../C1725/index.org][C1725]] — Both readers recommended minor revision. Generic lift from earlier geometry, exact exponential tied-front separation and linear factored formula. Surviving priority open.
 - [2026-12-15 Tue 22:09] [[file:../C1726/index.org][C1726]] — Gaussian skewness inversion reviewed and strengthened. Sharp near-symmetry information spectrum and optimal leading mean design. Priority open.
 - [2026-12-15 Tue 22:20] [[file:../C1728/index.org][C1728]] — Identified Boolean and monotone CDF precedents. Exact three-way gap and fixed-scale Gaussian precision theorem checked. Priority remains open.
+- [2026-12-15 Tue 22:39] [[file:../C1729/index.org][C1729]] — Sharp linear terms with bounded error in dimensions 4–6 and exact ranges through 20, 153, 5242. Independent reads passed. Priority open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1729
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis go on step 3 of complete-ports after C1728.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 22:23]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 22:39]
+  Note: Sharp linear terms with bounded error in dimensions 4–6 and exact ranges through 20, 153, 5242. Independent reads passed. Priority open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,7 +39,7 @@ Extremal incidence dimension, linear remainder and exact saturated intervals
 
 Private notes/C1729 and lifecycle only. Record C1721 independent proof dispositions, targeted prior comparisons and test the linear coefficient. No manuscript changes.
 
-* STARTED Extremal incidence dimension, linear remainder and exact saturated intervals
+* DONE Extremal incidence dimension, linear remainder and exact saturated intervals
 :PROPERTIES:
 :ID: org:01a27d4d-8273-7332-8998-4fb8044f0203
 :ADDED: [2026-12-15 Tue 22:22]
@@ -44,6 +48,12 @@ Private notes/C1729 and lifecycle only. Record C1721 independent proof dispositi
 - State "STARTED"       from "TODO" [2026-12-15 Tue 22:23] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- State "DONE"       from "STARTED" [2026-12-15 Tue 22:39] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Review [[file:../C1721/linear.org][linear]] and [[file:../C1721/window.org][window]] in the context of [[file:../C1719/audit.org][prior evidence]].
+
+See [[file:report.org][results, reader dispositions and mystery ledger]], [[file:coefficient.org][sampling proof]],
+[[file:matching.org][matching inequality]] and [[file:audit.org][targeted source comparison]].
