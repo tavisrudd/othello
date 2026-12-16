@@ -1,0 +1,129 @@
+#+title: C1737 | Exact ordinary generators by trace and residue degree
+#+date: 2026-12-16
+
+* Prime blocks before principal relations
+:PROPERTIES:
+:ID: org:01a27fa0-c948-72f0-9ce3-12198d34293c
+:ADDED: [2026-12-16 Wed 09:12]
+:END:
+
+Use the quotient of projected ideals away from p=29 by
+the incidence image in [[file:relations.org][the witness test]]. Let g be
+elliptic Frobenius at a good q different from p, with
+trace t and determinant u=q modulo p. Define
+\[
+ d=\operatorname{ord}(u),\qquad
+ T_1=1+u,\quad T_3=u^{19}+u^{10},\quad
+ T_5=u^{-5}+u^6 .
+\]
+The following table lists a minimal basis of each
+nonzero local block by residue degree in U, before
+any global relations. A power in the last column
+denotes the number of basis vectors of that degree.
+All unlisted blocks are zero.
+
+| d       | condition                     | degrees |
+|---------+-------------------------------+---------|
+| 7,14,28 | t = T5                        | 1       |
+| 7,14,28 | t = T1 or T3                  | d       |
+| 4       | t = T5 = T3                   | 1,4     |
+| 4       | t = T1                        | 4       |
+| 2       | t = 0                         | 1,2²    |
+| 1       | g = identity                  | 1⁶      |
+| 1       | t = 2, g nonidentity          | 1       |
+| 1       | t = −1                        | 3²      |
+| 1       | t² + t − 1 = 0                | 5²      |
+
+Here T5 denotes \(T_5\), etc. A basis can be selected
+by pivoting the six-monomial columns in increasing
+degree. At 2 and 11 there are no projected primes.
+The unique prime at 29 is fixed by all scalars so
+omitting it also costs nothing for ordinary classes.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27fa0-c948-72f0-9ce3-1218c8405eda
+:ADDED: [2026-12-16 Wed 09:12]
+:END:
+
+By relations.org the block is the invariant space
+of the dual of M. In the nonsemisimple case the only
+contributing scalar part is one. The fixed vector
+evaluation alone spans the block. Central g acts by
+the inverse scalar, with the identity giving six
+independent evaluations by Vandermonde.
+
+For split distinct eigenvalues a,b put h=a/b. The
+weights on M are \(b h^j\), \(-2\le j\le3\).
+If one equals one then \(b=h^{-j}\), \(u=h^{1-2j}\).
+All six exponents \(1-2j\) are units modulo 28,
+so h has order d. Pair j with 1-j under exchange
+of the roots. The three pairs give exactly the
+three traces displayed above, using the inverse 19
+of 3 modulo 28. Two weights for one ordering agree
+precisely when the indices agree modulo d. This gives
+the listed multiplicities, including the collisions
+at d=2 and 4.
+
+The moving lines have length d and \(g^d=1\), so
+the twisted vectors there also have length d.
+The only other contributing primes come from
+eigenlines fixed on twisted vectors. On an eigenline
+the multiplier is \(a u^5\) or \(b u^5\). If this
+is nontrivial its orbit has nontrivial scalar
+stabilizer, giving zero after projection. A fixed
+twisted vector exists exactly for trace T5, and
+there is then one fixed line since d does not
+divide 11. Its evaluations give one dimension.
+All remaining dimensions must come from moving
+lines by surjectivity of the orbit test.
+
+For nonsplit roots a,b the same displayed weights
+apply over the algebraic closure. Now a fixed weight
+forces \(u^{1-2j}=1\) by taking the norm of
+\(b=h^{-j}\) down to the prime field. Hence u=1,
+and the roots are inverse. One needs a root of
+order three or five by the six odd weights
+\(\pm1,\pm3,\pm5\). These yield exactly the two
+trace conditions by dividing the cyclotomic
+polynomial by its middle power. Each has two fixed
+weights. All orbits have the indicated odd prime
+length, completing the proof.
+
+* Unconditional generation and its cost
+:PROPERTIES:
+:ID: org:01a27fa0-c948-72f0-9ce3-1217998c9359
+:ADDED: [2026-12-16 Wed 09:12]
+:END:
+
+Let
+\[
+ B=(4/\pi)^{406}\frac{840!}{840^{840}}
+         \sqrt{2^{1120}11^{784}29^{839}}
+\]
+using [[file:ordinary.org][the discriminant]]. Retain the columns of degree f
+only for \(q^f\le B\). These generate the ordinary
+cokernel. Indeed Minkowski represents every ordinary
+class by an integral ideal of norm at most B. Project
+its factors and pivot within each block as above.
+The degree order ensures that a discarded dependent
+column never requires a larger norm.
+
+In particular above \(\sqrt B\) one needs only
+\[
+               a_q\equiv q^{-5}+q^6\pmod {29}.
+\]
+For \(q\not\equiv1\) one column then suffices, given
+by any nonzero twisted vector fixed by g. The trace
+alone does not distinguish identity from unipotent
+when q is one modulo 29. For a nonidentity unipotent
+the fixed line suffices even though its moving orbit
+has length 29.
+
+This is an unconditional finite spanning list subject
+to the stated curve and field inputs. It does not
+assert a small dimension after global relations.
+Even the degree-one range is prohibitive. For example
+\(\log(840!)\ge840\log840-840+1\), and substituting
+\(\log 2>0.69,\log 11>2.39,\log29>3.36\)
+already gives \(\log B>1800\).
