@@ -55,7 +55,9 @@ nonzero the matrix has lower left entry -s and factors as
 \(n(u)w\,\mathrm{diag}(-s,-1/s)n(v)\), where u runs over
 the field as r varies. The right factor acts on x by
 the Teichmüller lift of \((-s)^5\), summing to zero
-over s. For AB replace w by its inverse and use the
+over s. Indeed on \(\mathrm{diag}(a,1/a)\) the two
+characters \(\theta',\theta\) are \(a^5,a^{-5}\).
+For AB replace w by its inverse and use the
 opposite fifth power on U. Pass to quotients for classes.
 In particular both cokernels are killed by p.
 
@@ -99,13 +101,11 @@ gives
 \]
 Here the other lines have representatives (t,1), with
 bracket -1, and the matrices have determinant one.
-This is the negative of the restriction of the character
-obtained by pulling f to J, transferring to wU' and
-transporting back to U', up to the choice of w versus
-its inverse. Explicitly the latter character evaluates
-as \(\sum_t f(w n(t)^{-1}g n(t)w^{-1})\), by cosets
-of the lower unipotents in the sense of representatives
-for \(wH'w^{-1}/T\). Replacing w by its inverse in the
+Pull f to J, transfer to wU' and transport back to U'.
+Take representatives \(h_t=w n(t)w^{-1}\) for
+\(wH'w^{-1}/T\). Since \(h_t^{-1}w=w n(t)^{-1}\),
+the resulting character evaluates on g as
+\(\sum_t f(w n(t)^{-1}g n(t)w^{-1})\). Replacing w by its inverse in the
 conjugation changes f by the central sign, so the
 latter sum equals the displayed expression. Class field
 reciprocity identifies this character with \(f\circ A\).
