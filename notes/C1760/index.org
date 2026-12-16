@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1760
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a separate cross-paper visual guide after C1759 publication, including C1470.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state NEXT → STARTED [2026-12-16 Wed 11:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 12:05]
+  Note: Nine plates and five linked routes checked. Local summary mirror 5d261b0. Deployment remains with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -42,10 +46,15 @@ Visual guide to the channel, recovery and statistics connections after the profi
 
 Separate guide after C1759 publication. Start from the visual design guide and the atlas.
 
-* TODO Visual guide to the channel, recovery and statistics connections after the profile paper
+* DONE Visual guide to the channel, recovery and statistics connections after the profile paper
 :PROPERTIES:
 :ID: org:01a27ffd-8d1a-75c6-b49e-87f8e3e4523e
 :ADDED: [2026-12-16 Wed 10:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 12:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Tavis explicitly includes [[file:../C1470/2026-12-12-preview.org][C1470 atlas connections]]. Include the original [[file:../recent-advances-in-math.org::#anadim-information-theory][comparison]], [[file:../C1740/report.org][C1740]], [[file:../C1743/comparison.org][retraction]], [[file:../C1746/decisions.org][Gaussian decision rules]] and [[file:../C1759/index.org][the channel paper]]. Preserve public and private evidence boundaries.
