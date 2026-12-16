@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1692
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1689 recommendation to hold DOI, audit priority and lead with the adaptive separation.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 17:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 17:30]
+  Note: Adaptive separation revised and reviewed at 5adc287ac. PDF reproducible. Hold DOI for author review.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -38,12 +42,21 @@ Tavis approved the [[file:../C1689/report.org][adaptive separation]] as the new 
 audit first, on 2026-12-15. Preserve [[file:../C1669/brief.org][the original audience]] and the
 endpoint results. Source d77304b6b. No export or DOI.
 
-* TODO Check prior work and lead ordered-allocation-tests with the adaptive separation
+* DONE Check prior work and lead ordered-allocation-tests with the adaptive separation
 :PROPERTIES:
 :ID: org:01a27c37-4d16-77a9-82bf-77ac42c53be9
 :ADDED: [2026-12-15 Tue 17:18]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 17:30] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Record prior work and evidence limitations. If the comparison holds,
 revise the note, verify the PDF, run fresh two-stage referee reviews
 and record dispositions. No historical priority assertion.
+
+[[file:brief.org][Amended brief]] · [[file:audit.org][Audit and limitations]] · [[file:review.org][Reviews and checklist disposition]].
+5adc287ac passed independent revision validation and PDF replay.
+Author review next. Priority open. Hold DOI.

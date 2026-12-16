@@ -1,0 +1,105 @@
+#+title: C1692 • ordered-allocation-tests • editorial disposition • 2026-12-15
+
+* Cold record and calibration
+:PROPERTIES:
+:ID: org:01a27c42-2f8c-702e-8d94-e53ed0e19a4c
+:ADDED: [2026-12-15 Tue 17:30]
+:END:
+Approved [[file:brief.org][charter]], [[file:audit.org][targeted audit]] and [[file:../C1689/report.org][proof record]]. Reviewed revision
+989ad7f50, main.tex 9bd892373bce5f5a83bfd5a16f4cdd54bf2bdc0c17d016d6f82d2c3c419a3af7,
+main.pdf 9854e9be97a74b90b768ed660b84d9beebd5a7eb51525a50e60f7e6ba93e5c2d.
+Editor summaries below. Independent fresh Astra journal reports on the
+manuscript, README, disclosure and PDF with role prompts. No venue or
+earlier review supplied. Separate second passes with charter, prior
+calibration, audit and style guide. Neither referee checked priority
+or independently retrieved external sources.
+
+- astra1692math inferred combinatorial search and allocation readers,
+  identification by append-only observations, the uniform precision
+  separation, and exact endpoints. Checked the witness pairs, support
+  nesting, deletion family, first-appearance telescope, rounding, both
+  constructions, boundary cases and reading counts. Selected rendered
+  checks. Significant unbounded gap under a natural experiment restriction.
+  Minor revision for M1. Calibration confirmed agreement with C1689
+  and the charter. No imported theorem needed.
+- astra1692lit inferred discrete algorithms and search, the obstacle
+  of persistent offers and the common capacity threshold. Full source
+  and layout. Preserve the capacity-two reversal, §2 transition, sum,
+  walk table and worked turn. Structure 8, spine 9, clarity 8, elegance 9,
+  precision 7, surprise 9, rhythm 8, economy 8. Accept with minor edits.
+  Calibration confirmed the opening and list-cost convention against
+  the recorded Disser and Bernstein examples. Keep the utility translation.
+
+* Issues resolved by editor in 5adc287ac
+:PROPERTIES:
+:ID: org:01a27c42-2f8c-702e-8d94-e53dbcabae2d
+:ADDED: [2026-12-15 Tue 17:30]
+:END:
+All against 989ad7f50. No blockers or duplicate findings.
+- M1 math, minor, end of walk. Adding dimensions alone overcounts
+  by one. Gave both dimensions and w+h−1 test argument. Substitution
+  recovers s−d and r. No change to theorem.
+- L1 literary, minor, endpoint proofs. Unclear antecedents could hide
+  use of the common run and the menu offset. Cited eq:gap and specified
+  columns 1 through s with offset zero for lem:row. Both floors checked.
+- L2 literary, reader clarity, §4. The empty reading already gives
+  the row-zero skip. Distinguished later rows explicitly.
+- L3 literary, preference, thm:lists. Removed vague pronoun and kept
+  free choice of rewards in the table introduction.
+- L4 literary, preference, eq:offset. Forward pointer withdrawn at
+  calibration. Opening of the walk already supplies it.
+- L5 literary calibration, minor, adjacent work. Cite §4 of Cappelle
+  et al. to cover both corner search and the discussion of Fig. 4b.
+- Editor. Clarified q and determinism in abstract and README. Replaced
+  the input-specific question with the uniform L+2 question. Kept the
+  disclosure together on the last page.
+
+* Evidence and verification
+:PROPERTIES:
+:ID: org:01a27c42-2f8c-702e-8d94-e53c5e337bdf
+:ADDED: [2026-12-15 Tue 17:30]
+:END:
+Theorem thm:precision combines the fixed witness count in sec:fixed,
+lem:run, lem:axes and eq:offset for the lower bound, lem:row with
+the prepended columns and sec:walk for the upper bounds. Examples
+are substitutions. The five cases thm:lists retain prop:columns
+and the single-option argument, with q=1 now subsumed. The witness
+test replaces the separate zero-set proof of prop:queries. The scaling
+remark is unchanged. All external comparisons are context only.
+See [[file:../C1678/audit.org][baseline]] and [[file:audit.org][incremental coverage]]. Priority remains open.
+
+Approximate body prose counts by alphabetic words from abstract through
+the last question, dropping inline and displayed math, centered tables
+and braced commands, excluding disclosure and references. Original
+d77304b6b 1975, cold 3155, revised 3274. Growth pays for four new
+bounds, staircase implementation and example, comparison with adjacent
+work and the two-reward consequence. Checked for duplication. One
+support argument and one row decoder each serve several proofs.
+
+Final main.tex SHA-256 50ea0262f0ed9056f9d2cedd7d501482c2bfd16f7d6fe2b1a6220e88194fdd8e.
+Final main.pdf SHA-256 a82d70155657c57c7cdb45479d889d80878c06db7c1e2b372be7aa7be159f514.
+make update and make check in papers/ordered-allocation-tests reproduced
+identical bytes. Inspected nine pages, metadata, breaks, both tables
+and rendered mathematics. Compared byline, README footer and mandatory
+text to baseline and both disclosures to edit-robust-summaries.
+Fresh Astra directed validation astra1692verify compared 989ad7f50
+to the final source, README and PDF without referee dialogue. Confirmed
+two-reward specialization, scan dimensions, residual cases including
+ties and zero horizontal load, reader fit and unchanged disclosure.
+No regression found. No external locator check by this validator.
+Public navigation anticipates Pages. No export, tag or DOI.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27c42-2f8c-702e-8d94-e53b202d7b14
+:ADDED: [2026-12-15 Tue 17:30]
+:END:
+The extra-value and alternative-view pass asked whether large menus
+or many price levels explain the advantage. At q=2n on the n² square
+the strip disappears. Two rewards and binary choices already separate
+three adaptive lists from at least n/8 fixed lists. Included in §5.
+This is a direct specialization of the planned result. No incidental
+discovery to transfer. The best additive constant remains open. Reusing
+a diagonal list requires controlling its earlier jobs in the comparison.
+The fixed square leading constant still needs a stronger witness count
+or a better packing, as detailed in C1689. Neither is a release claim.
