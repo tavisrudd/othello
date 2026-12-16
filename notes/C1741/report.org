@@ -1,0 +1,172 @@
+#+title: C1741 · What four Gaussian validation rows reveal about the sign of skewness
+#+date: 2026-12-16
+
+* Scope and attribution
+:PROPERTIES:
+:ID: org:01a27fd9-8eb4-7356-9150-b8aa467b960b
+:ADDED: [2026-12-16 Wed 10:14]
+:END:
+Private analytic report. The [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/mimo-ml-detection/paper/paper.tex#L71-L99][anadim Gaussian detector]] prompted the question
+(partial read, abstract, [[file:../recent-advances-in-math.org::#anadim-information-theory][source record]]). We use a fresh validation sample.
+No result about their detector, optimal risks or complexity enters the proof.
+The null links to [[file:../../papers/skewness-distribution/README.md][skewness-distribution]] (partial read, README at e322596f2).
+The argument below derives its own null and uses no density reconstruction.
+Unlike [[file:../C1724/skewness.org][C1724]] (opening setup), the alternative averages over error sets.
+No literature or priority verdict.
+
+* Experiment
+:PROPERTIES:
+:ID: org:01a27fd9-8eb4-7356-9150-b8a966c9b5b9
+:ADDED: [2026-12-16 Wed 10:14]
+:END:
+Take n≥3 signs, h≥1 fresh rows, H an h by n matrix and w an h-vector
+with all entries independent standard normals. Fix s independently of
+these rows. Observe y=aHx+w, a>0. Under the null x=s. Under the alternative
+flip s on a uniform k-subset S independent of the fresh sample, 1≤k<n.
+We condition on s throughout. Define
+\[
+ r=y-aHs,\quad R=\|r\|,\quad Z=\operatorname{diag}(s)H^\top r/R,\qquad
+ Z=q{\bf1}+LU,\quad q=\bar Z,\quad L=\|Z-q{\bf1}\|.
+\]
+Null sets where norms vanish may be ignored. Under the null conditional
+on r, Z has independent standard normal entries by projection. Thus
+R,q,L,U are independent, with laws χ_h, N(0,1/n), χ_{n−1}, and uniform
+measure σ on the centred unit sphere. Write P_j=∑ U_i^j. The standardized
+third sample moment with divisor n is √n P₃. Validation uses the random
+design law. Reusing the rows to choose s or conditioning on H would
+invalidate this calibration.
+
+* Exact likelihood
+:PROPERTIES:
+:ID: org:01a27fd9-8eb4-7356-9150-b8a8cbbdfe60
+:ADDED: [2026-12-16 Wed 10:14]
+:END:
+For fixed S put b=∑_{i∈S} s_i H_i, with H_i a column. At fixed H the
+residual has mean −2ab and unit covariance. Relative to the null the
+joint density ratio is exp(−2a r·b−2a²‖b‖²). Under the null conditional
+on r,Z the perpendicular part of b has h−1 independent N(0,k) components
+in an orthonormal frame, and its parallel component is
+z_S=kq+Lt_S where t_S=∑_{i∈S}U_i. Integrating the perpendicular part gives
+\[
+ D^{-(h-1)/2} E_S \exp(Rv_S-v_S^2/2),\qquad
+ D=1+4a^2k,\quad v_S=-2az_S .
+\]
+Here E_S is the original uniform average. This is the joint ratio for
+R,q,L,U. Conditional angular ratios require normalization over σ.
+Integrating q under the null by completing the square gives, up to a
+factor independent of U, at fixed R,L,
+\[
+ E_S\exp\{(-2aRLt_S-2a^2L^2t_S^2)/B\},\qquad B=1+4a^2k^2/n.
+\]
+Thus at k=1 the exact conditional alternative requires only n summands.
+
+For fixed R,L expand the exponential using x=−2aL/√B and y=R/√B
+as exp(xyt−x²t²/2). The first two subset moments are 0 and
+k(n−k)/(n(n−1)). The first possible directional term in the normalized
+ratio is
+\[
+ (-2aL)^3(R^3-3R)c_3 P_3/6,\qquad
+ c_3=k(n-k)(n-2k)/(n(n-1)(n-2)).
+\]
+Indeed for p_j the probability of including j given distinct indices,
+E_S t_S³=(p₁−3p₂+2p₃)P₃ by expanding with P₁=0, P₂=1.
+The expansion has uniform O(a⁴) remainder on the sphere at fixed R,L.
+The sign change at R=√3 concerns the leading term only.
+
+* Exact result after discarding R and q
+:PROPERTIES:
+:ID: org:01a27fd9-8eb4-7356-9150-b8a7ef258661
+:ADDED: [2026-12-16 Wed 10:14]
+:END:
+Let f be the marginal likelihood ratio on U relative to σ. Write
+d=h−1 and let G be an independent standard normal. Then
+\[
+ \frac{f(U)+(-1)^d f(-U)}2
+ =\frac{E_{q,L,S,G}(G-2a(kq+Lt_S))^d}{D^{d/2} E|G|^d}.
+\]
+All nuisance averages use the null laws. Indeed q is symmetric, so
+reflection changes v into −v in the integral. The positive half-line
+density of R is proportional to R^d exp(−R²/2). Combining the two halves
+with sign (−1)^d makes the full Gaussian integral of a monomial.
+Completing the square gives the formula. It also holds with L fixed
+for the joint ratio on L,U (omit the L average). Divide by its σ-average
+for the corresponding conditional statement.
+
+- h=2. The odd part vanishes since E t_S=0. No sign preference at any k.
+- h=4. The odd part is exactly −A P₃ with
+  \[
+  A=\frac{(2a)^3 E L^3}{D^{3/2} E|G|^3}c_3.
+  \]
+  All linear terms vanish. Given the unordered pair {U,−U}, choose the
+  member with −A P₃ positive as the more likely orientation under the
+  alternative, breaking ties arbitrarily. Equivalently the equal-prior
+  test between f and its reflection uses only the sign of skewness.
+  Its success is (1+|A| E_σ|P₃|)/2 by integrating the larger density.
+  This does not make skewness sufficient for testing f against uniform.
+- Balanced k=n/2. Complementation gives exact reflection symmetry at
+  every h. At h=1 or 3 the formula gives only constants on the sphere,
+  hence f=1 exactly. At h=5 the full ratio is
+  \[
+   f=1-C(P_4-E_\sigma P_4),\qquad
+   C=\frac{(2a)^4 E L^4}{3D^2}\frac{n^2}{8(n-1)(n-3)}>0 .
+  \]
+  To see this, the fourth power expansion by multiplicities 4,31,22,
+  211,1111 contributes respectively P₄, −4P₄, 3−3P₄, 12P₄−6,
+  3−6P₄ before weighting by the inclusion probabilities p₁,p₂,p₂,p₃,p₄.
+  Thus the coefficient is p₁−7p₂+12p₃−6p₄=−n²/(8(n−1)(n−3)).
+  Lower moments are constant. Normalization fixes the intercept.
+  Rejecting for small P₄ is most powerful among U-only tests at every
+  size and all a>0, since it takes the highest density values first.
+  The statistic varies already between a normalized two-site difference
+  and a balanced vector of entries ±1/√n. The same ordering holds given L.
+
+These distinctions matter. The null and alternative R laws are χ_h
+and √D χ_h. Even a uniform U need not mean the raw data lack information.
+
+* Mystery ledger · ej + tt after the likelihood check
+:PROPERTIES:
+:ID: org:01a27fd9-8eb4-7356-9150-b8a67ed25f40
+:ADDED: [2026-12-16 Wed 10:14]
+:END:
+- Settled. Does reflection correspond to two real alternatives? Integrating
+  q in the joint ratio before R gives
+  \[
+  f(U)=(B/D)^{d/2} E_{L,S,R}
+    \exp(-2aRLt_S/\sqrt B-2a^2L^2t_S^2/B).
+  \]
+  Here R again has its null χ_h law, by rescaling the integration
+  variable from the original radius to radius divided by √B. Thus
+  choose k and n−k at strengths a,a' satisfying
+  1/(a')²=1/a²+4(2k−n)>0. Then a/√B and D/B match because
+  D/B=1+4(a²/B)k(n−k)/n. The angular laws are reflections by taking
+  complements. Two rows make this pair indistinguishable and four
+  yield the exact sign test above for unequal counts. Equal strengths
+  generally fail this matching condition.
+- Settled. Four rows calibrate every bounded odd score g by
+  E_alt g(U)=−A E_σ[g(U)P₃]. For example
+  E_σ P₃²=6(n−2)/(n(n+1)(n+3)). To verify, let Y=LU under the null.
+  Diagonal variances are v=1−1/n and off-diagonal covariance c=−1/n.
+  Gaussian pairing gives E(∑Y_i³)²=15nv³+n(n−1)(9v²c+6c³).
+  Divide by E L⁶=(n−1)(n+1)(n+3). Hence for known unbalanced k the
+  mean signed skewness identifies a>0 since a/√D increases strictly.
+- Settled. For a fixed alternative and size strictly between 0 and 1,
+  observing R,L permits strictly more power than R alone. The best
+  R test takes R above a positive threshold. Conditional on r,S,
+  multiplying the null normal density by the joint tilt above gives
+  Z mean −2aR 1_S/D and covariance I−4a² 1_S 1_Sᵀ/D by completing
+  the square. After centring, one direction has variance v=B/D<1
+  and squared mean μ²=4a²R²k(1−k/n)/D². The remaining n−2 coordinates
+  are independent standard normals, also independent of that direction.
+  This norm law is common to all S. Equality with the null L² mean
+  would require μ²=1−v, making the exceptional square's variance
+  2v²+4vμ²=2−2(1−v)²<2. Thus at the R threshold the conditional L
+  density ratio takes values both above and below one. Continuity on
+  positive radii follows by integrating the smooth Gaussian density
+  over the compact sphere. Exchange equal small null masses just
+  below and above the threshold at high and low joint ratios respectively.
+  This strictly improves power using the same validation rows.
+- Open. This comparison uses L as well as R. An improvement due solely
+  to skewness at a prescribed size after conditioning on both, or an
+  end-to-end gain after charging for the holdout, needs a separate test.
+  Compare the exact k=1 mixture with its cubic approximation first.
+  Audit projected normal laws and invariant tests before any priority claim.
