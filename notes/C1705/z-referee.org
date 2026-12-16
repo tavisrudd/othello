@@ -1,0 +1,147 @@
+#+title: C1705 | Astra referee report on the rational z-line density argument
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d17b3f917afe
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+I read z-density.org, z-sign.org, z-linear.org, z-affine.org and
+central.org at eb6cd79f6. The proposed result gives order at least
+two at the centre and a nonzero rational finite Selmer class at 29
+for ≫ H² parameters of height at most H, conditional on the comparison
+inputs. It substitutes a pair of isogenous twists for a separately
+certified nonvanishing twist. The symmetric box makes the inability
+to identify the vanishing factor cost at most half the count.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d17aad8828fb
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+This is a substantial use of the arithmetic of the full modular
+curve. It combines a cofinite geometric statement with an analytic
+argument whose auxiliary data may vary without bound. It leaves
+the original u-line untouched since the box has negative δ.
+It gives neither exact analytic order nor rational Selmer rank two.
+I have assessed the internal argument and its use of the cited local
+manuscripts. I have not independently refereed the underlying
+automorphic comparison or conducted a priority search.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d179f92084e4
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+The sign computation survives separate tests at the two cusps.
+The square classes of −c₆ are 5 and 1, so only the numerator
+contributes the radical character. The other two bad divisors
+give valuation parity by the tame rules in sym5-fano-family,
+prop:root-number. The reciprocal exchanges the cusp variables,
+and the extra 27 in the common additive divisor disappears
+outside S. The five values at (27,1) have maximal 2-, 3- and
+11-adic valuations 1, 3 and 1. Thus the modulus stated in
+z-sign.org fixes the required odd parts modulo four and the
+cusp parts modulo five. The fixed good equation after extension
+and its descent identify the auxiliary Tate modules locally.
+This step avoids extrapolating a tame rule to 2 or 3.
+
+In z-linear.org the product AB squares to an upper unipotent
+with entry −4. The disjoint-fixed-sets bound therefore works
+even in the prime-to-ℓ subgroup case. Both genus bounds are
+strict at 29. For z-affine.org, the arithmetic division follows
+from transfer along the étale double cover and uniqueness upstairs
+by vanishing of residual invariants. The geometric reduction is
+nonzero by lem:content in sym5-fano-family. The two cusp inertia
+terms plus the scalar at 5 already suffice for the affine cover.
+The additional inertia at −27 supplies the missing estimate for
+the vector covers. At 29 one can also exclude torsion directly
+by z-linear.org. The rational cycle input and local finite condition
+match prop:zline-fricke and lem:local-seven in sym5-fano-family.
+
+The box has δ ≡ −27 ≡ 2 modulo 29, a nonsquare since 29 ≡ 5
+modulo 8. Both elliptic discriminants are units. The imaginary
+quadratic field is therefore always inert at 29. Assuming both
+central values nonzero gives precisely two seeds for thm:common-tail
+in odd-symmetric-nonvanishing. The same sufficiently late field
+of degree 29 serves both and splits the finite support prescribed
+before choosing it. Its compositum with the quadratic field has
+the required product character group. At omitted primes the local
+factors are units at the centre in the analytic sense, so it is
+enough to compare orders. Full image persists since the derived
+group survives abelian restriction and the field is unramified
+at 29. This also supplies the Frobenius classes excluding cyclic
+self-twists. The extra-unit correction to the splitting character
+is compatible on the intersection ±1, including for the Eisenstein
+field. The rational class survives restriction by corestriction.
+Crucially one takes a primitive lattice representative *after*
+restriction. Reduction of the original class need not be justified
+by corestriction through degree 29. The plus sign then suffices in
+the arbitrary-class test of sym5-fano-selmer, 06e-companions.tex.
+The local annihilation argument in 06c-coordinate.tex uses no
+curve-specific bad Euler factors.
+
+Finally the good local pair density is
+(1−1/p)²(1+2/p). The shared-prime tail also bounds the absolute
+error in the signed sum. Fixed-modulus cancellation before passing
+to the tail limit is legitimate. Swapping is free for X>1 since
+the pair is primitive. Removing both orientations of all exceptions
+costs O(1). This proves the claimed quarter lower bound within the
+restricted square and a positive lower density in parameter height.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d178f7b0194a
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+The separation of the geometric, local-sign and analytic steps is
+effective. The opening claim would be easier to audit if it named
+the precise conditional input, and the inertness observation would
+let the reader follow just one coefficient-place case.
+
+* Major comment
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d1774cd1be6e
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+The scope of the import matters. The statement of cor:companion-rank
+in sym5-fano-selmer concerns a fixed curve and three fixed characters.
+It does not by itself imply this result. The argument here reuses
+the proof in 06e-companions.tex, lines 43–177. State explicitly
+that the assumed comparison includes the definite period, graph
+and integral reciprocity steps for E_z over kM with the enlarged
+fixed support and losses depending on this fibre. Under that
+reading I found no further obstruction. A claim based solely on the
+printed corollary would require a separate generalization. No
+uniformity in z, k or M is required.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27cc6-2286-7584-9dfe-d17643150441
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+- Say that the distinct j-invariants are counted by the height
+  of a representing parameter. A bound H on j itself is different.
+- Write “order at least two” in the title to avoid suggesting
+  multiplicity exactly two.
+- Record inertness at 29 in the box paragraph. The full split case
+  of central.org can remain available for other applications.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27cc6-2285-7606-b622-211d5c0d177c
+:ADDED: [2026-12-15 Tue 19:54]
+:END:
+
+Minor revision for the explicitly conditional result. The pairing
+and sieve arguments are sound and the comparison adaptation is
+credible within the stated conditional scope. Clarifying the
+strength of the imported hypothesis would prevent the main
+possible misreading. This assessment does not certify an
+unconditional transfer of the comparison.
