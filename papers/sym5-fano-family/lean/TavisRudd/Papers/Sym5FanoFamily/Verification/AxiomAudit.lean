@@ -16,6 +16,13 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Translations.stable
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Translations.full_image
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_kernel_le
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Separation.joint_surjective
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Separation.diagonal_obstruction
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_fixed_line
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line
 
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing
 #check @TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel
@@ -26,3 +33,10 @@ with the records in the companion's verification directory.
 #check @TavisRudd.Papers.Sym5FanoFamily.Translations.stable
 #check @TavisRudd.Papers.Sym5FanoFamily.Translations.full_image
 #check @TavisRudd.Papers.Sym5FanoFamily.Translations.full_image_of_neg_one
+#check @TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_kernel_le
+#check @TavisRudd.Papers.Sym5FanoFamily.Separation.joint_surjective
+#check @TavisRudd.Papers.Sym5FanoFamily.Separation.diagonal_obstruction
+#check @TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_fixed_line
+#check @TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation
+#check @TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line
