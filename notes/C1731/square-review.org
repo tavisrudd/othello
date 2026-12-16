@@ -1,0 +1,110 @@
+#+title: C1731 | Astra cold referee report on the square moment
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d7d-7fa1-74a6-8a2c-bef8bfdafd93
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+I reviewed [[file:square.org][the private note]] at b418028de. A quadratic weight at
+one split pair above 349 gives a sufficient test for the residual
+Selmer bound. The proof assumes failure of the bound, uses a fresh
+transvection to kill the negative first derivative, then descends the
+positive square and applies reciprocity at 971.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d7d-7fa1-74a6-8a2c-bef739f14a34
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+This separates the conductor needed for the definite sum from the
+primes needed to prove the criterion. The reduction to one small
+conductor is useful even without knowing the value of the sum.
+I take the projected integral comparison, direct fresh edges, local
+conditions, Fano coordinates and affine prescription as inputs. This
+review certifies neither their realization on a row nor nonvanishing.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d7d-7fa0-754a-8abb-bb2b3f825695
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+I checked the six tangent steps by hand. For x,y in the successive
+input points, the residues of 3x²−2x−77 are 272, 253, 337, 103, 313,
+219, respectively. They equal twice y times the displayed slopes.
+The formulas x' = m²+1−2x and y' = m(x−x')−y give the stated points.
+The order divides 56 and divides neither 8 nor 28. The Hasse interval
+contains just one multiple of 56. At trace 14 the eigenvalues are
+distinct modulo 29 and the positive exponents to test are 1,3,5.
+The two order-five traces solve t²+t−1 = 0 modulo 29 as claimed.
+The twist is trivial locally and the duality argument applies.
+
+The Minkowski bound is 22.5/π². The quadratic subfield with
+discriminant 5 already excludes a degree-one prime above 2.
+Conjugate unit ratios are torsion by absolute value at every
+embedding. At the chosen split pair the residue ratio covers the
+multiplicative group, and restriction to the norm-one torus squares
+it, preserving its 29-quotient. Inversion fixes Frobenius at w, so
+the odd cyclic quotient splits there.
+
+The ordinary vanishing needed for NC follows for both signs by
+pinning and the direct criterion. Forgetting a determinant label
+retains the entire displaced level and its degrees. Thus the norm
+over j after adjoining i recovers the singly marked cycle of this
+same displaced source. The norm over i vanishes after projection for
+each retained label by mutual splitting and the fresh relation.
+The two differences of the double derivative therefore vanish.
+Conjugation acts on cohomology and reverses each first derivative.
+No equivariance of the chosen geometric origin under conjugation
+is needed. Restriction at a split i lets one read the fresh edge
+over the j-field, with the same unit for all retained labels.
+Acyclicity removes both j terms. The opposite signs of r and z
+permit simultaneous detection, contradicting reciprocity if z survives.
+
+Reindexing the inverse translates gives the square difference 2D+N.
+At the fixed branch the positive projection preserves the singular
+coordinate since the local sign is positive. Pairing with A kills it.
+The linear term uses the full descended DC, available because NC
+vanishes before taking signs. This also justifies the branch shift.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d7d-7fa0-754a-8abb-bb2a9bbc3647
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+The order of presentation makes the two different uses of descent
+easy to follow. The short final paragraph on polarization relies on
+the earlier conventions for permissible source levels and labels.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d7d-7fa0-754a-8abb-bb2929b2a851
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+None within the stated conditional scope.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d7d-7fa0-754a-8abb-bb2878239222
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+Make explicit that the ordinary vanishing supplies NC directly,
+so the old transvection Hecke hypothesis in direct.org is unnecessary
+at 349. In the extension to several logs, explicitly retain the
+determinant-label and comparison hypotheses on the common source.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d7d-7fa0-754a-8abb-bb27ea628c5e
+:ADDED: [2026-12-15 Tue 23:15]
+:END:
+
+Accept as a private conditional criterion. The two clarifications
+would help readers transfer it to other conductors. An arithmetic
+application still requires a qualifying row and a nonzero test.
