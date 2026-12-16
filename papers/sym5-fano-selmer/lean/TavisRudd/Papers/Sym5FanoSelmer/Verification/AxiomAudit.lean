@@ -139,6 +139,14 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_detectors
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_classes
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.kernel_of_coordinates
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.separate
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.loss
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.nilpotent_obstruction
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.quotient_baer
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend
 
 /-!
 # Elaborated types
@@ -272,3 +280,11 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound
 #check @TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_classes
 #check @TavisRudd.Papers.Sym5FanoSelmer.SelmerComparison.basis_of_ambient_detectors
+#check @TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.kernel_of_coordinates
+#check @TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.separate
+#check @TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.loss
+#check @TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.nilpotent_obstruction
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.quotient_baer
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe
+#check @TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator
+#check @TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend

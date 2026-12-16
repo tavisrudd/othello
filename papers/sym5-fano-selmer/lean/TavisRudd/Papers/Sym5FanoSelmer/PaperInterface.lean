@@ -16,3 +16,6 @@ import TavisRudd.Papers.Sym5FanoSelmer.Enumeration.SignedSearch
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingEstimate
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingSearch
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.TorsionQuotient
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrincipalExtension
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap

@@ -1,4 +1,6 @@
 # Fully qualified terminal: exact kernel-reported axiom list
+TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.candidates: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.extend: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.DescendingSearch.reached: propext, Classical.choice, Quot.sound
@@ -53,6 +55,8 @@ TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.error_le: propext, Classical.cho
 TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.index_bound: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.PackingEstimate.value: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.PackingSearch.reduced_bound: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.quotient_baer: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.boundary_example: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.endpoint_bounds: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.eq_of_gap: propext, Classical.choice, Quot.sound
@@ -108,6 +112,10 @@ TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.reflected_of_bounds: propext, Class
 TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.representative_mem: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.representatives: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.SignedSearch.spent_neg: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.kernel_of_coordinates: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.loss: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.nilpotent_obstruction: propext, Quot.sound
+TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.separate: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.directLogs: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.direct_det: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoSelmer.UnitIndex.finite_coprime: propext, Classical.choice, Quot.sound

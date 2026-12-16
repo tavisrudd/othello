@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 125 reviewer terminals, 7 are auxiliary results.
+and 2 are complete. Of 133 reviewer terminals, 15 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -75,3 +75,30 @@ arguments exposed and layout normalized. It compares each kernel
 axiom list separately. These reference types come from the reviewed
 solution. A comparison against an independently authored mathematical
 statement would require a separate target and adapter.
+
+## Coefficient map after descent
+
+The proof of `prop:integral-reciprocity` in `sections/06c-coordinate.tex`
+uses the following auxiliary results. Their types and hashes appear
+in `elaborated_types.json` and the machinery list of `claims.json`.
+
+* Lines 6–13 use `TorsionQuotient.kernel_of_coordinates` and
+  `separate`. Embed the additive lattice in scalar coordinates over a
+  common field with diagonal Z action. This comparison is an input.
+  The intersection vanishes on U/xU even if the quotient has torsion.
+  The square-zero example `nilpotent_obstruction` shows the risk of
+  dropping the kernel condition.
+* Lines 19–24 use `TorsionQuotient.loss`. Supply the fixed annihilator
+  and boundary estimate, taking a to mean the paper's a′. The input
+  `descend` of `CoefficientMap.extend` is the implication on the powers
+  of the local class furnished by the Hensel comparison at lines 15–18.
+* Lines 26–34 use `CoefficientMap.annihilator` to pass from powers to
+  the entire annihilator. `PrincipalExtension.quotient_baer` proves the
+  ideal criterion by lifting to the principal ideal domain, and
+  `prescribe` extends the map on the cyclic span. `CoefficientMap.extend`
+  gives a linear functional sending the descended class to π^h₀ P.
+
+Divisibility by π^a suffices to construct the functional. Nonvanishing
+also needs an exact valuation and m > a + h₀. Uniformity in the place
+and exponent, geometric realization, Galois equivariance and crystalline
+descent remain separate. The full proposition retains its absent status.

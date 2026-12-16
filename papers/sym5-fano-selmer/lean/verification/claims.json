@@ -19,7 +19,10 @@
     "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerBasis",
     "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingEstimate",
     "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PackingSearch",
-    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison"
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.SelmerComparison",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.TorsionQuotient",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrincipalExtension",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.CoefficientMap"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
@@ -761,7 +764,7 @@
       "objects": "Graph class in the finite even representation.",
       "hypotheses": "Nonzero central value over F and m greater than the period valuation plus the fixed loss.",
       "conclusion": "The graph class in H¹(F,Tₘ) has singular coordinate at w equal up to a unit to the period times the uniformizer to a fixed power h₀ independent of n and w. It is unramified outside w and a fixed finite set and satisfies the torsion crystalline condition in [−3,2] at 29.",
-      "cautions": "A nonzero coordinate alone would not suffice.",
+      "cautions": "A nonzero coordinate alone would not suffice. See lean/verification/README.md for the auxiliary coefficient map after descent. The geometric class, specialization and local conditions remain open.",
       "statement_digest": "52f19133759b1252a986902f5a57755cb9adc75d613490ad12737d4e3c27a603"
     },
     {
@@ -850,6 +853,46 @@
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.RationalSeparation.boundary_example",
       "reason": "This example tests strictness at the separation threshold.",
       "terminal_digest": "cd9b206f3a86b12f309e2cff2060a7ff63982c10829d5c20c0ddfa601b4a880d"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.kernel_of_coordinates",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 6–13. Injective scalar coordinates give the kernel condition. The rational decomposition is an input.",
+      "terminal_digest": "20bf4100ed955befaa581b1759c6ce585ff02503f28d9db1ed9b133236fbdf13"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.separate",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 6–13. Separation on U/xU assuming the operator identities upstairs.",
+      "terminal_digest": "3cecb8b90e8fa424b0f405ab480a52aaac6e4e4fec768a08227637d4852d7a81"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.loss",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 19–24. Convert death in the quotient to a loss estimate assuming the boundary test.",
+      "terminal_digest": "d8af8e6c270fbed52956da0c98178f76d0072c2c3a1ec00e61f92c01dc2bcfd2"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.TorsionQuotient.nilpotent_obstruction",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 6–13. Negative control for separation on a square-zero block.",
+      "terminal_digest": "7160699cb348d889f14ac8ea8253cbf434636c12aa12f65fc9449dbcfe3e3851"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.quotient_baer",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 29–34. Ideal extension for any nonzero modulus over a principal ideal domain.",
+      "terminal_digest": "ae6ff90359f5c2fda37bfd289bc0213ce4005eb465612f80e24f49be1cbc747f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrincipalExtension.prescribe",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 26–34. Annihilator containment and the ideal criterion suffice to prescribe a cyclic value.",
+      "terminal_digest": "4290c74560fb6f13c03341db37bb388c67dfd2ee9418588a35a5345578c8156c"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.annihilator",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 26–27. Pass from powers to the full annihilator in the truncated valuation ring.",
+      "terminal_digest": "12d27b1ba4bc61b7f1bbb8a9a3ac42622412c878fab551e8343a078d95d69bca"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.CoefficientMap.extend",
+      "reason": "Auxiliary to prop:integral-reciprocity, sections/06c-coordinate.tex lines 19–34. Prescribe the period multiple after descent, conditional on the kernel comparison, boundary test and period divisibility.",
+      "terminal_digest": "4dd1ef9653403d894b4c42934b3c7628e011ae5e0f3be61102564c513a54ce4f"
     }
   ]
 }
