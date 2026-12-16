@@ -53,3 +53,5 @@ Tavis explicitly includes [[file:../C1470/2026-12-12-preview.org][C1470 atlas co
 Tavis confirmed a separate portfolio guide alongside one-arithmetic-many-languages.
 Allowed paths C1760, papers/summary/guides/information-at-the-cut, portfolio
 README and GUIDES, and matching local mirror paths. See [[file:plan.org][scope and plate plan]].
+
+See [[file:checks.org][reader disposition, evidence and build checks]].

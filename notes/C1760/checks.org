@@ -1,0 +1,37 @@
+#+title: Portfolio guide review and replay
+#+date: 2026-12-16
+
+Tavis requested a separate visual guide with the direct result first and a
+strong cover. The cover lets a reader add three rows. The five routes link
+the papers directly. The atlas links were checked against the live PDF,
+pages 24, 26 and 33. The last two differ from the question numbers in C1470.
+
+The guide attributes the announcement to Papailiopoulos. See the pinned
+[[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/paper/paper.tex#L76-L89][capacity statements]] and [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md#L13-L83][projection test]]. No independent verification of
+the capacity claims is implied. The bridge uses the cut corollary and
+tie tests of channel-information-profiles. Zero is a sharp lower bound
+from closure. Attainment requires a separate check. The binary example
+shows the retraction explicitly. The Gaussian projection needs fresh
+data and fixed signs. The last statistics plate explains only the null.
+The AME rigidity implication is a dependency between published works.
+No general unpublished extensions are presumed or released.
+
+A fresh reader checked the hook and exposition. Clarified the diagram
+arrows and the two tie tests, and separated sign detection from the six
+reading calculation. Checked all pages in colour and grayscale. A4
+landscape, nine numbered plates, correct running links and metadata,
+no TeX warnings or missing characters. The label check found 18 panels.
+All GitHub links in the PDF returned 200. Keep the new guide URLs on
+Pages per Tavis. channel-information-profiles still needs Pages enabled.
+The portfolio guide needs the local summary commit deployed.
+
+Replay from papers/channel-information-profiles with
+=nix develop .#manuscript --command make -C ../../notes/C1760 check=.
+Use =update= in place of =check= for regeneration. The two builds matched
+byte for byte for the PDF and ten 180 dpi PNG files. From the root run
+=python3 papers/scripts/check_summary.py= and
+=uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py papers/summary/guides/information-at-the-cut/guide.pdf=.
+Both galleries use visual_accordion.accordion. Headless Firefox at
+1200 and 390 pixels checked nine thumbnail targets, ten linked full
+images, nine return anchors and image bounds in each. No incidental
+research lead arose from this editorial task.

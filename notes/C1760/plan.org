@@ -1,4 +1,4 @@
-#+title: What can we still decide?
+#+title: Infinitely many block lengths. Three sums.
 #+date: 2026-12-16
 
 Tavis requested a portfolio response in the style of one-arithmetic-many-languages.
@@ -17,7 +17,7 @@ paths q4, q6 and q7. Use the catalogue and public sources for the facts.
 :ADDED: [2026-12-16 Wed 11:47]
 :END:
 
-- Cover and 1. Separate quantifiers using two error intervals and the
+- Cover and 1. Let readers total three rows. Separate cuts from the
   growing table family. Pinned multi-user manuscript introduction.
 - 2. Separate a pair of time blocks. Subtract joint entropy and read
   the surviving information. Anadim up-set theorem, C1764 cor:cut.
@@ -30,10 +30,11 @@ paths q4, q6 and q7. Use the catalogue and public sources for the facts.
   cost of spanning a target. repair-prices and compositional-recovery,
   C1470 q7, public Ergodis context.
 - 6. Separate a Gaussian detection question from a null distribution.
-  Count the ten unordered splits giving skewness nodes. C1470 q4,
+  Use fresh rows for a fixed guess.
+- 7. Count the ten unordered splits giving skewness nodes. C1470 q4,
   skewness-distribution, skewness-k3. Keep C1746 private.
-- 7. Trace stabilizer rigidity to a conductor test for logical gates.
+- 8. Trace stabilizer rigidity to a conductor test for logical gates.
   C1470 q6, ame-lu and mds-css-transversal-groups. Distinguish from the
   conjectured reach of capacity algorithms.
-- 8. Return to exact privacy with adjustable noise. Compare witness
+- 9. Return to exact privacy with adjustable noise. Compare witness
   lengths and decision predicates. C1764 lem:layers and thm:deletion.

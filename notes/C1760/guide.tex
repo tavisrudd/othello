@@ -1,0 +1,415 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Infinitely many block lengths. Three sums.},pdfauthor={Tavis Rudd},pdflang={en},
+ pdfsubject={Finite information tests in response to the multi-user channel capacity announcement}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/math-papers-summary}{\mono{github.com/tavisrudd/math-papers-summary}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/9}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+
+\newcommand{\pip}[3]{\fill[#3] (#1,#2) circle (3pt);}
+\newcommand{\ring}[3]{\draw[#3,fill=white,line width=1.2pt] (#1,#2) circle (3pt);}
+\newcommand{\boxat}[4]{\node[draw=#3,fill=#3!6,line width=1pt,minimum width=1.65cm,minimum height=.83cm] at (#1,#2) {#4};}
+\newcommand{\seg}[5]{\draw[#5,line width=1.25pt] (#1,#2)--(#3,#4);}
+\newcommand{\tri}{\fill[blue!7] (3,.4)--(3,4.9)--(7.5,4.9)--cycle;
+\draw[axis] (3,.4)--(8.3,.4) node[right] {$x_A$};
+\draw[axis] (3,.4)--(3,5.2) node[left] {$x_B$};
+\draw[solidline] (3,.4)--(3,4.9)--(7.5,4.9);
+\draw[highlight] (3,.4)--(7.5,4.9);
+\node[left] at (3,.4){$0$};\node[below] at (7.5,.4){$1$};\node[left] at (3,4.9){$1$};}
+\newcommand{\squarebits}{\draw[secondary] (1,1) rectangle (5,5);
+\draw[solidline] (1,1)--(5,5);\draw[red,dashed,line width=1.4pt] (1,5)--(5,1);
+\foreach \x/\y/\s in {1/1/00,5/5/11}{\node[circle,draw=blue,fill=white,line width=1.35pt,inner sep=4pt] at (\x,\y) {$\s$};}
+\foreach \x/\y/\s in {1/5/01,5/1/10}{\node[draw=red,fill=white,line width=1.35pt,inner sep=4pt] at (\x,\y) {$\s$};}}
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\paperlink}[2]{\href{https://github.com/tavisrudd/#1}{\textcolor{blue}{#2}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\anadim}[2]{\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/#1}{\textcolor{blue}{#2}}}
+\newcommand{\channels}[1]{\paperlink{channel-information-profiles}{#1}}
+\newcommand{\mapref}[2]{\href{https://tavisrudd.github.io/math-papers-summary/atlas/atlas.pdf\#page=#1}{\textcolor{blue}{#2}}}
+\mono{VISUAL GUIDE / INFORMATION THEORY}\par
+\vspace{11pt}{\sizeat{16}{19}\color{blue}A response to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s announcement on multi-user capacity}\par}
+\vspace{12pt}\hr\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Infinitely many\\block lengths.\\Three sums.\par}
+\vspace{17pt}
+{\sizeat{15}{19}If some channel capacities are uncomputable, what can we still decide?\par}
+\vspace{20pt}
+{\sizeat{13}{16}A visual guide from the \paperlink{channel-information-profiles}{information profiles} of noisy receivers to shared messages, repair, statistics and quantum codes.\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\sub{Can cutting a block ever lower its score?}{exact example}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\v/\w in {2.3/{\rm input}/{+1},5.1/B/{+1},7.9/A/{-2}}{
+\node at (\x,6.65){$\v$};\node[blue] at (\x,5.95){\large$\w$};}
+\draw[secondary] (1.1,5.4)--(11.65,5.4);
+\foreach \y/\n/\v in {4.6/0/1,3.2/1/2,1.8/2/0}{
+\foreach \i in {0,1,2}{\pgfmathsetmacro{\x}{2.3+2.8*\i}
+\ifnum\i>\n\ring{\x}{\y}{secondary}\else\pip{\x}{\y}{blue}\fi}
+\draw[blue,line width=1pt] (1.43,\y-.44) rectangle ({3.17+2.8*\n},\y+.44);
+\node at (10.65,\y){\Large$=\v$};}
+\node[red] at (6.2,.68){The smallest sum is zero.};
+\end{tikzpicture}
+\end{center}
+\captionline{Add the weights over the filled dots. For two strictly ordered noisy observations $A<B$ between constant and identity, these are all the sums to check. Plates 1--3 explain the score and why this settles every length.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in nine plates}
+
+\plate{1}{I. CHANNELS / THE ANNOUNCEMENT}{One algorithm for every table}
+{Capacity asks how many bits per use can be sent reliably as the allowed block length grows. The word ``every'' matters twice.}
+\begin{panel}
+\sub{A guarantee over growing alphabets}{from the paper}
+\anadim{multi-user-channels/paper/paper.tex}{The public anadim project} reports that no single algorithm can estimate certain capacities on every finite rational table, even for a fixed positive additive tolerance.
+\begin{fig}
+\foreach \d/\n in {0/2,3/3,7/5}{
+\begin{scope}[shift={(\d+.36,1.15)},scale=.77]
+\foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{
+\ifnum\i=\j\fill[blue!22] (\i-1,\j-1) rectangle ++(1,1);\fi
+\draw[blue] (\i-1,\j-1) rectangle ++(1,1);}}
+\node[below] at (.5*\n,-.2){$\n\times\n$};
+\end{scope}}
+\end{fig}
+\captionline{\argumentlabel{illustration} Finite tables can grow without a common bound. The grids stand for sizes only. They are not instances of the reduction.}
+\vspace{7pt}
+Reported examples include the private-message sum capacity of the two-receiver broadcast channel and the single-message relay capacity. A restricted family may still admit a reliable algorithm.
+\nextpanel
+\sub{A guarantee over all word lengths}{local argument}
+Now fix the channels. Give each output entropy a weight. Our question is whether making two parts of an input word independent can ever lower this score.
+\begin{fig}
+\foreach \i in {0,...,7}{
+\pgfmathsetmacro{\x}{1.1+1.4*\i}
+\ifnum\i<3\def\col{blue}\else\def\col{gold}\fi
+\node[draw=\col,fill=\col!8,minimum size=.95cm] at (\x,3.65){$X_{\the\numexpr\i+1\relax}$};}
+\draw[red,dashed,thick] (4.6,2.15)--(4.6,4.85);
+\draw[solidline] (.62,2.7)--(4.38,2.7) node[midway,below]{$Y$};
+\draw[other] (4.82,2.7)--(11.38,2.7) node[midway,below]{$Z$};
+\node at (6,.98){$P(Y,Z)\quad\longrightarrow\quad P(Y)\,P(Z)$};
+\end{fig}
+\captionline{Split here, or anywhere. The distribution within either block is unchanged. The dependence between blocks is removed.}
+\vspace{7pt}
+The same project gives a \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{finite test for coordinate projections}. We ask what happens if receivers see noisy readings instead. This is a different optimization problem from capacity.
+\end{panel}
+\takeaway{The reported obstruction ranges over channel tables. Our positive test ranges over all cuts of a word.}
+
+\plate{2}{I. CHANNELS / THE DIRECT CONNECTION}{What does the cut remove?}
+{Write $J=I(Y;Z)>0$ for the shared information. An observation $A$ applied independently at every position keeps a fraction $x_A$.}
+\begin{panel}
+\sub{Subtract the two entropy bills}{visual proof}
+For one receiver, abbreviate the two observed blocks by $U=A(Y)$ and $V=A(Z)$. Their separate entropies stay fixed.
+\begin{fig}
+\foreach \y/\a in {4.12/before,2.4/after}{\node[left] at (2,\y){\a};}
+\fill[blue!12] (2.15,3.58) rectangle (8.15,4.66);
+\draw[solidline] (2.15,3.58) rectangle (8.15,4.66);
+\node at (5.15,4.12){$H(U,V)$};
+\draw[solidline] (2.15,1.86) rectangle (6,2.94);
+\draw[solidline] (6,1.86) rectangle (10.45,2.94);
+\node at (4.07,2.4){$H(U)$};\node at (7.14,2.4){$H(V)$};
+\draw[red,dashed] (8.15,3.46)--(8.15,1.14) (10.45,2.94)--(10.45,1.14);
+\draw[highlight,<->] (8.15,1.14)--(10.45,1.14) node[midway,below]{$I(U;V)$};
+\end{fig}
+\captionline{\argumentlabel{illustration} Bar lengths illustrate the entropy identity. After the cut the joint entropy is the sum because the two outputs are independent.}
+\vspace{7pt}
+The gain is $H(U)+H(V)-H(U,V)=Jx_A$. Multiply by each receiver's weight and add. Per-letter rewards cancel because every individual input law stays fixed.
+\nextpanel
+\sub{The original projection test}{from the paper}
+For a full product of coordinate alphabets, reading more coordinates cannot decrease the shared information. A threshold therefore selects an upward closed set.
+\begin{fig}
+\foreach \x/\y in {3/1.25,9/1.25}{\draw[solidline,->] (\x,\y+.53)--(6+.29*\x-1.74,3.84);}
+\boxat{6}{4.32}{blue}{$1,2$}
+\boxat{3}{1.25}{blue}{$1$}\boxat{9}{1.25}{secondary}{$2$}
+\pip{4.75}{4.32}{red}\pip{1.75}{1.25}{red}
+\node[right] at (7.13,4.32){both coordinates};
+\node[left] at (3.85,2.85){also selected};
+\end{fig}
+\captionline{The dots pick one upper set. Selecting coordinate 1 forces the pair. Selecting the pair alone is also allowed.}
+\vspace{7pt}
+The \anadim{multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{up-set cut theorem} tests these sums in polynomial time for rational weights. With at least two symbols in each coordinate, sharing one secret realizes every required yes-or-no pattern.
+\end{panel}
+\takeaway{A negative upper-set sum gives a counterexample. If every sum passes, independent repetition is optimal.}
+
+\plate{3}{I. CHANNELS / OUR EXTENSION}{Replace inclusion by the less noisy order}
+{Write $A\le B$ if $B$ gives at least as much information about every hidden variable encoded in a letter. Then $x_A\le x_B$.}
+\begin{panel}
+\sub{The three sums on the cover}{local argument}
+Give the input entropy weight $1$, the $B$ entropy weight $1$ and the $A$ entropy weight $-2$. Read the gain per bit at each corner.
+\begin{fig}
+\tri
+\foreach \x/\y/\v in {3/.4/1,3/4.9/2,7.5/4.9/0}{\pip{\x}{\y}{blue}}
+\node[left] at (2.62,1){$1$};
+\node[above right] at (3.15,4.93){$1+1=2$};
+\node[right] at (7.68,4.9){$1+1-2=0$};
+\node[right] at (6.1,2.12){$1+x_B-2x_A$};
+\draw[secondary,->] (2.44,.92)--(2.92,.5);
+\end{fig}
+\captionline{In order of scores $1,2,0$, every point is a mixture of the three vertices with weights $1-x_B$, $x_B-x_A$, $x_A$. So its score is at least zero.}
+\vspace{7pt}
+\channels{Which Information Profiles Can Finite Channels Realize?} proves that for a strict pair between constant and identity the entire triangle is approachable. For any finite list the analogous order inequalities give the closure.
+\nextpanel
+\sub{Can we land on the sloping edge?}{from the paper}
+The same triangle can describe very different exact answers. A tie at just one interior value forces every interior tie. But the whole open edge can be missing.
+\begin{fig}
+\foreach \d/\lab in {0/{a shared visible bit},5.9/{strict binary pair}}{
+\begin{scope}[shift={(\d,0)}]
+\fill[blue!6] (.85,.95)--(.85,4.86)--(4.76,4.86)--cycle;
+\draw[solidline] (.85,.95)--(.85,4.86)--(4.76,4.86);
+
+\node at (2.85,.38){\lab};
+\end{scope}}
+\draw[highlight,line width=2pt] (.85,.95)--(4.76,4.86);
+\draw[red,densely dashed,thick] (6.75,.95)--(10.66,4.86);
+\foreach \i in {1,2,3}{\pip{.85+.9775*\i}{.95+.9775*\i}{red}\ring{6.75+.9775*\i}{.95+.9775*\i}{red}}
+\end{fig}
+\captionline{Left, combine a bit both can read with one both lose. Right, two inequivalent ordered channels on two input letters with $A$ nonconstant can never tie. Compare only the open diagonal.}
+\vspace{7pt}
+Try pairs of input laws for which a single relabelling with randomness turns $A$ into $B$ under both laws. Does $A$ distinguish some such pair? For some such pair, does $B$ lose information about the selecting bit relative to the input? Two yeses give the open edge. See the \href{https://tavisrudd.github.io/channel-information-profiles/visual_proof/guide.pdf}{\textcolor{blue}{seven-plate guide}}.
+\end{panel}
+\takeaway{Three sums settle the inequality for every block length. Exact equality asks a further question.}
+
+\plate{4}{II. INDEX CODING / SIDE INFORMATION}{One broadcast repairs three different omissions}
+{Three receivers each know two of the independent bits $a,b,c$ and want the third. Everyone hears the same transmission.}
+\begin{panel}
+\sub{Subtract two repairs}{exact example}
+Over the two-element field take independent vectors $u,v$. We can make $u$ from the first column alone or by adding the other two.
+\begin{fig}
+\draw[solidline,->] (1.5,.85)--(5.1,.85) node[right]{$u$};
+\draw[solidline,->] (1.5,.85)--(1.5,4.45) node[above]{$v$};
+\draw[other] (1.5,4.45)--(5.1,4.45)--(5.1,.85);
+\draw[highlight,->] (1.5,.85)--(5.1,4.45) node[right]{$u+v$};
+\foreach \y/\v in {4.18/{(1,0,0)},3.04/{(0,1,1)},1.58/{(1,1,1)}}{\node at (9.4,\y){$\v$};}
+\draw[secondary] (7.85,2.36)--(10.95,2.36);
+\node at (7.52,3.04){$-$};
+\end{fig}
+\captionline{The three nonzero vectors of a binary plane. The two coefficient rows give the same target. Their difference gives a dependency.}
+\vspace{6pt}
+\paperlink{repair-prices}{Repair Prices and Subspace Containment in Linear Codes} recovers all dependencies on the visible columns from such differences. Pair the displayed row with the three message bits.
+\nextpanel
+\sub{Take one known bit away}{exact example}
+Broadcast $p=a\oplus b\oplus c$. Each receiver cancels two known bits. Now the receiver wanting $a$ forgets $c$. Fix $b=0$ and compare all four possibilities.
+\begin{fig}
+\foreach \x/\y/\u/\v in {3/1/0/0,8.7/1/1/0,3/4.45/0/1,8.7/4.45/1/1}{
+\foreach \xx/\yy in {3/1,8.7/1,3/4.45,8.7/4.45}{
+\ifdim\x pt<\xx pt \draw[solidline] (\x,\y)--(\xx,\yy);\fi}}
+\draw[red,dashed,line width=1.25pt] (3,1)--(3,4.45) (8.7,1)--(8.7,4.45);
+\foreach \x/\y/\u/\v in {3/1/0/0,8.7/1/1/0,3/4.45/0/1,8.7/4.45/1/1}{
+\node[fill=white,draw=blue,minimum width=1.2cm] at (\x,\y){$\u\,0\,\v$};}
+\node[left] at (2.92,2.7){$c$ differs};
+\node[right] at (8.78,2.7){$c$ differs};
+\end{fig}
+\captionline{Every pair must get different broadcasts. Across columns $a$ differs at fixed $b$. Within a column $c$ differs at fixed $a,b$.}
+\vspace{6pt}
+Thus two bits are necessary even after redesign. Send $(a,b\oplus c)$. The map $(a,b,c)\mapsto(a,0,b\oplus c)$ fixes the four words and separates every confusable pair. The original broadcast uses the \anadim{multi-user-channels/index-coding/manuscript/paper.tex}{project's circuit construction}.
+\end{panel}
+\takeaway{One XOR serves all three receivers. Remove one piece of side information and the best broadcast doubles.}
+
+\plate{5}{II. LINEAR RECOVERY / WHAT A HELPER KNOWS}{Which repairs actually need outside help?}
+{Keep the target $u$ from the previous plate. A helper supplies a column. A set of helpers succeeds if their columns span $u$.}
+\begin{panel}
+\sub{An outside coefficient can be optional}{exact example}
+Let the local columns be $v,w=u+v$ and give an outside helper column $u$. The same broadcast relation now compares two repair routes.
+\begin{fig}
+\foreach \x/\n in {2/v,5/w,9.5/u}{\node at (\x,4.88){$\n$};}
+\draw[secondary,dashed] (7.25,.73)--(7.25,5.25);
+\foreach \y/\a/\b in {3.7/1/0,2.34/0/1}{
+\boxat{2}{\y}{blue}{$\a$}\boxat{5}{\y}{blue}{$\a$}
+\boxat{9.5}{\y}{red}{$\b$}}
+\node at (3.5,1.14){local coefficients};\node at (9.5,1.14){outside};
+\end{fig}
+\captionline{Both rows produce $u$. With these helpers available we can use the outside column, but the top row works without it.}
+\vspace{7pt}
+Now remove $w$. The functional $\ell(v)=0$, $\ell(u)=1$ vanishes on every remaining local combination. It certifies that an outside helper is necessary.
+\nextpanel
+\sub{Keep the direction when comparing prices}{exact example}
+Suppose $v,w,u$ cost two, three and six units. A block offering $v$ and a block offering $u$ both supply one dimension. Only one meets the target on its own.
+\begin{fig}
+\foreach \x in {0,...,6}{\draw[secondary] (2.6+1.25*\x,1.05)--++(0,-.15) node[below]{$\x$};}
+\draw[axis] (2.6,1.05)--(10.8,1.05);
+\node[left] at (2.37,3.95){$v+w$};\node[left] at (2.37,2.36){$u$};
+\fill[blue!16] (2.6,3.5) rectangle (5.1,4.4);
+\draw[solidline] (2.6,3.5) rectangle (8.85,4.4) (5.1,3.5)--(5.1,4.4);
+\node at (3.85,3.95){$2$};\node at (6.975,3.95){$3$};
+\draw[highlight] (2.6,1.91) rectangle (10.1,2.81);
+\node at (6.35,2.36){$6$};
+\end{fig}
+\captionline{The cheaper choice uses two helpers. Delete either local column and the minimum cost rises from five to six.}
+\vspace{7pt}
+\paperlink{compositional-recovery}{Exact Compositional Transfer of Bounded Linear Recovery} keeps labelled costs and witnesses when blocks are combined. \paperlink{ergodis}{Ergodis} uses these rules to recover a cheapest repair. Follow the \mapref{26}{atlas route on repair}.
+\end{panel}
+\takeaway{A dependency builds a broadcast. A functional that kills the local columns proves why a repair must go outside.}
+
+\plate{6}{III. STATISTICS / A DIFFERENT QUESTION}{How can we check a proposed sign vector?}
+{The public anadim project also studies deciding a vector of signs from noisy data. Our sampling papers ask how often a statistic is nearly zero.}
+\begin{panel}
+\sub{Which answer counts as correct?}{exact example}
+In a \anadim{mimo-ml-detection/paper/paper.tex}{Gaussian sign experiment}, one can count wrong signs or count a single failure for the whole vector. Try this illustrative posterior on two signs.
+\begin{fig}
+\foreach \x/\s in {3.9/-,7.45/+}{\node at (\x,4.97){$\s$};}
+\foreach \y/\s in {3.66/-,1.8/+}{\node at (1.52,\y){$\s$};}
+\foreach \x/\y/\w in {3.9/3.66/35,7.45/3.66/25,3.9/1.8/5,7.45/1.8/35}{
+\node[draw=blue,minimum width=3.55cm,minimum height=1.86cm] at (\x,\y){$\w\%$};}
+\draw[highlight] (2.29,2.91) rectangle (5.52,4.42);
+\draw[highlight] (5.84,1.04) rectangle (9.07,2.56);
+\draw[gold,thick,dashed] (5.84,2.91) rectangle (9.07,4.42);
+\node[right] at (9.43,3.66){$60\%$};\node at (7.45,.42){$60\%$};
+\end{fig}
+\captionline{Row and column majorities choose the dashed cell. The two solid outlines mark the most likely whole vectors. The table illustrates losses only.}
+\vspace{6pt}
+The project's two benchmarks can therefore ask for different answers. Neither error criterion tells us the density of a continuous sample statistic.
+\nextpanel
+\sub{Use rows the guess has never seen}{local argument}
+Let $y=aHx+w$ with independent standard normal entries in the fresh matrix $H$ and noise $w$. Fix a sign guess $s$ independently of those rows. Subtract its prediction, $r=y-aHs$.
+\begin{fig}
+\draw[solidline,->] (1,1.15)--(10.86,1.15) node[right]{$r$};
+\foreach \x/\y/\v in {2.5/3.52/1,5.61/4.5/2,9.34/3.53/3}{
+\draw[secondary,->] (1,1.15)--(\x,\y) node[above]{$s_{\v}H_{\v}$};
+\draw[other] (\x,\y)--(\x,1.15);
+\pip{\x}{1.15}{red}\node[below] at (\x,1.08){$Z_{\v}$};}
+\end{fig}
+\captionline{\argumentlabel{illustration} Project the signed columns onto the direction of $r$. Three projections are shown schematically. Their signs and magnitudes vary.}
+\vspace{6pt}
+If $s=x$, then $r=w$. Given this nonzero residual, the numbers $Z_i=s_iH_i^{\mathsf T}r/\|r\|$ are independent standard normals. Each is a unit projection of a fresh Gaussian column. This gives an exact null distribution for their sample skewness.
+\end{panel}
+\takeaway{The normal law uses fresh random columns. Reusing the rows that selected the guess can invalidate it.}
+
+\plate{7}{III. STATISTICS / THE SKEWNESS PAPERS}{Twenty directions explain a corner. What sets its height?}
+{For the projected readings write $m_j=n^{-1}\sum_i(Z_i-\bar Z)^j$ and $G=m_3/m_2^{3/2}$. Under the null this is ordinary sample skewness.}
+\begin{panel}
+\sub{Why six readings give a corner}{from the paper}
+Center six independent standard normals and divide by their length. Three equal positive entries and their three negatives make the sum of cubes stationary.
+\begin{fig}
+\foreach \j/\i/\k in {0/2/3,1/2/4,2/2/5,3/2/6,4/3/4,5/3/5,6/3/6,7/4/5,8/4/6,9/5/6}{
+\begin{scope}[shift={({1.45+2.26*mod(\j,5)},{3.91-2.42*floor(\j/5)})}]
+\foreach \z in {1,...,6}{
+\pgfmathsetmacro{\x}{.78*cos(150-60*\z)}
+\pgfmathsetmacro{\y}{.78*sin(150-60*\z)}
+\ifnum\z=1\pip{\x}{\y}{blue}\else\ifnum\z=\i\pip{\x}{\y}{blue}\else\ifnum\z=\k\pip{\x}{\y}{blue}\else\ring{\x}{\y}{secondary}\fi\fi\fi}
+\end{scope}}
+\end{fig}
+\captionline{Filled dots are positive, open dots negative. Fix the top sign positive and choose two more from five. Each split gives two opposite directions.}
+\vspace{6pt}
+All squared entries are equal. Thus the derivative $3\sum_i u_i^2\,du_i$ vanishes for centered changes. These ten pairs give the ten nodes of the Segre cubic. See the \mapref{24}{atlas on six points}.
+\nextpanel
+\sub{A period fixes the absolute scale}{from the paper}
+The \paperlink{skewness-distribution}{density of signed skewness} for six normal readings has a corner at zero. The whole zero level contributes to the height, including its smooth part.
+\begin{fig}
+\fill[blue!10] (4.6,1)--(4.6,3.96)--(6,4.6)--(7.4,3.96)--(7.4,1)--cycle;
+\draw[axis] (1,1)--(11,1) node[right]{$G$};
+\draw[solidline] (1.1,2.36)--(6,4.6)--(10.9,2.36);
+\draw[red,thick] (6,1)--(6,4.6);
+\pip{6}{4.6}{red}\node[above] at (6,4.69){$d_6=0.68910\ldots$};
+\foreach \x/\v in {4.6/{-h},7.4/h}{\draw[other] (\x,1)--(\x,3.96);\node[below] at (\x,1){$\v$};}
+\node[fill=white] at (6,2.37){$2h d_6+o(h)$};
+\end{fig}
+\captionline{\argumentlabel{illustration} The shaded probability as $h$ tends to zero. Straight flanks show the local shape, not the full density.}
+\vspace{6pt}
+Our \paperlink{skewness-k3}{six-reading paper} evaluates $d_6$ as a K3 period. \paperlink{skewness-k3-five}{Five readings} give a different period. For unequal known relative precisions, \paperlink{weighted-sphere-moments}{weighted skewness} has its own singularities.
+\end{panel}
+\takeaway{This predicts how often a correct guess gives nearly zero skewness. It gives no error rate for wrong guesses.}
+
+\plate{8}{IV. QUANTUM CODES / A FINITE SYMMETRY TEST}{Which logical gates can turn one axis into another?}
+{There is another way an infinite search can become finite. Rigidity forces exact local conversions to respect a discrete set of axes.}
+\begin{panel}
+\sub{Recover the axes from a marginal}{from the paper}
+For additive stabilizer states maximally entangled across every balanced cut of $2m$ parties, $m\ge2$, local unitary equivalences must act by Clifford gates on the individual sites.
+\begin{fig}
+\foreach \x/\i in {1/1,4.3/2,7.6/3,10.9/4}{\node[circle,draw=blue,minimum size=8mm] at (\x,2.75){$\i$};}
+\draw[solidline] (1,3.31)--(1,4.19)--(7.6,4.19)--(7.6,3.31) (4.3,4.19)--(4.3,3.31);
+\draw[highlight] (1,2.2)--(1,1.32)--(1.35,1.32) (1.35,1.32)--(10.9,1.32)--(10.9,2.2) (7.6,1.32)--(7.6,2.2);
+\node at (4.3,4.81){keep sites 1, 2, 3};
+\node at (6,.7){keep sites 1, 3, 4};
+\end{fig}
+\captionline{\argumentlabel{illustration} Two choices of three-site reductions for four parties. Lines indicate which sites are kept. Recovering the axes requires the marginal operators.}
+\vspace{7pt}
+\paperlink{ame-lu}{Robust Local-Unitary Rigidity of Stabilizer AME States} supplies this restriction in prime-power dimension. See the \mapref{33}{atlas on rigidity}. \paperlink{css-local-equivalence}{The CSS classification} gives a related replacement theorem on labelled prime-dimensional sites.
+\nextpanel
+\sub{One nullity chooses the group}{from the paper}
+Take an odd-prime linear $[2m,m,m+1]_q$ MDS code $C$. Look for a vector $s$ with $s\star C\subseteq C^\perp$, where $\star$ means entrywise product.
+\begin{fig}
+\node at (6,4.95){$\displaystyle\sum_i s_i c_i d_i=0\qquad(c,d\in C)$};
+\foreach \x/\k/\g in {3/0/T,9/1/{\mathrm{SL}_2(q)}}{
+\node at (\x,3.98){nullity $\k$};
+\draw[solidline,->] (\x-1,1.56)--(\x-1,3.3) node[left]{$Z$};
+\draw[solidline,->] (\x-1,1.56)--(\x+.82,1.56) node[below]{$X$};
+\node at (\x,.63){$\g$};}
+\draw[gold,->,thick] (2.17,1.81)--(2.17,2.95);\draw[gold,->,thick] (2.25,1.73)--(3.61,1.73);
+\draw[highlight,->] (9.56,1.86) to[bend right=32] (8.29,3.06);
+\end{fig}
+\captionline{The diagonal subgroup $T$ preserves each axis. The full group can exchange them. Arrows record allowed actions, not a plot over the finite field.}
+\vspace{7pt}
+\paperlink{mds-css-transversal-groups}{Exact Transversal Logical Groups of Quantum MDS--CSS Codes} imports the rigidity theorem to prove that these are all fixed-site symplectic possibilities. Both branches also allow Pauli translations.
+\end{panel}
+\takeaway{Here the reduction comes from a symmetry theorem. A single linear system tells us whether the axes can be exchanged.}
+
+\plate{9}{V. EXACT PRIVACY / THE LENGTH OF A WITNESS}{A finite answer can take exponentially many letters}
+{Return to two observers. Can one read a bit perfectly while the other sees exactly the same output law for either message?}
+\begin{panel}
+\sub{Two disjoint sets must fit}{local argument}
+Send $(x,t)$ with two binary entries. The first receiver reads $x$. The second flips $x$ with probability $t\delta$, where $0<\delta<1/2$.
+\begin{fig}
+\foreach \y/\n/\v in {4.18/1/7.5,2.77/2/5.625,1.36/3/4.21875}{
+\node[left] at (1.29,\y){$n=\n$};
+\draw[secondary] (1.5,\y-.4) rectangle (11.5,\y+.4);
+\draw[blue,line width=3pt] (1.5,\y+.21)--++(\v,0);
+\draw[gold,line width=3pt] (11.5,\y-.21)--++(-\v,0);}
+\draw[red,dashed] (6.5,.7)--(6.5,4.93);
+\node at (6.5,.38){$1/2$};
+\end{fig}
+\captionline{At $\delta=1/4$, each bar has length $(3/4)^n$ on a unit scale. Only the last row passes the test. Passing it need not suffice.}
+\vspace{7pt}
+With no flips the second output lies in the first receiver's decoding set. The two disjoint sets must each get mass at least $(1-\delta)^n$ under one common law. Thus $2(1-\delta)^n\le1$.
+\nextpanel
+\sub{Three computational questions}{from the paper}
+\channels{The two-middle-layer construction} gives a matching order of growth. Put $\delta=2^{-k}$ for $k\ge2$. The shortest witness needs order $2^k$ letters in the worst case for this family of $O(k)$-bit tables.
+\begin{fig}
+\foreach \y/\q/\a in {4.55/{Can a split hurt?}/{upper-set sums},2.83/{Can they tie?}/{two tests},1.11/{Can one hide a bit?}/{length matters}}{
+\node[anchor=west] at (.25,\y){\q};
+\draw[solidline,->] (5.18,\y)--(6.53,\y);
+\node[anchor=west,blue] at (6.8,\y){\a};}
+\end{fig}
+\captionline{First fix a weighted entropy score. Then ask for an interior tie of two ordered channels. Finally ask for opposite endpoints. Each change of question changes the test.}
+\vspace{7pt}
+For a deterministic first receiver and rational tables the paper gives a finite deletion test for perfect privacy. Arbitrary noisy receivers still leave a length question in the characterization.
+\end{panel}
+\takeaway{Three sums can settle all lengths for the score on the cover. A single exact code may still have to be enormous.}
+\end{document}
