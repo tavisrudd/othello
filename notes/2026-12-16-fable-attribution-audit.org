@@ -1,0 +1,259 @@
+#+title: Correction of Fable review credits in Othello
+#+date: 2026-12-16
+
+* Finding
+
+I credited reviews to Claude Fable based on Codex task names. I withdraw
+those credits, including the corresponding claims in chat. The launch
+records show no Claude Fable execution for any of the 53 threads below.
+
+- 52 December threads ran OpenAI =gpt-6.3-astra= in fresh contexts.
+  45 have corrected written credits. Seven had neutral or already
+  accurate records. Those seven appear for completeness.
+- One July thread ran OpenAI =gpt-5.6-sol= with inherited context.
+  It produced the C447 review, re-review and addendum. The archived
+  Fable signoff is withdrawn. A Fable-specific requirement remains
+  unmet. I left the frozen archive unchanged and placed the correction
+  in both the main report and the review.
+- 46 threads required corrections across 86 files. A thread may
+  cover multiple reports or multiple rounds. A second response in
+  one thread cannot count as another fresh read.
+- Different instructions to two Astra readers can provide different
+  perspectives. They give no evidence of agreement between two models.
+  The December runs establish Astra identity and fresh initial context.
+  Neither fact alone certifies compliance with a particular referee brief.
+- This was a provenance audit. The proof results, test results and
+  editorial decisions are preserved as historical results. No replacement
+  Claude review was run. No manuscript, public mirror or card state changed.
+
+* This conversation
+
+The seven Fable labels here were rows 46 and 48–53. I also checked
+the seven explicitly Astra-labelled cold threads in this conversation.
+All fourteen ran =gpt-6.3-astra=. My earlier assertion that the Astra
+identities were unsupported is superseded by the child run records.
+The seven Fable labels in my messages and the associated reports all
+refer to Astra. The first review was cited by three cards.
+
+| Review | Frozen revision | Affected records | Row |
+|--------+-----------------+------------------+-----|
+| sym5-fano-selmer correspondence | 204b7aee0 | C1687, C1694, C1695 | 46 |
+| sym5-fano-family joint image | a7292e388 | C1701 | 48 |
+| sym5-fano-family divisibility | e9ed6d7d2 | C1709 | 49 |
+| sym5-fano-family exact lattice | cd00bc8a0 | C1714 | 50 |
+| sym5-fano-family transport | 31a143d47 | C1718 | 51 |
+| sym5-fano-family over-lattices | a5c330352 | C1723 | 52 |
+| sym5-fano-family quintic chain | ddc43d401 | C1730 | 53 |
+
+* Check the evidence
+
+[[file:2026-12-16-fable-attribution-audit.tsv][The TSV]] gives the full parent and child IDs, launch and receipt
+lines, context mode, child path relative to =~/.codex/sessions=,
+model evidence lines and final-answer lines. Line numbers start at 1.
+Each row links one successful spawn to one child session. The short
+prefixes below are for lookup only. Task labels repeat across parents.
+The model comes from the child turn contexts and, for December,
+the matching token usage records. July's format lacked those records.
+
+From the repository root on the machine retaining these private logs,
+run the [[file:2026-12-16-fable-attribution-audit.py][read-only verifier]]. It prints counts without disclosing messages.
+It checks model metadata and receipt identity. The mapping to the
+reviewed documents and the adequacy of each review require inspection.
+For example, the second command shows the original C1730 wording
+and its correction.
+
+#+begin_src sh
+python3 -B notes/2026-12-16-fable-attribution-audit.py
+git show 5161e09f8 -- notes/C1730/2026-12-16-quintic.org
+#+end_src
+
+* Inventory
+
+Row 1 is Sol. Every other row is Astra. The correction column gives
+the commit for the corresponding group of reports. “neutral” means
+no incorrect written credit located in the reviewed material.
+Rows 46 and 48–53 belong to the present conversation.
+
+| Row | Card(s) | Review | Task under /root | Child prefix | Correction |
+|-----+---------+--------+------------------+--------------+------------|
+| 1 | C447 | Cap knife edge, initial review, re-review and addendum | =c447_fable_review= | 019f8684-407b | 5161e09f8 |
+| 2 | C1447 | Joined proof using C1444 Theorem C | =fable= | 01a26b14-8d12 | neutral |
+| 3 | C1446 | K3 period and density, combined.md | =fable= | 01a26df1-1aea | 4b3f7e44f |
+| 4 | C1482 | phasor-recurrences literary review | =fable_recurrences= | 01a26e2a-0520 | 4b3f7e44f |
+| 5 | C1483 | weighted-sphere-moments literary review | =fable_sphere= | 01a26e2e-7252 | 4b3f7e44f |
+| 6 | C1481 | phasor-moments literary review | =fable_moments= | 01a26e31-f1e0 | 4b3f7e44f |
+| 7 | C1480 | Blind comparison of C1481, C1482 and C1483 | =fable_blind= | 01a26e34-f5ee | 4b3f7e44f |
+| 8 | C1486 | Tied attention proof | =fable_attention= | 01a26e42-766f | 4b3f7e44f |
+| 9 | C1478 | skewness-k3-five literary review | =fable_five= | 01a26e44-d3ff | 4b3f7e44f |
+| 10 | C1478 | skewness-k3-five blind comparison | =fable_five_blind= | 01a26e4a-b523 | 4b3f7e44f |
+| 11 | C1487 | Minimum-width clustering | =fable_width= | 01a26e50-4c29 | 4b3f7e44f |
+| 12 | C1489 | Scalar order and monodromy | =fable_scalar= | 01a26e58-b050 | 4b3f7e44f |
+| 13 | C1486 | Tied attention guide | =fable_attention_guide= | 01a26e5c-4595 | 4b3f7e44f |
+| 14 | C1488 | Finite-time moments and ties | =fable_ties= | 01a26e5d-838d | 4b3f7e44f |
+| 15 | C1490 | Fixed-target counting | =fable_fixed= | 01a26e62-7dee | 4b3f7e44f |
+| 16 | C1491 | Adaptive precision | =fable_adaptive= | 01a26e68-674e | 4b3f7e44f |
+| 17 | C1493 | Quotient filters and memory bound | =fable_filter= | 01a26e73-388c | 4b3f7e44f |
+| 18 | C1494 | Attention compression and degree | =fable_degree= | 01a26e75-e699 | 4b3f7e44f |
+| 19 | C1492 | Centers and path recovery | =fable_centers= | 01a26e7b-502e | 4b3f7e44f |
+| 20 | C1496 | Mixture and sensor recovery, finite-panel supplement | =fable_sensor= | 01a26e81-8b57 | 4b3f7e44f |
+| 21 | C1492 | Pattern bounds | =fable_patterns= | 01a26e88-b6ba | 4b3f7e44f |
+| 22 | C1498 | Prime-power digits | =fable_digits= | 01a26e8d-d979 | 4b3f7e44f |
+| 23 | C1497 | Adaptive recovery and chain bounds | =fable_chain_bounds= | 01a26e95-5ec5 | 4b3f7e44f |
+| 24 | C1492 | Phase bounds | =fable_phases= | 01a26e97-5629 | 4b3f7e44f |
+| 25 | C1488 C1491 | Both guides | =fable_visual= | 01a26e98-8c2d | 4b3f7e44f |
+| 26 | C1492 | Search proof | =fable_search= | 01a26e9e-32d5 | 4b3f7e44f |
+| 27 | C1498 | Nine-state example modulo eight | =fable_nine= | 01a26ea1-64c2 | 4b3f7e44f |
+| 28 | C1487 C1489 C1490 | Three guides | =fable_cubic_guides= | 01a26eaf-5109 | 4b3f7e44f |
+| 29 | C1494 | Eviction | =fable_eviction= | 01a26eb1-e1e1 | 4b3f7e44f |
+| 30 | C1494 | Six memories and one late token | =fable_seven= | 01a26eb7-0d62 | 4b3f7e44f |
+| 31 | C1495 | Corrupted subset-sum guide | =fable_peaks= | 01a26eb8-6359 | 4b3f7e44f |
+| 32 | C1638 | repair-prices DOI review 81033fce5 | =fable_doi= | 01a27a45-5b08 | 1c3ec5f8f |
+| 33 | C1638 | repair-prices order review 1da0ae62d | =fable_order= | 01a27a6a-fe4c | 1c3ec5f8f |
+| 34 | C1638 | repair-prices blind comparison 4ea2ba007 / 1da0ae62d | =fable_compare= | 01a27a70-b8f1 | 1c3ec5f8f |
+| 35 | C1641 | sym5-fano-family literary review | =fable_family= | 01a27a7f-18a0 | 1c3ec5f8f |
+| 36 | C1641 | sym5-fano-family adjacent reader | =fable_adjacent= | 01a27a81-dfef | 1c3ec5f8f |
+| 37 | C1643 | sym5-fano-rigidity literary review | =fable_rigidity= | 01a27a9e-4d7b | neutral |
+| 38 | C1643 | sym5-fano-rigidity adjacent reader | =fable_pair= | 01a27aa1-3293 | 1c3ec5f8f |
+| 39 | C1651 | Mixed odd powers and prescribed Frobenius | =fable_1651= | 01a27ae8-4079 | neutral |
+| 40 | C1653 | odd-symmetric-nonvanishing mathematics | =fable_1653= | 01a27b0f-b339 | neutral |
+| 41 | C1677 | Arithmetic referee | =fable1677= | 01a27bfb-991b | neutral |
+| 42 | C1677 | Combined referee | =fablejoint= | 01a27c0a-732a | neutral |
+| 43 | C1677 | Real-character substitution | =fablereal= | 01a27c14-8bfa | 1c3ec5f8f |
+| 44 | C1677 | Finite-layer tail | =fabletail= | 01a27c1f-586e | neutral |
+| 45 | C1690 | sym5-fano-selmer assembled manuscript | =fable1690= | 01a27c40-1534 | 1c3ec5f8f |
+| 46 | C1687 C1694 C1695 | sym5-fano-selmer Lean correspondence 204b7aee0 | =fable= | 01a27c5e-b782 | 5161e09f8 |
+| 47 | C1690 | sym5-fano-selmer shorter manuscript | =fable1690short= | 01a27c6b-c2c0 | 1c3ec5f8f |
+| 48 | C1701 | Joint image a7292e388 | =fable_joint= | 01a27ca1-1d39 | 5161e09f8 |
+| 49 | C1709 | Divisibility e9ed6d7d2 | =fable_divisibility= | 01a27cda-5d98 | 5161e09f8 |
+| 50 | C1714 | Exact lattice cd00bc8a0 | =fable_exact= | 01a27cf4-5b77 | 5161e09f8 |
+| 51 | C1718 | Transport 31a143d47 | =fable_transport= | 01a27d0d-9bcc | 5161e09f8 |
+| 52 | C1723 | Over-lattices a5c330352 | =fable_overlattice= | 01a27d3f-b79e | 5161e09f8 |
+| 53 | C1730 | Quintic chain ddc43d401 | =fable_quintic_1730= | 01a27f5c-2153 | 5161e09f8 |
+
+* Scope and exclusions
+
+The search covered locally retained Codex session metadata, including
+archived sessions, with working directory /home/tavis/src/othello
+or a subdirectory. I matched task paths containing “fable” without
+regard to case, checked launch receipts and sampled surrounding
+references against the affected cards and reports. Failed spawns
+and copied parent history do not count as new sessions. The July
+=fable_guarded_exports= job handled exports of existing material.
+It is excluded because it was not a review.
+
+The inventory does not establish the provenance of every occurrence
+of the word Fable. It cannot recover deleted or remote logs, runs in
+other checkouts or an unrelated task name with no traceable link.
+I preserved separate externally supplied reviews, prospective requirements,
+historical quotations and filenames needed by existing links. An old
+filename alone provides no evidence about the reviewer.
+
+* Correction index
+
+The table lists each changed record once. Line numbers point to the
+start of changed passages in the parent of the listed commit.
+For a historical line use =git show COMMIT^:PATH= with the full path
+under notes/. The guide change at 458d5bb27 separately requires
+a verified reviewer model and run ID in AGENTS.md, which points to
+CLAUDE.md.
+
+** 5161e09f8 · 12 records
+
+| File under notes/ | Original hunk starts |
+|-------------------+----------------------|
+| [[file:2026-07-21-c447-cap-knife-edge-fable-review.md][2026-07-21-c447-cap-knife-edge-fable-review.md]] | 1, 6 |
+| [[file:2026-07-21-c447-cap-knife-edge.md][2026-07-21-c447-cap-knife-edge.md]] | 6 |
+| [[file:C1687/2026-12-15-audit.org][C1687/2026-12-15-audit.org]] | 96, 163 |
+| [[file:C1687/brief.org][C1687/brief.org]] | 56, 60 |
+| [[file:C1694/2026-12-15-packing.org][C1694/2026-12-15-packing.org]] | 65, 76 |
+| [[file:C1695/2026-12-15-migration.org][C1695/2026-12-15-migration.org]] | 67, 148 |
+| [[file:C1701/2026-12-15-joint.org][C1701/2026-12-15-joint.org]] | 66, 127 |
+| [[file:C1709/2026-12-15-degree.org][C1709/2026-12-15-degree.org]] | 44, 85 |
+| [[file:C1714/2026-12-15-exact.org][C1714/2026-12-15-exact.org]] | 65, 104 |
+| [[file:C1718/2026-12-15-transport.org][C1718/2026-12-15-transport.org]] | 59, 94 |
+| [[file:C1723/2026-12-15-overlattice.org][C1723/2026-12-15-overlattice.org]] | 70, 106 |
+| [[file:C1730/2026-12-16-quintic.org][C1730/2026-12-16-quintic.org]] | 73, 119 |
+
+** 1c3ec5f8f · 9 records
+
+| File under notes/ | Original hunk starts |
+|-------------------+----------------------|
+| [[file:C1638/doi-review.org][C1638/doi-review.org]] | 50, 56, 62 |
+| [[file:C1638/ports-review.org][C1638/ports-review.org]] | 27, 32, 36, 46 |
+| [[file:C1641/lit.org][C1641/lit.org]] | 1 |
+| [[file:C1641/release.org][C1641/release.org]] | 32 |
+| [[file:C1643/release.org][C1643/release.org]] | 28 |
+| [[file:C1677/real-referee.org][C1677/real-referee.org]] | 10 |
+| [[file:C1690/checklist.org][C1690/checklist.org]] | 38, 44 |
+| [[file:C1690/fable-short.org][C1690/fable-short.org]] | 10 |
+| [[file:C1690/index.org][C1690/index.org]] | 58 |
+
+** 4b3f7e44f · 65 records
+
+| File under notes/ | Original hunk starts |
+|-------------------+----------------------|
+| [[file:C1446/2026-12-12-verification.org][C1446/2026-12-12-verification.org]] | 54 |
+| [[file:C1478/2026-12-12-brief.org][C1478/2026-12-12-brief.org]] | 270, 272, 277, 281, 284 |
+| [[file:C1478/2026-12-13-validation.org][C1478/2026-12-13-validation.org]] | 9, 16, 22 |
+| [[file:C1478/fable-review.org][C1478/fable-review.org]] | 1, 3 |
+| [[file:C1480/2026-12-13-validation.org][C1480/2026-12-13-validation.org]] | 11, 28, 30, 40, 43, 57, 60, 62 |
+| [[file:C1480/reading.org][C1480/reading.org]] | 39 |
+| [[file:C1481/fable-review.org][C1481/fable-review.org]] | 1 |
+| [[file:C1481/index.org][C1481/index.org]] | 68 |
+| [[file:C1482/fable-review.org][C1482/fable-review.org]] | 1, 3 |
+| [[file:C1482/index.org][C1482/index.org]] | 68 |
+| [[file:C1482/review.org][C1482/review.org]] | 178, 183, 187, 190, 193 |
+| [[file:C1483/editorial.org][C1483/editorial.org]] | 232 |
+| [[file:C1483/fable-review.org][C1483/fable-review.org]] | 1, 3 |
+| [[file:C1483/index.org][C1483/index.org]] | 70 |
+| [[file:C1486/fable-review.org][C1486/fable-review.org]] | 1, 3 |
+| [[file:C1486/guide.org][C1486/guide.org]] | 148 |
+| [[file:C1487/brief.org][C1487/brief.org]] | 101 |
+| [[file:C1487/fable-guide.org][C1487/fable-guide.org]] | 1, 3 |
+| [[file:C1487/fable-review.org][C1487/fable-review.org]] | 2 |
+| [[file:C1487/guide.org][C1487/guide.org]] | 148 |
+| [[file:C1487/review.org][C1487/review.org]] | 9, 66, 82, 106 |
+| [[file:C1488/2026-12-13-selection.org][C1488/2026-12-13-selection.org]] | 22 |
+| [[file:C1488/astra-selection.org][C1488/astra-selection.org]] | 76 |
+| [[file:C1488/brief.org][C1488/brief.org]] | 95 |
+| [[file:C1488/fable-guide.org][C1488/fable-guide.org]] | 1, 3 |
+| [[file:C1488/fable-ties.org][C1488/fable-ties.org]] | 1, 3 |
+| [[file:C1489/fable-guide.org][C1489/fable-guide.org]] | 1, 3 |
+| [[file:C1489/fable-review.org][C1489/fable-review.org]] | 1, 3 |
+| [[file:C1489/guide.org][C1489/guide.org]] | 64, 128 |
+| [[file:C1489/index.org][C1489/index.org]] | 69, 93 |
+| [[file:C1489/review.org][C1489/review.org]] | 4, 14, 23, 29, 46, 59 |
+| [[file:C1490/fable-guide.org][C1490/fable-guide.org]] | 1, 3 |
+| [[file:C1490/fable-review.org][C1490/fable-review.org]] | 1, 3 |
+| [[file:C1490/guide.org][C1490/guide.org]] | 128 |
+| [[file:C1490/index.org][C1490/index.org]] | 78, 127 |
+| [[file:C1490/reflection-check.org][C1490/reflection-check.org]] | 11 |
+| [[file:C1491/brief.org][C1491/brief.org]] | 144, 147, 280 |
+| [[file:C1491/example.org][C1491/example.org]] | 131 |
+| [[file:C1491/fable-adaptive.org][C1491/fable-adaptive.org]] | 1 |
+| [[file:C1491/fable-guide.org][C1491/fable-guide.org]] | 1, 3 |
+| [[file:C1492/fable-centers.org][C1492/fable-centers.org]] | 1 |
+| [[file:C1492/fable-patterns.org][C1492/fable-patterns.org]] | 1, 3 |
+| [[file:C1492/fable-phases.org][C1492/fable-phases.org]] | 1, 3 |
+| [[file:C1492/fable-search.org][C1492/fable-search.org]] | 1, 3 |
+| [[file:C1493/brief.org][C1493/brief.org]] | 124 |
+| [[file:C1493/fable-review.org][C1493/fable-review.org]] | 1 |
+| [[file:C1493/memory.org][C1493/memory.org]] | 85 |
+| [[file:C1494/2026-12-13-ratio.org][C1494/2026-12-13-ratio.org]] | 19, 118 |
+| [[file:C1494/fable-degree.org][C1494/fable-degree.org]] | 1, 3 |
+| [[file:C1494/fable-eviction.org][C1494/fable-eviction.org]] | 1, 3 |
+| [[file:C1494/fable-seven.org][C1494/fable-seven.org]] | 1, 3 |
+| [[file:C1495/2026-12-13-guide-review.org][C1495/2026-12-13-guide-review.org]] | 10 |
+| [[file:C1495/fable-guide.org][C1495/fable-guide.org]] | 1, 3 |
+| [[file:C1495/report--details.org][C1495/report--details.org]] | 24 |
+| [[file:C1496/fable-review.org][C1496/fable-review.org]] | 1, 3 |
+| [[file:C1496/report--details.org][C1496/report--details.org]] | 18, 25, 30 |
+| [[file:C1497/2026-12-13-disposition.org][C1497/2026-12-13-disposition.org]] | 37, 41, 59 |
+| [[file:C1497/brief.org][C1497/brief.org]] | 33 |
+| [[file:C1497/fable-adaptive.org][C1497/fable-adaptive.org]] | 1, 3 |
+| [[file:C1497/guide.org][C1497/guide.org]] | 36 |
+| [[file:C1497/index.org][C1497/index.org]] | 79 |
+| [[file:C1498/brief.org][C1498/brief.org]] | 7 |
+| [[file:C1498/fable-nine.org][C1498/fable-nine.org]] | 1, 3 |
+| [[file:C1498/fable-review.org][C1498/fable-review.org]] | 1, 3 |
+| [[file:C1498/index.org][C1498/index.org]] | 91 |
