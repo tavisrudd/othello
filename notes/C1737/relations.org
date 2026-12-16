@@ -50,7 +50,8 @@ dimensions. The local isomorphism proves equality.
 :ADDED: [2026-12-16 Wed 08:57]
 :END:
 
-Use an actual p-unit locally at p, project its
+Use an element of valuation zero at the unique prime
+over p. Project its
 principal divisor and reduce coefficients modulo p.
 The condition defining Y is checked on the finitely
 many rational primes in its support since \(pI\subset
@@ -80,6 +81,11 @@ sample.
 :ID: org:01a27f93-8094-76df-bd43-00a817078084
 :ADDED: [2026-12-16 Wed 08:58]
 :END:
+
+At every good prime away from p it suffices to sum
+evaluations over distinct members of each orbit,
+weighted by its divisor coefficient, and test on the
+six monomials. Here is the proof.
 
 Fix a geometric labelling by the twisted vectors and
 write g for Frobenius in G. The entire block modulo p
@@ -116,9 +122,7 @@ When g has order prime to p, taking invariants is
 exact, so the only test is vanishing of the orbit
 sum functional on the six monomials of M. The block
 cokernel is \((M^*)^g\). In particular acyclic
-semisimple support costs nothing. For arbitrary g
-use the two 30-dimensional invariant spaces and solve
-the restricted map directly. This shortcut requires
+semisimple support costs nothing. The next section handles the remaining g. This shortcut requires
 consistent labels within q for a mixed relation,
 with no common choices across different q.
 
@@ -141,8 +145,13 @@ nontrivially to M by the fifth power of the first
 coordinate. Thus the kernel of restriction is exactly
 the image, without any averaging by p.
 
-At 2 the inertia scalar minus one kills the projected
-prime space. At 11 inertia is N. On nonzero twisted
+At 2 the conductor exponent four forces nontrivial
+wild inertia. Its image survives reduction since the
+congruence kernel is pro-29. This nontrivial 2-group
+in the special linear group contains its unique
+involution, scalar minus one, killing the projected
+prime space. At 11 the Tate valuation three gives
+inertia N, as checked in [[file:ordinary.org][ordinary.org]]. On nonzero twisted
 vectors its orbits are parametrized by the nonzero
 coordinate on the fixed line for fixed vectors and
 the nonzero quotient coordinate for moving orbits.
