@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1802
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1801 order-thirteen audit, gate for the prescribed imaginary field theorem
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a28128-f233-764d-adb1-22e1a53ede86
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+#+title: C1802 — Check imported comparison hypotheses for quadratic transfer at variable primes
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28128-f233-764d-adb1-22e0f3d8d2c5
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+Check imported comparison hypotheses for quadratic transfer at variable primes
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28128-f233-764d-adb1-22dfc29de0ca
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+Private notes/C1802. Resolve every changed hypothesis or give the first precise obstruction. No manuscript edits.
+
+* TODO Check imported comparison hypotheses for quadratic transfer at variable primes
+:PROPERTIES:
+:ID: org:01a28128-f233-764d-adb1-22de7e6abdfb
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+Start from [[file:../C1801/order-thirteen.org][the proposed implication]] and sym5-fano-selmer v0.10.0
+06f-transfer. Use the source records in C1711 as pointers. Check the
+actual imported statements and all changing parameters with k real
+cyclic of degree ℓ, F=kM, ℓ=1 mod 13 and −1 mod 120. Focus on
+globalization, generic concentration and integral models, incidence,
+crystalline bounds, fixed adjoint loss and the two local cases at ℓ.
+Verify citations through the cache and record depth. Seek a cold
+referee read of the assembled proof. Return the precise supported
+range for [[file:../C1801/family.org][the fixed-field application]] and a release recommendation.
