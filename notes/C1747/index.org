@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1747
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests a fresh comparison with C1679, including smaller recent papers and the new Selmer results.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27ff1-72bd-717e-92ef-767d1bb2e97b
+:ADDED: [2026-12-16 Wed 10:40]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1747 — Reassess Lean priorities after the Selmer and family builds and the latest short papers
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ff1-72bd-717e-92ef-767c044cb3e1
+:ADDED: [2026-12-16 Wed 10:40]
+:END:
+
+Reassess Lean priorities after the Selmer and family builds and the latest short papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ff1-72bd-717e-92ef-767b748162a4
+:ADDED: [2026-12-16 Wed 10:40]
+:END:
+
+Own notes/C1747, scoped successor cards and the Lean paragraph of notes/cubic-threefolds/sequence.org. Compare the cross-lane paper inventory read-only. No change to research order, proofs, audit gates, manuscripts or mirrors.
+
+* TODO Reassess Lean priorities after the Selmer and family builds and the latest short papers
+:PROPERTIES:
+:ID: org:01a27ff1-72bc-73de-b2a9-9a60c6d86d89
+:ADDED: [2026-12-16 Wed 10:40]
+:END:
+
+Compare [[file:../C1679/2026-12-15-dependencies.org][C1679]] with the December paper set through 9bfdd6fc5.
+
+- [ ] Check the last Lean card, distinguish reviewed claims from scaffolding.
+- [ ] Check the newer Selmer, family and smaller papers, including
+  adjacent papers absent from the previous review. Name the first
+  theorem, its dependencies and the evidence still missing.
+- [ ] Update the work list, preserve existing ownership and record
+  the reasoning and directed checks. Validate links and c check.
