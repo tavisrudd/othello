@@ -1,0 +1,241 @@
+#+title: One imaginary companion and the ordinary derivative at u=3/2
+#+date: 2026-12-16
+
+* Verdict and limits
+:PROPERTIES:
+:ID: org:01a280e6-9aa4-763f-923e-768653632670
+:ADDED: [2026-12-16 Wed 15:08]
+:END:
+
+Zero external full texts read. This check uses local records at
+3e18030e1db72aa8d057edaf1826c884e1d07bf7. No novelty assessment.
+
+Use \(M=\mathbf Q(\sqrt{-2})\), of discriminant \(-8\).
+Since \(89\equiv1\bmod8\), the coefficient prime splits. The
+argument needs the split case of transfer, and one nonzero finite
+class at 89. Restriction to M preserves nonvanishing by corestriction.
+If the rational central value were nonzero, so would be the product
+with the \(-8\) factor checked below. Transfer would kill that class
+over M. Hence \(L(3)=0\). The product is the full Artin factorization
+at arithmetic centre 3. Odd degree commutes with quadratic twisting,
+also on local Weil–Deligne parameters before taking invariants.
+
+With the analytic imports below, \(gL\) is holomorphic and even about
+3, with \(g(3)\ne0\). Thus \(L'(3)=0\). The ordinary second derivative
+is positive, proving order exactly two. Only the derivative part of
+=thm:comparison= in =sym5-fano-second-fibre= is used. Its proof uses
+H2 and H3 for this step. H1, height comparison, finiteness of any
+discrete quotient and a Selmer upper bound play no role. The graph
+class, full residual image and the transfer at 89 are separate obligations.
+
+The factor \(-3\) would permit an inert place at 89. It has two
+smoothings and a separate trace check, but also a special caller for
+the quadratic polynomial at 3. The stock \(-8\) certificate has a
+larger positive margin, a replay reported with 83 mesh checks and
+50,364,706 verified traces, and no quadratic bad Euler polynomial.
+A second smoothing would be a consistency check only. Neither choice
+dispenses with numerical execution evidence. The biquadratic test
+in C1555 needed three companions because it used a larger field.
+
+* Local checks
+:PROPERTIES:
+:ID: org:01a280e6-9aa4-763f-923e-7685f0845cc3
+:ADDED: [2026-12-16 Wed 15:08]
+:END:
+
+For \(E=[0,0,0,-3024,-26136]\), twisting by \(-2\) and rescaling
+by 2 gives \([0,0,0,-756,3267]\). Write \(X=p^{-s}\). In order
+\(p=2,3,29,\infty\) the untwisted signs are \(+,-,-,+\), the twisted
+signs \(-,-,+,+\). The conductor exponents at the finite primes are
+\((18,10,5)\) and \((12,10,5)\), respectively. The inverse polynomials
+are \(1,1,1-X\) and \(1,1,1+X\). Both signs are globally positive.
+
+Here is my check of [[file:../C1555/wild.org][the local argument]].
+Normalize the reference elliptic parameter U to determinant one.
+At 2 the reference is the twist by \(-6\), with coefficients
+\((-84,121)\). At 3 use the twist by 6, with \((-84,-121)\).
+Both discriminant valuations at their respective primes are four.
+At 2, \(t^3=2,\ x=t^2X,\ y=11+t^3Y\) gives
+\(Y^2+11Y=X^3-21t^2X\) with smooth reduction. At 3, shift x by 1
+to obtain the Eisenstein cubic \(t^3+3t^2-81t-204\), discriminant
+\(3^4 29^3\), with unramified quadratic resolvent. At its root t,
+\(x=1+t+t^2X,\ y=t^3Y\) gives integral coefficients and unit
+discriminant since \(v_t((1+t)^2-28)=1\). In both cases inertia
+therefore acts through a nontrivial cyclic group of order three,
+and Frobenius interchanges the two lines and squares to \(-1\).
+
+The three monomial pairs have exponents \(5,3,1\). The outer two
+are copies of U. The middle is an unramified dual pair. After a
+quadratic twist by the ratio character \(\chi\), the two copies
+contribute sign one together by epsilon duality, and the middle
+pair contributes \(\chi(-1)\). At 2 the two ratios are of classes
+\(-6,3\), with conductors 3 and 2 and signs \(+,-\) at \(-1\).
+Wild inertia is trivial on U and nontrivial on both twists, so the
+total exponent is six times the character exponent. At 3 both
+ratios are tamely ramified. The reference U has conductor four
+by the cubic permutation representation and the discriminant.
+Its two copies retain conductor four each, and the two characters
+add two. No inertia invariants survive at either prime.
+
+At 29 the tangent square 45 at the double root 15 is a nonzero
+square. Twisting by \(-2\) reverses split multiplicative reduction.
+The symmetric fifth has one monodromy block with one-dimensional
+kernel, so the eigenvalue changes from 1 to \(-1\). The archimedean
+weights 1,3,5 give phase \(i^{12}=1\). The six real gamma shifts
+are \(-2,-1,-1,0,0,1\). As in [[file:../C1555/local-transfer.org][local transfer]],
+one needs modularity, elliptic local–global compatibility, all-place
+symmetric-power lifting, compatibility of local L and epsilon factors,
+and the cuspidal analytic continuation, functional equation and strip
+bounds. The shift from unitary to arithmetic parameters uses the
+fifth power of the elliptic \(|\cdot|^{-1/2}\) normalization, retaining
+monodromy. These are imported inputs, not independently sourced here.
+
+* Bounds using just the truncated enclosures
+:PROPERTIES:
+:ID: org:01a280e6-9aa4-763f-923e-76843d9865e1
+:ADDED: [2026-12-16 Wed 15:08]
+:END:
+
+For the twist let \(M_0=990000000\), \(N=2^{12}3^{10}29^5\).
+The certificate gives the truncated central value in
+\((0.50523797,0.50523798)\). One can discard the native tail bound
+entirely. Apply the positive gamma kernel bound in =eq:moment='s proof
+with \(j=0,\sigma=12\) and the two equal arms. Since
+\(|a_n|\le d_6(n)n^{5/2}\), use
+\(\sum_{n\le x}d_6(n)\le x\sum_{j=0}^5\binom5j(\log x)^j/j!\).
+Partial summation, dropping the negative boundary term and using
+\(\log M_0<21\), bounds the full scalar tail by
+\[
+ 2\frac{12!\,13!\,14!}{2^{37}\pi^{36}}N^6\frac{25}{2}
+ M_0^{-23/2}\sum_{j=0}^5\binom5j\sum_{i=0}^j
+ \frac{21^i}{i!(23/2)^{j-i+1}}<0.000264.
+\]
+Thus \(L_{-8}(3)>0.50497\) even on this looser check.
+
+For the original curve use =eq:moment= and the finite form in the
+proof of =cor:refined=. Once \(L(3)=0\), the direct cutoff
+\(M=14600000000\) gives \(L''(3)=D_M-C L_M+4R_2/\gamma(3)\).
+As \(|L_M|<3.45\cdot10^{-11}\), \(0<C<235\) and
+\(|4R_2/\gamma(3)|<9.453\cdot10^{-10}\), we obtain
+\[
+ 19.92975911145<L''(3)<19.92975914633 .
+\]
+This sharpening does not use the scalar computation at 20 billion.
+If also assuming H1, the existing \(2\Omega R\) bounds now imply
+\(|q/(405/29^3)-1|<9\cdot10^{-10}\). Exact equality is undecided.
+
+* Compact replay and provenance
+:PROPERTIES:
+:ID: org:01a280e6-9aa4-763f-923e-7683963407d9
+:ADDED: [2026-12-16 Wed 15:08]
+:END:
+
+The following block is the exact checker and contains its expected
+bounds. From the repository root with Python 3, GNU coreutils, Nix
+and PARI/GP, run
+
+#+begin_src sh
+sed -n '/^#+begin_src bash$/,/^#+end_src$/p' notes/C1797/analytic.org | sed '1d;$d' | bash
+#+end_src
+
+#+begin_src bash
+set -eo pipefail
+d=notes/C1555/values
+(cd "$d"; sha256sum --quiet -c repeat.sha256
+ awk 'NR<=26 && NR%2==1' manifest.txt | sha256sum --quiet -c -)
+export BIN=$HOME/.cache/ergodis/target/ergodis-private/release/deps/ergodis_tools-2d7d8cfde82a5b7c
+echo "385a27936042d0b5e438ebe8c8bbd60a0f23bfd30f96d7c764d6b4f036909a34  $BIN" | sha256sum --quiet -c -
+nix shell nixpkgs#pari -c python3 "$d/spot.py" | cmp - "$d/spot.txt"
+bash papers/sym5-fano-second-fibre/verification/replay.sh
+python3 -B - <<'PY'
+from fractions import Fraction as Q
+from math import comb, factorial, prod
+from hashlib import sha256
+from pathlib import Path
+import struct, json, sys
+if not __debug__: raise RuntimeError("enable assertions")
+p=Path("notes/C1555/values")
+data=(p/"-8.cert").read_bytes()
+model=[0,0,0,-756,3267]
+N=2**12*3**10*29**5
+M=990000000
+local=f"""m 5
+conductor {N}
+root_number 1
+gamma -2,-1,-1,0,0,1
+bad 2 1
+bad 3 1
+bad 29 1,1
+provenance PARI/GP 2.17.3 lfunsympow and lfuneuler, C1555 twist -8
+"""
+fmt="ergodis.symmetric-power-l.v1"
+req=(f"{fmt}\ncurve={model}\nlocal_sha256={sha256(local.encode()).hexdigest()}\n"
+     f"cutoff={M}\ntwice_s=6\nsmoothings=3ff0000000000000\nbits=3\nd1=12\n")
+assert struct.unpack_from("<I8sIIIQ32s",data)==(1,b"ERGDENS\0",96,len(fmt),0,len(data)-96,sha256(req.encode()).digest())
+assert data[64:96]==fmt.encode().ljust(32,b"\0")
+assert struct.unpack_from("<8Q5q",data,96)==(5,6,M,3,12,1,1,1,*model)
+t,l,h,fl,fh=map(Q,struct.unpack_from("<5d",data,len(data)-40))
+assert t==1 and Q("0.5050574")<fl<=l<=h<=fh<Q("0.505419")
+assert Q(".50523797")<l<=h<Q(".50523798")
+g=Q(prod(factorial(k) for k in [12,13,14]),2**37)/Q("3.14")**36
+a=Q(25,2)
+s=sum(Q(comb(5,j)*21**i,factorial(i))/(a-1)**(j-i+1) for j in range(6) for i in range(j+1))
+assert sum(Q(21**i,factorial(i)) for i in range(36))>M
+assert (2*g*N**6*a*s)**2 < Q(".000264")**2*M**23
+assert l-Q(".000264")>Q(".50497")
+sys.path.insert(0,"papers/sym5-fano-second-fibre/verification/analytic")
+import refine as r
+m=14600000000
+rows=r.records(r.read("direct.cert"),m,True)
+assert max(map(abs,rows[0][:2]))<Q("3.45e-11")
+c,d=r.coefficient_bounds()
+assert 0<c<d<235 and r.moment_tail(m)<Q("9.453e-10")
+err=235*Q("3.45e-11")+Q("9.453e-10")
+lo,hi=rows[2][0]-err,rows[2][1]+err
+assert Q("19.92975911145")<lo<hi<Q("19.92975914633")
+a,b=map(Q,json.loads(r.read("../periods/comparison.json",r.COMPARISON_HASH))["twice_Omega_R"])
+target=Q(405,29**3)
+assert 1-Q("9e-10")<lo/b/target<hi/a/target<1+Q("9e-10")
+print("PASS twist, derivative and conditional quotient bounds")
+PY
+#+end_src
+
+The extracted Bash block is 2528 bytes, SHA-256
+=32cda9b579ef5c7dbce9e749848ac448f9cb04bb0a20bdbc5277875d8818e7a2=.
+The last line of output is =PASS twist, derivative and conditional quotient bounds=.
+Both replay stages passed, including the 1,000 coefficients and six
+prime samples per twist. The Ergodis CLI for that control was 21,349,984
+bytes with the fingerprint asserted above. The exact original executable
+in =values/manifest.txt= was absent at its recorded path. Full binary
+manifest reproduction and full summation were not repeated. The native
+trace and interval-kernel computations still enter as evidence. This
+check decodes the request and rational endpoints, checks the signs by
+local reasoning and bounds both tails analytically. It does not verify
+every internal certificate field or rerun the 990 million terms.
+PARI/GP supplies the independent coefficient check, as in the original
+control. All calculations are deterministic.
+
+The local manifests are =notes/C1555/values/repeat.sha256=, 461 bytes,
+SHA-256 =30ed4b585560b7edf953d912436a01d39870fbdc41e7767b6662190d3f82eeb3=,
+which pins =manifest.txt= (1772 bytes) and its internal files, and
+=sym5-fano-second-fibre/verification/numeric-manifest.json=, 4416 bytes,
+SHA-256 =7dffdec1a2212c8bdfac2ffdae0b19fe90992bd27e3d4c120fabfbc11cd8cf27=.
+The 440-byte twist certificate has SHA-256
+=1f1d72720bdd8653f1fd6963255dd625e4719d2f995e1aabf7062ba216e7e384=.
+
+* Reading scope
+:PROPERTIES:
+:ID: org:01a280e6-9aa4-763f-923e-76820689296d
+:ADDED: [2026-12-16 Wed 15:08]
+:END:
+
+Partial local reads of C1555 values/report.org (result, conditional
+deduction and controls), values/method.org (local polynomial, bounds
+and commands), values/replay.org (two smoothings, trace check and
+commands), wild.org (table and local derivations), local-transfer.org
+(normalizations and imports), the accompanying scripts and records,
+and sym5-fano-second-fibre (comparison theorem, analytic section,
+verification guide and analytic/refine.py). External analytic and
+local compatibility results are taken from those local arguments
+at secondary depth only. No direct primary literature check or
+independent verification of the arithmetic transfer is claimed.
