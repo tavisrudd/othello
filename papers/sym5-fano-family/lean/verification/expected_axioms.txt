@@ -29,6 +29,12 @@ TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.finite_rank: propext, Classic
 TavisRudd.Papers.Sym5FanoFamily.ElementaryDivisors.scalar_card: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ExactLattice.criterion: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.ExactLattice.exact_of_independent: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.exists_map: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.includeCocycle: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.mem_range: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1_apply: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.rationalClass: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IndexExample.nonnormal_stabilizer: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_compact: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.IntegralImage.full_of_mod: propext, Classical.choice, Quot.sound
@@ -36,6 +42,9 @@ TavisRudd.Papers.Sym5FanoFamily.IntegralImage.smul_mem_of_closed: propext, Class
 TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_fixed_line: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Joint.full_image_of_independent: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Joint.paired_conjugation: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.KernelTest.agree: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.KernelTest.independent: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.KernelTest.necessary: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.integral_image: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Lift.same_reduction_iff: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Multiplier.norm_le_one: propext, Classical.choice, Quot.sound
@@ -49,6 +58,10 @@ TavisRudd.Papers.Sym5FanoFamily.RelativeIndex.relIndex_join: propext, Classical.
 TavisRudd.Papers.Sym5FanoFamily.Restriction.class_eq_iff_agree: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Restriction.coboundary_of_vanishing: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Restriction.exists_nonzero_on_kernel: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Saturation.Saturated: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Saturation.of_independent: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Saturation.of_joint: propext, Classical.choice, Quot.sound
+TavisRudd.Papers.Sym5FanoFamily.Saturation.sufficient: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Separation.diagonal_obstruction: none
 TavisRudd.Papers.Sym5FanoFamily.Separation.joint_surjective: propext, Classical.choice, Quot.sound
 TavisRudd.Papers.Sym5FanoFamily.Separation.scalar_of_fixed_line: propext, Classical.choice, Quot.sound

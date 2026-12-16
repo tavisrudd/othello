@@ -82,6 +82,19 @@ with the records in the companion's verification directory.
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.Realizes
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.of_joint
 #print axioms TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.includeCocycle
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.rationalClass
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.exists_map
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1_apply
+#print axioms TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.mem_range
+#print axioms TavisRudd.Papers.Sym5FanoFamily.KernelTest.agree
+#print axioms TavisRudd.Papers.Sym5FanoFamily.KernelTest.independent
+#print axioms TavisRudd.Papers.Sym5FanoFamily.KernelTest.necessary
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.Saturated
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.sufficient
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.of_joint
+#print axioms TavisRudd.Papers.Sym5FanoFamily.Saturation.of_independent
 
 set_option pp.deepTerms true
 
@@ -160,3 +173,16 @@ set_option pp.deepTerms true
 #check @TavisRudd.Papers.Sym5FanoFamily.Transport.Realizes
 #check @TavisRudd.Papers.Sym5FanoFamily.Transport.of_joint
 #check @TavisRudd.Papers.Sym5FanoFamily.Transport.of_independent
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.includeCocycle
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.rationalClass
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.exists_map
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.onH1_apply
+#check @TavisRudd.Papers.Sym5FanoFamily.GlobalClasses.mem_range
+#check @TavisRudd.Papers.Sym5FanoFamily.KernelTest.agree
+#check @TavisRudd.Papers.Sym5FanoFamily.KernelTest.independent
+#check @TavisRudd.Papers.Sym5FanoFamily.KernelTest.necessary
+#check @TavisRudd.Papers.Sym5FanoFamily.Saturation.Saturated
+#check @TavisRudd.Papers.Sym5FanoFamily.Saturation.sufficient
+#check @TavisRudd.Papers.Sym5FanoFamily.Saturation.of_joint
+#check @TavisRudd.Papers.Sym5FanoFamily.Saturation.of_independent

@@ -22,3 +22,6 @@ import TavisRudd.Papers.Sym5FanoFamily.Arithmetic.ElementaryDivisors
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.AdaptedBasis
 import TavisRudd.Papers.Sym5FanoFamily.Cohomology.BasisTransport
 import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Transport
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.GlobalClasses
+import TavisRudd.Papers.Sym5FanoFamily.Cohomology.KernelTest
+import TavisRudd.Papers.Sym5FanoFamily.PaperFacing.Saturation

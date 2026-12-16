@@ -28,9 +28,37 @@ one number field of degree |M/N|⁶ realizing exactly M in the resulting
 coordinates. Its degree divides that of every finite intermediate
 field where the divided pair is integral.
 
-Of 2 selected proof passages, 2 are fragments. The companion concerns
+Of 3 selected proof passages, 3 are fragments. The companion concerns
 the algebraic steps in the proofs of `thm:cofinite` and
 `thm:division-degree`. Neither conclusion is formalized in full.
+
+## Saturation in global cohomology
+
+Start with `Saturation.of_independent` in `PaperFacing/Saturation.lean`.
+Write X and Y for the global rational cohomology classes of the two
+included integral cocycles. Under the full-kernel hypotheses below,
+Lean proves that X and Y are independent over ℚₚ and that
+
+    span over ℚₚ of X,Y  ∩  image of H¹(G,T) in H¹(G,V)
+        = span over ℤₚ of X,Y.
+
+`GlobalClasses.onH1` constructs the additive map on ordinary H¹. The
+intersection uses its actual range. An integral combination in the plane
+has a continuous integral representative. The proof does not require
+the map on cohomology to be injective.
+
+The paper clears denominators using residual independence. Lean uses
+the stronger joint image on the full kernel. On that kernel every
+rational coboundary vanishes. Evaluating on the pairs (x,0) and (0,x)
+detects each coefficient separately. For an integral class, each
+coefficient preserves the lattice, hence lies in ℤₚ. Conversely, these
+two integral scalars combine the original continuous cocycles.
+
+This argument leaves the paper’s separate torsion-freeness assertion,
+the arithmetic construction of the classes, the finite exceptional set
+and the local Selmer conditions outside Lean. The reader selector
+`thm:cofinite/saturation` distinguishes this passage from the earlier
+restriction argument under the same theorem label.
 
 ## Where the kernel matters
 
@@ -240,14 +268,15 @@ lemma gives S = T × T.
 The common namespace is `TavisRudd.Papers.Sym5FanoFamily`. The public
 entry point is `PaperInterface`, and the separate module
 `Verification.AxiomAudit` requests the type and axiom dependencies of
-each of the seventy-five declarations. The diagonal example uses no axioms.
-The other seventy-four use only `propext`,
+each of the eighty-eight declarations. The diagonal example uses no axioms.
+The other eighty-seven use only `propext`,
 `Classical.choice` and `Quot.sound`. See `verification/README.md` for the
 paper comparison. Use Python 3.11 or later from the paper directory.
 
 ```bash
 python3 -B lean/verification/check_formal_artifact.py --source-only
 python3 -B lean/verification/review_claim.py thm:cofinite --types
+python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
 python3 -B lean/verification/review_claim.py thm:division-degree --types
 python3 -B lean/verification/test_formal_artifact.py
 ```
