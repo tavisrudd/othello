@@ -1,0 +1,88 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1754
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1747 December Lean prioritization after C1679. Follow the direct proof and keep private upper bounds separate.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27ff6-6452-74ea-a1d4-331b5819af06
+:ADDED: [2026-12-16 Wed 10:46]
+:GROUPS: C1750
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1750 [2026-12-16 Wed 10:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1754 — Check the mod-29 detector at 71 through transport for sym5-fano-selmer
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ff6-6452-74ea-a1d4-331a6c86361b
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+Check the mod-29 detector at 71 through transport for sym5-fano-selmer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ff6-6452-74ea-a1d4-331901c87451
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+Own notes/C1754 and papers/sym5-fano-selmer/lean/. No manuscript, release, mirror or validation policy changes. Only approved annotation edits may extend this scope.
+
+* TODO Check the mod-29 detector at 71 through transport for sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27ff6-6452-74ea-a1d4-33184c5dbbd7
+:ADDED: [2026-12-16 Wed 10:46]
+:END:
+
+From [[file:../C1747/index.org][C1747]] · =sym5-fano-selmer=.
+
+Work on sections/06a-fano-class-29.tex, especially lines 118–146,
+thm:fano-class-29. Only the public calculation belongs in this map.
+
+- [ ] Reconstruct the measured graph sign and multiplier, then the
+  projection by 30 on the group of order 87. At the two markings
+  track logs 81,63 and −8(81+63) ≡ 8 modulo 29 before transport.
+  Check the degree-three map, quotient chart (39,38), half-trace
+  (20,32), order 29 and survival modulo 29. Include wrong-sign,
+  wrong-scale and wrong-generator controls.
+- [ ] Separate fixed-line completeness and tensor semantics from
+  computation on supplied inputs. Check the determinant at 5,
+  absence of invariants, and restriction/corestriction by four
+  with explicit comparison hypotheses. Rational local vanishing
+  at 71 cannot erase an integral detector.
+- [ ] Cross-check against private C1690, where 3 is the final log
+  against (0,17). Do not import the private 971 row, equate 8 with
+  3 or infer an upper bound from a nonzero minor.
+
+Verification checklist
+
+- [ ] Read AGENTS.md and lean/AGENTS.md, the applicable expert route
+  and matching dossiers before proof work. Follow papers/style-guide.md
+  for manuscript work and notes/formal-annotation-conventions.md
+  before touching any map or macro. Preserve the per-paper pin.
+- [ ] Under TavisRudd.Papers.Sym5FanoSelmer use subject modules, PaperFacing,
+  import-only PaperInterface and Verification.AxiomAudit. Give public
+  statements docstrings with exact conventions, evidence and limits.
+  Prefer explicit hypotheses. For a missing classical theorem only,
+  isolate any interim import with pinpoint citation, dependent terminals,
+  exact axioms and removal plan. No unchecked data or project conclusions.
+- [ ] Guarded leaf builds then aggregate and exact trace. Compare
+  elaborated types and every declaration's printed axiom list. Map
+  statements and proofs to the same semantic labels via the approved
+  macros and hashed claims. Keep assumptions, method and gaps visible.
+  Exercise drift tests, source and captured-log modes and reader views.
+  Separate certificate correctness from semantics and completeness.
+- [ ] Freeze for named directed review. Verify actual model and run ID
+  from execution records. Record findings, fixes and recheck. For cold
+  review use a fresh verified Astra or Fable with full journal brief
+  per AGENTS.md. Keep independent contexts distinct from model diversity.
+- [ ] Review owned closure, clean guarded replay, dated report with
+  ej + tt and mystery ledger, discovery check, c check and scoped commits.
