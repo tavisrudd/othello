@@ -1,0 +1,48 @@
+#+title: C1785 · Review evidence and portfolio handoff
+#+date: 2026-12-16
+
+Tavis requested local release preparation by a subagent and authorized
+the guide owner to refer to the result. Sol prepared the standalone
+paper. The guide owner confirmed exclusive portfolio access for this
+registration, then received the verified title, result, scope, target
+paths and deployment status. The phase-state work has no overlapping
+file ownership. No changes to ame_lu or other manuscripts.
+
+* Review evidence
+:PROPERTIES:
+:ID: org:01a28093-3e4a-76ed-96a5-dcc24aed25b3
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+
+Prior review and approvals in [[file:../C1781/review.org][C1781]] and [[file:../C1781/checklist.org][checklist]].
+Read-only local thread metadata confirmed gpt-6.3-astra for all four
+independent readers. The first two received the cold paper at 6ffc298d6,
+then the calibration. The last two compared e7da22364 and 6ffc298d6
+blind. Their three clarifications appear in the final draft 5fce08f90.
+
+- Mathematical · 01a2808b-b233-7171-92bb-6e25fd2f9497
+- Literary · 01a2808b-c8df-7d43-a61b-5184d621394c
+- Specialist · 01a2808e-258d-7172-b029-61a1d8863b36
+- Adjacent · 01a2808e-3d27-7961-a702-9678e88a26ea
+
+* Portfolio
+:PROPERTIES:
+:ID: org:01a28093-3e4a-76ed-96a5-dcc131d374bc
+:ADDED: [2026-12-16 Wed 13:37]
+:END:
+
+Authority 6cc80963f and local math-papers-summary 5bb1221.
+The title and verbatim abstract come from the reviewed README. The
+portfolio has 82 preprints in 78 paper repositories at registration.
+The summary checker passed. Rendered the map in Firefox with Mermaid
+11.12.2. Inspected the new node and marginal tests connection in
+Quantum Information and Linear Recovery. Compared the three catalogue
+files byte for byte after synchronization. The mirror tracks .nojekyll.
+
+Verified the local paper tag v0.1.0 at d35a7e2 and identical PDF
+6af68449868cef79b22f886c6c24f283ef689cdb7176108ff561ef5df2354937.
+Guide target title links to https://github.com/tavisrudd/ame-verification
+and the theorem to https://tavisrudd.github.io/ame-verification/main.pdf#page=2.
+Both addresses returned 404 before deployment. No public DOI, push,
+release, Pages activation or journal submission by this session.
+Tavis controls those actions and confirmation of the author disclosure.

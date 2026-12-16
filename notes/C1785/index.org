@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1785
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested release prep in a sub and subsequent reference by the guide agent.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 13:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 13:38]
+  Note: Local v0.1.0 d35a7e2 and catalogue 5bb1221 ready. Guide owner notified, deployment with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,10 +39,17 @@ Prepare ame-verification for local standalone release and coordinate references
 
 Notes C1785, lane state, papers/ame-verification, scoped release tooling metadata if required, and matching local mirror only. No remote action.
 
-* TODO Prepare ame-verification for local standalone release and coordinate references
+* DONE Prepare ame-verification for local standalone release and coordinate references
 :PROPERTIES:
 :ID: org:01a28090-448e-7734-8978-80d80552668c
 :ADDED: [2026-12-16 Wed 13:34]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
 
 Sol owns release preparation, checks and report. Parent coordinates reference with the guide owner and closes this card. See [[file:../C1781/review.org][review]].
+
+See [[file:release.org][verified local release]] and [[file:coordination.org][portfolio and guide handoff]].
