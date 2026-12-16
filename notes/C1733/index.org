@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1733
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1731 gives a definite triple count equivalent to a square moment at 349. The residual rank argument needs one nonzero moment.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 07:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 08:18]
+  Note: Reduced valuation gate met. Square unevaluated. C1737 takes the strict ray quotient.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -38,10 +42,15 @@ Private notes/C1733 only. Target a nonzero square moment,
 a proved vanishing obstruction or a rigorously reduced valuation
 test with explicit local normalizations. No paper edits.
 
-* TODO Test the corrected ternary period at exact cyclotomic order two
+* DONE Test the corrected ternary period at exact cyclotomic order two
 :PROPERTIES:
 :ID: org:01a27d8f-f3d3-7704-90f8-2106e286fb8d
 :ADDED: [2026-12-15 Tue 23:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 08:18] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Test whether the weighted Gram coefficient can be computed
@@ -80,3 +89,5 @@ Noninjective maps have coefficient zero. These hand
 reductions remove the incidence eigenvalue from the
 residual inputs only. They are insufficient for exact
 higher-order valuation calculations.
+
+See [[file:2026-12-16-report.org][the dated report]] for evidence, limits and disposition.
