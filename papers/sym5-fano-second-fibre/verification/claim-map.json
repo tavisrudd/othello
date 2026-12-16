@@ -4,15 +4,36 @@
     "declarations": [],
     "imports": [
       "heights",
-      "family"
+      "family",
+      "NewtonThorne"
     ],
     "evidence": [
       "comparison"
     ],
     "objects": "The ordinary central second derivative and the quotient by the primitive period and the two full-trace heights on the three-halves fibre.",
-    "hypotheses": "(H1) the finite height coefficients (computed, recorded in the pinned heights supplement, proved in no manuscript) and the real Green enclosures; (H2) the native enclosures of the truncated sums and their coefficient tail; (H3) the identification of the PARI/GP local data with those of the Newton-Thorne automorphic representation, giving continuation, the even functional equation and contour decay.",
+    "hypotheses": "H1 uses the recorded finite height coefficients and real Green enclosures. H2 uses the retained truncated sums and their tail bounds. Section on local parameters supplies H3 using the imported analytic theorems.",
     "conclusion": "Direct enclosures, relative error below 1.13e-6 and exact order two conditional on central vanishing.",
-    "cautions": "Neither an unrestricted rational identification nor central vanishing follows. The native execution and Green transports are imported computational evidence.",
-    "statement_sha256": "de2e71fc28cec1eb02e22fff7a26aeb7c421f9b3e4b3236b2e8e6adc18017d41"
+    "cautions": "The direct interval alone leaves the order open. See thm:order for the graph and reciprocity proof.",
+    "statement_sha256": "fb234f28f8af14957a2e7d262361aae34016f173ea0e840fe2ae17d874f40ea3"
+  },
+  "thm:order": {
+    "coverage": "absent",
+    "declarations": [],
+    "imports": [
+      "family",
+      "Rudd",
+      "continuation",
+      "NewtonThorne"
+    ],
+    "evidence": [
+      "comparison",
+      "graph",
+      "companion"
+    ],
+    "objects": "The fifth symmetric power of the curve at u = 3/2, in arithmetic normalization with centre three.",
+    "hypotheses": "Fixed-line measurements at 257, truncated twist sum at 990000000, and direct finite derivative and scalar sums at 14600000000. H1 additionally for the quotient.",
+    "conclusion": "Central order two and 19.92975911145 < L″(3) < 19.92975914633. With H1, relative error below 9e-10 against 405/29^3.",
+    "cautions": "One Selmer direction at 89. The proof requires the changed-prime argument. Finite sums are computational inputs. No claim of an upper bound of two or exact rational equality.",
+    "statement_sha256": "3fe11790f26d9012ea834d69c2386439fb62d643c599749a31d5d118e73b4944"
   }
 }

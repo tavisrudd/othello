@@ -1,0 +1,412 @@
+\section{One nonzero class at 89}\label{sec:graph}
+
+We use \(T=\Sym^5 T_{89}E(-2)\) and \(V=T[1/89]\).
+It is enough to detect half of the direct trace \(A\), since two
+is a unit at \(89\). We use the construction of~\cite[Theorems
+3.2 and 6.4]{Rudd}. We give the checks that allow the graph
+calculation to change both its reduction prime and its coefficients.
+
+\paragraph{The representation.}
+The discriminant is \(2^{10}3^{10}29^3\). At \(29\) the cubic
+has a double root \(15\), with squared tangent slope \(45\equiv16\).
+Thus the reduction is split multiplicative, the curve is non-CM
+and the Tate parameter has valuation three. Its inertia supplies
+a transvection on \(E[89]\). At seven the equation reduces to
+\(y^2=x^3+2\), with nine points including infinity. The trace is
+\(-1\), and the Frobenius discriminant \(-27\) is nonsquare modulo
+\(89\) since \(89\equiv2\bmod3\). Thus a conjugate transvection
+has a different fixed line. Their powers give both elementary
+groups in the basis of the two lines. The cyclotomic determinant
+gives the full image \(\mathrm{GL}_2(\mathbf F_{89})\).
+
+\paragraph{The finite condition.}
+The markings at \(z=261\) and the elliptic quotient are those
+of~\cite[Proposition~8.1]{family}. The signed projector and the
+average over the markings have denominators dividing \(2\cdot5!\).
+The elliptic projectors leave only geometric degree five.
+The permutation sign cancels the Koszul sign, so the degree-five
+summand with twist three is \(T\). The Hochschild--Serre edge
+gives \(x=\mathrm{AJ}(A/2)\in H^1(\Q,T)\).
+At \(89\) take the cycle closure on the fifth power of the smooth
+proper elliptic model and reapply the relative projector rationally.
+It kills geometric degree six. The good reduction regulator theorem
+used in~\cite[Theorem~6.4]{Rudd} gives the crystalline condition
+on the summand. Away from \(89\), apply~\cite[Lemma~3.1]{family}.
+After semistable reduction, purity in the good case and the
+invariant line \(\Q_{89}(3)\) in the split multiplicative case
+exclude invariants. Tate self-duality, local duality and the Euler
+characteristic then give zero rational first cohomology. Thus \(x\)
+is finite for the inverse image of the rational finite conditions.
+Since \(-I\) acts by negation, \(V/T\) has no invariants and
+\(H^1(\Q,T)\) injects into \(H^1(\Q,V)\).
+
+\paragraph{The measurement.}
+At \(p=257\) the two markings reduce to \(s=\pm2\).
+The geometry checks in \path{verification/graph} give smooth
+marked threefolds, transverse discriminant components, and
+nonempty incidence charts. The two root discriminants reduce to
+\(29,89\), both units at \(257\). N\'eron extension on the
+smooth Fano schemes identifies the specialized maps with the
+chord maps on the charts. Smooth proper base change and proper
+pushforward identify the specialized edge with unramified
+localization. Intersecting with the two Frobenius graphs now gives
+the Kummer class of the elliptic sum of the resulting divisor.
+
+Both the root curve and \(E\) have \(267=3\cdot89\) points.
+The elliptic roots modulo \(89\) are \(1,p\), with \(p\) of
+order \(44\). Only the monomial with two \(p\)-slots survives
+in the twisted fifth coinvariants. The graph contraction on the ten
+placements is \((p-1)^2/10=21\bmod89\), a unit already included
+in the measurement.
+
+For the two-trace identity of~\cite[Theorem~6.4]{Rudd}, the
+deleted permutation representation is absolutely simple by
+double transitivity and \(89\nmid60\). The degree \(16\) of the
+intersection specializes, giving cup scale four. The star
+determinant \((6\gamma^5)^2\), \(\gamma^2=4\), and exterior-square
+index two are units. Projecting both legs away from the trivial
+and deleted constituents leaves no geometric degree-three term
+in the diagonal calculation. Thus its arithmetic lift is unique.
+The odd group order kills the triangle constants. The based-star
+correction cancels by the two equal cross terms for distinct
+indices, cohomological dimension one and
+\(H^1(\mathbf F_p,\mu_{89})=0\). The tensor identity on the
+conjugation and exterior coordinates specializes because
+\(5p^2+6p+5\equiv0\bmod89\). This gives the negative of the
+measured tensor. The cup scale and subtraction of the inverse
+give the multiplier \(-8\).
+
+For each sign the fixed lines of the permutation composed with
+Frobenius are simple since the differential of Frobenius vanishes.
+Here are the counts and the logarithms of the primary components
+on \(y^2=x^3+52x+172\) relative to \(G=(1,15)\) of order \(89\).
+The image lists and slots start at zero.
+\[
+\begin{array}{crrr}
+ \text{Permutation}&\text{Slot}&\text{Lines}&\text{Logarithm}\\
+ 013254&2&69495&65\\
+ 120534&0&63552&53
+\end{array}
+\]
+The computation doubles edges and triples their sum to kill the
+prime-to-\(89\) component, then divides the logarithm by six.
+Thus each marking and their mean give \(-8(65+53)=35\bmod89\).
+The isogeny with kernel abscissa \(3(z-5)(z+27)\) contributes
+its degree in each contracted pair by duality and commutation
+with Frobenius. Apply \([9]\) after the normalized three-isogeny
+on the last factor, then divide the coordinates on the quotient
+with coefficients \((146,209)\) by \(96^2,96^3\).
+This sends \([35]G\) to \((191,211)\) on \(E\).
+The point has order \(89\) and \(89^2\nmid267\), so its Kummer
+class is nonzero. This proves that \(x\) is primitive and nonzero
+rationally.
+
+\section{Changing the coefficient prime in reciprocity}\label{sec:transfer}
+
+\begin{proposition}\label{prop:transfer}
+If \(L(3)L_{-8}(3)\ne0\), then \(H^1_f(\Q,V)=0\).
+\end{proposition}
+
+\begin{proof}
+We specialize the proof of~\cite[Theorem~6.19]{Rudd} through its
+rational vanishing step. We give the changes in the order of
+that proof. The dimension seven in the
+packet calculation is independent of the order of the
+auxiliary scalar. The latter will be eleven.
+
+\paragraph{The field and the class.}
+Put \(K=\Q(\sqrt{-2})\). The arithmetic argument \(s\) corresponds
+to \(s-5/2\) in the unitary normalization. The two nonzero values
+therefore supply the seeds with exponent five and characters
+\(1,\chi_{-8}\) in~\cite[Theorem~1.1]{continuation}. The prime
+\(89\) is admissible by Section~\ref{sec:graph}. Choose a sufficiently
+late totally real cyclic field \(k\) of degree \(89\) splitting
+\(2,3,29,89\) completely, and set \(F=kK\). All \(178\) factors
+of the central value over \(F\) are nonzero. Since \(89\equiv1\bmod8\),
+all completions at \(89\) are \(\Q_{89}\).
+
+The closed derived elliptic image contains
+\(\mathrm{SL}_2(\Z_{89})\). Indeed it surjects onto the residual
+special linear group. For an elementary nilpotent \(N\) a lift of
+\(1+N\) has \(89\)th power \(1+89N\bmod89^2\), since the
+first-order insertion terms sum polynomials of degree at most two
+over the residue field. Conjugates span the traceless layer and
+successive powering gives all deeper layers. Abelian restriction
+preserves this group. Unramifiedness at \(89\) preserves the
+cyclotomic determinant, hence \(F\) is disjoint from the elliptic
+division tower. The fifth power stays absolutely irreducible over
+\(F(\mu_{89})\). An order-\(89\) self-twist in rank six is excluded
+by determinants. A quadratic self-twist at the next step would
+force trace zero at an inert good prime acting trivially on
+\(E[89]\), contrary to trace six modulo \(89\). This gives the
+cuspidal base change of~\cite[\S6.13]{Rudd}.
+
+Suppose a nonzero rational finite class exists. Scale into \(T\)
+and subtract a coboundary to achieve the largest possible depth
+of divisibility. Otherwise the nested closed sets of correcting
+vectors in compact \(T\) have a common point and the class is zero.
+Divide to obtain a primitive cocycle \(z\). Division on the image
+is continuous by compactness. At every depth the subgroup \(G_F\)
+fixes only zero on \(T/89^nT\), since \(-I\) acts by negation.
+To check injectivity of restriction, subtract the coboundary of
+the vector correcting the restriction. Evaluating the remaining
+cocycle at \(hg=g(g^{-1}hg)\), \(h\in G_F\), shows that every
+value is fixed by \(G_F\). Thus \(z\) stays primitive, even though
+\(89\) divides the extension degree.
+
+\paragraph{A fixed period.}
+Use the splitting character of~\cite[\S\S6.12--6.13]{Rudd}.
+The only units of \(K\) are the two signs. Extend the quadratic
+unit character at two through a finite quotient, with trivial unit
+characters elsewhere. The infinite sign cancels its value at
+\(-1\). Extend over the ideal classes and pull back by the norm
+from \(F\). The split pairs at \(89\) have inverse unramified
+components. Use dual lattices and the split local lift there.
+Keep all these places hyperspecial and take ideal representatives
+away from them. Include the representatives, ramification, bad
+reduction and neatness data in the fixed support.
+
+In the first descent of~\cite[Lemma~6.7]{Rudd} use a separate
+completely split prime with determinant one modulo \(89\) and
+elliptic diagonal generator and inverse. The six exponents
+\(\pm1,\pm3,\pm5\) are distinct modulo \(88\). Thus the coroot
+tests hold in each of the \(89\) blocks. With the common multiplier
+and the \(K\)-line the adjoint factors form one transitive orbit.
+The ordinary lower bound is \(9\cdot89\), forcing all real degrees
+to be nine. Keep one nonzero definite projection and use the
+vacuum and second real index at every embedding.
+
+Take \(a=3\bmod89\). Its powers at \(8,11,22,44\) are
+\(64,37,34,-1\), so its order is \(88\).
+Choose \(t>1000\) split in \(F\) outside the fixed support with
+elliptic scalar \(a^8\). Both scalar and determinant have order
+eleven. Thus \(89\nmid D=t^6-1\). Impose the character of order
+\(D\) at every place above \(t\). The translates with fixed outside
+data surject onto the irreducible tensor of local factors by the
+nonzero pairing. All six inertial lines survive, and the
+\(D/(t-1)\) power of the tame generator gives a scalar of order
+\(t-1\). Include all factors above \(t\) and \(89\) in the line
+multiplication. This fixes the period before any choice of depth.
+The labelled weights of~\cite[\S6.13]{Rudd} are unchanged.
+At the chosen embedding add one to \(\{-1,0,1,3,4,5\}\) and
+twist by three, obtaining \(\{-3,-2,-1,1,2,3\}\) at both labels
+using the conjugate arguments at the other. The distinct inertia
+characters force zero monodromy at \(t\).
+
+\paragraph{The moving place.}
+Let \(\alpha\) lift \(a\) by Teichm\"uller and
+\(u_n=1+89^n\), \(n\ge1\). In the nontrivial coset over \(k\)
+prescribe \(u_n\operatorname{diag}(\alpha^3,\alpha^2)\bmod89^{n+1}\).
+On the elliptic kernel at this depth over \(F\), the translations
+of \(z\) fill \(T/89^nT\). Indeed central \(-I\) kills first
+cohomology of the finite image on \(T/89T\), so the primitive
+reduction restricts nontrivially to the kernel. Irreducibility
+and Nakayama give the assertion. For elliptic roots \(b,c\)
+the last monomial \(c^3/b^2\) has value \(u_n\). Translating
+before squaring changes that coordinate by twice an arbitrary
+value modulo \(89^n\). Make it a generator.
+
+In the kernel of the joint elliptic and affine data the tame
+generator at \(t\) is present by unramifiedness of \(z\).
+The \(11\cdot89^j\) power of a Frobenius lift belongs to the
+kernel for large \(j\), since the kernel of residual elliptic
+reduction in the finite affine image is an \(89\)-group.
+This power still cycles the six lines. In the polarized square
+argument of~\cite[Lemma~6.8]{Rudd} we must avoid all \(88\)
+nonzero residues. The exterior traces have exponents from
+\(-1\) to \(1\) in each torus variable. With the discriminant
+of degree ten the bound becomes \(98\) in each direction.
+A collision on the cyclic subgroup would give
+\[
+ \sum_{i=0}^5 c_i t^i\equiv0\bmod D,\qquad |c_i|\le196.
+\]
+The absolute value is at most \(196D/(t-1)<D\).
+Successive reduction modulo \(t\) forces every coefficient
+to vanish. The remaining block calculation uses at most six
+letters and separable cycle polynomials of degree at most three.
+The square argument therefore gives six distinct odd roots
+outside the prime field while preserving the affine data.
+
+A degree-one Chebotarev place of \(k\) with these conditions
+lies above a rational prime \(p\) split in \(k\) and inert
+in \(K\). At the selected place \(w\) of \(F\) the six
+arithmetic roots on \(T\) and the residue size \(Q\) satisfy
+\[
+ \lambda_i\equiv u_n^2\alpha^{2i}\quad(0\le i\le5),\qquad
+ Q=p^2\equiv u_n^4\alpha^{10}\pmod{89^{n+1}}.
+\]
+Both \(1-\lambda_0\) and \(Q-\lambda_5\) have valuation exactly
+\(n\) in \(89\)-units. All other differences in the respective
+determinants are units. The localization generates the unramified
+line modulo \(89^n\). Both \(a^2\) and \(a^{10}\) have order
+\(44\), so only the last over the first gives ratio \(Q\).
+Also \(Q^i-1\) and \(p^i-(-1)^i\) are units for \(1\le i\le7\).
+The normalized even roots \(a^{\pm1},a^{\pm3},a^{\pm5}\)
+omit both signs of one and include just one pair \(p^{\pm1}\).
+Only the odd singleton contributes to the tensor match.
+
+\paragraph{The uniform bound.}
+These are the incidence and boundary tests
+of~\cite[Theorem~6.9 and Proposition~6.10]{Rudd}.
+In the split polynomial the extra \(88\) compact pairs use the
+full selected kernel in both paths. The tame generators supply
+six distinct nonidentity roots at each odd genericity test.
+The common multiplier, split matrix blocks and \(K\)-line with
+dual lattices give a reductive model at \(89\).
+At \(p\) the raised datum has reflex field \(F\), already Galois.
+Only one lattice changes. The other \(88\) places retain good
+models as in~\cite[\S6.13]{Rudd}. Translation identifies the
+invariant family with one fibre at a torus index, so its trace
+counts every component there once. Each additional compact real
+place forces signature \((3,3)\) in the odd functional, giving
+positive determinant ratio. The seven translates use the rank
+of the odd system and stay unchanged.
+
+In the connected-image argument of~\cite[Lemma~6.14]{Rudd}
+use \(C_{89}\rtimes C_{11}\) from upper translations and the
+diagonal with entries \(a^8,a^{-8}\). Its ratio has order eleven.
+If this were a section of the component group, the lifted Sylow
+\(89\)-subgroup in the torus normalizer would centralize the
+torus by the six-weight bound. A nontrivial central commutator
+would give an orbit of at least \(89\) eigenvalues.
+In the resulting abelian preimage seven distinct characters
+can be separated since \(\binom72<89\). Thus there are at most
+six, whose permutations cannot realize the required action
+of order eleven. The weight interpolation has \(88\) available
+values for degree five. In the multiplicity test one can arrange
+diagonal ratio \(a^2\) for a square determinant and \(a\) for a
+nonsquare one. In either case the six successive powers have
+exactly one missing predecessor. No nonidentity scalar preserves
+them. This gives the extreme-root and trace-algebra tests
+of~\cite[Lemmas~6.14--6.15]{Rudd}.
+
+Use the finite adjoint groups \(D_j\) of~\cite[Lemma~6.16
+and proof of Theorem~6.19]{Rudd}, testing all places above \(89\).
+After killing the moving inertia coordinate only fixed ramification
+remains. If every map to depth one had nonzero image, finite
+branching would give an integral class nonzero on reduction.
+It survives rationally since scalar invariants lift. The adjoint
+interval \([-5,5]\) has width ten below \((89-2)/2\), giving
+crystallinity in the same finite-level comparison. Descent uses
+the split completions. The adjoint vanishing theorem applied there
+has totally odd multiplier, \(\mu_{89}\not\subset F\), and adequacy
+by absolute irreducibility over \(F(\mu_{89})\) and \(89>2(6+1)\).
+This contradiction gives a depth \(j_0\) with zero reduction.
+Write \(e=v_\varpi(89)\) for the ramification index of the
+coefficient ring \(\mathcal O\), and \(d=\dim_{\mathbf F_{89}}D_1\).
+The injections of the dual conormal modules
+\[
+ \operatorname{Hom}_{\mathcal O}(I/I^2,\mathcal O/89^j)
+ \longrightarrow D_j\otimes_{\Z_{89}}\mathcal O
+\]
+commute with reduction. At \(j=1\) each cyclic summand contributes
+one socle dimension, giving at most \(d\) generators. A free factor
+or one of length at least \(ej_0\) would give a projection at depth
+\(j_0\) nonzero on reduction. Thus \(h_0=d(ej_0-1)\) suffices for
+the determinant argument.
+
+Kill the exceptional integral localizations away from \(89\)
+by \(89^b\). For fixed period valuation \(a'\), take
+\(en>a'+h_0+eb\). The singular coordinate of the integral
+reciprocity calculation pairs with \(89^bz\) at \(w\) with
+valuation exactly \(a'+h_0+eb\). Choose one additive character
+detecting this value and use it at every place. Finite orthogonality over
+\(\Z_{89}\) in \([-3,2]\) applies at all coefficient places.
+Unramified isotropy and the exceptional annihilator kill the
+remaining terms. The sole nonzero invariant contradicts global
+reciprocity.
+\end{proof}
+
+\section{The twist and the functional equations}\label{sec:local}
+
+For \(d=1,-8\) use the original curve and the twist with short
+coefficients \((-756,3267)\), respectively. Both are multiplicative
+at \(29\). By modularity and~\cite[Theorem~A]{NewtonThorne},
+their symmetric fifth powers are cuspidal with the prescribed
+local parameters at every place. Indeed in the geometric
+Frobenius convention the elliptic parameter is the local
+Langlands parameter times \(|\cdot|^{-1/2}\). Taking the fifth
+power, including monodromy, gives the shift by \(5/2\).
+Use compatibility of local \(L\)- and epsilon factors with this
+correspondence. Positive unramified rescaling leaves conductor
+and epsilon phase unchanged. We obtain the following conductor
+exponents, inverse Euler polynomials in \(X=p^{-s}\) and signs.
+\[
+\begin{array}{c|ccc|ccc|cccc}
+ d&a_2&a_3&a_{29}&P_2&P_3&P_{29}&w_2&w_3&w_{29}&w_\infty\\\hline
+ 1&18&10&5&1&1&1-X&+&-&-&+\\
+ -8&12&10&5&1&1&1+X&-&-&+&+
+\end{array}
+\]
+
+\paragraph{The additive primes.}
+Use the reference twist by \(-6\) at two, with coefficients
+\((-84,121)\), and by \(6\) at three, with coefficients
+\((-84,-121)\). At two put \(t^3=2,\ x=t^2 X,\ y=11+t^3Y\).
+The smooth reduction of
+\(Y^2+11Y=X^3-21t^2X\) gives good reduction over a tame cubic.
+At three the shift by one gives the Eisenstein polynomial
+\(t^3+3t^2-81t-204\) of discriminant \(3^4 29^3\).
+Its quadratic resolvent is unramified. At a root \(t\), put
+\(r=1+t,\ x=r+t^2X,\ y=t^3Y\). Then
+\[
+ Y^2=X^3+(3r/t^2)X^2+3(r^2-28)X/t^4 .
+\]
+Here \(v_t(3)=3\) and \(v_t(r^2-28)=1\), giving an integral
+equation with unit discriminant.
+
+At each prime the initial discriminant valuation four excludes
+good reduction over the base. Thus inertia on the determinant-one
+reference parameter \(U\) has order three. In each Galois closure
+Frobenius inverts inertia, so it exchanges the eigenlines and
+squares to \(-1\) on \(U\). The fifth-power monomial pairs of
+exponents five and one are copies of \(U\), and the middle pair
+is an unramified dual pair. Twist by the ratio character \(\chi\)
+to reach either curve. The two copies together have sign one
+by epsilon duality and trivial determinant. The middle pair
+contributes \(\chi(-1)\).
+
+At two the ratio square classes are \(-6,3\), of conductors
+\(2^3,2^2\), with values \(+1,-1\) at \(-1\) by the quadratic
+Hilbert symbol. Since \(U\) is tame and both characters are wild,
+the total conductor exponent is six times that of the character.
+At three both characters are tamely ramified and take value
+\(-1\) at \(-1\). The two-dimensional constituent of the cubic
+permutation representation agrees with \(U\) on inertia.
+The conductor--discriminant formula gives exponent four since the
+Eisenstein root generates the local integer ring. Tame twisting
+preserves the Swan exponent two and both copies still have no
+invariants. Thus the total exponent is \(4+4+2=10\).
+There are no invariant lines in either additive Euler factor.
+
+\paragraph{The other places.}
+At \(29\) the twist reverses split multiplicative reduction since
+\(-2\) is nonsquare. The single monodromy block has kernel dimension
+one and sign the negative of the unramified character at Frobenius.
+At infinity weights \(1,3,5\) give phase \(i^{2+4+6}=1\) and factors
+\(\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-1)\Gamma_{\mathbf C}(s-2)\).
+Thus both completed functions are even about three. Cuspidality
+gives entireness and the vertical strip bounds for contour shifting
+with Stirling decay.
+
+\subsection{Separating the companion from zero}\label{sec:companion}
+
+Take the symmetric smoothing of Section~\ref{sec:analytic} with
+\(N_0=2^{12}3^{10}29^5\) and cutoff \(M_0=990000000\).
+The retained sum for \(L_{-8}(3)\), including both equal arms,
+lies in \((0.50523797,0.50523798)\). This is a computational
+input. To check its sign after truncation, the kernel bound below
+with \(j=0,\sigma=12\) and \(|a_n|\le n^{5/2}d_6(n)\)
+bounds the two tails together by
+\[
+ 2\frac{12!\,13!\,14!}{2^{37}\pi^{36}}N_0^6
+ \sum_{n>M_0}d_6(n)n^{-25/2}
+ \ \le\
+ 26 N_0^6 M_0^{-45/4}\zeta(5/4)^6 .
+\]
+Indeed the gamma ratio is below \(13\) even on replacing \(\pi\)
+by three. Now \(\zeta(5/4)\le5\), \(N_0<5\cdot10^{15}\),
+\(M_0>9\cdot10^8\) and \(M_0^{1/4}>170\), so the bound is
+less than \(1/8\). Hence \(L_{-8}(3)>0.38\).
+The supplement in \path{verification/companion} checks a sharper
+tail by partial summation. The argument needs only the sign.

@@ -1,14 +1,62 @@
 {
   "family": {
     "citation": "family",
-    "pinpoint": "Proposition 7.1, A fibre outside the progression",
-    "used": "Definition of the two projected conjugate traces and independence of their seven-adic Abel–Jacobi classes.",
-    "conventions": [{"aspect": "fibre and basis", "requirement": "Use the direct and reciprocal markings on the common elliptic quotient.", "matched": "At z=261 the specialization rows on the two ordered traces are (4,3) and (0,5)."}]
+    "pinpoint": "v0.11.0, Lemma 3.1, Lemma 3.3 and Proposition 8.1",
+    "used": "Definition of the two projected conjugate traces and independence of their seven-adic Abel–Jacobi classes. Local condition away from 89 by the inertia argument.",
+    "conventions": [
+      {
+        "aspect": "fibre and basis",
+        "requirement": "Use the direct and reciprocal markings on the common elliptic quotient.",
+        "matched": "At z=261 the specialization rows on the two ordered traces are (4,3) and (0,5)."
+      }
+    ]
   },
   "heights": {
     "citation": "heights",
-    "pinpoint": "Propositions 2.1, 5.15, 7.8 and 7.9; sections on Green continuation and analytic enclosure",
+    "pinpoint": "v0.22.1, Propositions 2.1, 4.15, 6.8 and 6.9, section 4 on the one-way norm and section 5 on analytic enclosure",
     "used": "Height frames, transport normalizations, integral tangent basis and comparison at the seed.",
-    "conventions": [{"aspect": "normalization", "requirement": "Use full traces, absolute field-degree heights, the product polarization and the monomial de Rham basis.", "matched": "The named full traces give R. The positive-discriminant Betti basis gives the factor eight in the new period."}]
+    "conventions": [
+      {
+        "aspect": "normalization",
+        "requirement": "Use full traces, absolute field-degree heights, the product polarization and the monomial de Rham basis.",
+        "matched": "The named full traces give R. The positive-discriminant Betti basis gives the factor eight in the new period."
+      }
+    ]
+  },
+  "Rudd": {
+    "citation": "Rudd",
+    "pinpoint": "v0.10.0, Theorems 3.2 and 6.4, sections 6.6–6.9, Corollary 6.18 and proof of Theorem 6.19",
+    "used": "Specialization and regulator arguments, period, packet, integral comparison and reciprocal obstruction.",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "Check the coefficient, reduction prime and base field anew.",
+        "matched": "At 257 the graph has a unit contraction at 89. The order-eleven scalar and depth-independent bound replace the choices at 29."
+      }
+    ]
+  },
+  "continuation": {
+    "citation": "continuation",
+    "pinpoint": "v0.3.0, Theorem 1.1",
+    "used": "Real cyclic layer for both seeds.",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "Admissible prime and nonzero unitary central values.",
+        "matched": "Full mod-89 image, exponent five, characters 1 and the character of discriminant −8 under simultaneous nonvanishing."
+      }
+    ]
+  },
+  "NewtonThorne": {
+    "citation": "NewtonThorne",
+    "pinpoint": "Theorem A and definition of the lift in the introduction",
+    "used": "Cuspidal symmetric fifth with all local parameters.",
+    "conventions": [
+      {
+        "aspect": "application",
+        "requirement": "Non-CM regular algebraic cuspidal input.",
+        "matched": "Multiplicative at 29 for both curves, arithmetic argument s corresponds to s−5/2."
+      }
+    ]
   }
 }

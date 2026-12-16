@@ -9,9 +9,12 @@ bash verification/replay.sh
 The same script works from any directory. It requires Bash and Python 3.9 or
 later, uses the standard library, writes no files, and needs no network access,
 Git checkout, native evaluator or numerical kernel sources. A normal replay
-takes a few seconds. It checks every numerical artifact's SHA-256 and byte
-count against `numeric-manifest.json` before regenerating the bounded outputs.
+takes a few seconds. It checks the direct inputs against `numeric-manifest.json` and the new bundles against their own checksum lists before regenerating the bounded outputs.
 Any mismatch or missing artifact fails the replay.
+
+## Central order
+
+The [graph test](graph/README.md) checks the retained fixed-line data and transport. The [companion test](companion/README.md) checks the twist certificate, the two tails and the sharper derivative and quotient implications. The graph point contradicts simultaneous nonvanishing by the transfer proof. The twist interval locates the zero on the original factor. The implication from a central zero to the sharpened interval is checked separately from the proof that the zero occurs. These two steps use no height data. The final quotient uses the additional height inputs.
 
 ## What Is Recomputed
 
@@ -78,8 +81,7 @@ those fractions. The two target bands are
 and formal witnesses are consistency tests under the conditional leading-term
 formula, not computations of the unknown Selmer groups or cycle indices.
 A unique surviving bounded fraction proves neither rationality nor equality.
-The small scalar enclosure contains zero. It does not prove central vanishing
-or distinguish analytic order zero from two.
+The small scalar enclosure contains zero. The proof of vanishing uses reciprocity and the twist bound independently of this enclosure.
 
 ## Imported Computations and Trust Boundary
 
@@ -88,7 +90,7 @@ symmetric-power local data give conductor 317499070821433344, root number
 +1, real gamma shifts (-2,-1,-1,0,0,1), and bad Euler polynomials
 1 at two and three and 1-T at twenty-nine. Their exact provenance is retained
 in `analytic/sym5.local`. Analytic continuation, the functional equation and
-the coefficient bounds used by the evaluator are mathematical inputs.
+the coefficient bounds used by the evaluator follow from the local calculation and the imported automorphy results in the paper.
 
 The direct derivative certificate records cutoff 14,600,000,000, centre three,
 smoothing one, and ordinary uncompleted derivatives through order two. The

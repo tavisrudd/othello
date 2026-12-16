@@ -1,7 +1,7 @@
 {
   "title": "A Second Leading-Term Comparison for a Symmetric Fifth Power",
   "creators": [{"name": "Rudd, Tavis"}],
-  "description": "A certified leading-term comparison at the fibre u = 3/2 of a symmetric fifth-power family. The ordinary second derivative, primitive real period and height determinant give an interval containing 405/29^3 and excluding 289/17400. The comparison distinguishes candidates within a finite arithmetic search; it does not prove a rational identity or central vanishing.",
+  "description": "A computer-assisted proof of central order two for the symmetric fifth power at u = 3/2. A Fano cycle detected at 257 gives a nonzero 89-adic Selmer class. Reciprocity and one quadratic twist force the central zero. The argument uses finite graph counts and truncated series enclosures. With the additional height inputs the normalized leading coefficient agrees with 405/29^3 to relative error below 9 times 10^(-10). The exact quotient and Selmer upper bound remain open.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "license": "cc-by-4.0",

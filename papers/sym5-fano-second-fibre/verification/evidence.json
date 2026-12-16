@@ -2,6 +2,22 @@
   "comparison": {
     "role": "Dense derivative and scalar endpoints, native evaluation and trace-check receipts, finite and real height inputs, the period and regulator, moment refinement, rational enumeration and pairwise band comparison.",
     "checksum_manifest": "verification/numeric-manifest.json",
-    "commands": ["bash verification/replay.sh"]
+    "commands": [
+      "bash verification/replay.sh"
+    ]
+  },
+  "graph": {
+    "role": "Fixed lines, marked geometry and order-89 graph evaluation.",
+    "checksum_manifest": "verification/graph/SHA256SUMS",
+    "commands": [
+      "python3 -I -B verification/graph/check.py"
+    ]
+  },
+  "companion": {
+    "role": "Truncated twist interval, explicit tails and the derivative and quotient implications given a central zero.",
+    "checksum_manifest": "verification/companion/SHA256SUMS",
+    "commands": [
+      "python3 -I -B verification/companion/check.py"
+    ]
   }
 }
