@@ -65,7 +65,7 @@ Lift the order-seven prescription fixing the old ray fields
 and Kummer radicals for the zero symbols. Their normal
 compositum with the cyclotomic field is solvable over F,
 and the special linear group perfect. Use prime generators
-as in [[file:../C1722/split-two.org][the field check]]. All the commutators above still fix
+as in [[file:square.org][Why 349]]. All the commutators above still fix
 these fields, which are abelian over the cyclotomic base.
 Apply Chebotarev to the common finite normal closure, taking
 oriented degree-one representatives.

@@ -52,9 +52,9 @@ Suppose \(\dim S^+>2\), so \(\dim K\ge2\). Take any
 ordinary class b. Pairing with A forces its singular
 coordinate to vanish. Thus b is finite.
 
-For a normalized fresh table with constant x a sign
-projection of b, the negative linear coefficient t
-satisfies \(dt=\psi\cup x\). This follows from the
+Take the sign projection of a normalized fresh table with
+constant x the corresponding projection of b. Put t equal
+to minus the linear coefficient. Then \(dt=\psi\cup x\) by the
 Shapiro expansion in converse.org. For \(x=b^-\) use
 \(y=r\) in (1) of ray-pairing.org. Every exceptional
 term is zero, including w because r vanishes there.
@@ -136,7 +136,9 @@ column causes no difficulty.
 :ADDED: [2026-12-15 Tue 23:30]
 :END:
 
-Take the actual displaced level at d over 349. No
+Take the actual displaced level at d over 349. The prime
+29 splits in k and is inert on both branches in F over k,
+so inversion forces the unramified label to split there. No
 reciprocity conditions on the d-character beyond those
 in square.org are needed, and no norm at d is used.
 The constant of its table is the ordinary class for this
