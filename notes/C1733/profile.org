@@ -1,0 +1,150 @@
+#+title: C1733 | The coefficient vector over all 105 flags
+#+date: 2026-12-16
+
+* The unweighted period vanishes exactly
+:PROPERTIES:
+:ID: org:01a27f48-be75-75f0-91ea-3ce6a9700416
+:ADDED: [2026-12-16 Wed 07:36]
+:END:
+
+Assume the analytic order theorem of =sym5-fano-selmer=,
+=sections/06-analytic-order.tex=, and the fixed automorphic
+inputs of [[file:line.org][the theta line]]. Over
+\(F=\mathbf Q(\sqrt5,\sqrt{-3})\), the untwisted standard
+central value is zero. Indeed by Artin formalism it is
+the product of the rational values for \(1,5,-3,-15\).
+The first factor is zero, and all are finite by cuspidality
+and twisting. This uses the rational theorem of that paper,
+whose proof uses a different biquadratic field.
+
+Use [[https://arxiv.org/abs/2108.04064v3][Chen–Gan, Proposition 7.5]], cached SHA-256
+=9167f3e7c629f33f304a52f7b5ab456d9b6bc10c0c7019d7b64bf9d49208a355=.
+The input is cuspidal on the anisotropic group and generic
+at any good split finite place by temperedness. The surface
+H fixes a nondegenerate three-space in the six-space. Hence
+even a single nonzero H-period with trivial character
+forces nonvanishing of this central value, impossible.
+Volume conventions are irrelevant for this implication.
+The bracket is a finite sum of translates integrated over
+H up to a nonzero common scalar, since the sum of its paths
+is invariant by the compact H stabilizer. Thus the ordinary
+sum is *exactly* zero, including after any fixed graph
+displacements without weights. This does not kill the
+arithmetic extension at 71.
+
+For clarity, the path assertion can also be verified by
+writing the value at h as the bracket operator of
+[[file:projector.org][the projector note]] applied to g at h. The integration
+is over the entire H quotient. The compact invariance is
+required of the bracket vector after summing paths.
+
+* A single projective vector over the small field
+:PROPERTIES:
+:ID: org:01a27f48-be75-75f0-91ea-3ce5c0c24850
+:ADDED: [2026-12-16 Wed 07:36]
+:END:
+
+Fix a nonempty finite set of split marks and their cyclic
+labels of order 29. Take the actual displaced level at
+every mark, even when a particular character is trivial
+there. Let \(b_\beta(a)\) denote the sum of the exact
+bracket over source circles with joint label \(\beta\),
+with the flag a as variable. The coefficient field before
+adding the labels is \(K=\mathbf Q(\zeta_3)\). Use origins
+given by determinants, with the same conventions in every
+column.
+
+All these rows for all levels lie on a single line in
+\(K^{105}\), allowing the zero space. First apply the
+rank-one statement of line.org to every character on its
+own support. At a good split mark with trivial character
+on units, but with displacement retained, one must still
+check the line. In the original ambient frame use the
+indicator of the graph compact orbit on Gram identity,
+with no character on that compact. It extends to a
+compact-invariant Schwartz function by compact-open
+extension and averaging. Thus after contraction at this
+place the output is spherical once untwisted, just as
+for an undisplaced prime. The translation determinant
+contributes a scalar independent of a. This argument
+does not require the other labels to split there. The
+case of the trivial character on all marks has just
+been treated. Invert the finite Fourier matrix in
+characteristic zero, separately at every level. This
+puts the actual coefficient rows on the same line.
+A single nonzero such row defines it over K. No Fourier
+inversion is being asserted modulo 29.
+
+Take a primitive vector v of this line at 29 by scaling
+a row by a coordinate of minimum valuation. Then
+\[
+                b_\beta(a)=c_\beta v_a,\qquad
+                \sum_\beta c_\beta=0
+\]
+with integral \(c_\beta\), at every level. If all rows
+vanish the tests here are exhausted. Otherwise choose
+one coordinate of v equal to one. The valuation of any
+moment over all flags is exactly the valuation of its
+scalar moment, even if the initial row defining v had
+large common divisibility. In particular any flag where
+v is a unit works simultaneously whenever any of these
+tests succeeds. Finding such a flag requires information
+on the actual profile.
+
+* Which arithmetic vectors can occur?
+:PROPERTIES:
+:ID: org:01a27f48-be75-75f0-91ea-3ce4371c0caf
+:ADDED: [2026-12-16 Wed 07:36]
+:END:
+
+The preceding proof works for arbitrary finite variants
+at nonsplit primes when the period and all identifications
+are made at compatible levels with fixed column normalizations.
+For the following statement retain the 105 original columns
+and the same single Galois row over the residue field
+\(\kappa\) in [[file:../C1731/saturation.org][C1731]]. Use the same choice of primitive adjoint
+function for every column. Normalize every singular
+coordinate by that same comparison. Choices of individual
+bases at the various fresh primes can be arbitrary but
+fixed across columns.
+
+Write \(\rho_a\) for the reduction of \(v_a\). Suppose
+the exact profile is nonzero and normalize at \(a_0\)
+where \(\rho_{a_0}=1\). For the ordinary classes and
+eligible negative singletons of [[file:../C1731/mixed.org][the direct comparison]],
+\[
+                 b_a=\rho_a b_{a_0},\qquad
+                 z_{i,a}=\rho_a z_{i,a_0}.                    \tag{P}
+\]
+Here \(b_a\) denotes the ordinary arithmetic class and
+not the labelled definite row. If the exact profile is
+zero all these classes vanish.
+
+Indeed take the difference in (P) at the level of cycles,
+over the residue field. All its definite double moments
+at fresh mutually split transvections vanish by the
+line calculation. The two-edge proof is linear in this
+fixed combination. If a negative singleton of the
+difference were nonzero, reciprocity paired with r first
+forces \(A_i(r)\ne0\) at that prime. Then choose the
+positive Fano vector of w-coordinate one killed at i
+and apply affine interpolation at a second prime. The
+mixed moment would be nonzero by (3) of mixed.org.
+This proves the second assertion, and the first tame
+edge and interpolation now give the ordinary one using
+the vanishing of its negative part. These are the
+two-edge hypotheses, stronger than the short rank
+criterion. One may test a nonzero coefficient in a
+prime-field basis after forming the difference.
+
+Thus the ordinary test at 71 and the derivative tests at
+971 on these flags can share at most one linear functional
+even though the 105 flag classes are locally independent.
+In particular, under the two-edge hypotheses, existence of
+some nonzero quadratic test at benign marks is equivalent
+to having a nonzero ordinary or fresh-singleton witness in
+this family. Use [[file:../C1731/converse.org][the benign converse]] for the implication
+from the witnesses. Conversely normalize at the benign
+marks and commute their norms with a mutually split fresh
+mark, as in part 3 there. This statement does not single
+out 349 as a detecting mark.
