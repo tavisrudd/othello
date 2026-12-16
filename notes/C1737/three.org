@@ -1,0 +1,108 @@
+#+title: C1737 | Three coordinates after the norm test
+#+date: 2026-12-16
+
+* A gap of 699 depths
+:PROPERTIES:
+:ID: org:01a27f91-7319-7301-a32c-9e4f7d89c2fc
+:ADDED: [2026-12-16 Wed 08:56]
+:END:
+
+Use [[file:incidence.org][the incidence notation]] and write X for the kernel
+of A on reflected virtual units. It represents the
+rational M-classes relaxed at 29, with the earlier
+conditions elsewhere. Indeed the Kummer identification
+and the line map impose precisely this condition.
+Off 29 at good primes an inertia value is detected by
+all the line evaluations, and at 2 and 11 use the
+acyclicity of [[file:../C1733/lines.org][lines.org]].
+
+For x in X nonzero locally let i be its maximal local
+Kummer depth over U'. By [[file:mirror.org][the jump calculation]] the
+corresponding character on the local elliptic field W
+has break \(j=870-i\). All line evaluations are
+conjugate locally by inertia, up to invertible scalars,
+and together separate M. Thus j is the last nonzero
+unit grade for the homomorphism to M itself under
+local reciprocity. Its restriction there factors
+through the jth graded piece. The weights of that
+piece are \(j,29j\) modulo 840. They must meet
+\[
+              \{1,29,57,813,85,785\},
+\]
+the inertia weights of M, a set stable under
+multiplication by 29. In the range 1 to 869 exclude
+29 and 841 since they come from powers at depths 1
+and 29 respectively. The resulting possibilities for
+j, and by subtraction also for i, are exactly the list
+\[
+                   1,57,85,\quad 785,813,869
+\]
+as a necessary condition. No assertion of global
+realization is involved.
+
+In particular for X the finite condition \(i\ge785\)
+(including the zero class at infinite depth) is
+equivalent to vanishing in
+\[
+ D'=e_{\theta'}((\mathcal O_{U'}/P'^{86})^\times/
+                      ((\mathcal O_{U'}/P'^{86})^\times)^p).
+\]
+This is three-dimensional, by the same grades.
+For a virtual unit first divide out the pth power
+accounting for its valuation. This test is only for
+X. Applying it directly to all reflected units could
+admit classes at the intermediate depths.
+
+* An exact ordinary bound to aim for
+:PROPERTIES:
+:ID: org:01a27f91-7319-7301-a32c-9e4ed7aee5bb
+:ADDED: [2026-12-16 Wed 08:56]
+:END:
+
+Put \(a=\dim C/A C'\), \(k=\dim\ker(A:C'\to C)\),
+\(t=\mathrm{rank}(\bar B:E/pE\to E'/pE')\), and
+\(r=\mathrm{rank}(X\to D')\). The propagated residual
+group S before detector restrictions satisfies
+\[
+             \dim S=t+k-r=3+a-r .
+\]
+The first equality follows from incidence.org.
+For the second, the dual local conditions to the relaxed
+ones are strict at p, unramified at good primes away
+from p, and unique at the acyclic places. Here M is
+Tate self-dual by the determinant pairing on the fifth
+symmetric power (5! invertible). The strict-at-p group
+has dimension a by the ordinary version of the ray
+criterion. Indeed unramified characters at p on U
+vanish locally on the projected part since the unique
+prime is fixed, and the local line evaluations detect
+vanishing after restriction to W of prime-to-p local
+degree over the rationals.
+
+For clarity the Greenberg–Wiles dimension difference
+from Poitou–Tate gives 3. Both global invariants vanish,
+unramified local terms cancel their invariant dimensions,
+and at p the relaxed condition contributes 6 by local
+Euler characteristic and absence of invariants in M
+and its Tate dual. The real place subtracts 3 since
+complex conjugation has three fixed monomials. Therefore
+\(t+k=3+a\). This also gives an independent consistency
+condition on future class and unit calculations,
+\[
+         v_p(|C'|/|C|)=k-a=3-t.
+\]
+
+* Sufficient certificate
+:PROPERTIES:
+:ID: org:01a27f91-7319-7301-a32c-9e4df803858f
+:ADDED: [2026-12-16 Wed 08:56]
+:END:
+
+It suffices to bound a above by m and exhibit m+1
+independent images in D' from X. In particular one can
+use B of global units in U for all these witnesses,
+since AB=p. The rank-two lower bound, when invoked,
+is subject to its separate geometric inputs. With it,
+equality requires \(r=a+1\), hence \(a\le2\).
+No upper bound on a follows just from the three local
+coordinates.
