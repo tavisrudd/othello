@@ -1,0 +1,33 @@
+#+title: C1789 — Graph limits, December 16, 2026
+
+Replaces the placeholder in [[file:../C1628/follow-up.org][C1628]]. Proof public, Remark 3.11
+still in v2. Use one message to the three authors. [[file:checks.org][Checks]].
+
+* David de Boer, Pjotr Buys and Jeroen Zuiddam
+Subject: The Lovász theta question in Remark 3.11
+
+Dear David, Pjotr and Jeroen,
+
+I noticed that a result on periodic positive definite functions
+answers the Lovász theta part of Remark 3.11 in your paper on the
+asymptotic spectrum distance.
+
+At a rational ratio r ≥ 2, I get θ(Eᵣ) = 1/A(1/r), where A is the
+periodic Turán constant. The rational linear program of Gorbachev
+and Manoshina (Theorem 2, https://arxiv.org/abs/math/0211291)
+gives the identity by Fourier inversion and vertex transitivity.
+Ivanov’s continuity theorem (Theorem 1,
+https://doi.org/10.4213/mzm3369) then gives the left limit.
+
+What surprised me was how different the two sides are. At a reduced
+a/b > 2 the leading changes have powers 1 − 2/a from the left and
+1 + 2/a from the right, with explicit nonzero coefficients. I’ve
+written out the calculation and the finite sampling consequence here.
+
+https://doi.org/10.5281/zenodo.25256495
+
+Have you seen analogous one-sided rates for another spectral point?
+I’d be glad to compare notes.
+
+Best wishes,
+Tavis Rudd

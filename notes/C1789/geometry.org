@@ -1,0 +1,124 @@
+#+title: C1789 — Elliptic products and local heights
+#+date: 2026-12-16
+
+Private first-contact drafts for Tavis. Nothing sent. Check prior
+correspondence before using either. These are requests for specialist
+judgment. Neither reports an error or asks for a citation.
+
+* Olivier de Gaay Fortman
+Subject: Integral Hodge classes on elliptic products through codimension four
+
+Dear Olivier,
+
+I wanted to thank you for your work with Thorsten Beckmann on integral
+Fourier transforms and ask about the next case of a problem on products
+of elliptic curves.
+
+In a recent preprint I prove that every integral Hodge class of
+codimension at most four on a product of complex elliptic curves is
+algebraic. Remark 5.3 explains how your Fourier duality gives the
+corresponding result in dimension at most four. The argument also
+covers every degree if each non-CM isogeny class occurs at most nine
+times, with no restriction on the CM factors.
+
+The first case left open in the paper is codimension five on ten
+mutually isogenous non-CM curves. In codimension four I use two
+families of abelian subvarieties to supply classes missed by products
+of divisors. In the ten-factor case I don't know whether their analogues
+and products from smaller sets of factors generate the integral lattice.
+
+Do you know of another source of cycles that might help here, or of
+earlier work I should take into account? Even a brief pointer would
+be very welcome.
+
+https://doi.org/10.5281/zenodo.24801002
+
+With thanks and best wishes,
+Tavis Rudd
+
+* Walter Gubler
+Subject: A local height calculation on E^5 at 11
+
+Dear Professor Gubler,
+
+Would you be willing to take a look at a local intersection calculation
+at 11? I am computing the Beilinson–Bloch pairing of two codimension-three
+cycles on the fifth power of the elliptic curve 176c2. The cycles come
+from Fano surfaces of lines on cubic threefolds.
+
+The point I would most value your judgment on is Proposition 2.8.
+I use a signed count of crossings on the Tate skeleton to compute three
+local logarithmic means. In the rational frames of Theorem 1.1, only
+the second diagonal entry receives a finite contribution, (496/45) log 11.
+Are the multiplicities and signs in the passage from the displaced
+crossings to the local means justified?
+
+This particular coefficient cancels when I change frames for the
+archimedean calculation. The numerical agreement with the L-value
+therefore gives no independent check on it. If you have time for a
+second question, I would also appreciate your view on the passage
+from Gu’s global identity to the local terms in equation (3).
+
+https://doi.org/10.5281/zenodo.25258750
+
+Even a comment on one step would be very helpful.
+
+With best regards,
+Tavis Rudd
+
+* Decisions and holds
+- Replace the pre-posting and three/seven/eight language in C1318.
+  Theorem 1.2 also allows arbitrary multiplicities among four elliptic
+  curves. The first open case is stated relative to the paper. No
+  external open-problem or priority verdict is intended. No unpublished
+  manuscript or AI attestation is needed in this short note.
+- Keep the original real-multiplication question and proposed gift
+  separate. The draft's write-up link is a placeholder. No independent
+  verification, approved shareable attachment or refreshed permission
+  to offer publication rights is established by this check.
+- Replace the C1339 draft's 31 digits with the actual bound if adding
+  numerical context, |q/q₀−1|<5.08·10⁻⁴⁵, q=L″(3)/(2ΩR),
+  q₀=1/(2¹³·11³). The candidate was read from the enclosure. Neither
+  exact equality nor rational normalization follows. The separate
+  sym5-fano-selmer v0.10.0 claims central order two, whereas
+  sym5-fano-heights v0.22.1 computes the ratio independently of
+  vanishing. The local request needs neither an analytic premise nor
+  resolution of the Selmer argument. Do not present the frame-dependent
+  coefficient as an independent regulator check.
+- Search for subject lines and salutations in Markdown, Org and text
+  under C1318 and C1339 found only these two emails. No inbox check.
+  Original drafts preserved. Confirm salutation if unfamiliar.
+
+* Verification
+Zero full-text research reads. On 2026-12-16 the Zenodo REST API
+/records/{id}/versions for 24770028, 24852206 and 24802772 respectively
+returned the releases below first. The web viewer failed on the record
+pages. Direct API access succeeded. Matched each deposited ZIP to its
+record MD5, extracted the paper PDF and ingested into litcache. Each
+DOI below is its key. PDF SHA-256 and pdftotext locators follow.
+- elliptic-integral-hodge v0.4.0, 2026-12-03, 10.5281/zenodo.24801002,
+  partial, abstract, Theorems 1.1–1.2, Remark 5.3, ten-slot discussion
+  (1–20,35–40,54–63,796–804,2946–2958).
+  66af886130a67b2953fbcd6f9d3853d4be921a21a1769ef52a00e675abe28966
+- sym5-fano-heights v0.22.1, 2026-12-15, 10.5281/zenodo.25258750,
+  partial, abstract, Theorem 1.1 and frame note, local interpretation,
+  Proposition 2.8 opening and conclusion, final matrix discussion
+  (1–14,42–57,70–76,281–286,952–965,1055–1059,5796–5804).
+  2d03415a6e8b4370174769dd56d3b036a048c1a2205f3c67b3f9e6cbbd78935c
+- sym5-fano-selmer v0.10.0, 2026-12-16, 10.5281/zenodo.25303089,
+  partial, abstract lines 1–12 only.
+  ab894bfbed1be8828ab26734bb51403e8f658de2a784d626c4f29f56d6459041
+- Beckmann and de Gaay Fortman, published 2023, 10.1112/S0010437X23007133,
+  partial, cached Cambridge PDF, Theorems 1.1–1.2 and Lemma 3.2 opening
+  (67–81,85–93,393–402).
+  f866906d17ba67a72ab6e03786df6caa4ce440e96fec0e2136e133ed4c60afca
+- Gu, arXiv:2609.33223, partial, cached v2 PDF, Theorem 1.3 (67–78).
+  Live https://arxiv.org/abs/2609.33223 showed v2, 2026-10-02.
+  e0415711f5181a2bab22fdb8c6881a608d9056a55992eb5be53098dfbea2ca73
+
+Local comparison at f2644cf950758a27fcc02910e6038563021ec0bb,
+notes/C1318/draft--email-to-de-gaay-fortman.md and
+notes/C1339/outreach/gubler-email.md in full. Respective local README
+checks, partial, elliptic-integral-hodge lines 1–39, sym5-fano-heights
+1–19 and 76–79, sym5-fano-selmer 1–20. Public PDF statements are
+the basis of both requests. No independent proof or computation replay.

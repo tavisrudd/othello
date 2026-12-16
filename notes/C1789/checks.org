@@ -1,0 +1,118 @@
+#+title: C1789 — Correspondence decisions and sources, December 16, 2026
+
+* Scope
+Private review of research emails found in the priority queue and
+author drafts in notes, including older dated Markdown. No mailbox
+access or sending. C1788 already reviewed on the same date. Excludes
+submission cover letters. Supersede the cited drafts for use, preserve
+the historical files. [[file:geometry.org][Geometry]] and [[file:contacts.org][arithmetic]] have their own
+source registers. This file records zero new full-text reads. No
+literature-wide absence, priority or erratum verdict.
+
+* [[file:cubics.org][Cubic letters]]
+Tavis confirmed Voisin has never been contacted. Send the short
+attribution request first if Tavis chooses. Keep the mathematical
+question separately. Tavis confirmed prior exchanges with Gong–Xu,
+KKPY and Tschinkel–Zhang. Retain both earlier openings. C1303 records
+agreement to cite by Gong–Xu. No duplicate request or assumed timing.
+The mathematical reply is conditional on the question still being live.
+
+December 16 metadata checks via https://arxiv.org/abs/{id} submission
+histories. Latest versions below. Partial reads via shared litcache
+pdftotext lines unless noted. SHA-256 follows the relevant key.
+- Voisin arXiv:2611.14417v3, Dec 13, lines 1–10,21–33,71–75,
+  115–126,210–220,868. Introduction still attributes the cubic result
+  to [15] Gong–Xu. Proposition 1.6 asks for the absence of a
+  cohomological decomposition and concludes a nonzero morphism.
+  Theorem 2.6(a) now adds the integral Hodge conjecture on X₀.
+  Compared the whitespace-token differences with v2 (Dec 2, [[file:../C1442/index.org][C1442]]
+  for prior read and hash). Do not suggest that the new hypothesis
+  applies to Proposition 1.6. Keep the attribution request independent
+  of the private question.
+  0490c66b989a03b4a5fe840977a3f09db301bc2808ba7981a3cb317262d16844
+- Gong–Xu arXiv:2609.21642, v1 Sep 18, lines 16–17, Theorem 1.1.
+  e9e7e390524950b10d2627efefd8d48a9bc471e0d0bf1943af1c54e3bcce787f
+  KKPY arXiv:2508.05105v2 Mar 6 and Guéré arXiv:2610.40811v1 Oct 29,
+  metadata only in this refresh. No general claim about integral
+  conservation. [[file:../C1309/draft--formal-kkpy-4-5-and-hodge-atoms.tex][C1309 draft]], abstract 60–83 and the review history
+  in [[file:../C1309/index.org][C1309]] supersede the description as unchecked. Leave analytic
+  claims out. The argument is private and no attachment was provided.
+- Carazolli, Cavenaghi, Katzarkov, Kontsevich and Martins,
+  arXiv:2610.06669v1 Oct 5, lines 1–6,206–214,1177–86,2759.
+  Address only the two correspondents from [[file:../C1303/index.org][C1303]]. Cite the formal
+  proof of Aug 25, not the earlier statement.
+  7e4acd27444323c440bc3079c0fd00e48dcdb19f1833882eda828ff8bbf9cb20
+- Tschinkel–Zhang arXiv:2608.20029v2 Aug 28, lines 766–778,
+  869–890. The (5.1) reference remains. Compare
+  cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex
+  1061–1098 and 1122–1129. Exact level for the two cubic threefolds,
+  upper bound only for Example 5.2. Keep the distinction.
+  4856b5b45325b56917df9c6d8c4a9341f13d7b9bf2628562c9fda0784ca07453
+- Zenodo API /records/{id} checked 22088961 Aug 25 v0.15.0,
+  22702749 Sep 11 v0.20.0. See C1442 for the dated evidence.
+  /records/{id}/versions/latest for 22088961,21937491,25221681
+  gives cubic-stabilization-m1 25256491 Dec 15 v0.25.1,
+  cubic-stabilization-irrationality 25259508 Dec 16 v0.15.0,
+  cycle-power-cusps 25256495 Dec 15 v0.2.0. Metadata only for
+  these API checks. Local README of cubic-stabilization-m1 32–44,
+  139–143,238. [[file:../C1308/report--reciprocal-polarizations.org][C1308 degree calculation]] lines 10–35 at ed24203ed and
+  [[file:../C1308/report--guere-and-reciprocal-partners.org][specific motive comparison]] lines 10–17 support the second note.
+  Use the explicit non-CM pair. Do not claim an integral birational
+  invariant, a published isogeny obstruction, or a result for all
+  rational parameters of a different pencil.
+
+* [[file:graphs.org][Graph limits]]
+- de Boer–Buys–Zuiddam arXiv:2404.16763, v2 Jun 13, partial
+  lines 1058–1063, Remark 3.11. No newer arXiv version listed.
+  22321687320721c3db937b2daaaf5587632d9a834494fb05373f80ac3d622ddf
+  [[file:../C1627/release.org][Release checks]], [[file:../C1627/finite.org][prior comparison]] and [[file:../C1624/theta-lit.org][partial source pins GM, I06, II10]]
+  plus cycle-power-cusps/main.tex lines 118–130,472–485. Restrict
+  the answer to theta, credit the older continuity result, give the
+  quantitative refinement. No claim to settle the spectrum question.
+- Supplementary web title screens, first five headers per search
+  including repeated hits. Metadata only, used for revision leads.
+  No reliance on unverified snippets. Exact searches follow.
+  - "asymptotic spectrum distance" "theta" "left-continuity" fraction graphs Lovasz Turan 2026
+  - "fraction graphs" "Lovász theta" continuity 2026 de Boer Buys Zuiddam "3.11"
+  - "Gopalan" "Yehudayoff" "Concentration for Limited Independence" erratum 2026
+
+* Other priority cards
+Use the earlier evidence for the cited passages. This refresh checked
+versions and print access. Direct arXiv histories via /abs/{id} on
+Dec 16, metadata only. The diagnostics below are scoped to those
+texts. No reason to describe an unchecked journal copy as defective.
+
+- [[file:../C1579/brendle-margalit.org][C1579 Brendle–Margalit]]. Retain the notation-only draft. arXiv
+  1410.7416v3 still current. Zenodo /records/25124246/versions/latest
+  still Dec 12. Both author PDFs downloaded from their cache URLs
+  yielded the same first 16 SHA-256 hex digits as the C1579 witnesses
+  (ca5ca1bd65e1ede8 and 45835c84f2c0f081). No new print claim.
+  Crossref metadata checks on both Crelle DOIs returned 429.
+- [[file:../C1580/mestre.org][C1580 Mestre]]. Keep the question about the twist over K before relying
+  on descent. 0902.3470v1 still current. DOI 10.1090/S1056-3911-2012-00589-X
+  returned 403. The cited 2013 text could already clarify this.
+- [[file:../C1582/yelton.org][C1582 Yelton]]. 1703.10917v5 still current. Wiley DOI
+  10.1002/mana.201800244 returned 403. Low priority, save the
+  subscript for an existing discussion. No separate email recommended.
+- [[file:../C1591/check.org][C1591 Gopalan–Yehudayoff]]. Retain the k=1 example and qualification
+  question. Theory of Computing v016a017 landing page and PDF checked.
+  PDF SHA-256 prefix 2a57ae3cd3e6d02e matches the earlier read. The
+  ECCC TR14-019 landing page returned after retry. No comment or
+  revision text in the tag-stripped response. Crossref /works/{doi}
+  metadata for this paper, Mestre and Yelton had no update-to or
+  updated-by entries. That does not establish absence of corrections.
+- [[file:../C1615/check.org][C1615 Gharibian–Rudolph]]. 2206.05243v1 and the underlying
+  1409.3182v3 still current. Keep the locality question tied to
+  the full preprint. The polynomial gap comment is secondary.
+  The ITCS DOI returned 404 at Crossref. Use C1615's partial
+  proceedings check for the distinction between versions.
+- [[file:../C1788/index.org][C1788 Prakash and He]] was separately checked today.
+
+* Older invitations
+- [[file:../2026-07-29-c696-daniel-litt-crossover-audit.md][Litt]]. Leave the review invitation shelved. 2604.20970v1
+  remains current (metadata only). [[file:../2026-07-29-c695-e6-minuscule-27.md][C695]] already recovers the
+  remaining fifteen lines, so the proposed premise is obsolete.
+- [[file:../2026-07-14-sadeh-thesis-request.md][Hirschfeld]]. Historical acquisition request about a 1984 source.
+  Keep on hold. No preprint revision check applies. This review
+  did not establish a current need to acquire the table or verify
+  current recipient details. Do not reuse the 'short paper' premise.

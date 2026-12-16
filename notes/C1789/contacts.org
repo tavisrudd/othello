@@ -1,0 +1,168 @@
+#+title: C1789 • Correspondence on the local and geometric inputs to sym5-fano-selmer
+#+date: 2026-12-16
+
+Private. Nothing sent. Tavis owns all contact. Zero full text reads.
+Eleven PDF witnesses read in part, three further journal records at
+abstract/metadata only depth. All seven live arXiv histories below still
+end at the versions used in the drafts.
+
+* Decisions
+1. C1557 is the most useful contact. The public v0.10.0 now derives
+   both incidence coefficients on pp. 70–71. Ask about those two points
+   together and cite the printed preprint version precisely. The
+   comparison with Theorem 5.7.8 is internal to the authors' paper.
+   Hold the journal attribution open. The published text is inaccessible
+   here. Keep the exceptional bundle, section and inertia questions from
+   the old draft in reserve. Their cases are separate from the two
+   coefficient calculations. Do not add the unipotent notation question
+   in the related deformation paper. Its proof gives the Steinberg pair,
+   and we have not verified the journal convention.
+2. C1566 belongs with C1557 for coordination. Hold the appendix query
+   until checking the final journal wording. If unchanged, ask separately
+   about descent of the frame. In the two-dimensional test from
+   notes/C1566/example.org the equation z^(p+1) = −a has no rational
+   solution over F_(p²) for a outside F_p. This tests the abstract
+   statement only. The relative frame used in rank six addresses the
+   twist in the actual application (C1554/raised-support.org, lines
+   93–103). Do not suggest that the application fails.
+3. C1556 remains a substantive local question. The current author page
+   at https://hpeng3538.github.io/ serves the same bytes as the older
+   MIT copy. Start with A.1.3 only. Keep A.1.1, the logarithm and
+   theta conventions for a later exchange. The public introduction
+   distinguishes the fixed-place assumptions and describes another
+   way of obtaining the summand at 29. Neither a local correction nor
+   this question alone would settle all the global hypotheses.
+4. C1558 remains a useful short indexing note. Keep the existing draft
+   in notes/C1558/contact.org. The discrepancy persists in the journal
+   statement. C1554/review-passages.org lines 126–138 uses the degree
+   in the proof. A reply would clarify the citation.
+5. C1563 is optional. C1554/hypotheses.org lines 108–119 places the
+   earlier doubling audit in the older argument. The author's publication
+   list identifies the proceedings version below. Check it before calling
+   this a print discrepancy. A question explicitly about v2 is safe.
+6. C1564 is optional and low priority. The wording persists in JEMS.
+   The direct argument removes the two local packet identifications on
+   the auxiliary hyperbolic group (C1674/2026-12-15-report.org lines
+   9–14). Retain the example in notes/C1564/contact.org as a question
+   about the scope of a definition. No objection to the multiplicity
+   theorem follows.
+
+Local comparison uses notes/C1556, C1557, C1558, C1563 and C1564
+contact.org and the cited notes at f2644cf950758a27fcc02910e6038563021ec0bb.
+The C1554 closeout predates the public revision. C1748/release.org
+lines 9–12 records the order of the two releases. The live Zenodo
+versions/latest endpoints for records 24802772 and 24882644 returned
+25303089 and 25303088 respectively. The second check verifies only
+the sym5-fano-family v0.11.0 tag and date, 2026-12-16.
+
+* Replacement drafts • private
+** C1557
+Subject: Two coefficients in Proposition 5.8.8
+
+Dear Professors Liu, Tian, Xiao, Zhang and Zhu,
+
+I have been working through the rank-six incidence calculation in
+arXiv:1912.11942v3. May I check two readings?
+
+In Proposition 5.8.8, for d = r − δ, should the component count be
+the product of p^(2i−1) + 1 for i = 1,…,d, as in Theorem 5.7.8?
+For d ≥ 2 this would give p³ + 1 in the second factor where I see
+p + 3. I see the analogous q + 3 in Proposition B.3.5(2).
+
+In (5.20), setting d = r − j, should the Chern index be d − 1?
+I get a d-dimensional intersection and the Lie line supplies one
+degree. My rank-six calculation is on pp. 70–71 of
+https://doi.org/10.5281/zenodo.25303089.
+
+Is this the intended interpretation, and is there a preferred
+version to cite?
+
+Many thanks,
+Tavis Rudd
+
+** C1556
+Subject: Frobenius lift in Lemma A.1.3
+
+Dear Dr Peng,
+
+May I check the choice of Frobenius lift in arXiv:2509.18615v1,
+pp. 52–53? The pairing uses a lift of ϕ = τc. If F₀ lifts the same
+element, F = tF₀ with t in I_E still acts on ξᵢ by inversion.
+Since F commutes with F², I get ξᵢ(F²)² = 1 and hence ξᵢ(F²) = 1
+for these odd-order characters. This appears to preclude avoidance
+even for B = {1}.
+
+Is the intention to keep the pairing lift but choose F₀ to be an
+arithmetic Frobenius lifting c and fixing R? I would then get
+ξᵢ((tF₀)²) = ξᵢ(F₀²) ξᵢ(t)², allowing the desired variation.
+
+Many thanks,
+Tavis Rudd
+
+** C1563
+Subject: Normalization in §2.4 of the IHÉS notes
+
+Dear Professor Li,
+
+In arXiv:2402.12159v2, §2.4, p. 6, I get the matrix coefficient
+integral from evaluating δ at zero for the raw Z_v(s₀). For the
+normalized integral I would expect an additional factor
+b_(2n,v)(s₀)/L(s₀+1/2, π_v × χ_v) from the preceding definition.
+Is this factor absorbed in a pairing or measure in the last display?
+I have been using the arXiv text and would also appreciate knowing
+whether the proceedings edition clarifies this.
+
+Many thanks,
+Tavis Rudd
+
+* Witnesses and limits
+Partial in every PDF row below. Keys identify the shared litcache.
+SHA-256 and text extraction line locators are given for each witness.
+The arXiv submission histories at https://arxiv.org/abs/<key without prefix>
+were checked directly on 2026-12-16. This is targeted version checking,
+not an exhaustive errata survey.
+
+- sym5-fano-selmer, 10.5281/zenodo.25303089 v0.10.0, 2026-12-16.
+  Introduction 356–370, incidence derivation 5006–5041,5048–5084.
+  ab894bfbed1be8828ab26734bb51403e8f658de2a784d626c4f29f56d6459041
+- arXiv:2509.18615 v1, 2025-09-23. A.1.3 statement, field,
+  characters and lifts 5069–5102,5148–5174,5180–5188,5197–5206.
+  795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+- PENG:polarized-mit, undated author PDF, A.1.3 lines 5202–5205.
+  New homepage PDF compared byte for byte with this cache copy.
+  ec254afc37a7afdec05c164961aca7f9ef3849d3e7c5ad97cb8015c20399aa8f
+- arXiv:1912.11942 v3, 2021-08-17. Theorem 5.7.8 opening 7343–7355,
+  Proposition 5.8.8 and (5.20) 8013–8037,8139–8173, Lemma A.1.4
+  statement 16764–16786 and Proposition B.3.5(2) 19137–19165.
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+- arXiv:2108.06998 v1, 2021-08-16. Corollary 2.3.7 and opening proof
+  473–486. fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a
+- 10.2140/ant.2016.10.1695, journal 2016. Theorem 5.9 statement
+  7941–7955, final diagram and Remark 5.10 opening 8018–8029.
+  f14f7b7f929c7d79d299b215bcbccfbe4a5b1fdfae61dd8587f3aefbdcf6415b
+- arXiv:1309.7620 v5, 2016-09-22. Same statement and final diagram
+  7791–7798,7865–7880.
+  97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0
+- arXiv:2402.12159 v2, 2025-03-08. §2.4 lines 348–372.
+  7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2
+- 10.4171/JEMS/1564, journal 2025. §2.1 p. 4776, (2.3) and first
+  bullet 385–406.
+  0ef48790281a8d8ee952f67d71dc39273f39149ca881faa8ca1a3f01b1afc860
+- arXiv:2103.07956 v3, 2024-10-21. Same passage 363–377.
+  e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5
+- arXiv:2008.01771 v2, 2021-10-10. §2.2 lines 116–137.
+  540624007ac68bd7bbd036bc01ed36c41b25408749d69d02867cad96cbd98274
+
+Abstract/metadata only, no PDF cached for these versions.
+
+- 10.1007/s00222-021-01088-4, Springer journal record. Subscription
+  preview, PDF redirect timed out. No inference about journal wording.
+- 10.1007/s10114-024-1409-x, Crossref title match for the deformation
+  article. Publisher PDF endpoint redirected. Journal text unverified.
+- 10.1090/pspum/112.3/02076, proceedings 112.3 (2025), 413–441 via
+  https://www.math.columbia.edu/~chaoli/ publication list, AMS PDF
+  request returned 403.
+
+Crossref /works/<DOI> metadata for the Springer incidence article,
+the ANT and JEMS articles and the AMS proceedings had neither update-to
+nor updated-by fields. These records cannot exclude corrections.

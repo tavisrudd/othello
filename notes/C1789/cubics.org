@@ -1,0 +1,145 @@
+#+title: C1789 — Cubic threefold correspondence, December 16, 2026
+
+Private replacements for [[file:../C1309/draft--email-to-voisin.md][the long Voisin draft]],
+[[file:../C1303/index.org][C1303]], [[file:../C1309/draft--reply-to-gong-xu.md][the December technical reply]] and
+[[file:../2026-09-07-tz-friendly-email-draft.md][the September Tschinkel–Zhang draft]].
+[[file:checks.org][Version checks and scope]]. Tavis confirmed on December 16
+that Voisin is a first contact and Gong–Xu, KKPY and Tschinkel–Zhang
+are existing exchanges. Keep the earlier KKPY thread addressed to
+Katzarkov and Kontsevich as in C1303. Tavis owns all sending.
+
+* Claire Voisin · recommended first email
+Subject: Independent proof of first-stabilization irrationality for cubic threefolds
+
+Dear Professor Voisin,
+
+I’m Tavis Rudd. I’ve been working on how much of a cubic threefold
+can be recovered after taking its product with a projective space.
+I was particularly interested in Theorem 1.3 of your paper on Fano
+threefolds, which recovers a very general cubic from its stable
+birational class.
+
+In the introduction to v3 you cite Gong and Xu [15] for the
+irrationality of X × ℙ¹ for every smooth complex cubic threefold X.
+Would you consider citing my independent proof alongside theirs?
+
+I posted the formal quantum D-module proof on August 25. The
+September 11 version also shows that birational first stabilizations
+of smooth cubic threefolds force an isomorphism of their rational
+Hodge structures on H³.
+
+August 25 proof — https://doi.org/10.5281/zenodo.22088961
+September 11 extension — https://doi.org/10.5281/zenodo.22702749
+Current paper — https://doi.org/10.5281/zenodo.21909943
+
+I used AI assistance in this work, as described in the paper.
+
+With best regards,
+Tavis Rudd
+
+* Claire Voisin · separate mathematical note, if a discussion is welcome
+Subject: A test pair for integral H³ after one stabilization
+
+Dear Professor Voisin,
+
+I have a question about the role of the decomposition of the diagonal
+in Proposition 1.6 of your Fano threefold paper. Could a birational
+map X × ℙ¹ ⇢ Y × ℙ¹ between first stabilizations of smooth cubic
+threefolds force H³(X, ℤ) and H³(Y, ℤ) to be isomorphic as integral
+Hodge structures, even after forgetting the polarization?
+
+I have a specific test case in the icosahedral pencil. Take the
+reciprocal parameters −11 and −729/11 in the X₀(3) coordinate.
+Both cubics admit a Chow decomposition of the diagonal. Their
+rational Hodge structures agree, and a nonzero map between their
+intermediate Jacobians is already available.
+
+In a separate calculation I get degree 3 times a square for every
+isogeny between the Jacobians. The elliptic factors are non-CM,
+and transporting the two equal-degree markings across a 3-isogeny
+on five factors contributes 3⁵. Changing the rational identification
+contributes a square. Conservation of integral H³ would therefore rule
+out birationality after one stabilization.
+
+Do you see a way to control the index of a correspondence induced
+by such a birational map? I’d be glad to send the short calculation.
+
+The pencil and the rational H³ result are in my paper and its
+companion, developed with AI assistance.
+https://doi.org/10.5281/zenodo.21909943
+
+With best regards,
+Tavis Rudd
+
+* Ludmil Katzarkov and Maxim Kontsevich · August 25 thread
+Subject: First stabilization of cubic threefolds in your October paper
+
+Dear Professors Katzarkov and Kontsevich,
+
+I’m following up on my August 25 message. In the introduction to
+“A quantum connection approach to rationality,” the paragraph
+describing Section 5 mentions Gong and Xu’s independent proof that
+Y × ℙ¹ is irrational for every smooth complex cubic threefold Y.
+
+Would you be willing to cite my paper there as well? The August 25
+version contains my formal proof. The September 11 version extends
+the argument to the seventeen rank-one Fano families and proves
+rational H³ conservation for the nine irrational families.
+
+August 25 version — https://doi.org/10.5281/zenodo.22088961
+Current paper — https://doi.org/10.5281/zenodo.21909943
+
+Best wishes,
+Tavis Rudd
+
+* Ting Gong and Shitan Xu · technical reply only if unanswered
+Subject: Re: The formal comparison in arbitrary rank
+
+Dear Ting and Shitan,
+
+Thank you for raising the arbitrary-rank question about KKPY
+Theorem 4.5. I’ve revised the formal argument and would be glad
+to compare it with your approach.
+
+The key step is to keep independent divisor parameters on the
+exceptional side. A Vandermonde calculation then gives injectivity
+for each center map. After passing to a common algebraically closed
+overfield, independent unit shifts separate the spectra. This lets
+one compare whole formal blocks, including their pairings, without
+a rank-two restriction.
+
+The draft assumes that the group action fixes the geometric
+Néron–Severi groups. The argument takes place over completed
+rings and leaves analytic convergence and global monodromy open.
+
+Would it be useful if I sent you the revised note? I’d especially
+like to compare where the two arguments need control of the
+higher-degree target coordinates.
+
+Best wishes,
+Tavis
+
+* Yuri Tschinkel and Zhijia Zhang · existing exchange
+Subject: Exact stabilization level for the two cubic examples
+
+Dear Yuri and Zhijia,
+
+Thank you again for looking at my papers. Zhijia, your comments
+on quantum D-modules helped me clarify the one-stabilization proof.
+
+I thought you might like the outcome for the two cubic threefolds
+from your type I₁ and I₃ constructions. Both have stabilization
+level exactly two over every characteristic-zero field. For the
+intersection of two quadrics in Example 5.2, the same surface
+argument gives an upper bound of two over ℚ.
+
+I also noticed a small cross-reference in Example 5.2(2) of v2.
+Should the reference to (5.1) point to the two quadrics immediately
+after it? The numbered equation describes the cubic surface before
+contracting the line.
+
+Here’s the updated paper.
+https://doi.org/10.5281/zenodo.25259508
+
+Best wishes,
+Tavis

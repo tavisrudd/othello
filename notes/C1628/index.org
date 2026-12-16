@@ -43,3 +43,8 @@ Private notes/C1628 only. Tavis controls contact after [[file:../C1627/index.org
 :END:
 
 See [[file:follow-up.org][version check, questions and proposed note]].
+
+2026-12-16. The proof is public as cycle-power-cusps v0.2.0,
+doi:10.5281/zenodo.25256495. Remark 3.11 remains in v2.
+[[file:../C1789/graphs.org][Updated draft with Turán references]] and [[file:../C1789/checks.org][checks]].
+The release condition is met. Tavis owns the contact decision.

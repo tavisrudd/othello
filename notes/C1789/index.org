@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1789
+:LANE:     priority
+:TODO_STATE: DONE
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests review of Voisin and other drafts, including revised public preprints. Private replacements only.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a280af-17c2-75c9-9b75-f2506e8a702a
+:ADDED: [2026-12-16 Wed 14:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 14:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 14:16]
+  Note: Refreshed author drafts and version checks. Voisin v3 attribution still open. C1442 and C1628 track contact decisions. Nothing sent.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+#+title: C1789 — Refresh author correspondence against latest releases and subsequent work
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a280af-17c2-75c9-9b75-f24f2737df17
+:ADDED: [2026-12-16 Wed 14:08]
+:END:
+
+Tavis confirmed Voisin is first contact. Gong–Xu, KKPY and
+Tschinkel–Zhang are existing exchanges. These files are private.
+Original drafts retained. No messages sent.
+
+1. [[file:cubics.org][Voisin, Katzarkov–Kontsevich, Gong–Xu and Tschinkel–Zhang]].
+   Recommend the first Voisin note alone. The integral H³ question
+   is a separate option. See [[file:../C1442/index.org][C1442]] and [[file:../C1303/index.org][C1303]].
+2. [[file:graphs.org][de Boer, Buys and Zuiddam]]. Public proof and Turán references
+   added. [[file:../C1628/index.org][C1628]] remains the contact record.
+3. [[file:geometry.org][de Gaay Fortman and Gubler]]. Both questions substantially changed.
+4. [[file:contacts.org][Arithmetic contacts]]. Prioritize the two coefficients in C1557.
+5. [[file:checks.org][Evidence, unchanged drafts and holds]], including the smaller
+   correction requests and earlier invitations.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a280af-17c2-75c9-9b75-f24e3e792449
+:ADDED: [2026-12-16 Wed 14:08]
+:END:
+
+Private C1789 records plus contact-status corrections on C1442
+and C1628. Compare public versions and local results. Preserve
+historical drafts. No manuscripts, releases or external contact.
+
+* DONE Refresh author correspondence against latest releases and subsequent work
+:PROPERTIES:
+:ID: org:01a280af-17c1-77dc-a92b-3f317fce3af9
+:ADDED: [2026-12-16 Wed 14:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:16] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:END:
+
+Version comparison, reasons for retaining or replacing each draft,
+source limitations and revised messages recorded above. Decisions
+on contact stay with Tavis and the original tracking cards.

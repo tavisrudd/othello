@@ -26,8 +26,10 @@
 :ADDED: [2026-12-11 Fri 17:54]
 :END:
 
-2026-12-11. Tavis is already in touch with Gong and Xu and is following
-up with Claire Voisin himself. This card tracks the outcome. The
+2026-12-16 correction from Tavis. He has never emailed Claire Voisin.
+Attribution has not yet been raised with her. He has corresponded
+with Gong and Xu, KKPY and Tschinkel–Zhang. [[file:../C1789/cubics.org][First-contact draft]]
+and [[file:../C1789/checks.org][v3 check]]. Tavis owns all contact. The
 independent overlap is known. No priority dispute is inferred.
 
 - [[https://doi.org/10.5281/zenodo.22088961][2026-08-25]] =cubic-stabilization-m1= explicitly asserts first-stabilization
