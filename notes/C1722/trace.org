@@ -1,0 +1,320 @@
+#+title: C1722 | A reversible parabolic test and one arithmetic connecting map
+#+date: 2026-12-15
+
+* The two compact lines
+:PROPERTIES:
+:ID: org:01a27d2c-2a6e-7115-bb56-22bbbc17280a
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Use [[file:depth.org][the local depth calculation]] at each type place. Write
+\(O=\mathbf Z_t,\ L=K_7,\ L^1=K_7(1),\ H=K_6\) embedded in the
+first block, \(K=K_{1,7}(6),\ K'=K_{1,6}(6)\). Here t has
+order seven modulo 29. Work over a splitting 29-adic DVR,
+enlarged to contain a square root of t. Write \(e_V\) for
+probability averaging over V only when its pro-order is a unit.
+All groups averaged below meet this requirement. L does not.
+
+Use the odd row representation in the normalized (6,1) induction
+\(I=i_P^G(\rho\boxtimes\mu)\) of [[file:../C1712/type.org][the type calculation]].
+Here \(\rho\) is the compact induction of D extended to
+\(Z_6 H\), with \(Z_6\) the centre of \(\mathrm{GL}_6\), and
+\(\mu\) is unramified. Dualize both factors if required.
+The proof works with unramified twists, with the integral
+assertion on any stable lattice in the resulting representation.
+Use left equivariance and \(\pi(g)f(x)=f(xg)\).
+
+Let J be the preimage of \(P(\mathbf F_t)\) in L, and U the
+preimage of its unipotent radical. Let \(J_v\subset J\) be
+the preimage of the subgroup whose six-block belongs to
+\(H_0=\operatorname{diag}(B_5^-,1)\), with the one-block free.
+Then
+\[
+ I^U=D,\qquad I^{J_v}=D^{H_0},\qquad \dim I^{J_v}=\dim I^K=1.
+\]
+Indeed \(I^{L^1}\) is finite parabolic induction of D times
+the trivial character, by the compact picture. U-invariants
+are supported on the identity cell. For any hyperplane other
+than the standard six-space, its intersection with that space
+has dimension five. Transvections adding this intersection to
+a complementary vector in the hyperplane belong to the radical
+and to the stabilizer, and induce the full (5,1) radical there.
+Finite cuspidality kills its invariants. The dimension for
+\(H_0\) is the reversed-basis case of the final rank-six
+calculation in depth.org. The dimension for K follows there
+from conjugation to depth three and the central units.
+These lines can be used in an irreducible quotient containing
+the K-line as well, by the inverse identity proved below.
+
+* A single translate between projectors
+:PROPERTIES:
+:ID: org:01a27d2c-2a6e-7115-bb56-22ba2181d1bd
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Set
+\[
+ d=\operatorname{diag}(t^{-5},t^{-4},t^{-3},t^{-2},t^{-1},1),
+ \quad s=(6\ 7),\quad g=s\operatorname{diag}(d,1),\qquad
+ T=e_K\pi(g)e_{J_v},\quad T'=e_{J_v}\pi(g^{-1})e_K.
+\]
+Then \(T'T\) and \(TT'\) are the same scalar unit on their
+respective lines. Thus the inverse costs only a unit.
+
+Take \(v\in D^{H_0}\), writing also v for its section of
+\(\rho\) supported on \(Z_6H\), with value v at 1. Let
+\(f_v\) be supported on \(P J\) with value v at 1 and
+\(J_v\)-invariant. Its restriction to J is given by the
+six-block modulo t. More explicitly this follows by factoring
+J as the compact parabolic times lower congruence unipotents.
+For \(k\in K\) write
+\[
+ h=sks=\begin{pmatrix}A&b\\ c&z\end{pmatrix}.
+\]
+Its sixth row is the sixth coordinate row modulo \(t^6\).
+The condition \(h\operatorname{diag}(d,1)\in P J\) is exactly
+\[
+                z\in O^\times,\qquad c_i\in t^{7-i}O
+                          \quad(1\le i\le6).
+\]
+Indeed the first six entries of the bottom row must belong
+to \(tzO\) after scaling, and the unscaled row is primitive.
+On this set \(A'=A-bz^{-1}c\) is Haar uniform in \(K'\).
+In the coordinates \(A',b,c,z\) the only additional constraint
+on b is \(b_6\in t^6O\). Reduction modulo \(t^6\) counts this
+set by a product of units at 29, and the full denominator
+\(\#(K\bmod t^6)\) is a unit as well. Denote the probability
+by u. Factoring off the lower unipotent with bottom left
+\(z^{-1}cd\) gives
+\[
+              (Tf_v)(s)=u\,\delta_P^{1/2}(\operatorname{diag}(d,1))
+                      e_{K'}\rho(d)v.
+\]
+The compact induction vector on the right after averaging
+is supported on \(Z_6 H d^{-1}K'\). At \(d^{-1}\) its
+value is \(u'v\), where
+\[
+        u'=[K':K'\cap d H d^{-1}]^{-1}.
+\]
+Indeed \(d^{-1}A'd\) has entries \(t^{j-i} A'_{ij}\).
+When integral it reduces into \(H_0\), by the last row
+condition on \(A'\), and a central multiplier of nonzero
+valuation is impossible by determinants. This proves the
+formula and \(u'\) is a unit.
+
+The support of \(Tf_v\) on L lies in \(P(O)sK\).
+If \(lks\operatorname{diag}(d,1)\in P J\) for \(l\in L\),
+the bottom row of lks is the last coordinate up to scalar
+modulo t. Thus the bottom row of l has primitive first six
+entries, since K preserves this condition. Conversely K is
+transitive on such primitive rows by right multiplication,
+using its six-block and upper column. This proves the support
+claim.
+
+Pair with the dual induced representation by integration
+over L with \(\operatorname{vol}(L^1)=1\), and counting
+\(Z_6 H\)-cosets for the inner pairing. This is the invariant
+induced pairing, scaled from probability measure on L.
+Normalize the two finite vectors to pair to 1. The old pairing
+is \(\operatorname{vol}(J)\), a unit. The new pairing equals
+\[
+  \operatorname{vol}(P(O)sK)\ u^2\,
+          \delta_P(\operatorname{diag}(d,1))\,(u')^2/u'.
+\]
+The inner sum has \(1/u'\) cosets and the integrand on the
+outer orbit is constant by compact parabolic equivariance.
+The ratio of volumes is
+\(\#\mathbf P^6(\mathbf F_t)-1\equiv-1\bmod29\), by counting
+normal rows up to scale modulo t. In particular the new pairing
+is a unit. Moving T in the dual representation across the
+pairing gives exactly \(T'\). This proves the asserted identity,
+with scalar independent of the unramified twists. It also
+explains why replacing integration by a normalized projection
+from all of L could spoil the integral argument.
+
+Explicitly, row seven modulo t, projected off coordinate six,
+is uniform among the nonzero six-tuples. Requiring only the
+last coordinate there to be nonzero, then imposing the
+remaining fifteen powers of t on c, gives
+\(u=t^{-15}(t-1)/(t^6-1)\). For \(u'\) the leading five-block
+must be upper triangular modulo t and its lower entries
+must satisfy ten further powers in total. Hence
+\[
+ u'=t^{-10}(t-1)^5/\prod_{i=1}^5(t^i-1),\qquad
+ T'T|_{I^{J_v}}=TT'|_{I^K}=
+          t^{-24}(t-1)^6/\prod_{i=1}^6(t^i-1).
+\]
+Here the modulus contributes \(t^{15}\). Even the parahoric
+input scale is large at [[file:type-prime/2026-12-15-type-prime.org][the explicit type prime]].
+
+* Saturation and the source
+:PROPERTIES:
+:ID: org:01a27d2c-2a6e-7115-bb56-22b9b91502f2
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+The identity holds on direct sums of the indicated rational
+local factors with multiplicity. Intersect this sum with any
+stable integral lattice in the tower. The two maps preserve
+the intersections and are inverse there up to the same unit.
+Averaging over K or \(J_v\) is exact, hence the intersections
+in the invariant spaces are saturated, and reduction retains
+the isomorphism. Equivalently, at neat levels the maps are
+pullback and trace along the translate correspondence with
+intermediate level \(K\cap gJ_vg^{-1}\), normalized by its
+index in the receiving level (and the analogous index in
+the reverse direction). Both indices are units. This uses
+integral level descent through those subgroups, available
+by the trace idempotent for prime-to-29 covers. Apply at both
+places by tensor product. The argument neither asserts that
+the full localized cohomology consists of the indicated
+packet nor removes congruences with other packets.
+
+The small input for an actual row can be expressed on the
+parahoric J via one local system. For a stable finite lattice
+\(D_O\) in D take \(\operatorname{Hom}_{J/L^1}(D_O,-)\)
+on cohomology at \(L^1\), i.e. coefficients in the associated
+dual local system. This is exact since \(\#(J/L^1)\) is a
+unit, and evaluation at a primitive \(H_0\)-fixed vector gives
+the indicated old line in each copy. Integrally on the
+packet this evaluation is onto. In fact on U-invariants
+one has a sum of copies of D over the fraction field.
+The matrix units of D for any stable basis belong to the
+integral group algebra image by Schur orthogonality (the
+denominator is the unit \(\#\mathrm{GL}_6(\mathbf F_t)\)).
+Thus any stable lattice there is a tensor with a multiplicity
+lattice, and \(e_{H_0}D_O\) is a direct summand of rank one.
+The parahoric has relative index \(1+t+\cdots+t^6\) in L,
+with coefficient rank \(\prod_{i=1}^5(t^i-1)\) by the
+mirabolic description in depth.org. This gives size of order
+\(t^{21}\) per place on the input side versus order \(t^{42}\)
+for K. This comparison does not bound the intermediate covers.
+
+On pullback along the diagonal there is a shorter expression.
+For any \(J_v\)-fixed f,
+\[
+  e_K\pi(g) f =
+      e_H\pi(g)\left(t^{-1}\sum_{r\in\mathbf F_t}
+                        \pi(1+rE_{7,6}) f\right).
+\]
+Indeed \(K\cap gJ_vg^{-1}\) contains the lower last-row
+congruence subgroup (including the last diagonal unit
+\(1+t^6O\)) and the upper columns with sixth entry in tO,
+by direct conjugation. Write each k uniquely as a six-block,
+an upper column, then the lower last row. In these coordinates
+the six-block and column are independently Haar uniform by
+counting modulo powers of t. The remaining column parameter
+is the sixth entry modulo t. Conjugation by \(g^{-1}\)
+takes \(E_{6,7}\) to \(E_{7,6}\). This proves the formula.
+The parenthesis still has level \(L^1\). For a diagonal
+functional with the even row H-fixed, averages over H can
+be implemented by normalized source trace. The terms with
+nonzero r are equal by scaling coordinate six in H, whose
+conjugate acts in \(J_v\). This leaves at most two tests
+per place. The source level must be refined for the individual
+translates and the trace divided by the index in H. The
+determinant log at j must be pulled back unchanged, as the
+t-action is at units away from the label conductor.
+
+* A single Frobenius extension at the observation
+:PROPERTIES:
+:ID: org:01a27d2c-2a6e-7115-bb56-22b8f1873a4f
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+Take the conditional good observation of [[file:../C1712/inert.org][the inert test]],
+in particular the candidate 1181, with field
+\(k_0=\mathbf F_{1181^2}\), arithmetic Frobenius \(\Phi=x^2\),
+and residual coefficient field R. Keep the actual positive
+raising level, the marked source, its inverse translates
+and a fixed label origin. Write Y for the even fivefold,
+Z for the odd sixfold at K, and \(Z_J\) for the parahoric
+version. All t-operations below apply at both places.
+Assume the required good extensions of the correspondences.
+If only cycle closures on the product are available use their
+correspondence action in place of the source formula.
+
+There is no need to take cohomology on the product. Work on
+geometric complexes with Frobenius, using the correspondence
+over \(k_0\) itself. Let
+\[
+ C=R\Gamma(\overline{Z_J},\mathcal D^\vee(3)),\qquad
+ A=R\Gamma(\overline Y,R(3)),\qquad
+ F:C\longrightarrow A,\quad
+ F=e_Y\,p_*\,(\ell\cup q^*(-))\,e_Z\,T\,\mathrm{ev}_v .
+\]
+Here \(\mathcal D^\vee\) is the reduced dual local system above,
+p and q are the maps of the marked graph source to Y and Z,
+and \(\ell\) is its degree-zero determinant log with the
+weights of (I) in inert.org. The pushforward along p has
+degree zero since the source has dimension five. Take the
+away projectors on the even class and odd test sides
+respectively, adjoint where necessary. Use representatives
+on complexes, e.g. polynomials in the finite Hecke actions
+realizing the projections in the relevant degrees. The
+only vanishing needed is that F induces zero on geometric
+degrees five and six, from odd and even concentration
+respectively. No chain-level splitting is needed. Crucially
+the map is the specified arithmetic correspondence, not a
+map reconstructed from its geometric cohomology actions.
+
+Form the homotopy fibre \(D_F=\operatorname{Cone}(F)[-1]\).
+The long exact sequence gives
+\[
+ 0\longrightarrow H^5(A)\longrightarrow H^6(D_F)
+                     \longrightarrow H^6(C)\longrightarrow0 .
+\]
+For an invariant odd input b, lift it across the last arrow
+and apply \(\Phi-1\). The class in \(H^5(A)_{\Phi}\)
+is independent of the lift. Pair it with an invariant even
+row \(a\in H^5(\overline Y,R(2))\). Up to a common sign
+this gives precisely the arithmetic trace in inert.org.
+
+Indeed in a complex model write b also for a cocycle,
+\((\Phi-1)b=dc\) and \(Fb=dh\). The resulting class is
+represented by \((\Phi-1)h-Fc\), a closed degree-five
+cochain. In the arithmetic model with differential
+\((u,v)\mapsto(du,(\Phi-1)u-dv)\), the lift \((b,c)\)
+maps after subtraction of the boundary of \((h,0)\) to
+\((0,Fc-(\Phi-1)h)\). These models can be used with a
+strict representative after resolving the diagram of
+Frobenius complexes. Poincaré duality and the projection
+formula now identify the trace of the product with an
+arithmetic lift of a. Changing c adds a geometric degree-five
+image under F, hence zero. Changing h adds a Frobenius
+difference. The same calculation explains the loss in
+replacing an arithmetic correspondence by an ordinary
+geometric cohomology matrix.
+
+Take invariant input rows \(E_1'\subset H^6(C)\) and even
+rows \(E_0\) as above. Pull the extension back to \(E_1'\)
+and push it out by evaluation \(H^5(A)\to E_0^\vee\).
+This leaves a space of dimension
+\(\dim E_1'+\dim E_0\), with \((\Phi-1)^2=0\).
+The rank of \(\Phi-1\) on this space is the desired matrix
+rank for the transported rows. On the saturated packet the
+odd change of variables is invertible as proved above.
+For larger upper row spaces one must check containment of
+the true rows after transport and count the defects anew
+as in [[file:../C1712/rank-test.org][the rank bound]]. This calculation concerns the
+residue-field test, not all additive projections modulo 29
+in a ramified coefficient ring.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d2c-2a6e-7115-bb56-22b749d82513
+:ADDED: [2026-12-15 Tue 21:46]
+:END:
+
+The local line survives integrally despite the nonunit
+hyperspecial index. The two orbit volumes explain this.
+The smaller Frobenius extension still requires the actual
+weighted graph map. Even on two one-dimensional rows, the
+identity and a nontrivial unipotent Jordan block have identical
+traces of every power. Thus geometric degree vanishing and
+these traces alone cannot settle the test. The construction
+does not certify good models, odd avoidance or actual row
+spaces at 1181. Once those are fixed the missing calculation
+is the extension class above, equivalently the displayed
+cochain difference on the proposed rows. No nonzero entry
+or universal vanishing follows from the transport.
