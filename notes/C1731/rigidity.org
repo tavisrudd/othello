@@ -1,0 +1,218 @@
+#+title: C1731 | Rigidity and level descent at 29
+#+date: 2026-12-15
+
+* Results and inputs
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce935b9b36be
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+Use [[file:../C1722/split-two.org][the preferred levels]] with
+\(k=\mathbf Q(\sqrt5), F=k(\sqrt{-3}), E=176\mathrm c2\).
+Write L for [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu on Rankin–Selberg motives]]
+and D for [[https://arxiv.org/abs/2108.06998v1][their deformation paper]]. Section and theorem numbers
+refer to these versions. Work with the polarized extension of
+the base change of the fifth symmetric power in L, Remark 6.1.7.
+On the CM side the lattice before the twist by 3 is the fifth
+symmetric power of elliptic first cohomology. Use its standard
+identification at good places, the dyadic parameter and the
+Tate parameter at 11 from [[file:../C1722/split-two.org][C1722]]. Absolute irreducibility
+identifies the reduction independently of the lattice.
+
+For L §6.1 take \(\Sigma^+_{\min}\) to be all places over
+2,3,5,11 and \(\Sigma^+_{\rm lr}=\varnothing\). In particular
+the observation at 71 and the moving place over 971 do not
+go into these sets. The rational primes ramified in F are
+3 and 5. Both are therefore included even though E is good
+at both. Then rigidity in L Definition 6.3.4 holds.
+The occurrence route via Proposition 6.3.1(4) does not require
+rigidity. Both routes can use the transfer argument below.
+
+* Every lift is minimal
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce920c32a651
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+Use D Definitions 3.3.4, 3.4.8 and 3.4.11. Check the underlying
+representation over a completion of F on restriction, with the
+fixed similitude as in L. We can extend coefficients unramified.
+One may argue on Artinian local quotients and then pass to
+the limit. Write Q for the residue cardinality over F.
+
+At 3 and 5 the rational Frobenius traces are −1 and −3.
+The discriminant is −11 at both, nonsquare modulo 29.
+The quotient of the two roots is therefore in the norm-one
+subgroup of order 30 over the residue field of coefficients
+\(\mathbf F_{29}\). All eigenvalue ratios of the fifth power
+at either completion are powers of this quotient. At 3 and 5
+the respective Q are 9 and 25, of orders 14 and 7 modulo 29
+since \(5^3=9, 5^7=-1\) and \(5^2\ne1\).
+Neither Q occurs. In a lift, inertia can only act through
+pro-29 tame inertia since the residual representation is
+unramified and the congruence kernel is pro-29. Writing
+\(1+X\) for a generator and B for arithmetic Frobenius gives
+\[
+                 BXB^{-1}-QX\in (X_{ij})^2 M_6(R).
+\]
+The linear operator on the left is invertible by the ratio
+check. Nakayama gives X zero. In particular this holds at the
+ramified CM place over 3. The test there concerns inertia
+over F, not the component of complex conjugation over k.
+For the trivial prime-to-29 inertia type the nilpotent in D
+is zero, which is minimal also in the form-preserving case.
+
+At 2 the CM place splits. The underlying elliptic parameter
+is induced from the unramified quadratic extension, up to
+a quadratic twist. The square of a rational Frobenius lift
+acts by a scalar in the induced model since that lift
+interchanges the two inducing lines. Use that square for
+arithmetic Frobenius of the chosen completion of F. It
+remains scalar on the fifth power and on reduction.
+The inertial characters on the fifth power are the common
+wild quadratic times three distinct cubic powers, each twice.
+These characters have prime-to-29 order. The prime-to-29
+part of inertia in the sense of D §3.4 (kernel of the
+pro-29 tame quotient) has the same finite image in every
+lift since its kernel on reduction cannot map nontrivially
+into the congruence kernel. Its three character summands
+therefore lift using the character idempotents. They are
+stable since the residual characters are Frobenius stable.
+Divide on each by the lifted finite character, extended to
+the decomposition group by giving the chosen Frobenius
+value one. This is possible by Frobenius invariance, using
+the inertia character on all of inertia and its Teichmüller
+lift. The preceding argument now applies with residual ratio
+one and Q equal to four. This proves minimality on all three
+multiplicity spaces.
+
+At either place over 11, \(Q=121\equiv5\) has order 14.
+The Tate parameter has valuation three. Thus the residual
+tame generator A acts as a single unipotent block on the
+fifth power. Indeed the fifth successive difference of a
+degree-five monomial under unit translation is a nonzero
+constant. The prime-to-29 kernel of inertia acts trivially
+on all lifts as at 3. Write A also for any lift and put
+\(Y=A-1\). Let I be the ideal of the six elementary
+characteristic coefficients \(e_i(Y)\), contained in
+the maximal ideal. Since A and \(A^Q\) are conjugate,
+\[
+ e_i(Y)=e_i((1+Y)^Q-1)
+       \equiv Q^i e_i(Y)+\sum_{j>i}c_{ij}e_j(Y)\pmod{I^2}.
+\]
+This follows as a universal integral polynomial identity
+using symmetric polynomials in the six eigenvalue variables.
+Terms of degree above i can only contribute higher-index
+linear terms. All \(1-Q^i\) are units, so Nakayama forces
+I zero. Consequently \(Y^6=0\). The truncated logarithm
+X of A still reduces to a regular nilpotent. A lifted cyclic
+vector and its successive images under X form a basis with
+X the full nilpotent Jordan block. Hence A is the exponential
+of a lift of the required orbit in D Definition 3.3.4, as
+used by Definition 3.4.8 for the unramified quadratic CM
+extension. This verifies minimality even with nilpotents
+in the coefficient ring.
+
+* Remaining local conditions
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce91a7d83c4c
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+At 29 the field is unramified and E has good reduction.
+Integral Fontaine–Laffaille theory in weights 0 through 5
+applies to the fifth power of elliptic first cohomology.
+Indeed tensor the weight [0,1] lattice five times and
+split by the symmetrizer since 5! is a unit. The graded
+ranks are one at 0,1,2,3,4,5 at every embedding, and
+reduction gives D Definition 3.2.4. Elsewhere outside the
+specified places the polarized system is unramified.
+The auxiliary level-raising set is empty. Finally
+\(29\ge 2(6+1)\), and the elliptic image over
+\(F(\mu_{29})\) contains the special linear group by the
+abelian restriction argument in C1722. Its action on the
+fifth power remains absolutely irreducible.
+
+* Definite partner and transferability
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce90ec16216a
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+Take the definite form \(1^6\) and the indefinite form
+\((1^5,d)\) with \(d=3-14\sqrt5\). Outside \(w=(d)\)
+the last coefficient is a unit norm locally. The only
+ramified CM place is over 3, where d reduces to \(\sqrt5\)
+in \(\mathbf F_9\), of norm one to \(\mathbf F_3\).
+It is a square in the residue field and Hensel lifts to
+a square in k locally. At every other place away from w
+use surjectivity of the unit norm at unramified or split
+places. Thus the diagonal changes are integral isometries
+away from w. Transport the levels by them. At w the definite
+level is hyperspecial, the indefinite lattice of dual
+defect one gives the special maximal level. Both siblings
+at the other place over 971 are hyperspecial.
+
+Keep the dyadic kernel of the indicated character. L
+Lemma D.2.2(1) gives transferability at this split place.
+Keep also the character projection over splitting integers
+since its order six is a unit. At 3,5,11 apply D.2.2(3)
+at sufficiently deep normal principal sublevels of the
+proposed lattice stabilizers or pro-unipotent Iwahoris.
+This is an existence assertion. The cited lemma does not
+specify a conductor. The indices are 29-units. Indeed over F
+the residue sizes 9,25,121 each have order greater than
+six modulo 29, so even the full residue general linear
+groups have order prime to 29, and the deeper kernels are
+pro-residue-characteristic. Neatness follows from the two
+pro-unipotent levels at 11 as in C1722.
+
+* Descent of the occurrence test
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce8fcd0e4e4b
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+Use all hypotheses of the selected proposition at the
+smaller levels, in particular addressing (P6) there if
+required. Let Δ be the finite product of the away level
+quotients at 3,5,11. The incidence surjection in L
+Proposition 6.3.1(4) is Δ-equivariant. Indeed the away
+normalizers act by isomorphisms in the level category
+of §3.1. The level structures in §5 carry these actions,
+including the identifications with definite sets.
+Construction 5.9.4(2) uses pullback or trace on incidence
+strata and moving-prime correspondences. All commute with
+these away isomorphisms, as do spectral sequence maps and
+the inertia filtration. The same applies to the character
+action at 2. In particular the map is geometric even if
+a dimension argument proves its surjectivity.
+
+Taking Δ-invariants and the indicated dyadic character
+summand preserves the surjection by averaging. On the
+right, the invariants of functions on the finite definite
+set are functions on its quotient. The quotient by
+\((971+1)R^\circ-I^\circ\) commutes with these invariants.
+On the left, if the original localized geometric middle
+cohomology in this character summand vanishes, the same
+summand of the Δ-invariants vanishes at deep level by
+finite étale descent with prime-to-29 degree. Inertia
+cohomology and its stable subquotients then have vanishing
+projected invariants too. Thus nonzero projected right
+side at original level forces occurrence there. This
+avoids an assertion that the original compacts themselves
+are transferable. For Theorem 6.3.5 use its geometric map
+in part (4) in the same way.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27d5e-f9df-74ff-b8c6-ce8ee280ce5e
+:ADDED: [2026-12-15 Tue 22:41]
+:END:
+
+The apparent extra conductor at the nonsplit bad places
+can be removed from the occurrence argument by exact
+invariants. Minimality holds for all lifts even at 3 and
+11. This local argument does not supply the definite
+automorphic vector, verify the other global hypotheses,
+or compute an ordinary arithmetic trace.
