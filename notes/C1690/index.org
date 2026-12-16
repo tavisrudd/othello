@@ -33,7 +33,11 @@ Integrate and referee the 176c2 rank equality in sym5-fano-selmer and advance Bl
 :ADDED: [2026-12-15 Tue 17:09]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private work in notes/C1690 and approved manuscript work in
+papers/sym5-fano-selmer. Respect concurrent Lean development.
+Use the named reciprocity estimate and a cold mathematical
+review, preserve the rank focus and validate the manuscript.
+Keep the later rank-at-29 work private pending its evidence gate.
 
 * TODO Integrate and referee the 176c2 rank equality in sym5-fano-selmer and advance Bloch–Kato
 :PROPERTIES:
@@ -41,14 +45,14 @@ Define allowed paths and acceptance evidence before implementation.
 :ADDED: [2026-12-15 Tue 17:09]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
+See [[file:brief.org][the approved scope]] and [[file:checklist.org][review dispositions and checks]].
+[[file:referee.org][Astra on the proof maps]] and [[file:fable.org][Fable on the assembled manuscript]].
+The card's TeX files are integration drafts only. The authority
+is papers/sym5-fano-selmer. No release or export.
 
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
-
-Scope approved in [[file:brief.org][the brief]]. Work in notes/C1690 and
-papers/sym5-fano-selmer, preserving concurrent Lean work.
-Test the direct proof independently and integrate to the
-strength justified by review. Record unresolved inputs.
+The next mathematical test is a second independent residual
+class at 29. Neither native Ergodis nor Evolve implements
+the twisted cubic line scheme and the elliptic correspondence
+over its extension fields. Use card-local exact arithmetic
+with the paper's Sage reference and independent graph identities.
+The 29-adic upper bound remains a separate problem.

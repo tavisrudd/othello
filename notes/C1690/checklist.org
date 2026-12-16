@@ -1,0 +1,75 @@
+#+title: C1690 · sym5-fano-selmer · revision disposition
+#+date: 2026-12-15
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a27c4d-116e-74c0-9514-76f35d929941
+:ADDED: [2026-12-15 Tue 17:42]
+:END:
+- [X] Owner Tavis Rudd, working revision, baseline 80b13baa2.
+  See [[file:brief.org][approved brief]] and C1567 and C1562 for audience, background,
+  terminology, calibration, scope, protected passages and examples.
+- [X] The primary result is thm:analytic-order alongside thm:selmer-basis.
+  Readers enter through the two Fano classes. One mod-29 class
+  rules out a nonzero period by prop:integral-reciprocity.
+  Three twist enclosures isolate the rational zero. Evenness
+  and the derivative enclosure determine multiplicity. The
+  companion application is cor:companion-rank. See the paper's
+  verification directory and lean/verification for evidence.
+- [X] Retire the conditional routes. Retain the existing visual
+  guide as explicitly historical in the README. No new plates.
+  Leave torsion growth, exact leading coefficient, later rank
+  experiments and priority judgments outside the revision.
+
+* Review and response
+:PROPERTIES:
+:ID: org:01a27c4d-116e-74c0-9514-76f26024f793
+:ADDED: [2026-12-15 Tue 17:42]
+:END:
+- [X] [[file:referee.org][Astra]] read the C1677 maps at bba905577. This was a technical
+  review of the mathematical assembly. The period gives an
+  exact valuation, before clearing other localizations. Choose
+  the additive character after multiplication. See 06c-coordinate
+  and 06e-companions. State the polynomial, global odd test and
+  vertical integral calculation separately. Keep the derivative
+  unit check and nonsplit argument. Apply Artin formalism at
+  omitted factors and use continuous characters. The proof over
+  real fields of degree greater than one precedes descent to Q.
+- [X] [[file:fable.org][Fable]] read the assembled text without the brief or reports.
+  The review PDF had SHA-256
+  e968cc868f41c525634cdad6efbd5add80626388590535250db4e189b835220e.
+  The pre-commit draft was assembled on 72a0c209a. Its seven
+  translates needed seven distinct powers. Use the scalar of
+  order t−1 from the tame type, with no imposed congruence at 7.
+  Fable checked the repair. Apply Nizioł on the model after
+  closure and projection. Both changes are in ca43b58fe.
+  In 5e22da65b make the common Tate twist explicit.
+- [X] Second pass with the brief confirmed the intended question,
+  readership and limits. Added the two forward references at
+  the entrance to the direct proof. No further scope change.
+  Local reviewers checked selected inputs. The automorphic
+  transfer and certificate producers warrant specialist scrutiny
+  before journal acceptance. No full independent rerun of the
+  historical computational supplement or Lean builds here.
+
+* Production
+:PROPERTIES:
+:ID: org:01a27c4d-116e-74c0-9514-76f12083612d
+:ADDED: [2026-12-15 Tue 17:42]
+:END:
+- [X] At cd3d0fc3c a clean source snapshot passed make check,
+  including the eight negative tests, with byte-identical PDF.
+  The earlier isolated check held the concurrent Lean package
+  at 72a0c209a during registration of its new modules.
+  The final PDF has 97 pages and SHA-256
+  214768f169fbb98ddf3622e031438096587957c17678910735f5de4c126f0769.
+  Checked the route on pages 2, 43, 60, 67 and 84 and the
+  rendered comparison on page 60. The analytic result has no
+  formal coverage. Source word count on the main TeX and
+  sections grew from 43,382 to 49,634 by whitespace counting.
+  The increase replaces unproved hypotheses with the period,
+  cohomology, incidence and fixed-loss proofs and adds the
+  approved consequence. No change of title or protected text.
+- [ ] Export, public guide update, mirror and release checks
+  remain outside this working revision. Repeat the export
+  checks on the actual candidate. Publication belongs to Tavis.
