@@ -71,6 +71,11 @@ def page(path, title, body):
         route = label.lower().replace(' ', '-')
         active = 'aria-current="page"' if route == path else ''
         nav += f'<a {active} href="{route}/">{label}</a>'
+    scripts = ''
+    if path == 'discover':
+        for name in ['clocks', 'absence', 'repair']:
+            (out/f'{name}.js').write_text((here/f'{name}.js').read_text())
+            scripts += f'<script defer src="{name}.js"></script>'
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><base href="{base}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -79,7 +84,7 @@ def page(path, title, body):
 <link rel="stylesheet" href="assets/package/dist/katex.min.css">
 <script defer src="assets/package/dist/katex.min.js"></script>
 <script defer src="assets/package/dist/contrib/auto-render.min.js"></script>
-<script src="site.js"></script></head>
+<script src="site.js"></script>{scripts}</head>
 <body><header><div class="bar"><a class="brand" aria-label="Hard Problems over Hidden Structure" href="./">{wordmark}</a>
 <nav>{nav}<a href="docs/">Atlas ↗</a></nav>
 <button id="theme" aria-label="Switch colour theme">Carbon</button></div></header>

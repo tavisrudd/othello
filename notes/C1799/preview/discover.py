@@ -8,7 +8,7 @@ CSS = """
 .starts,.feature,.solver {display:grid; gap:0 clamp(2rem,6vw,6rem);grid-template-columns:1fr 1fr}
 .starts article,.feature,.solver {border-top:1px solid var(--rule);padding:1.65rem 0 2rem;min-width:0}
 .starts article {display:flex;flex-direction:column}
-.starts h2,.feature h3,.solver h2 {font:inherit;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.12;margin:.65rem 0 0;text-wrap:balance}
+.starts h3,.feature h3,.solver h2 {font:inherit;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.12;margin:.65rem 0 0;text-wrap:balance}
 .starts p,.feature p,.solver p {margin:1rem 0}
 .starts .dest {margin-top:auto;font-size:1.15rem}
 .starts .eyebrow span {margin-right:1rem;color:var(--rust)}
@@ -38,22 +38,59 @@ def relative_urls(text):
 def generate(root, out, page, papers):
     readme = (root / 'README.md').read_text()
     section = readme.split('\n## Discover\n')[1].split('\n## Explore\n')[0]
-    intro, *guides = section.strip().split('### ')
+    _, *guides = section.strip().split('### ')
     starts = guides.pop(0)
-    heading, _, body = starts.partition('\n')
+    _, _, body = starts.partition('\n')
     items = re.findall(r'^\*\*(.+?)\*\* · (.+)\n\n\*(.+?)\* (.+)$', body, re.M)
     if len(items) != 6:
         raise ValueError('Check Discover structure in README')
-    html = ['<div class="eyebrow">Discover</div>',
-            f'<h1>{escape(heading)}</h1><div class="starts">']
-    for i, (field, links, question, answer) in enumerate(items, 1):
+    # Entries come from the README in its original order. Keep the three
+    # experiments separate from the three further reading suggestions.
+    experiments = [
+        (1, 'clocks', 'Ten clocks', 'Where will ten noisy clocks spend their time?',
+         'Nine clocks sit on a grid. Clocks in the same row or column attract one another. The others repel. A tenth clock attracts all nine.',
+         'Turn the hands together with the slider. Every position along this path has the same energy. What changes is how strongly the clocks resist a small push away from the path.',
+         'Why noise favours the junctions',
+         'At a junction three directions lose their quadratic restoring force. Small fluctuations can spread further there. Across the whole network, thirty arcs meet at six such junctions. As the noise weakens, the clocks spend nearly all their time close to those six states.',
+         'The slider follows one exact path. The bars show the eight transverse curvatures, rounded to two decimals.'),
+        (2, 'absence', 'Twelve missing points', 'What can you see in the gaps?',
+         'Start with six points. Join every pair with a line. Can you recognise the original configuration from the points those fifteen lines miss?',
+         'Reset the diagram and add one line at a time. Each line covers twelve points. The blue rings show the latest line, and the open rust circles show what remains.',
+         'Why the last twelve matter',
+         'The twelve survivors fill a conic. In this plane, that pattern identifies the Clebsch code up to rearranging and rescaling its coordinates. The missing points carry enough information to recognise the code.',
+         'The grid shows coordinates modulo 11. The strip adds the points at infinity. Lines in this chart can look scattered.'),
+        (3, 'repair', 'A backup repair', 'Why keep a more expensive repair?',
+         'You need one missing bit, u. Two helpers each store a copy. A third stores another bit, v. The fourth stores the sum u + v, where adding a bit to itself gives zero.',
+         'Switch off both copies of u. Can you still recover it? Now try serving three requests at once, using each helper only once.',
+         'What the cheapest price leaves out',
+         'Read v and u + v together. The two copies of v cancel, leaving u. This two-read repair survives when both single reads fail. With all helpers available, it also lets a third request run alongside the two cheap repairs.',
+         'Each helper can answer one request at a time. All sums are modulo two.'),
+    ]
+    jumps = ''.join(f'<a href="discover/#{key}">{n:02}　{short}</a>'
+                    for n, (_,key,short,*_) in enumerate(experiments, 1))
+    html = [f'''<div class="discovery"><h1>Discover</h1><div class="jump-list">{jumps}</div>''']
+
+    def destinations(links):
         pdf = re.search(r'\[Paper\]\(([^)]+)\)', links)[1]
-        overview = papers.get(pdf) or papers[relative_urls(pdf)]
-        links = f'[Overview]({overview}) · ' + links.replace('[Paper]', '[PDF]')
-        html.append(f'''<article><div class="eyebrow"><span>{i:02}</span>{escape(field)}</div>
-<h2>{escape(question)}</h2>{markdown(answer)}
-<div class="dest">{markdown(links)}</div></article>''')
-    html.append('</div><h2 id="features">Visual guides</h2>')
+        overview = papers[relative_urls(pdf)]
+        return markdown(f'[Paper overview]({overview}) · ' + links.replace('[Paper]', '[PDF]'))
+
+    for n, (index,key,short,title,lead,task,why,answer,note) in enumerate(experiments, 1):
+        field, links, _, _ = items[index]
+        html.append(f'''<section class="exhibit" id="{key}">
+<div class="story"><div class="eyebrow">{n:02}　{escape(field)}</div>
+<h2>{title}</h2><p>{lead}</p><p>{task}</p>
+<details><summary>{why}</summary><p>{answer}</p></details>
+<div class="dest">{destinations(links)}</div></div>
+<figure><div id="{key}-demo"><noscript>{answer}</noscript></div><figcaption>{note}</figcaption></figure>
+</section>''')
+    html.append('<h2>Three more questions</h2><div class="starts">')
+    for index in (0,4,5):
+        field, links, question, answer = items[index]
+        html.append(f'''<article><div class="eyebrow">{escape(field)}</div>
+<h3>{escape(question)}</h3>{markdown(answer)}
+<div class="dest">{destinations(links)}</div></article>''')
+    html.append('</div><h2 id="features">Connections across papers</h2>')
     for guide in guides:
         title, _, body = guide.partition('\n')
         cover = re.search(r'\[!\[(.*?)\]\((guides/[^)]+)\)\]\(([^)]+)\)', body)
@@ -66,6 +103,7 @@ def generate(root, out, page, papers):
         html.append(f'''<article class="feature">
 <a href="{escape(pdf)}"><img loading="lazy" src="{escape(src)}" alt="{escape(alt)}"></a>
 <div><h3>{escape(title)}</h3>{markdown(description)}</div></article>''')
+    html.append('<p><a href="visual-guides/">All visual guides →</a></p></div>')
     page('discover', 'Discover', relative_urls(''.join(html)))
     essay = readme.split('\n## Research Software: `ergodis`\n')[1].split('\n---')[0].strip()
     lead, rest = essay.split('\n\n', 1)
