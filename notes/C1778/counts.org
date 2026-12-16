@@ -98,7 +98,7 @@ from one bit with detection probability 1−V on this pair.
 :ADDED: [2026-12-16 Wed 12:36]
 :END:
 
-- If C imposes stochastic domination of one fixed law, that law itself
+- If C contains a law stochastically dominated by every law in C, that law itself
   is worst for every allocation, since L_j decreases with j by coupling
   nested uniform subsets. It works simultaneously at all B. This covers
   a floor on the number of errors, and the binomial lower bound with
@@ -114,7 +114,7 @@ from one bit with detection probability 1−V on this pair.
   bound. This also covers the stronger promise of infidelity ≥δ in
   every marginal since the same mixture satisfies it. Testing one full
   copy suffices once B≥n. The improvement from independence can be large.
-- Two rows can be necessary among randomized allocations. For n=4,N=3,
+- Two rows can be necessary among randomized allocations for α<1. For n=4,N=3,
   B=9 take C the segment from unit mass at one error to the law with
   masses 3/10 at zero and 7/10 at two. Rows (4,4,0) and (3,3,3) have
   endpoint misses (1/3,3/10) and (1/4,11/32). Equalization gives weight
@@ -124,3 +124,39 @@ from one bit with detection probability 1−V on this pair.
   reduction on the corresponding worst endpoint. This example admits
   null weight in the second law as specified. It is not a lower bound
   on the number of classical random bits or on circuit depth.
+
+* A single switch for a known error count
+:PROPERTIES:
+:ID: org:01a2805c-e1a9-7399-be3a-bda54343ae50
+:ADDED: [2026-12-16 Wed 12:38]
+:END:
+
+Suppose both rows exist and 0<b≤m. Let M=N−a. Among the a+1 active
+slots of row 2 take their miss factors y, including zeros for full slots.
+Their sum is 1−b/n. Comparing generating polynomials for the unnormalized
+misses gives, with row 2 first,
+\[
+ (1+z)^{M-1}\left[\prod_i(1+y_i z)-(1+z)\right]
+ =(1+z)^{M-1}\left[-(b/n)z+\sum_{\ell\ge2} e_\ell(y)z^\ell\right].
+\]
+For j=1,…,M divide the coefficient of degree j by
+\(\binom{M-1}{j-1}\). Each positive term is nondecreasing with j since
+the multiplier is \(\binom{M-1}{j-\ell}/\binom{M-1}{j-1}\), a product
+of ℓ−1 increasing ratios (zero before j reaches ℓ). The constant is
+−b/n. Beyond M the first row misses with probability zero. So the optimal
+choice switches at most once from spreading to concentrating as j
+increases, ignoring ties. The same rule holds under a promise of at
+least j errors because both misses decrease with the count.
+
+For 2≤b≤m only two y entries are nonzero. Row 2 is weakly better for
+1≤j≤M exactly when
+\[
+ j\le 1+\frac{M b}{b+n e_2(y)},\qquad
+ e_2(y)=(m-1)(m-b+1)/n^2 .
+\]
+At j=M+1 row 1 wins strictly. For larger j the two misses vanish.
+At b=1 use the polynomial with the extra cubic term. For the earlier
+N=3 example the first nonconstant coefficients of the bracket are
+−1/4, 3/16, 1/64, so one error favors spreading and two favor
+concentrating. At b=0 row 1 suffices by concentration. When b>m row 2
+simply adds a tested slot to row 1 and never does worse.

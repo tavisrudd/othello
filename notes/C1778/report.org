@@ -1,0 +1,102 @@
+#+title: C1778 · Positioning the AME verification companion
+#+date: 2026-12-16
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2805c-db73-72c9-9a41-985d263084f7
+:ADDED: [2026-12-16 Wed 12:38]
+:END:
+
+Zero external works read at full text. Across the four screens, 17
+partial external readings and one indexed abstract. The priority
+question remains open. No novelty sentence, ledger or public edit.
+See [[file:cones.org][restricted divergences]], [[file:robust.org][composite testing]], [[file:pooled.org][pooled costs]] and
+the additional adversarial comparison below. Internal readings, partial,
+C1774/report.org at 3c43d9856 (budgets, common pair and independence)
+and C1774/literature.org S1 (sector game).
+
+Recommend leading with the [[file:counts.org][two possible allocations]] for arbitrary joint
+states constrained through their error counts. At most two patterns
+suffice against the entire class of supported POVM transcripts, and
+there is an example requiring both. The original independent theorem,
+a floor on bad copies, and the mean-only promise give different
+corollaries. One-site errors give the least favorable ensemble for
+each count. Uniformly placing those errors makes the converse immune
+to the choice of sites on different outcomes.
+
+The criterion for a straight detection curve should be a lemma. The
+fixed-pair comparison is an instance of cone-restricted max-relative
+entropy, and optimization over composite hypotheses is standard duality.
+The underlying syndrome game also has a direct precedent in C1774 S1.
+Counting paid sites across samples has a classical precedent in pooled.org
+P1. Do not claim ownership of those devices. The scalar allocation at
+fixed active count is elementary. The issue to audit further is the
+matching converse over joint effects for general count promises.
+
+Keep ame_lu unchanged. A self-contained companion can use the C1774
+two-half proof, elementary symmetric polynomials and separation by a
+nearest pair. Credit the literature for context. Keep the broader code
+game optional unless the editorial brief calls for an extension beyond
+the AME problem. No need to import its literature as proof dependencies.
+
+* Adversarial verification · added after the count argument
+:PROPERTIES:
+:ID: org:01a2805c-db73-72c9-9a41-985c46268d4f
+:ADDED: [2026-12-16 Wed 12:38]
+:END:
+
+- [[https://arxiv.org/abs/1909.01943v2][Zhu and Hayashi, General framework for verifying pure quantum states in the adversarial scenario]]
+  · partial · arXiv:1909.01943 v2, shared cache PDF text lines 528–547,
+  879–918, Eqs. (14) and (25), SHA-256
+  30091b9a09e072744ab62ba6a8d19646fdd876d71e3462f2ce988e19aa1ddcc6.
+  They test N of N+1 systems to certify a retained system and reduce
+  permutation-invariant diagonal states to distributions over occupation
+  counts. Credit this explicitly for the permutation method. Our task
+  distinguishes the whole input under a count promise. Here the verifier
+  varies the local budgets and the converse covers arbitrary joint effects
+  supported on paid sites. This comparison is confined to those passages.
+- [[https://arxiv.org/abs/2606.31913v2][Navarro and Zambrano, Certifying quantum states without independence assumptions]]
+  · partial · arXiv:2606.31913 v2, shared cache PDF text lines 7–23
+  and 431–444, SHA-256
+  137b1dd92b4cd91c25f578cb7efde5aed5b573135aee3fb58f31605300595bac.
+  The abstract and concentration step concern trajectory averages
+  and spot checking. Our input is one joint state and the constraint
+  is its ideal count law, without assuming those counts are observed.
+
+Web short searches 2026-12-16. Each returned ten lines containing
+=(http=, duplicates included. Screened first six such leads per query,
+150 characters apiece, selecting occupation-count verification and
+certification without independence. Both selected preprints obtained.
+: site:arxiv.org quantum state verification adversarial scenario Zhu Hayashi permutation number bad states elementary symmetric polynomial probability all pass eigenvalues
+: site:arxiv.org quantum sampling without replacement verification correlated states error count testing hypergeometric detect bad subsystems arbitrary joint state verification
+No full published-version comparison, graph closure, Scholar, MathSciNet
+or zbMATH coverage. See robust.org for the inaccessible primary PDF.
+No conclusion from omissions.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a2805c-db71-73f6-85e0-e2a462a7c9bd
+:ADDED: [2026-12-16 Wed 12:38]
+:END:
+
+- Does the least favorable alternative require independence? Settled for
+  the error-count model by the operator bound scalar on each count
+  subspace. Only the prior over counts changes in the dual.
+- Why two rows? At a fixed number of active slots every elementary
+  symmetric miss decreases under concentration. A site has no value
+  through half the system. The only competing action is opening one
+  more slot. The endpoint example forces randomization. For fixed j
+  the polynomial in counts.org gives a single switch and explicit
+  threshold, including the separate cubic boundary.
+- When the curve bends, its terminal slope still has the tensor product
+  formula in cones.org. The positive-part defect in robust.org quantifies
+  failure of linearity. The upper factor there may use only maximal
+  regions by assigning each leaf to one such superset.
+- Terra's directed check of 06f115a67 and 5caccf193 passed. Clarified
+  admissibility of the reference law and α<1 for strict necessity.
+  The single-switch calculation was added afterward and checked here
+  by coefficient division and the explicit three-copy polynomial.
+  This is not a cold referee report. No incidental research lead
+  outside the assignment. An independent adversarial-verification
+  literature audit and a fresh proof review of the final formulation
+  remain gates before any priority claim or manuscript decision.
