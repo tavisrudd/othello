@@ -1,0 +1,130 @@
+#+title: C1733 | Reflection and the five scalar moments
+#+date: 2026-12-16
+
+* No frame constants in the intrinsic ratio
+:PROPERTIES:
+:ID: org:01a27f64-99df-751b-98fb-b9760370d508
+:ADDED: [2026-12-16 Wed 08:07]
+:END:
+
+Use [[file:marked.org][the common lattices]] and take the label in the
+form \(\ell(a(r))\) of [[file:cubic.org][the cubic calculation]], summing
+its local components over all places. This absorbs all
+four frame constants. Indeed in the model the change
+from second to first decomposition is
+\[
+                 M=\begin{pmatrix}1&1-t\\1&-t\end{pmatrix}.
+\]
+For graph frames \(d_1,d_2\) in these coordinates the
+transported matrix is exactly \(d_1^{-1}M d_2\). Thus
+relative to the scalar table the intrinsic local log is
+\[
+                         \ell_j(-R/t).
+\]
+For higher degree subtract the log of \(\det_K t\)
+from the determinant-ratio correction, ignoring signs.
+The other places still contribute their own logs.
+
+The marked distribution is even, including on a field
+factor of degree greater than one. Multiplication by M
+exchanges the two decompositions and \(M^2=t\) times
+the identity on both summands. Thus it maps a common
+graph to another, with frames \((t d_2,d_1)\). The
+new transported matrix is the inverse of the original.
+The complementary minor formula on the linear branch
+inverts its diagonal-block determinant ratio. This is
+an involution modulo the centralizer, preserving compact
+indices since M commutes with the centralizer. Hence the
+odd moments vanish.
+
+* No enumeration of field lattices outside a fixed interval
+:PROPERTIES:
+:ID: org:01a27f64-99df-751b-98fb-b9751fdd3aca
+:ADDED: [2026-12-16 Wed 08:07]
+:END:
+
+On one simple copy \(E\oplus E\) of degree d take p and
+p' the two B projections. Every common lattice is stable
+under \(\pi p,\pi p'\), by the exponent condition. Hence
+\(r=\pi^2(p+p'-1)^2=\pi^2 t\) is integral in E or
+there is no solution. For integral r the O-span of
+\[
+               r^i\{1,\pi p,\pi p',\pi^2 p p'\},
+                    \qquad 0\le i<d
+\]
+is full in \(M_2(E)\). Indeed t generates E and the
+four matrices span over E since \(t(1-t)\ne0\).
+Choose \(c\ge0\) such that this span contains
+\(\pi^c M_2(O_E)\) by elementary divisors. Normalize
+\(M_2(O_E)\Lambda=O_E^2\) by an E scalar. Such a
+normalization exists since a full lattice stable under
+the matrix units is a pair of copies of the same
+fractional ideal. Now
+\[
+                      \pi^c O_E^2\subseteq\Lambda
+                              \subseteq O_E^2.
+\]
+Enumerate all intermediate O-lattices, check the
+normalization and the two graph conditions, and count
+each once. Indeed the normalization is unique up to
+\(O_E^\times\) and this counts exactly its orbit size.
+This normalization can replace that in marked.org
+after splitting, as the weights are unchanged.
+
+* Linear factors without a valuation loop
+:PROPERTIES:
+:ID: org:01a27f64-99de-723a-943d-a49796d9a9e3
+:ADDED: [2026-12-16 Wed 08:07]
+:END:
+
+All assertions that follow are modulo 29 for degrees
+zero through four. Write \(m_i\) for the sum of the
+ith powers of the intrinsic log, using \(m_0\) for
+the count. Put \(h=\ell_j\), including on nonunits.
+
+- If \(v(t)<0\) there are no terms except at valuation
+  minus two. There the distribution is a single zero log.
+- If t is integral then \(m_0=-2\). If \(v(1-t)>0\)
+  all four higher moments are zero.
+- If \(v(t)>0\), for \(i=2,4\) one has
+  \[
+         m_i=2\sum_{x\ne0,1}
+                    \big(h(t)+h(x(1-x))\big)^i .
+  \]
+- If t and \(1-t\) are units, the only dependence is
+  on \(\bar t\). For \(i=2,4\) use the quadratic
+  residue symbol with value zero at zero,
+  \[
+      m_i=\sum_{z\in\mathbf F_q^\times}
+        h(z)^i\left(\frac{(1-z)^2+4z/\bar t}{q}\right).
+  \]
+
+For the proof use the scalar table. The sum of any
+polynomial in the log of degree below 28 over all
+residue units is zero. If \(v(t)>0\), intermediate
+positive n give a full unit sum with \(R\sim u^2\),
+where \(\sim\) denotes equality up to principal units.
+At \(n=v(t)\) write \(u=-tx\). Then
+\(R/t\sim-tx(1-x)\). At zero use \(x=1/u\), giving
+\(R/t\sim-1/(tx(1-x))\). Both exclude 0 and 1,
+which proves the formula and the count. If \(v(1-t)>0\)
+the intermediate negative n give ratio \(R/t\sim-1\)
+with multiplicity \(q-1\). At the negative endpoint
+\(R/t\sim-(1+(1-t)u/t)\) and at zero
+\(R/t\sim-u/(u-1)\). Each ranges over the residue
+units except minus one, giving the stated moments.
+
+For the last case the count is \(q-3\) directly.
+Equating \(R/t=z\) gives
+\[
+         (1-\bar t)u^2+\bar t(1+z)u-z\bar t=0.
+\]
+No excluded point solves this for nonzero z. Use the
+quadratic discriminant and drop the uniform summand.
+The minus sign in the intrinsic ratio has zero log.
+
+Thus for any split cubic the marked weight is obtained
+by multiplication of the three polynomials
+\(m_0+m_2 X^2/2+m_4 X^4/24\) modulo \(X^5\). Include
+the analogous local contributions at other places
+before taking 24 times the fourth coefficient.
