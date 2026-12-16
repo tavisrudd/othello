@@ -1,0 +1,142 @@
+#+title: C1731 | A single square moment at 349
+#+date: 2026-12-15
+
+* Test
+:PROPERTIES:
+:ID: org:01a27d7b-c718-76a3-8bc9-7da54d09c500
+:ADDED: [2026-12-15 Tue 23:13]
+:END:
+
+Use the corrected forms of [[file:alternate.org][the two-place change]] and the
+second hyperbolic pair in [[file:inner-eleven.org][the local test]]. Assume the
+comparison and direct edges of [[file:mixed.org][the two-mark test]]. Put
+\(M=\operatorname{Sym}^5 E[29](-2)\), \(E=176\mathrm c2\),
+\(k=\mathbf Q(\sqrt5)\), \(F=k(\sqrt{-3})\). Work over the
+residue field of the row, taking additive coordinates as needed.
+
+At one split pair j over 349 use the graph lattice and full
+intersection level of [[file:../C1722/direct-norm.org][the direct construction]]. Call the resulting
+source circles s, with the actual multiplicities of [[file:surface-boundary.org][the pullback]].
+Keep the projected row g at \(w\mid971\). Take a determinant
+log \(\ell_j\) of order 29 at j. Test
+\[
+             \sum_s \ell_j(s)^2 W_g(s),                         \tag{S}
+\]
+using the bracket of mixed.org. Nonzero implies that the
+positive residual finite group is the Fano plane. Thus the
+rational Selmer rank is two and the finite quotient at 29
+vanishes by [[file:../C1722/direct.org][the direct theorem]]. Any origin works for this
+implication. No transvection enters (S) and we require no
+geometric specialization or norm identity at 349. Vanishing
+at one choice does not settle the rank.
+
+* Why 349
+:PROPERTIES:
+:ID: org:01a27d7b-c718-76a3-8bc9-7da476bfbfb7
+:ADDED: [2026-12-15 Tue 23:13]
+:END:
+
+The prime is 1 modulo 3 and −1 modulo 5, with
+\(348=12\cdot29\). Take the log of the ratio of a generator
+of an ideal to its conjugate modulo the selected pair. This
+uses class number one (the Minkowski bound for discriminant
+225 is less than 3 and 2 has no degree-one prime). Unit
+ratios are roots of unity of order prime to 29. Inertia
+surjects by the residue ratio, and squaring on norm-one units
+preserves surjectivity. The degree-29 ray field is unramified
+at 29 and splits at w by inversion. Labels are available
+because the graph stabilizer on H is principal congruence.
+
+Here is a hand check. On \(y^2=x^3-x^2-77x+289\) start at
+\(P=(0,17)\). The six tangent slopes modulo 349 are
+\(8,-74,-4,158,-91,77\). The successive doubles are
+\[
+ (65,161),(112,176),(142,-56),(251,-65),(102,117),(142,-56).
+\]
+Thus \(56P=0\), \(8P\ne0\), \(32P\ne4P\), so the order is 56.
+Hasse leaves only 336 points and the trace is 14. Modulo 29
+the determinant is one. A fixed vector in the fifth would
+require an elliptic root of order 1, 3 or 5 and hence trace
+in \(\{2,-1,5,-6\}\), using \(t^2+t-1=0\) for order five.
+Self-duality and the local Euler characteristic now give
+\(H^1(F_v,M)=0\) at every \(v\mid349\).
+
+* Two descents use only one fresh edge
+:PROPERTIES:
+:ID: org:01a27d7b-c718-76a3-8bc9-7da3e6eb063d
+:ADDED: [2026-12-15 Tue 23:13]
+:END:
+
+Suppose the positive residual finite group is larger than
+the Fano plane. By [[file:../C1722/pinning.org][pinning]] and [[file:../C1722/direct.org][the direct theorem]], for every
+ordinary translated surface its projected class is zero and
+all its negative fresh singletons vanish. Apply this to the
+surface displaced at j, forgetting its label but retaining
+its full level. Write C for the projected arithmetic class
+of label zero over the cyclic field, \(\sigma\) for a generator,
+\[
+   N=\sum_a\sigma^{-a},\quad D=\sum_a a\sigma^{-a},\quad
+   Q=\sum_a a^2\sigma^{-a} \quad (a\in\mathbf F_{29}).
+\]
+Then \(NC=0\) by restriction of the ordinary class. Since
+\((\sigma-1)D=N\), DC descends. All descents here are unique
+by absence of coefficient invariants over abelian extensions.
+Conjugation inverts the label, so \(DC^+=(DC)^-\) where the
+projection on C is on cohomology. Write z for this negative
+descended class.
+
+Take a fresh transvection i split in the j-field with its
+own ray field split over j. Let \(C_{ij}\) be the doubly
+labelled class with origins zero. By the fresh norm and
+the vanishing of the negative singleton for the displaced
+ordinary surface respectively,
+\[
+ N_i C_{ij}=0,\qquad
+ D_i N C_{ij}^+=(D_i N C_{ij})^-=0.
+\]
+Indeed N simply forgets j, preserving the displacement.
+Thus \(D_iD C_{ij}^+\) descends in both variables, positively.
+At i the retained labels are split. Apply the common lift
+calculation of direct.org for each retained label, then take
+the D sum and the positive part. Its tame coordinate is
+\(c_i A_i(z)\), \(c_i\ne0\). Equivalently first descend
+\(D_i C_{ij}\) over the j-field, then restrict the globally
+descended double back there. This computes the same edge at
+a split completion, without a choice of primitive at j.
+
+Pair with \(r=2A-3B\), whose localization at w vanishes.
+The places over j contribute nothing by acyclicity. At 29
+use unramified descent, elsewhere the direct finite conditions.
+We obtain \(2c_i A_i(r) A_i(z)=0\). If z were nonzero,
+[[file:../C1722/pinning.org][affine interpolation]] could make both factors nonzero, including
+the two solvable splitting conditions. Hence \(DC^+=0\).
+
+* The square
+:PROPERTIES:
+:ID: org:01a27d7b-c718-76a3-8bc9-7da2f0d9eb4e
+:ADDED: [2026-12-15 Tue 23:13]
+:END:
+
+Now \((\sigma-1)Q=2D+N\), so \(QC^+\) descends positively.
+The singular line at w is positive, and the ray field splits
+there. Choose first the branch fixed by local conjugation,
+which exists since the torsor has odd order and conjugation
+acts by inversion. Projection onto the positive part leaves
+the singular value of QC unchanged on this branch. It equals
+(S) up to a fixed unit by the integral comparison. Pair the
+descent with A, whose finite coordinate at w is 6. Only w
+can contribute. Thus (S) vanishes.
+
+The constant moment vanishes by \(NC=0\), and the linear
+moment by pairing the descent of DC with A in exactly the
+same way. This proves vanishing for every origin under the
+assumed failure. Changing generator only rescales the square
+after centering. This completes the contrapositive.
+
+This works equally for any cyclic combination of independent
+anti-ray logs supported at acyclic good places away from 29.
+Retain the full source level. Choose i split in all the fields
+and its label split at all the conductors. Polarization gives
+vanishing of the entire quadratic form under rank failure.
+In fact it suffices that the ordinary class and every negative
+fresh singleton for this one displaced ordinary surface vanish.
