@@ -111,6 +111,20 @@ Partial summation, dropping the negative boundary term and using
 \]
 Thus \(L_{-8}(3)>0.50497\) even on this looser check.
 
+For nonvanishing alone there is a shorter independent tail estimate.
+Bound \(n^{-25/2}\le M_0^{-45/4} n^{-5/4}\) beyond the cutoff.
+The remaining divisor series is at most \(\zeta(5/4)^6\le5^6\)
+by the integral test. The gamma ratio above is less than 13 even
+with \(\pi\) replaced by 3. Since \(N<5\cdot10^{15}\),
+\(M_0>9\cdot10^8\) and \(M_0^{1/4}>170\), the two arms together
+cost less than
+\[
+ \frac{26\cdot5^6(5\cdot10^{15})^6}{170(9\cdot10^8)^{11}}
+ <\frac18.
+\]
+Even this bound leaves the twist value above 0.38. It needs only
+the truncated lower endpoint and no native tail estimate.
+
 For the original curve use =eq:moment= and the finite form in the
 proof of =cor:refined=. Once \(L(3)=0\), the direct cutoff
 \(M=14600000000\) gives \(L''(3)=D_M-C L_M+4R_2/\gamma(3)\).

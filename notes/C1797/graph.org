@@ -13,7 +13,7 @@ projector on the difference of the surface and its inverse.
 Then AJ(A) lies in H¹_f(ℚ,T). Its graph evaluation at 257 modulo 89
 is the Kummer class of (191,211). In particular the integral class
 is primitive, the rational class is nonzero and remains so over
-F = ℚ(√6,√−3). For the full trace convention of
+the degree-178 field F = kℚ(√−2) of [[file:transfer.org][the transfer proof]]. For the full trace convention of
 =sym5-fano-second-fibre= double the point. This proves one lower
 bound at 89. No vanishing of an L-value enters.
 
@@ -122,8 +122,10 @@ Over F the commutator survives since F is abelian, and the determinant
 stays surjective since F is unramified at 89. In particular −I acts as
 −1 on T/89, killing invariants. An invariant of V/T would give one of
 order 89. Thus H¹(ℚ,T) injects into H¹(ℚ,V), so the class survives
-rationally. Corestriction after restriction multiplies by four and
-restriction preserves the finite conditions. The same proof of survival
+rationally. Rational corestriction after restriction multiplies by 178,
+which is nonzero in ℚ₈₉. For the integral reduction use the
+fixed-vector proof in [[file:transfer.org][the transfer argument]], since 178 is zero
+modulo 89. Restriction preserves the finite conditions. The same proof of survival
 applies to the full trace.
 
 * Evidence and read depth
