@@ -133,7 +133,7 @@ digraph manuscript {
   "arith-units" [shape=note, fillcolor="#eeeeee"];
   "analytic-allen" -> "cor:companion-rank" [style=dotted];
   "analytic-allen" -> "lem:fixed-annihilator" [style=dotted];
-  "analytic-automorphy" -> "lem:elliptic-image-29" [style=dotted];
+  "analytic-automorphy" -> "lem:spherical-globalization-29" [style=dotted];
   "analytic-automorphy" -> "lem:sym5-analytic" [style=dotted];
   "analytic-base-change" -> "cor:companion-rank" [style=dotted];
   "analytic-base-change" -> "lem:fixed-annihilator" [style=dotted];

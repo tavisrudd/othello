@@ -619,8 +619,8 @@
       "coverage": "absent",
       "declarations": [],
       "objects": "Tate module over the biquadratic field and its normalized fifth power.",
-      "hypotheses": "The Tate parameter at eleven and the nonzero reduction at 71.",
-      "conclusion": "Full GL₂ image, absolute residual irreducibility over the cyclotomic extension of degree 28 and exact order at each depth.",
+      "hypotheses": "Use the trace −1 at 3, the Tate parameter of valuation three at 11 and the nonzero reduction at 71.",
+      "conclusion": "The image on T₂₉(E) over F is GL₂(ℤ₂₉). T[1] remains absolutely irreducible over F(μ₂₉). The class z has order 29ⁿ in H¹(F,T[n]) for every n ≥ 1.",
       "cautions": "The cohomology assertion concerns the Fano class.",
       "statement_digest": "020e6f70e771fcd9f2843f96e60f61ab0355cf9396668fdf4297b7d039f89928"
     },
@@ -640,7 +640,7 @@
       "declarations": [],
       "objects": "Localized cohomology in both ranks.",
       "hypotheses": "Specified levels and residual characters with finite omissions.",
-      "conclusion": "Free middle degree, split Frobenius polynomial, crystallinity, good-place purity and unramifiedness as stated.",
+      "conclusion": "In both ranks localized integral cohomology is free in degree d and zero otherwise, also after enlarging omissions finitely. The split Hecke polynomial annihilates geometric Frobenius on untwisted rational cohomology at almost all completely split primes. Above 29 the weights are crystalline in [0,d]. Unramifiedness and purity of weight d hold outside 2,3,11,29,t,p and at the other place over p.",
       "cautions": "Polynomial annihilation does not identify every automorphic summand.",
       "statement_digest": "996f4dc7708d2b714a29b67b2858b281e55e0fc875184ce8bc98ae14def232bd"
     },
@@ -650,8 +650,8 @@
       "declarations": [],
       "objects": "Definite unitary groups in ranks six and seven.",
       "hypotheses": "Nonzero central value over F and the stated base change.",
-      "conclusion": "A nonzero diagonal period at compatible levels with primitive tame six-block at t.",
-      "cautions": "The tame prescription is imposed at both places.",
+      "conclusion": "A positive definite six-space and two representations trivial at infinity have nonzero diagonal period at neat levels with K₇ ∩ H₆ = K₆. Their parameters almost everywhere are Π₀ and (Ξ ⊗ μ⁻¹) ⊞ 1, with Ξ conjugate self-dual cuspidal on GL₆ and doubled coordinates 7,5,3,−1,−3,−5. Some t > 1000 splits completely in F, has scalar Frobenius of order seven on E[29] and supplies tame inertia of order t⁶−1 in the six-block at each place over t.",
+      "cautions": "The levels are hyperspecial outside B in rank six and outside B and the places above t in rank seven.",
       "statement_digest": "c5a53b5096e30192c574bd789dfd1611e6da91d15fb6373b126821fbe69e4ccc"
     },
     {
@@ -700,7 +700,7 @@
       "declarations": [],
       "objects": "Graph class in the finite even representation.",
       "hypotheses": "Nonzero central value over F and m greater than the period valuation plus the fixed loss.",
-      "conclusion": "Singular coordinate equal up to a unit to the period times the fixed power of the uniformizer, with stated local conditions.",
+      "conclusion": "The graph class in H¹(F,Tₘ) has singular coordinate at w equal up to a unit to the period times the uniformizer to a fixed power h₀ independent of n and w. It is unramified outside w and a fixed finite set and satisfies the torsion crystalline condition in [−3,2] at 29.",
       "cautions": "A nonzero coordinate alone would not suffice.",
       "statement_digest": "52f19133759b1252a986902f5a57755cb9adc75d613490ad12737d4e3c27a603"
     },
@@ -740,8 +740,8 @@
       "declarations": [],
       "objects": "Three companion twists and a common totally real abelian tail.",
       "hypotheses": "Certified nonvanishing, continuation and reciprocity over the indicated base fields.",
-      "conclusion": "Zero central orders and rational 29-adic ranks for all tail characters and the indicated integral restriction isomorphism.",
-      "cautions": "No upper bound for the untwisted rank at 29 follows.",
+      "conclusion": "There is a totally real abelian tail Ω with independent cyclic fields of degree 29ʲ for every j ≥ 1. For d = 3, −11, −33 and each continuous finite-order character of Gal(Ω/ℚ), the twisted central order and rational 29-adic Selmer dimension both vanish. For each finite k in Ω the untwisted integral finite Selmer groups over k and kF₀ are isomorphic by restriction, and the two untwisted analytic orders agree.",
+      "cautions": "Use compatible complex and 29-adic realizations over a field containing the character values. No upper bound for the untwisted rank at 29 follows.",
       "statement_digest": "55076698fa1949ba389dea6d1072d1ff219f00f44d80d78bca2593d429fdb43d"
     }
   ],

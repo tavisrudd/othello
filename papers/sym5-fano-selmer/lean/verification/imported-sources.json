@@ -350,6 +350,11 @@
           "aspect": "hypothesis",
           "requirement": "Use the projected class of a cycle extending on a smooth projective model with zero geometric class.",
           "matched": "At 29 the fifth power has good reduction. The rational projector on the closure kills geometric degree six and preserves the generic projected class for i=3."
+        },
+        {
+          "aspect": "graph in codimension six",
+          "requirement": "Test the geometric vanishing on the product of smooth projective covers at 29 and descend the rational finite condition.",
+          "matched": "The projected graph has zero geometric class. Apply the result to rational combinations on the covers after Betti comparison. Trace divided by the covering degree descends the condition before contraction with the invariant odd functional. This argument uses rational coefficients."
         }
       ]
     },
@@ -604,12 +609,12 @@
         {
           "aspect": "domain",
           "requirement": "PEL type A with permitted common-similitude blocks and boundary condition.",
-          "matched": "Take the product with a CM torus. The adjoint group is Q-simple and the split factors have sizes six and one."
+          "matched": "The product with the CM torus has rationally simple adjoint. For the companion extension, transitivity on the absolutely simple factors gives the same simplicity. There are r split factors and the ordinary lower bound is 9r in the first descent."
         },
         {
           "aspect": "hypothesis",
           "requirement": "Generic localized parameter at a good split prime distinct from the coefficient prime.",
-          "matched": "P is one modulo 29 and both rank-six factors have distinct exponents ±1,±3,±5 modulo 28. No coroot comes from the line."
+          "matched": "Choose a completely split P congruent to one modulo 29, separately in each rank. The fifth power gives distinct exponents ±1,±3,±5 in rank six. In rank seven the tame generator gives six distinct nonidentity roots and the singleton. The torus adds no coroot."
         }
       ]
     },
