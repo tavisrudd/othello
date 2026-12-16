@@ -19,7 +19,14 @@ double coset, by exchanging the projections at common level.
 Neatness gives equal weights. At good inert places reversal
 of the hyperbolic pairs gives \(H^*=H\) for spherical cosets
 \cite[Notation~B.2.1]{LTXZZ}. With \(\phi_0,\phi_1\) the
-spherical characters of \(\pi_0,\pi_1\), the fixed dual tests satisfy
+spherical characters of \(\pi_0,\pi_1\), choose the definite tests
+in their full dual isotypes. Namely, in fixing the tests
+of Section~\ref{subsec:packet-comparison} conjugate both
+algebraic vectors before embedding at \(29\) and choosing
+primitive multiples. This preserves nonvanishing, since
+the counting pairing is rational. The Hermitian counting
+adjoint gives \(\phi_j(H^*)=\overline{\phi_j(H)}\) on
+double cosets. Thus
 \[
  H^*g_0=\phi_0(H)g_0,\qquad H^*f_1=\phi_1(H)f_1,\qquad
  v_\varpi\langle\delta,g_0\otimes f_1\rangle=a',
@@ -175,7 +182,7 @@ Use inverse limits of the exact finite sequences here and
 in the local calculations. The local groups at each finite
 stage are finite.
 
-The component values are fixed by \(\Phi\), by the incidence
+The component values are fixed by \(\Phi\) by the incidence
 maps over \(\F_q\) of \cite[Construction~5.8.3]{LTXZZ} with
 their twists. The ambiguity of the lift is the image of
 \(H^5(X_{1,\dagger})(3)\). On this image \(\Phi-1\) is
@@ -229,6 +236,7 @@ the eigenvalues of \(I_1^\circ,T_1^\circ\) are respectively
 \]
 by \cite[Proposition~B.4.3]{LTXZZ}. Both are units, since
 the six off-center roots avoid the prime field on reduction.
+In particular \(Jf_1\ne0\).
 
 \begin{lemma}\label{lem:odd-functional}\coverage{absent}\uses{thm:actual-packet-comparison,lem:spherical-globalization-29}\imports{analytic-models,analytic-boundary,analytic-odd-residue,analytic-odd-conservation,analytic-odd-nonvanishing,analytic-odd-globalization}
 The class \(Jf_1\) in the adjoint localization is fixed by
@@ -261,8 +269,9 @@ equivariance of \(J\). We use this agreement only away from
 need their equality at \emph{every} finite place.
 
 \paragraph{A residue for each occurrence.}
-View the odd space as a skew-Hermitian space \(X\) by one
-fixed scalar. Use the Siegel Eisenstein series for
+View the odd space as a skew-Hermitian space \(X\) by a
+totally imaginary scalar with the prescribed signs at the
+two real embeddings. Use the Siegel Eisenstein series for
 \(U(X\oplus-X)\), trivial splitting character on this group
 and inducing exponent \(s+7/2\) on the absolute determinant
 over \(F\). Fix the additive character throughout.
@@ -272,26 +281,32 @@ the even doubling calculation, the only rational orbit
 consists of graphs since \(X\) is anisotropic. The source
 quotient is compact, so the unfolded identity continues
 meromorphically and residues commute with this pairing.
-For a sufficiently large set \(S\) of places of \(k\)
+For a sufficiently large finite set \(S\) of places of \(F^+\)
 the good factors give
 \[
- \frac{L^S(s+1/2,\Pi^\natural)\zeta_F^S(s+1/2)}
+ \frac{L^S(s+1/2,\Pi_1^\natural)\zeta_F^S(s+1/2)}
       {\prod_{i=1}^{7} L^S(2s+i,\eta^{7-i})},
- \qquad \eta=\eta_{F/k},
+ \qquad \eta=\eta_{F/F^+},
 \]
-with the dual six-block if required by the finite type.
+in the convention with conjugate input. Indeed unfolding
+gives the conjugated matrix coefficient of \(\tau\), whose
+conjugate finite type agrees with \(\pi_1\) away from \(p\).
 Here we use the standard factors at good inert as well as
 split places. The split calculation is unchanged in odd
 dimension. At an inert place of residue size \(Q\) the
 line parabolic modulus on the element scaling the line by
 a uniformizer to power \(j\) is \(Q^{-2(N-1)j}\) in dimension
-\(N\). With \(x=Q^{-2s-1}\) the step from \(N-2\) contributes
-besides \(x^{|j|}\) the factor
+\(N\). In the inert calculation of
+Section~\ref{subsec:packet-comparison} replace \(2n-2\)
+by \(N-2\), the dimension of the middle space in the
+denominator count, and the exponent by \(s+N/2\).
+With \(x=Q^{-2s-1}\) the normalized constant term is the
+kernel in dimension \(N-2\) times \(x^{|j|}\) times
 \[
    \frac{(1+Q^{-(N-2)}x)(1-Q^{-(N-1)}x)}{1-x^2}.
 \]
-Indeed the middle space has dimension \(N-2\) in the
-unipotent integral. At \(N=1\) the compact integral is one,
+Summing against the inducing character gives the standard
+pair on this hyperbolic plane. At \(N=1\) the compact integral is one,
 the standard root one cancelling the first denominator.
 The global denominator is regular and nonzero at \(s=1/2\).
 The standard function of the unitary cuspidal six-block
@@ -447,7 +462,13 @@ Indeed the complex structure on the tensor coordinates
 reverses on each negative column. Each positive column
 contributes half a determinant weight and each negative
 one its negative, by the oscillator action on the vacuum.
-The splitting has no additional determinant character.
+More explicitly, in the rotation calculation of
+Section~\ref{subsec:packet-comparison} each positive complex
+coordinate contributes \(i\) on the Gaussian and each
+negative one contributes \(-i\). Half this rotation plus
+half the diagonal Levi rotation generates the positive
+compact coordinate. The Levi contributes zero since the
+splitting character is trivial. This gives \(r-3\).
 Simultaneous reversal of the sign convention preserves
 the parity test below.
 By Cauchy's formula and dual Pieri, after subtracting \(r-3\)
@@ -501,8 +522,10 @@ Theorem~\ref{thm:actual-packet-comparison} gives
              (W(g)-1)\chi_{R(g)}(W(g))=0
                         \qquad(g\in G_F)
 \]
-by density of conjugates of the good degree-one Frobenii
-and continuity. The joint algebraic image on
+at all good degree-one Frobenii outside a finite set,
+since twisting by three cancels the factor \(P^3\) in
+the rank-seven roots. Conjugation, density and continuity
+give the displayed identity throughout \(G_F\). The joint algebraic image on
 \(W^{\rm ss}\oplus R\) is reductive by complete reducibility.
 Its kernel on \(R\) acts unipotently by the displayed
 polynomial, which passes to semisimplification and is
