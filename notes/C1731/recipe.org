@@ -1,0 +1,113 @@
+#+title: C1731 | The corrected 971 test in one specification
+#+date: 2026-12-15
+
+* One pair of forms
+:PROPERTIES:
+:ID: org:01a27d88-c70d-75ee-9876-dc051c9a0dcf
+:ADDED: [2026-12-15 Tue 23:27]
+:END:
+
+Use \(k=\mathbf Q(\sqrt5),F=k(\sqrt{-3}),d=3-14\sqrt5\)
+and the base change of the fifth of 176c2. Fix \(w=(d)\).
+The definite six-space and the raised six-space are
+\[
+            \langle 1^5,11\rangle,\qquad
+            \langle 1^5,11d\rangle .
+\]
+The surface acts on the last three coordinates. Use the
+unit identifications of [[file:alternate.org][the inner change]] away from w.
+No global Hecke module or automorphic vector is transported
+from the obstructed pair of [[file:eleven.org][the split obstruction]].
+
+- At 11 use both pro-unipotent Iwahoris of alternate.org,
+  with the complement hyperbolic pair first and the surface
+  pair second in the flag of [[file:inner-eleven.org][the Steinberg integral]]. Count
+  with \(H\cap I^+\). The larger \(H\cap I\) was used to
+  normalize a local integral and differs by a 29-unit index.
+- At 2 the ambient level is the kernel of the character of
+  the (2,2,2) parahoric of [[file:../C1722/dyadic.org][the flag calculation]]. Fix one
+  character projection and its dual on tests. Translate the
+  source in the ambient group so that the new lattice and
+  flag, in the transported split frame with surface basis
+  \(e_i\) and complement basis \(b_i\), are
+  \[
+    g_i=(e_i+b_i)/2,\quad
+    \Lambda=\langle e_1,e_2,e_3,g_1,g_2,g_3\rangle_O,\qquad
+    \langle g_1,g_2\rangle\subset\langle g_1,g_2,g_3,e_1\rangle
+                     \pmod {2\Lambda}.
+  \]
+  Equivalently use the columns \(g_1,g_2,g_3,e_1,e_2,e_3\)
+  in the indicated block order. The intersection consists of
+  \(h=1+2X\) with \(\bar X\) supported at entry (1,3).
+  Indeed the congruence is required by the lattice and the
+  column condition by the flag. Both the residue block
+  determinants and the wild determinant character are then
+  trivial. This particular flag has the [[file:dyadic-period.org][local unit test]].
+  The denominator-four translate of [[file:../C1722/split-two.org][the standard flag]]
+  also avoids the elementary obstruction. In integral
+  position a principal unit with odd trace in H kills
+  each label separately because its determinant is a unit
+  away from the conductor. Never use that position.
+- At 971 keep the full self-dual compact on the definite
+  side, the dual-defect-one stabilizer on the raised side
+  at w and the original self-dual level at the sibling.
+  Keep the unshifted source at these places.
+- For [[file:square.org][the square]] choose one split pair at 349. In the
+  two integral three-spaces use the superlattice obtained
+  by adjoining \((e_i+b_i)/349\) for all three indices.
+  Only the source is translated. Its level here is principal
+  congruence, with all determinant pieces retained. For
+  the ordinary 71 test omit this displacement.
+- Use the full lattice stabilizers elsewhere including at
+  3, 29 and 71. In every case the source level is the
+  intersection with the translated ambient level.
+
+* What survives the change
+:PROPERTIES:
+:ID: org:01a27d88-c70d-75ee-9876-dc04f95f1e27
+:ADDED: [2026-12-15 Tue 23:27]
+:END:
+
+Use the imports of [[file:definite.org][definite occurrence]], [[file:transfer.org][transfer]] and
+[[file:common-ring.org][the ring comparison]] throughout. Here is the dependency
+check for the corrected pair.
+
+1. At each 11 the base change is still the single size-six
+   block with positive phase, by [[file:local-lines.org][minimal inertia and trace]].
+   Use the inner packet and the two classification checks
+   of alternate.org and inner-eleven.org. In the flag
+   argument replace hyperspecial reduction by reduction to
+   the five-space and line. The latter line fixes the flag,
+   and the unipotent orbits on the former are Borel cells
+   since the torus fixes each Weyl flag. Quotienting by the
+   partial flags therefore still gives one alternating line
+   of pro-unipotent fixed vectors. The ambient Iwahori fixes
+   that line. All other local computations transport by
+   unit isometries.
+2. Both changed places stay in the minimal set. Rerun
+   [[file:rigidity.org][the rigidity and descent argument]] and [[file:omission.org][the omission proof]]
+   on these levels. The CM field, polarized representation
+   and minimal deformation conditions are unchanged. The
+   fresh split concentration prime is available as before.
+   The simple generic multiplicity calculation now gives a
+   primitive exact adjoint g on the corrected definite set.
+3. Run the transfer column with this g on the new sets. All
+   incidence maps used for occurrence are at w. The argument
+   is independent of the away indexing sets. With freeness
+   on both sides at these levels the characteristic-zero
+   ranks on one character are still one and six. Hence the
+   common quotient and the equal-length argument of
+   [[file:saturation.org][saturation]] again identify the projected singular coordinate
+   with the definite pairing up to a unit.
+4. The three unit additions and the local Hodge data at w
+   are unchanged. Thus [[file:surface-boundary.org][the actual bracket]] applies with the
+   new intersection levels. At 71 the ordinary class is on
+   the same Fano line and [[file:observation.org][the relative cohomology test]]
+   applies to the fixed dyadic translate. At 349 use the
+   label weight of square.org on the corrected definite sets.
+
+The two possible global inputs are the ordinary trace at
+71 and the square at 349 evaluated by incidence at 971.
+Each suffices separately. The checks at [[file:dyadic-period.org][2]], [[file:inner-eleven.org][11]], [[file:local-349.org][349]]
+and [[file:local-w.org][971]] concern local models and do not evaluate either
+global input.
