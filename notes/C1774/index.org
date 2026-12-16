@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1774
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis selected ame-lu to develop the C1769/C1771 extension and audit priority.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28049-e223-70fa-8423-c86ed13128d3
+:ADDED: [2026-12-16 Wed 12:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 12:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1774 — All-budget AME verification and a common least favorable alternative
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28049-e223-70fa-8423-c86def63266d
+:ADDED: [2026-12-16 Wed 12:17]
+:END:
+
+All-budget AME verification and a common least favorable alternative
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28049-e223-70fa-8423-c86c61358904
+:ADDED: [2026-12-16 Wed 12:17]
+:END:
+
+Only notes/C1774 and its lane status. Read C1769, C1771 and the public ame_lu marginal results. Require a proof, boundary check, comparative audit and recommendation. No manuscript edits.
+
+* TODO All-budget AME verification and a common least favorable alternative
+:PROPERTIES:
+:ID: org:01a28049-e223-70fa-8423-c86b3db04698
+:ADDED: [2026-12-16 Wed 12:17]
+:END:
+
+Determine what the uniform all-budget result adds beyond the published
+weighted inequality. Seek a sharper theorem, check its limits and compare
+related work before recommending a home. Sol owns literature.org and
+Terra owns comparison.org. The primary report integrates both.
