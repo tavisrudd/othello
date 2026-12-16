@@ -49,3 +49,5 @@ Check projected shifts, vanishing expectations, radical and stabilizer
 factors. Apply to the stated six- and ten-qudit normal forms, and to
 C1770. Check prior work on Clifford product cuts and cubic direct sums.
 Distinguish states, labelled cuts and conversion of gates. Record any gap.
+
+[[file:2026-12-16-proof.org][Orbit equivalence, product cuts and applications]] · [[file:2026-12-16-audit.org][Audit and private ledger]].

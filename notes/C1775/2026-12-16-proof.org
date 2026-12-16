@@ -1,0 +1,160 @@
+#+title: C1775 — Clifford equivalence and product cuts of cubic phase states
+#+date: 2026-12-16
+
+* Findings
+Zero full-text literature reads. [[file:2026-12-16-audit.org][Audit and private ledger]] pins the sources.
+For homogeneous cubics on E=F_p^n, p prime ≥5, the unitary Clifford
+orbit relation on the associated flat states is precisely linear
+equivalence of forms. Moreover a product of unspecified pure states with
+prescribed factor sizes is reachable by a Clifford iff the cubic is a
+direct sum with those sizes. Individual target factors need not have
+been specified or assumed to be cubic. This is an existence statement
+about factorization, not reachability of every given product state.
+
+The second assertion rules out every nontrivial Clifford product cut
+of both symmetric examples in clebsch-cubic-phase. The first takes the
+one-coordinate cube-class test to arbitrary dimension. No measurements,
+postselection, antiunitaries or non-Clifford processing are allowed.
+These are results on states. Extracting gates under more general
+protocols is a different problem.
+
+* Weyl expectations
+Write ω=exp(2πi/p), |F⟩=p^(−n/2) Σ_x ω^F(x)|x⟩ and
+  W(v,w)|x⟩=ω^{w(x+v/2)} |x+v⟩,   χ_F(a)=⟨F|W(a)|F⟩, a=(v,w)∈E⊕E*.
+Let T be the symmetric third derivative and H(v)=T(v,−,−). Then
+F(v)=T(v,v,v)/6. With y=x+v/2 the expectation is
+  χ_F(v,w)=ω^{−F(v)/4} p^(−n) Σ_y ω^{−H(v)(y,y)/2+w(y)}.
+This is the centered form of the rank calculation in clebsch-cubic-phase.
+Translation along the kernel makes it zero unless w∈im H(v). Otherwise
+choose z with H(v)z=w. Completing the square gives the constant w(z)/2.
+In particular every pure X shift has nonzero expectation and no nonzero
+pure Z label does.
+
+For t≠0 the same z works for ta. Put r=rank H(v). Diagonalizing gives
+  χ_F(ta)=p^(−r/2) γ_t ω^{−t³F(v)/4+t w(z)/2},   γ_t^4=1.
+Indeed each nonzero one-dimensional quadratic sum has absolute value
+√p by differencing (only zero displacement survives). Its conjugate is
+the original times the quadratic character of −1 by separating zero,
+squares and nonsquares. Thus its normalized fourth power is one.
+Rank zero is allowed. The shift of a singular quadratic sum creates no
+choice of phase because w vanishes on the kernel.
+
+* Orbit theorem
+On every supported label define
+  J_F(a) = (phase(χ_F(2a)) / phase(χ_F(a))²)^4 = ω^{−6F(v)},
+where phase(c)=c/|c|. The linear term cancels and (8−2)/4 times 4
+is 6. Conjugation by a Clifford carries W(a) to a scalar times W(Ma)
+for an invertible symplectic M. The scalar at 2a is the square of
+that at a by W(2a)=W(a)². Hence J is transported exactly.
+
+Suppose a Clifford maps |F⟩ to |G⟩ up to phase and write M(v,0)=(Av,Cv).
+Since all these image labels are supported, Av=0 forces Cv=0 and v=0.
+Thus A is invertible. Applying J gives F(v)=G(Av) since 6 is invertible,
+including at p=5. These are polynomial identities since each degree is
+less than p. Conversely |x⟩↦|Ax⟩ is Clifford and implements the conversion.
+We do not assert that the original implementing unitary was linear.
+Adding linear, quadratic and constant terms to either polynomial only
+applies a diagonal Clifford and a global phase, so comparison still
+reduces to the homogeneous cubic parts.
+
+* Product theorem
+Pull a product cut of sizes a,b>0 back through its Clifford to orthogonal
+symplectic summands A,B in E⊕E*, dimensions 2a,2b. The modulus of the
+expectation at any sum of opposite labels is the product of the two
+moduli. Let L be the pure X subspace and P,Q the summand projections.
+Every label of PL and QL is supported since its source in L is.
+Every recombination in PL⊕QL is therefore supported. This space contains
+L and intersects the pure Z space trivially, so it equals L. Consequently
+PL=X(U), QL=X(V) for complementary subspaces of E. Both are isotropic,
+so their dimensions are bounded by a,b respectively and must attain them.
+
+For u∈U,v∈V product moduli give
+  rank H(u+v)=rank H(u)+rank H(v).
+The image of H(u+v) lies in the sum of the images. Rank equality forces
+the two images to intersect trivially. But H(u)v=H(v)u belongs to both.
+Hence every mixed contraction vanishes and F(u+v)=F(u)+F(v).
+Conversely a change to adapted linear coordinates produces a product.
+The same argument applies to any number of factors by recombining all
+projections and using each pair. It also works with stabilizer factors.
+
+* Applications and boundary checks
+- For F=sQ(x)+C(x), Q nondegenerate on a positive-dimensional space,
+  let e be the scalar direction. Then ker H(e)=⟨e⟩. In any direct sum
+  H(e) is block diagonal, so its kernel is a direct sum of the block
+  kernels. Its line therefore lies in one block. Now e lies there, so
+  the entire opposite block lies in ker H(e), impossible.
+- In the stated normal forms of clebsch-cubic-phase, the quadratic
+  ae−4bd+3c² over F_7 is nonsingular by its two paired terms and
+  nonzero square. For the octavic over F_11, the normalized eighth
+  transvectant pairs z_i with z_(8−i) with coefficients proportional
+  to (−1)^i binom(8,i), all nonzero. Indeed differentiating the
+  binomial-normalized octavic eight times gives 8! z_i. Thus both
+  states are indecomposable. This resolves the inconclusive F_7 entropy
+  comparison and reproves the F_11 exclusion without a rank census.
+  We take the published normal forms as inputs and did not replay
+  their finite derivation.
+- If F=0 all cuts are possible. If F has radical D={v:H(v)=0}, it
+  descends to E/D and splits off dim D copies of |+⟩. The support proof
+  did not divide by a full-rank determinant. In one variable nonzero
+  coefficients are classified modulo cubes, recovering the familiar
+  one- or three-orbit count (cyclic multiplicative group).
+- In [[file:../C1770/2026-12-16-equality.org][C1770]] over a prime field the cubic is ℓ(x³) on F_p[x]/(g).
+  By perfect pairing its direct sums correspond to product algebras.
+  The attainable Clifford factor sizes are exactly groupings of the
+  degrees of the primary powers of g. A repeated linear factor of
+  multiplicity m gives one block of size m. A product of single-qudit
+  states is possible exactly for distinct rational roots. In particular
+  the length-12 example over F_11 has an indecomposable two-qudit resource
+  under Clifford product cuts. This does not classify its distillation cost.
+
+* ej + tt closeout — recovering the actual cuts
+Assume D=0. The supported Weyl labels span the full label space:
+they include X(E), and subtracting pure shifts supplies all the images
+of H(v), whose joint annihilator is D. Thus supported labels within
+A span A by projection, and similarly for B. For any supported (x,z)
+in A and pure X(v) in B the rank argument above gives H(x)v=0.
+Write x=u+v' in U⊕V. Then H(v') kills V and also U by the direct sum,
+so v'=0. Symplectic orthogonality to X(V) gives z∈ann V. By dimension
+  A=U⊕ann V,   B=V⊕ann U.
+Every product cut therefore has canonical Pauli subspaces in the input
+frame. No extra shears between the two parts are hidden in the Clifford.
+
+For D=0 solve the linear equations T(Px,y,z)=T(x,Py,z)=T(x,y,Pz)
+for the classical center. Idempotents give direct sums by taking image
+and kernel, and each direct sum yields such projections. Elements commute:
+move P and Q in T(PQx,y,z) to the second and third slots, respectively,
+then back in reverse order, using the unused slot. Explicitly
+  T(PQx,y,z)=T(Qx,Py,z)=T(x,Py,Qz)=T(Px,y,Qz)=T(QPx,y,z).
+Thus the center is a commutative algebra. Its idempotents have a unique
+finest partition of 1 by taking common refinements via products, deleting
+zeros. This is the classical decomposition of Huang et al., Prop. 2.1.
+The quantum consequence is that every Clifford product cut groups
+these same finest Pauli blocks. A Clifford equivalence transports the
+whole set of cuts. After matching blocks it acts blockwise up to phase:
+each local matrix algebra is spanned by its Weyls and carried onto the
+corresponding algebra, so local unitaries implement these isomorphisms
+and the residual operator commutes with all matrices. Each local unitary
+is Clifford since it maps Weyls to Weyls up to phase.
+
+When D≠0, the finest labelled subspaces need not be unique (vary a
+complement of D). For existence and equivalence, descend to E/D.
+Every direct sum splits the radical into the radicals of the parts,
+and conversely quotient splits lift by choosing complements and
+distributing the radical directions. Thus identical cubic phase
+ancillas cancel from exact Clifford equivalences: the orbit theorem
+gives linear equivalence of sums, radical dimensions add, and the
+nondegenerate quotient has unique indecomposable multiplicities.
+This includes pure stabilizer ancillas by a Clifford change of basis.
+
+* Mystery ledger
+- Settled why the entropy gap at seven was inconclusive. The whole
+  pure-shift subspace survives recombination, forcing a linear cut
+  even when the fourth moment alone has no separating inequality.
+- Settled how much cubic data the Pauli phases retain. Doubling and
+  normalizing cancels the unknown Clifford phases without choosing
+  a preferred output basis.
+- Settled uniqueness for radical-free cuts. The exception for labelled
+  stabilizer directions is genuine. No unresolved proof step remains
+  for the stated domain. Characteristic two or three, approximate
+  conversion, arbitrary catalysts and gate extraction are outside it.
+  Priority gaps are in the audit. No unrelated discovery item arose.

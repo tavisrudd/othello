@@ -1,0 +1,89 @@
+#+title: C1775 — Private evidence and claim ledger, 2026-12-16
+
+Zero sources read at full text. Targeted comparison only. The proof is
+in [[file:2026-12-16-proof.org][the C1775 report]]. No manuscript or existing public verdict changed.
+
+* Ledger
+- Product theorem. The rank formula is an input already present in
+  clebsch-cubic-phase. The earlier private memo already has linear
+  indecomposability for both examples, and the published paper excludes
+  all Clifford cuts at eleven. The step to check for priority is the
+  recombination of all projected shifts across an arbitrary Clifford
+  cut, yielding a classical direct sum and resolving the gap at seven.
+- Orbit theorem. In one variable the nonzero coefficient modulo cubes
+  recovers the Alltop orbit distinction below. The candidate additional
+  result is the equivalence in arbitrary dimension via a phase ratio.
+- Factor recovery. Classical center decomposition and uniqueness belong
+  to the higher-form literature. The claim here concerns the actual
+  symplectic Pauli blocks of a radical-free state and cancellation for
+  cubic phase ancillas.
+- To our knowledge the bounded screen below did not identify a prior
+  general bridge or orbit theorem. This is a weak negative. Abstract
+  screens and incomplete query matches do not exclude overlap. Before
+  a public firstness claim widen to Clifford invariants, finite-function
+  equivalence and general resource factorization. No statement about
+  all Clifford gate transformations follows.
+
+* Local provenance
+- clebsch-cubic-phase, partial, Git ae5b31239, sections/01-trades.tex
+  normal-forms (182–200), sections/02-spectrum.tex rank formula (1–32)
+  and Clifford-product exclusion through the trace-cubic discussion
+  (109–150). Stated finite inputs only, no census or certificate rerun.
+- Internal 2026-09-06-clebsch-quantum-replay/astra-bundle/clebsch_quantum_research_memo.md
+  under notes, partial at 3c43d9856d9f3b189d6d80382b4556ce6c6fdf53,
+  §§5.1–5.2 lines 438–447 and 501–507. Scalar centroid and exclusion of
+  one-qudit cubic factors. The memo explicitly reserves arbitrary
+  multiqudit resources. File provenance only, no model attribution.
+- C1770, partial, 0ed886c75, logical algebra and primary decomposition
+  in 2026-12-16-equality.org. Used for the application. The proof here
+  needs only the displayed Frobenius pairing argument.
+
+* Web screen
+Web searches below, first six title or leading-fragment entries of
+each nonempty result, 96 positions with duplicates. Query 9 returned
+an explicit empty response, corrected for spelling in query 13. Selected
+for exact Clifford product orbits, related irreducibility notions,
+classical direct sums or one-variable cubic orbits. Result feeds may
+include later material. Only pinned versions inform comparisons.
+- 1. "Clifford" "tensor product decomposition" magic states irreducible stabilizer Clifford product factorization
+- 2. "Clifford" "cubic phase states" qudits decomposition tensor products equivalence magic states Hessian
+- 3. "Clifford equivalence" "hypergraph states" cubic functions magic states tensor factorization
+- 4. "Clifford" magic states unique factorization tensor indecomposable Clifford entanglement disentangle nonstabilizer states
+- 5. "direct sum" cubic forms indecomposable center Harrison symmetric tensors uniqueness Hessian
+- 6. "Clifford" "product" "Clebsch" cubic magic F7 Pauli Rudd
+- 7. "Clifford disentangling" tensor products magic states Pauli unique decomposition stabilizer nullity
+- 8. "Clifford equivalence" diagonal third level Clifford hierarchy states cubic forms qudits magic states GL equivalence
+- 9. site:arxiv.org "On centres and direct sum decompositions of higher degree forms"
+- 10. "Clifford equivalence" "cubic" phase polynomial quantum states linear equivalence finite fields phase states magic states qudit functions
+- 11. "Clifford" "linear equivalence" Alltop functions cubic phase states Clifford orbits qudit vectorial functions
+- 12. "Clifford equivalence" "phase states" cubic forms magic GL reductions diagonal unitaries qudit
+- 13. Huang Lu Ye Zhang direct sum decompositions higher degree forms centers arxiv id symmetric tensors
+- 14. "Clifford orbits" cubic functions qudits Alltop magic states cubic phase unitary equivalence arxiv
+- 15. "Clifford" "cubic forms" magic states Hessian cubic phase Clifford equivalence qudit orbits arxiv -Clebsch
+- 16. Pauli characteristic function phase invariants Clifford equivalence qudits Bargmann magic states cubic polynomial Clifford orbit invariants
+- 17. "Clifford equivalence" "phase polynomials" magic states cubic phase stabilizer transformations third level diagonal Clifford hierarchy equivalence
+
+This was a topic screen, not citation graph enumeration. No MathSciNet
+(institutional access), Google Scholar (automation barrier) or zbMATH
+coverage. All selected arXiv PDFs were available. Published versions
+were not checked. No independent negative based on cache contents.
+
+* External source register
+All accessed via shared lit-search PDF text extractions. Line numbers
+refer to those extractions. SHA-256 follows each cache key.
+- arXiv:2009.12014v2, Huang, Lu, Ye and Zhang, partial, introduction
+  55–67 and Proposition 2.1 (202–215). Nondegenerate direct sums,
+  idempotents, uniqueness and scalar extension.
+  304adb2eb07342231d56958b773ed1387b178dbf1c0319d5241dc39f253e9816
+- arXiv:1407.2713v3, Bengtsson, Blanchfield, Campbell and Howard,
+  partial, abstract orbit statement and §5 around (30), 917–925.
+  Three Alltop multiplets by cube cosets in the split case.
+  9681c71b2a704cd52a580af4b6d54a2b5a0dcb1f8618724eeb2c3743c7976bcf
+- arXiv:2607.18400v1, Borda Kuhlmann and Rincón, partial, abstract
+  opening and Proposition II.1 (197–210). Zero minimum entanglement
+  on a qubit Clifford orbit is equivalent to reaching a product.
+  8b8b21a24e1fad808a3f890db0fd09a11d01a64e6f316d154bae07df629be416
+- arXiv:2602.15942v2, abstract/metadata only via cached preprint,
+  lines 1–29. Tensor-network Clifford disentangling and a universal
+  single-qubit limitation. No inference about the full paper.
+  ec572bd96d4a937667c2c6fb9c1996da92ff359072050c2fe47b501ed80aa83e

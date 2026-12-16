@@ -63,3 +63,19 @@ left Clifford splitting and Singleton work here. [[file:../C1434/index.org][C143
 pencil point counts. Thread 01a27905-6e47-7f22-b75a-cbf52910600f
 confirmed no overlap from [[file:../C1769/index.org][C1769]], [[file:../C1771/index.org][C1771]] or [[file:../C1774/index.org][C1774]] (information
 profiles and AME verification). No joint edits or parallel drafts.
+
+* Follow-up after C1775
+The [[file:../C1775/2026-12-16-proof.org][proof]] now gives two general statements for p≥5. Clifford
+equivalence of flat cubic phase states reduces to linear equivalence
+of the cubics. A Clifford product cut with unspecified target factors
+reduces to a classical direct sum of the same sizes. This settles the
+six-qudit case given the published normal form and transfers C1770's
+primary decomposition to Clifford cuts. The second statement does
+not follow merely by assuming both targets cubic.
+
+Consider a separate short quantum-information result on Clifford
+orbits and cuts if the [[file:../C1775/2026-12-16-audit.org][priority screen]] holds up. Its natural audience
+is magic-state and Clifford-equivalence researchers. The other paper
+could use the splitting criterion as an application. No draft approved.
+Keep the finite-pencil purity observation in C1773 (5fb72556a, final
+subsection of its connections note) distinct from product exclusion.
