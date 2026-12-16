@@ -31,52 +31,97 @@ c58a187c3, strengthened arguments in this revision.
 * Checklist
 ** Before drafting or substantial revision
 
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [-] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 ** Review and revision
 
-- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [-] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
 
 ** Before export
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Disposition before export
+Scope approved in this thread. No change of venue, author or attestation.
+Cold source 19713d165bb0ef7e505a112b15a91e55249100de (TeX blob), PDF
+and README before corrections. Run identities checked against local rollout
+session_meta and turn_context.model, both gpt-6.3-astra.
+- Mathematical run 01a2804d-2bb8-7bd1-86b1-f384473ffd31, substantive
+  revision. Inferred audience, Pfaffian question, torsor mechanism and
+  scope as intended. Accepted the marked index and one-prime arguments
+  on stated inputs. Did not replay or assess novelty.
+- Literary run 01a2804e-2fef-73e0-9e2c-43c082a1cebf, minor revision
+  subject to mathematical clarification. Same inferred centre. Strong
+  geometry and sign passages, precision 6/10 before the repairs.
+- Calibrated follow-ups in those same runs on a64797bd5dc6bb07996410c0c714a01424425839
+  after brief disclosure, no substantive issues outstanding. No extra cold
+  read claimed. No separate blind preference scores or journal submission.
+- Accepted and resolved by the reviser. M1 Theorem C field blocker,
+  specify geometric isomorphisms in C and special members. M2 conclusion,
+  remove general-group inference without control of characters. L1 opening
+  and README, explain reverse implication via boundary exclusion. M3 clarify
+  branch restriction, branch polynomial, CM limiting values and Galois
+  orbits, scope of rational list and smooth automorphism question.
+  L2 replace dimensionally impossible isogeny with homomorphism question.
+  L3 needspace and final table placement, tighten reference spacing to
+  avoid a one-entry last page. The last two layout changes only follow
+  calibrated review. Kept the original title and principal proof route.
+- Verification sources: DLR v5 Thm 4.1 cached SHA256
+  2bf2448f0cbb8a6f4f90f4bbf7be92f53e55db183152200439cd64b10ec0482a,
+  Lozano-Robledo v13 Thm 9.5 and Table 4 URL in C1431, Faltings
+  finiteness paper introductory (a),(b) in translation at
+  https://pazuki.perso.math.cnrs.fr/index_fichiers/Faltings83b.pdf.
+  See [[file:2026-12-16-replay.org][replay]] and [[file:2026-12-16-connections.org][implications and mystery ledger]].
+- 0b3f9f84c authoritative revision. Approximate abstract-through-body
+  prose count stripping formulae, environments and commands 6767 to 8380.
+  Growth buys the missing integral argument, cyclic-isogeny exclusions,
+  descent and simultaneous separation proof. No parallel exposition.
+  make check passed including the new comparison. make warnings passed
+  again after final table and bibliography layout. Compared baseline,
+  intermediate and revised page sheets, last table precedes disclosure,
+  24 pages final. No visual companion edits. No process prose hits beyond
+  the protected disclosure. Disclosure compared to sym5-griffiths-density
+  and baseline after whitespace normalization, author/date and README tail
+  unchanged. Verification inputs tracked. Summary checker passed.
+  Export plan 51 files, eight intended changes, no audit findings, Lean
+  excluded by existing registry. No new claim of formal coverage.

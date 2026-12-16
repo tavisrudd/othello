@@ -1,0 +1,105 @@
+#+title: 2026-12-16 | Consequences of one-prime reconstruction
+* Scope and sources
+Requested cross-paper assessment, kept private with the revision.
+No novelty claim. Inputs are the new thm:one-prime, the lookup certificate,
+papers/clebsch-cubic-phase/sections/02-spectrum.tex thm:hessian,
+papers/channel-information-profiles/main.tex abstract and the regimes
+stated in the READMEs of ame_lu and ordered-allocation-tests.
+* Which paper gets what?
+- icosahedral-cubic-pencil owns the period and finite-list theorems.
+  cubic-gluing-resolvent provides the actual norm axis. Changing its
+  endpoint via T=729/z explains the coordinate shift without identifying
+  Fricke partners. A future cross-reference there would suffice.
+- For clebsch-cubic-phase the result below concerns a global overlap.
+  The Pauli moduli already have their own rank law. The singular chordal
+  restriction and ten-qudit example do not inherit the smooth count theorem.
+- For channel-information-profiles this realizes two ordered channels
+  concretely. It leaves the general region theorem intact.
+- For ame_lu we obtain an exclusion and a test for a modified construction.
+  Its local-unitary rigidity theorem for stabilizer AME states is unaffected.
+  A selectable prime with no upper size bound does not supply an immutable
+  allocation menu or an adaptation gap in ordered-allocation-tests.
+
+* Phase and channel
+For the homogeneous five-variable cubic F of a smooth reduction at the
+chosen prime p = 2 mod 3, let ψ be nontrivial additive. Cubing permutes
+nonzero scalars. Each projective zero contributes p−1 to the sum over
+its punctured line, each other line contributes −1. Including zero gives
+1+p #X−#P⁴ = p(#X−#P³) = −5p² a_p.
+The normalized overlap with the flat state is −5a_p/p³ in the convention
+with amplitude at zero real positive. The Born probability is 25a_p²/p⁶.
+These are exact channel labels. A single physical shot does not read a
+probability, and a signed amplitude needs a phase reference.
+
+For the h=1,3,27 certificate at p=17 the signed and absolute trace
+channels on z=1,9,729 are (−3,−6,3) and (3,6,3). Restrict to the fair
+pair 1,729 with identical input copies. The input information is one bit,
+the signed outputs share one bit and the unsigned outputs share zero.
+On the full three-letter input, every profile (1,r), 0≤r≤1, occurs at
+block length one. Take X=Y, put masses x/2,1−x,x/2 on the three letters.
+The second fraction is H₂(x)/(H₂(x)+x) for 0<x≤1, continuous from
+limit 1 down to 0. At 1 use a fair choice of two distinct absolute
+labels instead. Injectivity forces the first coordinate, so this is
+the exact region. On a uniform union of m full pairs the loss is exactly
+one bit by the same argument. These are consequences of the concrete
+table, not claims about sampling cost.
+
+* AME obstruction and a criterion for adding a quadratic phase
+Let F be any homogeneous cubic over an odd finite field of size q,
+with full-support state q^(−n/2) ψ(F) on n≥2 parties. On a nonempty
+proper cut A|B write x,y for the two blocks. For a≠0,
+F(a,y)−F(−a,y) consists only of a constant and a quadratic form Q_a(y).
+Thus |ρ_A(a,−a)|=q^(−|A|−rank(Q_a)/2), by diagonalizing over the
+field and using the quadratic Gauss sum on the nonsingular part.
+No such marginal is maximally mixed, even after product unitaries.
+In particular the state is never AME. For primes ≥5 the single-site
+obstruction follows already by taking w=0 and v supported on one
+site in thm:hessian. The cut formula also works in characteristic three.
+
+For any maximally mixed marginal target, trace distance on this cut is
+at least (1−q^(−|A|)) q^(−|B|/2)/2. Pair a with −a in disjoint
+two-dimensional blocks. Test the difference from the mixed state
+against the Hermitian signed swap aligned with each off-diagonal phase,
+zero at the origin. Its operator norm is one. This bound decays and
+does not give the dimension-independent gap of ame_lu.
+
+For a degree-at-most-two addition with cross term xᵀCy, put
+F=F_A+F_B+L(x)ᵀy+Q_x(y), where L is quadratic, Q linear in x.
+At any distinct a,b the magnitude is zero exactly when
+L(a)−L(b)+Cᵀ(a−b) is outside the image of the polar matrix of Q_(a−b).
+Indeed translation by a radical vector cancels the sum in that case.
+Otherwise completing the square gives the same nonzero Gauss magnitude.
+The diagonal is flat. This gives an iff test on all cuts of size ≤n/2.
+In particular if some Q_a has full rank on B, no quadratic addition
+can repair that cut. A constant or linear addition alone never helps.
+This gives a screening test for C1434, with no assertion of existence.
+
+* Mystery ledger
+ej + tt after the one-prime proof. The simultaneous character signs
+come from the same nonsquare unit at two. This settles existence with
+one query and explains the exact lost bit on uniform pairs. The first
+separating prime is not controlled above. The Hasse packing bound is
+only necessary and no optimal complexity claim follows. The role of
+the global phase in a physical protocol would need an operational
+measurement model. C1434 owns the mapping to actual resources.
+All of these connections were requested, so none is an incidental log entry.
+
+** Uniform obstruction for the actual five-variable pencil
+Take the model and orbit in verification/modular/pointcount.py of
+icosahedral-cubic-pencil. Put x₀=a, xᵢ=yᵢ for i=1,…,4, x₅=−a−S,
+S=Σyᵢ. Work over any finite field of characteristic ≥5. The coefficient
+of a in (h−1)Σxᵢ³+6Σ_O xᵢxⱼxₖ is
+  3[−(h−1)S²−2(y₁+y₄)²−4(y₁y₂+y₃y₄)].
+Indeed the orbit contributes before the factor six
+  y₁y₃+y₂y₃+y₂y₄−(y₁+y₄)S−y₁y₂−y₂y₃−y₃y₄.
+In order (y₁,y₄,y₂,y₃), the bracket has matrix
+  P−(h−1)11ᵀ,   P=[−2J,−2I / −2I,0]
+with two-by-two blocks and J all ones. Swapping block rows gives
+det P=16. Since P⁻¹1=(−1,−1,1,1)ᵀ/2 has sum zero, the determinant
+stays 16 for every finite h. Thus the preceding Gauss sum is nonzero
+even after adding ANY quadratic phase, for EVERY pair a≠b. Every
+one-site marginal has all off-diagonal moduli q⁻³, by transitivity of
+the stabilizer of the omitted axis on the other five. Its purity is
+1/q+(q−1)/q⁵. This gives a concrete upgrade for clebsch-cubic-phase,
+including its chordal restrictions when defined in this coordinate
+model. The h=∞ Segre limit is outside this determinant calculation.
