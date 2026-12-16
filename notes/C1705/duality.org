@@ -505,3 +505,223 @@ calculation then use \(H_u^\perp\) in the base obstruction.
 The first-order lifting argument needs the *opposite* positive
 Selmer kernel, using \(H_u\). Equating these tests without
 self-duality would be unjustified.
+
+* A pointwise test by changing one auxiliary prime
+:PROPERTIES:
+:ID: org:01a27cb3-afd7-772c-90dd-10ab53411ff9
+:ADDED: [2026-12-15 Tue 19:34]
+:END:
+
+Fix w, the original graph and product map, and the slopes in (3).
+Require the nonzero singular coordinate of the corrected derivative
+z'. This requirement is automatic from survival for two transvection
+marks by [[file:tensor.org][the sixth-power calculation]]. For one plane it is automatic
+at every w detecting an ordinary finite class over k. Then
+\[
+                         S_{\rm tr}^{-}=0.                     \tag{4}
+\]
+In this assertion the transverse conditions are those at the
+chosen slopes. We use fresh auxiliary conductors with fixed
+local values, depending on w. There is no uniformity of a
+Hecke localization in w in the proof.
+
+** A first-order cochain with controlled local values
+:PROPERTIES:
+:ID: org:01a27cb3-afd7-772c-90dd-10aa1031cacd
+:ADDED: [2026-12-15 Tue 19:34]
+:END:
+
+Suppose \(0\ne y\in S_{\rm tr}^{-}\). Write z for the positive
+projection of z' for the rest of this proof. Its singular value
+is still nonzero, since at w the unramified dual row is positive.
+We can work with actual cocycles of the indicated c-signs by
+choosing a complex conjugation of order two and averaging.
+Both classes are over F and are linearly independent.
+
+Each auxiliary choice realizes the same z by (3). To see the
+cochain information furnished by this statement, identify D
+with \(R/(N_i:i=1,\ldots,r)\) via multiplication by \(\prod_i U_i\),
+where \(U_i=(\sigma_i-\sigma_i^{-1})/2\). Its lowest coefficient
+is one in the X-coordinates. Under Shapiro, augmentation in
+this quotient extracts the descended derivative. Indeed on
+restriction to Z the components of the regular class indexed by
+\(\gamma\) are the corresponding translates of b up to simultaneous
+inversion of indices. Taking the coefficient of \(\prod X_i\)
+gives the derivative sum up to a fixed sign, and restriction
+on base classes is injective. Fix this sign once. Use the ordinary
+inversion action on the quotient after dividing out the generator.
+One can project the resulting class to the positive part since
+all local conditions are c-stable, including the full ones at the
+marks. Its augmentation is now z.
+
+Let \(\xi_i=\chi_i+\eta_i\). Write the degree-zero cochain of a
+representative in this quotient as z itself, by lifting a correcting
+coboundary. The coefficient \(l_i\) of \(U_i\) satisfies
+\[
+                      d l_i=-\xi_i\cup z .
+\]
+This follows by expanding the action of
+\(\prod\sigma_j^{\xi_j(g)}\) to first order. Inverting the Shapiro
+convention changes all label signs together, which we fix as in
+this identity. At p the cochains are finite cocycles since the
+labels split there. At a good place outside the conductors and
+w they vanish on inertia, by the unramified condition and trivial
+coefficient action on inertia.
+
+At each original pair choose \(\phi\) in the common kernel of
+the labels for *all* these choices. This is possible because the
+local characters are unchanged, and the opposite ones vanish.
+Normalize \(\tau\) to map to \(\sigma_j\) at a place of mark j.
+In the quotient module write the full cocycle values as x on
+\(\phi\), v on \(\tau\). The tame relation gives
+\[
+                   (\phi_M-1)v = X_j x .
+\]
+Indeed \(\sigma_j^{Q_j}=\sigma_j\), and the sum of \(Q_j\)
+successive powers of \(\sigma_j\) is one since \(N_j=0\).
+Hence x is killed by \(X_j\) after projecting M to its Frobenius
+coinvariants. In the truncated polynomial ring the annihilator
+of \(X_j\) is \((X_j^{p-2})\). Thus the degree-zero and every
+degree-one coefficient of x vanish in those coinvariants.
+In particular z is transverse and every \(l_i(\phi)\) is zero
+in the finite quotient. This is the reason for using the full
+norm-zero module before truncating to first order.
+
+Vary just \(\eta_i\), keeping the other auxiliary, if any, fixed.
+Take two fresh choices \(\eta_i^1,\eta_i^2\) with the same
+prescribed local values. They may be chosen after z and y
+have been fixed, by (3). Require both to split at the old
+exceptional places and at the other fixed auxiliary conductor.
+With \(\psi=\eta_i^2-\eta_i^1\) the difference of first-order
+cochains \(t=l_i^1-l_i^2\) satisfies
+\[
+                           d t=\psi\cup z .
+\]
+It can be made anti-invariant by projection. At p it is finite.
+At each original mark \(\psi=0\) locally and t is transverse by
+the Frobenius calculation. At w every such ray character splits.
+At other good places away from the conductors and w, t vanishes
+on inertia. Old exceptional places have acyclic M.
+
+** The local invariant that cannot stay constant
+:PROPERTIES:
+:ID: org:01a27cb3-afd7-772c-90dd-10a9f72c4a11
+:ADDED: [2026-12-15 Tue 19:34]
+:END:
+
+The class \(z\cup y\) is zero locally everywhere by finite and
+transverse isotropy. At w the finite y has zero localization
+since its sign is negative. Its global class in \(H^2(F,\mu_p)\)
+is therefore zero by Brauer reciprocity with injectivity, or
+the strict-kernel duality and Chebotarev. Choose a continuous
+cochain a with
+\[
+                  d a=z\cup y,\qquad c a=-a .
+\]
+Cup products of two M-valued cochains use the fixed equivariant
+alternating pairing. In particular
+\[
+                       t\cup y+\psi\cup a                       \tag{5}
+\]
+is a two-cocycle with values in \(\mu_p\), by the cochain product
+rule. All cochains have finite image and factor through finite
+quotients. For t this quotient may depend on the new conductor.
+
+At every place where \(\psi=0\) the class of (5) is zero by the
+local conditions just checked, including \(y_w=0\). Require both
+fresh characters also to split at all extra ramification of a
+outside the original pairs. This is legitimate because a is chosen
+using only the common z and y. At all remaining places apart from
+the two fresh conductor pairs, (5) is unramified, hence zero.
+Indeed t vanishes on inertia and its differential is inflated from
+the unramified quotient, so t itself factors through that quotient.
+
+At either fresh conductor \(H^1(F_v,M)=H^0(F_v,M)=0\).
+Write \(y=d b_v\) locally for a unique vector. By the product
+rule (5) is cohomologous to
+\[
+                         \psi\cup(a+z\cup b_v).                \tag{6}
+\]
+The second factor is a cocycle independent of t. Avoid all
+ramification of a, y, z at the two fresh pairs, so this factor
+is unramified. For a Frobenius representative g its value is
+\[
+      A(g)=a(g)+\langle z(g),g b_v\rangle,\qquad
+                    b_v=(g-1)^{-1}y(g).
+\]
+The tame part of the first factor is the new label alone, with
+opposite signs at the two conductors. Normalize both characters
+by the p-th power residue symbol on units and the same generator
+of \(\mu_p\), using the embeddings corresponding to the chosen
+representatives. Then the local invariant is the coordinate of
+\(A(g)\) times the indicated sign and a common nonzero factor.
+Indeed local reciprocity pairs the tame character with an
+unramified Kummer class by evaluating on a unit whose p-th root
+has that Frobenius ratio. Simultaneously reversing the Artin
+convention contributes only a common sign. Conjugate places give
+equal invariants because (5) is c-invariant. Thus global
+reciprocity forces \(A(g)\) to have the same value on the two
+chosen representatives.
+
+** Varying the central coordinate
+:PROPERTIES:
+:ID: org:01a27cb3-afd7-772c-90dd-10a85edfecf5
+:ADDED: [2026-12-15 Tue 19:34]
+:END:
+
+Let H be the kernel on \(E[p]\) over F. On H the two cocycles
+z,y give a surjection to \(M\oplus M\). Indeed restriction is
+injective on classes by the central elliptic minus identity,
+and absolute simplicity and independence force the full image.
+Take h and j in H with respective values \((v,0),(0,u)\),
+where \(\langle v,u\rangle\ne0\). The commutator
+\(d_0=h j h^{-1}j^{-1}\) has zero values under both cocycles.
+On H the equation for a reads
+\[
+ a(hj)=a(h)+a(j)-\langle z(h),y(j)\rangle .
+\]
+Consequently \(a(d_0)=-\langle v,u\rangle\ne0\).
+This commutator fixes all prescribed Kummer radicals,
+since they generate an abelian extension over \(F(\mu_p)\)
+and H fixes \(\mu_p\).
+
+Choose a Frobenius prescription g with the required Kummer
+symbols and the order-seven elliptic matrix. Replacing g by
+\(d_0g\) fixes the symbols, the elliptic action and both cocycle
+values while changing \(A(g)\) by \(a(d_0)\). In each case
+arrange the odd avoidances last using p-th powers of primitive
+inertia at the old t-prime. They also preserve a, z and y:
+elliptic inertia is trivial and both cocycles vanish there
+by local acyclicity. Thus a is additive on this inertia and
+vanishes on p-th powers, with zero cross term on multiplication.
+Apply Chebotarev to a common normal closure of the finite data
+and take primes with the specified representatives. Their
+normalized values in (6) disagree, contradicting reciprocity.
+This proves (4).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27cb3-afd7-772c-90dd-10a71244478f
+:ADDED: [2026-12-15 Tue 19:34]
+:END:
+
+- At fixed labels, (1) and (2) describe precisely the obstruction
+  to arbitrary norm-zero cohomology classes. They give no lower
+  bound for the actual incidence classes.
+- Changing conductors resolves a further compatibility issue.
+  For two transvection marks *any* residual projected survival
+  forces the transverse minus group to vanish, by (3), (4)
+  and the sixth-power identity. At finite minus rank zero
+  with no finite residual classes this is the nonzero test of
+  one alternating scalar, independent of both Frobenius lifts.
+- With one fixed plane the same argument at any w detecting
+  an ordinary finite class forces \(b_-=0,\ r_-=2\), since
+  all slopes can be used. Otherwise projected survival is
+  confined to w missing the two known rational classes, at
+  most \(1/29^2\) in each positive linear family by C1704.
+  This bound uses the ordinary correction in (3). With that
+  correction zero it is pointwise exclusion for all w.
+- In either case the ordinary and transverse plus obstructions
+  are separate. Old local zeros may be replaced by an exact
+  annihilator test. No residual Selmer dimension, alternating
+  scalar or surviving projected value has been computed here.
