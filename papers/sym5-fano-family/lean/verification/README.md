@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem and selector | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The proof lifts residual −I to the full Tate image and obtains T² on the **full** elliptic Tate kernel under the given hypotheses. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Specialization, the arithmetic identification of the input cocycles, residual independence and comparison with continuous cohomology. |
+| 1.2, `thm:division-degree` | Two specified residual matrices give irreducibility, a fixed line and residual −I. Lifting −I yields the central element needed for the argument on the **full** Tate kernel. The two power quotients give the sharp field degree. In the rational cohomology plane, precisely the proposed larger lattice becomes integral over one field of that degree. | Occurrence of the residual matrices, the product laws and nonvanishing input, specialization, residual independence and comparison with continuous cohomology. |
 | 1.1, `thm:cofinite/saturation` | In rational group cohomology the plane meets the image of integral cohomology in exactly the integral span. | Torsion-freeness of integral cohomology, comparison with Galois cohomology and the local conditions. |
 
 The third selector points to the same theorem as the first. The
@@ -29,16 +29,38 @@ This combines joint residual surjectivity and the integral lifting
 argument on the same kernel. The conclusion still depends on supplying
 the arithmetic objects and their comparison maps.
 
-For the residual argument, see `Joint.full_image_of_fixed_line`. Supply irreducibility of M and a group
-element whose fixed vectors form a specified line. An equivariant map
-acts by a scalar on that line. Its eigenspace is a nonzero submodule,
-so the same scalar works on all of M. This is
-`Separation.scalar_of_fixed_line`. The variant
-`Joint.full_image_of_independent` takes the scalar endomorphism condition
-directly. The paper uses absolute simplicity and Schur’s lemma. The
-single Jordan block of a transvection described before “A common divisor
-before specialization” motivates the fixed-line input. The companion
-does not construct this transvection or verify its Jordan form. The diagonal in
+## Residual action on quintics
+
+For Theorem 1.2 use `QuinticDegree.of_quintic` and assume ℓ ≥ 7. In the residual two-dimensional action
+supply a transvection U fixing e₁ and sending e₂ to e₁ + e₂, and a
+matrix w sending e₁ to e₂ and e₂ to −e₁. Then w² = −I. Supply a
+five-linear product map into the residual representation A, with
+the action law below. Its value v at five copies of e₂ must be
+nonzero. `QuinticDegree.dimension` counts T/ℓT and uses the supplied
+additive equivalence to recover the dimension six of A.
+
+Write D for the action of U on A minus the identity. By `ProductDifference.top`
+the fifth difference of the product at five copies of e₂ + t e₁ is 120 times
+the product at five copies of e₁. Thus D⁵v is nonzero, as w carries
+it to 120v and ℓ ≥ 7. Also D⁶v = 0. For every subspace containing the
+chain v, Dv, …, D⁵v, `FullChain.ranks` uses the growth of successive
+kernel intersections to show that the subspace is all of A and
+that the fixed space is the line through D⁵v.
+Every nonzero invariant subspace meets that line and therefore
+contains v by the action of w. This proves irreducibility over 𝔽_ℓ
+in `ChainAction.simple`. The span of the products contains every
+difference along the orbit and hence the full chain. This gives the
+spanning conclusion of `QuinticAction.criteria`.
+
+The motivation is the binary quintic calculation in
+`sym5_fano_family.tex` at lines 1076–1085. Absolute simplicity in
+that passage lies outside this comparison. The audited proof of
+Theorem 1.2 uses irreducibility over the prime field together with
+the fixed line. In `Joint.full_image_of_fixed_line`, an equivariant
+map preserves this line. Its scalar there extends to all of A by
+irreducibility. This is `Separation.scalar_of_fixed_line`.
+The variant `Joint.full_image_of_independent` takes the scalar
+endomorphism condition directly. The diagonal in
 `Separation.diagonal_obstruction` illustrates why showing that each
 projection is onto would leave a gap.
 
@@ -61,7 +83,7 @@ by all reductions makes its action exactly −I in `TateImage.lift`. This elemen
 central image in the full Tate action. The argument uses oddness
 of ℓ to preserve the minus sign.
 
-For the combined theorem `TateLift.of_residual`, supply a continuous
+The intermediate theorem `TateLift.of_residual` uses a continuous
 action q by invertible two-by-two matrices and this residual occurrence
 of −I. The full kernel is ker q throughout. `FifthAction.Compatible`
 expresses the action on a spanning family of five-linear products.
@@ -69,7 +91,8 @@ For D equal to q(g) or its reduction, applying D to all five inputs
 gives the action of g on the product multiplied by det(D)². This
 accounts for the inverse determinant square in the twist.
 
-Supply the product law separately on T and the residual module. At I
+Supply the product law separately on T and the residual module.
+The spanning hypothesis on the integral product remains external. At I
 it gives trivial action on the full kernel. At −I the determinant is
 one and five minus signs give negation. Centrality in q(G) follows
 from the scalar matrix itself. This argument leaves the construction

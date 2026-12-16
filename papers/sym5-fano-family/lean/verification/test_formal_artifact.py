@@ -24,7 +24,9 @@ class Correspondence(unittest.TestCase):
          self.elementary_divisors, self.adapted_basis, self.basis_transport, self.transport,
          self.global_classes, self.kernel_test, self.saturation,
          self.plane, self.plane_classes, self.field_restriction, self.overlattice,
-         self.minus_power, self.tate_image, self.fifth_action, self.tate_lift) = (
+         self.minus_power, self.tate_image, self.fifth_action, self.tate_lift,
+         self.product_difference, self.full_chain, self.chain_action,
+         self.quintic, self.quintic_action, self.quintic_degree) = (
             audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
@@ -117,6 +119,41 @@ class Correspondence(unittest.TestCase):
                 (self.tate_lift, "Conclusion j hj b c M", "Conclusion j hj b c (lattice j hj b c)")]:
             with self.subTest(term=before):
                 self.reject(path, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_quintic_chain(self):
+        for path, before, after in [
+                (self.product_difference, "(d.factorial : K)", "(d : K)"),
+                (self.product_difference, "(L - 1) ^ n", "(L + 1) ^ n"),
+                (self.full_chain, "finrank K (LinearMap.ker N) = 1", "finrank K (LinearMap.ker N) ≤ 1"),
+                (self.full_chain, "∀ x, (N ^ (d + 1)) x = 0", "(N ^ (d + 1)) v = 0"),
+                (self.chain_action, "ρ w ((N ^ d) v) = c • v", "ρ w v = c • v"),
+                (self.quintic, "!![1, 1; 0, 1]", "!![1, 0; 1, 1]"),
+                (self.quintic, "!![0, -1; 1, 0]", "!![0, 1; 1, 0]"),
+                (self.quintic, "weyl K * weyl K = -1", "weyl K * weyl K = 1"),
+                (self.quintic, "(Nat.factorial 5 : K)", "(Nat.factorial 4 : K)"),
+                (self.quintic, "(L - 1) ^ (6 : ℕ)", "(L - 1) ^ (7 : ℕ)"),
+                (self.quintic_action, "Representation.IsIrreducible ρ ∧", "True ∧"),
+                (self.quintic_action, "Set.range a) = ⊤", "Set.range a) ≤ ⊤"),
+                (self.quintic_action, "∀ x, ρ u x = x →", "∃ x, ρ u x = x →")]:
+            with self.subTest(term=before):
+                self.reject(path, before, after, "terminal_digest changed for thm:division-degree")
+
+    def test_quintic_degree_hypotheses(self):
+        signature = audit.source_signatures((self.quintic_degree,))["QuinticDegree.of_quintic"]
+        for term in ("IsIrreducible", "Set.range aA", "hline", "hminus", "finrank (ZMod p) A"):
+            self.assertNotIn(term, signature)
+        for before, after in [
+                ("Module.finrank (ZMod p) W = d", "Module.finrank (ZMod p) W ≤ d"),
+                ("7 ≤ p", "5 ≤ p"),
+                ("reduce (q u).val = upper", "reduce (q u).val = weyl"),
+                ("reduce (q w).val = weyl", "reduce (q w).val = upper"),
+                ("aA (fun _ => ![0, 1]) ≠ 0", "aA (fun _ => ![1, 0]) ≠ 0"),
+                ("Set.range aT) = ⊤", "Set.range aT) ≤ ⊤"),
+                ("Compatible aA (reduce (q g).val)", "Compatible aA 1"),
+                ("∀ n ∈ q.ker", "∀ n ∈ (⊥ : Subgroup _)"),
+                ("Conclusion j hj b c M", "Conclusion j hj b c (lattice j hj b c)")]:
+            with self.subTest(term=before):
+                self.reject(self.quintic_degree, before, after, "terminal_digest changed for thm:division-degree")
 
     def test_distinct_passages_on_same_theorem(self):
         first, _, third = self.data["claims"]
@@ -270,7 +307,9 @@ class Correspondence(unittest.TestCase):
                      "Multiplier", "Combination", "Witness", "ExactLattice",
                      "ElementaryDivisors", "AdaptedBasis", "BasisTransport", "Transport",
                      "Plane", "PlaneClasses", "FieldRestriction", "Overlattice",
-                     "MinusPower", "TateImage", "FifthAction", "TateLift"):
+                     "MinusPower", "TateImage", "FifthAction", "TateLift",
+                     "ProductDifference", "FullChain", "ChainAction", "Quintic",
+                     "QuinticAction", "QuinticDegree"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"][:2]

@@ -126,7 +126,9 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
             "Cohomology.GlobalClasses", "Cohomology.KernelTest", "PaperFacing.Saturation",
             "LinearAlgebra.Plane", "Cohomology.PlaneClasses", "Cohomology.FieldRestriction",
             "PaperFacing.Overlattice", "Arithmetic.MinusPower", "Arithmetic.TateImage",
-            "Arithmetic.FifthAction", "PaperFacing.TateLift")]:
+            "Arithmetic.FifthAction", "PaperFacing.TateLift", "LinearAlgebra.ProductDifference",
+            "LinearAlgebra.FullChain", "LinearAlgebra.ChainAction", "Arithmetic.Quintic",
+            "Arithmetic.QuinticAction", "PaperFacing.QuinticDegree")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -363,7 +365,9 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                      "Multiplier.", "Combination.", "Witness.", "ExactLattice.",
                      "ElementaryDivisors.", "AdaptedBasis.", "BasisTransport.", "Transport.",
                      "Plane.", "PlaneClasses.", "FieldRestriction.", "Overlattice.",
-                     "MinusPower.", "TateImage.", "FifthAction.", "TateLift."))
+                     "MinusPower.", "TateImage.", "FifthAction.", "TateLift.",
+                     "ProductDifference.", "FullChain.", "ChainAction.", "Quintic.",
+                     "QuinticAction.", "QuinticDegree."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):
