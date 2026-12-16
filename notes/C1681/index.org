@@ -9,7 +9,7 @@
 :SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :ID: org:01a27c09-69ca-7493-a3da-0ed91c44e713
 :ADDED: [2026-12-15 Tue 16:28]
-:DEPENDS_ON: C1686 C1687 C1688 C1691 C1693 C1694 C1695
+:DEPENDS_ON: C1686 C1687 C1688 C1691 C1693 C1694 C1695 C1697
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1686 [2026-12-15 Tue 16:28]
@@ -34,6 +34,9 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - DEPENDS_ON C1686 C1687 C1688 C1691 C1693 C1694 → C1686 C1687 C1688 C1691 C1693 C1694 C1695 [2026-12-15 Tue 17:44]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- DEPENDS_ON C1686 C1687 C1688 C1691 C1693 C1694 C1695 → C1686 C1687 C1688 C1691 C1693 C1694 C1695 C1697 [2026-12-15 Tue 18:05]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -80,6 +83,7 @@ C1687 alone owns the approved annotation changes. No release or mirror work.
 - [X] [[file:../C1693/index.org][C1693]] proves the directed search cannot lose a short vector.
 - [ ] [[file:../C1694/index.org][C1694]] checks rounding, sign symmetry and the packing estimate.
 - [ ] [[file:../C1695/index.org][C1695]] moves to TavisRudd.Papers and checks elaborated types.
+- [ ] [[file:../C1697/index.org][C1697]] matches ambient classes and rational comparison in §5.
 - [ ] [[file:../C1687/index.org][C1687]] links the manuscript, claims, digests and terminal audits.
 - [ ] Cross-check the terminal inventory and replay instructions against
   the audited closure. Record review disposition and remaining imports.

@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1697
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1681 fidelity check requested by Tavis. Add the precise section 5 linear implication, distinguishing membership and the two cohomology spaces.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27c60-19b4-77fd-b3a0-42430b42e021
+:ADDED: [2026-12-15 Tue 18:03]
+:GROUPS: C1681
+:END:
+:LOGBOOK:
+- GROUPS (none) → C1681 [2026-12-15 Tue 18:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state TODO → STARTED [2026-12-15 Tue 18:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1697 — Match the integral basis proof to the ambient classes and rational comparison in sym5-fano-selmer
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27c60-19b4-77fd-b3a0-4242f0106b5c
+:ADDED: [2026-12-15 Tue 18:03]
+:END:
+
+Match the integral basis proof to the ambient classes and rational comparison in sym5-fano-selmer
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27c60-19b4-77fd-b3a0-42417d99a52d
+:ADDED: [2026-12-15 Tue 18:03]
+:END:
+
+Only notes/C1697 and papers/sym5-fano-selmer/lean plus the existing introduction mapping. No changes to mathematical prose.
+
+* TODO Match the integral basis proof to the ambient classes and rational comparison in sym5-fano-selmer
+:PROPERTIES:
+:ID: org:01a27c60-19b4-77fd-b3a0-42409c7ef515
+:ADDED: [2026-12-15 Tue 18:03]
+:END:
+
+- [ ] Follow lean/AGENTS.md and C1681. Prove the section 5 implication
+  for an actual submodule, with membership, ambient independence, the
+  upper bound and rational comparison explicit.
+- [ ] Check the leaf, interface, aggregate and exact axiom and type
+  lists. Use the existing M1 mapping and digest check for the fragment.
+- [ ] Sol and Terra review the frozen change independently. Resolve
+  findings before signoff. Fresh Astra or Fable journal protocol for
+  cold reads. Document assumptions, replay, ej + tt and mysteries.
