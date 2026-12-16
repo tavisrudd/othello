@@ -1,0 +1,48 @@
+#+title: C1737 | Reflection obstruction in the ordinary class term
+#+date: 2026-12-16
+
+* Exact Kummer reduction
+:PROPERTIES:
+:ID: org:01a27f87-7fae-7093-b7ab-35cdd9621fa7
+:ADDED: [2026-12-16 Wed 08:45]
+:END:
+
+Let U, P, Delta and theta be as in C1733/budget.org, and let
+A=Cl(U). Put
+\(V_U=\{x\in U^\times:(x)=\mathfrak a^{29}\}/U^{\times29}\).
+The equivariant Kummer sequence is
+\[
+0\to O_U^\times/O_U^{\times29}\to V_U\to A[29]\to0.
+\]
+Indeed send x to the class of a; the kernel consists of units
+modulo 29th powers. Since 29 does not divide |Delta|, taking any
+character component is exact. Also A[29] and A/29A have equal
+component dimensions: the equality holds separately on each
+idempotent component of the finite 29-primary abelian group.
+Consequently the unknown b in budget.org is exactly
+\[
+ b=\dim e_\theta V_U-\dim e_\theta(O_U^\times/O_U^{\times29}).
+\]
+This is a reformulation, not a bound: computing virtual units without
+certifying completeness of the ideal-class contribution is circular.
+Dualizing instead puts the dual in the theta-inverse component; it does
+not identify that component with the original one without an additional
+pairing or reflection theorem and its local correction terms.
+
+* Implication for the proposed 29-bound
+:PROPERTIES:
+:ID: org:01a27f87-7fad-7366-990b-d0c03f9fb59f
+:ADDED: [2026-12-16 Wed 08:45]
+:END:
+
+The three-dimensional local unit budget cannot itself bound b: the
+ordinary class quotient survives the ray exact sequence independently
+of the local unit quotient. Neither parity nor self-duality has been
+established for this induced character quotient, and a parity statement
+alone would not bound its dimension. Thus no unconditional rank-two
+certificate follows from these observations. A sufficient concrete
+certificate remains either (i) a certified upper bound b together with
+at least b+1 independent local directions as in budget.org, or (ii)
+a certified vanishing of the strict projected ray quotient after
+specified prime classes are killed. No class-group computation or
+independent arithmetic verification was performed here.
