@@ -1,0 +1,91 @@
+#+title: C1737 | A third direction with a private obstruction
+#+date: 2026-12-16
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a27fe0-8ecd-761e-9919-2f846b23d7d9
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+
+For the extra endpoint \(D^7+3ED^6+13E^5\) of
+[[file:chord.org][the chord calculation]], the absolute norm has 81540
+bits. Removing prime support of all [[file:paths.org][354 earlier norms]]
+and the derivative in the last coefficient leaves
+76003 bits and a non-29th-power. Thus the projected
+incidence rank rises to 355. In the new private
+block only this endpoint contributes. Its projected
+coefficient must vanish, after which the original
+354-column result applies unchanged. No claim of
+pairwise disjoint full supports is needed.
+
+Consequently this search has three independent
+local labels before imposing incidence and zero
+after. These are ranks on the tested family only.
+The height-limited graph was not enumerated.
+The ordinary quotient and the full local rank r
+remain unknown.
+
+* Arithmetic
+:PROPERTIES:
+:ID: org:01a27fe0-8ecd-761e-9919-2f832ca02672
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+
+Vary 13 as t in the displayed expression. With
+\(d=D^2,e=E^2\) in the auxiliary point algebra,
+the product for opposite points is
+\[
+             e(3d^3+t e^2)^2-d^7 .
+\]
+Its derivative is \(2e^3(3d^3+t e^2)\). Use the
+same trace of the logarithmic derivative as in
+[[file:mixed.org][the simple-factor test]]. At t=13 both the linear
+factor for any one embedding and its derivative
+have absolute value below \(2^{216}\), using the
+bounds \(2^{12},2^{42}\) on D,E from paths.org.
+Thus \(2^{840\cdot216+10}\) bounds the absolute
+norm and its derivative. Use 3027 primes in the
+same progression, withholding the last for checking.
+The script regenerates and compares the entire
+earlier endpoint certificate before support removal.
+It verifies divisibility by 13 and exact valuation
+329 at 29.
+
+The extra certificate records bit counts, the
+29th-power flag and SHA-256 hashes of the signed
+decimal norm and derivative without newlines.
+The separate check interpolates the polynomial in
+t using 841 values at each of the first and last
+primes, changing the primitive root by a fifth
+power. It shares the torsion and FLINT arithmetic
+of paths.org and uses neither the logarithmic
+derivative nor its trace extraction.
+
+* Replay from the repository root
+:PROPERTIES:
+:ID: org:01a27fe0-8ecd-761e-9919-2f8257f69718
+:ADDED: [2026-12-16 Wed 10:22]
+:END:
+
+Use the same card-local FLINT fallback as paths.org.
+The two CRT phases each use ten workers in sequence.
+All inputs are deterministic.
+
+#+begin_src sh
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/extra_edge.py --check
+uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/extra_edge_check.py
+sha256sum -c notes/C1737/extra_edge.sha256
+#+end_src
+
+To regenerate omit --check and redirect stdout to
+notes/C1737/extra_edge.json. Byte counts follow.
+
+#+begin_example
+ 3155 notes/C1737/trace_test.py
+ 4196 notes/C1737/mixed.py
+ 5243 notes/C1737/paths.py
+54674 notes/C1737/paths.json
+ 2494 notes/C1737/extra_edge.py
+  776 notes/C1737/extra_edge_check.py
+  213 notes/C1737/extra_edge.json
+#+end_example

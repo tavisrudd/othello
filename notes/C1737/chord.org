@@ -85,25 +85,20 @@ dimensional local supply.
 :END:
 
 The element \(E^5/D^7\) has valuation \(330-329=1\).
-Accordingly
-\[
-                 Y=D^7+13 E^5
-\]
-has a nonzero first label, since D itself has zero
-label and the unit factor has a nonzero linear term.
 For the prime Q selected in paths.org, both E and D
-are Q-units. To retain exactly the common overlap,
-take an existing endpoint X and use the new endpoint
+are Q-units. Put \(X=D+3E\) and take the edge between
+the ideals of \(X D^6\) and
 \[
-                 X'=X D^7+13 E^5 D .
+                 X'=X D^6+13 E^5
 \]
-It vanishes at Q. Its ratio to \(XD^7\) differs
-from one by \(13 E^5/(X D^6)\), of valuation one
-at 29. The two endpoints have the same valuation
-376 there. Thus the extended path labels span all
-three local coordinates. This is a construction of
-local directions. Neither the remaining divisors of
-this extra edge nor its height have been tested.
+after removing Q and the common power 329 at 29.
+The ratio differs from one by \(13 E^5/(X D^6)\),
+of valuation one at 29. Thus it supplies a nonzero
+first label. The central involution fixes \(D^6\),
+so this extra factor contributes zero both to the
+projected ideal and to the label. The extended path
+labels span all three coordinates. See [[file:extra_edge.org][the arithmetic test]]
+for the separate obstruction to using the edge globally.
 
 * A field equation at no additional search cost
 :PROPERTIES:
