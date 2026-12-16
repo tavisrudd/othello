@@ -102,3 +102,15 @@ test "${#logs[@]}" -eq 1 && test -f "${logs[0]}" &&
 
 The stored types are snapshots of this solution. A match detects drift
 and does not establish agreement with an independently authored target.
+
+The same source checks, tests and log comparison are available as
+Make targets. From the paper directory with an absolute audit log
+path, run
+
+```bash
+make -C lean formal
+make -C lean formal-audit AXIOM_LOG="$AXIOM_LOG"
+```
+
+These targets use Nix by default. Set `PYTHON=python3` when using a
+local interpreter. Neither target runs Lean.
