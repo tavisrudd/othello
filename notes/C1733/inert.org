@@ -1,0 +1,184 @@
+#+title: C1733 | The inert incidence mask as right Weil operators at 971
+#+date: 2026-12-16
+
+* Two extensions
+:PROPERTIES:
+:ID: org:01a27f40-563c-756e-a448-31896e16f978
+:ADDED: [2026-12-16 Wed 07:27]
+:END:
+
+Use [[file:../C1731/ternary.org][the triple calculation]] at \(q=\pi=971\). Let O be the
+unramified quadratic integers, with residue field E of order
+\(Q=q^2\). Write D for \(O^3\), L for the circle lattice in
+the split Hermitian six-space V, and T for a triple in V
+regarded as a map on D. Put \(G(T)=T^*T\) in Hermitian notation.
+For each maximal isotropic plane M of \(L/\pi L\), of dimension
+three, let \(L_M=L+\pi^{-1}\widetilde M\) be the neighboring bullet.
+Use \(I\) for the incidence eigenvalue on the exact definite row.
+
+The full extension of the test in question is
+\[
+    \Phi=(1-q)I\phi_0+q\sum_M
+         {\bf1}_{TD\subset L_M,\, T\bmod\pi L_M\ {\rm injective}},
+    \qquad \phi_0={\bf1}_{TD\subset L}.
+\]
+Here injectivity means on \(D/\pi D\). On \(G(T)=1\) it is
+the mask of ternary.org. There is also a simpler extension
+using only the Siegel Levi of the right quasi-split group.
+Both are integral combinations of translates of \(\phi_0\)
+over the 29-adic integers with additive character values
+adjoined. The right spherical averages are units on the
+matching residual Satake parameter. They differ between
+these extensions.
+
+* Unrestricted bullet count
+:PROPERTIES:
+:ID: org:01a27f40-563c-756e-a448-3188744d8151
+:ADDED: [2026-12-16 Wed 07:27]
+:END:
+
+For a full lattice J in the fraction space of D let
+\(F_J(T)\) count M such that \(TJ\subset L_M\). Write
+\(J=a_J D\), and define
+\[
+ B_J(T)=\sum_{\pi J\subseteq B\subseteq J}
+              q^{j^2}{\bf1}_{TB\subset L},\qquad
+ j=\dim_E B/\pi J .
+\]
+Then
+\[
+      F_J(T)={\bf1}_{\pi G(Ta_J)\ {\rm integral}}\,B_J(T).
+                                                               \tag{1}
+\]
+Both sides vanish unless \(\pi TJ\subset L\). When this holds
+the residues of \(\pi TJ\) are isotropic exactly under the
+displayed Gram condition. If their span has dimension \(3-d\),
+there are \(N_d=\prod_{i=1}^d(1+q^{2i-1})\) maxima through it,
+by passing to its perpendicular quotient as in ternary.org.
+The allowed B on the right correspond to subspaces of the
+kernel of this reduction, of dimension d. The sum equals
+\(N_d\) by
+\[
+ \sum_{j=0}^d{d\brack j}_{Q}\,Q^{j(j-1)/2}x^j
+     =\prod_{i=0}^{d-1}(1+xQ^i)
+\]
+at \(x=q\). This identity follows by splitting the subspaces
+according to containment in a fixed hyperplane.
+
+For \(U\subseteq D/\pi D\) set \(J_U=D+\pi^{-1}\widetilde U\),
+with \(r=\dim_E U\). For a fixed bullet containing TD, the
+condition \(TJ_U\subset L_M\) means that U lies in the kernel
+of the map modulo \(\pi L_M\). The same binomial identity at
+\(x=-1\) gives the primitive count as
+\[
+             \sum_U (-1)^r q^{r(r-1)} F_{J_U}(T).             \tag{2}
+\]
+At Gram identity the Gram condition in (1) holds precisely
+when U is totally isotropic. Indeed the only possibly
+nonintegral pairings after multiplying by \(\pi\) come from
+two divided vectors. Thus only U zero and the \(q^3+1\)
+isotropic lines survive. This gives the second extension
+\[
+     \Phi_{\rm Levi}=(1-q)I\phi_0+
+                 q\left(B_D-\sum_{\ell\ {\rm isotropic}}B_{J_\ell}\right).
+                                                               \tag{3}
+\]
+Equality with \(\Phi\) is needed only on Gram identity.
+
+* Operators and measures
+:PROPERTIES:
+:ID: org:01a27f40-563c-756e-a448-31877c2eab60
+:ADDED: [2026-12-16 Wed 07:27]
+:END:
+
+Use the split skew-Hermitian target of dimension six with
+trivial splitting characters, conductor-O additive convention
+on the base field and self-dual measure. More explicitly, in
+the Schrödinger model the right Siegel Levi and radical act by
+\[
+   \omega(m(a))\phi(T)=|\det a|_{O}^{3}\phi(Ta),\qquad
+   \omega(n(b))\phi(T)=\psi(\operatorname{tr}(bG(T)))\phi(T)
+\]
+where \(|\pi|_O=q^{-2}\), b is Hermitian and the trace of
+the matrix product is in the base field. The exponent also
+follows by taking half the additive change of variables for
+six rows. Unit changes of the additive character do not affect
+the projectors. The vector \(\phi_0\) is fixed by the right
+hyperspecial K. Integral Levi and unipotent invariance follow
+from these formulas, and Fourier interchange preserves the
+self-dual lattice with scalar one for split V. These generators
+and their opposite unipotents generate K by reduction and
+block elimination. In detail the long interchange gives the
+opposite radical, hence also the single-pair interchanges via
+the two opposite root subgroups acting in each pair. Bruhat
+reduction over the residue field now suffices since a matrix
+reducing to the identity factors by block elimination.
+
+Write \(v(B)=\operatorname{val}_\pi\det a_B\) for \(B=a_B D\).
+Replace \({\bf1}_{TB\subset L}\) by
+\(q^{6v(B)}\omega(m(a_B))\phi_0\) in the sum for \(B_J\).
+For (1), further apply the probability average of \(n(b)\)
+over
+\[
+               b\in\pi a_J\operatorname{Herm}_3(O)a_J^* .
+\]
+Indeed the integral Hermitian lattice is self-dual for the
+matrix trace pairing by unramifiedness. Its image just
+displayed has additive volume \(q^{-9-6v(J)}\) when the
+integral lattice has volume one. This follows by diagonal
+elementary divisors, using one base coordinate per diagonal
+and two per off-diagonal pair. Thus the normalized average
+is integral at 29, also directly by finite sums of q-power
+denominator on smooth inputs. All operator identities hold
+before specializing at a global form.
+
+* Right spherical averages
+:PROPERTIES:
+:ID: org:01a27f40-563c-756e-a448-31865210d008
+:ADDED: [2026-12-16 Wed 07:27]
+:END:
+
+Apply the right operators above to a K-spherical vector v
+whose Hecke eigenvalues reduce to those of the trivial
+representation. Here the residual Satake multiset is
+\(q^{\pm1},q^{\pm3},q^{\pm5}\) in the convention of
+[[file:../C1731/local-w.org][the local calculation]]. Then for every right translate
+\(e_K \rho(g)v\equiv v\) on the spherical line, where
+\(e_K\) is the probability average. Indeed the integral
+double-coset eigenvalue reduces to the index, and the
+index is a 29-unit since K has pro-order prime to 29.
+The latter follows from \(q\bmod29\) having order 28 and
+the unitary residue factors \(q^i-(-1)^i\) up to six.
+Thus one may replace each translation and each normalized
+unipotent average by one when computing the reduction of
+the final K projection on this input. No assertion is made
+about intermediate projections.
+
+For \(J=J_U\) the sum \(B_J\) therefore contributes
+\[
+ \sum_j {3\brack j}_{Q} q^{j^2+6(3-j-r)}
+          =q^{-6r}q^9N_3 .
+\]
+Write \(C=(1-q)I\). The right spherical scalars modulo 29
+of (3) and the full extension respectively are
+\[
+ \begin{aligned}
+    C+q^{10} N_3(1-(q^3+1)q^{-6}) &\equiv22,\\
+    C+q^{10} N_3\prod_{i=0}^2(1-q^{-6+2i}) &\equiv13 .
+ \end{aligned}
+\]
+For a hand check, \(q\equiv14,\ q^3\equiv18,\ q^9\equiv3\),
+\(N_3\equiv16\), and \(I\equiv N_3^2\equiv24\) by the
+corresponding left Satake calculation. Hence \(C\equiv7\),
+\(q^{10}N_3\equiv5\), and the last two factors reduce to
+3 and 7 respectively.
+
+Either right vector therefore recovers v up to a unit by
+K projection on any stable integral lattice with primitive
+spherical generator of the fixed line. This is conditional
+on the indicated right Hecke system. The scalar discrepancy
+also gives a check on the limit of this argument. A vector
+can vanish identically on the Gram fibre and still have a
+unit spherical projection, by taking the difference of the
+extensions. The right average alone cannot certify that
+specific global Fourier coefficient.
