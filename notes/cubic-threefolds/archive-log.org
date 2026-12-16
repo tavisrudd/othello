@@ -198,6 +198,7 @@
 - [2026-12-16 Wed 08:41] [[file:../C1738/index.org][C1738]] — Both hostile reads complete. Direct criterion survived with upper certificate outstanding. Period comparison conditional.
 - [2026-12-16 Wed 10:55] [[file:../C1317/index.org][C1317]] — Mapped B1–B20 and the current package. C1750 owns the next implementation.
 - [2026-12-16 Wed 10:55] [[file:../C1747/index.org][C1747]] — Reconciled C1679 with both companions and C1748. Added C1750–C1758. First C1751.
+- [2026-12-16 Wed 11:20] [[file:../C1751/index.org][C1751]] — Fixed-loss coefficient map after descent, eight auxiliary results audited, clean replay passed. Arithmetic comparisons remain inputs.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
