@@ -1,0 +1,107 @@
+#+title: C1731 | Astra referee report on the local tests
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-bafa111b0ff9
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+I reviewed dyadic-period.org, local-w.org, eleven.org, inner-eleven.org
+and alternate.org at 94ead2046. The original split-at-11 test has a
+characteristic-zero obstruction at either place. The proposed change at
+both places removes it. The strongest positive evidence is the explicit
+choice of a Steinberg vector with a unit period, together with the proof
+that reversing the order of the pairs kills every period on that vector.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-baf903f06597
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+This resolves a local ambiguity that a calculation of invariant dimensions
+alone leaves open. At 2 and 11 the lattice qualifications matter. At 971
+the proof works on any stable module satisfying the spherical-line
+hypothesis. I take the surface formula, the global cohomology hypotheses,
+the prior residual input and the dyadic finite quotient as supplied.
+I have not reviewed the global deformation ring or the surface geometry.
+Neither a global period nor an arithmetic nonvanishing follows.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-baf86f806299
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+At 2 the quotient density has the positive modulus exponent in the
+compact-times-diagonal ordering. Adding it to the even and odd frame
+exponents gives respectively 1/2 and −1/2. The tail cancellation uses
+the common wild restriction, and the three odd steps successively
+force congruence modulo 4 after quotienting by the preceding pairs.
+The resulting orbit volume is a unit. Irreducibility of the given
+finite quotient then promotes one nonzero image to independence.
+
+At 971 the distinct signed characters make the polynomial projectors
+integral, even on a module enlarged beyond the spherical span.
+The correction to the limiting first line has two residue coordinates
+per digit. Its weight changes the shell growth from fourth to second
+power. Including the torus multiplier preserves the two distinct bases
+modulo 29 and keeps both away from one. Hence translation changes only
+the nonconstant terms and the characteristic-zero construction reduces
+as claimed. The numerator after evaluating on constants is 1+p.
+
+At 11 I checked the criterion against Atobe–Gan D.1(2–3).
+The dimension-six monodromy contributes five negative signs. Changing
+the determinant valuation at both places flips the required sign at
+each one. The closed Gram orbit supplies the implication needed for the
+negative result. The trace normalization also checks out, since the
+ratio of the two volume ratios cancels the source degree divided by
+the ambient degree. Integral vanishing uses the stated absence of
+residual invariants over the label field.
+
+For the nonsplit group the compact binary factor cannot affect the
+extreme gamma pole at 7/2. The separate use of KMSW Theorem* 1.6.1
+(especially (4–6)) is justified for a discrete bounded parameter with
+singleton packet on each form. Identity endoscopy and the elliptic
+pairing identify that singleton without a general comparison of inner
+packet labels. In the chamber computation the ambient words have
+lengths one and three. Dividing source volumes by ambient parameters
+gives the two signed weights −q^{-2} and −q^{-4}. Their product yields
+the stated geometric denominator, a unit. Stabilization of the gallery
+distance difference suffices for the translated tails. The reversed
+flag has an entire ambient panel inside the source orbit, giving the
+stronger vanishing assertion.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-baf7b9087119
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+Read eleven.org before alternate.org and inner-eleven.org. The conditional
+language in alternate.org reflects an earlier stage. A link there to the
+resolved local test would distinguish it from the open global question.
+The distinction between a residual functional and an integral lift in
+local-w.org is especially useful.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-baf65043bd50
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+No major defect found. In local-w.org, when both expanding coefficients
+vanish modulo p the containing plane is the perpendicular of e_-,
+since it is spanned by e_0 and e_-. The text gives the perpendicular
+of e_+. Both are degenerate, so the contradiction is unchanged.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d74-ebf4-735b-8e98-baf508c3e1a1
+:ADDED: [2026-12-15 Tue 23:05]
+:END:
+
+Accept the local arguments after the minor coordinate correction.
+Maintain the explicit dependence on the global hypotheses and on the
+chosen lattices when citing them.
