@@ -1,0 +1,106 @@
+#+title: C1737 | Seventh-power obstruction for 84 trace candidates
+#+date: 2026-12-16
+
+* Result
+:PROPERTIES:
+:ID: org:01a27fb0-bd10-77f8-96e3-d748237f223d
+:ADDED: [2026-12-16 Wed 09:30]
+:END:
+
+Take \(x=1+c A_j\) from [[file:frames.org][the trace formula]], with
+\(j=1,57,85\) and integers \(1\le c\le28\).
+Each has a nonzero [[file:dlog.org][local pivot]] at j. None yields a
+unit under \(T=(1-\sigma^{14})(1-\sigma^4)\).
+More strongly no integral combination of the scalar
+conjugates of any *one* x can give a unit with nonzero
+primitive projection. This does not test combinations
+between different candidates, the second construction
+by a norm in frames.org, or the more general ideal
+condition of [[file:relations.org][relations.org]].
+
+* Proof of the obstruction
+:PROPERTIES:
+:ID: org:01a27fb0-bd10-77f8-96e3-d747bb56c35a
+:ADDED: [2026-12-16 Wed 09:30]
+:END:
+
+Write \(\iota=\sigma^{14}\) for central minus one.
+It fixes the cyclotomic coordinate and negates y.
+Thus \(x+\iota x=2\). The ideals of x and its image
+are coprime even at 2. Indeed every nonzero 29-torsion
+point reduces at 2 to the cusp (1,0) of the displayed
+model. Smooth reduction would map into the additive
+group in characteristic two with no 29-torsion and
+the formal kernel has none either. Hence every
+summand of \(A_j\) reduces to zero. At 29, x is a
+unit by the positive valuations of frames.org.
+
+If Tx were a unit the divisor of \(x/\iota x\) would
+be fixed by \(\sigma^4\), of order seven. Its positive
+part is the divisor of x by coprimality. The extension
+\(U/U_4\) of degree seven is unramified outside 29,
+since the inertia orders at 2 and 11 are 6 and 29
+in L. Therefore this invariant ideal away from 29
+is extended from \(U_4\), forcing its absolute norm
+to be a seventh power. A sign makes no difference.
+Failure implies that the primitive rational component
+of the divisor is nonzero. Since the primitive scalar
+algebra is a field any group-ring element killing the
+divisor must vanish on that component.
+
+* Evidence
+:PROPERTIES:
+:ID: org:01a27fb0-bd10-77f8-96e3-d74677d37d37
+:ADDED: [2026-12-16 Wed 09:30]
+:END:
+
+For the three unscaled candidates the signed norms
+reduce respectively to 12 and 1928 modulo 2437, and
+1802 modulo 2843. Each residue is nonzero and fails
+the seventh-power test. The full certificate records
+[j,c,q,root,norm] in sorted order for all 84 pairs.
+It uses the first successful prime q congruent to
+one modulo 406 in the range 407 through 99999.
+Only 2437 and 2843 were needed. The search stops
+when every pair has an obstruction, and fails on
+incomplete coverage.
+
+At each q fix a primitive 29th root. Varying R over
+all 840 nonzero torsion points with that root fixed
+gives all embeddings of U once, by the free action
+on the cyclotomic coordinate of the order-28 descent
+group in frames.org. In the 420-dimensional algebra
+of x-coordinates represent the trace by \(y V(x)\)
+using ordinary affine addition. The paired signs
+give \(1-c^2 f(x)V(x)^2\), with \(y^2=f(x)\).
+The resultant against the monic division polynomial
+is therefore the desired signed norm modulo q.
+
+The checker verifies squarefreeness and degree 420,
+invertibility of every denominator, membership on
+the curve after every addition and \([28]R=-R\).
+These checks certify the point set independently
+of the correctness of the division recurrence.
+It also recomputes every norm after cubing the
+primitive root. The finite-field and resultant
+arithmetic trusts python-flint 0.9.0. The native
+Ergodis and Evolve sources lacked the required
+division-polynomial trace and resultant calculation,
+so the card-local checker uses FLINT operations.
+
+* Replay from the repository root
+:PROPERTIES:
+:ID: org:01a27fb0-bd10-77f8-96e3-d745d9291968
+:ADDED: [2026-12-16 Wed 09:30]
+:END:
+
+#+begin_src sh
+uv run --no-project --with python-flint==0.9.0 python notes/C1737/trace_test.py --check
+sha256sum -c notes/C1737/trace_test.sha256
+wc -c notes/C1737/trace_test.{py,json}
+#+end_src
+
+Omit --check and redirect stdout to notes/C1737/trace_test.json
+to regenerate. No randomness or external data are used.
+3155 notes/C1737/trace_test.py
+1758 notes/C1737/trace_test.json
