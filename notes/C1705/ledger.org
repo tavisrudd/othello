@@ -1,0 +1,83 @@
+#+title: C1705 · Discovery and mystery ledger audit
+#+date: 2026-12-15
+
+* Ranked transfers to the moving-place question
+:PROPERTIES:
+:ID: org:01a27ca8-b592-724a-880a-089c1f6d2e17
+:ADDED: [2026-12-15 Tue 19:22]
+:END:
+
+1. Test several evaluations against the SAME kernel. In C1675
+   =2026-12-15-report.org:84ff= the second incidence column reaches
+   the full dual of a saturated test lattice. C1677 =law.org:141–230=
+   gives the exact obstruction. At residue depth let D be the span
+   of the mixed graph inputs, i_w their map to the projected receiver
+   and Q their definite evaluations in the dual of that lattice.
+   Work on a free formal span before imposing relations, using the
+   same labels and tests at every w. If
+   dim Q(ker i_w) < rank Q, some linear combination of evaluations
+   survives on i_w(D). Indeed choose a functional zero on the first
+   space and nonzero on Q(D), then extend its factorization through
+   i_w(D) to the whole receiver over the residue field. This only
+   needs one direction. It permits a different combination at each
+   w even if full simultaneous extension fails everywhere. In
+   particular rank Q > dim ker i_w suffices. On a subfamily with
+   common Q one can replace Q(ker i_w) by the span of those images
+   for a sufficient uniform test. Missing are positive rank for the
+   actual mixed tests and control of these kernels. A large receiver
+   or surjectivity on all model inputs alone gives neither. This is
+   a sufficient test, potentially weaker than directly testing i_w.
+   Use the strict density threshold in C1704 =density.org:115–181=.
+
+2. Reduce the singular test to one cyclic orbit. C1703
+   =2026-12-15-report.org:94ff= gives rank 27 versus at most 26
+   for the diagonal pushforward of the residual label table at
+   depth one. Apply it after a single coherent functional on all
+   labels as in C1704 =density.org:4–71=. Comparing only the rank
+   of that localized cyclic orbit across w would suffice. Rank of
+   the original global orbit does not descend automatically.
+   C1699 =specialization.org:250ff= settles common origins within
+   one level. It supplies no comparison between different levels.
+
+3. Compare trace columns only on the representation factor. The
+   discovery track =2026-08-15-cubic-threefolds-discovery-track.md:522–531=
+   points to C1554 =uniform-traces.org= at eab731c56. Absolute
+   irreducibility allows the common matrix column even over rings
+   with nilpotents. C1677 =law.org:141–196= still leaves the
+   multiplicity quotient and its relations. A common matrix algebra
+   can act on arbitrary copies with different marked vectors.
+   C1690 =upper.org:457ff= freezes presentation entries by choosing
+   new cyclic factors successively. Transferring that argument would
+   require compatible transition maps or a fixed finite Galois
+   description of the varying relations. Neither appears here.
+   Even a finite list of abstract quotient types could assign the
+   zero mixed vector to every type.
+
+* Family scope and exclusions
+:PROPERTIES:
+:ID: org:01a27ca8-b592-724a-880a-089b596befb7
+:ADDED: [2026-12-15 Tue 19:22]
+:END:
+
+- C1677 =period-extension.org:251ff= supports the real-layer
+  reduction in =central.org=. C1690 =untwist.org:307ff= rules out
+  recycling the three old seeds over the original biquadratic
+  field. The one-companion argument changes the real field and
+  assumes the untwisted value nonzero for contradiction. It supplies
+  no nonzero ordinary starting period for a rank upper bound.
+- Discovery track lines 380–396 suggest multiple raising primes
+  and a bad-reduction detector. Lines 407–426 concern mod-seven
+  markings. C1690 =2026-12-15-pencil.org:169ff= and
+  =2026-12-15-detector.org:150ff= explain the local cancellations
+  and separate the strict Selmer group. A new Fano detector affects
+  lower bounds. It does not certify projected unitary inertia.
+- C1690 =finite-moment.org:562ff= and =two-place.org:730ff= isolate
+  the shallow mixed moment. C1699 =2026-12-15-report.org:102ff=
+  eliminates the pure terms. C1703 =global.org:119ff= rejects two
+  proposed symmetries without proving noncancellation. C1704
+  =odd.org:150ff= removes the exact odd loss. These checks leave
+  actual projected survival open. No density or family-wide rank
+  upper bound was found in the reviewed ledgers.
+
+This directed audit uses the discovery log as a source of leads only.
+No incidental promotion or new allocation is implied.
