@@ -1,0 +1,338 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How much of a shared bit survives?},pdfauthor={Tavis Rudd},pdflang={en},
+ pdfsubject={A visual guide to Which Information Profiles Can Finite Channels Realize?}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/channel-information-profiles}{\mono{github.com/tavisrudd/channel-information-profiles}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+
+\newcommand{\pip}[3]{\fill[#3] (#1,#2) circle (3pt);}
+\newcommand{\ring}[3]{\draw[#3,fill=white,line width=1.2pt] (#1,#2) circle (3pt);}
+\newcommand{\boxat}[4]{\node[draw=#3,fill=#3!6,line width=1pt,minimum width=1.65cm,minimum height=.83cm] at (#1,#2) {#4};}
+\newcommand{\seg}[5]{\draw[#5,line width=1.25pt] (#1,#2)--(#3,#4);}
+\newcommand{\tri}{\fill[blue!7] (3,.4)--(3,4.9)--(7.5,4.9)--cycle;
+\draw[axis] (3,.4)--(8.3,.4) node[right] {$x_A$};
+\draw[axis] (3,.4)--(3,5.2) node[left] {$x_B$};
+\draw[solidline] (3,.4)--(3,4.9)--(7.5,4.9);
+\draw[highlight] (3,.4)--(7.5,4.9);
+\node[left] at (3,.4){$0$};\node[below] at (7.5,.4){$1$};\node[left] at (3,4.9){$1$};}
+\newcommand{\squarebits}{\draw[secondary] (1,1) rectangle (5,5);
+\draw[solidline] (1,1)--(5,5);\draw[red,dashed,line width=1.4pt] (1,5)--(5,1);
+\foreach \x/\y/\s in {1/1/00,5/5/11}{\node[circle,draw=blue,fill=white,line width=1.35pt,inner sep=4pt] at (\x,\y) {$\s$};}
+\foreach \x/\y/\s in {1/5/01,5/1/10}{\node[draw=red,fill=white,line width=1.35pt,inner sep=4pt] at (\x,\y) {$\s$};}}
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\paperlink}[2]{\href{https://github.com/tavisrudd/#1}{\textcolor{blue}{#2}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / FINITE CHANNELS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How much of a\\shared bit survives?\par}
+\vspace{16pt}{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{31pt}{\sizeat{13}{16}Which Information Profiles Can\\Finite Channels Realize?\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}
+\centering
+\begin{tikzpicture}[x=1.58cm,y=1.58cm,every node/.style={font=\large}]
+\squarebits
+\node[blue,above,rotate=45,fill=white] at (2,2){even};
+\node[red,above,rotate=-45,fill=white] at (2,4){odd};
+\end{tikzpicture}\par\vspace{10pt}\raggedright
+\captionline{\argumentlabel{exact example} Pick a diagonal. Ask two people to choose ends independently by fair coin tosses. Their first digits are independent. So are their last digits. Where did the shared choice go?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{PARITY}{Two independent digits can hide a common answer}
+{Choose the diagonal by a fair coin. Call the two people's words $Y$ and $Z$. Each gets a fresh coin to choose an end.}
+\begin{panel}
+\sub{Read one digit at a time}{exact example}
+On either diagonal, each digit takes both values equally often. Draw the same diagonal on both squares, then choose the ends separately.
+\begin{fig}
+\foreach \d/\name in {0/Y,6/Z}{
+\begin{scope}[shift={(\d+.45,.12)},scale=.84]\squarebits
+\node[fill=white] at (3,3){$\name$};\end{scope}}
+\end{fig}
+\captionline{The circles have equal digits. The squares have unequal digits. Each diagonal has one end in each row and each column.}
+\vspace{10pt}
+The first digits are independent even after we forget the coin that picked the diagonal. Neither digit alone reveals that coin.
+\nextpanel
+\sub{Now ask whether the digits agree}{visual proof}
+Each word gives away the diagonal. There is no other shared information, since the choices of ends are independent given that diagonal.
+\begin{fig}
+\foreach \y/\name/\w/\v in {4.5/first digit/0/0,3.35/last digit/0/0,2.2/parity/6/1,1.05/whole word/6/1}{
+\node[anchor=east] at (3.25,\y){\name};
+\draw[quiet,line width=9pt] (3.7,\y)--(9.7,\y);
+\draw[blue,line width=8pt] (3.7,\y)--({3.7+\w},\y);
+\pip{3.7+\w}{\y}{red}
+\node[right] at (10,\y){$\v$ bit};}
+\end{fig}
+\captionline{Each row uses the same observation on both words. Bar length is their mutual information after that observation.}
+\vspace{10pt}
+In general put $J=I(Y;Z)>0$. The fraction kept by channel $A$ is
+\[
+ x_A=\frac{I(A(Y);A(Z))}{J}.
+\]
+Use independent noise at every letter and on both sides.
+\end{panel}
+\takeaway{One law gives the three fractions $0,0,1$. Which lists of fractions can a single law realize?}
+
+\plate{2}{THE ORDER}{Cut the triangle into three instructions}
+{Write $A\le B$ if $B$ tells us at least as much as $A$ about every auxiliary variable encoded in an input letter.}
+\begin{panel}
+\sub{One order, two fractions}{from the paper}
+Switch one letter at a time, conditioning on the other outputs on its side. The order gives $x_A\le x_B$. Pick the marked point.
+\begin{fig}
+\tri
+\draw[secondary,dashed] (4.5,.4)--(4.5,3.4)--(3,3.4);
+\pip{4.5}{3.4}{red}
+\node[right] at (6.35,3.4){$(1/3,\,2/3)$};
+\node[below] at (4.5,.4){$1/3$};\node[left] at (3,3.4){$2/3$};
+\node[blue] at (5.1,4.45){$x_A\le x_B$};
+\end{fig}
+\captionline{Theorem 1.1. For a strictly ordered pair between the constant and identity channels the entire shaded triangle is the closure. The sloping edge represents ties.}
+\vspace{9pt}
+For a finite list, identify observations ordered both ways. Pin the constant at zero and the identity at one. All the order inequalities together cut out the \emph{order polytope}.
+\nextpanel
+\sub{Sweep a threshold from zero to one}{exact example}
+Give a bit to each observer whose fraction reaches the threshold. Going up in the order can only add an observer to the receiving set.
+\begin{fig}
+\foreach \x/\n in {2/A,5/B,8/{\rm identity}}{\node at (\x,5){$\n$};}
+\foreach \y/\t in {.55/0,1.85/{1/3},3.15/{2/3},4.45/1}{
+\draw[secondary,thin] (.8,\y)--(9.2,\y);\node[left] at (.8,\y){$\t$};}
+\foreach \x/\h in {2/1.85,5/3.15,8/4.45}{\fill[blue!18] (\x-.63,.55) rectangle (\x+.63,\h);
+\draw[solidline] (\x-.63,.55) rectangle (\x+.63,\h);}
+\foreach \y/\t in {1.2/both,2.5/only $B$,3.8/neither}{\node[right] at (9.3,\y){\t};}
+\foreach \x/\y in {2/1.2,5/1.2,5/2.5,8/1.2,8/2.5,8/3.8}{\pip{\x}{\y}{blue}}
+\end{fig}
+\captionline{Each band has height $1/3$. Read its dots as the list of receivers. The identity always gets the bit, even in the top band.}
+\vspace{9pt}
+Choose three independent bits, each with entropy $1/3$ bit, by biasing their coins. If exactly the marked receivers can read each bit and all others learn nothing, the fractions add to the chosen point.
+\end{panel}
+\takeaway{Every point is a mixture of yes-or-no instructions. The problem is to carry them through noise.}
+
+\plate{3}{SECRET SHARING}{Hide a bit in the one place a listener cannot hear}
+{An upper set contains every channel above any of its members. Send the same bit $S$ to its members and hide it from the rest.}
+\begin{panel}
+\sub{Read across. Hide down a column.}{local argument}
+Give each receiver its own split of $S$ into random bits with that parity. Give each outsider a column. Here $S$ changes from zero to one.
+\begin{fig}
+\foreach \d/\s in {0/0,6/1}{
+\begin{scope}[shift={(\d,0)}]
+\node at (3.25,5){$S=\s$};
+\foreach \x/\c in {1.7/C,3.25/D,4.8/E}{\node at (\x,4.18){$\c$};}
+\foreach \y/\r in {3/A,1.6/B}{\node at (.4,\y){$\r$};}
+\draw[red,dashed,line width=1pt] (2.61,.81) rectangle (3.89,3.75);
+\foreach \x/\y/\v in {1.7/3/1,4.8/3/0,1.7/1.6/1,4.8/1.6/1}{\node[draw=blue,circle] at (\x,\y){$\v$};}
+\foreach \y/\b in {3/1,1.6/0}{\pgfmathtruncatemacro{\v}{abs(\b-\s)}\node[draw=red,rectangle,inner sep=4pt] at (3.25,\y){$\v$};}
+\end{scope}}
+\end{fig}
+\captionline{Flip just column $D$. Every row changes parity. Every entry outside that column stays put. The labels denote channels, not input letters.}
+\vspace{8pt}
+Lemma 2.1 supplies a randomized code for each cell. Its row receiver can read it with small error, while its column outsider sees nearly identical laws. Sum the errors along a row or the mismatches down a column.
+\nextpanel
+\sub{Turn a near miss into a hit}{from the paper}
+Adjusting the bit entropies continuously gives a map $F$ from desired to achieved fractions. Longer codes make the error uniformly small.
+\begin{fig}
+\draw[blue,fill=blue!5,thick] (5.6,2.7) circle (2.15);
+\draw[dashed,secondary] (5.6,2.7)--(3.45,2.7) node[midway,below]{radius};
+\pip{5.6}{2.7}{blue}\node[below right] at (5.6,2.7){$y$};
+\draw[highlight,->] (6.2,4.05)--(7.35,3.37);
+\pip{6.2}{4.05}{red}\node[left] at (6.2,4.05){$x$};
+\node[right] at (7.85,3.37){$F(x)$};
+\draw[solidline,->] (5.6,2.7)--(4.45,3.38);
+\node[anchor=east] at (3.25,3.59){$y+x-F(x)$};
+\end{fig}
+\captionline{\argumentlabel{illustration} Take a ball about $y$ inside the polytope in its affine hull. Make every error shorter than its radius. Reverse the red error at $y$. Its tip stays inside.}
+\vspace{8pt}
+By Brouwer's theorem the continuous map $x\mapsto y+x-F(x)$ has a fixed point there. Cancel $x$ on both sides to get $F(x)=y$. At the boundary there may be no room for that ball.
+\end{panel}
+\takeaway{Every relative interior point occurs at finite length. For deterministic observations the sharing is exact everywhere.}
+
+\plate{4}{SPLITTING A BLOCK}{Can independent blocks score less?}
+{Cut an input word into $Y,Z$. Replace their joint law by the product of their marginals. Each side keeps its own distribution.}
+\begin{panel}
+\sub{Move probability without moving totals}{exact example}
+Start with two identical fair bits. Compare the joint probabilities before and after the cut. Read the sums along the lower and right edges.
+\begin{fig}
+\foreach \d/\title in {0/shared,6/independent}{
+\begin{scope}[shift={(\d,0)}]
+\node at (2.7,5){\title};
+\foreach \i in {0,1}{
+\node at (2+1.4*\i,.7){$1/2$};\node at (4.85,3.65-1.4*\i){$1/2$};
+\foreach \j in {0,1}{
+\pgfmathtruncatemacro{\v}{ifthenelse(\d>0,1,ifthenelse(\i==\j,2,0))}
+\pgfmathtruncatemacro{\shade}{15*\v}
+\fill[blue!\shade] (1.3+1.4*\i,2.95-1.4*\j) rectangle ++(1.4,1.4);
+\node at (2+1.4*\i,3.65-1.4*\j){\ifcase\v $0$\or $1/4$\or $1/2$\fi};}}
+\draw[blue,step=1.4] (1.3,1.55) rectangle (4.1,4.35);
+\draw[blue] (2.7,1.55)--(2.7,4.35) (1.3,2.95)--(4.1,2.95);
+\end{scope}}
+\end{fig}
+\captionline{Joint entropy rises from one bit to two. For an observed pair the increase is precisely its mutual information before the cut.}
+\vspace{8pt}
+For a weighted sum of output entropies, the gain per bit of original dependence is $\sum_C a_Cx_C$. Any additive reward for individual input letters stays unchanged.
+\nextpanel
+\sub{Try the three corners}{local argument}
+Take $A\le B$ strictly between constant and identity. Give $A$ weight $-2$ and $B$ weight $1$. Minimize $x_B-2x_A$.
+\begin{fig}
+\tri
+\pip{3}{.4}{blue}
+\foreach \x/\y/\v in {3/4.9/{+1},7.5/4.9/{-1}}{
+\pip{\x}{\y}{blue}\node[above right=3pt,fill=white,inner sep=1.4pt] at (\x,\y){$\v$};}
+\draw[other] (3,.4)--(5.25,4.9);
+\draw[other] (4.125,.4)--(6.375,4.9);
+\node[right] at (7.5,2.5){$x_B-2x_A$};
+\draw[highlight,->] (5.5,3.65)--(6.9,4.46);
+\end{fig}
+\captionline{The origin scores zero. Dashed lines have constant score. The smallest corner value is $-1$. The infimum is the same even if that corner is unattainable.}
+\vspace{8pt}
+Every point is a mixture of upper sets, and all their corners can be approached. Corollary 2.2 therefore tests every possible split by adding the weights in each upper set.
+\end{panel}
+\takeaway{If every upper set containing the identity and excluding the constant has nonnegative weight, a best one-letter law suffices.}
+
+\plate{5}{EQUALITY}{What does a tie let us reproduce?}
+{Suppose $A\le B$. Write $Q_{AB}$ for the table of probabilities when the left word goes through $A$ and the right through $B$.}
+\begin{panel}
+\sub{Change one side at a time}{local argument}
+Walk from $AA$ to $BB$ by either route. Each move can only increase mutual information. If the endpoints tie, every arrow preserves it.
+\begin{fig}
+\foreach \x/\y/\a in {2.5/1/AA,9/1/BA,2.5/4.4/AB,9/4.4/BB}{\boxat{\x}{\y}{blue}{$Q_{\a}$}}
+\foreach \y in {1,4.4}{\draw[highlight,->] (3.5,\y)--(8,\y) node[midway,above]{change left};}
+\foreach \x in {2.5,9}{\draw[solidline,->] (\x,1.6)--(\x,3.8) node[midway,right]{change right};}
+\end{fig}
+\captionline{Along the top edge the right output stays fixed. Regard that output as the hidden state and the left output as data about it.}
+\vspace{8pt}
+For ordered experiments the information advantage is nonnegative and concave as the prior varies. Zero at an interior prior forces zero everywhere. Restrict to states of positive probability.
+\nextpanel
+\sub{Keep the posterior. Redraw the label.}{exact example}
+Here are two possible states and three outputs. Merge the first two columns. Can we undo that merger without knowing the state?
+\begin{fig}
+\foreach \y/\a/\b/\c/\d in {3.65/2/4/2/6,2.25/1/2/5/3}{
+\node at (1.2,\y){$\a/8$};\node at (2.95,\y){$\b/8$};\node at (4.7,\y){$\c/8$};
+\node at (8.7,\y){$\d/8$};\node at (10.45,\y){$\c/8$};}
+\draw[solidline] (.37,1.63) rectangle (3.78,4.27) (7.87,1.63) rectangle (9.53,4.27);
+\draw[red,dashed] (2.075,1.63)--(2.075,4.27);
+\draw[highlight,->] (5.47,3.65)--(7.56,3.65) node[midway,above]{merge};
+\draw[solidline,<-] (5.47,2.25)--(7.56,2.25) node[midway,below]{split};
+\node[blue] at (2.075,.88){$1:2$ in either row};
+\node at (8.7,.88){total};
+\end{fig}
+\captionline{Split the merged output with probabilities $1/3,2/3$. This restores both rows exactly. Proportional columns give the same posterior.}
+\vspace{8pt}
+Lemma 4.1 recovers the weights of all such column groups from equality for every prior. Theorem 4.2 shows that the two sides can resample independently. Two linear feasibility tests suffice for the given law.
+\end{panel}
+\takeaway{At a tie the two observed pairs can simulate each other, without communicating or sharing randomness.}
+
+\plate{6}{THE DIAGONAL}{Can we choose the value of the tie?}
+{For $A\le B$, try two input laws $p,q$. Keep the pair if the same random relabelling of $A$ reproduces $B$ under both laws.}
+\begin{panel}
+\sub{Why can we need two pairs?}{exact example}
+Let $B$ report three symbols on four letters. Let $A$ replace the third symbol by a fresh fair bit. Follow the first two letters, then the last two.
+\begin{fig}
+\foreach \x/\t in {1.4/a,4.4/b,7.4/c,10.4/d}{\node at (\x,4.85){$\t$};}
+\foreach \x/\v in {1.4/0,4.4/1}{\boxat{\x}{3}{blue}{$\v$}\boxat{\x}{1}{blue}{$\v$}
+\draw[solidline,->](\x,4.5)--(\x,3.52);\draw[solidline,->](\x,2.48)--(\x,1.52);}
+\foreach \x in {7.4,10.4}{\draw[highlight,->] (\x,4.5)--(8.9,3.53);}
+\boxat{8.9}{3}{red}{$2$}\draw[highlight,->](8.9,2.45)--(8.9,1.54);
+\boxat{8.9}{1}{red}{fair bit}
+\node at (5.95,3){$B$};\node at (5.95,1){$A$};
+\end{fig}
+\captionline{Both observations distinguish $a,b$. Both lose the choice between $c,d$. In each pair $B$ can be simulated from $A$.}
+\vspace{8pt}
+Send the same two-letter word on each side. Choose $a$ or $b$ in the first position with entropy $s$, then independently $c$ or $d$ with entropy $1-s$. The inputs share one bit. Both observers keep exactly $s$ bits.
+\nextpanel
+\sub{One interior tie gives the whole interval}{from the paper}
+Theorem 4.3 asks for a kept pair that $A$ distinguishes, and a kept pair for which $B$ loses information about the selecting bit relative to the raw input.
+\begin{fig}
+\draw[axis] (1,1)--(11.35,1);
+\foreach \x/\v in {1/0,6/s,11/1}{\node[below=4pt] at (\x,1){$\v$};}
+\draw[solidline,line width=2pt] (1,1)--(11,1);
+\ring{1}{1}{blue}\ring{11}{1}{blue}\pip{6}{1}{red}
+\draw[highlight,->] (4,2.5)--(1.5,2.5);
+\draw[solidline,->] (8,2.5)--(10.5,2.5);
+\node at (2.75,3.08){parity};\node at (9.25,3.08){repetition};
+\foreach \x/\v in {1.3/1,2.25/0,3.2/1,4.15/0,7.85/1,8.8/1,9.75/1,10.7/1}{\node[draw,inner sep=4pt] at (\x,4.4){$\v$};}
+\end{fig}
+\captionline{\argumentlabel{illustration} The boxes represent selecting bits. Repetition drives retention toward one. A weak dependence carried by parity drives it toward zero.}
+\vspace{8pt}
+Both constructions preserve the tie. Vary their shares of the total input information continuously, keeping $J$ fixed. The common fraction crosses $s$. The two tests are necessary and sufficient. For rational tables both are decidable.
+\end{panel}
+\takeaway{Every prescribed interior tie is settled. The opposite endpoints still ask for exact recovery and exact privacy.}
+
+\plate{7}{EXACT PRIVACY}{Copy the two tails and switch off the noise}
+{Send letters $(x,t)$. Observer $A$ reads $x$ exactly. Observer $B$ flips $x$ with probability $t/3$. The switch $t$ is either zero or one.}
+\begin{panel}
+\sub{Match the middle first}{exact example}
+Draw a uniform three-bit word with a single 1 and enable flips only on zeros. For the other message complement the construction. Count ones at $B$.
+\begin{fig}
+\foreach \i/\a/\b in {0/0/1,1/4/4,2/4/4,3/1/0}{
+\pgfmathsetmacro{\x}{2.2+2.55*\i}
+\fill[blue!75] (\x-.72,.85) rectangle ++(.64,.82*\a);
+\fill[gold!82] (\x+.08,.85) rectangle ++(.64,.82*\b);
+\node at (\x,.38){$\i$};
+\foreach \k in {1,2,3}{\draw[white] (\x-.72,.85+.82*\k)--++(1.44,0);}
+}
+\draw[axis] (.8,.85)--(11.6,.85);
+\draw[red,dashed,thick] (1.48,.85) rectangle ++(.64,.82) (9.93,.85) rectangle ++(.64,.82);
+\node[blue] at (3.4,4.77){$0,4,4,1$};\node[gold] at (8.55,4.77){$1,4,4,0$};
+\end{fig}
+\captionline{Masses in ninths. Zero flips and one flip each have probability $4/9$. Dashed squares show the missing units at weights zero and three.}
+\vspace{7pt}
+Add the missing word to each input measure with mass $1/9$ and noise off. Normalize both by $10/9$. Symmetry gives the same $B$ law word for word, while $A$ sees weights at most one or at least two.
+\nextpanel
+\sub{Why can the wait be so long?}{local argument}
+Replace $1/3$ by a small $\delta$. At length $n$ each message still lands inside its own $A$ support at $B$ with probability at least $(1-\delta)^n$.
+\begin{fig}
+\foreach \y/\w/\lab in {3.95/6.4/{too much},1.65/4.45/{room}}{
+\draw[secondary] (1,\y-.45) rectangle (11,\y+.45);
+\draw[blue,line width=3pt] (1,\y+.24)--++(\w,0);
+\draw[gold,line width=3pt] (11,\y-.24)--++(-\w,0);
+\node at (3,\y+.88){\lab};}
+\draw[red,dashed] (6,.65)--(6,4.48);
+\node[below] at (1,1.16){$0$};\node[below] at (11,1.16){$1$};
+\end{fig}
+\captionline{\argumentlabel{illustration} The two disjoint sets must fit in one probability law. The upper lengths exceed the available mass. The lower lengths only pass this necessary test.}
+\vspace{7pt}
+Thus $2(1-\delta)^n\le1$. Lemma 5.1 matches this order by using two middle layers of longer words. With $\delta=2^{-k}$, $k\ge2$, the shortest length is of order $2^k$.
+\end{panel}
+\takeaway{Two channels have an exact criterion. Even a four-letter alphabet can force an exponentially long witness.}
+\end{document}
