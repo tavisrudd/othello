@@ -1,0 +1,338 @@
+#+title: C1738 | Referee report on the 29-adic rank argument for 176c2
+#+date: 2026-12-16
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14cd0bea0778
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+The problem is to determine the Bloch–Kato group for
+\(T=\operatorname{Sym}^5 T_{29}(176{\rm c}2)(-2)\) over the rationals.
+Two projected Fano cycles survive independent reduction. The strongest
+additional result I can defend is an exact presentation of the residual
+group with zero localizations at 71 and 971. One takes a specified
+character of a ray group of a field of degree 840, kills the two sets
+of detector primes and kills all primes in one prescribed Frobenius
+class. The last operation forces a quintic coefficient condition.
+The proof does not compute the answer. A second approach would measure
+a singular localization by a definite period.
+
+* Significance, scope and recommendation
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14cc45729531
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+Major revision for a paper on the reduction. I would decline an
+unconditional rank-two theorem on this evidence. The conductor calculation
+and the converse using an irreducible quotient are good reasons to present
+the reduction separately. They remove the need for automorphic comparison
+from one possible upper bound. The exact presentation still involves
+infinitely many primes. A finite successful upper certificate would suffice.
+I found no counterexample to the direct arithmetic implication.
+
+The target here is rational Selmer dimension two and zero quotient of
+the discrete finite-condition group by the image of rational finite
+cohomology, at 29. A statement about the analytic order, all coefficient
+primes, or the leading term requires separate evidence. I do not use
+the analytic assertion in C1690/2026-12-15-detector.org:12–15.
+
+* Correctness of the direct argument
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14cb8aa836fa
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+** The two independent tests
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14ca5bec7c1a
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+I regenerated the primary certificate by C1690/2026-12-15-detector.org:47–56
+(with temporary paths and single-threaded BLAS), including the checksums
+and C++ probe. The SHA-256 of both outputs is
+=b4848e1b1a6984d44463240857274a63a1dd332e78bebe230285863f04414dde=.
+I also reproduced pencil.out and checked its manifest by
+C1690/2026-12-15-pencil.org:149–151. These are replays of supplied
+programs. I did not run the longer replay.py or independently enumerate
+the Fano surfaces.
+
+I traced the projected difference and half-trace to sym5-fano-selmer,
+sections/02-fano-cycles.tex:114–136,329–410. Alternating five odd
+cohomological slots gives the symmetric fifth. The coefficient prime
+inverts the averaging denominators. For both cycles the relative
+projector on the smooth fifth power kills geometric degree six after
+closure. Nizioł, On the image of p-adic regulators, Theorem 3.2,
+p. 395 (cache web:niziol-imagereg), applies to the homologically trivial
+projected class on that smooth projective model. At other primes the
+rational local vanishing follows from weights after potential good
+reduction or the split Tate line, then self-duality and Euler characteristic.
+
+I checked the use of the cup index two and determinant
+\((6\gamma^5)^2\), the double projection killing the degree-three
+ambiguity and the factor four in the inverse-cup calculation against
+sections/03-independence.tex:362–482 and 06a-fano-class-29.tex:15–111.
+The additional two comes from inversion. The specialization in
+C1690/specialize.org:47–95 handles the double-root and missing-edge
+cases. I checked the chord reduction in chord.hpp:41–77, including the
+mean when the two abscissae coincide. The triangle argument needs
+rational 2-torsion to vanish on the root curves over the base fields,
+even when an individual line has larger field of definition. The orders
+87 and 957 suffice. The factor nine for the two graph contractions
+through the degree-three isogeny and the absence of that factor on the
+isomorphism agree with star.py:88–133. Modulo 29 the half is 15.
+The determinant is 12. I treated the underlying Fano cohomology,
+edge identities, calibration and the general geometric construction
+as imports. I have not verified every reference or every branch of
+the enumeration kernel.
+
+** Residual image and the character
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c945cc27de
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+C1733/lines.org:15–59 would benefit from an independent proof of
+the image, since the cited occurrence result concerns another problem.
+At 11 the split node and valuation three of the discriminant give a
+nonidentity transvection. At 29 the transitive inertia proved below
+moves its fixed line. Two full root subgroups with distinct fixed
+lines generate the special linear group in that basis. The Weil
+pairing supplies every determinant. Over the auxiliary biquadratic F
+the commutator survives and determinant disjointness follows from
+unramifiedness at 29. At 2 the substitution in sym5-fano-selmer,
+sections/06-analytic-order.tex:82–90 gives tame good reduction on
+the minus-one twist. Wild inertia therefore contains minus identity
+on the odd fifth of the original curve. At 11 the invariant line has
+arithmetic eigenvalue \(11^3=-3\bmod29\). This proves acyclicity
+directly by duality and Euler characteristic. For the corrected F use
+C1722/split-two.org:45–59. The field in C1705/duality.org:46–50
+has different completions.
+
+Evaluation embeds the six-space in the 30-space. The bracket sum
+kills degree five by the degree-28 power sum, including infinity.
+The 24 independent powers in degree 23 exhaust the quotient.
+Distinct torus weights and translations prove simplicity over the
+prime field. Thus global H¹ injects. Evaluation on a fixed vector
+has character \(a^{-5}D^3=(aD^5)^{-5}\), faithful on the scalars.
+For h in the elliptic kernel the cocycle on \(ghg^{-1}\) is g times
+its value on h. This checks the direction of the character and the
+projector in C1733/budget.org:10–24. No inverse character should be
+substituted on arithmetic ideal classes.
+
+** The local condition at 29
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c805b8e967
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+I get trace zero from the table in C1733/ray.org:103–115. All nonzero
+torsion lies in the formal group. Height two gives a Newton segment
+of horizontal length 840 with valuation drop one. Degree at least
+840 by the denominator, and at most 840 by orbit size, forces full
+tame inertia on the points. Over the maximal unramified base the
+compositum is still tame. The leading coefficient distinguishes points
+because two with equal leading term would have a nonzero formal
+difference of higher valuation. Frobenius acts on the cyclic torus
+by exponent 29, giving residue degree two in the full point field W.
+The twist exponent 151 is a unit modulo 840. Thus \(U_P\) has residue
+degree one and \(W/U_P\) is unramified quadratic.
+
+For C1733/ray.org:142–159 I checked the author's scan of Fontaine,
+Schémas propres et lisses sur Z,
+https://www.imo.universite-paris-saclay.fr/~fontaine/Zschemas.pdf
+(printed pp. 3–4 and 10–11, particularly §§3.7–3.8), together with
+Hattori's introduction, p. 1,
+https://www.comm.tcu.ac.jp/~shinh/rametalep/rametalep.pdf .
+Cite §3.8 specifically. Theorem 2 is stated for the different.
+The proof bounds the last ramification number in Fontaine's numbering
+by \(1+r/(p-1)\). Hattori gives the shift and explicitly includes
+torsion of arbitrary crystalline representations over the absolutely
+unramified base. His general semistable estimate would be too weak.
+
+With \(V_T=T[1/29]\) and \(A_T=V_T/T\), local residual invariants
+vanish by the weights. Thus \(H^0(A_T)=0\) and the inverse-image
+condition on \(M=T/29\) is reduction of integral finite classes.
+Indeed multiply a finite rational preimage by 29 and lift to integral
+cohomology. Its reduction has the desired image under division by
+29, which is injective on residual H¹ here. The rational extension
+is crystalline by the defining kernel and crystallinity of both ends.
+Twisting the entire extension by two gives Tate weights 0 through 5
+including the quotient of weight two. Dualize if necessary. Only wild
+inertia matters for positive breaks. Tame base change multiplies
+\(5/28\) by 840.
+
+The valuation factor of \(W^\times/W^{\times29}\) contributes
+nothing. The inertia exponents of M, in conjugate pairs, are
+\((1,29),(57,813),(85,785)\). Thus even replacing the cutoff 150
+by 151 would make no difference. The possible depth 29 is the image
+of the depth-one power map. The other three grades give at most
+one dimension each, since Frobenius exchanges distinct characters.
+Taking subquotients cannot increase this count in a prime-to-29 group.
+Consequently every finite class kills depth 86, and the space with
+this bound has dimension at most three. The crystalline dimension
+formula gives three, and the inverse-image lattice is saturated with
+injective reduction modulo its own multiple by 29. This proves equality.
+The unramified norm is onto at every depth by residue trace and
+completeness. Transitivity and injective evaluation then convert the
+single character bound to the full vector bound. I see no missing
+dual twist or off-by-one at 86.
+
+The same check could simplify the alternate proof at p. The completion
+of the corrected F is the unramified quadratic subfield of W. The
+three surviving grades now contribute at most two each under inertia
+alone. The finite dimension is six. Thus the same break bound would
+already suffice for reduced pushouts of the width-five crystalline
+extensions in C1722/direct.org:84–99, provided those extensions are
+established.
+
+** Global converse and coefficient passage
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c734190043
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+At 349 the order-56 argument in C1731/square.org:53–65 works.
+Trace 14 gives cube trace 5 and excludes order five. The roots have
+order 15. The fifteenth power acts trivially on the induced space.
+The quotient weights fixed by this element are exactly ±15. If the
+quotient class is nonzero, central minus one kills the inflation
+kernel, so restriction surjects by simplicity. Multiplying a chosen
+lift by a kernel element varies its fifteenth-power value by the
+norm operator, onto this plane since 15 is invertible. Chebotarev
+applies to the finite semidirect image. A nonzero evaluation really
+is at degree 15 because every line has that orbit length. For order
+seven, fixed lines have nontrivial stabilizer character, so a nonzero
+norm value must occur on a moving line. This proves the converse
+in C1733/ray.org:33–80 without matching different primes.
+
+Away from 29 at good reduction inertia is trivial on coefficients,
+so coboundaries cannot hide inertia. All conjugate evaluations are
+available. At the two detector primes every vector orbit length
+divides respectively 14 and 28. Vanishing at its prime implies
+vanishing on the corresponding common power. In coinvariants the
+power acts by multiplication by that unit. Unramified residual
+cohomology is the propagated condition because integral Frobenius
+coinvariants reduce onto it and restriction on inertia detects the
+kernel of passage to discrete coefficients. The fixed exponent is
+zero among −2 through 3 at each prime.
+
+Globally \(H^0(A_T)=0\), so the propagated residual group is the
+29-torsion of the discrete group. If strict vanishing is certified,
+the two detector rows exhaust that torsion. The rational span of
+the cycles modulo their saturated integral plane gives a divisible
+subgroup of corank two with exactly this torsion. It splits, and any
+nonzero complementary 29-primary group would have an element of
+order 29. The integral finite lattice spans rational finite cohomology
+by clearing denominators. This proves both advertised conclusions
+without any control over the larger field's Selmer group.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c6bc641957
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+1. The missing upper certificate is decisive. C1733/ray.org:10–25
+   uses all primes of one type. A nonzero finite-sample quotient
+   need not be a Selmer class. C1733/budget.org:34–69 correctly
+   uses right exact reduction. Depths 1 and 2 have leading powers
+   at 29 and 58, and only the former matters for this character.
+   Three surviving unit dimensions leave the ordinary class quotient
+   uncontrolled. A proof could supply a certified ordinary bound b
+   and at least b+1 independent local relations without the detectors,
+   or b=0 and three with them. Prime counts or discovered principal
+   relations alone cannot supply the bound.
+
+2. The period implication needs the actual comparison and a global
+   value. In C1731/benign-proof.org:50–166 the sign argument works
+   conditional on its three opening inputs. I checked the cup product
+   differential and commutator variation in ray-pairing.org. The
+   fixed character in the dual-number lift needs splitting at the
+   fixed exceptions. The varying conductor must also split at any
+   extra ramification of the chosen bounding cochains. The mixed
+   identity only needs pairwise compatibility. The two uses of
+   independent variation first kill columns zero on r, then test
+   a second independent kernel vector. At the fixed mark forgetting
+   the label must retain the displacement. Replacing it by the old
+   undisplaced surface would break this inference.
+
+   I compared common-ring.org:29–74,101–123 with Liu–Tian–Xiao–Zhang–Zhu,
+   arXiv:2108.06998v1, Definitions 3.5.1, 3.6.1 and Theorem 3.6.3.
+   The nonsplit minimal places over 11 are allowed. The distinguished
+   pair at w occurs once. Hypothesis D4 quantifies over all permitted
+   sublevels. The auxiliary split place in C1722/quotient.org:19–35
+   is appropriate for Hamann–Lee, arXiv:2309.08705v6, Assumptions
+   1.8, 1.15 and Theorem 5.2, which gives both bounds in the compact
+   case. I also compared the multiplicity statement to arXiv:1912.11942v3,
+   Proposition C.3.1, and inner-eleven.org:44–81 to arXiv:1409.3731v3,
+   Theorem* 1.6.1. These checks do not establish the full comparison.
+   In particular the freeness theorem requires nonzero localization.
+   The separate incidence proof and the equal lengths used in
+   saturation.org:98–106 must remain explicit dependencies.
+
+3. The algebra cannot provide the missing global value by itself.
+   C1731/valuation.org:21–37 needs the two lower moments independently
+   of rank failure. Pairing the negative constant against r by a
+   fresh character works without the dimension assumption. Then the
+   linear term on that side pairs against A. Expansion gives the
+   factor two and the norm valuation because the ramification degree
+   is 28 and residue degree one. At the fourth difference only
+   the middle term with coefficient six remains. In C1733/projector.org:
+   55–151 the primitive projector spans the socle given rank-one
+   freeness and perfect counting duality on the block. If the latter
+   or the block projection is dropped, a nonzero minor on another
+   summand proves nothing about g.
+
+   I checked the word-span and minor argument of decision.org:46–120.
+   Precision 34 suffices given the count bound because the exponential
+   is applied to an error divisible by 29 after division by j. The
+   visible multiplicity measures the local quotient by the radical
+   of the pairing. In idempotent.org:71–198 the lifted idempotent
+   has rank one on each selected six-space and zero elsewhere by
+   exactness of idempotent image on composition series. The matrix
+   correction converges in the closed finite order. Only the cut
+   trace is multiplicative. For lines 221–370 I checked the cyclic
+   orbit cancellation and commuting torsion lift argument, including
+   the need for congruence in the simultaneous order. These tests
+   presuppose the packet and integral order inputs of bound.org.
+   I found no evaluated n, h or period in the submitted proofs.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c553601ea6
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+- Present the direct presentation first, with separate statements
+  for necessity, converse and a finite sufficient certificate. Use
+  distinct symbols for the elliptic residual space and rational
+  coefficient space. State the arithmetic Frobenius convention here.
+- In budget.org:118–146 seven is the least orbit length passing
+  the representation-theoretic tests. Actual nonzero projected
+  ideal classes need not exist. Indeed if all ray characters already
+  come from M, every acyclic prime pairs to zero with every candidate.
+  Conversely a character outside that image gives a nonzero generator
+  of degree seven by the converse proof. Qualify the optimum accordingly.
+- In recipe.org:87–103 make the invocation of the two nonvanishing
+  localizations and sublevel concentration explicit at the corrected
+  levels. Give the period criterion with a list of independent
+  hypotheses before any computational reformulation.
+
+* Limits of this read
+:PROPERTIES:
+:ID: org:01a27f82-b02c-761f-aa8c-14c47e70db8f
+:ADDED: [2026-12-16 Wed 08:40]
+:END:
+
+First isolated read of revision =9e9fca4b41412f92240f7ad580d3ac8e5dc225ca=.
+The references above identify my checks. I did not establish the
+analytic order, recompute an ordinary or ray class group, verify the
+full packet construction, PEL comparison, integral incidence and
+norm identities, mass normalization or all local orbital sums, or
+evaluate either period. No priority assessment was requested.
+Session =01a27f7a-f278-7ce0-9594-c38f54d7b03f=, turn
+=01a27f7a-f290-7a40-95bf-6984c8b45b4f=. The rollout's turn_context
+records =gpt-6.3-astra=.
