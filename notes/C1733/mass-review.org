@@ -60,7 +60,7 @@ directly from the Tamagawa convention as follows.
   the dimension difference \(36-25-1\). Removing the last Euler
   term and inserting the rank-one term gives inverse correction
   \((q^6-1)/(q+1)\) before the flag index. The two line counts
-  are \((q^5+1)(q^2+1)) and (q^3+1\). Two split pairs and two
+  are \((q^5+1)(q^2+1)\) and \(q^3+1\). Two split pairs and two
   remaining unitary lines give the stated torus order.
 - The dyadic flag count follows by cancelling the unipotent powers
   in the general linear orders. The determinant on block two
