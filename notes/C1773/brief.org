@@ -77,7 +77,7 @@ c58a187c3, strengthened arguments in this revision.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -125,3 +125,18 @@ session_meta and turn_context.model, both gpt-6.3-astra.
   unchanged. Verification inputs tracked. Summary checker passed.
   Export plan 51 files, eight intended changes, no audit findings, Lean
   excluded by existing registry. No new claim of formal coverage.
+
+* Release record and coordination
+Source 0b3f9f84c17b85973808f07b46aea33c0c9da068. Exporter sync and
+verification at e019f5134105e3adce016483985be3c794905192, local tag
+v0.3.0. The first pre-commit verify saw two new as yet untracked
+lookup files. Tracked them in the forward mirror commit and verified
+the complete manifest both before and after a clean make check.
+Content SHA-256 62012b052fbce22ed5225b686156f936411a320cdb3e96e047995929e6771c93.
+PDF SHA-256 cf1919841e28d100f9abf38d43acc5405f5318a8f140ac9b793e4198ee13ed30,
+byte-identical after rebuild, clean downstream. Summary mirror 8419e21,
+two edited files compared before and after. Local only.
+C1774 AME verification and C1775/C1777 cubic phase owners contacted,
+no conflicting edits. Shared the determinant consequence with the latter.
+Portfolio editor confirmed no conflict. Notified cubic formalization
+thread. All other papers including ame_lu unchanged by this revision.
