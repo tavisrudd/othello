@@ -1,0 +1,85 @@
+#+title: Rank one and the period in the CM height formula
+#+date: 2026-12-16
+
+Full-text count 0. The direct rank-one argument in C1352 passes.
+It needs no auxiliary discriminant calculation. This is a source and
+normalization check for sym5-fano-heights, independent of the graph
+calculation and of the conjectural exact BSD coefficient.
+
+* Short argument
+:PROPERTIES:
+:ID: org:01a280fd-e79f-739a-a033-5fa589f93f68
+:ADDED: [2026-12-16 Wed 15:34]
+:END:
+
+The minimal equation of Cremona 4356c2 (LMFDB 4356.g2) is exactly
+\(y^2=x^3-1815x-29282\). Its conductor is \(4356=2^2 3^2 11^2\).
+The database gives analytic rank one, Mordell–Weil rank one, torsion
+of order two and free generator \(P=(209/4,1089/8)\). Its reliability
+statement covers analytic ranks at most three for conductors at most
+500000. Thus \(L(E,1)=0\) and \(L'(E,1)\ne0\) are rigorous inputs.
+This imports the rank computation. It uses no displayed decimal
+approximation to a special value, height, regulator or period.
+
+Modularity holds by Breuil–Conrad–Diamond–Taylor, Theorem A.
+Apply Gross–Zagier I §7, Theorem (7.3), p. 231, in particular
+consequence 2 with (7.2). Equivalently, their point Q satisfies
+\(L'(E,1)=c\Omega\langle Q,Q\rangle\) for \(c\in\mathbf Q^\times\).
+Hence Q has infinite order. In a rank-one group, writing
+\(aQ=bP\) modulo torsion for nonzero integers a and b changes
+the self-height by \((b/a)^2\). The standard polarization on E
+comes from the origin, and passing to twice the origin multiplies
+the quadratic height by two. Either polarization convention for the
+bilinear pairing therefore gives the same class modulo rational factors.
+
+The invariant differential here is \(dx/(2y)\). Any nonzero regular
+differential over the rationals differs by a rational scalar. The
+discriminant \(-16(4(-1815)^3+27(-29282)^2)=12245029632\) is positive.
+The two real components are translates, so the full real Néron integral
+\(\Omega_E\) is twice the primitive positive real period. Thus
+\[
+ L'(E,1)\big/(\Omega_E\widehat h_{2[O]}(P))\in\mathbf Q^\times.
+\]
+For the shifted factor \(L(E,s-2)\) the derivative at 3 is unchanged.
+Given the geometric identification \(H_1=-3240\widehat h_{2[O]}(P)\),
+this proves \(\Omega_E H_1/L'(E,1)\in\mathbf Q^\times\).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a280fd-e79f-739a-a033-5fa4c78205e5
+:ADDED: [2026-12-16 Wed 15:34]
+:END:
+
+The apparent need for the auxiliary twist of discriminant −95 disappears
+because Theorem (7.3) already concludes over the rationals. Its proof
+uses a suitable twist internally. No separate finiteness assertion for
+the Tate–Shafarevich group is needed or checked here. Even primitivity
+of P drops out of the rational comparison. As a direct check on infinite
+order, P reduces to the origin at 2, while the sole nonidentity rational
+torsion point is \((-22,0)\), with integral coordinates. Here the
+torsion order is imported from the same curve record. The exact rational
+factor remains outside this argument. No unresolved normalization issue
+affects the claimed rational class.
+
+* Reading record
+:PROPERTIES:
+:ID: org:01a280fd-e79f-739a-a033-5fa3d26116e4
+:ADDED: [2026-12-16 Wed 15:34]
+:END:
+
+- [[https://www.lmfdb.org/EllipticCurve/Q/4356c2/][LMFDB 4356c2]], partial, live web view on 2026-12-16, properties,
+  minimal equation, Mordell–Weil generators, analytic and algebraic ranks,
+  real-period formula in the special values table. [[https://www.lmfdb.org/EllipticCurve/Q/Reliability][Reliability]], partial,
+  live web view on the same date, paragraphs on certified ranks,
+  generators, approximate heights and periods. HTML viewed directly.
+- Breuil–Conrad–Diamond–Taylor, [[https://math.stanford.edu/~conrad/papers/tswfinal.pdf][On the modularity of elliptic curves
+  over Q]], partial, author manuscript with placeholder journal pagination,
+  Introduction Theorem A and §2.2 Theorem 2.2.2, cached PDF text,
+  key 10.1090/S0894-0347-01-00370-8, SHA-256
+  =13043cf6e9043a69dc7988882658cd92595efc88dfd4fd2f326ac3ef3cae8e06=.
+- Gross–Zagier, [[https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1007/BF01388809/fulltext.pdf][Heegner points and derivatives of L-series]], partial,
+  published text, I §7 (7.1)–(7.3) and V §2 opening discussion and
+  passage deducing I (7.3) over the rationals, cached PDF text,
+  key 10.1007/BF01388809, SHA-256
+  =8afee839cdc0e2056c6dcbe348e39c0a6aa27344125d8c3b80dd735f2e6d9521=.
+- Internal [[file:../C1352/report.org][C1352]], partial, result, model and leading-term argument.
