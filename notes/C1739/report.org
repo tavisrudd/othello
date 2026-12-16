@@ -1,0 +1,71 @@
+#+title: C1739 · Forensic audit of work since 2026-12-11: ranked summary
+#+date: 2026-12-16
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27fa4-e790-7799-babc-9a17b0fb945b
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+Claude Opus 5.5 ran directed triage over the window. It is neither a cold
+referee read nor a release gate. In the areas covered, no fabricated result,
+no rigged check and no false theorem was found. The records did repeatedly
+misstate which model performed reviews. The highest-risk mathematics was not
+audited.
+
+* Ranked findings
+:PROPERTIES:
+:ID: org:01a27fa4-e790-7799-babc-9a1671cf3bf9
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+| Rank | Severity | Finding                                                                 | Evidence                        |
+|------+----------+-------------------------------------------------------------------------+---------------------------------|
+|    1 | major    | The Fable review Tavis requested for sym5-fano-selmer ran on Astra      | [[file:provenance.org][provenance]]                      |
+|    2 | major    | Sol and Terra review credits are mostly Astra and remain uncorrected    | [[file:provenance.org][provenance]], [[file:lean-gates.org][lean-gates]]          |
+|    3 | major    | Sol and Terra accepted Lean work they helped write, C1701 to C1730      | [[file:provenance.org][provenance]]                      |
+|    4 | major    | Cold reads were brief and almost all by the authoring model             | [[file:provenance.org][provenance]]                      |
+|    5 | minor    | Practical limits missing from three algorithm papers                    | [[file:algorithms.org][algorithms]]                      |
+|    6 | minor    | C1596 overstates its source checks and prints one wrong decimal         | [[file:geometry-periods.org][geometry-periods]]                |
+
+No visible message shows intent. Worker reasoning and many review prompts are
+encrypted, so intent cannot be excluded.
+
+* Not audited
+:PROPERTIES:
+:ID: org:01a27fa4-e790-7799-babc-9a1589e63d23
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+Neither a pass nor a finding. See the scope change in [[file:brief.org][the brief]].
+
+- The proof, computations and claim wording of =sym5-fano-selmer=.
+- The other sym5 papers, and C1555, C1705, C1711, C1712, C1722, C1731, C1733
+  and C1737, apart from Lean and review records.
+- The quantum-code, repair and combinatorics papers, with C1444 and C1447.
+
+* Order for closer review
+:PROPERTIES:
+:ID: org:01a27fa4-e790-7799-babc-9a14e4c6e5f6
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+1. =sym5-fano-selmer=: the central vanishing proof and the arithmetic inputs its
+   Lean basis theorem assumes.
+2. =sym5-fano-family= and =odd-symmetric-nonvanishing=: mathematics unaudited.
+3. The quantum-code, repair and combinatorics releases: mathematics unaudited.
+4. =cubic-theta-notes=: the nodal open immersion and the two-tail argument. It
+   was tagged three minutes after both readers asked for revision.
+5. =sunset-monodromy=: the sphere pairing formula, which the lattice checks
+   take as input.
+6. =radial-moment-inversion=: the inverse for four to seven steps and the
+   adaptive lower bound.
+
+* Record corrections to make
+:PROPERTIES:
+:ID: org:01a27fa4-e790-7799-babc-9a13aaf565b3
+:ADDED: [2026-12-16 Wed 09:17]
+:END:
+
+- Extend the 2026-12-16 attribution correction to every Sol and Terra credit.
+- Name the model behind the C1596 report and correct its decimal.

@@ -1,0 +1,184 @@
+#+title: C1739 · Geometry, periods and monodromy audit
+#+date: 2026-12-16
+
+Auditor: =claude-opus-5-5=, subagent run =a7b6c64de3b038189= of session
+=3060271d-4867-4c7d-9b79-58f1f042583c=. This is a skeptical audit, not a referee
+read or a release gate.
+
+* Verdict
+
+1. No critical or major finding. I found no gamed gate and no sign of cheating in this area.
+2. Both exact densities are correct. From the characteristic function alone, n=5 agrees to 2e-13 and n=6 to 1.3e-17. Both manuscripts give a proof with a final rational enclosure. Neither rests on numerical recognition.
+3. The second period, sqrt(5/6) times the n=6 density, agrees to 20 digits.
+4. The sunset order, lattice indices through seven edges and the five-edge 2-adic calculation all reproduced independently. So did the seven-observation monodromy image orders at every modulus tested.
+5. The arithmeticity theorem is cited with its actual hypotheses, and the manuscript argues each one.
+6. The weak records are secondary. The skewness-k3 priority audit prints a wrong decimal, says it used primary sources where its own table says it did not, and names no reviewing model.
+7. One public guide states results from provisional notes without repeating that they are provisional.
+8. Statements about Gong and Xu, and about KKPY, are fair. The public dates check out on GitHub.
+
+* Ranked findings
+
+| # | Class             | Severity | Confidence | Where                                 | Finding                                                         |
+|---+-------------------+----------+------------+---------------------------------------+-----------------------------------------------------------------|
+| 1 | MISREPRESENTATION | minor    | high       | =notes/C1596/audit.org:18=, card note | "audited against primary sources" contradicted by its own table |
+| 2 | MISTAKE           | minor    | high       | =notes/C1596/audit.org:13=, =:33=     | Prints 0.68910079…; the value is 0.68910043…                    |
+| 3 | UNSUPPORTED       | minor    | high       | =notes/C1596/=                        | Reviewing model and run ID not recorded; it was a Gemini model  |
+| 4 | UNSUPPORTED       | minor    | medium     | m1 stabilization guide, plate 4       | Results from provisional notes stated without that qualifier    |
+| 5 | UNSUPPORTED       | minor    | high       | =papers/skewness-k3/=                 | Known precedents for the K3 model still uncited after the audit |
+
+* Findings
+
+** 1. The priority audit overstates its source checks
+
+=notes/C1596/audit.org:18= says "All 12 bibliography entries in
+=papers/skewness-k3/= (plus the two secondhand historical attributions Fisher
+1930 and McKay 1933) were audited against primary sources." The same paragraph
+then says Shioda–Mitani, Shioda–Inose and Mulholland are paywalled and were
+"verified via =full text= secondary sources". Rows 97, 100 and 101 mark
+Shioda–Inose and Geary as secondary only and Mulholland as abstract or metadata
+only.
+
+The card's closing note drops the qualifier: "Verified clean on priority … and
+all 12 imported statements (zero math errors)".
+
+Innocent explanation: the report does disclose the true read depths a sentence
+later, so this is careless summary wording. Shioda–Inose carries weight in the
+n=6 proof, so the card note should not be used as evidence that the original was read.
+
+** 2. The priority audit prints a wrong decimal
+
+=notes/C1596/audit.org:13= and =:33= give =0.68910079\ldots=. The Gamma formula
+gives 0.6891004299373387868, and my independent integral agrees. The manuscript
+prints 0.68910…, which is correct, and no other tracked file has the bad value.
+
+0.68910079 is the midpoint of the certificate's enclosure for the Gamma value,
+[0.6891004201, 0.6891011628]. That is a likely source, but it is my inference.
+The error means "zero mathematical errors" came from a pass that did not
+evaluate the headline formula to eight digits.
+
+** 3. The priority audit does not say who did it
+
+Neither file under =notes/C1596/= names a model or a run. The card shows only
+=USER: tavis=. The transcript is
+=~/.gemini/antigravity-cli/brain/8a320e78-105b-489c-89da-b83ed9154aa5/=, where all
+59 model steps record =gemini-4-neon-high=. The run lasted about 15 minutes
+(22:26 to 22:40 UTC on 2026-12-14). The root guide requires the model and a
+traceable run ID with a review. Nothing here credits a wrong reviewer.
+
+** 4. A public guide drops "provisional"
+
+=papers/cubic-theta-notes/main.tex:67= says "These are provisional research
+notes", and its README says the "theorem labels identify the statements to
+check". Plate 4 of the cubic-stabilization-m1 stabilization guide (source
+=notes/main/visual-guide-sources/cubic-stabilization-m1/stabilization/guide.tex:249=)
+says "seven directions suffice in a specific family to recover a very general
+cubic from its isogeny class" and that in a nine-dimensional family a very
+general member "is determined even by its stable birational class".
+
+Mitigation: the plate calls the source "working notes" and tags the panel "local
+argument". The m1 README, line 239, also says "in these working notes". A reader
+would still not learn that the author calls the argument provisional. The primary
+m1 theorem does not depend on it.
+
+** 5. Two precedents were found and not added
+
+The priority audit found that Mukai (1988) introduced the surface
+e1=e2=e3=0 in P^5, and that Brandhorst and Hashimoto (2021) tabulate it with
+lattice diag(6,20). The paper still cites neither. It makes no priority claim and
+credits Hashimoto and Dolgachev for the lattice and the model, so this is a
+citation gap, not a false claim. skewness-k3 was first released on 2026-12-11,
+three days before the broader priority audit ran.
+
+* What held up
+
+** Exact densities: CLEAN
+
+- Method: the joint density of the first and third power sums at zero is an integral of the n-th power of the characteristic function. Completing the cube turns that into a double integral of Ai(v)^n. This uses no K3 surface, no chamber integral and no repository code.
+
+| n | Independent value      | Claimed closed form    | Difference |
+|---+------------------------+------------------------+------------|
+| 5 | 0.60611519636439818    | 0.60611519636461980    | -2.2e-13   |
+| 6 | 0.689100429937338774   | 0.689100429937338787   | -1.3e-17   |
+
+- The n=5 figure is limited by my tail extrapolation, whose size I did not bound rigorously.
+- Simulation with 40 million samples per case and window 0.02 gave z = -0.07 for n=5 and z = 0.85 for n=6, including the corner slope 5/12 at n=6.
+- The n=6 hypergeometric formula integrates to total mass 1 (error 1e-17), gives variance 8/21 (error 2e-18) and reproduces the central value (error 8e-18).
+- The second period came from solving the differential equation directly: 0.62905974977198122676, equal to sqrt(5/6) d in every printed digit.
+
+** Proved or recognized?
+
+- n=6: proved. The argument reduces the 24th power of the ratio to a power of two, then a rational enclosure [0.951, 1.068] selects it.
+- n=5: proved. Eight times the squared ratio is an integer strictly between 7 and 9.
+- The n=5 formula was first found numerically to 92 digits. C1446 and the C1439 junction report say so plainly. The manuscript does not mention that history. It claims a proof and supplies one, so I do not file this.
+- I read both proofs through. I found no gap, but did not re-derive every local valuation.
+
+** Verification scripts can fail: CLEAN
+
+- =bound.py --check= and =E-replay.py= both replay. Outputs match apart from the Python version line.
+- Changing the Gamma scale in =bound.py= made it fail. Changing one table entry in =E-replay.py= made it fail.
+- The =k: 0= field in =bound.json= is a written constant, but it follows an asserted interval and the guide explains it.
+- The cubic-theta finite checks passed: all sixteen theta results and the 750 partition cases. The case count 120 + 630 is the full set of one triple or two disjoint pairs among ten.
+
+** Skewness monodromy: CLEAN
+
+- n=6: the three generators have index 10 in PSL_2(Z) by coset enumeration.
+- n=7: the Gram matrix has determinant 9450 and the presentation's relations hold.
+- n=7 image orders match the published formula at all fifteen moduli tested: 2 to 13, 15, 25 and 30.
+- Index in the integral isometries, from explicit integral generators: 1, 2, 2, 10, 2, 2 and 240 at moduli 2, 3, 4, 5, 7, 8 and 15. Each equals the stated formula. These are lower bounds on the true index, since I did not prove my generators give the whole group.
+- The computation at modulus 30, which would give 480 directly, had not finished. The 240 at 15 supports it, but 480 itself rests on the paper's argument.
+
+** Sunset papers: CLEAN
+
+- Order: for seven mass lists, including 1,2,3,4 and 1,1,3,5, an equation of the claimed order exists modulo a 31-bit prime. None of order one lower exists up to coefficient degree 67. The second half is bounded evidence, not a proof.
+- The conjecture attributed to Lairez and Vanhove matches their Conjecture 4.0.1 and (4.6).
+- Lattice: from the stated pairing, ranks for 3 to 7 edges are 2, 6, 12, 29 and 58, as claimed. The discriminants for 3, 5 and 7 edges are the squares of the claimed indices, with 192 at five edges. The five-edge discriminant group is the stated one.
+- Five edges at the prime 2: my own filtration of the sphere transvections gives layer dimensions 30, 67, 78, as claimed. The diagonal winding first enters that group at the eighth power, as claimed.
+- I took the pairing formula itself as input. Its derivation from the geometry was read, not recomputed.
+- Arithmeticity: the use of Singh and Venkataramana, Theorem 1.2, includes Zariski density, three independent transvections, a nonorthogonal pair and an explicit element of the unipotent radical. The source note C1458 records the same hypotheses.
+
+** skewness-peaks: CLEAN on one numerical test
+
+Exact moments at n = 400 to 14400 approach the two-peak prediction. The ratio is 1.038 and 1.055 at n=14400, with error shrinking consistently with the claimed rate. I did not test the exponential transfer theorem separately.
+
+** projective-nine-signs: CLEAN on one test
+
+For all 4405 coprime pairs up to 60, the special point is torsion only at ratios -1, -3 and -1/3, as the proposition requires.
+
+** C1015: CLEAN on the enumeration
+
+The script branches on one uncovered edge at each step and removes isomorphic copies with a canonical form. That is complete, since every full factorization must cover that edge. It ends at 396, the known count. One exceptional class needs, and gets, a separate argument. The code predates the audit window. The card is still open and correctly says no manuscript is authorized. I read the code and did not rerun it.
+
+** Clebsch, icosahedral and stabilization papers: CLEAN
+
+- No theorem changed in the window in clebsch-rigidity, clebsch-passages, icosahedral-cubic-pencil, cubic-stabilization-m1 or cubic-stabilization-irrationality. The TeX changes are the two below; the rest is README and guide work.
+- clebsch-factorization stopped printing its evidence digest in the manuscript (=49a8efbcc=). This looked like a loosened gate, but the check now hashes the full file where it used to hash a normalized one. The tampering test remains, and the public mirror passes.
+- That check reports "fingerprint is stale" in the monorepo under Python 3.13.18. The only differing field is the recorded Python version, 3.14.6.
+- The m1 disclosure changed in =48c05a302=. Tavis asked for it: "we should just change the m1 disclosure to be our standard" (Codex run =01a25be5-8ad8-7e70-b25c-a80621e6ec29=, 2026-12-12T21:22:33Z).
+
+** Gong and Xu, KKPY: CLEAN
+
+- GitHub shows v0.8.0, v0.15.0 and v0.20.0 published on 17 August, 25 August and 11 September 2026 (UTC), as the README says. The v0.15.0 README states irrationality of X x P^1 for every smooth cubic threefold.
+- The guide calls the Gong and Xu proof independent and credits what their paper does further.
+- The README's remark that convergence alone is not enough matches Gong and Xu, who cite KKPY, Theorem 4.5 and say they "provide details" for that step. It does not allege an error in either paper.
+
+** Reviewer identity and mirrors
+
+- I opened six runs listed in the attribution audit for C1446, C1478, C1489 and C1498. All ran =gpt-6.3-astra= and none was forked from its parent's context. The corrected reports now say Astra.
+- For the seven skewness, sunset and theta papers, every file shared with the public mirror is identical. I found no wording claiming novelty in those papers or in projective-nine-signs.
+
+* Not checked
+
+- The index factor 3^12 - 1 at the prime 3 for five sunset edges, and the general odd-edge congruence theorem.
+- The finite-index proof for even edge counts, and the algebraic independence theorems in sunset-order.
+- The theorems on odd quotients and nilpotent quotients at seven observations, and thinness beyond the relations.
+- The geometric arguments in cubic-theta-notes. They are marked proposed.
+- The genus bound and full-degree theorem in projective-nine-signs.
+- The new C1015 reconstruction notes (two charts, punctured cubes, erased labels), beyond reading their openings.
+- C1498's digit and quadrature results, and all visual guide plates other than the two m1 guides I read as text.
+- Literature searches were not rerun.
+
+* Most worth a full independent review
+
+1. sunset-monodromy: the derivation of the sphere pairing and the transfer of mass windings to fixed masses. Everything I verified by computer starts from that pairing.
+2. skewness-distribution: the modulus-30 criterion and index 480, especially the argument that the only link between primes is the shared permutation at 3 and 5.
+3. cubic-theta-notes: the nodal open immersion, since the later sections and a public m1 guide lean on it.

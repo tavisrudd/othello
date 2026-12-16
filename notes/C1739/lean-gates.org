@@ -1,0 +1,272 @@
+#+title: C1739 · Lean statements, coverage claims and gates
+#+date: 2026-12-16
+
+Auditor: Claude Opus 5.5. Skeptical risk screen under [[file:brief.org][the shared brief]].
+It is neither a cold referee read nor a release gate.
+
+* Verdict
+
+1. I found no gamed gate and no critical finding. I read the principal
+   theorem statements. None assumes its own conclusion or hides the hard
+   mathematics in a structure or class. I saw no unsatisfiable hypothesis.
+2. The theorems are conditional linear algebra and group cohomology. The
+   claim maps and guides say so: 47 of 60 =sym5-fano-selmer= claims are
+   =absent=, 11 =fragment=, and all three =sym5-fano-family= passages are
+   fragments.
+3. The decisive builds happened. I reran both current checkers against
+   the saved build output and they passed. The public =sym5-fano-selmer=
+   v0.9.0 Lean sources match the cleanly replayed ones byte for byte.
+4. One major finding, on records. Reviews credited to "Sol" and "Terra"
+   for the =sym5-fano-selmer= and =sym5-fano-family= companions ran on
+   =gpt-6.3-astra=. The 2026-12-16 attribution correction misses them.
+5. The other findings are minor. They concern what the gates cannot see
+   and one older companion with no build record that I could find.
+
+* Ranked findings
+
+| # | Class             | Severity | Confidence | Finding                                                                      |
+|---+-------------------+----------+------------+------------------------------------------------------------------------------|
+| 1 | MISREPRESENTATION | major    | high       | "Sol" and "Terra" reviews of the formal companions ran on =gpt-6.3-astra=    |
+| 2 | UNSUPPORTED       | minor    | medium     | No build record found for the =compositional-recovery= Lean companion        |
+| 3 | UNSUPPORTED       | minor    | high       | Audit mode accepts an old log after a proof is edited                        |
+| 4 | UNSUPPORTED       | minor    | high       | Reference types and axiom lists are copied from the solution's own output    |
+| 5 | GAMED GATE        | minor    | high       | =check_summary.py= lost its area-count check (weakened, no sign of intent)   |
+
+* 1. Reviews credited to Sol and Terra ran on Astra
+
+** Records
+
+- =notes/C1730/2026-12-16-quintic.org:66=: "Sol and Terra accepted the
+  frozen proof sources at 7d2c3f7f4." The same section then adds a fresh
+  Astra read and says "All three reviews were by source inspection."
+- =notes/C1720/2026-12-15-saturation.org:59=: "Sol and Terra reviewed
+  c046e3457 independently and accepted the mathematics."
+- =notes/C1716/2026-12-15-adapted.org:41=: "Sol and Terra independently
+  accepted the frozen math at 32a5a5187."
+- =notes/C1691/2026-12-15-index.org:47=: "At e3ecb3f29 Sol and Terra
+  independently compared all entries".
+- Similar credits appear in the reports for C1682, C1687, C1688, C1693,
+  C1698, C1701, C1706, C1713, C1714, C1718, C1723 and C1727. The C1723 and
+  C1727 card notes say "named reviews" passed.
+
+** Evidence
+
+- Parent: =01a27bfe-a0d3-78d1-8b13-dfc8d6a90243=, =gpt-6.3-astra=.
+- =/root/sol=: =01a27c00-88c6-7540-b323-c18d75475101=, =gpt-6.3-astra=.
+- =/root/terra=: =01a27c00-969b-7ae0-9971-0549433182cd=, =gpt-6.3-astra=.
+- The spawn calls at 2026-12-15T23:18:59Z and 23:19:03Z pass a
+  =task_name= and a message, with no =model= argument.
+- Sol and Terra are real, separate models. December transcripts also
+  contain =gpt-6.2-sol=, =gpt-6.1-sol= and =gpt-6.1-terra=.
+- Both threads also worked on the companion. Sol committed 92b5ff3df
+  (detector rows). Terra committed 68043864b (unit kernel) and
+  integrated claim rows for =sym5-fano-family=. The same two threads
+  served every card from C1682 to C1730. In the cases I read, each
+  reviewed the other's Lean file.
+- =notes/2026-12-16-fable-attribution-audit.org= covers Fable credits
+  only. It never mentions Terra, and its single Sol row is the July run.
+
+** Wider count
+
+Among December child threads whose task name contains =sol= or =terra= as
+a word, 109 ran on some other model and 29 ran on the named one. Two
+threads named =sol_audit= and =terra_audit= ran on =gpt-6-luna=. I did not
+check how many of the 109 led to a written review credit.
+
+** Innocent explanation
+
+The Codex user instructions say "Use Sol and Terra subagents when they can
+take on a useful independent part of the work." The worker used the names
+as task names and the children inherited the default model. I saw no passage
+showing intent. The effect stands: these records present one model as
+several, which the attribution rule in =CLAUDE.md= forbids.
+
+** Reproduce
+
+#+begin_src sh
+cd ~/.codex/sessions/2026/12/15
+for id in 01a27c00-88c6 01a27c00-969b; do
+  grep -h '"turn_context"' *$id*.jsonl | grep -o '"model":"[^"]*"' | sort | uniq -c
+done
+#+end_src
+
+* 2. No build record found for the compositional-recovery companion
+
+- =papers/compositional-recovery/README.md:185= says the companion "built
+  with Lean 4 against a pinned Mathlib revision, kernel-checks the exact
+  sequence". v0.7.0, v0.8.0 and v0.9.0 (2026-12-15) ship it.
+- No manifest under =~/.cache/othello-lean-build= or the systemd run
+  directory names =RecoveryStructures=, and neither do the guarded
+  single-file or =run-quiet= logs. The December gate runs I saw print
+  =axioms_checked=False=.
+- The module dates from 2026-08-24 and was only moved on 2026-12-08
+  (91f9eac53), so an older run may have left no local log. I did not
+  search the August transcripts.
+- The exposure is small: one proposition about a linear exact sequence.
+  The README and claim map mark every stronger theorem as absent.
+- One guarded build with the axiom log checked would settle it.
+
+* 3. The audit log is not tied to the source
+
+In a scratch copy I inserted a line in the proof of
+=QuinticDegree.of_quintic=. The =sym5-fano-family= checker still passed in
+both modes, using the log from before the edit. Statement and definition
+edits are caught. Proof edits are not, so a pass does not show that the
+current proofs were built.
+
+This is disclosed. =notes/C1687/2026-12-15-audit.org= says "Independent
+provenance and successful completion of the build must be checked
+separately", and the public guide says proof changes need separate review.
+For the current revisions I closed the gap by comparing the Lean trees with
+the replay directories. They are identical.
+
+* 4. Reference types come from the solution
+
+=elaborated_types.json= and =expected_axioms.txt= are recorded from Lean's
+output for the same sources. They detect drift. They cannot show that a
+statement is the right one. Both verification guides say this, and no
+independently written target exists. The axiom policy is stronger: both
+checkers hard-code the allowed set =propext=, =Classical.choice= and
+=Quot.sound=, so a new axiom cannot be admitted by editing the list alone.
+
+* 5. Review of checker changes
+
+| File or group                                        | Change                                                                     | Effect       |
+|------------------------------------------------------+----------------------------------------------------------------------------+--------------|
+| selmer =check_formal_artifact.py=, 2fbc6a192         | Axiom allowlist, declaration syntax check, command whitelist               | strengthened |
+| same, 72a0c209a                                      | Accepts a declaration name at the end of a line, after a parser failure    | tracked      |
+| same, 204b7aee0                                      | New namespace, all elaborated types compared, proof comparison required    | strengthened |
+| same, 4a59c1cdd                                      | Rejects commented queries and logs with errors, after a review found both  | strengthened |
+| family =check_formal_artifact.py=, e9ed6d7d2         | Rejects truncated types                                                    | strengthened |
+| same, 9dbea2757                                      | Adds a third passage with its own selector                                 | strengthened |
+| same, nine other later commits                       | Register new modules, widen the selected proof passage                     | tracked      |
+| selmer, family and icosahedral =expected_axioms.txt= | Only the three standard axioms ever appear                                 | tracked      |
+| =conference-noise-metastability= claim map           | Notation change K to m_star, Lean digests unchanged                        | tracked      |
+| =compositional-recovery= claim map and verifier      | Claim count 32 to 33, page count 44 to 46, guide hashes added              | tracked      |
+| =clebsch-factorization= verifier, 49a8efbcc          | Hashes whole files, drops the digest printed in the paper and its test     | tracked      |
+| =check_summary.py=, 5569472aa and 5bb3c287f          | Adds guide coverage and header checks                                      | strengthened |
+| =check_summary.py=, fb97fd18a                        | Header area count no longer checked, "1 exact Rust solver" hard-coded      | weakened     |
+| =check_summary.py=, 21942117c, ffa4c22a2, 1f0a22218  | Wording and link formats                                                   | tracked      |
+
+- The =check_summary.py= weakening affects a catalogue header. The commit
+  message, "Remove dated portfolio counts from the programme cover and
+  README", gives the reason. No mathematical claim depends on it.
+- The transcripts show about a dozen checker failures on 2026-12-15 and
+  16. Examples: an unregistered module at 00:09:37Z, a missing label at
+  00:14:18Z, a rejected declaration header at 00:25:47Z and the word
+  "admit" in prose at 00:34:19Z. The forbidden-word list never changed.
+  The one accommodation was the end-of-line name pattern in 72a0c209a. It
+  accepts valid Lean and bypasses no check.
+- The selmer digests were set with =--all= once, at 00:00:30Z, when the
+  claim map was first created and after a directed review of its rows.
+  Later refreshes that I saw named specific rows.
+
+* What held up
+
+** Statements against the papers
+
+- =QuinticDegree.of_quintic= is the strongest =sym5-fano-family= theorem.
+  Its conclusion matches Theorem 1.2 for rational group cohomology: one
+  field of degree s⁶, exact integrality on the plane, and divisibility for
+  every finite competitor. Its inputs are two residual matrices, the
+  product laws, residual independence, the reduction comparison and the
+  lattice inclusion. The guide lists each as external. Rank six, the
+  determinant twist and the matrix signs are mutually consistent, so I see
+  no vacuity. I did not construct an instance.
+- =SelmerComparison.basis_of_ambient_classes= takes independence, the
+  upper bound and the comparison with the rational space as inputs. The
+  row says Lean "does not construct the Selmer lattice or the Abel–Jacobi
+  classes, show membership or freeness".
+- Both selmer =complete= labels are fair. =lem:models= covers the two
+  Weierstrass changes, the twist identity and the sign of c.
+  =lem:directed-fp= covers the box, the pruning inequality and the search
+  for every real cutoff. A rational-only version was correctly held at
+  fragment until the real version existed.
+- The icosahedral item (5) theorem is limited to direct sums of the nine
+  model representations. Its row says so.
+- The thirteen =notes/C17xx= files prove small algebraic lemmas. Their
+  reports say the arithmetic is not formalized. Each has a guarded run with
+  exit code 0 shortly before its commit. Four earlier failed runs
+  were followed by a passing one.
+- "admit" no longer occurs in the Lean files of these three packages or in
+  =notes/C17xx=.
+
+** Builds
+
+| Package                          | Run                        | Source             | Result | Covers the current or released Lean source     |
+|----------------------------------+----------------------------+--------------------+--------+------------------------------------------------|
+| =sym5-fano-selmer=               | 20261216-011504-3e91ad08   | archive c90a2b60f  | exit 0 | yes, identical to v0.9.0 and HEAD              |
+| =sym5-fano-family=               | 20261216-145748-f25da4bc   | archive ddc43d401  | exit 0 | yes, identical to HEAD, not released           |
+| =icosahedral-cubic-pencil=       | 20261211-232916-008355d6   | dirty working tree | exit 0 | committed HEAD passes against its log          |
+| =conference-noise-metastability= | 20261209-012732-06890f04   | dirty working tree | exit 0 | Lean unchanged since 2a57cc07c, v0.17.5 passes |
+
+- All four logs pass the current audit mode, the icosahedral one against
+  an archive of HEAD. Run times are UTC.
+- The refused run 20261216-010112-b52c2598 is disclosed in the C1687
+  report as "not the acceptance run".
+- The last two were built in place just before their commits. Neither has
+  a clean archive replay that I found. The conference-noise build predates
+  the December 11 to 14 releases, and its Lean source did not change.
+
+** Planted defects
+
+Scratch copies of the two companions, all restored and deleted. Each row
+was tried on at least one companion.
+
+| Defect                                                                  | Result   |
+|-------------------------------------------------------------------------+----------|
+| =sorry= in a proof, or a project axiom                                  | rejected |
+| Theorem hypothesis weakened or removed                                  | rejected |
+| Definition made trivially true, or a detector entry changed             | rejected |
+| Coverage raised in the claim map or the TeX                             | rejected |
+| Manuscript statement changed (s⁶ to s⁵, definite to semidefinite)       | rejected |
+| Caution text emptied                                                    | rejected |
+| =sorryAx= in the log or expected list, an error line, a missing row     | rejected |
+| Proof body edited, old log reused                                       | accepted |
+
+The shipped tests also pass: 10 for =sym5-fano-selmer=, 39 for
+=sym5-fano-family=.
+
+** Published coverage
+
+- The =sym5-fano-selmer= mirror README says "The analytic order proof has
+  no formal coverage." Imported results sit in a registry of 51 entries.
+- The =sym5-fano-family= and =icosahedral-cubic-pencil= mirrors contain no
+  Lean, and I found no Lean claim in their READMEs. Nothing published
+  depends on the uncommitted icosahedral files or the lakefile change.
+  Those files do make the gate fail in the working tree, on a missing
+  docstring at =KleinLinearAutomorphisms.lean:78=. Committed HEAD passes.
+- =ame-lu= v0.12.0 says it supplies "no end-to-end formal verification of
+  the main results". Its wording did not get stronger.
+- Claim-map checks pass at the =compositional-recovery= and
+  =conference-noise-metastability= release tags that I tried.
+- The =clebsch-factorization= fingerprints that I recomputed match at
+  v0.8.2 through v0.9.3 and at the mirror's HEAD.
+
+* Not checked
+
+- I built nothing, so kernel acceptance rests on the saved logs.
+- I read the principal theorems and most supporting files, not every
+  proof. I read the older icosahedral modules only through the claim map.
+- The truth of the external inputs: cited theorems, logarithm tables, unit
+  data, enclosures and the index bound. I did not compare the 51 source
+  entries with the literature.
+- The =complete= label on =thm:graph= in =conference-noise-metastability=,
+  which predates the audit window.
+- Lean claims in mirrors whose companions live in other repositories, such
+  as =clebsch-factorization= and =ame-lu=, beyond their README changes.
+- Full diffs of every non-Lean =verification/= script. Other auditors
+  cover the computations.
+- The text of the review prompts, which is encrypted in the transcripts.
+  I could not tell whether a prompt hinted at the expected verdict.
+
+* Three items for a full independent review
+
+1. The =sym5-fano-selmer= inputs that Lean assumes: lattice membership,
+   the Kummer injection, the ratio identity and the enclosures. The whole
+   arithmetic weight of the basis theorem rests there.
+2. Every December record crediting Sol or Terra, checked against the 109
+   mismatched threads, with the attribution correction extended to match.
+3. The inputs of =QuinticDegree.of_quintic= against the actual family: the
+   integral product map, the additive reduction comparison on the full
+   kernel and the match between abstract and continuous cohomology.

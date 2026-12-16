@@ -1,0 +1,247 @@
+#+title: C1739 · Algorithms and statistics · forensic audit
+#+date: 2026-12-16
+
+Auditor: Claude (claude-opus-5-5). Read-only, at 2ec9dfadd and the local mirrors.
+This ranks risks. It is neither a cold referee read nor a release gate.
+
+* Verdict
+
+1. No critical or major finding. No fabricated run, rigged checker, altered
+   expected value or false theorem was found in this area.
+2. None of the ten papers makes a speed or accuracy claim. The one public
+   benchmark (exact phasor moments) reports that Ergodis /loses/ to FLINT.
+3. My own code, written from the statements, reproduced the finite or exact core
+   of nine papers. The tenth, radial-moment-inversion, survived a counterexample search.
+4. The gaps are in what readers are told about scale. Three papers omit how far
+   their asymptotics lie from usable sizes, and the private notes know one of them.
+5. Novelty is the weakest evidence. Sources were read in part only, and no referee
+   report I read assessed priority. One paper says "to our knowledge".
+6. Every review I traced ran on the authoring model, gpt-6.3-astra. Five papers were
+   tagged for release 9 to 57 minutes after their cold reads began.
+
+* Ranked findings
+
+| # | Class       | Severity | Confidence | Where                     | Finding                                                   |
+|---+-------------+----------+------------+---------------------------+-----------------------------------------------------------|
+| 1 | UNSUPPORTED | minor    | high       | five papers, cold reads   | Same-model review, then a release tag within the hour     |
+| 2 | UNSUPPORTED | minor    | high       | attention-subset-cost     | No statement that the bounds are vacuous at model sizes   |
+| 3 | UNSUPPORTED | minor    | high       | projective-block-recovery | Published constants help only above about 3e15 records    |
+| 4 | UNSUPPORTED | minor    | high       | ergodis docs              | User guide omits the measured loss to FLINT               |
+| 5 | UNSUPPORTED | minor    | medium     | radial-moment-inversion   | "To our knowledge ... first" rests on a bounded search    |
+| 6 | UNSUPPORTED | minor    | high       | balanced-trace-decoding   | "Fixed positive fraction" and O(n^2) hide large constants |
+
+No MISREPRESENTATION, GAMED GATE or MISTAKE was found.
+
+* 1 · Review independence and elapsed time
+
+Child sessions under =~/.codex/sessions/2026/12/13/= and mirror tag dates:
+
+| Paper                     | First cold read starts | v0.1.0 tag | Gap    | Child run (math reader)               |
+|---------------------------+------------------------+------------+--------+---------------------------------------|
+| attention-subset-cost     | 12:56:24               | 13:53:00   | 57 min | 01a270fa-5987 =astra_math_release=    |
+| private-multisampling     | 13:35:53               | 13:53:01   | 17 min | 01a2711e-7f99 =astra_multi_math=      |
+| radial-moment-inversion   | 13:51:31               | 14:00:30   | 9 min  | 01a2712c-ce55 =astra_radial_math=     |
+| balanced-trace-decoding   | 13:58:33               | 14:21:41   | 23 min | 01a27133-3d8a =astra_balanced_math=   |
+| projective-block-recovery | 16:13:10               | 16:22:02   | 9 min  | 01a271ae-7efd =astra1512paper=        |
+
+- For attention-subset-cost this is the release read. An earlier cold read of
+  0dbb30d6a is recorded in =notes/C1509/2026-12-13-review.org=. I did not find its child run.
+- The reads are real. The runs have fresh contexts (=forked_from_id= absent). I
+  opened the first part of four reports (radial, projective and two on ordered-allocation-tests).
+  They were substantive, and their recommendations match the recorded dispositions.
+- Reviewer and author are one model, so agreement between readers is weak evidence.
+  The papers do not mention these reviews, so nothing public is misdescribed.
+- A tag is a local date, not a deposit time. The public deposits are dated 13 or 14 December.
+- For Tavis only: the standard disclosure is byte-identical in all ten papers. It says
+  the author checked the arguments and cited sources. =notes/C1480/2026-12-13-validation.org:76=
+  says "Tavis must still verify the author attestation". I found no later record in the
+  C1480, C1509 to C1512, C1515, C1678 or C1692 cards that this was done. Absence from those cards proves
+  nothing about what he did.
+
+* 2 · Attention bounds and real models
+
+- The title and abstract speak of "Softmax Attention". The abstract does say "Fix the key
+  dimension h, value dimension d". The paper and README never mention trained models,
+  transformers or practical dimension (a search of all TeX and the README finds no hit).
+- Evaluating the paper's own certificate, delta_p = e^{4B}(2B)^{p+1}/(p+1)! at B=1 and
+  error 0.01, gives degree p=10. The sufficient support 1+dM_p is then
+
+| h  | d  | 1+dM_p  |
+|----+----+---------|
+| 1  | 1  | 12      |
+| 8  | 8  | 350,065 |
+| 64 | 64 | 4.6e13  |
+
+  No compression follows at transformer head sizes. This is the paper's upper
+  bound at one setting. It does not show that such compression is impossible.
+- The million-record example is synthetic. The paper calls it "a reproducible
+  mathematical example". The private demo notes are explicit: "No trained-model claim"
+  (=notes/C1480/2026-12-13-morning.org=) and "No runs are reported here"
+  (=notes/C1494/opus.org=). That caution did not reach the paper or README.
+
+* 3 · Projective recovery: where linear beats quadratic
+
+- =batches.tex= sets A=C(q+1)^2, k=768A, H=48A. For q=2 this is C=18, k=124,416 planes
+  per target. The paper's ceiling first drops below a full scan at r=27, with
+  B = 3.0e15 records (ceiling 1.8e15).
+- The paper says only "The constants serve the proof". The abstract and README
+  give O(U) against Omega(U^2) with no size.
+- =notes/C1512/constants.org= computes a crossover at r=15 (1.8e8 records), but for a
+  different private unanimity scheme. Do not quote that figure for the published algorithm.
+- The asymptotic theorem is correct as stated for fixed q. This is a disclosure gap.
+
+* 4 · The one benchmark
+
+- =~/src/ergodis-evidence-public/evidence/phasor-moments-flint-2026-12-14.md= states
+  "Ergodis loses to the matched FLINT arm (flint-base-tree) at every measured point".
+  The baseline is tuned (prime size and CRT ladder swept), sizes are n in {8,64,512} and M in
+  {16,128,1024}, all measured, with raw log and build hashes. Shared-host noise is disclosed
+  and wall ratios are disclaimed.
+- Regenerating the tables from the raw log gave all 184 table lines identically.
+- Re-running the current Ergodis binary at n=8, M=128 gave digest 863a8a442b1b06e0. My own
+  integer recurrence gave the same digest, and it appears in the raw log. The count
+  was 84M user instructions through the lift, against 101M recorded for an older commit.
+  I did not re-run the FLINT arms.
+- =~/src/ergodis-public/docs/phasor-moments.md= compares the method only with adding "one
+  step at a time" and never mentions FLINT or the evidence file. A user choosing a tool should
+  see the result. The evidence is public, so this is an omission, not concealment.
+
+* 5 · Novelty wording
+
+- =papers/radial-moment-inversion/coordinates.tex:119=: "To our knowledge, Theorems ...
+  give the first sharp deterministic moment counts, fold obstructions, uniform Hölder
+  exponents and minimax rates". It was added in 994240e03 on 14 December, after v0.1.0.
+- Support is =notes/C1585/literature-audit.org=, a recorded search that marks MathSciNet
+  and Google Scholar NOT COVERED. The hedge fits that record, but it carries four
+  separate "firsts".
+- The other nine papers contain no "to our knowledge", "novel" or "no prior" wording.
+- Reading depth is recorded candidly as partial, for example "Zero of thirteen works read
+  at full text depth" (private-multisampling) and "Zero full-text reads" (projective-block-recovery).
+
+* 6 · Balanced traces: constants
+
+- The tolerated fraction is below 1/(28*4096), about 8.7e-6. The paper says "The fraction is
+  small" and that small sizes tolerate no corrupted answer.
+- For d<64 the design therefore corrects no arbitrary errors. At d=65 the query bound
+  28N^2 is 1.5e8 for 8,255 unknown bits, about 18,000 times the clean cost. That overhead
+  is not stated. The abstract's "fixed positive fraction" and "O(n^2)" are literally true.
+- Observation: at d=5, 9 and 13, dropping some one of the seven matchings leaves full
+  rank, so six suffice there. The paper claims only that seven suffice.
+
+* Headline claims and their support
+
+| Paper                     | Headline                                     | Support | My check                                                 |
+|---------------------------+----------------------------------------------+---------+----------------------------------------------------------|
+| attention-subset-cost     | Support ~ min(N,dR), stream ~ min(N,(d+1)R)  | theorem | Finite game, exact counts, worked example                |
+| ordered-reconstruction    | Minimax TV error equals a path maximum       | theorem | Linear programs                                          |
+| private-multisampling     | Constant after (d/2) log N, shells for C>1   | theorem | Linear programs                                          |
+| radial-moment-inversion   | n+3 moments, sharp for n=2..7                | theorem | Explicit pair, sign forms, n=3 search                    |
+| projective-block-recovery | Two batches O(U), others Omega(U^2)          | theorem | Exhaustive minimum distance only                         |
+| balanced-trace-decoding   | O(n^2) robust queries, clean cost C(n,2)-n   | theorem | Trace formula, ranks                                     |
+| ordered-allocation-tests  | Adaptive s/(q(q+1))+O(1), fixed Theta(1+s/q) | theorem | Adaptive algorithm implemented                           |
+| weighted-sphere-moments   | Singularity survival, width, fast recovery   | theorem | Width only                                               |
+| phasor-moments            | Quasi-linear exact moments and gradient      | theorem | Moments and multipliers                                  |
+| phasor-recurrences        | Minimum width is a signed-sum count          | theorem | Nine length lists                                        |
+
+The papers contain no simulation, code or computer-assisted step. The cards in scope hold
+private proofs and proposals. Measurements for the demos have not started: Ergodis cards
+C1648, C1673 to C1675, C1688 and C1692 to C1695 are all TODO.
+
+* What held up (CLEAN)
+
+** Theorems attacked with independent code
+- attention-subset-cost. Linear programs over all 4- and 5-subsets of the seven tokens.
+  No 4-subset fits (best is 14 times the tolerance). Exactly the 5-subsets keeping the required
+  pair fit, as do those in the mass-18 control. Dynamic programming over arrival orders gives 20/21. The
+  extremal example has full rank 1+dM_p in nine (h,d,p) cases. The log has 73,441 flags.
+  I built 9- and 8-record summaries with error below 2e-9, against the 2e-6 claim. The
+  fifteen-total integer method erred by 4e-9, against 1e-6.
+- ordered-reconstruction. 150 random unimodal families matched the path formula. Eight
+  binomial cases matched the partition formula up to grid error, including 7/12 at m=3.
+  The asymptotic overlap ratio was 1.01, 1.05 and 1.08 at m=50, 200 and 800, consistent with
+  slow logarithmic convergence but not yet approaching one.
+- private-multisampling. The three-output formula matched a linear program at seven budgets,
+  including the switch at a=53/5. The known-law limit matched at N=25, 50 and 100
+  (0.7713, 0.7719, 0.7723 against 0.7722). The d=1 Gaussian program gave one interval at
+  C=1 and separated shells at C=4 and 10.
+- radial-moment-inversion. The explicit pair agrees through five moments and differs by
+  896.5 at the sixth (claimed 885 to 904). Monte Carlo confirmed the moment formula. The
+  degree-eight forms had four positive roots at 41 parameter values. For n=3, 65,171
+  five-moment double fits gave no six-moment collision. All 2,885 sign changes of the sixth
+  gap in a finer scan were the trivial coincidence of the two lists.
+- projective-block-recovery. Enumerating every codeword for (q,r) = (2,3), (2,4) and (3,3)
+  gave minimum distances 2, 6 and 3, equal to D, with the claimed message dimensions.
+- balanced-trace-decoding. The trace formula held on random matrices at d=4, 5, 7, 9. The
+  parity bit worked only at d=5 and 9, as stated. The clean basis had full rank 35, 135, 299.
+- ordered-allocation-tests. I implemented the adaptive strategy with an exact optimizer.
+  It decoded every random table for s up to 14 and q up to 7 using at most L+3 lists, and
+  used four lists at s=r=25, q=5.
+- phasor-recurrences and weighted-sphere-moments. Modular linear algebra found a recurrence
+  at the claimed width, and none one step narrower up to degree 22 (walks) or 11 to 14 (sphere),
+  in nine and seven cases. In cases of width one there is no narrower width to test.
+
+** Statistics and privacy
+- Privacy is pure epsilon-indistinguishability over any two whole inputs, matching Definition 2.1
+  of the cited Asoodeh paper. The text says it covers "two strings differing everywhere". This is
+  stronger than neighbouring-record privacy, and error is measured on the joint release.
+- The paired randomization test (C1484) counts ties. Exact enumeration of 300 designs at
+  three levels gave no size above nominal. Its whole-assignment theorem matched brute force on
+  13,127 records with no mismatch, and the G_D gain formula matched for D=2 to 7.
+- The C1484 notes say the 256-block data are synthetic and the sign vector was constructed.
+- C1524: half-step contraction stayed below 1/2 in random trials, while a 0.75 step was
+  amplified 176 times, as claimed. C1525: random search approached but never beat U_k for k=1,2,3.
+
+** Checkers
+- The three C1484 replays and the C1493 replay pass. C1493 needs the pinned CPython 3.13
+  and fails on 3.14, which its note discloses.
+- They can fail. Changing the packing bound by one was rejected by the checker's own
+  assertion. Altered source and certificate files were rejected by hash or byte comparison.
+
+** Hardness
+- I read the C1490 encodings and witness-size argument and the C1487 statement of hardness.
+  Both are private. I found no error, but I did not verify either reduction in full.
+
+** Citations
+- The arXiv listing confirmed title and authors for the arXiv references in these papers.
+- I opened seven cached sources and found the cited passages: He and Yu Theorem 21 and
+  Corollary 22, Asoodeh Definition 2.1 and Theorems 4.3 and 6.1, Rashmi et al. Theorems 2
+  and 4, Han et al. Algorithm 1, WildCat Algorithms 2 and 3, Nguyen-Dang Proposition 2.1, and
+  Axelrod et al. Section 3. They support the use made of them. He and Yu are credited
+  for the streaming upper bound.
+
+** Attribution and mirrors
+- The Fable labels remaining in these cards are marked as historical task names or are
+  checklist boilerplate. The child runs I examined were all gpt-6.3-astra.
+- Each mirror PDF is byte-identical to the authority. For attention-subset-cost, the one mirror
+  listed file by file, the only extra files are export metadata.
+
+* Not checked
+
+- Full proofs. I did not verify the stream lower bound, the two-batch success probability,
+  the bit-cost theorems, the privacy limit at simplex faces, the 1/C premium, the minimax
+  risk rate, uniqueness for n=4 to 7, or the singularity survival theorem beyond reading them.
+- Lower bounds for adaptive and fixed allocation designs, and the weight-recovery algorithm.
+- Proofs on cards C1488 to C1503, C1514, C1518, C1527, C1530 and C1532. I read their status
+  and scope notes, not their arguments.
+- Child runs of the ordered-reconstruction cold reads, and the text of the phasor and
+  weighted-sphere reviews.
+- An independent novelty search, the paywalled references, and visual guide figures.
+- The FLINT arms, and any Lean source (none supports these papers).
+
+* Three items most worth a full independent review
+
+1. radial-moment-inversion, Sections 4, 7 and 8: the uniform inverse for n=4 to 7, the contour
+   estimate and the adaptive lower bound. It has the only "first" claim and a nine-minute
+   gap between cold read and tag.
+2. private-multisampling, Section 4: the upper bound by conditioning on counts and the treatment
+   of inputs near a face. It carries the main theorem, and my checks reach only the limit problem.
+3. attention-subset-cost, Section 3: the two-grid lower bound with refitting allowed. It is the
+   main new claim over He and Yu and the intended lead of the demo release.
+
+* Reproduction
+
+Scripts are in =/tmp/claude-1000/s/284341911051/scratchpad/algorithms= (RAM-backed, not
+durable): attn.py, attn2.py, share.py, order.py, priv.py, shells.py, radial.py, radial2.py, proj.py with
+mind.c, trace.py, alloc.py, phasor.py, sphere.py, pack.py, mc.py, c1524.py, runs.py. Run
+with =./run.sh FILE=. Benchmark tables:
+=python3 ~/src/ergodis-public/scripts/phasor_moments_flint_summary.py RAWFILE=.

@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1739
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis 2026-12-16: skeptical independent review; look for cheating and misrepresentation first, mistakes second, in the riskier proofs
+:CREATED_BY: claude-code
+:SESSION_ID: 3060271d-4867-4c7d-9b79-58f1f042583c
+:ID: org:01a27f8e-dc44-769e-9acd-412da54cc8b0
+:ADDED: [2026-12-16 Wed 08:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 08:54]
+  Agent: claude-code
+  Session-ID: 3060271d-4867-4c7d-9b79-58f1f042583c
+:END:
+#+title: C1739 — Forensic audit of Astra work since 2026-12-11: high-level risk review for closer follow-up
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27f8e-dc44-769e-9acd-412cb9b2858f
+:ADDED: [2026-12-16 Wed 08:53]
+:END:
+
+Forensic audit of Astra work since 2026-12-11: high-level risk review for closer follow-up
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27f8e-dc44-769e-9acd-412bc1d69fae
+:ADDED: [2026-12-16 Wed 08:53]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Forensic audit of Astra work since 2026-12-11: high-level risk review for closer follow-up
+:PROPERTIES:
+:ID: org:01a27f8e-dc44-769e-9acd-412a2ffe114e
+:ADDED: [2026-12-16 Wed 08:53]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
