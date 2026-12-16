@@ -1,0 +1,263 @@
+#+title: C1699 · Specialization of the determinant pieces of the graph
+#+date: 2026-12-15
+
+* Claim and hypotheses
+:PROPERTIES:
+:ID: org:01a27c8e-70c0-72bc-abab-714f36da6876
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Use [[file:../C1690/two-place.org][the two-place notation]], including its paired neat levels,
+and the even and odd geometric inputs of =sym5-fano-selmer=
+§§6.7–6.9 at the original levels. Write \(F/k\) for the
+CM extension. The proof also applies with \(F'/k\) of
+[[file:../C1690/quadratic-base.org][the quadratic-base choice]] in this role. Assume given the
+definite vectors g,f with the prescribed local characters
+and global odd functional, the two determinant quotients
+and a moving place \(w\mid p\) splitting in both label fields.
+In particular the conductor primes \(Q_i\) are away from p,
+and the characters on the norm-one torus at the moving inert
+place are trivial. The original counting period may vanish.
+
+For every subset J and product h of the prescribed odd
+translates at J, put \(K'=K_6\cap h K_7 h^{-1}\) in the six-group
+and \(\chi_J=(\chi_i)_{i\in J}\). The determinant labels are
+assumed trivial on \(K'\). All levels at places above p
+are unchanged. Set
+\[
+ B_{J,\gamma}=\sum_{\substack{x\ {\rm definite\ at}\ K'\\
+                      \chi_J(\det x)=\gamma}} g(x)f(\iota(x)h).
+\]
+Then the labelled graphs give the common specialization (5):
+in a single choice of coordinates the singular values are
+\[
+          u_w\varpi^{h_0}B_{J,\gamma}\pmod{\varpi^m}
+\]
+for one unit \(u_w\). Labels on conjugates are identified up
+to a common choice of origins and reciprocity orientation.
+There is no normalization by a covering degree. This concerns
+the geometric graph and the simultaneous coordinate. It
+does not establish the partial norm polynomial, the scalar
+action at the auxiliary split places, or a nonzero moment.
+
+* The actual level and the label
+:PROPERTIES:
+:ID: org:01a27c8e-70bf-72b2-a691-ffd09d9efdf1
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+References below to LTXZZ are to [[https://arxiv.org/pdf/1912.11942][Liu–Tian–Xiao–Zhang–Zhu]],
+cached as arXiv:1912.11942, SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+
+At the prime-to-p paired level \((K',hK_7h^{-1})\) use the
+ordinary map \(\iota'\) of (5.21)–(5.23). This is an object of
+Definition 3.1.11(3), which asks for inclusion. Separately take
+the even forgetful map a to level \(K_6\) and the odd level
+isomorphism r to level \(K_7\) given by right translation by h.
+Thus the relative cycle on the original product is the
+pushforward from the even source by \((a,r\iota')\).
+There is no claim that \((1,h)\) is an arrow of the paired
+category. These separate maps exist on the models by
+Definition 5.2.1. Refining the prime-to-p orbit of a level
+structure gives the finite étale local system of its refinements
+by the smaller subgroup, since the Tate modules away from p
+are lisse and neatness removes automorphisms. The incidence
+constructions with marks pull back along these refinements:
+only the prime-to-p trivialization is refined and the
+p-isogeny data transport it uniquely.
+
+For the generic even Shimura variety put \(D=U(1)_{F/k}\).
+The determinant gives a map to the torus Shimura set at
+the determinant level. The homomorphism in LTXZZ §3.2 sends
+z under determinant to \(\bar z/z\) at the distinguished
+embedding and one elsewhere. Thus the reflex norm on ideles
+of F is \(b\mapsto b^c/b\), up to inversion by conventions.
+Indeed the distinguished cocharacter contributes once at
+that embedding and with opposite exponent on its conjugate,
+and taking the reflex norm transports the pair to each
+embedding. By canonical-model functoriality and torus
+reciprocity ([[https://www.jmilne.org/math/xnotes/svi.pdf][Milne, Introduction to Shimura Varieties]],
+Definition 12.8 and Remark 13.8), the quotient by \(\chi_J\)
+is the constant set of labels over \(L_J\), acted on by
+translation via the corresponding Artin quotient. In particular
+each label defines an open and closed inverse image over
+\(L_J\). Their totality is one orbit of pieces. No claim of
+geometric connectedness of a piece is needed.
+
+At the strict trait use the generic identification (5.2),
+which is equivariant and places the auxiliary torsor action on
+the second factor alone. Pull back the pieces there. By
+Theorem 5.2.5 the model is regular and flat. Its irreducible
+components are disjoint and all dominate the trait, so each
+generic open and closed piece extends uniquely by taking the
+corresponding union of components. In particular the extension
+commutes with all level refinements, the action on the torsor
+and prime-to-p translations. The latter shift the label by
+the determinant of the translating element as on the generic
+fibre. At the chosen w the labels are already locally defined
+since w splits. The entire family descends, and evaluation at
+one index gives the trace of Definition 3.5.8.
+
+* Identifying the mask on both kinds of marks
+:PROPERTIES:
+:ID: org:01a27c8e-70bf-72b2-a691-ffcf8f0b9740
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Fix a torsor index. On the circle side the map to the model
+has connected projective-space fibres over the definite labels
+in the sense of Theorem 5.3.4 and Construction 5.3.6. Thus
+the pulled-back label is a function of the circle argument.
+Its ratio to \(\chi_J(\det x)\) is unchanged by prime-to-p
+translation, since (5.4) is functorial in the separate level
+category. For a character ramified away from p make this
+comparison in the tower of levels on which the character
+is defined, passing to intersections for each translation.
+
+This ratio is constant. Every circle double coset has a
+representative trivial over p modulo the fixed p-level.
+Indeed weak approximation for the definite group at the
+places over p follows by the Cayley birational chart on
+skew-adjoint matrices. The chart is dense in each local
+group, and approximation in a vector space suffices to hit
+the prescribed open cosets. Left multiplication by such a
+rational element eliminates the p-components. The remaining
+argument is reached from the identity by an away translation.
+The same reasoning applies at finer levels. By using a common
+refinement for all J, the constants project from one constant
+in the full product. Translation back to the chosen torsor
+index does not affect the result by (5.2) and (5.4).
+
+On the bullet side only the pullback to the marked incidence
+space is needed. Each marked fibre is geometrically irreducible
+by Theorem 5.4.4(4). Every bullet label is incident to a circle
+label: lift its definite representative to the intersection
+of the two stabilizers in Construction 5.5.5. The link fibre
+is a nonempty projective plane by Theorem 5.5.3 in rank six.
+Its image compares the two labels at the same special point.
+The definite projections use the same away trivialization,
+as the link isogeny is at p. Changes of mark at the moving
+place have trivial character: a norm-one element there is a
+ratio of units by Hilbert 90, removing a common uniformizer
+power since the extension is unramified inert. The ray
+character kills these units. Thus the same constant works
+for the bullet fibres. This argument allows multiple marks
+over a point. Absorb the constant in the choice of origin.
+
+* Applying the unmodified intersection theorem
+:PROPERTIES:
+:ID: org:01a27c8e-70bf-72b2-a691-ffce1dfd3c54
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Let \(\epsilon_\gamma\) denote the indicator of the extended
+piece and let \(\kappa\) be the odd model lift of
+[[file:../../papers/sym5-fano-selmer/sections/06c-odd.tex][the odd functional]]. The generic cycle over \(L_J\) used for
+the arithmetic edge is the pushforward of the fundamental
+class of this piece. On the even model at the original level
+take the extending class
+\[
+           \xi_\gamma=e_0 a_*
+                \big(\epsilon_\gamma\,(\iota')^* r^*\kappa\big).
+\]
+Here \(e_0\) uses the even restriction diagram at original
+level. The relative products and traces remain over the
+same auxiliary torsor. The formula follows generically from
+finite étale adjunction and the projection formula on the
+graph source. The odd adjoint localization fixes \(\kappa\)
+before pulling back. Thus the argument over the strict trait in
+[[file:../../papers/sym5-fano-selmer/sections/06c-boundary.tex][the graph contraction]] identifies its generic restriction
+with restriction to inertia of the contracted arithmetic edge,
+up to one ordering sign. Neither projector is commuted past
+the indicator. Concentration is used on the original product
+after pushforward, with the two auxiliary primes omitted.
+
+Evaluate the vertex row on this extension. The adjoint
+eigenvector g removes \(e_0\). Move the even trace to the test
+by adjunction and write \(g'=a^*g,\ f'=r^*f\) on the definite
+sets. The pullback of the odd bullet restriction is the bullet
+formula for \(f'\), by naturality under separate away translation.
+The circle term is zero. On the bullet component the integral
+contains the factor
+\[
+ \epsilon_\gamma\operatorname{inc}_{0,\bullet!}
+                  (T_0^{\bullet\circ}g')
+      =\operatorname{inc}_{0,\bullet!}
+                  (T_0^{\bullet\circ}(1_\gamma g')) .
+\]
+Indeed project onto the marked fibres by the projection formula
+and use the label equality on every incident pair just proved.
+Here \(1_\gamma\) is the definite circle indicator. This step
+moves the restriction on the *graph source* to a restriction
+on an *input function*. It does not require a refinement
+of a clean-intersection multiplicity formula.
+
+Now use Theorem 5.11.5(3) at the new paired level on
+\((1_\gamma g')\otimes f'\). Its statement allows arbitrary
+input functions. Writing \(u=p+1\) as in the manuscript, the
+result including the outer u of the vertex row is
+\[
+  u\sum_x I_0^\circ(1_\gamma g')(x)
+               (T_1^\circ f')(\iota x)
+       =u\,\phi_0(I_0^\circ)\phi_1(T_1^\circ)B_{J,\gamma}.
+\]
+Indeed \(I_0^\circ\) commutes with the indicator by the same
+p-local argument. Both eigenvalues are unchanged by the away
+pullbacks. The factor is a unit under the original root tests.
+In particular no preservation of a split Hecke character by
+\(1_\gamma g'\) away from p is assumed. The finite étale trace
+sums the preimages once. Counting on the refined definite level
+has already included these choices.
+
+* Passing all labels through the same coefficient map
+:PROPERTIES:
+:ID: org:01a27c8e-70bf-72b2-a691-ffcdfc6c2c02
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+Use the vertical divisibility lemma on the *original* even
+model. A relation between the inertia restrictions of the
+\(\xi_\gamma\) and their retained split translates makes the
+same linear combination vertical there. Hence its vertex
+value is zero modulo \(\varpi^m\). This gives one functional
+on their joint span, equivariant for retained operators by
+adjunction on g. Every such restriction is Frobenius fixed
+because the label fields split at w.
+
+One adjustment to the manuscript is necessary. In
+[[file:../../papers/sym5-fano-selmer/sections/06c-deformation.tex][the trace algebra]] absence of any retained six-block was
+excluded by testing the identity on a nonzero original period.
+If any labelled value is nonzero modulo \(\varpi^m\), use
+that extension instead. With no block the fixed inertia
+cohomology vanishes, contradicting the row identity and vertical
+divisibility. If all values vanish to this depth the zero map
+already realizes the desired specialization.
+
+With a block present apply [[file:../C1677/law.org][the simultaneous law]] on the
+joint span E. Explicitly, write \(C=U/xU,\ Z=b_5-q\)
+and J' for the eigenvalue difference ideal. We have
+\(E\subset C[Z]\), \(C[Z]\cap ZC=0\) and \(sJ'C=0\)
+for the fixed-cost operator of target value \(\varpi^{h_0}\).
+Thus \(e\in E\cap(J',Z)C\) satisfies \(se=0\). Multiplying
+the functional by \(\varpi^{h_0}\) makes it descend to the image
+in \(C/(J',Z)C\). Extend it there by self-injectivity of the
+finite coefficient ring, and use the same six-dimensional
+projection for all the graphs. This proves the claim. The
+pushforward uses the original target, so the new conductor
+places do not enter the deformation problem.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27c8e-70bf-72b2-a691-ffccb97fd4f9
+:ADDED: [2026-12-15 Tue 18:53]
+:END:
+
+- The common origin is forced on all marks by a nonempty
+  link and the away-level action. Transitivity within a
+  special-fibre component is unnecessary.
+- The labelled reciprocity formula needs no new geometric
+  intersection theorem. Its extra input is the equality of
+  the two masks before applying Theorem 5.11.5(3).
+- The proof supplies no nonzero finite moment. The separate
+  norm and Hecke comparisons remain independent obligations.
