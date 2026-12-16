@@ -193,7 +193,7 @@ local conditions, the Kummer description and the class-number identity are
 proved in the text, with classical results imported by citation. The theorems
 also rest on exact computations (fixed-line sums, units and their residues,
 an index bound by lattice enumeration) and on rigorous ball-arithmetic bounds
-(the octic Hecke `L`-value, three twist values and the central derivative). Section 7 of the
+(the octic Hecke `L`-value, three twist values and the central derivative). Appendix A of the
 manuscript says, for every computation, whether it produces a result or
 verifies a witness, what is exact and what is a rigorous bound. It also
 describes four controls that reach the decisive numbers by a second route: a

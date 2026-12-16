@@ -8,8 +8,8 @@ own DOI and version label.
 
 This folder contains every program, input and compact output on which a
 computer-assisted statement of the article rests, together with the controls
-of its Section 7. `SHA256SUMS` lists the SHA-256 hash of every file in the
-folder except itself; check it with `sha256sum -c SHA256SUMS`. Section 7 of
+in Appendix A. `SHA256SUMS` lists the SHA-256 hash of every file in the
+folder except itself; check it with `sha256sum -c SHA256SUMS`. Appendix A of
 the article says what each computation proves; this file says how to replay
 it.
 
