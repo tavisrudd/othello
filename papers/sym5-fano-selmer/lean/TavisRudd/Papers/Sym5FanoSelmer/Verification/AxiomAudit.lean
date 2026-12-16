@@ -213,6 +213,19 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.residueScalars
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.independent
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.exhaust
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.obstruction
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.Coordinate
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.project
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.cancel
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.divisible
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.same
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.count
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.killed
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.image
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.finish
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.upper
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient
 
 /-!
 # Elaborated types
@@ -420,3 +433,16 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.residueScalars
 #check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.independent
 #check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.exhaust
+#check @TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.obstruction
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.Coordinate
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.project
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.cancel
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.divisible
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.same
+#check @TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.count
+#check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.killed
+#check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.image
+#check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.finish
+#check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.upper
+#check @TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient

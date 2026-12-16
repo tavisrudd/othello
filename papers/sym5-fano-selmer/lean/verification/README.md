@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 199 reviewer terminals, 81 are auxiliary results.
+and 2 are complete. Of 212 reviewer terminals, 94 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -258,3 +258,37 @@ extends the pair to a basis and splits off its span. The complement
 may have positive rank. Applying this to the actual Selmer classes
 still requires their construction, finite freeness and the two
 specialization comparisons.
+
+## The discrete quotient at seven
+
+In sections/06d-leading-term.tex, lines 19–64, S is the discrete
+Selmer group for D = V/T. Its subgroup B is the image of the rational
+Selmer group. The integral Selmer lattice occurs as the kernel in
+the description of B. The Lean variable V in `Discrete.quotient`
+denotes the finite-dimensional residual Kummer space, distinct from
+the rational representation called V in the paper.
+
+* `Arithmetic.SevenQuotient` divides a representative in ℚ₇ before
+  projection to ℚ₇/ℤ₇. A class killed by seven is a seventh of an
+  integral numerator. Two numerators give the same class precisely
+  when their residues agree. Applying this twice, `Discrete.image`
+  derives divisibility and the count 49 from an additive equivalence
+  B ≃ (ℚ₇/ℤ₇)².
+* `PaperFacing.Discrete` takes an injective comparison from S[7] into
+  the global residual classes. The conditions away from seven place
+  its image in the subgroup where the Kummer injection is defined.
+  The ordinary condition at seven kills the evaluation, and the
+  moment vanishes on this subgroup. With the unit rows and δ = 0,
+  `SelmerBasis.residual_bound` gives a kernel of dimension two.
+  The injection into this kernel proves finiteness and the bound 49.
+* The inclusion B[7] → S[7] is therefore bijective. For x killed by
+  a power of seven, induction puts 7x in B. Choose b in B with
+  7b = 7x. Then x − b lies in B[7], so x lies in B.
+  `Arithmetic.PrimaryLift` also checks the obstruction in ℤ/49.
+  Its subgroup killed by seven contains 7 but has no preimage of
+  7 under multiplication by seven inside that subgroup.
+
+`thm:sha-seven` retains absent coverage. The arithmetic realization
+of S, the global and local comparisons, Kummer injection, unit data
+and basis comparison remain inputs. The argument needs no analytic
+order or height comparison and makes no assertion at 29.

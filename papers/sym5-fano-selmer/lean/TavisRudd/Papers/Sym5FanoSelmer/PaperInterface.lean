@@ -38,3 +38,6 @@ import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.GraphWeights
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.MarkedPoints
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.FrobeniusFive
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrimaryLift
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenQuotient
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Discrete

@@ -41,7 +41,10 @@
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.GraphWeights",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.MarkedPoints",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.FrobeniusFive",
-    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation"
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PrimaryLift",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.SevenQuotient",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Discrete"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
@@ -793,7 +796,7 @@
       "objects": "The discrete Bloch–Kato Selmer quotient at seven for V/T.",
       "hypotheses": "Use the local finite conditions, residual descent with δ=0 and the integral rank-two Selmer basis.",
       "conclusion": "The quotient by the image of the rational Selmer group is zero.",
-      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the analytic order and height comparison.",
+      "cautions": "Divisibility of the rank-two image gives exactness on seven-torsion. The result is independent of the analytic order and height comparison. See lean/verification/README.md for the conditional discrete quotient criterion. The arithmetic comparisons, local conditions and identification of the rational image remain external.",
       "statement_digest": "a1252f64285545f178fa30506642514b3b5f935cb88e44cdba8e18a285ad0c33"
     },
     {
@@ -1242,6 +1245,71 @@
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated",
       "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. The two specified integral elements start a basis and their span is a saturated direct summand. The comparison maps must evaluate the actual reductions of these elements in the stated order.",
       "terminal_digest": "043f843a1e582cf259cfbc7b6795c1ea449e561b025e97d57a81b30d0929bc37"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.exhaust",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. If the elements killed by p lie in B, the same holds for every element killed by a power of p, provided multiplication by p covers B.",
+      "terminal_digest": "0bb9036031e81220484b10e23b819fa26ffc4bcab8aeea797cdaadeb4bd76a12"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrimaryLift.obstruction",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. In the cyclic group of order 49 its subgroup killed by seven contains seven but cannot divide it by seven internally. The class of one witnesses the failure of surjectivity on seven-torsion.",
+      "terminal_digest": "025c4a40ba9bb3570a07f0a4c21e5668e2b7a86dd51028fda36d0f5883cf76b8"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.Coordinate",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. One coordinate of the rational image modulo its integral lattice.",
+      "terminal_digest": "cdbf9d1aa81e2d0e4b5566232c800d26412c9b4ed51f20018199058f9dd1086b"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.project",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. Projection to the additive quotient.",
+      "terminal_digest": "d0c77691118a27b8a7e2f3f7aa775489d47d2e69fc54c7cdf07d7291b86ff30e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.cancel",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. Seven times a projected fraction recovers the projected numerator.",
+      "terminal_digest": "ce019c295ed4d32e15fef98a9907060ec462ac43e69fa133a0640f44544e15c1"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.divisible",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. Dividing a representative supplies a preimage under multiplication by seven.",
+      "terminal_digest": "8701c47eee1adda3221d00544b0cd94988a9699c1914291d294eed8ff3ab972c"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.same",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. Projected sevenths agree precisely for equal residues of their numerators.",
+      "terminal_digest": "6b000ba178c65ecb94b9d7d75fe1f3a330994751d202bb68755b8769a8025e83"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.SevenQuotient.count",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. Every element killed by seven is a projected seventh with integral numerator.",
+      "terminal_digest": "57f8d5b1e94f76c69f32251dc1998781cd3d1c6d74231d1e399bfc8d48a46e98"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.killed",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 25–54. The subgroup of a discrete additive group annihilated by seven.",
+      "terminal_digest": "a35ad69c261cbb775aa6bf5a0347bfd5d2b41f6fa1984eba19b4cc78b2f8309e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.image",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. In coordinates furnished by the rational image comparison, divide each coordinate and count its seven-torsion independently.",
+      "terminal_digest": "ea631d9a731926a01d6fef4623256d925c9df08705d3f129f59f8d36037dc13c"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.finish",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 56–64. At the upper bound the natural inclusion of B[7] into S[7] is bijective. Dividing in B then exhausts all of S.",
+      "terminal_digest": "f4445f89467425339d9a6d551b5509bc1db88964eb482c42c5ff17c658d4efa7"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.upper",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 25–54. Apply the two-form bound to the actual discrete seven-torsion. The injection into a finite kernel also proves finiteness, which is necessary before using its natural cardinality.",
+      "terminal_digest": "254467080ffb753251d0de3e12e43e1cb7a61a3e02bb920a7e9ff21d1ee84069"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Discrete.quotient",
+      "reason": "Auxiliary to thm:sha-seven, sections/06d-leading-term.tex lines 19–64. Conditional discrete quotient criterion. The global comparison lands in residual classes A. Away from seven the local conditions give the valuation test for the Kummer map into V. At seven the ordinary condition kills the first form. The moment kills the second on all global classes. The basis comparison identifies the rational image B separately from the discrete group S.",
+      "terminal_digest": "48c337f5253dc3907cc4f80c4ca9dafc29db2bd16d6083fe7d65131df77f025e"
     }
   ]
 }
