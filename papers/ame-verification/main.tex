@@ -1,11 +1,11 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[a4paper,margin=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,booktabs}
 \usepackage[T1]{fontenc}
 \usepackage{xcolor}
 \definecolor{ink}{HTML}{164E63}
 \usepackage[colorlinks=true,allcolors=ink,pdfauthor={Tavis Rudd},
-pdftitle={Two allocations suffice for verifying absolutely maximally entangled states under a total site budget}]{hyperref}
+pdftitle={Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -22,18 +22,19 @@ pdftitle={Two allocations suffice for verifying absolutely maximally entangled s
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\miss}{\mathcal L}
-\title{Two allocations suffice for verifying absolutely maximally entangled states under a total site budget}
+\title{Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget}
 \author{Tavis Rudd}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A verifier can inspect nine sites across four copies of a four-site
-state. Should it inspect two copies completely or three copies in part?
+A verifier can inspect nine sites across four registers of four sites
+each. Should it inspect two registers completely or three in part?
 We study this decision for a pure absolutely maximally entangled target
-on an even number of sites. The source may entangle the copies, subject
-to a promise on the distribution of the number of copies orthogonal
-to the target. We prove that at most two allocations of any total
+on an even number of sites. The source may entangle the registers.
+Its only constraint concerns the distribution of how many registers
+would fail an ideal test against the target. The verifier does not
+observe this count. We prove that at most two allocations of any total
 site budget suffice for optimal detection at every false-alarm level.
 A mixture of one-site errors gives a matching bound against joint
 measurements whose individual outcome effects respect the budget.
@@ -56,9 +57,9 @@ and testing the support of the target reduction.
 Suppose we can inspect nine sites in all. Compare two ways to spend
 them. Choose two registers uniformly and test both in full, leaving
 one site unused. Or choose three registers uniformly and test three
-sites of each. Reject on the first detection. If exactly \(j\) registers
-are orthogonal to the target, the worst probabilities of missing every
-error are
+sites of each. Reject on the first detection. Suppose ideal projections onto the target in
+all four registers would give exactly \(j\) failures with certainty.
+The worst probabilities of missing every error are
 \begin{center}
 \begin{tabular}{lccc}
 \toprule
@@ -100,12 +101,14 @@ constraint.
 
 A false alarm is rejection of the null. We maximize the least rejection
 probability over all alternatives, at false-alarm probability at most
-\(\alpha\in[0,1]\). To state the answer define
+\(\alpha\in[0,1]\). On one register orthogonal to the target, the optimal guaranteed
+detection probability at zero false alarm with \(h\) sites is
 \[
  v(h)=\begin{cases}0&0\le h\le m,\\ h/n&m<h\le n.\end{cases}
 \]
 For an allocation \(h=(h_1,\ldots,h_N)\) of nonnegative integer sizes
-at most \(n\) with \(\sum_i h_i\le B\), put
+at most \(n\) with \(\sum_i h_i\le B\), the miss probability we will
+obtain after uniform permutation at count \(j\) is
 \begin{equation}\label{eq:miss}
  L_j(h)=\binom Nj^{-1}\sum_{\substack{J\subseteq[N]\\|J|=j}}
                    \prod_{i\in J}(1-v(h_i)),\qquad L_0(h)=1.
@@ -128,7 +131,8 @@ Let \(\lambda\) range over probability distributions on \(\Hset\). Set
 \end{equation}
 The optimal worst-case detection probability is \(1-(1-\alpha)V\).
 An optimal verifier draws a minimizing row, permutes it uniformly,
-runs independent tests on the registers and rejects on any detection.
+runs the tests of Lemma~\ref{lem:one-copy} independently and rejects
+on any detection.
 If all pass, it rejects with probability \(\alpha\).
 One alternative bounds the performance of every allowed measurement
 at every \(\alpha\) for this budget. There are instances in which neither
@@ -137,12 +141,11 @@ single allocation, even up to permutation, suffices for any \(\alpha<1\).
 
 The verifier in the theorem uses separate tests. Its competitor can
 couple registers in a single measurement and even change the allocation
-with the outcome. The bridge between them is an error state on one
-register that hides a fraction \(1-v(h)\) of the null on \emph{every}
+with the outcome. One error state on a single register hides a fraction \(1-v(h)\) of the null on \emph{every}
 set of \(h\) sites. We can place this state on a random set of registers
 before knowing which measurement the verifier will choose. This gives
 the converse. The reduction to two rows then rests on a transfer of
-sites that improves the miss bound simultaneously for all counts.
+sites that never increases the miss probability at any count.
 
 \subsection{Related work}\label{sec:related}
 Zhu and Hayashi~\cite[Sections V--VI]{ZH} test all but one of a
@@ -171,9 +174,8 @@ the error state needed for a joint measurement.
 
 \section{What one register can hide}\label{sec:one}
 Write \(\rho_S\) for the reduction of a state \(\rho\) to a set \(S\)
-of sites. A test on \(S\) passes if the state lies in the range of
-\(P_S\). Its pass operator is the projector onto that range, extended
-by identity on the other sites. We call this the support test on \(S\).
+of sites. The \emph{support test} on \(S\) has pass operator equal to the
+projector onto the range of \(P_S\), extended by identity elsewhere.
 Throughout, inequalities between Hermitian operators are in the
 positive semidefinite order.
 
@@ -333,7 +335,8 @@ null acceptance is at least \(1-\alpha\), acceptance on \(\sigma_*\)
 is at least \(V_*(1-\alpha)\).
 \end{proof}
 
-There is a useful operational reading of the converse. If \(V_*<1\),
+\paragraph{Simulating the record.}
+If \(V_*<1\),
 write \(\mu_1=V_*\mu_0+(1-V_*)\nu\) for a probability law \(\nu\).
 A binary test that always passes the null and detects \(\sigma_*\)
 with probability \(1-V_*\) can simulate the whole record by drawing
@@ -344,7 +347,9 @@ probability \(1-V_*\). The thinning probability may depend on the
 alternative.
 
 \section{Why two rows suffice}\label{sec:two}
-Return to the promise on the count. Take \(\mathcal W\) to consist
+We use permutation averaging as in the occupation calculation
+of~\cite[Section V]{ZH}. For our count promise take \(\mathcal W\)
+to consist
 of the pattern laws \(w\) with
 \((\sum_{|J|=j} w_J)_{j=0}^N\in\Cset\).
 This set is invariant under permutations. Averaging any distribution
@@ -466,8 +471,8 @@ This includes the promise of at least \(j\) errors, with the worst law
 concentrated at \(j\).
 
 \begin{corollary}[One switch]\label{cor:switch}
-As the promised minimum count increases, an optimal choice can switch
-at most once, from the second row to the first. Suppose both rows exist,
+As the promised minimum count increases, one can choose optimal rows
+with at most one switch, from the second row to the first. Suppose both rows exist,
 \(2\le b\le m\), and \(M=N-a\). For \(1\le j\le M\) the second row
 is at least as good as the first exactly when
 \[
@@ -501,6 +506,9 @@ The polynomial has positive coefficient at degree \(M+1\) and no
 higher terms. For \(b=1\) the third positive factor \(1/n\) adds a
 cubic term inside the brackets, already covered by the sign argument.
 \end{proof}
+
+For a register with reduced state \(\rho_i\), its infidelity is the
+probability \(\Tr(Q\rho_i)=1-\Tr(P\rho_i)\) of an ideal failure.
 
 \begin{corollary}[Tails and means]\label{cor:promises}
 Fix \(0\le\delta\le1\). If the count law must stochastically dominate
@@ -546,7 +554,8 @@ Here the endpoint mixture is least favorable for the mean promise.
 
 With only the marginal guarantee, inspecting a single register in
 full already achieves the best possible zero-alarm detection
-probability \(\delta\) once \(B\ge n\). All registers can fail
+probability \(\delta\) once \(B\ge n\). In the opening example this
+takes just four of the nine available sites. All registers can fail
 together. With independent errors, each additional full test instead
 multiplies the miss probability by \(1-\delta\) in the worst case.
 

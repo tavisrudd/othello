@@ -1,10 +1,10 @@
-# Two allocations suffice for verifying absolutely maximally entangled states under a total site budget
+# Two Allocations Suffice for Verifying Absolutely Maximally Entangled States Under a Total Site Budget
 
 Tavis Rudd · December 2026
 
 [Read the paper (PDF)](https://tavisrudd.github.io/ame-verification/main.pdf) · [Source](main.tex)
 
-A verifier can inspect nine sites across four copies of a four-site state. Should it inspect two copies completely or three copies in part? We study this decision for a pure absolutely maximally entangled target on an even number of sites. The source may entangle the copies, subject to a promise on the distribution of the number of copies orthogonal to the target. We prove that at most two allocations of any total site budget suffice for optimal detection at every false-alarm level. A mixture of one-site errors gives a matching bound against joint measurements whose individual outcome effects respect the budget. Both allocations can be necessary even when every alternative is orthogonal to the target product.
+A verifier can inspect nine sites across four registers of four sites each. Should it inspect two registers completely or three in part? We study this decision for a pure absolutely maximally entangled target on an even number of sites. The source may entangle the registers. Its only constraint concerns the distribution of how many registers would fail an ideal test against the target. The verifier does not observe this count. We prove that at most two allocations of any total site budget suffice for optimal detection at every false-alarm level. A mixture of one-site errors gives a matching bound against joint measurements whose individual outcome effects respect the budget. Both allocations can be necessary even when every alternative is orthogonal to the target product.
 
 ## Rebuild
 
