@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1746
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a parallel research pass on C1741.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27fe7-bbfd-7022-a967-0356dded76c4
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1746 — Classify Gaussian angular decision rules beyond C1741
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27fe7-bbfd-7022-a967-035544cabbca
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+Classify Gaussian angular decision rules beyond C1741
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27fe7-bbfd-7022-a967-0354f12f39a5
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+Private notes/C1746/ and lifecycle. Seek a checkable exact decision theorem beyond the low-row cases. Document limitations.
+
+* TODO Classify Gaussian angular decision rules beyond C1741
+:PROPERTIES:
+:ID: org:01a27fe7-bbfd-7022-a967-0353ec22a853
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+See [[file:decisions.org][decision results]].

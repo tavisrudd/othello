@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1745
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a parallel research pass on C1743.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27fe7-bba5-7785-a0a0-f3a43efce71a
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 10:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1745 — Extend C1743 exact noisy-channel profile boundaries and audit precedents
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27fe7-bba5-7785-a0a0-f3a390039cab
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+Extend C1743 exact noisy-channel profile boundaries and audit precedents
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27fe7-bba5-7785-a0a0-f3a2baaae055
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+Private notes/C1745/ and lifecycle. Audit channel comparison and perfect separation antecedents. Seek and check an exact boundary or finite-length theorem.
+
+* TODO Extend C1743 exact noisy-channel profile boundaries and audit precedents
+:PROPERTIES:
+:ID: org:01a27fe7-bba5-7785-a0a0-f3a1e2e2a300
+:ADDED: [2026-12-16 Wed 10:30]
+:END:
+
+See [[file:audit.org][source audit]] and [[file:boundary.org][boundary results]].
