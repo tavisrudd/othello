@@ -148,6 +148,11 @@ class Correspondence(unittest.TestCase):
                 if label == "thm:selmer-basis":
                     self.assertIn("Proof marker  sections/05-integral-basis.tex:", view)
                     self.assertIn("Lean conclusion", view)
+                    proof = view.split("## Direct prerequisites cited in the proof")[1].split("##")[0]
+                    self.assertEqual(proof.strip().splitlines(), [
+                        "- cor:cycles-in-selmer · absent", "- lem:torsion-free · absent",
+                        "- cor:independence · fragment", "- thm:upper-bound · fragment",
+                    ])
                 for decl in row["declarations"]:
                     self.assertIn(decl, view)
                 self.assertEqual(view.count("Recorded axioms  "), len(row["declarations"]))

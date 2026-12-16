@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 import check_formal_artifact as audit
+import dependency_graph
 
 
 def locate(source: Path, pattern: str) -> str:
@@ -50,6 +51,18 @@ def render(label: str, show_types: bool) -> str:
                          ("cautions", "Scope and limitations")]:
         if field in row:
             lines.extend([f"## {title}", "", row[field], ""])
+    # Use the graph generator so a detached proof has the same edges here.
+    coverage, edges = dependency_graph.collect()
+    for kind, title in [("logical", "Direct prerequisites cited in the proof"),
+                        ("conceptual", "Statement dependencies"),
+                        ("import", "External sources and computational evidence")]:
+        inputs = dict.fromkeys(src for src, target, tag in edges if target == label and tag == kind)
+        if inputs:
+            lines.extend([f"## {title}", ""])
+            for src in inputs:
+                suffix = "" if kind == "import" else f" · {coverage[src]}"
+                lines.append(f"- {src}{suffix}")
+            lines.append("")
     if not row["declarations"]:
         return "\n".join([*lines, "No Lean declaration is assigned to this claim."])
     sources = {p.stem: p for p in audit.reviewer_sources(manifest)}

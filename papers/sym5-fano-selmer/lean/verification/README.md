@@ -13,6 +13,10 @@ zero byte and the raw SHA-256 digest of that file. Locations point to
 the statement and its proof marker where one is present. Use
 `thm:selmer-basis --types` to compare the introduction with the proof in
 section 5 and inspect the exact hypotheses of the Lean declarations.
+The view uses the same graph to distinguish prerequisites cited in a
+proof from dependencies in its statement. The status beside each label
+refers to that manuscript claim. The list does not describe Lean imports
+or imply that a complete proof requires every cited result.
 
 The labels in `claims.json` cover the numbered definitions, lemmas,
 propositions, theorems and corollaries. Each row restates the mathematical
