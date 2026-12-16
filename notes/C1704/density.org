@@ -178,3 +178,71 @@ conclusion take d zero. A single surviving w, without
 additional control, gives no such inference. Neither a
 positive density nor a single nonzero projected vector
 has been established by this argument.
+
+* Stronger independence at every linear precision
+:PROPERTIES:
+:ID: org:01a27ca1-26e7-71b4-8379-f89aa713f592
+:ADDED: [2026-12-15 Tue 19:14]
+:END:
+
+For the Selmer applications there is a shorter argument
+that also allows the full odd six-block at arbitrary
+finite precision. Keep the same fixed t and write f for
+an arithmetic Frobenius lift at the chosen place over t.
+For any \(b\ge n+1\) put \(K_b=\ker(\rho_{E,p^b}|_{G_F})\).
+For any positive l let \(r_l\) be the integral odd six-block
+modulo \(\varpi^l\). One may choose a stable lattice, whose
+residual representation is absolutely irreducible. Use the
+kernel of \(r_l\) on \(G_F\), intersected with its conjugate
+under \(G_k/G_F\) if necessary. Denote the resulting normal
+subgroup intersected with \(K_b\) by H.
+
+The full evaluation on \(K_b\) is onto by the same central
+involution and matrix-unit proof. Write E for its image and
+\(E_H\) for its image on H. On \(E/E_H\) conjugation by
+\(f^6\) acts through the elliptic coefficient action alone.
+But this quotient is also an equivariant quotient of the
+finite image of \(K_b\) under the pair of odd representations
+at precision l. On each odd residual block f permutes the
+six distinct tame eigenlines cyclically, so its sixth power
+is scalar (the product of the six transition entries).
+This holds also at the conjugate place by the prescribed
+type. Hence conjugation by the lifted sixth power has
+p-power order at precision l. Indeed after removing a scalar
+lift it belongs to the first congruence subgroup.
+
+In contrast the elliptic scalar at t has order seven
+modulo p and acts by itself on \(\operatorname{Sym}^5(-2)\).
+Thus on \((E/E_H)/p\) the sixth power acts by a scalar
+of order seven and by an operator of p-power order.
+The module is zero, hence \(E=E_H\). The claim about
+the scalar action uses that E is a direct sum of copies
+of \(T/p^j\) for the cyclic summands of B, by surjectivity,
+so its reduction really has that scalar action. This
+argument requires no assertion that the deeper odd image
+has no p-quotient.
+
+It follows that (1) holds inside *any* nonempty admissible
+family specified by finitely many further digits of the
+elliptic and odd six-block representations. In particular,
+if one can guarantee survival at the required precision
+throughout even one such conjugacy cylinder, up to relative
+density zero exceptions, the rank and exponent conclusion
+follows. Its absolute density need not exceed any chosen
+threshold. No invariance of graph survival under changing
+the moving level is assumed or proved.
+
+There is also a quantitative version. For a nonzero
+relative upper density \(\delta\) at threshold d one has
+\[
+ \operatorname{length}_{\mathbf Z_p}(p^{D_0}B)
+                    \le \lfloor\log_p(1/\delta)\rfloor.
+\]
+In particular if \(S\) has corank a, its divisible part
+supplies at least \(a-2\) free kernel directions at level n
+by Smith reduction of the two evaluations. Thus the density
+is at most \(p^{-(a-2)(n-D_0)}\) for \(a\ge2\). For rank
+alone the sufficient strict threshold improves to
+\(p^{-(n-D_0)}\). At arbitrarily growing effective precision
+\(n-D_0\), even densities tending to zero more slowly than
+this suffice. These are one-sided implications.
