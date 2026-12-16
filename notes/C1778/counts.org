@@ -1,0 +1,126 @@
+#+title: C1778 · A two-row game for correlated AME verification
+#+date: 2026-12-16
+
+Private proof. Input [[file:../C1774/report.org][C1774]] at 3c43d9856, single-copy AME tests and
+pooled budget. No external proof input or priority conclusion.
+
+* The experiment
+:PROPERTIES:
+:ID: org:01a2805b-981d-7294-a8a6-710a289c0e10
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+
+Fix a rank-one AME target P on n=2m sites, m≥2. Write Q=I−P.
+On N copies the null is P^{⊗N}. Allow an arbitrary joint alternative,
+including entanglement between copies. Its law π on {0,…,N} is defined
+by the commuting projectors which measure P versus Q on every copy and
+count Q outcomes. This defines a promise, with no such measurement
+required of the verifier. The only constraint is π in a nonempty compact
+convex set C of laws. All states with a permitted law are allowed.
+
+Every POVM leaf effect may act jointly on at most B sites in total,
+0≤B≤Nn. Supports can vary by leaf. Arbitrary classical processing is
+allowed. Set v(h)=0 for h≤m and v(h)=h/n otherwise. For an allocation
+h with sum at most B put x_i=1−v(h_i) and
+\[
+ L_j(h)=\binom Nj^{-1}\sum_{|J|=j}\prod_{i\in J}x_i,\quad L_0=1.
+\]
+Write B=an+b, 0≤b<n. Use only the following rows, padded by zeros.
+
+1. Give a copies n sites each.
+2. If a+1≤N and (a+1)(m+1)≤B, start a+1 copies full and remove
+   n−b sites from the last slots in turn, at most m−1 per slot.
+
+Let V be the minimum over distributions on these rows of the maximum
+over π in C of the expected miss \(\sum_j\pi_j L_j(h)\).
+At false-alarm cap α the exact minimax detection probability is
+\(1-(1-\alpha)V\). A single alternative suffices for every allowed
+transcript and every α for this game. The optimal verifier needs at most
+two allocation patterns, plus a uniform random permutation of copies
+and single-copy test randomness. The least favorable law may depend on B.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a2805b-981c-70b0-b8a9-40d92f5ef1df
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+
+Single-copy inputs. On h sites a randomized canonical test has average
+pass operator at most P+(1−v(h))Q. For h≤m always pass, for h=n test P,
+and in between use the circular two-half construction of C1774.
+A fixed orthogonal state τ, the uniform mixture of one traceless unitary
+error per site, satisfies τ_S≥(1−v(h))P_S on every h-site region S.
+A missed error leaves the reduction unchanged and at h≤m even a hit
+leaves it maximally mixed.
+
+Achievability. Independently sample those tests at the assigned sizes
+and accept only if all accept. Tensor the operator upper bounds. After
+random permutation the bound is scalar L_j(h) on the entire j-error
+subspace. This bound on the operator handles off-diagonal terms as well
+as classical correlations. Average over rows. Reject additionally with
+probability α on acceptance.
+
+Reduction to two rows. After zeroing uninformative slots, any allocation
+with at most a active slots is dominated by row 1 by filling slots.
+Otherwise row 2 is feasible. Transfer from a smaller active size to a
+larger one without exceeding n until just a+1 slots remain. Empty an
+extra smallest slot entirely by distributing its mass to the others,
+which have room since (a+1)n≥B. Fill any unused budget, then transfer
+to earlier larger slots, keeping the a+1 slots at least m+1. This
+produces row 2 up to permutation. During a transfer use the affine
+continuation x=1−h/n even through temporarily subthreshold sizes.
+Endpoints are feasible and zero is assigned x=1. For any two changing
+entries x,y the numerator of L_j is
+\[
+ e_j+(x+y)e_{j-1}+xy e_{j-2}
+\]
+with elementary symmetric sums of the other entries, zero outside
+range. Concentration fixes x+y and decreases xy. Thus every L_j weakly
+decreases simultaneously. This is why even an uncertain law needs
+only two rows.
+
+Converse. Choose a maximizing law π* in the dual game. To see duality
+directly, the compact convex set of row-payoff vectors indexed by π
+must meet the orthant with all coordinates ≥V. Otherwise strict
+separation gives a nonnegative functional normalizable to a row mixture
+with worst miss below V. For the alternative sample j from π*, then a
+uniform j-subset of copies, placing τ on those and P on the rest. Its
+count law is exactly π*. On any leaf region with sizes h_i its reduction
+dominates the null reduction times \(\sum_j\pi^*_j L_j(h)\), by the
+single-copy inequalities and tensor positivity. By the two-row reduction
+this is ≥V. Summing accepted leaves proves the ROC bound. As in C1774
+the entrywise comparison yields simulation of the entire transcript
+from one bit with detection probability 1−V on this pair.
+
+* Consequences and boundaries
+:PROPERTIES:
+:ID: org:01a2805b-981c-70b0-b8a9-40d855acbbc6
+:ADDED: [2026-12-16 Wed 12:36]
+:END:
+
+- If C imposes stochastic domination of one fixed law, that law itself
+  is worst for every allocation, since L_j decreases with j by coupling
+  nested uniform subsets. It works simultaneously at all B. This covers
+  a floor on the number of errors, and the binomial lower bound with
+  parameters N,δ. In the latter case the miss is the original iid product
+  \(\prod_i(1-\delta v(h_i))\). The exact value continues to hold for
+  any intermediate class containing the iid witness and satisfying the
+  same tail bounds. Independence of the source is unnecessary there.
+- If only E[j]≥Nδ is promised, the worst law puts probabilities 1−δ,δ
+  at 0,N. Indeed a uniform j-subset contains the index of any specified
+  first successful detection with probability j/N. Sample independent
+  Bernoulli detections of probabilities v(h_i) first, then the subset.
+  Thus \(1-L_j\ge(j/N)(1-L_N)\). The endpoint mixture attains the
+  bound. This also covers the stronger promise of infidelity ≥δ in
+  every marginal since the same mixture satisfies it. Testing one full
+  copy suffices once B≥n. The improvement from independence can be large.
+- Two rows can be necessary among randomized allocations. For n=4,N=3,
+  B=9 take C the segment from unit mass at one error to the law with
+  masses 3/10 at zero and 7/10 at two. Rows (4,4,0) and (3,3,3) have
+  endpoint misses (1/3,3/10) and (1/4,11/32). Equalization gives weight
+  45/61 on the first and miss 19/61. Both pure rows are strictly worse.
+  Each single size pattern, even with arbitrary joint leaf measurements
+  all having that pattern up to permutation, is bounded by the same
+  reduction on the corresponding worst endpoint. This example admits
+  null weight in the second law as specified. It is not a lower bound
+  on the number of classical random bits or on circuit depth.
