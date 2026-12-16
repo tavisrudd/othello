@@ -1,0 +1,67 @@
+#+title: C1801 · Fixed-field release audit · 16 December 2026
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a28129-66f8-7462-a44b-48b769c59bef
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+Bundle in the existing papers. First verify [[file:order-thirteen.org][the restricted variable
+transfer]] in [[file:../C1802/index.org][C1802]] for sym5-fano-selmer. Then integrate
+[[file:family.org][specialization, signs and the application]] in sym5-fano-family.
+If transfer stalls, the cofinite geometric result, sharp exceptional
+count and positive-proportion theorem for imaginary fields unramified
+at 29 already justify the family revision. No new paper. No manuscript,
+mirror or release actions here. This is a delta against our releases,
+not a literature novelty verdict.
+
+The Zenodo versions API on 16 December listed sym5-fano-family
+v0.11.0 (25303088, local ab92bf1) and sym5-fano-selmer v0.10.0
+(25303089, local 263d985). Both authority PDFs matched their mirrors.
+Compared the statements and proof interfaces in the linked notes.
+The private inputs are C1705 z-affine, z-linear, cycle, imaginary,
+all-conics and vary-prime and C1711 theorem and base. The latter
+short permutation argument needs 3 not dividing ℓ−1. The chosen
+progression meets this condition even though it is unnecessary
+for the published Sylow argument.
+
+* Checks and limits
+:PROPERTIES:
+:ID: org:01a28129-66f8-7462-a44b-48b6fa521db0
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+Sol checked specialization and the coefficient substitutions.
+Terra checked the sign argument including the split D=5 tail,
+the determinant switch and the height conversion. No sign or
+specialization blocker found. These were directed checks.
+The fresh Astra referee 01a28127-1c4d-7060-98df-4c6d844fa78e
+(model verified in session metadata and turn context) recommended
+minor revision of the conditional transfer audit at 23742c089.
+The revised proof explicitly distinguishes three generators, records
+the two uses of integral and rational comparison and identifies
+the fixed D_j and loss. The referee did not rederive the imported
+comparison theorems or review a combined manuscript. That remains
+a real gate. No new computational or Lean claims.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28129-66f8-7462-a44b-48b5b7912433
+:ADDED: [2026-12-16 Wed 16:21]
+:END:
+
+- ej + tt. The geometric exceptional count is sharp up to a bounded
+  term once the square slice is counted exactly. The positive
+  primitive quadrant gives C₁H+O(√H log(2H)), with the explicit
+  area and local factors in family.org. The ineffectivity is
+  confined to finitely many exceptions. The same height comparison
+  transfers all four sign patterns to within-slice z-height.
+- The order-seven conflict disappears with one order-thirteen scalar
+  and a CRT progression for every prescribed finite list of imaginary
+  fields. The moving determinant still needs a primitive generator.
+  The comparison dependencies are owned by C1802.
+- Product vanishing leaves the orientation undetermined. Forcing
+  an individual zero on a named fibre still needs a nonzero
+  companion or another selection argument. Neither an upper bound
+  nor rational rank two for nonsquare δ follows. No incidental lead
+  distinct from the fixed-field audit after discovery review.
