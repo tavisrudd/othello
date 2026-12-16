@@ -1,0 +1,172 @@
+#+title: C1705 | A fixed imaginary quadratic field and two positive signs
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27ccc-9ca8-75e5-8fa0-11965843f5dd
+:ADDED: [2026-12-15 Tue 20:01]
+:END:
+
+Put \(v=(a,b)^t\), \(t=a/b\), and take
+\[
+ B=3a^2+5b^2,\quad A=15a^2+729b^2,\quad
+ z=A/B,\quad \delta(z)=-3t^2,\quad K=\mathbf Q(\sqrt{-3}).
+\]
+On this rational line a positive lower proportion by t-height
+has both symmetric fifth signs +1. Subject to the same fibrewise
+comparison as [[file:z-density.org][the full modular curve result]], now at 29 with
+the *fixed* imaginary companion K, a positive lower proportion
+has central order at least two over the rationals for the direct
+curve, and at least two over K. The two rational sign summands of
+the Selmer group over K each have dimension at least one. The
+latter assertion uses only the geometric input. The count here
+is \(\gg X^2\) for height of t at most X. This quadratic pullback
+does not itself imply positive density by z-height.
+
+* Prime support
+:PROPERTIES:
+:ID: org:01a27ccc-9ca8-75e5-8fa0-11955af41520
+:ADDED: [2026-12-15 Tue 20:01]
+:END:
+
+Use the imaginary row of [[file:cycle.org][the four-point relation]]. Write
+\(h(v)=\prod_{p\notin S,\ p\mid B(v)}(5/p)\) in primitive
+coordinates. Let \(s(v)\) be the product of the small local signs
+at S and infinity. Then the sign of the direct curve is
+\[
+ W(v)=s(v) f(v) f(gv) h(gv),\qquad
+ W(gv)=s(gv) f(v) f(gv) h(v).                               \tag{2}
+\]
+Indeed \(A=3B(gv)\), \(g(t)=-9/t\), and \(z(gv)=729/z(v)\).
+A and B have no common prime outside S for a primitive pair,
+since \(A-5B=704b^2\). This last factor makes no away-from-S
+twist contribution. Also \(A+27B=96(a^2+9b^2)\). Each prime
+outside S dividing it is 1 modulo 4, by primitivity. Thus only
+the two cusp signs of [[file:z-sign.org][the local calculation]] remain. The formula
+holds for arbitrary multiplicities.
+
+* Simultaneous choices
+:PROPERTIES:
+:ID: org:01a27ccc-9ca8-75e5-8fa0-1194c93408ea
+:ADDED: [2026-12-15 Tue 20:01]
+:END:
+
+Choose \(u_1\) arbitrarily large in absolute value at every
+place in S, with \(3u_1\equiv13\bmod19^2\), and \(u_1\)
+a unit at 13 and 29 by weak approximation. Set \(u_2=377/(9u_1)\).
+At S the first projective step tends to g and the second
+tends to the diagonal matrix with entries 5 and 27.
+Consequently \(v_1\) approaches \(gv_0\) and \(v_3\) approaches
+\(gv_2\). Fix a rational starting point avoiding degeneracies in
+these limits. By local constancy and \(g^2=1\) projectively,
+we may fix \(u_1\) and local disks of starting points with
+\[
+                 \prod_{i=0}^3 s(v_i)s(gv_i)=+1 .
+\]
+At 29 the matrices are projectively invertible since \(-15\)
+is nonsquare. Choose a disk avoiding \(a_i b_i=0\) and
+\(a_i^2+9b_i^2=0\) modulo 29 for all frames. This excludes at
+most sixteen projective residues out of thirty. The cusp forms
+are anisotropic there, so all curves and their partners have good
+reduction. K is unramified and inert at 29.
+
+At each exceptional determinant prime take the generic plus disk
+from (1) of the cycle argument. At 19 retain *both* alternatives.
+The ratios
+\[
+            c_i=h(gv_i)/h(v_{i+1})
+\]
+only see exceptional primes. Their product is +1: at primes
+with \((5/p)=-1\) this follows from the generic plus choice
+in (1), and 19 has \((5/19)=1\). In particular the c's are
+unchanged by the switch. Refine every disk away from the finite
+set of local roots as needed to fix exact finite valuations.
+
+We now show that the four values \(h(v_i)\) can be prescribed
+arbitrarily and identically for either 19-disk. Grant this for
+the moment. Pick signs \(h_i\) with
+\[
+           h_i h_{i+1}=s(v_i)s(gv_i)c_i .
+\]
+The product test above is exactly consistency around the cycle.
+By (2), every frame and its reciprocal then have equal signs.
+The product of the four direct signs is
+\[
+       \prod_i s(v_i)c_i h_{i+1}\ \cdot\ \prod_i f(v_i)f(gv_i).
+\]
+Only the second product switches at 19. Select the disk giving
+−1. At least one frame has two positive signs and at least one
+has two negative signs.
+
+* Four independent radical characters
+:PROPERTIES:
+:ID: org:01a27ccc-9ca8-75e5-8fa0-1193749a4ba2
+:ADDED: [2026-12-15 Tue 20:01]
+:END:
+
+Represent the maps \(v\mapsto v_i\) by fixed integral matrices
+\(M_i\) after clearing denominators and let \(Q_i=B\circ M_i\).
+These positive definite forms have pairwise nonzero resultants.
+Indeed a common root makes them proportional by irreducibility.
+Adjacent forms are inequivalent up to scalar since g is not a
+similitude. For opposite frames either trace-zero two-step
+matrix has positive determinant of odd valuation at 19. A
+positive-determinant rational similitude of this form with trace
+zero has determinant 15 times a rational square: after scaling
+the two axes over the reals it is a scalar times a quarter-turn,
+or directly its matrix is proportional to
+\(\left(\begin{smallmatrix}0&-5\\3&0\end{smallmatrix}\right)\).
+This is impossible at 19.
+
+Take a finite set R containing S, 19, 29, all determinant,
+denominator, resultant and discriminant primes, and all primes
+through 13. At these primes fix primitive starting disks with
+the prescriptions above, avoiding actual zeros. Use the same
+ones for either choice except at 19. Outside R, \(Q_i\) in
+primitive input coordinates computes the primitive B valuations.
+The product of \((5/p)^{v_p(Q_i)}\) outside R is fixed by the
+value of \(Q_i\) modulo 5 after stripping its R-part, by quadratic
+reciprocity. This is fixed by the disks even when 19 changes,
+since \((5/19)=1\). The radical contribution at primes in R is
+also fixed including any primitive rescaling.
+
+For each i take a different prime \(p_i\equiv2\bmod15\) outside
+R by Dirichlet. Here \((5/p_i)=-1\) and \((-3/p_i)=-1\),
+so B splits and \(Q_i\) has simple projective roots. At this
+prime either avoid all four forms or impose valuation precisely
+two on \(Q_i\) and zero on the others. This is possible by the
+resultants and simple lifting. The latter choice changes the
+radical product relative to the multiplicity product in exactly
+one coordinate. Neither choice changes the latter product,
+which includes these primes outside R. Require all four forms
+squarefree at all remaining primes. This proves the asserted
+freedom once we verify positive density of these requirements.
+
+* Elementary squarefree tail and the conclusion
+:PROPERTIES:
+:ID: org:01a27ccc-9ca7-74a3-b410-de485bd00978
+:ADDED: [2026-12-15 Tue 20:01]
+:END:
+
+Outside the finite prescribed set the local conditions at p
+are primitivity and avoidance of the at most eight simple
+projective roots modulo \(p^2\). The forbidden fraction is
+\(O(1/p^2)\) and is less than one. For p beyond Y, nonprimitive
+inputs in a box of side \(O(X)\) cost \(O(X^2/Y)\), omitting
+the origin. Each root modulo \(p^2\) cuts out a lattice.
+Every nonzero vector in it has length \(\gg p\), since its
+positive definite integral form is a positive multiple of
+\(p^2\). Thus only \(p\ll X\) matter, and packing bounds the
+number of vectors per root by \(O(X^2/p^2)\) in that range.
+Summing gives the same tail bound. The finite Chinese remainder
+densities converge to a positive limit.
+
+All transforms and reciprocals have height \(O(X)\) and bounded
+multiplicity. After finitely many exceptions, [[file:z-affine.org][both classes]]
+and [[file:z-linear.org][the full image]] are available at 29. On a positive frame
+apply [[file:central.org][the single-companion argument]] with K. This uses its
+extra-unit construction at 3. One of the two positive-sign
+factors must have order at least two. Both are parameterized
+by this same t-line. Counting either orientation as in the
+four-point argument proves the result. We do not identify the
+winning member or give an upper bound on its order.
