@@ -496,6 +496,37 @@ restriction/corestriction for the finite conditions.
 This gives the alternative of even r or at least one
 dimension per character on every such compositum.
 
+** No dependence on the character order
+:PROPERTIES:
+:ID: org:01a27c3e-8ef2-75b6-9386-b12ea37e7a23
+:ADDED: [2026-12-15 Tue 17:26]
+:END:
+
+Everything in the comparison over k also works for characters
+of arbitrary order \(p^m\) with the same local requirements.
+Use \(D=\mathbf Q_p(\zeta_{p^m})\) in each comparison, so
+the residue field is unchanged. In the construction require
+splitting in the normal closure of
+\(F(\mu_{p^m},(a/\bar a)^{1/p^m})\) and take β of order
+\(p^m\). The proof using perfectness is unchanged. All
+nontrivial powers still ramify at the selected pair.
+
+Consequently we can choose one abelian pro-p extension
+of F with Galois group a product of countably many copies
+of each cyclic p-power group, with c acting by inversion.
+Every nontrivial finite character satisfies the parity
+identity and the same conditional implication. Indeed each
+character uses only finitely many coordinates. The neutral
+character gives rank r. Thus at every finite subfield
+\(L/F\), if r is odd then
+\[
+   \dim_{\mathbf Q_p}H^1_f(L,V)\ \ge\ r+[L:F]-1 .
+\]
+In particular even a single strict failure of that growth
+inequality proves the desired second dimension. This test
+itself uses no automorphic input beyond the companion rank
+vanishing and the original lower bound.
+
 * Remaining gate and sources
 :PROPERTIES:
 :ID: org:01a27c3d-a277-777b-8952-55e115f7c0f2
