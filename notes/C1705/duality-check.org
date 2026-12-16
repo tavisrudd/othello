@@ -220,3 +220,193 @@ No value of S_f^−, an exceptional slope or a projected moment
 is inferred. The sign argument uses the acyclic old support
 and the positive moving place. With other old conditions
 the orthogonal subspaces must be checked separately.
+
+* Polarized lift at =a8caa9a76=
+:PROPERTIES:
+:ID: org:01a27cbb-c938-7276-9d48-5ac8234bb87c
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+I find (7) valid under the same residual hypotheses. A surviving
+singular moment at one w is enough. This strengthens the preceding
+first-order audit. The two new inputs are coherence of the *global*
+leading class under adding either signed pair of characters and
+the first-order vanishing (4). The argument does not require
+coherence of any choice of higher coefficients.
+
+** Stability and the polarization
+:PROPERTIES:
+:ID: org:01a27cbb-c938-7276-9d48-5ac77e599afd
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+Keep the corrected labels fixed before introducing ψ. In the
+term using all the original logs, elimination of the two new
+conductors contributes the auxiliary operators evaluated in
+the surviving variables. A term with a derivative on either
+operator pairs with a coefficient missing at least one old
+log, hence zero by that separate norm. This holds after
+precomposition by any retained operator as required in (3).
+The constant operators cancel the normalization. In the term
+using ψ instead of the selected old log, eliminate the entire
+discarded old label, including its earlier auxiliary conductor.
+Every surviving variable is trivial at its original active
+prime, so the unshifted operator there kills this term.
+For the separate norm of a retained label the other corrected
+labels still vanish locally at its active prime. Thus the
+three leading classes agree globally and all three can be
+divided by the product of the U_i. This uses the availability
+of the common product pushout at the enlarged conductors.
+It would fail as an inference just from the old singular values.
+
+Take the c-positive projection in the divided module, with
+inversion on its variables. The involution sends U to −U.
+Modulo U³ one has σ=1+U+U²/2, so (8) follows by the
+inhomogeneous differential with its stated pointwise square.
+The same Frobenius lift at every active pair works for all
+three choices. Before truncation its value modulo (φ−1)M
+lies in (X_j^(p−2)) at mark j. This kills degrees 0,1,2
+also when a different variable is retained. Projection to
+a sign preserves the local assertion by using c-transported
+Frobenii at conjugate places.
+
+The even average of the two l's minus l₀ is a negative
+ordinary cocycle by (8). At the marks it is transverse.
+At p all characters split so its coefficients are finite.
+At the old and new auxiliary pairs M is acyclic. It kills
+inertia at all other good places away from w. At w the
+full local cohomology of M is positive. Thus (4) really
+makes this difference a coboundary. If its primitive is b
+of negative sign, subtract the coboundary of U b from both
+varying lifts. This changes the quadratic terms as well,
+which is required for (8), and leaves the fixed lift alone.
+It preserves all local class conditions. In particular on
+φ the twisting characters vanish, so the change is a
+multiple of (φ−1).
+
+For L=(l₋−l₊)/2 and Q=(q₋−q₊)/2 the resulting identities are
+
+  dL = ψ ∪ z,
+  dQ = ψ ∪ l₀ − δ ∪ L + (δψ) ∪ z.
+
+The plus deformation adds δ ∪ L on the left differential
+of L+εQ. Its action on the second argument of ψ ∪ Z₀
+contributes (δψ) ∪ z on the right. This verifies (10),
+including the mixed term even in a single cyclic direction.
+
+** Existence of Y and local products
+:PROPERTIES:
+:ID: org:01a27cbb-c938-7276-9d48-5ac6d89dcd60
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+The kernel of V₋ → M is εM with ordinary G_F action and
+the opposite c-action. The exact dual over F uses the Weil
+pairing. Consequently the *positive* lifting problem has
+ordinary negative obstruction spaces. More explicitly, take
+a finite set containing p, w, the old support, original and
+fixed auxiliary conductors, and the infinite places. The
+strict degree-two obstruction for the kernel pairs with
+ordinary negative classes trivial at this set by Poitou–Tate.
+These classes lie in S_tr^−. For the subsequent correction
+of a global lift, differences from the prescribed local lifts
+lie in images of local kernel cohomology. Choose preimages
+and work modulo the ordinary transverse, finite or
+unramified conditions on that kernel. The image of each
+such condition preserves the allowed lift. The cokernel
+obstruction pairs with the negative Selmer group using the
+orthogonal conditions, again S_tr^− by self-duality. Both
+obstructions vanish by (4). If the local preimage is
+nonunique, choosing one is sufficient for this argument.
+Averaging is valid at every step since 2 is a unit.
+
+Here are the local checks for this construction and the two
+reciprocity applications.
+
+- At the active pairs subtract coboundaries to use zero
+  Frobenius value. An invariant M tame value lifts unchanged
+  into V₋ because δ(φ)=0 and the norm of the length-two
+  twist is zero. This also covers a mark at which δ itself
+  is trivial. For either twist the tame relation forces
+  φ-fixed tame value and τ^p has zero value. The submodule
+  generated by it has trivial φ action since τ^Q_mark
+  and τ act alike. The bracket on the two value submodules
+  therefore factors the cup through the cyclic group of
+  order p with trivial target action. Summing its normalized
+  cocycle on (τ^a,τ) computes the p-th power of a generator
+  lift. Each summand has degree at most three in a, so the
+  sum is zero. This proves orthogonality for Z₀ and Y,
+  and for T₀ and Y since ψ vanishes there and the same
+  Frobenius calculation applies through degree two.
+- At p both deformations split and the ε-coefficient of
+  the pairing is a sum of two finite pairings. At a good
+  unramified place lift through unramified coinvariants,
+  which are right exact. Products inflated from the
+  procyclic quotient vanish. At old exceptional and fixed
+  auxiliary places both deformations are acyclic by
+  filtration. These are fixed data for the lift.
+- At w the original z pairs to zero away from w with
+  every y in S_tr^+ by the ordinary local tests. Nonzero
+  singular evaluation then forces y_w=0. In the split
+  deformation the first-order part of a positive lift is
+  ordinary negative and hence locally zero. Thus Y_w=0.
+  This suffices even if the varying T₀ has singular value.
+- Choose Y and a₁ before the two additional conductors.
+  Split ψ at any extra ramification of a₁. At places where
+  ψ splits outside the previous tests, both cochains in
+  the bracket are unramified. Elsewhere off the new
+  conductors and fixed support the differential of T₀
+  inflates and T₀ kills inertia. At a new conductor g−1
+  is invertible on either twist by reduction, even when
+  δ(g) is nonzero. Thus the local primitive of Y is
+  unique. The same positive sign in the product rule
+  yields the value in =duality.org:861–870=.
+
+** Second commutator and consequences
+:PROPERTIES:
+:ID: org:01a27cbb-c938-7276-9d48-5ac55b8fd145
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+The bracket has the extra negative c-sign because it takes
+the ε coefficient. Hence a₁ can be negative and both terms
+of the final two-cocycle are positive, so conjugate conductor
+places add. For independent z,y their reduction evaluations
+on the elliptic kernel are onto M². Restricting also to
+ker δ loses no quotient, since H/(H ∩ ker δ) is trivial
+as a conjugation module and central −1 acts by −1 on M.
+The active inertia gives an element in H of δ-value one.
+Subtracting the original evaluation from its conjugate
+supplies every (εv,−εu), since the reductions vary freely.
+This verifies joint surjectivity on the kernel of both
+deformations. The commutator changes a₁ by a nonzero
+bracket and fixes both evaluations and the Kummer data.
+The old t adjustment by p-th powers preserves these values
+as in the first-order check. The ensuing contradiction
+proves (7).
+
+Therefore at a single surviving w the two-coordinate
+cases have S_tr^+=S_tr^−=0 at the working slope. The
+ordinary strict kernel in either sign is zero. The known
+two independent rational classes force dim S_f^+=2,
+using the integral classes in C1690. For the stated
+Selmer conclusion it suffices that the p-torsion of the
+image-condition group over k injects into this space, by
+the lift and connecting-map argument of C1690
+=finite-moment.org:87–106=. The two divisible rational
+directions exhaust its p-torsion. Divisibility then rules
+out any finite quotient and index-two decomposition kills
+the twist by 5. The proof does not identify a surviving w.
+
+A further check concerns nonzero positive z unramified at w.
+In that case the same proof rules out every independent
+positive transverse y with y_w=0. Thus the kernel of
+evaluation on S_tr^+ is contained in the span of z.
+Since the target has dimension one, dim S_tr^+ ≤ 2
+and dim S_f^+ ≤ 4 in the two-coordinate cases. If z_w
+is nonzero, the kernel is zero and dim S_tr^+=1 since z
+itself is transverse. The alternating matrix formula gives
+dim S_f^+ ≡ dim S_tr^+ modulo two and dim S_f^+ ≤ 3,
+so the two known rational classes force dim S_f^+=3.
+These deductions assume a nonzero global positive class
+in the indicated case. They give no existence assertion.
