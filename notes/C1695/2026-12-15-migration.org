@@ -125,3 +125,24 @@ for k in sorted(k for k in t if t[k]!=v.get(k))[:2]:print(k,t[k][:180],v.get(k,"
 assert t==v and a==u and len(a)==len(t)==123
 PY
 #+end_src
+
+* Result and mystery ledger
+
+The final clean replay of the qualified package passed at c90a2b60f
+in 20261216-011504-3e91ad08. For the comparison reused the pinned
+Mathlib cache in the earlier 204b7aee0 replay directory after that
+queue had exited, with the old module tree and configuration as above.
+The new run 20261216-012425-3c524e38 checked the old names against the
+equivalent 123 queries. Removing the prefix gave zero type differences
+and zero axiom-list differences. The historical source build exited zero. Its separate trace recheck
+was still running when the comparison was recorded. The acceptance
+trace gate is the one on the authoritative qualified package above.
+The two subsequent C1697 theorems
+have no pre-rename counterpart.
+
+The ej + tt question was whether identical source text modulo imports
+might still hide different elaboration or new axioms. The comparison
+settles both at the level of printed types and exact axiom lists for
+these pins. It cannot establish independent agreement with an informal
+statement. The arithmetic boundary is documented separately on C1687
+and C1697. No additional mystery or incidental discovery.
