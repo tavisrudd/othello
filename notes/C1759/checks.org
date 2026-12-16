@@ -61,7 +61,7 @@
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -145,3 +145,35 @@ extraction, middle layers and appendix placement. No theorem changed.
   SHA-256 67613fe7728280ecd709bfdf259e761e2d5b7e54face96e079867f8a12149f2f.
   Ten intended public files, exporter audit zero findings. No visual
   companion within this release.
+
+* Local release
+:PROPERTIES:
+:ID: org:01a28008-d75b-70d5-8531-555c6e07c15a
+:ADDED: [2026-12-16 Wed 11:06]
+:END:
+- Authority a285867b8, materialized from its immutable tree. Standalone
+  main and lightweight v0.1.0 both 8322419cf4b6f2681a0012e9e76980def8cdab2e.
+  Exporter verify content SHA-256
+  844e606c1bee9acaa682d6cbba7b0c16c0c1711515081db3a34a8b45f45b6485.
+  Clean git checkout before and after nix develop .#manuscript --command
+  make check, PDF byte comparison passed. Empty .nojekyll tracked and
+  in manifest. Local SSH-form remote configured, no remote connection.
+- Portfolio checked with papers/scripts/check_summary.py, 81 preprints,
+  and synchronized to math-papers-summary b1af47d. The three changed
+  files compare byte for byte. Mermaid entry shares the containment
+  edge with repair-prices in Quantum Information and Linear Recovery.
+- Tavis controls public repository creation, push, release, attestation
+  and deposit. After first push, preview python3 papers/scripts/paper-pages.py
+  channel-information-profiles and enable Pages if indicated. Verify
+  deployment and PDF bytes. No DOI supplied yet. C1760 follows publication.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a28008-d75b-70d5-8531-555b624e0012
+:ADDED: [2026-12-16 Wed 11:06]
+:END:
+The editorial pass settled the difference between minimum witness
+length and minimum maximum block length by explicit reductions. No
+further editorial mystery remains. The paper leaves general exact
+interior ties and arbitrary noisy separation open. C1749 describes
+the exceptional matching question. These limits are unchanged.

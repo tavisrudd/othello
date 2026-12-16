@@ -42,6 +42,7 @@
 - [2026-12-16 Wed 10:36] [[file:../C1745/index.org][C1745]] — Endpoint face criterion, finite separation procedure, positive tie reduction and targeted source comparison complete.
 - [2026-12-16 Wed 10:36] [[file:../C1746/index.org][C1746]] — Universal skewness sign and balanced kurtosis rules classified. See decisions.org for isolated strengths still open.
 - [2026-12-16 Wed 10:48] [[file:../C1749/index.org][C1749]] — New criteria and constructions for noisy separation, including rank-two branching and generic signed classification. General case remains open.
+- [2026-12-16 Wed 11:06] [[file:../C1759/index.org][C1759]] — channel-information-profiles v0.1.0 verified locally at 8322419. Public release belongs to Tavis. C1760 follows publication.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports
