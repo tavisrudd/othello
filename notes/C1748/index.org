@@ -45,3 +45,15 @@ Extend [[file:../C1690/brief.org][sym5-fano-selmer]] with C1711 transfer and C16
 Use the transfer once in [[file:../C1641/brief.org][sym5-fano-family]] for the C1705 full z-line count.
 Exclude the unproved upper bound and the C1737 searches.
 Check both revisions together, record any blockers explicitly.
+
+* Editorial and evidence disposition
+:PROPERTIES:
+:ID: org:01a28000-3e2a-731f-a114-040d8c491930
+:ADDED: [2026-12-16 Wed 10:57]
+:END:
+
+- [[file:selmer-brief.org][sym5-fano-selmer]] and [[file:transfer-brief.org][transfer proof]].
+- [[file:family-brief.org][sym5-fano-family]].
+- [[file:literature.org][Targeted comparison and live draft check]]. No priority statement.
+- [[file:math-review.org][Joint mathematical read]] and [[file:reader-review.org][joint literary read]].
+- [[file:release.org][Disposition, checks, limits and local release identities]].
