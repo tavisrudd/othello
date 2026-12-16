@@ -1,4 +1,4 @@
-#+title: Private allocation research · December 15–20
+#+title: Complete ports · private research order · updated December 15
 
 * Use spare capacity around the cubic-threefolds push
 :PROPERTIES:
@@ -7,25 +7,49 @@
 :END:
 Keep [[file:../main/sequence.org][programme priorities]] and the [[file:../cubic-threefolds/sequence.org][cubic-threefolds verification order]]
 intact. Leave their readers, compute windows and author decisions free.
-This is a private, interruptible sequence. Dates are targets. Save
-a precise example or unresolved claim on the owning card before
-returning to cubic work. No public manuscript or release this week.
+Use spare capacity for the investigations below. Save a precise open
+question on the owning card before returning to cubic work. Keep these
+follow-ups private until the author approves a manuscript brief.
 
-1. December 15–16. Start [[file:../C1646/index.org][C1646]] with a short event trace.
-   First payoff is identifying a local change invisible to the current
-   optimum but visible at the next withdrawal. If another reader is
-   free, run [[file:../C1644/index.org][C1644]] alongside for the closest prior results.
-2. December 17–18. [[file:../C1645/index.org][C1645]] tests the shortest distinguishing
-   attachment with and without free deletion of jobs. The static
-   and dynamic branches share the [[file:../C1642/plan.org][four controls]] and can proceed
-   independently. With one slot, finish C1646, C1644, then C1645.
-3. December 19. [[file:../C1647/index.org][C1647]] compares what must be retained on
-   the resulting examples. Charge any saved source and log access.
-4. December 20. [[file:../C1642/index.org][C1642]] reconciles the proof and literature
-   branches. Ask an available independent reader to challenge the
-   strongest surviving implication. If work remains, preserve the
-   exact open question and resume there when capacity returns.
+* Research order after C1725
+:PROPERTIES:
+:ID: org:01a27d37-b65a-724e-922f-a027ced1dcaf
+:ADDED: [2026-12-15 Tue 21:58]
+:END:
 
-For a short week, prioritize the checked event trace and closest
-comparison. Ergodis-private can use its existing controls without
-waiting. Its installation and experimental work have their own order.
+1. *Gaussian contrasts from weighted skewness.* Start with the
+   [[file:../C1724/skewness.org][C1724 inversion]]. Check projected-normal identifiability and
+   skewness literature, then obtain an independent proof review.
+   Test whether a single signed statistic's law identifies the
+   contrast mean and covariance up to common scale. Check designed
+   weights and unknown generic weights separately. If both survive,
+   pursue quantitative stability or an explicit moment cutoff.
+2. *Bayesian optimization with ties.* Start with the [[file:../C1725/gap.org][exact separation]]
+   and [[file:../C1725/sources.org][priority gaps]]. Check disjoint Boolean representations, tensor
+   rank and weighted counting for the same construction. The candidate
+   result compares local bounds, exact partition size and a linear
+   factored evaluation on one family. Credit the [[file:../C1725/reviews.org][older geometry lemma]]
+   for the generic construction. Keep the correlated-posterior
+   [[file:../C1724/batches.org][oracle and batch calculations]] separate.
+3. *Extremal incidence dimension.* Get fresh proof reads and targeted
+   priority checks for the [[file:../C1721/linear.org][linear remainder]] and [[file:../C1721/window.org][exact finite interval]].
+   These gate the sharp five-objective worst-case application.
+   The tied-front result in step 2 is independent of them. If the
+   graph proofs hold, next test the linear coefficient. Keep the
+   [[file:../C1721/covering.org][colored poset covering thresholds]] as a distinct candidate.
+
+Allocate each follow-up when selected. Preserve the existing author
+and source checks on [[file:../C1663/index.org][C1663]]. For practical experiments the first
+comparison is the [[file:../C1724/bayes.org][direct partition]] against the existing two-pass
+method. Ergodis installation and experiment scheduling stay in
+ergodis-private.
+
+* Earlier allocation work
+:PROPERTIES:
+:ID: org:01a27d37-b658-7247-a0fa-4e78e6c6baf6
+:ADDED: [2026-12-15 Tue 21:58]
+:END:
+
+The [[file:../C1646/index.org][event trace]], [[file:../C1644/index.org][prior comparison]], [[file:../C1645/index.org][distinguishing attachments]]
+and [[file:../C1647/index.org][retained information]] fed [[file:../C1642/index.org][C1642]]. Use those records and the
+[[file:../C1642/plan.org][four controls]] when revisiting the allocation examples.
