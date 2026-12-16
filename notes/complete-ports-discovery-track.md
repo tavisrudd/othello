@@ -69,3 +69,20 @@ halving the queue record — pure instruction removal — paid immediately. The 
 kernel whose whole hot state is tens of kilobytes can be frontend- or issue-bound even when its rare
 misses are dramatic in a profile, and the cheapest way to tell is the instructions-per-cycle ratio
 before choosing which lever to pull.
+
+### 2026-12-16 — Universal dimension and signed cliques
+
+**Provenance** C1734 graph audit, Ossona de Mendez and Rosenstiehl,
+Homomorphism and Dimension, DOI 10.1017/S0963548305007145,
+Cambridge abstract and Gerd Wegner's review Zbl 1083.06004,
+especially the bicolourable realizer and colouring number.
+**Was I looking for this?** No. I was checking the exact four-order
+edge count after the remark following Theorem 5.3 in Posets and Planar Graphs.
+**Gem signal** The maximum dimension over graphs mapping to a
+complete graph is exactly the parameter inverted by the uniform
+chromatic thresholds in C1717. The paper may already give the
+local signing equivalence.
+**Cheapest discriminator** Compare the full definition and the
+complete-graph specialization with C1717/five.org before attributing
+the five- and six-order reductions.
+**Evidence** Abstract and review only. **Status** Open lead.
