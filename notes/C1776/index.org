@@ -51,3 +51,5 @@ Check the small-distance exceptions, exact parameter and weight converse,
 and recovery of the t=3 and §4 cases. Audit later versions and priority.
 Stop at a checked classification or first precise failure. Distinguish
 multilinear tensors over finite fields from single-block gate claims.
+
+[[file:2026-12-16-equality.org][Classification, converse and sharp boundary]] · [[file:2026-12-16-audit.org][Private claim ledger and search]].

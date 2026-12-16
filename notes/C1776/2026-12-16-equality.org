@@ -1,0 +1,229 @@
+#+title: C1776 — Equality in every degree t≥3, and the distance-two boundary
+#+date: 2026-12-16
+
+* Private proof and scope
+Zero full-text reads. [[file:2026-12-16-audit.org][Audit and ledger]] gives source depths for P, M and C.
+For t≥3 and Z-distance at least three, equality in P Theorem 3.4 forces
+a generalized Reed–Solomon ambient code. We give every nested pair and
+every weight witness. At distance two we give an exact configuration
+criterion and unbounded fixed-field examples, even with diagonal logical
+tensor. This addresses the question in P §6 within the following model.
+
+All spaces are linear over F_q. Write H^j for the span of j-fold
+coordinate products, H_A for projection, and juxtaposition for pointwise
+product. Take S⊆H⊆F_q^n and w with every entry nonzero. Put
+  m=t−1, h=dim H, Y=H^m, R={a∈H : wa ⟂ Y}, r=dim R, k=h−r.
+The t-linear tensor is Σ_i w_i x_(1,i)⋯x_(t,i) on H. Assume S⊆R
+(P Definition 2.1), k>0 and d=d_Z=min wt(S^⊥ ∖ H^⊥)≥2. Thus k counts
+active dimensions and need not initially equal dim H/S. P proves
+  m k + t(d−1) ≤ n+t−2.
+The argument below concerns this tensor over every finite field. For
+characteristic p>t, P Proposition 2.2 connects it to the single-block
+phase with exponent Tr(Σ w_i x_i^t), even allowing a Z correction in
+the necessity direction. At p≤t do not infer that diagonal evaluation
+determines a t-linear tensor or a non-Clifford gate.
+
+* Recovering the constraints at equality
+Here is a check of the losses in P's proof. On every set of fewer
+than d positions, S and H project identically, by extension of a
+separating check by zeros. Conversely this agreement implies d_Z≥d.
+Whenever U⊊V, the two projections differ somewhere on at most dim U+1
+positions, by choosing independent columns after adjoining one new row
+to a generator of U. Hence dim S≥d−1 even with degeneracy.
+
+Remove zero H positions and decompose Y into indecomposable coordinate
+blocks by M Lemma 2.10. On block i take the projected H_i, its own
+tensor radical R_i and dimensions h_i,r_i,k_i=h_i−r_i. Since Y is the
+direct sum of its projections, global radical membership is equivalent
+to local radical membership on every block. Thus k≤Σ k_i and S projects
+inside R_i. For an active block (k_i>0), r_i≥d−1 by projection agreement.
+Write
+  e_i=dim H_i^m−[m(h_i−1)+1], f_i=n_i−dim H_i^m−r_i, g_i=r_i−d+1.
+All are nonnegative. The second uses injection of w_i R_i into the
+local power dual, with w_i the restricted weight. The first uses P
+Lemma 3.3: multipliers preserving a lower power preserve the last one,
+so all powers through m have scalar multiplier algebra. Each step
+from j−1 to j gains at least h_i−1 by M Theorem 3.3.
+
+If b counts removed and inactive positions and c counts active blocks,
+summing just over the active ones gives the identity
+  n+t−2−m k−t(d−1)
+    = b+(c−1)[t(d−1)−(t−2)]+m(Σ k_i−k)+Σ(e_i+f_i+t g_i).
+This also allows zero weights if those positions are first charged to
+b: the tensor factors through projection, so active dimension stays
+fixed and the original projection agreement survives. Equality therefore
+forces one block covering all sites. Each loss vanishes, whence
+  S=R, r=d−1, n=m(h−1)+r+1, wR=Y^⊥,
+  dim H^j=j(h−1)+1 for 1≤j≤m.
+The last statement follows since no growth step can exceed its minimum.
+The same loss formula shows that slack one still permits only one active
+block with r_i=d−1. It does not force an MDS conclusion at slack one.
+
+* The support argument
+If rank R_A<r then H_A=R_A. Indeed r independent H columns in A would
+contradict projection agreement on those columns. Pick a column basis
+for H_A of size less than r and apply agreement to that basis.
+
+Choose a nonzero word wa of Y^⊥ of minimum weight. Write B=supp a and
+F its complement. Since a∈R, rank R_F<r and H_F=R_F. Every u∈H supported
+on F lies in R: test the tensor on u and replace a second argument by
+a radical word matching it on F. Thus the kernels of projection to B
+on H and R coincide. Their images still differ in dimension by k>0.
+The previous paragraph forces rank R_B=r, hence rank H_B=h.
+
+Now (Y_B)^⊥ consists exactly of the restrictions of dual words supported
+on B. It is a line, since two independent relations could be combined
+to cancel a coordinate and contradict minimality. Its generator is
+nowhere zero on B. Every multiplier of Y_B preserves this dual line
+by transposition and must therefore be scalar. Apply P Lemma 3.3 a
+second time, this time to H_B, whose mth power equals Y_B. Thus
+  |B|−1=dim Y_B≥m(h−1)+1=n−r.
+Consequently wR, and hence R, is MDS by Singleton. In particular Y
+is MDS of distance r+1. This is the part that replaces cubic isotropy.
+
+* Why distance three suffices independently of t
+Put D=H^(m−1). Both H and D have full support and dimension at least
+two. Their product is Y and
+  d_min(HD)=r+1=n−dim H−dim D+2.
+For d≥3 this is exactly the two-factor hypothesis of M Proposition 5.4.
+It makes H and D generalized Reed–Solomon on common distinct projective
+points. M §6's sufficient condition for an m-tuple uses distance >m.
+We use two factors because equality already determines dim D. There
+is no extra d>m assumption or resolution of the unrestricted tuple problem.
+For n>q+1 the integer bound therefore improves to
+  (t−1)k+t(d−1) ≤ n+t−3   when d≥3.
+
+* Exact form and converse for d≥3
+Fix r≥2, k≥1, h=k+r, n=m(h−1)+r+1. Let V_j denote binary forms of
+degree j. Take distinct projective points with lifts P_i=(X_i,Y_i),
+u_i≠0 and λ_i=1/∏_{j≠i}det(P_i,P_j). Every equality witness has form
+  H=u ev V_(h−1),   S=R=u ev(G V_(r−1)),
+  w_i=λ_i/[u_i^t G(P_i)],  G∈V_k, G(P_i)≠0 for all i.
+Indeed λ annihilates evaluations of V_(n−2) by the leading coefficient
+in affine Lagrange interpolation. One may pass to an infinite extension
+for a chart missing all points. Common coordinate changes and individual
+lift rescalings change that identity only by a common factor. Since
+products of binary forms span the target degree by monomials,
+  Y=u^m ev V_(m(h−1)),   Y^⊥=(λ/u^m) ev V_(r−1)
+by dimension. Inclusion R⊆H lifts the evaluations of X^(r−1−j)Y^j
+multiplied by λ/(wu^t) to forms F_j∈V_(h−1). Then YF_j=XF_(j+1)
+as polynomials since h<n (here X,Y are variables). Coprimality gives
+F_j=G X^(r−1−j)Y^j for a common G, and at each point some monomial
+is nonzero, giving the stated weights.
+
+Conversely these data give exactly the displayed radical by duality.
+Both spaces are MDS. Minimum words of S^⊥ lie outside H^⊥ and minimum
+words of H lie outside S, so
+  K=k, d_Z=r+1, d_X=n−h+1, d_X+d_Z=n−k+2.
+This proves equality and purity. For this fixed pair all compatible
+weights form one line, since SH^m=u^t ev(G V_(n−2)) has dimension n−1.
+Even a sparse extra direction is impossible.
+
+* Logical tensor and sharp lengths
+Move a sampled point to infinity. Then g(x)=G(x,1) has degree k.
+Polynomial reduction gives H/S ≅ A=F_q[x]/(g) after removing column
+multipliers. The tensor on A is ℓ(a_1⋯a_t) for a linear functional ℓ:
+a multiple of g of degree ≤t(h−1) homogenizes to G times a form of
+degree t(h−1)−k=n−2 and is killed by λ after cancellation. The pairing
+ℓ(ab) is perfect since any annihilator would lie in the tensor radical.
+For a direct sum, cross products vanish by testing a,b in opposite
+blocks against arbitrary c and t−3 copies of 1. The components of 1
+are thus complementary idempotents. Conversely a product of algebras
+gives a tensor direct sum. By Chinese remaindering the indecomposable
+factors are the primary powers of g. Even independent slot changes
+preserve this algebra: a tuple of endomorphisms giving equal values
+when applied in their respective slots satisfies U(a)b=aV(b) by
+perfect pairing, so all slots act by one common multiplier.
+
+- Existence at n≤q follows by taking a kth power of a missing linear
+  factor. At n=q+1 existence is equivalent to k≥2: use an irreducible
+  degree k polynomial and homogenize. A linear G would require a missing
+  rational point. For example t=4, q=11, r=2, k=2 gives h=4, n=12,
+  d_Z=3, d_X=9 with G=X²+Y², since −1 is nonsquare. This meets the
+  bound at the full projective length and at d=m.
+- Complete linear diagonalization into nonzero weighted terms requires
+  k distinct rational roots off the sample. Such a witness exists iff
+  n+k≤q+1, equivalently t(h−1)+2≤q+1. For a fixed G one must check
+  its roots. Replacing weighted terms by a prescribed unit term is
+  a separate power-class issue. [[file:../C1775/2026-12-16-proof.org][C1775]] addresses Clifford cuts of prime
+  cubic states only. No extension to t>3 is inferred here.
+- The formulas recover [[file:../C1770/2026-12-16-equality.org][C1770]] at t=3. For P Proposition 4.1 with
+  a+mb=q−2 take h=b+1,r=a+1, all affine points, u=1 and G=−Y^k.
+  Here λ=−1. For strictly smaller degree sum, the original degree
+  argument still gives S⊆R and the two MDS dual distances give d_Z=a+2.
+  For P Proposition 4.2 take h its original code dimension, delete k
+  points D from the affine line with t(h−1)=q−2, and use
+  G=−∏_{a∈D}(X−aY). Then G(P_i)=λ_i, giving unit weights and the
+  shortened stabilizer. Both equality constructions also work at r=1
+  by the same converse. They do not exhaust that boundary.
+
+* Distance two — exact criterion and counterfamily
+Now r=1. Equality makes S=R a full-support line because wR is the
+dual of the MDS hyperplane Y. Divide H by a generator s and multiply
+the weights by s^t. This preserves the tensor in the new coordinates
+and the distances. Thus S=⟨1⟩ and H consists of affine functions on
+n=mk+2 affinely spanning points in F_q^k. Its mth power is evaluation
+of polynomials of degree ≤m. The evaluations have just one dependence,
+using all points, since the dual line has full support. In particular
+no points repeat. In C Lemma 2.9 terminology this is a minimally
+m-linked set in the affine chart. Conversely every such spanning set
+of this size works: take the relation as w, so wR lies in ⟨w⟩ and
+contains w. Then R=S, and d_Z=2 since differences of coordinates
+annihilate constants but distinguish points. This is an iff reduction,
+not a geometric classification of all such configurations.
+
+For k=1 the points are distinct affine parameters, giving GRS. For
+k=2, C Theorem 3.8(ii) identifies exactly the plane conics with 2m+2
+sampled points and no m+2 collinear. For all k, d_X≥m+1=t. Otherwise,
+for a nonconstant word supported on ≤m sites, use a product of ≤m−1
+affine functions separating one support point from each other one.
+Multiplying by the word isolates that point in H^m, violating the relation.
+
+** Arbitrarily large k over each fixed q>t
+Take k≥2 successive affine lines in F_q^k,
+  L_j(z)=e_1+⋯+e_(j−1)+z e_j,    1≤j≤k.
+Join L_j(1) to L_(j+1)(0). On each line choose t+1 distinct parameters
+including every incident junction, possible since q≥t+1. Delete all
+junctions from the physical sample. This leaves t points on each end
+line and t−1 on each internal line, hence n=(t−1)k+2. The points span
+since every direction occurs as a difference of two points on its line.
+
+On the t+1 points of each line the Lagrange leading-coefficient weights
+  b_(j,z)=1/∏_{a≠z}(z−a)
+annihilate degrees ≤t−1 and take z^t to 1 (product over that line's
+other parameters). Choose nonzero multipliers c_j recursively so the
+two incident weighted coefficients cancel at every junction. The weights
+c_j b_(j,z) on remaining sites therefore annihilate H^m and have full
+support. To see uniqueness, the restrictions of 1 and x_j^a for
+1≤j≤k,1≤a≤m are independent. A combination vanishing on all samples
+vanishes on the first line by its m+1 roots. Its zero junction value
+then supplies the extra root for the next line, and so on. Restricting
+to each whole line recovers every nonconstant coefficient and then
+the constant. Thus dim H^m≥1+mk=n−1 and the relation is unique.
+
+For an affine function the slope along line j is its jth linear
+coefficient. Applying the local interpolation identity to products of
+t affine functions shows that the logical tensor is precisely
+  Σ_j c_j ∏_{l=1}^t slope_j(f_l).
+All k logical terms separate, although k and n are unbounded at fixed q.
+Moreover x_1−1 is nonzero exactly on the first t sampled sites, so
+d_X=t. Since n−h+1=(t−2)k+2>t, H is not MDS. At t=4,q=5,k=2
+this already gives n=8>q+1 in the single-block characteristic range.
+At d_Z=1 even the starting inequality can fail, as in P Theorem 3.4
+with H the full space, S=0 and n≥2.
+
+* Mystery ledger — ej + tt
+- Settled the threshold discrepancy. Two-factor product equality is
+  available even when the direct m-tuple criterion does not apply.
+  The restricted power on a minimal dual support supplies the needed
+  distance without assuming independence of ambient columns.
+- Settled what happens at q+1. A nonsplit divisor permits equality
+  there, while complete splitting consumes k missing rational points.
+- Settled whether the distance-two failure is just a small exception.
+  The chain simultaneously attains the lower X-distance bound and
+  permits unboundedly many separated weighted logical terms at fixed q.
+  Classifying every minimally linked set beyond this criterion is not
+  required for the threshold and is not claimed.
+- No unresolved implication remains for the stated classification.
+  Priority limitations are in the audit. No unrelated observation
+  arose outside the boundary and equality questions.
