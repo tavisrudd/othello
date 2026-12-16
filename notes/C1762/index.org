@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1762
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis forwarded the Opus review of C1759 v0.1.0.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28013-9abc-7765-8d26-765c514d95ba
+:ADDED: [2026-12-16 Wed 11:18]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 11:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1762 — Verify attribution and apply minor prepublication corrections to channel-information-profiles
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28013-9abc-7765-8d26-765b1ce4bf7b
+:ADDED: [2026-12-16 Wed 11:18]
+:END:
+
+Verify attribution and apply minor prepublication corrections to channel-information-profiles
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28013-9abc-7765-8d26-765a5993ac93
+:ADDED: [2026-12-16 Wed 11:18]
+:END:
+
+C1762, CLI lifecycle, channel-information-profiles sources, PDF and
+abstract copies. Reuse approved C1759 scope and cold reads. Check source
+locators, build, metadata, protected text and local forward sync.
+
+* TODO Verify attribution and apply minor prepublication corrections to channel-information-profiles
+:PROPERTIES:
+:ID: org:01a28013-9abc-7765-8d26-7659aeb3ca35
+:ADDED: [2026-12-16 Wed 11:18]
+:END:
+
+Check all seven points from the Opus review against the approved
+[[file:../C1759/brief.org][brief]] and [[file:../C1759/checks.org][review record]]. Keep C1761 out of the release.
