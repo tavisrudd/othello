@@ -1,0 +1,551 @@
+#+title: C1711 · The odd functional over a cyclic real layer of degree 29
+#+date: 2026-12-15
+
+* Verdict and imported boundary
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-2795464d8ac4
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+The implication in =sym5-fano-selmer/sections/06c-odd.tex=
+survives this field change. The degree of the Shimura variety
+stays six. There are 28 compact real factors. I found one
+citation to supplement. The exact labelled weights used in the
+last argument require the formula in Allen, Theorem 2.1.2(2).
+The cited deformation proposition alone states an interval.
+Details and source pins follow below.
+
+Let E/Q be good at 29 with full mod-29 image. Take imaginary
+quadratic M inert at 29 and k/Q totally real cyclic of degree
+29 split at 29 and at the prescribed initial support. Put
+F=kM, with complex conjugation c. The following are inputs,
+as in the original lemma.
+
+- The period construction has supplied a definite pair with
+  trivial archimedean types and nonzero period. Its rank-seven
+  representation π₁ has, at all good places of k, standard
+  parameters of Ξμ⁻¹ plus one. Here Ξ is a regular algebraic
+  conjugate self-dual cusp of GL₆ over F with doubled arguments
+  7,5,3,−1,−3,−5 at each selected embedding. The unitary
+  character μ has local infinity type z/|z| there. At a fixed
+  completely split t the inertia of Ξ comes from a primitive
+  residue character of degree six, with μ unramified.
+- The packet construction gives concentration and integral
+  freeness after localization at the split character and its
+  adjoint, the split polynomial, and comparison at 29. The
+  moving rational prime p is distinct from 29 and t, splits
+  completely in k, is inert in M and is outside the fixed
+  support. At its chosen k-place the six nonsingleton roots
+  avoid the residue prime field. In particular p+1 is a unit
+  under the order condition of the moving-prime choice.
+- We use the common split and inert unramified doubling
+  calculation of the period argument and the usual compact
+  quotient Matsushima and comparison inputs of the packet.
+  This note checks the odd specialization and passage from
+  the incidence class to a global functional. It does not
+  infer the existence of the preceding automorphic data from
+  the elliptic image alone.
+
+Under these inputs Jf₁ in the adjoint residual localization is
+globally G_F-fixed. Its cup product gives an integral functional
+on the original localized degree-six cohomology, with the
+specified good Hecke action. The proof uses no bound on a
+moving global Hecke denominator.
+
+* Fixed support, components and the returned Frobenius
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-27941fb73f7c
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Use the initial support containing 2,3, the bad primes of E
+and ramification of M, with 29 kept as a distinguished good
+prime. After choosing k include its ramification, the levels,
+the conductor of the splitting character and all additional
+finite choices, including t and any ideal class representatives.
+Take rational supports with all their prolongations. None of
+these latter primes needs to have been imposed as split before
+choosing k. Choose p last, outside this fixed set. For comparison
+of unramified products omit all places over p. In identifications
+of two occurrences in a full finite part one must keep *every*
+finite place, including those over p, 29, the ramified places of
+M and the old level. The two comparisons serve different purposes.
+
+LTXZZ =1912.11942=, Definition 3.2.1 and Definitions 3.3.2–4,
+give the relevant signatures and the very special inert test.
+F is Galois and contains M. Its reflexive closure is F and
+the real reflex field is k. The real local degree at the chosen
+place is one. For the CM type induced by the chosen embedding
+of M the compositum in Notation 3.3.6(4) has completion the
+unramified quadratic extension of Q_p. Thus the return uses
+q=p². It does not raise p² to the number of real places.
+
+Change one real signature to (6,1), retaining (7,0) at the
+other 28 places. The local change at the selected p-place is
+the length-one lattice in Definition 5.2.6, with self-dual
+lattices at every other place over p. This is exactly the
+one finite compensation for the one real change. Relative
+dimension six and strict semistability follow from Theorem
+5.2.5. Projectivity follows by its part (1) and Remark 5.2.8
+since k differs from Q. That remark also preserves good
+reduction at each of the 28 other places over p. No additional
+singular place is introduced in the odd argument.
+
+For the auxiliary scheme use the selected open-and-closed T_p
+of Definition 3.5.4, rather than assuming transitivity on all
+polarization classes. Its stated action has stabilizer
+T₀(Z_(p))K₀^p. On a geometric fibre a tuple indexed by the
+resulting torsor is invariant exactly when it is transported
+from one entry. This is an exact functor on these indexed
+families, also modulo powers of the uniformizer, by evaluation.
+All traces use one representative of each orbit of components
+(Definition 3.5.8). Identity (5.2) puts the action on the
+auxiliary factor alone, and Lemma 5.2.7 compares its invariants
+with the generic Shimura cohomology equivariantly. These facts
+explain why a component character or division by a group order
+does not enter. They do not allow passing to the cohomology
+of a single connected component. The separately adjoined CM
+line of the packet proof contributes the constant function
+on its finite torus set. Its value one at each index also
+requires no division. Keeping these two constructions separate
+is important when a cardinality is divisible by 29.
+
+Constructions 5.3.6 and 5.4.6 identify the circle and bullet
+labels with the definite sets times the auxiliary indices.
+Frobenius acts trivially on the definite sets. For the middle
+cohomology one must additionally identify the descent on the
+Fermat hypersurface. In the tensor representative A₀ ⊗ L_g
+of =06c-odd.tex:99–133= the local lattice and Hom frame
+remain fixed on return. Indeed only the A₀ factor changes,
+its quasi-isogeny acts tensored with the identity, and return
+changes the auxiliary away level. Construction 5.6.1 uses
+the local Hom lattice. In the subbundle description of
+Theorem 5.3.4 the remaining line from A₀ changes the defining
+Hermitian equation by a scalar. The projective coordinates
+thus have ordinary residue-field descent. A diagonal basis
+and the finite-field norm identify the hypersurface with
+the degree-(p+1) Fermat over F_q. Additional embeddings do
+not enter the distinguished de Rham summand.
+
+For rank seven the norm-character count in =06c-odd.tex:134–153=
+gives geometric trace (−p)^5 times the primitive middle Betti
+number. Purity forces every eigenvalue to be (−p)^5.
+Arithmetic Frobenius after twist three has eigenvalue
+q³/(−p)^5=−p. Lemma 5.6.2(2) supplies integral freeness.
+Hence Φ−1 has a polynomial inverse on this group and its
+stable subquotients. Scalar eigenvalues suffice, with no
+semisimplicity assertion.
+
+* Integral incidence and full finite parts
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-27936745da97
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Use u=p+1, P the odd circle-to-bullet operator and C its
+transpose. For the definite adjoint vector f₁ use the
+incidence column (CP f₁,u²P f₁). The maps and degrees are
+those of Construction 5.8.3 with r=3. Lemma 5.9.2(3),
+composed with C, kills the Gysin input on the bullet since
+the two coefficients give −u²CP+u²CP. By integral duality
+on the free intersection this yields zero restriction of
+the column class. Proper base change and Mayer–Vietoris give
+the lift with circle value zero. The ambiguity lies in the
+image of the preceding middle group with eigenvalue −p.
+Correcting by the polynomial inverse gives a unique Φ-fixed
+lift. The auxiliary indices and the Tate twist are part of
+this construction.
+
+At common neat level away from rational p the two maps of
+a Hecke span change the away frame by translation and
+refinement. The marked modifications are at p and carry
+the same away frame. Pullback lifts each mark and trace
+sums its lifts. These identifications give compatibility
+with incidence restriction and Gysin by base change and
+proper pushforward, also for the two old projections at
+ramified primes. Uniqueness transports the lift. Use
+Definition 3.1.11(2), the functoriality in (5.2) and
+Constructions 5.3.6, 5.4.6, 5.8.3. This is full away
+equivariance, including at 29. No equivariance at the
+changed p-level is inferred.
+
+The incidence pairing of Proposition 5.8.6 sends this
+column to (0,P T₁^∘ f₁) by Lemma B.4.4. Top trace is the
+sum over the two vertices since the intersection is of
+dimension five and smooth-open point sections compute each
+top trace. Thus J*J=u² CP T₁^∘. By Proposition B.4.3 the
+two factors after u² have eigenvalues
+
+  p¹² ∏(β+β⁻¹+p+p⁻¹),    p¹² ∏(β+β⁻¹−2)
+
+over the three reciprocal pairs. A zero on reduction would
+require β=−p, −p⁻¹ or 1. These are excluded. This proves
+nonvanishing even for a vector isotropic under the bilinear
+counting pairing.
+
+In characteristic zero take the isotypes for the entire
+finite Hecke algebra at the raised level. Compact quotient
+unitarity and Matsushima give semisimplicity of the action.
+The isotype projections commute with G_F by rationality over
+F of the unitary correspondences. An irreducible finite part
+with level vectors is determined by its simple Hecke module
+by compact induction and generation by those vectors. Thus
+all occurrences in one such summand have identical finite
+parts. For a summand W receiving Jf₁, its finite part away
+from p must equal that of the chosen dual definite vector.
+This follows by full away equivariance, with conjugation of
+the two period vectors as in =06c-odd.tex:18–34=. The split
+residual localization alone would not imply either comparison.
+In particular one may not identify two unrelated old twists
+merely by matching their unramified polynomials.
+
+* The pole and one rational six-space per occurrence
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-279274ea488a
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Make X skew-Hermitian by an imaginary scalar with the chosen
+real signs. A single element of M of the desired imaginary
+sign at the selected embedding works with the induced CM
+type. The group is anisotropic over k by any compact place.
+Use the double of X, rank 14 and split rank 7, the trivial
+splitting on it and a fixed additive character. Compactness
+of the source quotient allows taking residues after pairing
+with the conjugate first and original second vector of each
+occurrence τ. An isotropic seven-plane of the double has
+injective projections to the two anisotropic summands, so
+the rational orbit is the graph orbit.
+
+The unfolded good-place ratio is
+
+  L^S(s+1/2, Ξμ⁻¹) ζ_F^S(s+1/2)
+  / ∏_{j=1}^7 L^S(2s+j,η^(7−j)),
+
+up to simultaneous dualization, where η belongs to F/k.
+Here S denotes the enlarged omissions including p. The
+inert line recurrence of the even doubling calculation has
+middle dimension N−2 and modulus Q^(−2(N−1)j) on a line
+of valuation j over residue size Q. For x=Q^(−2s−1) its
+remaining factor is
+
+  (1+Q^(−(N−2))x)(1−Q^(−(N−1))x)/(1−x²).
+
+The numerator gives the two new denominator corrections at
+odd N. The denominator cancels the geometric-series numerator
+when summing x^|j| against the inducing character. At N=1
+the standard root one contributes the reciprocal of 1−x
+and the first denominator cancels it. This checks the
+odd endpoint, including good inert factors. The split
+calculation is insensitive to parity. At s=1/2 every
+denominator argument is at least two. Ξμ⁻¹ is unitary
+cuspidal with central character trivial on positive diagonal
+reals by its arguments. Apply Brumley, Theorem 5, to this
+rank-six representation and the trivial rank-one one,
+taking conductor bound sufficiently large and spectral
+shift zero. The ranks exclude a contragredient pair.
+The omitted factors at one are finite and nonzero by
+temperedness of Ξ and unitary twisting. Thus the partial
+zeta of F supplies exactly one simple pole. No uniform
+bound in the conductor or degree is needed.
+
+Use sections supported near identity in the graph chart
+at the exceptional finite places. At infinity keep the
+projection functions D_L and Q_L of =06c-odd.tex:329–352=.
+At the one U(6,1) the radial density is proportional to
+sinh(t)^10 sinh(2t), growing as exp(12t), and the graph
+factor D_L=cosh(t)^(−2) occurs with exponent Re(s)+7/2+4.
+At the pole the exponent is eight. This gives integrability
+on a neighbourhood. At each of the other 28 compact places
+D_L=1. Q_L peaks uniquely at the diagonal, so large powers
+give nonzero integrals by positivity of the real part of
+the normalized coefficient near identity and exponential
+suppression off that neighbourhood. Finitely many choices
+admit one common large power. The sections are compact-finite
+by polynomial dependence on the projections.
+
+Jiang–Wu, Proposition 2.7 and Proposition 4.2, give simplicity
+and square integrability for this Siegel induction. Their
+n=7, χ=1, εχ=0, j=3 and dimension parameter 6 give
+s₀=7/2−3=1/2 and unnormalized determinant exponent 4 over
+F. The compact-finite hypothesis was checked above. Select
+a discrete constituent ρ with nonzero restriction pairing.
+The residue is a homomorphism at s₀ by simplicity. At fixed
+level, compact types and infinitesimal character only finitely
+many discrete summands occur. Duality and complex conjugation
+embed the unitary quotient locally into I(−1/2,1).
+Jiang–Wu Proposition 3.4(1),(3),(5) gives its nonsplit
+local model by the oscillator for a Hermitian six-space Y_v,
+including at each real place. Their complex absolute value
+is the squared norm, by Remark 3.5.
+
+Corollary 4.3 of Jiang–Wu states a direct coherent factorization
+in this range. I prefer the following verification, since the
+split polarization in their p. 18 would require a change of
+model for evaluation at the origin. The convention for the
+absent second split form in GQT §5.5 also makes a literal
+argument via intersections there avoidable. Neither split
+image statement is needed.
+
+Choose one inert finite place and an oscillator test supported
+near a spanning tuple with an invertible six-by-six principal
+Gram minor. A nonnegative test with nonzero integral gives a
+nonzero section at the long Weyl element by Fourier transform.
+Take a pure automorphic vector in ρ with this component.
+It can be made nonzero at identity by rational weak
+approximation on the Cayley chart and translations at the
+other finite places. In detail, choose a point of nonzero
+value, then left multiply by a rational element putting its
+inert coordinate inside the stabilizer and its real coordinates
+arbitrarily close to identity. This simultaneous approximation
+works by density of the chart in every prescribed local open.
+One can remove the small real coordinates because the
+original point can first be varied over a fixed open of
+nonvanishing. Equivalently approximate only at the inert
+place and use smooth right translates at infinity.
+
+Fourier uniqueness on the compact quotient of the abelian
+Siegel radical gives a nonzero coefficient at a rational
+Hermitian matrix β. At each nonsplit place pulling the
+functional back to Schwartz space forces support on tuples
+with Gram matrix β by the radical character, in the same
+coordinates and additive normalization. Indeed one divides
+locally by the nonzero difference of two character values
+away from this locus and partitions a compactly supported
+test. At infinity the smooth oscillator map in the compact
+picture is continuous, with dense image in the closed smooth
+representation of its Harish-Chandra image by Hermite density
+and compact projection. Bernstein–Krötz Theorem 10.6 identifies
+that globalization with the smooth vectors of the constituent.
+The Fourier integral is continuous there by local Sobolev
+bounds on a compact set of representatives, with other
+factors fixed. Compactly supported smooth tests are dense
+in Schwartz space. Thus the support conclusion applies at
+the real places too. The inert test forces rank at least
+six, and representation by six-spaces forces rank at most
+six. Quotienting β by its radical gives one rational Y with
+the required local forms. At split places the form is unique.
+
+* Finite conservation and the 29 real signatures
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-27911153045b
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Freeze other entries in a nonzero restriction pairing and
+precompose with the local oscillator map. The radical in
+the conjugate first test is a submodule by translation,
+or by differentiation and compact action at infinity.
+It vanishes by irreducibility. At a nonsplit finite place
+one can therefore fix the second oscillator entry to get
+a nonzero map of the first oscillator to τ_v by smooth
+duality. At infinity this gives every required first compact
+type. One need not decompose the whole restricted oscillator.
+
+For two occurrences in the same full finite part, distinct
+six-forms at a nonsplit finite place would have distinct
+ordinary Witt classes by cancellation. Their enhanced
+classes on the split *double* have the same Kudla character,
+since evaluation at zero transforms by |det|³ with no
+extra character. This is Sun–Zhu (39) and Definition 4.5.
+Their difference is the unique nonidentity kernel element
+by Corollary 4.8. The restriction in (34)–(37), Lemma
+3.14(ii) and the definition before §4.1 carry it to the
+anti-split class on the first source. The hypotheses are
+nonarchimedean characteristic zero, quadratic field extension,
+nonzero skew-Hermitian source and the same additive character.
+The extra genuineness condition in §1.5 for symplectic
+sources does not apply. Proposition 1.6 and Theorem 1.10
+would force the two first occurrences of the common τ_v
+to sum to 2·7+2=16, whereas each is at most six.
+The contradiction applies at *all* nonsplit finite places,
+including ramified, dyadic and changed level. This explains
+why the supplementary splitting character in the earlier
+period construction must not be inserted into this double.
+
+For Y of signature (r,6−r), on the positive U(l) of the
+source the vacuum weight is det^(r−3). Each positive column
+contributes 1/2, each negative one −1/2, since one takes
+half the oscillator rotation and half the diagonal Levi
+rotation with trivial Levi character. The corresponding
+creation variables give r standard copies and 6−r dual
+copies, with other variables trivial on U(l). Compact
+projection of the Fock polynomials suffices by finite
+compact multiplicities in the induction. By Cauchy and
+dual Pieri at most r shifted entries are positive and at
+most 6−r negative. Reversing the complex structure reverses
+both roles and preserves the parity test.
+
+At each compact place l=7 and the required type is trivial.
+If r<3 all seven shifted entries would be positive and if
+r>3 all seven would be negative. Thus r=3 separately at
+all 28 compact places. At the distinguished place l=6.
+Contraction by the invariant Kähler form commutes with the
+Laplacian and finite Hecke action. Degree-four vanishing
+in the localized cohomology thus makes the harmonic
+degree-six forms pointwise primitive, also after projection
+to an automorphic occurrence. In bidegree (i,6−i) the
+primitive highest weight on U(6), up to duality, is
+
+  (1 repeated i times, −1 repeated 6−i times).
+
+Indeed determinant twist turns the exterior tensor into
+two copies of exterior degree i tensored together. Pieri
+gives the shapes (2^j,1^(2i−2j)) for max(0,2i−6)≤j≤i.
+After contraction the two degrees are i−1,i+1 and precisely
+the last shape is absent. Contraction is surjective by
+linear Lefschetz theory. At the endpoints the original
+tensor is already a line. Writing A=i or 6−i, the shifted
+entries are 4−r and 2−r with multiplicities A and 6−A.
+Only the following cases pass the two bounds.
+
+| r | allowed A |
+|---+-----------|
+| 2 | ≤2        |
+| 3 | 3         |
+| 4 | ≥4        |
+
+Thus odd negative index is equivalent to bidegree (3,3).
+For two occurrences the determinant ratio is a norm at
+every finite place by conservation and split uniqueness.
+At each of the 28 compact real places both determinants
+have the same sign. The quadratic product formula forces
+equality of signs at the last real place. Hence comparison
+at the distinguished embedding puts the weights of W(3)
+either all at zero or all away from zero, writing W here
+before twist. There is no factor of 29 in the Hodge
+dimensions or in this parity argument.
+
+* Exact weights and removal of extensions
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-27904d3e5f6c
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+For clarity write W from now on after twist three.
+LTXZZ deformation =2108.06998=, Proposition 2.3.3(1),(2),
+gives temperedness of Ξ and the semisimple Galois realization
+with the unramified compatibility and a weight interval.
+For the actual labelled weights use Allen =1411.7661=,
+§2.1.1 and Theorem 2.1.2(2),(3), with the same geometric
+Frobenius and cyclotomic weight −1. The polarized pair
+for Ξ has rank six and trivial multiplier, allowed since
+the CM sign is (−1)^6. If a runs over the doubled arguments,
+the infinitesimal character convention using the dual
+algebraic highest weight gives
+
+  λ_j+6−j=(5−a)/2
+
+as multisets. In fact the j-th decreasing argument divided
+by two is −λ_(7−j)+(7−2j)/2. Thus at a selected embedding
+the initial list is −1,0,1,3,4,5. Tensor with the algebraic
+character μ⁻¹|·|^(−1/2), of type z⁻¹ there and conjugate
+type at the other embedding. Its weights add 1 at the
+selected label and 0 at the conjugate one. Equivalently
+apply the same theorem in rank one with multiplier η|·|⁻¹
+over k. The norm pullback is |·|⁻¹ over F and its real
+sign is −1, as required. Twist by three. Both labels give
+−3,−2,−1,1,2,3. Dualizing preserves this set. The local
+normalization in part (3) cancels the exponent −5/2 by
+−1/2 and twist three at good places. Uniqueness by density
+matches the packet representation R. At t the correcting
+characters are unramified. A finite inertial action with
+six distinct characters has zero commuting nilpotent, so
+Frobenius semisimplification is sufficient for this use.
+
+By the split polynomial on the full finite summand and
+the rational split degree-one Frobenii, every g satisfies
+
+  (W(g)−1) χ_(R(g))(W(g)) = 0.
+
+Here χ is the characteristic polynomial. Indeed the
+unramified Hecke roots after twist are the singleton and
+the roots of R or its chosen dual. The set is conjugation
+dense over F since F/Q is Galois and higher residue degrees
+have density zero. Passing the identity to W semisimplified,
+the joint algebraic image with R is reductive. Its kernel
+on R consists of unipotents by the polynomial. A normal
+subgroup of unipotents is trivial in this characteristic
+zero reductive group.
+
+The (t⁶−1)/(t−1) power h of a tame generator acts on R by
+a scalar ζ of order t−1>6. It is central in the joint
+semisimple image. The polynomial leaves only 1 and ζ on
+the two summands of W semisimplified. Testing h^j g for
+j=0,…,6 forces the first summand to be trivial since
+otherwise R(g) would need seven distinct roots. On the
+second summand every eigenvalue is a root of χ_(R(g)).
+For a summand of dimension d this implies divisibility of
+χ_R^d by its characteristic polynomial in the representation
+ring. Monic division leaves virtual remainder coefficients
+with zero character on every g, hence zero by Brauer–Nesbitt.
+Apply the labelled de Rham weight character, an exact tensor
+operation on these constituents. The second summand has
+no weight zero by the preceding six-weight calculation.
+
+The nonzero fixed projection of Jf₁ has eigenvalue one
+on moving Frobenius. Since the six roots there avoid one,
+the first summand is nonzero. The Hodge alternative forces
+the second to vanish. On W itself every eigenvalue is now
+one. The annihilator at h has a simple root one, so W(h)=1.
+For any g choose j among 0,…,6 avoiding one on ζ^j R(g).
+The annihilator at h^j g then forces W(g)=1 as well.
+This last step treats extensions. Summing the contributing
+isotypes and using torsion-freeness gives integral G_F
+invariance. Cup product in degree six with twist three on
+both inputs has trace of twist zero. The adjoint convention
+for the counting pairing gives the claimed good Hecke
+character of the functional.
+
+* Source record and closeout
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-278f6d2b828d
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Directed readings of the following primary PDFs in the shared
+literature cache, with SHA-256 checked. Pins refer to theorem
+and section numbers in those versions. None was read in full.
+
+- LTXZZ arXiv:1912.11942v3, Definitions 3.1.11, 3.2.1,
+  3.3.2–4, Notation 3.3.6, Definitions 3.5.4–8, §5.2
+  through Remark 5.2.8, Constructions 5.3.6, 5.4.6,
+  5.8.3, Lemma 5.6.2, Proposition 5.8.6, Lemma 5.9.2,
+  Proposition B.4.3 and Lemma B.4.4.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+- LTXZZ deformation arXiv:2108.06998v1, §2.3 through
+  Proposition 2.3.3.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- Allen arXiv:1411.7661v2, local conventions and §§2.1.1–2.
+  =3674da657a12c0f7843aba5078560ebb18f4b3e571b5be5449b9d7b423ca9879=
+- Brumley arXiv:math/0306052v4, conventions on p. 2 and
+  Theorem 5 on p. 13.
+  =187b6c75119b91a46ca88d8dd3c608ae1fb44059bce47abbefe272295976ebb0=
+- Jiang–Wu arXiv:1409.0767v3, Propositions 2.7 and 3.4,
+  Remark 3.5, Propositions 4.1–2 and Corollary 4.3.
+  =37e4ccc0ce8731ee21a3fd8c189c500a48b96d0c06beb87e895b3b1cf5a3b74d=
+- Sun–Zhu arXiv:1204.2969v3, Proposition 1.6, §1.5,
+  Theorem 1.10, (34)–(37), Lemma 3.14, §4 introduction,
+  (39), Definition 4.5, Lemma 4.6 and Corollary 4.8.
+  =dbd11f450840ecf3b33cec57b22b9bc37ff80d11da000c55743429a43c402676=
+- Bernstein–Krötz arXiv:0812.1684v3, definition of good
+  at §6 and Theorem 10.6.
+  =f5f2e79d87532c9ac46389d7eb1606e0301eac0ba7c7972ab628e278e091ca3e=
+- Gan–Qiu–Takeda arXiv:1207.4709v3, §5.5, §6.4
+  Proposition 6.2(i), cross-check only.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a27cec-17a2-7260-b489-278e46694ca2
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+The extra real signatures, auxiliary component character,
+full finite agreement at bad primes and exact zero-weight exclusion
+are accounted for in this implication. No additional odd
+functional hypothesis surfaced. The proof needs common
+finite parts only within an isotype. The preceding period
+and packet hypotheses, and the following graph comparison,
+remain separate gates. No direct nonvanishing conclusion
+about a fibre follows from this argument alone.
