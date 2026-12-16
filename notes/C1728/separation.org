@@ -1,0 +1,125 @@
+#+title: C1728 • Three different exact counts for the same Bayesian acquisition • 2026-12-15 • private
+
+* Result
+:PROPERTIES:
+:ID: org:01a27d45-8266-77e4-b2a9-0cd6358fed8c
+:ADDED: [2026-12-15 Tue 22:13]
+:END:
+
+Maximize with reference zero. For any positive integer b there is
+a two-level Pareto front with d=9b coordinates and n=12b points.
+The following counts are exact, writing H(y) for the volume gained
+by adding y and EHVI for E H(Y).
+
+| Quantity | Minimum |
+| local lower bounds (also overlapping upper orthants) | d+6^b |
+| disjoint axis-aligned integration boxes | d+12^b |
+| nonnegative product terms for H | d+9^b |
+| nonnegative product terms for EHVI | d+9^b |
+| signed product terms for H or EHVI | 2+9^b |
+
+A product has one arbitrary real function per coordinate. For
+nonnegative products each factor is nonnegative. For EHVI the
+coordinates are independent Gaussians, each factor sees only its
+own predictive mean, and the formula must work for all means at
+any one prescribed vector of positive standard deviations. The
+counts also hold when the scales vary as inputs. See [[file:gaussian.org][the fixed
+scale proof]] for the rank lower bounds and the sharp change under
+relative approximation. The boxes cover up to null boundaries.
+Nested arithmetic evaluates this family's exact EHVI with O(d)
+operations after univariate moments. The rank counts expanded
+sums only.
+
+* Encoding the front
+:PROPERTIES:
+:ID: org:01a27d45-8266-77e4-b2a9-0cd50edcf905
+:ADDED: [2026-12-15 Tue 22:13]
+:END:
+
+Use b copies each of the following two blocks. Inside (0,2)^d
+mark a coordinate high when above 1 and low otherwise.
+
+- A has four coordinates in two pairs. At least one pair must
+  be entirely high. The four maximal failing patterns have one
+  low coordinate per pair.
+- B has five coordinates. The set U of low coordinates must
+  belong to the downward closure of {12,34,5}, where 12 and
+  34 are edges and 5 is a singleton. The eight minimal forbidden
+  low sets are all two-subsets except 12 and 34. Indeed no
+  triple has all pairs allowed.
+
+For each maximal failing pattern of a single block create a
+site with 1 at its low coordinates and 2 everywhere else,
+including the other blocks. Distinct sites are incomparable
+as each has two ones. A point in the cube is undominated iff
+it succeeds in all blocks. Outside, the positive orthant is
+undominated as soon as any coordinate exceeds 2. Thus the tips
+are the d vectors 2e_i and the combinations of one minimal high
+success per block, with 1 at required coordinates and 0 elsewhere.
+These are incomparable, giving the stated count. Every upper
+orthant cover requires one orthant per tip by the meet test:
+two different tips have infeasible meet, also for nearby generic
+points just above them.
+
+* Partition count
+:PROPERTIES:
+:ID: org:01a27d45-8266-77e4-b2a9-0cd46b615b18
+:ADDED: [2026-12-15 Tue 22:13]
+:END:
+
+Within a binary block a subcube is an interval [U,V] of low
+sets under inclusion. A box partition induces a disjoint partition
+of the successful Boolean inputs. Choose one low and one high
+level per coordinate generically and consistently across boxes.
+The resulting finite grid avoids all faces and null errors.
+Each box intersects it in a subcube. Include also d points with
+one coordinate above 2 and all others low, reusing the low levels.
+No box can combine two such witnesses, or one with an inner
+success, since the meet has at most one high coordinate and lies
+in the forbidden interior for generic choices. This costs d extra
+boxes. Conversely a subcube gives a box by taking either half
+or the whole interval in each coordinate. Allocate the exterior
+tails by the first coordinate exceeding 2.
+
+In A there are three disjoint subcubes by the first successful
+pair, splitting the failure of the first pair in two ways.
+For a lower certificate in the missing-set description the
+successful low sets are the empty set, four vertices and the four
+edges between pairs. In B they are the empty set, five vertices
+and the two named edges. Four intervals suffice in B:
+[∅,12], [3,34], [4,4], [5,5]. In either block assign weight −1
+to the empty set, +1 to every vertex and zero to every edge.
+Every contained interval has weight of absolute value at most
+one, by inspecting its endpoints. The total weights are 3 and
+4. Product weights multiply on any global subcube. Hence at
+least 12^b intervals are needed and the product partition attains
+this number.
+
+* Why integration saves terms
+:PROPERTIES:
+:ID: org:01a27d45-8265-764e-b00d-7877c1becb06
+:ADDED: [2026-12-15 Tue 22:13]
+:END:
+
+For a deterministic coordinate let L be length covered in (0,1)
+below the candidate, J length in (1,2) and B=L+J. For independent
+predictions use the corresponding expected lengths. In either case
+0≤J≤L. The inner volume of a block is the sum over successful
+low sets U of ∏_{i∈U} L_i ∏_{i∉U} J_i. Volumes multiply across
+blocks. For A use the three partition products. For the five-axis
+block the inner volume equals
+
+  B_1 B_2 J_3 J_4 J_5 + J_1 J_2 B_3 B_4 J_5
+  + J_1 J_2 J_3 J_4 (L_5−J_5).
+
+The two edge terms both include the empty low set, so the last
+factor corrects that overlap and includes the isolated vertex.
+It stays nonnegative because both intervals have equal length
+and coverage is decreasing. This factor may decrease with the
+candidate. Restricting all factors to be monotone changes the
+model. This is where disjoint boxes spend an extra term.
+The exterior contributes ∏ A_i−∏ B_i with A_i the positive-part
+length or its expectation. It costs two signed products or d
+nonnegative products by the first exceeding coordinate. This
+proves all upper bounds. Keep the block formulas factored and
+use prefix and suffix products for the tails for linear work.
