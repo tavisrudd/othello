@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1702
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the C1700 targeted literature audit. Keep the work private.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 18:54]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 19:06]
+  Note: Prior geometric bound identified. Private claim ledger and dimension-dependent query comparison recorded. Priority remains open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,12 +39,21 @@ Audit priority of budget queries with and without winning loads
 
 Own notes/C1702 and lifecycle paths. Compare the oracle, target and bounds against the closest located results. Record depth and limits. No paper edits.
 
-* TODO Audit priority of budget queries with and without winning loads
+* DONE Audit priority of budget queries with and without winning loads
 :PROPERTIES:
 :ID: org:01a27c8e-59d6-726c-9f8e-e0337ff39d91
 :ADDED: [2026-12-15 Tue 18:53]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 19:06] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Check [[file:../C1700/report.org][C1700]] score and witness bounds, fixed layers and tie
 certificates. Test reductions to multiobjective optimization, membership
 learning and database queries before judging the remaining contribution.
+
+[[file:audit.org][Claim ledger and decision]] · [[file:transfer.org][Higher-dimensional comparison]]
+· [[file:search.org][Citation and search records]] · [[file:learning.org][Learning]] · [[file:database.org][Ranked queries]].
+Keep the oracle comparison private. The geometric upper order is prior.

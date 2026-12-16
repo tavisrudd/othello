@@ -1,0 +1,223 @@
+#+title: C1702 • Which budget-query claims survive? • 2026-12-15 • private
+
+* Decision and claim ledger
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb9bba5025a
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+Zero papers read end to end across the three screens. The comparison
+uses primary passages from ten distinct papers (five here, five in
+the two overlapping topic screens), plus abstracts, metadata and
+specified secondary attributions. See [[file:search.org][search and coverage]], [[file:database.org][database access]]
+and [[file:learning.org][exact learning]]. Interpretations below are ours. Proof target
+[[file:../C1700/report.org][C1700]] at d91726762. No priority assertion is cleared.
+
+The linear witness upper bound has a direct antecedent. Do not sell
+the problem as a new search geometry. The best case for a paper is a
+comparison of the information in two answers to exactly the same
+question, for the same unknown table and the same recovery target.
+The score-only algorithm pays to locate the winner. A second cost,
+certifying there are no undiscovered choices, can dominate both.
+See [[file:transfer.org][the dimension-dependent deduction and proof]].
+
+| Label | Claim | Standing in this bounded audit |
+| W | Linear number of witness probes, two resources | Treat the upper order and the splitting principle as prior. DK §4 even gives the related 2n−1 count. |
+| P | Exact 2K−3 with a cap K including skip | Keep as a minimax statement. The upper count alone is a small refinement. The same-transcript adversary and long finite-grid range carry the claim. No exact match located in checked passages. |
+| S | Θ(K log(1+N/K)) scalar probes in two dimensions | Strongest lead. No matching uniform bound located for unbounded integer scores using just value queries. Credit LP and E for minimization and frontier search. |
+| F | Fixed query sets in every dimension | Keep both together. The unrestricted-width Boolean specialization is close to known cover-free separation. The last forced layer and loss of a layer with witness feedback are the comparisons to test. |
+| T | Offline certificate with ties | Mandatory score maxima are closely related to co-Pareto probes. Keep the extra representative condition for full identities and distinguish it from value recovery. |
+| D | Large boxes in fixed dimension | The power of K in the witness bound is inherited from maximal empty orthants. The paired minimax bounds for a fixed oracle, especially value-only access, are a candidate synthesis. |
+| L | Returning the selected outside menu in the prefix paper | Separate question. This search concerned changing budgets and omitted any verdict on that variant. |
+
+Priority is open for P, S, F, T and D. None of these rows changes
+a verdict on =ordered-allocation-tests=. Its input is a hidden
+residual table with the experimenter appending outside menus. C1700
+instead probes capacities on one immutable set of hidden alternatives.
+The earlier paper's list counts are not an application of the bounds
+here. No private result has been added to a public file.
+
+* Closest direct evidence
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb81e532c51
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+All five PDFs below were read in part using pdftotext from the
+shared cache. Versions and passage limits follow. Citations of
+other works inside those passages are not independent checks.
+
+** DK • count and initialization
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb79fe3c7d7
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+Partial. Dächert and Klamroth, [[https://arxiv.org/abs/1305.5266v3][A linear bound on the number of
+scalarizations needed to solve discrete tricriteria optimization
+problems]], arXiv:1305.5266v3, cache arXiv:1305.5266 SHA-256
+e123e65d8f4707bf8374af0da624afa3c7343a23c31165d55105c9ce200ebf09.
+Title and abstract excerpts, §1.2 opening, §2 initial box,
+Theorem 3.15 statement and first proof paragraph, §4 discussion
+of (21) through the bound on pp. 32–34, selected §5 comparison
+and §6 conclusion. Published DOI 10.1007/s10898-014-0205-z used
+for citation counts and title metadata via zbMATH 1338.90369.
+The journal version was not used to confirm the formulas.
+
+Theorem 3.15 gives 3n−2 after initialization with ideal point and
+upper box. The more relevant §4 minimizes one coordinate under
+strict bounds on the other two. A nondominated optimum can be
+returned using a tie rule. The box in the optimized direction
+can be discarded, and choosing boxes by a stated minimum criterion
+yields the smaller 2n−1 count. The paper itself considers higher
+dimensions, faster updates and representative subsets in §6.
+
+To compare, form triples (−reward,x,y) and bound the last two
+coordinates strictly at b+1. A budget winner is a nondominated
+optimum. Known skip supplies the minimum loads, and one query at
+B gives the best score. An empty non-skip menu can be detected.
+Be careful about what n counts. The published problem family permits
+different initialization and termination conventions. Counting
+skip as a point gives n=H, where H is the true winner count.
+Modeling skip as the reply to infeasibility instead gives n=H−1,
+but the ideal nonempty loads need not be known. Substituting K−1
+for n to manufacture 2K−3 is not a valid lower-bound argument.
+The capped worst case in C1700 already forces 2K−3 on a menu
+having only K−1 winners including skip. With no promise, that
+instance costs 2H−1, precisely the older numerical scale.
+
+** KLV • why the exponent was predictable
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb677102ac3
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+Partial. Klamroth, Lacour and Vanderpooten, [[https://arxiv.org/abs/1502.06111v3][On the representation
+of the search region in multi-objective optimization]], arXiv:1502.06111v3,
+cache arXiv:1502.06111 SHA-256
+c1a69091658ac384f1e1cf7191b4af5327d6e7111f05f96e78f10c8ea29788e6.
+Title, abstract extracts, Proposition 2.6 characterization and proof
+opening, §2.4 orthants, §2.5 Algorithm 1 loop and solver count,
+§5.1 tight-bound paragraph, selected complexity and empirical remarks
+in §5. DOI 10.1016/j.ejor.2015.03.031 used as graph seed by title.
+No version transfer to the journal copy.
+
+The number of local upper bounds in dimension p is O(n^floor(p/2)).
+For three objectives the stated bound is 2n+1, attained in general
+position. Their Algorithm 1 analysis charges the discovered points
+plus the final local upper bounds. Upper orthant counts matter as
+much as outputs. Kaplan, Rubin, Sharir and Verbin, Efficient Colored
+Orthogonal Range Counting, secondary only via KLV §§2.4, 5.1 and
+bibliography, title and DOI 10.1137/070684483 also via SIAM indexed
+metadata. We give an elementary count in transfer.org so the
+deduction does not depend on unverified conventions in that paper.
+
+** TV and DFK • which coordinate is optimized
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb5b6f5bda5
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+Partial. Tamby and Vanderpooten, [[https://doi.org/10.1287/ijoc.2020.0953][Enumeration of the Nondominated
+Set of Multiobjective Discrete Optimization Problems]], 2020 Articles
+in Advance copy with [[https://www.lamsade.dauphine.fr/fileadmin/mediatheque/lamsade/documents/Rapport_HCERES/portfolio/pole1/NonDominatedMODO.pdf][LAMSADE wrapper]], cache 10.1287/ijoc.2020.0953
+SHA-256 c6af0f838686040e511942ab68425bdfc731e90cd2a7954b2500ab89b66480de.
+Wrapper opening, article metadata and abstract passages, §3.1
+Propositions 3–4 and Corollary 1 statement, §3.3 opening and §5
+opening. The method selects both a zone and a criterion. A budget
+oracle only permits optimizing the reward.
+
+Partial. Dächert, Fleuren and Klamroth, [[https://doi.org/10.1007/s00186-023-00841-0][A simple, efficient and
+versatile objective space algorithm for multiobjective integer
+programming]], published PDF via [[https://www.econstor.eu/bitstream/10419/314963/1/00186_2024_Article_841.pdf][EconStor]], cache 10.1007/s00186-023-00841-0
+SHA-256 751ab8d969cfabba83448555e21b95b873b06adbddc5777daca6c5bf0dad1e47.
+Title, §2 surrounding (3), §3 Theorem 2 statement and following
+reduction and Theorem 3 statement extracts and discussion, conclusion
+opening. The minimum-component rule can fix the criterion and saves
+a child zone on success. The freedom to vary objectives in TV is
+therefore weak grounds for claiming a new witness upper bound.
+
+** E • threshold queries and forced negatives
+:PROPERTIES:
+:ID: org:01a27c97-f5ed-762b-b309-8cb4c07abbde
+:ADDED: [2026-12-15 Tue 19:04]
+:END:
+Partial. Ehlers, [[https://arxiv.org/abs/1512.05207v1][Computing the Complete Pareto Front]],
+arXiv:1512.05207v1, cache arXiv:1512.05207 SHA-256
+38646f7d2cfa7beee10ab67aeabf491d88adefba0b94244d5ebd645fe9df8d0b.
+Title and abstract, Algorithm 1 opening and explanation of Algorithms
+1–2, §§ on cost around Lemmas 5–7 including Lemma 6 proof and
+sparse block hypothesis, conclusion. No later version assumed.
+For monotone feasibility on a grid, the bound charges binary search
+along every axis per Pareto point plus the co-Pareto set. Lemma 6
+forces every maximal infeasible query in the unrestricted class.
+The conclusion explicitly distinguishes sparse and dense regimes.
+
+Apply this to feasibility at (b,−v) meaning score(b) ≥ v. An exact
+score query supplies every threshold answer at b at once, even if
+the score range is unknown. Consequently the old query lower bound
+does not transfer wholesale. Maximal negative threshold points do
+project to T in C1700 for a suitable finite threshold grid. A
+disjoint-area charge replaces a per-axis binary search on the full
+side length. The band adversary ensures an exact score still conveys
+at most one bit on that hard family.
+
+Abstract/metadata only. Bakhirkin, Basset, Maler and Requeno,
+[[https://hal.science/hal-02125140][Learning Pareto Front From Membership Queries]], OpenAlex W4288284987
+indexed 2019 HAL abstract, version unspecified. It describes an
+approximation on the continuum. No exact bound inferred.
+LP, the database comparison and the Boolean specialization have
+individual source records in database.org and learning.org.
+
+* Bounded adjacent-result pass and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c99-c73a-71f9-9ada-ad42e9e2e6ef
+:ADDED: [2026-12-15 Tue 19:06]
+:END:
+The old linear upper bound closes that proposed headline. Retain
+the capped adversary and finite-grid constructions, with full credit
+for the earlier geometric count. Bounded extraction considered the
+DK conclusion and adjacent references in §4, its forward screen A,
+the KLV discussion of higher dimensions, DFK's selection rule and
+E's dense-case qualification. Three questions, in order of value.
+
+1. What is paid for locating a load rather than excluding another
+   winner? Checked by mapping all residual maxima into one higher
+   dimension. The proof in transfer.org shows that the old exponent
+   survives even with the objective fixed. A hidden product of
+   staircases forces it. On polynomial side lengths at least K the
+   logarithmic advantage in two dimensions disappears in fixed
+   dimension at least three. A separate reader checked the injection,
+   recurrence with simultaneous events, product lower bound and
+   long-axis estimate. No measured consequence follows.
+2. Is the coverage lower bound just a count of the answers returned?
+   No. On two resources with boxes large enough, C1700 forces 2K−3
+   points on an input with K−1 winners. A different menu can change
+   just one answer. DK §5.1 reports the upper count being met by
+   their algorithm in their experiments. That observation does not
+   quantify over arbitrary deterministic black-box strategies. With
+   ties, merging score levels can reduce the number of mandatory
+   points. Keep C1700's certificate conditions alongside this claim.
+3. Which point queries work without adaptation? The top-layer argument
+   is clean, but the Boolean overlap is substantial. Keep as a short
+   structural consequence pending a deeper unrestricted-width check.
+   No independent paper or general learning-system claim.
+
+The alternate viewpoint explains the exponent and the role of the
+co-Pareto boundary. Remaining uncertainties are priority, the dense
+end of the finite grid for d≥3, and the sharp two-dimensional constant
+outside the proved range. Most useful next step before manuscript work
+is a directed adversarial comparison against the strongest exact
+learning and enumeration results. Check the specific feedback allowed
+and distinguish oracle lower bounds from a count for one algorithm.
+No new implementation or public scope. No incidental observations
+outside the assigned questions. No automatic successor allocation.
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27c99-c73a-71f9-9ada-ad41241cbba2
+:ADDED: [2026-12-15 Tue 19:06]
+:END:
+Treat this as the first private ledger for these claims. Checked
+the earlier paper's main.tex, README and C1692 records, portfolio
+README and abstracts, work-summary snapshot and recent-advances note
+for the C1700 claims. No dependent priority statement located. No
+changes there or to C1700's mathematical record. Keep the distinct
+claims and their evidence here. MathSciNet, general Google Scholar,
+unresolved graph gaps and unchecked publication versions preclude a
+strong absence claim. Reads remain selective. No draft or release.

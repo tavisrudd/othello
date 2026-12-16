@@ -1,0 +1,174 @@
+#+title: C1702 • what the older orthant counts imply • 2026-12-15 • private
+
+* Same cost for certifying absence, different cost for finding a load
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-617b9300e6e3
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+Our deductions for [[file:../C1700/report.org][C1700]], not claims about earlier authors.
+See [[file:audit.org][claim ledger D and source depths]] for DK, KLV and E. Respectively
+these refer to the three-objective search count, the empty-orthant
+bound and enumeration with threshold answers.
+
+Fix d≥2. Budgets are the product of [0,B_i] in integers. Put
+N=∏(B_i+1) and h=floor((d+1)/2). Assume each B_i≥K≥2.
+The hidden menu, known free skip, fixed strict-subload preference
+and cap K on the number of distinct winners including skip are
+as in C1700. The target for both experiments is just the entire
+score table. Count deterministic adaptive queries in the worst case.
+Constants below may depend on d. Positive integer rewards suffice.
+
+| Returned information | Query cost |
+| Score and winning load | Θ(K^h) |
+| Score alone | Θ(K^h + K log(1+N/K)) |
+
+The upper bounds hold without the side condition, and can be
+capped by N−1. C1700 proves the sharper two-dimensional result
+throughout the entire density range. The side condition here makes
+room for the higher-dimensional product adversary. These are query
+counts, without a computational or storage bound.
+
+** A direct count by adjoining time
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-617acb976401
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+Maintain the unassigned downset of budgets. Query and cache its
+maximal points. Choose a maximum b giving the highest remaining
+score. Stop if this is zero. A witness query gives a winning load p
+at b. Under the score oracle decrease each coordinate of b as far
+as possible, in turn, while retaining its score. This gives a
+coordinatewise minimal p with that score. In either case p is a
+strict generator. Indeed, a strict subload scoring equally would
+beat the selected option at b, and in the scalar procedure a
+coordinate once minimized stays minimal by monotonicity.
+
+Assign this score throughout the remaining upper cone of p and
+remove the cone. No remaining point could have higher score, as
+every point was below some queried maximum. The sequence p_1,...,p_m
+of removals has length m≤K−1. Each removal uses a different generator.
+One can ignore the cap in this algorithm.
+
+Adjoin an integer time coordinate 0,...,m. In the product box
+place points (p_i,i) for i=1,...,m. A point (b,j) avoids their
+upper cones exactly if b survives after j removals. For each budget
+that is ever maximal among survivors, let j be its last surviving
+time. Then (b,j) is a maximal point avoiding the lifted cones.
+Conversely any such maximal point has b maximal at j with that
+last surviving time. This is a bijection since a maximum stays
+maximal until covered. Include a final look at the remaining maxima
+and count the known origin as a possible free observation.
+This counts distinct boundary probes, before scalar minimization.
+
+Thus the usual maximal empty orthants in d+1 dimensions control
+the whole run. Equivalently, replace each discrete upper corner by
+its coordinatewise successor as a strict threshold, with caps one
+past the grid. A site lies in the open lower orthant precisely
+when its coordinates are at most the original corner. The time
+coordinate handles ties without perturbing the physical loads.
+
+** Elementary check of the inherited exponent
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-6179a40f8fff
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+Let C_p(n) be the largest number of maximal survivors after at
+most n upper cones have been removed from a p-dimensional finite
+box. C_0 and C_1 are at most one. Sweep the last coordinate in
+increasing order, inserting projected cones in p−1 dimensions when
+their last coordinate is reached. Simultaneous events may be
+serialized for an upper bound. Each maximal survivor in dimension
+p projects to a maximum seen during this sweep, with the last
+coordinate determined by the last surviving slice.
+
+There is one initial maximum. A newly maximal budget was below
+an old budget just removed. At least one upper unit neighbor was
+removed, so one coordinate equals the inserted load there minus
+one. On that slice the new cone is inactive. Its other coordinates
+must form a maximal point avoiding the projections of the earlier
+cones active on the slice. Therefore
+: C_p(n) ≤ 1 + (p−1)n C_{p−2}(n).
+This gives O((1+n)^floor(p/2)) by induction, independently of ties.
+For p=3 this is 2n+1. This argument rederives the previously known
+order in KLV §5.1. No priority claim for the recurrence.
+With p=d+1 and n=m the witness upper bound follows.
+
+In the score algorithm let A_i be the number of points in [p_i,b_i].
+Exponential steps downwards in each coordinate followed by binary
+search use O(d+log A_i) probes. The rectangles are disjoint since
+each lies in the current downset and is entirely removed. Hence
+∑ A_i≤N. Concavity gives O(K log(1+N/K)) additional probes, also
+when the table has no positive cells. This completes the upper bounds.
+
+** A forced Cartesian product
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-61788cd05a29
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+For large enough K set t=floor((K−2)/h), and split the axes
+into floor(d/2) disjoint pairs and possibly one spare axis.
+For each pair include the t options whose loads on it are
+(i,t+1−i), i=1,...,t, and zero elsewhere. Pay each 2t+2.
+On an odd spare axis include options using j units, paying 2j
+for j=1,...,t. All options fit somewhere. The total number
+including skip is ht+1≤K−1.
+
+Avoiding the high options on one pair leaves t+1 maximal budgets.
+They are (0,B_second), (i,t−i) for 1≤i<t, and (B_first,0).
+Take their product over the pairs. On the spare axis, if present,
+choose a right endpoint of a score level, namely 0,...,t−1 or
+its full capacity. This gives (t+1)^h nonzero budgets. At each
+one any strict increase in the budget raises its score by at least
+two. This remains true even when several coordinates increase.
+
+At any one of these budgets insert one additional option of that
+exact load paying one more than its current score. It affects only
+that budget, preserving all other answers, including the winner.
+All such variants satisfy the cap. The original transcript must
+visit every one of those budgets. This gives Ω(K^h) even with
+witnesses. For bounded K use the comparison of skip with one
+option at the top. This is a black-box version of the familiar
+product lower construction for empty regions.
+
+** The scalar surcharge
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-6177045d00a5
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+For d=2 use the C1700 band proof. For d≥3 let L be the largest
+capacity. Place K−1 increasing positive rewards along this axis
+with one independently chosen threshold per consecutive disjoint
+band in 1,...,L. Give all other coordinates zero load. A probe
+sees at most one bit since all earlier thresholds are passed and
+all subsequent ones are out of reach. With balanced bands this
+forces Ω(K log(L/K)) comparisons when L/K≥4.
+For smaller ratios that term is O(K). Since
+: log(1+N/K) ≤ O_d(1+log(L/K)+log K)
+and K log K is O(K^h) for d≥3, the two lower bounds together
+give the sum to within a dimension-dependent constant. Different
+families suffice for a worst-case statement. This proof does not
+transfer a lower bound for a weaker threshold oracle.
+
+* Consequences and limits
+:PROPERTIES:
+:ID: org:01a27c98-b56c-73b6-87a4-6176a29c5b76
+:ADDED: [2026-12-15 Tue 19:05]
+:END:
+In d=2 the load advantage can grow logarithmically. In fixed d≥3
+on boxes with K≤B_i≤K^c for fixed c, both experiments cost Θ(K^h).
+For example in d=3 a t-option antidiagonal together with t cheaper
+steps on the third axis already forces (t+1)^2 probes with K=2t+2.
+The two dimensions and three dimensions differ even though the same
+reconstruction algorithm works in both. This is a statement about
+worst cases over the class. It gives no bound on the speedup for
+a given instance or on the money value of a particular witness.
+
+The fixed count in C1700 still applies. For K≥d+2 it requires all
+N−1 nonzero budgets even with witnesses. One can make that contrast
+large without making reward magnitudes drive the bound.
+
+A separate reader checked the time lift, endpoint insertion and
+the long-axis estimate against the classical exponent. The elementary
+recurrence supplies an internal check. Open tasks include thin higher
+dimensional boxes, simultaneous dependence on d, access to labels
+when choices tie and the actual benchmark of interval reuse.
