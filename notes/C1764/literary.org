@@ -1,0 +1,84 @@
+#+title: Literary referee report — channel-information-profiles
+#+date: 2026-12-16
+
+* Cold inference and coverage
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68bc0a1783a6
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+Can one joint law of two dependent words realize a prescribed list of fractions of shared information after independent observations? I read this as a paper for information theorists interested in comparison of channels, secrecy and single-letter criteria. A reader from statistical decision theory will also care about what a tie implies for the two experiments.
+
+The principal result (thm:profiles) makes the less noisy order the entire obstruction in closure, with exact finite realization in relative interior and throughout the deterministic case. Construct approximate upper-set indicators by hiding a separate parity share from each excluded receiver. Vary the secret entropies continuously and correct the residual error by a fixed point. The memorable consequence at the boundary is that a comparable pair can tie at every interior fraction as soon as it ties at one. Two channels admit a characterization, with the opposite-endpoint condition still quantified over lengths. Multiple comparable interior ties for a longer list are outside that characterization. There is no positive rate requirement.
+
+I read main.tex, finite.tex, rank.tex and README.md at 74829c7b3 in papers/channel-information-profiles. I inspected main.pdf by page breaks and rendered thumbnails across all 18 pages, sufficient for layout and hierarchy, insufficient for glyph-level typography. I used papers/style-guide.md and the literary referee prompt. No prior reports, charter, calibration, venue, external source checks or independent proof audit enter this reading. Reviewer model unverified. The managing editor should attach the run record separately.
+
+* Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68bb2a6702a5
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+The paper turns a simultaneous optimization problem into an order problem, then asks what happens when approximation ceases to suffice. The sharp cut test gives an immediate reason to care about simultaneous realization. The exact part has independent appeal. It distinguishes testing an observed law from constructing a law and shows how even a four-letter example can require exponentially long words. The contribution is persuasive on the manuscript's account of the literature. I offer no independent priority judgment.
+
+* Correctness, provisional
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68ba4241f269
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+I assumed the claims for this literary assessment. I found one inference worth routing to the mathematical editor in thm:local, below. The distinction between an existence characterization and an effective decision is present in the abstract and cor:two. The signed result makes its genericity hypothesis explicit and the final matching sentence preserves the exceptional case.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b938c5dc69
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+The question title earns its breadth. The parity example and the first theorem fit on page one. The binary symmetric channel then explains why the boundary merits most of the remaining paper. Section 2 moves cleanly from one receiver to many, with the exact identity row explaining why varying the priors leaves the denominator under control. The short cut proof reads at the right speed. In Section 4 the proof of necessity for loss slows down precisely when single-site conditional independence becomes dangerous. The product support argument earns every line.
+
+The second half asks progressively narrower questions. Its most elegant return to the main problem is the paragraph after lem:layers, identifying the shortest witness with the least possible maximum block length. I would retain that paragraph even in a shorter version. The ending gives the signed relaxation a concrete cost through the star example. The manuscript can end there.
+
+* Major comment by priority
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b82f94cbd2
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+1. Proof clarity, important and local. In thm:local (p. 7), “As in Theorem” sends the reader to an endpoint argument where kernel inclusion was conditional on failure of a test. Here the hypothesis is the less noisy order alone. Explain why a row annihilating B splits, after normalization of its two parts, into two input laws indistinguishable at B and hence at A by applying the order to their selector. This is exactly the link needed to justify the real factorization. Keep the distinction between the algebraic use of T and the stochastic use of K,L. The risk of leaving the link implicit is that a reader assumes degradation. A broader discussion of comparison orders would distract.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b7843356d5
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+1. Audience guidance, moderate. The last introductory paragraph before related work lists later cases but leaves the reader to infer where general finite classification stops. Substitute a statement of the scope of thm:ends and cor:two for part of that inventory. Preserve the unresolved length quantifier and avoid implying that incomparable equal coordinates are excluded. The README already supplies a section map.
+2. Economy, low. The transition to Section 5 on p. 10 precedes cor:binary-input. Move it below that corollary or fold it into the Section 5 opening. Keep the reminder that D(A,B) is the outstanding condition.
+3. Navigation, low. The heading “Rank two” (p. 14) makes the reader recover which channel has low rank and why the overlap graph appears. Identify the rank restriction on the private observation in the heading or opening, retaining the distinct-row hypothesis and degree condition. The deletion theorem statement breaks across pp. 12–13. If pagination changes, try to keep the test and stopping criterion together without adding whitespace elsewhere.
+
+* Passages to protect
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b6c538d447
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+- The coupling down column B in Section 2.2 explains in one action why the other shares can stay fixed. This is the step that made me want to read the exact version.
+- “Why two pairs?” makes a quantifier visible through four letters. Keep it before the proof. The displayed parity density in the low-retention argument then shows how an arbitrarily weak dependence survives exact tying.
+- The copying of the two tails with noise off in lem:layers is the most delightful move in the paper. It makes an exact equality tangible after several pages of information inequalities. The two-block exchange in the last case of thm:rank-two similarly deserves its display.
+
+* Opening architecture and editorial recommendation
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b5dcacd565
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+Keep the parity experiment, normalized fraction, order and theorem in that order. Use the paragraph following the theorem for the common secret and continuous correction. Let the binary symmetric example introduce the finite boundary, then distinguish endpoint tests from comparable ties and indicate precisely which lists they settle. Leave the later graph cases to their sections.
+
+I recommend minor revision. The main route works for a specialist and the adjacent reader has concrete examples at the changes of language. The kernel inference and scope sentence merit attention before sign-off. No larger restructuring or extra background seems warranted. Charter comparison awaits a separate calibrated pass.
+
+* Calibrated follow-up at 74829c7b3
+:PROPERTIES:
+:ID: org:01a28022-921a-74e6-ad64-68b44273ade7
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+Same reader, following the cold report. I compared the C1764 and C1759 briefs and read the three cited passages in cached text extractions. This was a check of writing choices only. No comparison of baseline PDFs or independent claim map review.
+
+The title, parity opening and pace fit the intended IEEE Transactions on Information Theory reader. Makur and Polyanskiy (275–285) relate the information difference to concavity and tensorization. Here the explicit orientation at first use earns its place before the conditioned comparison. Zou et al. (279–294) separate decoding and leakage ahead of their rate bound. The row and column construction makes both obligations concrete for a single bit. Rassouli and Gündüz (193–222) pass from independence to a difference of conditional laws in one kernel. The credit after thm:ends and the distinction between usefulness and full recovery are well placed.
+
+- Proof explanation. Retain the request for the short kernel implication in thm:local. The privacy passage illustrates how little space that step needs.
+- Primary reader. Section 4 delivers the intended split between testing and prescribing, including exact adjustment of J. Keep the scope sentence request, with no additional inventory of endpoint cases.
+- Adjacent readers. The decision-problem gloss and the example with raw Z identify what can be simulated. The definition of separation in Section 6 distinguishes overlap from its complement for combinatorialists, an audience I missed in the cold inference.
+- Redundant defenses. No further discussion of capacity, prior work or skewness belongs here. The heading and pagination suggestions remain optional. The approved scope calls for no further expansion.

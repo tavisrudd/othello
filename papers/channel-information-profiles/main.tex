@@ -101,18 +101,18 @@ each side independently. The reverse is also possible
 law. When we can choose the law, Theorem~\ref{thm:ties} decides
 whether the observations can tie at any given interior value.
 
-Theorem~\ref{thm:ends} separates exact requirements at zero and one
-from intermediate values. Requiring both endpoints brings in the
-following problem. Can one transmit a bit with zero error to one
+For any finite list and $x\in P$, the tests in Theorem~\ref{thm:ends}
+suffice unless distinct comparable classes tie strictly between zero
+and one. For two channels the tie theorem fills this gap
+(Corollary~\ref{cor:two}). One condition still quantifies over block
+lengths. Can one transmit a bit with zero error to one
 observation while giving another exactly the same law for either bit?
 Wiese et al.~\cite[Eq.~(2)]{Wiese} require each possible output at the
 second receiver to be compatible with at least two messages. For a bit
 this means equal supports. Here we require equal probabilities as well.
-We give a finite decision in the deterministic receiving case,
-quantify the length required for binary observations, and treat
-a class of noisy receivers in Section~\ref{sec:rank-two}.
-Appendix~\ref{app:signed} gives an obstruction valid at all lengths
-for generic tables.
+We give a finite decision for a deterministic receiver and show
+that even with binary outputs the required length can grow
+exponentially in the description length.
 
 \paragraph{Relation to earlier work.}
 The coordinate projection problem comes from the upper-set cut
@@ -477,9 +477,12 @@ and the common first step. Lemma~\ref{lem:prior} gives $K$ and a
 reverse simulation. Interchanging sides gives $L$ and its reverse.
 
 Why can the two separately computed maps be used together?
-As in Theorem~\ref{thm:ends}, every row annihilating $B$ annihilates
-$A$, so $A=BT$ for a real matrix $T$. Write $T_R$ for its tensor
-power on the right. Multiplication of the first system by $T_R$
+If $cB=0$ for a nonzero row $c$, its positive and negative parts
+have equal mass. Normalize them to laws and let a fair bit choose
+between them. The $B$ output reveals nothing about the bit, so by
+the order neither does the $A$ output. Thus $cA=0$, proving
+$A=BT$ for a real matrix $T$. Write $T_R$ for its tensor power
+on the right. Multiplication of the first system by $T_R$
 gives $K^{\mathsf T}Q_{AA}=Q_{BA}$. Hence
 $K^{\mathsf T}Q_{AA}L=Q_{BB}$. Only $K,L$ are used for simulation.
 Data processing gives $x_B\le x_A$, so the two systems imply a tie.
@@ -540,7 +543,8 @@ tests. Here one can simply concatenate a visible shared bit of
 entropy $s$ and an invisible one of entropy $1-s$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:ties}]
-We first extract the two witnesses from a finite cut.
+Suppose a finite cut gives a tie. The first test uses only positivity
+of the common value. The second uses only that it is below one.
 
 \paragraph{Positive information.}
 Fix $V=A(Z)$. Choose a minimal subset of the left $A$ observations
@@ -674,9 +678,6 @@ arbitrarily small even after division by $T$. The same fixed point
 argument applies.
 \end{proof}
 
-This characterization still involves $D(A,B)$ at opposite endpoints.
-We turn to its length requirement in Section~\ref{sec:finite}.
-
 \begin{corollary}\label{cor:binary-input}
 On a binary input alphabet, if $A\le B$ and $A$ is nonconstant,
 then either the channels are Blackwell equivalent or $x_A<x_B$
@@ -689,6 +690,10 @@ the first witness in the proof of Theorem~\ref{thm:ties}. Since
 $p,q$ are then linearly independent, the two simulation equations
 give $AK=B$. The order and Lemma~\ref{lem:prior} imply equivalence.
 \end{proof}
+
+The characterization in Corollary~\ref{cor:two} still involves
+$D(A,B)$ at opposite endpoints. We now ask how long a witness
+for this condition must be.
 
 \input{finite}
 \input{rank}

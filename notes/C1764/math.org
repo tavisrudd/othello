@@ -1,0 +1,197 @@
+#+TITLE: Mathematical referee report on channel-information-profiles
+* Cold reading — summary and contribution
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-8814d8323d85
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+The first question (title and abstract) is simultaneous realizability of
+normalized retained dependence for fixed finite channels. I infer an
+information theory audience from the opening parity example and the
+auxiliary-variable comparison just before thm:profiles. Arbitrary finite
+words, independent uses on both sides and positive initial dependence
+are essential (eq:profile). The main theorem distinguishes closure, exact
+interior and deterministic exactness. The paragraph immediately after it
+gives the mechanism. Separate upper sets by sending one secret bit, vary
+entropies and use a fixed point to make interior coordinates exact.
+The abstract already promises more on ordered ties and warns that the
+two-channel boundary characterization can involve unbounded lengths.
+The introduction separates perfect privacy from support ambiguity and
+makes clear that no positive rate is required. I expect analytic proofs.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-8813b552807e
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+Cold mathematical read, C1764, revision 74829c7b38143b1406d8d2249b178bc08a34b8b1.
+Run path /root/astramath1764. Model unverified here. No named-model credit.
+I read main.tex, finite.tex, rank.tex and README.md under
+papers/channel-information-profiles and checked the extracted text of
+main.pdf for page sequence and theorem locations (18 pages). No visual
+layout or build audit. No charter, claim map, prior reports, venue or
+external originals supplied for this read.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-88127de2cb05
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+The useful gain over a scalar entropy inequality is that a single law
+works for the entire list. The sharp cut test follows by minimization,
+whereas an individual optimization result would leave the interior
+and boundary questions unanswered. The ordered-tie theorem gives a
+particularly clean answer to a finite realization problem despite
+arbitrary block lengths. The opposite endpoints are a separate coding
+problem. Even the adjustable binary experiment prevents a general
+short-block interpretation. I read cor:two as a characterization with
+an existence predicate. General decidability and exact intermediate
+ties among several classes remain outside the result.
+
+The comparisons to the projection criterion, weak secrecy, channel
+resolvability and support-based secrecy identify distinct mathematical
+questions. The cited online notes are identified as such. I have no
+basis from this packet to assign priority or certify the precise
+statements or locators of the references.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-8811f16e9a0b
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+I checked the following arguments in the text.
+
+- thm:profiles and cor:cut. Conditioning on same-side observations
+  preserves the local channel. In lem:pair the two rate gaps control
+  the other entries' union bound and the truncated variance respectively.
+  The argument averages conditional errors for each bit separately,
+  so a fixed realization works for varying priors. The column coupling
+  leaves the other shares unchanged even with multiple rows. Parity
+  shares in the identity row give exactly the claimed power of total
+  variation, ensuring the input denominator is fixed. The level weights
+  remain continuous across ties, and the ball map stays in the affine
+  hull even after equivalences. The cut sign, Jensen gap, Hessian on
+  the simplex and source-side minimum cut all agree.
+- thm:ends. The selected nonzero column sums to zero and its sign is
+  constant on an overlap class within the support. When the first
+  contraction vanishes, transposition provides the required null vector.
+  For the third test the real factorization acts on both marginals
+  and on the joint table, which suffices for independence. Fixing
+  endpoint slots preserves exact constraints uniformly on the face.
+- lem:prior and thm:local. Normalization removes column scale and
+  distinct nonconstant columns can be separated by a common tangent
+  direction. Residues give the weights, including repeated columns
+  after aggregation. In the local proof A=BT follows directly by
+  splitting a left null vector of B into equal masses and applying
+  the order to the selector. For reverse maps K', L', the relations
+  K'ᵀ Q_BB = Q_AB and Q_BB L' = Q_BA combine because Q_BA = Q_BB T_R
+  and Q_AB T_R = Q_AA. No signed matrix is used as a randomization.
+- thm:ties and corollaries. Minimality supplies strict conditional
+  information at a site. Concavity forces equality on every segment
+  of positive-weight components. Failure of the loss test implies
+  full row rank by the selector argument. Constancy on each reachable
+  product support converts the coordinatewise equalities into one
+  tensor null-vector equation. This avoids the generally invalid
+  inference from separate to joint conditional independence. Repetition
+  has fixed marginals and a nonconstant direction. Parity gives the
+  stated second moment with exponent 2n and the log-base conversion
+  cancels in the ratio. The low-retention block may carry very little
+  input information, but its maximum is positive, so finitely many
+  copies suffice. The interpolation keeps total J fixed, including
+  at either end where some blocks have zero information.
+- lem:layers, thm:binary and prop:two-uses. Matching adjacent binomial
+  probabilities and copying the two tails leave disjoint receiver
+  supports. Odds tilting is invertible on the permitted mixtures
+  because the normalization factors are positive. In the singleton
+  partition the two inequalities require 2ρ² ≥ 1, and the asymmetric
+  example attains equality. The no-flip bound gives the exponential
+  lower bound on the stated rational family.
+- thm:deletion. Contraction at a deleted letter shortens a shortest
+  witness because every surviving pair shared the same color there.
+  In lem:grid independence across last axes uses disjoint tested
+  points, with only a union bound needed within a line. At termination
+  contraction propagates zeros. Separation in the quotient then gives
+  strictly positive mixtures on both classes. Rational feasibility,
+  finite coloring search and the interpolation step give the claimed
+  effective bound without a trusted search result.
+- thm:rank-two. The positive support of the endpoint functional is
+  a clique in the overlap graph. For an edge away from the center
+  with c ≥ b, the opposing span conditions follow from the first
+  column and second row, including c=b. For c<b, replacing the first
+  letter by d requires exactly the stated t. The faster decay of
+  (1-d/c) compared to (1-d/b) makes the tail budget sufficient.
+  In the exchanged blocks, equal indices give second-block separation
+  and unequal indices give first-block separation.
+- thm:signed. The affine determinant argument also covers rank one.
+  Absence of the biclique forces the claimed connectivity. Conditional
+  on the cited Lovász–Saks–Schrijver representation, the derivative
+  in y has one independent block per vertex. Extending the real chart
+  on the same minor permits the open-projection argument for polynomials
+  in x. This distinction matters because Hermitian orthogonality itself
+  involves conjugates. Baire then supplies one choice for all lengths,
+  and the substitution preserves union ranks as well as individual
+  ranks. Nothing here transfers positivity through a field embedding.
+
+The specific imported hypothesis I did not independently check is
+LSS, corrected Theorem 1, (i) to (iii), giving independence of the
+nonneighbor vectors in dimension r. It enters the generic obstruction
+and its matching consequence. The main profile and tie proofs are
+independent of it. I used standard background results including Brouwer,
+real quantifier elimination, separation, implicit functions and Baire.
+No computer certificate, formalization or empirical search is required
+for the arguments assessed here.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-8810f9f0cac6
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+The parity opening and the binary symmetric channel give short,
+complementary reasons to care about simultaneous and exact realization.
+The two-pair example prevents replacing separate existential quantifiers
+by a common witness. The question preceding the real-matrix argument in
+thm:local points to precisely the compatibility issue. The README gives
+an accurate route through the paper. The signed result is well placed
+after the positive constructions.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-880f0d93371c
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+No blocking or substantive defect found. No required minor correction.
+The unverified source comparison above is a limit of this review,
+with no evidence here of a false attribution.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-880e7cd9038c
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+No further required changes on mathematical grounds. The proofs support
+the stated distinction between approximation, exact interior realization
+and finite boundary tests. The two-channel result and the length example
+give a substantial reason to publish beyond the order-polytope result.
+This recommendation leaves external source verification separate.
+
+* Calibrated follow-up on the same revision
+:PROPERTIES:
+:ID: org:01a28022-9208-721a-a159-880d620a9012
+:ADDED: [2026-12-16 Wed 11:34]
+:END:
+I compared the cold reading with the briefs for C1759 and C1764,
+C1764/sources.org and both reports C1761 and C1763. The reader, main
+result and scope agree. Section 4 distinguishes two linear feasibility
+problems for a fixed law from two existential quadratic tests with
+potentially different witnesses. The decision problem concerns the
+opposite observation on its support. The raw-input counterexample makes
+that qualification concrete for statisticians. Posterior constancy,
+tensor injectivity and the fixed-J interpolation preserve the essential
+arguments from C1761. The endpoint predicate remains visibly unresolved
+in general.
+
+The partial citation checks support the component comparisons as
+recorded. Nasser's uniform-prior convention poses no gap in lem:prior.
+After the concavity step one could take the uniform prior, and the
+explicit conditional resampling already works at any full-support prior.
+No additional explanation required. I did not recheck originals or
+assess priority. No charter conflict or change in recommendation.
