@@ -1,0 +1,212 @@
+#+title: C1737 | Chord paths with a forced common place over 13
+#+date: 2026-12-16
+
+* Result
+:PROPERTIES:
+:ID: org:01a27fdc-e843-70f6-84df-fd321aa81490
+:ADDED: [2026-12-16 Wed 10:18]
+:END:
+
+The alternative attack here prescribes overlap instead
+of seeking it after computing the norms. All 354
+endpoints below share one oriented degree-one prime
+over 13. The local
+degree-57 coordinate takes all 29 values. Every
+endpoint nevertheless retains a private degree-one
+obstruction. No product of these endpoints and their
+scalar conjugates yields a nonzero incidence witness.
+This is a search for paths of one edge in the ideal
+group. The heights need not fit the universal cutoff
+of [[file:cycles.org][cycles.org]]. No exhaustion of that graph is claimed.
+
+* Two traces
+:PROPERTIES:
+:ID: org:01a27fdc-e843-70f6-84df-fd3144e67b2b
+:ADDED: [2026-12-16 Wed 10:18]
+:END:
+
+Use the model, point R and root of unity of [[file:frames.org][frames.org]].
+For a nonzero torsion point Q let m(Q) be the slope
+from Q to 2Q and \(f(Q)=(x(Q)-x(2Q))^3\). Put
+\[
+ D=\mathrm{Tr}_{B_0/U}(\zeta\,m(R)),\qquad
+ E=\mathrm{Tr}_{B_0/U}((\zeta-1) f(R)).
+\]
+The chord law gives
+\(m(Q)^2=x(Q)+x(2Q)+x(3Q)-1\),
+so both traces are integral away from 29. The central
+involution negates D and fixes E.
+
+Here are details of their exact 29-adic depths.
+Normalize valuation by \(v(29)=840\). Use the
+formal logarithm coordinate z through degree 20 only,
+with linear term \(-x/y\). It is integral to that
+precision by integrating the invariant differential.
+Multiplication by k in this coordinate is linear to
+that precision. For \(x=1/3+\wp(z)\), \(y=\wp'(z)/2\)
+use
+\[
+ \wp=z^{-2}+\sum_{h\ge1} w_{2h}z^{2h},\qquad
+ (w_2,w_4,w_6,w_8,w_{10},w_{12},w_{14},w_{16})
+ \equiv(0,23,0,0,5,0,0,3)\pmod {29}.
+\]
+Indeed the shifted cubic has linear and constant
+coefficients \(-232/3\) and \(289-77/3-2/27\).
+The first two w's are their negatives divided by
+5 and 7 respectively. For even k at least 6 use
+\((k(k-1)-12)w_k=6\sum_{i+j=k-2}w_i w_j\)
+on positive even indices. The chord slope is
+\(\mathcal Z(3z)-\mathcal Z(2z)-\mathcal Z(z)\)
+with \(\mathcal Z'=-\wp\), by the addition formula
+or division of the coordinate series. Its coefficient
+at 17 is \(-3(3^{17}-2^{17}-1)/17\ne0\) modulo 29.
+For f the coefficient at 6 is
+\(3(8^2\cdot18+8\cdot3^2)=18\bmod29\)
+by cubing the difference with coefficients 8,3,18
+at exponents -2,4,10. Only the indicated truncated
+series are used.
+
+Write l for the logarithm of \(\zeta\) truncated to
+degree three in \(\zeta-1\). This is a polynomial
+of valuation 30, not the full logarithm. Use the
+exponential expansion through degree three modulo
+valuation 120. With \(R_d=[d^{-5}]R\), pairing
+d with -d gives
+\[
+ D=l\sum_d d\,m(R_d) \pmod{v\ge89},\qquad
+ E=(l^2/2)\sum_d d^2 f(R_d) \pmod{v\ge114}.
+\]
+Here d ranges over the nonzero residues and changing
+a lift costs at least 840 in its coefficient.
+In the first sum a power i of z survives only for
+\(1-5i=0\bmod28\), first at 17 from pole order one.
+In the second the condition is \(2-5i=0\bmod28\),
+first at 6 from pole order six. Hence the depths
+are 47 and 66.
+
+* Cubic local dependence
+:PROPERTIES:
+:ID: org:01a27fdc-e843-70f6-84df-fd30505fef2f
+:ADDED: [2026-12-16 Wed 10:18]
+:END:
+
+For \(w=E/D\) the valuation is 19. To precision
+\(v\ge59\) it has scalar weight 19. Indeed under
+\(\sigma=2I\), l transforms by 4 at the needed
+precision and the point indices reindex by
+\(d\mapsto2^{11}d\) since \(-55=1\bmod28\).
+Thus D and E transform by \(2^{19},2^{38}\)
+to the respective precisions above. Dividing loses
+at most the smaller relative precision 42.
+With the eigenparameter of [[file:dlog.org][dlog.org]], w can therefore
+have only exponents 19 and 47 through degree 57.
+Write h for its nonzero coefficient at 19.
+For rational integers a,b with 29 not dividing a,
+the projected Euler coefficient is
+\[
+        L_{57}(aD+bE)=19 h^3 (b/a)^3 .
+\]
+Indeed D contributes zero by parity. For the residual
+factor \(1+(b/a)w\) only the cubic logarithm term
+contributes at 57. At degree 85 the linear
+term needs separate analysis. In the displayed ratio above
+the relative corrections from cubic l in D and
+quartic l in E start at 42 and 48. They need
+not have weight 19. Consequently the argument
+through degree 57 alone suffices and we leave the
+other label unrestricted.
+
+* Oriented path and exact screen
+:PROPERTIES:
+:ID: org:01a27fdc-e843-70f6-84df-fd2fbb54f0db
+:ADDED: [2026-12-16 Wed 10:18]
+:END:
+
+For \(1\le a\le64,\ -64\le b\le64,\ (a,b)=1\),
+retain \(29\nmid a\) and \(b=3a\bmod13\).
+For \(X_{a,b}=aD+bE\) write
+\[
+ N(X_{a,b})=a^{840}P(b^2/a^2).
+\]
+There are 354 pairs and b/a covers the prime field
+modulo 29. Cubing permutes that field. The exact
+polynomial satisfies \(P(9)=0\bmod13\) and
+\(P'(9)\ne0\bmod13\). By [[file:mixed.org][the derivative criterion]]
+the vanishing factor of D+3E determines a unique
+degree-one prime Q above 13. All X vanish there
+with E a unit there. Also \(v_{29}(N(X))=47\).
+The integral ideals \((X)/(Q P_{29}^{47})\) are path
+vertices. The edge from the first such vertex to a
+second is the ratio of their elements, with local
+label the corresponding difference. No assumption
+that these ideals are principal is needed.
+
+For each signed norm remove all prime powers sharing
+support with another norm or its own derivative in b.
+The same simple-factor argument applies to this
+homogeneous norm since a derivative cannot survive
+two vanishing factors. All 354 surviving integers
+are non-29th-powers, between 12073 and 19935 bits,
+coprime to 2,11,13,29. Thus the projected columns
+have rank 354 before principal relations, exactly
+as in mixed.org. Even allowing paths among arbitrary
+pairs cannot yield the desired endpoint cancellation.
+This result gives no ordinary class bound.
+
+* Arithmetic boundary and replay
+:PROPERTIES:
+:ID: org:01a27fdc-e843-70f6-84df-fd2e0be6bb80
+:ADDED: [2026-12-16 Wed 10:18]
+:END:
+
+Use the same FLINT fallback and division recurrence
+as mixed.org. At each auxiliary prime the paired
+norm is the resultant of the monic division polynomial
+against \(t E^2-D^2\) in the x-coordinate algebra,
+since opposite points change only the sign of D.
+Interpolate at t from 0 to 420. Check three additional
+values with the primitive root cubed. By mixed.org
+the absolute x-coordinate is below 2048, hence
+\(|m|<128,\ |D|<2^{12},\ |E|<2^{42}\).
+Each coefficient is bounded by
+\((2^{24}+2^{84})^{420}<2^{43\cdot840}\)
+by the product over paired signs. Use the first 605
+primes above \(2^{60}\) congruent to one modulo 58,
+withhold the last, and reconstruct by centered CRT.
+The coefficient content is \(2^{560}29^{47}\).
+A product tree reduces the total product modulo each
+squared norm to compute the shared gcd without factoring.
+For repeat removal gcd with the last removed divisor
+suffices since only its prime support matters.
+
+Run from the repository root with ten workers for
+the CRT and no random choices.
+
+#+begin_src sh
+choom -n 1000 -- uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/paths.py --check
+uv run --no-project --with python-flint==0.9.0 python -B notes/C1737/paths_check.py
+sha256sum -c notes/C1737/paths.sha256
+#+end_src
+
+To regenerate omit --check and redirect stdout to
+notes/C1737/paths.json. The certificate hashes signed
+decimal coefficients from constant upward separated
+and terminated by newlines. Rows record a,b, SHA-256
+of the signed decimal norm and b-derivative without
+newlines, remaining bit length and 29th-power flag.
+The separate check directly specializes five pairs
+at the first and last primes with a fifth power of
+the original root. It checks derivatives by a trace
+instead of differentiating the interpolation and tests
+the gcd tree on a small overlapping example. It uses
+the same underlying point arithmetic and FLINT.
+
+Byte counts of source, inputs and output
+
+#+begin_example
+ 3155 notes/C1737/trace_test.py
+ 4196 notes/C1737/mixed.py
+ 5243 notes/C1737/paths.py
+  868 notes/C1737/paths_check.py
+54674 notes/C1737/paths.json
+#+end_example
