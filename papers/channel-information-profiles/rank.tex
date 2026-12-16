@@ -1,0 +1,231 @@
+\section{Rank two}\label{sec:rank-two}
+
+Suppose the rows of $B$ are distinct and have linear rank two.
+They lie on a line, since they have mass one. We identify each letter
+with the affine coordinate of its row. Call two words separated if at
+some position their letters form an edge of $H$, the graph of disjoint
+$A$-supports. Write $G$ for its complement, the overlap graph.
+
+\begin{theorem}\label{thm:rank-two}
+Under these assumptions, let $v$ have at least two neighbors in $H$.
+Then $D(A,B)$ fails exactly when $v$ is an endpoint of the convex hull
+of the rows of $B$ and every edge of $H$ meets $v$.
+\end{theorem}
+
+In particular, adding an isolated vertex beyond the center of a star
+can make perfect separation possible. If no vertex has two neighbors,
+$H$ is a matching with possible isolated vertices. In that case
+Theorem~\ref{thm:signed} rules out perfect separation for almost every
+choice of the row coordinates.
+
+\begin{proof}
+Put $v=0$. If $0$ is an endpoint and every edge meets it, orient the
+line so all other coordinates are positive. The coordinate function
+extends to a linear functional on the row span, since mass is one on
+the line. Its positive support is a clique in the overlap graph $G$.
+Indeed, in a shortest witness to $D(A,B)$ take any position using
+a positive letter on either side. Applying the functional in this
+position to the equal output laws gives equal measures of positive
+mass on the remaining outputs. The surviving input words are still
+separated after dropping the position, since no two positive letters
+can separate them there. Normalizing gives a shorter witness, an
+impossibility. The all-zero word alone cannot give separation.
+
+If two neighbors straddle $0$, their mixture reproduces the center
+in one use. Otherwise orient the line so two neighbors satisfy
+$0<a<b$. We will express output laws in the basis of two rows $x<y$.
+A row $z$ between them has second coefficient $(z-x)/(y-x)$.
+Thus we can work with binary strings in this basis, realizing each
+string by the corresponding input word on $\{x,y\}$. Equality of
+the coefficient arrays gives equality of the actual output laws.
+
+\smallskip\noindent
+\emph{A letter $w<0$.}
+In the basis $w,b$, the rows $0,a$ have second coefficients $0<p<s<1$,
+respectively. To match the output of $0^n$, we must realize the product
+Bernoulli law of parameter $p$ using words containing $a$ or $b$.
+The only string we cannot use directly is the all-first string.
+Place total mass $(1-p)^n/(1-s)$ on words with one $a$ in a uniform
+position and $w$ elsewhere. This supplies exactly the required
+all-first mass. The extra mass on strings of weight one fits within
+the target once
+\[
+ n p/(1-p)\ \geq\ s/(1-s),
+\]
+since both distributions are uniform within this layer. Fill the
+remaining mass with words containing $b$.
+
+\smallskip\noindent
+\emph{An edge away from the center.}
+We may now suppose $0$ is leftmost and there is an edge with
+endpoints $c>d>0$. Either endpoint may also be a chosen neighbor
+of $0$. If $c\ge b$, take the two classes
+\[
+ R=\{(0,a),(0,b),(c,d)\},\qquad
+ S=\{(a,c),(b,c),(d,0)\}.
+\]
+Every cross pair is separated by one of the edges $0a,0b,cd$.
+In the basis $0,c$ write two-use laws as matrices, with the first
+position indexing rows. Put $s=(a+b)/(2c)$ and $q=d/c$.
+The span for $R$ consists of matrices with arbitrary first row and
+second row proportional to $(1-q,q)$. The span for $S$ has arbitrary
+second column and first column proportional to $(1-q,q)^{\mathsf T}$.
+Indeed the first two words in each class span the arbitrary row or
+column, since $a\ne b$.
+
+Give the last word of $R$ weight $t$ and split the rest equally.
+The first column is $((1-t)(1-s),t(1-q))^{\mathsf T}$, so membership
+in the span for $S$ requires $t(1-q)^2=(1-t)(1-s)q$.
+Likewise, giving the last word of $S$ weight $u$ and splitting the
+rest equally gives second row $(uq,(1-u)s)$. Membership in the
+span for $R$ requires $uq^2=(1-u)s(1-q)$. Both equations have
+solutions in $(0,1)$ since $0<s,q<1$. Lemma~\ref{lem:mix} applies.
+
+\smallskip\noindent
+\emph{The case $c<b$.}
+Here we use two blocks. Take $C_0=0^n$ and $C_1=(c,d,\ldots,d)$
+with output laws $P_0,P_1$ at $B$. We seek a common law
+$\mu=(1-t)P_0+tP_1$ and random words $W_i$ with output law $\mu$,
+each supported on words separated from $C_i$. This lets us exchange
+the roles of the blocks. With independent Bernoulli indices $I,J$
+of parameter $t$ and fresh sampler randomness, use
+\[
+ (C_I,W_I) \qquad\text{and}\qquad (W_{1-J},C_J).
+\]
+Both have output law $\mu\otimes\mu$. When $I=J$ the second block
+separates the words, and otherwise the first does.
+
+To construct $W_1$, expand each tail letter $d$ of $C_1$ in the basis
+$0,c$. Any occurrence of $c$ in the tail separates the resulting word
+from $C_1$. The remaining term has mass $t(1-d/c)^{n-1}$ and first
+letter $c$. Combine it with the mass $1-t$ on $0^n$ so that the
+first letter can be replaced by $d$. This requires
+\[
+ t=\bigl[1+(c/d-1)(1-d/c)^{n-1}\bigr]^{-1}
+\]
+and gives separation at the first position.
+
+For $W_0$ use the basis $0,b$. The all-first mass and the total mass
+of weight-one strings with their single second symbol in the tail are
+\[
+ \begin{aligned}
+ m_0&=1-t+t(1-c/b)(1-d/b)^{n-1},\\
+ m_1&=t(1-c/b)(n-1)(d/b)(1-d/b)^{n-2}.
+ \end{aligned}
+\]
+Since $0<1-d/c<1-d/b$, the term $1-t$ is negligible compared with
+the second term of $m_0$ as $n$ grows. Thus $m_1/m_0$ tends to infinity.
+As before, place mass $m_0/(1-a/b)$ on words with one $a$ in a uniform
+tail position and zeros elsewhere. Their extra mass fits when
+$m_1/m_0\ge a/(b-a)$. Fill the remainder with words containing $b$.
+This gives $W_0$ and completes the construction.
+\end{proof}
+
+\appendix
+\section{Generic signed separation}\label{app:signed}
+
+Allow each of the two input distributions in $D(A,B)$ to have signed
+real weights summing to one. Keep the separation requirement on their
+supports and the equality of their output laws at $B$. A biclique in
+$H$ consists of disjoint nonempty sets $X,Y$ with all cross edges present.
+
+Write $m=|\mathcal X|$ and $r=\operatorname{rank} B$. Call the rows
+\emph{generic} if in some linear coordinates on their span with mass
+as first coordinate they have the form $b_i=(1,t_i)$, where the
+$m(r-1)$ entries of the $t_i$ are jointly algebraically independent
+over $\mathbb Q$. This holds almost everywhere in the free affine
+coordinates, including the interior of a product of $r$-output
+simplices. The exceptions lie in a countable union of zero sets of
+nonzero polynomials.
+
+\begin{theorem}\label{thm:signed}
+For generic rows, signed separation at some finite length is equivalent
+to a biclique in $H$ with $|X|+|Y|>r$. In that case one use suffices.
+Otherwise at every length the two spans of $B$-output rows for any
+two separated word sets intersect only at zero.
+\end{theorem}
+
+For the obstruction, we will replace the real rows by complex vectors
+orthogonal on $H$ while preserving the ranks of every family of word
+tensors. The theorem of Lov\'asz, Saks and Schrijver
+\cite[Theorem~1]{LSS} supplies an initial real representation. The
+freedom to vary a complex vector and its conjugate independently
+after complexifying the equations will give the required ranks.
+
+\begin{proof}
+Given a biclique, trim its shores to total size $r+1$, keeping both
+nonempty. Choose a base point on each shore. The $r-1$ differences
+of the remaining $t_i$ from their respective base points form a
+basis. Their determinant is a nonzero polynomial, as one sees by
+setting both base points to zero and the remaining points to distinct
+standard basis vectors. Expressing the difference between the two
+base points in this basis gives equal affine combinations on the
+two shores. This includes $r=1$, when the rows already coincide.
+
+Now suppose there is no such biclique. If $r=m$, independence of
+the rows gives independence of all word tensors of each fixed length.
+Otherwise $G$ is $(m-r)$-vertex-connected. Indeed, deleting fewer
+than $m-r$ vertices and splitting the remaining components into two
+nonempty groups would give a forbidden biclique in $H$.
+
+We seek $z_i\in\mathbb C^r$ with all $mr$ entries algebraically
+independent over $\mathbb Q$ and $z_i^*z_j=0$ on each edge $ij$ of
+$H$. To see why this suffices, divide each vector by its first entry.
+All the remaining ratios together are algebraically independent.
+Clearing denominators in a putative polynomial relation gives a
+nonzero polynomial in the original entries, as specialization of
+the first entries to one shows. Thus substitution of the ratios
+for the $t_i$ embeds the field generated by their entries over
+$\mathbb Q$ into $\mathbb C$.
+This preserves the rank of every set of word tensors by the minor
+criterion. For separated sets the transformed tensor spans are
+orthogonal in the product Hermitian inner product, so their ranks
+add to the rank of their union. The same equality holds before
+substitution. A common output of mass one would contradict it.
+
+To construct the vectors, apply (i) implies (iii) of
+\cite[Theorem~1]{LSS} to $G$ in dimension $r$. We obtain real unit
+vectors $u_i$ orthogonal across $H$ such that the $H$-neighbors of
+each vertex have linearly independent vectors. Near $u$ impose only
+the orthogonality equations, allowing lengths to vary. Write
+$z_i=a_i+\mathrm{i}b'_i$ in real coordinates and impose the real
+and imaginary parts of $z_i^*z_j=0$ once per edge. Complexify these
+real polynomial equations and make the invertible linear change
+\[
+ x_i=a_i+\mathrm{i}b'_i,\qquad y_i=a_i-\mathrm{i}b'_i.
+\]
+Taking the real-part equation plus or minus $\mathrm{i}$ times the
+imaginary-part equation gives the two orientations of each edge,
+\[
+ y_i^{\mathsf T}x_j=0\qquad (j\text{ a neighbor of }i\text{ in }H).
+\]
+At $x=y=u$ the derivative in $y$ alone is onto. Its block at $i$
+has the independent rows $u_j^{\mathsf T}$ for those neighbors.
+Hence the complex solution set projects onto a neighborhood of $u$
+in the $x$ variables by the implicit function theorem.
+
+The original real Jacobian also has full row rank, since its
+complexification does. Choose a connected real analytic chart
+through $u$ by solving on a nonsingular minor. The same minor gives
+a holomorphic chart of the complex solution set near $u$ extending
+the real one, by local uniqueness. If a polynomial in the entries
+of $z$ vanishes on any open part of the real chart, real analyticity
+makes it vanish throughout that chart. Its composition with the
+extended chart, now evaluated on $x$, vanishes near $u$ by uniqueness
+of power series on real arguments. The open projection onto $x$
+then forces the polynomial to be identically zero.
+
+Thus the zeros of each nonzero rational polynomial form a closed set
+with empty interior in the real chart. Baire's theorem gives a point
+avoiding all these countably many sets, as required.
+\end{proof}
+
+For rank two, a biclique with more than two vertices exists exactly
+when some vertex has two neighbors. At a star with at least two leaves,
+the signed test therefore succeeds generically even when the center
+is an endpoint. If the $m$ row coordinates are independent with a
+common continuous distribution, each letter is equally likely to
+occupy either extreme. Theorem~\ref{thm:rank-two} gives failure
+probability $2/m$ for $D(A,B)$, counting isolated vertices
+in $m$. For a matching, the generic obstruction alone leaves
+exceptional choices of the rows undecided.

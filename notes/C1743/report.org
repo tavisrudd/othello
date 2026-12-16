@@ -244,7 +244,7 @@ higher layer add its first-law mass to the second input measure using
 uniform noiseless words of that weight. For every lower layer add
 its second-law mass to the first in the same way. The resulting
 measures have identical B outputs and equal total mass. Normalize.
-At A the first support has weights l or ≥l+2, the second l+1 or ≤l−1.
+At A the first support has weights at most l, the second at least l+1.
 They are disjoint. Two independent such encodings of a common fair
 bit realize the vertex exactly. Thus the minimum equal block length
 is Θ(1/δ) along this rational family. Writing l in binary makes this

@@ -1,0 +1,254 @@
+\section{When a finite block suffices}\label{sec:finite}
+
+The condition $D(A,B)$ asks for perfect recovery at $A$ and perfect
+privacy at $B$. Even when $A$ reads a bit without error, the shortest
+witness can grow exponentially in the description length of $B$.
+The construction that gives the upper bound will also let us decide
+$D(A,B)$ whenever overlap of rows at $A$ is an equivalence relation.
+
+\subsection{A bit with adjustable noise}\label{subsec:binary}
+
+Suppose $A$ reads the first bit of $(x,t)\in\{0,1\}^2$ and $B$ flips
+$x$ with probability $t\delta$. The encoder can turn off the noise.
+We use this freedom to match two output distributions layer by layer,
+where a layer consists of all words of a given Hamming weight.
+
+\begin{lemma}[Two middle layers]\label{lem:layers}
+For $0<\delta<1/2$, the shortest witness length $N$ satisfies
+\[
+ \frac{\log 2}{-\log(1-\delta)}\le N\le 2\lceil 1/\delta\rceil-3 .
+\]
+\end{lemma}
+
+\begin{proof}
+At length $n$ the common $B$ law must put mass at least
+$(1-\delta)^n$ on each of the two disjoint sets of $A$ words,
+by the event of no flips. This gives the lower bound.
+
+Set $\ell=\lceil 1/\delta\rceil-2$ and $n=2\ell+1$. By randomizing
+$t$ we can reduce the flip probability to $d=1/(\ell+2)$ wherever
+noise is enabled. Take a uniform word of weight $\ell$ and enable
+noise just at its zeros. For the other law take a uniform word of
+weight $\ell+1$ and enable noise just at its ones. The two output
+weights have laws
+\[
+ \ell+K,\qquad \ell+1-K,\qquad K\sim\operatorname{Bin}(\ell+1,d).
+\]
+Since $(\ell+1)d=1-d$, zero and one flips are equally likely.
+The two output laws therefore agree on both middle layers, down to
+individual words by permutation symmetry.
+
+Copy the first law's output mass above these layers into the second
+input measure, word for word with noise off. Likewise copy the second
+law's output mass below them into the first input measure. The output
+measures at $B$ now agree, so both input measures have the same total
+mass. Normalize them. At $A$ the first uses only weights at most $\ell$
+and the second only weights at least $\ell+1$.
+\end{proof}
+
+Taking $\delta=2^{-k}$ for $k\ge3$ gives $N=\Theta(2^k)$ with a
+four-letter alphabet and a rational table of $O(k)$ bits.
+More generally, the two classes of input letters can allow different
+ranges of noise. A change of coordinates reduces both ranges to one
+parameter.
+
+\begin{theorem}[Binary observations]\label{thm:binary}
+Let $A$ be a nonconstant deterministic bit and $B$ have binary output.
+For $i=0,1$ let $P_i$ be the convex hull of the probabilities
+$B(1\mid x)$ over $x\in\mathcal X$ with $A(x)=i$.
+If the intervals intersect, the shortest witness length is one.
+If they are disjoint and either is a singleton, $D(A,B)$ fails.
+
+Otherwise, in the disjoint case, relabel the classes and rescale the
+outer endpoints to $0,1$ by an increasing affine map. Write the
+resulting intervals as $[0,u]$ and $[1-v,1]$. Then $D(A,B)$ holds,
+and the shortest length $N$ depends only on
+\[
+ \rho=\sqrt{\frac{uv}{(1-u)(1-v)}}\in(0,1).
+\]
+In particular,
+\[
+ \left\lceil\frac{\log 2}{\log(1+\rho)}\right\rceil
+ \le N\le 2\lceil 1/\rho\rceil-1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Given an $A$ word, the available $B$ laws form the convex hull of
+products of rows from the indicated intervals. Indeed, each product
+uses independent randomization within the classes, and every input
+mixture gives a mixture of products. This proves the intersection
+claim. The affine rescaling acts on binary probability rows by an
+invertible linear map on measures. Its tensor powers preserve equality
+in both directions, even though the map may have negative entries.
+
+If $u=0$, the set of output ones is contained in the set of input
+ones read by $A$, with equality of sets having positive probability.
+Choose an inclusion-maximal set of ones among the $A$ words used by
+either law. Only that word can produce the corresponding output, so
+the two laws cannot agree at $B$. Complementing bits handles $v=0$.
+
+For $uv>0$, multiply the mass of each output word of weight $j$ by
+$\lambda^j$ and normalize, where
+\[
+ \lambda=\sqrt{\frac{v(1-u)}{u(1-v)}} .
+\]
+This operation preserves products and multiplies the odds of a one
+by $\lambda$ in each coordinate. A mixture of products remains a
+mixture of the transformed products, with weights proportional to the
+old weights times their respective normalizing sums. All sums are
+positive, so the encoder can reweight its mixture without changing
+its $A$ support. The inverse operation uses $1/\lambda$.
+The maximum flip odds are now $\lambda u/(1-u)$ and
+$v/(\lambda(1-v))$, both equal to $\rho$. Thus at every length
+the problem is equivalent to Lemma~\ref{lem:layers} with
+$\delta=\rho/(1+\rho)$.
+\end{proof}
+
+\begin{proposition}\label{prop:two-uses}
+In the positive-width disjoint case of Theorem~\ref{thm:binary},
+$N=2$ exactly when $\rho\ge 1/\sqrt{2}$.
+\end{proposition}
+
+\begin{proof}
+Take $u=1/3$ and $v=1/2$. Send $00$ with both flips enabled.
+For the other law, with probability $8/9$ choose a uniform weight-one
+word and enable noise only at its one. Otherwise send noiseless $11$.
+Both output laws are exchangeable with weight probabilities
+$(4/9,4/9,1/9)$. The symmetric reduction gives the threshold example,
+and larger flip odds can simulate smaller ones.
+
+Conversely, work in the symmetric model. Complete the two supports
+to a partition of the four words. A split into two pairs distinguishes
+a coordinate or parity. Either statistic survives with probability
+greater than half on every product row, since the independent flip
+probabilities are below half. Thus the two mixtures disagree.
+For a singleton split, take the singleton to be $00$ by symmetry.
+Write $p_j$ for the common probability of output weight $j$.
+The singleton gives $p_0>0$ and $p_1\le 2\rho p_0$ by summing the
+two flip odds. Every other input has at least one true one.
+Keeping that one and outputting zero elsewhere is at least $1/\rho$
+times as likely as outputting $00$. Hence $p_1\ge p_0/\rho$.
+\end{proof}
+
+\subsection{From many classes to two}\label{subsec:coloring}
+
+The middle layers still work when the two noiseless symbols at $B$
+are replaced by probability rows. The key is to realize a small
+movement from each row towards the other.
+
+\begin{lemma}\label{lem:mix}
+Let $S_0,S_1$ be nonempty sets of words of the same positive length
+$r$. Suppose that every pair in $S_0\times S_1$ has disjoint output
+supports at $A$. Write $b_w$ for row $w$ of $B^{\otimes r}$.
+If each $S_i$ admits a convex mixture $p_i$ of its rows $b_w$,
+positive in every coefficient, lying in the real span of the rows
+from $S_{1-i}$, then $D(A,B)$ holds.
+\end{lemma}
+
+\begin{proof}
+Equality $p_0=p_1$ gives a witness immediately. Otherwise express
+$p_{1-i}$ as a linear combination of rows from $S_i$. Its coefficients
+sum to one by total mass. Interpolating from the strictly positive
+coefficients of $p_i$ keeps every coefficient positive for a small
+common step $\delta\in(0,1/2)$ in both classes. Class $i$ can therefore
+produce either $p_i$ or $(1-\delta)p_i+\delta p_{1-i}$.
+These are exactly the outputs of the adjustable flip experiment
+followed by the channel with rows $p_0,p_1$. Apply
+Lemma~\ref{lem:layers}, using an independent block of $r$ letters per
+symbol. The final channel preserves equality at $B$, and $A$ recovers
+the class of every block.
+\end{proof}
+
+\begin{theorem}[Deletion test]\label{thm:deletion}
+Suppose that overlap of $A$ rows is an equivalence relation, and
+color each input letter by its class. Starting with $\mathcal X$,
+restrict $B$ to the remaining rows at each step. Seek a real column
+$h$ such that $Bh$ is nonnegative, nonzero and supported on one
+color. If one exists, delete every letter where $Bh$ is positive.
+Then $D(A,B)$ holds exactly when a nonempty alphabet remains at
+termination. For rational tables the test is effective and yields
+a computable upper bound on witness length in the affirmative case.
+\end{theorem}
+
+This includes every deterministic $A$. A color word records exactly
+which input words can be confused at $A$. To apply
+Lemma~\ref{lem:mix}, we must partition color words into two classes
+without introducing a new nonnegative functional supported on just
+one class. We use the following filling rule on a grid. Fill a point
+when all other points on some axis line through it are filled.
+
+\begin{lemma}\label{lem:grid}
+For each $q\ge2$ there is an $m$ and a red and blue coloring of
+$\{1,\ldots,q\}^{2m}$ such that starting with either color filled,
+two rounds of the rule fill the grid.
+\end{lemma}
+
+\begin{proof}
+Color the points independently by fair bits. Fix a target point
+and a starting color. Along one of the last $m$ axes, test each of
+the other $q-1$ points on the line through the target. A point
+passes if some line through it along the first $m$ axes has all its
+other points in the starting color. Its failure probability is
+$(1-2^{1-q})^m$, since the tested lines meet only at the omitted
+point. Thus the probability that any point fails on the chosen
+line is at most $(q-1)(1-2^{1-q})^m$.
+
+Different choices of the last axis use disjoint sets of tested
+points. Their last $m$ coordinates differ from the target in exactly
+the chosen position. Hence these line tests are independent. One
+successful line suffices to fill the target by round two.
+A union bound over targets and starting colors gives failure
+probability at most
+\[
+ 2q^{2m}\big[(q-1)(1-2^{1-q})^m\big]^m,
+\]
+which tends to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deletion}]
+Take a shortest witness, if one exists. If a deleted letter occurs
+with positive probability at some position, contract the equality
+of $B$ laws against $h$ there. This weights each input word by the
+entry of $Bh$ at that letter and removes the position. Both sides
+have the same positive mass. All surviving words had the same color
+at that position, so opposite color words still differ after removal.
+Normalization gives a shorter witness, impossible even at length one
+since two empty words cannot be distinguished. Thus every deletion
+preserves existence.
+
+Suppose the remaining alphabet is nonempty. It has $q\ge2$ colors,
+since the all-ones column would remove a single color. Apply
+Lemma~\ref{lem:grid} to the color words and let $S_0,S_1$ consist
+of the corresponding red and blue input words. Put $C=B^{\otimes 2m}$
+on this alphabet. Any nonnegative $Ch$ vanishing on one of the two
+classes vanishes everywhere. Indeed, mark a grid point filled if
+$Ch$ vanishes on every word with that color word. Along a line,
+fix letters for all but the varying position. As a function of
+the free letter, $Ch$ has the form $Bg$ by tensor contraction.
+If all other grid points on the line are filled, $Bg$ is supported
+on at most one color, so termination forces $Bg=0$. This works for
+every choice of fixed letters. The filling rule proves the assertion.
+
+Let $V_i$ be the span of the $C$ rows in $S_i$. Project these rows
+to the quotient by $V_{1-i}$. Zero lies in the relative interior
+of their convex hull. Otherwise strict separation outside the hull
+or a supporting hyperplane at its relative boundary gives a linear
+functional nonnegative on the projected rows and positive on at
+least one. Its pullback vanishes on $V_{1-i}$, contradicting the
+preceding paragraph. For each projected row $b$, the hull therefore
+contains $-\epsilon b$ for some $\epsilon>0$. Combining this point
+with $b$ expresses zero with positive weight on that row. Averaging
+over the rows gives strictly positive weights throughout.
+Lemma~\ref{lem:mix} now applies.
+
+For rational tables, test each possible color by linear feasibility,
+normalizing the entries of $Bh$ to sum to one. Each deletion removes
+at least one letter. Choose $m$ making the displayed probability
+bound less than one and search the finite set of colorings. The
+positive mixtures and span representations are solutions of rational
+linear systems with strict inequalities, so rational solutions can
+be found by linear programming. A sufficiently small rational step
+in Lemma~\ref{lem:mix} gives the bound
+$2m(2\lceil1/\delta\rceil-3)$, or $2m$ if the mixtures agree.
+\end{proof}

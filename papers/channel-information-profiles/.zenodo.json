@@ -1,0 +1,23 @@
+{
+  "title": "Which Information Profiles Can Finite Channels Realize?",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "Two dependent input blocks pass through independent copies of the same channel. What fraction of their mutual information survives? We ask which fractions a single input law can realize simultaneously for a finite list of channels. We prove that the less noisy order gives all constraints in the closure and that every relative interior point occurs at finite block length. The proof combines secret sharing with a continuous choice of the entropy of each secret. For profiles with no ties between distinct comparable channels at intermediate values, we give exact tests for finite realization. These tests yield a decision procedure for rational tables when the observations required to retain all information are deterministic. Even with four input letters and binary outputs, the least block length can grow exponentially in the bit length of the channel description.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "information theory",
+    "less noisy order",
+    "mutual information",
+    "secret sharing",
+    "zero-error communication",
+    "channel comparison"
+  ]
+}

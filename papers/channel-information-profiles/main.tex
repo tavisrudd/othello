@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E63}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Tavis Rudd},
+pdftitle={Which Information Profiles Can Finite Channels Realize?}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\title{Which Information Profiles Can Finite Channels Realize?}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two dependent input blocks pass through independent copies of the same
+channel. What fraction of their mutual information survives? We ask
+which fractions a single input law can realize simultaneously for a
+finite list of channels. We prove that the less noisy order gives all
+constraints in the closure and that every relative interior point
+occurs at finite block length. The proof combines secret sharing with
+a continuous choice of the entropy of each secret. For profiles with
+no ties between distinct comparable channels at intermediate values,
+we give exact tests for finite realization. These tests yield a decision
+procedure for rational tables when the observations required to retain
+all information are deterministic. Even with four input letters and
+binary outputs, the least block length can grow exponentially in the
+bit length of the channel description.
+\end{abstract}
+
+\section{One input law for several observations}
+A bit can be visible twice and invisible a third time. Take two
+independent fair bits as one input letter and let the observations be
+the first bit, the second bit and their parity. On two sides of a cut,
+one can share the parity while keeping each individual bit independent
+across the cut. Draw a common fair bit $S$ and use
+$(U,U\oplus S)$ on the left and $(V,V\oplus S)$ on the right,
+with $U,V$ independent fair bits independent of $S$. The inputs
+share exactly one bit. The three observations retain fractions
+$0,0,1$ of it.
+
+Fix a finite alphabet $\mathcal X$ with at least two letters and a
+finite list of channels from $\mathcal X$ to finite output alphabets.
+Adjoin the constant channel $\mathbf0$ and the identity $\mathbf1$.
+For input words $Y,Z$ of arbitrary positive finite lengths with
+$J=I(Y;Z)>0$, the \emph{information profile} is
+\begin{equation}\label{eq:profile}
+ x_A=\frac{I(A(Y);A(Z))}{J}.
+\end{equation}
+A channel acts independently at every position and across the cut.
+The input law is unrestricted. We use bits and write probability laws
+as rows. One may take equal lengths by padding the shorter word with
+fixed letters.
+
+Write $A\le B$ when $B$ is less noisy than $A$, that is,
+$I(V;A(X))\le I(V;B(X))$ for every joint law of a finite auxiliary
+$V$ and an input letter $X$. Identify channels comparable in both
+directions. Let $P$ be the order polytope with its two extreme
+coordinates fixed, given by
+\[
+ P=\{x:x_{\mathbf0}=0,\ x_{\mathbf1}=1,\quad
+              x_A\le x_B\text{ whenever }A\le B\}.
+\]
+
+\begin{theorem}\label{thm:profiles}
+The closure of the information profiles is $P$. Every point of the
+relative interior of $P$ is a profile. If all observations are
+deterministic, every point of $P$ is a profile.
+\end{theorem}
+
+The question is simultaneous. Even if each observation can retain
+a prescribed fraction on its own, the input laws realizing those
+fractions may have nothing in common. We first arrange for all the
+channels in an upper set to read the same bit and for those outside
+to learn arbitrarily little. Independent bits of adjustable entropy
+then give a continuous approximation to the identity on $P$.
+A fixed point argument removes the error in the interior.
+
+At the boundary an arbitrarily small error can change the answer.
+For example, a binary symmetric channel of crossover probability
+strictly between zero and one half realizes exactly the open interval
+$(0,1)$ as its coordinate. Its matrix is invertible, so independence
+of the outputs implies independence of the inputs. Its rows are
+strictly positive, so every two input words can give a common output.
+Preserving all the information would then force the conditional law
+of one input given the other to be constant, as we show in
+Section~\ref{sec:ends}.
+
+Theorem~\ref{thm:ends} separates exact requirements at zero and one
+from intermediate values. Requiring both endpoints brings in the
+following problem. Can one transmit a bit with zero error to one
+observation while giving another exactly the same law for either bit?
+We give a finite decision in the deterministic receiving case,
+quantify the length required for binary observations, and treat
+a class of noisy receivers in Section~\ref{sec:rank-two}.
+Appendix~\ref{app:signed} gives an obstruction valid at all lengths
+for generic tables.
+
+\paragraph{Relation to earlier work.}
+The coordinate projection problem comes from the upper-set cut
+criterion of \cite[Theorem~1]{cut}. That criterion and its secret
+sharing argument motivate our question for fixed noisy channels.
+The order and its tensorization are classical
+\cite[Proposition~2 and the discussion following it]{MP}.
+Rauh \cite[Theorem~1]{Rauh} records the availability of arbitrary
+access structures with prescribed secret entropy when the shares
+can be designed freely. Zou, Liang, Lai and Shamai \cite[discussion before Theorem~1]{Zou}
+treat coalitions as receivers and observers of a compound channel.
+Our encoding must work through the given channels. We need only one
+bit per upper set, with no lower bound on its rate per input letter.
+The comparison between negligible leakage and exact independence
+will matter even for two observations.
+
+\section{Realizing the order polytope}\label{sec:order}
+First, $x\in P$. Replace the channel $A$ by $B\ge A$ at one
+position, keeping the observation of the opposite word as auxiliary.
+Condition on all the other observations on the side being changed.
+Their joint law with the auxiliary is unchanged. The chain rule
+reduces the comparison to the defining single-letter inequality
+under each conditional law, since the noise at that position is
+fresh. Repeat on both sides. In particular equivalent channels
+always give the same coordinate.
+
+\subsection{Separating a pair}
+We give the one-bit argument behind the construction. It is the
+usual random coding and output approximation argument for a wiretap
+channel. The uniformity in the prior will allow the bit entropy
+to vary continuously.
+
+\begin{lemma}\label{lem:pair}
+If $A\not\le B$, a randomized encoder of a bit can make both conditional
+decoding errors at $A$ and the total variation distance between the
+two laws at $B$ arbitrarily small simultaneously.
+\end{lemma}
+\begin{proof}
+Choose $V,X$ with $I(V;B(X))<R<I(V;A(X))$. Abbreviate the two
+mutual informations by $I_B,I_A$ and choose $\delta>0$ smaller
+than both gaps. For each bit draw a list of $M=\lceil2^{nR}\rceil$
+independent words of law $P_V^n$, independently between lists.
+Select an entry uniformly from the indicated list and generate
+the input through $P_{X|V}$ independently at each position.
+
+For a channel output word $w$ let $L_v(w)$ be its likelihood given
+the entry $v$, divided by its probability under the unconditional
+output law $Q$ of the iid experiment. Use only the support of $Q$.
+At $A$ seek a unique entry with $\log_2 L_v(w)>n(I_A-\delta)$.
+The transmitted entry misses this threshold with probability tending
+to zero by the law of large numbers. Each other entry is independent
+of the output and has mean likelihood ratio one. The union bound
+adds at most $2M\,2^{-n(I_A-\delta)}$.
+
+At $B$ the density of a list's output relative to $Q$ is its average
+of $L_v$. Set each term to zero above $K=2^{n(I_B+\delta)}$.
+The expected mass removed is the probability of exceeding $K$ under
+the joint law of entry and output, which tends to zero. At each
+$w$ the truncated term has second moment at most $K$, so the
+expected absolute deviation of the truncated average from its mean
+is at most $\sqrt{K/M}$. Integrating against $Q$ and adding twice
+the expected removed mass bounds the expected $L^1$ distance of the
+original density from one. The bound vanishes for both lists.
+Choose a realization with small sum of the two errors and the two
+distances.
+\end{proof}
+
+\subsection{From a pair to an upper set}\label{sec:share}
+Let $U$ be upward closed, containing $\mathbf1$ and excluding $\mathbf0$.
+Call its members authorized. For each authorized $A$ make a row
+of slots, one for each unauthorized $B$. In that row split a bit $S$
+uniformly into shares subject to their XOR being $S$. Encode the
+share at $(A,B)$ by Lemma~\ref{lem:pair}, which applies by upward
+closure. All rows use the same secret, with independent randomness
+given the secret. In the identity row use the exact decoding construction below.
+
+Each authorized channel decodes its row and adds the shares modulo
+two. The sum of the slot errors bounds its error for either value
+of $S$. To compare the two output laws at a fixed unauthorized $B$,
+couple the two splittings in each row by keeping every share except
+the one in column $B$ unchanged. This flips exactly the share in
+that column. Couple the outputs there with mismatch probability
+equal to their total variation distance. The sum down the column
+bounds the total variation at $B$.
+
+Take two independent encodings given $S$ to form $Y,Z$. For any
+observation $A$, conditional independence gives
+\[
+ H(S)-H(S\mid A(Y))-H(S\mid A(Z))
+ \le I(A(Y);A(Z))\le I(S;A(Y))\le H(S).
+\]
+If both decoding errors are at most $\epsilon\le1/2$, the first
+bound is at least $H(S)-2h_2(\epsilon)$ by the binary error bound,
+where $h_2$ denotes binary entropy. For two conditional output laws
+at distance $\tau$, the middle upper bound is at most $\tau H(S)$.
+Indeed, with probability $1-\tau$ draw from their normalized common
+part independently of $S$, and otherwise use the residual law.
+Even revealing this independent choice of component costs at most
+$\tau H(S)$. The endpoint cases follow directly.
+
+If $A,B$ are deterministic and $A\not\le B$, two input letters
+agree at $B$ and differ at $A$. Otherwise $A$ would factor through
+$B$. Use those letters in the corresponding slot. For a general
+unauthorized $B$ in the identity row, some two distinct letters
+have overlapping $B$ rows, since otherwise $B$ recovers the input.
+Split the slot bit again into $k$ uniform parity shares and send
+each by those two letters. For their output laws $p,q$ the difference
+of the two conditional product mixtures is
+$2^{1-k}(p-q)^{\otimes k}$ by expansion. Its total variation
+distance is $\mathrm{TV}(p,q)^k$, tending to zero. The identity
+decodes exactly. Thus we may always take $J=H(S)$ for a single
+secret. In the fully deterministic case use the exact letter
+pairs throughout.
+
+\subsection{Hitting an interior point}
+\begin{proof}[Proof of Theorem~\ref{thm:profiles}]
+For $x\in P$ the level sets $\{A:x_A\ge t\}$, $0<t\le1$, are
+upper sets of the prescribed type. The length of the interval
+belonging to $U$ is
+\[
+ w_U(x)=\max\{0,\min_{A\in U}x_A-\max_{B\notin U}x_B\}.
+\]
+These continuous weights sum to one and $x_A=\sum_{U\ni A}w_U(x)$.
+Use a separate independent secret of entropy $w_U(x)$ for each
+such $U$, taking its probability of one in $[0,1/2]$. Fix the
+encoders independently of $x$. Concatenate their blocks, retaining
+even the slots for secrets of entropy zero.
+
+Mutual informations add across independent blocks, so $J=1$.
+The resulting profile $F(x)$ is continuous by continuity of entropy
+on finite alphabets. The preceding estimates are uniform in the
+priors. Since the list of upper sets is finite we can make $F$
+uniformly close to the identity. This proves the closure assertion,
+and the deterministic construction gives equality without error.
+
+For a relative interior point $y$ take a closed ball about $y$ in
+the affine hull lying inside $P$. Once the uniform error is smaller
+than its radius, $x\mapsto y+x-F(x)$ maps the ball into itself.
+Brouwer's fixed point theorem gives $F(x)=y$.
+\end{proof}
+
+\subsection{A sharp test for splitting a block}
+For real coefficients $a_A$ consider the objective
+$\sum_A a_A H(A(X^n))$ plus the expected sum of any fixed per-letter
+reward. Replacing the input law across a cut by the product of its two
+block marginals preserves the reward. The gain in the entropy objective
+is $J\sum_A a_Ax_A$.
+
+\begin{corollary}\label{cor:cut}
+The infimum gain per bit of input mutual information over all dependent
+cuts is
+\[
+ \min_{\substack{U\text{ upper}\\\mathbf1\in U,\ \mathbf0\notin U}}
+       \sum_{A\in U} a_A .
+\]
+If the minimum is nonnegative, the maximum objective at length $n$
+is $n$ times its one-letter maximum.
+\end{corollary}
+\begin{proof}
+The level decomposition gives the lower bound. Theorem~\ref{thm:profiles}
+approximates each indicator. In the nonnegative case split successively
+into letters and use independent repetitions for equality.
+\end{proof}
+
+A negative minimum witnesses a loss on a particular cut. It need
+not rule out a different product law attaining the maximum.
+For deterministic maps the order means factorization. In particular
+one linear observation is below another precisely when its row space
+is contained in the other's, by kernel inclusion. For coordinate
+projections on a full product with at least two symbols per factor
+this recovers the subset criterion of \cite{cut}.
+
+For rational channel tables one can determine the order effectively.
+The comparison $A\le B$ means that $p\mapsto H(pB)-H(pA)$ is concave,
+since a Jensen gap is exactly the difference of the two informations.
+This is the van Dijk criterion in \cite[Proposition~2]{MP} up to
+an affine function. Equivalently, for every interior input law $p$
+and every row $z$ of sum zero,
+\[
+ \sum_j (zB)_j^2/(pB)_j\ge\sum_j (zA)_j^2/(pA)_j .
+\]
+Omit zero columns. This follows by two differentiations and continuity
+at the boundary, and agrees with \cite[Eq.~(35)]{MP}. Clearing
+denominators gives a decision by real quantifier elimination.
+Once the order is given the remaining minimization is a minimum cut.
+Use an arc from the source of capacity $-a_A$ for each negative
+coefficient and one to the sink of capacity $a_A$ for each positive
+one. Give each upward implication and the two forced memberships
+capacity greater than $\sum_A |a_A|$. A minimum cut then selects an
+admissible source side, with cost differing from its weight by a
+constant.
+
+\section{Exact zeros and ones}\label{sec:ends}
+Two input letters \emph{overlap at $A$} when their output rows have
+a common point of positive probability. Write $D(A,B)$ if two input
+laws on words of the same finite positive length give disjoint output
+supports at $A$ and identical output laws at $B$. Such laws encode
+a bit with exact recovery and exact privacy.
+
+\begin{theorem}\label{thm:ends}
+For $x\in P$ the following tests are necessary for finite realization.
+They suffice if no two distinct comparable classes have the same
+value strictly between zero and one.
+\begin{enumerate}
+\item For $x_A=1$ and $x_B=0$, require $D(A,B)$.
+\item For $x_A=1$ and $x_B<1$, require two letters disjoint at $A$
+      that overlap at $B$.
+\item For $x_A>0$ and $x_B=0$, require a real row $c$ with
+      $cB=0$ and $cA\ne0$.
+\end{enumerate}
+\end{theorem}
+
+The third test is the null-space criterion for perfect privacy of
+Rassouli and G\"und\"uz \cite[Proposition~1]{RG}, in row convention.
+In the first test the authorized observation must determine the bit.
+Positive information alone would suffice for the third test.
+The difference is responsible for the length problem in
+Section~\ref{sec:finite}.
+
+\begin{proof}
+Suppose $x_A=1$. Equality in data processing gives
+$I(Y;Z\mid A(Y))=I(Y;Z\mid A(Z))=0$. Thus on the input support,
+two $Y$ words with overlapping $A$ outputs have the same conditional
+law of $Z$. The reverse statement holds as well.
+
+\paragraph{Recovering a secret from an arbitrary cut.}
+Assume also $x_B=0$. Let $\Delta=P_{YZ}-p_Y^{\mathsf T}p_Z$
+with rows indexed by $Y$ and columns by $Z$. It is nonzero and
+has zero row and column sums. With $B_Y,B_Z$ the corresponding
+product channels, independence says
+\[
+ B_Y^{\mathsf T}\Delta B_Z=0 .
+\]
+If $\Delta B_Z\ne0$, choose a nonzero column $v$ of it.
+Then $B_Y^{\mathsf T}v=0$. Also $v(y)/p_Y(y)$ on the support depends
+only on the conditional law of $Z$ given $y$. Opposite signs therefore
+cannot have overlapping $A$ outputs. Normalize the two parts of
+$v$ separately to obtain the required laws. If $\Delta B_Z=0$,
+take a nonzero column of $\Delta^{\mathsf T}$ instead and interchange
+the roles of the two sides. This proves the first test.
+
+\paragraph{One endpoint.}
+If every overlap at $B$ is an overlap at $A$, the same holds on
+words. Hence $B(Y)$ determines the conditional law of $Z$ given $Y$,
+so $I(B(Y);Z)=J$. Similarly $B(Z)$ determines the reverse conditional
+law, hence also the conditional law of $B(Y)$ given $Z$. Thus $x_B=1$,
+proving the second test. Failure of the third test implies $A=BT$
+for a real matrix $T$. Tensor powers of $T$ carry the joint $B$
+law to the joint $A$ law and the marginals to the corresponding
+marginals. Independence is preserved even though $T$ may have
+negative entries.
+
+\paragraph{Sufficiency.}
+Keep every coordinate prescribed to be zero or one fixed.
+Use the construction in Section~\ref{sec:share} for every upper set
+containing all the ones and none of the zeros. For each authorized
+$A$ and unauthorized $B$ choose a slot as follows.
+\begin{itemize}
+\item If both endpoints are prescribed use $D(A,B)$.
+\item If only $x_A=1$ is prescribed, send parity shares through the
+      letter pair in the second test. Recovery is exact and the
+      distance at $B$ tends to zero.
+\item If only $x_B=0$ is prescribed, normalize the two parts of $c$
+      in the third test. Their masses agree since $B$ is stochastic.
+      Repeat the chosen law independently. Some output event at $A$
+      has different probabilities, so its empirical frequency
+      distinguishes the laws with vanishing error. Privacy is exact.
+\item Otherwise use Lemma~\ref{lem:pair}.
+\end{itemize}
+The coupling down a column preserves exact privacy and the row
+decoders preserve exact recovery wherever required. Thus the
+continuous approximations map the face with the prescribed endpoints
+into itself, with $J=1$ by the identity row. All comparisons among
+distinct intermediate classes are strict whenever the classes are
+comparable. The target therefore lies in the relative interior of
+this face. Apply the same ball argument within its affine hull.
+\end{proof}
+
+\subsection{When can two observations tie?}
+An intermediate tie lies outside the sufficiency statement. Its
+existence for a single ordered pair has a short test.
+
+\begin{proposition}\label{prop:tie}
+For $A\le B$, some finite profile satisfies $x_A=x_B>0$ if and only
+if there are input laws $p,q$ with $pA\ne qA$ such that
+$H(rB)-H(rA)$ is affine on the segment $[p,q]$ in $r$.
+One letter on each side then suffices.
+\end{proposition}
+\begin{proof}
+Fix $V=A(Z)$. Replacing the left observations by $B$ cannot increase
+information with $V$ because the comparison on both sides is an
+equality. Choose a minimal subset of the left $A$ observations
+retaining the full positive information with $V$. Removing any one
+now causes a strict loss, even if the original list contained
+duplicates. Replacing it by $B$ preserves information by sandwiching
+between the original total and the all-$B$ total. Condition on the
+other observations in the subset. Each conditional comparison has
+the same weak sign, and some conditional information is positive.
+Hence a single-letter comparison is an equality at positive information.
+
+There is thus Jensen equality for the mixture of input laws given
+the auxiliary. Two positive-weight components have different $A$
+outputs. Grouping them first forces equality at an interior point
+of their chord, hence affinity on their segment by concavity.
+Conversely, conditional on a fair bit, take the two inputs independently
+from $p$ or both independently from $q$. Given either observation
+on the opposite side, each conditional law stays on this segment.
+Affinity gives equality when changing one channel at a time.
+The two $A$ outputs are dependent, since the indicators of an event
+with different probabilities have covariance one quarter of the
+squared difference.
+\end{proof}
+
+This test specifies neither the tied value nor the other coordinates.
+For rational data one can check affinity by setting $r=(1-t)p+tq$
+and $z=q-p$ in the second derivative test. On $0<t<1$ each denominator
+is positive or identically zero. Split on the supports and equate
+coefficients after clearing denominators.
+
+\input{finite}
+\input{rank}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\bibitem{cut}
+anadim, \emph{Polynomial-Time Up-Set Cut Test for Single-Letter
+Optimality and Exact Refinement-Chain Caps},
+\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/13-universal-single-letter-test.md}{Information Theory, revision afdd40a}, 2026.
+\bibitem{LSS}
+L. Lov\'asz, M. Saks and A. Schrijver,
+\href{https://ir.cwi.nl/pub/53/0053D.pdf}{\emph{A correction: Orthogonal representations and connectivity of graphs}},
+Linear Algebra Appl. 313 (2000), 101--105.
+\bibitem{MP}
+A. Makur and Y. Polyanskiy,
+\emph{Comparison of Channels: Criteria for Domination by a Symmetric Channel},
+\href{https://arxiv.org/abs/1609.06877v3}{arXiv:1609.06877v3}.
+\bibitem{Rauh}
+J. Rauh, \href{https://doi.org/10.3390/e19110601}{\emph{Secret Sharing and Shared Information}},
+Entropy 19 (2017), 601.
+\bibitem{RG}
+B. Rassouli and D. G\"und\"uz,
+\emph{On Perfect Privacy},
+\href{https://arxiv.org/abs/1712.08500v8}{arXiv:1712.08500v8}.
+\bibitem{Zou}
+S. Zou, Y. Liang, L. Lai and S. Shamai (Shitz),
+\emph{An Information Theoretic Approach to Secret Sharing},
+\href{https://arxiv.org/abs/1404.6474v1}{arXiv:1404.6474v1}.
+\end{thebibliography}
+\end{document}
