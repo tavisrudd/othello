@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1794
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved this follow-up to C1791. Preserve all claims and keep the PDF mathematical.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 14:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 14:42]
+  Note: Citation revision verified in authority and clean local mirror. See revision.org for checks, scope and tag.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -36,10 +40,15 @@ Update related-work references in elliptic-integral-hodge
 Only papers/elliptic-integral-hodge, this card and its status records.
 See [[file:revision.org][scope, approval and checks]]. Local mirror via the exporter only.
 
-* TODO Update related-work references in elliptic-integral-hodge
+* DONE Update related-work references in elliptic-integral-hodge
 :PROPERTIES:
 :ID: org:01a280c7-48f3-7153-93ec-66f1249410b4
 :ADDED: [2026-12-16 Wed 14:34]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:42] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Pin the matroid preprint and clarify the source of the universal cycle.

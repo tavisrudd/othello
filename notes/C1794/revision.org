@@ -18,46 +18,73 @@ external review or submission. Preserve the scope of earlier reviews.
 Use the earlier comparison for precise source claims and limits.
 
 * Editorial checklist
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
-- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Disposition, December 16
+Engel–de Gaay Fortman–Schreieder v4, Theorems 1.1 and 1.3. Page 49
+identifies the universal cycle implication without changing either hypothesis.
+Additional partial check of Voisin, PAMQ 20 (2024), pp. 2469 and 2474,
+Theorem 1.15, DOI 10.4310/PAMQ.241105235723, author-hosted PDF
+https://webusers.imj-prg.fr/~claire.voisin/Articlesweb/PAMQ-20-5-a14-VOISIN.pdf
+SHA-256 5b344ade837329cdcdf851683aded2ab6d2b3b30314726c5a7e778d235b6fea2.
+Use the published numbering.
+
+Checked items include inherited decisions and inapplicable steps. Existing
+specialist article, limited citation edit. Earlier calibration retained.
+No new charter, cold read, second pass or visual companion work applies.
+Directed source comparisons only. Titles, abstracts, theorem statements,
+proof arguments and mandatory text retained. No substantive issue remains.
+No incidental discovery to promote.
+
+Authority 83013df494a1bd80154cc46e173c08abae782a82
+PDF SHA-256 d9074359ceea1474686c7350f55948ce52cb709fe0af9d2a93c5cf106a963999
+Local mirror d0f03d65586e65c07f0572a86d873f6ed57561ff at v0.4.1
+Export SHA-256 43f719bf646167d1190eb1e646ca4b4c73e967427dd6897acd5bafe129aadf78
+
+Passed make check.
+Checked rendered opening, affected citations and bibliography, disclosure
+against the standard and baseline, tracked verification inputs, summary,
+export plan and audit, clean mirror replay and manifest verification.
+PDF bytes agree after replay. Tag verified locally. No publication.

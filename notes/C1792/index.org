@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1792
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the m1 edit following C1791. Keep all claims, concise PDF comparisons and chronology in the release history only.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 14:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 14:42]
+  Note: Citation revision verified in authority and clean local mirror. See revision.org for checks, scope and tag.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -36,10 +40,15 @@ Add parallel proofs and Voisin comparison to cubic-stabilization-m1
 Only papers/cubic-stabilization-m1, this card and its status records.
 See [[file:revision.org][scope, approval and checks]]. Local mirror via the exporter only.
 
-* TODO Add parallel proofs and Voisin comparison to cubic-stabilization-m1
+* DONE Add parallel proofs and Voisin comparison to cubic-stabilization-m1
 :PROPERTIES:
 :ID: org:01a280c5-2e8c-7233-959b-f772401551df
 :ADDED: [2026-12-16 Wed 14:32]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 14:42] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Parallel proofs, very-general cancellation, companion reference and dated README links.
