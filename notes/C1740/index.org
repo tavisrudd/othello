@@ -33,7 +33,8 @@ Recover optimal broadcasts from repair maps and certify side information
 :ADDED: [2026-12-16 Wed 10:10]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private notes/C1740/ and card lifecycle. Give finite encoding and converse, side-information certificates and a direct extension with matching bounds.
+Use no theorem from the external preprints. Preserve attribution in the report.
 
 * TODO Recover optimal broadcasts from repair maps and certify side information
 :PROPERTIES:
@@ -41,9 +42,4 @@ Define allowed paths and acceptance evidence before implementation.
 :ADDED: [2026-12-16 Wed 10:10]
 :END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+See [[file:report.org][proofs, scope and remaining questions]] and the [[file:../recent-advances-in-math.org::#anadim-information-theory][original comparison]].

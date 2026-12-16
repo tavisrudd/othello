@@ -1,0 +1,166 @@
+#+title: C1740 · The price of deleting side information in one share bundle
+#+date: 2026-12-16
+
+* Provenance and scope
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68cde8a0eb75
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+Private proof record. Partial read of the [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L716-L735][share construction]] and [[https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/index-coding/manuscript/paper.tex#L821-L863][circuit instances]]
+credited to anadim, with comparison and hashes in [[file:../recent-advances-in-math.org::#anadim-information-theory][the briefing]]. The definitions
+and baseline rates come from that source. All proofs below stand alone.
+No use of its general rate shift, storage duality or undecidability.
+The only input for extracting the encoder from a port is the local
+[[file:../../papers/repair-prices/reconstruction.tex::135][repair-prices coefficient identity]] (partial read, e322596f2).
+No priority conclusion. The strongest follow-up is the exact finite
+alphabet factorization below, including its nonlinear converse.
+
+* Model and baseline
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68cc6939f176
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+Fix nonzero columns g_i over a finite field F, m labels, rank r, with
+each label in a circuit (minimal dependent set). Use independent uniform
+messages over F^t of size Q, t≥1. Cost is the least number of broadcast
+values for zero error, with arbitrary encoding and decoding. A circuit
+request (i,C) wants Z_i with side information Z on C minus i. In groupcast
+G take all such requests. In unicast U add independent shares T_{i,C},
+one per request. A main receiver wants Z_i given its entire bundle T_i.
+A share receiver wants T_{i,C} given its siblings and Z on C minus i.
+Write d_i for bundle size and s for their sum.
+
+For G send the m−r dot products of a basis of column dependencies with
+Z, coordinatewise. Each circuit relation is available by linear combination
+and has nonzero coefficient at every member. For U also send the m differences
+Z_i minus the sum of T_i. The main adds the sum and each share receiver
+first reconstructs its main, then subtracts the known terms.
+
+Fix a basis B. With the broadcast and Z_B all other mains in G follow
+by fundamental circuits (the unique circuit in B plus each outside label).
+For U additionally fix all but one share per bundle, leaving the fundamental
+share free off B. Decode those shares, hence their mains, then the remaining
+shares in B. Thus fixing the seed makes the broadcast injective on the
+remaining assignments. The costs are exactly Q^(m−r) and Q^(2m−r).
+Equivalently for uniform inputs and M broadcast values joint success is
+at most min(1,M/Q^b) for the respective exponent b. Indeed count only
+correct words for each seed, fixing any random coins. This is attained
+by keeping M full fibers of the surjective linear encoder when M≤Q^b.
+Consequently the same exponents apply at vanishing error for fixed instances.
+
+* Port input and necessity of helpers
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68cbbe526b4e
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+Take the visible restriction from a full subspace port. The columns of
+the differences X_A−X_0 of coefficient maps from one anchor span its
+dependency space by repair-prices. Intersect with vectors supported on
+retained sites before dropping any coordinates. Row reduction now gives
+the encoder. Minimal nonempty dependency supports give all the circuits.
+Support alone gives the requests by the Lehman reconstruction credited
+in repair-prices. Coefficients supply the actual field equations.
+
+For the fixed parity broadcast, a receiver i with known mains N excluding
+i can decode exactly when g_i belongs to span(g_N). Sufficiency follows
+by taking the corresponding relation. Otherwise a functional killing
+g_N and taking value 1 on g_i exists by basis extension. Add its evaluations
+on all columns to one coordinate of Z. All parity broadcasts and known
+symbols agree while the demand changes. This is the separating-functional
+test of [[file:../../papers/compositional-recovery/README.md][compositional-recovery]] (partial read, summary at e322596f2).
+It certifies external necessity by testing the local subset. To test use
+of a specific outside helper j given feasibility, a nonzero coefficient
+is possible iff either removing j breaks feasibility or g_j lies in the
+span of the other helpers. In the latter case add a dependence to a
+solution omitting j. Conversely subtract the two representations.
+These tests concern the given encoder. The next bound covers redesign.
+
+* Every individual side-information arc costs a whole symbol
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68caab9d8929
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+Deleting any one known message at any one receiver in G or U multiplies
+optimal cost by Q. Sending the missing message proves the upper bound.
+Here are seeds smaller by one for the lower bound.
+
+- A circuit receiver loses main f at (i,C). Extend C minus f to B and
+  omit i from Z_B. Recover i first, then use the baseline. In U leave
+  share C free at i, decode it first and recover i from its bundle.
+- Main i loses share C. Take i in B, leave C free and omit main i from
+  the seed. The damaged receiver can recover i immediately.
+- Share C at i loses sibling D. Extend C minus i to B. At i leave both
+  C and D free instead of one. Recover C, then i once D is available.
+  To avoid circularity, first recover every outside main except i by
+  its fundamental share using only B. Now D has all its required mains
+  and siblings, so D and then i follow. Finish on B.
+
+Thus any nonempty loss confined to one receiver also costs exactly one
+symbol, by monotonicity and sending its demand. The same holds for any
+number of losses of one common known symbol, by sending that symbol.
+
+* Arbitrary changes inside one bundle
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68c99fa070cb
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+At i replace sibling information by any directed graph H on its d_i shares,
+retaining the circuit mains and all other receivers. Let K_H(Q) be the
+optimal number of broadcast values for H alone, each vertex wanting its
+own message and knowing its out-neighbors. Then exactly
+\[
+ K_{U(H)}(Q)=Q^{2m-r-1}K_H(Q).
+\]
+
+Upper bound. Keep all original transmissions except the difference at i.
+Label an optimal H broadcast by residues mod K_H. There are at least Q
+residues by varying one demand with the others fixed. Send that residue
+plus an injective label for Z_i modulo K_H. Main i can subtract the
+broadcast of its known shares. Each share there recovers Z_i from the
+parities, subtracts its label and runs the H decoder. Other bundles
+never need this transmission.
+
+Lower bound. Fix Z_B with i in B and all but one share per bundle outside
+i, choosing fundamental shares off B. With no access to T_i, the baseline
+order recovers every unfixed variable outside T_i. There are m−r free
+mains and m−1 free outside shares. Distinct assignments to these variables
+therefore use disjoint sets of broadcast values, even when T_i varies.
+For each assignment the i-share decoders with all outside constants
+hardwired solve H. Each set has at least K_H values, proving the product.
+
+In particular normalized log costs differ by exactly 2m−r−1 at every
+block length, hence also at their infima. This argument asserts the
+product for zero error. For a d-vertex H take d+1 copies of one nonzero
+column. Each bundle has d shares and the exponent is 2d. This realizes
+every H by deleting sibling arcs in one bundle of a rank-one example.
+
+* Mystery ledger · ej + tt after the finite proof
+:PROPERTIES:
+:ID: org:01a27fd8-63a5-7542-a0d6-68c8a0cdd05c
+:ADDED: [2026-12-16 Wed 10:13]
+:END:
+- Settled. Does an error allowance break the reduction? Put N=Q^(2m−r−1).
+  For joint error ε<1 fix a seed with conditional error ≤ε. At least
+  (1−√ε)N outside assignments have error ≤√ε. Keep for each only the
+  broadcast values on correct inputs. Their sets remain disjoint, so
+  some such assignment uses at most M/((1−√ε)N) values. Hardwire it
+  and map failures to a used value. This is an H code of error ≤√ε.
+  The masked upper bound preserves H success. Taking logs per block
+  gives the same additive shift for vanishing joint error.
+- Settled. Parallelism is dispensable. Over F₂ take independent e,x₁,…,x_d
+  and the list e together with x_j and e+x_j for each j. Any circuit
+  through e must use complete pairs by inspecting each x_j coordinate,
+  and minimality forces exactly one pair. Hence d shares also suffice
+  in a simple binary representation. The remaining circuits are pairs
+  of pairs. This keeps the explicit construction polynomial in d.
+- Settled. The rank bound for simultaneous main losses is exact when
+  it matches an ordered seed reduction. If k labels in B can be recovered
+  successively from the other basis labels and earlier recovered labels
+  using surviving requests, omit those k seeds (leave their witnessing
+  shares free in U). This costs at least k additional symbols. Sending a
+  basis of all lost helper columns costs their rank and suffices by
+  parity recovery. A basis of affected demand columns works too.
+- Open. For simultaneous changes in dependent bundles, no common basis
+  seed need exist. The one-bundle proof does not establish a product
+  there. Before any novelty claim compare finite confusion-graph products,
+  critical index coding and groupcast reductions. No such audit here.
