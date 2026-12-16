@@ -1,0 +1,155 @@
+#+title: C1781 · Manuscript review and validation
+#+date: 2026-12-16
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a2808f-05c6-72ad-978e-433a450de3ac
+:ADDED: [2026-12-16 Wed 13:33]
+:END:
+
+Approved charter at 7e90e72b8, approval receipt 052445457. Draft
+6ffc298d6, revised e7da22364, eight A4 pages each. Both PDF versions
+are frozen in the corresponding commits. Manuscript, PDF, README and
+build inputs under papers/ame-verification. No external proof imported,
+formal certification, computation or priority verdict. The five cited
+works were read in part for comparisons, zero full external reads.
+The proof is mathematical. Numerical entries are exact fractions from
+symmetric sums, with the arithmetic reconstructed by the referee.
+
+Use the source locators in [[file:brief.org][the charter]] and [[file:calibration.org][calibration]]. The manuscript
+restricts the pattern lemma to identical targets as needed here and
+uses the segment of the two endpoint laws for the strict example. That
+segment is itself a compact convex promise. C1779's larger class yields
+the same endpoint calculation. The proof of the main theorem includes
+the example for strict necessity. Supporting results are the one-copy
+inequalities, pattern game, simultaneous concentration, switch and
+two kinds of promise. The count law concerns a hypothetical projection.
+No measurement of the count is granted to the verifier.
+
+* Two independent cold reads of 6ffc298d6
+:PROPERTIES:
+:ID: org:01a2808f-05c6-72ad-978e-43390352bd5c
+:ADDED: [2026-12-16 Wed 13:33]
+:END:
+
+Two fresh Astra contexts received journal-style mandates, the context
+envelope, role prompts, manuscript, PDF and README. Withheld intentions,
+charter, earlier reviews, calibration and venue. Both inferred a quantum
+verification audience, a decision on the whole input, the cost of
+each effect, a hidden count with correlated states and a matching bound
+through a single shift mixture. Each was then given the charter and
+calibration separately. No scope disagreement. The summary here records
+the disposition, without ratings.
+
+Mathematical referee. Read all source and README and checked the PDF
+text. Independently reconstructed each proof and example. Verified the
+spectral-tail integral without commutation, the trace-measure treatment,
+convex separation, transfer endpoints, ties and cubic boundary. Found
+no missing essential input. The outcome-dependent converse and the
+necessity example carry the contribution. Recommended minor revision.
+No external priority review, rebuild or visual check by this reader.
+
+Literary referee. Read the entire source and README and inspected eight
+rendered pages, assuming correctness provisionally. Recommended minor
+revision. Protect the nine-site opening, the return to the two-error
+column, the independence explanation after the tensor bound, the
+spectral integral and the ending on simultaneous failure. Confirmed the
+basic structure in calibration. Requested the same distinction between
+latent errors and observed failures as in the calibration papers.
+
+* Disposition and edit brief
+:PROPERTIES:
+:ID: org:01a2808f-05c6-72ad-978e-4338b6de7fbd
+:ADDED: [2026-12-16 Wed 13:33]
+:END:
+
+Owner for all changes is the drafting agent. Source 6ffc298d6. Accepted,
+implemented and verified at e7da22364. Preserve theorem scope, paid-site
+model, endpoint arithmetic, all supported-effect inequalities and the
+standard mandatory blocks. Revise explanations locally. No new section
+or proof obligation.
+
+- L1 · substantive clarity · abstract, README and opening. Individual
+  registers need not be orthogonal in a coherent one-error state. Define
+  the hypothetical count and align the abstract and README verbatim.
+- M1 and L4 · minor convention · cor:promises. Root fidelity would change
+  the numerical threshold. Give the Q probability explicitly before use.
+- M2 · minor quantifier · cor:switch. State existence of a selection with
+  one switch since arbitrary choices can alternate on a run of ties.
+- L2 · minor · before eq:miss. Explain the randomized one-register
+  guarantee and permutation before their formulas. Point readers to
+  lem:one-copy for the actual tests. Define the support test by its effect.
+- L3 · preference · after lem:patterns. Set off the transcript simulation
+  with a short heading. Preserve thinning separately for each alternative.
+- L5 · house convention · title case in source, PDF metadata and README
+  heading. Citation block preserved. Retained the approved title words.
+- L6 · calibrated preference · credit occupation averaging at its use.
+  Return to the four sites sufficient under a marginal promise in the
+  last paragraph. No repetition of table entries.
+
+TeXcount text-only count, same main.tex scope excluding headings,
+formulae and bibliography, 3076 to 3126 words (+1.6%). The revision
+retains the theorem on page two. Margins changed from 29 to 27 mm to
+keep the references together. Compared all pages before and after.
+The tables, theorem, simulation and proof transitions are legible.
+No diagram or visual companion in this draft.
+
+* Source checks and reproduction
+:PROPERTIES:
+:ID: org:01a2808f-05c6-72ad-978e-433779d01bca
+:ADDED: [2026-12-16 Wed 13:33]
+:END:
+
+- Rudd, Robust Local-Unitary Rigidity of Stabilizer AME States, v0.12.0,
+  partial, cache 10.5281/zenodo.25210019, SHA-256
+  086f1d783cb5e89e36cdae533993ea3a3eaf0fe80264eb4bc2109a1399ff117f.
+  Sol compared the archived PDF and marginal sections with local
+  authority. PDF text lines 1171, 3441, 3481–3488 give the proposition
+  locations. Props. 4.7 and C.2 credit the h=m+1 result. A missing
+  cache index entry was restored from the identical archived PDF.
+- Zhu and Hayashi, arXiv:1909.01943v2, partial, Sections V–VI, and
+  Li, Zhu and Hayashi, arXiv:2305.10742v2, partial, Methods (23)–(27).
+  See calibration.org and [[file:../C1779/adversarial.org][A1 and A2]] for hashes, versions and passages.
+- Zhu and Hayashi, arXiv:1909.01900v2, partial, PDF text 160–178
+  on correlated product branches, SHA-256
+  15b1268f7dd9bf4f6305a4ef1596e9aa2fbdb932dd9a83ea99667dc1a684d59b.
+- Castro, Lugosi and Savalle, arXiv:1311.5366v2, partial, PDF text
+  153–171, Eq. (1), SHA-256
+  112001aec7e01e6f6ff5ff0e38680b9e63cf0ad8a1ab9af1d8024f26afa0e487.
+  All arXiv readings use shared-cache PDF text. No broader inference.
+- In papers/ame-verification run
+  =nix develop .#manuscript --command make check=. Both frozen builds
+  passed isolated byte comparison. Revised SHA-256
+  b483e0c77641b92448c1857683b083813199df7e764076113f637491b647f194.
+  Verified author and title metadata, README paragraph equal to abstract,
+  21 distinct labels, reference and citation targets, all five external
+  PDF URIs against source, both disclosures and license against
+  channel-information-profiles. Text identity is not a confirmation
+  of the author's personal review. The future Pages URL is intentional.
+  No mirror, public link activation, release, deposit or tag this round.
+
+* Blind validation and final disposition
+:PROPERTIES:
+:ID: org:01a28090-3eca-741d-bdd4-43083d5c4ab7
+:ADDED: [2026-12-16 Wed 13:34]
+:END:
+
+Specialist and adjacent statistical readers independently preferred
+e7da22364 (X) over 6ffc298d6 (Y) with high confidence, without prior
+reports or author context. Both found the hypothetical count clearer.
+The specialist checked the spectral integral, transfer, treatment of
+outcomes, infidelity, ties and example. The statistical reader confirmed
+the testing interpretation and mixing, without checking the quantum
+lemma. No scope or proof changes requested.
+
+Accepted minor items in 5fce08f90, same drafting owner. B1 specialist,
+opening heading uses registers. B2 specialist, abstract and README say
+a single pattern can fail, without implying uniqueness of optimal pairs.
+B3 adjacent, before eq:miss specify worst-case miss at given count.
+Changed pages 1–2 checked visually. Text of pages 3–8 unchanged.
+TeXcount 3131 text words (+1.8% from the first draft). Pinned make
+check and the same disclosure, reference and README checks passed.
+Final draft PDF SHA-256
+6af68449868cef79b22f886c6c24f283ef689cdb7176108ff561ef5df2354937.
+No unresolved manuscript issue from either review. Author sign-off,
+publication metadata, export and external priority remain separate.

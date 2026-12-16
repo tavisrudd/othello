@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1785
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested release prep in a sub and subsequent reference by the guide agent.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a28090-448f-739f-b4e3-35a648be5c43
+:ADDED: [2026-12-16 Wed 13:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 13:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1785 — Prepare ame-verification for local standalone release and coordinate references
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28090-448f-739f-b4e3-35a5be7a86e6
+:ADDED: [2026-12-16 Wed 13:34]
+:END:
+
+Prepare ame-verification for local standalone release and coordinate references
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28090-448f-739f-b4e3-35a4655de768
+:ADDED: [2026-12-16 Wed 13:34]
+:END:
+
+Notes C1785, lane state, papers/ame-verification, scoped release tooling metadata if required, and matching local mirror only. No remote action.
+
+* TODO Prepare ame-verification for local standalone release and coordinate references
+:PROPERTIES:
+:ID: org:01a28090-448e-7734-8978-80d80552668c
+:ADDED: [2026-12-16 Wed 13:34]
+:END:
+
+Sol owns release preparation, checks and report. Parent coordinates reference with the guide owner and closes this card. See [[file:../C1781/review.org][review]].

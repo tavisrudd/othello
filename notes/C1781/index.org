@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1781
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued after the C1779 proposal and requested coordination and no preprint dependencies in ame_lu.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -26,6 +26,10 @@
   Note: Draft the approved standalone paper.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-16 Wed 13:34]
+  Note: Approved paper drafted and reviewed at 5fce08f90. Release preparation separate.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 #+title: C1781 — Set the editorial charter for a standalone AME verification companion
 #+date: 2026-12-16
@@ -47,10 +51,15 @@ Set the editorial charter for a standalone AME verification companion
 
 Private notes/C1781, lane tracking and approved papers/ame-verification draft. Require manuscript, local build and cold review.
 
-* TODO Set the editorial charter for a standalone AME verification companion
+* DONE Set the editorial charter for a standalone AME verification companion
 :PROPERTIES:
 :ID: org:01a28070-9200-75ea-8f96-f2d69da7b888
 :ADDED: [2026-12-16 Wed 12:59]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 13:34] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Use [[file:../C1779/report.org][C1779]] and its proof inputs. Keep ame_lu unchanged. Check the
@@ -59,3 +68,5 @@ verification audience, example and scope before author approval.
 Approved [[file:brief.org][charter]], [[file:calibration.org][calibration and example]] and [[file:checklist.org][paper checklist]].
 See [[file:../C1779/review.org][prior proof review and disposition]]. Approved by Tavis 2026-12-16 at 7e90e72b8
 under notes/editorial/checklist.md, Before drafting. Draft authorized. No export or publication.
+
+Draft 5fce08f90. See [[file:review.org][cold, calibrated and blind validation]]. Checklist complete for draft. Release separate.
