@@ -1,0 +1,121 @@
+#+title: C1754 · Two mod-29 detectors for sym5-fano-selmer
+#+date: 2026-12-16
+
+* Result and boundary
+
+At 14e3619ce the Lean companion checks the arithmetic on the supplied
+five-slot logs and proves the integral splitting implication. Both
+=thm:fano-class-29= and =thm:saturated-29= remain absent. See
+[[file:../../papers/sym5-fano-selmer/lean/verification/README.md][reader guide]] and sections/06a-fano-class-29.tex lines 99–207
+at a71614063. No changes to TeX, pin, release, mirror or gates.
+
+The 40 new declarations are hashed auxiliary entries with types,
+axioms and label-specific reasons. The two reader views link them
+through cautions. The original 159 types and axiom lists match exactly.
+Of 199 terminals, 24 use no axioms, four only propext, 34 also
+Quot.sound, and 137 all three including Classical.choice. No interim
+classical imports or native evaluation were needed.
+
+* Reconciliation
+
+The public verification/detectors29/check29.json matches
+notes/C1690/check29.json byte for byte. SHA-256 follows.
+
+=b4848e1b1a6984d44463240857274a63a1dd332e78bebe230285863f04414dde=
+
+The detector bundle passed its SHA256SUMS check. We compared data
+with the existing certificate, without rerunning the enumeration.
+The unsigned fixed-line counts and tensor interpretation are inputs.
+At 71 the middle interchange supplies the negative sign in the
+measured equation. With correction zero the equations give minus the
+oriented normalization. The cup and inverse-surface factors give 4·2.
+The normalized pencil rows include this eight exactly once.
+Denominators 11,9 have inverses 8,13. Both signs give the same residues.
+
+| prime | z,w generators | z,w logs | lifts | target points | logs |
+|-------+----------------+----------+-------+---------------+------|
+| 71 | (1,13),(0,34) | 8,0 | 66,0 | (20,32),O | 3,0 |
+| 971 | (1,39),(1,135) | 28,6 | 231,528 | (216,643),(966,175) | 6,4 |
+
+At 71, −8(81+63) reduces to 8. Project by 30 modulo 87 and use
+the point with scalar 66. The Vélu formula sends it to (57,23).
+Multiplication by nine gives (39,38). The half-trace acts by 30 on
+equal images of order dividing 29, hence preserves them. The minimal
+chart gives the third multiple of (0,17). At 971 the projector is
+726 modulo 957, the quotient z point is (907,298), and the target
+generator is (187,62). The w chart uses reciprocal scale −11/21,
+with infinity preserved by convention. See star.py lines 73–135.
+Kernel checks cover the division-polynomial test, curve membership,
+generator multiples and the sign, scale and generator controls.
+They do not identify the affine operations with the group law,
+prove the group orders, construct an isogeny or choose generators.
+
+At 5 the power sums 57 and 18 give 10044/125 ≡ 14. The fixed-vector
+and torsion arguments require the Frobenius and invariant comparisons.
+An element of order 29 in an 87-killed group survives modulo 29.
+Exactness and cor ∘ res = 4 then support the separate global argument
+with a supplied integral test of value 3. Rational local vanishing
+at 71 does not imply rational global vanishing.
+
+* Directed review
+
+Fresh directed journal-style source review at 13a0b0b22 of the five
+modules against the specified section and public detector inputs.
+Verified gpt-6.3-astra thread 01a2808f-b596-7562-9100-3aa43106f04d,
+turn 01a2808f-b72f-73d1-b452-fac8dddb110f. No whole-paper review,
+compilation by reviewer or claim of model diversity.
+
+The reviewer accepted the auxiliary evidence, confirmed all eight
+rows, transport and determinant and emphasized the missing geometric
+and arithmetic comparisons. The main gain is extension of the actual
+representatives to a basis. Documented zero-based slots, w,z storage
+versus z,w matrix order, the infinity convention and limits. Same
+reviewer rechecked the guide at 14e3619ce, turn
+01a28093-58f1-7673-a88f-d3d064359557, confirming B = w and the
+independent replay boundary. No outstanding source correction.
+
+* Guarded validation
+
+| change | commit | run directory suffix |
+|--------+--------+----------------------|
+| PairExtension | 02e1ef2bf | 20261216-202856-a003b448 |
+| GraphWeights | b78f7048e | 20261216-202946-ad1512f3 |
+| MarkedPoints | f6b826c29 | 20261216-203033-36b64b09 |
+| FrobeniusFive | 671de3922 | 20261216-203135-b69cfeec |
+| Saturation | 1ea3b1740 | 20261216-203222-3d16c432 |
+| generator and chart tests | 13a0b0b22 | 20261216-203317-af576277 |
+| interface and audit | 14e3619ce inputs before comment fix | 20261216-203343-82f34102 |
+
+The source checker caught the English word “admit” in a docstring.
+Reworded the comment and matching registry explanation. Source,
+drift and captured-log tests passed. Both reader views show absent.
+
+Clean replay of the git archive of 14e3619ce, paper root only,
+passed in run 20261216-203727-3520e3e2. Used the repository
+lean/scripts/lean-build-queue.py build with --lean-root pointing
+to the extracted lean directory, --cores 20-23 --profile single
+--threads 1 --foreground 45 --quiet-wait 240 --error-lines 8
+--cache-mode require and the PaperInterface and Verification.AxiomAudit
+targets under TavisRudd.Papers.Sym5FanoSelmer. The aggregate gate and
+=make formal formal-audit AXIOM_LOG=<audit stdout.log>= passed with
+42 sources, 62 claims and 81 auxiliaries. Existing unused section
+variable warning in Arithmetic/Truncation.lean line 31 only.
+
+* Mystery ledger
+
+Post-replay ej + tt check. Would independence alone catch a wrong
+chart? No. Before transport the minor is 48 ≡ 19, also a unit.
+=Saturation.minor= excludes 12 there. The controls and coordinate
+table give the stronger comparison. This settles the apparent 8
+versus 3 discrepancy without identifying distinct generators.
+
+Could splitting imply a rank bound? Append any finite free summand
+and extend both tests by zero. The same rows persist. This explains
+why the proof keeps the basis complement explicit. Any upper bound
+or quotient vanishing needs separate input.
+
+Open evidence gap from B22 at b926dddb9. The independent replay
+uses the same geometry at 71 and checks B at 971 (replay.py line 74).
+A at 971 needs a second enumeration of both markings. Neither that
+recount nor the geometric comparison follows from agreement of the
+two certificate copies. No incidental lead for the discovery track.

@@ -60,7 +60,7 @@ Only the five Selmer cards gate this group. Serialize builds.
   and global character so the loss stays uniform.
 - [ ] [[file:../C1757/index.org][C1757]] Check both signs in thm:quadratic-transfer. Degree 58 is
   zero mod 29, so primitivity needs the residual invariants argument.
-- [ ] [[file:../C1754/index.org][C1754]] At 71 and 971 the rows (3,0), (6,4) give determinant 12
+- [X] [[file:../C1754/index.org][C1754]] At 71 and 971 the rows (3,0), (6,4) give determinant 12
   and detect saturation mod 29. Keep the upper bound separate and flag
   B22's missing independent recount of A at 971.
 - [ ] [[file:../C1753/index.org][C1753]] Fastest independent finish. Combine the kernel bound
