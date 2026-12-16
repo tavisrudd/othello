@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1703
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1699 reduces the two-label criterion to one quadratic coefficient after the fixed denominator.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a27c90-f82a-718d-8ec6-a392cd0b2895
 :ADDED: [2026-12-15 Tue 18:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 18:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1703 — Test nonvanishing of the diagonal quadratic determinant moment at 29
 #+date: 2026-12-15
