@@ -91,3 +91,32 @@ Tavis wants a full website with the README introduction (2026-12-16).
 - Preview a complete reader journey from the homepage through a subject
   to a paper and back. Check it on mobile and desktop without requiring
   a trip to GitHub to understand the work.
+
+Private preview, 2026-12-16. Tavis selected “The Hidden Structure Behind
+Hard Problems” as the banner. Keep the README introduction, use relative
+site links, show each guide cover at reading width above its thumbnails,
+and include paper and series guides directly after the abstract. Lead the
+Clebsch subject with the series guide. Keep the live preview on port 42965
+and leave reloading to Tavis.
+
+The prototype in =preview/= reads the authority and renders outside Git.
+Use a fresh private directory for a new preview. For the running preview,
+reuse its existing output and run only the build and checks.
+#+begin_src bash
+work=$(mktemp -d)
+site="$work/math-papers-summary"
+bash notes/C1799/preview/prepare.sh "$site"
+uv run --with markdown python -B notes/C1799/preview/build.py "$site"
+python3 notes/C1799/preview/check.py "$site"
+# For a new session only, when the port is free
+python3 -m http.server 42965 --bind 127.0.0.1 --directory "$work"
+# From a second shell with the same site variable
+python3 notes/C1799/preview/check.py "$site" 42965
+#+end_src
+
+The first preview passed 98 HTML page checks and 704 local URL probes.
+The server simulates sibling Pages repositories with local asset symlinks.
+Do not export the preview tree. The existing atlas has larger text and
+portfolio links but still uses its light palette. Confirm the production
+architecture, check external destinations and validate the authority before
+any mirror sync. No publication or mirror writes so far.
