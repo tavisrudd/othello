@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1707
+:LANE:     complete-ports
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the C1702 adversarial comparison before a paper decision.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:ID: org:01a27ca1-c44f-7733-bd7b-9f06a5229106
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-15 Tue 19:15]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+:END:
+#+title: C1707 — Challenge priority of the dimensional transition for allocation queries
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27ca1-c44f-7733-bd7b-9f0516c7db2c
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+
+Challenge priority of the dimensional transition for allocation queries
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27ca1-c44f-7733-bd7b-9f04f17482c5
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+
+Private notes/C1707 and lifecycle paths. Distinguish exact match, immediate consequence, and nontrivial residual. No public edits.
+
+* TODO Challenge priority of the dimensional transition for allocation queries
+:PROPERTIES:
+:ID: org:01a27ca1-c44f-7733-bd7b-9f03ba331f2b
+:ADDED: [2026-12-15 Tue 19:15]
+:END:
+
+Attack [[file:../C1702/transfer.org][the dimension-dependent theorem]] via learning,
+geometric enumeration, and combinations of prior results. Check the
+hypotheses and consequence, record gaps, and recommend a decision.
