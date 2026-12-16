@@ -2054,3 +2054,32 @@ one-dimensional dual with full support by minimality, hence should be
 indecomposable. P Lemma 3.3 would give |B|≥(t−1)h−(t−2)+1 and thus
 an MDS radical. Test the product classification on H and H^(t−2).
 **Evidence:** REASONED, no higher-degree audit. **Status:** open lead.
+
+### 2026-12-16 — Clifford product splitting from all pure shifts
+
+**Provenance:** Comparing C1770 (0ed886c75) with clebsch-cubic-phase
+at ae5b31239, sections/01-trades.tex (normal-forms) and
+sections/02-spectrum.tex (pauli-spectrum, product-exclusion).
+**Was I looking for this?** No. The question was how the papers connect.
+**Observed:** For homogeneous cubic phase states over a prime field p≥5,
+a Clifford product cut seems equivalent to a linear direct sum of the
+cubic with the same block sizes. Pull back the two Pauli label spaces
+to complementary symplectic spaces A,B of dimensions 2a,2b. Expectations
+factor in modulus across these spaces. Every pure shift has nonzero
+expectation by the rank formula, hence so do its two projections and
+every recombination of projections from different shifts. The direct
+sum of the two projected shift spaces thus contains no nonzero pure Z
+label (uniform amplitudes). It contains the entire pure shift space,
+so equals it by dimension. The two parts are isotropic of dimensions
+at most a,b, hence exactly a,b. For shifts u,v on opposite parts the
+rank formula now gives rk H(u+v)=rk H(u)+rk H(v). Their images meet
+trivially, so H(u)v=H(v)u=0. Polarization gives the split. The converse
+is a linear change of basis, hence Clifford.
+
+For F_7=4sI+3J the s-axis vector e satisfies ker H(e)=span(e) by
+nondegeneracy of I. In a split the kernel decomposes by blocks, so e
+lies in one block, forcing the other into that same kernel, impossible.
+This addresses the inconclusive six-qudit entropy test. It also lifts
+C1770's prime-field logical algebra splitting criterion to Clifford
+product cuts of the phase state, without claiming gate extraction.
+**Evidence:** REASONED, no independent literature audit. **Status:** open lead.
