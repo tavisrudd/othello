@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1781
 :LANE:     ame-lu
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continued after the C1779 proposal and requested coordination and no preprint dependencies in ame_lu.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -16,6 +16,14 @@
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 - Card state STARTED → WAITING [2026-12-16 Wed 13:02]
   Note: Proposed standalone verification charter ready for author approval before drafting.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state WAITING → NEXT [2026-12-16 Wed 13:24]
+  Note: Tavis approved all four decisions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state NEXT → STARTED [2026-12-16 Wed 13:24]
+  Note: Draft the approved standalone paper.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -37,7 +45,7 @@ Set the editorial charter for a standalone AME verification companion
 :ADDED: [2026-12-16 Wed 12:59]
 :END:
 
-Private notes/C1781 and lane tracking only. Prepare a calibrated decision brief with evidence locators, approval pending.
+Private notes/C1781, lane tracking and approved papers/ame-verification draft. Require manuscript, local build and cold review.
 
 * TODO Set the editorial charter for a standalone AME verification companion
 :PROPERTIES:
@@ -48,6 +56,6 @@ Private notes/C1781 and lane tracking only. Prepare a calibrated decision brief 
 Use [[file:../C1779/report.org][C1779]] and its proof inputs. Keep ame_lu unchanged. Check the
 verification audience, example and scope before author approval.
 
-Proposed [[file:brief.org][charter]], [[file:calibration.org][calibration and example]] and [[file:checklist.org][paper checklist]].
-See [[file:../C1779/review.org][prior proof review and disposition]]. Author approval pending
-under notes/editorial/checklist.md, Before drafting. No paper edits.
+Approved [[file:brief.org][charter]], [[file:calibration.org][calibration and example]] and [[file:checklist.org][paper checklist]].
+See [[file:../C1779/review.org][prior proof review and disposition]]. Approved by Tavis 2026-12-16 at 7e90e72b8
+under notes/editorial/checklist.md, Before drafting. Draft authorized. No export or publication.

@@ -1,9 +1,9 @@
 #+title: Editorial charter · Two allocations suffice for verifying absolutely maximally entangled states under a total site budget
 #+date: 2026-12-16
 
-Proposed for Tavis Rudd · ame-lu · proposed alias =ame-verification=.
-Approval pending. Research baseline 5497441fb. No manuscript or baseline
-PDF exists. Keep =ame_lu=, the other quantum papers, guides and summary
+Approved by Tavis Rudd · ame-lu · alias =ame-verification=.
+Approved 2026-12-16, “approved, draft”. Research baseline 5497441fb. At approval no manuscript or baseline
+PDF existed. Keep =ame_lu=, the other quantum papers, guides and summary
 unchanged. A standalone companion can prove every ingredient directly.
 
 * Reader and decision
@@ -122,5 +122,5 @@ coin. There is no protected manuscript prose yet. Existing mandatory
 author blocks remain governed by the repository rules.
 
 See [[file:calibration.org][evidence and calibration]], [[file:../C1779/review.org][research referee disposition]] and
-[[file:checklist.org][approval and revision record]]. No priority claim. The author must still
-decide the standalone scope, audience and lead before drafting.
+[[file:checklist.org][approval and revision record]]. No priority claim. Tavis approved the
+standalone scope, audience and lead, and authorized drafting.

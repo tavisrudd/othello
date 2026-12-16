@@ -1,7 +1,7 @@
-#+title: C1781 · Proposed ame-verification · decision record
+#+title: C1781 · Approved ame-verification · decision record
 #+date: 2026-12-16
 
-Baseline 5497441fb. Proposed only. The five checked items refer in
+Baseline 5497441fb. Charter approved 2026-12-16 at 7e90e72b8 by “approved, draft”. The five checked items refer in
 order to [[file:brief.org][brief.org]] header, Reader and decision, Principal result and
 Opening and proof spine, [[file:calibration.org][calibration.org]] Calibration, and brief.org
 Placement and limits. All are part of this record at the same revision.
@@ -27,7 +27,7 @@ Later checks remain open. Tavis controls approval of this charter.
   Keep priority evidence in the owning ledger.
 - [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 * Review and revision
