@@ -1,0 +1,165 @@
+#+title: C1705 | Forcing both symmetric fifth signs by a four-point relation
+#+date: 2026-12-15
+
+* Result on the original u-line
+:PROPERTIES:
+:ID: org:01a27ccb-44f9-71c3-be9f-0239bfb8026d
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+Each sign of the symmetric fifth root number occurs on
+\(\gg H^2\) reduced rational parameters u of height at most H
+in the original family of =sym5-fano-family=. No conjecture on
+Liouville correlations is needed. The result gives positive
+lower densities, without asserting equal densities. It uses the
+local root formulas in =prop:root-number= there. In particular
+one has a positive proportion of negative-sign fibres with two
+independent Selmer classes at every prime in any prescribed
+finite list of primes at least seven. On those fibres the
+Bloch–Kato prediction is order at least three. We do not
+deduce the predicted third order.
+
+* A relation for two binary forms
+:PROPERTIES:
+:ID: org:01a27ccb-44f9-71c3-be9f-023818531e55
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+We give the algebra in two cases. The second will also apply
+to the imaginary conic. For \(v=(a,b)^t\) take
+
+| case | B(v) | r² | c | k |
+|------+-------+----+---+---|
+| real | a²−5b² | 5 | 1 | 27 |
+| imaginary | 3a²+5b² | −5/3 | 3 | −9 |
+
+Thus \(B(v)\) is a fixed multiple of \(a^2-r^2 b^2\).
+Put
+\[
+ g=\begin{pmatrix}0&k\\1&0\end{pmatrix},\quad
+ T(u)=\begin{pmatrix}u&cr^2\\c&u\end{pmatrix},\quad
+ K_i=T(u_i)g,\qquad
+ u_1u_2=-\frac{c^2(r^4+k^2)}{2k}.
+\]
+This last value is \(-377/27\) or \(377/9\), respectively.
+All these matrices are rational, \(g^2\) is scalar, and
+\(B(T(u)v)=(u^2-c^2r^2)B(v)\).
+The product \(K_2K_1\) has trace zero. Thus the projective path
+\[
+ v_0=v,\quad v_1=K_1v_0,\quad v_2=K_2v_1,\quad
+ v_3=K_1v_2,\quad v_4=K_2v_3=v_0
+\]
+closes. Each map of the initial point is a fixed projective
+automorphism over the rationals.
+
+Use \(S=\{2,3,5,11\}\). For \(p\notin S\) evaluate B in
+primitive local coordinates. Write \(f_p(v)=-1\) if it vanishes
+modulo p and +1 otherwise. Let \(f(v)=\prod_{p\notin S}f_p(v)\).
+At a prime at which T is projectively integral invertible,
+\(f_p(Tv)=f_p(v)\) by the similitude, using an integral scalar
+normalization with a unit entry. At every other prime p call
+the corresponding T exceptional. Such a prime has u integral
+and \(p\mid u^2-c^2r^2\), so the form splits there. The two
+matrices cannot both be exceptional: that would give
+\(377^2=135^2\bmod p\), whereas \(377^2-135^2=242\cdot512\).
+Consequently
+\[
+ \prod_{i=0}^3 f(v_i)f(gv_i)
+  =\prod_{p\ {\rm exceptional}}\prod_{i=0}^3
+                       f_p(v_{i+1})/f_p(gv_i).                    \tag{1}
+\]
+This is an exact identity of prime supports even at square factors.
+
+* The local choice
+:PROPERTIES:
+:ID: org:01a27ccb-44f9-71c3-be9f-0237d228470a
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+Suppose \(T(u_1)\) is exceptional at p. If it is the other
+matrix rotate the path by one step. In split coordinates
+\(X\pm rY\) choose \(r\) over \(\mathbf Z_p\) with \(cr\equiv-u_1\).
+In these coordinates \(T(u_1)\) is projectively
+\(\mathrm{diag}(\lambda,1)\) with
+\(\lambda=(u_1+cr)/(u_1-cr)\) of valuation \(e>0\).
+Write \(t=(X+rY)/(X-rY)\) for the ratio on \(gv_0\).
+Then \(f_p(gv_0)=+1\) exactly when t is a unit. The ratio of
+the signs after and before applying \(T(u_1)\) is −1 exactly
+when \(v_p(t)=0\) or \(-e\). Denote it by R(t).
+
+In these coordinates let
+\(C=gT(u_2)g=\left(\begin{smallmatrix}A&B'\\C'&-A\lambda\end{smallmatrix}\right)\),
+after a p-integral unit-determinant-in-valuation normalization.
+The bottom right entry follows from trace zero. Both off-diagonal
+entries are units by the determinant. The corresponding ratio
+on \(gv_2\) is
+\[
+                 t'=(A\lambda t+B')/(\lambda(C't-A)).
+\]
+For a generic unit t, \(C't-A\) is a unit, so \(R(t)R(t')=+1\).
+If A is a unit we may instead take \(t\equiv A/C'\bmod p\)
+with nonzero denominator, giving \(v_p(t')<-e\) and
+\(R(t)R(t')=-1\). These prescriptions hold on open disks.
+They evaluate the full local factor of (1).
+
+At 19 use \(u_1=9\) in the real case and \(u_1=13/3\)
+in the imaginary case, or perturb either modulo \(19^2\).
+The determinants \(u_1^2-c^2r^2\) are 76 and \(304/9\)
+respectively. Before any scaling one has
+\[
+  A=k u_2+\tfrac{c}{2}(k^2/r+r^3)
+     \equiv -754/u_1\pmod {19}.
+\]
+Indeed \(gT(u_2)g\) has diagonal \(k u_2\) and off-diagonals
+\(ck^2,cr^2\) in the original coordinates. The displayed
+congruence uses \(cr=-u_1\bmod19\). In both cases A is a unit.
+Thus 19 switches (1) while all other exceptional factors can
+be held fixed. Also \((5/19)=+1\).
+
+* From the relation to the two real-family signs
+:PROPERTIES:
+:ID: org:01a27ccb-44f9-71c3-be9f-023698d29885
+:ADDED: [2026-12-15 Tue 20:00]
+:END:
+
+In the real case use \(u_1=9\), so \(u_2=-377/243\).
+For a primitive rational column v the two multiplicative factors
+of =prop:root-number= are \(B(v)\) and \(-B(gv)\).
+The remaining away-from-S character is the Jacobi symbol
+\((-1/|a^2-27b^2|_{S'})\), where the subscript means remove
+the primes in S. It is locally constant after fixing the real
+sign and sufficiently accurate S-adic data of the primitive
+pair, since the odd part modulo four is then fixed. Scaling a
+p-adic primitive pair by a unit changes the form by a square.
+More precisely the valuation at each p in S is fixed, and the
+2-adic unit part is fixed modulo four.
+
+The local root numbers at S are locally constant at any smooth
+rational starting points and their transforms. For integral j
+use the good-model argument in [[file:z-sign.org][the sign note]] at that point.
+For nonintegral j the splitting character of the potentially
+multiplicative curve is that of \(-c_6\), locally constant in
+its nonzero square class. Tate uniformization after the twist
+gives the same Weil–Deligne representation, since the nonzero
+monodromy scalar can be changed by a basis change. Thus the
+symmetric fifth sign is constant there as well.
+
+Choose real and S-adic open sets about a generic rational
+starting point, avoiding all singularities and fixing all these
+factors for all four transforms. At the other exceptional primes
+choose generic disks. At 19 choose the disk that makes the
+product of the four global signs −1. This forces *both* signs
+somewhere among the four. There is no requirement on the signs
+at any other individual prime.
+
+For completeness, primitive integer pairs of height at most X
+in such nonempty real and finitely many projective local open
+sets number \(\gg X^2\). Fit a box in the real cone and prescribe
+primitive residue classes modulo a fixed integer, then apply
+Möbius inversion to the common divisor, giving a positive product
+of \(1-p^{-2}\) outside the modulus. Heights of all transforms
+are \(O(X)\) after clearing the fixed matrices. Each has degree
+one, so any output arises from at most four projective starting
+points. Dropping finitely many exceptions and rescaling X proves
+the claim. The first equation of (1) is the reason this requires
+no control of the average of a quartic parity function.
