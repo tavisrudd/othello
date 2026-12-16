@@ -141,6 +141,10 @@ class Correspondence(unittest.TestCase):
             with self.subTest(label=label):
                 view = review_claim.render(label, True)
                 self.assertIn(row["statement_digest"], view)
+                self.assertIn("Section sources (SHA-256)", view)
+                if label == "thm:selmer-basis":
+                    self.assertIn("Proof marker  sections/05-integral-basis.tex:", view)
+                    self.assertIn("Lean conclusion", view)
                 for decl in row["declarations"]:
                     self.assertIn(decl, view)
                 self.assertEqual(view.count("Recorded axioms  "), len(row["declarations"]))
