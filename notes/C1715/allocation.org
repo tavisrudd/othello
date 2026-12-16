@@ -1,0 +1,243 @@
+#+title: C1715 • How many experiments learn an edit-robust summary? • 2026-12-15 • private
+
+The adaptive exclusion argument in [[file:../C1710/report.org][C1710, Unrestricted objectives]]
+has a precise realization by one outside job. It also gives a way to
+learn the object counted in papers/edit-robust-summaries. Deleting
+the competing predecessors of a candidate is the obstruction. In four
+dimensions even two deletions per experiment can require quadratically
+many different experiments. In two dimensions one can pay at most
+one experiment per visible cell and one final check, for any edit cap.
+
+These are private deductions. No claim about priority. The two papers
+have separate cost measures and neither assumes the combined experiment.
+
+* What one menu can ask
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-042dd7b4431e
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Use papers/ordered-allocation-tests/main.tex, Model and eq:reading,
+lines 55–90. Write N for the full number of budgets including 0 and B.
+For a binary upward closed table V with V(0)=0 choose an ordered list
+of distinct budgets b_i other than 0,B. With t≤q budgets, offer one
+job on a fresh list with loads B−b_i, rewards 1+(t−i)/q, 1≤i≤t.
+Any success beats every unsuccessful offer and skip. Hence the
+reading returns the first successful index or certifies none. In
+particular q ordered probes of a chain reveal the whole binary chain
+if increasing budgets are prioritized first. If only existence matters
+any number of probes can share a single reward. V(B) is provided
+separately. This construction uses exact readings and unbounded menu
+size.
+
+Conversely every append, even to an old list, returns the maximum of
+g_T(B) and the numbers 1+g_T(B−a) for minimal positive budgets a.
+This follows from eq:reading and monotonicity of g_T. There are at
+most q+1 possible replies since the reading lies in the closed interval
+[g_T(B),g_T(B)+1] on a grid of pitch 1/q. For a fixed reading deleting
+one minimal generator and regenerating V from the others can alter
+the reply for at most one such generator, the unique strict winner.
+
+This identifies the transferable interface. A scalar reading can test
+a prioritized union of residual regions, whereas the ideal query of
+[[file:../C1708/report.org][C1708, One search underlying two earlier boundaries]] is limited
+to a directed set. Even two incomparable budgets (1,0) and (0,1) in
+the unit square illustrate the difference. An ideal containing both
+contains the top. On a table positive only at the top the ideal hits,
+while the union of those two lower boxes is empty of positives.
+
+* Total appends in papers/ordered-allocation-tests
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-042c2c426014
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Count the common empty reading separately, as in prop:queries at
+lines 571–589. Charge each append once and allow arbitrarily many
+lists. This changes the cost in thm:precision. In two dimensions
+B=(s,r), 1≤s≤r. Every algorithm must work without knowing m, the
+number of minimal positive budgets. When m=0 the empty reading settles
+the table. For 1≤m≤s+1 the sharp worst adaptive append order is
+
+  Θ(m (1+log_{q+1}(1+r/m))).
+
+To see this, enumerate the minimal positives in order of increasing
+first coordinate and decreasing second coordinate. Initially search
+the top row for the first successful x. From the last minimum (a,b)
+search from a+1 on row b−1 instead. Stop if the row or interval is
+absent or has no success. At the first successful x search downwards
+for the last successful y, starting at the current row. This gives
+the next minimum. Smaller first coordinates in this row have failed,
+and later minima must have smaller second coordinate.
+
+For each of these searches probe offsets 0,1,q+1,(q+1)^2,… clipped
+at the endpoint until bracketing the change or exhausting the interval.
+A bracket divides into q+1 nearly equal blocks in one append by the
+chain test. Thus a displacement D including any final exhausted
+interval costs O(1+log_{q+1}(1+D)). Endpoint values at 0 and B are
+known. The successful travel and terminal gap sum to O(s+r+1)
+over the two axes. Concavity gives the bound.
+
+For m≥2 deletion forces m appends, since the common reading stays
+positive and each append exposes at most one deletion. For m=1 a
+nonempty table still requires one append by comparison with another
+nonempty table. When r≥m fix x=0,…,m−1 and choose m distinct positive
+y values from 1,…,r in decreasing order. All binom(r,m) tables have
+the same common reading. The branching bound gives at least
+m log_{q+1}(r/m) appends. Together these estimates cover all r.
+
+For q≥N−2 the exact worst cost on size m is min(m+1,s+1). Test
+all nonzero budgets outside the known upper cones in a linear
+extension. The first success gives an actual new minimum. The top
+is handled by V(B) if no minimum is known and no other cell works.
+Stop on exhaustion or reaching width s+1. For m≤s use a fixed
+antichain of size m+1 and answer as if all were present. After each
+append mark at most one generator attaining the returned optimum.
+Any nonempty subset retaining the marks gives the same transcript.
+After m appends some m-subset still agrees with the full set.
+This finite version of the C1710 reservoir proves necessity. For
+m=s+1 use deletion.
+
+Fixed appends equal the smallest number of chains of length at most q
+partitioning the budgets other than 0,B, hence Θ(max(s,N/q)). Indeed
+eq:witness in papers/ordered-allocation-tests/main.tex, lines 189–200,
+forces each cell to have a witness. Incomparable loads cannot both
+be witnessed by the same prefix, since each would require the higher
+outside reward. The witnessed rewards are distinct by that same strict
+inequality and lie in (g_T(B)−1,g_T(B)], giving at most q. Assign each
+site to one witnessing prefix. Conversely use the chain test separately
+on each part. The order follows by splitting the s+1 columns and by
+the width and size lower bounds. This extends prop:queries at the level
+of total readings. It does not resolve the open list-count question.
+
+* A separate experiment for learning the visible cells
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-042b5533faef
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Take a finite d-dimensional grid, d≥2. The hidden occupied cells A
+exclude 0. A fresh experiment on the original input deletes at most
+k named cells E, receives the top bit of V_E(b)=1{(A∖E)∩↓b≠∅}, and
+can read one fresh menu as above. Take q≥N−2. The goal is the
+k-equivalence class under arbitrary subsequent common updates in
+papers/edit-robust-summaries/main.tex, lines 100–109 and prop:states
+in sec:states, lines 186–251, restricted to binary scores. By that
+proposition the target is exactly
+
+  U={a∈A : |A∩↓a|≤k+1},     v=|U|.
+
+Allowing a cell at 0 in the summary paper causes no loss for examples
+by translating all cells one step inside a larger box. No upper bound
+on v is public. Fix d,k and allow grids large enough for the lower
+examples. Worst deterministic cost at v is
+
+  Θ_{d,k}(1+v^{max(1,min(k,floor(d/2)))}).
+
+** Search and the cost of unsuccessful experiments
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-042a69cba46b
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Keep R⊆U of discovered positives and a record of certified empty
+cells. For an undecided x outside R define E_x=R∩↓x. Ignore x with
+|E_x|>k as permanently invisible. Choose any remaining x and delete
+E=E_x. Query all undecided candidates y with E_y⊆E, prioritizing
+a linear extension. Include B logically last if eligible, using
+the top bit. This does not delete anything outside R.
+
+The first success y is occupied. Indeed a surviving occupant z≤y
+cannot belong to R and satisfies E_z⊆E, so a strict predecessor
+would have succeeded earlier. The same argument puts every occupied
+strict predecessor of y in E. Thus y is visible and may join R.
+If there is no success, record all queried cells as unoccupied.
+This justifies ignoring them forever. Every unseen visible cell stays
+eligible until discovered.
+
+Each failure identifies a distinct trace E=U∩↓x. For the chosen x
+all its surviving occupants have just been ruled out. Every cell whose
+current trace is contained in E was tested or already settled, and
+traces in R only grow. Hence this E cannot pay for a second failure.
+The number of experiments is bounded by v plus the number of traces
+of size ≤k.
+
+The latter count is O_k((1+v)^k) by taking subsets. For a second
+bound choose for each trace E a maximal budget x with U∩↓x=E.
+Each immediate successor has a witness from U∖E beneath it.
+Sample U independently with probability 1/2 per element. With
+probability at least 2^{−k−d} all of E is omitted and one designated
+witness per successor retained. Then x is a maximal empty budget
+for the sample. Distinct traces give distinct x. By linearity of
+expectation and the maximal empty orthant estimate as used in
+[[file:../C1702/transfer.org][C1702, discrete thresholds]], the count is also
+O_d(2^{k+d}(1+v)^{floor(d/2)}). The empty sample has one maximal
+empty budget. This proves the upper bound.
+
+** Why the exponent is necessary
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-0429731163c4
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+Removing any visible point changes the target. Each experiment can
+distinguish at most one such deletion by the maximum formula above
+applied to surviving occupants. If the top bit itself changes there
+was exactly one survivor, so the combined reply still detects at
+most one deletion. The empty input needs one experiment. This proves
+the linear part.
+
+Write h=min(k,floor(d/2)) and suppose h≥2. In each of h disjoint
+coordinate pairs put t incomparable points (i,t+1−i), 1≤i≤t, with
+other coordinates zero. Translate the entire arrangement by a common
+strictly positive vector large enough to put a chain of k−h nonzero
+points strictly below every translated point. All occupied points
+are visible. For each choice of one point from every pair take their
+coordinatewise join x. Its predecessors in A are exactly the chosen
+points and the common chain. Hence it is absent and its insertion
+adds a visible point with exactly k predecessors. Even access to the
+entire edited table could detect this insertion only after deleting
+all k predecessors, since each masks x everywhere it fits.
+The t^h predecessor sets are distinct and each consumes the entire
+deletion allowance. At least t^h experiments are necessary on the
+base input. Balancing unequal group sizes gives every sufficiently
+large v. For d=4,k=2 this is the elementary two-family obstruction.
+
+** Planar improvement independent of k
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-0428f0fd3cd4
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+In two dimensions at most v+1 experiments suffice for every k. Sweep
+in lexicographic (x,y) order. After each discovery retain R and a
+cursor at that point. Delete the k smallest second coordinates of R,
+breaking ties arbitrarily, or delete all R if smaller. Test every
+later cell whose y lies strictly below the (k+1)st smallest known y,
+using no cutoff if absent. Prioritize lexicographically.
+
+Every later cell sees as predecessors among R precisely the known
+points of second coordinate at most its own, since the first
+coordinate never decreases. Thus this single deletion set covers
+all eligible later cells and excludes every other one by the cutoff.
+Earlier unreported occupants were either absent or already had more
+than k known predecessors. Such an occupant cannot lie below an
+eligible later cell. The first success therefore gives the next
+visible cell, and a miss ends the sweep. This works even with tied
+second coordinates. It explains why counting the points alone can
+govern planar experiments while it fails for two pairs of resources.
+
+* Scope boundary
+:PROPERTIES:
+:ID: org:01a27cec-1ba7-7017-96b1-0427588b313b
+:ADDED: [2026-12-15 Tue 20:36]
+:END:
+
+The update equivalence is the target. Experiments reset to the original
+input and choose temporary deletions. Without such access, ordered
+readings alone see only V. For example {(1,0)} and {(1,0),(1,1)}
+are indistinguishable by every list but have different one-edit
+summaries. The disjoint-pair product mechanism appears in [[file:../C1710/skyline.org][C1710,
+RQ lower bound]]. Here every inserted join can be exposed only by its
+own complete set of predecessor deletions, regardless of ranking,
+overflow or the geometric form of a menu.

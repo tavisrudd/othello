@@ -10,8 +10,8 @@ In the binary grid model of =edit-robust-summaries= take unknown
 A⊆[R]^d, one possible row per cell, and let V_t(A) contain rows
 with fewer than t strict predecessors in A (strict in the poset,
 allowing coordinate ties). This is the t-skyband. Use only anchored
-boxes ↓b. A page gives up to q≥1 rows in a fixed dominance-respecting
-order. With an overflow flag it also says whether more than q matched.
+boxes ↓b. A page gives exactly min(q,number matching) rows for q≥1, in a fixed dominance-respecting
+order on the entire grid. With an overflow flag it also says whether more than q matched.
 Set t=q without the flag and t=q+1 with it, capped at N=R^d.
 
 For fixed public ranking, the entire page function and V_t determine
@@ -69,7 +69,7 @@ This is uniform in 1≤t≤N with either interface above. It concerns
 learning the database state needed for future edits. C1710 instead
 asks for the skyline alone with arbitrary page size.
 
-Put a=floor((t−1)/R^{d−1}). One query per axis reads its whole
+Put a=floor((t−1)/R^{d−1}). For a>0 one query per axis reads its whole
 slab up to a because it contains at most t−1 cells. Saturation is
 possible only in the remaining cube of side W=R−a. For each fixing
 of the first d−2 coordinates there, scan the last two coordinates
