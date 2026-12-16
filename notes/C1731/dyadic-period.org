@@ -1,0 +1,182 @@
+#+title: C1731 | An explicit unit functional at 2
+#+date: 2026-12-15
+
+* Result
+:PROPERTIES:
+:ID: org:01a27d73-2233-7672-8906-fed2aed19454
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+In the dyadic model of [[file:../C1722/dyadic.org][C1722]] the 105 flags arose
+as formal stabilizer tests. Each has a unit period for
+some local functional in the actual tempered principal
+series. In fact their images are independent in local
+coinvariants of the integral compact picture modulo 29.
+The functional exhibiting a unit depends on the flag.
+This calculation works unchanged for the inner repair
+at 11 and says nothing about which functional is supplied
+by a particular global period.
+
+Let L be the unramified quadratic extension at 2, O its
+integers, \(A,B=O^3\) with respective bases \(e_i,b_i\).
+Put \(G=\mathrm{GL}_6(L)\) and \(H=\mathrm{GL}(A_L)\)
+acting trivially on B. Use the lattice
+\[
+  \Lambda=\bigoplus_i O e_i+\bigoplus_i O g_i,\qquad
+                  g_i=(e_i+b_i)/2 ,
+\]
+and the two subspaces in its reduction
+\[
+     T_1=\langle g_1,g_2\rangle,\qquad
+     T_2=\langle g_1,g_2,g_3,e_1\rangle .
+\]
+Use the corresponding translated (2,2,2) parahoric
+and its character from [[file:local-lines.org][the local lines]]. Use the
+inverse everywhere for the dual convention.
+
+* Choosing the inducing order
+:PROPERTIES:
+:ID: org:01a27d73-2233-7672-8906-fed1cea86763
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+Realize normalized principal induction on functions of
+ordered frames X, with G acting by inverse translation.
+For upper triangular R with diagonal \(r_j\) use the rule
+\[
+ f(XR)=f(X)\prod_{j=1}^6
+          \nu_j(r_j)^{-1}|r_j|^{-(7-2j)/2}.
+\]
+The \(\nu_j\) are unitary and integral on L-units and
+have 29-adic unit values at 2 by the integral unramified
+Frobenius eigenvalues after finite inertia is killed.
+The absolute values here use the local norm with
+\(|2|=1/4\). All \(\nu_j\) have the same nontrivial
+quadratic restriction to \(1+2O\), trivial on \(1+4O\).
+
+The three block characters on diagonal units are
+\(\chi\xi,\chi,\chi\xi^{-1}\). Order the six inducing
+characters by block indices
+\[
+                         1,2,1,3,2,3 .
+\]
+This is possible by the principal series description,
+with equivalent normalized inductions since the characters
+are unitary. In the compact model using \(\Lambda\),
+the translated character vector v has support exactly
+the flags with this sequence of successive positions.
+In other words the first k positions in blocks 1 and
+1,2 count intersections of the reduced kth subspace
+with \(T_1,T_2\), respectively. This is the double coset
+calculation of local-lines.org. Normalize
+\(v(X_0)=1\) on the ordered frame
+\[
+                    X_0=(g_1,e_1,g_2,e_2,g_3,e_3).
+\]
+It has the prescribed positions. The compact-model
+lattice consists of functions integral on integral bases
+of \(\Lambda\), equivalently on integral bases for the
+original lattice since the inducing factors are units
+over the coefficient DVR.
+
+* A period on complete flags
+:PROPERTIES:
+:ID: org:01a27d73-2233-7672-8906-fed0fee9caaa
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+The stabilizer in H of the flag of \(X_0\) is the upper
+unitriangular group N in dimension three. Indeed at step
+\(2i-1\) the B coordinate fixes the coefficient and
+\(h e_i-e_i\) must belong to the span of the earlier
+A coordinates. The resulting action on the frame is
+upper unipotent. Define
+\[
+          \lambda(f)=\int_{H/N} f(h X_0)\,d h .
+\]
+Use invariant measure with \(H(O)N/N\) of volume one,
+where \(H(O)=\mathrm{GL}_3(O)\). We justify both the
+complex integral and its evaluation over 29.
+
+In \(h=k\operatorname{diag}(t_i)\) modulo N with k integral
+invertible, the quotient density for compact k and
+multiplicative \(t_i\) of unit volume on units is
+\(\prod_i |t_i|^{4-2i}\) by Iwasawa decomposition.
+For \(|t_i|\le1\) the two columns after absorbing the
+fixed factor 2 can be made integral unimodular by removing
+the even diagonal factor \(t_i\). For \(|t_i|>1\) remove
+it instead on the odd column and subtract a multiple of
+that column from the even one. This gives, up to fixed
+signs, the pairs
+\[
+        (t_i k_i+b_i,k_i),\qquad
+        (k_i+t_i^{-1} b_i,b_i)
+\]
+in the original lattice, with \(k_i=k e_i\). The
+transformations are upper triangular. Thus after density
+the absolute values decay as \(|t_i|^{1/2}\) at zero
+and \(|t_i|^{-1/2}\) at infinity independently in each
+variable. This proves absolute convergence for complex
+unitary data and H-invariance. Moreover in either tail
+the compact evaluation is independent of the unit part
+of \(t_i\) uniformly in all other variables by local
+constancy on the compact group. The remaining character
+is nontrivial on units. Each sufficiently distant shell
+therefore contributes zero. Integration is a finite sum
+on every smooth input after shell cancellation. Its
+coefficients are integral at 29 since the compact groups
+and unit groups have pro-order prime to 29. This defines
+the same invariant functional over the coefficient DVR,
+by extension to complex scalars on the finitely many
+data for the identity being tested.
+
+* Only one congruence class contributes
+:PROPERTIES:
+:ID: org:01a27d73-2233-7672-8906-fecf7f9a9134
+:ADDED: [2026-12-15 Tue 23:03]
+:END:
+
+Put \(H(4)=1+4M_3(O)\). We claim that
+\[
+               v(hX_0)=\mathbf 1_{H(4)N/N}(hN).
+\]
+The subgroup H(4) stabilizes the parahoric flag with
+character one. Indeed on \(\Lambda\) it acts trivially
+modulo 2 and its determinant is 1 modulo 4. Right N does
+not change the value.
+
+Conversely suppose the value is nonzero. The first vector
+has coordinates \(g_1+(he_1-e_1)/2\) in \(\Lambda\).
+Reduction of its line inside \(T_1\) forces
+\(he_1=e_1\bmod4A\). If a rescaling by a nonunit were
+needed to make the vector primitive, its reduction would
+be pure A, impossible. Left multiply by H(4) to fix
+\(he_1=e_1\) exactly. The first two columns now span
+\(g_1,e_1\). At the third step the intersection with
+\(T_1\) must grow again. Modulo the preceding pair the
+same line argument forces
+\(he_2-e_2\in Le_1+4A\). Use right N and then H(4)
+fixing the first column to arrange \(he_2=e_2\).
+At the fifth step the image of \(T_2\) modulo the
+first four columns is precisely the line of \(g_3\).
+Thus \(he_3-e_3\in Le_1+Le_2+4A\), giving the claim.
+All reductions here use saturated intersections of flag
+subspaces with the lattice.
+
+It follows that
+\[
+    \lambda(v)=
+     \frac{|N(O/4)|}{|\mathrm{GL}_3(O/4)|}
+      =\frac{4^6}{4^9|\mathrm{GL}_3(\mathbf F_4)|}
+                       \in\mathcal O_{\rm coeff}^{\times}.
+\]
+Finally the formal quotient on this lattice is the
+irreducible finite principal series of dimension 105
+proved in dyadic.org. Its map to the full H-coinvariants
+is equivariant under the simultaneous integral diagonal
+group, which normalizes H and acts on the translated
+compact type. The map is nonzero after reduction by
+this integral functional, hence injective. This last
+argument concerns the compact-picture lattice, or any
+sublattice containing these vectors to which the same
+functional restricts.
