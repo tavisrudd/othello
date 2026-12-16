@@ -7,6 +7,9 @@
 :ADDED: [2026-12-15 Tue 23:13]
 :END:
 
+Use the full specification of [[file:recipe.org][the corrected test]], including
+the translated lattice and flag at 2. Integral position at 2
+kills every term separately.
 Use the corrected forms of [[file:alternate.org][the two-place change]] and the
 second hyperbolic pair in [[file:inner-eleven.org][the local test]]. Assume the
 comparison and direct edges of [[file:mixed.org][the two-mark test]]. Put
