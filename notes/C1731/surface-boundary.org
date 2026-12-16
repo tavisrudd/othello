@@ -1,0 +1,321 @@
+#+title: C1731 | The vertex trace of one special surface
+#+date: 2026-12-15
+
+* Formula
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b090355495f1
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+Use [[file:transfer.org][the vertex normalization]] of =sym5-fano-selmer=,
+=sections/06c-incidence.tex:11–23=. Write p for the
+rational prime 971, u for p+1 and work at w.
+Use [[file:rigidity.org][the integral diagonal identifications]] and the direct source
+of [[file:../C1722/direct-level.org][C1722]] with its full intersection level, an arbitrary
+away translate and no translation at the places over p.
+
+At w the indefinite lattices in ranks 3 and 6 have defect
+one. The source group varies the last three coordinates.
+Write W for the definite three-space in those coordinates
+and U for the added unit three-space, with its standard lattice.
+Write \(S_a^\circ,S_a^\bullet\) for the definite sets of
+rank a with their circle and bullet levels, in both cases
+with the actual away levels. We count on these neat finite
+sets, retaining all flags even when their images coincide.
+
+Use a function g on \(S_6^\circ\), the counting adjacency
+P to the bullet set, \(C=P^t\) and \(I^\circ=CP\).
+For \(s\in S_3^\circ\) let i(s) be its image on the
+definite six-set with the specified away translate. In
+the reduction of the lattice of i(s), let \(\mathcal M_s\)
+be the maximal isotropic three-planes meeting W in a line.
+Each also meets U in a line. Write \(i(s)_M\) for the
+neighboring bullet obtained by adjoining the plane M
+divided by a local uniformizer.
+
+For the model surface class z the proposed vertex formula is
+\[
+ J_g(z)=\sum_{s\in S_3^\circ}
+ \left[(I^\circ g)(i(s))
+        -p\sum_{M\in\mathcal M_s}(Pg)(i(s)_M)\right].       \tag{1}
+\]
+In particular the scalar multiplying the restricted circle
+period for a spherical eigenvector is I, the eigenvalue of
+\(I^\circ\). Equivalently replace the bracket by
+\[
+ (1-p)(I^\circ g)(i(s))
+   +p\sum_{M\text{ transverse to }W,U}(Pg)(i(s)_M).
+\]
+The transverse maxima are graphs of anti-isometries.
+For source component weights multiply the entire bracket by
+the corresponding source weight, as detailed below.
+
+The argument is a clean-intersection calculation. The
+new step is the codimension-three pullback in the next
+sections. References L are to [[https://arxiv.org/abs/1912.11942v3][Liu–Tian–Xiao–Zhang–Zhu]],
+with the moduli and counting conventions of §§5 and B.
+Work at a fixed auxiliary geometric point throughout,
+as in [[file:transfer.org][the even construction]]. The calculation is invariant
+under the torsor action.
+
+* Restriction to the components
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b08f1921e14d
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+Compose the three maps of L §5.10, (5.21)–(5.23),
+adding one unit line at a time. Intermediate away levels can
+be obtained by intersecting the translated ambient level
+with each successive subgroup. Thus there is no imposed
+change of level on the source. The two components map
+to the corresponding components. At their generic points
+the other color is avoided. Indeed the circle maps are
+linear inclusions of projective spaces meeting the link in
+a proper divisor by L Proposition 5.10.12 and the Fermat
+equations. On the bullet the link condition is the rank
+condition on the Hodge data for the polarizing isogeny,
+unchanged on adding a principally polarized unit line.
+Equivalently on the model the two pulled-back effective
+Cartier components contain the two respective source
+components and their sum is the reduced special fibre,
+so there is no room for extra multiplicities or components.
+Use the full model pushforward of the source fundamental
+cycle. Cartier restriction and proper pushforward therefore
+give the two actual component pushforwards. The same
+calculation applies to the weighted components separately.
+
+On a source circle the push is a linear plane in a
+projective five-space. Pairing with the square of the
+hyperplane gives one by L Construction 5.8.3. The definite
+map is the direct sum with the fixed three lines by L
+Remark 5.10.2. This gives the first term of (1).
+
+* The bullet fibre product on geometric points
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b08e7ed9f4ae
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+Denote the ground strata by \(X_a\) and the marked basic
+correspondences by \(B_a\to X_a\), suppressing the
+bullet. We calculate
+\[
+                       X_3\times_{X_6}B_6 .               \tag{2}
+\]
+Use L Definition 5.4.2 and Theorem 5.4.4. A point includes
+the quasi-p-isogeny
+\[
+      \gamma:A\times A_0^3\longrightarrow D_6,\qquad
+      \gamma^*\lambda_{D_6}=\varpi(\lambda_A\oplus\lambda_0^3).
+\]
+Here A is the varying source, \(D_6\) has the definite CM
+type, \(\varpi\) has valuation one at w and is a unit at
+the sibling. Only the w-divisible group can supply a
+nontrivial p-kernel. Identify homomorphisms between the
+definite w-divisible groups with matrices on the integral
+unramified quadratic lattices, evaluating on the CM line.
+This is the elementary definite Dieudonné description used
+in L §5.4. In the two eigenspaces one of the Frobenius
+steps is invertible, the other p times an invertible step.
+After dividing the latter by p the double step is a
+semilinear isomorphism. Descent by its fixed vectors gives
+the unramified quadratic lattice, and the polarization
+gives the hermitian pairing after fixing the CM line.
+In particular a map between definite groups has the same
+reduction rank in both eigenspaces.
+
+Inside the self-dual target lattice let S be the saturation
+of the image of the three added lines. Before saturation
+their form is \(\varpi\) times the unit form. The saturation
+index has length at most one since the determinant valuation
+starts at three and drops twice the length. It has length
+at least one since the reduction of these three lines in
+the conjugate eigenspace lies in
+\(H_2=\gamma_{*,\tau^c}\omega_{(A\times A_0^3)^\vee,\tau^c}\)
+of rank two. Here the conjugate Hodge bundle contains the
+full conjugate de Rham space of the added lines.
+Thus S has defect one. Its integral orthogonal complement
+D also has defect one. Indeed the self-dual lattice is
+obtained by gluing the two discriminant spaces along the
+graph of an anti-isometry, since both summands are primitive.
+
+The definite factor with lattice D and the inherited rational
+orthogonal complement gives a rank-three object \(D_3\).
+Explicitly the rational projection off the images of the
+added lines defines the complementary abelian factor up
+to isogeny. In its rational w-divisible group take the
+intersection with the target lattice, and at the sibling
+use the direct orthogonal splitting. One realizes these
+lattices by finite subgroup quotient after clearing powers
+of p. This determines the factor up to prime-to-p
+quasi-isogeny, exactly the moduli equivalence. The
+polarization is the restricted one and the away marking
+is induced by \(\gamma\) on the source summand. The map
+\(\gamma_3:A\to D_3\) is p-integral by the intersection
+description and its p-kernel is killed by p since that of
+\(\gamma\) is. The Hodge conditions of L Definition 5.4.2
+hold on restriction. In the first eigenspace the kernel
+of \(\gamma_{3,*}\) is the intersection of the full
+kernel with the old space, since D is primitive.
+Its annihilator is the projection of the full annihilator
+to the old conjugate space, hence belongs to the old
+Hodge bundle. The polarizing radical is in the old space
+and stays in the kernel. This gives a point of \(B_3\).
+
+The other datum is a self-dual overlattice of
+\[
+                  D\oplus(U,\varpi\langle\ ,\ \rangle).
+\]
+It is given by a maximal isotropic plane H in the
+four-dimensional discriminant space \(R\oplus\bar U\),
+where R is the discriminant line of D, identified with
+the radical of its reduction by multiplication by
+\(\varpi\). The induced discriminant forms use the same
+scaling. The intersection with \(\bar U\) is an isotropic
+line L, and the remaining datum is an anti-isometry
+between R and \(L^\perp/L\). Thus there are
+\((p^3+1)(p+1)\) choices.
+
+* Converse and clean intersection
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b08d006e910c
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+For each fixed definite point of rank three and each H
+above, quotient \(D_3\times A_0^3\) by the corresponding
+isotropic subgroup, obtaining \(\delta:D_3\times A_0^3\to D_6\).
+The polarization descends and becomes principal at w.
+Use the away level induced by the embedding and translate.
+Compose with \(\gamma_3\times1\) on the whole marked
+curve of rank three. The resulting isogeny satisfies the
+conditions of L Definition 5.4.2. In detail, on the
+conjugate side \(H_2\) for rank three is the constant
+radical line by Definition A.2.1, so it lies in the
+image of \(\gamma_{3,*}\). In the other eigenspace
+the image is precisely the corresponding radical, by
+\(H_2=V(\operatorname{im}\gamma_{3,*,\tau})\) in
+the proof of L Theorem 5.4.4, following (5.8).
+Thus the kernel of δ on both reduced Dieudonné spaces
+is inside the reduced image of \(\gamma_3\times1\).
+The kernel of the composition is killed by p. Indeed the
+lattice image before δ contains p times the old target
+and the full inverse image of H modulo p, which is p
+times the enlarged target. This fibrewise check suffices
+on the reduced curve by rigidity of homomorphisms, or by
+vanishing of multiplication by p on the finite flat kernel
+over its generic point and flatness. The kernel in the first
+eigenspace can only increase under composition, so its
+annihilator remains in the Hodge bundle. The extra Hodge
+condition is automatic in even rank. This constructs the
+map from the disjoint union of copies of \(B_3\) to (2).
+The point construction recovers its inverse, with H marked,
+so there is no division by an automorphism group at neat level.
+
+Here is the scheme check. For a marked rank a point the
+normal to \(B_a\to X_a\) is
+\[
+        \operatorname{im}\gamma_{a,*,\tau}\otimes\mathcal N
+\]
+by L Theorem 5.4.4(2), where \(\mathcal N\) is the
+deforming Lie line, expressed as \(H_1^a/H_2\) with
+the superscript a here meaning right orthogonal as in L.
+Under the product embedding this line is unchanged.
+The map of normals is the inclusion of the old image
+via δ. Indeed the tangent condition is vanishing on
+the annihilator of the corresponding kernel modulo the
+polarizing radical. Projection to the old space is
+restriction of linear forms to the old image, by the
+kernel-intersection identity above. The normal map
+therefore has rank one everywhere. The tangent space
+of (2) has dimension one at every point, and the marked
+source curve maps injectively on tangents by its local
+immersion in \(X_3\). The map is proper with singleton
+geometric fibres, hence finite. The target has local
+dimension one at closed points and is regular there by
+the tangent computation. The map is étale by the tangent
+isomorphism between smooth curves and is an isomorphism
+by the point calculation.
+
+In rank six the image in the first eigenspace has rank
+two and is constant on each such curve, already spanned
+by the three added lines after the quotient. In rank
+three it is the constant line above. Thus the excess
+line is \(\mathcal N\) up to a constant factor.
+The marked rank-three curve is the projective line of
+\(H_1/H_2\) in the two-space modulo the radical. Its
+right orthogonal is the kernel of the surjection from
+the trivial rank-two bundle to \(\mathcal O(p)\)
+given by the p-th powers of the two coordinates in a
+hermitian basis. By L Theorem 5.4.4(5) its degree is
+\(-p\). The clean excess formula therefore gives
+\[
+     -pu\sum_{t\in S_3^\bullet}\sum_H (Pg)(t_H)
+                                                               \tag{2a}
+\]
+as the bullet contribution. Here \(t_H\) is the glued
+definite point of rank six. This uses incidence as a
+proper pushforward from the marked scheme. Equivalently
+apply the excess formula to the diagonal of the smooth
+ground stratum, so global injectivity of the marked
+immersion is unnecessary.
+
+* Counting the same terms from the circle
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b08cb98b755c
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+By L Constructions 5.4.6 and 5.5.5 the definite sets
+use the lattice conventions of Appendix B. In particular
+the incidence flags can be read by composing the isogeny
+from a source circle to a source bullet with δ on the
+enlarged object. The composite is the isogeny defining
+a circle to bullet flag of rank six in L Definition 5.5.1.
+On lattices the first modification adjoins a line in
+\(\bar W\) divided by the uniformizer. The remaining
+discriminant is its orthogonal reduction
+modulo the line in W and the added U, of total dimension
+four. More explicitly for the line A it is
+\((A^\perp/A)\oplus\bar U\), with first summand of
+dimension one. Adjoining H gives precisely M in (1).
+Conversely each such M determines A and H. This is
+compatible with uniformization since both constructions
+keep the away data and change just these lattices.
+
+Each source bullet has u incident circles. Indeed the
+unimodular part of its scaled lattice modulo p is a
+hermitian plane and we choose an isotropic line there.
+Each flag has a nonempty link on the source curve by L
+Theorem 5.5.3 (the projective space of a line). Thus
+reindexing (2a) over the flags divides it by u, giving
+(1). The same reindexing works for weights on generic
+open-and-closed components after passing to the strict
+trait. A regular flat model splits according to its
+generic components there. The weight is constant on
+each connected curve and agrees with every incident
+circle because they meet. For anti-ray labels split at
+w the circle labels agree up to common translation
+with the definite determinant labels. At varying away
+levels both are equivariant under the same determinant
+translation. The away group acts transitively on the
+circle set in the tower since the local unitary groups
+at the omitted places act transitively on the prescribed
+lattice classes and weak approximation at those places
+holds by the Cayley parametrization of the unitary group.
+The omitted determinants are units of the norm-one
+torus at inert primes and have trivial anti-ray character.
+A common shift must still be accounted for in any
+particular signed summation.
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27d66-d579-7593-a618-b08bb0061b49
+:ADDED: [2026-12-15 Tue 22:50]
+:END:
+
+Formula (1) reduces the integral model trace to two definite
+sums and records their relative coefficient. It has not
+been tested against an actual automorphic vector. It does
+not prove detection by a derived class or an ordinary one.
