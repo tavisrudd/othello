@@ -159,3 +159,75 @@ ratios gives the leading constants, with the empty determinant
 equal to one. In particular the condition number grows as a
 constant times ε^{−2(n−2)}. This is for the contrast mean block
 with covariance, weights and noise known, at zero mean.
+
+* Design consequence for a fixed experiment
+:PROPERTIES:
+:ID: org:01a27d3e-f37c-7274-8640-804439765057
+:ADDED: [2026-12-15 Tue 22:06]
+:END:
+
+All the eigenvalue conclusions also hold when the readings have
+fixed independent unit variances, with weights entering only in
+the reported statistic. More generally the same proof works for
+smooth permutation-equivariant positive definite covariance
+families near equal weights. The projected covariance at equal
+weights is scalar on E by permutation symmetry. Smoothness on a
+compact neighborhood supplies all derivative bounds, and the
+angular mean derivative at the symmetric point merely acquires
+a common positive scale. Thus the experiment can be held fixed
+while varying the design.
+
+Restrict |d_i|≤1 and ∑d_i=0. For the fixed unit-variance experiment,
+write I for the information on the ordinary mean contrast
+subspace, with known design and fixed positive reporting variance.
+For some C_{n,v}>0, uniformly on this design set,
+
+  det I = ε^{n(n−1)} [ C_{n,v} ∏_{i<j}(d_i−d_j)² + O(ε) ].
+
+Indeed the Taylor polynomial argument shows that H_j equals
+⟨h_j,d^j⟩ times a function independent of d. In degree j all
+lower powers are annihilated, and the coefficient multiplying
+d_i^j has degree zero in the design. Thus the limiting Gram
+determinant factors by ∏_{j=1}^{n−1}⟨h_j,d^j⟩². Including the
+constant column in the Vandermonde matrix gives this product
+as the squared Vandermonde divided by n. The remaining Gram
+factor is strictly positive by the singleton calculation.
+For uniformity, the determinant in any fixed orthonormal basis
+is smooth in ε,d. Derivatives of the integrands for information
+involve products of density derivatives over powers of the
+density. With k factors in the numerator and k−1 in the
+denominator the same envelope leaves exp(−x²/(2v)+O(|x|))
+times a polynomial, uniformly at each fixed order. Taylor's
+theorem on the compact design set now applies. The coefficients
+identified on distinct designs extend by continuity. At a repeated
+design, within-group contrasts are invisible to first order by
+permutation symmetry.
+
+Consequently the unique sorted design maximizing the leading
+determinant is the classical interval Fekete set, the endpoints
+±1 and the roots of the derivative of the Legendre polynomial
+of degree n−1. See [[file:sources.org][the classical comparison]]. For completeness,
+without the sum constraint the extreme nodes must be endpoints
+by monotonicity. The log Vandermonde is strictly concave on the
+remaining ordered nodes, since its negative Hessian form sums
+squared pairwise differences of velocities divided by squared
+gaps, with endpoint velocities fixed to zero. Reflection makes
+the unique maximizer centered. At every interior node the monic
+node polynomial W satisfies W''=0 by the first derivative test.
+Thus (x²−1)W''=n(n−1)W. Differentiating gives the Legendre
+equation for W', and hence the asserted nodes. Uniform convergence
+and uniqueness force every sorted exact maximizing design to
+converge to these nodes.
+
+There is a tension with global inversion. For n≥4 reflected
+pairs at this symmetric optimum have identical mass. To retain
+the leading optimum while also identifying the full contrast
+model, take d(ε)=(1−ε)d_*+εe where d_* is the sorted optimum
+and e is a sorted centered rescaling of the Sidon design into
+[−1,1]. For small positive ε all previous pair ties split at
+order ε² in the weights, and all distinct pair sums remain
+distinct. Singletons and pairs are separated by size from
+larger subsets near equal weights. This achieves both the
+optimal leading determinant for the mean block and the
+singleton/pair isolation needed in inverse.org. It does not
+optimize information for joint covariance and mean estimation.
