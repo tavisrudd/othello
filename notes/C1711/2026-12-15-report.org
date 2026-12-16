@@ -1,0 +1,88 @@
+#+title: C1711 | Transfer audit and consequences
+#+date: 2026-12-15
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27cf6-2b5e-76fe-a83f-0fbadbf52862
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+[[file:theorem.org][The assembled proof]] supplies the fibrewise comparison required
+by [[file:../C1705/z-density.org][the full modular-curve argument]] at 29. [[file:referee.org][The cold report]]
+accepts the transfer with minor clarifications, incorporated there.
+The proofs reuse the named imported theorems. No extra nonvanishing,
+fixed loss or companion conjecture remains in this deduction.
+This is a private mathematical verdict, pending manuscript integration
+and review of the combined result. The independent read did not redo
+every inherited calculation.
+
+Consequently for \(\gg H^2\) distinct rational parameters z of
+height at most H the rational symmetric fifth has positive sign,
+central order at least two and a nonzero rational finite class
+at 29. Bounded fibres of j give the same order of growth counting
+distinct j. The argument forces one zero in each applicable pair
+and uses reciprocity of parameters to count. It need not identify
+which member vanishes. On [[file:../C1705/all-conics.org][each fixed negative conic]] the
+variable-prime argument supplies cofinite vanishing of the
+base-change product and the sign argument gives the rational
+order bound on a positive lower proportion by conic height.
+The prime can depend on the conic. The cofinite claim does
+not extend to arbitrary z by this argument.
+
+* Formal checks
+:PROPERTIES:
+:ID: org:01a27cf6-2b5e-76fe-a83f-0fb945d1ed8a
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+In this root, for each stem below run
+=lean/scripts/guarded-lean "$PWD/notes/C1711/STEM.lean"=,
+substituting the stem literally. All four checks passed. The
+twelve printed declarations use only propext, Quot.sound or
+Classical.choice, in subsets.
+
+- [[file:FixedAnnihilator.lean][FixedAnnihilator]] proves the matrix and valuation step once the
+  relations and diagonal length bound have been supplied.
+- [[file:AffineRestriction.lean][AffineRestriction]] checks restriction, the sign scalar and the
+  doubled translation. It takes the action hypotheses as input.
+- [[file:SingularCoordinate.lean][SingularCoordinate]] checks separation and detection in a ring.
+- [[file:FrickeRelation.lean][FrickeRelation]] checks homogeneous identities, closure and
+  the two local directions at 19 for D=1.
+
+These checks do not formalize the field choices, trace comparison,
+vanishing theorems, Abel–Jacobi maps, root-number formula or density.
+
+* Mystery ledger and ej + tt
+:PROPERTIES:
+:ID: org:01a27cf6-2b5e-76fe-a83f-0fb8f57b3291
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+- Settled. The apparent conflict between a degree divisible by 29
+  and primitivity disappears by restricting the primitive rational
+  class and using vanishing of residual invariants. The finite
+  reduction argument also shows why a fixed loss suffices.
+- Settled. A second application to the twist recovers both
+  eigenspaces with the same two central factors. The split case
+  has its own local verification. The auxiliary order need not
+  always be seven. Eleven repairs the possible quadratic conflict.
+  The seven-character collision estimate is still \(21/\ell<1\).
+- Open. Product vanishing and even parity provide no upper bound
+  or selection of the vanishing member. For the original curve
+  C1712 tests whether one actual graph supplies the residual
+  upper bound. The denominator argument alone cannot show it.
+  No incidental discovery distinct from these targets arose.
+
+* Placement
+:PROPERTIES:
+:ID: org:01a27cf6-2b5e-76fe-a83f-0fb75405de04
+:ADDED: [2026-12-15 Tue 20:47]
+:END:
+
+Consolidate the general comparison in =sym5-fano-selmer= with
+the exact Allen reference from [[file:odd.org][the weight check]]. Put the
+count and conic corollaries with the parameter geometry in
+=sym5-fano-family=, cross-referencing that result once. Do not
+split off a transfer paper or a separate sign paper. Before a
+priority claim audit the combined theorem against the literature.
+No manuscript, mirror or attestation changed.
