@@ -1,0 +1,138 @@
+#+title: C1749 · Noisy perfect separation when the second table has rank two
+#+date: 2026-12-16
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27ff8-1fbc-755f-95fd-86ff2be44fb0
+:ADDED: [2026-12-16 Wed 10:48]
+:END:
+Use [[file:../C1745/boundary.org][the C1745 experiment]]. Join two input letters in H if A
+distinguishes them with certainty (disjoint output supports).
+D asks for two finite word distributions with identical B laws whose
+every cross pair has an H edge in some coordinate. This gives
+x_A=1,x_B=0 for the normalized cut profile by [[file:../C1743/report.org][C1743]].
+
+The decision below applies to rank-two B with distinct rows whenever
+H has a vertex of degree at least two. The remaining matching case
+is generically negative by [[file:generic.org][the Hermitian rank argument]]. That report
+also gives an all-ranks generic theorem for the signed relaxation.
+See [[file:stress.org][the complementary real construction]] for small nullity and
+exceptional pentagons. No theorem on capacity computability is used
+or claimed. No priority assessment.
+
+* Rank two with a branching vertex
+:PROPERTIES:
+:ID: org:01a27ff8-1fbc-755f-95fd-86fec665163c
+:ADDED: [2026-12-16 Wed 10:48]
+:END:
+Rank-two probability rows lie on an affine line. Use a real coordinate
+on it. For two distinct rows x,y we may work in the basis consisting
+of these rows and measure z by ((y−z)/(y−x),(z−x)/(y−x)). Tensoring
+this change of coordinates preserves equality. All convex realizations
+below specify actual input mixtures.
+
+Pick a vertex with two neighbors and call its coordinate 0. If the
+neighbors straddle 0, mix them to reproduce the center. Otherwise
+orient the line so two neighbors have coordinates 0<a<b.
+
+- If any letter lies strictly to the left of 0, D holds.
+- With 0 leftmost, D holds iff there is an edge avoiding the center.
+
+For the first claim take a negative letter w. In the basis w,b the
+center and a have probabilities 0<p<s<1 of the second symbol.
+One input is the all-center word of length n. Simulate its product
+output using only words containing a or b. Allocate output mass
+(1−p)^n at the all-first word by putting input mass (1−p)^n/(1−s)
+on an a at a uniform single position with w elsewhere. The extra
+mass at weight one fits once n p/(1−p)≥s/(1−s), by symmetry.
+Use w,b deterministically in this basis to fill every remaining
+positive weight word. The two sides are A-separated.
+
+When 0 is leftmost and every edge touches it, the coordinate function
+itself is a nonnegative B functional positive on the whole remaining
+clique of the overlap graph. Delete that support by C1745, leaving
+only one letter. For sufficiency fix an edge c,d with c>d>0.
+The calculations use only the indicated edges, even if some letters
+coincide across the two chosen structures.
+
+* Two positions when c≥b
+:PROPERTIES:
+:ID: org:01a27ff8-1fbc-755f-95fd-86fd465ed21b
+:ADDED: [2026-12-16 Wed 10:48]
+:END:
+Use red words (0,a),(0,b),(c,d) and blue words (a,c),(b,c),(d,0).
+Each red-blue pair is separated. Work in basis 0,c, putting
+s=(a+b)/(2c) and q=d/c, both in (0,1). Write two-use B laws as
+two by two matrices. The red span consists of arbitrary first rows
+and second rows proportional to (1−q,q). The blue span consists of
+arbitrary second columns and first columns proportional to (1−q,q)
+transposed.
+
+Give the last red word weight t, splitting the rest equally. Its law
+belongs to the blue span when t(1−q)²=(1−t)(1−s)q. Similarly the last
+blue weight u gives a blue law in the red span when u q²=(1−u)s(1−q).
+Both weights are interior. Each law uses its whole color positively
+and lies in both spans. Thus each color can also realize a small
+mixture toward the opposite law, by writing that law in its span
+with real coefficients summing to one. If the laws coincide we are
+done. Otherwise simulate the controllable binary flips of C1743
+followed by these two laws. The two middle layers there give exact
+separation at finite length. No claim that two positions alone suffice.
+
+* Interchanging two blocks when c<b
+:PROPERTIES:
+:ID: org:01a27ff8-1fbc-755f-95fd-86fcd2dfc9f6
+:ADDED: [2026-12-16 Wed 10:48]
+:END:
+Write C₀=0^n and C₁=(c,d,…,d). Denote their B-output laws by P₀,P₁.
+We will realize the same output μ=(1−t)P₀+tP₁ in two ways, one using
+words opposed to C₀ and one using words opposed to C₁. Here
+\[
+ t=\{1+(c/d-1)(1-d/c)^{n-1}\}^{-1}.
+\]
+For C₁ expand each tail d as a random c or 0 with c probability d/c.
+Every term containing c in the tail is opposed to C₁. The residual
+term with first c and all-zero tail combines with (1−t)P₀ to have
+first coordinate d, by the formula for t. This too is opposed to C₁.
+
+For C₀ use basis 0,b. The weight-zero mass is
+\[
+ m_0=1-t+t(1-c/b)(1-d/b)^{n-1}.
+\]
+The mass on singletons in the tail is
+\[
+ m_1=t(1-c/b)(n-1)(d/b)(1-d/b)^{n-2}.
+\]
+Since 0<1−d/c<1−d/b, the ratio m₁/m₀ tends to infinity. Use an a
+at a uniform tail position and zeros elsewhere with total mass
+m₀/(1−a/b). Its extra singleton mass fits when m₁/m₀≥a/(b−a).
+Complete the rest by words using 0 and b, always containing b.
+All these words are opposed to C₀.
+
+Call the two random opposed words W₀,W₁. Use the red law (C_i,W_i)
+and the blue law (W_{1−j},C_j) with i and j each Bernoulli(t) and
+fresh randomness in the selected samplers. Each law gives μ⊗μ.
+For i=j the second block separates, and for i≠j the first does.
+This proves the result.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27ff8-1fbb-7535-9bc6-255974f52aa0
+:ADDED: [2026-12-16 Wed 10:48]
+:END:
+- Settled. With a branching vertex, a star centered at an extreme
+  point is the only obstruction for distinct rank-two rows. Even
+  an isolated letter beyond the center can change the result.
+  The second edge need not touch either leaf.
+- Generic consequence. In rank two a matching generically fails D.
+  For a branching graph other than a star the construction always
+  succeeds with distinct rows. For a star with at least two leaves
+  and m iid continuous row coordinates, the failure probability is
+  exactly 2/m by symmetry, counting isolates in m. Thus generic
+  signed separation does not imply almost-sure positive separation.
+- Open. A matching with several edges and exceptional projective
+  parameters, repeated rows, and general higher ranks remain outside
+  this decision. The field transfer is a sufficient obstruction for
+  specified data. Its generic conclusion cannot settle all rational
+  inputs. Next check the first exceptional four-row matching using
+  the two independent real parameters left after affine normalization.
