@@ -28,6 +28,16 @@
   Note: Four-plate reply and ten-plate portfolio in Downloads for Tavis. Pages PDF links and repository footers checked. See review.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state WAITING → NEXT [2026-12-16 Wed 13:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state NEXT → STARTED [2026-12-16 Wed 13:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
+- Card state STARTED → WAITING [2026-12-16 Wed 13:52]
+  Note: Revised cover comparison and headline in both Downloads PDFs. All 25 link targets live. Awaiting Tavis review.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28022-ad9c-7462-a441-22a322ebfeec
 :END:
 #+title: C1784 — Refresh information-at-the-cut for the public channel reply
 #+date: 2026-12-16

@@ -5,8 +5,8 @@
 \usepackage{amsmath,stix2,plex-mono,microtype,tikz}
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={When does splitting a block lower its entropy score?},pdfauthor={Tavis Rudd},pdflang={en},
- pdfsubject={Finite information tests in response to the multi-user channel capacity announcement}}
+\hypersetup{pdftitle={We extend the test for coordinate projections to noisy receivers},pdfauthor={Tavis Rudd},pdflang={en},
+ pdfsubject={New work related to the multi-user channel results of Dimitris Papailiopoulos}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -66,32 +66,39 @@
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
 \newcommand{\anadim}[2]{\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/#1}{\textcolor{blue}{#2}}}
 \newcommand{\channels}[1]{\href{https://tavisrudd.github.io/channel-information-profiles/main.pdf}{\textcolor{blue}{#1}}}
-{\sizeat{19}{22}\color{blue}A response to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s announcement on multi-user capacity}\par}
-\vspace{6pt}{\sizeat{13}{16}\itshape Our channel preprint extends his project’s test for coordinate projections to noisy receivers.\par}
+{\sizeat{19}{22}\color{blue}New Work Related to \href{https://github.com/anadim/information-theory}{Dimitris Papailiopoulos’s Results on Multi-User Channels}\par}
 \vspace{12pt}\hr\vfill
 \begin{minipage}{.466\linewidth}
-{\sizeat{36}{40}When does splitting\\a block lower its\\entropy score?\par}
+{\sizeat{33}{37}We extend the test for\\coordinate projections\\to noisy receivers\par}
 \vspace{17pt}
-{\sizeat{15}{19}Three sums can certify that repeating the best one-letter input is optimal at every length.\par}
-\vspace{20pt}
-{\sizeat{13}{16}We show when making two blocks independent can lower a weighted sum of output entropies. Our \channels{preprint} does not compute channel capacity.\par}
+{\sizeat{15}{19}Can making two blocks independent lower a weighted sum of output entropies?\par}
+\vspace{11pt}
+{\sizeat{13}{16}Papailiopoulos’s project gives a test for receivers that read selected coordinates. Our \channels{preprint} gives a test for any finite list of noisy channels. It does not compute capacity.\par}
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
-\sub{Add the weights in each row}{exact example}
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
-\foreach \x/\v/\w in {2.3/{\rm input}/{+1},5.1/B/{+1},7.9/A/{-2}}{
-\node at (\x,6.65){$\v$};\node[blue] at (\x,5.95){\large$\w$};}
-\draw[secondary] (1.1,5.4)--(11.65,5.4);
-\foreach \y/\n/\v in {4.6/0/1,3.2/1/2,1.8/2/0}{
-\foreach \i in {0,1,2}{\pgfmathsetmacro{\x}{2.3+2.8*\i}
-\ifnum\i>\n\ring{\x}{\y}{secondary}\else\pip{\x}{\y}{blue}\fi}
-\draw[blue,line width=1pt] (1.43,\y-.44) rectangle ({3.17+2.8*\n},\y+.44);
-\node at (10.65,\y){\Large$=\v$};}
-\node[red] at (6.2,.68){All three sums are nonnegative.};
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (12.7,9.8);
+\node[anchor=west,inner sep=0,font=\sizeat{17}{20}] at (.18,9.35){\textcolor{blue}{Their test}\quad Coordinate projection};
+\node[anchor=west,inner sep=0,font=\sizeat{17}{20}] at (.18,5.15){\textcolor{blue}{Our extension}\quad Noisy receiver};
+\draw[secondary!30] (.18,5.94)--(12.43,5.94);
+\foreach \y in {7.55,2.65}{
+\foreach \x in {.9,3.62}{
+\node[draw=secondary!55,minimum size=1.20cm,font=\sizeat{23}{24},text=secondary] at (\x,\y){$0$};}
+\node[fill=blue,draw=blue,minimum size=1.20cm,font=\sizeat{23}{24},text=white] at (2.26,\y){$1$};
+\draw[blue,line width=1.4pt] (2.26,\y+.60)--++(0,.35)--++(2.39,0)--++(.83,-.95);}
+\draw[blue,line width=1.4pt,-{Stealth[length=3.2mm]}] (5.48,7.55)--(10.65,7.55)
+node[midway,above=3pt,font=\sizeat{14}{16}]{always};
+\draw[blue,line width=1.4pt,-{Stealth[length=3.2mm]}] (5.48,2.65) .. controls (7.1,2.65) and (7.4,3.83) .. (10.65,3.83);
+\draw[red,dashed,line width=1.4pt,-{Stealth[length=3.2mm]}] (5.48,2.65) .. controls (7.1,2.65) and (7.4,1.47) .. (10.65,1.47);
+\foreach \y in {7.55,3.83}{
+\node[fill=blue,draw=blue,text=white,minimum size=1.2cm,font=\sizeat{23}{24}] at (11.48,\y){$1$};}
+\node[draw=red,line width=1.35pt,text=red,minimum size=1.2cm,font=\sizeat{23}{24}] at (11.48,1.47){$0$};
+\node[blue,font=\sizeat{14}{16}] at (8.46,4.19){$75\%$ unchanged};
+\node[red,font=\sizeat{14}{16}] at (8.46,1.09){$25\%$ flipped};
 \end{tikzpicture}
-\end{center}
-\captionline{Add the weights over the filled dots. For two strictly ordered noisy observations $A<B$ between constant and identity, these are all the sums to check. A nonnegative minimum guarantees that independent repetition is optimal.}
+\par\raggedright
+\captionline{\argumentlabel{exact example}\quad Both receivers read the middle bit. The first reports it exactly. The second flips it with probability $1/4$.}
 \end{minipage}
 \vfill\hr\vspace{10pt}
 \mono{Tavis Rudd / December 2026}\par\vspace{5pt}\repo\hfill\mono{Four plates}
@@ -231,7 +238,7 @@ Group channels equivalent in the less noisy order and add their weights. Select 
 \draw[red,dashed,thick] (8,5.2)--(8,.7);
 \node at (5.7,.25){all three selected};
 \end{fig}
-\captionline{Cover example with $M>4$. Omit the excluded constant. The dashed cut costs $1+1=2$. Subtract the total magnitude of negative weights, here $2$, to recover the selected sum of zero.}
+\captionline{Example from plate 3 with $M>4$. Omit the excluded constant. The dashed cut costs $1+1=2$. Subtract the total magnitude of negative weights, here $2$, to recover the selected sum of zero.}
 \vspace{6pt}
 For rational tables, real quantifier elimination decides the order. Given that order and rational weights, one network minimum cut suffices. Connect negative terms to the source as shown and positive ones to the sink, using absolute weights. Force implications and memberships with $M>\sum_C|a_C|$.
 \nextpanel

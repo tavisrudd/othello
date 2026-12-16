@@ -107,3 +107,12 @@ tracked empty .nojekyll files in HEAD and returned HTTP 200 with zero
 bytes from the corresponding public main branch. Checked ame-verification,
 channel-information-profiles, edit-robust-summaries, odd-symmetric-nonvanishing,
 ordered-allocation-tests, repair-prices and sym5-fano-rigidity.
+
+* Cover revision
+Tavis requested the extension as the headline, illustrated directly,
+and the connection to Papailiopoulos as the blue header. Both covers
+compare the same coordinate observed exactly and through a binary
+symmetric channel. Plate 4 of the shorter guide now cites plate 3.
+Both builds reproduced and the changed pages passed colour and grayscale
+inspection. The 25 distinct link targets now all return HTTP 200,
+including the ame-verification Pages PDF. Both Downloads copies updated.
