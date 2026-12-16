@@ -168,11 +168,12 @@ commutes with the action. Hence s equals a scalar multiple of t on the
 kernel, and `Restriction.class_eq_iff_agree` contradicts independence
 in first cohomology.
 
-The paper uses absolute simplicity and Schur's lemma. Alternatively,
-a commuting map preserves the fixed line of a transvection, so it
-acts there by some scalar. Its eigenspace for that scalar is stable
-and nonzero, hence the entire space. The existence and fixed space of
-the transvection in the symmetric fifth representation are inputs.
+The paper uses absolute simplicity and Schur's lemma. The alternative
+argument takes a transvection in the two-dimensional representation
+and assumes its action on the symmetric fifth power has a one-dimensional
+fixed space. A commuting map preserves this line and acts there by a
+scalar. Its eigenspace for that scalar is stable and nonzero, hence the
+entire space. The existence of such a group element remains an input.
 
 ## Lifting the same pair
 
