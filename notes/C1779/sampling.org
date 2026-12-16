@@ -1,0 +1,131 @@
+#+title: C1779 · Sampling without replacement and the count game · 2026-12-16
+
+* Scope and finding
+:PROPERTIES:
+:ID: org:01a28066-9109-755d-b197-d822bd6008c3
+:ADDED: [2026-12-16 Wed 12:48]
+:END:
+Zero external papers read at full text. Three primary preprints read
+in part. Local input [[file:../C1778/counts.org][C1778 counts.org]] at c52e6b11a, read in full
+including the crossover. Positive comparison only. The three sources
+provide context for random sampling and certification. No priority
+verdict, citing-set search or implication of absence.
+
+The first row in C1778 is exact finite-population sampling without
+replacement. More generally the entire payoff table is a mixture of
+such zero-hit probabilities. The extra ingredients are the site budget,
+the sharp single-copy operator comparisons, and the permission to use
+every state satisfying the count promise. The output guarantee is a
+minimax decision on the incoming joint state. It does not give a
+conditional fidelity guarantee for a retained register.
+
+* Exact bridge and boundaries
+:PROPERTIES:
+:ID: org:01a28066-9109-755d-b197-d8213ebf17e6
+:ADDED: [2026-12-16 Wed 12:48]
+:END:
+The following calculations are mine. Fix an allocation h, and draw
+independent auxiliary Bernoulli variables with parameters v(h_i), where
+v(h)=0 at h≤m and h/n above it. Let K be their sum. A uniform j-subset
+avoids their ones with probability
+  L_j(h) = E[binom(N−K,j)/binom(N,j)]
+         = E[binom(N−j,K)/binom(N,K)].
+Indeed condition first on the subset to get the product of miss factors
+in C1778, then on the auxiliary ones to get the first quotient. The
+second counts the same disjoint pairs in the other order. Use zero for
+an impossible draw. This works also at j=0,N and K=0,N. With a full
+copies tested, K=a. Thus row one asks if a uniform sample of size a
+contains any errors, the zero-hit event of [BF] Example 1 with each
+whole copy one symbol, target as its distinguished basis vector.
+When a=N the event remains defined without a remaining population.
+
+The Bernoulli variables are a counting device. No joint state with law
+π is assumed to have independent errors. For achievability one averages
+the product upper bound on the pass effect over permutations. On sector
+j it becomes L_j times the identity. Coherences do not invalidate an
+operator inequality. Equality in the worst case uses a mixture of
+uniformly located orthogonal error states with the local domination
+property, tested against any admissible leaf. Omitting such states from
+the promise could leave only the achievable guarantee. A lower bound
+on mean error alone permits an all-good/all-bad mixture. Concentration
+of a sample about the realized population cannot rule out that mixture.
+
+For the crossover put M=N−a. For 2≤b≤m, row two has K distributed as
+a−1 plus the sum of two independent Bernoulli variables. Its probabilities
+at a−1 and a+1 are e₂ and e₂+b/n respectively, by the product of the
+two miss factors and E K=a+b/n. Subtracting the row-one numerator
+binom(M,j) gives
+  e₂ binom(M−1,j−2) − (b/n) binom(M−1,j−1).
+For 1≤j≤M this is nonpositive exactly when
+  (j−1)(n e₂+b) ≤ b M.
+At M+1 it is positive, then zero. This checks the boundary M=1 too.
+For b=1 there are three partial slots when feasible. The extra normalized
+term in the report is nondecreasing by the same consecutive binomial
+ratios, so the sign can still switch only once apart from ties.
+At b=0 concentration suffices, and b>m permits an extra active slot.
+The two endpoint misses for n=4,N=3,B=9 give 19/61 after mixing with
+weight 45/61 on the first row, confirming the need for randomization
+in that size-pattern example for α<1.
+
+* Primary passages and comparisons
+:PROPERTIES:
+:ID: org:01a28066-9109-755d-b197-d8205def40d9
+:ADDED: [2026-12-16 Wed 12:48]
+:END:
+- [BF] Bouman and Fehr, [[https://arxiv.org/abs/0907.4246v5][Sampling in a Quantum Population, and Applications]].
+  Depth partial, arXiv:0907.4246v5, cache key arXiv:0907.4246,
+  SHA-256 6b77bc112d673a6967df3c45697865c35450c9cea8b59a817a7280deb73f4313.
+  Read Example 1, interpretation before Remark 2, Remark 2, §4.2
+  Theorem 3, Proposition 1 and opening of the theorem proof. A uniform
+  fixed-size sample estimates the remaining relative Hamming weight.
+  Product reference vectors follow by basis change. The quantum
+  trace-distance error to an ideal state with the appropriate weight
+  restriction is at most the square root of the classical sampling
+  error. My comparison uses their sampling model. No square-root loss
+  is needed to evaluate a single event in the commuting count sectors.
+- [T] Takeuchi, Mantri, Morimae, Mizutani and Fitzsimons,
+  [[https://arxiv.org/abs/1806.09138v2][Resource-efficient verification of quantum computing using Serfling’s bound]].
+  Depth partial, arXiv:1806.09138v2, cache key arXiv:1806.09138,
+  SHA-256 a5556876d8cc7313b5817c2df4f9c45c3587da3edbe7af24bea52a31f648329e.
+  Read protocol illustration text on successive groups, Theorem 1
+  with (17)–(18), Lemma 1 (31) and first application. Lemma 1 bounds
+  the probability that the remaining binary mean exceeds the sampled
+  mean by at least ν for a uniform draw without replacement. Theorem 1
+  uses 2n N_test registers, testing disjoint groups against graph-state
+  generators, to bound averaged target-register fidelity from the pass
+  count with high probability. Here their n counts graph sites. This
+  comparison concerns a retained register, not the C1778 pooled ROC.
+- [NZ] Navarro and Zambrano,
+  [[https://arxiv.org/abs/2606.31913v2][Certifying quantum states without independence assumptions]].
+  Depth partial, arXiv:2606.31913v2, cache key arXiv:2606.31913,
+  SHA-256 137b1dd92b4cd91c25f578cb7efde5aed5b573135aee3fb58f31605300595bac.
+  Read Theorem 3 and opening proof, Theorem 4 statement and Pauli
+  spot-checking implementation steps 1–2. Theorem 3 bounds deviation
+  of bounded empirical estimates from the average round value.
+  Theorem 4 gives a confidence bound for the untested average observable
+  using the test sum scaled by (1−p)/(p times the untested count)
+  for nonempty untested set. Their implementation draws a private test
+  flag per round. Its random sample cost and inference target differ
+  from a deterministic total site ceiling and a binary input decision.
+
+* Search and access
+:PROPERTIES:
+:ID: org:01a28066-9109-755d-b197-d81f7d35fdd9
+:ADDED: [2026-12-16 Wed 12:48]
+:END:
+Web search short mode on 2026-12-16. First five records per query,
+20 hits including duplicates. Human screen on first 150 characters
+of result heading and URL and up to 100 initial snippet characters
+where parsed, for quantum sampling, random verification and correlated
+source certification. Promoted examples to illustrate different outputs.
+: site:arxiv.org quantum sampling Bouman Fehr random subset relative Hamming weight Serfling
+: site:arxiv.org quantum verification Serfling random subset graph states arbitrary correlated copies tests certification fidelity
+: site:arxiv.org quantum state certification correlated copies random sampling non iid state verification without replacement quantum adversarial outputs
+: site:arxiv.org sampling entangled population quantum state verification random sampling quantum sampling Hamming weight test conditional
+
+All four queries returned results. Initial cache misses. Access via
+arxiv.org/pdf/<id> and shared pdftotext extractions. Parallel cache
+ingest collided on the manifest temporary file. Reingested missing
+entries serially from their downloaded PDFs and verified all three
+keys with litcache.py get and sha256sum. No claim about other versions
+or full proofs. Other databases outside this directed comparison.
