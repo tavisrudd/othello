@@ -1,0 +1,110 @@
+#+title: sym5-fano-family · saturation of the global rational plane
+#+date: 2026-12-15
+
+* Statement and comparison
+
+At 9dbea2757 compare papers/sym5-fano-family/sym5_fano_family.tex
+61–69 and 1206–1210, ending at “relation.” before the discussion
+of local conditions. Use =TavisRudd.Papers.Sym5FanoFamily= throughout.
+
+Given the two global integral cocycles b,c, write X,Y for the
+classes of their images in the rational representation V. Lean
+proves that X,Y are linearly independent over the p-adic field and
+
+  span over ℚₚ of X,Y ∩ image(H¹(G,T) → H¹(G,V)) = span over ℤₚ of X,Y.
+
+The map in this formula is the actual additive map on ordinary
+group cohomology. A combination αX + βY lies in its range exactly
+when ‖α‖ ≤ 1 and ‖β‖ ≤ 1. In this case it has a continuous integral
+representative. This includes the zero combination and the boundary
+of the closed unit ball.
+
+* Dependency path
+
+1. =GlobalClasses.includeCocycle= applies the additive equivariant
+   map j to the values. =exists_map= descends by sending each
+   coboundary witness x to j(x). =onH1_apply= and =mem_range=
+   characterize the induced map on representatives and its range.
+   No injectivity on cohomology is used.
+2. =KernelTest.agree= applies =Denominators.fixed_fraction= on the
+   subgroup C fixing the lattice. Clearing some p-power in V lets
+   us kill a rational coboundary on C regardless of its denominator.
+   One nonzero vector tested in each coordinate gives independence.
+   For integrality use all lattice vectors and =Multiplier.norm_le_one=.
+3. =Saturation.sufficient= combines the supplied continuous cocycles
+   using integral coefficients. =Saturation.of_joint= proves the
+   intersection in any positive finite free rank. The scalar action
+   on H¹(G,V) is the one induced by ℤₚ → ℚₚ via ModuleCat.Algebra.
+4. =Saturation.of_independent= uses =Lift.integral_image= in rank six.
+   This supplies the joint image using the initial independent
+   residual pair, the central lift, irreducibility, fixed-line data,
+   the comparison on the full kernel and the topology hypotheses.
+
+The paper clears a minimal denominator. The Lean proof uses a stronger
+intermediate fact, joint attainment on C, which also drives the division
+theorem. It does not prove the separate assertion that integral H¹ is
+torsion-free. The exceptional parameters, Abel–Jacobi classes, passage
+to continuous Galois cohomology and Bloch–Kato local conditions remain
+outside the fragment.
+
+* Evidence
+
+The guarded leaf runs with prefix 20261216- were 042806-6c3886b9,
+042840-3f6457c4 and 043012-2296fc48. Run 043034-d2cc000b passed the
+aggregate and trace check. The 75 previous type and axiom pairs remain
+unchanged. Of 88 declarations the diagonal control uses no axioms and
+the other 87 use exactly propext, Classical.choice and Quot.sound.
+There are no new project axioms.
+
+Sol and Terra reviewed c046e3457 independently and accepted the
+mathematics. Terra integrated the third selector at 9dbea2757. The
+semantic label remains =thm:cofinite=, with a distinct passage key
+=thm:cofinite/saturation=. Both previous claim rows are unchanged.
+The graph still has one node per theorem. The 30 test groups, both
+comparison modes and three readers passed locally. The manuscript
+SHA-256 remains
+=b450b64b3d13143e9d30d930ddebb2729a6dc7c733aa18b8297c44774bb575ee=.
+
+From the paper directory after the guarded README command use the
+fresh Verification.AxiomAudit stdout as AXIOM_LOG.
+
+#+begin_src sh
+make -C lean formal formal-audit AXIOM_LOG="$AXIOM_LOG"
+python3 -B lean/verification/review_claim.py thm:cofinite/saturation --types
+#+end_src
+
+* Clean replay and disposition
+
+The fresh Astra journal review accepted the mathematics at 9dbea2757.
+Its one suggestion was to make the general subgroup hypothesis more
+visible. Sol, Terra and Astra reviewed by inspection.
+
+Clean replay 20261216-043201-5b671e82 started with git archive of
+9dbea2757 for the companion and manuscript, with no .lake directory.
+The guarded README command used --foreground 45 --quiet-wait 240
+and queue await. Required pinned cache restoration, both Lean targets,
+aggregate trace, source and captured-log comparisons, all three reader
+views and all 30 test groups passed. At fbbdd7098 only the module
+introduction changed to address Astra's suggestion. Guarded rechecks
+20261216-044147-d677f25f and 20261216-044233-5fe4ded3 passed for
+the edited leaf and both reviewer targets, as did both Make targets
+with the new log. The clean log also matches the final inventory.
+
+* Mystery ledger
+
+The post-acceptance ej + tt pass checked where torsion, continuity
+and the choice of subgroup actually enter.
+
+- Settled. The image in rational cohomology is sufficient. The proof
+  never needs uniqueness of a preimage on integral cohomology. The
+  mutation from equality to mere inclusion fails the comparison.
+- Settled. The subgroup itself need neither be normal nor coincide
+  with the kernel. It suffices to fix T and attain every ordered pair.
+  A nonzero vector detects independence. The multiplier test proves
+  the stronger assertion that each scalar preserves the whole lattice.
+- Open outside this argument. This gives the plane inside ordinary
+  H¹. The continuous witnesses do not prove local Selmer conditions
+  or the independent torsion-freeness assertion. [[file:../C1723/index.org][C1723]] owns the
+  identification of finite-index extensions in this very plane with
+  the lattices used for the field construction. No further mystery
+  within the saturation implication and no incidental discovery.

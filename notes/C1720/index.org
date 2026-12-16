@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1720
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1718 transports the integral image. Use the same full kernel to derive rational independence and saturation in actual global H¹ and connect thm:cofinite with thm:division-degree.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -19,6 +19,10 @@
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 - Card state NEXT → STARTED [2026-12-15 Tue 21:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+- Card state STARTED → DONE [2026-12-15 Tue 21:43]
+  Note: Global rational independence, exact saturation and continuous witnesses passed clean replay with 88 declarations and 30 test groups.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
@@ -42,10 +46,15 @@ Identify the saturated rational cohomology plane in sym5-fano-family
 
 Own notes/C1720 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
 
-* TODO Identify the saturated rational cohomology plane in sym5-fano-family
+* DONE Identify the saturated rational cohomology plane in sym5-fano-family
 :PROPERTIES:
 :ID: org:01a27d0d-2b86-71aa-a876-5aa04542d938
 :ADDED: [2026-12-15 Tue 21:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-15 Tue 21:43] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
 :END:
 
 At sym5_fano_family.tex:67–69 and 1206–1210 prove the global
@@ -54,27 +63,29 @@ integral image. This complements [[file:../C1718/index.org][C1718]] by construct
 plane in rational cohomology. Distinguish the direct kernel argument
 from the manuscript's minimal-denominator argument.
 
-- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+- [X] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
   Use TavisRudd.Papers.Sym5FanoFamily in the pinned paper companion.
-- [ ] Use the actual global classes of the two included cocycles
+- [X] Use the actual global classes of the two included cocycles
   in rational H¹. A relation is a coboundary on the full group.
   Apply Denominators.fixed_fraction and evaluate at (x,0),(0,x)
   in the image on C, taking x nonzero from a basis. Derive
   independence over the p-adic field.
-- [ ] Characterize integrality of the combination by both coefficients
+- [X] Characterize integrality of the combination by both coefficients
   being p-adic integers. Reuse Multiplier.norm_le_one, prove the
   converse with continuous representatives and identify the intersection
   of the rational plane with the integral image as the integer span
   of the two classes. Avoid assuming an injective map on H¹.
-- [ ] Combine with Lift.integral_image for the initial residual
+- [X] Combine with Lift.integral_image for the initial residual
   hypotheses. Identify which hypotheses exceed those of the
   manuscript's short saturation inference. Keep the exceptional
   set, actual arithmetic classes and Bloch–Kato local conditions external.
-- [ ] Guarded leaf, aggregate, trace and clean replay. PaperFacing
+- [X] Guarded leaf, aggregate, trace and clean replay. PaperFacing
   and Verification.AxiomAudit with exact types and axioms. Apply
   notes/formal-annotation-conventions.md. Audit the saturation passage
   distinctly from the earlier restriction argument. Test drift and
   retain fragment status.
-- [ ] Sol and Terra review frozen mathematics. Resolve and recheck.
+- [X] Sol and Terra review frozen mathematics. Resolve and recheck.
   Fresh Astra or Fable for cold journal reports per C1681. Record
   replay, review dispositions, ej + tt and mystery ledger. c check and commit.
+
+[[file:2026-12-15-saturation.org][Global independence, saturation and clean replay]].
