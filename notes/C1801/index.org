@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1801
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the C1796 item 2 priority audit after C1800
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:ID: org:01a28122-f552-74db-afb3-e6b9ed21dbdf
+:ADDED: [2026-12-16 Wed 16:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 16:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+:END:
+#+title: C1801 — Audit fixed-field saturation and vanishing for sym5-fano-family
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28122-f552-74db-afb3-e6b8001e6079
+:ADDED: [2026-12-16 Wed 16:14]
+:END:
+
+Audit fixed-field saturation and vanishing for sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28122-f552-74db-afb3-e6b7c1387969
+:ADDED: [2026-12-16 Wed 16:14]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Audit fixed-field saturation and vanishing for sym5-fano-family
+:PROPERTIES:
+:ID: org:01a28122-f552-74db-afb3-e6b6f10dff21
+:ADDED: [2026-12-16 Wed 16:14]
+:END:
+
+Compare the released sym5-fano-family with C1705 and C1711. Check
+the two saturation arguments, sign slices and transfer hypotheses.
+Record the strongest supportable package, gaps and release recommendation.
