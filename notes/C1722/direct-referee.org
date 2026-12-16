@@ -1,0 +1,149 @@
+#+title: C1722 | Cold referee report on the direct surface criterion
+#+date: 2026-12-15
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-1971e3536232
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+I read direct-level.org, direct-norm.org, direct.org and unramified.org
+at acc9bd661. The proposed witness is the arithmetic class of a
+unitary surface in a fivefold, or its derivative at a single split
+mark. The author proves a cycle norm for that surface and uses the
+single rank-six Frobenius polynomial to compare finite and singular
+values. The two-coordinate argument then bounds the exponent of the
+positive finite quotient.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-1970dcb727e1
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+The substantive saving is that the same map to the quintic works at
+each step. This removes the odd representation, its local avoidance
+condition and the need to invert a second polynomial on a quotient.
+The descent lemma also makes 7309 available under the stated local
+hypotheses. The value of this approach depends on whether one can
+actually exhibit a projected class. The construction gives a separate
+sufficient witness and leaves the original arithmetic graph unevaluated.
+I make no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-196fde964132
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+I checked the deductions conditional on the stated cohomological
+inputs. I used C1712 geometry.org, edge.org and shortcut.org and the
+commutator calculation in C1705 marks.org for the imported conventions.
+I did not independently audit the external integral-model theorems
+or replay arithmetic certificates.
+
+- The negative line is shared, and the compact real place rules out
+  rational isotropic lines. With the active block last, multiplying
+  the displayed lattice by j gives exactly the diagonal condition.
+  Projection onto the active factor and reduction force the claimed
+  principal kernel. Full proper pushforward preserves the degrees
+  even if images coincide. The determinant of the Hodge action on
+  this source has just one nontrivial factor.
+- The orbit count keeps the inactive projection C and kernel N
+  fixed. In the enlarged active lattice the old active lattice
+  reduces to a subspace containing the prescribed s vectors.
+  Its stabilizer index is the number of codimension-d subspaces
+  in dimension r-s. This accounts for forgetting the old lattice.
+  Multiplying again by the orbit size would double count. At Q
+  congruent to one the alternating sum kills every s below r.
+  The remaining graph has d zero and b equal to r, giving the
+  minus sign in rank three. Mutual splitting is essential here.
+- The coefficient comparison uses equivariance of the coefficient
+  maps, with arbitrary matrices inserted to their left and to the
+  right of the powers of x. A cyclic vector then separates all six
+  powers even over the finite local ring. This proves the projected
+  equation. The stronger open-complement relation used separately
+  in the proof is indispensable. For codimension three the discarded
+  singular and intersection loci have codimension at least four,
+  hence support vanishes through degree seven, as required in the
+  cited argument.
+- With P equal to minus H(1), division gives P=(X-1)D(X) on the
+  special limit. The absolute norm difference specializes to
+  minus D(X) times the finite difference. Applied to absolute
+  classes the projected divided polynomial gives the fifth
+  difference, an isomorphism between the two free lines.
+  Inversion of Frobenius contributes two cancelling signs and a
+  factor x to the power minus six on the invariant line. Inversion
+  of the tame label still changes sign. Thus the positive double
+  sees the negative singleton, and the negative singleton sees
+  the positive ordinary class. The two local pairings add for
+  the positive double. The old mark needs no edge calculation
+  because the test class vanishes there.
+- Unramified descent embeds the entire extension module into its
+  restriction followed by induction. Exactness preserves the
+  subquotient description. The unramified degree supplies exactly
+  the dimension needed over the smaller crystalline period field,
+  and restriction of filtered scalars preserves the weight bounds.
+  This avoids a trace division even in degree divisible by 29.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-196e2676711b
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+Read the level and norm notes before the criterion, with the descent
+lemma beside its local paragraph. The use of actual cycles and the
+separate statement of the conditional conclusion are particularly
+helpful. For standalone use the common-lift paragraph is too compressed.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-196ddd851654
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+I found no blocking error in the conditional implication. Two limits
+matter for editorial scope.
+
+1. The level construction alone supplies neither the integral
+   concentration and quotient hypotheses nor the nonzero signed
+   value. At 61 the negative interior line does not by itself remove
+   other contributions before projection. Retain the requirement
+   of an actual map and a measured value in its target.
+2. Keep the reference to the integral correspondence proof on
+   complements explicit. A future shorter account that assumes
+   only the absolute Hecke relation would leave the norm primitive
+   undetermined. The current reference supplies the stronger input.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-196cdcf018a4
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+- In direct.org write L_b as the inverse translate of one common
+  lift by a lift of the retained label acting trivially on M_n.
+  Extend the map by zero off the localized summand. This makes
+  clear why the sum represents the commutator calculation.
+  A change by an absolute element contributes q copies of its
+  projected image, hence zero.
+- For the forward weighted derivative the difference by sigma
+  minus one is minus the norm modulo q. For inverse translates
+  the same difference gives plus the norm. Either gives descent.
+  State the latter explicitly to distinguish the common overall
+  sign from the relative branch sign.
+- Explicitly replace the order-29 character in direct-level.org
+  by the order-q character at higher depth, with the same class
+  group and unit argument and Q congruent to one modulo q.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27d41-26a9-74e2-8567-196b317910d1
+:ADDED: [2026-12-15 Tue 22:09]
+:END:
+
+Minor revision as a conditional research note. The exact lattice
+multiplicities and the signed comparison support this recommendation.
+An unconditional Selmer conclusion would require new evidence for the
+projection and its nonzero value.
