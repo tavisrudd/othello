@@ -1,0 +1,111 @@
+#+title: C1705 | The ordinary graph can only survive in the finite kernel
+#+date: 2026-12-15
+
+* Test at a single place
+:PROPERTIES:
+:ID: org:01a27cbb-c65b-738e-9af6-b11ecf58acca
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+Assume the graph, image, good auxiliary and local hypotheses of
+[[file:duality.org][the pointwise argument]] at one admissible positive raising place w,
+with no active marks. Here p = 29, \(k=\mathbf Q(\sqrt5)\),
+\(F=k(\sqrt{-33})\), \(M=\mathrm{Sym}^5 E[p](-2)\) for 176c2,
+and c is conjugation over k. All spaces below use the residual
+conditions in that argument. Take any allowed fixed Galois pushout
+to M, including an additive projection if necessary. Let b be its
+ordinary (unmarked) global graph class. It is finite away from w.
+Then
+
+1. The negative projection of b and the singular value of b both vanish.
+2. If b is nonzero, then
+   \[
+   S_f^-=0,\qquad \dim S_f^+=2,\qquad
+   \ker(S_f^+\longrightarrow H^1_f(F_w,M))=\kappa b .
+   \]
+   In particular b itself localizes to zero at w. Such a witness
+   implies the same rank and finite-quotient conclusion at 29 as
+   in the two-mark singular test.
+3. If the two known classes both vanish locally at w, every such b
+   vanishes globally. Otherwise the entire image as the pushout
+   varies is contained in the line cut out by w in their span.
+
+These assertions require coherent auxiliary graphs. An arbitrary
+finite class has no such property. No nonzero b is exhibited.
+
+* Why the empty set of marks works
+:PROPERTIES:
+:ID: org:01a27cbb-c65b-738e-9af6-b11de2edd25c
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+There is no norm-zero condition to impose and no division by a ray
+variable. Choose a fresh split pair with elliptic order seven as
+in the auxiliary construction. The global graph over its ray field
+has corestriction b after precomposing by the inverse of the unit
+basic norm. Thus its first Shapiro coefficient gives the first
+cochain in the proof of (4), up to the chosen sign. Project with
+c acting by inversion on the label. The coefficient has sign
+opposite to the constant.
+
+For (7) fix a first such pair with character \(\delta\) and fix its
+normalized graph. Add a fresh character \(\psi\) split at that pair
+and at all further prescribed places. Forgetting it acts on the
+held group ring by \(P_{\rm fresh}(\sigma_\delta^d)\), with d the
+held character evaluated at the fresh conductor in the transport
+convention. This operator is invertible by its augmentation and
+nilpotence. Apply its inverse on the coefficient module with held
+group ring before pushing out. It commutes with the Galois action.
+Forgetting the fresh variable now gives exactly the fixed normalized
+graph. In particular one may choose its cocycle first, lifting any
+correcting coboundary in the full module. Reduce both variables
+modulo their squares. The coefficient of the fresh variable, with
+the appropriate sign, gives (10) over the held dual numbers. As the
+respective augmentations agree before projection, one may average
+for the chosen sign after taking the inverse. Both auxiliary pairs
+are acyclic and both characters split at p and w. There are no
+transverse checks. In the commutator proof, inertia at the fixed
+benign pair lies in the elliptic kernel and maps onto \(\delta\),
+exactly the property needed of the active ramification there.
+
+* Dimension argument
+:PROPERTIES:
+:ID: org:01a27cbb-c65b-738e-9af6-b11ceb8fa1eb
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+Write \(L=\ker(S_f^+\to H^1_f(F_w,M))\). It has dimension at
+least one since the target is a line and the two classes of
+[[file:../C1690/2026-12-15-detector.org][C1690]] are independent. A nonzero negative part of b would
+contradict (4) with signs reversed against any nonzero element of
+L. Indeed the two classes have opposite signs, their cup product
+is negative, the first cochain is positive and the same invariant
+reciprocity sum applies. The local product at w is zero by the
+definition of L.
+
+For \(z=b^+\ne0\), (4) gives \(S_f^-=0\). If the singular value
+were nonzero, reciprocity gives \(L=S_f^+\) and every nonzero
+element there is independent of z. The second commutator (7)
+excludes this. Hence \(z\in S_f^+\). The same test now excludes
+every element of L independent of z, so \(0\ne L\subset\kappa z\).
+This gives all three claims by rank-nullity and the propagation and
+quadratic splitting in [[file:../C1690/finite-moment.org][the finite argument]]. One cannot pair z
+with itself to force a contradiction. The opposite first-order
+twists make the bracket on the diagonal symmetric.
+
+* Implication for the plane test
+:PROPERTIES:
+:ID: org:01a27cbb-c65b-738e-9af6-b11b77d25b47
+:ADDED: [2026-12-15 Tue 19:43]
+:END:
+
+In (3) of the pointwise argument each unmarked correction with
+the indicated pushout has zero singular value for every admissible
+positive w, even if w misses both known classes. Thus survival of
+the original singular value would give survival at *every* slope.
+The obstruction at a single bad slope suffices to rule this out.
+In particular, if \(S_f^-=0\), the exceptional alternating scalar
+has a root as the slope varies, excluding singular survival on
+the single semisimple plane. The two transvections avoid this
+particular slope obstruction. The argument supplies no lower
+bound on their mixed moment.
