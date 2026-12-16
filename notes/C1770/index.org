@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1770
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1373 bounded extraction, arXiv:2612.00424v1 §6 equality question and radical zero-set proof
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+:ID: org:01a28027-aee8-766c-b378-201182c5d2ad
+:ADDED: [2026-12-16 Wed 11:40]
+:END:
+#+title: C1770 — Verify cubic transversal Singleton equality forces Reed–Solomon and audit priority
+#+date: 2026-12-16
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a28027-aee7-7123-9553-286222cfbc7c
+:ADDED: [2026-12-16 Wed 11:40]
+:END:
+
+See [[file:../C1373/2026-12-16-report.org][C1373 extraction]] and [[file:../C1373/2026-12-16-audit.org][pinned sources]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a28027-aee7-7123-9553-2861d06621cc
+:ADDED: [2026-12-16 Wed 11:40]
+:END:
+
+Only notes/C1770/. No manuscript or release work. Require a checked proof
+and a focused priority audit per notes/literature-audit-conventions.md.
+
+* TODO Verify cubic transversal Singleton equality forces Reed–Solomon and audit priority
+:PROPERTIES:
+:ID: org:01a28027-aee7-7123-9553-28604da88d38
+:ADDED: [2026-12-16 Wed 11:40]
+:END:
+
+Check Prakash arXiv:2612.00424v1 Theorem 3.4 equality inputs from source,
+including field, radical and distance conventions. Stress-test the zero-set
+argument, diagonal self-duality after deletion and the application of
+Mirandola–Zémor Corollary 4.6. Check subsequent versions and responses
+to §6. Record a verdict or the first failed implication. Keep d_Z=2 as
+a boundary counterexample and higher degrees outside this task.

@@ -23,6 +23,7 @@
 - [2026-12-16 Wed 11:32] [[file:../C1102/index.org][C1102]] — Writing, review and export delivered per notes/clebsch-tasks/c1102-cubic-phase-codes-companion-note.md. clebsch-cubic-phase published as 10.5281/zenodo.22666173. No claim about a separate blind comparison.
 - [2026-12-16 Wed 11:40] [[file:../C1431/index.org][C1431]] — c58a187c3 proves index-two sign condition, degree one on t, rational count rigidity.
 * COMMENT meta
+- [2026-12-16 Wed 11:42] [[file:../C1373/index.org][C1373]] — Proved physical obstruction and checked both non-MDS examples. Prakash's proof subsumes the logical budget. C1770 owns the equality argument.
 :PROPERTIES:
 :LANE: clebsch
 :KIND: lane-archive

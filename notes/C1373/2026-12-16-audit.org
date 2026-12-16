@@ -1,0 +1,81 @@
+#+title: C1373 — Evidence and bounded search, 2026-12-16
+
+Zero sources read at full text. This is a positive overlap decision based
+on specific proof passages. No absence claim, citation closure, or change
+to an existing paper verdict. No owning manuscript or ledger assigned.
+
+* Decision
+P Definition 2.1 uses invertible weights and the same product condition.
+Lemma 3.1 applied to S⊊L gives d_Z−1≤dim S with no purity assumption.
+The first paragraph of the proof of Theorem 3.4 explicitly bounds
+d_Z−1≤dim Rad≤n−dim L² at t=3 for positive active logical dimension.
+This part precedes the use of the product dimension bound and needs no
+indecomposability. The numerical theorem alone would lose the ambient
+dimension when some logical directions are idle. For a half-rate MDS
+ambient, inserting dim L²≥n−1 gives the obstruction immediately.
+
+That specialization is our inference. I did not see it stated separately
+in P's MDS passages. P assumes full support and the theorem assumes
+positive active dimension. Our proof handles sparse weights initially
+and even physical phases acting trivially. G Theorem 21 requires a full
+square, missing the codimension-one case. Its degree descent is directly
+relevant. Treat the original target as pre-empted in substance, without
+attributing the exact physical statement to either paper.
+
+* Search record
+Web search, first 12 returned result titles per query (84 positions,
+duplicates retained). Selected for direct bearing on product dimension,
+transversal distance bounds, or a named gate framework. For the extraction,
+looked for responses to P's equality question (queries 6–7) and followed
+P [23] to M via title lookup “site:arxiv.org Mirandola Zemor Critical pairs
+product singleton bound”. No exhaustive forward enumeration attempted.
+Queries in order:
+- 1. "MDS" "transversal" cubic phase CSS codes Schur product distance non-Clifford no-go
+- 2. triorthogonal codes CSS-T Schur square bounds distance transversal T
+- 3. XP stabilizer formalism transversal diagonal gates distance CSS
+- 4. divisible codes bounds transversal gates qudits distance divisible quantum codes
+- 5. "transversal" "MDS" CSS codes Reed Solomon non-Clifford gates distance Schur square qudit
+- 6. "2612.00424" transversal Singleton bound extension codes
+- 7. "transversal Singleton bound" "MDS" Prakash equality Reed Solomon codes
+
+Coverage limited to this web screen and selected arXiv passages. No
+MathSciNet (institutional access), Google Scholar (automation barrier),
+zbMATH or citation graph coverage. No target PDF failed. Search results
+can include later material. Only the pinned versions below support the
+decision. No claim about later versions or publication priority.
+
+* Source register
+External keys are arXiv preprints in the shared lit-search cache, read
+via pdftotext. Line numbers refer to those extractions. SHA-256 below.
+- P arXiv:2612.00424v1, Prakash, partial. Abstract, Definition 2.1,
+  opening of Proposition 2.2, Lemma 3.1, Theorem 3.4 statement and proof
+  (508–578), §6 discussion including 1115–1117 and 1158–1167, [23].
+- M arXiv:1501.06419v2, Mirandola and Zémor, partial. Introduction
+  69–72, Corollary 4.6 and start of Remark 4.7 (626–638). Characterizes
+  minimal square for MDS below half rate, with the half-rate exception.
+- G arXiv:2611.31953v1, Guzmán-Vega, Jiménez-Cervantes and
+  Sarmiento-Rosales, partial. Theorem 21 and proof through leading
+  degree separation (739–762), full Schur square with full-support X checks.
+- arXiv:2107.09684v2, Nezami and Haah, partial. Lemma 7 statement
+  (610–613), n≥2k for triorthogonal codes at d_Z≥2.
+- arXiv:2001.04887v3, Rengaswamy et al., partial. Introduction
+  (75–86), binary CSS-T support conditions involving self-dual subcodes.
+- arXiv:2303.15615v2, Webster et al., partial. Introduction (72–75),
+  XP algorithms for constructing diagonal logical actions on qubits.
+- arXiv:2204.13176v1, Hu, Liang and Calderbank, partial. Abstract
+  (7–15) and distance example near (51), 1168–1178. Binary weight
+  congruences and an example using Hamming distance three.
+These four targeted comparisons concern binary settings. No exclusion of
+other results in those texts rests on these excerpts.
+- L clebsch-cubic-phase, partial. Local Git b6115da706763d4a1359944e43234a44530d544e,
+  sections/01-trades.tex 35–54 and 151–190. The check takes the stated
+  finite conic inputs as premises. No computation or certificate replay.
+
+* PDF hashes by arXiv key
+93c88c7b9e122c36152ac32a61e9b31113aea0d27075ebb45e2809dcd99c8f71  arXiv:2612.00424
+217fc7cb38604fc372ce96acf59101008c2eb7c8558e5e43a246e026fd437566  arXiv:1501.06419
+b41f424c7c692ff9cdf6984994e90b2bfc19299836f5b00f5691bab7c4b03733  arXiv:2611.31953
+b511847558fd583ec422ef6e2a330457b00dd833996676e06c746da044c2765d  arXiv:2107.09684
+eef17f3385721ad192b6f479881eff5adde9f5e92c1924fe05a0a3eda5a5bbf8  arXiv:2001.04887
+ffc815c540cd4768f98ab8340bb44e5c70a0b8c2fcca6acea754c4178ec4c621  arXiv:2303.15615
+e8f7f7a92361cb836ce6b6a86b629bba77598a2791253337170f8ecfdda3a4c3  arXiv:2204.13176
