@@ -1,0 +1,76 @@
+#+title: C1737 | Exact witness test by principal ideals
+#+date: 2026-12-16
+
+* The two ranks can be separated
+:PROPERTIES:
+:ID: org:01a27f92-d856-719b-9fb4-f1783e1f4bc3
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+Use [[file:incidence.org][the integral correspondence]] and [[file:three.org][the three coordinates]].
+Take projected p-adic fractional ideals I,I' away from p
+and projected p-adic principal elements F,F' of valuation
+zero at p (tensor with the flat ring of p-adic integers,
+then apply the idempotent). Write div for the divisor map.
+Put
+\[
+   Y=\{x\in F:\mathrm{div}(x)\in A I'\}.
+\]
+Then with reduction \(\rho:F\to D\) one has
+\[
+ 0\to D/\rho(Y)\to R/A R'\to C/A C'\to0,\qquad
+             \rho(Y)\xrightarrow[\sim]{B}\mathrm{loc}_{86}(X).
+\]
+In particular this recovers the entire rank r by
+principal relations, including any contribution from
+nonprincipal ordinary classes on the reflected side.
+
+Indeed reduction is onto by approximation. The depth-one contribution can have
+nonzero pth power at 29, so use the *modulo p* quotient
+D throughout. The map to \(R/A R'\) factors through
+D since AB=p. Lift a local residue by x and map to
+its principal ray class. Its image vanishes precisely
+when its divisor agrees with an element of \(A I'\)
+up to a principal divisor of residue one. Dividing
+by that principal element gives a representative in Y.
+The image consists exactly of the kernel of passage
+to the ordinary cokernel by lifting ordinary ideals.
+This proves the first sequence.
+
+For x in Y write \(\mathrm{div}(x)=A\mathfrak b\).
+Then \(\mathrm{div}(Bx)=p\mathfrak b\), so Bx gives
+a virtual unit killed modulo p by A. Thus B sends
+\(\rho(Y)\) into the stated image. The first sequence
+and the dimension formula of three.org give equal
+dimensions. The local isomorphism proves equality.
+
+* Finite check for a proposed witness
+:PROPERTIES:
+:ID: org:01a27f92-d856-719b-9fb4-f177de995067
+:ADDED: [2026-12-16 Wed 08:57]
+:END:
+
+Use an actual p-unit locally at p, project its
+principal divisor and reduce coefficients modulo p.
+The condition defining Y is checked on the finitely
+many rational primes in its support since \(pI\subset
+A I'\) and A is block diagonal by rational prime.
+The block for a prime q has one column per prime of
+U' above q. Before projection its entry in row P
+and column Q is
+\[
+ \sum_{\mathfrak l\mid P,\,\mathfrak l\mid wQ}
+             e(\mathfrak l/wQ)f(\mathfrak l/P)
+\]
+with primes in J. This includes ramification.
+Project by the scalar action, then solve over the
+prime field. One may take linear combinations before
+testing to cancel shared obstructions. Units and
+virtual units pass automatically after normalizing
+the p-valuation. The three [[file:frames.org][explicit local representatives]]
+still require support checks.
+
+These tests lower-bound r. To certify an upper bound
+on a requires control of *all* ideals modulo principal
+relations and A, including primes outside any tested
+sample.
