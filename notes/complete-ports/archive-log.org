@@ -18,6 +18,7 @@
 - [2026-12-15 Tue 16:18] [[file:../C1678/index.org][C1678]] — Six-page ordered-allocation-tests draft, preliminary comparison and two calibrated referee reads. No priority claim or export.
 - [2026-12-15 Tue 17:18] [[file:../C1689/index.org][C1689]] — Uniform fixed and adaptive orders differ. Sharp adaptive leading term within two lists. See report.org before DOI.
 - [2026-12-15 Tue 17:30] [[file:../C1692/index.org][C1692]] — Adaptive separation revised and reviewed at 5adc287ac. PDF reproducible. Hold DOI for author review.
+- [2026-12-15 Tue 18:06] [[file:../C1696/index.org][C1696]] — Three-plate private guide checked and delivered. No release change.
 * COMMENT meta
 :PROPERTIES:
 :LANE: complete-ports

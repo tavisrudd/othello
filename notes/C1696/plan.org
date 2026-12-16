@@ -32,3 +32,22 @@ turn directly. Import the uniform list bounds from thm:precision.
 - 3. Sec:fixed, eq:offset and thm:precision. Count load distinctions
   versus nested supports. Read the costs at q=n and s=r=n². Show
   why this strategy needs at most four lists. All results analytic.
+
+* Review and delivery
+:PROPERTIES:
+:ID: org:01a27c62-ae97-71c5-a276-dc8732f0f4a1
+:ADDED: [2026-12-15 Tue 18:06]
+:END:
+Sol reconstructed the plate 2 switch and threshold unaided. His
+review and the print pass found the grid overlap. Reserved taller
+figures and checked both instructions again. Added the explicit
+s/2+s/2 job bound on plate 3. Checked all four pages in colour and
+grayscale, the cover and running labels, six panel labels, floor,
+first turn, 15 marks, four-list count, metadata and four live links
+to the GitHub root. No build warnings. Rebuilt byte identically with
+=bash notes/C1696/build.sh= and compared /tmp/persistent/tavis/C1696/walk.pdf
+to [[file:walk.pdf][the private guide]]. SHA-256
+6c6fbaca8df74a850ee972cc82b2aa7030d7dc7bf8c2798b823f64f7a72174bc.
+Reading copy in ~/Downloads/ordered-allocation-tests-guide.pdf.
+No incidental research observations. Publication would require the
+README accordion, image checks, Pages check and summary registration.
