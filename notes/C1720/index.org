@@ -1,0 +1,74 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1720
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1718 transports the integral image. Use the same full kernel to derive rational independence and saturation in actual global H¹ and connect thm:cofinite with thm:division-degree.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:ID: org:01a27d0d-2b86-71aa-a876-5aa3c442ea65
+:ADDED: [2026-12-15 Tue 21:12]
+:DEPENDS_ON: C1718
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1718 [2026-12-15 Tue 21:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27bfe-a0d3-78d1-8b13-dfc8d6a90243
+:END:
+#+title: C1720 — Identify the saturated rational cohomology plane in sym5-fano-family
+#+date: 2026-12-15
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27d0d-2b86-71aa-a876-5aa281fcbb97
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+Identify the saturated rational cohomology plane in sym5-fano-family
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27d0d-2b86-71aa-a876-5aa1c80ba9c8
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+Own notes/C1720 and papers/sym5-fano-family/lean/. No manuscript, mirror or release changes.
+
+* TODO Identify the saturated rational cohomology plane in sym5-fano-family
+:PROPERTIES:
+:ID: org:01a27d0d-2b86-71aa-a876-5aa04542d938
+:ADDED: [2026-12-15 Tue 21:12]
+:END:
+
+At sym5_fano_family.tex:67–69 and 1206–1210 prove the global
+rational independence and saturation implication from the full
+integral image. This complements [[file:../C1718/index.org][C1718]] by constructing the original
+plane in rational cohomology. Distinguish the direct kernel argument
+from the manuscript's minimal-denominator argument.
+
+- [ ] Apply AGENTS.md and lean/AGENTS.md. Check the named expert route.
+  Use TavisRudd.Papers.Sym5FanoFamily in the pinned paper companion.
+- [ ] Use the actual global classes of the two included cocycles
+  in rational H¹. A relation is a coboundary on the full group.
+  Apply Denominators.fixed_fraction and evaluate at (x,0),(0,x)
+  in the image on C, taking x nonzero from a basis. Derive
+  independence over the p-adic field.
+- [ ] Characterize integrality of the combination by both coefficients
+  being p-adic integers. Reuse Multiplier.norm_le_one, prove the
+  converse with continuous representatives and identify the intersection
+  of the rational plane with the integral image as the integer span
+  of the two classes. Avoid assuming an injective map on H¹.
+- [ ] Combine with Lift.integral_image for the initial residual
+  hypotheses. Identify which hypotheses exceed those of the
+  manuscript's short saturation inference. Keep the exceptional
+  set, actual arithmetic classes and Bloch–Kato local conditions external.
+- [ ] Guarded leaf, aggregate, trace and clean replay. PaperFacing
+  and Verification.AxiomAudit with exact types and axioms. Apply
+  notes/formal-annotation-conventions.md. Audit the saturation passage
+  distinctly from the earlier restriction argument. Test drift and
+  retain fragment status.
+- [ ] Sol and Terra review frozen mathematics. Resolve and recheck.
+  Fresh Astra or Fable for cold journal reports per C1681. Record
+  replay, review dispositions, ej + tt and mystery ledger. c check and commit.
