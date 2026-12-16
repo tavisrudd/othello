@@ -102,7 +102,11 @@ splits in all earlier label fields.
    transversality. This proof works over L since the norm
    polynomial is monic and the fresh coinvariants are free.
    For mutually splitting old marks the same proof applies
-   there, with the same local Frobenius throughout.
+   there, with the same local Frobenius throughout. Indeed for
+   arbitrary coinvariants the polynomial identity
+   \(Xx=Nh=X(N/X)h\) admits cancellation of X before passing
+   to the quotient by N. This works for polynomials with
+   coefficients in any module.
 4. The conditions at all other places are those of shortcut.org.
    In particular the negative localization at w is zero since
    both local lines are positive. All classes used to prescribe
@@ -214,7 +218,8 @@ the negative part at w is zero.
 :ADDED: [2026-12-15 Tue 21:04]
 :END:
 
-For \(d=0,n=1\) the last argument already excludes an opposite
+At \(n=1\) drop the hypothesis on the singular coordinate.
+The last argument still excludes an opposite
 sign class whenever the actual projected derivative is nonzero
 and the opposite test vanishes at w. If z is positive and finite
 at w, any independent positive transverse y vanishing at w can

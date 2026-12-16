@@ -39,6 +39,8 @@ There is no claim here that the three tests are equally available.
 
 For (1) the old mark j needs its norm and splitting hypotheses,
 a free finite line and compatible graphs on adjoining fresh marks.
+A residual single block makes the coinvariants cyclic by Nakayama,
+so a free rank-one quotient then makes the entire line free.
 Only the *new* mark needs the geometric edge. In particular
 there is no order of choice constraint on j from spreading the
 models at that new mark. In (2) the argument uses at most two
@@ -135,7 +137,10 @@ therefore survives in the subgroup fixing any normal solvable
 extension, even after taking its derived group. Solvable
 conditions here include the q-th power radicals for splitting
 at p and the earlier marks and the old ray field. They are
-unramified at t. Choose the desired affine lift in that derived
+unramified at t. If extra splitting at t is imposed by radicals
+supported there, use q-th powers of type inertia. They still give
+the same orbit since \(29\nmid t^6-1\).
+Choose the desired affine lift in that derived
 group. Adjust the odd determinant-one matrix by t-inertia as
 in edge.org, preserving the evaluations since both classes
 are unramified there. Chebotarev supplies the prime.
@@ -204,9 +209,17 @@ part of the twist by 5. The bound is on exponent, not order.
 :ADDED: [2026-12-15 Tue 20:58]
 :END:
 
+[[file:TwoCoordinates.lean][TwoCoordinates]] proves the elimination step over any commutative
+ring with total divisibility. Take r equal to \(29^d\). Use the
+two projections of a splitting of the known plane for l and m,
+and let z vary over its complement. The theorem =plane= kills
+every such z after multiplication by r. It does not require
+an invertible evaluation minor.
+
 This argument gives the desired positive finite quotient
 directly from an actual value using at most two active labels.
 It does not give all the transverse statements in
 =duality.org=. For a mixed witness at a blind w, or marks fixed
 before a level at which the geometric comparison has not been
-checked, the longer argument still has independent scope.
+checked, [[file:pivot.org][the transverse class argument]] now removes both limitations
+under fresh comparison hypotheses.
