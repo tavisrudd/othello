@@ -16,7 +16,9 @@ class Correspondence(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(audit.CLAIMS.read_text())
         (self.restriction, self.translations, self.separation, self.joint,
-         self.integral_image, self.lift) = audit.reviewer_sources(self.data)
+         self.integral_image, self.lift, self.relative_index, self.power_quotient,
+         self.denominators, self.division, self.degree, self.control) = (
+            audit.reviewer_sources(self.data))
 
     def check(self, edits=None, *, log=None, error=None):
         read = Path.read_text
@@ -81,7 +83,8 @@ class Correspondence(unittest.TestCase):
         data = json.loads(audit.CLAIMS.read_text())
         data["claims"][1]["coverage"] = "complete"
         self.check({audit.CLAIMS: json.dumps(data)}, error="proof fragment")
-        for part in ("Joint", "Separation", "IntegralImage", "Lift"):
+        for part in ("Joint", "Separation", "IntegralImage", "Lift",
+                     "RelativeIndex", "PowerQuotient", "Denominators", "Division", "Degree", "IndexExample"):
             with self.subTest(module=part):
                 data = json.loads(audit.CLAIMS.read_text())
                 first, second = data["claims"]
@@ -127,6 +130,36 @@ class Correspondence(unittest.TestCase):
                 self.reject(self.lift, before, after, "terminal_digest")
         self.reject(self.integral_image, "[CompactSpace D]", "[T2Space D]", "terminal_digest")
 
+    def test_denominators(self):
+        for before, after in [
+                ("∃ d : cocycles₁", "∀ d : cocycles₁"),
+                ("∃ w : V, ∀ g ∈ H", "∀ w : V, ∀ g ∈ H"),
+                ("(hinj : Function.Injective i)", "(hinj : True)"),
+                ("(hspan : ∀ w : V, ∃ m : ℕ", "(hspan : ∃ w : V, ∃ m : ℕ")]:
+            with self.subTest(hypothesis=before):
+                self.reject(self.denominators, before, after, "terminal_digest")
+
+    def test_degree_bound(self):
+        self.reject(audit.MANUSCRIPT, "s^6=|W|", "s^5=|W|", "passage_digest")
+        self.reject(self.relative_index, "[C.Normal]", "[C.Normal] [H.Normal]", "terminal_digest")
+        self.reject(self.relative_index, "Nat.card W ∣ H.index",
+                    "H.index ∣ Nat.card W", "terminal_digest")
+        self.reject(self.power_quotient, "(p ^ (a + b)) ^ d", "(p ^ (a + a)) ^ d",
+                    "terminal_digest")
+        self.reject(self.power_quotient, "(p ^ a) ^ d", "(p ^ a) ^ (d + 1)", "terminal_digest")
+        self.reject(self.division, "/--", "/-", "non-doc comment")
+        self.reject(self.degree, "/--", "/-", "non-doc comment")
+        self.reject(self.control, "¬ (stabilizer", "(stabilizer", "terminal_digest")
+        self.reject(self.division, "(C H : Subgroup G) [C.Normal]",
+                    "(C H : Subgroup G) [C.Normal] [H.Normal]", "terminal_digest")
+        for before, after in [
+                ("index = p ^ (a + d)", "index = p ^ (a + a)"),
+                ("j hj d c", "j hj d b"),
+                ("index ^ 6 ∣", "index ^ 5 ∣"),
+                ("index ^ 6 ≤", "index ^ 5 ≤")]:
+            with self.subTest(assumption=before):
+                self.reject(self.degree, before, after, "terminal_digest")
+
     def test_sources(self):
         self.reject(self.restriction, "/--", "/-", "non-doc comment")
         self.reject(self.restriction, "IsUnit (a - 1)", "IsUnit (a + 1)", "terminal_digest")
@@ -139,6 +172,30 @@ class Correspondence(unittest.TestCase):
         types = audit.expected_types()
         types[next(iter(types))] += " → False"
         self.check({audit.EXPECTED_TYPES: json.dumps(types)}, error="terminal_digest")
+
+    def test_print_options(self):
+        option = "set_option pp.deepTerms true"
+        text = audit.AXIOM_AUDIT.read_text().replace(option + "\n", "")
+        before = text.replace("#check @", option + "\n#check @", 1)
+        self.check({audit.AXIOM_AUDIT: before})
+        for bad in (option + "\n" + option, "set_option pp.deepTerms false",
+                    "set_option pp.maxSteps 100000"):
+            self.check({audit.AXIOM_AUDIT: before.replace(option, bad)},
+                       error="unexpected command")
+        self.check({audit.AXIOM_AUDIT: text + "\n" + option + "\n"},
+                   error="pp.deepTerms must precede")
+
+    def test_incomplete_types(self):
+        for terminal, truncated in [
+                ("Degree.degree_of_independent", "∀ n : ℕ, ⋯ ∧ ⋯"),
+                ("IndexExample.nonnormal_stabilizer", "have H := stabilizer G 0;")]:
+            name = audit.NAMESPACE + "." + terminal
+            with self.subTest(terminal=terminal):
+                types = audit.expected_types()
+                self.assertIn(name, types)
+                types[name] = truncated
+                self.check({audit.EXPECTED_TYPES: json.dumps(types)},
+                           error=f"incomplete elaborated type for {name}")
 
     def test_log_parser(self):
         # Synthetic output exercises the parser only. It cannot certify a build.
@@ -153,6 +210,12 @@ class Correspondence(unittest.TestCase):
         self.check(log=log + "error: failed\n", error="error diagnostic")
         self.check(log=log.replace("propext", "foreign", 1), error="unapproved")
         self.check(log=log.replace(" :\n  ", " : False →\n  ", 1), error="elaborated type mismatch")
+        for terminal, bad in [
+                ("Degree.degree_of_independent", "⋯ ∧ ⋯"),
+                ("IndexExample.nonnormal_stabilizer", "have H := stabilizer G 0;\nhave C := G;\nTrue")]:
+            name = audit.NAMESPACE + "." + terminal
+            self.check(log=log.replace(f"@{name} :\n  {types[name]}", f"@{name} :\n  {bad}"),
+                       error=f"incomplete elaborated type for {name}")
         self.check(log=log + log, error="repeats")
         self.check(log="", error="axiom output mismatch")
 

@@ -8,7 +8,7 @@ manuscript.
 | Parent theorem | Selected argument | What remains outside Lean |
 | --- | --- | --- |
 | 1.1, `thm:cofinite` | In “The two classes”, the restriction for a single nonzero residual combination gives every translation. | The content lemma, monodromy and simplicity inputs, passage to a connected cover and the specialization argument. |
-| 1.2, `thm:division-degree` | The two residual cocycles take every pair of values simultaneously on the kernel of the **full** elliptic Tate action. Under the reduction and topology hypotheses the integral image is T². | Residual independence, the representation hypotheses, the integral comparison inputs and the field-degree claim. |
+| 1.2, `thm:division-degree` | The image on the **full** elliptic Tate kernel is T² under the given hypotheses. The order of the two power quotients divides the field degree. | Arithmetic and comparison inputs, identification of the lattice index and the converse construction. |
 
 The kernel itself may be noncommutative. The homomorphism
 `Translations.kernelHom` uses additive notation on its source and maps
@@ -18,7 +18,7 @@ attained by a kernel element. This matters for transitivity.
 
 The two arguments share the scalar calculation in `Restriction`. We list
 its declarations once under Theorem 1.2. Theorem 1.1 uses them through
-`Translations`. For Theorem 1.2, start with `Lift.integral_image`.
+`Translations`. For the integral step of Theorem 1.2, see `Lift.integral_image`.
 This combines joint residual surjectivity and the integral lifting
 argument on the same kernel. The conclusion still depends on supplying
 the arithmetic objects and their comparison maps.
@@ -58,8 +58,42 @@ residual cocycles is only required on ker q. By `Lift.same_reduction_iff`
 equal reductions mean precisely that the difference belongs to ℓT.
 Using the same kernel element in both coordinates gives every vector
 modulo ℓ in T². Finite generation of T over the ℓ-adic integers allows
-Nakayama’s lemma to give all of T². The later construction of a
-field of the prescribed degree is outside this argument.
+Nakayama’s lemma to give all of T².
+
+## From the integral image to the degree bound
+
+Start with `Degree.degree_of_independent`. For a Galois extension Ω/ℚ
+and an intermediate field K, the Lean argument takes H to be the subgroup
+fixing K. The manuscript writes H for Gℚ/C, where C is the kernel of the
+full elliptic Tate action. The extension K/ℚ need not be Galois.
+
+`Denominators.IntegralOver` asks that the divided class in ordinary
+rational group cohomology over H equal the image of an integral
+representative. Their difference is a coboundary with a witness in V.
+Each element of C fixes every such witness because a power of ℓ takes
+it into the lattice. The power may be larger than the one used to divide
+the class. It follows that on C ∩ H each integral cocycle has zero
+reduction modulo its corresponding power of ℓ.
+
+The two quotient maps take the integral image onto W. When C ∩ H maps
+to zero, the order of W divides [C : C ∩ H]. Normality of C lets each
+element of the join of C and H be written as a product ch. Thus the
+cosets of H inside that join have representatives in C. The resulting
+index divides [G : H]. This step uses neither normality of H nor
+finite index of C. As a separate control,
+`IndexExample.nonnormal_stabilizer` takes the stabilizer of a point in
+the symmetric group on three letters. It is nonnormal. Both its index in
+the symmetric group and its relative index in the alternating group are
+three.
+
+For a free lattice of rank d, `PowerQuotient.card_pair` gives the order
+of W as (ℓ^(a₁ + a₂))^d. A zero exponent gives a trivial quotient in
+that coordinate. The index of the fixing subgroup equals [K : ℚ] by
+`IntermediateField.finrank_eq_fixingSubgroup_index`. With d = 6 this
+gives both divisibility and a lower bound once the paper’s lattice
+index s is identified with ℓ^(a₁ + a₂). The choice of adapted basis and this identification remain
+external. Constructing a field of exactly that degree and identifying its
+integral classes require the later argument outside this passage.
 
 ## Read a comparison
 
@@ -103,7 +137,11 @@ python3 -B lean/verification/check_formal_artifact.py --axiom-log "$log"
 ```
 
 The checker compares each recorded axiom list and elaborated type with
-the corresponding output of `#print axioms` and `#check @`. The reference
+the corresponding output of `#print axioms` and `#check @`. The option
+`set_option pp.deepTerms true` before the type queries keeps both
+conclusions of the degree theorem visible. The checker rejects omitted
+terms marked by `⋯` and partial types ending in a semicolon in either
+the log or the inventory. The reference
 types come from the reviewed solution. No independently authored Lean
 target is compared here.
 

@@ -115,7 +115,10 @@ def reviewer_sources(manifest: dict[str, object]) -> tuple[Path, ...]:
     if modules != [NAMESPACE + "." + module for module in (
             "Cohomology.Restriction", "PaperFacing.Translations",
             "LinearAlgebra.Separation", "PaperFacing.Joint",
-            "Arithmetic.IntegralImage", "PaperFacing.Lift")]:
+            "Arithmetic.IntegralImage", "PaperFacing.Lift",
+            "GroupTheory.RelativeIndex", "Arithmetic.PowerQuotient",
+            "Cohomology.Denominators", "PaperFacing.Division", "PaperFacing.Degree",
+            "GroupTheory.IndexExample")]:
         fail("wrong reviewer module list")
     result = tuple(ROOT / (module.replace(".", "/") + ".lean") for module in modules)
     for source in result:
@@ -207,6 +210,14 @@ def expected_axioms() -> dict[str, tuple[str, ...]]:
     return result
 
 
+def checked_types(types: dict[str, str]) -> dict[str, str]:
+    """Refuse omitted terms and unfinished continuations before comparison or refresh."""
+    for name, text in types.items():
+        if not text.strip() or "⋯" in text or text.rstrip().endswith(";"):
+            fail(f"incomplete elaborated type for {name}")
+    return types
+
+
 def observed_types(path: Path, namespace: str) -> dict[str, str]:
     """Read wrapped #check output from either the build log or Lean stdout."""
     text = re.sub(r"(?m)^info: [^\n]*?AxiomAudit\.lean:\d+:\d+: ", "",
@@ -225,7 +236,8 @@ def observed_types(path: Path, namespace: str) -> dict[str, str]:
             lines[active].append(line)
         else:
             active = None
-    return {name: " ".join(" ".join(parts).split()) for name, parts in lines.items()}
+    return checked_types({name: " ".join(" ".join(parts).split())
+                          for name, parts in lines.items()})
 
 
 def expected_types() -> dict[str, str]:
@@ -240,7 +252,7 @@ def expected_types() -> dict[str, str]:
         isinstance(value, str) and value.strip() for value in types.values()
     ):
         fail("invalid elaborated type inventory")
-    return types
+    return checked_types(types)
 
 
 def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
@@ -266,7 +278,7 @@ def observed_axioms(path: Path) -> dict[str, tuple[str, ...]]:
 # inside each named proof by unique boundaries, never by mutable line offsets.
 PASSAGES = {
     "thm:cofinite": (r"\emph{The two classes.}", "Simplicity now gives all translations."),
-    "thm:division-degree": (r"\(b_i\) for the \(y_i\). We claim", "so Nakayama's lemma proves the claim."),
+    "thm:division-degree": (r"\(b_i\) for the \(y_i\). We claim", r"where normality of \(C\) gives the last divisibility."),
 }
 INPUTS = {"thm:cofinite": ["lem:content"], "thm:division-degree": ["thm:cofinite"]}
 
@@ -311,7 +323,7 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
     if [r["manuscript_label"] for r in rows] != list(PASSAGES):
         fail("the two selected manuscript labels must each occur once, in order")
     # Register the shared restriction step once. Keep the one-copy
-    # translation theorem separate from the joint argument and its integral lift.
+    # translation theorem separate from the joint image and degree bound.
     for row in rows:
         label = row["manuscript_label"]
         if row["coverage"] != "fragment":
@@ -323,7 +335,9 @@ def check_rows(manifest: dict, signatures: dict[str, str]) -> None:
                 fail(f"missing {field} for {label}")
         names = row.get("declarations", [])
         prefixes = (("Translations.",) if label == "thm:cofinite" else
-                    ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift."))
+                    ("Restriction.", "Separation.", "Joint.", "IntegralImage.", "Lift.",
+                     "RelativeIndex.", "PowerQuotient.", "Denominators.", "Division.", "Degree.",
+                     "IndexExample."))
         expected = {NAMESPACE + "." + n for n in signatures if n.startswith(prefixes)}
         if (not all(any(n.startswith(prefix) for n in signatures) for prefix in prefixes)
                 or set(names) != expected or len(names) != len(expected)):
@@ -385,6 +399,13 @@ def main(argv: list[str] | None = None) -> None:
     if audit_text.splitlines()[:1] != ["import TavisRudd.Papers.Sym5FanoFamily.PaperInterface"]:
         fail("axiom audit does not import the reviewer interface")
     queries = audit_text.splitlines()[1:]
+    # The nested degree statement is otherwise printed with omitted terms.
+    option = "set_option pp.deepTerms true"
+    if option in queries:
+        position = queries.index(option)
+        if any(line.startswith("#check") for line in queries[:position]):
+            fail("pp.deepTerms must precede all type queries")
+        queries.pop(position)
     if any(line.strip() and not re.fullmatch(r"(?:#print axioms |#check @)[\w.]+", line) for line in queries):
         fail("unexpected command or terminal mismatch in axiom audit")
     typed = re.findall(r"(?m)^#check @([\w.]+)$", audit_text)
