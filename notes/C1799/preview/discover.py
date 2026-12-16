@@ -97,7 +97,7 @@ def generate(root, out, page, papers, paper_titles):
             def define_terms(text):
                 return re.sub(r'\bsyndromes?\b', r'<button class="term" type="button">\g<0></button>', text)
             lead, inset = define_terms(lead), define_terms(inset)
-            definition = ('<p>A <a href="discover/#clebsch-hexagon">Clebsch hexagon</a> consists of six points, '
+            definition = ('<p>A <a href="discover/#clebsch-hexagon" data-field="Clebsch hexagon" data-diagram="hexagon-preview" data-headline="Six points, no three on a line. Pair them up in all 15 ways. In exactly 10, the three lines meet at one point.">Clebsch hexagon</a> consists of six points, '
                           'no three on a line. Away from the vertices, there are exactly ten points where '
                           'three joining lines meet.</p>')
         html.append(f'''<section class="exhibit" id="{key}">

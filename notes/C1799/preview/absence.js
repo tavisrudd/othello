@@ -251,8 +251,7 @@
     }
   }
   pairUp(vertices.map((_,i)=>i), []);
-  function showMeeting(button, {pairs,common}) {
-    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  function renderPairing(sketch, {pairs,common}) {
     // Diagonals meet at (175, 95). The third line either passes through
     // this point or cuts the diagonals at two distinct points.
     const y = common ? 95 : 155;
@@ -266,6 +265,24 @@
       `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--blue)" stroke-width="2"/>
        ${labels(x1,y1,pairs[i][0])}${labels(x2,y2,pairs[i][1])}`).join('') +
       intersections.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--rust)" stroke="var(--paper)" stroke-width="2"/>`).join('');
+  }
+
+  // The link and the interactive plate share the same incidence data.
+  const preview = document.createElement('template');
+  preview.id = 'hexagon-preview';
+  for (const [i, group] of groups.entries()) {
+    const panel = document.createElement('div');
+    panel.innerHTML = '<svg role="img" viewBox="0 0 350 222"></svg><span></span>';
+    renderPairing(panel.querySelector('svg'), group[0]);
+    panel.querySelector('span').textContent = i ? '5 split' : '10 meet';
+    preview.content.append(panel);
+  }
+  meetings.append(preview);
+
+  function showMeeting(button, {pairs,common}) {
+    list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    renderPairing(sketch, {pairs,common});
+    const names = pairs.join(', ');
     locate.hidden = !common;
     locate.onclick = () => {
       draw(15, common);

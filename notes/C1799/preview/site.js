@@ -96,6 +96,9 @@ addEventListener('DOMContentLoaded', () => {
   tip.innerHTML = '<div><div class="eyebrow"></div><p></p></div><img alt="">';
   document.body.append(tip);
   const picture = tip.querySelector('img');
+  const diagrams = document.createElement('section');
+  diagrams.className = 'preview-diagrams';
+  tip.append(diagrams);
   let current, timer;
 
   function close() {
@@ -109,7 +112,10 @@ addEventListener('DOMContentLoaded', () => {
     if (!desktop.matches) return;
     const box = link.getBoundingClientRect();
     if (box.bottom < 0 || box.top > innerHeight) return;
-    const {field, headline, cover} = link.dataset;
+    const {field, headline, cover, diagram} = link.dataset;
+    diagrams.replaceChildren();
+    diagrams.hidden = !diagram;
+    if (diagram) diagrams.append(document.getElementById(diagram).content.cloneNode(true));
     tip.querySelector('.eyebrow').textContent = field;
     tip.querySelector('p').textContent = headline;
     picture.hidden = !cover;

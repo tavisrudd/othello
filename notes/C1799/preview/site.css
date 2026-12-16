@@ -236,3 +236,8 @@ nav a {white-space:nowrap}
  .pair-list button {font-size:14px}
 }
 .meetings .show-point {min-height:40px;text-align:left}
+.preview-diagrams:not([hidden]) {display:flex;gap:10px;text-align:center;font:14px var(--mono);color:var(--blue)}
+.preview-diagrams svg {width:135px;margin-bottom:.4em;font:27px var(--mono)}
+.preview-diagrams svg line {stroke-width:4}
+.preview-diagrams svg circle[fill="var(--rust)"] {r:12px}
+#paper-preview:has(.preview-diagrams:not([hidden])) {max-width:min(690px,95vw)}
