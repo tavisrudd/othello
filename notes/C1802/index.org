@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1802
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1801 order-thirteen audit, gate for the prescribed imaginary field theorem
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :ID: org:01a28128-f233-764d-adb1-22e1a53ede86
 :ADDED: [2026-12-16 Wed 16:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-16 Wed 16:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 #+title: C1802 — Check imported comparison hypotheses for quadratic transfer at variable primes
 #+date: 2026-12-16
