@@ -1,0 +1,38 @@
+#+title: sym5-fano-heights · editorial disposition · 16 December 2026
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a28107-3461-778c-bf9a-cc6c6c505e4b
+:ADDED: [2026-12-16 Wed 15:44]
+:END:
+
+- [X] [[file:brief.org][Approved scope]]. Two fresh independent journal-style reports on
+  the revised appendix and its interfaces, no brief or earlier reports
+  supplied. Both inferred the audience, determinant question, role of
+  continuation and distinction between target and anchor. Both recommended
+  minor revision. Neither rechecked the entire existing paper or reran
+  the calculations. Model gpt-6.3-astra verified in turn_context and
+  session_meta paths for both.
+- [X] Mathematical referee 01a28102-3e12-7060-a9d0-f4e3b0c851ab,
+  TeX SHA-256 3550254a68c8bea4f02604ebf16b7d81a9f3dd8456934aabd7337597681e56bb.
+  Key repair in B.1 restricts π to Sym⁵. On all odd tensors the
+  eigenspace has dimension twenty. Here its two averaged words suffice.
+  Defined H₁ in the statement, explained the isogeny degree in each
+  graph and specified the chart tuple order. Follow-up on the revised
+  appendix d98aee313b73945c5e16bb028ea3540a9ea8ad0a6fc50392a46c8b6b1b58e76d
+  with brief confirmed the repair and independence over the common field.
+- [X] Reader 01a28103-53b6-70d1-b659-5110d8bd48c4, PDF SHA-256
+  002bd51d2f4af0ce3570b4fa7fed7ee65573358e064196a0b4600b8c4c9479b4.
+  Introduced z via the reciprocal family, added the separate replay in
+  Appendix A and distinguished the analytic rank record from Sage's
+  algebraic check. Accepted the revised TeX after calibration with brief.
+- [X] Preserved the primary headline and verbatim abstract. Added the
+  separate application to the introduction, anchor, README and portfolio
+  summaries. Reviewed changed pages including the supplement table,
+  equations, separation test and disclosure. No guide change needed.
+  No remaining referee blocker.
+- [X] Source checks in [[file:rank.org][rank audit]] and [[file:../C1352/report.org][original audit]].
+  Rechecked Krick–Pardo–Sombra Corollary 2.11 and affine specialization
+  on p. 25, cached author text url:sombra/arith-nss/maino.pdf, partial.
+  André, Motifs de dimension finie, Numdam SB_2003-2004__46__115_0,
+  metadata checked separately. No new priority or novelty claim.
