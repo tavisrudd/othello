@@ -1,0 +1,151 @@
+#+title: C1733 | A finite split test retaining nilpotent congruences
+#+date: 2026-12-16
+
+* A span that works before reduction
+:PROPERTIES:
+:ID: org:01a27f55-e69f-732a-9905-1644a6c17ba2
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Fix the definite O-module V of [[file:separator.org][the partial test]] and
+its [[file:count.org][dimension N]]. Put \(q=|O/29|=841\) and
+\(B=\{2,3,5,11,29,71,349,971\}\). For every rational
+prime outside B completely split in F take the first
+minuscule operator at each label (both orientations).
+Write S for the O-algebra they generate on V. In this
+note S is global, before localization.
+
+Use [[file:lift.org][the lift]] and [[file:packets.org][the Galois input]].
+All the characteristic-zero systems of S have continuous
+semisimple representations \(\rho_i\) of \(G_F\) of
+dimension six unramified outside B whose geometric traces
+at these labels are the given eigenvalues. Choose one for
+each distinct system over an algebraic closure of the
+fraction field K of O. There are \(s\le N\) of them by
+simultaneous diagonalization. Density gives
+\[
+    \tau(\sigma)=(\operatorname{tr}\rho_i(\sigma))_i\in S
+                    \quad(\sigma\in G_F).
+\]
+Indeed S is finite over O and compact in the product,
+and Chebotarev on normal closures over the rationals
+approximates each conjugacy class with such labels.
+All traces of powers lie there too. Roots at a Frobenius
+are integral units by compactness. A third minuscule
+operator at one of these primes also belongs to S by
+Newton and the normalization \(p^{-3}e_3\).
+
+* An order of small rank
+:PROPERTIES:
+:ID: org:01a27f55-e69f-732a-9905-1643e04278f3
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Let A be the O-span of \(\rho(\sigma)=(\rho_i(\sigma))_i\).
+It is an order of rank \(\le36s\), with no choice of
+integral models over the eigenvalue fields needed. To see
+this take an independent basis of such tuples for their
+span over the algebraic closure of K. The matrix
+\[
+       D_{ij}=\sum_l\operatorname{tr}
+                \rho_l(\sigma_i\sigma_j)
+\]
+is nonsingular. Indeed the image algebra on the direct
+sum is semisimple by faithful semisimple action, and
+on each matrix block the form is a positive integer
+multiple of the ordinary trace pairing in characteristic
+zero. Moreover every entry is in O, being the regular
+trace on \(S\otimes K\) of an element of S. Solving
+against this Gram matrix puts all the tuples in the
+fixed lattice \(D^{-1}O^{\dim D}\) in basis coordinates.
+This proves the claim and also continuity into A since
+the same coordinate formulas are continuous.
+
+Thus modulo \(29^b\) the image group cuts out a Galois
+extension of F of degree at most
+\[
+                       d_b=q^{36Nb}.
+\]
+On this quotient the traces are known modulo \(29^b S\),
+since tuple trace is O-linear from A into S. In particular
+the assertion concerns the actual order at congruence primes.
+Coordinatewise congruence of eigenvalues would be too weak.
+
+* A universal finite list and copies
+:PROPERTIES:
+:ID: org:01a27f55-e69f-732a-9905-16422fbfd945
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+For clarity here is a terminating prescription with no
+analytic constants. Form the compositum L of the normal
+closures over the rationals of every extension of F of
+degree at most \(d_b\) unramified outside B and adjoin
+the \(29^b\)-th roots of unity. This is an effective finite
+instruction. For example over the rationals take all fields
+of degrees \(m\le4d_b\) with discriminant bounded by
+\[
+                   \prod_{p\in B} p^{m(1+\lfloor\log_p m\rfloor)}
+\]
+and no ramification outside B. The bound follows from the
+local different exponent at most \(e-1+e v_p(e)\), by
+differentiating an Eisenstein polynomial over the unramified
+part (the nonzero terms have distinct valuations modulo e).
+The trace embedding of the integers, with its ordinary
+Euclidean metric including both complex embeddings, has
+known bounded covolume and minimum at least one. Successive
+minima give m independent integers of bounded size. A linear
+combination with coefficients in \([0,\binom m2]\) separates
+all embeddings by avoiding that many collision hyperplanes.
+This bounds the coefficients of a primitive polynomial,
+giving finite enumeration by exact field operations.
+
+For each element of \(\operatorname{Gal}(L/F)\) find as
+many distinct completely split-in-F rational primes as
+needed outside B with a label and prolongation realizing
+it as geometric Frobenius. Chebotarev over the rationals
+ensures termination. Select one per element as generators.
+For \(b=1\) their reductions span every first minuscule
+operator linearly and hence generate \(S/29S\) as an
+algebra. For larger b the same assertion holds at the
+corresponding precision. Fresh copies of each operator,
+or of a product one factor at a time, may be substituted
+at that precision. One may also insert a fresh third
+minuscule factor over the identity divided by 20,
+since its Frobenius acts by the identity modulo \(29^b A\)
+and the prime is 1 modulo \(29^b\). Include the adjoints
+of generators if desired. The list is prohibitively large.
+Its purpose is to give a stop rule, including for failure.
+
+* Which localization is obtained
+:PROPERTIES:
+:ID: org:01a27f55-e69f-732a-9905-164171171d37
+:ADDED: [2026-12-16 Wed 07:51]
+:END:
+
+Let P be the projector in S for the target residual values.
+On this block S equals the full retained image used in
+[[file:../C1731/saturation.org][saturation]]. Here are details since matching reduced
+systems alone would not identify the block algebra.
+
+All constituent systems here have residual geometric traces
+equal to the given elliptic fifth on a dense set. Newton
+through degree six and Brauer–Nesbitt give absolute residual
+irreducibility. Thus base change is cuspidal and relevant
+by the proof of [[https://arxiv.org/abs/1912.11942][Liu–Tian–Xiao–Zhang–Zhu, Lemma 6.1.10]]
+(the congruence needed in that proof already follows from
+these split traces). Their Proposition C.3.1(2) gives all
+local base changes, and Proposition 3.2.4 gives compatibility.
+Consequently all the other retained operators on the block
+are recovered integrally by [[file:../C1731/omission.org][the omission argument]].
+At a split place take the six elementary coefficients
+from traces of powers, dividing by the prescribed norm
+powers, and invert the unit central translation. At an
+inert place use the elementary symmetric functions in the
+three reciprocal sums as there. Density on this block takes
+values in PS, including at the omitted good places. These
+recoveries include the target and therefore give exactly
+its residual character. Hence no other retained maximal
+ideal occurs here, and PS is the full image on PV as
+claimed. In particular PV is free of rank one over PS
+with the hypotheses of saturation.
