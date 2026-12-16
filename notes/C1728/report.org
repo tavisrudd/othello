@@ -1,0 +1,84 @@
+#+title: C1728 • Rank and precision in Bayesian optimization • 2026-12-15 • private
+
+Zero full-text reads. See [[file:sources.org][priority evidence]] for targeted primary
+reads and remaining gaps. No manuscript or release change.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27d4b-0f9b-7573-a8cc-4c43db460e7d
+:ADDED: [2026-12-15 Tue 22:20]
+:END:
+
+The most defensible candidate is a result about precision in
+expanded sums of products for expected hypervolume improvement.
+Lead with [[file:separation.org][a single family]] of 12b sites in d=9b objectives.
+Its local bounds, nonnegative products and disjoint boxes number
+d+6^b, d+9^b and d+12^b respectively. The middle count holds
+even at prescribed positive Gaussian scales over all means with
+independent objectives. The exact signed count is 2+9^b.
+At uniform relative error δ between ρ^{2b} and 1 (upper endpoint
+excluded), the minimum nonnegative count is just d, where
+ρ=1/(1+exp(−1/σ_min²)). See [[file:gaussian.org][proof and scale dependence]].
+At common fixed scale an exponentially small tolerance with
+sufficiently large exponent still requires exponentially many
+terms by [[file:transfer.org][the precision check]]. Nested products give exact linear
+arithmetic after univariate inputs. Neither count is a lower
+bound on unrestricted evaluation time.
+
+* Independent review
+:PROPERTIES:
+:ID: org:01a27d4b-0f9b-7573-a8cc-4c421f5f43a3
+:ADDED: [2026-12-15 Tue 22:20]
+:END:
+
+Fresh Astra internal cold referee, no external comparison.
+The reader recommended acceptance as a private result with minor clarifications.
+The three sizes and signed expansion
+are distinct. Fixed-scale exact rank versus the relative-error
+collapse is the strongest contribution. Both
+blocks, grid witnesses, dual interval weights, flattening
+minors, limiting grids and coordinate annihilators checked.
+The Gaussian midpoint and pair bounds and the endpoint of
+the tolerance range pass. No major concerns. Minor comments
+on presentation asked us to define the gain and tips and
+spell out the two disjoint pair events. Applied to the two
+reviewed files. Sol supplied the Boolean transfer and five-axis
+construction. Terra supplied the fixed-scale and approximation
+arguments. The additional precision minor and smooth CDF
+consequence in transfer.org have internal checks only.
+
+* Bounded extraction and mystery ledger
+:PROPERTIES:
+:ID: org:01a27d4b-0f9b-7573-a8cc-4c4125a0d718
+:ADDED: [2026-12-15 Tue 22:20]
+:END:
+
+- Prior. The original pair disjunction and matrix bound are in
+  the communication literature. Linear weighted counting on
+  disjoint variable sets and the monotone CDF-to-mass identity
+  are established methods. The geometry and independent Gaussian
+  comparisons in C1725 remain applicable. No novelty language
+  exists for this candidate in a paper, paper ledger, public
+  summary or snapshot. Earlier private records remain historical.
+- Tested. Does integration preserve the disjoint complexity?
+  The five-axis block and its powers disprove equality. A single
+  factor L−J can be positive without being nondecreasing. For
+  deterministic gain the monotonicity restriction restores the
+  box count on this family. The CDF version gives a smooth
+  positive density with 3^b unrestricted cumulative products
+  versus 4^b latent states for each b at sufficiently small
+  bandwidth. This is a direct transfer under the stated task.
+- Tested. Does Gaussian smoothing erase the separation? Exact
+  rank persists for arbitrary fixed positive scales. At fixed
+  tolerance the exterior tails eventually suffice when the
+  scales are uniformly bounded below. If the scales can vanish
+  this conclusion need not follow.
+- Open. Find the actual intermediate tolerance curve, including
+  the regime of decreasing noise. No quantitative common bandwidth
+  is known here for the separate smooth CDF example. Matrix
+  partition results do not settle those questions. If this goes
+  to a paper, check the remaining tensor and acquisition papers
+  and obtain a fresh manuscript read. No adjacent card allocated.
+- No incidental observation outside the requested cross-field
+  audit. The next private investigation is step 3 of the
+  [[file:../complete-ports/sequence.org][complete-ports order]].

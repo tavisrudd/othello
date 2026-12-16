@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1728
 :LANE:     complete-ports
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis go on complete-ports sequence step 2 after C1726.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-15 Tue 22:11]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- Card state STARTED → DONE [2026-12-15 Tue 22:20]
+  Note: Identified Boolean and monotone CDF precedents. Exact three-way gap and fixed-scale Gaussian precision theorem checked. Priority remains open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
@@ -35,7 +39,7 @@ Bayesian optimization exponential gap and broader priority audit
 
 Private notes/C1728 and lifecycle paths. Test the C1725 family against Boolean, tensor and weighted counting results and check a surviving extension. No manuscript edits.
 
-* STARTED Bayesian optimization exponential gap and broader priority audit
+* DONE Bayesian optimization exponential gap and broader priority audit
 :PROPERTIES:
 :ID: org:01a27d43-0f15-748a-a910-41e8e5a969d4
 :ADDED: [2026-12-15 Tue 22:11]
@@ -44,6 +48,12 @@ Private notes/C1728 and lifecycle paths. Test the C1725 family against Boolean, 
 - State "STARTED"       from "TODO" [2026-12-15 Tue 22:11] \\
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
+- State "DONE"       from "STARTED" [2026-12-15 Tue 22:20] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a27905-6e47-7f22-b75a-cbf52910600f
 :END:
 
 Record priority evidence and the exact scope of [[file:../C1725/gap.org][the Bayesian separation]].
+
+See [[file:report.org][decision and referee disposition]], [[file:separation.org][construction]],
+[[file:gaussian.org][fixed-scale proof]], [[file:transfer.org][statistical transfer]] and [[file:sources.org][audit]].
