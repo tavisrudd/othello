@@ -55,3 +55,38 @@ on the elliptic curve or a Frobenius trace on a split extension
 does not certify it. If the direct size is prohibitive, isolate
 the smallest quotient carrying the true rows and quantify the
 remaining map or arithmetic trace.
+
+** Initial feasibility check
+:PROPERTIES:
+:ID: org:01a27d1a-7044-7688-ba56-dca4d449e839
+:ADDED: [2026-12-15 Tue 21:26]
+:END:
+
+Try [[file:../C1712/joint.org][the common zero rectangle test]] if a single matrix cannot clear
+the rank threshold. Use the same observing product for every j.
+See [[file:../C1712/extreme/2026-12-15-extreme.org][the signed elliptic candidates]] for the exact prime list.
+
+For estimating costs, write K for the maximal compact at one
+split t-place in rank seven. Let K1(d) fix the last covector
+modulo t^d and K0(d) fix its projective line. Both intersect
+the even block in the full maximal compact. Transitivity on
+primitive rows gives
+\[
+ [K:K1(d)]=t^{7(d-1)}(t^7-1),\quad
+ [K:K0(d)]=t^{6(d-1)}(t^7-1)/(t-1).
+\]
+The first counts primitive covectors and the second divides
+by the units. At d=6 the exponents of the leading terms are
+42 and 36 at *each* of two places. These are compact indices,
+not cohomology dimensions. Do not start by listing all cosets.
+
+The central units map onto K0(d)/K1(d) by the last coordinate.
+Thus on a fixed central-character component the K1(d)-invariants
+can instead be tested at K0(d) with this character. Its projector
+is integral at 29 since the quotient has order t^(d−1)(t−1)
+and t has order seven modulo 29. Check descent of the chosen
+arithmetic test to the character summand at the actual levels.
+The index of K0(d) in K is itself divisible by 29. Averaging
+back to maximal level would not have this justification.
+Neither the compact index nor the character projector proves
+the newvector period or its residual primitivity.
