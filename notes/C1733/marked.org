@@ -1,0 +1,180 @@
+#+title: C1733 | The marked joint orbit splits by field factors modulo 29
+#+date: 2026-12-16
+
+* Common graph lattices
+:PROPERTIES:
+:ID: org:01a27f62-c7e3-7099-b72a-a7ef04f6aca6
+:ADDED: [2026-12-16 Wed 08:05]
+:END:
+
+Work at the chosen branch over 349 in the interior of
+[[file:cubic.org][the cubic test]], with no further kernel at this place.
+Write K for the local field, O its integers, \(\pi=349\)
+and q the residue size. On the split group the two
+decompositions are ordinary direct sums of K-spaces.
+A graph lattice for one of them means a lattice whose
+intersection lattices on the summands have direct sum
+of index \(q^3\), with quotient killed by \(\pi\).
+Indeed multiplying by \(\pi\) embeds the quotient into
+the two reductions separately by the intersection
+condition. Thus it is the graph of an isomorphism.
+This is exactly the orbit of the marked lattice under
+the two-group D with stabilizer \(L_j\). Consequently
+the local orbital data are common graph lattices for
+both decompositions modulo J. The compact in J is the
+stabilizer of the lattice.
+
+Write the distinct local factors of the polynomial as
+fields E of degrees d with multiplicities m. In each
+factor use \(E^m\oplus E^m\) with first decomposition
+the coordinate spaces. The second decomposition consists
+of the images
+\[
+                    f(x)=(x,x),\qquad
+                    s(y)=((1-t)y,-ty)
+\]
+where t is the image of the polynomial variable in E.
+Indeed use X,Y of cubic.org to identify the first two
+spaces with the source B. The projection to the second
+B-summand has coordinate \(t x+(1-t)y\) in these
+identifications by \(X^*X=T,\ Y^*Y=1-T\). The
+centralizer is \(\prod\mathrm{GL}_m(E)\), acting on
+both copies together. To compute the label, express
+each graph as a pair of changes of frame in the four
+summands. Take the log of the determinant ratio in
+joint.org, subtracting the second label from the first.
+When using these model coordinates include the fixed
+change from the original four frames once, independently
+of the lattice. Explicitly if the four basis matrices
+in the original summands are \(B_1,A_1,B_2,A_2\),
+transporting the second pair back by \(\gamma^{-1}\),
+add the log of
+\(\det A_1\det B_2/(\det B_1\det A_2)\).
+The intrinsic graph corrections below then add over
+direct summands, up to signs of determinant of log zero.
+
+* A local congruence for all multiplicities
+:PROPERTIES:
+:ID: org:01a27f62-c7e3-7099-b72a-a7ee0edaf432
+:ADDED: [2026-12-16 Wed 08:05]
+:END:
+
+Use a reference compact \(J_0=\prod\mathrm{GL}_m(O_E)\).
+In the global mass for a fixed outside tuple take this
+compact at j. It gives an integer, by the unchanged
+pro-11 level. For each local orbit choose J coordinates
+placing its compact inside \(J_0\), possible by taking
+invariant lattices. The local multiplier of the mass
+is the compact index.
+
+Modulo 29 the entire local sum is obtained by taking
+*ordered* independent common graph lattices on one copy
+\(E\oplus E\) at a time, modulo \(E^\times\). For
+each copy use the weight
+\[
+            [O_E^\times:\operatorname{Stab}(\Lambda)]
+\]
+and convolve the individual log distributions. There
+are at most three copies counted with multiplicity.
+This assertion uses no assumption that E is unramified.
+
+Indeed a Sylow 29-subgroup of the finite reductive
+quotient of each reference compact is the diagonal
+\(\mu_{29}^m\), since
+\(v_{29}(q^{fi}-1)=1\) for \(1\le i\le m\) and
+residue degree f with \(fm\le3\). The same subgroup
+lifts. An orbit whose compact index is a unit therefore
+admits a representative fixed by these diagonal groups.
+For example enlarge the congruence depth until the
+principal kernel is contained in the stabilizer. Apply
+finite Sylow conjugacy there and lift the conjugator.
+The diagonal idempotents are integral linear combinations
+of these scalars since 29 is a unit in O. Thus the
+lattice splits across all E-coordinate pairs. The
+graph property holds on each by the maximal possible
+quotient dimension on each pair. Conversely all such
+direct sums have prime-to-29 index after placement
+in the reference compact. To fix this placement
+canonically take the \(O_E\)-span of the projection
+onto the first coordinate space of each field factor,
+using first the rational field-factor projection.
+Normalize this lattice to \(O_E^m\). Any conjugacy of
+normalized lattices now lies in \(J_0\).
+
+For completeness, the index is the size of the finite
+\(J_0\)-orbit of the normalized lattice. Modulo 29 it
+counts exactly the points fixed by the diagonal group.
+Summing over orbits therefore counts *all* normalized
+split lattices once, without any conjugacy assertion
+about their decompositions. Each is an ordered tuple
+of normalized one-copy lattices. Normalization leaves
+the indicated unit-group orbit on each copy, giving
+the weights above. The log is unchanged by J. This
+also explains why no division by a permutation order
+is present.
+
+* One linear factor
+:PROPERTIES:
+:ID: org:01a27f62-c7e3-7099-b72a-a7ed081d55fd
+:ADDED: [2026-12-16 Wed 08:05]
+:END:
+
+Now take E equal to K. Each one-copy lattice up to
+scalar has a unique parameter
+\[
+ \Lambda=O(1,0)+O(1,u)/\pi,\qquad
+              u\in K^\times/(1+\pi O).
+\]
+Indeed normalize its first intersection to O. The
+graph gives the second generator modulo a principal
+unit. Every unit stabilizes it, so the weight is one.
+Write v for valuation, \(n=v(u)\), \(D=(1-t)u+t\), and
+\[
+          a=\min(v(u-1),1),\qquad b=\min(v(D),1+v(t)).
+\]
+The two second intersection generators are
+\(\pi^{n-a} f(1)\) and \(\pi^{n-b} s(1)\). This follows
+by expressing the vectors in the basis displayed above,
+with coordinates \((1-1/u,\pi/u)\) and
+\((D/u,-\pi t/u)\). The determinant of \([f,s]\)
+is minus one. Hence the graph condition on the second
+decomposition is precisely
+\[
+                            a+b=n.
+\]
+
+The complete list and intrinsic log are as follows.
+Outside the exceptional last row take the log of
+\[
+                     R=-u\,D/(u-1).
+\]
+Use the following rows, with \(s_0=v(1-t)\).
+
+| n | admissible conditions |
+|---+-----------------------|
+| positive | \(n\le v(t)\) and \(v(D)=n\) |
+| negative | \(-n\le s_0\) and \(v(D)=0\) |
+| zero, \(u\not\equiv1\) | \(v(t)\ge0\) and \(v(D)=0\) |
+| zero, \(u\equiv1\) | \(v(t)=-2\), use \(R=t\) |
+
+Indeed for positive n one has \(a=0\), and if \(v(t)<n\)
+the valuation of D is \(v(t)\). For negative n one has
+\(a=n\) and \(b=0\) forces the second row by comparison
+of the two terms of D. For n zero the nonexceptional
+case follows by writing \(D=u+t(1-u)\). In the exceptional
+residue class take \(u=1\) so \(D=1\) and \(a=1\).
+In the first three rows the top coordinates on the
+two second generators are units. Choose the second
+generator times a unit so their sum is divisible by
+\(\pi\) in the lattice. Their top coordinates must
+cancel, giving the displayed ratio after multiplying
+by the first graph parameter u. In the last row use
+the bottom coordinates instead, giving t up to a
+principal unit. In particular a pole of order one or
+greater than two gives nothing.
+
+Thus even a split cubic with repeated roots needs only
+three scalar lists at this place. A quadratic or cubic
+field factor still carries an integral lattice problem
+in its own degree. The reduction is local and concerns
+the residual joint correlation only.
