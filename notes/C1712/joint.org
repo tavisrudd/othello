@@ -1,0 +1,80 @@
+#+title: C1712 | A joint test when no individual rank threshold can work
+#+date: 2026-12-15
+
+* Common rows at one observation
+:PROPERTIES:
+:ID: org:01a27d18-8e5b-7073-b2d2-706a2b33a798
+:ADDED: [2026-12-15 Tue 21:24]
+:END:
+
+Fix w, the levels, one negative observation as in [[file:inert.org][the inert test]],
+and the two coefficient spaces \(E_0,E_1\) of [[file:rank-test.org][the matrix test]].
+Vary j among allowed singleton conductors away from all of this
+data. Keep the same base field of coefficients K and the same
+lower spaces \(D_0,D_1\) with certified dimensions at least
+\(m_0,m_1\). This is possible since j changes the graph source
+and translation, leaving the observing product fixed. All
+arithmetic lifts and correspondences must be compared on that
+product. Write \(H_j\) for the resulting matrices.
+
+One may include extra matrices \(N_j\) obtained by taking
+the **unweighted** sum of all labels at j. They vanish on
+\(D_0\times D_1\) by the projected norm. This is an exact
+control even if their values on upper spaces are nonzero.
+One may also include left and right translates of all these
+matrices by operators preserving the respective lower spaces.
+Only enlarge the list by translates preserving the upper
+spaces as well, or first restrict the operators to a suitable
+common domain. A global Galois test remains global under
+precomposition by a Galois-equivariant correspondence. If the
+test has other restrictions such as actual lifting on the odd
+side, its preservation must be checked too.
+
+* Optimal use of dimension information
+:PROPERTIES:
+:ID: org:01a27d18-8e5b-7073-b2d2-706916aa67bb
+:ADDED: [2026-12-15 Tue 21:24]
+:END:
+
+Let \(\mathcal H\) be the span of the resulting matrices,
+viewed as maps \(E_0\to E_1^\vee\). The following condition
+suffices for a nonzero actual negative singleton:
+\[
+  \min_{\dim U=m_0}
+       \dim\left(\sum_{H\in\mathcal H}H(U)\right)
+                           >\dim E_1-m_1 .                     \tag{J}
+\]
+Indeed if every original singleton vanishes on the true rows,
+the whole span vanishes on their product. Take any U inside
+\(D_0\) of dimension \(m_0\). Its image sum annihilates
+\(D_1\), contrary to (J). Conversely if (J) fails, a minimizing
+U and an \(m_1\)-space in the annihilator of its image sum
+are a common zero rectangle of the specified sizes. Thus (J)
+exhausts what the matrices and these dimension bounds alone
+can force. Its failure does not identify the rectangle with
+actual global rows.
+
+It suffices to use a basis of the matrix span. Over the finite
+field one can check (J) by row-reduced subspace enumeration on
+the smaller Grassmannian, transposing the entire problem if
+helpful. If \(m_0=1\) it amounts to the minimum rank of the
+matrix of row images over nonzero projective input vectors.
+Equivalently for \(m_0=m_1=1\), the trace-orthogonal complement
+of the span contains no nonzero rank-one tensor. This property
+can hold when no single linear combination passes (R). For
+example take both upper dimensions two and the three bilinear
+forms
+\[
+                     x_1 y_1,\quad x_2 y_2,\quad
+                         x_1 y_2+x_2 y_1 .
+\]
+On any nonzero input x their row images span the two-dimensional
+dual. Yet (R) would require rank greater than two.
+
+There is no dependence on unknown label origins once the
+unweighted controls are included. A rotation adds a scalar
+multiple of \(N_j\) and leaves the joint span unchanged.
+This calculation treats different j at one fixed observation.
+Stacking arbitrary matrices from different special fibres
+would additionally require identified common row spaces.
+No measured instance of (J) is asserted.
