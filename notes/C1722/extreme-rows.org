@@ -1,0 +1,162 @@
+#+title: C1722 | The two extreme rows on the 71 fibre
+#+date: 2026-12-15
+
+* Main observation
+:PROPERTIES:
+:ID: org:01a27d4a-9702-75ed-91a0-c2b1589c9e44
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+Use [[file:two-primes.org][the unmarked test]] with w over 971 and v over 71.
+The arithmetic Frobenius x at v has elliptic roots 1 and
+\(q=71^2=24\bmod29\). On the target M its eigenvalues are
+\[
+               q^{-2},q^{-1},1,q,q^2,q^3 .
+\]
+The fixed root is interior. The **same** fibre contains
+two useful external coordinates \(q^{-2}=7\) and \(q^3=20\).
+They count genuine fixed rows, without identifying a preferred
+complement of them. Use rows \(a x=\lambda a\), interpreted
+as precomposition, not the inverse convention.
+
+Take the actual integral localization \(\mathcal A\) of the
+rank-six comparison, using \(\mathbf Z_{29}\) and additive
+maps throughout. Split coefficients rationally when applying
+the spectral proof. Use the normalized retained first traces
+H of =sym5-fano-selmer=, =06c-deformation.tex:198–236=,
+with values \(\phi(H)\) on the target. For every finite list
+\(\mathcal T\) define
+\[
+ E_\lambda(\mathcal T)=
+ \{a\in(\mathcal A/29)^\vee : ax=\lambda a,\
+                         aH=\phi(H)a\ (H\in\mathcal T)\}.
+\]
+Let \(\mathcal T_*\) denote all the retained equations and
+\(m=\dim_{\mathbf F_{29}}\operatorname{Hom}_{G_F}
+(\mathcal A/29,M)\). Then
+\[
+ \dim E_7(\mathcal T_*)=\dim E_{20}(\mathcal T_*)=m,\qquad
+ \operatorname{codim}_{E_1(\mathcal T_*)}D_{\rm true}
+                 =\dim E_1(\mathcal T_*)-m.                  \tag{1}
+\]
+Here \(D_{\rm true}\) is obtained by composing the global maps
+with a fixed nonzero invariant row on M. For partial cuts the
+two extreme dimensions are **upper** bounds for m. Nevertheless
+any nonzero extreme row, even before cutting, implies \(m\ge1\).
+This last statement requires the actual residual localization.
+
+* Why both roots work
+:PROPERTIES:
+:ID: org:01a27d4a-9702-75ed-91a0-c2b056fefacc
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+In the rational spectral and integral six-translate arguments
+in =06c-deformation.tex:12–297= use an auxiliary global Galois
+element with elliptic reduction
+\(\operatorname{diag}(c^6,c^4)\) for \(c=-13\bmod29\) of
+order 28. Such a lift exists by the full image. Those
+arguments need no ramification at the auxiliary element,
+since it is only a spectral selector. Do not use the
+separate existence argument involving the boundary at w.
+If no system is retained, set its lattice equal to zero.
+
+This matrix is \(c^4\operatorname{diag}(q,1)\) because
+\(c^2=q\). On the residual semisimplification of the
+complement the action factors through the elliptic image
+and elliptic scalars act tautologically. The polynomial
+argument proving these facts uses only the split relation,
+residual localization and density. The missing roots
+\(1,c^{10}\) of the auxiliary selector therefore exclude
+\(c^{-4}=7,c^6=20\) at x. This is a comparison of spectra
+and requires no relation between the integral lifts.
+
+The detected lattice is \(V\otimes_S U\) with V free of rank
+six. By the projected-scalar argument of
+[[file:../C1712/rank-test.org][the trace calculation]], the full trace quotient there is
+M tensored with \(U/\mathfrak m_S U\). All maps to M
+factor through it. Each indicated eigenvalue is simple
+on M. This gives (1), and Nakayama proves the nonzero
+lower test when the extreme root occurs. An integral
+eigenline above the extreme root on the free rank-six factor
+exists by simple-root lifting.
+
+* Exact calculation at the next precision
+:PROPERTIES:
+:ID: org:01a27d4a-9702-75ed-91a0-c2afb69182a8
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+The same assertion for an extreme root works over
+\(R_n=\mathbf Z/29^n\), with the row eigenvalue now the
+actual root \(\lambda_n\) on \(M_n=T/29^n\) reducing to
+7 or 20. It is obtained by lifting the elliptic roots and
+applying the twisted fifth. In particular do not substitute
+the integer 7 or 20 unchanged at the next precision.
+Use the same integral Hecke equations with the characteristic
+zero target values reduced modulo \(29^n\). Then
+\[
+  E_{\lambda_n,n}(\mathcal T_*)\simeq
+              D_n=\operatorname{Hom}_{R_n[G_F]}
+                      (\mathcal A/29^n,M_n).
+\]
+To check this, use the joint algebra \(S^+\) of the paper
+with target evaluation \(\phi\). Regard U as an \(S^+\)-module
+through its image in S. The ideal \(\ker\phi\) is generated
+by the retained trace differences, since constants are
+included. Modding out those differences gives
+\(M_n\otimes_{R_n} U/(29^n,\ker\phi)U\) on the detected part,
+by the joint six-translate basis. The converse for every
+additive Galois map follows directly there. The projected
+scalars \(P g P\) with P the rank-one auxiliary projector
+are polynomials in Galois actions. They commute through the
+map. Their scalar values generate \(S^+\), since the matrices
+\(C,C(g)\) are filled with them, the determinant of C is a
+unit, and the joint traces are \(\operatorname{tr}(C^{-1}C(g))\).
+The argument on the projected coordinate transfers to all
+six translates. No generator count is needed. The complement
+cannot map even at depth n since the auxiliary projected
+line is missing and its translates span the target. Finally
+a chosen primitive extreme row on \(M_n\) identifies the
+remaining maps with exactly the rows in the displayed space.
+Choose it compatibly under reduction.
+
+Thus [[file:pinning.org][the lift obstruction]] leaves precisely
+\[
+          2\dim E_{7,1}(\mathcal T_*)-
+                     \operatorname{length} E_{\lambda_2,2}(\mathcal T_*)
+                                                               \tag{2}
+\]
+possible independent residual map directions. Indeed the
+kernel of reduction from depth two is the depth-one space
+multiplied into the socle. Subtract the dimension of the
+reduction image from m. This is a bound on the domain of
+the ordinary evaluation. A nonzero count does not show
+that the map out of this domain is nonzero. In the
+one-dimensional extreme case a single finite depth-two
+cut with only zero reductions already rules out any lifts.
+
+* Finite stopping rules
+:PROPERTIES:
+:ID: org:01a27d4a-9702-75ed-91a0-c2aede142ae6
+:ADDED: [2026-12-15 Tue 22:19]
+:END:
+
+For a list of unmarked surfaces at the same level form the
+columns of their arithmetic values on \(E_1(\mathcal T)\).
+They must be computed on the actual special fibre with
+the projection onto the chosen localization. One may use
+the equivalent Frobenius-difference construction on
+complements. A larger tested row space containing all true
+rows works with its own dimension in the next inequality.
+
+If m is known to be at least h, a column rank exceeding
+\(\dim E_1(\mathcal T)-h\) certifies nonvanishing, by
+restriction to the true rows. For instance one nonzero
+extreme row and one nonzero entry in a one-dimensional
+fixed test space suffice. The full trace list need not
+be certified for this test. For several surfaces, (1)
+gives the exact defect after the full equations. This is
+a test using one Frobenius and away Hecke operations,
+without transporting row bases between finite fields.
+It does not infer arithmetic classes from point counts.
