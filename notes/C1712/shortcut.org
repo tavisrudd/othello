@@ -1,0 +1,212 @@
+#+title: C1712 | A two-coordinate proof of the rank bound at every depth
+#+date: 2026-12-15
+
+* A shorter criterion
+:PROPERTIES:
+:ID: org:01a27d00-b609-7317-a874-9f9b6069c09a
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+Work over the corrected fields for 176c2 in [[file:../C1705/duality.org][the finite-depth argument]],
+\(p=29,\ q=p^n,\ L=\mathbf Z/q,\ M_n=T/qT\). Fix the raising
+place w and level before choosing new marks. Use a positive
+raising sign with the free perfectly paired local lines, the
+acyclic old support, the propagated self-dual local conditions,
+the graph and integral comparison hypotheses there. Use the
+full L-linear Galois maps from the localized product at depth n
+to \(M_n\). Write \(S_n^+\) for the positive finite group over
+F and \(Y_n\) for the span of the two rational Fano classes.
+The [[file:../C1690/2026-12-15-detector.org][residual detectors]] make \(Y_n\simeq L^2\) at every n.
+
+Suppose any of the following actual projected classes exists,
+with \(0\le d<n\).
+
+1. A negative singleton derivative of order at least \(p^{n-d}\).
+2. A positive unmarked graph class of order at least \(p^{n-d}\).
+3. A mixed singular value of order at least \(p^{n-d}\) at w
+   with w detecting a finite positive class by a unit, and both
+   marks eligible for the edge calculation.
+
+Then
+\[
+                           p^d (S_n^+/Y_n)=0.                   \tag{S}
+\]
+In particular the rational rank is exactly two. At residual depth
+the 29-primary finite quotient vanishes. Generally the exponent
+of the finite quotient is at most \(p^d\), also after passing
+to the full group at infinite depth. These are implications.
+There is no claim here that the three tests are equally available.
+
+For (1) the old mark j needs its norm and splitting hypotheses,
+a free finite line and compatible graphs on adjoining fresh marks.
+Only the *new* mark needs the geometric edge. In particular
+there is no order of choice constraint on j from spreading the
+models at that new mark. In (2) the argument uses at most two
+new marks. In (3) take two mutually splitting transvection marks
+as in [[file:edge.org][the edge calculation]]. No coherent deformations by arbitrarily
+many benign conductors, comparison with a definite test, or
+vanishing of a negative Selmer group are required in this proof.
+
+* Finite depth of the comparison
+:PROPERTIES:
+:ID: org:01a27d00-b609-7317-a874-9f9a99f84c59
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+For clarity take every new prime completely split in F, congruent
+to one modulo q with elliptic Frobenius an actual nonidentity
+elementary transvection with unit entry over L. Use ray order q
+and mutual splitting in both directions. Choose the odd residual
+avoidance of edge.org. The same hypotheses on the lifted matrix
+suffice at the two marks of (3). These suffice for the statement,
+without discussing all weaker lifts. The target Frobenius x has
+\((x-1)^6=0\) and a cyclic vector over L by the fifth difference.
+All product maps in this proof are allowed to depend on the chosen
+marks. Use the same map on the two sides of each norm before the
+explicit precomposition in the edge formula.
+
+Here are the changes to [[file:geometry.org][specialization]] and [[file:edge.org][the deleted product]].
+
+- Use the same cycle identity, with \(Q=1\) in L, the projector
+  for finite coefficients at depth n, and the localization
+  sequences with \(\mathcal O/p^n\) coefficients. The norm row
+  on the special fibre has q equal terms. In the derivative
+  identity the wrap term is a multiple of q or a value on the
+  q-th power of tame inertia, zero upstairs by good reduction.
+  In particular the same telescoping identity holds in L. The
+  centre acting by minus one and vanishing invariants give the
+  descent and uniqueness just as in the residual argument.
+- In the odd quotient proof increase the p-power on h to kill
+  its action on A modulo q. The spectra used to show unipotence
+  need only be taken modulo the maximal ideal. The order of the
+  scalar stays \(t-1\). Nilpotence lifts over the finite ring,
+  and the simple root lifts identically. This again gives \(Y=b\)
+  on the odd quotient, where Y here denotes partial Frobenius.
+- If \(\sum_{j=0}^5 x^j\lambda_j=0\) with L-linear Galois
+  maps, precompose with Galois elements and take L-combinations.
+  This gives \(\sum_j x^j B\lambda_j=0\) for every matrix B,
+  by absolute simplicity and Nakayama on the matrix algebra.
+  Take B sending one coordinate to the cyclic vector and the
+  others to zero. The six vectors form a basis, proving equality
+  of all coefficients without any freeness hypothesis on the
+  map space. Thus (2) in edge.org and the same commuting units
+  work integrally. This also proves projected norm vanishing
+  at a new mark. For (1) use the old projected norm for every
+  allowed map at j, for example by the free-quotient argument of
+  [[file:../C1705/resultant.org][the norm proof]].
+- The signs still use the inverse cocycle rule and inversion of
+  the tame label. The fifth power identifies the two free
+  lines, so in dual coordinates the normalized identities are
+  \[
+       v_i(z_{ij}^{+,T_i^{-1}\lambda})=A_i(z_j^{-,\lambda}),
+       \qquad v_i(z_i^{-,T_i^{-1}\lambda})=A_i(b^{+,\lambda}).
+  \]
+  Here \(v_i\) is the tame value and \(A_i\) the finite one.
+  Each formula has its own common convention for inverse
+  translates fixed as in edge.org.
+
+* Fresh simultaneous tests
+:PROPERTIES:
+:ID: org:01a27d00-b609-7317-a874-9f992f31b72d
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+A class of order \(p^a\) restricts on the elliptic kernel over
+F at depth n to a homomorphism of exactly that order. The
+inflated kernel vanishes by the central minus identity. Its
+image is \(p^{n-a}M_n\), since the image is stable under the full
+matrix algebra. For two classes of opposite signs the joint
+translation image is the product. Indeed transport the argument
+by CM conjugation and undo its elliptic action on the outputs
+by an element over F with that same matrix. The resulting
+operation is the pair of signs, and two is invertible.
+Coboundaries disappear on the kernel.
+
+These translations and the elliptic determinant-one prescription
+survive the finite solvable splitting restrictions of
+[[file:../C1705/marks.org][the marked construction]]. For details, the inverse image of
+the special linear group in the affine image is perfect.
+The elementary unipotents generate the special linear group
+over L by local elimination, and conjugation by
+\(\operatorname{diag}(2,1/2)\) realizes them as commutators
+since \(4-1\) is a unit. A lift of minus one realizes every
+translation as a commutator by doubling. The inverse image
+therefore survives in the subgroup fixing any normal solvable
+extension, even after taking its derived group. Solvable
+conditions here include the q-th power radicals for splitting
+at p and the earlier marks and the old ray field. They are
+unramified at t. Choose the desired affine lift in that derived
+group. Adjust the odd determinant-one matrix by t-inertia as
+in edge.org, preserving the evaluations since both classes
+are unramified there. Chebotarev supplies the prime.
+
+In particular one may require that each finite evaluation in
+the cyclic coinvariant line have exactly the order of the
+corresponding class. The translation image projects onto the
+subgroup of that order, and the initial evaluation is killed by
+that same order, since the class is. No divisibility of a global
+cohomology representative has been assumed.
+
+* The proof in two coordinates
+:PROPERTIES:
+:ID: org:01a27d00-b609-7317-a874-9f98dfb01f38
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+Write \(z=z_j^{-,\lambda}\) in (1) and let \(y\in S_n^+\) be
+in the kernel of the two evaluations at j and w. Choose i with
+both \(A_i(z)\) and \(A_i(y)\) of full order by the preceding
+paragraph. Pair the positive mixed derivative for
+\(T_i^{-1}\lambda\) against y. The local finite conditions,
+including the torsion crystalline pairing over the rational
+integer ring at p, give zero elsewhere. At j and w the finite
+test vanishes. Thus reciprocity and the edge give
+\[
+                         2 A_i(z) A_i(y)=0\quad\text{in }L.
+\]
+Both marked branches contribute equally. The first factor
+after 2 has valuation at most d, so \(p^d y=0\). This proves
+\[
+       p^d\ker(S_n^+\longrightarrow L^2)=0 .
+\]
+
+It is unnecessary to assume that the two rows are independent
+on the known plane. The free plane splits in \(S_n^+\) by
+self-injectivity of L, or by lifting a basis using the elementary
+divisors. If its quotient contained an element of order
+\(p^{d+1}\), the source would contain three independent copies
+of \(\mathbf Z/p^{d+1}\). Their image lies in the two copies
+of that ring killed by \(p^{d+1}\) in the target. Smith
+reduction of the two by three map leaves a free kernel vector,
+contrary to the bound. This proves (S).
+
+For (2) choose j detecting the positive unmarked class to its
+full order. The second edge supplies (1). For (3) reciprocity
+against the unit test at w forces a tame value of order at least
+\(p^{n-d}\) at one of the two marks. The first edge supplies
+(1) at the other mark. This last argument does not require
+either of the two marked evaluations on the chosen test to be
+a unit in advance.
+
+Finally by [[file:../C1690/finite-moment.org][the propagated finite conditions]] \(S_n^+\)
+identifies with the q-torsion in the finite-condition group for
+\(V/T\) over k. The Fano plane is the q-torsion of a divisible
+rank-two subgroup, split off by divisibility. A further divisible
+line would violate (S) since \(d<n\). A remaining element of
+order greater than \(p^d\) would have a multiple of exact order
+\(p^{d+1}\) already detected at depth n. Descent through k gives
+the asserted bounds over the rationals and kills the divisible
+part of the twist by 5. The bound is on exponent, not order.
+
+* Relation to the longer method
+:PROPERTIES:
+:ID: org:01a27d00-b609-7317-a874-9f9752ff265f
+:ADDED: [2026-12-15 Tue 20:58]
+:END:
+
+This argument gives the desired positive finite quotient
+directly from an actual value using at most two active labels.
+It does not give all the transverse statements in
+=duality.org=. For a mixed witness at a blind w, or marks fixed
+before a level at which the geometric comparison has not been
+checked, the longer argument still has independent scope.
