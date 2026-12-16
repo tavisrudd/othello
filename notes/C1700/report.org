@@ -218,6 +218,53 @@ This proves exact cost 2K−3 whenever K−2 is at most the sum of
 the strip lengths. In particular the exact range on large squares
 extends to order N/log N. Use the better of the constructions.
 
+** Exact on a positive fraction of a square
+:PROPERTIES:
+:ID: org:01a27c86-e21d-763d-aa44-4780e6e7a337
+:ADDED: [2026-12-15 Tue 18:45]
+:END:
+For s ≥ 3 put g=floor(s/3). The following gives
+: t ≤ 2g−1 + g(g+1)/2
+even when r=s. Again take any prefix and assign decreasing even
+rewards. Every step below is a cone removal. Lowering a suffix
+beginning at x to height c means removing at load (x,c+1).
+Heights already below c are unaffected.
+
+First make g consecutive blocks of three columns beginning at zero.
+Block i=0,...,g−1 has heights (h,h,h−1) with h=r−3i. Starting
+from constant height r, cut at x=3i+2 to height h−1, then at
+x=3i+3 to height h−3 if another block follows. These 2g−1 cuts
+each start in a flat suffix and lower it strictly to the right edge,
+exposing two new nonzero maxima. The tail beyond the last block
+has the same height as its last column.
+
+Now work in waves. In a block beginning at column a, lower the
+suffix beginning at a+1 to h−2. This changes the last two heights
+in the block, turning
+: (h,h,h−1) into (h,h−2,h−2).
+The next block starts at h−3 and stays untouched. We gain a fresh
+left maximum at (a,h) because the first two heights were equal.
+We gain a fresh right maximum at (a+2,h−2) because the next height
+is strictly lower. The only exception in placement is the last block
+of the first wave, whose cut extends through the flat tail, giving
+(s,h−2) instead. All are nonzero since h≥3.
+
+After the wave, start one column farther right. The last two
+columns of one block and the first of the next give the new triple
+(h−2,h−2,h−3). There is one fewer block. The heights after the
+last new triple are at most h'−3 where h' is its first height,
+because the last old block dropped its final two columns by the
+same rule. The minimum starting height increases by one per wave.
+Thus the invariant continues down to one block. The wave lengths
+sum to g(g+1)/2. This proves the claim by insertion at every
+exposed maximum. In particular we have the exact adaptive witness
+cost out to K of order N on squares, with no asymptotic assumption
+on the integer rewards beyond availability of the stated levels.
+
+For example at s=r=6 the initial heights after three cuts are
+(6,6,5,3,3,2,2). The next two cuts give (6,4,4,3,1,1,1).
+the last gives (6,4,2,2,1,1,1). Thus t=6 gives 13 forced probes.
+
 * Adaptive scores without loads
 :PROPERTIES:
 :ID: org:01a27c82-f110-7343-9414-59a82aa991ee
@@ -335,3 +382,161 @@ With distinct scores between winners, the cached maximal walk already
 queries precisely these mandatory points. Indeed each queried maximum
 survives until its winner is removed, and each global maximal point of
 that winner's region is maximal in the residual downset at removal.
+
+* What changes in the paper's fixed-capacity experiment?
+:PROPERTIES:
+:ID: org:01a27c86-e21d-763d-aa44-477f4655265d
+:ADDED: [2026-12-15 Tue 18:45]
+:END:
+In =ordered-allocation-tests= let F(z) be the hidden nonincreasing
+binary value left after using load z. A prefix pays job rewards plus
+F of the selected load. We still observe the exact total. Now also
+return the selected outside options or their total load. This reveals
+no internal witness for F. The cost is fresh lists of appends.
+
+** One list with ordinary option order
+:PROPERTIES:
+:ID: org:01a27c86-e21d-763d-aa44-477e477ae74b
+:ADDED: [2026-12-15 Tue 18:45]
+:END:
+Suppose the first maximizing choice vector in list order is returned.
+Skip precedes all options in each menu. The observer controls option
+order. Start one menu offering (x,0) for x=s,s−1,...,1, all paying
+one. Append r vertical unit jobs paying two each. After j vertical
+jobs all j must be taken, since they fit with every menu choice
+and dropping one costs more than the possible gain. Subtract 2j.
+
+- Residual two means a positive column succeeds. The menu reports
+  the largest successful x. All smaller x succeed as well.
+- Residual one means no positive column succeeds. A skip wins the
+  tie precisely when F(0,j)=1. The selected load detects the skip.
+
+This recovers every row, even with integer rewards and a fixed list.
+The empty reading cannot distinguish all admissible tables. Thus one
+list is optimal. Only the load need be reported under this tie rule.
+The same single menu would hide the last success under load minimization.
+
+** Minimum load first still costs order 1+s/q for fixed lists
+:PROPERTIES:
+:ID: org:01a27c86-e21d-763d-aa44-477d3d7c4da1
+:ADDED: [2026-12-15 Tue 18:45]
+:END:
+Use a stable total order on loads favoring strict subloads, followed
+by stable choices. Appending unselected jobs preserves the order
+among existing selections. Rewards start at one in increments 1/q.
+The scalar upper bound still applies. For a lower bound take the
+paper's critical pair at each nonzero l in the subbox
+[0,a] × [0,b], with a=floor(s/3), b=floor(r/3). Three loads fit.
+
+A distinguishing prefix must select l on the undeleted table.
+Otherwise its selected answer remains best after deletion, including
+the tie rule. Pick such a prefix and selection for each l. On each
+list order these by prefix. Keep the union U of the jobs used so far,
+including the current selection. At most one job of U is absent
+from the current selection. Two missing jobs could be added using
+their earlier options. Their loads and the present selection fit by
+three-way compatibility, gaining two against a possible loss of one.
+Thus |U| ≤ a+b+1. The chain of unions has at most a+b+1 epochs,
+one per distinct union.
+
+During an epoch all options of U are available throughout. Let W
+be the best feasible outside reward from U with skips. Each selected
+reward lies in [W−1,W]. For two assigned loads in this epoch,
+incomparability is impossible. Both options would succeed on both
+undeleted tables, forcing the same relative ranking both times.
+For comparable loads the larger must pay strictly more since the
+smaller succeeds on its undeleted table too and wins a tie.
+Thus an epoch handles at most q+1 loads. The fixed cost is at least
+: ((a+1)(b+1)−1)/((a+b+1)(q+1)).
+Together with the trivial one-list bound this gives the stated
+uniform order. Distinct loads at a single prefix pose no problem.
+
+Do not apply the fixed proof to one adaptive run. For example,
+on the input F(z)=[|z|≤m], m≤s, an initial menu with options
+(i,m−2i) for 0≤i≤floor(m/2), m≥1, followed by vertical units,
+all paying two, selects (j,m−j) after j units for this range of j
+under lexicographically least load. All jobs fit with the selected
+option. F succeeds precisely for feasible menu indices i≥j, and
+dropping a job cannot help. Deleting that frontier cell changes the
+answer at this prefix. A single list can therefore handle linearly
+many of the paper's common-run distinctions. This does not imply
+one list identifies an arbitrary input. Even the two-axis obstruction
+can fail. For capacity (1,1) offer (0,1) paying one, then (1,0)
+paying two. The first score reveals F(0,1). At the second prefix
+the horizontal option alone wins precisely if F(1,0)=1, by the
+smaller-load tie rule against taking both. The empty reading and
+known full load finish the table.
+
+* Transfer to the existing one-budget solver
+:PROPERTIES:
+:ID: org:01a27c86-e21d-763d-aa44-477cbcf0c571
+:ADDED: [2026-12-15 Tue 18:45]
+:END:
+On one fully prepared source with stable priorities, let the answer
+at b use physical load L. It remains optimal with the identical
+canonical choices on every budget in [L,b]. Its selection stays
+feasible, and shrinking the feasible set cannot admit a better
+competitor. Below L the score vector itself is unattainable, by
+the minimum-load secondary objective. This argument works with
+zero loads, signed scores and lexicographic priorities. Hence
+descending through a batch of requests and jumping below each L
+makes exactly one reconstruction per distinct requested score vector.
+In several dimensions a winner similarly certifies [load,b], but
+equal scores can have different winners at incomparable budgets.
+
+After an edit, if the old answer was constant on [a,b] compare the
+new answer at b. Equality of the entire observable tuple including
+load and stable choice identities suffices on the whole interval,
+since L≤a. In contrast a job of reward two changing load from one
+to two gives the same score and index at budget two but loses at
+budget one. Even a certified interval describes present outputs only.
+Fresh evidence, edit state and refusal rules remain separate.
+
+The matched experiment is recorded in Ergodis-private C1710 at
+fd922c114. The current public query requires completed preparation
+and reconstructs choices. Grouping saves only repeated reconstruction
+unless a different preparation method is separately justified.
+No claim that these probes replace the dense dynamic program or that
+its verifier can omit supplied bounds. No measurements here.
+
+* Checks and mystery ledger
+:PROPERTIES:
+:ID: org:01a27c87-7f18-70f8-bc5a-e01d8378f2bd
+:ADDED: [2026-12-15 Tue 18:46]
+:END:
+Sol independently checked the fixed face counts, small K adaptive
+construction, sparse score lower bound, choice-order decoder and
+minimum-load obstruction. Terra checked the interval against the
+existing query path, challenged the tied-score claim, supplied the
+offline certificate refinement and checked the dense-band and
+rectangle arguments. A separate mathematical reader checked the
+budget proofs, caught the repeated corner at (2,4), supplied the
+binary drop argument and checked the corrected strips and waves.
+These are elementary proof checks. No computational or external
+priority evidence is being claimed.
+
+The extra-value pass asked how far fresh corners last and whether
+equal scores make witnesses redundant. The wave construction settles
+a positive fraction of the possible values
+of K on squares. The offline certificate resolves
+ties under its stated assumptions. The upper bound
+for square complexity therefore has a matching constant over a long
+initial range. The following questions remain.
+
+- The dense end of the exact witness count needs a sharp extremal
+  bound on sequences of cone removals, including steps that add only
+  one maximum. The saturated case K=N costs N−1 by deletion.
+- A transcript of maximal score budgets can be shorter than a walk
+  through all winner maxima. The cost of discovering the optimal
+  certificate under ties is open here.
+- Adaptive minimum-load feedback in the published prefix model needs
+  a different adversary or an adaptive construction. The fixed union
+  proof gives no adaptive bound of that order.
+- Before any manuscript, compare the budget model with learning
+  monotone functions by membership queries, dominance maxima,
+  Pareto front enumeration and sparse max representations. Seek the
+  strongest reduction in both directions. All priority claims remain
+  open. This is the recommended next private task.
+- Actual Ergodis savings require the matched batch experiment in
+  C1710 once its prerequisites are met. No release, public proposal
+  or new solver follows from the proofs alone.
