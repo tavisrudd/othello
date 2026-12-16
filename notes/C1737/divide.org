@@ -1,0 +1,108 @@
+#+title: C1737 | One factor of 29 at a time on fifteen units
+#+date: 2026-12-16
+
+* A three-term prime
+:PROPERTIES:
+:ID: org:01a27fab-dde3-76ce-ad1a-f5ddfeda0ac5
+:ADDED: [2026-12-16 Wed 09:24]
+:END:
+
+Use [[file:primitive.org][the primitive regulator setting]]. Write E for the
+torsion-free global unit group of U (quotient by signs)
+in additive notation, and set
+\[
+ M=E\cap e_*(E\otimes\mathbf Q),\quad
+ \sigma=2I,\quad O=\mathbf Z[s]/\Phi_{28}(s).
+\]
+Here s acts by the scalar automorphism \(\sigma\) of U.
+Indeed 2 has order 28 modulo 29 since \(2^7=12\),
+\(12^2=-1\) and \(2^4=16\ne1\). M is a torsion-free
+O-module of rank 15 and is saturated in E as an
+abelian group. The inclusion \(M\subset e_*E\) has
+index supported on 2 and 7, since \(28e_*E\subset M\).
+Thus we may use M for all saturation questions at 29.
+
+There is a particularly short prime element
+\[
+       \pi=1+s^4+s^7,\qquad O/(\pi)=\mathbf F_{29},
+               \quad s\longmapsto 2 .
+\]
+Indeed put \(i=s^7,\ z=s^4\). Taking the product
+over the six conjugates of z fixing i gives
+\[
+ \prod_{a=1}^6(1+i+z^a)=\frac{(1+i)^7+1}{2+i}=2-5i .
+\]
+Its Gaussian norm is 29, and \(1+16+12=29\).
+The twelve conjugates \(1+s^{4a}+s^{7a}\) for a
+invertible modulo 28 give distinct primes with
+residue maps \(s\mapsto 2^{a^{-1}}\). Their product
+is 29. In particular dividing by this one prime
+targets the positive character of [[file:../C1733/lines.org][line evaluation]].
+
+* Exact division in the field
+:PROPERTIES:
+:ID: org:01a27fab-dde3-76ce-ad1a-f5dcaa0a07af
+:ADDED: [2026-12-16 Wed 09:24]
+:END:
+
+Fix any of the twelve primes \(\lambda\), set
+\(b=29/\lambda\) in O, and represent b by an integral
+polynomial in s. For \(x\in M\),
+\[
+                x\in\lambda M
+    \quad\Longleftrightarrow\quad
+      b(\sigma)x\in 29 E .
+\]
+For the forward implication multiply out. Conversely
+if \(b x=29y\), saturation gives \(y\in M\), hence
+\(\lambda y=x\) by torsion-freeness. In multiplicative
+terms test whether the product of the indicated
+conjugate powers of a unit admits a 29th root in U.
+A sign is itself a 29th power and a field root is a
+unit by valuations. This is a polynomial factor test
+over the given field, independent of any unit basis.
+One can use the product of the other eleven factors
+for b, reducing the polynomial modulo the cyclotomic
+polynomial before exponentiation.
+
+* A descent that preserves the orbit count
+:PROPERTIES:
+:ID: org:01a27fab-dde3-76ce-ad1a-f5db92f9c26c
+:ADDED: [2026-12-16 Wed 09:24]
+:END:
+
+Start with fifteen rationally O-independent units
+\(u_1,\ldots,u_{15}\) in M and let N be their O-span.
+For a chosen prime \(\lambda\), look for a nonzero
+relation of their images in \(M/\lambda M\). It suffices
+to test the finitely many projective coefficient rows
+over the prime field by the division criterion. In
+practice first intersect kernels of residue evaluations
+as in primitive.org on \(b(\sigma)u_i\). A full rank
+test ends this prime immediately. Otherwise only the
+surviving subspace needs exact testing.
+
+Normalize a nonzero pivot coefficient to 1 and use
+integer lifts of the others. Replace the pivot unit
+by the exact quotient
+\[
+ y=(u_j+\sum_{i\ne j}c_i u_i)/\lambda .
+\]
+The new span contains N and its quotient by N is
+exactly \(O/(\lambda)\), since the old units are
+independent and the pivot coefficient is one.
+Thus the lattice volume decreases by exactly 29.
+Other prime localizations are unchanged. This terminates
+by the finite index in M, leaving fifteen units whose
+orbit lattice is saturated at 29. No freeness assumption
+on the ambient module is required.
+
+For the particular purpose of testing the image of
+units in the three coordinates, only \(\lambda=\pi\)
+is needed. After that single-prime saturation the
+fifteen units span \(M/\pi M\), since it has dimension
+15 by localization at a prime of the cyclotomic ring.
+This is exactly the selected component of \(E/29E\).
+The other eleven primes matter for the analytic index.
+Global saturation says nothing yet about the rank of
+the three local rows.
