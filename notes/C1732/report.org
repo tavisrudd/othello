@@ -1,0 +1,156 @@
+#+title: C1732 • Four orders • 2026-12-15 • private research record
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-781972fbab5c
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+Use [[file:exact.org][the direct proof]]. For all n≥8 the maximum edge count
+at incidence dimension at most four is
+
+  M(n,4) = floor(3n²/8)+2n−12.
+
+This establishes the equality suggested by Agnarsson after
+Corollary 2.2 in the closing discussion of §3. For n≤8 use
+binom(n,2). The proof is analytic and self-contained, including
+the lower construction. The old lower bound and the imported
+applications below retain their original attributions. Use the
+[[file:../C1729/audit.org][C1729 source ledger]] for read depths, versions, hashes and gaps.
+No new priority assessment here. A dedicated exact-result
+audit remains open, including alternate formulations via
+outside corners, Betti numbers and orthogonal surfaces.
+
+* Exact transfers
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-78186237d859
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+For v≥4 sites write Q=floor(3v²/8). Substitution in the
+[[file:../C1715/algebra.org][four-variable corner identity]] gives
+
+  H₄(v) = M(v+4,4)−v−5 = Q+4v−3.
+
+For 1≤v≤3 replace this by binom(v+4,2)−v−5. This is the
+maximum number of maximal empty lower boxes and, by the
+[[file:../C1724/bayes.org][generic partition theorem]], the worst minimum number of
+boxes in the generic disjoint EHVI integration model.
+Under (L) the [[file:../C1715/transfer.org][oracle]] count P₄(v)=v+H₄(v) therefore
+equals Q+5v−3 for v≥4. Neither unrestricted runtime nor the
+two-deletion count inherits an exact formula from this step.
+
+For n≥4, writing m=M(n,4), AFT (6) gives all four quotient
+Betti maxima (n,m,2m−2n,m−n−1). For n<4 the Taylor bounds
+are attained by distinct variables. Thus the exact graph
+formula determines the whole four-variable row.
+
+* Equality and stability
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-7817039c5cb1
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+The clique proof gives a bound on every induced subgraph:
+on passing to a subset, additional pairs may become good,
+so the lower bound on the maximum
+missing degree still applies to the original induced edges.
+Equivalently every subset of size s has a vertex of degree
+at most s+1−ceil(s/4) in the subset.
+
+In an extremal normalized configuration of size N≥5 put
+q=ceil(N/4). Every vertex has at most q−2 missing neighbors
+by the known extremum at N−1. Deleting any vertex attaining
+that cap preserves equality, and creates no new good balanced
+edge. For any maximizing clique let K be its achievers, h
+their number, C their exterior common neighbors, d_u the
+missing degree of u, and m_x the number of achievers missed
+by each remaining site x outside K and C. Then
+
+  4q−N = (4−h)(q−1) + (4−|C|)
+          + ∑_{u in K}(q−2−d_u) + ∑_{x outside K and C}(m_x−1).
+
+Expand by counting all missing incidences from K. Every
+term is nonnegative and their sum is at most three. Thus
+at multiples of four the four achievers are distinct,
+all four triangles occur, and the four missing neighborhoods
+are disjoint of size q−2. The same identity holds for any
+clique with coordinatewise maximal join since that is all
+the proof uses.
+
+* Why the same argument stops at four
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-78166e0b9a53
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+For five orders let X be an arbitrarily long block, increasing
+in orders 1,2 and decreasing in 3,4,5. In each row read from
+low to high, using the indicated order within X.
+
+| 1 | B A X C |
+| 2 | C A X B |
+| 3 | A C X B |
+| 4 | B C X A |
+| 5 | B X C A |
+
+The three anchors have distinct peak
+axes and jointly attain the global maxima. Every x beats
+A on 123, B on 145 and C on 234. These sets intersect in
+pairs and each meets both 12 and 345, so every x escapes
+each anchor edge and any other site's edge to an anchor.
+Other anchors escape by their own peaks. All anchor and
+anchor-to-site comparisons split 2 against 3. Thus the
+maximizing clique can have unboundedly many common neighbors
+even after excluding singleton comparisons.
+
+* Independent proof checks and earlier route
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-7815fcfc999c
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+The first attack classified tight normalized missing graphs
+for D=2N−20. The [[file:matching.org][matching]], [[file:path.org][path]] and [[file:cycles.org][cycle]] arguments
+give structural restrictions in this exact regime, including
+a separate proof at n=21. They are unnecessary for the direct
+argument. Sol and Terra developed and checked the witness
+and normalization arguments, then independently checked the
+short proof. Sol supplied the direct lexicographic construction
+and Terra supplied the five-order obstruction.
+
+Fresh Astra internal referee dispositions on the longer route
+were accept with minor revisions. The matching reader checked
+the equality steps in the marked induction and requested the
+definition of a pool and the reason for the three-cycle axis.
+The path reader requested explicit triangle uniqueness. The
+combined reader verified the cycle rotations and deletion count
+and suggested using just the four stars to force five triangles.
+These clarifications are applied. None assessed priority.
+
+The separate cold Astra referee reading only [[file:exact.org][the short proof]]
+recommended acceptance after minor editorial revisions, finding
+no mathematical gap in normalization, the clique count, the
+recurrence or the construction. The requested scope of J_ab,
+strictness assumption and independent lower proof credit
+are now explicit.
+
+* Mystery ledger • ej + tt
+:PROPERTIES:
+:ID: org:01a27d77-902b-72cd-b538-781442883c72
+:ADDED: [2026-12-15 Tue 23:08]
+:END:
+
+- Settled. The constant −12 follows from the four common
+  triangles, the four pure sites and the base at N=4.
+  The proof needs only the maximal join of a clique.
+- Settled. The residue slack has a local accounting identity.
+  Full classification of the extremizers is a different
+  question. The identity alone does not determine the edges
+  within or between the missing neighborhoods.
+- Settled. Pairwise intersection without a shared axis gives
+  no constant common-neighbor bound in dimension five, even
+  after normalization. The example above explains why.
+- Open. Before a manuscript decision audit the exact equality
+  and the maximizing-clique method independently of earlier
+  asymptotic searches. No incidental cross-lane leads.

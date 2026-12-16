@@ -13,8 +13,8 @@ four. For every n≥8,
   M(n,4) = floor(3n²/8) + 2n − 12.
 
 This proves the equality suggested at the end of Agnarsson's
-2002 paper, using his lower bound (see [[file:../C1729/audit.org][source and read depth]]).
-An alternative lower construction is in [[file:../C1721/window.org][C1721]]. For n≤8
+2002 paper. The lower bound is his (see [[file:../C1729/audit.org][source and read depth]]).
+We give a self-contained proof of both bounds. For n≤8
 the maximum is binom(n,2), by restriction from eight. The
 upper proof below stands independently of the matching,
 asymptotic and case arguments in the preceding investigations.
@@ -35,7 +35,8 @@ The outsider test and incomparability give exactly the
 incidence order under dominance. Break ties by a common
 linear extension.
 
-Write N=n−4. On N sites let B(N) maximize the number of
+Write N=n−4. Over antichains of N sites in four strict orders
+let B(N) maximize the number of
 good pairs that are balanced, each endpoint beating the
 other on two axes. Then
 
@@ -79,7 +80,8 @@ Every common neighbor x outside K lies below its maxima
 on all four axes, since otherwise K together with x improves
 the sum.
 
-For each u in K let J_xu be the two axes where x beats u.
+Write J_ab for the axes on which a beats b, for any distinct
+sites a,b. For each u in K the set J_xu has two elements.
 These pairs intersect pairwise by goodness of the edges
 inside K. Their total intersection is empty by the choice
 of K. Hence they are the three edges of a triangle on the
