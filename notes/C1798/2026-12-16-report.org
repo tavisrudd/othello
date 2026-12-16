@@ -1,0 +1,38 @@
+#+title: C1798 · sym5-fano-second-fibre v0.5.0
+
+* Ready locally
+:PROPERTIES:
+:ID: org:01a280f8-18af-7106-9497-eeead8aba89d
+:ADDED: [2026-12-16 Wed 15:27]
+:END:
+
+- Manuscript 3d197cac9, 18 pages. See [[file:brief.org][approved scope]] and
+  [[file:review.org][review and checklist]]. The order-two argument is computer-assisted.
+  The additional quotient estimate needs the height inputs.
+- Local export 3c2a992c1db233a6a98ca2d2fa987fea88cf02a6.
+  Lightweight tag v0.5.0 points there. The exporter verified 86
+  tracked files before and after make release-check on the clean mirror.
+  Canonical content SHA-256
+  4c972f965ca727064d0ee1e23921f350fee3ec7df5e347e8ebef44787fa0a3ed.
+  Clean builds and tracked PDFs agreed byte for byte at SHA-256
+  55bb29f1f240edd4b72160cac025f9244972f5356471ae2bf81b5f333b074727.
+  See the two verification directories for exact evidence commands,
+  hashes, byte counts, numerical limits and replay levels.
+- Summary fbb17d158, corresponding local update b678bf8.
+  Synced the committed row, map and abstract changes only, preserving
+  unrelated navigation differences. Checked these entries for equality.
+  No tag on the summary. No push, release or deposit. Concept DOI
+  10.5281/zenodo.24886283. Public deployment remains with the author.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a280f8-18af-7106-9497-eee9a8a773ea
+:ADDED: [2026-12-16 Wed 15:27]
+:END:
+
+The ej and tt check separated the dyadic global torsion orders from
+the assumed local factors by using cubic inertia at three. The
+comparison of the two heights retains its original arithmetic limits.
+No unresolved discrepancy in the release checks. The true quotient,
+finite height coefficients and rank upper bound remain mathematical
+questions as in C1797. No unrelated discovery.

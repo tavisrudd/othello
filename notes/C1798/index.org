@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1798
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved C1797 DOI preparation in existing paper
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 15:13]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
+- Card state STARTED → DONE [2026-12-16 Wed 15:27]
+  Note: Prepare sym5-fano-second-fibre v0.5.0 and verify both local releases
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
@@ -35,12 +39,19 @@ Prepare sym5-fano-second-fibre order-two revision and local DOI release
 
 Own notes/C1798, papers/sym5-fano-second-fibre, matching summary entry and guarded local exports. No push.
 
-* TODO Prepare sym5-fano-second-fibre order-two revision and local DOI release
+* DONE Prepare sym5-fano-second-fibre order-two revision and local DOI release
 :PROPERTIES:
 :ID: org:01a280ea-8682-723e-aa13-dcde65b1c660
 :ADDED: [2026-12-16 Wed 15:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 15:27] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a2780b-b7b4-7422-ae94-5ebf024ec620
 :END:
 
 Prepare the approved [[file:brief.org][revision]], review, validate and export locally.
 
 [[file:review.org][Checks and referee disposition]].
+
+[[file:2026-12-16-report.org][Release record and hashes]].
