@@ -62,13 +62,13 @@ theorem reciprocal_specialization :
     729 / (-11 : ℚ) = -729 / 11 ∧ multiplier (-11 : ℚ) = scale ^ 2 := by
   norm_num [multiplier, scale]
 
-/-- The admissible change sending a point (X,Y) on E at −11 to
-((X+192)/24²,Y/24³) on the target. -/
+/-- The substitution X = 24²X′ − 192 and Y = 24³Y′. Its inverse sends
+(X,Y) on the quotient curve at −11 to ((X+192)/24²,Y/24³) on the target. -/
 def targetChange : VariableChange ℚ :=
   ⟨Units.mk0 24 (by norm_num), -192, 0, 0⟩
 
-/-- The admissible change sending a point (X,Y) on the reciprocal
-root curve to (X/c²,Y/c³) on E at −11, with c = −21/11. -/
+/-- The substitution X = c²X′ and Y = c³Y′, with c = −21/11. Its inverse
+sends (X,Y) on the reciprocal root curve to (X/c²,Y/c³) on E at −11. -/
 def reciprocalChange : VariableChange ℚ :=
   ⟨Units.mk0 scale (by norm_num [scale]), 0, 0, 0⟩
 
