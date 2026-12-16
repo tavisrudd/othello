@@ -66,3 +66,18 @@ under a total site budget to verify the whole input given an error-count
 promise from classifying logical gates. Check the release statement and
 public target with the AME editor before adding any link. That editor
 owns catalogue registration and counts. Keep the four-plate reply separate.
+
+Checked 5fce08f90, Theorem 1.1 and Example 4.2. Proposed inset for review:
+
+Four registers, four sites each, nine sites available per measurement
+effect. Should you inspect two registers fully or three in part?
+For this absolutely maximally entangled target, the best guarantee
+can require both. Suppose the number of failed ideal tests follows any
+mixture of two laws. One gives exactly two failures. The other gives
+one with probability 3/10 and three otherwise. Choose 4+4 with
+probability 81/209 and 3+3+3 otherwise, permuting the registers
+uniformly. This equalizes the two miss probabilities at 67/418 with
+zero false alarms, even allowing correlated inputs.
+
+Source pointers still pending public availability. The fraction 81/209
+depends on this particular promise. Do not label it universal.
