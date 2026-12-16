@@ -1,0 +1,187 @@
+#+title: C1733 | Eliminate the smaller class sets and solve the split incidence test
+#+date: 2026-12-16
+
+* All positive-dimensional stabilizers disappear
+:PROPERTIES:
+:ID: org:01a27f4b-558e-711d-b2be-fe63898eb7f2
+:ADDED: [2026-12-16 Wed 07:39]
+:END:
+
+In [[file:projector.org][the relative trace]] keep the chosen pair at 349 off
+the Hecke support. Work with any polynomial weight in the
+two determinant logs of total degree less than 28 over the
+residue field. This includes both the difference and the
+separate weights in the two Gram criteria. Then every
+rational contraction C with \(\det(1-C^*C)=0\) contributes
+zero. Thus no positive-rank definite class sets from the
+stabilizers have to be computed in these residual Gram
+entries. This does not apply to the separate ordinary
+trace used to bound a dimension.
+
+Indeed the stabilizer J has positive unitary rank d and
+at the split pair is \(\mathrm{GL}_d\). In one projection
+it acts on a d-dimensional subspace of the three-space,
+trivially on a complement. The compact intersection in
+(2) of projector.org acts trivially modulo \(\pi=349\)
+on the intersection of that subspace with the transported
+three-lattice: this intersection is saturated and the
+level on H is principal. Enlarge the J compact at that
+place to the full stabilizer of this d-lattice. There
+are no rational stabilizers after enlargement since at
+11 the level is unchanged and neat. In the projection
+to the larger class set each fibre is therefore the
+ordinary coset set of this larger compact by the old
+one. Both determinant logs change by the same amount
+on the fibre since the two embeddings have equal
+determinants. That amount is equidistributed in
+\(\mathbf F_{29}\), by surjectivity on units and
+triviality on the small compact. All powers of degree
+0 through 27 have sum zero there. The other factors
+are constant on the fibre. This proves the assertion.
+
+For a character of the log difference the two changes
+cancel identically and the fibre size is divisible by
+29 as an integer. Thus that contribution is invisible
+through degree 27 in the cyclotomic uniformizer as well,
+before any division by congruence factors.
+
+* A three-dimensional divisor problem at 349
+:PROPERTIES:
+:ID: org:01a27f4b-558e-711d-b2be-fe62f66a74e3
+:ADDED: [2026-12-16 Wed 07:39]
+:END:
+
+Use a surviving rational orbit with \(f=\gamma b\), where
+\(b\) denotes the standard first three columns and
+\(C=b^*\gamma b,\ C'=b^*\gamma^{-1} b\). Work on one
+linear branch. Write \(p_b,p_f\) for projection on the
+first coordinates before and after applying \(\gamma^{-1}\).
+Then
+\[
+      A=\pi C,\qquad B=\pi C',\qquad
+      Q=\pi^2 1_3-BA
+\]
+are integral for a contributing orbit, and Q is invertible
+over the field. The matrix \([b,f]\) is invertible there
+as well since the complementary Gram is nonsingular.
+
+The local choices in (2) of projector.org are in bijection
+with factorizations
+\[
+     Q=T S,\quad S,T\in M_3(O),\quad
+     S\equiv A,\quad T\equiv-B\pmod\pi                        \tag{1}
+\]
+modulo \((S,T)\mapsto(hS,Th^{-1})\) with
+\(h\equiv1\bmod\pi\), subject to two small rank tests.
+Put
+\[
+    R=(A-S)/\pi,\quad D=(B+T)/\pi,\quad
+    F=\binom{R}{S},\qquad P=(B,D).
+\]
+Require F to have full column rank and P full row rank
+modulo \(\pi\). Equivalently \(\bar R:\ker\bar A\to\ker\bar B\)
+and \(\bar D:\operatorname{coker}\bar A\to
+\operatorname{coker}\bar B\) are isomorphisms, with the
+induced meaning for the latter map. Indeed \(PF=\pi 1_3\)
+and the two reduced ranks of A and B must agree by the
+intersection argument of projector.org.
+
+Here is the reconstruction. For any solution the desired
+lattice L has basis \([b,v]\) with
+\[
+           v=(f-bR)S^{-1},\qquad \pi p_b(v)=1_3 .
+\]
+It is a graph lattice since projection of v to the last
+three coordinates is invertible. In that basis f has
+columns F and \(\pi p_f\) has matrix P, by (1).
+Choose W integral with \(PW=1_3\). Then \([F,W]\)
+is unimodular since \(\bar F\) spans the kernel of
+\(\bar P\). Thus \([f,[b,v]W]\) is a graph basis with
+respect to f. Conversely any contributing graph lattice
+admits such a basis at b by its definition. It gives
+\(R,S,D\) by coordinates and projection, and the same
+identities imply (1). Replacing v by another such
+basis replaces it by \(v h^{-1}+b(1-h^{-1})/\pi\) for
+a unique \(h\equiv1\bmod\pi\), giving precisely the
+stated equivalence.
+
+For the separate determinant logs, if \(p_H\) is the
+projection onto the last three coordinates, use
+\[
+      z_1=\pi p_H(v),\qquad
+      z_2=\pi p_H\gamma^{-1}[b,v]W.
+\]
+In particular
+\[
+             \det(z_1)/\det(z_2)=\det\gamma/\det[F,W].
+\]
+This follows by the basis change and is independent
+modulo principal units of the choices. Use the full
+local character, including the valuation of \(\det\gamma\).
+When A and B are invertible modulo \(\pi\) the choice
+\(S=A,\ R=0\) gives \(\det[F,W]\equiv-\det A/\det B\),
+recovering the full-pole formula.
+
+* Practical parametrization
+:PROPERTIES:
+:ID: org:01a27f4b-558e-711d-b2be-fe6102b3bacf
+:ADDED: [2026-12-16 Wed 07:39]
+:END:
+
+Take all intermediate lattices
+\(O^3\subseteq J_0\subseteq Q^{-1}O^3\), a finite
+divisor problem in three dimensions, and choose \(S_0\)
+sending \(J_0\) onto \(O^3\). Set \(T_0=Q S_0^{-1}\).
+All candidates over this lattice are given by
+\(S=hS_0,\ T=T_0h^{-1}\) for one lift of each
+\(h\in\mathrm{GL}_3(\mathbf F_\pi)\) solving
+\[
+       h\bar S_0=\bar A,\qquad \bar B h=-\bar T_0 .
+\]
+Only linear equations precede the invertibility and rank
+checks. Given any invertible solution, absorb it into the
+chosen factorization. The remaining multipliers are
+\(1+X\) with
+\[
+       X\in\operatorname{Hom}(\operatorname{coker}\bar A,
+                               \ker\bar B)
+\]
+via the natural projection and inclusion. The residue
+problem thus has \((3-r)^2\) free entries at common rank r.
+A rank-two pole leaves at most 349 possibilities per
+intermediate lattice. At rank zero the count can still
+be large. The quotient by principal congruence ensures
+that lifts of these solutions do not affect the tests.
+
+* Regular integral case
+:PROPERTIES:
+:ID: org:01a27f4b-558e-711d-b2be-fe6000d5efed
+:ADDED: [2026-12-16 Wed 07:39]
+:END:
+
+For example take C and \(C'\) integral invertible and
+\(1-C'C\) invertible over O. Then (1) forces both S
+and T equal to \(\pi\) times invertible integral matrices.
+Put \(R=C U\) on reduction. One sums over precisely
+\[
+ U\in\mathrm{GL}_3(\mathbf F_\pi),\qquad
+          1-U,\quad 1-C'C U \text{ invertible}.
+\]
+In fact \(R=C-S/\pi\) and \(D(S/\pi)=1-C'R\).
+The determinant ratio is therefore congruent, up to
+principal units, to
+\[
+       \frac{\det\gamma}{\det(C)^2}
+                \frac{\det(1-C'C U)}{\det(1-U)\det U}.
+\]
+For the log-difference test this is a finite class
+convolution depending on \(C'C\) and the outer scalar.
+Conjugate U by any 29-subgroup in the centralizer of
+\(C'C\). Every orbit of size greater than one cancels
+modulo 29. In particular for diagonalizable \(C'C\) over
+the residue field one may choose independent order-29
+scalars on three eigenlines, so only diagonal U survive.
+The local distribution of logs is the convolution of
+three one-variable distributions, shifted by the outer
+scalar. This argument need not preserve the individual
+determinant logs for a different weight.
