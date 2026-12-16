@@ -33,3 +33,8 @@ import TavisRudd.Papers.Sym5FanoSelmer.Cohomology.TrivialRestriction
 import TavisRudd.Papers.Sym5FanoSelmer.Topology.PrimitiveCorrection
 import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.QuadraticSigns
 import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PrimitiveRestriction
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PairExtension
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.GraphWeights
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.MarkedPoints
+import TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.FrobeniusFive
+import TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation

@@ -153,12 +153,12 @@ in the same tree. The public namespace is
 ## Verification
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 159 reviewer terminals, 41 are auxiliary results.
+and 2 are complete. Of 199 reviewer terminals, 81 are auxiliary results.
 
 Lean v4.32.0-rc1 and the Mathlib revision are pinned in this directory.
 The import-only module is `TavisRudd.Papers.Sym5FanoSelmer.PaperInterface`. The audit module
-is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 159 declarations, four
-use no axioms, three use only propext, 34 use propext and Quot.sound, and 118 also use
+is `TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit`. Of 199 declarations, 24
+use no axioms, four use only propext, 34 use propext and Quot.sound, and 137 also use
 Classical.choice. There are no project axioms or native decisions.
 A clean kernel audit does not check the truth of a theorem's hypotheses.
 

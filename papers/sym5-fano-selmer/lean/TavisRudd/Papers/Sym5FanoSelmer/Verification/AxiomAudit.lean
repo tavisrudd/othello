@@ -173,6 +173,46 @@ not certify the geometric or arithmetic computations that supplied them.
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimitiveCorrection.exists_primitive
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.QuadraticSigns.vanish_of_two_restrictions
 #print axioms TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PairExtension.extend
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.PairExtension.split
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.denominator
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.correction
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.numerator
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.sign
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.weights
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows71
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows971
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.lifts
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.sub
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.inv
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.add
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.bits
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.velu
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.reciprocal
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.minimal
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.kernelTest
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.linear
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.root_points
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.transport
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.averages
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.target_logs
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.controls
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.onChart
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.full
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.generators
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.constantTerm
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.charts
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.power
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.determinant
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.fixed_zero
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.no_invariants
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.survives
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.restricted
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.minor
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.Reduction
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.residueScalars
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.independent
+#print axioms TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated
 
 /-!
 # Elaborated types
@@ -340,3 +380,43 @@ the comparison of source headers and definition values.
 #check @TavisRudd.Papers.Sym5FanoSelmer.PrimitiveCorrection.exists_primitive
 #check @TavisRudd.Papers.Sym5FanoSelmer.QuadraticSigns.vanish_of_two_restrictions
 #check @TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives
+#check @TavisRudd.Papers.Sym5FanoSelmer.PairExtension.extend
+#check @TavisRudd.Papers.Sym5FanoSelmer.PairExtension.split
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.denominator
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.correction
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.numerator
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.sign
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.weights
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows71
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows971
+#check @TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.lifts
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.sub
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.inv
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.add
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.bits
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.velu
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.reciprocal
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.minimal
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.kernelTest
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.linear
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.root_points
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.transport
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.averages
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.target_logs
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.controls
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.onChart
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.full
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.generators
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.constantTerm
+#check @TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.charts
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.power
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.determinant
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.fixed_zero
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.no_invariants
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.survives
+#check @TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.restricted
+#check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.minor
+#check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.Reduction
+#check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.residueScalars
+#check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.independent
+#check @TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated

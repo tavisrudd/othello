@@ -36,7 +36,12 @@
     "TavisRudd.Papers.Sym5FanoSelmer.Cohomology.TrivialRestriction",
     "TavisRudd.Papers.Sym5FanoSelmer.Topology.PrimitiveCorrection",
     "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.QuadraticSigns",
-    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PrimitiveRestriction"
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.PrimitiveRestriction",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.PairExtension",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.GraphWeights",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.MarkedPoints",
+    "TavisRudd.Papers.Sym5FanoSelmer.Arithmetic.FrobeniusFive",
+    "TavisRudd.Papers.Sym5FanoSelmer.PaperFacing.Saturation"
   ],
   "axiom_audit_module": "TavisRudd.Papers.Sym5FanoSelmer.Verification.AxiomAudit",
   "terminal_namespace": "TavisRudd.Papers.Sym5FanoSelmer",
@@ -678,7 +683,7 @@
       "objects": "Cycle A, its class z for Sym⁵ T₂₉(E)(−2) and the graph evaluation at 71.",
       "hypotheses": "Apply the integral projector at 29 and use the two marked specializations at 71.",
       "conclusion": "The class z belongs to H¹_f(ℚ,T₂₉). Its mod-29 graph evaluation is the Kummer class of (20,32) of order 29 and its rational restriction to F is nonzero.",
-      "cautions": "The smoothness list does not include 71. The test is rerun there and the graph argument adapted at 29. Rational nonvanishing uses Frobenius at 5 and corestriction from F.",
+      "cautions": "The smoothness list does not include 71. The test is rerun there and the graph argument adapted at 29. Rational nonvanishing uses Frobenius at 5 and corestriction from F. See lean/verification/README.md for auxiliary mod-29 detector calculations and conditional implications. Construction of the classes and geometric comparisons remain open.",
       "statement_digest": "1044204b73887a5a2a99a2a0f11f80865329ae116a0e3640a0af1c16f2bb4d99"
     },
     {
@@ -688,7 +693,7 @@
       "objects": "Classes of A and B in the 29-adic integral Selmer group.",
       "hypotheses": "The two good specializations at 71 and 971 with the marked graph transport.",
       "conclusion": "A and B span a saturated free summand of rank two.",
-      "cautions": "This gives no upper bound at 29. The graph rows are computed outside Lean.",
+      "cautions": "This gives no upper bound at 29. The graph rows are computed outside Lean. See lean/verification/README.md for auxiliary mod-29 detector calculations and conditional implications. Construction of the classes and geometric comparisons remain open.",
       "statement_digest": "04c8b46ca36c38d239ed228695ab197e98d3cd6994d82f7e45804ef2af2b7b12"
     },
     {
@@ -1037,6 +1042,206 @@
       "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PrimitiveRestriction.survives",
       "reason": "Auxiliary to thm:quadratic-transfer, sections/06f-transfer.tex:67–76. A supplied integral nonprincipal cocycle yields a continuous primitive representative with nonzero restricted reduction given an equivariant quotient and scalar action.",
       "terminal_digest": "a46cdff41b3c129627dced05f80415df6d224ef5ba5a2badac0e73ddc22b5ae7"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PairExtension.extend",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. Two independent reductions lift to the first summand of an integral basis of the finite free module. The complement has arbitrary size.",
+      "terminal_digest": "d341b09c5634e13bf7eb987a93631cf44550f3f8aaca48feb7267f7652871c74"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.PairExtension.split",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. Projection onto the span of the chosen basis vectors splits its inclusion. Over a domain with torsion-free ambient module this also gives the nonzero-scalar divisibility test for saturation.",
+      "terminal_digest": "1e08dc0da1831d54b82a9f281db0bcfb41ccab33a375c5a86e60fd4d6e00d150"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.denominator",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. Denominator of the five-slot formula.",
+      "terminal_digest": "2b593d3995fed315b735db69a4deaad0333c202ce9b48337ddf29026ad7df6ed"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.correction",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. Polynomial multiplying the residual tensor in the two-slot calculation.",
+      "terminal_digest": "4156c989ee79cf960ecd65954f0d2830806686d1ce457bfc8bc313a3a282befd"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.numerator",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. The five-slot numerator, including the vanishing first coefficient.",
+      "terminal_digest": "6bd7cc858ff3fb71518d49e8b555876596a357d1fbee889fe0fcdfbe38215e81"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.sign",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. The supplied conjugate sum and oriented normalization give opposite signs at 71. Four is the cup scale and two is the inverse-surface factor.",
+      "terminal_digest": "5421672b471986435618435a316b237441b659876fb062d53a170e390905331f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.weights",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. The two denominators and the normalized polynomial rows. The unit rows in the certificate become these rows after multiplying by eight.",
+      "terminal_digest": "9ac49709280d0a126ecf6132b8f7419634c6128dd0efc7adbd1de4c07db9e6d8"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows71",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. At 71 the two marked z rows are followed by the two w rows. The short formula uses the second and fifth slots.",
+      "terminal_digest": "c0432f9a88ac5abff0e7250174073aeba7f1e12076b988531cef571e632bbe86"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.rows971",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. The two signs of each marking at 971 give the same root logarithm.",
+      "terminal_digest": "8537817b82569ed9fc61f526a16db201473a04a7fa9be8fc1e126fab86f1c58e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.GraphWeights.lifts",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 118–137, 170–190. The primary projections kill the prime-to-29 component and act as identity modulo 29. The displayed lifts use the full root generators.",
+      "terminal_digest": "67b6707599d3a24c6891ca3e3f47b66895307a6f6844e3cef34c30cbb4a44414"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.sub",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Field subtraction on representatives at a positive prime.",
+      "terminal_digest": "d7f86c31a88933cb1eecc14035a944e47756c57b1a5c064ed533c099ba505ee5"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.inv",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Fermat inverse at a nonzero denominator in the prime field.",
+      "terminal_digest": "6ce19151f0967e788be3d6c04ea16569d4188ee11d8bae96d9a6342a68bfe0f3"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.add",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Affine chord and tangent formula for y² = x³ + b x² + a x + c. Equal abscissas with opposite ordinates give infinity.",
+      "terminal_digest": "c5c6ff698ef12e4f036cb1c9d7b2e125854a8b99bbdb237b5b55c9ce7295ccdc"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.bits",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Binary multiplication using the low bits of the scalar. Ten bits suffice for every scalar in the two certificates.",
+      "terminal_digest": "dfb3d7c82462188e169d42277af5f3e5f9eec16401303a5ac7368a22455f9ae0"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.velu",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Evaluate the degree-three Vélu formula at parameter −11 with kernel abscissa −768. The ordinate uses the derivative of the abscissa.",
+      "terminal_digest": "cb396152a60a093bdd3644b4512d997b66eb172b07d4a4fd5a7602cbc4864fed"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.reciprocal",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Transport the reciprocal chart by division by the square and cube of −21/11. Its inverse is −11/21.",
+      "terminal_digest": "9d82da783bfd753ee3548d157cb1b1589dca866c58ee01edbaaf27b2535c08ce"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.minimal",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Move from the quotient to the minimal model of 176c2.",
+      "terminal_digest": "91454dcb52790732920eee56fb6c4c174e666f8e55f4b7476ceeb43c6d5246a7"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.kernelTest",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. The nonzero 3-division abscissa satisfies the division polynomial, and the ordinate square is nonzero. The degree-three kernel therefore has two opposite finite points over the algebraic closure.",
+      "terminal_digest": "ca2ab8764608b51d016656cef8d294387e13b72afe3db0283ea1334534ea8eff"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.linear",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Linear coefficient of the Vélu quotient.",
+      "terminal_digest": "bffcba44328dc69214dfb2f637ee40eba70b8b276f4825cc876c985b5c5b8550"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.root_points",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Both root generators at each prime are tested with their own equation. The zero logarithm at 71 gives infinity.",
+      "terminal_digest": "b84542dd6b4e2f8432a814e096da1dcec61cae843fd4525b7848e83412d6ed3a"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.transport",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. The two graph contractions give a factor of nine after applying the isogeny. The reciprocal image uses the signed scale directly.",
+      "terminal_digest": "60c0f09a289b9ed001ef862a20f3a5fecaecfde13d78e0bc4ab973361f664fec"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.averages",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Since both markings have the same image, the half-trace is multiplication by 15 times two on each quotient point.",
+      "terminal_digest": "4eaac258c8a78621c9bdc6482c98d4ff5005f628cb25514b8600933c7ff1abc1"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.target_logs",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. On the minimal chart the generators are killed by 29. The first image is its generator's third multiple. At 971 the logs are six and four.",
+      "terminal_digest": "a68463f7f2ea76a14566ae8bfe962852c7bfe3a901d60750e62ef2616c9b2f43"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.controls",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Reversing the sign, omitting the degree factors or doubling the generator changes the 71 comparison, even if the determinant stays nonzero.",
+      "terminal_digest": "38388bedcb8a587492b2f0ea3123cf737ebcb8eb047cfad847c3ba28be91269b"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.onChart",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Membership in the affine chart with the specified coefficients.",
+      "terminal_digest": "d7c83cf96eea6b81a2b9e6d8ae9af3af927498cc6b02dd4fe33de8e4a75847f5"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.full",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. For a claimed root group order n, multiply by n and by n divided by each distinct prime factor. The only factors are 3, 29 and, for the second prime, 11. This tests the supplied generators.",
+      "terminal_digest": "a68bee62ebe51c67a8fff6075b4dfc61b3db8b136a4d0df7f50a33521c2a653d"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.generators",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Each generator lies on its own root chart and passes the full-order test. The nonzero projected points also satisfy their root equations.",
+      "terminal_digest": "52f01122d71bad4b0f5b55f1b01fbcf203d1f209522bba107c79c97c50cfedd6"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.constantTerm",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. The constant coefficient in the normalized Vélu quotient.",
+      "terminal_digest": "3ccffa48181665e5bf3fe3014587fc8de5f88af4ffd30e724d1624b5af9c42f1"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.MarkedPoints.charts",
+      "reason": "Auxiliary to thm:fano-class-29 and thm:saturated-29, sections/06a-fano-class-29.tex lines 130–137, 186–201. Both intermediate isogeny values and the transported values lie on the quotient equations. Target points use y² = x³ − x² − 77x + 289.",
+      "terminal_digest": "d878547c8285bc8eebf420c4ffdb694d089a0d5a497e9a09d0e53f8d558112d5"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.power",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. Recurrence for the power sums of the roots of X² + 3X + 5.",
+      "terminal_digest": "c5fef6cf70cc3dc7b951bbb167a6724d62731990a33f60163885050a3d63a6ee"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.determinant",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. The twisted reciprocal pairs have product five and traces s₅/25, s₃/5 and s₁. Clear the denominator 125 before reducing.",
+      "terminal_digest": "b877f71e241b0182f6089249e9bfbf613beb719252921268b9c5c713ab31e57a"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.fixed_zero",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. The supplied Frobenius comparison precludes a nonzero fixed vector in the residual representation and hence any global invariant there.",
+      "terminal_digest": "6e697c4f18d1eb6449668075b18c77e73b741c5f362c0820b8c044080581d24c"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.no_invariants",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. A fixed subgroup with elementwise 29-power torsion vanishes when its elements killed by 29 have a faithful comparison with fixed vectors. The subgroup may have unbounded exponent.",
+      "terminal_digest": "2d5d945138ff1e3025adcbe492ae98623f860e69d5c40a1f4d818d9575ddbd87"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.survives",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. An element of order 29 in a group killed by 87 survives reduction modulo 29. The inputs come from the group and chart comparisons at 71.",
+      "terminal_digest": "fca864869efd1de89e77b368dadee8bba094865c5abb1ac621781446046f5b0e"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.FrobeniusFive.restricted",
+      "reason": "Auxiliary to thm:fano-class-29, sections/06a-fano-class-29.tex lines 135–146. Exactness puts the kernel of rationalization in the image of the fixed torsion subgroup. A nonzero integral detector then survives restriction of the rational class when corestriction acts by four.",
+      "terminal_digest": "77e7035fce08a1d28812531e029729ccf242598b32f82f2edff4b4f9c9d39d2f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.minor",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. The transported minor survives modulo 29. Using the untransported root rows instead would give a different determinant.",
+      "terminal_digest": "37e31528e6c3c9b7070a36be454067058e6424e76217301eaa05e644d35c9073"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.Reduction",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. Reduction of the lattice by its residue tensor.",
+      "terminal_digest": "310da12ed63af7994d47667c5b1250159573d132149d59cff034c10818de0b22"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.residueScalars",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. Transport residue scalars to the field of 29 elements.",
+      "terminal_digest": "abfa326f64e3c18c4267af475d9a9d246da07d8f20fc32e142deb651bb2c4d0f"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.independent",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. Any two specialization maps having the target rows certify independence in the residue tensor itself.",
+      "terminal_digest": "81bfe315f4386752df0af5203bb5462bf68221b7803dabde2107413e1514b5f8"
+    },
+    {
+      "declaration": "TavisRudd.Papers.Sym5FanoSelmer.Saturation.saturated",
+      "reason": "Auxiliary to thm:saturated-29, sections/06a-fano-class-29.tex lines 195–207. The two specified integral elements start a basis and their span is a saturated direct summand. The comparison maps must evaluate the actual reductions of these elements in the stated order.",
+      "terminal_digest": "043f843a1e582cf259cfbc7b6795c1ea449e561b025e97d57a81b30d0929bc37"
     }
   ]
 }

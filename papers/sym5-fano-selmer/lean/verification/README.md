@@ -1,7 +1,7 @@
 # Claim audit
 
 Of 62 claims, 49 are absent, 11 are fragments, 0 are conditional deductions
-and 2 are complete. Of 159 reviewer terminals, 41 are auxiliary results.
+and 2 are complete. Of 199 reviewer terminals, 81 are auxiliary results.
 
 Run `python3 -B lean/verification/review_claim.py lem:models --types`
 from the paper root to read a statement comparison. The view derives
@@ -212,3 +212,49 @@ No companion rank or dimension equality is assumed or derived. The
 interval calculations, the identification of the analytic functions
 and the arithmetic comparisons remain outside this deduction. The
 full statement of `thm:analytic-order` retains absent coverage.
+
+## The two mod-29 detectors
+
+Both `thm:fano-class-29` and `thm:saturated-29` retain absent coverage.
+The following auxiliary calculations isolate what can be checked
+after choosing logarithms and comparison maps.
+
+In `verification/detectors29/check29.json` at the paper root, read
+zero-based (class, slot) pairs (0,0), (0,2), (1,0), (2,0), (3,0)
+for each sign and prime. The file lists w before z. The matrix below
+uses z then w. `Arithmetic.GraphWeights` takes these eight rows as
+inputs. At 71 the correction vanishes, so the supplied tensor equations
+give the negative sign. Apply the factor eight once to the unit rows
+in `pencil.txt`. In particular −8(81+63) gives 8 modulo 29.
+
+| prime | root logs (z,w) | primary lifts | minimal chart points | target logs |
+| --- | --- | --- | --- | --- |
+| 71 | (8,0) | (66,0) | (20,32), infinity | (3,0) |
+| 971 | (28,6) | (231,528) | (216,643), (966,175) | (6,4) |
+
+`Arithmetic.MarkedPoints` evaluates the formulas in `star.py` with
+ten-bit scalar multiplication. It checks curve equations and the
+order tests for the supplied generators. The z column uses the Vélu
+formula at kernel abscissa −768 followed by multiplication by nine.
+The w column divides coordinates by the square and cube of −21/11.
+At 71 we take infinity to infinity by convention. Equal marked images
+give the half-trace multiplier 30 modulo 29. The target generators
+are (0,17) and (187,62). Sign, scale and generator controls distinguish
+the conventions even when a nonzero determinant alone would suffice.
+
+These are kernel evaluations of explicit formulas. The group law,
+point counts, generator selection, isogeny interpretation and geometric
+tensor comparisons remain external. Lean does not enumerate the fixed
+lines. The independent enumeration described in the detector README
+covers both cycles at 71 and only the w cycle at 971.
+
+`Arithmetic.FrobeniusFive` computes 10044/125 ≡ 14 modulo 29 and
+gives the fixed-vector, torsion and restriction arguments under the
+stated comparison, exactness and corestriction hypotheses.
+`PaperFacing.Saturation` uses the target minor 12. Given two linear
+specializations with those values on the reductions of the specified
+elements of a finite free 29-adic lattice, `Arithmetic.PairExtension`
+extends the pair to a basis and splits off its span. The complement
+may have positive rank. Applying this to the actual Selmer classes
+still requires their construction, finite freeness and the two
+specialization comparisons.

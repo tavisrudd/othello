@@ -46,7 +46,7 @@ theorem fixed_zero {V : Type*} [AddCommGroup V] [Module (ZMod 29) V]
     hx, sub_self]
 
 /-- A fixed subgroup with elementwise 29-power torsion vanishes when
-its elements killed by 29 admit a faithful comparison with fixed vectors.
+its elements killed by 29 have a faithful comparison with fixed vectors.
 The subgroup may have unbounded exponent. -/
 theorem no_invariants {V D : Type*} [AddCommGroup V] [Module (ZMod 29) V]
     [FiniteDimensional (ZMod 29) V] [AddCommGroup D] (F : V →ₗ[ZMod 29] V)
