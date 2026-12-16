@@ -2041,3 +2041,16 @@ quartic `x = e₂` (`u²v²` direction), which is therefore a singular point of 
 `rem:singular-members` says only that this member is "the Segre or the conference cubic" (fixed by `t ↦ −t`).
 Evaluating `s`, `c` at the six-point coordinates of `e₂` (or comparing `det A` with `s`, `c` directly) should decide
 which, a one-line sharpening of the remark. Status: open lead.
+
+### 2026-12-16 — A minimal dual support may replace cubic isotropy
+
+**Provenance:** C1770, 0ed886c75, 2026-12-16-equality.org, Rigidity,
+and the pinned P Lemma 3.3 and Theorem 3.4 equality chain in its audit.
+**Was I looking for this?** No. The check was confined to cubic equality.
+**Musing:** For degree t>3, try a minimal support B in the dual of
+H^(t−1) at equality. The word is a weighted radical word, so the same
+kernel argument should give dim H_B=h. The restricted power has a
+one-dimensional dual with full support by minimality, hence should be
+indecomposable. P Lemma 3.3 would give |B|≥(t−1)h−(t−2)+1 and thus
+an MDS radical. Test the product classification on H and H^(t−2).
+**Evidence:** REASONED, no higher-degree audit. **Status:** open lead.

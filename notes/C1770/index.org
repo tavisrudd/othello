@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1770
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1373 bounded extraction, arXiv:2612.00424v1 §6 equality question and radical zero-set proof
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-16 Wed 11:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
+- Card state STARTED → DONE [2026-12-16 Wed 11:50]
+  Note: 0ed886c75 proves cubic equality forces GRS, classifies weights and identifies the logical algebra. Priority screen bounded.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
@@ -36,10 +40,15 @@ See [[file:../C1373/2026-12-16-report.org][C1373 extraction]] and [[file:../C137
 Only notes/C1770/. No manuscript or release work. Require a checked proof
 and a focused priority audit per notes/literature-audit-conventions.md.
 
-* TODO Verify cubic transversal Singleton equality forces Reed–Solomon and audit priority
+* DONE Verify cubic transversal Singleton equality forces Reed–Solomon and audit priority
 :PROPERTIES:
 :ID: org:01a28027-aee7-7123-9553-28604da88d38
 :ADDED: [2026-12-16 Wed 11:40]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-16 Wed 11:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a28024-c15a-7753-8f73-4e91873ab2a7
 :END:
 
 Check Prakash arXiv:2612.00424v1 Theorem 3.4 equality inputs from source,
