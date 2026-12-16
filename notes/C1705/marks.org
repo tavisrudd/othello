@@ -214,3 +214,17 @@ commutator. At 29 it requires 784 independent translates in
 the homomorphism space, with the test in total degree 54.
 This also explains why a shorter augmentation truncation of
 the undivided two-ray action can falsely predict zero.
+
+The resulting lower bound is on a Galois quotient as well.
+The simultaneous evaluation on H of a basis of these translates
+is stable under the full elliptic group over Z. Indeed conjugating
+the argument by an element of \(G_Z\) acts on every output by
+the same linear elliptic action, since the ray lifts used in the
+precompositions act trivially on M. The target is a direct sum
+of absolutely simple copies of M. A proper image would be killed
+by a nonzero scalar combination, contradicting independence.
+Thus survival forces an elementary abelian quotient of dimension
+\(6\cdot784=4704\) over the joint ray and elliptic field. It is
+the field cut out by *all translates*. A single detected class
+need not itself have this degree. The calculation favors testing
+the specified word directly over constructing that entire field.

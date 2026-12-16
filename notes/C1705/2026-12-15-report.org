@@ -153,3 +153,9 @@ norm primitive as a sum of affine fixed points. Different rows
 can use different origins and different minus-one Frobenii.
 This settles the normalization ambiguity across rows, leaving
 the within-row transport and the nonzero weighted sum for C1712.
+
+The same test on the joint kernel is evaluation on one socle
+word of total degree 54. Survival forces 784 independent
+translates, cutting out an elementary abelian quotient of rank
+4704 over the joint ray and elliptic field. This necessary
+condition does not identify a nonzero evaluation.
